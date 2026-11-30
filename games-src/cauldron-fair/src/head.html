@@ -212,7 +212,7 @@ html.ph .bk .pr{margin:0;flex:0 0 auto}
 .ttl-plain{background:radial-gradient(ellipse at 50% 70%,#2a8a80,#2d1f3a 70%)}
 .ttl-bg.dim{filter:brightness(.55) blur(2px);position:fixed}
 .ttl::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,23,48,.55),rgba(36,23,48,0) 32%,rgba(36,23,48,0) 52%,rgba(36,23,48,.78))}
-.ttl-in{position:relative;z-index:2;width:min(460px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(26px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px));gap:10px}
+.ttl-in{position:relative;z-index:2;width:min(460px,100%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(26px + var(--sat,env(safe-area-inset-top,0px))) 16px calc(22px + var(--sab,env(safe-area-inset-bottom,0px)));gap:10px}
 .logo{margin:0;display:flex;align-items:center;gap:10px;color:#fff6dc;font-size:2.4rem;font-weight:900;text-shadow:0 3px 0 #3a1f4a,0 6px 16px rgba(0,0,0,.6);letter-spacing:.01em}
 .logo .ic{width:46px;height:46px;display:inline-block}.logo .ic svg{width:100%;height:100%}
 .tag{margin:2px 0 0;color:#fff6dc;font-weight:800;font-size:1.05rem;text-shadow:0 2px 8px rgba(0,0,0,.7);text-align:center}
@@ -299,20 +299,20 @@ html.ph.ph-p.tipon .gx-dock{max-height:calc(var(--dockh) + 64px)}
 #legend .lgx{appearance:none;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:44px;height:28px;font-size:16px;cursor:pointer}
 html.ph-short #legend{display:none}
 @media (max-height:700px){html.ph #legend{display:none}}
-#blg{position:fixed;left:6px;right:6px;top:calc(48px + env(safe-area-inset-top,0px));z-index:75;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;gap:8px;align-items:flex-start}
+#blg{position:fixed;left:6px;right:6px;top:calc(48px + var(--sat,env(safe-area-inset-top,0px)));z-index:75;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;gap:8px;align-items:flex-start}
 #blg[hidden]{display:none}#blg b{font-weight:900}
-html.ph.ph-p #qbox:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:58;max-height:70vh;overflow:auto;background:var(--paper);border-top:3px solid var(--wood2);padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.4);border-radius:16px 16px 0 0}
+html.ph.ph-p #qbox:not([hidden]){position:fixed;left:0;right:0;bottom:0;z-index:58;max-height:70vh;overflow:auto;background:var(--paper);border-top:3px solid var(--wood2);padding:10px 10px calc(10px + var(--sab,env(safe-area-inset-bottom,0px)));box-shadow:0 -6px 20px rgba(0,0,0,.4);border-radius:16px 16px 0 0}
 html.ph.ph-l #qbox:not([hidden]){position:fixed;top:48px;right:0;bottom:0;width:min(62vw,500px);z-index:58;overflow:auto;background:var(--paper);border-left:3px solid var(--wood2);padding:8px;box-shadow:-6px 0 20px rgba(0,0,0,.4)}
 /* ================= PHONE (html.ph) ================= */
 html.ph{--gx-bar-h:44px;--gx-dock-w:0px;--dockh:212px;--thh:62px;font-size:14px}
-html.ph .gx-bar{min-height:44px;height:44px;padding:0 6px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;gap:4px}
+html.ph .gx-bar{min-height:44px;height:44px;padding:0 6px;padding-top:var(--sat,env(safe-area-inset-top,0px));box-sizing:content-box;gap:4px}
 html.ph .gx-bar h1{display:none}
 html.ph .gx-ibtn span{display:block;font-size:13px;line-height:1;font-weight:700;opacity:.9;letter-spacing:-.2px}
 html.ph .gx-bar .gx-ibtn{flex-direction:column;gap:1px;padding:0 3px}
 html.ph .gx-bar .gx-ibtn svg{width:18px;height:18px}
 html.ph .gx-ibtn{min-width:44px;min-height:44px;padding:0;border-radius:10px}
 html.ph .gx-dock-head,html.ph .gx-reopen{display:none!important}
-html.ph .gx-dock{border-left:0;border-top:3px solid var(--wood2);max-height:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.ph .gx-dock{border-left:0;border-top:3px solid var(--wood2);max-height:none;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 html.ph .gx-dock-body{padding:5px 6px 0;gap:5px;overflow-x:hidden;overflow-y:auto}
 html.ph #acts{position:sticky;bottom:0;background:var(--paper);padding:3px 0 5px;z-index:2;margin-top:auto;order:9}
 html.ph #qbox{order:2}html.ph #risk{order:3}html.ph #fort{order:4}html.ph #hint{order:5}

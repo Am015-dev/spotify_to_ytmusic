@@ -86,7 +86,7 @@ table.stats tr.win{background:var(--yellow);color:#1a1320}
 .pop.emote{font-size:3rem;-webkit-text-stroke:0;text-shadow:none}
 
 /* v7: phones */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(26,19,32,.18);padding:.4rem 12px calc(.45rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.35rem}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(26,19,32,.18);padding:.4rem 12px calc(.45rem + var(--sab,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:.35rem}
 #dock .dk-t{font:1.05rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:var(--red)}
 #dock .dk-t span{font:800 .8rem Nunito,sans-serif;color:var(--muted,#7b6c80)}
 #dock .dk-d{display:flex;gap:.5rem;overflow-x:auto;padding:4px 4px 6px}
