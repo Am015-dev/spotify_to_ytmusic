@@ -336,7 +336,7 @@ html.sk .seat .fl .ic{width:16px;height:16px}
 html.sk #top #left b{font-size:16px!important}
 html.sk #top #left small,#left small{font-size:14px!important}
 /* R4: end-count plate, centred and readable; the whole screen skips */
-#endplate{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 26px;border-radius:16px;background:rgba(40,27,18,.9);border:2px solid var(--gold);color:#fff3dc;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:endIn .25s ease-out}
+#endplate{position:fixed;left:50%;bottom:calc(20px + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);z-index:60;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 26px;border-radius:16px;background:rgba(40,27,18,.9);border:2px solid var(--gold);color:#fff3dc;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:endIn .25s ease-out}
 #endplate b{font:800 24px/1.1 var(--ff-h,var(--ff))}#endplate small{font:700 15px/1 var(--ff);opacity:.85}
 @keyframes endIn{from{opacity:0;transform:translate(-50%,12px)}}
 /* ===== R9 phone fixes (375x667 / 390x844) ===== */

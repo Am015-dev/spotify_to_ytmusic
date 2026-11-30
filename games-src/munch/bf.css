@@ -70,7 +70,7 @@ html.bf-holding .mine .hand .card:not(.bf-picked){filter:brightness(.7)}
 #bffing{position:fixed;left:0;top:0;z-index:107;pointer-events:none;opacity:0}
 #bffing span{display:block;font-size:44px;margin:-6px 0 0 -18px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
 /* phone portrait: the board is the screen; one line + one row of buttons at the bottom, always the same height */
-html.ph-p{--ph-dock:calc(104px + env(safe-area-inset-bottom,0px))}
+html.ph-p{--ph-dock:calc(104px + var(--sab,env(safe-area-inset-bottom,0px)))}
 html.ph-p:has(#prompt.bfq),html.ph-p:has(#prompt .sellbar){--ph-dock:auto}
 html.ph-p:has(#prompt.bfq) .gx-dock,html.ph-p:has(#prompt .sellbar) .gx-dock{max-height:52dvh!important;overflow:auto}
 html.ph .bfline{display:block;margin:0 0 6px!important;font:700 14px/1.25 var(--title)!important;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:20px}
@@ -83,7 +83,7 @@ html.ph #prompt .acts.main{flex-wrap:nowrap;margin:0;gap:6px}
 html.ph #prompt.bfq .acts.main{flex-wrap:wrap}
 html.ph #prompt .acts.main .btn{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.ph #prompt .acts.main .btn.pulse{flex:2 1 auto}
-html.ph #prompt .toast,html.ph #prompt .winwarn,html.ph #prompt>.since,html.ph #prompt>.autonote{position:fixed;left:8px;right:8px;top:calc(var(--ph-bar) + 62px + env(safe-area-inset-top,0px));z-index:30;margin:0;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+html.ph #prompt .toast,html.ph #prompt .winwarn,html.ph #prompt>.since,html.ph #prompt>.autonote{position:fixed;left:8px;right:8px;top:calc(var(--ph-bar) + 62px + var(--sat,env(safe-area-inset-top,0px)));z-index:30;margin:0;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 html.ph-p:has(#prompt.bfq) #prompt .toast,html.ph-p:has(#prompt.bfq) #prompt .winwarn{position:static}
 html.ph .mine{--hw:clamp(63px,11dvh,80px)}
 html.ph .gear>.small{display:none}
@@ -116,7 +116,7 @@ html.ph-l .hand{padding-top:14px}
   html.ph-p .mine .top .bfstr{font-size:1rem}
   html.ph-p .mine .gear{padding-left:76px;min-height:44px!important}
   html.ph-p .hand{padding-top:12px}
-  html.ph-p{--ph-dock:calc(96px + env(safe-area-inset-bottom,0px))}
+  html.ph-p{--ph-dock:calc(96px + var(--sab,env(safe-area-inset-bottom,0px)))}
   html.ph .bfline{font-size:13.5px!important;margin-bottom:4px!important}
 }
 .bfbub.note{max-width:220px;background:#fff6dc}
