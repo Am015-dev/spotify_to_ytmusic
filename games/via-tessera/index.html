@@ -222,8 +222,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .ib b { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--terra); color: #fff; font: 700 13px/20px var(--sans); text-align: center; }
 .ib.low b { background: var(--gold); color: var(--ink); animation: pop .5s ease-out 2; }
 .ib.glow { box-shadow: 0 0 0 3px var(--gold); }
-.zoom { position: fixed; z-index: 11; right: calc(6px + env(safe-area-inset-right)); top: 66px; display: flex; flex-direction: column; gap: 6px; }
-.ptop { position: fixed; z-index: 12; left: 0; right: 0; top: calc(112px + var(--sat,env(safe-area-inset-top,0px))); display: flex; justify-content: center; gap: 6px; pointer-events: none; padding: 0 64px 0 8px; }
+.zoom { position: fixed; z-index: 11; right: calc(6px + env(safe-area-inset-right)); top: calc(62px + var(--sat, env(safe-area-inset-top, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+html body .gxst-q.gxst-qfix { left: auto !important; bottom: auto !important; right: calc(6px + env(safe-area-inset-right)) !important; top: calc(162px + var(--sat, env(safe-area-inset-top, 0px))) !important; width: 72px; height: 44px; min-height: 44px; padding: 0; z-index: 12; border-radius: 22px; border: 2px solid var(--grout); background: var(--terra2); color: #fff8ec; font: 700 13px var(--sans); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+body:has(#drawer:not([hidden]), #sheet:not([hidden]), #result:not([hidden]), #start:not([hidden])) .gxst-q.gxst-qfix { display: none !important; }
+.ptop { position: fixed; z-index: 12; left: 0; right: 0; top: calc(112px + var(--sat,env(safe-area-inset-top,0px))); display: flex; justify-content: center; gap: 6px; pointer-events: none; padding: 0 84px 0 8px; }
 .ptop > * { pointer-events: auto; }
 #prompt { margin: 0; max-width: 100%; min-height: 44px; display: flex; align-items: center; padding: 6px 16px; border-radius: 22px; background: rgba(251,246,236,.97); border: 2px solid var(--grout); box-shadow: 0 3px 10px rgba(0,0,0,.4); font-size: 16px; font-weight: 700; line-height: 1.15; color: var(--ink); text-align: center; }
 #prompt.wait { color: var(--ink2); font-weight: 600; }
@@ -302,6 +304,17 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 #tutmap .tutlines circle { fill: var(--gold); stroke: var(--grout); stroke-width: 1.5; }
 .callout { position: absolute; pointer-events: auto; min-height: 30px; padding: 4px 10px; border-radius: 15px; border: 2px solid var(--gold); background: var(--grout); color: #fff8ec; font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .callout:active { background: var(--terra2); }
+@media (max-width: 399px) {
+  .hud-r { gap: 4px; } .hud-r .ib { width: 44px; height: 44px; } .hud-r .ib .ic { width: 24px; height: 24px; }
+  .strips { width: 156px; }
+  .zoom { top: calc(56px + var(--sat, env(safe-area-inset-top, 0px))); }
+  html body .gxst-q.gxst-qfix { top: calc(156px + var(--sat, env(safe-area-inset-top, 0px))) !important; }
+}
+@media (max-width: 480px) { .gxst-list { max-height: max(150px, min(52vh, calc(100vh - 540px))) !important; } }
+body:has(.gxst-card:not(.gxst-min)) .gxst-q.gxst-qfix { display: none !important; }
+@media (min-width: 900px) { .zoom { right: auto; left: calc(6px + env(safe-area-inset-left)); top: 132px; flex-direction: row; } html body .gxst-q.gxst-qfix { top: 76px !important; } }
+button[hidden] { display: none !important; }
+@media (min-width: 900px) { .zoom { left: calc(6px + env(safe-area-inset-left)); top: auto; bottom: 20px; flex-direction: column; } }
 
 /* gx-scenario-tutor.css: scenario lesson card, picker, result card, hint ring (shell/gx-scenario-tutor.js, docs GXST.md).
    Never dims, never blocks taps outside the card. Override with --gxst-* variables. */
@@ -1582,7 +1595,7 @@ if (typeof module !== 'undefined') module.exports = VTD;
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -1596,6 +1609,10 @@ if (typeof module !== 'undefined') module.exports = VTD;
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
@@ -2509,6 +2526,7 @@ function ruleKey() {
   return null;
 }
 function showRule(k) {
+  if (!D.ACTS[k]) return;
   var a = D.ACTS[k]; drawer(k === 'spec' ? 'Maker card' : a.n, '<div class="rules"><p>' + actRule(k) + '</p></div><button type="button" class="btn alt" id="allrules">All the rules</button>');
   $('#allrules').onclick = showRules;
 }
@@ -3460,7 +3478,7 @@ VTUI.startGame = startGame; VTUI.move = move; VTUI.render = render; VTUI.TUT = T
     GXST.init({
       game: 'via-tessera',
       scenarios: window.VTSCN || [],
-      keepClear: ['.gx-bar', '#hand', '#acts', '#map', '#store', '#prompt'],
+      keepClear: ['.strips', '.hud-r', '.zoom', '.ptop', '#hand', '#acts', '.prow', '#store', '#rivalcard', '.gxst-q'],
       settled: function () { return !VTUI.UI.busy; }
     });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)

@@ -14,7 +14,7 @@
     GXST.init({
       game: 'via-tessera',
       scenarios: window.VTSCN || [],
-      keepClear: ['.gx-bar', '#hand', '#acts', '#map', '#store', '#prompt'],
+      keepClear: ['.strips', '.hud-r', '.zoom', '.ptop', '#hand', '#acts', '.prow', '#store', '#rivalcard', '.gxst-q'],
       settled: function () { return !VTUI.UI.busy; }
     });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)

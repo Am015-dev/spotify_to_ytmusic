@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><!-- Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. --><meta name="copyright" content="&copy; 2026 Am015-dev. All rights reserved."><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>Perch &amp; Plume</title>
 <style>
 /* ===== Board-first shell (shared by every game on the shelf) =====
@@ -1060,10 +1061,10 @@ body.tutlite.tl-play .a4:not(.a4-play){display:none!important}
 body.tutlite.tl-play #act4,body.tutlite.tl-play #acts{grid-template-columns:1fr}
 body.tutlite .a4:not(.tutpoint):not(.a4-play){opacity:.5}
 body.tutlite #goalbar{font-size:15px;min-height:36px}
-body.tutlite .ract{min-width:64px;font-size:11px}
-body.tutlite .ract .rn{font-size:12px;letter-spacing:-.2px}
-body.tutlite .ract span{font-size:10.5px}
-body.tutlite .slot .ec{font-size:11px}
+body.tutlite .ract{min-width:64px;font-size:13px}
+body.tutlite .ract .rn{font-size:13px;letter-spacing:-.3px}
+body.tutlite .ract span{font-size:13px}
+body.tutlite .slot .ec{font-size:13px}
 body.tutlite .trk-l{display:flex;justify-content:space-between;font-size:16px}
 body.tutlite .coachb .saytx .tgoal{font-size:17px;color:#1f3d1a}
 body.tutlite .coachb .saytx .tres{font-size:14px;color:#2f6a22;font-weight:800;min-height:0}
@@ -1071,15 +1072,17 @@ body.tutlite .coachb .saytx .tres:empty{display:none}
 /* W618 audit B: point badge always dark plate + white text */
 .bc .vp{background:#0b1a11;color:#fff}
 /* W649: a printed-mat look (egg cost on top, the row action below each space), dice that look like dice, floating lessons + screen map */
-.ract .rn{font-size:11px;letter-spacing:.02em;text-transform:uppercase;background:none!important;padding:0!important;opacity:.95}
+.ract .rn{font-size:13px;letter-spacing:0;background:none!important;padding:0!important;opacity:.95}
+@media (max-width:999px){.ract{line-height:1;gap:0;padding:1px}.ract b{font-size:15px}}
 @media (min-width:1000px){.ract .rn{font-size:13px}}
 .slot{flex-direction:column;justify-content:space-between;padding:3px 1px}
-.slot .ec{font-size:11px;padding:1px 6px;opacity:.85}
+.slot .ec{font-size:13px;padding:1px 6px;opacity:.85}
 .slot.next .ec{opacity:1;background:#2c3a1e;box-shadow:0 0 0 2px rgba(255,226,160,.7)}
-.slot .yl{font-size:11px;font-weight:700;color:#fff8e6;background:rgba(10,18,10,.55);border-radius:6px;padding:0 4px;white-space:nowrap;opacity:.7}
+.slot .yl{font-size:13px;font-weight:700;color:#fff8e6;background:rgba(10,18,10,.55);border-radius:6px;padding:0 4px;white-space:nowrap;opacity:.7}
 .slot.next .yl{opacity:1}
 .slot .yl i{font-style:normal;color:#ffe2a0}
 .slot>.bc~*{display:none}
+@media (max-width:999px){.slot .yl u{display:none}}
 @media (min-width:1000px){.slot .ec,.slot .yl{font-size:14px}}
 #feeder{background:linear-gradient(180deg,#8a6238,#6b4a28);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.3)}
 .die{background:linear-gradient(145deg,#fffaf0,#e9dcc0);border:1px solid #c9b48a;border-radius:10px;box-shadow:0 3px 0 #b39a6c,0 4px 6px rgba(0,0,0,.35)}
@@ -4941,7 +4944,7 @@ function renderMat(p, vs) {
       if (s) h += '<div class="slot">' + cardHTML(s.id, 'slot', s, 'data-a="bird" data-h="' + r + '" data-c="' + c + '" role="button" tabindex="0"') + '</div>';
       else h += '<div class="slot' + (c === p.board[r].length ? ' next' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '">' +   // like a printed mat: egg cost to play here on top, the row's action once this space is the next one below
         '<span class="ec" title="Egg cost to play a bird here">' + (PP.EGGCOST[c] ? eggIcon() + PP.EGGCOST[c] : 'free') + '</span>' +
-        '<span class="yl" title="Row action when this is your next space">+' + PP.YIELD[r][c] + ' ' + (r === 0 ? 'food' : r === 1 ? 'eggs' : 'cards') + (PP.BONUSSP[c] ? ' <i title="optional trade">&#8644;</i>' : '') + '</span></div>';
+        '<span class="yl" title="Row action when this is your next space">+' + PP.YIELD[r][c] + '<u> ' + (r === 0 ? 'food' : r === 1 ? 'eggs' : 'cards') + '</u>' + (PP.BONUSSP[c] ? ' <i title="optional trade">&#8644;</i>' : '') + '</span></div>';
     }
     h += '</div>';
   }
