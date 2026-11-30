@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><!-- Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. --><meta name="copyright" content="&copy; 2026 Am015-dev. All rights reserved."><meta charset="utf-8">
+<html lang="en"><head>
+<link rel="icon" href="data:,"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0a0c">
 <title>Onyx Atelier</title>
@@ -361,6 +362,8 @@ button.sbox{font-family:inherit;cursor:pointer;min-height:44px}
 #app.wide #rival .col{min-height:34px}#app.wide #rival .col .gm{width:22px;height:22px}#app.wide #rival .col .tn{font-size:16px}
 #app.wide #status{font-size:20px}#app.wide .av{width:84px}
 #app.wide #me{border-radius:14px}}
+@media (max-width:400px){.pbtn{min-width:48px}.race{gap:3px}.race span{font-size:12px;gap:1px}.race svg{width:13px;height:13px}.favb{width:40px}.resb{padding:0 4px}}
+@media (max-width:400px) and (max-height:700px){.card .cost{gap:0}.card .chip{min-width:13px;height:13px;font-size:11px;padding:0}.card .pt{top:1px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-height:760px){.ps .top{font-size:14px}.col{min-height:50px}.col .gm{width:26px;height:26px}}
 </style>
@@ -2152,13 +2155,13 @@ var OTUT = (function () {
     ['game', 'title'].forEach(function (k) { if (!data[k]) add('missing ' + k); });
     var cast = data.cast || {}, twists = {}, ids = {};
     (data.twists || []).forEach(function (t) { if (!t.id || !t.how) add('twist without id/how'); twists[t.id] = t; });
-    if (!data.acts || data.acts.length !== 3) add('needs 3 acts');
+    if (!data.acts || data.acts.length < 3 || data.acts.length > 4) add('needs 3 or 4 acts');
     var ch = data.chapters || [];
-    if (ch.length < 9 || ch.length > 10) add('needs 9 or 10 chapters (has ' + ch.length + ')');
+    if (ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
     ch.forEach(function (c, i) {
       var at = 'chapter ' + (c.id || i) + ': ';
       if (!c.id) add(at + 'no id'); else if (ids[c.id]) add(at + 'duplicate id'); ids[c.id] = 1;
-      if ([1, 2, 3].indexOf(c.act) < 0) add(at + 'act must be 1-3');
+      if ([1, 2, 3, 4].indexOf(c.act) < 0 || c.act > (data.acts || []).length) add(at + 'act must be 1-' + (data.acts || []).length);
       if (i && c.act < ch[i - 1].act) add(at + 'acts out of order');
       if (!c.title) add(at + 'no title');
       var intro = c.intro || [], outro = c.outro || [];
@@ -2175,13 +2178,13 @@ var OTUT = (function () {
       if (!c.stars || c.stars.length !== 3) add(at + 'needs exactly 3 stars');
       else c.stars.forEach(function (s) { if (!s.text || !s.test) add(at + 'star needs text and test'); });
       if (c.twist) { if (!twists[c.twist.id]) add(at + 'twist ' + c.twist.id + ' not in the twists menu'); if (!c.twist.text) add(at + 'twist needs text'); }
-      if (c.act === 3 && c.boss && !c.twist) add(at + 'act 3 boss needs a twist');
+      if (c.act >= 3 && c.boss && !c.twist) add(at + 'act 3 boss needs a twist');
       if (c.act === 1 && c.hints !== true) add(at + 'act 1 needs hints:true');
       if (!c.easier) add(at + 'no easier block');
       (c.unlock || []).forEach(function (u) { if (UNLOCKS.indexOf(u.type) < 0) add(at + 'unknown unlock type ' + u.type); if (!u.text) add(at + 'unlock needs text'); });
       if (!c.setup || typeof c.setup !== 'object') add(at + 'setup must be an object');
     });
-    [1, 2, 3].forEach(function (a) {
+    (data.acts || []).map(function (x, i) { return i + 1; }).forEach(function (a) {
       var inAct = ch.filter(function (c) { return c.act === a; });
       if (!inAct.length) return add('act ' + a + ' has no chapters');
       if (!inAct[inAct.length - 1].boss) add('act ' + a + ' must end with a boss');
