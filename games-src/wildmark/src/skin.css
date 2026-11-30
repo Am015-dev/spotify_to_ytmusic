@@ -602,3 +602,8 @@ html body .gx-set-nav{flex-wrap:wrap;overflow-x:visible}
 }
 html body .gxc-lock{font-size:13px!important;text-indent:-99px;overflow:visible;clip-path:circle(50%);white-space:nowrap;line-height:18px}   /* W684: lock glyph hidden by indent, not a 0 px font */
 #rs .rmargin{margin:0 0 6px;font-size:18px;text-align:center}
+/* phone: the seat chips and the Animal points button never touch (375 px wide, two-digit scores) */
+@media (max-width:430px){html body #seats{gap:3px}html body .seat{padding:4px 6px}html body .anib{padding:4px 8px;font-size:13px}}
+@media (min-width:1000px){html body:not(.x) #seats{top:66px!important}}
+/* the floating Lessons pill steps aside while a menu drawer is open (it sat on the drawer titles) */
+html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}

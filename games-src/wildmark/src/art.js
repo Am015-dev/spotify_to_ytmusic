@@ -42,7 +42,7 @@ function tokenSvg(a, x, y, r, extra) {
   s += '<circle r="' + r + '" fill="#f6efdc" stroke="' + col + '" stroke-width="' + (r * (lbl ? 0.2 : 0.16)).toFixed(2) + '"/>';
   if (ART.img[st]) s += '<clipPath id="tc' + a + '"><circle r="' + (r * 0.92) + '"/></clipPath>' + artSvg(st, -r, -r, 2 * r, 2 * r, 'tc' + a);
   else s += '<g transform="scale(' + (r / 9).toFixed(3) + ')" fill="' + col + '" stroke="' + col + '">' + ICON[a] + '</g>';
-  if ((lbl || slot) && a !== 'acorn') { var br = r * (lbl ? 0.42 : 0.38); s += '<g transform="translate(' + (r * 0.72).toFixed(1) + ',' + (r * 0.72).toFixed(1) + ')"><circle r="' + br.toFixed(1) + '" fill="' + col + '" stroke="#f6efdc" stroke-width="' + (br * 0.18).toFixed(1) + '"/><text y="' + (br * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + (br * 1.15).toFixed(1) + '" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">' + WM.ANI_NAME[a].charAt(0) + '</text></g>'; }
+  if ((lbl || slot) && a !== 'acorn') { var zz = (typeof UI !== 'undefined' && UI.pan && UI.pan.z) || 1, fs = Math.max(r * (lbl ? 0.42 : 0.38) * 1.15, 12.5 / zz), br = fs / 1.15;  /* glyph >= 12 px on screen */ s += '<g transform="translate(' + (r * 0.72).toFixed(1) + ',' + (r * 0.72).toFixed(1) + ')"><circle r="' + br.toFixed(1) + '" fill="' + col + '" stroke="#f6efdc" stroke-width="' + (br * 0.18).toFixed(1) + '"/><text y="' + (br * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + fs.toFixed(1) + '" font-weight="800" font-family="system-ui,sans-serif" fill="#fff">' + WM.ANI_NAME[a].charAt(0) + '</text></g>'; }
   return s + '</g>';
 }
 // terrain textures, one 24x24 cell each: simple pictures a first-time player names at a glance (peaks, pines, wheat rows, reeds, waves)

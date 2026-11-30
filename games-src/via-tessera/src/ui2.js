@@ -441,6 +441,7 @@ function ruleKey() {
   return null;
 }
 function showRule(k) {
+  if (!D.ACTS[k]) return;
   var a = D.ACTS[k]; drawer(k === 'spec' ? 'Maker card' : a.n, '<div class="rules"><p>' + actRule(k) + '</p></div><button type="button" class="btn alt" id="allrules">All the rules</button>');
   $('#allrules').onclick = showRules;
 }
