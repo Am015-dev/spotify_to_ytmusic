@@ -12,7 +12,7 @@ never main. Next steps: `games-src/HANDOFF.md`. How-to: `games-src/PLAYBOOK.md`.
 - Before pushing: `git fetch origin alex/brave-carson-rbpmlk && git merge`; never force-push; `git add` explicit paths only.
 - If a command is blocked, stop and tell the owner. Decide, never ask; never wait.
 - Screenshots vs benchmarks (URLs); no visual deploy unless every critic row >= 7 and the orchestrator saw the shots.
-- Nightrun RELEASE (owner, 31 Oct): make it playable and sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
+- Nightrun RELEASE (owner, 31 Oct): playable, sellable at $5. Freeze lifted for WORKER-RULES.md 19; rules 15-18 stay.
 
 ## How we work
 - Workers: owner wants at least 5 workers + 1 reviewer at once on Nightrun, models chosen by task (see Cheapest model line).
@@ -31,4 +31,4 @@ never main. Next steps: `games-src/HANDOFF.md`. How-to: `games-src/PLAYBOOK.md`.
   read built html, x.js or joined ui.js. Edit the file that owns the function.
 - Prove a change on one game, owner says yes, then roll out. Shared/shell changes deploy all games in ONE build-all call.
 - Stamp deployed files (stamp-copyright.py). Live deploys that pass their checks are pre-approved.
-- Owner 24 Nov: never ask him for approval; decide, act, one-line report. Skills for you AND every worker: karpathy-guidelines, i-have-adhd (read its SKILL.md).
+- Owner 24 Nov: never ask him for approval; decide, act, one-line report. Skills, you and every worker: karpathy-guidelines, ponytail (saves tokens), i-have-adhd (read its SKILL.md).
