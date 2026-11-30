@@ -133,7 +133,7 @@ body.vg-pick #map .site:not(.glow),body.vg-pick #row .cd:not(.glow),body.vg-pick
 #qbox .qcards .cd{flex:0 0 72px}
 #myrow{display:flex;align-items:center;gap:8px;min-height:46px}
 #pawns{display:flex;gap:2px;flex:none}
-.pawn{display:block;width:34px;height:46px;padding:2px 3px;border:0;background:transparent;border-radius:10px}
+.pawn{display:block;width:40px;height:46px;padding:2px 3px;border:0;background:transparent;border-radius:10px}
 .pawn.mine{touch-action:none;cursor:grab}
 .pawn.glow{background:rgba(255,211,106,.5);box-shadow:0 0 0 2px #c98a2e;animation:pawnbob 1.4s ease-in-out infinite}
 .pawn.sel{background:#ffd36a;box-shadow:0 0 0 3px #7a4f10;transform:translateY(-4px)}
