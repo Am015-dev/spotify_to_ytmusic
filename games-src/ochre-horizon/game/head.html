@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+<link rel="icon" href="data:,"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0e2f38">
 <title>Ochre Horizon</title>
@@ -350,7 +351,13 @@ body.gl:not(.wide) #strips>*{flex:1 1 0;min-width:0}
 body.gl:not(.wide) #actL{font-size:12px;line-height:1.1}
 body.gl:not(.wide) #zoom{flex-direction:row;left:56px;bottom:6px}
 body.gl:not(.wide) #hint{bottom:56px;left:6px;right:6px}
-body.gl:not(.wide) #bw .gxst-q{top:6px;right:58px;height:44px}
+body.gl:not(.wide) #bw .gxst-q{top:auto;bottom:6px;left:206px;right:auto;height:44px}
+body.gl:not(.wide) #strips{align-items:flex-start}
+body.gl:not(.wide) #strips .strip.you{padding:0 0 4px}
+body.gl:not(.wide) #strips .turnrow{padding:0 4px 0 6px}
+body.gl:not(.wide) #strips .sc{height:52px;min-height:52px;padding:4px 4px 4px 8px}
+body.gl:not(.wide) #strips .sub{font-size:12px}
+body.gl:not(.wide) #strips .tr{min-width:34px;padding:0 4px;font-size:18px}
 body.gl:not(.wide) #bHelp{top:6px;right:6px}
 /* bottom bar */
 body.gl #bbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bb) + var(--sb));padding:4px 6px calc(4px + var(--sb));background:linear-gradient(#1c120d,#120b08);border-top:3px solid var(--sun);z-index:20;display:grid;gap:4px;grid-template-columns:132px 1fr;grid-template-rows:48px 60px 48px;grid-template-areas:"corp hand" "res res" "ctr ctr"}
@@ -455,6 +462,7 @@ body.gl.placing:not(.wide) #strips{opacity:.3;pointer-events:none}
 .hgl{position:absolute;pointer-events:auto;white-space:nowrap;padding:3px 8px;min-height:24px;border-radius:999px;background:var(--gold);color:var(--ink);font:600 12px/1.2 var(--bd);border:1.5px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .hgl.seen{background:var(--cream)}
 #bw .gxst-q{position:absolute;right:8px;top:58px;z-index:6;height:36px;padding:0 12px;border-radius:12px;background:rgba(28,18,13,.85);color:var(--gold);font:14px var(--hd);border:2px solid rgba(242,193,78,.5)}
+body:has(#modal.on) .gxst-q,body:has(.sheet.on) .gxst-q{visibility:hidden}
 #bHelp{position:absolute;right:8px;top:8px;z-index:6;width:44px;height:44px;border-radius:12px;background:rgba(28,18,13,.8);color:var(--gold);font:20px var(--hd);border:2px solid rgba(242,193,78,.5)}
 body.gl.wide #bHelp{right:8px;top:8px}
 .rc.bump{animation:pp .5s cubic-bezier(.3,1.6,.5,1) 1}
@@ -464,7 +472,7 @@ body.gl.wide #bHelp{right:8px;top:8px}
 .fbn b{display:block;font:18px var(--hd);color:var(--gold)}.fbn.riv{border-color:var(--rival)}.fbn.riv b{color:var(--rival)}
 @keyframes fbn{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}
 #gsum{position:fixed;z-index:69;left:50%;transform:translateX(-50%);top:calc(var(--st) + 60px);display:none;width:min(320px,calc(100vw - 24px));background:rgba(14,47,56,.96);color:var(--cream);border:2px solid var(--teal2);border-radius:14px;padding:8px 48px 8px 12px;font:13px var(--bd)}
-#gsum.on{display:block}#gsum>b{font:15px var(--hd);color:var(--teal2)}#gsum div{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0}#gsum small{opacity:.75}
+#gsum{pointer-events:none}#gsum #gsX{pointer-events:auto}#gsum.on{display:block}#gsum>b{font:15px var(--hd);color:var(--teal2)}#gsum div{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0}#gsum small{opacity:.75}
 #gsX{position:absolute;right:2px;top:2px;width:44px;height:44px;background:none;color:var(--cream);font-size:22px}
 #hintt{pointer-events:auto;cursor:pointer}
 </style>

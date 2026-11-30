@@ -38,7 +38,7 @@ html.sk .row.has{background:linear-gradient(rgba(255,236,190,.45),rgba(255,236,1
 
 html.sk.ph #phchip:not([hidden]){border-width:4px!important;padding:6px 8px!important;min-height:44px}
 html.sk .gx-drawer{padding:31px}
-@media (max-width:760px){html.sk .gx-drawer{padding-bottom:calc(31px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:760px){html.sk .gx-drawer{padding-bottom:calc(31px + var(--sab,env(safe-area-inset-bottom,0px)))}}
 html.sk.ph .more{background:#f1e4c4;border-color:#8a6a35}
 html.sk.ph .more .gx-ibtn{color:#2a1a0a}
 html.sk.ph .more .gx-ibtn span,html.sk.ph .more .gx-ibtn b{color:#2a1a0a;opacity:1}

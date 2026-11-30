@@ -42,7 +42,7 @@ function chPanel(d) {
 }
 function chShow(d) {
   render(); chDecor(d); chPanel(d);
-  if (d.d.kind === 'place') { var sp = d.options.map(function (o) { return o.space; }); if (window.autoZoomPlace && hexPx() < 47) autoZoomPlace(sp); chDecor(d); }
+  if (d.d.kind === 'place') { var sp = d.options.map(function (o) { return o.space; }); if (window.autoZoomPlace && hexPx() < 57) autoZoomPlace(sp); chDecor(d); }
 }
 // placement decisions: only the offered spaces glow, each tagged with its option letter
 function chDecor(d) {

@@ -19,6 +19,7 @@ const PICK = `(() => {
   const skip = all('[data-gxt-skip]')[0];
   // the tutorial prologue (Story, first time): leave it with Skip (a real button)
   if (skip && mode === 'story') { e = skip; why = 'skip tutorial'; }
+  const gok = all('#goalcard .gcok')[0]; if (!e && gok) { e = gok; why = 'goal ok'; }
   const endb = all('[data-gxt-end]')[0]; if (!e && endb) { e = endb; why = 'tutorial end'; }
   if (!e && G && G.phase === 'over' && rsOpen && document.querySelector('#rs .win') && (mode !== 'story' || UI.camp)) return { done: 'over' };
   if (!e && rsOpen) {
@@ -40,9 +41,10 @@ const PICK = `(() => {
     }
   }
   // story overlays and the start screen
+  if (!e) { const pl = all('.gxc-sheet button').find(b => /^Play/i.test(b.textContent.trim())); if (pl) { e = pl; why = 'story: Play'; } }
   if (!e) { const o = all('.gxc-btn.go,.gxc-btn,.gxc-scene button,.gxc-sheet button,[class*=gxc] button').filter(b => !b.closest('.gxc-nodes')).filter(b => /^(Next|Continue|Play|Start|Begin|Let|Go|Brew|Ready|Close|OK|Got it|Again|Back to)/i.test(b.textContent.trim()) && !/Back$/.test(b.textContent.trim()))[0]; if (o) { e = o; why = 'story: ' + o.textContent.trim().slice(0, 18); } }
-  if (!e) { const n = all('.gxc-node.a')[0]; if (n && mode === 'story') { e = n; why = 'chapter node'; } }
-  if (!e && startOpen) { const s = mode === 'story' ? first('#start [data-a=story]') : (byText('#start button', /Start the fair/) || first('#start [data-a=start]')); if (s) { e = s; why = 'start'; } }
+  if (!e) { const n = all('.gxc-node.next .gxc-disc,.gxc-node.a')[0]; if (n && mode === 'story') { e = n; why = 'chapter node'; } }
+  if (!e && startOpen && !document.querySelector('.gxc-node')) { const s = mode === 'story' ? first('#start [data-a=story]') : (byText('#start button', /Start the fair/) || first('#start [data-a=start]')); if (s) { e = s; why = 'start'; } }
   if (!e) { const bk = all('button').find(b => /^\s*Back to your cauldron/i.test(b.textContent)); if (bk) { e = bk; why = 'back to my cauldron'; } }
   if (!e) return { wait: 1 };
   const r = e.getBoundingClientRect(); const cx = Math.round(r.left + r.width / 2), cy = Math.round(Math.min(Math.max(r.top + r.height / 2, 2), innerHeight - 2));

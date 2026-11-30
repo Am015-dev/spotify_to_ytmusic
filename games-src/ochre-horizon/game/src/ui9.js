@@ -241,7 +241,7 @@ function genSummary(o) {   // closable, never blocks, hides itself
   var P = G.pl[0], el = $('gsum');
   var parts = OH.RES.map(function (r) { var d = P[r] - o[r]; return d ? '<span><b>' + (d > 0 ? '+' : '') + d + '</b> ' + A.RES[r].name + '</span>' : ''; }).join('');
   el.innerHTML = '<button id="gsX" aria-label="Close summary">×</button><b>Round ' + (G.gen - 1) + ' income</b><div>' + (parts || 'Nothing this time.') + '</div><small>Credits = credit production ' + P.prod.mc + ' + rating ' + P.tr + '</small>';
-  el.classList.add('on'); clearTimeout(FEEL.gsT); FEEL.gsT = setTimeout(function () { el.classList.remove('on'); }, 6000);
+  el.classList.add('on'); clearTimeout(FEEL.gsT); FEEL.gsT = setTimeout(function () { el.classList.remove('on'); }, 3500);
   $('gsX').onclick = function () { el.classList.remove('on'); };
 }
 var feelPlay0 = playEvents;
