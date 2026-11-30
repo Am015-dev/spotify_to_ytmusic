@@ -350,7 +350,13 @@ body.gl:not(.wide) #strips>*{flex:1 1 0;min-width:0}
 body.gl:not(.wide) #actL{font-size:12px;line-height:1.1}
 body.gl:not(.wide) #zoom{flex-direction:row;left:56px;bottom:6px}
 body.gl:not(.wide) #hint{bottom:56px;left:6px;right:6px}
-body.gl:not(.wide) #bw .gxst-q{top:6px;right:58px;height:44px}
+body.gl:not(.wide) #bw .gxst-q{top:auto;bottom:6px;left:206px;right:auto;height:44px}
+body.gl:not(.wide) #strips{align-items:flex-start}
+body.gl:not(.wide) #strips .strip.you{padding:0 0 4px}
+body.gl:not(.wide) #strips .turnrow{padding:0 4px 0 6px}
+body.gl:not(.wide) #strips .sc{height:52px;min-height:52px;padding:4px 4px 4px 8px}
+body.gl:not(.wide) #strips .sub{font-size:12px}
+body.gl:not(.wide) #strips .tr{min-width:34px;padding:0 4px;font-size:18px}
 body.gl:not(.wide) #bHelp{top:6px;right:6px}
 /* bottom bar */
 body.gl #bbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bb) + var(--sb));padding:4px 6px calc(4px + var(--sb));background:linear-gradient(#1c120d,#120b08);border-top:3px solid var(--sun);z-index:20;display:grid;gap:4px;grid-template-columns:132px 1fr;grid-template-rows:48px 60px 48px;grid-template-areas:"corp hand" "res res" "ctr ctr"}
@@ -4127,6 +4133,10 @@ if (Q.get('learn')) setTimeout(function () { try { scStart(Math.max(0, Math.min(
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
