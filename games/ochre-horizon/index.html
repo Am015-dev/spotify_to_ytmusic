@@ -4128,7 +4128,7 @@ if (Q.get('learn')) setTimeout(function () { try { scStart(Math.max(0, Math.min(
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
