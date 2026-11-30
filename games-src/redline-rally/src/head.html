@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column}
 .hasart{background-color:transparent}
 /* ---- title ---- */
-#title{align-items:center;justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#3a2230 0,#171c28 55%,#0c0f16 100%) center/cover no-repeat;overflow:auto}
+#title{align-items:center;justify-content:flex-start;padding:max(16px,var(--sat,env(safe-area-inset-top,0px))) 16px max(16px,var(--sab,env(safe-area-inset-bottom,0px)));background:radial-gradient(ellipse at 50% 20%,#3a2230 0,#171c28 55%,#0c0f16 100%) center/cover no-repeat;overflow:auto}
 #title::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,77,58,.08) 46px 50px);pointer-events:none}
 .tbox{margin:auto;position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;align-items:stretch;background:rgba(14,18,28,.78);border:1px solid #33405a;border-radius:18px;padding:18px}
 .logo{margin:0;text-align:center;font-size:clamp(30px,9vw,46px);line-height:1;color:#fff;text-shadow:0 3px 0 var(--red)}

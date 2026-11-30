@@ -341,7 +341,7 @@ h3{font-size:1.02rem}
 .recent li.story{border-left-color:#c08418;font-style:italic}
 .recent li.quote{font-style:italic}
 .menu{display:grid;gap:8px}.menu .btn{text-align:left;padding-left:24px;padding-right:24px}
-#dkMenuBody{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+#dkMenuBody{padding-bottom:calc(28px + var(--sab,env(safe-area-inset-bottom,0px)))}
 .dk-narrow{display:none!important}
 /* the menu (sound, speed, hints, graphics, Show speed / Test speed, new game) is always there; below 1280px its items leave the bar, which used to overflow and scroll at 768-1279px */
 @media (max-width:1279px){.dk-wide{display:none!important}}
@@ -424,7 +424,7 @@ html.baked[data-gfx="high"] .felt::before{display:block;background:radial-gradie
 html.ph{--ph-bar:44px;--ph-rail:clamp(290px,41vw,340px);--ph-dock:clamp(150px,30dvh,270px);--ph-tb:62dvh}
 html.ph .gx-app{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 /* top bar: status chip + 3 icon buttons (44 px) */
-html.ph .gx-bar{height:calc(var(--ph-bar) + env(safe-area-inset-top,0px));min-height:0;padding:env(safe-area-inset-top,0px) 6px 0;gap:6px;overflow:hidden;align-items:center}
+html.ph .gx-bar{height:calc(var(--ph-bar) + var(--sat,env(safe-area-inset-top,0px)));min-height:0;padding:var(--sat,env(safe-area-inset-top,0px)) 6px 0;gap:6px;overflow:hidden;align-items:center}
 html.ph .gx-bar h1,html.ph .gx-bar .gx-sp,html.ph .gx-bar .gx-lbl,html.ph .gx-bar .dk-wide,html.ph .gx-bar [data-gx="dkOpp"]{display:none!important}
 html.ph .gx-bar .gx-ibtn{min-width:44px;min-height:44px;width:44px;padding:0;border-radius:10px;flex:none}
 html.ph .ph-chip{display:block;flex:1 1 0;min-width:0;font:700 14px/1.2 var(--title);color:var(--cream);text-shadow:0 1px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
@@ -484,20 +484,20 @@ html.ph .toast{font-size:14px}
 html.ph .rec::after{font-size:13px}
 html.ph .btn{min-height:44px}
 html.ph .btn.rec{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 #3a2213,0 0 0 3px #7fd0ff}
-html.ph #prompt .asks{margin:0;box-sizing:border-box;position:fixed;z-index:35;left:0;right:0;bottom:0;max-height:calc(100dvh - var(--ph-tb));overflow:auto;border-radius:14px 14px 0 0;background:var(--paper);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));font-size:15px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+html.ph #prompt .asks{margin:0;box-sizing:border-box;position:fixed;z-index:35;left:0;right:0;bottom:0;max-height:calc(100dvh - var(--ph-tb));overflow:auto;border-radius:14px 14px 0 0;background:var(--paper);padding:10px 12px calc(10px + var(--sab,env(safe-area-inset-bottom,0px)));font-size:15px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
 html.ph #prompt .asks .small{font-size:13px}
 /* portrait grid: bar / chips / (table+mat | action card) */
 html.ph-p .gx-app{grid-template-rows:auto auto minmax(0,1fr)}
 html.ph-p .gx-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--ph-dock)}
-html.ph-p .gx-dock{height:var(--ph-dock)!important;max-height:none!important;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.ph-p .gx-dock{height:var(--ph-dock)!important;max-height:none!important;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 /* landscape grid: board full height on the left; bar + chips + action card in the right rail */
 html.ph-l .gx-app{grid-template-columns:minmax(0,1fr) var(--ph-rail);grid-template-rows:auto auto minmax(0,1fr)}
 html.ph-l .gx-main{display:contents}
-html.ph-l .gx-board{grid-column:1;grid-row:1/4;padding-top:calc(4px + env(safe-area-inset-top,0px))}
+html.ph-l .gx-board{grid-column:1;grid-row:1/4;padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)))}
 html.ph-l .gx-bar{grid-column:2;grid-row:1}
 html.ph-l .phopps{grid-column:2;grid-row:2;flex-wrap:wrap;overflow:hidden;max-height:104px}
 html.ph-l .phc{flex:1 1 calc(50% - 6px);max-width:none}
-html.ph-l .gx-dock{grid-column:2;grid-row:3;height:auto!important;max-height:none!important;min-height:0;border-top:2px solid var(--brass2);border-left:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.ph-l .gx-dock{grid-column:2;grid-row:3;height:auto!important;max-height:none!important;min-height:0;border-top:2px solid var(--brass2);border-left:0;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 /* landscape fight: the two totals sit beside the monster card instead of above it */
 html.ph-l .arena:has(>.vs){--res:34px!important;display:grid;grid-template-columns:auto minmax(0,auto) auto;grid-template-rows:auto auto;column-gap:6px;align-content:center;justify-content:center;align-items:center}
 html.ph-l .arena:has(>.vs) .vs{display:contents}
@@ -512,7 +512,7 @@ html.ph .gx-drawer-head{padding:4px 6px 4px 12px;min-height:48px}
 html.ph .gx-drawer-head h2{font-size:1.05rem}
 html.ph .gx-x{min-width:44px;min-height:44px}
 html.ph-p #dkCard,html.ph-p #dkOpp{top:auto;left:0;right:0;bottom:0;width:auto;height:auto;max-height:calc(100dvh - var(--ph-tb))}
-html.ph-l #dkCard,html.ph-l #dkOpp{top:0;bottom:0;right:0;left:auto;width:var(--ph-rail);height:auto;max-height:none;border-radius:14px 0 0 14px;transform:translateX(105%);padding-bottom:env(safe-area-inset-bottom,0px)}
+html.ph-l #dkCard,html.ph-l #dkOpp{top:0;bottom:0;right:0;left:auto;width:var(--ph-rail);height:auto;max-height:none;border-radius:14px 0 0 14px;transform:translateX(105%);padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 html.ph-l #dkCard.on,html.ph-l #dkOpp.on{transform:none}
 html.ph .gx-drawer-body{padding:8px 10px 12px;font-size:15px}
 html.ph .zgrid{grid-template-columns:auto minmax(0,1fr);gap:10px}
@@ -547,8 +547,8 @@ html.ph .zgrid .opts .rec::after{display:none}
 html.ph .zgrid .opts .rec::before{content:"";width:1.05em;height:1.05em;flex:none;margin-right:4px;background:currentColor;-webkit-mask:var(--bulb) center/contain no-repeat;mask:var(--bulb) center/contain no-repeat}
 html.ph-l #prompt .asks{left:auto;right:0;top:0;bottom:0;width:var(--ph-rail);max-height:none;border-radius:14px 0 0 14px}
 /* real usable heights: primary action rows stay pinned while a dialog / ask panel scrolls */
-html.ph .dlg .acts{position:sticky;bottom:-12px;z-index:2;margin:10px -25px -12px!important;padding:8px 25px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(240,228,200,0),var(--paper) 14px)}
-html.ph #prompt .asks>div:last-child{position:sticky;bottom:calc(-10px - env(safe-area-inset-bottom,0px));padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-10px - env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(240,228,200,0),var(--paper) 12px)}
+html.ph .dlg .acts{position:sticky;bottom:-12px;z-index:2;margin:10px -25px -12px!important;padding:8px 25px calc(10px + var(--sab,env(safe-area-inset-bottom,0px)));background:linear-gradient(rgba(240,228,200,0),var(--paper) 14px)}
+html.ph #prompt .asks>div:last-child{position:sticky;bottom:calc(-10px - var(--sab,env(safe-area-inset-bottom,0px)));padding:8px 0 calc(10px + var(--sab,env(safe-area-inset-bottom,0px)));margin-bottom:calc(-10px - var(--sab,env(safe-area-inset-bottom,0px)));background:linear-gradient(rgba(240,228,200,0),var(--paper) 12px)}
 /* landscape rail on short screens: the action buttons share a row so the hint under them is not cut */
 @media (max-height:420px){html.ph-l #prompt .acts.main{flex-wrap:wrap;gap:6px}html.ph-l #prompt .acts .btn{flex:1 1 calc(50% - 6px);min-width:0;min-height:44px;font-size:14px;padding:4px 6px}html.ph-l #prompt p{margin:1px 0 3px;font-size:14px}}
 /* real usable heights: dialog boxes count their padding/border inside max-height (they overshot the screen by 28 px) */

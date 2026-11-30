@@ -15,7 +15,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .ic { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .ic.ln { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
-#app { position: fixed; inset: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; padding: var(--sat,env(safe-area-inset-top,0px)) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 /* top bar: a strip of marble with the race */
 
 /* board: the mosaic map */
@@ -98,7 +98,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .pile b { font-size: 18px; color: var(--ink); }
 
 /* bottom sheet (market, trade, choices) */
-.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--marble); border-top: 4px solid var(--terra2); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.4); padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); max-height: 70%; overflow-y: auto; transform: translateY(0); transition: transform .22s ease-out; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--marble); border-top: 4px solid var(--terra2); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.4); padding: 8px 10px calc(10px + var(--sab,env(safe-area-inset-bottom,0px))); max-height: 70%; overflow-y: auto; transform: translateY(0); transition: transform .22s ease-out; }
 .sheet[hidden] { display: block; transform: translateY(110%); pointer-events: none; visibility: hidden; }
 .sh-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .sh-head h2 { flex: 1; margin: 0; font-family: var(--serif); font-size: 17px; color: var(--terra2); }
@@ -198,7 +198,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 /* ===== screen v2: the map is the screen; everything else floats on it ===== */
 #app { display: block; padding: 0; }
 .board { position: absolute; inset: 0; }
-.strips { position: fixed; z-index: 12; left: calc(6px + env(safe-area-inset-left)); top: calc(6px + env(safe-area-inset-top)); display: flex; flex-direction: column; gap: 5px; width: 168px; }
+.strips { position: fixed; z-index: 12; left: calc(6px + env(safe-area-inset-left)); top: calc(6px + var(--sat,env(safe-area-inset-top,0px))); display: flex; flex-direction: column; gap: 5px; width: 168px; }
 .strip { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 2px 6px; padding: 5px 8px 5px 6px; min-height: 48px; border-radius: 12px; border: 2px solid var(--grout); background: rgba(43,32,24,.9); color: var(--marble); text-align: left; font-size: 14px; box-shadow: 0 3px 8px rgba(0,0,0,.35); }
 .strip .dot { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--marble); grid-row: 1; }
 .strip .nm { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -208,7 +208,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .strip .cnt .ic { width: 14px; height: 14px; }
 .strip .rc { grid-column: 1 / 4; font-size: 13px; line-height: 1.2; color: var(--gold); white-space: normal; }
 .strip.turn { box-shadow: 0 0 0 3px var(--gold), 0 3px 8px rgba(0,0,0,.35); }
-.hud-r { position: fixed; z-index: 12; right: calc(6px + env(safe-area-inset-right)); top: calc(6px + env(safe-area-inset-top)); display: flex; gap: 6px; }
+.hud-r { position: fixed; z-index: 12; right: calc(6px + env(safe-area-inset-right)); top: calc(6px + var(--sat,env(safe-area-inset-top,0px))); display: flex; gap: 6px; }
 .ib { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--grout); background: var(--marble); color: var(--ink); display: flex; align-items: center; justify-content: center; font: 700 24px var(--serif); box-shadow: 0 3px 8px rgba(0,0,0,.4); padding: 0; }
 .ib .ic { width: 26px; height: 26px; }
 .ib.sm { width: 44px; height: 44px; font-size: 22px; }
@@ -216,11 +216,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .ib.low b { background: var(--gold); color: var(--ink); animation: pop .5s ease-out 2; }
 .ib.glow { box-shadow: 0 0 0 3px var(--gold); }
 .zoom { position: fixed; z-index: 11; right: calc(6px + env(safe-area-inset-right)); top: 66px; display: flex; flex-direction: column; gap: 6px; }
-.ptop { position: fixed; z-index: 12; left: 0; right: 0; top: calc(112px + env(safe-area-inset-top)); display: flex; justify-content: center; gap: 6px; pointer-events: none; padding: 0 64px 0 8px; }
+.ptop { position: fixed; z-index: 12; left: 0; right: 0; top: calc(112px + var(--sat,env(safe-area-inset-top,0px))); display: flex; justify-content: center; gap: 6px; pointer-events: none; padding: 0 64px 0 8px; }
 .ptop > * { pointer-events: auto; }
 #prompt { margin: 0; max-width: 100%; min-height: 44px; display: flex; align-items: center; padding: 6px 16px; border-radius: 22px; background: rgba(251,246,236,.97); border: 2px solid var(--grout); box-shadow: 0 3px 10px rgba(0,0,0,.4); font-size: 16px; font-weight: 700; line-height: 1.15; color: var(--ink); text-align: center; }
 #prompt.wait { color: var(--ink2); font-weight: 600; }
-.dock { position: fixed; z-index: 12; left: 0; right: 0; bottom: 0; padding: 0 6px calc(6px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.dock { position: fixed; z-index: 12; left: 0; right: 0; bottom: 0; padding: 0 6px calc(6px + var(--sab,env(safe-area-inset-bottom,0px))); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
 .dock > * { pointer-events: auto; }
 .prow { display: flex; justify-content: flex-end; align-items: center; gap: 8px; min-height: 56px; pointer-events: none; }
 .prow > * { pointer-events: auto; }
