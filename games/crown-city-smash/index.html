@@ -200,7 +200,7 @@ table.stats tr.win{background:var(--yellow);color:#1a1320}
 .pop.emote{font-size:3rem;-webkit-text-stroke:0;text-shadow:none}
 
 /* v7: phones */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(26,19,32,.18);padding:.4rem 12px calc(.45rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.35rem}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(26,19,32,.18);padding:.4rem 12px calc(.45rem + var(--sab,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:.35rem}
 #dock .dk-t{font:1.05rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:var(--red)}
 #dock .dk-t span{font:800 .8rem Nunito,sans-serif;color:var(--muted,#7b6c80)}
 #dock .dk-d{display:flex;gap:.5rem;overflow-x:auto;padding:4px 4px 6px}
@@ -230,7 +230,7 @@ table.stats tr.win{background:var(--yellow);color:#1a1320}
 :root{--gx-bar-h:52px;--gx-dock-w:clamp(300px,28vw,520px);--gx-bg:#10151c;--gx-bar:#0b1016;--gx-panel:#f4ecd8;--gx-ink:#231a10;--gx-line:rgba(0,0,0,.25);--gx-accent:#e0a948;--gx-shadow:0 20px 60px rgba(0,0,0,.5);--gx-radius:14px}
 html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 .gx-app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--gx-bg)}
-.gx-bar{min-height:var(--gx-bar-h);display:flex;align-items:center;gap:6px;padding:4px 10px;padding-top:calc(4px + env(safe-area-inset-top,0px));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;z-index:6}
+.gx-bar{min-height:var(--gx-bar-h);display:flex;align-items:center;gap:6px;padding:4px 10px;padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative;z-index:6}
 .gx-bar::-webkit-scrollbar{display:none}
 .gx-bar .gx-sp{flex:1 0 8px}
 .gx-main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--gx-dock-w);position:relative}
@@ -250,7 +250,7 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 /* popups */
 .gx-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
 .gx-scrim.on{opacity:1;pointer-events:auto}
-.gx-drawer{position:fixed;z-index:41;top:calc(var(--gx-bar-h) + 8px + env(safe-area-inset-top,0px));right:8px;bottom:8px;width:min(520px,calc(100vw - 16px));display:flex;flex-direction:column;background:var(--gx-panel);color:var(--gx-ink);border-radius:var(--gx-radius);box-shadow:var(--gx-shadow);padding:31px;transform:translateX(calc(100% + 16px));transition:transform .22s ease;visibility:hidden}
+.gx-drawer{position:fixed;z-index:41;top:calc(var(--gx-bar-h) + 8px + var(--sat,env(safe-area-inset-top,0px)));right:8px;bottom:8px;width:min(520px,calc(100vw - 16px));display:flex;flex-direction:column;background:var(--gx-panel);color:var(--gx-ink);border-radius:var(--gx-radius);box-shadow:var(--gx-shadow);padding:31px;transform:translateX(calc(100% + 16px));transition:transform .22s ease;visibility:hidden}
 .gx-drawer.on{transform:none;visibility:visible}
 .gx-drawer.wide{width:min(980px,calc(100vw - 16px))}
 .gx-drawer-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--gx-line);flex:0 0 auto}
@@ -262,13 +262,13 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 @media (max-width:719px),(max-width:999px) and (orientation:portrait){
   .gx-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .gx-app.gx-dock-min .gx-main{grid-template-columns:minmax(0,1fr)}
-  .gx-dock{max-height:var(--gx-sheet-h,40dvh);border-radius:var(--gx-radius) var(--gx-radius) 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .gx-dock{max-height:var(--gx-sheet-h,40dvh);border-radius:var(--gx-radius) var(--gx-radius) 0 0;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
   .gx-app.gx-sheet-full .gx-dock{max-height:78dvh}
   .gx-app.gx-dock-min .gx-dock{visibility:visible;max-height:none}
   .gx-app.gx-dock-min .gx-dock-body{display:none}
   .gx-reopen{display:none!important}
   .gx-grab{display:block;width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.35;margin:0 auto}
-  .gx-drawer{top:auto;left:0;right:0;bottom:0;width:auto;max-height:88dvh;height:88dvh;border-radius:var(--gx-radius) var(--gx-radius) 0 0;transform:translateY(100%);padding-bottom:calc(31px + env(safe-area-inset-bottom,0px))}
+  .gx-drawer{top:auto;left:0;right:0;bottom:0;width:auto;max-height:88dvh;height:88dvh;border-radius:var(--gx-radius) var(--gx-radius) 0 0;transform:translateY(100%);padding-bottom:calc(31px + var(--sab,env(safe-area-inset-bottom,0px)))}
   .gx-drawer.wide{width:auto}
   .gx-hide-narrow{display:none!important}
 }
@@ -816,7 +816,7 @@ html.ph .pchip em{display:inline-block}
 html.ph .die.bfroll{animation:bfTumble var(--land,.6s) cubic-bezier(.3,.6,.4,1.15) both}
 html.ph .die.bfroll svg{animation:bfFace var(--land,.6s) steps(1,end) both;animation-delay:inherit}
 @keyframes bfTumble{0%{transform:translateY(-28px) rotate(-560deg) scale(.55)}55%{transform:translateY(-8px) rotate(-120deg) scale(.96)}82%{transform:translateY(2px) rotate(8deg) scale(1)}100%{transform:none}}   /* W467: the tumble stays inside its own cell, so a rolling die never covers its neighbour */
-@keyframes bfFace{0%{opacity:.15}80%{opacity:.15}81%{opacity:1}100%{opacity:1}}
+@keyframes bfFace{0%{opacity:1}100%{opacity:1}}   /* W742: a rolling die always shows its face symbol */
 @media (prefers-reduced-motion:reduce){html.ph .die.bfroll,html.ph .die.bfroll svg,html.ph .bm,html.ph .bm.hit{animation:none}}
 /* the ghost finger */
 #bfinger{position:fixed;left:-100px;top:-100px;z-index:59;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s,left .35s,top .35s}
@@ -1371,7 +1371,7 @@ html.sk .gx-dock #prompt.box,html.sk .gx-dock #youbox.box{border-image-width:12p
   --gxc-font:inherit;--gxc-head:inherit}
 .gxc{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;color:var(--gxc-ink);font-family:var(--gxc-font);
   background:radial-gradient(120% 70% at 50% 0%,#3a2a1c 0%,var(--gxc-bg) 70%);overflow:hidden;
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  padding:var(--sat,env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) var(--sab,env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
 .gxc[hidden]{display:none}
 .gxc *{box-sizing:border-box}
 .gxc button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1445,7 +1445,7 @@ html.sk .gx-dock #prompt.box,html.sk .gx-dock #youbox.box{border-image-width:12p
 .gxc-stars.big .gxc-st.on:nth-child(2){animation-delay:.25s}.gxc-stars.big .gxc-st.on:nth-child(3){animation-delay:.5s}
 @keyframes gxc-pop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
 /* sheets and toasts sit over the map */
-.gxc-sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:88%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;z-index:5;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
+.gxc-sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:88%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;z-index:5;padding:16px 16px calc(16px + var(--sab,env(safe-area-inset-bottom,0px)));
   background:linear-gradient(#f6e9cb,var(--gxc-paper));border-radius:var(--gxc-radius) var(--gxc-radius) 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:gxc-up .22s ease-out}
 @keyframes gxc-up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
 .gxc-sheet h3{margin:0 0 4px;font-family:var(--gxc-head);font-size:21px;line-height:1.15}
@@ -1462,7 +1462,7 @@ html.sk .gx-dock #prompt.box,html.sk .gx-dock #youbox.box{border-image-width:12p
 .gxc-slist i{font-style:normal;font-size:18px;color:rgba(60,38,14,.25)}
 .gxc-slist li.on i{color:var(--gxc-gold);text-shadow:0 1px 0 #9c6a12}
 .gxc-rw{list-style:none;padding:0;margin:8px 0}.gxc-rw li{padding:6px 0;border-bottom:1px solid var(--gxc-line)}
-.gxc-toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;background:rgba(30,20,10,.92);color:#fbefd6;padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
+.gxc-toast{position:absolute;left:50%;bottom:calc(24px + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);z-index:9;background:rgba(30,20,10,.92);color:#fbefd6;padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
 /* ---- story scene ---- */
 .gxc-scene,.gxc-boss,.gxc-res{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 16px;border-radius:var(--gxc-radius);
   background:linear-gradient(#f6e9cb,var(--gxc-paper));box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 30px rgba(140,95,40,.25);max-height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;max-width:100%}
@@ -1522,7 +1522,7 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
 .ccclip:not(.on){pointer-events:none} /* invisible until the video plays: never block the page */
 .ccclip.on{opacity:1}
 .ccclip video{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#0b0618}
-.ccclip-skip{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;font:600 13px system-ui,sans-serif;pointer-events:none}
+.ccclip-skip{position:absolute;left:50%;bottom:calc(14px + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;font:600 13px system-ui,sans-serif;pointer-events:none}
 
 .ccclip-ban{position:absolute;left:0;right:0;top:16%;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;animation:ccSlam .4s cubic-bezier(.2,1.6,.4,1) both;transform-origin:center}
 .ccclip-ban i{font:400 20px/1 Bangers,Impact,sans-serif;letter-spacing:.3em;color:#fff;background:#e63946;padding:3px 14px 3px 18px;border-radius:6px;box-shadow:0 3px 0 #7a1020}
@@ -1696,6 +1696,16 @@ html.ph .bfintro .you img.mface{width:64px;height:64px;flex:none;object-fit:cont
 .gxst-q{min-height:44px;padding:0 12px;font-weight:700;cursor:pointer}
 .gxst-q.gxst-qfix{position:fixed;left:8px;bottom:8px;z-index:var(--gxst-z);border-radius:22px;background:var(--gxst-head);color:var(--gxst-on);border:2px solid var(--gxst-on)}
 @media (prefers-reduced-motion:reduce){.gxst-ring{animation:none;opacity:1}}
+
+/* phoneSlot (function/selector form): card inside a rect the game keeps free: compact, header/footer fixed, middle scrolls */
+.gxst-card.gxst-inslot{display:flex;flex-direction:column;overflow:hidden}
+.gxst-inslot .gxst-hd,.gxst-inslot .gxst-ft{flex:none}
+.gxst-inslot .gxst-ib{width:36px;height:34px;font-size:22px}
+.gxst-inslot .gxst-say,.gxst-inslot .gxst-goal{margin:6px 10px 2px;font-size:15px;overflow:auto;flex:0 1 auto;min-height:0}
+.gxst-inslot .gxst-hint,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-rule{margin:2px 10px;font-size:13px;overflow:auto;flex:0 1 auto;min-height:0}
+.gxst-inslot .gxst-stars{margin:4px 10px 0;font-size:20px}
+.gxst-inslot .gxst-ft{padding:4px 8px 6px}
+.gxst-inslot .gxst-btn{min-height:38px;padding:0 12px}
 
 /* Playable pass (W386): dice words, turn banner, steadier chips, readable lines. Every rule is additive. */
 .die[data-lab]::after{content:attr(data-lab);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:1px 6px 2px;border-radius:7px;background:#1a1320;color:#fff;font:900 13px/14px Nunito,sans-serif;letter-spacing:.04em;white-space:nowrap;pointer-events:none;z-index:2}
@@ -2702,8 +2712,15 @@ const GX={key:'gx',open:null,
     if (p) { w = p.offsetWidth || w; h = p.offsetHeight || h; var cs = getComputedStyle(p); s = cs.paddingTop + cs.paddingRight + cs.paddingBottom + cs.paddingLeft; }
     return { w: w, h: h, safe: s, key: w + 'x' + h + '|' + s };
   }
+  // Keep only the part of each safe-area inset the viewport really reaches (page may sit below the status bar): sets --sat/--sab on <html>.
+  function fixInsets(m) {
+    var q = m.safe.match(/[\d.]+/g) || [], t = +q[0] || 0, b = +q[2] || 0, long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
+    var out = Math.max(0, (innerWidth > innerHeight ? short : long) - innerHeight), st = document.documentElement.style;
+    st.setProperty('--sat', Math.max(0, t - out) + 'px'); st.setProperty('--sab', Math.max(0, b - Math.max(0, out - t)) + 'px');
+  }
   function run(force) {
     var m = measure(); if (!force && m.key === key) return; key = m.key;
+    try { fixInsets(m); } catch (e) { console.error(e); }
     fns.forEach(function (f) { try { f(m); } catch (e) { console.error(e); } });
   }
   function kick() { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); t1 = setTimeout(function () { run(); }, 40); t2 = setTimeout(function () { run(); }, 120); t3 = setTimeout(function () { run(); }, 420); }
@@ -3398,7 +3415,7 @@ const GX={key:'gx',open:null,
 // small, stacked position with ONE objective; the player makes real moves and learns the rule from the consequence. A floating
 // objective card never dims and never blocks taps. Needs gx-scenario-tutor.css. ES5, no dependencies. Docs: shell/GXST.md.
 // (Global is GXST because GXS is already the ?scn= test registry in gx-scenario.js.)
-//   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}, keepPlace?:bool})   GXST.picker() GXST.start(id) GXST.retry()
+//   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}|fn()->rect|selector, keepPlace?:bool, goalAlways?:bool})   GXST.picker() GXST.start(id) GXST.retry()
 //   GXST.next() GXST.hint() GXST.close() GXST.state()      events: window 'gxst' CustomEvent, detail.type =
 //   picker | start | hint | win | fail | retry | close
 //   scenario: {id, title, rule, goal, setup(), success()->bool, fail()->false|'message', par?, moves?()->n, hints:[nudge, {say, target}],
@@ -3430,6 +3447,30 @@ const GX={key:'gx',open:null,
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
+    setTimeout(qCheck, 50);
+  }
+  // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
+  // that covers the fewest buttons, so it never hides the game's own controls
+  var QSEL = 'button,a,[role=button],[onclick],[tabindex],input,select,summary,.card,[data-c],[data-id],.chip,[class*=chip],#instr,#say,#status,.dock';
+  function qOver(r) {   // does the in-bar button sit on top of another control or chip?
+    var bs = D.querySelectorAll(QSEL), i, b; for (i = 0; i < bs.length; i++) { if (bs[i] === Q || bs[i].contains(Q) || Q.contains(bs[i])) continue; b = vis(bs[i]); if (b && hit(r, { left: b.left + 2, top: b.top + 2, right: b.right - 2, bottom: b.bottom - 2 })) return true; } return false;
+  }
+  function qCheck() {
+    if (!Q || !D.body.contains(Q)) return;
+    if (Q.className.indexOf('gxst-qfix') < 0) {
+      var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
+      Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
+    }
+    var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
+    for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
+    var wr = W && vis(W); if (wr) rs.push(wr);
+    (C.keepClear || []).forEach(function (sel) { var a; try { a = D.querySelectorAll(sel); } catch (e) { a = []; } for (var j = 0; j < a.length; j++) { if (a[j] === Q || a[j].contains(Q)) continue; var kr = vis(a[j]); if (kr) rs.push(kr); } });
+    var cs = [[8, vh - h - 8], [vw - w - 8, vh - h - 8], [vw - w - 8, 8], [8, 8], [vw / 2 - w / 2, vh - h - 8], [vw / 2 - w / 2, 8], [vw - w - 8, 76], [8, 76], [vw / 2 - w / 2, 76]], best = null;
+    function cost(c) { var b = { left: c[0], top: c[1], right: c[0] + w, bottom: c[1] + h }, n = 0; for (var k = 0; k < rs.length; k++) if (hit(b, rs[k])) n++; return n; }
+    var cur = Q.getAttribute('data-pos'), cc = cur ? JSON.parse(cur) : null;
+    if (cc && cost(cc) === 0) return;
+    for (i = 0; i < cs.length; i++) { var v = cost(cs[i]) + i * 0.01; if (!best || v < best.v) best = { v: v, c: cs[i] }; }
+    Q.setAttribute('data-pos', JSON.stringify(best.c)); Q.style.left = Math.round(best.c[0]) + 'px'; Q.style.top = Math.round(best.c[1]) + 'px'; Q.style.bottom = 'auto';
   }
   // ------------------------------------------------------------ the card: picker | play | win | fail
   function render() {
@@ -3462,12 +3503,14 @@ const GX={key:'gx',open:null,
       ft.appendChild(hb); ft.appendChild(mk('span', 'gxst-sp'));
       ft.appendChild(btn('gxst-btn', 'Restart', null, function () { GXST.retry(); }));
     } else if (S.phase === 'win') {
+      if (C.goalAlways) W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
       W.appendChild(mk('p', 'gxst-stars', starTxt(S.stars)));
       W.appendChild(mk('p', 'gxst-say', s.debrief));
       W.appendChild(mk('p', 'gxst-rule', 'Rule: ' + s.rule));
       ft.appendChild(btn('gxst-btn', 'Retry', null, function () { GXST.retry(); })); ft.appendChild(mk('span', 'gxst-sp'));
       ft.appendChild(btn('gxst-btn pri', S.i < C.scenarios.length - 1 ? 'Next lesson' : 'All lessons', null, function () { GXST.next(); }));
     } else if (S.phase === 'fail') {
+      if (C.goalAlways) W.appendChild(mk('p', 'gxst-goal', txt(s.goal)));
       W.appendChild(mk('p', 'gxst-say', 'Not quite.'));
       W.appendChild(mk('p', 'gxst-msg', S.msg));
       ft.appendChild(btn('gxst-btn', 'Lessons', null, function () { GXST.picker(); })); ft.appendChild(mk('span', 'gxst-sp'));
@@ -3479,17 +3522,24 @@ const GX={key:'gx',open:null,
   function hintTarget() { var s = cur(); if (!s || S.phase !== 'play' || S.hint < 2) return null; var h = s.hints[S.hint - 1]; return h && typeof h === 'object' ? vis(find(h.target)) : null; }
   // keep the card off the hinted target and the keepClear areas; a dragged position is kept unless it covers the hinted target
   function place() {
-    if (!W) return; var vw = innerWidth, vh = innerHeight, bw = W.offsetWidth, bh = W.offsetHeight, t = hintTarget(), av = [];
+    if (!W) return;
+    // phoneSlot as a function (any width; return null to opt out) or selector string (narrow screens < 700px only): it gives the rect the game keeps free; the card lives inside it, compact, body scrolls; never over the game
+    var ps0 = C.phoneSlot, slot = typeof ps0 === 'function' ? call(ps0, null) : typeof ps0 === 'string' && innerWidth < 700 ? vis(find(ps0)) : null;
+    if (slot && slot.width == null) { slot.width = slot.right - slot.left; slot.height = slot.bottom - slot.top; }
+    if (slot && slot.width > 2 && slot.height > 2) { W.classList.add('gxst-inslot'); W.style.width = Math.round(slot.width) + 'px'; W.style.maxHeight = Math.round(slot.height) + 'px'; return put([slot.left, slot.top]); }
+    W.classList.remove('gxst-inslot'); W.style.maxHeight = ''; W.style.width = '';
+    var vw = innerWidth, vh = innerHeight, bw = W.offsetWidth, bh = W.offsetHeight, t = hintTarget(), av = [];
+    if (Q && Q.className.indexOf('gxst-qfix') >= 0) { var qr = vis(Q); if (qr) av.push(qr); }
     (C.keepClear || []).forEach(function (sel) { var a; try { a = D.querySelectorAll(sel); } catch (e) { a = []; } for (var i = 0; i < a.length; i++) { var r = vis(a[i]); if (r) av.push(r); } });
     function clamp(p) { return [Math.max(4, Math.min(vw - bw - 4, p[0])), Math.max(4, Math.min(vh - bh - 4, p[1]))]; }
     function box(p) { return { left: p[0], top: p[1], right: p[0] + bw, bottom: p[1] + bh }; }
     function cost(p) { var b = box(p), c = t && hit(b, t) ? 1e6 : 0; av.forEach(function (r) { var x = Math.min(b.right, r.right) - Math.max(b.left, r.left), y = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top); if (x > 0 && y > 0) c += x * y; }); return c; }
-    if (S.pos && !(S.min && C.phoneSlot && vw < 600)) { var q = clamp(S.pos); if (!(t && hit(box(q), t))) return put(q); }
+    if (S.pos && !(S.min && C.phoneSlot && typeof C.phoneSlot === 'object' && vw < 600)) { var q = clamp(S.pos); if (!(t && hit(box(q), t))) return put(q); }
     var top = 4, bar = $('.gx-bar'); if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 90) top = br.bottom + 6; }
     var sp = [[8, top], [vw - bw - 8, top], [vw - bw - 8, vh - bh - 8], [8, vh - bh - 8]];
     av.concat(t ? [t] : []).forEach(function (r) { sp.push([8, r.bottom + 6], [vw - bw - 8, r.bottom + 6], [8, r.top - bh - 6], [r.right + 6, r.top]); });
     var best = null; sp.forEach(function (p, i) { p = clamp(p); var c = cost(p) + i * 0.01; if (!best || c < best.c) best = { p: p, c: c }; });
-    if (S.min && C.phoneSlot && vw < 600) {   // phone chip: keep the card's own spot when it is clear (no jump on open); else the chip gets a band just under phoneSlot.after or just above phoneSlot.before, never over phoneSlot.avoid items or the dock
+    if (S.min && C.phoneSlot && typeof C.phoneSlot === 'object' && vw < 600) {   // phone chip: keep the card's own spot when it is clear (no jump on open); else the chip gets a band just under phoneSlot.after or just above phoneSlot.before, never over phoneSlot.avoid items or the dock
       var ps = C.phoneSlot, an = vis($(ps.after)), bf = vis($(ps.before)), ob = [], cs = [best.p];
       (ps.avoid || []).forEach(function (sel) { var a; try { a = D.querySelectorAll(sel); } catch (e) { a = []; } for (var i = 0; i < a.length; i++) { var r = vis(a[i]); if (r) ob.push(r); } });
       if (an) cs.push([8, an.bottom + 4]); if (bf) cs.push([8, bf.top - bh - 6]);
@@ -3523,6 +3573,7 @@ const GX={key:'gx',open:null,
     }
     if (!drag) place(); ring();
   }
+  function tickAll() { loop(); qCheck(); }
   function begin(i, how) {
     S.i = i; S.phase = 'play'; S.hint = 0; S.msg = ''; S.stars = 0; S.open = true; S.min = false; S.live = false;
     var s = cur(), tok = ++S.tok; render();
@@ -3533,7 +3584,8 @@ const GX={key:'gx',open:null,
   window.GXST = {
     init: function (cfg) {
       C = cfg; var o = load(); S = { open: false, phase: 'picker', i: -1, hint: 0, best: o.best || {}, pos: o.pos || null, min: false, live: false, tok: 0, msg: '', stars: 0 };
-      qBtn(); if (!tick) { tick = setInterval(loop, 250); addEventListener('resize', function () { if (S && S.open) render(); }); }
+      qBtn(); if (!tick) { tick = setInterval(tickAll, 250); addEventListener('resize', function () { if (S && S.open) render(); }); }
+      if (/[?&]lessons=1/.test(location.search)) setTimeout(function () { if (S && !S.open) GXST.picker(); }, 0);   // ?lessons=1 opens the picker in every game
       return GXST;
     },
     picker: function () { if (!C) return; qBtn(); S.open = true; S.phase = 'picker'; S.min = false; S.tok++; S.live = false; render(); emit('picker', {}); },
@@ -3542,6 +3594,7 @@ const GX={key:'gx',open:null,
     next: function () { if (S.i < C.scenarios.length - 1) begin(S.i + 1, 'start'); else GXST.picker(); },
     hint: function () { var s = cur(); if (!s || S.phase !== 'play' || S.hint >= s.hints.length) return; S.hint++; render(); ring(); emit('hint', { id: s.id, level: S.hint }); },
     close: function () { if (!S || !S.open) return; S.open = false; S.live = false; S.tok++; render(); emit('close', {}); },
+    place: function () { if (S && S.open && !drag) place(); },   // opt-in: a game calls this when its layout changes
     active: function () { var s = S && S.open && S.phase !== 'picker' ? cur() : null; return s; },
     state: function () {
       if (!S) return null; var s = cur(), wr = W && vis(W), tr = hintTarget();
@@ -3739,13 +3792,13 @@ const GX={key:'gx',open:null,
     ['game', 'title'].forEach(function (k) { if (!data[k]) add('missing ' + k); });
     var cast = data.cast || {}, twists = {}, ids = {};
     (data.twists || []).forEach(function (t) { if (!t.id || !t.how) add('twist without id/how'); twists[t.id] = t; });
-    if (!data.acts || data.acts.length !== 3) add('needs 3 acts');
+    if (!data.acts || data.acts.length < 3 || data.acts.length > 4) add('needs 3 or 4 acts');
     var ch = data.chapters || [];
-    if (ch.length < 9 || ch.length > 10) add('needs 9 or 10 chapters (has ' + ch.length + ')');
+    if (ch.length < 9 || ch.length > (data.acts && data.acts.length === 4 ? 16 : 10)) add('needs 9-10 chapters (9-16 with a 4th act; has ' + ch.length + ')');
     ch.forEach(function (c, i) {
       var at = 'chapter ' + (c.id || i) + ': ';
       if (!c.id) add(at + 'no id'); else if (ids[c.id]) add(at + 'duplicate id'); ids[c.id] = 1;
-      if ([1, 2, 3].indexOf(c.act) < 0) add(at + 'act must be 1-3');
+      if ([1, 2, 3, 4].indexOf(c.act) < 0 || c.act > (data.acts || []).length) add(at + 'act must be 1-' + (data.acts || []).length);
       if (i && c.act < ch[i - 1].act) add(at + 'acts out of order');
       if (!c.title) add(at + 'no title');
       var intro = c.intro || [], outro = c.outro || [];
@@ -3762,13 +3815,13 @@ const GX={key:'gx',open:null,
       if (!c.stars || c.stars.length !== 3) add(at + 'needs exactly 3 stars');
       else c.stars.forEach(function (s) { if (!s.text || !s.test) add(at + 'star needs text and test'); });
       if (c.twist) { if (!twists[c.twist.id]) add(at + 'twist ' + c.twist.id + ' not in the twists menu'); if (!c.twist.text) add(at + 'twist needs text'); }
-      if (c.act === 3 && c.boss && !c.twist) add(at + 'act 3 boss needs a twist');
+      if (c.act >= 3 && c.boss && !c.twist) add(at + 'act 3 boss needs a twist');
       if (c.act === 1 && c.hints !== true) add(at + 'act 1 needs hints:true');
       if (!c.easier) add(at + 'no easier block');
       (c.unlock || []).forEach(function (u) { if (UNLOCKS.indexOf(u.type) < 0) add(at + 'unknown unlock type ' + u.type); if (!u.text) add(at + 'unlock needs text'); });
       if (!c.setup || typeof c.setup !== 'object') add(at + 'setup must be an object');
     });
-    [1, 2, 3].forEach(function (a) {
+    (data.acts || []).map(function (x, i) { return i + 1; }).forEach(function (a) {
       var inAct = ch.filter(function (c) { return c.act === a; });
       if (!inAct.length) return add('act ' + a + ' has no chapters');
       if (!inAct[inAct.length - 1].boss) add('act ' + a + ' must end with a boss');
@@ -5746,7 +5799,7 @@ function faceSVG(f){const s=`stroke="${INK}" stroke-width="5" stroke-linejoin="r
   if(f==='FW')return `<svg viewBox="0 0 60 60"><path d="M6 24 Q16 14 26 24 T46 24 T56 24 M6 38 Q16 28 26 38 T46 38 T56 38" fill="none" stroke="#3a86ff" stroke-width="6" stroke-linecap="round"/></svg>`;
   if(f==='FS')return `<svg viewBox="0 0 60 60"><path d="M12 48 C4 38 22 34 30 38 C40 42 54 36 46 26 C40 18 24 26 22 16 C20 8 34 6 40 10" fill="none" stroke="#1a1320" stroke-width="9" stroke-linecap="round"/><path d="M12 48 C4 38 22 34 30 38 C40 42 54 36 46 26 C40 18 24 26 22 16 C20 8 34 6 40 10" fill="none" stroke="#7ee04c" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="10" r="3" fill="#e63946"/></svg>`;
   if(f==='FA')return `<svg viewBox="0 0 60 60"><ellipse cx="30" cy="16" rx="9" ry="11" fill="none" stroke="#f4a300" stroke-width="7"/><path d="M30 26 V56 M14 30 H46" stroke="#f4a300" stroke-width="8" stroke-linecap="round"/><ellipse cx="30" cy="16" rx="9" ry="11" fill="none" stroke="${INK}" stroke-width="2"/></svg>`;
-  if('123'.includes(f))return `<svg viewBox="0 0 60 60"><text x="30" y="47" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="46" fill="#2a1650" stroke="#ffd23f" stroke-width="3" paint-order="stroke" stroke-linejoin="round" transform="translate(-2,-2)">${f}</text></svg>`;
+  if('123'.includes(f))return `<svg viewBox="0 0 60 60"><path d="M30 3 L37 20 L56 21 L42 33 L47 52 L30 42 L13 52 L18 33 L4 21 L23 20 Z" fill="#ffd23f" stroke="#1a1320" stroke-width="3" stroke-linejoin="round"/><text x="30" y="40" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#2a1650" stroke="#fff3cf" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round">${f}</text></svg>`;
   if(f==='E')return `<svg viewBox="0 0 60 60"><path d="M36 4 L14 34 H28 L22 56 L48 22 H33 Z" fill="${INK}" transform="translate(2,2)"/><path d="M34 4 L12 34 H27 L22 56 L48 22 H32 Z" fill="#2ec27e" ${s}/><path d="M30 10 L20 26" stroke="#b9ffd8" stroke-width="3" stroke-linecap="round"/></svg>`;
   if(f==='H')return `<svg viewBox="0 0 60 60"><path d="M30 52 C8 36 4 24 10 15 C16 6 27 8 30 17 C33 8 44 6 50 15 C56 24 52 36 30 52 Z" fill="#e63946" ${s}/><path d="M15 18 C17 13 22 12 25 15" fill="none" stroke="#ffc2c7" stroke-width="3.5" stroke-linecap="round"/></svg>`;
   return `<svg viewBox="0 0 60 60"><g fill="none" ${s} stroke-width="7"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g><g fill="none" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"><path d="M14 10 C22 22 22 38 12 52"/><path d="M29 6 C37 20 37 38 28 54"/><path d="M44 10 C52 22 52 38 42 52"/></g></svg>`}
@@ -5850,7 +5903,7 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
   for(let k=0;k<16;k++){const a=k*Math.PI/8;s+=`<path d="M465 230 L${465+Math.cos(a)*900} ${230+Math.sin(a)*900} L${465+Math.cos(a+.12)*900} ${230+Math.sin(a+.12)*900} Z" fill="#fff" opacity=".13"/>`}
   s+=`<rect width="1000" height="640" fill="url(#ht)"/>${clouds()}${skyline()}<rect x="0" y="380" width="1000" height="260" fill="#3b2447"/><rect x="0" y="380" width="1000" height="260" fill="url(#ht)"/><path d="M0 384 H1000" stroke="#ffd23f" stroke-width="3" stroke-dasharray="18 14" opacity=".6"/>`;
   const act=cur();
-  s+=`<g><rect x="306" y="102" width="330" height="270" rx="16" fill="${INK}"/><rect x="300" y="96" width="330" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/><rect x="300" y="96" width="330" height="270" rx="16" fill="url(#ht)"/>
+  s+=`<g class="ph-dn"><rect x="306" y="102" width="330" height="270" rx="16" fill="${INK}"/><rect x="300" y="96" width="330" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/><rect x="300" y="96" width="330" height="270" rx="16" fill="url(#ht)"/>
    <path d="M318 350 L318 318 L612 318 L612 350" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="8 6"/>
    <g transform="translate(465,96) rotate(-2)"><rect x="-96" y="-22" width="192" height="40" rx="8" fill="#e63946" stroke="${INK}" stroke-width="4"/><text x="0" y="10" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#ffd23f" stroke="${INK}" stroke-width="3" paint-order="stroke" letter-spacing="2">DOWNTOWN</text></g>`;
   if(G.city>=0){const o=P(G.city);s+=`${burst(465,240,96,'url(#glow)')}<g transform="translate(465,240) scale(1.25)">${monArt(o.m)}</g>
@@ -5858,13 +5911,13 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
      <text x="465" y="352" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="${INK}">${esc(mname(o))} rules the city</text>`}
   else s+=`<text x="465" y="225" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="${INK}" opacity=".55">EMPTY!</text><text x="465" y="258" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="16" fill="${INK}" opacity=".6">The next monster to finish rolling must move in</text>`;
   s+=`<text x="465" y="134" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="${INK}" opacity=".85">+1★ going in · +2★ each turn · no healing</text></g>`;
-  s+=`<g><rect x="666" y="156" width="310" height="216" rx="16" fill="${INK}"/><rect x="660" y="150" width="310" height="216" rx="16" fill="${G.bayOn?'#3aa6d9':'#8aa6b5'}" stroke="${INK}" stroke-width="5"/><rect x="660" y="150" width="310" height="216" rx="16" fill="url(#waves)"/>
+  s+=`<g class="ph-bay"><rect x="666" y="156" width="310" height="216" rx="16" fill="${INK}"/><rect x="660" y="150" width="310" height="216" rx="16" fill="${G.bayOn?'#3aa6d9':'#8aa6b5'}" stroke="${INK}" stroke-width="5"/><rect x="660" y="150" width="310" height="216" rx="16" fill="url(#waves)"/>
    <g transform="translate(815,150) rotate(2)"><rect x="-70" y="-20" width="140" height="36" rx="8" fill="#3a86ff" stroke="${INK}" stroke-width="4"/><text x="0" y="9" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke" letter-spacing="2">HARBOR</text></g>`;
   if(G.bayOn&&G.bay>=0){const o=P(G.bay);s+=`<g transform="translate(815,258)">${monArt(o.m)}</g><text x="815" y="354" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">${esc(mname(o))} holds the harbor</text>`}
   else s+=`<text x="815" y="258" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">${G.bayOn?'EMPTY':'CLOSED'}</text><text x="815" y="284" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff">${G.bayOn?'Counts as the city too':'Opens with 5–6 monsters'}</text>`;
   s+=`</g>`;
   // round + dice panel
-  s+=`<g><rect x="36" y="102" width="245" height="270" rx="16" fill="${INK}"/><rect x="30" y="96" width="245" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/>
+  s+=`<g class="ph-rnd"><rect x="36" y="102" width="245" height="270" rx="16" fill="${INK}"/><rect x="30" y="96" width="245" height="270" rx="16" fill="#fff3cf" stroke="${INK}" stroke-width="5"/>
    <text x="152" y="132" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="28" fill="#e63946" stroke="${INK}" stroke-width="1.2" letter-spacing="1">ROUND ${G.turn}</text>
    <g transform="translate(78,190) scale(.62)">${monArt(act.m)}</g>
    <text x="118" y="176" font-family="Bangers,Impact,sans-serif" font-size="22" fill="${INK}">${esc(mname(act))}</text>
@@ -5907,6 +5960,18 @@ function mapPlates(svg){if(!svg||!svg.getBBox)return;const lum=c=>{const m=Strin
     r.setAttribute('class','wplate');r.setAttribute('x',b.x-4);r.setAttribute('y',b.y-2);r.setAttribute('width',b.width+8);r.setAttribute('height',b.height+4);r.setAttribute('rx',4);
     r.setAttribute('fill',light?'#000':'#fff');const tr=t.getAttribute('transform');if(tr)r.setAttribute('transform',tr);t.parentNode.insertBefore(r,t)}}
 {const _rm=renderMap;renderMap=function(){_rm.apply(this,arguments);try{const svg=document.getElementById('map');if(svg&&getComputedStyle(svg).display!=='none')mapPlates(svg)}catch(e){}}}
+
+/* W742: on a phone the city is the board. The cards are packed into a 600x600 box (about 1.7x the old size) instead of floating in the middle of a 1000-wide sky. */
+{const _rp=renderMap;renderMap=function(){_rp.apply(this,arguments);try{const svg=document.getElementById('map');if(!svg||!G)return;
+  const ph=typeof phOn==='function'&&phOn();svg.setAttribute('viewBox',ph?'0 -58 600 650':'0 0 1000 640');svg.setAttribute('preserveAspectRatio',ph?'xMidYMin meet':'xMidYMid meet');
+  if(!ph||G.winner)return;const bb=g=>g.getBBox();const rnd=svg.querySelector('.ph-rnd'),down=svg.querySelector('.ph-dn'),bay=svg.querySelector('.ph-bay');if(!rnd||!down||!bay)return;
+  down.setAttribute('transform','translate(-170 -74) scale(1.15)');
+  const rw=document.createElementNS('http://www.w3.org/2000/svg','g');rw.setAttribute('transform','translate(-2 20) scale(.62)');rnd.parentNode.insertBefore(rw,rnd);rw.appendChild(rnd);
+  if(G.bayOn)bay.setAttribute('transform','translate(-300 -35) scale(.5)');else bay.style.display='none';
+  const seats=[...svg.querySelectorAll('g.seat')];if(!seats.length)return;let x0=1e9,x1=-1e9;seats.forEach(g=>{const b=bb(g);x0=Math.min(x0,b.x);x1=Math.max(x1,b.x+b.width)});
+  const sc=Math.min(.9,584/(x1-x0));const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('transform',`translate(${300-sc*(x0+x1)/2} ${362-sc*392}) scale(${sc})`);
+  seats[0].parentNode.insertBefore(w,seats[0]);seats.forEach(g=>w.appendChild(g));
+ }catch(e){}}}
 
 </script>
 <script>
@@ -9337,7 +9402,7 @@ tutMenus();
 })();
 
 </script>
-<script>window.GXLAB_CSS="/* GX LAB (test mode only; every rule is under #gxlab-* / .gxl-*, so the page is untouched when test mode is off) */\n#gxlab-bar{position:fixed;z-index:2147483640;top:max(2px,env(safe-area-inset-top));left:2px;display:flex;gap:3px;align-items:center;max-width:calc(100vw - 4px);font:700 12px/1 system-ui,-apple-system,sans-serif}\n#gxlab-bar.r{left:auto;right:2px;flex-direction:row-reverse}\n#gxlab-bar button,.gxl-panel button{font:700 12px/1 system-ui,-apple-system,sans-serif;color:#f4ead8;background:rgba(36,24,16,.86);border:1px solid #f0c05a;border-radius:9px;padding:0 8px;min-height:28px;cursor:pointer;touch-action:manipulation;white-space:nowrap}\n#gxlab-bar button.on{background:#f0c05a;color:#2a1b10}\n#gxlab-bar .gxl-r button{min-width:30px;padding:0 4px}\n#gxlab-bar .gxl-r button[aria-pressed=true]{background:#2f7d4f;border-color:#2f7d4f}\n#gxlab-bar .gxl-r button[data-s=bad][aria-pressed=true]{background:#b3382c;border-color:#b3382c}\n#gxlab-bar .gxl-r{display:flex;gap:3px}\n.gxl-panel{position:fixed;z-index:2147483600;left:0;right:0;bottom:0;height:min(78vh,640px);display:flex;flex-direction:column;box-sizing:border-box;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);font:500 14px/1.35 system-ui,-apple-system,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}\n.gxl-panel[hidden]{display:none}\n@media (min-width:700px){.gxl-panel{left:auto;top:0;width:380px;height:auto;border-radius:0;border-width:0 0 0 1.5px}}\n.gxl-h{display:flex;gap:6px;align-items:center;padding:8px 8px 6px 12px;border-bottom:1px solid #4a3326;flex:none}\n.gxl-h h2{margin:0;flex:1;min-width:0;font:800 15px/1.2 system-ui,sans-serif;color:#f0c05a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.gxl-panel button{min-height:40px}\n.gxl-tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0;flex:none}\n.gxl-tools button{flex:1 1 auto}\n.gxl-body{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px 14px;flex:1;min-height:0}\n.gxl-g{font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bca78c;margin:12px 0 4px}\n.gxl-row,.gxl-item{border:1px solid #4a3326;border-radius:11px;padding:8px 10px;margin:5px 0;background:rgba(255,255,255,.03)}\n.gxl-row{display:flex;gap:8px;align-items:center}\n.gxl-row .gxl-t{flex:1;min-width:0}\n.gxl-row b,.gxl-item .gxl-p{display:block;font:700 14px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-row small,.gxl-ask{display:block;color:#9fd6ff;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-go{border-color:#f0c05a!important;background:rgba(240,192,90,.14)!important;color:#f0c05a!important;font-weight:800!important;min-width:58px}\n.gxl-go.here{background:#f0c05a!important;color:#2a1b10!important}\n.gxl-chip{min-width:44px;font-size:18px!important;padding:0!important;border-color:#4a3326!important;background:transparent!important}\n.gxl-rate{display:flex;gap:6px;margin-top:6px}\n.gxl-rate button{flex:1;padding:0 4px}\n.gxl-rate button[aria-pressed=true][data-s=ok]{background:#2f7d4f;border-color:#2f7d4f}\n.gxl-rate button[aria-pressed=true][data-s=bad]{background:#b3382c;border-color:#b3382c}\n.gxl-rate button[aria-pressed=true][data-s=skip]{background:#6b5a48;border-color:#6b5a48}\n.gxl-item .gxl-top{display:flex;gap:8px;align-items:center;margin-top:5px}\n.gxl-item .gxl-top .gxl-ask{flex:1}\n.gxl-note{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid #b3382c;background:#150d08;color:#f4ead8;font:500 16px system-ui,sans-serif}\n.gxl-ed{font:800 12px/1.2 system-ui,sans-serif;color:#bca78c;margin:10px 0 2px}\n.gxl-ed b{color:#f4ead8}\n.gxl-toast{position:fixed;z-index:2147483100;left:50%;bottom:90px;transform:translateX(-50%);background:#2f7d4f;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 14px;border-radius:10px;pointer-events:none}\n.gxl-fb{position:fixed;z-index:2147483200;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:12px;padding:10px;display:grid;gap:8px}\n.gxl-fb textarea{width:100%;min-height:110px;box-sizing:border-box;background:#150d08;color:#f4ead8;border:1px solid #4a3326;border-radius:8px;font:12px system-ui}\n.gxl-fb button{min-height:40px;border-radius:10px;border:1.5px solid #f0c05a;background:transparent;color:#f4ead8;font:700 13px system-ui}\n";</script>
+<script>window.GXLAB_CSS="/* GX LAB (test mode only; every rule is under #gxlab-* / .gxl-*, so the page is untouched when test mode is off) */\n#gxlab-bar{position:fixed;z-index:2147483640;top:max(2px,var(--sat,env(safe-area-inset-top,0px)));left:2px;display:flex;gap:3px;align-items:center;max-width:calc(100vw - 4px);font:700 12px/1 system-ui,-apple-system,sans-serif}\n#gxlab-bar.r{left:auto;right:2px;flex-direction:row-reverse}\n#gxlab-bar button,.gxl-panel button{font:700 12px/1 system-ui,-apple-system,sans-serif;color:#f4ead8;background:rgba(36,24,16,.86);border:1px solid #f0c05a;border-radius:9px;padding:0 8px;min-height:28px;cursor:pointer;touch-action:manipulation;white-space:nowrap}\n#gxlab-bar button.on{background:#f0c05a;color:#2a1b10}\n#gxlab-bar .gxl-r button{min-width:30px;padding:0 4px}\n#gxlab-bar .gxl-r button[aria-pressed=true]{background:#2f7d4f;border-color:#2f7d4f}\n#gxlab-bar .gxl-r button[data-s=bad][aria-pressed=true]{background:#b3382c;border-color:#b3382c}\n#gxlab-bar .gxl-r{display:flex;gap:3px}\n.gxl-panel{position:fixed;z-index:2147483600;left:0;right:0;bottom:0;height:min(78vh,640px);display:flex;flex-direction:column;box-sizing:border-box;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);font:500 14px/1.35 system-ui,-apple-system,sans-serif;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}\n.gxl-panel[hidden]{display:none}\n@media (min-width:700px){.gxl-panel{left:auto;top:0;width:380px;height:auto;border-radius:0;border-width:0 0 0 1.5px}}\n.gxl-h{display:flex;gap:6px;align-items:center;padding:8px 8px 6px 12px;border-bottom:1px solid #4a3326;flex:none}\n.gxl-h h2{margin:0;flex:1;min-width:0;font:800 15px/1.2 system-ui,sans-serif;color:#f0c05a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.gxl-panel button{min-height:40px}\n.gxl-tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0;flex:none}\n.gxl-tools button{flex:1 1 auto}\n.gxl-body{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px 14px;flex:1;min-height:0}\n.gxl-g{font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bca78c;margin:12px 0 4px}\n.gxl-row,.gxl-item{border:1px solid #4a3326;border-radius:11px;padding:8px 10px;margin:5px 0;background:rgba(255,255,255,.03)}\n.gxl-row{display:flex;gap:8px;align-items:center}\n.gxl-row .gxl-t{flex:1;min-width:0}\n.gxl-row b,.gxl-item .gxl-p{display:block;font:700 14px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-row small,.gxl-ask{display:block;color:#9fd6ff;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-go{border-color:#f0c05a!important;background:rgba(240,192,90,.14)!important;color:#f0c05a!important;font-weight:800!important;min-width:58px}\n.gxl-go.here{background:#f0c05a!important;color:#2a1b10!important}\n.gxl-chip{min-width:44px;font-size:18px!important;padding:0!important;border-color:#4a3326!important;background:transparent!important}\n.gxl-rate{display:flex;gap:6px;margin-top:6px}\n.gxl-rate button{flex:1;padding:0 4px}\n.gxl-rate button[aria-pressed=true][data-s=ok]{background:#2f7d4f;border-color:#2f7d4f}\n.gxl-rate button[aria-pressed=true][data-s=bad]{background:#b3382c;border-color:#b3382c}\n.gxl-rate button[aria-pressed=true][data-s=skip]{background:#6b5a48;border-color:#6b5a48}\n.gxl-item .gxl-top{display:flex;gap:8px;align-items:center;margin-top:5px}\n.gxl-item .gxl-top .gxl-ask{flex:1}\n.gxl-note{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid #b3382c;background:#150d08;color:#f4ead8;font:500 16px system-ui,sans-serif}\n.gxl-ed{font:800 12px/1.2 system-ui,sans-serif;color:#bca78c;margin:10px 0 2px}\n.gxl-ed b{color:#f4ead8}\n.gxl-toast{position:fixed;z-index:2147483100;left:50%;bottom:90px;transform:translateX(-50%);background:#2f7d4f;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 14px;border-radius:10px;pointer-events:none}\n.gxl-fb{position:fixed;z-index:2147483200;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:12px;padding:10px;display:grid;gap:8px}\n.gxl-fb textarea{width:100%;min-height:110px;box-sizing:border-box;background:#150d08;color:#f4ead8;border:1px solid #4a3326;border-radius:8px;font:12px system-ui}\n.gxl-fb button{min-height:40px;border-radius:10px;border:1.5px solid #f0c05a;background:transparent;color:#f4ead8;font:700 13px system-ui}\n";</script>
 <script>
 /* GX LAB core: storage + result rules shared by the in-game LAB (gx-lab.js) and the owner page (games/lab.html).
    Results live in the player's REAL localStorage (the same origin as the shelf), in the shelf's own format:

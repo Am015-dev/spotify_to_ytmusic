@@ -2,12 +2,12 @@
 /* ===== Sands of Qamar: the bazaar is the screen (board-first). Seat chips, one line, the grid + goods + djinns, buttons. ===== */
 :root{--gx-bar-h:40px}
 html.gx body{background:#7a4524}
-.gx-bar{min-height:var(--gx-bar-h);padding-top:calc(2px + env(safe-area-inset-top,0px));padding-bottom:2px}
+.gx-bar{min-height:var(--gx-bar-h);padding-top:calc(2px + var(--sat,env(safe-area-inset-top,0px)));padding-bottom:2px}
 .gx-bar>*{flex:0 0 auto}.gx-bar .gx-ibtn{min-height:34px;min-width:36px;padding:2px 8px}
 html.land .gx-bar .gx-ibtn>span{display:none}
 #pchip{background:rgba(43,26,16,.78);color:#ffe8c0;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
 .gx-main{display:block;grid-template-columns:none;position:relative;min-height:0}
-.gx-board{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;padding:4px 5px calc(5px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:radial-gradient(ellipse at 50% 30%,#f3d9a4 0%,#e3b878 60%,#c98f55 100%)}
+.gx-board{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;padding:4px 5px calc(5px + var(--sab,env(safe-area-inset-bottom,0px)));box-sizing:border-box;background:radial-gradient(ellipse at 50% 30%,#f3d9a4 0%,#e3b878 60%,#c98f55 100%)}
 #seats{flex:0 0 auto;display:flex;gap:4px}
 .sch{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sn ss" "s2 s2" "s3 s3";align-items:center;column-gap:4px;padding:2px 6px 3px;border-radius:10px;background:#fff9ea;border:2px solid var(--pc);box-shadow:0 1px 3px rgba(60,30,10,.3);font-size:13px;line-height:1.2;cursor:default;overflow:hidden;transition:background .2s}.sch.glow{cursor:pointer}
 .sch .sn{grid-area:sn;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2b1a10}.sch .sn small{font-size:9px;opacity:.6;margin-left:3px;font-weight:600}

@@ -15,8 +15,15 @@
     if (p) { w = p.offsetWidth || w; h = p.offsetHeight || h; var cs = getComputedStyle(p); s = cs.paddingTop + cs.paddingRight + cs.paddingBottom + cs.paddingLeft; }
     return { w: w, h: h, safe: s, key: w + 'x' + h + '|' + s };
   }
+  // Keep only the part of each safe-area inset the viewport really reaches (page may sit below the status bar): sets --sat/--sab on <html>.
+  function fixInsets(m) {
+    var q = m.safe.match(/[\d.]+/g) || [], t = +q[0] || 0, b = +q[2] || 0, long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
+    var out = Math.max(0, (innerWidth > innerHeight ? short : long) - innerHeight), st = document.documentElement.style;
+    st.setProperty('--sat', Math.max(0, t - out) + 'px'); st.setProperty('--sab', Math.max(0, b - Math.max(0, out - t)) + 'px');
+  }
   function run(force) {
     var m = measure(); if (!force && m.key === key) return; key = m.key;
+    try { fixInsets(m); } catch (e) { console.error(e); }
     fns.forEach(function (f) { try { f(m); } catch (e) { console.error(e); } });
   }
   function kick() { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); t1 = setTimeout(function () { run(); }, 40); t2 = setTimeout(function () { run(); }, 120); t3 = setTimeout(function () { run(); }, 420); }
