@@ -233,7 +233,7 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 /* R3: Suggest's answer to a boost / slipstream question */
 .slipq button.sug{outline:3px solid var(--gold);outline-offset:1px}.slipq .sgt{display:block;font-style:normal;font-size:14px;color:var(--gold);line-height:1}.slipq .sgw{display:block;font-size:13px;font-weight:700;line-height:1.15;color:#f3e6c0;margin:2px 0}
 /* R3: phones: with Hints on (bulb shown) Menu ran past the edge. Sound lives in Menu on phones; bar buttons stay 44px */
-@media (max-width:600px){#game .gx-bar .pill .pw{display:none}#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:44px}}
+@media (max-width:600px){#game .gx-bar .pill .pw{display:none}#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:42px}}
 .podium h2{display:inline-block;position:relative;z-index:1;background:rgba(10,14,24,.78);padding:4px 14px;border-radius:10px;margin-top:64px}
 @media (max-width:600px){.podium h2{margin-top:44px}}
 /* R19: the 375x667 result card fits without scrolling, so Race again never sits over a row */
@@ -1920,7 +1920,7 @@ const GX={key:'gx',open:null,
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -1934,6 +1934,10 @@ const GX={key:'gx',open:null,
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
