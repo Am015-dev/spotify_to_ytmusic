@@ -141,12 +141,21 @@ function setPC() {
   else if (UI.sheet) { UI.sheet = null; $('sheet').classList.remove('on'); }
   setTimeout(applyView, 30);
 }
+// iOS can place the page below the status bar (or above the home bar) and still report env(safe-area-inset-*): padding then doubles (a 62 px empty band).
+// Keep only the part of each inset that the viewport really reaches: screen height minus viewport height is space already outside the page.
+function fixInsets(m) {
+  var n = String(m && m.safe || '').match(/[\d.]+/g) || [], t = +n[0] || 0, b = +n[2] || 0, land = innerWidth > innerHeight;
+  var sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height), out = Math.max(0, sh - innerHeight);
+  if (!(t || b) || !sh) { document.documentElement.style.removeProperty('--sat'); document.documentElement.style.removeProperty('--sab'); return; }
+  document.documentElement.style.setProperty('--sat', Math.max(0, t - out) + 'px');
+  document.documentElement.style.setProperty('--sab', Math.max(0, b - Math.max(0, out - t)) + 'px');
+}
 // ---------- boot ----------
 (function boot() {
   UI.sound = LS.get('oh_sound') !== '0'; UI.level = LS.get('oh_level') || 'normal';
   buildBoard();
   setPC(); window.addEventListener('resize', setPC);
-  if (window.GXV && GXV.watch) GXV.watch(function () { applyView(); }); else window.addEventListener('resize', applyView);
+  if (window.GXV && GXV.watch) GXV.watch(function (m) { fixInsets(m); applyView(); }); else window.addEventListener('resize', applyView);
   if (window.ResizeObserver) new ResizeObserver(function () { applyView(); }).observe($('bw'));
   UI.ready = true;
   if (window.GXS && GXS.on) return;   // a test scenario builds its own state

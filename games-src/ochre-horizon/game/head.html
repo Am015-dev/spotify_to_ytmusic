@@ -6,7 +6,7 @@
 <style>
 /*FONTS*/
 :root{--sun:#ff7a2f;--sun2:#ffb347;--gold:#f2c14e;--deep:#0e2f38;--deep2:#163f49;--teal:#1f8a8a;--teal2:#57c4b8;--cream:#f6e7c8;--ink:#1c120d;--rust:#c2452d;--plum:#3a2a48;--magenta:#d6456b;--rival:#46c3d6;--you:#ff7a2f;
- --hd:'Righteous','Arial Black',system-ui,sans-serif;--bd:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+ --hd:'Righteous','Arial Black',system-ui,sans-serif;--bd:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sb:var(--sab);--st:var(--sat)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--cream);font-family:var(--bd);font-size:14px;font-weight:500;touch-action:manipulation;overscroll-behavior:none}
 button{font-family:var(--bd);font-weight:700;font-size:14px;color:inherit;cursor:pointer;border:0;background:none}
@@ -295,6 +295,7 @@ body.gl #strips .sc.you{border-left:6px solid var(--sun)}
 body.gl #strips .sc.turn{box-shadow:0 0 0 2px var(--gold),0 0 14px #f2c14e88}
 body.gl #strips .lb{text-align:left;align-items:flex-start;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
 body.gl #strips .nm{font-weight:700;font-size:14px}
+body.gl #strips .nm,body.gl #strips .sub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.gl #strips .sub{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.gl #strips .tr{flex:none;min-width:40px;height:36px;padding:0 6px;border-radius:9px;background:var(--gold);color:var(--ink);font-family:var(--hd);font-size:19px;display:grid;place-items:center}
 body.gl #strips .strip.you{background:#1c120de0;border-radius:14px;padding:4px;display:flex;flex-direction:column;gap:4px}
@@ -341,6 +342,16 @@ body.gl #hint span{font-size:14px}
 body.gl #zoom{right:auto;left:6px;bottom:58px}
 body.gl #hintbtn{left:6px;bottom:6px}
 body.gl.wide #zoom{left:auto;right:6px;bottom:6px}
+/* phone: player cards in their own band above the board; board controls in the free bands above/below the planet (applyView keeps them clear) */
+body.gl:not(.wide){--sh:108px}
+body.gl:not(.wide) #bw{top:calc(var(--st) + var(--tb) + var(--sh))}
+body.gl:not(.wide) #strips{flex-direction:row;align-items:flex-start;right:var(--gw);width:auto;left:4px;top:calc(var(--st) + var(--tb) + 4px)}
+body.gl:not(.wide) #strips>*{flex:1 1 0;min-width:0}
+body.gl:not(.wide) #actL{font-size:12px;line-height:1.1}
+body.gl:not(.wide) #zoom{flex-direction:row;left:56px;bottom:6px}
+body.gl:not(.wide) #hint{bottom:56px;left:6px;right:6px}
+body.gl:not(.wide) #bw .gxst-q{top:6px;right:58px;height:44px}
+body.gl:not(.wide) #bHelp{top:6px;right:6px}
 /* bottom bar */
 body.gl #bbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bb) + var(--sb));padding:4px 6px calc(4px + var(--sb));background:linear-gradient(#1c120d,#120b08);border-top:3px solid var(--sun);z-index:20;display:grid;gap:4px;grid-template-columns:132px 1fr;grid-template-rows:48px 60px 48px;grid-template-areas:"corp hand" "res res" "ctr ctr"}
 body.gl.wide #bbar{grid-template-columns:200px auto 1fr auto;grid-template-rows:1fr;grid-template-areas:"corp res hand ctr";gap:10px;padding:6px 10px calc(6px + var(--sb))}
@@ -411,7 +422,7 @@ body.wide .corpPick .cps{grid-template-columns:repeat(auto-fit,minmax(220px,1fr)
 .corpPick .cpsel{align-self:flex-end;min-width:96px;min-height:44px;border-radius:10px;display:grid;place-items:center;background:#ffffff1f;font-weight:800;text-transform:uppercase;font-size:14px}
 .corpPick .cpc.on .cpsel{background:var(--gold);color:var(--ink)}
 .corpPick .recb{position:absolute;top:-10px;left:12px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;padding:2px 8px;border-radius:8px}
-body.gl.gd{--st:calc(env(safe-area-inset-top,0px) + 24px)}body.gl.gd #guide{height:var(--st);padding-top:env(safe-area-inset-top,0px)}
+body.gl.gd{--st:calc(var(--sat) + 24px)}body.gl.gd #guide{height:var(--st);padding-top:var(--sat)}
 body.gl #toast{bottom:calc(var(--bb) + var(--sb) + 56px)}
 body.gl #tabs3 button{text-transform:none;letter-spacing:0;font-size:14px}
 body.gl.wide #tabs3 button{text-transform:uppercase;letter-spacing:.04em}

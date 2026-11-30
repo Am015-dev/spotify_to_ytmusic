@@ -78,10 +78,12 @@ function gainsAt(p, t, s) {
   return out;
 }
 // ---------- view: fit, zoom, pan ----------
+// the planet fits inside the board minus the phone's control bands (52 px above for ?/Lessons, 52 px below for zoom/suggest)
+function fitPx(sz) { return Math.min(sz[0], sz[1] - (!UI.pc && !document.body.classList.contains('wide') && document.body.classList.contains('gl') ? 104 : 0)); }
 function bwSize() { var r = $('bw').getBoundingClientRect(); return [Math.max(50, r.width), Math.max(50, r.height)]; }
 function applyView() {
   var sz = bwSize(), w = sz[0], hh = sz[1], v = UI.view;
-  var base = (UI.pc ? 352 : 420) / Math.min(w, hh);   // units per px at s=1
+  var base = (UI.pc ? 352 : 420) / Math.max(50, fitPx(sz));   // units per px at s=1
   var uw = w * base / v.s, uh = hh * base / v.s;
   $('zin').disabled = v.s >= 3.19; $('zout').disabled = v.s <= 1.001; $('zfit').disabled = v.s <= 1.001 && v.x === 0;
   $('board').setAttribute('viewBox', (v.x - uw / 2).toFixed(1) + ' ' + (v.y - uh / 2).toFixed(1) + ' ' + uw.toFixed(1) + ' ' + uh.toFixed(1));
@@ -110,7 +112,7 @@ function clientToSvg(cx, cy) { var svg = $('board'), pt = svg.createSVGPoint(); 
     if (start && ids.length === 1) {
       var dx = e.clientX - start.x, dy = e.clientY - start.y;
       if (Math.hypot(dx, dy) > 9) moved = true;
-      if (moved && UI.view.s > 1) { var sz = bwSize(), base = (UI.pc ? 352 : 420) / Math.min(sz[0], sz[1]) / UI.view.s; UI.view.x = start.vx - dx * base; UI.view.y = start.vy - dy * base; clampView(); applyView(); }
+      if (moved && UI.view.s > 1) { var sz = bwSize(), base = (UI.pc ? 352 : 420) / Math.max(50, fitPx(sz)) / UI.view.s; UI.view.x = start.vx - dx * base; UI.view.y = start.vy - dy * base; clampView(); applyView(); }
     }
   });
   function up(e) {

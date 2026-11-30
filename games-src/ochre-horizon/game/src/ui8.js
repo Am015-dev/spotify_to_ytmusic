@@ -107,8 +107,8 @@
     $('trYou').textContent = s0.total; $('trRiv').textContent = s1.total;
     $('trYou').setAttribute('data-engine', 'score0'); $('trRiv').setAttribute('data-engine', 'score1');
     $('nmYou').textContent = 'You'; $('nmRiv').textContent = 'Rival' + (R.passed ? ' · passed' : '');
-    $('vpYou').textContent = 'Rating ' + P.tr + (P.corp ? ' · ' + OH.card(P.corp).name : '');
-    $('vpRiv').textContent = 'Rating ' + R.tr + (R.corp ? ' · ' + OH.card(R.corp).name : '');
+    $('vpYou').textContent = P.corp ? OH.card(P.corp).name : 'Rating ' + P.tr;
+    $('vpRiv').textContent = R.corp ? OH.card(R.corp).name : 'Rating ' + R.tr;
     $('syou').classList.toggle('turn', t === 0 && G.phase === 'action'); $('sriv').classList.toggle('turn', t === 1 && G.phase === 'action');
     var my = t === 0 && G.phase === 'action';
     $('actL').textContent = G.over ? 'Game over' : my ? 'Action ' + (G.acts + 1) + ' of 2' : G.phase === 'action' ? (P.passed ? 'You passed' : 'Rival’s turn') : G.phase === 'setup' ? 'Setting up' : 'New round';
