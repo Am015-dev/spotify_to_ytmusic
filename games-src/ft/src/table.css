@@ -123,6 +123,7 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html.land body .gx-bar .gx-ibtn>span{display:inline!important;font:700 14px/1 var(--gx-body,system-ui);color:#fff6dc}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
+@media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
 @media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
@@ -139,3 +140,4 @@ html.bidmin:not(.land) body #bd .bidt,html.bidmin:not(.land) body #bd .bidt:has(
 html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bidt .sp-b{min-height:40px!important;height:40px!important}
 html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
 .gxh-card .gxh-rx{white-space:pre-line}
+@media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
