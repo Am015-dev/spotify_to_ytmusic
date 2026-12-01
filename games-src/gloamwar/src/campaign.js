@@ -101,7 +101,7 @@ var CAMPX = (function () {
     else if (k === 'out') { G.C[o[1]] = o[2]; fixGuide(G); }
     else if (k === 'minion') { G.C[o[1]] = o[2]; G.minionSeen = 1; }
     else if (k === 'cards') { for (var i = 0; i < o[2]; i++) if (!drawCard(G, o[1], o[1] + (i % 2 ? 'S' : 'C'))) drawCard(G, o[1], o[1] + (i % 2 ? 'C' : 'S')); }
-    else if (k === 'lamps') G.lamps[o[1]] = Math.max(0, G.lamps[o[1]] + o[2]);
+    else if (k === 'lamps') { G.lamps[o[1]] = Math.max(0, G.lamps[o[1]] + o[2]); G.lampCap = Math.max(G.lampCap || 3, G.lamps.D + G.lamps.G); }   // a chapter or the Spare lamp upgrade can start with more than the 3 lamps of the full game
   };
   function sideUnits(G, side) { var u = 0; Object.keys(G.A).forEach(function (r) { var a = G.A[r]; for (var n in a) if (natSide(n) === side) u += a[n][0] + a[n][1]; }); return u; }
   X.sideUnits = sideUnits;

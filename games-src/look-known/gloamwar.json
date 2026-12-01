@@ -1,0 +1,20 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"gw-battle-phone.json",
+"gw-board-phone.json",
+"gw-cards-phone.json",
+"gw-company-phone.json",
+"gw-gloam-phone.json",
+"gw-menu-phone.json",
+"gw-muster-phone.json",
+"gw-nations-phone.json",
+"gw-result-phone.json",
+"gw-rules-phone.json",
+"menu-phone.json",
+"story-scene-phone.json"
+]
+}
+}
