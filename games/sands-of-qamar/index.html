@@ -787,6 +787,18 @@ html.land body.lesson #feed{display:none!important}
 /* full-viewport root (iPhone Safari): the app always equals the visible viewport, safe-area padding only, no bands above or below */
 html.gx,html.gx body{height:100vh;height:100svh;height:100dvh;min-height:0;margin:0;padding:0}
 html.gx .gx-app{position:fixed;left:0;top:var(--vvt,0px);right:auto;bottom:auto;width:100%;height:100vh;height:100svh;height:100dvh;height:var(--vvh,100dvh);box-sizing:border-box;padding-left:env(safe-area-inset-right,0px);padding-right:env(safe-area-inset-left,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);transform:none;zoom:1}
+
+/* hint route: start ring, line, pulsing end; phone bubble in the band above the board */
+#f3line{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:30;overflow:visible}
+html body #grid .tile.f3start{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #1a0d00,0 0 16px 5px #ffe45c!important;z-index:2}
+html body #grid .tile.f3last{outline:3px solid #ffe45c;outline-offset:1px;animation:f3pul .7s ease-in-out infinite alternate}
+@keyframes f3pul{to{outline-color:#fff;outline-offset:4px;filter:brightness(1.15)}}
+html body #grid .tile .f3num:not(.f3alt){min-width:28px;height:28px;line-height:28px;border-radius:14px;font-size:17px;background:#c0391b;box-shadow:0 0 0 3px #fff,0 0 0 4px #1a0d00,0 2px 6px rgba(0,0,0,.6)}
+html:not(.land) body .gxh-bub.gxh-bulbb{position:fixed!important;top:var(--hbt,150px)!important;left:6px!important;right:6px!important;width:auto!important;max-width:none!important;max-height:var(--hbh,120px);overflow:auto;transform:none!important;padding-top:8px;padding-bottom:8px}
+html:not(.land) body .gxh-bulbb .gxh-arr{display:none}
+html body .hlptgt{outline:4px solid #ffe45c!important;outline-offset:-4px;box-shadow:inset 0 0 0 6px #1a0d00,inset 0 0 14px 6px #ffe45c!important;animation:f3pul2 .7s ease-in-out infinite alternate}
+@keyframes f3pul2{to{outline-color:#fff;filter:brightness(1.12)}}
+html:not(.land) body #bd>.turnover.on{position:fixed;left:6px;right:6px;top:var(--hbt,150px);z-index:40;margin:0;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 /* ===== GX skin: painted UI kit over the shared shell + campaign classes. Opt-in: nothing changes until gx-skin.js adds
    html.sk (after the kit files loaded). Kit files live in the game's media/ (ui-topbar, ui-iconbtn, ui-panel, ui-drawer-head,
    ui-button-cream/go/power, ui-row, ui-bubble, ui-node-*). Extra switches: html.sk-icons (icon-*.webp set), html.sk-map (story-map.webp),
@@ -6392,7 +6404,7 @@ function buildActs(){UI.autoMove=null;const hp=me();if(!G||G.over||!hp||UI.modal
     if(UI.sellSel.length)main+=abtn({act:'sell',kinds:UI.sellSel.slice().sort()},`Sell ${UI.sellSel.length} +${sellValue(UI.sellSel.length)}`,'');
     else if(kinds.length>1)main+=abtn({act:'sell',kinds:kinds.slice().sort()},`Sell all ${kinds.length} kinds +${sellValue(kinds.length)}`,'');   // F3: one button sells one of each kind
     main+=abtn(end,'End turn ▶','go');break}}
-  if(main)h+=`<div class="arow${main.indexOf('ab ern')>=0?' earn':''}">${main}</div>`;if(G.step==='move'&&typeof f3Mine==='function')h=f3ActsHtml()+h;return h+pw}
+  const f3h=G.step==='move'&&typeof f3Mine==='function'?f3ActsHtml():'';if(f3h)h+=f3h;else if(main)h+=`<div class="arow${main.indexOf('ab ern')>=0?' earn':''}">${main}</div>`;return h+pw}
 function renderActs(){const el=$('#acts');if(!el)return;const h=buildActs();if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}el.classList.toggle('empty',!h)}
 function renderMine(){const el=$('#mine');if(!el)return;const hp=me();let h='';
   if(G&&!G.over&&hp&&!UI.modal&&!G.q&&G.phase==='turn'&&G.step==='sell'){const kinds=[...new Set(hp.res)];UI.sellSel=UI.sellSel.filter(k=>kinds.includes(k));
@@ -6850,10 +6862,18 @@ function hlpSuggest(){if(hlpBusy())return null;const hp=me();const m=hlpAdvice()
   
   const why=hlpWhy(m,hp);const tg=()=>hlpEl(m)||(G.act&&G.act.tile!=null&&(m.act==='tribe'||m.act==='tile')?tileEl(G.act.tile):null);   // no button for it: point at the tile being played
   if(!why||!tg())return null;
+  HPV=m.act==='start'&&HPL.plan&&HPL.plan.o.path[0]===m.tile?{k:hlpKey(),s:m.tile,o:HPL.plan.o}:null;hlpBand();if(typeof f3Draw==='function')f3Draw();hlpMark(tg());
   return {why,key:JSON.stringify(m),target:tg,from:null}}
+// the lift hint's route preview (start ring, numbered drops, line, pulsing end); cleared on dismiss or any other move
+let HPV=null;
+// the hint's target (bid spot, take tile, sell button, goods) gets a glowing ring until the hint is dismissed
+function hlpMark(el){document.querySelectorAll('.hlptgt').forEach(x=>x.classList.remove('hlptgt'));if(el)el.classList.add('hlptgt')}
+function hlpPreview(){if(!HPV||!G||HPV.k!==hlpKey())return false;const o=HPV.o;f3Route(o.s!=null?o.s:HPV.s,o.path.slice(1),o.e);return true}
+// phone: the hint bubble sits in the band above the board, never over a tile
+function hlpBand(){const s=document.getElementById('seats'),g=document.getElementById('grid');if(!s||!g)return;const t=s.getBoundingClientRect().bottom+4;document.documentElement.style.setProperty('--hbt',t+'px');document.documentElement.style.setProperty('--hbh',Math.max(60,g.getBoundingClientRect().top-4-t)+'px')}
 // asked for during a walk: the ending that takes the most people (ties: the most valuable tile)
 function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine()||!hlpAdvice())return null;const o=HPL.plan.o;o.ps=o.path.join('>');const ends=f3Ends()[o.e]||[];const opts=[o].concat(f3Opts(ends).filter(x=>x.ps!==o.ps)).slice(0,4);
-  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o,opts);   // draw the numbered path the advice walks
+  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o);   // draw the numbered path the advice walks
   const pl=F3.plan;if(!pl||pl.o.ps!==o.ps)return null;const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];
   return {why:'Follow the numbered path, end on the '+TSHORT[G.board[pl.e].k]+' to take '+pl.n+' '+nm+': '+HTAIL[pl.c]+' Then confirm.',key:'walk'+pl.e+pl.c,target:()=>tileEl(pl.e),from:null}}catch(e){return null}}
 // ---------------------------------------------------------------- wiring
@@ -6866,8 +6886,8 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sw=Date.now()},true);
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
-  document.addEventListener('pointerup',()=>setTimeout(()=>{if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
-function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
+  document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
+function hlpAfter(){hlpInit();hlpBand();if(HPV&&G&&G.move&&HPV.k!==hlpKey()){const v=HPV;HPV=null;if(G.move.path.length===1&&G.move.path[0]===v.s&&typeof f3Mine==='function'&&f3Mine())setTimeout(()=>{if(f3Mine()&&!F3.plan)f3Plan(v.o)},0)}if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
   GXH.phase(ph)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hlpInit);else hlpInit();
 
@@ -7633,9 +7653,13 @@ function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
 function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;const q=pl.steps.slice();
   const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}go(m);setTimeout(tick,ANIM?150:0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
-function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last').forEach(x=>x.classList.remove('f3end','f3last'));
-  if(!f3Mine()||F3.playing)return;const pl=f3Live();
-  if(pl){pl.path.forEach((t,k)=>{const el=tileEl(t);if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});const le=tileEl(pl.e);if(le)le.classList.add('f3last');
+function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
+  if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
+  const pts=els.filter(Boolean).map(el=>{const r=el.getBoundingClientRect();return (r.left+r.width/2).toFixed(1)+','+(r.top+r.height/2).toFixed(1)}).join(' ');
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='f3line';sv.setAttribute('aria-hidden','true');sv.innerHTML='<defs><marker id="f3ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe45c" stroke="#3a1e00" stroke-width="1.2"/></marker></defs><polyline points="'+pts+'" fill="none" stroke="#2a1400" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><polyline points="'+pts+'" fill="none" stroke="#ffe45c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-mid="url(#f3ah)" marker-end="url(#f3ah)"/>';document.body.appendChild(sv)}
+function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt,#f3line').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last,#grid .f3start').forEach(x=>x.classList.remove('f3end','f3last','f3start'));
+  if(typeof hlpPreview==='function'&&hlpPreview())return;if(!f3Mine()||F3.playing)return;const pl=f3Live();
+  if(pl){f3Route(G.move.at,pl.path,pl.e);
     if(F3.opts){const at={};F3.opts.forEach((x,i)=>{if(x.ps===pl.o.ps)return;x.path.forEach(t=>{if(t!==pl.e&&!pl.path.includes(t))(at[t]=at[t]||new Set()).add(String.fromCharCode(65+i))})});
       for(const t in at){const el=tileEl(+t);if(!el)continue;const b=document.createElement('i');b.className='f3num f3alt';b.textContent=[...at[t]].join('');b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)}}
     return}

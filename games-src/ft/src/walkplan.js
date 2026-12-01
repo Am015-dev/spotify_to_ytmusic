@@ -28,9 +28,13 @@ function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
 function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;const q=pl.steps.slice();
   const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}go(m);setTimeout(tick,ANIM?150:0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
-function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last').forEach(x=>x.classList.remove('f3end','f3last'));
-  if(!f3Mine()||F3.playing)return;const pl=f3Live();
-  if(pl){pl.path.forEach((t,k)=>{const el=tileEl(t);if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});const le=tileEl(pl.e);if(le)le.classList.add('f3last');
+function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
+  if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
+  const pts=els.filter(Boolean).map(el=>{const r=el.getBoundingClientRect();return (r.left+r.width/2).toFixed(1)+','+(r.top+r.height/2).toFixed(1)}).join(' ');
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='f3line';sv.setAttribute('aria-hidden','true');sv.innerHTML='<defs><marker id="f3ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe45c" stroke="#3a1e00" stroke-width="1.2"/></marker></defs><polyline points="'+pts+'" fill="none" stroke="#2a1400" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><polyline points="'+pts+'" fill="none" stroke="#ffe45c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-mid="url(#f3ah)" marker-end="url(#f3ah)"/>';document.body.appendChild(sv)}
+function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt,#f3line').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last,#grid .f3start').forEach(x=>x.classList.remove('f3end','f3last','f3start'));
+  if(typeof hlpPreview==='function'&&hlpPreview())return;if(!f3Mine()||F3.playing)return;const pl=f3Live();
+  if(pl){f3Route(G.move.at,pl.path,pl.e);
     if(F3.opts){const at={};F3.opts.forEach((x,i)=>{if(x.ps===pl.o.ps)return;x.path.forEach(t=>{if(t!==pl.e&&!pl.path.includes(t))(at[t]=at[t]||new Set()).add(String.fromCharCode(65+i))})});
       for(const t in at){const el=tileEl(+t);if(!el)continue;const b=document.createElement('i');b.className='f3num f3alt';b.textContent=[...at[t]].join('');b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)}}
     return}
