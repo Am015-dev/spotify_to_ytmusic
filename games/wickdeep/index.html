@@ -753,6 +753,68 @@ body:has(.gx-drawer.on) #nring,body:has(.gx-drawer.on) #coach{visibility:hidden}
 .cdw{flex:1 1 160px;font:14px/1.35 var(--tx)}.cdw p{margin:0 0 6px}
 .cdbig .cd.wc .art svg.g2{width:24px;height:24px}
 
+/* ui11 fix1: table layout. Board = hero, hand fits, slim hero bar, Go in the plan row and glowing when the plan is complete */
+.gx-bar #goalchip{position:static;flex:0 1 auto;max-width:150px;min-height:44px;margin:0 4px;font-size:12px;box-sizing:border-box}
+.gx-bar #order{position:static;transform:none;max-width:none;flex:0 1 auto;margin:0 6px;top:auto;left:auto;right:auto}
+body.wd-win #sbanner{display:none}
+#readybtn{min-height:52px;min-width:88px;padding:0 22px;font-size:18px;letter-spacing:.06em;border-radius:10px;flex:0 0 auto}
+#readybtn:disabled{opacity:.55;background:#2a2330;color:#a89ab0;border:1.5px dashed #6b5a78;box-shadow:none;animation:none}
+#readybtn.ready{background:linear-gradient(#ffd27a,#e8a33c 55%,#b8701c);color:#1a0f05;border:2px solid #1a0f05;box-shadow:0 0 0 2px #ffe7b0,0 0 18px 4px rgba(255,190,90,.75);animation:wdgo 1.2s ease-in-out infinite}
+@keyframes wdgo{50%{box-shadow:0 0 0 2px #ffe7b0,0 0 28px 9px rgba(255,190,90,.95)}}
+@media (prefers-reduced-motion:reduce){#readybtn.ready{animation:none}}
+#tray.hand3{position:relative}
+#tray.hand3 .planrow #readybtn{margin-left:auto}
+.cd.wc .am,.cd.wc .tg{font-size:11px}
+@media (max-width:700px){
+  .gx-bar .gx-ibtn{min-width:44px;padding:4px 8px}
+  html.gx-play #goalchip{top:42px;right:6px;max-width:120px;min-height:44px}
+  html.gx-play #order{top:42px;left:6px;right:auto;transform:none;justify-content:flex-start;max-width:calc(100% - 12px)}
+  .gx-dock.sel .gx-dock-body{padding:4px 6px 4px;gap:4px;height:100%;min-height:0}
+  .gx-dock.sel #promptrow{display:none}
+  .gx-dock.sel #tray.hand3{flex:1 1 auto;min-height:0}
+  #tray.hand3 .planrow .piles{display:none}
+  #tray.hand3 .planrow .htabs .btn,#tray.hand3 .planrow .htabs button{min-height:52px}
+  #tray.hand3 .plan .slot{min-height:52px}
+  #tray.hand3 .fan{flex:1 1 auto;min-height:0;align-items:stretch;padding:8px 6px 4px;scroll-snap-type:x proximity}
+  #tray.hand3 .fan.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,.35));mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,.35))}
+  #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:calc((100vw - 12px - 12px - 12px - 30px) / 3);height:auto!important;min-height:0!important;scroll-snap-align:start}
+  #tray.hand3 .fan .cd.wc .art{flex:1 1 0;min-height:22px;height:auto}
+  #tray.hand3 .fan .cd.wc .art svg{width:44px;height:44px}
+  #tray.hand3 .fan .cd.wc .half{flex:0 0 auto;min-height:0!important}
+  #tray.hand3 .fan .cd.wc.sel{transform:translateY(-4px) scale(1.05);transform-origin:50% 100%;z-index:2}
+  #tray.hand3 .swipe{position:absolute;right:2px;bottom:40%;width:26px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:rgba(232,163,60,.92);border:1.5px solid #1a0f05;pointer-events:none;z-index:4}
+  #tray.hand3 .swipe[hidden]{display:none}
+  #tray.hand3 .swipe svg{width:18px;height:18px;fill:none;stroke:#1a0f05;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  #herobar{padding:2px 0 0;gap:4px}
+  #herobar .hcard{padding:3px 6px;gap:6px;min-height:34px;border-radius:8px}
+  #herobar .hp-por{width:26px;height:26px}
+  #herobar .hinfo{flex-direction:row;align-items:center;gap:6px;flex:1;font-size:12px}
+  #herobar .hinfo b{font-size:12px;flex:0 1 auto}
+  #herobar .hpb{flex:1 1 20px;min-width:16px;height:6px}
+  #herobar .hst{flex:0 0 auto;font-size:11px}
+  #herobar .hst{max-width:4.5em}
+}
+@media (min-width:800px){
+  .gx-bar #order{gap:4px}
+  .gx-dock.sel .gx-dock-body{padding:6px 12px 10px}
+  .gx-dock.sel #promptrow{display:none}
+  #tray.hand3{display:grid!important;grid-template-columns:minmax(0,1fr) 236px;align-items:end;gap:12px;padding:0}
+  #tray.hand3 .planrow{grid-column:2;grid-row:1;width:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-self:end;padding-bottom:4px}
+  #tray.hand3 .planrow .htabs{grid-column:1/-1;justify-content:flex-start}
+  #tray.hand3 .planrow .plan{grid-column:1/-1;flex-direction:column;gap:6px}
+  #tray.hand3 .plan .slot{min-height:48px;padding:4px 10px}
+  #tray.hand3 .plan .sn{font-size:13px}#tray.hand3 .plan .sc{font-size:15px}
+  #tray.hand3 .planrow .piles{grid-column:1;align-self:center}
+  #tray.hand3 .planrow #readybtn{grid-column:2;margin:0;width:100%}
+  #tray.hand3 .fan{grid-column:1;grid-row:1;display:flex!important;flex-wrap:nowrap!important;justify-content:safe center;align-items:stretch!important;gap:6px;overflow-x:auto;overflow-y:visible;padding:16px 8px 4px!important;max-width:none}
+  #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:var(--fw,132px);flex:0 0 var(--cw)!important;width:var(--cw);margin:0!important;height:auto!important;min-height:0!important;align-self:stretch;transition:transform .12s}
+  #tray.hand3 .fan .cd.wc:hover{transform:translateY(-6px)}
+  #tray.hand3 .fan .cd.wc.sel,#tray.hand3 .fan .cd.wc.sel:hover{transform:translateY(-12px)!important}
+  #tray.hand3 .fan .cd.wc .art{height:auto;flex:0 0 calc(var(--cw) * .42)}
+  #tray.hand3 .fan .cd.wc .art svg{width:calc(var(--cw) * .36);height:calc(var(--cw) * .36)}
+  #herobar{top:calc(var(--gx-bar-h) + 52px)}
+}
+
 </style>
 </head>
 <body>
@@ -6872,7 +6934,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       var s = NX.sel[key] === 'rest' ? 'rest' : NX.sel[key].filter(function (x) { return f.hand.indexOf(x) >= 0; });
       if (s === 'rest' || f.hand.length < 2) return { el: $('lrbtn'), say: who(f) + 'Out of cards: tap Rest to get them back.' };
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Tap one more glowing card.' : UI.room === 1 ? 'Step 1 of 2: tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'A rat! Pick cards with a sword to hit it.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
+      var say = p.length ? who(f) + 'Pick one more card.' : UI.room === 1 ? 'Step 1 of 2: tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'A rat! Pick cards with a sword to hit it.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
@@ -7385,6 +7447,90 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
       var id = +b.querySelector('.no').textContent; if (id === nx) { b.classList.add('spath'); b.insertAdjacentHTML('beforeend', '<span class="stag">your path</span>'); }
     });
   };
+})();
+// ui11: TABLE LAYOUT (fix1). Phone: the board is exactly as tall as the room needs at full width, the hand takes the rest
+// (3 full cards + a peek and a swipe hint, cards fill the height), one-line hero bar, Go sits in the plan row.
+// PC: goal + initiative in the top bar, board fills the space above one fitted card row, plan slots + Go docked right.
+// Presentation only: reads G/D, never changes rules.
+(function () {
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var PH = function () { return matchMedia('(max-width:700px)').matches; };
+  var BAR = function () { return q('.gx-bar'); };
+  // goal chip into the top bar (all sizes); initiative order too on wide screens
+  function toBar() {
+    var bar = BAR(), sp = q('.gx-bar .gx-sp'); if (!bar || !sp) return;
+    var want = PH() ? $('board') : bar;   // phone: goal + order share one row on the board's top corners
+    ['goalchip', 'order'].forEach(function (id) { var e = $(id); if (e && e.parentNode !== want) { if (want === bar) bar.insertBefore(e, sp); else want.appendChild(e); } });
+  }
+  // the room's world box (same formula as ui8)
+  function roomBox() {
+    var ks = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); }); if (!ks.length) return null;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    ks.forEach(function (k) { var w = hexWorld(k); x0 = Math.min(x0, w.x); x1 = Math.max(x1, w.x); y0 = Math.min(y0, w.y); y1 = Math.max(y1, w.y); });
+    return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0 + SQ3 + 0.3, h: y1 - y0 + 2.3 };
+  }
+  function topRes() {   // board px covered by the coach strip and (phone) the order row
+    var b = $('board').getBoundingClientRect(), t = 0;
+    ['nstrip', 'order', 'goalchip'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent || !b.height || !$('board').contains(e)) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.4) t = Math.max(t, r.bottom - b.top); });
+    return t;
+  }
+  var M = function () { return BW < 500 ? 8 : 12; };
+  fitCam = function (force) {
+    if (!G || (!CAM.fit && !force)) return;
+    var r = roomBox(); if (!r) return;
+    var top = topRes() + 4, bot = dockOver() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
+    CAM.z = Math.max(12, Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h));
+    CAM.x = (r.x0 + r.x1) / 2;
+    var yc = top + ah / 2;   // screen y of the room centre
+    CAM.y = (r.y0 + r.y1) / 2 + 0.15 - (yc - BH / 2) / CAM.z;
+    var sb = WD_ROOMBOX(); CAM.y += ((sb.t + sb.b) / 2 - yc) / CAM.z;   // toScreen has its own offsets: centre on the measured box
+  };
+  // phone: size the dock so the board is just tall enough for the room at full width
+  var sizing = false;
+  function sizeDock() {
+    var dock = $('dock'); if (!dock) return;
+    if (!PH() || !G || UI.mode !== 'play') { if (dock.style.height) { dock.style.height = ''; dock.style.maxHeight = ''; } return; }
+    var r = roomBox(); if (!r || sizing) return;
+    var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
+    var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
+    var minDock = Math.min(avail * 0.62, 300 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
+    var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
+    if (Math.abs(dock.offsetHeight - dh) < 4) return;
+    sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
+    requestAnimationFrame(function () { sizing = false; resize(); });
+  }
+  // fit the hand: phone = 3 full cards + peek; wide = all cards in one row
+  function fitHand() {
+    var fan = q('#tray.hand3 .fan'); if (!fan) return;
+    var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
+    if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
+    var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
+    fan.style.setProperty('--fw', Math.max(92, Math.min(150, cw)) + 'px');
+  }
+  function swipeHint(fan) {
+    var tr = $('tray'), h = q('.swipe', tr);
+    if (!h) { h = document.createElement('span'); h.className = 'swipe'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'; tr.appendChild(h); }
+    var upd = function () { var more = fan.scrollWidth - fan.clientWidth - fan.scrollLeft > 8; h.hidden = !more; fan.classList.toggle('more', more); };
+    upd(); if (!fan._sw) { fan._sw = 1; fan.addEventListener('scroll', upd, { passive: true }); }
+  }
+  // Go lives in the plan row, glowing only when the plan is complete
+  function goInPlan() {
+    var go = $('readybtn'), row = q('#tray.hand3 .planrow'); if (!go || !row) return;
+    if (go.parentNode !== row) row.appendChild(go);
+    go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
+    go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
+  }
+  var _rd = renderDock; renderDock = function () {
+    _rd(); toBar(); goInPlan(); fitHand();
+    $('dock').classList.toggle('sel', !!q('#tray.hand3'));
+    sizeDock();
+  };
+  addEventListener('resize', function () { toBar(); fitHand(); setTimeout(sizeDock, 60); });
+  var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); };
+  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } }, 700);
+  // story banner never sits over an open window
+  var mo = new MutationObserver(function () { document.body.classList.toggle('wd-win', !!q('.gx-drawer.on, .gx-drawer.open, #insp:not([hidden])')); });
+  mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
 })();
 
 </script>
