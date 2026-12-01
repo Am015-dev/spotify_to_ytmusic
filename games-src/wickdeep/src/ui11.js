@@ -1,0 +1,84 @@
+// ui11: TABLE LAYOUT (fix1). Phone: the board is exactly as tall as the room needs at full width, the hand takes the rest
+// (3 full cards + a peek and a swipe hint, cards fill the height), one-line hero bar, Go sits in the plan row.
+// PC: goal + initiative in the top bar, board fills the space above one fitted card row, plan slots + Go docked right.
+// Presentation only: reads G/D, never changes rules.
+(function () {
+  var q = function (s, r) { return (r || document).querySelector(s); };
+  var PH = function () { return matchMedia('(max-width:700px)').matches; };
+  var BAR = function () { return q('.gx-bar'); };
+  // goal chip into the top bar (all sizes); initiative order too on wide screens
+  function toBar() {
+    var bar = BAR(), sp = q('.gx-bar .gx-sp'); if (!bar || !sp) return;
+    var want = PH() ? $('board') : bar;   // phone: goal + order share one row on the board's top corners
+    ['goalchip', 'order'].forEach(function (id) { var e = $(id); if (e && e.parentNode !== want) { if (want === bar) bar.insertBefore(e, sp); else want.appendChild(e); } });
+  }
+  // the room's world box (same formula as ui8)
+  function roomBox() {
+    var ks = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); }); if (!ks.length) return null;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    ks.forEach(function (k) { var w = hexWorld(k); x0 = Math.min(x0, w.x); x1 = Math.max(x1, w.x); y0 = Math.min(y0, w.y); y1 = Math.max(y1, w.y); });
+    return { x0: x0, x1: x1, y0: y0, y1: y1, w: x1 - x0 + SQ3 + 0.3, h: y1 - y0 + 2.3 };
+  }
+  function topRes() {   // board px covered by the coach strip and (phone) the order row
+    var b = $('board').getBoundingClientRect(), t = 0;
+    ['nstrip', 'order', 'goalchip'].forEach(function (id) { var e = $(id); if (!e || e.hidden || !e.offsetParent || !b.height || !$('board').contains(e)) return; var r = e.getBoundingClientRect(); if (r.height && r.top < b.top + b.height * 0.4) t = Math.max(t, r.bottom - b.top); });
+    return t;
+  }
+  var M = function () { return BW < 500 ? 8 : 12; };
+  fitCam = function (force) {
+    if (!G || (!CAM.fit && !force)) return;
+    var r = roomBox(); if (!r) return;
+    var top = topRes() + 4, bot = dockOver() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
+    CAM.z = Math.max(12, Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h));
+    CAM.x = (r.x0 + r.x1) / 2;
+    var yc = top + ah / 2;   // screen y of the room centre
+    CAM.y = (r.y0 + r.y1) / 2 + 0.15 - (yc - BH / 2) / CAM.z;
+    var sb = WD_ROOMBOX(); CAM.y += ((sb.t + sb.b) / 2 - yc) / CAM.z;   // toScreen has its own offsets: centre on the measured box
+  };
+  // phone: size the dock so the board is just tall enough for the room at full width
+  var sizing = false;
+  function sizeDock() {
+    var dock = $('dock'); if (!dock) return;
+    if (!PH() || !G || UI.mode !== 'play') { if (dock.style.height) { dock.style.height = ''; dock.style.maxHeight = ''; } return; }
+    var r = roomBox(); if (!r || sizing) return;
+    var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
+    var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
+    var minDock = Math.min(avail * 0.62, 300 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
+    var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
+    if (Math.abs(dock.offsetHeight - dh) < 4) return;
+    sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
+    requestAnimationFrame(function () { sizing = false; resize(); });
+  }
+  // fit the hand: phone = 3 full cards + peek; wide = all cards in one row
+  function fitHand() {
+    var fan = q('#tray.hand3 .fan'); if (!fan) return;
+    var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
+    if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
+    var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
+    fan.style.setProperty('--fw', Math.max(92, Math.min(150, cw)) + 'px');
+  }
+  function swipeHint(fan) {
+    var tr = $('tray'), h = q('.swipe', tr);
+    if (!h) { h = document.createElement('span'); h.className = 'swipe'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'; tr.appendChild(h); }
+    var upd = function () { var more = fan.scrollWidth - fan.clientWidth - fan.scrollLeft > 8; h.hidden = !more; fan.classList.toggle('more', more); };
+    upd(); if (!fan._sw) { fan._sw = 1; fan.addEventListener('scroll', upd, { passive: true }); }
+  }
+  // Go lives in the plan row, glowing only when the plan is complete
+  function goInPlan() {
+    var go = $('readybtn'), row = q('#tray.hand3 .planrow'); if (!go || !row) return;
+    if (go.parentNode !== row) row.appendChild(go);
+    go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
+    go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
+  }
+  var _rd = renderDock; renderDock = function () {
+    _rd(); toBar(); goInPlan(); fitHand();
+    $('dock').classList.toggle('sel', !!q('#tray.hand3'));
+    sizeDock();
+  };
+  addEventListener('resize', function () { toBar(); fitHand(); setTimeout(sizeDock, 60); });
+  var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); };
+  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } }, 700);
+  // story banner never sits over an open window
+  var mo = new MutationObserver(function () { document.body.classList.toggle('wd-win', !!q('.gx-drawer.on, .gx-drawer.open, #insp:not([hidden])')); });
+  mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+})();
