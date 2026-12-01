@@ -285,7 +285,7 @@ body.tut #bulbbtn{visibility:hidden}
 /* ---------- tutorial windows: float, drag, minimise, close; never block the board */
 .tw{position:fixed;z-index:80;width:min(320px,calc(100vw - 24px));background:#fbf7ee;color:#1a1612;border-radius:14px;border:2px solid #14100c;box-shadow:0 8px 24px rgba(0,0,0,.45);font-family:Arial,sans-serif;font-size:.95rem;line-height:1.35}
 .tw header{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;background:#14100c;color:#ffcf5a;border-radius:11px 11px 0 0;cursor:grab;touch-action:none}
-.tw header b{flex:1;font-size:.95rem}
+.tw header b{flex:1;font-size:.95rem;padding-left:8px}
 .tw header button{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:1.2rem;border-radius:8px}
 .tw .twb{padding:10px 12px 12px;max-height:calc(100vh - 150px);overflow:auto}
 .tw .twb p{margin:0 0 8px}.tw .why{color:#5b4a2c;font-size:.87rem}
@@ -306,5 +306,49 @@ body.tut #bulbbtn{visibility:hidden}
 #legend .lg svg{flex:0 0 40px;width:40px;height:40px}
 #legend .lg b{display:block;font-size:.95rem}#legend .lg span{font-size:.87rem;color:#4a4033}
 .gwb.rcard .what{font-family:Arial,sans-serif;font-weight:700;color:#1d4fae;margin:0 0 6px}
+/* ---------- HUD v4 (owner 1 Dec: a game, not a spreadsheet): slim icon top bar | the map | dock with ONE prompt strip; details open as sheets */
+.gx-app{grid-template-rows:auto minmax(0,1fr) auto}
+#tbar{display:flex;align-items:center;gap:4px;padding:4px 6px;padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)));background:var(--hud);border-bottom:1px solid var(--hudln);position:relative;z-index:6;min-width:0}
+#tbar #hudL{position:static;display:flex;gap:4px;flex:0 0 auto}
+#tbar .rb{width:44px;height:44px;box-shadow:none}
+#tbar #bulbbtn{opacity:1;visibility:visible}#tbar #bulbbtn svg{width:24px;height:24px;display:block;fill:#ffd95a;stroke:#ffd95a;stroke-width:1.6}#tbar #bulbbtn svg path{stroke:#ffd95a}
+#tbar #side{position:static;width:auto;flex:1 1 auto;min-width:0;flex-direction:row;justify-content:flex-end;align-items:center;gap:4px}
+#tbar .pc{min-height:44px;min-width:48px;padding:2px 8px;gap:6px;box-shadow:none;flex:0 1 auto;justify-content:center}
+#tbar .pc .pt,#tbar .pc span,#tbar .pc small{display:none}
+#tbar .pc.d{background:var(--dawnc)}#tbar .pc.g{background:var(--gloamc)}#tbar .pc.t{border-color:var(--gold2)}#tbar .pc.me{box-shadow:0 0 0 2px var(--gold2)}
+#tbar .pc div{flex-direction:column;align-items:center;row-gap:2px}
+#tbar .pc b{font-size:1rem;color:#fff}
+#tbar .pc .bar{width:34px;height:4px;margin:0}
+#tbar #rival{display:none}
+#zoomb{top:auto;bottom:8px;transform:none}
+#zoomb #keyB{display:none}
+#dock #phase{position:static;transform:none;min-width:0;max-width:none;padding:0 0 2px;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left;display:flex;flex-direction:column;gap:1px}
+#dock #msg{position:static;transform:none;width:auto;left:auto;right:auto;top:auto;background:transparent;border:0;border-left:4px solid var(--gold2);border-radius:0;box-shadow:none;padding:2px 8px;min-height:0;font-size:1rem;line-height:1.25;text-align:left}
+#dock #phT{font-size:13px;font-weight:400;color:var(--hudmu);padding-left:12px}#dock #phT.mine{color:var(--gold2)}
+#dock #phS{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ .gx-app{grid-template-rows:auto minmax(0,1fr)}#tbar{grid-column:1/3;grid-row:1}#board{grid-row:2}#dock{grid-row:2}
+}
+/* PC: map on the left, the dock is a docked side panel; sheets open as a docked panel next to it, never over the dock */
+@media (min-width:1000px){
+ .gx-app{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr)}
+ #tbar{grid-column:1/3;grid-row:1;padding:6px 12px;gap:8px}#board{grid-column:1;grid-row:2}
+ #dock{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--hudln);overflow:auto;justify-content:flex-start;gap:12px;padding:16px}
+ #tbar .pc{padding:2px 12px;min-width:120px}#tbar .pc .pt{display:flex}#tbar .pc span{display:inline;font-size:16px}#tbar .pc div{flex-direction:row;align-items:baseline;column-gap:6px}#tbar .pc b{font-size:1.05rem}
+ #tbar .pc .bar{width:60px;flex-basis:auto}
+ #tbar #rival{display:flex;flex-direction:row;align-items:center;gap:6px;max-width:none;min-height:44px;padding:2px 10px}#tbar #rival .rl{font-size:16px}
+ #zoomb #keyB{display:inline-flex}
+ #dock #msg{font-size:1.1rem}#dock #phT{font-size:16px}#dock #phS{display:flex;padding-left:12px}
+ #drow{flex-wrap:wrap}#acts{max-height:none}
+ .sheet{left:auto;right:360px;top:auto;bottom:0;width:420px;max-height:calc(100% - 60px);border:1px solid var(--ink);border-radius:12px 0 0 0;transform:translateX(105%)}
+ .sheet:not(.on){transform:translateX(calc(100% + 380px))}
+ #scrim{right:360px}
+}
+.rdl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--hud);color:var(--hudtx);border-radius:10px;padding:6px 10px;margin:0 0 10px;font-family:Arial,sans-serif}.rdl .rl{font-size:.9rem;font-weight:700}.rdl div{display:flex;gap:3px;align-items:center}
+#dock #msg{justify-content:flex-start}
+/* the floating Lessons pill covered the map and the title; lessons open from Help (Lessons checklist) and the title (Learn to play) */
+.gxst-q{display:none!important}
+/* zoom is for the open map only: hide it while a window or the battle is up */
+body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
 </style>
 </head>

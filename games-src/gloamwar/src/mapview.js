@@ -132,8 +132,7 @@ MV.apply = function () { var m = document.getElementById('map'); if (!m) return;
   var k = MV.k; m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', Math.min(2, Math.max(1, 15 / (31 * k))).toFixed(3)); m.style.setProperty('--tc', Math.min(2.4, Math.max(1, 14 / (17 * k))).toFixed(3));
   if (MV._lk !== MV.k) { MV._lk = MV.k; MV.labels(); }
   if (window.closeRCard && !MV.keepCard) closeRCard(); };
-// PC (board wider than 900px): top banner (#msg) and bottom pill (#phase) cover the board edges, so the map lives in an inset area
-MV.inset = function (W) { return W > 900 ? { t: 64, b: 56 } : { t: 0, b: 0 }; };
+MV.inset = function () { return { t: 0, b: 0 }; };   // HUD v4: no banner floats over the map any more
 MV.clamp = function () { var b = document.getElementById('board'), W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W); var mw = MAPW * MV.k, mh = MAPH * MV.k, Hi = H - ins.t - ins.b; MV.tx = mw <= W ? (W - mw) / 2 : Math.min(0, Math.max(W - mw, MV.tx)); MV.ty = mh <= Hi ? ins.t + (Hi - mh) / 2 : Math.min(ins.t, Math.max(H - ins.b - mh, MV.ty)); };
 MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min(W / MAPW, Hi / MAPH) * 0.98; MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
 // region labels: clamp inside the map, and hide any label whose box lies within 64 map units of a token centre
