@@ -693,6 +693,33 @@ html.gx-play .gx-bar h1{display:none}
   #tray.hand3 .fan .cd.wc.sel{transform:translateY(-14px)}
 }
 
+/* ui9: the Table window (scenario card, hero mats, modifier decks, element board, items) */
+.ttabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+.ttab{flex:1 1 0;min-width:0;min-height:44px;padding:0 2px;border-radius:8px;border:1px solid #5b4a5e;background:#1c1620;color:#e9dfc8;font:700 13px/1 var(--tx)}
+.ttab.on{background:#e8a33c;color:#1a0f08;border-color:#000}
+.tbody{font:14px/1.35 var(--tx);color:var(--ink)}.tbody h4{margin:0 0 6px;font:700 15px/1.2 var(--px);color:var(--flame)}.tbody p{margin:0 0 6px}
+.tsmall{font-size:13px;color:#cbbfa6}.tintro{font-style:italic;color:#e9dbbb}
+.tmat{display:flex;gap:10px;padding:10px;margin:0 0 8px;border-radius:10px;border:2px solid var(--hc);background:#1b1622}
+.tpor{flex:0 0 56px;width:56px;height:56px;border-radius:8px;object-fit:cover;object-position:50% 20%;border:2px solid var(--hc)}
+.tmb{flex:1;min-width:0}.tmh{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.tmh b{font:700 15px/1.2 var(--tx);color:#ffe7b0}.tmh span{font-size:13px;color:#cbbfa6}
+.trole{font-size:13px;color:#cbbfa6;margin:0 0 4px}
+.tst{display:flex;align-items:center;gap:8px;font:700 13px/1.2 var(--tx);margin:2px 0}.tst span:first-child{flex:0 0 92px}
+.tbar{flex:1;height:8px;border-radius:4px;background:#000;overflow:hidden;border:1px solid #3a3146}.tbar span{display:block;height:100%}
+.tpl{display:flex;gap:4px;align-items:center;margin:6px 0}.tcoin{font-size:13px;color:#e8c27a;margin-left:6px}
+.titems{display:flex;flex-wrap:wrap;gap:4px}.titems i{font-style:normal;font-size:13px;padding:3px 6px;border-radius:5px;background:#2a2018;border:1px solid #6b5a48}.titems i.used{opacity:.55}.titems i.none{background:none;border:0;color:#9a8a78}
+.tdeck{padding:8px 10px;margin:0 0 8px;border-radius:8px;background:#1b1622;border:1px solid #3a3146}
+.tdh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}.tdh b{color:#ffe7b0}.tdh span{font-size:13px;color:#cbbfa6}
+.tdrow{display:flex;gap:6px;align-items:center}.tleft{display:flex;flex-wrap:wrap;gap:3px}.tleft i{font:700 12px/1.3 var(--tx);font-style:normal;padding:1px 5px;border-radius:4px;background:#2a2230}
+.mdk{flex:0 0 40px;height:56px;border-radius:5px;border:1.5px solid #000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#efe4cc;color:#1a0f08}
+.mdk.back{background:repeating-linear-gradient(45deg,#7a2a24 0 4px,#3a1414 4px 8px);color:#fff0c0}.mdk b{font:700 14px/1 var(--px)}.mdk em{font:11px/1.2 var(--tx);font-style:normal}
+.mdk.good{background:#cfe8b8}.mdk.bad{background:#f0c0b0}.mdk.crit{background:#ffe27a}.mdk.miss{background:#555;color:#fff}.mdk.none{opacity:.5}
+.telb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:8px}
+.tel{padding:8px;border-radius:8px;border:1.5px solid #3a3146;background:#1b1622;opacity:.7}.tel.s2{opacity:1;border-color:var(--ec);box-shadow:0 0 12px color-mix(in srgb,var(--ec) 45%,transparent)}.tel.s1{opacity:.9;border-color:color-mix(in srgb,var(--ec) 55%,#3a3146)}
+.tei{display:inline-flex;width:22px;height:22px;color:var(--ec);vertical-align:middle;margin-right:4px}.tei svg{width:22px;height:22px}.tel b{font-size:14px}.tes{float:right;font:700 12px/22px var(--px);color:var(--ec)}
+body:has(.gx-drawer.on) #nring,body:has(.gx-drawer.on) #coach{visibility:hidden}
+.mstat{display:flex;gap:8px;align-items:center;margin:0 0 6px}.mstat .tpor{flex:0 0 48px;width:48px;height:48px}
+.mstat table{border-collapse:collapse;font:13px/1.3 var(--tx)}.mstat th,.mstat td{padding:1px 6px;text-align:center}.mstat tr.on{background:#3a2a18;color:#ffe7b0;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -702,6 +729,7 @@ html.gx-play .gx-bar h1{display:none}
   <span id="roundc" class="chip rnum" data-engine="G.round"></span>
   <div id="els" aria-label="Elements"></div>
   <span class="gx-sp"></span>
+  <button class="gx-ibtn" data-gx="tabled" aria-expanded="false" aria-label="Table: scenario, heroes, decks, elements, items" title="Table"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16M10 10v8"/></svg><span>Table</span></button>
   <button class="gx-ibtn" data-gx="mond" aria-expanded="false" aria-label="Monsters" title="Monsters"><svg viewBox="0 0 24 24"><path d="M5 20v-8a7 7 0 0 1 14 0v8l-3-2-2 2-2-2-2 2-2-2zM9 11h.01M15 11h.01"/></svg><span>Monsters</span></button>
   <button class="gx-ibtn" data-gx="logd" aria-expanded="false" aria-label="Log" title="Log"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h6M10 12h6M10 16h4"/></svg><span>Log</span></button>
   <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/></svg><span>Rules</span></button>
@@ -7010,6 +7038,98 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     if (f.elite) { var ex = s.x + R * 0.62, ey = s.y + R * 0.18, er = Math.max(7, R * 0.2); CX.fillStyle = '#f2c94c'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath();
       for (var j = 0; j < 10; j++) { var ang = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? er * 0.5 : er; CX[j ? 'lineTo' : 'moveTo'](ex + rr * Math.cos(ang), ey + rr * Math.sin(ang)); } CX.closePath(); CX.fill(); CX.stroke(); }
   };
+})();
+// ui9: THE TABLE window (top-bar "Table"): the components of the table game, each one tap away and never on the main screen.
+// Tabs: Scenario card (goal, progress, round, special rules), Hero mats (class, level, HP, XP bar, hand/played/lost, items, conditions),
+// Modifier decks (deck/discard, last drawn, what is left), Element board (strong/waning/inert + which cards in hand make or use each),
+// Items. Presentation only: reads G / CAMP / D.
+(function () {
+  var TABS = [['sc', 'Scenario'], ['heroes', 'Heroes'], ['decks', 'Decks'], ['els', 'Elements'], ['items', 'Items']];
+  var ST = { 2: 'strong', 1: 'waning', 0: 'inert' };
+  function por(tile) { var k = (tile || '').replace('dk:', ''); return window.WD_DK && WD_DK[k] ? '<img class="tpor" alt="" src="' + WD_DK[k] + '">' : ''; }
+  function bar(v, max, col) { return '<span class="tbar"><span style="width:' + Math.round(100 * Math.max(0, Math.min(1, max ? v / max : 0))) + '%;background:' + col + '"></span></span>'; }
+  function modTxt(m) { return m.v === 'x2' ? 'x2' : m.v === 'null' ? 'MISS' : m.v === 'bless' ? 'Bless x2' : m.v === 'curse' ? 'Curse MISS' : (m.v > 0 ? '+' : m.v < 0 ? '−' : '+') + Math.abs(m.v); }
+  function deckHTML(name, d) {
+    if (!d) return '';
+    var cnt = {}; d.draw.forEach(function (m) { var t = modTxt(m); cnt[t] = (cnt[t] || 0) + 1; });
+    var last = d.disc.length ? d.disc[d.disc.length - 1] : null;
+    return '<div class="tdeck"><div class="tdh"><b>' + esc(name) + '</b><span>' + d.draw.length + ' in deck · ' + d.disc.length + ' drawn' + (d.resh ? ' · reshuffles at round end' : '') + '</span></div>' +
+      '<div class="tdrow"><span class="mdk back"><b>' + d.draw.length + '</b></span><span class="mdk' + (last ? ' ' + (last.v === 'x2' ? 'crit' : last.v === 'null' ? 'miss' : last.v > 0 ? 'good' : last.v < 0 ? 'bad' : '') : ' none') + '"><b>' + (last ? esc(modTxt(last)) : '–') + '</b><em>last</em></span>' +
+      '<span class="tleft">' + Object.keys(cnt).sort().map(function (k) { return '<i>' + esc(k) + ' ×' + cnt[k] + '</i>'; }).join('') + '</span></div></div>';
+  }
+  function camp(f) { return CAMP && CAMP.party ? CAMP.party.filter(function (p) { return p.cls === f.cls; })[0] : null; }
+  function scHTML() {
+    var sc = D.SCEN[G.sc], g = sc.goal, mons = {};
+    G.figs.forEach(function (f) { if (f.hp > 0 && (f.kind === 'mon' || f.kind === 'boss')) mons[f.type] = (mons[f.type] || 0) + (f.pos ? 1 : 0); });
+    var ST8 = window.WD_STORY && WD_STORY.sc ? WD_STORY.sc(G.sc) : null;
+    return '<div class="tsc"><h4>' + esc(sc.n || 'Scenario') + '</h4><p class="tgoal"><b>Goal:</b> ' + esc(g.text || goalLine()) + '</p><p><b>Now:</b> ' + esc(goalLine()) + ' · Round ' + G.round + (g.t === 'survive' ? ' of ' + g.n : '') + '</p>' +
+      '<p><b>Danger level:</b> ' + G.L + ' (trap damage ' + D.trapDmg(G.L) + ', coin worth ' + D.goldPerCoin(G.L) + ' gold, bonus XP ' + D.bonusXp(G.L) + ')</p>' +
+      (sc.rules ? '<p><b>Special rule:</b> ' + esc(sc.rules) + '</p>' : '') + ((sc.intro || []).length ? '<p class="tintro">' + sc.intro.map(esc).join(' ') + '</p>' : '') +
+      (ST8 && ST8.goalLine ? '<p class="tintro">' + esc(ST8.goalLine) + '</p>' : '') +
+      '<p><b>Rooms open:</b> ' + Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length + ' of ' + (G.rooms ? Object.keys(G.rooms).length || G.rooms : '?') + '</p></div>';
+  }
+  function heroesHTML() {
+    return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) {
+      var H = D.HERO[f.cls], p = camp(f), xp = (p ? p.xp : 0) + (f.sxp || 0), lv = f.lvl || 1, nx = D.XP_LEVEL[lv] || D.XP_LEVEL[D.XP_LEVEL.length - 1], pv = D.XP_LEVEL[lv - 1] || 0;
+      var cs = Object.keys(f.cond || {}).map(function (c) { return D.COND_NAME[c] || c; });
+      var its = (f.items || []).map(function (it) { var I = D.ITEM_BY[it.id] || { n: it.id, slot: '?' }; return '<i class="' + (it.st === 'ok' ? '' : 'used') + '">' + esc(I.n) + ' <small>' + esc(I.slot) + (it.st === 'ok' ? '' : ', used') + '</small></i>'; }).join('');
+      return '<div class="tmat" style="--hc:' + H.col + '">' + por(H.tile) + '<div class="tmb"><div class="tmh"><b>' + esc(H.n) + '</b><span>Level ' + lv + (f.exh ? ' · exhausted' : f.hp <= 0 ? ' · knocked out' : '') + '</span></div>' +
+        '<p class="trole">' + esc(H.role) + '</p>' +
+        '<div class="tst"><span>HP ' + Math.max(0, f.hp) + '/' + f.max + '</span>' + bar(f.hp, f.max, '#7fc46a') + '</div>' +
+        '<div class="tst"><span>XP ' + xp + (lv < 9 ? ' / ' + nx : '') + '</span>' + bar(xp - pv, nx - pv, '#e8c27a') + '</div>' +
+        '<div class="tpl"><span class="pile back"><i></i><b>' + f.hand.length + '</b><em>hand</em></span><span class="pile disc"><i></i><b>' + f.disc.length + '</b><em>played</em></span><span class="pile lostp"><i></i><b>' + f.lost.length + '</b><em>lost</em></span>' +
+        '<span class="tcoin"><b>' + (f.coins || 0) + '</b> coins' + (p ? ' · ' + p.gold + ' gold' : '') + '</span></div>' +
+        (cs.length ? '<p><b>Conditions:</b> ' + cs.map(esc).join(', ') + '</p>' : '') +
+        '<div class="titems">' + (its || '<i class="none">No items</i>') + '</div>' +
+        (f.lost.length ? '<p class="tsmall"><b>Lost:</b> ' + f.lost.map(function (c) { return esc(D.CARD[c].n); }).join(', ') + '</p>' : '') + '</div></div>';
+    }).join('');
+  }
+  function decksHTML() {
+    return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) { return deckHTML(D.HERO[f.cls].n, f.amd); }).join('') + deckHTML('Monsters', G.mamd) +
+      '<p class="tsmall">Every attack draws one card. x2 doubles, MISS deals nothing; both reshuffle the deck at the end of the round. Bless and curse cards leave after they are drawn.</p>';
+  }
+  function elsHTML() {
+    var make = {}, use = {};
+    E.liveHeroes(G).forEach(function (f) { f.hand.forEach(function (c) { E.parse(D.CARD[c].top + ',' + D.CARD[c].bot).forEach(function (a) { if (a.t === 'infuse') (make[a.e] = make[a.e] || []).push(D.CARD[c].n); if (a.use) (use[a.use.e] = use[a.use.e] || []).push(D.CARD[c].n); }); }); });
+    return '<div class="telb">' + E.EL.map(function (e) {
+      var s = G.el[e] || 0;
+      return '<div class="tel s' + s + '" style="--ec:' + ELC[e] + '"><span class="tei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + EL_SVG[e] + '</svg></span><b>' + esc(D.EL_NAME[e]) + '</b><span class="tes">' + ST[s] + '</span>' +
+        '<p class="tsmall">' + (make[e] ? 'Made by: ' + make[e].map(esc).join(', ') : 'No card in hand makes it') + (use[e] ? '<br>Used by: ' + use[e].map(esc).join(', ') : '') + '</p></div>';
+    }).join('') + '</div><p class="tsmall">A card that makes an element sets it strong at the end of that turn. It wanes each round end, then goes inert. Using it (strong or waning) gives that card its bonus and spends it.</p>';
+  }
+  function itemsHTML() {
+    return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) {
+      var H = D.HERO[f.cls];
+      return '<div class="tdeck"><div class="tdh"><b>' + esc(H.n) + '</b></div>' + ((f.items || []).length ? f.items.map(function (it) { var I = D.ITEM_BY[it.id] || { n: it.id, text: '', slot: '', use: '' };
+        return '<p><b>' + esc(I.n) + '</b> <small>(' + esc(I.slot) + ', ' + esc(I.use) + (it.st === 'ok' ? ', ready' : ', used') + ')</small>: ' + esc(I.text) + '</p>'; }).join('') : '<p class="tsmall">No items yet. Buy them on the campaign map.</p>') + '</div>';
+    }).join('');
+  }
+  function bodyHTML() {
+    if (!G) return '<p>Start a scenario to see the table.</p>';
+    var t = UI.ttab || 'sc', f = { sc: scHTML, heroes: heroesHTML, decks: decksHTML, els: elsHTML, items: itemsHTML }[t];
+    return '<div class="ttabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" role="tab" class="ttab' + (x[0] === t ? ' on' : '') + '" aria-selected="' + (x[0] === t) + '" data-tt="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="tbody">' + f() + '</div>';
+  }
+  function paint() { var d = $('tabled'); if (d) d.querySelector('.gx-drawer-body').innerHTML = bodyHTML(); }
+  window.WD_TABLE = { open: function (t) { UI.ttab = t || UI.ttab || 'sc'; GX.show('tabled'); paint(); }, html: bodyHTML };
+  try {
+    GX.drawer('tabled', 'Table', el('div', '', ''), true);
+    var prev = GX.onShow; GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'tabled') paint(); };
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tt]'); if (!b) return; UI.ttab = b.dataset.tt; paint(); });
+  } catch (e) { }
+  // monster stat card on tap: portrait, normal / elite numbers at this danger level, how it picks its target
+  var _sf = showFig; showFig = function (f) {
+    if (f.kind !== 'mon' && f.kind !== 'boss') return _sf(f);
+    var m = f.kind === 'mon' ? D.MON[f.type] : D.BOSS[f.type], head = '<div class="mstat">' + por(m.tile);
+    if (f.kind === 'mon') { var n = D.monStats(f.type, G.L, false), e = D.monStats(f.type, G.L, true);
+      head += '<table><tr><th></th><th>HP</th><th>Move</th><th>Attack</th><th>Range</th></tr>' + [['Normal', n, !f.elite], ['Elite', e, f.elite]].map(function (r) { return '<tr class="' + (r[2] ? 'on' : '') + '"><th>' + r[0] + '</th><td>' + r[1].hp + '</td><td>' + r[1].mv + '</td><td>' + r[1].atk + '</td><td>' + (r[1].rng || '–') + '</td></tr>'; }).join('') + '</table>'; }
+    head += '</div><p class="tsmall">Focus: the hero it can reach with the fewest moves; ties go to the closest, then the lowest initiative. Danger level ' + G.L + '.</p>';
+    var si = showInsp; showInsp = function (t, h) { si(t, head + h); }; try { _sf(f); } finally { showInsp = si; }
+  };
+  // the top-bar element chips and the goal chip open their component in the Table window
+  document.addEventListener('click', function (e) {
+    if (!G) return; var b = e.target.closest && e.target.closest('#els [data-el], #goalchip'); if (!b) return;
+    e.stopImmediatePropagation(); closeInsp(); WD_TABLE.open(b.id === 'goalchip' ? 'sc' : 'els');
+  }, true);
 })();
 
 </script>
