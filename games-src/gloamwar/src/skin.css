@@ -87,3 +87,5 @@ body{background:var(--wood)}
 .sheet{padding:16px 18px calc(16px + var(--sab,env(safe-area-inset-bottom,0px)))!important}
 /* phone: an open window owns the screen; the dock's dice and buttons step back until it closes */
 @media (max-width:999px){body:has(.sheet.on) #mydice,body:has(.sheet.on) #acts{visibility:hidden}}
+/* PC: the game menu is a centred window over the game (MISTAKES #8/#28), not a side strip half over the board */
+@media (min-width:900px){#setd.gx-drawer{left:50%;right:auto;width:min(900px,calc(100vw - 32px));transform:translate(-50%,24px);opacity:0;transition:transform .2s ease,opacity .2s ease}#setd.gx-drawer.on{transform:translate(-50%,0);opacity:1}}
