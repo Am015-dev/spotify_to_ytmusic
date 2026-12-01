@@ -26,7 +26,8 @@
     var i = 0;
     function paint() {
       var p = list[i];
-      box.innerHTML = '<div class="spanel">' + art(p.art) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      var bg = p.bg === '--wd-title' && innerWidth < 700 ? '--wd-title-phone' : p.bg; box.style.setProperty('--sbg', bg ? 'var(' + bg + ')' : 'none'); box.classList.toggle('sfull', !!p.bg);   // fixall: full-bleed backdrop, different per slide
+      box.innerHTML = '<div class="spanel">' + (p.bg && /^(title|end-win)$/.test(p.art) ? '' : art(p.art)) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
         '<div class="sdots">' + list.map(function (_, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
         '<div class="sbtns"><button type="button" class="btn" id="storyskip">Skip</button><button type="button" class="btn go x" id="storynext">' + (i < list.length - 1 ? 'Next' : label) + '</button></div></div>';
       $('storynext').addEventListener('click', function () { if (++i < list.length) paint(); else end(); });

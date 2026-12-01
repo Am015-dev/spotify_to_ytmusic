@@ -231,7 +231,7 @@ function dockSelect() {
     var i = picked.indexOf(c), el = cardEl(c, { sel: i >= 0, ord: i >= 0 ? i + 1 : 0 });
     el.addEventListener('click', function () {
       var p = UI.sel[f.id] = (UI.sel[f.id] || []).slice(), j = p.indexOf(c);
-      if (j >= 0) p.splice(j, 1); else { if (p.length >= 2) p.shift(); p.push(c); }
+      if (j >= 0) { p.splice(j, 1); toast('Unpicked ' + D.CARD[c].n); } else { if (p.length >= 2) toast('Swapped out ' + D.CARD[p.shift()].n); p.push(c); }   // fixall: say when a card leaves the plan
       UI.det = c; sfx('tick'); renderDock();
     });
     tray.appendChild(el);

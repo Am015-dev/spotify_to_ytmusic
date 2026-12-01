@@ -1,0 +1,47 @@
+// ui16 (fixall): keyword tips the first time a word shows up in your hand, and a Glossary section at the top of the Rules window.
+// Presentation only. Seen words are remembered in localStorage (wd-kw-seen).
+(function () {
+  var KW = [
+    ['Initiative', /^\d+$/, 'The big number on a card. Lowest acts first; your turn uses the number of your first card.', '.cd.wc .in'],
+    ['Stuck', /Stuck/, 'A stuck figure cannot move on its next turn.'],
+    ['Light', /Light/, 'An element. A card that makes Light leaves it strong for this round and next; other cards can use it up for a bonus.'],
+    ['Hit back', /Hit back/, 'Any foe that attacks this figure from next to it takes this much damage.'],
+    ['Shield', /Shield/, 'Lowers the damage of every attack on this figure by this much, until the round ends.'],
+    ['lost / played', /lost/, 'Played cards come back when you rest. A card marked lost is gone for the rest of the scenario.']
+  ];
+  window.WD_GLOSSARY = KW;
+  var seen = {}; try { seen = JSON.parse(localStorage.getItem('wd-kw-seen') || '{}'); } catch (e) { }
+  var tip = null, tq = 0;
+  function close() { if (tip) { tip.remove(); tip = null; } }
+  function show(k, el) {
+    close(); var r = el.getBoundingClientRect(); if (!r.width) return;
+    tip = document.createElement('div'); tip.className = 'kwtip'; tip.setAttribute('role', 'status');
+    tip.innerHTML = '<b>' + esc(k[0]) + '</b> ' + esc(k[2]) + '<span class="kwx">Tap to close</span>';
+    document.body.appendChild(tip);
+    var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10;
+    if (y < 60) y = r.bottom + 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    tip.addEventListener('click', close);
+    clearTimeout(tq); tq = setTimeout(close, 6000);
+  }
+  function scan() {
+    if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST)) return;
+    var tray = $('tray'); if (!tray || !tray.offsetParent) return;
+    for (var i = 0; i < KW.length; i++) {
+      var k = KW[i]; if (seen[k[0]]) continue;
+      var hit = null;
+      if (k[3]) hit = tray.querySelector(k[3]);
+      else [].some.call(tray.querySelectorAll('.cd.wc .aw, .cd.wc .tg, .cd.wc .am'), function (e) { var r = e.getBoundingClientRect(); if (k[1].test(e.textContent) && r.right > 0 && r.left < innerWidth) { hit = e; return true; } });
+      if (!hit) continue;
+      seen[k[0]] = 1; try { localStorage.setItem('wd-kw-seen', JSON.stringify(seen)); } catch (e) { }
+      show(k, hit); return;
+    }
+  }
+  var _rd = renderDock; renderDock = function () { _rd(); setTimeout(scan, 900); };
+  document.addEventListener('pointerdown', function (e) { if (tip && !tip.contains(e.target)) close(); }, true);
+  // Glossary at the top of the Rules window (the drawer is built at boot, before this file runs)
+  var rb = document.querySelector('#rulesd .gx-drawer-body') || $('rulesd');
+  if (rb) { var g = document.createElement('div'); g.innerHTML = '<h4 id="wdgloss">Glossary</h4><dl class="wdgl">' + KW.map(function (k) { return '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[2]) + '</dd>'; }).join('') +
+      Object.keys(D.COND_NAME).filter(function (c) { return c !== 'imm'; }).map(function (c) { return '<dt>' + esc(D.COND_NAME[c]) + '</dt><dd>' + esc(D.COND_TIP[c] || '') + '</dd>'; }).join('') + '</dl>';
+    rb.insertBefore(g, rb.firstChild); }
+})();

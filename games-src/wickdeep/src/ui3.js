@@ -17,12 +17,9 @@ function showTitle() {
   s.appendChild(row);
   var m = el('div', 'menu'); m.style.marginTop = '16px';
   var saved = loadGame(), camp = C.load();
-  m.appendChild(btn(saved ? 'Continue' : camp ? 'Play campaign' : 'Play', 'go', function () { quickPlay(); }, 'playbtn0'));
-  m.appendChild(btn('Learn to play', '', function () { startTutorial(); }));
-  m.appendChild(btn('New campaign', '', function () { showParty(); }));
-  if (window.GXST) m.appendChild(btn('Lessons', '', function () { GXST.picker(); }, 'lessonsbtn0'));
+  m.appendChild(btn(saved ? 'Continue' : 'Start', 'go', function () { quickPlay(); }, 'playbtn0'));   // fixall: ONE start button; lessons, tutorial and new campaign live under Menu
   s.appendChild(m);
-  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all.'));
+  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all. Lessons and a new campaign: Menu (top right).'));
   showOnly('start');
 }
 function quickPlay() {
@@ -302,7 +299,7 @@ function initDrawers() {
   GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); })])); },
+      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
       help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });

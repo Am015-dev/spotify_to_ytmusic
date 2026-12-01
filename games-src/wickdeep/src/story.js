@@ -92,14 +92,14 @@
   var W = {
     cast: S.CAST,
     intro: [
-      { art: 'title', l: ['Wickdeep lived by candlelight, under an abbey drowned a hundred years ago.', 'One night every flame in town went out at once.'] },
-      { art: 'tentacles', l: ['Up on the hill, Abbot Corvane still rings his bell.', 'He should have died with the abbey. He did not.'] },
-      { art: 'amazon', l: ['Sister Wren, the candle-maker, found four strangers with lanterns.', '"Something is down in the cellar. Will you look?"'] }
+      { art: 'title', bg: '--wd-title', l: ['Wickdeep lived by candlelight, under an abbey drowned a hundred years ago.', 'One night every flame in town went out at once.'] },
+      { art: 'tentacles', bg: '--table-vault-stone', l: ['Up on the hill, Abbot Corvane still rings his bell.', 'He should have died with the abbey. He did not.'] },
+      { art: 'amazon', bg: '--table-tavern', l: ['Sister Wren, the candle-maker, found four strangers with lanterns.', '"Something is down in the cellar. Will you look?"'] }
     ],
     acts: {},
     ending: [
-      { art: 'end-win', l: ['The Unlit is ash. The tide sleeps.', 'Wickdeep\'s candles burn without a flicker.'] },
-      { art: 'amazon', l: ['Wren lights the first candle in the new abbey.', '"Lanterns are for carrying. Keep yours lit."'] }
+      { art: 'end-win', bg: '--wd-end-win', l: ['The Unlit is ash. The tide sleeps.', 'Wickdeep\'s candles burn without a flicker.'] },
+      { art: 'amazon', bg: '--table-tavern', l: ['Wren lights the first candle in the new abbey.', '"Lanterns are for carrying. Keep yours lit."'] }
     ],
     defaults: { brief: { s: 'wren', l: ['Keep your lanterns close.'] }, door: 'A door opens. The dark goes on.', outro: { s: 'tale', l: ['Another room won back from the dark.'] } }
   };
