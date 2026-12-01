@@ -1,0 +1,308 @@
+/* Gloamwar long campaign (Story mode): 48 scenario chapters on the full map, 3 acts, bosses, unlocks, renown, choices, awards.
+   Chapter data: window.CAMPAIGN (campaign.json, inlined by build.py). Screens: the shared kit gx-campaign.js (GXC).
+   Node-safe core (CAMPX): deal ops, goal check (campCheck, called from engine.js endActions), goal text, metrics, profile.
+   Page part: window.CAMP = { open, startChapter, unlocked, profile } and the showResult wrapper for UI.mode === 'camp'. */
+var CAMPX = (function () {
+  'use strict';
+  var X = {};
+  var HOLD = { hold: 1, safe: 1 };
+  // ---- features taught one by one (chapter.feat lists the new ones; G.scn.feat is the running list)
+  X.FEAT = {
+    dice: { n: 'Action dice', t: 'Tap a die, then pick what it does.' },
+    armies: { n: 'Armies', t: 'Army dice move troops and start battles.' },
+    company: { n: 'The Company', t: 'Character dice walk the lantern east.' },
+    cards: { n: 'Cards', t: 'Event dice play a card from your hand.' },
+    politics: { n: 'Nations', t: 'Muster dice push a nation toward war.' },
+    muster: { n: 'Mustering', t: 'Muster dice raise new troops at home.' },
+    sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
+    hunt: { n: 'The hunt', t: 'Gloam dice in the hunt box can find the lantern.' },
+    lamps: { n: 'Lamps', t: 'A lamp turns one die to any face, once a turn.' },
+    heroes: { n: 'Heroes on the map', t: 'Companions can leave the Company to lead armies.' },
+    minions: { n: 'Gloam captains', t: 'The Gloam can send its dread captains to war.' },
+    road: { n: 'The Ashen Road', t: 'At the gate, the lantern climbs the road to the Kiln.' }
+  };
+  X.featsUpTo = function (data, id) {
+    var out = [], ch = data.chapters;
+    for (var i = 0; i < ch.length; i++) { (ch[i].feat || []).forEach(function (f) { if (out.indexOf(f) < 0) out.push(f); }); if (ch[i].id === id) break; }
+    return out;
+  };
+  function rn(r) { return typeof REG !== 'undefined' && REG[r] ? REG[r].n : r; }
+  function list(a) { a = a.map(rn); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  // ---- goal text (also used by the tuner when it changes a turn limit)
+  X.goalText = function (g, lim, side) {
+    var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
+    switch (g.k) {
+      case 'road': return g.n <= 0 ? 'Bring the lantern onto the Ashen Road' + by : 'Climb the Ashen Road to step ' + g.n + by;
+      case 'taint': return 'Push the lantern\'s taint to ' + g.n + by;
+      case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
+      case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
+      case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
+      case 'war': return 'Bring ' + (typeof NATIONS !== 'undefined' ? NATIONS[g.nat].n : g.nat) + ' to war' + by;
+      case 'walk': return 'Walk the lantern ' + g.n + ' steps' + by;
+      case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
+      case 'hold': return 'Hold ' + list(g.rids) + until;
+      case 'safe': return 'Keep the taint below ' + g.n + until;
+    }
+    return 'Win' + by;
+  };
+  X.isHold = function (g) { return !!HOLD[g.k]; };
+  function deadComps(G) { return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; }
+  X.met = function (G, g, side) {
+    switch (g.k) {
+      case 'road': return G.F.road >= g.n;
+      case 'taint': return G.F.taint >= g.n;
+      case 'vp': return vpOf(G, side) >= g.n;
+      case 'take': return g.rids.filter(function (r) { return controller(G, r) === side; }).length >= (g.n || g.rids.length);
+      case 'clear': return !armyAt(G, g.rid, other(side));
+      case 'war': return G.pol[g.nat].s === 0;
+      case 'kill': return deadComps(G) >= g.n;
+      case 'walk': return (G.scn && G.scn.walk || 0) >= g.n;
+      case 'hold': return g.rids.every(function (r) { return controller(G, r) === side; });
+      case 'safe': return G.F.taint < g.n;
+    }
+    return false;
+  };
+  function end(G, side, why) { G.win = { side: side, why: why }; G.phase = 'over'; log(G, side, why === 'scn' ? 'Chapter goal met' : 'Chapter lost', 'win'); return true; }
+  // called at the end of every turn (engine.js endActions) when G.scn is set
+  X.check = function (G) {
+    var s = G.scn; if (!s || G.win) return false;
+    s.walk = (s.walk || 0) + (G.F.moved || 0);
+    var me = s.side, ok = X.met(G, s.goal, me);
+    if (X.isHold(s.goal)) { if (!ok) return end(G, other(me), 'scnlost'); if (G.turn >= s.lim) return end(G, me, 'scn'); return false; }
+    if (ok) return end(G, me, 'scn');
+    if (G.turn >= s.lim) return end(G, other(me), 'scnlost');
+    return false;
+  };
+  // ---- deal: ops are JSON arrays applied to a fresh game (units move between the board and the reserves, so counts stay true)
+  function take(G, n, i, k) { var m = Math.min(k, G.R[n][i]); G.R[n][i] -= m; return m; }
+  function room(G, rid) { var a = G.A[rid]; return 10 - (a ? units(a) : 0); }
+  function put(G, rid, n, r, e, l) {
+    r = take(G, n, 0, Math.min(r || 0, room(G, rid))); e = take(G, n, 1, Math.min(e || 0, room(G, rid) - r)); l = take(G, n, 2, l || 0);
+    if (r + e + l) addUnits(G, 'A', rid, n, r, e, l);
+  }
+  function cut(G, rid, n, r, e, l) {
+    var a = G.A[rid]; if (!a) return;
+    Object.keys(a).forEach(function (k) {
+      if (n && k !== n) return; var x = a[k];
+      var dr = r == null ? x[0] : Math.min(r, x[0]), de = e == null ? x[1] : Math.min(e, x[1]), dl = l == null ? x[2] : Math.min(l, x[2]);
+      x[0] -= dr; x[1] -= de; x[2] -= dl; G.R[k][0] += dr; G.R[k][1] += de; G.R[k][2] += dl;
+    });
+    clean(G, rid);
+  }
+  X.op = function (G, o) {
+    var k = o[0];
+    if (k === 'put') put(G, o[1], o[2], o[3], o[4], o[5]);
+    else if (k === 'cut') cut(G, o[1], o[2] || null, o[3], o[4], o[5]);
+    else if (k === 'cap') { cut(G, o[1]); var own = ownerSide(o[1]); if (own === o[2]) delete G.ctl[o[1]]; else G.ctl[o[1]] = o[2]; if (o[3]) put(G, o[1], o[3], o[4], o[5], o[6]); }
+    else if (k === 'pol') { G.pol[o[1]].s = o[2]; if (o[3] != null) G.pol[o[1]].a = !!o[3]; }
+    else if (k === 'taint') G.F.taint = Math.max(0, Math.min(11, o[1]));
+    else if (k === 'comp') { G.F.loc = o[1]; G.F.prog = o[2] || 0; G.F.road = o[3] == null ? -1 : o[3]; G.F.hid = true; }
+    else if (k === 'dead') { G.C[o[1]] = 'dead'; fixGuide(G); }
+    else if (k === 'out') { G.C[o[1]] = o[2]; fixGuide(G); }
+    else if (k === 'minion') { G.C[o[1]] = o[2]; G.minionSeen = 1; }
+    else if (k === 'cards') { for (var i = 0; i < o[2]; i++) if (!drawCard(G, o[1], o[1] + (i % 2 ? 'S' : 'C'))) drawCard(G, o[1], o[1] + (i % 2 ? 'C' : 'S')); }
+    else if (k === 'lamps') G.lamps[o[1]] = Math.max(0, G.lamps[o[1]] + o[2]);
+  };
+  function sideUnits(G, side) { var u = 0; Object.keys(G.A).forEach(function (r) { var a = G.A[r]; for (var n in a) if (natSide(n) === side) u += a[n][0] + a[n][1]; }); return u; }
+  X.sideUnits = sideUnits;
+  // up = upgrades {vet, cards, lamp, rank}; flags = choice flags {id: 'a'|'b'}
+  X.deal = function (G, c, flags, up, feats) {
+    var side = c.setup.side;
+    (c.ops || []).forEach(function (o) { X.op(G, o); });
+    (c.ifs || []).forEach(function (f) { var v = (flags && flags[f.f]) || f.def || 'a'; (f[v] || []).forEach(function (o) { X.op(G, o); }); });
+    up = up || {};
+    var home = side === 'D' ? ['citadel', 'au'] : ['blackgate', 'pt'];
+    if (up.vet) X.op(G, ['put', home[0], home[1], 0, up.vet, 0]);
+    if (up.cards) X.op(G, ['cards', side, up.cards]);
+    if (up.lamp && side === 'D') X.op(G, ['lamps', 'D', up.lamp]);
+    if (up.rank) { if (side === 'D') { if (G.F.road < 0) G.F.prog += 1; if (up.rank > 1) G.F.taint = Math.max(0, G.F.taint - 1); } else X.op(G, ['put', 'blackgate', 'pt', 0, 0, up.rank]); }
+    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, feat: feats || [], u0: sideUnits(G, side) };
+    // a nation's step count may sit at 1 only if it is awake, or the track would stall; wake those
+    NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 3 && natSide(n) === 'G') G.pol[n].a = true; });
+  };
+  X.metrics = function (G) {
+    var s = G.scn || {}, me = s.side || 'D', won = !!(G.win && G.win.side === me);
+    return { won: won, spare: won ? Math.max(0, (s.lim || 0) - G.turn) : 0, taint: G.F.taint, comps: COMPANIONS.filter(function (c) { return G.C[c] === 'F' || REG[G.C[c]]; }).length,
+      vp: vpOf(G, me), keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
+  };
+  // ---- profile: renown, upgrades, choice flags, awards, features (one localStorage key)
+  X.KEY = 'gw-camp-v1';
+  X.blank = function () { return { v: 1, renown: 0, spent: 0, up: { vet: 0, cards: 0, lamp: 0, rank: 0 }, flags: {}, ach: {}, feats: [], fails: {}, stars: {} }; };
+  X.load = function (store) { var p = null; try { p = JSON.parse(store.getItem(X.KEY)); } catch (e) { } if (!p || p.v !== 1) p = X.blank(); var b = X.blank(); for (var k in b) if (p[k] == null) p[k] = b[k]; return p; };
+  X.save = function (store, p) { try { store.setItem(X.KEY, JSON.stringify(p)); return true; } catch (e) { return false; } };
+  X.UPS = {
+    vet: { n: 'Veteran guard', t: '+1 elite at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
+    cards: { n: 'War chest', t: '+1 card in hand at the start.', cost: [50, 110], max: 2 },
+    lamp: { n: 'Spare lamp', t: '+1 lamp in Dawn chapters.', cost: [60], max: 1 },
+    rank: { n: 'Hero rank', t: 'Dawn: the lantern starts 1 step ahead, then 1 less taint. Gloam: +1 Gloamrider.', cost: [70, 150], max: 2 }
+  };
+  X.buy = function (p, k) { var u = X.UPS[k], lv = p.up[k] || 0; if (!u || lv >= u.max) return false; var c = u.cost[lv]; if (p.renown - p.spent < c) return false; p.spent += c; p.up[k] = lv + 1; return true; };
+  X.ACH = [
+    ['first', 'First light', 'Win your first chapter.'], ['gloam', 'Other side', 'Win a chapter as the Gloam.'],
+    ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Brass melted', 'Beat the Act 2 boss.'], ['boss3', 'Dawn breaks', 'Beat the final boss.'],
+    ['clean', 'Flawless act', 'Win every chapter of an act without a loss.'], ['three', 'Full marks', 'Get 3 stars on a chapter.'],
+    ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the lantern on the Ashen Road.'], ['kiln', 'Unmade', 'Unmake the Hollow Crown in the Kiln.'],
+    ['pure', 'Clean hands', 'Win a Dawn chapter with no taint.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
+    ['fellows', 'All together', 'Win a Dawn chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the taint to 8 or more as the Gloam.'],
+    ['veteran', 'Outfitted', 'Buy your first upgrade.'], ['decider', 'Hard choices', 'Make every campaign choice.'], ['renown', 'Legend', 'Earn 600 renown.']
+  ];
+  // awards earned by a finished game (pure: returns the new ids)
+  X.awards = function (p, G, c, won, data) {
+    var got = [], add = function (k) { if (!p.ach[k]) { p.ach[k] = 1; got.push(k); } }, me = c.setup.side;
+    if (won) {
+      add('first'); if (me === 'G') add('gloam'); if (c.boss) add('boss' + c.act);
+      if (G.F.road >= 0 && me === 'D') add('road'); if (G.win && G.win.why === 'kiln') add('kiln');
+      if (me === 'D' && G.F.taint === 0) add('pure'); if (me === 'D' && COMPANIONS.every(function (k) { return G.C[k] === 'F'; })) add('fellows');
+      if ((c.setup.lim - G.turn) >= 4) add('swift');
+      var inAct = data.chapters.filter(function (x) { return x.act === c.act; });
+      if (inAct.every(function (x) { return p.stars[x.id] && !p.fails[x.id]; })) add('clean');
+    }
+    if (me === 'G' && G.F.taint >= 8) add('hunter');
+    if ((G.log || []).some(function (l) { return l.k === 'capture' && l.s === me && /Gloam takes|Dawn takes/.test(l.x) && REGIONS.some(function (r) { return r.set === 'strong' && l.x.indexOf(r.n + ' (') >= 0; }); })) add('walls');
+    var tot = 0; for (var k in p.stars) tot += p.stars[k]; if (Object.keys(p.stars).some(function (k) { return p.stars[k] >= 3; })) add('three'); if (tot >= 60) add('hoard');
+    if (p.renown >= 600) add('renown');
+    var chs = data.chapters.filter(function (x) { return x.choice; }); if (chs.length && chs.every(function (x) { return p.flags[x.choice.f]; })) add('decider');
+    return got;
+  };
+  return X;
+})();
+function campCheck(G) { return CAMPX.check(G); }
+if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
+
+// ================================================================== page
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  var DATA = window.CAMPAIGN; if (!DATA) return;
+  var X = CAMPX, store = window.localStorage, PROF = null, PEND = [];
+  function prof() { if (!PROF) { try { PROF = X.load(store); } catch (e) { PROF = X.blank(); } } return PROF; }
+  function keep() { try { X.save(store, PROF); } catch (e) { } }
+  function byId(id) { for (var i = 0; i < DATA.chapters.length; i++) if (DATA.chapters[i].id === id) return DATA.chapters[i]; return null; }
+  // new features join the chapter intro as its first line
+  DATA.chapters.forEach(function (c) {
+    if (!(c.feat || []).length || c._featLine) return; c._featLine = 1;
+    var t = 'New: ' + c.feat.map(function (f) { return X.FEAT[f].n; }).join(', ') + '. ' + X.FEAT[c.feat[0]].t;
+    if (c.intro.length >= 4) c.intro.pop(); c.intro.unshift({ who: 'narrator', text: t });
+  });
+  var css = '.gwc-x{position:absolute;inset:0;z-index:7;background:rgba(20,12,6,.55);display:flex;align-items:flex-end;justify-content:center}' +
+    '.gwc-x .gxc-sheet{position:relative;max-height:90%;font-size:15px}.gwc-up{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--gxc-line)}' +
+    '.gwc-up div{flex:1 1 auto;min-width:0}.gwc-up b{display:block;font-size:16px}.gwc-up small{display:block;font-size:14px;color:var(--gxc-dim);line-height:1.3}' +
+    '.gwc-up .gxc-btn{min-width:96px;flex:0 0 auto}.gwc-up .gxc-btn:disabled{opacity:.45;box-shadow:none;cursor:default}.gwc-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}' +
+    '.gwc-ach div{border:2px solid var(--gxc-line);border-radius:10px;padding:6px 8px;font-size:14px;line-height:1.25;opacity:.55}.gwc-ach div.on{opacity:1;border-color:#b98a52;background:rgba(242,185,59,.18)}' +
+    '.gwc-ach b{display:block;font-size:14px}.gwc-tabs{display:flex;gap:8px;margin:6px 0}.gwc-tabs .gxc-btn{flex:1 1 0;min-width:0}.gwc-tabs .gxc-btn.on{background:#c9662a;color:#fff8ec}' +
+    '.gwc-ch{display:flex;flex-direction:column;gap:10px;margin-top:10px}.gwc-ch .gxc-btn{text-align:left;white-space:normal;line-height:1.3;padding:10px 14px}.gwc-ch small{display:block;font-weight:400;font-size:14px}' +
+    '.gwc-ren{font-weight:700;color:#7a4a12}.gxc-lock svg{width:16px;height:16px;display:block}.gwc-pt{width:100%;height:100%;display:grid;place-items:center}.gwc-pt svg{width:62%;height:62%}' +
+    '@media (min-width:900px){.gwc-x .gxc-sheet{font-size:16px}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  function svgIcon(name, fill) { return '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.lantern) + '" fill="' + (fill || '#f6e9c8') + '"/></svg>'; }
+  function portrait(who, size, c) {
+    var cs = (DATA.cast || {})[who] || (c && c.icon ? c : null) || DATA.cast.narrator;
+    var d = document.createElement('div'); d.className = 'gwc-pt'; d.style.background = cs.color || '#5a3a20'; d.innerHTML = svgIcon(cs.icon); return d;
+  }
+  var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="#2a1d10"/></svg>';
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function bt(cls, txt, on) { var b = el('button', 'gxc-btn ' + (cls || ''), txt); b.type = 'button'; b.addEventListener('click', on); return b; }
+  // a sheet over the kit's overlay (camp panel, choices)
+  function panel(fill) {
+    var host = document.querySelector('.gxc') || document.body, x = el('div', 'gwc-x'), sh = el('div', 'gxc-sheet');
+    x.appendChild(sh); host.appendChild(x);
+    var close = function () { if (x.parentNode) x.parentNode.removeChild(x); };
+    x.addEventListener('click', function (e) { if (e.target === x && !x.dataset.lock) close(); });
+    fill(sh, close, x); return close;
+  }
+  function campPanel(tab) {
+    panel(function (sh, close) {
+      var p = prof();
+      sh.appendChild(el('h3', null, 'War camp'));
+      sh.appendChild(el('p', 'gwc-ren', 'Renown to spend: ' + (p.renown - p.spent) + ' (earned ' + p.renown + ')'));
+      var tabs = el('div', 'gwc-tabs'), body = el('div');
+      var show = function (t) {
+        tabs.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); }); body.innerHTML = '';
+        if (t === 'up') Object.keys(X.UPS).forEach(function (k) {
+          var u = X.UPS[k], lv = p.up[k] || 0, row = el('div', 'gwc-up'), d = el('div');
+          d.appendChild(el('b', null, u.n + ' ' + lv + '/' + u.max)); d.appendChild(el('small', null, u.t)); row.appendChild(d);
+          var cost = u.cost[lv], b = bt(lv >= u.max ? 'ghost' : 'go', lv >= u.max ? 'Full' : cost + ' renown', function () { if (X.buy(p, k)) { if (!p.ach.veteran) p.ach.veteran = 1; keep(); close(); campPanel('up'); } });
+          b.disabled = lv >= u.max || p.renown - p.spent < cost; row.appendChild(b); body.appendChild(row);
+        });
+        else {
+          var g = el('div', 'gwc-ach'), n = 0;
+          X.ACH.forEach(function (a) { var on = !!p.ach[a[0]]; if (on) n++; var d = el('div', on ? 'on' : ''); d.appendChild(el('b', null, a[1])); d.appendChild(document.createTextNode(a[2])); g.appendChild(d); });
+          body.appendChild(el('p', 'gxc-dim', n + ' of ' + X.ACH.length + ' awards')); body.appendChild(g);
+        }
+      };
+      [['up', 'Upgrades'], ['ach', 'Awards']].forEach(function (t) { var b = bt('ghost', t[1], function () { show(t[0]); }); b.dataset.t = t[0]; tabs.appendChild(b); });
+      sh.appendChild(tabs); sh.appendChild(body); show(tab || 'up');
+      var c = bt('ghost', 'Close', close); c.setAttribute('data-gxc-esc', ''); c.style.marginTop = '10px'; sh.appendChild(c);
+    });
+  }
+  function choose(c) {
+    return new Promise(function (done) {
+      var q = c.choice, p = prof(); if (!q || p.flags[q.f]) return done();
+      panel(function (sh, close, x) {
+        x.dataset.lock = '1';
+        sh.appendChild(el('h3', null, 'A choice')); sh.appendChild(el('p', null, q.q));
+        var box = el('div', 'gwc-ch');
+        ['a', 'b'].forEach(function (k) { var b = bt(k === 'a' ? 'go' : 'ghost', '', function () { p.flags[q.f] = k; keep(); close(); done(); }); b.appendChild(el('b', null, q[k][0])); b.appendChild(el('small', null, q[k][1])); box.appendChild(b); });
+        sh.appendChild(box);
+      });
+    });
+  }
+  function headButtons() { var b = el('button', 'gxc-ib', 'Camp'); b.type = 'button'; b.setAttribute('aria-label', 'War camp: upgrades and awards'); b.addEventListener('click', function () { campPanel('up'); }); return [b]; }
+  function startCh(def) {
+    var p = prof(), feats = X.featsUpTo(DATA, def.id);
+    feats.forEach(function (f) { if (p.feats.indexOf(f) < 0) p.feats.push(f); }); keep();
+    var c = JSON.parse(JSON.stringify(byId(def.id))); c.setup = def.setup; c.easy = def.easy;
+    if (def.easy) c.setup = Object.assign({}, c.setup, { lim: c.setup.lim + (X.isHold(c.goal) ? -1 : 2) });
+    startGame({ side: c.setup.side, level: def.opponent.aiLevel, seed: (Date.now() & 0x7fffffff), mode: 'camp', noGoal: true, deal: function (G) { X.deal(G, c, p.flags, p.up, feats); } });
+  }
+  GXC.init({
+    game: 'gloamwar', data: DATA, startChapter: startCh, portrait: portrait, headButtons: headButtons,
+    isWon: function (G) { return !!(G.win && G.scn && G.win.side === G.scn.side); },
+    metrics: function (G) { return X.metrics(G); },
+    onExit: function () { try { showTitle(); } catch (e) { } },
+    scores: function (G) { return [vpOf(G, G.scn ? G.scn.side : 'D'), vpOf(G, G.scn ? other(G.scn.side) : 'G')]; },
+    seats: function (G) { var d = GXC.active(); return [{ name: 'You', me: true }, { name: d ? d.opponent.name : 'Rival', ai: d ? d.opponent.aiLevel : 'normal' }]; }
+  });
+  var open0 = GXC.open;
+  GXC.open = function () {
+    var r = open0.apply(this, arguments);
+    try { document.querySelectorAll('.gxc-lock').forEach(function (l) { l.innerHTML = LOCK; }); } catch (e) { }
+    return r;
+  };
+  var res0 = GXC.result;
+  GXC.result = function (r) { if (PEND.length) { r.unlocks = (r.unlocks || []).concat(PEND); PEND = []; } return res0.call(GXC, r); };
+  var show0 = showResult;
+  showResult = function () {
+    if (UI.mode !== 'camp' || !GXC.active()) return show0.apply(this, arguments);
+    if (UI.ended) return; UI.ended = true;
+    var def = GXC.active(), c = byId(def.id), p = prof(), won = !!(G.win && G.scn && G.win.side === G.scn.side);
+    try { sfx(won ? 'win' : 'lose'); } catch (e) { }
+    try { if (window.GXH) GXH.hide(); } catch (e) { }
+    // stars as the kit will count them, for renown
+    var m = X.metrics(G), stars = 0;
+    if (won) { stars = 1; for (var i = 1; i < def.stars.length; i++) if (GXC.testStar(def.stars[i].test, m)) stars++; stars = Math.min(stars, def.maxStars || 3); }
+    var best = p.stars[c.id] || 0;
+    if (won) {
+      var gain = 10 * Math.max(0, stars - best) + (best ? 2 : 10) + (c.boss && !best ? 25 : 0);
+      p.renown += gain; p.stars[c.id] = Math.max(best, stars);
+      PEND.push({ type: 'renown', text: '+' + gain + ' renown (spend it in the Camp)' });
+    } else p.fails[c.id] = (p.fails[c.id] || 0) + 1;
+    X.awards(p, G, c, won, DATA).forEach(function (k) { var a = X.ACH.filter(function (x) { return x[0] === k; })[0]; PEND.push({ type: 'award', text: a[1] + ': ' + a[2] }); });
+    var nx = DATA.chapters[DATA.chapters.indexOf(c) + 1];
+    if (won && !best && nx) X.featsUpTo(DATA, nx.id).filter(function (f) { return p.feats.indexOf(f) < 0; }).forEach(function (f) { PEND.push({ type: 'feature', text: 'Next: ' + X.FEAT[f].n }); });
+    keep();
+    setTimeout(function () {
+      GXC.finish(G, { won: won, turns: G.turn }).then(function () {
+        if (won && c.choice && !p.flags[c.choice.f] && document.querySelector('.gxc.gxc-map-on')) choose(c).then(function () { X.awards(p, G, c, won, DATA); keep(); });
+      });
+    }, 300);
+  };
+  window.CAMP = {
+    open: function () { try { closeSheet(); battleClose(); } catch (e) { } GXC.open(); },
+    startChapter: function (id) { GXC.play(id); },
+    unlocked: function () { return prof().feats.slice(); },
+    // the running chapter's goal line for the HUD: 'Turn 3 of 7: Take Cragmaw by the end of turn 7.'
+    goal: function (g) { g = g || window.G; return g && g.scn ? 'Turn ' + g.turn + ' of ' + g.scn.lim + ': ' + g.scn.goal.text : ''; },
+    profile: function () { return JSON.parse(JSON.stringify(prof())); },
+    panel: campPanel, reset: function () { PROF = X.blank(); keep(); GXC.reset(); }
+  };
+})();
