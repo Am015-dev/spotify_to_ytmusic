@@ -1,6 +1,6 @@
 {
  "game": "gloamwar",
- "title": "The Long Night of the Lantern",
+ "title": "The Long Night",
  "version": 1,
  "cast": {
   "narrator": {
@@ -116,13 +116,10 @@
    "boss": false,
    "theatre": "Greenhold",
    "regions": [
-    "lanternvale",
     "hobstead",
-    "stagheath",
     "bramwash",
     "flintbarrow",
-    "cinderwold",
-    "ashhollow"
+    "cinderwold"
    ],
    "intro": [
     {
@@ -149,12 +146,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the lantern 3 steps by the end of turn 7.",
+    "text": "Walk the lantern 3 steps by the end of turn 5.",
     "k": "walk",
     "n": 3
    },
@@ -241,12 +238,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Ferrystone and Oakthrone until the end of turn 7.",
+    "text": "Hold Ferrystone and Oakthrone until the end of turn 8.",
     "k": "hold",
     "rids": [
      "ferrystone",
@@ -319,10 +316,10 @@
    "act": 1,
    "title": "Riders at Cragmaw",
    "boss": false,
-   "theatre": "the Pale Throne",
+   "theatre": "Hearthlands",
    "regions": [
-    "cragmaw",
-    "ferrystone"
+    "ferrystone",
+    "cragmaw"
    ],
    "intro": [
     {
@@ -349,12 +346,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Cragmaw by the end of turn 7.",
+    "text": "Take Cragmaw by the end of turn 5.",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -412,24 +409,18 @@
      1
     ],
     [
-     "cut",
-     "cragmaw",
-     "pt",
-     1
-    ],
-    [
      "put",
      "ferrystone",
      "gr",
      2,
-     2,
+     1,
      1
     ],
     [
      "put",
      "ferrystone",
      "hl",
-     2,
+     1,
      0,
      0
     ]
@@ -474,12 +465,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Ferrystone by the end of turn 7.",
+    "text": "Take Ferrystone by the end of turn 16.",
     "k": "take",
     "rids": [
      "ferrystone"
@@ -559,11 +550,11 @@
    "intro": [
     {
      "who": "pell",
-     "text": "The Hearthlands still think this is not their war."
+     "text": "Hearth and Deepforge still sit this war out."
     },
     {
      "who": "hobb",
-     "text": "Ring the bells. Use Muster dice on them."
+     "text": "Ring the bells. Use Muster dice on both."
     }
    ],
    "outro": [
@@ -581,14 +572,17 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 2,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Hearthlands to war by the end of turn 7.",
+    "text": "Bring Hearthlands and Deepforge Clans to war by the end of turn 2.",
     "k": "war",
-    "nat": "hl"
+    "nats": [
+     "hl",
+     "df"
+    ]
    },
    "twist": null,
    "hints": true,
@@ -626,8 +620,14 @@
     [
      "pol",
      "hl",
-     2,
-     1
+     3,
+     0
+    ],
+    [
+     "pol",
+     "df",
+     3,
+     0
     ],
     [
      "put",
@@ -665,8 +665,9 @@
    "theatre": "the Pale Throne",
    "regions": [
     "coldmoor",
+    "kettlecross",
     "thistledown",
-    "kettlecross"
+    "northmarch"
    ],
    "intro": [
     {
@@ -693,12 +694,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Thistledown and Kettlecross until the end of turn 7.",
+    "text": "Hold Thistledown and Kettlecross until the end of turn 14.",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -754,9 +755,33 @@
      "put",
      "coldmoor",
      "pt",
-     6,
+     5,
      0,
      1
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     2,
+     1,
+     0
+    ],
+    [
+     "put",
+     "thistledown",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    [
+     "put",
+     "northmarch",
+     "hl",
+     1,
+     1,
+     0
     ]
    ],
    "ifs": [],
@@ -791,8 +816,8 @@
    "theatre": "the Pale Throne",
    "regions": [
     "coldmoor",
-    "northmarch",
-    "kettlecross"
+    "kettlecross",
+    "northmarch"
    ],
    "intro": [
     {
@@ -819,18 +844,17 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Northmarch and Kettlecross by the end of turn 7.",
+    "text": "Take Northmarch and Kettlecross by the end of turn 14.",
     "k": "take",
     "rids": [
      "northmarch",
      "kettlecross"
-    ],
-    "n": 1
+    ]
    },
    "twist": null,
    "hints": true,
@@ -875,9 +899,25 @@
      "put",
      "coldmoor",
      "pt",
-     6,
-     1,
+     4,
+     0,
      1
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     1,
+     0,
+     0
+    ],
+    [
+     "put",
+     "northmarch",
+     "hl",
+     1,
+     0,
+     0
     ]
    ],
    "ifs": [],
@@ -893,8 +933,7 @@
    "theatre": "Hearthlands",
    "regions": [
     "redheath",
-    "frostdowns",
-    "pikefen"
+    "frostdowns"
    ],
    "intro": [
     {
@@ -921,12 +960,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Deepforge Clans to war by the end of turn 7.",
+    "text": "Bring Deepforge Clans to war by the end of turn 6.",
     "k": "war",
     "nat": "df"
    },
@@ -966,8 +1005,8 @@
     [
      "pol",
      "df",
-     2,
-     1
+     3,
+     0
     ],
     [
      "put",
@@ -1006,8 +1045,8 @@
    "regions": [
     "redheath",
     "kellcrag",
-    "hammerdeep",
-    "brightwater"
+    "brightwater",
+    "hammerdeep"
    ],
    "intro": [
     {
@@ -1034,12 +1073,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Hammerdeep and Brightwater until the end of turn 7.",
+    "text": "Hold Hammerdeep and Brightwater until the end of turn 14.",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -1101,8 +1140,8 @@
      "put",
      "redheath",
      "sh",
-     6,
-     1,
+     5,
+     0,
      0
     ],
     [
@@ -1112,6 +1151,22 @@
      3,
      0,
      1
+    ],
+    [
+     "put",
+     "brightwater",
+     "hl",
+     3,
+     1,
+     0
+    ],
+    [
+     "put",
+     "hammerdeep",
+     "df",
+     0,
+     1,
+     0
     ],
     [
      "pol",
@@ -1152,8 +1207,7 @@
    "theatre": "Hearthlands",
    "regions": [
     "redheath",
-    "brightwater",
-    "umbermere"
+    "brightwater"
    ],
    "intro": [
     {
@@ -1180,12 +1234,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 12,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Brightwater by the end of turn 7.",
+    "text": "Take Brightwater by the end of turn 12.",
     "k": "take",
     "rids": [
      "brightwater"
@@ -1252,7 +1306,7 @@
    "theatre": "the Pale Throne",
    "regions": [
     "badgermarsh",
-    "hollowdeep"
+    "grimmere"
    ],
    "intro": [
     {
@@ -1279,12 +1333,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 4,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 4 until the end of turn 7.",
+    "text": "Keep the taint below 4 until the end of turn 4.",
     "k": "safe",
     "n": 4
    },
@@ -1351,10 +1405,11 @@
    "act": 1,
    "title": "Lamps in the Dark",
    "boss": false,
-   "theatre": "the Pale Throne",
+   "theatre": "Hearthlands",
    "regions": [
-    "badgermarsh",
-    "ashfields"
+    "coldstead",
+    "tansytor",
+    "umbermere"
    ],
    "intro": [
     {
@@ -1386,9 +1441,9 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the lantern 5 steps by the end of turn 7.",
+    "text": "Walk the lantern 4 steps by the end of turn 7.",
     "k": "walk",
-    "n": 5
+    "n": 4
    },
    "twist": null,
    "hints": true,
@@ -1425,7 +1480,7 @@
    "ops": [
     [
      "comp",
-     "badgermarsh",
+     "coldstead",
      0
     ],
     [
@@ -1460,8 +1515,8 @@
    "theatre": "Hearthlands",
    "regions": [
     "ottercrag",
-    "tansytor",
-    "rookwold"
+    "rookwold",
+    "pikefen"
    ],
    "intro": [
     {
@@ -1488,12 +1543,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 3 by the end of turn 7.",
+    "text": "Push the lantern's taint to 3 by the end of turn 8.",
     "k": "taint",
     "n": 3
    },
@@ -1583,12 +1638,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Cragmaw by the end of turn 7.",
+    "text": "Take Cragmaw by the end of turn 8.",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -1706,8 +1761,7 @@
     "duskhollow",
     "wrenhollow",
     "sailhaven",
-    "westdelve",
-    "ironreach"
+    "westdelve"
    ],
    "intro": [
     {
@@ -1734,12 +1788,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Sailhaven and Westdelve until the end of turn 7.",
+    "text": "Hold Sailhaven and Westdelve until the end of turn 5.",
     "k": "hold",
     "rids": [
      "sailhaven",
@@ -1820,6 +1874,468 @@
    "unlock": []
   },
   {
+   "id": "c49",
+   "act": 1,
+   "title": "Kellcrag Watch",
+   "boss": false,
+   "theatre": "Deepforge",
+   "regions": [
+    "kellcrag",
+    "redheath",
+    "hammerdeep",
+    "ironreach"
+   ],
+   "intro": [
+    {
+     "who": "brokk",
+     "text": "Raiders on two sides of my hills."
+    },
+    {
+     "who": "sylwen",
+     "text": "Hold Hammerdeep and Ironreach."
+    }
+   ],
+   "outro": [
+    {
+     "who": "brokk",
+     "text": "The hills are still ours."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Hammerdeep and Ironreach until the end of turn 7.",
+    "k": "hold",
+    "rids": [
+     "hammerdeep",
+     "ironreach"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "kellcrag",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c50",
+   "act": 1,
+   "title": "Greenhold Rises",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "hollowdeep",
+    "stagheath",
+    "lanternvale",
+    "silverbough"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "They come for the woods now."
+    },
+    {
+     "who": "kestrel",
+     "text": "Keep Lanternvale and Silverbough."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The trees stand. So do we."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Lanternvale and Silverbough until the end of turn 7.",
+    "k": "hold",
+    "rids": [
+     "lanternvale",
+     "silverbough"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hollowdeep",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "stagheath",
+     "pt",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c51",
+   "act": 1,
+   "title": "Wetherbarrow Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "wetherbarrow",
+    "kettlecross",
+    "thistledown"
+   ],
+   "intro": [
+    {
+     "who": "murk",
+     "text": "The shire road is open."
+    },
+    {
+     "who": "grell",
+     "text": "Take Kettlecross or Thistledown."
+    }
+   ],
+   "outro": [
+    {
+     "who": "murk",
+     "text": "The shire pays tribute now."
+    }
+   ],
+   "opponent": {
+    "name": "Pell",
+    "cast": "pell",
+    "personality": "Small, brave, hard to catch.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take 1 of Kettlecross and Thistledown by the end of turn 7.",
+    "k": "take",
+    "rids": [
+     "kettlecross",
+     "thistledown"
+    ],
+    "n": 1
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "wetherbarrow",
+     "pt",
+     5,
+     1,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c52",
+   "act": 1,
+   "title": "Steppe Raiders",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "hazelbarrow",
+    "redheath",
+    "brightwater",
+    "oakthrone"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "Riders from the steppe, many of them."
+    },
+    {
+     "who": "brokk",
+     "text": "Brightwater and Oakthrone. Hold."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "They rode off. Market day is back."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Brightwater and Oakthrone until the end of turn 7.",
+    "k": "hold",
+    "rids": [
+     "brightwater",
+     "oakthrone"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hazelbarrow",
+     "sh",
+     6,
+     1,
+     0
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
    "id": "c16",
    "act": 1,
    "title": "The Wraith-Marshal",
@@ -1858,12 +2374,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 13,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Cragmaw by the end of turn 7.",
+    "text": "Take Cragmaw by the end of turn 13.",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -1931,6 +2447,11 @@
      "df",
      0,
      1
+    ],
+    [
+     "cut",
+     "cragmaw",
+     "pt"
     ],
     [
      "put",
@@ -2031,12 +2552,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Aurel Citadel and Varrow Crossing until the end of turn 9.",
+    "text": "Hold Aurel Citadel and Varrow Crossing until the end of turn 16.",
     "k": "hold",
     "rids": [
      "citadel",
@@ -2149,9 +2670,7 @@
     "citadel",
     "wraithpass",
     "oxendale",
-    "teaselwick",
-    "kestlestead",
-    "heronmoor"
+    "teaselwick"
    ],
    "intro": [
     {
@@ -2178,12 +2697,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Wraithpass by the end of turn 9.",
+    "text": "Take Wraithpass by the end of turn 14.",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -2243,12 +2762,6 @@
      1
     ],
     [
-     "cut",
-     "wraithpass",
-     "pt",
-     3
-    ],
-    [
      "out",
      "kestrel",
      "citadel"
@@ -2262,27 +2775,29 @@
   {
    "id": "c19",
    "act": 2,
-   "title": "Fall of the Crossing",
+   "title": "Hold the Pass",
    "boss": false,
-   "theatre": "the Pale Throne",
+   "theatre": "Aurelmont",
    "regions": [
-    "quarryglen",
-    "crossing"
+    "citadel",
+    "charglen",
+    "wraithpass",
+    "barleycombe"
    ],
    "intro": [
     {
      "who": "voice",
-     "text": "The Crossing guards the white city."
+     "text": "The white city wants our pass."
     },
     {
      "who": "voice",
-     "text": "Take it, and the city is open."
+     "text": "Hold Wraithpass. Give nothing."
     }
    ],
    "outro": [
     {
      "who": "voice",
-     "text": "The Crossing falls. The walls are next."
+     "text": "The pass is still ours."
     }
    ],
    "opponent": {
@@ -2294,15 +2809,15 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Varrow Crossing by the end of turn 9.",
-    "k": "take",
+    "text": "Hold Wraithpass until the end of turn 11.",
+    "k": "hold",
     "rids": [
-     "crossing"
+     "wraithpass"
     ]
    },
    "twist": null,
@@ -2315,19 +2830,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
-     "test": {
-      "k": "spare",
-      "op": ">=",
-      "v": 2
-     }
-    },
-    {
-     "text": "Keep 75% of your troops",
+     "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
-      "v": 75
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
      }
     }
    ],
@@ -2335,7 +2850,7 @@
     "aiLevel": "easy",
     "twist": null,
     "maxStars": 2,
-    "text": "The rival plays gentler and you get 2 more turns"
+    "text": "The rival plays gentler and you get 1 turn less to hold"
    },
    "ops": [
     [
@@ -2352,11 +2867,19 @@
     ],
     [
      "put",
-     "quarryglen",
-     "pt",
-     6,
+     "citadel",
+     "au",
      1,
-     1
+     1,
+     0
+    ],
+    [
+     "put",
+     "charglen",
+     "pt",
+     2,
+     0,
+     0
     ]
    ],
    "ifs": [],
@@ -2373,7 +2896,7 @@
    "regions": [
     "sbrass",
     "belllea",
-    "mallowwick"
+    "birchmarsh"
    ],
    "intro": [
     {
@@ -2400,12 +2923,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Varrn to war by the end of turn 9.",
+    "text": "Bring Varrn to war by the end of turn 5.",
     "k": "war",
     "nat": "va"
    },
@@ -2445,8 +2968,8 @@
     [
      "pol",
      "va",
-     2,
-     1
+     3,
+     0
     ],
     [
      "pol",
@@ -2505,12 +3028,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Corvel Fords and Shieldkeep until the end of turn 9.",
+    "text": "Hold Corvel Fords and Shieldkeep until the end of turn 16.",
     "k": "hold",
     "rids": [
      "fords",
@@ -2636,12 +3159,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Corvel Fords and Hallowmead by the end of turn 9.",
+    "text": "Take 1 of Corvel Fords and Hallowmead by the end of turn 16.",
     "k": "take",
     "rids": [
      "fords",
@@ -2747,12 +3270,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of North Brassmoor and South Brassmoor by the end of turn 9.",
+    "text": "Take 1 of North Brassmoor and South Brassmoor by the end of turn 16.",
     "k": "take",
     "rids": [
      "nbrass",
@@ -2835,8 +3358,7 @@
    "theatre": "Varrn",
    "regions": [
     "fernlea",
-    "windmere",
-    "emberholt"
+    "nabbrook"
    ],
    "intro": [
     {
@@ -2863,12 +3385,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring the lantern onto the Ashen Road by the end of turn 9.",
+    "text": "Bring the lantern onto the Ashen Road by the end of turn 16.",
     "k": "road",
     "n": 0
    },
@@ -2952,8 +3474,8 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "grimmere"
+    "aldertor",
+    "briarreach"
    ],
    "intro": [
     {
@@ -2980,12 +3502,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 6 by the end of turn 9.",
+    "text": "Push the lantern's taint to 6 by the end of turn 16.",
     "k": "taint",
     "n": 6
    },
@@ -3024,8 +3546,7 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
+     "aldertor",
      0
     ],
     [
@@ -3054,8 +3575,7 @@
     "sorrelcrag",
     "thornholt",
     "brinemouth",
-    "lampfield",
-    "haredowns"
+    "lampfield"
    ],
    "intro": [
     {
@@ -3082,12 +3602,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Brinemouth and Lampfield until the end of turn 9.",
+    "text": "Hold Brinemouth and Lampfield until the end of turn 14.",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -3197,12 +3717,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 3,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Quarryglen by the end of turn 9.",
+    "text": "Destroy the army at Quarryglen by the end of turn 3.",
     "k": "clear",
     "rid": "quarryglen"
    },
@@ -3255,15 +3775,15 @@
      "put",
      "quarryglen",
      "pt",
-     4,
-     0,
-     1
+     8,
+     2,
+     2
     ],
     [
      "put",
      "crossing",
      "au",
-     3,
+     2,
      1,
      1
     ],
@@ -3271,8 +3791,8 @@
      "put",
      "marrowmere",
      "au",
-     3,
-     1,
+     2,
+     0,
      0
     ]
    ],
@@ -3290,7 +3810,6 @@
    "regions": [
     "whisperwood",
     "hallowmead",
-    "birchmarsh",
     "willowholt"
    ],
    "intro": [
@@ -3390,8 +3909,7 @@
    "theatre": "Varrn",
    "regions": [
     "fernlea",
-    "nabbrook",
-    "dunridge"
+    "emberholt"
    ],
    "intro": [
     {
@@ -3418,12 +3936,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 6 until the end of turn 9.",
+    "text": "Keep the taint below 6 until the end of turn 5.",
     "k": "safe",
     "n": 6
    },
@@ -3529,12 +4047,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Shieldkeep and Hallowmead until the end of turn 9.",
+    "text": "Hold Shieldkeep and Hallowmead until the end of turn 16.",
     "k": "hold",
     "rids": [
      "shieldkeep",
@@ -3650,8 +4168,8 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "wetherbarrow"
+    "scorchford",
+    "yarrowdale"
    ],
    "intro": [
     {
@@ -3678,12 +4196,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Strike down 1 companion by the end of turn 9.",
+    "text": "Strike down 1 companion by the end of turn 16.",
     "k": "kill",
     "n": 1
    },
@@ -3722,8 +4240,7 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
+     "scorchford",
      0
     ],
     [
@@ -3743,16 +4260,491 @@
    "unlock": []
   },
   {
+   "id": "c53",
+   "act": 2,
+   "title": "Lampfield Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "quarryglen",
+    "nettlemoor",
+    "lampfield",
+    "citadel"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Two hosts, from the pass and the coast."
+    },
+    {
+     "who": "hobb",
+     "text": "Keep Lampfield and the Citadel."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The road is ours. They broke."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 9,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Lampfield and Aurel Citadel until the end of turn 9.",
+    "k": "hold",
+    "rids": [
+     "lampfield",
+     "citadel"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "nettlemoor",
+     "sh",
+     4,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c54",
+   "act": 2,
+   "title": "The Horse Lords",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "larkridge",
+    "ravenreach",
+    "sbrass"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "The riders want a fight."
+    },
+    {
+     "who": "darian",
+     "text": "Point them at South Brass."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The brass town is ours."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 9,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take South Brassmoor by the end of turn 9.",
+    "k": "take",
+    "rids": [
+     "sbrass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "larkridge",
+     "va",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "ravenreach",
+     "va",
+     2,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c55",
+   "act": 2,
+   "title": "Brass Night",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fords",
+    "mallowwick",
+    "corvel",
+    "nbrass"
+   ],
+   "intro": [
+    {
+     "who": "vael",
+     "text": "They dare come to my tower."
+    },
+    {
+     "who": "vael",
+     "text": "Hold Corvel and North Brass."
+    }
+   ],
+   "outro": [
+    {
+     "who": "vael",
+     "text": "My walls drink their courage."
+    }
+   ],
+   "opponent": {
+    "name": "Darian",
+    "cast": "darian",
+    "personality": "Proud captain of the white walls.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 9,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Corvel Tower and North Brassmoor until the end of turn 9.",
+    "k": "hold",
+    "rids": [
+     "corvel",
+     "nbrass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "fords",
+     "va",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "mallowwick",
+     "au",
+     3,
+     1,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c56",
+   "act": 2,
+   "title": "Windmere Fields",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "dunridge",
+    "whisperwood",
+    "hallowmead",
+    "windmere"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "The Voice sends a host at the fields."
+    },
+    {
+     "who": "darian",
+     "text": "Hallowmead and Windmere must not fall."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The harvest is safe."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 9,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Hallowmead and Windmere until the end of turn 9.",
+    "k": "hold",
+    "rids": [
+     "hallowmead",
+     "windmere"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "dunridge",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "whisperwood",
+     "pt",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
    "id": "c32",
    "act": 2,
    "title": "Vael the Brass Magus",
    "boss": true,
-   "theatre": "Varrn",
+   "theatre": "Corvel",
    "regions": [
+    "corvel",
+    "mallowwick",
     "fords",
     "whisperwood",
-    "oxenbrook",
-    "corvel"
+    "oxenbrook"
    ],
    "intro": [
     {
@@ -3781,12 +4773,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Corvel Tower by the end of turn 9.",
+    "text": "Take Corvel Tower by the end of turn 14.",
     "k": "take",
     "rids": [
      "corvel"
@@ -3855,6 +4847,20 @@
      "corvel"
     ],
     [
+     "cut",
+     "corvel",
+     "cv",
+     2
+    ],
+    [
+     "put",
+     "mallowwick",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
      "put",
      "fords",
      "va",
@@ -3919,8 +4925,7 @@
     "saltfang",
     "drakeford",
     "brinemouth",
-    "seawatch",
-    "coppertor"
+    "seawatch"
    ],
    "intro": [
     {
@@ -4052,7 +5057,7 @@
     "brinemouth",
     "dunesreach",
     "khazmar",
-    "mirelea"
+    "saltreach"
    ],
    "intro": [
     {
@@ -4166,7 +5171,7 @@
     "thornholt",
     "brinemouth",
     "redsand",
-    "hollinfen"
+    "haredowns"
    ],
    "intro": [
     {
@@ -4193,12 +5198,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Brinemouth by the end of turn 11.",
+    "text": "Take Brinemouth by the end of turn 14.",
     "k": "take",
     "rids": [
      "brinemouth"
@@ -4247,8 +5252,8 @@
      "put",
      "sorrelcrag",
      "sh",
-     6,
-     1,
+     7,
+     2,
      0
     ],
     [
@@ -4258,6 +5263,12 @@
      3,
      0,
      0
+    ],
+    [
+     "cut",
+     "brinemouth",
+     "au",
+     1
     ]
    ],
    "ifs": [],
@@ -4276,7 +5287,7 @@
     "redheath",
     "steppegate",
     "ironwold",
-    "cairncombe"
+    "mirelea"
    ],
    "intro": [
     {
@@ -4303,12 +5314,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Steppegate by the end of turn 11.",
+    "text": "Take Steppegate by the end of turn 16.",
     "k": "take",
     "rids": [
      "steppegate"
@@ -4397,8 +5408,7 @@
     "hazelbarrow",
     "ashfen",
     "oakthrone",
-    "brightwater",
-    "saltreach"
+    "brightwater"
    ],
    "intro": [
     {
@@ -4425,12 +5435,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Oakthrone and Brightwater until the end of turn 11.",
+    "text": "Hold Oakthrone and Brightwater until the end of turn 16.",
     "k": "hold",
     "rids": [
      "oakthrone",
@@ -4531,7 +5541,6 @@
     "lampfield",
     "sorrelcrag",
     "nettlemoor",
-    "barleycombe",
     "mossdale"
    ],
    "intro": [
@@ -4559,12 +5568,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win 3 points of enemy cities and strongholds by the end of turn 11.",
+    "text": "Win 3 points of enemy cities and strongholds by the end of turn 16.",
     "k": "vp",
     "n": 3
    },
@@ -4649,11 +5658,12 @@
    "act": 3,
    "title": "Gallowmere",
    "boss": false,
-   "theatre": "the Pale Throne",
+   "theatre": "Greenhold",
    "regions": [
-    "gallowmere",
     "silverbough",
-    "glimwash"
+    "glimwash",
+    "gallowmere",
+    "ashhollow"
    ],
    "intro": [
     {
@@ -4680,12 +5690,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Gallowmere by the end of turn 11.",
+    "text": "Take Gallowmere by the end of turn 14.",
     "k": "take",
     "rids": [
      "gallowmere"
@@ -4743,12 +5753,6 @@
      1
     ],
     [
-     "cut",
-     "gallowmere",
-     "pt",
-     3
-    ],
-    [
      "put",
      "silverbough",
      "gr",
@@ -4792,23 +5796,23 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "briarreach"
+    "aldertor",
+    "gorsebrook"
    ],
    "intro": [
     {
      "who": "orrin",
-     "text": "Two steps up the road. That is all."
+     "text": "Reach the gate, then three steps up."
     },
     {
      "who": "pell",
-     "text": "All? It feels like a mountain."
+     "text": "Is that all? It feels like a mountain."
     }
    ],
    "outro": [
     {
      "who": "orrin",
-     "text": "Halfway. The Kiln glows ahead."
+     "text": "Over halfway. The Kiln glows ahead."
     }
    ],
    "opponent": {
@@ -4820,14 +5824,14 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 2 by the end of turn 11.",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 10.",
     "k": "road",
-    "n": 2
+    "n": 3
    },
    "twist": null,
    "hints": false,
@@ -4864,8 +5868,7 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
+     "aldertor",
      0
     ],
     [
@@ -4902,8 +5905,8 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "rowanfield"
+    "glimwash",
+    "bleakmoor"
    ],
    "intro": [
     {
@@ -4930,12 +5933,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 9 by the end of turn 11.",
+    "text": "Push the lantern's taint to 9 by the end of turn 14.",
     "k": "taint",
     "n": 9
    },
@@ -4974,9 +5977,8 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
-     1
+     "glimwash",
+     0
     ],
     [
      "taint",
@@ -4999,11 +6001,12 @@
    "act": 3,
    "title": "Wraithpass",
    "boss": false,
-   "theatre": "the Pale Throne",
+   "theatre": "Aurelmont",
    "regions": [
-    "wraithpass",
     "citadel",
-    "charglen"
+    "charglen",
+    "wraithpass",
+    "kestlestead"
    ],
    "intro": [
     {
@@ -5030,12 +6033,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Wraithpass by the end of turn 11.",
+    "text": "Take Wraithpass by the end of turn 14.",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -5093,12 +6096,6 @@
      1
     ],
     [
-     "cut",
-     "wraithpass",
-     "pt",
-     2
-    ],
-    [
      "put",
      "citadel",
      "au",
@@ -5110,8 +6107,8 @@
      "put",
      "charglen",
      "va",
-     3,
-     1,
+     2,
+     0,
      1
     ]
    ],
@@ -5138,17 +6135,17 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "scorchford"
+    "glimwash",
+    "lindenfield"
    ],
    "intro": [
     {
      "who": "pell",
-     "text": "I can hardly see the lantern now."
+     "text": "Grell hunts us all the way to the gate."
     },
     {
      "who": "orrin",
-     "text": "Keep it under nine. Breathe."
+     "text": "Keep the taint under nine. Breathe."
     }
    ],
    "outro": [
@@ -5166,12 +6163,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 9 until the end of turn 11.",
+    "text": "Keep the taint below 9 until the end of turn 16.",
     "k": "safe",
     "n": 9
    },
@@ -5210,9 +6207,8 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
-     1
+     "glimwash",
+     0
     ],
     [
      "taint",
@@ -5268,12 +6264,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Blackgate and Wraithpass until the end of turn 11.",
+    "text": "Hold Blackgate and Wraithpass until the end of turn 8.",
     "k": "hold",
     "rids": [
      "blackgate",
@@ -5403,12 +6399,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Cinderplain by the end of turn 11.",
+    "text": "Destroy the army at Cinderplain by the end of turn 10.",
     "k": "clear",
     "rid": "cinderplain"
    },
@@ -5513,8 +6509,8 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "yarrowdale"
+    "glimwash",
+    "sootcombe"
    ],
    "intro": [
     {
@@ -5541,12 +6537,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 3 by the end of turn 11.",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 10.",
     "k": "road",
     "n": 3
    },
@@ -5591,9 +6587,8 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
-     1
+     "glimwash",
+     0
     ],
     [
      "taint",
@@ -5623,9 +6618,7 @@
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "gorsebrook",
-    "sootcombe"
+    "aldertor"
    ],
    "intro": [
     {
@@ -5634,7 +6627,7 @@
     },
     {
      "who": "pell",
-     "text": "Two more steps. We carry each other."
+     "text": "Gate, then four steps. We carry each other."
     }
    ],
    "outro": [
@@ -5652,12 +6645,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 4 by the end of turn 11.",
+    "text": "Climb the Ashen Road to step 4 by the end of turn 10.",
     "k": "road",
     "n": 4
    },
@@ -5696,9 +6689,8 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
-     2
+     "aldertor",
+     0
     ],
     [
      "taint",
@@ -5728,20 +6720,493 @@
    "unlock": []
   },
   {
+   "id": "c57",
+   "act": 3,
+   "title": "Saltreach Blockade",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "brinemouth",
+    "drakeford",
+    "saltfang",
+    "heronmoor"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Saltfang is their last harbour."
+    },
+    {
+     "who": "hobb",
+     "text": "Take it and the raids end."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "No more corsairs. The sea is quiet."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Saltfang by the end of turn 11.",
+    "k": "take",
+    "rids": [
+     "saltfang"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "drakeford",
+     "au",
+     2,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c58",
+   "act": 3,
+   "title": "Ashfields",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "coppertor",
+    "rowanfield",
+    "ashfields",
+    "cairncombe",
+    "hollinfen"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "Ashfields feeds the Spire."
+    },
+    {
+     "who": "darian",
+     "text": "Take it. Let them starve."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The Spire will go hungry."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Ashfields by the end of turn 11.",
+    "k": "take",
+    "rids": [
+     "ashfields"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "coppertor",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "rowanfield",
+     "va",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c59",
+   "act": 3,
+   "title": "Scorchford",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "glimwash",
+    "badgermarsh",
+    "gallowmere",
+    "blackgate"
+   ],
+   "intro": [
+    {
+     "who": "marshal",
+     "text": "The woods folk march on Gallowmere."
+    },
+    {
+     "who": "king",
+     "text": "Hold it, and my gate."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marshal",
+     "text": "They bled on our walls."
+    }
+   ],
+   "opponent": {
+    "name": "Sylwen",
+    "cast": "sylwen",
+    "personality": "Patient warden of the woods.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Gallowmere and Blackgate until the end of turn 11.",
+    "k": "hold",
+    "rids": [
+     "gallowmere",
+     "blackgate"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "glimwash",
+     "gr",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "badgermarsh",
+     "df",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
+   "id": "c60",
+   "act": 3,
+   "title": "Last Stand at the Walls",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "quarryglen",
+    "charglen",
+    "crossing",
+    "citadel"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Everything they have left is coming."
+    },
+    {
+     "who": "kestrel",
+     "text": "Hold the walls. Buy the lantern time."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The walls held. Go, little ones. Go."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 11.",
+    "k": "hold",
+    "rids": [
+     "crossing",
+     "citadel"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     6,
+     2,
+     1
+    ],
+    [
+     "put",
+     "charglen",
+     "pt",
+     5,
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": []
+  },
+  {
    "id": "c48",
    "act": 3,
    "title": "The Ashen King",
    "boss": true,
    "theatre": "the Pale Throne",
    "regions": [
-    "blackgate",
-    "bleakmoor",
-    "lindenfield"
+    "scorchford"
    ],
    "intro": [
     {
      "who": "orrin",
-     "text": "This is it. The Kiln, and the King."
+     "text": "This is it. The gate, the Kiln, the King."
     },
     {
      "who": "kestrel",
@@ -5773,12 +7238,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 12,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 5 by the end of turn 11.",
+    "text": "Climb the Ashen Road to step 5 by the end of turn 12.",
     "k": "road",
     "n": 5
    },
@@ -5823,9 +7288,8 @@
    "ops": [
     [
      "comp",
-     "blackgate",
-     0,
-     2
+     "scorchford",
+     0
     ],
     [
      "taint",

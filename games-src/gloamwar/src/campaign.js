@@ -37,7 +37,7 @@ var CAMPX = (function () {
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
-      case 'war': return 'Bring ' + (typeof NATIONS !== 'undefined' ? NATIONS[g.nat].n : g.nat) + ' to war' + by;
+      case 'war': return 'Bring ' + list((g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; })) + ' to war' + by;
       case 'walk': return 'Walk the lantern ' + g.n + ' steps' + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + until;
@@ -54,7 +54,7 @@ var CAMPX = (function () {
       case 'vp': return vpOf(G, side) >= g.n;
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === side; }).length >= (g.n || g.rids.length);
       case 'clear': return !armyAt(G, g.rid, other(side));
-      case 'war': return G.pol[g.nat].s === 0;
+      case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; });
       case 'kill': return deadComps(G) >= g.n;
       case 'walk': return (G.scn && G.scn.walk || 0) >= g.n;
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side; });
