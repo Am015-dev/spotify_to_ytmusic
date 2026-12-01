@@ -161,7 +161,7 @@ function effectMove(G, mv) {
       var ins = mv.r.indexOf('in:') === 0, rid = ins ? mv.r.slice(3) : mv.r, a = ins ? G.IN[rid] : G.A[rid];
       takeHits(G, a, op.n, other(s) === 'G', null, { evt: true }, false); log(G, s, REG[rid].n + ' takes ' + op.n + ' hit', 'hit'); ev(G, { k: 'hit', rid: rid });
       if (!units(a)) { var bb = { as: s, ds: other(s), from: rid, to: rid, siege: ins }; wipe(G, bb, false); }
-      clean(G, rid); next(); return;
+      clean(G, rid); if (ins && !inAt(G, rid) && armyAt(G, rid, s)) capture(G, rid, s); if (!ins) releaseSiege(G, rid); next(); return;
     case 'ewake': wake(G, mv.n, 'card'); next(); return;
     case 'epol': polStep(G, mv.n, 1, 'card'); d.got.push(mv.n); log(G, s, NATIONS[mv.n].n + ' steps toward war', 'pol'); if (d.got.length >= op.n || !polAnyOpts(G, d).length) { d.i++; d.got = []; runEffects(G); } return;
     case 'ekill': killChar(G, mv.c, 'spite'); next(); return;

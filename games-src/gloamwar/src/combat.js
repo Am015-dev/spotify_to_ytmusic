@@ -23,7 +23,7 @@ function newRound(G, B) { B.round++; B.cards = {}; B.stage = 'acard'; G.pend.sid
 function combatOK(G, B, side, cid) {
   var c = CARD[cid]; if (!c || !c.cb) return false; var role = side === B.as ? 'att' : 'def', k = c.cb.need || '';
   if (k === 'att' && role !== 'att') return false; if (k === 'def' && role !== 'def') return false;
-  if (k === 'siege' && !B.siege) return false; if (k === 'field' && (B.siege)) return false;
+  if (k === 'siege' && !B.siege) return false; if (c.cb.op === 'siege' && role !== 'att') return false;   // 'hit on 5+ in a siege' only helps the side storming the walls if (k === 'field' && (B.siege)) return false;
   if (k === 'lead') { var ar = bArmies(G, B), a = role === 'att' ? ar.att : ar.def; if (!leaders(a) && !bChars(G, B, side).length) return false; }
   if (k.indexOf('nat:') === 0) { var ar2 = bArmies(G, B), a2 = role === 'att' ? ar2.att : ar2.def; if (!a2 || !a2[k.slice(4)]) return false; }
   if (k === 'char' && !bChars(G, B, side).length) return false;
@@ -73,11 +73,12 @@ function intoWalls(G, B) {
 function cardOps(G, B, role) {   // combat card effects for both sides, resolved by initiative (lower first, defender first on ties)
   var list = []; ['att', 'def'].forEach(function (r) { var c = B.cards[r]; if (c) list.push({ r: r, c: CARD[c] }); });
   list.sort(function (x, y) { return x.c.cb.i - y.c.cb.i || (x.r === 'def' ? -1 : 1); });
-  var m = { att: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 }, def: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 } }, cancelled = {};
+  var cx = list.filter(function (x) { return x.c.cb.op === 'cancel'; })[0];   // a cancel card always wins over the other card (the lower initiative cancel if both)
+  var m = { att: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 }, def: { plus: 0, dice: 0, lead: 0, shield: 0, hit: 0, minus: 0, nolead: 0, reroll: 0, stop: 0, siege: 0 } }, cancelled = {}; if (cx) cancelled[cx.r === 'att' ? 'def' : 'att'] = 1;
   list.forEach(function (x) {
     if (cancelled[x.r]) return; var o = x.c.cb, me = m[x.r], foe = x.r === 'att' ? 'def' : 'att';
     switch (o.op) {
-      case 'cancel': cancelled[foe] = 1; break;
+      case 'cancel': break;
       case 'plus': me.plus += o.a; break; case 'dice': me.dice += o.a; break; case 'lead': me.lead += o.a; break;
       case 'shield': me.shield += o.a; break; case 'hit': me.hit += o.a; break; case 'minus': m[foe].minus += o.a; break;
       case 'nolead': m[foe].nolead = 1; break; case 'reroll': me.reroll = 1; break; case 'stop': me.stop = 1; break; case 'siege': me.siege = 1; break;
@@ -109,7 +110,7 @@ function resolveRound(G, B) {
   if (B.round === 1 && G.C.kindled === B.to && B.ds === 'D' || G.C.kindled === B.from && B.as === 'D' && B.round === 1) B.kindledNull = true;
   var A = armyStrength(G, B, B.as, ar.att, m.att), D = armyStrength(G, B, B.ds, ar.def, m.def);
   var fortBonus = B.round === 1 && !B.sortie && !B.siege && (REG[B.to].set === 'city' || REG[B.to].set === 'fort') && controller(G, B.to) === B.ds;
-  var needA = (B.siege && !m.att.siege && !tableHas(G, 'ladders')) || fortBonus ? 6 : 5;
+  var needA = (B.siege && !m.att.siege && !(B.as === 'G' && tableHas(G, 'ladders'))) || fortBonus ? 6 : 5;   // Siege Ladders is a Gloam card: it helps Gloam attackers only
   needA = Math.max(2, needA - m.att.plus + m.att.minus); var needD = Math.max(2, 5 - m.def.plus + m.def.minus);
   var ra = rollSide(G, A.dice, needA, A.lead, m.att.reroll), rd = rollSide(G, D.dice, needD, D.lead, m.def.reroll);
   var cs = { att: bChars(G, B, B.as), def: bChars(G, B, B.ds) };
@@ -149,7 +150,7 @@ function wipe(G, B, att) {   // all units of one side died: its leaders and char
 }
 function captureSiege(G, B) { if (inAt(G, B.to)) return; capture(G, B.to, B.as); }
 function retreatArmy(G, B, to) {
-  var a = G.A[B.to]; var dst = G.A[to] || (G.A[to] = {});
+  evictLone(G, to, B.ds); var a = G.A[B.to]; var dst = G.A[to] || (G.A[to] = {});
   for (var n in a) { var y = dst[n] || (dst[n] = [0, 0, 0]); y[0] += a[n][0]; y[1] += a[n][1]; y[2] += a[n][2]; }
   delete G.A[B.to];
   charsAt(G, B.to, B.ds).forEach(function (c) { if (CHARS[c].lv > 0 && !(c === 'vael')) G.C[c] = to; });

@@ -3,7 +3,8 @@
    are scored by cloning G, applying the move and evaluating the position (posVal). level: 'easy' | 'normal' | 'hard'. */
 var AI = {};
 var DIST = (function () { var D = {}; REGIONS.forEach(function (r) { D[r.id] = dist(r.id, 99); }); return D; })();
-var GATES = ['blackgate', 'wraithpass'];
+var GATES = ['blackgate', 'wraithpass'], SETTLE_BY_SIDE = {};
+var RING2 = (function () { var R = {}; REGIONS.forEach(function (r) { var l = []; r.adj.forEach(function (x) { adj(x).forEach(function (y) { if (y !== r.id && r.adj.indexOf(y) < 0) l.push(y); }); }); R[r.id] = l; }); return R; })();   // second ring, with repeats (same weights as walking it)
 function gateDist(rid) { return Math.min(DIST[rid].blackgate, DIST[rid].wraithpass); }
 function aiClone(G) { var l = G.log, e = G.ev; G.log = []; G.ev = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; G.ev = e; return c; }
 function aiRand(G) { AI.s = ((AI.s || 12345) * 1103515245 + 12345) & 0x7fffffff; return AI.s / 0x7fffffff; }
@@ -23,7 +24,7 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
     if (!mine && !theirs) return;
     var def = strengthOf(armyAt(G, r.id, mine ? s : o) ? G.A[r.id] : null) + strengthOf(ia && armySide(G.IN[r.id]) === (mine ? s : o) ? G.IN[r.id] : null) * 1.5 + (r.set === 'strong' ? 2 : r.set === 'city' ? 0.8 : 0);
     var near = 0; r.adj.concat([r.id]).forEach(function (x) { var e = G.A[x]; if (e && armySide(e) === (mine ? o : s) && units(e)) near += strengthOf(e); });
-    var nearAll = near; r.adj.forEach(function (x) { adj(x).forEach(function (y) { var e = G.A[y]; if (y !== r.id && r.adj.indexOf(y) < 0 && e && armySide(e) === (mine ? o : s) && units(e)) nearAll += strengthOf(e) * 0.35; }); });
+    var nearAll = near; RING2[r.id].forEach(function (y) { var e = G.A[y]; if (e && armySide(e) === (mine ? o : s) && units(e)) nearAll += strengthOf(e) * 0.35; });
     var press = Math.max(0, nearAll - def);
     if (mine) { threat -= press * (sv + 0.2) * (s === 'G' ? 3 : 2.2); var gu = units(armyAt(G, r.id, s) ? G.A[r.id] : null) + units(ia && armySide(G.IN[r.id]) === s ? G.IN[r.id] : null); threat += Math.min(gu, 4) * sv * 0.7 + (gu > 0 ? sv * 1.2 : 0); }
     else threat += press * (sv + 0.2) * 1.6;
@@ -33,7 +34,7 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
   Object.keys(G.A).forEach(function (rid) {
     var a = G.A[rid]; if (!units(a)) return; var as = armySide(a), sign = as === s ? 1 : -1, st = strengthOf(a), best = 0;
     if (!natsIn(a).some(function (n) { return atWar(G, n); })) return;
-    REGIONS.forEach(function (r) { var sv = settleVal(r.id); if (!sv || !r.nat || natSide(r.nat) === as || controller(G, r.id) === as) return; var d = DIST[rid][r.id]; if (d > 6) return; var def = strengthOf(G.A[r.id]) + strengthOf(G.IN[r.id]) + (r.set === 'strong' ? 3 : 1); var k = (sv + 0.3) * Math.min(2, st / Math.max(1, def)) * (7 - d) * 0.22; if (k > best) best = k; });
+    (SETTLE_BY_SIDE[as] || (SETTLE_BY_SIDE[as] = REGIONS.filter(function (r) { return settleVal(r.id) && r.nat && natSide(r.nat) !== as; }))).forEach(function (r) { var sv = settleVal(r.id); if (!sv || !r.nat || natSide(r.nat) === as || controller(G, r.id) === as) return; var d = DIST[rid][r.id]; if (d > 6) return; var def = strengthOf(G.A[r.id]) + strengthOf(G.IN[r.id]) + (r.set === 'strong' ? 3 : 1); var k = (sv + 0.3) * Math.min(2, st / Math.max(1, def)) * (7 - d) * 0.22; if (k > best) best = k; });
     v += sign * best * (as === 'G' ? 1 : 0.7);
   });
   // politics
@@ -105,10 +106,11 @@ function scoreTop(G, s, m, L) {
   }
   return 0;
 }
-function amoveGain(G, s, m) {   // greedy: best single move gain
+function amoveGain(G, s, m) {   // greedy: best single move gain (memo per decision: every die with the same option scores the same)
+  var mk = m.a + ':' + (m.a === 'lmove' ? m.from : ''); if (AI._memo && AI._memo[mk] != null) return AI._memo[mk];
   var base = posVal(G, s), best = -9, armies = m.a === 'lmove' ? [m.from] : armiesOf(G, s);
   armies.forEach(function (r) { moveArmyTargets(G, s, r, m.a === 'lmove').forEach(function (to) { splits(G.A[r]).forEach(function (u) { var c = aiClone(G); moveArmy(c, s, r, to, u); var g = posVal(c, s) - base; if (g > best) best = g; }); }); });
-  return Math.min(7.5, 1.5 + best * 0.8);
+  var out = Math.min(7.5, 1.5 + best * 0.8); if (AI._memo) AI._memo[mk] = out; return out;
 }
 function pickBest(list, L, G) {
   if (!list.length) return null;
@@ -136,6 +138,7 @@ function aiPick(G, L) {
     return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], want)) };
   }
   // action phase
+  AI._memo = {};
   var sc = ms.map(function (m) { return { m: m, v: scoreTop(G, s, m, L) }; });
   return pickBest(sc, L, G);
 };
