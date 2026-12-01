@@ -100,7 +100,7 @@ html .seat .jc{min-height:24px}
 .tslot:not(.turn):not(:has(.tc)){border-color:transparent}
 #dlg{align-items:center}
 .dbox{max-height:calc(100dvh - 24px);overflow:auto}
-html.ph #handz{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+html.ph #handz{padding-bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 10px)}
 /* job cards on the table: paper cards with a clear title */
 .jcard b{font-size:16px}
 .jcard{min-height:76px;padding:8px 10px 8px 16px}

@@ -141,7 +141,7 @@ function renderMat(p, vs) {
       if (s) h += '<div class="slot">' + cardHTML(s.id, 'slot', s, 'data-a="bird" data-h="' + r + '" data-c="' + c + '" role="button" tabindex="0"') + '</div>';
       else h += '<div class="slot' + (c === p.board[r].length ? ' next' : '') + '" data-a="slot" data-h="' + r + '" data-c="' + c + '">' +   // like a printed mat: egg cost to play here on top, the row's action once this space is the next one below
         '<span class="ec" title="Egg cost to play a bird here">' + (PP.EGGCOST[c] ? eggIcon() + PP.EGGCOST[c] : 'free') + '</span>' +
-        '<span class="yl" title="Row action when this is your next space">+' + PP.YIELD[r][c] + ' ' + (r === 0 ? 'food' : r === 1 ? 'eggs' : 'cards') + (PP.BONUSSP[c] ? ' <i title="optional trade">&#8644;</i>' : '') + '</span></div>';
+        '<span class="yl" title="Row action when this is your next space">+' + PP.YIELD[r][c] + '<u> ' + (r === 0 ? 'food' : r === 1 ? 'eggs' : 'cards') + '</u>' + (PP.BONUSSP[c] ? ' <i title="optional trade">&#8644;</i>' : '') + '</span></div>';
     }
     h += '</div>';
   }
