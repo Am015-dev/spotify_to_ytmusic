@@ -35,6 +35,7 @@ GAMES = {
     "deep-signal":      ("Deep Signal",      "deep-signal",         "deep-signal"),
     "rampart-and-vine": ("Rampart and Vine", "carc/game/src",       "carc"),
     "sands-of-qamar":   ("Sands of Qamar",   "ft/src",              "ft"),
+    "gloamwar":         ("Gloamwar",         "gloamwar",            "gloamwar"),
     "shipwreck-isle":   ("Shipwreck Isle",   "rc",                  "rc"),
     "short-fuse":       ("Short Fuse",       "short-fuse/game",     "short-fuse"),
     "sunglaze":         ("Sunglaze",         "azul/game/src",       "azul"),
