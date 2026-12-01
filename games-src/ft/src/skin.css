@@ -276,6 +276,7 @@ html body #grid .tile .why{position:absolute;left:1px;top:1px;z-index:4;padding:
 .mbox .hero3d canvas.t3d{width:64px!important;height:64px!important;top:-10px!important;right:0!important}
 .mbox .hero3d+h2{padding-right:66px;box-sizing:border-box}
 .mbox.start .hero3d canvas.t3d{top:4px!important;right:6px!important}   /* start: in the sky of the painted banner, well above the title */
+.mbox.start h2{padding-right:64px!important;box-sizing:border-box;overflow-wrap:normal}   /* phone 360-430: the title wraps whole beside the lamp, never under it */
 /* F3: readable numbers (phone >= 14 px, PC >= 16 px), status lines wrap instead of cutting off, the planned path, the djinn drawer */
 html body #bd #grid .tile .tv{font-size:15px!important;min-width:22px;height:22px;line-height:22px!important}
 html body #grid .tile .ms .mg b{font-size:14px!important}
