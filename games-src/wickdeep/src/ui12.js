@@ -28,7 +28,7 @@
   function main(text) { var l = E.parse(text); return l.filter(function (a) { return ['infuse', 'xp', 'lost'].indexOf(a.t) < 0; })[0] || l[0]; }
   function elOf(id) { var c = D.CARD[id], e = null; E.parse(c.top + ',' + c.bot).forEach(function (a) { if (!e && a.t === 'infuse') e = a.e; if (!e && a.use) e = a.use.e; }); return e; }
   function hash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
-  var PICK = {}, CROPS = ['50% 45%', '30% 40%', '70% 40%', '50% 70%', '40% 25%', '60% 60%'];
+  var PICK = {};
   (function () {
     var used = {}, n = {};
     Object.keys(D.CARD).forEach(function (id) {
@@ -38,7 +38,7 @@
       for (var i = 0; i < pool.length; i++) { var x = pool[(st + i) % pool.length]; if (!u[x]) { g = x; break; } }
       if (!g) g = pool[st];
       u[g] = 1; var rep = n[g] = (n[g] || 0) + 1;   // repeats across heroes: another crop and zoom
-      PICK[id] = { img: g, crop: CROPS[(rep - 1 + hash(id)) % CROPS.length], zoom: rep > 1 ? 1.12 + (rep % 3) * 0.08 : 1, el: el, kind: k };
+      PICK[id] = { img: g, crop: '50% 50%', zoom: 1, flip: rep > 1 && rep % 2 === 0, el: el, kind: k };   // polish1: subject stays centred and whole; repeats mirror instead of zooming into a detail
     });
   })();
   window.WD_CARDPICK = PICK;
@@ -48,11 +48,23 @@
     var H = D.HERO[c.hero] || {}, por = window.WD_DK && WD_DK[(H.tile || '').replace('dk:', '')], g2 = a.querySelector('svg.g2');
     var lvl = c.lvl === 'X' ? 'X' : c.lvl;
     a.className = 'art pa';
-    a.innerHTML = '<img class="pimg" alt="" src="' + WD_CA[p.img] + '" style="object-position:' + p.crop + ';transform:scale(' + p.zoom + ')">' +
+    a.innerHTML = '<img class="pimg" alt="" src="' + WD_CA[p.img] + '" style="object-position:' + p.crop + ';transform:scale(' + (p.flip ? '-1,1' : '1') + ')">' +
       '<i class="ptint"></i>' + (por ? '<img class="em" alt="" src="' + por + '">' : '') +
       '<span class="gem g' + (lvl === '1' ? 'b' : lvl === 'X' ? 's' : 'g') + '" title="Level ' + lvl + '">' + lvl + '</span>' +
       (g2 && p.el ? '<span class="pel" style="--ec:' + (ELC2[p.el] || '#ffe7b0') + '" title="' + esc(D.EL_NAME[p.el] || '') + '"></span>' : '');
     el.classList.add('painted');
   }
+  // polish1: names and ability lines wrap; a single long word shrinks (not below 11px) instead of ending in '...'
+  var fitQ = 0;
+  function fitText() {
+    fitQ = 0;
+    document.querySelectorAll('.cd.wc .nm,.cd.wc .aw').forEach(function (e) {
+      if (!e.offsetWidth) return;
+      e.style.fontSize = ''; var fs = parseFloat(getComputedStyle(e).fontSize);
+      while (e.scrollWidth > e.clientWidth && fs > 11) e.style.fontSize = (fs -= 0.5) + 'px';
+    });
+  }
+  if (window.MutationObserver) new MutationObserver(function () { if (!fitQ) fitQ = requestAnimationFrame(fitText); }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', function () { if (!fitQ) fitQ = requestAnimationFrame(fitText); });
   var _ce = cardEl; cardEl = function (id, o) { var el = _ce(id, o); try { paint(el, id); } catch (e) {} return el; };
 })();
