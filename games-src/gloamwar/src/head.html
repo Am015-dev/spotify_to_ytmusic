@@ -378,5 +378,14 @@ body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
  .sheet.k-cards p{max-width:calc(var(--cols,3) * 200px)}
  .card.face .eff{font-size:15px}.card.face .cb{font-size:14px}.card.face .cband,.card.face .ctype{font-size:13px}
 }
+/* menu window: readable on PC (owner: text too small) - tabs 17px, rows 17px, notes 15px, section heads 21px */
+@media (min-width:900px){
+ html body .gx-set .gx-chip{font-size:17px!important;padding:8px 16px;min-height:40px}
+ html body .gx-set h3{font-size:21px!important}
+ html body .gx-drawer-head h2{font-size:26px!important}
+ html body .gx-set .gx-row-l,html body .gx-set .gx-small,html body .gx-set p{font-size:17px!important}
+ html body .gx-set small{font-size:15px!important;line-height:1.35}
+ html body .gx-set button,html body .gx-set output{font-size:17px!important}
+}
 </style>
 </head>
