@@ -129,7 +129,7 @@ function enterBoard() {
 function showResult() {
   if (!G || !G.done || UI.mode === 'rs') return;
   var won = G.done.won, s = $('rs'); s.innerHTML = '';
-  sfx(won ? 'win' : 'die');
+  sfx(won ? 'win' : 'lose');
   s.appendChild(el('div', 'rshead ' + (won ? 'win' : 'lose'), won ? 'VICTORY' : 'DEFEAT'));
   var sc = D.SCEN[G.sc];
   s.appendChild(el('p', 'sub', esc(won ? sc.outro : 'The dark wins this time. Keep your XP and gold, and try again.')));
@@ -157,6 +157,7 @@ function showResult() {
   if (!won) m.appendChild(btn('Try again', '', function () { G = null; showBrief(id); }));
   s.appendChild(m);
   showOnly('rs');
+  if (sum.heroes.some(function (h) { return h.lvlUp; })) setTimeout(function () { sfx('levelup'); }, 1400);
 }
 
 // ---------- hero sheet: new cards, perks, hand, shop ----------
@@ -275,6 +276,7 @@ function initDrawers() {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); })])); },
       help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })])); },
+      sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }
 }
