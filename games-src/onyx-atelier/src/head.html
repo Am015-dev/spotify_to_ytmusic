@@ -198,6 +198,49 @@ button.sbox{font-family:inherit;cursor:pointer;min-height:44px}
 .pcols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pc{border:1px solid rgba(216,180,90,.28);border-radius:8px;padding:4px 2px;text-align:center;background:var(--lac2)}
 .pc .gm{width:26px;height:26px}.pc b{display:block;font-size:16px}.pc span{font-size:13px;color:var(--gold2)}
 .log{margin:0;padding-left:22px;font-size:14px;line-height:1.5}.log li{margin:0 0 3px}
+/* phone: a game, not a spreadsheet. Bar, one status strip (two chips), the board, your gem tray, a dock; the rest opens in windows (ui.js winSync) */
+#dock{display:none}
+#app:not(.wide){max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar" "riv me" "mid mid" "tray tray" "dock dock";column-gap:6px;row-gap:4px}
+html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto auto;grid-template-areas:"bar bar" "riv riv" "me me" "mid mid" "tray tray" "dock dock"}
+#app:not(.wide) #bar{grid-area:bar}
+#app:not(.wide)>#rival{grid-area:riv;min-width:0;padding:0;background:none}
+#app:not(.wide) #me{display:contents}
+#app:not(.wide) #me>.top,#app:not(.wide)>#rival>.top{min-width:0;min-height:48px;gap:4px;padding:2px 3px;border:1px solid rgba(216,180,90,.3);border-radius:12px;background:rgba(20,18,22,.85)}
+#app:not(.wide) #me>.top{grid-area:me}
+#app:not(.wide) #me.turn>.top,#app:not(.wide)>#rival.turn>.top{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.22),rgba(216,180,90,.06))}
+#app:not(.wide) .race{flex:0 1 auto}
+#app:not(.wide)>#rival .race>span:nth-child(odd),#app:not(.wide) #me .race>span:nth-child(odd){display:none}
+#app:not(.wide) .top .resb{height:32px;min-height:32px;min-width:0;padding:0 4px}
+#app:not(.wide) #me .top #resbtn{min-height:44px}
+#app:not(.wide) .top .pbtn{min-width:52px}#app:not(.wide) .top .av{width:52px}
+#app:not(.wide)>#rival .cols{display:none}.of,.kw{font-size:inherit;color:inherit}
+#app:not(.wide) .top .of,#app:not(.wide) .top .kw{display:none}
+#app:not(.wide) .top .resb:not(.gh)::before{content:"";width:9px;height:12px;border:1.5px solid currentColor;border-radius:2px;margin-right:3px}
+#app:not(.wide) .top{gap:3px}#app:not(.wide) .top .pbtn{min-width:48px}#app:not(.wide) .top .av{width:48px}
+#app:not(.wide) #me .top:has(.favb) .gh{display:none}#app:not(.wide)>#rival .favs{display:none}#app:not(.wide) #mid{justify-content:space-evenly}
+html.steal #app:not(.wide)>#rival .cols{display:grid}
+#app:not(.wide) #me>.cols{grid-area:tray}
+#app:not(.wide) #mid{grid-area:mid;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0}
+#app:not(.wide)>#pyr,#app:not(.wide) #side>#sfav,#app:not(.wide) #side>#spat{display:none}
+#app:not(.wide) #side{flex:0 0 auto;max-width:none;min-width:0;width:calc(var(--cell)*5 + 10px)}
+#sact{display:flex;flex-direction:column;gap:5px}
+#app:not(.wide) #sact{flex-direction:row;gap:6px}#app:not(.wide) #sact .btn{flex:1 1 0;min-height:48px}
+#app:not(.wide) #sact:has(#takebtn) #refillbtn small{display:none}
+#app:not(.wide) #takebtn .pv{display:inline-flex;vertical-align:middle;margin:0 0 0 6px}
+#app:not(.wide) #dock{grid-area:dock;display:flex;gap:6px;padding-bottom:2px}
+#dock button{flex:1 1 0;min-width:0;min-height:50px;border:1px solid var(--gold3);border-radius:12px;background:linear-gradient(180deg,#2a2416,#15120c);color:var(--gold2);font-weight:700;font-size:15px;letter-spacing:.03em}
+#dock button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1a1408;border-color:var(--gold2)}
+#win{position:fixed;left:0;right:0;bottom:0;z-index:36;max-width:560px;margin:0 auto;max-height:calc(100dvh - var(--sat,0px) - 100px);display:flex;flex-direction:column;background:linear-gradient(180deg,#1c1913,#0c0b0d);border-top:2px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.75);padding:0 14px calc(12px + var(--sab,env(safe-area-inset-bottom)));animation:up .2s ease-out}
+#whead{display:flex;align-items:center;min-height:50px;flex:0 0 auto}
+#wtitle{flex:1 1 auto;font-family:var(--deco);font-weight:400;color:var(--gold2);font-size:20px;letter-spacing:.04em}
+#wbody{min-height:0;overflow:auto;overscroll-behavior:contain}
+#wbody #pyr{flex:none;gap:8px;padding:2px 0 6px}
+#wbody .sbox{font-size:16px;padding:14px 12px;color:var(--ink);width:100%}#wbody .sbox small{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+#wbody .sbox svg{width:40px;height:40px}#wbody .sbox .row{gap:10px;margin-top:8px}
+#wbody .pat,#wbody .pat svg{width:64px;height:64px}
+#wbody #rival{padding:0 0 6px;background:none}#wbody #rival .top{min-height:48px;font-size:15px}
+#wbody #rival .col{min-height:48px;flex-direction:column}#wbody #rival .col .gm{width:24px;height:24px}#wbody #rival .col .tn{font-size:16px}
+#sfav small{display:none}#wbody #sfav small{display:block}
 /* PC (>= 1000px): board left and large, rival / jewels / you on the right; no dead black */
 @media (min-width:1000px) and (min-height:560px){
 #app.wide{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr) auto;column-gap:24px;padding:8px 20px;
@@ -216,5 +259,23 @@ button.sbox{font-family:inherit;cursor:pointer;min-height:44px}
 @media (max-width:400px) and (max-height:700px){.card .cost{gap:0}.card .chip{min-width:13px;height:13px;font-size:11px;padding:0}.card .pt{top:1px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-height:760px){.ps .top{font-size:14px}.col{min-height:50px}.col .gm{width:26px;height:26px}}
+/* PC (W: owner HUD rule): market left, board centre, players / patrons / favours docked right; no windows */
+@media (min-width:1000px) and (min-height:560px){
+#app.wide{grid-template-columns:minmax(0,1fr) auto var(--rw,360px);grid-template-rows:44px minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:24px;row-gap:12px;
+ grid-template-areas:"bar bar bar" "pyr . ." "pyr board rival" "pyr board me" "pyr board pat" "pyr act fav" "pyr . ."}
+#app.wide #rival,#app.wide #me,#app.wide #spat{align-self:start}#app.wide .av{width:74px}
+#app.wide #mid,#app.wide #side{display:contents}
+#app.wide #boardwrap{grid-area:board;align-self:center;justify-self:center}
+#app.wide #sact{grid-area:act;flex-direction:row;gap:10px;align-self:start}#app.wide #sact .btn{flex:1 1 0;font-size:16px;min-height:52px}#app.wide #sact .btn small{font-size:16px}
+#app.wide #spat{grid-area:pat}#app.wide #sfav{grid-area:fav;align-self:start}
+#app.wide #spat .sbox,#app.wide #sfav .sbox{width:100%;font-size:16px;padding:8px}#app.wide #sfav small{display:block;font-size:14px;color:var(--mute)}
+#app.wide #pyr{grid-area:pyr;align-self:center;justify-content:center;gap:var(--rg)}
+#app.wide .ps .top{flex-wrap:wrap;row-gap:4px}#app.wide .race{flex:1 1 auto}
+#app.wide #me{border-radius:14px}
+#app.wide .chip{min-width:22px;height:22px;font-size:16px}
+#app.wide .card.back .left{font-size:16px}
+#app.wide #takebtn .pv{display:inline-flex;vertical-align:middle;margin-left:6px}
+#app.wide .btn small,#app.wide #sfav small,#app.wide .resb{font-size:16px}#app.wide .av .sc{font-size:16px;min-width:26px;height:26px;line-height:22px}#app.wide~#obj{font-size:16px}#dock{display:none!important}
+}
 </style>
 </head>

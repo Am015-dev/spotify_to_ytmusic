@@ -39,7 +39,7 @@ hours = sum over the 208 levels of the bot's simulated attempts x simulated seco
 4 s per round) + the grind replays needed for the 70-star boss gates; the bot buys skills in a fixed priority order whenever it can afford them.
 One seeded player life per bot, so +-10% noise between runs. Tuning knobs: boss gate 60 -> 70 stars, star targets +5 (TUNE in quest-core.js).
 Result (`node sim/playtime.js 8 average,expert`): median player (average bot, normal brain) **47.3 h**, skilled (expert bot) **18.1 h**, nothing stuck.
-Novice bot (run before the final tuning): 274 h, stuck from area 4: a weak player needs the market or will not finish, as intended.
+Earlier record: run 2 (gate 60) median 23.2 h, expert 13.3 h. Novice bot (run before the final tuning): 274 h, stuck from area 4: a weak player needs the market or will not finish, as intended.
 NOT MET: skilled >= 25 h. Raising star margins/gates hurts the median player more than the expert (gate 72 + targets +10: 78.5 h vs 26.7 h);
 next lever: expert-only content (score goals on late levels, harder bosses) rather than global targets.
 Gates: first 5 levels novice >= 90%; final boss expert without upgrades 4/24 (17%); difficulty monotonic per area, resets lower each area.

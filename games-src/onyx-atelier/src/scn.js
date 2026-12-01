@@ -13,9 +13,9 @@
     setup: function () { begin(5); return wait(400); },
     checks: [
       { kind: 'visible', sel: '#board .cell.glow', name: 'a gem you can take' },
-      { kind: 'visible', sel: '#pyr .card[data-l="2"]', name: 'a Tiara on top' },
+      { kind: 'fn', name: 'a Tiara on top (phone: in the Market window)', fn: function () { return !!document.querySelector('#pyr .card[data-l="2"]'); } },
       { kind: 'visible', sel: '#me .cols', name: 'your gems' },
-      { kind: 'visible', sel: '#rival .cols', name: 'rival gems' },
+      { kind: 'visible', sel: '#rival .top', name: 'rival status' },
       { kind: 'visible', sel: '#status', name: 'status line' },
       { kind: 'fn', name: '25 board spaces, 12 jewels on show', fn: function () { return document.querySelectorAll('#board .cell').length === 25 && document.querySelectorAll('#pyr .card[data-id]').length === 12 || 'board/pyramid count'; } }
     ]
@@ -46,7 +46,8 @@
     setup: function () {
       begin(11); var g = G(); g.pl[0].t = { w: 2, u: 2, g: 2, r: 2, k: 1, p: 1, o: 0 };
       ['w', 'u', 'g', 'r', 'k', 'p'].forEach(function (c) { var n = c === 'p' || c === 'k' ? 1 : 2; for (var i = 0; i < n; i++) { var j = g.bag.indexOf(c); if (j >= 0) g.bag.splice(j, 1); else { j = g.board.indexOf(c); g.board[j] = null; } } });
-      OA_TEST.E.checkInvariants(g); window.__slot = g.pyr[0].findIndex(function (id) { return OA_TEST.E.price(g.pl[0], id).ok; }); T().render(); return wait(300);
+      OA_TEST.E.checkInvariants(g); window.__slot = g.pyr[0].findIndex(function (id) { return OA_TEST.E.price(g.pl[0], id).ok; }); T().render();
+      var mk = document.querySelector('#dock [data-w="mkt"]'); if (mk && mk.offsetParent && document.getElementById('win').hidden) mk.click(); return wait(300);   // phone: jewels live in the Market window
     },
     checks: [
       { kind: 'play', name: 'tap the jewel, tap Buy: it joins your jewels and you pay', snap: function () { return { cards: G().pl[0].cards.length, tok: tok(0), id: G().pyr[0][__slot] }; },
