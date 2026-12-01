@@ -120,15 +120,18 @@ function hlpAdvice(){if(!G||G.over)return null;const hp=me();if(!hp)return null;
   try{
    if(UI.pendDj||UI.pendItem)m=null;
    else if(G.q){if(['claim','item','djinn'].includes(G.q.kind))m=aiMove(hp.i)}
-   else if(G.phase==='turn'&&G.step==='move'&&G.move){const pl=HPL.plan;   // follow the plan made at the lift, only while the player is on it
-    if(pl&&pl.seed===G.seed&&pl.turn===G.turn&&G.move.path.every((x,i)=>x===pl.o.path[i])){AIPLAN=pl.o;m=aiMove(hp.i)}}
+   else if(G.phase==='turn'&&G.step==='move'&&G.move){let pl=HPL.plan;   // follow the plan made at the lift; if the player left it, re-plan from where the walk now stands
+    if(!(pl&&pl.seed===G.seed&&pl.turn===G.turn&&G.move.path.every((x,i)=>x===pl.o.path[i]))){const o=hlpReplan(hp);pl=o?{o,seed:G.seed,turn:G.turn}:null;HPL.plan=pl}
+    if(pl){AIPLAN=pl.o;m=aiMove(hp.i)}}
    else{m=aiMove(hp.i);if(G.phase==='turn'&&G.step==='move'&&!G.move&&AIPLAN&&m&&m.act==='start')HPL.plan={o:AIPLAN,seed:G.seed,turn:G.turn}}
   }catch(e){m=null}
   hp.lv=lv;AIPLAN=keep;
   if(m&&!validMoves(hp.i).some(x=>same(x,m)))m=null;
   HPL.k=k;HPL.m=m;return m}
+// the best ending still reachable from the walk so far, valued like the computer values its own walks
+function hlpReplan(hp){let b=null,bv=-1e9;const s=G.move.path[0];for(const o of f3Outs()){const x={s,e:o.e,c:o.c,n:o.n,path:o.path};const v=evalOutcome(hp,x);if(v>bv){bv=v;b=x}}return b}
 function hlpEl(m){if(!m)return null;const mv=s=>[...document.querySelectorAll('[data-mv]')].find(b=>b.dataset.mv===s)||null;
-  if(m.act==='djinn')return [...document.querySelectorAll('[data-pw]')].find(b=>b.dataset.pw===JSON.stringify({k:m.k,pay:m.pay}))||mv(JSON.stringify(m));
+  if(m.act==='djinn')return [...document.querySelectorAll('[data-pw]')].find(b=>b.dataset.pw===JSON.stringify({k:m.k,pay:m.pay}))||mv(JSON.stringify(m))||document.querySelector('[data-ui=pwtog]');   // powers fold into the Djinns button
   if(m.act==='item'){if(m.k==='flute'||m.k==='talisman')return document.querySelector('[data-pi="'+m.k+'"]');return mv(JSON.stringify(m))}
   if(m.act==='thief')return mv(JSON.stringify(m));
   if(m.act==='tribe'&&m.kill){const k=m.kill;if(k.tile!=null)return tileEl(k.tile);if(k.pl!=null)return document.querySelector('#seats [data-seat="'+k.pl+'"]');return null}
@@ -138,33 +141,36 @@ function capW(t,n){const w=String(t||'').replace(/\s+/g,' ').trim().split(' ');r
 const HTAIL={vizier:'Advisors score points.',elder:'Sages summon djinns.',merchant:'Goods score as sets.',builder:'Masons earn coins.',assassin:'Shadows remove rivals.',artisan:'Crafters make items.'};
 function hlpWhy(m,hp){let t='';
   switch(m.act){
-   case 'bid':{const c=G.track[m.spot].cost;t=m.fk?'A Mystic makes this spot cost '+bidPrice(hp,m.spot,m.fk)+' coins.':c?c+' coins buys an earlier turn.':'A free spot keeps your coins for later.';break}
-   case 'start':{const o=HPL.plan&&HPL.plan.o;if(o&&o.s===m.tile){const n=o.n;t='Ends on the '+TSHORT[G.board[o.e].k]+', taking '+n+' '+(n>1?MPLUR[o.c]:MNAME[o.c])+'. '+HTAIL[o.c]}break}
-   case 'step':t=G.move.hand.length===1?'Last drop: land on its colour to finish.':'This is the best route to finish.';break;
+   case 'bid':{const c=m.fk?bidPrice(hp,m.spot,m.fk):G.track[m.spot].cost;t=c?'Bid '+c+' coin'+(c>1?'s':'')+(m.fk?' with a Mystic':'')+' on this spot: it moves you earlier in the turn order.':'Take this free spot: you keep all your coins.';break}
+   case 'start':{const o=HPL.plan&&HPL.plan.o;if(o&&o.s===m.tile){const n=o.n,h=G.board[m.tile].m.length;t='Lift the '+h+' people on the '+TSHORT[G.board[m.tile].k]+' and end on the '+TSHORT[G.board[o.e].k]+' to take '+n+' '+(n>1?MPLUR[o.c]:MNAME[o.c])+': '+HTAIL[o.c]}break}
+   case 'step':{const o=HPL.plan&&HPL.plan.o;const e=G.board[m.tile];t='Drop the last person on the '+TSHORT[e.k]+(o&&o.e===m.tile?' to take '+o.n+' '+(o.n>1?MPLUR[o.c]:MNAME[o.c])+': '+HTAIL[o.c]:': it matches a '+MNAME[m.c]+' there and ends your walk.');break}
    case 'tribe':{if(m.none){t='No target in range: carry on.';break}const k=m.kill;
-     if(k){t=k.pl!=null?'Removes a '+MNAME[k.c]+' from '+P(k.pl).nm+'.':'Clears people off this tile.';break}
+     if(k){t=k.pl!=null?'Remove one '+MNAME[k.c]+' from '+P(k.pl).nm+': it costs them points.':'Clear the people off the '+TSHORT[G.board[k.tile].k]+': they cannot score there.';break}
      const c=G.act.color;t=c==='builder'?'Masons earn coins from blue tiles.':'Collect your '+MPLUR[c]+'. '+HTAIL[c];break}
    case 'tile':{const a=G.board[G.act.tile];
      if(m.skip)t='Nothing here is worth the price.';
      else if(m.place!=null)t=a.k==='village'?'A palace scores 5 points for the tile’s holder.':'A palm scores 3 points for the tile’s holder.';
      else if(m.dj)t='Summon '+DJ[m.dj].n+': worth '+DJ[m.dj].vp+' points.';
-     else if(m.take)t=m.take.length>1?'These two goods grow your sets.':'This good grows your goods sets.';
+     else if(m.take)t='Buy '+m.take.map(j=>RNAME[G.market[j]]).join(' and ')+' from the market: '+(m.take.length>1?'they add':'it adds')+' to your goods sets.';
      else if(m.work)t='Commission an item for a one-off power.';break}
-   case 'djinn':t='Use '+DJ[m.k].n+' now while it helps.';break;
+   case 'djinn':{const x=DJ[m.k].x||'';t='Open Djinns and use '+DJ[m.k].n+' now: '+(x?x.charAt(0).toLowerCase()+x.slice(1).replace(/\.$/,'')+'.':'it helps this turn.');break}
    case 'item':t='Use your '+ITEMS[m.k].n+' now.';break;
    case 'thief':t='Use your Cutpurse now.';break;
-   case 'end':t=hp.res.length?'Unsold goods still score as sets at the end.':'Nothing to sell: end your turn.';break;
+   case 'end':t=hp.res.length?'End your turn without selling: your '+hp.res.length+(hp.res.length>1?' goods score':' good scores')+' as sets at the end.':'Nothing to sell: end your turn.';break;
    case 'q':{const q=G.q;if(q.kind==='claim')t=m.i===1?'The tent adds points for each red tile around.':'A camel is enough here.';
      else if(q.kind==='item')t='Keep the item worth most to you.';
      else if(q.kind==='djinn'&&q.cards&&DJ[q.cards[m.i]])t='Keep '+DJ[q.cards[m.i]].n+': worth '+DJ[q.cards[m.i]].vp+' points.';break}}
-  return capW(t,15)}
-function hlpSuggest(){if(hlpBusy())return null;const hp=me();const m=hlpAdvice();if(!m)return null;if(m.act==='step'&&!(typeof gdStep==='function'&&gdStep()))return hlpWalk();   // F3: during a walk the button names a good place to end; the player plans the drops
+  return capW(t,26)}
+function hlpSuggest(){if(hlpBusy())return null;const hp=me();const m=hlpAdvice();if(!m)return null;if(m.act==='step'&&!(typeof gdStep==='function'&&gdStep())&&f3Mine())return hlpWalk();   // F3: during a walk the button names a good place to end; the player plans the drops
   
-  const why=hlpWhy(m,hp);if(!why||!hlpEl(m))return null;
-  return {why,key:JSON.stringify(m),target:()=>hlpEl(m),from:null}}
+  const why=hlpWhy(m,hp);const tg=()=>hlpEl(m)||(G.act&&G.act.tile!=null&&(m.act==='tribe'||m.act==='tile')?tileEl(G.act.tile):null);   // no button for it: point at the tile being played
+  if(!why||!tg())return null;
+  return {why,key:JSON.stringify(m),target:tg,from:null}}
 // asked for during a walk: the ending that takes the most people (ties: the most valuable tile)
-function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine())return null;let b=null;for(const o of f3Outs()){const v=o.n*10+(G.board[o.e].v||0);if(!b||v>b.v)b={o,v}}if(!b)return null;const o=b.o;const nm=o.n>1?MPLUR[o.c]:MNAME[o.c];
-  return {why:'Try ending here: take '+o.n+' '+nm+'. Tap this tile, then ✓.',key:'walk'+o.e+o.c,target:()=>tileEl(o.e),from:null}}catch(e){return null}}
+function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine()||!hlpAdvice())return null;const o=HPL.plan.o;o.ps=o.path.join('>');const ends=f3Ends()[o.e]||[];const opts=[o].concat(f3Opts(ends).filter(x=>x.ps!==o.ps)).slice(0,4);
+  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o,opts);   // draw the numbered path the advice walks
+  const pl=F3.plan;if(!pl||pl.o.ps!==o.ps)return null;const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];
+  return {why:'Follow the numbered path, end on the '+TSHORT[G.board[pl.e].k]+' to take '+pl.n+' '+nm+': '+HTAIL[pl.c]+' Then confirm.',key:'walk'+pl.e+pl.c,target:()=>tileEl(pl.e),from:null}}catch(e){return null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
