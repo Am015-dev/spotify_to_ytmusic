@@ -89,5 +89,8 @@ ok(!W.validMoves(G).some(m => m.t === 'lamp'), 'one Lamp per turn');
 G = fresh(); G.C.vael = 'corvel'; eq(W.diceCount(G, 'G'), 8, 'a minion adds a Gloam die');
 // a full game finishes without errors
 G = fresh(31); W.AI.s = 5; let k = 0; while (!G.win && k++ < 5000) { W.performMove(G, W.AI.move(G, 'normal')); const inv = W.checkInvariants(G); if (inv.length) { ok(false, 'invariants ' + inv[0]); break; } } ok(!!G.win, 'AI game ends with a winner (' + (G.win && G.win.why) + ', turn ' + G.turn + ')');
+// hints: the highlighted next action is AI.move on a copy of G; it must be one of validMoves and leave the real state untouched
+{ let H = fresh(77), bad = 0, n = 0, same = 0; W.AI.s = 9; for (let i = 0; i < 600 && !H.win; i++) { if (i % 7 === 0) { const before = JSON.stringify(H), hm = W.AI.move(JSON.parse(before), 'normal'), vm = W.validMoves(H).map(m => JSON.stringify(m)); n++; if (vm.indexOf(JSON.stringify(hm)) < 0) bad++; if (JSON.stringify(H) === before) same++; } W.performMove(H, W.AI.move(H, 'normal')); }
+  eq(bad, 0, 'hint move is always a legal move (' + n + ' states)'); eq(same, n, 'hint leaves the game state untouched'); }
 console.log(`rules-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
