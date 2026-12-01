@@ -45,4 +45,17 @@
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
+  // story + table presentation states (ui9, ui10)
+  GXS.add({ id: 'wd-intro', name: 'Story intro', ask: 'Does the intro tell the story?', seed: 1, when: booted,
+    setup: function () { WDUI.showTitle(); WD_STORYUI.intro(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#storynext', name: 'Next' }, { kind: 'visible', sel: '#story .sart', name: 'panel art' }] });
+  GXS.add({ id: 'wd-brief', name: 'Briefing', ask: 'Who speaks before the mission?', seed: 2, when: booted,
+    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; showBrief(2); return calm(); },
+    checks: [{ kind: 'visible', sel: '#camp .sdlg', name: 'dialogue' }, { kind: 'visible', sel: '#enterbtn', name: 'Enter' }] });
+  GXS.add({ id: 'wd-table', name: 'Table window', ask: 'Can you read the hero mats?', seed: 7, when: booted,
+    setup: function () { fresh(1, null, 7); toTurn(); WD_TABLE.open('heroes'); return calm(); },
+    checks: [{ kind: 'visible', sel: '#tabled .tmat', name: 'hero mat' }] });
+  GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,
+    setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#rs .sout .sdlg', name: 'outro' }, { kind: 'visible', sel: '#rs .schoice .btn', name: 'choice' }] });
 })();

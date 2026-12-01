@@ -81,7 +81,7 @@
   function rowsHTML(text) {
     var rows = '', tags = '';
     E.parse(text).forEach(function (a) {
-      if (a.t === 'infuse') { tags += '<span class="tg tel" style="--ec:' + ELC[a.e] + '"><i></i>makes ' + esc(D.EL_NAME[a.e]) + '</span>'; return; }
+      if (a.t === 'infuse') { tags += '<span class="tg tmk" style="--ec:' + ELC[a.e] + '"><i></i>makes ' + esc(D.EL_NAME[a.e]) + '</span>'; return; }
       if (a.t === 'xp') { tags += '<span class="tg xp">' + ico('star') + '+' + a.v + ' XP</span>'; return; }
       if (a.t === 'lost') { tags += '<span class="tg lost">' + ico('lost') + 'lost after use</span>'; return; }
       var k = a.t === 'move' && a.jump ? 'jump' : ICO[a.t] ? a.t : 'other', v = VERB[a.t] && a.v != null, word;
@@ -148,7 +148,10 @@
     fan.addEventListener('scroll', function () { UI.fanX = fan.scrollLeft; }, { passive: true });
   };
   var _dp = dockPlay; dockPlay = function (f) { _dp(f); var tray = $('tray'); tray.classList.add('playrow'); };
-  var _rd8 = renderDock; renderDock = function () { _rd8(); var tr = $('tray'); if (tr) tr.classList.remove('hand2'); setTimeout(ringInView, 80); };   // ui5 adds the old 2-row mini-card grid
+  var _rd8 = renderDock; renderDock = function () {
+    _rd8(); var tr = $('tray'); if (tr) tr.classList.remove('hand2'); setTimeout(ringInView, 80);
+    var dh = dockOver(); if (CAM.fit && G && Math.abs(dh - (UI.dockH || 0)) > 24) { UI.dockH = dh; fitCam(); draw(); }   // wide screens: the hand overlays the board bottom
+  };   // ui5 adds the old 2-row mini-card grid
   // the ringed card (next-action ring, ui5) must be on screen: scroll its row when its centre is outside the row
   function ringInView() {
     var t = q('#tray .nx-t'); if (!t) return; var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;

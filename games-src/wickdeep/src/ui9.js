@@ -20,11 +20,11 @@
   function scHTML() {
     var sc = D.SCEN[G.sc], g = sc.goal, mons = {};
     G.figs.forEach(function (f) { if (f.hp > 0 && (f.kind === 'mon' || f.kind === 'boss')) mons[f.type] = (mons[f.type] || 0) + (f.pos ? 1 : 0); });
-    var ST8 = window.WD_STORY && WD_STORY.sc ? WD_STORY.sc(G.sc) : null;
+    var ST8 = window.WD_STORY && WD_STORY.get(G.sc);
     return '<div class="tsc"><h4>' + esc(sc.n || 'Scenario') + '</h4><p class="tgoal"><b>Goal:</b> ' + esc(g.text || goalLine()) + '</p><p><b>Now:</b> ' + esc(goalLine()) + ' · Round ' + G.round + (g.t === 'survive' ? ' of ' + g.n : '') + '</p>' +
       '<p><b>Danger level:</b> ' + G.L + ' (trap damage ' + D.trapDmg(G.L) + ', coin worth ' + D.goldPerCoin(G.L) + ' gold, bonus XP ' + D.bonusXp(G.L) + ')</p>' +
       (sc.rules ? '<p><b>Special rule:</b> ' + esc(sc.rules) + '</p>' : '') + ((sc.intro || []).length ? '<p class="tintro">' + sc.intro.map(esc).join(' ') + '</p>' : '') +
-      (ST8 && ST8.goalLine ? '<p class="tintro">' + esc(ST8.goalLine) + '</p>' : '') +
+      (ST8 && ST8.brief ? '<p class="tintro">' + ST8.brief.l.map(esc).join(' ') + '</p>' : '') +
       '<p><b>Rooms open:</b> ' + Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length + ' of ' + (G.rooms ? Object.keys(G.rooms).length || G.rooms : '?') + '</p></div>';
   }
   function heroesHTML() {
