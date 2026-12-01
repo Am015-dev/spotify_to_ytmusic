@@ -1,5 +1,23 @@
 [
  {
+  "date": "2026-12-01",
+  "game": "tidewake",
+  "title": "Phone: board first, windows in a dock",
+  "items": [
+   "Start marks: one big tap square per edge square, no more overlapping dots",
+   "Crews, Log, Rules and Lessons open from a bottom dock; the top bar keeps the turn, Hint and Menu"
+  ],
+  "check": "Start a quick game on a phone and tap an edge square",
+  "scn": [
+   null,
+   "tw-board"
+  ],
+  "ask": [
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-11-24",
   "game": "rampart-and-vine",
   "title": "Board fits the screen",
