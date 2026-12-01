@@ -12,7 +12,7 @@ const ov = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.b
     const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     const tap = async (sel) => { const e = await p.$(sel); ok(e, tag + ' missing ' + sel); if (!e) return; await e.evaluate(x => x.scrollIntoView({ block: 'nearest' })); const bb = await e.boundingBox(); await p.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(120); };
     await p.goto(URL); await p.waitForTimeout(400);
-    await tap('#tutB'); await p.waitForTimeout(900);
+    await p.evaluate(() => startTutorial()); await p.waitForTimeout(900);
     // 1. screen guide
     const g = await p.evaluate(() => { const L = [...document.querySelectorAll('#guide .gl')].map(e => { const r = e.getBoundingClientRect(); return { f: e.dataset.for, r: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } }; });
       const parts = HUD_PARTS.filter(p => { const e = document.querySelector(p[0]); return e && e.getBoundingClientRect().width > 0; }).map(p => p[0]);

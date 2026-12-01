@@ -1,0 +1,6 @@
+start:  tiny 14px "Wickdeep" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules" | tiny 14px "Menu" | tiny 13px "Skip" | tiny 13px "Next"
+x0:  tiny 14px "Wickdeep" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules" | tiny 14px "Menu" | tiny 13px "Skip" | tiny 13px "Next"
+x1:  tiny 14px "Wickdeep" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules" | tiny 14px "Menu" | tiny 13px "Act III · The Drowned Ab" | tiny 14px "Lantern Hill: The bell i" | small 12px "Personal quests" | small 11px "boss" | small 11px "side" | small 11px "side" | small 11px "boss" | small 11px "boss"
+x2:  tiny 14px "Wickdeep" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules" | tiny 14px "Menu" | tiny 13px "Map" | tiny 13px "Abbot Corvane"
+x3:  tiny 14px "Wickdeep" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules" | tiny 14px "Menu" | tiny 15px "Ring it backwards" | tiny 15px "Smash it" | small 12px "Personal quests"
+x4:  tiny 14px "Round" | tiny 13px "Round 9" | tiny 15px "Scenario 6 · Level 1" | tiny 15px "Trap 3 dmg · Coin 2g · B" | tiny 14px "Table" | tiny 14px "Monsters" | tiny 14px "Log" | tiny 14px "Rules"

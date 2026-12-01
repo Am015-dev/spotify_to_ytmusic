@@ -104,7 +104,7 @@
         else if (ch === 'X') h.ex = 1;
         else if (legend[ch]) {
           var L = legend[ch];
-          if (L.boss || L.obj) place.push({ k: k, L: L, kind: L.boss ? 'boss' : 'obj' });
+          if (L.boss || L.obj || L.ally) place.push({ k: k, L: L, kind: L.boss ? 'boss' : L.ally ? 'ally' : 'obj' });
           else { var w = L.n[colKey] || L.n[0]; if (w && w !== '-') place.push({ k: k, L: L, elite: w === 'e' }); }
           if (L.t) h.t = L.t;
         }
@@ -137,9 +137,14 @@
     var L = p.L;
     if (p.kind === 'boss') {
       var bs = D.BOSS[L.boss], C = G.np;
-      var hp = D.bossHp(L.boss, G.L, C);
+      var hp = Math.max(1, Math.round(D.bossHp(L.boss, G.L, C) * (L.hpx || 1)));   // hpx: per-scenario story tuning
       G.figs.push({ id: 'b' + (G.uid++), kind: 'boss', team: 'm', type: L.boss, pos: p.k, hp: hp, max: hp, cond: {}, rnd: {}, num: 1 });
       ensureDeck(G, L.boss, bs.deck);
+      return;
+    }
+    if (p.kind === 'ally') {   // story ally (escort / protect): fights for nobody, monsters hunt it, never takes a turn
+      var A = D.SUMMON[L.ally], ahp = A.hp + (A.hpL || 0) * G.L;
+      G.figs.push({ id: 'a' + (G.uid++), kind: 'sum', team: 'h', type: L.ally, owner: null, ally: 1, pos: p.k, hp: ahp, max: ahp, cond: {}, rnd: {} });
       return;
     }
     if (p.kind === 'obj') {
@@ -581,6 +586,7 @@
     if (t.kind === 'mon' && G.hex[t.pos] && !G.nocoin) { G.hex[t.pos].coin = (G.hex[t.pos].coin || 0) + 1; }
     if (t.kind === 'sum') { var o = fig(G, t.owner); if (o) { var j = o.active.findIndex(function (x) { return x.sum === t.id; }); if (j >= 0) { o.lost.push(o.active[j].c); o.active.splice(j, 1); } } }
     if (t.kind === 'obj') G.objKilled = (G.objKilled || 0) + 1;
+    if (t.ally) G.allyLost = 1;
     if (t.kind === 'boss') G.bossKilled = (G.bossKilled || 0) + 1;
     removeFig(G, t);
   }
@@ -777,10 +783,31 @@
     Object.keys(G.md).forEach(function (t) { var d = G.md[t]; if (d.cur != null) { d.disc.push(d.cur); d.cur = null; } if (d.resh) { d.draw = shuffle(G, d.draw.concat(d.disc)); d.disc = []; d.resh = false; } });
     var decks = [G.mamd].concat(heroes(G).map(function (f) { return f.amd; }));
     decks.forEach(function (dk) { if (dk.resh) { dk.draw = shuffle(G, dk.draw.concat(dk.disc)); dk.disc = []; dk.resh = false; } });
+    if (D.SCEN[G.sc].goal.t === 'escort') allyWalk(G);
     ev(G, { e: 'endround', n: G.round });
     if (checkEnd(G, true)) return;
     G.srq = liveHeroes(G).filter(function (f) { return f.disc.length >= 2 && !f.lrest; }).map(function (f) { return f.id; });
     nextShortRest(G);
+  }
+  // escort: at the end of each round the ally walks (move 2, its own speed) toward the nearest free exit it can see; closed doors stop it
+  function allyWalk(G) {
+    G.figs.filter(function (f) { return f.ally && f.pos; }).forEach(function (a) {
+      if (G.hex[a.pos].ex) return;
+      var ok = function (k) { var h = G.hex[k]; return h && seen(G, k) && h.t !== 'o' && h.t !== 'trap' && !(h.t === 'door' && !h.open); };
+      var F = {}, q = Object.keys(G.hex).filter(function (k) { return G.hex[k].ex && ok(k) && !figAt(G, k); });
+      q.forEach(function (k) { F[k] = 0; });
+      for (var i = 0; i < q.length; i++) nb(q[i]).forEach(function (n) { if (F[n] == null && ok(n)) { F[n] = F[q[i]] + 1; q.push(n); } });
+      var from = a.pos, path = [], mv = (D.SUMMON[a.type].mv || 2);
+      for (var s2 = 0; s2 < mv; s2++) {
+        var cur = path.length ? path[path.length - 1] : from, best = null;
+        nb(cur).forEach(function (n) { if (F[n] != null && (F[cur] == null || F[n] < F[cur]) && !figAt(G, n) && (!best || F[n] < F[best])) best = n; });
+        if (!best) break; path.push(best);
+        if (G.hex[best].ex) break;
+      }
+      if (!path.length) return;
+      a.pos = path[path.length - 1];
+      ev(G, { e: 'move', id: a.id, path: [from].concat(path) });
+    });
   }
   function nextShortRest(G) {
     while (G.srq && G.srq.length) {
@@ -811,6 +838,8 @@
       case 'escape': { var lh = liveHeroes(G); return lh.length > 0 && lh.every(function (f) { return f.pos && G.hex[f.pos].ex; }); }
       case 'survive': return G.phase === 'endround' && G.round >= gl.n;
       case 'objs': return (G.objKilled || 0) >= gl.n;
+      case 'escort': return G.figs.some(function (f) { return f.ally && f.pos && G.hex[f.pos].ex; });
+      case 'protect': return G.phase === 'endround' && G.round >= gl.n && !G.allyLost;
       case 'reach': return liveHeroes(G).some(function (f) { return f.pos && G.hex[f.pos].ex; }) && (!gl.kill || !foes.length);
     }
     return false;
@@ -819,6 +848,7 @@
     if (G.done) return true;
     if (!liveHeroes(G).length) { finish(G, false); return true; }
     var sc = D.SCEN[G.sc];
+    if (G.allyLost && (sc.goal.t === 'escort' || sc.goal.t === 'protect')) { finish(G, false); return true; }
     // published rule: the scenario is won at the END of the round in which its goal is met (heroes still finish the round)
     if (!G.goalMet && goalState(G)) { G.goalMet = G.round; ev(G, { e: 'goalmet', n: G.round }); }
     if (G.goalMet && roundEnd) { finish(G, true); return true; }
@@ -907,7 +937,7 @@
         if (A.h === 'target') {
           var a2 = G.act.q[G.act.i], t = fig(G, mv.id);
           a2.hits.push(mv.id); doAttack(G, f, t, a2); G.act.cur.did = true;
-          if (a2.splash && t && t.pos && fig(G, t.id) && !f.exh) G.figs.filter(function (o) { return o.team !== f.team && o.pos && o !== t && dist(o.pos, t.pos) === 1 && a2.hits.indexOf(o.id) < 0; }).forEach(function (o) { a2.hits.push(o.id); doAttack(G, f, o, a2); });
+          if (a2.splash && t && t.pos && fig(G, t.id) && !f.exh) G.figs.filter(function (o) { return o.team !== f.team && o.pos && o !== t && dist(o.pos, t.pos) === 1 && a2.hits.indexOf(o.id) < 0; }).forEach(function (o) { if (!f.pos || f.exh || !o.pos || !fig(G, o.id)) return; a2.hits.push(o.id); doAttack(G, f, o, a2); });   // the hero may fall to retaliation mid-splash
           if (f.exh || !f.pos || a2.hits.length >= (a2.tg || 1) || !attackTargets(G, f, a2).some(function (o) { return a2.hits.indexOf(o.id) < 0; })) { spendArmed(f, 'atk'); spendArmed(f, 'adv'); spendArmed(f, 'rng'); persBonus(G, f, 'atk', true); G.act.i++; }
           afterHeroStep(G, f); return G;
         }

@@ -69,23 +69,29 @@ function apply(m, byAI) {
   var evs = G.ev.slice(); G.ev = [];
   UI.die = null; UI.src = null; UI.split = 0; UI.sub = null; UI.asFace = null;
   try { if (window.TUT && TUT.on) TUT.act({ type: 'event', what: 'move', m: m, evs: evs, side: byAI ? other(UI.side) : UI.side }); } catch (e) { }
-  var wait = playEvents(evs, byAI);
+  var wait = playEvents(evs, byAI); saveGame();
   render();
   later(step, UI.fast ? 20 : byAI ? Math.min(Math.max(AIDELAY, wait), 650) : Math.max(120, Math.min(wait, 900)));
+}
+/* score / damage floater over a region (or the Company): pops in under 300 ms, gone after ~1 s; skipped under the fake clock */
+function floatAt(rid, text, cls) {
+  if (UI.fast || document.documentElement.classList.contains('nofx') || !REG[rid]) return;
+  try { var r = MV.rectOf(rid), e = mk('div', 'gwfl ' + (cls || ''), text); e.style.left = ((r.left + r.right) / 2) + 'px'; e.style.top = ((r.top + r.bottom) / 2) + 'px'; document.body.appendChild(e);
+    requestAnimationFrame(function () { e.classList.add('up'); }); setTimeout(function () { e.classList.add('out'); }, 900); setTimeout(function () { e.remove(); }, 1200); } catch (x) { }
 }
 function playEvents(evs, byAI) {
   var wait = 0, said = null;
   evs.forEach(function (e) {
     switch (e.k) {
       case 'move': MV.flash(e.to); sfx('move'); if (byAI && !MV.seen(e.to)) MV.focus(e.to); said = said || sideName(e.s) + ' marches to ' + rn(e.to); wait = Math.max(wait, 650); break;
-      case 'capture': toast(sideName(e.s) + ' takes ' + rn(e.rid) + '!', e.s === 'G'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
+      case 'capture': toast(sideName(e.s) + ' takes ' + rn(e.rid) + '!', e.s === 'G'); if (VP[REG[e.rid].set]) floatAt(e.rid, '+' + VP[REG[e.rid].set] + ' pt', e.s === 'G' ? 'g' : 'd'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
-      case 'round': showRound(e); wait = Math.max(wait, 1300); break;
+      case 'round': showRound(e); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
       case 'hunt': if (e.rolls.length) { said = 'Hunt: ' + e.rolls.join(' ') + (e.hits ? ' — found!' : ' — missed'); sfx('hunt'); wait = Math.max(wait, 900); } break;
-      case 'tile': toast('Hunt tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' taint' : ''), true); wait = Math.max(wait, 1200); break;
+      case 'tile': if (e.dmg > 0) floatAt(G.F.loc, '+' + e.dmg + ' taint', 'g'); toast('Hunt tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' taint' : ''), true); wait = Math.max(wait, 1200); break;
       case 'reveal': toast('The Company is revealed!', true); break;
       case 'card': if (e.s !== UI.side) { toast(sideName(e.s) + ' plays ' + CARD[e.c].n, e.s === 'G'); wait = Math.max(wait, 1300); } sfx('card'); break;
-      case 'recruit': MV.flash(e.rid); said = said || NATIONS[e.nat].short + ' musters at ' + rn(e.rid); wait = Math.max(wait, 500); break;
+      case 'recruit': MV.flash(e.rid); floatAt(e.rid, '+troops', NATIONS[e.nat].side === 'G' ? 'g' : 'd'); said = said || NATIONS[e.nat].short + ' musters at ' + rn(e.rid); wait = Math.max(wait, 500); break;
       case 'pol': said = said || NATIONS[e.n].n + ': ' + polText(G, e.n); wait = Math.max(wait, 600); break;
       case 'company': MV.flash(e.rid); break;
       case 'death': toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G'); wait = Math.max(wait, 1000); break;
@@ -124,6 +130,40 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (G.pend && G.pend.h === 'battle') battleRender(ms); else if (!UI.roundShow) battleClose();
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
+  markNext();
+  var ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; };   // campaign: parts not yet taught stay out of the dock
+  $('#tCards').style.display = has('cards') ? '' : 'none'; $('#tNat').style.display = has('politics') ? '' : 'none';
+  var lb = document.querySelector('#acts .act[data-key="lamp"]'); if (lb && !has('lamps')) lb.style.display = 'none';
+  var me2 = UI.side, gD = me2 === 'D', bar = function (t, v, mx) { return '<div class="gl"><span>' + t + '</span><b>' + v + '/' + mx + '</b><em><u style="width:' + Math.min(100, v / mx * 100).toFixed(0) + '%"></u></em></div>'; };
+  $('#recent').innerHTML = '<h4>Your goal</h4>' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) : bar('Taint on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G))
+    + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
+}
+/* the ONE next action: the same AI.move the hint bulb and the computer use, mapped to the die / button / region to tap */
+function nextMove() {
+  if (!G || G.win || UI.hold || !human(sideToAct(G)) || UI.mode === 'tut' || UI.mode === 'lesson' || UI.fast) return null;
+  var k = G.turn + '|' + G.log.length + '|' + G.phase + '|' + (G.pend ? G.pend.h : '') + '|' + G.used[UI.side].join();
+  if (UI.hk !== k) { UI.hk = k; try { UI.hm = AI.move(JSON.parse(JSON.stringify(G)), 'normal'); } catch (e) { UI.hm = null; } }
+  return UI.hm;
+}
+function nextSel(m) {
+  if (!m) return null; var reg = function (r) { return r ? '#rg-' + r : null; };
+  if (m.t === 'die') {
+    if (UI.die == null) return '#mydice .die[data-i="' + m.i + '"]';
+    if (UI.die !== m.i) return null;
+    if (UI.src) return reg(m.from);
+    if (UI.sub) return '#acts .act[data-key="' + (m.a === 'dip' ? 'dip-' + m.n : 'draw-' + m.d) + '"]';
+    return '#acts .act[data-key="' + m.a + '"]';
+  }
+  if (m.t === 'declare') return reg(m.to);
+  if (G.phase === 'hunt' && m.n != null) return '#acts .act[data-key="hunt' + m.n + '"]';
+  if (m.t === 'cdone' || m.t === 'pass' || m.t === 'road') return '#acts .act[data-key="' + (m.t === 'road' ? 'road' : m.t) + '"]';
+  return null;
+}
+function markNext() {
+  document.querySelectorAll('.next').forEach(function (e) { e.classList.remove('next'); });
+  var e = null; if (UI.mode === 'lesson') { try { e = window.GWLESSONS && GWLESSONS.target(); } catch (x) { } }   // a lesson rings its own one target
+  else { var sel = nextSel(nextMove()); e = sel && document.querySelector(sel); }
+  if (e && e.classList) e.classList.add('next');
 }
 function renderDice(ms) {
   var me = UI.side, them = other(me), d = $('#mydice'); d.innerHTML = '';
@@ -147,6 +187,7 @@ function phaseBanner() {
   var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Company', 'Hunt', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
   var me = UI.side, used = (G.used[me] || []).filter(Boolean).length, tot = (G.dice[me] || []).length;
   $('#phT').textContent = 'Turn ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
+  if (G.scn && window.CAMP && CAMP.goal) $('#phT').textContent = CAMP.goal(G);   // campaign: the chapter goal and turn limit replace the phase line
   $('#phT').className = human(s) && !UI.hold ? 'mine' : '';
   $('#phS').innerHTML = order.map(function (o, i) { return '<i class="' + (i < cur ? 'done' : i === cur ? 'on' : '') + '" title="' + o + '"></i>'; }).join('');
 }
@@ -390,7 +431,15 @@ function showResult() {
   $('#res').classList.add('on'); document.body.classList.add('scr-on');
 }
 function showTitle() { clearTimeout(UI.timer); try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
-function tutMenu() { $('#tutSlot').innerHTML = '<button class="btn' + (ls('gw-played') ? '' : ' pri') + '" type="button" id="tutB">Learn to play</button>'; $('#tutB').onclick = function () { startTutorial(); }; }
+function tutMenu() { var sv = ls('gw-save'); $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
+function startMain() { if (!ls('gw-played')) { ls('gw-played', 1); if (window.GWLESSONS) GWLESSONS.first(); else startTutorial(); return; } if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); }
+function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
+function resumeGame() {
+  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer);
+  G = sv.G; G.ev = []; UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
+  ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
+  MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
+}
 // ---------------------------------------------------------------- boot
 function crest() {
   var s = '<circle cx="100" cy="100" r="94" fill="#eadbb4" stroke="#1f1812" stroke-width="4"/><circle cx="100" cy="100" r="86" fill="none" stroke="#1f1812" stroke-width="1.5"/><circle cx="100" cy="100" r="58" fill="#1f1812"/>';
@@ -400,11 +449,14 @@ function crest() {
   $('#crest').innerHTML = s;
 }
 function boot() {
+  if (window.__turboAdvance || /[?&]nofx=1/.test(location.search)) document.documentElement.classList.add('nofx');   // fake clock: no CSS motion
   UI.side = ls('gw-side') || 'D'; UI.level = ls('gw-lv') || 'normal';
   GWART.paint($('#title')); GWART.paint($('#res')); crest(); if ($('#title').classList.contains('on')) document.body.classList.add('scr-on'); MV.init(); MV.onTap = onMapTap; menuInit(); helpInit();
-  var seg = $('#segL'); [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']].forEach(function (x) { var b = mk('button', UI.level === x[0] ? 'on' : '', x[1]); b.type = 'button'; b.onclick = function () { UI.level = x[0]; ls('gw-lv', x[0]); seg.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); }); }; seg.appendChild(b); });
-  $('#playD').onclick = function () { ls('gw-played', 1); startGame({ side: 'D', level: UI.level }); };
-  $('#playG').onclick = function () { ls('gw-played', 1); startGame({ side: 'G', level: UI.level }); };
+  var segBtns = function (el, vals, cur, on) { vals.forEach(function (x) { var b = mk('button', cur === x[0] ? 'on' : '', x[1]); b.type = 'button'; b.onclick = function () { on(x[0]); el.querySelectorAll('button').forEach(function (y) { y.classList.toggle('on', y === b); }); }; el.appendChild(b); }); };
+  segBtns($('#segS'), [['D', 'Dawn'], ['G', 'Gloam']], UI.side, function (v) { UI.side = v; ls('gw-side', v); });
+  segBtns($('#segL'), [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], UI.level, function (v) { UI.level = v; ls('gw-lv', v); });
+  $('#startB').onclick = startMain; $('#contB').onclick = resumeGame;
+  $('#quickB').onclick = function () { ls('gw-played', 1); startGame({ side: UI.side, level: UI.level }); };
   $('#howB').onclick = function () { GXH.rules(); };
   $('#helpB').onclick = function () { helpMenu(); };
   $('#menuB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg>';

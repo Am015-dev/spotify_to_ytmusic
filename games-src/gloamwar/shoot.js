@@ -6,7 +6,7 @@ const out = process.argv[2] || '/tmp/gw'; require('fs').mkdirSync(out, { recursi
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto('file://' + path.join(__dirname, 'gloamwar.html')); await p.waitForTimeout(800);
   await p.screenshot({ path: out + '/1-title.png' });
-  await p.tap('#playD'); await p.waitForTimeout(1500);
+  await p.tap('#quickB'); await p.waitForTimeout(1500);
   await p.screenshot({ path: out + '/2-start.png' });
   for (let i = 0; i < 30; i++) { const ok = await p.evaluate(() => G.phase === 'act' && sideToAct(G) === 'D' && !G.pend && !UI.hold); if (ok) break; const c = await p.$('#acts .act'); if (c) await c.tap().catch(() => {}); await p.waitForTimeout(500); }
   await p.screenshot({ path: out + '/3-act.png' });

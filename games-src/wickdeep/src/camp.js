@@ -1,14 +1,14 @@
 // Wickdeep campaign: the party between scenarios (XP, levels, new cards, perks, gold, items, unlocked scenarios). No DOM; saves to localStorage.
 (function (g) {
   'use strict';
-  var D = g.WDD, KEY = 'wickdeep-camp-v1';
+  var D = g.WDD, KEY = 'wickdeep-camp-v2';
   var C = {};
   C.load = function () { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
   C.save = function (c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { } };
   C.clear = function () { try { localStorage.removeItem(KEY); } catch (e) { } };
   C.newCamp = function (classes, diff) {
     return { v: 1, party: classes.map(function (cls) { return { cls: cls, xp: 0, gold: 30, picked: [], hand: D.defaultHand(cls), perks: [], checks: 0, items: [] }; }),
-      done: {}, tries: {}, unlocked: [1], shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
+      done: {}, tries: {}, unlocked: [1], flags: {}, shop: D.SHOP_START.slice(), diff: diff || 0, history: [] };
   };
   C.lvl = function (h) { return D.levelFor(h.xp); };
   C.perksEarned = function (h) { return (C.lvl(h) - 1) + Math.floor(h.checks / 3); };
@@ -76,11 +76,12 @@
     if (done.won) {
       c.done[scId] = true;
       (sc.unlock || []).forEach(function (u) { if (c.unlocked.indexOf(u) < 0) { c.unlocked.push(u); out.unlocked.push(u); } });
+      if (g.WDS) out.unlocked = out.unlocked.concat(g.WDS.openPaths(c));   // branch paths opened by earlier choices
       ((sc.reward && sc.reward.items) || []).forEach(function (it) { if (c.shop.indexOf(it) < 0) { c.shop.push(it); out.shop.push(it); } });
     }
     c.history.push({ sc: scId, won: done.won, round: done.round });
     return out;
   };
-  C.finished = function (c) { return !!c.done[25]; };
+  C.finished = function (c) { return !!c.done[g.WDS ? g.WDS.FINAL : 21]; };
   g.WDC = C;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -11,6 +11,7 @@
       var h = G.hex[k]; if (!E.seen(G, k)) return;
       if ((sc.goal.t === 'escape' || sc.goal.t === 'reach') && h.ex) out.push(k);
       if (sc.goal.t === 'loot' && h.tr) out.push(k);
+      if (sc.goal.t === 'protect' && G.figs.some(function (f) { return f.ally && f.pos === k; })) out.push(k);
       if (h.t === 'door' && !h.open) out.push(k);
     });
     return out;
@@ -100,6 +101,7 @@
           var sc = D.SCEN[G.sc];
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
           if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
+          if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
           if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
           if (G.hex[k].coin) s += 2;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
