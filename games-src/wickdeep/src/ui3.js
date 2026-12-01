@@ -260,7 +260,7 @@ function rulesHTML() {
 }
 function refHTML() {
   var L = G ? G.L : 1, h = '<h4>Monsters at danger ' + L + ' (normal / elite)</h4>';
-  Object.keys(D.MON).forEach(function (t) { var n = D.monStats(t, L, false), e = D.monStats(t, L, true), m = D.MON[t]; h += '<p><b>' + esc(m.n) + '</b>: HP ' + n.hp + '/' + e.hp + ' · Move ' + n.mv + ' · Hit ' + n.atk + '/' + e.atk + (n.rng ? ' · Range ' + n.rng : '') + (n.shd || e.shd ? ' · Shield ' + n.shd + '/' + e.shd : '') + (n.ret ? ' · Hits back ' + n.ret + '/' + e.ret : '') + (m.fly ? ' · flies' : '') + (m.poi ? ' · poison' : '') + '</p>'; });
+  Object.keys(D.MON).forEach(function (t) { var n = D.monStats(t, L, false), e = D.monStats(t, L, true), m = D.MON[t]; h += '<p><b>' + esc(m.n) + '</b>: HP ' + n.hp + '/' + e.hp + ' · Move ' + n.mv + ' · Hit ' + n.atk + '/' + e.atk + (n.rng ? ' · Range ' + n.rng : '') + (n.shd || e.shd ? ' · Shield ' + n.shd + '/' + e.shd : '') + (n.ret ? ' · Hits back ' + n.ret + '/' + e.ret : '') + (D.monTraits ? ' · ' + D.monTraits(t).join(', ') : '') + '. ' + esc(m.tip) + '</p>'; });
   h += '<h4>Bosses</h4>'; Object.keys(D.BOSS).forEach(function (b) { var x = D.BOSS[b]; h += '<p><b>' + esc(x.n) + '</b>: ' + esc(x.tip) + ' Specials: ' + x.sp.map(function (s) { return esc(s.text); }).join('; ') + '</p>'; });
   h += '<h4>Modifier deck (20 cards)</h4><p>6× +0, 5× +1, 5× −1, 1× +2, 1× −2, 1× ×2, 1× MISS. Perks change your own deck.</p>';
   h += '<h4>Items</h4>' + D.ITEM.map(function (i) { return '<p><b>' + esc(i.n) + '</b> (' + i.slot + ', ' + i.cost + 'g, ' + i.use + '): ' + esc(i.text) + '</p>'; }).join('');

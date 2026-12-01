@@ -51,7 +51,7 @@ function figTile(f) {
   if (f.kind === 'obj') return 'dk:boulderitem';
   return D.MON[f.type].tile;
 }
-function figTint(f) { if (f.kind === 'sum') return 'rgba(120,200,90,.35)'; if (f.kind === 'boss') return 'rgba(160,30,20,.25)'; if (f.type === 'wight') return 'rgba(240,220,170,.45)'; if (f.type === 'ooze') return 'rgba(30,20,60,.45)'; return ''; }
+function figTint(f) { if (f.kind === 'sum') return 'rgba(120,200,90,.35)'; if (f.kind === 'boss') return 'rgba(160,30,20,.25)'; if (f.kind === 'mon' && D.MON[f.type] && D.MON[f.type].tint) return D.MON[f.type].tint; if (f.type === 'wight') return 'rgba(240,220,170,.45)'; if (f.type === 'ooze') return 'rgba(30,20,60,.45)'; return ''; }
 function figName(f) {
   if (!f) return '';
   if (f.kind === 'hero') return D.HERO[f.cls].n;

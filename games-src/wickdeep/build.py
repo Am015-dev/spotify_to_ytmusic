@@ -13,7 +13,7 @@ art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.jo
 fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield'))
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
-       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'),
+       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
 # painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
 pics = ':root{' + ''.join("--wd-%s:url(data:image/webp;base64,%s);" % (n, b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'

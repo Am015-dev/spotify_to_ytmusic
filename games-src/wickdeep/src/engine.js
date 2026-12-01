@@ -588,6 +588,7 @@
   }
   function pushPull(G, att, tgt, n, dir) {
     for (var i = 0; i < n; i++) {
+      if (!att.pos || !tgt.pos) return;   // attacker fell to retaliate / target died: nothing to push from
       var d0 = dist(att.pos, tgt.pos), best = null;
       nb(tgt.pos).forEach(function (k) {
         if (!passable(G, k, tgt) || figAt(G, k) || G.hex[k].t === 'door') return;
@@ -674,7 +675,10 @@
       if (m.cond.dis) return;
       var spec = monsterAttackSpec(G, m, a, info);
       monAttack(G, m, spec, Q);
-    } else if (a.t === 'heal') { healFig(G, m, a.v, m); }
+    } else if (a.t === 'heal') {   // h2 = self; h2 r3 = the most hurt ally (or self) within range 3 and line of sight
+      var ht = m; if (a.r) G.figs.forEach(function (o) { if (o.team === m.team && o.pos && o.kind !== 'obj' && o.hp < o.max && dist(o.pos, m.pos) <= a.r && los(G, m.pos, o.pos) && o.max - o.hp > ht.max - ht.hp) ht = o; });
+      healFig(G, ht, a.v, m);
+    }
     else if (a.t === 'shield') { m.rnd.shd = (m.rnd.shd || 0) + a.v; ev(G, { e: 'shield', id: m.id, v: a.v }); }
     else if (a.t === 'retal') { m.rnd.ret = (m.rnd.ret || 0) + a.v; m.rnd.retr = a.r || 1; ev(G, { e: 'retal', id: m.id, v: a.v }); }
     else if (a.t === 'infuse') { G.el[a.e] = 2; ev(G, { e: 'infuse', el: a.e }); }
@@ -977,5 +981,5 @@
   g.WD = { K: K, P: P, nb: nb, dist: dist, parse: parse, parseMap: parseMap, newScenario: newScenario, validMoves: validMoves, apply: apply, sideToAct: sideToAct,
     checkInvariants: checkInvariants, itemMoves: itemMoves, fig: fig, figAt: figAt, heroes: heroes, liveHeroes: liveHeroes, reach: reach, pathTo: pathTo, los: los, attackTargets: attackTargets,
     seen: seen, shieldOf: shieldOf, monInfo: monInfo, findFocus: findFocus, baseAmd: baseAmd, applyPerk: applyPerk, rnd: rnd, shuffle: shuffle, clone: clone, EL: EL, DIRS: DIRS, goalState: goalState, initOf: initOf,
-    modValue: modValue };
+    modValue: modValue, monsterStep: monsterStep };
 })(typeof window !== 'undefined' ? window : globalThis);
