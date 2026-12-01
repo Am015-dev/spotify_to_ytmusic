@@ -664,7 +664,7 @@ body.tut #bulbbtn{visibility:hidden}
 /* ---------- tutorial windows: float, drag, minimise, close; never block the board */
 .tw{position:fixed;z-index:80;width:min(320px,calc(100vw - 24px));background:#fbf7ee;color:#1a1612;border-radius:14px;border:2px solid #14100c;box-shadow:0 8px 24px rgba(0,0,0,.45);font-family:Arial,sans-serif;font-size:.95rem;line-height:1.35}
 .tw header{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;background:#14100c;color:#ffcf5a;border-radius:11px 11px 0 0;cursor:grab;touch-action:none}
-.tw header b{flex:1;font-size:.95rem}
+.tw header b{flex:1;font-size:.95rem;padding-left:8px}
 .tw header button{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:1.2rem;border-radius:8px}
 .tw .twb{padding:10px 12px 12px;max-height:calc(100vh - 150px);overflow:auto}
 .tw .twb p{margin:0 0 8px}.tw .why{color:#5b4a2c;font-size:.87rem}
@@ -685,24 +685,70 @@ body.tut #bulbbtn{visibility:hidden}
 #legend .lg svg{flex:0 0 40px;width:40px;height:40px}
 #legend .lg b{display:block;font-size:.95rem}#legend .lg span{font-size:.87rem;color:#4a4033}
 .gwb.rcard .what{font-family:Arial,sans-serif;font-weight:700;color:#1d4fae;margin:0 0 6px}
+/* ---------- HUD v4 (owner 1 Dec: a game, not a spreadsheet): slim icon top bar | the map | dock with ONE prompt strip; details open as sheets */
+.gx-app{grid-template-rows:auto minmax(0,1fr) auto}
+#tbar{display:flex;align-items:center;gap:4px;padding:4px 6px;padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)));background:var(--hud);border-bottom:1px solid var(--hudln);position:relative;z-index:6;min-width:0}
+#tbar #hudL{position:static;display:flex;gap:4px;flex:0 0 auto}
+#tbar .rb{width:44px;height:44px;box-shadow:none}
+#tbar #bulbbtn{opacity:1;visibility:visible}#tbar #bulbbtn svg{width:24px;height:24px;display:block;fill:#ffd95a;stroke:#ffd95a;stroke-width:1.6}#tbar #bulbbtn svg path{stroke:#ffd95a}
+#tbar #side{position:static;width:auto;flex:1 1 auto;min-width:0;flex-direction:row;justify-content:flex-end;align-items:center;gap:4px}
+#tbar .pc{min-height:44px;min-width:44px;width:52px;padding:2px 4px;gap:0;box-shadow:none;flex:0 1 52px;justify-content:center}
+#tbar .pc .pt,#tbar .pc span,#tbar .pc small{display:none}
+#tbar .pc.d{background:var(--dawnc)}#tbar .pc.g{background:var(--gloamc)}#tbar .pc.t{border-color:var(--gold2)}#tbar .pc.me{box-shadow:0 0 0 2px var(--gold2)}
+#tbar .pc div{flex-direction:column;align-items:center;row-gap:2px}
+#tbar .pc b{font-size:.95rem;color:#fff}
+#tbar .pc .bar{width:34px;height:4px;margin:0}
+#tbar #rival{display:none}
+#zoomb{top:auto;bottom:8px;transform:none}
+#zoomb #keyB{display:none}
+#dock #phase{position:static;transform:none;min-width:0;max-width:none;padding:0 0 2px;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:left;display:flex;flex-direction:column;gap:1px}
+#dock #msg{position:static;transform:none;width:auto;left:auto;right:auto;top:auto;background:transparent;border:0;border-left:4px solid var(--gold2);border-radius:0;box-shadow:none;padding:2px 8px;min-height:0;font-size:1rem;line-height:1.25;text-align:left}
+#dock #phT{font-size:13px;font-weight:400;color:var(--hudmu);padding-left:12px}#dock #phT.mine{color:var(--gold2)}
+#dock #phS{display:none}
+@media (orientation:landscape) and (max-height:500px){
+ .gx-app{grid-template-rows:auto minmax(0,1fr)}#tbar{grid-column:1/3;grid-row:1}#board{grid-row:2}#dock{grid-row:2}
+}
+/* PC: map on the left, the dock is a docked side panel; sheets open as a docked panel next to it, never over the dock */
+@media (min-width:1000px){
+ .gx-app{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr)}
+ #tbar{grid-column:1/3;grid-row:1;padding:6px 12px;gap:8px}#board{grid-column:1;grid-row:2}
+ #dock{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--hudln);overflow:auto;justify-content:flex-start;gap:12px;padding:16px}
+ #tbar .pc{padding:2px 12px;min-width:120px;width:auto;flex:0 0 auto}#tbar .pc .pt{display:flex}#tbar .pc span{display:inline;font-size:16px}#tbar .pc div{flex-direction:row;align-items:baseline;column-gap:6px}#tbar .pc b{font-size:1.05rem}
+ #tbar .pc .bar{width:60px;flex-basis:auto}
+ #tbar #rival{display:flex;flex-direction:row;align-items:center;gap:6px;max-width:none;min-height:44px;padding:2px 10px}#tbar #rival .rl{font-size:16px}
+ #zoomb #keyB{display:inline-flex}
+ #dock #msg{font-size:1.1rem}#dock #phT{font-size:16px}#dock #phS{display:flex;padding-left:12px}
+ #drow{flex-wrap:wrap}#acts{max-height:none}
+ .act small,.tab em,#battle p,#battle small,#battle .bn{font-size:16px}
+ .sheet{left:auto;right:360px;top:auto;bottom:0;width:420px;max-height:calc(100% - 60px);border:1px solid var(--ink);border-radius:12px 0 0 0;transform:translateX(105%)}
+ .sheet:not(.on){transform:translateX(calc(100% + 380px))}
+ #scrim{right:360px}
+}
+.rdl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--hud);color:var(--hudtx);border-radius:10px;padding:6px 10px;margin:0 0 10px;font-family:Arial,sans-serif}.rdl .rl{font-size:.9rem;font-weight:700}.rdl div{display:flex;gap:3px;align-items:center}
+#dock #msg{justify-content:flex-start}
+/* the floating Lessons pill covered the map and the title; lessons open from Help (Lessons checklist) and the title (Learn to play) */
+.gxst-q{display:none!important}
+/* zoom is for the open map only: hide it while a window or the battle is up */
+body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
 </style>
 </head>
 <body>
 <div class="gx-app" id="app">
-  <div class="gx-board" id="board" data-board>
-    <div id="map"></div>
-    <div id="hudL"><button class="rb" data-gx="setd" id="menuB" type="button" aria-label="Menu"></button><button class="rb" id="helpB" type="button" aria-label="Help: screen guide, lessons, map key, rules">?</button><button class="rb" type="button" id="logB" aria-label="War log and last dice"></button></div>
-    <div id="msg" aria-live="polite" role="button" tabindex="0" aria-label="What to do now"></div>
+  <div id="tbar">
+    <div id="hudL"><button class="rb" data-gx="setd" id="menuB" type="button" aria-label="Menu"></button><button class="rb" id="helpB" type="button" aria-label="Help: screen guide, lessons, map key, rules">?</button><button class="rb" type="button" id="logB" aria-label="War log and last dice"></button><button type="button" id="bulbbtn" class="rb gx-ibtn gxh-bulb" data-help aria-label="Hint"></button></div>
     <div id="side">
       <div class="pc d" id="cD" role="button" tabindex="0" aria-label="Dawn League: points, armies, regions"><i class="pt"></i><div><span>Dawn</span><b id="vD">0/4</b><small id="sD"></small></div></div>
       <div class="pc g" id="cG" role="button" tabindex="0" aria-label="Gloam: points, armies, regions"><i class="pt"></i><div><span>Gloam</span><b id="vG">0/10</b><small id="sG"></small></div></div>
       <div class="pc t" id="cT" role="button" tabindex="0" aria-label="Taint track and the Company"><i class="pt"></i><div><span>Taint</span><b id="vT">0/12</b><em class="bar"><u id="tBar"></u></em></div></div>
       <div id="rival" aria-label="Rival dice"><span class="rl" id="rlab">Rival dice</span><div id="rdice"></div><div id="hunt" title="Dice in the hunt box"></div></div>
     </div>
-    <div id="zoomb"><button type="button" id="keyB" class="rb" aria-label="Map key: what every icon means">Key</button><button type="button" id="bulbbtn" class="rb gx-ibtn gxh-bulb" data-help aria-label="Hint"></button><button type="button" id="zin" class="rb" aria-label="Zoom in">+</button><button type="button" id="zout" class="rb" aria-label="Zoom out">−</button></div>
-    <div id="phase" role="status"><b id="phT"></b><span id="phS"></span></div>
+  </div>
+  <div class="gx-board" id="board" data-board>
+    <div id="map"></div>
+    <div id="zoomb"><button type="button" id="keyB" class="rb" aria-label="Map key: what every icon means">Key</button><button type="button" id="zin" class="rb" aria-label="Zoom in">+</button><button type="button" id="zout" class="rb" aria-label="Zoom out">−</button></div>
   </div>
   <div id="dock">
+    <div id="phase" role="status"><div id="msg" aria-live="polite" role="button" tabindex="0" aria-label="What to do now"></div><b id="phT"></b><span id="phS"></span></div>
     <div id="drow"><div id="mydice"></div><div id="tabs">
       <button class="tab" id="tCards" type="button" aria-label="Your cards"></button>
       <button class="tab" id="tNat" type="button" aria-label="Nations: how close each is to war"></button>
@@ -4196,8 +4242,7 @@ MV.apply = function () { var m = document.getElementById('map'); if (!m) return;
   var k = MV.k; m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', Math.min(2, Math.max(1, 15 / (31 * k))).toFixed(3)); m.style.setProperty('--tc', Math.min(2.4, Math.max(1, 14 / (17 * k))).toFixed(3));
   if (MV._lk !== MV.k) { MV._lk = MV.k; MV.labels(); }
   if (window.closeRCard && !MV.keepCard) closeRCard(); };
-// PC (board wider than 900px): top banner (#msg) and bottom pill (#phase) cover the board edges, so the map lives in an inset area
-MV.inset = function (W) { return W > 900 ? { t: 64, b: 56 } : { t: 0, b: 0 }; };
+MV.inset = function () { return { t: 0, b: 0 }; };   // HUD v4: no banner floats over the map any more
 MV.clamp = function () { var b = document.getElementById('board'), W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W); var mw = MAPW * MV.k, mh = MAPH * MV.k, Hi = H - ins.t - ins.b; MV.tx = mw <= W ? (W - mw) / 2 : Math.min(0, Math.max(W - mw, MV.tx)); MV.ty = mh <= Hi ? ins.t + (Hi - mh) / 2 : Math.min(ins.t, Math.max(H - ins.b - mh, MV.ty)); };
 MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min(W / MAPW, Hi / MAPH) * 0.98; MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
 // region labels: clamp inside the map, and hide any label whose box lies within 64 map units of a token centre
@@ -4730,7 +4775,7 @@ function openCompany() { try { if (window.TUT && TUT.on) TUT.act({ what: 'taint'
   body += '<p>Lamps of Dawn left: <b>' + G.lamps.D + '</b>. Shuttered Lamps (Gloam): <b>' + G.lamps.G + '</b>.</p>';
   openSheet('company', { title: 'The Company', body: body });
 }
-function openLog() { var body = '<div style="font-size:.95rem;line-height:1.4">' + G.log.slice(-60).reverse().map(function (l) { return '<div>' + (l.k === 'turn' ? '<b>' + l.x + '</b>' : '<span style="color:' + (l.s === 'G' ? 'var(--red)' : 'var(--ink)') + '">' + l.x + '</span>') + '</div>'; }).join('') + '</div>'; openSheet('log', { title: 'Chronicle', body: body }); }
+function openLog() { var body = '<div class="rdl">' + $('#rival').innerHTML.replace(/ id="[^"]*"/g, '') + '</div><div style="font-size:.95rem;line-height:1.4">' + G.log.slice(-60).reverse().map(function (l) { return '<div>' + (l.k === 'turn' ? '<b>' + l.x + '</b>' : '<span style="color:' + (l.s === 'G' ? 'var(--red)' : 'var(--ink)') + '">' + l.x + '</span>') + '</div>'; }).join('') + '</div>'; openSheet('log', { title: 'Chronicle', body: body }); }
 function openVP(side) { try { if (window.TUT && TUT.on) TUT.act({ what: 'vp' }); } catch (e) { }
   var lst = REGIONS.filter(function (r) { return VP[r.set] && r.nat && natSide(r.nat) !== side; });
   var body = '<p>' + (side === 'D' ? 'The Dawn League wins at <b>4 points</b> of Gloam cities and strongholds.' : 'The Gloam wins at <b>10 points</b> of Dawn cities and strongholds.') + ' Strongholds are 2, cities 1. Checked at the end of each turn.</p>';
@@ -5025,7 +5070,7 @@ function startTutorial() {
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -5039,6 +5084,10 @@ function startTutorial() {
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
@@ -5281,8 +5330,8 @@ function startTutorial() {
     var oa = apply; apply = function (m, byAI) { try { if (L.on && GXST.active() && !byAI && m && m.t === 'die') L.n++; } catch (e) { } return oa.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
     var phone = innerWidth < 600;
-    GXST.init({ game: 'gloamwar', scenarios: lessons, keepClear: ['#hudL', '#msg', '#phase', '#side', '#dock', '#mydice', '#acts'], settled: function () { return !!G && !UI.hold && !G.win && sideToAct(G) === 'D'; },
-      qParent: '#hudL', phoneSlot: { before: '#dock', after: '#phase' } });
+    GXST.init({ game: 'gloamwar', scenarios: lessons, keepClear: ['#tbar', '#zoomb', '#dock', '#mydice', '#acts'], settled: function () { return !!G && !UI.hold && !G.win && sideToAct(G) === 'D'; },
+      qParent: '#hudL', phoneSlot: { before: '#dock', after: '#tbar' } });
     window.GWLESSONS = { open: function () { try { TUT.stop(); } catch (e) { } $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.picker(); } };
     // every old entry point opens the lesson picker
     TUT.lessons = function () { window.GWLESSONS.open(); }; startTutorial = function () { window.GWLESSONS.open(); };

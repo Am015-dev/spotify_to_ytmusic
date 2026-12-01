@@ -36,3 +36,11 @@ test('bot gates: first 5 levels novice >= 90%, last boss best bot without upgrad
   assert.ok(w/n>=.9,'novice first 5: '+w+'/'+n);let e=0;for(let s=0;s<12;s++)e+=playMatch(lv('8-B'),'expert',s).won;assert.ok(e/12<=.25,'expert final boss '+e+'/12')});
 test('speed: a whole level simulates far faster than real time',()=>{const t0=process.hrtime.bigint();let sec=0;for(let s=0;s<10;s++)sec+=playMatch(lv('2-10'),'average',s).sec;
   const wall=Number(process.hrtime.bigint()-t0)/1e9;assert.ok(sec/wall>1000,'x'+Math.round(sec/wall));console.log('# speed-up x'+Math.round(sec/wall)+' ('+Math.round(wall*100)+' ms per level)')});
+test('respec is free, palettes need their milestone',()=>{const st=Q.fresh();st.own.steady=1;st.own.eye=1;st.equip=['steady','eye'];st.coins=77;assert.ok(Q.respec(st));assert.deepEqual(st.equip,[]);assert.equal(st.coins,77);
+  assert.equal(Q.setPal(st,0),false);st.unl.push('Sun palette');assert.ok(Q.setPal(st,0));assert.equal(st.pal,0);assert.ok(Q.setPal(st,-1));assert.equal(Q.load(Q.save(st)).pal,-1)});
+test('new mechanic per area: first level explains it, is easier than the last area end',()=>{assert.equal(Q.intro(T[0]),'');for(let a=1;a<8;a++){const R=T.find(r=>r.a===a);assert.ok(Q.intro(R).length>20,'intro '+R.id);assert.ok(R.gift>0,'gift '+R.id)}});
+test('every area plays clean in the real engine (x-1, x-13, boss)',()=>{for(let a=1;a<=8;a++)for(const i of ['1','13','B']){const r=playMatch(lv(a+'-'+i),'average',1);assert.deepEqual(r.inv,[],a+'-'+i);assert.ok(r.rounds>=1)}});
+test('tutorial levels of areas 2-3 are safe: novice wins >= 75%',()=>{for(const id of ['2-1','3-1']){let w=0;for(let s=0;s<20;s++)w+=playMatch(lv(id),'novice',s).won;assert.ok(w>=15,id+' novice '+w+'/20')}});
+test('economy never soft-locks: replaying beaten levels (or losing, at the start) always buys the cheapest skill of a newly open tier',()=>{for(let t=1;t<=5;t++){const a=Q.TIER_AT[t-1];
+  const lvA=T.filter(r=>r.a===Math.max(0,a-1)&&!r.boss).map(Q.level);const pay=a===0?Math.min(...lvA.map(d=>Q.coins(d,0,0))):Math.max(...lvA.map(d=>Q.coins(d,1,0)));const cheap=Math.min(...Q.SK.filter(s=>s.tier===t).map(s=>s.price));
+  assert.ok(pay>0);assert.ok(cheap/pay<=(t<5?120:250),'tier '+t+': '+Math.ceil(cheap/pay)+' losses')}});
