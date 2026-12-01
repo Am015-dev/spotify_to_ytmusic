@@ -575,7 +575,44 @@ body.wd-win #sbanner{display:none}
   #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:var(--fw,132px);flex:0 0 var(--cw)!important;width:var(--cw);margin:0!important;height:auto!important;min-height:0!important;align-self:stretch;transition:transform .12s}
   #tray.hand3 .fan .cd.wc:hover{transform:translateY(-6px)}
   #tray.hand3 .fan .cd.wc.sel,#tray.hand3 .fan .cd.wc.sel:hover{transform:translateY(-12px)!important}
-  #tray.hand3 .fan .cd.wc .art{height:auto;flex:0 0 calc(var(--cw) * .42)}
+  #tray.hand3 .fan .cd.wc .art{height:auto;flex:0 0 calc(var(--cw) * .62)}
   #tray.hand3 .fan .cd.wc .art svg{width:calc(var(--cw) * .36);height:calc(var(--cw) * .36)}
   #herobar{top:calc(var(--gx-bar-h) + 52px)}
 }
+/* ui12: painted card art window, class frame, name banner, class + level emblem */
+.cd.wc.painted{border-color:#0c080a;box-shadow:inset 0 0 0 3px var(--hc),inset 0 0 0 4px #1a1008,inset 0 0 0 6px #efe0bf,0 4px 10px rgba(0,0,0,.6)}
+.cd.wc .art.pa{background:#120c10;border:2px solid var(--hc);box-shadow:inset 0 0 0 1px #000}
+.cd.wc .art.pa .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.cd.wc .art.pa .ptint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,6,4,.55)),radial-gradient(circle at 50% 50%,transparent 55%,color-mix(in srgb,var(--hc) 45%,transparent));pointer-events:none}
+.cd.wc .art.pa .em{left:3px;top:3px;width:20px;height:20px;z-index:2}
+.cd.wc .art.pa .gem{position:absolute;right:3px;top:3px;z-index:2;min-width:18px;height:18px;padding:0 3px;box-sizing:border-box;border-radius:4px;transform:none;font:700 11px/16px var(--px);text-align:center;color:#1a0f05;border:1.5px solid #1a0f05}
+.cd.wc .art.pa .gem.gb{background:linear-gradient(#e9a86a,#a8642c)}.cd.wc .art.pa .gem.gs{background:linear-gradient(#f2f2f2,#9aa4b0)}.cd.wc .art.pa .gem.gg{background:linear-gradient(#ffe48a,#d8a020)}
+.cd.wc .art.pa .pel{position:absolute;right:4px;bottom:4px;z-index:2;width:14px;height:14px;border-radius:50%;background:var(--ec);border:2px solid #1a0f05;box-shadow:0 0 6px var(--ec)}
+.cd.wc.painted .hd{background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 55%,#2c1a0e),#2c1a0e 70%);border:1px solid #0c080a}
+.cd.wc.painted .mid .lv{display:none}
+/* ui13: illustrated campaign map */
+.wmap{position:relative;width:100%;max-width:880px;margin:8px auto 16px;border-radius:12px;overflow:hidden;border:3px solid #3a2414;box-shadow:0 6px 24px rgba(0,0,0,.6),inset 0 0 0 2px #7a5a30;
+  background:#2a1a0e;flex:0 0 auto}
+.wreg{position:absolute;left:0;right:0;background:linear-gradient(var(--tint),var(--tint)),var(--wdparch,#c9a46a) center/100% 100% no-repeat}
+.wreg:last-of-type{border-bottom:0}
+.wact{position:absolute;left:12px;top:10px;margin:0;padding:6px 12px;font:700 13px/1.2 var(--px);letter-spacing:.06em;color:#ffe7b0;background:linear-gradient(#5a3a20,#2c1a0e);border:2px solid #1a0f05;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.wline{position:absolute;left:14px;right:14px;top:44px;margin:0;font:italic 14px/1.3 var(--tx);color:#3a2410;text-shadow:0 1px 0 rgba(255,240,200,.5)}
+.wroads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wroads path{fill:none;stroke:#5a3a1a;stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round;opacity:.75;vector-effect:non-scaling-stroke}
+.wroads path.on{stroke:#8a2a10;stroke-dasharray:none;stroke-width:4;opacity:.85}
+.wmap .pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:112px;min-height:44px;padding:0;margin:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;z-index:2}
+.wmap .pin .pcoin{position:relative;width:64px;height:64px;background:center/contain no-repeat;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.wmap .pin .no{font:700 18px/1 var(--px);color:#ffe7b0;text-shadow:0 2px 0 #000,0 0 6px #000}
+.wmap .pin.open .no{color:#2a1608;text-shadow:0 1px 0 #fff3d0}
+.wmap .pin .pname{max-width:112px;padding:2px 7px;border-radius:5px;background:rgba(255,244,214,.92);border:1.5px solid #3a2414;color:#2a1608;font:700 13px/1.15 var(--tx);text-align:center}
+.wmap .pin .pname em{font:700 11px/1 var(--px);color:#a8261a;font-style:normal}
+.wmap .pin.locked{cursor:default}.wmap .pin.locked .pname{background:rgba(60,40,25,.75);color:#e9dcc0;border-color:#1a0f05}.wmap .pin.locked .pcoin{filter:grayscale(.6) brightness(.8) drop-shadow(0 3px 3px rgba(0,0,0,.55))}
+.wmap .pin.boss .pcoin{width:76px;height:76px}
+.wmap .pin .pstar{position:absolute;top:-4px;right:20px;width:26px;height:26px}.wmap .pin .pstar svg{width:26px;height:26px;fill:#ffd34a;stroke:#5a3a00;stroke-width:1.5}
+.wmap .pin.cur .pcoin::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:4px solid #ffd98a;animation:wdpin 1.3s ease-out infinite}
+@keyframes wdpin{0%{box-shadow:0 0 0 0 rgba(255,217,138,.9);opacity:1}100%{box-shadow:0 0 0 18px rgba(255,217,138,0);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.wmap .pin.cur .pcoin::after{animation:none}}
+.wmap .pin:focus-visible .pcoin{outline:3px solid #ffd98a;outline-offset:2px;border-radius:50%}
+.wmap .pin .no::after{content:none!important}
+.wline{left:30px;right:30px;top:46px}.wact{left:26px;top:14px}
+@media (max-width:700px) and (max-height:720px){#tray.hand3 .fan .cd.wc .half{padding:2px 5px!important;gap:1px}#tray.hand3 .fan .cd.wc .hd{margin-top:4px}#herobar .hcard{min-height:32px;padding:2px 6px}}

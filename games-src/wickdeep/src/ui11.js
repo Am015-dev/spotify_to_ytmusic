@@ -43,7 +43,7 @@
     var r = roomBox(); if (!r || sizing) return;
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
-    var minDock = Math.min(avail * 0.62, 300 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
+    var minDock = Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
