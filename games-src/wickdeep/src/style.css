@@ -722,3 +722,22 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 .tevc{width:min(460px,100%);background:linear-gradient(#f4e8cc,#e3cfa6);color:#2a1a10;border:3px solid #120d10;border-radius:14px;box-shadow:inset 0 0 0 3px #8a6a3e,0 14px 40px rgba(0,0,0,.7);padding:18px;display:flex;flex-direction:column;gap:10px;font:400 16px/1.35 var(--tx)}
 .tevk{font:700 11px/1 var(--px);letter-spacing:.1em;color:#8a1a10}.tevc h3{margin:0;font:700 22px/1.1 var(--tx)}.tevc p{margin:0}
 .tevc .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:8px 12px;font:700 16px/1.2 var(--tx)}.tevc .btn small{font:400 14px/1.2 var(--tx);opacity:.85}
+/* fixall (Dec): phone hand + hero strip */
+#herobar .hst{max-width:none!important;display:inline-flex;align-items:center;gap:3px;font:700 13px/1 var(--tx)!important;color:#f3e6c8}
+#herobar .hst .hic{font-style:normal;color:#e0524a;font-size:14px}
+#herobar .hst .cic2{display:inline-block;width:9px;height:12px;margin-left:4px;border:1.5px solid #e9d6a8;border-radius:2px;background:#5a3a20}
+@media (max-width:700px){
+  #tray.hand3 .fan .cd.wc .art{flex:0 0 38%;min-height:0}
+  #tray.hand3 .fan .cd.wc .half{flex:1 0 auto;justify-content:flex-start;padding:4px 5px!important}
+  #tray.hand3 .fan .cd.wc .aw,#tray.hand3 .fan .cd.wc .am,#tray.hand3 .fan .cd.wc .tg{font-size:12px!important}
+  #tray.hand3 .fan .cd.wc .av{font-size:18px}
+  #tray.hand3 .fan .cd.wc .nm{font-size:13px!important}
+}
+@media (max-width:700px){#herobar .hinfo b{flex:0 0 auto!important;overflow:visible}#herobar .hpb{flex:1 1 8px;min-width:8px}}
+@media (max-width:700px){
+  #tray.playrow{align-items:stretch;height:100%}
+  #tray.playrow .cd.wc{--cw:calc((100vw - 40px) / 2);height:auto!important;min-height:0!important;max-height:100%}
+  #tray.playrow .cd.wc .art{flex:0 0 45%;height:auto;min-height:0}
+  #tray.playrow .cd.wc .half{flex:1 1 auto;min-height:44px!important;justify-content:center}
+  #tray.playrow .cd.wc .aw,#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:13px!important}
+}
