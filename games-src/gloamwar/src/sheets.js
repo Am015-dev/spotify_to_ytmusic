@@ -6,7 +6,7 @@ var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
 var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
 function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
-  return '<div class="card face' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + (c.tab ? ' · stays' : '') + '</span><span class="cdeck">' + (c.deck[1] === 'C' ? 'Character deck' : 'Strategy deck') + '</span></div>' +
+  return '<div class="card face' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays in play</span>' : '') + '</div>' +
     '<div class="ct">' + c.n + '</div><div class="cart" aria-hidden="true">' + ico(TYPE_ICON[c.type], g ? '#6e130d' : '#3b2c1e', 54) + '</div><div class="eff">' + c.text + '</div>' +
     '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
