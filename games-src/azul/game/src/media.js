@@ -11,7 +11,8 @@ function artVars(){const set=(k,f)=>pre(f,()=>R.style.setProperty(k,'url('+MEDIA
   set('--sg-title',phone()?'title-phone':'title');set('--sg-table',tableFile()||(innerHeight>innerWidth?'table-default-phone':'table-default'));set('--sg-end-win','end-win');set('--sg-end-lose','end-lose')}
 // ---- 3D table: a painted top laid on the walnut (the unlocked table replaces the default); plain walnut while loading and on Low graphics
 let skinPl=null,skinFile='',skinKey='';
-function tableFile(){const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.table;if(ch==='default')return null;if(ch&&TBL[ch])return 'table-'+ch;const u=unl('table');if(u&&TBL[u])return 'table-'+u;return null}
+function questArea(){try{if(typeof G!=='undefined'&&G&&G.quest&&typeof QUEST!=='undefined')return QUEST.table()[QUEST.idx(G.quest)].a}catch(e){}return -1}
+function tableFile(){const qa=questArea();if(qa>=0){const bg=QUEST.AREAS[qa].bg;return bg==='table-default'?null:bg}const ch=typeof UI!=='undefined'&&UI.setup&&UI.setup.table;if(ch==='default')return null;if(ch&&TBL[ch])return 'table-'+ch;const u=unl('table');if(u&&TBL[u])return 'table-'+u;return null}
 function skin(){if(typeof V3==='undefined'||!V3.table||!V3.scene||typeof THREE==='undefined'||!V3.table.geometry.attributes.position)return;
   const bb=new THREE.Box3().setFromObject(V3.table);if(!isFinite(bb.max.x))return;const w=bb.max.x-bb.min.x,d=bb.max.z-bb.min.z;if(w<5||d<5)return;
   const f=tableFile()||(d>w*1.05?'table-default-phone':'table-default');
@@ -26,10 +27,11 @@ const _sh=window.startHtml;if(typeof _sh==='function')startHtml=function(){retur
 function humanWon(){try{return !G.pl.some(p=>p.human)||G.pl.some((p,i)=>p.human&&G.over.win.indexOf(i)>=0)}catch(e){return true}}
 if(typeof endHtml==='function'){const e0=endHtml;endHtml=function(){return '<div class="sg-endart '+(humanWon()?'win':'lose')+'" aria-hidden="true"></div>'+e0.apply(this,arguments)}}
 // ---- music
-const SLOTS=[['tavern','Menu'],['main','Game'],['fight','Last round'],['victory','Victory'],['defeat','Defeat']];
+const SLOTS=[['tavern','Menu'],['main','Game'],['fight','Last round'],['victory','Victory'],['defeat','Defeat'],['kiln','Kiln Hall'],['prism','Prism Garden']];
 function slot(){
   if(!G||UI.modal==='start'||UI.modal==='story'||UI.modal==='lobby')return['tavern',0];
   if(G.over)return[humanWon()?'victory':'defeat',1];
+  {const qa=questArea();if(qa===1)return['kiln',0];if(qa===2)return['prism',0]}
   if(!UI.tut&&((UI.cmp&&UI.cmp.boss)||G.round>=5))return['fight',0];
   return['main',0]}
 // painted board pieces: each flag turns its drawing on once the file loaded, then the board is drawn again
@@ -39,7 +41,7 @@ function boot(){
   try{GXSK.init({sets:{'sk-cells':['ui-rack-cell','ui-floor-cell','ui-wall-cell'],'sk-rackf':['ui-rack-frame-c'],'sk-tail':['ui-bubble-tail'],'sk-row':['ui-row-c']}})}catch(e){}
   sgPaint();
   try{if(!localStorage.getItem('sgz_mpick'))localStorage.setItem('sgz_mpick',JSON.stringify({victory:'shuffle',defeat:'shuffle'}))}catch(e){}   // W466: both versions of the end songs take turns, game by game
-  try{GXMUS.init({key:'sgz',slots:SLOTS,slot,on:()=>SND.music,toggle:()=>toggleMusic()})}catch(e){}
+  try{GXMUS.init({key:'sgz',slots:SLOTS,loops:['tavern','main','fight','kiln','prism'],slot,on:()=>SND.music,toggle:()=>toggleMusic()})}catch(e){}
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="musicpick"]');if(b){e.stopPropagation();GXMUS.open()}},true);
   artVars();setInterval(()=>{try{artVars();skin()}catch(e){}},800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
