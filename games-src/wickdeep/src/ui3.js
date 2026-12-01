@@ -20,6 +20,7 @@ function showTitle() {
   m.appendChild(btn(saved ? 'Continue' : camp ? 'Play campaign' : 'Play', 'go', function () { quickPlay(); }, 'playbtn0'));
   m.appendChild(btn('Learn to play', '', function () { startTutorial(); }));
   m.appendChild(btn('New campaign', '', function () { showParty(); }));
+  if (window.GXST) m.appendChild(btn('Lessons', '', function () { GXST.picker(); }, 'lessonsbtn0'));
   s.appendChild(m);
   s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all.'));
   showOnly('start');
@@ -64,6 +65,7 @@ function showCamp() {
     party.appendChild(b);
   });
   s.appendChild(party);
+  if (C.finished(CAMP)) s.appendChild(el('div', 'panel', '<h3>The light returns</h3><p>You beat the campaign. Replay any scenario, or start a new campaign from the title.</p>'));
   var acts = ['Act I · The Cellars', 'Act II · The Drowned Abbey', 'Act III · The Saltmarsh', 'Act IV · The Unlit'];
   [1, 2, 3, 4].forEach(function (a) {
     s.appendChild(el('div', 'chap', acts[a - 1]));
@@ -77,7 +79,6 @@ function showCamp() {
     });
     s.appendChild(g);
   });
-  if (C.finished(CAMP)) s.appendChild(el('div', 'panel', '<h3>The light returns</h3><p>You beat the campaign. Replay any scenario.</p>'));
   showOnly('camp'); s.scrollTop = 0;
 }
 function monTypes(sc) { var t = {}; Object.keys(sc.legend).forEach(function (k) { var L = sc.legend[k]; if (L.m) t[L.m] = 1; if (L.boss) t[L.boss] = 1; }); return Object.keys(t); }
@@ -128,7 +129,7 @@ function enterBoard() {
 // ---------- results ----------
 function showResult() {
   if (!G || !G.done || UI.mode === 'rs') return;
-  var won = G.done.won, s = $('rs'); s.innerHTML = '';
+  var won = G.done.won, s = $('rs'); s.innerHTML = ''; s.className = 'ov ' + (won ? 'win' : 'lose');
   sfx(won ? 'win' : 'die');
   s.appendChild(el('div', 'rshead ' + (won ? 'win' : 'lose'), won ? 'VICTORY' : 'DEFEAT'));
   var sc = D.SCEN[G.sc];
@@ -142,7 +143,8 @@ function showResult() {
     m0.appendChild(btn('Title', '', function () { UI.tut = false; G = null; showTitle(); }));
     s.appendChild(m0); showOnly('rs'); return;
   }
-  var sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
+  var wasDone = C.finished(CAMP), sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
+  if (won && !wasDone && C.finished(CAMP)) { s.firstChild.textContent = 'THE LIGHT RETURNS'; s.firstChild.className += ' final'; s.children[1].textContent = 'The last wick is lit and the Wickdeep sleeps again. Your campaign is complete: every scenario stays open to replay.'; }
   sum.heroes.forEach(function (h) {
     var r = el('div', 'rsrow'); r.appendChild(tileCanvas(D.HERO[h.cls].tile));
     r.appendChild(el('div', '', '<b>' + esc(D.HERO[h.cls].n) + '</b> +' + h.xp + ' XP · +' + h.gold + ' gold' + (h.goal ? '<br><small>Goal ' + esc(h.goal) + ': ' + (h.gotGoal ? '✓ check' : '✗') + '</small>' : '') + (h.lvlUp ? '<br><span class="lvup">LEVEL ' + h.lvl + '!</span>' : '')));
@@ -274,7 +276,7 @@ function initDrawers() {
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); })])); },
-      help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })])); },
+      help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }
 }

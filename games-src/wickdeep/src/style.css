@@ -120,7 +120,7 @@ button{font-family:inherit;color:inherit}
 .node.open .no{color:var(--flame)}
 .node.done{background:#18201a;color:#9bbf95;cursor:pointer}
 .node.done .no{color:var(--good)}
-.node.boss .no::after{content:' ☠';font-size:11px}
+
 .panel{width:100%;max-width:520px;background:#17131c;border:2px solid #000;box-shadow:inset 0 0 0 2px #3a3142;border-radius:8px;padding:12px;box-sizing:border-box;margin-top:8px}
 .panel h3{margin:0 0 6px;font:700 16px/1.1 var(--px);color:var(--flame)}
 .panel p{margin:4px 0;font:16px/1.35 var(--tx)}
@@ -322,3 +322,25 @@ body.tutor-on #coach{display:none!important}
 body.tutor-on #prompt{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 body.tutor-on #promptrow{justify-content:flex-start}
 @media (min-width:800px) and (hover:hover) and (pointer:fine){#zoombox{left:8px;right:auto;top:auto;bottom:240px;flex-direction:row}}
+/* finish pass: painted title/result backdrops (Doorkick Dungeon art), safe-area via --sat/--sab, coach never clips */
+#start{background:linear-gradient(180deg,rgba(13,11,16,.25) 0%,rgba(13,11,16,.55) 38%,rgba(13,11,16,.92) 62%,#0d0b10 100%),var(--wd-title-phone) center top/cover no-repeat,#0d0b10}
+@media (min-aspect-ratio:1/1){#start{background:linear-gradient(90deg,rgba(13,11,16,.2) 0%,rgba(13,11,16,.75) 50%,rgba(13,11,16,.2) 100%),var(--wd-title) center/cover no-repeat,#0d0b10}}
+#rs.win,#rs.lose{background:linear-gradient(180deg,rgba(13,11,16,.1) 0%,rgba(13,11,16,.35) 30%,rgba(13,11,16,.94) 48%,#0d0b10 100%),var(--wd-end-win) center top/100% auto no-repeat,#0d0b10}
+#rs.lose{background-image:linear-gradient(180deg,rgba(13,11,16,.1) 0%,rgba(13,11,16,.35) 30%,rgba(13,11,16,.94) 48%,#0d0b10 100%),var(--wd-end-lose)}
+@media (min-aspect-ratio:1/1){#rs.win,#rs.lose{background-size:auto,cover,auto}}
+#rs.win .rshead,#rs.lose .rshead{margin-top:min(52vw,34vh);text-shadow:0 3px 0 #000,0 0 18px rgba(0,0,0,.9)}
+#rs .sub{text-shadow:0 1px 3px #000}
+.rshead.final{font-size:26px;text-align:center}
+.logo{text-shadow:0 0 18px rgba(255,170,60,.7),0 4px 0 #3a1c08,0 0 30px #000}
+#start .sub{text-shadow:0 1px 3px #000}
+#coach{box-sizing:border-box;max-width:calc(100vw - 24px)}
+.node.boss .no::after{content:' BOSS';font:700 11px/1 var(--px);color:#ff9b6a}
+.gx-bar{padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)))}
+@media (min-width:1000px),(min-width:720px) and (orientation:landscape){.gx-drawer{top:calc(var(--gx-bar-h) + 8px + var(--sat,env(safe-area-inset-top,0px)))}}
+.ov{padding-top:calc(16px + var(--sat,env(safe-area-inset-top,0px)));padding-bottom:calc(16px + var(--sab,env(safe-area-inset-bottom,0px)))}
+@media (max-width:719px),(max-width:999px) and (orientation:portrait){.gx-dock{padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}}
+#start>.logo:first-child{margin-top:auto}
+/* lessons live in Menu and on the title, so the shell's floating Lessons pill never covers hero chips or map nodes */
+.gxst-q.gxst-qfix{display:none!important}
+@media (max-width:719px){.gx-bar .gxst-q{display:none!important}}
+body:has(.gx-drawer.on) .gxst-card,body:has(.gx-drawer.on) #coach{visibility:hidden}

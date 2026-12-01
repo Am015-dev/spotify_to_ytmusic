@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-01",
+  "game": "wickdeep",
+  "title": "Wickdeep: painted title and results",
+  "items": [
+   "New painted title, victory and defeat screens",
+   "A real campaign ending when you win the last scenario",
+   "Lessons now in the title and Menu; cleaner phone bar"
+  ],
+  "check": "Open Wickdeep, start a game, open Menu"
+ },
+ {
+  "date": "2026-12-01",
   "game": "tidewake",
   "title": "Phone: board first, windows in a dock",
   "items": [
