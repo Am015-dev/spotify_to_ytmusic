@@ -6,7 +6,7 @@
 .qx{min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:inherit;font-size:24px;cursor:pointer}
 .qbody{overflow:auto;padding:12px 14px;flex:1;-webkit-overflow-scrolling:touch}
 .qarea{margin:0 0 14px;border-radius:12px;background:color-mix(in srgb,var(--tint) 18%,#fff);border:2px solid var(--tint);overflow:hidden}
-.qahead{padding:10px 12px;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 3px #000;display:flex;flex-direction:column;background-color:var(--tint)}
+.qahead{padding:10px 12px;background-size:cover;box-shadow:inset 0 0 0 999px rgba(20,14,30,.55);background-position:center;color:#fff;text-shadow:0 1px 3px #000;display:flex;flex-direction:column;background-color:var(--tint)}
 .qahead b{font-size:16px}.qahead small{font-size:12px}
 .qnodes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}
 .qn{min-height:48px;border-radius:10px;border:0;background:#fff;color:#2a2233;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 var(--tint)}
@@ -23,3 +23,11 @@
 .qchips{display:flex;gap:6px;flex-wrap:wrap}.qchip{padding:0 12px}.qlab{margin:8px 0 4px;font-weight:700}
 .qwin h3{font-size:15px;margin:12px 0 6px}
 body.quest #coachbtn{display:none!important}
+.qintro{background:color-mix(in srgb,#d99a00 16%,#fff);border:2px solid #d99a00;border-radius:12px;padding:8px 12px;margin:8px 0}.qintro p{margin:4px 0 0}
+/* milestone palettes (cosmetic): recolour the Journey windows */
+body[data-qpal="0"]{--qp:#8a5a00;--qa:#d99a00}body[data-qpal="1"]{--qp:#8e3518;--qa:#e07a3f}body[data-qpal="2"]{--qp:#4b3290;--qa:#a98bd6}
+body[data-qpal="3"]{--qp:#24597f;--qa:#8fc3e6}body[data-qpal="4"]{--qp:#3d3d45;--qa:#9a9a9a}body[data-qpal="5"]{--qp:#1f1b4a;--qa:#e9c46a}
+body[data-qpal]:not([data-qpal="-1"]) .qwin header,body[data-qpal]:not([data-qpal="-1"]) .qdock button,body[data-qpal]:not([data-qpal="-1"]) .qsk button:not(.on){background:var(--qp)}
+body[data-qpal]:not([data-qpal="-1"]) .qdock{background:color-mix(in srgb,var(--qa) 30%,#fbf3e2)}
+body[data-qpal]:not([data-qpal="-1"]) #qx{background:color-mix(in srgb,var(--qp) 55%,rgba(10,8,20,.6))}
+body[data-qpal="5"] .qwin header{color:#e9c46a}

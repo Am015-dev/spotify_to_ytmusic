@@ -120,16 +120,14 @@ function hlpAdvice(){if(!G||G.over)return null;const hp=me();if(!hp)return null;
   try{
    if(UI.pendDj||UI.pendItem)m=null;
    else if(G.q){if(['claim','item','djinn'].includes(G.q.kind))m=aiMove(hp.i)}
-   else if(G.phase==='turn'&&G.step==='move'&&G.move){let pl=HPL.plan;   // follow the plan made at the lift; if the player left it, re-plan from where the walk now stands
-    if(!(pl&&pl.seed===G.seed&&pl.turn===G.turn&&G.move.path.every((x,i)=>x===pl.o.path[i]))){const o=hlpReplan(hp);pl=o?{o,seed:G.seed,turn:G.turn}:null;HPL.plan=pl}
-    if(pl){AIPLAN=pl.o;m=aiMove(hp.i)}}
+   else if(G.phase==='turn'&&G.step==='move'&&G.move){const o=f3Best();   // during a walk: the best ending from where the walk stands now (walkplan.js, tested by ft/test/walk-oracle.js)
+    HPL.plan=o?{o:{s:G.move.path[0],e:o.e,c:o.c,n:o.n,rem:o.rem,path:o.path,steps:o.steps},seed:G.seed,turn:G.turn}:null;m=o?o.steps[0]:null}
    else{m=aiMove(hp.i);if(G.phase==='turn'&&G.step==='move'&&!G.move&&AIPLAN&&m&&m.act==='start')HPL.plan={o:AIPLAN,seed:G.seed,turn:G.turn}}
   }catch(e){m=null}
   hp.lv=lv;AIPLAN=keep;
   if(m&&!validMoves(hp.i).some(x=>same(x,m)))m=null;
   HPL.k=k;HPL.m=m;return m}
 // the best ending still reachable from the walk so far, valued like the computer values its own walks
-function hlpReplan(hp){let b=null,bv=-1e9;const s=G.move.path[0];for(const o of f3Outs()){const x={s,e:o.e,c:o.c,n:o.n,path:o.path};const v=evalOutcome(hp,x);if(v>bv){bv=v;b=x}}return b}
 function hlpEl(m){if(!m)return null;const mv=s=>[...document.querySelectorAll('[data-mv]')].find(b=>b.dataset.mv===s)||null;
   if(m.act==='djinn')return [...document.querySelectorAll('[data-pw]')].find(b=>b.dataset.pw===JSON.stringify({k:m.k,pay:m.pay}))||mv(JSON.stringify(m))||document.querySelector('[data-ui=pwtog]');   // powers fold into the Djinns button
   if(m.act==='item'){if(m.k==='flute'||m.k==='talisman')return document.querySelector('[data-pi="'+m.k+'"]');return mv(JSON.stringify(m))}
@@ -174,11 +172,11 @@ function hlpMark(el){document.querySelectorAll('.hlptgt').forEach(x=>x.classList
 function hlpPreview(){if(!HPV||!G||HPV.k!==hlpKey())return false;const o=HPV.o;f3Route(o.s!=null?o.s:HPV.s,o.path.slice(1),o.e);return true}
 // phone: the hint bubble sits in the band above the board, never over a tile
 function hlpBand(){const s=document.getElementById('seats'),g=document.getElementById('grid');if(!s||!g)return;const t=s.getBoundingClientRect().bottom+4;document.documentElement.style.setProperty('--hbt',t+'px');document.documentElement.style.setProperty('--hbh',Math.max(60,g.getBoundingClientRect().top-4-t)+'px')}
-// asked for during a walk: the ending that takes the most people (ties: the most valuable tile)
-function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine()||!hlpAdvice())return null;const o=HPL.plan.o;o.ps=o.path.join('>');const ends=f3Ends()[o.e]||[];const opts=[o].concat(f3Opts(ends).filter(x=>x.ps!==o.ps)).slice(0,4);
-  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o);   // draw the numbered path the advice walks
-  const pl=F3.plan;if(!pl||pl.o.ps!==o.ps)return null;const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];
-  return {why:'Follow the numbered path, end on the '+TSHORT[G.board[pl.e].k]+' to take '+pl.n+' '+nm+': '+HTAIL[pl.c]+' Then confirm.',key:'walk'+pl.e+pl.c,target:()=>tileEl(pl.e),from:null}}catch(e){return null}}
+// asked for during a walk: the best ending from here (walkplan.js f3Best); the advice, the numbered drops and the ✓ button share one plan
+function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine())return null;const o=f3Best();if(!o)return null;
+  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o===o))f3Plan(o);   // no path chips here: the board must not move when the hint opens
+  const pl=F3.plan;if(!pl||pl.o!==o)return null;
+  return {why:f3HintText(o),key:'walk'+o.e+o.c,target:()=>tileEl(o.e),from:null}}catch(e){return null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
@@ -190,6 +188,6 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
   document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
-function hlpAfter(){hlpInit();hlpBand();if(HPV&&G&&G.move&&HPV.k!==hlpKey()){const v=HPV;HPV=null;if(G.move.path.length===1&&G.move.path[0]===v.s&&typeof f3Mine==='function'&&f3Mine())setTimeout(()=>{if(f3Mine()&&!F3.plan)f3Plan(v.o)},0)}if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
+function hlpAfter(){hlpInit();hlpBand();if(HPV&&G&&G.move&&HPV.k!==hlpKey()){const v=HPV;HPV=null;if(G.move.path.length===1&&G.move.path[0]===v.s&&typeof f3Mine==='function'&&f3Mine())setTimeout(()=>{if(f3Mine()&&!F3.plan)f3Plan(f3Best()||v.o)},0)}if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
   GXH.phase(ph)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hlpInit);else hlpInit();
