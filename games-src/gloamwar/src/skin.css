@@ -41,10 +41,11 @@ body{background:var(--wood)}
 .act.low{opacity:.9}
 .act:active{transform:translateY(2px)}
 /* windows: painted driftwood frames, dark ink on parchment, a 44px close */
-.sheet{background:transparent;border:0!important;border-image:ART('ui-panel-c.webp') 92 fill / 34px stretch;padding:30px 30px 26px;color:var(--ink);box-shadow:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.sheet{background:linear-gradient(rgba(243,230,198,.9),rgba(236,220,182,.95)),ART('table.webp') center/cover;background-color:var(--parch);border:3px solid #6b4f22!important;box-shadow:inset 0 0 0 3px #e8c36a,0 12px 30px rgba(0,0,0,.6);color:var(--ink)}
 .sheet h2{font-family:var(--gx-title)!important;font-weight:400;font-size:1.4rem;color:var(--ink);background:transparent}
 .sheet h2 .x,.sheet .x{min-width:44px;min-height:44px}
-#battle{background:transparent!important;border:0!important;border-image:ART('ui-panel-c.webp') 92 fill / 34px stretch;padding:30px 28px 24px!important;color:var(--ink);filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+#battle{background:var(--parch) linear-gradient(#f6ead0,#e9d7ad)!important;border:3px solid #6b4f22!important;border-radius:16px!important;box-shadow:inset 0 0 0 3px #e8c36a,0 12px 30px rgba(0,0,0,.6)!important;color:var(--ink)}
+#battle .bnote,#battle .bvs{color:var(--ink)!important}
 #battle h3{font-family:var(--gx-title)!important;font-weight:400;color:var(--ink)}
 #battle .btn{border:0;border-radius:0;border-image:ART('ui-button-cream-c.webp') 40 56 fill / 18px 26px stretch;background:transparent;color:var(--ink);font-family:var(--gx-title)!important;font-size:1.1rem;min-height:50px;padding:6px 22px}
 #battle .btn.pri{border-image:ART('ui-button-go-c.webp') 40 60 fill / 18px 26px stretch;color:#fff;text-shadow:0 1px 2px rgba(60,10,0,.8)}
@@ -57,6 +58,7 @@ body{background:var(--wood)}
 #cbub{position:fixed;z-index:61;pointer-events:none;box-sizing:border-box;padding:12px 18px;background:var(--parch);color:var(--ink);border:2px solid #6b4f22;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.55);font-size:1.08rem;line-height:1.25}
 #cbub .ca{position:absolute;bottom:-10px;width:16px;height:16px;background:var(--parch);border-right:2px solid #6b4f22;border-bottom:2px solid #6b4f22;transform:rotate(45deg)}
 #cbub.dn .ca{bottom:auto;top:-10px;transform:rotate(225deg)}
+#cbub.rt .ca{bottom:auto;left:auto!important;right:-10px;top:calc(50% - 8px);transform:rotate(-45deg)}
 /* floating numbers where something happened */
 .gwfloat{position:fixed;z-index:62;pointer-events:none;font-family:var(--gx-title)!important;font-size:1.6rem;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;animation:gwfl 1.4s ease-out forwards}
 .gwfloat.g{color:#ffb0a0}.gwfloat.d{color:#bfe0ff}
@@ -78,3 +80,7 @@ body{background:var(--wood)}
  .sheet{background:transparent}
 }
 @media (max-width:400px){#tbar .rb,#tbar .tab{width:44px;height:44px;flex-basis:44px}#tabs{gap:3px}#hudL{gap:3px!important}}
+/* floating help windows match the parchment windows */
+.tw{background:linear-gradient(#f6ead0,#e9d7ad);border:3px solid #6b4f22;box-shadow:inset 0 0 0 2px #e8c36a,0 10px 26px rgba(0,0,0,.6)}
+.tw header{background:linear-gradient(#4a3420,#2a1c12);color:#ffd96a}
+.tw .row2 button,.tw li button{background:#fffaf0;border-color:#6b4f22;color:var(--ink)}.tw .row2 button.pri{background:linear-gradient(#ffd96a,#e8b23a)}

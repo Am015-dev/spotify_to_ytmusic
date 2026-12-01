@@ -4,7 +4,7 @@
    COACH.get() -> { m, el(), text } or null. Tested by tools/coach-test.js (the target always matches a legal move). */
 var COACH = { on: true, cache: null, bub: null, ringT: null, focused: null };
 try { COACH.on = JSON.parse(localStorage.getItem('gw-coach') || 'true') !== false; } catch (e) { }
-COACH.active = function () { return !!(G && !G.win && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
+COACH.active = function () { return !!(G && !G.win && !document.body.classList.contains('scr-on') && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
 COACH.best = function () {
   var key = G.rs + '|' + G.turn + '|' + G.phase + '|' + JSON.stringify(G.used) + '|' + JSON.stringify(G.pend) + '|' + G.log.length;
   if (COACH.cache && COACH.cache.k === key) return COACH.cache.m;
@@ -89,11 +89,12 @@ COACH.draw = function () {
   if (c.rid && REG[c.rid] && !MV.seen(c.rid) && COACH.focused !== c.rid + G.log.length) { COACH.focused = c.rid + G.log.length; MV.focus(c.rid); }
   var msg = document.getElementById('msg'), early = G.turn <= 3;   // turns 1-3: the bubble says what to tap, the strip says what you are playing for
   if (msg) msg.innerHTML = '<span class="cpr">' + (early ? (UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to taint 12') : c.text) + '</span>';
-  var upd = function () { var e = COACH.cur && COACH.cur.el && COACH.cur.el(); if (!e || !e.getBoundingClientRect || (UI.sheet && !(e.closest && e.closest('#sheet')))) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; } if (COACH.bub) COACH.bub.style.display = ''; var b = e.getBoundingClientRect(); if (!b.width) { ring.style.display = 'none'; return; }
-    var d = Math.max(54, Math.min(150, Math.max(b.width, b.height) + 16)), sq = e.closest && e.closest('#acts,#bacts'); ring.style.display = ''; ring.classList.toggle('sq', !!sq);
+  var upd = function () { if (!COACH.active()) { COACH.hide(); return; } var e = COACH.cur && COACH.cur.el && COACH.cur.el(); if (!e || !e.getBoundingClientRect || (UI.sheet && !(e.closest && e.closest('#sheet')))) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; } if (COACH.bub) COACH.bub.style.display = ''; var b = e.getBoundingClientRect(); if (!b.width) { ring.style.display = 'none'; return; }
+    var d = Math.max(54, Math.min(150, Math.max(b.width, b.height) + 16)), sq = e.closest && e.closest('#acts,#bacts,#battle,#sheet'); ring.style.display = ''; ring.classList.toggle('sq', !!sq);
     if (sq) { ring.style.width = (b.width + 12) + 'px'; ring.style.height = (b.height + 12) + 'px'; ring.style.left = (b.left - 6) + 'px'; ring.style.top = (b.top - 6) + 'px'; }
     else { ring.style.width = ring.style.height = d + 'px'; ring.style.left = (b.left + b.width / 2 - d / 2) + 'px'; ring.style.top = (b.top + b.height / 2 - d / 2) + 'px'; }
-    if (COACH.bub) COACH.place(b); };
+    var inPanel = !!(e.closest && e.closest('#battle,#sheet')); if (COACH.bub) { COACH.bub.style.display = inPanel ? 'none' : ''; if (!inPanel) COACH.place(b); }   // inside a window the ring is enough: no bubble over its text
+  };
   clearInterval(COACH.ringT); COACH.ringT = setInterval(upd, 250);
   COACH.bubble(early ? c.text : null); upd();
   return c;
@@ -110,7 +111,8 @@ COACH.place = function (b) {
   var y = above ? b.top - h - 16 : Math.min(H - h - 8, b.bottom + 16);
   var dk = document.getElementById('dock'), dr = dk && dk.getBoundingClientRect();   // a target in the dock: the bubble floats over the map, never over the dock strip
   if (dr && b.top >= dr.top - 2 && dr.top - h - 12 > 60 && innerWidth < 1000) { y = dr.top - h - 12; above = true; }
-  e.style.left = x + 'px'; e.style.top = y + 'px'; e.classList.toggle('dn', !above);
+  var rt = false; if (dr && innerWidth >= 1000 && b.left >= dr.left - 2) { rt = true; x = dr.left - w - 18; y = Math.max(64, Math.min(H - h - 8, b.top + b.height / 2 - h / 2)); }   // PC: beside the side panel, over the map
+  e.style.left = x + 'px'; e.style.top = y + 'px'; e.classList.toggle('dn', !above && !rt); e.classList.toggle('rt', rt);
   var a = e.querySelector('.ca'); if (a) a.style.left = Math.max(14, Math.min(w - 28, b.left + b.width / 2 - x - 8)) + 'px';
 };
 COACH.hide = function () { clearInterval(COACH.ringT); var r = document.getElementById('cring'); if (r) r.style.display = 'none'; COACH.bubble(null); COACH.cur = null; };
