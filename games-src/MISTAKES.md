@@ -37,3 +37,10 @@ Gate: before deploy make phone 402x874 + PC 1366x768 contact sheets (scripts/con
 25. Screenshots dumped into the repo (121 MB). Commit only the report and the sheets, never per-step PNGs.
 26. Over-polling, sweeping 29 games, spawning more workers than the fix list needs. One worker per deliverable, fully briefed.
 27. Never name the original game, publisher or designer anywhere.
+
+## Found by audit
+28. Hollow scenario: a ?scn= id renders the same frame as the plain board (its drawer/window never opens), so the sheet looks fine and tests nothing. Each scn cell must differ visibly from the board cell.
+29. Self-contradicting fixtures: a faked state shows "You win, 10 crowns" with "You 0 - Rival 0". Fixture state must be legal and consistent.
+30. First-frame render gaps on PC: map regions, player board or title background not drawn in the first frame (blank sea, missing wall, black screen behind the title).
+31. Stale status docs: REPORT/RULES-GAP claim "no story" or "missing" for features that ship (or the reverse). Update them in the same commit as the feature.
+32. Hours claimed from a scenario count: a campaign needs a sim or timed number (stages x measured minutes x retries), not "25 scenarios".
