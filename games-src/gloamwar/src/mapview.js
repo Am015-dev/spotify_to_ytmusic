@@ -107,7 +107,8 @@ function companySvg(G, viewer) {
 MV.render = function (G, hl, viewer) {
   hl = hl || {}; MV.hl = hl;
   var dyn = document.getElementById('dyn'); if (!dyn) return;
-  var s = [];
+  var s = [], pick = (hl.regions || []).length > 0;
+  if (pick) s.push('<path class="dimmer" fill-rule="evenodd" d="M-50,-50H' + (MAPW + 50) + 'V' + (MAPH + 50) + 'H-50Z' + hl.regions.concat(hl.sel ? [hl.sel] : []).map(function (rid) { return polyD(REG[rid].poly); }).join('') + '"/>');   // everything but the legal places goes dark
   (hl.regions || []).forEach(function (rid) { s.push('<path class="rgglow" d="' + polyD(REG[rid].poly) + '"/>'); });
   if (hl.sel) s.push('<path class="rgsel" d="' + polyD(REG[hl.sel].poly) + '"/>');
   // settlement plates: colour = who holds it now (blue Dawn, red Gloam)
@@ -122,15 +123,54 @@ MV.render = function (G, hl, viewer) {
   Object.keys(byR).forEach(function (rid) { s.push(charBadges(G, rid, byR[rid])); });
   if (viewer === 'D' || !G.F.hid || G.F.road >= 0 || hl.showCompany) s.push(companySvg(G, viewer)); else s.push(companySvg(G, viewer));
   dyn.innerHTML = s.join('');
+  var m0 = document.getElementById('map'); if (m0) m0.classList.toggle('picking', pick || (hl.tokens || []).length > 0);
+  if (pick || (hl.tokens || []).length) { var near = {}; (hl.regions || []).concat(hl.sel ? [hl.sel] : []).forEach(function (r) { near[r] = 1; }); dyn.querySelectorAll('.tok').forEach(function (g) { var t = (g.getAttribute('data-tap') || '').split(':'); if (near[t[1]] || g.id === 'company') g.classList.add('near'); }); }
+  MV.spread();
   MV.labels();
+  MV.autoZoom(hl);
   (hl.tokens || []).forEach(function (id) { var e = document.getElementById(id); if (e) { e.classList.add('legal'); var rg = e.querySelector('.tokring'); if (rg) rg.setAttribute('opacity', '1'); } });
   if (hl.selTok) { var e2 = document.getElementById(hl.selTok); if (e2) { e2.classList.add('sel'); var rg2 = e2.querySelector('.tokring'); if (rg2) rg2.setAttribute('opacity', '1'); } }
+};
+// declutter: tokens that would overlap on screen are pushed apart (map units scaled by the token zoom factor); settlement plates stay put as obstacles
+MV.spread = function () {
+  var dyn = document.getElementById('dyn'), m = document.getElementById('map'); if (!dyn || !m) return;
+  var ts = parseFloat(m.style.getPropertyValue('--ts')) || 1, tc = parseFloat(m.style.getPropertyValue('--tc')) || 1, it = [], fixed = [];
+  dyn.querySelectorAll('.tok').forEach(function (g) {
+    var ox = g.getAttribute('data-ox'), oy; if (ox == null) { var mm = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || ''); if (!mm) return; ox = +mm[1]; oy = +mm[2]; g.setAttribute('data-ox', ox); g.setAttribute('data-oy', oy); } else { ox = +ox; oy = +g.getAttribute('data-oy'); }
+    var r = g.classList.contains('ch') ? 17 * tc : g.classList.contains('co') ? 33 * ts : 36 * ts; it.push({ g: g, x: ox, y: oy, x0: ox, y0: oy, r: r });
+  });
+  REGIONS.forEach(function (r) { if (r.set) fixed.push({ x: r.x, y: r.y - 6, r: 22 * ts }); });
+  for (var k = 0; k < 14; k++) {
+    var moved = false;
+    for (var i = 0; i < it.length; i++) {
+      var a = it[i];
+      for (var j = i + 1; j < it.length; j++) { var b = it[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, need = a.r + b.r + 4; if (d < need) { var push = (need - d) / 2, ux = dx / d, uy = dy / d; if (d < 0.5) { ux = 1; uy = 0; } a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true; } }
+      fixed.forEach(function (f) { var dx = a.x - f.x, dy = a.y - f.y, d = Math.hypot(dx, dy) || 0.01, need = a.r + f.r + 2; if (d < need) { a.x += dx / d * (need - d); a.y += dy / d * (need - d); moved = true; } });
+      var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = 70 * ts; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
+    }
+    if (!moved) break;
+  }
+  it.forEach(function (a) { a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
+};
+// when a choice of places opens, bring every legal place into view (phones also zoom in to fit them)
+MV.autoZoom = function (hl) {
+  var rs = (hl.regions || []).concat(hl.sel ? [hl.sel] : []), key = rs.slice().sort().join(','); if (!rs.length) { MV._zk = ''; return; } if (key === MV._zk) return; MV._zk = key;
+  var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight;
+  if (rs.every(function (r) { return MV.seen(r); }) && W >= 700) return;
+  var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; rs.forEach(function (rid) { REG[rid].poly.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
+  var kfit = Math.min(W / (x1 - x0 + 120), H / (y1 - y0 + 120)), k = MV.k, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  if (kfit >= (MV.k0 || MV.k) * 0.95) k = Math.min(W < 700 ? 1.5 : MV.k, kfit);   // compact choice: zoom in on phones so it fills the screen
+  else if (rs.some(function (r) { return MV.seen(r); })) return;                   // spread-out choice: never zoom out (that crowds the map), stay put if some are visible
+  else { cx = REG[rs[0]].x; cy = REG[rs[0]].y; }
+  MV.k = Math.max(MV.minK, k); MV.tx = W / 2 - cx * MV.k; MV.ty = H / 2 - cy * MV.k; MV.clamp();
+  var m = document.getElementById('map'); if (m && !UI.fast) { m.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1)'; setTimeout(function () { m.style.transition = ''; }, 480); }
+  MV.apply();
 };
 MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || !REG[rid]) return; f.setAttribute('d', polyD(REG[rid].poly)); f.style.opacity = '1'; clearTimeout(MV.ft); MV.ft = setTimeout(function () { f.style.opacity = '0'; }, 700); };
 // ---------------------------------------------------------------- camera
 MV.apply = function () { var m = document.getElementById('map'); if (!m) return; m.style.transform = 'translate(' + MV.tx.toFixed(1) + 'px,' + MV.ty.toFixed(1) + 'px) scale(' + MV.k.toFixed(4) + ')'; var b = document.getElementById('board'); if (b) b.classList.toggle('zoomed-out', MV.k < 0.62);
   var k = MV.k; m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', Math.min(2, Math.max(1, 15 / (31 * k))).toFixed(3)); m.style.setProperty('--tc', Math.min(2.4, Math.max(1, 14 / (17 * k))).toFixed(3));
-  if (MV._lk !== MV.k) { MV._lk = MV.k; MV.labels(); }
+  if (MV._lk !== MV.k) { MV._lk = MV.k; MV.spread(); MV.labels(); }
   if (window.closeRCard && !MV.keepCard) closeRCard(); };
 MV.inset = function () { return { t: 0, b: 0 }; };   // HUD v4: no banner floats over the map any more
 MV.clamp = function () { var b = document.getElementById('board'), W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W); var mw = MAPW * MV.k, mh = MAPH * MV.k, Hi = H - ins.t - ins.b; MV.tx = mw <= W ? (W - mw) / 2 : Math.min(0, Math.max(W - mw, MV.tx)); MV.ty = mh <= Hi ? ins.t + (Hi - mh) / 2 : Math.min(ins.t, Math.max(H - ins.b - mh, MV.ty)); };

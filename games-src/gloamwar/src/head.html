@@ -351,5 +351,9 @@ body.tut #bulbbtn{visibility:hidden}
 .gxst-q{display:none!important}
 /* zoom is for the open map only: hide it while a window or the battle is up */
 body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
+/* map focus: when a place must be picked, the rest of the map goes dark and unrelated tokens fade */
+.dimmer{fill:rgba(8,6,4,.58);pointer-events:none}
+#map.picking .tok:not(.legal):not(.near):not(.sel){opacity:.38}
+.tok{transition:opacity .2s}
 </style>
 </head>
