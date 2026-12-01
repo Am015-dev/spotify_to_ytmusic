@@ -469,7 +469,7 @@ function boot() {
   $('#startB').onclick = startMain; $('#contB').onclick = resumeGame;
   $('#quickB').onclick = function () { ls('gw-played', 1); startGame({ side: UI.side, level: UI.level }); };
   $('#howB').onclick = function () { GXH.rules(); };
-  $('#helpB').onclick = function () { helpMenu(); };
+  $('#helpB').onclick = function () { try { GXH.rules(phaseId() || undefined); } catch (e) { helpMenu(); } };   // the ? is Rules (owner's bar: Cards, Company, Log, Rules, Menu)
   $('#menuB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg>';
   $('#tCards').onclick = function () { openCards(); }; $('#tNat').onclick = openNations; $('#tComp').onclick = openCompany;
   $('#cT').onclick = openCompany; $('#logB').onclick = openLog; $('#logB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10l3 3v13H6zM9 9h7M9 13h7M9 17h5" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

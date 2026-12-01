@@ -20,7 +20,9 @@ def art(f):  # shared painted art from Shipwreck Isle (games/shipwreck-isle/medi
     p = os.path.join(GA, f) if os.path.exists(os.path.join(GA, f)) else os.path.join(ART, f)
     return 'url(data:image/webp;base64,%s)' % base64.b64encode(open(p, 'rb').read()).decode()
 skin = re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'skin.css')))
-h = h.replace('</head>', '<style>\n' + skin + '\n</style>\n</head>', 1)
+face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
+menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
+h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
 body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;</script>\n<script src="icons.js"></script>' % json.dumps(gwimg), 1)

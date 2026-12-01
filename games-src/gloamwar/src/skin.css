@@ -16,7 +16,6 @@ body{background:var(--wood)}
 #tbar .pc.d{background:linear-gradient(#3a6fd0,#173f8e)}#tbar .pc.g{background:linear-gradient(#d23a33,#7d0e12)}#tbar .pc.t{background:linear-gradient(#3a2a1a,#1a120a)}
 #tbar .pc b{font-family:var(--gx-title)!important;font-weight:400;font-size:1.15rem;text-shadow:0 1px 2px #000}
 #tbar .pc.t{display:none}
-#tNat{display:none!important}
 /* the dock: one parchment prompt, this step's dice, this step's buttons */
 #dock{background:linear-gradient(rgba(26,17,10,.35),rgba(26,17,10,.7)),ART('table.webp') center bottom/cover;border-top:2px solid #120c07;box-shadow:0 -3px 10px rgba(0,0,0,.45);gap:6px}
 #dock #phT,#dock #phS{display:none!important}
@@ -70,7 +69,6 @@ body{background:var(--wood)}
 @media (min-width:1000px){
  #dock{gap:14px;padding:18px}
  #dock #msg{font-size:1.25rem;min-height:64px}
- #tNat{display:inline-flex!important}
  #tbar .pc.t{display:flex}
  #tbar .rb,#tbar .tab{width:50px;height:50px;flex-basis:50px}
  #recent{background:rgba(20,12,6,.6);border:1px solid rgba(232,195,106,.45)!important;border-radius:12px;padding:6px 14px 10px!important}
@@ -79,8 +77,13 @@ body{background:var(--wood)}
  .act{min-height:58px;flex:1 1 140px}
  .sheet{background:transparent}
 }
-@media (max-width:400px){#tbar .rb,#tbar .tab{width:44px;height:44px;flex-basis:44px}#tabs{gap:3px}#hudL{gap:3px!important}}
+@media (max-width:440px){#tbar{padding-left:4px;padding-right:4px}#tbar .rb,#tbar .tab{width:44px;height:44px;flex-basis:44px}#tabs{gap:3px}#hudL{gap:3px!important}#tbar #side{gap:3px}#tbar .pc{min-width:40px;width:44px;flex:0 1 44px;padding:2px 1px}#tbar .pc b{font-size:.9rem}}
 /* floating help windows match the parchment windows */
 .tw{background:linear-gradient(#f6ead0,#e9d7ad);border:3px solid #6b4f22;box-shadow:inset 0 0 0 2px #e8c36a,0 10px 26px rgba(0,0,0,.6)}
 .tw header{background:linear-gradient(#4a3420,#2a1c12);color:#ffd96a}
 .tw .row2 button,.tw li button{background:#fffaf0;border-color:#6b4f22;color:var(--ink)}.tw .row2 button.pri{background:linear-gradient(#ffd96a,#e8b23a)}
+/* the painted button frame never sits under the label */
+#acts .act{padding:10px 18px!important;border-image-width:8px 14px!important}
+.sheet{padding:16px 18px calc(16px + var(--sab,env(safe-area-inset-bottom,0px)))!important}
+/* phone: an open window owns the screen; the dock's dice and buttons step back until it closes */
+@media (max-width:999px){body:has(.sheet.on) #mydice,body:has(.sheet.on) #acts{visibility:hidden}}
