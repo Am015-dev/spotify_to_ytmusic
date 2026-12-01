@@ -7,7 +7,9 @@ rd = lambda p: open(p, encoding='utf-8').read()
 b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
-art = 'window.WD_ART=' + repr('data:image/png;base64,' + base64.b64encode(open(os.path.join(D, 'art', 'tiny-dungeon.png'), 'rb').read()).decode()) + ';\n'
+# Doorkick Dungeon painted portraits (art/dk, made by art/make-dk.py), inlined as data URIs
+DKD = os.path.join(D, 'art', 'dk')
+art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}) + ';\n'
 fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield'))
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
