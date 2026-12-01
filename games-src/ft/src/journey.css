@@ -4,12 +4,13 @@ body.jr .jr-only{display:inline-flex!important}
 body.jr .jr-hide{display:none!important}
 body.jl-players [data-jf="players"],body.jl-djinns [data-jf="djinns"],body.jl-bid [data-jf="bid"],body.jl-tile [data-jf="tile"]{display:none!important}
 body.jl-tile #mkt,body.jl-tile #mine{visibility:hidden}
-#jcoach{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:4px 10px;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25)}
-#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7)}
-#jcoach span{flex:1 1 12em}#jcoach em{font-style:normal;font-weight:700}
-#jcoach i{font-style:normal;flex:1 1 100%;font-weight:700}
+#jcoach{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:baseline;gap:2px 8px;padding:3px 10px;min-height:26px;box-sizing:border-box;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;overflow:hidden}
+#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7);white-space:nowrap}
+#jcoach .jg{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jcoach em{font-style:normal;font-weight:700}
+#jcoach em,#jcoach .ja{display:none}#jcoach .jm{font-style:normal;margin-left:auto;opacity:.7}
+#jcoach.open{flex-wrap:wrap}#jcoach.open .jg{white-space:normal}#jcoach.open em,#jcoach.open .ja{display:block;flex:1 1 100%}#jcoach.open .jm{transform:rotate(180deg)}
 @media (min-width:1024px){body.jr .gx-board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"gw mkt seats" "gw mkt jc" "gw mkt line" "gw mkt ." "gw mine acts"}#jcoach{grid-area:jc}}
-@media (max-width:700px){#jcoach{font-size:12px;padding:3px 8px}#jcoach i{flex-basis:auto}}
+@media (min-width:1024px){#jcoach{flex-wrap:wrap;font-size:16px;cursor:default}#jcoach b{font-size:16px}#jcoach .jg{white-space:normal}#jcoach em,#jcoach .ja{display:block;flex:1 1 100%}#jcoach .jm{display:none}}
 .jhome{flex-direction:column;align-items:stretch}
 .jclassic{display:contents}
 .jmap,.jcamp,.jtro,.jover{width:min(640px,calc(100vw - 16px));overflow:auto}

@@ -63,6 +63,20 @@
   GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
     setup: function () { fresh(1); GX.show('rulesd'); return calm(); },
     checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
+  // story proof states: mid-campaign map with a locked branch, briefing that remembers a choice, the choice, a story outro
+  function storyCamp() { CAMP = WDC.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(function (i) { CAMP.done[i] = true; }); CAMP.flags = { hobb: 1, free: 1 }; CAMP.unlocked = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; CAMP.party.forEach(function (h) { h.xp = 160; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); }); return CAMP; }
+  GXS.add({ id: 'wd-story-map', name: 'Story map', ask: 'Can you read towns, side quests and locked paths?', seed: 21, when: booted,
+    setup: function () { storyCamp(); WDUI.showCamp(); return calm(); },
+    checks: [{ kind: 'visible', sel: '.sact', name: 'a town line' }, { kind: 'visible', sel: '.node.locked', name: 'a locked path' }, { kind: 'visible', sel: '.node.open', name: 'the next scenario' }] });
+  GXS.add({ id: 'wd-story-brief', name: 'Story briefing', ask: 'Does the briefing read as a story?', seed: 22, when: booted,
+    setup: function () { storyCamp(); CAMP.done[12] = CAMP.done[13] = true; CAMP.unlocked.push(13, 16); showBrief(16); return calm(); },
+    checks: [{ kind: 'visible', sel: '#camp .sdlg', name: 'a speaker line' }, { kind: 'visible', sel: '#enterbtn', name: 'Enter' }] });
+  GXS.add({ id: 'wd-story-choice', name: 'Story choice', ask: 'Is the choice clear?', seed: 23, when: booted,
+    setup: function () { storyCamp(); delete CAMP.flags.free; WDUI.showCamp(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#choice0', name: 'first option' }, { kind: 'visible', sel: '#choice1', name: 'second option' }] });
+  GXS.add({ id: 'wd-story-outro', name: 'Story outro', ask: 'Can you read the outro?', seed: 24, when: booted,
+    setup: function () { fresh(6, null, 4); CAMP.flags = { hobb: 1 }; var n = 0; while (!G.done && n++ < 6000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } G.done.won = true; UI.view = null; showResult(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#rs .sdlg', name: 'the outro line' }] });
   // story + table presentation states (ui9, ui10)
   GXS.add({ id: 'wd-intro', name: 'Story intro', ask: 'Does the intro tell the story?', seed: 1, when: booted,
     setup: function () { WDUI.showTitle(); WD_STORYUI.intro(); return calm(); },

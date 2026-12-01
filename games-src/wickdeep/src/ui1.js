@@ -44,6 +44,8 @@ function spriteCanvas(tile, tint) { return paintSprite(document.createElement('c
 function refreshSprites() { document.querySelectorAll('canvas[data-tile]').forEach(function (c) { paintSprite(c, /^dk:/.test(c.dataset.tile) ? c.dataset.tile : +c.dataset.tile, c.dataset.tint || ''); }); }
 function tileCanvas(tile, tint) { var c = spriteCanvas(tile, tint); c.dataset.tile = tile; if (tint) c.dataset.tint = tint; return c; }
 var TILE = { door: 'dk:door', doorOpen: 'dk:door!open', trap: 'dk:buzzsaw', chest: 'dk:pile', obstacles: ['dk:boulder', 'dk:boulderitem', 'dk:wall'], rubble: 'dk:wall' };
+function artUri(k, id) { var n = window.WD_ARTN && WD_ARTN[k] && WD_ARTN[k][id]; return n && window.WD_DK && WD_DK[n]; }
+function artImg(k, id) { var u = artUri(k, id); return u ? '<img class="art" alt="" src="' + u + '">' : ''; }
 function figTile(f) {
   if (f.kind === 'hero') return D.HERO[f.cls].tile;
   if (f.kind === 'boss') return D.BOSS[f.type].tile;
@@ -252,8 +254,8 @@ function drawFig(f) {
   // conditions
   var cs = Object.keys(f.cond || {}); if (f.rnd && f.rnd.shd) cs.push('shd'); if (f.rnd && f.rnd.ret) cs.push('ret');
   cs.forEach(function (c, i) {
-    var col = { poi: '#7fdc5a', wnd: '#ff4a4a', imm: '#c9a0ff', dis: '#aaa', stn: '#ffd34a', mud: '#7a8aa8', inv: '#99e0ff', str: '#ff9a3a', shd: '#9ec9ff', ret: '#ff7ab0' }[c] || '#fff';
-    CX.fillStyle = '#000'; CX.fillRect(s.x - R * 0.7 + i * 7 - 1, s.y - R * 0.85 - 1, 7, 7); CX.fillStyle = col; CX.fillRect(s.x - R * 0.7 + i * 7, s.y - R * 0.85, 5, 5);
+    var cz = Math.max(13, R * 0.42), cx = s.x - R * 0.75 + i * (cz + 1), cy = s.y - R * 1.0, im = DK[(WD_ARTN.cond[c] || '')];
+    CX.fillStyle = '#000'; CX.fillRect(cx - 1, cy - 1, cz + 2, cz + 2); if (im && im.complete) CX.drawImage(im, cx, cy, cz, cz);
   });
 }
 // torchlight: darkness everywhere except around heroes (and a little around lit elements)

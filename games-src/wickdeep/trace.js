@@ -1,4 +1,4 @@
-global.window = global; ['data', 'scen', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
+global.window = global; ['data', 'scen', 'story', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
 const E = WD, AI = WDAI, D = WDD; const sc = +process.argv[2], seed = +process.argv[3] || 1, cls = (process.argv[4] || 'warden,ringer').split(',');
 const G = E.newScenario(sc, cls.map(c => ({ cls: c, lvl: +process.argv[5] || 1 })), { seed });
 let n = 0, lastR = 0;

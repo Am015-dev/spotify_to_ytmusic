@@ -120,7 +120,11 @@ button{font-family:inherit;color:inherit}
 .node.open .no{color:var(--flame)}
 .node.done{background:#18201a;color:#9bbf95;cursor:pointer}
 .node.done .no{color:var(--good)}
-
+.node.boss .no::after{content:' ☠';font-size:11px}
+.node small{display:block;font:400 13px/1.2 var(--tx);color:var(--dim);margin-top:2px}
+.node.side{border-style:dashed}
+.node.locked{background:#120e14;color:#6e6474;opacity:.85}
+.say b{color:var(--wax);margin-right:4px}
 .panel{width:100%;max-width:520px;background:#17131c;border:2px solid #000;box-shadow:inset 0 0 0 2px #3a3142;border-radius:8px;padding:12px;box-sizing:border-box;margin-top:8px}
 .panel h3{margin:0 0 6px;font:700 16px/1.1 var(--px);color:var(--flame)}
 .panel p{margin:4px 0;font:16px/1.35 var(--tx)}
@@ -754,3 +758,10 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 #story.sfull .sdots,#story.sfull .sbtns{flex:1 0 100%;justify-content:center}
 @media (max-width:700px){#story.sfull{background-image:var(--sbg)}#story.sfull .stext{text-align:center}}
 @media (max-width:700px){#story.sfull .sart{width:min(48vw,200px);height:min(48vw,200px)}}
+/* Doorkick art icons: whole picture (object-fit contain), never cropped */
+img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;vertical-align:middle;background:#0d0b11}
+.el img.art{width:22px;height:22px}.eb img.art{width:30px;height:30px}.tei img.art{width:22px;height:22px}
+.cic img.art{width:18px;height:18px}.cic.big img.art{width:26px;height:26px}
+.itm img.art{width:28px;height:28px;display:block;margin:0 auto 1px}.itc img.art{width:20px;height:20px;margin-right:4px}
+.shopit img.art{width:48px;height:48px}.tdeck img.art{width:20px;height:20px;margin-right:3px}
+.el{width:26px;height:26px}

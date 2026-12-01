@@ -63,14 +63,20 @@ function showCamp() {
   });
   s.appendChild(party);
   if (C.finished(CAMP)) s.appendChild(el('div', 'panel', '<h3>The light returns</h3><p>You beat the campaign. Replay any scenario, or start a new campaign from the title.</p>'));
-  var acts = ['Act I · The Cellars', 'Act II · The Drowned Abbey', 'Act III · The Saltmarsh', 'Act IV · The Unlit'];
-  [1, 2, 3, 4].forEach(function (a) {
-    s.appendChild(el('div', 'chap', acts[a - 1]));
+  // story map: each act is a town and its paths; side quests, and paths your choices locked
+  var pend = Object.keys(WDS.CHOICE).filter(function (id) { return WDS.choice(CAMP, +id); })[0];
+  if (pend) { showChoice(+pend); return; }
+  var actsShown = WDS.ACTS.filter(function (A) { return A.a === 1 || D.SCEN_LIST.some(function (sc) { return sc.act === A.a && WDS.state(CAMP, sc) !== 'hidden'; }); });
+  actsShown.forEach(function (A) {
+    var a = A.a, roman = ['I', 'II', 'III', 'IV'][a - 1];
+    s.appendChild(el('div', 'chap', 'Act ' + roman + ' · ' + esc(A.title)));
     var g = el('div', 'nodes');
     D.SCEN_LIST.filter(function (sc) { return sc.act === a; }).forEach(function (sc) {
-      var open = CAMP.unlocked.indexOf(sc.id) >= 0, done = !!CAMP.done[sc.id];
-      var b = el('button', 'node' + (done ? ' done' : open ? ' open' : '') + (sc.boss ? ' boss' : '')); b.type = 'button';
-      b.innerHTML = '<span class="no">' + sc.id + '</span><span>' + (open || done ? esc(sc.n) : '???') + (done ? ' ✓' : '') + '</span>';
+      var st = WDS.state(CAMP, sc), open = st === 'open', done = st === 'done';
+      if (st === 'hidden' && sc.needs) return;   // branch you have not reached: no spoiler
+      var b = el('button', 'node' + (done ? ' done' : open ? ' open' : st === 'locked' ? ' locked' : '') + (sc.boss ? ' boss' : '') + (sc.side ? ' side' : '')); b.type = 'button';
+      var label = open || done ? esc(sc.n) : st === 'locked' ? esc(sc.n) + '<small>' + esc(WDS.lockText(sc)) + '</small>' : '???';
+      b.innerHTML = '<span class="no">' + sc.id + '</span><span>' + label + (sc.side && (open || done) ? '<small>Side quest</small>' : '') + '</span>';
       if (open || done) b.addEventListener('click', function () { showBrief(sc.id); }); else b.disabled = true;
       g.appendChild(b);
     });
@@ -78,11 +84,28 @@ function showCamp() {
   });
   showOnly('camp'); s.scrollTop = 0;
 }
+// a story choice after a win: two buttons, each sets a flag that opens a different later path
+function showChoice(id) {
+  var ch = WDS.CHOICE[id], s = $('camp'); s.innerHTML = '';
+  var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(D.SCEN[id].n))); s.appendChild(head);
+  var p = el('div', 'panel'); p.appendChild(el('h3', '', 'Your choice')); p.appendChild(el('p', '', esc(ch.q)));
+  var m = el('div', 'menu');
+  ch.opts.forEach(function (o, i) {
+    m.appendChild(btn(o.t, i ? '' : 'go', function () {
+      var r = WDS.choose(CAMP, id, i); C.save(CAMP);
+      s.innerHTML = ''; var q = el('div', 'panel'); q.appendChild(el('p', '', esc(r.say)));
+      if (r.unlocked.length) q.appendChild(el('p', '', 'New: ' + r.unlocked.map(function (u) { return esc(D.SCEN[u].n); }).join(', ')));
+      s.appendChild(q); var m2 = el('div', 'menu'); m2.style.marginTop = '10px'; m2.appendChild(btn('Continue', 'go', showCamp, 'choicenext')); s.appendChild(m2);
+    }, 'choice' + i));
+  });
+  p.appendChild(m); s.appendChild(p);
+  showOnly('camp'); s.scrollTop = 0;
+}
 function monTypes(sc) { var t = {}; Object.keys(sc.legend).forEach(function (k) { var L = sc.legend[k]; if (L.m) t[L.m] = 1; if (L.boss) t[L.boss] = 1; }); return Object.keys(t); }
 function showBrief(id) {
   var sc = D.SCEN[id], s = $('camp'); s.innerHTML = '';
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(sc.id + '. ' + sc.n))); head.appendChild(btn('Map', '', showCamp)); s.appendChild(head);
-  var p = el('div', 'panel'); p.innerHTML = sc.intro.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '<h3 style="margin-top:10px">Goal</h3><p>' + esc(sc.goal.text) + '</p>';
+  var p = el('div', 'panel'); p.innerHTML = WDS.intro(CAMP, sc).map(storyLine).join('') + '<h3 style="margin-top:10px">Goal</h3><p>' + esc(sc.goal.text) + '</p>';
   var ml = el('div', 'monlist');
   monTypes(sc).forEach(function (t) { var d = el('span', 'mon'); d.appendChild(tileCanvas(D.MON[t] ? D.MON[t].tile : D.BOSS[t].tile, D.BOSS[t] ? 'rgba(160,30,20,.25)' : '')); d.appendChild(document.createTextNode(D.MON[t] ? D.MON[t].n : D.BOSS[t].n)); ml.appendChild(d); });
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
@@ -110,6 +133,8 @@ function showBrief(id) {
   dp.appendChild(dr); s.appendChild(dp);
   showOnly('camp'); s.scrollTop = 0;
 }
+// 'Name: words' becomes a speaker line
+function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return m ? '<p class="say"><b>' + esc(m[1]) + '</b> ' + esc(m[2]) + '</p>' : '<p>' + esc(l) + '</p>'; }
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
@@ -127,10 +152,10 @@ function enterBoard() {
 function showResult() {
   if (!G || !G.done || UI.mode === 'rs') return;
   var won = G.done.won, s = $('rs'); s.innerHTML = ''; s.className = 'ov ' + (won ? 'win' : 'lose');
-  sfx(won ? 'win' : 'die');
+  sfx(won ? 'win' : 'lose');
   s.appendChild(el('div', 'rshead ' + (won ? 'win' : 'lose'), won ? 'VICTORY' : 'DEFEAT'));
   var sc = D.SCEN[G.sc];
-  s.appendChild(el('p', 'sub', esc(won ? sc.outro : 'The dark wins this time. Keep your XP and gold, and try again.')));
+  s.appendChild(el('div', 'sub', won ? storyLine(sc.outro) : '<p>The dark wins this time. Keep your XP and gold, and try again.</p>'));
   var p = el('div', 'panel');
   if (UI.tut) {
     p.innerHTML = '<p>' + (won ? 'You know the basics now.' : 'Close! You know the basics now.') + '</p><p>Start a campaign to level up, earn perks and buy gear.</p>';
@@ -156,6 +181,7 @@ function showResult() {
   if (!won) m.appendChild(btn('Try again', '', function () { G = null; showBrief(id); }));
   s.appendChild(m);
   showOnly('rs');
+  if (sum.heroes.some(function (h) { return h.lvlUp; })) setTimeout(function () { sfx('levelup'); }, 1400);
 }
 
 // ---------- hero sheet: new cards, perks, hand, shop ----------
@@ -184,9 +210,10 @@ function showHero(i) {
   C.pool(h).forEach(function (c) { var e = cardEl(c, { sel: h.hand.indexOf(c) >= 0, dim: h.hand.indexOf(c) < 0 }); e.addEventListener('click', function () { C.toggleHand(h, c); C.save(CAMP); showHero(i); }); hg.appendChild(e); });
   hp.appendChild(hg); s.appendChild(hp);
   var sp = el('div', 'panel'); sp.appendChild(el('h3', '', 'Shop · ' + h.gold + ' gold'));
-  h.items.forEach(function (id) { var it = D.ITEM_BY[id], r = el('div', 'shopit'); r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + '</small><br><small>' + esc(it.text) + ' · ' + it.use + '</small>')); r.appendChild(btn('Sell ' + Math.floor(it.cost / 2), '', function () { C.sell(CAMP, h, id); C.save(CAMP); showHero(i); })); sp.appendChild(r); });
+  h.items.forEach(function (id) { var it = D.ITEM_BY[id], r = el('div', 'shopit'); r.insertAdjacentHTML('afterbegin', artImg('item', id)); r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + '</small><br><small>' + esc(it.text) + ' · ' + it.use + '</small>')); r.appendChild(btn('Sell ' + Math.floor(it.cost / 2), '', function () { C.sell(CAMP, h, id); C.save(CAMP); showHero(i); })); sp.appendChild(r); });
   CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0; }).forEach(function (id) {
     var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), r = el('div', 'shopit');
+    r.insertAdjacentHTML('afterbegin', artImg('item', id));
     r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + (it.use === 'lost' ? ' · once' : '') + '</small><br><small>' + esc(it.text) + '</small>'));
     var b = btn(it.cost + 'g', why ? '' : 'go', function () { var w = C.buy(CAMP, h, id); if (w) toast(w); C.save(CAMP); showHero(i); }); if (why) { b.disabled = true; b.title = why; } r.appendChild(b); sp.appendChild(r);
   });
@@ -274,10 +301,11 @@ function initDrawers() {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
       help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
+      sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }
 }
-$('goalchip') && $('goalchip').addEventListener('click', function () { if (!G) return; var sc = D.SCEN[G.sc]; showInsp('Goal', '<p>' + esc(sc.goal.text) + '</p><p>' + esc(goalLine()) + ' · Round ' + G.round + '</p>' + sc.intro.map(function (l) { return '<p style="color:var(--dim)">' + esc(l) + '</p>'; }).join('')); });
+$('goalchip') && $('goalchip').addEventListener('click', function () { if (!G) return; var sc = D.SCEN[G.sc]; showInsp('Goal', '<p>' + esc(sc.goal.text) + '</p><p>' + esc(goalLine()) + ' · Round ' + G.round + '</p>' + WDS.intro(CAMP || { flags: {} }, sc).map(storyLine).join('')); });
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-el]'); if (!b || !G) return; var x = b.dataset.el, s = G.el[x]; showInsp(D.EL_NAME[x], '<p>' + (s === 2 ? 'Strong: can be used this round and next.' : s === 1 ? 'Fading: last round to use it.' : 'Not active. Cards with “+' + D.EL_NAME[x] + '” make it strong.') + '</p>'); });
 
 // ---------- boot ----------

@@ -77,32 +77,5 @@
   var REWARD = { 4: 'i31', 6: 'i36', 8: 'i33', 9: 'i41', 10: 'i34', 11: 'i42', 12: 'i37', 14: 'i38', 16: 'i39' };
   Object.keys(REWARD).forEach(function (id) { var sc = D.SCEN[id]; sc.reward = sc.reward || {}; sc.reward.items = (sc.reward.items || []).concat(REWARD[id]); });
 
-  // ---------- variety pass: add a third monster type to each scenario ----------
-  // swap: replace a legend letter's type; add: place a new letter on a floor hex in the deepest room (bottom-most free floor row).
-  var MORE = {
-    1: { swap: { c: 'bat' } }, 2: { swap: { b: 'mother' } }, 3: { swap: { c: 'lancer' } }, 4: { add: ['mole', 'n', 'n', 'e'] },
-    5: { add: ['nun', '-', 'n', 'n'] }, 6: { swap: { m: 'nun' } }, 7: { swap: { b: 'lancer' } }, 8: { add: ['mole', 'n', 'n', 'e'] },
-    9: { add: ['crab', 'n', 'n', 'e'] }, 10: { add: ['nun', 'n', 'n', 'e'] }, 11: { add: ['hound', 'n', 'n', 'n'] }, 12: { add: ['lancer', 'n', 'n', 'e'] },
-    13: { add: ['mother', 'n', 'n', 'e'] }, 14: { add: ['spider', 'n', 'n', 'e'] }, 15: { add: ['nun', 'n', 'n', 'e'] }, 16: { add: ['mole', 'n', 'n', 'e'] },
-    17: { add: ['acolyte', 'n', 'n', 'e'] }, 18: { add: ['spider', 'n', 'n', 'e'] }, 19: { add: ['ghoul', 'n', 'n', 'e'] }, 20: { add: ['mother', 'n', 'n', 'e'] },
-    21: { add: ['acolyte', 'n', 'n', 'e'] }, 22: { add: ['lancer', 'n', 'n', 'e'] }, 23: { add: ['hound', 'n', 'n', 'e'] }, 24: { add: ['nun', 'n', 'n', 'e'] },
-    25: { add: ['bat', 'n', 'n', 'e'] }
-  };
-  D.SCEN_LIST.forEach(function (sc) {
-    var x = MORE[sc.id]; if (!x) return;
-    Object.keys(x.swap || {}).forEach(function (k) { if (sc.legend[k] && sc.legend[k].m) sc.legend[k] = { m: x.swap[k], n: sc.legend[k].n }; });
-    if (x.add) {
-      var map = sc.map, sRow = -1, dRow = -1, i, j;
-      for (i = 0; i < map.length; i++) { if (map[i].indexOf('S') >= 0) sRow = i; if (map[i].indexOf('D') >= 0) dRow = i; }
-      for (i = map.length - 1; i > Math.max(sRow, dRow); i--) {
-        var row = map[i], spots = [];
-        for (j = 1; j < row.length - 1; j++) if (row[j] === '.' && row[j - 1] === '.' && row[j + 1] === '.') spots.push(j);
-        if (spots.length) { j = spots[Math.floor(spots.length / 2)]; break; }
-      }
-      if (i > Math.max(sRow, dRow)) {
-        sc.map = map.slice(); sc.map[i] = map[i].slice(0, j) + 'v' + map[i].slice(j + 1);
-        sc.legend.v = { m: x.add[0], n: x.add.slice(1) };
-      }
-    }
-  });
+  // variety (3+ monster types per scenario) now lives in scen.js itself
 })(typeof window !== 'undefined' ? window : globalThis);

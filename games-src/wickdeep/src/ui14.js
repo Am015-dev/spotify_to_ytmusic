@@ -23,7 +23,7 @@
     str: 'M6 14c0-4 3-7 6-7l2-3 2 3c1 2 0 4-2 4h-2c-2 0-3 2-3 4v4H6z', crs: 'M12 3a7 7 0 0 0-7 7c0 3 2 4 2 6h10c0-2 2-3 2-6a7 7 0 0 0-7-7zM9 11h.01M15 11h.01M9 20h6', bls: 'M12 2v20M5 9h14' };
   window.condIcon = function (c, big) {
     var nm = (D.COND_NAME[c] || c), tip = D.COND_TIP && D.COND_TIP[c] ? D.COND_TIP[c] : '';
-    return '<span class="cic' + (big ? ' big' : '') + '" style="--cc:' + (CI[c] || '#ccc') + '" title="' + esc(nm + (tip ? ': ' + tip : '')) + '" aria-label="' + esc(nm) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (CG[c] || CG.stn) + '"/></svg><i>' + esc(nm) + '</i></span>';
+    return '<span class="cic' + (big ? ' big' : '') + '" style="--cc:' + (CI[c] || '#ccc') + '" title="' + esc(nm + (tip ? ': ' + tip : '')) + '" aria-label="' + esc(nm) + '">' + artImg('cond', c) + '<i>' + esc(nm) + '</i></span>';
   };
   var SLOT = { head: 'Head', body: 'Body', legs: 'Legs', hand: 'Hand', two: 'Two hands', small: 'Small' };
   function amdCount(f) { var a = f.amd || {}; return (a.draw || a.d || []).length; }
@@ -32,7 +32,7 @@
     c.className = 'hsheet' + (act ? ' on' : '') + (f.exh ? ' exh' : ''); c.style.setProperty('--hc', H.col); c.tabIndex = 0; c.setAttribute('role', 'button');
     var ord = (G.order || []).filter(function (o) { return o.id === f.id; })[0];
     var conds = Object.keys(f.cond || {}).filter(function (k) { return f.cond[k]; });
-    var items = (f.items || []).map(function (it) { var x = D.ITEM_BY[it.id]; return x ? '<span class="itc ' + it.st + '" title="' + esc(x.n + ' (' + (SLOT[x.slot] || x.slot) + ', ' + (x.use === 'lost' ? 'once per scenario' : 'refreshes on a long rest') + '): ' + x.text) + '">' + esc(x.n) + '</span>' : ''; }).join('');
+    var items = (f.items || []).map(function (it) { var x = D.ITEM_BY[it.id]; return x ? '<span class="itc ' + it.st + '" title="' + esc(x.n + ' (' + (SLOT[x.slot] || x.slot) + ', ' + (x.use === 'lost' ? 'once per scenario' : 'refreshes on a long rest') + '): ' + x.text) + '">' + artImg('item', it.id) + esc(x.n) + '</span>' : ''; }).join('');
     var act2 = (f.active || []).map(function (a) { var cc = D.CARD[a.c]; return cc ? '<span class="itc act" title="Active card: stays in play">' + esc(cc.n) + '</span>' : ''; }).join('');
     var pct = Math.round(100 * Math.max(0, f.hp) / f.max), lvl = f.lvl || 1;
     c.innerHTML = '<div class="hs-top"><img class="hs-por" alt="" src="' + heroPortrait(f.cls) + '"><div class="hs-id"><b>' + esc(H.n) + '</b><span class="hs-role">Level ' + lvl + ' · ' + esc(H.role) + '</span>' +
@@ -105,7 +105,7 @@
     R.appendChild(tr);
     // element infusion board
     var eb = document.createElement('div'); eb.className = 'elboard'; eb.setAttribute('aria-label', 'Elements');
-    eb.innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<span class="eb s' + s + '" style="--ec:' + ELC[e] + '" title="' + D.EL_NAME[e] + ': ' + (s === 2 ? 'strong, can be used now' : s === 1 ? 'waning, can still be used, gone at round end' : 'inert. Cards with this element infuse it') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + EL_SVG[e] + '</svg><i>' + (s === 2 ? 'Strong' : s === 1 ? 'Waning' : D.EL_NAME[e]) + '</i></span>'; }).join('');
+    eb.innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<span class="eb s' + s + '" style="--ec:' + ELC[e] + '" title="' + D.EL_NAME[e] + ': ' + (s === 2 ? 'strong, can be used now' : s === 1 ? 'waning, can still be used, gone at round end' : 'inert. Cards with this element infuse it') + '">' + artImg('el', e) + '<i>' + (s === 2 ? 'Strong' : s === 1 ? 'Waning' : D.EL_NAME[e]) + '</i></span>'; }).join('');
     R.appendChild(eb);
     // monster stat cards
     var ts = monTypesOnBoard();

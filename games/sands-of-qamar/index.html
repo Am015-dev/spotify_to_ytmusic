@@ -1240,12 +1240,13 @@ body.jr .jr-only{display:inline-flex!important}
 body.jr .jr-hide{display:none!important}
 body.jl-players [data-jf="players"],body.jl-djinns [data-jf="djinns"],body.jl-bid [data-jf="bid"],body.jl-tile [data-jf="tile"]{display:none!important}
 body.jl-tile #mkt,body.jl-tile #mine{visibility:hidden}
-#jcoach{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:4px 10px;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25)}
-#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7)}
-#jcoach span{flex:1 1 12em}#jcoach em{font-style:normal;font-weight:700}
-#jcoach i{font-style:normal;flex:1 1 100%;font-weight:700}
+#jcoach{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:baseline;gap:2px 8px;padding:3px 10px;min-height:26px;box-sizing:border-box;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;overflow:hidden}
+#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7);white-space:nowrap}
+#jcoach .jg{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jcoach em{font-style:normal;font-weight:700}
+#jcoach em,#jcoach .ja{display:none}#jcoach .jm{font-style:normal;margin-left:auto;opacity:.7}
+#jcoach.open{flex-wrap:wrap}#jcoach.open .jg{white-space:normal}#jcoach.open em,#jcoach.open .ja{display:block;flex:1 1 100%}#jcoach.open .jm{transform:rotate(180deg)}
 @media (min-width:1024px){body.jr .gx-board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"gw mkt seats" "gw mkt jc" "gw mkt line" "gw mkt ." "gw mine acts"}#jcoach{grid-area:jc}}
-@media (max-width:700px){#jcoach{font-size:12px;padding:3px 8px}#jcoach i{flex-basis:auto}}
+@media (min-width:1024px){#jcoach{flex-wrap:wrap;font-size:16px;cursor:default}#jcoach b{font-size:16px}#jcoach .jg{white-space:normal}#jcoach em,#jcoach .ja{display:block;flex:1 1 100%}#jcoach .jm{display:none}}
 .jhome{flex-direction:column;align-items:stretch}
 .jclassic{display:contents}
 .jmap,.jcamp,.jtro,.jover{width:min(640px,calc(100vw - 16px));overflow:auto}
@@ -1403,6 +1404,21 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
+/* ---------- clarity (player review, 1 Dec) ---------- */
+/* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
+html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
+html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important;z-index:6;outline:4px solid #ffd34d!important;outline-offset:-4px;box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,211,77,.5),0 0 24px 8px rgba(255,190,40,.85)!important;animation:chzring 1s ease-in-out infinite alternate}
+@keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
+@media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
+/* the claim note: short, fades fast; the first one carries the ring legend on a second line */
+#cnote.two{white-space:pre;font-size:13px}
+/* turn-order sheet after your bid: one row of small chips */
+html.bidmin:not(.land) body #bd #whead{min-height:0}
+html.bidmin:not(.land) body #bd #acts{padding:4px!important}
+html.bidmin:not(.land) body #bd .bidt,html.bidmin:not(.land) body #bd .bidt:has(> .spot:nth-child(10)){grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:3px!important}
+html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bidt .sp-b{min-height:40px!important;height:40px!important}
+html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
+.gxh-card .gxh-rx{white-space:pre-line}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -2237,9 +2253,10 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   function table(seed) {
     try { GXH.setEnabled(false); } catch (e) { }
     try { GX.close(); } catch (e) { }
+    try { if (typeof JR !== 'undefined' && JR.on) jExit(); } catch (e) { }   // a Journey left open by the menu pass hides the bid track (Hadiya bids): play a plain game
     UI.modal = null; UI.setup.np = 2; UI.setup.seats = ['human', 'ai']; UI.setup.lv = ['normal', 'normal']; AIDELAY = 60;
     beginGame(); try { if (UI.modal === 'goal') { UI.modal = null; render(); schedule(); } } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
-    return GXS.wait(function () { return G && G.phase === 'bid' && $('#acts .sp-b.glow') && !UI.modal; }, 12000).then(function () { return idle(1200); });
+    return GXS.wait(function () { if (UI.modal && UI.modal !== 'over') { UI.modal = null; render(); schedule(); } return G && G.phase === 'bid' && $('#acts .sp-b.glow') && !UI.modal; }, 20000).then(function () { return idle(1200); });
   }
 
   GXS.boardOpen = function () { if (!booted()) return; return table(5).then(function () { try { GXH.reset(); GXH.setEnabled(true); GXH.phase(hlpPhase()); } catch (e) { } render(); }); };
@@ -2338,6 +2355,25 @@ GXS.add({
       { kind: 'text', sel: '.gxh-rx', re: /\S/, name: 'card text' },
       { kind: 'tap', sel: '.gxh-x', name: 'tap Close', state: function () { return !!$('.gxh-card'); }, expect: function (a, b) { return (a === true && b === false) || 'close the card'; } }
     ]
+  });
+  // the result screen: win and lose are both reachable and readable (the game is ended directly: the leader gets 200 coins)
+  function ending(seed, win) {
+    return table(seed).then(function () { G.pl[win ? 0 : 1].coins += 200; finish(); render(); return GXS.wait(function () { return UI.modal === 'over' && $('#modal .mbox.over'); }, 8000); }).then(function () { return idle(500); });
+  }
+  [['end-win', true, /You win/], ['end-lose', false, /You lose/]].forEach(function (e) {
+    GXS.add({
+      id: e[0], name: e[1] ? 'Result screen: you win' : 'Result screen: you lose', ask: 'Is the result clear and readable?', seed: 11, when: booted, group: 'UI',
+      setup: function () { return ending(11, e[1]); },
+      checks: [
+        { kind: 'visible', sel: '#modal .mbox.over', name: 'result box' },
+        { kind: 'text', sel: '#modal .mbox.over h2', re: e[2], name: 'headline says who won' },
+        { kind: 'fn', name: 'result box fits the screen', fn: function () { return inView($('#modal .mbox.over')) || 'result box off screen'; } },
+        { kind: 'fn', name: 'both scores are listed', fn: function () { var t = $('#modal .mbox.over').textContent; return G.pl.every(function (p) { return t.indexOf(String(scoreOf(p).total)) >= 0; }) || 'a total is missing'; } },
+        { kind: 'fn', name: 'result text at least 13 px', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('#modal .mbox.over *'), function (x) { if (!bad && !x.children.length && GXS.vis(x) && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 13) bad = '"' + x.textContent.trim().slice(0, 20) + '" ' + getComputedStyle(x).fontSize; }); return !bad || bad; } },
+        { kind: 'visible', sel: '#modal [data-ui="again"]', name: 'Play again button' },
+        { kind: 'tap', sel: '#modal [data-ui="again"]', name: 'tap Play again', state: function () { return UI.modal; }, expect: function (a, b) { return a !== b || 'Play again did nothing'; } }
+      ]
+    });
   });
   // painted plates/glyphs/badges: every wired file loaded, applied to its element, and not stretched out of shape
   var ART = [ // [selector, pseudo, file, max stretch]
@@ -6866,7 +6902,7 @@ function boot(){GX.init({key:'soq'});paintIcons();GX.onShow=id=>{if(id==='setd')
   campInit();soundBtns();UI.modal='start';render()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 
-function goalHtml(){return `<div class="mbox goal"><h2>Goal</h2><p class="lede">Finish with the most points. The game ends at the end of the round in which someone places their last camel.</p><ul class="goal-l"><li>Tap a spot to bid for turn order.</li><li>Walk your tribes over tiles.</li><li>Then sell goods for coins.</li></ul><div class="acts big"><button class="btn go big" data-ui="goalgo">Start playing</button></div></div>`}
+function goalHtml(){if(typeof JR!=='undefined'&&JR.on&&JR.st&&G&&G.jst&&typeof jStoryHtml==='function')return jStoryHtml();return `<div class="mbox goal"><h2>Goal</h2><p class="lede">Finish with the most points. The game ends at the end of the round in which someone places their last camel.</p><ul class="goal-l"><li>Tap a spot to bid for turn order.</li><li>Walk your tribes over tiles.</li><li>Then sell goods for coins.</li></ul><div class="acts big"><button class="btn go big" data-ui="goalgo">Start playing</button></div></div>`}
 
 </script>
 <script>
@@ -6917,7 +6953,7 @@ const HLP_STEPS={
 };
 // ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
 const HLP_RULES=[
- {title:'The goal',text:'Most points at the end wins. Almost everything you own scores.',pic:()=>hpics([['tile','oasis'],['djinn'],['coin',1],'>',['pts',null,'Winner']])},
+ {title:'The goal',text:'Most points wins. The game ends after the round in which someone places their last camel.\nCoins: 1 point each.\nLand: tile number, palm +3, palace +5.\nPeople, goods, djinns: more points.',pic:()=>hpics([['tile','oasis'],['djinn'],['coin',1],'>',['pts',null,'Winner']])},
  {title:'A turn in short',text:'Bid for turn order, lift a group, drop it tile by tile, then use your colour and tile.',pic:()=>hpics([['spot','1st'],'>',['meeple','merchant','Lift'],'>',['tile','small','Act']])},
  {phase:'bid',title:'Turn order',text:'Each round starts with a bid. Tap a glowing spot on the track to claim your place in line.',pic:()=>hpics([['spot','1st'],'>',['meeple','vizier','You']])},
  {phase:'bid',title:'Price of a spot',text:'Early spots cost coins, late ones are free. Coins score too.',pic:()=>hpics([['coin',8,'Early'],['coin',0,'Late']])},
@@ -7659,7 +7695,7 @@ function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''
 function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
   const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'))}
-function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
+function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const hp=G&&me();R.classList.toggle('bidmin',!!(hp&&G.phase==='bid'&&G.bids.some(b=>b.mk.p===hp.i)));const n=winNeed();   // bidmin: after your first bid the sheet shrinks to one row of chips
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
   document.querySelectorAll('#mkt .dcard[data-dj]').forEach(b=>{const d=DJ[b.dataset.dj];if(d&&!b.querySelector('.dtx'))b.insertAdjacentHTML('beforeend','<small class="dtx">'+esc(d.x)+'</small>')});
   winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}
@@ -7782,18 +7818,63 @@ function juice(prev,cur){if(!G||!prev||!cur)return;juMove(cur);if(!juOk()||G.ove
 // ===================== Claims made obvious (iPhone report) =====================
 // A claim (camel or tent), a palm or a palace, yours or the rival's: the tile flashes once (0.8 s, finite) in the owner's colour and ONE line
 // says what happened. The first time only, a legend line tells what the marks on the board mean. Decoration only: never blocks a tap, never changes G.
+// where the note goes so it covers no control: over the stage chip (Journey), else over the seat chips on a phone, else the header strip above the board on PC
+function cnotePlace(el){const vis=e=>e&&e.offsetParent!==null&&e.getBoundingClientRect().height>0;const jc=document.getElementById('jcoach'),se=document.getElementById('seats'),g=document.getElementById('grid');
+  const t=innerWidth<1024&&vis(jc)?jc:innerWidth<1024&&vis(se)?se:null;if(t){const r=t.getBoundingClientRect();el.style.top=Math.max(2,r.top+(r.height-el.offsetHeight)/2)+'px';return}
+  if(g){const r=g.getBoundingClientRect();el.style.top=Math.max(4,r.top-40)+'px'}}
 function claimNote(f){if(!G||UI.sim||G.over||f.p==null||f.x==null)return;const t=G.board[f.x],p=G.pl[f.p];if(!t||!p)return;const you=p.nm==='You'||(p.human&&G.pl.filter(q=>q.human).length===1);
   const who=you?'You':p.nm,nm=TILEDEF[t.k].n,pl=tileCoord(t.i);let line;
   if(f.t==='camel')line=f.w==='tent'?`${who} pitched the tent on ${nm} ${pl}: +${t.v} at end`:`${who} claimed ${nm} ${pl} with a camel (+${t.v})`;
   else line=f.w==='pal'?`${who} built a palace on ${nm} ${pl}: +5 at end`:`${who} planted a palm on ${nm} ${pl}: +3 at end`;
   UI.cflash={i:t.i,until:Date.now()+800};
   let el=document.getElementById('cnote');if(!el){el=document.createElement('div');el.id='cnote';el.setAttribute('role','status');el.setAttribute('data-help','');document.body.appendChild(el)}
-  el.style.setProperty('--pc',PCOL[p.i]);el.textContent=line;const g=document.getElementById('grid');if(g){const r=g.getBoundingClientRect();el.style.top=Math.max(4,r.top-40)+'px'}
-  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(UI.cnT);UI.cnT=setTimeout(()=>el.classList.remove('on'),5000);
-  let seen=0;try{seen=localStorage.getItem('soq_legend')}catch(e){}
-  if(!seen){try{localStorage.setItem('soq_legend','1')}catch(e){}let lg=document.getElementById('clegend');if(!lg){lg=document.createElement('div');lg.id='clegend';lg.setAttribute('data-help','');document.body.appendChild(lg)}
-    lg.innerHTML='Ring colour = owner · claimed · palm +3 · palace +5';const gr=g?g.getBoundingClientRect():null;const mk=document.getElementById('mkt'),mr=mk?mk.getBoundingClientRect():null;let tb=gr?gr.bottom:100;document.querySelectorAll('#grid .tile').forEach(x=>{tb=Math.max(tb,x.getBoundingClientRect().bottom)});lg.style.top=(tb+4)+'px';lg.classList.add('on');setTimeout(()=>lg.classList.remove('on'),5200)}
+  let seen=0;try{seen=localStorage.getItem('soq_legend')}catch(e){}if(!seen){try{localStorage.setItem('soq_legend','1')}catch(e){}line+='\nRing = owner · palm +3 · palace +5'}   // the first time, the legend rides on the same note: one place, never over the tray
+  el.style.setProperty('--pc',PCOL[p.i]);el.textContent=line;el.classList.toggle('two',!seen);cnotePlace(el);
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(UI.cnT);UI.cnT=setTimeout(()=>el.classList.remove('on'),seen?2600:4200);
   setTimeout(()=>{try{renderGrid()}catch(e){}},0)}
+
+</script><script>
+// ===================== Feel 1: floaters, palace chime, score ticks, turn-tracker slide, results fx =====================
+// Decoration only: never changes G, never blocks a tap. Skipped under prefers-reduced-motion, a hidden tab and the test clocks
+// (turbo/fake: window.__turboAdvance), so tests stay fast. Sound is synthesized (no files), quiet, honours the Menu > Sound > Effects toggle,
+// and only starts after the first tap (SND.ctx is created by the first pointerdown). Coin fly, count-up, landing ring: juice.js.
+const F1={};
+function f1Ok(){return typeof ANIM!=='undefined'&&ANIM&&!document.hidden&&!window.__turboAdvance&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+function f1Snd(n){try{if(!SND.on||!SND.ctx||SND.ctx.state!=='running')return;const o={type:'triangle'};
+  switch(n){
+  case 'tick':tone(1300+Math.random()*200,.03,{type:'triangle',v:.04});break;
+  case 'palace':[392,494,587,784].forEach((f,k)=>tone(f,.5,{type:'triangle',v:.06,at:k*.07}));break;
+  case 'lose':[392,349,294,247].forEach((f,k)=>tone(f,.35,{type:'sawtooth',v:.05,lp:1100,at:k*.16}));break}}catch(e){}}
+(function(){const s=document.createElement('style');s.textContent=
+ '.f1pt{position:absolute;transform:translate(-50%,-50%);font:800 22px/1 var(--ff-h,system-ui);color:var(--pc,#ffd35a);text-shadow:0 0 3px #2a1206,0 2px 4px #2a1206;pointer-events:none;animation:f1pt .9s ease-out forwards;z-index:3}'+
+ '@keyframes f1pt{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-70%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-190%) scale(1)}}'+
+ '#trk.f1slide{animation:f1slide .5s cubic-bezier(.2,.9,.3,1) both}'+
+ '@keyframes f1slide{0%{opacity:0;transform:translateX(-60px)}100%{opacity:1;transform:none}}'+
+ '#f1conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}'+
+ '@media (prefers-reduced-motion:reduce){.f1pt{display:none}#trk.f1slide{animation:none}#f1conf{display:none}}';
+ document.head.appendChild(s)})();
+function f1Float(at,d,i){const fx=$('#fx');if(!fx)return;const e=document.createElement('div');e.className='f1pt';e.textContent='+'+d;e.style.left=at.x+'px';e.style.top=at.y+'px';
+  try{e.style.setProperty('--pc',PCOL[i])}catch(x){}fx.appendChild(e);setTimeout(()=>e.remove(),950)}
+function f1Anim(prev){if(!f1Ok()||!G||!prev||G.over)return;const cur=snapState();
+  const actor=prev.cur!=null&&prev.cur>=0?prev.cur:cur.cur;const te=cur.act&&cur.act.tile!=null?tileEl(cur.act.tile):null;
+  if(prev.cur!==cur.cur&&cur.cur>=0)juCls(document.getElementById('trk'),'f1slide',520);
+  cur.tot.forEach((t,i)=>{const d=t-(prev.tot[i]||0);if(d<=0)return;
+    if(te&&i===actor){const r=ctr(te.getBoundingClientRect());f1Float({x:r.x,y:r.y-6},d,i)}
+    for(let k=0;k<Math.min(5,d);k++)setTimeout(()=>f1Snd('tick'),60+k*70)});
+  for(let i=0;i<cur.tiles.length;i++){const a=prev.tiles[i],b=cur.tiles[i];if(a&&b&&!a.pal&&b.pal){f1Snd('palace');break}}}
+(function(){if(typeof animate!=='function')return;const o=animate;animate=function(prev){try{f1Anim(prev)}catch(e){console.error(e)}return o.apply(this,arguments)}})();
+// results screen: totals count up, confetti when you won, a low phrase when you lost
+function f1Conf(){const old=document.getElementById('f1conf');if(old)old.remove();const c=document.createElement('canvas');c.id='f1conf';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d');if(!x){c.remove();return}const cols=['#ffd35a','#f4f1ea','#d23a2e','#2f6fd6','#3fa34d','#9a5bd0'];
+  const ps=Array.from({length:110},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.32,vx:(Math.random()-.5)*9,vy:-Math.random()*10-3,r:Math.random()*6,w:5+Math.random()*5,h:3+Math.random()*4,c:cols[Math.floor(Math.random()*cols.length)],s:Math.random()*.3-.15}));
+  const t0=performance.now();const step=t=>{const k=(t-t0)/2600;if(k>=1||!c.isConnected){c.remove();return}x.clearRect(0,0,W,H);x.globalAlpha=Math.min(1,(1-k)*2.5);
+    ps.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});requestAnimationFrame(step)};requestAnimationFrame(step)}
+function f1Over(box){if(!G||!G.over||box.dataset.f1)return;box.dataset.f1='1';const mp=typeof viewP==='function'?viewP():null,won=!!(mp&&G.over.win.includes(mp.i));
+  if(mp&&!won)f1Snd('lose');if(!f1Ok())return;
+  box.querySelectorAll('tr.tot td:not(:first-child)').forEach(td=>{const to=parseInt(td.textContent,10);if(isNaN(to))return;const t0=performance.now(),dur=1000;td.textContent='0';
+    const step=t=>{if(!td.isConnected)return;const k=Math.min(1,(t-t0)/dur);td.textContent=String(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  for(let k=0;k<8;k++)setTimeout(()=>f1Snd('tick'),k*110);if(won)f1Conf()}
+(function(){const m=document.getElementById('modal');if(!m||!window.MutationObserver)return;new MutationObserver(()=>{try{const b=m.querySelector('.mbox.over');if(b)f1Over(b)}catch(e){}}).observe(m,{childList:true,subtree:true})})();
 
 </script><script>
 // ===================== plan the walk in one tap (F3), end-of-game warning, sale note, Shadow star, lesson wrong-tap feedback =====================
@@ -8509,14 +8590,19 @@ function jClasses(){const b=document.body;if(!b)return;b.classList.toggle('jr',J
 function jOnRefresh(){if(!JR.on||!G||!G.jst)return;jTick(jEnv,JR.st);jClasses();jCoach()}
 function jCoach(){let el=document.getElementById('jcoach');const line=document.getElementById('line');if(!line)return;if(!el){el=document.createElement('div');el.id='jcoach';el.setAttribute('aria-live','polite');line.parentNode.insertBefore(el,line)}
   const st=JR.st,nf=jNewFeature(st.id),auto=jAutoNow();
-  const next=G.over?'The game is over.':auto?'Hadiya handles this part for you.':sideToAct()>=0&&P(sideToAct()).human?jNext():'Your rival is playing.';
-  el.innerHTML=`<b>Stage ${st.n}${st.boss?' · Boss':''}</b><span>${esc(jGoalText(st))}${nf&&G.round<=1?' <em>New: '+esc(nf.t)+'</em>':''}</span><i>${esc(next)}</i>`}
+  // one slim chip (the prompt line below already says what to tap); tap it to read the goal and what is new
+  if(!el.dataset.w){el.dataset.w=1;el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',()=>{el.classList.toggle('open');el.setAttribute('aria-expanded',el.classList.contains('open'))})}
+  el.innerHTML=`<b>Stage ${st.n}${st.boss?' · Boss':''}</b><span class="jg">${esc(jGoalText(st))}</span>${auto?'<span class="ja">Hadiya bids for you</span>':''}${nf?'<em>New: '+esc(nf.t)+'</em>':''}<i class="jm" aria-hidden="true">▾</i>`}
 function jNext(){if(G.q)return 'Answer the question.';if(G.phase==='bid')return 'Tap a glowing spot to bid for turn order.';
   return {move:G.move?'Tap a glowing tile to drop the next person.':'Tap a glowing tile to pick up its people.',tribe:'Choose what your tribe does.',tile:'Use the tile you stopped on.',sell:'Sell goods or end your turn.'}[G.step]||'Your move.'}
 // ---------- start a stage ----------
 function jPlay(id){const st=J_STAGES[id-1];if(!st||!jUnlocked(jS(),id))return;JR.on=true;JR.st=st;JR.res=null;JR.hints=jHints(jS());
   UI.fx.length=0;UI.fxSeen=0;resetScene();UI.modal=null;UI.overFor=null;UI.setup.np=st.np;
-  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();refresh()}
+  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
+// the start card of a stage (shown by goalHtml): why the scores do not start at 0, how points are made, when it ends
+function jStoryHtml(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),gift=(st.tw.gift||0)-(st.tw.cut||0),rn=riv.map(p=>esc(p.nm)+' '+p.coins).join(', ');
+  const why=gift>0?`Hadiya lends you ${gift} coins for this trip: you start with ${me.coins}, against ${rn}.`:`You start with ${me.coins} coins, against ${rn}.`;
+  return `<div class="mbox goal jstory"><h2>Story so far</h2><p class="lede">${why} Every coin still in your purse at the end is 1 point, so the stars start there.</p><ul class="goal-l"><li><b>Coins</b> 1 point each</li><li><b>Land</b> claimed tiles score their number, palm +3, palace +5</li><li><b>People, goods, djinns</b> Advisors, Sages, goods sets and djinns add more</li></ul><p class="lede">The game ends after the round in which someone places their last camel.${jLocked('bid')?' This stage, Hadiya bids for turn order for you.':''}</p><div class="acts big"><button class="btn go big" data-ui="goalgo">Start stage ${st.n}</button></div></div>`}
 function jExit(){JR.on=false;JR.st=null;jClasses();const c=document.getElementById('jcoach');if(c)c.remove()}
 function jFinish(){if(JR.res||!G||!G.over||!JR.st)return JR.res;const m=jMetrics(jEnv,JR.st);const stars=jStars(JR.st,m);JR.res=Object.assign(jRecord(jS(),JR.st,stars),{m});jPut();return JR.res}
 // ---------- screens ----------
