@@ -1,14 +1,14 @@
 /* Gloamwar drawers: cards, nations (political track), the Company and the Hunt, the log, region and character info. Menu and rules (gx-help). */
-function openSheet(kind, html) { UI.sheet = kind; UI.sheetAt = Date.now(); var s = $('#sheet'); s.innerHTML = '<h2>' + html.title + '<button class="ib x" type="button" aria-label="Close" onclick="closeSheet()">✕</button></h2>' + html.body; s.classList.add('on'); $('#scrim').classList.add('on'); var app = $('#app'); app.setAttribute('aria-hidden', 'true'); app.inert = true; if (html.wire) html.wire(s); }
+function openSheet(kind, html) { UI.sheet = kind; UI.sheetAt = Date.now(); var s = $('#sheet'); s.className = s.className.replace(/\s*k-\w+/g, '') + ' k-' + kind; s.innerHTML = '<h2>' + html.title + '<button class="ib x" type="button" aria-label="Close" onclick="closeSheet()">✕</button></h2>' + html.body; s.classList.add('on'); $('#scrim').classList.add('on'); var app = $('#app'); app.setAttribute('aria-hidden', 'true'); app.inert = true; if (html.wire) html.wire(s); }
 function closeSheet(ev) { if (ev && ev.type === 'click' && Date.now() - (UI.sheetAt || 0) < 450) return; UI.sheet = null; $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); var app = $('#app'); app.removeAttribute('aria-hidden'); app.inert = false; }
 function refreshSheet() { var k = UI.sheet; if (k === 'cards') openCards(UI.discardMode); else if (k === 'nations') openNations(); else if (k === 'company') openCompany(); else if (k === 'log') openLog(); }
 var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
 var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
-function cardHtml(cid, extra, cls) {
-  var c = CARD[cid], g = c.deck[0] === 'G';
-  return '<div class="card' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '"><div class="ctype">' + TYPE_NAME[c.type] + ' event · ' + (c.deck[1] === 'C' ? 'character deck' : 'strategy deck') + (c.tab ? ' · stays in play' : '') + '</div>' +
-    '<div class="ct">' + ico(TYPE_ICON[c.type], g ? '#6e130d' : '#1f1812', 22) + c.n + '</div><div class="eff">' + c.text + '</div>' +
-    '<div class="cb">In battle: <b>' + c.cb.t + '</b> ' + c.cb.text + ' Goes ' + ordinal(c.cb.i) + '.</div>' + (extra || '') + '</div>';
+function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
+  var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
+  return '<div class="card face' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + (c.tab ? ' · stays' : '') + '</span><span class="cdeck">' + (c.deck[1] === 'C' ? 'Character deck' : 'Strategy deck') + '</span></div>' +
+    '<div class="ct">' + c.n + '</div><div class="cart" aria-hidden="true">' + ico(TYPE_ICON[c.type], g ? '#6e130d' : '#3b2c1e', 54) + '</div><div class="eff">' + c.text + '</div>' +
+    '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
 function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
 function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'cards' }); } catch (e) { }
@@ -16,13 +16,15 @@ function openCards(discard) { try { if (window.TUT && TUT.on) TUT.act({ what: 'c
   if (discard) body += '<p>Your hand holds more than 6 cards. Tap one to discard it.</p>';
   else body += '<p>' + (UI.die != null ? 'Cards your ' + FACE_NAME[G.dice[me][UI.die]] + ' die can play glow red.' : 'Pick a die first to play a card. An Event die plays any card; Character, Army and Muster dice play their own type.') + '</p>';
   var order = G.hand[me].slice().sort(function (a, b) { var pa = ms.some(function (m) { return m.a === 'card' && m.c === a && (UI.die == null || m.i === UI.die); }) ? 0 : 1, pb = ms.some(function (m) { return m.a === 'card' && m.c === b && (UI.die == null || m.i === UI.die); }) ? 0 : 1; return pa - pb; });
+  body += '<div class="cgrid" style="--cols:' + Math.max(1, Math.min(3, G.hand[me].length)) + '">';
   order.forEach(function (cid) {
     var play = ms.filter(function (m) { return m.a === 'card' && m.c === cid && (UI.die == null || m.i === UI.die); })[0], dm = ms.filter(function (m) { return m.t === 'discard' && m.c === cid; })[0];
     var btn = discard && dm ? '<button class="btn red play" type="button" data-d="' + cid + '">Discard</button>' : play && UI.die != null ? '<button class="btn pri play" type="button" data-p="' + cid + '">Play</button>' : '';
     body += cardHtml(cid, btn, play && UI.die != null ? 'can' : (!discard && !cardPre(G, me, CARD[cid]) ? 'no' : ''));
   });
+  body += '</div>';
   if (!G.hand[me].length) body += '<p>No cards in hand.</p>';
-  var tb = G.table.D.concat(G.table.G); if (tb.length) { body += '<h2 style="font-size:1.1rem">In play</h2>'; tb.forEach(function (c) { body += cardHtml(c); }); }
+  var tb = G.table.D.concat(G.table.G); if (tb.length) { body += '<h3 class="sub">In play</h3><div class="cgrid" style="--cols:' + Math.min(3, tb.length) + '">'; tb.forEach(function (c) { body += cardHtml(c); }); body += '</div>'; }
   body += '<p style="color:var(--ink2)">Decks left: your character ' + G.deck[me + 'C'].length + ', strategy ' + G.deck[me + 'S'].length + '. Rival holds ' + G.hand[other(me)].length + ' cards.</p>';
   openSheet('cards', { title: discard ? 'Discard a card' : 'Your cards', body: body, wire: function (s) {
     s.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { var cid = b.dataset.p, m = ms.filter(function (x) { return x.a === 'card' && x.c === cid && x.i === UI.die; })[0]; if (!m || !tutOk({ type: 'tap', what: 'card', c: cid })) return; closeSheet(); apply(m); }; });
