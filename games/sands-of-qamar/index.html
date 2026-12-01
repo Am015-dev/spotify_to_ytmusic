@@ -1133,6 +1133,7 @@ html body #grid .tile .why{position:absolute;left:1px;top:1px;z-index:4;padding:
 .mbox .hero3d canvas.t3d{width:64px!important;height:64px!important;top:-10px!important;right:0!important}
 .mbox .hero3d+h2{padding-right:66px;box-sizing:border-box}
 .mbox.start .hero3d canvas.t3d{top:4px!important;right:6px!important}   /* start: in the sky of the painted banner, well above the title */
+.mbox.start h2{padding-right:64px!important;box-sizing:border-box;overflow-wrap:normal}   /* phone 360-430: the title wraps whole beside the lamp, never under it */
 /* F3: readable numbers (phone >= 14 px, PC >= 16 px), status lines wrap instead of cutting off, the planned path, the djinn drawer */
 html body #bd #grid .tile .tv{font-size:15px!important;min-width:22px;height:22px;line-height:22px!important}
 html body #grid .tile .ms .mg b{font-size:14px!important}
@@ -1403,6 +1404,7 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html.land body .gx-bar .gx-ibtn>span{display:inline!important;font:700 14px/1 var(--gx-body,system-ui);color:#fff6dc}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
+@media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
 @media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
@@ -1419,6 +1421,7 @@ html.bidmin:not(.land) body #bd .bidt,html.bidmin:not(.land) body #bd .bidt:has(
 html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bidt .sp-b{min-height:40px!important;height:40px!important}
 html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
 .gxh-card .gxh-rx{white-space:pre-line}
+@media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -6859,7 +6862,7 @@ function paintIcons(root){for(const e of (root||document).querySelectorAll('[dat
 function soundBtns(){const a=document.getElementById('sndbtn'),b=document.getElementById('musbtn');const on=typeof SND==='undefined'||SND.on,mu=typeof SND!=='undefined'&&SND.music;
   if(a){a.innerHTML=ICON(on?'snd':'sndoff');a.setAttribute('aria-pressed',on?'true':'false')}if(b){b.innerHTML=ICON(mu?'mus':'musoff');b.setAttribute('aria-pressed',mu?'true':'false')}if(GX.open==='setd')renderSettings()}
 function hueOf(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h}
-function cardArt(kind,name,o){o=o||{};if(o.img&&typeof PAINT_ON!=='undefined'&&PAINT_ON)return `<img class="ca ci ${o.fit||'cv'}" src="media/${o.img}.webp" alt="" loading="lazy" draggable="false">`;const h=o.hue!=null?o.hue:hueOf(name);const id='ca'+Math.abs(hueOf(name+kind))+kind.length;let fg='';
+function cardArt(kind,name,o){o=o||{};if(o.img&&typeof PAINT_ON!=='undefined'&&PAINT_ON)return `<img class="ca ci ${o.fit||'cv'}" src="media/${o.img}.webp" alt="" decoding="async" draggable="false">`;const h=o.hue!=null?o.hue:hueOf(name);const id='ca'+Math.abs(hueOf(name+kind))+kind.length;let fg='';
   if(kind==='djinn')fg=`<path d="M22 58c6 5 16 7 28 7 11 0 17-4 20-9l9-6h-9c-3-6-10-8-19-8-9 0-20 3-29 16z" fill="#e9b24a" stroke="#6b3d10" stroke-width="1.5"/><path d="M50 42c-6-5 3-9 0-15-3-6 6-10 3-16" fill="none" stroke="hsl(${h},70%,85%)" stroke-width="4" stroke-linecap="round" opacity=".9"/><circle cx="53" cy="12" r="6" fill="hsl(${h},70%,80%)"/>`;
   else if(kind==='tribe')fg=`<path d="M40 70h20l-2-4c-3-2-4-8-4-16l4-2-3-2c4-2 6-6 6-10a11 11 0 0 0-22 0c0 4 2 8 6 10l-3 2 4 2c0 8-1 14-4 16z" fill="${o.col}" stroke="rgba(0,0,0,.45)" stroke-width="1.5"/><ellipse cx="46" cy="30" rx="3" ry="4" fill="rgba(255,255,255,.4)"/>`;
   else if(kind==='tile')fg=`<rect x="26" y="22" width="48" height="48" rx="6" fill="${o.blue?'#2d5f9f':'#b34a2a'}"/><rect x="31" y="27" width="38" height="38" rx="4" fill="#ecc996"/><rect x="33" y="54" width="34" height="8" rx="4" fill="#f6e7c6"/>${o.v?`<circle cx="36" cy="58" r="6" fill="${o.blue?'#1b3a66':'#7a2d17'}"/>`:''}`;
