@@ -131,7 +131,9 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
   markNext();
-  $('#recent').innerHTML = '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn'; }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
+  var me2 = UI.side, gD = me2 === 'D', bar = function (t, v, mx) { return '<div class="gl"><span>' + t + '</span><b>' + v + '/' + mx + '</b><em><u style="width:' + Math.min(100, v / mx * 100).toFixed(0) + '%"></u></em></div>'; };
+  $('#recent').innerHTML = '<h4>Your goal</h4>' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) : bar('Taint on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G))
+    + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
 }
 /* the ONE next action: the same AI.move the hint bulb and the computer use, mapped to the die / button / region to tap */
 function nextMove() {
@@ -156,7 +158,9 @@ function nextSel(m) {
 }
 function markNext() {
   document.querySelectorAll('.next').forEach(function (e) { e.classList.remove('next'); });
-  var sel = nextSel(nextMove()), e = sel && document.querySelector(sel); if (e) e.classList.add('next');
+  var e = null; if (UI.mode === 'lesson') { try { e = window.GWLESSONS && GWLESSONS.target(); } catch (x) { } }   // a lesson rings its own one target
+  else { var sel = nextSel(nextMove()); e = sel && document.querySelector(sel); }
+  if (e && e.classList) e.classList.add('next');
 }
 function renderDice(ms) {
   var me = UI.side, them = other(me), d = $('#mydice'); d.innerHTML = '';

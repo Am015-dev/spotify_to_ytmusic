@@ -97,7 +97,7 @@
     var phone = innerWidth < 600;
     GXST.init({ game: 'gloamwar', scenarios: lessons, keepClear: ['#tbar', '#zoomb', '#dock', '#mydice', '#acts'], settled: function () { return !!G && !UI.hold && !G.win && sideToAct(G) === 'D'; },
       qParent: '#hudL', phoneSlot: { before: '#dock', after: '#tbar' } });
-    window.GWLESSONS = { first: function () { $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.start(lessons[0].id); }, open: function () { try { TUT.stop(); } catch (e) { } if (!G) startGame({ side: UI.side, level: UI.level, noGoal: true }); $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.picker(); } };
+    window.GWLESSONS = { target: function () { var st = GXST.state(), l = st && st.phase === 'play' && lessons.filter(function (x) { return x.id === st.id; })[0], h = l && l.hints && l.hints.filter(function (x) { return x && x.target; }).pop(); try { return h ? h.target() : null; } catch (e) { return null; } }, first: function () { $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.start(lessons[0].id); }, open: function () { try { TUT.stop(); } catch (e) { } if (!G) startGame({ side: UI.side, level: UI.level, noGoal: true }); $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.picker(); } };
     // every old entry point opens the lesson picker
     TUT.lessons = function () { window.GWLESSONS.open(); }; startTutorial = function () { window.GWLESSONS.open(); };
     /* phone portrait: the map and dock fill the screen, so a lesson starts as the one-line goal chip (tap it for Hint and Restart) */
