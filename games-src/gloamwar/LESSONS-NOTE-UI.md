@@ -11,3 +11,12 @@
 - Deploy: no build-all slug; copy gloamwar.html to games/gloamwar/index.html, run scripts/stamp-copyright.py.
 - Open: scenarios 'menu' fails at all sizes, as on the old live page (pannable-map labels cut at the edge, settings drawer over the title).
   lessons-test.js fails on the PC picker before and after this round. Quick gauntlet (4 games) gave Gloam 4/4: engine untouched here, re-run 40.
+
+# Game2 round (1 Dec 2026): map reads at once
+- Map (mapview.js MV.paint/setTarget/edge): regions in side colour (Dawn blue, Gloam red, neutral muted), only strongholds/cities/step names,
+  the coach's region (COACH.get().pr, also for die steps) pulses gold and the rest dims (soft dim when the tap target is a die); phone auto-zooms to it.
+- Dice: light tiles, coloured icon + one word (FACE_WORD in ui.js), tip toast on the first tap of each face (localStorage gw-tip-<f>).
+- PC panel: large choices, goal bars beside a live mini-map (miniMap() in ui.js, tap pans), six last moves. PC sheets and menu are centred windows.
+- First battle (B.luck, set in ui.js apply() only): player dice all hit, rival at most one; coach rings only press-on choices. coach-test asserts it is won.
+- Coach rings an open sheet's close button when the sheet hides the target; no ring/bubble over menu or rules.
+- Scenarios: every gw-* opens its own window (scn.js), new gw-menu. Shared `menu` still fails on phone: one army number cut at the pan edge.
