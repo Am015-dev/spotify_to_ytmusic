@@ -58,7 +58,7 @@ function mapStatic() {
     var y = r.set ? c[1] + (r.set === 'strong' ? 50 : 44) : r.y + 34;
     h.push('<text class="mlbl' + (major ? '' : ' minor') + '" data-rid="' + r.id + '" data-set="' + (r.set || '') + '" style="--b:' + fs + '" data-x="' + (r.set ? c[0] : r.x) + '" x="' + (r.set ? c[0] : r.x) + '" y="' + y + '" font-size="' + fs + '" text-anchor="middle">' + r.n + '</text>');
   });
-  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#9cc2dc" opacity=".8"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">The Pale Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Bitter Mere</text></g>');
+  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">The Pale Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Bitter Mere</text></g>');
   return h.join('');
 }
 function roadPts() { return [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938], KILN]; }
@@ -155,9 +155,14 @@ MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || 
 MV.apply = function () { var m = document.getElementById('map'); if (!m) return; m.style.transform = 'translate(' + MV.tx.toFixed(1) + 'px,' + MV.ty.toFixed(1) + 'px) scale(' + MV.k.toFixed(4) + ')'; var b = document.getElementById('board'); if (b) b.classList.toggle('zoomed-out', MV.k < 0.62);
   var k = MV.k; m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', Math.min(2, Math.max(1, 15 / (31 * k))).toFixed(3)); m.style.setProperty('--tc', Math.min(2.4, Math.max(1, 14 / (17 * k))).toFixed(3));
   if (MV._lk !== MV.k) { MV._lk = MV.k; MV.labels(); }
+  if (!MV._ef) MV._ef = requestAnimationFrame(function () { MV._ef = 0; MV.edge(); });
   if (window.closeRCard && !MV.keepCard) closeRCard(); };
 MV.inset = function () { return { t: 0, b: 0 }; };   // HUD v4: no banner floats over the map any more
 MV.clamp = function () { var b = document.getElementById('board'), W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W); var mw = MAPW * MV.k, mh = MAPH * MV.k, Hi = H - ins.t - ins.b; MV.tx = mw <= W ? (W - mw) / 2 : Math.min(0, Math.max(W - mw, MV.tx)); MV.ty = mh <= Hi ? ins.t + (Hi - mh) / 2 : Math.min(ins.t, Math.max(H - ins.b - mh, MV.ty)); };
+MV.edge = function () {   // a place name the pan pushes half off the board is hidden until it is back in view (no names cut by the screen edge)
+  var b = document.getElementById('board'); if (!b) return; var R = b.getBoundingClientRect(), L = Math.max(R.left, 0), T = Math.max(R.top, 0), Rr = Math.min(R.right, innerWidth), Bb = Math.min(R.bottom, innerHeight);
+  document.querySelectorAll('#map text.mlbl:not(.hid)').forEach(function (t) { t.classList.remove('edge'); var q = t.getBoundingClientRect(); if (q.width && (q.left < L + 2 || q.right > Rr - 2 || q.top < T + 2 || q.bottom > Bb - 2)) t.classList.add('edge'); });
+};
 MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min(W / MAPW, Hi / MAPH) * 0.98; MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
 // region labels: clamp inside the map, and hide any label whose box lies within 64 map units of a token centre
 MV.labels = function () {

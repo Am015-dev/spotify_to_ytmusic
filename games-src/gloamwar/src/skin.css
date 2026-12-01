@@ -116,3 +116,8 @@ body{background:var(--wood)}
 #map.dimmed.soft .rg:not(.rkeep){opacity:.72}
 @media (min-width:1000px){.mm{width:140px;height:196px;flex-basis:140px}}
 @media (min-width:1000px){#dock>*{flex-shrink:0}#dock #recent{flex:1 1 auto;flex-shrink:1;min-height:150px;overflow:auto}#dock #acts{overflow:visible}}
+/* PC: cards / nations / Company open as a centred window over the map (not a strip half over the board) */
+@media (min-width:1000px){.sheet{left:calc((100vw - 360px) / 2)!important;right:auto!important;top:70px!important;bottom:10px!important;width:min(880px,calc(100vw - 400px))!important;max-height:none!important;border-radius:14px!important;transform:translateX(-50%)!important}
+ .sheet:not(.on){transform:translate(-50%,calc(100% + 40px))!important}}
+#map text.mlbl.edge{visibility:hidden}
+@media (min-width:1000px){#dock .act b{font-size:17px!important}#dock .act{padding:12px 16px!important}}
