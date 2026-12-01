@@ -16,7 +16,7 @@ MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins 
 DSK = os.path.join(D, 'art', 'desk')   # PC desk backdrop: painted tavern table + stone slab (Doorkick Dungeon set, shelf-owned)
 art += 'window.WD_DESK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DSK, f)) for f in sorted(os.listdir(DSK)) if f.endswith('.webp')}) + ';\n'
 art += 'window.WD_MAP=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(MAPD, f)) for f in sorted(os.listdir(MAPD)) if f.endswith('.webp')}) + ';\n'
-fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield'))
+fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield', 'sfx', 'feel'))
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
        'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'),
