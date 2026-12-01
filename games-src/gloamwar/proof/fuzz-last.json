@@ -1,0 +1,62 @@
+{
+ "n": 2000,
+ "failures": 7,
+ "moves": 881514,
+ "by": {
+  "D:normal G:easy": {
+   "n": 200,
+   "D": 121,
+   "G": 79,
+   "none": 0
+  },
+  "D:hard G:easy": {
+   "n": 200,
+   "D": 98,
+   "G": 101,
+   "none": 1
+  },
+  "D:easy G:normal": {
+   "n": 200,
+   "D": 113,
+   "G": 86,
+   "none": 1
+  },
+  "D:normal G:normal": {
+   "n": 200,
+   "D": 126,
+   "G": 74,
+   "none": 0
+  },
+  "D:hard G:normal": {
+   "n": 200,
+   "D": 109,
+   "G": 90,
+   "none": 1
+  },
+  "D:easy G:hard": {
+   "n": 200,
+   "D": 120,
+   "G": 78,
+   "none": 2
+  },
+  "D:normal G:hard": {
+   "n": 200,
+   "D": 121,
+   "G": 78,
+   "none": 1
+  },
+  "D:hard G:hard": {
+   "n": 200,
+   "D": 103,
+   "G": 93,
+   "none": 4
+  },
+  "D:easy G:easy": {
+   "n": 200,
+   "D": 115,
+   "G": 83,
+   "none": 2
+  }
+ },
+ "at": "2026-12-01T22:36:10.880Z"
+}
