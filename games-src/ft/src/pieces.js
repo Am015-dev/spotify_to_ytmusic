@@ -5,16 +5,16 @@ function ptPlace(){const g=$('#grid');if(!g||!G)return;g.classList.toggle('ptr',
   for(const e of g.querySelectorAll('.tile[data-tile]')){const i=+e.dataset.tile;if(PT.tr){e.style.gridColumn=(Math.floor(i/G.W)+1);e.style.gridRow=(i%G.W+1)}else{e.style.gridColumn='';e.style.gridRow=''}}}
 (function(){const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);ptPlace();return r}})();
 function ptCell(bw,bh,W,H,gap){let cw=Math.floor((bw-(W-1)*gap)/W),ch=Math.floor((bh-(H-1)*gap)/H);ch=Math.min(ch,Math.round(cw*1.45));cw=Math.min(cw,Math.round(ch*1.35));return [cw,ch]}
-function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const bw=gw.clientWidth,bh=gw.clientHeight;if(bw<20||bh<20)return;
+function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=getComputedStyle(gw),bw=gw.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),bh=gw.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);if(bw<20||bh<20)return;
   const gap=bw>=900?6:4,a=ptCell(bw,bh,G.W,G.H,gap),b=ptCell(bw,bh,G.H,G.W,gap);
   const sc=c=>Math.min(c[0],c[1]*1.1)*1000+c[0]*c[1]/100;   // the narrow side decides how big the pieces can be
   const tr=G.W!==G.H&&sc(b)>sc(a)*1.04;if(tr!==PT.tr){PT.tr=tr;ptPlace()}
   const [cw,ch]=tr?b:a,W=tr?G.H:G.W,H=tr?G.W:G.H;
   g.style.gap=gap+'px';g.style.width=(cw*W+(W-1)*gap)+'px';g.style.height=(ch*H+(H-1)*gap)+'px';
   const cl=(v,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,v)));const T=innerWidth>=1024?16:13;   // board text floor (UI-BAR 1)
-  const tth=cl(ch*.24,22,36),tnh=cl(ch*.17,T+5,26),mid=ch-tth-tnh;
-  const ph=cl(Math.min(mid/2-1,cw*.36),18,46);   // pawn height in px
-  const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
+  const tth=cl(ch*.21,22,36),tnh=cl(ch*.17,T+5,26),up=ch<84?8:0,mid=ch-tth-tnh+up;   // short tiles: the people band reaches up between the camel and the value
+  const ph=cl(Math.min(ch<84?mid-2:mid*.56,cw*.36),18,52);   // short tiles: one row of bigger pawns   // pawn height in px
+  const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   for(const k in S)g.style.setProperty(k,S[k]);
   // a crowded tile draws its pawns smaller rather than spilling out of the box
@@ -50,10 +50,10 @@ function ptLegHtml(){const tr=PT_TRIBES.filter(c=>c!=='artisan'||(G&&G.ex&&G.ex.
    `<li><i class="pl-tok cam"><img src="media/icon-camel.webp" alt=""></i><b>Camel</b><span>A claimed tile; the ring is the owner's colour.</span></li>`+
    `<li><i class="pl-tok"><img src="media/token-palm.webp" alt=""></i><b>Palm</b><span>+3 at the end for the tile's owner.</span></li>`+
    `<li><i class="pl-tok"><img src="media/token-palace.webp" alt=""></i><b>Palace</b><span>+5 at the end for the tile's owner.</span></li></ul><p class="pl-tip">Hold a tile (or right-click it) to read it.</p></div>`}
-function ptLeg(){ptLegClose();const w=document.createElement('div');w.id='pleg';w.innerHTML=ptLegHtml();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('.pl-x'))ptLegClose()})}
+function ptLeg(auto){ptLegClose();const w=document.createElement('div');w.id='pleg';if(auto)w.className='auto';w.innerHTML=ptLegHtml();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('.pl-x'))ptLegClose()})}
 function ptLegClose(){const w=$('#pleg');if(w)w.remove()}
 document.addEventListener('pointerdown',e=>{const w=$('#pleg');if(w&&!w.contains(e.target)&&!(e.target.closest&&e.target.closest('#plegb')))ptLegClose()},true);
 function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b){b=document.createElement('button');b.id='plegb';b.type='button';b.className='plegb';b.textContent='i';b.setAttribute('aria-label','Who is who: pieces and tokens');b.title='Who is who';b.addEventListener('click',e=>{e.stopPropagation();$('#pleg')?ptLegClose():ptLeg()})}
   if(b.parentNode!==l)l.appendChild(b);
-  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg()}}
+  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg(1)}}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{ptLegBtn()}catch(e){}return r}})();

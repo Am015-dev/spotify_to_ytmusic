@@ -25,12 +25,12 @@ html body #bd #grid .tile .tn{position:absolute!important;left:0!important;right
   letter-spacing:0!important;text-align:center!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis!important;max-width:none!important;z-index:5}
 html body #bd #grid .tile.blue .tn{background:rgba(238,245,250,.97)!important}
 /* people: stacks in the middle band */
-html body #bd #grid .tile .ms{position:absolute!important;left:2px!important;right:2px!important;top:var(--tth)!important;bottom:var(--tnh)!important;padding:0 0 1px!important;margin:0;display:flex!important;flex-wrap:wrap;justify-content:center!important;align-content:center!important;align-items:flex-end;gap:2px 9px!important;overflow:visible!important;z-index:4}
+html body #bd #grid .tile .ms{position:absolute!important;left:2px!important;right:2px!important;top:var(--mst,var(--tth))!important;bottom:var(--tnh)!important;padding:0 0 1px!important;margin:0;display:flex!important;flex-wrap:wrap;justify-content:center!important;align-content:center!important;align-items:flex-end;gap:2px 7px!important;overflow:visible!important;z-index:4}
 html body #bd #grid .tile .ms .mg{position:relative;display:inline-flex!important;align-items:flex-end;height:auto!important;padding:0 2px 0 0!important;gap:0!important;background:none!important;box-shadow:none!important;border-radius:0}
 html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filter:drop-shadow(0 1.5px 1px rgba(25,12,4,.8))!important}
 html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
-html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .84)!important}
-html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .7)!important}
+html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
+html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
 html body #bd #grid .tile .ms .mg b{position:absolute!important;right:-10px!important;bottom:-1px!important;top:auto!important;left:auto!important;min-width:calc(var(--pbf) + 7px);height:calc(var(--pbf) + 6px);box-sizing:border-box;padding:0 3px!important;border-radius:99px;
   background:#2a1608!important;border:1.5px solid #fff3d0!important;color:#fff!important;font:900 var(--pbf)/calc(var(--pbf) + 3px) var(--ff-b,system-ui)!important;font-size:var(--pbf)!important;letter-spacing:0!important;text-align:center;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 html body #bd #grid .tile .ms>.mp.h{margin:0 1px;transform:translateY(-3px)}
@@ -82,3 +82,32 @@ html.sk-pl body #bd #grid .tile.blk::before,html body #bd #grid .tile.blk::befor
 .plegb::after{content:'';position:absolute;inset:-8px}
 @media (min-width:1024px){.plegb{width:34px;height:34px;font-size:19px;line-height:30px}}
 @media (min-width:1024px){.ti-ppl li span,.pl-card li span,.ti-card p,.pl-tip{font-size:16px}.ti-card,.pl-card{width:min(420px,100%)}#pleg{width:420px}}
+
+/* ---------- PC: the board is the hero on a cloth table; players left, market right, prompt + actions under the board ---------- */
+@media (min-width:900px){
+ html.land body #bd.gx-board,html.land body.jr #bd.gx-board{display:grid!important;grid-template-columns:minmax(220px,20%) minmax(0,1fr) minmax(240px,22%)!important;
+  grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto!important;column-gap:14px!important;row-gap:8px!important;padding:8px 12px 8px!important;box-sizing:border-box;
+  grid-template-areas:"seats gw mkt" "trk gw mkt" "trk2 gw mkt" "jc gw mkt" "bidt gw mkt" "mine line what" "mine acts cleg"!important}
+ html.land body #bd #seats{grid-area:seats!important;display:flex!important;flex-direction:column;gap:8px;align-self:start;width:auto!important}
+ html.land body #bd #seats .sch{flex:0 0 auto}
+ html.land body #bd #trk{grid-area:trk!important}html.land body #bd #trk2{grid-area:trk2!important}
+ html.land body #bd #jcoach{grid-area:jc!important;align-self:start}
+ html.land body #bd #whatbtn{grid-area:what!important;justify-self:stretch}
+ html.land body #bd #gw{grid-area:gw!important;align-self:stretch;justify-self:stretch;min-height:0;min-width:0;padding:12px;border-radius:18px;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 40%,#7a2f22 0%,#5a2018 55%,#3a140f 100%);box-shadow:inset 0 0 0 3px #c99a4a,inset 0 0 0 7px #4a1a10,inset 0 0 40px rgba(0,0,0,.55),0 6px 18px rgba(20,8,2,.55)}
+ html.land body #bd #line{grid-area:line!important;justify-self:center;align-self:center;width:auto!important;max-width:100%;font-size:18px!important;min-height:44px;display:flex!important;align-items:center;justify-content:center;gap:8px}
+ html.land body #bd #acts,html.land body:not(.lesson) #bd #acts{grid-area:acts!important;grid-row:7/8!important;grid-column:2/3!important;margin-top:0!important;position:static!important;transform:none!important;inset:auto!important;justify-self:center;align-self:start;width:auto!important;max-width:100%;display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}
+ html.land body #bd #mkt{grid-area:mkt!important;align-self:start;overflow:auto;max-height:100%}
+ html.land body #bd #mine{grid-area:mine!important;align-self:start;overflow:auto;max-height:100%}
+ html.land.m-bid body:not(.lesson) #bd #acts{grid-row:5/6!important;grid-column:1/2!important;justify-self:stretch;align-self:start}
+ html.land body #bd #cleg{grid-area:cleg!important;align-self:start}
+ #pleg{left:auto;right:12px;transform:none;top:calc(var(--vvt,0px) + 64px);width:min(22vw,400px)}
+}
+/* shown by itself (Journey stage 1): never in the way - taps go through to the board and close it; on phones a compact strip above the dock */
+#pleg.auto{pointer-events:none}#pleg.auto .pl-x{display:none}
+@media (max-width:899px){#pleg.auto{top:auto;bottom:calc(var(--dockh,64px) + env(safe-area-inset-bottom,0px) + 6px)}
+ #pleg.auto .pl-card{padding:6px 10px 8px;max-height:none}#pleg.auto h3{margin:2px 0 4px;font-size:16px}
+ #pleg.auto ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px 6px}#pleg.auto li{grid-template-columns:30px minmax(0,1fr);column-gap:4px}
+ #pleg.auto li span{display:none}#pleg.auto li b{font-size:14px}#pleg.auto .mp.lg{--ms:22px!important}#pleg.auto .pl-tok{width:24px;height:24px}
+ #pleg.auto .pl-tip{margin-top:4px;font-size:13px}}
+@media (max-width:899px){html body #bd #line{position:relative;padding-left:40px!important}html body #bd #line .plegb{position:absolute;left:6px;top:50%;margin:-15px 0 0}}
