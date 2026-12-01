@@ -1382,14 +1382,15 @@ html.sk-pl body #bd #grid .tile.blk::before,html body #bd #grid .tile.blk::befor
  html.land body #bd #cleg{grid-area:cleg!important;align-self:start}
  #pleg{left:auto;right:12px;transform:none;top:calc(var(--vvt,0px) + 64px);width:min(22vw,400px)}
 }
-/* shown by itself (Journey stage 1): never in the way - taps go through to the board and close it; on phones a compact strip above the dock */
-#pleg.auto{pointer-events:none}#pleg.auto .pl-x{display:none}
-@media (max-width:899px){#pleg.auto{top:auto;bottom:calc(var(--dockh,64px) + env(safe-area-inset-bottom,0px) + 6px)}
- #pleg.auto .pl-card{padding:6px 10px 8px;max-height:none}#pleg.auto h3{margin:2px 0 4px;font-size:16px}
- #pleg.auto ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px 6px}#pleg.auto li{grid-template-columns:30px minmax(0,1fr);column-gap:4px}
- #pleg.auto li span{display:none}#pleg.auto li b{font-size:14px}#pleg.auto .mp.lg{--ms:22px!important}#pleg.auto .pl-tok{width:24px;height:24px}
- #pleg.auto .pl-tip{margin-top:4px;font-size:13px}}
+/* Journey stage 1: PC opens the card once with its own close button (tap outside closes); phones only pulse the 'i' chip, so tiles are never covered */
+.plegb.pulse{animation:plegp 1.1s ease-in-out 4}@keyframes plegp{50%{box-shadow:0 0 0 7px rgba(255,200,80,.6)}}
 @media (max-width:899px){html body #bd #line{position:relative;padding-left:40px!important}html body #bd #line .plegb{position:absolute;left:6px;top:50%;margin:-15px 0 0}}
+/* polish1 (PC): top-right buttons are light-on-solid plates with a text label, not dark icons on the ornament */
+@media (min-width:701px){html body .gx-bar .gx-ibtn{border-image:none!important;border:2px solid #e8c27a;border-radius:10px;background:#2a1608;color:#fff6dc;flex-direction:row;gap:6px;min-height:40px;padding:2px 10px}
+ html.land body .gx-bar .gx-ibtn>span{display:inline!important;font:700 14px/1 var(--gx-body,system-ui);color:#fff6dc}
+ html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
+ html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
+@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -8552,7 +8553,7 @@ document.addEventListener('DOMContentLoaded',jSkin);
 </script>
 <script>
 // ---------- Table pieces (owner, 1 Dec: "I cannot read and follow the game"): people as stacks with a count, the board turned for the biggest tiles, sizes for every token, tile info card, the tribe legend ----------
-const PT={tr:false,lp:null,eat:0,legSeen:{}};
+const PT={tr:false,lp:null,eat:0,legSeen:{}};try{if(localStorage.getItem('soq_pleg1'))PT.legSeen[1]=1}catch(e){}
 // turn the board (columns <-> rows) when that gives bigger tiles; neighbours stay neighbours
 function ptPlace(){const g=$('#grid');if(!g||!G)return;g.classList.toggle('ptr',PT.tr);g.style.setProperty('--W',PT.tr?G.H:G.W);g.style.setProperty('--H',PT.tr?G.W:G.H);
   for(const e of g.querySelectorAll('.tile[data-tile]')){const i=+e.dataset.tile;if(PT.tr){e.style.gridColumn=(Math.floor(i/G.W)+1);e.style.gridRow=(i%G.W+1)}else{e.style.gridColumn='';e.style.gridRow=''}}}
@@ -8608,7 +8609,7 @@ function ptLegClose(){const w=$('#pleg');if(w)w.remove()}
 document.addEventListener('pointerdown',e=>{const w=$('#pleg');if(w&&!w.contains(e.target)&&!(e.target.closest&&e.target.closest('#plegb')))ptLegClose()},true);
 function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b){b=document.createElement('button');b.id='plegb';b.type='button';b.className='plegb';b.textContent='i';b.setAttribute('aria-label','Who is who: pieces and tokens');b.title='Who is who';b.addEventListener('click',e=>{e.stopPropagation();$('#pleg')?ptLegClose():ptLeg()})}
   if(b.parentNode!==l)l.appendChild(b);
-  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg(1)}}
+  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;try{localStorage.setItem('soq_pleg1','1')}catch(e){}if(innerWidth<900)b.classList.add('pulse');else ptLeg(1)}}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{ptLegBtn()}catch(e){}return r}})();
 
 </script>
