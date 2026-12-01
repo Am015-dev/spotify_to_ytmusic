@@ -12,11 +12,11 @@ window.WD_STORY = (function () {
       unlit: { n: 'The Unlit', art: 'dread', role: 'The dark under the abbey' }
     },
     intro: [
-      { art: 'title', l: ['Under the town of Wickdeep burns the Deep Flame.', 'For three hundred years it kept the dark below.'] },
-      { art: 'tentacles', l: ['Then the abbey bells rang with no one to ring them.', 'The tide came up the cellar stairs. The candles began to die.'] },
-      { art: 'dread', l: ['Something old woke in the cold. They call it the Unlit.', 'Every flame it eats makes it stronger.'] },
-      { art: 'wizard', l: ['Keeper Tallis lit four lanterns from the last of the Flame', 'and gave them to four strangers who were brave or broke enough.'] },
-      { art: 'warrior', l: ['A knight, a bellringer, a ratcatcher and a lamplighter.', 'Carry the light down. Bring the Flame back.'] }
+      { art: 'title', bg: '--wd-title', l: ['Under the town of Wickdeep burns the Deep Flame.', 'For three hundred years it kept the dark below.'] },
+      { art: 'tentacles', bg: '--table-vault-stone', l: ['Then the abbey bells rang with no one to ring them.', 'The tide came up the cellar stairs. The candles began to die.'] },
+      { art: 'dread', bg: '--wd-end-lose', l: ['Something old woke in the cold. They call it the Unlit.', 'Every flame it eats makes it stronger.'] },
+      { art: 'wizard', bg: '--table-tavern', l: ['Keeper Tallis lit four lanterns from the last of the Flame', 'and gave them to four strangers who were brave or broke enough.'] },
+      { art: 'warrior', bg: '--wd-end-win', l: ['A knight, a bellringer, a ratcatcher and a lamplighter.', 'Carry the light down. Bring the Flame back.'] }
     ],
     acts: {
       1: { place: 'The Cellars', l: 'Wax, rats and smugglers under the old abbey.' },
@@ -78,8 +78,8 @@ window.WD_STORY = (function () {
     },
     ending: [
       { art: 'end-win', l: ['The Deep Flame burns again under Wickdeep.', 'The tide sleeps. The bells ring only when someone rings them.'] },
-      { art: 'wizard', l: ['Keeper Tallis trims the great wick and smiles.', '"Lanterns are for carrying. Keep yours lit."'] },
-      { art: 'warrior', l: ['Four strangers came down with borrowed light.', 'They walk out as the keepers of the deep.'] }
+      { art: 'wizard', bg: '--table-tavern', l: ['Keeper Tallis trims the great wick and smiles.', '"Lanterns are for carrying. Keep yours lit."'] },
+      { art: 'warrior', bg: '--wd-end-win', l: ['Four strangers came down with borrowed light.', 'They walk out as the keepers of the deep.'] }
     ],
     defaults: { brief: { s: 'tallis', l: ['The dark is thick here. Keep your lanterns close.'] }, door: 'A door opens. The dark goes on.', outro: { s: 'tallis', l: ['Another room won back from the dark.'] } }
   };

@@ -50,6 +50,19 @@
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
+  // fixall states: two cards picked, first keyword tip, title, rules glossary
+  GXS.add({ id: 'wd-picked', name: 'Two cards picked', ask: 'After picking 2 cards, do art and board stay big?', seed: 5, when: booted,
+    setup: function () { fresh(1); var f = G.figs[0]; UI.sel[f.id] = f.hand.slice(0, 2); WDUI.refresh(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#readybtn.ready', name: 'Go lit' }, { kind: 'fn', name: 'board >= 40% of screen', fn: function () { return $('board').getBoundingClientRect().height >= innerHeight * 0.4 || 'board ' + Math.round($('board').getBoundingClientRect().height); } }] });
+  GXS.add({ id: 'wd-tip', name: 'Keyword tip', ask: 'Does a new word explain itself?', seed: 5, when: booted,
+    setup: function () { window.WD_KWTEST = 1; localStorage.removeItem('wd-kw-seen'); fresh(1); return new Promise(function (r) { setTimeout(r, 1600); }); },
+    checks: [{ kind: 'visible', sel: '.kwtip', name: 'keyword tip' }] });
+  GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one Start button?', seed: 1, when: booted,
+    setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'fn', name: 'one button', fn: function () { return document.querySelectorAll('#start .menu .btn, #start .menu button').length === 1 || 'more buttons'; } }] });
+  GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
+    setup: function () { fresh(1); GX.show('rulesd'); return calm(); },
+    checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
   // story + table presentation states (ui9, ui10)
   GXS.add({ id: 'wd-intro', name: 'Story intro', ask: 'Does the intro tell the story?', seed: 1, when: booted,
     setup: function () { WDUI.showTitle(); WD_STORYUI.intro(); return calm(); },
