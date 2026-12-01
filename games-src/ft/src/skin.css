@@ -345,3 +345,31 @@ html body #bd .bidt .spot.shut{opacity:1!important;filter:grayscale(.85) brightn
  html body .gx-bar .gxst-q,html body .gxh-card button,html body .gxh-pics .gxh-ar,html body .gxh-pics figcaption,html body .gxc-scene .gxc-sc-title,html body .gxc-row .gxc-btn{font-size:16px!important}
 }
 @media (max-width:640px){html body .gxst-q.gxst-qfix{display:none!important}}   /* W759: lessons.js keeps Lessons off the 5-button phone bar (Menu > Learn to play); the shell's fallback pill must not float over the coins */
+/* Owner 01:00 (phone): board + dock; Bid / Market / Djinns live in windows (score.js winSync). Phone portrait only. */
+#whead,#dock{display:none}
+html:not(.land) body #bd #gw{order:0}html:not(.land) body #bd #cleg{order:1}html:not(.land) body #bd #whead{order:2}html:not(.land) body #bd #mkt{order:3}html:not(.land) body #bd #mine{order:4}html:not(.land) body #bd #acts{order:5}
+html:not(.land) body #bd #dock{order:6;display:flex;gap:4px;flex:0 0 auto}
+#dock button{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;border-radius:12px;border:2px solid #8a5a1e;background:linear-gradient(#fff7e2,#efd9a8);color:#3d2010;font:800 13px/1.1 var(--ff-b,system-ui);cursor:pointer}
+#dock button .pic{width:22px;height:22px;object-fit:contain}
+#dock button[aria-pressed="true"]{background:linear-gradient(#ffe6a6,#e9b955);border-color:#5a3410}
+#dock button.need{border-color:#1f6a2a;box-shadow:0 0 0 3px rgba(31,106,42,.4)}
+html:not(.land) body #bd #mkt{display:none!important}
+html.w-mkt:not(.land) body #bd #mkt,html.w-dj:not(.land) body #bd #mkt{display:flex!important;max-height:42dvh;overflow-y:auto;background:#fff4dc;border:2px solid #8a5a1e;border-top:0;border-radius:0 0 12px 12px;padding:6px;box-sizing:border-box}
+html.w-mkt:not(.land) body #bd #mkt .drow,html.w-dj:not(.land) body #bd #mkt .mrow{display:none!important}
+html.w-dj:not(.land) body #bd #mkt .drow{display:flex!important;flex-direction:column;gap:6px}
+html.w-dj:not(.land) body #bd #mkt .dcard{height:auto!important;min-height:56px;flex:0 0 auto}
+html.w-mkt:not(.land) body #bd #mkt .mrow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+html.w-mkt:not(.land) body #bd #mkt .mcard{height:64px!important;min-height:56px}
+html.ph-bid:not(.land):not(.w-bid) body #bd #acts{display:none!important}
+html.w-bid:not(.land) body #bd #acts{max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 120px);overflow-y:auto;background:#fff4dc;border:2px solid #8a5a1e;border-top:0;border-radius:0 0 12px 12px;padding:8px 6px;box-sizing:border-box;justify-content:flex-start}
+html.w-bid:not(.land) body #bd .bidt{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:60px!important}
+html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html.w-dj:not(.land) body #bd #whead{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#3d2010;color:#ffe8c0;border-radius:12px 12px 0 0;padding:0 0 0 12px;font:800 15px/1.2 var(--ff-b,system-ui)}
+#wtitle{flex:1 1 auto;min-width:0}
+#wx{flex:0 0 auto;width:48px;height:44px;border:0;background:transparent;color:#ffe8c0;font:700 28px/1 system-ui;cursor:pointer}
+/* slim status strip: name, score, coins, camels; full cards are in the Players window */
+html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
+html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
+html:not(.land) .gx-bar [data-gx="djd"]{display:none}

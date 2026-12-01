@@ -1190,6 +1190,34 @@ html body #bd .bidt .spot.shut{opacity:1!important;filter:grayscale(.85) brightn
  html body .gx-bar .gxst-q,html body .gxh-card button,html body .gxh-pics .gxh-ar,html body .gxh-pics figcaption,html body .gxc-scene .gxc-sc-title,html body .gxc-row .gxc-btn{font-size:16px!important}
 }
 @media (max-width:640px){html body .gxst-q.gxst-qfix{display:none!important}}   /* W759: lessons.js keeps Lessons off the 5-button phone bar (Menu > Learn to play); the shell's fallback pill must not float over the coins */
+/* Owner 01:00 (phone): board + dock; Bid / Market / Djinns live in windows (score.js winSync). Phone portrait only. */
+#whead,#dock{display:none}
+html:not(.land) body #bd #gw{order:0}html:not(.land) body #bd #cleg{order:1}html:not(.land) body #bd #whead{order:2}html:not(.land) body #bd #mkt{order:3}html:not(.land) body #bd #mine{order:4}html:not(.land) body #bd #acts{order:5}
+html:not(.land) body #bd #dock{order:6;display:flex;gap:4px;flex:0 0 auto}
+#dock button{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;border-radius:12px;border:2px solid #8a5a1e;background:linear-gradient(#fff7e2,#efd9a8);color:#3d2010;font:800 13px/1.1 var(--ff-b,system-ui);cursor:pointer}
+#dock button .pic{width:22px;height:22px;object-fit:contain}
+#dock button[aria-pressed="true"]{background:linear-gradient(#ffe6a6,#e9b955);border-color:#5a3410}
+#dock button.need{border-color:#1f6a2a;box-shadow:0 0 0 3px rgba(31,106,42,.4)}
+html:not(.land) body #bd #mkt{display:none!important}
+html.w-mkt:not(.land) body #bd #mkt,html.w-dj:not(.land) body #bd #mkt{display:flex!important;max-height:42dvh;overflow-y:auto;background:#fff4dc;border:2px solid #8a5a1e;border-top:0;border-radius:0 0 12px 12px;padding:6px;box-sizing:border-box}
+html.w-mkt:not(.land) body #bd #mkt .drow,html.w-dj:not(.land) body #bd #mkt .mrow{display:none!important}
+html.w-dj:not(.land) body #bd #mkt .drow{display:flex!important;flex-direction:column;gap:6px}
+html.w-dj:not(.land) body #bd #mkt .dcard{height:auto!important;min-height:56px;flex:0 0 auto}
+html.w-mkt:not(.land) body #bd #mkt .mrow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+html.w-mkt:not(.land) body #bd #mkt .mcard{height:64px!important;min-height:56px}
+html.ph-bid:not(.land):not(.w-bid) body #bd #acts{display:none!important}
+html.w-bid:not(.land) body #bd #acts{max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 120px);overflow-y:auto;background:#fff4dc;border:2px solid #8a5a1e;border-top:0;border-radius:0 0 12px 12px;padding:8px 6px;box-sizing:border-box;justify-content:flex-start}
+html.w-bid:not(.land) body #bd .bidt{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:60px!important}
+html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html.w-dj:not(.land) body #bd #whead{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#3d2010;color:#ffe8c0;border-radius:12px 12px 0 0;padding:0 0 0 12px;font:800 15px/1.2 var(--ff-b,system-ui)}
+#wtitle{flex:1 1 auto;min-width:0}
+#wx{flex:0 0 auto;width:48px;height:44px;border:0;background:transparent;color:#ffe8c0;font:700 28px/1 system-ui;cursor:pointer}
+/* slim status strip: name, score, coins, camels; full cards are in the Players window */
+html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
+html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
+html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -1562,7 +1590,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     <div id="seats"></div>
     <div id="line" aria-live="polite" data-fa-skip></div>
     <button id="whatbtn" class="btn sm" type="button" data-help hidden>What should I do?</button>
-    <div id="table" data-board><div id="gw"><div id="grid"></div><div id="chz" hidden></div></div><div id="cleg" aria-label="Who owns what"></div><div id="mkt"></div><div id="mine"></div><div id="acts"></div></div>
+    <div id="table" data-board><div id="gw"><div id="grid"></div><div id="chz" hidden></div></div><div id="cleg" aria-label="Who owns what"></div><div id="whead"><b id="wtitle"></b><button id="wx" type="button" aria-label="Close window">×</button></div><div id="mkt"></div><div id="mine"></div><div id="acts"></div><nav id="dock" aria-label="Game windows"><button type="button" data-w="bid"><img class="pic" src="media/icon-coin.webp" alt="">Bid</button><button type="button" data-w="mkt"><img class="pic" src="media/icon-basket.webp" alt="">Market</button><button type="button" data-w="dj"><img class="pic" src="media/icon-djinn.webp" alt="">Djinns</button><button type="button" data-gx="plrd" aria-expanded="false"><img class="pic" src="media/icon-camel.webp" alt="">Players</button></nav></div>
   </main>
 </div>
 </div>
@@ -7419,6 +7447,23 @@ function scWhy(){try{if(!hintsOn()||(G&&G.move)||!G||G.over||   /* F3: only with
 (function(){const o=lineText;lineText=function(){const t=o.apply(this,arguments);const w=scWhy();return w?'Tap ★ for '+w.txt:t}})();
 (function(){const o=renderGrid;renderGrid=function(){o.apply(this,arguments);const w=scWhy();if(!w)return;const e=document.querySelector('#grid .tile[data-tile="'+w.tile+'"]');
   if(e&&!e.querySelector('.why'))e.insertAdjacentHTML('beforeend','<b class="why" aria-hidden="true">★+'+w.total+'</b>')}})();
+// Owner 01:00 (phone): a game, not a spreadsheet. Board + one dock; Bid / Market / Djinns are windows. A window the rules need opens by itself.
+const WIN={open:null,man:null,shut:''};try{WIN.man=localStorage.getItem('soq_win')||null}catch(e){}
+function winNeed(){if(!G||G.over)return null;const hp=me();
+  if(UI.pickMk&&UI.pickMk.length||hp&&G.phase==='turn'&&G.cur===hp.i&&G.step==='tribe'&&G.act&&G.act.color==='merchant')return 'mkt';
+  if(UI.pickDj&&UI.pickDj.length)return 'dj';return G.phase==='bid'&&document.querySelector('#acts .sp-b.glow')?'bid':null}
+function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''}
+function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
+  const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'));try{fit()}catch(e){}}
+function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
+  winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}
+function winTap(w){const n=winNeed();if(WIN.open===w){if(n===w)WIN.shut=winKey(n);WIN.man=null}else{WIN.man=w;WIN.shut=n&&n!==w?winKey(n):''}
+  try{localStorage.setItem('soq_win',WIN.man||'')}catch(e){}winSync()}
+(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{winSync()}catch(e){}return r}})();
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const d=t.closest('#dock [data-w]');if(d)return winTap(d.dataset.w);
+  if(t.closest('#wx')||WIN.open&&t.closest('#gw,#seats,#line,#trk'))winTap(WIN.open)});
 
 </script>
 <script>
@@ -7744,7 +7789,7 @@ function myDjSection(){const p=typeof me==='function'?me():null;if(!p)return '';
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -7758,6 +7803,10 @@ function myDjSection(){const p=typeof me==='function'?me():null;if(!p)return '';
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);

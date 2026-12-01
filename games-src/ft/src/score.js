@@ -130,3 +130,20 @@ function scWhy(){try{if(!hintsOn()||(G&&G.move)||!G||G.over||   /* F3: only with
 (function(){const o=lineText;lineText=function(){const t=o.apply(this,arguments);const w=scWhy();return w?'Tap ★ for '+w.txt:t}})();
 (function(){const o=renderGrid;renderGrid=function(){o.apply(this,arguments);const w=scWhy();if(!w)return;const e=document.querySelector('#grid .tile[data-tile="'+w.tile+'"]');
   if(e&&!e.querySelector('.why'))e.insertAdjacentHTML('beforeend','<b class="why" aria-hidden="true">★+'+w.total+'</b>')}})();
+// Owner 01:00 (phone): a game, not a spreadsheet. Board + one dock; Bid / Market / Djinns are windows. A window the rules need opens by itself.
+const WIN={open:null,man:null,shut:''};try{WIN.man=localStorage.getItem('soq_win')||null}catch(e){}
+function winNeed(){if(!G||G.over)return null;const hp=me();
+  if(UI.pickMk&&UI.pickMk.length||hp&&G.phase==='turn'&&G.cur===hp.i&&G.step==='tribe'&&G.act&&G.act.color==='merchant')return 'mkt';
+  if(UI.pickDj&&UI.pickDj.length)return 'dj';return G.phase==='bid'&&document.querySelector('#acts .sp-b.glow')?'bid':null}
+function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''}
+function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
+  const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'));try{fit()}catch(e){}}
+function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
+  winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}
+function winTap(w){const n=winNeed();if(WIN.open===w){if(n===w)WIN.shut=winKey(n);WIN.man=null}else{WIN.man=w;WIN.shut=n&&n!==w?winKey(n):''}
+  try{localStorage.setItem('soq_win',WIN.man||'')}catch(e){}winSync()}
+(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{winSync()}catch(e){}return r}})();
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const d=t.closest('#dock [data-w]');if(d)return winTap(d.dataset.w);
+  if(t.closest('#wx')||WIN.open&&t.closest('#gw,#seats,#line,#trk'))winTap(WIN.open)});
