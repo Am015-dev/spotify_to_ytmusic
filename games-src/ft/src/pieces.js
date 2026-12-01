@@ -1,5 +1,5 @@
 // ---------- Table pieces (owner, 1 Dec: "I cannot read and follow the game"): people as stacks with a count, the board turned for the biggest tiles, sizes for every token, tile info card, the tribe legend ----------
-const PT={tr:false,lp:null,eat:0,legSeen:{}};
+const PT={tr:false,lp:null,eat:0,legSeen:{}};try{if(localStorage.getItem('soq_pleg1'))PT.legSeen[1]=1}catch(e){}
 // turn the board (columns <-> rows) when that gives bigger tiles; neighbours stay neighbours
 function ptPlace(){const g=$('#grid');if(!g||!G)return;g.classList.toggle('ptr',PT.tr);g.style.setProperty('--W',PT.tr?G.H:G.W);g.style.setProperty('--H',PT.tr?G.W:G.H);
   for(const e of g.querySelectorAll('.tile[data-tile]')){const i=+e.dataset.tile;if(PT.tr){e.style.gridColumn=(Math.floor(i/G.W)+1);e.style.gridRow=(i%G.W+1)}else{e.style.gridColumn='';e.style.gridRow=''}}}
@@ -55,7 +55,7 @@ function ptLegClose(){const w=$('#pleg');if(w)w.remove()}
 document.addEventListener('pointerdown',e=>{const w=$('#pleg');if(w&&!w.contains(e.target)&&!(e.target.closest&&e.target.closest('#plegb')))ptLegClose()},true);
 function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b){b=document.createElement('button');b.id='plegb';b.type='button';b.className='plegb';b.textContent='i';b.setAttribute('aria-label','Who is who: pieces and tokens');b.title='Who is who';b.addEventListener('click',e=>{e.stopPropagation();$('#pleg')?ptLegClose():ptLeg()})}
   if(b.parentNode!==l)l.appendChild(b);
-  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg(1)}}
+  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;try{localStorage.setItem('soq_pleg1','1')}catch(e){}if(innerWidth<900)b.classList.add('pulse');else ptLeg(1)}}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{ptLegBtn()}catch(e){}return r}})();
 // ---------- feel: the people hop onto each tile they are dropped on ----------
 (function(){if(typeof animate!=='function')return;const o=animate;let last=0;animate=function(){const r=o.apply(this,arguments);try{const mv=G&&G.move,n=mv?mv.drops.length:0;

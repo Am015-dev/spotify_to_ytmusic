@@ -37,3 +37,6 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 - `src/ui7.js` card-art glyph data (game-icons.net, Lorc, CC BY 3.0); `src/ui8.js` portrait cards, hand carousel + plan slots + piles, board camera fit, token badges, long-press card detail.
 - `src/ui9.js` Table window (scenario card, hero mats, modifier decks, element board, items) + monster stat card; `src/story.js` story text (one entry per scenario id, defaults for the rest); `src/ui10.js` story layer.
 - Check: `node table-check.js` (room inside the board at 4 sizes, all 116 cards complete and inside their frame, windows open/close).
+- fix1: `src/ui11.js` table layout (phone board sized to the room, hand fills the rest; PC board above one fitted card row, plan + Go docked right);
+  `src/ui12.js` painted card art from `art/cards` (61 pictures copied from the shelf's Doorkick Dungeon card set, inlined as WD_CA);
+  `src/ui13.js` parchment campaign map with pins from `art/map` (Doorkick Dungeon UI set, WD_MAP). Checks: `node fix1-check.js`, sheets: `node fix1-sheets.js`.

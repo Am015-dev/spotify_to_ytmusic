@@ -25,7 +25,7 @@ const SIZES = [[402, 874, 62, 34], [375, 667, 0, 0], [768, 1024, 0, 0], [1366, 7
           const real = document.getElementById('tray'); real.id = 'tray-x';
           Object.keys(WDD.CARD).forEach(id => {
             const el = cardEl(id); fan.appendChild(el); const fr = el.getBoundingClientRect();
-            const need = { '.art svg': 'art', '.nm': 'name', '.half.top .ar, .half.top .tg': 'top action', '.half.bot .ar, .half.bot .tg': 'bottom action', '.in': 'initiative' };
+            const need = { '.art svg, .art .pimg': 'art', '.nm': 'name', '.half.top .ar, .half.top .tg': 'top action', '.half.bot .ar, .half.bot .tg': 'bottom action', '.in': 'initiative' };
             Object.keys(need).forEach(s => { const e = el.querySelector(s); if (!e || !e.getBoundingClientRect().width) out.push(id + ' missing ' + need[s]); });
             if (!el.querySelector('.nm').textContent.trim()) out.push(id + ' empty name');
             el.querySelectorAll('.ar, .tg, .nm, .in, .art').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < fr.left - 1 || r.right > fr.right + 1 || r.bottom > fr.bottom + 1 || r.top < fr.top - 1)) out.push(id + ' ' + e.className + ' outside the frame'); });

@@ -135,7 +135,7 @@
       var s = NX.sel[key] === 'rest' ? 'rest' : NX.sel[key].filter(function (x) { return f.hand.indexOf(x) >= 0; });
       if (s === 'rest' || f.hand.length < 2) return { el: $('lrbtn'), say: who(f) + 'Out of cards: tap Rest to get them back.' };
       var c = s.filter(function (x) { return p.indexOf(x) < 0; })[0] || f.hand.filter(function (x) { return p.indexOf(x) < 0; })[0];
-      var say = p.length ? who(f) + 'Tap one more glowing card.' : UI.room === 1 ? 'Step 1 of 2: tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'A rat! Pick cards with a sword to hit it.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
+      var say = p.length ? who(f) + 'Pick one more card.' : UI.room === 1 ? 'Step 1 of 2: tap the glowing card.' : UI.room === 2 && G.round === 1 ? 'A rat! Pick cards with a sword to hit it.' : UI.room === 3 && G.round === 1 ? who(f) + 'Each hero picks 2 cards.' : who(f) + 'Tap the glowing card.';
       return { el: cardBtn(c), say: say };
     }
     var m = aiMove(), fig = curFig(); if (!m) return { el: q('#pbtns .btn.go') || q('#pbtns .btn'), say: 'Tap the glowing button.' };
