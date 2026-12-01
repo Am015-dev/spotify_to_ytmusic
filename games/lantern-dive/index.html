@@ -786,6 +786,27 @@ html body #pool .tjob .tav{width:36px;height:36px;border-radius:50%;overflow:hid
   html body .gxt-menu b,html body .gx-bar .gxst-q{font-size:16px!important}
   html body .gxh-card *{font-size:max(16px,1em)!important}
 }
+/* HUD (owner 1 Dec: a game, not a spreadsheet): phone portrait = top bar (prompt + hint + menu) / board / hand / one bottom dock of windows */
+#qslot{display:contents}
+#dock{display:none}
+html.dk #dock{display:flex;flex:0 0 auto;gap:6px;padding:4px 8px calc(4px + var(--sab,env(safe-area-inset-bottom,0px)));background:rgba(2,10,24,.82);border-top:1px solid rgba(255,216,115,.25)}
+html.dk #dock>button,html.dk #dock .gxst-q{flex:1 1 0;min-width:0;min-height:44px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;margin:0}
+html.dk #dock>button svg{display:none}
+html.dk #dock>button span,html.dk #dock>button b,html.dk #dock .gxst-q b,html.dk #dock .gxst-q{display:inline!important;font-size:13px!important;font-weight:800;line-height:1.1}
+html.dk #dock #hintstog{min-width:0;padding:4px 2px}
+html.dk #handz{padding-bottom:6px}
+/* PC set-up screen: the dive list scrolls inside the card, the start buttons sit under it (no sticky bar over the last row) */
+html:not(.ph) .setup.scard{max-height:calc(100dvh - 24px)}
+html:not(.ph) .setup .cfg{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+html:not(.ph) .setup .sgo{position:static;margin:0;padding:0;background:none}
+/* title crew: names never run into each other (Lampless, Undertow) */
+.crew{gap:1px;flex-wrap:wrap}.cpic{width:56px}.crew.foes{gap:4px}.crew.foes .cpic{width:86px}.cpic figcaption{white-space:nowrap}
+html.dk #dock{gap:3px;padding-left:4px;padding-right:4px}html.dk #dock>button,html.dk #dock #hintstog,html.dk #dock .gxst-q{padding:10px;gap:1px}html.dk #dock .gxst-q{flex-grow:1.35}html.dk #dock #hintstog{flex-grow:.85}  /* painted frame is 10px: content stays inside it */
+.sgo .sbtn.big{justify-content:center}
+.gxst-q.gxst-qfix{display:none}   /* Lessons lives in the bar or dock slot; covered (title, story map) it hides: those screens have their own Lessons button */
+html.dk .gx-bar h1 .tt{display:none}
+body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
+html.sk .btn.small{border-image-width:14px 20px}   /* cream plate corners scale evenly (30/42 slice): no squeezed button art */
 
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
@@ -1151,6 +1172,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <button class="gx-ibtn" data-gx="jobd" aria-expanded="false" aria-label="All jobs" title="All jobs"><svg viewBox="0 0 24 24"><path d="M6 3H17A2 2 0 0 1 19 5V19A2 2 0 0 1 17 21H6ZM6 3V21M10 8H16M10 12H16M10 16H14"/></svg><span>Jobs</span></button>
   <button class="gx-ibtn" data-gx="logd" aria-expanded="false" aria-label="Log" title="Log"><svg viewBox="0 0 24 24"><path d="M4 5C7 4 10 4 12 6C14 4 17 4 20 5V19C17 18 14 18 12 20C10 18 7 18 4 19ZM12 6V20"/></svg><span>Log</span></button>
   <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5C9.5 7 14.5 7 14.5 9.5C14.5 11.5 12 11.5 12 14M12 17V17.5"/></svg><span>Rules</span></button>
+  <span id="qslot"></span>
   <button class="gx-ibtn" data-gx="setd" aria-expanded="false" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </header>
 <div class="gx-main">
@@ -1163,6 +1185,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     </div>
     <div id="mine"></div>
     <div id="handz"><div id="hand" role="group" aria-label="Your cards"></div></div>
+    <nav id="dock" aria-label="Game windows"></nav>
   </div></main>
   <div class="ppop" id="ppop" hidden role="dialog" aria-label="Details"></div>
   <div class="pcard" id="pc" hidden role="dialog" aria-label="Message"></div>
@@ -4873,7 +4896,7 @@ const GX={key:'gx',open:null,
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -4887,6 +4910,10 @@ const GX={key:'gx',open:null,
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
@@ -8414,7 +8441,7 @@ function hlpSuggest() {
 let _hlpInit = false;
 function hlpInit() {
   if (_hlpInit || typeof GXH === 'undefined') return; _hlpInit = true;
-  GXH.init({ game: 'lantern-dive', defaultOn: false, steps: HLP_STEPS, rules: HLP_RULES, avoid: '.glow,#acts .btn,#opp .dc.can,.tc,#hand .hc,.me,.seat,.jcard,.gx-ibtn' });
+  GXH.init({ game: 'lantern-dive', defaultOn: false, steps: HLP_STEPS, rules: HLP_RULES, avoid: '.glow,#acts .btn,#opp .dc.can,.tc,#hand .hc,.me,.seat,.jcard,.gx-ibtn,#mine .sgt' });
   GXH.bulb({ el: '#bulbbtn', suggest: hlpSuggest, rulesFor: hlpPhase });
   try { GXH.setEnabled(!!UI.prefs.hints); } catch (e) { }
   applyHints();
@@ -8942,14 +8969,19 @@ function renderHand(v) {
   const hw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hw')) || 60, W = Math.max(200, box.clientWidth - 12), n = hand.length, ch = hw * 1.4;
   const short = document.documentElement.classList.contains('ph-short') || (box.parentNode.parentNode.classList.contains('side')), need = short ? 32 : Math.max(44, hw * .55), maxP = hw * 1.04;
   const pitchFor = m => m > 1 ? Math.min(maxP, (W - hw) / (m - 1)) : 0;
-  const rows = n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1, per = rows === 2 ? Math.ceil(n / 2) : n, pitch = pitchFor(per);
-  const rowStep = Math.round(ch * .78), padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
-  box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', rowStep + 'px');
-  box.style.height = Math.round(padTop + ch + (rows === 2 ? rowStep : 0) + 4) + 'px'; box.style.minHeight = box.style.height;
+  // owner 1 Dec (no overlaps): cards sit side by side; too many for one row -> two rows (tall screens) or the row shrinks to fit (short PC screens)
+  const tight = document.documentElement.classList.contains('ph-short'), fit1 = n < 2 || pitchFor(n) >= hw + 4, tall = isPh();
+  const rows = tight ? (n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1) : (!fit1 && tall && n >= 4 ? 2 : 1), per = rows === 2 ? Math.ceil(n / 2) : n;
+  const sc = tight ? 1 : rows === 2 ? (innerHeight < 700 ? .72 : innerHeight < 800 ? .8 : innerHeight < 900 ? .9 : 1) : !fit1 ? Math.max(.6, (W + 4) / (n * (hw + 4))) : 1, cw = hw * sc;
+  const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
+  const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
+  box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
+  box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + 4) + 'px'; box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {
     const r = rows === 2 && i >= per ? 1 : 0, k = r ? i - per : i, m = r ? n - per : per;
-    const rowW = hw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
-    if (r) b.classList.add('r2'); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.zIndex = String(1 + i); box.append(b);
+    const rowW = cw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
+    if (sc !== 1) b.style.zoom = sc;   // zoom also scales left/top, so place in unzoomed px
+    if (r) b.classList.add('r2'); b.style.left = x / sc + 'px'; b.style.top = y / sc + 'px'; b.style.zIndex = String(1 + i); box.append(b);
   });
   box.dataset.rows = rows; box.dataset.pitch = Math.round(pitch);
   if (UI.sel >= 0) { const sb = box.querySelector('.hc.sel'); if (sb) sb.style.zIndex = '40'; }
@@ -9807,7 +9839,13 @@ function applyPhone() {
   if (q) ph = q[1] === '1';
   const r = document.documentElement.classList, was = r.contains('ph');
   r.toggle('ph', ph); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
-  placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !NET.on && UI.sv === 'setup') renderStart(); }
+  dockSync(); placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !NET.on && UI.sv === 'setup') renderStart(); }
+}
+// phone portrait: the window buttons (hints, jobs, log, rules, lessons) live in a bottom dock so the top bar keeps the prompt line
+function dockSync() {
+  const dk = $('#dock'), bar = $('.gx-bar'), menu = bar && bar.querySelector('[data-gx="setd"]'); if (!dk || !menu) return;
+  const R = document.documentElement, on = innerHeight >= 600 && R.classList.contains('ph-p'); R.classList.toggle('dk', on);
+  ['#hintstog', '[data-gx="jobd"]', '[data-gx="logd"]', '[data-gx="rulesd"]', '#qslot'].forEach(s => { const b = $(s); if (b) { if (on) dk.appendChild(b); else bar.insertBefore(b, menu); } });
 }
 function relayout() { applyPhone(); if (G && UI.started) render(); if (typeof pxResize === 'function') { try { pxResize(true); } catch (e) { } } }
 // ---------- boot ----------
@@ -10733,7 +10771,7 @@ var PADIMG = null;
     var osr = showResult; showResult = function () { if (!GXST.active()) return osr.apply(this, arguments); };
     var ot = toast; toast = function (t, f) { if (GXST.active() && /^Follow /.test(String(t))) L.viol = t; return ot.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = myPlays; });
-    GXST.init({ game: 'lantern-dive', scenarios: lessons, keepClear: ['#hand', '#pool', '#acts', '#opp .seat'], settled: settled });
+    GXST.init({ game: 'lantern-dive', scenarios: lessons, keepClear: ['#hand', '#pool', '#acts', '#opp .seat'], qParent: '#qslot', recheck: 1, settled: settled });
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons-open]'); if (!b) return; e.preventDefault(); e.stopPropagation(); GXST.picker(); }, true);
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();
   };

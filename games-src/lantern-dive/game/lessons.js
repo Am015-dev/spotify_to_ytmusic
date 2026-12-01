@@ -152,7 +152,7 @@
     var osr = showResult; showResult = function () { if (!GXST.active()) return osr.apply(this, arguments); };
     var ot = toast; toast = function (t, f) { if (GXST.active() && /^Follow /.test(String(t))) L.viol = t; return ot.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = myPlays; });
-    GXST.init({ game: 'lantern-dive', scenarios: lessons, keepClear: ['#hand', '#pool', '#acts', '#opp .seat'], settled: settled });
+    GXST.init({ game: 'lantern-dive', scenarios: lessons, keepClear: ['#hand', '#pool', '#acts', '#opp .seat'], qParent: '#qslot', recheck: 1, settled: settled });
     document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-lessons-open]'); if (!b) return; e.preventDefault(); e.stopPropagation(); GXST.picker(); }, true);
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();
   };
