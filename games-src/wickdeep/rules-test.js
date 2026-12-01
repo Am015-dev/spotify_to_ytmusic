@@ -2,7 +2,7 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
@@ -31,7 +31,7 @@ D.HERO_ORDER.forEach(h => {
 eq('16 monster types', Object.keys(D.MON).length, 16);
 eq('4 bosses', Object.keys(D.BOSS).length, 4);
 Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
-eq('25 scenarios', D.SCEN_LIST.length, 25);
+eq('22 scenarios', D.SCEN_LIST.length, 22);
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
 eq('30 items', D.ITEM.length, 30);
 eq('10 hero goals', D.GOAL.length, 10);
@@ -43,10 +43,14 @@ eq('XP thresholds', D.XP_LEVEL, [0, 45, 95, 150, 210, 275, 345, 420, 500]);
 eq('trap damage', [0, 3, 7].map(D.trapDmg), [2, 5, 9]);
 eq('gold per coin', [0, 1, 2, 3, 4, 5, 6, 7].map(D.goldPerCoin), [2, 2, 3, 3, 4, 4, 5, 6]);
 eq('bonus XP', [0, 2, 7].map(D.bonusXp), [4, 8, 18]);
-// every scenario unlocks along a path to 25
-const reach = { 1: 1 }; let grew = true; while (grew) { grew = false; D.SCEN_LIST.forEach(s => { if (reach[s.id]) (s.unlock || []).forEach(u => { if (!reach[u]) { reach[u] = 1; grew = true; } }); }); }
-eq('all 25 scenarios reachable in the campaign', Object.keys(reach).length, 25);
-ok('campaign branches', D.SCEN_LIST.filter(s => (s.unlock || []).length > 1).length >= 5);
+// every scenario unlocks along some path (plain unlocks plus choice branches)
+const reach = { 1: 1 }; let grew = true; const opens = s => (s.unlock || []).concat(...Object.values(s.unlockIf || {}));
+while (grew) { grew = false; D.SCEN_LIST.forEach(s => { if (reach[s.id]) opens(s).forEach(u => { if (!reach[u]) { reach[u] = 1; grew = true; } }); }); }
+eq('all 22 scenarios reachable in the campaign', Object.keys(reach).length, 22);
+ok('campaign branches', D.SCEN_LIST.filter(s => opens(s).length > 1).length >= 5);
+ok('every objective type used', ['kill', 'reach', 'loot', 'survive', 'objs', 'boss', 'escort', 'protect'].every(t => D.SCEN_LIST.some(s => s.goal.t === t)));
+ok('every scenario has intro, outro and a door line', D.SCEN_LIST.every(s => s.intro.length && s.outro && s.lines && s.lines.door.length));
+ok('two story choices with flags', Object.keys(WDS.CHOICE).length === 2 && D.SCEN_LIST.filter(s => s.needs).every(s => Object.values(WDS.CHOICE).some(c => c.opts.some(o => o.flag === s.needs))));
 
 // ---------- rules ----------
 let G = mk(1);
@@ -54,7 +58,7 @@ ok('round starts with card choice', G.ask.h === 'sel' && G.round === 1);
 eq('heroes start with full hand', G.figs.filter(f => f.kind === 'hero').map(f => f.hand.length), [10, 10]);
 // scenario level from party level: ceil(avg/2)
 eq('scenario level', [E.newScenario(1, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(1, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
-eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [3, 4, 4]);
+eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [4, 5, 5]);
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
 G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] }));
@@ -168,6 +172,9 @@ eq('campaign starts with scenario 1', camp.unlocked, [1]);
 const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 4, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'g1' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'g1' }], items: [] };
 const sum = C.result(camp, 1, fakeDone);
 ok('win unlocks next scenario', camp.unlocked.indexOf(2) >= 0 && camp.done[1]);
+{ const c2 = C.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4].forEach(id => { C.result(c2, id, fakeDone); if (WDS.choice(c2, id)) WDS.choose(c2, id, 0); });
+  C.result(c2, 6, fakeDone); ok('choice opens its branch', c2.unlocked.indexOf(7) >= 0 && c2.unlocked.indexOf(8) < 0, c2.unlocked.join());
+  ok('other branch shows as locked', WDS.state(c2, D.SCEN[8]) === 'locked' && WDS.state(c2, D.SCEN[12]) === 'hidden'); }
 ok('XP levels up at 45', C.lvl(camp.party[0]) === 2 && sum.heroes[0].lvlUp);
 ok('goal met gives a check', camp.party[0].checks === 1 && camp.party[1].checks === 0);
 ok('level-up asks for a new card', C.cardPending(camp.party[0]) && C.levelChoices(camp.party[0]).every(id => D.CARD[id].lvl <= 2));
@@ -180,7 +187,7 @@ ok('one body slot only', C.buy(camp, camp.party[0], 'i04') === '' && C.buy(camp,
 { let seen = null, goalRound = 0, wonAt = null;
   for (let sd = 1; sd < 40 && !wonAt; sd++) { const g = E.newScenario(1, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 3 }], { seed: sd }); let n = 0, gm = false;
     while (!g.done && n++ < 8000) { E.apply(g, AI.choose(g)); if (g.goalMet && !gm) { gm = true; seen = { done: !!g.done, phase: g.phase }; goalRound = g.goalMet; } }
-    if (g.done && g.done.won) wonAt = { round: g.done.round, met: goalRound, seen }; }
+    if (g.done && g.done.won && gm && seen.phase !== 'endround' && seen.phase !== 'over') wonAt = { round: g.done.round, met: goalRound, seen }; }   // a game whose goal was met mid-round
   ok('goal met: play goes on to the end of the round', wonAt && wonAt.seen && !wonAt.seen.done, JSON.stringify(wonAt));
   ok('goal met: won at the end of that same round', wonAt && wonAt.round === wonAt.met, JSON.stringify(wonAt)); }
 

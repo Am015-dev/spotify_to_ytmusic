@@ -94,6 +94,8 @@ function goalLine() {
   if (g.t === 'boss') return 'Kill the boss';
   if (g.t === 'escape') return 'All to EXIT';
   if (g.t === 'reach') return 'Reach EXIT';
+  if (g.t === 'escort') return 'Lead the ally to EXIT';
+  if (g.t === 'protect') return (G.allyLost ? 'Ally lost' : 'Guard ally ') + Math.min(G.round, g.n) + '/' + g.n;
   return 'Kill all';
 }
 function renderGoal() { $('goalchip').textContent = goalLine(); }
@@ -386,9 +388,10 @@ async function playEv(e) {
       }
       draw(); return;
     }
-    case 'door': sfx('door'); toast('A door opens'); if (CAM.fit) fitCam(); draw(); logLine('A door opens.'); return sleep(speed(350));
+    case 'door': sfx('door'); var dl = G && WDS.doorLine(G); toast(dl || 'A door opens', dl ? 3200 : 0); if (dl) logLine(dl); if (CAM.fit) fitCam(); draw(); logLine('A door opens.'); return sleep(speed(350));
     case 'reveal': return;
-    case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); return sleep(speed(e.e === 'summon' ? 300 : 60));
+    case 'spawn': case 'summon': if (e.e === 'spawn' && e.f && e.f.kind === 'boss' && G && WDS.bossLine(G)) { toast(WDS.bossLine(G), 3200); logLine(WDS.bossLine(G)); }
+      if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); return sleep(speed(e.e === 'summon' ? 300 : 60));
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false;
@@ -436,7 +439,7 @@ async function playEv(e) {
   }
 }
 function refresh() { computeGlow(); renderBar(); renderOrder(); renderGoal(); renderDock(); draw(); }
-function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1600); }
+function toast(t, ms) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, ms || 1600); }
 
 // ---------- sound (our own tiny synth) ----------
 var AC = null, SOUND = true;

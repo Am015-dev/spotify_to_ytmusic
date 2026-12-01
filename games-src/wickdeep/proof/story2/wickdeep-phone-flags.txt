@@ -1,0 +1,3 @@
+x0:  small 12px "Side quest" | small 12px "Locked: only if Hobb was" | small 12px "Side quest" | small 12px "Locked: needs the bell s" | small 12px "Locked: needs the bell s"
+x1:  small 12px "Wickwarden" | small 12px "Bellringer"
+x3:  small 12px "Lead the ally to EXIT" | small 12px "Victory!"
