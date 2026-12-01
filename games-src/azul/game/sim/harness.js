@@ -22,7 +22,7 @@ function playMatch(def,policy,seed,mods){const e=eng();mods=mods||Q.NOMODS;const
   const L0={slip:e.LVL.easy.slip,top:e.LVL.easy.top,k:e.LVL.easy.k,K:e.LVL.hard.K,roll:e.LVL.hard.roll};
   e.newGame({np:def.np,ex:def.ex,seats:['human'].concat(Array(def.np-1).fill('ai')),lv:[pol.lv].concat(Array(def.np-1).fill(def.ai.lv))});
   const eff=Q.applyMods(def,mods);Q.applyLevel(e,eff);
-  let t=12,n=0,hints=eff.hints;const rival={lv:def.ai.lv,slip:eff.slip,top:4,K:def.ai.K,roll:def.ai.roll};
+  let t=12,n=0,hints=eff.hints;const rival={lv:def.ai.lv,slip:eff.slip,top:4,K:eff.K,roll:eff.roll}; // eff: market skills (smoke) change the rival's look-ahead
   while(!e.G.over&&n++<2000){const s=e.sideToAct();if(s<0)break;let m;
     if(s===0){if(hints>0&&e.G.phase==='offer'){hints--;setLv(e,POLICY.expert);e.G.pl[0].lv='hard';m=e.aiMove(0);e.G.pl[0].lv=pol.lv;t+=2}else{setLv(e,pol);m=e.aiMove(0)}t+=e.G.phase==='wall'?3:pol.sec}
     else{setLv(e,rival);m=e.aiMove(s);t+=.9}

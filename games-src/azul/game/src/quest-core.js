@@ -9,8 +9,9 @@ const AREAS=[ // id, name, table art, tint, new mechanic(s) introduced gently in
  {n:'Frost Gate',bg:'table-unmarked-slate',tint:'#8fc3e6',mech:['gray'],intro:'Unmarked walls: you choose every column.'},
  {n:'Ash Archive',bg:'table-unmarked-slate',tint:'#9a9a9a',mech:['colb','np4'],intro:'Rivals score extra for full columns; four at the table.'},
  {n:'Black Kiln',bg:'table-prism-light',tint:'#7b5bc4',mech:['hard'],intro:'Masters who read every future take.'}];
-const PER=25,GATE=60; // levels per area (+1 boss); stars needed in an area to face its boss
-let OPEN=3;           // feature flag: areas playable (rest locked)
+const PER=25,GATE=70; // levels per area (+1 boss); stars needed in an area to face its boss
+const TUNE={s2:5,m3:5}; // star-target offsets (the sim tunes them, then they are baked in here)
+let OPEN=8;           // feature flag: areas playable (rest locked); all 8 mechanics pass the engine test
 function mulberry(s){return function(){let t=(s+=0x6D2B79F5);t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 const lerp=(a,b,t)=>a+(b-a)*t,r2=x=>Math.round(x*100)/100;
@@ -36,7 +37,7 @@ function rating(R){const ai=R.lv==='easy'?(1-R.slip)*4:R.lv==='normal'?5:6+R.K*.
   return r2(ai+(R.np-2)*1.2+R.prism*.3+R.gray*.8+R.head*.25+R.glaze*.6+R.colb*.5+R.first*.4+R.min*.05-(R.gift||0)*.3)}
 // ---- the level generator: a row becomes a full match definition (seeded: same row -> same level)
 function level(R){const rt=rating(R),mech=AREAS[R.a].mech;
-  const s2=Math.max(R.min+6,14+R.a*3+Math.round(R.i/5)),m3=6+R.a+Math.round(R.i/8);
+  const S2=TUNE.s2,M3=TUNE.m3;const s2=Math.max(R.min+6,14+S2+R.a*3+Math.round(R.i/5)),m3=6+M3+R.a+Math.round(R.i/8);
   const base=Math.round((20+12*R.a+20*Math.min(1,R.i/24))*(R.boss?4:1));
   return {id:R.id,a:R.a,i:R.i,boss:!!R.boss,seed:hash('sgz-'+R.id),np:R.np,ex:{gray:!!R.gray,prism:!!R.prism},
     ai:{lv:R.lv,slip:R.slip,K:R.K,roll:R.roll},head:R.head,glaze:R.glaze,colb:R.colb,first:!!R.first,min:R.min,gift:R.gift||0,s2,m3,base,rating:rt,mech}}
@@ -45,33 +46,33 @@ const SK=[ // id,name,tier,kind,price,eff,text
  ['steady','Steady Hands',1,'perm',300,{you:1},'Start every level with 1 point.'],
  ['eye','Apprentice Eye',1,'perm',400,{hints:1},'1 coach hint per level.'],
  ['purse','Coin Purse',1,'perm',350,{coin:.1},'10% more coins.'],
- ['patience','Patient Glaze',1,'perm',450,{ease:2},'Star targets 2 points lower.'],
+ ['patience','Patient Glaze',1,'perm',450,{ease:3},'Star targets 3 points lower.'],
  ['distract','Idle Chatter',1,'perm',500,{slip:.05},'Rivals slip a little more often.'],
  ['clay','Fresh Clay',1,'cons',90,{you:3},'One level: start with 3 points.'],
  ['coach','Coach Pack',1,'cons',120,{hints:3},'One level: 3 coach hints.'],
  ['steady2','Steady Hands II',2,'perm',1600,{you:2},'Start every level with 2 points.'],
- ['sun','Sun Charm',2,'perm',2000,{first:1},'You hold the Sun token: you take first.'],
+ ['sun','Sun Charm',2,'perm',2000,{you:3},'Start every level with 3 points.'],
  ['cool','Cool Head',2,'perm',1800,{rhead:2},'Rival head starts 2 points smaller.'],
  ['purse2','Lucky Purse',2,'perm',2200,{coin:.2},'20% more coins.'],
  ['eye2','Third Eye',2,'perm',2400,{hints:2},'2 coach hints per level.'],
  ['slot4','Fourth Slot',2,'slot',2600,{},'Equip 4 skills.'],
  ['sleepy','Sleepy Rival',2,'cons',250,{slip:.15,fog:3},'One level: rivals play far worse.'],
  ['double','Double Pay',2,'cons',300,{coin:1},'One level: double coins.'],
- ['token','Borrowed Sun',2,'cons',180,{first:1},'One level: you take first.'],
- ['ward','Kiln Ward',3,'perm',4500,{glz:1},'Rivals start with 1 fewer set tile.'],
- ['seal','Column Seal',3,'perm',5000,{col:1},'Rival column bonus 1 smaller.'],
+ ['token','Borrowed Sun',2,'cons',180,{you:4},'One level: start with 4 points.'],
+ ['ward','Kiln Ward',3,'perm',4500,{glz:2},'Rivals start with 2 fewer set tiles.'],
+ ['seal','Column Seal',3,'perm',5000,{col:3,you:1},'Rivals lose their column bonus; start with 1 point.'],
  ['master','Master Hands',3,'perm',6000,{you:3},'Start every level with 3 points.'],
  ['purse3','Golden Purse',3,'perm',6500,{coin:.3},'30% more coins.'],
  ['fog','Kiln Smoke',3,'perm',7500,{fog:2,slip:.08},'Rivals look less far ahead.'],
  ['slot5','Fifth Slot',3,'slot',8000,{},'Equip 5 skills.'],
- ['grand','Grand Patience',4,'perm',11000,{ease:5},'Star targets 5 points lower.'],
+ ['grand','Grand Patience',4,'perm',8000,{ease:5},'Star targets 5 points lower.'],
  ['iron','Iron Ward',4,'perm',12500,{rhead:4},'Rival head starts 4 points smaller.'],
  ['oracle','Oracle',4,'perm',14000,{hints:4},'4 coach hints per level.'],
- ['ward2','Deep Ward',4,'perm',15000,{glz:2},'Rivals start with 2 fewer set tiles.'],
+ ['ward2','Deep Ward',4,'perm',15000,{glz:3,rhead:2},'Rivals start with no set tiles and 2 fewer points.'],
  ['slot6','Sixth Slot',4,'slot',18000,{},'Equip 6 skills.'],
  ['sunfire','Sunfire',5,'perm',24000,{you:5},'Start every level with 5 points.'],
  ['deepfog','Deep Smoke',5,'perm',30000,{fog:4,slip:.1},'Masters lose half their foresight.'],
- ['twinsun','Twin Sun',5,'perm',32000,{first:1,hints:2},'You take first and get 2 hints.'],
+ ['twinsun','Twin Sun',5,'perm',32000,{you:3,hints:2},'Start with 3 points and get 2 coach hints.'],
  ['crown','Crown Purse',5,'perm',34000,{coin:.5},'50% more coins.'],
  ['masterwork','Masterwork',5,'perm',40000,{you:4,ease:4},'Start with 4 points; star targets 4 lower.']
 ].map(a=>({id:a[0],name:a[1],tier:a[2],kind:a[3],price:a[4],eff:a[5],text:a[6]}));
@@ -97,7 +98,7 @@ function result(def,G,f){const p=G.pl[0];let best=-1e9;for(const q of G.pl)if(q.
   const stars=won?1+(p.score>=f.s2?1:0)+(margin>=f.m3?1:0):0;return {won,stars,score:p.score,margin}}
 function coins(def,stars,newStars,f){const mul=1+((f&&f.coin)||0);if(!stars)return Math.round(def.base*.25*mul);return Math.round((def.base*stars+def.base*2*newStars)*mul)}
 // ---- save state
-function fresh(){return {v:1,coins:0,stars:{},best:{},own:{},equip:[],armed:[],cons:{},slots:3,chests:{},unl:[],pal:0,plays:0,wins:0}}
+function fresh(){return {v:1,coins:0,stars:{},best:{},own:{},equip:[],armed:[],cons:{},slots:3,chests:{},unl:[],pal:-1,plays:0,wins:0}}
 function save(st){return JSON.stringify(st)}
 function load(s){try{const o=JSON.parse(s);if(!o||o.v!==1)return fresh();const f=fresh();for(const k in f)if(o[k]!==undefined&&typeof o[k]===typeof f[k])f[k]=o[k];
   f.coins=Number.isFinite(f.coins)&&f.coins>=0?Math.floor(f.coins):0;f.equip=f.equip.filter(id=>SKI[id]&&f.own[id]).slice(0,f.slots);f.armed=f.armed.filter(id=>(f.cons[id]||0)>0);return f}catch(e){return fresh()}}
@@ -119,6 +120,13 @@ function buy(st,id){const s=SKI[id];if(!s||!tierOpen(st,s.tier)||st.coins<s.pric
   st.coins-=s.price;if(s.kind==='cons')st.cons[id]=(st.cons[id]||0)+1;else if(s.kind==='slot'){st.own[id]=1;st.slots++}else st.own[id]=1;return true}
 function equip(st,id){if(!st.own[id]||SKI[id].kind!=='perm'||st.equip.indexOf(id)>=0||st.equip.length>=st.slots)return false;st.equip.push(id);return true}
 function unequip(st,id){const k=st.equip.indexOf(id);if(k<0)return false;st.equip.splice(k,1);return true}
+function respec(st){st.equip=[];return true} // free: unequip everything, coins kept
+function setPal(st,i){if(i!==-1&&!(MILE[i]&&st.unl.indexOf(MILE[i][1])>=0))return false;st.pal=i;return true}
+const INTRO={first:'Rivals may hold the Sun token and take the first kiln. This first level is a safe practice: you still start ahead.',head:'Rivals start some points ahead.',
+ prism:'Prism tiles join the sack: a prism fits any rack, but only one per row. This first level is a safe practice with a head start.',np3:'Two rivals share the kilns: fewer tiles reach you, so plan shorter rows.',
+ glaze:'Rivals start with blue tiles already set on their wall.',gray:'Unmarked wall: you pick the column for every finished row. Keep columns apart to score more.',
+ colb:'Rivals score extra for every full column.',np4:'Four at the table.',hard:'Masters look several takes ahead. Use the market: smoke and wards weaken them.'};
+function intro(R){if(!R||R.i!==0||R.boss||!AREAS[R.a].mech.length)return '';return AREAS[R.a].mech.map(m=>INTRO[m]).join(' ')}
 function arm(st,id){if(!(st.cons[id]>0)||st.armed.indexOf(id)>=0)return false;st.armed.push(id);return true}
-const Q={AREAS,PER,GATE,SK,SKI,TIER_AT,MILE,NOMODS,get OPEN(){return OPEN},set OPEN(v){OPEN=v},mulberry,hash,genRow,genTable,setTable,table,rating,level,mods,applyMods,applyLevel,result,coins,fresh,save,load,unlocked,areaStars,bosses,tierOpen,totalStars,record,buy,equip,unequip,arm,idx};
+const Q={TUNE,AREAS,PER,GATE,SK,SKI,TIER_AT,MILE,NOMODS,get OPEN(){return OPEN},set OPEN(v){OPEN=v},mulberry,hash,genRow,genTable,setTable,table,rating,level,mods,applyMods,applyLevel,result,coins,fresh,save,load,unlocked,areaStars,bosses,tierOpen,totalStars,record,buy,equip,unequip,arm,idx,respec,setPal,intro};
 if(typeof module!=='undefined'&&module.exports)module.exports=Q;else root.QUEST=Q})(this);
