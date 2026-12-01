@@ -666,6 +666,10 @@ html.sk .gx-drawer-head{padding-left:16px;padding-right:12px}
 
 /* QA W659: story Next button label was white on pale art */
 html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-weight:800}
+/* Owner 1 Dec: the phone bar is icons only; the Lessons word did not fit its 44 px button, so it shows an open-book icon (name kept for screen readers) */
+@media (max-width:640px){html body .gx-bar .gx-ibtn.gxst-q{font-size:0!important;padding:0;width:44px;min-width:44px;overflow:hidden;position:relative}
+ html body .gx-bar .gx-ibtn.gxst-q::before{content:'';position:absolute;inset:10px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat}}
+@media (max-width:640px){html body .gxst-q.gxst-qfix{display:none!important}}   /* phone: Lessons lives in the bar (qParent + recheck bring it home); the floating fallback pill would cover the prompt or an open window */
 
 /* ===== W457 Play view (src/ui2.js pvRender; hooks in ui3.js / ui5.js): one focus at a time. Scoped to #bd.pv so ?board=old keeps the old board. ===== */
 #bd.pv{--pv-paper:#f8edd2;--pv-paper2:#efdcb2;--pv-ink:#3b2a1c;--pv-wood:#5a3c22;--pv-gold:#ffd25a;--pv-ok:#1f6a2b;--pv-no:#a2382a;
@@ -1190,6 +1194,14 @@ html:not(.ph) .gx-bar #prompt{font-size:16px!important}
 html:not(.ph) .gx-bar .gxst-q{font-size:16px}
 html:not(.ph) #acts button,html:not(.ph) #acts button *{font-size:16px!important}
 html.ph .gx-bar .gxst-q{width:0;min-width:0;padding:0;border:0;overflow:hidden}   /* phone: no room in the bar; the shell moves Lessons to a floating pill in a free corner */
+/* Owner 1 Dec (HUD rule): phone = board + slim bar + prompt + bottom dock. Places sit on a grid that never overlaps (centres 31% apart, cells 29% wide). */
+#bd.pv.tall .pv-board:not(.pv-board-s):not(.pv-board-t) .pv-cell{width:29%}
+#bd.pv.tall .pv-board:not(.pv-board-s):not(.pv-board-t) .pv-tin{max-width:100%}
+#bd.pv.tall .pv-board-s:not(.pv-board-t) .pv-cell{width:23%}
+/* seat chips live in the Players window (top bar); the resource row stays: it is what you pay with */
+#bd.pv.tall .pv-hud .chips{display:none}
+/* Places / Meadow / City / Goals become the bottom dock, under the hand, above the main action */
+#bd.pv.tall .pv-tabs{order:9}
 
 :root{--ink:#3b2f2a;--paper:#f6ecd6;--paper2:#ecdcba;--wood:#a67c52;--wood2:#7c5636;--leaf:#5f8f4a;--gold:#e3b02e;--red:#b04a38;--gx-bg:#2c3b27;--gx-bar:#22301f;--gx-panel:#f6ecd6;--gx-ink:#3b2f2a;--gx-accent:#e3b02e;--gx-dock-w:clamp(330px,31vw,430px);--gx-bar-h:48px;
   --font:'Palatino Linotype','Book Antiqua',Palatino,'Iowan Old Style','Hoefler Text',Georgia,'DejaVu Serif',serif}
@@ -3553,7 +3565,7 @@ window.GXGLBQ = window.GXGLBQ || [];
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -3567,6 +3579,10 @@ window.GXGLBQ = window.GXGLBQ || [];
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
@@ -10133,7 +10149,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     tutStart = function () { try { GX.close(); } catch (e) { } closePop(); GXST.picker(); };
     tutOffer = function () { return false; };
     tutDone = function () { try { var b = JSON.parse(localStorage.getItem('gxst-hollowbough') || '{}').best || {}; return Object.keys(b).length >= lessons.length; } catch (e) { return false; } };
-    GXST.init({ game: 'hollowbough', scenarios: lessons, storageKey: 'gxst-hollowbough', keepClear: ['.pv-hud', '.pv-tabs', '#bd .pv-panel', '#bd .strip.hand .hc', '#acts'], keepPlace: true,
+    GXST.init({ game: 'hollowbough', scenarios: lessons, storageKey: 'gxst-hollowbough', qParent: '.gx-bar', recheck: true, keepClear: ['#barprompt', '.pv-hud', '.pv-tabs', '#bd .pv-panel', '#bd .strip.hand .hc', '#acts'], keepPlace: true,
       settled: function () { return !!G && !UI.animBusy && !UI.cards.length && !G.q && HB.actor(G) === 0 && !UI.sel; } });
     // the phone layout makes room for the card while a lesson runs: lay out again when a lesson starts, ends or the card changes size
     addEventListener('gxst', function () { if ($('#bd.pv.tall')) setTimeout(function () { try { render(); } catch (e) { } }, 0); });
