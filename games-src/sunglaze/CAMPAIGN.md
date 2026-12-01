@@ -28,6 +28,7 @@ rival slips, take first, smaller rival head start / set tiles / column bonus, we
 
 ## Playtime model (a model, not a playtest)
 Run 1 (before tuning, gate 40): novice 134 h (stuck from area 5), average (median) 19.7 h, expert 12.6 h; x3300 real time over 3 bots, 167 sim h in 180 s wall.
-Tuning applied after run 1: gate 60 stars, lower rival slip curves, normal rivals in late levels of areas 3-7. Run 2 result: not yet recorded
-(rerun `node sim/playtime.js`). Target: 40-50 h median, >= 25 h expert. Open: final boss is still won 4/12 by the expert bot (target <= 25%);
+Tuning applied after run 1: gate 60 stars, lower rival slip curves, normal rivals in late levels of areas 3-7. Run 2 (gate 60): average (median)
+23.2 h, expert 13.3 h, novice 491 h (stuck from area 4); x2371 real time, 527 sim h in 801 s wall. Still short: the bots win most levels in 1-2
+tries, so the next lever is sharper rivals in mid-area levels (normal from level 10, hard in areas 6-8), not more grind. Target: 40-50 h median, >= 25 h expert. Open: final boss is still won 4/12 by the expert bot (target <= 25%);
 raising its head start does not change it (the hard rival plays the lead away), so the next lever is the boss's look-ahead or a minimum score.
