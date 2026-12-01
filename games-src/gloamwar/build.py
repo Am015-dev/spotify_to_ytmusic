@@ -9,9 +9,10 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
        'icons.js': os.path.join(S, 'icons.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
        'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
+       'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
-css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css'))
+css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
 css = font('IM Fell English', 'fell-r.woff2') + font('IM Fell English SC', 'fell-sc.woff2') + '\n' + css
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
 ART = os.path.join(SP, '..', 'games', 'shipwreck-isle', 'media'); GA = os.path.join(S, 'art')
@@ -25,7 +26,9 @@ gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k
 body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;</script>\n<script src="icons.js"></script>' % json.dumps(gwimg), 1)
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
-    body = body.replace(tag, '<script>\n' + rd(p).replace('</script', '<\\/script') + '\n</script>')
+    js = rd(p)
+    if f == 'campaign.js': js = 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':')) + ';\n' + js
+    body = body.replace(tag, '<script>\n' + js.replace('</script', '<\\/script') + '\n</script>')
 out = h + body
 open(os.path.join(D, 'gloamwar.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

@@ -7,6 +7,8 @@
   var SPOT = [[0.2, 0.14], [0.56, 0.2], [0.84, 0.36], [0.52, 0.5], [0.18, 0.64], [0.48, 0.8], [0.82, 0.88], [0.18, 0.92]];
   var TINT = { 1: 'rgba(120,70,20,.18)', 2: 'rgba(40,80,140,.20)', 3: 'rgba(40,110,60,.20)', 4: 'rgba(30,10,40,.38)' };
   var ACTN = ['', 'Act I · The Cellars', 'Act II · The Drowned Abbey', 'Act III · The Saltmarsh', 'Act IV · The Unlit'];
+  if (window.WDS) WDS.ACTS.forEach(function (A) { ACTN[A.a] = 'Act ' + ['I', 'II', 'III', 'IV'][A.a - 1] + ' · ' + A.title; });
+  var ST = function (s) { return window.WDS ? WDS.state(CAMP, s) : CAMP.done[s.id] ? 'done' : CAMP.unlocked.indexOf(s.id) >= 0 ? 'open' : 'hidden'; };
   function build() {
     var S = window.WD_STORY || { acts: {} }, list = D.SCEN_LIST, pos = {}, RH = 560, wrap = el('div', 'wmap');
     var nx = CAMP.story && CAMP.story.next, open = function (id) { return CAMP.unlocked.indexOf(id) >= 0; };
@@ -20,21 +22,23 @@
     });
     // roads: every unlock edge, solid once the start is cleared
     var svg = '<svg class="wroads" viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
-    list.forEach(function (s) { (s.unlock || []).forEach(function (t) {
-      var a = pos[s.id], b = pos[t]; if (!a || !b) return;
+    // story branches (unlockIf): drawn only once that path is open or closed to you
+    var edges = []; list.forEach(function (s) { (s.unlock || []).forEach(function (t) { edges.push([s, t]); }); Object.keys(s.unlockIf || {}).forEach(function (f) { s.unlockIf[f].forEach(function (t) { if (ST(D.SCEN[t]) !== 'hidden') edges.push([s, t]); }); }); });
+    edges.forEach(function (e) { var s = e[0], t = e[1]; (function () {
+      var a = pos[s.id], b = pos[t]; if (!a || !b || ST(D.SCEN[t]) === 'hidden' && D.SCEN[t].needs) return;
       var x1 = a.x * 1000, y1 = a.y * H, x2 = b.x * 1000, y2 = b.y * H, mx = (x1 + x2) / 2 + (y2 - y1) * 0.25, my = (y1 + y2) / 2;
-      svg += '<path class="' + (CAMP.done[s.id] ? 'on' : '') + '" d="M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2 + '"/>';
-    }); });
+      svg += '<path class="' + (CAMP.done[s.id] && ST(D.SCEN[t]) !== 'locked' ? 'on' : '') + '" d="M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2 + '"/>';
+    })(); });
     wrap.insertAdjacentHTML('beforeend', svg + '</svg>');
     list.forEach(function (s) {
-      var p = pos[s.id]; if (!p) return;
+      var p = pos[s.id], st = ST(s); if (!p || st === 'hidden' && s.needs) return;   // a branch you have not reached: no spoiler
       var o = open(s.id), d = !!CAMP.done[s.id], img = d ? 'node-done' : !o ? 'node-locked' : s.boss ? 'node-boss' : 'node-open';
       var b = el('button', 'node pin' + (d ? ' done' : o ? ' open' : ' locked') + (s.boss ? ' boss' : '') + (s.id === cur ? ' cur' : ''));
       b.type = 'button'; b.style.left = (p.x * 100) + '%'; b.style.top = (p.y * 100) + '%';
       b.setAttribute('aria-label', s.id + '. ' + s.n + (d ? ', cleared' : o ? ', open' : ', locked'));
       b.innerHTML = '<span class="pcoin" style="background-image:url(' + WD_MAP[img] + ')"><span class="no">' + s.id + '</span></span>' +
         (d ? '<span class="pstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg></span>' : '') +
-        '<span class="pname">' + esc(o || d ? s.n : 'Locked') + (s.boss ? ' <em>boss</em>' : '') + '</span>';
+        '<span class="pname">' + esc(o || d ? s.n : st === 'locked' ? s.n + ' (' + WDS.lockText(s) + ')' : 'Locked') + (s.boss ? ' <em>boss</em>' : s.side ? ' <em>side</em>' : '') + '</span>';
       if (o || d) b.addEventListener('click', function () { showBrief(s.id); }); else b.disabled = true;
       wrap.appendChild(b);
     });

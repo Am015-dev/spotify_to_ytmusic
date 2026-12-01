@@ -65,16 +65,14 @@ body{background:var(--wood)}
 #gwban{position:fixed;left:0;right:0;top:40%;z-index:63;pointer-events:none;text-align:center;font-family:var(--gx-title)!important;font-size:2rem;color:#fff3d6;text-shadow:0 2px 6px #000;padding:14px 0;background:linear-gradient(90deg,transparent,rgba(30,18,8,.85) 20%,rgba(30,18,8,.85) 80%,transparent);opacity:0;transform:scaleY(0);transition:opacity .25s,transform .25s}
 #gwban.on{opacity:1;transform:none}
 #zoomb button{background:ART('ui-iconbtn.webp') center/100% 100%,radial-gradient(circle,#f6ead0 0 58%,transparent 60%);border:0;color:var(--ink);font-family:var(--gx-title)!important;font-size:1.5rem;width:46px;height:46px}
-#mini{display:none}
 @media (min-width:1000px){
  #dock{gap:14px;padding:18px}
  #dock #msg{font-size:1.25rem;min-height:64px}
  #tNat{display:inline-flex!important}
  #tbar .pc.t{display:flex}
  #tbar .rb,#tbar .tab{width:50px;height:50px;flex-basis:50px}
- #mini{display:block;font-size:16px;line-height:1.35;color:#f3e6c6;background:rgba(20,12,6,.55);border:1px solid rgba(232,195,106,.4);border-radius:10px;padding:10px 14px}
- #mini b{font-family:var(--gx-title)!important;font-weight:400;color:#e8c36a;display:block;margin-bottom:4px}
- #mini p{margin:0 0 4px}
+ #recent{background:rgba(20,12,6,.6);border:1px solid rgba(232,195,106,.45)!important;border-radius:12px;padding:6px 14px 10px!important}
+ #recent h4{font-family:var(--gx-title)!important;color:#e8c36a!important}
  .die{width:60px;height:60px}
  .act{min-height:58px;flex:1 1 140px}
  .sheet{background:transparent}

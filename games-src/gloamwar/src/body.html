@@ -17,7 +17,7 @@
     <div id="phase" role="status"><div id="msg" aria-live="polite" role="button" tabindex="0" aria-label="What to do now"></div><b id="phT"></b><span id="phS"></span></div>
     <div id="drow"><div id="mydice"></div></div>
     <div id="acts"></div>
-    <div id="mini" aria-label="Last events"></div>
+    <div id="recent" aria-label="Last events"></div>
   </div>
 </div>
 <div id="scrim"></div>
@@ -29,10 +29,10 @@
   <svg id="crest" viewBox="0 0 200 200" aria-hidden="true"></svg>
   <h1 class="logo">GLOAM<i>WAR</i></h1>
   <p class="tag">An old map. Two great alliances. One small Company carrying the Hollow Crown to the Kiln.</p>
-  <div class="trow"><button class="btn pri big" id="playD" type="button">Play the Dawn League</button></div>
-  <div class="trow"><button class="btn red big" id="playG" type="button">Play the Gloam</button></div>
-  <div class="trow"><span class="seg" id="segL"></span></div>
-  <div class="trow"><span id="tutSlot"></span><button class="btn" id="howB" type="button">How to play</button><button class="btn" data-gx="setd" type="button" id="tMenuB">Settings</button></div>
+  <div class="trow"><button class="btn pri big" id="startB" type="button">Start</button></div>
+  <div class="trow" id="contRow" hidden><button class="btn big" id="contB" type="button">Continue</button></div>
+  <div class="trow qrow"><span class="ql">Quick game</span><span class="seg" id="segS"></span><span class="seg" id="segL"></span><button class="btn" id="quickB" type="button">Play</button></div>
+  <div class="tcorner"><button class="rb" id="howB" type="button" aria-label="Rules">?</button><button class="rb" data-gx="setd" type="button" id="tMenuB" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 </div>
 <div class="scr" id="res"><div class="rcard" id="rcard"><i class="rem" id="rEmb"></i><p class="big" id="resH"></p><p class="rwho" id="rWho"></p><p id="resP" class="rwhy"></p><div class="rstats" id="rStats"></div><div class="row" id="resRow"></div></div></div>
 <script src="gx-scenario.js"></script>
@@ -58,5 +58,6 @@
 <script src="guide.js"></script>
 <script src="tutor.js"></script>
 <script src="gx-scenario-tutor.js"></script>
+<script src="gx-campaign.js"></script><script src="campaign.js"></script>
 <script src="lessons.js"></script>
 </body></html>

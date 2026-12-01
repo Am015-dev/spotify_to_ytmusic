@@ -166,7 +166,7 @@
   // strip + ring
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
-  var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }
+  var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var el = n.el && n.el.offsetParent !== null ? n.el : null;
@@ -188,6 +188,9 @@
   };
   var _dn = drawNow; drawNow = function () { _dn(); nxUpdate(); };
   setInterval(nxUpdate, 400); addEventListener('resize', nxUpdate);
+  addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
+  addEventListener('transitionend', nxUpdate, true);
+  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true });
   // the strip takes the top of the board: keep the map below it
   var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing

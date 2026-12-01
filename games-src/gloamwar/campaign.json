@@ -1,0 +1,7650 @@
+{
+ "game": "gloamwar",
+ "title": "The Long Night",
+ "version": 1,
+ "cast": {
+  "narrator": {
+   "name": "",
+   "icon": "lantern",
+   "color": "#5a3a20"
+  },
+  "orrin": {
+   "name": "Orrin",
+   "icon": "staff",
+   "color": "#4d5b6b"
+  },
+  "kestrel": {
+   "name": "Kestrel",
+   "icon": "bow",
+   "color": "#3f6b3a"
+  },
+  "darian": {
+   "name": "Darian",
+   "icon": "sword",
+   "color": "#6f7e8c"
+  },
+  "sylwen": {
+   "name": "Sylwen",
+   "icon": "oak",
+   "color": "#2f5a30"
+  },
+  "brokk": {
+   "name": "Brokk",
+   "icon": "axe",
+   "color": "#8a5a2b"
+  },
+  "pell": {
+   "name": "Pell",
+   "icon": "bindle",
+   "color": "#6e8a34"
+  },
+  "hobb": {
+   "name": "Hobb",
+   "icon": "candle",
+   "color": "#a8842c"
+  },
+  "murk": {
+   "name": "Captain Murk",
+   "icon": "orc",
+   "color": "#4a3a30"
+  },
+  "skarn": {
+   "name": "Skarn of the Hosts",
+   "icon": "wolf",
+   "color": "#a4512c"
+  },
+  "grell": {
+   "name": "Ashwife Grell",
+   "icon": "moon",
+   "color": "#3a2f45"
+  },
+  "marshal": {
+   "name": "The Wraith-Marshal",
+   "icon": "wraith",
+   "color": "#2b2b33"
+  },
+  "voice": {
+   "name": "The Voice of the Throne",
+   "icon": "skull",
+   "color": "#5a1a1a"
+  },
+  "vael": {
+   "name": "Vael the Brass Magus",
+   "icon": "pointy",
+   "color": "#6a5a2a"
+  },
+  "king": {
+   "name": "The Ashen King",
+   "icon": "crown",
+   "color": "#7a1e1e"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Lantern Lit",
+   "blurb": "The north. Learn the war one piece at a time."
+  },
+  {
+   "act": 2,
+   "title": "The Long War",
+   "blurb": "White walls, horse lords and the brass tower."
+  },
+  {
+   "act": 3,
+   "title": "Into the Ash",
+   "blurb": "The south, the gate and the Kiln."
+  }
+ ],
+ "twists": [
+  {
+   "id": "captain",
+   "where": "setup",
+   "how": "a Gloam captain (minion) starts on the map with its army"
+  },
+  {
+   "id": "king",
+   "where": "setup",
+   "how": "both captains on the map and the lantern deep in taint"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c01",
+   "act": 1,
+   "title": "The Lantern Wakes",
+   "boss": false,
+   "theatre": "Greenhold",
+   "regions": [
+    "hobstead",
+    "bramwash",
+    "flintbarrow",
+    "cinderwold"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "The lantern is lit. Time to walk."
+    },
+    {
+     "who": "kestrel",
+     "text": "Use your Character dice. Each one is a step."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "Good. The road is long, but we started."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 5,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Walk the lantern 3 steps by the end of turn 5.",
+    "k": "walk",
+    "n": 3
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 2 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [],
+   "ifs": [],
+   "feat": [
+    "dice",
+    "company"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c01",
+     "text": "Feature: Action dice, The Company"
+    }
+   ],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 36
+   }
+  },
+  {
+   "id": "c02",
+   "act": 1,
+   "title": "Hold the Vale",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "cragmaw",
+    "ferrystone",
+    "oakthrone"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Raiders gather at Cragmaw."
+    },
+    {
+     "who": "brokk",
+     "text": "Keep Ferrystone and Oakthrone. Stand firm."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "They broke on our shields. Well held."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 8,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Ferrystone and Oakthrone until the end of turn 8.",
+    "k": "hold",
+    "rids": [
+     "ferrystone",
+     "oakthrone"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "cragmaw",
+     "pt",
+     4,
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "armies"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c02",
+     "text": "Feature: Armies"
+    }
+   ],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 76
+   }
+  },
+  {
+   "id": "c03",
+   "act": 1,
+   "title": "Riders at Cragmaw",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "ferrystone",
+    "cragmaw"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "Cragmaw is thinly held today."
+    },
+    {
+     "who": "darian",
+     "text": "Hit it hard and take the walls."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "Cragmaw is ours. They will want it back."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 5,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Cragmaw by the end of turn 5.",
+    "k": "take",
+    "rids": [
+     "cragmaw"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "ferrystone",
+     "gr",
+     2,
+     1,
+     1
+    ],
+    [
+     "put",
+     "ferrystone",
+     "hl",
+     1,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 34
+   }
+  },
+  {
+   "id": "c04",
+   "act": 1,
+   "title": "The Gloam Stirs",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "cragmaw",
+    "ferrystone"
+   ],
+   "intro": [
+    {
+     "who": "grell",
+     "text": "Now you see the war from our side."
+    },
+    {
+     "who": "marshal",
+     "text": "Ferrystone sleeps. Wake it with fire."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marshal",
+     "text": "One town. The first of many."
+    }
+   ],
+   "opponent": {
+    "name": "Kestrel",
+    "cast": "kestrel",
+    "personality": "A ranger. Quick to strike, quick to vanish.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Ferrystone by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "ferrystone"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "cragmaw",
+     "pt",
+     4,
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "cards"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c04",
+     "text": "Feature: Cards"
+    }
+   ],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 76
+   }
+  },
+  {
+   "id": "c05",
+   "act": 1,
+   "title": "Hearth Bells",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "coldmoor",
+    "spire"
+   ],
+   "intro": [
+    {
+     "who": "pell",
+     "text": "Hearth and Deepforge still sit this war out."
+    },
+    {
+     "who": "hobb",
+     "text": "Ring the bells. Use Muster dice on both."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "The bells are ringing. Hearth marches."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Bring Hearthlands and Deepforge Clans to war by the end of turn 11.",
+    "k": "war",
+    "nats": [
+     "hl",
+     "df"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "hl",
+     3,
+     0
+    ],
+    [
+     "pol",
+     "df",
+     3,
+     0
+    ],
+    [
+     "put",
+     "coldmoor",
+     "pt",
+     3,
+     0,
+     0
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "politics"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c05",
+     "text": "Feature: Nations"
+    }
+   ],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 95
+   }
+  },
+  {
+   "id": "c06",
+   "act": 1,
+   "title": "Northmarch Burning",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "coldmoor",
+    "kettlecross",
+    "thistledown",
+    "northmarch"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "Smoke over Northmarch. They come from Coldmoor."
+    },
+    {
+     "who": "pell",
+     "text": "Raise troops at home. Hold the towns."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pell",
+     "text": "The hearths still burn. Thank you."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Thistledown and Kettlecross until the end of turn 14.",
+    "k": "hold",
+    "rids": [
+     "thistledown",
+     "kettlecross"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "coldmoor",
+     "pt",
+     5,
+     0,
+     1
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     2,
+     1,
+     0
+    ],
+    [
+     "put",
+     "thistledown",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    [
+     "put",
+     "northmarch",
+     "hl",
+     1,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "muster"
+   ],
+   "choice": {
+    "f": "ferry",
+    "q": "Riders can go to one place this winter.",
+    "a": [
+     "Save Ferrystone",
+     "Ferrystone gets 2 more troops later."
+    ],
+    "b": [
+     "Reinforce the Citadel",
+     "The Citadel gets 2 elites in Act 2."
+    ]
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c06",
+     "text": "Feature: Mustering"
+    }
+   ],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 139
+   }
+  },
+  {
+   "id": "c07",
+   "act": 1,
+   "title": "Wrenhollow Raid",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "coldmoor",
+    "kettlecross",
+    "northmarch"
+   ],
+   "intro": [
+    {
+     "who": "grell",
+     "text": "The shire folk are soft. Show them."
+    },
+    {
+     "who": "murk",
+     "text": "Northmarch or Kettlecross. Either will do."
+    }
+   ],
+   "outro": [
+    {
+     "who": "grell",
+     "text": "They will lock their doors now."
+    }
+   ],
+   "opponent": {
+    "name": "Hobb",
+    "cast": "hobb",
+    "personality": "Cheerful, and luckier than he looks.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Northmarch and Kettlecross by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "northmarch",
+     "kettlecross"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "coldmoor",
+     "pt",
+     4,
+     0,
+     1
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     1,
+     0,
+     0
+    ],
+    [
+     "put",
+     "northmarch",
+     "hl",
+     1,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 161
+   }
+  },
+  {
+   "id": "c08",
+   "act": 1,
+   "title": "The Deep Forges",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "redheath",
+    "frostdowns"
+   ],
+   "intro": [
+    {
+     "who": "brokk",
+     "text": "My clans sit by their fires."
+    },
+    {
+     "who": "brokk",
+     "text": "Get them angry. I know they have it in them."
+    }
+   ],
+   "outro": [
+    {
+     "who": "brokk",
+     "text": "Hear that? Hammers. Deepforge marches."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 6,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Bring Deepforge Clans to war by the end of turn 6.",
+    "k": "war",
+    "nat": "df"
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "df",
+     3,
+     0
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     3,
+     0,
+     0
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "heroes"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c08",
+     "text": "Feature: Heroes on the map"
+    }
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 52
+   }
+  },
+  {
+   "id": "c09",
+   "act": 1,
+   "title": "Hammerdeep Siege",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "redheath",
+    "kellcrag",
+    "brightwater",
+    "hammerdeep"
+   ],
+   "intro": [
+    {
+     "who": "brokk",
+     "text": "They want my halls. They will not get them."
+    },
+    {
+     "who": "darian",
+     "text": "Strongholds hold out. Make them pay for every wall."
+    }
+   ],
+   "outro": [
+    {
+     "who": "brokk",
+     "text": "Not one stone lost. Drinks are on me."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Hammerdeep and Brightwater until the end of turn 14.",
+    "k": "hold",
+    "rids": [
+     "hammerdeep",
+     "brightwater"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     5,
+     0,
+     0
+    ],
+    [
+     "put",
+     "kellcrag",
+     "pt",
+     3,
+     0,
+     1
+    ],
+    [
+     "put",
+     "brightwater",
+     "hl",
+     3,
+     1,
+     0
+    ],
+    [
+     "put",
+     "hammerdeep",
+     "df",
+     0,
+     1,
+     0
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "sieges"
+   ],
+   "choice": {
+    "f": "forge",
+    "q": "Brokk asks what the forges should make.",
+    "a": [
+     "Blades",
+     "Act 2 armies get 1 more elite."
+    ],
+    "b": [
+     "Shields for the shire",
+     "The Hearthlands get 2 more troops in Act 1."
+    ]
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c09",
+     "text": "Feature: Sieges"
+    }
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 141
+   }
+  },
+  {
+   "id": "c10",
+   "act": 1,
+   "title": "Brightwater Market",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "redheath",
+    "brightwater"
+   ],
+   "intro": [
+    {
+     "who": "skarn",
+     "text": "Brightwater is rich and badly walled."
+    },
+    {
+     "who": "skarn",
+     "text": "Ride in from Redheath. Take it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "skarn",
+     "text": "Gold and grain. The Hosts eat well tonight."
+    }
+   ],
+   "opponent": {
+    "name": "Brokk",
+    "cast": "brokk",
+    "personality": "Stubborn smith. Never gives ground.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 12,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Brightwater by the end of turn 12.",
+    "k": "take",
+    "rids": [
+     "brightwater"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     6,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 32
+   }
+  },
+  {
+   "id": "c11",
+   "act": 1,
+   "title": "Silverbough Shadows",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "badgermarsh",
+    "grimmere"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Grell is hunting the lantern."
+    },
+    {
+     "who": "kestrel",
+     "text": "Each step risks a hunt. Keep the taint low."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "She lost the scent. Well hidden."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 4,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Keep the taint below 4 until the end of turn 4.",
+    "k": "safe",
+    "n": 4
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Taint 2 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 2
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "comp",
+     "badgermarsh",
+     0
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "hunt"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c11",
+     "text": "Feature: The hunt"
+    }
+   ],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 41
+   }
+  },
+  {
+   "id": "c12",
+   "act": 1,
+   "title": "Lamps in the Dark",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "coldstead",
+    "tansytor",
+    "umbermere"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "Lamps change one die each turn."
+    },
+    {
+     "who": "pell",
+     "text": "Spend them when the dice go wrong."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "Five steps in the dark. Nicely done."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Walk the lantern 4 steps by the end of turn 7.",
+    "k": "walk",
+    "n": 4
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 3 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "coldstead",
+     0
+    ],
+    [
+     "taint",
+     1
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "lamps"
+   ],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c12",
+     "text": "Feature: Lamps"
+    }
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 69
+   }
+  },
+  {
+   "id": "c13",
+   "act": 1,
+   "title": "Coldstead Ambush",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "ottercrag",
+    "rookwold",
+    "pikefen"
+   ],
+   "intro": [
+    {
+     "who": "grell",
+     "text": "The little ones walk near Coldstead."
+    },
+    {
+     "who": "marshal",
+     "text": "Hunt them. Put dice in the hunt box."
+    }
+   ],
+   "outro": [
+    {
+     "who": "grell",
+     "text": "They feel it now. The weight grows."
+    }
+   ],
+   "opponent": {
+    "name": "Pell",
+    "cast": "pell",
+    "personality": "Small, brave, hard to catch.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 8,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Push the lantern's taint to 3 by the end of turn 8.",
+    "k": "taint",
+    "n": 3
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "ottercrag",
+     0
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 48
+   }
+  },
+  {
+   "id": "c14",
+   "act": 1,
+   "title": "Oakthrone Council",
+   "boss": false,
+   "theatre": "Hearthlands",
+   "regions": [
+    "coldstead",
+    "heronmarsh",
+    "cragmaw"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "The council says strike first."
+    },
+    {
+     "who": "darian",
+     "text": "Two armies. One target. Cragmaw."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The north is clear of raiders."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 8,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Cragmaw by the end of turn 8.",
+    "k": "take",
+    "rids": [
+     "cragmaw"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "coldstead",
+     "gr",
+     1,
+     2,
+     1
+    ],
+    [
+     "put",
+     "heronmarsh",
+     "hl",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "ferry",
+     "a": [
+      [
+       "put",
+       "ferrystone",
+       "hl",
+       2,
+       0,
+       0
+      ]
+     ],
+     "b": []
+    },
+    {
+     "f": "forge",
+     "a": [],
+     "b": [
+      [
+       "put",
+       "heronmarsh",
+       "hl",
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 55
+   }
+  },
+  {
+   "id": "c15",
+   "act": 1,
+   "title": "Sailhaven Shore",
+   "boss": false,
+   "theatre": "Deepforge",
+   "regions": [
+    "duskhollow",
+    "wrenhollow",
+    "sailhaven",
+    "westdelve"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Ships at Sailhaven. Raiders at Duskhollow."
+    },
+    {
+     "who": "brokk",
+     "text": "Westdelve is mine. Hold both."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The ships sail west in peace."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 5,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Sailhaven and Westdelve until the end of turn 5.",
+    "k": "hold",
+    "rids": [
+     "sailhaven",
+     "westdelve"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "duskhollow",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "wrenhollow",
+     "pt",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 30
+   }
+  },
+  {
+   "id": "c49",
+   "act": 1,
+   "title": "Kellcrag Watch",
+   "boss": false,
+   "theatre": "Deepforge",
+   "regions": [
+    "kellcrag",
+    "ironreach",
+    "hammerdeep"
+   ],
+   "intro": [
+    {
+     "who": "brokk",
+     "text": "Raiders on two sides of my hills."
+    },
+    {
+     "who": "sylwen",
+     "text": "Hold Hammerdeep and Ironreach."
+    }
+   ],
+   "outro": [
+    {
+     "who": "brokk",
+     "text": "The hills are still ours."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 15,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Hammerdeep and Ironreach until the end of turn 15.",
+    "k": "hold",
+    "rids": [
+     "hammerdeep",
+     "ironreach"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "kellcrag",
+     "pt",
+     3,
+     0,
+     1
+    ],
+    [
+     "put",
+     "ironreach",
+     "df",
+     1,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 545
+   }
+  },
+  {
+   "id": "c50",
+   "act": 1,
+   "title": "Greenhold Rises",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "hollowdeep",
+    "stagheath",
+    "lanternvale",
+    "silverbough"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "They come for the woods now."
+    },
+    {
+     "who": "kestrel",
+     "text": "Keep Lanternvale and Silverbough."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The trees stand. So do we."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Lanternvale and Silverbough until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "lanternvale",
+     "silverbough"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hollowdeep",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "stagheath",
+     "pt",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 126
+   }
+  },
+  {
+   "id": "c51",
+   "act": 1,
+   "title": "Wetherbarrow Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "wetherbarrow",
+    "kettlecross",
+    "thistledown"
+   ],
+   "intro": [
+    {
+     "who": "murk",
+     "text": "The shire road is open."
+    },
+    {
+     "who": "grell",
+     "text": "Take Kettlecross or Thistledown."
+    }
+   ],
+   "outro": [
+    {
+     "who": "murk",
+     "text": "The shire pays tribute now."
+    }
+   ],
+   "opponent": {
+    "name": "Pell",
+    "cast": "pell",
+    "personality": "Small, brave, hard to catch.",
+    "aiLevel": "easy",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take 1 of Kettlecross and Thistledown by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "kettlecross",
+     "thistledown"
+    ],
+    "n": 1
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "put",
+     "wetherbarrow",
+     "pt",
+     5,
+     1,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 80
+   }
+  },
+  {
+   "id": "c52",
+   "act": 1,
+   "title": "Steppe Raiders",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "hazelbarrow",
+    "redheath",
+    "brightwater",
+    "oakthrone"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "Riders from the steppe, many of them."
+    },
+    {
+     "who": "brokk",
+     "text": "Brightwater and Oakthrone. Hold."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "They rode off. Market day is back."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Brightwater and Oakthrone until the end of turn 14.",
+    "k": "hold",
+    "rids": [
+     "brightwater",
+     "oakthrone"
+    ]
+   },
+   "twist": null,
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hazelbarrow",
+     "sh",
+     6,
+     1,
+     0
+    ],
+    [
+     "put",
+     "redheath",
+     "sh",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 113
+   }
+  },
+  {
+   "id": "c16",
+   "act": 1,
+   "title": "The Wraith-Marshal",
+   "boss": true,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "cragmaw",
+    "ferrystone",
+    "coldstead",
+    "heronmarsh"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "The Wraith-Marshal himself holds Cragmaw."
+    },
+    {
+     "who": "orrin",
+     "text": "Break him there, and the north is free."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "He fled east. The north is ours."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "easy",
+    "aiStyle": "Gloam",
+    "taunt": "The north will burn again.",
+    "praise": "This is not the end of me."
+   },
+   "setup": {
+    "side": "D",
+    "lim": 13,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Cragmaw by the end of turn 13.",
+    "k": "take",
+    "rids": [
+     "cragmaw"
+    ]
+   },
+   "twist": {
+    "id": "captain",
+    "text": "The Wraith-Marshal starts at Cragmaw and gives the Gloam an extra die."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "captain",
+     "text": "The Wraith-Marshal starts at Cragmaw and gives the Gloam an extra die."
+    },
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "cut",
+     "cragmaw",
+     "pt"
+    ],
+    [
+     "put",
+     "cragmaw",
+     "pt",
+     2,
+     1,
+     1
+    ],
+    [
+     "minion",
+     "marshal",
+     "cragmaw"
+    ],
+    [
+     "put",
+     "ferrystone",
+     "gr",
+     2,
+     3,
+     1
+    ],
+    [
+     "put",
+     "coldstead",
+     "hl",
+     4,
+     1,
+     0
+    ],
+    [
+     "put",
+     "heronmarsh",
+     "df",
+     2,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "minions"
+   ],
+   "choice": {
+    "f": "herald",
+    "q": "His herald is caught at Cragmaw.",
+    "a": [
+     "Spare him",
+     "He talks. Vael's tower starts weaker."
+    ],
+    "b": [
+     "Send him back",
+     "A message of strength: +2 cards for the Act 2 boss."
+    ]
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "marshal",
+     "text": "The Wraith-Marshal portrait"
+    }
+   ],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 154
+   }
+  },
+  {
+   "id": "c17",
+   "act": 2,
+   "title": "White Walls",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "wraithpass",
+    "quarryglen",
+    "citadel",
+    "crossing"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "My city. My walls. They come from the pass."
+    },
+    {
+     "who": "kestrel",
+     "text": "Hold the Citadel and the Crossing."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The white walls stand."
+    }
+   ],
+   "opponent": {
+    "name": "Captain Murk",
+    "cast": "murk",
+    "personality": "A loud raider. Hits whatever is closest.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Aurel Citadel and Varrow Crossing until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "citadel",
+     "crossing"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "wraithpass",
+     "pt",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     5,
+     0,
+     1
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "ferry",
+     "a": [],
+     "b": [
+      [
+       "put",
+       "citadel",
+       "au",
+       0,
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "f": "forge",
+     "a": [
+      [
+       "put",
+       "citadel",
+       "au",
+       0,
+       1,
+       0
+      ]
+     ],
+     "b": []
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 154
+   }
+  },
+  {
+   "id": "c18",
+   "act": 2,
+   "title": "Kestrel's Strike",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "citadel",
+    "wraithpass",
+    "oxendale",
+    "teaselwick"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "The pass is thin. I can see it from here."
+    },
+    {
+     "who": "darian",
+     "text": "Then we go. Now, before they fill it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The pass is ours. The Gloam bleeds."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Wraithpass by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "wraithpass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "citadel",
+     "au",
+     2,
+     2,
+     1
+    ],
+    [
+     "out",
+     "kestrel",
+     "citadel"
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 116
+   }
+  },
+  {
+   "id": "c19",
+   "act": 2,
+   "title": "Hold the Pass",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "citadel",
+    "charglen",
+    "wraithpass",
+    "barleycombe"
+   ],
+   "intro": [
+    {
+     "who": "voice",
+     "text": "The white city wants our pass."
+    },
+    {
+     "who": "voice",
+     "text": "Hold Wraithpass. Give nothing."
+    }
+   ],
+   "outro": [
+    {
+     "who": "voice",
+     "text": "The pass is still ours."
+    }
+   ],
+   "opponent": {
+    "name": "Darian",
+    "cast": "darian",
+    "personality": "Proud captain of the white walls.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Wraithpass until the end of turn 11.",
+    "k": "hold",
+    "rids": [
+     "wraithpass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "citadel",
+     "au",
+     1,
+     1,
+     0
+    ],
+    [
+     "put",
+     "charglen",
+     "pt",
+     2,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 102
+   }
+  },
+  {
+   "id": "c20",
+   "act": 2,
+   "title": "Varrn Rides",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "sbrass",
+    "belllea",
+    "birchmarsh"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "The horse lords wait and watch."
+    },
+    {
+     "who": "hobb",
+     "text": "Muster dice. Keep at them."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "Hooves like thunder. Varrn rides!"
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 5,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Bring Varrn to war by the end of turn 5.",
+    "k": "war",
+    "nat": "va"
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "va",
+     3,
+     0
+    ],
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "put",
+     "sbrass",
+     "cv",
+     2,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 39
+   }
+  },
+  {
+   "id": "c21",
+   "act": 2,
+   "title": "The Fords",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "corvel",
+    "sbrass",
+    "fords",
+    "shieldkeep"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Vael sends brass troops at the Fords."
+    },
+    {
+     "who": "darian",
+     "text": "Hold the Fords and Shieldkeep."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The river ran brass. We held."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Corvel Fords and Shieldkeep until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "fords",
+     "shieldkeep"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "corvel",
+     "cv",
+     3,
+     1,
+     0
+    ],
+    [
+     "put",
+     "sbrass",
+     "cv",
+     4,
+     0,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "forge",
+     "a": [
+      [
+       "put",
+       "fords",
+       "va",
+       0,
+       1,
+       0
+      ]
+     ],
+     "b": []
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 519
+   }
+  },
+  {
+   "id": "c22",
+   "act": 2,
+   "title": "Brass Hills Muster",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "corvel",
+    "whisperwood",
+    "fords",
+    "hallowmead"
+   ],
+   "intro": [
+    {
+     "who": "vael",
+     "text": "My brass soldiers are ready."
+    },
+    {
+     "who": "vael",
+     "text": "Fords or Hallowmead. Bring me one."
+    }
+   ],
+   "outro": [
+    {
+     "who": "vael",
+     "text": "Excellent. The plains are mine to burn."
+    }
+   ],
+   "opponent": {
+    "name": "Kestrel",
+    "cast": "kestrel",
+    "personality": "A ranger. Quick to strike, quick to vanish.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take 1 of Corvel Fords and Hallowmead by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "fords",
+     "hallowmead"
+    ],
+    "n": 1
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "put",
+     "corvel",
+     "cv",
+     4,
+     1,
+     0
+    ],
+    [
+     "put",
+     "whisperwood",
+     "cv",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 127
+   }
+  },
+  {
+   "id": "c23",
+   "act": 2,
+   "title": "Whisperwood",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fords",
+    "larkridge",
+    "nbrass",
+    "sbrass"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "The brass towns feed Vael's tower."
+    },
+    {
+     "who": "kestrel",
+     "text": "Take one. Starve him."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "One brass town down. He felt that."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take 1 of North Brassmoor and South Brassmoor by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "nbrass",
+     "sbrass"
+    ],
+    "n": 1
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "fords",
+     "va",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "larkridge",
+     "va",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 140
+   }
+  },
+  {
+   "id": "c24",
+   "act": 2,
+   "title": "Road to the Gate",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fernlea",
+    "nabbrook"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "The gate is close now. Two regions."
+    },
+    {
+     "who": "pell",
+     "text": "Reach it and step onto the Ashen Road."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "We stand on the road. No turning back."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Bring the lantern onto the Ashen Road by the end of turn 16.",
+    "k": "road",
+    "n": 0
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 4 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "fernlea",
+     0
+    ],
+    [
+     "taint",
+     2
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [
+    "road"
+   ],
+   "choice": {
+    "f": "scout",
+    "q": "Who scouts the road ahead?",
+    "a": [
+     "Pell",
+     "Act 3 road chapter starts with 1 less taint."
+    ],
+    "b": [
+     "Hobb",
+     "The Kiln chapter starts with 1 less taint."
+    ]
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "f-c24",
+     "text": "Feature: The Ashen Road"
+    }
+   ],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 44
+   }
+  },
+  {
+   "id": "c25",
+   "act": 2,
+   "title": "Eyes on the Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "aldertor",
+    "briarreach"
+   ],
+   "intro": [
+    {
+     "who": "voice",
+     "text": "They are on our road. How bold."
+    },
+    {
+     "who": "voice",
+     "text": "Every turn there costs them. Hunt."
+    }
+   ],
+   "outro": [
+    {
+     "who": "voice",
+     "text": "The lantern dims. Good."
+    }
+   ],
+   "opponent": {
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "Steady old lamplighter. Plays the long game.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 3,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Push the lantern's taint to 7 by the end of turn 3.",
+    "k": "taint",
+    "n": 7
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "aldertor",
+     0
+    ],
+    [
+     "taint",
+     2
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 19
+   }
+  },
+  {
+   "id": "c26",
+   "act": 2,
+   "title": "Heronmoor",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "sorrelcrag",
+    "thornholt",
+    "brinemouth",
+    "lampfield"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Corsairs land at Sorrelcrag."
+    },
+    {
+     "who": "hobb",
+     "text": "Keep Brinemouth and Lampfield."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The coast is safe. For now."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Brinemouth and Lampfield until the end of turn 14.",
+    "k": "hold",
+    "rids": [
+     "brinemouth",
+     "lampfield"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "sorrelcrag",
+     "sh",
+     5,
+     1,
+     0
+    ],
+    [
+     "put",
+     "thornholt",
+     "sh",
+     4,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.5,
+    "games": 20,
+    "moves": 103
+   }
+  },
+  {
+   "id": "c27",
+   "act": 2,
+   "title": "Marrowmere Line",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "quarryglen",
+    "crossing",
+    "marrowmere",
+    "citadel"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "A Gloam host camps in Quarryglen."
+    },
+    {
+     "who": "kestrel",
+     "text": "Hold the Crossing and the Citadel."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "They broke on the line."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "crossing",
+     "citadel"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     8,
+     2,
+     2
+    ],
+    [
+     "put",
+     "crossing",
+     "au",
+     2,
+     1,
+     1
+    ],
+    [
+     "put",
+     "marrowmere",
+     "au",
+     2,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 155
+   }
+  },
+  {
+   "id": "c28",
+   "act": 2,
+   "title": "Hallowmead Burns",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "whisperwood",
+    "hallowmead",
+    "willowholt"
+   ],
+   "intro": [
+    {
+     "who": "vael",
+     "text": "Hallowmead feasts while I plan."
+    },
+    {
+     "who": "vael",
+     "text": "March from Whisperwood. End the feast."
+    }
+   ],
+   "outro": [
+    {
+     "who": "vael",
+     "text": "The feast hall is mine."
+    }
+   ],
+   "opponent": {
+    "name": "Hobb",
+    "cast": "hobb",
+    "personality": "Cheerful, and luckier than he looks.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 9,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Hallowmead by the end of turn 9.",
+    "k": "take",
+    "rids": [
+     "hallowmead"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "put",
+     "whisperwood",
+     "cv",
+     5,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 99
+   }
+  },
+  {
+   "id": "c29",
+   "act": 2,
+   "title": "Emberholt Night",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fernlea",
+    "emberholt"
+   ],
+   "intro": [
+    {
+     "who": "pell",
+     "text": "Grell is back. Her hunters are close."
+    },
+    {
+     "who": "hobb",
+     "text": "Keep the taint down. Hide well."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pell",
+     "text": "Morning. We are still us."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 5,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Keep the taint below 6 until the end of turn 5.",
+    "k": "safe",
+    "n": 6
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Taint 4 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "comp",
+     "fernlea",
+     0
+    ],
+    [
+     "taint",
+     2
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": {
+    "f": "refuge",
+    "q": "Refugees crowd the roads south.",
+    "a": [
+     "Shelter them in Varrn",
+     "Shieldkeep gets 2 more troops."
+    ],
+    "b": [
+     "Send them to the coast",
+     "Seawatch gets 2 more troops in Act 3."
+    ]
+   },
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 40
+   }
+  },
+  {
+   "id": "c30",
+   "act": 2,
+   "title": "Shieldkeep Stand",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fords",
+    "ravenreach",
+    "shieldkeep",
+    "hallowmead"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Vael throws everything at Shieldkeep."
+    },
+    {
+     "who": "sylwen",
+     "text": "Hold it and Hallowmead. Just hold."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The keep stands. Vael is out of brass."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Shieldkeep and Hallowmead until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "shieldkeep",
+     "hallowmead"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "put",
+     "fords",
+     "cv",
+     5,
+     1,
+     0
+    ],
+    [
+     "put",
+     "ravenreach",
+     "cv",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "refuge",
+     "a": [
+      [
+       "put",
+       "shieldkeep",
+       "va",
+       2,
+       0,
+       0
+      ]
+     ],
+     "b": []
+    },
+    {
+     "f": "forge",
+     "a": [
+      [
+       "put",
+       "shieldkeep",
+       "va",
+       0,
+       1,
+       0
+      ]
+     ],
+     "b": []
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 193
+   }
+  },
+  {
+   "id": "c31",
+   "act": 2,
+   "title": "The Voice Speaks",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "scorchford",
+    "yarrowdale"
+   ],
+   "intro": [
+    {
+     "who": "voice",
+     "text": "Seven walk with the lantern."
+    },
+    {
+     "who": "voice",
+     "text": "Let two fall. Hunt them hard."
+    }
+   ],
+   "outro": [
+    {
+     "who": "voice",
+     "text": "Two less lights in the dark."
+    }
+   ],
+   "opponent": {
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "Steady old lamplighter. Plays the long game.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Strike down 2 companions by the end of turn 16.",
+    "k": "kill",
+    "n": 2
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "scorchford",
+     0
+    ],
+    [
+     "taint",
+     4
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.75,
+    "games": 20,
+    "moves": 20
+   }
+  },
+  {
+   "id": "c53",
+   "act": 2,
+   "title": "Lampfield Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "quarryglen",
+    "nettlemoor",
+    "lampfield",
+    "citadel"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Two hosts, from the pass and the coast."
+    },
+    {
+     "who": "hobb",
+     "text": "Keep Lampfield and the Citadel."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The road is ours. They broke."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 15,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Lampfield and Aurel Citadel until the end of turn 15.",
+    "k": "hold",
+    "rids": [
+     "lampfield",
+     "citadel"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "nettlemoor",
+     "sh",
+     4,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 142
+   }
+  },
+  {
+   "id": "c54",
+   "act": 2,
+   "title": "The Horse Lords",
+   "boss": false,
+   "theatre": "Corvel",
+   "regions": [
+    "larkridge",
+    "ravenreach",
+    "sbrass"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "The riders want a fight."
+    },
+    {
+     "who": "darian",
+     "text": "Point them at South Brass."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The brass town is ours."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take South Brassmoor by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "sbrass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "larkridge",
+     "va",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "ravenreach",
+     "va",
+     2,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 159
+   }
+  },
+  {
+   "id": "c55",
+   "act": 2,
+   "title": "Brass Night",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "fords",
+    "mallowwick",
+    "corvel",
+    "nbrass"
+   ],
+   "intro": [
+    {
+     "who": "vael",
+     "text": "They dare come to my tower."
+    },
+    {
+     "who": "vael",
+     "text": "Hold Corvel and North Brass."
+    }
+   ],
+   "outro": [
+    {
+     "who": "vael",
+     "text": "My walls drink their courage."
+    }
+   ],
+   "opponent": {
+    "name": "Darian",
+    "cast": "darian",
+    "personality": "Proud captain of the white walls.",
+    "aiLevel": "normal",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 15,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Corvel Tower and North Brassmoor until the end of turn 15.",
+    "k": "hold",
+    "rids": [
+     "corvel",
+     "nbrass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "fords",
+     "va",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "mallowwick",
+     "au",
+     3,
+     1,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 367
+   }
+  },
+  {
+   "id": "c56",
+   "act": 2,
+   "title": "Windmere Fields",
+   "boss": false,
+   "theatre": "Varrn",
+   "regions": [
+    "dunridge",
+    "whisperwood",
+    "hallowmead",
+    "windmere"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "The Voice sends a host at the fields."
+    },
+    {
+     "who": "darian",
+     "text": "Hallowmead and Windmere must not fall."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The harvest is safe."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Hallowmead and Windmere until the end of turn 11.",
+    "k": "hold",
+    "rids": [
+     "hallowmead",
+     "windmere"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "dunridge",
+     "pt",
+     5,
+     1,
+     1
+    ],
+    [
+     "put",
+     "whisperwood",
+     "pt",
+     3,
+     0,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 108
+   }
+  },
+  {
+   "id": "c32",
+   "act": 2,
+   "title": "Vael the Brass Magus",
+   "boss": true,
+   "theatre": "Corvel",
+   "regions": [
+    "corvel",
+    "mallowwick",
+    "fords",
+    "whisperwood",
+    "oxenbrook"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "The brass tower. Vael is inside."
+    },
+    {
+     "who": "darian",
+     "text": "Break the walls. End him."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The tower is silent. The brass is melted."
+    }
+   ],
+   "opponent": {
+    "name": "Vael the Brass Magus",
+    "cast": "vael",
+    "personality": "Hides in his tower. Brass troops fight like veterans.",
+    "aiLevel": "normal",
+    "aiStyle": "Gloam",
+    "taunt": "Brass outlasts flesh.",
+    "praise": "My tower... my beautiful tower."
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Corvel Tower by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "corvel"
+    ]
+   },
+   "twist": {
+    "id": "captain",
+    "text": "Vael stands in Corvel Tower. His regulars fight as elites."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": {
+     "id": "captain",
+     "text": "Vael stands in Corvel Tower. His regulars fight as elites."
+    },
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "cv",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "minion",
+     "vael",
+     "corvel"
+    ],
+    [
+     "cut",
+     "corvel",
+     "cv",
+     2
+    ],
+    [
+     "put",
+     "mallowwick",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "fords",
+     "va",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "whisperwood",
+     "va",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "oxenbrook",
+     "au",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "herald",
+     "a": [
+      [
+       "cut",
+       "corvel",
+       "cv",
+       2
+      ]
+     ],
+     "b": [
+      [
+       "cards",
+       "D",
+       2
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "vael",
+     "text": "Vael the Brass Magus portrait"
+    }
+   ],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 121
+   }
+  },
+  {
+   "id": "c33",
+   "act": 3,
+   "title": "Saltfang Tide",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "saltfang",
+    "drakeford",
+    "brinemouth",
+    "seawatch"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Corsairs again. Bigger fleet."
+    },
+    {
+     "who": "hobb",
+     "text": "Hold Brinemouth and Seawatch."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The tide turned. So did they."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Brinemouth and Seawatch until the end of turn 11.",
+    "k": "hold",
+    "rids": [
+     "brinemouth",
+     "seawatch"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "saltfang",
+     "sh",
+     4,
+     1,
+     0
+    ],
+    [
+     "put",
+     "drakeford",
+     "sh",
+     5,
+     0,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "refuge",
+     "a": [],
+     "b": [
+      [
+       "put",
+       "seawatch",
+       "au",
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 82
+   }
+  },
+  {
+   "id": "c34",
+   "act": 3,
+   "title": "Corsair Coast",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "thornholt",
+    "brinemouth",
+    "dunesreach",
+    "khazmar",
+    "saltreach"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "Their camp at Thornholt feeds the raids."
+    },
+    {
+     "who": "darian",
+     "text": "Burn it out."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "No more raids from Thornholt."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 11,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Destroy the army at Thornholt by the end of turn 11.",
+    "k": "clear",
+    "rid": "thornholt"
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "thornholt",
+     "sh",
+     4,
+     0,
+     0
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     3,
+     2,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 65
+   }
+  },
+  {
+   "id": "c35",
+   "act": 3,
+   "title": "Red Sands",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "sorrelcrag",
+    "thornholt",
+    "brinemouth",
+    "redsand",
+    "haredowns"
+   ],
+   "intro": [
+    {
+     "who": "skarn",
+     "text": "Brinemouth has the best harbour."
+    },
+    {
+     "who": "skarn",
+     "text": "I want it. Go get it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "skarn",
+     "text": "The harbour flies our flag."
+    }
+   ],
+   "opponent": {
+    "name": "Darian",
+    "cast": "darian",
+    "personality": "Proud captain of the white walls.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Brinemouth by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "brinemouth"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "put",
+     "sorrelcrag",
+     "sh",
+     7,
+     2,
+     0
+    ],
+    [
+     "put",
+     "thornholt",
+     "sh",
+     3,
+     0,
+     0
+    ],
+    [
+     "cut",
+     "brinemouth",
+     "au",
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 95
+   }
+  },
+  {
+   "id": "c36",
+   "act": 3,
+   "title": "Steppe Gate",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "hazelbarrow",
+    "redheath",
+    "steppegate",
+    "ironwold",
+    "mirelea"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Steppe Gate lets the riders in."
+    },
+    {
+     "who": "brokk",
+     "text": "Shut it. Take the town."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "The gate is shut. The steppe is quiet."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Steppegate by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "steppegate"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hazelbarrow",
+     "gr",
+     2,
+     2,
+     1
+    ],
+    [
+     "put",
+     "redheath",
+     "hl",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.75,
+    "games": 20,
+    "moves": 142
+   }
+  },
+  {
+   "id": "c37",
+   "act": 3,
+   "title": "Khazmar Riders",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "hazelbarrow",
+    "ashfen",
+    "oakthrone",
+    "brightwater"
+   ],
+   "intro": [
+    {
+     "who": "brokk",
+     "text": "The riders from Khazmar come north."
+    },
+    {
+     "who": "sylwen",
+     "text": "Oakthrone and Brightwater must stand."
+    }
+   ],
+   "outro": [
+    {
+     "who": "brokk",
+     "text": "They rode home with empty saddles."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Oakthrone and Brightwater until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "oakthrone",
+     "brightwater"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "hl",
+     0,
+     1
+    ],
+    [
+     "put",
+     "hazelbarrow",
+     "sh",
+     6,
+     1,
+     0
+    ],
+    [
+     "put",
+     "ashfen",
+     "sh",
+     4,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": {
+    "f": "steppe",
+    "q": "A steppe chief offers a truce.",
+    "a": [
+     "Accept the truce",
+     "The Hosts are slower to war later."
+    ],
+    "b": [
+     "Refuse and strike",
+     "Silverbough gets 2 elites for the Gallowmere push."
+    ]
+   },
+   "unlock": [],
+   "bal": {
+    "p": 0.35,
+    "games": 20,
+    "moves": 74
+   }
+  },
+  {
+   "id": "c38",
+   "act": 3,
+   "title": "The Dune Riders",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "lampfield",
+    "sorrelcrag",
+    "nettlemoor",
+    "mossdale"
+   ],
+   "intro": [
+    {
+     "who": "skarn",
+     "text": "The south is ripe. Take three points of it."
+    },
+    {
+     "who": "voice",
+     "text": "Cities count one. Strongholds two."
+    }
+   ],
+   "outro": [
+    {
+     "who": "skarn",
+     "text": "The south bends the knee."
+    }
+   ],
+   "opponent": {
+    "name": "Kestrel",
+    "cast": "kestrel",
+    "personality": "A ranger. Quick to strike, quick to vanish.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win 3 points of enemy cities and strongholds by the end of turn 16.",
+    "k": "vp",
+    "n": 3
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "cap",
+     "lampfield",
+     "G",
+     "sh",
+     2,
+     0,
+     0
+    ],
+    [
+     "put",
+     "sorrelcrag",
+     "sh",
+     6,
+     1,
+     0
+    ],
+    [
+     "put",
+     "nettlemoor",
+     "sh",
+     4,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 140
+   }
+  },
+  {
+   "id": "c39",
+   "act": 3,
+   "title": "Gallowmere",
+   "boss": false,
+   "theatre": "Greenhold",
+   "regions": [
+    "silverbough",
+    "glimwash",
+    "gallowmere",
+    "ashhollow"
+   ],
+   "intro": [
+    {
+     "who": "sylwen",
+     "text": "Gallowmere is half empty. The Marshal rides south."
+    },
+    {
+     "who": "kestrel",
+     "text": "Now. Strike while he is away."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sylwen",
+     "text": "Gallowmere falls. The Throne trembles."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Gallowmere by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "gallowmere"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "silverbough",
+     "gr",
+     2,
+     2,
+     1
+    ],
+    [
+     "put",
+     "glimwash",
+     "df",
+     3,
+     2,
+     0
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "steppe",
+     "a": [],
+     "b": [
+      [
+       "put",
+       "silverbough",
+       "gr",
+       0,
+       2,
+       0
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 129
+   }
+  },
+  {
+   "id": "c40",
+   "act": 3,
+   "title": "The Ashen Road",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "aldertor",
+    "gorsebrook"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "Reach the gate, then three steps up."
+    },
+    {
+     "who": "pell",
+     "text": "Is that all? It feels like a mountain."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "Over halfway. The Kiln glows ahead."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 16.",
+    "k": "road",
+    "n": 3
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 6 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "aldertor",
+     0
+    ],
+    [
+     "taint",
+     4
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "scout",
+     "a": [
+      [
+       "taint",
+       3
+      ]
+     ],
+     "b": []
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 32
+   }
+  },
+  {
+   "id": "c41",
+   "act": 3,
+   "title": "The Hunt Tightens",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "glimwash",
+    "bleakmoor"
+   ],
+   "intro": [
+    {
+     "who": "grell",
+     "text": "They are close to the Kiln."
+    },
+    {
+     "who": "voice",
+     "text": "Push the taint high. Break them."
+    }
+   ],
+   "outro": [
+    {
+     "who": "grell",
+     "text": "They stumble. The lantern is ours soon."
+    }
+   ],
+   "opponent": {
+    "name": "Orrin",
+    "cast": "orrin",
+    "personality": "Steady old lamplighter. Plays the long game.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Push the lantern's taint to 9 by the end of turn 16.",
+    "k": "taint",
+    "n": 9
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "glimwash",
+     0
+    ],
+    [
+     "taint",
+     5
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 33
+   }
+  },
+  {
+   "id": "c42",
+   "act": 3,
+   "title": "Wraithpass",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "citadel",
+    "charglen",
+    "wraithpass",
+    "kestlestead"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Wraithpass guards the Throne's flank."
+    },
+    {
+     "who": "kestrel",
+     "text": "Take it and the Gloam must look at us."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The pass is ours again. For good."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 14,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Wraithpass by the end of turn 14.",
+    "k": "take",
+    "rids": [
+     "wraithpass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "citadel",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "charglen",
+     "va",
+     2,
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": {
+    "f": "last",
+    "q": "Who goes with the lantern at the end?",
+    "a": [
+     "Orrin stays with it",
+     "The Kiln chapter starts with 1 less taint."
+    ],
+    "b": [
+     "Kestrel leads the army",
+     "The Citadel gets 2 elites in the last fight."
+    ]
+   },
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 120
+   }
+  },
+  {
+   "id": "c43",
+   "act": 3,
+   "title": "Charglen Dark",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "glimwash",
+    "lindenfield"
+   ],
+   "intro": [
+    {
+     "who": "pell",
+     "text": "Grell hunts us all the way to the gate."
+    },
+    {
+     "who": "orrin",
+     "text": "Keep the taint under eleven. Breathe."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pell",
+     "text": "Still burning. Still us."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 7,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Keep the taint below 11 until the end of turn 7.",
+    "k": "safe",
+    "n": 11
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Taint 5 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "comp",
+     "glimwash",
+     0
+    ],
+    [
+     "taint",
+     3
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 47
+   }
+  },
+  {
+   "id": "c44",
+   "act": 3,
+   "title": "Last Gloamriders",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "citadel",
+    "quarryglen",
+    "aldertor",
+    "blackgate",
+    "wraithpass"
+   ],
+   "intro": [
+    {
+     "who": "king",
+     "text": "They knock on my black gate."
+    },
+    {
+     "who": "marshal",
+     "text": "Hold the gate and the pass."
+    }
+   ],
+   "outro": [
+    {
+     "who": "king",
+     "text": "Let them knock. The gate is mine."
+    }
+   ],
+   "opponent": {
+    "name": "Darian",
+    "cast": "darian",
+    "personality": "Proud captain of the white walls.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 8,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Blackgate and Wraithpass until the end of turn 8.",
+    "k": "hold",
+    "rids": [
+     "blackgate",
+     "wraithpass"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "put",
+     "citadel",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "au",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "aldertor",
+     "gr",
+     3,
+     2,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 93
+   }
+  },
+  {
+   "id": "c45",
+   "act": 3,
+   "title": "Cinderplain",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "cinderplain",
+    "charglen",
+    "emberwaste"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "The plain before the Spire. A host waits."
+    },
+    {
+     "who": "darian",
+     "text": "Clear it. Make room for the end."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The plain is ash and empty."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 10,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Destroy the army at Cinderplain by the end of turn 10.",
+    "k": "clear",
+    "rid": "cinderplain"
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "cinderplain",
+     "pt",
+     3,
+     0,
+     0
+    ],
+    [
+     "put",
+     "charglen",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "emberwaste",
+     "va",
+     3,
+     1,
+     1
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "steppe",
+     "a": [
+      [
+       "pol",
+       "sh",
+       3,
+       1
+      ]
+     ],
+     "b": []
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 460
+   }
+  },
+  {
+   "id": "c46",
+   "act": 3,
+   "title": "The Voice of the Throne",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "glimwash",
+    "sootcombe"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "The Voice has come for the lantern."
+    },
+    {
+     "who": "kestrel",
+     "text": "Climb. Do not stop to argue."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "His voice is fading behind us."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 16.",
+    "k": "road",
+    "n": 3
+   },
+   "twist": {
+    "id": "captain",
+    "text": "The Voice of the Throne starts in play and gives the Gloam an extra die."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 7 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 7
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": {
+     "id": "captain",
+     "text": "The Voice of the Throne starts in play and gives the Gloam an extra die."
+    },
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "glimwash",
+     0
+    ],
+    [
+     "taint",
+     5
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "minion",
+     "voice",
+     "spire"
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 92
+   }
+  },
+  {
+   "id": "c47",
+   "act": 3,
+   "title": "Kiln Fires",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "aldertor"
+   ],
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "I can feel the heat from here."
+    },
+    {
+     "who": "pell",
+     "text": "Gate, then four steps. We carry each other."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "One step left. Just one."
+    }
+   ],
+   "opponent": {
+    "name": "Ashwife Grell",
+    "cast": "grell",
+    "personality": "A hunter of lanterns. Patient and cruel.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Climb the Ashen Road to step 4 by the end of turn 16.",
+    "k": "road",
+    "n": 4
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 8 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "aldertor",
+     0
+    ],
+    [
+     "taint",
+     6
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "scout",
+     "a": [],
+     "b": [
+      [
+       "taint",
+       5
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 28
+   }
+  },
+  {
+   "id": "c57",
+   "act": 3,
+   "title": "Saltreach Blockade",
+   "boss": false,
+   "theatre": "Aurelmont",
+   "regions": [
+    "brinemouth",
+    "drakeford",
+    "saltfang",
+    "heronmoor"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Saltfang is their last harbour."
+    },
+    {
+     "who": "hobb",
+     "text": "Take it and the raids end."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "No more corsairs. The sea is quiet."
+    }
+   ],
+   "opponent": {
+    "name": "Skarn of the Hosts",
+    "cast": "skarn",
+    "personality": "Fast steppe rider. Loves an open flank.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Saltfang by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "saltfang"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "sh",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "drakeford",
+     "au",
+     2,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 56
+   }
+  },
+  {
+   "id": "c58",
+   "act": 3,
+   "title": "Ashfields",
+   "boss": false,
+   "theatre": "the Sundered South",
+   "regions": [
+    "coppertor",
+    "rowanfield",
+    "ashfields",
+    "cairncombe",
+    "hollinfen"
+   ],
+   "intro": [
+    {
+     "who": "kestrel",
+     "text": "Ashfields feeds the Spire."
+    },
+    {
+     "who": "darian",
+     "text": "Take it. Let them starve."
+    }
+   ],
+   "outro": [
+    {
+     "who": "kestrel",
+     "text": "The Spire will go hungry."
+    }
+   ],
+   "opponent": {
+    "name": "The Wraith-Marshal",
+    "cast": "marshal",
+    "personality": "Flies over the lines. Strikes where you are thin.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Take Ashfields by the end of turn 16.",
+    "k": "take",
+    "rids": [
+     "ashfields"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Keep 75% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 75
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "va",
+     0,
+     1
+    ],
+    [
+     "put",
+     "coppertor",
+     "au",
+     3,
+     2,
+     1
+    ],
+    [
+     "put",
+     "rowanfield",
+     "va",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 154
+   }
+  },
+  {
+   "id": "c59",
+   "act": 3,
+   "title": "Scorchford",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "glimwash",
+    "badgermarsh",
+    "gallowmere",
+    "blackgate"
+   ],
+   "intro": [
+    {
+     "who": "marshal",
+     "text": "The woods folk march on Gallowmere."
+    },
+    {
+     "who": "king",
+     "text": "Hold it, and my gate."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marshal",
+     "text": "They bled on our walls."
+    }
+   ],
+   "opponent": {
+    "name": "Sylwen",
+    "cast": "sylwen",
+    "personality": "Patient warden of the woods.",
+    "aiLevel": "hard",
+    "aiStyle": "Dawn League"
+   },
+   "setup": {
+    "side": "G",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Gallowmere and Blackgate until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "gallowmere",
+     "blackgate"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "gr",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "df",
+     0,
+     1
+    ],
+    [
+     "put",
+     "glimwash",
+     "gr",
+     4,
+     2,
+     1
+    ],
+    [
+     "put",
+     "badgermarsh",
+     "df",
+     3,
+     1,
+     0
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 165
+   }
+  },
+  {
+   "id": "c60",
+   "act": 3,
+   "title": "Last Stand at the Walls",
+   "boss": false,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "quarryglen",
+    "charglen",
+    "crossing",
+    "citadel"
+   ],
+   "intro": [
+    {
+     "who": "darian",
+     "text": "Everything they have left is coming."
+    },
+    {
+     "who": "kestrel",
+     "text": "Hold the walls. Buy the lantern time."
+    }
+   ],
+   "outro": [
+    {
+     "who": "darian",
+     "text": "The walls held. Go, little ones. Go."
+    }
+   ],
+   "opponent": {
+    "name": "The Voice of the Throne",
+    "cast": "voice",
+    "personality": "Cold and clever. Turns musters into marches.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam"
+   },
+   "setup": {
+    "side": "D",
+    "lim": 12,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 12.",
+    "k": "hold",
+    "rids": [
+     "crossing",
+     "citadel"
+    ]
+   },
+   "twist": null,
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Keep 80% of your troops",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 1 turn less to hold"
+   },
+   "ops": [
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "pol",
+     "au",
+     0,
+     1
+    ],
+    [
+     "put",
+     "quarryglen",
+     "pt",
+     6,
+     2,
+     1
+    ],
+    [
+     "put",
+     "charglen",
+     "pt",
+     5,
+     0,
+     1
+    ]
+   ],
+   "ifs": [],
+   "feat": [],
+   "choice": null,
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 117
+   }
+  },
+  {
+   "id": "c48",
+   "act": 3,
+   "title": "The Ashen King",
+   "boss": true,
+   "theatre": "the Pale Throne",
+   "regions": [
+    "aldertor"
+   ],
+   "intro": [
+    {
+     "who": "orrin",
+     "text": "This is it. The gate, the Kiln, the King."
+    },
+    {
+     "who": "kestrel",
+     "text": "Every army we have is buying you time."
+    },
+    {
+     "who": "pell",
+     "text": "Then let us not waste it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "orrin",
+     "text": "The Crown is unmade. Dawn breaks."
+    },
+    {
+     "who": "kestrel",
+     "text": "We did it. All of us."
+    }
+   ],
+   "opponent": {
+    "name": "The Ashen King",
+    "cast": "king",
+    "personality": "The Gloam itself. Every army answers him.",
+    "aiLevel": "hard",
+    "aiStyle": "Gloam",
+    "taunt": "All lanterns go out.",
+    "praise": "The ash... settles."
+   },
+   "setup": {
+    "side": "D",
+    "lim": 16,
+    "seed": null
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Climb the Ashen Road to step 5 by the end of turn 16.",
+    "k": "road",
+    "n": 5
+   },
+   "twist": {
+    "id": "king",
+    "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 turns to spare",
+     "test": {
+      "k": "spare",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Taint 4 or less",
+     "test": {
+      "k": "taint",
+      "op": "<=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": {
+     "id": "king",
+     "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
+    },
+    "maxStars": 2,
+    "text": "The rival plays gentler and you get 2 more turns"
+   },
+   "ops": [
+    [
+     "comp",
+     "aldertor",
+     0
+    ],
+    [
+     "taint",
+     2
+    ],
+    [
+     "pol",
+     "pt",
+     0,
+     1
+    ],
+    [
+     "minion",
+     "marshal",
+     "blackgate"
+    ],
+    [
+     "minion",
+     "voice",
+     "spire"
+    ]
+   ],
+   "ifs": [
+    {
+     "f": "last",
+     "a": [
+      [
+       "taint",
+       1
+      ]
+     ],
+     "b": [
+      [
+       "put",
+       "citadel",
+       "au",
+       0,
+       2,
+       0
+      ]
+     ]
+    }
+   ],
+   "feat": [],
+   "choice": null,
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "king",
+     "text": "The Ashen King portrait"
+    }
+   ],
+   "bal": {
+    "p": 0.5,
+    "games": 20,
+    "moves": 38
+   }
+  }
+ ]
+}

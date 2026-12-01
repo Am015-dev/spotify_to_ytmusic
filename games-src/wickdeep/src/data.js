@@ -178,7 +178,11 @@
     ferret: { n: 'Ferret', tile: 'dk:leech', hp: 4, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0' },
     ferret2: { n: 'Ferret Pack', tile: 'dk:slugs', hp: 6, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0 poi' },
     ratswarm: { n: 'Rat Swarm', tile: 'dk:horde', hp: 3, mv: 2, atk: 1, act: 'm+0, a+0 poi' },
-    ratking: { n: 'Rat King', tile: 'dk:furious', hp: 8, hpL: 1, mv: 3, atk: 3, act: 'm+0, a+0 wnd' }
+    ratking: { n: 'Rat King', tile: 'dk:furious', hp: 8, hpL: 1, mv: 3, atk: 3, act: 'm+0, a+0 wnd' },
+    // story allies (escort / protect scenarios): never act, monsters hunt them
+    wren: { n: 'Sister Wren', tile: 'dk:amazon', hp: 8, hpL: 1, mv: 2, ally: 1 },
+    hobb: { n: 'Old Hobb', tile: 'dk:stubby', hp: 10, hpL: 1, mv: 2, ally: 1 },
+    ansel: { n: 'Brother Ansel', tile: 'dk:wizard', hp: 7, hpL: 1, mv: 2, ally: 1 }
   };
 
   // ---------------- monsters ----------------
