@@ -52,9 +52,11 @@ function step() {
   UI.hold = false;
   // auto-skip moves with no real choice
   var ms = validMoves(G);
-  if (ms.length === 1 && G.pend && ['damage', 'battle'].indexOf(G.pend.h) < 0) { apply(ms[0]); return; }
+  if (ms.length === 1 && G.pend && ['damage', 'battle'].indexOf(G.pend.h) < 0) { apply(ms[0], false, true); return; }
+  // quick game: every step with no real decision plays itself (forced battle steps, a lone Stay hidden, a lone hunt choice)
+  if (ms.length === 1 && UI.mode !== 'tut' && UI.mode !== 'lesson') { render(); later(function () { apply(ms[0], false, true); }, UI.fast ? 20 : 450); return; }
   render();
-  try { if (window.GXH && UI.mode !== 'tut' && !(window.GXT && GXT.active())) GXH.phase(phaseId()); } catch (e) { }
+  try { if (window.GXH && UI.mode !== 'tut' && !(window.COACH && COACH.on) && !(window.GXT && GXT.active())) GXH.phase(phaseId()); } catch (e) { }
 }
 function aiStep() {
   if (!G || G.win) { step(); return; }
@@ -63,10 +65,11 @@ function aiStep() {
   if (!m) { console.warn('AI has no move'); return; }
   apply(m, true);
 }
-function apply(m, byAI) {
-  var before = G.pend && G.pend.h;
+function apply(m, byAI, auto) {
+  var before = G.pend && G.pend.h, snap = !byAI && !auto && window.COACH ? COACH.snap() : null;
   try { performMove(G, m); } catch (e) { console.error(e, m); }
   var evs = G.ev.slice(); G.ev = [];
+  if (byAI || evs.some(function (e) { return RANDOM_EV[e.k]; })) UI.undo = null; else if (snap) UI.undo = snap;
   UI.die = null; UI.src = null; UI.split = 0; UI.sub = null; UI.asFace = null;
   try { if (window.TUT && TUT.on) TUT.act({ type: 'event', what: 'move', m: m, evs: evs, side: byAI ? other(UI.side) : UI.side }); } catch (e) { }
   var wait = playEvents(evs, byAI);
@@ -78,9 +81,9 @@ function playEvents(evs, byAI) {
   evs.forEach(function (e) {
     switch (e.k) {
       case 'move': MV.flash(e.to); sfx('move'); if (byAI && !MV.seen(e.to)) MV.focus(e.to); said = said || sideName(e.s) + ' marches to ' + rn(e.to); wait = Math.max(wait, 650); break;
-      case 'capture': toast(sideName(e.s) + ' takes ' + rn(e.rid) + '!', e.s === 'G'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
+      case 'capture': floatAt(e.rid, VP[REG[e.rid].set] ? '+' + VP[REG[e.rid].set] + ' VP' : 'Taken', e.s === 'G' ? 'g' : 'd'); toast(sideName(e.s) + ' takes ' + rn(e.rid) + '!', e.s === 'G'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
-      case 'round': showRound(e); wait = Math.max(wait, 1300); break;
+      case 'round': if (e.B) floatAt(e.to, e.B.hA + ' : ' + e.B.hD + ' hits', ''); showRound(e); wait = Math.max(wait, 1300); break;
       case 'hunt': if (e.rolls.length) { said = 'Hunt: ' + e.rolls.join(' ') + (e.hits ? ' — found!' : ' — missed'); sfx('hunt'); wait = Math.max(wait, 900); } break;
       case 'tile': toast('Hunt tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' taint' : ''), true); wait = Math.max(wait, 1200); break;
       case 'reveal': toast('The Company is revealed!', true); break;
@@ -92,12 +95,14 @@ function playEvents(evs, byAI) {
       case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Gloam' : 'Dawn') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Gloamrider flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
       case 'road': toast('The Company reaches the Ashen Road', false); break;
-      case 'roll': said = 'New dice rolled'; break;
+      case 'roll': said = 'New dice rolled'; UI.rolled = true; break;
     }
   });
   if (said) UI.say = said;
   return UI.fast ? 20 : wait;
 }
+function banner(t) { if (UI.fast || UI.mode === 'lesson' || UI.mode === 'tut') return; var e = $('#gwban'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(UI.bt); UI.bt = setTimeout(function () { e.classList.remove('on'); }, 1100); }
+function floatAt(rid, t, cls) { if (UI.fast || !REG[rid]) return; var r = MV.rectOf(rid), e = mk('div', 'gwfloat ' + (cls || ''), t); e.style.left = ((r.left + r.right) / 2) + 'px'; e.style.top = ((r.top + r.bottom) / 2 - 20) + 'px'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1500); }
 function toast(t, red) { var e = $('#toast'); e.textContent = t; e.className = 'on' + (red ? ' g' : ''); clearTimeout(UI.tt); UI.tt = setTimeout(function () { e.className = ''; }, UI.fast ? 50 : 4500); e.onclick = function () { e.className = ''; }; }
 function phaseId() { if (!G) return null; if (G.pend) return G.pend.h; return G.phase; }
 // ---------------------------------------------------------------- render
@@ -119,18 +124,23 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   else if (G.phase === 'act') msg = actUI(ms, hl, acts);
   if (G.win) msg = G.win.side === me ? 'Victory!' : 'Defeat';
   $('#msg').innerHTML = '<span id="vturn">T' + G.turn + '</span>' + msg;
+  if (window.COACH && COACH.canUndo() && !G.pend) acts.push({ t: 'Undo', s: 'take back your move', key: 'undo', cls: 'low', f: function () { COACH.undo(); } });
   renderDice(ms); renderActs(acts); renderTabs(ms);
   MV.render(G, hl, me);
   if (G.pend && G.pend.h === 'battle') battleRender(ms); else if (!UI.roundShow) battleClose();
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
+  if (window.COACH) { if (human(s) && !UI.hold) COACH.draw(); else COACH.hide(); }
+  var mi = $('#mini'); if (mi) mi.innerHTML = '<b>Last events</b>' + G.log.filter(function (l) { return l.k !== 'turn'; }).slice(-3).reverse().map(function (l) { return '<p>' + l.x + '</p>'; }).join('');
+  if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Turn ' + G.turn); }
 }
 function renderDice(ms) {
   var me = UI.side, them = other(me), d = $('#mydice'); d.innerHTML = '';
+  var rolled = UI.rolled; UI.rolled = false;
   (G.dice[me] || []).forEach(function (f, i) {
     var used = G.used[me][i], can = !used && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold;
     var b = mk('button', 'die' + (me === 'G' ? ' g' : '') + (used ? ' used' : '') + (can ? ' can' : '') + (UI.die === i ? ' sel' : ''), ico(FACE_ICON[f], me === 'G' ? '#f3e2be' : '#1f1812', 34));
-    b.type = 'button'; b.setAttribute('aria-label', FACE_NAME[f] + ' die'); b.dataset.i = i; b.dataset.f = f;
+    b.type = 'button'; if (rolled && !UI.fast) { b.classList.add('roll'); b.style.animationDelay = (i * 70) + 'ms'; } b.setAttribute('aria-label', FACE_NAME[f] + ' die'); b.dataset.i = i; b.dataset.f = f;
     b.onclick = function () { if (!can) { toast(used ? 'That die is used' : 'Wait for your turn'); return; } if (!tutOk({ type: 'tap', what: 'die', f: f, i: i })) return; sfx('tap'); UI.die = UI.die === i ? null : i; UI.src = null; UI.sub = null; UI.asFace = null; render(); };
     d.appendChild(b);
   });
@@ -337,7 +347,10 @@ function onMapTap(kind, rid, extra, ev, under) {
   var orig = kind;
   if (kind === 'k') { infoKey(rid); return; }
   if (kind === 't' || kind === 's' || kind === 'co') kind = 'r';
-  if (human(sideToAct(G)) && !UI.hold && UI.tap) { if (UI.tap(kind, rid, extra)) return; if (under && under !== rid && UI.tap('r', under)) return; }
+  if (human(sideToAct(G)) && !UI.hold && UI.tap) { if (UI.tap(kind, rid, extra)) return;
+    var alts = (MV.alts || []).filter(function (v) { return v[0] !== 'k'; }); MV.alts = null;
+    for (var ai = 0; ai < alts.length; ai++) { var ak = alts[ai][0]; if (ak === 't' || ak === 's' || ak === 'co') ak = 'r'; if (UI.tap(ak, alts[ai][1], alts[ai][2])) return; }
+    if (under && under !== rid && UI.tap('r', under)) return; }
   var hint = human(sideToAct(G)) && !UI.hold && MV.hl && (MV.hl.regions || []).length ? 'Not a target now: the glowing places are.' : '';
   try { if (window.TUT && TUT.on) TUT.act({ type: 'tap', what: 'info', kind: orig, rid: rid }); } catch (e) { }
   if (kind === 'c') { charInfo(rid); return; }
@@ -364,7 +377,7 @@ function battleRender(ms) {
   } else h += '<div class="bnote">' + sideName(G.pend.side) + ' decides…</div>';
   h += '<div class="row" style="justify-content:center;margin-top:6px" id="bacts"></div>';
   el.innerHTML = h; el.classList.add('on');
-  var row = $('#bacts'); acts.forEach(function (a) { var b = mk('button', 'btn ' + a[2], a[0]); b.type = 'button'; b.onclick = function () { apply(a[1]); }; row.appendChild(b); });
+  var row = $('#bacts'); acts.forEach(function (a) { var b = mk('button', 'btn ' + a[2], a[0]); b.type = 'button'; b.dataset.t = a[1].t; b.onclick = function () { apply(a[1]); }; row.appendChild(b); });
   el.querySelectorAll('.bcard').forEach(function (b) { b.onclick = function () { apply({ t: 'bcard', c: b.dataset.c }); }; });
 }
 function armyBox(a, side, role, roll) {

@@ -1,0 +1,82 @@
+/* ---------- Skin v5 (owner 1 Dec: "make it pretty like a normal game"): painted frames, buttons and wood from Shipwreck Isle
+   (games/shipwreck-isle/media, embedded by build.py with the build ART helper), a painted terrain wash on the map, one prompt, one coach ring. */
+:root{--wood:#2a1c12;--wood2:#3a2818;--parch:#f3e6c6;--ink:#1f1812;--gold2:#ffcf5a}
+body{background:var(--wood)}
+.gx-app{background:var(--wood) ART('table.webp') center/cover}
+#board{background:transparent}
+/* top bar: a carved driftwood beam */
+#tbar{background:ART('ui-topbar.webp') center/100% 100%,linear-gradient(#4a3420,#2a1c12);border-bottom:2px solid #120c07;box-shadow:0 3px 10px rgba(0,0,0,.5);min-height:56px}
+#tbar .rb,#tbar .tab{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;padding:0;background:ART('ui-iconbtn.webp') center/100% 100%,radial-gradient(circle,#f6ead0 0 58%,transparent 60%);box-shadow:0 2px 4px rgba(0,0,0,.45);color:var(--ink);font-family:var(--gx-title)!important;font-size:1.35rem;position:relative}
+#tbar .rb svg path{stroke:var(--ink)}#tbar .tab svg{width:24px;height:24px}#tbar .tab svg path{fill:var(--ink)}
+#tbar .tab em{right:-4px;top:-5px;background:#b3161c;color:#fff;border:1.5px solid #fff3d6}
+#tbar .tab.can{box-shadow:0 0 0 3px var(--gold2),0 2px 4px rgba(0,0,0,.45)}
+#tabs{display:flex;gap:4px;margin:0}
+#tbar #bulbbtn{display:none}
+#tbar .pc{border:2px solid #e8c36a;border-radius:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.5);font-family:var(--gx-title)!important}
+#tbar .pc.d{background:linear-gradient(#3a6fd0,#173f8e)}#tbar .pc.g{background:linear-gradient(#d23a33,#7d0e12)}#tbar .pc.t{background:linear-gradient(#3a2a1a,#1a120a)}
+#tbar .pc b{font-family:var(--gx-title)!important;font-weight:400;font-size:1.15rem;text-shadow:0 1px 2px #000}
+#tbar .pc.t{display:none}
+#tNat{display:none!important}
+/* the dock: one parchment prompt, this step's dice, this step's buttons */
+#dock{background:linear-gradient(rgba(26,17,10,.35),rgba(26,17,10,.7)),ART('table.webp') center bottom/cover;border-top:2px solid #120c07;box-shadow:0 -3px 10px rgba(0,0,0,.45);gap:6px}
+#dock #phT,#dock #phS{display:none!important}
+#dock #msg{height:auto;max-height:none;overflow:visible;white-space:normal;text-overflow:clip;border:0;background:ART('ui-row-c.webp') center/100% 100%;color:var(--ink);font-size:1.12rem;line-height:1.25;padding:10px 22px 10px 40px;min-height:44px;display:flex;align-items:center;border-radius:0}
+#dock #msg .who{color:#7d0e12}
+#msg .cpr{font-weight:400}
+#drow{justify-content:center;min-height:0}
+#mydice{justify-content:center;gap:8px}
+.die{width:54px;height:54px;border-radius:12px;background:linear-gradient(145deg,#fffaf0,#e8dcc0);border:2px solid #3a2a10;box-shadow:0 3px 0 #8a7650,0 5px 8px rgba(0,0,0,.45)}
+.die.g{background:linear-gradient(145deg,#5a1414,#2a0808);border-color:#e8c36a}
+.die.can{box-shadow:0 3px 0 #8a7650,0 0 0 3px rgba(255,207,90,.8),0 5px 10px rgba(0,0,0,.5)}
+.die.sel{transform:translateY(-6px);box-shadow:0 6px 0 var(--gold2),0 0 0 3px var(--gold2),0 10px 14px rgba(0,0,0,.5)}
+.die.used{opacity:.35;filter:grayscale(1)}
+.die.mini{width:30px;height:30px;border-radius:7px}
+@keyframes gwroll{0%{transform:rotate(-200deg) scale(.4);opacity:0}70%{transform:rotate(12deg) scale(1.08)}100%{transform:none;opacity:1}}
+.die.roll{animation:gwroll .55s cubic-bezier(.2,.8,.3,1.2) both}
+#acts{gap:8px;justify-content:center}
+.act{flex:1 1 calc(50% - 8px);max-width:none;border:0;border-radius:0;background:transparent;border-image:ART('ui-button-cream-c.webp') 40 56 fill / 14px 20px stretch;color:var(--ink);padding:6px 18px;min-height:52px;line-height:1.1;font-family:var(--fell),serif}
+.act b{font-family:var(--gx-title)!important;font-weight:400;font-size:1.1rem;color:var(--ink)}.act small{color:#4a3a22;font-size:.9rem}
+.act.pri{border-image:ART('ui-button-go-c.webp') 40 60 fill / 14px 20px stretch;background:transparent}.act.pri b,.act.pri small{color:#fff;text-shadow:0 1px 2px rgba(60,10,0,.8)}
+.act.red{border-image:ART('ui-button-power-c.webp') 40 70 fill / 14px 22px stretch;background:transparent}.act.red b,.act.red small{color:#fff;text-shadow:0 1px 2px #000}
+.act.low{opacity:.9}
+.act:active{transform:translateY(2px)}
+/* windows: painted driftwood frames, dark ink on parchment, a 44px close */
+.sheet{background:transparent;border:0!important;border-image:ART('ui-panel-c.webp') 92 fill / 34px stretch;padding:30px 30px 26px;color:var(--ink);box-shadow:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.sheet h2{font-family:var(--gx-title)!important;font-weight:400;font-size:1.4rem;color:var(--ink);background:transparent}
+.sheet h2 .x,.sheet .x{min-width:44px;min-height:44px}
+#battle{background:transparent!important;border:0!important;border-image:ART('ui-panel-c.webp') 92 fill / 34px stretch;padding:30px 28px 24px!important;color:var(--ink);filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+#battle h3{font-family:var(--gx-title)!important;font-weight:400;color:var(--ink)}
+#battle .btn{border:0;border-radius:0;border-image:ART('ui-button-cream-c.webp') 40 56 fill / 18px 26px stretch;background:transparent;color:var(--ink);font-family:var(--gx-title)!important;font-size:1.1rem;min-height:50px;padding:6px 22px}
+#battle .btn.pri{border-image:ART('ui-button-go-c.webp') 40 60 fill / 18px 26px stretch;color:#fff;text-shadow:0 1px 2px rgba(60,10,0,.8)}
+#toast{background:transparent;border-image:ART('ui-row-c.webp') 20 40 fill / 12px 26px stretch;color:var(--ink);padding:10px 30px;font-size:1.1rem}
+#toast.g{background:transparent;color:#7d0e12}
+/* the coach: a gold ring on THE next thing to tap, and (turns 1-3) a parchment bubble beside it */
+.cring{z-index:59;border-color:#ffd96a;box-shadow:0 0 0 4px rgba(255,207,90,.4),0 0 22px rgba(255,200,80,.8)}
+.cring.sq{border-radius:16px;animation:cpulse 1.1s ease-in-out infinite}
+@keyframes cpulse{0%,100%{opacity:1;transform:none}50%{opacity:.55;transform:scale(1.04)}}
+#cbub{position:fixed;z-index:61;pointer-events:none;box-sizing:border-box;padding:12px 18px;background:var(--parch);color:var(--ink);border:2px solid #6b4f22;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.55);font-size:1.08rem;line-height:1.25}
+#cbub .ca{position:absolute;bottom:-10px;width:16px;height:16px;background:var(--parch);border-right:2px solid #6b4f22;border-bottom:2px solid #6b4f22;transform:rotate(45deg)}
+#cbub.dn .ca{bottom:auto;top:-10px;transform:rotate(225deg)}
+/* floating numbers where something happened */
+.gwfloat{position:fixed;z-index:62;pointer-events:none;font-family:var(--gx-title)!important;font-size:1.6rem;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;animation:gwfl 1.4s ease-out forwards}
+.gwfloat.g{color:#ffb0a0}.gwfloat.d{color:#bfe0ff}
+@keyframes gwfl{0%{transform:translate(-50%,0) scale(.6);opacity:0}15%{transform:translate(-50%,-10px) scale(1.15);opacity:1}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
+/* banner between turns */
+#gwban{position:fixed;left:0;right:0;top:40%;z-index:63;pointer-events:none;text-align:center;font-family:var(--gx-title)!important;font-size:2rem;color:#fff3d6;text-shadow:0 2px 6px #000;padding:14px 0;background:linear-gradient(90deg,transparent,rgba(30,18,8,.85) 20%,rgba(30,18,8,.85) 80%,transparent);opacity:0;transform:scaleY(0);transition:opacity .25s,transform .25s}
+#gwban.on{opacity:1;transform:none}
+#zoomb button{background:ART('ui-iconbtn.webp') center/100% 100%,radial-gradient(circle,#f6ead0 0 58%,transparent 60%);border:0;color:var(--ink);font-family:var(--gx-title)!important;font-size:1.5rem;width:46px;height:46px}
+#mini{display:none}
+@media (min-width:1000px){
+ #dock{gap:14px;padding:18px}
+ #dock #msg{font-size:1.25rem;min-height:64px}
+ #tNat{display:inline-flex!important}
+ #tbar .pc.t{display:flex}
+ #tbar .rb,#tbar .tab{width:50px;height:50px;flex-basis:50px}
+ #mini{display:block;font-size:16px;line-height:1.35;color:#f3e6c6;background:rgba(20,12,6,.55);border:1px solid rgba(232,195,106,.4);border-radius:10px;padding:10px 14px}
+ #mini b{font-family:var(--gx-title)!important;font-weight:400;color:#e8c36a;display:block;margin-bottom:4px}
+ #mini p{margin:0 0 4px}
+ .die{width:60px;height:60px}
+ .act{min-height:58px;flex:1 1 140px}
+ .sheet{background:transparent}
+}
+@media (max-width:400px){#tbar .rb,#tbar .tab{width:44px;height:44px;flex-basis:44px}#tabs{gap:3px}#hudL{gap:3px!important}}

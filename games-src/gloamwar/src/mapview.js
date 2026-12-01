@@ -10,14 +10,16 @@ function polyD(p) { return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; 
 /* Map language (owner will replace art; shapes and colours carry the meaning):
    region fill = nation colour (Dawn cool, Gloam warm), thick dark border between nations; settlement plate colour = who holds it now;
    army = round token with a big white number (blue Dawn, red Gloam); hero/minion = shield; Company = lantern disc. Every shape has a class ico-* listed in LEGEND. */
-var TINT = { gr: '#3e8c47', df: '#2c8f8a', au: '#3f6fb5', hl: '#8fae3a', va: '#c9a227', pt: '#8f1f22', cv: '#5e3a85', sh: '#c4561c' };
+var TINT = { gr: '#86b86c', df: '#6fb8ab', au: '#8eaee0', hl: '#c4d77c', va: '#ecc865', pt: '#c45a52', cv: '#a07cc4', sh: '#e8935a' };
 var SIDECOL = { D: '#1d4fae', G: '#b3161c' };
-var LAND = '#6d785c', SEA = '#1f3d55';
+var LAND = '#cfc49a', SEA = '#2a5468';
 function mapStatic() {
   var h = [];
   h.push('<defs>');
   h.push('<pattern id="tex" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#000" opacity=".10"/><circle cx="10" cy="9" r="0.9" fill="#fff" opacity=".10"/><circle cx="6" cy="12" r="0.7" fill="#000" opacity=".08"/></pattern>');
   h.push('<pattern id="waves" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0,9 q5,-5 10,0 t10,0" fill="none" stroke="#9cc2dc" stroke-width="1.2" opacity=".22"/></pattern>');
+  if (window.GWIMG) h.push('<pattern id="terr" width="400" height="400" patternUnits="userSpaceOnUse"><image href="' + GWIMG.terrain + '" width="400" height="400"/></pattern>');
+  h.push('<radialGradient id="gD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#5d8fe6"/><stop offset=".6" stop-color="#1d4fae"/><stop offset="1" stop-color="#0f2c66"/></radialGradient><radialGradient id="gG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ef5a4c"/><stop offset=".6" stop-color="#b3161c"/><stop offset="1" stop-color="#5e0a0d"/></radialGradient><radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0f05" stop-opacity=".55"/></radialGradient>');
   h.push('<clipPath id="land"><path d="' + polyD(COAST) + '"/></clipPath>');
   h.push('</defs>');
   h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="' + SEA + '"/><rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#waves)"/>');
@@ -25,6 +27,7 @@ function mapStatic() {
   h.push('<g clip-path="url(#land)" id="cells">');
   REGIONS.forEach(function (r) { h.push('<path class="rg" data-tap="r:' + r.id + '" id="rg-' + r.id + '" d="' + polyD(r.poly) + '" fill="' + (r.nat ? TINT[r.nat] : LAND) + '" stroke="#14100c" stroke-width="1.6" stroke-opacity=".55"/>'); });
   h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#tex)" pointer-events="none"/>');
+  if (window.GWIMG) h.push('<rect class="terr" width="' + MAPW + '" height="' + MAPH + '" fill="url(#terr)" pointer-events="none" style="mix-blend-mode:multiply" opacity=".78"/>');
   h.push('</g>');
   LAKES.forEach(function (l) { h.push('<path d="' + polyD(l) + '" fill="' + SEA + '" stroke="#0d0a07" stroke-width="3"/><path d="' + polyD(l) + '" fill="url(#waves)"/>'); });
   // nation borders: thick dark line where the nation changes
@@ -36,6 +39,7 @@ function mapStatic() {
     }
   });
   h.push('<path d="' + polyD(COAST) + '" fill="none" stroke="#0d0a07" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>');
+  h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#vig)" pointer-events="none"/>');
   RIVERS.forEach(function (rv) { var d = smoothPath(rv.pts); h.push('<path class="ico-river" d="' + d + '" fill="none" stroke="#0d0a07" stroke-width="8" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/><path d="' + d + '" fill="none" stroke="#6fb0dc" stroke-width="4.4" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); });
   // mountain walls: impassable
   MOUNTAINS.forEach(function (m) { for (var i = 1; i < m.pts.length; i++) { var a = m.pts[i - 1], b = m.pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 22)); for (var j = 0; j <= n; j++) { var t = j / n; h.push(peak(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 30)); } } });
@@ -81,8 +85,8 @@ function tokenSvg(G, rid, side, a, garrison) {
   var s = '<g class="tok" data-tap="t:' + rid + (garrison ? ':in' : '') + '" id="tok-' + rid + (garrison ? '-in' : '') + '-' + side + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" r="64"/><g class="ts">';
   if (u > 0) {
     if (garrison) s += '<g class="ico-garrison"><rect x="-30" y="-30" width="60" height="60" rx="5" fill="' + fill + '" stroke="#fff" stroke-width="4"/><path d="M-30,-30 h12 v-9 h12 v9 h12 v-9 h12 v9 h12" fill="none" stroke="#fff" stroke-width="3.5"/></g>';
-    else s += '<g class="ico-army"><circle r="' + (r + 5) + '" fill="#0d0a07"/><circle r="' + r + '" fill="' + fill + '" stroke="#fff" stroke-width="4"/></g>';
-    s += '<text y="12" pointer-events="none" text-anchor="middle" font-size="34" fill="#fff"' + NUMF + '>' + u + '</text>';
+    else s += '<g class="ico-army"><circle r="' + (r + 6) + '" cy="4" fill="#0d0a07" opacity=".45"/><circle r="' + (r + 5) + '" fill="#e8c36a" stroke="#3a2a10" stroke-width="2"/><circle r="' + r + '" fill="url(#g' + side + ')" stroke="#fff7df" stroke-width="2.5"/></g>';
+    s += '<text y="12" pointer-events="none" text-anchor="middle" font-size="34" fill="#fff" stroke="#0d0a07" stroke-width="3" paint-order="stroke"' + NUMF + '>' + u + '</text>';
     if (el) s += '<g class="ico-elite" transform="translate(-28,-26)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#f2c230" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="#0d0a07"' + NUMF + '>' + el + '</text></g>';
     if (l - riders > 0) s += '<g class="ico-leader" transform="translate(28,-26)"><path d="' + shieldD(26) + '" fill="#fff" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="' + fill + '"' + NUMF + '>' + (l - riders) + '</text></g>';
   }
@@ -178,6 +182,8 @@ MV.init = function () {
     if (!was || moved || Object.keys(P).length) { if (!Object.keys(P).length) start = null; return; }
     start = null; var t = document.elementFromPoint(e.clientX, e.clientY), el = t && t.closest ? t.closest('[data-tap]') : null; if (!el) return;
     var under = null; try { (document.elementsFromPoint(e.clientX, e.clientY) || []).some(function (x) { if (x.classList && x.classList.contains('rg')) { under = x.id.slice(3); return true; } return false; }); } catch (er) { }
+    var alts = []; try { (document.elementsFromPoint(e.clientX, e.clientY) || []).forEach(function (x) { var d = x.closest && x.closest('[data-tap]'); if (d && d !== el && alts.indexOf(d) < 0) alts.push(d); }); } catch (er) { }
+    MV.alts = alts.map(function (d) { return d.getAttribute('data-tap').split(':'); });   // tokens overlap: a tap that misses the top one may hit the one below
     var v = el.getAttribute('data-tap').split(':'); if (MV.onTap) MV.onTap(v[0], v[1], v[2], e, under);
   };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', function (e) { delete P[e.pointerId]; pinch = null; start = null; });
