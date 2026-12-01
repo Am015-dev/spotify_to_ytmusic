@@ -131,6 +131,9 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (UI.sheet) refreshSheet();
   if (window.closeRCard && !UI.keepCard) closeRCard();
   markNext();
+  var ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; };   // campaign: parts not yet taught stay out of the dock
+  $('#tCards').style.display = has('cards') ? '' : 'none'; $('#tNat').style.display = has('politics') ? '' : 'none';
+  var lb = document.querySelector('#acts .act[data-key="lamp"]'); if (lb && !has('lamps')) lb.style.display = 'none';
   var me2 = UI.side, gD = me2 === 'D', bar = function (t, v, mx) { return '<div class="gl"><span>' + t + '</span><b>' + v + '/' + mx + '</b><em><u style="width:' + Math.min(100, v / mx * 100).toFixed(0) + '%"></u></em></div>'; };
   $('#recent').innerHTML = '<h4>Your goal</h4>' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) : bar('Taint on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G))
     + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
@@ -184,6 +187,7 @@ function phaseBanner() {
   var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Company', 'Hunt', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
   var me = UI.side, used = (G.used[me] || []).filter(Boolean).length, tot = (G.dice[me] || []).length;
   $('#phT').textContent = 'Turn ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
+  if (G.scn && window.CAMP && CAMP.goal) $('#phT').textContent = CAMP.goal(G);   // campaign: the chapter goal and turn limit replace the phase line
   $('#phT').className = human(s) && !UI.hold ? 'mine' : '';
   $('#phS').innerHTML = order.map(function (o, i) { return '<i class="' + (i < cur ? 'done' : i === cur ? 'on' : '') + '" title="' + o + '"></i>'; }).join('');
 }
