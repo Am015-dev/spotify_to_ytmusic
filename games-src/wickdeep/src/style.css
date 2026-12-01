@@ -800,3 +800,4 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
   #camp.wchoice>.townp{width:min(920px,100%);margin-top:8px}
 }
 @media (min-width:1000px){#camp.wchoice>.camphead{max-width:920px}#camp.wchoice>.camphead h2{text-align:center}}
+#start .sub{background:rgba(12,8,5,.78);padding:6px 12px;border-radius:8px;color:#f3e6c8;font-size:16px}
