@@ -124,3 +124,18 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
+/* ---------- clarity (player review, 1 Dec) ---------- */
+/* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
+html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
+html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important;z-index:6;outline:4px solid #ffd34d!important;outline-offset:-4px;box-shadow:0 0 0 3px #fff,0 0 0 8px rgba(255,211,77,.5),0 0 24px 8px rgba(255,190,40,.85)!important;animation:chzring 1s ease-in-out infinite alternate}
+@keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
+@media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
+/* the claim note: short, fades fast; the first one carries the ring legend on a second line */
+#cnote.two{white-space:pre;font-size:13px}
+/* turn-order sheet after your bid: one row of small chips */
+html.bidmin:not(.land) body #bd #whead{min-height:0}
+html.bidmin:not(.land) body #bd #acts{padding:4px!important}
+html.bidmin:not(.land) body #bd .bidt,html.bidmin:not(.land) body #bd .bidt:has(> .spot:nth-child(10)){grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:3px!important}
+html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bidt .sp-b{min-height:40px!important;height:40px!important}
+html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
+.gxh-card .gxh-rx{white-space:pre-line}

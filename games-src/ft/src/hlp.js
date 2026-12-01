@@ -45,7 +45,7 @@ const HLP_STEPS={
 };
 // ---------------------------------------------------------------- the rules cards (<= 20 words each, a picture each)
 const HLP_RULES=[
- {title:'The goal',text:'Most points at the end wins. Almost everything you own scores.',pic:()=>hpics([['tile','oasis'],['djinn'],['coin',1],'>',['pts',null,'Winner']])},
+ {title:'The goal',text:'Most points wins. The game ends after the round in which someone places their last camel.\nCoins: 1 point each.\nLand: tile number, palm +3, palace +5.\nPeople, goods, djinns: more points.',pic:()=>hpics([['tile','oasis'],['djinn'],['coin',1],'>',['pts',null,'Winner']])},
  {title:'A turn in short',text:'Bid for turn order, lift a group, drop it tile by tile, then use your colour and tile.',pic:()=>hpics([['spot','1st'],'>',['meeple','merchant','Lift'],'>',['tile','small','Act']])},
  {phase:'bid',title:'Turn order',text:'Each round starts with a bid. Tap a glowing spot on the track to claim your place in line.',pic:()=>hpics([['spot','1st'],'>',['meeple','vizier','You']])},
  {phase:'bid',title:'Price of a spot',text:'Early spots cost coins, late ones are free. Coins score too.',pic:()=>hpics([['coin',8,'Early'],['coin',0,'Late']])},
