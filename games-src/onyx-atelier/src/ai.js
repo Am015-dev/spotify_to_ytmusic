@@ -4,17 +4,17 @@ var OAI = (function () {
   var COLS = E.COLS;
   function worth(c) { return c.pts * 1.25 + c.cr * 1.4 + c.n * 1.6 + (c.ab === 'again' ? 2.2 : c.ab ? 1.1 : 0) + (c.b === 'x' ? 0.6 : 0); }
   function side(G, p) {
-    var P = G.pl[p], pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0;
+    var P = G.pl[p], b = E.bonuses(P), pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0;
     if (E.winOf(P)) return 1000;
     v += pts * 2.4 + cr * 1.6 + bc * 1.4 + Math.max(pts / 20, cr / 10, bc / 10) * 18;
     if (cr >= 2 && P.roy.length < 1 && G.royals.length) v += 1.5;
-    var b = E.bonuses(P); COLS.forEach(function (c) { v += Math.min(b[c], 4) * 1.5 + Math.max(0, b[c] - 4) * 0.5; });
+    COLS.forEach(function (c) { v += Math.min(b[c], 4) * 1.5 + Math.max(0, b[c] - 4) * 0.5; });
     v += (P.t.w + P.t.u + P.t.g + P.t.r + P.t.k) * 0.55 + P.t.p * 0.95 + P.t.o * 1.0 + P.fav * 0.9;
     // what I am close to buying
     var opts = [];
     G.pyr.forEach(function (row) { row.forEach(function (id) { if (id !== null) opts.push(id); }); });
     P.res.forEach(function (id) { opts.push(id); opts.push(id); });
-    var near = opts.map(function (id) { var pr = E.price(P, id); if (pr.why) return 0; return worth(E.card(id)) / (1 + pr.short * 0.9); }).sort(function (a, c) { return c - a; });
+    var near = opts.map(function (id) { var pr = E.price(P, id, b); if (pr.why) return 0; return worth(E.card(id)) / (1 + pr.short * 0.9); }).sort(function (a, c) { return c - a; });
     v += (near[0] || 0) * 0.6 + (near[1] || 0) * 0.3;
     v += P.res.length * 0.3;
     var S = G.sty && G.sty[p];   // story rivals only: a play style as extra weights (quick game has no G.sty)
@@ -30,12 +30,12 @@ var OAI = (function () {
     var guard = 0;
     while (G.pend && !G.over && G.turn === p && guard++ < 20) {
       var vs = E.validMoves(G), best = null, bv = -1e9;
-      vs.forEach(function (m) { var H = E.clone(G); E.performMove(H, m); var x = evalFor(H, p); if (x > bv) { bv = x; best = m; } });
-      E.performMove(G, best);
+      vs.forEach(function (m) { var H = E.clone(G); E.performMove(H, m, true); var x = evalFor(H, p); if (x > bv) { bv = x; best = m; } });
+      E.performMove(G, best, true);
     }
     return G;
   }
-  function after(G, seq, p) { var H = E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i]); } settle(H, p); return H; }
+  function after(G, seq, p) { var H = E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i], true); } settle(H, p); return H; }
   // every plan: [optional privilege] [optional refill] + one mandatory action
   function plans(G) {
     var p = G.turn, out = [], vs = E.validMoves(G);
@@ -45,8 +45,8 @@ var OAI = (function () {
     var favs = vs.filter(function (m) { return m.t === 'fav'; });
     var ref = vs.some(function (m) { return m.t === 'refill'; });
     // a privilege first: only plans that then buy (keeps the search small)
-    favs.forEach(function (f) { var H = E.clone(G); E.performMove(H, f); E.validMoves(H).forEach(function (m) { if (m.t === 'buy') out.push([f, m]); }); });
-    if (ref || !man.length) { var H = E.clone(G); E.performMove(H, { t: 'refill' }); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
+    favs.forEach(function (f) { var H = E.clone(G); E.performMove(H, f, true); E.validMoves(H).forEach(function (m) { if (m.t === 'buy') out.push([f, m]); }); });
+    if (ref || !man.length) { var H = E.clone(G); E.performMove(H, { t: 'refill' }, true); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
     return out;
   }
   function score(G, seq, p, lvl) {
@@ -83,6 +83,30 @@ var OAI = (function () {
   }
   // a hint for the human: the best plan at normal strength
   function hint(G) { return pick(E.clone(G), 'normal'); }
-  return { pick: pick, hint: hint, evalFor: evalFor, settle: settle, worth: worth };
+  // the hint in plain words for the side to act; names the exact gems, jewel and board space the move m uses
+  var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' }, TIER = ['Ring', 'Brooch', 'Tiara'];
+  var PAT = ['the 2-point patron with Encore', 'the 3-point patron', 'the 2-point patron with Favour', 'the 2-point patron with Pinch'];
+  function at(s) { return 'row ' + (Math.floor(s / 5) + 1) + ', column ' + (s % 5 + 1); }
+  function jewel(id) { var c = E.card(id); return 'the ' + TIER[c.lvl - 1] + ' (' + (c.b === 'x' ? 'matches a colour' : c.b ? NAME[c.b] : 'no colour') + (c.pts ? ', ' + c.pts + (c.pts > 1 ? ' points' : ' point') : '') + ')'; }
+  function hintText(G, m, short) {   // short: no board positions or tap instructions (one-line status bar)
+    var t = hintFull(G, m); return short ? t.replace(/ \(row \d, column \d\)| at row \d, column \d/g, '').replace(/: tap .*$/, '.') : t;
+  }
+  function hintFull(G, m) {
+    if (!m) return 'Make any move.';
+    var P = G.pl[G.turn];
+    if (m.t === 'take') return 'Take ' + m.cells.map(function (s) { return NAME[G.board[s]] + ' (' + at(s) + ')'; }).join(', ') + ': tap each, then Take.';
+    if (m.t === 'buy') return m.res !== undefined ? 'Buy ' + jewel(P.res[m.res]) + ' you kept: tap it, then Buy.' : 'Buy ' + jewel(G.pyr[m.l][m.i]) + ', ' + TIER[m.l] + ' row, jewel ' + (m.i + 1) + ': tap it, then Buy.';
+    if (m.t === 'reserve') return 'Tap the Gold at ' + at(m.gold) + ', then keep ' + (m.deck ? 'the top of the ' + TIER[m.l] + ' deck' : jewel(G.pyr[m.l][m.i]) + ', ' + TIER[m.l] + ' row, jewel ' + (m.i + 1)) + '.';
+    if (m.t === 'refill') return 'Tap Refill: the bag fills the board, your rival gets a Favour.';
+    if (m.t === 'fav') return 'Use a Favour on the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ': tap the scroll, then the gem.';
+    if (m.t === 'tok') return 'Take the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ' your power gives.';
+    if (m.t === 'steal') return 'Take a ' + NAME[m.c] + ' from your rival.';
+    if (m.t === 'royal') return 'Choose ' + PAT[m.id] + '.';
+    if (m.t === 'disc') return 'You have more than 10: return a ' + NAME[m.c] + '.';
+    if (m.t === 'wild') return 'Join this jewel to your ' + NAME[m.c] + ' jewels.';
+    if (m.t === 'pass') return 'Nothing is possible: pass.';
+    return 'Make any move.';
+  }
+  return { pick: pick, hint: hint, hintText: hintText, NAME: NAME, TIER: TIER, evalFor: evalFor, settle: settle, worth: worth };
 })();
 if (typeof module !== 'undefined') module.exports = OAI;

@@ -37,4 +37,4 @@ Brief note: the brief said the decks show "4/3/2 face up". The rulebook says 5 R
 | Order at end of turn | powers, patrons, return tokens, then the win check | same | MATCH, TEST+ |
 | Wins | 20 points, or 10 crowns, or 10 points on jewels of one colour, at the end of your own turn | same; patron points count to 20, not to a colour | MATCH |
 | Ending / tiebreak | the game ends at once when a goal is reached; there is no tiebreak and no last round | same | MATCH |
-| Bag empty and no move | not covered by the rulebook | we let the player pass (never seen in 300+ games) | NOT IN RULEBOOK (ours) |
+| Bag empty and no move | not covered by the rulebook | we let the player pass (reached in 23 of 14,700 random-play sim games, never in AI games; test/sim.js) | NOT IN RULEBOOK (ours) |

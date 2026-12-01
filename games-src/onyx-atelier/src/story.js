@@ -7,14 +7,14 @@ var OST = (function () {
   function camp() { return U().camp; }
   // count my turns, keeps and Favours on the live game only (the AI's look-ahead uses clones)
   var pm = E.performMove;
-  E.performMove = function (G, m) {
+  E.performMove = function (G, m, trusted) {
     var c = camp();
     if (c && G === U().G && G.turn === 0 && !G.pend) {
       if (m.t === 'take' || m.t === 'reserve' || m.t === 'buy') c.mine++;
       if (m.t === 'reserve') c.kept++;
       if (m.t === 'fav') c.favUsed++;
     }
-    return pm(G, m);
+    return pm(G, m, trusted);
   };
   function metrics(G) {
     var P = G.pl[0], c = camp() || { mine: 0, kept: 0, favUsed: 0 }, b = E.bonuses(P), mb = 0;
@@ -35,16 +35,9 @@ var OST = (function () {
     var s = def.setup || {}, tw = def.twist, prev = UI.LS('oa_level');
     UI.newGame(def.opponent.aiLevel, s.seed || ((Math.random() * 1e9) | 0), s.first || 0);
     if (prev != null) UI.LS('oa_level', prev);   // a chapter never changes the quick-game strength
-    var G = U().G, i;
+    var G = U().G;
     U().camp = { def: def, mine: 0, kept: 0, favUsed: 0 }; strip(true);
-    for (i = 0; i < (s.favours || 0); i++) E.gainFav(G, 0);
-    if (tw && tw.id === 'rival-gems') for (var n = 0, i = 0; i < 25 && n < tw.param; i++) { var t = G.board[i]; if (t && t !== 'o' && t !== 'p') { G.pl[1].t[t]++; G.board[i] = null; n++; } }
-    if (tw && tw.id === 'rival-favours') for (i = 0; i < tw.param; i++) E.gainFav(G, 1);
-    if (tw && tw.id === 'rival-ring') for (i = 0; i < tw.param; i++) {
-      var d = G.decks[0], k = d.findIndex(function (id) { var c = E.card(id); return c.b && c.b !== 'x' && !c.ab; });
-      if (k >= 0) G.pl[1].cards.push(d.splice(k, 1)[0]);
-    }
-    G.sty = def.opponent.ai ? { 1: def.opponent.ai } : null;
+    E.chapterSetup(G, s, tw, def.opponent.ai);
     E.checkInvariants(G);
     UI.render();
     if (G.turn === 1) UI.aiTurn();
