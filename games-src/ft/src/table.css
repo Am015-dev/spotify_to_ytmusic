@@ -111,3 +111,15 @@ html.sk-pl body #bd #grid .tile.blk::before,html body #bd #grid .tile.blk::befor
  #pleg.auto li span{display:none}#pleg.auto li b{font-size:14px}#pleg.auto .mp.lg{--ms:22px!important}#pleg.auto .pl-tok{width:24px;height:24px}
  #pleg.auto .pl-tip{margin-top:4px;font-size:13px}}
 @media (max-width:899px){html body #bd #line{position:relative;padding-left:40px!important}html body #bd #line .plegb{position:absolute;left:6px;top:50%;margin:-15px 0 0}}
+/* ---------- feel (under 300 ms; off with reduce motion) ---------- */
+@keyframes ptThump{0%{transform:translateY(-16px) scale(1.5);opacity:.2}60%{transform:translateY(0) scale(.92);opacity:1}100%{transform:none}}
+html body #bd #grid .tile.cflash .ob{animation:ptThump .28s cubic-bezier(.3,.7,.4,1) 1 both;animation-delay:calc(var(--cf,800ms) - 800ms)}
+@keyframes ptHop{0%,100%{transform:none}45%{transform:translateY(-7px)}}
+html body #bd #grid .tile .ms.pthop{animation:ptHop .24s ease-out 1}
+@keyframes ptLift{0%{transform:translateY(0)}60%{transform:translateY(-8px)}100%{transform:translateY(-3px)}}
+html body #bd #grid .tile .ms>.mp.h{animation:ptLift .22s ease-out 1 both!important}
+@media (prefers-reduced-motion:reduce){html body #bd #grid .tile.cflash .ob,html body #bd #grid .tile .ms.pthop,html body #bd #grid .tile .ms>.mp.h{animation:none!important}}
+/* tiny tiles (the board behind the bid window on a short phone): value and people only */
+html body #bd #grid.ptmini .tile .tn{display:none!important}
+html body #bd #grid.ptmini .tile .ms{top:2px!important;bottom:2px!important;left:1px!important;right:calc(var(--tvs) - 2px)!important;gap:1px 6px!important}
+html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}

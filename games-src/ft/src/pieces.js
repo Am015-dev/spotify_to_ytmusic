@@ -12,11 +12,11 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   const [cw,ch]=tr?b:a,W=tr?G.H:G.W,H=tr?G.W:G.H;
   g.style.gap=gap+'px';g.style.width=(cw*W+(W-1)*gap)+'px';g.style.height=(ch*H+(H-1)*gap)+'px';
   const cl=(v,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,v)));const T=innerWidth>=1024?16:13;   // board text floor (UI-BAR 1)
-  const tth=cl(ch*.21,22,36),tnh=cl(ch*.17,T+5,26),up=ch<84?8:0,mid=ch-tth-tnh+up;   // short tiles: the people band reaches up between the camel and the value
+  const tth=cl(ch*.21,22,36),tnh=cl(ch*.17,T+5,26),up=ch<84?8:ch<130?Math.round(tth*.4):0,mid=ch-tth-tnh+up;   // short tiles: the people band reaches up between the camel and the value
   const ph=cl(Math.min(ch<84?mid-2:mid*.56,cw*.36),18,52);   // short tiles: one row of bigger pawns   // pawn height in px
   const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
-  for(const k in S)g.style.setProperty(k,S[k]);
+  for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
   // a crowded tile draws its pawns smaller rather than spilling out of the box
   for(const e of g.querySelectorAll('.tile .ms')){e.parentNode.classList.remove('pt-t1','pt-t2');if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2){e.parentNode.classList.add('pt-t1');if(e.scrollHeight>e.clientHeight+2)e.parentNode.classList.add('pt-t2')}}}
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
@@ -57,3 +57,6 @@ function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b)
   if(b.parentNode!==l)l.appendChild(b);
   if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg(1)}}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{ptLegBtn()}catch(e){}return r}})();
+// ---------- feel: the people hop onto each tile they are dropped on ----------
+(function(){if(typeof animate!=='function')return;const o=animate;let last=0;animate=function(){const r=o.apply(this,arguments);try{const mv=G&&G.move,n=mv?mv.drops.length:0;
+  if(mv&&n>last&&typeof juOk==='function'&&juOk()){const te=tileEl(mv.at),ms=te&&te.querySelector('.ms');if(ms)juCls(ms,'pthop',260)}last=n}catch(e){}return r}})();
