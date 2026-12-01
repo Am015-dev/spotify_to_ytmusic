@@ -112,6 +112,11 @@ function resolveRound(G, B) {
   var needA = (B.siege && !m.att.siege && !tableHas(G, 'ladders')) || fortBonus ? 6 : 5;
   needA = Math.max(2, needA - m.att.plus + m.att.minus); var needD = Math.max(2, 5 - m.def.plus + m.def.minus);
   var ra = rollSide(G, A.dice, needA, A.lead, m.att.reroll), rd = rollSide(G, D.dice, needD, D.lead, m.def.reroll);
+  if (B.luck) {   // the player's scripted first battle (set by the UI only, never by the engine or the AI sims): their dice all hit, the rival lands at most one
+    var fav = B.luck === B.as ? ra : rd, foe = fav === ra ? rd : ra;
+    fav.r = fav.r.map(function () { return 6; }); fav.hits = fav.r.length; fav.rr = [];
+    if (foe.hits > 1) { var seen = 0; foe.r = foe.r.map(function (x) { if (x !== 1 && x >= foe.need) { seen++; return seen > 1 ? 2 : x; } return x; }); foe.hits = 1; }
+  }
   var cs = { att: bChars(G, B, B.as), def: bChars(G, B, B.ds) };
   if (B.round === 1 && cs.att.indexOf('sylwen') >= 0 && ra.hits < A.dice) ra.hits++;
   if (B.round === 1 && cs.def.indexOf('sylwen') >= 0 && rd.hits < D.dice) rd.hits++;
@@ -165,6 +170,7 @@ function advance(G, B) {
   if (free) moveArmy(G, B.as, B.from, B.to, u);
 }
 function endBattle(G, B, why) {
+  if (B.luck) G.firstWon = B.luck === B.as ? why === 'won' : why !== 'won';   // scripted first battle: did the player come out on top
   if (B.sortie && why === 'cease') { }
   // garrison comes out when nobody besieges it
   ['to', 'from'].forEach(function (k) { var r = B[k]; if (inAt(G, r) && !armyAt(G, r, other(armySide(G.IN[r])))) { var s = armySide(G.IN[r]); var a = G.IN[r]; delete G.IN[r]; var d = G.A[r] || (G.A[r] = {}); for (var n in a) { var y = d[n] || (d[n] = [0, 0, 0]); y[0] += a[n][0]; y[1] += a[n][1]; y[2] += a[n][2]; } } });

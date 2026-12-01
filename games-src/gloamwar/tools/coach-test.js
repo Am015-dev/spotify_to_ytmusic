@@ -23,9 +23,9 @@ const FILE = 'file://' + path.join(__dirname, '..', 'gloamwar.html'), STEPS = +(
       run = s.k === last ? run + 1 : 0; stuck = Math.max(stuck, run); last = s.k;
       if (s.on) await p.mouse.click(s.x, s.y); else await p.evaluate(() => { const m = AI.move(G, 'hard'); if (m) apply(m); });
     }
-    const st = await p.evaluate(() => ({ turn: G.turn, win: G.win }));
-    const cover = asked ? ringed / asked : 0, ok = !errs.length && cover >= 0.9 && stuck < 4 && (st.turn >= 3 || st.win);
-    console.log(`${W}x${H}: decisions ${asked}, ringed ${(cover * 100).toFixed(0)}%, offscreen ${offscreen}, longest dead run ${stuck}, turn ${st.turn}${st.win ? ' won by ' + st.win.side : ''}, errors ${errs.length} ${errs.slice(0, 2).join(' | ')} -> ${ok ? 'PASS' : 'FAIL'}`);
+    const st = await p.evaluate(() => ({ turn: G.turn, win: G.win, ff: G.firstFought, fw: G.firstWon }));
+    const cover = asked ? ringed / asked : 0, ok = !errs.length && cover >= 0.9 && stuck < 4 && (st.turn >= 3 || st.win) && (!st.ff || st.fw !== false);   // the scripted first battle must not be lost
+    console.log(`${W}x${H}: decisions ${asked}, ringed ${(cover * 100).toFixed(0)}%, offscreen ${offscreen}, longest dead run ${stuck}, turn ${st.turn}${st.win ? ' won by ' + st.win.side : ''}, first battle ${st.ff ? (st.fw ? 'won' : st.fw === false ? 'LOST' : 'open') : 'none'}, errors ${errs.length} ${errs.slice(0, 2).join(' | ')} -> ${ok ? 'PASS' : 'FAIL'}`);
     if (!ok) fail++; await c.close();
   }
   await b.close(); process.exit(fail ? 1 : 0);

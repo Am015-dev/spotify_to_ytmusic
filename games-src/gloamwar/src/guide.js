@@ -46,6 +46,7 @@ COACH.get = function () {
         else { el = cAct('sep-' + m.cs.join()); t = 'Choose who leaves'; }
         break;
       case 'battle':
+        if (p.d && p.d.luck === me && ['cease', 'retreat', 'stay'].indexOf(m.t) >= 0) { var bold = validMoves(G).filter(function (x) { return ['cont', 'field', 'stand', 'adv', 'walls'].indexOf(x.t) >= 0; })[0]; if (bold) m = bold; }   // scripted first battle: always press on
         if (m.t === 'bcard') { el = function () { return m.c ? $q('#battle .bcard[data-c="' + m.c + '"]') : $q('#bacts .btn'); }; t = m.c ? 'Play ' + CARD[m.c].cb.t : 'Fight without a card'; }
         else { el = function () { return $q('#bacts .btn[data-t="' + m.t + '"]'); }; t = { field: 'Fight in the open field', walls: 'Hold behind the walls', cont: 'Fight on: you are winning', cease: 'Stop the attack', stand: 'Stand and fight', retreat: 'Retreat to save the army', stay: 'Stay put', adv: 'Advance into the region' }[m.t] || 'Choose'; }
         break;
@@ -81,6 +82,8 @@ COACH.get = function () {
   var pr = rid || m.to || m.rid || m.from || (m.c && G.C && G.C[m.c]) || null;
   if (!pr && (m.a === 'cmove' || m.a === 'chide' || m.t === 'road' || m.t === 'cdone' || G.phase === 'hunt') && G.F && UI.side === 'D') pr = G.F.loc;   // the Gloam never learns where the hidden Company is
   if (pr && !REG[pr]) pr = null;
+  var el0 = el;   // an open window that hides the target: ring its close button first ("Close the cards")
+  if (UI.sheet && !(m.t === 'discard') && !(m.a === 'card' && UI.sheet === 'cards')) el = function () { var e = el0 && el0(); if (e && e.closest && e.closest('#sheet')) return e; return $q('#sheet.on .ib.x') || e; }, t = el0 && el0() && el0().closest && el0().closest('#sheet') ? t : 'Close this window to go on';
   return { m: m, el: el, text: t, rid: rid, pr: pr };
 };
 /* draw: ring + prompt (+ bubble on turns 1-3). Called at the end of render(). */

@@ -69,6 +69,8 @@ function apply(m, byAI, auto) {
   var before = G.pend && G.pend.h, snap = !byAI && !auto && window.COACH ? COACH.snap() : null;
   try { performMove(G, m); } catch (e) { console.error(e, m); }
   var evs = G.ev.slice(); G.ev = [];
+  // a new gamer's first battle is scripted: one ringed action per step and they win it (B.luck; normal games with the coach only)
+  if (G.pend && G.pend.h === 'battle' && G.pend.d && !G.firstFought && UI.mode !== 'tut' && UI.mode !== 'lesson' && window.COACH && COACH.on && (G.pend.d.as === UI.side || G.pend.d.ds === UI.side)) { G.firstFought = true; G.pend.d.luck = UI.side; log(G, null, 'First battle: your troops fight with fire in their hearts', 'battle'); }
   if (byAI || evs.some(function (e) { return RANDOM_EV[e.k]; })) UI.undo = null; else if (snap) UI.undo = snap;
   UI.die = null; UI.src = null; UI.split = 0; UI.sub = null; UI.asFace = null;
   try { if (window.TUT && TUT.on) TUT.act({ type: 'event', what: 'move', m: m, evs: evs, side: byAI ? other(UI.side) : UI.side }); } catch (e) { }
