@@ -13,6 +13,8 @@ art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.jo
 CAD = os.path.join(D, 'art', 'cards')   # painted ability-card art (Doorkick Dungeon card set), used by ui12
 art += 'window.WD_CA=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}) + ';\n'
 MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins (Doorkick Dungeon UI set), used by ui13
+DSK = os.path.join(D, 'art', 'desk')   # PC desk backdrop: painted tavern table + stone slab (Doorkick Dungeon set, shelf-owned)
+art += 'window.WD_DESK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DSK, f)) for f in sorted(os.listdir(DSK)) if f.endswith('.webp')}) + ';\n'
 art += 'window.WD_MAP=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(MAPD, f)) for f in sorted(os.listdir(MAPD)) if f.endswith('.webp')}) + ';\n'
 fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield'))
 SH = lambda f: os.path.join(SP, 'shell', f)

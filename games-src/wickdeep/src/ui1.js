@@ -106,6 +106,7 @@ function fitCam(force) {
   clampCam(); CAM.y += dh / 2 / CAM.z;   // the hand overlays the board bottom on wide screens: centre the map above it
 }
 // height of the card hand drawn over the bottom of the board (wide screens only; on phones the hand sits below the board)
+function isDesk() { return document.documentElement.classList.contains('desk'); }
 function dockOver() { var d = document.getElementById('dock'); return d && getComputedStyle(d).position === 'absolute' ? d.offsetHeight : 0; }
 function clampCam() {
   if (!G) return;
@@ -150,7 +151,7 @@ function drawNow() {
   if (!CX) return;
   try { renderHot(); } catch (e) { }
   CX.setTransform(DPR, 0, 0, DPR, 0, 0); CX.imageSmoothingEnabled = true; CX.imageSmoothingQuality = 'high';
-  CX.fillStyle = '#050407'; CX.fillRect(0, 0, BW, BH);
+  if (isDesk()) { CX.clearRect(0, 0, BW, BH); if (G) { CX.fillStyle = '#100b08'; Object.keys(G.hex).forEach(function (k) { var s = toScreen(k); hexPath(s.x, s.y, CAM.z * 1.01); CX.fill(); }); } } else { CX.fillStyle = '#050407'; CX.fillRect(0, 0, BW, BH); }
   if (!G) return;
   var R = CAM.z, view = UI.view;
   var keys = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); });
@@ -259,7 +260,8 @@ function drawLight(keys, figs) {
   if (!LIT) LIT = document.createElement('canvas');
   if (LIT.width !== CV.width || LIT.height !== CV.height) { LIT.width = CV.width; LIT.height = CV.height; }
   var x = LIT.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
-  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, BW, BH); x.fillStyle = 'rgba(4,2,8,.72)'; x.fillRect(0, 0, BW, BH);
+  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, BW, BH); x.fillStyle = 'rgba(4,2,8,.72)';
+  if (isDesk()) { x.beginPath(); Object.keys(G.hex).forEach(function (k) { var s = toScreen(k); for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 30); x[i ? 'lineTo' : 'moveTo'](s.x + CAM.z * 1.02 * Math.cos(a), s.y + CAM.z * 1.02 * Math.sin(a)); } x.closePath(); }); x.fill(); } else x.fillRect(0, 0, BW, BH);
   x.globalCompositeOperation = 'destination-out';
   var R = CAM.z, boost = (G.el.fire ? 0.6 : 0) + (G.el.light ? 0.9 : 0) - (G.el.dark ? 0.7 : 0);
   figs.forEach(function (f) {
