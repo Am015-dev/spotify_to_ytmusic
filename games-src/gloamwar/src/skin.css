@@ -121,7 +121,7 @@ body{background:var(--wood)}
  .sheet:not(.on){transform:translate(-50%,calc(50% + 50vh))!important}
  .sheet>p,.sheet .pol,.sheet>div:not(.cgrid){max-width:640px}
  .sheet.k-cards{min-width:0}}   /* the window is as big as what it shows: no empty parchment */
-#map text.mlbl.edge{visibility:hidden}
+#map text.mlbl.edge,#map .tok.off{visibility:hidden}
 @media (min-width:1000px){#dock .act b{font-size:17px!important}#dock .act{padding:12px 16px!important}}
 :root{--gx-chip-on:#e8c36a}
 .pol{grid-template-columns:repeat(4,minmax(0,1fr))}.pol .lab{min-width:0;overflow-wrap:anywhere}.pol .box{min-width:0}.pol .ntok{white-space:normal;max-width:100%;overflow-wrap:anywhere}

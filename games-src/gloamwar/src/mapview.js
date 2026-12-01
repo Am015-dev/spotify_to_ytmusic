@@ -150,6 +150,7 @@ MV.render = function (G, hl, viewer) {
   if (pick || (hl.tokens || []).length) { var near = {}; (hl.regions || []).concat(hl.sel ? [hl.sel] : []).forEach(function (r) { near[r] = 1; }); dyn.querySelectorAll('.tok').forEach(function (g) { var t = (g.getAttribute('data-tap') || '').split(':'); if (near[t[1]] || g.id === 'company') g.classList.add('near'); }); }
   MV.spread();
   MV.labels();
+  MV.edge();
   (hl.tokens || []).forEach(function (id) { var e = document.getElementById(id); if (e) { e.classList.add('legal'); var rg = e.querySelector('.tokring'); if (rg) rg.setAttribute('opacity', '1'); } });
   if (hl.selTok) { var e2 = document.getElementById(hl.selTok); if (e2) { e2.classList.add('sel'); var rg2 = e2.querySelector('.tokring'); if (rg2) rg2.setAttribute('opacity', '1'); } }
 };
@@ -186,6 +187,7 @@ MV.clamp = function () { var b = document.getElementById('board'), W = b.clientW
 MV.edge = function () {   // a place name the pan pushes half off the board is hidden until it is back in view (no names cut by the screen edge)
   var b = document.getElementById('board'); if (!b) return; var R = b.getBoundingClientRect(), L = Math.max(R.left, 0), T = Math.max(R.top, 0), Rr = Math.min(R.right, innerWidth), Bb = Math.min(R.bottom, innerHeight);
   document.querySelectorAll('#map text.mlbl:not(.hid)').forEach(function (t) { t.classList.remove('edge'); var q = t.getBoundingClientRect(); if (q.width && (q.left < L + 2 || q.right > Rr - 2 || q.top < T + 2 || q.bottom > Bb - 2)) t.classList.add('edge'); });
+  document.querySelectorAll('#dyn .tok').forEach(function (g) { g.classList.remove('off'); var q = g.getBoundingClientRect(); if (q.width && (q.right <= L || q.left >= Rr || q.bottom <= T || q.top >= Bb)) g.classList.add('off'); });   // a token wholly outside the board is not drawn (its number would sit under the dock, cut by the screen edge)
 };
 MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min(W / MAPW, Hi / MAPH) * 0.98; MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
 // region labels: clamp inside the map, and hide any label whose box lies within 64 map units of a token centre

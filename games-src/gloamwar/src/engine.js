@@ -528,7 +528,7 @@ function checkInvariants(G) {
   ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { var sd = {}; for (var n in G[k][r]) sd[natSide(n)] = 1; if (Object.keys(sd).length > 1) bad.push('mixed sides ' + k + ' ' + r); } });
   NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 0 || G.pol[n].s > 3) bad.push('pol ' + n); for (var i = 0; i < 3; i++) if (G.R[n][i] < 0 || G.dead[n][i] < 0) bad.push('reserve<0 ' + n); });
   if (G.F.road < -1 || G.F.road > ROAD_STEPS || G.F.prog < 0) bad.push('road ' + G.F.road);
-  if (G.lamps.D < 0 || G.lamps.G < 0 || G.lamps.D + G.lamps.G > 3) bad.push('lamps');
+  if (G.lamps.D < 0 || G.lamps.G < 0 || G.lamps.D + G.lamps.G > (G.lampCap || 3)) bad.push('lamps');
   if (G.hb.g < 0 || G.hb.d < 0 || G.hb.g > DICEMAX.G) bad.push('huntbox');
   if (G.dice.D.length !== G.used.D.length || G.dice.G.length !== G.used.G.length) bad.push('dice/used');
   if (G.hand.D.length > 6 && !(G.pend && G.pend.h === 'discard') && !G.win) bad.push('hand D ' + G.hand.D.length);
