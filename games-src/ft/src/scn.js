@@ -11,9 +11,10 @@
   function table(seed) {
     try { GXH.setEnabled(false); } catch (e) { }
     try { GX.close(); } catch (e) { }
+    try { if (typeof JR !== 'undefined' && JR.on) jExit(); } catch (e) { }   // a Journey left open by the menu pass hides the bid track (Hadiya bids): play a plain game
     UI.modal = null; UI.setup.np = 2; UI.setup.seats = ['human', 'ai']; UI.setup.lv = ['normal', 'normal']; AIDELAY = 60;
     beginGame(); try { if (UI.modal === 'goal') { UI.modal = null; render(); schedule(); } } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { }
-    return GXS.wait(function () { return G && G.phase === 'bid' && $('#acts .sp-b.glow') && !UI.modal; }, 12000).then(function () { return idle(1200); });
+    return GXS.wait(function () { if (UI.modal && UI.modal !== 'over') { UI.modal = null; render(); schedule(); } return G && G.phase === 'bid' && $('#acts .sp-b.glow') && !UI.modal; }, 20000).then(function () { return idle(1200); });
   }
 
   GXS.boardOpen = function () { if (!booted()) return; return table(5).then(function () { try { GXH.reset(); GXH.setEnabled(true); GXH.phase(hlpPhase()); } catch (e) { } render(); }); };
@@ -112,6 +113,25 @@ GXS.add({
       { kind: 'text', sel: '.gxh-rx', re: /\S/, name: 'card text' },
       { kind: 'tap', sel: '.gxh-x', name: 'tap Close', state: function () { return !!$('.gxh-card'); }, expect: function (a, b) { return (a === true && b === false) || 'close the card'; } }
     ]
+  });
+  // the result screen: win and lose are both reachable and readable (the game is ended directly: the leader gets 200 coins)
+  function ending(seed, win) {
+    return table(seed).then(function () { G.pl[win ? 0 : 1].coins += 200; finish(); render(); return GXS.wait(function () { return UI.modal === 'over' && $('#modal .mbox.over'); }, 8000); }).then(function () { return idle(500); });
+  }
+  [['end-win', true, /You win/], ['end-lose', false, /You lose/]].forEach(function (e) {
+    GXS.add({
+      id: e[0], name: e[1] ? 'Result screen: you win' : 'Result screen: you lose', ask: 'Is the result clear and readable?', seed: 11, when: booted, group: 'UI',
+      setup: function () { return ending(11, e[1]); },
+      checks: [
+        { kind: 'visible', sel: '#modal .mbox.over', name: 'result box' },
+        { kind: 'text', sel: '#modal .mbox.over h2', re: e[2], name: 'headline says who won' },
+        { kind: 'fn', name: 'result box fits the screen', fn: function () { return inView($('#modal .mbox.over')) || 'result box off screen'; } },
+        { kind: 'fn', name: 'both scores are listed', fn: function () { var t = $('#modal .mbox.over').textContent; return G.pl.every(function (p) { return t.indexOf(String(scoreOf(p).total)) >= 0; }) || 'a total is missing'; } },
+        { kind: 'fn', name: 'result text at least 13 px', fn: function () { var bad = ''; [].forEach.call(document.querySelectorAll('#modal .mbox.over *'), function (x) { if (!bad && !x.children.length && GXS.vis(x) && x.textContent.trim() && parseFloat(getComputedStyle(x).fontSize) < 13) bad = '"' + x.textContent.trim().slice(0, 20) + '" ' + getComputedStyle(x).fontSize; }); return !bad || bad; } },
+        { kind: 'visible', sel: '#modal [data-ui="again"]', name: 'Play again button' },
+        { kind: 'tap', sel: '#modal [data-ui="again"]', name: 'tap Play again', state: function () { return UI.modal; }, expect: function (a, b) { return a !== b || 'Play again did nothing'; } }
+      ]
+    });
   });
   // painted plates/glyphs/badges: every wired file loaded, applied to its element, and not stretched out of shape
   var ART = [ // [selector, pseudo, file, max stretch]

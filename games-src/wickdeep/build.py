@@ -11,6 +11,7 @@ open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.j
 DKD = os.path.join(D, 'art', 'dk')
 art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}) + ';\n'
 CAD = os.path.join(D, 'art', 'cards')   # painted ability-card art (Doorkick Dungeon card set), used by ui12
+art += 'window.WD_ARTN=' + rd(os.path.join(D, 'art', 'art-map.json')) + ';\n'
 art += 'window.WD_CA=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}) + ';\n'
 MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins (Doorkick Dungeon UI set), used by ui13
 DSK = os.path.join(D, 'art', 'desk')   # PC desk backdrop: painted tavern table + stone slab (Doorkick Dungeon set, shelf-owned)

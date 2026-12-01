@@ -213,9 +213,10 @@ function showHero(i) {
   C.pool(h).forEach(function (c) { var e = cardEl(c, { sel: h.hand.indexOf(c) >= 0, dim: h.hand.indexOf(c) < 0 }); e.addEventListener('click', function () { C.toggleHand(h, c); C.save(CAMP); showHero(i); }); hg.appendChild(e); });
   hp.appendChild(hg); s.appendChild(hp);
   var sp = el('div', 'panel'); sp.appendChild(el('h3', '', 'Shop · ' + h.gold + ' gold'));
-  h.items.forEach(function (id) { var it = D.ITEM_BY[id], r = el('div', 'shopit'); r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + '</small><br><small>' + esc(it.text) + ' · ' + it.use + '</small>')); r.appendChild(btn('Sell ' + Math.floor(it.cost / 2), '', function () { C.sell(CAMP, h, id); C.save(CAMP); showHero(i); })); sp.appendChild(r); });
+  h.items.forEach(function (id) { var it = D.ITEM_BY[id], r = el('div', 'shopit'); r.insertAdjacentHTML('afterbegin', artImg('item', id)); r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + '</small><br><small>' + esc(it.text) + ' · ' + it.use + '</small>')); r.appendChild(btn('Sell ' + Math.floor(it.cost / 2), '', function () { C.sell(CAMP, h, id); C.save(CAMP); showHero(i); })); sp.appendChild(r); });
   CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0; }).forEach(function (id) {
     var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), r = el('div', 'shopit');
+    r.insertAdjacentHTML('afterbegin', artImg('item', id));
     r.appendChild(el('div', '', '<b>' + esc(it.n) + '</b> <small>' + it.slot + (it.use === 'lost' ? ' · once' : '') + '</small><br><small>' + esc(it.text) + '</small>'));
     var b = btn(it.cost + 'g', why ? '' : 'go', function () { var w = C.buy(CAMP, h, id); if (w) toast(w); C.save(CAMP); showHero(i); }); if (why) { b.disabled = true; b.title = why; } r.appendChild(b); sp.appendChild(r);
   });

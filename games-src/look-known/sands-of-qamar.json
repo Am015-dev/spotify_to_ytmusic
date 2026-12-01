@@ -3,6 +3,8 @@
 "look": [],
 "axe": [],
 "axe_pages": [
+"end-lose-phone.json",
+"end-win-phone.json",
 "menu-phone.json",
 "sq-art-phone.json",
 "sq-board-phone.json",
