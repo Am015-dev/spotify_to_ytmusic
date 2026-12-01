@@ -366,3 +366,8 @@ html:not(.ph) .mine .top .you,html:not(.ph) .mine .gear .gl{font-size:16px}
 html:not(.ph) .arena .card{--w:96px!important}
 html:not(.ph) .arena .fbtns{position:absolute;left:calc(50% + 66px);bottom:18px;right:auto;width:auto;flex-direction:column;gap:8px}
 html:not(.ph) .arena{overflow:visible}
+/* PC hand: a straight row with clear gaps (the tilt made neighbours' boxes overlap) */
+html:not(.ph) .mine .hand{gap:14px}
+html:not(.ph) .mine .hand .card,html:not(.ph) .mine .hand .card:hover{rotate:0deg;translate:0 0}
+/* phone: the Lessons pill never floats over the action bar; Lessons lives in the Menu there */
+html.ph-p .gxst-q.gxst-qfix{display:none!important}

@@ -12,6 +12,8 @@ function phInsets(){try{const P=new URLSearchParams(location.search);if(P.has('s
 function phApply(){const R=document.documentElement;const was=PH.on;PH.on=phDetect();R.classList.toggle('ph',PH.on);
   if(!PH.on){R.classList.remove('ph-l','ph-p');for(const k of['--bs','--sat','--sar','--sab','--sal'])R.style.removeProperty(k);return was}
   const w=innerWidth,h=innerHeight,I=phInsets(),bar=44;PH.land=w>h;
+  // IPHONE-BAND: keep only the part of each inset the viewport really reaches (page placed below the status bar = no empty top band)
+  try{const sw=screen.width,sh=screen.height,out=Math.max(0,(PH.land?Math.min(sw,sh):Math.max(sw,sh))-h),t0=I.t;I.t=Math.max(0,t0-out);I.b=Math.max(0,I.b-Math.max(0,out-t0))}catch(e){}
   const bs=PH.land?Math.min(h-I.t-I.b,w-I.l-I.r-300):Math.max(Math.round((w-I.l-I.r)*.78),Math.min(w-I.l-I.r,h-I.t-I.b-bar-250));
   R.classList.toggle('ph-l',PH.land);R.classList.toggle('ph-p',!PH.land);
   R.style.setProperty('--bs',Math.max(200,Math.floor(bs))+'px');R.style.setProperty('--sat',I.t+'px');R.style.setProperty('--sar',I.r+'px');R.style.setProperty('--sab',I.b+'px');R.style.setProperty('--sal',I.l+'px');return true}
@@ -335,3 +337,16 @@ document.addEventListener('click',e=>{if(DRG.eat&&Date.now()-DRG.eat<400&&e.targ
 {const resc=()=>{const o=document.getElementById('osk'),ps=document.getElementById('ps');if(o&&ps&&o.parentNode!==ps)ps.insertBefore(o,ps.firstChild)};
  const _pp=phPopup;phPopup=function(){resc();const r=_pp.apply(this,arguments);try{if(typeof OSK!=='undefined'&&OSK.cur)oskPlace()}catch(e){}return r};
  const _pc=phCards;phCards=function(){resc();const r=_pc.apply(this,arguments);try{if(typeof OSK!=='undefined'&&OSK.cur)oskPlace()}catch(e){}return r}}
+
+// ---------- Owner 1 Dec: a game, not a spreadsheet. Phone portrait: board + one line + a bottom dock; Crews, Log, Rules (and Lessons, put here by
+// lessons.js qParent) open the existing slide-up windows. The top bar keeps the turn chip, Hint and Menu. Hidden on PC/landscape (CSS). ----------
+{const d=document.createElement('nav');d.id='twdock';d.setAttribute('aria-label','Game windows');
+ const svg=p=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+ const B=[['crewd','Crews','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>'],
+   ['logd','Log','<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/>'],['rulesd','Rules','<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>']];
+ d.innerHTML=B.map(b=>`<button type="button" class="twd" data-w="${b[0]}">${svg(b[2])}<span>${b[1]}</span></button>`).join('');
+ document.body.appendChild(d);
+ // only during a game: not over the start screen or the story map (the Lessons button floats as the shell's pill meanwhile)
+ setInterval(()=>{const c=document.querySelector('.gxc');const on=!!(G&&UI.started&&$('#start')&&$('#start').hidden&&!(c&&c.getClientRects().length&&getComputedStyle(c).display!=='none'));document.documentElement.classList.toggle('tw-dock',on)},300);
+ d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.twd');if(!b)return;try{sfx('click')}catch(_){}
+   const t=document.querySelector('.gx-bar [data-gx="'+b.dataset.w+'"]');if(t)t.click();else try{GX.show(b.dataset.w)}catch(_){}})}
