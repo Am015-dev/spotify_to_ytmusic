@@ -961,6 +961,38 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 .tevc{width:min(460px,100%);background:linear-gradient(#f4e8cc,#e3cfa6);color:#2a1a10;border:3px solid #120d10;border-radius:14px;box-shadow:inset 0 0 0 3px #8a6a3e,0 14px 40px rgba(0,0,0,.7);padding:18px;display:flex;flex-direction:column;gap:10px;font:400 16px/1.35 var(--tx)}
 .tevk{font:700 11px/1 var(--px);letter-spacing:.1em;color:#8a1a10}.tevc h3{margin:0;font:700 22px/1.1 var(--tx)}.tevc p{margin:0}
 .tevc .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:8px 12px;font:700 16px/1.2 var(--tx)}.tevc .btn small{font:400 14px/1.2 var(--tx);opacity:.85}
+/* fixall (Dec): phone hand + hero strip */
+#herobar .hst{max-width:none!important;display:inline-flex;align-items:center;gap:3px;font:700 13px/1 var(--tx)!important;color:#f3e6c8}
+#herobar .hst .hic{font-style:normal;color:#e0524a;font-size:14px}
+#herobar .hst .cic2{display:inline-block;width:9px;height:12px;margin-left:4px;border:1.5px solid #e9d6a8;border-radius:2px;background:#5a3a20}
+@media (max-width:700px){
+  #tray.hand3 .fan .cd.wc .art{flex:0 0 38%;min-height:0}
+  #tray.hand3 .fan .cd.wc .half{flex:1 0 auto;justify-content:flex-start;padding:4px 5px!important}
+  #tray.hand3 .fan .cd.wc .aw,#tray.hand3 .fan .cd.wc .am,#tray.hand3 .fan .cd.wc .tg{font-size:12px!important}
+  #tray.hand3 .fan .cd.wc .av{font-size:18px}
+  #tray.hand3 .fan .cd.wc .nm{font-size:13px!important}
+}
+@media (max-width:700px){#herobar .hinfo b{flex:0 0 auto!important;overflow:visible}#herobar .hpb{flex:1 1 8px;min-width:8px}}
+@media (max-width:700px){
+  #tray.playrow{align-items:stretch;height:100%}
+  #tray.playrow .cd.wc{--cw:calc((100vw - 40px) / 2);height:auto!important;min-height:0!important;max-height:100%}
+  #tray.playrow .cd.wc .art{flex:0 0 45%;height:auto;min-height:0}
+  #tray.playrow .cd.wc .half{flex:1 1 auto;min-height:44px!important;justify-content:center}
+  #tray.playrow .cd.wc .aw,#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:13px!important}
+}
+.kwtip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#fff4d6;color:#2a1608;border:2px solid #1a0f05;box-shadow:0 8px 24px rgba(0,0,0,.6);font:400 15px/1.3 var(--tx);cursor:pointer}
+.kwtip b{color:#8a1a10}.kwtip .kwx{display:block;margin-top:4px;font-size:13px;color:#6a4a2a}
+.wdgl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px}.wdgl dt{font-weight:700;color:#ffd98a}.wdgl dd{margin:0}
+/* fixall: story slides full-bleed */
+#story.sfull{background:#050407 var(--sbg) center/cover no-repeat;align-items:center;justify-content:flex-end;padding:16px 16px max(24px,env(safe-area-inset-bottom))}
+#story.sfull::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(5,4,7,.05) 30%,rgba(5,4,7,.88) 82%);pointer-events:none}
+#story.sfull .spanel{box-sizing:border-box;margin:0 auto;position:relative;z-index:1;width:min(720px,100%);flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;padding:16px 18px;background:rgba(14,9,6,.72);border:2px solid #5a4630;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#story.sfull .sart{flex:0 0 auto;width:clamp(96px,22vw,150px);height:clamp(96px,22vw,150px);border-width:3px;border-color:#c99a5a}
+#story.sfull .stext{flex:1 1 300px;font-size:clamp(17px,1.4vw,21px);line-height:1.4}
+#story.sfull .stext p{margin:0 0 4px}
+#story.sfull .sdots,#story.sfull .sbtns{flex:1 0 100%;justify-content:center}
+@media (max-width:700px){#story.sfull{background-image:var(--sbg)}#story.sfull .stext{text-align:center}}
+@media (max-width:700px){#story.sfull .sart{width:min(48vw,200px);height:min(48vw,200px)}}
 /* Doorkick art icons: whole picture (object-fit contain), never cropped */
 img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;vertical-align:middle;background:#0d0b11}
 .el img.art{width:22px;height:22px}.eb img.art{width:30px;height:30px}.tei img.art{width:22px;height:22px}
@@ -968,6 +1000,42 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 .itm img.art{width:28px;height:28px;display:block;margin:0 auto 1px}.itc img.art{width:20px;height:20px;margin-right:4px}
 .shopit img.art{width:48px;height:48px}.tdeck img.art{width:20px;height:20px;margin-right:3px}
 .el{width:26px;height:26px}
+/* fixall: PC hand scrolls with arrows, ability text >= 14px */
+#tray .harr{display:none}
+@media (min-width:800px){
+  #tray.hand3 .harr{display:flex;position:absolute;bottom:40%;z-index:6;width:36px;height:56px;align-items:center;justify-content:center;border-radius:10px;background:rgba(232,163,60,.95);border:2px solid #1a0f05;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.6);padding:0}
+  #tray.hand3 .harr[hidden]{display:none}
+  #tray.hand3 .harr svg{width:22px;height:22px;fill:none;stroke:#1a0f05;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  #tray.hand3 .fan{scroll-snap-type:x proximity;scroll-padding:0 40px}
+  #tray.hand3 .fan .cd.wc{scroll-snap-align:start}
+  #tray.hand3 .fan .cd.wc .aw,#tray.hand3 .fan .cd.wc .am,#tray.hand3 .fan .cd.wc .tg,#tray.playrow .cd.wc .aw,#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:14px!important}
+  #tray.hand3 .fan .cd.wc .nm{font-size:14px!important}
+  #tray.hand3 .fan .cd.wc .art{flex:0 0 calc(var(--cw) * .5)}
+}
+/* fixall: campaign map - act plates and their lines sit above the routes, on a readable plate */
+.wact{z-index:3}
+.wline{z-index:3;right:auto!important;max-width:calc(100% - 60px);padding:3px 10px;border-radius:6px;background:rgba(255,244,214,.92);border:1.5px solid #3a2414;color:#2a1608!important;text-shadow:none!important;font-size:15px!important}
+.wroads{z-index:1}.wmap .pin{z-index:2}
+/* fixall: PC briefing in two columns, story choice as its own large card */
+@media (min-width:1000px){
+  #camp.wbrief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;justify-content:center;column-gap:24px;row-gap:12px;padding-left:max(24px,calc(50vw - 600px));padding-right:max(24px,calc(50vw - 600px))}
+  #camp.wbrief>*{max-width:none!important;width:auto!important;margin:0!important}
+  #camp.wbrief>.camphead{grid-column:1/-1}
+  #camp.wbrief>.panel.bl{grid-column:1;grid-row:2/span 3}
+  #camp.wbrief>.menu{grid-column:2;grid-row:2}
+  #camp.wbrief>.panel:not(.bl){grid-column:2}
+  #camp.wbrief .panel,#camp.wbrief .panel p{font-size:17px}
+  #camp.wbrief .sdlg p{font-size:18px;line-height:1.35}
+  #camp.wbrief .goalpick .btn{font-size:16px}
+  #camp.wchoice>.panel.chc{width:min(920px,100%);max-width:none;box-sizing:border-box;padding:24px 28px;margin:12px 0 20px}
+  #camp.wchoice>.panel.chc h3{font-size:20px}
+  #camp.wchoice>.panel.chc>p{font-size:22px;line-height:1.35;margin:8px 0 16px}
+  #camp.wchoice>.panel.chc .menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:none;width:100%}
+  #camp.wchoice>.panel.chc .menu .btn{min-height:110px;font-size:18px;white-space:normal}
+  #camp.wchoice>.townp{width:min(920px,100%);margin-top:8px}
+}
+@media (min-width:1000px){#camp.wchoice>.camphead{max-width:920px}#camp.wchoice>.camphead h2{text-align:center}}
+#start .sub{background:rgba(12,8,5,.78);padding:6px 12px;border-radius:8px;color:#f3e6c8;font-size:16px}
 
 </style>
 </head>
@@ -1492,6 +1560,19 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
+  // fixall states: two cards picked, first keyword tip, title, rules glossary
+  GXS.add({ id: 'wd-picked', name: 'Two cards picked', ask: 'After picking 2 cards, do art and board stay big?', seed: 5, when: booted,
+    setup: function () { fresh(1); var f = G.figs[0]; UI.sel[f.id] = f.hand.slice(0, 2); WDUI.refresh(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#readybtn.ready', name: 'Go lit' }, { kind: 'fn', name: 'board >= 40% of screen', fn: function () { return $('board').getBoundingClientRect().height >= innerHeight * 0.4 || 'board ' + Math.round($('board').getBoundingClientRect().height); } }] });
+  GXS.add({ id: 'wd-tip', name: 'Keyword tip', ask: 'Does a new word explain itself?', seed: 5, when: booted,
+    setup: function () { window.WD_KWTEST = 1; localStorage.removeItem('wd-kw-seen'); fresh(1); return new Promise(function (r) { setTimeout(r, 1600); }); },
+    checks: [{ kind: 'visible', sel: '.kwtip', name: 'keyword tip' }] });
+  GXS.add({ id: 'wd-title', name: 'Title', ask: 'Is there one Start button?', seed: 1, when: booted,
+    setup: function () { localStorage.setItem('wickdeep-intro-v1', '1'); WDUI.showTitle(); return calm(); },
+    checks: [{ kind: 'visible', sel: '#playbtn0', name: 'Start' }, { kind: 'fn', name: 'one button', fn: function () { return document.querySelectorAll('#start .menu .btn, #start .menu button').length === 1 || 'more buttons'; } }] });
+  GXS.add({ id: 'wd-gloss', name: 'Rules glossary', ask: 'Can you look up a word?', seed: 1, when: booted,
+    setup: function () { fresh(1); GX.show('rulesd'); return calm(); },
+    checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
   // story proof states: mid-campaign map with a locked branch, briefing that remembers a choice, the choice, a story outro
   function storyCamp() { CAMP = WDC.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(function (i) { CAMP.done[i] = true; }); CAMP.flags = { hobb: 1, free: 1 }; CAMP.unlocked = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; CAMP.party.forEach(function (h) { h.xp = 160; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); }); return CAMP; }
   GXS.add({ id: 'wd-story-map', name: 'Story map', ask: 'Can you read towns, side quests and locked paths?', seed: 21, when: booted,
@@ -6143,14 +6224,14 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
   var W = {
     cast: S.CAST,
     intro: [
-      { art: 'title', l: ['Wickdeep lived by candlelight, under an abbey drowned a hundred years ago.', 'One night every flame in town went out at once.'] },
-      { art: 'tentacles', l: ['Up on the hill, Abbot Corvane still rings his bell.', 'He should have died with the abbey. He did not.'] },
-      { art: 'amazon', l: ['Sister Wren, the candle-maker, found four strangers with lanterns.', '"Something is down in the cellar. Will you look?"'] }
+      { art: 'title', bg: '--wd-title', l: ['Wickdeep lived by candlelight, under an abbey drowned a hundred years ago.', 'One night every flame in town went out at once.'] },
+      { art: 'tentacles', bg: '--table-vault-stone', l: ['Up on the hill, Abbot Corvane still rings his bell.', 'He should have died with the abbey. He did not.'] },
+      { art: 'amazon', bg: '--table-tavern', l: ['Sister Wren, the candle-maker, found four strangers with lanterns.', '"Something is down in the cellar. Will you look?"'] }
     ],
     acts: {},
     ending: [
-      { art: 'end-win', l: ['The Unlit is ash. The tide sleeps.', 'Wickdeep\'s candles burn without a flicker.'] },
-      { art: 'amazon', l: ['Wren lights the first candle in the new abbey.', '"Lanterns are for carrying. Keep yours lit."'] }
+      { art: 'end-win', bg: '--wd-end-win', l: ['The Unlit is ash. The tide sleeps.', 'Wickdeep\'s candles burn without a flicker.'] },
+      { art: 'amazon', bg: '--table-tavern', l: ['Wren lights the first candle in the new abbey.', '"Lanterns are for carrying. Keep yours lit."'] }
     ],
     defaults: { brief: { s: 'wren', l: ['Keep your lanterns close.'] }, door: 'A door opens. The dark goes on.', outro: { s: 'tale', l: ['Another room won back from the dark.'] } }
   };
@@ -6373,7 +6454,9 @@ function drawNow() {
     else if (h.t === 'trap') CX.drawImage(sprite(TILE.trap), s.x - sz / 2, s.y - sz / 2, sz, sz);
     else if (h.t === 'diff') { CX.globalAlpha = 0.8; CX.drawImage(sprite(TILE.rubble), s.x - sz / 2, s.y - sz / 2, sz, sz); CX.globalAlpha = 1; }
     else if (h.t === 'door') CX.drawImage(sprite(h.open ? TILE.doorOpen : TILE.door), s.x - sz / 2, s.y - sz / 2, sz, sz);
-    if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.22)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); CX.fillStyle = '#ffd98a'; CX.font = '700 ' + Math.round(R * 0.55) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + R * 0.45); }
+    var gt = (D.SCEN[G.sc] && D.SCEN[G.sc].goal || {}).t, goalHex = (h.ex && /reach|escape/.test(gt || 'reach')) || (h.tr && gt === 'loot');   // fixall: the goal hex is lit
+    if (goalHex) { CX.save(); CX.shadowColor = '#ffd98a'; CX.shadowBlur = R * 0.6; CX.strokeStyle = 'rgba(255,217,138,.95)'; CX.lineWidth = Math.max(2, R * 0.09); hexPath(s.x, s.y, R * 0.86); CX.stroke(); CX.restore(); }
+    if (h.ex) { CX.fillStyle = 'rgba(255,217,138,.38)'; hexPath(s.x, s.y, R * 0.8); CX.fill(); CX.fillStyle = '#ffd98a'; CX.font = '700 ' + Math.round(R * 0.55) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText('EXIT', s.x, s.y + R * 0.45); }
     if (h.tr) CX.drawImage(sprite(TILE.chest), s.x - sz / 2, s.y - sz / 2, sz, sz);
     if (h.coin) drawCoin(s.x + R * 0.35, s.y + R * 0.35, R * 0.26, h.coin);
   });
@@ -6751,7 +6834,7 @@ function dockSelect() {
     var i = picked.indexOf(c), el = cardEl(c, { sel: i >= 0, ord: i >= 0 ? i + 1 : 0 });
     el.addEventListener('click', function () {
       var p = UI.sel[f.id] = (UI.sel[f.id] || []).slice(), j = p.indexOf(c);
-      if (j >= 0) p.splice(j, 1); else { if (p.length >= 2) p.shift(); p.push(c); }
+      if (j >= 0) { p.splice(j, 1); toast('Unpicked ' + D.CARD[c].n); } else { if (p.length >= 2) toast('Swapped out ' + D.CARD[p.shift()].n); p.push(c); }   // fixall: say when a card leaves the plan
       UI.det = c; sfx('tick'); renderDock();
     });
     tray.appendChild(el);
@@ -6998,12 +7081,9 @@ function showTitle() {
   s.appendChild(row);
   var m = el('div', 'menu'); m.style.marginTop = '16px';
   var saved = loadGame(), camp = C.load();
-  m.appendChild(btn(saved ? 'Continue' : camp ? 'Play campaign' : 'Play', 'go', function () { quickPlay(); }, 'playbtn0'));
-  m.appendChild(btn('Learn to play', '', function () { startTutorial(); }));
-  m.appendChild(btn('New campaign', '', function () { showParty(); }));
-  if (window.GXST) m.appendChild(btn('Lessons', '', function () { GXST.picker(); }, 'lessonsbtn0'));
+  m.appendChild(btn(saved ? 'Continue' : 'Start', 'go', function () { quickPlay(); }, 'playbtn0'));   // fixall: ONE start button; lessons, tutorial and new campaign live under Menu
   s.appendChild(m);
-  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all.'));
+  s.appendChild(el('p', 'sub', '<br>1–4 heroes, you control them all. Lessons and a new campaign: Menu (top right).'));
   showOnly('start');
 }
 function quickPlay() {
@@ -7283,7 +7363,7 @@ function initDrawers() {
   GX.onShow = function (id) { if (prev) try { prev(id); } catch (e) { } if (id === 'logd') $('logd').querySelector('.gx-drawer-body').innerHTML = logHTML(); if (id === 'refd') $('refd').querySelector('.gx-drawer-body').innerHTML = refHTML(); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); })])); },
+      game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
       help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
@@ -7324,7 +7404,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
       var cv = tileCanvas(H.tile); cv.className = 'hp-por'; c.appendChild(cv);
       var t = document.createElement('div'); t.className = 'hinfo';
       t.innerHTML = '<b>' + esc(H.n) + '</b><span class="hpb"><span style="width:' + Math.round(100 * Math.max(0, f.hp) / f.max) + '%"></span></span>' +
-        '<span class="hst">' + Math.max(0, f.hp) + '/' + f.max + ' HP · ' + f.hand.length + ' cards</span>';
+        '<span class="hst" aria-label="' + Math.max(0, f.hp) + ' of ' + f.max + ' HP, ' + f.hand.length + ' cards"><i class="hic" aria-hidden="true">\u2665</i>' + Math.max(0, f.hp) + ' <i class="cic2" aria-hidden="true"></i>' + f.hand.length + '</span>';
       c.appendChild(t); hb.appendChild(c);
     });
   }
@@ -7546,7 +7626,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   // strip + ring
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
-  var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }
+  var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var el = n.el && n.el.offsetParent !== null ? n.el : null;
@@ -7568,6 +7648,9 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   };
   var _dn = drawNow; drawNow = function () { _dn(); nxUpdate(); };
   setInterval(nxUpdate, 400); addEventListener('resize', nxUpdate);
+  addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
+  addEventListener('transitionend', nxUpdate, true);
+  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true });
   // the strip takes the top of the board: keep the map below it
   var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing
@@ -7951,7 +8034,8 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     var i = 0;
     function paint() {
       var p = list[i];
-      box.innerHTML = '<div class="spanel">' + art(p.art) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      var bg = p.bg === '--wd-title' && innerWidth < 700 ? '--wd-title-phone' : p.bg; box.style.setProperty('--sbg', bg ? 'var(' + bg + ')' : 'none'); box.classList.toggle('sfull', !!p.bg);   // fixall: full-bleed backdrop, different per slide
+      box.innerHTML = '<div class="spanel">' + (p.bg && /^(title|end-win)$/.test(p.art) ? '' : art(p.art)) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
         '<div class="sdots">' + list.map(function (_, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
         '<div class="sbtns"><button type="button" class="btn" id="storyskip">Skip</button><button type="button" class="btn go x" id="storynext">' + (i < list.length - 1 ? 'Next' : label) + '</button></div></div>';
       $('storynext').addEventListener('click', function () { if (++i < list.length) paint(); else end(); });
@@ -8076,6 +8160,7 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
     var minDock = Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
+    if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
     requestAnimationFrame(function () { sizing = false; resize(); });
@@ -8086,7 +8171,22 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
     if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
-    fan.style.setProperty('--fw', Math.max(92, Math.min(150, cw)) + 'px');
+    fan.style.setProperty('--fw', Math.max(124, Math.min(150, cw)) + 'px');   // fixall: >= 124px so ability text stays >= 14px; the rest scrolls with arrows
+    arrows(fan);
+  }
+  // PC: when the hand is wider than its row, arrows at both ends scroll it (never under the plan panel)
+  function arrows(fan) {
+    var tr = $('tray'), mk = function (d) {
+      var b = q('.harr.' + d, tr); if (b) return b;
+      b = document.createElement('button'); b.type = 'button'; b.className = 'harr ' + d; b.setAttribute('aria-label', d === 'l' ? 'Scroll hand left' : 'Scroll hand right');
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+      b.addEventListener('click', function (e) { e.stopPropagation(); var f = q('#tray.hand3 .fan'); if (f) f.scrollBy({ left: (d === 'l' ? -1 : 1) * f.clientWidth * 0.7, behavior: 'smooth' }); });
+      tr.appendChild(b); return b;
+    };
+    var L = mk('l'), R = mk('r'), fr = fan.getBoundingClientRect(), tb = tr.getBoundingClientRect();
+    var upd = function () { L.hidden = fan.scrollLeft < 4; R.hidden = fan.scrollWidth - fan.clientWidth - fan.scrollLeft < 4; };
+    L.style.left = (fr.left - tb.left + 2) + 'px'; R.style.left = (fr.right - tb.left - 38) + 'px';
+    upd(); if (!fan._ar) { fan._ar = 1; fan.addEventListener('scroll', upd, { passive: true }); }
   }
   function swipeHint(fan) {
     var tr = $('tray'), h = q('.swipe', tr);
@@ -8409,6 +8509,60 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     eventCard();
   };
   if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
+})();
+// ui16 (fixall): keyword tips the first time a word shows up in your hand, and a Glossary section at the top of the Rules window.
+// Presentation only. Seen words are remembered in localStorage (wd-kw-seen).
+(function () {
+  var KW = [
+    ['Initiative', /^\d+$/, 'The big number on a card. Lowest acts first; your turn uses the number of your first card.', '.cd.wc .in'],
+    ['Stuck', /Stuck/, 'A stuck figure cannot move on its next turn.'],
+    ['Light', /Light/, 'An element. A card that makes Light leaves it strong for this round and next; other cards can use it up for a bonus.'],
+    ['Hit back', /Hit back/, 'Any foe that attacks this figure from next to it takes this much damage.'],
+    ['Shield', /Shield/, 'Lowers the damage of every attack on this figure by this much, until the round ends.'],
+    ['lost / played', /lost/, 'Played cards come back when you rest. A card marked lost is gone for the rest of the scenario.']
+  ];
+  window.WD_GLOSSARY = KW;
+  var seen = {}; try { seen = JSON.parse(localStorage.getItem('wd-kw-seen') || '{}'); } catch (e) { }
+  var tip = null, tq = 0;
+  function close() { if (tip) { tip.remove(); tip = null; } }
+  function show(k, el) {
+    close(); var r = el.getBoundingClientRect(); if (!r.width) return;
+    tip = document.createElement('div'); tip.className = 'kwtip'; tip.setAttribute('role', 'status');
+    tip.innerHTML = '<b>' + esc(k[0]) + '</b> ' + esc(k[2]) + '<span class="kwx">Tap to close</span>';
+    document.body.appendChild(tip);
+    var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10;
+    if (y < 60) y = r.bottom + 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    tip.addEventListener('click', close);
+    clearTimeout(tq); tq = setTimeout(close, 6000);
+  }
+  function scan() {
+    if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST)) return;
+    var tray = $('tray'); if (!tray || !tray.offsetParent) return;
+    for (var i = 0; i < KW.length; i++) {
+      var k = KW[i]; if (seen[k[0]]) continue;
+      var hit = null;
+      if (k[3]) hit = tray.querySelector(k[3]);
+      else [].some.call(tray.querySelectorAll('.cd.wc .aw, .cd.wc .tg, .cd.wc .am'), function (e) { var r = e.getBoundingClientRect(); if (k[1].test(e.textContent) && r.right > 0 && r.left < innerWidth) { hit = e; return true; } });
+      if (!hit) continue;
+      seen[k[0]] = 1; try { localStorage.setItem('wd-kw-seen', JSON.stringify(seen)); } catch (e) { }
+      show(k, hit); return;
+    }
+  }
+  var _rd = renderDock; renderDock = function () { _rd(); setTimeout(scan, 900); };
+  document.addEventListener('pointerdown', function (e) { if (tip && !tip.contains(e.target)) close(); }, true);
+  // Glossary at the top of the Rules window (the drawer is built at boot, before this file runs)
+  var rb = document.querySelector('#rulesd .gx-drawer-body') || $('rulesd');
+  if (rb) { var g = document.createElement('div'); g.innerHTML = '<h4 id="wdgloss">Glossary</h4><dl class="wdgl">' + KW.map(function (k) { return '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[2]) + '</dd>'; }).join('') +
+      Object.keys(D.COND_NAME).filter(function (c) { return c !== 'imm'; }).map(function (c) { return '<dt>' + esc(D.COND_NAME[c]) + '</dt><dd>' + esc(D.COND_TIP[c] || '') + '</dd>'; }).join('') + '</dl>';
+    rb.insertBefore(g, rb.firstChild); }
+})();
+// fixall: layout classes for the briefing (two columns on PC) and the story choice (its own large card)
+(function () {
+  var mark = function (c) { var s = $('camp'); if (s) { s.classList.remove('wbrief', 'wchoice'); if (c) s.classList.add(c); } };
+  var _b = showBrief; showBrief = function () { mark(''); var r = _b.apply(this, arguments); mark('wbrief'); var pp = $('camp').querySelector(':scope>.panel'); if (pp) pp.classList.add('bl'); return r; };
+  var _c = showChoice; showChoice = function () { mark(''); var r = _c.apply(this, arguments); mark('wchoice'); var pc = $('camp').querySelector(':scope>.panel'); if (pc) pc.classList.add('chc'); return r; };
+  var _m = showCamp; showCamp = function () { mark(''); return _m.apply(this, arguments); };
 })();
 
 </script>
