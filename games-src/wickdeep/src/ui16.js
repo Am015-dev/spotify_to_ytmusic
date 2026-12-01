@@ -45,3 +45,10 @@
       Object.keys(D.COND_NAME).filter(function (c) { return c !== 'imm'; }).map(function (c) { return '<dt>' + esc(D.COND_NAME[c]) + '</dt><dd>' + esc(D.COND_TIP[c] || '') + '</dd>'; }).join('') + '</dl>';
     rb.insertBefore(g, rb.firstChild); }
 })();
+// fixall: layout classes for the briefing (two columns on PC) and the story choice (its own large card)
+(function () {
+  var mark = function (c) { var s = $('camp'); if (s) { s.classList.remove('wbrief', 'wchoice'); if (c) s.classList.add(c); } };
+  var _b = showBrief; showBrief = function () { mark(''); var r = _b.apply(this, arguments); mark('wbrief'); var pp = $('camp').querySelector(':scope>.panel'); if (pp) pp.classList.add('bl'); return r; };
+  var _c = showChoice; showChoice = function () { mark(''); var r = _c.apply(this, arguments); mark('wchoice'); var pc = $('camp').querySelector(':scope>.panel'); if (pc) pc.classList.add('chc'); return r; };
+  var _m = showCamp; showCamp = function () { mark(''); return _m.apply(this, arguments); };
+})();

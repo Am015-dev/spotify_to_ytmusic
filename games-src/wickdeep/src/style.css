@@ -777,3 +777,26 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
   #tray.hand3 .fan .cd.wc .nm{font-size:14px!important}
   #tray.hand3 .fan .cd.wc .art{flex:0 0 calc(var(--cw) * .5)}
 }
+/* fixall: campaign map - act plates and their lines sit above the routes, on a readable plate */
+.wact{z-index:3}
+.wline{z-index:3;right:auto!important;max-width:calc(100% - 60px);padding:3px 10px;border-radius:6px;background:rgba(255,244,214,.92);border:1.5px solid #3a2414;color:#2a1608!important;text-shadow:none!important;font-size:15px!important}
+.wroads{z-index:1}.wmap .pin{z-index:2}
+/* fixall: PC briefing in two columns, story choice as its own large card */
+@media (min-width:1000px){
+  #camp.wbrief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:start;justify-content:center;column-gap:24px;row-gap:12px;padding-left:max(24px,calc(50vw - 600px));padding-right:max(24px,calc(50vw - 600px))}
+  #camp.wbrief>*{max-width:none!important;width:auto!important;margin:0!important}
+  #camp.wbrief>.camphead{grid-column:1/-1}
+  #camp.wbrief>.panel.bl{grid-column:1;grid-row:2/span 3}
+  #camp.wbrief>.menu{grid-column:2;grid-row:2}
+  #camp.wbrief>.panel:not(.bl){grid-column:2}
+  #camp.wbrief .panel,#camp.wbrief .panel p{font-size:17px}
+  #camp.wbrief .sdlg p{font-size:18px;line-height:1.35}
+  #camp.wbrief .goalpick .btn{font-size:16px}
+  #camp.wchoice>.panel.chc{width:min(920px,100%);max-width:none;box-sizing:border-box;padding:24px 28px;margin:12px 0 20px}
+  #camp.wchoice>.panel.chc h3{font-size:20px}
+  #camp.wchoice>.panel.chc>p{font-size:22px;line-height:1.35;margin:8px 0 16px}
+  #camp.wchoice>.panel.chc .menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:none;width:100%}
+  #camp.wchoice>.panel.chc .menu .btn{min-height:110px;font-size:18px;white-space:normal}
+  #camp.wchoice>.townp{width:min(920px,100%);margin-top:8px}
+}
+@media (min-width:1000px){#camp.wchoice>.camphead{max-width:920px}#camp.wchoice>.camphead h2{text-align:center}}
