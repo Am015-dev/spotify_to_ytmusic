@@ -321,3 +321,54 @@ body.tutor-on #coach{display:none!important}
 body.tutor-on #prompt{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 body.tutor-on #promptrow{justify-content:flex-start}
 @media (min-width:800px) and (hover:hover) and (pointer:fine){#zoombox{left:8px;right:auto;top:auto;bottom:240px;flex-direction:row}}
+/* ui5: one next action (coach strip + ring), icon cards, bigger board */
+#nstrip{position:absolute;left:0;right:0;top:0;z-index:4;min-height:36px;box-sizing:border-box;padding:8px 12px;background:#fff4d6;color:#1d1408;border-bottom:3px solid #1d1408;font:700 15px/1.25 var(--tx);text-align:center}
+#nstrip[hidden]{display:none}
+html.gx-play #order{top:42px}html.gx-play #goalchip{top:42px}
+#goalchip{max-width:110px}
+#nring{position:fixed;z-index:80;display:none;pointer-events:none;border:4px solid #ffd98a;border-radius:10px;box-shadow:0 0 0 2px #1d1408;animation:nring 1.1s ease-out infinite}
+#nring.round{border-radius:50%}
+@keyframes nring{0%{box-shadow:0 0 0 2px #1d1408,0 0 0 0 rgba(255,217,138,.8)}100%{box-shadow:0 0 0 2px #1d1408,0 0 0 16px rgba(255,217,138,0)}}
+@media (prefers-reduced-motion:reduce){#nring{animation:none}}
+body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){opacity:.5}
+body.nx-dim #tray .cd .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){opacity:.55}
+body.nx-dim #tray .cd:has(.nx-t){opacity:1}
+#coach,#legend,#hintbtn{display:none!important}
+#prompt{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+#promptrow{justify-content:flex-end!important;min-height:0}
+#pbtns:empty{display:none}
+#els[hidden]{display:none}
+.btn.go:disabled{background:#2a2330;color:#8a8090;box-shadow:none}
+/* icon cards */
+.half .icr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
+.half .ext{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;margin-top:1px}
+.ic{display:inline-flex;align-items:center;gap:1px;color:#2a1a10}
+.ic svg{width:20px;height:20px}
+.ic b{font:700 17px/1 var(--px)}
+.ic.atk{color:#9a2a18}.ic.move{color:#2a5a2a}.ic.heal{color:#a0285a}.ic.shield{color:#2a4a8a}.ic.retal{color:#7a3a10}.ic.loot{color:#8a6a10}
+.ic.sm svg{width:13px;height:13px}.ic.sm b{font-size:11px}.ic.lost{color:#b0281a}.ic.xp{color:#7a5a10}
+.xt{font:700 11px/1 var(--tx);color:#5a3a20;background:#e2d0a8;border-radius:3px;padding:1px 3px}
+.eld{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #1d1408}
+.cd .basic button{display:flex;align-items:center;justify-content:center}
+@media (max-width:700px){
+  :root{--gx-sheet-h:41dvh}
+  #tray.hand2{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible;padding:8px 2px 2px;align-content:start}
+  #tray.hand2>.hrow{display:none!important}
+  #tray.hand2 .cd{min-height:84px;max-height:96px;height:88px;min-width:0}
+  #tray.hand2 .cd .nm{display:none}
+  #tray.hand2 .cd .lv{display:none}
+  #tray.hand2 .cd .in{left:3px;top:3px;transform:none;width:22px;height:20px;line-height:17px;font-size:11px;border-width:1px;box-shadow:none}
+  #tray.hand2 .cd .half{padding:2px 1px;min-height:0;justify-content:center}
+  #tray.hand2 .cd .half.top{padding-left:20px}
+  #tray.hand2 .cd .ic svg{width:17px;height:17px}#tray.hand2 .cd .ic b{font-size:15px}
+  #tray.hand2 .cd .ic.sm svg{width:12px;height:12px}#tray.hand2 .cd .ic.sm b{font-size:11px}
+  #tray.hand2 .cd.sel{transform:translateY(-6px)}
+  #tray.hand2 .cd .ord1{top:auto;bottom:3px;right:3px;width:20px;height:20px;line-height:20px;font-size:12px}
+  #tray:not(.hand2){display:flex!important;flex-wrap:nowrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:8px;justify-content:center}
+  #tray:not(.hand2) .cd.play{flex:1 1 0;max-width:180px;min-height:150px;max-height:none}
+  #tray:not(.hand2) .cd.play .half{min-height:46px}
+  #tray:not(.hand2) .cd .basic button{min-height:44px}
+  #herobar .hcard{padding:4px 8px}#herobar .hp-por{width:32px;height:32px}
+}
+html.gx-play .gxst-q.gxst-qfix{display:none}
+html.gx-play .gx-bar h1{display:none}

@@ -1,0 +1,41 @@
+{
+ "res": [
+  [
+   "room 1",
+   {
+    "ok": true,
+    "taps": 6
+   }
+  ],
+  [
+   "room 2",
+   {
+    "ok": true,
+    "taps": 7
+   }
+  ],
+  [
+   "room 3",
+   {
+    "ok": true,
+    "taps": 14
+   }
+  ],
+  [
+   "mission 1 (to the campaign map)",
+   {
+    "ok": true,
+    "taps": 75
+   }
+  ],
+  [
+   "naive tapper: never stuck",
+   {
+    "ok": true,
+    "note": "still progressing after 300 ringed taps (a naive tap left the tutorial)"
+   }
+  ]
+ ],
+ "errs": [],
+ "fails": []
+}
