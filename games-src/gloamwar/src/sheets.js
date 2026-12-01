@@ -52,7 +52,7 @@ function openCompany() { try { if (window.TUT && TUT.on) TUT.act({ what: 'taint'
   body += '<p>Lamps of Dawn left: <b>' + G.lamps.D + '</b>. Shuttered Lamps (Gloam): <b>' + G.lamps.G + '</b>.</p>';
   openSheet('company', { title: 'The Company', body: body });
 }
-function openLog() { var body = '<div style="font-size:.95rem;line-height:1.4">' + G.log.slice(-60).reverse().map(function (l) { return '<div>' + (l.k === 'turn' ? '<b>' + l.x + '</b>' : '<span style="color:' + (l.s === 'G' ? 'var(--red)' : 'var(--ink)') + '">' + l.x + '</span>') + '</div>'; }).join('') + '</div>'; openSheet('log', { title: 'Chronicle', body: body }); }
+function openLog() { var body = '<div class="rdl">' + $('#rival').innerHTML.replace(/ id="[^"]*"/g, '') + '</div><div style="font-size:.95rem;line-height:1.4">' + G.log.slice(-60).reverse().map(function (l) { return '<div>' + (l.k === 'turn' ? '<b>' + l.x + '</b>' : '<span style="color:' + (l.s === 'G' ? 'var(--red)' : 'var(--ink)') + '">' + l.x + '</span>') + '</div>'; }).join('') + '</div>'; openSheet('log', { title: 'Chronicle', body: body }); }
 function openVP(side) { try { if (window.TUT && TUT.on) TUT.act({ what: 'vp' }); } catch (e) { }
   var lst = REGIONS.filter(function (r) { return VP[r.set] && r.nat && natSide(r.nat) !== side; });
   var body = '<p>' + (side === 'D' ? 'The Dawn League wins at <b>4 points</b> of Gloam cities and strongholds.' : 'The Gloam wins at <b>10 points</b> of Dawn cities and strongholds.') + ' Strongholds are 2, cities 1. Checked at the end of each turn.</p>';

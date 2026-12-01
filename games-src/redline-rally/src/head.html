@@ -11,7 +11,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column}
 .hasart{background-color:transparent}
 /* ---- title ---- */
-#title{align-items:center;justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#3a2230 0,#171c28 55%,#0c0f16 100%) center/cover no-repeat;overflow:auto}
+#title{align-items:center;justify-content:flex-start;padding:max(16px,var(--sat,env(safe-area-inset-top,0px))) 16px max(16px,var(--sab,env(safe-area-inset-bottom,0px)));background:radial-gradient(ellipse at 50% 20%,#3a2230 0,#171c28 55%,#0c0f16 100%) center/cover no-repeat;overflow:auto}
 #title::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,77,58,.08) 46px 50px);pointer-events:none}
 .tbox{margin:auto;position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;align-items:stretch;background:rgba(14,18,28,.78);border:1px solid #33405a;border-radius:18px;padding:18px}
 .logo{margin:0;text-align:center;font-size:clamp(30px,9vw,46px);line-height:1;color:#fff;text-shadow:0 3px 0 var(--red)}
@@ -233,7 +233,7 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 /* R3: Suggest's answer to a boost / slipstream question */
 .slipq button.sug{outline:3px solid var(--gold);outline-offset:1px}.slipq .sgt{display:block;font-style:normal;font-size:14px;color:var(--gold);line-height:1}.slipq .sgw{display:block;font-size:13px;font-weight:700;line-height:1.15;color:#f3e6c0;margin:2px 0}
 /* R3: phones: with Hints on (bulb shown) Menu ran past the edge. Sound lives in Menu on phones; bar buttons stay 44px */
-@media (max-width:600px){#game .gx-bar .pill .pw{display:none}#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:44px}}
+@media (max-width:600px){#game .gx-bar .pill .pw{display:none}#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:42px}}
 .podium h2{display:inline-block;position:relative;z-index:1;background:rgba(10,14,24,.78);padding:4px 14px;border-radius:10px;margin-top:64px}
 @media (max-width:600px){.podium h2{margin-top:44px}}
 /* R19: the 375x667 result card fits without scrolling, so Race again never sits over a row */

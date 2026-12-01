@@ -63,21 +63,21 @@ var UI = (function () {
   // ---------- render ----------
   function render() {
     var g = G(); if (!g) return; window.G = g;
-    strip(1); strip(0); pyr(); board(); side(); status(); layout();
+    strip(1); strip(0); pyr(); board(); side(); status(); layout(); winSync();
     if (U.tut && U.tut.onRender) U.tut.onRender();
-    if (window.OST) OST.render();
+    if (window.OST) { OST.render(); if ($('#obj')) layout(); }
   }
   function strip(p) {
     var g = G(), P = g.pl[p], el = $(p ? '#rival' : '#me'), b = E.bonuses(P), bc = E.bestColour(P), q = g.pend, me = p === 0, h = '';
     el.classList.toggle('turn', g.turn === p && !g.over);
     h += '<div class="top"><button class="pbtn" data-panel="' + p + '" aria-label="' + (me ? 'Your' : 'Rival') + ' panel: gems, bonuses, kept jewels"><span class="av"><span class="nm">' + (me ? 'You' : 'Rival') + '</span><b class="sc">' + E.points(P) + '</b></span></button><span class="race">' +
       '<span title="Points: 20 wins" aria-label="' + E.points(P) + ' of 20 points"><b data-engine="OA_TEST.pts.' + p + '">' + E.points(P) + '</b>/20 pts</span>' +
-      '<span title="Crowns: 10 wins" aria-label="' + E.crowns(P) + ' of 10 crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b>/10</span>' +
+      '<span title="Crowns: 10 wins" aria-label="' + E.crowns(P) + ' of 10 crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b><small class="of">/10</small></span>' +
       '<span title="Points on jewels of one colour: 10 wins" aria-label="' + bc.v + ' of 10 points on one colour">' + OART.gm(bc.c) + '<b>' + bc.v + '</b>/10</span></span><span class="favs">';
     if (P.fav) { var fl = P.fav > 1 ? '<b class="fx">' + P.fav + '</b>' : ''; h += me ? '<button class="favb' + (human() && !g.pend && !g.refilled && !(U.tut && U.tut.noFav) ? ' glow' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + fl + '</button>' : '<span class="favb">' + OART.icon('scroll') + fl + '</span>'; }
     h += '</span>';
-    if (me) h += '<span class="resb" aria-label="Gems held, max 10">' + E.tokens(P) + '/10</span>';
-    h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your reserved jewels">Kept ' + P.res.length + '/3</button>' : '<span class="resb" aria-label="Rival reserved">Kept ' + P.res.length + '/3</span>';
+    h += '<span class="resb gh" aria-label="Gems held, max 10">' + E.tokens(P) + '/10</span>';
+    h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your reserved jewels"><small class="kw">Kept </small>' + P.res.length + '/3</button>' : '<span class="resb" aria-label="Rival reserved"><small class="kw">Kept </small>' + P.res.length + '/3</span>';
     h += '</div><div class="cols">';
     E.TOK.forEach(function (c) {
       var gl = false;
@@ -120,24 +120,22 @@ var UI = (function () {
     el.innerHTML = h;
   }
   function side() {
-    var g = G(), el = $('#side'), h = '', P = g.pl[0];
+    var g = G(), h = '', P = g.pl[0];
     h += '<button class="sbox" data-info="fav" aria-label="Favours left in supply: tap to learn">Favours in supply<div class="row">';
     for (var i = 0; i < 3; i++) h += OART.icon(i < g.fav ? 'scroll' : 'scroll0');
-    h += '</div></button>';
+    h += '</div><small>Bag ' + g.bag.length + ' gems</small></button>';
+    $('#sfav').innerHTML = h; h = '';
+    $('#spat').innerHTML = '<div class="sbox">Patrons<div class="row">' + [0, 1, 2, 3].map(function (i) { return '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>'; }).join('') + '</div></div>';
     if (U.sel.length && human()) {
       var run = runFor(U.sel), got = U.sel.map(function (s) { return g.board[s]; }), warn = got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2;
       h += '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take ' + got.length + '<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (warn ? '<small>Rival gets a Favour</small>' : '') + (E.tokens(P) + got.length > 10 ? '<small>Over 10: return ' + (E.tokens(P) + got.length - 10) + '</small>' : '') + '</button>';
       h += '<button class="btn" id="clearbtn">Cancel</button>';
     } else if (U.mode === 'res' || U.mode === 'fav') {
       h += '<button class="btn" id="clearbtn">Cancel</button>';
-    } else {
-      h += '<div class="sbox">Patrons<div class="row">';
-      for (i = 0; i < 4; i++) h += '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>';
-      h += '</div></div>';
     }
     var rf = human() && !g.pend && canRefill() && !U.sel.length && !U.mode;
     h += '<button class="btn' + (rf && onlyRefill() ? ' pri glow' : '') + '" id="refillbtn"' + (rf ? '' : ' disabled') + '>Refill<small>Bag ' + g.bag.length + ' · rival +1 Favour</small></button>';
-    el.innerHTML = h;
+    $('#sact').innerHTML = h;
   }
   function status() {
     var g = G(), s = '', el = $('#status'), q = g.pend; el.classList.remove('rv');
@@ -153,34 +151,47 @@ var UI = (function () {
     else s = 'Take gems, or buy a jewel';
     el.textContent = s;
   }
+  // iOS can place the page below the status bar and still report the inset (a 62 px empty band): keep only the part the viewport reaches (orch/IPHONE-BAND.md)
+  function fixInsets() {
+    var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
+    var cs = getComputedStyle(pr), t = parseFloat(cs.paddingTop) || 0, b = parseFloat(cs.paddingBottom) || 0; pr.remove();
+    var land = innerWidth > innerHeight, sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height), out = Math.max(0, sh - innerHeight), st = document.documentElement.style;
+    st.setProperty('--sat', Math.max(0, t - out) + 'px'); st.setProperty('--sab', Math.max(0, b - Math.max(0, out - t)) + 'px');
+  }
+  // windows (phone): Market, Patrons, Favours, Rival open from the dock; the market opens by itself when a jewel must be picked
+  var WIN = { open: null, man: null, ph: {} }, WSEL = { mkt: '#pyr', pat: '#spat', fav: '#sfav', riv: '#rival' }, WT = { mkt: 'Jewel market', pat: 'Patrons', fav: 'Favours', riv: 'Rival' };
+  try { WIN.man = LS('oa_win') || null; } catch (e) { }
+  function winNeed() { var g = G(); if (!g || g.over || !human() || g.pend) return null; return U.mode === 'res' || U.tut && U.tut.card !== undefined ? 'mkt' : null; }
+  function winSet(w) {
+    if (WIN.open === w) return; var o = WIN.open, R = document.documentElement;
+    if (o) { var e0 = $(WSEL[o]); WIN.ph[o].parentNode.insertBefore(e0, WIN.ph[o].nextSibling); R.classList.remove('w-' + o); }
+    WIN.open = w; $('#win').hidden = !w; R.classList.toggle('win-open', !!w);
+    if (w) { var e = $(WSEL[w]); if (!WIN.ph[w]) { WIN.ph[w] = document.createComment(w); e.parentNode.insertBefore(WIN.ph[w], e); } $('#wbody').appendChild(e); R.classList.add('w-' + w); $('#wtitle').textContent = WT[w]; }
+    [].forEach.call(document.querySelectorAll('#dock [data-w]'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); });
+  }
+  function winSync() { var g = G(), ph = !$('#app').classList.contains('wide'), n = winNeed(), st = g && g.pend && g.pend.h === 'steal' && g.turn === 0; document.documentElement.classList.toggle('steal', !!st); winSet(ph && g && !g.over ? n || WIN.man : null); }
+  function winTap(w) { if (WIN.open === w) { WIN.man = null; if (winNeed() === 'mkt' && U.mode === 'res') { U.mode = null; U.resGold = null; } } else WIN.man = w; LS('oa_win', WIN.man || null); render(); }
   function layout() {
-    var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
-    if (wide) { // PC: board big on the left, rival / jewels / you stacked on the right
-      var HH = app.clientHeight, cl = Math.max(52, Math.min(112, Math.floor((HH - 44 - 40) / 5))), st = document.documentElement.style; st.setProperty('--cell', cl + 'px');
-      var RW = app.clientWidth - (5 * cl + 10 + 14 + 190) - 64, usedR = $('#rival').offsetHeight + $('#me').offsetHeight + 24, phh = HH - 44 - usedR, rh = Math.floor((phh - 12) / 3);
-      var chh = Math.max(60, Math.min(rh, 150)), cww = Math.floor(Math.min((RW - 6 * 8) / 6, chh * 0.8));
-      st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '8px'); var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
+    fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
+    if (wide) { // PC: market left, board centre (Take / Refill under it), players, patrons and favours docked right
+      var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, RW = Math.round(Math.min(440, Math.max(390, W * .27))), ah = $('#sact').offsetHeight || 56;
+      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 480 - 58) / 5))), PW = W - RW - (5 * cl + 10) - 48;
+      var chh = Math.floor(Math.min((HH - 44 - 48) / 3, 210)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
+      st.setProperty('--rw', RW + 'px'); st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
+      var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
     }
-    var W = Math.min(app.clientWidth - 12, 548), H = app.clientHeight - parseFloat(getComputedStyle(app).paddingTop) - parseFloat(getComputedStyle(app).paddingBottom), rs = document.documentElement.style;
-    var used = $('#bar').offsetHeight + $('#rival').offsetHeight + $('#me').offsetHeight + 12;
-    var cellMax = Math.floor(Math.min((W - 100 - 16) / 5, 58)), cell = Math.max(30, cellMax), ch, cw, rg, tries = 0;
-    // fit the whole stack (market 3 rows, then board + side, inside the viewport): shrink the board until the measured middle row and the market both fit
-    do {
-      rs.setProperty('--cell', cell + 'px');
-      var mh = $('#mid').offsetHeight, ph = H - used - mh, rowH = Math.floor((ph - 12) / 3);
-      ch = Math.max(40, Math.min(rowH, 118)); cw = Math.floor(Math.min((W - 5 * 4) / 6, ch < 70 ? ch * 1.3 : ch * 0.8));
-      rg = Math.max(3, Math.min(10, (ph - ch * 3) / 4));
-      if (rowH >= 48 || cell <= 30) break;
-      cell = Math.max(30, cell - Math.max(2, Math.ceil((48 - rowH) * 3 / 5)));
-    } while (++tries < 12);
-    rs.setProperty('--ch', ch + 'px'); rs.setProperty('--cw', cw + 'px'); rs.setProperty('--rg', rg + 'px');
-    var bar = $('#bar'), ob = $('#obj'); if (bar && ob) { ob.style.top = Math.round(bar.getBoundingClientRect().top + 46) + 'px'; ob.style.left = ''; ob.style.transform = ''; }   // the goal card sits in the bar's lower strip, below the title and the safe area
+    // phone: the board takes what the bar, the status strip, the gem tray and the dock leave; the market lives in a window
+    var ob1 = $('#obj'), oh = ob1 && ob1.offsetParent ? ob1.offsetHeight + 6 : 0; $('#mid').style.paddingTop = oh ? oh + 4 + 'px' : '';   // story goal card gets its own row, never over the chips or the board
+    var rs = document.documentElement.style, W = app.clientWidth - 12, mh = $('#mid').clientHeight - 8 - oh, ah = $('#sact').offsetHeight + 6;
+    rs.setProperty('--cell', Math.max(30, Math.floor(Math.min((W - 10) / 5, (mh - ah - 10) / 5, 120))) + 'px');
+    var cw = Math.floor(Math.min((Math.min(app.clientWidth, 560) - 28 - 5 * 6) / 6, 84)); rs.setProperty('--cw', cw + 'px'); rs.setProperty('--ch', Math.round(cw * 1.3) + 'px'); rs.setProperty('--rg', '8px');
+    var bar = $('#bar'), ob = $('#obj'); if (bar && ob) { ob.style.top = Math.round($('#mid').getBoundingClientRect().top + 2) + 'px'; ob.style.left = ''; ob.style.transform = ''; }   // the goal card sits in the bar's lower strip, below the title and the safe area
   }
 
   // ---------- fx ----------
   function rectOf(el) { return el ? el.getBoundingClientRect() : null; }
   function fly(fromR, html, toEl, w) {
-    if (!fromR || !toEl) return; var to = rectOf(toEl); if (!to) return;
+    if (!fromR || !fromR.width || !toEl) return; var to = rectOf(toEl); if (!to) return;
     var d = document.createElement('div'); d.className = 'fly'; w = w || Math.min(fromR.width, 40);
     d.style.cssText += ';left:' + (fromR.left + fromR.width / 2 - w / 2) + 'px;top:' + (fromR.top + fromR.height / 2 - w / 2) + 'px;width:' + w + 'px;height:' + w + 'px';
     d.innerHTML = html; document.body.appendChild(d);
@@ -232,7 +243,7 @@ var UI = (function () {
     if (g.pend && g.pend.h === 'royal') patronPick();
     render();
   }
-  function act(m) { if (!human() || !legalMove(m)) { SND.bad(); return; } if (U.tut && U.tut.allow && !U.tut.allow(m)) { SND.bad(); return; } closeSheet(); logMove(m, 0); doMove(m); after(); }
+  function act(m) { if (!human() || !legalMove(m)) { SND.bad(); return; } if (U.tut && U.tut.allow && !U.tut.allow(m)) { SND.bad(); return; } closeSheet(); if (WIN.man === 'mkt') { WIN.man = null; LS('oa_win', null); } logMove(m, 0); doMove(m); after(); }
   function logMove(m, p) { try { var g = G(); (U.hist = U.hist || []).push((p ? 'Rival ' : 'You ') + rivalLine(m, g).replace(/^Rival /, '')); if (U.hist.length > 60) U.hist.shift(); } catch (e) { } }
 
   // ---------- the rival ----------
@@ -382,12 +393,13 @@ var UI = (function () {
     U.sel = []; U.mode = null; U.resGold = null;
     if (m.t === 'take') { U.sel = m.cells.slice(); render(); }
     else if (m.t === 'fav') { U.mode = 'fav'; render(); mark('.cell[data-cell="' + m.cell + '"]'); }
-    else if (m.t === 'buy') { render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); U.say = 'Hint: buy the bouncing jewel'; status(); U.say = null; return; }
+    else if (m.t === 'buy') { if (m.res === undefined) WIN.man = 'mkt'; render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'reserve') { U.resGold = m.gold; U.mode = 'res'; render(); mark(m.deck ? '.card.back[data-deck="' + m.l + '"]' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'refill') { render(); mark('#refillbtn'); }
     else if (m.t === 'tok') mark('.cell[data-cell="' + m.cell + '"]');
     else if (m.t === 'steal' || m.t === 'disc' || m.t === 'wild') mark((m.t === 'steal' ? '#rival' : '#me') + ' .col[data-c="' + m.c + '"]');
     else if (m.t === 'royal') mark('[data-pick="' + m.id + '"]');
+    U.say = 'Hint: ' + A.hintText(g, m, true); status(); U.say = null;
   }
   function mark(sel) { var e = document.querySelector(sel); if (e) { e.classList.remove('hint'); void e.offsetWidth; e.classList.add('hint'); } }
 
@@ -397,6 +409,8 @@ var UI = (function () {
     if (t.hasAttribute('data-close')) { closeSheet(); return; }
     if (t.closest('#sheet,.modal,#title,#coach')) return;
     var g = G(); if (!g) return;
+    if (t.dataset.w) return winTap(t.dataset.w);
+    if (t.id === 'wx') return winTap(WIN.open);
     if (U.recap && t.closest('#board,#pyr,#me,#side')) U.recap = null;
     if (t.id === 'menubtn') return menu();
     if (t.id === 'logbtn') return logPanel();
@@ -466,6 +480,8 @@ var UI = (function () {
   function boot() {
     OART.mount(); U.level = LS('oa_level') || 'easy'; U.snd = LS('oa_snd') !== '0';
     document.addEventListener('click', onTap);
+    document.addEventListener('pointerdown', function (e) { if (WIN.open && WIN.open !== winNeed() && !e.target.closest('#win,#dock,#sheet,#scrim,.modal,#coach,#title,#obj')) { WIN.man = null; LS('oa_win', null); winSync(); WIN.eat = Date.now(); } }, true);   // tap outside closes the window and does nothing else
+    document.addEventListener('click', function (e) { if (WIN.eat && Date.now() - WIN.eat < 600) { WIN.eat = 0; e.stopPropagation(); e.preventDefault(); } }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal[data-lock]'); if (!m) closeSheet(); } });
     window.addEventListener('resize', function () { if (U.G) layout(); });
     if (window.GXS && GXS.on) return;   // a test scenario builds its own state
