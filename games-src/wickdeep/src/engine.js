@@ -446,7 +446,8 @@
     }
     return null;
   }
-  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return x.k !== kind; }); }
+  var ON_HIT = { atk: 1, prc: 1, cnd: 1, psh: 1 };   // item effects that ride on the next attack and are spent with it
+  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return kind === 'atk' ? !ON_HIT[x.k] : x.k !== kind; }); }
 
   // ---------- movement ----------
   function passable(G, k, f, o) {
@@ -534,7 +535,7 @@
     if (adv && dis) adv = dis = false;
     var deck = deckOf(G, att), r1 = drawResult(G, deck), m1 = modValue(r1, base), pick = r1, m = m1, other = null;
     if (adv || dis) { var r2 = drawResult(G, deck), m2 = modValue(r2, base); other = r2; if ((adv && m2.v > m1.v) || (dis && m2.v < m1.v)) { pick = r2; m = m2; other = r1; } }
-    var sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0));
+    var hi = att.kind === 'hero', sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0) - (hi ? itemBonus(att, 'prc') : 0));
     var dmg = m.nul ? 0 : Math.max(0, m.v - sh);
     var e = { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 };
     ev(G, e);
@@ -542,8 +543,9 @@
     m.elems.forEach(function (x) { G.el[x] = 2; });
     var alive = damage(G, tgt, dmg, att);
     if (!m.nul && alive && fig(G, tgt.id)) {
-      (a.cond || []).concat(m.conds).forEach(function (c) { addCond(G, tgt, c); });
-      if (a.push) pushPull(G, att, tgt, a.push, 1);
+      (a.cond || []).concat(m.conds, hi ? (att.armed || []).filter(function (x) { return x.k === 'cnd'; }).map(function (x) { return x.v; }) : []).forEach(function (c) { addCond(G, tgt, c); });
+      var psh = (a.push || 0) + (hi ? itemBonus(att, 'psh') : 0);
+      if (psh) pushPull(G, att, tgt, psh, 1);
       if (a.pull) pushPull(G, att, tgt, a.pull, -1);
     }
     if (m.heal && att.pos) healFig(G, att, m.heal, att);
@@ -874,7 +876,8 @@
     it.st = d.use === 'lost' ? 'lost' : 'spent';
     ev(G, { e: 'item', id: f.id, item: it.id });
     switch (d.k) {
-      case 'atk': case 'adv': case 'mov': case 'rng': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'atk': case 'adv': case 'mov': case 'rng': case 'prc': case 'cnd': case 'psh': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'bls': for (var b = 0; b < d.v; b++) f.amd.draw.splice(Math.floor(rnd(G) * (f.amd.draw.length + 1)), 0, { v: 'x2', tmp: 1, bless: 1 }); break;
       case 'shd': f.rnd.shd = (f.rnd.shd || 0) + d.v; break;
       case 'ret': f.rnd.ret = (f.rnd.ret || 0) + d.v; f.rnd.retr = 1; break;
       case 'heal': healFig(G, f, d.v, f); break;

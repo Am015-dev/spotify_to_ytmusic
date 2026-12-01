@@ -72,3 +72,25 @@ test('auto-play sim: seeded scenarios, greedy + random bots, no stuck/illegal st
   const wr = o.greedy.w / o.greedy.g;
   assert.ok(wr >= 0.3 && wr <= 0.8, 'greedy win rate ' + wr.toFixed(2));
 });
+
+function hitWithItem(itemId) {
+  const G = mk(1), r0k = G.starts[2], adj = E.nb(r0k).find(k => G.hex[k] && !E.figAt(G, k) && G.hex[k].t === 'f');
+  G.figs.push({ id: 'mz', kind: 'mon', team: 'm', type: 'rat', pos: adj, hp: 30, max: 30, cond: {}, rnd: {}, num: 9 }); G.figs[0].pos = r0k;
+  G.figs[0].items = [{ id: itemId, st: 'ok' }]; G.md.rat = G.md.rat || { fam: 'rat', draw: [0, 1, 2, 3, 4, 5, 6, 7], disc: [], cur: null, resh: false, acted: false };
+  E.apply(G, { t: 'sel', id: 'h0', cards: ['ww09', 'ww01'] }); E.apply(G, { t: 'sel', id: 'h1', cards: ['br07', 'br04'] });
+  while (G.ask && G.ask.id !== 'h0' && !G.done) E.apply(G, require('./load').AI.choose(G));
+  E.apply(G, { t: 'half', c: 'ww09', h: 'top' });
+  if (G.ask.h === 'target') { E.apply(G, { t: 'item', i: 0 }); E.apply(G, { t: 'tgt', id: 'mz' }); }
+  return { G, mz: E.fig(G, 'mz'), h: E.fig(G, 'h0') };
+}
+test('items with their own effects: condition on hit, pierce, bless; 42 items in 6 slots', () => {
+  assert.ok(D.ITEM.length >= 42);
+  ['head', 'body', 'legs', 'hand', 'two', 'small'].forEach(s => assert.ok(D.ITEM.some(i => i.slot === s), s));
+  const p = hitWithItem('i32'); assert.ok(p.mz.cond.poi, 'Viper Fang poisons');
+  assert.ok(!(p.h.armed || []).length, 'on-hit item effect is spent with the attack');
+  const w = hitWithItem('i33'); assert.ok(w.mz.cond.wnd, 'Barbed Hook wounds');
+  const G = mk(1), f = G.figs[0], n0 = f.amd.draw.length; f.items = [{ id: 'i38', st: 'ok' }];
+  E.apply(G, { t: 'sel', id: 'h0', cards: ['ww09', 'ww01'] }); E.apply(G, { t: 'sel', id: 'h1', cards: ['br07', 'br04'] });
+  while (G.ask && G.ask.id !== 'h0') E.apply(G, require('./load').AI.choose(G));
+  E.apply(G, { t: 'item', i: 0 }); assert.strictEqual(f.amd.draw.length, n0 + 1); assert.ok(f.amd.draw.some(c => c.bless));
+});

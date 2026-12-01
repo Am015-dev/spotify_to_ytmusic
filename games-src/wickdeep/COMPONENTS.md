@@ -20,7 +20,7 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 | Conditions | 10 | Poison, Wound, Stuck, Disarm, Stun, Muddle, Hidden, Strong, Curse, Bless | identical set |
 | Perks | 7-10 slots per hero | modifier-deck changes (remove -1, add rolling, add condition cards...) | class perk lists [count unverified] |
 | Secret goals | 10 | Butcher, Untouched, Hoarder, ... | battle goal deck, 1 check each [count unverified] |
-| Items | 30 | head, body, legs, hand, two-hand, small; spent or once | item deck by slot [count unverified] |
+| Items | 42 | head, body, legs, hand, two-hand, small; spent or once; on-hit conditions, pierce, push, bless | item deck by slot [count unverified] |
 | Scenarios | 25 | 4 acts, branching unlocks, 4 boss fights | 25-scenario campaign |
 | Map tiles | per scenario ASCII hex maps | rooms, doors, obstacles, traps, brine, rubble, coins, chests, exits | hex map tiles and overlays |
 | Goals used | kill all, boss, loot N chests, escape, reach, survive N rounds, destroy N objectives | same kinds of goals |

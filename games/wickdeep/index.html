@@ -4071,6 +4071,25 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
   };
   Object.keys(DECK).forEach(function (t) { D.MDECK[t] = DECK[t]; D.MON[t].deck = t; });
 
+  // ---------- 12 more items with their own effects (pierce, condition on hit, push, bless, more elements) ----------
+  function it(id, n, slot, cost, use, k, v, text) { return { id: id, n: n, slot: slot, cost: cost, use: use, k: k, v: v, text: text }; }
+  [it('i31', 'Lancet Spike', 'hand', 30, 'spent', 'prc', 2, 'Pierce 2 on your next attack'),
+   it('i32', 'Viper Fang', 'hand', 25, 'spent', 'cnd', 'poi', 'Your next attack poisons'),
+   it('i33', 'Barbed Hook', 'hand', 30, 'spent', 'cnd', 'wnd', 'Your next attack wounds'),
+   it('i34', 'Stun Bell', 'small', 25, 'lost', 'cnd', 'stn', 'Your next attack stuns'),
+   it('i35', 'Snare Net', 'small', 20, 'lost', 'cnd', 'imm', 'Your next attack pins the foe in place'),
+   it('i36', 'Fog Lantern', 'head', 35, 'spent', 'cnd', 'mud', 'Your next attack muddles'),
+   it('i37', 'Ram Gauntlet', 'hand', 30, 'spent', 'psh', 2, 'Your next attack pushes 2'),
+   it('i38', 'Candle of Grace', 'small', 20, 'lost', 'bls', 1, 'Shuffle a bless card into your deck'),
+   it('i39', "Saint's Censer", 'body', 50, 'spent', 'bls', 1, 'Shuffle a bless card into your deck'),
+   it('i40', 'Earth Charm', 'small', 15, 'lost', 'inf', 'earth', 'Make Earth strong'),
+   it('i41', 'Frost Vial', 'small', 15, 'lost', 'inf', 'ice', 'Make Frost strong'),
+   it('i42', 'Wind Whistle', 'small', 15, 'lost', 'inf', 'air', 'Make Wind strong')
+  ].forEach(function (x) { D.ITEM.push(x); D.ITEM_BY[x.id] = x; });
+  D.SHOP_START.push('i32', 'i35', 'i40');
+  var REWARD = { 4: 'i31', 6: 'i36', 8: 'i33', 9: 'i41', 10: 'i34', 11: 'i42', 12: 'i37', 14: 'i38', 16: 'i39' };
+  Object.keys(REWARD).forEach(function (id) { var sc = D.SCEN[id]; sc.reward = sc.reward || {}; sc.reward.items = (sc.reward.items || []).concat(REWARD[id]); });
+
   // ---------- variety pass: add a third monster type to each scenario ----------
   // swap: replace a legend letter's type; add: place a new letter on a floor hex in the deepest room (bottom-most free floor row).
   var MORE = {
@@ -4551,7 +4570,8 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
     }
     return null;
   }
-  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return x.k !== kind; }); }
+  var ON_HIT = { atk: 1, prc: 1, cnd: 1, psh: 1 };   // item effects that ride on the next attack and are spent with it
+  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return kind === 'atk' ? !ON_HIT[x.k] : x.k !== kind; }); }
 
   // ---------- movement ----------
   function passable(G, k, f, o) {
@@ -4639,7 +4659,7 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
     if (adv && dis) adv = dis = false;
     var deck = deckOf(G, att), r1 = drawResult(G, deck), m1 = modValue(r1, base), pick = r1, m = m1, other = null;
     if (adv || dis) { var r2 = drawResult(G, deck), m2 = modValue(r2, base); other = r2; if ((adv && m2.v > m1.v) || (dis && m2.v < m1.v)) { pick = r2; m = m2; other = r1; } }
-    var sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0));
+    var hi = att.kind === 'hero', sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0) - (hi ? itemBonus(att, 'prc') : 0));
     var dmg = m.nul ? 0 : Math.max(0, m.v - sh);
     var e = { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 };
     ev(G, e);
@@ -4647,8 +4667,9 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
     m.elems.forEach(function (x) { G.el[x] = 2; });
     var alive = damage(G, tgt, dmg, att);
     if (!m.nul && alive && fig(G, tgt.id)) {
-      (a.cond || []).concat(m.conds).forEach(function (c) { addCond(G, tgt, c); });
-      if (a.push) pushPull(G, att, tgt, a.push, 1);
+      (a.cond || []).concat(m.conds, hi ? (att.armed || []).filter(function (x) { return x.k === 'cnd'; }).map(function (x) { return x.v; }) : []).forEach(function (c) { addCond(G, tgt, c); });
+      var psh = (a.push || 0) + (hi ? itemBonus(att, 'psh') : 0);
+      if (psh) pushPull(G, att, tgt, psh, 1);
       if (a.pull) pushPull(G, att, tgt, a.pull, -1);
     }
     if (m.heal && att.pos) healFig(G, att, m.heal, att);
@@ -4979,7 +5000,8 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
     it.st = d.use === 'lost' ? 'lost' : 'spent';
     ev(G, { e: 'item', id: f.id, item: it.id });
     switch (d.k) {
-      case 'atk': case 'adv': case 'mov': case 'rng': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'atk': case 'adv': case 'mov': case 'rng': case 'prc': case 'cnd': case 'psh': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'bls': for (var b = 0; b < d.v; b++) f.amd.draw.splice(Math.floor(rnd(G) * (f.amd.draw.length + 1)), 0, { v: 'x2', tmp: 1, bless: 1 }); break;
       case 'shd': f.rnd.shd = (f.rnd.shd || 0) + d.v; break;
       case 'ret': f.rnd.ret = (f.rnd.ret || 0) + d.v; f.rnd.retr = 1; break;
       case 'heal': healFig(G, f, d.v, f); break;
@@ -5155,7 +5177,8 @@ window.WD_DK={'amazon': 'data:image/webp;base64,UklGRlAQAABXRUJQVlA4IEQQAABwOwCd
       if ((it.k === 'heal' || it.k === 'cure') && f.hp * 2 <= f.max) return im[ii];
       if (it.k === 'stamina' && f.hand.length <= 3 && f.disc.length >= 2) return im[ii];
       if ((it.k === 'shd' || it.k === 'ret') && A.h === 'first' && near <= 3 && it.k !== 'x') return im[ii];
-      if ((it.k === 'atk' || it.k === 'adv') && A.h === 'target') return im[ii];
+      if ((it.k === 'atk' || it.k === 'adv' || it.k === 'prc' || it.k === 'cnd' || it.k === 'psh') && A.h === 'target') return im[ii];
+      if (it.k === 'bls' && A.h === 'first' && near <= 3) return im[ii];
       if (it.k === 'str' && A.h === 'target' && f.hp < f.max) return im[ii];
     }
     switch (A.h) {

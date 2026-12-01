@@ -58,6 +58,25 @@
   };
   Object.keys(DECK).forEach(function (t) { D.MDECK[t] = DECK[t]; D.MON[t].deck = t; });
 
+  // ---------- 12 more items with their own effects (pierce, condition on hit, push, bless, more elements) ----------
+  function it(id, n, slot, cost, use, k, v, text) { return { id: id, n: n, slot: slot, cost: cost, use: use, k: k, v: v, text: text }; }
+  [it('i31', 'Lancet Spike', 'hand', 30, 'spent', 'prc', 2, 'Pierce 2 on your next attack'),
+   it('i32', 'Viper Fang', 'hand', 25, 'spent', 'cnd', 'poi', 'Your next attack poisons'),
+   it('i33', 'Barbed Hook', 'hand', 30, 'spent', 'cnd', 'wnd', 'Your next attack wounds'),
+   it('i34', 'Stun Bell', 'small', 25, 'lost', 'cnd', 'stn', 'Your next attack stuns'),
+   it('i35', 'Snare Net', 'small', 20, 'lost', 'cnd', 'imm', 'Your next attack pins the foe in place'),
+   it('i36', 'Fog Lantern', 'head', 35, 'spent', 'cnd', 'mud', 'Your next attack muddles'),
+   it('i37', 'Ram Gauntlet', 'hand', 30, 'spent', 'psh', 2, 'Your next attack pushes 2'),
+   it('i38', 'Candle of Grace', 'small', 20, 'lost', 'bls', 1, 'Shuffle a bless card into your deck'),
+   it('i39', "Saint's Censer", 'body', 50, 'spent', 'bls', 1, 'Shuffle a bless card into your deck'),
+   it('i40', 'Earth Charm', 'small', 15, 'lost', 'inf', 'earth', 'Make Earth strong'),
+   it('i41', 'Frost Vial', 'small', 15, 'lost', 'inf', 'ice', 'Make Frost strong'),
+   it('i42', 'Wind Whistle', 'small', 15, 'lost', 'inf', 'air', 'Make Wind strong')
+  ].forEach(function (x) { D.ITEM.push(x); D.ITEM_BY[x.id] = x; });
+  D.SHOP_START.push('i32', 'i35', 'i40');
+  var REWARD = { 4: 'i31', 6: 'i36', 8: 'i33', 9: 'i41', 10: 'i34', 11: 'i42', 12: 'i37', 14: 'i38', 16: 'i39' };
+  Object.keys(REWARD).forEach(function (id) { var sc = D.SCEN[id]; sc.reward = sc.reward || {}; sc.reward.items = (sc.reward.items || []).concat(REWARD[id]); });
+
   // ---------- variety pass: add a third monster type to each scenario ----------
   // swap: replace a legend letter's type; add: place a new letter on a floor hex in the deepest room (bottom-most free floor row).
   var MORE = {

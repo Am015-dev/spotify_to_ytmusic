@@ -28,8 +28,8 @@ Proof: `node --test games-src/wickdeep/test/rules.test.js` (wraps the 661-check 
 | Monster traits | Flying, ranged, shields, retaliate, poison, heal, summon, pierce | All present (20 types) | DONE |
 | XP, levels 1-9, level-up card pick | Thresholds 45..500 | Same | DONE |
 | Perks (modifier deck upgrades) | Class perk list, goal checks | 7-10 per class, 3 checks = 1 perk | DONE |
-| Gold, shop, equip slots | Head / body / legs / 2 hands / small | Same, 30 items, sell for half | DONE |
-| Item variety | Many unique effects | Mostly +attack / shield / move / heal / element | PARTIAL: plan more unique effects (M2) |
+| Gold, shop, equip slots | Head / body / legs / 2 hands / small | Same, 42 items, sell for half | DONE |
+| Item variety | Many unique effects | 42 items: + pierce, poison / wound / stun / pin / muddle on hit, push, bless, all 6 elements | DONE (M2) |
 | Secret battle goals | Pick 1 of 2 | Same, 10 goals | DONE |
 | Scenario goals and special rules | Kill all, boss, loot, escape, survive, objectives | All six kinds | DONE |
 | Campaign map, unlock paths, branches | Branching campaign | 25 scenarios, 4 acts, 5+ branches | DONE |
@@ -42,5 +42,5 @@ Proof: `node --test games-src/wickdeep/test/rules.test.js` (wraps the 661-check 
 | Card enhancements (stickers) | Yes | None | MISSING |
 
 ## Remaining MISSING / PARTIAL, in plan order
-1. Unique item effects (M2). 2. Printed AoE shapes. 3. Town events / prosperity / retirement / personal quests.
+1. Printed AoE shapes. 2. Town events / prosperity / retirement / personal quests. 3. Hand-tuned per-level stat tables.
 4. Card enhancements. 5. Extra unlockable classes. LOS corner tracing and stat tables stay interface shortcuts.

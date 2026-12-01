@@ -34,7 +34,7 @@ eq('4 bosses', Object.keys(D.BOSS).length, 4);
 Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
 eq('25 scenarios', D.SCEN_LIST.length, 25);
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('30 items', D.ITEM.length, 30);
+eq('42 items', D.ITEM.length, 42);
 eq('10 hero goals', D.GOAL.length, 10);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);
