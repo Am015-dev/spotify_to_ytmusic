@@ -46,3 +46,15 @@ html:root body .gx-ibtn.gxst-q{min-width:76px;width:76px;flex:0 0 76px;padding:0
 html.ph:not(.ph-big):root body .gx-ibtn.gxst-q{min-width:44px;width:44px;flex:0 0 44px;font-size:0}
 html.ph:not(.ph-big):root body .gx-ibtn.gxst-q::after{content:"Learn";font-size:13px;font-weight:700}
 html:root body.ph .gx-bar,html.ph:root body .gx-bar{gap:1px;padding:0 2px}html.ph .gx-bar>.gx-sp,html.ph .gx-bar>.gx-more:empty{display:none}html.ph .gx-bar>.ph-chip{flex:0 0 auto}
+/* start screen (Dec 2026): hero art, title, tagline, ONE big Play, two secondary choices, small footer */
+.dlg.start h1.na-title{display:block;text-align:center;font-size:clamp(30px,8vw,46px)!important;line-height:1.1;margin:10px 0 6px}
+.dlg.start .lead{text-align:center;font-size:16px;margin:0 0 16px}
+.dlg.start .launchbar{position:static;display:flex;justify-content:center;background:none;padding:0;margin:0 0 14px}
+.dlg.start .launchbar .na-play{width:100%;max-width:440px;min-height:66px;font-size:26px;font-weight:800;letter-spacing:.05em;justify-content:center;text-align:center}
+.dlg.start .na-sec{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.dlg.start .na-sec>*{width:100%;min-height:56px;margin:0}
+.dlg.start .na-sec .btn{width:100%;min-height:56px;margin:0;font-size:15px;justify-content:center;text-align:center;align-items:center}
+.dlg.start .na-sec .btn small{font-size:12px}
+.dlg.start .acts{display:flex;justify-content:center;gap:10px}
+/* the floating Lessons pill never sits on a reading window (rules, story map, open drawers) */
+html:has(#modal .dlg.rules) .gxst-qfix,html:has(.gxc-map) .gxst-qfix,html:has(.gxc-head) .gxst-qfix,html:has(.gx-drawer.on) .gxst-qfix{display:none!important}
