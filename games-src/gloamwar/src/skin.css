@@ -4,6 +4,13 @@
 body{background:var(--wood)}
 .gx-app{background:var(--wood) ART('table.webp') center/cover}
 #board{background:transparent}
+/* map ownership + coach target: pulse the target, dim what the step does not need */
+.rgpulse{fill:none;stroke:#ffe27a;stroke-width:9;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,226,122,.9));animation:tgtpulse 1.1s ease-in-out infinite}
+@keyframes tgtpulse{0%,100%{stroke-opacity:1;stroke-width:8}50%{stroke-opacity:.3;stroke-width:14}}
+@media (prefers-reduced-motion:reduce){.rgpulse{animation:none;stroke-width:10}}
+#map.dimmed .rg:not(.rkeep){opacity:.38}
+.rg.rkeep{stroke:#ffe27a!important;stroke-width:2.6px!important;stroke-opacity:1!important}
+.tok .tokring{stroke-width:6}
 /* top bar: a carved driftwood beam */
 #tbar{background:ART('ui-topbar.webp') center/100% 100%,linear-gradient(#4a3420,#2a1c12);border-bottom:2px solid #120c07;box-shadow:0 3px 10px rgba(0,0,0,.5);min-height:56px}
 #tbar .rb,#tbar .tab{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:50%;padding:0;background:ART('ui-iconbtn.webp') center/100% 100%,radial-gradient(circle,#f6ead0 0 58%,transparent 60%);box-shadow:0 2px 4px rgba(0,0,0,.45);color:var(--ink);font-family:var(--gx-title)!important;font-size:1.35rem;position:relative}

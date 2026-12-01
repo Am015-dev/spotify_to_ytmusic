@@ -77,16 +77,26 @@ COACH.get = function () {
     } else return null;
   } else return null;
   t = t.charAt(0).toUpperCase() + t.slice(1);
-  return { m: m, el: el, text: t, rid: rid };
+  // pr: the map region this step is about (pulsed on the map even when the tap target is a die or a button)
+  var pr = rid || m.to || m.rid || m.from || (m.c && G.C && G.C[m.c]) || null;
+  if (!pr && (m.a === 'cmove' || m.a === 'chide' || m.t === 'road' || m.t === 'cdone' || G.phase === 'hunt') && G.F && UI.side === 'D') pr = G.F.loc;   // the Gloam never learns where the hidden Company is
+  if (pr && !REG[pr]) pr = null;
+  return { m: m, el: el, text: t, rid: rid, pr: pr };
 };
 /* draw: ring + prompt (+ bubble on turns 1-3). Called at the end of render(). */
 COACH.draw = function () {
   var c = null; try { c = COACH.get(); } catch (e) { console.warn(e); }
   COACH.cur = c;
   var ring = document.getElementById('cring');
+  // map: the step's target region pulses, everything not relevant to the step is dimmed (rel = legal moves and the selected army)
+  var rel = (MV.hl && MV.hl.regions) || [], tgt = c && c.pr && c.el && c.el() ? c.pr : null;
+  if (MV.hl && MV.hl.sel) rel = rel.concat([MV.hl.sel]);
+  if (c && c.m) [c.m.from, c.m.to, c.m.rid].forEach(function (x) { if (x && REG[x]) rel = rel.concat([x]); });
+  MV.setTarget(tgt, tgt ? rel.concat([tgt]) : rel);
   if (!c || !COACH.on || !c.el || !c.el()) { if (ring) ring.style.display = 'none'; COACH.bubble(null); return c; }
   if (!ring) { ring = document.createElement('div'); ring.id = 'cring'; ring.className = 'pring cring'; document.body.appendChild(ring); }
-  if (c.rid && REG[c.rid] && !MV.seen(c.rid) && COACH.focused !== c.rid + G.log.length) { COACH.focused = c.rid + G.log.length; MV.focus(c.rid); }
+  var key = c.pr && c.pr + G.log.length;   // pan/zoom once per target: on a phone the target is brought in view at a readable zoom
+  if (c.pr && COACH.focused !== key && (!MV.seen(c.pr) || innerWidth < 700)) { COACH.focused = key; MV.focus(c.pr, innerWidth < 700 ? Math.max(MV.k, 0.95) : 0); }
   var msg = document.getElementById('msg'), early = G.turn <= 3;   // turns 1-3: the bubble says what to tap, the strip says what you are playing for
   if (msg) msg.innerHTML = '<span class="cpr">' + (early ? (UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to taint 12') : c.text) + '</span>';
   var upd = function () { if (!COACH.active()) { COACH.hide(); return; } var e = COACH.cur && COACH.cur.el && COACH.cur.el(); if (!e || !e.getBoundingClientRect || (UI.sheet && !(e.closest && e.closest('#sheet')))) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; } if (COACH.bub) COACH.bub.style.display = ''; var b = e.getBoundingClientRect(); if (!b.width) { ring.style.display = 'none'; return; }
@@ -115,7 +125,7 @@ COACH.place = function (b) {
   e.style.left = x + 'px'; e.style.top = y + 'px'; e.classList.toggle('dn', !above && !rt); e.classList.toggle('rt', rt);
   var a = e.querySelector('.ca'); if (a) a.style.left = Math.max(14, Math.min(w - 28, b.left + b.width / 2 - x - 8)) + 'px';
 };
-COACH.hide = function () { clearInterval(COACH.ringT); var r = document.getElementById('cring'); if (r) r.style.display = 'none'; COACH.bubble(null); COACH.cur = null; };
+COACH.hide = function () { clearInterval(COACH.ringT); var r = document.getElementById('cring'); if (r) r.style.display = 'none'; COACH.bubble(null); COACH.cur = null; if (window.MV && document.getElementById('pulse')) MV.setTarget(null, []); };
 COACH.toggle = function (v) { COACH.on = v; try { localStorage.setItem('gw-coach', JSON.stringify(v)); } catch (e) { } if (G) render(); };
 /* ---- undo: the player's last move, while it is still their turn and nothing random came out of it */
 var RANDOM_EV = { hunt: 1, tile: 1, round: 1, roll: 1, battle: 1, death: 1, reveal: 1 };
