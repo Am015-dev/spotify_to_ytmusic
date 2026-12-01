@@ -938,13 +938,25 @@ html.desk #dklog .lgl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.desk #dklog{margin-left:84px}
 html.desk{--dkf:clamp(15px,1.05vw,19px)}
 html.desk .ov{background:linear-gradient(rgba(12,7,4,.72),rgba(12,7,4,.86)),var(--table-tavern) center/cover}
-html.desk .ov>*{zoom:1.15}
-@media (min-width:1600px) and (min-height:900px){html.desk .ov>*{zoom:1.4}}
+html.desk #camp>*{zoom:1.1}
+@media (min-width:1600px) and (min-height:900px){html.desk #camp>*{zoom:1.3}}
+html.desk .gx-bar h1{flex:none}
 html.desk #dkscen{font-size:16px}html.desk #dkscen .dgk{font-size:15px}
 html.desk .gx-ibtn span{font-size:14px}
 html.desk .hs-row,html.desk .hs-role,html.desk .itc,html.desk .mst,html.desk .mc-sp,html.desk .mc-ab,html.desk #dklog,html.desk .mc-n span{font-size:15px}
 html.desk #herobar,html.desk #order,html.desk #goalchip,html.desk #legend{display:none!important}
 html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;right:auto!important}
+/* ui15 town panel + town event card */
+.townp{width:min(760px,100%);box-sizing:border-box;background:linear-gradient(#2a1d14,#1a120d);border:2px solid #6b4c30;border-radius:12px;padding:10px 14px;margin:8px 0;color:#efe3c8;font:400 15px/1.3 var(--tx);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.townp h3{margin:0 0 6px;font:700 15px/1 var(--px);letter-spacing:.06em;color:#ffd98a}.townp h4{margin:8px 0 4px;font:700 12px/1 var(--px);color:#cdb58e;letter-spacing:.06em}
+.tstats{display:flex;flex-wrap:wrap;gap:8px 18px}.ts{display:flex;align-items:center;gap:8px;flex:1 1 240px}.ts b{white-space:nowrap}.ts em,.tq em{font-style:normal;color:#cdb58e;white-space:nowrap}
+.tqb{flex:1;min-width:60px;height:8px;background:#000;border-radius:4px;overflow:hidden;border:1px solid #3a2a1c}.tqb span{display:block;height:100%;background:linear-gradient(#ffd98a,#c98a2a)}
+.tq{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)}.tq i{font-style:normal;color:#ffd98a}.tq span:not(.tqb){color:#e6d6b6}.tq .tqb{flex:1 1 80px}
+.tlog{margin:6px 0 0;color:#cdb58e;font-size:14px}
+.tev{position:fixed;inset:0;z-index:60;background:rgba(5,3,2,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.tevc{width:min(460px,100%);background:linear-gradient(#f4e8cc,#e3cfa6);color:#2a1a10;border:3px solid #120d10;border-radius:14px;box-shadow:inset 0 0 0 3px #8a6a3e,0 14px 40px rgba(0,0,0,.7);padding:18px;display:flex;flex-direction:column;gap:10px;font:400 16px/1.35 var(--tx)}
+.tevk{font:700 11px/1 var(--px);letter-spacing:.1em;color:#8a1a10}.tevc h3{margin:0;font:700 22px/1.1 var(--tx)}.tevc p{margin:0}
+.tevc .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:8px 12px;font:700 16px/1.2 var(--tx)}.tevc .btn small{font:400 14px/1.2 var(--tx);opacity:.85}
 
 </style>
 </head>
@@ -1429,7 +1441,7 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
   GXS.boardOpen = function () { if (!booted()) return; fresh(1); };
   GXS.add({ id: 'wd-board', name: 'Board: pick two cards', ask: 'Can you pick 2 cards and go?', seed: 5, when: booted,
     setup: function () { fresh(1); return calm(); },
-    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'visible', sel: '#goalchip', name: 'goal chip' },
+    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'visible', sel: '#dkscen, #goalchip', name: 'goal chip' },
       { kind: 'fn', name: 'ten cards in hand', fn: function () { return G.figs[0].hand.length === 10 || 'hand ' + G.figs[0].hand.length; } },
       { kind: 'play', name: 'pick 2 cards and Ready', snap: function () { return { r: G.phase }; },
         steps: [{ sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }], idle: idle,
@@ -1461,6 +1473,11 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
     setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; WDUI.showCamp(); return calm(); },
     checks: [{ kind: 'visible', sel: '.node.open', name: 'an open scenario' }, { kind: 'visible', sel: '.pm', name: 'a hero' },
       { kind: 'tap', sel: '.node.open', name: 'open the briefing', state: function () { return !!document.getElementById('enterbtn'); }, expect: function (b, a) { return a || 'no briefing'; } }] });
+  GXS.add({ id: 'wd-town', name: 'Town: event and quests', ask: 'Can you read the town event and pick a choice?', seed: 9, when: booted,
+    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; CAMP.town.pros = 3; CAMP.town.pending = 'e07'; WDUI.showCamp(); return calm(); },
+    checks: [{ kind: 'visible', sel: '.tevc', name: 'town event card' },
+      { kind: 'tap', sel: '.tevc .btn.go', name: 'pick the first choice', state: function () { return CAMP.town.pros; }, expect: function (b, a) { return a > b || 'prosperity ' + b + ' -> ' + a; } },
+      { kind: 'visible', sel: '.townp', name: 'town panel' }, { kind: 'visible', sel: '.tq', name: 'a personal quest' }] });
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
@@ -5673,6 +5690,116 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
 
 </script>
 <script>
+// Wickdeep town layer (campaign between scenarios): prosperity (shop stock), reputation (shop prices, event options),
+// town events (one after each won scenario, two choices) and a personal quest per hero. DOM-free: Node tests load it.
+// Original writing. Loads after camp.js and wraps C.newCamp / C.load / C.result / C.canBuy / C.buy.
+(function (g) {
+  var D = g.WDD, C = g.WDC, T = g.WDT = {};
+  T.PROS = [0, 4, 9, 15, 22, 30, 39, 50, 64];   // prosperity points needed for town level 1..9
+  T.prosLevel = function (c) { var p = (c.town || {}).pros || 0, l = 1; T.PROS.forEach(function (t, i) { if (p >= t) l = i + 1; }); return l; };
+  T.repName = function (r) { return r >= 15 ? 'Honoured' : r >= 8 ? 'Trusted' : r >= 3 ? 'Liked' : r > -3 ? 'Unknown' : r > -8 ? 'Doubted' : r > -15 ? 'Feared' : 'Hated'; };
+  T.discount = function (c) { var r = (c.town || {}).rep || 0; return Math.max(-3, Math.min(5, Math.trunc(r / 3))); };   // gold off each item (negative = surcharge)
+  T.price = function (c, cost) { return Math.max(1, cost - T.discount(c)); };
+  // shop stock grows with prosperity: every item up to this cost is for sale
+  T.stockCap = function (c) { return 25 + 10 * T.prosLevel(c); };
+  T.QUESTS = [
+    { id: 'q1', n: 'The Rat Tithe', text: 'Defeat 25 monsters', k: 'kills', goal: 25 },
+    { id: 'q2', n: 'Coin for the Candle Fund', text: 'Pick up 25 coins in the dark', k: 'coins', goal: 25 },
+    { id: 'q3', n: 'Unbowed', text: 'Finish 4 scenarios without being exhausted', k: 'unbowed', goal: 4 },
+    { id: 'q4', n: 'Bell-Breaker', text: 'Win 2 boss scenarios', k: 'boss', goal: 2 },
+    { id: 'q5', n: 'Map of the Deep', text: 'Win 6 scenarios', k: 'wins', goal: 6 },
+    { id: 'q6', n: 'Scarred Like Tallow', text: 'Take 60 damage in total', k: 'taken', goal: 60 },
+    { id: 'q7', n: 'Wrecking Wick', text: 'Deal 120 damage in total', k: 'dealt', goal: 120 },
+    { id: 'q8', n: 'Lore of the Flame', text: 'Reach level 4', k: 'level', goal: 4 }
+  ];
+  T.QUEST_BY = {}; T.QUESTS.forEach(function (q) { T.QUEST_BY[q.id] = q; });
+  T.QUEST_REWARD = 'Reward: 40 gold, 2 perk checks, +1 prosperity, then a new quest';
+  // fx: gold / xp = each hero; rep, pros = town; checks = each hero; need: { rep: n } or { gold: n } (each hero pays gold)
+  T.EVENTS = [
+    { id: 'e01', n: 'The Chandlers’ Strike', text: 'The candle-makers stop work. Without new wax, the street lamps will gutter by week’s end.',
+      a: { t: 'Pay the chandlers out of your purses', fx: { gold: -10, rep: 2, pros: 1 }, need: { gold: 10 } }, b: { t: 'Tell them the deep is worse than dark streets', fx: { rep: -1 } } },
+    { id: 'e02', n: 'A Rat in the Bread', text: 'The baker swears a rat the size of a dog climbed out of his flour bin, and he blames the heroes for stirring the cellars.',
+      a: { t: 'Hunt it down tonight', fx: { xp: 5, rep: 1 } }, b: { t: 'Buy him a new bin and say sorry', fx: { gold: -5, rep: 2 }, need: { gold: 5 } } },
+    { id: 'e03', n: 'Keeper Tallis Teaches', text: 'Keeper Tallis offers a long night of lessons on the old wards cut into the abbey stones.',
+      a: { t: 'Study until dawn', fx: { xp: 8 } }, b: { t: 'Help her trim the Deep Flame instead', fx: { rep: 1, pros: 1 } } },
+    { id: 'e04', n: 'Smugglers at the Salt Gate', text: 'Saltknife smugglers offer the party a cut of their haul if the watch looks away.',
+      a: { t: 'Take the coin', fx: { gold: 15, rep: -3 } }, b: { t: 'Hand them to the watch', fx: { rep: 3 } } },
+    { id: 'e05', n: 'The Bell Tolls Thirteen', text: 'At midnight the abbey bell rings thirteen times. People lock their doors and look at you.',
+      a: { t: 'Climb the tower and look', fx: { xp: 6, rep: 1 } }, b: { t: 'Calm the square with a song and a round of ale', fx: { gold: -5, rep: 2 }, need: { gold: 5 } } },
+    { id: 'e06', n: 'A Widow’s Lantern', text: 'An old widow asks you to carry her husband’s lantern into the deep and leave it burning there.',
+      a: { t: 'Promise to do it', fx: { rep: 2, checks: 1 } }, b: { t: 'Sell the lantern to a collector', fx: { gold: 10, rep: -2 } } },
+    { id: 'e07', n: 'Market Day', text: 'Traders from the coast set up stalls. With guards about, more of them will stay.',
+      a: { t: 'Stand guard all day', fx: { pros: 2 } }, b: { t: 'Spend the day shopping for bargains', fx: { gold: 5 } } },
+    { id: 'e08', n: 'The Drowned Pilgrim', text: 'A pilgrim crawls out of the well, salt in his beard, babbling about the Abbot’s choir singing below.',
+      a: { t: 'Listen to every word', fx: { xp: 5 } }, b: { t: 'Pay a healer to tend him', fx: { gold: -8, rep: 3 }, need: { gold: 8 } } },
+    { id: 'e09', n: 'Wax in the Water', text: 'The town well tastes of tallow. Children are sick. The Wax Matron’s work, or just bad luck?',
+      a: { t: 'Drain and scrub the well', fx: { rep: 2, pros: 1 } }, b: { t: 'Sell clean water from your own barrels', fx: { gold: 12, rep: -3 } } },
+    { id: 'e10', n: 'A Rival Company', text: 'Hired blades from the city arrive to "clean up the cellars" and laugh at your scars.',
+      a: { t: 'Challenge them to a friendly brawl', fx: { xp: 4, rep: 1 } }, b: { t: 'Hire them to guard the town while you are away', fx: { gold: -10, pros: 2 }, need: { gold: 10 } } },
+    { id: 'e11', n: 'The Mayor’s Feast', text: 'The mayor throws a feast in your honour, if your name is good enough to be invited.',
+      a: { t: 'Attend and give a speech', fx: { gold: 10, rep: 1 }, need: { rep: 3 } }, b: { t: 'Stay home and sharpen blades', fx: { xp: 3 } } },
+    { id: 'e12', n: 'Shadows in the Shrine', text: 'Someone snuffed the shrine candles and wrote UNLIT on the wall in soot.',
+      a: { t: 'Keep watch through the night', fx: { xp: 4, rep: 2 } }, b: { t: 'Relight them and say nothing', fx: { pros: 1 } } }
+  ];
+  T.EVENT_BY = {}; T.EVENTS.forEach(function (e) { T.EVENT_BY[e.id] = e; });
+  function rnd(c) { c.town.seed = (c.town.seed * 16807) % 2147483647; return c.town.seed / 2147483647; }
+  function shuffle(c, a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(c) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  T.init = function (c) {
+    if (!c) return c;
+    if (!c.town) c.town = { pros: 0, rep: 0, seed: 97 + (c.party || []).length * 31, deck: [], pending: null, log: [] };
+    if (!c.town.deck || !c.town.deck.length) c.town.deck = shuffle(c, T.EVENTS.map(function (e) { return e.id; }));
+    (c.party || []).forEach(function (h, i) { if (!h.quest) newQuest(c, h, i); if (!h.qp) h.qp = {}; if (!h.qdone) h.qdone = 0; });
+    return c;
+  };
+  function newQuest(c, h, i) {
+    var taken = (c.party || []).map(function (x) { return x.quest; }), pool = T.QUESTS.filter(function (q) { return taken.indexOf(q.id) < 0 && q.id !== h.quest; });
+    h.quest = pool[Math.floor(rnd(c) * pool.length)].id; h.qp = {};
+  }
+  T.questProgress = function (c, h) { var q = T.QUEST_BY[h.quest]; if (!q) return { q: null, v: 0 }; var v = q.k === 'level' ? C.lvl(h) : (h.qp[q.k] || 0); return { q: q, v: Math.min(v, q.goal), done: v >= q.goal }; };
+  T.need = function (c, opt) { var n = opt.need || {}; if (n.rep != null && c.town.rep < n.rep) return 'Needs reputation ' + n.rep; if (n.gold && c.party.some(function (h) { return h.gold < n.gold; })) return 'Each hero needs ' + n.gold + ' gold'; return ''; };
+  T.applyFx = function (c, fx) {
+    fx = fx || {}; var before = T.prosLevel(c);
+    c.party.forEach(function (h) { if (fx.gold) h.gold = Math.max(0, h.gold + fx.gold); if (fx.xp) h.xp += fx.xp; if (fx.checks) h.checks += fx.checks; });
+    if (fx.rep) c.town.rep = Math.max(-20, Math.min(20, c.town.rep + fx.rep));
+    if (fx.pros) c.town.pros += fx.pros;
+    if (T.prosLevel(c) > before) restock(c);
+  };
+  function restock(c) { var cap = T.stockCap(c); D.ITEM.forEach(function (it) { if (it.cost <= cap && c.shop.indexOf(it.id) < 0) c.shop.push(it.id); }); }
+  T.fxText = function (fx) {
+    var t = []; fx = fx || {};
+    if (fx.gold) t.push((fx.gold > 0 ? '+' : '') + fx.gold + ' gold each'); if (fx.xp) t.push('+' + fx.xp + ' XP each'); if (fx.checks) t.push('+' + fx.checks + ' perk check each');
+    if (fx.rep) t.push((fx.rep > 0 ? '+' : '') + fx.rep + ' reputation'); if (fx.pros) t.push('+' + fx.pros + ' prosperity');
+    return t.join(', ');
+  };
+  // after each scenario: quest progress, prosperity for a win, a town event waits for the next visit to town
+  T.after = function (c, scId, done, out) {
+    T.init(c); var sc = D.SCEN[scId] || {}, boss = sc.goal && sc.goal.t === 'boss';
+    out.quests = [];
+    (done.res || []).forEach(function (r, i) {
+      var h = c.party[i]; if (!h) return; var p = h.qp;
+      p.kills = (p.kills || 0) + (r.kills || 0); p.coins = (p.coins || 0) + (r.coins || 0); p.taken = (p.taken || 0) + (r.taken || 0); p.dealt = (p.dealt || 0) + (r.dealt || 0);
+      if (done.won) { p.wins = (p.wins || 0) + 1; if (!r.exh) p.unbowed = (p.unbowed || 0) + 1; if (boss) p.boss = (p.boss || 0) + 1; }
+      var qp = T.questProgress(c, h);
+      if (qp.done) { h.gold += 40; h.checks += 2; h.qdone++; c.town.pros += 1; out.quests.push({ cls: h.cls, n: qp.q.n }); c.town.log.push(D.HERO[h.cls].n + ' fulfilled "' + qp.q.n + '"'); newQuest(c, h, i); }
+    });
+    if (done.won && scId < 100) { var before = T.prosLevel(c); c.town.pros += boss ? 2 : 1; if (T.prosLevel(c) > before) restock(c); c.town.pending = c.town.deck.shift() || null; if (!c.town.deck.length) c.town.deck = shuffle(c, T.EVENTS.map(function (e) { return e.id; })); }
+    return out;
+  };
+  T.resolve = function (c, pick) {
+    var e = T.EVENT_BY[c.town.pending]; if (!e) return '';
+    var o = e[pick]; if (!o) return 'no option'; var why = T.need(c, o); if (why) return why;
+    T.applyFx(c, o.fx); c.town.log.push(e.n + ': ' + o.t); c.town.pending = null; return '';
+  };
+  // wrap the campaign so every camp carries a town
+  var _nc = C.newCamp; C.newCamp = function () { return T.init(_nc.apply(C, arguments)); };
+  var _ld = C.load; C.load = function () { return T.init(_ld.apply(C, arguments)); };
+  var _rs = C.result; C.result = function (c, scId, done) { var out = _rs.apply(C, arguments); return T.after(c, scId, done, out); };
+  var _cb = C.canBuy; C.canBuy = function (c, h, id) { if (!c || !c.town || !D.ITEM_BY[id]) return _cb.apply(C, arguments); var d = D.ITEM_BY[id].cost - T.price(c, D.ITEM_BY[id].cost); return _cb(c, Object.assign({}, h, { gold: h.gold + d }), id); };
+  var _by = C.buy; C.buy = function (c, h, id) { if (!c || !c.town || !D.ITEM_BY[id]) return _by.apply(C, arguments); var d = D.ITEM_BY[id].cost - T.price(c, D.ITEM_BY[id].cost); h.gold += d; var why = _by(c, h, id); if (why) h.gold -= d; return why; };
+})(typeof window !== 'undefined' ? window : global);
+
+</script>
+<script>
 // Wickdeep story (original writing). One entry per scenario id; the UI (ui10.js) shows a default for any id without one.
 // Beats are max 3 short lines. Speakers: hero classes (warden, ringer, ratter, lamp; swapped for a party member if absent),
 // tallis (the Keeper of the Deep Flame), and the foes matron, engine, abbot, unlit.
@@ -7920,6 +8047,46 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
   var _ro = renderOrder; renderOrder = function () { _ro(); renderDesk(); };
   var _rb = renderBar; renderBar = function () { _rb(); renderDesk(); };
   setTimeout(function () { if (root.classList.contains('desk')) { resize(); fitCam(true); renderDesk(); } }, 0);
+})();
+// ui15: TOWN panel on the campaign map (town.js rules): prosperity, reputation, shop prices, personal quests,
+// and the town event card that waits after each won scenario (two choices, effects shown before you pick).
+(function () {
+  var T = window.WDT; if (!T) return;
+  function pct(v, a, b) { return Math.max(0, Math.min(100, Math.round(100 * (v - a) / Math.max(1, b - a)))); }
+  function panel() {
+    T.init(CAMP); var t = CAMP.town, pl = T.prosLevel(CAMP), lo = T.PROS[pl - 1], hi = T.PROS[pl] || lo + 10, d = T.discount(CAMP);
+    var w = el('div', 'townp');
+    var qs = CAMP.party.map(function (h) {
+      var q = T.questProgress(CAMP, h); if (!q.q) return '';
+      return '<div class="tq" title="Personal quest. ' + esc(T.QUEST_REWARD) + '"><b>' + esc(D.HERO[h.cls].n) + '</b> <i>' + esc(q.q.n) + '</i><span>' + esc(q.q.text) + '</span><span class="tqb"><span style="width:' + pct(q.v, 0, q.q.goal) + '%"></span></span><em>' + q.v + '/' + q.q.goal + (h.qdone ? ' · ' + h.qdone + ' done' : '') + '</em></div>';
+    }).join('');
+    w.innerHTML = '<h3>Town of Wickdeep</h3><div class="tstats">' +
+      '<span class="ts" title="Prosperity grows with every won scenario (+2 for a boss), finished quests and some town events. Each town level stocks the shop with dearer items (up to ' + T.stockCap(CAMP) + ' gold now)."><b>Prosperity ' + pl + '</b><span class="tqb"><span style="width:' + pct(t.pros, lo, hi) + '%"></span></span><em>' + t.pros + (T.PROS[pl] ? '/' + hi : '') + '</em></span>' +
+      '<span class="ts" title="Reputation comes from town event choices. Every 3 points take 1 gold off each item in the shop; a bad name costs extra. Some event choices need a good name."><b>Reputation ' + (t.rep > 0 ? '+' : '') + t.rep + '</b><em>' + T.repName(t.rep) + ' · shop ' + (d > 0 ? d + ' gold off' : d < 0 ? (-d) + ' gold extra' : 'full price') + '</em></span></div>' +
+      '<h4>Personal quests</h4>' + qs + (t.log.length ? '<p class="tlog">Latest: ' + esc(t.log[t.log.length - 1]) + '</p>' : '');
+    return w;
+  }
+  function eventCard() {
+    var e = T.EVENT_BY[CAMP.town.pending]; if (!e) return;
+    var ov = el('div', 'tev'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Town event');
+    var card = el('div', 'tevc', '<span class="tevk">Town event</span><h3>' + esc(e.n) + '</h3><p>' + esc(e.text) + '</p>');
+    ['a', 'b'].forEach(function (k) {
+      var o = e[k], why = T.need(CAMP, o), b = btn(o.t, k === 'a' ? 'go x' : '', function () {
+        var r = T.resolve(CAMP, k); if (r) { toast(r); return; } C.save(CAMP); toast(e.n + ': ' + T.fxText(o.fx)); ov.remove(); UI.townFocus = 1; showCamp();
+      });
+      b.insertAdjacentHTML('beforeend', '<small>' + esc(T.fxText(o.fx) || 'no effect') + (why ? ' · ' + esc(why) : '') + '</small>');
+      if (why) b.disabled = true; card.appendChild(b);
+    });
+    ov.appendChild(card); $('camp').appendChild(ov);
+  }
+  var _sc = showCamp; showCamp = function () {
+    _sc(); if (!CAMP || $('camp').hidden) return;
+    var s = $('camp'), party = s.querySelector('.party'), p = panel();
+    if (party && party.nextSibling && innerWidth >= 700) s.insertBefore(p, party.nextSibling); else s.appendChild(p);
+    if (UI.townFocus) { UI.townFocus = 0; setTimeout(function () { try { p.scrollIntoView({ block: 'center' }); } catch (e) { } }, 80); }
+    eventCard();
+  };
+  if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
 })();
 
 </script>

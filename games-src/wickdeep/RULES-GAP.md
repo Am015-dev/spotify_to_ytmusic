@@ -44,3 +44,8 @@ Proof: `node --test games-src/wickdeep/test/rules.test.js` (wraps the 661-check 
 ## Remaining MISSING / PARTIAL, in plan order
 1. Printed AoE shapes. 2. Town events / prosperity / retirement / personal quests. 3. Hand-tuned per-level stat tables.
 4. Card enhancements. 5. Extra unlockable classes. LOS corner tracing and stat tables stay interface shortcuts.
+
+## Desk + town round (1 Dec 2026, later)
+| Town layer: prosperity, reputation, town events, personal quests | Yes | `src/town.js` (+ `test/town.test.js`): prosperity 1-9 (wins, boss wins, quests, events) restocks the shop; reputation -20..20 changes shop prices and gates event choices; 12 town events (2 choices each) after every won scenario; 8 personal quests, one per hero, paying gold, perk checks and prosperity, then a new quest. Town panel + event card on the campaign map (`ui15.js`), `?scn=wd-town` | DONE |
+| Table on PC | Hero mats, initiative track, element board and monster stat cards all on the table | `ui14.js` desk layout: all four always on screen at 1100px+ with a mouse | DONE |
+Still MISSING: retirement, unlockable classes, card enhancements, printed AoE shapes.

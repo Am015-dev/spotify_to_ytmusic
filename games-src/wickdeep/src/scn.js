@@ -10,7 +10,7 @@
   GXS.boardOpen = function () { if (!booted()) return; fresh(1); };
   GXS.add({ id: 'wd-board', name: 'Board: pick two cards', ask: 'Can you pick 2 cards and go?', seed: 5, when: booted,
     setup: function () { fresh(1); return calm(); },
-    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'visible', sel: '#goalchip', name: 'goal chip' },
+    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'visible', sel: '#dkscen, #goalchip', name: 'goal chip' },
       { kind: 'fn', name: 'ten cards in hand', fn: function () { return G.figs[0].hand.length === 10 || 'hand ' + G.figs[0].hand.length; } },
       { kind: 'play', name: 'pick 2 cards and Ready', snap: function () { return { r: G.phase }; },
         steps: [{ sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }], idle: idle,
@@ -42,6 +42,11 @@
     setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; WDUI.showCamp(); return calm(); },
     checks: [{ kind: 'visible', sel: '.node.open', name: 'an open scenario' }, { kind: 'visible', sel: '.pm', name: 'a hero' },
       { kind: 'tap', sel: '.node.open', name: 'open the briefing', state: function () { return !!document.getElementById('enterbtn'); }, expect: function (b, a) { return a || 'no briefing'; } }] });
+  GXS.add({ id: 'wd-town', name: 'Town: event and quests', ask: 'Can you read the town event and pick a choice?', seed: 9, when: booted,
+    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; CAMP.town.pros = 3; CAMP.town.pending = 'e07'; WDUI.showCamp(); return calm(); },
+    checks: [{ kind: 'visible', sel: '.tevc', name: 'town event card' },
+      { kind: 'tap', sel: '.tevc .btn.go', name: 'pick the first choice', state: function () { return CAMP.town.pros; }, expect: function (b, a) { return a > b || 'prosperity ' + b + ' -> ' + a; } },
+      { kind: 'visible', sel: '.townp', name: 'town panel' }, { kind: 'visible', sel: '.tq', name: 'a personal quest' }] });
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
