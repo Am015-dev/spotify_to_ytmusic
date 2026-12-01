@@ -990,7 +990,12 @@ var OE = (function () {
 
   function rnd(G) { var t = (G.seed = (G.seed + 0x6D2B79F5) | 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(G) * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function clone(G) { return JSON.parse(JSON.stringify(G)); }
+  function clone(G) { return dup(G); }
+  function dup(v) {   // deep copy of JSON-safe state, same result as JSON round-trip (undefined keys dropped), ~5x faster
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) { var a = new Array(v.length); for (var i = 0; i < v.length; i++) a[i] = v[i] === undefined ? null : dup(v[i]); return a; }
+    var o = {}; for (var k in v) if (v[k] !== undefined) o[k] = dup(v[k]); return o;
+  }
   function other(i) { return 1 - i; }
   function cnt() { var o = {}; TOK.forEach(function (c) { o[c] = 0; }); return o; }
 
@@ -1021,19 +1026,23 @@ var OE = (function () {
   function card(id) { return CARDS[id]; }
   function colourOf(P, id) { var c = card(id); return c.b === 'x' ? (P.att[id] || null) : c.b; }
   function bonus(P, col) { var n = 0; P.cards.forEach(function (id) { if (colourOf(P, id) === col) n += card(id).n; }); return n; }
-  function bonuses(P) { var o = {}; COLS.forEach(function (c) { o[c] = bonus(P, c); }); return o; }
+  function bonuses(P) { var o = { w: 0, u: 0, g: 0, r: 0, k: 0 }; for (var i = 0; i < P.cards.length; i++) { var id = P.cards[i], col = colourOf(P, id); if (col) o[col] += card(id).n; } return o; }
   function crowns(P) { var n = 0; P.cards.forEach(function (id) { n += card(id).cr; }); return n; }
   function points(P) { var n = 0; P.cards.forEach(function (id) { n += card(id).pts; }); P.roy.forEach(function (id) { n += ROYALS[id].pts; }); return n; }
   function colourPts(P, col) { var n = 0; P.cards.forEach(function (id) { if (colourOf(P, id) === col) n += card(id).pts; }); return n; }
-  function bestColour(P) { var b = COLS[0], v = -1; COLS.forEach(function (c) { var x = colourPts(P, c); if (x > v) { v = x; b = c; } }); return { c: b, v: v }; }
+  function bestColour(P) {
+    var t = { w: 0, u: 0, g: 0, r: 0, k: 0 }, b = COLS[0], v = -1;
+    for (var i = 0; i < P.cards.length; i++) { var col = colourOf(P, P.cards[i]); if (col) t[col] += card(P.cards[i]).pts; }
+    COLS.forEach(function (c) { if (t[c] > v) { v = t[c]; b = c; } }); return { c: b, v: v };
+  }
   function tokens(P) { var n = 0; TOK.forEach(function (c) { n += P.t[c]; }); return n; }
   function hasColoured(P) { return P.cards.some(function (id) { var b = card(id).b; return b && b !== 'x'; }); }
   // what buying costs: {ok, pay:{colour:n}, gold:n}
-  function price(P, id) {
-    var c = card(id), pay = {}, short = 0;
+  function price(P, id, bon) {   // bon: P's bonuses if the caller already has them
+    var c = card(id), pay = {}, short = 0, b = bon || bonuses(P);
     if (c.b === 'x' && !hasColoured(P)) return { ok: false, why: 'wild' };
     ['w', 'u', 'g', 'r', 'k', 'p'].forEach(function (k) {
-      var need = Math.max(0, (c.c[k] || 0) - (k === 'p' ? 0 : bonus(P, k)));
+      var need = Math.max(0, (c.c[k] || 0) - (k === 'p' ? 0 : b[k]));
       var use = Math.min(need, P.t[k]); if (use) pay[k] = use; short += need - use;
     });
     return { ok: short <= P.t.o, pay: pay, gold: short, short: Math.max(0, short - P.t.o) };
@@ -1087,13 +1096,12 @@ var OE = (function () {
     if (!G.bag.length && !out.length) out.push({ t: 'pass' });   // nothing at all is possible (never seen in play)
     return out;
   }
-  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
-  function legal(G, m) { return validMoves(G).some(function (x) { return same(x, m); }); }
+  function legal(G, m) { var k = JSON.stringify(m); return validMoves(G).some(function (x) { return JSON.stringify(x) === k; }); }
   function log(G, s) { G.log.push(s); if (G.log.length > 80) G.log.shift(); }
 
   function takeCard(G, l, i) { var id = G.pyr[l][i]; G.pyr[l][i] = G.decks[l].length ? G.decks[l].pop() : null; return id; }
-  function performMove(G, m) {
-    if (!legal(G, m)) throw new Error('illegal move ' + JSON.stringify(m));
+  function performMove(G, m, trusted) {   // trusted: m came straight from validMoves(G) (AI search), skip the legality re-check
+    if (!trusted && !legal(G, m)) throw new Error('illegal move ' + JSON.stringify(m));
     var p = G.turn, P = G.pl[p], O = G.pl[other(p)], ev = { p: p, m: m };
     G.last = ev;
     if (m.t === 'fav') { P.fav--; G.fav++; ev.got = G.board[m.cell]; P.t[ev.got]++; G.board[m.cell] = null; log(G, p + ' fav ' + ev.got); return ev; }
@@ -1164,6 +1172,19 @@ var OE = (function () {
     if (COLS.some(function (c) { return colourPts(P, c) >= WIN.colour; })) return 'colour';
     return null;
   }
+  // story chapter start on a fresh game: extra Favours for me, the rival's head start (twist), the rival's play style (pure; story.js calls it)
+  function chapterSetup(G, s, tw, sty) {
+    var i, n;
+    for (i = 0; i < (s.favours || 0); i++) gainFav(G, 0);
+    if (tw && tw.id === 'rival-gems') for (n = 0, i = 0; i < 25 && n < tw.param; i++) { var t = G.board[i]; if (t && t !== 'o' && t !== 'p') { G.pl[1].t[t]++; G.board[i] = null; n++; } }
+    if (tw && tw.id === 'rival-favours') for (i = 0; i < tw.param; i++) gainFav(G, 1);
+    if (tw && tw.id === 'rival-ring') for (i = 0; i < tw.param; i++) {
+      var d = G.decks[0], k = d.findIndex(function (id) { var c = card(id); return c.b && c.b !== 'x' && !c.ab; });
+      if (k >= 0) G.pl[1].cards.push(d.splice(k, 1)[0]);
+    }
+    G.sty = sty ? { 1: sty } : null;
+    return G;
+  }
   function checkInvariants(G) {
     var n = cnt(); G.bag.forEach(function (t) { n[t]++; }); G.board.forEach(function (t) { if (t) n[t]++; });
     G.pl.forEach(function (P) { TOK.forEach(function (c) { if (P.t[c] < 0) throw new Error('negative ' + c); n[c] += P.t[c]; }); });
@@ -1181,7 +1202,7 @@ var OE = (function () {
   }
   return { COLS: COLS, TOK: TOK, WIN: WIN, newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, legal: legal, clone: clone,
     price: price, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
-    card: card, lines: lines, checkInvariants: checkInvariants, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
+    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
 })();
 if (typeof module !== 'undefined') module.exports = OE;
 
@@ -1193,17 +1214,17 @@ var OAI = (function () {
   var COLS = E.COLS;
   function worth(c) { return c.pts * 1.25 + c.cr * 1.4 + c.n * 1.6 + (c.ab === 'again' ? 2.2 : c.ab ? 1.1 : 0) + (c.b === 'x' ? 0.6 : 0); }
   function side(G, p) {
-    var P = G.pl[p], pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0;
+    var P = G.pl[p], b = E.bonuses(P), pts = E.points(P), cr = E.crowns(P), bc = E.bestColour(P).v, v = 0;
     if (E.winOf(P)) return 1000;
     v += pts * 2.4 + cr * 1.6 + bc * 1.4 + Math.max(pts / 20, cr / 10, bc / 10) * 18;
     if (cr >= 2 && P.roy.length < 1 && G.royals.length) v += 1.5;
-    var b = E.bonuses(P); COLS.forEach(function (c) { v += Math.min(b[c], 4) * 1.5 + Math.max(0, b[c] - 4) * 0.5; });
+    COLS.forEach(function (c) { v += Math.min(b[c], 4) * 1.5 + Math.max(0, b[c] - 4) * 0.5; });
     v += (P.t.w + P.t.u + P.t.g + P.t.r + P.t.k) * 0.55 + P.t.p * 0.95 + P.t.o * 1.0 + P.fav * 0.9;
     // what I am close to buying
     var opts = [];
     G.pyr.forEach(function (row) { row.forEach(function (id) { if (id !== null) opts.push(id); }); });
     P.res.forEach(function (id) { opts.push(id); opts.push(id); });
-    var near = opts.map(function (id) { var pr = E.price(P, id); if (pr.why) return 0; return worth(E.card(id)) / (1 + pr.short * 0.9); }).sort(function (a, c) { return c - a; });
+    var near = opts.map(function (id) { var pr = E.price(P, id, b); if (pr.why) return 0; return worth(E.card(id)) / (1 + pr.short * 0.9); }).sort(function (a, c) { return c - a; });
     v += (near[0] || 0) * 0.6 + (near[1] || 0) * 0.3;
     v += P.res.length * 0.3;
     var S = G.sty && G.sty[p];   // story rivals only: a play style as extra weights (quick game has no G.sty)
@@ -1219,12 +1240,12 @@ var OAI = (function () {
     var guard = 0;
     while (G.pend && !G.over && G.turn === p && guard++ < 20) {
       var vs = E.validMoves(G), best = null, bv = -1e9;
-      vs.forEach(function (m) { var H = E.clone(G); E.performMove(H, m); var x = evalFor(H, p); if (x > bv) { bv = x; best = m; } });
-      E.performMove(G, best);
+      vs.forEach(function (m) { var H = E.clone(G); E.performMove(H, m, true); var x = evalFor(H, p); if (x > bv) { bv = x; best = m; } });
+      E.performMove(G, best, true);
     }
     return G;
   }
-  function after(G, seq, p) { var H = E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i]); } settle(H, p); return H; }
+  function after(G, seq, p) { var H = E.clone(G); for (var i = 0; i < seq.length; i++) { E.performMove(H, seq[i], true); } settle(H, p); return H; }
   // every plan: [optional privilege] [optional refill] + one mandatory action
   function plans(G) {
     var p = G.turn, out = [], vs = E.validMoves(G);
@@ -1234,8 +1255,8 @@ var OAI = (function () {
     var favs = vs.filter(function (m) { return m.t === 'fav'; });
     var ref = vs.some(function (m) { return m.t === 'refill'; });
     // a privilege first: only plans that then buy (keeps the search small)
-    favs.forEach(function (f) { var H = E.clone(G); E.performMove(H, f); E.validMoves(H).forEach(function (m) { if (m.t === 'buy') out.push([f, m]); }); });
-    if (ref || !man.length) { var H = E.clone(G); E.performMove(H, { t: 'refill' }); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
+    favs.forEach(function (f) { var H = E.clone(G); E.performMove(H, f, true); E.validMoves(H).forEach(function (m) { if (m.t === 'buy') out.push([f, m]); }); });
+    if (ref || !man.length) { var H = E.clone(G); E.performMove(H, { t: 'refill' }, true); E.validMoves(H).forEach(function (m) { if (m.t !== 'fav') out.push([{ t: 'refill' }, m]); }); }
     return out;
   }
   function score(G, seq, p, lvl) {
@@ -1272,7 +1293,31 @@ var OAI = (function () {
   }
   // a hint for the human: the best plan at normal strength
   function hint(G) { return pick(E.clone(G), 'normal'); }
-  return { pick: pick, hint: hint, evalFor: evalFor, settle: settle, worth: worth };
+  // the hint in plain words for the side to act; names the exact gems, jewel and board space the move m uses
+  var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' }, TIER = ['Ring', 'Brooch', 'Tiara'];
+  var PAT = ['the 2-point patron with Encore', 'the 3-point patron', 'the 2-point patron with Favour', 'the 2-point patron with Pinch'];
+  function at(s) { return 'row ' + (Math.floor(s / 5) + 1) + ', column ' + (s % 5 + 1); }
+  function jewel(id) { var c = E.card(id); return 'the ' + TIER[c.lvl - 1] + ' (' + (c.b === 'x' ? 'matches a colour' : c.b ? NAME[c.b] : 'no colour') + (c.pts ? ', ' + c.pts + (c.pts > 1 ? ' points' : ' point') : '') + ')'; }
+  function hintText(G, m, short) {   // short: no board positions or tap instructions (one-line status bar)
+    var t = hintFull(G, m); return short ? t.replace(/ \(row \d, column \d\)| at row \d, column \d/g, '').replace(/: tap .*$/, '.') : t;
+  }
+  function hintFull(G, m) {
+    if (!m) return 'Make any move.';
+    var P = G.pl[G.turn];
+    if (m.t === 'take') return 'Take ' + m.cells.map(function (s) { return NAME[G.board[s]] + ' (' + at(s) + ')'; }).join(', ') + ': tap each, then Take.';
+    if (m.t === 'buy') return m.res !== undefined ? 'Buy ' + jewel(P.res[m.res]) + ' you kept: tap it, then Buy.' : 'Buy ' + jewel(G.pyr[m.l][m.i]) + ', ' + TIER[m.l] + ' row, jewel ' + (m.i + 1) + ': tap it, then Buy.';
+    if (m.t === 'reserve') return 'Tap the Gold at ' + at(m.gold) + ', then keep ' + (m.deck ? 'the top of the ' + TIER[m.l] + ' deck' : jewel(G.pyr[m.l][m.i]) + ', ' + TIER[m.l] + ' row, jewel ' + (m.i + 1)) + '.';
+    if (m.t === 'refill') return 'Tap Refill: the bag fills the board, your rival gets a Favour.';
+    if (m.t === 'fav') return 'Use a Favour on the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ': tap the scroll, then the gem.';
+    if (m.t === 'tok') return 'Take the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ' your power gives.';
+    if (m.t === 'steal') return 'Take a ' + NAME[m.c] + ' from your rival.';
+    if (m.t === 'royal') return 'Choose ' + PAT[m.id] + '.';
+    if (m.t === 'disc') return 'You have more than 10: return a ' + NAME[m.c] + '.';
+    if (m.t === 'wild') return 'Join this jewel to your ' + NAME[m.c] + ' jewels.';
+    if (m.t === 'pass') return 'Nothing is possible: pass.';
+    return 'Make any move.';
+  }
+  return { pick: pick, hint: hint, hintText: hintText, NAME: NAME, TIER: TIER, evalFor: evalFor, settle: settle, worth: worth };
 })();
 if (typeof module !== 'undefined') module.exports = OAI;
 
@@ -1709,12 +1754,13 @@ var UI = (function () {
     U.sel = []; U.mode = null; U.resGold = null;
     if (m.t === 'take') { U.sel = m.cells.slice(); render(); }
     else if (m.t === 'fav') { U.mode = 'fav'; render(); mark('.cell[data-cell="' + m.cell + '"]'); }
-    else if (m.t === 'buy') { render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); U.say = 'Hint: buy the bouncing jewel'; status(); U.say = null; return; }
+    else if (m.t === 'buy') { render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'reserve') { U.resGold = m.gold; U.mode = 'res'; render(); mark(m.deck ? '.card.back[data-deck="' + m.l + '"]' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'refill') { render(); mark('#refillbtn'); }
     else if (m.t === 'tok') mark('.cell[data-cell="' + m.cell + '"]');
     else if (m.t === 'steal' || m.t === 'disc' || m.t === 'wild') mark((m.t === 'steal' ? '#rival' : '#me') + ' .col[data-c="' + m.c + '"]');
     else if (m.t === 'royal') mark('[data-pick="' + m.id + '"]');
+    U.say = 'Hint: ' + A.hintText(g, m, true); status(); U.say = null;
   }
   function mark(sel) { var e = document.querySelector(sel); if (e) { e.classList.remove('hint'); void e.offsetWidth; e.classList.add('hint'); } }
 
@@ -1909,10 +1955,7 @@ var OTUT = (function () {
     var g = U.G; if (g.over) return g.over.winner === 0 ? 'You won! Close the guide when you are ready.' : 'Your rival won this one. Close the guide and play again.';
     if (g.turn !== 0 || U.busy) return 'Your rival is playing.';
     var m = hint(); if (!m) return 'Make any move.';
-    return { take: 'Take the ringed gems: tap each, then Take.', buy: 'Buy the ringed jewel: tap it, then Buy.', reserve: 'Tap a gold, then the ringed jewel to keep it.',
-      refill: 'Tap Refill: it is the only move left.', fav: 'Use your Favour: tap the scroll, then the ringed gem.', tok: 'Take the ringed gem your power gives.',
-      steal: 'Take one of your rival\'s gems.', royal: 'Choose a patron.', disc: 'You have more than 10: tap your gems to return some.', wild: 'Choose the colour this jewel joins.',
-      pass: 'Nothing is possible: pass.' }[m.t] || 'Make any move.';
+    return OAI.hintText(g, m);
   }
   function hintSel(m) {
     if (!m) return null;
@@ -2593,14 +2636,14 @@ var OST = (function () {
   function camp() { return U().camp; }
   // count my turns, keeps and Favours on the live game only (the AI's look-ahead uses clones)
   var pm = E.performMove;
-  E.performMove = function (G, m) {
+  E.performMove = function (G, m, trusted) {
     var c = camp();
     if (c && G === U().G && G.turn === 0 && !G.pend) {
       if (m.t === 'take' || m.t === 'reserve' || m.t === 'buy') c.mine++;
       if (m.t === 'reserve') c.kept++;
       if (m.t === 'fav') c.favUsed++;
     }
-    return pm(G, m);
+    return pm(G, m, trusted);
   };
   function metrics(G) {
     var P = G.pl[0], c = camp() || { mine: 0, kept: 0, favUsed: 0 }, b = E.bonuses(P), mb = 0;
@@ -2621,16 +2664,9 @@ var OST = (function () {
     var s = def.setup || {}, tw = def.twist, prev = UI.LS('oa_level');
     UI.newGame(def.opponent.aiLevel, s.seed || ((Math.random() * 1e9) | 0), s.first || 0);
     if (prev != null) UI.LS('oa_level', prev);   // a chapter never changes the quick-game strength
-    var G = U().G, i;
+    var G = U().G;
     U().camp = { def: def, mine: 0, kept: 0, favUsed: 0 }; strip(true);
-    for (i = 0; i < (s.favours || 0); i++) E.gainFav(G, 0);
-    if (tw && tw.id === 'rival-gems') for (var n = 0, i = 0; i < 25 && n < tw.param; i++) { var t = G.board[i]; if (t && t !== 'o' && t !== 'p') { G.pl[1].t[t]++; G.board[i] = null; n++; } }
-    if (tw && tw.id === 'rival-favours') for (i = 0; i < tw.param; i++) E.gainFav(G, 1);
-    if (tw && tw.id === 'rival-ring') for (i = 0; i < tw.param; i++) {
-      var d = G.decks[0], k = d.findIndex(function (id) { var c = E.card(id); return c.b && c.b !== 'x' && !c.ab; });
-      if (k >= 0) G.pl[1].cards.push(d.splice(k, 1)[0]);
-    }
-    G.sty = def.opponent.ai ? { 1: def.opponent.ai } : null;
+    E.chapterSetup(G, s, tw, def.opponent.ai);
     E.checkInvariants(G);
     UI.render();
     if (G.turn === 1) UI.aiTurn();

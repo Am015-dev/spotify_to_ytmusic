@@ -382,12 +382,13 @@ var UI = (function () {
     U.sel = []; U.mode = null; U.resGold = null;
     if (m.t === 'take') { U.sel = m.cells.slice(); render(); }
     else if (m.t === 'fav') { U.mode = 'fav'; render(); mark('.cell[data-cell="' + m.cell + '"]'); }
-    else if (m.t === 'buy') { render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); U.say = 'Hint: buy the bouncing jewel'; status(); U.say = null; return; }
+    else if (m.t === 'buy') { render(); if (m.res !== undefined) mark('#resbtn'); else mark('.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'reserve') { U.resGold = m.gold; U.mode = 'res'; render(); mark(m.deck ? '.card.back[data-deck="' + m.l + '"]' : '.card[data-l="' + m.l + '"][data-i="' + m.i + '"]'); }
     else if (m.t === 'refill') { render(); mark('#refillbtn'); }
     else if (m.t === 'tok') mark('.cell[data-cell="' + m.cell + '"]');
     else if (m.t === 'steal' || m.t === 'disc' || m.t === 'wild') mark((m.t === 'steal' ? '#rival' : '#me') + ' .col[data-c="' + m.c + '"]');
     else if (m.t === 'royal') mark('[data-pick="' + m.id + '"]');
+    U.say = 'Hint: ' + A.hintText(g, m, true); status(); U.say = null;
   }
   function mark(sel) { var e = document.querySelector(sel); if (e) { e.classList.remove('hint'); void e.offsetWidth; e.classList.add('hint'); } }
 
