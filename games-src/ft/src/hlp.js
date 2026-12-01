@@ -165,10 +165,18 @@ function hlpSuggest(){if(hlpBusy())return null;const hp=me();const m=hlpAdvice()
   
   const why=hlpWhy(m,hp);const tg=()=>hlpEl(m)||(G.act&&G.act.tile!=null&&(m.act==='tribe'||m.act==='tile')?tileEl(G.act.tile):null);   // no button for it: point at the tile being played
   if(!why||!tg())return null;
+  HPV=m.act==='start'&&HPL.plan&&HPL.plan.o.path[0]===m.tile?{k:hlpKey(),s:m.tile,o:HPL.plan.o}:null;hlpBand();if(typeof f3Draw==='function')f3Draw();hlpMark(tg());
   return {why,key:JSON.stringify(m),target:tg,from:null}}
+// the lift hint's route preview (start ring, numbered drops, line, pulsing end); cleared on dismiss or any other move
+let HPV=null;
+// the hint's target (bid spot, take tile, sell button, goods) gets a glowing ring until the hint is dismissed
+function hlpMark(el){document.querySelectorAll('.hlptgt').forEach(x=>x.classList.remove('hlptgt'));if(el)el.classList.add('hlptgt')}
+function hlpPreview(){if(!HPV||!G||HPV.k!==hlpKey())return false;const o=HPV.o;f3Route(o.s!=null?o.s:HPV.s,o.path.slice(1),o.e);return true}
+// phone: the hint bubble sits in the band above the board, never over a tile
+function hlpBand(){const s=document.getElementById('seats'),g=document.getElementById('grid');if(!s||!g)return;const t=s.getBoundingClientRect().bottom+4;document.documentElement.style.setProperty('--hbt',t+'px');document.documentElement.style.setProperty('--hbh',Math.max(60,g.getBoundingClientRect().top-4-t)+'px')}
 // asked for during a walk: the ending that takes the most people (ties: the most valuable tile)
 function hlpWalk(){try{if(typeof f3Mine!=='function'||!f3Mine()||!hlpAdvice())return null;const o=HPL.plan.o;o.ps=o.path.join('>');const ends=f3Ends()[o.e]||[];const opts=[o].concat(f3Opts(ends).filter(x=>x.ps!==o.ps)).slice(0,4);
-  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o,opts);   // draw the numbered path the advice walks
+  if(!(F3.plan&&F3.plan.key===f3Key()&&F3.plan.o.ps===o.ps))f3Plan(o);   // draw the numbered path the advice walks
   const pl=F3.plan;if(!pl||pl.o.ps!==o.ps)return null;const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];
   return {why:'Follow the numbered path, end on the '+TSHORT[G.board[pl.e].k]+' to take '+pl.n+' '+nm+': '+HTAIL[pl.c]+' Then confirm.',key:'walk'+pl.e+pl.c,target:()=>tileEl(pl.e),from:null}}catch(e){return null}}
 // ---------------------------------------------------------------- wiring
@@ -181,7 +189,7 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sw=Date.now()},true);
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
-  document.addEventListener('pointerup',()=>setTimeout(()=>{if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
-function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
+  document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
+function hlpAfter(){hlpInit();hlpBand();if(HPV&&G&&G.move&&HPV.k!==hlpKey()){const v=HPV;HPV=null;if(G.move.path.length===1&&G.move.path[0]===v.s&&typeof f3Mine==='function'&&f3Mine())setTimeout(()=>{if(f3Mine()&&!F3.plan)f3Plan(v.o)},0)}if(typeof GXH==='undefined')return;const ph=hlpPhase();if(ph==='lift')hlpAdvice();   // the plan made at the lift is what the drops follow
   GXH.phase(ph)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hlpInit);else hlpInit();
