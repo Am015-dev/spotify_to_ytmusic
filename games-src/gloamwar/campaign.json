@@ -200,7 +200,12 @@
      "id": "f-c01",
      "text": "Feature: Action dice, The Company"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 36
+   }
   },
   {
    "id": "c02",
@@ -309,7 +314,12 @@
      "id": "f-c02",
      "text": "Feature: Armies"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 76
+   }
   },
   {
    "id": "c03",
@@ -428,7 +438,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 34
+   }
   },
   {
    "id": "c04",
@@ -535,7 +550,12 @@
      "id": "f-c04",
      "text": "Feature: Cards"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 76
+   }
   },
   {
    "id": "c05",
@@ -572,12 +592,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 2,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Hearthlands and Deepforge Clans to war by the end of turn 2.",
+    "text": "Bring Hearthlands and Deepforge Clans to war by the end of turn 11.",
     "k": "war",
     "nats": [
      "hl",
@@ -655,7 +675,12 @@
      "id": "f-c05",
      "text": "Feature: Nations"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 95
+   }
   },
   {
    "id": "c06",
@@ -806,7 +831,12 @@
      "id": "f-c06",
      "text": "Feature: Mustering"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 139
+   }
   },
   {
    "id": "c07",
@@ -923,7 +953,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 161
+   }
   },
   {
    "id": "c08",
@@ -1034,7 +1069,12 @@
      "id": "f-c08",
      "text": "Feature: Heroes on the map"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 52
+   }
   },
   {
    "id": "c09",
@@ -1197,7 +1237,12 @@
      "id": "f-c09",
      "text": "Feature: Sieges"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 141
+   }
   },
   {
    "id": "c10",
@@ -1296,7 +1341,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 32
+   }
   },
   {
    "id": "c11",
@@ -1398,7 +1448,12 @@
      "id": "f-c11",
      "text": "Feature: The hunt"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 41
+   }
   },
   {
    "id": "c12",
@@ -1505,7 +1560,12 @@
      "id": "f-c12",
      "text": "Feature: Lamps"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 69
+   }
   },
   {
    "id": "c13",
@@ -1600,7 +1660,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 48
+   }
   },
   {
    "id": "c14",
@@ -1749,7 +1814,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 55
+   }
   },
   {
    "id": "c15",
@@ -1871,7 +1941,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 30
+   }
   },
   {
    "id": "c49",
@@ -1881,9 +1956,8 @@
    "theatre": "Deepforge",
    "regions": [
     "kellcrag",
-    "redheath",
-    "hammerdeep",
-    "ironreach"
+    "ironreach",
+    "hammerdeep"
    ],
    "intro": [
     {
@@ -1910,12 +1984,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 15,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Hammerdeep and Ironreach until the end of turn 7.",
+    "text": "Hold Hammerdeep and Ironreach until the end of turn 15.",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -1977,23 +2051,28 @@
      "put",
      "kellcrag",
      "pt",
-     5,
-     1,
+     3,
+     0,
      1
     ],
     [
      "put",
-     "redheath",
-     "sh",
-     3,
-     0,
+     "ironreach",
+     "df",
+     1,
+     1,
      0
     ]
    ],
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 545
+   }
   },
   {
    "id": "c50",
@@ -2032,12 +2111,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Lanternvale and Silverbough until the end of turn 7.",
+    "text": "Hold Lanternvale and Silverbough until the end of turn 16.",
     "k": "hold",
     "rids": [
      "lanternvale",
@@ -2109,7 +2188,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 126
+   }
   },
   {
    "id": "c51",
@@ -2147,12 +2231,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Kettlecross and Thistledown by the end of turn 7.",
+    "text": "Take 1 of Kettlecross and Thistledown by the end of turn 16.",
     "k": "take",
     "rids": [
      "kettlecross",
@@ -2211,7 +2295,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 80
+   }
   },
   {
    "id": "c52",
@@ -2250,12 +2339,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Brightwater and Oakthrone until the end of turn 7.",
+    "text": "Hold Brightwater and Oakthrone until the end of turn 14.",
     "k": "hold",
     "rids": [
      "brightwater",
@@ -2333,7 +2422,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 113
+   }
   },
   {
    "id": "c16",
@@ -2513,7 +2607,12 @@
      "id": "marshal",
      "text": "The Wraith-Marshal portrait"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 154
+   }
   },
   {
    "id": "c17",
@@ -2658,7 +2757,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 154
+   }
   },
   {
    "id": "c18",
@@ -2770,7 +2874,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 116
+   }
   },
   {
    "id": "c19",
@@ -2885,7 +2994,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 102
+   }
   },
   {
    "id": "c20",
@@ -2989,7 +3103,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 39
+   }
   },
   {
    "id": "c21",
@@ -3120,7 +3239,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 519
+   }
   },
   {
    "id": "c22",
@@ -3231,7 +3355,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 127
+   }
   },
   {
    "id": "c23",
@@ -3348,7 +3477,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 140
+   }
   },
   {
    "id": "c24",
@@ -3465,7 +3599,12 @@
      "id": "f-c24",
      "text": "Feature: The Ashen Road"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 44
+   }
   },
   {
    "id": "c25",
@@ -3502,14 +3641,14 @@
    },
    "setup": {
     "side": "G",
-    "lim": 16,
+    "lim": 3,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 6 by the end of turn 16.",
+    "text": "Push the lantern's taint to 7 by the end of turn 3.",
     "k": "taint",
-    "n": 6
+    "n": 7
    },
    "twist": null,
    "hints": false,
@@ -3563,7 +3702,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 19
+   }
   },
   {
    "id": "c26",
@@ -3679,7 +3823,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.5,
+    "games": 20,
+    "moves": 103
+   }
   },
   {
    "id": "c27",
@@ -3690,7 +3839,8 @@
    "regions": [
     "quarryglen",
     "crossing",
-    "marrowmere"
+    "marrowmere",
+    "citadel"
    ],
    "intro": [
     {
@@ -3699,13 +3849,13 @@
     },
     {
      "who": "kestrel",
-     "text": "Drive it out before it grows."
+     "text": "Hold the Crossing and the Citadel."
     }
    ],
    "outro": [
     {
      "who": "darian",
-     "text": "Quarryglen is empty. The line holds."
+     "text": "They broke on the line."
     }
    ],
    "opponent": {
@@ -3717,14 +3867,17 @@
    },
    "setup": {
     "side": "D",
-    "lim": 3,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Quarryglen by the end of turn 3.",
-    "k": "clear",
-    "rid": "quarryglen"
+    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 16.",
+    "k": "hold",
+    "rids": [
+     "crossing",
+     "citadel"
+    ]
    },
    "twist": null,
    "hints": false,
@@ -3736,19 +3889,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
-     "test": {
-      "k": "spare",
-      "op": ">=",
-      "v": 2
-     }
-    },
-    {
-     "text": "Keep 75% of your troops",
+     "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
-      "v": 75
+      "v": 80
+     }
+    },
+    {
+     "text": "Keep every troop",
+     "test": {
+      "k": "keep",
+      "op": ">=",
+      "v": 100
      }
     }
    ],
@@ -3756,7 +3909,7 @@
     "aiLevel": "easy",
     "twist": null,
     "maxStars": 2,
-    "text": "The rival plays gentler and you get 2 more turns"
+    "text": "The rival plays gentler and you get 1 turn less to hold"
    },
    "ops": [
     [
@@ -3799,7 +3952,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 155
+   }
   },
   {
    "id": "c28",
@@ -3899,7 +4057,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 99
+   }
   },
   {
    "id": "c29",
@@ -4008,7 +4171,12 @@
      "Seawatch gets 2 more troops in Act 3."
     ]
    },
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 40
+   }
   },
   {
    "id": "c30",
@@ -4159,7 +4327,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 193
+   }
   },
   {
    "id": "c31",
@@ -4178,13 +4351,13 @@
     },
     {
      "who": "voice",
-     "text": "Let one fall. Hunt them on the road."
+     "text": "Let two fall. Hunt them hard."
     }
    ],
    "outro": [
     {
      "who": "voice",
-     "text": "One less light in the dark."
+     "text": "Two less lights in the dark."
     }
    ],
    "opponent": {
@@ -4201,9 +4374,9 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Strike down 1 companion by the end of turn 16.",
+    "text": "Strike down 2 companions by the end of turn 16.",
     "k": "kill",
-    "n": 1
+    "n": 2
    },
    "twist": null,
    "hints": false,
@@ -4257,7 +4430,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.75,
+    "games": 20,
+    "moves": 20
+   }
   },
   {
    "id": "c53",
@@ -4296,12 +4474,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 15,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Lampfield and Aurel Citadel until the end of turn 9.",
+    "text": "Hold Lampfield and Aurel Citadel until the end of turn 15.",
     "k": "hold",
     "rids": [
      "lampfield",
@@ -4379,7 +4557,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 142
+   }
   },
   {
    "id": "c54",
@@ -4417,12 +4600,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take South Brassmoor by the end of turn 9.",
+    "text": "Take South Brassmoor by the end of turn 16.",
     "k": "take",
     "rids": [
      "sbrass"
@@ -4493,7 +4676,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 159
+   }
   },
   {
    "id": "c55",
@@ -4532,12 +4720,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 15,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Corvel Tower and North Brassmoor until the end of turn 9.",
+    "text": "Hold Corvel Tower and North Brassmoor until the end of turn 15.",
     "k": "hold",
     "rids": [
      "corvel",
@@ -4615,7 +4803,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 367
+   }
   },
   {
    "id": "c56",
@@ -4654,12 +4847,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Hallowmead and Windmere until the end of turn 9.",
+    "text": "Hold Hallowmead and Windmere until the end of turn 11.",
     "k": "hold",
     "rids": [
      "hallowmead",
@@ -4731,7 +4924,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 108
+   }
   },
   {
    "id": "c32",
@@ -4913,7 +5111,12 @@
      "id": "vael",
      "text": "Vael the Brass Magus portrait"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 121
+   }
   },
   {
    "id": "c33",
@@ -5044,7 +5247,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 82
+   }
   },
   {
    "id": "c34",
@@ -5158,7 +5366,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 65
+   }
   },
   {
    "id": "c35",
@@ -5274,7 +5487,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 95
+   }
   },
   {
    "id": "c36",
@@ -5396,7 +5614,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.75,
+    "games": 20,
+    "moves": 142
+   }
   },
   {
    "id": "c37",
@@ -5529,7 +5752,12 @@
      "Silverbough gets 2 elites for the Gallowmere push."
     ]
    },
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.35,
+    "games": 20,
+    "moves": 74
+   }
   },
   {
    "id": "c38",
@@ -5651,7 +5879,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.85,
+    "games": 20,
+    "moves": 140
+   }
   },
   {
    "id": "c39",
@@ -5787,7 +6020,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 129
+   }
   },
   {
    "id": "c40",
@@ -5824,12 +6062,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 3 by the end of turn 10.",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 16.",
     "k": "road",
     "n": 3
    },
@@ -5896,7 +6134,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 32
+   }
   },
   {
    "id": "c41",
@@ -5933,12 +6176,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 14,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 9 by the end of turn 14.",
+    "text": "Push the lantern's taint to 9 by the end of turn 16.",
     "k": "taint",
     "n": 9
    },
@@ -5994,7 +6237,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 33
+   }
   },
   {
    "id": "c42",
@@ -6126,7 +6374,12 @@
      "The Citadel gets 2 elites in the last fight."
     ]
    },
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.55,
+    "games": 20,
+    "moves": 120
+   }
   },
   {
    "id": "c43",
@@ -6145,7 +6398,7 @@
     },
     {
      "who": "orrin",
-     "text": "Keep the taint under nine. Breathe."
+     "text": "Keep the taint under eleven. Breathe."
     }
    ],
    "outro": [
@@ -6163,14 +6416,14 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 7,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 9 until the end of turn 16.",
+    "text": "Keep the taint below 11 until the end of turn 7.",
     "k": "safe",
-    "n": 9
+    "n": 11
    },
    "twist": null,
    "hints": false,
@@ -6190,11 +6443,11 @@
      }
     },
     {
-     "text": "Taint 7 or less",
+     "text": "Taint 5 or less",
      "test": {
       "k": "taint",
       "op": "<=",
-      "v": 7
+      "v": 5
      }
     }
    ],
@@ -6212,7 +6465,7 @@
     ],
     [
      "taint",
-     5
+     3
     ],
     [
      "pol",
@@ -6224,7 +6477,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.4,
+    "games": 20,
+    "moves": 47
+   }
   },
   {
    "id": "c44",
@@ -6361,7 +6619,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.65,
+    "games": 20,
+    "moves": 93
+   }
   },
   {
    "id": "c45",
@@ -6500,7 +6763,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 460
+   }
   },
   {
    "id": "c46",
@@ -6537,12 +6805,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 3 by the end of turn 10.",
+    "text": "Climb the Ashen Road to step 3 by the end of turn 16.",
     "k": "road",
     "n": 3
    },
@@ -6609,7 +6877,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 92
+   }
   },
   {
    "id": "c47",
@@ -6645,12 +6918,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 4 by the end of turn 10.",
+    "text": "Climb the Ashen Road to step 4 by the end of turn 16.",
     "k": "road",
     "n": 4
    },
@@ -6717,7 +6990,12 @@
    ],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 28
+   }
   },
   {
    "id": "c57",
@@ -6756,12 +7034,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Saltfang by the end of turn 11.",
+    "text": "Take Saltfang by the end of turn 16.",
     "k": "take",
     "rids": [
      "saltfang"
@@ -6832,7 +7110,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.8,
+    "games": 20,
+    "moves": 56
+   }
   },
   {
    "id": "c58",
@@ -6872,12 +7155,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Ashfields by the end of turn 11.",
+    "text": "Take Ashfields by the end of turn 16.",
     "k": "take",
     "rids": [
      "ashfields"
@@ -6954,7 +7237,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.7,
+    "games": 20,
+    "moves": 154
+   }
   },
   {
    "id": "c59",
@@ -6993,12 +7281,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Gallowmere and Blackgate until the end of turn 11.",
+    "text": "Hold Gallowmere and Blackgate until the end of turn 16.",
     "k": "hold",
     "rids": [
      "gallowmere",
@@ -7076,7 +7364,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.6,
+    "games": 20,
+    "moves": 165
+   }
   },
   {
    "id": "c60",
@@ -7115,12 +7408,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 12,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 11.",
+    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 12.",
     "k": "hold",
     "rids": [
      "crossing",
@@ -7192,7 +7485,12 @@
    "ifs": [],
    "feat": [],
    "choice": null,
-   "unlock": []
+   "unlock": [],
+   "bal": {
+    "p": 0.45,
+    "games": 20,
+    "moves": 117
+   }
   },
   {
    "id": "c48",
@@ -7201,7 +7499,7 @@
    "boss": true,
    "theatre": "the Pale Throne",
    "regions": [
-    "scorchford"
+    "aldertor"
    ],
    "intro": [
     {
@@ -7238,18 +7536,18 @@
    },
    "setup": {
     "side": "D",
-    "lim": 12,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Ashen Road to step 5 by the end of turn 12.",
+    "text": "Climb the Ashen Road to step 5 by the end of turn 16.",
     "k": "road",
     "n": 5
    },
    "twist": {
     "id": "king",
-    "text": "The Marshal and the Voice are both in play. The lantern starts at taint 6."
+    "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
    },
    "hints": false,
    "stars": [
@@ -7268,11 +7566,11 @@
      }
     },
     {
-     "text": "Taint 8 or less",
+     "text": "Taint 4 or less",
      "test": {
       "k": "taint",
       "op": "<=",
-      "v": 8
+      "v": 4
      }
     }
    ],
@@ -7280,7 +7578,7 @@
     "aiLevel": "normal",
     "twist": {
      "id": "king",
-     "text": "The Marshal and the Voice are both in play. The lantern starts at taint 6."
+     "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
     },
     "maxStars": 2,
     "text": "The rival plays gentler and you get 2 more turns"
@@ -7288,12 +7586,12 @@
    "ops": [
     [
      "comp",
-     "scorchford",
+     "aldertor",
      0
     ],
     [
      "taint",
-     6
+     2
     ],
     [
      "pol",
@@ -7318,7 +7616,7 @@
      "a": [
       [
        "taint",
-       5
+       1
       ]
      ],
      "b": [
@@ -7341,7 +7639,12 @@
      "id": "king",
      "text": "The Ashen King portrait"
     }
-   ]
+   ],
+   "bal": {
+    "p": 0.5,
+    "games": 20,
+    "moves": 38
+   }
   }
  ]
 }
