@@ -1,0 +1,30 @@
+{
+ "bg": [
+  [
+   "art/wd-title-phone.webp",
+   "#start.ov"
+  ],
+  [
+   "art/wd-end-win.webp",
+   "#rs.ov"
+  ]
+ ],
+ "imgs": [],
+ "canvasSprites": {
+  "CANVAS(sprite-cache)": 3018,
+  "IMG:7082:APan4+ntgP8HgjMvFMTnvmQAAAAASUVORK5CYII=": 11
+ },
+ "canvasEmoji": [],
+ "domTiles": {
+  "84": 1,
+  "85": 1,
+  "96": 2,
+  "99": 2,
+  "112": 1,
+  "123": 1
+ },
+ "emoji": {},
+ "requests": [],
+ "pageerrors": [],
+ "failed": []
+}

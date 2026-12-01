@@ -28,6 +28,8 @@ document.addEventListener('pointerdown',()=>{if(audioInit()&&SND.ctx.state==='su
 document.addEventListener('keydown',()=>{if(audioInit()&&SND.ctx.state==='suspended')SND.ctx.resume()},{capture:true});
 // samples share the synth's AudioContext (created on the first gesture); GA stays silent without Web Audio (jsdom) and never throws
 const HAS_GA=typeof GA!=='undefined'&&typeof GA_DATA!=='undefined';
+// Journey areas 2-3 loop slots: the repo's free tracks under new names (media.js picks them by area)
+if(HAS_GA&&GA_DATA.music)Object.assign(GA_DATA.music,{'kiln-a':'url:music/fight-b.mp3','kiln-b':'url:music/fight-a.mp3','prism-a':'url:music/tavern-b.mp3','prism-b':'url:music/main-b.mp3'});
 if(HAS_GA){GA.init({sfx:GA_DATA.sfx,music:GA_DATA.music,key:'sgz',ctx:()=>{audioInit();return SND.ctx}});GA.setSfx(SND.on);GA.setMusic(SND.music)}
 // the recorded music takes over unless Web Audio is missing or its track failed to decode
 function gaMusicOk(){if(!HAS_GA)return false;const st=GA.state();return !!GA.playing()||(st.audio&&(st.failed||[]).indexOf('main-a')<0)}

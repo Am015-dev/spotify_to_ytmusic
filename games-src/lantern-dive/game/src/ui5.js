@@ -276,7 +276,13 @@ function applyPhone() {
   if (q) ph = q[1] === '1';
   const r = document.documentElement.classList, was = r.contains('ph');
   r.toggle('ph', ph); r.toggle('ph-p', ph && w < hh); r.toggle('ph-l', ph && w >= hh);
-  placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !NET.on && UI.sv === 'setup') renderStart(); }
+  dockSync(); placePrompt(); if (was !== ph) { if (G && UI.started) render(); const st = $('#start'); if (st && !st.hidden && !NET.on && UI.sv === 'setup') renderStart(); }
+}
+// phone portrait: the window buttons (hints, jobs, log, rules, lessons) live in a bottom dock so the top bar keeps the prompt line
+function dockSync() {
+  const dk = $('#dock'), bar = $('.gx-bar'), menu = bar && bar.querySelector('[data-gx="setd"]'); if (!dk || !menu) return;
+  const R = document.documentElement, on = innerHeight >= 600 && R.classList.contains('ph-p'); R.classList.toggle('dk', on);
+  ['#hintstog', '[data-gx="jobd"]', '[data-gx="logd"]', '[data-gx="rulesd"]', '#qslot'].forEach(s => { const b = $(s); if (b) { if (on) dk.appendChild(b); else bar.insertBefore(b, menu); } });
 }
 function relayout() { applyPhone(); if (G && UI.started) render(); if (typeof pxResize === 'function') { try { pxResize(true); } catch (e) { } } }
 // ---------- boot ----------

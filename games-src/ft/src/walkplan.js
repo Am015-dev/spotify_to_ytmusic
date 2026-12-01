@@ -4,33 +4,49 @@
 const F3={opts:null,plan:null,ends:null,key:'',warned:'',turn:-1,playing:false};
 const f3Mine=()=>!!G&&!G.over&&!online()&&G.phase==='turn'&&G.step==='move'&&!!G.move&&!G.q&&!UI.pendDj&&!UI.pendItem&&!G.tut&&!(typeof gdStep==='function'&&gdStep())&&!!me()&&G.cur===me().i&&G.move.hand.length>=2;
 const f3Key=()=>G&&G.move?G.turn+'|'+G.round+'|'+G.move.path.join(','):'';
-// every ending still reachable from the walk so far: {e,c,n,path} (same counting as the computer's outcomes())
+// every ending still reachable from the walk so far: {e,c,n,rem,rv,path} (same counting as the computer's outcomes()).
+// n = people of colour c on the end tile after the last drop; rem = people of other colours left there (0 = the tile is claimed);
+// rv = revisits (fewer = an easier path to follow). Per ending and colour the 3 best paths: most taken, fewest left, fewest revisits.
 function f3Outs(){const mv=G.move;if(!mv)return[];const hc=handCounts(mv.hand);const res={};const path=mv.path.slice();const visits={};let nodes=0;
-  const rec=(at,prev,left)=>{if(nodes++>20000)return;for(const nx of ADJ(at)){if(nx===prev||G.board[nx].block)continue;path.push(nx);
-      if(left===1){const had=G.board[nx].m;for(const c in hc){const pre=had.filter(x=>x===c).length;const extra=Math.min(visits[nx]||0,hc[c]-1);if(pre||extra){const n=pre+extra+1;const key=nx+'|'+c;const ps=path.join('>');const arr=res[key]||(res[key]=[]);if(!arr.some(x=>x.ps===ps)){arr.push({e:nx,c,n,path:path.slice(),ps});if(arr.length>3){arr.sort((a,b)=>b.n-a.n);arr.pop()}}}}}
+  const better=(a,b)=>b.n-a.n||a.rem-b.rem||a.rv-b.rv;
+  const rec=(at,prev,left)=>{if(nodes++>60000)return;for(const nx of ADJ(at)){if(nx===prev||G.board[nx].block)continue;path.push(nx);
+      if(left===1){const had=G.board[nx].m;const vb=visits[nx]||0;for(const c in hc){const pre=had.filter(x=>x===c).length;const extra=Math.min(vb,hc[c]-1);if(pre||extra){const n=pre+extra+1;const rem=had.length-pre+vb-extra;const rv=path.length-new Set(path).size;const key=nx+'|'+c;const ps=path.join('>');const arr=res[key]||(res[key]=[]);if(!arr.some(x=>x.ps===ps)){arr.push({e:nx,c,n,rem,rv,path:path.slice(),ps});arr.sort(better);if(arr.length>3)arr.pop()}}}}
       else{visits[nx]=(visits[nx]||0)+1;rec(nx,at,left-1);visits[nx]--}path.pop()}};
   rec(mv.at,mv.prev,mv.hand.length);return [].concat(...Object.values(res))}
+// what an ending is worth: the computer's own evaluation (ai.js evalOutcome) without its random noise, with the exact leftover
+function f3Val(o){return evalOutcome(Object.assign({},P(G.cur),{__nz:0}),Object.assign({s:G.move.start},o),o.rem)}
+// every ending, best first (value, then people taken, then the simpler path)
+function f3Ranked(){const k=f3Key();if(F3.rk===k&&F3.ranked)return F3.ranked;F3.rk=k;const L=f3Outs();for(const o of L)o.v=f3Val(o);L.sort((a,b)=>b.v-a.v||b.n-a.n||a.rv-b.rv);return F3.ranked=L}
+// the best ending whose drops the rules really accept (checked on a copy)
+function f3Best(){for(const o of f3Ranked()){if(o.steps===undefined)o.steps=f3Try(o,false)||f3Try(o,true);if(o.steps)return o}return null}
+// the advice sentence: same tile, number and tribe as the button and the numbered drops
+function f3HintText(o){const nm=o.n>1?MPLUR[o.c]:MNAME[o.c];const k=G.board[o.e].k;const tn=typeof TSHORT!=='undefined'?TSHORT[k]:TILEDEF[k].n;const k0=G.move?G.move.path.length:0;const rest=o.path.slice(k0);const again=rest.slice(0,-1).indexOf(o.e);
+  return 'Follow drops 1 to '+rest.length+', end on the '+tn+' to take '+o.n+' '+nm+(o.rem===0&&owner(G.board[o.e])==null?' and claim it':'')+(again>=0?' (drop '+(again+1)+' adds one there first)':'')+'.'+(typeof HTAIL!=='undefined'?' '+HTAIL[o.c]:'')+' Then tap ✓.'}
 // try the path on a copy: returns the legal step moves, or null
 function f3Try(o,wantFirst){const snap=JSON.stringify(G);const sim=UI.sim;UI.sim=1;const steps=[];let ok=false;
   try{let k=0;while(G.move&&k++<40){const vm=validMoves(G.cur).filter(m=>m.act==='step');const nx=o.path[G.move.path.length];const here=vm.filter(m=>m.tile===nx);if(!here.length)break;
       const last=G.move.hand.length===1;const cnt=G.move.hand.filter(x=>x===o.c).length;let m;
       if(last)m=here.find(x=>x.c===o.c);else if(nx===o.e&&cnt>1)m=here.find(x=>x.c===o.c)||here[0];else m=wantFirst?(here.find(x=>x.c===o.c&&cnt>1)||here[0]):(here.find(x=>x.c!==o.c)||here[0]);
       if(!m)break;const r=performMove(m,G.cur);if(!r.success)break;steps.push(m)}
-    ok=!G.move&&!!G.act&&G.act.tile===o.e&&G.act.color===o.c;if(ok)o.n=G.act.n}catch(e){ok=false}
+    ok=!G.move&&!!G.act&&G.act.tile===o.e&&G.act.color===o.c&&G.act.n===o.n&&G.board[o.e].m.length===o.rem}catch(e){ok=false}
   G=JSON.parse(snap);UI.sim=sim;return ok?steps:null}
 function f3Ends(){const k=f3Key();if(F3.key===k&&F3.ends)return F3.ends;F3.key=k;F3.ends={};if(!f3Mine())return F3.ends;
-  for(const o of f3Outs()){(F3.ends[o.e]=F3.ends[o.e]||[]).push(o)}return F3.ends}
+  for(const o of f3Ranked()){(F3.ends[o.e]=F3.ends[o.e]||[]).push(o)}return F3.ends}
 // every way to end on tile e: the best route of each colour first, then other routes, at most 4 (A-D)
-function f3Opts(list){const by={};for(const x of list)if(!by[x.c]||by[x.c].n<x.n)by[x.c]=x;const first=Object.values(by).sort((a,b)=>b.n-a.n);const rest=list.filter(x=>!first.includes(x)).sort((a,b)=>b.n-a.n);return first.concat(rest).slice(0,4)}
-function f3Plan(o,opts){const steps=f3Try(o,false)||f3Try(o,true);if(!steps){toast('That path does not work. Try another tile.');return}
+function f3Opts(list){const ok=list.filter(o=>{if(o.steps===undefined)o.steps=f3Try(o,false)||f3Try(o,true);return !!o.steps});const by={};for(const x of ok)if(!by[x.c])by[x.c]=x;const first=Object.values(by);return first.concat(ok.filter(x=>!first.includes(x))).slice(0,4)}
+function f3Plan(o,opts){const steps=o.steps||f3Try(o,false)||f3Try(o,true);if(!steps){toast('That path does not work. Try another tile.');return}
   F3.opts=opts&&opts.length>1?opts:null;F3.plan={key:f3Key(),e:o.e,c:o.c,n:o.n,steps,path:steps.map(m=>m.tile),o};render()}
 function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
 function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;const q=pl.steps.slice();
   const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}go(m);setTimeout(tick,ANIM?150:0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
-function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last').forEach(x=>x.classList.remove('f3end','f3last'));
-  if(!f3Mine()||F3.playing)return;const pl=f3Live();
-  if(pl){pl.path.forEach((t,k)=>{const el=tileEl(t);if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});const le=tileEl(pl.e);if(le)le.classList.add('f3last');
+function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
+  if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
+  const pts=els.filter(Boolean).map(el=>{const r=el.getBoundingClientRect();return (r.left+r.width/2).toFixed(1)+','+(r.top+r.height/2).toFixed(1)}).join(' ');
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='f3line';sv.setAttribute('aria-hidden','true');sv.innerHTML='<defs><marker id="f3ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe45c" stroke="#3a1e00" stroke-width="1.2"/></marker></defs><polyline points="'+pts+'" fill="none" stroke="#2a1400" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/><polyline points="'+pts+'" fill="none" stroke="#ffe45c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" marker-mid="url(#f3ah)" marker-end="url(#f3ah)"/>';document.body.appendChild(sv)}
+function f3Draw(){document.querySelectorAll('#grid .f3num,#grid .f3alt,#f3line').forEach(x=>x.remove());document.querySelectorAll('#grid .f3end,#grid .f3last,#grid .f3start').forEach(x=>x.classList.remove('f3end','f3last','f3start'));
+  if(typeof hlpPreview==='function'&&hlpPreview())return;if(!f3Mine()||F3.playing)return;const pl=f3Live();
+  if(pl){f3Route(G.move.at,pl.path,pl.e);
     if(F3.opts){const at={};F3.opts.forEach((x,i)=>{if(x.ps===pl.o.ps)return;x.path.forEach(t=>{if(t!==pl.e&&!pl.path.includes(t))(at[t]=at[t]||new Set()).add(String.fromCharCode(65+i))})});
       for(const t in at){const el=tileEl(+t);if(!el)continue;const b=document.createElement('i');b.className='f3num f3alt';b.textContent=[...at[t]].join('');b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)}}
     return}
@@ -61,8 +77,7 @@ document.addEventListener('click',e=>{try{const st=typeof gdStep==='function'?gd
 
 // called from ui.js
 function f3TileTap(i){if(F3.playing)return true;try{if(f3Mine()&&!UI.chz){const ends=f3Ends()[i];const vm=validMoves(G.cur);const stepHere=vm.some(m=>m.act==='step'&&m.tile===i);
-    if(ends&&ends.length&&!stepHere){const by={};for(const x of ends)if(!by[x.c]||by[x.c].n<x.n)by[x.c]=x;const cs=Object.values(by);
-      const os=f3Opts(ends);f3Plan(os[0],os);return true}
+    if(ends&&ends.length&&!stepHere){const os=f3Opts(ends);if(os.length){f3Plan(os[0],os);return true}}
     if(stepHere){F3.plan=null;F3.opts=null}}}catch(e){console.error(e)}return false}
 function f3ActsHtml(){try{const pl=f3Live();if(pl){const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];let h='';
     if(F3.opts)h+=`<div class="arow f3opts" role="group" aria-label="Choose a path">`+F3.opts.map((x,i)=>`<button class="ab f3opt${x.ps===pl.o.ps&&x.c===pl.c?' on':''}" data-f3opt="${i}" aria-label="Path ${String.fromCharCode(65+i)}: take ${x.n} ${esc(MNAME[x.c])}"><b>${String.fromCharCode(65+i)}</b>${mdotHtml(x.c)}<small>take ${x.n}</small></button>`).join('')+`</div>`;

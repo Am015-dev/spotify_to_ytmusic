@@ -4,16 +4,26 @@ import os, re, base64
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..'))
 S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
+b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lambda f: int(re.findall(r'\d+', f)[0]))
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
-art = 'window.WD_ART=' + repr('data:image/png;base64,' + base64.b64encode(open(os.path.join(D, 'art', 'tiny-dungeon.png'), 'rb').read()).decode()) + ';\n'
-fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield'))
+# Doorkick Dungeon painted portraits (art/dk, made by art/make-dk.py), inlined as data URIs
+DKD = os.path.join(D, 'art', 'dk')
+art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}) + ';\n'
+CAD = os.path.join(D, 'art', 'cards')   # painted ability-card art (Doorkick Dungeon card set), used by ui12
+art += 'window.WD_CA=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}) + ';\n'
+MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins (Doorkick Dungeon UI set), used by ui13
+DSK = os.path.join(D, 'art', 'desk')   # PC desk backdrop: painted tavern table + stone slab (Doorkick Dungeon set, shelf-owned)
+art += 'window.WD_DESK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DSK, f)) for f in sorted(os.listdir(DSK)) if f.endswith('.webp')}) + ';\n'
+art += 'window.WD_MAP=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(MAPD, f)) for f in sorted(os.listdir(MAPD)) if f.endswith('.webp')}) + ';\n'
+fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield', 'sfx', 'feel'))
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
-       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'),
-       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css')) + '\n' + rd(os.path.join(S, 'style.css'))
-b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
+       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'),
+       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'town.js': os.path.join(S, 'town.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+# painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
+pics = ':root{' + ''.join("--wd-%s:url(data:image/webp;base64,%s);" % (n, b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css')) + '\n' + pics + rd(os.path.join(S, 'style.css'))
 fonts = ''.join("@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (n, w, b64(p)) for n, w, p in (
     ('Silkscreen', 700, os.path.join(D, 'art', 'silkscreen-700.woff2')), ('Silkscreen', 400, os.path.join(D, 'art', 'silkscreen-400.woff2')),
     ('Alegreya Sans', 400, SH('fonts/alegreya-sans-400.woff2')), ('Alegreya Sans', 700, SH('fonts/alegreya-sans-700.woff2'))))

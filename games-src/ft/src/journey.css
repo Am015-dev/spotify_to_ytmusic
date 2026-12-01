@@ -1,0 +1,43 @@
+/* ---------- The Journey: locked features are hidden until their stage; coach strip; map, camp, trophies ---------- */
+.jr-only{display:none!important}
+body.jr .jr-only{display:inline-flex!important}
+body.jr .jr-hide{display:none!important}
+body.jl-players [data-jf="players"],body.jl-djinns [data-jf="djinns"],body.jl-bid [data-jf="bid"],body.jl-tile [data-jf="tile"]{display:none!important}
+body.jl-tile #mkt,body.jl-tile #mine{visibility:hidden}
+#jcoach{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:4px 10px;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7)}
+#jcoach span{flex:1 1 12em}#jcoach em{font-style:normal;font-weight:700}
+#jcoach i{font-style:normal;flex:1 1 100%;font-weight:700}
+@media (min-width:1024px){body.jr .gx-board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"gw mkt seats" "gw mkt jc" "gw mkt line" "gw mkt ." "gw mine acts"}#jcoach{grid-area:jc}}
+@media (max-width:700px){#jcoach{font-size:12px;padding:3px 8px}#jcoach i{flex-basis:auto}}
+.jhome{flex-direction:column;align-items:stretch}
+.jclassic{display:contents}
+.jmap,.jcamp,.jtro,.jover{width:min(640px,calc(100vw - 16px));overflow:auto}
+.jmap{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--jpic);background-size:cover;background-origin:padding-box;color:var(--jink)}
+.jhead{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:center}
+.jhead h2{margin:0;color:var(--jink)}.jhead p{margin:0;font-size:12px}
+.jhead .btn,.jbank .btn,.jperk .btn,.jskins .btn{min-width:44px;min-height:44px}
+.jbank{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;margin:6px 0;font-weight:700}
+.jbank img{width:18px;height:18px;vertical-align:-3px}
+.jlock{text-align:center;font-weight:700}
+.jgrid{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:6px;margin:8px 0}
+@media (max-width:520px){.jgrid{grid-template-columns:repeat(5,minmax(44px,1fr))}}
+.jnode{min-height:52px;border-radius:12px;border:2px solid var(--jacc);background:var(--jbg);color:var(--jink);font:700 15px var(--ff-h,inherit);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:2px}
+.jnode.on{box-shadow:0 0 0 3px var(--jink)}.jnode.done{background:#fff8e6}.jnode.boss{background:var(--jacc);color:#fff}
+.jnode:disabled{opacity:.45;cursor:default;filter:grayscale(.7)}
+.jstars{display:inline-flex;gap:1px}.jstars img{width:20px;height:20px}.jstars.sm img{width:12px;height:12px}.jstars.big{justify-content:center;width:100%}.jstars.big img{width:40px;height:40px}
+.jcard{background:rgba(255,250,238,.92);border-radius:10px;padding:8px 10px;border:1px solid var(--jacc)}
+.jcard h3{margin:0 0 4px;font-size:17px}.jcard h3 small{font-size:12px;font-weight:600;display:block}
+.jgoal{font-weight:700;font-size:16px;margin:4px 0}.jnew{color:var(--jacc);font-weight:700;filter:brightness(.75);margin:4px 0}
+.jtw{margin:4px 0;padding-left:18px;font-size:13px}.jstar-rule{font-size:12px;margin:4px 0}
+.jperks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.jperk{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:8px;background:rgba(255,250,238,.9);border:1px solid #c9a46a;font-size:13px}
+.jperk.on{border:2px solid #2c9c86;background:#eafaf4}
+.jcamp h3{margin:10px 0 4px;font-size:16px}.jcamp h3 small{font-size:12px;font-weight:600}
+.jtrl{list-style:none;padding:0}.jtrl li{display:flex;align-items:center;gap:8px;font-weight:700;margin:4px 0}.jtrl img{width:28px;height:28px}
+.jskins{display:flex;flex-wrap:wrap;gap:6px}.jskins .btn.on{outline:3px solid #2c9c86}
+html[data-jsk="dunes"] #gw{box-shadow:0 0 0 4px #d9822b}html[data-jsk="salt"] #gw{box-shadow:0 0 0 4px #e9eef0}html[data-jsk="copper"] #gw{box-shadow:0 0 0 4px #b4532a}
+html[data-jsk="night"] #gw{box-shadow:0 0 0 4px #2b2a4a}html[data-jsk="lakes"] #gw{box-shadow:0 0 0 4px #2c9c86}html[data-jsk="lamp"] #gw{box-shadow:0 0 0 4px #8d4bb5}
+html[data-jsk="mirage"] #gw{box-shadow:0 0 0 4px #e2a03f}html[data-jsk="throne"] #gw{box-shadow:0 0 0 4px #c9a227}
+body.jl-bid #dock [data-w="bid"],body.jl-tile #dock [data-w="mkt"],body.jl-djinns #dock [data-w="dj"],body.jl-players #dock [data-gx="plrd"],body.jl-players #dock{display:none!important}
+body.jr .gxst-q,body.jr .gxst-chip,body.jr .menu [data-ui="story"],body.jr .menu [data-a="new"],body.jr [data-coach-entry]{display:none!important}

@@ -34,7 +34,7 @@ function actText(a, mon) {
     case 'retal': return { txt: 'Hit back ' + v };
     case 'loot': return { txt: 'Loot ' + (v <= 1 ? 'next to you' : 'range ' + v) };
     case 'infuse': return { tag: '+' + D.EL_NAME[a.e], el: a.e };
-    case 'xp': return { tag: '★' + v, xp: 1 };
+    case 'xp': return { tag: 'XP ' + v, xp: 1 };
     case 'lost': return { tag: 'LOST', lost: 1 };
     case 'summon': return { txt: 'Call ' + (D.SUMMON[a.id] ? D.SUMMON[a.id].n : D.MON[a.id] ? D.MON[a.id].n : a.id) };
     case 'selfc': return { txt: a.c === 'inv' ? 'Hide (foes lose you)' : a.c === 'str' ? 'Get Strong' : D.COND_NAME[a.c] };
@@ -350,7 +350,7 @@ async function play(evs) {
   UI.busy = false; UI.view = null; UI.actId = null; $('modc').hidden = true;
   if (CAM.fit) fitCam();
   refresh();
-  if (G.done) setTimeout(showResult, speed(700));
+  if (G.done) { var bn = WDFeel.banner(G.done.won ? 'VICTORY!' : 'DEFEAT', !G.done.won); setTimeout(showResult, speed(bn ? 1700 : 700)); }
   else if (G.ask && G.ask.h === 'sel' && evs.some(function (e) { return e.e === 'round'; })) toast('Round ' + G.round + ': pick cards');
 }
 function vf(id) { return UI.view && UI.view.m[id]; }
@@ -376,12 +376,13 @@ async function playEv(e) {
       logLine(name + ': ' + monCardText(e.type, mc));
       sfx('card'); return sleep(speed(850));
     }
-    case 'half': { f = E.fig(G, e.id); logLine(figName(f) + ' plays ' + (e.basic ? (e.h === 'top' ? 'Hit 2' : 'Move 2') : D.CARD[e.c].n + ' (' + (e.h === 'top' ? 'top' : 'bottom') + ')')); return; }
+    case 'half': { f = E.fig(G, e.id); var hc = !e.basic && D.CARD[e.c]; if (WDFeel.on()) { WDFeel.card(hc ? hc.n : (e.h === 'top' ? 'Hit 2' : 'Move 2'), e.h === 'top' ? 'top half' : 'bottom half'); sfx('card'); } logLine(figName(f) + ' plays ' + (e.basic ? (e.h === 'top' ? 'Hit 2' : 'Move 2') : D.CARD[e.c].n + ' (' + (e.h === 'top' ? 'top' : 'bottom') + ')')); return WDFeel.on() ? sleep(speed(380)) : undefined; }
     case 'move': {
       v = vf(e.id); if (!v) return;
       for (var i = 1; i < e.path.length; i++) {
         var a = toScreen(e.path[i - 1]), b = toScreen(e.path[i]), steps = UI.fast || !ANIM ? 1 : 5;
-        for (var s = 1; s <= steps; s++) { v.dxy = { x: a.x + (b.x - a.x) * s / steps, y: a.y + (b.y - a.y) * s / steps }; draw(); await sleep(speed(e.jump ? 16 : 22)); }
+        if (WDFeel.on()) steps = 8;
+        for (var s = 1; s <= steps; s++) { var q = s / steps, qe = WDFeel.on() ? WDFeel.ease(q) : q; v.dxy = { x: a.x + (b.x - a.x) * qe, y: a.y + (b.y - a.y) * qe - (WDFeel.on() ? WDFeel.hop(q) * CAM.z * 0.16 : 0) }; draw(); await sleep(speed(e.jump ? 16 : 22)); }
         v.pos = e.path[i]; v.dxy = null; sfx('step');
       }
       draw(); return;
@@ -397,34 +398,36 @@ async function playEv(e) {
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
       lab.textContent = e.nul ? 'Miss!' : (e.x2 ? 'Hit ' + e.base + ' ×2' : 'Hit ' + e.base + ' ' + mv0) + (e.sh ? ' − shield ' + e.sh : '') + ' = ' + e.dmg; mc.appendChild(lab);
       sfx(e.x2 ? 'crit' : e.nul ? 'miss' : 'hit');
-      if (!e.nul && !UI.fast) { var bd = $('board'); bd.classList.remove('shk'); void bd.offsetWidth; bd.classList.add('shk'); }
+      UI.lastCrit = !!e.x2;
+      if (!e.nul && !UI.fast && !WDFeel.on()) { var bd = $('board'); bd.classList.remove('shk'); void bd.offsetWidth; bd.classList.add('shk'); }
       if (at.team === 'h') toast(e.nul ? 'MISS: the luck card cancels the hit' : (e.x2 ? 'x2 luck card: double damage! ' : 'Luck card ' + mv0 + ': ') + e.dmg + ' damage');
       var ts = toScreen(tg.pos), as = toScreen(at.pos), ranged = E.dist(at.pos, tg.pos) > 1;
       FX.play(ranged ? 'impact' : 'slash', ts.x, ts.y, ranged ? { angle: Math.atan2(ts.y - as.y, ts.x - as.x) } : { facing: ts.x >= as.x ? 1 : -1 });
+      WDFeel.hit(ts.x, ts.y, { crit: !!e.x2, miss: !!e.nul, img: sprite(figTile(tg), figTint(tg)), big: tg.kind === 'boss' ? 1.45 : 1 });
       logLine(figName(at) + ' hits ' + figName(tg) + ': ' + e.base + ' ' + cards[0].map(function (x) { return modHTML(x).t; }).join(' ') + ' → ' + (e.nul ? 'miss' : e.dmg));
       await sleep(speed(e.x2 || e.nul ? 900 : 700));
       mc.hidden = true;
       return;
     }
-    case 'dmg': v = vf(e.id); if (v) v.hp = e.hp; float(e.id, '−' + e.n, 'dmg'); if (v) { v.flash = 1; draw(); await sleep(speed(90)); v.flash = 0; } draw(); try { GX.buzz && GX.buzz(20); } catch (x) { } return sleep(speed(150));
-    case 'heal': v = vf(e.id); if (v) v.hp = Math.min(v.max, v.hp + e.n); if (e.n > 0) { float(e.id, '+' + e.n, 'heal'); var hp = toScreen((v || E.fig(G, e.id) || {}).pos || '0,0'); FX.play('heal', hp.x, hp.y + CAM.z * 0.5, { count: 8 }); sfx('heal'); } draw(); return sleep(speed(e.n > 0 ? 300 : 0));
+    case 'dmg': v = vf(e.id); if (v) v.hp = e.hp; float(e.id, '−' + e.n, 'dmg' + (UI.lastCrit ? ' crit' : '')); UI.lastCrit = false; if (v) { v.flash = 1; draw(); await sleep(speed(90)); v.flash = 0; } draw(); try { GX.buzz && GX.buzz(20); } catch (x) { } return sleep(speed(150));
+    case 'heal': v = vf(e.id); if (v) v.hp = Math.min(v.max, v.hp + e.n); if (e.n > 0) { float(e.id, '+' + e.n, 'heal'); var hp = toScreen((v || E.fig(G, e.id) || {}).pos || '0,0'); FX.play('heal', hp.x, hp.y + CAM.z * 0.5, { count: 8 }); WDFeel.heal(hp.x, hp.y); sfx('heal'); } draw(); return sleep(speed(e.n > 0 ? 300 : 0));
     case 'cure': float(e.id, 'Cured', 'heal'); v = vf(e.id); if (v) { delete v.cond.poi; delete v.cond.wnd; } return;
-    case 'die': v = vf(e.id); float(e.id, '✝', 'info'); if (v && v.team === 'm') toast(figName(v) + ' defeated!'); sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(250));
+    case 'die': v = vf(e.id); float(e.id, 'Down', 'info'); if (v && v.pos && WDFeel.on()) { var ds = toScreen(v.pos); WDFeel.dissolve(ds.x, ds.y, sprite(figTile(v), figTint(v)), v.kind === 'boss' ? 1.45 : 1); } if (v && v.team === 'm') toast(figName(v) + ' defeated!'); sfx('die'); if (UI.view) delete UI.view.m[e.id]; draw(); logLine(figName(v || { kind: e.kind, type: e.type }) + ' is defeated.'); return sleep(speed(WDFeel.on() ? 600 : 250));
     case 'exh': if (UI.view) delete UI.view.m[e.id]; f = E.fig(G, e.id); toast(figName(f) + ' is out!'); logLine(figName(f) + ' is exhausted.'); sfx('die'); draw(); return sleep(speed(600));
     case 'cond': v = vf(e.id); if (v) v.cond[e.c] = 1; float(e.id, D.COND_NAME[e.c], 'info'); draw(); return sleep(speed(120));
     case 'immune': float(e.id, 'Immune', 'info'); return;
     case 'shield': v = vf(e.id); if (v) v.rnd.shd = (v.rnd.shd || 0) + e.v; float(e.id, 'Shield ' + e.v, 'info'); f = v || E.fig(G, e.id); if (f && f.pos) { var sp = toScreen(f.pos); FX.play('shield', sp.x, sp.y, {}); } draw(); return sleep(speed(200));
     case 'retal': v = vf(e.id); if (v) v.rnd.ret = (v.rnd.ret || 0) + e.v; float(e.id, 'Hit back ' + e.v, 'info'); return sleep(speed(150));
     case 'retal-hit': float(e.a, 'Hits back!', 'info'); return sleep(speed(200));
-    case 'infuse': case 'consume': renderBar(); if (e.e === 'consume') toast(D.EL_NAME[e.el] + ' used'); return sleep(speed(120));
-    case 'coin': float(e.id, '+' + e.n + ' coin', 'info'); sfx('coin'); return sleep(speed(150));
-    case 'treasure': float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); return sleep(speed(500));
+    case 'infuse': case 'consume': renderBar(); if (e.e === 'infuse') { var af = UI.actId && E.fig(G, UI.actId), ap = af && af.pos ? toScreen(af.pos) : null; WDFeel.infuse(e.el, ap && ap.x, ap && ap.y); sfx('infuse'); } if (e.e === 'consume') toast(D.EL_NAME[e.el] + ' used'); return sleep(speed(120));
+    case 'coin': float(e.id, '+' + e.n + ' coin', 'info'); sfx('loot'); lootPop(e.id); return sleep(speed(150));
+    case 'treasure': float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
     case 'trap': case 'haz': float(e.id, (e.e === 'trap' ? 'Trap ' : 'Brine ') + '−' + e.v, 'dmg'); sfx('hit'); return sleep(speed(200));
     case 'wound': float(e.id, 'Wound', 'dmg'); return sleep(speed(150));
     case 'block': float(e.id, 'Blocked', 'info'); logLine(figName(E.fig(G, e.id)) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' + ') + ' to ignore ' + e.n + '.'); return sleep(speed(300));
     case 'lrest': toast(figName(E.fig(G, e.id)) + ' long rests'); logLine(figName(E.fig(G, e.id)) + ' rests, loses ' + (e.lost ? D.CARD[e.lost].n : 'nothing') + '.'); return sleep(speed(300));
     case 'srest': logLine(figName(E.fig(G, e.id)) + ' short rests, loses ' + D.CARD[e.lost].n + '.'); return;
-    case 'xp': float(e.id, '+' + e.n + '★', 'info'); return sleep(speed(80));
+    case 'xp': float(e.id, '+' + e.n + ' XP', 'info'); return sleep(speed(80));
     case 'stunned': float(e.id, 'Stunned', 'info'); return sleep(speed(250));
     case 'special': toast(e.text); logLine(figName(E.fig(G, e.id)) + ': ' + e.text); return sleep(speed(600));
     case 'pers': float(e.id, 'Lasting bonus', 'info'); return;
@@ -435,12 +438,14 @@ async function playEv(e) {
     case 'over': return;
   }
 }
+function lootPop(id) { var f = vf(id) || E.fig(G, id); if (f && f.pos) { var p = toScreen(f.pos); WDFeel.loot(p.x, p.y); } }
 function refresh() { computeGlow(); renderBar(); renderOrder(); renderGoal(); renderDock(); draw(); }
 function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 1600); }
 
 // ---------- sound (our own tiny synth) ----------
 var AC = null, SOUND = true;
 function sfx(n) {
+  if (window.WDSfx) { WDSfx.play(n); return; }
   if (!SOUND) return;
   try {
     var vol = 1; try { var p = GX.pref ? GX.pref() : null; if (p) vol = (p.master == null ? 1 : p.master) * (p.sfx == null ? 1 : p.sfx); } catch (x) { }
