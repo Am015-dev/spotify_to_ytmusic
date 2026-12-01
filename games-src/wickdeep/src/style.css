@@ -765,3 +765,15 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 .itm img.art{width:28px;height:28px;display:block;margin:0 auto 1px}.itc img.art{width:20px;height:20px;margin-right:4px}
 .shopit img.art{width:48px;height:48px}.tdeck img.art{width:20px;height:20px;margin-right:3px}
 .el{width:26px;height:26px}
+/* fixall: PC hand scrolls with arrows, ability text >= 14px */
+#tray .harr{display:none}
+@media (min-width:800px){
+  #tray.hand3 .harr{display:flex;position:absolute;bottom:40%;z-index:6;width:36px;height:56px;align-items:center;justify-content:center;border-radius:10px;background:rgba(232,163,60,.95);border:2px solid #1a0f05;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.6);padding:0}
+  #tray.hand3 .harr[hidden]{display:none}
+  #tray.hand3 .harr svg{width:22px;height:22px;fill:none;stroke:#1a0f05;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  #tray.hand3 .fan{scroll-snap-type:x proximity;scroll-padding:0 40px}
+  #tray.hand3 .fan .cd.wc{scroll-snap-align:start}
+  #tray.hand3 .fan .cd.wc .aw,#tray.hand3 .fan .cd.wc .am,#tray.hand3 .fan .cd.wc .tg,#tray.playrow .cd.wc .aw,#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:14px!important}
+  #tray.hand3 .fan .cd.wc .nm{font-size:14px!important}
+  #tray.hand3 .fan .cd.wc .art{flex:0 0 calc(var(--cw) * .5)}
+}
