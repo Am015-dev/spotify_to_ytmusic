@@ -41,4 +41,5 @@ SOFTWARE.
 ## Wickdeep art
 - Board figures and tiles: Kenney Tiny Dungeon (CC0), licence in `wickdeep/art/tiny-dungeon-LICENSE.txt`.
 - Pixel font Silkscreen (SIL OFL 1.1), `wickdeep/art/OFL-silkscreen.txt`.
+- Ability-card art glyphs (`wickdeep/src/ui7.js`, 68 icons): icons made by Lorc, available on https://game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Credited in the game's Rules window.
 - Title and result backdrops (`wickdeep/art/wd-*.webp`): the owner's own Doorkick Dungeon art (`games/doorkick-dungeon/media`), resized; not third-party.
