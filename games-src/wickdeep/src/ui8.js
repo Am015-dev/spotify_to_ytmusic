@@ -81,7 +81,7 @@
   function rowsHTML(text) {
     var rows = '', tags = '';
     E.parse(text).forEach(function (a) {
-      if (a.t === 'infuse') { tags += '<span class="tg tel" style="--ec:' + ELC[a.e] + '"><i></i>makes ' + esc(D.EL_NAME[a.e]) + '</span>'; return; }
+      if (a.t === 'infuse') { tags += '<span class="tg tmk" style="--ec:' + ELC[a.e] + '"><i></i>makes ' + esc(D.EL_NAME[a.e]) + '</span>'; return; }
       if (a.t === 'xp') { tags += '<span class="tg xp">' + ico('star') + '+' + a.v + ' XP</span>'; return; }
       if (a.t === 'lost') { tags += '<span class="tg lost">' + ico('lost') + 'lost after use</span>'; return; }
       var k = a.t === 'move' && a.jump ? 'jump' : ICO[a.t] ? a.t : 'other', v = VERB[a.t] && a.v != null, word;
@@ -121,6 +121,12 @@
     return el;
   };
   var _rh = rulesHTML; rulesHTML = function () { return _rh() + '<h4>Credits</h4><p>Card art icons made by Lorc, available on game-icons.net (CC BY 3.0).</p>'; };
+  // long-press (or right-click) a card: a big card face with every word spelled out, in the dock with Close
+  document.addEventListener('contextmenu', function (e) {
+    var cd = e.target.closest && e.target.closest('#tray .cd'); if (!cd || !D.CARD[cd.dataset.c] || !G) return;
+    e.preventDefault(); e.stopImmediatePropagation(); var c = D.CARD[cd.dataset.c];
+    showInsp(c.n, '<div class="cdbig">' + cardEl(c.id).outerHTML.replace('<button', '<div').replace(/<\/button>$/, '</div>') + '<div class="cdw"><p><b>Initiative ' + c.i + '</b>: lower numbers act first.</p><p><b>Top:</b> ' + esc(halfWords(c.top)) + '</p><p><b>Bottom:</b> ' + esc(halfWords(c.bot)) + '</p><p class="tsmall">Play the top of one card and the bottom of the other.</p></div></div>');
+  }, true);
   // ---------- hand: carousel + two plan slots + piles ----------
   function pilesHTML(f) {
     return '<div class="piles"><span class="pile back" title="Cards in hand"><i></i><b>' + f.hand.length + '</b><em>hand</em></span>' +
@@ -148,7 +154,10 @@
     fan.addEventListener('scroll', function () { UI.fanX = fan.scrollLeft; }, { passive: true });
   };
   var _dp = dockPlay; dockPlay = function (f) { _dp(f); var tray = $('tray'); tray.classList.add('playrow'); };
-  var _rd8 = renderDock; renderDock = function () { _rd8(); var tr = $('tray'); if (tr) tr.classList.remove('hand2'); setTimeout(ringInView, 80); };   // ui5 adds the old 2-row mini-card grid
+  var _rd8 = renderDock; renderDock = function () {
+    _rd8(); var tr = $('tray'); if (tr) tr.classList.remove('hand2'); setTimeout(ringInView, 80);
+    var dh = dockOver(); if (CAM.fit && G && Math.abs(dh - (UI.dockH || 0)) > 24) { UI.dockH = dh; fitCam(); draw(); }   // wide screens: the hand overlays the board bottom
+  };   // ui5 adds the old 2-row mini-card grid
   // the ringed card (next-action ring, ui5) must be on screen: scroll its row when its centre is outside the row
   function ringInView() {
     var t = q('#tray .nx-t'); if (!t) return; var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;
