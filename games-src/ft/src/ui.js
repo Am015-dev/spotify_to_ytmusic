@@ -59,7 +59,11 @@ function seatHtml(p){const a=sideToAct()===p.i&&!G.over;const kill=UI.pickSeat.i
    <span class="s3">${pip('vizier',p.vz)}${pip('elder',p.el)}${G.ex.artisans?pip('artisan',p.art):''}${p.fk?`<span class="pp">${p.fk}</span>`:''}${p.res.length?`<span class="pp">${E2('<img class="pic" src="media/icon-basket.webp" alt="">','basket')}${p.res.length}</span>`:''}${p.dj.length?`<span class="pp">${E2('<img class="pic" src="media/icon-djinn.webp" alt="">','djinn')}${p.dj.length}</span>`:''}</span></div>`}
 function renderSeats(){const el=$('#seats');if(!el)return;const h=G.pl.map(seatHtml).join('');el.dataset.n=G.pl.length;el.innerHTML=h}
 // ---------- the bazaar ----------
-function mgHtml(m){const n={};for(const c of m)n[c]=(n[c]||0)+1;return Object.keys(n).map(c=>`<span class="mg" title="${n[c]} ${esc(n[c]>1?MPLUR[c]:MNAME[c])}"><i class="mp" data-c="${c}"></i><b>${n[c]}</b></span>`).join('')}
+const PT_TRIBES=['vizier','elder','merchant','builder','assassin','artisan'];
+// a stack per tribe: up to 3 pawns drawn overlapping, the real count on a badge (no rows of tiny "1"s)
+function mgHtml(m){const n={};for(const c of m)n[c]=(n[c]||0)+1;
+  return PT_TRIBES.filter(c=>n[c]).map(c=>{const k=n[c],show=Math.min(k,3);let h='';for(let j=0;j<show;j++)h+=`<i class="mp" data-c="${c}"></i>`;
+    return `<span class="mg" data-n="${k}" title="${k} ${esc(k>1?MPLUR[c]:MNAME[c])}">${h}${k>1?`<b>×${k}</b>`:''}</span>`}).join('')}
 function mpHtml(c,h){return `<i class="mp${h?' h':''}" data-c="${c}"></i>`}
 function tileHtml(t){const d=TILEDEF[t.k],i=t.i;
   if(t.block)return `<div class="tile blk k-${t.k}" data-tile="${i}" aria-label="${esc(d.n)}"><i class="ti">${TICON[t.k]}</i><span class="tn">${TSHORT[t.k]}</span></div>`;

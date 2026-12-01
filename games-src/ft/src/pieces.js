@@ -1,0 +1,59 @@
+// ---------- Table pieces (owner, 1 Dec: "I cannot read and follow the game"): people as stacks with a count, the board turned for the biggest tiles, sizes for every token, tile info card, the tribe legend ----------
+const PT={tr:false,lp:null,eat:0,legSeen:{}};
+// turn the board (columns <-> rows) when that gives bigger tiles; neighbours stay neighbours
+function ptPlace(){const g=$('#grid');if(!g||!G)return;g.classList.toggle('ptr',PT.tr);g.style.setProperty('--W',PT.tr?G.H:G.W);g.style.setProperty('--H',PT.tr?G.W:G.H);
+  for(const e of g.querySelectorAll('.tile[data-tile]')){const i=+e.dataset.tile;if(PT.tr){e.style.gridColumn=(Math.floor(i/G.W)+1);e.style.gridRow=(i%G.W+1)}else{e.style.gridColumn='';e.style.gridRow=''}}}
+(function(){const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);ptPlace();return r}})();
+function ptCell(bw,bh,W,H,gap){let cw=Math.floor((bw-(W-1)*gap)/W),ch=Math.floor((bh-(H-1)*gap)/H);ch=Math.min(ch,Math.round(cw*1.45));cw=Math.min(cw,Math.round(ch*1.35));return [cw,ch]}
+function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const bw=gw.clientWidth,bh=gw.clientHeight;if(bw<20||bh<20)return;
+  const gap=bw>=900?6:4,a=ptCell(bw,bh,G.W,G.H,gap),b=ptCell(bw,bh,G.H,G.W,gap);
+  const sc=c=>Math.min(c[0],c[1]*1.1)*1000+c[0]*c[1]/100;   // the narrow side decides how big the pieces can be
+  const tr=G.W!==G.H&&sc(b)>sc(a)*1.04;if(tr!==PT.tr){PT.tr=tr;ptPlace()}
+  const [cw,ch]=tr?b:a,W=tr?G.H:G.W,H=tr?G.W:G.H;
+  g.style.gap=gap+'px';g.style.width=(cw*W+(W-1)*gap)+'px';g.style.height=(ch*H+(H-1)*gap)+'px';
+  const cl=(v,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,v)));const T=innerWidth>=1024?16:13;   // board text floor (UI-BAR 1)
+  const tth=cl(ch*.24,22,36),tnh=cl(ch*.17,T+5,26),mid=ch-tth-tnh;
+  const ph=cl(Math.min(mid/2-1,cw*.36),18,46);   // pawn height in px
+  const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
+    '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
+  for(const k in S)g.style.setProperty(k,S[k]);
+  // a crowded tile draws its pawns smaller rather than spilling out of the box
+  for(const e of g.querySelectorAll('.tile .ms')){e.parentNode.classList.remove('pt-t1','pt-t2');if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2){e.parentNode.classList.add('pt-t1');if(e.scrollHeight>e.clientHeight+2)e.parentNode.classList.add('pt-t2')}}}
+(function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
+// ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
+function ptPawn(c,big){return `<i class="mp${big?' lg':''}" data-c="${c}"></i>`}
+function ptInfoHtml(i){const t=G.board[i];if(!t)return '';const d=TILEDEF[t.k],own=owner(t),n={};for(const c of t.m)n[c]=(n[c]||0)+1;
+  const ppl=PT_TRIBES.filter(c=>n[c]).map(c=>`<li>${ptPawn(c,1)}<b>${n[c]} ${esc(n[c]>1?MPLUR[c]:MNAME[c])}</b><span>${esc(MHELP[c]||'')}</span></li>`).join('');
+  const legal=UI.pick.includes(i);
+  return `<div class="ti-card" role="dialog" aria-label="${esc(tileName(t))}"><button class="gx-x ti-x" type="button" aria-label="Close">×</button>
+   <div class="ti-art" style="background-image:url(media/tile-${t.k}.webp)">${t.v?`<b class="ti-v">${t.v}</b>`:''}</div>
+   <h3>${esc(tileName(t))}</h3>
+   ${t.block?'':`<p class="ti-own">${own!=null?`<i class="ti-cam" style="--pc:${PCOL[own]}"><img src="media/icon-camel.webp" alt=""></i>Claimed by <b>${esc(seatName(G.pl[own]))}</b>: worth ${t.v} at the end.`:`Unclaimed. Empty it with your walk to claim it (${t.v} points).`}</p>`}
+   ${(t.palm||t.pal)?`<p class="ti-own">${t.pal?`<img class="ti-tk" src="media/token-palace.webp" alt="">${t.pal} palace${t.pal>1?'s':''} (+5 each)`:''} ${t.palm?`<img class="ti-tk" src="media/token-palm.webp" alt="">${t.palm} palm${t.palm>1?'s':''} (+3 each)`:''}</p>`:''}
+   ${ppl?`<h4>On it</h4><ul class="ti-ppl">${ppl}</ul>`:(t.block?'':'<p>No one is standing here.</p>')}
+   <h4>Here you can</h4><p>${esc(d.x)}</p>${legal?'<p class="ti-now">You can choose this tile now.</p>':''}</div>`}
+function ptInfo(i){ptInfoClose();if(!G||!G.board[i])return;const w=document.createElement('div');w.id='tinfo';w.innerHTML=ptInfoHtml(i);document.body.appendChild(w);
+  w.addEventListener('click',e=>{if(e.target===w||e.target.closest('.ti-x'))ptInfoClose()});try{if(typeof sfx==='function')sfx('click')}catch(e){}}
+function ptInfoClose(){const w=$('#tinfo');if(w)w.remove()}
+addEventListener('keydown',e=>{if(e.key==='Escape'){ptInfoClose();ptLegClose()}});
+document.addEventListener('contextmenu',e=>{const t=e.target.closest&&e.target.closest('#grid .tile[data-tile]');if(!t)return;e.preventDefault();ptInfo(+t.dataset.tile)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const t=e.target.closest&&e.target.closest('#grid .tile[data-tile]');if(!t)return;const x=e.clientX,y=e.clientY;clearTimeout(PT.lp);
+  const stop=()=>{clearTimeout(PT.lp);removeEventListener('pointermove',mv,true);removeEventListener('pointerup',stop,true);removeEventListener('pointercancel',stop,true)};
+  const mv=ev=>{if(Math.hypot(ev.clientX-x,ev.clientY-y)>9)stop()};
+  addEventListener('pointermove',mv,true);addEventListener('pointerup',stop,true);addEventListener('pointercancel',stop,true);
+  PT.lp=setTimeout(()=>{stop();PT.eat=Date.now()+700;ptInfo(+t.dataset.tile)},480)},true);
+document.addEventListener('click',e=>{if(PT.eat>Date.now()&&!(e.target.closest&&e.target.closest('#tinfo'))){PT.eat=0;e.stopPropagation();e.preventDefault()}},true);
+// ---------- tribe legend: the small "i" by the prompt line; shown by itself only in Journey stage 1 ----------
+function ptLegHtml(){const tr=PT_TRIBES.filter(c=>c!=='artisan'||(G&&G.ex&&G.ex.artisans));
+  return `<div class="pl-card" role="dialog" aria-label="Who is who"><button class="gx-x pl-x" type="button" aria-label="Close">×</button><h3>Who is who</h3><ul>`+
+   tr.map(c=>`<li>${ptPawn(c,1)}<b>${esc(MPLUR[c])}</b><span>${esc(MHELP[c])}</span></li>`).join('')+
+   `<li><i class="pl-tok cam"><img src="media/icon-camel.webp" alt=""></i><b>Camel</b><span>A claimed tile; the ring is the owner's colour.</span></li>`+
+   `<li><i class="pl-tok"><img src="media/token-palm.webp" alt=""></i><b>Palm</b><span>+3 at the end for the tile's owner.</span></li>`+
+   `<li><i class="pl-tok"><img src="media/token-palace.webp" alt=""></i><b>Palace</b><span>+5 at the end for the tile's owner.</span></li></ul><p class="pl-tip">Hold a tile (or right-click it) to read it.</p></div>`}
+function ptLeg(){ptLegClose();const w=document.createElement('div');w.id='pleg';w.innerHTML=ptLegHtml();document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target.closest('.pl-x'))ptLegClose()})}
+function ptLegClose(){const w=$('#pleg');if(w)w.remove()}
+document.addEventListener('pointerdown',e=>{const w=$('#pleg');if(w&&!w.contains(e.target)&&!(e.target.closest&&e.target.closest('#plegb')))ptLegClose()},true);
+function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b){b=document.createElement('button');b.id='plegb';b.type='button';b.className='plegb';b.textContent='i';b.setAttribute('aria-label','Who is who: pieces and tokens');b.title='Who is who';b.addEventListener('click',e=>{e.stopPropagation();$('#pleg')?ptLegClose():ptLeg()})}
+  if(b.parentNode!==l)l.appendChild(b);
+  if(typeof JR!=='undefined'&&JR.on&&JR.st&&JR.st.id===1&&!PT.legSeen[1]&&!UI.modal){PT.legSeen[1]=1;ptLeg()}}
+(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{ptLegBtn()}catch(e){}return r}})();
