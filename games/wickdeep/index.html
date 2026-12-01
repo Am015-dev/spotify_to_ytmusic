@@ -560,9 +560,9 @@ body.tutor-on #promptrow{justify-content:flex-start}
 /* finish pass: painted title/result backdrops (Doorkick Dungeon art), safe-area via --sat/--sab, coach never clips */
 #start{background:linear-gradient(180deg,rgba(13,11,16,.25) 0%,rgba(13,11,16,.55) 38%,rgba(13,11,16,.92) 62%,#0d0b10 100%),var(--wd-title-phone) center top/cover no-repeat,#0d0b10}
 @media (min-aspect-ratio:1/1){#start{background:linear-gradient(90deg,rgba(13,11,16,.2) 0%,rgba(13,11,16,.75) 50%,rgba(13,11,16,.2) 100%),var(--wd-title) center/cover no-repeat,#0d0b10}}
-#rs.win,#rs.lose{background:linear-gradient(180deg,rgba(13,11,16,.1) 0%,rgba(13,11,16,.35) 30%,rgba(13,11,16,.94) 48%,#0d0b10 100%),var(--wd-end-win) center top/100% auto no-repeat,#0d0b10}
-#rs.lose{background-image:linear-gradient(180deg,rgba(13,11,16,.1) 0%,rgba(13,11,16,.35) 30%,rgba(13,11,16,.94) 48%,#0d0b10 100%),var(--wd-end-lose)}
-@media (min-aspect-ratio:1/1){#rs.win,#rs.lose{background-size:auto,cover,auto}}
+#rs.win,#rs.lose{background:linear-gradient(180deg,rgba(13,11,16,0) 55%,#0d0b10 100%) center top/100% 56vw no-repeat,var(--wd-end-win) center top/100% auto no-repeat,#0d0b10}
+#rs.lose{background-image:linear-gradient(180deg,rgba(13,11,16,0) 55%,#0d0b10 100%),var(--wd-end-lose)}
+@media (min-aspect-ratio:1/1){#rs.win,#rs.lose{background-image:linear-gradient(180deg,rgba(13,11,16,.4) 0%,rgba(13,11,16,.8) 28%,rgba(13,11,16,.94) 50%,#0d0b10 100%),var(--wd-end-win);background-size:auto,cover}#rs.lose{background-image:linear-gradient(180deg,rgba(13,11,16,.4) 0%,rgba(13,11,16,.8) 28%,rgba(13,11,16,.94) 50%,#0d0b10 100%),var(--wd-end-lose)}}
 #rs.win .rshead,#rs.lose .rshead{margin-top:min(52vw,34vh);text-shadow:0 3px 0 #000,0 0 18px rgba(0,0,0,.9)}
 #rs .sub{text-shadow:0 1px 3px #000}
 .rshead.final{font-size:26px;text-align:center}
