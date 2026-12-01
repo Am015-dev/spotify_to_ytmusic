@@ -1234,6 +1234,49 @@ html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 html.w-dj:not(.land) body #bd #mkt .dcard{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 40px 6px 10px!important}
 html.w-dj:not(.land) body #bd #mkt .dcard .dtx{display:block;font:600 13px/1.25 var(--ff-b,system-ui);color:#fff;text-shadow:0 1px 2px #000;white-space:normal;margin-top:2px}
 @media (max-height:700px){html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:46px!important}html.w-bid:not(.land) body #bd #acts{padding:4px}html.w-bid:not(.land) body #bd .bidt{gap:4px!important}}
+/* ---------- The Journey: locked features are hidden until their stage; coach strip; map, camp, trophies ---------- */
+.jr-only{display:none!important}
+body.jr .jr-only{display:inline-flex!important}
+body.jr .jr-hide{display:none!important}
+body.jl-players [data-jf="players"],body.jl-djinns [data-jf="djinns"],body.jl-bid [data-jf="bid"],body.jl-tile [data-jf="tile"]{display:none!important}
+body.jl-tile #mkt,body.jl-tile #mine{visibility:hidden}
+#jcoach{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:4px 10px;border-radius:8px;background:var(--jbg,#f4d9a6);color:var(--jink,#4a2a10);border-left:5px solid var(--jacc,#d9822b);font:600 13px/1.25 var(--ff-b,system-ui);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#jcoach b{font:700 13px var(--ff-h,inherit);color:var(--jacc,#d9822b);filter:brightness(.7)}
+#jcoach span{flex:1 1 12em}#jcoach em{font-style:normal;font-weight:700}
+#jcoach i{font-style:normal;flex:1 1 100%;font-weight:700}
+@media (min-width:1024px){body.jr .gx-board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"gw mkt seats" "gw mkt jc" "gw mkt line" "gw mkt ." "gw mine acts"}#jcoach{grid-area:jc}}
+@media (max-width:700px){#jcoach{font-size:12px;padding:3px 8px}#jcoach i{flex-basis:auto}}
+.jhome{flex-direction:column;align-items:stretch}
+.jclassic{display:contents}
+.jmap,.jcamp,.jtro,.jover{width:min(640px,calc(100vw - 16px));overflow:auto}
+.jmap{background-image:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--jpic);background-size:cover;background-origin:padding-box;color:var(--jink)}
+.jhead{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:center}
+.jhead h2{margin:0;color:var(--jink)}.jhead p{margin:0;font-size:12px}
+.jhead .btn,.jbank .btn,.jperk .btn,.jskins .btn{min-width:44px;min-height:44px}
+.jbank{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;margin:6px 0;font-weight:700}
+.jbank img{width:18px;height:18px;vertical-align:-3px}
+.jlock{text-align:center;font-weight:700}
+.jgrid{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:6px;margin:8px 0}
+@media (max-width:520px){.jgrid{grid-template-columns:repeat(5,minmax(44px,1fr))}}
+.jnode{min-height:52px;border-radius:12px;border:2px solid var(--jacc);background:var(--jbg);color:var(--jink);font:700 15px var(--ff-h,inherit);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:2px}
+.jnode.on{box-shadow:0 0 0 3px var(--jink)}.jnode.done{background:#fff8e6}.jnode.boss{background:var(--jacc);color:#fff}
+.jnode:disabled{opacity:.45;cursor:default;filter:grayscale(.7)}
+.jstars{display:inline-flex;gap:1px}.jstars img{width:20px;height:20px}.jstars.sm img{width:12px;height:12px}.jstars.big{justify-content:center;width:100%}.jstars.big img{width:40px;height:40px}
+.jcard{background:rgba(255,250,238,.92);border-radius:10px;padding:8px 10px;border:1px solid var(--jacc)}
+.jcard h3{margin:0 0 4px;font-size:17px}.jcard h3 small{font-size:12px;font-weight:600;display:block}
+.jgoal{font-weight:700;font-size:16px;margin:4px 0}.jnew{color:var(--jacc);font-weight:700;filter:brightness(.75);margin:4px 0}
+.jtw{margin:4px 0;padding-left:18px;font-size:13px}.jstar-rule{font-size:12px;margin:4px 0}
+.jperks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.jperk{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:8px;background:rgba(255,250,238,.9);border:1px solid #c9a46a;font-size:13px}
+.jperk.on{border:2px solid #2c9c86;background:#eafaf4}
+.jcamp h3{margin:10px 0 4px;font-size:16px}.jcamp h3 small{font-size:12px;font-weight:600}
+.jtrl{list-style:none;padding:0}.jtrl li{display:flex;align-items:center;gap:8px;font-weight:700;margin:4px 0}.jtrl img{width:28px;height:28px}
+.jskins{display:flex;flex-wrap:wrap;gap:6px}.jskins .btn.on{outline:3px solid #2c9c86}
+html[data-jsk="dunes"] #gw{box-shadow:0 0 0 4px #d9822b}html[data-jsk="salt"] #gw{box-shadow:0 0 0 4px #e9eef0}html[data-jsk="copper"] #gw{box-shadow:0 0 0 4px #b4532a}
+html[data-jsk="night"] #gw{box-shadow:0 0 0 4px #2b2a4a}html[data-jsk="lakes"] #gw{box-shadow:0 0 0 4px #2c9c86}html[data-jsk="lamp"] #gw{box-shadow:0 0 0 4px #8d4bb5}
+html[data-jsk="mirage"] #gw{box-shadow:0 0 0 4px #e2a03f}html[data-jsk="throne"] #gw{box-shadow:0 0 0 4px #c9a227}
+body.jl-bid #dock [data-w="bid"],body.jl-tile #dock [data-w="mkt"],body.jl-djinns #dock [data-w="dj"],body.jl-players #dock [data-gx="plrd"],body.jl-players #dock{display:none!important}
+body.jr .gxst-q,body.jr .gxst-chip,body.jr .menu [data-ui="story"],body.jr .menu [data-a="new"],body.jr [data-coach-entry]{display:none!important}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -1589,17 +1632,18 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <span id="pchip" class="pchip" aria-live="polite"></span>
   <span class="gx-sp"></span>
   <button class="gx-ibtn" id="hintsbtn" data-help type="button" aria-pressed="false" aria-label="Hints"><i data-ic="hint"></i><span>Hints</span></button>
-  <button class="gx-ibtn nar-hide" data-gx="plrd" aria-expanded="false" aria-label="Players score list"><i data-ic="camel"></i><span>Players</span></button>
-  <button class="gx-ibtn" data-gx="djd" aria-expanded="false" aria-label="Djinns (help)"><i data-ic="lamp"></i><span>Djinns</span></button>
-  <button class="gx-ibtn" data-gx="logd" aria-expanded="false" aria-label="Log"><i data-ic="scroll"></i><span>Log</span></button>
-  <button class="gx-ibtn nar-hide" data-gx="refd" aria-expanded="false" aria-label="Card list help"><i data-ic="cards"></i><span>Card list</span></button>
+  <button class="gx-ibtn nar-hide" data-gx="plrd" aria-expanded="false" aria-label="Players score list" data-jf="players"><i data-ic="camel"></i><span>Players</span></button>
+  <button class="gx-ibtn" data-gx="djd" aria-expanded="false" aria-label="Djinns (help)" data-jf="djinns"><i data-ic="lamp"></i><span>Djinns</span></button>
+  <button class="gx-ibtn" data-gx="logd" aria-expanded="false" aria-label="Log" data-jf="bid"><i data-ic="scroll"></i><span>Log</span></button>
+  <button class="gx-ibtn nar-hide" data-gx="refd" aria-expanded="false" aria-label="Card list help" data-jf="tile"><i data-ic="cards"></i><span>Card list</span></button>
   <button class="gx-ibtn" data-gx="rulesd" aria-expanded="false" aria-label="Rules"><i data-ic="book"></i><span>Rules</span></button>
   <button class="gx-ibtn nar-hide" data-a="snd" id="sndbtn" aria-label="Sound"></button>
   <button class="gx-ibtn nar-hide" data-a="mus" id="musbtn" aria-label="Music"></button>
   <button class="gx-ibtn nar-hide" data-a="speed" id="speedbtn" aria-label="Computer speed option" title="How fast the computer plays"><i data-ic="fast"></i><span>normal</span></button>
   <button class="gx-ibtn nar-hide" data-gx="setd" aria-expanded="false" aria-label="Settings"><i data-ic="gear"></i></button>
   <button class="gx-ibtn" data-gx="menud" aria-label="Menu"><i data-ic="menu"></i><span>Menu</span></button>
-  <button class="gx-ibtn nar-hide" data-a="new" aria-label="New game"><i data-ic="plus"></i><span>New game</span></button>
+  <button class="gx-ibtn jr-only" data-j="map" aria-label="Journey map"><i data-ic="menu"></i><span>Map</span></button>
+  <button class="gx-ibtn nar-hide jr-hide" data-a="new" aria-label="New game"><i data-ic="plus"></i><span>New game</span></button>
 </header>
 <div class="gx-main">
   <main class="gx-board" id="bd">
@@ -1619,7 +1663,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
 <section class="gx-drawer wide" id="refd" role="dialog" aria-label="Card list"><div class="gx-drawer-head"><h2><i data-ic="cards"></i> Cards, tiles and tokens</h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body" id="refbody"></div></section>
 <section class="gx-drawer wide" id="rulesd" role="dialog" aria-label="Rules"><div class="gx-drawer-head"><h2><i data-ic="book"></i> How to play</h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body" id="rulesbody"></div></section>
 <section class="gx-drawer" id="menud" role="dialog" aria-label="Menu"><div class="gx-drawer-head"><h2><i data-ic="menu"></i> Menu</h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body menu">
-  <button class="btn" data-gx="plrd"><i class="ri" data-r="players">🐪</i> Players and scores</button><button class="btn" data-gx="djd"><i class="ri" data-r="djinn">🧞</i> Djinns</button><button class="btn" data-gx="refd"><i class="ri" data-r="cards">🃏</i> Card list</button><button class="btn" data-gx="rulesd"><i class="ri" data-r="rules">📖</i> How to play</button>
+  <button class="btn" data-jf="players" data-gx="plrd"><i class="ri" data-r="players">🐪</i> Players and scores</button><button class="btn" data-jf="djinns" data-gx="djd"><i class="ri" data-r="djinn">🧞</i> Djinns</button><button class="btn" data-jf="tile" data-gx="refd"><i class="ri" data-r="cards">🃏</i> Card list</button><button class="btn" data-gx="rulesd"><i class="ri" data-r="rules">📖</i> How to play</button>
   <button class="btn" data-a="snd"><i class="ri" data-r="sound">🔊</i> Sound on/off</button><button class="btn" data-a="mus"><i class="ri" data-r="music">🎶</i> Music on/off</button><button class="btn" data-gx="musicd"><i class="ri" data-r="music">🎼</i> Choose music</button><button class="btn" data-a="speed"><i class="ri" data-r="speed">⏩</i> Computer speed</button><button class="btn" data-gx="setd"><i class="ri" data-r="settings">⚙</i> Settings</button><button class="btn" data-ui="story"><i class="ri" data-r="log">📜</i> Story mode</button><button class="btn" data-a="new"><i class="ri" data-r="newgame">✚</i> New game</button><div id="gxtmenu"></div><div id="gxhmenu"></div></div></section>
 <section class="gx-drawer" id="setd" role="dialog" aria-label="Settings"><div class="gx-drawer-head"><h2><i data-ic="gear"></i> Settings</h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body" id="setbody"></div></section>
 <section class="gx-drawer" id="musicd" role="dialog" aria-label="Music"><div class="gx-drawer-head"><h2><i data-ic="gear"></i> Music</h2><button class="gx-x" data-gx="close" aria-label="Close">×</button></div><div class="gx-drawer-body" id="musicbody"></div></section>
@@ -6284,7 +6328,7 @@ const PCOL=['#2b2b33','#119e98','#ff4fa3','#8b5a2b','#6d7b8d'];const MCSS={vizie
 const TSHORT={village:'Hamlet',sacred:'Shrine',oasis:'Oasis',small:'Stall',large:'Bazaar',workshop:'Workshop',exchange:'Exchange',ravine:'Ravine',lake:'Lake',city:'City'};
 const TICON={village:'<img class="pic" src="media/glyph-village.webp" alt="">',sacred:'<img class="pic" src="media/glyph-sacred.webp" alt="">',oasis:'<img class="pic" src="media/glyph-oasis.webp" alt="">',small:'<img class="pic" src="media/glyph-small.webp" alt="">',large:'<img class="pic" src="media/glyph-large.webp" alt="">',workshop:'<img class="pic" src="media/glyph-workshop.webp" alt="">',exchange:'<img class="pic" src="media/glyph-exchange.webp" alt="">',ravine:'<img class="pic" src="media/tile-ravine.webp" alt="">',lake:'<img class="pic" src="media/glyph-lake.webp" alt="">',city:'<img class="pic" src="media/glyph-city.webp" alt="">'};
 Object.assign(UI,{pendDj:null,pendItem:null,chz:null,mkSel:[],sellSel:[],fxSeen:0,hurry:false,pick:[],pickSeat:[],pickMk:[],pickDj:[],pickSpot:[],snap:null,autoMove:null,autoMs:650,modal:null,moveSnap:null,moveSteps:null});
-function refresh(){if(G&&!G.tut&&!G.coach&&!(typeof NET!=='undefined'&&NET.on)){try{if(!G.over&&!G.pl.every(p=>!p.human))localStorage.setItem(SAVE,JSON.stringify(G));else if(G.over)localStorage.removeItem(SAVE)}catch(e){}}
+function refresh(){if(typeof jOnRefresh==='function')jOnRefresh();if(G&&!G.tut&&!G.coach&&!G.jst&&!(typeof NET!=='undefined'&&NET.on)){try{if(!G.over&&!G.pl.every(p=>!p.human))localStorage.setItem(SAVE,JSON.stringify(G));else if(G.over)localStorage.removeItem(SAVE)}catch(e){}}
   if(!G)return;playFx();try{render()}catch(e){console.error(e)}schedule();if(typeof NET!=='undefined'&&NET.on){if(isHost())netPush();netTurnCheck()}}
 // the summoning moment: the brass lamp turns (24-frame strip rendered from the 3D model) and the djinn's name rises out of the smoke
 function showSummon(k,tries){tries=tries||0;if(tries<12&&((typeof PLQB!=='undefined'&&PLQB)||(document.getElementById('coach')||{classList:{contains:()=>false}}).classList.contains('on'))){setTimeout(()=>showSummon(k,tries+1),700);return}const d=DJ[k];const hc=document.documentElement.classList;if(!d||!(hc.contains('sp3')||hc.contains('sk-dj')))return;let o=document.getElementById('summon');if(o)o.remove();o=document.createElement('div');o.id='summon';o.setAttribute('aria-live','polite');o.style.pointerEvents='none';   /* never blocks: the card is see-through to taps, and any tap anywhere closes it while the tap still reaches what was under it */
@@ -6292,7 +6336,7 @@ function showSummon(k,tries){tries=tries||0;if(tries<12&&((typeof PLQB!=='undefi
   o.innerHTML=`<i class="sm-smoke"></i>${hc.contains('sk-dj')?`<img class="sm-art" src="media/djinn-${k}.webp" alt="">`:'<i class="sm-lamp"></i>'}<b>${esc(d.n)}</b><span>${d.vp} points</span>`;document.body.appendChild(o);setTimeout(bye,ANIM?2200:300)}
 function playFx(){for(const f of UI.fx.slice(UI.fxSeen)){if(f.t==='camel'||f.t==='build')try{claimNote(f)}catch(e){}if(f.t==='summon'&&f.h)try{showSummon(f.x)}catch(e){}   /* only your own djinn gets the big card; the rival's is told on the line */const m={pick:'pick',drop:'drop',take:'take',camel:'camel',coins:'coins',res:'take',kill:'kill',djinn:'djinn',build:'build',bid:'bid',round:'round',win:'win',thief:'kill',item:'djinn'}[f.t];if(m&&typeof sfx==='function')sfx(m)}UI.fxSeen=UI.fx.length;if(UI.fx.length>30){UI.fx.splice(0,20);UI.fxSeen=UI.fx.length}}
 const online=()=>typeof NET!=='undefined'&&NET.on;
-const me=()=>{if(!G)return null;const s=sideToAct();if(online()&&s!==NET.mySeat)return null;return s>=0&&P(s).human?P(s):null};
+const me=()=>{if(!G)return null;const s=sideToAct();if(online()&&s!==NET.mySeat)return null;return s>=0&&P(s).human&&!(typeof jAutoNow==='function'&&jAutoNow())?P(s):null};
 const mySeatP=()=>online()?(NET.mySeat>=0?P(NET.mySeat):null):null;
 // online, a rival's Crafter items are face down: their points stay hidden until the end
 function shownTotal(p){const s=scoreOf(p);return online()&&!G.over&&p.i!==NET.mySeat?s.total-s.items:s.total}
@@ -6497,9 +6541,9 @@ function beginGame(o){o=o||{};const s=UI.setup;UI.modal=null;UI.fx.length=0;UI.f
 function loadSaved(){try{const g=JSON.parse(localStorage.getItem(SAVE));if(!g||!g.v)throw 0;G=g;UI.modal=null;resetScene();refresh()}catch(e){openStart()}}
 // ---------- the computer: about 1.5 s per decision (one caption each), 0.4 s a drop; Skip or a tap on the table hurries it ----------
 const modalStops=()=>UI.modal&&UI.modal!=='lobby';
-let aiTimer=null;function schedule(){if(online()&&isClient())return;if(aiTimer||!G||G.over||UI.pause||modalStops()||tutHeld())return;const s=sideToAct();if(s<0||P(s).human)return;
+let aiTimer=null;function schedule(){if(online()&&isClient())return;if(aiTimer||!G||G.over||UI.pause||modalStops()||tutHeld())return;const s=sideToAct();if(s<0||(P(s).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;
   const drop=G.step==='move'&&G.move&&G.move.drops.length;const lift=G.step==='move'&&G.move&&!G.move.drops.length;const watch=G.pl.some(p=>p.human);const base=!watch?420:drop?150:lift?450:450;   /* F3: one readable caption per rival decision (~1.5 s), drops quicker; Skip or a tap on the table hurries it */const d=ANIM?Math.max(0,base/(UI.speed||1)*(UI.hurry?.12:1)):0;
-  aiTimer=setTimeout(()=>{aiTimer=null;if(!G||G.over||modalStops()||tutHeld()||(online()&&isClient()))return;const s2=sideToAct();if(s2<0||P(s2).human)return;const m=aiMove(s2);if(!m){console.error('AI has no move in '+G.phase+'/'+G.step);return}go(m)},d)}
+  aiTimer=setTimeout(()=>{aiTimer=null;if(!G||G.over||modalStops()||tutHeld()||(online()&&isClient()))return;const s2=sideToAct();if(s2<0||(P(s2).human&&!(typeof jAutoNow==='function'&&jAutoNow())))return;const m=aiMove(s2);if(!m){console.error('AI has no move in '+G.phase+'/'+G.step);return}go(m)},d)}
 
 </script>
 <script>
@@ -6656,19 +6700,19 @@ function cardArt(kind,name,o){o=o||{};if(o.img&&typeof PAINT_ON!=='undefined'&&P
   else fg=`<text x="50" y="58" font-size="30" text-anchor="middle">${o.glyph||''}</text>`;
   return `<svg class="ca" viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h},55%,${kind==='djinn'?30:62}%)"/><stop offset="1" stop-color="hsl(${(h+30)%360},60%,${kind==='djinn'?14:40}%)"/></linearGradient></defs><rect width="100" height="76" fill="url(#${id})"/><path d="M0 76V40q50-30 100 0v36z" fill="rgba(255,255,255,.08)"/>${fg}</svg>`}
 // ---------- the screens in front of the board ----------
-function renderModal(){const m=$('#modal');if(!m)return;const h=UI.modal==='offer'&&typeof offerHtml==='function'?offerHtml():UI.modal==='start'?startHtml():UI.modal==='over'&&G&&G.over?overHtml():UI.modal==='lobby'&&online()?lobbyHtml():UI.modal==='goal'?goalHtml():'';m.hidden=!h;if(m.dataset.h!==h){
+function renderModal(){const m=$('#modal');if(!m)return;const h=UI.modal==='offer'&&typeof offerHtml==='function'?offerHtml():UI.modal==='start'?startHtml():UI.modal==='over'&&G&&G.over?overHtml():UI.modal==='lobby'&&online()?lobbyHtml():UI.modal==='goal'?goalHtml():UI.modal==='journey'?jMapHtml():UI.modal==='jcamp'?jCampHtml():UI.modal==='jtro'?jTroHtml():'';m.hidden=!h;if(m.dataset.h!==h){
   const a=document.activeElement,id=a&&m.contains(a)&&a.id,sel=id&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null;const det=[...m.querySelectorAll('details')].map(d=>d.open);
   m.innerHTML=h;m.dataset.h=h;if(UI.modal==='start')paintOpening();[...m.querySelectorAll('details')].forEach((d,i)=>{if(det[i]!=null)d.open=det[i]});if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true});if(sel)try{e.setSelectionRange(sel[0],sel[1])}catch(x){}}}}}
 UI.setup={np:2,seats:['human','ai','ai','ai','ai'],lv:['normal','easy','easy','easy','easy'],ex:{artisans:false,sultan:false,thieves:false,promos:false}};
 function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getItem(SAVE)}catch(e){}
-  return `<div class="mbox start"><canvas id="opencv" width="640" height="220" aria-hidden="true"></canvas><h2>Sands of Qamar</h2><p class="lede">Collect tribes. Claim land. Win the bazaar.</p>
+  return `<div class="mbox start"><canvas id="opencv" width="640" height="220" aria-hidden="true"></canvas><h2>Sands of Qamar</h2><p class="lede">Collect tribes. Claim land. Win the bazaar.</p>${typeof jHomeHtml==='function'&&!UI.classic?jHomeHtml()+'</div>':''}${typeof jHomeHtml==='function'&&!UI.classic?'':`<div class="jclassic">${typeof jHomeHtml==='function'?'<button type="button" class="btn sm" data-j="home">‹ Back to the journey</button>':''}
    <div class="seg qrow">${[2,3,4,5].map(n=>`<button class="${o.np===n?'on':''}" data-np="${n}">${n} players</button>`).join('')}</div>
    <div class="acts big">${online()||typeof tutBtn!=='function'?'':tutBtn('btn')}${online()?'':'<button class="btn go big" data-a="start" data-ui="quick">▶ Play vs computer</button>'}${window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="btn" data-ui="story"><i class="ri" data-r="log"></i> Story mode</button>':''}${saved&&!online()?'<button class="btn big" data-ui="continue">Continue saved game</button>':''}</div>
    <div class="exd"><button type="button" class="exsum" data-ui="more" aria-expanded="${!!UI.more}"><b>More ways to play</b><span aria-hidden="true">${UI.more?'▴':'▾'}</span></button>${UI.more?`<div class="more">
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seatrow" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><div class="seg" role="group" aria-label="${PNAMES[i]} is a">${[['human','Person'],['ai','Computer']].map(([v,l])=>`<button type="button" class="${o.seats[i]===v?'on':''}" data-seatset="${i}" data-v="${v}" aria-pressed="${o.seats[i]===v}">${l}</button>`).join('')}</div>${o.seats[i]==='ai'?`<div class="seg" role="group" aria-label="${PNAMES[i]} level">${['easy','normal','hard'].map(v=>`<button type="button" class="${o.lv[i]===v?'on':''}" data-lv="${i}" data-v="${v}" aria-pressed="${o.lv[i]===v}">${v}</button>`).join('')}</div>`:''}</div>`).join('')}</div>
    <div class="exs">${[['artisans','The Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','Promo djinns']].map(([k,n])=>`<label class="chk"><input type="checkbox" data-ex="${k}" ${o.ex[k]||(k==='sultan'&&o.np===5)?'checked':''} ${k==='sultan'&&o.np===5?'disabled':''}> <b>${n}</b></label>`).join('')}</div>
-   <div class="acts">${online()?'':'<button class="btn go" data-ui="start">Begin ▶</button>'}</div>${typeof onlineBlock==='function'?onlineBlock():''}</div>`:''}</div></div>`}
-function overHtml(){const mp=viewP();const win=G.over.win;const won=mp&&win.includes(mp.i);
+   <div class="acts">${online()?'':'<button class="btn go" data-ui="start">Begin ▶</button>'}</div>${typeof onlineBlock==='function'?onlineBlock():''}</div>`:''}</div></div></div>`}`}
+function overHtml(){if(typeof JR!=='undefined'&&JR.on&&G.jst)return jOverHtml();const mp=viewP();const win=G.over.win;const won=mp&&win.includes(mp.i);
   return `<div class="mbox over"><h2>${mp?(won?(win.length>1?'You share the win':'You win!'):'You lose'):esc(G.winText)}</h2>${scoreTable()}<div class="acts"><button class="btn go" data-ui="again">Play again</button><button class="btn" data-ui="closeover">View the board</button></div></div>`}
 function renderSettings(){const el=$('#setbody');if(!el)return;const seg=(attr,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button ${attr}="${v}" class="${String(cur)===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="setrow"><h4>Sound</h4><div class="seg"><button data-a="snd" class="${typeof SND==='undefined'||SND.on?'on':''}">${ICON('snd')} Effects</button><button data-a="mus" class="${typeof SND!=='undefined'&&SND.music?'on':''}">${ICON('mus')} Music</button></div></div>
@@ -8174,6 +8218,219 @@ function m3Gallery(el){if(!el)return;['meeple','palm','palace','camel','lamp'].f
   if(UI.modal==='start'){const b=m.querySelector('.mbox.start');if(b&&!b.querySelector('.hero3d')){const h=document.createElement('div');h.className='hero3d';h.setAttribute('data-help','');b.insertBefore(h,b.firstChild);m3Show(h,'lamp',160)}}
   if(UI.modal==='over'&&G&&G.over){const b=m.querySelector('.mbox.over');if(b&&!b.querySelector('.hero3d')){const won=viewP()&&G.over.win.includes(viewP().i);const h=document.createElement('div');h.className='hero3d';h.setAttribute('data-help','');const t2=b.querySelector('h2');b.insertBefore(h,t2||b.firstChild);m3Show(h,won?'palace':'camel',160)}}}catch(e){console.error(e)}}})();
 if(document.readyState==='complete')setTimeout(m3Load,600);else addEventListener('load',()=>setTimeout(m3Load,600));
+
+</script>
+<script>
+// ---------- The Journey: 8 regions x 14 stages, one mechanic at a time. Pure and DOM-free (Node tests load it too). ----------
+// A stage is ONE row in J_ROWS: 'goal|ai|twists'. goal: win, score:N, margin:N, by:R (win before round R), tiles:N, goods:N, coins:N,
+// djinns:N, kind:K:N (own N tiles of kind K). ai: rival strength 1-10. twists (comma list): gift:N (you +N coins), purse:N (rivals +N),
+// rgoods:N (lead rival starts with N goods), rdj:K (lead rival starts with djinn K), short:N (everyone N fewer camels), scarce:N (N goods
+// cards leave the market), limit:R (the game stops after round R), cut:N (you start with N fewer coins), np:N (seats), dbl:K (tiles of kind K count double for the goal).
+// Add a stage = add a row. Add a region = add a J_REGIONS entry and its 14 rows.
+const J_FEAT=[ // feature, first stage it is used, what the coach says when it appears
+ ['walk',1,'Walk a tribe across the tiles and claim the land you empty.'],
+ ['players',2,'The Players list shows every score.'],
+ ['tribe',3,'The last tribe you pick up now does its job: take coins, keep it, or knock someone out.'],
+ ['tile',5,'The tile you stop on now works for you: palms, palaces, goods.'],
+ ['bid',7,'Bid for turn order: a spot higher up costs coins but moves first.'],
+ ['sell',9,'Sell goods for coins at the end of your turn.'],
+ ['djinns',11,'Djinns: buy one on a Shrine tile and use its power.'],
+ ['p3',15,'A third rival joins the table.'],
+ ['crafters',29,'Crafters: a new purple tribe and Workshop tiles that make items.'],
+ ['cutpurses',43,'Cutpurses: steal from the rich.'],
+ ['cities',57,'Wonder Cities: Lakes double nearby palms, Cities score together.'],
+ ['promos',71,'Rare djinns join the deck.'],
+ ['p4',85,'Four at the table.'],
+ ['p5',99,'Five at the table: the whole sultanate.']];
+const J_REGIONS=[ // id, name, palette [bg, ink, accent], background picture, rivals, players, expansions
+ {id:'dunes',n:'The Outer Dunes',pal:['#f4d9a6','#4a2a10','#d9822b'],bg:'table-default.webp',riv:['Farid','Layla','Yusra'],np:2,ex:{}},
+ {id:'salt',n:'The Salt Flats',pal:['#e9eef0','#22343c','#3a8fb7'],bg:'table-court.webp',riv:['Tahir','Sabah','Nimr'],np:3,ex:{}},
+ {id:'copper',n:'The Copper Canyons',pal:['#f0c7a2','#4a1e0e','#b4532a'],bg:'back-copper.webp',riv:['Kamil','Qays','Tahir'],np:2,ex:{artisans:true}},
+ {id:'night',n:'The Night Bazaar',pal:['#2b2a4a','#f1e6c8','#e0b04a'],bg:'table-night.webp',riv:['Nimr','Sabah','Qays'],np:2,ex:{artisans:true,thieves:true}},
+ {id:'lakes',n:'The Lake Cities',pal:['#d8efe8','#14403a','#2c9c86'],bg:'table-palace.webp',riv:['Marwan','Layla','Kamil'],np:2,ex:{artisans:true,thieves:true,sultan:true}},
+ {id:'lamp',n:'The Valley of Lamps',pal:['#efe1f5','#3a1a4a','#8d4bb5'],bg:'back-lamp.webp',riv:['Zubaida','Marwan','Nimr'],np:2,ex:{artisans:true,thieves:true,sultan:true,promos:true}},
+ {id:'mirage',n:'The Mirage Plains',pal:['#fbe9d0','#5a3410','#e2a03f'],bg:'table-workshop.webp',riv:['Qays','Kamil','Zubaida'],np:3,ex:{artisans:true,thieves:true,sultan:true,promos:true}},
+ {id:'throne',n:'The Empty Throne',pal:['#f3e7c4','#3b2608','#c9a227'],bg:'story-map.webp',riv:['Qadira','Marwan','Zubaida','Nimr'],np:3,ex:{artisans:true,thieves:true,sultan:true,promos:true}}];
+const J_ROWS=[
+ // 1 The Outer Dunes: the base game, one piece at a time (2 players)
+ 'win|1|gift:80','win|1|gift:60','win|1|gift:60','tiles:3|1|gift:60','win|1|gift:60','score:120|2|gift:20','win|2|gift:20','coins:25|2|gift:15',
+ 'win|2|gift:15','goods:8|2|gift:10','win|2|gift:15','margin:5|3|gift:5','by:12|3','win|4|rgoods:2,purse:5',
+ // 2 The Salt Flats: three at the table
+ 'win|2|np:3,gift:20','win|2|np:3,gift:10','tiles:6|2|np:3,gift:10','win|2|np:3','score:130|3|np:3','coins:25|3|np:3','win|3|np:3,scarce:3',
+ 'kind:oasis:2|3|np:3,dbl:oasis','win|4|np:3','margin:5|4|np:3','goods:10|4|np:3','win|4|np:3,purse:10','by:13|4|np:3','win|5|np:3,rgoods:2,purse:10',
+ // 3 The Copper Canyons: Crafters
+ 'win|3|gift:20','win|4|gift:10','score:150|4','win|4|scarce:3','tiles:7|5','coins:25|5','win|5|purse:10','goods:15|5',
+ 'margin:10|5','win|6|short:2','by:11|6','win|6|purse:15','score:170|6','win|6|rgoods:2,purse:10',
+ // 4 The Night Bazaar: Cutpurses
+ 'win|3|gift:20','win|4|gift:10','tiles:7|4','win|5','coins:25|5','score:150|5','win|5|scarce:4','margin:10|6',
+ 'goods:12|6','win|6|purse:15','by:11|6','win|6|cut:10','win|6|np:3','win|7|np:3,rdj:hikma',
+ // 5 The Lake Cities: Wonder Cities
+ 'win|4|gift:20','win|5|gift:10','tiles:7|5','win|5','score:170|6','tiles:8|6','win|5|purse:10','margin:10|6',
+ 'coins:25|6','win|7|short:2','goods:12|7','win|7|limit:10','by:12|7','win|7|rgoods:2,purse:10',
+ // 6 The Valley of Lamps: rare djinns
+ 'win|4|gift:20','djinns:1|4|gift:10','win|5','score:170|6','win|6|purse:10','djinns:2|6','margin:10|6','win|6|scarce:4',
+ 'tiles:8|6','win|6|cut:10','coins:25|6','win|7|limit:11','by:13|7','win|7|rdj:hikma,purse:15',
+ // 7 The Mirage Plains: four at the table
+ 'win|3|np:4,gift:20','win|4|np:4,gift:10','tiles:6|4|np:4','win|4|np:4','score:130|5|np:4','win|5|np:4,purse:10','coins:25|5|np:4','margin:5|5|np:4',
+ 'win|5|np:4,scarce:4','goods:10|6|np:4,gift:10','win|6|np:4,short:1','djinns:1|6|np:4,gift:10','by:13|6|np:4','win|6|np:4,rgoods:2,purse:10',
+ // 8 The Empty Throne: five at the table, everything
+ 'win|4|np:5,gift:20','win|5|np:5,gift:20','tiles:5|5|np:5,gift:15','win|5|np:5,gift:15','score:120|6|np:5,gift:10','win|6|np:5,gift:10','coins:25|6|np:5,gift:15','margin:5|6|np:5,gift:15',
+ 'win|6|np:5,scarce:4,gift:15','tiles:5|7|np:5,gift:20','win|7|np:5,gift:5','djinns:1|7|np:5,gift:15','by:13|7|np:5,gift:15','win|9|np:5,rdj:hikma,purse:20,rgoods:2']
+const J_PER=14;
+// rival strength 1-10 as engine AI levels (j10 = the existing 'hard', j5 is close to 'normal')
+const J_LVL={};for(let n=1;n<=10;n++){const f=(n-1)/9;const L={noise:+(3.2*Math.pow(1-f,1.4)).toFixed(2),depth:Math.round(8000+52000*f),bid:+(.08+.27*f).toFixed(2),ease:n<=3?5:n<=6?4:0};
+  if(n<=7){L.loose=+(1.1-.15*n).toFixed(2);L.pool=+(1-.06*n).toFixed(2);L.chase=6;L.tight=.45}if(n===10)Object.assign(L,{noise:0,depth:60000,bid:.35,ease:0});J_LVL['j'+n]=L}
+function jInstallLevels(LV){for(const k in J_LVL)LV[k]=J_LVL[k]}
+function jParseTw(s){const o={};if(!s)return o;for(const x of s.split(',')){const [k,...v]=x.split(':');o[k]=v.length===1&&/^\d+$/.test(v[0])?+v[0]:v.join(':')}return o}
+function jParseGoal(s){const [t,a,b]=s.split(':');if(t==='kind')return {t,k:a,v:+b};if(t==='np')return {t:'win'};return {t,v:a==null?0:+a}}
+const J_STAGES=J_ROWS.map((row,i)=>{const [g,ai,tw]=row.split('|');const r=Math.floor(i/J_PER),reg=J_REGIONS[r],t=jParseTw(tw),goal=jParseGoal(g);
+  const np=t.np||reg.np;return {id:i+1,n:i%J_PER+1,region:r,boss:i%J_PER===J_PER-1,goal,ai:+ai,tw:t,np,ex:Object.assign({},reg.ex),
+    m2:goal.t==='margin'?goal.v+10:10,m3:goal.t==='margin'?goal.v+25:25}});
+function jFeatures(id){return J_FEAT.filter(f=>f[1]<=id).map(f=>f[0])}
+function jNewFeature(id){const f=J_FEAT.find(f=>f[1]===id);return f?{k:f[0],t:f[2]}:null}
+function jUnlockAt(k){const f=J_FEAT.find(f=>f[0]===k);return f?f[1]:0}
+const J_KIND={oasis:'Oasis',lake:'Lake',city:'City',village:'Hamlet',sacred:'Shrine'};
+function jGoalText(st){const g=st.goal;const base={win:'Win the game.',score:`Win with ${g.v}+ points.`,margin:`Win by ${g.v}+ points.`,by:`Win before round ${g.v}.`,
+  tiles:`Win owning ${g.v}+ tiles.`,goods:`Win with ${g.v}+ goods points.`,coins:`Win with ${g.v}+ coins left.`,djinns:`Win with ${g.v}+ djinn${g.v>1?'s':''}.`,kind:`Win owning ${g.v}+ ${J_KIND[g.k]||g.k} tile${g.v>1?'s':''}.`}[g.t];
+  return base}
+function jTwistText(st){const t=st.tw,o=[];if(t.gift)o.push(`You start with ${t.gift} extra coins.`);if(t.cut)o.push(`You start ${t.cut} coins short.`);if(t.purse)o.push(`Rivals start with ${t.purse} extra coins.`);
+  if(t.rgoods)o.push(`${jRival(st,0)} starts with ${t.rgoods} goods.`);if(t.rdj)o.push(`${jRival(st,0)} starts with a djinn.`);if(t.short)o.push(`Everyone has ${t.short} fewer camels: a short game.`);
+  if(t.scarce)o.push(`Goods are scarce: ${t.scarce} leave the market.`);if(t.limit)o.push(`The game stops after round ${t.limit}.`);if(t.dbl)o.push(`${J_KIND[t.dbl]||t.dbl} tiles count double for the goal.`);return o}
+function jRival(st,k){const r=J_REGIONS[st.region].riv;return r[k%r.length]}
+// ---------- setup and goals over the engine (E = {newGame, setSeed, G, finish, scoreOf, owner, refillMarket}) ----------
+function jSetup(E,st,o){o=o||{};const np=st.np,seats=['ai'];for(let i=1;i<np;i++)seats.push('ai');if(o.human)seats[0]='human';
+  const lv=seats.map((x,i)=>i===0?(o.plv||'normal'):'j'+Math.max(1,Math.min(10,st.ai-(i>1?(np>=4?2:1):0))));
+  const names=['You'];for(let i=1;i<np;i++)names.push(jRival(st,i-1));
+  if(o.seed!=null)E.setSeed(o.seed);E.newGame({np,seats,lv,names,ex:Object.assign({artisans:false,sultan:false,thieves:false,promos:false},st.ex),mode:'x'});
+  const G=E.G,t=st.tw,me=G.pl[0],boss=G.pl[1];G.jst=st.id;
+  if(t.gift)me.coins+=t.gift;if(t.cut)me.coins=Math.max(0,me.coins-t.cut);if(t.purse)for(const p of G.pl.slice(1))p.coins+=t.purse;
+  if(t.rgoods){for(let k=0;k<t.rgoods&&G.rdeck.length;k++){const r=G.rdeck.shift();if(r==='fakir')boss.fk++;else boss.res.push(r)}E.refillMarket()}
+  if(t.rdj){let i=G.djDeck.indexOf(t.rdj);if(i>=0){G.djDeck.splice(i,1);boss.dj.push(t.rdj)}}
+  if(t.short)for(const p of G.pl)p.camels=Math.max(4,p.camels-t.short);
+  if(t.scarce){for(let k=0;k<t.scarce&&G.market.length;k++)G.rdisc.push(G.market.pop())}
+  jApplyPerks(G,o.perks||[]);return G}
+function jApplyPerks(G,ids){const me=G.pl[0];for(const id of ids){const pk=J_PERKS.find(p=>p.id===id);if(!pk)continue;const e=pk.e;
+  if(e.coins)me.coins+=e.coins;if(e.camel)me.camels+=e.camel;if(e.rival)for(const p of G.pl.slice(1))p.coins=Math.max(0,p.coins-e.rival);
+  if(e.goods)for(let k=0;k<e.goods&&G.rdeck.length;k++){const r=G.rdeck.shift();if(r==='fakir')me.fk++;else me.res.push(r)}
+  if(e.fakir)for(let k=0;k<e.fakir;k++){const i=G.rdeck.indexOf('fakir');if(i<0)break;G.rdeck.splice(i,1);me.fk++}
+  for(const [key,col] of [['vz','vizier'],['el','elder']])if(e[key])for(let k=0;k<e[key];k++){const i=G.bag.indexOf(col);if(i<0)break;G.bag.splice(i,1);me[key]++}}}
+// call after every move: enforces the round limit; returns true when the game ended because of it
+function jTick(E,st){const G=E.G;if(st.tw.limit&&!G.over&&G.phase==='bid'&&G.round>st.tw.limit){E.finish();return true}return false}
+function jMetrics(E,st){const G=E.G,p=G.pl[0],s=E.scoreOf(p);const best=Math.max(...G.pl.slice(1).map(q=>E.scoreOf(q).total));const mine=G.board.filter(t=>E.owner(t)===0);
+  const dbl=st.tw.dbl?mine.filter(t=>t.k===st.tw.dbl).length:0;
+  return {won:!!G.over&&G.over.win.length===1&&G.over.win[0]===0,score:s.total,margin:s.total-best,coins:p.coins,goods:s.goods,tiles:mine.length,djinns:p.dj.length,round:G.round,
+    kind:k=>mine.filter(t=>t.k===k).length*(st.tw.dbl===k?2:1),dbl}}
+function jGoalMet(st,m){if(!m.won)return false;const g=st.goal;switch(g.t){case 'win':return true;case 'score':return m.score>=g.v;case 'margin':return m.margin>=g.v;case 'by':return m.round<g.v;
+  case 'tiles':return m.tiles+m.dbl>=g.v;case 'goods':return m.goods>=g.v;case 'coins':return m.coins>=g.v;case 'djinns':return m.djinns>=g.v;case 'kind':return m.kind(g.k)>=g.v}return false}
+function jStars(st,m){if(!jGoalMet(st,m))return 0;return m.margin>=st.m3?3:m.margin>=st.m2?2:1}
+// difficulty used by the tests and the map: rival strength plus what the twists add (the goal itself is checked by simulation)
+function jDifficulty(st){const t=st.tw;return st.ai*10+(st.np-2)*6+(t.purse||0)/3+(t.rgoods||0)*2+(t.rdj?6:0)+(t.cut||0)/3-(t.gift||0)/3+(st.boss?4:0)}
+// ---------- economy: coins, stars, perks, chests, skins, trophies ----------
+const J_TIER_COST=[0,40,90,160,260,400];
+const J_PERKS=[ // id, name, tier, effect
+ ['purse1','Small Purse',1,{coins:5}],['camel1','Spare Camel',1,{camel:1}],['pack1','Trade Pack',1,{goods:1}],['hint1','Lamp of Hints',1,{hint:3}],['bribe1','Small Bribe',1,{rival:4}],
+ ['purse2','Fat Purse',2,{coins:10}],['pack2','Caravan Pack',2,{goods:2}],['mystic1','Mystic Charm',2,{fakir:1}],['sage1','Sage Friend',2,{el:1}],['hint2','Bright Lamp',2,{hint:6}],['bribe2','Bribe',2,{rival:8}],
+ ['purse3','Merchant Chest',3,{coins:15}],['court1','Court Friend',3,{vz:1}],['camel2','Two Spare Camels',3,{camel:2}],['pack3','Silk Road Pack',3,{goods:3}],['satchel','Wide Satchel',3,{coins:8,goods:1}],['bribe3','Heavy Bribe',3,{rival:12}],
+ ['purse4','Sultan Purse',4,{coins:20}],['sage2','Two Sages',4,{el:2}],['mystic2','Mystic Circle',4,{fakir:2}],['hint3','Lamp of Ages',4,{hint:12}],['court2','Two Court Friends',4,{vz:2}],
+ ['purse5','Treasury Key',5,{coins:30}],['pack4','Bazaar Pact',5,{goods:4,coins:5}],['bribe4','Rival Debts',5,{rival:20}],['crown','Desert Crown',5,{coins:10,vz:1,el:1}]].map(([id,n,tier,e])=>({id,n,tier,e,cost:J_TIER_COST[tier]}));
+function jPerkText(pk){const e=pk.e,o=[];if(e.coins)o.push(`+${e.coins} starting coins`);if(e.camel)o.push(`+${e.camel} camel${e.camel>1?'s':''}`);if(e.goods)o.push(`start with ${e.goods} goods`);
+  if(e.fakir)o.push(`start with ${e.fakir} Mystic${e.fakir>1?'s':''}`);if(e.el)o.push(`start with ${e.el} Sage${e.el>1?'s':''}`);if(e.vz)o.push(`start with ${e.vz} Advisor${e.vz>1?'s':''}`);
+  if(e.rival)o.push(`rivals start ${e.rival} coins poorer`);if(e.hint)o.push(`${e.hint} hints per stage`);return o.join(', ')}
+const J_SKINS=[['sand','Sand (default)'],['dunes','Dune Gold'],['salt','Salt White'],['copper','Copper'],['night','Midnight'],['lakes','Lake Jade'],['lamp','Lamp Violet'],['mirage','Mirage Amber'],['throne','Royal Gold']];
+function jNewSave(){return {v:1,stars:{},coins:0,owned:[],equip:[],chests:[],skin:'sand',plays:0,wins:0}}
+function jLoad(store){try{const s=JSON.parse(store.getItem('soq_journey1'));if(s&&s.v===1)return Object.assign(jNewSave(),s)}catch(e){}return jNewSave()}
+function jSave(store,s){try{store.setItem('soq_journey1',JSON.stringify(s));return true}catch(e){return false}}
+function jTotalStars(s){return Object.values(s.stars).reduce((a,b)=>a+b,0)}
+function jUnlocked(s,id){return id===1||(s.stars[id-1]||0)>0}
+function jRegionDone(s,r){return (s.stars[(r+1)*J_PER]||0)>0}
+function jSlots(s){let n=1;for(let r=0;r<J_REGIONS.length;r+=2)if(jRegionDone(s,r))n++;return Math.min(5,n)}
+function jReward(st,prev,stars){const base=10+5*st.region+(st.boss?20:0);if(!stars)return 2;const fresh=Math.max(0,stars-prev);return Math.round((prev?base*.4:base)+fresh*(8+2*st.region))}
+// record a finished attempt; returns what was earned (coins, chest, new feature) so the UI can show it
+function jRecord(s,st,stars){const prev=s.stars[st.id]||0;const coins=jReward(st,prev,stars);s.coins+=coins;s.plays++;if(stars)s.wins++;if(stars>prev)s.stars[st.id]=stars;
+  let chest=null;if(stars&&st.boss&&!s.chests.includes(st.region)){s.chests.push(st.region);const c=60+40*st.region;s.coins+=c;chest={coins:c,skin:J_SKINS[st.region+1]}}
+  return {coins,chest,stars,prev}}
+function jBuy(s,id){const pk=J_PERKS.find(p=>p.id===id);if(!pk||s.owned.includes(id)||s.coins<pk.cost||!jTierOpen(s,pk.tier))return false;s.coins-=pk.cost;s.owned.push(id);return true}
+function jTierOpen(s,tier){return tier<=1+s.chests.length}
+function jEquip(s,id){if(!s.owned.includes(id))return false;const i=s.equip.indexOf(id);if(i>=0){s.equip.splice(i,1);return true}if(s.equip.length>=jSlots(s))return false;s.equip.push(id);return true}
+function jHints(s){return 3+s.equip.reduce((a,id)=>{const pk=J_PERKS.find(p=>p.id===id);return a+(pk&&pk.e.hint||0)},0)}
+function jTrophies(s){const t=[];J_REGIONS.forEach((r,i)=>{if(jRegionDone(s,i))t.push(`Conqueror of ${r.n}`)});const st=jTotalStars(s);for(const n of [25,100,200,300])if(st>=n)t.push(`${n} stars`);
+  if(s.owned.length>=J_PERKS.length)t.push('Every perk owned');if(J_STAGES.every(x=>(s.stars[x.id]||0)===3))t.push('Perfect journey');return t}
+if(typeof module!=='undefined')module.exports={J_FEAT,J_REGIONS,J_ROWS,J_STAGES,J_PER,J_LVL,J_PERKS,J_SKINS,jInstallLevels,jFeatures,jNewFeature,jUnlockAt,jGoalText,jTwistText,jSetup,jApplyPerks,jTick,jMetrics,jGoalMet,jStars,jDifficulty,
+  jNewSave,jLoad,jSave,jTotalStars,jUnlocked,jRegionDone,jSlots,jReward,jRecord,jBuy,jTierOpen,jEquip,jHints,jTrophies,jPerkText,jRival};
+
+</script>
+<script>
+// ---------- The Journey in the browser: map, stage card, coach strip, locked features, camp (perks), trophy room. Rules and data: journey.js ----------
+const JR={on:false,st:null,reg:0,sel:null,save:null,res:null,hints:0,camp:false};
+const JR_MAXREG=8;   // regions the map offers (all 8 are data-complete and simulated)
+jInstallLevels(LVL);
+const jStore=()=>{try{return window.localStorage}catch(e){return {getItem(){return null},setItem(){}}}};
+function jS(){if(!JR.save)JR.save=jLoad(jStore());return JR.save}
+function jPut(){jSave(jStore(),jS())}
+const jEnv={newGame,setSeed,get G(){return G},finish,scoreOf,owner,refillMarket};
+// which feature the decision in front of the player belongs to
+function jCat(){if(!G)return null;if(G.q){const k=G.q.kind;return k==='claim'?'walk':k==='djinn'?'djinns':k==='item'?'crafters':jStepCat()}return G.phase==='bid'?'bid':jStepCat()}
+function jStepCat(){return {move:'walk',tribe:'tribe',tile:'tile',sell:'sell'}[G.step]||'walk'}
+function jLocked(k){return JR.on&&JR.st&&jUnlockAt(k)>JR.st.id}
+// a locked decision is taken by your caravan-mistress (the computer) so you only meet what this stage teaches
+function jAutoNow(){if(!JR.on||!G||G.over||!G.jst)return false;const s=sideToAct();if(s<0||!P(s).human)return false;return jLocked(jCat())}
+function jClasses(){const b=document.body;if(!b)return;b.classList.toggle('jr',JR.on);for(const f of J_FEAT)b.classList.toggle('jl-'+f[0],JR.on&&jLocked(f[0]));
+  if(JR.on){const r=J_REGIONS[JR.st.region];b.style.setProperty('--jbg',r.pal[0]);b.style.setProperty('--jink',r.pal[1]);b.style.setProperty('--jacc',r.pal[2])}}
+function jOnRefresh(){if(!JR.on||!G||!G.jst)return;jTick(jEnv,JR.st);jClasses();jCoach()}
+function jCoach(){let el=document.getElementById('jcoach');const line=document.getElementById('line');if(!line)return;if(!el){el=document.createElement('div');el.id='jcoach';el.setAttribute('aria-live','polite');line.parentNode.insertBefore(el,line)}
+  const st=JR.st,nf=jNewFeature(st.id),auto=jAutoNow();
+  const next=G.over?'The game is over.':auto?'Hadiya handles this part for you.':sideToAct()>=0&&P(sideToAct()).human?jNext():'Your rival is playing.';
+  el.innerHTML=`<b>Stage ${st.n}${st.boss?' · Boss':''}</b><span>${esc(jGoalText(st))}${nf&&G.round<=1?' <em>New: '+esc(nf.t)+'</em>':''}</span><i>${esc(next)}</i>`}
+function jNext(){if(G.q)return 'Answer the question.';if(G.phase==='bid')return 'Tap a glowing spot to bid for turn order.';
+  return {move:G.move?'Tap a glowing tile to drop the next person.':'Tap a glowing tile to pick up its people.',tribe:'Choose what your tribe does.',tile:'Use the tile you stopped on.',sell:'Sell goods or end your turn.'}[G.step]||'Your move.'}
+// ---------- start a stage ----------
+function jPlay(id){const st=J_STAGES[id-1];if(!st||!jUnlocked(jS(),id))return;JR.on=true;JR.st=st;JR.res=null;JR.hints=jHints(jS());
+  UI.fx.length=0;UI.fxSeen=0;resetScene();UI.modal=null;UI.overFor=null;UI.setup.np=st.np;
+  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();refresh()}
+function jExit(){JR.on=false;JR.st=null;jClasses();const c=document.getElementById('jcoach');if(c)c.remove()}
+function jFinish(){if(JR.res||!G||!G.over||!JR.st)return JR.res;const m=jMetrics(jEnv,JR.st);const stars=jStars(JR.st,m);JR.res=Object.assign(jRecord(jS(),JR.st,stars),{m});jPut();return JR.res}
+// ---------- screens ----------
+const jStarsHtml=(n,cls)=>`<span class="jstars ${cls||''}" aria-label="${n} of 3 stars">${[1,2,3].map(k=>`<img src="media/ui-star-${k<=n?'on':'off'}.webp" alt="">`).join('')}</span>`;
+function jRegVars(r){const R=J_REGIONS[r];return `--jbg:${R.pal[0]};--jink:${R.pal[1]};--jacc:${R.pal[2]};--jpic:url(media/${R.bg})`}
+function jMapHtml(){const s=jS(),r=JR.reg,R=J_REGIONS[r];const st0=r*J_PER;const open=r===0||jRegionDone(s,r-1);
+  if(JR.sel==null||J_STAGES[JR.sel-1].region!==r){let f=st0+1;for(let i=st0+1;i<=st0+J_PER;i++)if(jUnlocked(s,i))f=i;JR.sel=f}
+  const sel=J_STAGES[JR.sel-1];
+  const nodes=J_STAGES.slice(st0,st0+J_PER).map(st=>{const ok=open&&jUnlocked(s,st.id),n=s.stars[st.id]||0;
+    return `<button type="button" class="jnode${st.boss?' boss':''}${JR.sel===st.id?' on':''}${n?' done':''}" data-j="sel" data-id="${st.id}" ${ok?'':'disabled'} aria-label="Stage ${st.n}${st.boss?' boss':''}${ok?'':', locked'}" title="${ok?'':'Clear the stage before it first'}"><b>${st.boss?'Boss':st.n}</b>${n?jStarsHtml(n,'sm'):''}</button>`}).join('');
+  const nf=jNewFeature(sel.id),tw=jTwistText(sel),ok=open&&jUnlocked(s,sel.id);
+  return `<div class="mbox jmap" style="${jRegVars(r)}"><div class="jhead"><button type="button" class="btn sm" data-j="prev" ${r?'':'disabled'} aria-label="Previous region">‹</button><div><h2>${esc(R.n)}</h2><p>Region ${r+1} of ${JR_MAXREG}</p></div><button type="button" class="btn sm" data-j="next" ${r<JR_MAXREG-1?'':'disabled'} aria-label="Next region">›</button></div>
+   <div class="jbank"><span><img src="media/ui-star-on.webp" alt=""> ${jTotalStars(s)}</span><span><img src="media/icon-coin.webp" alt="" > ${s.coins} coins</span><button type="button" class="btn sm" data-j="camp">Camp</button><button type="button" class="btn sm" data-j="tro">Trophies</button></div>
+   ${open?'':`<p class="jlock">Beat the boss of ${esc(J_REGIONS[r-1].n)} to open this region.</p>`}
+   <div class="jgrid">${nodes}</div>
+   <div class="jcard"><h3>Stage ${sel.n}${sel.boss?' · Boss':''} <small>vs ${esc(Array.from({length:sel.np-1},(_,i)=>jRival(sel,i)).join(', '))} · strength ${sel.ai}/10</small></h3><p class="jgoal">${esc(jGoalText(sel))}</p>
+    ${nf?`<p class="jnew">New: ${esc(nf.t)}</p>`:''}${tw.length?`<ul class="jtw">${tw.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    <p class="jstar-rule">1 star: reach the goal. 2 stars: also win by ${sel.m2}+. 3 stars: win by ${sel.m3}+.</p>
+    <div class="acts"><button type="button" class="btn go big" data-j="play" data-id="${sel.id}" ${ok?'':'disabled'}>Play stage ${sel.n}</button><button type="button" class="btn" data-j="home">Back</button></div></div></div>`}
+function jCampHtml(){const s=jS(),slots=jSlots(s);let h='';for(let t=1;t<=5;t++){const open=jTierOpen(s,t);h+=`<h3>Tier ${t} <small>${J_TIER_COST[t]} coins${open?'':' · opens after '+(t-1)+' region chest'+(t>2?'s':'')}</small></h3><div class="jperks">`;
+  for(const pk of J_PERKS.filter(p=>p.tier===t)){const own=s.owned.includes(pk.id),eq=s.equip.includes(pk.id);
+    h+=`<div class="jperk${eq?' on':''}"><b>${esc(pk.n)}</b><span>${esc(jPerkText(pk))}</span>${own?`<button type="button" class="btn sm" data-j="equip" data-id="${pk.id}" ${!eq&&s.equip.length>=slots?'disabled':''}>${eq?'Unequip':'Equip'}</button>`:`<button type="button" class="btn sm" data-j="buy" data-id="${pk.id}" ${open&&s.coins>=pk.cost?'':'disabled'}>Buy ${pk.cost}</button>`}</div>`}h+='</div>'}
+  return `<div class="mbox jcamp"><h2>Camp</h2><p class="lede">${s.coins} coins · ${s.equip.length} of ${slots} perk slots used. Perks help in every stage. Beat region bosses for more slots and tiers.</p>${h}<div class="acts"><button type="button" class="btn go" data-j="map">Back to the map</button></div></div>`}
+function jTroHtml(){const s=jS(),tr=jTrophies(s);
+  return `<div class="mbox jtro"><h2>Trophy room</h2>${tr.length?`<ul class="jtrl">${tr.map(t=>`<li><img src="media/ui-trophy.webp" alt=""> ${esc(t)}</li>`).join('')}</ul>`:'<p class="lede">Beat a region boss to win your first trophy.</p>'}
+   <h3>Board frames</h3><div class="jskins">${J_SKINS.map((k,i)=>{const own=i===0||s.chests.includes(i-1);return `<button type="button" class="btn sm${s.skin===k[0]?' on':''}" data-j="skin" data-id="${k[0]}" ${own?'':'disabled'} title="${own?'':'Open the chest of region '+i}">${esc(k[1])}</button>`}).join('')}</div>
+   <p class="lede">${s.plays} stages played, ${s.wins} won, ${jTotalStars(s)} of ${J_STAGES.length*3} stars.</p><div class="acts"><button type="button" class="btn go" data-j="map">Back to the map</button></div></div>`}
+function jOverHtml(){const r=jFinish()||{stars:0,coins:0,m:{won:false}},st=JR.st,nx=J_STAGES[st.id];const won=r.stars>0;
+  return `<div class="mbox over jover" style="${jRegVars(st.region)}"><h2>${won?'Stage cleared!':r.m.won?'You won, but missed the goal':'Not this time'}</h2>${jStarsHtml(r.stars,'big')}<p class="jgoal">${esc(jGoalText(st))}</p>
+   <p class="lede">+${r.coins} coins${r.chest?` · Region chest: +${r.chest.coins} coins and the ${esc(r.chest.skin[1])} board frame`:''}</p>${scoreTable()}
+   <div class="acts">${won&&nx?`<button type="button" class="btn go" data-j="play" data-id="${nx.id}">Next stage</button>`:''}<button type="button" class="btn${won?'':' go'}" data-j="play" data-id="${st.id}">Retry</button><button type="button" class="btn" data-j="map">Map</button></div></div>`}
+function jHomeHtml(){const s=jS();const nx=J_STAGES.find(x=>!s.stars[x.id])||J_STAGES[J_STAGES.length-1];
+  return `<div class="acts big jhome"><button type="button" class="btn go big" data-j="play" data-id="${nx.id}">▶ ${jTotalStars(s)?'Continue the journey':'Start the journey'}</button><button type="button" class="btn" data-j="map">Journey map</button><button type="button" class="btn" data-j="classic">Classic game</button></div>`}
+function jSkin(){document.documentElement.dataset.jsk=jS().skin}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-j]');if(!b||b.disabled)return;const a=b.dataset.j,id=+b.dataset.id||0,s=jS();e.preventDefault();
+  if(a==='map'){if(JR.on&&G&&!G.over){/* leave a stage mid-game: it counts as nothing */}jExit();UI.modal='journey';JR.reg=JR.reg||0;render();return}
+  if(a==='sel'){JR.sel=id;render();return}if(a==='prev'){JR.reg=Math.max(0,JR.reg-1);JR.sel=null;render();return}if(a==='next'){JR.reg=Math.min(JR_MAXREG-1,JR.reg+1);JR.sel=null;render();return}
+  if(a==='play'){jPlay(id);return}if(a==='home'){jExit();UI.classic=false;UI.modal='start';render();return}if(a==='classic'){jExit();UI.classic=true;UI.modal='start';render();return}
+  if(a==='camp'){UI.modal='jcamp';render();return}if(a==='tro'){UI.modal='jtro';render();return}
+  if(a==='buy'){if(jBuy(s,b.dataset.id))jPut();render();return}if(a==='equip'){if(jEquip(s,b.dataset.id))jPut();render();return}
+  if(a==='skin'){s.skin=b.dataset.id;jPut();jSkin();render();return}});
+// hint charges: "What should I do?" costs one charge in a stage (perks add charges)
+document.addEventListener('click',e=>{if(!JR.on||!(e.target.closest&&e.target.closest('#whatbtn')))return;if(JR.hints<=0){e.stopImmediatePropagation();e.preventDefault();return}JR.hints--;const w=document.getElementById('whatbtn');if(w)w.dataset.left=JR.hints},true);
+document.addEventListener('DOMContentLoaded',jSkin);
 
 </script>
 <script>window.GXLAB_CSS="/* GX LAB (test mode only; every rule is under #gxlab-* / .gxl-*, so the page is untouched when test mode is off) */\n#gxlab-bar{position:fixed;z-index:2147483640;top:max(2px,var(--sat,env(safe-area-inset-top,0px)));left:2px;display:flex;gap:3px;align-items:center;max-width:calc(100vw - 4px);font:700 12px/1 system-ui,-apple-system,sans-serif}\n#gxlab-bar.r{left:auto;right:2px;flex-direction:row-reverse}\n#gxlab-bar button,.gxl-panel button{font:700 12px/1 system-ui,-apple-system,sans-serif;color:#f4ead8;background:rgba(36,24,16,.86);border:1px solid #f0c05a;border-radius:9px;padding:0 8px;min-height:28px;cursor:pointer;touch-action:manipulation;white-space:nowrap}\n#gxlab-bar button.on{background:#f0c05a;color:#2a1b10}\n#gxlab-bar .gxl-r button{min-width:30px;padding:0 4px}\n#gxlab-bar .gxl-r button[aria-pressed=true]{background:#2f7d4f;border-color:#2f7d4f}\n#gxlab-bar .gxl-r button[data-s=bad][aria-pressed=true]{background:#b3382c;border-color:#b3382c}\n#gxlab-bar .gxl-r{display:flex;gap:3px}\n.gxl-panel{position:fixed;z-index:2147483600;left:0;right:0;bottom:0;height:min(78vh,640px);display:flex;flex-direction:column;box-sizing:border-box;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.55);font:500 14px/1.35 system-ui,-apple-system,sans-serif;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}\n.gxl-panel[hidden]{display:none}\n@media (min-width:700px){.gxl-panel{left:auto;top:0;width:380px;height:auto;border-radius:0;border-width:0 0 0 1.5px}}\n.gxl-h{display:flex;gap:6px;align-items:center;padding:8px 8px 6px 12px;border-bottom:1px solid #4a3326;flex:none}\n.gxl-h h2{margin:0;flex:1;min-width:0;font:800 15px/1.2 system-ui,sans-serif;color:#f0c05a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.gxl-panel button{min-height:40px}\n.gxl-tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px 0;flex:none}\n.gxl-tools button{flex:1 1 auto}\n.gxl-body{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 10px 14px;flex:1;min-height:0}\n.gxl-g{font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bca78c;margin:12px 0 4px}\n.gxl-row,.gxl-item{border:1px solid #4a3326;border-radius:11px;padding:8px 10px;margin:5px 0;background:rgba(255,255,255,.03)}\n.gxl-row{display:flex;gap:8px;align-items:center}\n.gxl-row .gxl-t{flex:1;min-width:0}\n.gxl-row b,.gxl-item .gxl-p{display:block;font:700 14px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-row small,.gxl-ask{display:block;color:#9fd6ff;font:600 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}\n.gxl-go{border-color:#f0c05a!important;background:rgba(240,192,90,.14)!important;color:#f0c05a!important;font-weight:800!important;min-width:58px}\n.gxl-go.here{background:#f0c05a!important;color:#2a1b10!important}\n.gxl-chip{min-width:44px;font-size:18px!important;padding:0!important;border-color:#4a3326!important;background:transparent!important}\n.gxl-rate{display:flex;gap:6px;margin-top:6px}\n.gxl-rate button{flex:1;padding:0 4px}\n.gxl-rate button[aria-pressed=true][data-s=ok]{background:#2f7d4f;border-color:#2f7d4f}\n.gxl-rate button[aria-pressed=true][data-s=bad]{background:#b3382c;border-color:#b3382c}\n.gxl-rate button[aria-pressed=true][data-s=skip]{background:#6b5a48;border-color:#6b5a48}\n.gxl-item .gxl-top{display:flex;gap:8px;align-items:center;margin-top:5px}\n.gxl-item .gxl-top .gxl-ask{flex:1}\n.gxl-note{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid #b3382c;background:#150d08;color:#f4ead8;font:500 16px system-ui,sans-serif}\n.gxl-ed{font:800 12px/1.2 system-ui,sans-serif;color:#bca78c;margin:10px 0 2px}\n.gxl-ed b{color:#f4ead8}\n.gxl-toast{position:fixed;z-index:2147483100;left:50%;bottom:90px;transform:translateX(-50%);background:#2f7d4f;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 14px;border-radius:10px;pointer-events:none}\n.gxl-fb{position:fixed;z-index:2147483200;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;background:#241810;color:#f4ead8;border:1.5px solid #f0c05a;border-radius:12px;padding:10px;display:grid;gap:8px}\n.gxl-fb textarea{width:100%;min-height:110px;box-sizing:border-box;background:#150d08;color:#f4ead8;border:1px solid #4a3326;border-radius:8px;font:12px system-ui}\n.gxl-fb button{min-height:40px;border-radius:10px;border:1.5px solid #f0c05a;background:transparent;color:#f4ead8;font:700 13px system-ui}\n";</script>
