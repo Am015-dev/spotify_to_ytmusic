@@ -31,7 +31,7 @@
     return G.figs.filter(function (f) { return f.kind === 'hero'; }).map(function (f) {
       var H = D.HERO[f.cls], p = camp(f), xp = (p ? p.xp : 0) + (f.sxp || 0), lv = f.lvl || 1, nx = D.XP_LEVEL[lv] || D.XP_LEVEL[D.XP_LEVEL.length - 1], pv = D.XP_LEVEL[lv - 1] || 0;
       var cs = Object.keys(f.cond || {}).map(function (c) { return D.COND_NAME[c] || c; });
-      var its = (f.items || []).map(function (it) { var I = D.ITEM_BY[it.id] || { n: it.id, slot: '?' }; return '<i class="' + (it.st === 'ok' ? '' : 'used') + '">' + esc(I.n) + ' <small>' + esc(I.slot) + (it.st === 'ok' ? '' : ', used') + '</small></i>'; }).join('');
+      var its = (f.items || []).map(function (it) { var I = D.ITEM_BY[it.id] || { n: it.id, slot: '?' }; return '<i class="' + (it.st === 'ok' ? '' : 'used') + '">' + artImg('item', it.id) + esc(I.n) + ' <small>' + esc(I.slot) + (it.st === 'ok' ? '' : ', used') + '</small></i>'; }).join('');
       return '<div class="tmat" style="--hc:' + H.col + '">' + por(H.tile) + '<div class="tmb"><div class="tmh"><b>' + esc(H.n) + '</b><span>Level ' + lv + (f.exh ? ' · exhausted' : f.hp <= 0 ? ' · knocked out' : '') + '</span></div>' +
         '<p class="trole">' + esc(H.role) + '</p>' +
         '<div class="tst"><span>HP ' + Math.max(0, f.hp) + '/' + f.max + '</span>' + bar(f.hp, f.max, '#7fc46a') + '</div>' +
@@ -52,7 +52,7 @@
     E.liveHeroes(G).forEach(function (f) { f.hand.forEach(function (c) { E.parse(D.CARD[c].top + ',' + D.CARD[c].bot).forEach(function (a) { if (a.t === 'infuse') (make[a.e] = make[a.e] || []).push(D.CARD[c].n); if (a.use) (use[a.use.e] = use[a.use.e] || []).push(D.CARD[c].n); }); }); });
     return '<div class="telb">' + E.EL.map(function (e) {
       var s = G.el[e] || 0;
-      return '<div class="tel s' + s + '" style="--ec:' + ELC[e] + '"><span class="tei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">' + EL_SVG[e] + '</svg></span><b>' + esc(D.EL_NAME[e]) + '</b><span class="tes">' + ST[s] + '</span>' +
+      return '<div class="tel s' + s + '" style="--ec:' + ELC[e] + '"><span class="tei">' + artImg('el', e) + '</span><b>' + esc(D.EL_NAME[e]) + '</b><span class="tes">' + ST[s] + '</span>' +
         '<p class="tsmall">' + (make[e] ? 'Made by: ' + make[e].map(esc).join(', ') : 'No card in hand makes it') + (use[e] ? '<br>Used by: ' + use[e].map(esc).join(', ') : '') + '</p></div>';
     }).join('') + '</div><p class="tsmall">A card that makes an element sets it strong at the end of that turn. It wanes each round end, then goes inert. Using it (strong or waning) gives that card its bonus and spends it.</p>';
   }
