@@ -12,7 +12,7 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 2. Company phase (Dawn): declare the Company (move it up to its unseen steps; in a Dawn-held city or stronghold heal 1 taint and wake that nation), change the guide, or enter the Ashen Road from Blackgate or Wraithpass.
 3. Hunt allocation (Gloam): 0 to (companions in the Company) dice into the hunt box; at least 1 if the Dawn took dice back this turn; always may put 1.
 4. Roll: Dawn rolls all its dice; Gloam rolls the rest; every Gaze result goes to the hunt box.
-5. Actions: Dawn first, then alternate one die each. A side with fewer dice left may pass. When one side is out, the other uses the rest. Lamps: once per turn change a die to another face (Dawn: not to Will; the used Lamp passes to the Gloam, who may turn one die into the Gaze, once).
+5. Actions: Dawn first, then alternate one die each. A side with fewer dice left may pass. When one side is out, the other uses the rest. Lamps: once per turn change a die to another face (Dawn: not to Will; the used Lamp passes to the Gloam, who may change one die to any face except the Gaze, once per turn).
 6. On the Ashen Road, if the Company neither moved nor hid this turn: +1 taint. Then the military victory check.
 
 ## Dice

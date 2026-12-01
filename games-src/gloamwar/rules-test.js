@@ -87,6 +87,50 @@ G = fresh(); G.phase = 'act'; G.dice.D = ['E']; G.used.D = [false]; G.act = 'D';
 ok(!W.validMoves(G).some(m => m.t === 'lamp'), 'one Lamp per turn');
 // minion brings a die
 G = fresh(); G.C.vael = 'corvel'; eq(W.diceCount(G, 'G'), 8, 'a minion adds a Gloam die');
+// ---------------- audit additions (RULES-AUDIT.md rows)
+const atk = (G) => { G.pol.pt.s = 0; G.pol.hl.s = 0; G.pol.hl.a = true; G.pol.gr.s = 0; G.hand.D = []; G.hand.G = []; G.phase = 'act'; return G; };
+// Siege Ladders (Gloam table card) helps only a Gloam stormer
+G = atk(fresh()); G.A = { hollowdeep: { hl: [4, 0, 0] } }; G.IN = { hollowdeep: { pt: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'D', 'hollowdeep', 'hollowdeep', null, {}); undo(); eq(W.units(G.IN.hollowdeep), 2, 'Gloam Siege Ladders do not help a Dawn stormer (still 6s)');
+G = atk(fresh()); G.A = { lanternvale: { pt: [4, 0, 0] } }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'G', 'lanternvale', 'lanternvale', null, {}); undo(); ok(!W.inAt(G, 'lanternvale'), 'Siege Ladders: a Gloam stormer hits on 5');
+// combat cards: cancel always wins; siege-only cards only for the stormer; initiative order
+{ const m = W.cardOps({}, { cards: { att: 'gc07', def: 'dc24' }, round: 1 }); eq(m.def.plus, 0, 'a cancel card cancels a lower-initiative card too'); }
+{ const m = W.cardOps({}, { cards: { att: 'ds11', def: 'gc16' }, round: 1 }); eq([m.att.plus, m.def.plus], [0, 0], 'two cancels: the first in initiative order (defender on ties) wins'); }
+G = atk(fresh()); { const B = { siege: true, as: 'G', ds: 'D', from: 'lanternvale', to: 'lanternvale' }; ok(W.combatOK(G, B, 'G', 'gs14') && !W.combatOK(G, B, 'D', 'gs14'), 'hit-on-5 siege card: stormer only'); }
+{ const B = { siege: false, as: 'G', ds: 'D', from: 'a', to: 'b' }; ok(!W.combatOK(fresh(), B, 'G', 'gs20'), 'siege cards not playable in a field battle'); ok(!W.combatOK(fresh(), B, 'D', 'dc22'), 'attack-only cards not for the defender'); }
+// Gloamriders and lone leaders
+G = fresh(); G.A = { tansytor: { hl: [0, 0, 1] } }; ok(!W.riderOK(G, 'tansytor'), 'Gloamriders never fly into a region with Dawn pieces');
+G = fresh(); { const nb = W.REG.tansytor.adj[0]; G.A = { tansytor: { pt: [0, 0, 2] } }; G.A[nb] = { hl: [3, 0, 0] }; G.pol.hl.s = 0; const r0 = G.R.pt[2]; W.moveArmy(G, 'D', nb, 'tansytor', { hl: [3, 0, 0] }); eq([Object.keys(G.A.tansytor).join(), G.R.pt[2] - r0], ['hl', 2], 'an army entering drives lone Gloamriders back to reserve'); ok(!W.checkInvariants(G).some(x => /mixed/.test(x)), 'one side per army object'); }
+// sieges
+G = fresh(); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.pol.pt.s = 0; W.moveArmy(G, 'G', 'lanternvale', 'kettlecross', { pt: [3, 0, 0] }); ok(!G.IN.lanternvale && G.A.lanternvale && G.A.lanternvale.gr, 'the garrison comes out when the besieger leaves'); }
+G = atk(fresh()); { const nb = W.REG.lanternvale.adj[0]; G.A = { lanternvale: { gr: [6, 3, 1] } }; G.A[nb] = { pt: [8, 0, 0] }; W.startBattle(G, 'G', nb, 'lanternvale', null, {}); ok(G.pend.d.stage === 'choose', 'stronghold defender may fall back behind the walls'); W.performMove(G, { t: 'walls' }); ok(W.units(G.IN.lanternvale) === 5 && G.IN.lanternvale.gr[1] === 3, 'at most 5 units behind the walls (elites first)'); }
+G = atk(fresh()); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [3, 0, 0] } }; undo = fixed(5); W.startBattle(G, 'D', 'lanternvale', 'lanternvale', null, { sortie: true }); undo(); ok(!W.armyAt(G, 'lanternvale', 'G'), 'sortie is a field battle: the garrison hits on 5'); }
+// casualties: Dawn gone for good, Gloam back to reserve; leaders fall with the last unit
+G = fresh(); { const d0 = G.dead.hl[0], r0 = G.R.pt[0]; W.takeHits(G, { hl: [1, 0, 0] }, 1, false, null, {}, false); W.takeHits(G, { pt: [1, 0, 0] }, 1, true, null, {}, false); eq([G.dead.hl[0] - d0, G.R.pt[0] - r0], [1, 1], 'Dawn losses are gone, Gloam losses return to reserve'); }
+G = fresh(); G.A = { tansytor: { hl: [0, 0, 2] } }; W.clean(G, 'tansytor'); ok(!G.A.tansytor && G.dead.hl[2] === 2, 'Dawn leaders without units fall');
+// the hunt
+G = fresh(); G.phase = 'act'; G.hb = { g: 1, d: 2 }; G.pool = [{ v: 1, r: 0 }]; undo = fixed(4); W.companyMove(G); undo(); ok(G.pend && G.pend.h === 'damage', 'each Dawn die already in the hunt box makes the hunt need 1 less (4 hits after 2 moves)');
+G = fresh(); G.phase = 'act'; G.hb = { g: 1, d: 5 }; G.pool = [{ v: 1, r: 0 }]; undo = fixed(1); W.companyMove(G); undo(); ok(!G.pend, 'a hunt roll of 1 always misses');
+G = fresh(); G.phase = 'act'; G.A[G.F.loc] = { pt: [2, 0, 0] }; G.F.guide = 'orrin'; eq(W.rerollReasons(G), ['army'], 'a Gloam army in the Company region gives the Hunt a re-roll');
+G = fresh(); G.F.prog = 3; G.pend = { h: 'damage', side: 'D', d: { dmg: 3, reveal: false, step: false, why: 'hunt', back: null } }; W.performMove(G, { t: 'absorb', c: 'orrin' }); eq([G.C.orrin, G.F.taint], ['dead', 0], 'a companion who falls cuts the damage by his level');
+G = fresh(); W.COMPANIONS.forEach(c => G.C[c] = 'dead'); W.fixGuide(G); eq([G.C.wretch, W.guideOf(G)], ['F', 'wretch'], 'no companions left: the Hollow Wretch guides');
+G = fresh(); G.phase = 'act'; G.F.road = 1; G.F.tried = false; G.used = { D: [], G: [] }; G.dice = { D: [], G: [] }; const t0 = G.F.taint; W.endActions(G); eq(G.F.taint, t0 + 1, 'on the Ashen Road without moving or hiding: +1 taint');
+G = fresh(); G.F.taint = 2; G.F.prog = 2; W.declare(G, 'lanternvale'); eq([G.F.taint, G.F.loc], [1, 'lanternvale'], 'declared in a Dawn stronghold: heal 1');
+G = fresh(); G.F.prog = 2; G.F.loc = 'kettlecross'; G.F.hid = true; G.pool = [{ v: 1, r: 1 }]; W.resolveTile(G, { v: 1, r: 1 }, 'hunt', 1); W.performMove(G, { t: 'taint' }); ok(!G.F.hid, 'a reveal tile reveals the Company');
+// dice, actions and turn order
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['C']; G.used.D = [false]; G.dice.G = ['C', 'C']; G.used.G = [false, false]; ok(W.validMoves(G).some(m => m.t === 'pass'), 'a side with fewer dice left may pass'); G.dice.D = ['C', 'C']; G.used.D = [false, false]; ok(!W.validMoves(G).some(m => m.t === 'pass'), 'no pass with as many dice');
+G = fresh(); G.phase = 'act'; G.act = 'G'; G.dice.G = ['E']; G.used.G = [false]; G.lamps = { D: 2, G: 1 }; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'Y') && W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'C'), 'Gloam Lamp: any face but the Gaze');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['E']; G.used.D = [false]; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'W'), 'Dawn Lamp: never to Will of the Dawn');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['E']; G.used.D = [false]; ok(W.dieActions(G, 'D', 0).some(m => m.a === 'draw'), 'Event die draws a card');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['W']; G.used.D = [false]; { const as = W.dieActions(G, 'D', 0); ok(['C', 'A', 'M', 'E'].every(f => as.some(m => m.as === f)), 'Will of the Dawn is any face'); }
+G = fresh(); G.phase = 'act'; G.C.kestrel = 'citadel'; ok(W.heroOK(G, 'queen'), 'Kestrel in a Dawn city of the south can be crowned (Will die)');
+G = fresh(); G.C.queen = 'citadel'; eq(W.diceCount(G, 'D'), 5, 'Kestrel Crowned adds a Dawn die');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.pol.hl.s = 0; G.A = { thistledown: { hl: [2, 0, 0] } }; G.dice.D = ['C']; G.used.D = [false]; ok(!W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves only an army with a leader'); G.A.thistledown.hl[2] = 1; ok(W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves an army with a leader');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.pol.hl.s = 0; G.dice.D = ['A']; G.used.D = [false]; W.performMove(G, { t: 'die', i: 0, a: 'amove' }); eq([G.pend.h, G.pend.d.max], ['amove', 2], 'Army die moves up to two armies');
+G = fresh(); G.pol.au.s = 0; G.pend = { h: 'recruit', side: 'D', d: { got: [{ rid: 'citadel', k: 'r' }] } }; { const o = W.recruitOpts(G, 'D', G.pend.d); ok(o.length && o.every(x => x.rid !== 'citadel' && (x.k === 'r' || x.k === 'l')), 'muster: second regular or leader, in a different settlement'); }
+G = fresh(); G.pol.pt.s = 0; ok(W.recruitSpots(G, 'G', 'l').every(r => W.REG[r].set === 'strong' && W.REG[r].nat === 'pt'), 'Gloamriders only in Throne strongholds');
+G = fresh(); G.A = {}; G.A.lanternvale = { gr: [3, 0, 0] }; G.A.kettlecross = { pt: [9, 0, 0] }; G.pol.pt.s = 0; { const B = { as: 'G', ds: 'D', from: 'kettlecross', to: 'lanternvale' }; ok(W.retreatTargets(G, B).every(r => r !== 'kettlecross'), 'retreat never into the enemy'); }
+G = fresh(); G.C.marshal = 'blackgate'; G.C.voice = 'spire'; eq(W.diceCount(G, 'G'), 9, 'each minion adds a Gloam die (max 10)'); G.C.vael = 'corvel'; G.C.marshal = 'blackgate'; eq(W.diceCount(G, 'G'), 10, 'Gloam dice max 10');
+G = atk(fresh()); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [1, 0, 0] } }; G.hand.G = ['gs20']; G.deck.GS = G.deck.GS.filter(c => c !== 'gs20'); G.act = 'G'; G.dice.G = ['A']; G.used.G = [false]; W.performMove(G, { t: 'die', i: 0, a: 'card', c: 'gs20' }); W.performMove(G, { t: 'ehit', r: 'in:lanternvale' }); ok(!G.IN.lanternvale && W.controller(G, 'lanternvale') === 'G', 'a garrison destroyed by a card: the besieger takes the settlement'); }
 // a full game finishes without errors
 G = fresh(31); W.AI.s = 5; let k = 0; while (!G.win && k++ < 5000) { W.performMove(G, W.AI.move(G, 'normal')); const inv = W.checkInvariants(G); if (inv.length) { ok(false, 'invariants ' + inv[0]); break; } } ok(!!G.win, 'AI game ends with a winner (' + (G.win && G.win.why) + ', turn ' + G.turn + ')');
 // hints: the highlighted next action is AI.move on a copy of G; it must be one of validMoves and leave the real state untouched
