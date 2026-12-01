@@ -166,7 +166,7 @@ function advance(G, B) {
   if (B.siege || B.sortie) return; var a = G.A[B.from]; if (!a || !units(a)) return;
   var u = {}; for (var n in a) u[n] = a[n].slice();
   var tn = REG[B.to].nat; if (!belligerentOK(G, a, B.to)) { for (var m in u) if (!atWar(G, m) && tn && tn !== m) delete u[m]; }
-  if (!Object.keys(u).length) return;
+  if (!Object.keys(u).length || !units(u)) return;   // leaders never advance alone
   var free = !armyAt(G, B.to, B.ds);
   if (free) moveArmy(G, B.as, B.from, B.to, u);
 }
@@ -174,7 +174,7 @@ function endBattle(G, B, why) {
   if (B.luck) G.firstWon = B.luck === B.as ? why === 'won' : why !== 'won';   // scripted first battle: did the player come out on top
   if (B.sortie && why === 'cease') { }
   // garrison comes out when nobody besieges it
-  ['to', 'from'].forEach(function (k) { var r = B[k]; if (inAt(G, r) && !armyAt(G, r, other(armySide(G.IN[r])))) { var s = armySide(G.IN[r]); var a = G.IN[r]; delete G.IN[r]; var d = G.A[r] || (G.A[r] = {}); for (var n in a) { var y = d[n] || (d[n] = [0, 0, 0]); y[0] += a[n][0]; y[1] += a[n][1]; y[2] += a[n][2]; } } });
+  clean(G, B.to); clean(G, B.from); ['to', 'from'].forEach(function (k) { releaseSiege(G, B[k]); });   // clean first: lone leaders left by a wiped besieger fall before the garrison comes out
   if (B.siege) { if (B.as === 'G') tableDrop(G, 'ladders'); if (B.ds === 'D') tableDrop(G, 'walls'); }
   clean(G, B.to); clean(G, B.from);
   G.pend = B.back || null;
