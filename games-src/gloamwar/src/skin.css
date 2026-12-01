@@ -117,8 +117,10 @@ body{background:var(--wood)}
 @media (min-width:1000px){.mm{width:140px;height:196px;flex-basis:140px}}
 @media (min-width:1000px){#dock>*{flex-shrink:0}#dock #recent{flex:1 1 auto;flex-shrink:1;min-height:150px;overflow:auto}#dock #acts{overflow:visible}}
 /* PC: cards / nations / Company open as a centred window over the map (not a strip half over the board) */
-@media (min-width:1000px){.sheet{left:calc((100vw - 360px) / 2)!important;right:auto!important;top:70px!important;bottom:10px!important;width:min(880px,calc(100vw - 400px))!important;max-height:none!important;border-radius:14px!important;transform:translateX(-50%)!important}
- .sheet:not(.on){transform:translate(-50%,calc(100% + 40px))!important}}
+@media (min-width:1000px){.sheet{left:calc((100vw - 360px) / 2)!important;right:auto!important;top:calc(35px + 50vh)!important;bottom:auto!important;width:fit-content!important;min-width:440px;max-width:min(880px,calc(100vw - 400px))!important;max-height:calc(100vh - 90px)!important;border-radius:14px!important;transform:translate(-50%,-50%)!important}
+ .sheet:not(.on){transform:translate(-50%,calc(50% + 50vh))!important}
+ .sheet>p,.sheet .pol,.sheet>div:not(.cgrid){max-width:640px}
+ .sheet.k-cards{min-width:0}}   /* the window is as big as what it shows: no empty parchment */
 #map text.mlbl.edge{visibility:hidden}
 @media (min-width:1000px){#dock .act b{font-size:17px!important}#dock .act{padding:12px 16px!important}}
 :root{--gx-chip-on:#e8c36a}
