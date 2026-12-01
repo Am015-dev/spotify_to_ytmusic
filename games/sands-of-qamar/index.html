@@ -1218,6 +1218,10 @@ html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1p
 html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
 html:not(.land) .gx-bar [data-gx="djd"]{display:none}
+.dtx{display:none}
+html.w-dj:not(.land) body #bd #mkt .dcard{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 40px 6px 10px!important}
+html.w-dj:not(.land) body #bd #mkt .dcard .dtx{display:block;font:600 13px/1.25 var(--ff-b,system-ui);color:#fff;text-shadow:0 1px 2px #000;white-space:normal;margin-top:2px}
+@media (max-height:700px){html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:46px!important}html.w-bid:not(.land) body #bd #acts{padding:4px}html.w-bid:not(.land) body #bd .bidt{gap:4px!important}}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -7455,15 +7459,17 @@ function winNeed(){if(!G||G.over)return null;const hp=me();
 function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''}
 function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
   const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
-  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'));try{fit()}catch(e){}}
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'))}
 function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
+  document.querySelectorAll('#mkt .dcard[data-dj]').forEach(b=>{const d=DJ[b.dataset.dj];if(d&&!b.querySelector('.dtx'))b.insertAdjacentHTML('beforeend','<small class="dtx">'+esc(d.x)+'</small>')});
   winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}
 function winTap(w){const n=winNeed();if(WIN.open===w){if(n===w)WIN.shut=winKey(n);WIN.man=null}else{WIN.man=w;WIN.shut=n&&n!==w?winKey(n):''}
   try{localStorage.setItem('soq_win',WIN.man||'')}catch(e){}winSync()}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{winSync()}catch(e){}return r}})();
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const d=t.closest('#dock [data-w]');if(d)return winTap(d.dataset.w);
   if(t.closest('#wx')||WIN.open&&t.closest('#gw,#seats,#line,#trk'))winTap(WIN.open)});
+(function(){const gw=document.getElementById('gw');if(gw&&window.ResizeObserver)new ResizeObserver(()=>{try{fit()}catch(e){}}).observe(gw)})();   // a window opening or closing resizes the board box
 
 </script>
 <script>

@@ -138,12 +138,14 @@ function winNeed(){if(!G||G.over)return null;const hp=me();
 function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''}
 function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
   const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
-  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'));try{fit()}catch(e){}}
+  document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'))}
 function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
+  document.querySelectorAll('#mkt .dcard[data-dj]').forEach(b=>{const d=DJ[b.dataset.dj];if(d&&!b.querySelector('.dtx'))b.insertAdjacentHTML('beforeend','<small class="dtx">'+esc(d.x)+'</small>')});
   winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}
 function winTap(w){const n=winNeed();if(WIN.open===w){if(n===w)WIN.shut=winKey(n);WIN.man=null}else{WIN.man=w;WIN.shut=n&&n!==w?winKey(n):''}
   try{localStorage.setItem('soq_win',WIN.man||'')}catch(e){}winSync()}
 (function(){const o=render;render=function(){const r=o.apply(this,arguments);try{winSync()}catch(e){}return r}})();
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const d=t.closest('#dock [data-w]');if(d)return winTap(d.dataset.w);
   if(t.closest('#wx')||WIN.open&&t.closest('#gw,#seats,#line,#trk'))winTap(WIN.open)});
+(function(){const gw=document.getElementById('gw');if(gw&&window.ResizeObserver)new ResizeObserver(()=>{try{fit()}catch(e){}}).observe(gw)})();   // a window opening or closing resizes the board box

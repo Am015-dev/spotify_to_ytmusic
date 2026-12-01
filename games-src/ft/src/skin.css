@@ -373,3 +373,7 @@ html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1p
 html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
 html:not(.land) .gx-bar [data-gx="djd"]{display:none}
+.dtx{display:none}
+html.w-dj:not(.land) body #bd #mkt .dcard{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 40px 6px 10px!important}
+html.w-dj:not(.land) body #bd #mkt .dcard .dtx{display:block;font:600 13px/1.25 var(--ff-b,system-ui);color:#fff;text-shadow:0 1px 2px #000;white-space:normal;margin-top:2px}
+@media (max-height:700px){html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:46px!important}html.w-bid:not(.land) body #bd #acts{padding:4px}html.w-bid:not(.land) body #bd .bidt{gap:4px!important}}
