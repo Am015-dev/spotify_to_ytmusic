@@ -1,7 +1,7 @@
 /* Copyright (c) 2026 Am015-dev. All rights reserved. Not licensed for copying, modification or redistribution; see LICENSE in the source repository. */
 // Game Night Shelf service worker (scope = the games/ folder).
 //  - shelf pages, manifest, icons, covers: network first (3 s), the cached copy when offline or slow
-//  - games the player chose to keep (cached by sync.html, every file listed in <game>/offline.json): cache first; Range requests (audio, video) are answered from the cached file as 206; only html/json are quietly refreshed
+//  - games the player chose to keep (cached by sync.html, every file listed in <game>/offline.json): the game page (html, offline.json) is network first (3 s) and re-stored, so a new deploy shows on the first open; everything else (audio, video, images, models, fonts) is cache first, Range requests are answered from the cached file as 206, and html/json are quietly refreshed
 //  - a game that was not downloaded and there is no network: a friendly page instead of the browser error
 //  - cross-origin requests are never touched or stored, except Google web fonts and CDN scripts such as three.js (fonts.*, cdn.jsdelivr.net, unpkg, cdnjs): cache first, stored on first use and by sync.html, so text and 3D games look the same offline
 const VER = 'v2';
@@ -44,7 +44,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function networkFirst(req, cacheName, k) {
   const cache = await caches.open(cacheName);
   const hit = await cache.match(k);
-  const net = fetch(req).then(r => { if (r && r.status === 200) cache.put(k, r.clone()); return r; });
+  const net = fetch(req).then(async r => {
+    if (r && r.status === 200) {
+      if (cacheName !== GAMES) cache.put(k, r.clone());
+      else { const b = await r.clone().blob(); cache.put(k, new Response(b, { status: 200, headers: { 'content-type': r.headers.get('content-type') || 'text/html; charset=utf-8', 'x-gns-size': String(b.size) } })); }   // kept game: same stored shape as sync.html (size header)
+    }
+    return r;
+  });
   if (!hit) return net;
   net.catch(() => { });
   return Promise.race([net, wait(3000).then(() => hit)]).catch(() => hit);
@@ -117,6 +123,7 @@ self.addEventListener('fetch', e => {
           if (h) return ranged(req, h);
           try { return await fetch(req); } catch (_) { return new Response('', { status: 504 }); }
         }
+        if (/(\/|\.html|\/offline\.json)$/.test(k) && await (await caches.open(GAMES)).match(k)) return await networkFirst(req, GAMES, k);   // kept game page: the newest copy first, the stored one when offline or slow
         const hit = await cacheFirst(req, k);
         if (hit) return hit;
         try { return await fetch(req); } catch (_) { return offlinePage(doc); }

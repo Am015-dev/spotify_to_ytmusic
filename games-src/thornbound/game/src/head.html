@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Thornbound Throne</title>
 <style>
 /*SHELL_CSS*/
-:root{--ink:#f6e6b4;--gold:#e8c867;--bg:#120b0e;--panel:#241419;--panel2:#33202a;--line:rgba(232,200,103,.35);--fd:'TB Display','Cinzel',Georgia,serif;--fb:'TB Body','EB Garamond',Georgia,serif;--gx-bg:#0c0709;--gx-bar:#1a0f13;--gx-panel:#f3e6bf;--gx-ink:#231a10;--gx-accent:#e8c867;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+:root{--ink:#f6e6b4;--gold:#e8c867;--bg:#120b0e;--panel:#241419;--panel2:#33202a;--line:rgba(232,200,103,.35);--fd:'TB Display','Cinzel',Georgia,serif;--fb:'TB Body','EB Garamond',Georgia,serif;--gx-bg:#0c0709;--gx-bar:#1a0f13;--gx-panel:#f3e6bf;--gx-ink:#231a10;--gx-accent:#e8c867;--sat:var(--sat,env(safe-area-inset-top,0px));--sar:env(safe-area-inset-right,0px);--sab:var(--sab,env(safe-area-inset-bottom,0px));--sal:env(safe-area-inset-left,0px)}
 html,body{background:var(--bg);color:var(--ink);font:17px/1.3 var(--fb);margin:0}
 button{font:inherit;color:inherit}
 .gx-bar{background:var(--gx-bar);border-bottom:2px solid var(--line);color:var(--ink)}
@@ -412,7 +412,7 @@ html.ph .gx-bar h1,html.ph .st-r{display:none}
 .hand{position:relative;margin:0;z-index:0;isolation:isolate}
 .hc{position:absolute;top:10px;padding:0;border:0;background:none;line-height:0;cursor:pointer;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transform-origin:50% 140%;transform:translateY(var(--ty,0px)) rotate(var(--rot,0deg));transition:transform .16s,opacity .16s}
 .hc.on{transform:translateY(-16px) scale(1.14) rotate(0deg)}
-html:not(.desk) .hc.on,html:not(.desk) .hc.rg.on{transform:translateY(-10px) scale(1.55) rotate(0deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+html:not(.desk) .hc.on,html:not(.desk) .hc.rg.on{transform:translateY(6px) scale(1.55) rotate(0deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .hcb{position:absolute;left:3px;right:3px;bottom:3px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 1px 3px;border-radius:0 0 5px 5px;background:linear-gradient(rgba(18,10,12,.82),rgba(18,10,12,.94));color:#fbeed2;line-height:1.05;pointer-events:none;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 /* the cost coin drawn on a miniature is 6 px at hand size and sits under the name band anyway: hide it there (the card sheet shows the cost) */
 .hc .tb-card g:has(>circle[r="31"]),.bs-c .tb-card g:has(>circle[r="31"]){display:none}
@@ -558,7 +558,7 @@ html.desk .rv-n{font-size:2.1rem}
 html.desk .bidc{width:44px;height:62px;border-radius:6px;margin:0 6px}
 html.desk .bidc.up b{font-size:1.5rem}
 html.desk .race-c.four .rv-t b{display:block}
-#tbhmsg{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);z-index:60;background:rgba(20,12,24,.94);color:#f6e6c0;border:1px solid #c9a24a;border-radius:12px;padding:10px 14px;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none;max-width:86vw;text-align:center}#tbhmsg[hidden]{display:none}
+#tbhmsg{position:fixed;left:50%;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 56px);transform:translateX(-50%);z-index:60;background:rgba(20,12,24,.94);color:#f6e6c0;border:1px solid #c9a24a;border-radius:12px;padding:10px 14px;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none;max-width:86vw;text-align:center}#tbhmsg[hidden]{display:none}
 #bulbbtn.on{box-shadow:0 0 0 2px #f0c860,0 0 14px rgba(240,200,96,.55)}
 /* short portrait phones (375x553 etc.): tighter strips so the board keeps >=55% of the screen */
 @media (max-height:620px) and (orientation:portrait){html:not(.bf-w) #rivals{padding-top:2px;padding-bottom:calc(2px + var(--sab))}html:not(.bf-w) #act{min-height:44px;padding:0 8px}

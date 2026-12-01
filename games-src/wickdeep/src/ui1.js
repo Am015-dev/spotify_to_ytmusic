@@ -10,30 +10,48 @@ function speed(ms) { try { return GX.animMs ? GX.animMs(ms) : ms; } catch (e) { 
 // ---------- pixel art (Kenney Tiny Dungeon, CC0: 12x11 tiles of 16 px) ----------
 var ART = new Image(), ART_OK = false, SPR = {};
 ART.onload = function () { ART_OK = true; SPR = {}; draw(); try { refreshSprites(); } catch (e) { } };
-ART.src = window.WD_ART;
+if (window.WD_ART) ART.src = window.WD_ART; // Kenney sheet no longer shipped: every sprite is a Doorkick 'dk:' id
+// Painted portraits from Doorkick Dungeon (art/dk, inlined as WD_DK): figures = round gold-ringed token, props = rounded plaque. 'dk:name' ids live in data.js.
+var DK = {}, DKP = { door: 1, pile: 1, buzzsaw: 1, boulder: 1, boulderitem: 1, wall: 1 };
+Object.keys(window.WD_DK || {}).forEach(function (k) { var i = new Image(); i.onload = function () { if (k === 'floor') { STONE.width = STONE.height = 128; STONE.getContext('2d').drawImage(i, 0, 0); } SPR = {}; try { draw(); refreshSprites(); } catch (e) { } }; i.src = window.WD_DK[k]; DK[k] = i; });
+function dkSprite(name, open) {
+  var c = document.createElement('canvas'); c.width = c.height = 64; var i = DK[name]; if (!i || !i.complete || !i.naturalWidth) return c;
+  var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  if (DKP[name]) {
+    x.save(); x.beginPath(); (x.roundRect ? x.roundRect(4, 4, 56, 56, 9) : x.rect(4, 4, 56, 56)); x.clip(); if (open) x.globalAlpha = 0.5; x.drawImage(i, 4, 4, 56, 56); x.restore();
+    x.lineWidth = 3; x.strokeStyle = '#2b1a0a'; x.beginPath(); (x.roundRect ? x.roundRect(4, 4, 56, 56, 9) : x.rect(4, 4, 56, 56)); x.stroke();
+    x.lineWidth = 1.5; x.strokeStyle = '#c9923a'; x.beginPath(); (x.roundRect ? x.roundRect(5.5, 5.5, 53, 53, 8) : x.rect(5.5, 5.5, 53, 53)); x.stroke();
+  } else {
+    x.save(); x.beginPath(); x.arc(32, 32, 28, 0, 7); x.clip(); x.drawImage(i, 22, 8, 84, 84, 0, 0, 64, 64); x.restore();
+    x.lineWidth = 4; x.strokeStyle = '#2b1a0a'; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.stroke();
+    x.lineWidth = 2; x.strokeStyle = '#e0a84a'; x.beginPath(); x.arc(32, 32, 27, 0, 7); x.stroke();
+  }
+  return c;
+}
 function sprite(tile, tint) {
   var key = tile + '|' + (tint || '');
   if (SPR[key]) return SPR[key];
-  var c = document.createElement('canvas'); c.width = c.height = 16;
-  if (!ART_OK) return c;
-  var x = c.getContext('2d'); x.imageSmoothingEnabled = false;
-  x.drawImage(ART, (tile % 12) * 16, Math.floor(tile / 12) * 16, 16, 16, 0, 0, 16, 16);
-  if (tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = tint; x.fillRect(0, 0, 16, 16); x.globalCompositeOperation = 'source-over'; }
-  return (SPR[key] = c);
+  var dk = typeof tile === 'string' && tile.indexOf('dk:') === 0;
+  var c = dk ? dkSprite(tile.slice(3).replace('!open', ''), /!open$/.test(tile)) : document.createElement('canvas');
+  if (!dk) { c.width = c.height = 16; if (!ART_OK) return c; var x0 = c.getContext('2d'); x0.imageSmoothingEnabled = false; x0.drawImage(ART, (tile % 12) * 16, Math.floor(tile / 12) * 16, 16, 16, 0, 0, 16, 16); }
+  var x = c.getContext('2d');
+  if (tint) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = tint; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; }
+  var ready = dk ? (DK[tile.slice(3).replace('!open', '')] || {}).complete : ART_OK;
+  return ready ? (SPR[key] = c) : c;
 }
-function paintSprite(cv, tile, tint) { var x = cv.getContext('2d'); cv.width = cv.height = 32; x.imageSmoothingEnabled = false; x.clearRect(0, 0, 32, 32); x.drawImage(sprite(tile, tint), 0, 0, 32, 32); return cv; }
+function paintSprite(cv, tile, tint) { var x = cv.getContext('2d'); cv.width = cv.height = 64; x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, 64, 64); x.drawImage(sprite(tile, tint), 0, 0, 64, 64); return cv; }
 function spriteCanvas(tile, tint) { return paintSprite(document.createElement('canvas'), tile, tint); }
-function refreshSprites() { document.querySelectorAll('canvas[data-tile]').forEach(function (c) { paintSprite(c, +c.dataset.tile, c.dataset.tint || ''); }); }
+function refreshSprites() { document.querySelectorAll('canvas[data-tile]').forEach(function (c) { paintSprite(c, /^dk:/.test(c.dataset.tile) ? c.dataset.tile : +c.dataset.tile, c.dataset.tint || ''); }); }
 function tileCanvas(tile, tint) { var c = spriteCanvas(tile, tint); c.dataset.tile = tile; if (tint) c.dataset.tint = tint; return c; }
-var TILE = { door: 45, doorOpen: 33, trap: 41, chest: 89, obstacles: [82, 64, 65], rubble: 12 };
+var TILE = { door: 'dk:door', doorOpen: 'dk:door!open', trap: 'dk:buzzsaw', chest: 'dk:pile', obstacles: ['dk:boulder', 'dk:boulderitem', 'dk:wall'], rubble: 'dk:wall' };
 function figTile(f) {
   if (f.kind === 'hero') return D.HERO[f.cls].tile;
   if (f.kind === 'boss') return D.BOSS[f.type].tile;
   if (f.kind === 'sum') return D.SUMMON[f.type].tile;
-  if (f.kind === 'obj') return 66;
+  if (f.kind === 'obj') return 'dk:boulderitem';
   return D.MON[f.type].tile;
 }
-function figTint(f) { if (f.kind === 'sum') return 'rgba(120,200,90,.35)'; if (f.kind === 'boss') return 'rgba(160,30,20,.25)'; if (f.type === 'wight') return 'rgba(240,220,170,.45)'; if (f.type === 'ooze') return 'rgba(30,20,60,.45)'; return ''; }
+function figTint(f) { if (f.kind === 'sum') return 'rgba(120,200,90,.35)'; if (f.kind === 'boss') return 'rgba(160,30,20,.25)'; if (f.kind === 'mon' && D.MON[f.type] && D.MON[f.type].tint) return D.MON[f.type].tint; if (f.type === 'wight') return 'rgba(240,220,170,.45)'; if (f.type === 'ooze') return 'rgba(30,20,60,.45)'; return ''; }
 function figName(f) {
   if (!f) return '';
   if (f.kind === 'hero') return D.HERO[f.cls].n;
@@ -88,6 +106,7 @@ function fitCam(force) {
   clampCam(); CAM.y += dh / 2 / CAM.z;   // the hand overlays the board bottom on wide screens: centre the map above it
 }
 // height of the card hand drawn over the bottom of the board (wide screens only; on phones the hand sits below the board)
+function isDesk() { return document.documentElement.classList.contains('desk'); }
 function dockOver() { var d = document.getElementById('dock'); return d && getComputedStyle(d).position === 'absolute' ? d.offsetHeight : 0; }
 function clampCam() {
   if (!G) return;
@@ -131,8 +150,8 @@ function renderHot() {
 function drawNow() {
   if (!CX) return;
   try { renderHot(); } catch (e) { }
-  CX.setTransform(DPR, 0, 0, DPR, 0, 0); CX.imageSmoothingEnabled = false;
-  CX.fillStyle = '#050407'; CX.fillRect(0, 0, BW, BH);
+  CX.setTransform(DPR, 0, 0, DPR, 0, 0); CX.imageSmoothingEnabled = true; CX.imageSmoothingQuality = 'high';
+  if (isDesk()) { CX.clearRect(0, 0, BW, BH); if (G) { CX.fillStyle = '#100b08'; Object.keys(G.hex).forEach(function (k) { var s = toScreen(k); hexPath(s.x, s.y, CAM.z * 1.01); CX.fill(); }); } } else { CX.fillStyle = '#050407'; CX.fillRect(0, 0, BW, BH); }
   if (!G) return;
   var R = CAM.z, view = UI.view;
   var keys = Object.keys(G.hex).filter(function (k) { return E.seen(G, k); });
@@ -241,7 +260,8 @@ function drawLight(keys, figs) {
   if (!LIT) LIT = document.createElement('canvas');
   if (LIT.width !== CV.width || LIT.height !== CV.height) { LIT.width = CV.width; LIT.height = CV.height; }
   var x = LIT.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
-  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, BW, BH); x.fillStyle = 'rgba(4,2,8,.72)'; x.fillRect(0, 0, BW, BH);
+  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, BW, BH); x.fillStyle = 'rgba(4,2,8,.72)';
+  if (isDesk()) { x.beginPath(); Object.keys(G.hex).forEach(function (k) { var s = toScreen(k); for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 30); x[i ? 'lineTo' : 'moveTo'](s.x + CAM.z * 1.02 * Math.cos(a), s.y + CAM.z * 1.02 * Math.sin(a)); } x.closePath(); }); x.fill(); } else x.fillRect(0, 0, BW, BH);
   x.globalCompositeOperation = 'destination-out';
   var R = CAM.z, boost = (G.el.fire ? 0.6 : 0) + (G.el.light ? 0.9 : 0) - (G.el.dark ? 0.7 : 0);
   figs.forEach(function (f) {

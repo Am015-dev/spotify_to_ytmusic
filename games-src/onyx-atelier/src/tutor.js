@@ -101,10 +101,7 @@ var OTUT = (function () {
     var g = U.G; if (g.over) return g.over.winner === 0 ? 'You won! Close the guide when you are ready.' : 'Your rival won this one. Close the guide and play again.';
     if (g.turn !== 0 || U.busy) return 'Your rival is playing.';
     var m = hint(); if (!m) return 'Make any move.';
-    return { take: 'Take the ringed gems: tap each, then Take.', buy: 'Buy the ringed jewel: tap it, then Buy.', reserve: 'Tap a gold, then the ringed jewel to keep it.',
-      refill: 'Tap Refill: it is the only move left.', fav: 'Use your Favour: tap the scroll, then the ringed gem.', tok: 'Take the ringed gem your power gives.',
-      steal: 'Take one of your rival\'s gems.', royal: 'Choose a patron.', disc: 'You have more than 10: tap your gems to return some.', wild: 'Choose the colour this jewel joins.',
-      pass: 'Nothing is possible: pass.' }[m.t] || 'Make any move.';
+    return OAI.hintText(g, m);
   }
   function hintSel(m) {
     if (!m) return null;

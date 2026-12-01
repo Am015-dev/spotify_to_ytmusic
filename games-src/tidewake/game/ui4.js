@@ -181,7 +181,7 @@ function startAction(a,t){const s=UI.setup=UI.setup||defaultSetup();const D=t.da
   case 'np':s.np=+D.v;break;
   case 'var':s.variant=D.v==='std'?null:D.v;if(s.variant==='teams')s.np=teamN(s);break;
   case 'seath':s.seats[+D.i].h=D.v==='1';break;
-  case 'start':if(!$('#start').hidden){if(typeof tutOffer==='function'&&tutOffer(()=>{lsSet('tw_setup',s);startGame(JSON.parse(JSON.stringify(s)))}))return;lsSet('tw_setup',s);startGame(JSON.parse(JSON.stringify(s)));return}return;
+  case 'start':if(!$('#start').hidden){lsSet('tw_setup',s);startGame(JSON.parse(JSON.stringify(s)));return}return;
   case 'guided':if(NET.on)return;startGuided();return;
   case 'cont':if(NET.on)return;resumeSaved();return;
   case 'story':if(typeof storyOpen==='function')storyOpen();else campOpen();return;

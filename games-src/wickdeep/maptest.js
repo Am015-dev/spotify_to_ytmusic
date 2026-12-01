@@ -1,5 +1,5 @@
 // Map validator: every scenario parses, doors join exactly 2 rooms, all rooms reachable, 4 starts in room 0, legend complete.
-global.window = global; require('./src/data.js'); require('./src/scen.js'); require('./src/engine.js');
+global.window = global; require('./src/data.js'); require('./src/scen.js'); require('./src/content.js'); require('./src/engine.js');
 const D = WDD, E = WD; let bad = 0;
 for (const s of D.SCEN_LIST) {
   const errs = [];

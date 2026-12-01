@@ -210,3 +210,23 @@ html.ph .gx-bar [data-gx=crewd],html.ph .gx-bar [data-gx=logd]{display:inline-fl
 @media (min-width:1024px){#crewbody .lg2 *{font-size:16px!important}}
 @media (min-width:1024px){html.ph .gx-drawer{top:52px!important;max-height:calc(100dvh - 60px)}html.ph .gx-drawer .gx-drawer-body{overflow:auto;min-height:0}}
 @media (min-width:1024px){#logbody,#logbody *{font-size:16px!important}}
+
+/* Owner 1 Dec (phone portrait): board + one line + a bottom dock (ui7 #twdock); Crews / Log / Rules / Lessons open the slide-up windows */
+#twdock{display:none}
+html.ph-p.tw-dock #twdock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:6px;padding:6px 8px calc(6px + var(--sab,0px));background:linear-gradient(#0d2a33f0,#08202a);border-top:1px solid rgba(255,210,74,.35)}
+html.ph-p #twdock>button{flex:1 1 0;min-width:0;min-height:52px;height:auto;width:auto;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;border-radius:12px;border:1.5px solid rgba(255,210,74,.55);background:linear-gradient(#f3e3b8,#d9bf80);color:#24160a;font:700 13px/1.1 var(--fb,system-ui);cursor:pointer;box-shadow:none;position:static}
+html.ph-p #twdock>button svg{width:22px;height:22px}
+html.ph-p #twdock>.gxst-q::before{content:'';width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M7 11v5c3 2 7 2 10 0v-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M7 11v5c3 2 7 2 10 0v-5'/%3E%3C/svg%3E") center/contain no-repeat}
+html.ph-p .gx-bar [data-gx=crewd],html.ph-p .gx-bar [data-gx=logd]{display:none!important}
+html.ph-p.tw-dock #ps{padding-bottom:calc(72px + var(--sab,0px))!important}
+html.ph-p .gx-drawer{z-index:45}
+/* phone start marks: one 44 px target per edge square (ui6 ovUpdate), the two gold marks stay as small dots under it */
+html.ph #ov .opip.osq{box-sizing:border-box;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px;background:rgba(255,210,74,.14);border:2px solid rgba(255,210,74,.75);box-shadow:0 0 8px 1px rgba(255,210,74,.45);animation:none}
+html.ph #ov .opip.osq.best{background:rgba(126,240,160,.22);border-color:#7ef0a0}
+html.ph #ov .opip.osq::after{display:none}
+html.ph #ov .opip:not(.pickable){pointer-events:none}
+html.ph-p body:has(.gx-drawer.on) #twdock,html.ph-p body:has(.gx-scrim.on) #twdock{visibility:hidden}
+html.ph #ov .opip:not(.pickable):not(.osq){width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2px;box-shadow:0 0 4px 1px rgba(255,210,74,.6)}
+/* a pop-up (start marks, tiles) is part of the move: the dock and its Lessons button step aside until it closes; message cards end above the dock */
+html.ph-p.tw-dock body:has(#ppop:not([hidden])) #twdock,html.ph-p.tw-dock body:has(#ppop:not([hidden])) .gxst-q{visibility:hidden}
+html.ph-p.tw-dock .pcard{bottom:calc(64px + var(--sab,0px))}

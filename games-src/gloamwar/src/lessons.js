@@ -95,8 +95,8 @@
     var oa = apply; apply = function (m, byAI) { try { if (L.on && GXST.active() && !byAI && m && m.t === 'die') L.n++; } catch (e) { } return oa.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
     var phone = innerWidth < 600;
-    GXST.init({ game: 'gloamwar', scenarios: lessons, keepClear: ['#hudL', '#msg', '#phase', '#side', '#dock', '#mydice', '#acts'], settled: function () { return !!G && !UI.hold && !G.win && sideToAct(G) === 'D'; },
-      qParent: '#hudL', phoneSlot: { before: '#dock', after: '#phase' } });
+    GXST.init({ game: 'gloamwar', scenarios: lessons, keepClear: ['#tbar', '#zoomb', '#dock', '#mydice', '#acts'], settled: function () { return !!G && !UI.hold && !G.win && sideToAct(G) === 'D'; },
+      qParent: '#hudL', phoneSlot: { before: '#dock', after: '#tbar' } });
     window.GWLESSONS = { open: function () { try { TUT.stop(); } catch (e) { } $('#title').classList.remove('on'); document.body.classList.remove('scr-on'); GXST.picker(); } };
     // every old entry point opens the lesson picker
     TUT.lessons = function () { window.GWLESSONS.open(); }; startTutorial = function () { window.GWLESSONS.open(); };

@@ -46,4 +46,4 @@ None of the rules. Interface only:
   implementations agree on every card and on the 30/24/13 split. Not checked against a physical deck.
 - [unverified] The spiral's first step from the centre (up vs down): the rulebook only says "follow the printed spiral"; we start upward
   and go clockwise. Since tokens are drawn at random, this does not change play.
-- [unverified] No rule covers "bag empty and no action possible"; we let the player pass (never seen in 300+ test games).
+- [unverified] No rule covers "bag empty and no action possible"; we let the player pass (reached in 23 of 14,700 random-play sim games, never in AI games; test/sim.js).

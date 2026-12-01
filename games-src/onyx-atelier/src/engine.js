@@ -8,7 +8,12 @@ var OE = (function () {
 
   function rnd(G) { var t = (G.seed = (G.seed + 0x6D2B79F5) | 0); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd(G) * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function clone(G) { return JSON.parse(JSON.stringify(G)); }
+  function clone(G) { return dup(G); }
+  function dup(v) {   // deep copy of JSON-safe state, same result as JSON round-trip (undefined keys dropped), ~5x faster
+    if (v === null || typeof v !== 'object') return v;
+    if (Array.isArray(v)) { var a = new Array(v.length); for (var i = 0; i < v.length; i++) a[i] = v[i] === undefined ? null : dup(v[i]); return a; }
+    var o = {}; for (var k in v) if (v[k] !== undefined) o[k] = dup(v[k]); return o;
+  }
   function other(i) { return 1 - i; }
   function cnt() { var o = {}; TOK.forEach(function (c) { o[c] = 0; }); return o; }
 
@@ -39,19 +44,23 @@ var OE = (function () {
   function card(id) { return CARDS[id]; }
   function colourOf(P, id) { var c = card(id); return c.b === 'x' ? (P.att[id] || null) : c.b; }
   function bonus(P, col) { var n = 0; P.cards.forEach(function (id) { if (colourOf(P, id) === col) n += card(id).n; }); return n; }
-  function bonuses(P) { var o = {}; COLS.forEach(function (c) { o[c] = bonus(P, c); }); return o; }
+  function bonuses(P) { var o = { w: 0, u: 0, g: 0, r: 0, k: 0 }; for (var i = 0; i < P.cards.length; i++) { var id = P.cards[i], col = colourOf(P, id); if (col) o[col] += card(id).n; } return o; }
   function crowns(P) { var n = 0; P.cards.forEach(function (id) { n += card(id).cr; }); return n; }
   function points(P) { var n = 0; P.cards.forEach(function (id) { n += card(id).pts; }); P.roy.forEach(function (id) { n += ROYALS[id].pts; }); return n; }
   function colourPts(P, col) { var n = 0; P.cards.forEach(function (id) { if (colourOf(P, id) === col) n += card(id).pts; }); return n; }
-  function bestColour(P) { var b = COLS[0], v = -1; COLS.forEach(function (c) { var x = colourPts(P, c); if (x > v) { v = x; b = c; } }); return { c: b, v: v }; }
+  function bestColour(P) {
+    var t = { w: 0, u: 0, g: 0, r: 0, k: 0 }, b = COLS[0], v = -1;
+    for (var i = 0; i < P.cards.length; i++) { var col = colourOf(P, P.cards[i]); if (col) t[col] += card(P.cards[i]).pts; }
+    COLS.forEach(function (c) { if (t[c] > v) { v = t[c]; b = c; } }); return { c: b, v: v };
+  }
   function tokens(P) { var n = 0; TOK.forEach(function (c) { n += P.t[c]; }); return n; }
   function hasColoured(P) { return P.cards.some(function (id) { var b = card(id).b; return b && b !== 'x'; }); }
   // what buying costs: {ok, pay:{colour:n}, gold:n}
-  function price(P, id) {
-    var c = card(id), pay = {}, short = 0;
+  function price(P, id, bon) {   // bon: P's bonuses if the caller already has them
+    var c = card(id), pay = {}, short = 0, b = bon || bonuses(P);
     if (c.b === 'x' && !hasColoured(P)) return { ok: false, why: 'wild' };
     ['w', 'u', 'g', 'r', 'k', 'p'].forEach(function (k) {
-      var need = Math.max(0, (c.c[k] || 0) - (k === 'p' ? 0 : bonus(P, k)));
+      var need = Math.max(0, (c.c[k] || 0) - (k === 'p' ? 0 : b[k]));
       var use = Math.min(need, P.t[k]); if (use) pay[k] = use; short += need - use;
     });
     return { ok: short <= P.t.o, pay: pay, gold: short, short: Math.max(0, short - P.t.o) };
@@ -105,13 +114,12 @@ var OE = (function () {
     if (!G.bag.length && !out.length) out.push({ t: 'pass' });   // nothing at all is possible (never seen in play)
     return out;
   }
-  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
-  function legal(G, m) { return validMoves(G).some(function (x) { return same(x, m); }); }
+  function legal(G, m) { var k = JSON.stringify(m); return validMoves(G).some(function (x) { return JSON.stringify(x) === k; }); }
   function log(G, s) { G.log.push(s); if (G.log.length > 80) G.log.shift(); }
 
   function takeCard(G, l, i) { var id = G.pyr[l][i]; G.pyr[l][i] = G.decks[l].length ? G.decks[l].pop() : null; return id; }
-  function performMove(G, m) {
-    if (!legal(G, m)) throw new Error('illegal move ' + JSON.stringify(m));
+  function performMove(G, m, trusted) {   // trusted: m came straight from validMoves(G) (AI search), skip the legality re-check
+    if (!trusted && !legal(G, m)) throw new Error('illegal move ' + JSON.stringify(m));
     var p = G.turn, P = G.pl[p], O = G.pl[other(p)], ev = { p: p, m: m };
     G.last = ev;
     if (m.t === 'fav') { P.fav--; G.fav++; ev.got = G.board[m.cell]; P.t[ev.got]++; G.board[m.cell] = null; log(G, p + ' fav ' + ev.got); return ev; }
@@ -182,6 +190,19 @@ var OE = (function () {
     if (COLS.some(function (c) { return colourPts(P, c) >= WIN.colour; })) return 'colour';
     return null;
   }
+  // story chapter start on a fresh game: extra Favours for me, the rival's head start (twist), the rival's play style (pure; story.js calls it)
+  function chapterSetup(G, s, tw, sty) {
+    var i, n;
+    for (i = 0; i < (s.favours || 0); i++) gainFav(G, 0);
+    if (tw && tw.id === 'rival-gems') for (n = 0, i = 0; i < 25 && n < tw.param; i++) { var t = G.board[i]; if (t && t !== 'o' && t !== 'p') { G.pl[1].t[t]++; G.board[i] = null; n++; } }
+    if (tw && tw.id === 'rival-favours') for (i = 0; i < tw.param; i++) gainFav(G, 1);
+    if (tw && tw.id === 'rival-ring') for (i = 0; i < tw.param; i++) {
+      var d = G.decks[0], k = d.findIndex(function (id) { var c = card(id); return c.b && c.b !== 'x' && !c.ab; });
+      if (k >= 0) G.pl[1].cards.push(d.splice(k, 1)[0]);
+    }
+    G.sty = sty ? { 1: sty } : null;
+    return G;
+  }
   function checkInvariants(G) {
     var n = cnt(); G.bag.forEach(function (t) { n[t]++; }); G.board.forEach(function (t) { if (t) n[t]++; });
     G.pl.forEach(function (P) { TOK.forEach(function (c) { if (P.t[c] < 0) throw new Error('negative ' + c); n[c] += P.t[c]; }); });
@@ -199,6 +220,6 @@ var OE = (function () {
   }
   return { COLS: COLS, TOK: TOK, WIN: WIN, newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, legal: legal, clone: clone,
     price: price, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
-    card: card, lines: lines, checkInvariants: checkInvariants, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
+    card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
 })();
 if (typeof module !== 'undefined') module.exports = OE;

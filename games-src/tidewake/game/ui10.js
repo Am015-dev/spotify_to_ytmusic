@@ -98,14 +98,6 @@ function tutLeave(){try{TSW.on=false;swRender()}catch(e){}if(TUTG.base){UI.speed
   try{GXH.hide()}catch(e){}try{kitReset()}catch(e){}try{PH.pop=null;PH.pd=null;PH.cur=null;phAfter()}catch(e){}}
 // Story is preceded by the guided game (the prologue) until it has been finished once
 function storyOpen(){if(typeof GXC==='undefined')return;campOpen()}
-// a first-time player tapping Play is offered the guided game once
-function tutOffer(go){if(typeof GXT==='undefined'||NET.on||!firstTime()||GXT.status(TUT_GAME).seen)return false;
-  try{localStorage.setItem('tw_offered','1')}catch(e){}
-  const d=document.createElement('div');d.className='gxt-end';d.setAttribute('data-help','');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','New here?');
-  d.innerHTML='<div class="gxt-endc"><div class="gxt-et">New here?</div><div class="gxt-ex">Learn with short lesson games on the real board.</div><div class="gxt-eb"><button type="button" class="gxt-b pri" data-tutoffer="learn">Learn to play</button><button type="button" class="gxt-b" data-tutoffer="play">Just play</button></div></div>';
-  document.body.appendChild(d);
-  d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tutoffer]');if(!b)return;e.stopPropagation();d.remove();if(b.dataset.tutoffer==='learn')tutStart();else go()});
-  return true}
 // the freeze: Cobalt waits while a step is on screen
 {const _sc=schedule;schedule=function(){if(TUTG.on&&TUTG.freeze){clearTimeout(UI.tm);return}return _sc.apply(this,arguments)}
  const _aa=aiAct;aiAct=function(){if(TUTG.on&&TUTG.freeze)return;return _aa.apply(this,arguments)}}

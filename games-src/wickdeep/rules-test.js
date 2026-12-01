@@ -2,7 +2,7 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
@@ -28,12 +28,13 @@ D.HERO_ORDER.forEach(h => {
   ok(h + ' perks >= 7', H.perks.length >= 7);
   H.cards.forEach(c => { [c[4], c[5]].forEach(t => ok('card parses ' + c[0], E.parse(t).every(a => a.t !== '?'), t)); });
 });
-eq('16 monster types', Object.keys(D.MON).length, 16);
+eq('20 monster types', Object.keys(D.MON).length, 20);
+Object.keys(D.MON).forEach(t => { eq(t + ' has its own 8-card deck', D.MDECK[D.MON[t].deck].length, 8); ok(t + ' deck is its own', D.MON[t].deck === t); });
 eq('4 bosses', Object.keys(D.BOSS).length, 4);
 Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
 eq('25 scenarios', D.SCEN_LIST.length, 25);
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('30 items', D.ITEM.length, 30);
+eq('42 items', D.ITEM.length, 42);
 eq('10 hero goals', D.GOAL.length, 10);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);

@@ -159,8 +159,8 @@ function hexCenterPx(s) { var xy = spaceXY(s), svg = $('board'), m = svg.getScre
 // taps >= 44 px (R99): when you place a tile on a small screen, zoom so each hex is at least 46 px wide
 function hexPx() { var sz = bwSize(); return HR * SQ3 * Math.min(sz[0], sz[1]) / 420 * UI.view.s; }
 function autoZoomPlace(spaces) {
-  var px = hexPx(); if (px >= 47 || !spaces.length) return;
+  var px = hexPx(); if (px >= 57 || !spaces.length) return;
   var xs = 0, ys = 0; spaces.forEach(function (s) { var xy = spaceXY(s); xs += xy[0]; ys += xy[1]; });
-  UI.view.s = Math.min(3.2, UI.view.s * 48 / px); UI.view.x = xs / spaces.length; UI.view.y = ys / spaces.length; clampView(); applyView(); UI.autoZ = true;
+  UI.view.s = Math.min(3.2, UI.view.s * 58 / px); UI.view.x = xs / spaces.length; UI.view.y = ys / spaces.length; clampView(); applyView(); UI.autoZ = true;
 }
 function focusSpace(s) { if (UI.view.s > 1.05) { var xy = spaceXY(s); UI.view.x = xy[0]; UI.view.y = xy[1]; clampView(); applyView(); } }

@@ -100,7 +100,7 @@ html .seat .jc{min-height:24px}
 .tslot:not(.turn):not(:has(.tc)){border-color:transparent}
 #dlg{align-items:center}
 .dbox{max-height:calc(100dvh - 24px);overflow:auto}
-html.ph #handz{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+html.ph #handz{padding-bottom:calc(var(--sab,env(safe-area-inset-bottom,0px)) + 10px)}
 /* job cards on the table: paper cards with a clear title */
 .jcard b{font-size:16px}
 .jcard{min-height:76px;padding:8px 10px 8px 16px}
@@ -247,3 +247,24 @@ html body #pool .tjob .tav{width:36px;height:36px;border-radius:50%;overflow:hid
   html body .gxt-menu b,html body .gx-bar .gxst-q{font-size:16px!important}
   html body .gxh-card *{font-size:max(16px,1em)!important}
 }
+/* HUD (owner 1 Dec: a game, not a spreadsheet): phone portrait = top bar (prompt + hint + menu) / board / hand / one bottom dock of windows */
+#qslot{display:contents}
+#dock{display:none}
+html.dk #dock{display:flex;flex:0 0 auto;gap:6px;padding:4px 8px calc(4px + var(--sab,env(safe-area-inset-bottom,0px)));background:rgba(2,10,24,.82);border-top:1px solid rgba(255,216,115,.25)}
+html.dk #dock>button,html.dk #dock .gxst-q{flex:1 1 0;min-width:0;min-height:44px;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;margin:0}
+html.dk #dock>button svg{display:none}
+html.dk #dock>button span,html.dk #dock>button b,html.dk #dock .gxst-q b,html.dk #dock .gxst-q{display:inline!important;font-size:13px!important;font-weight:800;line-height:1.1}
+html.dk #dock #hintstog{min-width:0;padding:4px 2px}
+html.dk #handz{padding-bottom:6px}
+/* PC set-up screen: the dive list scrolls inside the card, the start buttons sit under it (no sticky bar over the last row) */
+html:not(.ph) .setup.scard{max-height:calc(100dvh - 24px)}
+html:not(.ph) .setup .cfg{flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+html:not(.ph) .setup .sgo{position:static;margin:0;padding:0;background:none}
+/* title crew: names never run into each other (Lampless, Undertow) */
+.crew{gap:1px;flex-wrap:wrap}.cpic{width:56px}.crew.foes{gap:4px}.crew.foes .cpic{width:86px}.cpic figcaption{white-space:nowrap}
+html.dk #dock{gap:3px;padding-left:4px;padding-right:4px}html.dk #dock>button,html.dk #dock #hintstog,html.dk #dock .gxst-q{padding:10px;gap:1px}html.dk #dock .gxst-q{flex-grow:1.35}html.dk #dock #hintstog{flex-grow:.85}  /* painted frame is 10px: content stays inside it */
+.sgo .sbtn.big{justify-content:center}
+.gxst-q.gxst-qfix{display:none}   /* Lessons lives in the bar or dock slot; covered (title, story map) it hides: those screens have their own Lessons button */
+html.dk .gx-bar h1 .tt{display:none}
+body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
+html.sk .btn.small{border-image-width:14px 20px}   /* cream plate corners scale evenly (30/42 slice): no squeezed button art */

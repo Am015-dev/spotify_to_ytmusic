@@ -327,14 +327,19 @@ function renderHand(v) {
   const hw = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hw')) || 60, W = Math.max(200, box.clientWidth - 12), n = hand.length, ch = hw * 1.4;
   const short = document.documentElement.classList.contains('ph-short') || (box.parentNode.parentNode.classList.contains('side')), need = short ? 32 : Math.max(44, hw * .55), maxP = hw * 1.04;
   const pitchFor = m => m > 1 ? Math.min(maxP, (W - hw) / (m - 1)) : 0;
-  const rows = n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1, per = rows === 2 ? Math.ceil(n / 2) : n, pitch = pitchFor(per);
-  const rowStep = Math.round(ch * .78), padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
-  box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', rowStep + 'px');
-  box.style.height = Math.round(padTop + ch + (rows === 2 ? rowStep : 0) + 4) + 'px'; box.style.minHeight = box.style.height;
+  // owner 1 Dec (no overlaps): cards sit side by side; too many for one row -> two rows (tall screens) or the row shrinks to fit (short PC screens)
+  const tight = document.documentElement.classList.contains('ph-short'), fit1 = n < 2 || pitchFor(n) >= hw + 4, tall = isPh();
+  const rows = tight ? (n > 1 && pitchFor(n) < need && n >= 7 ? 2 : 1) : (!fit1 && tall && n >= 4 ? 2 : 1), per = rows === 2 ? Math.ceil(n / 2) : n;
+  const sc = tight ? 1 : rows === 2 ? (innerHeight < 700 ? .72 : innerHeight < 800 ? .8 : innerHeight < 900 ? .9 : 1) : !fit1 ? Math.max(.6, (W + 4) / (n * (hw + 4))) : 1, cw = hw * sc;
+  const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
+  const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
+  box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
+  box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + 4) + 'px'; box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {
     const r = rows === 2 && i >= per ? 1 : 0, k = r ? i - per : i, m = r ? n - per : per;
-    const rowW = hw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
-    if (r) b.classList.add('r2'); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.zIndex = String(1 + i); box.append(b);
+    const rowW = cw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
+    if (sc !== 1) b.style.zoom = sc;   // zoom also scales left/top, so place in unzoomed px
+    if (r) b.classList.add('r2'); b.style.left = x / sc + 'px'; b.style.top = y / sc + 'px'; b.style.zIndex = String(1 + i); box.append(b);
   });
   box.dataset.rows = rows; box.dataset.pitch = Math.round(pitch);
   if (UI.sel >= 0) { const sb = box.querySelector('.hc.sel'); if (sb) sb.style.zIndex = '40'; }
