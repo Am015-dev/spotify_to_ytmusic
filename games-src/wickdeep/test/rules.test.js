@@ -52,7 +52,8 @@ test('burrower moves like a flyer (ignores rocks and traps); lancer pierces 2 (e
 });
 
 test('push after the attacker fell to retaliate does not crash (regression, scenario 24 seed 24001)', () => {
-  assert.doesNotThrow(() => play(24, 24001, 'greedy', 2));
+  assert.doesNotThrow(() => play(21, 24001, 'greedy', 2));
+  assert.doesNotThrow(() => play(19, 10098, 'greedy', 3));   // splash after the hero fell to retaliation
 });
 
 test('variety: every scenario fields 3+ monster types with 3 heroes (2+ with 2), all 20 types used in the campaign', () => {

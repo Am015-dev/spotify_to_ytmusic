@@ -17,14 +17,19 @@ function jClasses(){const b=document.body;if(!b)return;b.classList.toggle('jr',J
 function jOnRefresh(){if(!JR.on||!G||!G.jst)return;jTick(jEnv,JR.st);jClasses();jCoach()}
 function jCoach(){let el=document.getElementById('jcoach');const line=document.getElementById('line');if(!line)return;if(!el){el=document.createElement('div');el.id='jcoach';el.setAttribute('aria-live','polite');line.parentNode.insertBefore(el,line)}
   const st=JR.st,nf=jNewFeature(st.id),auto=jAutoNow();
-  const next=G.over?'The game is over.':auto?'Hadiya handles this part for you.':sideToAct()>=0&&P(sideToAct()).human?jNext():'Your rival is playing.';
-  el.innerHTML=`<b>Stage ${st.n}${st.boss?' · Boss':''}</b><span>${esc(jGoalText(st))}${nf&&G.round<=1?' <em>New: '+esc(nf.t)+'</em>':''}</span><i>${esc(next)}</i>`}
+  // one slim chip (the prompt line below already says what to tap); tap it to read the goal and what is new
+  if(!el.dataset.w){el.dataset.w=1;el.setAttribute('role','button');el.tabIndex=0;el.addEventListener('click',()=>{el.classList.toggle('open');el.setAttribute('aria-expanded',el.classList.contains('open'))})}
+  el.innerHTML=`<b>Stage ${st.n}${st.boss?' · Boss':''}</b><span class="jg">${esc(jGoalText(st))}</span>${auto?'<span class="ja">Hadiya bids for you</span>':''}${nf?'<em>New: '+esc(nf.t)+'</em>':''}<i class="jm" aria-hidden="true">▾</i>`}
 function jNext(){if(G.q)return 'Answer the question.';if(G.phase==='bid')return 'Tap a glowing spot to bid for turn order.';
   return {move:G.move?'Tap a glowing tile to drop the next person.':'Tap a glowing tile to pick up its people.',tribe:'Choose what your tribe does.',tile:'Use the tile you stopped on.',sell:'Sell goods or end your turn.'}[G.step]||'Your move.'}
 // ---------- start a stage ----------
 function jPlay(id){const st=J_STAGES[id-1];if(!st||!jUnlocked(jS(),id))return;JR.on=true;JR.st=st;JR.res=null;JR.hints=jHints(jS());
   UI.fx.length=0;UI.fxSeen=0;resetScene();UI.modal=null;UI.overFor=null;UI.setup.np=st.np;
-  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();refresh()}
+  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
+// the start card of a stage (shown by goalHtml): why the scores do not start at 0, how points are made, when it ends
+function jStoryHtml(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),gift=(st.tw.gift||0)-(st.tw.cut||0),rn=riv.map(p=>esc(p.nm)+' '+p.coins).join(', ');
+  const why=gift>0?`Hadiya lends you ${gift} coins for this trip: you start with ${me.coins}, against ${rn}.`:`You start with ${me.coins} coins, against ${rn}.`;
+  return `<div class="mbox goal jstory"><h2>Story so far</h2><p class="lede">${why} Every coin still in your purse at the end is 1 point, so the stars start there.</p><ul class="goal-l"><li><b>Coins</b> 1 point each</li><li><b>Land</b> claimed tiles score their number, palm +3, palace +5</li><li><b>People, goods, djinns</b> Advisors, Sages, goods sets and djinns add more</li></ul><p class="lede">The game ends after the round in which someone places their last camel.${jLocked('bid')?' This stage, Hadiya bids for turn order for you.':''}</p><div class="acts big"><button class="btn go big" data-ui="goalgo">Start stage ${st.n}</button></div></div>`}
 function jExit(){JR.on=false;JR.st=null;jClasses();const c=document.getElementById('jcoach');if(c)c.remove()}
 function jFinish(){if(JR.res||!G||!G.over||!JR.st)return JR.res;const m=jMetrics(jEnv,JR.st);const stars=jStars(JR.st,m);JR.res=Object.assign(jRecord(jS(),JR.st,stars),{m});jPut();return JR.res}
 // ---------- screens ----------

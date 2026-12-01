@@ -1,7 +1,7 @@
 <body>
 <div class="gx-app" id="app">
   <div id="tbar">
-    <div id="hudL"><button class="rb" data-gx="setd" id="menuB" type="button" aria-label="Menu"></button><button class="rb" id="helpB" type="button" aria-label="Help: screen guide, lessons, map key, rules">?</button><button class="rb" type="button" id="logB" aria-label="War log and last dice"></button><button type="button" id="bulbbtn" class="rb gx-ibtn gxh-bulb" data-help aria-label="Hint"></button></div>
+    <div id="hudL"><button class="rb" data-gx="setd" id="menuB" type="button" aria-label="Menu"></button><button class="rb" id="helpB" type="button" aria-label="Help: screen guide, lessons, map key, rules">?</button><button class="rb" type="button" id="logB" aria-label="War log and last dice"></button><span id="tabs"><button class="tab" id="tCards" type="button" aria-label="Your cards"></button><button class="tab" id="tComp" type="button" aria-label="The Company and the hunt"></button><button class="tab" id="tNat" type="button" aria-label="Nations: how close each is to war"></button></span><button type="button" id="bulbbtn" class="rb gx-ibtn gxh-bulb" data-help aria-label="Hint"></button></div>
     <div id="side">
       <div class="pc d" id="cD" role="button" tabindex="0" aria-label="Dawn League: points, armies, regions"><i class="pt"></i><div><span>Dawn</span><b id="vD">0/4</b><small id="sD"></small></div></div>
       <div class="pc g" id="cG" role="button" tabindex="0" aria-label="Gloam: points, armies, regions"><i class="pt"></i><div><span>Gloam</span><b id="vG">0/10</b><small id="sG"></small></div></div>
@@ -15,26 +15,24 @@
   </div>
   <div id="dock">
     <div id="phase" role="status"><div id="msg" aria-live="polite" role="button" tabindex="0" aria-label="What to do now"></div><b id="phT"></b><span id="phS"></span></div>
-    <div id="drow"><div id="mydice"></div><div id="tabs">
-      <button class="tab" id="tCards" type="button" aria-label="Your cards"></button>
-      <button class="tab" id="tNat" type="button" aria-label="Nations: how close each is to war"></button>
-      <button class="tab" id="tComp" type="button" aria-label="The Company and the hunt"></button>
-    </div></div>
+    <div id="drow"><div id="mydice"></div></div>
     <div id="acts"></div>
+    <div id="recent" aria-label="Last events"></div>
   </div>
 </div>
 <div id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></div>
 <div id="battle" role="dialog" aria-modal="true" aria-label="Battle"></div>
 <div id="toast"></div>
+<div id="gwban" aria-hidden="true"></div>
 <div class="scr on" id="title">
   <svg id="crest" viewBox="0 0 200 200" aria-hidden="true"></svg>
   <h1 class="logo">GLOAM<i>WAR</i></h1>
   <p class="tag">An old map. Two great alliances. One small Company carrying the Hollow Crown to the Kiln.</p>
-  <div class="trow"><button class="btn pri big" id="playD" type="button">Play the Dawn League</button></div>
-  <div class="trow"><button class="btn red big" id="playG" type="button">Play the Gloam</button></div>
-  <div class="trow"><span class="seg" id="segL"></span></div>
-  <div class="trow"><span id="tutSlot"></span><button class="btn" id="howB" type="button">How to play</button><button class="btn" data-gx="setd" type="button" id="tMenuB">Settings</button></div>
+  <div class="trow"><button class="btn pri big" id="startB" type="button">Start</button></div>
+  <div class="trow" id="contRow" hidden><button class="btn big" id="contB" type="button">Continue</button></div>
+  <div class="trow qrow"><span class="ql">Quick game</span><span class="seg" id="segS"></span><span class="seg" id="segL"></span><button class="btn" id="quickB" type="button">Play</button></div>
+  <div class="tcorner"><button class="rb" id="howB" type="button" aria-label="Rules">?</button><button class="rb" data-gx="setd" type="button" id="tMenuB" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 </div>
 <div class="scr" id="res"><div class="rcard" id="rcard"><i class="rem" id="rEmb"></i><p class="big" id="resH"></p><p class="rwho" id="rWho"></p><p id="resP" class="rwhy"></p><div class="rstats" id="rStats"></div><div class="row" id="resRow"></div></div></div>
 <script src="gx-scenario.js"></script>
@@ -57,7 +55,9 @@
 <script src="mapview.js"></script>
 <script src="ui.js"></script>
 <script src="sheets.js"></script>
+<script src="guide.js"></script>
 <script src="tutor.js"></script>
 <script src="gx-scenario-tutor.js"></script>
+<script src="gx-campaign.js"></script><script src="campaign.js"></script>
 <script src="lessons.js"></script>
 </body></html>

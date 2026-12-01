@@ -59,7 +59,7 @@ function openVP(side) { try { if (window.TUT && TUT.on) TUT.act({ what: 'vp' });
   var lst = REGIONS.filter(function (r) { return VP[r.set] && r.nat && natSide(r.nat) !== side; });
   var body = '<p>' + (side === 'D' ? 'The Dawn League wins at <b>4 points</b> of Gloam cities and strongholds.' : 'The Gloam wins at <b>10 points</b> of Dawn cities and strongholds.') + ' Strongholds are 2, cities 1. Checked at the end of each turn.</p>';
   body += '<p>' + lst.map(function (r) { return (G.ctl[r.id] === side ? '<b style="color:var(--red)">✓ ' : '') + r.n + ' (' + VP[r.set] + ')' + (G.ctl[r.id] === side ? '</b>' : ''); }).join(' · ') + '</p>';
-  openSheet('vp', { title: (side === 'D' ? 'Dawn' : 'Gloam') + ' victory points', body: body });
+  openSheet('vp', { title: (side === 'D' ? 'Dawn' : 'Gloam') + ' points to win', body: body });
 }
 function armyText(a) { if (!a) return ''; return natsIn(a).map(function (n) { var x = a[n]; return NATIONS[n].short + ': ' + [x[0] ? x[0] + ' regular' : '', x[1] ? x[1] + ' elite' : '', x[2] ? x[2] + (n === 'pt' ? ' Gloamrider' : ' leader') : ''].filter(Boolean).join(', '); }).join('<br>'); }
 var WHAT = {

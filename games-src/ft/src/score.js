@@ -139,7 +139,7 @@ function winKey(n){return n?n+G.round+'/'+G.turn+'/'+G.step+'/'+G.bids.length:''
 function winSet(w){if(WIN.open===w)return;WIN.open=w;const R=document.documentElement;for(const k of ['bid','mkt','dj'])R.classList.toggle('w-'+k,w===k);
   const t=document.getElementById('wtitle');if(t)t.textContent={bid:'Turn order: earlier costs more',mkt:'Goods market',dj:'Djinns'}[w]||'';
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w?'true':'false'))}
-function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const n=winNeed();
+function winSync(){const R=document.documentElement;R.classList.toggle('ph-bid',!!(G&&!G.over&&G.phase==='bid'));const hp=G&&me();R.classList.toggle('bidmin',!!(hp&&G.phase==='bid'&&G.bids.some(b=>b.mk.p===hp.i)));const n=winNeed();   // bidmin: after your first bid the sheet shrinks to one row of chips
   document.querySelectorAll('#dock [data-w]').forEach(b=>b.classList.toggle('need',b.dataset.w===n));
   document.querySelectorAll('#mkt .dcard[data-dj]').forEach(b=>{const d=DJ[b.dataset.dj];if(d&&!b.querySelector('.dtx'))b.insertAdjacentHTML('beforeend','<small class="dtx">'+esc(d.x)+'</small>')});
   winSet(n&&winKey(n)!==WIN.shut?n:(G&&!G.over?WIN.man:null))}

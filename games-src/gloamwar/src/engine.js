@@ -133,6 +133,7 @@ function nextActor(G, first) {
 function endActions(G) {
   if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Bearers linger on the Ashen Road: +1 taint', 'taint'); if (checkRingWin(G)) return; }
   tableEndOfTurn(G);
+  if (typeof campCheck === 'function' && G.scn && campCheck(G)) return;
   if (checkMilitary(G)) return;
   startTurn(G);
 }

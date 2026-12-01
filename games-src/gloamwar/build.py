@@ -8,16 +8,29 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
        'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
        'icons.js': os.path.join(S, 'icons.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
-       'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+       'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
+       'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
-css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css'))
+css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
 css = font('IM Fell English', 'fell-r.woff2') + font('IM Fell English SC', 'fell-sc.woff2') + '\n' + css
 h = rd(os.path.join(S, 'head.html')).replace('/*SHELL_CSS*/', css)
+ART = os.path.join(SP, '..', 'games', 'shipwreck-isle', 'media'); GA = os.path.join(S, 'art')
+def art(f):  # shared painted art from Shipwreck Isle (games/shipwreck-isle/media) or our own crops in src/art, embedded as data URIs
+    p = os.path.join(GA, f) if os.path.exists(os.path.join(GA, f)) else os.path.join(ART, f)
+    return 'url(data:image/webp;base64,%s)' % base64.b64encode(open(p, 'rb').read()).decode()
+skin = re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'skin.css')))
+face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
+menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
+h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
+gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
+body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;</script>\n<script src="icons.js"></script>' % json.dumps(gwimg), 1)
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
-    body = body.replace(tag, '<script>\n' + rd(p).replace('</script', '<\\/script') + '\n</script>')
+    js = rd(p)
+    if f == 'campaign.js': js = 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':')) + ';\n' + js
+    body = body.replace(tag, '<script>\n' + js.replace('</script', '<\\/script') + '\n</script>')
 out = h + body
 open(os.path.join(D, 'gloamwar.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

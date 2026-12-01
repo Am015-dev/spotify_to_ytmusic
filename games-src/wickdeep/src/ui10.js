@@ -26,7 +26,8 @@
     var i = 0;
     function paint() {
       var p = list[i];
-      box.innerHTML = '<div class="spanel">' + art(p.art) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      var bg = p.bg === '--wd-title' && innerWidth < 700 ? '--wd-title-phone' : p.bg; box.style.setProperty('--sbg', bg ? 'var(' + bg + ')' : 'none'); box.classList.toggle('sfull', !!p.bg);   // fixall: full-bleed backdrop, different per slide
+      box.innerHTML = '<div class="spanel">' + (p.bg && /^(title|end-win)$/.test(p.art) ? '' : art(p.art)) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
         '<div class="sdots">' + list.map(function (_, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
         '<div class="sbtns"><button type="button" class="btn" id="storyskip">Skip</button><button type="button" class="btn go x" id="storynext">' + (i < list.length - 1 ? 'Next' : label) + '</button></div></div>';
       $('storynext').addEventListener('click', function () { if (++i < list.length) paint(); else end(); });
@@ -48,7 +49,7 @@
     _brief(id);
     var e = entry(id), p = q('#camp .panel'); if (!e || !p) return;
     while (p.firstChild && p.firstChild.tagName === 'P') p.removeChild(p.firstChild);   // scenario intro lines live in the Table window
-    p.insertAdjacentHTML('afterbegin', dlg(e.brief || S.defaults.brief, 'brief'));
+    p.insertAdjacentHTML('afterbegin', [].concat(e.brief || S.defaults.brief).map(function (b) { return dlg(b, 'brief'); }).join(''));
   };
   function q(s) { return document.querySelector(s); }
   // ---------- banners (never block: no taps, fade out) ----------
@@ -60,9 +61,9 @@
     _ref();
     if (!G || UI.room || UI.tut || G.done) return; var e = entry(G.sc); if (!e) return;
     var rooms = Object.keys(G.rev || {}).filter(function (r) { return G.rev[r]; }).length, boss = G.figs.some(function (f) { return f.kind === 'boss' && f.pos && f.hp > 0 && E.seen(G, f.pos); });
-    if (TR.sc !== G.sc + ':' + G.rs) { TR = { sc: G.sc + ':' + G.rs, rooms: rooms, boss: boss };
+    if (TR.sc !== G.sc + ':' + G.rs) { TR = { sc: G.sc + ':' + G.rs, rooms: rooms, boss: boss, dn: 0 };
       if (G.round <= 1) banner('<b>' + esc((S.acts[D.SCEN[G.sc].act] || {}).place || 'Wickdeep') + '</b> · ' + esc(D.SCEN[G.sc].n)); return; }
-    if (rooms > TR.rooms) { TR.rooms = rooms; banner(esc(e.door || S.defaults.door)); }
+    if (rooms > TR.rooms) { TR.rooms = rooms; var dl = e.doors ? e.doors[TR.dn++] : e.door; banner(esc(dl || S.defaults.door)); }
     if (boss && !TR.boss) { TR.boss = true; if (e.boss) banner(dlg({ s: e.boss.s, l: [e.boss.l] }, 'mini')); }
   };
   // ---------- outro + choice on the result screen ----------
@@ -71,7 +72,7 @@
     _res();
     if (!won || tut || !$('rs') || $('rs').hidden) return; var e = entry(id); if (!e) return;
     var sub = q('#rs .sub'), wrap = document.createElement('div'); wrap.className = 'sout';
-    wrap.innerHTML = dlg(e.outro || S.defaults.outro, 'outro');
+    wrap.innerHTML = [].concat(e.outro || S.defaults.outro).map(function (b) { return dlg(b, 'outro'); }).join('');
     var pick = { i: 0 };
     if (e.choice) {
       var row = document.createElement('div'); row.className = 'schoice'; row.innerHTML = '<p class="sq">Your choice:</p>';
@@ -87,7 +88,7 @@
       if (applied) return; applied = true;
       CAMP.story = CAMP.story || {}; CAMP.story[id] = pick.i;
       var c = e.choice && e.choice[pick.i];
-      if (c) { if (c.fx.gold) CAMP.party.forEach(function (h) { h.gold += c.fx.gold; }); if (c.fx.xp) CAMP.party.forEach(function (h) { h.xp += c.fx.xp; }); if (c.fx.path) CAMP.story.next = c.fx.path; if (c.after) toast(c.after); }
+      if (c) { if (c.fx.flag && window.WDS) WDS.setFlag(CAMP, c.fx.flag); if (c.fx.gold) CAMP.party.forEach(function (h) { h.gold += c.fx.gold; }); if (c.fx.xp) CAMP.party.forEach(function (h) { h.xp += c.fx.xp; }); if (c.fx.path) CAMP.story.next = c.fx.path; if (c.after) toast(c.after); }
       if (C.finished(CAMP) && !CAMP.story.ended) { CAMP.story.ended = 1; UI.showEnd = true; }
       C.save(CAMP);
     }, true);

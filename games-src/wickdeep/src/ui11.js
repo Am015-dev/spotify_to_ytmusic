@@ -45,6 +45,7 @@
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
     var minDock = Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
+    if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
     requestAnimationFrame(function () { sizing = false; resize(); });
@@ -55,7 +56,22 @@
     var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
     if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
-    fan.style.setProperty('--fw', Math.max(92, Math.min(150, cw)) + 'px');
+    fan.style.setProperty('--fw', Math.max(124, Math.min(150, cw)) + 'px');   // fixall: >= 124px so ability text stays >= 14px; the rest scrolls with arrows
+    arrows(fan);
+  }
+  // PC: when the hand is wider than its row, arrows at both ends scroll it (never under the plan panel)
+  function arrows(fan) {
+    var tr = $('tray'), mk = function (d) {
+      var b = q('.harr.' + d, tr); if (b) return b;
+      b = document.createElement('button'); b.type = 'button'; b.className = 'harr ' + d; b.setAttribute('aria-label', d === 'l' ? 'Scroll hand left' : 'Scroll hand right');
+      b.innerHTML = '<svg viewBox="0 0 24 24"><path d="' + (d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+      b.addEventListener('click', function (e) { e.stopPropagation(); var f = q('#tray.hand3 .fan'); if (f) f.scrollBy({ left: (d === 'l' ? -1 : 1) * f.clientWidth * 0.7, behavior: 'smooth' }); });
+      tr.appendChild(b); return b;
+    };
+    var L = mk('l'), R = mk('r'), fr = fan.getBoundingClientRect(), tb = tr.getBoundingClientRect();
+    var upd = function () { L.hidden = fan.scrollLeft < 4; R.hidden = fan.scrollWidth - fan.clientWidth - fan.scrollLeft < 4; };
+    L.style.left = (fr.left - tb.left + 2) + 'px'; R.style.left = (fr.right - tb.left - 38) + 'px';
+    upd(); if (!fan._ar) { fan._ar = 1; fan.addEventListener('scroll', upd, { passive: true }); }
   }
   function swipeHint(fan) {
     var tr = $('tray'), h = q('.swipe', tr);
