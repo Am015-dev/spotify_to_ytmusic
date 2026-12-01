@@ -451,7 +451,8 @@
     }
     return null;
   }
-  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return x.k !== kind; }); }
+  var ON_HIT = { atk: 1, prc: 1, cnd: 1, psh: 1 };   // item effects that ride on the next attack and are spent with it
+  function spendArmed(f, kind) { f.armed = (f.armed || []).filter(function (x) { return kind === 'atk' ? !ON_HIT[x.k] : x.k !== kind; }); }
 
   // ---------- movement ----------
   function passable(G, k, f, o) {
@@ -539,7 +540,7 @@
     if (adv && dis) adv = dis = false;
     var deck = deckOf(G, att), r1 = drawResult(G, deck), m1 = modValue(r1, base), pick = r1, m = m1, other = null;
     if (adv || dis) { var r2 = drawResult(G, deck), m2 = modValue(r2, base); other = r2; if ((adv && m2.v > m1.v) || (dis && m2.v < m1.v)) { pick = r2; m = m2; other = r1; } }
-    var sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0));
+    var hi = att.kind === 'hero', sh = Math.max(0, shieldOf(G, tgt) - (a.pierce || 0) - (hi ? itemBonus(att, 'prc') : 0));
     var dmg = m.nul ? 0 : Math.max(0, m.v - sh);
     var e = { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 };
     ev(G, e);
@@ -547,8 +548,9 @@
     m.elems.forEach(function (x) { G.el[x] = 2; });
     var alive = damage(G, tgt, dmg, att);
     if (!m.nul && alive && fig(G, tgt.id)) {
-      (a.cond || []).concat(m.conds).forEach(function (c) { addCond(G, tgt, c); });
-      if (a.push) pushPull(G, att, tgt, a.push, 1);
+      (a.cond || []).concat(m.conds, hi ? (att.armed || []).filter(function (x) { return x.k === 'cnd'; }).map(function (x) { return x.v; }) : []).forEach(function (c) { addCond(G, tgt, c); });
+      var psh = (a.push || 0) + (hi ? itemBonus(att, 'psh') : 0);
+      if (psh) pushPull(G, att, tgt, psh, 1);
       if (a.pull) pushPull(G, att, tgt, a.pull, -1);
     }
     if (m.heal && att.pos) healFig(G, att, m.heal, att);
@@ -594,6 +596,7 @@
   }
   function pushPull(G, att, tgt, n, dir) {
     for (var i = 0; i < n; i++) {
+      if (!att.pos || !tgt.pos) return;   // attacker fell to retaliate / target died: nothing to push from
       var d0 = dist(att.pos, tgt.pos), best = null;
       nb(tgt.pos).forEach(function (k) {
         if (!passable(G, k, tgt) || figAt(G, k) || G.hex[k].t === 'door') return;
@@ -680,7 +683,10 @@
       if (m.cond.dis) return;
       var spec = monsterAttackSpec(G, m, a, info);
       monAttack(G, m, spec, Q);
-    } else if (a.t === 'heal') { healFig(G, m, a.v, m); }
+    } else if (a.t === 'heal') {   // h2 = self; h2 r3 = the most hurt ally (or self) within range 3 and line of sight
+      var ht = m; if (a.r) G.figs.forEach(function (o) { if (o.team === m.team && o.pos && o.kind !== 'obj' && o.hp < o.max && dist(o.pos, m.pos) <= a.r && los(G, m.pos, o.pos) && o.max - o.hp > ht.max - ht.hp) ht = o; });
+      healFig(G, ht, a.v, m);
+    }
     else if (a.t === 'shield') { m.rnd.shd = (m.rnd.shd || 0) + a.v; ev(G, { e: 'shield', id: m.id, v: a.v }); }
     else if (a.t === 'retal') { m.rnd.ret = (m.rnd.ret || 0) + a.v; m.rnd.retr = a.r || 1; ev(G, { e: 'retal', id: m.id, v: a.v }); }
     else if (a.t === 'infuse') { G.el[a.e] = 2; ev(G, { e: 'infuse', el: a.e }); }
@@ -900,7 +906,8 @@
     it.st = d.use === 'lost' ? 'lost' : 'spent';
     ev(G, { e: 'item', id: f.id, item: it.id });
     switch (d.k) {
-      case 'atk': case 'adv': case 'mov': case 'rng': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'atk': case 'adv': case 'mov': case 'rng': case 'prc': case 'cnd': case 'psh': (f.armed = f.armed || []).push({ k: d.k, v: d.v }); break;
+      case 'bls': for (var b = 0; b < d.v; b++) f.amd.draw.splice(Math.floor(rnd(G) * (f.amd.draw.length + 1)), 0, { v: 'x2', tmp: 1, bless: 1 }); break;
       case 'shd': f.rnd.shd = (f.rnd.shd || 0) + d.v; break;
       case 'ret': f.rnd.ret = (f.rnd.ret || 0) + d.v; f.rnd.retr = 1; break;
       case 'heal': healFig(G, f, d.v, f); break;
@@ -930,7 +937,7 @@
         if (A.h === 'target') {
           var a2 = G.act.q[G.act.i], t = fig(G, mv.id);
           a2.hits.push(mv.id); doAttack(G, f, t, a2); G.act.cur.did = true;
-          if (a2.splash && t && t.pos && fig(G, t.id) && !f.exh) G.figs.filter(function (o) { return o.team !== f.team && o.pos && o !== t && dist(o.pos, t.pos) === 1 && a2.hits.indexOf(o.id) < 0; }).forEach(function (o) { a2.hits.push(o.id); doAttack(G, f, o, a2); });
+          if (a2.splash && t && t.pos && fig(G, t.id) && !f.exh) G.figs.filter(function (o) { return o.team !== f.team && o.pos && o !== t && dist(o.pos, t.pos) === 1 && a2.hits.indexOf(o.id) < 0; }).forEach(function (o) { if (!f.pos || f.exh || !o.pos || !fig(G, o.id)) return; a2.hits.push(o.id); doAttack(G, f, o, a2); });   // the hero may fall to retaliation mid-splash
           if (f.exh || !f.pos || a2.hits.length >= (a2.tg || 1) || !attackTargets(G, f, a2).some(function (o) { return a2.hits.indexOf(o.id) < 0; })) { spendArmed(f, 'atk'); spendArmed(f, 'adv'); spendArmed(f, 'rng'); persBonus(G, f, 'atk', true); G.act.i++; }
           afterHeroStep(G, f); return G;
         }
@@ -1007,5 +1014,5 @@
   g.WD = { K: K, P: P, nb: nb, dist: dist, parse: parse, parseMap: parseMap, newScenario: newScenario, validMoves: validMoves, apply: apply, sideToAct: sideToAct,
     checkInvariants: checkInvariants, itemMoves: itemMoves, fig: fig, figAt: figAt, heroes: heroes, liveHeroes: liveHeroes, reach: reach, pathTo: pathTo, los: los, attackTargets: attackTargets,
     seen: seen, shieldOf: shieldOf, monInfo: monInfo, findFocus: findFocus, baseAmd: baseAmd, applyPerk: applyPerk, rnd: rnd, shuffle: shuffle, clone: clone, EL: EL, DIRS: DIRS, goalState: goalState, initOf: initOf,
-    modValue: modValue };
+    modValue: modValue, monsterStep: monsterStep };
 })(typeof window !== 'undefined' ? window : globalThis);

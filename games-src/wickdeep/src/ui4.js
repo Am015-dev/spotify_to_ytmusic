@@ -59,3 +59,14 @@
   var _dn = drawNow; drawNow = function () { _dn(); placeCoach(); };
   addEventListener('resize', placeCoach);
 })();
+
+// iPhone band fix (games-src/orch/IPHONE-BAND.md): keep only the part of each safe-area inset the viewport really reaches
+(function () {
+  function fixInsets(m) {
+    var n = String(m && m.safe || '').match(/[\d.]+/g) || [], t = +n[0] || 0, b = +n[2] || 0, land = innerWidth > innerHeight, R = document.documentElement.style;
+    var sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height), out = Math.max(0, sh - innerHeight);
+    if (!(t || b) || !sh) { R.removeProperty('--sat'); R.removeProperty('--sab'); return; }
+    R.setProperty('--sat', Math.max(0, t - out) + 'px'); R.setProperty('--sab', Math.max(0, b - Math.max(0, out - t)) + 'px');
+  }
+  if (window.GXV) GXV.watch(fixInsets);
+})();

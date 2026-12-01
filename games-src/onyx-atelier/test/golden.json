@@ -1,0 +1,410 @@
+[
+ {
+  "seed": 1,
+  "lv": "normal/random",
+  "over": {
+   "winner": 0,
+   "how": "points"
+  },
+  "n": 57,
+  "pts": [
+   21,
+   0
+  ],
+  "crowns": [
+   3,
+   1
+  ],
+  "log": [
+   "1 take uu",
+   "0 refill",
+   "0 take prk",
+   "1 take rr",
+   "0 buy 66",
+   "0 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[3,8,13]}]",
+   "[{\"t\":\"take\",\"cells\":[12,18,24]}]",
+   "[{\"t\":\"fav\",\"cell\":5},{\"t\":\"buy\",\"l\":0,\"i\":4}]",
+   "[{\"t\":\"refill\"},{\"t\":\"take\",\"cells\":[17,18,19]}]",
+   "[{\"t\":\"take\",\"cells\":[0,6,12]}]",
+   "[{\"t\":\"buy\",\"l\":0,\"i\":1}]"
+  ],
+  "hash": 1687312586
+ },
+ {
+  "seed": 2,
+  "lv": "normal/random",
+  "over": {
+   "winner": 0,
+   "how": "points"
+  },
+  "n": 61,
+  "pts": [
+   20,
+   1
+  ],
+  "crowns": [
+   6,
+   0
+  ],
+  "log": [
+   "0 take rrp",
+   "1 take g",
+   "0 buy 45",
+   "1 take g",
+   "0 buy 28",
+   "0 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[1,2,3]}]",
+   "[{\"t\":\"take\",\"cells\":[12,13,14]}]",
+   "[{\"t\":\"take\",\"cells\":[7,8,9]}]",
+   "[{\"t\":\"buy\",\"l\":1,\"i\":2}]",
+   "[{\"t\":\"refill\"},{\"t\":\"take\",\"cells\":[10,11,12]}]",
+   "[{\"t\":\"take\",\"cells\":[6,7,8]}]"
+  ],
+  "hash": -1245962918
+ },
+ {
+  "seed": 3,
+  "lv": "random/normal",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 54,
+  "pts": [
+   3,
+   20
+  ],
+  "crowns": [
+   0,
+   6
+  ],
+  "log": [
+   "0 take r",
+   "1 refill",
+   "1 take gpg",
+   "0 take ur",
+   "1 buy 52",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[1,2,3]}]",
+   "[{\"t\":\"take\",\"cells\":[7,12,17]}]",
+   "[{\"t\":\"reserve\",\"gold\":5,\"l\":0,\"deck\":true}]",
+   "[{\"t\":\"reserve\",\"gold\":19,\"l\":0,\"deck\":true}]",
+   "[{\"t\":\"reserve\",\"gold\":19,\"l\":0,\"deck\":true}]",
+   "[{\"t\":\"reserve\",\"gold\":19,\"l\":0,\"deck\":true}]"
+  ],
+  "hash": -1061774352
+ },
+ {
+  "seed": 4,
+  "lv": "normal/random",
+  "over": {
+   "winner": 0,
+   "how": "points"
+  },
+  "n": 60,
+  "pts": [
+   20,
+   2
+  ],
+  "crowns": [
+   6,
+   2
+  ],
+  "log": [
+   "0 buy 27",
+   "1 fav p",
+   "1 fav w",
+   "1 take k",
+   "0 buy 47",
+   "0 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[10,16,22]}]",
+   "[{\"t\":\"take\",\"cells\":[4,9,14]}]",
+   "[{\"t\":\"take\",\"cells\":[1,6,11]}]",
+   "[{\"t\":\"buy\",\"l\":1,\"i\":2}]",
+   "[{\"t\":\"take\",\"cells\":[8,13,18]}]",
+   "[{\"t\":\"take\",\"cells\":[15,20]}]"
+  ],
+  "hash": -828877190
+ },
+ {
+  "seed": 5,
+  "lv": "random/random",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 110,
+  "pts": [
+   14,
+   21
+  ],
+  "crowns": [
+   7,
+   4
+  ],
+  "log": [
+   "1 take kp",
+   "0 refill",
+   "0 take r",
+   "1 buy 61",
+   "1 buy 29",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[10,15,20]}]",
+   "[{\"t\":\"take\",\"cells\":[7,13,19]}]",
+   "[{\"t\":\"take\",\"cells\":[8,12,16]}]",
+   "[{\"t\":\"take\",\"cells\":[8,12,16]}]",
+   "[{\"t\":\"take\",\"cells\":[15,16]}]",
+   "[{\"t\":\"take\",\"cells\":[12,18,24]}]"
+  ],
+  "hash": 1833110418
+ },
+ {
+  "seed": 6,
+  "lv": "random/random",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 104,
+  "pts": [
+   3,
+   20
+  ],
+  "crowns": [
+   2,
+   6
+  ],
+  "log": [
+   "1 buy 44",
+   "0 take r",
+   "1 buy 64",
+   "0 take wp",
+   "1 buy 2",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[2,8,14]}]",
+   "[{\"t\":\"take\",\"cells\":[0,5,10]}]",
+   "[{\"t\":\"take\",\"cells\":[0,5,10]}]",
+   "[{\"t\":\"reserve\",\"gold\":23,\"l\":0,\"i\":2}]",
+   "[{\"t\":\"reserve\",\"gold\":23,\"l\":0,\"i\":2}]",
+   "[{\"t\":\"take\",\"cells\":[2,6,10]}]"
+  ],
+  "hash": -510711411
+ },
+ {
+  "seed": 7,
+  "lv": "easy/normal",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 54,
+  "pts": [
+   12,
+   20
+  ],
+  "crowns": [
+   4,
+   3
+  ],
+  "log": [
+   "1 buy 48",
+   "0 buy 36",
+   "1 reserve 49",
+   "0 reserve 15",
+   "1 buy 49",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[12,18,24]}]",
+   "[{\"t\":\"reserve\",\"gold\":8,\"l\":0,\"i\":3}]",
+   "[{\"t\":\"reserve\",\"gold\":10,\"l\":0,\"deck\":true}]",
+   "[{\"t\":\"take\",\"cells\":[14,18]}]",
+   "[{\"t\":\"take\",\"cells\":[7,12]}]",
+   "[{\"t\":\"fav\",\"cell\":19},{\"t\":\"buy\",\"res\":0}]"
+  ],
+  "hash": 1477688905
+ },
+ {
+  "seed": 8,
+  "lv": "normal/easy",
+  "over": {
+   "winner": 0,
+   "how": "points"
+  },
+  "n": 57,
+  "pts": [
+   20,
+   16
+  ],
+  "crowns": [
+   6,
+   6
+  ],
+  "log": [
+   "1 take puu",
+   "0 fav w",
+   "0 buy 27",
+   "1 take rrg",
+   "0 buy 26",
+   "0 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[8,12,16]}]",
+   "[{\"t\":\"take\",\"cells\":[1,6,11]}]",
+   "[{\"t\":\"reserve\",\"gold\":13,\"l\":1,\"i\":1}]",
+   "[{\"t\":\"buy\",\"res\":0}]",
+   "[{\"t\":\"refill\"},{\"t\":\"reserve\",\"gold\":12,\"l\":1,\"i\":2}]",
+   "[{\"t\":\"take\",\"cells\":[8,13,18]}]"
+  ],
+  "hash": 1627259873
+ },
+ {
+  "seed": 9,
+  "lv": "hard/normal",
+  "over": {
+   "winner": 0,
+   "how": "crowns"
+  },
+  "n": 48,
+  "pts": [
+   16,
+   12
+  ],
+  "crowns": [
+   10,
+   3
+  ],
+  "log": [
+   "1 buy 52",
+   "0 fav k",
+   "0 buy 44",
+   "1 buy 31",
+   "0 buy 49",
+   "0 wins crowns"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[7,11,15]}]",
+   "[{\"t\":\"reserve\",\"gold\":2,\"l\":0,\"i\":1}]",
+   "[{\"t\":\"reserve\",\"gold\":2,\"l\":1,\"i\":0}]",
+   "[{\"t\":\"fav\",\"cell\":1},{\"t\":\"buy\",\"l\":0,\"i\":0}]",
+   "[{\"t\":\"reserve\",\"gold\":16,\"l\":0,\"i\":3}]",
+   "[{\"t\":\"buy\",\"l\":0,\"i\":3}]"
+  ],
+  "hash": 454568379
+ },
+ {
+  "seed": 10,
+  "lv": "easy/easy",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 61,
+  "pts": [
+   12,
+   20
+  ],
+  "crowns": [
+   1,
+   6
+  ],
+  "log": [
+   "1 buy 36",
+   "0 refill",
+   "0 take uuu",
+   "1 fav k",
+   "1 buy 43",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[9,14,19]}]",
+   "[{\"t\":\"reserve\",\"gold\":1,\"l\":0,\"i\":1}]",
+   "[{\"t\":\"reserve\",\"gold\":1,\"l\":0,\"i\":0}]",
+   "[{\"t\":\"buy\",\"l\":0,\"i\":0}]",
+   "[{\"t\":\"take\",\"cells\":[13,19]}]",
+   "[{\"t\":\"refill\"},{\"t\":\"take\",\"cells\":[3,8,13]}]"
+  ],
+  "hash": -1264853228
+ },
+ {
+  "seed": 11,
+  "lv": "normal/normal",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 57,
+  "pts": [
+   15,
+   21
+  ],
+  "crowns": [
+   5,
+   4
+  ],
+  "log": [
+   "1 buy 43",
+   "0 buy 19",
+   "0 refill",
+   "0 take pkk",
+   "1 buy 60",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[12,18,24]}]",
+   "[{\"t\":\"take\",\"cells\":[1,2,3]}]",
+   "[{\"t\":\"reserve\",\"gold\":7,\"l\":1,\"i\":1}]",
+   "[{\"t\":\"reserve\",\"gold\":13,\"l\":1,\"i\":1}]",
+   "[{\"t\":\"take\",\"cells\":[0,6]}]",
+   "[{\"t\":\"fav\",\"cell\":23},{\"t\":\"buy\",\"res\":1}]"
+  ],
+  "hash": 1321230749
+ },
+ {
+  "seed": 12,
+  "lv": "random/easy",
+  "over": {
+   "winner": 1,
+   "how": "points"
+  },
+  "n": 63,
+  "pts": [
+   1,
+   21
+  ],
+  "crowns": [
+   1,
+   4
+  ],
+  "log": [
+   "0 take w",
+   "1 refill",
+   "1 take ggg",
+   "0 take u",
+   "1 buy 62",
+   "1 wins points"
+  ],
+  "hints": [
+   "[{\"t\":\"take\",\"cells\":[3,8,13]}]",
+   "[{\"t\":\"take\",\"cells\":[10,15,20]}]",
+   "[{\"t\":\"take\",\"cells\":[10,15,20]}]",
+   "[{\"t\":\"reserve\",\"gold\":21,\"l\":1,\"i\":2}]",
+   "[{\"t\":\"reserve\",\"gold\":22,\"l\":1,\"i\":2}]",
+   "[{\"t\":\"buy\",\"l\":0,\"i\":2}]"
+  ],
+  "hash": 1765877383
+ }
+]

@@ -521,3 +521,11 @@ html:not(.ph) .gx-bar #prompt{font-size:16px!important}
 html:not(.ph) .gx-bar .gxst-q{font-size:16px}
 html:not(.ph) #acts button,html:not(.ph) #acts button *{font-size:16px!important}
 html.ph .gx-bar .gxst-q{width:0;min-width:0;padding:0;border:0;overflow:hidden}   /* phone: no room in the bar; the shell moves Lessons to a floating pill in a free corner */
+/* Owner 1 Dec (HUD rule): phone = board + slim bar + prompt + bottom dock. Places sit on a grid that never overlaps (centres 31% apart, cells 29% wide). */
+#bd.pv.tall .pv-board:not(.pv-board-s):not(.pv-board-t) .pv-cell{width:29%}
+#bd.pv.tall .pv-board:not(.pv-board-s):not(.pv-board-t) .pv-tin{max-width:100%}
+#bd.pv.tall .pv-board-s:not(.pv-board-t) .pv-cell{width:23%}
+/* seat chips live in the Players window (top bar); the resource row stays: it is what you pay with */
+#bd.pv.tall .pv-hud .chips{display:none}
+/* Places / Meadow / City / Goals become the bottom dock, under the hand, above the main action */
+#bd.pv.tall .pv-tabs{order:9}

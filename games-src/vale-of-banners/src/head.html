@@ -169,7 +169,7 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
   .gx-main{grid-template-columns:minmax(0,1fr) var(--gx-dock-w)!important;grid-template-rows:minmax(0,1fr)!important}
   .gx-dock{max-height:none!important;border-radius:0!important}
   .gx-dock-head [data-gx="dock"]{display:none}.gx-grab{display:none}
-  .gx-bar{min-height:44px;padding-top:calc(2px + env(safe-area-inset-top,0px));padding-bottom:2px}
+  .gx-bar{min-height:44px;padding-top:calc(2px + var(--sat,env(safe-area-inset-top,0px)));padding-bottom:2px}
   .gx-bar h1 .tt{display:none}.gx-bar .gx-ibtn span{display:none}
   #dockbody{overflow:auto}
   #mk:not(.ph) .lane{grid-column:span 2}.stall{padding:2px 1px;gap:1px}.stgoods{min-height:0}.sth{font-size:13px}

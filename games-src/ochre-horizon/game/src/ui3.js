@@ -132,7 +132,7 @@ function pump() {
   UI.lastMove = '';
   UI.rivalLine = ''; UI.rivalLines = [];
   if (G.pending) {
-    if (G.pending.h === 'place') { closeModal(); closeSheet(); var pd = G.pending.d; var mapS = pd.spaces.filter(function (x) { return M.spaces[x]; }); if (mapS.length && hexPx() < 47) autoZoomPlace(mapS); else if (pd.spaces.length && UI.view.s > 1.05) focusSpace(pd.spaces[0]); coachShow('place'); return; }
+    if (G.pending.h === 'place') { closeModal(); closeSheet(); var pd = G.pending.d; var mapS = pd.spaces.filter(function (x) { return M.spaces[x]; }); if (mapS.length && hexPx() < 57) autoZoomPlace(mapS); else if (pd.spaces.length && UI.view.s > 1.05) focusSpace(pd.spaces[0]); coachShow('place'); return; }
     if (G.pending.h === 'choose') return showChoose();
     if (G.pending.h === 'pickres') return showPickRes();
   }

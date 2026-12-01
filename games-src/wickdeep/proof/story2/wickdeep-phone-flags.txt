@@ -1,3 +1,4 @@
-x0:  small 12px "Side quest" | small 12px "Locked: only if Hobb was" | small 12px "Side quest" | small 12px "Locked: needs the bell s" | small 12px "Locked: needs the bell s"
-x1:  small 12px "Wickwarden" | small 12px "Bellringer"
-x3:  small 12px "Lead the ally to EXIT" | small 12px "Victory!"
+x1:  tiny 11px "side" | tiny 11px "boss" | small 12px "The Candle Cellar" | small 12px "Rat Run" | small 12px "The Salt Stair" | small 12px "Mother Tallow boss" | small 11px "boss" | small 12px "The Bellfoundry side"
+x2:  small 12px "Wickwarden" | small 12px "Bellringer"
+x3:  small 12px "Personal quests"
+x4:  small 12px "Goal: Lead the ally to E"

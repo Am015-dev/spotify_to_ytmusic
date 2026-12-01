@@ -65,7 +65,7 @@
 .gx-recap-x{appearance:none;border:0;background:transparent;color:inherit;font-size:1.4em;min-width:44px;min-height:44px;cursor:pointer;border-radius:10px}
 .gx-recap-l{margin:0;padding:0 12px 8px 30px;font-size:max(14px,.86em);max-height:9.5em;overflow:auto;line-height:1.4}
 /* update notice */
-.gx-update{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;appearance:none;font:inherit;font-weight:700;padding:10px 18px;min-height:48px;border-radius:99px;border:0;background:var(--gx-accent);color:#1d140b;box-shadow:var(--gx-shadow);cursor:pointer;max-width:calc(100vw - 24px)}
+.gx-update{position:fixed;left:50%;bottom:calc(14px + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);z-index:80;appearance:none;font:inherit;font-weight:700;padding:10px 18px;min-height:48px;border-radius:99px;border:0;background:var(--gx-accent);color:#1d140b;box-shadow:var(--gx-shadow);cursor:pointer;max-width:calc(100vw - 24px)}
 /* left-handed: the dock and the drawers swap sides on wide screens; games can flip their own button rows with html.lefty */
 @media (min-width:1000px),(min-width:720px) and (orientation:landscape){
   html.lefty .gx-main{grid-template-columns:var(--gx-dock-w) minmax(0,1fr)}
@@ -94,17 +94,17 @@ html.cb .gx-cbm{display:inline}
 .gx-ibtn,.gx-sb,.gx-tg,.gx-chip,.gx-x,.gx-recap-x,.gx-recap-h,.gx-goal-go,.gx-toast{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .gx-ibtn:active,.gx-sb:active,.gx-tg:active{transform:translateY(1px)}
 /* toast (GX.toast): one at a time, bottom centre, clear of the dock; tap to close */
-.gx-toast{position:fixed;left:50%;bottom:calc(var(--gx-toast-y,16px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;box-sizing:border-box;
+.gx-toast{position:fixed;left:50%;bottom:calc(var(--gx-toast-y,16px) + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);z-index:90;box-sizing:border-box;
   width:max-content;max-width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:var(--gx-tap);
   border-radius:var(--gx-radius);background:var(--gx-toast-bg);color:var(--gx-toast-ink);border:1px solid rgba(255,255,255,.22);
   box-shadow:0 10px 28px rgba(0,0,0,.5);font-size:var(--gx-fs-body);line-height:1.35;font-weight:500;cursor:pointer;animation:gx-toast-in .22s var(--gx-ease) both}
-.gx-toast.top{bottom:auto;top:calc(var(--gx-bar-h) + 10px + env(safe-area-inset-top,0px))}
+.gx-toast.top{bottom:auto;top:calc(var(--gx-bar-h) + 10px + var(--sat,env(safe-area-inset-top,0px)))}
 .gx-toast.good{border-left:4px solid #7ddc8a}.gx-toast.warn{border-left:4px solid #ffc861}
 .gx-toast.out{opacity:0;transition:opacity .16s}
 .gx-toast-t{font-size:var(--gx-fs-body);font-weight:800}
 .gx-toast-h{font-size:var(--gx-fs-min);font-weight:500;opacity:.8}
 .gx-toast:focus-visible{outline:3px solid var(--gx-accent);outline-offset:2px}
-@media (max-width:719px),(max-width:999px) and (orientation:portrait){.gx-toast:not(.top){bottom:calc(var(--gx-toast-y,16px) + 8px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:719px),(max-width:999px) and (orientation:portrait){.gx-toast:not(.top){bottom:calc(var(--gx-toast-y,16px) + 8px + var(--sab,env(safe-area-inset-bottom,0px)))}}
 @keyframes gx-toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translateX(-50%)}}
 /* Goal card (GX.goalCard / GX.goalHTML): one sentence, at most 3 bullets, one primary button */
 .gx-goal-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(5,3,6,.62);overscroll-behavior:contain}

@@ -63,7 +63,8 @@
       if ((it.k === 'heal' || it.k === 'cure') && f.hp * 2 <= f.max) return im[ii];
       if (it.k === 'stamina' && f.hand.length <= 3 && f.disc.length >= 2) return im[ii];
       if ((it.k === 'shd' || it.k === 'ret') && A.h === 'first' && near <= 3 && it.k !== 'x') return im[ii];
-      if ((it.k === 'atk' || it.k === 'adv') && A.h === 'target') return im[ii];
+      if ((it.k === 'atk' || it.k === 'adv' || it.k === 'prc' || it.k === 'cnd' || it.k === 'psh') && A.h === 'target') return im[ii];
+      if (it.k === 'bls' && A.h === 'first' && near <= 3) return im[ii];
       if (it.k === 'str' && A.h === 'target' && f.hp < f.max) return im[ii];
     }
     switch (A.h) {

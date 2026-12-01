@@ -12,7 +12,7 @@
   // hand = cards you carry; hp = HP at levels 1..9. cards: [id, name, level ('1', 'X' or 2..9), initiative, top, bottom]
   var HI = [10, 12, 14, 16, 18, 20, 22, 24, 26], MID = [8, 9, 11, 12, 14, 15, 17, 18, 20], LOW = [6, 7, 8, 9, 10, 11, 12, 13, 14];
   D.HERO = {
-    warden: { n: 'Wickwarden', role: 'Front line: shields and burning hits', tile: 96, hand: 10, hp: HI, col: '#e8a33c',
+    warden: { n: 'Wickwarden', role: 'Front line: shields and burning hits', tile: 'dk:warrior', hand: 10, hp: HI, col: '#e8a33c',
       blurb: 'A knight of the last candles. Stands in front and takes the hits.',
       cards: [
         ['ww01', 'Tallow Bash', '1', 32, 'a3', 'm3'],
@@ -45,7 +45,7 @@
         ['ww28', 'Sun in a Jar', 9, 44, 'a5 all C:light:+2, lost, xp3', 'j5'],
         ['ww29', 'Everflame', 9, 13, 'p:atk:2:4, lost, xp3', 'm5, h3 self']
       ] },
-    ringer: { n: 'Bellringer', role: 'Ranged: knockback and stuns', tile: 99, hand: 10, hp: MID, col: '#7fb6d9',
+    ringer: { n: 'Bellringer', role: 'Ranged: knockback and stuns', tile: 'dk:elf', hand: 10, hp: MID, col: '#7fb6d9',
       blurb: 'Rings a cracked bronze bell. The sound hits like a hammer.',
       cards: [
         ['br01', 'Toll', '1', 22, 'a2 r3 push1', 'm3'],
@@ -78,7 +78,7 @@
         ['br28', 'Toll for the Tide', 9, 20, 'a5 r4 splash stn, lost, xp3', 'm5'],
         ['br29', 'Perfect Pitch', 9, 34, 'a4 r5 t2, xp2', 'j5']
       ] },
-    ratter: { n: 'Ratcatcher', role: 'Quick knives, poison and pet ferrets', tile: 112, hand: 9, hp: MID, col: '#9bc46a',
+    ratter: { n: 'Ratcatcher', role: 'Quick knives, poison and pet ferrets', tile: 'dk:thief', hand: 9, hp: MID, col: '#9bc46a',
       blurb: 'Lives in the sewers with a bag of ferrets. Fights dirty.',
       cards: [
         ['rc01', "Sic 'Em", '1', 24, 'sum:ferret, lost, xp1', 'm3'],
@@ -110,7 +110,7 @@
         ['rc27', 'Night of Rats', 9, 50, 'sum:ratking, lost, xp2', 'm5'],
         ['rc28', 'Pest Plague', 9, 22, 'a4 r3 t3 poi, lost, xp3', 'm5, L1']
       ] },
-    lamp: { n: 'Lamplighter', role: 'Healer: blessings and fire', tile: 84, hand: 11, hp: LOW, col: '#f2d36b',
+    lamp: { n: 'Lamplighter', role: 'Healer: blessings and fire', tile: 'dk:cleric', hand: 11, hp: LOW, col: '#f2d36b',
       blurb: 'Keeps the lamps of the deep lit. Mends friends, burns foes.',
       cards: [
         ['ll01', 'Kindle', '1', 20, 'a2 r3, I:fire', 'm3'],
@@ -175,35 +175,35 @@
 
   // summons (stay until killed; act just before their owner)
   D.SUMMON = {
-    ferret: { n: 'Ferret', tile: 123, hp: 4, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0' },
-    ferret2: { n: 'Ferret Pack', tile: 123, hp: 6, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0 poi' },
-    ratswarm: { n: 'Rat Swarm', tile: 123, hp: 3, mv: 2, atk: 1, act: 'm+0, a+0 poi' },
-    ratking: { n: 'Rat King', tile: 123, hp: 8, hpL: 1, mv: 3, atk: 3, act: 'm+0, a+0 wnd' },
+    ferret: { n: 'Ferret', tile: 'dk:leech', hp: 4, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0' },
+    ferret2: { n: 'Ferret Pack', tile: 'dk:slugs', hp: 6, hpL: 1, mv: 3, atk: 2, act: 'm+0, a+0 poi' },
+    ratswarm: { n: 'Rat Swarm', tile: 'dk:horde', hp: 3, mv: 2, atk: 1, act: 'm+0, a+0 poi' },
+    ratking: { n: 'Rat King', tile: 'dk:furious', hp: 8, hpL: 1, mv: 3, atk: 3, act: 'm+0, a+0 wnd' },
     // story allies (escort / protect scenarios): never act, monsters hunt them
-    wren: { n: 'Sister Wren', tile: 99, hp: 8, hpL: 1, mv: 2, ally: 1 },
-    hobb: { n: 'Old Hobb', tile: 88, hp: 10, hpL: 1, mv: 2, ally: 1 },
-    ansel: { n: 'Brother Ansel', tile: 98, hp: 7, hpL: 1, mv: 2, ally: 1 }
+    wren: { n: 'Sister Wren', tile: 'dk:amazon', hp: 8, hpL: 1, mv: 2, ally: 1 },
+    hobb: { n: 'Old Hobb', tile: 'dk:stubby', hp: 10, hpL: 1, mv: 2, ally: 1 },
+    ansel: { n: 'Brother Ansel', tile: 'dk:wizard', hp: 7, hpL: 1, mv: 2, ally: 1 }
   };
 
   // ---------------- monsters ----------------
   // stats per scenario level L (0..7): hp = h0 + floor(hs*L), atk = a0 + floor(as*L); elites: hp x1.6, +1 attack, +1 shield if it has one
   D.MON = {
-    rat:    { n: 'Mire Rat', tile: 123, deck: 'swarm', h0: 2, hs: 0.7, mv: 3, a0: 1, as: 0.4, tip: 'Fast and weak. Comes in packs.' },
-    bat:    { n: 'Bell Bat', tile: 120, deck: 'stalker', h0: 3, hs: 0.7, mv: 4, a0: 1, as: 0.45, fly: 1, tip: 'Flies over traps and walls of foes.' },
-    spider: { n: 'Loom Spider', tile: 122, deck: 'stalker', h0: 3, hs: 0.9, mv: 3, a0: 2, as: 0.4, poi: 1, tip: 'Its bite poisons.' },
-    ooze:   { n: 'Ink Ooze', tile: 108, deck: 'ooze', h0: 5, hs: 1.2, mv: 1, a0: 2, as: 0.45, shd: 1, tip: 'Slow, tough, soaks up hits.' },
-    hush:   { n: 'Hush', tile: 121, deck: 'caster', h0: 3, hs: 0.8, mv: 2, a0: 2, as: 0.4, rng: 3, fly: 1, mud: 1, tip: 'A floating silence. Muddles from afar.' },
-    monk:   { n: 'Drowned Monk', tile: 111, deck: 'caster', h0: 4, hs: 1, mv: 2, a0: 2, as: 0.45, rng: 3, tip: 'Throws brine from range.' },
-    wight:  { n: 'Tallow Wight', tile: 85, deck: 'brute', h0: 6, hs: 1.3, mv: 2, a0: 3, as: 0.45, tip: 'A body of old candle wax. Hits hard.' },
-    ogre:   { n: 'Quarry Ogre', tile: 109, deck: 'brute', h0: 9, hs: 1.8, mv: 2, a0: 4, as: 0.5, tip: 'Huge. Keep away from its fists.' },
-    crab:   { n: 'Brine Crab', tile: 110, deck: 'guard', h0: 4, hs: 0.9, mv: 2, a0: 2, as: 0.4, shd: 2, tip: 'Hard shell: shield 2.' },
-    hound:  { n: 'Bilge Hound', tile: 124, deck: 'beast', h0: 4, hs: 1, mv: 4, a0: 2, as: 0.45, wnd: 0, tip: 'Runs you down.' },
-    mimic:  { n: 'Lid Biter', tile: 92, deck: 'guard', h0: 7, hs: 1.5, mv: 1, a0: 4, as: 0.5, ret: 1, tip: 'A chest with teeth. Bites back.' },
-    ghoul:  { n: 'Chain Ghoul', tile: 97, deck: 'brute', h0: 7, hs: 1.4, mv: 3, a0: 3, as: 0.45, ret: 1, tip: 'Covered in chains: hits back for 1.' },
-    bandit: { n: 'Saltknife', tile: 86, deck: 'stalker', h0: 4, hs: 1, mv: 3, a0: 3, as: 0.4, tip: 'A smuggler with a salt-crusted blade.' },
-    archer: { n: 'Wax Archer', tile: 98, deck: 'archer', h0: 3, hs: 0.9, mv: 2, a0: 2, as: 0.45, rng: 4, tip: 'Shoots from far away.' },
-    acolyte:{ n: 'Ash Acolyte', tile: 87, deck: 'caster', h0: 4, hs: 0.9, mv: 2, a0: 3, as: 0.4, rng: 3, tip: 'Burns you from range.' },
-    thrall: { n: 'Tide Thrall', tile: 100, deck: 'guard', h0: 6, hs: 1.2, mv: 2, a0: 2, as: 0.45, shd: 1, tip: 'Sea-soaked guard: shield 1.' }
+    rat:    { n: 'Mire Rat', tile: 'dk:hellmouse', deck: 'swarm', h0: 2, hs: 0.7, mv: 3, a0: 1, as: 0.4, tip: 'Fast and weak. Comes in packs.' },
+    bat:    { n: 'Bell Bat', tile: 'dk:poser', deck: 'stalker', h0: 3, hs: 0.7, mv: 4, a0: 1, as: 0.45, fly: 1, tip: 'Flies over traps and walls of foes.' },
+    spider: { n: 'Loom Spider', tile: 'dk:hatmuncher', deck: 'stalker', h0: 3, hs: 0.9, mv: 3, a0: 2, as: 0.4, poi: 1, tip: 'Its bite poisons.' },
+    ooze:   { n: 'Ink Ooze', tile: 'dk:pyramid', deck: 'ooze', h0: 5, hs: 1.2, mv: 1, a0: 2, as: 0.45, shd: 1, tip: 'Slow, tough, soaks up hits.' },
+    hush:   { n: 'Hush', tile: 'dk:cloak', deck: 'caster', h0: 3, hs: 0.8, mv: 2, a0: 2, as: 0.4, rng: 3, fly: 1, mud: 1, tip: 'A floating silence. Muddles from afar.' },
+    monk:   { n: 'Drowned Monk', tile: 'dk:toads', deck: 'caster', h0: 4, hs: 1, mv: 2, a0: 2, as: 0.45, rng: 3, tip: 'Throws brine from range.' },
+    wight:  { n: 'Tallow Wight', tile: 'dk:rattle', deck: 'brute', h0: 6, hs: 1.3, mv: 2, a0: 3, as: 0.45, tip: 'A body of old candle wax. Hits hard.' },
+    ogre:   { n: 'Quarry Ogre', tile: 'dk:troll', deck: 'brute', h0: 9, hs: 1.8, mv: 2, a0: 4, as: 0.5, tip: 'Huge. Keep away from its fists.' },
+    crab:   { n: 'Brine Crab', tile: 'dk:mites', deck: 'guard', h0: 4, hs: 0.9, mv: 2, a0: 2, as: 0.4, shd: 2, tip: 'Hard shell: shield 2.' },
+    hound:  { n: 'Bilge Hound', tile: 'dk:hound', deck: 'beast', h0: 4, hs: 1, mv: 4, a0: 2, as: 0.45, wnd: 0, tip: 'Runs you down.' },
+    mimic:  { n: 'Lid Biter', tile: 'dk:hexbig', deck: 'guard', h0: 7, hs: 1.5, mv: 1, a0: 4, as: 0.5, ret: 1, tip: 'A chest with teeth. Bites back.' },
+    ghoul:  { n: 'Chain Ghoul', tile: 'dk:gnawers', deck: 'brute', h0: 7, hs: 1.4, mv: 3, a0: 3, as: 0.45, ret: 1, tip: 'Covered in chains: hits back for 1.' },
+    bandit: { n: 'Saltknife', tile: 'dk:heist', deck: 'stalker', h0: 4, hs: 1, mv: 3, a0: 3, as: 0.4, tip: 'A smuggler with a salt-crusted blade.' },
+    archer: { n: 'Wax Archer', tile: 'dk:amazon', deck: 'archer', h0: 3, hs: 0.9, mv: 2, a0: 2, as: 0.45, rng: 4, tip: 'Shoots from far away.' },
+    acolyte:{ n: 'Ash Acolyte', tile: 'dk:wizard', deck: 'caster', h0: 4, hs: 0.9, mv: 2, a0: 3, as: 0.4, rng: 3, tip: 'Burns you from range.' },
+    thrall: { n: 'Tide Thrall', tile: 'dk:stubby', deck: 'guard', h0: 6, hs: 1.2, mv: 2, a0: 2, as: 0.45, shd: 1, tip: 'Sea-soaked guard: shield 1.' }
   };
   D.monStats = function (type, L, elite) {
     var m = D.MON[type], hp = m.h0 + Math.floor(m.hs * L), at = m.a0 + Math.floor(m.as * L);
@@ -212,13 +212,13 @@
     return s;
   };
   D.BOSS = {
-    matron: { n: 'Wax Matron', tile: 99, deck: 'boss', h0: 7, hs: 2, mv: 2, a0: 3, as: 0.5, imm: ['stn', 'dis'], tip: 'Mother of the tallow dead.',
+    matron: { n: 'Wax Matron', tile: 'dk:pharaoh', deck: 'boss', h0: 7, hs: 2, mv: 2, a0: 3, as: 0.5, imm: ['stn', 'dis'], tip: 'Mother of the tallow dead.',
       sp: [{ text: 'Calls a Tallow Wight', a: 'sum:wight, h2' }, { text: 'Melt wave: hits all next to her', a: 'm+1, a+0 all' }] },
-    engine: { n: 'Knell Engine', tile: 110, deck: 'boss', h0: 9, hs: 2, mv: 0, a0: 3, as: 0.5, rng: 3, shd: 1, imm: ['stn', 'imm', 'dis', 'mud', 'poi', 'wnd'], tip: 'A bell machine. Never moves.',
+    engine: { n: 'Knell Engine', tile: 'dk:primordial', deck: 'boss', h0: 9, hs: 2, mv: 0, a0: 3, as: 0.5, rng: 3, shd: 1, imm: ['stn', 'imm', 'dis', 'mud', 'poi', 'wnd'], tip: 'A bell machine. Never moves.',
       sp: [{ text: 'Rings: hits three, muddles', a: 'a+0 t3 mud' }, { text: 'Repairs itself', a: 's2, h3' }] },
-    abbot: { n: 'Drowned Abbot', tile: 111, deck: 'boss', h0: 9, hs: 2.5, mv: 2, a0: 3, as: 0.6, rng: 3, imm: ['stn', 'imm'], tip: 'He leads the drowned choir.',
+    abbot: { n: 'Drowned Abbot', tile: 'dk:tentacles', deck: 'boss', h0: 9, hs: 2.5, mv: 2, a0: 3, as: 0.6, rng: 3, imm: ['stn', 'imm'], tip: 'He leads the drowned choir.',
       sp: [{ text: 'Raises a Drowned Monk', a: 'sum:monk, h2' }, { text: 'Brine storm: two targets, poison', a: 'a+1 t2 poi' }] },
-    unlit: { n: 'The Unlit', tile: 121, deck: 'boss', h0: 12, hs: 3, mv: 3, a0: 4, as: 0.6, fly: 1, imm: ['stn', 'imm', 'dis', 'mud', 'crs'], tip: 'The dark that ate the abbey.',
+    unlit: { n: 'The Unlit', tile: 'dk:dread', deck: 'boss', h0: 12, hs: 3, mv: 3, a0: 4, as: 0.6, fly: 1, imm: ['stn', 'imm', 'dis', 'mud', 'crs'], tip: 'The dark that ate the abbey.',
       sp: [{ text: 'Calls a Hush and lashes out', a: 'sum:hush, m+0, a+0 all' }, { text: 'Snuffs light: three targets', a: 'a+1 r3 t3 mud, h3' }] }
   };
   D.bossHp = function (b, L, C) { var x = D.BOSS[b]; return Math.round((x.h0 + x.hs * L) * C); };
