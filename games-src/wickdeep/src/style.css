@@ -512,3 +512,8 @@ body:has(.gx-drawer.on) #nring,body:has(.gx-drawer.on) #coach{visibility:hidden}
   #tray.hand3 .planrow .htabs{justify-content:center}.plan{flex-direction:column}.piles{justify-content:center}
   #tray.hand3 .fan{flex:0 1 auto;min-width:0}
 }
+#tray.hand3 .fan .cd.wc.sel{--cw:124px}
+@media (max-width:700px){#tray.hand3 .fan .cd.wc.sel{--cw:120px}}
+.cdbig{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.cdbig .cd.wc{--cw:170px;cursor:default;pointer-events:none}.cdbig .cd.wc .art{height:70px}.cdbig .cd.wc .art svg{width:60px;height:60px}
+.cdw{flex:1 1 160px;font:14px/1.35 var(--tx)}.cdw p{margin:0 0 6px}
+.cdbig .cd.wc .art svg.g2{width:24px;height:24px}

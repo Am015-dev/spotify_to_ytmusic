@@ -747,6 +747,11 @@ body:has(.gx-drawer.on) #nring,body:has(.gx-drawer.on) #coach{visibility:hidden}
   #tray.hand3 .planrow .htabs{justify-content:center}.plan{flex-direction:column}.piles{justify-content:center}
   #tray.hand3 .fan{flex:0 1 auto;min-width:0}
 }
+#tray.hand3 .fan .cd.wc.sel{--cw:124px}
+@media (max-width:700px){#tray.hand3 .fan .cd.wc.sel{--cw:120px}}
+.cdbig{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.cdbig .cd.wc{--cw:170px;cursor:default;pointer-events:none}.cdbig .cd.wc .art{height:70px}.cdbig .cd.wc .art svg{width:60px;height:60px}
+.cdw{flex:1 1 160px;font:14px/1.35 var(--tx)}.cdw p{margin:0 0 6px}
+.cdbig .cd.wc .art svg.g2{width:24px;height:24px}
 
 </style>
 </head>
@@ -1276,6 +1281,9 @@ body:has(.gx-drawer.on) #nring,body:has(.gx-drawer.on) #coach{visibility:hidden}
   GXS.add({ id: 'wd-table', name: 'Table window', ask: 'Can you read the hero mats?', seed: 7, when: booted,
     setup: function () { fresh(1, null, 7); toTurn(); WD_TABLE.open('heroes'); return calm(); },
     checks: [{ kind: 'visible', sel: '#tabled .tmat', name: 'hero mat' }] });
+  GXS.add({ id: 'wd-card', name: 'Card detail', ask: 'Can you read a whole card?', seed: 5, when: booted,
+    setup: function () { fresh(1); return calm().then(function () { document.querySelector('#tray .cd').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); return calm(); }); },
+    checks: [{ kind: 'visible', sel: '.cdbig .cd.wc', name: 'big card' }] });
   GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .sout .sdlg', name: 'outro' }, { kind: 'visible', sel: '#rs .schoice .btn', name: 'choice' }] });
@@ -7087,6 +7095,12 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     return el;
   };
   var _rh = rulesHTML; rulesHTML = function () { return _rh() + '<h4>Credits</h4><p>Card art icons made by Lorc, available on game-icons.net (CC BY 3.0).</p>'; };
+  // long-press (or right-click) a card: a big card face with every word spelled out, in the dock with Close
+  document.addEventListener('contextmenu', function (e) {
+    var cd = e.target.closest && e.target.closest('#tray .cd'); if (!cd || !D.CARD[cd.dataset.c] || !G) return;
+    e.preventDefault(); e.stopImmediatePropagation(); var c = D.CARD[cd.dataset.c];
+    showInsp(c.n, '<div class="cdbig">' + cardEl(c.id).outerHTML.replace('<button', '<div').replace(/<\/button>$/, '</div>') + '<div class="cdw"><p><b>Initiative ' + c.i + '</b>: lower numbers act first.</p><p><b>Top:</b> ' + esc(halfWords(c.top)) + '</p><p><b>Bottom:</b> ' + esc(halfWords(c.bot)) + '</p><p class="tsmall">Play the top of one card and the bottom of the other.</p></div></div>');
+  }, true);
   // ---------- hand: carousel + two plan slots + piles ----------
   function pilesHTML(f) {
     return '<div class="piles"><span class="pile back" title="Cards in hand"><i></i><b>' + f.hand.length + '</b><em>hand</em></span>' +

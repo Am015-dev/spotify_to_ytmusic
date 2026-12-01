@@ -32,3 +32,8 @@ All content is original (names, card effects, monsters, maps, story). Counts and
 - Stone floor, brine, coins, walls, torchlight: our own code art.
 - Hit, slash, heal and shield effects: Sprite Fusion pixel VFX (MIT), one-shot only.
 - Font: Silkscreen (OFL) for numbers and headings; Alegreya Sans (OFL, shared shelf font) for text.
+
+## Presentation files (table worker)
+- `src/ui7.js` card-art glyph data (game-icons.net, Lorc, CC BY 3.0); `src/ui8.js` portrait cards, hand carousel + plan slots + piles, board camera fit, token badges, long-press card detail.
+- `src/ui9.js` Table window (scenario card, hero mats, modifier decks, element board, items) + monster stat card; `src/story.js` story text (one entry per scenario id, defaults for the rest); `src/ui10.js` story layer.
+- Check: `node table-check.js` (room inside the board at 4 sizes, all 116 cards complete and inside their frame, windows open/close).

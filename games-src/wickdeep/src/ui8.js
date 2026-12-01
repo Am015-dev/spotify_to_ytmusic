@@ -121,6 +121,12 @@
     return el;
   };
   var _rh = rulesHTML; rulesHTML = function () { return _rh() + '<h4>Credits</h4><p>Card art icons made by Lorc, available on game-icons.net (CC BY 3.0).</p>'; };
+  // long-press (or right-click) a card: a big card face with every word spelled out, in the dock with Close
+  document.addEventListener('contextmenu', function (e) {
+    var cd = e.target.closest && e.target.closest('#tray .cd'); if (!cd || !D.CARD[cd.dataset.c] || !G) return;
+    e.preventDefault(); e.stopImmediatePropagation(); var c = D.CARD[cd.dataset.c];
+    showInsp(c.n, '<div class="cdbig">' + cardEl(c.id).outerHTML.replace('<button', '<div').replace(/<\/button>$/, '</div>') + '<div class="cdw"><p><b>Initiative ' + c.i + '</b>: lower numbers act first.</p><p><b>Top:</b> ' + esc(halfWords(c.top)) + '</p><p><b>Bottom:</b> ' + esc(halfWords(c.bot)) + '</p><p class="tsmall">Play the top of one card and the bottom of the other.</p></div></div>');
+  }, true);
   // ---------- hand: carousel + two plan slots + piles ----------
   function pilesHTML(f) {
     return '<div class="piles"><span class="pile back" title="Cards in hand"><i></i><b>' + f.hand.length + '</b><em>hand</em></span>' +

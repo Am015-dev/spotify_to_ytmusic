@@ -55,6 +55,9 @@
   GXS.add({ id: 'wd-table', name: 'Table window', ask: 'Can you read the hero mats?', seed: 7, when: booted,
     setup: function () { fresh(1, null, 7); toTurn(); WD_TABLE.open('heroes'); return calm(); },
     checks: [{ kind: 'visible', sel: '#tabled .tmat', name: 'hero mat' }] });
+  GXS.add({ id: 'wd-card', name: 'Card detail', ask: 'Can you read a whole card?', seed: 5, when: booted,
+    setup: function () { fresh(1); return calm().then(function () { document.querySelector('#tray .cd').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); return calm(); }); },
+    checks: [{ kind: 'visible', sel: '.cdbig .cd.wc', name: 'big card' }] });
   GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .sout .sdlg', name: 'outro' }, { kind: 'visible', sel: '#rs .schoice .btn', name: 'choice' }] });
