@@ -95,7 +95,7 @@ COACH.draw = function () {
   var rel = (MV.hl && MV.hl.regions) || [], tgt = c && c.pr && c.el && c.el() ? c.pr : null;
   if (MV.hl && MV.hl.sel) rel = rel.concat([MV.hl.sel]);
   if (c && c.m) [c.m.from, c.m.to, c.m.rid].forEach(function (x) { if (x && REG[x]) rel = rel.concat([x]); });
-  MV.setTarget(tgt, tgt ? rel.concat([tgt]) : rel);
+  MV.setTarget(tgt, tgt ? rel.concat([tgt]) : rel, !(c && c.rid));
   if (!c || !COACH.on || !c.el || !c.el()) { if (ring) ring.style.display = 'none'; COACH.bubble(null); return c; }
   if (!ring) { ring = document.createElement('div'); ring.id = 'cring'; ring.className = 'pring cring'; document.body.appendChild(ring); }
   var key = c.pr && c.pr + G.log.length;   // pan/zoom once per target: on a phone the target is brought in view at a readable zoom

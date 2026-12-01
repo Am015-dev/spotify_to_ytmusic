@@ -118,13 +118,13 @@ MV.paint = function (G) {   // ownership: controlled regions take their side col
   });
 };
 /* target: pulses on the map and every region not in rel (the step's target, the selected army, its legal destinations) is dimmed */
-MV.setTarget = function (rid, rel) {
+MV.setTarget = function (rid, rel, soft) {
   var map = document.getElementById('map'), pu = document.getElementById('pulse'); if (!map) return;
   var keep = {}; (rel || []).forEach(function (x) { if (REG[x]) keep[x] = 1; });
   MV.keep = keep; MV.target = rid && REG[rid] ? rid : null;
   Array.prototype.forEach.call(map.querySelectorAll('.rkeep'), function (e) { e.classList.remove('rkeep'); });
   Object.keys(keep).forEach(function (x) { var e = document.getElementById('rg-' + x); if (e) e.classList.add('rkeep'); });
-  map.classList.toggle('dimmed', !!MV.target);
+  map.classList.toggle('dimmed', !!MV.target); map.classList.toggle('soft', !!soft);   // soft: the tap target is a die or button, the map only hints
   if (pu) { pu.setAttribute('d', MV.target ? polyD(REG[MV.target].poly) : ''); }
   MV.labels();
 };

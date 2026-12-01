@@ -7,6 +7,12 @@ function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.cl
 function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 function ico(name, fill, size) { return '<svg viewBox="0 0 512 512" width="' + (size || 22) + '" height="' + (size || 22) + '" aria-hidden="true"><path d="' + ICONS[name] + '" fill="' + (fill || 'currentColor') + '"/></svg>'; }
 var FACE_ICON = { C: 'char', A: 'army', M: 'muster', X: 'helm', E: 'raven', W: 'will', Y: 'eye' };
+// each die reads at a glance: a coloured icon + one word in our own words, and a one-line tip the first time that face is tapped
+var FACE_WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Gaze' };
+var FACE_INK = { C: '#8a5a00', A: '#a3261c', M: '#2f6b2a', X: '#1f5a7a', E: '#5b3a8a', W: '#1d4fb8', Y: '#9a2117' };
+var FACE_TIP = { C: 'Hero die: walk the Company (the lantern) or move your heroes.', A: 'March die: move armies or attack.', M: 'Rally die: wake a nation for war or raise troops.',
+  X: 'Troops die: rally OR march, your choice.', E: 'Card die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Gaze die: it goes to the hunt for the Company.' };
+function faceTip(f) { var k = 'gw-tip-' + f, seen = false; try { seen = !!localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) { } if (!seen && FACE_TIP[f]) toast(FACE_TIP[f]); }
 function sideName(s) { return s === 'D' ? 'Dawn' : 'Gloam'; }
 function rn(rid) { return REG[rid] ? REG[rid].n : rid; }
 // ---------------------------------------------------------------- sound (synth, short)
@@ -144,9 +150,20 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   $('#tCards').style.display = has('cards') ? '' : 'none'; $('#tNat').style.display = has('politics') ? '' : 'none';
   var lb = document.querySelector('#acts .act[data-key="lamp"]'); if (lb && !has('lamps')) lb.style.display = 'none';
   var me2 = UI.side, gD = me2 === 'D', bar = function (t, v, mx) { return '<div class="gl"><span>' + t + '</span><b>' + v + '/' + mx + '</b><em><u style="width:' + Math.min(100, v / mx * 100).toFixed(0) + '%"></u></em></div>'; };
-  $('#recent').innerHTML = '<h4>Your goal</h4>' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) : bar('Taint on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G))
-    + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
+  $('#recent').innerHTML = '<h4>Your goal</h4><div class="gmm">' + miniMap() + '<div class="gbars">' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) + bar('Taint on the Company', G.F.taint, TAINT_MAX) : bar('Taint on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G) + bar('Your points taken', vpOf(G, 'D'), VPWIN.D)) + '</div></div>'
+    + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-6).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
 }
+/* PC side panel mini-map: every region in its side colour, the Company (Dawn only, or once revealed) and the coach's target; tap = pan the big map there */
+var MM_D = null;
+function miniMap() {
+  if (!MM_D) { MM_D = {}; REGIONS.forEach(function (r) { MM_D[r.id] = polyD(r.poly); }); }
+  var tg = window.MV && MV.target, h = '<svg class="mm" viewBox="0 0 ' + MAPW + ' ' + MAPH + '" role="img" aria-label="Mini-map: blue is the Dawn, red is the Gloam">';
+  REGIONS.forEach(function (r) { var c = r.nat ? controller(G, r.id) : null; h += '<path data-r="' + r.id + '" d="' + MM_D[r.id] + '" fill="' + (c === 'D' ? '#2f6bd6' : c === 'G' ? '#c4241c' : '#b3aa8c') + '" stroke="#1a120a" stroke-width="3"/>'; });
+  if (tg && MM_D[tg]) h += '<path class="mmt" d="' + MM_D[tg] + '"/>';
+  if (G.F && (UI.side === 'D' || !G.F.hid) && REG[G.F.loc]) h += '<circle cx="' + REG[G.F.loc].x + '" cy="' + REG[G.F.loc].y + '" r="34" fill="#ffcf5a" stroke="#1a120a" stroke-width="8"/>';
+  return h + '</svg>';
+}
+document.addEventListener('click', function (e) { var p = e.target.closest && e.target.closest('.mm path[data-r]'); if (p && window.MV) MV.focus(p.getAttribute('data-r'), Math.max(MV.k, .7), true); });
 /* the ONE next action: the same AI.move the hint bulb and the computer use, mapped to the die / button / region to tap */
 function nextMove() {
   if (!G || G.win || UI.hold || !human(sideToAct(G)) || UI.mode === 'tut' || UI.mode === 'lesson' || UI.fast) return null;
@@ -179,13 +196,14 @@ function renderDice(ms) {
   var rolled = UI.rolled; UI.rolled = false;
   (G.dice[me] || []).forEach(function (f, i) {
     var used = G.used[me][i], can = !used && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold;
-    var b = mk('button', 'die' + (me === 'G' ? ' g' : '') + (used ? ' used' : '') + (can ? ' can' : '') + (UI.die === i ? ' sel' : ''), ico(FACE_ICON[f], me === 'G' ? '#f3e2be' : '#1f1812', 34));
+    var b = mk('button', 'die lab' + (me === 'G' ? ' gside' : '') + (used ? ' used' : '') + (can ? ' can' : '') + (UI.die === i ? ' sel' : ''), ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 34) + '<span class="dw">' + (FACE_WORD[f] || '') + '</span>');
+    b.title = FACE_TIP[f] || FACE_NAME[f];
     b.type = 'button'; if (rolled && !UI.fast) { b.classList.add('roll'); b.style.animationDelay = (i * 70) + 'ms'; } b.setAttribute('aria-label', FACE_NAME[f] + ' die'); b.dataset.i = i; b.dataset.f = f;
-    b.onclick = function () { if (!can) { toast(used ? 'That die is used' : 'Wait for your turn'); return; } if (!tutOk({ type: 'tap', what: 'die', f: f, i: i })) return; sfx('tap'); UI.die = UI.die === i ? null : i; UI.src = null; UI.sub = null; UI.asFace = null; render(); };
+    b.onclick = function () { if (!can) { toast(used ? 'That die is used' : 'Wait for your turn'); return; } if (!tutOk({ type: 'tap', what: 'die', f: f, i: i })) return; sfx('tap'); faceTip(f); UI.die = UI.die === i ? null : i; UI.src = null; UI.sub = null; UI.asFace = null; render(); };
     d.appendChild(b);
   });
   var r = $('#rdice'); r.innerHTML = '';
-  (G.dice[them] || []).forEach(function (f, i) { var e = mk('span', 'die mini' + (them === 'G' ? ' g' : '') + (G.used[them][i] ? ' used' : ''), ico(FACE_ICON[f], them === 'G' ? '#f3e2be' : '#1f1812', 21)); e.title = 'Rival die: ' + FACE_NAME[f]; r.appendChild(e); });
+  (G.dice[them] || []).forEach(function (f, i) { var e = mk('span', 'die mini' + (them === 'G' ? ' gside' : '') + (G.used[them][i] ? ' used' : ''), ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 21)); e.title = 'Rival die: ' + (FACE_WORD[f] || FACE_NAME[f]); r.appendChild(e); });
   $('#hunt').innerHTML = ico('eye', '#9a2117', 20) + '<span>Hunt ' + G.hb.g + (G.hb.d ? ' +' + G.hb.d : '') + '</span>'; $('#rlab').textContent = sideName(them) + ' dice';
 }
 function renderActs(acts) {

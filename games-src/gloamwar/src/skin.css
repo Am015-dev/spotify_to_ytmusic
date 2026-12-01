@@ -96,3 +96,23 @@ body{background:var(--wood)}
 @media (max-width:999px){body:has(.sheet.on) #mydice,body:has(.sheet.on) #acts{visibility:hidden}}
 /* PC: the game menu is a centred window over the game (MISTAKES #8/#28), not a side strip half over the board */
 @media (min-width:900px){#setd.gx-drawer{left:50%;right:auto;width:min(900px,calc(100vw - 32px));transform:translate(-50%,24px);opacity:0;transition:transform .2s ease,opacity .2s ease}#setd.gx-drawer.on{transform:translate(-50%,0);opacity:1}}
+/* labelled dice: light tile, coloured icon, one word under it (both sides; the Gloam tile keeps a red rim) */
+#mydice .die.lab{width:62px;height:66px;flex-direction:column;gap:1px;padding:4px 2px 3px;background:linear-gradient(145deg,#fffaf0,#e8dcc0)}
+#mydice .die.lab svg{width:32px;height:32px}
+#mydice .die.lab.gside,.die.mini.gside{border:3px solid #9a2117}
+#mydice .die.lab .dw{font:700 13px/1 var(--gx-ui,'Alegreya Sans',sans-serif);color:#1f1812;letter-spacing:.02em}
+.die.mini{background:linear-gradient(145deg,#fffaf0,#e8dcc0)}
+@media (min-width:1000px){#mydice .die.lab{width:66px;height:72px}#mydice .die.lab svg{width:36px;height:36px}#mydice .die.lab .dw{font-size:15px}}
+/* PC side panel: choices large, goal + mini-map + last moves fill the column (no dead wood) */
+@media (min-width:1000px){
+ #dock .act{min-height:66px}#dock .act b{font-size:19px!important}#dock .act small{font-size:15px!important}
+ #recent{margin-top:4px!important;flex:1 1 auto;display:flex!important;flex-direction:column}
+ #recent h4{font-size:18px!important;margin:6px 0 6px!important}
+ .gmm{display:flex;gap:12px;align-items:flex-start}.gbars{flex:1;min-width:0}
+ .mm{width:118px;height:165px;flex:0 0 118px;border-radius:8px;background:#2b4a5e;cursor:pointer}
+ .mm .mmt{fill:none;stroke:#ffe27a;stroke-width:22;animation:tgtpulse 1.1s ease-in-out infinite}
+ #recent .gl{font-size:15px!important}#recent p{font-size:15px!important;line-height:1.3}
+}
+#map.dimmed.soft .rg:not(.rkeep){opacity:.72}
+@media (min-width:1000px){.mm{width:140px;height:196px;flex-basis:140px}}
+@media (min-width:1000px){#dock>*{flex-shrink:0}#dock #recent{flex:1 1 auto;flex-shrink:1;min-height:150px;overflow:auto}#dock #acts{overflow:visible}}
