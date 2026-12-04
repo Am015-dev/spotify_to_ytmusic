@@ -26,7 +26,7 @@ body{background:var(--wood)}
 /* the dock: one parchment prompt, this step's dice, this step's buttons */
 #dock{background:linear-gradient(rgba(26,17,10,.35),rgba(26,17,10,.7)),ART('table.webp') center bottom/cover;border-top:2px solid #120c07;box-shadow:0 -3px 10px rgba(0,0,0,.45);gap:6px}
 #dock #phT,#dock #phS{display:none!important}
-#dock #msg{height:auto;max-height:none;overflow:visible;white-space:normal;text-overflow:clip;border:0;background:ART('ui-row-c.webp') center/100% 100%;color:var(--ink);font-size:1.12rem;line-height:1.25;padding:10px 22px 10px 40px;min-height:44px;display:flex;align-items:center;border-radius:0}
+#dock #msg{height:auto;max-height:none;overflow:visible;white-space:normal;text-overflow:clip;border:0;background:ART('ui-row-c.webp') center/100% 100%;color:var(--ink);font-size:1.12rem;line-height:1.25;padding:15px 26px 17px 60px;min-height:58px;display:flex;align-items:center;border-radius:0}
 #dock #msg .who{color:#7d0e12}
 #msg .cpr{font-weight:400}
 #drow{justify-content:center;min-height:0}
@@ -129,3 +129,29 @@ body{background:var(--wood)}
 body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 @media (min-width:1000px){.sheet :is(small,.ctype,.lab,.ntok,p,li,span,b,i,em){font-size:max(16px,1em)!important}#setd :is(.gx-chip,small,p,span,label,button){font-size:max(16px,1em)!important}}
 @media (min-width:1000px){.sheet .card :is(div,small,i,b){font-size:max(16px,1em)!important}}
+
+/* ---- final chrome (owner iPhone proof): one even top row, whole dock, sans text, coach line in the prompt strip */
+#tbar #logB{top:auto;right:auto;left:auto;margin:0}
+#tbar{gap:4px;padding-left:3px;padding-right:3px}
+#tbar #hudL,#tabs{gap:4px!important}#tabs{margin-left:0}
+#tbar .rb,#tbar .tab{width:44px;height:44px;flex:0 0 44px}
+#tbar .tab em{right:2px;bottom:2px;top:auto;min-width:18px;height:18px;border-radius:9px;font-size:13px;padding:0 4px;box-sizing:border-box}
+#tbar #side{gap:4px;flex:1 1 auto;min-width:0}
+@media (max-width:440px){#tbar .pc{min-width:36px;width:auto;flex:1 1 36px;max-width:50px;padding:2px 0}#tbar .pc b{font-size:14px}}
+#acts{max-height:none;overflow:visible}
+@media (max-width:999px){#acts .act{padding:6px 14px!important;min-height:48px}#dock{padding-bottom:calc(6px + min(40px,var(--sab,0px)))}}
+#dock .act b,#dock .act small,#msg,#msg .cpr,.tab,.tw,.sheet,.gx-sheet,#cbub{font-family:'Alegreya Sans',system-ui,sans-serif!important;font-variant:normal}
+@media (max-width:999px){#dock .act b{font-size:17px!important}#dock .act small{font-size:14px!important}#dock #msg{font-size:16px}}
+@media (min-width:1024px){#tbar .tab em{font-size:16px;min-width:22px;height:22px;border-radius:11px}}
+
+/* hunt step with 5-8 choices: one row of number buttons (0-7 dice) */
+#acts:has(.act.num){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px}
+#acts .act.num{min-height:48px;min-width:0;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+#acts .act.num b{font-size:20px;margin:0}
+@media (max-width:899px){#acts{padding-left:4px;padding-right:4px}}   /* room for the gold ring at the screen edge */
+/* campaign map: the star row sits below the chapter disc (it overlapped the disc's ring) and unearned stars stay visible */
+.gxc-node .gxc-stars{top:62px;padding:1px 6px;z-index:2}
+.gxc-node .gxc-st{font-size:15px;color:rgba(255,240,210,.55)}
+.gxc-node .gxc-st.on{color:var(--gxc-gold)}
+#zoomb #keyB{font-family:"Alegreya Sans",sans-serif!important;font-weight:700;font-size:14px!important;letter-spacing:0;text-transform:none;padding:0;overflow:visible}
+@media (min-width:900px){#zoomb #keyB{font-size:16px!important;width:52px;height:52px}}

@@ -58,7 +58,7 @@ COACH.get = function () {
     }
   } else if (G.phase === 'company') {
     if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Declare the Company at ' + rn(m.to); }
-    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Keep the Company hidden'; }
+    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Company stays secret'; }
     else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Ashen Road'; }
     else return null;
   } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Company' : 'Keep every die for war'; }
@@ -101,22 +101,31 @@ COACH.draw = function () {
   var key = c.pr && c.pr + G.log.length;   // pan/zoom once per target: on a phone the target is brought in view at a readable zoom
   if (c.pr && COACH.focused !== key && (!MV.seen(c.pr) || innerWidth < 700)) { COACH.focused = key; MV.focus(c.pr, innerWidth < 700 ? Math.max(MV.k, 0.95) : 0); }
   var msg = document.getElementById('msg'), early = G.turn <= 3;   // turns 1-3: the bubble says what to tap, the strip says what you are playing for
-  if (msg) msg.innerHTML = '<span class="cpr">' + (early ? (UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to taint 12') : c.text) + '</span>';
+  var phone = innerWidth < 900, goalTxt = UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to taint 12';
+  var setMsg = function (goal) { var m2 = document.getElementById('msg'); if (m2) m2.innerHTML = '<span class="cpr">' + (goal ? goalTxt : c.text) + '</span>'; };
+  setMsg(early && !phone);   // phones: the coach line IS the one instruction line (goal lives in the goal window); PC: goal while the bubble speaks
   var upd = function () { if (document.querySelector('.gx-drawer.on,.gxh-rules')) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; }   // a menu or rules window is up: nothing over it, back when it closes
     if (!COACH.active()) { COACH.hide(); return; } var e = COACH.cur && COACH.cur.el && COACH.cur.el(); if (!e || !e.getBoundingClientRect || (UI.sheet && !(e.closest && e.closest('#sheet')))) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; } if (COACH.bub) COACH.bub.style.display = ''; var b = e.getBoundingClientRect(); if (!b.width) { ring.style.display = 'none'; return; }
     var d = Math.max(54, Math.min(150, Math.max(b.width, b.height) + 16)), sq = e.closest && e.closest('#acts,#bacts,#battle,#sheet'); ring.style.display = ''; ring.classList.toggle('sq', !!sq);
     if (sq) { ring.style.width = (b.width + 12) + 'px'; ring.style.height = (b.height + 12) + 'px'; ring.style.left = (b.left - 6) + 'px'; ring.style.top = (b.top - 6) + 'px'; }
     else { ring.style.width = ring.style.height = d + 'px'; ring.style.left = (b.left + b.width / 2 - d / 2) + 'px'; ring.style.top = (b.top + b.height / 2 - d / 2) + 'px'; }
-    var inPanel = !!(e.closest && e.closest('#battle,#sheet')); if (COACH.bub) { COACH.bub.style.display = inPanel ? 'none' : ''; if (!inPanel) COACH.place(b); }   // inside a window the ring is enough: no bubble over its text
+    var inPanel = !!(e.closest && e.closest('#battle,#sheet')); if (COACH.bub) { COACH.bub.style.display = inPanel ? 'none' : ''; if (!inPanel) { COACH.place(b); if (COACH.bub && COACH.bubHit(ring)) { COACH.bub.style.display = 'none'; setMsg(false); } else if (COACH.bub) setMsg(early); } }   // inside a window the ring is enough: no bubble over its text
   };
   clearInterval(COACH.ringT); COACH.ringT = setInterval(upd, 250);
-  COACH.bubble(early ? c.text : null); upd();
+  COACH.bubble(early && !phone ? c.text : null); upd();
   return c;
 };
 COACH.bubble = function (text) {
   if (!text) { if (COACH.bub) { COACH.bub.remove(); COACH.bub = null; } return; }
   if (!COACH.bub) { COACH.bub = document.createElement('div'); COACH.bub.id = 'cbub'; COACH.bub.setAttribute('role', 'status'); document.body.appendChild(COACH.bub); }
   COACH.bub.innerHTML = '<i class="ca"></i>' + text;
+};
+COACH.bubHit = function (ring) {   // the bubble may not cover a token, a map label or the ring
+  var bb = COACH.bub.getBoundingClientRect(), hit = false;
+  var ov = function (a) { return Math.min(a.right, bb.right) - Math.max(a.left, bb.left) > 0 && Math.min(a.bottom, bb.bottom) - Math.max(a.top, bb.top) > 0; };
+  document.querySelectorAll('#dyn .tok, #map text.mlbl').forEach(function (n) { if (!hit && ov(n.getBoundingClientRect())) hit = true; });
+  if (!hit && ring && ring.style.display !== 'none' && ov(ring.getBoundingClientRect())) hit = true;
+  return hit;
 };
 /* bubble sits next to the target, on the side with room, never on it */
 COACH.place = function (b) {
