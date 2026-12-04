@@ -59,5 +59,49 @@ Gloam game, turns 2-6: each turn was "discard, discard, send 6 dice to the Hunt,
 - #16/#17: the rival's moves are only log lines; nothing asks you to answer them.
 - ui-play: the `?seed=` param does not change the game (game 3 = game 1).
 
-## AFTER
-(filled in after the strategy round, same method)
+## AFTER (same method, 4 Dec, 2 games at 402x874)
+
+| Game | Side | Result | Decisions | 2+ options, no ring | Decisions with numbers on 2+ options | Ring shown |
+|---|---|---|---|---|---|---|
+| A1 | Dawn | won turn 6 (4 points) | 68 | 56 | 35 | 8 (first turn only) |
+| A2 | Gloam | lost turn 12 (4 points) | 91 | 80 | 43 | 11 (first turn only) |
+
+**Meaningful choices per turn** (2+ options on screen, each option shows what it does, nothing glowing): **Dawn 2.2, Gloam 3.1**
+(before: 0.4).
+
+What changed for the player:
+- The coach no longer decides. It points only on turn 1 of your first game, or when you tap **Advise** ("what would a veteran do?").
+  The line on the board asks the question ("Hunt dice: % = chance to find the Company", "Attack with 5: pick a target").
+- Battle: each army is drawn as unit icons (regular / elite / leader); every combat card shows its art, initiative and
+  **win chance and expected losses** ("win 69% · −1"), and so does "No card" and "Fight on". Odds come from 16-24 plays of the
+  real engine (both sides played by the AI), not from a formula.
+- Attack: each target is a button with foes, win chance and expected losses (Hallowmead 4 foes · win 69% · −3 vs Shieldkeep
+  5 foes · win 69% · −1: same odds, different cost, a real decision).
+- The Attack die button shows its best target and chance before you commit the die (march vs attack vs muster).
+- Hunt (Gloam): every dice count shows the chance to find the Company and the dice left for the war (the big risk/reward call).
+- Rival: a threat note at the start of your turn (rival army next to your city that outnumbers you there), and every card the
+  rival plays pops up face up before flying to the board.
+- Chapters: bonus stars fit the chapter (take cities, wipe out an attacker, arrive with taint 3 or less, play 2 cards, win
+  battles) instead of the same two goals in all 60.
+- Cards: all 96 have painted art (ART-MAP.md), gold frame on cards that stay in play.
+
+Still thin: Gloam turns 3-7 have 1-6 decisions (hunt split + 1-2 dice) when it has few armies at war; Company phase
+"Stay hidden" is a near-forced tap every Dawn turn.
+
+### UI-BAR scores (0-10), after
+| Row | Before | After | Why |
+|---|---|---|---|
+| 1 Text | 7 | 7 | odds chips 13px bold on dark, card text 14px |
+| 2 Inset | 7 | 7 | |
+| 3 One button style per role | 6 | 7 | attack targets no longer all primary |
+| 4 Top bar | 6 | 6 | owned by the layout worker (not changed here) |
+| 5 Say it once | 5 | 7 | unit icons replace "0 regular · 2 elite · 1 leader" |
+| 6 Panels fit content | 6 | 7 | |
+| 7 Start screen | 7 | 7 | |
+| 8 Wide layout | 6 | 7 | card grid with art at natural ratio |
+| 9 Nothing cut | 7 | 7 | |
+| 10 Guide next to target | 7 | 7 | |
+| 11 No pointless taps | 3 | 7 | the player decides; the advisor explains only on request |
+| Cards look like cards | 3 | 7 | painted art on 96/96; art style mixes two sources |
+| Game feel | 5 | 7 | odds chips, unit icons, card fly-in (on top of the existing floaters, flashes, sfx) |
+| Meaningful choices / turn | 0.4 | 2.2 / 3.1 | |
