@@ -252,8 +252,9 @@ function companyUI(ms, hl, acts) {
   return decl.length ? 'Tap a glowing region to place the Company, or keep it hidden' : gm ? 'Your Company starts hidden. Keep it hidden, or pick a new guide?' : 'Your Company stays hidden. Tap Keep hidden to go on';
 }
 function huntUI(ms, acts) {
-  ms.forEach(function (m) { acts.push({ t: m.n + (m.n === 1 ? ' die' : ' dice'), s: m.n ? 'to the Hunt' : 'no hunt', cls: m.n === 2 ? 'pri' : '', key: 'hunt' + m.n, f: function () { apply(m); } }); });
-  return 'Send dice to hunt the Company';
+  var many = ms.length > 4;   // up to 8 choices (0-7 dice): one compact number row instead of 8 big buttons
+  ms.forEach(function (m) { acts.push({ t: many ? String(m.n) : m.n + (m.n === 1 ? ' die' : ' dice'), s: many ? '' : (m.n ? 'to the Hunt' : 'no hunt'), cls: many ? 'num' : (m.n === 2 ? 'pri' : ''), key: 'hunt' + m.n, f: function () { apply(m); } }); });
+  return many ? 'How many dice hunt the Company?' : 'Send dice to hunt the Company';
 }
 var ACT_LABEL = { cmove: ['Move Company', ''], chide: ['Hide Company', 'it can move again'], csep: ['Leave Company', 'a hero sets out'], charmove: ['Move heroes', 'companions on the map'], nzmove: ['Fly riders', 'Gloamriders anywhere'],
   lmove: ['Lead army', 'an army with a leader'], lattack: ['Lead attack', 'an army with a leader'], amove: ['Move armies', 'up to 2 armies'], attack: ['Attack', 'one army fights'], sortie: ['Sally out', 'besieged army attacks'],

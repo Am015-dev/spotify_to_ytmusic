@@ -143,3 +143,9 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 #dock .act b,#dock .act small,#msg,#msg .cpr,.tab,.tw,.sheet,.gx-sheet,#cbub{font-family:'Alegreya Sans',system-ui,sans-serif!important;font-variant:normal}
 @media (max-width:999px){#dock .act b{font-size:17px!important}#dock .act small{font-size:14px!important}#dock #msg{font-size:16px}}
 @media (min-width:1024px){#tbar .tab em{font-size:16px;min-width:22px;height:22px;border-radius:11px}}
+
+/* hunt step with 5-8 choices: one row of number buttons (0-7 dice) */
+#acts:has(.act.num){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px}
+#acts .act.num{min-height:48px;min-width:0;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+#acts .act.num b{font-size:20px;margin:0}
+@media (max-width:899px){#acts{padding-left:4px;padding-right:4px}}   /* room for the gold ring at the screen edge */
