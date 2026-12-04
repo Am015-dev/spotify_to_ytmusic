@@ -72,6 +72,7 @@ function aiStep() {
   apply(m, true);
 }
 function apply(m, byAI, auto) {
+  if (!byAI && window.ADV) ADV.asked = false;
   var before = G.pend && G.pend.h, snap = !byAI && !auto && window.COACH ? COACH.snap() : null;
   try { performMove(G, m); } catch (e) { console.error(e, m); }
   var evs = G.ev.slice(); G.ev = [];
@@ -138,6 +139,7 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (G.win) msg = G.win.side === me ? 'Victory!' : 'Defeat';
   $('#msg').innerHTML = '<span id="vturn">T' + G.turn + '</span>' + msg;
   if (window.COACH && COACH.canUndo() && !G.pend) acts.push({ t: 'Undo', s: 'take back your move', key: 'undo', cls: 'low', f: function () { COACH.undo(); } });
+  if (window.ADV && COACH.active() && COACH.on && !ADV.on() && !G.win) acts.push({ t: 'Advise', s: 'what would a veteran do?', key: 'adv', cls: 'low', f: ADV.ask });
   renderDice(ms); renderActs(acts); renderTabs(ms);
   MV.render(G, hl, me);
   if (G.pend && G.pend.h === 'battle') battleRender(ms); else if (!UI.roundShow) battleClose();
@@ -146,6 +148,7 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   if (window.COACH) { if (human(s) && !UI.hold) COACH.draw(); else COACH.hide(); }
   if (UI.banT !== G.turn && G.turn > 0 && !G.win) { UI.banT = G.turn; banner('Turn ' + G.turn); }
   markNext();
+  if (window.ADV) setTimeout(ADV.turnNote, UI.fast ? 0 : 900);
   var ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; };   // campaign: parts not yet taught stay out of the dock
   $('#tCards').style.display = has('cards') ? '' : 'none'; $('#tNat').style.display = has('politics') ? '' : 'none';
   var lb = document.querySelector('#acts .act[data-key="lamp"]'); if (lb && !has('lamps')) lb.style.display = 'none';
@@ -253,8 +256,9 @@ function companyUI(ms, hl, acts) {
 }
 function huntUI(ms, acts) {
   var many = ms.length > 4;   // up to 8 choices (0-7 dice): one compact number row instead of 8 big buttons
-  ms.forEach(function (m) { acts.push({ t: many ? String(m.n) : m.n + (m.n === 1 ? ' die' : ' dice'), s: many ? '' : (m.n ? 'to the Hunt' : 'no hunt'), cls: many ? 'num' : (m.n === 2 ? 'pri' : ''), key: 'hunt' + m.n, f: function () { apply(m); } }); });
-  return many ? 'How many dice hunt the Company?' : 'Send dice to hunt the Company';
+  var tot = diceCount(G, 'G');   // each choice shows the trade-off: chance to find the Company on its next move vs dice left for the war
+  ms.forEach(function (m) { var rk = m.n ? ADV.huntRisk(m.n) + '%' : '0%'; acts.push({ t: many ? String(m.n) : m.n + (m.n === 1 ? ' die' : ' dice'), s: many ? rk : 'find ' + rk + ' · ' + (tot - m.n) + ' for war', cls: many ? 'num' : '', key: 'hunt' + m.n, f: function () { apply(m); } }); });
+  return 'Hunt dice: % = chance to find the Company';
 }
 var ACT_LABEL = { cmove: ['Move Company', ''], chide: ['Hide Company', 'it can move again'], csep: ['Leave Company', 'a hero sets out'], charmove: ['Move heroes', 'companions on the map'], nzmove: ['Fly riders', 'Gloamriders anywhere'],
   lmove: ['Lead army', 'an army with a leader'], lattack: ['Lead attack', 'an army with a leader'], amove: ['Move armies', 'up to 2 armies'], attack: ['Attack', 'one army fights'], sortie: ['Sally out', 'besieged army attacks'],
@@ -336,7 +340,9 @@ function pendUI(ms, hl, acts) {
       });
       return 'The Hunt strikes: ' + d.dmg + ' taint';
     case 'reveal': return regionPick(ms, 'to', hl, acts, 'Revealed: tap where the Company is seen');
-    case 'attack': var at = ms.filter(function (m) { return m.t === 'atk'; }), mine = units(atWarPart(G, G.A[d.from] || {})); return regionPick(at, 'to', hl, acts, 'Attack: your ' + mine + ' vs ' + at.map(function (m) { return units(G.A[m.to]); }).join(' or '), ms.filter(function (m) { return m.t === 'cancel'; })[0]);
+    case 'attack': var at = ms.filter(function (m) { return m.t === 'atk'; }), mine = units(atWarPart(G, G.A[d.from] || {}));   // each target: foes, win chance and expected losses (ADV.sim)
+      at.forEach(function (m) { var r = ADV.sim(m, 16); acts.push({ t: rn(m.to), s: units(G.A[m.to] || {}) + ' foes' + (r ? ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : '') : ''), key: 'atk-' + m.to, cls: r && r.p >= 60 ? 'pri' : '', f: function () { apply(m); } }); });
+      return regionPick(at, 'to', hl, acts, 'Attack with ' + mine + ': pick a target', ms.filter(function (m) { return m.t === 'cancel'; })[0]);
     case 'recruit': return recruitUI(ms, hl, acts);
     case 'amove': return twoStep(ms, 'mv', 'from', 'to', hl, acts, 'Tap an army to move', 'mvdone', 'Stop moving');
     case 'sep': return sepUI(ms, hl, acts);
@@ -442,7 +448,7 @@ function battleRender(ms) {
   if (myTurn) {
     if (B.stage === 'acard' || B.stage === 'dcard') {
       h += '<div class="bnote">Play a combat card?</div><div class="bcards">';
-      ms.forEach(function (m) { if (m.c) { var c = CARD[m.c]; h += '<button class="bcard" type="button" data-c="' + m.c + '"><b>' + c.cb.t + '</b><small>' + c.cb.text + ' (first: ' + c.cb.i + ')</small></button>'; } });
+      ms.forEach(function (m) { if (m.c) { var c = CARD[m.c]; h += '<button class="bcard" type="button" data-c="' + m.c + '">' + (window.CARDIMG && window.CARDART && CARDART[m.c] ? '<i class="bart" style="background-image:url(' + CARDIMG[CARDART[m.c]] + ')"></i>' : '') + '<b>' + c.cb.t + ' <span class="bini" title="Initiative: lower goes first">' + c.cb.i + '</span></b><small>' + c.cb.text + '</small>' + ADV.tag(ADV.sim(m)) + '</button>'; } });
       h += '</div>'; acts.push(['No card', { t: 'bcard', c: null }, 'pri']);
     } else ms.forEach(function (m) {
       var L = { field: ['Fight in the field', 0], walls: ['Behind the walls', 1], cont: ['Fight on', 1], cease: ['Stop the attack', 0], stand: ['Stand', 1], retreat: ['Retreat to ' + rn(m.to), 0], extend: ['Press on (elite → regular)', 0], stop: ['End the siege round', 1], stay: ['Stay', 0], adv: ['Advance into ' + rn(B.to), 1] }[m.t];
@@ -451,19 +457,21 @@ function battleRender(ms) {
   } else h += '<div class="bnote">' + sideName(G.pend.side) + ' decides…</div>';
   h += '<div class="row" style="justify-content:center;margin-top:6px" id="bacts"></div>';
   el.innerHTML = h; el.classList.add('on');
-  var row = $('#bacts'); acts.forEach(function (a) { var b = mk('button', 'btn ' + a[2], a[0]); b.type = 'button'; b.dataset.t = a[1].t; b.onclick = function () { apply(a[1]); }; row.appendChild(b); });
+  var row = $('#bacts'); acts.forEach(function (a) { var od = myTurn && ['cease', 'stop', 'stay'].indexOf(a[1].t) < 0 ? ADV.tag(ADV.sim(a[1])) : ''; var b = mk('button', 'btn ' + a[2], a[0] + od); b.type = 'button'; b.dataset.t = a[1].t; b.onclick = function () { apply(a[1]); }; row.appendChild(b); });
   el.querySelectorAll('.bcard').forEach(function (b) { b.onclick = function () { apply({ t: 'bcard', c: b.dataset.c }); }; });
 }
+function unitRow(k, n) { var o = ''; for (var i = 0; i < Math.min(n, 6); i++) o += '<i class="uic u-' + k + '">' + ico(k, '#1f1812', 22) + '</i>'; return n > 6 ? o + '<b class="umore">+' + (n - 6) + '</b>' : o; }
 function armyBox(a, side, role, roll) {
   var u = units(a), r = 0, e = 0, l = 0; for (var n in a || {}) { r += a[n][0]; e += a[n][1]; l += a[n][2]; }
   var rolls = roll ? '<div class="rolls">' + roll.r.map(function (x) { return '<span class="cd6' + (x !== 1 && x >= roll.need ? ' hit' : '') + '">' + x + '</span>'; }).join('') + '</div>' : '<div class="rolls"></div>';
-  return '<div class="barmy' + (side === 'G' ? ' g' : '') + '"><div class="nm">' + role + ' · ' + sideName(side) + '</div><div class="u">' + u + '</div><div class="s">' + r + ' regular · ' + e + ' elite · ' + l + ' leader</div>' + rolls + '</div>';
+  return '<div class="barmy' + (side === 'G' ? ' g' : '') + '"><div class="nm">' + role + ' · ' + sideName(side) + '</div><div class="u">' + u + '</div><div class="s" aria-label="' + r + ' regular, ' + e + ' elite, ' + l + ' leader">' + unitRow('regular', r) + unitRow('elite', e) + unitRow('leader', l) + '</div>' + rolls + '</div>';
 }
 function showRound(e) { if (!$('#battle').classList.contains('on')) { UI.roundShow = true; setTimeout(function () { UI.roundShow = false; if (!(G.pend && G.pend.h === 'battle')) battleClose(); }, UI.fast ? 30 : 1300); } sfx('hit'); buzz(20); }
 function battleClose() { $('#battle').classList.remove('on'); }
 // ---------------------------------------------------------------- result
 function showResult() {
   if (UI.ended) return; UI.ended = true; var w = G.win, me = UI.side, won = w.side === me;
+  try { if (!G.scn && UI.mode !== 'tut' && UI.mode !== 'lesson') localStorage.setItem('gw-games', String((+(localStorage.getItem('gw-games') || 0)) + 1)); } catch (e) { }
   try { if (window.GXT && GXT.active()) { GXT.act({ type: 'event', what: 'done' }); return; } } catch (e) { }
   sfx(won ? 'win' : 'lose');
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');

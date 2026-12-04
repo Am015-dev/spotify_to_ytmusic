@@ -155,3 +155,17 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 .gxc-node .gxc-st.on{color:var(--gxc-gold)}
 #zoomb #keyB{font-family:"Alegreya Sans",sans-serif!important;font-weight:700;font-size:14px!important;letter-spacing:0;text-transform:none;padding:0;overflow:visible}
 @media (min-width:900px){#zoomb #keyB{font-size:16px!important;width:52px;height:52px}}
+/* decision layer: odds on every choice, armies as unit icons, battle cards with art */
+.odds{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:10px;background:#2a1f15;color:#f3e6c4;font:700 13px/1.4 'Alegreya Sans',Arial,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle}
+.odds.up{background:#2f6b2a}.odds.dn{background:#8f1f22}
+.act small .odds{margin-left:0}
+#battle .barmy .s{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:28px;margin:4px 0}
+#battle .uic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(243,230,196,.92);border:1.5px solid #2a1f15}
+#battle .uic.u-elite{background:#e8c66a}#battle .uic.u-leader{background:#9fc1e8}#battle .barmy.g .uic{border-color:#5e0f0b}
+#battle .uic svg{width:18px;height:18px}#battle .umore{font:700 14px Arial,sans-serif;align-self:center;margin-left:2px}
+#battle .bcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;overflow:hidden;min-width:150px;max-width:220px}
+#battle .bcard .bart{display:block;width:100%;height:64px;border-radius:5px;background-size:cover;background-position:center;border:1px solid rgba(42,31,21,.4)}
+#battle .bcard .bini{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a1f15;color:#f3e6c4;font:700 12px Arial,sans-serif;vertical-align:middle}
+#battle .bcard .odds{margin:2px 0 0}
+#battle #bacts .btn .odds{margin-left:8px}
+.act.low[data-key="adv"]{border-style:dashed}
