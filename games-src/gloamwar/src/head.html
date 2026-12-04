@@ -14,7 +14,7 @@ body{background:var(--paper2);color:var(--ink);font-family:var(--sans);-webkit-t
 ::selection{background:var(--red);color:var(--paper)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.gx-app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:var(--paper2)}
+.gx-app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);background:var(--paper2);top:var(--vvt,0px);bottom:auto;height:var(--vvh,100dvh)}
 #top,#dock,#board{min-width:0}
 /* ---------- top bar */
 #top{display:flex;align-items:center;gap:6px;padding:4px 8px;padding-top:calc(4px + var(--sat,env(safe-area-inset-top,0px)));background:var(--paper);border-bottom:2px solid var(--ink);min-height:48px;position:relative;z-index:3}

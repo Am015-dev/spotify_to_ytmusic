@@ -210,6 +210,19 @@ function renderActs(acts) {
   var a = $('#acts'); a.innerHTML = '';
   acts.forEach(function (x) { var b = mk('button', 'act' + (x.cls ? ' ' + x.cls : ''), '<b>' + x.t + '</b>' + (x.s ? '<small>' + x.s + '</small>' : '')); b.type = 'button'; if (x.id) b.id = x.id; if (x.dis) b.disabled = true; b.dataset.key = x.key || ''; b.onclick = function () { if (!tutOk({ type: 'tap', what: 'act', key: x.key })) return; sfx('tap'); x.f(); }; a.appendChild(b); });
 }
+/* iPhone Safari: keep the visible viewport and the real safe-area insets on <html> (the shell's own values can double count the toolbar) */
+var _probe;
+function envPx(side) { try { if (!_probe) { _probe = document.createElement('div'); _probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none'; document.body.appendChild(_probe); } _probe.style.height = 'env(safe-area-inset-' + side + ',0px)'; return _probe.getBoundingClientRect().height || 0; } catch (e) { return 0; } }
+function chromeVars() {
+  try {
+    var vv = window.visualViewport, r = document.documentElement.style, h = vv ? vv.height : innerHeight, t = vv ? vv.offsetTop : 0;
+    var hidden = Math.max(0, innerHeight - h - t);   // browser toolbar already covering the bottom of the layout viewport
+    r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', t + 'px');
+    r.setProperty('--sat', Math.max(0, envPx('top') - t) + 'px');
+    r.setProperty('--sab', Math.min(40, Math.max(0, envPx('bottom') - hidden)) + 'px');
+  } catch (e) { }
+}
+try { if (window.visualViewport) { visualViewport.addEventListener('resize', chromeVars); visualViewport.addEventListener('scroll', chromeVars); } addEventListener('orientationchange', function () { setTimeout(chromeVars, 200); }); } catch (e) { }
 function phaseBanner() {
   var s = sideToAct(G), ph = G.pend ? (G.pend.h === 'battle' ? 'Battle' : 'Action') : { company: 'Company', hunt: 'Hunt', act: 'Action', over: 'Game over' }[G.phase] || 'Action';
   var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Company', 'Hunt', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
@@ -232,10 +245,11 @@ function companyUI(ms, hl, acts) {
   var decl = ms.filter(function (m) { return m.t === 'declare'; });
   decl.forEach(function (m) { hl.regions.push(m.to); });
   UI.tap = function (kind, rid) { var m = decl.filter(function (x) { return x.to === rid; })[0]; if (m) { if (!tutOk({ type: 'tap', what: 'declare', rid: rid })) return; apply(m); return true; } };
-  acts.push({ t: 'Stay hidden', s: 'move it later with dice', cls: 'pri', key: 'cdone', f: function () { apply({ t: 'cdone' }); } });
+  acts.push({ t: 'Keep hidden', s: 'move it later with a die', cls: 'pri', key: 'cdone', f: function () { apply({ t: 'cdone' }); } });
   ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Ashen Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
-  ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: CHARS[m.c].short + ' guides', s: 'change the guide', key: 'guide', f: function () { apply(m); } }); });
-  return decl.length ? 'Place the Company: tap a glowing region, or Stay hidden' : 'Company phase: tap Stay hidden to start your turn';
+  ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: 'New guide: ' + CHARS[m.c].short, s: CHARS[m.c].short + ' leads the Company', key: 'guide', f: function () { apply(m); } }); });
+  var gm = ms.some(function (m) { return m.t === 'guide'; });
+  return decl.length ? 'Tap a glowing region to place the Company, or keep it hidden' : gm ? 'Your Company starts hidden. Keep it hidden, or pick a new guide?' : 'Your Company stays hidden. Tap Keep hidden to go on';
 }
 function huntUI(ms, acts) {
   ms.forEach(function (m) { acts.push({ t: m.n + (m.n === 1 ? ' die' : ' dice'), s: m.n ? 'to the Hunt' : 'no hunt', cls: m.n === 2 ? 'pri' : '', key: 'hunt' + m.n, f: function () { apply(m); } }); });
@@ -497,7 +511,8 @@ function boot() {
   $('#zin').onclick = function () { MV.zoomBy(1.4); }; $('#zout').onclick = function () { MV.zoomBy(1 / 1.4); }; $('#cD').onclick = function () { openVP('D'); }; $('#cG').onclick = function () { openVP('G'); };
   $('#scrim').onclick = function (e) { closeSheet(e); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); } });
-  try { GXV.watch(function () { MV.fit(); if (G) render(); }); } catch (e) { addEventListener('resize', function () { MV.fit(); if (G) render(); }); }
+  chromeVars();
+  try { GXV.watch(function () { chromeVars(); MV.fit(); if (G) render(); }); } catch (e) { addEventListener('resize', function () { MV.fit(); if (G) render(); }); }
   tutMenu();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

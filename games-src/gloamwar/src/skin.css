@@ -129,3 +129,17 @@ body{background:var(--wood)}
 body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 @media (min-width:1000px){.sheet :is(small,.ctype,.lab,.ntok,p,li,span,b,i,em){font-size:max(16px,1em)!important}#setd :is(.gx-chip,small,p,span,label,button){font-size:max(16px,1em)!important}}
 @media (min-width:1000px){.sheet .card :is(div,small,i,b){font-size:max(16px,1em)!important}}
+
+/* ---- final chrome (owner iPhone proof): one even top row, whole dock, sans text, coach line in the prompt strip */
+#tbar #logB{top:auto;right:auto;left:auto;margin:0}
+#tbar{gap:4px;padding-left:3px;padding-right:3px}
+#tbar #hudL,#tabs{gap:4px!important}#tabs{margin-left:0}
+#tbar .rb,#tbar .tab{width:44px;height:44px;flex:0 0 44px}
+#tbar .tab em{right:2px;bottom:2px;top:auto;min-width:18px;height:18px;border-radius:9px;font-size:13px;padding:0 4px;box-sizing:border-box}
+#tbar #side{gap:4px;flex:1 1 auto;min-width:0}
+@media (max-width:440px){#tbar .pc{min-width:36px;width:auto;flex:1 1 36px;max-width:50px;padding:2px 0}#tbar .pc b{font-size:14px}}
+#acts{max-height:none;overflow:visible}
+@media (max-width:999px){#acts .act{padding:6px 14px!important;min-height:48px}#dock{padding-bottom:calc(6px + min(40px,var(--sab,0px)))}}
+#dock .act b,#dock .act small,#msg,#msg .cpr,.tab,.tw,.sheet,.gx-sheet,#cbub{font-family:'Alegreya Sans',system-ui,sans-serif!important;font-variant:normal}
+@media (max-width:999px){#dock .act b{font-size:17px!important}#dock .act small{font-size:14px!important}#dock #msg{font-size:16px}}
+@media (min-width:1024px){#tbar .tab em{font-size:16px;min-width:22px;height:22px;border-radius:11px}}
