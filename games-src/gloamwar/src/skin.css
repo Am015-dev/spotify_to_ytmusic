@@ -149,3 +149,7 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 #acts .act.num{min-height:48px;min-width:0;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
 #acts .act.num b{font-size:20px;margin:0}
 @media (max-width:899px){#acts{padding-left:4px;padding-right:4px}}   /* room for the gold ring at the screen edge */
+/* campaign map: the star row sits below the chapter disc (it overlapped the disc's ring) and unearned stars stay visible */
+.gxc-node .gxc-stars{top:62px;padding:1px 6px;z-index:2}
+.gxc-node .gxc-st{font-size:15px;color:rgba(255,240,210,.55)}
+.gxc-node .gxc-st.on{color:var(--gxc-gold)}
