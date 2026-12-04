@@ -149,6 +149,7 @@ function takeHits(G, a, h, shadow, x, B, isAtt) {   // casualties chosen automat
 }
 function wipe(G, B, att) {   // all units of one side died: its leaders and characters there fall
   var rid = att ? (B.siege ? B.to : B.sortie ? B.to : B.from) : B.to, side = att ? B.as : B.ds, k = att ? (B.sortie ? 'IN' : 'A') : (B.siege ? 'IN' : 'A');
+  var wk = 'w' + other(side); G.stats[wk] = (G.stats[wk] || 0) + 1;   // battles won (the side that wiped the other out; chapter stars)
   var a = G[k][rid]; if (a) for (var n in a) if (a[n][2] > 0) { if (natSide(n) === 'G') G.R[n][2] += a[n][2]; else G.dead[n][2] += a[n][2]; a[n][2] = 0; }
   charsAt(G, rid, side).forEach(function (c) { if (!(k === 'A' && inAt(G, rid) && armySide(G.IN[rid]) === side)) killChar(G, c, 'battle'); });
   clean(G, rid);

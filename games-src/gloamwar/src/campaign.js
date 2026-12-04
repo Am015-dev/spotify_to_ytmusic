@@ -123,7 +123,7 @@ var CAMPX = (function () {
   X.metrics = function (G) {
     var s = G.scn || {}, me = s.side || 'D', won = !!(G.win && G.win.side === me);
     return { won: won, spare: won ? Math.max(0, (s.lim || 0) - G.turn) : 0, taint: G.F.taint, comps: COMPANIONS.filter(function (c) { return G.C[c] === 'F' || REG[G.C[c]]; }).length,
-      vp: vpOf(G, me), keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
+      vp: vpOf(G, me), wins: G.stats['w' + me] || 0, cards: G.stats['c' + me] || 0, caps: G.stats['k' + me] || 0, keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
   };
   // ---- profile: renown, upgrades, choice flags, awards, features (one localStorage key)
   X.KEY = 'gw-camp-v1';

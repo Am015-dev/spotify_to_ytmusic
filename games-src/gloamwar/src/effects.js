@@ -79,7 +79,7 @@ function cardPre(G, side, c) {
   return true;
 }
 function playCard(G, s, cid, face) {
-  var c = CARD[cid]; G.hand[s].splice(G.hand[s].indexOf(cid), 1);
+  var c = CARD[cid]; G.hand[s].splice(G.hand[s].indexOf(cid), 1); G.stats['c' + s] = (G.stats['c' + s] || 0) + 1;   // cards played (chapter stars)
   log(G, s, (s === 'D' ? 'Dawn' : 'Gloam') + ' plays ' + c.n, 'card'); ev(G, { k: 'card', c: cid, s: s });
   if (c.tab) { G.table[s].push(cid); return; }
   G.disc.push(cid);
