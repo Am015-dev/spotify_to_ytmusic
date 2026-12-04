@@ -310,6 +310,7 @@ function actUI(ms, hl, acts) {
     if (seen[a]) return; seen[a] = 1;
     var lab = ACT_LABEL[a] || [a, '']; var sub = lab[1];
     if (a === 'cmove') sub = F.road >= 0 ? 'step on the Ashen Road' : 'hunt risk ' + Math.round(riskOfMove(G) * 100) + '%';
+    if ((a === 'attack' || a === 'lattack' || a === 'sortie') && window.ADV) { var ba = ADV.bestAttack(dms.filter(function (y) { return y.a === a; })); if (ba) sub = rn(ba.to) + ' · win ' + ba.p + '%'; }
     var x = { t: lab[0], s: sub, key: a, cls: a === 'cmove' || a === 'chide' ? 'pri' : '', f: null };
     if (a === 'attack' || a === 'lattack' || a === 'lmove' || a === 'sortie') { var cnt = dms.filter(function (y) { return y.a === a; }); x.f = function () { if (cnt.length === 1) apply(cnt[0]); else { UI.src = { kind: 'attackFrom', a: a }; render(); } }; }
     else x.f = function () { apply(m); };

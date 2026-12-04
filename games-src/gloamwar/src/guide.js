@@ -155,8 +155,8 @@ ADV.on = function () { return ADV.asked || (ADV.games < 1 && G && G.turn <= 1 &&
 ADV.ask = function () { ADV.asked = true; COACH.cache = null; try { sfx('tap'); } catch (e) { } render(); };
 ADV.foe = function (c, rid, side) { var a = c.A[rid], b = c.IN && c.IN[rid]; return (a && armySide(a) === side ? units(a) : 0) + (b && armySide(b) === side ? units(b) : 0); };
 ADV.mine = function (c, side) { var n = 0; [c.A, c.IN || {}].forEach(function (A) { for (var r in A) if (A[r] && armySide(A[r]) === side) n += units(A[r]); }); return n; };
-ADV.sim = function (mv, N) {
-  N = N || 24; var key = JSON.stringify(mv) + '|' + G.rs + '|' + G.log.length + '|' + JSON.stringify(G.pend && G.pend.d && [G.pend.d.stage, G.pend.d.round]);
+ADV.sim = function (mv, N, base) {
+  var G = base || window.G; N = N || 24; var key = JSON.stringify(mv) + '|' + G.rs + '|' + G.log.length + '|' + JSON.stringify(G.pend && G.pend.d && [G.pend.d.stage, G.pend.d.round]) + (base ? '|b' + JSON.stringify(G.used) : '');
   if (ADV.cache[key]) return ADV.cache[key];
   var me = UI.side, s0 = AI.s, B0 = G.pend && G.pend.h === 'battle' ? G.pend.d : null, to = mv.to && !B0 ? mv.to : B0 && B0.to, att = B0 ? B0.as : me;
   if (!to) return null;
@@ -171,6 +171,11 @@ ADV.sim = function (mv, N) {
   ADV.cache[key] = r; return r;
 };
 ADV.tag = function (r, short) { if (!r) return ''; return '<em class="odds' + (r.p >= 60 ? ' up' : r.p < 35 ? ' dn' : '') + '">' + (short ? '' : 'win ') + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : '') + '</em>'; };
+ADV.bestAttack = function (dms) {   // die attack choices: the best target's win chance (the die move is played on a copy first)
+  var best = null; dms.forEach(function (dm) { var c = aiClone(G); try { performMove(c, dm); } catch (e) { return; }
+    validMoves(c).filter(function (m) { return m.t === 'atk'; }).forEach(function (m) { var r = ADV.sim(m, 10, c); if (r && (!best || r.p > best.p)) best = { p: r.p, lost: r.lost, to: m.to }; }); });
+  return best;
+};
 ADV.huntRisk = function (n) { var c = aiClone(G); c.hb.g = n; c.hb.d = 0; return Math.round(riskOfMove(c) * 100); };
 /* threats: rival armies next to your cities/strongholds that outnumber what you have there (told once per turn) */
 ADV.threats = function () {

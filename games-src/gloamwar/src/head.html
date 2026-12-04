@@ -383,8 +383,12 @@ body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
 .card.face .ctype{font-size:13px;color:#fff;letter-spacing:.04em}
 .card.face .cdeck{opacity:.85}
 .card.face .ct{font-family:var(--fell);font-size:17px;line-height:1.15;padding:7px 9px 0;display:block}
-.card.face .cart{display:flex;justify-content:center;align-items:center;height:62px;margin:6px 9px;border:1px solid rgba(42,31,21,.35);border-radius:6px;background:repeating-linear-gradient(45deg,rgba(42,31,21,.05) 0 3px,transparent 3px 7px)}
-.card.face .cart svg{width:54px;height:54px}
+.card.face .cart{position:relative;flex:0 0 auto;height:96px;margin:6px 9px 0;border-radius:6px;background:#2a1f15 center/cover no-repeat;box-shadow:inset 0 0 0 1px #1a1209,inset 0 0 0 2px rgba(0,0,0,.25);overflow:hidden}
+@media (min-width:1000px){.card.face .cart{height:120px}}
+.card.face .cart .cglyph{position:absolute;top:4px;right:4px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:rgba(26,18,9,.72)}
+.card.face .cart .cglyph svg{width:16px;height:16px}
+.card.face.g .cart::after{content:'';position:absolute;inset:0;background:rgba(150,20,20,.22);mix-blend-mode:multiply;pointer-events:none}
+.card.face.cstay::before{content:'';position:absolute;inset:3px;border:2px solid #d4a537;border-radius:7px;pointer-events:none;z-index:1}
 .card.face .eff{padding:0 9px;font-size:14px;line-height:1.3;flex:1}
 .card.face .cb{display:flex;gap:7px;align-items:flex-start;margin-top:6px;padding:6px 9px;border-top:1.5px dashed rgba(42,31,21,.45);background:rgba(42,31,21,.07);font-size:13px;color:var(--ink);line-height:1.25}
 .card.face .ini{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#2a1f15;color:#f3e6c4;display:grid;place-items:center;font:700 13px Arial,sans-serif}
