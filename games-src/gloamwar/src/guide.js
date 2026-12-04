@@ -58,7 +58,7 @@ COACH.get = function () {
     }
   } else if (G.phase === 'company') {
     if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Declare the Company at ' + rn(m.to); }
-    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Keep the Company hidden'; }
+    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Company stays secret'; }
     else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Ashen Road'; }
     else return null;
   } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Company' : 'Keep every die for war'; }
