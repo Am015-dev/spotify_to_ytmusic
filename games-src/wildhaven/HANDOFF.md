@@ -1,4 +1,4 @@
-# Wildhaven handoff (M1 engine, no UI yet)
+# Wildhaven handoff (M1 engine + UI, M2 teaching UI)
 
 State: pure rules engine + data + AI + tests done. `node logic-test.js` 348/348 PASS (core rules + one test per card: 128 animals,
 64 sponsors, 32 projects, 11 final cards, 3 universities, 5 partner zoos). `node fuzz.js` 2000 games, 0 failures.
@@ -48,3 +48,19 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - `src/scn.js`: wh-board, wh-zoom, wh-first, wh-pick, wh-place, wh-animal, wh-sponsor, wh-cons, wh-break, wh-ai, wh-end, wh-lesson, wh-jend (real taps + engine verify + mutants).
 - Tests: `node tests/blind-bot.js [--pc]` (taps only the lit target; finishes lesson 1). Monkey: temp copy of scripts/monkey.js with executablePath /opt/pw-browsers/chromium.
 - Weak / next: phone card effect text clips (zoom shows all); no first-use jargon tooltips; lessons cover only Build + Animals; campaign has no story arc; some animal art slots show a building picture (ART-MAP); action-card art for Cards/Association is weak; scenario-mutate not run yet.
+
+## M2 (5 Dec 2026): all cards and scoring taught, solo, previews
+- Tags: generator (scratchpad gen-data.py) strips "(HOUSE)" from sponsor text and writes `WH_NAMES.abilityText` (definition per ability name; X = number on the card).
+- render.js: map bonus badges are vector icons (`bonusG`, IC up/inc added), `WHR.bonusLegend()` (5 map bonus kinds) in the Rules book; `fitText` shrinks card text to 12px, else ability word + More (zoom); `lockWhy`, locked action cards (`.wh-locked`).
+- windows.js: Rules book 17 sections from rules-notes.md in player words (incl. solo, final scoring, score formula) + bonus legend; Words = glossary + abilities + icons + tracks; `WHW.define(term)`; Menu has Lessons.
+- play.js: `previewLines(mv)` engine-diff preview for every action (build cost/bonus, animal gains + money left, task gains, sponsor, money option + break, cards); `cardWords`/zoom "Words on this card"; `wordTip` first-use bubble (localStorage wh-words-seen; off in scenarios unless WH_TIPS); result window breakdown from `p.endBk`; Quick game rivals Solo (players 1, solo = level) with rules line.
+- engine.js finish(): `p.endBk = {appeal, consBefore, finalId, finalCP, sponsorCons, sponsorAppeal, cons, vp}` (no rule change).
+- lessons.js: l1-l3 + l4 New Cards, l5 Friends Abroad (association), l6 Patrons (sponsors), l7 Closing Time (break), l8 Saving Species (conservation + bonus tile), l9 Better Tools (X-token + upgrade), l10 The Final Count (first to 10, final scoring cards). `WHL.locked()` (l1-3 lock cards/assoc/sponsors; l4 assoc/sponsors; l5 sponsors), `WHL.list()`, `WHL.listWin()` (title Lessons button + Menu). Start runs l1-l3 then quick game; Next chains to l10. l3 coach points Animals when an animal fits, else Build (biggest enclosure).
+- scn.js: wh-l4..wh-l10 (tap only the ringed target, engine verify, named mutant each), wh-lock, wh-lessons, wh-words, wh-tip, wh-legend, wh-preview, wh-score, wh-solo, wh-quicksolo, looks: wh-result, wh-soloend, wh-rules, wh-lesslist.
+- Tests: `node tests/blind-bot.js --lesson l4` (any lesson). Scenario mutation needs a temp copy of scripts/scenario-mutate.js with executablePath /opt/pw-browsers/chromium (like monkey).
+- Weak / next: see the M2 report line in this file's last section (mutation rate, glow-tap invariant).
+
+## M2 status for the next worker
+- Gates: logic-test 348/348, fuzz 200 0 fail, build-all --quick 40 scenarios PASS, blind bot PASS lessons 1-10 phone, monkey 3 seeds x up to 1000 taps (997/907/974, 400 s limit) 0 errors 0 stuck.
+- scenario-mutate: 84% killed (128/153), target 90%. Survivors: the harness's glow-tap invariant reports "glowing target did not respond" (BASE-FAIL) on wh-ai/board/break/first/lesson/lessons/lock/pick/tip, but a manual Playwright replay (same UA, 390x763, touch, universal() calls) shows the tap does change GXS.fp; find what differs in scripts/scn-run.js checkScenario. Also add real taps to the looks-only cells (wh-result/soloend/rules/zoom/words/lesslist) and a number check to wh-preview.
+- Not done: UI-BAR rows at 5 sizes only checked at phone + PC; first-use tip shows over the hand (does not block taps).
