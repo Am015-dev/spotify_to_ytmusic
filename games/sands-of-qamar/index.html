@@ -1570,6 +1570,69 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
   .gxc-sheet{max-width:min(760px,60vw)}
   .gxc-lab{max-width:220px}
 }
+/* GXSE stage-end / stage-start card (shared). Theme with --gxse-bg, --gxse-ink, --gxse-acc, --gxse-go, --gxse-art */
+#gxse{--gxse-bg:#1d1828;--gxse-ink:#f6eedd;--gxse-dim:#b9ae9c;--gxse-acc:#f2b632;--gxse-go:#f2b632;--gxse-goink:#241a08;--gxse-lose:#c8553d;
+  position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(8,6,14,.8),rgba(8,6,14,.92)),var(--gxse-art,none) center/cover,#0b0912;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 12px);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--gxse-ink)}
+#gxse[hidden]{display:none}
+/* full-screen: the board behind is hidden (and inert) while the card is up */
+body.gxse-open>*:not(#gxse){visibility:hidden}
+.gxse-card{width:min(500px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--gxse-bg);border-radius:20px;overflow:hidden;
+  box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--gxse-acc) 55%,transparent);animation:gxse-in .28s ease-out both}
+.gxse-ban{position:relative;padding:22px 20px 16px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--gxse-acc) 30%,var(--gxse-bg)),var(--gxse-bg))}
+.gxse-ban.art{background:linear-gradient(180deg,rgba(10,8,16,.25),rgba(10,8,16,.55) 60%,var(--gxse-bg)),var(--gxse-art) center/cover;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end}
+.gxse-ban small{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gxse-acc);text-shadow:0 1px 3px #000}
+.gxse-ban h2{margin:4px 0 0;font-size:30px;line-height:1.1;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.gxse-ban p{margin:6px 0 0;font-size:15px;color:var(--gxse-ink);text-shadow:0 1px 3px #000}
+.lose .gxse-ban h2{color:#ffd9cf}
+.gxse-body{padding:4px 16px 8px;overflow:auto;-webkit-overflow-scrolling:touch;flex:1}
+.gxse-stars{list-style:none;margin:6px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gxse-stars li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.05)}
+.gxse-st svg{width:52px;height:52px;display:block;fill:#4a4258;stroke:rgba(255,255,255,.18);stroke-width:1}
+.gxse-stars li.on .gxse-st svg,.gxse-stars li.can .gxse-st svg{fill:var(--gxse-acc);stroke:#fff6d6;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gxse-acc) 70%,transparent))}
+.gxse-stars li.can .gxse-st svg{opacity:.85;filter:none}
+.gxse-stars li.on .gxse-st{animation:gxse-pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*.35s + .2s)}
+.gxse-why b{display:block;font-size:14px;font-weight:700}
+.gxse-why small{display:block;font-size:14px;color:var(--gxse-dim);margin-top:2px}
+.gxse-stars li.off .gxse-why b{color:var(--gxse-dim)}
+.gxse-score{text-align:center;margin:8px 0 0;font-size:15px;color:var(--gxse-dim)}
+.gxse-rew{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:8px 0 0;font-size:16px}
+.gxse-rew b{font-size:22px;color:var(--gxse-acc);font-variant-numeric:tabular-nums}
+.gxse-rew em{font-style:normal;font-weight:700;color:var(--gxse-acc);flex-basis:100%;text-align:center;font-size:15px}
+.gxse-strip{margin:12px 0 0;padding:10px 8px 8px;border-radius:14px;background:rgba(255,255,255,.05)}
+.gxse-strip p{margin:0 0 8px;text-align:center;font-size:14px;color:var(--gxse-dim)}
+.gxse-strip ol{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:4px}
+.gxse-strip li{flex:0 1 48px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.gxse-strip li+li::before{content:"";position:absolute;top:17px;right:calc(50% + 17px);width:calc(100% - 26px);height:3px;background:rgba(255,255,255,.18);border-radius:2px}
+.gxse-strip li span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:#3a3348;color:var(--gxse-ink);border:2px solid transparent}
+.gxse-strip li span svg{width:16px;height:16px;fill:var(--gxse-dim)}
+.gxse-strip li.done span{background:color-mix(in srgb,var(--gxse-acc) 35%,#3a3348)}
+.gxse-strip li.cur span{background:var(--gxse-acc);color:var(--gxse-goink);border-color:#fff6d6}
+.gxse-strip li.next span{border-color:var(--gxse-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--gxse-acc) 30%,transparent);animation:gxse-glow 1.4s ease-in-out infinite}
+.gxse-strip li.lock span{opacity:.6}
+.gxse-strip li i{font-style:normal;font-size:14px;color:var(--gxse-acc);display:flex;align-items:center}
+.gxse-strip li i svg{width:13px;height:13px;fill:currentColor}
+.gxse-lock{display:flex;align-items:center;gap:8px;justify-content:center;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:15px}
+.gxse-lock svg{width:20px;height:20px;flex:none;fill:var(--gxse-acc)}.gxse-lock.done{color:var(--gxse-acc);font-weight:700}
+.gxse-hint{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gxse-lose) 22%,transparent);font-size:15px}
+.gxse-goal{margin:12px 0 4px;font-size:17px;text-align:center}.gxse-goal b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--gxse-acc)}
+.gxse-notes{margin:6px 0;padding:0 0 0 18px;font-size:15px}.gxse-notes li{margin:2px 0}
+.gxse-sub{margin:12px 0 0;text-align:center;font-size:14px;color:var(--gxse-dim)}
+.gxse-acts{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.08)}
+.gxse-row{display:flex;gap:8px}.gxse-row>*{flex:1}
+.gxse-go,.gxse-b{min-height:48px;border-radius:14px;border:0;font:inherit;font-weight:800;cursor:pointer;padding:8px 14px}
+.gxse-go{min-height:56px;font-size:19px;background:var(--gxse-go);color:var(--gxse-goink);box-shadow:0 4px 0 color-mix(in srgb,var(--gxse-go) 55%,#000)}
+.gxse-go.pulse{animation:gxse-pulse 1.6s ease-in-out .9s infinite}
+.gxse-b{font-size:15px;background:rgba(255,255,255,.1);color:var(--gxse-ink)}
+.gxse-go:focus-visible,.gxse-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lose .gxse-go{--gxse-go:#e8774f;--gxse-goink:#2a0e05}
+#gxse.gxse-now *{animation:none!important}
+@keyframes gxse-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes gxse-pop{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes gxse-pulse{0%,100%{transform:none;box-shadow:0 4px 0 color-mix(in srgb,var(--gxse-go) 55%,#000)}50%{transform:scale(1.03);box-shadow:0 4px 0 color-mix(in srgb,var(--gxse-go) 55%,#000),0 0 0 6px color-mix(in srgb,var(--gxse-go) 35%,transparent)}}
+@keyframes gxse-glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--gxse-acc) 18%,transparent)}}
+@media (max-height:700px){.gxse-ban.art{min-height:96px}.gxse-st svg{width:42px;height:42px}.gxse-ban h2{font-size:26px}}
+@media (min-width:1024px){#gxse{font-size:16px}.gxse-ban small,.gxse-ban p,.gxse-score,.gxse-rew em,.gxse-lock,.gxse-hint,.gxse-goal b,.gxse-notes,.gxse-sub,.gxse-strip p,.gxse-why b,.gxse-why small{font-size:16px!important}.gxse-card{width:min(560px,100%)}.gxse-why b,.gxse-why small,.gxse-strip p,.gxse-strip li span,.gxse-strip li i,.gxse-ban small{font-size:16px}.gxse-b{font-size:16px}}
 /* gx-help.css: coach bubbles, the lightbulb, the ghost finger and the rules cards (see gx-help.js and GX-KIT.md section 9).
    Everything the kit draws carries data-help. Override the look with the --gxh-* variables on :root. */
 :root{--gxh-bg:#f3e6bf;--gxh-ink:#231a10;--gxh-accent:#c99a35;--gxh-glow:#ffe08a;--gxh-btn:#7a1f31;--gxh-btn-ink:#fff6dc;--gxh-z:80;--gxh-font:inherit}
@@ -2421,6 +2484,35 @@ GXS.add({
       skin
     ]
   });
+
+  // ---- Journey stage end / start (shared card shell/gx-stage-end.js): play a real stage, set the purses, let the game end and record it
+  var jWait = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var e = document.querySelector(sel); if ((e && GXS.vis(e)) || Date.now() - t0 > 9000) { clearInterval(k); r(); } }, 100); }); };
+  var jEnd = function (id, you, riv, prep) { return function () { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } if (prep) prep(); jPlay(id); GXSE.close(); UI.modal = null; G.pl[0].coins = you; for (var s = 1; s < G.np; s++) G.pl[s].coins = riv; finish(); render(); return jWait('#gxse .gxse-acts'); }; };
+  var jChecks = function (o) { return [
+    { kind: 'visible', sel: '#gxse .gxse-card', name: 'the result card' },
+    { kind: 'eq', name: 'lit stars = stars earned', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return o.stars; } },
+    { kind: 'eq', name: 'stars saved = stars shown', a: function () { return (jS().stars[JR.st.id] || 0) >= o.stars; }, b: function () { return true; } },
+    { kind: 'text', sel: '#gxse .gxse-go', re: o.go, name: 'primary button' },
+    { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary buttons'; } },
+    { kind: 'fn', name: 'every unearned star says how to earn it', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse .gxse-stars li.off'), function (li) { return !li.querySelector('small'); }); return !bad.length || bad.length + ' without a how'; } },
+    { kind: 'fn', name: 'progress strip marks this stage', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
+    { kind: 'fn', name: 'no old end window behind', fn: function () { var m = document.getElementById('modal'); return !m || m.hidden || !GXS.vis(m) || 'old window visible'; } },
+    { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } }
+  ].concat(o.more || []); };
+  GXS.add({ id: 'sq-jend-win1', name: 'Journey: stage cleared with 1 star', ask: 'Do you see 1 star, how to earn the others, and a big Next stage?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(1, 60, 55), checks: jChecks({ stars: 1, go: /next stage/i, more: [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next stage starts stage 2 with its goal card', state: function () { return JR.st && JR.st.id; }, expect: function (a, b) { return (b === 2 && !!document.querySelector('#gxse.gxse-start')) || 'now on ' + b; } }] }) });
+  GXS.add({ id: 'sq-jend-win3', name: 'Journey: stage cleared with 3 stars', ask: 'Do all 3 stars light up?', seed: 5, when: booted, group: 'Journey', setup: jEnd(1, 100, 40), checks: jChecks({ stars: 3, go: /next stage/i }) });
+  GXS.add({ id: 'sq-jend-lose', name: 'Journey: stage lost', ask: 'Is Try again the big button, with a tip?', seed: 5, when: booted, group: 'Journey', setup: jEnd(3, 30, 60, function () { var s = jS(); s.stars[1] = s.stars[2] = 1; }),
+    checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'a tip what to change' }] }) });
+  GXS.add({ id: 'sq-jend-locked', name: 'Journey: won but missed the goal (next stage stays locked)', ask: 'Does it say the goal was missed?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(6, 100, 50, function () { var s = jS(); for (var i = 1; i < 6; i++) s.stars[i] = 1; }), checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /missed the goal/i, name: 'goal missed, what to reach' }] }) });
+  GXS.add({ id: 'sq-jend-last', name: 'Journey: last stage beaten', ask: 'Does it say the journey is complete?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(112, 150, 0, function () { var s = jS(); for (var i = 1; i < 112; i++) s.stars[i] = 3; }), checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /complete/i, name: 'journey complete line' }] }) });
+  GXS.add({ id: 'sq-jstart', name: 'Journey: stage start card', ask: 'Do you know the goal and the 3 stars before you play?', seed: 5, when: booted, group: 'Journey',
+    setup: function () { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } var s = jS(); for (var i = 1; i < 6; i++) s.stars[i] = 2; jPlay(6); return jWait('#gxse .gxse-go'); },
+    checks: [{ kind: 'text', sel: '#gxse .gxse-goal', re: /120/, name: 'goal' }, { kind: 'eq', name: '3 stars listed', a: function () { return document.querySelectorAll('#gxse .gxse-stars li').length; }, b: function () { return 3; } },
+      { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } },
+      { kind: 'tap', sel: '#gxse .gxse-go', name: 'Start closes the card and the game waits for you', state: function () { return GXSE.isOpen() + '|' + UI.modal; }, expect: function (a, b) { return b === 'false|null' || 'now ' + b; } }] });
 })();
 
 </script>
@@ -3322,6 +3414,7 @@ const GX={key:'gx',open:null,
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -3560,8 +3653,8 @@ const GX={key:'gx',open:null,
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -3611,7 +3704,7 @@ const GX={key:'gx',open:null,
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -3624,6 +3717,7 @@ const GX={key:'gx',open:null,
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -3656,6 +3750,39 @@ const GX={key:'gx',open:null,
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + '. ' + (def.opponent.personality || '')];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {
@@ -6881,7 +7008,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
    <div class="seats">${Array.from({length:o.np},(_,i)=>`<div class="seatrow" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b><div class="seg" role="group" aria-label="${PNAMES[i]} is a">${[['human','Person'],['ai','Computer']].map(([v,l])=>`<button type="button" class="${o.seats[i]===v?'on':''}" data-seatset="${i}" data-v="${v}" aria-pressed="${o.seats[i]===v}">${l}</button>`).join('')}</div>${o.seats[i]==='ai'?`<div class="seg" role="group" aria-label="${PNAMES[i]} level">${['easy','normal','hard'].map(v=>`<button type="button" class="${o.lv[i]===v?'on':''}" data-lv="${i}" data-v="${v}" aria-pressed="${o.lv[i]===v}">${v}</button>`).join('')}</div>`:''}</div>`).join('')}</div>
    <div class="exs">${[['artisans','The Crafters'],['sultan','Wonder Cities'],['thieves','Cutpurses'],['promos','Promo djinns']].map(([k,n])=>`<label class="chk"><input type="checkbox" data-ex="${k}" ${o.ex[k]||(k==='sultan'&&o.np===5)?'checked':''} ${k==='sultan'&&o.np===5?'disabled':''}> <b>${n}</b></label>`).join('')}</div>
    <div class="acts">${online()?'':'<button class="btn go" data-ui="start">Begin ▶</button>'}</div>${typeof onlineBlock==='function'?onlineBlock():''}</div>`:''}</div></div></div>`}`}
-function overHtml(){if(typeof JR!=='undefined'&&JR.on&&G.jst)return jOverHtml();const mp=viewP();const win=G.over.win;const won=mp&&win.includes(mp.i);
+function overHtml(){if(typeof JR!=='undefined'&&JR.on&&G.jst)return typeof GXSE!=='undefined'?jEndCard():jOverHtml();const mp=viewP();const win=G.over.win;const won=mp&&win.includes(mp.i);
   return `<div class="mbox over"><h2>${mp?(won?(win.length>1?'You share the win':'You win!'):'You lose'):esc(G.winText)}</h2>${scoreTable()}<div class="acts"><button class="btn go" data-ui="again">Play again</button><button class="btn" data-ui="closeover">View the board</button></div></div>`}
 function renderSettings(){const el=$('#setbody');if(!el)return;const seg=(attr,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button ${attr}="${v}" class="${String(cur)===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="setrow"><h4>Sound</h4><div class="seg"><button data-a="snd" class="${typeof SND==='undefined'||SND.on?'on':''}">${ICON('snd')} Effects</button><button data-a="mus" class="${typeof SND!=='undefined'&&SND.music?'on':''}">${ICON('mus')} Music</button></div></div>
@@ -8574,6 +8701,114 @@ if(typeof module!=='undefined')module.exports={J_FEAT,J_REGIONS,J_ROWS,J_STAGES,
 
 </script>
 <script>
+// ---------- GXSE: the stage-end and stage-start cards for journeys / campaigns (shared, opt-in, no dependencies) ----------
+// One look in every game: a full-screen card over the board. Result: banner (art) + Win/Lose title, 3 stars (each says why;
+// unearned ones dim with how to earn them), reward count-up, a strip showing where the stage sits on the journey, ONE big
+// primary button (Next stage / Try again) plus small Replay and Journey map. Start: goal + the 3 stars you can earn + Play.
+// Docs: games-src/JOURNEY-END.md. Pure helpers (next, rows, strip) are node-safe: require('./gx-stage-end.js').
+(function (root) {
+  'use strict';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // ---- pure helpers ----
+  // the stage after index i in an ordered id list: {last:true} | {id, locked, why}
+  function next(ids, i, isOpen, why) {
+    if (i < 0 || i + 1 >= ids.length) return { last: true };
+    var id = ids[i + 1], open = !!isOpen(id);
+    return { id: id, locked: !open, why: open ? '' : (why ? why(id) : 'Locked') };
+  }
+  // star rows: defs = [{text, how?}] x3, got = [bool,bool,bool]
+  function rows(defs, got) { return defs.map(function (d, k) { return { text: d.text, want: d.want, how: d.how || d.text, got: !!(got && got[k]) }; }); }
+  // a window of journey nodes around index i (max n), each {label, stars, state: done|cur|next|lock|open}
+  function strip(nodes, i, n) {
+    n = n || 7; var a = Math.max(0, Math.min(i - Math.floor(n / 2) + 1, nodes.length - n)), b = Math.min(nodes.length, a + n);
+    return { from: a, items: nodes.slice(a, b) };
+  }
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.4 9.1l6.7-.8z"/></svg>';
+  var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+  var instant = function () { try { return !!(navigator.webdriver || (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || root.GXSE_INSTANT); } catch (e) { return true; } };
+  var host = null, acts = {}, timers = [];
+  function mount(html, cls, theme) {
+    if (!host) {
+      host = document.createElement('div'); host.id = 'gxse'; host.hidden = true; document.body.appendChild(host);
+      host.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-se]'); if (!b || b.disabled) return; ev.preventDefault(); ev.stopPropagation(); var f = acts[b.dataset.se]; close(); if (f) f(); });
+      document.addEventListener('keydown', function (ev) { if (host.hidden) return; if (ev.key === 'Enter') { var p = host.querySelector('.gxse-go:not([disabled])'); if (p) { ev.preventDefault(); p.click(); } } else if (ev.key === 'Escape') { var m = host.querySelector('[data-se="map"],[data-se="back"]'); if (m) { ev.preventDefault(); m.click(); } } });
+    }
+    timers.forEach(clearTimeout); timers = [];
+    host.className = cls + (instant() ? ' gxse-now' : ''); host.setAttribute('style', theme || ''); host.innerHTML = html; host.hidden = false;
+    document.body.classList.add('gxse-open');
+    var go = host.querySelector('.gxse-go'); if (go) try { go.focus({ preventScroll: true }); } catch (e) {}
+    return host;
+  }
+  function close() { if (!host) return; timers.forEach(clearTimeout); timers = []; host.hidden = true; host.innerHTML = ''; document.body.classList.remove('gxse-open'); }
+  function theme(o) { var t = o.theme || {}, s = ''; if (o.art) s += '--gxse-art:' + (/^var\(--[\w-]+\)$/.test(o.art) ? o.art : "url('" + String(o.art).replace(/'/g, '') + "')") + ';'; for (var k in t) s += '--gxse-' + k + ':' + t[k] + ';'; return s; }
+  function banner(o, title, sub) {
+    return '<div class="gxse-ban' + (o.art ? ' art' : '') + '"><small>' + esc(o.kicker || '') + '</small><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
+  }
+  function starList(list, mode) {
+    return '<ol class="gxse-stars">' + list.map(function (r, k) {
+      var on = mode === 'start' || r.got;
+      return '<li class="' + (mode === 'start' ? 'can' : r.got ? 'on' : 'off') + '" style="--k:' + k + '"><span class="gxse-st">' + STAR + '</span><span class="gxse-why"><b>' + esc(mode === 'start' && r.want ? r.want : r.text) + '</b>' +
+        (mode !== 'start' && !on && r.how !== r.text ? '<small>' + esc(r.how) + '</small>' : '') + '</span></li>';
+    }).join('') + '</ol>';
+  }
+  function stripHtml(p) {
+    if (!p || !p.nodes) return '';
+    var s = strip(p.nodes, p.i, p.window || 7);
+    return '<div class="gxse-strip" aria-label="' + esc(p.label || '') + '"><p>' + esc(p.label || '') + '</p><ol>' + s.items.map(function (nd) {
+      return '<li class="' + nd.state + '"><span>' + (nd.state === 'lock' ? LOCK : esc(nd.label)) + '</span>' + (nd.stars ? '<i>' + nd.stars + STAR + '</i>' : '') + '</li>';
+    }).join('') + '</ol></div>';
+  }
+  function countUp(el) {
+    var to = +el.dataset.to || 0; if (instant() || to <= 0) { el.textContent = to; return; }
+    var t0 = 0, dur = 700; el.textContent = '0';
+    var step = function (t) { if (!host || host.hidden || !el.isConnected) return; if (!t0) t0 = t; var f = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(step); };
+    timers.push(setTimeout(function () { requestAnimationFrame(step); }, 350));
+  }
+  // o: {won, kicker, title?, sub?, art?, theme?, stars:[{text,how,got}], score?, reward?:[{n,label}], extra?, progress?:{label,i,nodes},
+  //     next?:{id, locked, why, last}, nextLabel?, hint?, onNext, onReplay, onRetry, onMap, sfx?(k)}
+  function result(o) {
+    var got = o.stars ? o.stars.filter(function (r) { return r.got; }).length : 0, nx = o.next || { last: true };
+    acts = { next: o.onNext, replay: o.onReplay || o.onRetry, retry: o.onRetry || o.onReplay, map: o.onMap };
+    var noun = o.noun || 'Stage', title = o.title || (o.won ? (got === 3 ? 'Perfect!' : noun + ' cleared!') : 'Not this time');
+    var btns = '', note = '';
+    if (o.won) {
+      if (!nx.last && !nx.locked && o.onNext) btns += '<button type="button" class="gxse-go pulse" data-se="next">' + esc(o.nextLabel || 'Next ' + noun.toLowerCase()) + '</button>';
+      else if (!nx.last && nx.locked) note = '<p class="gxse-lock">' + LOCK + '<span>Next ' + noun.toLowerCase() + ' locked: ' + esc(nx.why) + '</span></p>';
+      else if (nx.last) note = '<p class="gxse-lock done">' + esc(o.lastText || 'Last stage done: the journey is complete.') + '</p>';
+      var replayFirst = !btns && got < 3;
+      btns += '<div class="gxse-row"><button type="button" class="' + (replayFirst ? 'gxse-go' : 'gxse-b') + '" data-se="replay">' + (got < 3 ? 'Replay for more stars' : 'Replay') + '</button>' +
+        '<button type="button" class="' + (!btns && !replayFirst ? 'gxse-go' : 'gxse-b') + '" data-se="map">' + esc(o.mapLabel || 'Journey map') + '</button></div>';
+    } else {
+      btns = '<button type="button" class="gxse-go" data-se="retry">Try again</button><div class="gxse-row">' + (o.more || []).map(function (m, k) { acts['m' + k] = m.on; return '<button type="button" class="gxse-b" data-se="m' + k + '">' + esc(m.label) + '</button>'; }).join('') + '<button type="button" class="gxse-b" data-se="map">' + esc(o.mapLabel || 'Journey map') + '</button></div>';
+      if (o.hint) note = '<p class="gxse-hint"><b>Try this:</b> ' + esc(o.hint) + '</p>';
+    }
+    var rew = (o.reward || []).filter(function (r) { return r && r.n != null; }).map(function (r) { return '<span>+<b class="gxse-n" data-to="' + (+r.n || 0) + '">' + (+r.n || 0) + '</b> ' + esc(r.label) + '</span>'; }).join('');
+    var html = '<div class="gxse-card" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' + banner(o, title, o.sub) +
+      '<div class="gxse-body">' + starList(o.stars || [], 'end') +
+      (o.score ? '<p class="gxse-score">' + esc(o.score) + '</p>' : '') +
+      (rew || o.extra ? '<p class="gxse-rew">' + rew + (o.extra ? '<em>' + esc(o.extra) + '</em>' : '') + '</p>' : '') +
+      stripHtml(o.progress) + note + '</div><div class="gxse-acts">' + btns + '</div></div>';
+    var h = mount(html, 'gxse-res ' + (o.won ? 'win' : 'lose') + ' s' + got, theme(o));
+    [].forEach.call(h.querySelectorAll('.gxse-n'), countUp);
+    if (o.sfx && !instant()) (o.stars || []).forEach(function (r, k) { if (r.got) timers.push(setTimeout(function () { try { o.sfx(k); } catch (e) {} }, 250 + k * 350)); });
+    return h;
+  }
+  // o: {kicker, title, goal, stars:[{text}], notes?:[str], art?, theme?, playLabel?, onPlay, onBack, backLabel?}
+  function start(o) {
+    acts = { play: o.onPlay, back: o.onBack };
+    var html = '<div class="gxse-card" role="dialog" aria-modal="true" aria-label="' + esc(o.title) + '">' + banner(o, o.title, '') +
+      '<div class="gxse-body"><p class="gxse-goal"><b>Goal</b> ' + esc(o.goal) + '</p>' + (o.notes && o.notes.length ? '<ul class="gxse-notes">' + o.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="gxse-sub">Stars you can earn</p>' + starList(o.stars || [], 'start') + stripHtml(o.progress) + '</div>' +
+      '<div class="gxse-acts"><button type="button" class="gxse-go" data-se="play">' + esc(o.playLabel || 'Play') + '</button>' +
+      (o.onBack ? '<div class="gxse-row"><button type="button" class="gxse-b" data-se="back">' + esc(o.backLabel || 'Journey map') + '</button></div>' : '') + '</div></div>';
+    return mount(html, 'gxse-start', theme(o));
+  }
+  var GXSE = { next: next, rows: rows, strip: strip, result: result, start: start, close: close, isOpen: function () { return !!(host && !host.hidden); } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = GXSE; else root.GXSE = GXSE;
+})(this);
+
+</script>
+<script>
 // ---------- The Journey in the browser: map, stage card, coach strip, locked features, camp (perks), trophy room. Rules and data: journey.js ----------
 const JR={on:false,st:null,reg:0,sel:null,save:null,res:null,hints:0,camp:false};
 const JR_MAXREG=8;   // regions the map offers (all 8 are data-complete and simulated)
@@ -8601,7 +8836,7 @@ function jNext(){if(G.q)return 'Answer the question.';if(G.phase==='bid')return 
 // ---------- start a stage ----------
 function jPlay(id){const st=J_STAGES[id-1];if(!st||!jUnlocked(jS(),id))return;JR.on=true;JR.st=st;JR.res=null;JR.hints=jHints(jS());
   UI.fx.length=0;UI.fxSeen=0;resetScene();UI.modal=null;UI.overFor=null;UI.setup.np=st.np;
-  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
+  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();if(typeof GXSE!=='undefined'){UI.modal='jstart';refresh();jStartCard();return}UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
 // the start card of a stage (shown by goalHtml): why the scores do not start at 0, how points are made, when it ends
 function jStoryHtml(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),gift=(st.tw.gift||0)-(st.tw.cut||0),rn=riv.map(p=>esc(p.nm)+' '+p.coins).join(', ');
   const why=gift>0?`Hadiya lends you ${gift} coins for this trip: you start with ${me.coins}, against ${rn}.`:`You start with ${me.coins} coins, against ${rn}.`;
@@ -8637,6 +8872,29 @@ function jOverHtml(){const r=jFinish()||{stars:0,coins:0,m:{won:false}},st=JR.st
   return `<div class="mbox over jover" style="${jRegVars(st.region)}"><h2>${won?'Stage cleared!':r.m.won?'You won, but missed the goal':'Not this time'}</h2>${jStarsHtml(r.stars,'big')}<p class="jgoal">${esc(jGoalText(st))}</p>
    <p class="lede">+${r.coins} coins${r.chest?` · Region chest: +${r.chest.coins} coins and the ${esc(r.chest.skin[1])} board frame`:''}</p>${scoreTable()}
    <div class="acts">${won&&nx?`<button type="button" class="btn go" data-j="play" data-id="${nx.id}">Next stage</button>`:''}<button type="button" class="btn${won?'':' go'}" data-j="play" data-id="${st.id}">Retry</button><button type="button" class="btn" data-j="map">Map</button></div></div>`}
+
+// ---------- stage start / stage end: the shared card (shell/gx-stage-end.js) ----------
+const jStarDefs=st=>{const g=jGoalText(st).replace(/\.$/,'');return [{text:'Goal: '+g,want:g,how:'Reach the goal: '+g},{text:'Win by '+st.m2+'+',how:'Reach the goal and win by '+st.m2+'+ points'},{text:'Win by '+st.m3+'+',how:'Reach the goal and win by '+st.m3+'+ points'}]};
+function jStrip(st,nextId){const s=jS(),r=st.region,ids=J_STAGES.slice(r*J_PER,(r+1)*J_PER);
+  return {label:J_REGIONS[r].n+' · stage '+st.n+' of '+J_PER,i:st.n-1,nodes:ids.map(x=>({label:x.boss?'B':x.n,stars:s.stars[x.id]||0,state:x.id===st.id?'cur':x.id===nextId?'next':jUnlocked(s,x.id)?(s.stars[x.id]?'done':'open'):'lock'}))}}
+const jTheme=st=>{const R=J_REGIONS[st.region];return {art:'media/'+R.bg,theme:{acc:R.pal[2]}}};
+function jStartCard(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),nf=jNewFeature(st.id),gift=(st.tw.gift||0)-(st.tw.cut||0);
+  const notes=[(gift>0?'Hadiya lends you '+gift+' coins: ':'')+'you start with '+me.coins+' coins, against '+riv.map(p=>p.nm+' '+p.coins).join(', ')+'. Each coin left at the end is 1 point.'].concat(jTwistText(st).filter(t=>!/^You start (with \d+ extra|\d+ coins short)/.test(t)));
+  if(nf)notes.push('New: '+nf.t);if(jLocked('bid'))notes.push('Hadiya bids for turn order for you.');
+  GXSE.start(Object.assign(jTheme(st),{kicker:J_REGIONS[st.region].n,title:'Stage '+st.n+(st.boss?' · Boss':''),goal:jGoalText(st),notes,stars:GXSE.rows(jStarDefs(st)),progress:jStrip(st,null),
+    playLabel:'Start stage '+st.n,onPlay:()=>{UI.modal=null;render();schedule()},onBack:()=>{jExit();UI.modal='journey';render()}}))}
+function jLossHint(st,m){if(m.won)return 'You won but missed the goal: '+jGoalText(st)+' Stage '+(st.n+1>J_PER?'1 of the next region':st.n+1)+' opens when you reach it.';const s=jS();const cheap=J_PERKS.filter(p=>jTierOpen(s,p.tier)&&!s.owned.includes(p.id)).reduce((a,p)=>Math.min(a,p.cost),1e9);
+  if(s.coins>=cheap)return 'You have '+s.coins+' coins: buy a perk at the Camp (Journey map, Camp).';
+  if(m.margin>-10)return 'So close. Keep more coins: every coin left at the end is 1 point.';return 'End your moves on tiles you can claim: palms and palaces score extra at the end.'}
+function jEndCard(){const r=jFinish();if(!r||JR.card===r)return '';JR.card=r;const st=JR.st,m=r.m,met=r.stars>0;
+  const nx=GXSE.next(J_STAGES.map(x=>x.id),st.id-1,id=>id<=JR_MAXREG*J_PER&&jUnlocked(jS(),id),()=>'reach this stage\'s goal first.');
+  const ex=[r.stars>r.prev?'+'+(r.stars-r.prev)+' new star'+(r.stars-r.prev>1?'s':''):'',r.chest?'Region chest: +'+r.chest.coins+' coins and the '+r.chest.skin[1]+' board frame':''].filter(Boolean).join(' · ');
+  setTimeout(()=>GXSE.result(Object.assign(jTheme(st),{won:met,kicker:'Stage '+st.n+(st.boss?' · Boss':'')+' · '+J_REGIONS[st.region].n,stars:GXSE.rows(jStarDefs(st),[met,met&&m.margin>=st.m2,met&&m.margin>=st.m3]),
+    title:met?null:m.won?'Won, but missed the goal':null,score:'Your score '+m.score+' · '+(m.margin>=0?'ahead by '+m.margin:'behind by '+(-m.margin)),reward:[{n:r.coins,label:'coins'}],extra:ex,
+    progress:jStrip(st,met&&!nx.last&&!nx.locked?nx.id:null),next:nx,nextLabel:nx.id&&J_STAGES[nx.id-1].boss?'Face the boss':nx.id&&J_STAGES[nx.id-1].region!==st.region?'Next region':'Next stage',
+    lastText:'The Empty Throne is yours: the whole journey is complete.',hint:met?'':jLossHint(st,m),sfx:()=>{try{sfx('coins')}catch(e){}},
+    onNext:()=>{UI.modal=null;jPlay(nx.id)},onReplay:()=>{UI.modal=null;jPlay(st.id)},onRetry:()=>{UI.modal=null;jPlay(st.id)},onMap:()=>{jExit();UI.modal='journey';JR.reg=st.region;JR.sel=null;render()}})),0);
+  return ''}
 function jHomeHtml(){const s=jS();const nx=J_STAGES.find(x=>!s.stars[x.id])||J_STAGES[J_STAGES.length-1];
   return `<div class="acts big jhome"><button type="button" class="btn go big" data-j="play" data-id="${nx.id}">▶ ${jTotalStars(s)?'Continue the journey':'Start the journey'}</button><button type="button" class="btn" data-j="map">Journey map</button><button type="button" class="btn" data-j="classic">Classic game</button></div>`}
 function jSkin(){document.documentElement.dataset.jsk=jS().skin}
