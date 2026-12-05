@@ -278,7 +278,13 @@ svg{display:block}
 .wh-jopt:hover,.wh-jopt:focus-visible{background:#eef6e6;outline:3px solid var(--gold)}
 .wh-jnote{font-size:13px;color:#5b5140;margin:6px 0}
 .wh-jpt{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1}
+.wh-jpt{overflow:hidden}
+.wh-jpt-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .gxc-pt .wh-jpt{width:100%!important;height:100%!important}
+/* scenic backdrops for the story scene, the twist/rival card and the stage cards (a light shade keeps the parchment readable) */
+.gxc.gxc-scene-on{background:linear-gradient(rgba(10,14,10,.25),rgba(10,14,10,.55)),url(media/bg-scene.webp) center/cover,#1f3a2b}
+.gxc.gxc-boss-on{background:linear-gradient(rgba(10,14,10,.25),rgba(10,14,10,.55)),url(media/bg-twist.webp) center/cover,#1f3a2b}
+#gxse{background:linear-gradient(rgba(8,10,8,.35),rgba(8,10,8,.62)),var(--gxse-art,none) center/cover,#0b0912}
 .wh-jwin h3{margin:0 50px 6px 0;font-size:22px}
 .wh-jx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .wh-jbank{font-size:16px;font-weight:700;margin:4px 0}

@@ -5,10 +5,10 @@
    "stem": "a-401",
    "kind": "animal",
    "id": "401",
-   "w": 400,
-   "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-temple-cat.webp",
-   "subject": "temple cat"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-cheetah.webp",
+   "subject": "cheetah"
   },
   {
    "stem": "a-402",
@@ -25,8 +25,8 @@
    "id": "403",
    "w": 256,
    "h": 256,
-   "src": "games-src/free-library/vinegrave/idol-cat.webp",
-   "subject": "cat"
+   "src": "games-src/rc/art/beast-jaguar.webp",
+   "subject": "jaguar"
   },
   {
    "stem": "a-404",
@@ -43,8 +43,8 @@
    "id": "405",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/ranger.webp",
-   "subject": "ranger"
+   "src": "games-src/rc/art/beast-fox.webp",
+   "subject": "fox"
   },
   {
    "stem": "a-406",
@@ -52,8 +52,8 @@
    "id": "406",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/skygrif.webp",
-   "subject": "skygrif"
+   "src": "games-src/rc/art/beast-tiger.webp",
+   "subject": "tiger"
   },
   {
    "stem": "a-407",
@@ -61,8 +61,8 @@
    "id": "407",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/skygrif.webp",
-   "subject": "skygrif"
+   "src": "games-src/rc/art/beast-tiger.webp",
+   "subject": "tiger"
   },
   {
    "stem": "a-408",
@@ -88,8 +88,8 @@
    "id": "410",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/judge.webp",
-   "subject": "judge"
+   "src": "games-src/rc/art/beast-fox.webp",
+   "subject": "fox"
   },
   {
    "stem": "a-411",
@@ -104,37 +104,37 @@
    "stem": "a-412",
    "kind": "animal",
    "id": "412",
-   "w": 400,
-   "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-ash-jaguar.webp",
-   "subject": "ash jaguar"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-jaguar.webp",
+   "subject": "jaguar"
   },
   {
    "stem": "a-413",
    "kind": "animal",
    "id": "413",
-   "w": 400,
-   "h": 400,
-   "src": "games-src/free-library/vinegrave/guard-ash-jaguar.webp",
-   "subject": "ash jaguar"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-puma.webp",
+   "subject": "puma"
   },
   {
    "stem": "a-414",
    "kind": "animal",
    "id": "414",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/fool.webp",
-   "subject": "fool"
+   "w": 366,
+   "h": 512,
+   "src": "games-src/free-library/wildmark/card-fox-d.webp",
+   "subject": "card fox d"
   },
   {
    "stem": "a-415",
    "kind": "animal",
    "id": "415",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/fool.webp",
-   "subject": "fool"
+   "w": 366,
+   "h": 512,
+   "src": "games-src/free-library/wildmark/card-fox-d.webp",
+   "subject": "card fox d"
   },
   {
    "stem": "a-416",
@@ -151,8 +151,8 @@
    "id": "417",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/hound.webp",
-   "subject": "hound"
+   "src": "games-src/rc/art/beast-wild-dog.webp",
+   "subject": "wild dog"
   },
   {
    "stem": "a-418",
@@ -167,19 +167,19 @@
    "stem": "a-419",
    "kind": "animal",
    "id": "419",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/doctor.webp",
-   "subject": "doctor"
+   "w": 366,
+   "h": 512,
+   "src": "games-src/free-library/wildmark/card-fox-b.webp",
+   "subject": "card fox b"
   },
   {
    "stem": "a-420",
    "kind": "animal",
    "id": "420",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/hollowbough/art/judge.webp",
-   "subject": "judge"
+   "w": 366,
+   "h": 512,
+   "src": "games-src/free-library/wildmark/card-fox-c.webp",
+   "subject": "card fox c"
   },
   {
    "stem": "a-421",
@@ -214,8 +214,8 @@
    "id": "424",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/hound.webp",
-   "subject": "hound"
+   "src": "games-src/rc/art/beast-wild-dog.webp",
+   "subject": "wild dog"
   },
   {
    "stem": "a-425",
@@ -230,19 +230,19 @@
    "stem": "a-426",
    "kind": "animal",
    "id": "426",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-c.webp",
-   "subject": "bear c"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-tapir.webp",
+   "subject": "tapir"
   },
   {
    "stem": "a-427",
    "kind": "animal",
    "id": "427",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-c.webp",
-   "subject": "bear c"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-wild-pig.webp",
+   "subject": "wild pig"
   },
   {
    "stem": "a-428",
@@ -275,19 +275,19 @@
    "stem": "a-431",
    "kind": "animal",
    "id": "431",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-d.webp",
-   "subject": "bear d"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-tapir.webp",
+   "subject": "tapir"
   },
   {
    "stem": "a-432",
    "kind": "animal",
    "id": "432",
-   "w": 366,
-   "h": 512,
-   "src": "games-src/free-library/wildmark/card-bear-d.webp",
-   "subject": "bear d"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/rc/art/beast-wild-pig.webp",
+   "subject": "wild pig"
   },
   {
    "stem": "a-433",
@@ -349,8 +349,8 @@
    "id": "439",
    "w": 256,
    "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-goat-2.webp",
-   "subject": "goat 2"
+   "src": "games-src/rc/art/beast-goats.webp",
+   "subject": "goats"
   },
   {
    "stem": "a-440",
@@ -394,8 +394,8 @@
    "id": "444",
    "w": 256,
    "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-pas-goat-2.webp",
-   "subject": "goat 2"
+   "src": "games-src/rc/art/beast-chamois.webp",
+   "subject": "chamois"
   },
   {
    "stem": "a-445",
@@ -403,8 +403,8 @@
    "id": "445",
    "w": 256,
    "h": 256,
-   "src": "games/hollowbough/media/camp-quill.webp",
-   "subject": "camp quill"
+   "src": "games-src/hollowbough/art/wanderer.webp",
+   "subject": "wanderer"
   },
   {
    "stem": "a-446",
@@ -511,8 +511,8 @@
    "id": "457",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/wife.webp",
-   "subject": "wife"
+   "src": "games-src/rc/art/beast-gorilla.webp",
+   "subject": "gorilla"
   },
   {
    "stem": "a-458",
@@ -529,8 +529,8 @@
    "id": "459",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/wanderer.webp",
-   "subject": "wanderer"
+   "src": "games-src/hollowbough/art/peddler.webp",
+   "subject": "peddler"
   },
   {
    "stem": "a-460",
@@ -574,8 +574,8 @@
    "id": "464",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/hellmouse.webp",
-   "subject": "hellmouse"
+   "src": "games-src/rc/art/beast-gorilla.webp",
+   "subject": "gorilla"
   },
   {
    "stem": "a-465",
@@ -583,8 +583,8 @@
    "id": "465",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/imp.webp",
-   "subject": "imp"
+   "src": "games-src/hollowbough/art/teacher.webp",
+   "subject": "teacher"
   },
   {
    "stem": "a-466",
@@ -592,8 +592,8 @@
    "id": "466",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/imp.webp",
-   "subject": "imp"
+   "src": "games-src/hollowbough/art/monk.webp",
+   "subject": "monk"
   },
   {
    "stem": "a-467",
@@ -601,8 +601,8 @@
    "id": "467",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/pixie.webp",
-   "subject": "pixie"
+   "src": "games-src/hollowbough/art/historian.webp",
+   "subject": "historian"
   },
   {
    "stem": "a-468",
@@ -610,8 +610,8 @@
    "id": "468",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/pixie.webp",
-   "subject": "pixie"
+   "src": "games-src/hollowbough/art/innkeeper.webp",
+   "subject": "innkeeper"
   },
   {
    "stem": "a-469",
@@ -619,8 +619,8 @@
    "id": "469",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/wyrm.webp",
-   "subject": "wyrm"
+   "src": "games-src/rc/art/beast-alligator.webp",
+   "subject": "alligator"
   },
   {
    "stem": "a-470",
@@ -662,19 +662,19 @@
    "stem": "a-474",
    "kind": "animal",
    "id": "474",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/leech.webp",
-   "subject": "leech"
+   "w": 400,
+   "h": 300,
+   "src": "games-src/free-library/vinegrave/site-snake-ford.webp",
+   "subject": "site snake ford"
   },
   {
    "stem": "a-475",
    "kind": "animal",
    "id": "475",
-   "w": 256,
-   "h": 256,
-   "src": "games/doorkick-dungeon/cards/leech.webp",
-   "subject": "leech"
+   "w": 400,
+   "h": 300,
+   "src": "games-src/free-library/vinegrave/site-snake-ford.webp",
+   "subject": "site snake ford"
   },
   {
    "stem": "a-476",
@@ -709,8 +709,8 @@
    "id": "479",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/slobber.webp",
-   "subject": "slobber"
+   "src": "games-src/rc/art/beast-alligator.webp",
+   "subject": "alligator"
   },
   {
    "stem": "a-480",
@@ -736,8 +736,8 @@
    "id": "482",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/barge_toad.webp",
-   "subject": "barge toad"
+   "src": "games-src/rc/art/beast-boa.webp",
+   "subject": "boa"
   },
   {
    "stem": "a-483",
@@ -745,8 +745,8 @@
    "id": "483",
    "w": 256,
    "h": 256,
-   "src": "games-src/hollowbough/art/barge_toad.webp",
-   "subject": "barge toad"
+   "src": "games-src/rc/art/beast-boa.webp",
+   "subject": "boa"
   },
   {
    "stem": "a-484",
@@ -781,8 +781,8 @@
    "id": "487",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/tentacles.webp",
-   "subject": "tentacles"
+   "src": "games-src/free-library/vinegrave/idol-snake.webp",
+   "subject": "idol snake"
   },
   {
    "stem": "a-488",
@@ -790,8 +790,8 @@
    "id": "488",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/slugs.webp",
-   "subject": "slugs"
+   "src": "games-src/rc/art/beast-iguana.webp",
+   "subject": "iguana"
   },
   {
    "stem": "a-489",
@@ -808,26 +808,26 @@
    "id": "490",
    "w": 256,
    "h": 256,
-   "src": "games/doorkick-dungeon/cards/slugs.webp",
-   "subject": "slugs"
+   "src": "games-src/rc/art/beast-iguana.webp",
+   "subject": "iguana"
   },
   {
    "stem": "a-491",
    "kind": "animal",
    "id": "491",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/enemy-mire-slug.webp",
-   "subject": "mire slug"
+   "w": 256,
+   "h": 256,
+   "src": "games/doorkick-dungeon/cards/wyrm.webp",
+   "subject": "wyrm"
   },
   {
    "stem": "a-492",
    "kind": "animal",
    "id": "492",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/emberclimb/enemy-mire-slug.webp",
-   "subject": "mire slug"
+   "w": 256,
+   "h": 256,
+   "src": "games-src/free-library/vinegrave/idol-snake.webp",
+   "subject": "idol snake"
   },
   {
    "stem": "a-493",
@@ -2592,6 +2592,123 @@
    "h": 96,
    "src": "games-src/free-library/vale-of-banners/icon-workers.webp",
    "subject": "icon workers"
+  },
+  {
+   "stem": "pt-guide",
+   "kind": "portrait",
+   "id": "pt-guide",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/perch-and-plume/portrait-you.webp",
+   "subject": "Warden Ada"
+  },
+  {
+   "stem": "pt-rival",
+   "kind": "portrait",
+   "id": "pt-rival",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/perch-and-plume/portrait-tobias.webp",
+   "subject": "Juniper"
+  },
+  {
+   "stem": "pt-pip",
+   "kind": "portrait",
+   "id": "pt-pip",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/perch-and-plume/portrait-pip.webp",
+   "subject": "Pip"
+  },
+  {
+   "stem": "pt-marrow",
+   "kind": "portrait",
+   "id": "pt-marrow",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-sallow.webp",
+   "subject": "Doctor Marrow"
+  },
+  {
+   "stem": "pt-quill",
+   "kind": "portrait",
+   "id": "pt-quill",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-vane.webp",
+   "subject": "Chair Quill"
+  },
+  {
+   "stem": "pt-fenn",
+   "kind": "portrait",
+   "id": "pt-fenn",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-quell.webp",
+   "subject": "Mr Fenn"
+  },
+  {
+   "stem": "pt-lark",
+   "kind": "portrait",
+   "id": "pt-lark",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-mira.webp",
+   "subject": "Professor Lark"
+  },
+  {
+   "stem": "pt-sorrel",
+   "kind": "portrait",
+   "id": "pt-sorrel",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-warden.webp",
+   "subject": "Captain Sorrel"
+  },
+  {
+   "stem": "pt-ferris",
+   "kind": "portrait",
+   "id": "pt-ferris",
+   "w": 384,
+   "h": 384,
+   "src": "games-src/free-library/vinegrave/portrait-pell.webp",
+   "subject": "Ferris"
+  },
+  {
+   "stem": "bg-scene",
+   "kind": "backdrop",
+   "id": "bg-scene",
+   "w": 1280,
+   "h": 720,
+   "src": "games-src/free-library/perch-and-plume/bg-map.webp",
+   "subject": "woodland brook"
+  },
+  {
+   "stem": "bg-twist",
+   "kind": "backdrop",
+   "id": "bg-twist",
+   "w": 1280,
+   "h": 720,
+   "src": "games-src/free-library/wildmark/title-bg.webp",
+   "subject": "mountain pass"
+  },
+  {
+   "stem": "bg-start",
+   "kind": "backdrop",
+   "id": "bg-start",
+   "w": 720,
+   "h": 1280,
+   "src": "games-src/free-library/perch-and-plume/bg-title.webp",
+   "subject": "river in autumn"
+  },
+  {
+   "stem": "bg-result",
+   "kind": "backdrop",
+   "id": "bg-result",
+   "w": 720,
+   "h": 1280,
+   "src": "games-src/free-library/perch-and-plume/bg-result.webp",
+   "subject": "harvest valley"
   }
  ]
 }

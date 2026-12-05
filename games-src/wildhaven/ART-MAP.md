@@ -11,60 +11,60 @@ Every picture is reused repo art (resized, webp). Ids are research ids; subject 
 - universities 3 of 3 have a picture
 - partner zoos 5 of 5 have a picture
 - max share 2 (limit 2); 0 placeholders
-- ui/icons/buildings/actions 40 of 40 have a picture
+- ui/icons/buildings/actions 53 of 53 have a picture
 - action cards 5 of 5 have art
-- media 288 files, 5.0 MB (limit 25); 0 unlisted files in media
-- source folders used: 16
+- media 301 files, 5.6 MB (limit 25); 0 unlisted files in media
+- source folders used: 17
 
 ## Animals (a-<id>)
 
 | id | stem | source | subject |
 |---|---|---|---|
-| 401 | a-401 | games-src/free-library/vinegrave/guard-temple-cat.webp | temple cat |
+| 401 | a-401 | games-src/rc/art/beast-cheetah.webp | cheetah |
 | 402 | a-402 | games-src/free-library/vinegrave/guard-temple-cat.webp | temple cat |
-| 403 | a-403 | games-src/free-library/vinegrave/idol-cat.webp | cat |
+| 403 | a-403 | games-src/rc/art/beast-jaguar.webp | jaguar |
 | 404 | a-404 | games-src/free-library/vinegrave/idol-cat.webp | cat |
-| 405 | a-405 | games-src/hollowbough/art/ranger.webp | ranger |
-| 406 | a-406 | games/doorkick-dungeon/cards/skygrif.webp | skygrif |
-| 407 | a-407 | games/doorkick-dungeon/cards/skygrif.webp | skygrif |
+| 405 | a-405 | games-src/rc/art/beast-fox.webp | fox |
+| 406 | a-406 | games-src/rc/art/beast-tiger.webp | tiger |
+| 407 | a-407 | games-src/rc/art/beast-tiger.webp | tiger |
 | 408 | a-408 | games-src/free-library/wildmark/card-bear-a.webp | bear a |
 | 409 | a-409 | games-src/free-library/wildmark/card-bear-a.webp | bear a |
-| 410 | a-410 | games-src/hollowbough/art/judge.webp | judge |
+| 410 | a-410 | games-src/rc/art/beast-fox.webp | fox |
 | 411 | a-411 | games-src/free-library/wildmark/card-bear-b.webp | bear b |
-| 412 | a-412 | games-src/free-library/vinegrave/guard-ash-jaguar.webp | ash jaguar |
-| 413 | a-413 | games-src/free-library/vinegrave/guard-ash-jaguar.webp | ash jaguar |
-| 414 | a-414 | games-src/hollowbough/art/fool.webp | fool |
-| 415 | a-415 | games-src/hollowbough/art/fool.webp | fool |
+| 412 | a-412 | games-src/rc/art/beast-jaguar.webp | jaguar |
+| 413 | a-413 | games-src/rc/art/beast-puma.webp | puma |
+| 414 | a-414 | games-src/free-library/wildmark/card-fox-d.webp | card fox d |
+| 415 | a-415 | games-src/free-library/wildmark/card-fox-d.webp | card fox d |
 | 416 | a-416 | games-src/free-library/wildmark/card-bear-b.webp | bear b |
-| 417 | a-417 | games/doorkick-dungeon/cards/hound.webp | hound |
+| 417 | a-417 | games-src/rc/art/beast-wild-dog.webp | wild dog |
 | 418 | a-418 | games-src/free-library/wildmark/card-fox-a.webp | fox a |
-| 419 | a-419 | games-src/hollowbough/art/doctor.webp | doctor |
-| 420 | a-420 | games-src/hollowbough/art/judge.webp | judge |
+| 419 | a-419 | games-src/free-library/wildmark/card-fox-b.webp | card fox b |
+| 420 | a-420 | games-src/free-library/wildmark/card-fox-c.webp | card fox c |
 | 421 | a-421 | games-src/free-library/wildmark/card-salmon-a.webp | salmon a |
 | 422 | a-422 | games-src/free-library/wildmark/card-salmon-a.webp | salmon a |
 | 423 | a-423 | games-src/free-library/wildmark/card-salmon-b.webp | salmon b |
-| 424 | a-424 | games/doorkick-dungeon/cards/hound.webp | hound |
+| 424 | a-424 | games-src/rc/art/beast-wild-dog.webp | wild dog |
 | 425 | a-425 | games/doorkick-dungeon/cards/hellmouse.webp | hellmouse |
-| 426 | a-426 | games-src/free-library/wildmark/card-bear-c.webp | bear c |
-| 427 | a-427 | games-src/free-library/wildmark/card-bear-c.webp | bear c |
+| 426 | a-426 | games-src/rc/art/beast-tapir.webp | tapir |
+| 427 | a-427 | games-src/rc/art/beast-wild-pig.webp | wild pig |
 | 428 | a-428 | games-src/free-library/wildmark/card-elk-a.webp | elk a |
 | 429 | a-429 | games-src/free-library/twin-thrones/a1-pony-pen.webp | pony pen |
 | 430 | a-430 | games-src/free-library/vale-of-banners/tile-pas-pig-2.webp | pig 2 |
-| 431 | a-431 | games-src/free-library/wildmark/card-bear-d.webp | bear d |
-| 432 | a-432 | games-src/free-library/wildmark/card-bear-d.webp | bear d |
+| 431 | a-431 | games-src/rc/art/beast-tapir.webp | tapir |
+| 432 | a-432 | games-src/rc/art/beast-wild-pig.webp | wild pig |
 | 433 | a-433 | games-src/free-library/wildmark/tok-bear.webp | bear |
 | 434 | a-434 | games/hollowbough/media/camp-hazel.webp | camp hazel |
 | 435 | a-435 | games-src/free-library/vale-of-banners/tile-pas-pig-2.webp | pig 2 |
 | 436 | a-436 | games-src/free-library/wildmark/card-elk-a.webp | elk a |
 | 437 | a-437 | games-src/free-library/wildmark/card-elk-b.webp | elk b |
 | 438 | a-438 | games-src/free-library/wildmark/card-elk-b.webp | elk b |
-| 439 | a-439 | games-src/free-library/vale-of-banners/tile-pas-goat-2.webp | goat 2 |
+| 439 | a-439 | games-src/rc/art/beast-goats.webp | goats |
 | 440 | a-440 | games-src/free-library/vale-of-banners/tile-pas-pig-3.webp | pig 3 |
 | 441 | a-441 | games-src/free-library/wildmark/card-elk-c.webp | elk c |
 | 442 | a-442 | games-src/free-library/wildmark/card-elk-c.webp | elk c |
 | 443 | a-443 | games-src/free-library/wildmark/card-elk-d.webp | elk d |
-| 444 | a-444 | games-src/free-library/vale-of-banners/tile-pas-goat-2.webp | goat 2 |
-| 445 | a-445 | games/hollowbough/media/camp-quill.webp | camp quill |
+| 444 | a-444 | games-src/rc/art/beast-chamois.webp | chamois |
+| 445 | a-445 | games-src/hollowbough/art/wanderer.webp | wanderer |
 | 446 | a-446 | games-src/free-library/perch-and-plume/bonus-angler.webp | bonus angler |
 | 447 | a-447 | games-src/free-library/twin-thrones/a1-pony-pen.webp | pony pen |
 | 448 | a-448 | games-src/free-library/wildmark/tok-bear.webp | bear |
@@ -76,42 +76,42 @@ Every picture is reused repo art (resized, webp). Ids are research ids; subject 
 | 454 | a-454 | games-src/free-library/vinegrave/idol-ape.webp | ape |
 | 455 | a-455 | games/hollowbough/media/camp-hazel.webp | camp hazel |
 | 456 | a-456 | games-src/hollowbough/art/wife.webp | wife |
-| 457 | a-457 | games-src/hollowbough/art/wife.webp | wife |
+| 457 | a-457 | games-src/rc/art/beast-gorilla.webp | gorilla |
 | 458 | a-458 | games-src/hollowbough/art/wanderer.webp | wanderer |
-| 459 | a-459 | games-src/hollowbough/art/wanderer.webp | wanderer |
+| 459 | a-459 | games-src/hollowbough/art/peddler.webp | peddler |
 | 460 | a-460 | games-src/hollowbough/art/shepherd.webp | shepherd |
 | 461 | a-461 | games-src/hollowbough/art/shepherd.webp | shepherd |
 | 462 | a-462 | games-src/hollowbough/art/husband.webp | husband |
 | 463 | a-463 | games-src/hollowbough/art/husband.webp | husband |
-| 464 | a-464 | games/doorkick-dungeon/cards/hellmouse.webp | hellmouse |
-| 465 | a-465 | games/doorkick-dungeon/cards/imp.webp | imp |
-| 466 | a-466 | games/doorkick-dungeon/cards/imp.webp | imp |
-| 467 | a-467 | games/doorkick-dungeon/cards/pixie.webp | pixie |
-| 468 | a-468 | games/doorkick-dungeon/cards/pixie.webp | pixie |
-| 469 | a-469 | games/doorkick-dungeon/cards/wyrm.webp | wyrm |
+| 464 | a-464 | games-src/rc/art/beast-gorilla.webp | gorilla |
+| 465 | a-465 | games-src/hollowbough/art/teacher.webp | teacher |
+| 466 | a-466 | games-src/hollowbough/art/monk.webp | monk |
+| 467 | a-467 | games-src/hollowbough/art/historian.webp | historian |
+| 468 | a-468 | games-src/hollowbough/art/innkeeper.webp | innkeeper |
+| 469 | a-469 | games-src/rc/art/beast-alligator.webp | alligator |
 | 470 | a-470 | games/doorkick-dungeon/cards/wyrm.webp | wyrm |
 | 471 | a-471 | games-src/free-library/vinegrave/card-tide-shell.webp | tide shell |
 | 472 | a-472 | games/doorkick-dungeon/cards/lizards.webp | lizards |
 | 473 | a-473 | games/doorkick-dungeon/cards/lizards.webp | lizards |
-| 474 | a-474 | games/doorkick-dungeon/cards/leech.webp | leech |
-| 475 | a-475 | games/doorkick-dungeon/cards/leech.webp | leech |
+| 474 | a-474 | games-src/free-library/vinegrave/site-snake-ford.webp | site snake ford |
+| 475 | a-475 | games-src/free-library/vinegrave/site-snake-ford.webp | site snake ford |
 | 476 | a-476 | games/doorkick-dungeon/cards/toads.webp | toads |
 | 477 | a-477 | games/doorkick-dungeon/cards/slobber.webp | slobber |
 | 478 | a-478 | games/doorkick-dungeon/cards/toads.webp | toads |
-| 479 | a-479 | games/doorkick-dungeon/cards/slobber.webp | slobber |
+| 479 | a-479 | games-src/rc/art/beast-alligator.webp | alligator |
 | 480 | a-480 | games-src/free-library/emberclimb/enemy-mire-behemoth.webp | mire behemoth |
 | 481 | a-481 | games-src/free-library/vinegrave/card-tide-shell.webp | tide shell |
-| 482 | a-482 | games-src/hollowbough/art/barge_toad.webp | barge toad |
-| 483 | a-483 | games-src/hollowbough/art/barge_toad.webp | barge toad |
+| 482 | a-482 | games-src/rc/art/beast-boa.webp | boa |
+| 483 | a-483 | games-src/rc/art/beast-boa.webp | boa |
 | 484 | a-484 | games-src/free-library/vinegrave/card-jade-frog.webp | jade frog |
 | 485 | a-485 | games-src/free-library/vinegrave/card-jade-frog.webp | jade frog |
 | 486 | a-486 | games/doorkick-dungeon/cards/tentacles.webp | tentacles |
-| 487 | a-487 | games/doorkick-dungeon/cards/tentacles.webp | tentacles |
-| 488 | a-488 | games/doorkick-dungeon/cards/slugs.webp | slugs |
+| 487 | a-487 | games-src/free-library/vinegrave/idol-snake.webp | idol snake |
+| 488 | a-488 | games-src/rc/art/beast-iguana.webp | iguana |
 | 489 | a-489 | games-src/free-library/emberclimb/enemy-mire-behemoth.webp | mire behemoth |
-| 490 | a-490 | games/doorkick-dungeon/cards/slugs.webp | slugs |
-| 491 | a-491 | games-src/free-library/emberclimb/enemy-mire-slug.webp | mire slug |
-| 492 | a-492 | games-src/free-library/emberclimb/enemy-mire-slug.webp | mire slug |
+| 490 | a-490 | games-src/rc/art/beast-iguana.webp | iguana |
+| 491 | a-491 | games/doorkick-dungeon/cards/wyrm.webp | wyrm |
+| 492 | a-492 | games-src/free-library/vinegrave/idol-snake.webp | idol snake |
 | 493 | a-493 | games-src/free-library/emberclimb/enemy-rust-tick.webp | rust tick |
 | 494 | a-494 | games-src/free-library/perch-and-plume/bird-slate-crane.webp | slate crane |
 | 495 | a-495 | games-src/free-library/perch-and-plume/bird-larch-harrier.webp | larch harrier |
@@ -354,6 +354,29 @@ Every picture is reused repo art (resized, webp). Ids are research ids; subject 
 | ui-barn | ui-barn | games-src/free-library/vale-of-banners/tile-bld-inn.webp | tile bld inn |
 | ui-mill | ui-mill | games-src/free-library/vale-of-banners/tile-bld-store.webp | tile bld store |
 
+## Story cast portraits (pt-<cast id>)
+
+| id | stem | source | subject |
+|---|---|---|---|
+| pt-guide | pt-guide | games-src/free-library/perch-and-plume/portrait-you.webp | Warden Ada |
+| pt-rival | pt-rival | games-src/free-library/perch-and-plume/portrait-tobias.webp | Juniper |
+| pt-pip | pt-pip | games-src/free-library/perch-and-plume/portrait-pip.webp | Pip |
+| pt-marrow | pt-marrow | games-src/free-library/vinegrave/portrait-sallow.webp | Doctor Marrow |
+| pt-quill | pt-quill | games-src/free-library/vinegrave/portrait-vane.webp | Chair Quill |
+| pt-fenn | pt-fenn | games-src/free-library/vinegrave/portrait-quell.webp | Mr Fenn |
+| pt-lark | pt-lark | games-src/free-library/vinegrave/portrait-mira.webp | Professor Lark |
+| pt-sorrel | pt-sorrel | games-src/free-library/vinegrave/portrait-warden.webp | Captain Sorrel |
+| pt-ferris | pt-ferris | games-src/free-library/vinegrave/portrait-pell.webp | Ferris |
+
+## Story backdrops (bg-*)
+
+| id | stem | source | subject |
+|---|---|---|---|
+| bg-scene | bg-scene | games-src/free-library/perch-and-plume/bg-map.webp | woodland brook |
+| bg-twist | bg-twist | games-src/free-library/wildmark/title-bg.webp | mountain pass |
+| bg-start | bg-start | games-src/free-library/perch-and-plume/bg-title.webp | river in autumn |
+| bg-result | bg-result | games-src/free-library/perch-and-plume/bg-result.webp | harvest valley |
+
 ## Source folders
 
 - games-src/free-library/deep-signal
@@ -366,6 +389,7 @@ Every picture is reused repo art (resized, webp). Ids are research ids; subject 
 - games-src/free-library/vinegrave
 - games-src/free-library/wildmark
 - games-src/hollowbough/art
+- games-src/rc/art
 - games-src/wickdeep/art/cards
 - games-src/wickdeep/art/dk
 - games-src/wickdeep/art/map

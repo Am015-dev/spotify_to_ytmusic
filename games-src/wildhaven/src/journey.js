@@ -13,10 +13,31 @@ var WHJ = (function () {
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') { S = { flags: o.flags || {}, perks: o.perks || {}, spent: o.spent || 0, jend: !!o.jend }; } } catch (e) { } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
   function cast(who) { return (window.CAMPAIGN && CAMPAIGN.cast && CAMPAIGN.cast[who]) || { name: who || '', color: '#3f8f4e' }; }
+  function pic(stem) { return window.WHART ? WHART.url(stem) : null; }
+  // the cast key whose picture to draw: who itself, else the cast entry with the same name, else the cast of the chapter whose opponent has that name
+  function ptId(who, c) {
+    var K = (window.CAMPAIGN && CAMPAIGN.cast) || {}, k, name = c && c.name, op;
+    if (who && K[who]) return who;
+    if (name) for (k in K) if (K[k] && K[k].name === name) return k;
+    if (name && D) { op = D.chapters.filter(function (x) { return x.opponent && x.opponent.name === name && x.opponent.cast; })[0]; if (op) return op.opponent.cast; }
+    if (who === 'opponent' && c && c.opponent && c.opponent.cast) return c.opponent.cast;
+    return null;
+  }
+  // the initials circle: only when no picture exists
+  function initials(d, c, size) {
+    d.style.width = d.style.height = size + 'px'; d.style.background = 'linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),' + (c.color || '#3f8f4e'); d.style.backgroundColor = c.color || '#3f8f4e'; d.style.fontSize = Math.max(12, Math.round(size * 0.38)) + 'px';
+    d.textContent = String(c.name || '?').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    return d;
+  }
   function portrait(who, size, c) {
     c = c && c.name ? c : cast(who);
-    var d = el('div', 'wh-jpt'); d.style.width = d.style.height = size + 'px'; d.style.background = 'linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),' + (c.color || '#3f8f4e'); d.style.backgroundColor = c.color || '#3f8f4e'; d.style.fontSize = Math.max(12, Math.round(size * 0.38)) + 'px';
-    d.textContent = String(c.name || '?').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    var d = el('div', 'wh-jpt'); d.style.width = d.style.height = size + 'px';
+    var id = ptId(who, c), src = id ? pic('pt-' + id) : null;
+    if (!src) return initials(d, c, size);
+    d.style.background = 'none'; d.style.backgroundColor = 'transparent';
+    var im = el('img', 'wh-jpt-img'); im.alt = ''; im.src = src;
+    im.onerror = function () { if (im.parentNode) im.parentNode.removeChild(im); initials(d, c, size); };
+    d.appendChild(im);
     return d;
   }
   // ---------------------------------------------------------------- data for the kit (a copy: WH_SCEN reads window.CAMPAIGN as it is)
@@ -49,6 +70,47 @@ var WHJ = (function () {
   function prog() { try { return GXC.progress(); } catch (e) { return { ch: {} }; } }
   function earned() { var p = prog().ch || {}, n = 0; for (var k in p) n += p[k].stars || 0; return n; }
   function idx(id) { for (var i = 0; i < D.chapters.length; i++) if (D.chapters[i].id === id) return i; return -1; }
+  // distinct labels: scenario sNN -> 'Scenario N' (no leading zero), lesson lN -> 'Lesson N' (disc 'LN'). Other chapters keep their text.
+  function lbl(c) {
+    var L = c && c.lesson && /^l(\d+)$/.exec(c.lesson), m = c && /^s(\d+)$/.exec(c.id);
+    if (L) return { disc: 'L' + parseInt(L[1], 10), word: 'Lesson ' + parseInt(L[1], 10) };
+    if (m) { var n = String(parseInt(m[1], 10)); return { disc: n, word: 'Scenario ' + n }; }
+    return null;
+  }
+  // rewrite every 'Chapter K' / 'chapter K' (K = 1-based index into D.chapters, the same order the map draws) in a string
+  function relabel(s) {
+    if (typeof s !== 'string' || !D) return s;
+    return s.replace(/\b(Chapter|chapter) (\d+)\b/g, function (m, w, k) {
+      var l = lbl(D.chapters[parseInt(k, 10) - 1]);
+      if (!l) return m;
+      return w === 'Chapter' ? l.word : l.word.charAt(0).toLowerCase() + l.word.slice(1);
+    });
+  }
+  // the map: nodes are drawn in D.chapters order (shell/gx-campaign.js GXC.open), so node i is chapter i
+  function labelMap() {
+    if (!D) return;
+    var nodes = document.querySelectorAll('.gxc-node');
+    for (var i = 0; i < nodes.length && i < D.chapters.length; i++) {
+      var n = nodes[i], l = lbl(D.chapters[i]);
+      if (n.getAttribute('aria-label')) n.setAttribute('aria-label', relabel(n.getAttribute('aria-label')));
+      if (!l) continue;
+      var t = n.querySelector('.gxc-disc'), first = t && t.firstChild;
+      if (first && first.nodeType === 3) first.nodeValue = l.disc;
+    }
+  }
+  // the chapter sheet (tap on a node): header 'Act 1 · Chapter 4' becomes 'Act 1 · Scenario 4'
+  function labelSheet() {
+    var sm = document.querySelector('.gxc-sheet .gxc-sh-t small');
+    if (sm) sm.textContent = relabel(sm.textContent);
+  }
+  // GXSE cards (start / result): kicker and play label rewrite 'Chapter K'
+  function wrapGXSE() {
+    var G = window.GXSE; if (!G || G.__wh) return; G.__wh = true;
+    var rw = function (o) { var c = {}; for (var k in o) c[k] = o[k]; ['kicker', 'playLabel', 'title'].forEach(function (f) { if (typeof c[f] === 'string') c[f] = relabel(c[f]); }); return c; };
+    var st0 = G.start, rs0 = G.result;
+    G.start = function (o) { return st0.call(G, rw(o)); };
+    G.result = function (o) { return rs0.call(G, rw(o)); };
+  }
   // ---------------------------------------------------------------- start / goal / finish
   function start(def) {
     LAST = { won: false, got: [false, false, false] }; ENDED = false; CUR = def;
@@ -163,7 +225,7 @@ var WHJ = (function () {
   function journeyEnd() {
     var p = prog().ch || {}, bosses = D.chapters.filter(function (c) { return c.boss; }), beaten = bosses.filter(function (c) { return p[c.id] && p[c.id].beaten; }).length;
     var total = D.chapters.length * 3, E = earned();
-    GXSE.result({ won: true, noun: 'Journey', kicker: 'The Wildhaven Journey', title: 'Journey complete', sub: 'Juniper shakes your hand: Wildhaven is the finest park on the river.', art: WHART.url('ui-map'), theme: { acc: '#e0a93b' },
+    GXSE.result({ won: true, noun: 'Journey', kicker: 'The Wildhaven Journey', title: 'Journey complete', sub: 'Juniper shakes your hand: Wildhaven is the finest park on the river.', art: WHART.url('bg-result') || WHART.url('ui-map'), theme: { acc: '#e0a93b' },
       stars: GXSE.rows([{ text: 'All 6 acts done' }, { text: 'All ' + bosses.length + ' bosses beaten', how: 'Beat every boss (' + beaten + ' of ' + bosses.length + ')' }, { text: 'Most stars', how: 'Earn 80% of all stars' }], [true, beaten === bosses.length, E >= 0.8 * total]),
       score: 'Stars: ' + E + ' of ' + total, extra: 'Title: Wildhaven Champion', next: { last: true }, lastText: 'You finished the Wildhaven Journey.', mapLabel: 'Journey map',
       onMap: function () { api.mapBack(); }, onReplay: function () { api.mapBack(); } });
@@ -176,7 +238,8 @@ var WHJ = (function () {
     if (!window.GXC || !window.WH_SCEN || !window.WHP || !window.CAMPAIGN) return;
     load(); D = build();
     var art = window.WHART && WHART.url('ui-map');
-    GXC.init({ game: 'wildhaven', data: D, stageCard: true, cardTheme: { acc: '#e0a93b' }, startArt: art, endArt: { win: art, lose: art },
+    var bgStart = WHART.url('bg-start'), bgResult = WHART.url('bg-result'), bgTwist = WHART.url('bg-twist');
+    GXC.init({ game: 'wildhaven', data: D, stageCard: true, cardTheme: { acc: '#e0a93b' }, startArt: bgStart, endArt: { win: bgResult, lose: bgTwist },
       startChapter: function (d) { api.start(d); }, isWon: function () { return !!LAST.won; },
       metrics: function () { return { won: LAST.won, s0: LAST.got[0], s1: LAST.got[1], s2: LAST.got[2] }; },
       portrait: function (who, size, c) { return portrait(who, size, c); },
@@ -189,8 +252,10 @@ var WHJ = (function () {
       if (S.jend) { S.jend = false; save(); return api.journeyEnd(); }
       var r = open0.apply(GXC, arguments);
       try { document.querySelectorAll('.gxc-lock').forEach(function (l) { l.innerHTML = PAD; }); } catch (e) { }
+      try { labelMap(); var ov = document.querySelector('.gxc'); if (ov && !ov.__whl) { ov.__whl = true; ov.addEventListener('click', function () { setTimeout(labelSheet, 0); }, true); } } catch (e) { }
       return r;
     };
+    wrapGXSE();
     var boss0 = GXC.bossCard;
     GXC.bossCard = function () { var r = boss0.apply(GXC, arguments); try { var g = $('.gxc-boss .gxc-btn.go'); if (g) g.textContent = 'Start'; } catch (e) { } return r; };
     var play0 = GXC.play;

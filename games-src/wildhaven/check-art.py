@@ -59,8 +59,9 @@ def main():
              '## Proof', ''] + ['- ' + l for l in lines] + ['']
         names = {'animal': 'Animals (a-<id>)', 'sponsor': 'Sponsors (s-<id>)', 'project': 'Conservation projects (p-<id>)',
                  'final': 'Final scoring (f-<id>)', 'university': 'Universities (u-<id>)', 'partner_zoo': 'Partner zoos (z-<id>)',
-                 'action': 'Action cards', 'ui': 'UI', 'icon': 'Icons', 'building': 'Buildings'}
-        for k in ['animal', 'sponsor', 'project', 'final', 'university', 'partner_zoo', 'action', 'ui', 'icon', 'building']:
+                 'action': 'Action cards', 'ui': 'UI', 'icon': 'Icons', 'building': 'Buildings',
+                 'portrait': 'Story cast portraits (pt-<cast id>)', 'backdrop': 'Story backdrops (bg-*)'}
+        for k in ['animal', 'sponsor', 'project', 'final', 'university', 'partner_zoo', 'action', 'ui', 'icon', 'building', 'portrait', 'backdrop']:
             o += ['## ' + names[k], '', '| id | stem | source | subject |', '|---|---|---|---|']
             for it in items:
                 if it['kind'] == k: o.append(f"| {it['id']} | {it['stem']} | {it['src']} | {it['subject']} |")

@@ -56,6 +56,8 @@ All pictures are reused repo art, resized to 512 px or less (webp). Per source f
 - `games-src/free-library/deep-signal` (coral and tide plates, one icon): Haeckel plates (public domain); icon glyph is game-icons.net, CC BY 3.0 (Lorc, Delapouite).
 - `games-src/free-library/redline-rally` (one icon): game-icons.net, CC BY 3.0 (credit required: "Icons by Lorc, Delapouite, Skoll, Sbed, darkzaitzev, game-icons.net, CC BY 3.0").
 - `games/doorkick-dungeon/cards`, `games/doorkick-dungeon/media`, `games-src/wickdeep/art/cards`, `games-src/wickdeep/art/dk`, `games-src/wickdeep/art/map`: the owner's own Doorkick Dungeon art (made for this repo, not third-party); Kenney Tiny Dungeon (CC0) is not used.
+- `games-src/rc/art` (beast paintings: tiger, cheetah, jaguar, puma, fox, wild dog, tapir, wild pig, chamois, goats, gorilla, alligator, boa, iguana): the owner's own Shipwreck Isle art (made for this repo, not third-party).
+- Story cast portraits `pt-*` (Met Open Access CC0 paintings from `free-library/perch-and-plume` metp_w/metp_y and `free-library/vinegrave` portrait-*) and story backdrops `bg-*` (NGA Open Data CC0 landscapes: Whittredge, Doughty, Inness, Cole) from the same CC0 folders.
 - FLAGGED: `games-src/hollowbough/art` and `games/hollowbough/media` (woodland animal folk, forest scenes, buildings): no licence or credit file in either folder, provenance not recorded. Treated as the owner's own game art; confirm before the $5 release, otherwise swap those slots (about 60 pictures: sponsors, conservation projects, final scoring, a few animals).
 - NOT used: `games-src/free-library/wildmark` temp-art duplicates, `games/sunglaze` (no licence file), `games-src/wildmark/temp-art`.
 
