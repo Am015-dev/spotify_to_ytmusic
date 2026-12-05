@@ -5,7 +5,7 @@ var WHAI = (function () {
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
-    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
@@ -182,6 +182,21 @@ var WHAI = (function () {
     var push = L.filter(function (m) { return (m.t === 'act' || m.t === 'xtok') && m.a !== 'assoc' && slot(p, m.a) > at; });
     return push.length ? push : null;
   }
+  // zoo lever: at a Build decision, if a hand animal (requirements met, affordable) has no home, keep only the
+  // placements that give one a home (checked on a copy), so the build turn serves the next Animals turn
+  function homeBuilds(G, s, L, st) {
+    var p = G.pl[s], need = [];
+    p.hand.forEach(function (c) { var a = WH_.CARD[c]; if (a && a.type === 'animal' && WH_.reqOk(G, s, a) && !WH_.homes(G, s, a).length && WH_.animalCost(G, s, a, 0) <= p.money) need.push(a); });
+    if (!need.length) return null;
+    var minSz = Math.min.apply(null, need.map(function (a) { return a.size; }));
+    var B = L.filter(function (m) { return m.t === 'build' && m.b !== 'kiosk' && m.b !== 'pavilion' && m.cells.length >= Math.min(minSz, 3); });
+    B = sample(B, 40, st);
+    var H = B.filter(function (m) {
+      var c = lite(G); WH_.apply(c, m); var q = c.pl[s];
+      return need.some(function (a) { return WH_.homes(c, s, a).length && WH_.animalCost(c, s, a, 0) <= q.money; });
+    });
+    return H.length ? H : null;
+  }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
@@ -192,6 +207,7 @@ var WHAI = (function () {
     }
     if (cfg.plan) {
       if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } }
+      else if (e.k === 'build' && cfg.zoo && e.n === 0) { var hb = homeBuilds(G, s, L, st); if (hb) L = hb; }
       else if (e.k === 'assoc') { var pj = L.filter(function (m) { return m.k === 'proj'; }); if (pj.length) L = pj; }
       else if (e.k === 'upgrade') { for (var u = 0; u < UPORD.length; u++) { var um = L.filter(function (m) { return m.a === UPORD[u]; }); if (um.length) return um[0]; } }
     }

@@ -76,3 +76,37 @@ Changes in `src/ai.js` (normal and hard; easy unchanged):
 Still open: AI income. Solo games are money-bound (each animal 10-17 money, about 20 per break); the AI plays 7-8 animals per solo
 game where a strong human plays 12+. Next lever: an income plan (kiosks next to buildings, income sponsors early, the 10-money
 Sponsors break at upgraded strength 5 before an Animals turn) and a 2-animal Animals turn once Animals is upgraded.
+
+## AI round 4: income / tempo levers (before = commit a63cacda, after = this commit)
+
+Bench: solo tuning seeds 4000-4039, solo held-out seeds 4100-4119, hard vs normal 2p seeds 1000-1039 (seats rotated, same seeds as sim.js).
+
+| metric | before | after | goal |
+|---|---|---|---|
+| hard beats normal (2p) | 29/40 (72.5%) | 31/40 (77.5%) | >= 65% (met) |
+| normal beats easy | 40-0 | 40-0 (normal and easy unchanged) | >= 80% (met) |
+| 2p turns per player (hard/normal) | 44.9 | 44.9 | 25-40 (NOT met) |
+| solo hard, tuning 4000-4039 | 0/40, -28.3 | 0/40, -28.4 | >= 50% wins (NOT met) |
+| solo hard, held-out 4100-4119 | 0/20, -26.1 | 1/20, -21.4 | |
+| solo normal, tuning / held-out | -36.4 / -29.9 | -36.4 / -29.9 (unchanged) | 25-60% wins (NOT met) |
+| hard vs hard 2p, time per game (seeds 7000-7005) | about 4.8 s (zoo off, same box) | 4.7 s | < 4 s (NOT met, not caused by this round) |
+
+Diagnosis correction (instrumented 10 solo hard games): the solo AI is NOT money-bound. It holds 30 money on average at its turn
+decisions and ends with 34 unspent; in 0 of 270 turns did it have a housed but unaffordable animal. In 58% of turns its only hand
+animals had no enclosure (homeless hand cards by size: 1:134, 2:36, 3:57, 4:96, 5:94); it built 30 pavilions + 15 kiosks vs 49
+enclosures, and 22 Build actions at strength 1. The bottleneck is homes (enclosures that fit the hand), then animals per action.
+
+Levers, each measured alone on the bench (normal + hard unless noted):
+- Sponsors money option when short of cash before a strong Animals turn ("cash"): almost never triggers (there is no housed but
+  unaffordable animal), tuning identical, held-out -0.2 / +0.5. Dropped.
+- Early kiosks touching 2+ buildings ("kiosk"): hard tuning -0.8, held-out +0.9, normal flat. Noise; dropped.
+- Income sponsors counted as income in the evaluation ("sinc"): hard +0.6 / +0.5, normal held-out +1.1, Hard>Normal 27/40. Dropped.
+- Weights: income 0.25 (hard -3.4 tuning), money 0.25 (mixed), home-fit 0.6 (worse, 2p turns 65). Dropped.
+- Appeal-before-break and end-of-game money dump: not built; the evaluation already discounts stock near the end and the money is
+  unspent because there are no homes, not because of timing.
+- KEPT, hard only: "zoo": at the first building of a Build action, if a hand animal (requirements met, affordable) has no home, only
+  placements that give one a home are searched (checked on a copy). Hard: held-out -26.1 -> -21.4 (first solo win), tuning flat,
+  Hard>Normal 72.5% -> 77.5%. On normal it helped tuning (+6.1) but hurt held-out (-1.2) and cut Hard>Normal to 62.5%, so normal is unchanged.
+
+Next lever: the hand. Hard holds big animals it cannot house for many turns; a Cards/discard policy that keeps the hand matched to the
+build strength it can reach, plus fewer strength-1 Build turns, is where the remaining solo gap is.
