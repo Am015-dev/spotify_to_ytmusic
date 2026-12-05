@@ -79,6 +79,7 @@ function attackedNations(G, a, why) { natsIn(a).forEach(function (n) { wake(G, n
 function vpOf(G, side) { var v = 0; REGIONS.forEach(function (r) { if (!VP[r.set] || !r.nat) return; if (natSide(r.nat) !== side && G.ctl[r.id] === side) v += VP[r.set]; }); return v; }
 function capture(G, rid, side) {
   if (!isSettle(rid) || controller(G, rid) === side) return;
+  G.stats['k' + side] = (G.stats['k' + side] || 0) + 1;   // settlements taken (chapter stars)
   var own = ownerSide(rid); if (own === side) delete G.ctl[rid]; else { G.ctl[rid] = side; var n = REG[rid].nat; wake(G, n, 'lost ' + REG[rid].n); polStep(G, n, 1, 'capture'); }
   log(G, side, (side === 'D' ? 'Dawn' : 'Gloam') + ' takes ' + REG[rid].n + (VP[REG[rid].set] ? ' (+' + VP[REG[rid].set] + ' VP)' : ''), 'capture');
   ev(G, { k: 'capture', rid: rid, s: side });
@@ -117,10 +118,10 @@ function rollDice(G) {
   G.dice.D = []; G.dice.G = []; G.used = { D: [], G: [] };
   var fd = G.flags.forceDice && G.turn === 1 ? G.flags.forceDice : null;
   for (var i = 0; i < nd; i++) G.dice.D.push(fd ? fd.D[i % fd.D.length] : FACES.D[d6(G) - 1]);
-  for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') G.hb.g++; else G.dice.G.push(f); }
+  var gz = 0; for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') { G.hb.g++; gz++; } else G.dice.G.push(f); }
   G.dice.D.forEach(function () { G.used.D.push(false); }); G.dice.G.forEach(function () { G.used.G.push(false); });
   log(G, null, 'Dice: Dawn ' + G.dice.D.join('') + ' · Gloam ' + G.dice.G.join('') + ' · hunt ' + G.hb.g, 'dice');
-  ev(G, { k: 'roll' }); G.act = 'D'; nextActor(G, true);
+  ev(G, { k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: gz }); G.act = 'D'; nextActor(G, true);
 }
 function left(G, s) { return G.used[s].filter(function (u) { return !u; }).length; }
 function nextActor(G, first) {

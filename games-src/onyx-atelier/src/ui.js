@@ -71,7 +71,7 @@ var UI = (function () {
     var g = G(), P = g.pl[p], el = $(p ? '#rival' : '#me'), b = E.bonuses(P), bc = E.bestColour(P), q = g.pend, me = p === 0, h = '';
     el.classList.toggle('turn', g.turn === p && !g.over);
     h += '<div class="top"><button class="pbtn" data-panel="' + p + '" aria-label="' + (me ? 'Your' : 'Rival') + ' panel: gems, bonuses, kept jewels"><span class="av"><span class="nm">' + (me ? 'You' : 'Rival') + '</span><b class="sc">' + E.points(P) + '</b></span></button><span class="race">' +
-      '<span title="Points: 20 wins" aria-label="' + E.points(P) + ' of 20 points"><b data-engine="OA_TEST.pts.' + p + '">' + E.points(P) + '</b>/20 pts</span>' +
+      '<span title="Points: 20 wins" aria-label="' + E.points(P) + ' of 20 points"><b data-engine="OA_TEST.pts[' + p + ']">' + E.points(P) + '</b>/20 pts</span>' +
       '<span title="Crowns: 10 wins" aria-label="' + E.crowns(P) + ' of 10 crowns">' + OART.icon('crown') + '<b>' + E.crowns(P) + '</b><small class="of">/10</small></span>' +
       '<span title="Points on jewels of one colour: 10 wins" aria-label="' + bc.v + ' of 10 points on one colour">' + OART.gm(bc.c) + '<b>' + bc.v + '</b>/10</span></span><span class="favs">';
     if (P.fav) { var fl = P.fav > 1 ? '<b class="fx">' + P.fav + '</b>' : ''; h += me ? '<button class="favb' + (human() && !g.pend && !g.refilled && !(U.tut && U.tut.noFav) ? ' glow' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + fl + '</button>' : '<span class="favb">' + OART.icon('scroll') + fl + '</span>'; }
@@ -88,7 +88,7 @@ var UI = (function () {
       }
       var bn = b[c] || 0, tag = gl ? 'button' : 'div';
       h += '<' + tag + ' class="col' + (gl ? ' glow' : '') + '" data-c="' + c + '" data-p="' + p + '"' + (gl ? ' aria-label="' + NAME[c] + '"' : '') + '>' + OART.gm(c) +
-        '<b class="tn' + (P.t[c] ? '' : ' z') + '" data-engine="G.pl.' + p + '.t.' + c + '">' + P.t[c] + '</b>' +
+        '<b class="tn' + (P.t[c] ? '' : ' z') + '" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b>' +
         (c !== 'p' && c !== 'o' ? '<span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span>' : '') + '</' + tag + '>';
     });
     h += '</div>';

@@ -12,7 +12,7 @@ const FILE = 'file://' + path.join(__dirname, '..', 'gloamwar.html'), STEPS = +(
     let asked = 0, ringed = 0, offscreen = 0, stuck = 0, run = 0, last = '';   // stuck = longest run of taps that changed nothing
     for (let i = 0; i < STEPS; i++) {
       await p.waitForTimeout(120);
-      const s = await p.evaluate(() => { if (!G || G.win) return { over: 1 }; const me = human(sideToAct(G)) && !UI.hold; if (!me) return { wait: 1 };
+      const s = await p.evaluate(() => { if (!G || G.win) return { over: 1 }; const me = human(sideToAct(G)) && !UI.hold; if (!me) return { wait: 1 }; if (window.ADV && !ADV.asked) { ADV.asked = true; COACH.cache = null; render(); }   /* the ring shows on request (Advise): ask at every step */
         const c = COACH.cur, e = c && c.el && c.el(); if (!e) return { me: 1, none: 1, msg: document.getElementById('msg').textContent, k: G.turn + G.phase + JSON.stringify(G.used) + (G.pend && G.pend.h) };
         const r = e.getBoundingClientRect(); return { me: 1, x: r.left + r.width / 2, y: r.top + r.height / 2, on: r.width > 0 && r.left + r.width / 2 > 0 && r.top + r.height / 2 > 0 && r.left + r.width / 2 < innerWidth && r.top + r.height / 2 < innerHeight, t: c.text, k: G.turn + G.phase + JSON.stringify(G.used) + (G.pend && G.pend.h) + G.log.length + (UI.die) + JSON.stringify(UI.src) + UI.sub + UI.asFace }; });
       if (s.over) break; if (s.wait) continue;

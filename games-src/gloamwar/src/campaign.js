@@ -8,12 +8,12 @@ var CAMPX = (function () {
   var HOLD = { hold: 1, safe: 1 };
   // ---- features taught one by one (chapter.feat lists the new ones; G.scn.feat is the running list)
   X.FEAT = {
-    dice: { n: 'Action dice', t: 'Tap a die, then pick what it does.' },
-    armies: { n: 'Armies', t: 'Army dice move troops and start battles.' },
-    company: { n: 'The Company', t: 'Character dice walk the lantern east.' },
-    cards: { n: 'Cards', t: 'Event dice play a card from your hand.' },
-    politics: { n: 'Nations', t: 'Muster dice push a nation toward war.' },
-    muster: { n: 'Mustering', t: 'Muster dice raise new troops at home.' },
+    dice: { n: 'Action dice', t: 'Each die is one move. Pick the lit one.' },
+    armies: { n: 'Armies', t: 'March armies and win battles.' },
+    company: { n: 'The Company', t: 'Walk the lantern east to the Kiln.' },
+    cards: { n: 'Cards', t: 'A card bends one rule, once.' },
+    politics: { n: 'Nations', t: 'Rally a nation until it goes to war.' },
+    muster: { n: 'Mustering', t: 'Raise new troops at home.' },
     sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
     hunt: { n: 'The hunt', t: 'Gloam dice in the hunt box can find the lantern.' },
     lamps: { n: 'Lamps', t: 'A lamp turns one die to any face, once a turn.' },
@@ -123,7 +123,7 @@ var CAMPX = (function () {
   X.metrics = function (G) {
     var s = G.scn || {}, me = s.side || 'D', won = !!(G.win && G.win.side === me);
     return { won: won, spare: won ? Math.max(0, (s.lim || 0) - G.turn) : 0, taint: G.F.taint, comps: COMPANIONS.filter(function (c) { return G.C[c] === 'F' || REG[G.C[c]]; }).length,
-      vp: vpOf(G, me), keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
+      vp: vpOf(G, me), wins: G.stats['w' + me] || 0, cards: G.stats['c' + me] || 0, caps: G.stats['k' + me] || 0, keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
   };
   // ---- profile: renown, upgrades, choice flags, awards, features (one localStorage key)
   X.KEY = 'gw-camp-v1';
@@ -299,6 +299,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   window.CAMP = {
     open: function () { try { closeSheet(); battleClose(); } catch (e) { } GXC.open(); },
     startChapter: function (id) { GXC.play(id); },
+    direct: function (id) { var d = DATA.chapters.filter(function (c) { return c.id === id; })[0]; if (d) startCh(JSON.parse(JSON.stringify(d))); },   // tests: start a chapter without its intro or lock
     unlocked: function () { return prof().feats.slice(); },
     // the running chapter's goal line for the HUD: 'Turn 3 of 7: Take Cragmaw by the end of turn 7.'
     goal: function (g) { g = g || window.G; return g && g.scn ? 'Turn ' + g.turn + ' of ' + g.scn.lim + ': ' + g.scn.goal.text : ''; },

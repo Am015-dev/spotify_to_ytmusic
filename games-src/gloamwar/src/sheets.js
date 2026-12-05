@@ -6,8 +6,9 @@ var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
 var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
 function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
-  return '<div class="card face' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
-    '<div class="ct">' + c.n + '</div><div class="cart" aria-hidden="true">' + ico(TYPE_ICON[c.type], g ? '#6e130d' : '#3b2c1e', 54) + '</div><div class="eff">' + c.text + '</div>' +
+  var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
+  return '<div class="card face' + (g ? ' g' : '') + (c.tab ? ' cstay' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
+    '<div class="ct">' + c.n + '</div><div class="cart"' + art + ' aria-hidden="true"><span class="cglyph">' + ico(TYPE_ICON[c.type], g ? '#f6e3d3' : '#1f1812', 16) + '</span></div><div class="eff">' + c.text + '</div>' +
     '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
 function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
@@ -85,7 +86,7 @@ function menuInit() {
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
-      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); },
+      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Fast dice', GX.onoff(DICE.quick, function (v) { DICE.setQuick(v); }))); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Gloamwar', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);
@@ -109,7 +110,7 @@ var RULES = [
 function suggest() {
   if (!G || !human(sideToAct(G)) || UI.hold) return null; var m = AI.move(G, 'hard'); if (!m) return null;
   var why = 'A strong move here.', target = null;
-  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-i="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Gloamriders to the Company to help the Hunt.' }[m.a] || why; }
+  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-is~="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Gloamriders to the Company to help the Hunt.' }[m.a] || why; }
   else if (m.t === 'cdone') { target = function () { return document.querySelector('#acts .act'); }; why = 'Keep the Company hidden and move on.'; }
   else if (m.to && REG[m.to]) { why = 'Choose ' + rn(m.to) + '.'; MV.focus(m.to); target = function () { return document.getElementById('rg-' + m.to); }; }
   return target ? { target: target, why: why } : null;

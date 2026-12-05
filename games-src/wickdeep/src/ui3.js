@@ -102,10 +102,11 @@ function showChoice(id) {
   showOnly('camp'); s.scrollTop = 0;
 }
 function monTypes(sc) { var t = {}; Object.keys(sc.legend).forEach(function (k) { var L = sc.legend[k]; if (L.m) t[L.m] = 1; if (L.boss) t[L.boss] = 1; }); return Object.keys(t); }
+function briefStars(id) { var b = (CAMP.stars || {})[id] || 0; return '<h3>Stars you can earn' + (b ? ' · best ' + b + ' of 3' : '') + '</h3><ol class="wd-stars">' + C.STARS.map(function (x, k) { return '<li class="' + (k < b ? 'on' : '') + '"><b>' + esc(x.text) + '</b>: ' + esc(x.how) + '</li>'; }).join('') + '</ol>'; }
 function showBrief(id) {
   var sc = D.SCEN[id], s = $('camp'); s.innerHTML = '';
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', esc(sc.id + '. ' + sc.n))); head.appendChild(btn('Map', '', showCamp)); s.appendChild(head);
-  var p = el('div', 'panel'); p.innerHTML = WDS.intro(CAMP, sc).map(storyLine).join('') + '<h3 style="margin-top:10px">Goal</h3><p>' + esc(sc.goal.text) + '</p>';
+  var p = el('div', 'panel'); p.innerHTML = WDS.intro(CAMP, sc).map(storyLine).join('') + '<h3 style="margin-top:10px">Goal</h3><p>' + esc(sc.goal.text) + '</p>' + briefStars(id);
   var ml = el('div', 'monlist');
   monTypes(sc).forEach(function (t) { var d = el('span', 'mon'); d.appendChild(tileCanvas(D.MON[t] ? D.MON[t].tile : D.BOSS[t].tile, D.BOSS[t] ? 'rgba(160,30,20,.25)' : '')); d.appendChild(document.createTextNode(D.MON[t] ? D.MON[t].n : D.BOSS[t].n)); ml.appendChild(d); });
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
@@ -167,6 +168,7 @@ function showResult() {
   }
   var wasDone = C.finished(CAMP), sum = C.result(CAMP, G.sc, G.done); C.save(CAMP); try { localStorage.removeItem(GKEY); } catch (e) { }
   if (won && !wasDone && C.finished(CAMP)) { s.firstChild.textContent = 'THE LIGHT RETURNS'; s.firstChild.className += ' final'; s.children[1].textContent = 'The last wick is lit and the Wickdeep sleeps again. Your campaign is complete: every scenario stays open to replay.'; }
+  if (typeof GXSE !== 'undefined' && !won) { stageEnd(sum, won, wasDone); return; }
   sum.heroes.forEach(function (h) {
     var r = el('div', 'rsrow'); r.appendChild(tileCanvas(D.HERO[h.cls].tile));
     r.appendChild(el('div', '', '<b>' + esc(D.HERO[h.cls].n) + '</b> +' + h.xp + ' XP · +' + h.gold + ' gold' + (h.goal ? '<br><small>Goal ' + esc(h.goal) + ': ' + (h.gotGoal ? '✓ check' : '✗') + '</small>' : '') + (h.lvlUp ? '<br><span class="lvup">LEVEL ' + h.lvl + '!</span>' : '')));
@@ -177,10 +179,36 @@ function showResult() {
   if (sum.shop.length) p.appendChild(el('p', '', 'Shop gets: ' + sum.shop.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
   s.appendChild(p);
   var id = G.sc, m = el('div', 'menu'); m.style.marginTop = '12px';
-  m.appendChild(btn('Continue', 'go', function () { G = null; showCamp(); }, 'rsnext'));
+  m.appendChild(btn('Continue', 'go', function () { if (typeof GXSE !== 'undefined' && G && G.done) { stageEnd(sum, won, wasDone); return; } G = null; showCamp(); }, 'rsnext'));   // the story choice (ui10) is applied first, then the star card
   if (!won) m.appendChild(btn('Try again', '', function () { G = null; showBrief(id); }));
   s.appendChild(m);
   showOnly('rs');
+  if (sum.heroes.some(function (h) { return h.lvlUp; })) setTimeout(function () { sfx('levelup'); }, 1400);
+}
+
+// the shared stage card (shell/gx-stage-end.js): stars with why, XP and gold count-up, campaign strip, Next scenario
+function scenStrip(id, nextId) {
+  var ids = Object.keys(D.SCEN).map(Number).sort(function (a, b) { return a - b; }), st = CAMP.stars || {};
+  return { label: 'Scenario ' + id + ' of ' + ids.length + ' · ' + D.SCEN[id].n, i: ids.indexOf(+id), nodes: ids.map(function (x) {
+    return { label: x, stars: st[x] || 0, state: x === +id ? 'cur' : x === nextId ? 'next' : CAMP.done[x] ? 'done' : CAMP.unlocked.indexOf(x) >= 0 || CAMP.unlocked.indexOf(String(x)) >= 0 ? 'open' : 'lock' }; }) };
+}
+function stageEnd(sum, won, wasDone) {
+  var id = G.sc, sc = D.SCEN[id], fin = won && !wasDone && C.finished(CAMP), pth = CAMP.story && CAMP.story.next, nx = !won ? null : pth && !CAMP.done[pth] && C.available(CAMP).map(Number).indexOf(+pth) >= 0 ? +pth : C.nextScen(CAMP);   // a story choice can pick the next path
+  var final = +id === (window.WDS ? WDS.FINAL : 21), next = !won || final ? { last: true } : nx != null ? { id: nx, locked: false, why: '' } : C.finished(CAMP) ? { last: true } : { id: 0, locked: true, why: 'pick a path on the campaign map.' };
+  var xp = 0, gold = 0; sum.heroes.forEach(function (h) { xp += h.xp; gold += h.gold; });
+  var ex = [sum.stars > sum.prevStars ? '+' + (sum.stars - sum.prevStars) + ' new star' + (sum.stars - sum.prevStars > 1 ? 's' : '') : '']
+    .concat(sum.heroes.filter(function (h) { return h.lvlUp; }).map(function (h) { return D.HERO[h.cls].n + ' reached level ' + h.lvl; }))
+    .concat(sum.items.length ? ['Found: ' + sum.items.map(function (i) { return D.ITEM_BY[i].n; }).join(', ')] : [])
+    .concat(sum.unlocked.length ? ['New: ' + sum.unlocked.map(function (u) { return D.SCEN[u].n; }).join(', ')] : []).filter(Boolean).join(' · ');
+  var exh = (G.done.res || []).some(function (r) { return r.exh; });
+  $('rs').innerHTML = ''; showOnly('rs');
+  GXSE.result({ won: won, noun: 'Scenario', kicker: 'Scenario ' + sc.id + ' · ' + sc.n, title: fin ? 'The light returns' : won ? null : 'Defeat', art: won ? 'var(--wd-end-win)' : 'var(--wd-end-lose)', theme: { acc: '#f0a040', go: '#f0a040' },
+    sub: won ? '' : 'The dark wins this time. You keep your XP and gold.', stars: GXSE.rows(C.STARS, sum.got), reward: [{ n: xp, label: 'XP' }, { n: gold, label: 'gold' }], extra: ex,
+    progress: scenStrip(id, next.id || null), next: next, nextLabel: 'Next scenario', mapLabel: 'Campaign map',
+    lastText: 'The last wick is lit and the Wickdeep sleeps again. Every scenario stays open to replay.',
+    hint: won ? '' : exh ? 'A hero was exhausted: rest before your hand runs low, and keep the weakest hero out of reach.' : 'Push the goal sooner: every round the dark draws closer.',
+    sfx: function () { try { sfx('coin'); } catch (e) {} },
+    onNext: function () { G = null; showCamp(); showBrief(next.id); }, onReplay: function () { G = null; showCamp(); showBrief(id); }, onRetry: function () { G = null; showCamp(); showBrief(id); }, onMap: function () { G = null; showCamp(); } });
   if (sum.heroes.some(function (h) { return h.lvlUp; })) setTimeout(function () { sfx('levelup'); }, 1400);
 }
 
