@@ -4,16 +4,17 @@ var WHAI = (function () {
   var WH_ = (typeof module !== 'undefined' && typeof require === 'function') ? require('./engine.js') : WH;
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
-    normal: { noise: 0, roll: 5, cand: 14, depth: 8 },
-    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true },
+    normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8 },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14 },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
   function lite(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   // evaluation weights (tunable; WHW env override is for the tuning harness only)
   var W = { m: 0.15, m2: 0.05, inc: 0.12, occ: 5, x: 0.6, rep: 0.6, up: 2.5, wk: 1.5, pz: 2.2, un: 1.8, hb: 0.4, hcap: 6, fit: 0.3, fitCap: 14, unfit: 0.12,
-    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1 };
+    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
+  try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
   function freeCells(G, s) {
     var p = G.pl[s], I = WH_.MAP.info(p.map), used = {}, free = 0;
     p.bld.forEach(function (b) { b.cells.forEach(function (k) { used[k] = 1; }); });
@@ -35,15 +36,50 @@ var WHAI = (function () {
     });
     return R.length ? R : L;
   }
+  // conservation projects: open levels in play (or project cards in hand) that our icons reach or nearly reach
+  function projCount(G, s, pr, c) {
+    var p = G.pl[s], A = WH_.API, C = WH_.CARD;
+    if (pr.icon === 'kinds') return A.distinct(c, A.CATS);
+    if (pr.icon === 'lands') return A.distinct(c, A.CONTS);
+    if (pr.icon === 'small') return p.zoo.filter(function (id) { return C[id].size <= 2; }).length;
+    if (pr.icon === 'large') return p.zoo.filter(function (id) { return C[id].size >= 4; }).length;
+    if (pr.kind === 'breed') return p.zoo.filter(function (id) { var a = C[id]; return a.cat.indexOf(pr.icon) >= 0 && a.cont.some(function (k) { return p.partners.indexOf(k) >= 0; }); }).length;
+    if (pr.kind === 'release') return p.zoo.filter(function (id) { var a = C[id]; return a.cat.indexOf(pr.icon) >= 0 || a.cont.indexOf(pr.icon) >= 0; }).length ? 9 : 0;
+    return c[pr.icon] || 0;
+  }
+  function projPot(G, s) {
+    var p = G.pl[s], free = p.leftUsed.filter(function (u) { return !u; }).length;
+    if (!free) return 0;
+    var c = WH_.icons(G, s), ids = WH_.API.projectsInPlay(G).slice(), vals = [];
+    p.hand.forEach(function (id) { var x = WH_.CARD[id]; if (x && x.type === 'project' && ids.indexOf(id) < 0) ids.push(id); });
+    ids.forEach(function (pid) {
+      var pr = WH_.CARD[pid]; if (p.supported.indexOf(pid) >= 0) return;
+      var sl = G.slots[pid] || [null, null, null], have = projCount(G, s, pr, c), best = 0;
+      pr.slots.forEach(function (x, i) {
+        if (sl[i] != null) return;
+        var miss = Math.max(0, x.need - have), v = (x.cp * 2 + x.rp) / (1 + miss * miss);
+        if (pr.kind === 'release') v *= 0.5;
+        if (v > best) best = v;
+      });
+      if (best) vals.push(best);
+    });
+    vals.sort(function (a, b) { return b - a; });
+    var tot = 0; for (var i = 0; i < Math.min(vals.length, W.ppTop, free); i++) tot += vals[i];
+    return tot * W.pp;
+  }
+  // upgrades are not equal: two animals per action and several association tasks (projects + donation) matter most
+  var UPW = { animals: 1.3, assoc: 1.2, build: 1, sponsors: 0.8, cards: 0.7 };
+  function upVal(p) { var t = 0; for (var a in p.up) t += (UPW[a] || 1) * W.up; return t; }
   function evalSeat(G, s, hard) {
     var p = G.pl[s], v = WH_.vp(G, s), v0 = v;
     if (G.over) return v * 10;
     // stock is worth less the closer the game is to its end
-    var tl = G.solo ? G.soloLeft + Math.max(0, 5 - G.soloRound) * 3 : Math.max(1, -v0 / W.pace);
+    var worst = v0; if (!G.solo) G.pl.forEach(function (q) { worst = Math.max(worst, WH_.API.vpOf(q)); });   // the race ends when anyone gets there
+    var tl = G.solo ? G.soloLeft + Math.max(0, 5 - G.soloRound) * 3 : Math.max(1, -worst / W.pace);
     var sc = Math.min(1, tl / W.urg), left = G.solo ? Math.max(0, 5 - G.soloRound) : Math.min(Math.max(0, 7 - G.breaks), tl / 6);
     var inc = WH_.incomeOf(G, s) + WH_.kioskIncome(G, s);
     var st = Math.min(p.money, 30) * W.m + Math.max(0, p.money - 30) * W.m2 + inc * W.inc * left + p.x * W.x;
-    var dur = p.rep * W.rep + Object.keys(p.up).length * W.up + p.wTotal * W.wk + p.partners.length * W.pz + p.unis.length * W.un;   // lasting engine: not discounted near the end
+    var dur = p.rep * W.rep + upVal(p) + p.wTotal * W.wk + p.partners.length * W.pz + p.unis.length * W.un;   // lasting engine: not discounted near the end
     var occN = 0; p.bld.forEach(function (b) { if (b.occ) occN += (b.an ? b.an.length : 1); });
     dur += occN * W.occ;
     var ha = 0;   // hand: an animal that already has a home and can be paid is nearly points
@@ -55,7 +91,8 @@ var WHAI = (function () {
       } else ha += W.hb;
     });
     st += Math.min(ha, W.fitCap * 1.5);
-    st += Math.min(freeCells(G, s), 24) * W.cell;   // free map hexes are room for enclosures
+    st += Math.min(freeCells(G, s), 24) * W.cell;
+    if (W.pp) st += projPot(G, s);   // free map hexes are room for enclosures
     st -= Math.max(0, p.hand.length - p.handLimit) * 0.4;
     for (var i = 0; i < 5; i++) st += (i + 1) * W.sl * (p.slots[i] === 'animals' ? 1.4 : p.slots[i] === 'cards' ? 0.5 : 1);
     v = v * W.vpw + st * sc + dur;
@@ -90,6 +127,26 @@ var WHAI = (function () {
     }
     return evalSeat(G, s, cfg.fin);
   }
+  // play the other seats (and our own break chores) with a cheap greedy policy until our next turn decision
+  function toMyTurn(G, s, st) {
+    for (var g = 0; g < 300 && !G.over; g++) {
+      var e = G.pend[G.pend.length - 1];
+      if (e.seat === s && e.k === 'turn') return true;
+      var L = WH_.legal(G), q = e.seat, best = L[0], bv = -1e9;
+      if (L.length > 1) {
+        var C = sample(prune(G, q, L), 6, st);
+        for (var i = 0; i < C.length; i++) { var c = lite(G); WH_.apply(c, C[i]); var v = evalSeat(c, q, false); if (v > bv) { bv = v; best = C[i]; } }
+      }
+      WH_.apply(G, best);
+    }
+    return false;
+  }
+  // value of our best next turn from G (a turn decision of seat s)
+  function nextTurn(G, s, cfg, st) {
+    var C = sample(prune(G, s, WH_.legal(G)), cfg.cand2, st), bv = -1e9;
+    for (var i = 0; i < C.length; i++) { var c = lite(G); WH_.apply(c, C[i]); var v = rollout(c, s, cfg, st, cfg.depth); if (v > bv) bv = v; }
+    return bv;
+  }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
@@ -99,12 +156,24 @@ var WHAI = (function () {
       var pool = nz.length ? nz : L; return pool[Math.floor(rng(st) * pool.length)];
     }
     if (cfg.prune !== false) L = prune(G, s, L);
-    var C = sample(L, cfg.cand, st), best = C[0], bv = -1e9;
+    var C = sample(L, cfg.cand, st), best = C[0], bv = -1e9, R = [];
     for (var i = 0; i < C.length; i++) {
       var c = lite(G); WH_.apply(c, C[i]);
       var v = cfg.depth ? rollout(c, s, cfg, st, cfg.depth) : evalSeat(c, s, false);
       v += rng(st) * 0.01;
+      R.push({ m: C[i], v: v, g: c });
       if (v > bv) { bv = v; best = C[i]; }
+    }
+    // turn choice with lookahead: the best few actions are judged by what our next turn can make of them
+    // (slot strength next turn, X-tokens, enclosures for hand animals, money before a break)
+    if (cfg.look && e.k === 'turn' && R.length > 1) {
+      R.sort(function (a, b) { return b.v - a.v; });
+      bv = -1e9;
+      for (i = 0; i < Math.min(cfg.look, R.length); i++) {
+        var g = R[i].g, v2 = g.over || !toMyTurn(g, s, st) ? evalSeat(g, s, cfg.fin) : nextTurn(g, s, cfg, st);
+        v2 += rng(st) * 0.01;
+        if (v2 > bv) { bv = v2; best = R[i].m; }
+      }
     }
     return best;
   }
