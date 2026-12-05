@@ -25,7 +25,11 @@ menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400
 h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
-body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;</script>\n<script src="icons.js"></script>' % json.dumps(gwimg), 1)
+cardimg = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, 'cards', f), 'rb').read()).decode() for f in sorted(os.listdir(os.path.join(GA, 'cards'))) if f.endswith('.webp')}   # card pictures, one copy each
+cardart = json.load(open(os.path.join(D, 'card-art.json'), encoding='utf-8'))
+cardart = {cid: os.path.splitext(os.path.basename(p))[0] for cid, p in cardart.items()}   # card id -> picture stem
+assert all(s in cardimg for s in cardart.values()), 'card picture missing: run tools/card-art.py'
+body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;var CARDIMG=%s;var CARDART=%s;</script>\n<script src="icons.js"></script>' % (json.dumps(gwimg), json.dumps(cardimg), json.dumps(cardart)), 1)
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     js = rd(p)
