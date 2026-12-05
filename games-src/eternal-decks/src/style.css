@@ -243,9 +243,9 @@ body.fast .card, body.fast .bar i { transition: none; }
   #rpanel { width: 250px; }
   #rpanel #belt { position: static; justify-content: flex-start; }
   #field { padding: 22px 40px 0; gap: 24px; }
-  #hero { width: 30%; max-width: min(46vh, 420px); }
+  #hero { width: 30%; max-width: min(calc(100vh - 545px), 420px); }
   #foes { gap: 18px; }
-  .foe { max-width: min(42vh, 380px); }
+  .foe { max-width: min(calc(100vh - 565px), 380px); }
   .foe .nm, #hero .nm { font-size: 19px; }
   .bar { height: 24px; } .bar b { font-size: 16px; }
   .intent { font-size: 22px; height: 42px; padding: 0 14px; border-radius: 21px; } .intent svg { width: 28px; height: 28px; }
@@ -291,7 +291,7 @@ body.fast .card, body.fast .bar i { transition: none; }
   #title .logo, #title .tag { width: 520px; }
   .hpanel { width: 520px; }
   .hpanel .hpic { width: 190px; height: 190px; }
-  .hpanel .hname { font-size: 26px; } .hpanel .htitle, .hpanel .hdeck, .etnone { font-size: 16px; }
+  .hpanel .hname { font-size: 26px; } .hpanel .htitle, .hpanel .hdeck, .etnone, .hpanel .eth { font-size: 16px; }
   .card.mini { --cw: 130px; --ch: 186px; width: 130px; height: 186px; }
   #title #b-start { width: 520px; }
 }
