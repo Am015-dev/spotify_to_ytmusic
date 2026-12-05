@@ -79,6 +79,7 @@ function attackedNations(G, a, why) { natsIn(a).forEach(function (n) { wake(G, n
 function vpOf(G, side) { var v = 0; REGIONS.forEach(function (r) { if (!VP[r.set] || !r.nat) return; if (natSide(r.nat) !== side && G.ctl[r.id] === side) v += VP[r.set]; }); return v; }
 function capture(G, rid, side) {
   if (!isSettle(rid) || controller(G, rid) === side) return;
+  G.stats['k' + side] = (G.stats['k' + side] || 0) + 1;   // settlements taken (chapter stars)
   var own = ownerSide(rid); if (own === side) delete G.ctl[rid]; else { G.ctl[rid] = side; var n = REG[rid].nat; wake(G, n, 'lost ' + REG[rid].n); polStep(G, n, 1, 'capture'); }
   log(G, side, (side === 'D' ? 'Dawn' : 'Gloam') + ' takes ' + REG[rid].n + (VP[REG[rid].set] ? ' (+' + VP[REG[rid].set] + ' VP)' : ''), 'capture');
   ev(G, { k: 'capture', rid: rid, s: side });

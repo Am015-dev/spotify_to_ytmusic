@@ -265,19 +265,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -377,19 +377,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -501,19 +501,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -614,9 +614,9 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Win 2 battles",
      "test": {
-      "k": "spare",
+      "k": "wins",
       "op": ">=",
       "v": 2
      }
@@ -741,19 +741,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -896,19 +896,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -1014,9 +1014,9 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Win 2 battles",
      "test": {
-      "k": "spare",
+      "k": "wins",
       "op": ">=",
       "v": 2
      }
@@ -1135,19 +1135,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -1300,19 +1300,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -1630,11 +1630,11 @@
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Win a battle",
      "test": {
-      "k": "keep",
+      "k": "wins",
       "op": ">=",
-      "v": 75
+      "v": 1
      }
     }
    ],
@@ -1724,19 +1724,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -1880,19 +1880,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -2006,19 +2006,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -2133,19 +2133,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -2254,19 +2254,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -2361,19 +2361,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -2492,19 +2492,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -2673,19 +2673,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -2822,19 +2822,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -2939,19 +2939,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -3056,9 +3056,9 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Win 2 battles",
      "test": {
-      "k": "spare",
+      "k": "wins",
       "op": ">=",
       "v": 2
      }
@@ -3169,19 +3169,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -3306,19 +3306,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -3422,19 +3422,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -3668,11 +3668,11 @@
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Win a battle",
      "test": {
-      "k": "keep",
+      "k": "wins",
       "op": ">=",
-      "v": 75
+      "v": 1
      }
     }
    ],
@@ -3768,19 +3768,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -3889,19 +3889,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -4016,19 +4016,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -4237,19 +4237,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -4400,11 +4400,11 @@
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Win a battle",
      "test": {
-      "k": "keep",
+      "k": "wins",
       "op": ">=",
-      "v": 75
+      "v": 1
      }
     }
    ],
@@ -4500,19 +4500,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -4625,19 +4625,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -4746,19 +4746,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -4873,19 +4873,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -4999,19 +4999,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 2 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
       "v": 2
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -5181,19 +5181,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -5315,19 +5315,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -5436,19 +5436,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -5557,19 +5557,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -5684,19 +5684,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -5819,19 +5819,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -5948,19 +5948,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -6207,11 +6207,11 @@
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Win a battle",
      "test": {
-      "k": "keep",
+      "k": "wins",
       "op": ">=",
-      "v": 75
+      "v": 1
      }
     }
    ],
@@ -6306,19 +6306,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -6548,19 +6548,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -6685,19 +6685,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -7059,19 +7059,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -7180,19 +7180,19 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Take 3 cities or towns",
      "test": {
-      "k": "spare",
+      "k": "caps",
       "op": ">=",
-      "v": 2
+      "v": 3
      }
     },
     {
-     "text": "Keep 75% of your troops",
+     "text": "Play 2 cards along the way",
      "test": {
-      "k": "keep",
+      "k": "cards",
       "op": ">=",
-      "v": 75
+      "v": 2
      }
     }
    ],
@@ -7307,19 +7307,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],
@@ -7434,19 +7434,19 @@
      }
     },
     {
+     "text": "Wipe out an attacking army",
+     "test": {
+      "k": "wins",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
      "text": "Keep 80% of your troops",
      "test": {
       "k": "keep",
       "op": ">=",
       "v": 80
-     }
-    },
-    {
-     "text": "Keep every troop",
-     "test": {
-      "k": "keep",
-      "op": ">=",
-      "v": 100
      }
     }
    ],

@@ -91,3 +91,5 @@ chapters now start 1-2 regions before the gate and last 4-7 turns.
 | c59 | 3 | G | hold | 16 | 60 | 20 | 165 | 1.67 | 46.1 |
 | c60 | 3 | D | hold | 12 | 45 | 20 | 117 | 2.22 | 43.8 |
 | c48 | 3 | D | road | 16 | 50 | 20 | 38 | 2.00 | 12.9 |
+
+Re-checked 4 Dec 2026: chapters and engine unchanged since the sims, so the numbers stand; `tools/chapters-test.js` starts and plays out all 60 chapters in the page (60/60), and the result screen shows the stars.

@@ -77,6 +77,26 @@ var DICE = (function () {
     D.t2 = setTimeout(function () { tr.classList.add('out'); D.tt.push(setTimeout(function () { tr.className = ''; }, 260)); }, (st ? (UI.fast ? 1500 : 900) : maxEnd) + hold);
     return st ? 0 : maxEnd;
   };
+  /* the same cubes inside another box (the battle scene, the hunt moment): animate once per key, settled on every later paint */
+  D.seen = {};
+  D.fill = function (box, o) {
+    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(620 * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
+    D.seen[sk] = 1; box.innerHTML = ''; box.classList.add('dfill');
+    var cnt = mk('b', 'dt-c', '0 hits');
+    o.dice.forEach(function (v, i) {
+      var dl = Math.round(i * 45 * sc), c = cube('d6', o.side, v, i, { dl: dl, du: du }), rr = (o.rr || []).indexOf(i) >= 0, end = dl + du + (rr ? Math.round(220 * sc) : 0); if (end > maxEnd) maxEnd = end;
+      if (rr) { c.classList.add('rr'); c.insertAdjacentHTML('beforeend', '<em class="rrb">re-roll</em>'); }
+      if (st) c.querySelector('.cube').style.animation = 'none';
+      var land = function () { c.classList.add('down', ok(v) ? 'hit' : 'miss'); if (ok(v)) { hits++; cnt.textContent = hits + (hits === 1 ? ' hit' : ' hits'); } };
+      if (st) land(); else (D.tt = D.tt || []).push(setTimeout(land, end));
+      box.appendChild(c);
+    });
+    box.appendChild(cnt);
+    var rec = { kind: o.kind, rows: [{ side: o.side, kind: 'd6', dice: o.dice.slice(), hits: o.dice.filter(ok).length }], t0: performance.now(), settled: !!st, settleMs: 0 };
+    if (!D.last || D.last.key !== o.key) { D.last = rec; rec.key = o.key; } else if (D.last.rows.length < 2 && D.last.key === o.key && o.side !== D.last.rows[0].side) D.last.rows.push(rec.rows[0]);
+    if (!st) { rattle(o.dice.length, du); setTimeout(function () { var L = D.last; if (L && L.key === o.key && !L.settled) { L.settled = true; L.settleMs = Math.round(performance.now() - L.t0); } }, maxEnd + 20); }
+    return st ? 0 : maxEnd;
+  };
   D.hide = function () { var tr = document.getElementById('dtray'); if (tr) tr.className = ''; };
   /* first time a face shows up for this player: one card listing the new faces and what they do (3 s, tap to close, never again) */
   D.explain = function (side, faces) {

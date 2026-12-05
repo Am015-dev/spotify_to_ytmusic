@@ -6,8 +6,8 @@ def face(fam, w, f): return "@font-face{font-family:'%s';font-weight:%s;font-sty
 fonts = '/* Limelight and Josefin Sans: SIL Open Font License 1.1 (fonts/OFL-*.txt) */\n' + face('Limelight', 400, 'limelight-400.woff2') + face('Josefin Sans', '100 700', 'josefin-sans-var.woff2')
 SRC = {'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js')}
 for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'story.js'): SRC[f] = os.path.join(S, f)
-SRC['gx-campaign.js'] = os.path.join(SP, 'shell', 'gx-campaign.js'); SRC['campaign-data.js'] = None   # story mode: shared kit + campaign.json
-h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')))
+SRC['gx-campaign.js'] = os.path.join(SP, 'shell', 'gx-campaign.js'); SRC['gx-stage-end.js'] = os.path.join(SP, 'shell', 'gx-stage-end.js'); SRC['campaign-data.js'] = None   # story mode: shared kit + campaign.json
+h = rd(os.path.join(S, 'head.html')).replace('/*FONTS*/', fonts + '\n' + rd(os.path.join(SP, 'shell', 'gx-campaign.css')) + rd(os.path.join(SP, 'shell', 'gx-stage-end.css')))
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f
