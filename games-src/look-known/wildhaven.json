@@ -1,0 +1,23 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"menu-phone.json",
+"story-scene-phone.json",
+"wh-ai-phone.json",
+"wh-animal-phone.json",
+"wh-board-phone.json",
+"wh-break-phone.json",
+"wh-cons-phone.json",
+"wh-end-phone.json",
+"wh-first-phone.json",
+"wh-jend-phone.json",
+"wh-lesson-phone.json",
+"wh-pick-phone.json",
+"wh-place-phone.json",
+"wh-sponsor-phone.json",
+"wh-zoom-phone.json"
+]
+}
+}

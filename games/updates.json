@@ -1,6 +1,27 @@
 [
  {
   "date": "2026-12-05",
+  "game": "wildhaven",
+  "title": "Wildhaven: new zoo builder (preview)",
+  "items": [
+   "Board-first zoo: hex map, 5 action cards, real card faces",
+   "Lessons 1-3 teach Build and Animals",
+   "Rival turns shown one move at a time with Continue"
+  ],
+  "check": "Tap Start and finish lesson 1",
+  "scn": [
+   "wh-jend",
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "date": "2026-12-05",
   "game": "eternal-decks",
   "title": "Eternal Decks: full rules, every rule taught",
   "items": [

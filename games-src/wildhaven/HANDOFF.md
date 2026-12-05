@@ -39,3 +39,12 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - AI turns one move at a time: loop `WHAI.choose` while the top decision's seat is an AI; show G.log entries since the last human move.
 - Balance: hard > normal > easy holds but hard only narrowly beats normal; solo is not winnable by the current AIs (0/12 each tier):
   a human target, but a better AI is a follow-up.
+
+## UI (M1, 5 Dec 2026)
+- Build: `python3 build.py` -> wildhaven.html (inlines shell: shell, gx-kit, gx-viewport, gx-help, gx-tutor, gx-campaign, gx-stage-end, gx-scenario, gameaudio, gx-music). Live: games/wildhaven/.
+- `src/render.js` (WHR): card faces, SVG hex map, tracks, action row, hand, display, rail, `describe(G, mv)` plain words for every move, `logLine`.
+- `src/play.js` (WHP): `plan()` maps the top decision (keep, turn, animals, build/freeBuild, sponsors/okapi, cards, drop/handLimit/sell/pouch, take/snap/dig/smallSnap, everything else as a choice list) to lit targets + ONE primary; leftover legal moves become secondary buttons, so every legal move is reachable. Previews = move applied to `WH.clone(G)`. AI: one move per banner, Continue (speed tap/normal/fast in Menu, `window.WH_TURBO` auto). `WHP.hooks.render/act`, `WHP.onEnd`, `WHP.hold` for lessons.
+- `src/windows.js` (WHW): Rules book, Words glossary (search), Menu (GX.settings: sound, speed). `src/lessons.js` (WHL): lessons l1 Build, l2 Animals, l3 free play (2 animals in 8 turns); coach bubble next to the ringed target; GXSE start/result cards; `campaign.json` chapters c1-c3 -> lessons.
+- `src/scn.js`: wh-board, wh-zoom, wh-first, wh-pick, wh-place, wh-animal, wh-sponsor, wh-cons, wh-break, wh-ai, wh-end, wh-lesson, wh-jend (real taps + engine verify + mutants).
+- Tests: `node tests/blind-bot.js [--pc]` (taps only the lit target; finishes lesson 1). Monkey: temp copy of scripts/monkey.js with executablePath /opt/pw-browsers/chromium.
+- Weak / next: phone card effect text clips (zoom shows all); no first-use jargon tooltips; lessons cover only Build + Animals; campaign has no story arc; some animal art slots show a building picture (ART-MAP); action-card art for Cards/Association is weak; scenario-mutate not run yet.
