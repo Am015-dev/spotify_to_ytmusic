@@ -2,11 +2,11 @@
 // At every in-game screen it asserts: exactly one visible primary, at most 6 visible interactive elements (on top, in the viewport).
 // It counts real choices (screens with 2+ options) per turn. node tools/blind-test.js <c01|c05|quick> [W] [H] [D|G]
 // -> JSON line; exit 1 if stuck, a page error, a screen without exactly one primary, or more than 6 interactive elements.
-const path = require('path'), { chromium } = (() => { try { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } catch (e) { return require('playwright'); } })();
+const path = require('path'), { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } })();
 const which = process.argv[2] || 'c01', W = +(process.argv[3] || 402), H = +(process.argv[4] || 874), SIDE = process.argv[5] || 'D';
 const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.html'), SHOTS = process.env.SHOTS;
 (async () => {
-  const b = await chromium.launch(process.env.EXE ? { executablePath: process.env.EXE } : {});
+  const b = await chromium.launch({ executablePath: process.env.EXE || '/opt/pw-browsers/chromium' });
   const p = await (await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: W < 700 })).newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(url + '?fast=1'); await p.waitForTimeout(600);

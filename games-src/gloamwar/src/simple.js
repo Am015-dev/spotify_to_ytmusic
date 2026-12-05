@@ -206,7 +206,7 @@ SIMPLE.goal = function () {
 SIMPLE.hero = function () {
   var t = SIMPLE.track(), pips = '';
   for (var i = 0; i < t.n; i++) pips += '<i class="sp' + (i < t.w ? ' on' : '') + (i === t.gate ? ' gate' : '') + (i >= t.gate ? ' road' : '') + '"></i>';
-  var lan = '<b class="slan" style="left:' + ((t.w / t.n) * 100).toFixed(1) + '%">' + ico('lantern', '#2a1a05', 18) + '</b>';
+  var lan = '<b class="slan" style="left:calc(12px + (100% - 32px) * ' + (t.w / t.n).toFixed(3) + ')">' + ico('lantern', '#2a1a05', 18) + '</b>';
   var tn = G.F.taint, tm = ''; for (var j = 0; j < TAINT_MAX; j++) tm += '<i class="' + (j < tn ? 'on' : '') + '"></i>';
   var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : '';
   return '<div class="shr"><div class="strk" aria-label="Lantern ' + t.w + ' of ' + t.n + ' steps to the Kiln"><span class="stl">Kiln road</span><div class="spath">' + pips + lan + '<em class="skiln">' + ico('volcano', '#7a1c10', 16) + '</em></div></div>'
@@ -243,7 +243,7 @@ SIMPLE.dock = function () {
   } else if (!human(sideToAct(G)) || UI.hold) { q = sideName(sideToAct(G)) + '’s move'; sub = UI.say || 'Thinking…'; btns = '<button type="button" class="sbtn pri" data-act="skip" data-primary="1"><b>Skip</b><small>play the rival’s moves fast</small></button>'; }
   else { q = UI.say || 'Your move'; sub = 'Playing it…'; btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><small>&nbsp;</small></button>'; }
   if (G.phase === 'act' && G.dice[me] && !P) dice = '<div class="sdice" aria-label="Your dice">' + G.dice[me].map(function (f, i) { return '<span class="sdie' + (G.used[me][i] ? ' used' : '') + '" title="' + (FACE_WORD[f] || f) + '">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 18) + '</span>'; }).join('') + '</div>';
-  if (document.getElementById('sscene').classList.contains('on') || (G.pend && G.pend.h === 'battle') || P === 'round') btns = '';
+  if ((G.pend && G.pend.h === 'battle') || P === 'round') btns = '';
   el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div><p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>';
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
