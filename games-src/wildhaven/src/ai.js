@@ -4,15 +4,15 @@ var WHAI = (function () {
   var WH_ = (typeof module !== 'undefined' && typeof require === 'function') ? require('./engine.js') : WH;
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
-    normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8 },
-    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14 },
+    normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
   function lite(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   // evaluation weights (tunable; WHW env override is for the tuning harness only)
   var W = { m: 0.15, m2: 0.05, inc: 0.12, occ: 5, x: 0.6, rep: 0.6, up: 2.5, wk: 1.5, pz: 2.2, un: 1.8, hb: 0.4, hcap: 6, fit: 0.3, fitCap: 14, unfit: 0.12,
-    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3 };
+    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
   try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
   function freeCells(G, s) {
@@ -147,6 +147,41 @@ var WHAI = (function () {
     for (var i = 0; i < C.length; i++) { var c = lite(G); WH_.apply(c, C[i]); var v = rollout(c, s, cfg, st, cfg.depth); if (v > bv) bv = v; }
     return bv;
   }
+
+  // ---------------------------------------------------------------- committed short plans (normal / hard)
+  // A plan is re-derived from the position each turn (stateless, so save/load/undo stay exact); it holds while its goal is
+  // still possible, because its conditions (cards in hand, icons, slot order) only change through the plan's own moves.
+  //   proj: a project level is ready -> walk Association to strength 5 (X-tokens bridge), keep a helper free, then support it
+  //   (zoo / animals-at-5 plans and a big-first-building rule were tried: a little better solo, but lost 2p games; see BALANCE.md)
+  var UPORD = ['animals', 'assoc', 'build', 'sponsors', 'cards'];
+  function slot(p, k) { return p.slots.indexOf(k) + 1; }
+  function readyProj(G, s) {   // best project support available with Association at 5 and a free helper: VP value
+    var p = G.pl[s]; if (p.leftUsed.indexOf(false) < 0) return null;
+    var cost = WH_.API.hasSp(p, 203) ? 4 : 5, have = ((G.tasks.proj || {})[s]) || 0, need = have === 0 ? 1 : have === 1 ? 2 : 99;
+    if (p.wFree < need) return null;
+    var ids = WH_.API.projectsInPlay(G).slice(), best = 0;
+    p.hand.forEach(function (id) { var x = WH_.CARD[id]; if (x && x.type === 'project' && ids.indexOf(id) < 0) ids.push(id); });
+    ids.forEach(function (pid) {
+      var pr = WH_.CARD[pid];
+      WH_.projectSlots(G, s, pid).forEach(function (o) {
+        var sl = pr.slots[o.slot], v = sl.cp * (p.cons + sl.cp > 10 ? 2.6 : 2) + sl.rp * 0.6 + 1.5;   // +1.5: the left-edge bonus
+        if (o.animal) v -= WH_.CARD[o.animal].ap;
+        if (v > best) best = v;
+      });
+    });
+    return best >= W.pv ? { v: best, cost: cost } : null;
+  }
+  // the plan's allowed turn moves (null = no plan, choose freely): fire Association at the needed strength (fewest X-tokens),
+  // else only moves that slide Association one slot right (any card right of it, incl. its X-token action)
+  function planMoves(G, s, L) {
+    var p = G.pl[s], rp = readyProj(G, s);
+    if (!rp) return null;
+    var at = slot(p, 'assoc'), mods = (p.venom.assoc || 0) + (p.constr.assoc || 0);
+    var fire = L.filter(function (m) { return m.t === 'act' && m.a === 'assoc' && at + m.x - mods >= rp.cost; }).sort(function (a, b) { return a.x - b.x; });
+    if (fire.length) return [fire[0]];
+    var push = L.filter(function (m) { return (m.t === 'act' || m.t === 'xtok') && m.a !== 'assoc' && slot(p, m.a) > at; });
+    return push.length ? push : null;
+  }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
@@ -154,6 +189,11 @@ var WHAI = (function () {
     if (cfg.noise && rng(st) < cfg.noise) {   // easy: often a plain random choice (but never a silly pass when something else exists)
       var nz = L.filter(function (m) { return m.t !== 'skip' && m.t !== 'stop' && m.t !== 'xtok'; });
       var pool = nz.length ? nz : L; return pool[Math.floor(rng(st) * pool.length)];
+    }
+    if (cfg.plan) {
+      if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } }
+      else if (e.k === 'assoc') { var pj = L.filter(function (m) { return m.k === 'proj'; }); if (pj.length) L = pj; }
+      else if (e.k === 'upgrade') { for (var u = 0; u < UPORD.length; u++) { var um = L.filter(function (m) { return m.a === UPORD[u]; }); if (um.length) return um[0]; } }
     }
     if (cfg.prune !== false) L = prune(G, s, L);
     var C = sample(L, cfg.cand, st), best = C[0], bv = -1e9, R = [];
