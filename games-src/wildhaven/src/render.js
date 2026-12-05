@@ -220,11 +220,14 @@ var WHR = (function () {
       b.appendChild(el('span', 'wh-astr', String(i + 1)));
       b.appendChild(el('span', 'wh-aname', actName(a)));
       if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
+      if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
       b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : ''));
       row.appendChild(b);
     });
     return row;
   }
+  var LOCKAT = { cards: 4, assoc: 5, sponsors: 6 };
+  function lockWhy(a, short) { var n = LOCKAT[a] || 4; return short ? 'Lesson ' + n : actName(a) + ' unlocks in lesson ' + n + '.'; }
   function hand(G, seat, P) {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);
@@ -287,7 +290,7 @@ var WHR = (function () {
       case 'upgrade': return 'Upgrade ' + actName(mv.a);
       case 'choose': return chooseName(mv.o);
       case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
-      case 'left': return 'Board marker ' + (mv.i + 1);
+      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + (lc === 'inc3' ? ' (frees income space)' : '') : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action';
       case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
@@ -314,7 +317,7 @@ var WHR = (function () {
   }
   function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
   function chooseName(o) {
-    var M = { upgrade: 'Upgrade an action card', worker: 'Gain a worker', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
+    var M = { upgrade: 'Upgrade an action card', worker: 'Wake a helper', m10: '+10 money', x3: '+3 X-tokens', rep2: '+2 reputation', enc3: 'Free size 3 enclosure', inc3: 'More income at breaks', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
     return M[o] || String(o);
   }
   function logLine(G, e) {
@@ -323,6 +326,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, card: card, map: map, tracks: tracks, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, card: card, map: map, tracks: tracks, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, lockWhy: lockWhy, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

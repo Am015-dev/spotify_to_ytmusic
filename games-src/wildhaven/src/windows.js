@@ -196,7 +196,9 @@ var WHW = (function () {
         nw.onclick = function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } };
         var tt = el('button', 'gx-sb', 'Title'); tt.type = 'button';
         tt.onclick = function () { closeAll(); try { WHP.title(); } catch (e) { } };
-        S.appendChild(GX.row('Game', [nw, tt]));
+        var ls = el('button', 'gx-sb', 'Lessons'); ls.type = 'button';
+        ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
+        S.appendChild(GX.row('Game', [nw, ls, tt]));
       },
       sound: function (S) {
         var on = !(window.WHSFX && WHSFX.muted && WHSFX.muted());
@@ -207,7 +209,7 @@ var WHW = (function () {
         S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap to continue'], ['normal', 'Normal'], ['fast', 'Fast']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
-      about: { name: 'Wildhaven', version: 'M1', text: 'Art reused from the shelf; see credits.' }
+      about: { name: 'Wildhaven', version: 'M2', text: 'Art reused from the shelf; see credits.' }
     };
   }
 

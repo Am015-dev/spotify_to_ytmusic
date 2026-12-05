@@ -1,12 +1,12 @@
 // Blind bot: plays lesson 1 from the title screen tapping ONLY the one lit thing (the coach's ringed target, else the lit primary
 // button). It reads no text and knows no rules. PASS = the lesson's stage-end card appears with a Next button.
-//   node games-src/wildhaven/tests/blind-bot.js [--pc] [--file /abs/wildhaven.html]
+//   node games-src/wildhaven/tests/blind-bot.js [--pc] [--lesson l4] [--file /abs/wildhaven.html]  (--lesson: start that lesson directly)
 // Needs playwright (games-src/node_modules) and chromium at /opt/pw-browsers/chromium. Runs under turbo (scripts/turbo.js).
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const { chromium } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
 const { turbo } = require(path.join(ROOT, 'games-src', 'scripts', 'turbo'));
-const a = process.argv.slice(2), pc = a.includes('--pc');
+const a = process.argv.slice(2), pc = a.includes('--pc'), lesson = a.includes('--lesson') ? a[a.indexOf('--lesson') + 1] : null;
 const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
 (async () => {
   const b = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined });
@@ -19,6 +19,7 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
   await pg.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('wh-speed', 'fast'); } catch (e) { } });
   await pg.goto('http://wh.test/');
   await pg.waitForTimeout(400);
+  if (lesson) { await pg.evaluate(id => { document.querySelector('#wh-title').hidden = true; WHL.play(id); }, lesson); await pg.waitForTimeout(300); }
   let taps = 0, won = false, log = [];
   for (let i = 0; i < 60 && !won; i++) {
     const t = await pg.evaluate(() => {
