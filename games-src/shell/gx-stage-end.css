@@ -60,4 +60,4 @@ body.gxse-open>*:not(#gxse){visibility:hidden}
 @keyframes gxse-pulse{0%,100%{transform:none;box-shadow:0 4px 0 color-mix(in srgb,var(--gxse-go) 55%,#000)}50%{transform:scale(1.03);box-shadow:0 4px 0 color-mix(in srgb,var(--gxse-go) 55%,#000),0 0 0 6px color-mix(in srgb,var(--gxse-go) 35%,transparent)}}
 @keyframes gxse-glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--gxse-acc) 18%,transparent)}}
 @media (max-height:700px){.gxse-ban.art{min-height:96px}.gxse-st svg{width:42px;height:42px}.gxse-ban h2{font-size:26px}}
-@media (min-width:1024px){#gxse{font-size:16px}.gxse-card{width:min(560px,100%)}.gxse-why b,.gxse-why small,.gxse-strip p,.gxse-strip li span,.gxse-strip li i,.gxse-ban small{font-size:16px}.gxse-b{font-size:16px}}
+@media (min-width:1024px){#gxse{font-size:16px}.gxse-ban small,.gxse-ban p,.gxse-score,.gxse-rew em,.gxse-lock,.gxse-hint,.gxse-goal b,.gxse-notes,.gxse-sub,.gxse-strip p,.gxse-why b,.gxse-why small{font-size:16px!important}.gxse-card{width:min(560px,100%)}.gxse-why b,.gxse-why small,.gxse-strip p,.gxse-strip li span,.gxse-strip li i,.gxse-ban small{font-size:16px}.gxse-b{font-size:16px}}

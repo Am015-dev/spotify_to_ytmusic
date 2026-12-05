@@ -2,7 +2,7 @@
 // One look in every game: a full-screen card over the board. Result: banner (art) + Win/Lose title, 3 stars (each says why;
 // unearned ones dim with how to earn them), reward count-up, a strip showing where the stage sits on the journey, ONE big
 // primary button (Next stage / Try again) plus small Replay and Journey map. Start: goal + the 3 stars you can earn + Play.
-// Docs: shell/STAGE-END.md. Pure helpers (next, rows, strip) are node-safe: require('./gx-stage-end.js').
+// Docs: games-src/JOURNEY-END.md. Pure helpers (next, rows, strip) are node-safe: require('./gx-stage-end.js').
 (function (root) {
   'use strict';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
