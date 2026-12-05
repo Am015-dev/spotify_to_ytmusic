@@ -129,7 +129,7 @@ function resolveRound(G, B) {
   ['att', 'def'].forEach(function (r) { if (B.cards[r]) G.disc.push(B.cards[r]); }); var usedCards = B.cards; B.cards = {};
   if (B.round === 1 && (usedCards.att || usedCards.def)) { var ms = G.C.marshal; if (ms && (ms === B.to || ms === B.from) && usedCards[B.as === 'G' ? 'att' : 'def']) { drawCard(G, 'G', G.deck.GC.length ? 'GC' : 'GS'); } }
   log(G, null, 'Round ' + B.round + ': ' + (B.as === 'D' ? 'Dawn' : 'Gloam') + ' ' + hA + ' hit' + (hA === 1 ? '' : 's') + ', ' + (B.ds === 'D' ? 'Dawn' : 'Gloam') + ' ' + hD, 'round');
-  ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from });
+  ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from, as: B.as });
   ar = bArmies(G, B); var ua = units(ar.att), ud = units(ar.def);
   if (ud === 0) { wipe(G, B, false); if (ua > 0 && !B.siege && !B.sortie) { B.stage = 'advance'; G.pend.side = B.as; B.won = true; return; } if (B.siege) captureSiege(G, B); endBattle(G, B, 'won'); return; }
   if (ua === 0) { wipe(G, B, true); endBattle(G, B, 'lost'); return; }

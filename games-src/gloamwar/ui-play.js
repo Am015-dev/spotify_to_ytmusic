@@ -44,7 +44,7 @@ const VIDEO = process.env.VIDEO, SECS = +(process.env.SECS || 0), SLOW = !!proce
       else if (m.t === 'pass') done = await tapSel(actKey('pass'));
       else if (m.t === 'lamp') { if (await tapSel(actKey('lamp'))) done = await tapSel(actKey('lamp-' + m.f)); }
       else if (m.t === 'die') {
-        await tapSel('#mydice .die[data-i="' + m.i + '"]'); if (m.as) await tapSel(actKey('as-' + m.as));
+        await tapSel('#mydice .die[data-is~="' + m.i + '"]'); if (m.as) await tapSel(actKey('as-' + m.as));
         if (m.a === 'card') { if (await tapSel(actKey('card'))) done = await tapSel('#sheet [data-p="' + m.c + '"]'); }
         else if (m.a === 'dip' || m.a === 'draw') { if (await tapSel(actKey(m.a))) { const k2 = actKey(m.a === 'dip' ? 'dip-' + m.n : 'draw-' + m.d); if (await p.$(k2)) await tapSel(k2); done = true; } }
         else if (m.a === 'minion' || m.a === 'hero') done = await tapSel(actKey(m.a + '-' + m.c));

@@ -67,8 +67,9 @@ COACH.get = function () {
     else if (m.t === 'lamp') return null;
     else if (m.t === 'die') {
       var f = G.dice[me][m.i], fn = FACE_NAME[f] || 'action';
-      if (UI.die == null) { el = function () { return $q('#mydice .die[data-i="' + m.i + '"]'); }; t = 'Tap the ' + fn + ' die: ' + (WHY[m.a] || 'a strong move'); }
-      else if (UI.die !== m.i) return null;
+      fn = DICE.word(f);
+      if (UI.die == null) { el = function () { return $q('#mydice .die[data-is~="' + m.i + '"]'); }; t = 'Tap the ' + fn + ' die: ' + (WHY[m.a] || 'a strong move'); }
+      else if (G.dice[me][UI.die] !== f) return null;
       else if (f === 'W' && !UI.asFace && m.as) { el = cAct('as-' + m.as); t = 'Use it as ' + (FACE_NAME[m.as] || m.as); }
       else if (m.a === 'dip' || m.a === 'draw') { if (UI.sub) { el = cAct(m.a === 'dip' ? 'dip-' + m.n : 'draw-' + m.d); t = m.a === 'dip' ? 'Stir ' + NATIONS[m.n].short : 'Draw from this deck'; } else { el = cAct(m.a); t = (m.a === 'dip' ? 'Stir a nation: ' : 'Draw a card: ') + (m.a === 'dip' ? NATIONS[m.n].short + ' nears war' : 'cards win battles'); } }
       else if (m.a === 'minion' || m.a === 'hero') { el = cAct(m.a + '-' + m.c); t = CHARS[m.c].short + ' enters the war'; }
