@@ -97,7 +97,7 @@ var OST = (function () {
     var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
     s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'oa-pt'); s.setAttribute('aria-hidden', 'true');
     s.innerHTML = '<circle cx="20" cy="20" r="19.5" fill="#d8b45a"/><circle cx="20" cy="20" r="17.6" fill="' + col + '"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#f1d68c" stroke-opacity=".45" stroke-width=".6"/>' +
-      '<text x="20" y="25" text-anchor="middle" font-size="' + (ini.length > 1 ? 12 : 15) + '" fill="#f3ead6" font-weight="700" font-family="Josefin Sans,sans-serif">' + ini + '</text>';
+      '<text x="20" y="25.5" text-anchor="middle" font-size="' + (ini.length > 1 ? 14 : 17) + '" fill="#f3ead6" font-weight="700" font-family="Josefin Sans,sans-serif">' + ini + '</text>';
     return s;
   }
   // ---------- rewards: the newest card back unlocked tints every card back
