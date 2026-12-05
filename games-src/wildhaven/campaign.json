@@ -1,0 +1,36 @@
+{
+ "game": "wildhaven",
+ "title": "The First Gates",
+ "version": 1,
+ "cast": {
+  "guide": { "name": "Warden Ada", "icon": "leaf", "color": "#3f8f4e" },
+  "rival": { "name": "Juniper", "icon": "fox", "color": "#b5442f" }
+ },
+ "acts": [
+  { "act": 1, "title": "Opening Day", "blurb": "Build your first enclosures and welcome your first animals." }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1", "act": 1, "title": "A Place to Live", "boss": false, "lesson": "l1",
+   "intro": [ { "who": "guide", "text": "Every zoo starts with a fence. Let us build one." } ],
+   "outro": [ { "who": "guide", "text": "An empty enclosure is a promise. Next, an animal." } ],
+   "opponent": { "name": "Juniper", "cast": "rival", "aiLevel": "easy", "personality": "Patient, builds slowly." },
+   "goal": "Build an enclosure", "stars": ["Build an enclosure", "Cover a bonus space", "Build size 3"]
+  },
+  {
+   "id": "c2", "act": 1, "title": "First Arrival", "boss": false, "lesson": "l2",
+   "intro": [ { "who": "guide", "text": "The wombat crate is here. Find it a home." } ],
+   "outro": [ { "who": "guide", "text": "Visitors are lining up. Appeal pays you at every break." } ],
+   "opponent": { "name": "Juniper", "cast": "rival", "aiLevel": "easy", "personality": "Patient, builds slowly." },
+   "goal": "Place an animal", "stars": ["Place an animal", "Gain 4 appeal", "Keep 10 money"]
+  },
+  {
+   "id": "c3", "act": 1, "title": "Opening Week", "boss": false, "lesson": "l3",
+   "intro": [ { "who": "guide", "text": "Now on your own: build and fill. Two animals by the end of the week." } ],
+   "outro": [ { "who": "guide", "text": "A real zoo at last. The association wants to meet you." } ],
+   "opponent": { "name": "Juniper", "cast": "rival", "aiLevel": "easy", "personality": "Patient, builds slowly." },
+   "goal": "2 animals in 8 turns", "stars": ["2 animals in 8 turns", "Within 6 turns", "Reach 8 appeal"]
+  }
+ ]
+}

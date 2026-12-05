@@ -1,0 +1,285 @@
+/* Wildhaven rendering (global WHR): pure DOM builders from the engine state G and a plan P (what the current human decision lights up).
+   The controller (play.js) owns the game loop and calls WHR.all(G, P). No game rules here: legality comes from WH.legal via the plan. */
+var WHR = (function () {
+  'use strict';
+  var N = window.WH_NAMES || {}, D = WH.DATA, CARD = WH.CARD;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || id; }
+  function actName(a) { return (N.actions && N.actions[a]) || a; }
+  function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
+  function iconName(k) { return (N.icons && N.icons[k]) || k; }
+  var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, at) { var e = document.createElementNS(SVGNS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  // small inline icons (no emoji)
+  var IC = {
+    money: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e7b33c" stroke="#7a5310" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4" stroke="#5b3c08" stroke-width="1.8" fill="none"/></svg>',
+    appeal: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.4"/></svg>',
+    cons: '<svg viewBox="0 0 24 24"><path d="M12 21C6 17 4 13 4 9a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 4-2 8-8 12z" fill="#2f8f8a" stroke="#134543" stroke-width="1.4"/></svg>',
+    rep: '<svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5z" fill="#7a5aa8" stroke="#33204f" stroke-width="1.4"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b4a5a" stroke="#c9d6e2" stroke-width="1.6"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4"/></svg>',
+    worker: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#d9783b" stroke="#5c2a0c" stroke-width="1.4"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8z" fill="#d9783b" stroke="#5c2a0c" stroke-width="1.4"/></svg>',
+    brk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#f6efdc" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#f6efdc" stroke-width="2" fill="none"/></svg>',
+    card: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#f6efdc" stroke="#2b2418" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#2b2418" stroke-width="1.4"/></svg>',
+    sci: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="#e9f4ff" stroke="#2b5a8a" stroke-width="1.6"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#2b2418"/><path d="M12 10.5v6M12 7.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>'
+  };
+  function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
+  function picIcon(k) {
+    var u = WHART.icon(k);
+    if (u) { var i = el('img', 'wh-pic'); i.src = u; i.alt = iconName(k); i.title = iconName(k); return i; }
+    var s = ic(k === 'sci' ? 'sci' : 'card'); s.title = iconName(k); return s;
+  }
+  function stat(k, v, label, eng) {
+    var b = el('div', 'wh-stat wh-s-' + k); b.appendChild(ic(k));
+    var t = el('span', 'wh-sv', String(v)); if (eng) t.setAttribute('data-engine', eng); b.appendChild(t);
+    if (label) b.appendChild(el('span', 'wh-sl', label));
+    return b;
+  }
+
+  // ------------------------------------------------------------------ card faces
+  function card(id, o) {
+    o = o || {};
+    var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
+    var e = el(o.tag || 'div', 'wh-card wh-' + type + (o.mini ? ' wh-mini' : '') + (o.big ? ' wh-big' : ''));
+    e.setAttribute('data-card', id);
+    var top = el('div', 'wh-ctop'); top.appendChild(el('span', 'wh-cname', nm(id)));
+    var cost = type === 'animal' ? (o.seat != null && WH.animalCost ? safe(function () { return WH.animalCost(o.G, o.seat, c); }, c.cost) : c.cost) : type === 'sponsor' ? c.lvl : null;
+    if (cost != null) { var cc = el('span', 'wh-cost' + (type === 'sponsor' ? ' wh-lvl' : ''), String(cost)); cc.title = type === 'sponsor' ? 'Sponsor level ' + cost : 'Costs ' + cost + ' money'; top.appendChild(cc); }
+    e.appendChild(top);
+    var art = el('div', 'wh-cart'), u = WHART.card(id);
+    if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false; art.appendChild(im); }
+    e.appendChild(art);
+    var row = el('div', 'wh-icons');
+    if (type === 'animal') {
+      (c.cat || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      (c.cont || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      var sz = el('span', 'wh-size', 'Size ' + c.size); row.appendChild(sz);
+      if (c.rock) row.appendChild(el('span', 'wh-req wh-rock', c.rock + ' rock'));
+      if (c.water) row.appendChild(el('span', 'wh-req wh-water', c.water + ' water'));
+    } else if (type === 'sponsor') {
+      (c.icons || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      row.appendChild(el('span', 'wh-size', 'Sponsor'));
+    } else if (type === 'project') {
+      row.appendChild(el('span', 'wh-size', 'Project'));
+      (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
+    }
+    if (!o.mini) e.appendChild(row);
+    if (!o.mini && c.text) e.appendChild(el('div', 'wh-ctext', c.text));
+    var gain = el('div', 'wh-gain');
+    if (c.ap) { var g1 = el('span', 'wh-g wh-g-ap'); g1.appendChild(ic('appeal')); g1.appendChild(document.createTextNode('+' + c.ap)); gain.appendChild(g1); }
+    if (c.cp) { var g2 = el('span', 'wh-g wh-g-cp'); g2.appendChild(ic('cons')); g2.appendChild(document.createTextNode('+' + c.cp)); gain.appendChild(g2); }
+    if (c.rp) { var g3 = el('span', 'wh-g wh-g-rp'); g3.appendChild(ic('rep')); g3.appendChild(document.createTextNode('+' + c.rp)); gain.appendChild(g3); }
+    if (gain.childNodes.length) e.appendChild(gain);
+    if (!o.big && !o.noInfo) { var ib = el('button', 'wh-cinfo'); ib.type = 'button'; ib.setAttribute('aria-label', 'Read ' + nm(id)); ib.appendChild(ic('info')); ib.setAttribute('data-zoom', id); e.appendChild(ib); }
+    return e;
+  }
+  function safe(f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } }
+
+  // ------------------------------------------------------------------ hex map
+  var HW = 40, HH = 46;   // pointy hex: width, height
+  function hexPts(cx, cy) { var p = [], r = HH / 2; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+  function center(r, c) { return [HW / 2 + c * HW + (r & 1 ? HW / 2 : 0), HH / 2 + r * HH * 0.75]; }
+  var BCOL = { kiosk: '#d9783b', pavilion: '#c55a8c', enc1: '#a77b4a', enc2: '#a77b4a', enc3: '#a77b4a', enc4: '#a77b4a', enc5: '#a77b4a', petting: '#d1a33a', reptile: '#4f8a5b', aviary: '#4d7fb3' };
+  var BON = { x: 'X', m5: '+5', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', upgrade: 'up', inc3: 'inc' };
+  function map(G, seat, P) {
+    P = P || {};
+    var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
+    rows.forEach(function (r) { cols = Math.max(cols, r.length); });
+    var W = cols * HW + HW / 2 + 4, H = rows.length * HH * 0.75 + HH / 4 + 4;
+    var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
+    s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp); s.appendChild(defs);
+    var owner = {}; p.bld.forEach(function (b, bi) { b.cells.forEach(function (k) { owner[k] = bi; }); });
+    var lit = P.hex || {}, ghost = {}; (P.ghost || []).forEach(function (k) { ghost[k] = 1; });
+    var changed = {}; (P.changed || []).forEach(function (k) { changed[k] = 1; });
+    I.keys.forEach(function (k) {
+      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k];
+      var g = sv('g', { class: 'wh-hex', 'data-cell': k });
+      var fill = cell.t === 'R' ? '#9a8d78' : cell.t === 'W' ? '#5aa3cf' : '#8fbf6a';
+      if (bi != null) fill = BCOL[p.bld[bi].type] || '#b98a54';
+      var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? '#3a2a14' : '#557a3d', 'stroke-width': bi != null ? 1.6 : 1 });
+      g.appendChild(poly);
+      if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
+      if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
+      if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
+      if (bi == null && cell.bonus && !(p.got && p.got[k])) {
+        g.appendChild(sv('circle', { cx: xy[0], cy: xy[1], r: 10, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
+        var tx = sv('text', { x: xy[0], y: xy[1] + 3.5, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#2b2418' }); tx.textContent = BON[cell.bonus] || cell.bonus; g.appendChild(tx);
+      }
+      if (lit[k]) { g.setAttribute('class', 'wh-hex wh-legal'); g.setAttribute('data-legal', '1'); }
+      if (ghost[k]) g.setAttribute('class', 'wh-hex wh-ghost' + (lit[k] ? ' wh-legal' : ''));
+      if (changed[k]) g.setAttribute('class', g.getAttribute('class') + ' wh-changed');
+      g.appendChild(sv('polygon', { points: hexPts(xy[0], xy[1]), fill: 'transparent', class: 'wh-hit' }));
+      s.appendChild(g);
+    });
+    // building art + occupants on top
+    p.bld.forEach(function (b, bi) {
+      var cx = 0, cy = 0; b.cells.forEach(function (k) { var c = I.cells[k]; var xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; });
+      cx /= b.cells.length; cy /= b.cells.length;
+      var g = sv('g', { class: 'wh-bld', 'data-bld': bi, 'pointer-events': 'none' });
+      var an = b.an || [];
+      if (an.length) {
+        an.slice(0, 3).forEach(function (aid, j) {
+          var u = WHART.card(aid), ox = (j - (Math.min(an.length, 3) - 1) / 2) * 16;
+          g.appendChild(sv('circle', { cx: cx + ox, cy: cy, r: 13, fill: '#fff', stroke: '#2b2418', 'stroke-width': 1.5 }));
+          if (u) { var im = sv('image', { href: u, x: cx + ox - 12, y: cy - 12, width: 24, height: 24, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }); g.appendChild(im); }
+        });
+      } else {
+        var u2 = WHART.bld(b.type);
+        if (u2 && b.cells.length >= 1) {
+          g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.2 }));
+          g.appendChild(sv('image', { href: u2, x: cx - 12, y: cy - 12, width: 24, height: 24, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
+        }
+        if (/^enc/.test(b.type)) { var t = sv('text', { x: cx, y: cy + 23, 'text-anchor': 'middle', 'font-size': 8.5, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+      }
+      s.appendChild(g);
+    });
+    return s;
+  }
+
+  // ------------------------------------------------------------------ panels
+  function tracks(G, seat, compact) {
+    var p = G.pl[seat], box = el('div', compact ? 'wh-strip' : 'wh-tracks'), pre = 'G.pl[' + seat + '].';
+    if (!compact) {
+      var race = el('div', 'wh-race');
+      var gap = -WH.vp(G, seat);
+      race.appendChild(el('div', 'wh-rt', gap > 0 ? 'Meet in ' + gap : 'Tracks met'));
+      var bar = el('div', 'wh-bar'), a = el('i', 'wh-bar-a'), c = el('i', 'wh-bar-c');
+      var tot = 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
+      bar.appendChild(a); bar.appendChild(c); race.appendChild(bar);
+      race.appendChild(el('div', 'wh-rnote', 'Appeal grows right, conservation left. The game ends when they meet.'));
+      box.appendChild(race);
+    }
+    box.appendChild(stat('appeal', p.appeal, compact ? '' : 'Appeal', pre + 'appeal'));
+    box.appendChild(stat('cons', p.cons, compact ? '' : 'Conservation', pre + 'cons'));
+    box.appendChild(stat('money', p.money, compact ? '' : 'Money', pre + 'money'));
+    box.appendChild(stat('rep', p.rep, compact ? '' : 'Reputation', pre + 'rep'));
+    box.appendChild(stat('x', p.x, compact ? '' : 'X-tokens', pre + 'x'));
+    if (!compact) box.appendChild(stat('worker', p.wFree + '/' + p.wTotal, 'Workers free'));
+    if (G.brkMax) box.appendChild(stat('brk', G.brk + '/' + G.brkMax, compact ? '' : 'Break track'));
+    return box;
+  }
+  function opp(G, s) {
+    var p = G.pl[s], b = el('button', 'wh-opp'); b.type = 'button'; b.setAttribute('data-opp', s);
+    b.appendChild(el('b', '', (G.seats[s] && G.seats[s].name) || 'Rival'));
+    var r = el('span', 'wh-oppst'); r.appendChild(stat('appeal', p.appeal)); r.appendChild(stat('cons', p.cons)); r.appendChild(stat('money', p.money)); b.appendChild(r);
+    b.appendChild(el('small', '', 'Tap to see their zoo'));
+    return b;
+  }
+  function acts(G, seat, P) {
+    var p = G.pl[seat], row = el('div', 'wh-actrow'), lit = P.acts || {};
+    p.slots.forEach(function (a, i) {
+      var b = el('button', 'wh-act' + (lit[a] ? ' wh-ok' : '') + (P.selAct === a ? ' wh-sel' : '')); b.type = 'button'; b.setAttribute('data-act', a);
+      if (lit[a]) b.setAttribute('data-legal', '1');
+      var u = WHART.url(ACTIMG[a]); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
+      b.appendChild(el('span', 'wh-astr', String(i + 1)));
+      b.appendChild(el('span', 'wh-aname', actName(a)));
+      if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
+      b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : ''));
+      row.appendChild(b);
+    });
+    return row;
+  }
+  function hand(G, seat, P) {
+    var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
+    if (P.showDisp) return disp(G, P, true);
+    if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand'));
+    p.hand.forEach(function (id) {
+      var c = card(id, { G: G, seat: seat, tag: 'button' }); c.type = 'button';
+      if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
+      if (P.kept && P.kept.indexOf(id) >= 0) c.classList.add('wh-kept');
+      if (P.selCard === id) c.classList.add('wh-sel');
+      if (P.dimOthers && !lit[id]) c.classList.add('wh-dim');
+      c.setAttribute('data-hand', id);
+      row.appendChild(c);
+    });
+    return row;
+  }
+  function disp(G, P, inHand) {
+    var row = el('div', inHand ? 'wh-handrow wh-disprow' : 'wh-dispgrid'), lit = P.disp || {};
+    if (inHand) row.appendChild(el('div', 'wh-dhead', 'Display: tap a lit card'));
+    G.disp.forEach(function (id, i) {
+      if (!id) return;
+      var c = card(id, { G: G, tag: 'button', mini: !inHand }); c.type = 'button'; c.setAttribute('data-disp', i);
+      c.appendChild(el('span', 'wh-folder', 'Slot ' + (i + 1)));
+      if (lit[i] != null) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
+      if (P.selDisp === i) c.classList.add('wh-sel');
+      row.appendChild(c);
+    });
+    return row;
+  }
+  function rail(P) {
+    var r = el('ol', 'wh-steps'), steps = ['Pick action', 'Choose', 'Confirm', 'Rival'];
+    steps.forEach(function (s, i) { var li = el('li', (P.step === i ? 'on' : P.step > i ? 'done' : ''), s); r.appendChild(li); });
+    return r;
+  }
+  // plain words for any legal move (used by choice lists, banners, tests)
+  function describe(G, mv) {
+    var t = mv.t;
+    switch (t) {
+      case 'act': return 'Use ' + actName(mv.a) + (mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : '');
+      case 'xtok': return 'Skip ' + actName(mv.a) + ': take 1 X-token';
+      case 'keep': return 'Keep ' + nm(mv.c);
+      case 'animal': return 'Place ' + nm(mv.c);
+      case 'build': return 'Build ' + bldName(mv.b);
+      case 'draw': return 'Draw from the deck';
+      case 'pick': return 'Take from the display';
+      case 'snap': return 'Take ' + nm(G.disp[mv.i]) + ' from the display';
+      case 'take': return mv.from === 'deck' ? 'Take a card from the deck' : 'Take ' + nm(G.disp[mv.from]);
+      case 'drop': return 'Discard ' + nm(mv.c);
+      case 'sponsor': return 'Play ' + nm(mv.c);
+      case 'sbreak': return 'Take money (break track moves)';
+      case 'done': return 'Finish this action';
+      case 'skip': return 'Skip';
+      case 'stop': return 'Stop';
+      case 'task':
+        if (mv.k === 'rep') return 'Gain reputation';
+        if (mv.k === 'zoo') return 'Partner zoo: ' + iconName(mv.c);
+        if (mv.k === 'uni') return 'University: ' + (unis(mv.u));
+        if (mv.k === 'proj') return 'Support ' + nm(mv.p) + (mv.slot != null ? ' (level ' + (mv.slot + 1) + ')' : '') + (mv.animal ? ' with ' + nm(mv.animal) : '');
+        return 'Association task';
+      case 'donate': return 'Donate to conservation';
+      case 'upgrade': return 'Upgrade ' + actName(mv.a);
+      case 'choose': return chooseName(mv.o);
+      case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
+      case 'left': return 'Board marker ' + (mv.i + 1);
+      case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
+      case 'extra': return 'Extra ' + actName(mv.a) + ' action';
+      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
+      case 'tok': return 'Token on ' + actName(mv.a);
+      case 'mult': return 'Multiplier on ' + actName(mv.a);
+      case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
+      case 'uni': return 'University: ' + unis(mv.u);
+      case 'dropFinal': return 'Drop final card ' + nm(mv.f);
+      case 'keepFinal': return 'Keep final card ' + nm(mv.f);
+      case 'tuck': return 'Tuck ' + nm(mv.c);
+      case 'sell': return 'Sell ' + nm(mv.c);
+      case 'keepOf': return 'Keep ' + nm(mv.c);
+      case 'digDisp': return 'Take ' + nm(G.disp[mv.i]);
+      case 'digHand': return 'Swap ' + nm(mv.c);
+      case 'moveIn': return 'Move in ' + nm(mv.c);
+      case 'assert': return 'Claim ' + nm(mv.p);
+      case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a);
+      case 'pilf': return 'Give ' + mv.give;
+      case 'drive': return 'Push ' + actName(mv.a);
+      case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
+      case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';
+      default: return t;
+    }
+  }
+  function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
+  function chooseName(o) {
+    var M = { upgrade: 'Upgrade an action card', worker: 'Gain a worker', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
+    return M[o] || String(o);
+  }
+  function logLine(G, e) {
+    var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
+    var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary)\b/g, function (m) { return bldName(m); });
+    if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
+    return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
+  }
+  return { el: el, card: card, map: map, tracks: tracks, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+})();
+if (typeof module !== 'undefined') module.exports = WHR;

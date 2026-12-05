@@ -1,0 +1,360 @@
+/* Wildhaven controller (global WHP): game loop, the human decision -> board mapping (plan), AI turns one move at a time with a
+   banner and ONE Continue button, previews before commit, score pops, windows, title, save. Rules live only in the engine (WH). */
+var WHP = (function () {
+  'use strict';
+  var G = null, U = {}, P = {}, aiWait = null, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
+  var $ = function (s) { return document.querySelector(s); };
+  var el = function (t, c, x) { return WHR.el(t, c, x); };
+  var turbo = function () { return !!window.WH_TURBO; };
+  var quiet = function () { try { return turbo() || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+  function speed() { try { return localStorage.getItem('wh-speed') || 'tap'; } catch (e) { return 'tap'; } }
+  function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
+  function top() { return G && G.pend[G.pend.length - 1]; }
+  function isAI(s) { return !!(G.seats[s] && G.seats[s].ai); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function seatName(s) { return (G.seats[s] && G.seats[s].name) || (s === H ? 'You' : 'Rival'); }
+  function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
+  var STATS = ['appeal', 'cons', 'money', 'rep', 'x'], SNAME = { appeal: 'appeal', cons: 'conservation', money: 'money', rep: 'reputation', x: 'X-token' };
+  function snap(g, s) { var p = g.pl[s], o = {}; STATS.forEach(function (k) { o[k] = p[k]; }); o.hand = p.hand.length; return o; }
+  function diffText(a, b) {
+    var out = [];
+    STATS.forEach(function (k) { var d = b[k] - a[k]; if (d) out.push((d > 0 ? '+' : '') + d + ' ' + SNAME[k]); });
+    var dh = b.hand - a.hand; if (dh > 0) out.push('+' + dh + ' card' + (dh > 1 ? 's' : ''));
+    return out.join(', ');
+  }
+  // exact preview: run the move on a copy of the game and compare the human's numbers
+  function preview(mv) {
+    try { var g = WH.clone(G), s = WH.toMove(G), a = snap(g, s); WH.apply(g, mv); return diffText(a, snap(g, s)); } catch (e) { return ''; }
+  }
+  function strengthLine(a, n) {
+    return { animals: 'Play animals into your enclosures', build: 'Build, total size up to ' + n, cards: 'Draw new cards (more with higher strength)',
+      assoc: 'One association task worth up to ' + n, sponsors: 'Play a sponsor up to level ' + n + ', or take money' }[a] || '';
+  }
+
+  // ------------------------------------------------------------------ plan: what the current decision lights up
+  function plan() {
+    var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
+    if (!G) return P;
+    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = aiWait.text; P.primary = { label: 'Continue', fn: aiWait.go }; P.changed = aiWait.cells; return P; }
+    if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
+    var t = top(); if (!t) return P;
+    if (isAI(t.seat)) { P.step = 3; P.prompt = seatName(t.seat) + ' is playing'; P.primary = { label: 'Continue', fn: runAI }; return P; }
+    var L = WH.legal(G), used = [], p = G.pl[t.seat], k = t.k;
+    var use = function (m) { used.push(m); };
+    var setMv = function (m) { U.mv = m; sfx('select'); render(); };
+    var by = function (f) { return L.filter(f); };
+    P.why = t.why || '';
+    if (k === 'keep') {
+      P.step = 0; P.kept = t.kept || [];
+      by(function (m) { return m.t === 'keep'; }).forEach(function (m) { use(m); P.hand[m.c] = function () { toast('Kept ' + WHR.nm(m.c)); act(m); }; });
+      var left = (t.n || 4) - P.kept.length;
+      P.prompt = 'Keep ' + left + ' more card' + (left === 1 ? '' : 's');
+      P.sub = 'Tap the cards you want to start with.';
+    } else if (k === 'turn') {
+      var actsM = by(function (m) { return m.t === 'act'; });
+      actsM.forEach(function (m) { use(m); P.acts[m.a] = 1; });
+      by(function (m) { return m.t === 'xtok'; }).forEach(use);
+      P.step = U.act ? 2 : 0;
+      if (U.act && !P.acts[U.act]) U.act = null;
+      if (!U.act) { P.prompt = 'Pick an action card'; P.sub = 'Its slot number is its strength.'; }
+      else {
+        var mine = actsM.filter(function (m) { return m.a === U.act; }), maxX = Math.max.apply(null, mine.map(function (m) { return m.x || 0; }));
+        U.x = Math.max(0, Math.min(U.x || 0, maxX));
+        var n = p.slots.indexOf(U.act) + 1 + U.x, mv = { t: 'act', a: U.act, x: U.x };
+        P.selAct = U.act; P.prompt = WHR.actName(U.act) + ' at strength ' + n;
+        P.sub = strengthLine(U.act, n);
+        if (maxX > 0) P.xstep = { x: U.x, max: maxX };
+        P.primary = { label: 'Use ' + WHR.actName(U.act) + ' (' + n + ')', fn: function () { act(mv); } };
+        var xt = L.filter(function (m) { return m.t === 'xtok' && m.a === U.act; })[0];
+        if (xt) P.alt.push({ label: 'Skip: +1 X-token', fn: function () { act(xt); } });
+      }
+    } else if (k === 'animals') {
+      var am = by(function (m) { return m.t === 'animal'; }); am.forEach(use);
+      var key = function (m) { return m.c + '|' + m.from; };
+      am.forEach(function (m) { var kk = key(m); var f = function () { U.card = kk; U.mv = null; var c = am.filter(function (x) { return key(x) === kk; }); if (c.length === 1) U.mv = c[0]; sfx('select'); render(); }; if (m.from === 'hand') P.hand[m.c] = f; else P.disp[m.from] = f; });
+      if (U.card) {
+        var cand = am.filter(function (m) { return key(m) === U.card; });
+        if (!cand.length) U.card = null;
+        cand.forEach(function (m) { if (m.home != null && p.bld[m.home]) p.bld[m.home].cells.forEach(function (c) { P.hex[c] = function () { setMv(m); }; }); });
+        var cid = U.card ? U.card.split('|')[0] : null, fr = U.card ? U.card.split('|')[1] : null;
+        if (fr === 'hand') P.selCard = cid; else if (fr != null) P.selDisp = +fr;
+      }
+      if (U.mv && U.mv.t === 'animal') { P.ghost = U.mv.home != null && p.bld[U.mv.home] ? p.bld[U.mv.home].cells : []; P.primary = { label: 'Place ' + WHR.nm(U.mv.c), fn: function () { act(U.mv); } }; P.step = 2; P.prompt = 'Place it here?'; }
+      else if (U.card) { P.prompt = 'Tap a glowing enclosure'; }
+      else { P.prompt = am.length ? 'Pick an animal to place' : 'No animal fits right now'; P.sub = am.length ? 'Lit cards fit an empty enclosure you can afford.' : 'Build an enclosure first, or finish.'; }
+      P.showDisp = am.some(function (m) { return m.from !== 'hand'; }) && !am.some(function (m) { return m.from === 'hand'; });
+    } else if (k === 'build' || k === 'freeBuild') {
+      var bm = by(function (m) { return m.t === 'build'; }); bm.forEach(use);
+      var types = []; bm.forEach(function (m) { if (types.indexOf(m.b) < 0) types.push(m.b); });
+      if (types.length === 1) U.bld = types[0];
+      if (U.bld && types.indexOf(U.bld) < 0) U.bld = null;
+      P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b] || {}; return { b: b, label: WHR.bldName(b), cost: k === 'freeBuild' ? 0 : bd.cost, size: bd.size, sel: U.bld === b, fn: function () { U.bld = b; U.mv = null; sfx('select'); render(); } }; });
+      if (U.bld) {
+        var bmm = bm.filter(function (m) { return m.b === U.bld; });
+        bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && U.mv.b === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i]); }; }); });
+      }
+      if (U.mv && U.mv.t === 'build') { P.ghost = U.mv.cells; P.step = 2; P.prompt = 'Build here? Tap again to turn'; P.primary = { label: 'Build ' + WHR.bldName(U.mv.b), fn: function () { act(U.mv); } }; }
+      else { P.prompt = U.bld ? 'Tap a glowing space' : (types.length ? 'Pick a building' : 'Nothing more to build'); P.sub = t.left != null ? 'Size left this action: ' + t.left : ''; }
+    } else if (k === 'sponsors' || k === 'okapi') {
+      var sm = by(function (m) { return m.t === 'sponsor'; }); sm.forEach(use);
+      var skey = function (m) { return m.c + '|' + m.from; };
+      sm.forEach(function (m) { var kk = skey(m); var f = function () { U.card = kk; var c = sm.filter(function (x) { return skey(x) === kk; }); U.mv = c.length === 1 ? c[0] : (c[0].cells ? null : c[0]); sfx('select'); render(); }; if (m.from === 'hand') P.hand[m.c] = f; else P.disp[m.from] = f; });
+      if (U.card) {
+        var sc = sm.filter(function (m) { return skey(m) === U.card; });
+        sc.forEach(function (m) { (m.cells || []).forEach(function (c) { P.hex[c] = function () { var cs = sc.filter(function (x) { return (x.cells || []).indexOf(c) >= 0; }); var i = U.mv && U.mv.cells && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i]); }; }); });
+        if (U.card.split('|')[1] === 'hand') P.selCard = U.card.split('|')[0];
+      }
+      if (U.mv && U.mv.t === 'sponsor') { P.ghost = U.mv.cells || []; P.step = 2; P.prompt = 'Play this sponsor?'; P.primary = { label: 'Play ' + WHR.nm(U.mv.c), fn: function () { act(U.mv); } }; }
+      else P.prompt = U.card ? 'Tap a glowing space' : (sm.length ? 'Pick a sponsor card' : 'No sponsor you can play');
+    } else if (k === 'cards') {
+      by(function (m) { return m.t === 'draw'; }).forEach(function (m) { use(m); P.primary = { label: 'Draw from the deck', fn: function () { act(m); } }; });
+      by(function (m) { return m.t === 'snap'; }).forEach(function (m) { use(m); P.disp[m.i] = function () { act(m); }; });
+      P.showDisp = by(function (m) { return m.t === 'snap'; }).length > 0;
+      P.prompt = P.showDisp ? 'Take a lit card or draw' : 'Draw new cards';
+    } else if (/^(drop|handLimit|sell|pouch)$/.test(k)) {
+      by(function (m) { return m.c && (m.t === 'drop' || m.t === 'sell' || m.t === 'tuck'); }).forEach(function (m) { use(m); P.hand[m.c] = function () { setMv(m); }; });
+      if (U.mv && P.hand[U.mv.c]) { P.selCard = U.mv.c; P.primary = { label: WHR.describe(G, U.mv), fn: function () { act(U.mv); } }; P.step = 2; }
+      P.prompt = k === 'sell' ? 'Sell cards for money?' : k === 'pouch' ? 'Pick a card to tuck' : 'Pick a card to discard';
+      P.dimOthers = true;
+    } else if (/^(take|snap|dig|smallSnap)$/.test(k)) {
+      L.forEach(function (m) {
+        var i = m.t === 'take' ? m.from : (m.t === 'snap' || m.t === 'digDisp') ? m.i : null;
+        if (typeof i === 'number') { use(m); P.disp[i] = function () { act(m); }; }
+        else if (m.t === 'take' && m.from === 'deck') { use(m); P.primary = { label: 'Take from the deck', fn: function () { act(m); } }; }
+      });
+      P.showDisp = true; P.prompt = 'Take a lit card';
+    } else {
+      // every other decision: a plain list of choices with their previews
+      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: preview(m), fn: function () { act(m); } }); });
+      P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
+      if (k === 'assoc') P.sub = 'Workers free: ' + p.wFree;
+    }
+    L.forEach(function (m) { if (used.indexOf(m) < 0) P.alt.push({ label: WHR.describe(G, m), fn: function () { act(m); } }); });
+    if (!P.primary && L.length === 1 && used.indexOf(L[0]) < 0) { var only = L[0]; P.primary = { label: WHR.describe(G, only), fn: function () { act(only); } }; P.alt = []; }
+    if (P.primary && U.mv) P.preview = preview(U.mv);
+    else if (P.primary && k === 'turn' && U.act) P.preview = '';
+    return P;
+  }
+
+  // ------------------------------------------------------------------ render
+  function render() {
+    if (!G) return;
+    P = plan();
+    var c = narrow();
+    document.body.classList.toggle('wh-narrow', c);
+    var L = $('#wh-left'); L.innerHTML = '';
+    L.appendChild(WHR.tracks(G, H, c));
+    if (c) { var db = el('button', 'wh-dispbtn', 'Display'); db.id = 'wh-dispbtn'; db.type = 'button'; L.querySelector('.wh-strip').appendChild(db); }
+    if (!c) for (var s = 0; s < G.n; s++) if (s !== H) L.appendChild(WHR.opp(G, s));
+    if (c) { var ob = el('button', 'wh-oppbtn', 'Rival'); ob.type = 'button'; ob.setAttribute('data-opp', H === 0 ? 1 : 0); if (G.n > 1) L.querySelector('.wh-strip').appendChild(ob); }
+    var M = $('#wh-map'); M.innerHTML = ''; M.appendChild(WHR.map(G, H, P));
+    var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, P));
+    var Hd = $('#wh-hand'); Hd.innerHTML = ''; Hd.appendChild(WHR.hand(G, H, Object.assign({}, P, { showDisp: P.showDisp && c })));
+    var R = $('#wh-rail'); R.innerHTML = ''; R.appendChild(WHR.rail(P));
+    var pr = $('#wh-prompt'); pr.innerHTML = '';
+    pr.appendChild(el('b', 'wh-pline', P.prompt || ''));
+    if (P.sub) pr.appendChild(el('span', 'wh-psub', P.sub));
+    if (P.preview) pr.appendChild(el('span', 'wh-prev', P.preview));
+    var ctl = $('#wh-ctl'); if (!ctl) { ctl = el('div'); ctl.id = 'wh-ctl'; $('#wh-go').parentNode.insertBefore(ctl, $('#wh-go')); }
+    ctl.innerHTML = '';
+    if (P.xstep) {
+      var xs = el('div', 'wh-xstep'); xs.appendChild(el('span', '', 'X-tokens: ' + P.xstep.x));
+      var mi = el('button', 'wh-xb', '-'); mi.type = 'button'; mi.setAttribute('aria-label', 'One X-token less'); mi.disabled = P.xstep.x <= 0; mi.onclick = function () { U.x--; render(); };
+      var pl = el('button', 'wh-xb', '+'); pl.type = 'button'; pl.setAttribute('aria-label', 'One X-token more'); pl.disabled = P.xstep.x >= P.xstep.max; pl.onclick = function () { U.x++; sfx('tap'); render(); };
+      xs.appendChild(mi); xs.appendChild(pl); ctl.appendChild(xs);
+    }
+    if (P.chips) {
+      var ch = el('div', 'wh-chips');
+      P.chips.forEach(function (x) {
+        var b = el('button', 'wh-chip' + (x.sel ? ' wh-sel' : ' wh-ok')); b.type = 'button'; b.setAttribute('data-bld', x.b); if (!x.sel) b.setAttribute('data-legal', '1');
+        var u = WHART.bld(x.b); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
+        b.appendChild(el('span', 'wh-chn', x.label)); b.appendChild(el('span', 'wh-chc', x.cost + ' money, size ' + x.size));
+        b.onclick = x.fn; ch.appendChild(b);
+      });
+      ctl.appendChild(ch);
+    }
+    if (P.choices.length) {
+      var cl = el('div', 'wh-choices');
+      P.choices.forEach(function (x, i) { var b = el('button', 'wh-choice'); b.type = 'button'; b.setAttribute('data-choice', i); b.appendChild(el('b', '', x.label)); if (x.sub) b.appendChild(el('span', '', x.sub)); b.onclick = x.fn; cl.appendChild(b); });
+      ctl.appendChild(cl);
+    }
+    var go = $('#wh-go'); go.className = 'wh-primary' + (P.primary ? ' wh-pulse' : ''); go.setAttribute('data-gx-primary', '');
+    go.textContent = P.primary ? P.primary.label : (P.choices.length || Object.keys(P.hex).length || Object.keys(P.hand).length || Object.keys(P.disp).length || Object.keys(P.acts).length || P.chips ? 'Tap a lit choice' : 'Wait');
+    go.disabled = !P.primary;
+    var alt = $('#wh-alt'); alt.innerHTML = '';
+    P.alt.forEach(function (x, i) { var b = el('button', 'wh-sec', x.label); b.type = 'button'; b.setAttribute('data-alt', i); b.onclick = x.fn; alt.appendChild(b); });
+    var lg = $('#wh-log'); if (!lg) { lg = el('ul'); lg.id = 'wh-log'; alt.parentNode.insertBefore(lg, $('#wh-disp')); }
+    lg.innerHTML = ''; G.log.slice(-3).forEach(function (e) { lg.appendChild(el('li', '', WHR.logLine(G, e))); });
+    var dp = $('#wh-disp'); dp.innerHTML = '';
+    if (!c) { dp.appendChild(el('h3', '', 'Display')); dp.appendChild(WHR.disp(G, P)); }
+    var bs = $('#barstat'); if (bs) bs.textContent = 'Turn ' + (G.turn + 1) + (G.brkMax ? ' - Break ' + G.brk + '/' + G.brkMax : '');
+    $('.gx-dt') && ($('.gx-dt').textContent = aiWait ? seatName(aiWait.seat) + "'s turn" : G.over ? 'Game over' : (top() && isAI(top().seat) ? seatName(top().seat) + "'s turn" : 'Your turn'));
+    if (P.primary || P.choices.length) try { GX.showDock(); } catch (e) { }
+    try { var app = document.querySelector('.gx-app'); document.body.classList.toggle('wh-many', c && P.choices.length > 2); } catch (e) { }
+    hooks.render.forEach(function (f) { try { f(G, P); } catch (e) { console.error(e); } });
+  }
+
+  // ------------------------------------------------------------------ acting
+  function act(mv) {
+    if (!G || G.over) return;
+    var L = WH.legal(G), ok = L.some(function (m) { return same(m, mv); });
+    if (!ok) { sfx('error'); return; }
+    var s = WH.toMove(G), before = snap(G, H);
+    WH.apply(G, mv);
+    U = {};
+    var after = snap(G, H);
+    sfx(mv.t === 'build' ? 'build' : mv.t === 'animal' ? 'place' : mv.t === 'act' ? 'tap' : after.money > before.money ? 'coin' : 'card');
+    pops(before, after);
+    save();
+    hooks.act.forEach(function (f) { try { f(G, mv, s); } catch (e) { console.error(e); } });
+    render();
+    runAI();
+  }
+  function runAI() {
+    clearTimeout(timer);
+    if (!G) return;
+    if (G.over) { render(); showEnd(); return; }
+    var t = top(); if (!t || !isAI(t.seat)) { aiWait = null; render(); return; }
+    if (WHP.hold && WHP.hold()) { render(); return; }
+    var s = t.seat, n0 = G.log.length, b0 = snap(G, H);
+    var mv = WHAI.choose(G, G.seats[s].ai); WH.apply(G, mv);
+    pops(b0, snap(G, H));
+    if (G.over) { aiWait = null; hideBanner(); render(); showEnd(); return; }
+    var lines = G.log.slice(n0).map(function (e) { return WHR.logLine(G, e); });
+    if (!lines.length || t.k === 'keep') { timer = setTimeout(runAI, 0); return; }
+    var cells = mv.cells || (mv.t === 'animal' && G.pl[s].bld[mv.home] ? G.pl[s].bld[mv.home].cells : []);
+    sfx('ai');
+    aiWait = { seat: s, who: seatName(s), text: lines.slice(0, 3).join('. '), cells: s === H ? cells : [], go: function () { aiWait = null; hideBanner(); runAI(); } };
+    showBanner(aiWait);
+    save();
+    render();
+    var sp = speed();
+    if (turbo()) timer = setTimeout(aiWait.go, 0);
+    else if (sp === 'fast') timer = setTimeout(aiWait.go, 600);
+    else if (sp === 'normal') timer = setTimeout(aiWait.go, 1300);
+  }
+  function showBanner(w) {
+    var b = $('#wh-banner'); b.innerHTML = '';
+    b.appendChild(el('b', '', w.who)); b.appendChild(el('span', '', ' ' + w.text.replace(new RegExp('^' + w.who + ' '), '')));
+    b.hidden = false;
+  }
+  function hideBanner() { var b = $('#wh-banner'); if (b) b.hidden = true; }
+  function pops(a, b) {
+    if (quiet()) return;
+    var host = $('#wh-pop');
+    STATS.forEach(function (k, i) {
+      var d = b[k] - a[k]; if (!d) return;
+      var t = document.querySelector('.wh-s-' + k + ' .wh-sv'); if (!t) return;
+      var r = t.getBoundingClientRect(), e = el('span', 'wh-popn wh-pc-' + k, (d > 0 ? '+' : '') + d);
+      e.style.left = (r.left + r.width / 2) + 'px'; e.style.top = (r.top - 4 - i * 2) + 'px';
+      host.appendChild(e); setTimeout(function () { e.remove(); }, 900);
+    });
+    if (b.appeal > a.appeal || b.cons > a.cons) sfx('score');
+  }
+  var toastT = null;
+  function toast(msg) {
+    var t = $('#wh-toast'); if (!t) { t = el('div'); t.id = 'wh-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 1600);
+  }
+
+  // ------------------------------------------------------------------ windows
+  function openWin(title, body, wide) {
+    var id = wide ? 'whwide' : 'whw';
+    var d = GX.drawer(id, title, body, wide); d.classList.add('wh-drawer');
+    GX.show(id); return d;
+  }
+  function zoom(id) { var w = el('div', 'wh-zoom'); w.appendChild(WHR.card(id, { big: true, G: G, seat: H, noInfo: true })); openWin(WHR.nm(id), w); }
+  function oppWin(s) {
+    var w = el('div', 'wh-oppwin'); w.appendChild(WHR.tracks(G, s, false)); var m = el('div', 'wh-oppmap'); m.appendChild(WHR.map(G, s, {})); w.appendChild(m);
+    var z = el('p', 'wh-oppz', 'Animals: ' + (G.pl[s].zoo.map(WHR.nm).join(', ') || 'none yet') + '. Sponsors: ' + (G.pl[s].spons.map(WHR.nm).join(', ') || 'none') + '. Cards in hand: ' + G.pl[s].hand.length + '.');
+    w.appendChild(z); openWin(seatName(s) + "'s zoo", w, true);
+  }
+  function dispWin() { var w = el('div', 'wh-dispwin'); w.appendChild(WHR.disp(G, P)); openWin('Display', w, true); }
+  function showEnd() {
+    if (!G || !G.over) return;
+    if (WHP.onEnd) { var f = WHP.onEnd; return f(G); }
+    var sc = WH.score(G), w = el('div', 'wh-result'), won = G.winner === H || (Array.isArray(G.winner) && G.winner.indexOf(H) >= 0);
+    w.appendChild(el('h3', 'wh-rtitle', G.solo ? (G.winner === 0 ? 'You win' : 'Not this time') : won ? 'You win' : seatName(Array.isArray(G.winner) ? G.winner[0] : G.winner) + ' wins'));
+    var tb = el('table', 'wh-rtab'); var hr = el('tr'); ['Player', 'Appeal', 'Conservation', 'Score'].forEach(function (h) { hr.appendChild(el('th', '', h)); }); tb.appendChild(hr);
+    G.pl.forEach(function (p, s) { var r = el('tr'); [seatName(s), p.appeal, p.cons, sc[s]].forEach(function (v) { r.appendChild(el('td', '', String(v))); }); tb.appendChild(r); });
+    w.appendChild(tb);
+    w.appendChild(el('p', '', 'Score = appeal + conservation points (2 each up to 10, then 3 each) - 114.'));
+    var again = el('button', 'wh-primary', 'Play again'); again.type = 'button'; again.onclick = function () { GX.close(); newGame(opts); };
+    var tt = el('button', 'wh-sec', 'Title'); tt.type = 'button'; tt.onclick = function () { GX.close(); title(); };
+    w.appendChild(again); w.appendChild(tt);
+    sfx(won ? 'win' : 'lose');
+    openWin('Result', w);
+  }
+
+  // ------------------------------------------------------------------ title, games, save
+  function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
+  function hasSave() { try { return !!localStorage.getItem('wh-save'); } catch (e) { return false; } }
+  var quick = { n: 1, lvl: 'easy' };
+  function title() {
+    var T = $('#wh-title'); T.innerHTML = '';
+    var u = WHART.url('ui-map'); if (u) { var im = el('img', 'art'); im.src = u; im.alt = ''; T.appendChild(im); }
+    T.appendChild(el('div', 'shade'));
+    var box = el('div', 'wh-tbox');
+    box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
+    box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
+    var st = el('button', 'wh-primary wh-big', 'Start'); st.id = 'wh-start'; st.type = 'button';
+    st.onclick = function () { T.hidden = true; if (window.WHL && WHL.start) WHL.start(); else newGame({}); };
+    box.appendChild(st);
+    if (hasSave()) { var co = el('button', 'wh-sec', 'Continue'); co.id = 'wh-cont'; co.type = 'button'; co.onclick = function () { T.hidden = true; try { load(WH.deserialize(localStorage.getItem('wh-save')), {}); } catch (e) { newGame({}); } }; box.appendChild(co); }
+    var q = el('div', 'wh-quick');
+    q.appendChild(el('span', 'wh-ql', 'Quick game'));
+    q.appendChild(seg('Rivals', [[1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; }));
+    q.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
+    var qb = el('button', 'wh-sec', 'Quick game'); qb.id = 'wh-quick'; qb.type = 'button'; qb.onclick = function () { T.hidden = true; newGame({ rivals: quick.n, level: quick.lvl }); };
+    q.appendChild(qb); box.appendChild(q);
+    T.appendChild(box); T.hidden = false;
+  }
+  function seg(label, items, cur, f) {
+    var g = el('div', 'wh-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); g.appendChild(el('span', '', label));
+    items.forEach(function (it) { var b = el('button', it[0] === cur ? 'on' : '', it[1]); b.type = 'button'; b.setAttribute('aria-pressed', it[0] === cur ? 'true' : 'false'); b.onclick = function () { [].forEach.call(g.querySelectorAll('button'), function (x) { x.className = ''; x.setAttribute('aria-pressed', 'false'); }); b.className = 'on'; b.setAttribute('aria-pressed', 'true'); f(it[0]); }; g.appendChild(b); });
+    return g;
+  }
+  var RIVALS = ['Rival', 'Juniper', 'Basil', 'Marlow'];
+  function newGame(o) {
+    o = o || {};
+    var n = (o.rivals || 1) + 1, seats = [{ ai: null, name: 'You' }];
+    for (var i = 1; i < n; i++) seats.push({ ai: o.level || 'easy', name: RIVALS[i - 1] });
+    var g = WH.newGame({ players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' });
+    load(g, o);
+  }
+  function load(g, o) {
+    opts = o || {}; G = g; window.G = G; U = {}; aiWait = null; hideBanner(); clearTimeout(timer);
+    var T = $('#wh-title'); if (T) T.hidden = true;
+    try { GX.close(); } catch (e) { }
+    render(); runAI();
+  }
+
+  // ------------------------------------------------------------------ events (one delegated listener)
+  function onClick(ev) {
+    var t = ev.target; if (!t.closest) return;
+    var z = t.closest('[data-zoom]'); if (z) { ev.stopPropagation(); ev.preventDefault(); zoom(z.getAttribute('data-zoom')); return; }
+    if (!G) return;
+    var o = t.closest('[data-opp]'); if (o) { oppWin(+o.getAttribute('data-opp')); return; }
+    if (t.closest('#wh-dispbtn')) { dispWin(); return; }
+    if (t.closest('#wh-go')) { if (P.primary) P.primary.fn(); return; }
+    var a = t.closest('[data-act]'); if (a && !t.closest('.wh-oppwin')) { var k = a.getAttribute('data-act'); if (P.acts[k]) { U.act = k; U.x = 0; sfx('select'); render(); } else nudge(); return; }
+    var h = t.closest('[data-hand]'); if (h) { var f = P.hand[h.getAttribute('data-hand')]; if (f) f(); else zoom(h.getAttribute('data-hand')); return; }
+    var d = t.closest('[data-disp]'); if (d) { var i = +d.getAttribute('data-disp'), g = P.disp[i]; if (g) { if (GX.open) GX.close(); g(); } else zoom(G.disp[i]); return; }
+    var x = t.closest('.wh-hex'); if (x && !t.closest('.wh-oppwin')) { var hf = P.hex[x.getAttribute('data-cell')]; if (hf) hf(); else if (Object.keys(P.hex).length) nudge(); return; }
+  }
+  function nudge() { sfx('error'); var g = $('#wh-go'); if (g) { g.classList.remove('wh-shake'); void g.offsetWidth; g.classList.add('wh-shake'); } }
+  var hooks = { render: [], act: [] };
+  function boot() {
+    if (booted) return; booted = true;
+    try { GX.init({ key: 'wh' }); } catch (e) { }
+    document.addEventListener('click', onClick);
+    var rz = null; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 120); });
+    if (!(window.GXS && GXS.on)) title();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+  return {
+    newGame: newGame, load: load, act: act, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, preview: preview, toast: toast, hooks: hooks,
+    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    game: function () { return G; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
+  };
+})();
