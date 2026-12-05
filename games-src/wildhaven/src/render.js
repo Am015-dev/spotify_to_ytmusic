@@ -86,8 +86,11 @@ var WHR = (function () {
       tb.style.fontSize = size + 'px';
       if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;
       while (tb.scrollHeight > tb.clientHeight + 1 && size > 12 && tries++ < 12) { size = Math.max(12, size - 0.5); tb.style.fontSize = size + 'px'; }
-      if (tb.scrollHeight > tb.clientHeight + 1) {
-        tb.style.paddingBottom = '34px';
+      // still too long at 12px: show only the ability word (text before the first colon) and a More button; never clipped text
+      if (tb.scrollHeight > tb.clientHeight + 1 || tb.clientHeight < 13) {
+        var c0 = (CARD[id] && CARD[id].text) || tb.textContent, k = c0.indexOf(':');
+        tb.textContent = k > 0 && k < 28 ? c0.slice(0, k) : '';
+        if (!tb.textContent || tb.scrollHeight > tb.clientHeight + 1) tb.style.display = 'none';
         var more = el('button', 'wh-more', 'More'); more.type = 'button'; more.setAttribute('data-zoom', id);
         more.setAttribute('aria-label', 'Read all of ' + nm(id)); card.appendChild(more);
       }
@@ -111,11 +114,11 @@ var WHR = (function () {
     var key = BON[kind] || 'x', num = BONNUM[kind], g = sv('g', { class: 'wh-bon' });
     var t = sv('title', {}); t.textContent = BONN[kind] || kind; g.appendChild(t);
     g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
-    var sz = num ? 14 : 18, ix = num ? cx - 12 : cx - sz / 2, iy = cy - sz / 2;
+    var sz = num ? 13 : 18, ix = num ? cx - 13 : cx - sz / 2, iy = cy - sz / 2;
     var holder = sv('g', {});
     holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + ix + '" y="' + iy + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24">');
     while (holder.firstChild) g.appendChild(holder.firstChild);
-    if (num) { var tx = sv('text', { x: cx + 2.5, y: cy + 3.5, 'font-size': num.length > 1 ? 8.5 : 10, 'font-weight': 800, fill: '#2b2418' }); tx.textContent = num; g.appendChild(tx); }
+    if (num) { var tx = sv('text', { x: cx + 0.5, y: cy + 5, 'font-size': num.length > 1 ? 11 : 14, 'font-weight': 800, fill: '#2b2418' }); tx.textContent = num; g.appendChild(tx); }
     return g;
   }
   // legend rows for the Rules book (s2): one icon + one plain line per bonus kind

@@ -440,7 +440,7 @@ var WHP = (function () {
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { return !!localStorage.getItem('wh-save'); } catch (e) { return false; } }
   var quick = { n: 1, lvl: 'easy' };
-  var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). Win if your final score is 0 or more.';
+  var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = '';
     var u = WHART.url('ui-map'); if (u) { var im = el('img', 'art'); im.src = u; im.alt = ''; T.appendChild(im); }

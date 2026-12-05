@@ -114,7 +114,7 @@
     checks: [{ kind: 'visible', sel: '#wh-coach', name: 'bubble' }, { kind: 'fn', name: 'bubble does not cover its target', fn: function () { var t = document.querySelector('.wh-coach-t'), c = document.querySelector('#wh-coach'); if (!t || !c) return 'missing'; var a = t.getBoundingClientRect(), b = c.getBoundingClientRect(); var ov = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); return ov < a.width * a.height * 0.1 || 'overlap ' + Math.round(ov); } }] });
   GXS.add({ id: pre('jend'), name: 'Lesson end: stars and Next', ask: 'Finish lesson 1, see the star card', ls: LS, when: function () { return when() && window.WHL; },
     setup: function () { WHL.play('l1'); },
-    checks: [{ kind: 'play', name: 'build the enclosure, reach the stage-end card', snap: function () { return { n: P0().bld.length }; },
+    checks: [{ kind: 'fn', name: 'bubble on top, numbers = engine', fn: engineOk }, { kind: 'play', name: 'build the enclosure, reach the stage-end card', snap: function () { return { n: P0().bld.length }; },
       steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '[data-bld="enc3"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 600 }],
       idle: function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); },
       verify: function (b, a) { var g = document.querySelector('#gxse .gxse-go'); return (P0().bld.length === b.n + 1 && g && /next/i.test(g.textContent) && document.querySelectorAll('#gxse .gxse-stars li').length === 3) || 'card ' + (g && g.textContent); } }],
@@ -123,10 +123,18 @@
   var ring = function () { var r = document.querySelector('.wh-coach-t'); return (r && (r.querySelector('.wh-hit') || r)) || document.querySelector('#wh-go:not(:disabled)'); };
   var lessonEnd = function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); };
   var noApply = function (cond) { return 'var _a=WH.apply;WH.apply=function(g,m){if(' + cond + ')return g;return _a(g,m)}'; };
+  function engineOk() {
+    var c = document.querySelector('#wh-coach'); if (!c || c.hidden) return 'no bubble';
+    var pe = c.style.pointerEvents; c.style.pointerEvents = 'auto';   // the bubble ignores taps; make it hit-testable for this check only
+    var r = c.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); c.style.pointerEvents = pe;
+    if (!hit || !c.contains(hit)) return 'bubble covered by ' + (hit && (hit.id || hit.className));
+    var bad = [].filter.call(document.querySelectorAll('[data-engine]'), function (e) { if (!e.offsetParent) return false; var v; try { v = (0, eval)(e.getAttribute('data-engine')); } catch (x) { return true; } return typeof v === 'number' && +String(e.textContent).replace(/[^0-9.\-]/g, '') !== v; });
+    return !bad.length || 'shown != engine: ' + bad.map(function (e) { return e.getAttribute('data-engine'); }).join(',');
+  }
   function lessonScn(id, n, name, snap, verify, mut) {
     GXS.add({ id: pre(id), name: 'Lesson ' + n + ': ' + name, ask: 'Follow the ringed target to the star card', ls: LS, when: function () { return when() && window.WHL; },
       setup: function () { WHL.play(id); },
-      checks: [{ kind: 'visible', sel: '#wh-coach', name: 'bubble' },
+      checks: [{ kind: 'visible', sel: '#wh-coach', name: 'bubble' }, { kind: 'fn', name: 'bubble on top, numbers = engine', fn: engineOk },
         { kind: 'play', name: name, snap: snap, steps: [{ sel: ring, until: lessonEnd, max: 16, after: 250 }],
           idle: function () { return lessonEnd() || (window.WHP && WHP.idle()); }, verify: verify }],
       mut: [mut] });
@@ -142,7 +150,7 @@
     { name: 'sponsor ignored', js: noApply('m.t==="sponsor"') });
   lessonScn('l7', 7, 'trigger the break', function () { return { b: G.breaks }; },
     function (b) { return (G.breaks === b.b + 1 && P0().hand.length <= 3 && lessonEnd()) || 'breaks ' + G.breaks + ' hand ' + P0().hand.length; },
-    { name: 'break never comes', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(g.brk>=g.brkMax-1)g.brk=0;return r}' });
+    { name: 'hand limit ignored', js: noApply('m.t==="drop"') });
   lessonScn('l8', 8, 'support a project', function () { return { c: P0().cons }; },
     function (b) { return (P0().cons >= 9 && P0().cons > b.c && lessonEnd()) || 'cons ' + P0().cons; },
     { name: 'project support ignored', js: noApply('m.t==="task"&&m.k==="proj"') });
@@ -225,4 +233,20 @@
       idle: function () { return !!window.G && !!document.querySelector('#wh-title[hidden]'); },
       verify: function () { return (G.n === 1 && G.solo && G.soloLeft === 7) || 'n ' + G.n; } }],
     mut: [{ name: 'solo becomes 2 players', js: 'var _n=WH.newGame;WH.newGame=function(o){if(o.players===1){o.players=2;o.seats=[{ai:null,name:"You"},{ai:"easy",name:"R"}];delete o.solo}return _n(o)}' }] });
+  // ---- looks: windows open for the contact sheet (engine-finished game, real windows)
+  function endState(G) { var p = G.pl[0], ap = 0; WH.DATA.animals.slice(20, 60).forEach(function (a) { if (ap < 90) { zooAdd(G, a.id); ap += a.ap; } }); p.appeal = ap; p.cons = Math.ceil((114 - ap) / 2) + 2; WH.finish(G); return G; }
+  GXS.add({ id: pre('result'), name: 'Result: score breakdown', ask: 'Is every scoring part listed?', ls: LS, when: when,
+    setup: function () { go(endState(base(35))); setTimeout(function () { WHP.showEnd(); }, 50); },
+    checks: [{ kind: 'visible', sel: '.wh-result .wh-rtab', name: 'breakdown table' }, { kind: 'fn', name: 'final score row = engine', fn: function () { var t = [].filter.call(document.querySelectorAll('.wh-rtab tr'), function (r) { return /Final score/.test(r.textContent); })[0]; return (t && t.querySelectorAll('td')[0].textContent === String(WH.vp(G, 0))) || 'row ' + (t && t.textContent); } }],
+    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){}' }] });
+  GXS.add({ id: pre('soloend'), name: 'Solo result', ask: 'Does it show the 0 target?', ls: LS, when: when,
+    setup: function () { var G = WH.newGame({ players: 1, seats: [{ ai: null, name: 'You' }], seed: 45, map: 'A', solo: 'easy' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(endState(G)); setTimeout(function () { WHP.showEnd(); }, 50); },
+    checks: [{ kind: 'visible', sel: '.wh-result .wh-rsolo', name: 'solo target line' }, { kind: 'fn', name: 'solo win at score >= 0', fn: function () { return (G.winner === 0 && /You won/.test(document.querySelector('.wh-rtitle').textContent)) || 'winner ' + G.winner; } }],
+    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){}' }] });
+  GXS.add({ id: pre('rules'), name: 'Rules book open', ask: 'Is the Rules book complete and readable?', ls: LS, when: when,
+    setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); var d = document.querySelector('#rulesd .wh-legend'); if (d) d.scrollIntoView(); }, 80); },
+    checks: [{ kind: 'visible', sel: '.gx-drawer.on .wh-legend', name: 'bonus legend' }, { kind: 'fn', name: '17 sections', fn: function () { return document.querySelectorAll('.gx-drawer.on .wh-rh').length >= 17 || 'sections ' + document.querySelectorAll('.gx-drawer.on .wh-rh').length; } }] });
+  GXS.add({ id: pre('lesslist'), name: 'Lessons list open', ask: 'Can you see every lesson and its stars?', ls: { 'wh-speed': 'tap', 'wh-mute': '1', 'wh-lessons': '{"l1":3,"l2":2}' }, when: function () { return when() && window.WHL; },
+    setup: function () { go(base(5, true)); setTimeout(function () { WHL.listWin(); }, 50); },
+    checks: [{ kind: 'fn', name: '10 lessons, 3 playable', fn: function () { var b = document.querySelectorAll('.wh-lessons [data-lesson]'); var on = [].filter.call(b, function (x) { return !x.disabled; }).length; return (b.length === 10 && on === 3) || b.length + ' / ' + on; } }] });
 })();
