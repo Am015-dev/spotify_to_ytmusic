@@ -264,3 +264,14 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 .dfill .d3 .fc{border-width:2px}
 @media (min-width:1000px){.stdie{max-width:120px}.stdie b{font-size:16px}.stdie small{font-size:15px}.dfill .dt-c{font-size:20px}}
 @media (max-height:600px) and (max-width:999px){.stdie small{display:none}.stdie{padding:3px 2px}}
+/* battle clash when the dice land; losses pop; the lantern glows */
+.sfield.clash .sarmy:first-child{animation:clashL .32s ease-out}
+.sfield.clash .sarmy:last-child{animation:clashR .32s ease-out}
+.sfield.clash .svs{animation:clashV .32s ease-out}
+@keyframes clashL{40%{transform:translateX(14px) rotate(2deg)}100%{transform:none}}
+@keyframes clashR{40%{transform:translateX(-14px) rotate(-2deg)}100%{transform:none}}
+@keyframes clashV{40%{transform:scale(1.7);color:#ffcf5a;text-shadow:0 0 12px #ffcf5a}100%{transform:none}}
+.shit.pop{display:inline-block;animation:gwhitpop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gwhitpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+#company{animation:gwlantern 2.4s ease-in-out infinite}
+@keyframes gwlantern{0%,100%{filter:drop-shadow(0 0 3px rgba(255,207,90,.55))}50%{filter:drop-shadow(0 0 10px rgba(255,207,90,.95))}}

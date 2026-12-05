@@ -346,7 +346,10 @@ SIMPLE.scene = function () {
   el.innerHTML = '<div class="sbox" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.86)),url(' + sArt(['bg-battle-1']) + ')"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
   if (R && R.B && window.DICE) { var dv = el.querySelectorAll('.sdr > div'), k = 'b' + G.turn + ':' + sb.to + ':' + (R.B.round || 0) + ':' + G.log.length, mo = meA ? R.B.ra : R.B.rd, fo = meA ? R.B.rd : R.B.ra, me2 = UI.side;
-    DICE.fill(dv[0], { kind: 'battle', key: k, side: me2, dice: (mo || {}).r || [], need: (mo || {}).need || 5, rr: (mo || {}).rr }); DICE.fill(dv[1], { kind: 'battle', key: k, side: other(me2), dice: (fo || {}).r || [], need: (fo || {}).need || 5, rr: (fo || {}).rr }); }
+    var fresh = !DICE.seen[k + '|' + me2], t1 = DICE.fill(dv[0], { kind: 'battle', key: k, side: me2, dice: (mo || {}).r || [], need: (mo || {}).need || 5, rr: (mo || {}).rr }), t2 = DICE.fill(dv[1], { kind: 'battle', key: k, side: other(me2), dice: (fo || {}).r || [], need: (fo || {}).need || 5, rr: (fo || {}).rr });
+    var fld = el.querySelector('.sfield'), rs = el.querySelector('.sres'), shit = el.querySelectorAll('.shit');   // when the dice land: the armies clash, the losses pop
+    if (fresh && (t1 || t2)) { if (rs) rs.style.opacity = '0'; shit.forEach(function (x) { x.style.opacity = '0'; }); setTimeout(function () { if (fld) fld.classList.add('clash'); if (rs) { rs.style.transition = 'opacity .2s'; rs.style.opacity = '1'; } shit.forEach(function (x) { x.style.opacity = ''; x.classList.add('pop'); }); try { sfx('hit'); buzz(25); } catch (x) { } }, Math.max(t1, t2) + 40); }
+    else if (fld) fld.classList.add('clashed'); }
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
