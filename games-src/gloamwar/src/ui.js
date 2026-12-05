@@ -26,7 +26,7 @@ function sfx(k) {
 function buzz(ms) { try { if (window.GX && GX.buzz) GX.buzz(ms || 12); } catch (e) { } }
 // ---------------------------------------------------------------- start
 function startGame(o) {
-  o = o || {}; clearTimeout(UI.timer);
+  o = o || {}; clearTimeout(UI.timer); UI.due = 0;
   if (o.mode !== 'tut') { try { if (window.TUT) TUT.stop(); } catch (e) { } }
   UI.side = o.side || UI.side || 'D'; UI.level = o.level || UI.level || 'normal'; UI.mode = o.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   AI.s = (o.seed || Date.now()) & 0xffff;
@@ -47,7 +47,7 @@ function goalCard(done) {
   var b = bubble('<b>' + (d ? 'You lead the Dawn League' : 'You command the Gloam') + '</b><br>' + (d ? 'This lantern is your Company. Walk it to the Kiln (red mountain), or take 4 points of Gloam strongholds.' : 'Hunt this lantern until its taint reaches 12, or take 10 points of Dawn cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
   $('#goalGo').onclick = function () { closeBubble(b); done(); };
 }
-function later(f, ms) { clearTimeout(UI.timer); UI.timer = setTimeout(f, ms); }
+function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function () { UI.due = 0; f(); }, ms); }
 function human(s) { return s === UI.side; }
 // ---------------------------------------------------------------- driver
 function step() {
@@ -527,12 +527,12 @@ function showResult() {
   [['Play again', function () { startGame({ side: UI.side, level: UI.level }); }, 'pri'], ['Switch sides', function () { startGame({ side: other(UI.side), level: UI.level }); }, ''], ['Title', showTitle, '']].forEach(function (x) { var b = mk('button', 'btn big ' + x[2], x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b); });
   $('#res').classList.add('on'); document.body.classList.add('scr-on');
 }
-function showTitle() { clearTimeout(UI.timer); try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
+function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
 function tutMenu() { var sv = ls('gw-save'); $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
 function startMain() { if (!ls('gw-played')) { ls('gw-played', 1); if (window.GWLESSONS) GWLESSONS.first(); else startTutorial(); return; } if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); }
 function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
 function resumeGame() {
-  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer);
+  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer); UI.due = 0;
   G = sv.G; G.ev = []; UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);

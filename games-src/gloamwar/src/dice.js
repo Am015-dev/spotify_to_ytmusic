@@ -47,7 +47,7 @@ var DICE = (function () {
     try { var tb = document.getElementById('tbar'), bd = document.getElementById('board').getBoundingClientRect(); tr.style.top = Math.round((tb ? tb.getBoundingClientRect().bottom : 56) + 8) + 'px'; tr.style.left = Math.round(bd.left + bd.width / 2) + 'px'; } catch (e) { }
     clearTimeout(D.t1); clearTimeout(D.t2); (D.tt || []).forEach(clearTimeout); D.tt = [];
     var st = still(), sc = D.quick ? .45 : 1, n = 0; rows.forEach(function (r) { n += r.dice.length; });
-    var stag = n > 8 ? 22 : n > 5 ? 32 : 45, du = Math.round(620 * sc), maxEnd = 0;
+    var stag = n > 8 ? 18 : n > 5 ? 28 : 40, du = Math.round(560 * sc), maxEnd = 0;
     tr.innerHTML = (opts.title ? '<p class="dt-t">' + opts.title + '</p>' : '');
     tr.dataset.kind = opts.kind || 'act'; tr.dataset.settled = st ? '1' : '0'; tr.className = 'on' + (st ? ' still' : '');
     var rec = { kind: opts.kind || 'act', rows: [], t0: performance.now(), settled: st, settleMs: 0 };
@@ -80,7 +80,7 @@ var DICE = (function () {
   /* the same cubes inside another box (the battle scene, the hunt moment): animate once per key, settled on every later paint */
   D.seen = {};
   D.fill = function (box, o) {
-    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(620 * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
+    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(560 * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
     D.seen[sk] = 1; box.innerHTML = ''; box.classList.add('dfill');
     var cnt = mk('b', 'dt-c', '0 hits');
     o.dice.forEach(function (v, i) {

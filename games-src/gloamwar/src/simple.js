@@ -194,7 +194,7 @@ apply = function (m, byAI, auto) {
   SIMPLE.dieF = null;
   if (SIMPLE.active() && G && G.phase === 'hunt' && !G.pend) SIMPLE.rollT = Math.max(SIMPLE.rollT, G.turn);
   _gwApply(m, byAI, auto);
-  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); render(); }
+  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); UI.due = 0; render(); }
 };
 playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
@@ -299,7 +299,7 @@ SIMPLE.act = function (a) {
   if (a === 'next') { SIMPLE.pending = null; step(); }
   else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
   else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
-  else if (a === 'go') { if (SIMPLE.goT && Date.now() - SIMPLE.goT < 700) return; SIMPLE.goT = Date.now(); step(); }   // repeated taps must not keep restarting the auto-play timer
+  else if (a === 'go') { if (UI.due > Date.now()) return; step(); }   // a move is already on its way: repeated taps must not keep restarting its timer
   else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; SIMPLE.hunt = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
 };
 SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show

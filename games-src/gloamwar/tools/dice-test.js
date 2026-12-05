@@ -11,7 +11,7 @@ const W = +(process.argv[2] || 402), H = +(process.argv[3] || 874), SIDE = proce
   await p.evaluate(s => { localStorage.setItem('gw-played', '1'); UI.side = s; startGame({ side: s, level: 'easy', seed: 21 }); }, SIDE);
   const res = { size: W + 'x' + H, side: SIDE, moments: [], errors: errs }, seen = {};
   let lastT0 = -1;
-  for (let i = 0; i < 1400 && !(seen.act >= 2 && seen.hunt && seen.battle); i++) {
+  for (let i = 0; i < 2400 && !(seen.act >= 2 && seen.hunt && seen.battle); i++) {
     const m = await p.evaluate(() => {
       const L = window.DICE && DICE.last; if (!L) return null;
       const vis = s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width > 0).length;
