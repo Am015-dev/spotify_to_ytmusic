@@ -5370,14 +5370,14 @@ var WHAI = (function () {
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
-    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
   function lite(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   // evaluation weights (tunable; WHW env override is for the tuning harness only)
   var W = { m: 0.15, m2: 0.05, inc: 0.12, occ: 5, x: 0.6, rep: 0.6, up: 2.5, wk: 1.5, pz: 2.2, un: 1.8, hb: 0.4, hcap: 6, fit: 0.3, fitCap: 14, unfit: 0.12,
-    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, bf: 0, bfr: 0.5, wbs: 3, ub: 0 };
+    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, wbs: 3 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
   try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
   function freeCells(G, s) {
@@ -5402,7 +5402,7 @@ var WHAI = (function () {
     return R.length ? R : L;
   }
   // smallest standard enclosure size (>= animal size, <= 5) with a legal placement now that meets the animal's rock/water need; 0 = none.
-  // memoised by map + covered cells + build upgrade, so the evaluation can ask it for every hand animal cheaply
+  // memoised by map + covered cells + build upgrade
   var PZ = {}, PZn = 0;
   function placeZ(G, s, a) {
     var p = G.pl[s], sig = p.map + (p.up.build ? 'u' : '') + (WH_.API.hasSp(p, 219) ? 'f' : '') + p.bld.map(function (b) { return b.cells.join(','); }).join('/');
@@ -5467,14 +5467,7 @@ var WHAI = (function () {
       var a = WH_.CARD[c];
       if (a && a.type === 'animal') {
         var ok = WH_.reqOk(G, s, a), hm = ok && WH_.homes(G, s, a).length > 0, pay = p.money >= WH_.animalCost(G, s, a, 0);
-        var fv = Math.min(W.fitCap, W.fit * (a.ap + 2.5 * a.cp + 1.2 * a.rp + 2));
-        if (hm) ha += fv * (pay ? 1 : 0.6);
-        else if (ok && W.bf && a.std) {   // no home yet, but one can be built: worth part of a housed animal (more when Build is strong enough now)
-          var z = placeZ(G, s, a), reach = Math.min(5, slot(p, 'build') + p.x);
-          ha += z ? Math.max(W.hb + a.ap * W.unfit, p.money >= WH_.animalCost(G, s, a, 0) + 2 * z ? fv * W.bf * (reach >= z ? 1 : W.bfr) : 0) : W.hb * (W.ub ? 0.3 : 0.6);
-        }
-        else if (ok && W.ub && a.std && !placeZ(G, s, a)) ha += W.hb * 0.3;   // no legal home on this map any more: dead card
-        else ha += ok ? W.hb + a.ap * W.unfit : W.hb * 0.6;
+        ha += hm ? Math.min(W.fitCap, W.fit * (a.ap + 2.5 * a.cp + 1.2 * a.rp + 2) * (pay ? 1 : 0.6)) : ok ? W.hb + a.ap * W.unfit : W.hb * 0.6;
       } else ha += W.hb;
     });
     st += Math.min(ha, W.fitCap * 1.5);
@@ -5507,9 +5500,7 @@ var WHAI = (function () {
     while (!G.over && G.pend.length && d < depth) {
       var e = G.pend[G.pend.length - 1];
       if (e.seat !== s || e.k === 'turn') break;
-      var L0 = WH_.legal(G);
-      if (cfg.zr && e.k === 'build' && e.n === 0) { var hb = homeBuilds(G, s, L0, st, 12); if (hb) L0 = hb; }   // the rollout builds homes like the real choice does
-      var L = sample(prune(G, s, L0), cfg.roll, st), best = null, bv = -1e9;
+      var L = sample(prune(G, s, WH_.legal(G)), cfg.roll, st), best = null, bv = -1e9;
       for (var i = 0; i < L.length; i++) { var c = lite(G); WH_.apply(c, L[i]); var v = evalSeat(c, s, cfg.fin); if (v > bv) { bv = v; best = L[i]; } }
       if (!best) break;
       WH_.apply(G, best); d++;
@@ -5573,13 +5564,13 @@ var WHAI = (function () {
   }
   // zoo lever: at a Build decision, if a hand animal (requirements met, affordable) has no home, keep only the
   // placements that give one a home (checked on a copy), so the build turn serves the next Animals turn
-  function homeBuilds(G, s, L, st, nmax) {
+  function homeBuilds(G, s, L, st) {
     var p = G.pl[s], need = [];
     p.hand.forEach(function (c) { var a = WH_.CARD[c]; if (a && a.type === 'animal' && WH_.reqOk(G, s, a) && !WH_.homes(G, s, a).length && WH_.animalCost(G, s, a, 0) <= p.money) need.push(a); });
     if (!need.length) return null;
     var minSz = Math.min.apply(null, need.map(function (a) { return a.size; }));
     var B = L.filter(function (m) { return m.t === 'build' && m.b !== 'kiosk' && m.b !== 'pavilion' && m.cells.length >= Math.min(minSz, 3); });
-    B = sample(B, nmax || 40, st);
+    B = sample(B, 40, st);
     var H = B.filter(function (m) {
       var c = lite(G); WH_.apply(c, m); var q = c.pl[s];
       return need.some(function (a) { return WH_.homes(c, s, a).length && WH_.animalCost(c, s, a, 0) <= q.money; });

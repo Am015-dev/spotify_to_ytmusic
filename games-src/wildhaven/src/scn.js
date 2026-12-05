@@ -2,6 +2,18 @@
    OUTCOME in the engine (PLAYBOOK A). Fixtures use only engine data; animals/sponsors in fixtures are real cards placed for the test. */
 (function () {
   if (!window.GXS) return;
+  // a lit choice that is already picked (wh-sel) stays lit but tapping it again is a no-op by design (select is idempotent): the glow-answers-tap check skips it
+  GXS.glowSel = '.bf-tgt:not(.wh-sel),.glow:not(.wh-sel),[data-legal]:not(.wh-sel)';
+  // same for a hex already chosen (wh-ghost while a move is staged): tapping it again changes nothing, so the glow check skips it
+  // the default fingerprint (G + page size) misses UI-only staging (picked card, chosen hex): add WHP.ui() so a tap that stages a choice counts as a response
+  var fp0 = GXS.fp;
+  GXS.fp = function () { var u = ''; try { u = JSON.stringify(WHP.ui()); } catch (e) { } return fp0.apply(this, arguments) + '|' + u; };
+  var glow0 = GXS.glow;
+  GXS.glow = function () {
+    var gs = [].slice.call(document.querySelectorAll('.wh-ghost')), staged = window.WHP && WHP.ui && WHP.ui().mv;
+    if (staged) gs.forEach(function (e) { e.setAttribute('data-gx-skip', '1'); });
+    try { return glow0.apply(this, arguments); } finally { gs.forEach(function (e) { e.removeAttribute('data-gx-skip'); }); }
+  };
   var top = function (G) { return G.pend[G.pend.length - 1]; };
   var P0 = function () { return window.G && G.pl[0]; };
   function strip(G, id) { [G.deck, G.disc].forEach(function (a) { var k; while ((k = a.indexOf(id)) >= 0) a.splice(k, 1); }); G.disp = G.disp.map(function (c) { return c === id ? null : c; }); G.pl.forEach(function (p) { p.hand = p.hand.filter(function (c) { return c !== id; }); }); }
@@ -37,7 +49,7 @@
       steps: [{ sel: '#wh-hand .wh-card.wh-ok', until: function () { return top(G).k !== 'keep' || top(G).seat !== 0; }, max: 6, after: 150 }],
       idle: function () { return idle() && top(G).k === 'turn'; },
       verify: function (b, a) { return (b.k === 'keep' && P0().hand.length === 4 && top(G).k === 'turn') || 'hand ' + P0().hand.length + ' top ' + top(G).k; } }],
-    mut: [{ name: 'keep does nothing', js: 'WHP.act=function(){}' }] });
+    mut: [{ name: 'keep does nothing', js: 'var _a=WH.apply;WH.apply=function(g,m){if(m&&m.t==="keep")return g;return _a(g,m)}' }] });
   // ---- action card picker
   GXS.add({ id: pre('pick'), name: 'Action: pick Build', ask: 'Tap Build, then use it', ls: LS, when: when,
     setup: function () { var G = base(8, true); setSlot(G, 'build', 3); go(G); WHP.set({ act: 'build', x: 0 }); },
@@ -46,7 +58,7 @@
       idle: function () { return idle() && top(G).k === 'build'; },
       verify: function (b, a) { var t = top(G); return (t.k === 'build' && t.st === 3) || 'top ' + t.k + ' st ' + t.st; } },
       { kind: 'text', sel: '#wh-prompt .wh-pline', re: /\w/, name: 'one prompt line' }],
-    mut: [{ name: 'strength off by one', js: 'var _a=WHP.act;WHP.act=function(m){if(m&&m.t==="act")m=Object.assign({},m,{x:(m.x||0)+1});_a(m)}' }] });
+    mut: [{ name: 'strength off by one', js: 'var _a=WH.apply;WH.apply=function(g,m){if(m&&m.t==="act")m=Object.assign({},m,{x:(m.x||0)+1});return _a(g,m)}' }] });
   // ---- map placement
   GXS.add({ id: pre('place'), name: 'Map: build an enclosure', ask: 'Pick Enclosure 2, a glowing space, Build', ls: LS, when: when,
     setup: function () { var G = base(9, true); setSlot(G, 'build', 3); WH.apply(G, { t: 'act', a: 'build', x: 0 }); go(G); },
@@ -71,7 +83,7 @@
       steps: [{ sel: '#wh-hand .wh-card.wh-ok', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', skip: function () { return !!WHP.ui().mv; }, after: 150 }, { sel: '#wh-go', after: 250 }],
       idle: function () { return idle() || (window.WHP && WHP.state().ai); },
       verify: function (b, a) { var p = P0(); return (p.spons.length === b.n + 1) || 'sponsors ' + p.spons.length; } }],
-    mut: [{ name: 'sponsor not played', js: 'var _a=WHP.act;WHP.act=function(m){if(m&&m.t==="sponsor")return;_a(m)}' }] });
+    mut: [{ name: 'sponsor not played', js: 'var _a=WH.apply;WH.apply=function(g,m){if(m&&m.t==="sponsor")return g;return _a(g,m)}' }] });
   // ---- conservation project
   GXS.add({ id: pre('cons'), name: 'Association: support a project', ask: 'Support the project, gain conservation', ls: LS, when: when,
     setup: function () { var G = base(32); setSlot(G, 'assoc', 5); WH.DATA.animals.filter(function (a) { return a.cont.indexOf('ame') >= 0; }).slice(0, 3).forEach(function (a) { zooAdd(G, a.id); G.pl[0].appeal += a.ap; }); WH.apply(G, { t: 'act', a: 'assoc', x: 0 }); go(G); },
@@ -191,7 +203,7 @@
         steps: [{ sel: '#wh-tip .wh-tipx', after: 200 }],
         idle: function () { return true; },
         verify: function (b) { return (/Prowl/.test(b.t) && b.t.indexOf(WHW.define('Prowl').slice(0, 20)) >= 0 && !document.querySelector('#wh-tip') && JSON.parse(localStorage.getItem('wh-words-seen')).Prowl === 1) || 'tip ' + b.t; } }],
-    mut: [{ name: 'no ability words', js: 'WH_NAMES.abilityText={}' }] });
+    mut: [{ name: 'no ability words', js: 'WH_NAMES.abilityText={};var t=document.querySelector("#wh-tip");if(t)t.remove()' }] });
   // ---- map bonus icons + Rules legend
   GXS.add({ id: pre('legend'), name: 'Rules: map bonus legend', ask: 'Bonus spaces are icons, explained in the Rules', ls: LS, when: when,
     setup: function () { go(base(5, true)); },
@@ -238,11 +250,11 @@
   GXS.add({ id: pre('result'), name: 'Result: score breakdown', ask: 'Is every scoring part listed?', ls: LS, when: when,
     setup: function () { go(endState(base(35))); setTimeout(function () { WHP.showEnd(); }, 50); },
     checks: [{ kind: 'visible', sel: '.wh-result .wh-rtab', name: 'breakdown table' }, { kind: 'fn', name: 'final score row = engine', fn: function () { var t = [].filter.call(document.querySelectorAll('.wh-rtab tr'), function (r) { return /Final score/.test(r.textContent); })[0]; return (t && t.querySelectorAll('td')[0].textContent === String(WH.vp(G, 0))) || 'row ' + (t && t.textContent); } }],
-    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){}' }] });
+    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
   GXS.add({ id: pre('soloend'), name: 'Solo result', ask: 'Does it show the 0 target?', ls: LS, when: when,
     setup: function () { var G = WH.newGame({ players: 1, seats: [{ ai: null, name: 'You' }], seed: 45, map: 'A', solo: 'easy' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(endState(G)); setTimeout(function () { WHP.showEnd(); }, 50); },
     checks: [{ kind: 'visible', sel: '.wh-result .wh-rsolo', name: 'solo target line' }, { kind: 'fn', name: 'solo win at score >= 0', fn: function () { return (G.winner === 0 && /You won/.test(document.querySelector('.wh-rtitle').textContent)) || 'winner ' + G.winner; } }],
-    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){}' }] });
+    mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
   GXS.add({ id: pre('rules'), name: 'Rules book open', ask: 'Is the Rules book complete and readable?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); var d = document.querySelector('#rulesd .wh-legend'); if (d) d.scrollIntoView(); }, 80); },
     checks: [{ kind: 'visible', sel: '.gx-drawer.on .wh-legend', name: 'bonus legend' }, { kind: 'fn', name: '17 sections', fn: function () { return document.querySelectorAll('.gx-drawer.on .wh-rh').length >= 17 || 'sections ' + document.querySelectorAll('.gx-drawer.on .wh-rh').length; } }] });

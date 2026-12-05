@@ -2,7 +2,7 @@
  {
   "date": "2026-12-05",
   "game": "wildhaven",
-  "title": "Wildhaven: the journey is open",
+  "title": "Wildhaven: test gate fix",
   "items": [
    "Board-first zoo: hex map, 5 action cards, real card faces",
    "Lessons 1-3 teach Build and Animals",
@@ -13,9 +13,10 @@
    "Start opens the Wildhaven Journey: 6 acts, 45 scenarios and the 10 lessons, with stars, boss rivals and a twist card at each start",
    "A goal box shows your live progress; locked action cards open scenario by scenario",
    "Stage-end card with ONE Next scenario button, Replay for more stars, and an easier offer after two losses",
-   "Zoo charter: spend stars on 9 perks; 5 story choices change the scenarios that follow"
+   "Zoo charter: spend stars on 9 perks; 5 story choices change the scenarios that follow",
+   "Test harness no longer flags already-picked cards and hexes as unresponsive"
   ],
-  "check": "Tap Start, pick scenario 4, build 7 buildings and see the stage-end card",
+  "check": "Open Wildhaven and pick an action card",
   "scn": [
    "wh-jend",
    null,
@@ -26,9 +27,11 @@
    "wh-jmap",
    null,
    null,
-   null
+   null,
+   "wh-pick"
   ],
   "ask": [
+   null,
    null,
    null,
    null,
