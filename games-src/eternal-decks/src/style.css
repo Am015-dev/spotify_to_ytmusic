@@ -304,3 +304,4 @@ body.fast .card, body.fast .bar i { transition: none; }
 .evopt .oc { font-size: 14px; font-weight: 700; }
 .cq.g { color: #9be37f; } .cq.b { color: #ff9b8f; } .cq.n { color: var(--ink2); }
 @media (min-width: 1000px) { .evart.big { width: min(60vw, 640px); max-height: 46vh; } .evart.big .evtitle { font-size: 30px; } .evopt .ot { font-size: 19px; } .evopt .oc { font-size: 16px; } .btn.evopt { width: min(60vw, 640px); } #event .who { max-width: 640px; } }
+.node.boss.pinned { z-index: 5; } .node.boss.pinned .lb { left: auto; right: 0; transform: none; }

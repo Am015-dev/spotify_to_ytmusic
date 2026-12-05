@@ -254,9 +254,9 @@
     var actName = ['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act];
     $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
-    var horiz = bw > bh * 1.15, NS = horiz ? 60 : 56, BS = NS + 36;
-    // sheet size: fill the box; on a phone rows get >= 78px so it scrolls instead of squeezing
-    var SW = bw, SH = horiz ? bh : Math.max(bh, 70 + (n - 1) * 78 + 70);
+    // phone: fit the whole act in the box (rooms 44-56px); only a very short screen scrolls
+    var fitGap = (bh - 220) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? 60 : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;
+    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : 220 + (n - 2) * 52;
     sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
     var pos = function (r, i) {
       var lat = 0.2 + 0.6 * rows[r][i].x;
@@ -271,7 +271,7 @@
       row.forEach(function (nd, i) {
         var p = pos(r, i), k = r + ',' + i, here = R.pos && R.pos.r === r && R.pos.i === i, isB = nd.t === 'boss';
         var sz = isB ? BS : NS, inner = isB ? '' : nodeIco(nd.t, Math.round(sz * .58));
-        var lb = isB ? esc(boss.name) : here ? 'You' : can[k] ? NODE_NAME[nd.t] : '';
+        var lb = isB ? esc(boss.name) : can[k] ? NODE_NAME[nd.t] : '';
         html += '<button data-t="' + nd.t + '" class="node' + (isB ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px;' + (isB ? 'background-image:' + img(boss.art) : 'background-color:' + NODE_COL[nd.t]) + '">' + inner + (lb ? '<span class="lb' + (can[k] ? ' go' : '') + '">' + lb + '</span>' : '') + '</button>';
       });
     });
@@ -279,6 +279,8 @@
     // scroll the reachable rooms into view (phone)
     var first = $('.node.can', sheet) || $('.node.here', sheet);
     if (first && !horiz) box.scrollTop = Math.max(0, parseFloat(first.style.top) - bh * 0.6);
+    // short screen: the boss room stays pinned at the top of the view while the map scrolls
+    var bn = $('.node.boss', sheet); if (bn && SH > bh) { var bx0 = bn.style.left, pin = function () { var t = box.scrollTop + BS / 2 + 6, on = t > 84; bn.style.top = (on ? t : 84) + 'px'; bn.style.left = on ? (SW - BS / 2 - 4) + 'px' : bx0; bn.classList.toggle('pinned', on); }; box.addEventListener('scroll', pin); pin(); }
     bindBelt();
     $$('.node', sheet).forEach(function (e) { e.onclick = function () { if (!e.classList.contains('can')) { flashPrompt(NODE_NAME[rows[+e.dataset.r][+e.dataset.i].t] + ': not reachable yet'); return; } go(+e.dataset.r, +e.dataset.i); }; });
     function go(r, i) {
