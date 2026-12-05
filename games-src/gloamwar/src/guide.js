@@ -16,7 +16,7 @@ function cAct(k) { return function () { return $q('#acts .act[data-key="' + k + 
 function cReg(r) { return function () { return document.getElementById(tokId(r)) || document.getElementById('ban-' + r) || document.getElementById('rg-' + r); }; }
 function cTok(r) { return function () { return document.getElementById(tokId(r)) || document.getElementById('rg-' + r); }; }
 var WHY = { cmove: 'walk the Company toward the Kiln', chide: 'hide the Company so it can walk again', csep: 'send a hero to wake a nation', dip: 'bring a nation closer to war',
-  recruit: 'raise new troops', amove: 'march armies to the front', attack: 'this attack has good odds', lattack: 'a leader makes this attack strong', lmove: 'move a led army',
+  recruit: 'raise new troops', amove: 'march armies to the front', attack: 'this attack has good odds', lattack: 'a captain makes this attack strong', lmove: 'move a led army',
   card: 'play a card', draw: 'draw a card for later', nzmove: 'fly riders to hunt the Company', charmove: 'move your heroes', sortie: 'break the siege', skip: 'nothing better to do with it',
   minion: 'a servant joins the war', hero: 'a hero joins the war' };
 COACH.get = function () {
@@ -26,11 +26,11 @@ COACH.get = function () {
   if (p) {
     switch (p.h) {
       case 'discard': if (m.t !== 'discard') return null; el = function () { return $q('#sheet [data-d="' + m.c + '"]'); }; t = 'Discard ' + (CARD[m.c] ? CARD[m.c].n : 'a card'); break;
-      case 'damage': el = cAct(m.t === 'taint' ? 'taint' : 'absorb-' + m.c); t = m.t === 'taint' ? 'Take the taint: keep your heroes' : 'Let ' + (CHARS[m.c] ? CHARS[m.c].short : 'a hero') + ' fall to save the Crown'; break;
+      case 'damage': el = cAct(m.t === 'taint' ? 'taint' : 'absorb-' + m.c); t = m.t === 'taint' ? 'Take the danger: keep your heroes' : 'Let ' + (CHARS[m.c] ? CHARS[m.c].short : 'a hero') + ' fall to save the Crown'; break;
       case 'reveal': case 'attack': rid = m.to; el = cReg(m.to); t = (p.h === 'attack' ? 'Attack ' : 'Tap ') + rn(m.to); break;
       case 'recruit':
         if (m.t === 'recdone') { el = cAct('recdone'); t = 'Done mustering'; }
-        else if (UI.src && UI.src.kind === 'rec') { if (UI.src.rid !== m.rid) return null; el = cAct('rec-' + m.k); t = 'Raise ' + ({ r: 'a regular', e: 'an elite', l: 'a leader' }[m.k]) + ' at ' + rn(m.rid); }
+        else if (UI.src && UI.src.kind === 'rec') { if (UI.src.rid !== m.rid) return null; el = cAct('rec-' + m.k); t = 'Raise ' + ({ r: 'a footman', e: 'an knight', l: 'a captain' }[m.k]) + ' at ' + rn(m.rid); }
         else { rid = m.rid; el = cReg(m.rid); t = 'Muster at ' + rn(m.rid); }
         break;
       case 'amove': case 'charmove': case 'nzmove':
@@ -103,7 +103,7 @@ COACH.draw = function () {
   var key = c.pr && c.pr + G.log.length;   // pan/zoom once per target: on a phone the target is brought in view at a readable zoom
   if (c.pr && COACH.focused !== key && (!MV.seen(c.pr) || innerWidth < 700)) { COACH.focused = key; MV.focus(c.pr, innerWidth < 700 ? Math.max(MV.k, 0.95) : 0); }
   var msg = document.getElementById('msg'), early = G.turn <= 3;   // turns 1-3: the bubble says what to tap, the strip says what you are playing for
-  var phone = innerWidth < 900, goalTxt = UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to taint 12';
+  var phone = innerWidth < 900, goalTxt = UI.side === 'D' ? 'Goal: carry the lantern to the Kiln' : 'Goal: hunt the lantern to danger 12';
   var setMsg = function (goal) { var m2 = document.getElementById('msg'); if (m2) m2.innerHTML = '<span class="cpr">' + (goal ? goalTxt : c.text) + '</span>'; };
   setMsg(early && !phone);   // phones: the coach line IS the one instruction line (goal lives in the goal window); PC: goal while the bubble speaks
   var upd = function () { if (document.querySelector('.gx-drawer.on,.gxh-rules')) { ring.style.display = 'none'; if (COACH.bub) COACH.bub.style.display = 'none'; return; }   // a menu or rules window is up: nothing over it, back when it closes

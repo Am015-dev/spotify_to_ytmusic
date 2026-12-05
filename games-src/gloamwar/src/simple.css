@@ -77,3 +77,35 @@ body.gws:not(.gws-all) #dyn .tok:not(.fx){opacity:.82}
 @keyframes sstep{from{transform:translateX(-40px);opacity:.3}}
 .ssub2{margin:0;text-align:center;font-size:15px;color:#e9dcc0}.sdr.sdrc{justify-content:center}.sdrc>div{justify-content:center;flex:0 1 auto}
 .slog{margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--hudln)}.slog h4{margin:0 0 6px;font-size:16px;color:var(--gold2)}.slog p{margin:0 0 4px;font-size:16px;line-height:1.3;color:var(--hudtx)}.slog p.g{color:#ffb3a8}.slog p.d{color:#b9d0ff}
+/* pacing (pace.js): beat banner, what-just-happened chip, animations. Motion 300-900 ms; none under nofx / reduced motion */
+#pbeat{position:fixed;left:50%;top:clamp(120px,20vh,190px);z-index:62;transform:translate(-50%,-14px);opacity:0;pointer-events:none;max-width:min(92vw,620px);padding:12px 22px;border-radius:12px;background:rgba(24,16,8,.92);border:2px solid #d9b45a;color:#fff3d6;font-family:var(--gx-title,serif);font-size:clamp(18px,4.6vw,26px);line-height:1.2;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.3,1.2)}
+#pbeat.on{opacity:1;transform:translate(-50%,0)}
+#pbeat.g{border-color:#d0584a;background:rgba(48,12,10,.93)}#pbeat.d{border-color:#6aa0e0;background:rgba(10,24,48,.93)}
+#pbeat.big{font-size:clamp(30px,8vw,52px);top:36%}#pbeat.turn{font-size:clamp(24px,6vw,36px)}
+.psaid{margin:0 0 4px;font-size:14px;color:#ffe9a8;font-weight:700}
+.pwhat{display:block;margin:8px auto 0;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #c9a352;background:rgba(40,28,12,.9);color:#ffe9b8;font:inherit;font-size:14px;cursor:pointer}
+#pwhatb{position:fixed;left:50%;bottom:calc(var(--dockh,220px) + 12px);transform:translateX(-50%);z-index:64;max-width:min(90vw,460px);padding:14px 18px;border-radius:12px;background:#f6ecd2;color:#1f1812;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px}
+#pwhatb p{margin:0}#pwhatb .pl{margin-top:6px;font-size:14px;color:#3a2c1c}
+.pa{position:fixed;z-index:61;pointer-events:none}
+.pa-move{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.6);transition:transform .75s cubic-bezier(.45,.05,.3,1)}
+.pa-move.d{background:#2f62b5}.pa-move.g{background:#a5271e}.pa-move b{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#111;font-size:13px;line-height:20px;text-align:center}
+.pa-ring{margin:0;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #ffd95a;box-shadow:0 0 16px #ffcf5a;animation:paRing 1s ease-out forwards}
+@keyframes paRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+.pa-flag{width:4px;height:0;margin-left:-2px;transform:translateY(-100%);animation:paPole .45s ease-out forwards}
+.pa-flag i{position:absolute;left:0;top:0;width:4px;height:44px;background:#3a2a14}.pa-flag u{position:absolute;left:4px;top:0;width:30px;height:20px;transform-origin:left;transform:scaleX(0);animation:paFlag .5s .35s ease-out forwards,paWave .9s .85s ease-in-out infinite alternate}
+.pa-flag.d u{background:#2f62b5}.pa-flag.g u{background:#a5271e}
+@keyframes paPole{to{height:44px}}@keyframes paFlag{to{transform:scaleX(1)}}@keyframes paWave{to{transform:scaleX(.82) skewY(6deg)}}
+.pa-clash{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(#fff6c8,#ffb03a 35%,rgba(200,40,20,.6) 60%,transparent 72%);animation:paClash .6s ease-out forwards}
+@keyframes paClash{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+body.pa-shake #app,body.pa-shake #sscene .sbox{animation:paShake .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes paShake{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
+.pa-taint{width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(rgba(40,0,40,.85),rgba(70,10,60,.5) 50%,transparent 70%);animation:paTaint .95s ease-in-out forwards}
+.pa-taint.pa-tm{margin:0;transform:translate(-50%,-50%);border-radius:8px;background:rgba(80,10,70,.55);animation:paTm .95s ease-in-out forwards}
+@keyframes paTaint{0%{transform:scale(.3);opacity:0}40%{opacity:1}100%{transform:scale(1.5);opacity:0}}@keyframes paTm{0%,100%{opacity:0}40%{opacity:1}}
+.pa-cardin{width:60px;height:84px;margin:-42px 0 0 -30px;border-radius:6px;background:linear-gradient(135deg,#4b2e14,#2a1a0a);border:2px solid #d9b45a;transition:transform .8s cubic-bezier(.4,.1,.3,1),opacity .8s}
+.pa-cardin.riv{border-color:#d0584a}
+.slan.pa-glow{box-shadow:0 0 0 2px #2a1a05,0 0 22px 8px #ffcf5a}
+@media (prefers-reduced-motion:reduce){.pa{display:none}#pbeat{transition:none}}
+.gl{list-style:none;margin:0 0 12px;padding:0}.gl li{margin:0 0 10px;font-size:15px;line-height:1.35}
+.gl-n{display:flex;gap:12px;align-items:flex-start}.gl-e{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #fff3d6}
+.gl-n p{margin:2px 0 0}.gl-n small{opacity:.8;font-size:13px}#sheet h3{margin:12px 0 8px;font-size:17px}

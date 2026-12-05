@@ -49,7 +49,7 @@
    "color": "#4a3a30"
   },
   "skarn": {
-   "name": "Skarn of the Hosts",
+   "name": "Skarn of the Raiders",
    "icon": "wolf",
    "color": "#a4512c"
   },
@@ -105,7 +105,7 @@
   {
    "id": "king",
    "where": "setup",
-   "how": "both captains on the map and the lantern deep in taint"
+   "how": "both captains on the map and the lantern deep in danger"
   }
  ],
  "chapters": [
@@ -114,7 +114,7 @@
    "act": 1,
    "title": "The Lantern Wakes",
    "boss": false,
-   "theatre": "Greenhold",
+   "theatre": "Forest Wardens",
    "regions": [
     "hobstead",
     "bramwash",
@@ -173,7 +173,7 @@
      }
     },
     {
-     "text": "Taint 2 or less",
+     "text": "Danger 2 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -326,7 +326,7 @@
    "act": 1,
    "title": "Riders at Cragmaw",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "ferrystone",
     "cragmaw"
@@ -560,7 +560,7 @@
   {
    "id": "c05",
    "act": 1,
-   "title": "Hearth Bells",
+   "title": "Riverfolk Bells",
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
@@ -570,7 +570,7 @@
    "intro": [
     {
      "who": "pell",
-     "text": "Hearth and Deepforge still sit this war out."
+     "text": "Riverfolk and Stonehold Dwarves still sit this war out."
     },
     {
      "who": "hobb",
@@ -580,7 +580,7 @@
    "outro": [
     {
      "who": "hobb",
-     "text": "The bells are ringing. Hearth marches."
+     "text": "The bells are ringing. Riverfolk marches."
     }
    ],
    "opponent": {
@@ -597,7 +597,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Hearthlands and Deepforge Clans to war by the end of turn 11.",
+    "text": "Bring Riverfolk and Stonehold Dwarves to war by the end of turn 11.",
     "k": "war",
     "nats": [
      "hl",
@@ -822,7 +822,7 @@
     ],
     "b": [
      "Reinforce the Citadel",
-     "The Citadel gets 2 elites in Act 2."
+     "The Citadel gets 2 knights in Act 2."
     ]
    },
    "unlock": [
@@ -965,7 +965,7 @@
    "act": 1,
    "title": "The Deep Forges",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "redheath",
     "frostdowns"
@@ -983,11 +983,11 @@
    "outro": [
     {
      "who": "brokk",
-     "text": "Hear that? Hammers. Deepforge marches."
+     "text": "Hear that? Hammers. Stonehold Dwarves marches."
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "easy",
@@ -1000,7 +1000,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Deepforge Clans to war by the end of turn 6.",
+    "text": "Bring Stonehold Dwarves to war by the end of turn 6.",
     "k": "war",
     "nat": "df"
    },
@@ -1081,7 +1081,7 @@
    "act": 1,
    "title": "Hammerdeep Siege",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "redheath",
     "kellcrag",
@@ -1105,7 +1105,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "easy",
@@ -1224,11 +1224,11 @@
     "q": "Brokk asks what the forges should make.",
     "a": [
      "Blades",
-     "Act 2 armies get 1 more elite."
+     "Act 2 armies get 1 more knight."
     ],
     "b": [
      "Shields for the shire",
-     "The Hearthlands get 2 more troops in Act 1."
+     "The Riverfolk get 2 more troops in Act 1."
     ]
    },
    "unlock": [
@@ -1249,7 +1249,7 @@
    "act": 1,
    "title": "Brightwater Market",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "redheath",
     "brightwater"
@@ -1267,7 +1267,7 @@
    "outro": [
     {
      "who": "skarn",
-     "text": "Gold and grain. The Hosts eat well tonight."
+     "text": "Gold and grain. The Raiders eat well tonight."
     }
    ],
    "opponent": {
@@ -1365,7 +1365,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Each step risks a hunt. Keep the taint low."
+     "text": "Each step risks a hunt. Keep the danger low."
     }
    ],
    "outro": [
@@ -1388,7 +1388,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 4 until the end of turn 4.",
+    "text": "Keep the danger below 4 until the end of turn 4.",
     "k": "safe",
     "n": 4
    },
@@ -1410,7 +1410,7 @@
      }
     },
     {
-     "text": "Taint 2 or less",
+     "text": "Danger 2 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -1460,7 +1460,7 @@
    "act": 1,
    "title": "Lamps in the Dark",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "coldstead",
     "tansytor",
@@ -1518,7 +1518,7 @@
      }
     },
     {
-     "text": "Taint 3 or less",
+     "text": "Danger 3 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -1572,7 +1572,7 @@
    "act": 1,
    "title": "Coldstead Ambush",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "ottercrag",
     "rookwold",
@@ -1608,7 +1608,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 3 by the end of turn 8.",
+    "text": "Push the lantern's danger to 3 by the end of turn 8.",
     "k": "taint",
     "n": 3
    },
@@ -1672,7 +1672,7 @@
    "act": 1,
    "title": "Oakthrone Council",
    "boss": false,
-   "theatre": "Hearthlands",
+   "theatre": "Riverfolk",
    "regions": [
     "coldstead",
     "heronmarsh",
@@ -1826,7 +1826,7 @@
    "act": 1,
    "title": "Sailhaven Shore",
    "boss": false,
-   "theatre": "Deepforge",
+   "theatre": "Stonehold Dwarves",
    "regions": [
     "duskhollow",
     "wrenhollow",
@@ -1953,7 +1953,7 @@
    "act": 1,
    "title": "Kellcrag Watch",
    "boss": false,
-   "theatre": "Deepforge",
+   "theatre": "Stonehold Dwarves",
    "regions": [
     "kellcrag",
     "ironreach",
@@ -1976,7 +1976,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "easy",
@@ -2077,7 +2077,7 @@
   {
    "id": "c50",
    "act": 1,
-   "title": "Greenhold Rises",
+   "title": "Forest Wardens Rises",
    "boss": false,
    "theatre": "the Pale Throne",
    "regions": [
@@ -2331,7 +2331,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "easy",
@@ -2656,7 +2656,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Aurel Citadel and Varrow Crossing until the end of turn 16.",
+    "text": "Hold White Citadel and Varrow Crossing until the end of turn 16.",
     "k": "hold",
     "rids": [
      "citadel",
@@ -2769,7 +2769,7 @@
    "act": 2,
    "title": "Kestrel's Strike",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "citadel",
     "wraithpass",
@@ -2886,7 +2886,7 @@
    "act": 2,
    "title": "Hold the Pass",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "citadel",
     "charglen",
@@ -3004,9 +3004,9 @@
   {
    "id": "c20",
    "act": 2,
-   "title": "Varrn Rides",
+   "title": "Horse Lords Rides",
    "boss": false,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "sbrass",
     "belllea",
@@ -3025,7 +3025,7 @@
    "outro": [
     {
      "who": "darian",
-     "text": "Hooves like thunder. Varrn rides!"
+     "text": "Hooves like thunder. Horse Lords rides!"
     }
    ],
    "opponent": {
@@ -3042,7 +3042,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Varrn to war by the end of turn 5.",
+    "text": "Bring Horse Lords to war by the end of turn 5.",
     "k": "war",
     "nat": "va"
    },
@@ -3115,7 +3115,7 @@
    "act": 2,
    "title": "The Fords",
    "boss": false,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "corvel",
     "sbrass",
@@ -3152,7 +3152,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Corvel Fords and Shieldkeep until the end of turn 16.",
+    "text": "Hold Long Fords and Shieldkeep until the end of turn 16.",
     "k": "hold",
     "rids": [
      "fords",
@@ -3251,7 +3251,7 @@
    "act": 2,
    "title": "Brass Hills Muster",
    "boss": false,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "corvel",
     "whisperwood",
@@ -3288,7 +3288,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Corvel Fords and Hallowmead by the end of turn 16.",
+    "text": "Take 1 of Long Fords and Hallowmead by the end of turn 16.",
     "k": "take",
     "rids": [
      "fords",
@@ -3367,7 +3367,7 @@
    "act": 2,
    "title": "Whisperwood",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "fords",
     "larkridge",
@@ -3404,7 +3404,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of North Brassmoor and South Brassmoor by the end of turn 16.",
+    "text": "Take 1 of Gearmoor and Brassmoor by the end of turn 16.",
     "k": "take",
     "rids": [
      "nbrass",
@@ -3489,7 +3489,7 @@
    "act": 2,
    "title": "Road to the Gate",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "fernlea",
     "nabbrook"
@@ -3546,7 +3546,7 @@
      }
     },
     {
-     "text": "Taint 4 or less",
+     "text": "Danger 4 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -3586,11 +3586,11 @@
     "q": "Who scouts the road ahead?",
     "a": [
      "Pell",
-     "Act 3 road chapter starts with 1 less taint."
+     "Act 3 road chapter starts with 1 less danger."
     ],
     "b": [
      "Hobb",
-     "The Kiln chapter starts with 1 less taint."
+     "The Kiln chapter starts with 1 less danger."
     ]
    },
    "unlock": [
@@ -3646,7 +3646,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 7 by the end of turn 3.",
+    "text": "Push the lantern's danger to 7 by the end of turn 3.",
     "k": "taint",
     "n": 7
    },
@@ -3712,7 +3712,7 @@
   {
    "id": "c26",
    "act": 2,
-   "title": "Heronmoor",
+   "title": "Cranemoor",
    "boss": false,
    "theatre": "the Sundered South",
    "regions": [
@@ -3738,7 +3738,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "normal",
@@ -3872,7 +3872,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 16.",
+    "text": "Hold Varrow Crossing and White Citadel until the end of turn 16.",
     "k": "hold",
     "rids": [
      "crossing",
@@ -3964,7 +3964,7 @@
    "act": 2,
    "title": "Hallowmead Burns",
    "boss": false,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "whisperwood",
     "hallowmead",
@@ -4067,9 +4067,9 @@
   {
    "id": "c29",
    "act": 2,
-   "title": "Emberholt Night",
+   "title": "Torchholt Night",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "fernlea",
     "emberholt"
@@ -4081,7 +4081,7 @@
     },
     {
      "who": "hobb",
-     "text": "Keep the taint down. Hide well."
+     "text": "Keep the danger down. Hide well."
     }
    ],
    "outro": [
@@ -4104,7 +4104,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 6 until the end of turn 5.",
+    "text": "Keep the danger below 6 until the end of turn 5.",
     "k": "safe",
     "n": 6
    },
@@ -4126,7 +4126,7 @@
      }
     },
     {
-     "text": "Taint 4 or less",
+     "text": "Danger 4 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -4163,7 +4163,7 @@
     "f": "refuge",
     "q": "Refugees crowd the roads south.",
     "a": [
-     "Shelter them in Varrn",
+     "Shelter them in Horse Lords",
      "Shieldkeep gets 2 more troops."
     ],
     "b": [
@@ -4183,7 +4183,7 @@
    "act": 2,
    "title": "Shieldkeep Stand",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "fords",
     "ravenreach",
@@ -4483,7 +4483,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Lampfield and Aurel Citadel until the end of turn 15.",
+    "text": "Hold Lampfield and White Citadel until the end of turn 15.",
     "k": "hold",
     "rids": [
      "lampfield",
@@ -4573,7 +4573,7 @@
    "act": 2,
    "title": "The Horse Lords",
    "boss": false,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "larkridge",
     "ravenreach",
@@ -4609,7 +4609,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take South Brassmoor by the end of turn 16.",
+    "text": "Take Brassmoor by the end of turn 16.",
     "k": "take",
     "rids": [
      "sbrass"
@@ -4692,7 +4692,7 @@
    "act": 2,
    "title": "Brass Night",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "fords",
     "mallowwick",
@@ -4706,7 +4706,7 @@
     },
     {
      "who": "vael",
-     "text": "Hold Corvel and North Brass."
+     "text": "Hold Brass Mages and North Brass."
     }
    ],
    "outro": [
@@ -4729,7 +4729,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Corvel Tower and North Brassmoor until the end of turn 15.",
+    "text": "Hold Brass Tower and Gearmoor until the end of turn 15.",
     "k": "hold",
     "rids": [
      "corvel",
@@ -4819,7 +4819,7 @@
    "act": 2,
    "title": "Windmere Fields",
    "boss": false,
-   "theatre": "Varrn",
+   "theatre": "Horse Lords",
    "regions": [
     "dunridge",
     "whisperwood",
@@ -4940,7 +4940,7 @@
    "act": 2,
    "title": "Vael the Brass Magus",
    "boss": true,
-   "theatre": "Corvel",
+   "theatre": "Brass Mages",
    "regions": [
     "corvel",
     "mallowwick",
@@ -4980,7 +4980,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Corvel Tower by the end of turn 14.",
+    "text": "Take Brass Tower by the end of turn 14.",
     "k": "take",
     "rids": [
      "corvel"
@@ -4988,7 +4988,7 @@
    },
    "twist": {
     "id": "captain",
-    "text": "Vael stands in Corvel Tower. His regulars fight as elites."
+    "text": "Vael stands in Brass Tower. His footmen fight as knights."
    },
    "hints": false,
    "stars": [
@@ -5019,7 +5019,7 @@
     "aiLevel": "easy",
     "twist": {
      "id": "captain",
-     "text": "Vael stands in Corvel Tower. His regulars fight as elites."
+     "text": "Vael stands in Brass Tower. His footmen fight as knights."
     },
     "maxStars": 2,
     "text": "The rival plays gentler and you get 2 more turns"
@@ -5151,7 +5151,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "hard",
@@ -5288,7 +5288,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "hard",
@@ -5528,7 +5528,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "hard",
@@ -5654,7 +5654,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "hard",
@@ -5749,11 +5749,11 @@
     "q": "A steppe chief offers a truce.",
     "a": [
      "Accept the truce",
-     "The Hosts are slower to war later."
+     "The Raiders are slower to war later."
     ],
     "b": [
      "Refuse and strike",
-     "Silverbough gets 2 elites for the Gallowmere push."
+     "Silverbough gets 2 knights for the Gallowmere push."
     ]
    },
    "unlock": [],
@@ -5768,7 +5768,7 @@
    "act": 3,
    "title": "The Dune Riders",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "lampfield",
     "sorrelcrag",
@@ -5895,7 +5895,7 @@
    "act": 3,
    "title": "Gallowmere",
    "boss": false,
-   "theatre": "Greenhold",
+   "theatre": "Forest Wardens",
    "regions": [
     "silverbough",
     "glimwash",
@@ -6093,7 +6093,7 @@
      }
     },
     {
-     "text": "Taint 6 or less",
+     "text": "Danger 6 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -6162,7 +6162,7 @@
     },
     {
      "who": "voice",
-     "text": "Push the taint high. Break them."
+     "text": "Push the danger high. Break them."
     }
    ],
    "outro": [
@@ -6185,7 +6185,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's taint to 9 by the end of turn 16.",
+    "text": "Push the lantern's danger to 9 by the end of turn 16.",
     "k": "taint",
     "n": 9
    },
@@ -6253,7 +6253,7 @@
    "act": 3,
    "title": "Wraithpass",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "citadel",
     "charglen",
@@ -6371,11 +6371,11 @@
     "q": "Who goes with the lantern at the end?",
     "a": [
      "Orrin stays with it",
-     "The Kiln chapter starts with 1 less taint."
+     "The Kiln chapter starts with 1 less danger."
     ],
     "b": [
      "Kestrel leads the army",
-     "The Citadel gets 2 elites in the last fight."
+     "The Citadel gets 2 knights in the last fight."
     ]
    },
    "unlock": [],
@@ -6402,7 +6402,7 @@
     },
     {
      "who": "orrin",
-     "text": "Keep the taint under eleven. Breathe."
+     "text": "Keep the danger under eleven. Breathe."
     }
    ],
    "outro": [
@@ -6425,7 +6425,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the taint below 11 until the end of turn 7.",
+    "text": "Keep the danger below 11 until the end of turn 7.",
     "k": "safe",
     "n": 11
    },
@@ -6447,7 +6447,7 @@
      }
     },
     {
-     "text": "Taint 5 or less",
+     "text": "Danger 5 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -6491,9 +6491,9 @@
   {
    "id": "c44",
    "act": 3,
-   "title": "Last Gloamriders",
+   "title": "Last Shade Riders",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "citadel",
     "quarryglen",
@@ -6839,7 +6839,7 @@
      }
     },
     {
-     "text": "Taint 7 or less",
+     "text": "Danger 7 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -6949,7 +6949,7 @@
      }
     },
     {
-     "text": "Taint 8 or less",
+     "text": "Danger 8 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -7006,7 +7006,7 @@
    "act": 3,
    "title": "Saltreach Blockade",
    "boss": false,
-   "theatre": "Aurelmont",
+   "theatre": "White Kingdom",
    "regions": [
     "brinemouth",
     "drakeford",
@@ -7030,7 +7030,7 @@
     }
    ],
    "opponent": {
-    "name": "Skarn of the Hosts",
+    "name": "Skarn of the Raiders",
     "cast": "skarn",
     "personality": "Fast steppe rider. Loves an open flank.",
     "aiLevel": "hard",
@@ -7417,7 +7417,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Varrow Crossing and Aurel Citadel until the end of turn 12.",
+    "text": "Hold Varrow Crossing and White Citadel until the end of turn 12.",
     "k": "hold",
     "rids": [
      "crossing",
@@ -7551,7 +7551,7 @@
    },
    "twist": {
     "id": "king",
-    "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
+    "text": "The Marshal and the Voice are both in play. The lantern starts at danger 2."
    },
    "hints": false,
    "stars": [
@@ -7570,7 +7570,7 @@
      }
     },
     {
-     "text": "Taint 4 or less",
+     "text": "Danger 4 or less",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -7582,7 +7582,7 @@
     "aiLevel": "normal",
     "twist": {
      "id": "king",
-     "text": "The Marshal and the Voice are both in play. The lantern starts at taint 2."
+     "text": "The Marshal and the Voice are both in play. The lantern starts at danger 2."
     },
     "maxStars": 2,
     "text": "The rival plays gentler and you get 2 more turns"

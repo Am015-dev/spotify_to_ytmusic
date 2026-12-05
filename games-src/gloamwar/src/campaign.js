@@ -33,7 +33,7 @@ var CAMPX = (function () {
     var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
     switch (g.k) {
       case 'road': return g.n <= 0 ? 'Bring the lantern onto the Ashen Road' + by : 'Climb the Ashen Road to step ' + g.n + by;
-      case 'taint': return 'Push the lantern\'s taint to ' + g.n + by;
+      case 'taint': return 'Push the lantern\'s danger to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
@@ -41,7 +41,7 @@ var CAMPX = (function () {
       case 'walk': return 'Walk the lantern ' + g.n + ' steps' + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + until;
-      case 'safe': return 'Keep the taint below ' + g.n + until;
+      case 'safe': return 'Keep the danger below ' + g.n + until;
     }
     return 'Win' + by;
   };
@@ -131,10 +131,10 @@ var CAMPX = (function () {
   X.load = function (store) { var p = null; try { p = JSON.parse(store.getItem(X.KEY)); } catch (e) { } if (!p || p.v !== 1) p = X.blank(); var b = X.blank(); for (var k in b) if (p[k] == null) p[k] = b[k]; return p; };
   X.save = function (store, p) { try { store.setItem(X.KEY, JSON.stringify(p)); return true; } catch (e) { return false; } };
   X.UPS = {
-    vet: { n: 'Veteran guard', t: '+1 elite at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
+    vet: { n: 'Veteran guard', t: '+1 knight at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
     cards: { n: 'War chest', t: '+1 card in hand at the start.', cost: [50, 110], max: 2 },
     lamp: { n: 'Spare lamp', t: '+1 lamp in Dawn chapters.', cost: [60], max: 1 },
-    rank: { n: 'Hero rank', t: 'Dawn: the lantern starts 1 step ahead, then 1 less taint. Gloam: +1 Gloamrider.', cost: [70, 150], max: 2 }
+    rank: { n: 'Hero rank', t: 'Dawn: the lantern starts 1 step ahead, then 1 less danger. Gloam: +1 Shade Rider.', cost: [70, 150], max: 2 }
   };
   X.buy = function (p, k) { var u = X.UPS[k], lv = p.up[k] || 0; if (!u || lv >= u.max) return false; var c = u.cost[lv]; if (p.renown - p.spent < c) return false; p.spent += c; p.up[k] = lv + 1; return true; };
   X.ACH = [
@@ -142,8 +142,8 @@ var CAMPX = (function () {
     ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Brass melted', 'Beat the Act 2 boss.'], ['boss3', 'Dawn breaks', 'Beat the final boss.'],
     ['clean', 'Flawless act', 'Win every chapter of an act without a loss.'], ['three', 'Full marks', 'Get 3 stars on a chapter.'],
     ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the lantern on the Ashen Road.'], ['kiln', 'Unmade', 'Unmake the Hollow Crown in the Kiln.'],
-    ['pure', 'Clean hands', 'Win a Dawn chapter with no taint.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
-    ['fellows', 'All together', 'Win a Dawn chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the taint to 8 or more as the Gloam.'],
+    ['pure', 'Clean hands', 'Win a Dawn chapter with no danger.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
+    ['fellows', 'All together', 'Win a Dawn chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the danger to 8 or more as the Gloam.'],
     ['veteran', 'Outfitted', 'Buy your first upgrade.'], ['decider', 'Hard choices', 'Make every campaign choice.'], ['renown', 'Legend', 'Earn 600 renown.']
   ];
   // awards earned by a finished game (pure: returns the new ids)

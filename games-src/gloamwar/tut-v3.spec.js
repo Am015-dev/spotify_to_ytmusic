@@ -19,7 +19,7 @@ const ov = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.b
       const hud = parts.map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { s, r: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } }; });
       const w = document.getElementById('tw-guide').getBoundingClientRect(); return { L, parts, hud, w: { left: w.left, top: w.top, right: w.right, bottom: w.bottom }, lines: document.querySelectorAll('#guide line').length }; });
     ok(g.L.length === g.parts.length, tag + ' guide labels ' + g.L.length + ' of ' + g.parts.length + ' HUD parts, missing ' + g.parts.filter(s => !g.L.some(l => l.f === s)).join(','));
-    ok(g.lines >= g.L.length, tag + ' leader lines');
+    ok(g.lines >= g.L.length, tag + ' captain lines');
     g.L.forEach((a, i) => { g.L.forEach((c, j) => { if (j > i && ov(a.r, c.r)) fails.push(tag + ' labels overlap ' + a.f + ' ' + c.f); }); if (ov(a.r, g.w)) fails.push(tag + ' label over guide window ' + a.f); g.hud.forEach(h => { if (ov(a.r, h.r)) fails.push(tag + ' label ' + a.f + ' covers ' + h.s); }); if (a.r.left < 0 || a.r.right > W || a.r.top < 0 || a.r.bottom > H) fails.push(tag + ' label off screen ' + a.f); });
     for (const l of g.L) { await tap('#guide .gl[data-for="' + l.f + '"]'); const t = await p.textContent('#gtext'); ok(t.length > 10 && !t.startsWith('Every'), tag + ' label explains ' + l.f); }
     await p.screenshot({ path: OUT + '/v3-' + tag + '-1-hud-guide.png' });

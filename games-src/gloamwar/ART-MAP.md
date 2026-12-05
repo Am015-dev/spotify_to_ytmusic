@@ -18,9 +18,9 @@ Every event card (96) has a painted picture in its card face. Pictures are cover
 | dc08 | Hidden Trail | card-trail | a path the Company takes unseen |
 | dc09 | Lamplight Vigil | card-lamp | a lamp kept lit through the night |
 | dc10 | The Ranger's Path | res-compass | finding the way by compass |
-| dc11 | An Old Hearth Song | card-tent | a camp at night, a hearth to sit by |
+| dc11 | An Old Riverfolk Song | card-tent | a camp at night, a hearth to sit by |
 | dc12 | Back Roads | site-c-road | an empty road behind the lines (shared with ds20) |
-| dc13 | Kestrel's Call | portrait-vane | Kestrel rallies troops: a leader's portrait |
+| dc13 | Kestrel's Call | portrait-vane | Kestrel rallies troops: a captain's portrait |
 | dc14 | Darian's Horn | sousaphone | a horn blast wakes the nations |
 | dc15 | Sylwen's Arrows | longbow | Sylwen is an archer |
 | dc16 | Brokk's Vow | wallshield | Brokk's stone shields |
@@ -32,15 +32,15 @@ Every event card (96) has a painted picture in its card face. Pictures are cover
 | dc22 | Sudden Ambush | s-backstab | a sudden strike from cover |
 | dc23 | The Wardens Watch | portrait-warden | a watchman on duty |
 | dc24 | Last Light | wildfire | the last light on the Ashen Road |
-| ds01 | Call of the Greenhold | site-fern-steps | green ferny forest steps |
+| ds01 | Call of the Forest Wardens | site-fern-steps | green ferny forest steps |
 | ds02 | Ironmonger Levy | mace | Hammerdeep's levied smiths and their arms |
 | ds03 | Citadel Muster | site-root-gate | a gate in the hill, a citadel |
 | ds04 | The Seawatch Fleet | site-c-wreck | a coast with ships |
-| ds05 | Riders of Varrn | bg-battle-2 | a dark battle scene with cavalry |
-| ds06 | Hearth Militia | warrior | a village militiaman |
+| ds05 | Riders of Horse Lords | bg-battle-2 | a dark battle scene with cavalry |
+| ds06 | Riverfolk Militia | warrior | a village militiaman |
 | ds07 | Brightwater Bowmen | elf | bowmen of the greenwood |
-| ds08 | Envoy to Aurelmont | portrait-quell | an envoy's portrait |
-| ds09 | Envoy to Varrn | site-c-cove | a coast reached by envoy ship |
+| ds08 | Envoy to White Kingdom | portrait-quell | an envoy's portrait |
+| ds09 | Envoy to Horse Lords | site-c-cove | a coast reached by envoy ship |
 | ds10 | Envoy to the Clans | site-crystal-vault | a deep vault of the clans |
 | ds11 | Council of Lanterns | lantern | the lanterns of the Dawn council (shared with dc02) |
 | ds12 | The Beacons Burn | inferno | beacon fires across the land (shared with gs17) |
@@ -87,12 +87,12 @@ Every event card (96) has a painted picture in its card face. Pictures are cover
 | gs05 | Pits of Cragmaw | boulder | stone pits and rock |
 | gs06 | Hollowdeep Stirs | site-moth-cave | a hollow cave deep under the earth |
 | gs07 | The Throne Commands | card-root-sceptre | a sceptre of command |
-| gs08 | Corvel Mobilises | troll | a brute army of Corvel |
+| gs08 | Brass Mages Mobilises | troll | a brute army of Brass Mages |
 | gs09 | Threats and Bribes | card-stone-heart | a stone heart that buys loyalty |
 | gs10 | Gold for Swords | card-lockbox | a box of gold for hire |
 | gs11 | Endless Columns | bg-battle-3 | endless columns in a dark battle |
 | gs12 | The Fell Smiths | w-hammer | a smith's hammer, in a weapon plate |
-| gs13 | March of the Hosts | bg-battle-1 | an army marching into battle |
+| gs13 | March of the Raiders | bg-battle-1 | an army marching into battle |
 | gs14 | Siege Ladders | site-lava-stair | stairs climbed in a siege |
 | gs15 | Night Assault | bg-event | a night attack in the dark |
 | gs16 | Raiders | stompy | a raiding monster |

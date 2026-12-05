@@ -25,10 +25,10 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     const st = await p.evaluate(() => {
       const vis = e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && getComputedStyle(e).visibility !== 'hidden'; };
       const pr = [...document.querySelectorAll('[data-primary]')].filter(vis)[0];
-      const ban = document.querySelector('.pbeat.on, .capban.on, .gwban.on');
+      const ban = document.querySelector('#pbeat.on, #gwban.on');
       return { turn: G ? G.turn : 0, win: !!(G && G.win), prim: pr ? (pr.getAttribute('data-act') || 'o') + ':' + pr.textContent.trim().slice(0, 30) : null, ban: ban ? ban.textContent.trim().slice(0, 60) : null, q: ((document.querySelector('#sdock .sq') || {}).textContent || '').slice(0, 60), t: Math.round(performance.now() - __t0) };
     });
-    if (st.ban !== (shown && shown.x)) { if (shown) shown.end = st.t; shown = st.ban ? { x: st.ban, t: st.t } : null; if (shown) await p.evaluate(s => __pl.ban.push(s), shown); }
+    if (st.ban !== (shown && shown.x)) { if (shown) { shown.end = st.t; await p.evaluate(s => __pl.ban.push(s), shown); } shown = st.ban ? { x: st.ban, t: st.t } : null; }
     if (shotDir && Date.now() - last >= 250) { last = Date.now(); const f = path.join(shotDir, String(fi++).padStart(4, '0') + '.jpg'); await p.screenshot({ path: f, type: 'jpeg', quality: 50 }); frames.push({ f, t: st.t, q: st.q }); }
     if (st.win || st.turn > TURNS) break;
     if (st.prim && !/^skip/.test(st.prim)) {
