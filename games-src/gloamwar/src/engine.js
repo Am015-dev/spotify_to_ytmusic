@@ -118,10 +118,10 @@ function rollDice(G) {
   G.dice.D = []; G.dice.G = []; G.used = { D: [], G: [] };
   var fd = G.flags.forceDice && G.turn === 1 ? G.flags.forceDice : null;
   for (var i = 0; i < nd; i++) G.dice.D.push(fd ? fd.D[i % fd.D.length] : FACES.D[d6(G) - 1]);
-  for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') G.hb.g++; else G.dice.G.push(f); }
+  var gz = 0; for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') { G.hb.g++; gz++; } else G.dice.G.push(f); }
   G.dice.D.forEach(function () { G.used.D.push(false); }); G.dice.G.forEach(function () { G.used.G.push(false); });
   log(G, null, 'Dice: Dawn ' + G.dice.D.join('') + ' · Gloam ' + G.dice.G.join('') + ' · hunt ' + G.hb.g, 'dice');
-  ev(G, { k: 'roll' }); G.act = 'D'; nextActor(G, true);
+  ev(G, { k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: gz }); G.act = 'D'; nextActor(G, true);
 }
 function left(G, s) { return G.used[s].filter(function (u) { return !u; }).length; }
 function nextActor(G, first) {

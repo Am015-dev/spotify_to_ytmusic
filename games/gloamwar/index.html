@@ -1119,6 +1119,108 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 @keyframes cflyIn{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.cfly{animation:none;opacity:1;transform:translate(-50%,-50%)}.cfly.go{transition:none}}
 @media (min-width:1000px){.odds{font-size:16px}#battle .bcard .bini{width:26px;height:26px;font-size:16px}}
+/* ---- dice you can see (dice.js): tray over the map, 3D cubes tumble, bounce, settle ---- */
+#dtray{position:fixed;left:50%;top:calc(var(--tbh,64px) + 10px);transform:translateX(-50%) translateY(-8px);z-index:62;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 140% at 50% 0%,#2f4a2a 0%,#1b2c18 70%);border:3px solid #c9a24a;border-radius:16px;padding:10px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 22px rgba(0,0,0,.55);
+  max-width:calc(100vw - 24px);width:max-content;transition:opacity .2s,transform .2s,visibility 0s .2s;color:#f6e9c8;font:600 15px/1.2 var(--gx-ui,'Alegreya Sans',sans-serif)}
+#dtray.on{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .15s,transform .15s}
+#dtray.out{opacity:0;transform:translateX(-50%) translateY(-6px)}
+#dtray.shake{animation:dtshake .22s ease-out}
+@keyframes dtshake{0%,100%{margin-left:0}25%{margin-left:-6px}50%{margin-left:5px}75%{margin-left:-3px}}
+#dtray .dt-t{margin:0 0 6px;text-align:center;font:700 16px/1.2 var(--gx-title,'Cinzel',serif);color:#ffe08a;letter-spacing:.03em}
+#dtray .dt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:4px 0}
+#dtray .dt-row+.dt-row{border-top:1px solid rgba(255,224,138,.25)}
+#dtray .dt-l{font-weight:700;font-size:14px;padding:3px 9px;border-radius:10px;background:#1d4fae;color:#fff;white-space:nowrap}
+#dtray .dt-row.g .dt-l{background:#a3161c}
+#dtray .dt-dice{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center;max-width:min(560px,calc(100vw - 60px))}
+#dtray .dt-c{font:800 17px/1 var(--gx-ui,sans-serif);color:#ffe08a;min-width:52px;text-align:center}
+#dtray .dt-n{font-size:13px;color:#e8dcc0}
+#dtray .dt-r{margin:6px 0 0;text-align:center;font:700 16px/1.2 var(--gx-ui,sans-serif);color:#fff;opacity:0;transition:opacity .2s}
+#dtray.done .dt-r,#dtray.still .dt-r{opacity:1}
+.d3{--sz:42px;--hz:21px;position:relative;width:var(--sz);height:calc(var(--sz) + 16px);perspective:420px;display:inline-flex;flex-direction:column;align-items:center}
+.d3.d6{height:calc(var(--sz) + 4px)}
+.d3 .cube{position:relative;width:var(--sz);height:var(--sz);transform-style:preserve-3d;animation:dttumble var(--du,620ms) cubic-bezier(.25,.7,.35,1) var(--dl,0ms) both}
+.d3 .fc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#e3d5b4);border:2px solid #3a2a10;backface-visibility:hidden;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.d3.g .fc{border-color:#9a2117;background:linear-gradient(145deg,#fff1ea,#ead0c4)}
+.d3 .fc svg{width:70%;height:70%}
+.d3 .sh{position:absolute;left:12%;right:12%;top:calc(var(--sz) - 4px);height:8px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px);animation:dtshadow var(--du,620ms) ease-out var(--dl,0ms) both}
+.d3 .dl{font:700 13px/1 var(--gx-ui,sans-serif);color:#f6e9c8;margin-top:3px;opacity:0;transition:opacity .15s}
+.d3.down .dl{opacity:1}
+.d3 .pp{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:72%;height:72%;gap:2px}
+.d3 .pp i{border-radius:50%;margin:12%}.d3 .pp i.on{background:#1f1812}
+.d3.g .pp i.on{background:#7d0e12}
+.d3.hit .fc:first-child{background:linear-gradient(145deg,#fff6c8,#ffd25a);border-color:#ffcf5a;box-shadow:0 0 14px 4px rgba(255,207,90,.85)}
+.d3.miss{opacity:.45;transition:opacity .25s}
+.d3.rr .cube{animation:dttumble var(--du,620ms) cubic-bezier(.25,.7,.35,1) var(--dl,0ms) both,dtflip .22s ease-in-out calc(var(--dl,0ms) + var(--du,620ms)) both}
+.d3 .rrb{position:absolute;top:-9px;right:-10px;font:700 11px/1 var(--gx-ui,sans-serif);background:#ffe08a;color:#1f1812;border-radius:8px;padding:2px 4px;font-style:normal}
+@keyframes dttumble{0%{transform:translateY(-70px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz))}55%{transform:translateY(0) rotateX(calc(var(--rx) * .12)) rotateY(calc(var(--ry) * .12)) rotateZ(calc(var(--rz) * .3))}72%{transform:translateY(-12px) rotateX(calc(var(--rx) * .03)) rotateY(0) rotateZ(0)}86%{transform:translateY(0)}93%{transform:translateY(-3px)}100%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0)}}
+@keyframes dtshadow{0%{transform:scale(.35);opacity:.2}55%{transform:scale(1);opacity:1}72%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes dtflip{0%{transform:rotateX(0)}50%{transform:rotateX(180deg) translateY(-8px)}100%{transform:rotateX(360deg)}}
+#dtray.still .cube,#dtray.still .sh{animation:none!important}
+@media (min-width:1000px){.d3{--sz:52px;--hz:26px}#dtray .dt-l{font-size:16px}#dtray .dt-t{font-size:18px}.d3 .dl{font-size:15px}}
+/* first-time card: what each die does (3 s, tap to close) */
+#dexp{position:fixed;left:50%;bottom:calc(var(--dockh,190px) + 10px);transform:translateX(-50%) translateY(10px);z-index:63;opacity:0;visibility:hidden;pointer-events:none;
+  width:min(380px,calc(100vw - 24px));background:#fbf3df;color:#1f1812;border:3px solid #c9a24a;border-radius:14px;padding:12px 16px;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#dexp.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%);transition:opacity .2s,transform .2s}
+#dexp .dx-t{margin:0 0 6px;font:700 16px/1.2 var(--gx-title,'Cinzel',serif)}
+#dexp .dx-r{display:grid;grid-template-columns:32px 62px 1fr;align-items:center;gap:6px;padding:3px 0;font:400 14px/1.25 var(--gx-ui,sans-serif)}
+#dexp .dx-r b{font-size:15px}
+/* the tray where your dice live: one chip per face, count, word and what it is for */
+#mydice{gap:6px!important;flex-wrap:wrap}
+#mydice .die.lab{width:auto!important;min-width:60px;max-width:96px;flex:1 1 0;height:auto!important;min-height:76px;padding:5px 4px 4px!important;gap:2px!important;position:relative}
+#mydice .die.lab .dface{position:relative;display:flex}
+#mydice .die.lab .dn{position:absolute;right:-14px;top:-6px;font:800 13px/1 var(--gx-ui,sans-serif);font-style:normal;background:#1f1812;color:#ffe08a;border-radius:9px;padding:2px 5px}
+#mydice .die.lab .du{font:400 13px/1.05 var(--gx-ui,'Alegreya Sans',sans-serif);color:#3a2a10;text-align:center;white-space:normal}
+#mydice .die.lab.no{opacity:.62}
+#mydice .die.lab.no .du{color:#7d0e12;font-weight:700}
+#mydice .die.lab.used .du{display:none}
+#mydice .die.lab .ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);pointer-events:none;animation:dtspent .45s ease-in forwards}
+@keyframes dtspent{to{transform:translate(-50%,-46px) rotate(25deg) scale(.7);opacity:0}}
+@media (min-width:1000px){#mydice .die.lab{min-width:76px;max-width:120px}#mydice .die.lab .du{font-size:17px!important}}
+#acts .act .ai{display:inline-flex;vertical-align:-5px;margin-right:6px}
+/* living map: capture banner, reward pop, lantern glow */
+#gwban.cap{font-size:clamp(22px,6vw,40px)}
+#gwban.cap.g{color:#ffd0c8}
+.gwpop{position:fixed;z-index:64;pointer-events:none;font:800 18px/1 var(--gx-ui,sans-serif);color:#1f1812;background:#ffe08a;border:2px solid #8a5a00;border-radius:16px;padding:6px 12px;transform:translate(-50%,0) scale(.6);opacity:0;animation:gwpop 1.1s ease-out forwards}
+@keyframes gwpop{15%{transform:translate(-50%,-10px) scale(1.08);opacity:1}70%{transform:translate(-50%,-34px) scale(1);opacity:1}100%{transform:translate(-50%,-50px) scale(1);opacity:0}}
+#dexp.pc{transform:translateX(-100%) translateX(10px);width:360px}
+#dexp.pc.on{transform:translateX(-100%)}
+/* simple play: the dice tray in the dock (one radio group), die icon on each button, cubes in the battle/hunt scene */
+.stray{display:flex;gap:6px;justify-content:center;margin:2px 0 4px;flex-wrap:nowrap}
+.stdie{flex:1 1 0;min-width:0;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px 4px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(145deg,#fffaf0,#e8dcc0);border:2px solid #3a2a10;box-shadow:0 3px 0 #8a7650;color:#1f1812;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.gws.gside .stdie,.stdie.g{border-color:#9a2117}
+.stdie .stf{position:relative;display:flex}
+.stdie .stf em{position:absolute;right:-15px;top:-6px;font:800 13px/1 var(--gx-ui,sans-serif);font-style:normal;background:#1f1812;color:#ffe08a;border-radius:9px;padding:2px 5px}
+.stdie b{font:700 14px/1 var(--gx-ui,'Alegreya Sans',sans-serif)}
+.stdie small{font:400 13px/1.05 var(--gx-ui,'Alegreya Sans',sans-serif);color:#3a2a10;text-align:center}
+.stdie.lit{box-shadow:0 3px 0 #8a7650,0 0 0 3px #ffcf5a,0 0 12px 2px rgba(255,207,90,.7)}
+.stdie.sel{transform:translateY(-4px);box-shadow:0 5px 0 #8a5a00,0 0 0 3px #ffcf5a}
+.stdie.no{opacity:.6}.stdie.no small{color:#7d0e12;font-weight:700}
+.stdie.used{opacity:.32;filter:grayscale(1)}.stdie.used small{visibility:hidden}
+.stdie .ghost{position:absolute;left:2px;top:2px;pointer-events:none;animation:dtspent .45s ease-in forwards}
+.stdie:focus-visible{outline:3px solid #ffcf5a;outline-offset:2px}
+.sbtn.hasd{position:relative;padding-left:40px!important}
+.sbtn .sbd{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:7px;background:#fffaf0;border:1.5px solid #3a2a10;display:grid;place-items:center;font-style:normal}
+.dfill{align-items:center;gap:8px 6px!important}
+.dfill .dt-c{font:800 17px/1 var(--gx-ui,sans-serif);color:#ffe08a;margin:0 4px;white-space:nowrap}
+.dfill .d3 .fc{border-width:2px}
+@media (min-width:1000px){.stdie{max-width:120px}.stdie b{font-size:16px}.stdie small{font-size:15px}.dfill .dt-c{font-size:20px}}
+@media (max-height:600px) and (max-width:999px){.stdie small{display:none}.stdie{padding:3px 2px}}
+/* battle clash when the dice land; losses pop; the lantern glows */
+.sfield.clash .sarmy:first-child{animation:clashL .32s ease-out}
+.sfield.clash .sarmy:last-child{animation:clashR .32s ease-out}
+.sfield.clash .svs{animation:clashV .32s ease-out}
+@keyframes clashL{40%{transform:translateX(14px) rotate(2deg)}100%{transform:none}}
+@keyframes clashR{40%{transform:translateX(-14px) rotate(-2deg)}100%{transform:none}}
+@keyframes clashV{40%{transform:scale(1.7);color:#ffcf5a;text-shadow:0 0 12px #ffcf5a}100%{transform:none}}
+.shit.pop{display:inline-block;animation:gwhitpop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gwhitpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+#company{animation:gwlantern 2.4s ease-in-out infinite}
+@keyframes gwlantern{0%,100%{filter:drop-shadow(0 0 3px rgba(255,207,90,.55))}50%{filter:drop-shadow(0 0 10px rgba(255,207,90,.95))}}
+.d3 .rrb{font-size:13px}
+@media (min-width:1000px){.stdie small{font-size:17px}.stdie b{font-size:17px}.d3 .rrb{font-size:16px}.sdr>b{font-size:16px}.ssub2{font-size:17px}}
+@media (min-width:1000px){#sdock .stray .stdie small{font-size:17px!important}#sdock .stray .stdie b{font-size:17px!important}#sscene .sbox .sdr>b{font-size:16px}#sscene .sbox .ssub2{font-size:17px}}
 
 /* Gloamwar simple play: hero strip, turn rail, one primary button, calm map, battle scene */
 #shero,#srail,#sdock,#sscene{display:none}
@@ -1710,7 +1812,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   if (!window.GXS) return;
   var booted = function () { return typeof G !== 'undefined' && typeof startGame === 'function' && typeof MV !== 'undefined'; };
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function begin(o) { if (window.SIMPLE) SIMPLE.on = !!o.simple; document.body.classList.remove('gws-all'); o.noGoal = true; UI.fast = true; AIDELAY = 20; window.ANIM = false; startGame(o); clearTimeout(UI.timer); }
+  function begin(o) { if (window.SIMPLE) SIMPLE.on = !!o.simple; document.body.classList.remove('gws-all'); o.noGoal = true; UI.fast = true; AIDELAY = 20; window.ANIM = false; startGame(o); clearTimeout(UI.timer); UI.due = 0; }
   function toAct(side) {   // run the computer until the human has a free die
     var k = 0; while (G && !G.win && k++ < 400) { if (G.phase === 'act' && sideToAct(G) === side && !G.pend) break; var m = AI.move(G, 'normal'); performMove(G, m); G.ev = []; }
     UI.hold = false; UI.die = null; render();
@@ -1748,9 +1850,34 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } },
       { kind: 'play', name: 'a round is fought', snap: function () { return G.stats.battles; }, steps: [{ sel: '#sscene [data-primary]' }], idle: function () { return true; },
         verify: function () { var B = G.pend && G.pend.d; return SIMPLE.pending === 'round' || !G.pend || G.pend.h !== 'battle' || (B && B.round >= 1) || 'no round'; } }] });
+  // dice you can see (dice.js): the tray in the dock, the action roll, the hunt roll, a battle roll. Each shows N cubes that match the rules state.
+  var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { return e.getBoundingClientRect().width > 0; }); };
+  GXS.add({ id: 'gw-dicetray', name: 'Dice tray', ask: 'Can you tell what each die is for?', seed: 5, when: booted,
+    setup: function () { simpleAct(5); playEvents([{ k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: 1 }], false); render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sdock .stray .stdie', name: 'dice chips' },
+      { kind: 'fn', name: 'one chip per face, each with a use', fn: function () { var f = {}; G.dice.D.forEach(function (x, i) { f[x] = 1; }); var c = shown('#sdock .stdie'); return c.length === Object.keys(f).length && c.every(function (e) { return e.querySelector('small').textContent.length > 2; }) || 'chips ' + c.length + ' faces ' + Object.keys(f).length; } },
+      { kind: 'fn', name: 'roll tray shows every die rolled', fn: function () { var n = shown('#dtray .d3').length, want = G.dice.D.length + G.dice.G.length + 1; return n === want && window.DICE.last.settled || 'cubes ' + n + ' want ' + want; } },
+      { kind: 'play', name: 'a tapped die shows only its uses', snap: function () { return window.SIMPLE.dieF || ''; }, steps: [{ sel: '#sdock .stdie:not(.lit):not(.used)' }], idle: function () { return true; },
+        verify: function () { var f = window.SIMPLE.dieF, b = shown('#sdock .sbtn[data-o]'); return !!f && b.length > 0 && b.every(function (x) { return x.getAttribute('data-f') === f || !x.getAttribute('data-f'); }) || 'die ' + f + ' buttons ' + b.map(function (x) { return x.getAttribute('data-f'); }).join(','); } }] });
+  GXS.add({ id: 'gw-huntroll', name: 'Hunt roll', ask: 'Do you see the hunt dice land and which ones find the lantern?', seed: 7, when: booted,
+    setup: function () { simpleAct(7); var e = { k: 'hunt', rolls: [6, 2, 5], need: 5, hits: 2 }; SIMPLE.hunt = { e: e, dmg: 1, tile: null }; SIMPLE.pending = 'hunt'; render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sscene.on .shunt .d3', name: 'hunt dice' },
+      { kind: 'fn', name: '3 hunt dice, 2 lit as hits, settled', fn: function () { var n = shown('#sscene .shunt .d3').length, h = shown('#sscene .shunt .d3.hit').length; return n === 3 && h === 2 && window.DICE.last.settled || 'dice ' + n + ' hits ' + h; } },
+      { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
+  GXS.add({ id: 'gw-battleroll', name: 'Battle roll', ask: 'Do both armies roll dice, with hits lit and a hit count?', seed: 3, when: booted,
+    setup: function () {
+      begin({ side: 'D', seed: 3, dice: DICE, simple: true }); toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn;
+      G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
+      startBattle(G, 'D', 'ferrystone', 'ottercrag', null, {}); var k = 0, evs = [];
+      while (G.pend && G.pend.h === 'battle' && k++ < 20) { performMove(G, AI.move(G, 'normal')); evs = G.ev.slice(); G.ev = []; if (evs.some(function (e) { return e.k === 'round'; })) break; }
+      playEvents(evs, false); UI.hold = false; render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sscene.on .sdr .d3', name: 'battle dice' },
+      { kind: 'fn', name: 'cubes = dice rolled by both sides, hits lit', fn: function () { var R = SIMPLE.round && SIMPLE.round.B; if (!R) return 'no round'; var ok = function (o) { return o.r.filter(function (v) { return v !== 1 && v >= o.need; }).length; };
+        var n = shown('#sscene .sdr .d3').length, h = shown('#sscene .sdr .d3.hit').length; return n === R.ra.r.length + R.rd.r.length && h === ok(R.ra) + ok(R.rd) && shown('#sscene .dt-c').length === 2 || 'cubes ' + n + ' hits ' + h; } },
+      { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
   GXS.add({ id: 'gw-board', name: 'Map, dice and dock', ask: 'Can you see the map, your dice and the one thing to do?', seed: 5, when: booted,
     setup: function () { simpleAct(5); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#sdock .sdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Company' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
+    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Company' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
       { kind: 'fn', name: '104 regions', fn: function () { return document.querySelectorAll('.rg').length === 104 || 'regions ' + document.querySelectorAll('.rg').length; } },
       { kind: 'fn', name: 'armies drawn', fn: function () { return document.querySelectorAll('#dyn .tok').length > 20 || 'tokens ' + document.querySelectorAll('#dyn .tok').length; } }] });
   GXS.add({ id: 'gw-gloam', name: 'Play the Gloam', ask: 'As the Gloam, can you choose how hard to hunt?', seed: 6, when: booted,
@@ -3678,10 +3805,10 @@ function rollDice(G) {
   G.dice.D = []; G.dice.G = []; G.used = { D: [], G: [] };
   var fd = G.flags.forceDice && G.turn === 1 ? G.flags.forceDice : null;
   for (var i = 0; i < nd; i++) G.dice.D.push(fd ? fd.D[i % fd.D.length] : FACES.D[d6(G) - 1]);
-  for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') G.hb.g++; else G.dice.G.push(f); }
+  var gz = 0; for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') { G.hb.g++; gz++; } else G.dice.G.push(f); }
   G.dice.D.forEach(function () { G.used.D.push(false); }); G.dice.G.forEach(function () { G.used.G.push(false); });
   log(G, null, 'Dice: Dawn ' + G.dice.D.join('') + ' · Gloam ' + G.dice.G.join('') + ' · hunt ' + G.hb.g, 'dice');
-  ev(G, { k: 'roll' }); G.act = 'D'; nextActor(G, true);
+  ev(G, { k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: gz }); G.act = 'D'; nextActor(G, true);
 }
 function left(G, s) { return G.used[s].filter(function (u) { return !u; }).length; }
 function nextActor(G, first) {
@@ -4232,7 +4359,7 @@ function resolveRound(G, B) {
   ['att', 'def'].forEach(function (r) { if (B.cards[r]) G.disc.push(B.cards[r]); }); var usedCards = B.cards; B.cards = {};
   if (B.round === 1 && (usedCards.att || usedCards.def)) { var ms = G.C.marshal; if (ms && (ms === B.to || ms === B.from) && usedCards[B.as === 'G' ? 'att' : 'def']) { drawCard(G, 'G', G.deck.GC.length ? 'GC' : 'GS'); } }
   log(G, null, 'Round ' + B.round + ': ' + (B.as === 'D' ? 'Dawn' : 'Gloam') + ' ' + hA + ' hit' + (hA === 1 ? '' : 's') + ', ' + (B.ds === 'D' ? 'Dawn' : 'Gloam') + ' ' + hD, 'round');
-  ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from });
+  ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from, as: B.as });
   ar = bArmies(G, B); var ua = units(ar.att), ud = units(ar.def);
   if (ud === 0) { wipe(G, B, false); if (ua > 0 && !B.siege && !B.sortie) { B.stage = 'advance'; G.pend.side = B.as; B.won = true; return; } if (B.siege) captureSiege(G, B); endBattle(G, B, 'won'); return; }
   if (ua === 0) { wipe(G, B, true); endBattle(G, B, 'lost'); return; }
@@ -5043,7 +5170,7 @@ function sfx(k) {
 function buzz(ms) { try { if (window.GX && GX.buzz) GX.buzz(ms || 12); } catch (e) { } }
 // ---------------------------------------------------------------- start
 function startGame(o) {
-  o = o || {}; clearTimeout(UI.timer);
+  o = o || {}; clearTimeout(UI.timer); UI.due = 0;
   if (o.mode !== 'tut') { try { if (window.TUT) TUT.stop(); } catch (e) { } }
   UI.side = o.side || UI.side || 'D'; UI.level = o.level || UI.level || 'normal'; UI.mode = o.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   AI.s = (o.seed || Date.now()) & 0xffff;
@@ -5064,7 +5191,7 @@ function goalCard(done) {
   var b = bubble('<b>' + (d ? 'You lead the Dawn League' : 'You command the Gloam') + '</b><br>' + (d ? 'This lantern is your Company. Walk it to the Kiln (red mountain), or take 4 points of Gloam strongholds.' : 'Hunt this lantern until its taint reaches 12, or take 10 points of Dawn cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
   $('#goalGo').onclick = function () { closeBubble(b); done(); };
 }
-function later(f, ms) { clearTimeout(UI.timer); UI.timer = setTimeout(f, ms); }
+function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function () { UI.due = 0; f(); }, ms); }
 function human(s) { return s === UI.side; }
 // ---------------------------------------------------------------- driver
 function step() {
@@ -5118,10 +5245,12 @@ function playEvents(evs, byAI) {
   evs.forEach(function (e) {
     switch (e.k) {
       case 'move': MV.flash(e.to); sfx('move'); if (byAI && !MV.seen(e.to)) MV.focus(e.to); said = said || sideName(e.s) + ' marches to ' + rn(e.to); wait = Math.max(wait, 650); break;
-      case 'capture': toast(sideName(e.s) + ' takes ' + rn(e.rid) + '!', e.s === 'G'); if (VP[REG[e.rid].set]) floatAt(e.rid, '+' + VP[REG[e.rid].set] + ' pt', e.s === 'G' ? 'g' : 'd'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
+      case 'capture': capBanner(sideName(e.s) + ' takes ' + rn(e.rid), e.s); if (e.s === UI.side) pop(e.rid, VP[REG[e.rid].set] ? '★ +' + VP[REG[e.rid].set] + ' point' + (VP[REG[e.rid].set] > 1 ? 's' : '') : '★ region taken'); if (VP[REG[e.rid].set]) floatAt(e.rid, '+' + VP[REG[e.rid].set] + ' pt', e.s === 'G' ? 'g' : 'd'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
-      case 'round': showRound(e); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
-      case 'hunt': if (e.rolls.length) { said = 'Hunt: ' + e.rolls.join(' ') + (e.hits ? ' — found!' : ' — missed'); sfx('hunt'); wait = Math.max(wait, 900); } break;
+      case 'round': showRound(e); if (!(window.SIMPLE && SIMPLE.active())) wait = Math.max(wait, battleDice(e) + 700); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
+      case 'hunt': if (e.rolls.length) { said = e.hits ? 'The hunt finds the Company!' : 'The hunt misses the Company'; sfx('hunt');
+        var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Hunt', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Gloam hunts the Company · ' + e.need + '+ finds it', result: e.hits ? 'Found! A hunt tile is drawn' : 'Missed: the Company slips by', hold: 1000 });
+        wait = Math.max(wait, hd + 1100); } break;
       case 'tile': if (e.dmg > 0) floatAt(G.F.loc, '+' + e.dmg + ' taint', 'g'); toast('Hunt tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' taint' : ''), true); wait = Math.max(wait, 1200); break;
       case 'reveal': toast('The Company is revealed!', true); break;
       case 'card': cardFly(e.c, e.s); if (e.s !== UI.side) { toast(sideName(e.s) + ' plays ' + CARD[e.c].n, e.s === 'G'); wait = Math.max(wait, 1300); } sfx('card'); break;
@@ -5132,13 +5261,30 @@ function playEvents(evs, byAI) {
       case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Gloam' : 'Dawn') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Gloamrider flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
       case 'road': toast('The Company reaches the Ashen Road', false); break;
-      case 'roll': said = 'New dice rolled'; UI.rolled = true; break;
+      case 'roll': said = 'New dice rolled'; UI.rolled = true; wait = Math.max(wait, actionDice(e) + 500); break;
     }
   });
   if (said) UI.say = said;
   return UI.fast ? 20 : wait;
 }
-function banner(t) { if (UI.fast || UI.mode === 'lesson' || UI.mode === 'tut') return; var e = $('#gwban'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(UI.bt); UI.bt = setTimeout(function () { e.classList.remove('on'); }, 1100); }
+/* the dice moments (dice.js draws them): action dice at the start of the turn, battle rounds */
+function actionDice(e) {
+  if (!e.D) return 0; var me = UI.side, them = other(me), list = function (s) { return s === 'G' ? e.G.concat(Array(e.gz || 0).fill('Y')) : e.D; };
+  var rows = [{ label: 'You', side: me, dice: list(me) }, { label: sideName(them), side: them, dice: list(them), note: them === 'G' && e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the hunt' : '' }];
+  if (me === 'G' && e.gz) rows[0].note = e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the hunt';
+  var t = DICE.roll(rows, { kind: 'act', title: 'Turn ' + G.turn + ': the dice are cast', hold: 1100 });
+  if (human(me)) setTimeout(function () { DICE.explain(me, list(me)); }, t + 1300);
+  return t;
+}
+function battleDice(e) {
+  var L = e.B; if (!L || !L.ra) return 0; var as = e.as || 'D', ds = other(as);
+  return DICE.roll([{ label: sideName(as) + ' attacks', side: as, kind: 'd6', dice: L.ra.r, need: L.ra.need, rr: L.ra.rr },
+    { label: sideName(ds) + ' defends', side: ds, kind: 'd6', dice: L.rd.r, need: L.rd.need, rr: L.rd.rr }],
+    { kind: 'battle', title: 'Battle at ' + rn(e.to) + ' · round ' + L.round, result: sideName(as) + ' ' + L.hA + (L.hA === 1 ? ' hit' : ' hits') + ' · ' + sideName(ds) + ' ' + L.hD + (L.hD === 1 ? ' hit' : ' hits'), hold: 1000 });
+}
+function capBanner(t, s) { if (UI.fast || UI.mode === 'lesson' || UI.mode === 'tut') { toast(t + '!', s === 'G'); return; } var e = $('#gwban'); if (!e) return; e.textContent = t; e.className = 'on cap ' + (s === 'G' ? 'g' : 'd'); clearTimeout(UI.bt); UI.bt = setTimeout(function () { e.className = ''; }, 1300); }
+function pop(rid, text) { if (UI.fast || !REG[rid]) return; try { var r = MV.rectOf(rid), e = mk('div', 'gwpop', text); e.style.left = ((r.left + r.right) / 2) + 'px'; e.style.top = (r.top - 10) + 'px'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1200); sfx('win'); } catch (x) { } }
+function banner(t) { if (UI.fast || UI.mode === 'lesson' || UI.mode === 'tut') return; var e = $('#gwban'); if (!e) return; e.textContent = t; e.className = 'on'; clearTimeout(UI.bt); UI.bt = setTimeout(function () { e.classList.remove('on'); }, 1100); }
 function toast(t, red) { var e = $('#toast'); e.textContent = t; e.className = 'on' + (red ? ' g' : ''); clearTimeout(UI.tt); UI.tt = setTimeout(function () { e.className = ''; }, UI.fast ? 50 : 4500); e.onclick = function () { e.className = ''; }; }
 function phaseId() { if (!G) return null; if (G.pend) return G.pend.h; return G.phase; }
 // ---------------------------------------------------------------- render
@@ -5199,8 +5345,8 @@ function nextMove() {
 function nextSel(m) {
   if (!m) return null; var reg = function (r) { return r ? '#rg-' + r : null; };
   if (m.t === 'die') {
-    if (UI.die == null) return '#mydice .die[data-i="' + m.i + '"]';
-    if (UI.die !== m.i) return null;
+    if (UI.die == null) return '#mydice .die[data-is~="' + m.i + '"]';
+    if (G.dice[UI.side][UI.die] !== G.dice[UI.side][m.i]) return null;
     if (UI.src) return reg(m.from);
     if (UI.sub) return '#acts .act[data-key="' + (m.a === 'dip' ? 'dip-' + m.n : 'draw-' + m.d) + '"]';
     return '#acts .act[data-key="' + m.a + '"]';
@@ -5216,15 +5362,31 @@ function markNext() {
   else if (!(window.COACH && COACH.on)) { var sel = nextSel(nextMove()); e = sel && document.querySelector(sel); }   // the coach (guide.js) owns the ring in a game
   if (e && e.classList) e.classList.add('next');
 }
+/* the dice tray: one chip per face (same faces are the same die), with how many are left, the word and what it is for.
+   A face with nothing to do is dimmed and says so; used faces slide off. */
 function renderDice(ms) {
   var me = UI.side, them = other(me), d = $('#mydice'); d.innerHTML = '';
   var rolled = UI.rolled; UI.rolled = false;
-  (G.dice[me] || []).forEach(function (f, i) {
-    var used = G.used[me][i], can = !used && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold;
-    var b = mk('button', 'die lab' + (me === 'G' ? ' gside' : '') + (used ? ' used' : '') + (can ? ' can' : '') + (UI.die === i ? ' sel' : ''), ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 34) + '<span class="dw">' + (FACE_WORD[f] || '') + '</span>');
-    b.title = FACE_TIP[f] || FACE_NAME[f];
-    b.type = 'button'; if (rolled && !UI.fast) { b.classList.add('roll'); b.style.animationDelay = (i * 70) + 'ms'; } b.setAttribute('aria-label', FACE_NAME[f] + ' die'); b.dataset.i = i; b.dataset.f = f;
-    b.onclick = function () { if (!can) { toast(used ? 'That die is used' : 'Wait for your turn'); return; } if (!tutOk({ type: 'tap', what: 'die', f: f, i: i })) return; sfx('tap'); faceTip(f); UI.die = UI.die === i ? null : i; UI.src = null; UI.sub = null; UI.asFace = null; render(); };
+  var dice = G.dice[me] || [], used = G.used[me] || [], groups = [], by = {}, prev = UI.dleft || {}; UI.dleft = {};
+  dice.forEach(function (f, i) { var g = by[f]; if (!g) { g = by[f] = { f: f, idx: [], left: [] }; groups.push(g); } g.idx.push(i); if (!used[i]) g.left.push(i); });
+  var act = G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold, selF = UI.die != null ? dice[UI.die] : null;
+  groups.forEach(function (g, gi) {
+    var f = g.f, n = g.left.length, can = act && n > 0, i0 = n ? g.left[0] : g.idx[0];
+    var legal = can && ms.some(function (m) { return m.t === 'die' && g.left.indexOf(m.i) >= 0 && m.a !== 'skip'; });
+    var useTxt = !n ? '' : can && !legal ? 'no legal move' : DICE.short(me, f);
+    var b = mk('button', 'die lab' + (me === 'G' ? ' gside' : '') + (!n ? ' used' : '') + (can ? ' can' : '') + (can && !legal ? ' no' : '') + (selF === f && n ? ' sel' : ''),
+      '<span class="dface">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 34) + (g.idx.length > 1 && n ? '<em class="dn">×' + n + '</em>' : '') + '</span><span class="dw">' + DICE.word(f) + '</span><span class="du">' + useTxt + '</span>');
+    b.title = DICE.use(me, f); UI.dleft[f] = n;
+    b.type = 'button'; if (rolled && !UI.fast) { b.classList.add('roll'); b.style.animationDelay = (gi * 70) + 'ms'; }
+    if (!UI.fast && prev[f] != null && prev[f] > n) { var gh = mk('i', 'ghost', ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 30)); b.appendChild(gh); }
+    b.setAttribute('aria-label', DICE.word(f) + ' die' + (n > 1 ? ', ' + n + ' left' : '') + ': ' + (useTxt === 'no legal move' ? 'no legal move' : DICE.use(me, f)));
+    b.dataset.i = i0; b.dataset.f = f; b.dataset.is = g.left.join(' '); b.dataset.n = n;
+    b.onclick = function () {
+      if (!can) { toast(!n ? 'Those dice are used' : 'Wait for your turn'); return; }
+      if (!tutOk({ type: 'tap', what: 'die', f: f, i: i0 })) return; sfx('tap');
+      if (!legal) toast(DICE.word(f) + ': no legal move now. You can only skip it.');
+      UI.die = selF === f ? null : i0; UI.src = null; UI.sub = null; UI.asFace = null; render();
+    };
     d.appendChild(b);
   });
   var r = $('#rdice'); r.innerHTML = '';
@@ -5282,17 +5444,19 @@ function huntUI(ms, acts) {
   ms.forEach(function (m) { var rk = m.n ? ADV.huntRisk(m.n) + '%' : '0%'; acts.push({ t: many ? String(m.n) : m.n + (m.n === 1 ? ' die' : ' dice'), s: many ? rk : 'find ' + rk + ' · ' + (tot - m.n) + ' for war', cls: many ? 'num' : '', key: 'hunt' + m.n, f: function () { apply(m); } }); });
   return 'Hunt dice: % = chance to find the Company';
 }
-var ACT_LABEL = { cmove: ['Move Company', ''], chide: ['Hide Company', 'it can move again'], csep: ['Leave Company', 'a hero sets out'], charmove: ['Move heroes', 'companions on the map'], nzmove: ['Fly riders', 'Gloamriders anywhere'],
-  lmove: ['Lead army', 'an army with a leader'], lattack: ['Lead attack', 'an army with a leader'], amove: ['Move armies', 'up to 2 armies'], attack: ['Attack', 'one army fights'], sortie: ['Sally out', 'besieged army attacks'],
-  recruit: ['Muster', 'new troops'], draw: ['Draw card', ''], card: ['Play card', ''], skip: ['Set aside', 'waste this die'] };
+var ACT_LABEL = { cmove: ['Walk the Company', ''], chide: ['Hide the Company', 'the rival loses sight of it'], csep: ['Send a hero off', 'one companion leaves the lantern'], charmove: ['Move heroes', 'your heroes walk the map'], nzmove: ['Fly riders', 'Gloamriders fly anywhere'],
+  lmove: ['March with a leader', 'an army with a leader moves'], lattack: ['Attack with a leader', 'leader re-rolls misses'], amove: ['March armies', 'up to 2 armies, 1 step each'], attack: ['Attack', 'one army fights next door'], sortie: ['Break out', 'the trapped army fights'],
+  recruit: ['Raise troops', 'new units in your towns'], draw: ['Draw a card', ''], card: ['Play a card', ''], skip: ['Skip this die', 'nothing happens'] };
+var ACT_ICON = { cmove: 'foot', chide: 'hidden', csep: 'char', charmove: 'char', nzmove: 'wraith', lmove: 'leader', lattack: 'swords', amove: 'army', attack: 'swords', sortie: 'swords', recruit: 'muster',
+  draw: 'event', card: 'event', skip: 'hourglass', dip: 'strong', pass: 'hourglass', cdone: 'hidden', road: 'volcano', undo: 'broken', back: 'boot' };
 function actUI(ms, hl, acts) {
   var me = UI.side, F = G.F;
   if (UI.die == null) {
     G.dice[me].forEach(function (f, i) { if (!G.used[me][i]) hl.dice = 1; });
-    ms.filter(function (m) { return m.t === 'pass'; }).forEach(function (m) { acts.push({ t: 'Pass', s: 'rival acts first', key: 'pass', f: function () { apply(m); } }); });
+    ms.filter(function (m) { return m.t === 'pass'; }).forEach(function (m) { acts.push({ t: 'Pass', s: 'the rival acts first', key: 'pass', f: function () { apply(m); } }); });
     if (ms.some(function (m) { return m.t === 'lamp'; })) acts.push({ t: me === 'D' ? 'Lamp of Dawn' : 'Shuttered Lamp', s: 'change one die', key: 'lamp', f: function () { lampPick(ms); } });
     UI.tap = function (kind, rid) { return false; };
-    return 'Your move: tap one of your dice';
+    return 'Tap a die to see its uses';
   }
   var dms = ms.filter(function (m) { return m.t === 'die' && m.i === UI.die; }), f = G.dice[me][UI.die];
   // group by action
@@ -5307,10 +5471,10 @@ function actUI(ms, hl, acts) {
   // the Will of the Dawn: first pick which face it becomes (or a hero)
   if (f === 'W' && !UI.asFace) {
     var faces = {}; dms.forEach(function (m) { if (m.as) faces[m.as] = 1; });
-    [['C', 'Character', 'the Company'], ['A', 'Army', 'march, fight'], ['M', 'Muster', 'troops, nations'], ['E', 'Event', 'cards']].forEach(function (x) { if (faces[x[0]]) acts.push({ t: x[1], s: x[2], key: 'as-' + x[0], cls: x[0] === 'C' ? 'pri' : '', f: function () { UI.asFace = x[0]; render(); } }); });
+    [['C', 'Hero', 'walk the Company, move heroes'], ['A', 'March', 'march or attack'], ['M', 'Rally', 'wake nations, raise troops'], ['E', 'Card', 'draw or play cards']].forEach(function (x) { if (faces[x[0]]) acts.push({ t: x[1], s: x[2], ic: FACE_ICON[x[0]], key: 'as-' + x[0], cls: x[0] === 'C' ? 'pri' : '', f: function () { UI.asFace = x[0]; render(); } }); });
     dms.filter(function (m) { return m.a === 'hero'; }).forEach(function (m) { acts.push({ t: CHARS[m.c].short, s: 'rises at ' + rn(m.to), cls: 'red', key: 'hero-' + m.c, f: function () { apply(m); } }); });
-    dms.filter(function (m) { return m.a === 'skip'; }).slice(0, 1).forEach(function (m) { acts.push({ t: 'Set aside', s: 'waste this die', key: 'skip', f: function () { apply(m); } }); });
-    return 'Will of the Dawn: use it as…';
+    dms.filter(function (m) { return m.a === 'skip'; }).slice(0, 1).forEach(function (m) { acts.push({ t: 'Skip this die', s: 'nothing happens', key: 'skip', f: function () { apply(m); } }); });
+    return 'Any die: pick the face it becomes';
   }
   if (f === 'W') { dms = dms.filter(function (m) { return m.as === UI.asFace; }); }
   if (UI.sub === 'dip' || UI.sub === 'draw') {
@@ -5326,9 +5490,9 @@ function actUI(ms, hl, acts) {
     var a = m.a;
     if (a === 'skip') { skip = m; return; }
     if (a === 'dip' || a === 'draw') { if (seen[a]) return; seen[a] = 1; var n = dms.filter(function (x) { return x.a === a; });
-      acts.push({ t: a === 'dip' ? 'Stir a nation' : 'Draw a card', s: a === 'dip' ? n.length + ' nations' : 'either deck', key: a, f: function () { if (n.length === 1) apply(n[0]); else { UI.sub = a; render(); } } }); return; }
+      acts.push({ t: a === 'dip' ? 'Wake a nation' : 'Draw a card', s: a === 'dip' ? 'a nation moves 1 step to war' : 'cards win battles', key: a, f: function () { if (n.length === 1) apply(n[0]); else { UI.sub = a; render(); } } }); return; }
     if (a === 'minion' || a === 'hero') { acts.push({ t: CHARS[m.c].short, s: 'enters at ' + rn(m.to), cls: 'red', key: a + '-' + m.c, f: function () { apply(m); } }); return; }
-    if (a === 'card') { if (seen.card) return; seen.card = 1; acts.push({ t: 'Play card', s: dms.filter(function (x) { return x.a === 'card'; }).length + ' playable', key: 'card', f: function () { openCards(); } }); return; }
+    if (a === 'card') { if (seen.card) return; seen.card = 1; acts.push({ t: 'Play a card', s: dms.filter(function (x) { return x.a === 'card'; }).length + ' cards can be played', key: 'card', f: function () { openCards(); } }); return; }
     if (seen[a]) return; seen[a] = 1;
     var lab = ACT_LABEL[a] || [a, '']; var sub = lab[1];
     if (a === 'cmove') sub = F.road >= 0 ? 'step on the Ashen Road' : 'hunt risk ' + Math.round(riskOfMove(G) * 100) + '%';
@@ -5338,9 +5502,9 @@ function actUI(ms, hl, acts) {
     else x.f = function () { apply(m); };
     acts.push(x);
   });
-  if (skip) acts.push({ t: 'Set aside', s: 'waste this die', key: 'skip', cls: 'low', f: function () { apply(skip); } });
+  if (skip) acts.push({ t: 'Skip this die', s: 'nothing happens', key: 'skip', cls: dms.length === 1 ? 'pri' : 'low', f: function () { apply(skip); } });
   if (f === 'W') acts.push({ t: 'Back', key: 'back', f: function () { UI.asFace = null; render(); } });
-  return FACE_NAME[f] + ' die: choose an action';
+  return DICE.word(f) + ' die: ' + (dms.length === 1 && skip ? 'nothing to do, skip it' : 'pick one use');
 }
 function tokId(rid) { var a = G.A[rid]; return 'tok-' + rid + '-' + (a ? armySide(a) : UI.side); }
 function lampPick(ms) {
@@ -5507,12 +5671,12 @@ function showResult() {
   [['Play again', function () { startGame({ side: UI.side, level: UI.level }); }, 'pri'], ['Switch sides', function () { startGame({ side: other(UI.side), level: UI.level }); }, ''], ['Title', showTitle, '']].forEach(function (x) { var b = mk('button', 'btn big ' + x[2], x[0]); b.type = 'button'; b.onclick = x[1]; row.appendChild(b); });
   $('#res').classList.add('on'); document.body.classList.add('scr-on');
 }
-function showTitle() { clearTimeout(UI.timer); try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
+function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
 function tutMenu() { var sv = ls('gw-save'); $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
 function startMain() { if (!ls('gw-played')) { ls('gw-played', 1); if (window.GWLESSONS) GWLESSONS.first(); else startTutorial(); return; } if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); }
 function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
 function resumeGame() {
-  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer);
+  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer); UI.due = 0;
   G = sv.G; G.ev = []; UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
@@ -5548,6 +5712,127 @@ function boot() {
   tutMenu();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+</script>
+<script>
+/* Dice you can see. Every roll (action dice, the hunt, battle rounds) tumbles as 3D cubes in a tray over the map (#dtray),
+   bounces, settles, then fades. Pointer-events none: it never blocks a tap. Under the fake clock (UI.fast), reduced motion or
+   Menu > Fast dice the cubes land at once. DICE.last records what was shown (tests read it). */
+var DICE = (function () {
+  var D = { last: null, quick: false };
+  try { D.quick = localStorage.getItem('gw-fastdice') === '1'; } catch (e) { }
+  // what each face is for: the word on the die, a 2-3 word use on the tray chip, a full line for the first-time card
+  D.WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Eye' };
+  D.SHORT = { D: { C: 'lantern, heroes', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', W: 'any face' },
+    G: { C: 'captains', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', Y: 'hunts lantern' } };
+  D.USE = { D: { C: 'Walk the Company (the lantern) one step, or move a hero.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
+    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', W: 'Turns into any face you need, or calls a new hero.' },
+    G: { C: 'Move your captains or fly the Gloamriders.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
+    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', Y: 'Goes to the hunt: more eyes on the Company.' } };
+  D.word = function (f) { return D.WORD[f] || f; };
+  D.short = function (s, f) { return (D.SHORT[s] || {})[f] || ''; };
+  D.use = function (s, f) { return (D.USE[s] || {})[f] || ''; };
+  var PIP = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+  var FT = ['rotateY(0deg)', 'rotateY(180deg)', 'rotateY(90deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
+  function still() { try { if (UI.fast || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) { } return false; }
+  function pips(v) { var h = '<span class="pp">'; for (var k = 1; k <= 9; k++) h += '<i' + (PIP[v].indexOf(k) >= 0 ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
+  function faceHtml(kind, side, x) { return kind === 'd6' ? pips(x) : ico(FACE_ICON[x], FACE_INK[x] || '#1f1812', 30); }
+  function cube(kind, side, x, i, cfg) {
+    var others = kind === 'd6' ? [1, 2, 3, 4, 5, 6].filter(function (v) { return v !== x; }) : (FACES[side] || []).filter(function (f) { return f !== x; }).concat(['C', 'M', 'E']);
+    var h = '';
+    for (var k = 0; k < 6; k++) h += '<span class="fc" style="transform:' + FT[k] + ' translateZ(var(--hz))">' + faceHtml(kind, side, k ? others[(k - 1) % others.length] : x) + '</span>';
+    var e = mk('span', 'd3 ' + (side === 'G' ? 'g' : 'd') + (kind === 'd6' ? ' d6' : ''), '<span class="cube">' + h + '</span><span class="sh"></span>' + (kind === 'd6' ? '' : '<b class="dl">' + D.word(x) + '</b>'));
+    e.dataset[kind === 'd6' ? 'v' : 'f'] = x;
+    var sp = function () { return (360 + Math.floor(Math.random() * 3) * 360) * (Math.random() < .5 ? -1 : 1) + 'deg'; };
+    e.style.setProperty('--rx', sp()); e.style.setProperty('--ry', sp()); e.style.setProperty('--rz', (Math.random() * 90 - 45).toFixed(0) + 'deg');
+    e.style.setProperty('--dl', cfg.dl + 'ms'); e.style.setProperty('--du', cfg.du + 'ms');
+    return e;
+  }
+  /* rattle: a few short clicks while the dice tumble, a soft thock as each lands (synth, honours the sound switch) */
+  function rattle(n, du) {
+    if (!SND.on || UI.fast) return;
+    try { var C = SND.ctx || (SND.ctx = new (window.AudioContext || window.webkitAudioContext)()), t = C.currentTime, k = Math.min(10, 4 + n);
+      for (var i = 0; i < k; i++) { var o = C.createOscillator(), g = C.createGain(), s = t + Math.random() * du * .6 / 1000; o.type = 'square'; o.frequency.value = 900 + Math.random() * 1600; o.connect(g); g.connect(C.destination); g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.05, s + .003); g.gain.exponentialRampToValueAtTime(.0001, s + .03); o.start(s); o.stop(s + .04); }
+      var o2 = C.createOscillator(), g2 = C.createGain(), s2 = t + du / 1000 * .62; o2.type = 'sine'; o2.frequency.setValueAtTime(160, s2); o2.frequency.exponentialRampToValueAtTime(70, s2 + .12); o2.connect(g2); g2.connect(C.destination); g2.gain.setValueAtTime(.0001, s2); g2.gain.exponentialRampToValueAtTime(.18, s2 + .01); g2.gain.exponentialRampToValueAtTime(.0001, s2 + .16); o2.start(s2); o2.stop(s2 + .18);
+    } catch (e) { }
+  }
+  /* rows: [{ label, side, kind: 'act'|'d6', dice: [face or 1-6], need, rr: [indexes re-rolled], note }]; opts: { kind, title, result, hold }
+     returns the ms until the dice have settled (0 when still) */
+  D.roll = function (rows, opts) {
+    opts = opts || {};
+    var tr = document.getElementById('dtray'); if (!tr) { tr = mk('div', '', ''); tr.id = 'dtray'; tr.setAttribute('aria-live', 'polite'); document.body.appendChild(tr); }
+    try { var tb = document.getElementById('tbar'), bd = document.getElementById('board').getBoundingClientRect(); tr.style.top = Math.round((tb ? tb.getBoundingClientRect().bottom : 56) + 8) + 'px'; tr.style.left = Math.round(bd.left + bd.width / 2) + 'px'; } catch (e) { }
+    clearTimeout(D.t1); clearTimeout(D.t2); (D.tt || []).forEach(clearTimeout); D.tt = [];
+    var st = still(), sc = D.quick ? .45 : 1, n = 0; rows.forEach(function (r) { n += r.dice.length; });
+    var stag = n > 8 ? 18 : n > 5 ? 28 : 40, du = Math.round(560 * sc), maxEnd = 0;
+    tr.innerHTML = (opts.title ? '<p class="dt-t">' + opts.title + '</p>' : '');
+    tr.dataset.kind = opts.kind || 'act'; tr.dataset.settled = st ? '1' : '0'; tr.className = 'on' + (st ? ' still' : '');
+    var rec = { kind: opts.kind || 'act', rows: [], t0: performance.now(), settled: st, settleMs: 0 };
+    var idx = 0;
+    rows.forEach(function (r) {
+      var row = mk('div', 'dt-row ' + (r.side === 'G' ? 'g' : 'd'), '<span class="dt-l">' + r.label + '</span>'), box = mk('span', 'dt-dice', ''), cnt = null, hits = 0;
+      var need = r.need || 7, ok = function (v) { return v !== 1 && v >= need; };
+      r.dice.forEach(function (x, i) {
+        var dl = Math.round(idx * stag * sc), c = cube(r.kind || 'act', r.side, x, i, { dl: dl, du: du }); idx++;
+        var end = dl + du + ((r.rr || []).indexOf(i) >= 0 ? Math.round(220 * sc) : 0); if (end > maxEnd) maxEnd = end;
+        if ((r.rr || []).indexOf(i) >= 0) { c.classList.add('rr'); c.insertAdjacentHTML('beforeend', '<em class="rrb">re-roll</em>'); }
+        var land = function () { c.classList.add('down'); if (r.kind === 'd6') { c.classList.add(ok(x) ? 'hit' : 'miss'); if (ok(x)) { hits++; if (cnt) cnt.textContent = hits + (hits === 1 ? ' hit' : ' hits'); } } };
+        if (st) land(); else D.tt.push(setTimeout(land, end));
+        box.appendChild(c);
+      });
+      row.appendChild(box);
+      if (r.kind === 'd6') { cnt = mk('b', 'dt-c', st ? hits + (hits === 1 ? ' hit' : ' hits') : '0 hits'); row.appendChild(cnt); }
+      if (r.note) row.appendChild(mk('span', 'dt-n', r.note));
+      tr.appendChild(row);
+      rec.rows.push({ side: r.side, kind: r.kind || 'act', dice: r.dice.slice(), hits: r.kind === 'd6' ? r.dice.filter(ok).length : null });
+    });
+    if (opts.result) tr.appendChild(mk('p', 'dt-r', opts.result));
+    D.last = rec;
+    var settle = function () { tr.dataset.settled = '1'; tr.classList.add('done'); rec.settled = true; rec.settleMs = Math.round(performance.now() - rec.t0); };
+    if (st) settle(); else { tr.classList.add('shake'); rattle(n, du); D.t1 = setTimeout(settle, maxEnd + 20); }
+    var hold = (opts.hold != null ? opts.hold : 900) * (D.quick ? .5 : 1);
+    D.t2 = setTimeout(function () { tr.classList.add('out'); D.tt.push(setTimeout(function () { tr.className = ''; }, 260)); }, (st ? (UI.fast ? 1500 : 900) : maxEnd) + hold);
+    return st ? 0 : maxEnd;
+  };
+  /* the same cubes inside another box (the battle scene, the hunt moment): animate once per key, settled on every later paint */
+  D.seen = {};
+  D.fill = function (box, o) {
+    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(560 * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
+    D.seen[sk] = 1; box.innerHTML = ''; box.classList.add('dfill');
+    var cnt = mk('b', 'dt-c', '0 hits');
+    o.dice.forEach(function (v, i) {
+      var dl = Math.round(i * 45 * sc), c = cube('d6', o.side, v, i, { dl: dl, du: du }), rr = (o.rr || []).indexOf(i) >= 0, end = dl + du + (rr ? Math.round(220 * sc) : 0); if (end > maxEnd) maxEnd = end;
+      if (rr) { c.classList.add('rr'); c.insertAdjacentHTML('beforeend', '<em class="rrb">re-roll</em>'); }
+      if (st) c.querySelector('.cube').style.animation = 'none';
+      var land = function () { c.classList.add('down', ok(v) ? 'hit' : 'miss'); if (ok(v)) { hits++; cnt.textContent = hits + (hits === 1 ? ' hit' : ' hits'); } };
+      if (st) land(); else (D.tt = D.tt || []).push(setTimeout(land, end));
+      box.appendChild(c);
+    });
+    box.appendChild(cnt);
+    var rec = { kind: o.kind, rows: [{ side: o.side, kind: 'd6', dice: o.dice.slice(), hits: o.dice.filter(ok).length }], t0: performance.now(), settled: !!st, settleMs: 0 };
+    if (!D.last || D.last.key !== o.key) { D.last = rec; rec.key = o.key; } else if (D.last.rows.length < 2 && D.last.key === o.key && o.side !== D.last.rows[0].side) D.last.rows.push(rec.rows[0]);
+    if (!st) { rattle(o.dice.length, du); setTimeout(function () { var L = D.last; if (L && L.key === o.key && !L.settled) { L.settled = true; L.settleMs = Math.round(performance.now() - L.t0); } }, maxEnd + 20); }
+    return st ? 0 : maxEnd;
+  };
+  D.hide = function () { var tr = document.getElementById('dtray'); if (tr) tr.className = ''; var e = document.getElementById('dexp'); if (e) e.classList.remove('on'); };
+  /* first time a face shows up for this player: one card listing the new faces and what they do (3 s, tap to close, never again) */
+  D.explain = function (side, faces) {
+    if (UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return;
+    var sc = document.getElementById('sscene'), tries = arguments[2] || 0;
+    if (sc && sc.classList.contains('on')) { if (tries < 30) setTimeout(function () { D.explain(side, faces, tries + 1); }, 600); return; }   // never over the battle or hunt scene
+    var fresh = []; faces.forEach(function (f) { var k = 'gw-dexp-' + side + f, seen = true; try { seen = !!localStorage.getItem(k); if (!seen) localStorage.setItem(k, '1'); } catch (e) { } if (!seen && fresh.indexOf(f) < 0 && D.use(side, f)) fresh.push(f); });
+    if (!fresh.length) return;
+    var e = document.getElementById('dexp'); if (!e) { e = mk('div', '', ''); e.id = 'dexp'; e.setAttribute('role', 'note'); document.body.appendChild(e); }
+    e.innerHTML = '<p class="dx-t">What your dice do</p>' + fresh.map(function (f) { return '<div class="dx-r"><span class="dx-i">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 28) + '</span><b>' + D.word(f) + '</b><span>' + D.use(side, f) + '</span></div>'; }).join('');
+    try { var dk = document.getElementById('dock'), r = dk.getBoundingClientRect(), md = document.getElementById('mydice').getBoundingClientRect();
+      if (r.top < innerHeight * .5 && r.left > 300) { e.classList.add('pc'); e.style.bottom = 'auto'; e.style.top = Math.round(md.top) + 'px'; e.style.left = Math.round(r.left - 12) + 'px'; }   // PC: dock is the side panel, card sits beside the dice
+      else { e.classList.remove('pc'); e.style.top = 'auto'; e.style.left = ''; e.style.bottom = Math.round(innerHeight - r.top + 8) + 'px'; } } catch (x) { }
+    e.classList.add('on'); e.onclick = function () { e.classList.remove('on'); };
+    clearTimeout(D.t3); D.t3 = setTimeout(function () { e.classList.remove('on'); }, 3000 + 600 * Math.max(0, fresh.length - 2));
+  };
+  D.setQuick = function (v) { D.quick = !!v; try { localStorage.setItem('gw-fastdice', v ? '1' : '0'); } catch (e) { } };
+  return D;
+})();
 
 </script>
 <script>
@@ -5639,7 +5924,7 @@ function menuInit() {
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
-      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); },
+      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Fast dice', GX.onoff(DICE.quick, function (v) { DICE.setQuick(v); }))); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Gloamwar', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);
@@ -5663,7 +5948,7 @@ var RULES = [
 function suggest() {
   if (!G || !human(sideToAct(G)) || UI.hold) return null; var m = AI.move(G, 'hard'); if (!m) return null;
   var why = 'A strong move here.', target = null;
-  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-i="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Gloamriders to the Company to help the Hunt.' }[m.a] || why; }
+  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-is~="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Gloamriders to the Company to help the Hunt.' }[m.a] || why; }
   else if (m.t === 'cdone') { target = function () { return document.querySelector('#acts .act'); }; why = 'Keep the Company hidden and move on.'; }
   else if (m.to && REG[m.to]) { why = 'Choose ' + rn(m.to) + '.'; MV.focus(m.to); target = function () { return document.getElementById('rg-' + m.to); }; }
   return target ? { target: target, why: why } : null;
@@ -5776,8 +6061,9 @@ COACH.get = function () {
     else if (m.t === 'lamp') return null;
     else if (m.t === 'die') {
       var f = G.dice[me][m.i], fn = FACE_NAME[f] || 'action';
-      if (UI.die == null) { el = function () { return $q('#mydice .die[data-i="' + m.i + '"]'); }; t = 'Tap the ' + fn + ' die: ' + (WHY[m.a] || 'a strong move'); }
-      else if (UI.die !== m.i) return null;
+      fn = DICE.word(f);
+      if (UI.die == null) { el = function () { return $q('#mydice .die[data-is~="' + m.i + '"]'); }; t = 'Tap the ' + fn + ' die: ' + (WHY[m.a] || 'a strong move'); }
+      else if (G.dice[me][UI.die] !== f) return null;
       else if (f === 'W' && !UI.asFace && m.as) { el = cAct('as-' + m.as); t = 'Use it as ' + (FACE_NAME[m.as] || m.as); }
       else if (m.a === 'dip' || m.a === 'draw') { if (UI.sub) { el = cAct(m.a === 'dip' ? 'dip-' + m.n : 'draw-' + m.d); t = m.a === 'dip' ? 'Stir ' + NATIONS[m.n].short : 'Draw from this deck'; } else { el = cAct(m.a); t = (m.a === 'dip' ? 'Stir a nation: ' : 'Draw a card: ') + (m.a === 'dip' ? NATIONS[m.n].short + ' nears war' : 'cards win battles'); } }
       else if (m.a === 'minion' || m.a === 'hero') { el = cAct(m.a + '-' + m.c); t = CHARS[m.c].short + ' enters the war'; }
@@ -7092,7 +7378,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   function stage(sp) {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { if (window.TUT) TUT.stop(); } catch (e) { }
     UI.fast = false; AIDELAY = 20; window.ANIM = false;
-    startGame({ side: 'D', level: 'easy', seed: sp.seed || 11, mode: 'lesson', noGoal: true }); clearTimeout(UI.timer);
+    startGame({ side: 'D', level: 'easy', seed: sp.seed || 11, mode: 'lesson', noGoal: true }); clearTimeout(UI.timer); UI.due = 0;
     L.on = true; L.n = 0;
     G.phase = 'act'; G.act = 'D'; G.pend = null; G.dice = { D: sp.dice.slice(), G: [] }; G.used = { D: sp.dice.map(function () { return false; }), G: [] }; G.hb = { g: sp.hunt || 0, d: 0 };
     G.hand.D = (sp.hand || []).slice(); G.hand.G = [];
@@ -7237,10 +7523,12 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
 };
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
+  if (SIMPLE.dieF) { var fm = ms.filter(function (m) { return m.t === 'die' && G.dice[s][m.i] === SIMPLE.dieF; }); if (fm.length) ms = fm; else SIMPLE.dieF = null; }   // a tapped die: only its own uses
   ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
+  if (SIMPLE.dieF && (!list.length || list[0].v < -0.9)) { var sk0 = ms.filter(function (m) { return m.a === 'skip'; })[0]; return list.length ? list.slice(0, 3).concat(sk0 ? [{ m: sk0, v: -1, c: 'skip' }] : []).slice(0, 3) : [{ m: sk0 || ms[0], v: 0, c: 'skip' }]; }
   if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
-  var allow = SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
+  var allow = SIMPLE.dieF ? { lantern: 1, attack: 1, march: 1, rally: 1, card: 1, heroes: 1 } : SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
   list = [first].concat(list.filter(function (o) { return o !== first; }));
   list.slice(1).forEach(function (o) { if (out.length < 3 && allow[o.c] && o.v > -0.5 && o.c !== 'pass' && o.c !== 'lamp') out.push(o); });
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
@@ -7319,6 +7607,7 @@ SIMPLE.decide = function () {
   }
   if (G.phase === 'hunt') { var hr = huntRange(G), lo = { t: 'hunt', n: hr[0] }, hi = { t: 'hunt', n: hr[1] }; return { opts: SIMPLE.pair(ms, aiM, [lo, hi]) }; }
   var o = SIMPLE.actOpts(ms);
+  if (SIMPLE.dieF) return { opts: o, die: 1 };
   if (o.length === 1) return { auto: o[0].m, say: SIMPLE.label(o[0])[0] };
   return { opts: o };
 };
@@ -7326,7 +7615,27 @@ SIMPLE.choose = function (o) {
   if (!o) return; try { sfx('tap'); } catch (e) { }
   if (o.atk) SIMPLE.intent = { to: o.atk.to }; else if (o.mv) SIMPLE.intent = { mv: o.mv };
   try { if (o.c) { var k = 'gw-new-' + o.c; if (!localStorage.getItem(k)) localStorage.setItem(k, '1'); } } catch (e) { }
-  SIMPLE.cur = null; apply(o.m, false);
+  SIMPLE.cur = null; SIMPLE.dieF = null; apply(o.m, false);
+};
+/* the dice tray in the dock: one chip per face (icon, how many, word, what it is for). It is ONE control (a radio group):
+   tap a die and the buttons show only that die's uses; tap it again for the best move of any die. The lit move's die glows. */
+SIMPLE.tray = function (cur) {
+  var me = UI.side, dice = G.dice[me] || [], used = G.used[me] || [], by = {}, order = [], ms = validMoves(G), myTurn = human(sideToAct(G)) && !UI.hold && G.phase === 'act' && !G.pend;
+  dice.forEach(function (f, i) { if (!by[f]) { by[f] = { n: 0, t: 0, idx: [] }; order.push(f); } by[f].t++; if (!used[i]) { by[f].n++; by[f].idx.push(i); } });
+  var litF = cur && cur.opts && cur.opts[0] && cur.opts[0].m.t === 'die' ? dice[cur.opts[0].m.i] : null, prev = SIMPLE.dleft || {}; SIMPLE.dleft = {};
+  var h = order.map(function (f) {
+    var g = by[f], legal = myTurn && g.n && ms.some(function (m) { return m.t === 'die' && g.idx.indexOf(m.i) >= 0 && m.a !== 'skip'; }), sel = SIMPLE.dieF === f;
+    var use = !g.n ? 'used' : myTurn && !legal ? 'no legal move' : DICE.short(me, f), spent = prev[f] != null && prev[f] > g.n && !UI.fast; SIMPLE.dleft[f] = g.n;
+    return '<span class="stdie' + (!g.n ? ' used' : '') + (myTurn && g.n && !legal ? ' no' : '') + (sel ? ' sel' : '') + (!SIMPLE.dieF && litF === f && g.n ? ' lit' : '') + '" role="radio" aria-checked="' + sel + '" tabindex="' + (sel || (!SIMPLE.dieF && f === order[0]) ? 0 : -1) + '" data-f="' + f + '" data-is="' + g.idx.join(' ') + '" data-n="' + g.n + '" title="' + DICE.use(me, f) + '" aria-label="' + DICE.word(f) + ' die' + (g.n > 1 ? ', ' + g.n + ' left' : '') + ': ' + (use === DICE.short(me, f) ? DICE.use(me, f) : use) + '">'
+      + '<span class="stf">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 26) + (g.t > 1 && g.n ? '<em>×' + g.n + '</em>' : '') + (spent ? '<i class="ghost">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 22) + '</i>' : '') + '</span><b>' + DICE.word(f) + '</b><small>' + use + '</small></span>';
+  }).join('');
+  return '<div class="stray" role="radiogroup" aria-label="Your dice: tap one to see its uses">' + h + '</div>';
+};
+SIMPLE.pickDie = function (f) {
+  var me = UI.side, n = (G.dice[me] || []).some(function (x, i) { return x === f && !G.used[me][i]; });
+  if (!n || !(human(sideToAct(G)) && !UI.hold && G.phase === 'act' && !G.pend)) { toast('That die is used'); return; }
+  try { sfx('tap'); } catch (e) { }
+  SIMPLE.dieF = SIMPLE.dieF === f ? null : f; SIMPLE.cur = SIMPLE.decide(); if (!SIMPLE.cur.opts) { SIMPLE.dieF = null; SIMPLE.cur = SIMPLE.decide(); } render();
 };
 // ---------------------------------------------------------------- driver
 var _gwStep = step, _gwRender = render, _gwApply = apply, _gwPlay = playEvents, _gwStart = startGame, _gwBR = battleRender, _gwRound = showRound, _gwMain = startMain, _gwResume = resumeGame;
@@ -7347,9 +7656,10 @@ step = function () {
   SIMPLE.cur = d; render();
 };
 apply = function (m, byAI, auto) {
+  SIMPLE.dieF = null;
   if (SIMPLE.active() && G && G.phase === 'hunt' && !G.pend) SIMPLE.rollT = Math.max(SIMPLE.rollT, G.turn);
   _gwApply(m, byAI, auto);
-  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); render(); }
+  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); UI.due = 0; render(); }
 };
 playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
@@ -7421,7 +7731,8 @@ SIMPLE.rail = function () {
 function sBtn(o, i, pri) {
   var L = SIMPLE.label(o), nw = '';
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
-  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + '" data-o="' + i + '"' + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '><b>' + nw + L[0] + '</b><span class="sml">' + L[1] + '</span></button>';
+  var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
@@ -7439,10 +7750,12 @@ SIMPLE.dock = function () {
     btns = sBtn(o0, 0, true) + (cur.opts.length > 1 ? '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>' : '');
   } else if (!human(sideToAct(G)) || UI.hold) { q = sideName(sideToAct(G)) + '’s move'; sub = UI.say || 'Thinking…'; btns = '<button type="button" class="sbtn pri" data-act="skip" data-primary="1"><b>Skip</b><span class="sml">play the rival’s moves fast</span></button>'; }
   else { q = UI.say || 'Your move'; sub = 'Playing it…'; btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">&nbsp;</span></button>'; }
-  if (G.phase === 'act' && G.dice[me] && !P) dice = '<div class="sdice" aria-label="Your dice">' + G.dice[me].map(function (f, i) { return '<span class="sdie' + (G.used[me][i] ? ' used' : '') + '" title="' + (FACE_WORD[f] || f) + '">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 18) + '</span>'; }).join('') + '</div>';
+  var tray = G.phase === 'act' && G.dice[me] && G.dice[me].length && !P && !G.win ? SIMPLE.tray(cur) : '';
+  if (tray && cur && cur.opts && G.phase === 'act' && !G.pend) { var o0f = cur.opts[0].m.t === 'die' ? G.dice[me][cur.opts[0].m.i] : null; q = SIMPLE.dieF ? DICE.word(SIMPLE.dieF) + ' die: pick one use' : o0f ? 'Lit move uses your ' + DICE.word(o0f) + ' die' : q; sub = SIMPLE.dieF ? 'Tap the die again for any die.' : 'Or tap a die to see its uses.'; }
   if ((G.pend && G.pend.h === 'battle') || P === 'round' || P === 'hunt') btns = '';
   var lg = innerWidth >= 1000 ? '<div class="slog"><h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('') + '</div>' : '';
-  el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div><p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
+  el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div>' + tray + '<p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
+  el.querySelectorAll('.stdie').forEach(function (d) { d.onclick = function () { SIMPLE.pickDie(d.getAttribute('data-f')); }; d.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); } }; });
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
@@ -7451,7 +7764,7 @@ SIMPLE.act = function (a) {
   if (a === 'next') { SIMPLE.pending = null; step(); }
   else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
   else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
-  else if (a === 'go') { step(); }
+  else if (a === 'go') { if (UI.due > Date.now()) return; step(); }   // a move is already on its way: repeated taps must not keep restarting its timer
   else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; SIMPLE.hunt = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
 };
 SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show
@@ -7476,6 +7789,7 @@ if (window.MV) { var _mvl = MV.labels; MV.labels = function () { _mvl(); try { i
 function sArt(names) { if (!window.CARDIMG) return ''; for (var i = 0; i < names.length; i++) for (var k in CARDIMG) if (k.indexOf(names[i]) >= 0) return CARDIMG[k]; return ''; }
 SIMPLE.scene = function () {
   var el = document.getElementById('sscene'), B = G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.pending === 'round' ? SIMPLE.round : null;
+  if ((SIMPLE.pending === 'hunt' && SIMPLE.hunt) || B || R) { if (window.DICE) DICE.hide(); }   // the scene owns the screen: the roll tray and the dice card step aside
   if (SIMPLE.pending === 'hunt' && SIMPLE.hunt) return SIMPLE.huntScene(el);
   if (B) { var ar = bArmies(G, B); SIMPLE.sb = { as: B.as, ds: B.ds, to: B.to, from: B.from, round: B.round, ua: units(ar.att), ud: units(ar.def), ea: bElites(ar.att), ed: bElites(ar.def), la: leaders(ar.att), ld: leaders(ar.def), siege: !!B.siege }; }
   var sb = SIMPLE.sb; if (!sb || (!B && !R)) { el.classList.remove('on'); el.innerHTML = ''; return; }
@@ -7497,6 +7811,11 @@ SIMPLE.scene = function () {
   else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">the battle goes on</span></button>';
   el.innerHTML = '<div class="sbox" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.86)),url(' + sArt(['bg-battle-1']) + ')"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
+  if (R && R.B && window.DICE) { var dv = el.querySelectorAll('.sdr > div'), k = 'b' + G.turn + ':' + sb.to + ':' + (R.B.round || 0) + ':' + G.log.length, mo = meA ? R.B.ra : R.B.rd, fo = meA ? R.B.rd : R.B.ra, me2 = UI.side;
+    var fresh = !DICE.seen[k + '|' + me2], t1 = DICE.fill(dv[0], { kind: 'battle', key: k, side: me2, dice: (mo || {}).r || [], need: (mo || {}).need || 5, rr: (mo || {}).rr }), t2 = DICE.fill(dv[1], { kind: 'battle', key: k, side: other(me2), dice: (fo || {}).r || [], need: (fo || {}).need || 5, rr: (fo || {}).rr });
+    var fld = el.querySelector('.sfield'), rs = el.querySelector('.sres'), shit = el.querySelectorAll('.shit');   // when the dice land: the armies clash, the losses pop
+    if (fresh && (t1 || t2)) { if (rs) rs.style.opacity = '0'; shit.forEach(function (x) { x.style.opacity = '0'; }); setTimeout(function () { if (fld) fld.classList.add('clash'); if (rs) { rs.style.transition = 'opacity .2s'; rs.style.opacity = '1'; } shit.forEach(function (x) { x.style.opacity = ''; x.classList.add('pop'); }); try { sfx('hit'); buzz(25); } catch (x) { } }, Math.max(t1, t2) + 40); }
+    else if (fld) fld.classList.add('clashed'); }
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
@@ -7509,6 +7828,8 @@ SIMPLE.huntScene = function (el) {   // the Company's step: the hunt dice roll, 
     + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' hunt ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
     + '<p class="sres ' + (good ? 'w' : 'l') + '">' + res + '</p><p class="ssub2">' + (found && h.dmg > 0 && me ? 'Next: take the taint, or a hero takes the blow' : 'Taint ' + G.F.taint + ' of 12') + '</p><div class="sbtns"><button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">back to the map</span></button></div></div>';
   el.classList.add('on');
+  if (window.DICE) { var hk = 'h' + G.turn + ':' + G.log.length + ':' + e.rolls.join(''), sres = el.querySelector('.shunt .sres'); var hd = DICE.fill(el.querySelector('.sdrc > div'), { kind: 'hunt', key: hk, side: 'G', dice: e.rolls, need: e.need });
+    if (hd && sres) { sres.style.opacity = '0'; setTimeout(function () { sres.style.transition = 'opacity .2s'; sres.style.opacity = '1'; try { sfx(found ? 'hunt' : 'move'); } catch (x) { } }, hd + 80); } }
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
 SIMPLE.wonLast = function () {

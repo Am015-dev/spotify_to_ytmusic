@@ -58,10 +58,12 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
 };
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
+  if (SIMPLE.dieF) { var fm = ms.filter(function (m) { return m.t === 'die' && G.dice[s][m.i] === SIMPLE.dieF; }); if (fm.length) ms = fm; else SIMPLE.dieF = null; }   // a tapped die: only its own uses
   ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
+  if (SIMPLE.dieF && (!list.length || list[0].v < -0.9)) { var sk0 = ms.filter(function (m) { return m.a === 'skip'; })[0]; return list.length ? list.slice(0, 3).concat(sk0 ? [{ m: sk0, v: -1, c: 'skip' }] : []).slice(0, 3) : [{ m: sk0 || ms[0], v: 0, c: 'skip' }]; }
   if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
-  var allow = SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
+  var allow = SIMPLE.dieF ? { lantern: 1, attack: 1, march: 1, rally: 1, card: 1, heroes: 1 } : SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
   list = [first].concat(list.filter(function (o) { return o !== first; }));
   list.slice(1).forEach(function (o) { if (out.length < 3 && allow[o.c] && o.v > -0.5 && o.c !== 'pass' && o.c !== 'lamp') out.push(o); });
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
@@ -140,6 +142,7 @@ SIMPLE.decide = function () {
   }
   if (G.phase === 'hunt') { var hr = huntRange(G), lo = { t: 'hunt', n: hr[0] }, hi = { t: 'hunt', n: hr[1] }; return { opts: SIMPLE.pair(ms, aiM, [lo, hi]) }; }
   var o = SIMPLE.actOpts(ms);
+  if (SIMPLE.dieF) return { opts: o, die: 1 };
   if (o.length === 1) return { auto: o[0].m, say: SIMPLE.label(o[0])[0] };
   return { opts: o };
 };
@@ -147,7 +150,27 @@ SIMPLE.choose = function (o) {
   if (!o) return; try { sfx('tap'); } catch (e) { }
   if (o.atk) SIMPLE.intent = { to: o.atk.to }; else if (o.mv) SIMPLE.intent = { mv: o.mv };
   try { if (o.c) { var k = 'gw-new-' + o.c; if (!localStorage.getItem(k)) localStorage.setItem(k, '1'); } } catch (e) { }
-  SIMPLE.cur = null; apply(o.m, false);
+  SIMPLE.cur = null; SIMPLE.dieF = null; apply(o.m, false);
+};
+/* the dice tray in the dock: one chip per face (icon, how many, word, what it is for). It is ONE control (a radio group):
+   tap a die and the buttons show only that die's uses; tap it again for the best move of any die. The lit move's die glows. */
+SIMPLE.tray = function (cur) {
+  var me = UI.side, dice = G.dice[me] || [], used = G.used[me] || [], by = {}, order = [], ms = validMoves(G), myTurn = human(sideToAct(G)) && !UI.hold && G.phase === 'act' && !G.pend;
+  dice.forEach(function (f, i) { if (!by[f]) { by[f] = { n: 0, t: 0, idx: [] }; order.push(f); } by[f].t++; if (!used[i]) { by[f].n++; by[f].idx.push(i); } });
+  var litF = cur && cur.opts && cur.opts[0] && cur.opts[0].m.t === 'die' ? dice[cur.opts[0].m.i] : null, prev = SIMPLE.dleft || {}; SIMPLE.dleft = {};
+  var h = order.map(function (f) {
+    var g = by[f], legal = myTurn && g.n && ms.some(function (m) { return m.t === 'die' && g.idx.indexOf(m.i) >= 0 && m.a !== 'skip'; }), sel = SIMPLE.dieF === f;
+    var use = !g.n ? 'used' : myTurn && !legal ? 'no legal move' : DICE.short(me, f), spent = prev[f] != null && prev[f] > g.n && !UI.fast; SIMPLE.dleft[f] = g.n;
+    return '<span class="stdie' + (!g.n ? ' used' : '') + (myTurn && g.n && !legal ? ' no' : '') + (sel ? ' sel' : '') + (!SIMPLE.dieF && litF === f && g.n ? ' lit' : '') + '" role="radio" aria-checked="' + sel + '" tabindex="' + (sel || (!SIMPLE.dieF && f === order[0]) ? 0 : -1) + '" data-f="' + f + '" data-is="' + g.idx.join(' ') + '" data-n="' + g.n + '" title="' + DICE.use(me, f) + '" aria-label="' + DICE.word(f) + ' die' + (g.n > 1 ? ', ' + g.n + ' left' : '') + ': ' + (use === DICE.short(me, f) ? DICE.use(me, f) : use) + '">'
+      + '<span class="stf">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 26) + (g.t > 1 && g.n ? '<em>×' + g.n + '</em>' : '') + (spent ? '<i class="ghost">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 22) + '</i>' : '') + '</span><b>' + DICE.word(f) + '</b><small>' + use + '</small></span>';
+  }).join('');
+  return '<div class="stray" role="radiogroup" aria-label="Your dice: tap one to see its uses">' + h + '</div>';
+};
+SIMPLE.pickDie = function (f) {
+  var me = UI.side, n = (G.dice[me] || []).some(function (x, i) { return x === f && !G.used[me][i]; });
+  if (!n || !(human(sideToAct(G)) && !UI.hold && G.phase === 'act' && !G.pend)) { toast('That die is used'); return; }
+  try { sfx('tap'); } catch (e) { }
+  SIMPLE.dieF = SIMPLE.dieF === f ? null : f; SIMPLE.cur = SIMPLE.decide(); if (!SIMPLE.cur.opts) { SIMPLE.dieF = null; SIMPLE.cur = SIMPLE.decide(); } render();
 };
 // ---------------------------------------------------------------- driver
 var _gwStep = step, _gwRender = render, _gwApply = apply, _gwPlay = playEvents, _gwStart = startGame, _gwBR = battleRender, _gwRound = showRound, _gwMain = startMain, _gwResume = resumeGame;
@@ -168,9 +191,10 @@ step = function () {
   SIMPLE.cur = d; render();
 };
 apply = function (m, byAI, auto) {
+  SIMPLE.dieF = null;
   if (SIMPLE.active() && G && G.phase === 'hunt' && !G.pend) SIMPLE.rollT = Math.max(SIMPLE.rollT, G.turn);
   _gwApply(m, byAI, auto);
-  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); render(); }
+  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); UI.due = 0; render(); }
 };
 playEvents = function (evs, byAI) {
   if (SIMPLE.active()) evs.forEach(function (e) {
@@ -242,7 +266,8 @@ SIMPLE.rail = function () {
 function sBtn(o, i, pri) {
   var L = SIMPLE.label(o), nw = '';
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
-  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + '" data-o="' + i + '"' + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '><b>' + nw + L[0] + '</b><span class="sml">' + L[1] + '</span></button>';
+  var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
@@ -260,10 +285,12 @@ SIMPLE.dock = function () {
     btns = sBtn(o0, 0, true) + (cur.opts.length > 1 ? '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>' : '');
   } else if (!human(sideToAct(G)) || UI.hold) { q = sideName(sideToAct(G)) + '’s move'; sub = UI.say || 'Thinking…'; btns = '<button type="button" class="sbtn pri" data-act="skip" data-primary="1"><b>Skip</b><span class="sml">play the rival’s moves fast</span></button>'; }
   else { q = UI.say || 'Your move'; sub = 'Playing it…'; btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">&nbsp;</span></button>'; }
-  if (G.phase === 'act' && G.dice[me] && !P) dice = '<div class="sdice" aria-label="Your dice">' + G.dice[me].map(function (f, i) { return '<span class="sdie' + (G.used[me][i] ? ' used' : '') + '" title="' + (FACE_WORD[f] || f) + '">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 18) + '</span>'; }).join('') + '</div>';
+  var tray = G.phase === 'act' && G.dice[me] && G.dice[me].length && !P && !G.win ? SIMPLE.tray(cur) : '';
+  if (tray && cur && cur.opts && G.phase === 'act' && !G.pend) { var o0f = cur.opts[0].m.t === 'die' ? G.dice[me][cur.opts[0].m.i] : null; q = SIMPLE.dieF ? DICE.word(SIMPLE.dieF) + ' die: pick one use' : o0f ? 'Lit move uses your ' + DICE.word(o0f) + ' die' : q; sub = SIMPLE.dieF ? 'Tap the die again for any die.' : 'Or tap a die to see its uses.'; }
   if ((G.pend && G.pend.h === 'battle') || P === 'round' || P === 'hunt') btns = '';
   var lg = innerWidth >= 1000 ? '<div class="slog"><h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('') + '</div>' : '';
-  el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div><p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
+  el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div>' + tray + '<p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
+  el.querySelectorAll('.stdie').forEach(function (d) { d.onclick = function () { SIMPLE.pickDie(d.getAttribute('data-f')); }; d.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); } }; });
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
@@ -272,7 +299,7 @@ SIMPLE.act = function (a) {
   if (a === 'next') { SIMPLE.pending = null; step(); }
   else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
   else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
-  else if (a === 'go') { step(); }
+  else if (a === 'go') { if (UI.due > Date.now()) return; step(); }   // a move is already on its way: repeated taps must not keep restarting its timer
   else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; SIMPLE.hunt = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
 };
 SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show
@@ -297,6 +324,7 @@ if (window.MV) { var _mvl = MV.labels; MV.labels = function () { _mvl(); try { i
 function sArt(names) { if (!window.CARDIMG) return ''; for (var i = 0; i < names.length; i++) for (var k in CARDIMG) if (k.indexOf(names[i]) >= 0) return CARDIMG[k]; return ''; }
 SIMPLE.scene = function () {
   var el = document.getElementById('sscene'), B = G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.pending === 'round' ? SIMPLE.round : null;
+  if ((SIMPLE.pending === 'hunt' && SIMPLE.hunt) || B || R) { if (window.DICE) DICE.hide(); }   // the scene owns the screen: the roll tray and the dice card step aside
   if (SIMPLE.pending === 'hunt' && SIMPLE.hunt) return SIMPLE.huntScene(el);
   if (B) { var ar = bArmies(G, B); SIMPLE.sb = { as: B.as, ds: B.ds, to: B.to, from: B.from, round: B.round, ua: units(ar.att), ud: units(ar.def), ea: bElites(ar.att), ed: bElites(ar.def), la: leaders(ar.att), ld: leaders(ar.def), siege: !!B.siege }; }
   var sb = SIMPLE.sb; if (!sb || (!B && !R)) { el.classList.remove('on'); el.innerHTML = ''; return; }
@@ -318,6 +346,11 @@ SIMPLE.scene = function () {
   else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">the battle goes on</span></button>';
   el.innerHTML = '<div class="sbox" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.86)),url(' + sArt(['bg-battle-1']) + ')"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
+  if (R && R.B && window.DICE) { var dv = el.querySelectorAll('.sdr > div'), k = 'b' + G.turn + ':' + sb.to + ':' + (R.B.round || 0) + ':' + G.log.length, mo = meA ? R.B.ra : R.B.rd, fo = meA ? R.B.rd : R.B.ra, me2 = UI.side;
+    var fresh = !DICE.seen[k + '|' + me2], t1 = DICE.fill(dv[0], { kind: 'battle', key: k, side: me2, dice: (mo || {}).r || [], need: (mo || {}).need || 5, rr: (mo || {}).rr }), t2 = DICE.fill(dv[1], { kind: 'battle', key: k, side: other(me2), dice: (fo || {}).r || [], need: (fo || {}).need || 5, rr: (fo || {}).rr });
+    var fld = el.querySelector('.sfield'), rs = el.querySelector('.sres'), shit = el.querySelectorAll('.shit');   // when the dice land: the armies clash, the losses pop
+    if (fresh && (t1 || t2)) { if (rs) rs.style.opacity = '0'; shit.forEach(function (x) { x.style.opacity = '0'; }); setTimeout(function () { if (fld) fld.classList.add('clash'); if (rs) { rs.style.transition = 'opacity .2s'; rs.style.opacity = '1'; } shit.forEach(function (x) { x.style.opacity = ''; x.classList.add('pop'); }); try { sfx('hit'); buzz(25); } catch (x) { } }, Math.max(t1, t2) + 40); }
+    else if (fld) fld.classList.add('clashed'); }
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
@@ -330,6 +363,8 @@ SIMPLE.huntScene = function (el) {   // the Company's step: the hunt dice roll, 
     + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' hunt ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
     + '<p class="sres ' + (good ? 'w' : 'l') + '">' + res + '</p><p class="ssub2">' + (found && h.dmg > 0 && me ? 'Next: take the taint, or a hero takes the blow' : 'Taint ' + G.F.taint + ' of 12') + '</p><div class="sbtns"><button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">back to the map</span></button></div></div>';
   el.classList.add('on');
+  if (window.DICE) { var hk = 'h' + G.turn + ':' + G.log.length + ':' + e.rolls.join(''), sres = el.querySelector('.shunt .sres'); var hd = DICE.fill(el.querySelector('.sdrc > div'), { kind: 'hunt', key: hk, side: 'G', dice: e.rolls, need: e.need });
+    if (hd && sres) { sres.style.opacity = '0'; setTimeout(function () { sres.style.transition = 'opacity .2s'; sres.style.opacity = '1'; try { sfx(found ? 'hunt' : 'move'); } catch (x) { } }, hd + 80); } }
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
 SIMPLE.wonLast = function () {
