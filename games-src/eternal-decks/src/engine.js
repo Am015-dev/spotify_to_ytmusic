@@ -13,7 +13,7 @@ var ED = (function () {
   function pick(R, a) { return a[ri(R, a.length)]; }
   function shuffle(R, a) { for (var i = a.length - 1; i > 0; i--) { var j = ri(R, i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   X.rnd = rnd; X.pick = pick;
-  X.TUNE = { hp: { 1: 1, 2: 0.7, 3: 0.62 }, dmg: { 1: 1, 2: 0.78, 3: 0.7 } };   // per-act curve, set from sim.js sweeps
+  X.TUNE = { hp: { 1: 1, 2: 0.76, 3: 0.68 }, dmg: { 1: 1, 2: 0.83, 3: 0.76 } };   // per-act curve, set from sim.js sweeps
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   X.clone = clone;
 
@@ -74,8 +74,10 @@ var ED = (function () {
       else if (k === 'leech') out.push('Heal damage dealt');
       else if (k === 'grow') out.push('Grows +' + a + ' each play');
       else if (k === 'shrink') out.push('Shrinks ' + a + ' each play');
-      else if (k === 'disc') out.push('Discard ' + a + ' at random');
+      else if (k === 'disc') out.push('Discard ' + a + ' card' + (+a > 1 ? 's' : ''));
+      else if (k === 'exh') out.push('Exhaust ' + a + ' card' + (+a > 1 ? 's' : ''));
       else if (k === 'up') out.push('Upgrade ' + a + ' in hand');
+      else if (k === 'inn') out.push('Innate');
       else if (k === 'upall') out.push('Upgrade all cards');
       else if (k === 'x') out.push('Exhaust');
       else if (k === 'ret') out.push('Retain');
@@ -92,7 +94,7 @@ var ED = (function () {
     opt = opt || {};
     var H = D.HEROES[hero];
     var R = { v: 1, rs: (seed >>> 0) || 1, seed: seed, hero: hero, asc: asc || 0, acts: opt.acts || Math.min(3, M.actsOpen || 1), act: 1, floor: 0,
-      maxhp: H.hp, hp: H.hp, gold: 99, deck: [], relics: [], uid: 0, ev: [], screen: 'map', map: null, pos: null, feats: X.feats(M), tut: !!opt.tut,
+      maxhp: H.hp, hp: H.hp, gold: 99, deck: [], relics: [], potions: [null, null, null], potionP: 40, uid: 0, ev: [], screen: 'map', map: null, pos: null, feats: X.feats(M), tut: !!opt.tut,
       stats: { kills: 0, elites: 0, bosses: 0, dmg: 0, taken: 0, floors: 0, turns: 0, cards: 0, maxHit: 0, maxCombo: 0, maxVen: 0, maxBurn: 0, noharm: 0 } };
     if (R.asc >= 6) { R.maxhp = Math.round(R.maxhp * 0.9); R.hp = R.maxhp; }
     H.deck.forEach(function (id) { R.deck.push(inst(R, id)); });
@@ -100,17 +102,18 @@ var ED = (function () {
     if (R.asc >= 8) R.deck.push(inst(R, 'doubt'));
     if (R.feats.relics) gainRelic(R, H.relic);
     X.genMap(R);
+    if (R.feats.relics && !R.tut && !opt.noBless) { var bo = shuffle(R, D.BLESS.map(function (b, i) { return i; })).slice(0, 3); R.bless = bo; R.screen = 'bless'; }
     return R;
   };
 
   function gainRelic(R, id) {
     if (R.relics.indexOf(id) >= 0) return;
     R.relics.push(id); var r = RELICS[id];
-    if (r.when === 'pickup') parse(r.ops).forEach(function (o) { if (o[0] === 'maxhp') { R.maxhp += +o[1]; R.hp += +o[1]; } if (o[0] === 'gold') R.gold += +o[1]; });
+    if (r.when === 'pickup') parse(r.ops).forEach(function (o) { if (o[0] === 'maxhp') { R.maxhp += +o[1]; R.hp += +o[1]; } if (o[0] === 'gold') R.gold += +o[1]; if (o[0] === 'curse') R.deck.push(inst(R, o[1])); });
     R.ev.push({ k: 'relic', id: id });
   }
   X.gainRelic = gainRelic;
-  function relicPassive(R, key) { var s = 0; R.relics.forEach(function (id) { var r = RELICS[id]; if (r.when === 'passive') parse(r.ops).forEach(function (o) { if (o[0] === key) s += +o[1]; }); }); return s; }
+  function relicPassive(R, key) { var s = 0; R.relics.forEach(function (id) { var r = RELICS[id]; var src = (r.when === 'passive' ? r.ops : '') + (r.pas ? ';' + r.pas : ''); parse(src).forEach(function (o) { if (o[0] === key) s += +o[1]; }); }); return s; }
   X.relicPassive = relicPassive;
 
   // ---------- map: 10 floors + boss per act
@@ -181,6 +184,7 @@ var ED = (function () {
     });
     var draw = shuffle(R, R.deck.map(function (c) { return clone(c); }));
     if (R.tut) draw = tutorialOrder(R, draw);
+    else { var inn = draw.filter(function (c) { return has(c, 'inn'); }); if (inn.length) draw = draw.filter(function (c) { return !has(c, 'inn'); }).concat(inn); }
     R.c = { kind: kind, turn: 0, en: en, hand: [], draw: draw, disc: [], exh: [], pl: { blk: 0, st: {} }, energy: 0, played: 0, attacks: 0, hp0: R.hp, over: 0 };
     R.screen = 'combat';
     en.forEach(function (e) { if (ENEMIES[e.id].pat === 'rnd') e.mi = ri(R, ENEMIES[e.id].moves.length); });
@@ -310,8 +314,10 @@ var ED = (function () {
       else if (k === 'burnall') C.en.forEach(function (e, jj) { if (e.hp > 0 && stv(e, 'burn')) hitEnemy(R, jj, stv(e, 'burn'), false, null, true); });
       else if (k === 'dmgven') { if (C.en[j]) hitEnemy(R, j, stv(C.en[j], 'venom'), true, src); }
       else if (k === 'dmgdeck') hitEnemy(R, j, C.draw.length, true, src);
-      else if (k === 'disc') { for (i = 0; i < +a && C.hand.length; i++) C.disc.push(C.hand.splice(ri(R, C.hand.length), 1)[0]); }
-      else if (k === 'up') { var cand = C.hand.filter(X.canUpgrade); shuffle(R, cand); cand.slice(0, +a || 1).forEach(function (c) { c.up = 1; }); }
+      else if (k === 'disc' || k === 'exh' || k === 'up') {
+        var cn = C.hand.filter(function (c) { return k !== 'up' || X.canUpgrade(c); }).length;
+        if (cn) { C.pend = { op: k, n: Math.min(+a || 1, cn), left: ops.slice(q + 1), j: j, card: card ? card.u : null }; R.ev.push({ k: 'choose', op: k }); return; }
+      }
       else if (k === 'upall') { C.hand.concat(C.draw, C.disc).forEach(function (c) { if (X.canUpgrade(c)) c.up = 1; }); }
       else if (k === 'maxhp') { R.maxhp += +a; R.hp += +a; }
     }
@@ -367,7 +373,7 @@ var ED = (function () {
   };
 
   X.canPlay = function (R, hi) {
-    if (R.screen !== 'combat' || R.c.over) return false;
+    if (R.screen !== 'combat' || R.c.over || R.c.pend) return false;
     var c = R.c.hand[hi]; if (!c || X.unplayable(c)) return false;
     return costOf(c) <= R.c.energy;
   };
@@ -398,10 +404,42 @@ var ED = (function () {
     return true;
   };
 
+  // resolve a pending pick (discard / exhaust / upgrade a card in hand)
+  X.canChoose = function (R, hi) { var C = R.c, p = C && C.pend; if (!p || !C.hand[hi]) return false; return p.op !== 'up' || X.canUpgrade(C.hand[hi]); };
+  X.choose = function (R, hi) {
+    if (!X.canChoose(R, hi)) return false;
+    var C = R.c, p = C.pend, c = C.hand[hi];
+    if (p.op === 'disc') { C.disc.push(C.hand.splice(hi, 1)[0]); R.ev.push({ k: 'discard', id: c.id }); }
+    else if (p.op === 'exh') { C.exh.push(C.hand.splice(hi, 1)[0]); R.ev.push({ k: 'exhaust', id: c.id }); }
+    else { c.up = 1; R.ev.push({ k: 'upgrade', id: c.id }); }
+    p.n--;
+    var left = C.hand.filter(function (x) { return p.op !== 'up' || X.canUpgrade(x); }).length;
+    if (p.n <= 0 || !left) { C.pend = null; var card = null; C.disc.concat(C.exh).forEach(function (x) { if (x.u === p.card) card = x; }); runOps(R, p.left, p.j, card); }
+    return true;
+  };
+  // potions
+  X.gainPotion = function (R, id) { var i = R.potions.indexOf(null); if (i < 0 || !D.POTIONS[id]) return false; R.potions[i] = id; R.ev.push({ k: 'potion', id: id }); return true; };
+  X.rollPotion = function (R) { var q = rnd(R), rar = q < 0.1 ? 'r' : q < 0.4 ? 'u' : 'c'; var ids = Object.keys(D.POTIONS).filter(function (id) { return D.POTIONS[id].rar === rar; }); return pick(R, ids); };
+  X.canUsePotion = function (R, slot) {
+    var id = R.potions[slot]; if (!id) return false; var P = D.POTIONS[id];
+    if (R.screen === 'combat') return !R.c.over && !R.c.pend;
+    return parse(P.ops).every(function (o) { return o[0] === 'heal'; });   // only healing works off the battlefield
+  };
+  X.usePotion = function (R, slot, j) {
+    if (!X.canUsePotion(R, slot)) return false;
+    var P = D.POTIONS[R.potions[slot]]; R.potions[slot] = null; R.stats.potions = (R.stats.potions || 0) + 1;
+    R.ev.push({ k: 'drink', id: P.id });
+    if (R.screen !== 'combat') { parse(P.ops).forEach(function (o) { if (o[0] === 'heal') healP(R, +o[1]); }); return true; }
+    if (P.tgt && (j == null || !R.c.en[j] || R.c.en[j].hp <= 0)) { var al = alive(R); j = al.length ? R.c.en.indexOf(al[0]) : null; }
+    runOps(R, parse(P.ops), j, null);
+    return true;
+  };
+  X.dropPotion = function (R, slot) { if (!R.potions[slot]) return false; R.potions[slot] = null; return true; };
+
   function tickDown(R, who, o) { ['dazed', 'exposed', 'frail'].forEach(function (s) { if (o.st[s]) { o.st[s]--; if (!o.st[s]) delete o.st[s]; } }); }
 
   X.endTurn = function (R) {
-    if (R.screen !== 'combat' || R.c.over) return false;
+    if (R.screen !== 'combat' || R.c.over || R.c.pend) return false;
     var C = R.c, P = C.pl;
     // hand effects, discard
     var keep = [];
@@ -471,7 +509,9 @@ var ED = (function () {
     relicHook(R, 'win');
     var gold = C.kind === 'b' ? 95 + ri(R, 20) : C.kind === 'e' ? 28 + ri(R, 10) : 12 + ri(R, 8);
     if (R.asc >= 9) gold = Math.round(gold * 0.8);
-    R.reward = { gold: gold, cards: X.rollCards(R, C.kind, 3 + relicPassive(R, 'reward')), relic: (C.kind !== 'n' && R.feats.relics) ? X.rollRelic(R, C.kind === 'b' ? 'r' : (rnd(R) < 0.3 ? 'u' : 'c')) : null, kind: C.kind };
+    var pot = null; if (R.feats.relics) { if (ri(R, 100) < R.potionP) { pot = X.rollPotion(R); R.potionP -= 10; } else R.potionP += 10; }
+    var boss = null; if (C.kind === 'b' && R.feats.relics && R.act < R.acts) { var bids = shuffle(R, Object.keys(RELICS).filter(function (id) { return RELICS[id].rar === 'b' && R.relics.indexOf(id) < 0; })); boss = bids.slice(0, 3); }
+    R.reward = { gold: gold, cards: X.rollCards(R, C.kind, Math.max(1, 3 + relicPassive(R, 'reward'))), relic: (C.kind === 'e' && R.feats.relics) ? X.rollRelic(R, rnd(R) < 0.3 ? 'u' : 'c') : null, potion: pot, boss: boss, kind: C.kind };
     R.screen = 'reward'; R.ev.push({ k: 'win', kind: C.kind });
   }
   function loseRun(R) {
@@ -499,9 +539,11 @@ var ED = (function () {
   };
   X.takeGold = function (R) { if (R.reward && R.reward.gold) { R.gold += R.reward.gold; R.ev.push({ k: 'gold', n: R.reward.gold }); R.reward.gold = 0; } };
   X.takeRelic = function (R) { if (R.reward && R.reward.relic) { gainRelic(R, R.reward.relic); R.reward.relic = null; } };
+  X.takePotion = function (R) { if (R.reward && R.reward.potion && X.gainPotion(R, R.reward.potion)) { R.reward.potion = null; return true; } return false; };
+  X.takeBossRelic = function (R, i) { if (!R.reward || !R.reward.boss || !R.reward.boss[i]) return false; gainRelic(R, R.reward.boss[i]); R.reward.boss = null; return true; };
   X.pickCard = function (R, i) {   // i = index into reward.cards, or -1 to skip
     if (R.screen !== 'reward') return false;
-    X.takeGold(R); X.takeRelic(R);
+    X.takeGold(R); X.takeRelic(R); X.takePotion(R);
     if (R.reward.cards && i >= 0 && R.reward.cards[i]) { var rc = R.reward.cards[i]; R.deck.push(inst(R, rc.id, rc.up)); R.ev.push({ k: 'gain', id: rc.id }); }
     R.reward = null; X.afterNode(R); return true;
   };
@@ -519,7 +561,7 @@ var ED = (function () {
   X.restHeal = function (R) { return Math.round(R.maxhp * (R.asc >= 5 ? 0.25 : 0.3)); };
   X.rest = function (R, what, deckIdx) {
     if (R.screen !== 'rest') return false;
-    if (what === 'heal') { healP(R, X.restHeal(R)); relicHook(R, 'rest'); if (relicPassive(R, 'rest')) { var u = R.deck.filter(X.canUpgrade); if (u.length) pick(R, u).up = 1; } }
+    if (what === 'heal') { if (relicPassive(R, 'norest')) return false; healP(R, X.restHeal(R)); relicHook(R, 'rest'); if (relicPassive(R, 'rest')) { var u = R.deck.filter(X.canUpgrade); if (u.length) pick(R, u).up = 1; } }
     else if (what === 'up') { var c = R.deck[deckIdx]; if (!R.feats.upgrades || !c || !X.canUpgrade(c)) return false; c.up = 1; R.ev.push({ k: 'upgrade', id: c.id }); }
     else return false;
     X.afterNode(R); return true;
@@ -531,7 +573,8 @@ var ED = (function () {
     var neu = Object.keys(CARDS).filter(function (id) { return CARDS[id].hero === 'N'; }); shuffle(R, neu);
     neu.slice(0, 2).forEach(function (id) { cards.push({ id: id, cost: price(CARDS[id].rar === 'r' ? 160 : CARDS[id].rar === 'u' ? 90 : 60) }); });
     var relics = []; ['c', 'u', 'r'].forEach(function (rar) { var id = X.rollRelic(R, rar); if (id && relics.every(function (x) { return x.id !== id; })) relics.push({ id: id, cost: price(rar === 'c' ? 150 : rar === 'u' ? 220 : 290) }); });
-    R.shop = { cards: cards, relics: relics, remove: Math.round((75 + 25 * (R.removes || 0)) * disc) };
+    var pots = []; for (var pi = 0; pi < 3; pi++) { var pid = X.rollPotion(R); pots.push({ id: pid, cost: price(D.POTIONS[pid].rar === 'r' ? 100 : D.POTIONS[pid].rar === 'u' ? 75 : 55) }); }
+    R.shop = { cards: cards, relics: relics, potions: pots, remove: Math.round((75 + 25 * (R.removes || 0)) * disc) };
     R.screen = 'shop';
   };
   X.buy = function (R, kind, i, deckIdx) {
@@ -539,11 +582,18 @@ var ED = (function () {
     var S = R.shop;
     if (kind === 'card') { var c = S.cards[i]; if (!c || c.sold || R.gold < c.cost) return false; R.gold -= c.cost; c.sold = 1; R.deck.push(inst(R, c.id, 0)); }
     else if (kind === 'relic') { var r = S.relics[i]; if (!r || r.sold || R.gold < r.cost) return false; R.gold -= r.cost; r.sold = 1; gainRelic(R, r.id); }
+    else if (kind === 'potion') { var pp = S.potions[i]; if (!pp || pp.sold || R.gold < pp.cost || R.potions.indexOf(null) < 0) return false; R.gold -= pp.cost; pp.sold = 1; X.gainPotion(R, pp.id); }
     else if (kind === 'remove') { if (S.removed || R.gold < S.remove || !R.deck[deckIdx]) return false; R.gold -= S.remove; R.deck.splice(deckIdx, 1); S.removed = 1; R.removes = (R.removes || 0) + 1; }
     else return false;
     R.ev.push({ k: 'buy' }); return true;
   };
   X.leaveShop = function (R) { if (R.screen !== 'shop') return false; R.shop = null; X.afterNode(R); return true; };
+  // opening blessing: i = index into R.bless (option ids in D.BLESS)
+  X.bless = function (R, i) {
+    if (R.screen !== 'bless' || R.bless[i] == null) return false;
+    var ops = parse(D.BLESS[R.bless[i]][0]); R.bless = null; R.screen = 'map'; R.back = 'map';
+    runRunOps(R, ops); return true;
+  };
   // event option: some ops need a deck choice (remove, upgrade, dupe): R.pend = {op, left:[ops]}
   X.eventOpt = function (R, oi) {
     if (R.screen !== 'event') return false;
@@ -562,10 +612,13 @@ var ED = (function () {
       else if (k === 'card') { var rar = a === 'rare' ? 'r' : (rnd(R) < 0.3 ? 'u' : 'c'); R.deck.push(inst(R, pick(R, X.pool(R, rar)), 0)); R.ev.push({ k: 'gain' }); }
       else if (k === 'curse') R.deck.push(inst(R, a, 0));
       else if (k === 'uncurse') { var ci = R.deck.findIndex(function (c) { return CARDS[c.id].type === 'cur'; }); if (ci >= 0) R.deck.splice(ci, 1); else healP(R, 10); }
+      else if (k === 'potion') { for (var pq = 0; pq < (+a || 1); pq++) X.gainPotion(R, X.rollPotion(R)); }
       else if (k === 'gamble') { if (rnd(R) < 0.5) R.gold += +a; else R.gold = Math.max(0, R.gold - (+a)); }
       else if (k === 'remove' || k === 'upgrade' || k === 'dupe') { R.pend = { op: k, left: ops }; R.screen = 'pick'; return; }
     }
-    R.pend = null; X.afterNode(R);
+    R.pend = null;
+    if (R.back === 'map') { R.back = null; R.screen = 'map'; return; }
+    X.afterNode(R);
   }
   X.pickDeck = function (R, deckIdx) {   // resolve R.pend with a deck card (or -1 to skip)
     if (R.screen !== 'pick' || !R.pend) return false;
@@ -576,7 +629,7 @@ var ED = (function () {
       else if (op === 'upgrade') { if (!X.canUpgrade(c)) return false; c.up = 1; }
       else if (op === 'dupe') R.deck.push(inst(R, c.id, c.up));
     }
-    var left = R.pend.left; R.pend = null; R.screen = 'event'; runRunOps(R, left); return true;
+    var left = R.pend.left; R.pend = null; R.screen = R.back === 'map' ? 'map' : 'event'; runRunOps(R, left); return true;
   };
   X.pickable = function (R, c) { var op = R.pend && R.pend.op; if (op === 'upgrade') return X.canUpgrade(c); return true; };
 

@@ -1,4 +1,4 @@
-# Eternal Decks: MISTAKES.md walk (M1, 5 Dec 2026)
+# Eternal Decks: MISTAKES.md walk (updated 5 Dec 2026, full rules + teaching round)
 
 Proof files: `proof/m1/eternal-decks-phone-sheet.jpg`, `proof/m1/eternal-decks-pc-sheet.jpg` (looked at, 0 flags), `node rules-test.js`, `node sim.js`, `node blind.js`, monkey 3 x 1000 taps.
 
@@ -15,14 +15,14 @@ Proof files: `proof/m1/eternal-decks-phone-sheet.jpg`, `proof/m1/eternal-decks-p
 | 9 | One next action | ok | lit playable cards, End turn lights when nothing is playable, targets glow after picking a card; blind tester finishes the first fight on lit taps only |
 | 10 | Hints from the rules module | ok | preview numbers are `ED.preview` (the engine on a copy); rules-test "preview matches the real hit" |
 | 11 | First screen mid-game | ok | starts at level 0, 0 Embers, 8-card deck |
-| 12 | Jargon taught | ok | statuses carry a tooltip title; Rules window has a glossary of every status; tutorial teaches Exposed, intents, Block |
+| 12 | Jargon taught | ok | every rule (31) has a coach bubble beside its target the first time it matters; `node teach-walk.js` shows 31 of 31 taught in play; How to play lists every rule with a star once taught; tapping a status chip explains it |
 | 13 | Tutorial anchoring / one Start | ok | one Start button; bubble sits beside the lit card, arrow touching it |
 | 14 | Silent state changes | ok | floating numbers for damage, block, heal, statuses; prompt explains a refused tap |
 | 15 | Board shrinks while choosing | ok | picking a card only lifts it 8px; field stays |
-| 16 | Full rules / components | ok | 164 cards, 47 enemies, 32 relics, 16 events, 4 heroes, 3 acts + bosses, shop, rest, upgrades, ascension 10 |
+| 16 | Full rules / components | ok | RULES-CHECKLIST.md: 31 rules, each with engine function, test and where taught. 168 cards, 47 enemies, 39 relics (7 boss relics), 14 potions, 16 events, 8 blessings, card picks (discard/exhaust/upgrade), Innate/Retain/Ethereal |
 | 17 | Story | ok | villain (the Archivist) + recurring cast (Morwen, Pip, Tansy, Wrenna, Hobb, Grub, Bodkin); intro, act scenes, 9 story chapters (campaign.json) |
-| 18 | 40+ hours, progressive unlocks | ok | HOURS.md (sim, 3 profiles): completion 46.3 h average (38.8-56.4), first full win 1.5 h; features unlock by level (relics, upgrades, shop, events, heroes, Eternal slots) |
-| 19 | Balance 35-85% | mostly | sim.js 24 runs: A0 Knight 71, Ranger 83, Mage 71, Cutpurse 63; A5 63/75/46/63; A10 54/38/17/63. Mage A10 (top tier) is under 35% |
+| 18 | 40+ hours, progressive unlocks | ok | HOURS.md (sim, 3 profiles): completion 47.5 h average (46.5-48.9), first full win 1.4 h |
+| 19 | Balance 35-85% | mostly | sim.js 24 runs, A0/A5/A10: Knight 75/88/54, Ranger 71/67/33, Mage 67/75/17, Cutpurse 79/58/79. Mage and Ranger A10 (top tier) under 35%; Knight A5 88% |
 | 20 | Game feel | ok | card fly, hit flash, lunge, shake, floating numbers, synth sfx, music slots, mute and fast toggles; fx off under turbo |
 | 21-22 | Commit/push each milestone | ok | pushed to alex/brave-carson-rbpmlk |
 | 23 | Live md5 | after deploy | checked after push |

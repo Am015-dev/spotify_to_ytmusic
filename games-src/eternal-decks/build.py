@@ -3,10 +3,10 @@
 import os, re, json, base64
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..')); S = os.path.join(D, 'src'); SH = os.path.join(SP, 'shell')
 rd = lambda p: open(p, encoding='utf-8').read()
-SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign-data.js': None,
+SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'gx-stage-end.js': os.path.join(SH, 'gx-stage-end.js'), 'campaign-data.js': None,
        'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'bot.js': os.path.join(S, 'bot.js'), 'ui.js': os.path.join(S, 'ui.js')}
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
-css = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2') + '\n' + rd(os.path.join(SH, 'gx-campaign.css')) + '\n' + rd(os.path.join(S, 'style.css'))
+css = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2') + '\n' + rd(os.path.join(SH, 'gx-campaign.css')) + '\n' + rd(os.path.join(SH, 'gx-stage-end.css')) + '\n' + rd(os.path.join(S, 'style.css'))
 h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', css)
 body = rd(os.path.join(S, 'body.html'))
 for f, p in SRC.items():

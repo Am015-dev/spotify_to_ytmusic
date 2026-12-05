@@ -45,7 +45,27 @@ var EDBOT = (function () {
     }
     return best && best.v > 0.2 ? best : null;
   };
-  B.combatStep = function (R) { var p = B.bestPlay(R); if (p) ED.playCard(R, p.hi, p.j); else ED.endTurn(R); R.ev = []; };
+  // worst card in hand for a discard/exhaust pick (curses and statuses first), best one for an upgrade
+  B.pickHand = function (R) {
+    var C = R.c, op = C.pend.op, best = -1, bv = 1e9;
+    C.hand.forEach(function (c, i) { if (!ED.canChoose(R, i)) return; var d = D.CARDS[c.id], v = d.rar === 't' || d.type === 'cur' || d.type === 'sts' ? -10 : B.cardValue(R, c.id) + (ED.costOf(c) > C.energy ? -2 : 0); if (op === 'up') v = -v; if (v < bv) { bv = v; best = i; } });
+    return best;
+  };
+  // drink potions in hard fights, or when low
+  B.potions = function (R) {
+    var C = R.c; if (C.pend || C.played) return false;
+    for (var s = 0; s < R.potions.length; s++) {
+      var id = R.potions[s]; if (!id) continue; var P = D.POTIONS[id];
+      var heal = /heal/.test(P.ops);
+      if ((heal && R.hp < R.maxhp * 0.45) || (!heal && (C.kind !== 'n' || R.hp < R.maxhp * 0.35))) { var al = ED.alive(R); ED.usePotion(R, s, al.length ? C.en.indexOf(al[0]) : null); return true; }
+    }
+    return false;
+  };
+  B.combatStep = function (R) {
+    if (R.c.pend) { ED.choose(R, B.pickHand(R)); R.ev = []; return; }
+    if (B.potions(R)) { R.ev = []; return; }
+    var p = B.bestPlay(R); if (p) ED.playCard(R, p.hi, p.j); else ED.endTurn(R); R.ev = [];
+  };
 
   // card value for picks (rough tier list from rarity + type + deck needs)
   B.cardValue = function (R, id) {
@@ -69,6 +89,8 @@ var EDBOT = (function () {
       ch.forEach(function (c) { var n = R.map.rows[c.r][c.i], v = pref(n.t); var nx = R.map.rows[c.r + 1]; if (nx) v += 0.3 * Math.max.apply(null, n.nx.map(function (i) { return pref(nx[i].t); })); v += ED.rnd({ rs: R.rs + c.i }) * 0.01; if (v > bv) { bv = v; bestC = c; } });
       ED.goNode(R, bestC.r, bestC.i); R.ev = []; return;
     }
+    if (s === 'bless') { var order = ['relic', 'card rare', 'maxhp 10', 'potion 2', 'upgrade', 'gold 100', 'remove']; var bi0 = 0, bs = 99; R.bless.forEach(function (b, i) { var k = order.indexOf(D.BLESS[b][0]); if (k < 0) k = 50; if (k < bs) { bs = k; bi0 = i; } }); ED.bless(R, bi0); R.ev = []; return; }
+    if (s === 'reward' && R.reward.boss) { var pref = R.reward.boss.map(function (id) { return D.RELICS[id].pas && /energy/.test(D.RELICS[id].pas + D.RELICS[id].ops) ? (/norest/.test(D.RELICS[id].pas) ? 2 : 3) : 1; }); var bb = pref.indexOf(Math.max.apply(null, pref)); ED.takeBossRelic(R, bb); R.ev = []; return; }
     if (s === 'reward') {
       var cards = R.reward.cards || [], bi = -1, bvv = 4.6;
       cards.forEach(function (c, i) { var v = B.cardValue(R, c.id) + (c.up ? 1 : 0); if (v > bvv) { bvv = v; bi = i; } });
@@ -76,13 +98,15 @@ var EDBOT = (function () {
     }
     if (s === 'rest') {
       var up = R.deck.map(function (c, i) { return i; }).filter(function (i) { return ED.canUpgrade(R.deck[i]); });
-      if (R.hp / R.maxhp < 0.6 || !R.feats.upgrades || !up.length) ED.rest(R, 'heal');
+      if (!ED.relicPassive(R, 'norest') && (R.hp / R.maxhp < 0.6 || !R.feats.upgrades || !up.length)) ED.rest(R, 'heal');
+      else if (!up.length) { ED.rest(R, 'up', -1); R.screen = 'map'; ED.afterNode(R); }
       else { up.sort(function (a, b) { return B.cardValue(R, R.deck[b].id) - B.cardValue(R, R.deck[a].id); }); ED.rest(R, 'up', up[0]); }
       R.ev = []; return;
     }
     if (s === 'shop') {
       var S = R.shop, k;
       for (k = 0; k < S.relics.length; k++) if (!S.relics[k].sold && R.gold >= S.relics[k].cost) ED.buy(R, 'relic', k);
+      for (k = 0; k < (S.potions || []).length; k++) if (!S.potions[k].sold && R.gold >= S.potions[k].cost + 90) ED.buy(R, 'potion', k);
       var basic = R.deck.findIndex(function (c) { return D.CARDS[c.id].type === 'cur'; });
       if (basic < 0) basic = R.deck.findIndex(function (c) { return D.CARDS[c.id].rar === 's' && D.CARDS[c.id].type === 'atk' && !c.et; });
       if (basic >= 0 && R.gold >= S.remove) ED.buy(R, 'remove', 0, basic);

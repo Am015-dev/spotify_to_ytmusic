@@ -6,14 +6,14 @@ Every picture is art that already ships with other shelf games (no new art, no g
 ## Proof: mapped of total (checked against the files, `node art-map.js`)
 | Category | Mapped | Unique pictures |
 |---|---|---|
-| Cards | 164 of 164 | 153 |
+| Cards | 168 of 168 | 153 |
 | Enemies (incl. elites and bosses) | 47 of 47 | 47 |
-| Relics | 32 of 32 | 32 |
+| Relics | 39 of 39 | 39 |
 | Heroes | 4 of 4 | 4 |
 | Cast portraits | 8 of 8 | 8 |
 | Events | 16 of 16 | 16 |
 
-Total distinct pictures used: 216 (plus map, table and end scenes). Shared pictures: some cards reuse art (for example starter Strike/Guard art, tokens and curses share item art); every id still has a real painted picture.
+Total distinct pictures used: 221 (plus map, table and end scenes). Shared pictures: some cards reuse art (for example starter Strike/Guard art, tokens and curses share item art); every id still has a real painted picture.
 
 ## Map nodes and screens
 Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands coin icon, Event = Sands rules book, Chest = Doorkick treasure pile, Boss = the act boss portrait. Table: Doorkick vault stone. Music: Doorkick main and fight tracks.
@@ -55,6 +55,8 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | k_reaper | Life Reaper | dk-rod | games/doorkick-dungeon/cards/rod.webp |
 | k_jugg | Juggernaut | dk-dwarf | games/doorkick-dungeon/cards/dwarf.webp |
 | k_offer | Offering | dk-favor | games/doorkick-dungeon/cards/favor.webp |
+| k_pact | Burning Pact | dk-wildfire | games/doorkick-dungeon/cards/wildfire.webp |
+| k_arms | Armaments | dk-jerkin | games/doorkick-dungeon/cards/jerkin.webp |
 | k_limit | Limit Break | dk-genius | games/doorkick-dungeon/cards/genius.webp |
 | r_strike | Arrow | dk-longbow | games/doorkick-dungeon/cards/longbow.webp |
 | r_dodge | Dodge | dk-flipflops | games/doorkick-dungeon/cards/flipflops.webp |
@@ -176,6 +178,8 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | n_blind | Blind | sa-item-carpet | games/sands-of-qamar/media/item-carpet.webp |
 | n_mindblast | Mind Blast | sa-good-fakir | games/sands-of-qamar/media/good-fakir.webp |
 | n_map | Secret Map | sa-good-pottery | games/sands-of-qamar/media/good-pottery.webp |
+| n_purge | Purge | dk-hexrotten | games/doorkick-dungeon/cards/hexrotten.webp |
+| n_dark | Dark Pact | dk-hexsex | games/doorkick-dungeon/cards/hexsex.webp |
 | n_bravado | Bravado | sa-item-gem7 | games/sands-of-qamar/media/item-gem7.webp |
 | shiv | Shiv | dk-shiv | games/doorkick-dungeon/cards/shiv.webp |
 | wound | Wound | dk-hexrust | games/doorkick-dungeon/cards/hexrust.webp |
@@ -272,6 +276,13 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | trophy | Loop Trophy | sa-ui-trophy | games/sands-of-qamar/media/ui-trophy.webp |
 | stool | Step Stool | dk-stepstool | games/doorkick-dungeon/cards/stepstool.webp |
 | bucket | Iron Bucket | dk-bucket | games/doorkick-dungeon/cards/bucket.webp |
+| b_crown | Cracked Crown | dk-l6 | games/doorkick-dungeon/cards/l6.webp |
+| b_glass | Sand Glass | sa-icon-speed | games/sands-of-qamar/media/icon-speed.webp |
+| b_mask | Grinning Mask | dk-hexmirror | games/doorkick-dungeon/cards/hexmirror.webp |
+| b_tome | Thick Tome | dk-l5 | games/doorkick-dungeon/cards/l5.webp |
+| b_coffer | Golden Coffer | dk-pile-treasure | games/doorkick-dungeon/media/pile-treasure.webp |
+| b_idol | Stone Heart | sa-icon-star | games/sands-of-qamar/media/icon-star.webp |
+| b_bell | Cursed Bell | sa-icon-sound | games/sands-of-qamar/media/icon-sound.webp |
 
 ## Heroes
 | id | name | picture | source |

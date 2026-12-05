@@ -5,7 +5,7 @@
   var D = ED.D, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var Q = new URLSearchParams(location.search);
   var U = window.EDUI = { M: null, R: null, sel: null, busy: false, hero: 'K', asc: 0, tutStep: 0, log: [],
-    turbo: Q.has('turbo') || !!window.__fakeClock || (window.GXS && GXS.on), fast: false, sound: true, music: true };
+    turbo: Q.has('turbo') || !!window.__fakeClock || (window.GXS && GXS.on), coachOn: Q.has('coach'), fast: false, sound: true, music: true };
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function save() { lsSet('ed-meta', U.M); lsSet('ed-run', U.R && U.R.screen !== 'over' && U.R.screen !== 'victory' ? U.R : null); lsSet('ed-opts', { fast: U.fast, sound: U.sound, music: U.music }); }
@@ -101,16 +101,16 @@
     var R = U.R; win('Relics', R.relics.map(function (id) { var r = D.RELICS[id]; return '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</div></div>'; }).join('') || '<p>No relics yet.</p>');
   }
   function rulesWin() {
-    var st = Object.keys(D.STATUS).map(function (k) { var s = D.STATUS[k]; return '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div><b>' + s.n + '</b>: ' + esc(s.d) + '</div></div>'; }).join('');
-    win('How to play', '<div class="li"><div><b>Goal.</b> Climb the map. Beat the boss of each act.</div></div>' +
-      '<div class="li"><div><b>Your turn.</b> You get 3 Energy and 5 cards. A card costs the number in its gem.</div></div>' +
-      '<div class="li"><div><b>Play.</b> Tap a card, then tap a foe. Or drag it onto the foe.</div></div>' +
-      '<div class="li"><div><b>Intents.</b> The icon over a foe shows its next move. A sword is an attack.</div></div>' +
-      '<div class="li"><div><b>Block.</b> Block soaks damage until your next turn.</div></div>' +
-      '<div class="li"><div><b>Rewards.</b> After a fight, take one card or skip. Thin decks draw their best cards.</div></div>' +
-      '<div class="li"><div><b>The Eternal Deck.</b> When a run ends, keep one card forever. It joins your next runs.</div></div>' +
-      '<div class="li"><div><b>Embers.</b> Every run earns Embers. They unlock relics, shops, events, heroes and more.</div></div>' +
-      '<h3 class="h1" style="margin:14px 0 4px">Statuses</h3>' + st);
+    var st = Object.keys(D.STATUS).map(function (k) { var x = D.STATUS[k]; return '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div><b>' + x.n + '</b>: ' + esc(x.d) + '</div></div>'; }).join('');
+    var seen = U.M.seen || {};
+    win('How to play', '<div class="li"><div><b>Goal.</b> Climb each act\'s map and beat its boss. Win the last act you have open to break the loop.</div></div>' +
+      '<div class="li"><div><b>A turn.</b> You get 3 Energy and draw 5 cards. Play cards, then End turn. Foes then do what their intent showed.</div></div>' +
+      '<h3 class="h1" style="margin:14px 0 4px">Every rule</h3>' +
+      D.RULES.map(function (r) { return '<div class="li"><div style="width:22px">' + (seen['co_' + r[0]] ? IC.star : IC.staroff) + '</div><div><b>' + esc(r[1]) + '.</b> ' + esc(r[2]) + '</div></div>'; }).join('') +
+      '<h3 class="h1" style="margin:14px 0 4px">Card words</h3>' +
+      '<div class="li"><div><b>Exhaust</b>: gone until the fight ends. <b>Innate</b>: always in your first hand. <b>Retain</b>: not discarded at turn end. <b>Ethereal</b>: exhausted if still in hand at turn end. <b>Unplayable</b>: cannot be played.</div></div>' +
+      '<h3 class="h1" style="margin:14px 0 4px">Statuses</h3>' + st +
+      '<p style="font-size:14px;color:var(--ink2)">A star marks a rule the game has already shown you.</p>');
   }
   function menuWin() {
     var M = U.M;
@@ -143,11 +143,11 @@
     var R = U.R;
     document.body.classList.toggle('fast', U.fast);
     topBar();
-    if (!R) return title();
+    if (!R) { title(); coach(); return; }
     var s = R.screen;
     if (s === 'map') mapScr(); else if (s === 'combat') combat(); else if (s === 'reward') reward(); else if (s === 'rest') rest();
-    else if (s === 'shop') shop(); else if (s === 'event') eventScr(); else if (s === 'pick') pickScr(); else if (s === 'over' || s === 'victory') stageEnd();
-    save();
+    else if (s === 'shop') shop(); else if (s === 'event') eventScr(); else if (s === 'pick') pickScr(); else if (s === 'bless') blessScr(); else if (s === 'over' || s === 'victory') stageEnd();
+    save(); coach();
   }
   U.render = render;
 
@@ -160,7 +160,7 @@
       (hs.length > 1 ? '<div class="heroes">' + ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], ok = hs.indexOf(h) >= 0; return '<button class="hcard' + (U.hero === h ? ' on' : '') + (ok ? '' : ' lock') + '" data-h="' + h + '"' + (ok ? '' : ' disabled') + '><div class="pic" style="background-image:' + img(H.art) + '"></div>' + (ok ? H.name.split(' ')[0] : 'Locked') + '</button>'; }).join('') + '</div>' : '') +
       (ascMax > 0 ? '<div class="row"><span>Ascension</span><span class="seg">' + Array.apply(null, Array(ascMax + 1)).map(function (_, i) { return '<button data-a="' + i + '" class="' + (U.asc === i ? 'on' : '') + '">' + i + '</button>'; }).join('') + '</span></div>' : '') +
       '<button class="btn pri glow" id="b-start">' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') +
-      '<div class="tag">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div></div></div>';
+      '<div class="tag" id="lvl">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div></div></div>';
     $$('.hcard').forEach(function (e) { e.onclick = function () { U.hero = e.dataset.h; title(); }; });
     $$('[data-a]').forEach(function (e) { e.onclick = function () { U.asc = +e.dataset.a; title(); }; });
     $('#b-start').onclick = function () { ac(); if (saved) { U.R = saved; render(); } else newRun(); };
@@ -192,6 +192,31 @@
   }
   U.scene = scene;
 
+  // ---------- opening blessing (Old Morwen)
+  function blessScr() {
+    var R = U.R;
+    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="who panel"><div class="pic" style="background-image:' + img('dk-camp-morwen') + '"></div><div><div class="h1" style="color:#ffe2a0">Old Morwen</div><div class="say">Before you climb, take a gift.</div></div></div>' +
+      '<div class="row" style="flex-direction:column">' + R.bless.map(function (b, i) { return '<button class="btn opt bless-opt glow" data-b="' + i + '">' + esc(D.BLESS[b][1]) + '</button>'; }).join('') + '</div></div></div>';
+    $$('[data-b]').forEach(function (e) { e.onclick = function () { ED.bless(R, +e.dataset.b); drain(); render(); }; });
+  }
+  // potion belt: 3 slots; tap one for Drink / Throw / Discard
+  function beltHTML() {
+    var R = U.R; if (!R || !R.feats.relics) return '';
+    return '<div id="belt">' + R.potions.map(function (id, i) { var P = id && D.POTIONS[id]; return '<button class="pot' + (P ? ' full' : '') + '" data-pot="' + i + '" aria-label="' + (P ? esc(P.name) : 'Empty potion slot') + '" style="' + (P ? 'background-image:' + img(P.art) : '') + '"></button>'; }).join('') + '</div>';
+  }
+  function bindBelt() { $$('[data-pot]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); potionWin(+e.dataset.pot); }; }); }
+  function potionWin(slot) {
+    var R = U.R, id = R.potions[slot]; if (!id) { win('Potion slot', '<p>Empty. Fights, chests and shops give potions. You can hold 3.</p>'); return; }
+    var P = D.POTIONS[id], can = ED.canUsePotion(R, slot), fight = R.screen === 'combat';
+    var btns = '';
+    if (can && P.tgt && fight) btns = R.c.en.map(function (e, j) { return e.hp > 0 ? '<button class="btn pri" data-use="' + j + '">Throw at ' + esc(D.ENEMIES[e.id].name) + '</button>' : ''; }).join('');
+    else if (can) btns = '<button class="btn pri" data-use="-1">Drink</button>';
+    var b = win(P.name, '<div class="li"><div class="relic" style="background-image:' + img(P.art) + '"></div><div>' + esc(P.d) + '</div></div>' + (can ? '' : '<p>' + (fight ? 'Finish your pick first.' : 'Only works in a fight.') + '</p>') + '<div class="row" style="margin-top:12px">' + btns + '<button class="btn" data-drop="1">Discard</button></div>');
+    $$('[data-use]', b).forEach(function (e) { e.onclick = function () { var j = +e.dataset.use; closeWin(); ED.usePotion(R, slot, j < 0 ? null : j); SFX.heal(); var ev = R.ev; R.ev = []; if (R.screen === 'combat' || ev.some(function (x) { return x.k === 'win'; })) after(ev, false); else render(); }; });
+    $('[data-drop]', b).onclick = function () { ED.dropPotion(R, slot); closeWin(); render(); };
+  }
+  function statusWin(k, n) { var x = D.STATUS[k] || { n: k, d: '' }; win(x.n + ' ' + n, '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div>' + esc(x.d) + '</div></div>'); }
+
   // ---------- map
   var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile' };
   var NODE_NAME = { fight: 'Fight', elite: 'Elite', rest: 'Rest', shop: 'Shop', event: 'Event', treasure: 'Chest', boss: 'Boss' };
@@ -203,7 +228,7 @@
       (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<span class="relic" title="' + esc(D.RELICS[id].name + ': ' + D.RELICS[id].d) + '" style="background-image:' + img(D.RELICS[id].art) + '"></span>'; }).join('') + '</div>' : '') + '</div>';
     var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + Object.keys(NODE_ART).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; }).map(function (t) { return '<div class="li" style="padding:4px 0"><span class="relic" style="background-image:' + img(NODE_ART[t]) + '"></span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
       (nu ? '<div class="h1">Next unlock</div><div class="loglines"><div>Level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') + '</div>';
-    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div></div><div id="mapbox"><svg class="lines"></svg></div></div></div>' + legend + '</div>';
+    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><svg class="lines"></svg></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), W = box.clientWidth, H = box.clientHeight, n = rows.length;
     var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: r === n - 1 ? 44 : H - 40 - (H - 150) * r / (n - 2) }; };
     var svg = '';
@@ -214,10 +239,11 @@
       row.forEach(function (nd, i) {
         var p = pos(r, i), k = r + ',' + i, here = R.pos && R.pos.r === r && R.pos.i === i;
         var art = nd.t === 'boss' ? boss.art : NODE_ART[nd.t];
-        html += '<button class="node' + (nd.t === 'boss' ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;background-image:' + img(art) + '">' + (can[k] || nd.t === 'boss' ? '<span class="lb">' + (nd.t === 'boss' ? esc(boss.name) : NODE_NAME[nd.t]) + '</span>' : '') + '</button>';
+        html += '<button data-t="' + nd.t + '" class="node' + (nd.t === 'boss' ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;background-image:' + img(art) + '">' + (can[k] || nd.t === 'boss' ? '<span class="lb">' + (nd.t === 'boss' ? esc(boss.name) : NODE_NAME[nd.t]) + '</span>' : '') + '</button>';
       });
     });
     box.insertAdjacentHTML('beforeend', html);
+    bindBelt();
     $$('.node', box).forEach(function (e) { e.onclick = function () { if (!e.classList.contains('can')) { flashPrompt(NODE_NAME[rows[+e.dataset.r][+e.dataset.i].t] + ': not reachable yet'); return; } go(+e.dataset.r, +e.dataset.i); }; });
     function go(r, i) {
       ED.goNode(R, r, i); drain();
@@ -255,23 +281,26 @@
     topBar();
     var wide = innerWidth >= 1000;
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div style="color:var(--ink2);font-size:16px">' + esc(H.title) + '</div><div class="kw">' + H.keys.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
+      '<div id="lpanel">' + (wide ? beltHTML() : '') + '<div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div style="color:var(--ink2);font-size:16px">' + esc(H.title) + '</div><div class="kw">' + H.keys.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
       (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') + (R.feats.relics ? '<div class="h1" style="margin-top:8px">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div id="center"><div id="field"><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
-      '<div id="foes">' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div></div>' +
-      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b></button><button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
+      '<div id="foes">' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
+      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b></button>' + (C.exh.length ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel"><div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
     if (wide) $('#loglines').innerHTML = U.log.slice(-8).reverse().map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('');
     $$('[data-rel]').forEach(function (e) { e.onclick = function () { var r = D.RELICS[e.dataset.rel]; win(r.name, '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div>' + esc(r.d) + '</div></div>'); }; });
     $('#p-draw').onclick = function () { deckWin(C.draw.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), 'Draw pile (' + C.draw.length + ')'); };
     $('#p-disc').onclick = function () { deckWin(C.disc, 'Discard pile (' + C.disc.length + ')'); };
+    var pe = $('#p-exh'); if (pe) pe.onclick = function () { deckWin(C.exh, 'Exhausted this fight (' + C.exh.length + ')'); };
+    bindBelt();
+    $$('.st[data-st]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); statusWin(e.dataset.st, e.dataset.n); }; });
     $('#b-end').onclick = endTurn;
     $$('.foe').forEach(function (e) { e.onclick = function () { tapFoe(+e.dataset.j); }; });
     $('#hero').onclick = tapHero;
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
-  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" title="' + esc(s.n + ': ' + s.d) + '">' + stIcon(k) + esc(s.n) + ' ' + st[k] + '</span>'; }).join(''); }
+  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '">' + stIcon(k) + esc(s.n) + ' ' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
     var ih = '';
@@ -291,10 +320,11 @@
     var ch = wide ? Math.round(Math.min(cw * 1.42, 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
     hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
-    var anyPlay = false;
+    var anyPlay = false, pend = C.pend;
     hand.innerHTML = C.hand.map(function (c, i) {
+      if (pend) { var okc = ED.canChoose(R, i); return cardHTML(c, okc ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }
       var ok = ED.canPlay(R, i) && tutCardOk(c) && !U.busy; if (ok) anyPlay = true;
-      return cardHTML(c, (ok ? ' playable' : ' no') + (U.sel === i ? ' sel' : '')).replace('data-u=', 'data-i="' + i + '" data-u=');
+      return cardHTML(c, (ok ? ' playable' : ' no') + (U.sel === i ? ' sel' : '') + (/Innate|Retain|Fades/.test(ED.cardLines(c).join(' ')) ? ' kw' : '')).replace('data-u=', 'data-i="' + i + '" data-u=');
     }).join('');
     $$('.card', hand).forEach(function (e, i) {
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
@@ -314,13 +344,14 @@
       else $('#hero').classList.add('tgt');
       showPreview();
     }
-    var end = $('#b-end'); end.classList.toggle('glow', !!((!anyPlay && U.sel == null && !U.busy) || (st && st.end))); end.disabled = !!(U.busy || (st && !st.end));
+    var end = $('#b-end'); end.classList.toggle('glow', !pend && !!((!anyPlay && U.sel == null && !U.busy) || (st && st.end))); end.disabled = !!(U.busy || pend || (st && !st.end));
     var p = $('#prompt');
     if (U.busy) p.textContent = 'Foes are acting';
     else if (st && (st.card || st.end || st.free) && U.sel == null) p.textContent = st.free ? 'Spend Energy, then end turn' : st.end ? 'End your turn' : 'Play the lit card';
+    else if (pend) p.textContent = { disc: 'Pick a card to discard', exh: 'Pick a card to exhaust', up: 'Pick a card to upgrade' }[pend.op];
     else if (U.sel != null) p.textContent = needsT() ? (dragOn ? 'Drop it on a foe' : 'Tap a foe to play it') : 'Tap your hero to play it';
     else p.textContent = anyPlay ? 'Tap or drag a lit card' : 'No Energy left. End turn';
-    tutBubble();
+    tutBubble(); coach();
   }
   U.layout = layout;
   function showPreview() {
@@ -351,7 +382,7 @@
     };
     e.onpointercancel = function () { down = false; if (moved) { dragOn = false; U.sel = null; layout(); } };
   }
-  function canSel(i) { var R = U.R, c = R.c.hand[i]; return c && ED.canPlay(R, i) && tutCardOk(c) && !U.busy; }
+  function canSel(i) { var R = U.R, c = R.c.hand[i]; if (R.c.pend) return false; return c && ED.canPlay(R, i) && tutCardOk(c) && !U.busy; }
   function hoverAt() { }
   function dropTarget(x, y) {
     var el = document.elementFromPoint(x, y), f = el && el.closest && el.closest('.foe');
@@ -361,6 +392,7 @@
   function tapCard(i) {
     if (U.busy) return;
     var R = U.R, c = R.c.hand[i];
+    if (R.c.pend) { if (ED.choose(R, i)) { SFX.card(); var ev = R.ev; R.ev = []; after(ev, false); } return; }
     if (!canSel(i)) { var p = $('#prompt'); if (p && c) p.textContent = ED.unplayable(c) ? 'This card cannot be played' : (ED.costOf(c) > R.c.energy ? 'Not enough Energy' : 'Play the lit card first'); return; }
     if (U.sel === i) {
       var alive = R.c.en.filter(function (e) { return e.hp > 0; });
@@ -393,7 +425,7 @@
       var won = R.screen === 'reward' || R.screen === 'victory' || (R.screen === 'map' && R.c == null);
       if (R.c && R.c.kind) logEvents(evs);
       floats(evs);
-      if (R.tut && won) { U.M.tut = 1; R.tut = false; }
+      if (R.tut && won) { U.M.tut = 1; R.tut = false; ['energy', 'play', 'intent', 'block', 'endturn', 'status'].forEach(function (k) { U.M.seen['co_' + k] = 1; }); }
       setTimeout(function () { if (R.screen === 'reward' || R.screen === 'victory') SFX.win(); if (R.screen === 'over') SFX.lose(); render(); }, U.turbo ? 0 : 420);
       return;
     }
@@ -462,15 +494,69 @@
     b.classList.add(cls); b.style.left = x + 'px'; b.style.top = y + 'px';
   }
 
+  // ---------- coach: every rule in D.RULES, shown once beside its target the first time it matters (no extra taps: your next real tap marks it learned)
+  var COACH = [
+    ['energy', 'combat', '#energy'], ['play', 'combat', '#hand .card.playable'], ['intent', 'combat', '.foe .intent'],
+    ['block', 'combat', '#hand .card.t-skl.playable', function (R) { return R.c.en.some(function (e, j) { var it = ED.intent(R, j); return it && it.a; }); }],
+    ['endturn', 'combat', '#b-end.glow'], ['draw', 'combat', '#p-draw', function (R) { return R.c.turn >= 2; }],
+    ['shuffle', 'combat', '#p-draw', function (R) { return R.c.draw.length <= 2 && R.c.disc.length > 0; }],
+    ['types', 'combat', '#hand .card.t-pow, #hand .card.t-skl', function (R) { return R.c.turn >= 2; }], ['exhaust', 'combat', '#p-exh'], ['power', 'combat', '#hand .card.t-pow'],
+    ['status', 'combat', '.st[data-st]'], ['choose', 'combat', '#hand .card.pickable', function (R) { return !!R.c.pend; }], ['keywords', 'combat', '#hand .card.kw'],
+    ['hand', 'combat', '#hand', function (R) { return R.c.hand.length >= 9; }],
+    ['reward', 'reward', '.cards .card'], ['gold', 'reward', '#r-gold'], ['bless', 'bless', '.bless-opt'],
+    ['map', 'map', '.node.can'], ['rooms', 'map', '.node[data-t="rest"], .node[data-t="shop"], .node[data-t="event"], .node[data-t="treasure"]'], ['elite', 'map', '.node[data-t="elite"]'],
+    ['boss', 'map', '.node.boss', function () { return !!U.M.seen.co_map; }], ['hp', 'map', '#t-hp', function (R) { return R.hp < R.maxhp; }],
+    ['potion', 'any', '#belt .pot.full'], ['relic', 'map', '#b-relics', function (R) { return R.relics.length > 0; }],
+    ['rest', 'rest', '#rs-heal'], ['upgrade', 'any', '#rs-up, .card.up'], ['shop', 'shop', '[data-sc]'], ['event', 'event', '[data-o]'],
+    ['eternal', 'end', '#et-slot .card'], ['embers', 'title', '#lvl', function () { return U.M.runs > 0; }], ['ascension', 'title', '[data-a]']
+  ];
+  U.COACH = COACH;
+  function coachVis(e) { if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; }
+  function coach() {
+    var old = $('.bub.coach'); if (old) old.remove(); U.coachId = null;
+    if ((U.turbo && !U.coachOn) || tutOn() || $('#win.on') || document.body.classList.contains('gxse-open')) return;
+    var R = U.R, scr = !R ? 'title' : (R.screen === 'over' || R.screen === 'victory') ? 'end' : R.screen, seen = U.M.seen;
+    var RULE = {}; D.RULES.forEach(function (r) { RULE[r[0]] = r; });
+    for (var i = 0; i < COACH.length; i++) {
+      var c = COACH[i]; if (seen['co_' + c[0]]) continue;
+      if (c[1] !== 'any' && c[1] !== scr) continue;
+      if (c[1] === 'any' && !R) continue;
+      try { if (c[3] && !c[3](R)) continue; } catch (e) { continue; }
+      var t = $$(c[2]).filter(coachVis)[0]; if (!t) continue;
+      U.coachId = c[0]; placeBubble(t, RULE[c[0]][1], RULE[c[0]][2], 'coach'); return;
+    }
+  }
+  U.coach = coach;
+  document.addEventListener('pointerup', function () { if (U.coachId) { U.M.seen['co_' + U.coachId] = 1; U.coachId = null; save(); setTimeout(function () { if (!$('.bub.coach')) coach(); }, 60); } }, true);
+  // a bubble beside its target, arrow touching it, never covering it
+  function placeBubble(target, head, text, cls) {
+    var r = target.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bub ' + (cls || ''); b.setAttribute('data-help', '1');
+    b.innerHTML = (head ? '<b>' + esc(head) + '</b>' : '') + esc(text); document.body.appendChild(b);
+    var bw = b.offsetWidth, bh = b.offsetHeight, x, y, k;
+    if (r.top > bh + 20) { y = r.top - bh - 12; k = 'up'; } else if (innerHeight - r.bottom > bh + 20) { y = r.bottom + 12; k = 'down'; }
+    else { y = Math.max(8, Math.min(innerHeight - bh - 8, r.top + r.height / 2 - bh / 2)); if (r.right + bw + 16 < innerWidth) { b.classList.add('right'); b.style.left = (r.right + 12) + 'px'; } else { b.classList.add('left'); b.style.left = Math.max(8, r.left - bw - 12) + 'px'; } b.style.top = y + 'px'; return b; }
+    x = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)); b.classList.add(k); b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, r.left + r.width / 2 - x)) + 'px');
+    b.style.left = x + 'px'; b.style.top = y + 'px'; return b;
+  }
+
   // ---------- reward
   function reward() {
     var R = U.R, rw = R.reward, k = rw.kind;
+    if (rw.boss) {
+      $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:26px;color:#ffe2a0">Boss beaten!</div><div id="prompt" style="font-size:16px">Take one boss relic</div>' +
+        rw.boss.map(function (id, i) { var r = D.RELICS[id]; return '<button class="chip glow opt" data-br="' + i + '"><span class="pic" style="background-image:' + img(r.art) + '"></span><span><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</span></button>'; }).join('') + '<button class="btn" id="br-skip">Take none</button></div></div>';
+      $$('[data-br]').forEach(function (e) { e.onclick = function () { ED.takeBossRelic(R, +e.dataset.br); SFX.buy(); drain(); render(); }; });
+      $('#br-skip').onclick = function () { rw.boss = null; render(); };
+      return;
+    }
     var head = k === 'treasure' ? 'A chest!' : k === 'b' ? 'Boss beaten!' : k === 'e' ? 'Elite beaten!' : 'Fight won!';
     $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:26px;color:#ffe2a0">' + head + '</div>' +
       '<div class="row">' + (rw.gold ? '<button class="chip glow" id="r-gold"><span class="pic" style="background-image:' + img('sa-icon-coin') + '"></span>+' + rw.gold + ' gold</button>' : '') +
+      (rw.potion ? '<button class="chip glow" id="r-pot"><span class="pic" style="background-image:' + img(D.POTIONS[rw.potion].art) + '"></span>' + esc(D.POTIONS[rw.potion].name) + (R.potions.indexOf(null) < 0 ? ' (belt full)' : '') + '</button>' : '') +
       (rw.relic ? '<button class="chip glow" id="r-relic"><span class="pic" style="background-image:' + img(D.RELICS[rw.relic].art) + '"></span>' + esc(D.RELICS[rw.relic].name) + ': ' + esc(D.RELICS[rw.relic].d) + '</button>' : '') + '</div>' +
       (rw.cards ? '<div id="prompt" style="font-size:16px">Take one card for your deck</div><div class="cards">' + rw.cards.map(function (c, i) { return cardHTML({ id: c.id, up: c.up, u: 'r' + i }, ' pickable').replace('data-u=', 'data-i="' + i + '" data-u='); }).join('') + '</div><button class="btn" id="r-skip">Skip card</button>' : '<button class="btn pri glow" id="r-skip">Continue</button>') + '</div></div>';
     var g = $('#r-gold'); if (g) g.onclick = function () { ED.takeGold(R); SFX.buy(); drain(); reward(); topBar(); };
+    var rp = $('#r-pot'); if (rp) rp.onclick = function () { if (ED.takePotion(R)) { SFX.buy(); drain(); reward(); } else win('Potion belt full', '<p>Drink or discard a potion first (tap it in the belt).</p>' + beltHTML()); bindBelt(); };
     var rl = $('#r-relic'); if (rl) rl.onclick = function () { ED.takeRelic(R); SFX.buy(); drain(); reward(); topBar(); };
     $$('.cards .card').forEach(function (e) { e.onclick = function () { ED.pickCard(R, +e.dataset.i); SFX.card(); drain(); afterNodeUI(); }; });
     $('#r-skip').onclick = function () { ED.pickCard(R, -1); drain(); afterNodeUI(); };
@@ -489,9 +575,9 @@
   function rest() {
     var R = U.R, heal = ED.restHeal(R), canUp = R.feats.upgrades && R.deck.some(ED.canUpgrade);
     $('#main').innerHTML = '<div class="scr"><div class="center"><div class="who panel"><div class="pic" style="background-image:' + img('dk-camp-wrenna') + '"></div><div><div class="h1" style="color:#ffe2a0">Wrenna\'s camp</div><div class="say">Sit by the fire, or sharpen a card.</div></div></div>' +
-      '<div class="row"><button class="btn pri glow" id="rs-heal">Rest: heal ' + heal + '</button>' + (canUp ? '<button class="btn pri" id="rs-up">Upgrade a card</button>' : '') + '</div></div></div>';
+      '<div class="row">' + (ED.relicPassive(R, 'norest') ? '<button class="btn" id="rs-heal" disabled>Sand Glass: no healing</button>' : '<button class="btn pri glow" id="rs-heal">Rest: heal ' + heal + '</button>') + (canUp ? '<button class="btn pri" id="rs-up">Upgrade a card</button>' : '') + '</div></div></div>';
     $('#rs-heal').onclick = function () { ED.rest(R, 'heal'); SFX.heal(); drain(); render(); };
-    var u = $('#rs-up'); if (u) u.onclick = function () { deckWin(R.deck, 'Upgrade which card?', function (i) { closeWin(); ED.rest(R, 'up', i); drain(); render(); }, ED.canUpgrade); };
+    var u = $('#rs-up'); if (u) u.onclick = function () { deckWin(R.deck.map(function (c) { return ED.canUpgrade(c) ? { u: c.u, id: c.id, up: 1, et: c.et } : c; }), 'Upgrade which card? (shown upgraded)', function (i) { closeWin(); ED.rest(R, 'up', i); drain(); render(); }, function (c) { return ED.canUpgrade(R.deck.filter(function (x) { return x.u === c.u; })[0]); }); };
   }
   // ---------- shop
   function shop() {
@@ -499,10 +585,12 @@
     $('#main').innerHTML = '<div class="scr"><div class="center" style="justify-content:flex-start"><div class="who"><div class="pic" style="background-image:' + img('dk-camp-pip') + '"></div><div><div class="h1" style="color:#ffe2a0">Pip\'s shop</div><div class="say">Tap to buy. Gold: ' + R.gold + '</div></div></div>' +
       '<div class="cards">' + S.cards.map(function (c, i) { return '<div class="' + (c.sold ? 'sold' : '') + '">' + cardHTML({ id: c.id, up: 0, u: 's' + i }, R.gold >= c.cost ? ' pickable' : ' no').replace('data-u=', 'data-sc="' + i + '" data-u=') + '<div class="price' + (R.gold >= c.cost ? '' : ' no') + '">' + c.cost + ' gold</div></div>'; }).join('') + '</div>' +
       '<div class="row">' + S.relics.map(function (r, i) { var d = D.RELICS[r.id]; return '<button class="chip' + (r.sold ? ' sold' : '') + (R.gold >= r.cost ? ' glow' : '') + '" data-sr="' + i + '"><span class="pic" style="background-image:' + img(d.art) + '"></span>' + esc(d.name) + ' &middot; ' + r.cost + 'g</button>'; }).join('') +
+      (S.potions || []).map(function (q, i) { var P = D.POTIONS[q.id]; return '<button class="chip' + (q.sold ? ' sold' : '') + (R.gold >= q.cost ? ' glow' : '') + '" data-sp="' + i + '"><span class="pic" style="background-image:' + img(P.art) + '"></span>' + esc(P.name) + ' &middot; ' + q.cost + 'g</button>'; }).join('') +
       '<button class="chip' + (S.removed ? ' sold' : '') + '" id="s-rem"><span class="pic" style="background-image:' + img('dk-shinhammer') + '"></span>Remove a card &middot; ' + S.remove + 'g</button></div>' +
       '<button class="btn pri glow" id="s-leave">Leave shop</button></div></div>';
     $$('[data-sc]').forEach(function (e) { e.onclick = function () { if (ED.buy(R, 'card', +e.dataset.sc)) { SFX.buy(); drain(); topBar(); shop(); } }; });
     $$('[data-sr]').forEach(function (e) { e.onclick = function () { if (ED.buy(R, 'relic', +e.dataset.sr)) { SFX.buy(); drain(); topBar(); shop(); } else win(D.RELICS[S.relics[+e.dataset.sr].id].name, esc(D.RELICS[S.relics[+e.dataset.sr].id].d) + '<p>Not enough gold.</p>'); }; });
+    $$('[data-sp]').forEach(function (e) { e.onclick = function () { var q = S.potions[+e.dataset.sp]; if (ED.buy(R, 'potion', +e.dataset.sp)) { SFX.buy(); drain(); topBar(); shop(); } else win(D.POTIONS[q.id].name, esc(D.POTIONS[q.id].d) + '<p>' + (R.potions.indexOf(null) < 0 ? 'Your potion belt is full.' : 'Not enough gold.') + '</p>'); }; });
     $('#s-rem').onclick = function () { if (S.removed || R.gold < S.remove) return; deckWin(R.deck, 'Remove which card?', function (i) { closeWin(); ED.buy(R, 'remove', 0, i); SFX.buy(); drain(); topBar(); shop(); }); };
     $('#s-leave').onclick = function () { ED.leaveShop(R); drain(); render(); };
   }
@@ -521,29 +609,36 @@
     $('#pk-skip').onclick = function () { ED.pickDeck(R, -1); drain(); render(); };
   }
 
-  // ---------- run end: stage card (stars, one big button), Eternal pick
+  // ---------- run end: keep one card forever, then the shared stage card (shell/gx-stage-end.js)
   function stageEnd() {
     var R = U.R, won = R.screen === 'victory', stars = ED.stars(R);
     if (U.etPick == null || U.etRun !== R.seed) { U.etRun = R.seed; U.etPick = EDBOT.eternalPick(R); }
     var c = R.deck[U.etPick];
-    var reached = 'Act ' + R.act + ', floor ' + R.floor + '.';
     $('#main').innerHTML = '<div class="scr"><div class="center"><div class="stage panel" id="stage-end">' +
       '<div class="h1" style="font-size:30px;color:' + (won ? '#ffe2a0' : '#ff9b8f') + '">' + (won ? 'The loop is broken!' : 'The loop resets') + '</div>' +
       '<div class="stars">' + [0, 1, 2].map(function (i) { return i < stars ? IC.star : IC.staroff; }).join('') + '</div>' +
-      '<div style="font-size:16px">' + reached + ' ' + R.stats.kills + ' foes beaten. ' + R.stats.bosses + ' boss' + (R.stats.bosses === 1 ? '' : 'es') + '.</div>' +
-      '<div class="tag">Keep one card forever. Tap it to change.</div>' +
+      '<div style="font-size:16px">Act ' + R.act + ', floor ' + R.floor + '. ' + R.stats.kills + ' foes beaten.</div>' +
+      '<div class="tag">One card stays in your deck forever. Tap it to change.</div>' +
       '<div id="et-slot">' + (c ? cardHTML(c, ' inline pickable') : '<i>No card to keep.</i>') + '</div>' +
-      '<div style="font-size:15px;color:#ffd36b">+' + ED.embersFor(R) + ' Embers</div>' +
-      '<button class="btn pri glow" id="b-next">Next run</button></div></div></div>';
+      '<button class="btn pri glow" id="b-keep">' + (c ? 'Keep it forever' : 'Continue') + '</button></div></div></div>';
     var slot = $('#et-slot .card'); if (slot) slot.onclick = function () { var ch = ED.eternalChoices(R); deckWin(ch.map(function (i) { return R.deck[i]; }), 'Keep which card forever?', function (k) { U.etPick = ch[k]; closeWin(); stageEnd(); }); };
-    $('#b-next').onclick = function () {
+    $('#b-keep').onclick = function () {
       var res = ED.finishRun(U.M, R, U.etPick); U.etPick = null;
       var chap = window.GXC && GXC.active && GXC.active();
       U.R = null; lsSet('ed-run', null); save();
-      var msgs = res.newUnlocks.map(function (u) { return u.t; }).concat(res.ach.map(function (a) { var x = D.ACH.filter(function (y) { return y.id === a; })[0]; return 'Achievement: ' + x.n; }));
-      var go = function () { if (chap) { try { GXC.finish({ R: R }); } catch (e) { } } render(); };
-      if (msgs.length && !U.turbo) { var b = win('Unlocked!', msgs.map(function (m) { return '<div class="li newf"><div>' + esc(m) + '</div></div>'; }).join('') + '<div class="row" style="margin-top:12px"><button class="btn pri" id="un-ok">Continue</button></div>', go); $('#un-ok', b).onclick = closeWin; }
-      else go();
+      var unl = res.newUnlocks.map(function (u) { return u.t; }).concat(res.ach.map(function (x) { var y = D.ACH.filter(function (z) { return z.id === x; })[0]; return 'Achievement: ' + y.n; }));
+      var next = function () { if (chap) { try { GXC.finish({ R: R }); } catch (e) { } } newRun({ hero: R.hero, asc: R.asc }); };
+      var home = function () { if (chap) { try { GXC.finish({ R: R }); } catch (e) { } } render(); };
+      if (!window.GXSE) { home(); return; }
+      var M = U.M, kept = c ? D.CARDS[c.id].name + (c.up ? '+' : '') : '';
+      GXSE.result({ won: won, noun: 'Run', title: won ? 'The loop is broken!' : 'The loop resets', kicker: D.HEROES[R.hero].name, art: 'media/dk-table-vault-stone.webp', theme: { acc: '#e8b64c' },
+        stars: GXSE.rows([{ text: 'Finished a run', how: 'Finish a run' }, { text: 'Beat a boss', how: 'Beat an act boss' }, { text: 'Won with over half HP', how: 'Win the run with more than half your HP' }], [true, R.stats.bosses > 0, won && R.hp * 2 > R.maxhp]),
+        score: 'Act ' + R.act + ', floor ' + R.floor + '. ' + R.stats.kills + ' foes beaten.' + (kept ? ' Kept forever: ' + kept + '.' : ''),
+        reward: [{ n: res.embers, label: 'Embers' }], extra: unl.length ? 'New: ' + unl.join('. ') : '',
+        progress: { label: 'Acts', i: R.act - 1, nodes: [1, 2, 3].map(function (a) { return { label: 'Act ' + a, state: a < R.act || (won && a === R.act) ? 'done' : a === R.act ? 'cur' : a <= M.actsOpen ? 'open' : 'lock' }; }) },
+        next: { id: 'run' }, nextLabel: 'Next run', onNext: next, onReplay: next, onRetry: next, mapLabel: 'Title screen', onMap: home,
+        hint: won ? '' : 'Rest when HP is low and skip weak cards: a thin deck draws its best cards.' });
+      if (!chap) render();
     };
   }
 

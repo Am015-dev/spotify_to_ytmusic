@@ -221,3 +221,11 @@ body.fast .card, body.fast .bar i { transition: none; }
   .intent, #prompt { font-size: 18px; }
   #title .tag { font-size: 20px; }
 }
+
+#belt { position: absolute; left: 8px; top: 6px; display: flex; gap: 6px; z-index: 4; }
+#map #belt, #lpanel #belt { position: static; justify-content: center; margin-top: 4px; }
+.pot { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed #6b5233; background: rgba(0,0,0,.45) center/cover no-repeat; padding: 0; flex: none; }
+.pot.full { border: 2px solid #c9a35a; box-shadow: 0 0 10px rgba(255, 200, 80, .35); }
+.bub b { display: block; color: #7a4a10; font-family: var(--fh); margin-bottom: 2px; }
+.bub.coach { border: 2px solid #c9a35a; }
+.chip.opt { text-align: left; width: min(92vw, 460px); padding: 6px 14px 6px 6px; }

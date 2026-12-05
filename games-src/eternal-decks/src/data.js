@@ -60,7 +60,9 @@ var ED_DATA = (function () {
     ['k_feast', 'Feast', 'K', 'atk', 1, 'r', 'dmg 10;feed 3;x', 'dmg 12;feed 4;x', 'dk-snackstick'],
     ['k_reaper', 'Life Reaper', 'K', 'atk', 2, 'r', 'aoe 4;leech;x', 'aoe 5;leech;x', 'dk-rod'],
     ['k_jugg', 'Juggernaut', 'K', 'pow', 2, 'r', 'me jugg 5', 'me jugg 7', 'dk-dwarf'],
-    ['k_offer', 'Offering', 'K', 'skl', 0, 'r', 'lose 6;en 2;draw 3;x', 'lose 6;en 2;draw 5;x', 'dk-favor'],
+    ['k_offer', 'Offering', 'K', 'skl', 0, 'r', 'ether;lose 6;en 2;draw 3;x', 'ether;lose 6;en 2;draw 5;x', 'dk-favor'],
+    ['k_pact', 'Burning Pact', 'K', 'skl', 1, 'u', 'exh 1;draw 2', 'exh 1;draw 3', 'dk-wildfire'],
+    ['k_arms', 'Armaments', 'K', 'skl', 1, 'c', 'blk 5;up 1', 'blk 7;up 1', 'dk-jerkin'],
     ['k_limit', 'Limit Break', 'K', 'skl', 1, 'r', 'dblmight;x', 'dblmight', 'dk-genius'],
     // ---- Ranger
     ['r_strike', 'Arrow', 'R', 'atk', 1, 's', 'dmg 6', 'dmg 9', 'dk-longbow'],
@@ -92,7 +94,7 @@ var ED_DATA = (function () {
     ['r_burst', 'Venom Burst', 'R', 'atk', 1, 'u', 'dmgven', '+cost 0', 'dk-paste'],
     ['r_bloom', 'Plague Bloom', 'R', 'skl', 2, 'r', 'ap venom 10;x', 'ap venom 14;x', 'dk-hexrotten'],
     ['r_storm', 'Storm of Arrows', 'R', 'atk', 3, 'r', 'rnd 4x8', 'rnd 5x8', 'dk-hexcrisis'],
-    ['r_eye', 'Eagle Eye', 'R', 'pow', 2, 'r', 'me insight 1', '+cost 1', 'dk-lantern'],
+    ['r_eye', 'Eagle Eye', 'R', 'pow', 2, 'r', 'inn;me insight 1', '+cost 1', 'dk-lantern'],
     ['r_shadow', 'Shadow Step', 'R', 'pow', 1, 'r', 'me echoblk 1', 'me echoblk 2', 'dk-vanish'],
     ['r_bulls', 'Bullseye', 'R', 'atk', 2, 'r', 'dmg 20;ap exposed 2', 'dmg 26;ap exposed 3', 'dk-l5'],
     ['r_shade', 'Nightshade', 'R', 'pow', 2, 'r', 'me venomup 1', '+cost 1', 'dk-snooze'],
@@ -106,9 +108,9 @@ var ED_DATA = (function () {
     ['m_wave', 'Flame Wave', 'M', 'atk', 1, 'c', 'aoe 3;apa burn 2', 'aoe 4;apa burn 3', 'sa-djinn-fath'],
     ['m_bolt', 'Arc Bolt', 'M', 'atk', 1, 'c', 'dmg 8', 'dmg 11', 'sa-djinn-ghulam'],
     ['m_frost', 'Frost Shield', 'M', 'skl', 1, 'c', 'blk 8;ap dazed 1', 'blk 11;ap dazed 2', 'dk-frosty'],
-    ['m_study', 'Study', 'M', 'skl', 1, 'c', 'draw 2', 'draw 3', 'dk-l1'],
+    ['m_study', 'Study', 'M', 'skl', 1, 'c', 'ret;draw 2', 'ret;draw 3', 'dk-l1'],
     ['m_cinder', 'Cinder Spray', 'M', 'atk', 0, 'c', 'rnd 3x2', 'rnd 4x2', 'sa-djinn-hafiz'],
-    ['m_focus', 'Concentrate', 'M', 'skl', 1, 'c', 'me focus 1;draw 1', 'me focus 2;draw 1', 'sa-djinn-harith'],
+    ['m_focus', 'Concentrate', 'M', 'skl', 1, 'c', 'me focus 1;draw 1;disc 1', 'me focus 2;draw 2;disc 1', 'sa-djinn-harith'],
     ['m_smolder', 'Smolder', 'M', 'skl', 0, 'c', 'ap burn 3', 'ap burn 5', 'sa-djinn-hikma'],
     ['m_barrier', 'Mana Barrier', 'M', 'skl', 2, 'c', 'blk 13', 'blk 17', 'sa-djinn-jamal'],
     ['m_scorch', 'Scorch', 'M', 'atk', 1, 'c', 'dmg 5;ap burn 2', 'dmg 7;ap burn 3', 'sa-djinn-jawhar'],
@@ -128,7 +130,7 @@ var ED_DATA = (function () {
     ['m_haze', 'Heat Haze', 'M', 'skl', 1, 'u', 'apa dazed 1;apa exposed 1', 'apa dazed 2;apa exposed 1', 'sa-djinn-suqra'],
     ['m_storm', 'Firestorm', 'M', 'pow', 3, 'r', 'me kindle 3', '+cost 2', 'sa-djinn-tamuz'],
     ['m_over', 'Overload', 'M', 'skl', 1, 'r', 'en 3;lose 4;x', 'en 4;lose 4;x', 'sa-djinn-tariq'],
-    ['m_starfall', 'Starfall', 'M', 'atk', 2, 'r', 'aoe 14;x', 'aoe 18;x', 'sa-djinn-wahha'],
+    ['m_starfall', 'Starfall', 'M', 'atk', 2, 'r', 'ether;aoe 14;x', 'ether;aoe 18;x', 'sa-djinn-wahha'],
     ['m_spring', 'Mana Spring', 'M', 'pow', 1, 'r', 'me surge 1', '+cost 0', 'sa-djinn-wazira'],
     ['m_combust', 'Combust', 'M', 'atk', 1, 'r', 'burnall', 'burnall;draw 1', 'sa-djinn-zarifa'],
     ['m_fold', 'Time Fold', 'M', 'skl', 2, 'r', 'draw 4;en 2;x', '+cost 1', 'dk-hexlvl'],
@@ -153,7 +155,7 @@ var ED_DATA = (function () {
     ['t_flow', 'Flow State', 'T', 'pow', 1, 'u', 'me flow 1', '+cost 0', 'dk-hexsex'],
     ['t_whet', 'Whetstone', 'T', 'pow', 1, 'u', 'me edge 2', 'me edge 3', 'dk-l7'],
     ['t_evis', 'Eviscerate', 'T', 'atk', 3, 'u', 'dmg 7x3', 'dmg 9x3', 'dk-l8'],
-    ['t_plan', 'Plan Ahead', 'T', 'skl', 1, 'u', 'en 1;draw 1', 'en 1;draw 2', 'dk-title'],
+    ['t_plan', 'Plan Ahead', 'T', 'skl', 1, 'u', 'ret;en 1;draw 1', 'ret;en 1;draw 2', 'dk-title'],
     ['t_cloak', 'Cloak and Dagger', 'T', 'skl', 1, 'u', 'blk 6;add shiv 1', 'blk 6;add shiv 2', 'dk-hexcls'],
     ['t_ambush', 'Ambush', 'T', 'atk', 1, 'u', 'dmg 6;bonus dazed 6', 'dmg 8;bonus dazed 8', 'dk-loophole'],
     ['t_knives', 'Knife Storm', 'T', 'atk', 2, 'u', 'aoe 4x2;add shiv 1', 'aoe 6x2;add shiv 1', 'dk-hexbig'],
@@ -169,7 +171,7 @@ var ED_DATA = (function () {
     ['t_rush', 'Rush', 'T', 'skl', 0, 'r', 'en 2;draw 2;x', 'en 2;draw 3;x', 'dk-l2'],
     ['t_heist', 'Grand Heist', 'T', 'atk', 2, 'r', 'dmg 15;gold 25;x', 'dmg 20;gold 35;x', 'dk-heist'],
     ['t_cuts', 'Thousand Cuts', 'T', 'pow', 2, 'r', 'me cuts 1', 'me cuts 2', 'dk-parrot'],
-    ['t_belt', 'Shuriken Belt', 'T', 'pow', 2, 'r', 'me might 1;me quiver 1', '+cost 1', 'dk-antler'],
+    ['t_belt', 'Shuriken Belt', 'T', 'pow', 2, 'r', 'inn;me might 1;me quiver 1', '+cost 1', 'dk-antler'],
     // ---- neutral (shop, events)
     ['n_kick', 'Swift Kick', 'N', 'atk', 0, 'c', 'dmg 3;draw 1', 'dmg 5;draw 1', 'dk-sneakers'],
     ['n_band', 'Bandage', 'N', 'skl', 0, 'c', 'heal 4;x', 'heal 6;x', 'sa-good-silk'],
@@ -185,10 +187,12 @@ var ED_DATA = (function () {
     ['n_shard', 'Metal Shard', 'N', 'pow', 1, 'u', 'me armor 3', 'me armor 4', 'sa-good-ivory'],
     ['n_blind', 'Blind', 'N', 'skl', 0, 'c', 'ap dazed 2', 'apa dazed 2', 'sa-item-carpet'],
     ['n_mindblast', 'Mind Blast', 'N', 'atk', 2, 'r', 'dmgdeck', '+cost 1', 'sa-good-fakir'],
-    ['n_map', 'Secret Map', 'N', 'skl', 0, 'u', 'draw 1;en 1;x', 'draw 2;en 1;x', 'sa-good-pottery'],
+    ['n_map', 'Secret Map', 'N', 'skl', 0, 'u', 'inn;draw 1;en 1;x', 'inn;draw 2;en 1;x', 'sa-good-pottery'],
+    ['n_purge', 'Purge', 'N', 'skl', 0, 'u', 'exh 1;x', 'exh 2;x', 'dk-hexrotten'],
+    ['n_dark', 'Dark Pact', 'N', 'skl', 1, 'r', 'inn;exh 1;en 2;x', 'inn;exh 1;en 3;x', 'dk-hexsex'],
     ['n_bravado', 'Bravado', 'N', 'pow', 0, 'u', 'me spikes 2', 'me spikes 3', 'sa-item-gem7'],
     // ---- tokens, statuses, curses
-    ['shiv', 'Shiv', 'X', 'atk', 0, 't', 'dmg 4;x', 'dmg 6;x', 'dk-shiv'],
+    ['shiv', 'Shiv', 'X', 'atk', 0, 't', 'dmg 3;x', 'dmg 5;x', 'dk-shiv'],
     ['wound', 'Wound', 'X', 'sts', 0, 't', 'unplay', 'unplay', 'dk-hexrust'],
     ['dizzy', 'Dizzy', 'X', 'sts', 0, 't', 'unplay;ether', 'unplay;ether', 'dk-snooze'],
     ['scald', 'Scald', 'X', 'sts', 0, 't', 'unplay;scald 2', 'unplay;scald 2', 'dk-hotsauce'],
@@ -415,6 +419,71 @@ var ED_DATA = (function () {
     { id: 'elite10', n: 'Elite Hunter', d: 'Defeat 10 elites.' }, { id: 'runs25', n: 'Loop Walker', d: 'Finish 25 runs.' }
   ];
 
-  return { HEROES: HEROES, CARDS: CARDS, STATUS: STATUS, ENEMIES: ENEMIES, ENC: ENC, RELICS: RELICS, EVENTS: EVENTS, CAST: CAST, UNLOCKS: UNLOCKS, LEVEL_EMBERS: LEVEL_EMBERS, ASC: ASC, ACH: ACH };
+  // ---- potions: 3 slots; use on your turn (heal ones also on the map); ops as cards. tgt = needs a foe
+  var P = [
+    ['p_fire', 'Fire Flask', 'dk-hotsauce', 'c', 'dmg 20', 1, 'Deal 20 to a foe.'],
+    ['p_block', 'Iron Tonic', 'dk-l6', 'c', 'blk 12', 0, 'Gain 12 Block.'],
+    ['p_swift', 'Swift Draught', 'dk-sneakers', 'c', 'draw 3', 0, 'Draw 3 cards.'],
+    ['p_energy', 'Ember Tea', 'dk-cizzy', 'c', 'en 2', 0, 'Gain 2 Energy.'],
+    ['p_venom', 'Venom Vial', 'dk-fizz', 'c', 'ap venom 7', 1, 'Apply 7 Venom.'],
+    ['p_daze', 'Dizzy Brew', 'dk-snooze', 'c', 'apa dazed 3', 0, 'All foes: 3 Dazed.'],
+    ['p_expose', 'Cracking Oil', 'dk-sour', 'c', 'ap exposed 3', 1, 'Apply 3 Exposed.'],
+    ['p_might', 'Ox Draught', 'dk-courage', 'u', 'me might 2', 0, 'Gain 2 Might.'],
+    ['p_heal', 'Healing Tea', 'dk-hugjuice', 'u', 'heal 20', 0, 'Heal 20. Works on the map too.'],
+    ['p_bomb', 'Smoke Bomb', 'dk-gargantuan', 'u', 'aoe 10', 0, 'Deal 10 to all foes.'],
+    ['p_burn', 'Spark Bottle', 'dk-frosty', 'u', 'apa burn 8', 0, 'All foes: 8 Burn.'],
+    ['p_shiv', 'Knife Pouch', 'dk-notmine', 'u', 'add shiv 4', 0, 'Add 4 Shivs to your hand.'],
+    ['p_grit', 'Stone Tonic', 'dk-water', 'r', 'me grit 3', 0, 'Gain 3 Grit.'],
+    ['p_ghost', 'Ghost Ink', 'dk-zaphat', 'r', 'me guard 1;blk 10', 0, 'Block stays all fight. +10 Block.']
+  ];
+  var POTIONS = {};
+  P.forEach(function (p) { POTIONS[p[0]] = { id: p[0], name: p[1], art: p[2], rar: p[3], ops: p[4], tgt: !!p[5], d: p[6] }; });
+  // ---- boss relics: picked 1 of 3 after an act boss; big upside, many with a drawback (pas = passive keys)
+  [['b_crown', 'Cracked Crown', 'dk-l6', 'passive', 'energy 1;reward -1', '+1 Energy each turn. Card rewards show 1 fewer.'],
+   ['b_glass', 'Sand Glass', 'sa-icon-speed', 'passive', 'energy 1;norest 1', '+1 Energy each turn. Rest no longer heals.'],
+   ['b_mask', 'Grinning Mask', 'dk-hexmirror', 'combat', 'me dazed 2', '+1 Energy each turn. Fights start with 2 Dazed.', 'energy 1'],
+   ['b_tome', 'Thick Tome', 'dk-l5', 'passive', 'draw 1', 'Draw 1 more card each turn.'],
+   ['b_coffer', 'Golden Coffer', 'dk-pile-treasure', 'pickup', 'gold 250', 'Gain 250 gold.'],
+   ['b_idol', 'Stone Heart', 'sa-icon-star', 'pickup', 'maxhp 25', '+25 max HP.'],
+   ['b_bell', 'Cursed Bell', 'sa-icon-sound', 'pickup', 'curse regret', '+1 Energy each turn. Gain a Regret curse.', 'energy 1']
+  ].forEach(function (b) { RELICS[b[0]] = { id: b[0], name: b[1], art: b[2], rar: 'b', when: b[3], ops: b[4], d: b[5], pas: b[6] || '' }; });
+  // ---- opening blessing (Old Morwen, run start once relics are unlocked): 3 of these
+  var BLESS = [['maxhp 10', '+10 max HP'], ['card rare', 'A random rare card'], ['remove', 'Remove a card from your deck'], ['gold 100', '100 gold'],
+    ['relic', 'A random relic'], ['upgrade', 'Upgrade a card'], ['potion 2', '2 random potions'], ['upgrade;upgrade;hp -8', 'Upgrade 2 cards, lose 8 HP']];
+  // ---- the rules of the game (RULES-CHECKLIST.md): each has a coach line taught the first time it matters, beside its target
+  var RULES = [
+    ['energy', 'Energy', 'Cards cost Energy, shown in the gem. You get 3 each turn.'],
+    ['play', 'Playing cards', 'Tap a card, then a foe. Or drag it onto the foe.'],
+    ['intent', 'Intents', 'The icon over a foe is its next move. A sword is an attack.'],
+    ['block', 'Block', 'Block soaks damage. It is lost at the start of your turn.'],
+    ['endturn', 'End turn', 'Unplayed cards are discarded. Foes then act.'],
+    ['draw', 'Draw and discard', 'You draw 5 each turn. Played cards go to the discard pile.'],
+    ['shuffle', 'Reshuffle', 'When the draw pile is empty, the discard pile is shuffled in.'],
+    ['types', 'Card types', 'Attacks hit, Skills help, Powers stay all fight.'],
+    ['exhaust', 'Exhaust', 'Exhausted cards are gone until the fight ends.'],
+    ['power', 'Powers', 'A Power leaves your hand and works for the rest of the fight.'],
+    ['status', 'Statuses', 'Tap a status chip to read it. Most fade each turn.'],
+    ['choose', 'Choosing a card', 'Some cards ask you to pick a card in your hand.'],
+    ['keywords', 'Keywords', 'Innate starts in hand. Retain stays. Ethereal fades.'],
+    ['hand', 'Hand size', 'You can hold 10 cards. Extra draws are lost.'],
+    ['reward', 'Rewards', 'Take one card or skip. A thin deck draws its best cards.'],
+    ['gold', 'Gold', 'Gold buys cards, relics, potions and removals in shops.'],
+    ['map', 'The map', 'Climb one room per floor along the paths. The boss waits on top.'],
+    ['rooms', 'Rooms', 'Fight, Elite, Rest, Shop, Event, Chest. Plan your path.'],
+    ['rest', 'Rest', 'Heal 30% of your HP, or upgrade one card.'],
+    ['upgrade', 'Upgrades', 'An upgraded card is stronger. Its name turns green.'],
+    ['shop', 'Shop', 'Buy cards, relics, potions. Removing a card costs more each time.'],
+    ['event', 'Events', 'Strangers offer deals. Read the choices.'],
+    ['relic', 'Relics', 'Relics work on their own, all run long.'],
+    ['potion', 'Potions', 'Tap a potion to drink or throw it. You hold 3.'],
+    ['elite', 'Elites', 'Elites are tough but drop a relic.'],
+    ['boss', 'Bosses', 'Beat the boss to finish the act and pick a boss relic.'],
+    ['hp', 'HP', 'HP carries between fights. At 0 the run ends.'],
+    ['eternal', 'The Eternal card', 'When a run ends, one card stays in your deck forever.'],
+    ['embers', 'Embers', 'Runs earn Embers. Levels unlock new rooms, heroes and more.'],
+    ['ascension', 'Ascension', 'Win all 3 acts to unlock a harder level with one new rule.'],
+    ['bless', 'Blessing', 'Each run starts with a gift. Pick one.']
+  ];
+  return { POTIONS: POTIONS, BLESS: BLESS, RULES: RULES, HEROES: HEROES, CARDS: CARDS, STATUS: STATUS, ENEMIES: ENEMIES, ENC: ENC, RELICS: RELICS, EVENTS: EVENTS, CAST: CAST, UNLOCKS: UNLOCKS, LEVEL_EMBERS: LEVEL_EMBERS, ASC: ASC, ACH: ACH };
 })();
 if (typeof module !== 'undefined') module.exports = ED_DATA;
