@@ -43,3 +43,18 @@ SOFTWARE.
 - Pixel font Silkscreen (SIL OFL 1.1), `wickdeep/art/OFL-silkscreen.txt`.
 - Ability-card art glyphs (`wickdeep/src/ui7.js`, 68 icons): icons made by Lorc, available on https://game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Credited in the game's Rules window.
 - Title and result backdrops (`wickdeep/art/wd-*.webp`): the owner's own Doorkick Dungeon art (`games/doorkick-dungeon/media`), resized; not third-party.
+
+## Wildhaven art (`games/wildhaven/media`, map in `games-src/wildhaven/ART-MAP.md`)
+All pictures are reused repo art, resized to 512 px or less (webp). Per source folder and licence:
+- `games-src/free-library/wildmark` (bear, elk, fox, salmon, hawk plates and round tokens): Audubon plates. The folder's `_CREDITS.md` lists them both as public domain and as CC BY 2.0 (Wikimedia Commons); credited here as CC BY 2.0 to be safe. Credit line for the Credits window: "Animal plates after John Woodhouse Audubon, via Wikimedia Commons, CC BY 2.0".
+- `games-src/free-library/perch-and-plume` (bird plates, portraits, backgrounds, angler plate): NGA Open Access (CC0), Kenney portraits (CC0). Its game-icons.net glyphs (CC BY 3.0) are not used.
+- `games-src/free-library/vale-of-banners` (pasture tiles, map background, scroll): KayKit (CC0), Met Open Access (CC0).
+- `games-src/free-library/twin-thrones` (hex buildings, pony and horse yards, tile backdrops): KayKit Medieval Hexagon (CC0).
+- `games-src/free-library/vinegrave` (carved figures, jade frog, shell): Met Open Access (CC0), Catherwood (public domain).
+- `games-src/free-library/emberclimb` (hero portraits, frames, monsters, moss relic): KayKit, Quaternius (CC0), Met Open Access (CC0).
+- `games-src/free-library/stitchwise` (portrait paintings): Met Open Access (CC0).
+- `games-src/free-library/deep-signal` (coral and tide plates, one icon): Haeckel plates (public domain); icon glyph is game-icons.net, CC BY 3.0 (Lorc, Delapouite).
+- `games-src/free-library/redline-rally` (one icon): game-icons.net, CC BY 3.0 (credit required: "Icons by Lorc, Delapouite, Skoll, Sbed, darkzaitzev, game-icons.net, CC BY 3.0").
+- `games/doorkick-dungeon/cards`, `games/doorkick-dungeon/media`, `games-src/wickdeep/art/cards`, `games-src/wickdeep/art/dk`, `games-src/wickdeep/art/map`: the owner's own Doorkick Dungeon art (made for this repo, not third-party); Kenney Tiny Dungeon (CC0) is not used.
+- FLAGGED: `games-src/hollowbough/art` and `games/hollowbough/media` (woodland animal folk, forest scenes, buildings): no licence or credit file in either folder, provenance not recorded. Treated as the owner's own game art; confirm before the $5 release, otherwise swap those slots (about 60 pictures: sponsors, conservation projects, final scoring, a few animals).
+- NOT used: `games-src/free-library/wildmark` temp-art duplicates, `games/sunglaze` (no licence file), `games-src/wildmark/temp-art`.
