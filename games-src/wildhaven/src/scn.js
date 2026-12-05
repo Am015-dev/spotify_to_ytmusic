@@ -119,4 +119,110 @@
       idle: function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); },
       verify: function (b, a) { var g = document.querySelector('#gxse .gxse-go'); return (P0().bld.length === b.n + 1 && g && /next/i.test(g.textContent) && document.querySelectorAll('#gxse .gxse-stars li').length === 3) || 'card ' + (g && g.textContent); } }],
     mut: [{ name: 'lesson never ends', js: 'WHP.hooks.render.length=0' }] });
+  // ---- M2: lessons 4-10 played by tapping only the ringed target, verified in the engine
+  var ring = function () { var r = document.querySelector('.wh-coach-t'); return (r && (r.querySelector('.wh-hit') || r)) || document.querySelector('#wh-go:not(:disabled)'); };
+  var lessonEnd = function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); };
+  var noApply = function (cond) { return 'var _a=WH.apply;WH.apply=function(g,m){if(' + cond + ')return g;return _a(g,m)}'; };
+  function lessonScn(id, n, name, snap, verify, mut) {
+    GXS.add({ id: pre(id), name: 'Lesson ' + n + ': ' + name, ask: 'Follow the ringed target to the star card', ls: LS, when: function () { return when() && window.WHL; },
+      setup: function () { WHL.play(id); },
+      checks: [{ kind: 'visible', sel: '#wh-coach', name: 'bubble' },
+        { kind: 'play', name: name, snap: snap, steps: [{ sel: ring, until: lessonEnd, max: 16, after: 250 }],
+          idle: function () { return lessonEnd() || (window.WHP && WHP.idle()); }, verify: verify }],
+      mut: [mut] });
+  }
+  lessonScn('l4', 4, 'snap a display card', function () { return { h: P0().hand.length, d: G.disp.slice() }; },
+    function (b) { return (P0().hand.some(function (c) { return b.d.indexOf(c) >= 0; }) && lessonEnd()) || 'hand ' + P0().hand.join(','); },
+    { name: 'snap ignored', js: noApply('m.t==="snap"') });
+  lessonScn('l5', 5, 'sign a partner zoo', function () { return { z: P0().partners.length, w: P0().wFree }; },
+    function (b) { return (P0().partners.length === b.z + 1 && P0().wFree === b.w - 1 && lessonEnd()) || 'partners ' + P0().partners.length + ' free ' + P0().wFree; },
+    { name: 'zoo task ignored', js: noApply('m.t==="task"&&m.k==="zoo"') });
+  lessonScn('l6', 6, 'play a sponsor', function () { return { n: P0().spons.length }; },
+    function (b) { return (P0().spons.indexOf('s223') >= 0 && lessonEnd()) || 'sponsors ' + P0().spons.join(','); },
+    { name: 'sponsor ignored', js: noApply('m.t==="sponsor"') });
+  lessonScn('l7', 7, 'trigger the break', function () { return { b: G.breaks }; },
+    function (b) { return (G.breaks === b.b + 1 && P0().hand.length <= 3 && lessonEnd()) || 'breaks ' + G.breaks + ' hand ' + P0().hand.length; },
+    { name: 'break never comes', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(g.brk>=g.brkMax-1)g.brk=0;return r}' });
+  lessonScn('l8', 8, 'support a project', function () { return { c: P0().cons }; },
+    function (b) { return (P0().cons >= 9 && P0().cons > b.c && lessonEnd()) || 'cons ' + P0().cons; },
+    { name: 'project support ignored', js: noApply('m.t==="task"&&m.k==="proj"') });
+  lessonScn('l9', 9, 'X-token and upgrade', function () { return { x: P0().x, r: P0().rep }; },
+    function (b) { return (P0().x === b.x - 1 && P0().rep >= 6 && Object.keys(P0().up).length === 1 && lessonEnd()) || 'x ' + P0().x + ' rep ' + P0().rep + ' up ' + Object.keys(P0().up); },
+    { name: 'upgrade ignored', js: noApply('m.t==="upgrade"') });
+  lessonScn('l10', 10, 'first to 10 conservation', function () { return { f: P0().finals.length }; },
+    function (b) { return (P0().cons >= 10 && P0().finals.length === 1 && b.f === 2 && lessonEnd()) || 'cons ' + P0().cons + ' finals ' + P0().finals.length; },
+    { name: 'final card never dropped', js: noApply('m.t==="dropFinal"') });
+  // ---- feature reveal: Cards is locked in lesson 1
+  GXS.add({ id: pre('lock'), name: 'Lesson 1: locked action cards', ask: 'Cards, Association and Sponsors show a lock', ls: LS, when: function () { return when() && window.WHL; },
+    setup: function () { WHL.play('l1'); },
+    checks: [{ kind: 'visible', sel: '.wh-act.wh-locked .wh-alock', name: 'lock badge' },
+      { kind: 'play', name: 'tapping a locked card does nothing', snap: function () { return { k: top(G).k }; },
+        steps: [{ sel: '[data-act="cards"]', after: 200 }],
+        idle: idle, verify: function (b) { return (top(G).k === 'turn' && WHP.ui().act !== 'cards' && document.querySelectorAll('.wh-act.wh-locked').length === 3) || 'act ' + WHP.ui().act; } }],
+    mut: [{ name: 'nothing locked', js: 'WHL.locked=function(){return []}' }] });
+  // ---- Lessons list from the title
+  GXS.add({ id: pre('lessons'), name: 'Lessons list', ask: 'Open the list, start lesson 2', ls: { 'wh-speed': 'tap', 'wh-mute': '1', 'wh-lessons': '{"l1":3}' }, when: function () { return when() && window.WHL; },
+    setup: function () { WHP.title(); },
+    checks: [{ kind: 'play', name: 'start lesson 2 from the list', snap: function () { return {}; },
+      steps: [{ sel: '#wh-lessons', after: 250 }, { sel: '[data-lesson="l2"]', after: 300 }],
+      idle: function () { return !!WHL.cur(); },
+      verify: function () { return (WHL.cur() && WHL.cur().id === 'l2' && P0().hand.indexOf('a450') >= 0) || 'cur ' + (WHL.cur() && WHL.cur().id); } }],
+    mut: [{ name: 'list opens nothing', js: 'WHL.listWin=function(){}' }] });
+  // ---- glossary: words on a card in the zoom window
+  GXS.add({ id: pre('words'), name: 'Card words explained', ask: 'Tap a card: its ability is explained', ls: LS, when: when,
+    setup: function () { var G = base(41); give(G, 'a404'); go(G); },
+    checks: [{ kind: 'play', name: 'zoom shows Prowl with its definition', snap: function () { return {}; },
+      steps: [{ sel: '[data-hand="a404"]', after: 300 }],
+      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-zoom'); },
+      verify: function () { var z = document.querySelector('.wh-zwords'), d = WHW.define('Prowl'); return (z && d && z.textContent.indexOf('Prowl') >= 0 && z.textContent.indexOf(d.slice(0, 30)) >= 0) || 'words ' + (z && z.textContent.slice(0, 80)); } }],
+    mut: [{ name: 'no definitions', js: 'WH_NAMES.abilityText={}' }] });
+  GXS.add({ id: pre('tip'), name: 'First use of a word', ask: 'A new ability word gets a tip bubble', ls: { 'wh-speed': 'tap', 'wh-mute': '1', 'wh-words-seen': '{}' }, when: when,
+    setup: function () { window.WH_TIPS = 1; var G = base(42); give(G, 'a404'); go(G); },
+    checks: [{ kind: 'visible', sel: '#wh-tip .wh-tipx', name: 'tip with close X' },
+      { kind: 'play', name: 'tip names the word and closes', snap: function () { return { t: (document.querySelector('#wh-tip') || {}).textContent || '' }; },
+        steps: [{ sel: '#wh-tip .wh-tipx', after: 200 }],
+        idle: function () { return true; },
+        verify: function (b) { return (/Prowl/.test(b.t) && b.t.indexOf(WHW.define('Prowl').slice(0, 20)) >= 0 && !document.querySelector('#wh-tip') && JSON.parse(localStorage.getItem('wh-words-seen')).Prowl === 1) || 'tip ' + b.t; } }],
+    mut: [{ name: 'no ability words', js: 'WH_NAMES.abilityText={}' }] });
+  // ---- map bonus icons + Rules legend
+  GXS.add({ id: pre('legend'), name: 'Rules: map bonus legend', ask: 'Bonus spaces are icons, explained in the Rules', ls: LS, when: when,
+    setup: function () { go(base(5, true)); },
+    checks: [{ kind: 'fn', name: 'bonus badges are icons, not words', fn: function () { var g = document.querySelectorAll('#wh-map .wh-bon'); if (!g.length) return 'no badges'; for (var i = 0; i < g.length; i++) { var t = [].map.call(g[i].querySelectorAll('text'), function (x) { return x.textContent; }).join(''); if (/[a-z]/i.test(t) || !g[i].querySelector('svg')) return 'badge text ' + t; } return true; } },
+      { kind: 'play', name: 'open the Rules book', snap: function () { return {}; }, steps: [{ sel: '#rulesbtn', after: 300 }],
+        idle: function () { return !!document.querySelector('.gx-drawer.on .wh-legend'); },
+        verify: function () { var rows = document.querySelectorAll('.gx-drawer.on .wh-legend .wh-lrow'); var h = [].map.call(document.querySelectorAll('.gx-drawer.on .wh-rh'), function (x) { return x.textContent; }).join('|'); return (rows.length === 5 && /Solo/.test(h) && /Final scoring/.test(h) && !/\(HOUSE\)|UNVERIFIED/.test(document.querySelector('.gx-drawer.on').textContent)) || 'rows ' + rows.length + ' ' + h; } }],
+    mut: [{ name: 'legend missing', js: 'WHR.bonusLegend=function(){return document.createElement("div")}' }] });
+  // ---- preview before commit matches the result
+  GXS.add({ id: pre('preview'), name: 'Preview before commit', ask: 'The rail shows the cost before you build', ls: LS, when: when,
+    setup: function () { var G = base(9); setSlot(G, 'build', 3); G.pl[0].money = 25; go(G); },
+    checks: [{ kind: 'play', name: 'preview money left equals the result', snap: function () { return {}; },
+      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '[data-bld="enc3"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 250 }],
+      idle: idle,
+      verify: function () { var t = (document.querySelector('.wh-prev') || {}).textContent || '', m = t.match(/left (\d+)/); if (!m) return 'preview ' + t; var want = +m[1]; document.querySelector('#wh-go').click(); return (P0().money === want && /Covers 3 spaces/.test(t)) || 'preview ' + want + ' money ' + P0().money; } }],
+    mut: [{ name: 'build costs 1 more', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(m.t==="build"&&g===window.G)g.pl[0].money-=1;return r}' }] });
+  // ---- end scoring breakdown and solo
+  GXS.add({ id: pre('score'), name: 'End: full score breakdown', ask: 'Every scoring part is listed', ls: LS, when: when,
+    setup: function () { var G = base(34); var p = G.pl[0], ap = 0; WH.DATA.animals.slice(20, 60).forEach(function (a) { if (ap < 90) { zooAdd(G, a.id); ap += a.ap; } }); p.appeal = ap; p.cons = Math.max(0, Math.ceil((114 - ap - 2) / 2)); setSlot(G, 'animals', 2); give(G, 'a450'); go(G); },
+    checks: [{ kind: 'play', name: 'breakdown rows match the engine', snap: function () { return {}; },
+      steps: [{ sel: '[data-act="animals"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '[data-hand="a450"]', after: 150 }, { sel: '#wh-go', until: function () { return G.over; }, max: 14, after: 200 }],
+      idle: function () { return G.over && !!document.querySelector('.wh-result'); },
+      verify: function () { var bk = P0().endBk, rows = {}; [].forEach.call(document.querySelectorAll('.wh-rtab tr'), function (r) { var h = r.querySelector('th'); var d = r.querySelector('td'); if (h && d) rows[h.textContent] = d.textContent; });
+        var cp = 2 * Math.min(P0().cons, 10) + 3 * Math.max(P0().cons - 10, 0);
+        return (bk && rows['Final score'] === String(WH.vp(G, 0)) && rows['Total conservation'] === String(P0().cons) && rows['Conservation points'] === String(cp) && rows['Final scoring card'].indexOf('+' + (P0().cons - bk.consBefore - bk.sponsorCons)) >= 0 && WH.vp(G, 0) === rows['Appeal'] * 1 + bk.sponsorAppeal + cp - 114) || JSON.stringify(rows); } }],
+    mut: [{ name: 'final card points shown wrong', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(g.over&&g.pl[0].endBk&&!g.pl[0].endBk.m){g.pl[0].endBk.m=1;g.pl[0].endBk.consBefore-=1}return r}' }] });
+  GXS.add({ id: pre('solo'), name: 'Solo: last turn and solo result', ask: 'Finish the solo game, see the target', ls: LS, when: when,
+    setup: function () { var G = WH.newGame({ players: 1, seats: [{ ai: null, name: 'You' }], seed: 44, map: 'A', solo: 'easy' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]);
+      var p = G.pl[0], ap = 0; p.hand = []; WH.DATA.animals.slice(20, 60).forEach(function (a) { if (ap < 90) { zooAdd(G, a.id); ap += a.ap; } }); p.appeal = ap; p.cons = Math.max(0, Math.ceil((114 - ap) / 2) + 1); G.soloRound = 5; G.soloLeft = 1; go(G); },
+    checks: [{ kind: 'play', name: 'solo game ends with a win at score >= 0', snap: function () { return {}; },
+      steps: [{ sel: '[data-act="cards"]', after: 150 }, { sel: function () { return document.querySelector('#wh-go:not(:disabled)') || document.querySelector('#wh-hand .wh-card.wh-ok') || document.querySelector('.wh-choice'); }, until: function () { return G.over; }, max: 10, after: 200 }],
+      idle: function () { return G.over && !!document.querySelector('.wh-result'); },
+      verify: function () { var t = document.querySelector('.wh-rtitle').textContent, s = document.querySelector('.wh-rsolo'); return (G.solo && G.winner === 0 && /You won/.test(t) && s && s.textContent.indexOf(String(WH.vp(G, 0))) >= 0) || 'title ' + t + ' winner ' + G.winner; } }],
+    mut: [{ name: 'solo never ends', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(g.solo&&g.soloLeft<=1)g.soloLeft=3;return r}' }] });
+  GXS.add({ id: pre('quicksolo'), name: 'Quick game: Solo', ask: 'Pick Solo, read its rules, start', ls: LS, when: when,
+    setup: function () { WHP.title(); },
+    checks: [{ kind: 'play', name: 'Solo starts a one-player game', snap: function () { return {}; },
+      steps: [{ sel: function () { return [].filter.call(document.querySelectorAll('.wh-seg button'), function (b) { return b.textContent === 'Solo'; })[0]; }, after: 150 }, { sel: '#wh-quick', after: 300 }],
+      idle: function () { return !!window.G && !!document.querySelector('#wh-title[hidden]'); },
+      verify: function () { return (G.n === 1 && G.solo && G.soloLeft === 7) || 'n ' + G.n; } }],
+    mut: [{ name: 'solo becomes 2 players', js: 'var _n=WH.newGame;WH.newGame=function(o){if(o.players===1){o.players=2;o.seats=[{ai:null,name:"You"},{ai:"easy",name:"R"}];delete o.solo}return _n(o)}' }] });
 })();

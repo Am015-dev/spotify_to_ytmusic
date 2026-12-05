@@ -156,6 +156,7 @@ var WHL = (function () {
       p.onclick = function () { try { GX.close(); } catch (e) { } var T = $('#wh-title'); if (T) T.hidden = true; play(l.id); };
       r.appendChild(p); w.appendChild(r);
     });
+    var T = $('#wh-title'); if (T && !T.hidden) T.style.zIndex = '40';   // the drawer (z 41) must sit above the title screen
     WHP.openWin('Lessons', w);
   }
   function start() { var b = best(); for (var i = 0; i < 3; i++) if (!b[L[i].id]) return play(L[i].id); WHP.newGame({}); }

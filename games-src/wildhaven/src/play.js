@@ -217,7 +217,7 @@ var WHP = (function () {
       P.showDisp = true; P.prompt = 'Take a lit card';
     } else {
       // every other decision: a plain list of choices with their previews
-      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: preview(m), fn: function () { act(m); } }); });
+      L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: (previewLines(m)[0] || ''), fn: function () { act(m); } }); });
       P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Workers free: ' + p.wFree;
     }
@@ -374,8 +374,8 @@ var WHP = (function () {
   }
   // first time an ability word is visible in your hand or the display: one tip bubble next to that card
   function wordTip() {
-    var old = $('#wh-tip'); if (old) old.remove();
-    if (window.WH_TURBO || !G || G.over || (window.GXS && GXS.on && !window.WH_TIPS)) return;
+    var old = $('#wh-tip'); if (old) { if (G && old.getAttribute('data-at') === String(G.log.length) + ':' + G.turn) return; old.remove(); }
+    if (!G || G.over || ((window.WH_TURBO || (window.GXS && GXS.on)) && !window.WH_TIPS)) return;
     var co = document.getElementById('wh-coach'); if (co && !co.hidden) return;
     var seen; try { seen = JSON.parse(localStorage.getItem('wh-words-seen') || '{}') || {}; } catch (e) { seen = {}; }
     var cards = [].slice.call(document.querySelectorAll('[data-hand], [data-disp]'));
@@ -386,7 +386,7 @@ var WHP = (function () {
       if (!ws.length) continue;
       var r = ce.getBoundingClientRect(); if (!r.width) continue;
       seen[ws[0][0]] = 1; try { localStorage.setItem('wh-words-seen', JSON.stringify(seen)); } catch (e) { }
-      var tip = el('div', 'wh-tip'); tip.id = 'wh-tip'; tip.setAttribute('role', 'note');
+      var tip = el('div', 'wh-tip'); tip.id = 'wh-tip'; tip.setAttribute('role', 'note'); tip.setAttribute('data-at', G.log.length + ':' + G.turn);
       var b = el('p', ''); b.appendChild(el('b', '', 'New word: ' + ws[0][0])); b.appendChild(document.createTextNode(' ' + ws[0][1])); tip.appendChild(b);
       var x = el('button', 'wh-tipx', ''); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6"/></svg>';
       x.onclick = function (ev) { ev.stopPropagation(); tip.remove(); }; tip.appendChild(x);
@@ -442,7 +442,7 @@ var WHP = (function () {
   var quick = { n: 1, lvl: 'easy' };
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). Win if your final score is 0 or more.';
   function title() {
-    var T = $('#wh-title'); T.innerHTML = '';
+    var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = '';
     var u = WHART.url('ui-map'); if (u) { var im = el('img', 'art'); im.src = u; im.alt = ''; T.appendChild(im); }
     T.appendChild(el('div', 'shade'));
     var box = el('div', 'wh-tbox');
