@@ -233,7 +233,7 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 #mydice .die.lab.used .du{display:none}
 #mydice .die.lab .ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);pointer-events:none;animation:dtspent .45s ease-in forwards}
 @keyframes dtspent{to{transform:translate(-50%,-46px) rotate(25deg) scale(.7);opacity:0}}
-@media (min-width:1000px){#mydice .die.lab{min-width:76px;max-width:120px}#mydice .die.lab .du{font-size:15px}}
+@media (min-width:1000px){#mydice .die.lab{min-width:76px;max-width:120px}#mydice .die.lab .du{font-size:17px!important}}
 #acts .act .ai{display:inline-flex;vertical-align:-5px;margin-right:6px}
 /* living map: capture banner, reward pop, lantern glow */
 #gwban.cap{font-size:clamp(22px,6vw,40px)}
@@ -275,3 +275,6 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 @keyframes gwhitpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 #company{animation:gwlantern 2.4s ease-in-out infinite}
 @keyframes gwlantern{0%,100%{filter:drop-shadow(0 0 3px rgba(255,207,90,.55))}50%{filter:drop-shadow(0 0 10px rgba(255,207,90,.95))}}
+.d3 .rrb{font-size:13px}
+@media (min-width:1000px){.stdie small{font-size:17px}.stdie b{font-size:17px}.d3 .rrb{font-size:16px}.sdr>b{font-size:16px}.ssub2{font-size:17px}}
+@media (min-width:1000px){#sdock .stray .stdie small{font-size:17px!important}#sdock .stray .stdie b{font-size:17px!important}#sscene .sbox .sdr>b{font-size:16px}#sscene .sbox .ssub2{font-size:17px}}

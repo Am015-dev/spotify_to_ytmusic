@@ -324,6 +324,7 @@ if (window.MV) { var _mvl = MV.labels; MV.labels = function () { _mvl(); try { i
 function sArt(names) { if (!window.CARDIMG) return ''; for (var i = 0; i < names.length; i++) for (var k in CARDIMG) if (k.indexOf(names[i]) >= 0) return CARDIMG[k]; return ''; }
 SIMPLE.scene = function () {
   var el = document.getElementById('sscene'), B = G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.pending === 'round' ? SIMPLE.round : null;
+  if ((SIMPLE.pending === 'hunt' && SIMPLE.hunt) || B || R) { if (window.DICE) DICE.hide(); }   // the scene owns the screen: the roll tray and the dice card step aside
   if (SIMPLE.pending === 'hunt' && SIMPLE.hunt) return SIMPLE.huntScene(el);
   if (B) { var ar = bArmies(G, B); SIMPLE.sb = { as: B.as, ds: B.ds, to: B.to, from: B.from, round: B.round, ua: units(ar.att), ud: units(ar.def), ea: bElites(ar.att), ed: bElites(ar.def), la: leaders(ar.att), ld: leaders(ar.def), siege: !!B.siege }; }
   var sb = SIMPLE.sb; if (!sb || (!B && !R)) { el.classList.remove('on'); el.innerHTML = ''; return; }

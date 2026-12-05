@@ -97,10 +97,12 @@ var DICE = (function () {
     if (!st) { rattle(o.dice.length, du); setTimeout(function () { var L = D.last; if (L && L.key === o.key && !L.settled) { L.settled = true; L.settleMs = Math.round(performance.now() - L.t0); } }, maxEnd + 20); }
     return st ? 0 : maxEnd;
   };
-  D.hide = function () { var tr = document.getElementById('dtray'); if (tr) tr.className = ''; };
+  D.hide = function () { var tr = document.getElementById('dtray'); if (tr) tr.className = ''; var e = document.getElementById('dexp'); if (e) e.classList.remove('on'); };
   /* first time a face shows up for this player: one card listing the new faces and what they do (3 s, tap to close, never again) */
   D.explain = function (side, faces) {
     if (UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return;
+    var sc = document.getElementById('sscene'), tries = arguments[2] || 0;
+    if (sc && sc.classList.contains('on')) { if (tries < 30) setTimeout(function () { D.explain(side, faces, tries + 1); }, 600); return; }   // never over the battle or hunt scene
     var fresh = []; faces.forEach(function (f) { var k = 'gw-dexp-' + side + f, seen = true; try { seen = !!localStorage.getItem(k); if (!seen) localStorage.setItem(k, '1'); } catch (e) { } if (!seen && fresh.indexOf(f) < 0 && D.use(side, f)) fresh.push(f); });
     if (!fresh.length) return;
     var e = document.getElementById('dexp'); if (!e) { e = mk('div', '', ''); e.id = 'dexp'; e.setAttribute('role', 'note'); document.body.appendChild(e); }
