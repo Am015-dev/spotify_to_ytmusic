@@ -2,25 +2,37 @@
  {
   "date": "2026-12-05",
   "game": "wildhaven",
-  "title": "Wildhaven: 10 lessons, full Rules book, score breakdown, solo",
+  "title": "Wildhaven: the journey is open",
   "items": [
    "Board-first zoo: hex map, 5 action cards, real card faces",
    "Lessons 1-3 teach Build and Animals",
    "Rival turns shown one move at a time with Continue",
    "Lessons 4-10 teach cards, association, sponsors, the break, conservation, upgrades and final scoring",
    "Map bonus icons, word tips and a full Rules book with a bonus legend",
-   "End screen with the full score breakdown; Solo in Quick game"
+   "End screen with the full score breakdown; Solo in Quick game",
+   "Start opens the Wildhaven Journey: 6 acts, 45 scenarios and the 10 lessons, with stars, boss rivals and a twist card at each start",
+   "A goal box shows your live progress; locked action cards open scenario by scenario",
+   "Stage-end card with ONE Next scenario button, Replay for more stars, and an easier offer after two losses",
+   "Zoo charter: spend stars on 9 perks; 5 story choices change the scenarios that follow"
   ],
-  "check": "Open Lessons on the title, play lesson 4",
+  "check": "Tap Start, pick scenario 4, build 7 buildings and see the stage-end card",
   "scn": [
    "wh-jend",
    null,
    null,
    "wh-l4",
    "wh-legend",
-   "wh-result"
+   "wh-result",
+   "wh-jmap",
+   null,
+   null,
+   null
   ],
   "ask": [
+   null,
+   null,
+   null,
+   null,
    null,
    null,
    null,
