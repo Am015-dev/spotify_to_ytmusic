@@ -240,8 +240,8 @@ body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 #gwban.cap.g{color:#ffd0c8}
 .gwpop{position:fixed;z-index:64;pointer-events:none;font:800 18px/1 var(--gx-ui,sans-serif);color:#1f1812;background:#ffe08a;border:2px solid #8a5a00;border-radius:16px;padding:6px 12px;transform:translate(-50%,0) scale(.6);opacity:0;animation:gwpop 1.1s ease-out forwards}
 @keyframes gwpop{15%{transform:translate(-50%,-10px) scale(1.08);opacity:1}70%{transform:translate(-50%,-34px) scale(1);opacity:1}100%{transform:translate(-50%,-50px) scale(1);opacity:0}}
-#dexp.pc{transform:translateX(-100%) translateX(10px);width:360px}
-#dexp.pc.on{transform:translateX(-100%)}
+#dexp.dpc{transform:translateX(-100%) translateX(10px);width:360px}
+#dexp.dpc.on{transform:translateX(-100%)}
 /* simple play: the dice tray in the dock (one radio group), die icon on each button, cubes in the battle/hunt scene */
 .stray{display:flex;gap:6px;justify-content:center;margin:2px 0 4px;flex-wrap:nowrap}
 .stdie{flex:1 1 0;min-width:0;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px 4px;border-radius:12px;cursor:pointer;

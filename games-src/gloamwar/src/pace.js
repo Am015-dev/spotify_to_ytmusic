@@ -21,7 +21,7 @@ PACE.say = function (e) {
     case 'capture': return S(e.s) + ' ' + v(e.s, 'take', 'takes') + ' ' + rn(e.rid);
     case 'battle': return S(e.s) + ' ' + v(e.s, 'attack', 'attacks') + ' ' + rn(e.to);
     case 'recruit': return NATIONS[e.nat].n + ' raise troops at ' + rn(e.rid);
-    case 'pol': return NATIONS[e.n].n + ': ' + polText(G, e.n);
+    case 'pol': return NATIONS[e.n].n + (G.pol[e.n].s === 0 ? ' go to war' : ' move closer to war');
     case 'card': return S(e.s) + ' ' + v(e.s, 'play', 'plays') + ' ' + CARD[e.c].n;
     case 'hunt': return e.rolls.length ? (e.hits ? 'The hunt finds the lantern' : 'The hunt misses the lantern') : null;
     case 'tile': return e.dmg > 0 ? 'The lantern takes ' + e.dmg + ' danger' : null;
@@ -88,7 +88,7 @@ PACE.beat = function (acc) {
   PACE.cur = { text: text, side: acc.side, rids: rids, n: (PACE.cur && PACE.cur.turn === G.turn ? PACE.cur.n : 0) + 1, turn: G.turn };
   PACE.last = { text: text, lines: acc.lines.slice(-4), evs: acc.evs.filter(function (e) { return e.k !== 'log'; }), side: acc.side, rids: rids };
   clearTimeout(UI.timer); UI.due = 0; SIMPLE.pending = 'beat'; SIMPLE.cur = null; PACE.said = null;
-  PACE.banner(text, acc.side);
+  PACE.banner(text, acc.side); var dx = document.getElementById('dexp'); if (dx) dx.classList.remove('on');   // the dice card steps aside
   if (rids[0] && !MV.seen(rids[0])) MV.focus(rids[0], innerWidth < 700 ? Math.max(MV.k, 0.9) : 0, true);
   var md = PACE.mode(); clearTimeout(PACE.at);
   if (md !== 'tap') { var t = G.turn; PACE.at = setTimeout(function () { if (SIMPLE.pending === 'beat' && G && G.turn === t) PACE.go(); }, PACE.AUTO[md]); }
@@ -187,3 +187,6 @@ render = function () {
   var nl = l.style.left; if (PACE.lw && PACE.lw !== nl && !PACE.still()) { l.style.transition = 'none'; l.style.left = PACE.lw; l.classList.add('pa-glow'); void l.offsetWidth; l.style.transition = 'left .8s cubic-bezier(.3,.7,.3,1)'; l.style.left = nl; setTimeout(function () { l.classList.remove('pa-glow'); }, 1200); }
   PACE.lw = nl;
 };
+if (window.DICE && DICE.explain) { var _pEx = DICE.explain; DICE.explain = function (me, list, n) {   // the dice card never covers a rival beat or a window: it waits
+  n = n || 0; if (PACE.on() && (SIMPLE.pending === 'beat' || document.body.classList.contains('scr-on') || (document.getElementById('sheet') || {}).className && /\bon\b/.test(document.getElementById('sheet').className))) { if (n < 20) setTimeout(function () { DICE.explain(me, list, n + 1); }, 1000); return; }
+  return _pEx.call(this, me, list); }; }

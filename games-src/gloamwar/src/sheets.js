@@ -93,7 +93,7 @@ function menuInit() {
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Glossary', function () { glossary(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
-      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']], PACE.mode(), function (v) { PACE.setMode(v); }, 'Rival speed'), 'Tap: the rival waits for you after each move')); S.appendChild(GX.row('Fast dice', GX.onoff(DICE.quick, function (v) { DICE.setQuick(v); }))); },
+      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Gloamwar', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);

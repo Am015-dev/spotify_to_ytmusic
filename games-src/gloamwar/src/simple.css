@@ -78,7 +78,7 @@ body.gws:not(.gws-all) #dyn .tok:not(.fx){opacity:.82}
 .ssub2{margin:0;text-align:center;font-size:15px;color:#e9dcc0}.sdr.sdrc{justify-content:center}.sdrc>div{justify-content:center;flex:0 1 auto}
 .slog{margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--hudln)}.slog h4{margin:0 0 6px;font-size:16px;color:var(--gold2)}.slog p{margin:0 0 4px;font-size:16px;line-height:1.3;color:var(--hudtx)}.slog p.g{color:#ffb3a8}.slog p.d{color:#b9d0ff}
 /* pacing (pace.js): beat banner, what-just-happened chip, animations. Motion 300-900 ms; none under nofx / reduced motion */
-#pbeat{position:fixed;left:50%;top:clamp(120px,20vh,190px);z-index:62;transform:translate(-50%,-14px);opacity:0;pointer-events:none;max-width:min(92vw,620px);padding:12px 22px;border-radius:12px;background:rgba(24,16,8,.92);border:2px solid #d9b45a;color:#fff3d6;font-family:var(--gx-title,serif);font-size:clamp(18px,4.6vw,26px);line-height:1.2;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.3,1.2)}
+#pbeat{position:fixed;left:50%;top:clamp(200px,30vh,270px);z-index:62;transform:translate(-50%,-14px);opacity:0;pointer-events:none;max-width:min(92vw,620px);padding:12px 22px;border-radius:12px;background:rgba(24,16,8,.92);border:2px solid #d9b45a;color:#fff3d6;font-family:var(--gx-title,serif);font-size:clamp(18px,4.6vw,26px);line-height:1.2;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.3,1.2)}
 #pbeat.on{opacity:1;transform:translate(-50%,0)}
 #pbeat.g{border-color:#d0584a;background:rgba(48,12,10,.93)}#pbeat.d{border-color:#6aa0e0;background:rgba(10,24,48,.93)}
 #pbeat.big{font-size:clamp(30px,8vw,52px);top:36%}#pbeat.turn{font-size:clamp(24px,6vw,36px)}
@@ -112,3 +112,4 @@ body.pa-shake #app,body.pa-shake #sscene .sbox{animation:paShake .4s cubic-bezie
 .uic.plost{opacity:1;animation:paLost .45s ease-in forwards}
 @keyframes paLost{0%{opacity:1;transform:none}40%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(10px) scale(.4);width:0;margin:0}}
 .nofx .uic.plost{display:none}@media (prefers-reduced-motion:reduce){.uic.plost{display:none}}
+body:has(#sheet.on) #pbeat{opacity:0}

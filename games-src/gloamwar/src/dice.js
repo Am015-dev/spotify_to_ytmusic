@@ -108,8 +108,8 @@ var DICE = (function () {
     var e = document.getElementById('dexp'); if (!e) { e = mk('div', '', ''); e.id = 'dexp'; e.setAttribute('role', 'note'); document.body.appendChild(e); }
     e.innerHTML = '<p class="dx-t">What your dice do</p>' + fresh.map(function (f) { return '<div class="dx-r"><span class="dx-i">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 28) + '</span><b>' + D.word(f) + '</b><span>' + D.use(side, f) + '</span></div>'; }).join('');
     try { var dk = document.getElementById('dock'), r = dk.getBoundingClientRect(), md = document.getElementById('mydice').getBoundingClientRect();
-      if (r.top < innerHeight * .5 && r.left > 300) { e.classList.add('pc'); e.style.bottom = 'auto'; e.style.top = Math.round(md.top) + 'px'; e.style.left = Math.round(r.left - 12) + 'px'; }   // PC: dock is the side panel, card sits beside the dice
-      else { e.classList.remove('pc'); e.style.top = 'auto'; e.style.left = ''; e.style.bottom = Math.round(innerHeight - r.top + 8) + 'px'; } } catch (x) { }
+      if (r.top < innerHeight * .5 && r.left > 300) { e.classList.add('dpc'); e.style.bottom = 'auto'; e.style.top = Math.round(md.height ? md.top : r.top + 150) + 'px'; e.style.left = Math.round(r.left - 12) + 'px'; }   // PC: dock is the side panel, card sits beside the dice
+      else { e.classList.remove('dpc'); e.style.top = 'auto'; e.style.left = ''; e.style.bottom = Math.round(innerHeight - r.top + 8) + 'px'; } } catch (x) { }
     e.classList.add('on'); e.onclick = function () { e.classList.remove('on'); };
     clearTimeout(D.t3); D.t3 = setTimeout(function () { e.classList.remove('on'); }, 3000 + 600 * Math.max(0, fresh.length - 2));
   };
