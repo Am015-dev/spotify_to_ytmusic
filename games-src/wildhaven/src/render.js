@@ -105,8 +105,8 @@ var WHR = (function () {
       if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
       if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
       if (bi == null && cell.bonus && !(p.got && p.got[k])) {
-        g.appendChild(sv('circle', { cx: xy[0], cy: xy[1], r: 10, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
-        var tx = sv('text', { x: xy[0], y: xy[1] + 3.5, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#2b2418' }); tx.textContent = BON[cell.bonus] || cell.bonus; g.appendChild(tx);
+        g.appendChild(sv('circle', { cx: xy[0], cy: xy[1], r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
+        var tx = sv('text', { x: xy[0], y: xy[1] + 4.5, 'text-anchor': 'middle', 'font-size': (BON[cell.bonus] || cell.bonus).length > 3 ? 11.5 : 14, 'font-weight': 700, fill: '#2b2418' }); tx.textContent = BON[cell.bonus] || cell.bonus; g.appendChild(tx);
       }
       if (lit[k]) { g.setAttribute('class', 'wh-hex wh-legal'); g.setAttribute('data-legal', '1'); }
       if (ghost[k]) g.setAttribute('class', 'wh-hex wh-ghost' + (lit[k] ? ' wh-legal' : ''));
@@ -132,7 +132,7 @@ var WHR = (function () {
           g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.2 }));
           g.appendChild(sv('image', { href: u2, x: cx - 12, y: cy - 12, width: 24, height: 24, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
         }
-        if (/^enc/.test(b.type)) { var t = sv('text', { x: cx, y: cy + 23, 'text-anchor': 'middle', 'font-size': 8.5, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+        if (/^enc/.test(b.type)) { var t = sv('text', { x: cx, y: cy + 25, 'text-anchor': 'middle', 'font-size': 12, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
       }
       s.appendChild(g);
     });
@@ -185,7 +185,7 @@ var WHR = (function () {
   function hand(G, seat, P) {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);
-    if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand'));
+    if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
     p.hand.forEach(function (id) {
       var c = card(id, { G: G, seat: seat, tag: 'button' }); c.type = 'button';
       if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }

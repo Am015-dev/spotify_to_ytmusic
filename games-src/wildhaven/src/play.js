@@ -58,12 +58,13 @@ var WHP = (function () {
       if (U.act && !P.acts[U.act]) U.act = null;
       if (!U.act) { P.prompt = 'Pick an action card'; P.sub = 'Its slot number is its strength.'; }
       else {
-        var mine = actsM.filter(function (m) { return m.a === U.act; }), maxX = Math.max.apply(null, mine.map(function (m) { return m.x || 0; }));
-        U.x = Math.max(0, Math.min(U.x || 0, maxX));
+        var mine = actsM.filter(function (m) { return m.a === U.act; }), xs = mine.map(function (m) { return m.x || 0; }), maxX = Math.max.apply(null, xs), minX = Math.min.apply(null, xs);
+        U.x = Math.max(minX, Math.min(U.x || 0, maxX));
         var n = p.slots.indexOf(U.act) + 1 + U.x, mv = { t: 'act', a: U.act, x: U.x };
         P.selAct = U.act; P.prompt = WHR.actName(U.act) + ' at strength ' + n;
         P.sub = strengthLine(U.act, n);
-        if (maxX > 0) P.xstep = { x: U.x, max: maxX };
+        if (maxX > minX) P.xstep = { x: U.x, max: maxX, min: minX };
+        if (minX > 0) P.sub += ' (needs ' + minX + ' X-token' + (minX > 1 ? 's' : '') + ')';
         P.primary = { label: 'Use ' + WHR.actName(U.act) + ' (' + n + ')', fn: function () { act(mv); } };
         var xt = L.filter(function (m) { return m.t === 'xtok' && m.a === U.act; })[0];
         if (xt) P.alt.push({ label: 'Skip: +1 X-token', fn: function () { act(xt); } });
@@ -159,7 +160,7 @@ var WHP = (function () {
     ctl.innerHTML = '';
     if (P.xstep) {
       var xs = el('div', 'wh-xstep'); xs.appendChild(el('span', '', 'X-tokens: ' + P.xstep.x));
-      var mi = el('button', 'wh-xb', '-'); mi.type = 'button'; mi.setAttribute('aria-label', 'One X-token less'); mi.disabled = P.xstep.x <= 0; mi.onclick = function () { U.x--; render(); };
+      var mi = el('button', 'wh-xb', '-'); mi.type = 'button'; mi.setAttribute('aria-label', 'One X-token less'); mi.disabled = P.xstep.x <= P.xstep.min; mi.onclick = function () { U.x--; render(); };
       var pl = el('button', 'wh-xb', '+'); pl.type = 'button'; pl.setAttribute('aria-label', 'One X-token more'); pl.disabled = P.xstep.x >= P.xstep.max; pl.onclick = function () { U.x++; sfx('tap'); render(); };
       xs.appendChild(mi); xs.appendChild(pl); ctl.appendChild(xs);
     }

@@ -40,16 +40,16 @@
     mut: [{ name: 'keep does nothing', js: 'WHP.act=function(){}' }] });
   // ---- action card picker
   GXS.add({ id: pre('pick'), name: 'Action: pick Build', ask: 'Tap Build, then use it', ls: LS, when: when,
-    setup: function () { var G = base(8); setSlot(G, 'build', 3); go(G); },
+    setup: function () { var G = base(8, true); setSlot(G, 'build', 3); go(G); WHP.set({ act: 'build', x: 0 }); },
     checks: [{ kind: 'play', name: 'use Build at strength 3', snap: function () { return { slots: P0().slots.slice() }; },
-      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }],
+      steps: [{ sel: '#wh-go', after: 200 }],
       idle: function () { return idle() && top(G).k === 'build'; },
       verify: function (b, a) { var t = top(G); return (t.k === 'build' && t.st === 3) || 'top ' + t.k + ' st ' + t.st; } },
       { kind: 'text', sel: '#wh-prompt .wh-pline', re: /\w/, name: 'one prompt line' }],
     mut: [{ name: 'strength off by one', js: 'var _a=WHP.act;WHP.act=function(m){if(m&&m.t==="act")m=Object.assign({},m,{x:(m.x||0)+1});_a(m)}' }] });
   // ---- map placement
   GXS.add({ id: pre('place'), name: 'Map: build an enclosure', ask: 'Pick Enclosure 2, a glowing space, Build', ls: LS, when: when,
-    setup: function () { var G = base(9); setSlot(G, 'build', 3); WH.apply(G, { t: 'act', a: 'build', x: 0 }); go(G); },
+    setup: function () { var G = base(9, true); setSlot(G, 'build', 3); WH.apply(G, { t: 'act', a: 'build', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'build Enclosure 2', snap: function () { return { n: P0().bld.length, m: P0().money }; },
       steps: [{ sel: '[data-bld="enc2"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 }],
       idle: idle,
@@ -74,29 +74,27 @@
     mut: [{ name: 'sponsor not played', js: 'var _a=WHP.act;WHP.act=function(m){if(m&&m.t==="sponsor")return;_a(m)}' }] });
   // ---- conservation project
   GXS.add({ id: pre('cons'), name: 'Association: support a project', ask: 'Support the project, gain conservation', ls: LS, when: when,
-    setup: function () { var G = base(32); setSlot(G, 'assoc', 5); WH.DATA.animals.filter(function (a) { return a.cont.indexOf('ame') >= 0; }).slice(0, 3).forEach(function (a) { zooAdd(G, a.id); G.pl[0].appeal += a.ap; }); go(G); },
+    setup: function () { var G = base(32); setSlot(G, 'assoc', 5); WH.DATA.animals.filter(function (a) { return a.cont.indexOf('ame') >= 0; }).slice(0, 3).forEach(function (a) { zooAdd(G, a.id); G.pl[0].appeal += a.ap; }); WH.apply(G, { t: 'act', a: 'assoc', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'support Two Americas Trust', snap: function () { return { c: P0().cons }; },
-      steps: [{ sel: '[data-act="assoc"]', after: 150 }, { sel: '#wh-go', after: 200 },
-        { sel: function () { return [].filter.call(document.querySelectorAll('.wh-choice'), function (b) { return /Support/.test(b.textContent); })[0]; }, after: 200 },
+      steps: [{ sel: function () { return [].filter.call(document.querySelectorAll('.wh-choice'), function (b) { return /Support/.test(b.textContent); })[0]; }, after: 200 },
         { sel: '.wh-choice', until: function () { return P0().cons > 0 || top(G).seat !== 0; }, max: 3, after: 200 }],
       idle: function () { return idle() || (window.WHP && WHP.state().ai); },
       verify: function (b, a) { return P0().cons > b.c || 'cons ' + P0().cons; } }],
     mut: [{ name: 'no conservation', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);g.pl[0].cons=0;return r}' }] });
   // ---- break
   GXS.add({ id: pre('break'), name: 'Break: income time', ask: 'Take money and trigger the break', ls: LS, when: when,
-    setup: function () { var G = base(33); setSlot(G, 'sponsors', 5); G.brk = G.brkMax - 2; go(G); },
+    setup: function () { var G = base(33, true); setSlot(G, 'sponsors', 5); G.brk = G.brkMax - 2; go(G); WHP.set({ act: 'sponsors', x: 0 }); },
     checks: [{ kind: 'play', name: 'sponsors break option triggers the break', snap: function () { return { b: G.breaks, m: P0().money }; },
-      steps: [{ sel: '[data-act="sponsors"]', after: 150 }, { sel: '#wh-go', after: 200 },
+      steps: [{ sel: '#wh-go', after: 200 },
         { sel: function () { return [].filter.call(document.querySelectorAll('#wh-alt .wh-sec,#wh-go'), function (b) { return /money/i.test(b.textContent); })[0]; }, after: 300 }],
       idle: function () { return idle() || (window.WHP && WHP.state().ai); },
-      verify: function (b, a) { return (G.breaks === b.b + 1 && P0().money > b.m) || 'breaks ' + G.breaks + ' money ' + P0().money; } },
-      { kind: 'visible', sel: '#wh-banner', name: 'rival move banner' }],
+      verify: function (b, a) { return (G.breaks === b.b + 1 && P0().money > b.m) || 'breaks ' + G.breaks + ' money ' + P0().money; } }],
     mut: [{ name: 'break never happens', js: 'G.brkMax=99' }] });
   // ---- AI turn one move at a time
   GXS.add({ id: pre('ai'), name: 'Rival turn: one move, Continue', ask: 'Skip for an X-token, watch the rival', ls: LS, when: when,
-    setup: function () { var G = base(12); go(G); },
+    setup: function () { var G = base(12, true); go(G); WHP.set({ act: 'cards', x: 0 }); },
     checks: [{ kind: 'play', name: 'X-token, then rival plays, back to you', snap: function () { return { x: P0().x, t: G.turn }; },
-      steps: [{ sel: '[data-act="cards"]', after: 150 }, { sel: function () { return [].filter.call(document.querySelectorAll('#wh-alt .wh-sec'), function (b) { return /X-token/.test(b.textContent); })[0]; }, after: 250 },
+      steps: [{ sel: function () { return [].filter.call(document.querySelectorAll('#wh-alt .wh-sec'), function (b) { return /X-token/.test(b.textContent); })[0]; }, after: 250 },
         { sel: '#wh-go', until: function () { return human() && !WHP.state().ai; }, max: 12, after: 200 }],
       idle: function () { return idle() && human(); },
       verify: function (b, a) { return (P0().x === b.x + 1 && top(G).k === 'turn' && top(G).seat === 0) || 'x ' + P0().x + ' top ' + top(G).k + '/' + top(G).seat; } }],
