@@ -22,7 +22,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | id | name | picture | source |
 |---|---|---|---|
 | k_strike | Strike | dk-tapsword | games/doorkick-dungeon/cards/tapsword.webp |
-| k_guard | Guard | dk-wallshield | games/doorkick-dungeon/cards/wallshield.webp |
+| k_guard | Guard | dk-amazon | games/doorkick-dungeon/cards/amazon.webp |
 | k_bash | Shield Bash | dk-wall | games/doorkick-dungeon/cards/wall.webp |
 | k_cleave | Cleave | dk-halberd | games/doorkick-dungeon/cards/halberd.webp |
 | k_heavy | Hammerfall | dk-shinhammer | games/doorkick-dungeon/cards/shinhammer.webp |
@@ -44,7 +44,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | k_fire | Inner Fire | dk-blazing | games/doorkick-dungeon/cards/blazing.webp |
 | k_upper | Uppercut | dk-stubby | games/doorkick-dungeon/cards/stubby.webp |
 | k_whirl | Whirlwind | dk-buzzsaw | games/doorkick-dungeon/cards/buzzsaw.webp |
-| k_sentinel | Sentinel | dk-amazon | games/doorkick-dungeon/cards/amazon.webp |
+| k_sentinel | Sentinel | dk-wallshield | games/doorkick-dungeon/cards/wallshield.webp |
 | k_rampage | Rampage | dk-stompy | games/doorkick-dungeon/cards/stompy.webp |
 | k_disarm | Disarm | dk-hexrust | games/doorkick-dungeon/cards/hexrust.webp |
 | k_wind | Second Wind | dk-sandwich | games/doorkick-dungeon/cards/sandwich.webp |
@@ -56,7 +56,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | k_jugg | Juggernaut | dk-dwarf | games/doorkick-dungeon/cards/dwarf.webp |
 | k_offer | Offering | dk-favor | games/doorkick-dungeon/cards/favor.webp |
 | k_pact | Burning Pact | dk-wildfire | games/doorkick-dungeon/cards/wildfire.webp |
-| k_arms | Armaments | dk-jerkin | games/doorkick-dungeon/cards/jerkin.webp |
+| k_arms | Armaments | dk-l8 | games/doorkick-dungeon/cards/l8.webp |
 | k_limit | Limit Break | dk-genius | games/doorkick-dungeon/cards/genius.webp |
 | r_strike | Arrow | dk-longbow | games/doorkick-dungeon/cards/longbow.webp |
 | r_dodge | Dodge | dk-flipflops | games/doorkick-dungeon/cards/flipflops.webp |
@@ -145,7 +145,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | t_sheath | Hidden Sheath | sa-thief-artisan | games/sands-of-qamar/media/thief-artisan.webp |
 | t_flow | Flow State | dk-hexsex | games/doorkick-dungeon/cards/hexsex.webp |
 | t_whet | Whetstone | dk-l7 | games/doorkick-dungeon/cards/l7.webp |
-| t_evis | Eviscerate | dk-l8 | games/doorkick-dungeon/cards/l8.webp |
+| t_evis | Eviscerate | dk-double | games/doorkick-dungeon/cards/double.webp |
 | t_plan | Plan Ahead | dk-title | games/doorkick-dungeon/cards/title.webp |
 | t_cloak | Cloak and Dagger | dk-hexcls | games/doorkick-dungeon/cards/hexcls.webp |
 | t_ambush | Ambush | dk-loophole | games/doorkick-dungeon/cards/loophole.webp |
@@ -178,7 +178,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | n_blind | Blind | sa-item-carpet | games/sands-of-qamar/media/item-carpet.webp |
 | n_mindblast | Mind Blast | sa-good-fakir | games/sands-of-qamar/media/good-fakir.webp |
 | n_map | Secret Map | sa-good-pottery | games/sands-of-qamar/media/good-pottery.webp |
-| n_purge | Purge | dk-hexrotten | games/doorkick-dungeon/cards/hexrotten.webp |
+| n_purge | Purge | dk-water | games/doorkick-dungeon/cards/water.webp |
 | n_dark | Dark Pact | dk-hexsex | games/doorkick-dungeon/cards/hexsex.webp |
 | n_bravado | Bravado | sa-item-gem7 | games/sands-of-qamar/media/item-gem7.webp |
 | shiv | Shiv | dk-shiv | games/doorkick-dungeon/cards/shiv.webp |
@@ -188,7 +188,7 @@ Fight = Cellar Rat portrait, Elite = Furious Flame, Rest = lantern, Shop = Sands
 | doubt | Doubt | dk-hexcrisis | games/doorkick-dungeon/cards/hexcrisis.webp |
 | regret | Regret | dk-sour | games/doorkick-dungeon/cards/sour.webp |
 | clumsy | Clumsy | dk-kneecaps | games/doorkick-dungeon/cards/kneecaps.webp |
-| injury | Old Injury | dk-hexrotten | games/doorkick-dungeon/cards/hexrotten.webp |
+| injury | Old Injury | dk-hexid | games/doorkick-dungeon/cards/hexid.webp |
 
 ## Enemies (incl. elites and bosses)
 | id | name | picture | source |

@@ -28,7 +28,7 @@ var ED_DATA = (function () {
   var C = [
     // ---- Vowknight
     ['k_strike', 'Strike', 'K', 'atk', 1, 's', 'dmg 6', 'dmg 9', 'dk-tapsword'],
-    ['k_guard', 'Guard', 'K', 'skl', 1, 's', 'blk 5', 'blk 8', 'dk-wallshield'],
+    ['k_guard', 'Guard', 'K', 'skl', 1, 's', 'blk 5', 'blk 8', 'dk-amazon'],
     ['k_bash', 'Shield Bash', 'K', 'atk', 2, 's', 'dmg 8;ap exposed 2', 'dmg 10;ap exposed 3', 'dk-wall'],
     ['k_cleave', 'Cleave', 'K', 'atk', 1, 'c', 'aoe 8', 'aoe 11', 'dk-halberd'],
     ['k_heavy', 'Hammerfall', 'K', 'atk', 2, 'c', 'dmg 14', 'dmg 18', 'dk-shinhammer'],
@@ -50,7 +50,7 @@ var ED_DATA = (function () {
     ['k_fire', 'Inner Fire', 'K', 'pow', 1, 'u', 'me might 2', 'me might 3', 'dk-blazing'],
     ['k_upper', 'Uppercut', 'K', 'atk', 2, 'u', 'dmg 13;ap dazed 1;ap exposed 1', 'dmg 13;ap dazed 2;ap exposed 2', 'dk-stubby'],
     ['k_whirl', 'Whirlwind', 'K', 'atk', 2, 'u', 'aoe 5x3', 'aoe 7x3', 'dk-buzzsaw'],
-    ['k_sentinel', 'Sentinel', 'K', 'skl', 1, 'u', 'blk 5;en 1', 'blk 8;en 1', 'dk-amazon'],
+    ['k_sentinel', 'Sentinel', 'K', 'skl', 1, 'u', 'blk 5;en 1', 'blk 8;en 1', 'dk-wallshield'],
     ['k_rampage', 'Rampage', 'K', 'atk', 1, 'u', 'dmg 8;grow 5', 'dmg 8;grow 8', 'dk-stompy'],
     ['k_disarm', 'Disarm', 'K', 'skl', 1, 'u', 'ap might -2;x', 'ap might -3;x', 'dk-hexrust'],
     ['k_wind', 'Second Wind', 'K', 'skl', 1, 'u', 'heal 6;x', 'heal 9;x', 'dk-sandwich'],
@@ -62,7 +62,7 @@ var ED_DATA = (function () {
     ['k_jugg', 'Juggernaut', 'K', 'pow', 2, 'r', 'me jugg 5', 'me jugg 7', 'dk-dwarf'],
     ['k_offer', 'Offering', 'K', 'skl', 0, 'r', 'ether;lose 6;en 2;draw 3;x', 'ether;lose 6;en 2;draw 5;x', 'dk-favor'],
     ['k_pact', 'Burning Pact', 'K', 'skl', 1, 'u', 'exh 1;draw 2', 'exh 1;draw 3', 'dk-wildfire'],
-    ['k_arms', 'Armaments', 'K', 'skl', 1, 'c', 'blk 5;up 1', 'blk 7;up 1', 'dk-jerkin'],
+    ['k_arms', 'Armaments', 'K', 'skl', 1, 'c', 'blk 5;up 1', 'blk 7;up 1', 'dk-l8'],
     ['k_limit', 'Limit Break', 'K', 'skl', 1, 'r', 'dblmight;x', 'dblmight', 'dk-genius'],
     // ---- Ranger
     ['r_strike', 'Arrow', 'R', 'atk', 1, 's', 'dmg 6', 'dmg 9', 'dk-longbow'],
@@ -154,7 +154,7 @@ var ED_DATA = (function () {
     ['t_sheath', 'Hidden Sheath', 'T', 'pow', 1, 'u', 'me quiver 1', 'me quiver 2', 'sa-thief-artisan'],
     ['t_flow', 'Flow State', 'T', 'pow', 1, 'u', 'me flow 1', '+cost 0', 'dk-hexsex'],
     ['t_whet', 'Whetstone', 'T', 'pow', 1, 'u', 'me edge 2', 'me edge 3', 'dk-l7'],
-    ['t_evis', 'Eviscerate', 'T', 'atk', 3, 'u', 'dmg 7x3', 'dmg 9x3', 'dk-l8'],
+    ['t_evis', 'Eviscerate', 'T', 'atk', 3, 'u', 'dmg 7x3', 'dmg 9x3', 'dk-double'],
     ['t_plan', 'Plan Ahead', 'T', 'skl', 1, 'u', 'ret;en 1;draw 1', 'ret;en 1;draw 2', 'dk-title'],
     ['t_cloak', 'Cloak and Dagger', 'T', 'skl', 1, 'u', 'blk 6;add shiv 1', 'blk 6;add shiv 2', 'dk-hexcls'],
     ['t_ambush', 'Ambush', 'T', 'atk', 1, 'u', 'dmg 6;bonus dazed 6', 'dmg 8;bonus dazed 8', 'dk-loophole'],
@@ -188,7 +188,7 @@ var ED_DATA = (function () {
     ['n_blind', 'Blind', 'N', 'skl', 0, 'c', 'ap dazed 2', 'apa dazed 2', 'sa-item-carpet'],
     ['n_mindblast', 'Mind Blast', 'N', 'atk', 2, 'r', 'dmgdeck', '+cost 1', 'sa-good-fakir'],
     ['n_map', 'Secret Map', 'N', 'skl', 0, 'u', 'inn;draw 1;en 1;x', 'inn;draw 2;en 1;x', 'sa-good-pottery'],
-    ['n_purge', 'Purge', 'N', 'skl', 0, 'u', 'exh 1;x', 'exh 2;x', 'dk-hexrotten'],
+    ['n_purge', 'Purge', 'N', 'skl', 0, 'u', 'exh 1;x', 'exh 2;x', 'dk-water'],
     ['n_dark', 'Dark Pact', 'N', 'skl', 1, 'r', 'inn;exh 1;en 2;x', 'inn;exh 1;en 3;x', 'dk-hexsex'],
     ['n_bravado', 'Bravado', 'N', 'pow', 0, 'u', 'me spikes 2', 'me spikes 3', 'sa-item-gem7'],
     // ---- tokens, statuses, curses
@@ -199,7 +199,7 @@ var ED_DATA = (function () {
     ['doubt', 'Doubt', 'X', 'cur', 0, 't', 'unplay;doubt', 'unplay;doubt', 'dk-hexcrisis'],
     ['regret', 'Regret', 'X', 'cur', 0, 't', 'unplay', 'unplay', 'dk-sour'],
     ['clumsy', 'Clumsy', 'X', 'cur', 0, 't', 'unplay;ether', 'unplay;ether', 'dk-kneecaps'],
-    ['injury', 'Old Injury', 'X', 'cur', 0, 't', 'unplay', 'unplay', 'dk-hexrotten']
+    ['injury', 'Old Injury', 'X', 'cur', 0, 't', 'unplay', 'unplay', 'dk-hexid']
   ];
   var CARDS = {};
   C.forEach(function (c) { CARDS[c[0]] = { id: c[0], name: c[1], hero: c[2], type: c[3], cost: c[4], rar: c[5], ops: c[6], up: c[7], art: c[8] }; });
