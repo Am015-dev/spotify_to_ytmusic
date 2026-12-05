@@ -14,21 +14,102 @@ var WHP = (function () {
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function seatName(s) { return (G.seats[s] && G.seats[s].name) || (s === H ? 'You' : 'Rival'); }
   function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
-  var STATS = ['appeal', 'cons', 'money', 'rep', 'x'], SNAME = { appeal: 'appeal', cons: 'conservation', money: 'money', rep: 'reputation', x: 'X-token' };
-  function snap(g, s) { var p = g.pl[s], o = {}; STATS.forEach(function (k) { o[k] = p[k]; }); o.hand = p.hand.length; return o; }
-  function diffText(a, b) {
+  var STATS = ['appeal', 'cons', 'money', 'rep', 'x'];
+  // plain labels for diff numbers: [singular, plural]
+  var LAB = { appeal: ['appeal', 'appeal'], cons: ['conservation', 'conservation'], rep: ['reputation', 'reputation'], x: ['X-token', 'X-tokens'],
+    hand: ['card', 'cards'], wFree: ['helper free', 'helpers free'], partners: ['partner zoo', 'partner zoos'], unis: ['university', 'universities'], money: ['money', 'money'] };
+  // named map bonus kinds (engine bonus codes) for "covers bonus: ..."
+  var BONL = { m5: '5 money', m10: '10 money', x: 'X-token', x3: '3 X-tokens', card: 'card', card3: '3 cards', rep: 'reputation', rep2: '2 reputation',
+    worker: 'helper', cp: 'conservation', cp1: 'conservation', upgrade: 'upgrade', inc3: 'income', enc3: 'free enclosure', mult: 'double token', uni: 'university', zoo: 'partner zoo' };
+  function snap(g, s) {
+    var p = g.pl[s], o = {}; STATS.forEach(function (k) { o[k] = p[k]; });
+    o.hand = p.hand.length; o.wFree = p.wFree; o.partners = p.partners.length; o.unis = p.unis.length; o.brk = g.brk;
+    o.got = Object.keys(p.got || {}).filter(function (k) { return p.got[k]; });
+    return o;
+  }
+  function sgn(n) { return (n > 0 ? '+' : '') + n; }
+  // "+2 appeal, -1 money": only the keys that changed, numbers from before/after snapshots
+  function diffText(a, b, keys) {
     var out = [];
-    STATS.forEach(function (k) { var d = b[k] - a[k]; if (d) out.push((d > 0 ? '+' : '') + d + ' ' + SNAME[k]); });
-    var dh = b.hand - a.hand; if (dh > 0) out.push('+' + dh + ' card' + (dh > 1 ? 's' : ''));
+    (keys || STATS).forEach(function (k) { var d = b[k] - a[k]; if (d) out.push(sgn(d) + ' ' + LAB[k][Math.abs(d) === 1 ? 0 : 1]); });
     return out.join(', ');
   }
-  // exact preview: run the move on a copy of the game and compare the human's numbers
-  function preview(mv) {
-    try { var g = WH.clone(G), s = WH.toMove(G), a = snap(g, s); WH.apply(g, mv); return diffText(a, snap(g, s)); } catch (e) { return ''; }
+  // exact preview: run the move on a copy of the game and read the human's numbers from the copy (max 2 lines)
+  function previewLines(mv) {
+    try {
+      var s = WH.toMove(G), g = WH.clone(G), a = snap(G, s), L0 = g.log.length, pe = g.pend[g.pend.length - 1] || {};
+      WH.apply(g, mv);
+      var b = snap(g, s), dm = b.money - a.money, out = [], p = g.pl[s], nw = g.log.slice(L0).filter(function (e) { return e.seat === s; });
+      var nx = g.pend[g.pend.length - 1] || {};
+      var folders = 'folders in reach 1-' + WH.folderMax(p);
+      switch (mv.t) {
+        case 'build': {
+          var I = WH.MAP.info(p.map), bon = [];
+          b.got.forEach(function (k) { if (a.got.indexOf(k) < 0) bon.push(BONL[I.cells[k].bonus] || I.cells[k].bonus); });
+          out.push('Covers ' + mv.cells.length + (mv.cells.length === 1 ? ' space' : ' spaces') + ', money ' + sgn(dm) + ' (left ' + b.money + ')');
+          var ex = diffText(a, b, ['appeal', 'cons', 'rep', 'x']);
+          out.push((bon.length ? 'covers bonus: ' + bon.join(', ') : 'no map bonus covered') + (ex ? ' - ' + ex : ''));
+          break;
+        }
+        case 'animal': {
+          out.push((diffText(a, b, ['appeal', 'cons', 'rep']) || 'no points gained') + ', money left ' + b.money);
+          var ab = nw.filter(function (e) { return !/^plays|^paid/.test(e.what) && !/^[+-]?\d+ (appeal|conservation|reputation|money)/.test(e.what); }).map(function (e) { return e.what; });
+          if (ab.length) out.push('ability: ' + ab.join(', '));
+          break;
+        }
+        case 'task': {
+          var rew = nx.k === 'leftTok' ? ', reward ' + sgn(nx.cp) + ' ' + LAB.cons[1] + ' ' + sgn(nx.rp) + ' ' + LAB.rep[1] : '';
+          out.push(WHR.describe(G, mv) + ': ' + (diffText(a, b, ['appeal', 'cons', 'rep', 'partners', 'unis']) || 'no points') + rew);
+          out.push('helpers used ' + (a.wFree - b.wFree) + ', money ' + sgn(dm) + ' (left ' + b.money + ')');
+          break;
+        }
+        case 'donate': {
+          out.push('Donation costs ' + (-dm) + ' money: ' + (diffText(a, b, ['cons']) || 'no conservation'));
+          out.push('money left ' + b.money);
+          break;
+        }
+        case 'sponsor': {
+          var sp = WH.CARD[mv.c] || {};
+          out.push('Now: ' + (diffText(a, b, ['appeal', 'cons', 'rep', 'x']) || 'no points now'));
+          out.push('level ' + sp.lvl + ', money ' + sgn(dm) + ' (left ' + b.money + ')');
+          break;
+        }
+        case 'sbreak': {
+          out.push('Money ' + sgn(dm) + ' (left ' + b.money + ')');
+          out.push(g.brkMax ? 'break moves ' + sgn(b.brk - a.brk) + ' to ' + b.brk + '/' + g.brkMax : 'no break track in solo');
+          break;
+        }
+        case 'draw': {
+          var dn = b.hand - a.hand;
+          out.push('Draws ' + dn + ' card' + (dn === 1 ? '' : 's') + ', hand ' + b.hand + (pe.drop ? ', then discard ' + pe.drop : ''));
+          out.push(folders);
+          break;
+        }
+        case 'pick': {
+          out.push('Then take up to ' + pe.draw + ' card' + (pe.draw === 1 ? '' : 's') + ' from the deck or display' + (pe.drop ? ', discard ' + pe.drop : ''));
+          out.push(folders);
+          break;
+        }
+        case 'snap': {
+          out.push('Kept ' + WHR.nm(G.disp[mv.i]) + ' from the display, hand ' + b.hand);
+          out.push(folders);
+          break;
+        }
+        default: return [];
+      }
+      return out.filter(function (x) { return x; });
+    } catch (err) { return []; }
   }
-  function strengthLine(a, n) {
-    return { animals: 'Play animals into your enclosures', build: 'Build, total size up to ' + n, cards: 'Draw new cards (more with higher strength)',
-      assoc: 'One association task worth up to ' + n, sponsors: 'Play a sponsor up to level ' + n + ', or take money' }[a] || '';
+  function preview(mv) { return previewLines(mv).join(' · '); }
+  // one line: what the chosen action can do at its current strength (engine tables, no guesses)
+  function strengthLine(a, n, side) {
+    var k = Math.min(Math.max(n, 1), 5) - 1, t;
+    if (a === 'animals') return 'Up to ' + WH.API.ANIM_TBL[side][k] + ' animal(s) into your enclosures';
+    if (a === 'build') return 'Build spaces up to size ' + n;
+    if (a === 'cards') { t = WH.API.CARDS_TBL[side][k]; return side === 2 ? 'Take up to ' + t[0] + ' card(s) from the display or deck, then discard ' + t[1] : 'Draw ' + t[0] + ' card(s), then discard ' + t[1]; }
+    if (a === 'assoc') return 'Tasks worth up to ' + n + ' in total';
+    if (a === 'sponsors') return 'Play a sponsor up to level ' + (side === 2 ? n + 1 : n) + ', or take money';
+    return '';
   }
 
   // ------------------------------------------------------------------ plan: what the current decision lights up
@@ -62,7 +143,7 @@ var WHP = (function () {
         U.x = Math.max(minX, Math.min(U.x || 0, maxX));
         var n = p.slots.indexOf(U.act) + 1 + U.x, mv = { t: 'act', a: U.act, x: U.x };
         P.selAct = U.act; P.prompt = WHR.actName(U.act) + ' at strength ' + n;
-        P.sub = strengthLine(U.act, n);
+        P.sub = strengthLine(U.act, n, p.up[U.act] && !p.upNext[U.act] ? 2 : 1);
         if (maxX > minX) P.xstep = { x: U.x, max: maxX, min: minX };
         if (minX > 0) P.sub += ' (needs ' + minX + ' X-token' + (minX > 1 ? 's' : '') + ')';
         P.primary = { label: 'Use ' + WHR.actName(U.act) + ' (' + n + ')', fn: function () { act(mv); } };
@@ -108,8 +189,14 @@ var WHP = (function () {
       if (U.mv && U.mv.t === 'sponsor') { P.ghost = U.mv.cells || []; P.step = 2; P.prompt = 'Play this sponsor?'; P.primary = { label: 'Play ' + WHR.nm(U.mv.c), fn: function () { act(U.mv); } }; }
       else P.prompt = U.card ? 'Tap a glowing space' : (sm.length ? 'Pick a sponsor card' : 'No sponsor you can play');
     } else if (k === 'cards') {
-      by(function (m) { return m.t === 'draw'; }).forEach(function (m) { use(m); P.primary = { label: 'Draw from the deck', fn: function () { act(m); } }; });
-      by(function (m) { return m.t === 'snap'; }).forEach(function (m) { use(m); P.disp[m.i] = function () { act(m); }; });
+      // draw (side I) / pick (side II): one primary button, previewed; snap: tap a lit display card, then confirm
+      by(function (m) { return m.t === 'draw' || m.t === 'pick'; }).forEach(function (m) { use(m); P.primary = { label: m.t === 'draw' ? 'Draw from the deck' : 'Take cards', fn: function () { act(m); } }; P.preview = previewLines(m); });
+      by(function (m) { return m.t === 'snap'; }).forEach(function (m) { use(m); P.disp[m.i] = function () { setMv(m); }; });
+      if (U.mv && U.mv.t === 'snap') {
+        var cm = L.filter(function (m) { return same(m, U.mv); })[0];
+        if (cm) { P.primary = { label: 'Take ' + WHR.nm(G.disp[cm.i]), fn: function () { act(cm); } }; P.selDisp = cm.i; P.preview = previewLines(cm); }
+        else U.mv = null;
+      }
       P.showDisp = by(function (m) { return m.t === 'snap'; }).length > 0;
       P.prompt = P.showDisp ? 'Take a lit card or draw' : 'Draw new cards';
     } else if (/^(drop|handLimit|sell|pouch)$/.test(k)) {
@@ -130,9 +217,9 @@ var WHP = (function () {
       P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
       if (k === 'assoc') P.sub = 'Workers free: ' + p.wFree;
     }
-    L.forEach(function (m) { if (used.indexOf(m) < 0) P.alt.push({ label: WHR.describe(G, m), fn: function () { act(m); } }); });
+    L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
     if (!P.primary && L.length === 1 && used.indexOf(L[0]) < 0) { var only = L[0]; P.primary = { label: WHR.describe(G, only), fn: function () { act(only); } }; P.alt = []; }
-    if (P.primary && U.mv) P.preview = preview(U.mv);
+    if (P.primary && U.mv) P.preview = previewLines(U.mv);
     else if (P.primary && k === 'turn' && U.act) P.preview = '';
     return P;
   }
@@ -155,7 +242,7 @@ var WHP = (function () {
     var pr = $('#wh-prompt'); pr.innerHTML = '';
     pr.appendChild(el('b', 'wh-pline', P.prompt || ''));
     if (P.sub) pr.appendChild(el('span', 'wh-psub', P.sub));
-    if (P.preview) pr.appendChild(el('span', 'wh-prev', P.preview));
+    if (P.preview && P.preview.length) { var pv = el('div', 'wh-prev'); P.preview.slice(0, 2).forEach(function (t) { var ln = el('span', '', t); ln.style.display = 'block'; pv.appendChild(ln); }); pr.appendChild(pv); }
     var ctl = $('#wh-ctl'); if (!ctl) { ctl = el('div'); ctl.id = 'wh-ctl'; $('#wh-go').parentNode.insertBefore(ctl, $('#wh-go')); }
     ctl.innerHTML = '';
     if (P.xstep) {
