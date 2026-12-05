@@ -23,7 +23,9 @@ var WHR = (function () {
     card: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#f6efdc" stroke="#2b2418" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#2b2418" stroke-width="1.4"/></svg>',
     sci: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="#e9f4ff" stroke="#2b5a8a" stroke-width="1.6"/></svg>',
     info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#2b2418"/><path d="M12 10.5v6M12 7.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>'
+    lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.6"/><path d="M12 6.5l5.5 6h-3.5v5h-4v-5H6.5z" fill="#2b2418"/></svg>',
+    inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
   function picIcon(k) {
@@ -66,7 +68,7 @@ var WHR = (function () {
       (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
     }
     if (!o.mini) e.appendChild(row);
-    if (!o.mini && c.text) e.appendChild(el('div', 'wh-ctext', c.text));
+    if (!o.mini && c.text) { var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
     var gain = el('div', 'wh-gain');
     if (c.ap) { var g1 = el('span', 'wh-g wh-g-ap'); g1.appendChild(ic('appeal')); g1.appendChild(document.createTextNode('+' + c.ap)); gain.appendChild(g1); }
     if (c.cp) { var g2 = el('span', 'wh-g wh-g-cp'); g2.appendChild(ic('cons')); g2.appendChild(document.createTextNode('+' + c.cp)); gain.appendChild(g2); }
@@ -76,13 +78,57 @@ var WHR = (function () {
     return e;
   }
   function safe(f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } }
+  // shrink the effect text until it fits its box (12px floor); if it still does not fit, add a "More" button that opens the zoom
+  function fitText(card, tb, id) {
+    var run = function () {
+      if (!tb.isConnected) return;
+      var max = parseFloat(getComputedStyle(tb).fontSize) || 12, size = Math.max(max, 12), tries = 0;
+      tb.style.fontSize = size + 'px';
+      if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;
+      while (tb.scrollHeight > tb.clientHeight + 1 && size > 12 && tries++ < 12) { size = Math.max(12, size - 0.5); tb.style.fontSize = size + 'px'; }
+      if (tb.scrollHeight > tb.clientHeight + 1) {
+        tb.style.paddingBottom = '34px';
+        var more = el('button', 'wh-more', 'More'); more.type = 'button'; more.setAttribute('data-zoom', id);
+        more.setAttribute('aria-label', 'Read all of ' + nm(id)); card.appendChild(more);
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else run();
+  }
 
   // ------------------------------------------------------------------ hex map
   var HW = 40, HH = 46;   // pointy hex: width, height
   function hexPts(cx, cy) { var p = [], r = HH / 2; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
   function center(r, c) { return [HW / 2 + c * HW + (r & 1 ? HW / 2 : 0), HH / 2 + r * HH * 0.75]; }
   var BCOL = { kiosk: '#d9783b', pavilion: '#c55a8c', enc1: '#a77b4a', enc2: '#a77b4a', enc3: '#a77b4a', enc4: '#a77b4a', enc5: '#a77b4a', petting: '#d1a33a', reptile: '#4f8a5b', aviary: '#4d7fb3' };
-  var BON = { x: 'X', m5: '+5', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', upgrade: 'up', inc3: 'inc' };
+  // bonus kind -> icon key in IC, plain name, one-line effect, optional number shown next to the icon
+  var BON = { x: 'x', m5: 'money', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', cp1: 'cons', upgrade: 'up', inc3: 'inc' };
+  var BONN = { x: 'X-token', m5: 'Money', card: 'Card', rep: 'Reputation', worker: 'Helper', cp: 'Conservation', cp1: 'Conservation', upgrade: 'Upgrade', inc3: 'Income' };
+  var BONX = { x: 'Take 1 X-token.', m5: 'Gain 5 money.', card: 'Take 1 card from the deck or from the display in reach.', rep: 'Gain 1 reputation.', worker: 'Wake 1 more helper for Association tasks.', cp: 'Gain 1 conservation.', upgrade: 'Upgrade one of your action cards.', inc3: 'Adds income at the break. No bonus now.' };
+  var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
+  var BONORDER = ['x', 'm5', 'card', 'rep', 'worker'];
+  // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
+  function bonusG(kind, cx, cy) {
+    var key = BON[kind] || 'x', num = BONNUM[kind], g = sv('g', { class: 'wh-bon' });
+    var t = sv('title', {}); t.textContent = BONN[kind] || kind; g.appendChild(t);
+    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
+    var sz = num ? 14 : 18, ix = num ? cx - 12 : cx - sz / 2, iy = cy - sz / 2;
+    var holder = sv('g', {});
+    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + ix + '" y="' + iy + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24">');
+    while (holder.firstChild) g.appendChild(holder.firstChild);
+    if (num) { var tx = sv('text', { x: cx + 2.5, y: cy + 3.5, 'font-size': num.length > 1 ? 8.5 : 10, 'font-weight': 800, fill: '#2b2418' }); tx.textContent = num; g.appendChild(tx); }
+    return g;
+  }
+  // legend rows for the Rules book (s2): one icon + one plain line per bonus kind
+  function bonusLegend() {
+    var box = el('div', 'wh-legend');
+    BONORDER.forEach(function (k) {
+      var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 30 30', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
+      s.appendChild(bonusG(k, 15, 15)); row.appendChild(s);
+      var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONN[k] + ': ')); tx.appendChild(document.createTextNode(BONX[k])); row.appendChild(tx);
+      box.appendChild(row);
+    });
+    return box;
+  }
   function map(G, seat, P) {
     P = P || {};
     var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
@@ -104,10 +150,7 @@ var WHR = (function () {
       if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
       if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
       if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
-      if (bi == null && cell.bonus && !(p.got && p.got[k])) {
-        g.appendChild(sv('circle', { cx: xy[0], cy: xy[1], r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
-        var tx = sv('text', { x: xy[0], y: xy[1] + 4.5, 'text-anchor': 'middle', 'font-size': (BON[cell.bonus] || cell.bonus).length > 3 ? 11.5 : 14, 'font-weight': 700, fill: '#2b2418' }); tx.textContent = BON[cell.bonus] || cell.bonus; g.appendChild(tx);
-      }
+      if (bi == null && cell.bonus && !(p.got && p.got[k])) g.appendChild(bonusG(cell.bonus, xy[0], xy[1]));
       if (lit[k]) { g.setAttribute('class', 'wh-hex wh-legal'); g.setAttribute('data-legal', '1'); }
       if (ghost[k]) g.setAttribute('class', 'wh-hex wh-ghost' + (lit[k] ? ' wh-legal' : ''));
       if (changed[k]) g.setAttribute('class', g.getAttribute('class') + ' wh-changed');
