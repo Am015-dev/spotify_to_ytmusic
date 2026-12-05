@@ -1,0 +1,25 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"ed-board-phone.json",
+"ed-end-phone.json",
+"ed-event-phone.json",
+"ed-hand-phone.json",
+"ed-help-phone.json",
+"ed-intent-phone.json",
+"ed-map-phone.json",
+"ed-over-phone.json",
+"ed-play-phone.json",
+"ed-preview-phone.json",
+"ed-relic-phone.json",
+"ed-reward-phone.json",
+"ed-shop-phone.json",
+"ed-win-phone.json",
+"ed-zoom-phone.json",
+"menu-phone.json",
+"story-scene-phone.json"
+]
+}
+}

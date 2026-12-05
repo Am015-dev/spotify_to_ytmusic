@@ -1,5 +1,26 @@
 [
  {
+  "date": "2026-12-05",
+  "game": "eternal-decks",
+  "title": "New game: Eternal Decks",
+  "items": [
+   "A roguelike deckbuilder: build a deck from 8 cards and climb a map of fights",
+   "Keep one card forever when a run ends",
+   "4 heroes, 164 cards, 47 foes, 3 acts, Ascension 1-10"
+  ],
+  "check": "Start a run and win the first fight",
+  "scn": [
+   "ed-board",
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-12-01",
   "game": "wickdeep",
   "title": "Wickdeep: painted title and results",

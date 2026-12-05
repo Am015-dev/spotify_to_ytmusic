@@ -43,3 +43,6 @@ SOFTWARE.
 - Pixel font Silkscreen (SIL OFL 1.1), `wickdeep/art/OFL-silkscreen.txt`.
 - Ability-card art glyphs (`wickdeep/src/ui7.js`, 68 icons): icons made by Lorc, available on https://game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Credited in the game's Rules window.
 - Title and result backdrops (`wickdeep/art/wd-*.webp`): the owner's own Doorkick Dungeon art (`games/doorkick-dungeon/media`), resized; not third-party.
+
+## Eternal Decks art
+- No third-party art. Every picture is the owner's own shelf art reused (Doorkick Dungeon cards/media, Sands of Qamar media, Shipwreck Isle media), copied by `eternal-decks/tools-art.py`; list in `eternal-decks/ART-MAP.md`. Music: Doorkick Dungeon tracks. Fonts: the shared shell faces (Cinzel, Alegreya Sans, SIL OFL 1.1).

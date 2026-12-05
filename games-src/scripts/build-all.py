@@ -45,10 +45,12 @@ GAMES = {
     "wildmark":         ("wildmark",             "python3 build.py", "wildmark.html"),
     "vinegrave":        ("vinegrave",            "python3 build.py", "vinegrave.html"),
     "gloamwar":         ("gloamwar",             "python3 build.py", "gloamwar.html"),
+    "eternal-decks":    ("eternal-decks",        "python3 build.py", "eternal-decks.html"),
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
 SWEEPS = {
+    "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
     "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js"]),
     "cauldron-fair":    ("cauldron-fair",       ["sweep.js", "rotate-test.js"]),
     "crown-city-smash": ("kot",                 ["rules-test.js", "sweep.js"]),
