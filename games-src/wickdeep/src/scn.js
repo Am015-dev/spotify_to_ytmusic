@@ -49,7 +49,7 @@
       { kind: 'visible', sel: '.townp', name: 'town panel' }, { kind: 'visible', sel: '.tq', name: 'a personal quest' }] });
   GXS.add({ id: 'wd-result', name: 'Result screen', ask: 'Can you read the rewards?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; showResult(); return calm(); },
-    checks: [{ kind: 'visible', sel: '#rs .rsrow', name: 'hero rewards' }, { kind: 'visible', sel: '#rsnext', name: 'Continue' }] });
+    checks: [{ kind: 'visible', sel: '#rs .rsrow, #gxse .gxse-card', name: 'hero rewards or the star card (a loss)' }, { kind: 'visible', sel: '#rsnext, #gxse .gxse-go', name: 'Continue / Try again' }] });
   // fixall states: two cards picked, first keyword tip, title, rules glossary
   GXS.add({ id: 'wd-picked', name: 'Two cards picked', ask: 'After picking 2 cards, do art and board stay big?', seed: 5, when: booted,
     setup: function () { fresh(1); var f = G.figs[0]; UI.sel[f.id] = f.hand.slice(0, 2); WDUI.refresh(); return calm(); },
@@ -93,4 +93,28 @@
   GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,
     setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .sout .sdlg', name: 'outro' }, { kind: 'visible', sel: '#rs .schoice .btn', name: 'choice' }] });
+
+  // ---- scenario end on the shared stage card (shell/gx-stage-end.js): stars, XP/gold, campaign strip, Next scenario
+  var jWait = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var e = document.querySelector(sel); if ((e && GXS.vis(e)) || Date.now() - t0 > 9000) { clearInterval(k); r(); } }, 100); }); };
+  // play scenario id with the helper AI until the end, then force the outcome and the heroes' state (exhausted / secret goal), then the game's own result flow
+  var jEnd = function (id, won, exh, goals, prep) { return function () { fresh(id, null, 3); if (prep) prep(); var n = 0; while (!G.done && n++ < 6000) { WD.apply(G, WDAI.choose(G)); G.ev = []; }
+    G.done.won = won; G.done.res.forEach(function (r, i) { r.exh = !!exh; r.goal = UI.goals && UI.goals[i]; if (goals) r.goal = Object.keys(WDD.GOAL_BY).filter(function (k) { return WDD.GOAL_BY[k].test(r); })[0] || r.goal; else r.goal = null; });
+    UI.view = null; showResult(); if (won) { var b = document.getElementById('rsnext'); if (b) b.click(); } return jWait('#gxse .gxse-acts'); }; };
+  var jChk = function (stars, go, more) { return [{ kind: 'visible', sel: '#gxse .gxse-card', name: 'star card' },
+    { kind: 'eq', name: 'lit stars = stars saved', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return stars; } },
+    { kind: 'text', sel: '#gxse .gxse-go', re: go, name: 'primary button' },
+    { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary'; } },
+    { kind: 'fn', name: 'strip marks this scenario', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
+    { kind: 'fn', name: 'card fits the screen', fn: function () { var r = document.querySelector('#gxse .gxse-card').getBoundingClientRect(); return (r.top >= -2 && r.bottom <= innerHeight + 2) || 'card cut off'; } }].concat(more || []); };
+  GXS.add({ id: 'wd-jend-win1', name: 'Scenario won, 1 star (a hero exhausted)', ask: 'One star, how to earn the rest, big Next scenario?', seed: 3, when: booted, group: 'Journey', setup: jEnd(1, true, true, false),
+    checks: jChk(1, /next scenario/i, [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next scenario opens its briefing', state: function () { return !!document.querySelector('#camp:not([hidden]) #enterbtn'); }, expect: function (a, b) { return (!a && b) || 'no briefing'; } }]) });
+  GXS.add({ id: 'wd-jend-win3', name: 'Scenario won, 3 stars', ask: 'All 3 stars lit with XP and gold?', seed: 3, when: booted, group: 'Journey', setup: jEnd(1, true, false, true), checks: jChk(3, /next scenario/i) });
+  GXS.add({ id: 'wd-jend-lose', name: 'Scenario lost', ask: 'Try again big, with a tip?', seed: 3, when: booted, group: 'Journey', setup: jEnd(1, false, true, false),
+    checks: jChk(0, /try again/i, [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'tip' }]) });
+  GXS.add({ id: 'wd-jend-last', name: 'Last scenario won: campaign complete', ask: 'Does it say the campaign is complete?', seed: 3, when: booted, group: 'Journey',
+    setup: jEnd(21, true, false, false, function () { for (var i = 1; i <= 22; i++) if (i !== 21) CAMP.done[i] = true; CAMP.unlocked = Object.keys(WDD.SCEN).map(Number); }),
+    checks: jChk(2, /replay for more stars/i, [{ kind: 'text', sel: '#gxse .gxse-lock', re: /wick is lit/i, name: 'campaign complete line' }]) });
+  GXS.add({ id: 'wd-jbrief', name: 'Briefing lists the 3 stars', ask: 'Do you know the stars before you enter?', seed: 2, when: booted, group: 'Journey',
+    setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; CAMP.stars = { 2: 1 }; showBrief(2); return calm(); },
+    checks: [{ kind: 'eq', name: '3 stars listed', a: function () { return document.querySelectorAll('#camp .wd-stars li').length; }, b: function () { return 3; } }, { kind: 'eq', name: 'best star lit', a: function () { return document.querySelectorAll('#camp .wd-stars li.on').length; }, b: function () { return 1; } }] });
 })();

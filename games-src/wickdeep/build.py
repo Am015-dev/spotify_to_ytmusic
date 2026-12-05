@@ -21,10 +21,10 @@ fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'imp
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
        'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'),
-       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'town.js': os.path.join(S, 'town.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
 # painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
 pics = ':root{' + ''.join("--wd-%s:url(data:image/webp;base64,%s);" % (n, b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
-css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css')) + '\n' + pics + rd(os.path.join(S, 'style.css'))
+css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css', 'gx-stage-end.css')) + '\n' + pics + rd(os.path.join(S, 'style.css'))
 fonts = ''.join("@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (n, w, b64(p)) for n, w, p in (
     ('Silkscreen', 700, os.path.join(D, 'art', 'silkscreen-700.woff2')), ('Silkscreen', 400, os.path.join(D, 'art', 'silkscreen-400.woff2')),
     ('Alegreya Sans', 400, SH('fonts/alegreya-sans-400.woff2')), ('Alegreya Sans', 700, SH('fonts/alegreya-sans-700.woff2'))))
