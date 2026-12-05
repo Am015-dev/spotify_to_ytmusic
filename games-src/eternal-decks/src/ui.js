@@ -632,11 +632,33 @@
     $('#s-leave').onclick = function () { ED.leaveShop(R); drain(); render(); };
   }
   // ---------- event
+  // one line of consequences per event option, from the same ops the engine runs (good in green, bad in red)
+  function evConseq(ops) {
+    var out = [], up = 0;
+    String(ops || '').split(';').filter(Boolean).forEach(function (x) {
+      var p = x.trim().split(' '), k = p[0], a = p[1], n = +a;
+      if (k === 'gold') out.push(n > 0 ? ['g', '+' + n + ' gold'] : ['b', n + ' gold']);
+      else if (k === 'hp') out.push(n > 0 ? ['g', 'Heal ' + n] : ['b', 'Lose ' + (-n) + ' HP']);
+      else if (k === 'maxhp') out.push(['g', '+' + n + ' Max HP']);
+      else if (k === 'relic') out.push(['g', 'Gain a relic']);
+      else if (k === 'card') out.push(['g', a === 'rare' ? 'Gain a rare card' : 'Gain a random card']);
+      else if (k === 'curse') out.push(['b', 'Curse: ' + (D.CARDS[a] ? D.CARDS[a].name : a)]);
+      else if (k === 'uncurse') out.push(['g', 'Remove a curse']);
+      else if (k === 'potion') out.push(['g', 'Gain a potion']);
+      else if (k === 'gamble') out.push(['n', 'Coin flip: win or lose ' + n + ' gold']);
+      else if (k === 'remove') out.push(['g', 'Remove a card']);
+      else if (k === 'dupe') out.push(['g', 'Copy a card']);
+      else if (k === 'upgrade') up++;
+    });
+    if (up) out.unshift(['g', up > 1 ? 'Upgrade ' + up + ' cards' : 'Upgrade a card']);
+    if (!out.length) out.push(['n', 'Nothing happens']);
+    return out.map(function (o) { return '<span class="cq ' + o[0] + '">' + esc(o[1]) + '</span>'; }).join('<span class="cq n"> &middot; </span>');
+  }
   function eventScr() {
     var R = U.R, ev = D.EVENTS.filter(function (e) { return e.id === R.event; })[0], c = D.CAST[ev.who];
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:24px;color:#ffe2a0">' + esc(ev.title) + '</div><div class="evart" style="background-image:' + img(ev.art) + '"></div>' +
+    $('#main').innerHTML = '<div class="scr" id="event"><div class="center"><div class="evart big" style="background-image:' + img(ev.art) + '"><div class="evtitle h1">' + esc(ev.title) + '</div></div>' +
       '<div class="who"><div class="pic" style="background-image:' + img(c.art) + ';width:64px;height:64px"></div><div class="say">' + esc(ev.text) + '</div></div>' +
-      ev.opts.map(function (o, i) { var ok = !o.need || R.gold >= o.need; return '<button class="btn opt' + (ok ? '' : '') + '" data-o="' + i + '"' + (ok ? '' : ' disabled') + '>' + esc(o.t) + '</button>'; }).join('') + '</div></div>';
+      ev.opts.map(function (o, i) { var ok = !o.need || R.gold >= o.need; return '<button class="btn opt evopt" data-o="' + i + '"' + (ok ? '' : ' disabled') + '><span class="ot">' + esc(o.t) + '</span><span class="oc">' + (ok ? evConseq(o.ops) : '<span class="cq b">Needs ' + o.need + ' gold</span>') + '</span></button>'; }).join('') + '</div></div>';
     $$('[data-o]').forEach(function (e) { e.onclick = function () { ED.eventOpt(R, +e.dataset.o); drain(); render(); }; });
   }
   function pickScr() {

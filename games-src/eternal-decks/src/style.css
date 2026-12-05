@@ -295,3 +295,12 @@ body.fast .card, body.fast .bar i { transition: none; }
   .card.mini { --cw: 130px; --ch: 186px; width: 130px; height: 186px; }
   #title #b-start { width: 520px; }
 }
+
+/* look2 event: big picture with the title on it, options with their consequences in one line */
+.evart.big { position: relative; width: min(94vw, 460px); aspect-ratio: 16 / 10; border: 3px solid #8a6a3c; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.evart.big .evtitle { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 8px; font-size: 24px; color: #ffe2a0; text-align: center; background: linear-gradient(transparent, rgba(10,7,5,.9)); border-radius: 0 0 10px 10px; text-shadow: 0 1px 3px #000; }
+.btn.evopt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 16px; min-height: 60px; }
+.evopt .ot { font-family: var(--fh); font-size: 17px; color: #ffe9b8; }
+.evopt .oc { font-size: 14px; font-weight: 700; }
+.cq.g { color: #9be37f; } .cq.b { color: #ff9b8f; } .cq.n { color: var(--ink2); }
+@media (min-width: 1000px) { .evart.big { width: min(60vw, 640px); max-height: 46vh; } .evart.big .evtitle { font-size: 30px; } .evopt .ot { font-size: 19px; } .evopt .oc { font-size: 16px; } .btn.evopt { width: min(60vw, 640px); } #event .who { max-width: 640px; } }
