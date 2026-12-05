@@ -251,7 +251,7 @@ function renderDice(ms) {
 }
 function renderActs(acts) {
   var a = $('#acts'); a.innerHTML = '';
-  acts.forEach(function (x) { var ic = x.ic || ACT_ICON[x.key]; var b = mk('button', 'act' + (x.cls ? ' ' + x.cls : ''), '<b>' + (ic ? '<span class="ai">' + ico(ic, 'currentColor', 20) + '</span>' : '') + x.t + '</b>' + (x.s ? '<small>' + x.s + '</small>' : '')); b.type = 'button'; if (x.id) b.id = x.id; if (x.dis) b.disabled = true; b.dataset.key = x.key || ''; b.onclick = function () { if (!tutOk({ type: 'tap', what: 'act', key: x.key })) return; sfx('tap'); x.f(); }; a.appendChild(b); });
+  acts.forEach(function (x) { var b = mk('button', 'act' + (x.cls ? ' ' + x.cls : ''), '<b>' + x.t + '</b>' + (x.s ? '<small>' + x.s + '</small>' : '')); b.type = 'button'; if (x.id) b.id = x.id; if (x.dis) b.disabled = true; b.dataset.key = x.key || ''; b.onclick = function () { if (!tutOk({ type: 'tap', what: 'act', key: x.key })) return; sfx('tap'); x.f(); }; a.appendChild(b); });
 }
 /* iPhone Safari: keep the visible viewport and the real safe-area insets on <html> (the shell's own values can double count the toolbar) */
 var _probe;
