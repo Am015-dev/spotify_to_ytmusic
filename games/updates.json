@@ -1,5 +1,47 @@
 [
  {
+  "date": "2026-12-05",
+  "game": "eternal-decks",
+  "title": "Eternal Decks: full rules, every rule taught",
+  "items": [
+   "A roguelike deckbuilder: build a deck from 8 cards and climb a map of fights",
+   "Keep one card forever when a run ends",
+   "4 heroes, 164 cards, 47 foes, 3 acts, Ascension 1-10",
+   "Ember Mage is sturdier and its coal adds Focus",
+   "Gentler Ascension steps",
+   "PC map shows your hero, relics and a room legend",
+   "Potions: 3 slots, drink or throw",
+   "Cards that let you pick a card to discard, exhaust or upgrade",
+   "Boss relic choice, opening blessing, Innate, Retain, Ethereal",
+   "Each of 31 rules is explained beside its target the first time it matters"
+  ],
+  "check": "Start a run and watch the bubbles",
+  "scn": [
+   "ed-board",
+   null,
+   null,
+   "ed-map",
+   null,
+   null,
+   "ed-coach",
+   null,
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-12-01",
   "game": "wickdeep",
   "title": "Wickdeep: painted title and results",

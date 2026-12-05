@@ -2,6 +2,14 @@
 
 Older notes (everything from "Nightrun TIMING" down, and all shelf-wide history) moved to games-src/HANDOFF-ARCHIVE.md on 21 Oct 2026. Nothing was deleted.
 
+## Eternal Decks (new, 5 Dec 2026): original roguelike deckbuilder, live at /eternal-decks/
+
+- Source `games-src/eternal-decks/` (DESIGN.md, CHECK.md, ART-MAP.md, HOURS.md). Slug `eternal-decks`, shelf id `eternal`. All art reused from Doorkick/Sands/Shipwreck (`tools-art.py`).
+- Done: 164 cards, 47 enemies, 32 relics, 16 events, 4 heroes, 3 acts + bosses, shop/rest/upgrades, Eternal vault, Ascension 1-10, 22 achievements, 9 story chapters, scripted first fight.
+- Owner said it did not play like the real game and did not teach the rules: added potions, card picks, Innate/Retain/Ethereal, boss relic choice, opening blessing, exhaust pile, upgrade preview, shared stage card (gx-stage-end), and a coach that teaches all 31 rules in play (`node teach-walk.js` 31/31, RULES-CHECKLIST.md).
+- Checks: `node rules-test.js` (957 pass), `node sim.js 24` (balance), `node blind.js [pc]`, `node hours.js 3` (47.5 h average to completion), monkey 3x1000 taps clean, sheets in `proof/m1/`.
+- Next: Mage A10 17% win in sim (top tier; tune m_ cards or TUNE in engine.js); PC map has empty sides; no shared shell/gx-stage-end exists, the run-end stage card is game-local; record visual baselines once the owner approves.
+
 ## New games: pick only from the top ranked board games (owner, 7 Nov 2026: "I want top board games from now on")
 
 - Suggest and build new shelf games only from the current top of the overall board game rankings, not niche picks. Owner chooses from the list.

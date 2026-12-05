@@ -6,10 +6,10 @@ rd = lambda p: open(p, encoding='utf-8').read()
 SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': os.path.join(SH, 'shell.js'), 'gx-kit.js': os.path.join(SH, 'gx-kit.js'),
        'gx-viewport.js': os.path.join(SH, 'gx-viewport.js'), 'gx-help.js': os.path.join(SH, 'gx-help.js'), 'gx-tutor.js': os.path.join(SH, 'gx-tutor.js'),
        'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
-       'icons.js': os.path.join(S, 'icons.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
+       'icons.js': os.path.join(S, 'icons.js'), 'names.js': os.path.join(S, 'names.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
-       'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
+       'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'dice.js': os.path.join(S, 'dice.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'),
        'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
@@ -22,10 +22,14 @@ def art(f):  # shared painted art from Shipwreck Isle (games/shipwreck-isle/medi
 skin = re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'skin.css')))
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
 menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
-h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n</style>\n</head>', 1)
+h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
-body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;</script>\n<script src="icons.js"></script>' % json.dumps(gwimg), 1)
+cardimg = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, 'cards', f), 'rb').read()).decode() for f in sorted(os.listdir(os.path.join(GA, 'cards'))) if f.endswith('.webp')}   # card pictures, one copy each
+cardart = json.load(open(os.path.join(D, 'card-art.json'), encoding='utf-8'))
+cardart = {cid: os.path.splitext(os.path.basename(p))[0] for cid, p in cardart.items()}   # card id -> picture stem
+assert all(s in cardimg for s in cardart.values()), 'card picture missing: run tools/card-art.py'
+body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;var CARDIMG=%s;var CARDART=%s;</script>\n<script src="icons.js"></script>' % (json.dumps(gwimg), json.dumps(cardimg), json.dumps(cardart)), 1)
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     js = rd(p)

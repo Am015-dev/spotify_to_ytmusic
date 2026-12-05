@@ -140,7 +140,7 @@ function lsnLeave(){if(!window.__lessons)return;window.__lessons=0;clearTimeout(
     const odt=doTake;doTake=function(m,seat){if(lsnLive()&&seat===0)LSN.n++;return odt.apply(this,arguments)};
     lessons.forEach(s=>{s.moves=()=>LSN.n});
     addEventListener('gxst',e=>{if(e.detail&&e.detail.type==='close')lsnLeave()});
-    GXST.init({game:'sunglaze',scenarios:lessons,keepClear:['.bf-table','.bf-me','[data-bf="menu"]','[data-gx="rulesd"]'],
+    GXST.init({game:'sunglaze',scenarios:lessons,keepClear:['.bf-table','.bf-row','.bf-floor > *','[data-bf="menu"]','[data-gx="rulesd"]'],
       settled:()=>{if(!G||BF.busy||BF.q.length)return false;if(G.over){if(!BF.resHide&&bfQ('.bf-ov')){BF.resHide=true;bfDraw()}return true}return sideToAct()===0}});
   };
   setTimeout(go,300);

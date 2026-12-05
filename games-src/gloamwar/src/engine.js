@@ -79,6 +79,7 @@ function attackedNations(G, a, why) { natsIn(a).forEach(function (n) { wake(G, n
 function vpOf(G, side) { var v = 0; REGIONS.forEach(function (r) { if (!VP[r.set] || !r.nat) return; if (natSide(r.nat) !== side && G.ctl[r.id] === side) v += VP[r.set]; }); return v; }
 function capture(G, rid, side) {
   if (!isSettle(rid) || controller(G, rid) === side) return;
+  G.stats['k' + side] = (G.stats['k' + side] || 0) + 1;   // settlements taken (chapter stars)
   var own = ownerSide(rid); if (own === side) delete G.ctl[rid]; else { G.ctl[rid] = side; var n = REG[rid].nat; wake(G, n, 'lost ' + REG[rid].n); polStep(G, n, 1, 'capture'); }
   log(G, side, (side === 'D' ? 'Dawn' : 'Gloam') + ' takes ' + REG[rid].n + (VP[REG[rid].set] ? ' (+' + VP[REG[rid].set] + ' VP)' : ''), 'capture');
   ev(G, { k: 'capture', rid: rid, s: side });
@@ -117,10 +118,10 @@ function rollDice(G) {
   G.dice.D = []; G.dice.G = []; G.used = { D: [], G: [] };
   var fd = G.flags.forceDice && G.turn === 1 ? G.flags.forceDice : null;
   for (var i = 0; i < nd; i++) G.dice.D.push(fd ? fd.D[i % fd.D.length] : FACES.D[d6(G) - 1]);
-  for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') G.hb.g++; else G.dice.G.push(f); }
+  var gz = 0; for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') { G.hb.g++; gz++; } else G.dice.G.push(f); }
   G.dice.D.forEach(function () { G.used.D.push(false); }); G.dice.G.forEach(function () { G.used.G.push(false); });
   log(G, null, 'Dice: Dawn ' + G.dice.D.join('') + ' · Gloam ' + G.dice.G.join('') + ' · hunt ' + G.hb.g, 'dice');
-  ev(G, { k: 'roll' }); G.act = 'D'; nextActor(G, true);
+  ev(G, { k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: gz }); G.act = 'D'; nextActor(G, true);
 }
 function left(G, s) { return G.used[s].filter(function (u) { return !u; }).length; }
 function nextActor(G, first) {
@@ -131,7 +132,7 @@ function nextActor(G, first) {
   G.act = a;
 }
 function endActions(G) {
-  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Bearers linger on the Ashen Road: +1 taint', 'taint'); if (checkRingWin(G)) return; }
+  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Bearers linger on the Ashen Road: +1 danger', 'taint'); if (checkRingWin(G)) return; }
   tableEndOfTurn(G);
   if (typeof campCheck === 'function' && G.scn && campCheck(G)) return;
   if (checkMilitary(G)) return;
@@ -155,7 +156,7 @@ function declareTargets(G) {
 function dawnHold(G, rid) { var s = REG[rid].set; return (s === 'city' || s === 'strong') && ownerSide(rid) === 'D' && controller(G, rid) === 'D'; }
 function declare(G, to) {
   G.F.loc = to; G.F.prog = 0; G.F.declared = true; log(G, 'D', 'The Company is declared at ' + REG[to].n, 'company');
-  if (dawnHold(G, to)) { wake(G, REG[to].nat, 'the Company arrives'); if (G.F.taint > 0) { G.F.taint--; log(G, 'D', 'Rest in ' + REG[to].n + ': taint -1', 'heal'); } }
+  if (dawnHold(G, to)) { wake(G, REG[to].nat, 'the Company arrives'); if (G.F.taint > 0) { G.F.taint--; log(G, 'D', 'Rest in ' + REG[to].n + ': danger -1', 'heal'); } }
   ev(G, { k: 'company', rid: to });
 }
 function enterRoad(G) {
@@ -209,13 +210,13 @@ function resolveTile(G, t, why, hits) {
   if (dmg >= 2 && g === 'darian' && !G.flags.turn.darian) { dmg--; G.flags.turn.darian = 1; }
   dmg = tableHuntMods(G, t, dmg);
   ev(G, { k: 'tile', t: t, dmg: dmg, why: why });
-  log(G, 'G', 'Hunt tile: ' + tileName(t) + (dmg !== 0 ? ' (' + (dmg > 0 ? dmg + ' taint' : 'heal ' + (-dmg)) + ')' : ''), 'tile');
+  log(G, 'G', 'Hunt tile: ' + tileName(t) + (dmg !== 0 ? ' (' + (dmg > 0 ? dmg + ' danger' : 'heal ' + (-dmg)) + ')' : ''), 'tile');
   var step = why === 'road' && !t.stop;
   if (dmg < 0) { G.F.taint = Math.max(0, G.F.taint + dmg); dmg = 0; }
   G.pend = { h: 'damage', side: 'D', d: { dmg: dmg, reveal: reveal, step: step, why: why, back: G.pend } };
   if (dmg === 0) finishDamage(G);
 }
-function tileName(t) { if (t.sp) return HUNT_SPECIAL[t.sp].n; return (t.v === 'eye' ? 'the Gaze' : t.v === 'die' ? 'a die' : String(t.v)) + (t.r ? ' + reveal' : ''); }
+function tileName(t) { if (t.sp) return HUNT_SPECIAL[t.sp].n; return (t.v === 'eye' ? 'the Hunt' : t.v === 'die' ? 'a die' : String(t.v)) + (t.r ? ' + reveal' : ''); }
 function killChar(G, c, why) {
   var was = G.C[c]; G.C[c] = 'dead'; log(G, CHARS[c].side || 'D', CHARS[c].n + ' falls' + (why ? ' (' + why + ')' : ''), 'death'); ev(G, { k: 'death', c: c, rid: was });
   if (was === 'F') fixGuide(G);
@@ -225,7 +226,7 @@ function absorb(G, c) {
 }
 function finishDamage(G) {
   var p = G.pend.d; G.pend = p.back || null;
-  if (p.dmg > 0) { G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' taint (' + G.F.taint + '/12)', 'taint'); }
+  if (p.dmg > 0) { G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' danger (' + G.F.taint + '/12)', 'taint'); }
   if (checkRingWin(G)) return;
   if (p.step) { G.F.road++; log(G, 'D', 'Ashen Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
   if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Company is revealed', 'reveal'); }
@@ -266,7 +267,7 @@ function charTargets(G, c) {
 }
 function riderOK(G, rid) { return !anyAt(G, rid, 'D') && !(REG[rid].set === 'strong' && controller(G, rid) === 'D' && !(inAt(G, rid) && armyAt(G, rid, 'G'))); }   // never into a Dawn army's region (one army object per region)
 function evictLone(G, rid, side) {   // an army entering a region removes lone enemy leaders (Gloamriders) standing there
-  var a = G.A[rid]; if (!a) return; for (var n in a) if (natSide(n) !== side && a[n][0] + a[n][1] === 0 && a[n][2] > 0) { if (natSide(n) === 'G') G.R[n][2] += a[n][2]; else G.dead[n][2] += a[n][2]; log(G, side, 'Lone ' + (n === 'pt' ? 'Gloamriders flee' : 'leaders fall') + ' at ' + REG[rid].n, 'rider'); delete a[n]; }
+  var a = G.A[rid]; if (!a) return; for (var n in a) if (natSide(n) !== side && a[n][0] + a[n][1] === 0 && a[n][2] > 0) { if (natSide(n) === 'G') G.R[n][2] += a[n][2]; else G.dead[n][2] += a[n][2]; log(G, side, 'Lone ' + (n === 'pt' ? 'Shade Riders flee' : 'captains fall') + ' at ' + REG[rid].n, 'rider'); delete a[n]; }
 }
 
 // ---------------------------------------------------------------- recruiting
@@ -287,7 +288,7 @@ function recruit(G, rid, k, nat) {
   if (ki < 2 || n !== 'pt') evictLone(G, rid, natSide(n)); else if (armyAt(G, rid, 'D')) return false;
   G.R[n][ki]--; var where = besieged(G, rid) && controller(G, rid) === natSide(n) && !armyAt(G, rid, natSide(n)) ? 'IN' : 'A';
   addUnits(G, where, rid, n, ki === 0 ? 1 : 0, ki === 1 ? 1 : 0, ki === 2 ? 1 : 0);
-  log(G, natSide(n), NATIONS[n].short + ' ' + ['regular', 'elite', n === 'pt' ? 'Gloamrider' : 'leader'][ki] + ' joins at ' + REG[rid].n, 'recruit');
+  log(G, natSide(n), NATIONS[n].short + ' ' + ['regular', 'elite', n === 'pt' ? 'Shade Rider' : 'leader'][ki] + ' joins at ' + REG[rid].n, 'recruit');
   ev(G, { k: 'recruit', rid: rid, nat: n, u: k }); return true;
 }
 
@@ -497,7 +498,7 @@ function performPend(G, mv) {
 function moveChar(G, c, to) { var from = G.C[c]; G.C[c] = to; if ((CHARS[c].side || 'D') === 'D') activateByChar(G, c, to); log(G, CHARS[c].side || 'D', CHARS[c].short + ' goes to ' + REG[to].n, 'charmove'); ev(G, { k: 'charmove', cs: [c], from: from, to: to }); }
 function moveRider(G, from, to) {
   G.A[from].pt[2]--; addUnits(G, 'A', to, 'pt', 0, 0, 1); clean(G, from);
-  ev(G, { k: 'rider', from: from, to: to }); log(G, 'G', 'A Gloamrider flies to ' + REG[to].n, 'rider');
+  ev(G, { k: 'rider', from: from, to: to }); log(G, 'G', 'A Shade Rider flies to ' + REG[to].n, 'rider');
 }
 function moveArmy(G, s, from, to, u) {
   evictLone(G, to, s); var a = G.A[from], dst = G.A[to] || (G.A[to] = {});
@@ -520,7 +521,7 @@ function checkInvariants(G) {
   var tot = {}; NAT_ORDER.forEach(function (n) { tot[n] = [G.R[n][0] + G.dead[n][0], G.R[n][1] + G.dead[n][1], G.R[n][2] + G.dead[n][2]]; });
   ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { if (!REG[r]) bad.push('bad region ' + r); var a = G[k][r]; if (units(a) > 10) bad.push('stack>10 ' + r); if (k === 'IN' && units(a) > 5) bad.push('siege>5 ' + r); for (var n in a) for (var i = 0; i < 3; i++) { if (a[n][i] < 0) bad.push('neg ' + r); tot[n][i] += a[n][i]; } } });
   NAT_ORDER.forEach(function (n) { var s = SETUP, e = [0, 0, 0]; for (var r in s) if (s[r][n]) for (var i = 0; i < 3; i++) e[i] += s[r][n][i]; for (var j = 0; j < 3; j++) { e[j] += REINF[n][j]; if (e[j] !== tot[n][j]) bad.push('count ' + n + j + ' ' + tot[n][j] + '!=' + e[j]); } });
-  if (G.F.taint < 0 || G.F.taint > 12) bad.push('taint ' + G.F.taint);
+  if (G.F.taint < 0 || G.F.taint > 12) bad.push('danger ' + G.F.taint);
   var h = G.hand.D.length + G.hand.G.length + G.disc.length + G.table.D.length + G.table.G.length + G.deck.DC.length + G.deck.DS.length + G.deck.GC.length + G.deck.GS.length;
   for (var pp = G.pend; pp; pp = pp.d && pp.d.back) if (pp.h === 'battle') h += (pp.d.cards.att ? 1 : 0) + (pp.d.cards.def ? 1 : 0);
   if (h !== 96) bad.push('cards ' + h);

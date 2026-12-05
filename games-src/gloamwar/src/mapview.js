@@ -88,8 +88,8 @@ function tokenSvg(G, rid, side, a, garrison) {
     if (garrison) s += '<g class="ico-garrison"><rect x="-30" y="-30" width="60" height="60" rx="5" fill="' + fill + '" stroke="#fff" stroke-width="4"/><path d="M-30,-30 h12 v-9 h12 v9 h12 v-9 h12 v9 h12" fill="none" stroke="#fff" stroke-width="3.5"/></g>';
     else s += '<g class="ico-army"><circle r="' + (r + 6) + '" cy="4" fill="#0d0a07" opacity=".45"/><circle r="' + (r + 5) + '" fill="#e8c36a" stroke="#3a2a10" stroke-width="2"/><circle r="' + r + '" fill="url(#g' + side + ')" stroke="#fff7df" stroke-width="2.5"/></g>';
     s += '<text y="12" pointer-events="none" text-anchor="middle" font-size="40" fill="#fff" stroke="#0d0a07" stroke-width="4" paint-order="stroke"' + NUMF + '>' + u + '</text>';
-    if (el) s += '<g class="ico-elite" transform="translate(-28,-26)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#f2c230" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="#0d0a07"' + NUMF + '>' + el + '</text></g>';
-    if (l - riders > 0) s += '<g class="ico-leader" transform="translate(28,-26)"><path d="' + shieldD(26) + '" fill="#fff" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="' + fill + '"' + NUMF + '>' + (l - riders) + '</text></g>';
+    if (el) s += '<g class="ico-knight" transform="translate(-28,-26)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#f2c230" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="#0d0a07"' + NUMF + '>' + el + '</text></g>';
+    if (l - riders > 0) s += '<g class="ico-captain" transform="translate(28,-26)"><path d="' + shieldD(26) + '" fill="#fff" stroke="#0d0a07" stroke-width="2.5"/><text y="7" text-anchor="middle" font-size="18" fill="' + fill + '"' + NUMF + '>' + (l - riders) + '</text></g>';
   }
   if (riders) s += '<g class="ico-rider" transform="translate(' + (u ? 30 : 0) + ',' + (u ? 24 : 0) + ')"><circle r="' + (u ? 16 : 24) + '" fill="#0d0a07" stroke="#ff4b4b" stroke-width="2.5"/>' + icoPath('wraith', 0, -1, u ? 22 : 34, '#fff') + (riders > 1 ? '<text x="' + (u ? 15 : 22) + '" y="' + (u ? 17 : 24) + '" font-size="17" fill="#fff" stroke="#0d0a07" stroke-width="3" paint-order="stroke"' + NUMF + '>' + riders + '</text>' : '') + '</g>';
   s += '<circle class="tokring" r="42" opacity="0"/></g></g>';
@@ -97,7 +97,7 @@ function tokenSvg(G, rid, side, a, garrison) {
 }
 function charBadges(G, rid, list) {
   var r0 = REG[rid], s = ''; list.forEach(function (c, i) { var d = CHARS[c], g = d.side === 'G', x = r0.x + 48 + (i % 3) * 34, y = (r0.set ? r0.y - 44 : r0.y - 26) - Math.floor(i / 3) * 38;
-    s += '<g class="tok ch" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" r="30"/><g class="tc ' + (g ? 'ico-minion' : 'ico-hero') + '"><path d="' + shieldD(32) + '" fill="' + (g ? '#2a0d0d' : '#f4f1ea') + '" stroke="' + SIDECOL[g ? 'G' : 'D'] + '" stroke-width="3.5"/>' + icoPath(d.icon, 0, -1, 22, g ? '#ff6b6b' : '#1d4fae') + '</g></g>'; });
+    s += '<g class="tok ch" data-rid="' + rid + '" data-tap="c:' + c + '" transform="translate(' + x + ',' + y + ')"><circle class="hit" r="30"/><g class="tc ' + (g ? 'ico-minion' : 'ico-hero') + '"><path d="' + shieldD(32) + '" fill="' + (g ? '#2a0d0d' : '#f4f1ea') + '" stroke="' + SIDECOL[g ? 'G' : 'D'] + '" stroke-width="3.5"/>' + icoPath(d.icon, 0, -1, 22, g ? '#ff6b6b' : '#1d4fae') + '</g></g>'; });
   return s;
 }
 function companySvg(G, viewer) {
@@ -126,7 +126,7 @@ MV.setTarget = function (rid, rel, soft) {
   Object.keys(keep).forEach(function (x) { var e = document.getElementById('rg-' + x); if (e) e.classList.add('rkeep'); });
   map.classList.toggle('dimmed', !!MV.target); map.classList.toggle('soft', !!soft);   // soft: the tap target is a die or button, the map only hints
   if (pu) { pu.setAttribute('d', MV.target ? polyD(REG[MV.target].poly) : ''); }
-  MV.labels();
+  MV.spread(); MV.labels();
 };
 MV.render = function (G, hl, viewer) {
   hl = hl || {}; MV.hl = hl; MV.paint(G);
@@ -154,54 +154,127 @@ MV.render = function (G, hl, viewer) {
   (hl.tokens || []).forEach(function (id) { var e = document.getElementById(id); if (e) { e.classList.add('legal'); var rg = e.querySelector('.tokring'); if (rg) rg.setAttribute('opacity', '1'); } });
   if (hl.selTok) { var e2 = document.getElementById(hl.selTok); if (e2) { e2.classList.add('sel'); var rg2 = e2.querySelector('.tokring'); if (rg2) rg2.setAttribute('opacity', '1'); } }
 };
-// declutter: tokens that would overlap on screen are pushed apart (map units scaled by the token zoom factor); settlement plates stay put as obstacles
+// readability layer (no CSS file edits): hit circles shrink to the token, the hidden ring leaves the box, density classes
+MV.style = function () {
+  if (document.getElementById('mvstyle')) return; var s = document.createElement('style'); s.id = 'mvstyle';
+  s.textContent = '.tok .hit{r:var(--hr,36px)}.tok.ch .hit{r:var(--hrc,18px)}.tok.co .hit{r:var(--hro,33px)}.tok .tokring[opacity="0"]{display:none}' +
+    '.tok.nbdg .ico-elite,.tok.nbdg .ico-leader{display:none}#dyn .tok.fade{opacity:.55}';
+  document.head.appendChild(s);
+};
+// a coach/active region keeps full detail for itself and its neighbours; the rest fades and drops its small badges. No target: badges hide only when zoomed out
+MV.density = function () {
+  var dyn = document.getElementById('dyn'); if (!dyn) return;
+  var act = null; if (MV.target && REG[MV.target]) { act = {}; act[MV.target] = 1; (REG[MV.target].adj || []).forEach(function (a) { act[a] = 1; }); }
+  var small = !act && MV.k0 && MV.k < MV.k0 * 0.97;
+  dyn.querySelectorAll('.tok').forEach(function (g) {
+    var rid = g.getAttribute('data-rid') || (g.getAttribute('data-tap') || '').split(':')[1], inA = !act || g.id === 'company' || !!act[rid];
+    g.classList.toggle('fade', !!act && !inA && !g.classList.contains('legal') && !g.classList.contains('sel')); g.classList.toggle('nbdg', act ? !inA : !!small);
+  });
+};
+MV.vars = function (s) {
+  var m = document.getElementById('map'); if (!m) return; var k = MV.k, ts = Math.min(2, Math.max(1, 15 / (31 * k))) * s, tc = Math.min(2.4, Math.max(1, 14 / (17 * k))) * s;
+  m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', ts.toFixed(3)); m.style.setProperty('--tc', tc.toFixed(3));
+  m.style.setProperty('--hr', (36 * ts).toFixed(1) + 'px'); m.style.setProperty('--hro', (33 * ts).toFixed(1) + 'px'); m.style.setProperty('--hrc', (17 * tc).toFixed(1) + 'px');
+};
+// declutter: visible tokens never overlap more than 25% of the smaller one (boxes measured from the DOM, pushed apart, scaled down <=12% if needed);
+// they stay inside the map (so inside the board when fully zoomed out) and off the zoom buttons
 MV.spread = function () {
-  var dyn = document.getElementById('dyn'), m = document.getElementById('map'); if (!dyn || !m) return;
-  var ts = parseFloat(m.style.getPropertyValue('--ts')) || 1, tc = parseFloat(m.style.getPropertyValue('--tc')) || 1, it = [], fixed = [];
+  var dyn = document.getElementById('dyn'), m = document.getElementById('map'); if (!dyn || !m) return; MV.style(); if (MV.minfix()) { MV.apply(); return; } MV.density();
+  var k = MV.k, it = [], fixed = [], zb = null, ZB = document.getElementById('zoomb');
+  MV.shr = 1; MV.vars(1); var mr = m.getBoundingClientRect(), ts1 = parseFloat(m.style.getPropertyValue('--ts')) || 1;
   dyn.querySelectorAll('.tok').forEach(function (g) {
     var ox = g.getAttribute('data-ox'), oy; if (ox == null) { var mm = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || ''); if (!mm) return; ox = +mm[1]; oy = +mm[2]; g.setAttribute('data-ox', ox); g.setAttribute('data-oy', oy); } else { ox = +ox; oy = +g.getAttribute('data-oy'); }
-    var r = g.classList.contains('ch') ? 17 * tc : g.classList.contains('co') ? 33 * ts : 36 * ts; it.push({ g: g, x: ox, y: oy, x0: ox, y0: oy, r: r });
+    var cm = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || ''), q = g.getBoundingClientRect(); if (!cm || !q.width) return;
+    it.push({ g: g, x: ox, y: oy, x0: ox, y0: oy, hx: q.width / k / 2, hy: q.height / k / 2, cx: (q.left + q.width / 2 - mr.left) / k - +cm[1], cy: (q.top + q.height / 2 - mr.top) / k - +cm[2] });
   });
-  REGIONS.forEach(function (r) { if (r.set) fixed.push({ x: r.x, y: r.y - 6, r: 22 * ts }); });
-  for (var k = 0; k < 14; k++) {
-    var moved = false;
-    for (var i = 0; i < it.length; i++) {
-      var a = it[i];
-      for (var j = i + 1; j < it.length; j++) { var b = it[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, need = a.r + b.r + 4; if (d < need) { var push = (need - d) / 2, ux = dx / d, uy = dy / d; if (d < 0.5) { ux = 1; uy = 0; } a.x -= ux * push; a.y -= uy * push; b.x += ux * push; b.y += uy * push; moved = true; } }
-      fixed.forEach(function (f) { var dx = a.x - f.x, dy = a.y - f.y, d = Math.hypot(dx, dy) || 0.01, need = a.r + f.r + 2; if (d < need) { a.x += dx / d * (need - d); a.y += dy / d * (need - d); moved = true; } });
-      var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = 70 * ts; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
-    }
-    if (!moved) break;
+  REGIONS.forEach(function (r) { if (r.set) fixed.push({ x: r.x, y: r.y - 6, h: 17 * ts1 }); });
+  if (ZB && ZB.getClientRects().length && MV.minK && k <= MV.minK * 1.03) { var z = ZB.getBoundingClientRect(); zb = { l: (z.left - 4 - mr.left) / k, r: (z.right + 4 - mr.left) / k, t: (z.top - 4 - mr.top) / k, b: (z.bottom + 4 - mr.top) / k }; }
+  function frac(a, b, s) { var px = (a.hx + b.hx) * s - Math.abs(b.x + b.cx * s - a.x - a.cx * s), py = (a.hy + b.hy) * s - Math.abs(b.y + b.cy * s - a.y - a.cy * s); return px > 0 && py > 0 ? px * py / (4 * Math.min(a.hx * a.hy, b.hx * b.hy) * s * s) : 0; }
+  function sep(a, b, ax, pen, dir, s) {   // split the push between the two tokens by how much room each has before the map edge
+    var X = ax === 'x', ca = X ? a.x + a.cx * s : a.y + a.cy * s, cb = X ? b.x + b.cx * s : b.y + b.cy * s, ea = (X ? a.hx : a.hy) * s + 3, eb = (X ? b.hx : b.hy) * s + 3, M = X ? MAPW : MAPH, need = pen * 0.85;
+    var ra = Math.max(0, dir > 0 ? ca - ea : M - ea - ca), rb = Math.max(0, dir > 0 ? M - eb - cb : cb - eb), da = Math.min(need / 2, ra), db = Math.min(need - da, rb); da = Math.min(need - db, ra);
+    return { da: da, db: db, dir: dir, ok: da + db >= need - 0.01 };
   }
+  function run(s, noPl) {
+    it.forEach(function (a) { a.x = a.x0; a.y = a.y0; });
+    for (var n = 0; n < 140; n++) {
+      var moved = false;
+      for (var i = 0; i < it.length; i++) {
+        var a = it[i];
+        for (var j = i + 1; j < it.length; j++) {
+          var b = it[j]; if (frac(a, b, s) <= 0.15) continue;
+          var dx = b.x + b.cx * s - a.x - a.cx * s, dy = b.y + b.cy * s - a.y - a.cy * s, px = (a.hx + b.hx) * s - Math.abs(dx), py = (a.hy + b.hy) * s - Math.abs(dy);
+          var mx = sep(a, b, 'x', px, dx >= 0 ? 1 : -1, s), my = sep(a, b, 'y', py, dy >= 0 ? 1 : -1, s), use = px < py ? (mx.ok || !my.ok ? mx : my) : (my.ok || !mx.ok ? my : mx);
+          if (use === mx) { a.x -= use.da * use.dir; b.x += use.db * use.dir; } else { a.y -= use.da * use.dir; b.y += use.db * use.dir; }
+          moved = true;
+        }
+        if (!noPl) fixed.forEach(function (f) { var cx = a.x + a.cx * s, cy = a.y + a.cy * s, px = a.hx * s + f.h - Math.abs(cx - f.x), py = a.hy * s + f.h - Math.abs(cy - f.y); if (px > 0 && py > 0) { if (px < py) a.x += (cx >= f.x ? 1 : -1) * px; else a.y += (cy >= f.y ? 1 : -1) * py; moved = true; } });
+        if (zb) { var cx2 = a.x + a.cx * s, cy2 = a.y + a.cy * s, w = a.hx * s, h = a.hy * s; if (cx2 + w > zb.l && cx2 - w < zb.r && cy2 + h > zb.t && cy2 - h < zb.b) { var up = cy2 + h - zb.t, rt = zb.r - (cx2 - w); if (up < rt) a.y -= up; else a.x += rt; moved = true; } }
+        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
+        var ex = a.hx * s + 3, ey = a.hy * s + 3; a.x = Math.min(MAPW - ex - a.cx * s, Math.max(ex - a.cx * s, a.x)); a.y = Math.min(MAPH - ey - a.cy * s, Math.max(ey - a.cy * s, a.y));
+      }
+      if (!moved) break;
+    }
+    for (var i2 = 0; i2 < it.length; i2++) for (var j2 = i2 + 1; j2 < it.length; j2++) if (frac(it[i2], it[j2], s) > 0.22) return false;
+    return true;
+  }
+  var s = 1; while (!run(s) && s > 0.89) s -= 0.04;
+  if (!run(s)) { s = 1; while (!run(s, true) && s > 0.89) s -= 0.04; }   // too crowded to also dodge the settlement plates: tokens may cover a plate before they cover each other
+  MV.shr = s; MV.vars(s);
   it.forEach(function (a) { a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
 };
 MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || !REG[rid]) return; f.setAttribute('d', polyD(REG[rid].poly)); f.style.opacity = '1'; clearTimeout(MV.ft); MV.ft = setTimeout(function () { f.style.opacity = '0'; }, 700); };
 // ---------------------------------------------------------------- camera
-MV.apply = function () { var m = document.getElementById('map'); if (!m) return; m.style.transform = 'translate(' + MV.tx.toFixed(1) + 'px,' + MV.ty.toFixed(1) + 'px) scale(' + MV.k.toFixed(4) + ')'; var b = document.getElementById('board'); if (b) b.classList.toggle('zoomed-out', MV.k < 0.62);
-  var k = MV.k; m.style.setProperty('--ik', (1 / k).toFixed(3)); m.style.setProperty('--lf', (12.5 / k).toFixed(2)); m.style.setProperty('--ts', Math.min(2, Math.max(1, 15 / (31 * k))).toFixed(3)); m.style.setProperty('--tc', Math.min(2.4, Math.max(1, 14 / (17 * k))).toFixed(3));
+MV.minfix = function () {   // the board can change height after MV.fit (dock appears): keep the whole-map zoom exact so nothing is cut
+  var b = document.getElementById('board'); if (!b || !b.clientWidth) return false; var ins = MV.inset(b.clientWidth), nm = Math.min((b.clientWidth - 8) / MAPW, (b.clientHeight - ins.t - ins.b - 8) / MAPH);
+  if (Math.abs(nm - MV.minK) < 1e-4) return false; MV.minK = nm; if (MV.k < nm) { MV.k = nm; MV.clamp(); return true; } return false; };
+MV.apply = function () { var m = document.getElementById('map'); if (!m) return; MV.minfix(); m.style.transform = 'translate(' + MV.tx.toFixed(1) + 'px,' + MV.ty.toFixed(1) + 'px) scale(' + MV.k.toFixed(4) + ')'; var b = document.getElementById('board'); if (b) b.classList.toggle('zoomed-out', MV.k < 0.62);
+  MV.vars(MV._lk === MV.k ? (MV.shr || 1) : 1);
   if (MV._lk !== MV.k) { MV._lk = MV.k; MV.spread(); MV.labels(); }
-  if (!MV._ef) MV._ef = requestAnimationFrame(function () { MV._ef = 0; MV.edge(); });
+  if (!MV._ef) MV._ef = requestAnimationFrame(function () { MV._ef = 0; MV.labels(); MV.edge(); });
   if (window.closeRCard && !MV.keepCard) closeRCard(); };
 MV.inset = function () { return { t: 0, b: 0 }; };   // HUD v4: no banner floats over the map any more
 MV.clamp = function () { var b = document.getElementById('board'), W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W); var mw = MAPW * MV.k, mh = MAPH * MV.k, Hi = H - ins.t - ins.b; MV.tx = mw <= W ? (W - mw) / 2 : Math.min(0, Math.max(W - mw, MV.tx)); MV.ty = mh <= Hi ? ins.t + (Hi - mh) / 2 : Math.min(ins.t, Math.max(H - ins.b - mh, MV.ty)); };
-MV.edge = function () {   // a place name the pan pushes half off the board is hidden until it is back in view (no names cut by the screen edge)
+MV.edge = function () {   // a token wholly outside the board is not drawn
   var b = document.getElementById('board'); if (!b) return; var R = b.getBoundingClientRect(), L = Math.max(R.left, 0), T = Math.max(R.top, 0), Rr = Math.min(R.right, innerWidth), Bb = Math.min(R.bottom, innerHeight);
-  document.querySelectorAll('#map text.mlbl:not(.hid)').forEach(function (t) { t.classList.remove('edge'); var q = t.getBoundingClientRect(); if (q.width && (q.left < L + 2 || q.right > Rr - 2 || q.top < T + 2 || q.bottom > Bb - 2)) t.classList.add('edge'); });
   document.querySelectorAll('#dyn .tok').forEach(function (g) { g.classList.remove('off'); var q = g.getBoundingClientRect(); if (q.width && (q.right <= L || q.left >= Rr || q.bottom <= T || q.top >= Bb)) g.classList.add('off'); });   // a token wholly outside the board is not drawn (its number would sit under the dock, cut by the screen edge)
 };
-MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min(W / MAPW, Hi / MAPH) * 0.98; MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
-// region labels: clamp inside the map, and hide any label whose box lies within 64 map units of a token centre
+MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min((W - 8) / MAPW, (Hi - 8) / MAPH); MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
+// place names: dark plate + light text, >=12px (phone) / 14px (PC) on screen at any zoom; laid out in screen space around the region centre
+// (below, above, right, left, then shifted), only where they touch no token, plate, zoom button, other name or board edge. strongholds > cities > active region > others
 MV.labels = function () {
-  var svg = document.querySelector('#map svg'); if (!svg) return; var toks = [], dyn = document.getElementById('dyn');
-  if (dyn) dyn.querySelectorAll('.tok').forEach(function (g) { var m = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)\)/.exec(g.getAttribute('transform') || ''); if (m) toks.push([+m[1], +m[2]]); });
-  svg.querySelectorAll('text.mlbl').forEach(function (t) {
-    var ox = +t.getAttribute('data-x'), bb, rid = t.getAttribute('data-rid'), st = t.getAttribute('data-set');
-    t.classList.remove('hid');
-    if (!(st === 'strong' || st === 'city' || MV.keep[rid])) { t.classList.add('hid'); return; }   // fewer names: strongholds, cities, and what the step needs
-    t.setAttribute('x', ox); bb = t.getBBox();
-    var sh = bb.x < 2 ? 2 - bb.x : bb.x + bb.width > MAPW - 2 ? MAPW - 2 - (bb.x + bb.width) : 0;
-    if (sh) { t.setAttribute('x', ox + sh); bb = t.getBBox(); }
-    for (var i = 0; i < toks.length; i++) { var dx = Math.max(bb.x - toks[i][0], 0, toks[i][0] - (bb.x + bb.width)), dy = Math.max(bb.y - toks[i][1], 0, toks[i][1] - (bb.y + bb.height)); if (Math.hypot(dx, dy) < 64) { t.classList.add('hid'); break; } }
+  var svg = document.querySelector('#map svg'), b = document.getElementById('board'), m = document.getElementById('map'); if (!svg || !b || !m) return;
+  var k = MV.k, mr = m.getBoundingClientRect(), B = b.getBoundingClientRect(), fpx = innerWidth < 900 ? 15.5 : 17.8, fs = fpx / k, out = b.classList.contains('zoomed-out');
+  var Bi = { l: Math.max(B.left, mr.left) + 2, r: Math.min(B.right, mr.right) - 2, t: Math.max(B.top, mr.top) + 2, b: Math.min(B.bottom, mr.bottom) - 2 }, obs = [], placed = [];
+  function inflate(q, d) { return { l: q.left - d, r: q.right + d, t: q.top - d, b: q.bottom + d }; }
+  function hit(a, c) { return a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t; }
+  document.querySelectorAll('#dyn .tok').forEach(function (g) { var q = g.getBoundingClientRect(); if (q.width && q.right > B.left && q.left < B.right && q.bottom > B.top && q.top < B.bottom) obs.push(inflate(q, 2)); });
+  var plates = {}; REGIONS.forEach(function (r) { if (!r.set) return; var e = document.getElementById('ban-' + r.id), q = e && e.getBoundingClientRect(); if (q && q.width) { plates[r.id] = q; obs.push(inflate(q, 1)); } });
+  var ZB = document.getElementById('zoomb'); if (ZB && ZB.getClientRects().length) obs.push(inflate(ZB.getBoundingClientRect(), 3));
+  var list = []; svg.querySelectorAll('text.mlbl').forEach(function (t) {
+    var rid = t.getAttribute('data-rid'), st = t.getAttribute('data-set'), minor = t.classList.contains('minor'), pr = st === 'strong' ? 0 : st === 'city' ? 1 : (MV.target === rid || MV.keep[rid]) ? 2 : (minor ? MV.k >= 1.6 && !out : MV.k >= 1) ? 3 : 9;   // minor names only when zoomed well in (the opening view stays calm)
+    t.classList.remove('edge'); list.push({ t: t, rid: rid, pr: pr, i: list.length });
+  });
+  list.sort(function (a, c) { return a.pr - c.pr || a.i - c.i; });
+  list.forEach(function (o) {
+    var t = o.t, p = t._mp, r = REG[o.rid]; if (!p) { p = t._mp = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); p.setAttribute('fill', 'rgba(13,10,7,.72)'); p.setAttribute('pointer-events', 'none'); t.parentNode.insertBefore(p, t); }
+    function off() { t.classList.add('hid'); p.style.display = 'none'; }
+    if (o.pr > 3 || !r) return off();
+    t.style.fontSize = fs + 'px'; t.style.fill = '#f3ead6'; t.style.stroke = 'none'; t.setAttribute('y', 0); t.classList.remove('hid'); var bb = t.getBBox(), asc = -bb.y;
+    var w = bb.width * k + 12, h = bb.height * k + 4, q = plates[o.rid], ax, ay, hw, hh;
+    if (q) { ax = (q.left + q.right) / 2; ay = (q.top + q.bottom) / 2; hw = q.width / 2; hh = q.height / 2; } else { ax = mr.left + r.x * k; ay = mr.top + r.y * k; hw = 6; hh = 6; }
+    var g = 2, c = [[ax - w / 2, ay + hh + g], [ax - w / 2, ay - hh - g - h], [ax + hw + g, ay - h / 2], [ax - hw - g - w, ay - h / 2],
+      [ax - w * 0.2, ay + hh + g], [ax - w * 0.8, ay + hh + g], [ax - w * 0.2, ay - hh - g - h], [ax - w * 0.8, ay - hh - g - h], [ax + hw + g, ay + hh * 0.3], [ax - hw - g - w, ay + hh * 0.3]], pick = null;
+    for (var i = 0; i < c.length && !pick; i++) {
+      var R = { l: c[i][0], r: c[i][0] + w, t: c[i][1], b: c[i][1] + h }, ok = R.l >= Bi.l && R.r <= Bi.r && R.t >= Bi.t && R.b <= Bi.b;
+      for (var j = 0; ok && j < obs.length; j++) if (hit(R, obs[j])) ok = false;
+      for (j = 0; ok && j < placed.length; j++) if (hit(R, placed[j])) ok = false;
+      if (ok) pick = R;
+    }
+    if (!pick) return off();
+    placed.push({ l: pick.l - 2, r: pick.r + 2, t: pick.t - 2, b: pick.b + 2 });
+    t.setAttribute('x', ((pick.l + pick.r) / 2 - mr.left) / k); t.setAttribute('y', (pick.t + 2 - mr.top) / k + asc);
+    p.setAttribute('x', (pick.l - mr.left) / k); p.setAttribute('y', (pick.t - mr.top) / k); p.setAttribute('width', w / k); p.setAttribute('height', h / k); p.setAttribute('rx', 4 / k); p.style.display = '';
   });
 };
 MV.setSel = function (rid) {

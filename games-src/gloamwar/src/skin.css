@@ -26,7 +26,7 @@ body{background:var(--wood)}
 /* the dock: one parchment prompt, this step's dice, this step's buttons */
 #dock{background:linear-gradient(rgba(26,17,10,.35),rgba(26,17,10,.7)),ART('table.webp') center bottom/cover;border-top:2px solid #120c07;box-shadow:0 -3px 10px rgba(0,0,0,.45);gap:6px}
 #dock #phT,#dock #phS{display:none!important}
-#dock #msg{height:auto;max-height:none;overflow:visible;white-space:normal;text-overflow:clip;border:0;background:ART('ui-row-c.webp') center/100% 100%;color:var(--ink);font-size:1.12rem;line-height:1.25;padding:10px 22px 10px 40px;min-height:44px;display:flex;align-items:center;border-radius:0}
+#dock #msg{height:auto;max-height:none;overflow:visible;white-space:normal;text-overflow:clip;border:0;background:ART('ui-row-c.webp') center/100% 100%;color:var(--ink);font-size:1.12rem;line-height:1.25;padding:15px 26px 17px 60px;min-height:58px;display:flex;align-items:center;border-radius:0}
 #dock #msg .who{color:#7d0e12}
 #msg .cpr{font-weight:400}
 #drow{justify-content:center;min-height:0}
@@ -129,3 +129,152 @@ body{background:var(--wood)}
 body:has(.gx-drawer.on,.gxh-rules) :is(#cbub,#cring){display:none!important}
 @media (min-width:1000px){.sheet :is(small,.ctype,.lab,.ntok,p,li,span,b,i,em){font-size:max(16px,1em)!important}#setd :is(.gx-chip,small,p,span,label,button){font-size:max(16px,1em)!important}}
 @media (min-width:1000px){.sheet .card :is(div,small,i,b){font-size:max(16px,1em)!important}}
+
+/* ---- final chrome (owner iPhone proof): one even top row, whole dock, sans text, coach line in the prompt strip */
+#tbar #logB{top:auto;right:auto;left:auto;margin:0}
+#tbar{gap:4px;padding-left:3px;padding-right:3px}
+#tbar #hudL,#tabs{gap:4px!important}#tabs{margin-left:0}
+#tbar .rb,#tbar .tab{width:44px;height:44px;flex:0 0 44px}
+#tbar .tab em{right:2px;bottom:2px;top:auto;min-width:18px;height:18px;border-radius:9px;font-size:13px;padding:0 4px;box-sizing:border-box}
+#tbar #side{gap:4px;flex:1 1 auto;min-width:0}
+@media (max-width:440px){#tbar .pc{min-width:36px;width:auto;flex:1 1 36px;max-width:50px;padding:2px 0}#tbar .pc b{font-size:14px}}
+#acts{max-height:none;overflow:visible}
+@media (max-width:999px){#acts .act{padding:6px 14px!important;min-height:48px}#dock{padding-bottom:calc(6px + min(40px,var(--sab,0px)))}}
+#dock .act b,#dock .act small,#msg,#msg .cpr,.tab,.tw,.sheet,.gx-sheet,#cbub{font-family:'Alegreya Sans',system-ui,sans-serif!important;font-variant:normal}
+@media (max-width:999px){#dock .act b{font-size:17px!important}#dock .act small{font-size:14px!important}#dock #msg{font-size:16px}}
+@media (min-width:1024px){#tbar .tab em{font-size:16px;min-width:22px;height:22px;border-radius:11px}}
+
+/* hunt step with 5-8 choices: one row of number buttons (0-7 dice) */
+#acts:has(.act.num){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px}
+#acts .act.num{min-height:48px;min-width:0;padding:0!important;display:flex;align-items:center;justify-content:center;text-align:center}
+#acts .act.num b{font-size:20px;margin:0}
+@media (max-width:899px){#acts{padding-left:4px;padding-right:4px}}   /* room for the gold ring at the screen edge */
+/* campaign map: the star row sits below the chapter disc (it overlapped the disc's ring) and unearned stars stay visible */
+.gxc-node .gxc-stars{top:62px;padding:1px 6px;z-index:2}
+.gxc-node .gxc-st{font-size:15px;color:rgba(255,240,210,.55)}
+.gxc-node .gxc-st.on{color:var(--gxc-gold)}
+#zoomb #keyB{font-family:"Alegreya Sans",sans-serif!important;font-weight:700;font-size:14px!important;letter-spacing:0;text-transform:none;padding:0;overflow:visible}
+@media (min-width:900px){#zoomb #keyB{font-size:16px!important;width:52px;height:52px}}
+/* decision layer: odds on every choice, armies as unit icons, battle cards with art */
+.odds{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:10px;background:#2a1f15;color:#f3e6c4;font:700 13px/1.4 'Alegreya Sans',Arial,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle}
+.odds.up{background:#2f6b2a}.odds.dn{background:#8f1f22}
+.act small .odds{margin-left:0}
+#battle .barmy .s{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:28px;margin:4px 0}
+#battle .uic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(243,230,196,.92);border:1.5px solid #2a1f15}
+#battle .uic.u-elite{background:#e8c66a}#battle .uic.u-leader{background:#9fc1e8}#battle .barmy.g .uic{border-color:#5e0f0b}
+#battle .uic svg{width:18px;height:18px}#battle .umore{font:700 14px Arial,sans-serif;align-self:center;margin-left:2px}
+#battle .bcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;overflow:hidden;min-width:150px;max-width:220px}
+#battle .bcard .bart{display:block;width:100%;height:64px;border-radius:5px;background-size:cover;background-position:center;border:1px solid rgba(42,31,21,.4)}
+#battle .bcard .bini{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2a1f15;color:#f3e6c4;font:700 13px Arial,sans-serif;vertical-align:middle}
+#battle .bcard .odds{margin:2px 0 0}
+#battle #bacts .btn .odds{margin-left:8px}
+.act.low[data-key="adv"]{border-style:dashed}
+.cfly{position:fixed;left:50%;top:42%;width:200px;z-index:60;pointer-events:none;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:cflyIn .22s ease-out forwards}
+.cfly .card.face{min-height:0;opacity:1!important}
+.cfly.go{transition:transform .28s ease-in,opacity .28s ease-in;transform:translate(-50%,-10%) scale(.25) rotate(-8deg);opacity:0!important}
+.cfly.riv::after{content:'Rival card';position:absolute;top:-32px;left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:12px;background:#8f1f22;font:700 16px 'Alegreya Sans',Arial,sans-serif;color:#fff}
+@keyframes cflyIn{to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cfly{animation:none;opacity:1;transform:translate(-50%,-50%)}.cfly.go{transition:none}}
+@media (min-width:1000px){.odds{font-size:16px}#battle .bcard .bini{width:26px;height:26px;font-size:16px}}
+/* ---- dice you can see (dice.js): tray over the map, 3D cubes tumble, bounce, settle ---- */
+#dtray{position:fixed;left:50%;top:calc(var(--tbh,64px) + 10px);transform:translateX(-50%) translateY(-8px);z-index:62;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 140% at 50% 0%,#2f4a2a 0%,#1b2c18 70%);border:3px solid #c9a24a;border-radius:16px;padding:10px 14px 12px;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 22px rgba(0,0,0,.55);
+  max-width:calc(100vw - 24px);width:max-content;transition:opacity .2s,transform .2s,visibility 0s .2s;color:#f6e9c8;font:600 15px/1.2 var(--gx-ui,'Alegreya Sans',sans-serif)}
+#dtray.on{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .15s,transform .15s}
+#dtray.out{opacity:0;transform:translateX(-50%) translateY(-6px)}
+#dtray.shake{animation:dtshake .22s ease-out}
+@keyframes dtshake{0%,100%{margin-left:0}25%{margin-left:-6px}50%{margin-left:5px}75%{margin-left:-3px}}
+#dtray .dt-t{margin:0 0 6px;text-align:center;font:700 16px/1.2 var(--gx-title,'Cinzel',serif);color:#ffe08a;letter-spacing:.03em}
+#dtray .dt-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;padding:4px 0}
+#dtray .dt-row+.dt-row{border-top:1px solid rgba(255,224,138,.25)}
+#dtray .dt-l{font-weight:700;font-size:14px;padding:3px 9px;border-radius:10px;background:#1d4fae;color:#fff;white-space:nowrap}
+#dtray .dt-row.g .dt-l{background:#a3161c}
+#dtray .dt-dice{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center;max-width:min(560px,calc(100vw - 60px))}
+#dtray .dt-c{font:800 17px/1 var(--gx-ui,sans-serif);color:#ffe08a;min-width:52px;text-align:center}
+#dtray .dt-n{font-size:13px;color:#e8dcc0}
+#dtray .dt-r{margin:6px 0 0;text-align:center;font:700 16px/1.2 var(--gx-ui,sans-serif);color:#fff;opacity:0;transition:opacity .2s}
+#dtray.done .dt-r,#dtray.still .dt-r{opacity:1}
+.d3{--sz:42px;--hz:21px;position:relative;width:var(--sz);height:calc(var(--sz) + 16px);perspective:420px;display:inline-flex;flex-direction:column;align-items:center}
+.d3.d6{height:calc(var(--sz) + 4px)}
+.d3 .cube{position:relative;width:var(--sz);height:var(--sz);transform-style:preserve-3d;animation:dttumble var(--du,620ms) cubic-bezier(.25,.7,.35,1) var(--dl,0ms) both}
+.d3 .fc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#e3d5b4);border:2px solid #3a2a10;backface-visibility:hidden;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.d3.g .fc{border-color:#9a2117;background:linear-gradient(145deg,#fff1ea,#ead0c4)}
+.d3 .fc svg{width:70%;height:70%}
+.d3 .sh{position:absolute;left:12%;right:12%;top:calc(var(--sz) - 4px);height:8px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px);animation:dtshadow var(--du,620ms) ease-out var(--dl,0ms) both}
+.d3 .dl{font:700 13px/1 var(--gx-ui,sans-serif);color:#f6e9c8;margin-top:3px;opacity:0;transition:opacity .15s}
+.d3.down .dl{opacity:1}
+.d3 .pp{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:72%;height:72%;gap:2px}
+.d3 .pp i{border-radius:50%;margin:12%}.d3 .pp i.on{background:#1f1812}
+.d3.g .pp i.on{background:#7d0e12}
+.d3.hit .fc:first-child{background:linear-gradient(145deg,#fff6c8,#ffd25a);border-color:#ffcf5a;box-shadow:0 0 14px 4px rgba(255,207,90,.85)}
+.d3.miss{opacity:.45;transition:opacity .25s}
+.d3.rr .cube{animation:dttumble var(--du,620ms) cubic-bezier(.25,.7,.35,1) var(--dl,0ms) both,dtflip .22s ease-in-out calc(var(--dl,0ms) + var(--du,620ms)) both}
+.d3 .rrb{position:absolute;top:-9px;right:-10px;font:700 11px/1 var(--gx-ui,sans-serif);background:#ffe08a;color:#1f1812;border-radius:8px;padding:2px 4px;font-style:normal}
+@keyframes dttumble{0%{transform:translateY(-70px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz))}55%{transform:translateY(0) rotateX(calc(var(--rx) * .12)) rotateY(calc(var(--ry) * .12)) rotateZ(calc(var(--rz) * .3))}72%{transform:translateY(-12px) rotateX(calc(var(--rx) * .03)) rotateY(0) rotateZ(0)}86%{transform:translateY(0)}93%{transform:translateY(-3px)}100%{transform:translateY(0) rotateX(0) rotateY(0) rotateZ(0)}}
+@keyframes dtshadow{0%{transform:scale(.35);opacity:.2}55%{transform:scale(1);opacity:1}72%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes dtflip{0%{transform:rotateX(0)}50%{transform:rotateX(180deg) translateY(-8px)}100%{transform:rotateX(360deg)}}
+#dtray.still .cube,#dtray.still .sh{animation:none!important}
+@media (min-width:1000px){.d3{--sz:52px;--hz:26px}#dtray .dt-l{font-size:16px}#dtray .dt-t{font-size:18px}.d3 .dl{font-size:15px}}
+/* first-time card: what each die does (3 s, tap to close) */
+#dexp{position:fixed;left:50%;bottom:calc(var(--dockh,190px) + 10px);transform:translateX(-50%) translateY(10px);z-index:63;opacity:0;visibility:hidden;pointer-events:none;
+  width:min(380px,calc(100vw - 24px));background:#fbf3df;color:#1f1812;border:3px solid #c9a24a;border-radius:14px;padding:12px 16px;box-shadow:0 10px 28px rgba(0,0,0,.55);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#dexp.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%);transition:opacity .2s,transform .2s}
+#dexp .dx-t{margin:0 0 6px;font:700 16px/1.2 var(--gx-title,'Cinzel',serif)}
+#dexp .dx-r{display:grid;grid-template-columns:32px 62px 1fr;align-items:center;gap:6px;padding:3px 0;font:400 14px/1.25 var(--gx-ui,sans-serif)}
+#dexp .dx-r b{font-size:15px}
+/* the tray where your dice live: one chip per face, count, word and what it is for */
+#mydice{gap:6px!important;flex-wrap:wrap}
+#mydice .die.lab{width:auto!important;min-width:60px;max-width:96px;flex:1 1 0;height:auto!important;min-height:76px;padding:5px 4px 4px!important;gap:2px!important;position:relative}
+#mydice .die.lab .dface{position:relative;display:flex}
+#mydice .die.lab .dn{position:absolute;right:-14px;top:-6px;font:800 13px/1 var(--gx-ui,sans-serif);font-style:normal;background:#1f1812;color:#ffe08a;border-radius:9px;padding:2px 5px}
+#mydice .die.lab .du{font:400 13px/1.05 var(--gx-ui,'Alegreya Sans',sans-serif);color:#3a2a10;text-align:center;white-space:normal}
+#mydice .die.lab.no{opacity:.62}
+#mydice .die.lab.no .du{color:#7d0e12;font-weight:700}
+#mydice .die.lab.used .du{display:none}
+#mydice .die.lab .ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);pointer-events:none;animation:dtspent .45s ease-in forwards}
+@keyframes dtspent{to{transform:translate(-50%,-46px) rotate(25deg) scale(.7);opacity:0}}
+@media (min-width:1000px){#mydice .die.lab{min-width:76px;max-width:120px}#mydice .die.lab .du{font-size:17px!important}}
+#acts .act .ai{display:inline-flex;vertical-align:-5px;margin-right:6px}
+/* living map: capture banner, reward pop, lantern glow */
+#gwban.cap{font-size:clamp(22px,6vw,40px)}
+#gwban.cap.g{color:#ffd0c8}
+.gwpop{position:fixed;z-index:64;pointer-events:none;font:800 18px/1 var(--gx-ui,sans-serif);color:#1f1812;background:#ffe08a;border:2px solid #8a5a00;border-radius:16px;padding:6px 12px;transform:translate(-50%,0) scale(.6);opacity:0;animation:gwpop 1.1s ease-out forwards}
+@keyframes gwpop{15%{transform:translate(-50%,-10px) scale(1.08);opacity:1}70%{transform:translate(-50%,-34px) scale(1);opacity:1}100%{transform:translate(-50%,-50px) scale(1);opacity:0}}
+#dexp.dpc{transform:translateX(-100%) translateX(10px);width:360px}
+#dexp.dpc.on{transform:translateX(-100%)}
+/* simple play: the dice tray in the dock (one radio group), die icon on each button, cubes in the battle/hunt scene */
+.stray{display:flex;gap:6px;justify-content:center;margin:2px 0 4px;flex-wrap:nowrap}
+.stdie{flex:1 1 0;min-width:0;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 3px 4px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(145deg,#fffaf0,#e8dcc0);border:2px solid #3a2a10;box-shadow:0 3px 0 #8a7650;color:#1f1812;position:relative;-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .15s}
+.gws.gside .stdie,.stdie.g{border-color:#9a2117}
+.stdie .stf{position:relative;display:flex}
+.stdie .stf em{position:absolute;right:-15px;top:-6px;font:800 13px/1 var(--gx-ui,sans-serif);font-style:normal;background:#1f1812;color:#ffe08a;border-radius:9px;padding:2px 5px}
+.stdie b{font:700 14px/1 var(--gx-ui,'Alegreya Sans',sans-serif)}
+.stdie small{font:400 13px/1.05 var(--gx-ui,'Alegreya Sans',sans-serif);color:#3a2a10;text-align:center}
+.stdie.lit{box-shadow:0 3px 0 #8a7650,0 0 0 3px #ffcf5a,0 0 12px 2px rgba(255,207,90,.7)}
+.stdie.sel{transform:translateY(-4px);box-shadow:0 5px 0 #8a5a00,0 0 0 3px #ffcf5a}
+.stdie.no{opacity:.6}.stdie.no small{color:#7d0e12;font-weight:700}
+.stdie.used{opacity:.32;filter:grayscale(1)}.stdie.used small{visibility:hidden}
+.stdie .ghost{position:absolute;left:2px;top:2px;pointer-events:none;animation:dtspent .45s ease-in forwards}
+.stdie:focus-visible{outline:3px solid #ffcf5a;outline-offset:2px}
+.sbtn.hasd{position:relative;padding-left:40px!important}
+.sbtn .sbd{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:7px;background:#fffaf0;border:1.5px solid #3a2a10;display:grid;place-items:center;font-style:normal}
+.dfill{align-items:center;gap:8px 6px!important}
+.dfill .dt-c{font:800 17px/1 var(--gx-ui,sans-serif);color:#ffe08a;margin:0 4px;white-space:nowrap}
+.dfill .d3 .fc{border-width:2px}
+@media (min-width:1000px){.stdie{max-width:120px}.stdie b{font-size:16px}.stdie small{font-size:15px}.dfill .dt-c{font-size:20px}}
+@media (max-height:600px) and (max-width:999px){.stdie small{display:none}.stdie{padding:3px 2px}}
+/* battle clash when the dice land; losses pop; the lantern glows */
+.sfield.clash .sarmy:first-child{animation:clashL .32s ease-out}
+.sfield.clash .sarmy:last-child{animation:clashR .32s ease-out}
+.sfield.clash .svs{animation:clashV .32s ease-out}
+@keyframes clashL{40%{transform:translateX(14px) rotate(2deg)}100%{transform:none}}
+@keyframes clashR{40%{transform:translateX(-14px) rotate(-2deg)}100%{transform:none}}
+@keyframes clashV{40%{transform:scale(1.7);color:#ffcf5a;text-shadow:0 0 12px #ffcf5a}100%{transform:none}}
+.shit.pop{display:inline-block;animation:gwhitpop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gwhitpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+#company{animation:gwlantern 2.4s ease-in-out infinite}
+@keyframes gwlantern{0%,100%{filter:drop-shadow(0 0 3px rgba(255,207,90,.55))}50%{filter:drop-shadow(0 0 10px rgba(255,207,90,.95))}}
+.d3 .rrb{font-size:13px}
+@media (min-width:1000px){.stdie small{font-size:17px}.stdie b{font-size:17px}.d3 .rrb{font-size:16px}.sdr>b{font-size:16px}.ssub2{font-size:17px}}
+@media (min-width:1000px){#sdock .stray .stdie small{font-size:17px!important}#sdock .stray .stdie b{font-size:17px!important}#sscene .sbox .sdr>b{font-size:16px}#sscene .sbox .ssub2{font-size:17px}}

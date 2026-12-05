@@ -25,7 +25,7 @@
   function stage(sp) {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { if (window.TUT) TUT.stop(); } catch (e) { }
     UI.fast = false; AIDELAY = 20; window.ANIM = false;
-    startGame({ side: 'D', level: 'easy', seed: sp.seed || 11, mode: 'lesson', noGoal: true }); clearTimeout(UI.timer);
+    startGame({ side: 'D', level: 'easy', seed: sp.seed || 11, mode: 'lesson', noGoal: true }); clearTimeout(UI.timer); UI.due = 0;
     L.on = true; L.n = 0;
     G.phase = 'act'; G.act = 'D'; G.pend = null; G.dice = { D: sp.dice.slice(), G: [] }; G.used = { D: sp.dice.map(function () { return false; }), G: [] }; G.hb = { g: sp.hunt || 0, d: 0 };
     G.hand.D = (sp.hand || []).slice(); G.hand.G = [];
@@ -52,14 +52,14 @@
       hints: ['The lantern disc is red: the Company is seen. Which die hides it?', { say: 'Tap the hooded die, then Hide Company.', target: function () { return UI.die == null ? dieOf('C')() : actBtn('chide')(); } }],
       debrief: 'Hidden again: next turn it can walk.' },
     { id: 'war', title: 'Wake a nation', rule: 'A Muster die steps one nation closer to war. Only nations at war can fight or muster troops.', par: 1,
-      goal: 'Bring Aurelmont to war.',
+      goal: 'Bring White Kingdom to war.',
       setup: function () { stage({ dice: ['M', 'C', 'E'], pol: { au: [1, true], gr: [3, true], df: [3, false] }, focus: 'citadel' }); },
       success: function () { return G.pol.au.s === 0; },
-      fail: function () { return usedN() > 0 && G.pol.au.s > 0 ? 'That was the wrong nation. Aurelmont is one step from war: stir it.' : false; },
-      hints: ['The nations tab shows how far each nation is from war. Which one is one step away?', { say: 'Tap the scroll die, Stir a nation, then Aurelmont.', target: function () { return UI.die == null ? dieOf('M')() : UI.sub === 'dip' ? actBtn('dip-au')() : actBtn('dip')(); } }],
-      debrief: 'Aurelmont is at war: its armies can fight and its towns muster.' },
+      fail: function () { return usedN() > 0 && G.pol.au.s > 0 ? 'That was the wrong nation. White Kingdom is one step from war: stir it.' : false; },
+      hints: ['The nations tab shows how far each nation is from war. Which one is one step away?', { say: 'Tap the scroll die, Stir a nation, then White Kingdom.', target: function () { return UI.die == null ? dieOf('M')() : UI.sub === 'dip' ? actBtn('dip-au')() : actBtn('dip')(); } }],
+      debrief: 'White Kingdom is at war: its armies can fight and its towns muster.' },
     { id: 'march', title: 'March an army', rule: 'An Army die moves up to two armies one region each. Tap an army, then a glowing region next to it.', par: 1,
-      goal: 'Move the Aurelmont army from the Citadel to the Crossing.',
+      goal: 'Move the White Kingdom army from the Citadel to the Crossing.',
       setup: function () { stage({ dice: ['X', 'C', 'E'], pol: { au: [0, true] }, A: { citadel: { au: [3, 1, 1] }, crossing: null }, focus: 'citadel' }); },
       success: function () { return !!G.A.crossing && units(G.A.crossing) >= 4; },
       fail: function () { return usedN() > 0 && !(G.A.crossing && units(G.A.crossing) >= 4) && (!G.pend || G.pend.h !== 'amove') ? 'The army did not reach the Crossing. Tap the army, then the glowing Crossing next to it.' : false; },
@@ -72,13 +72,13 @@
       fail: function () { return usedN() > 0 && !G.pend && G.stats.battles === 0 ? 'No fight happened. Use the helmet die to Attack, then tap the red army.' : (G.stats.battles > 0 && !G.pend && armyAt(G, 'ottercrag', 'G') ? 'The enemy held. Gather more troops before you strike.' : false); },
       hints: ['Which die fights? The helmet die does, and so does crossed swords.', { say: 'Tap the helmet die, Attack, the red army, then fight on.', target: function () { return G.pend && G.pend.h === 'battle' ? $('#battle .btn.pri') || $('#battle .btn') : G.pend ? tokOf('ottercrag', 'G')() : UI.die == null ? dieOf('X')() : actBtn('attack')(); } }],
       debrief: 'Five troops against one: the dice decide, and numbers win.' },
-    { id: 'muster', title: 'Raise an elite', rule: 'A Muster die raises troops in a town of a nation at war. An Elite takes two hits.', par: 1,
-      goal: 'Muster an Elite at the Citadel.',
+    { id: 'muster', title: 'Raise an knight', rule: 'A Muster die raises troops in a town of a nation at war. An Knight takes two hits.', par: 1,
+      goal: 'Muster an Knight at the Citadel.',
       setup: function () { stage({ dice: ['M', 'C', 'E'], pol: { au: [0, true] }, focus: 'citadel', base: function () { return elites('citadel'); } }); },
       success: function () { return elites('citadel') > L.base; },
-      fail: function () { var g = G.pend && G.pend.h === 'recruit' ? G.pend.d.got : null; if (g && g.length && g[0].k !== 'e') return 'A Regular takes only one hit. An Elite takes two: pick Elite.'; return usedN() > 0 && !G.pend && elites('citadel') <= L.base ? 'No Elite was raised. Muster, tap the glowing Citadel, then pick Elite.' : false; },
-      hints: ['Which die raises troops, and where?', { say: 'Tap the scroll die, Muster, the Citadel, then Elite.', target: function () { return UI.die == null ? dieOf('M')() : !G.pend ? actBtn('recruit')() : UI.src ? actBtn('rec-e')() : $('[data-tap="s:citadel"]'); } }],
-      debrief: 'An Elite stands at the Citadel and takes two hits.' },
+      fail: function () { var g = G.pend && G.pend.h === 'recruit' ? G.pend.d.got : null; if (g && g.length && g[0].k !== 'e') return 'A Footman takes only one hit. An Knight takes two: pick Knight.'; return usedN() > 0 && !G.pend && elites('citadel') <= L.base ? 'No Knight was raised. Muster, tap the glowing Citadel, then pick Knight.' : false; },
+      hints: ['Which die raises troops, and where?', { say: 'Tap the scroll die, Muster, the Citadel, then Knight.', target: function () { return UI.die == null ? dieOf('M')() : !G.pend ? actBtn('recruit')() : UI.src ? actBtn('rec-e')() : $('[data-tap="s:citadel"]'); } }],
+      debrief: 'An Knight stands at the Citadel and takes two hits.' },
     { id: 'draw', title: 'Draw a card', rule: 'The raven Event die draws a card. You may hold six.', par: 1,
       goal: 'Draw one card.',
       setup: function () { stage({ dice: ['E', 'C', 'M'], hand: [], focus: 'lanternvale', base: function () { return G.hand.D.length; } }); },

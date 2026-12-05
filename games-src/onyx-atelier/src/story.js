@@ -17,7 +17,7 @@ var OST = (function () {
     return pm(G, m, trusted);
   };
   function metrics(G) {
-    var P = G.pl[0], c = camp() || { mine: 0, kept: 0, favUsed: 0 }, b = E.bonuses(P), mb = 0;
+    var P = G.pl[0], c = camp() || U().lastCamp || { mine: 0, kept: 0, favUsed: 0 }, b = E.bonuses(P), mb = 0;
     E.COLS.forEach(function (k) { mb = Math.max(mb, b[k]); });
     return { won: !!(G.over && G.over.winner === 0), turns: c.mine, kept: c.kept, favUsed: c.favUsed, crowns: E.crowns(P), points: E.points(P),
       jewels: P.cards.length, patrons: P.roy.length, favours: P.fav, bonus: mb, crownWin: G.over && G.over.winner === 0 && G.over.how === 'crowns' ? 1 : 0,
@@ -36,7 +36,7 @@ var OST = (function () {
     UI.newGame(def.opponent.aiLevel, s.seed || ((Math.random() * 1e9) | 0), s.first || 0);
     if (prev != null) UI.LS('oa_level', prev);   // a chapter never changes the quick-game strength
     var G = U().G;
-    U().camp = { def: def, mine: 0, kept: 0, favUsed: 0 }; strip(true);
+    U().camp = { def: def, mine: 0, kept: 0, favUsed: 0 }; U().lastCamp = null; strip(true);
     E.chapterSetup(G, s, tw, def.opponent.ai);
     E.checkInvariants(G);
     UI.render();
@@ -68,7 +68,7 @@ var OST = (function () {
     UI.layout();   // places the card under the title
   }
   function over(G) {
-    var c = camp(); U().camp = null; render();
+    var c = camp(); U().lastCamp = c; U().camp = null; render();   // lastCamp: the turn/keep counters still count for the stars
     if (!GXC.active()) return UI.showTitle();
     return GXC.finish(G, { turns: c ? c.mine : 0 }).then(cardback);
   }
@@ -97,7 +97,7 @@ var OST = (function () {
     var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
     s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'oa-pt'); s.setAttribute('aria-hidden', 'true');
     s.innerHTML = '<circle cx="20" cy="20" r="19.5" fill="#d8b45a"/><circle cx="20" cy="20" r="17.6" fill="' + col + '"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#f1d68c" stroke-opacity=".45" stroke-width=".6"/>' +
-      '<text x="20" y="25" text-anchor="middle" font-size="' + (ini.length > 1 ? 12 : 15) + '" fill="#f3ead6" font-weight="700" font-family="Josefin Sans,sans-serif">' + ini + '</text>';
+      '<text x="20" y="25.5" text-anchor="middle" font-size="' + (ini.length > 1 ? 14 : 17) + '" fill="#f3ead6" font-weight="700" font-family="Josefin Sans,sans-serif">' + ini + '</text>';
     return s;
   }
   // ---------- rewards: the newest card back unlocked tints every card back
@@ -107,7 +107,7 @@ var OST = (function () {
     if (col) document.documentElement.style.setProperty('--cbk', col);
   }
   GXC.init({
-    game: 'onyx-atelier', data: D, startChapter: start, isWon: isWon, metrics: metrics, portrait: portrait,
+    game: 'onyx-atelier', data: D, stageCard: true, cardTheme: { bg: '#141a1c', acc: '#d8b45a', go: '#d8b45a' }, startChapter: start, isWon: isWon, metrics: metrics, portrait: portrait,
     onExit: function () { UI.showTitle(); },
     headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'Lessons'; b.setAttribute('aria-label', 'Learn to play: the coached lessons'); b.addEventListener('click', function () { GXC.close(); document.getElementById('title').hidden = true; if (window.OTUT) OTUT.start(); }); return [b]; },
     scores: function (G) { return [E.points(G.pl[0]), E.points(G.pl[1])]; },
@@ -120,6 +120,30 @@ var OST = (function () {
     GXS.add({ id: 'oa-story-map', name: 'Story: chapter map', ask: 'Can you see the road of chapters, stars and locks?', when: on,
       setup: function () { window.AIDELAY = 0; GXC.open(); return new Promise(function (r) { setTimeout(r, 300); }); },
       checks: [{ kind: 'visible', sel: '.gxc-node.open', name: 'first chapter open' }, { kind: 'visible', sel: '.gxc-node.locked', name: 'locked chapter' }] });
+
+    // ---- chapter end / start on the shared stage card: play the real chapter (intro, start card), then end the duel with set counters
+    var seen = function (sel) { var e = document.querySelector(sel); return e && GXS.vis(e) ? e : null; };
+    var until = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var g = seen('.gxc:not([hidden]) .gxc-btn.go'); if (seen(sel) || Date.now() - t0 > 9000) { clearInterval(k); r(); } else if (g) g.click(); }, 120); }); };
+    var beat = function (n) { var ch = {}; D.chapters.slice(0, n).forEach(function (c) { ch[c.id] = { beaten: true, stars: 2, best: null, tries: 1, losses: 0, easy: false }; }); try { localStorage.setItem('gns-campaign-onyx-atelier', JSON.stringify({ v: 1, ch: ch, unlocked: [], last: null })); } catch (e) { } GXC.load(); };
+    var toStart = function (n) { window.AIDELAY = 0; beat(n - 1); GXC.play(D.chapters[n - 1].id); return until('#gxse .gxse-go'); };
+    var endWith = function (n, won, mine, cards) { return function () { return toStart(n).then(function () { document.querySelector('#gxse .gxse-go').click(); var G = U().G, c = camp(); c.mine = mine;
+      for (var i = 0; i < (cards || 0); i++) G.pl[0].cards.push(G.decks[0].pop()); G.over = { winner: won ? 0 : 1, how: 'points' }; over(G); return until('#gxse .gxse-acts'); }); }; };
+    var chk = function (stars, go, more) { return [{ kind: 'visible', sel: '#gxse .gxse-card', name: 'result card' },
+      { kind: 'eq', name: 'lit stars = stars saved', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return stars; } },
+      { kind: 'text', sel: '#gxse .gxse-go', re: go, name: 'primary button' },
+      { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary'; } },
+      { kind: 'fn', name: 'progress strip marks this chapter', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
+      { kind: 'fn', name: 'card fits the screen', fn: function () { var r = document.querySelector('#gxse .gxse-card').getBoundingClientRect(); return (r.top >= -2 && r.bottom <= innerHeight + 2) || 'card cut off'; } }].concat(more || []); };
+    GXS.add({ id: 'oa-jend-win1', name: 'Story: chapter won with 1 star', ask: 'One star, how to earn the rest, big Next chapter?', when: on, group: 'Journey', setup: endWith(1, true, 25, 0),
+      checks: chk(1, /next chapter/i, [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next chapter opens chapter 2', state: function () { return !!document.querySelector('.gxc:not([hidden]) .gxc-screen') || !!document.querySelector('#gxse.gxse-start'); }, expect: function (a, b) { return (!a && b) || 'chapter 2 did not open'; } }]) });
+    GXS.add({ id: 'oa-jend-win3', name: 'Story: chapter won with 3 stars', ask: 'All 3 stars lit?', when: on, group: 'Journey', setup: endWith(1, true, 10, 6), checks: chk(3, /next chapter/i) });
+    GXS.add({ id: 'oa-jend-lose', name: 'Story: chapter lost', ask: 'Try again big, with the chapter tip?', when: on, group: 'Journey', setup: endWith(1, false, 20, 0),
+      checks: chk(0, /try again/i, [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'tip' }]) });
+    GXS.add({ id: 'oa-jend-last', name: 'Story: last chapter won', ask: 'Does it say the story is complete?', when: on, group: 'Journey', setup: endWith(D.chapters.length, true, 30, 0),
+      checks: chk(1, /replay for more stars/i, [{ kind: 'text', sel: '#gxse .gxse-lock', re: /complete/i, name: 'story complete' }]) });
+    GXS.add({ id: 'oa-jstart', name: 'Story: chapter start card', ask: 'Goal and stars known before you play?', when: on, group: 'Journey', setup: function () { return toStart(2); },
+      checks: [{ kind: 'text', sel: '#gxse .gxse-goal', re: /win/i, name: 'goal' }, { kind: 'eq', name: '3 stars', a: function () { return document.querySelectorAll('#gxse .gxse-stars li').length; }, b: function () { return 3; } },
+        { kind: 'tap', sel: '#gxse .gxse-go', name: 'Play starts the duel', state: function () { return !!GXC.active(); }, expect: function (a, b) { return (!a && b) || 'not started'; } }] });
     [1, 6, 12].forEach(function (n) {
       GXS.add({ id: 'oa-story-ch' + n, name: 'Story: chapter ' + n + ' start', ask: 'Is the goal card readable without blocking the board?', when: on,
         setup: function () { window.AIDELAY = 0; start(GXC.resolve(D.chapters[n - 1])); return new Promise(function (r) { setTimeout(r, 300); }); },

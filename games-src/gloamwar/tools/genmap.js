@@ -38,10 +38,10 @@ function crossesWall(a, b, under) {
 const PLACES = [
   ['sailhaven', 'Sailhaven', 105, 175, 'gr', 'strong'], ['lanternvale', 'Lanternvale', 455, 255, 'gr', 'strong'], ['silverbough', 'Silverbough', 565, 510, 'gr', 'strong'], ['oakthrone', 'Oakthrone', 735, 215, 'gr', 'strong'],
   ['hammerdeep', 'Hammerdeep', 835, 95, 'df', 'strong'], ['westdelve', 'Westdelve', 170, 105, 'df', 'town'], ['ironreach', 'Ironreach', 950, 120, 'df', 'town'],
-  ['citadel', 'Aurel Citadel', 610, 935, 'au', 'strong'], ['seawatch', 'Seawatch', 360, 1080, 'au', 'strong'], ['brinemouth', 'Brinemouth', 585, 1150, 'au', 'city'], ['crossing', 'Varrow Crossing', 660, 880, 'au', 'fort'], ['lampfield', 'Lampfield', 510, 1010, 'au', 'town'],
+  ['citadel', 'White Citadel', 610, 935, 'au', 'strong'], ['seawatch', 'Seawatch', 360, 1080, 'au', 'strong'], ['brinemouth', 'Brinemouth', 585, 1150, 'au', 'city'], ['crossing', 'Varrow Crossing', 660, 880, 'au', 'fort'], ['lampfield', 'Lampfield', 510, 1010, 'au', 'town'],
   ['thistledown', 'Thistledown', 235, 300, 'hl', 'city'], ['brightwater', 'Brightwater', 860, 185, 'hl', 'city'], ['kettlecross', 'Kettlecross', 345, 290, 'hl', 'town'], ['ferrystone', 'Ferrystone', 620, 230, 'hl', 'town'], ['northmarch', 'Northmarch', 300, 160, 'hl', 'town'],
-  ['shieldkeep', 'Shieldkeep', 300, 815, 'va', 'strong'], ['hallowmead', 'Hallowmead', 415, 790, 'va', 'city'], ['fords', 'Corvel Fords', 285, 720, 'va', 'fort'], ['windmere', 'Windmere', 505, 735, 'va', 'town'],
-  ['corvel', 'Corvel Tower', 330, 625, 'cv', 'strong'], ['nbrass', 'North Brassmoor', 190, 525, 'cv', 'town'], ['sbrass', 'South Brassmoor', 200, 665, 'cv', 'town'],
+  ['shieldkeep', 'Shieldkeep', 300, 815, 'va', 'strong'], ['hallowmead', 'Hallowmead', 415, 790, 'va', 'city'], ['fords', 'Long Fords', 285, 720, 'va', 'fort'], ['windmere', 'Windmere', 505, 735, 'va', 'town'],
+  ['corvel', 'Brass Tower', 330, 625, 'cv', 'strong'], ['nbrass', 'Gearmoor', 190, 525, 'cv', 'town'], ['sbrass', 'Brassmoor', 200, 665, 'cv', 'town'],
   ['spire', 'Morvast Spire', 905, 905, 'pt', 'strong'], ['gallowmere', 'Gallowmere', 770, 520, 'pt', 'strong'], ['wraithpass', 'Wraithpass', 735, 960, 'pt', 'strong'], ['blackgate', 'Blackgate', 775, 735, 'pt', 'strong'],
   ['hollowdeep', 'Hollowdeep', 450, 505, 'pt', 'strong'], ['cragmaw', 'Cragmaw', 590, 65, 'pt', 'strong'], ['ashfields', 'Ashfields', 900, 1090, 'pt', 'town'], ['cinderplain', 'Cinderplain', 815, 870, 'pt', null],
   ['dunesreach', 'Dunesreach', 860, 1310, 'sh', 'city'], ['saltfang', 'Saltfang', 560, 1305, 'sh', 'strong'], ['khazmar', 'Khazmar', 945, 650, 'sh', 'city'], ['steppegate', 'Steppegate', 935, 330, 'sh', 'town'], ['redsand', 'Redsand', 760, 1210, 'sh', 'town'],

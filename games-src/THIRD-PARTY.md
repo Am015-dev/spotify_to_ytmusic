@@ -58,3 +58,6 @@ All pictures are reused repo art, resized to 512 px or less (webp). Per source f
 - `games/doorkick-dungeon/cards`, `games/doorkick-dungeon/media`, `games-src/wickdeep/art/cards`, `games-src/wickdeep/art/dk`, `games-src/wickdeep/art/map`: the owner's own Doorkick Dungeon art (made for this repo, not third-party); Kenney Tiny Dungeon (CC0) is not used.
 - FLAGGED: `games-src/hollowbough/art` and `games/hollowbough/media` (woodland animal folk, forest scenes, buildings): no licence or credit file in either folder, provenance not recorded. Treated as the owner's own game art; confirm before the $5 release, otherwise swap those slots (about 60 pictures: sponsors, conservation projects, final scoring, a few animals).
 - NOT used: `games-src/free-library/wildmark` temp-art duplicates, `games/sunglaze` (no licence file), `games-src/wildmark/temp-art`.
+
+## Eternal Decks art
+- No third-party art. Every picture is the owner's own shelf art reused (Doorkick Dungeon cards/media, Sands of Qamar media, Shipwreck Isle media), copied by `eternal-decks/tools-art.py`; list in `eternal-decks/ART-MAP.md`. Music: Doorkick Dungeon tracks. Fonts: the shared shell faces (Cinzel, Alegreya Sans, SIL OFL 1.1).

@@ -47,6 +47,9 @@ GAMES = {
     "stitchwise":       ("Stitchwise",       "stitchwise",          "stitchwise"),
     "vinegrave":        ("Vinegrave",        "vinegrave",           "vinegrave"),
     "gloamwar":         ("Gloamwar",         "gloamwar",            "gloamwar"),
+    "eternal-decks":    ("Eternal Decks",    "eternal-decks",       "eternal-decks"),
+    "onyx-atelier":     ("Onyx Atelier",     "onyx-atelier",        "onyx-atelier"),
+    "wickdeep":         ("Wickdeep",         "wickdeep",            "wickdeep"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
 MAP_DIR = {"mainhattan-nightrun": "nightrun"}   # where MODULES.md goes when not the build dir

@@ -25,7 +25,7 @@ function jNext(){if(G.q)return 'Answer the question.';if(G.phase==='bid')return 
 // ---------- start a stage ----------
 function jPlay(id){const st=J_STAGES[id-1];if(!st||!jUnlocked(jS(),id))return;JR.on=true;JR.st=st;JR.res=null;JR.hints=jHints(jS());
   UI.fx.length=0;UI.fxSeen=0;resetScene();UI.modal=null;UI.overFor=null;UI.setup.np=st.np;
-  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
+  jSetup(jEnv,st,{human:true,plv:'j7',perks:jS().equip.slice()});jClasses();if(typeof GXSE!=='undefined'){UI.modal='jstart';refresh();jStartCard();return}UI.modal='goal';refresh()}   // 'Story so far' first: where the starting points come from
 // the start card of a stage (shown by goalHtml): why the scores do not start at 0, how points are made, when it ends
 function jStoryHtml(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),gift=(st.tw.gift||0)-(st.tw.cut||0),rn=riv.map(p=>esc(p.nm)+' '+p.coins).join(', ');
   const why=gift>0?`Hadiya lends you ${gift} coins for this trip: you start with ${me.coins}, against ${rn}.`:`You start with ${me.coins} coins, against ${rn}.`;
@@ -61,6 +61,29 @@ function jOverHtml(){const r=jFinish()||{stars:0,coins:0,m:{won:false}},st=JR.st
   return `<div class="mbox over jover" style="${jRegVars(st.region)}"><h2>${won?'Stage cleared!':r.m.won?'You won, but missed the goal':'Not this time'}</h2>${jStarsHtml(r.stars,'big')}<p class="jgoal">${esc(jGoalText(st))}</p>
    <p class="lede">+${r.coins} coins${r.chest?` · Region chest: +${r.chest.coins} coins and the ${esc(r.chest.skin[1])} board frame`:''}</p>${scoreTable()}
    <div class="acts">${won&&nx?`<button type="button" class="btn go" data-j="play" data-id="${nx.id}">Next stage</button>`:''}<button type="button" class="btn${won?'':' go'}" data-j="play" data-id="${st.id}">Retry</button><button type="button" class="btn" data-j="map">Map</button></div></div>`}
+
+// ---------- stage start / stage end: the shared card (shell/gx-stage-end.js) ----------
+const jStarDefs=st=>{const g=jGoalText(st).replace(/\.$/,'');return [{text:'Goal: '+g,want:g,how:'Reach the goal: '+g},{text:'Win by '+st.m2+'+',how:'Reach the goal and win by '+st.m2+'+ points'},{text:'Win by '+st.m3+'+',how:'Reach the goal and win by '+st.m3+'+ points'}]};
+function jStrip(st,nextId){const s=jS(),r=st.region,ids=J_STAGES.slice(r*J_PER,(r+1)*J_PER);
+  return {label:J_REGIONS[r].n+' · stage '+st.n+' of '+J_PER,i:st.n-1,nodes:ids.map(x=>({label:x.boss?'B':x.n,stars:s.stars[x.id]||0,state:x.id===st.id?'cur':x.id===nextId?'next':jUnlocked(s,x.id)?(s.stars[x.id]?'done':'open'):'lock'}))}}
+const jTheme=st=>{const R=J_REGIONS[st.region];return {art:'media/'+R.bg,theme:{acc:R.pal[2]}}};
+function jStartCard(){const st=JR.st,me=G.pl[0],riv=G.pl.slice(1),nf=jNewFeature(st.id),gift=(st.tw.gift||0)-(st.tw.cut||0);
+  const notes=[(gift>0?'Hadiya lends you '+gift+' coins: ':'')+'you start with '+me.coins+' coins, against '+riv.map(p=>p.nm+' '+p.coins).join(', ')+'. Each coin left at the end is 1 point.'].concat(jTwistText(st).filter(t=>!/^You start (with \d+ extra|\d+ coins short)/.test(t)));
+  if(nf)notes.push('New: '+nf.t);if(jLocked('bid'))notes.push('Hadiya bids for turn order for you.');
+  GXSE.start(Object.assign(jTheme(st),{kicker:J_REGIONS[st.region].n,title:'Stage '+st.n+(st.boss?' · Boss':''),goal:jGoalText(st),notes,stars:GXSE.rows(jStarDefs(st)),progress:jStrip(st,null),
+    playLabel:'Start stage '+st.n,onPlay:()=>{UI.modal=null;render();schedule()},onBack:()=>{jExit();UI.modal='journey';render()}}))}
+function jLossHint(st,m){if(m.won)return 'You won but missed the goal: '+jGoalText(st)+' Stage '+(st.n+1>J_PER?'1 of the next region':st.n+1)+' opens when you reach it.';const s=jS();const cheap=J_PERKS.filter(p=>jTierOpen(s,p.tier)&&!s.owned.includes(p.id)).reduce((a,p)=>Math.min(a,p.cost),1e9);
+  if(s.coins>=cheap)return 'You have '+s.coins+' coins: buy a perk at the Camp (Journey map, Camp).';
+  if(m.margin>-10)return 'So close. Keep more coins: every coin left at the end is 1 point.';return 'End your moves on tiles you can claim: palms and palaces score extra at the end.'}
+function jEndCard(){const r=jFinish();if(!r||JR.card===r)return '';JR.card=r;const st=JR.st,m=r.m,met=r.stars>0;
+  const nx=GXSE.next(J_STAGES.map(x=>x.id),st.id-1,id=>id<=JR_MAXREG*J_PER&&jUnlocked(jS(),id),()=>'reach this stage\'s goal first.');
+  const ex=[r.stars>r.prev?'+'+(r.stars-r.prev)+' new star'+(r.stars-r.prev>1?'s':''):'',r.chest?'Region chest: +'+r.chest.coins+' coins and the '+r.chest.skin[1]+' board frame':''].filter(Boolean).join(' · ');
+  setTimeout(()=>GXSE.result(Object.assign(jTheme(st),{won:met,kicker:'Stage '+st.n+(st.boss?' · Boss':'')+' · '+J_REGIONS[st.region].n,stars:GXSE.rows(jStarDefs(st),[met,met&&m.margin>=st.m2,met&&m.margin>=st.m3]),
+    title:met?null:m.won?'Won, but missed the goal':null,score:'Your score '+m.score+' · '+(m.margin>=0?'ahead by '+m.margin:'behind by '+(-m.margin)),reward:[{n:r.coins,label:'coins'}],extra:ex,
+    progress:jStrip(st,met&&!nx.last&&!nx.locked?nx.id:null),next:nx,nextLabel:nx.id&&J_STAGES[nx.id-1].boss?'Face the boss':nx.id&&J_STAGES[nx.id-1].region!==st.region?'Next region':'Next stage',
+    lastText:'The Empty Throne is yours: the whole journey is complete.',hint:met?'':jLossHint(st,m),sfx:()=>{try{sfx('coins')}catch(e){}},
+    onNext:()=>{UI.modal=null;jPlay(nx.id)},onReplay:()=>{UI.modal=null;jPlay(st.id)},onRetry:()=>{UI.modal=null;jPlay(st.id)},onMap:()=>{jExit();UI.modal='journey';JR.reg=st.region;JR.sel=null;render()}})),0);
+  return ''}
 function jHomeHtml(){const s=jS();const nx=J_STAGES.find(x=>!s.stars[x.id])||J_STAGES[J_STAGES.length-1];
   return `<div class="acts big jhome"><button type="button" class="btn go big" data-j="play" data-id="${nx.id}">▶ ${jTotalStars(s)?'Continue the journey':'Start the journey'}</button><button type="button" class="btn" data-j="map">Journey map</button><button type="button" class="btn" data-j="classic">Classic game</button></div>`}
 function jSkin(){document.documentElement.dataset.jsk=jS().skin}

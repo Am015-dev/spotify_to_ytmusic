@@ -1,0 +1,77 @@
+{
+"phone": {
+"look": [],
+"axe": [
+[
+"wd-board-phone.json",
+"color-contrast",
+"div[aria-label=\"Play bottom: Move 3\"] > .move.ar > .aw",
+"Move"
+],
+[
+"wd-board-phone.json",
+"color-contrast",
+"div[data-c=\"br01\"] > .top.half[data-h=\"top\"] > .atk.ar > .am",
+"range 3 \u00b7 push 1"
+],
+[
+"wd-board-phone.json",
+"color-contrast",
+"div[data-c=\"br01\"] > .top.half[data-h=\"top\"] > .atk.ar > .aw",
+"Attack"
+],
+[
+"wd-board-phone.json",
+"color-contrast",
+"div[data-c=\"br02\"] > .top.half[data-h=\"top\"] > .atk.ar > .am",
+"range 3 \u00b7 uses Wind: +1"
+],
+[
+"wd-board-phone.json",
+"color-contrast",
+"div[data-c=\"br02\"] > .top.half[data-h=\"top\"] > .atk.ar > .aw",
+"Attack"
+],
+[
+"wd-card-phone.json",
+"color-contrast",
+".atk > .aw",
+"Attack"
+],
+[
+"wd-card-phone.json",
+"color-contrast",
+".move > .aw",
+"Move"
+]
+],
+"axe_pages": [
+"menu-phone.json",
+"wd-attack-phone.json",
+"wd-board-phone.json",
+"wd-brief-phone.json",
+"wd-camp-phone.json",
+"wd-card-phone.json",
+"wd-gloss-phone.json",
+"wd-intro-phone.json",
+"wd-jbrief-phone.json",
+"wd-jend-last-phone.json",
+"wd-jend-lose-phone.json",
+"wd-jend-win1-phone.json",
+"wd-jend-win3-phone.json",
+"wd-move-phone.json",
+"wd-outro-phone.json",
+"wd-picked-phone.json",
+"wd-result-phone.json",
+"wd-story-brief-phone.json",
+"wd-story-choice-phone.json",
+"wd-story-map-phone.json",
+"wd-story-outro-phone.json",
+"wd-table-phone.json",
+"wd-tip-phone.json",
+"wd-title-phone.json",
+"wd-town-phone.json",
+"wd-zoom-phone.json"
+]
+}
+}

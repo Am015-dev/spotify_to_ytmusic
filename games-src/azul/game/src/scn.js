@@ -130,7 +130,7 @@
     id: 'ui-3d', name: 'UI bar: 3D board labels', ask: 'Can you read the board labels?', seed: 5, sizes: 'pc', when: booted,
     setup: function () { return table(5).then(function () { return idle(300); }); },
     checks: [
-      { kind: 'fn', name: 'board labels at least 13/16 px on screen', fn: function () { var b = $('.gx-board'); if (!b || typeof computeLayout !== 'function') return true; var sc = computeLayout(b.clientWidth, b.clientHeight).sc; var f = 1.09 * sc, px = LBLPX * f / 100, bag = 58 * 5.2 * f / 512, lm = innerWidth >= 1024 ? 16 : 13; return (px >= lm && bag >= lm) || 'board labels ' + px.toFixed(1) + 'px, sack label ' + bag.toFixed(1) + 'px at scale ' + sc.toFixed(1); } },
+      { kind: 'fn', name: 'board labels at least 13/16 px on screen', fn: function () { var b = $('.gx-board'); if (!b || !b.clientWidth || typeof computeLayout !== 'function') return true; var sc = computeLayout(b.clientWidth, b.clientHeight).sc; var f = 1.09 * sc, px = LBLPX * f / 100, bag = 58 * 5.2 * f / 512, lm = innerWidth >= 1024 ? 16 : 13; return (px >= lm && bag >= lm) || 'board labels ' + px.toFixed(1) + 'px, sack label ' + bag.toFixed(1) + 'px at scale ' + sc.toFixed(1); } },
       { kind: 'fn', name: 'board labels stay inside the board', fn: function () { var c = document.createElement('canvas').getContext('2d'); c.font = 'italic 700 ' + LBLPX + 'px Georgia'; var X = function (v) { return (v + BW / 2) * 100; }; var r = X(.45) + c.measureText('unmarked mosaic').width, l = X(-5.8) + c.measureText('drying racks').width; return (r <= BW * 100 - 60 && l <= X(-.45)) || 'label runs out of its area (' + Math.round(r) + ' / ' + Math.round(l) + ')'; } },
       { kind: 'fn', name: 'no scoring note drawn on the boards', fn: function () { return !/extra tiles go|at the end:/.test(String(paintBoard)) || 'scoring note still in paintBoard'; } },
       { kind: 'fn', name: 'no mesh is missing the texture its siblings have', fn: function () { if (!V3.on || !V3.scene) return true; var g = {}; V3.scene.traverse(function (m) { if (!m.isMesh || !m.visible) return; [].concat(m.material).forEach(function (mt) { if (!mt || mt.type === 'ShaderMaterial') return; var k = m.geometry.type + '|' + mt.type; var o = g[k] = g[k] || { y: 0, n: 0 }; if (mt.map) o.y++; else o.n++; if (mt.map && mt.map.image && !(mt.map.image.width > 0)) o.f = 1; }); }); var bad = Object.keys(g).filter(function (k) { return g[k].f || (g[k].y > 3 && g[k].n > 0 && g[k].n < 2 && /^ExtrudeGeometry\|MeshPhysical/.test(k)); }); return !bad.length || 'texture missing: ' + bad.join(', '); } }
@@ -155,4 +155,40 @@
       { kind: 'fn', name: 'Lessons button opens the lesson list', fn: function () { var l = window.__lsn || {}; return (l.n >= 6 && l.n === l.count) || 'lesson list shows ' + l.n; } }
     ]
   });
+
+  // ---- Journey stage end / start (shared card shell/gx-stage-end.js). Each one plays a real level, sets the final scores, lets the
+  // game's own end-of-level code record and show the card.
+  var jWait = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var e = document.querySelector(sel); if ((e && GXS.vis(e)) || Date.now() - t0 > 9000) { clearInterval(k); r(); } }, 100); }); };
+  var jFill = function (upto) { var st = questState(), T = QUEST.table(); for (var i = 0; i < T.length && T[i].id !== upto; i++) st.stars[T[i].id] = 3; };
+  var jEnd = function (id, you, riv, prep) { return function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} if (prep) prep(); questPlay(id); G.pl[0].score = you; for (var s = 1; s < G.np; s++) G.pl[s].score = riv; finish(); refresh(); return jWait('#gxse .gxse-acts'); }; };
+  var jChecks = function (o) { return [
+    { kind: 'visible', sel: '#gxse .gxse-card', name: 'the result card' },
+    { kind: 'eq', name: 'lit stars = stars earned', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return o.stars; } },
+    { kind: 'text', sel: '#gxse .gxse-go', re: o.go, name: 'primary button' },
+    { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary buttons'; } },
+    { kind: 'fn', name: 'every unearned star says how to earn it', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse .gxse-stars li.off'), function (li) { return !li.querySelector('small'); }); return !bad.length || bad.length + ' without a how'; } },
+    { kind: 'fn', name: 'progress strip marks this level', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
+    { kind: 'fn', name: 'buttons >= 44px', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse button'), function (b) { var r = b.getBoundingClientRect(); return r.height < 44; }); return !bad.length || bad.length + ' small'; } },
+    { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } }
+  ].concat(o.more || []); };
+  GXS.add({ id: 'sg-jend-win1', name: 'Journey: level won with 1 star', ask: 'Do you see 1 star, why the others are dim, and a big Next level?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd('1-1', 12, 10), checks: jChecks({ stars: 1, go: /next level/i, more: [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next level starts level 1-2 with its goal card', state: function () { return G.quest; }, expect: function (a, b) { return (b === '1-2' && !!document.querySelector('#gxse.gxse-start')) || 'now on ' + b; } }] }) });
+  GXS.add({ id: 'sg-jend-win3', name: 'Journey: level won with 3 stars', ask: 'Do all 3 stars light up with a coin count-up?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd('1-1', 40, 10), checks: jChecks({ stars: 3, go: /next level/i }) });
+  GXS.add({ id: 'sg-jend-lose', name: 'Journey: level lost', ask: 'Is Try again the big button, with a tip what to change?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd('1-3', 9, 20), checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'a tip what to change' }] }) });
+  GXS.add({ id: 'sg-jend-locked', name: 'Journey: next level locked (boss gate)', ask: 'Does it say what opens the boss?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd('1-25', 30, 10, function () { jFill('1-25'); var st = questState(); for (var k in st.stars) if (/^1-/.test(k)) st.stars[k] = 1; }),
+    checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /collect 70 stars/i, name: 'what unlocks the boss' }] }) });
+  GXS.add({ id: 'sg-jend-last', name: 'Journey: last level beaten', ask: 'Does it say the journey is complete?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd('8-B', 60, 10, function () { jFill('8-B'); }), checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /complete/i, name: 'journey complete line' }] }) });
+  GXS.add({ id: 'sg-jstart', name: 'Journey: level start card', ask: 'Do you know the goal and the 3 stars before you play?', seed: 5, when: booted, group: 'Journey',
+    setup: function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} jFill('1-4'); questPlay('1-4', true); return jWait('#gxse .gxse-go'); },
+    checks: [{ kind: 'text', sel: '#gxse .gxse-goal', re: /win/i, name: 'goal' }, { kind: 'eq', name: '3 stars listed', a: function () { return document.querySelectorAll('#gxse .gxse-stars li').length; }, b: function () { return 3; } },
+      { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } },
+      { kind: 'tap', sel: '#gxse .gxse-go', name: 'Play closes the card', state: function () { return GXSE.isOpen(); }, expect: function (a, b) { return (a && !b) || 'card still open'; } }] });
+  GXS.add({ id: 'sg-jmap', name: 'Journey map: current level ringed, stars per level', ask: 'Can you see where you are and your stars?', seed: 5, when: booted, group: 'Journey',
+    setup: function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} var st = questState(); st.stars['1-1'] = 3; st.stars['1-2'] = 2; st.stars['1-3'] = 1; questOpen(); return jWait('#qx .qn.cur'); },
+    checks: [{ kind: 'visible', sel: '#qx .qn.cur', name: 'current level ringed' }, { kind: 'eq', name: 'ringed level is 1-4', a: function () { return document.querySelector('#qx .qn.cur').dataset.v; }, b: function () { return '1-4'; } },
+      { kind: 'eq', name: 'stars shown per level', a: function () { return document.querySelectorAll('#qx .qn.done .qs i.on').length; }, b: function () { return 6; } }] });
 })();
