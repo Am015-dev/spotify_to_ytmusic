@@ -5,7 +5,7 @@ var WHAI = (function () {
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
     normal: { noise: 0, roll: 5, cand: 14, depth: 8 },
-    hard: { noise: 0, roll: 10, cand: 30, depth: 14 },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
@@ -23,8 +23,7 @@ var WHAI = (function () {
     v += Math.min(empty, 8) * 0.35 * (left > 1 ? 1 : 0.3);
     v -= Math.max(0, p.hand.length - p.handLimit) * 0.4;
     if (hard) {
-      v += p.leftUsed.filter(Boolean).length * 0.5;
-      p.finals.forEach(function (f) { v += WH_.finalPoints(G, s, f) * 1.5; });
+      p.finals.forEach(function (f) { v += WH_.finalPoints(G, s, f) * (p.finals.length > 1 ? 0.6 : 1.2); });
     }
     return v;
   }
@@ -42,11 +41,11 @@ var WHAI = (function () {
       var e = G.pend[G.pend.length - 1];
       if (e.seat !== s || e.k === 'turn') break;
       var L = sample(WH_.legal(G), cfg.roll, st), best = null, bv = -1e9;
-      for (var i = 0; i < L.length; i++) { var c = lite(G); WH_.apply(c, L[i]); var v = evalSeat(c, s, cfg === CFG.hard); if (v > bv) { bv = v; best = L[i]; } }
+      for (var i = 0; i < L.length; i++) { var c = lite(G); WH_.apply(c, L[i]); var v = evalSeat(c, s, cfg.fin); if (v > bv) { bv = v; best = L[i]; } }
       if (!best) break;
       WH_.apply(G, best); d++;
     }
-    return evalSeat(G, s, cfg === CFG.hard);
+    return evalSeat(G, s, cfg.fin);
   }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };

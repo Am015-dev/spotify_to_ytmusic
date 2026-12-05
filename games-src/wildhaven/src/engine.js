@@ -241,7 +241,7 @@ var WH = (function () {
     var G = { v: 1, n: n, solo: solo, seed: o.seed || 1, rng: ((o.seed || 1) * 7919 + 13) % 2147483647 || 1, turn: 0, cur: 0, pend: [], log: [], over: false,
       brk: 0, brkMax: solo ? 0 : D.breakLen[String(n)], breakBy: null, breaks: 0, tenDone: false, endLeft: -1, endBy: null,
       seats: [], deck: [], disc: [], disp: [], finDeck: [], base: [], played: [], slots: {}, zoosAv: CONTS.slice(), unisAv: ['u1', 'u2', 'u3'],
-      pl: [], tasks: {}, don: 0, donBlocked: n === 2 ? 4 : 0, tiles: {}, soloRound: 0, soloLeft: 0, winner: null, result: null, diff: o.solo || 'normal' };
+      pl: [], tasks: {}, don: 0, donBlocked: 0, tiles: {}, soloRound: 0, soloLeft: 0, winner: null, result: null, diff: o.solo || 'normal' };
     for (var i = 0; i < n; i++) G.seats.push({ ai: o.seats && o.seats[i] ? o.seats[i].ai || null : null, name: o.seats && o.seats[i] && o.seats[i].name || ('Player ' + (i + 1)) });
     G.deck = shuffle(G, D.animals.map(function (a) { return a.id; }).concat(D.sponsors.map(function (x) { return x.id; }), DECK_PROJ));
     G.finDeck = shuffle(G, D.finals.map(function (f) { return f.id; }));
@@ -252,7 +252,7 @@ var WH = (function () {
     G.base.forEach(function (id, j) { G.slots[id] = [null, null, null]; if (n === 2) G.slots[id][j] = -1; });
     var maps = o.maps || [];
     for (i = 0; i < n; i++) {
-      var p = { seat: i, map: maps[i] || o.map || 'A', bld: [], got: {}, full: false, money: 25, x: 0, appeal: solo ? ({ easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo || 'normal'] || 20) : i, cons: 0, rep: 1,
+      var p = { seat: i, map: maps[i] || o.map || 'A', bld: [], got: {}, full: false, money: 25, x: 0, appeal: solo ? ({ easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] != null ? { easy: 20, normal: 20, hard: 10, expert: 0 }[o.solo] : 20) : i, cons: 0, rep: 1,
         slots: ['animals'].concat(shuffle(G, ['build', 'cards', 'assoc', 'sponsors'])), up: {}, upNext: {}, hand: [], zoo: [], spons: [], tuck: {}, partners: [], unis: [],
         wTotal: 1, wFree: 1, left: D.maps.filter(function (m) { return m.id === (maps[i] || o.map || 'A'); })[0].left.slice(), leftUsed: [false, false, false, false, false, false, false],
         supports: 0, supported: [], finals: [], mult: {}, venom: {}, constr: {}, repDone: {}, spTok: {}, waza: null, handLimit: 3, released: 0 };
@@ -407,7 +407,7 @@ var WH = (function () {
     if (!G.solo) gainX(G, trig, 1, 'triggered the break');
     log(G, trig, 'break ' + G.breaks, '');
     if (G.solo) {   // block the lowest open donation space
-      if (G.don + G.donBlocked < D.donations.length) G.donBlocked++;
+      if (G.don + G.donBlocked < donVals(G).length) G.donBlocked++;
     }
     var list = [];
     for (var i = 0; i < G.n; i++) { var s = (trig + i) % G.n; list.push({ k: 'handLimit', seat: s }); }
@@ -723,7 +723,7 @@ var WH = (function () {
       var s = e.seat;
       if (mv.t === 'snap') { var c = takeDisp(G, s, mv.i); log(G, s, 'snaps ' + nameOf(c), 'Cards action'); return; }
       if (mv.t === 'draw') { draw(G, s, e.draw, 'Cards action'); if (e.drop) push(G, { k: 'drop', seat: s, n: e.drop }); return; }
-      push(G, { k: 'drop', seat: s, n: e.drop });
+      if (e.drop) push(G, { k: 'drop', seat: s, n: e.drop });
       push(G, { k: 'take', seat: s, n: e.draw, why: 'Cards action' });
     }
   };
@@ -788,7 +788,7 @@ var WH = (function () {
     apply: function (G, e, mv) {
       var s = e.seat, p = P(G, s);
       if (mv.t === 'done') return;
-      if (mv.t === 'donate') { var cost = donationCost(G); p.money -= cost; if (G.don + G.donBlocked < D.donations.length) G.don++; e.don = true; gainCons(G, s, 1, 'donation of ' + cost); push(G, e); return; }
+      if (mv.t === 'donate') { var cost = donationCost(G); p.money -= cost; if (G.don + G.donBlocked < donVals(G).length) G.don++; e.don = true; gainCons(G, s, 1, 'donation of ' + cost); push(G, e); return; }
       var cost2 = mv.k === 'proj' ? projCost(p) : D.taskCost[mv.k], w = workersNeeded(G, s, mv.k);
       p.wFree -= w; G.tasks[mv.k] = G.tasks[mv.k] || {}; G.tasks[mv.k][s] = (G.tasks[mv.k][s] || 0) + w;
       e.n++; e.left -= cost2; e.done.push(mv.k);
@@ -800,7 +800,8 @@ var WH = (function () {
     }
   };
   function maxPlayed(G) { return G.solo ? 2 : Math.max(2, G.n); }
-  function donationCost(G) { var i = G.don + G.donBlocked; return i < D.donations.length ? D.donations[i] : D.donationAfter; }
+  function donVals(G) { return G.n === 2 ? D.donations.filter(function (v, i) { return i % 2 === 0; }) : D.donations; }
+  function donationCost(G) { var v = donVals(G), i = G.don + G.donBlocked; return i < v.length ? v[i] : D.donationAfter; }
   function support(G, s, mv) {
     var p = P(G, s), pr = CARD[mv.p];
     if (mv.from !== 'board') {
