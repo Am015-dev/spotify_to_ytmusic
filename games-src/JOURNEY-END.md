@@ -48,11 +48,12 @@ valid JS; Wickdeep crashed on the scenario panel when a story brief was a list (
 5. Register `?scn=` scenarios for win-1, win-3, lose, locked-next and last (play a real stage, set the end state, let the game's own
    end code record it), make the phone and PC sheets, look at them.
 
-## Not deployed (blocked)
-The one build-all deploy call (`build-all.py --deploy sunglaze sands-of-qamar onyx-atelier wickdeep`) ran and FAILED its gate:
-- scenarios that fail on the LIVE builds too (not from this change): sunglaze `menu`, onyx-atelier `menu`, wickdeep `menu`, `wd-board`,
-  `wd-attack`, `wd-intro`, `wd-outro`, `wd-story-map`.
-- visual title/board/menu snapshots: new or changed for all four (onyx-atelier and wickdeep were never in build-all; they are registered now).
-Approving the visuals (`--approve-visual`) and skipping the visual gate were refused by the session's permission check, so nothing is live.
-Next step for the owner/orchestrator: approve the visual baselines, and fix or accept the pre-existing scenario failures above, then
-run the same build-all call.
+## Deployed (5 Dec 2026, 15:24 UTC)
+Live on all four: Sands of Qamar earlier; Sunglaze, Onyx Atelier, Wickdeep in one build-all deploy after the gate fixes (live md5 == repo).
+Gate fixes: Sunglaze Lessons pill kept off the floor row (phone); Onyx campaign monograms 14/17 px, PC score bubble not cut; Wickdeep hand
+no longer jumps after a pick (ringed card scrolled into view once per hero and round), phone hand = three whole cards with snap, basic
+Attack/Move row above the hero bar, initiative chips hit-testable, plan slots say "no card yet"; stale Wickdeep fixtures (story map, intro art,
+outro choice on scenario 3) and the Onyx story test follow the current UI.
+Still failing at PC only (not in the phone gate, failing live before too): Wickdeep `menu`: the PC hand scrolls under the plan panel and
+the shared check only forgives vertically scrolled-out content; the shared settings drawer's sticky tab bar counts as covering buttons.
+Both need a shell change (gx-scenario.js / gx-kit) deployed to all games in one build.
