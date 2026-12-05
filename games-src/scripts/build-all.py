@@ -45,6 +45,7 @@ GAMES = {
     "wildmark":         ("wildmark",             "python3 build.py", "wildmark.html"),
     "vinegrave":        ("vinegrave",            "python3 build.py", "vinegrave.html"),
     "gloamwar":         ("gloamwar",             "python3 build.py", "gloamwar.html"),
+    "wildhaven": ("wildhaven", "python3 build.py", "wildhaven.html"),
     "eternal-decks":    ("eternal-decks",        "python3 build.py", "eternal-decks.html"),
     "onyx-atelier":     ("onyx-atelier",         "python3 build.py", "onyx-atelier.html"),
     "wickdeep":         ("wickdeep",             "python3 build.py", "wickdeep.html"),

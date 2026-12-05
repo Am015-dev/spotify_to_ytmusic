@@ -44,6 +44,7 @@ GAMES = {
     "twin-thrones":     ("Twin Thrones",     "twin-thrones",        "twin-thrones"),
     "vale-of-banners":  ("Vale of Banners",  "vale-of-banners",     "vale-of-banners"),
     "wildmark":         ("Wildmark",         "wildmark",            "wildmark"),
+    "wildhaven":        ("Wildhaven",        "wildhaven",           "wildhaven/src"),
     "stitchwise":       ("Stitchwise",       "stitchwise",          "stitchwise"),
     "vinegrave":        ("Vinegrave",        "vinegrave",           "vinegrave"),
     "gloamwar":         ("Gloamwar",         "gloamwar",            "gloamwar"),
