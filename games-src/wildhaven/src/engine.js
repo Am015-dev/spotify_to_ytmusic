@@ -488,9 +488,11 @@ var WH = (function () {
   function finish(G) {
     G.pl.forEach(function (p, s) {
       if (p.finals.length > 1) { p.finals = [bestFinal(G, s)]; }
-      var fp = 0; p.finals.forEach(function (f) { fp += finalPoints(G, s, f); });
+      var fp = 0, c0 = p.cons; p.finals.forEach(function (f) { fp += finalPoints(G, s, f); });
       p.finalCP = fp; if (fp) gainCons(G, s, fp, 'final scoring card');
+      var c1 = p.cons, a1 = p.appeal;
       FX.endgame(API, G, s);
+      p.endBk = { appeal: p.appeal, consBefore: c0, finalId: p.finals[0] || null, finalCP: c1 - c0, sponsorCons: p.cons - c1, sponsorAppeal: p.appeal - a1, cons: p.cons, vp: vpOf(p) };
     });
     G.pend = [];
     G.over = true;
