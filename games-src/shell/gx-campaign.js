@@ -89,6 +89,7 @@
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -327,8 +328,8 @@
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -378,7 +379,7 @@
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -391,6 +392,7 @@
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -423,6 +425,39 @@
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + (def.opponent.personality ? ', ' + def.opponent.personality.replace(/\.$/, '').toLowerCase() : '') + '.'];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {

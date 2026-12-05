@@ -76,7 +76,7 @@
       btns += '<div class="gxse-row"><button type="button" class="' + (replayFirst ? 'gxse-go' : 'gxse-b') + '" data-se="replay">' + (got < 3 ? 'Replay for more stars' : 'Replay') + '</button>' +
         '<button type="button" class="' + (!btns && !replayFirst ? 'gxse-go' : 'gxse-b') + '" data-se="map">' + esc(o.mapLabel || 'Journey map') + '</button></div>';
     } else {
-      btns = '<button type="button" class="gxse-go" data-se="retry">Try again</button><div class="gxse-row"><button type="button" class="gxse-b" data-se="map">' + esc(o.mapLabel || 'Journey map') + '</button></div>';
+      btns = '<button type="button" class="gxse-go" data-se="retry">Try again</button><div class="gxse-row">' + (o.more || []).map(function (m, k) { acts['m' + k] = m.on; return '<button type="button" class="gxse-b" data-se="m' + k + '">' + esc(m.label) + '</button>'; }).join('') + '<button type="button" class="gxse-b" data-se="map">' + esc(o.mapLabel || 'Journey map') + '</button></div>';
       if (o.hint) note = '<p class="gxse-hint"><b>Try this:</b> ' + esc(o.hint) + '</p>';
     }
     var rew = (o.reward || []).filter(function (r) { return r && r.n != null; }).map(function (r) { return '<span>+<b class="gxse-n" data-to="' + (+r.n || 0) + '">' + (+r.n || 0) + '</b> ' + esc(r.label) + '</span>'; }).join('');
