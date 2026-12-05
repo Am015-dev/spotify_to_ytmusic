@@ -37,7 +37,7 @@
     return host;
   }
   function close() { if (!host) return; timers.forEach(clearTimeout); timers = []; host.hidden = true; host.innerHTML = ''; document.body.classList.remove('gxse-open'); }
-  function theme(o) { var t = o.theme || {}, s = ''; if (o.art) s += "--gxse-art:url('" + String(o.art).replace(/'/g, '') + "');"; for (var k in t) s += '--gxse-' + k + ':' + t[k] + ';'; return s; }
+  function theme(o) { var t = o.theme || {}, s = ''; if (o.art) s += '--gxse-art:' + (/^var\(--[\w-]+\)$/.test(o.art) ? o.art : "url('" + String(o.art).replace(/'/g, '') + "')") + ';'; for (var k in t) s += '--gxse-' + k + ':' + t[k] + ';'; return s; }
   function banner(o, title, sub) {
     return '<div class="gxse-ban' + (o.art ? ' art' : '') + '"><small>' + esc(o.kicker || '') + '</small><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
   }
@@ -45,7 +45,7 @@
     return '<ol class="gxse-stars">' + list.map(function (r, k) {
       var on = mode === 'start' || r.got;
       return '<li class="' + (mode === 'start' ? 'can' : r.got ? 'on' : 'off') + '" style="--k:' + k + '"><span class="gxse-st">' + STAR + '</span><span class="gxse-why"><b>' + esc(mode === 'start' && r.want ? r.want : r.text) + '</b>' +
-        (mode !== 'start' && !on ? '<small>' + esc(r.how) + '</small>' : '') + '</span></li>';
+        (mode !== 'start' && !on && r.how !== r.text ? '<small>' + esc(r.how) + '</small>' : '') + '</span></li>';
     }).join('') + '</ol>';
   }
   function stripHtml(p) {
