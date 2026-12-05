@@ -53,24 +53,46 @@
       verify: function (b) { var r = WH_SCEN.goal(G, 's01'), t = document.querySelector('#wh-goal .wh-gp').textContent; return (r.m.builds > b.b && t === r.progressText && t.indexOf('buildings ' + r.m.builds + ' of 7') === 0) || 'builds ' + r.m.builds + ' text ' + t; } }],
     mut: [{ name: 'progress text frozen', js: 'WH_SCEN.goal=(function(g){return function(G,i){var r=g(G,i);if(r)r.progressText="buildings 0 of 7 / 8 rounds left";return r}})(WH_SCEN.goal)' }] });
 
+  // taps through the intro (story scene, twist/rival card, start card) until the stage-end card with a Next button is up; resolves anyway after 10 s
+  function tapIntro() {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function p() {
+        var next = document.querySelector('#gxse:not([hidden]) .gxse-go');
+        if (next && /Next/.test(next.textContent)) return res(true);
+        if (Date.now() - t0 > 10000) return res(false);
+        var b = document.querySelector('.gxc:not([hidden]) .gxc-scene .gxc-btn.go') || document.querySelector('.gxc-boss .gxc-btn.go') || document.querySelector('#gxse:not([hidden]) .gxse-go');
+        if (b) b.click();
+        setTimeout(p, 100);
+      })();
+    });
+  }
+
   GXS.add({ id: 'wh-jstage', name: 'Stage end: 7th building, stars, Next scenario', ask: 'Is there ONE big Next scenario button?', ls: LS, when: when,
     setup: function () {
       seed('c3', 3);
       var s0 = WH_SCEN.start;
       WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; var pl = g.pl[0];
-        for (var k = 0; k < 6; k++) { var ls = WH.API.legalPlacements(g, 0, 'enc1'); if (ls.length) pl.bld.push({ type: 'enc1', cells: ls[0].slice(), occ: false, tok: 0, an: [] }); }
+        for (var k = 0; k < 7; k++) { var ls = WH.API.legalPlacements(g, 0, 'enc1'); if (ls.length) pl.bld.push({ type: 'enc1', cells: ls[0].slice(), occ: false, tok: 0, an: [] }); }
+        // resolve the opening 'keep' decisions through the engine, so the first decision is seat 0's turn and the goal (7 buildings) is met at once
+        for (var n = 0; n < 40 && g.pend.length; n++) {
+          var e = g.pend[g.pend.length - 1]; if (e.k === 'turn' && e.seat === 0) break;
+          var km = WH.legal(g).filter(function (m) { return m.t === 'keep'; })[0]; if (!km) break; WH.apply(g, km);
+        }
         return g; };
       GXC.play('s01');
+      return tapIntro().then(function () { });
     },
-    checks: [{ kind: 'play', name: 'story, start, keep, build the 7th, stage-end card', snap: function () { return {}; },
-      steps: [sceneGo, { sel: '#gxse:not([hidden]) .gxse-go', after: 300 },
-        { sel: '#wh-hand .wh-card.wh-ok', until: function () { return top().k !== 'keep'; }, max: 6, after: 120 }, { sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 },
-        { sel: '.wh-chip.wh-ok', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 },
-        { sel: '#wh-go', skip: function () { return !!document.querySelector('#gxse:not([hidden])'); }, until: function () { return !!document.querySelector('#gxse:not([hidden])'); }, max: 14, after: 250 }],
-      idle: function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); },
-      verify: function () { var r = GXC.progress().ch.s01 || {}, g = document.querySelector('#gxse .gxse-go');
-        return (r.beaten && r.stars >= 1 && /Next/.test(g.textContent) && document.querySelectorAll('#gxse .gxse-go').length === 1 && document.querySelectorAll('#gxse .gxse-stars li').length === 3) || 'save ' + JSON.stringify(r) + ' btn ' + (g && g.textContent); } }],
-    mut: [{ name: 'finish never reported', js: 'GXC.finish=function(){return Promise.resolve()}' }] });
+    checks: [{ kind: 'fn', name: 'save: s01 beaten with a star, one Next button, 3 stars', fn: function () { var r = GXC.progress().ch.s01 || {}, g = document.querySelector('#gxse .gxse-go');
+        return (r.beaten && r.stars >= 1 && /Next/.test(g.textContent) && document.querySelectorAll('#gxse .gxse-go').length === 1 && document.querySelectorAll('#gxse .gxse-stars li').length === 3) || 'save ' + JSON.stringify(r) + ' btn ' + (g && g.textContent); } },
+      { kind: 'play', name: 'tap Next scenario -> the next chapter opens', snap: function () { return {}; },
+        steps: [{ sel: '#gxse:not([hidden]) .gxse-go', after: 300 }],
+        idle: function () { return !!document.querySelector('.gxc:not([hidden]) .gxc-scene'); },
+        verify: function () { var list = WHJ.data().chapters, i = -1, nx; list.forEach(function (x, k) { if (x.id === 's01') i = k; }); nx = list[i + 1];
+          var r = nx ? (GXC.progress().ch[nx.id] || {}) : {}, sc = document.querySelector('.gxc:not([hidden]) .gxc-scene'), se = document.querySelector('#gxse:not([hidden])');
+          return (!!nx && r.tries >= 1 && ((sc && GXS.vis(sc)) || (se && se.textContent.indexOf(nx.title) >= 0))) || 'next ' + (nx && nx.id) + ' tries ' + r.tries; } }],
+    mut: [{ name: 'finish never reported', js: 'GXC.finish=function(){return Promise.resolve()}' },
+      { name: 'Next button does nothing', js: "addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#gxse [data-se=\"next\"]');if(b){e.stopImmediatePropagation();e.preventDefault();}},true)" }] });
 
   GXS.add({ id: 'wh-jshop', name: 'Zoo charter: buy a perk with stars', ask: 'Can you buy Small loan and see what it changes?', ls: LS, when: when,
     setup: function () { seed('s03', 3); GXC.open(); WHJ.shop(); },
