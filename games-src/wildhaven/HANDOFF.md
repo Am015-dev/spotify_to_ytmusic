@@ -1,7 +1,7 @@
 # Wildhaven handoff (M1 engine, no UI yet)
 
 State: pure rules engine + data + AI + tests done. `node logic-test.js` 348/348 PASS (core rules + one test per card: 128 animals,
-64 sponsors, 32 projects, 11 final cards, 3 universities, 5 partner zoos). `node fuzz.js` 2000 games (see result below / BALANCE.md).
+64 sponsors, 32 projects, 11 final cards, 3 universities, 5 partner zoos). `node fuzz.js` 2000 games, 0 failures.
 `node sim.js 12 --md` writes BALANCE.md. build-all.py SWEEPS has `wildhaven: logic-test.js` (headless); the GAMES entry, modmap.py,
 shelf entry and deploy are for the UI worker.
 
