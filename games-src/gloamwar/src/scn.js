@@ -42,9 +42,34 @@
       { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } },
       { kind: 'play', name: 'a round is fought', snap: function () { return G.stats.battles; }, steps: [{ sel: '#sscene [data-primary]' }], idle: function () { return true; },
         verify: function () { var B = G.pend && G.pend.d; return SIMPLE.pending === 'round' || !G.pend || G.pend.h !== 'battle' || (B && B.round >= 1) || 'no round'; } }] });
+  // dice you can see (dice.js): the tray in the dock, the action roll, the hunt roll, a battle roll. Each shows N cubes that match the rules state.
+  var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { return e.getBoundingClientRect().width > 0; }); };
+  GXS.add({ id: 'gw-dicetray', name: 'Dice tray', ask: 'Can you tell what each die is for?', seed: 5, when: booted,
+    setup: function () { simpleAct(5); playEvents([{ k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: 1 }], false); render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sdock .stray .stdie', name: 'dice chips' },
+      { kind: 'fn', name: 'one chip per face, each with a use', fn: function () { var f = {}; G.dice.D.forEach(function (x, i) { f[x] = 1; }); var c = shown('#sdock .stdie'); return c.length === Object.keys(f).length && c.every(function (e) { return e.querySelector('small').textContent.length > 2; }) || 'chips ' + c.length + ' faces ' + Object.keys(f).length; } },
+      { kind: 'fn', name: 'roll tray shows every die rolled', fn: function () { var n = shown('#dtray .d3').length, want = G.dice.D.length + G.dice.G.length + 1; return n === want && window.DICE.last.settled || 'cubes ' + n + ' want ' + want; } },
+      { kind: 'play', name: 'a tapped die shows only its uses', snap: function () { return window.SIMPLE.dieF || ''; }, steps: [{ sel: '#sdock .stdie:not(.lit):not(.used)' }], idle: function () { return true; },
+        verify: function () { var f = window.SIMPLE.dieF, b = shown('#sdock .sbtn[data-o]'); return !!f && b.length > 0 && b.every(function (x) { return x.getAttribute('data-f') === f || !x.getAttribute('data-f'); }) || 'die ' + f + ' buttons ' + b.map(function (x) { return x.getAttribute('data-f'); }).join(','); } }] });
+  GXS.add({ id: 'gw-huntroll', name: 'Hunt roll', ask: 'Do you see the hunt dice land and which ones find the lantern?', seed: 7, when: booted,
+    setup: function () { simpleAct(7); var e = { k: 'hunt', rolls: [6, 2, 5], need: 5, hits: 2 }; SIMPLE.hunt = { e: e, dmg: 1, tile: null }; SIMPLE.pending = 'hunt'; render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sscene.on .shunt .d3', name: 'hunt dice' },
+      { kind: 'fn', name: '3 hunt dice, 2 lit as hits, settled', fn: function () { var n = shown('#sscene .shunt .d3').length, h = shown('#sscene .shunt .d3.hit').length; return n === 3 && h === 2 && window.DICE.last.settled || 'dice ' + n + ' hits ' + h; } },
+      { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
+  GXS.add({ id: 'gw-battleroll', name: 'Battle roll', ask: 'Do both armies roll dice, with hits lit and a hit count?', seed: 3, when: booted,
+    setup: function () {
+      begin({ side: 'D', seed: 3, dice: DICE, simple: true }); toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn;
+      G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
+      startBattle(G, 'D', 'ferrystone', 'ottercrag', null, {}); var k = 0, evs = [];
+      while (G.pend && G.pend.h === 'battle' && k++ < 20) { performMove(G, AI.move(G, 'normal')); evs = G.ev.slice(); G.ev = []; if (evs.some(function (e) { return e.k === 'round'; })) break; }
+      playEvents(evs, false); UI.hold = false; render(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#sscene.on .sdr .d3', name: 'battle dice' },
+      { kind: 'fn', name: 'cubes = dice rolled by both sides, hits lit', fn: function () { var R = SIMPLE.round && SIMPLE.round.B; if (!R) return 'no round'; var ok = function (o) { return o.r.filter(function (v) { return v !== 1 && v >= o.need; }).length; };
+        var n = shown('#sscene .sdr .d3').length, h = shown('#sscene .sdr .d3.hit').length; return n === R.ra.r.length + R.rd.r.length && h === ok(R.ra) + ok(R.rd) && shown('#sscene .dt-c').length === 2 || 'cubes ' + n + ' hits ' + h; } },
+      { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
   GXS.add({ id: 'gw-board', name: 'Map, dice and dock', ask: 'Can you see the map, your dice and the one thing to do?', seed: 5, when: booted,
     setup: function () { simpleAct(5); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#sdock .sdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Company' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
+    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Company' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
       { kind: 'fn', name: '104 regions', fn: function () { return document.querySelectorAll('.rg').length === 104 || 'regions ' + document.querySelectorAll('.rg').length; } },
       { kind: 'fn', name: 'armies drawn', fn: function () { return document.querySelectorAll('#dyn .tok').length > 20 || 'tokens ' + document.querySelectorAll('#dyn .tok').length; } }] });
   GXS.add({ id: 'gw-gloam', name: 'Play the Gloam', ask: 'As the Gloam, can you choose how hard to hunt?', seed: 6, when: booted,
