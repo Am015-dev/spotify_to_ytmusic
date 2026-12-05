@@ -299,7 +299,7 @@ SIMPLE.act = function (a) {
   if (a === 'next') { SIMPLE.pending = null; step(); }
   else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
   else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
-  else if (a === 'go') { step(); }
+  else if (a === 'go') { if (SIMPLE.goT && Date.now() - SIMPLE.goT < 700) return; SIMPLE.goT = Date.now(); step(); }   // repeated taps must not keep restarting the auto-play timer
   else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; SIMPLE.hunt = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
 };
 SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show
