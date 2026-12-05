@@ -20,7 +20,7 @@ button{font-family:inherit;color:inherit}
 #cv,#fxc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cv{image-rendering:pixelated}
 #fxc{pointer-events:none;image-rendering:pixelated}
-#order{position:absolute;left:4px;right:96px;top:4px;display:flex;gap:3px;pointer-events:none;overflow:hidden}
+#order{position:absolute;left:4px;right:96px;top:4px;display:flex;gap:3px;pointer-events:none;overflow:hidden}#order .ord{pointer-events:auto}
 .ord{position:relative;width:30px;height:38px;border-radius:4px;background:rgba(12,9,14,.82);border:1px solid #3a3142;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:0 0 auto}
 .ord canvas{width:22px;height:22px;image-rendering:pixelated;position:absolute;top:2px}
 .ord b{font:700 11px/1 var(--px);color:var(--ink);background:#000;padding:1px 2px;border-radius:2px;margin-bottom:1px}
@@ -731,7 +731,7 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 #herobar .hst .hic{font-style:normal;color:#e0524a;font-size:14px}
 #herobar .hst .cic2{display:inline-block;width:9px;height:12px;margin-left:4px;border:1.5px solid #e9d6a8;border-radius:2px;background:#5a3a20}
 @media (max-width:700px){
-  #tray.hand3 .fan .cd.wc .art{flex:0 0 38%;min-height:0}
+  #tray.hand3 .fan .cd.wc .art{flex:0 1 38%;min-height:0}   /* the art gives way, the card's text never runs under its bottom edge */
   #tray.hand3 .fan .cd.wc .half{flex:1 0 auto;justify-content:flex-start;padding:4px 5px!important}
   #tray.hand3 .fan .cd.wc .aw,#tray.hand3 .fan .cd.wc .am,#tray.hand3 .fan .cd.wc .tg{font-size:12px!important}
   #tray.hand3 .fan .cd.wc .av{font-size:18px}
@@ -741,8 +741,8 @@ html.desk #zoombox{left:14px!important;bottom:14px!important;top:auto!important;
 @media (max-width:700px){
   #tray.playrow{align-items:stretch;height:100%}
   #tray.playrow .cd.wc{--cw:calc((100vw - 40px) / 2);height:auto!important;min-height:0!important;max-height:100%}
-  #tray.playrow .cd.wc .art{flex:0 0 45%;height:auto;min-height:0}
-  #tray.playrow .cd.wc .half{flex:1 1 auto;min-height:44px!important;justify-content:center}
+  #tray.playrow .cd.wc .art{flex:1 1 0;height:auto;min-height:40px}   /* art takes what is left: the halves and the basic row (Attack 2 / Move 2) always fit above the hero bar */
+  #tray.playrow .cd.wc .half{flex:0 1 auto;min-height:44px!important;justify-content:center}
   #tray.playrow .cd.wc .aw,#tray.playrow .cd.wc .am,#tray.playrow .cd.wc .tg{font-size:13px!important}
 }
 .kwtip{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 16px));padding:10px 12px;border-radius:10px;background:#fff4d6;color:#2a1608;border:2px solid #1a0f05;box-shadow:0 8px 24px rgba(0,0,0,.6);font:400 15px/1.3 var(--tx);cursor:pointer}
@@ -803,3 +803,8 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 #start .sub{background:rgba(12,8,5,.78);padding:6px 12px;border-radius:8px;color:#f3e6c8;font-size:16px}
 /* briefing: the 3 stars you can earn (best ones lit) */
 .wd-stars{margin:4px 0 8px;padding-left:20px}.wd-stars li{margin:3px 0}.wd-stars li.on b{color:#f0a040}
+/* phone hand: exactly three whole cards across the full screen width, snapping card by card, so no card ever sits half off the screen (the > arrow says there are more) */
+@media (max-width:700px){
+  #tray.hand3 .fan{margin:0 -6px;padding:8px 0 4px 6px!important;gap:6px;scroll-snap-type:x mandatory;scroll-padding:0 0 0 6px}
+  #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:calc(100vw / 3 - 6px);flex:0 0 var(--cw)!important;width:var(--cw);scroll-snap-align:start}
+}

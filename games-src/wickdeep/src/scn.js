@@ -10,7 +10,7 @@
   GXS.boardOpen = function () { if (!booted()) return; fresh(1); };
   GXS.add({ id: 'wd-board', name: 'Board: pick two cards', ask: 'Can you pick 2 cards and go?', seed: 5, when: booted,
     setup: function () { fresh(1); return calm(); },
-    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'visible', sel: '#dkscen, #goalchip', name: 'goal chip' },
+    checks: [{ kind: 'visible', sel: '#cv', name: 'the hex map' }, { kind: 'visible', sel: '#tray .cd', name: 'a card in hand' }, { kind: 'fn', name: 'goal chip on screen', fn: function () { return onScr('#dkscen, #goalchip') || 'no goal chip on screen'; } },
       { kind: 'fn', name: 'ten cards in hand', fn: function () { return G.figs[0].hand.length === 10 || 'hand ' + G.figs[0].hand.length; } },
       { kind: 'play', name: 'pick 2 cards and Ready', snap: function () { return { r: G.phase }; },
         steps: [{ sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#tray .cd:not(.sel)' }, { sel: '#readybtn' }], idle: idle,
@@ -65,9 +65,11 @@
     checks: [{ kind: 'visible', sel: '#wdgloss', name: 'glossary' }] });
   // story proof states: mid-campaign map with a locked branch, briefing that remembers a choice, the choice, a story outro
   function storyCamp() { CAMP = WDC.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(function (i) { CAMP.done[i] = true; }); CAMP.flags = { hobb: 1, free: 1 }; CAMP.unlocked = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]; CAMP.party.forEach(function (h) { h.xp = 160; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); }); return CAMP; }
+  // the parchment map (ui13) opens on the current act: some match of sel must be fully on screen and on top (not only the first match in the page)
+  var onScr = function (sel) { return [].some.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); if (!GXS.vis(e) || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return false; var t = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !!t && (e === t || e.contains(t)); }); };
   GXS.add({ id: 'wd-story-map', name: 'Story map', ask: 'Can you read towns, side quests and locked paths?', seed: 21, when: booted,
     setup: function () { storyCamp(); WDUI.showCamp(); return calm(); },
-    checks: [{ kind: 'visible', sel: '.sact', name: 'a town line' }, { kind: 'visible', sel: '.node.locked', name: 'a locked path' }, { kind: 'visible', sel: '.node.open', name: 'the next scenario' }] });
+    checks: [{ kind: 'fn', name: 'a town line on screen', fn: function () { return onScr('.wline') || 'no town line on screen'; } }, { kind: 'fn', name: 'a locked path on screen', fn: function () { return onScr('.node.locked') || 'no locked path on screen'; } }, { kind: 'visible', sel: '.node.open', name: 'the next scenario' }] });
   GXS.add({ id: 'wd-story-brief', name: 'Story briefing', ask: 'Does the briefing read as a story?', seed: 22, when: booted,
     setup: function () { storyCamp(); CAMP.done[12] = CAMP.done[13] = true; CAMP.unlocked.push(13, 16); showBrief(16); return calm(); },
     checks: [{ kind: 'visible', sel: '#camp .sdlg', name: 'a speaker line' }, { kind: 'visible', sel: '#enterbtn', name: 'Enter' }] });
@@ -80,7 +82,7 @@
   // story + table presentation states (ui9, ui10)
   GXS.add({ id: 'wd-intro', name: 'Story intro', ask: 'Does the intro tell the story?', seed: 1, when: booted,
     setup: function () { WDUI.showTitle(); WD_STORYUI.intro(); return calm(); },
-    checks: [{ kind: 'visible', sel: '#storynext', name: 'Next' }, { kind: 'visible', sel: '#story .sart', name: 'panel art' }] });
+    checks: [{ kind: 'visible', sel: '#storynext', name: 'Next' }, { kind: 'fn', name: 'panel art', fn: function () { var b = document.getElementById('story'), a = b && b.querySelector('.sart'); if (a && GXS.vis(a)) return true; var bg = b && b.classList.contains('sfull') && getComputedStyle(b).backgroundImage; return (bg && bg !== 'none') || 'no art: no .sart and no full-bleed backdrop'; } }] });
   GXS.add({ id: 'wd-brief', name: 'Briefing', ask: 'Who speaks before the mission?', seed: 2, when: booted,
     setup: function () { CAMP = WDC.newCamp(['warden', 'ringer'], 0); CAMP.done[1] = true; CAMP.unlocked = [1, 2]; showBrief(2); return calm(); },
     checks: [{ kind: 'visible', sel: '#camp .sdlg', name: 'dialogue' }, { kind: 'visible', sel: '#enterbtn', name: 'Enter' }] });
@@ -90,8 +92,8 @@
   GXS.add({ id: 'wd-card', name: 'Card detail', ask: 'Can you read a whole card?', seed: 5, when: booted,
     setup: function () { fresh(1); return calm().then(function () { document.querySelector('#tray .cd').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); return calm(); }); },
     checks: [{ kind: 'visible', sel: '.cdbig .cd.wc', name: 'big card' }] });
-  GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,
-    setup: function () { fresh(1, null, 3); var n = 0; while (!G.done && n++ < 4000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
+  GXS.add({ id: 'wd-outro', name: 'Outro and choice', ask: 'Can you make the story choice?', seed: 3, when: booted,   // the story choices are on scenarios 3 and 11 since the story rewrite
+    setup: function () { fresh(3, null, 3); var n = 0; while (!G.done && n++ < 6000) { WD.apply(G, WDAI.choose(G)); G.ev = []; } UI.view = null; G.done.won = true; showResult(); return calm(); },
     checks: [{ kind: 'visible', sel: '#rs .sout .sdlg', name: 'outro' }, { kind: 'visible', sel: '#rs .schoice .btn', name: 'choice' }] });
 
   // ---- scenario end on the shared stage card (shell/gx-stage-end.js): stars, XP/gold, campaign strip, Next scenario
