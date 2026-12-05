@@ -64,3 +64,27 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - Gates: logic-test 348/348, fuzz 200 0 fail, build-all --quick 40 scenarios PASS, blind bot PASS lessons 1-10 phone, monkey 3 seeds x up to 1000 taps (997/907/974, 400 s limit) 0 errors 0 stuck.
 - scenario-mutate: 84% killed (128/153), target 90%. Survivors: the harness's glow-tap invariant reports "glowing target did not respond" (BASE-FAIL) on wh-ai/board/break/first/lesson/lessons/lock/pick/tip, but a manual Playwright replay (same UA, 390x763, touch, universal() calls) shows the tap does change GXS.fp; find what differs in scripts/scn-run.js checkScenario. Also add real taps to the looks-only cells (wh-result/soloend/rules/zoom/words/lesslist) and a number check to wh-preview.
 - Not done: UI-BAR rows at 5 sizes only checked at phone + PC; first-use tip shows over the hand (does not block taps).
+
+## M3 (5 Dec 2026): the journey wired into the page
+- `src/journey.js` (WHJ): wires the shared story kit `shell/gx-campaign.js` (GXC, `stageCard:true`) to `src/scenarios.js` (WH_SCEN). Title Start ->
+  journey map (6 acts, 55 nodes: 45 scenarios + the 10 lessons as chapters c1-c10, each lesson placed before the scenario that opens its feature:
+  l1-l3 first, l4 before s04, l5 s06, l6 s09, l7 s10, l8 s12, l10 s20, l9 s21) -> intro scene (Skip) -> twist/boss card (relabelled Start) ->
+  GXSE start card (goal, rival, twist, 3 stars) -> the scenario -> GXSE stage-end card (stars, ONE Next scenario, Replay, Journey map) -> outro -> map.
+  The kit gets a COPY of campaign.json (lesson chapters normalised, star tests -> `{k:'s0'..}` read from WH_SCEN.goal's `got`); window.CAMPAIGN is never mutated.
+- Goal: `#wh-goal` box in the dock (goal text + `WH_SCEN.goal().progressText` + twist; phone: one line, hidden while chips/choices show). Judged at seat-0
+  turn start and game end; done/lost -> `WHP.hold` stops the AI, stage-end card. Locked action cards: `WHJ.locked()` (`.wh-locked`, "Scenario N"), and
+  `play.js plan()` runs `WH_SCEN.filter` on seat 0's moves.
+- Choices: the 5 `CAMPAIGN.choices` are asked (no skip, both options say what they change) before the first chapter after their `after` scenario; flag in
+  `localStorage['wh-journey'].flags`, fed to `WH_SCEN.start`. Charter: header button on the map (`#wh-charter`), 9 perks, stars earned - spent, preview
+  "Now / After" from `WH_SCEN.perkEffects`, 44 px X, Esc, tap outside. Easier: the kit's offer after 2 losses (sheet + stage-end card) -> `easier` flag.
+  Journey end: winning s45 sets `jend`; the next map open shows the GXSE journey-end card (bosses, stars x of 165, title).
+- Save: GXC's `gns-campaign-wildhaven` (stars, tries, losses) + `wh-journey` {flags, perks, spent, jend}, all try/catch. Title Continue shows when a quick-game
+  save or journey progress exists (`wh-last` picks which). Journey scenarios do not save mid-game (replay from the map).
+- Map rubble: `render.js` draws buildings with `blocked` as grey rubble hexes with stones (no picture, no "empty").
+- Phone dock: while a building chip list shows, `#wh-go` sits above the chips (CSS order) so the primary never scrolls off.
+- Scenarios (`src/scn-journey.js`, inlined after scn.js; a separate file so scn.js stays with the gate worker): wh-jmap, wh-jstart (s11 rubble twist, loan
+  flag money), wh-jgoal (keep + build, progress = engine), wh-jstage (7th building -> stage-end card, save beaten), wh-jshop, wh-jchoice, wh-jeasy, wh-jjend;
+  real taps + engine/save verify + one mutant each.
+- Tests: `node tests/blind-bot.js --journey [--pc]` (title Start -> map -> s01, taps only the primary or else the first lit target -> stage-end card).
+- Weak / next: scenario numbering on the map counts lessons (s01 is node 4); no in-game coach in act-1 scenarios (hints flag unused); journey scenarios are
+  not resumable mid-game; the act-title unlocks are listed as rewards only.

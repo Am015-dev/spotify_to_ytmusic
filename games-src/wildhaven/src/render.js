@@ -147,9 +147,10 @@ var WHR = (function () {
       var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k];
       var g = sv('g', { class: 'wh-hex', 'data-cell': k });
       var fill = cell.t === 'R' ? '#9a8d78' : cell.t === 'W' ? '#5aa3cf' : '#8fbf6a';
-      if (bi != null) fill = BCOL[p.bld[bi].type] || '#b98a54';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : (BCOL[p.bld[bi].type] || '#b98a54');
       var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? '#3a2a14' : '#557a3d', 'stroke-width': bi != null ? 1.6 : 1 });
       g.appendChild(poly);
+      if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); }
       if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
       if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
       if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
@@ -166,7 +167,9 @@ var WHR = (function () {
       cx /= b.cells.length; cy /= b.cells.length;
       var g = sv('g', { class: 'wh-bld', 'data-bld': bi, 'pointer-events': 'none' });
       var an = b.an || [];
-      if (an.length) {
+      if (b.blocked) {
+        g.appendChild(sv('circle', { cx: cx - 6, cy: cy + 4, r: 4, fill: '#8a8073' })); g.appendChild(sv('circle', { cx: cx + 5, cy: cy - 3, r: 5, fill: '#544c43' }));
+      } else if (an.length) {
         an.slice(0, 3).forEach(function (aid, j) {
           var u = WHART.card(aid), ox = (j - (Math.min(an.length, 3) - 1) / 2) * 16;
           g.appendChild(sv('circle', { cx: cx + ox, cy: cy, r: 13, fill: '#fff', stroke: '#2b2418', 'stroke-width': 1.5 }));
@@ -230,7 +233,9 @@ var WHR = (function () {
     return row;
   }
   var LOCKAT = { cards: 4, assoc: 5, sponsors: 6 };
-  function lockWhy(a, short) { var n = LOCKAT[a] || 4; return short ? 'Lesson ' + n : actName(a) + ' unlocks in lesson ' + n + '.'; }
+  function lockWhy(a, short) {
+    if (window.WHJ && WHJ.lockWhy) { var j = WHJ.lockWhy(a, short); if (j) return j; }
+    var n = LOCKAT[a] || 4; return short ? 'Lesson ' + n : actName(a) + ' unlocks in lesson ' + n + '.'; }
   function hand(G, seat, P) {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);

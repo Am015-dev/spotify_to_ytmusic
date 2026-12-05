@@ -1,0 +1,204 @@
+/* Wildhaven journey (global WHJ): the shared story kit (shell/gx-campaign.js, GXC) wired to the journey scenarios (src/scenarios.js, WH_SCEN).
+   Map -> intro scene -> twist/boss card -> start card -> the scenario (goal box in the dock, live progress from WH_SCEN.goal) -> stage-end card.
+   Lessons l1-l10 are journey chapters too (c1-c10, placed before the scenario that opens their feature). Story choices (5) are asked before
+   the first scenario after their chapter; the zoo charter (perks bought with stars) opens from the map header. Save: GXC's own record +
+   localStorage 'wh-journey' {flags, perks, spent, jend}. */
+var WHJ = (function () {
+  var KEY = 'wh-journey', S = { flags: {}, perks: {}, spent: 0, jend: false }, D = null, CUR = null, ENDED = false, LAST = { won: false, got: [false, false, false] };
+  var KINDS = ['animals', 'build', 'cards', 'assoc', 'sponsors'];
+  var LES_AT = { l4: 's04', l5: 's06', l6: 's09', l7: 's10', l8: 's12', l10: 's20', l9: 's21' };
+  var PAD = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
+  var $ = function (s) { return document.querySelector(s); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') { S = { flags: o.flags || {}, perks: o.perks || {}, spent: o.spent || 0, jend: !!o.jend }; } } catch (e) { } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function cast(who) { return (window.CAMPAIGN && CAMPAIGN.cast && CAMPAIGN.cast[who]) || { name: who || '', color: '#3f8f4e' }; }
+  function portrait(who, size, c) {
+    c = c && c.name ? c : cast(who);
+    var d = el('div', 'wh-jpt'); d.style.width = d.style.height = size + 'px'; d.style.background = 'linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),' + (c.color || '#3f8f4e'); d.style.backgroundColor = c.color || '#3f8f4e'; d.style.fontSize = Math.max(12, Math.round(size * 0.38)) + 'px';
+    d.textContent = String(c.name || '?').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    return d;
+  }
+  // ---------------------------------------------------------------- data for the kit (a copy: WH_SCEN reads window.CAMPAIGN as it is)
+  function lessonChap(l, base, act) {
+    var st = (l.stars || []).map(function (s) { return typeof s === 'string' ? { text: s, how: s } : { text: s.text, want: s.want, how: s.how || s.text }; });
+    while (st.length < 3) st.push({ text: ['Finish the lesson', 'Finish it quickly', 'Finish it well'][st.length], how: 'Follow the glowing target' });
+    return { id: base.id, act: act, title: l.title, boss: false, lesson: l.id, intro: base.intro || [{ who: 'guide', text: 'A short lesson: follow the glowing target.' }], outro: base.outro || [],
+      opponent: JSON.parse(JSON.stringify(base.opponent)), setup: {}, twist: null, goal: { type: 'custom', text: l.goal }, hints: true, stars: st,
+      easier: { maxStars: 2, text: 'Same lesson, take your time.' }, unlock: [] };
+  }
+  function build() {
+    var src = JSON.parse(JSON.stringify(window.CAMPAIGN)), out = [], L = (window.WHL && WHL.lessons) || [], byL = {};
+    L.forEach(function (l) { byL[l.id] = l; });
+    var c1 = src.chapters.filter(function (c) { return c.lesson; })[0];
+    var n = 3;
+    src.chapters.forEach(function (c) {
+      if (c.lesson) { out.push(byL[c.lesson] ? lessonChap(byL[c.lesson], c, c.act) : c); return; }
+      Object.keys(LES_AT).forEach(function (lid) {
+        if (LES_AT[lid] !== c.id || !byL[lid]) return;
+        n++; out.push(lessonChap(byL[lid], { id: 'c' + n, opponent: c1.opponent, intro: [{ who: 'guide', text: 'Something new opens next. A short lesson first: follow the glowing target.' }] }, c.act));
+      });
+      (c.stars || []).forEach(function (s, i) { s.test = { k: 's' + i }; });
+      out.push(c);
+    });
+    out.forEach(function (c) { if (c.lesson && out.some(function (o) { return o !== c && !o.lesson && o.title === c.title; })) c.title = 'Lesson: ' + c.title; });
+    src.chapters = out;
+    return src;
+  }
+  function trueN(a) { return (a || []).filter(Boolean).length; }
+  function prog() { try { return GXC.progress(); } catch (e) { return { ch: {} }; } }
+  function earned() { var p = prog().ch || {}, n = 0; for (var k in p) n += p[k].stars || 0; return n; }
+  function idx(id) { for (var i = 0; i < D.chapters.length; i++) if (D.chapters[i].id === id) return i; return -1; }
+  // ---------------------------------------------------------------- start / goal / finish
+  function start(def) {
+    LAST = { won: false, got: [false, false, false] }; ENDED = false; CUR = def;
+    try { localStorage.setItem('wh-last', 'journey'); } catch (e) { }
+    if (def.lesson) {
+      WHL.onDone = function (r) { LAST = { won: r.won, got: r.got }; api.fin(); };
+      WHL.play(def.lesson, { journey: true }); return;
+    }
+    var G = WH_SCEN.start(def.id, S.perks, S.flags, { easier: !!def.easy, seed: (Date.now() % 100000) + 1 });
+    WHP.onEnd = function () { check(true); }; WHP.hold = function () { return ENDED; };
+    WHP.load(G, { noSave: true, journey: def.id });
+  }
+  function goalBox(show) { var b = $('#wh-goal'); if (b) b.hidden = !show; return b; }
+  function check() {
+    var G = window.WHP && WHP.game();
+    if (!CUR || CUR.lesson || !G || !G.scn || G.scn.id !== CUR.id) { if (!CUR || !CUR.lesson) goalBox(false); return; }
+    var r = WH_SCEN.goal(G, CUR.id); if (!r) return;
+    var b = goalBox(true);
+    if (b) {
+      b.innerHTML = '';
+      b.appendChild(el('b', 'wh-gk', 'Goal'));
+      b.appendChild(el('span', 'wh-gt', CUR.goal.text));
+      b.appendChild(el('span', 'wh-gp', r.progressText));
+      if (CUR.twist && CUR.twist.text) b.appendChild(el('span', 'wh-gtw', 'Twist: ' + CUR.twist.text));
+    }
+    var t = G.pend[G.pend.length - 1];
+    if (ENDED || !(G.over || (t && t.k === 'turn' && t.seat === 0))) return;
+    if (r.done || r.lost) { ENDED = true; LAST = { won: !!r.done, got: r.got.slice() }; setTimeout(function () { api.fin(); }, 400); }
+  }
+  function fin() {
+    var def = CUR; if (!def) return;
+    WHP.onEnd = null; WHP.hold = null; CUR = null; goalBox(false);
+    if (LAST.won && def.id === 's45') { S.jend = true; save(); }
+    try { WHSFX && WHSFX.play && WHSFX.play(LAST.won ? 'win' : 'lose'); } catch (e) { }
+    GXC.finish(WHP.game(), { won: LAST.won, stars: LAST.won ? trueN(LAST.got) : 0 });
+  }
+  function quit() { if (!CUR) return; CUR = null; ENDED = true; WHP.onEnd = null; WHP.hold = null; if (window.WHL) WHL.onDone = null; goalBox(false); }
+  function active() { return CUR; }
+  function locked() {
+    var G = window.WHP && WHP.game();
+    if (!CUR || CUR.lesson || !G || !G.scn || !G.scn.feats) return [];
+    return KINDS.filter(function (k) { return G.scn.feats.indexOf(k) < 0; });
+  }
+  function lockWhy(a, short) {
+    if (!CUR || CUR.lesson || !D) return null;
+    var c = D.chapters.filter(function (x) { return x.feat && [].concat(x.feat).indexOf(a) >= 0; })[0]; if (!c) return null;
+    var n = parseInt(c.id.slice(1), 10), nm = (window.WH_NAMES && WH_NAMES.actions && WH_NAMES.actions[a]) || (a.charAt(0).toUpperCase() + a.slice(1));
+    if (typeof nm === 'object') nm = nm.name || nm.n || a;
+    return short ? 'Scenario ' + n : nm + ' opens in journey scenario ' + n + '.';
+  }
+  // ---------------------------------------------------------------- story choices (real decisions, no skip)
+  function pendingChoice(id) {
+    var i = idx(id), p = prog().ch || {};
+    return ((window.CAMPAIGN && CAMPAIGN.choices) || []).filter(function (ch) { return p[ch.after] && p[ch.after].beaten && !S.flags[ch.id] && i > idx(ch.after); })[0] || null;
+  }
+  function choice(ch) {
+    return new Promise(function (done) {
+      var ov = el('div', 'wh-jov'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'A choice');
+      var cd = el('div', 'wh-jcard wh-jchoice'), c = cast(ch.who);
+      cd.appendChild(el('div', 'wh-jk', 'A choice'));
+      var hd = el('div', 'wh-jwho'); hd.appendChild(portrait(ch.who, 64, c)); hd.appendChild(el('b', '', c.name)); cd.appendChild(hd);
+      cd.appendChild(el('p', 'wh-jtext', ch.text));
+      ch.options.forEach(function (o) {
+        var b = el('button', 'wh-jopt'); b.type = 'button'; b.setAttribute('data-opt', o.v);
+        b.appendChild(el('b', '', o.label)); b.appendChild(el('span', '', o.effect));
+        b.onclick = function () { S.flags[ch.id] = o.v; save(); if (ov.parentNode) ov.parentNode.removeChild(ov); done(o.v); };
+        cd.appendChild(b);
+      });
+      cd.appendChild(el('p', 'wh-jnote', 'Both paths can win. Your choice changes the next scenarios.'));
+      ov.appendChild(cd); document.body.appendChild(ov);
+      try { cd.querySelector('.wh-jopt').focus(); } catch (e) { }
+    });
+  }
+  // ---------------------------------------------------------------- zoo charter (perks bought with stars)
+  function sum(e) {
+    var t = [];
+    if (e.money) t.push('+' + e.money + ' money'); if (e.appeal) t.push('+' + e.appeal + ' appeal'); if (e.rep) t.push('+' + e.rep + ' reputation');
+    if (e.x) t.push('+' + e.x + ' X-token' + (e.x > 1 ? 's' : '')); if (e.helpers) t.push('+' + e.helpers + ' helper'); if (e.keep) t.push('keep ' + e.keep + ' more card');
+    (e.up || []).forEach(function (k) { t.push((k.charAt(0).toUpperCase() + k.slice(1)) + ' upgraded'); }); if (e.slotAnimals) t.push('Animals in slot ' + e.slotAnimals);
+    return t.join(', ') || 'nothing yet';
+  }
+  function left() { return earned() - (S.spent || 0); }
+  function shop() {
+    var old = $('.wh-jov.wh-jshop'); if (old) old.parentNode.removeChild(old);
+    var ov = el('div', 'wh-jov wh-jshop'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Zoo charter');
+    var w = el('div', 'wh-jwin');
+    var close = function () { document.removeEventListener('keydown', esc); if (ov.parentNode) ov.parentNode.removeChild(ov); };
+    var esc = function (e) { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    var x = el('button', 'wh-jx', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close; w.appendChild(x);
+    w.appendChild(el('h3', '', 'Zoo charter'));
+    w.appendChild(el('p', 'wh-jbank', 'Stars to spend: ' + left() + ' (earned ' + earned() + ', spent ' + (S.spent || 0) + ')'));
+    w.appendChild(el('p', 'wh-jnote', 'Every perk helps in every scenario from now on.'));
+    (CAMPAIGN.perks || []).forEach(function (pk) {
+      var lv = S.perks[pk.id] || 0, max = pk.levels.length, r = el('div', 'wh-jperk');
+      var t = el('div', 'wh-jpt2'); t.appendChild(el('b', '', pk.name)); t.appendChild(el('span', '', pk.text));
+      t.appendChild(el('small', '', 'Level ' + lv + ' of ' + max));
+      var now = {}, nx = {}; now[pk.id] = lv; nx[pk.id] = Math.min(max, lv + 1);
+      t.appendChild(el('span', 'wh-jprev', 'Now: ' + sum(WH_SCEN.perkEffects(now)) + (lv < max ? ' · After: ' + sum(WH_SCEN.perkEffects(nx)) : '')));
+      r.appendChild(t);
+      var b = el('button', 'wh-jbuy'); b.type = 'button'; b.setAttribute('data-perk', pk.id);
+      if (lv >= max) { b.textContent = 'Bought'; b.disabled = true; }
+      else { var cost = pk.levels[lv].cost; b.textContent = 'Buy for ' + cost + ' stars'; b.disabled = left() < cost; if (b.disabled) b.setAttribute('aria-label', 'Needs ' + cost + ' stars'); b.onclick = function () { if (left() < cost) return; S.perks[pk.id] = lv + 1; S.spent = (S.spent || 0) + cost; save(); close(); shop(); }; }
+      r.appendChild(b); w.appendChild(r);
+    });
+    ov.appendChild(w); document.body.appendChild(ov);
+    try { x.focus(); } catch (e) { }
+  }
+  // ---------------------------------------------------------------- journey end (after the final boss)
+  var open0 = null;
+  function journeyEnd() {
+    var p = prog().ch || {}, bosses = D.chapters.filter(function (c) { return c.boss; }), beaten = bosses.filter(function (c) { return p[c.id] && p[c.id].beaten; }).length;
+    var total = D.chapters.length * 3, E = earned();
+    GXSE.result({ won: true, noun: 'Journey', kicker: 'The Wildhaven Journey', title: 'Journey complete', sub: 'Juniper shakes your hand: Wildhaven is the finest park on the river.', art: WHART.url('ui-map'), theme: { acc: '#e0a93b' },
+      stars: GXSE.rows([{ text: 'All 6 acts done' }, { text: 'All ' + bosses.length + ' bosses beaten', how: 'Beat every boss (' + beaten + ' of ' + bosses.length + ')' }, { text: 'Most stars', how: 'Earn 80% of all stars' }], [true, beaten === bosses.length, E >= 0.8 * total]),
+      score: 'Stars: ' + E + ' of ' + total, extra: 'Title: Wildhaven Champion', next: { last: true }, lastText: 'You finished the Wildhaven Journey.', mapLabel: 'Journey map',
+      onMap: function () { api.mapBack(); }, onReplay: function () { api.mapBack(); } });
+    // the journey is over: ONE primary (back to the map), no 'replay for more stars' on the finish card
+    try { var rp = document.querySelector('#gxse [data-se="replay"]'), mp = document.querySelector('#gxse [data-se="map"]'); if (rp) rp.parentNode.removeChild(rp); if (mp) { mp.className = 'gxse-go'; mp.focus(); } } catch (e) { }
+  }
+  function hasProgress() { var p = prog().ch || {}; for (var k in p) if (p[k].tries > 0) return true; return false; }
+  // ---------------------------------------------------------------- boot
+  function boot() {
+    if (!window.GXC || !window.WH_SCEN || !window.WHP || !window.CAMPAIGN) return;
+    load(); D = build();
+    var art = window.WHART && WHART.url('ui-map');
+    GXC.init({ game: 'wildhaven', data: D, stageCard: true, cardTheme: { acc: '#e0a93b' }, startArt: art, endArt: { win: art, lose: art },
+      startChapter: function (d) { api.start(d); }, isWon: function () { return !!LAST.won; },
+      metrics: function () { return { won: LAST.won, s0: LAST.got[0], s1: LAST.got[1], s2: LAST.got[2] }; },
+      portrait: function (who, size, c) { return portrait(who, size, c); },
+      headButtons: function () { var b = el('button', 'gxc-ib', 'Charter'); b.id = 'wh-charter'; b.type = 'button'; b.setAttribute('aria-label', 'Zoo charter: perks bought with stars'); b.onclick = function () { api.shop(); }; return [b]; },
+      onExit: function () { WHP.title(); },
+      scores: function (G) { return WH.score(G); }, seats: function (G) { return G.seats.map(function (s, i) { return { name: s.name, me: i === 0, ai: s.ai }; }); } });
+    open0 = GXC.open;
+    GXC.open = function () {
+      var T = $('#wh-title'); if (T) T.hidden = true;
+      if (S.jend) { S.jend = false; save(); return api.journeyEnd(); }
+      var r = open0.apply(GXC, arguments);
+      try { document.querySelectorAll('.gxc-lock').forEach(function (l) { l.innerHTML = PAD; }); } catch (e) { }
+      return r;
+    };
+    var boss0 = GXC.bossCard;
+    GXC.bossCard = function () { var r = boss0.apply(GXC, arguments); try { var g = $('.gxc-boss .gxc-btn.go'); if (g) g.textContent = 'Start'; } catch (e) { } return r; };
+    var play0 = GXC.play;
+    GXC.play = function (id, opt) { var ch = pendingChoice(id); if (ch) return api.choice(ch).then(function () { play0.call(GXC, id, opt); }); return play0.call(GXC, id, opt); };
+    WHP.hooks.render.push(function () { check(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
+  var api = { open: function () { GXC.open(); }, start: start, check: check, locked: locked, lockWhy: lockWhy, active: active, hasProgress: hasProgress, shop: shop, choice: choice,
+    journeyEnd: journeyEnd, quit: quit, state: function () { return S; }, save: save, load: load, last: function () { return LAST; }, data: function () { return D; }, fin: fin, mapBack: function () { open0.call(GXC); }, pendingChoice: pendingChoice, earned: earned };
+  return api;
+})();

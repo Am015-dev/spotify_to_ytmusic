@@ -17,13 +17,13 @@ pre = ('window.WH_HAVE=' + json.dumps(have) + ';window.WH_MUSIC=[];\n'
        + 'window.CAMPAIGN=' + json.dumps(camp_obj, separators=(',', ':'), ensure_ascii=False) + ';\n')
 
 # (name, path, required). Order = load order. Engine files come before the UI files.
-SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', os.path.join(S, 'scn.js')), ('shell.js', os.path.join(SH, 'shell.js')),
+SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', os.path.join(S, 'scn.js')), ('scn-journey.js', os.path.join(S, 'scn-journey.js')), ('shell.js', os.path.join(SH, 'shell.js')),
             ('gx-kit.js', os.path.join(SH, 'gx-kit.js')), ('gx-viewport.js', os.path.join(SH, 'gx-viewport.js')), ('gx-help.js', os.path.join(SH, 'gx-help.js')),
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js'))]
-ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js']
-UI_JS = ['art.js', 'sfx.js', 'render.js', 'play.js', 'windows.js', 'lessons.js']
-OPTIONAL = {'scn.js'} | set(UI_JS)
+ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
+UI_JS = ['art.js', 'sfx.js', 'render.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js']
+OPTIONAL = {'scn.js', 'scn-journey.js'} | set(UI_JS)
 
 SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), False) for f in ENGINE_JS] + [(f, os.path.join(S, f), True) for f in UI_JS]
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-stage-end.css'))

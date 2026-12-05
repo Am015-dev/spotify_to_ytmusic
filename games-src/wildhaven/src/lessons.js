@@ -160,14 +160,15 @@ var WHL = (function () {
     WHP.openWin('Lessons', w);
   }
   function start() { var b = best(); for (var i = 0; i < 3; i++) if (!b[L[i].id]) return play(L[i].id); WHP.newGame({}); }
-  function play(id) {
+  function play(id, o) {
     var l = L[idx(id)] || L[0]; cur = l; si = 0; learned = ''; turns = 0; ended = false;
+    if (!(o && o.journey)) WHL.onDone = null;
     var G = l.setup(); startBld = G.pl[0].bld.length; startZoo = G.pl[0].zoo.length; startGot = gotN(G);
     startHand = G.pl[0].hand.length; startSp = G.pl[0].spons.length; startBrk = G.breaks; startCons = G.pl[0].cons; startRep = G.pl[0].rep; lesDisp = G.disp.slice();
     WHP.onEnd = function () { finish(false); };
     WHP.hold = function () { var g = WHP.game(); return !!(cur && g && (ended || cur.done(g))); };
     WHP.load(G, { noSave: true, lesson: l.id });
-    if (window.GXSE && GXSE.start && !window.WH_TURBO && !(window.GXS && GXS.on)) {
+    if (!(o && o.journey) && window.GXSE && GXSE.start && !window.WH_TURBO && !(window.GXS && GXS.on)) {
       hide();
       GXSE.start({ kicker: 'Lesson ' + (idx(l.id) + 1) + ' of ' + L.length, title: l.title, goal: l.goal, notes: [], stars: GXSE.rows(l.stars, []), progress: prog(idx(l.id)), theme: { acc: '#e0a93b' }, art: WHART.url('ui-map'), onPlay: function () { WHP.render(); }, onBack: function () { WHL.quit(); WHP.title(); } });
     }
@@ -179,6 +180,7 @@ var WHL = (function () {
     if (won) saveBest(l.id, n);
     hide();
     WHP.onEnd = null; WHP.hold = null; cur = null;
+    if (typeof WHL.onDone === 'function') { var cb = WHL.onDone; WHL.onDone = null; cb({ id: l.id, won: won, got: won ? got : [false, false, false], stars: won ? n : 0 }); return; }
     if (!window.GXSE) { WHP.toast(won ? 'Lesson complete' : 'Try again'); return; }
     var ids = L.map(function (x) { return x.id; });
     GXSE.result({ won: won, noun: 'Lesson', kicker: 'Lesson ' + (i + 1), title: won ? l.title + ': done' : 'Not yet', stars: GXSE.rows(l.stars, won ? got : [false, false, false]), progress: prog(i),
@@ -242,9 +244,8 @@ var WHL = (function () {
     WHP.hooks.render.push(function () { if (!cur) { hide(); document.querySelectorAll('.wh-coach-t').forEach(function (e) { e.classList.remove('wh-coach-t'); }); return; } check(); setTimeout(place, 30); });
     WHP.hooks.act.push(function (G, mv, s) { if (cur && s === 0 && (mv.t === 'act' || mv.t === 'xtok')) turns++; });
     addEventListener('resize', function () { setTimeout(place, 160); });
-    try { if (window.GXC && window.CAMPAIGN && CAMPAIGN.chapters) GXC.init({ game: 'wildhaven', data: window.CAMPAIGN, startChapter: function (ch) { play(ch.lesson || 'l1'); }, isWon: function () { return true; } }); } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   function quit() { cur = null; ended = true; WHP.onEnd = null; WHP.hold = null; hide(); }
-  return { quit: quit, start: start, play: play, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; } };
+  return { quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; } };
 })();

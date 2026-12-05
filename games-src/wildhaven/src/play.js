@@ -120,7 +120,8 @@ var WHP = (function () {
     if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
     var t = top(); if (!t) return P;
     if (isAI(t.seat)) { P.step = 3; P.prompt = seatName(t.seat) + ' is playing'; P.primary = { label: 'Continue', fn: runAI }; return P; }
-    var L = WH.legal(G), used = [], p = G.pl[t.seat], k = t.k;
+    var L = WH.legal(G); if (opts.journey && window.WH_SCEN && t.seat === 0) L = WH_SCEN.filter(G, L);
+    var used = [], p = G.pl[t.seat], k = t.k;
     var use = function (m) { used.push(m); };
     var setMv = function (m) { U.mv = m; sfx('select'); render(); };
     var by = function (f) { return L.filter(f); };
@@ -135,6 +136,7 @@ var WHP = (function () {
       var actsM = by(function (m) { return m.t === 'act'; });
       // lessons reveal features step by step: locked action cards are not lit (never empties the list, so no stall)
       var lk = (opts.lesson && window.WHL && WHL.locked) ? WHL.locked() : [];
+      if (opts.journey && window.WHJ && WHJ.locked) lk = WHJ.locked();
       var open = actsM.filter(function (m) { return lk.indexOf(m.a) < 0; });
       if (open.length) { P.locked = lk; actsM.forEach(function (m) { if (lk.indexOf(m.a) >= 0) use(m); }); actsM = open; }
       actsM.forEach(function (m) { use(m); P.acts[m.a] = 1; });
@@ -449,9 +451,15 @@ var WHP = (function () {
     box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
     box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
     var st = el('button', 'wh-primary wh-big', 'Start'); st.id = 'wh-start'; st.type = 'button';
-    st.onclick = function () { T.hidden = true; if (window.WHL && WHL.start) WHL.start(); else newGame({}); };
+    st.onclick = function () { if (window.WHJ) { T.hidden = true; WHJ.open(); return; } T.hidden = true; if (window.WHL && WHL.start) WHL.start(); else newGame({}); };
     box.appendChild(st);
-    if (hasSave()) { var co = el('button', 'wh-sec', 'Continue'); co.id = 'wh-cont'; co.type = 'button'; co.onclick = function () { T.hidden = true; try { load(WH.deserialize(localStorage.getItem('wh-save')), {}); } catch (e) { newGame({}); } }; box.appendChild(co); }
+    var hasJ = !!(window.WHJ && WHJ.hasProgress && WHJ.hasProgress());
+    if (hasSave() || hasJ) { var co = el('button', 'wh-sec', 'Continue'); co.id = 'wh-cont'; co.type = 'button'; co.onclick = function () {
+      var last = null; try { last = localStorage.getItem('wh-last'); } catch (e) { }
+      if (last === 'journey' && window.WHJ && WHJ.hasProgress && WHJ.hasProgress()) { T.hidden = true; WHJ.open(); return; }
+      if (hasSave()) { T.hidden = true; try { load(WH.deserialize(localStorage.getItem('wh-save')), {}); } catch (e) { newGame({}); } return; }
+      T.hidden = true; if (window.WHJ) WHJ.open();
+    }; box.appendChild(co); }
     var q = el('div', 'wh-quick');
     q.appendChild(el('span', 'wh-ql', 'Quick game'));
     var sl = el('p', 'wh-solo', SOLO); sl.hidden = quick.n !== 0;
@@ -475,9 +483,11 @@ var WHP = (function () {
     var go = { players: n, seats: seats, seed: o.seed || (Date.now() % 100000) + 1, map: o.map || 'A' };
     if (n === 1) go.solo = o.level || 'easy';
     var g = WH.newGame(go);
+    try { localStorage.setItem('wh-last', 'quick'); } catch (e) { }
     load(g, o);
   }
   function load(g, o) {
+    if (!(o && (o.journey || o.lesson)) && window.WHJ && WHJ.quit) WHJ.quit();
     opts = o || {}; G = g; window.G = G; U = {}; aiWait = null; hideBanner(); clearTimeout(timer);
     var T = $('#wh-title'); if (T) T.hidden = true;
     try { GX.close(); } catch (e) { }
