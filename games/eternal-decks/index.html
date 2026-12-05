@@ -2709,7 +2709,7 @@ if (typeof module !== 'undefined') module.exports = EDBOT;
   function topBar() {
     var R = U.R, t = $('#top');
     if (!R) { t.innerHTML = '<div class="stat h1" style="font-family:var(--fh)">Eternal Decks</div><div class="sp"></div><button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>'; }
-    else t.innerHTML = '<div class="stat hpb" data-engine="EDUI.R.hp">' + IC.heart + '<span id="t-hp">' + R.hp + '/' + R.maxhp + '</span></div><div class="stat gold">' + IC.coin + '<span id="t-gold">' + R.gold + '</span></div>' +
+    else t.innerHTML = '<div class="stat hpb">' + IC.heart + '<span id="t-hp" data-engine="EDUI.R.hp">' + R.hp + '</span>/' + R.maxhp + '</div><div class="stat gold">' + IC.coin + '<span id="t-gold">' + R.gold + '</span></div>' +
       '<div class="stat floor">Act ' + R.act + ' &middot; ' + R.floor + '/' + (ED.FLOORS + 1) + '</div><div class="sp"></div>' +
       '<button class="ib" id="b-deck" aria-label="Deck">' + IC.deck + '</button>' + (R.feats.relics ? '<button class="ib" id="b-relics" aria-label="Relics">' + IC.relic + '</button>' : '') +
       '<button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>';
@@ -2872,6 +2872,7 @@ if (typeof module !== 'undefined') module.exports = EDBOT;
   }
   function combat() {
     var R = U.R, C = R.c, H = D.HEROES[R.hero];
+    topBar();
     var wide = innerWidth >= 1000;
     $('#main').innerHTML = '<div id="stage" data-board>' +
       '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div style="color:var(--ink2);font-size:16px">' + esc(H.title) + '</div><div class="kw">' + H.keys.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
