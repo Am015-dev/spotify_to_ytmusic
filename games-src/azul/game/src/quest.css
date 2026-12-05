@@ -11,7 +11,7 @@
 .qnodes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px}
 .qn{min-height:48px;border-radius:10px;border:0;background:#fff;color:#2a2233;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 var(--tint)}
 .qn.boss{grid-column:span 5;background:var(--tint);color:#1b1424}.qn.lock{opacity:.4;cursor:default}.qn.done{background:#fff8dd}
-.qs i{font-style:normal;color:#a89c88;font-size:14px;line-height:1}.qs i.on{color:#d99a00}
+.qs i{font-style:normal;color:#857760;font-size:14px;line-height:1}.qs i.on{color:#d99a00}
 .qnote{margin:0 10px 10px;font-size:12px}
 .qdock{display:flex;gap:6px;padding:8px;background:#efe3c8}.qdock button{flex:1;min-height:44px;border:0;border-radius:10px;background:#2a2233;color:#fbf3e2;font-weight:700;font-size:14px;cursor:pointer}
 .qbig{font-size:18px;font-weight:700;margin:4px 0}.qrules{list-style:none;padding:0;margin:8px 0}.qrules li{padding:3px 0}
