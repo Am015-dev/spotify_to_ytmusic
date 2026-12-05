@@ -1,0 +1,328 @@
+/* Gloamwar simple play (the default): a turn rail with the real turn steps, the Company's road as a hero strip, ONE primary
+   button and at most two secondary choices. The engine, the AI and the full controls stay underneath ("Full controls").
+   Every option is a legal move ranked by the AI's own scoring (ai.js scoreTop), so the label and the move always match. */
+var SIMPLE = { on: true, pending: null, cur: null, checkT: 0, rollT: 0, skip: false, intent: null, sb: null, round: null, key: '' };
+try { SIMPLE.on = localStorage.getItem('gw-full') !== '1' && !/[?&]full=1/.test(location.search); } catch (e) { }
+try { if (localStorage.getItem('gw-lv') == null) localStorage.setItem('gw-lv', '"easy"'); } catch (e) { }   // Easy is the default difficulty
+SIMPLE.active = function () { return !!(SIMPLE.on && typeof UI !== 'undefined' && UI.mode !== 'tut' && UI.mode !== 'lesson'); };
+var RAIL = [['lantern', 'Lantern', 'lantern'], ['roll', 'Roll', 'hourglass'], ['act', 'You', 'swords'], ['rival', 'Rival', 'eye'], ['check', 'Check', 'crown']];
+var S_WHY = { cmove: 'The lantern reaching the Kiln wins the war.', chide: 'A hidden lantern can walk again.', nzmove: 'Riders near the lantern make the hunt stronger.',
+  attack: 'Beaten armies cannot defend your cities.', lattack: 'Beaten armies cannot defend your cities.', sortie: 'Break the siege before the walls fall.',
+  amove: 'Armies close to the enemy can strike next.', lmove: 'Armies close to the enemy can strike next.', dip: 'Only nations at war can attack and raise troops.',
+  recruit: 'More troops win more battles.', minion: 'Every champion gives you one more die.', hero: 'Every champion gives you one more die.', card: 'Cards bend the rules once.',
+  draw: 'More cards, more options next turn.', csep: 'A hero at home wakes his nation.', charmove: 'Heroes lead armies and wake nations.', lamp: 'The Lamp turns a die into the one you need.',
+  pass: 'Let the rival spend dice first.', skip: 'Nothing useful for this die now.', hunt: 'More hunt dice find the lantern more often, but leave fewer for war.',
+  taint: 'Taint 12 loses the game.', absorb: 'A hero can take the blow instead of the lantern.', cdone: 'Hidden, the lantern walks without being seen.', road: 'From the Ashen Road the lantern climbs to the Kiln.',
+  declare: 'Resting in a friendly city heals 1 taint.', bcard: 'A combat card changes this round only.', cont: 'Fight on while you are stronger.', cease: 'Stop before you lose more troops.',
+  field: 'In the field both sides roll.', walls: 'Behind walls the enemy hits less often.', stand: 'Standing keeps the region.', retreat: 'Retreat saves the army.' };
+function sJ(m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return JSON.stringify(c); }
+function sEq(a, b) { return !!a && !!b && sJ(a) === sJ(b); }
+SIMPLE.chap = function () { try { if (!G || !G.scn) return 99; var ch = CAMPAIGN.chapters; for (var i = 0; i < ch.length; i++) if (ch[i].id === G.scn.id) return i + 1; } catch (e) { } return 99; };
+// what the player may choose between: chapters 1-5 only the Company, battles and marches (plus what the chapter goal needs); the rest unlocks with the campaign
+SIMPLE.cats = function () {
+  var n = SIMPLE.chap(), ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; }, c = { lantern: 1, attack: 1, march: 1 };
+  var g = G.scn && G.scn.goal ? G.scn.goal.k : '';
+  if (g === 'war') c.rally = 1;
+  if (n > 5) { if (has('politics') || has('muster')) c.rally = 1; if (has('cards')) c.card = 1; if (has('heroes')) c.heroes = 1; if (has('lamps')) c.lamp = 1; }
+  return c;
+};
+function sCat(m) {
+  if (m.t === 'lamp') return 'lamp'; if (m.t === 'pass') return 'pass'; if (m.t !== 'die') return null;
+  return { cmove: 'lantern', chide: 'lantern', nzmove: 'lantern', csep: 'heroes', charmove: 'heroes', attack: 'attack', lattack: 'attack', sortie: 'attack', amove: 'march', lmove: 'march',
+    dip: 'rally', recruit: 'rally', minion: 'rally', hero: 'rally', card: 'card', draw: 'card', skip: 'skip' }[m.a] || 'other';
+}
+// the attack target and the march the AI scoring had in mind (so the follow-up picks exactly what the button said)
+function sAtk(s, m) {
+  var best = null, bv = -1e9, ts = m.a === 'sortie' ? [m.from] : attackTargets(G, s, m.from, m.a === 'lattack');
+  ts.forEach(function (to) { var o = battleOdds(G, s, m.from, to), v = (o.r - 1.35) * 6 + (o.r >= 1.2 ? settleVal(to) * 3 : 0); if (v > bv) { bv = v; best = { to: to, ua: o.ua, ud: o.ud }; } });
+  if (best && m.a === 'sortie') { best.ua = units(G.IN[m.from]); best.ud = units(G.A[m.from]); }
+  return best;
+}
+function sMarch(s, m) {
+  var base = posVal(G, s), best = null, bv = -1e9, armies = m.a === 'lmove' ? [m.from] : armiesOf(G, s);
+  armies.forEach(function (r) { moveArmyTargets(G, s, r, m.a === 'lmove').forEach(function (to) { var c = aiClone(G); moveArmy(c, s, r, to, G.A[r]); var g = posVal(c, s) - base; if (g > bv) { bv = g; best = { from: r, to: to }; } }); });
+  return best;
+}
+SIMPLE.actOpts = function (ms) {
+  var s = sideToAct(G), best = {}; AI._memo = {};
+  ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
+  var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
+  if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
+  var allow = SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
+  list = [first].concat(list.filter(function (o) { return o !== first; }));
+  list.slice(1).forEach(function (o) { if (out.length < 3 && allow[o.c] && o.v > -0.5 && o.c !== 'pass' && o.c !== 'lamp') out.push(o); });
+  out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
+  return out;
+};
+// label: [title, one-line consequence, region to show]
+SIMPLE.label = function (o) {
+  var m = o.m, s = UI.side, F = G.F, k = m.t === 'die' ? m.a : m.t, d = G.pend && G.pend.d;
+  switch (k) {
+    case 'cmove': return F.road >= 0 ? ['Climb the Ashen Road', 'one step nearer the Kiln', F.loc] : ['Walk the lantern', 'the hunt finds it ' + Math.round(riskOfMove(G) * 100) + '% of the time', F.loc];
+    case 'chide': return ['Hide the lantern', 'then it can walk again', F.loc];
+    case 'nzmove': return ['Riders hunt the lantern', 'a stronger hunt near it', F.road < 0 ? F.loc : null];
+    case 'attack': case 'lattack': case 'sortie': var a = o.atk || sAtk(s, m); return a ? ['Attack ' + rn(a.to), 'your ' + a.ua + ' troops vs ' + a.ud, a.to] : ['Attack', 'fight a battle', m.from];
+    case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), 'from ' + rn(v.from), v.to] : ['March', 'move an army', m.from];
+    case 'dip': return ['Rally ' + NATIONS[m.n].n, G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war', null];
+    case 'recruit': return ['Raise troops', 'new units in your cities', null];
+    case 'minion': case 'hero': return ['Call ' + CHARS[m.c].short, '+1 action die from now on', m.to];
+    case 'card': return ['Play ' + CARD[m.c].n, CARD[m.c].text.split('. ')[0].slice(0, 60), null];
+    case 'draw': return ['Draw a card', 'more options later', null];
+    case 'csep': return ['A hero sets out', 'to wake a nation', F.loc];
+    case 'charmove': return ['Move your heroes', 'they lead armies', null];
+    case 'lamp': return ['Use the Lamp', 'a die becomes ' + (FACE_WORD[m.f] || m.f), null];
+    case 'pass': return ['Wait', 'the rival spends a die first', null];
+    case 'skip': return ['Rest this die', 'nothing useful now', null];
+    case 'cdone': return ['Stay hidden', 'walk it later with a die', F.loc];
+    case 'declare': return ['Rest at ' + rn(m.to), dawnHold(G, m.to) && F.taint > 0 ? 'heals 1 taint, but shows where it is' : 'shows where it is', m.to];
+    case 'road': return ['Enter the Ashen Road', 'the last climb to the Kiln', F.loc];
+    case 'guide': return [CHARS[m.c].short + ' guides', 'a new guide', null];
+    case 'hunt': return ['Hunt with ' + m.n + ' dice', 'finds it ' + ADV.huntRisk(m.n) + '% · ' + (diceCount(G, 'G') - m.n) + ' dice for war', F.road < 0 ? F.loc : null];
+    case 'taint': return ['Take ' + d.dmg + ' taint', 'taint ' + Math.min(12, F.taint + d.dmg) + ' of 12', F.loc];
+    case 'absorb': return m.c === 'random' ? ['A random hero falls', 'no taint this time', F.loc] : [CHARS[m.c].short + ' takes the blow', 'the hero leaves for good', F.loc];
+    case 'bcard': return m.c ? ['Play ' + CARD[m.c].cb.t, CARD[m.c].cb.text, null] : ['Fight without a card', 'keep your cards', null];
+    case 'cont': return ['Fight on', 'another round', null];
+    case 'cease': return ['Stop the attack', 'keep the troops you have', null];
+    case 'field': return ['Fight in the field', 'both sides roll', null];
+    case 'walls': return ['Hold the walls', 'the enemy hits less often', null];
+    case 'stand': return ['Stand and fight', 'keep the region', null];
+    case 'retreat': return ['Retreat to ' + rn(m.to), 'the army lives', m.to];
+  }
+  return [k, '', null];
+};
+SIMPLE.pair = function (ms, aiM, alts) {   // the AI's pick first, then up to two other legal choices of a different kind
+  var out = [{ m: aiM }];
+  (alts || ms).forEach(function (m) { if (out.length < 3 && !out.some(function (o) { return sEq(o.m, m) || o.m.t === m.t && m.t !== 'hunt' && m.t !== 'absorb' && m.t !== 'retreat'; })) out.push({ m: m }); });
+  return out;
+};
+SIMPLE.battleDec = function (ms) {
+  var B = G.pend.d, st = B.stage, aiM = AI.move(G, 'hard');
+  if (st === 'acard' || st === 'dcard') {
+    var cards = ms.filter(function (m) { return m.c; }); if (!cards.length) return { auto: ms[0] };
+    cards.sort(function (a, b) { return cardVal(G, UI.side, a.c) - cardVal(G, UI.side, b.c); });
+    return { opts: [{ m: aiM }, { m: aiM.c ? { t: 'bcard', c: null } : cards[0] }], scene: 1 };
+  }
+  if (st === 'cont' || st === 'choose') return { opts: SIMPLE.pair(ms, aiM), scene: 1 };
+  if (st === 'retreat') { var alt = aiM.t === 'stand' ? ms.filter(function (m) { return m.t === 'walls'; })[0] || ms.filter(function (m) { return m.t === 'retreat'; })[0] : { t: 'stand' }; return alt ? { opts: [{ m: aiM }, { m: alt }], scene: 1 } : { auto: aiM }; }
+  return { auto: aiM };
+};
+SIMPLE.decide = function () {
+  var ms = validMoves(G); if (!ms.length) return { auto: null };
+  var p = G.pend;
+  if (p && p.h === 'battle') return ms.length === 1 ? { auto: ms[0] } : SIMPLE.battleDec(ms);
+  if (ms.length === 1) return { auto: ms[0] };
+  var aiM = AI.move(G, 'hard');
+  if (p) {
+    if (p.h === 'damage') return { opts: SIMPLE.pair(ms, aiM) };
+    var it = SIMPLE.intent;
+    if (it && p.h === 'attack' && it.to) { var a = ms.filter(function (m) { return m.t === 'atk' && m.to === it.to; })[0]; SIMPLE.intent = null; if (a) return { auto: a }; }
+    if (it && p.h === 'amove' && it.mv) { var b = ms.filter(function (m) { return m.t === 'mv' && m.from === it.mv.from && m.to === it.mv.to; })[0]; SIMPLE.intent = null; if (b) return { auto: b }; }
+    return { auto: aiM };
+  }
+  SIMPLE.intent = null;
+  if (G.phase === 'company') {
+    var road = ms.filter(function (m) { return m.t === 'road'; })[0], heal = ms.filter(function (m) { return m.t === 'declare' && dawnHold(G, m.to) && G.F.taint > 0; });
+    if (aiM.t === 'cdone' && !road && !heal.length) return { auto: aiM };
+    return { opts: SIMPLE.pair(ms, aiM, [{ t: 'cdone' }].concat(road ? [road] : [], heal.slice(0, 1))) };
+  }
+  if (G.phase === 'hunt') { var hr = huntRange(G), lo = { t: 'hunt', n: hr[0] }, hi = { t: 'hunt', n: hr[1] }; return { opts: SIMPLE.pair(ms, aiM, [lo, hi]) }; }
+  var o = SIMPLE.actOpts(ms);
+  if (o.length === 1) return { auto: o[0].m, say: SIMPLE.label(o[0])[0] };
+  return { opts: o };
+};
+SIMPLE.choose = function (o) {
+  if (!o) return; try { sfx('tap'); } catch (e) { }
+  if (o.atk) SIMPLE.intent = { to: o.atk.to }; else if (o.mv) SIMPLE.intent = { mv: o.mv };
+  try { if (o.c) { var k = 'gw-new-' + o.c; if (!localStorage.getItem(k)) localStorage.setItem(k, '1'); } } catch (e) { }
+  SIMPLE.cur = null; apply(o.m, false);
+};
+// ---------------------------------------------------------------- driver
+var _gwStep = step, _gwRender = render, _gwApply = apply, _gwPlay = playEvents, _gwStart = startGame, _gwBR = battleRender, _gwRound = showRound, _gwMain = startMain, _gwResume = resumeGame;
+step = function () {
+  if (!SIMPLE.active() || !G) return _gwStep();
+  if (SIMPLE.pending) { render(); return; }
+  if (G.win) { SIMPLE.cur = null; return _gwStep(); }
+  if (SIMPLE.checkT < G.turn) { SIMPLE.checkT = G.turn; if (G.turn > 1) { SIMPLE.pending = 'check'; SIMPLE.skip = false; SIMPLE.cur = null; render(); return; } }
+  var s = sideToAct(G);
+  if (!human(s)) {
+    SIMPLE.cur = null;
+    if (G.phase === 'hunt' && !G.pend && SIMPLE.rollT < G.turn) { SIMPLE.rollT = G.turn; SIMPLE.pending = 'roll'; render(); return; }
+    UI.hold = true; render(); later(aiStep, SIMPLE.skip || UI.fast ? 20 : AIDELAY + 300); return;
+  }
+  UI.hold = false; SIMPLE.skip = false;
+  var d = SIMPLE.decide();
+  if (!d.opts) { SIMPLE.cur = null; if (d.say) UI.say = d.say; render(); if (d.auto) later(function () { apply(d.auto, false, true); }, UI.fast ? 20 : G.pend && G.pend.h === 'battle' ? 500 : 350); return; }
+  SIMPLE.cur = d; render();
+};
+apply = function (m, byAI, auto) {
+  if (SIMPLE.active() && G && G.phase === 'hunt' && !G.pend) SIMPLE.rollT = Math.max(SIMPLE.rollT, G.turn);
+  _gwApply(m, byAI, auto);
+  if (SIMPLE.active() && SIMPLE.pending) { clearTimeout(UI.timer); render(); }
+};
+playEvents = function (evs, byAI) {
+  if (SIMPLE.active()) evs.forEach(function (e) { if (e.k === 'round') { SIMPLE.round = e; SIMPLE.pending = 'round'; } if (e.k === 'roll') SIMPLE.rolledT = G.turn; });
+  return _gwPlay(evs, byAI);
+};
+battleRender = function (ms) { if (SIMPLE.active()) return; return _gwBR(ms); };
+showRound = function (e) { if (SIMPLE.active()) { sfx('hit'); buzz(20); return; } return _gwRound(e); };
+startGame = function (o) {
+  o = o || {}; SIMPLE.pending = null; SIMPLE.cur = null; SIMPLE.checkT = 1; SIMPLE.rollT = 0; SIMPLE.sb = null; SIMPLE.round = null; SIMPLE.skip = false; SIMPLE.key = '';
+  if (SIMPLE.on && o.mode !== 'tut' && o.mode !== 'lesson') o.noGoal = true;
+  _gwStart(o);
+};
+resumeGame = function () { _gwResume(); if (G) { SIMPLE.checkT = G.turn; SIMPLE.rollT = G.phase === 'act' ? G.turn : 0; SIMPLE.pending = null; } };
+startMain = function () { if (SIMPLE.on) { ls('gw-played', 1); if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); return; } _gwMain(); };
+render = function () {
+  _gwRender();
+  var on = SIMPLE.active() && !!G;
+  document.body.classList.toggle('gws', on);
+  if (on) SIMPLE.paint(); else { var sc = document.getElementById('sscene'); if (sc) sc.classList.remove('on'); }
+};
+if (window.COACH) { var _ca = COACH.active; COACH.active = function () { return !SIMPLE.active() && _ca(); }; var _cd = COACH.draw; COACH.draw = function () { if (SIMPLE.active()) return COACH.hide(); return _cd(); }; }
+if (window.ADV) { var _tn = ADV.turnNote; ADV.turnNote = function () { if (!SIMPLE.active()) _tn(); }; }
+// ---------------------------------------------------------------- painting
+function sEl(id, tag, parent, cls) { var e = document.getElementById(id); if (!e) { e = document.createElement(tag || 'div'); e.id = id; if (cls) e.className = cls; parent.appendChild(e); } return e; }
+SIMPLE.build = function () {
+  var tb = document.getElementById('tbar'), dock = document.getElementById('dock'); if (!tb || !dock) return false;
+  sEl('shero', 'div', tb); sEl('srail', 'div', tb); sEl('sdock', 'div', dock); sEl('sscene', 'div', document.body);
+  var sc = document.getElementById('sscene'); sc.setAttribute('role', 'dialog'); sc.setAttribute('aria-label', 'Battle');
+  return true;
+};
+SIMPLE.railStep = function () {
+  if (SIMPLE.pending === 'check') return 'check'; if (SIMPLE.pending === 'roll') return 'roll';
+  if (G.pend && G.pend.h === 'battle') return human(G.pend.d.as) ? 'act' : 'rival';
+  if (G.phase === 'company') return human('D') ? 'lantern' : 'rival';
+  if (G.phase === 'hunt') return human('G') ? 'lantern' : 'roll';
+  return human(sideToAct(G)) ? 'act' : 'rival';
+};
+SIMPLE.track = function () {   // the Company's road: steps walked toward the gates, then the Ashen Road to the Kiln
+  var d0 = gateDist('lanternvale'), F = G.F, w = F.road >= 0 ? d0 + F.road : Math.max(0, d0 - Math.max(0, gateDist(F.loc) - F.prog));
+  return { w: Math.min(w, d0 + ROAD_STEPS), n: d0 + ROAD_STEPS, gate: d0 };
+};
+SIMPLE.goal = function () {
+  if (G.scn && window.CAMPX) try { return CAMPX.goalText(G.scn.goal, G.scn.lim, G.scn.side); } catch (e) { }
+  return UI.side === 'D' ? 'Carry the lantern to the Kiln, or take 4 points of Gloam cities.' : 'Push the lantern\'s taint to 12, or take 10 points of Dawn cities.';
+};
+SIMPLE.hero = function () {
+  var t = SIMPLE.track(), pips = '';
+  for (var i = 0; i < t.n; i++) pips += '<i class="sp' + (i < t.w ? ' on' : '') + (i === t.gate ? ' gate' : '') + (i >= t.gate ? ' road' : '') + '"></i>';
+  var lan = '<b class="slan" style="left:calc(12px + (100% - 32px) * ' + (t.w / t.n).toFixed(3) + ')">' + ico('lantern', '#2a1a05', 18) + '</b>';
+  var tn = G.F.taint, tm = ''; for (var j = 0; j < TAINT_MAX; j++) tm += '<i class="' + (j < tn ? 'on' : '') + '"></i>';
+  var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : '';
+  return '<div class="shr"><div class="strk" aria-label="Lantern ' + t.w + ' of ' + t.n + ' steps to the Kiln"><span class="stl">Kiln road</span><div class="spath">' + pips + lan + '<em class="skiln">' + ico('volcano', '#7a1c10', 16) + '</em></div></div>'
+    + '<div class="stnt" aria-label="Taint ' + tn + ' of 12"><span class="stl">Taint ' + tn + '/12</span><div class="smet">' + tm + '</div></div></div>'
+    + '<p class="sgoal"><b>Turn ' + G.turn + lim + '</b> · ' + SIMPLE.goal() + '</p>';
+};
+SIMPLE.rail = function () {
+  var cur = SIMPLE.railStep(), ci = RAIL.map(function (r) { return r[0]; }).indexOf(cur), h = '<ol class="srl">';
+  RAIL.forEach(function (r, i) {
+    var done = cur === 'act' || cur === 'rival' ? i < 2 : i < ci, on = r[0] === cur;
+    var lab = r[1]; if (r[0] === 'act' && G.phase === 'act' && G.dice[UI.side]) lab += ' ' + left(G, UI.side);
+    h += '<li class="' + (on ? 'on' : '') + (done ? ' done' : '') + '"' + (on ? ' aria-current="step"' : '') + '>' + (done ? '<span class="sk">✓</span>' : ico(r[2], on ? '#2a1a05' : '#f3e6c4', 16)) + '<span>' + lab + '</span></li>';
+  });
+  return h + '</ol><button type="button" class="rb sall" id="sall" aria-pressed="' + document.body.classList.contains('gws-all') + '" aria-label="Show everything on the map">All</button>';
+};
+function sBtn(o, i, pri) {
+  var L = SIMPLE.label(o), nw = '';
+  try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + '" data-o="' + i + '"' + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '><b>' + nw + L[0] + '</b><small>' + L[1] + '</small></button>';
+}
+SIMPLE.dock = function () {
+  var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
+  SIMPLE.why = '';
+  if (G.win) { q = G.win.side === me ? 'Victory!' : 'Defeat'; sub = 'The war is decided.'; }
+  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Lantern ' + t.w + ' of ' + t.n + ' steps · taint ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; btns = '<button type="button" class="sbtn pri" data-act="next" data-primary="1"><b>Next turn</b><small>new cards, then the lantern moves</small></button>'; SIMPLE.why = 'Each turn: the lantern, the dice, your moves, the rival\'s moves, then this check.'; }
+  else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its hunt dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><small>each die is one action this turn</small></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
+  else if (P === 'round') { q = 'Battle'; sub = ''; }
+  else if (cur && cur.opts) {
+    var o0 = cur.opts[0], L0 = SIMPLE.label(o0), k0 = o0.m.t === 'die' ? o0.m.a : o0.m.t;
+    q = G.pend && G.pend.h === 'damage' ? 'The hunt found the lantern' : G.phase === 'company' ? 'The lantern' : G.phase === 'hunt' ? 'How hard do you hunt?' : 'Choose your move';
+    sub = cur.opts.length > 1 ? 'Best move is lit. Others are real choices.' : '';
+    SIMPLE.why = S_WHY[k0] || '';
+    btns = sBtn(o0, 0, true) + (cur.opts.length > 1 ? '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>' : '');
+  } else if (!human(sideToAct(G)) || UI.hold) { q = sideName(sideToAct(G)) + '’s move'; sub = UI.say || 'Thinking…'; btns = '<button type="button" class="sbtn pri" data-act="skip" data-primary="1"><b>Skip</b><small>play the rival’s moves fast</small></button>'; }
+  else { q = UI.say || 'Your move'; sub = 'Playing it…'; btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><small>&nbsp;</small></button>'; }
+  if (G.phase === 'act' && G.dice[me] && !P) dice = '<div class="sdice" aria-label="Your dice">' + G.dice[me].map(function (f, i) { return '<span class="sdie' + (G.used[me][i] ? ' used' : '') + '" title="' + (FACE_WORD[f] || f) + '">' + ico(FACE_ICON[f], FACE_INK[f] || '#1f1812', 18) + '</span>'; }).join('') + '</div>';
+  if ((G.pend && G.pend.h === 'battle') || P === 'round') btns = '';
+  el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div><p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>';
+  el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
+  el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
+};
+SIMPLE.act = function (a) {
+  try { sfx('tap'); } catch (e) { }
+  if (a === 'next') { SIMPLE.pending = null; step(); }
+  else if (a === 'roll') { SIMPLE.pending = null; try { sfx('roll'); } catch (e) { } aiStep(); }
+  else if (a === 'skip') { SIMPLE.skip = true; later(aiStep, 10); }
+  else if (a === 'go') { step(); }
+  else if (a === 'cont') { SIMPLE.pending = null; SIMPLE.round = null; if (!(G.pend && G.pend.h === 'battle')) SIMPLE.sb = null; step(); }
+};
+SIMPLE.focus = function () {   // calm map: the step's places glow, the map pans there, only their tokens and names show
+  var cur = SIMPLE.cur, rids = [], key = '';
+  if (cur && cur.opts) cur.opts.forEach(function (o) { var r = SIMPLE.label(o)[2]; if (r && REG[r] && rids.indexOf(r) < 0) rids.push(r); });
+  else if (G.pend && G.pend.h === 'battle') rids = [G.pend.d.to];
+  key = G.turn + ':' + rids.join(',');
+  var hl = { regions: rids.slice(0, 3), tokens: [] };
+  MV.render(G, hl, UI.side);
+  SIMPLE.fx = {}; rids.forEach(function (r) { SIMPLE.fx[r] = 1; adj(r).forEach(function (x) { if (rids.length === 1) SIMPLE.fx[x] = SIMPLE.fx[x] || 2; }); });
+  if (G.F.road < 0 && (UI.side === 'D' || !G.F.hid)) SIMPLE.fx[G.F.loc] = SIMPLE.fx[G.F.loc] || 1;
+  document.querySelectorAll('#dyn .tok').forEach(function (g) { var t = (g.getAttribute('data-tap') || '').split(':'), r = g.getAttribute('data-rid') || t[1]; g.classList.toggle('fx', !!SIMPLE.fx[r] || g.id === 'company'); });
+  if (rids.length) MV.setTarget(rids[0], rids, false); else if (MV.target) MV.setTarget(null, []);
+  if (key !== SIMPLE.key && rids.length) { SIMPLE.key = key; if (!MV.seen(rids[0]) || innerWidth < 700) MV.focus(rids[0], innerWidth < 700 ? Math.max(MV.k, 0.9) : 0, true); }
+  SIMPLE.labels();
+};
+SIMPLE.labels = function () {
+  if (document.body.classList.contains('gws-all') || !SIMPLE.active()) return;
+  document.querySelectorAll('#map text.mlbl').forEach(function (t) { var r = t.getAttribute('data-rid'), keep = SIMPLE.fx && SIMPLE.fx[r] === 1; if (!keep) { t.classList.add('hid'); if (t._mp) t._mp.style.display = 'none'; } });
+};
+if (window.MV) { var _mvl = MV.labels; MV.labels = function () { _mvl(); try { if (document.body.classList.contains('gws')) SIMPLE.labels(); } catch (e) { } }; }
+function sArt(names) { if (!window.CARDIMG) return ''; for (var i = 0; i < names.length; i++) for (var k in CARDIMG) if (k.indexOf(names[i]) >= 0) return CARDIMG[k]; return ''; }
+SIMPLE.scene = function () {
+  var el = document.getElementById('sscene'), B = G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.pending === 'round' ? SIMPLE.round : null;
+  if (B) { var ar = bArmies(G, B); SIMPLE.sb = { as: B.as, ds: B.ds, to: B.to, from: B.from, round: B.round, ua: units(ar.att), ud: units(ar.def), ea: bElites(ar.att), ed: bElites(ar.def), la: leaders(ar.att), ld: leaders(ar.def), siege: !!B.siege }; }
+  var sb = SIMPLE.sb; if (!sb || (!B && !R)) { el.classList.remove('on'); el.innerHTML = ''; return; }
+  var meA = sb.as === UI.side, side = function (att) {
+    var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld, pic = who === 'D' ? sArt(['portrait-warden', 'bg-battle-2']) : sArt(['guard-ash-jaguar', 'bg-battle-3']);
+    var hits = R && R.B ? (att ? R.B.takenA : R.B.takenD) : 0;
+    return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><i class="sart" style="background-image:url(' + pic + ')"></i><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
+      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + '</p><b class="snum">' + n + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
+  };
+  var dice = '';
+  if (R && R.B) { var mk2 = function (o, cls) { o = o || {}; return (o.r || []).map(function (v) { var hit = v !== 1 && v >= (o.need || 5); return '<span class="sd ' + cls + (hit ? ' hit' : '') + '">' + v + '</span>'; }).join(''); };
+    dice = '<div class="sdr"><div>' + mk2(meA ? R.B.ra : R.B.rd, 'm') + '</div><b>roll</b><div>' + mk2(meA ? R.B.rd : R.B.ra, 'f') + '</div></div>'; }
+  var res = '';
+  if (R && !B) { var won = SIMPLE.wonLast(); res = '<p class="sres ' + (won === true ? 'w' : won === false ? 'l' : '') + '">' + (won === true ? 'Victory at ' + rn(sb.to) + '!' : won === false ? 'Defeat at ' + rn(sb.to) : 'The battle ends') + '</p>'; }
+  else if (R) res = '<p class="sres">Round ' + (R.B.round || sb.round) + ': you lose ' + ((meA ? R.B.takenA : R.B.takenD) || 0) + ', they lose ' + ((meA ? R.B.takenD : R.B.takenA) || 0) + '</p>';
+  var cur = SIMPLE.cur, btns;
+  if (R) btns = '<button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><small>' + (B ? 'next step of the battle' : 'back to the map') + '</small></button>';
+  else if (cur && cur.opts && cur.scene) btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
+  else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><small>the battle goes on</small></button>';
+  el.innerHTML = '<div class="sbox" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.86)),url(' + sArt(['bg-battle-1']) + ')"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
+  el.classList.add('on');
+  el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
+  el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
+};
+SIMPLE.wonLast = function () {
+  var sb = SIMPLE.sb; if (!sb) return null;
+  var dAlive = !!armyAt(G, sb.to, sb.ds) || !!(inAt(G, sb.to) && armySide(G.IN[sb.to]) === sb.ds), aAlive = !!armyAt(G, sb.to, sb.as) || !!(sb.from && armyAt(G, sb.from, sb.as));
+  if (!dAlive && aAlive) return sb.as === UI.side; if (dAlive && !aAlive) return sb.ds === UI.side; return null;
+};
+SIMPLE.paint = function () {
+  if (!SIMPLE.build()) return;
+  document.getElementById('shero').innerHTML = SIMPLE.hero();
+  document.getElementById('srail').innerHTML = SIMPLE.rail();
+  var a = document.getElementById('sall'); if (a) a.onclick = function () { document.body.classList.toggle('gws-all'); MV.labels(); render(); };
+  SIMPLE.dock(); SIMPLE.focus(); SIMPLE.scene();
+};
+// the ? in simple play: one line on why the lit move is good, with the full rules one tap away
+(function () {
+  function why(e) {
+    if (!SIMPLE.active() || !G || document.body.classList.contains('scr-on') || !SIMPLE.why) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    var b = document.getElementById('swhy'); if (b) { b.remove(); return; }
+    b = document.createElement('div'); b.id = 'swhy'; b.setAttribute('role', 'status');
+    b.innerHTML = '<p>' + SIMPLE.why + '</p><button type="button" class="btn" id="swhyR">Rules</button>'; document.body.appendChild(b);
+    document.getElementById('swhyR').onclick = function () { b.remove(); try { GXH.rules(phaseId() || undefined); } catch (x) { } };
+    setTimeout(function () { var off = function (ev) { if (!b.contains(ev.target)) { b.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+  }
+  var hb = document.getElementById('helpB'); if (hb) hb.addEventListener('click', why, true);
+})();

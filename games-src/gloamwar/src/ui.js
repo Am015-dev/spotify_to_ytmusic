@@ -338,7 +338,7 @@ function pendUI(ms, hl, acts) {
   var p = G.pend, d = p.d;
   UI.tap = function () { return false; };
   switch (p.h) {
-    case 'discard': acts.push({ t: 'Pick a card', s: 'hand limit is 6', cls: 'pri', key: 'disc', f: function () { openCards(true); } }); if (!UI.sheet) openCards(true); return 'Too many cards: discard one';
+    case 'discard': acts.push({ t: 'Pick a card', s: 'hand limit is 6', cls: 'pri', key: 'disc', f: function () { openCards(true); } }); if (!UI.sheet && !(window.SIMPLE && SIMPLE.active())) openCards(true); return 'Too many cards: discard one';
     case 'damage':
       ms.forEach(function (m) {
         if (m.t === 'taint') acts.push({ t: 'Take ' + d.dmg + ' taint', s: 'now ' + G.F.taint + ' → ' + (G.F.taint + d.dmg) + ' of 12', cls: 'red', key: 'taint', f: function () { apply(m); } });
