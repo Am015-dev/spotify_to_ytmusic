@@ -1,8 +1,10 @@
 /* GXSE stage-end / stage-start card (shared). Theme with --gxse-bg, --gxse-ink, --gxse-acc, --gxse-go, --gxse-art */
 #gxse{--gxse-bg:#1d1828;--gxse-ink:#f6eedd;--gxse-dim:#b9ae9c;--gxse-acc:#f2b632;--gxse-go:#f2b632;--gxse-goink:#241a08;--gxse-lose:#c8553d;
-  position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(8,6,14,.78);
+  position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(8,6,14,.8),rgba(8,6,14,.92)),var(--gxse-art,none) center/cover,#0b0912;
   padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 12px);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--gxse-ink)}
 #gxse[hidden]{display:none}
+/* full-screen: the board behind is hidden (and inert) while the card is up */
+body.gxse-open>*:not(#gxse){visibility:hidden}
 .gxse-card{width:min(500px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--gxse-bg);border-radius:20px;overflow:hidden;
   box-shadow:0 18px 60px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--gxse-acc) 55%,transparent);animation:gxse-in .28s ease-out both}
 .gxse-ban{position:relative;padding:22px 20px 16px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--gxse-acc) 30%,var(--gxse-bg)),var(--gxse-bg))}
