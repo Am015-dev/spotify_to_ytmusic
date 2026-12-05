@@ -6,8 +6,8 @@ Older notes (everything from "Nightrun TIMING" down, and all shelf-wide history)
 
 - Source `games-src/eternal-decks/` (DESIGN.md, CHECK.md, ART-MAP.md, HOURS.md). Slug `eternal-decks`, shelf id `eternal`. All art reused from Doorkick/Sands/Shipwreck (`tools-art.py`).
 - Done: 164 cards, 47 enemies, 32 relics, 16 events, 4 heroes, 3 acts + bosses, shop/rest/upgrades, Eternal vault, Ascension 1-10, 22 achievements, 9 story chapters, scripted first fight.
-- Checks: `node rules-test.js` (866 pass), `node sim.js 24` (balance), `node blind.js [pc]`, `node hours.js 3` (~133 h to completion), monkey 3x1000 taps clean, sheets in `proof/m1/`.
-- Next (M2-M4): Mage and Ranger at A10 under 35% win (tune cards/TUNE in engine.js); PC map has empty sides; no shared shell/gx-stage-end exists, the run-end stage card is game-local; record visual baselines once the owner approves.
+- Checks: `node rules-test.js` (866 pass), `node sim.js 24` (balance), `node blind.js [pc]`, `node hours.js 3` (46.3 h average to completion), monkey 3x1000 taps clean, sheets in `proof/m1/`.
+- Next: Mage A10 17% win in sim (top tier; tune m_ cards or TUNE in engine.js); PC map has empty sides; no shared shell/gx-stage-end exists, the run-end stage card is game-local; record visual baselines once the owner approves.
 
 ## New games: pick only from the top ranked board games (owner, 7 Nov 2026: "I want top board games from now on")
 

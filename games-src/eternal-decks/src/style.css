@@ -164,6 +164,7 @@ body.fast .card, body.fast .bar i { transition: none; }
 .newf { font-size: 15px; color: #c9f0bb; }
 /* ---------- PC: big battlefield, side panels, readable hand */
 @media (min-width: 1000px) {
+  #stage { flex-direction: row; }
   :root { --cw: 150px; --ch: 214px; --fs: 14px; }
   body { font-size: 16px; }
   #top { height: 58px; padding: 0 16px; }

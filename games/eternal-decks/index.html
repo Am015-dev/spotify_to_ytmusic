@@ -323,6 +323,7 @@ body.fast .card, body.fast .bar i { transition: none; }
 .newf { font-size: 15px; color: #c9f0bb; }
 /* ---------- PC: big battlefield, side panels, readable hand */
 @media (min-width: 1000px) {
+  #stage { flex-direction: row; }
   :root { --cw: 150px; --ch: 214px; --fs: 14px; }
   body { font-size: 16px; }
   #top { height: 58px; padding: 0 16px; }
@@ -1031,6 +1032,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -1269,8 +1271,8 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -1320,7 +1322,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -1333,6 +1335,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -1365,6 +1368,39 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + '. ' + (def.opponent.personality || '')];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {
@@ -1423,8 +1459,8 @@ var ED_DATA = (function () {
       keys: ['Might', 'Guard'], blurb: 'Big hits. Big shields.', deck: ['k_strike', 'k_strike', 'k_strike', 'k_strike', 'k_guard', 'k_guard', 'k_guard', 'k_bash'] },
     R: { id: 'R', name: 'Sylra Thornwind', title: 'the Ranger', art: 'dk-elf', hp: 72, relic: 'fang', color: '#4f8a3a',
       keys: ['Venom', 'Volley'], blurb: 'Poison them. Watch them wilt.', deck: ['r_strike', 'r_strike', 'r_strike', 'r_strike', 'r_dodge', 'r_dodge', 'r_dodge', 'r_dart'] },
-    M: { id: 'M', name: 'Oswin Ashgrave', title: 'the Ember Mage', art: 'dk-wizard', hp: 72, relic: 'coal', color: '#d0662b',
-      keys: ['Burn', 'Focus'], blurb: 'Set it alight. Let it spread.', deck: ['m_strike', 'm_strike', 'm_strike', 'm_strike', 'm_guard', 'm_guard', 'm_guard', 'm_kindle'] },
+    M: { id: 'M', name: 'Oswin Ashgrave', title: 'the Ember Mage', art: 'dk-wizard', hp: 76, relic: 'coal', color: '#d0662b',
+      keys: ['Burn', 'Focus'], blurb: 'Set it alight. Let it spread.', deck: ['m_strike', 'm_strike', 'm_strike', 'm_kindle', 'm_guard', 'm_guard', 'm_guard', 'm_kindle'] },
     T: { id: 'T', name: 'Nix Halfpenny', title: 'the Cutpurse', art: 'dk-thief', hp: 68, relic: 'knuckle', color: '#6b5aa8',
       keys: ['Shiv', 'Combo'], blurb: 'Many small knives. Very fast.', deck: ['t_strike', 't_strike', 't_strike', 't_strike', 't_guard', 't_guard', 't_guard', 't_sand'] }
   };
@@ -1503,12 +1539,12 @@ var ED_DATA = (function () {
     ['r_heart', 'Wild Heart', 'R', 'pow', 2, 'r', 'me might 2;me grit 2', 'me might 3;me grit 3', 'dk-hexhen'],
     // ---- Ember Mage (djinn and arcane art)
     ['m_strike', 'Spark', 'M', 'atk', 1, 's', 'dmg 6', 'dmg 9', 'sa-djinn-amir'],
-    ['m_guard', 'Ward', 'M', 'skl', 1, 's', 'blk 5', 'blk 8', 'sa-djinn-burhan'],
+    ['m_guard', 'Ward', 'M', 'skl', 1, 's', 'blk 6', 'blk 9', 'sa-djinn-burhan'],
     ['m_kindle', 'Kindle', 'M', 'atk', 1, 's', 'dmg 4;ap burn 5', 'dmg 5;ap burn 7', 'sa-djinn-dalil'],
     ['m_fireball', 'Fireball', 'M', 'atk', 2, 'c', 'dmg 10;ap burn 3', 'dmg 13;ap burn 4', 'sa-djinn-dukkan'],
     ['m_wave', 'Flame Wave', 'M', 'atk', 1, 'c', 'aoe 3;apa burn 2', 'aoe 4;apa burn 3', 'sa-djinn-fath'],
     ['m_bolt', 'Arc Bolt', 'M', 'atk', 1, 'c', 'dmg 8', 'dmg 11', 'sa-djinn-ghulam'],
-    ['m_frost', 'Frost Shield', 'M', 'skl', 1, 'c', 'blk 7;ap dazed 1', 'blk 9;ap dazed 2', 'dk-frosty'],
+    ['m_frost', 'Frost Shield', 'M', 'skl', 1, 'c', 'blk 8;ap dazed 1', 'blk 11;ap dazed 2', 'dk-frosty'],
     ['m_study', 'Study', 'M', 'skl', 1, 'c', 'draw 2', 'draw 3', 'dk-l1'],
     ['m_cinder', 'Cinder Spray', 'M', 'atk', 0, 'c', 'rnd 3x2', 'rnd 4x2', 'sa-djinn-hafiz'],
     ['m_focus', 'Concentrate', 'M', 'skl', 1, 'c', 'me focus 1;draw 1', 'me focus 2;draw 1', 'sa-djinn-harith'],
@@ -1701,7 +1737,7 @@ var ED_DATA = (function () {
   var R = [
     ['oath', 'Oath Ring', 'dk-undoring', 's', 'win', 'heal 6', 'Heal 6 after each fight.'],
     ['fang', 'Viper Fang', 'sa-item-horn', 's', 'combat', 'apa venom 2', 'Fights start: foes gain 2 Venom.'],
-    ['coal', 'Ember Coal', 'sa-item-lamp', 's', 'combat', 'apa burn 5', 'Fights start: foes gain 5 Burn.'],
+    ['coal', 'Ember Coal', 'sa-item-lamp', 's', 'combat', 'apa burn 6;me focus 1', 'Fights start: foes get 6 Burn. +1 Focus.'],
     ['knuckle', 'Lucky Knuckle', 'dk-weighted', 's', 'combat', 'add shiv 2', 'Fights start: gain 2 Shivs.'],
     ['anchor', 'Iron Anchor', 'sh-icon-res-roof', 'c', 'combat', 'blk 10', 'Fights start: gain 10 Block.'],
     ['lantern', 'Loop Lantern', 'dk-lantern', 'c', 'turn1', 'en 1', 'First turn: +1 Energy.'],
@@ -1800,8 +1836,8 @@ var ED_DATA = (function () {
   var LEVEL_EMBERS = function (l) { return Math.round(30 * l + 6 * l * l); };   // embers needed to reach level l
 
   var ASC = [
-    'Elites appear more often.', 'Foes have 10% more HP.', 'Elites hit 20% harder.', 'Bosses have 15% more HP.', 'Rest heals 25%, not 30%.',
-    'Start with 10% less HP.', 'Foes deal 1 more damage.', 'Start with a Doubt curse.', 'Less gold from fights.', 'Bosses hit 20% harder.'
+    'Elites appear more often.', 'Foes have 6% more HP.', 'Elites hit 10% harder.', 'Bosses have 8% more HP.', 'Rest heals 25%, not 30%.',
+    'Start with 10% less HP.', 'Foes deal 1 more damage.', 'Start with a Doubt curse.', 'Less gold from fights.', 'Bosses hit 10% harder.'
   ];
 
   var ACH = [
@@ -2000,8 +2036,8 @@ var ED = (function () {
     var asc = R.asc;
     var en = ids.map(function (id, j) {
       var E = ENEMIES[id], hp = E.hp[0] + ri(R, E.hp[1] - E.hp[0] + 1);
-      if (asc >= 2) hp = Math.round(hp * 1.1);
-      if (asc >= 4 && E.kind === 'b') hp = Math.round(hp * 1.15);
+      if (asc >= 2) hp = Math.round(hp * 1.06);
+      if (asc >= 4 && E.kind === 'b') hp = Math.round(hp * 1.08);
       hp = Math.round(hp * (X.TUNE.hp[E.act] || 1));
       return { id: id, hp: hp, max: hp, blk: 0, st: {}, mi: E.kind === 'b' || E.pat === 'rnd' ? 0 : ri(R, E.moves.length), last: [], k: j };
     });
@@ -2040,7 +2076,7 @@ var ED = (function () {
     return Math.max(0, Math.floor(d));
   }
   X.atkDmg = atkDmg;
-  function enemyDmgMul(R, E) { var m = X.TUNE.dmg[E.act] || 1; if (R.asc >= 3 && E.kind === 'e') m *= 1.2; if (R.asc >= 10 && E.kind === 'b') m *= 1.2; return m; }
+  function enemyDmgMul(R, E) { var m = X.TUNE.dmg[E.act] || 1; if (R.asc >= 3 && E.kind === 'e') m *= 1.1; if (R.asc >= 10 && E.kind === 'b') m *= 1.1; return m; }
 
   // damage to an enemy (j index), from the player when attack=true
   function hitEnemy(R, j, raw, attack, srcCard, pierce) {
@@ -2777,14 +2813,19 @@ if (typeof module !== 'undefined') module.exports = EDBOT;
   U.scene = scene;
 
   // ---------- map
-  var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile-treasure' };
+  var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile' };
   var NODE_NAME = { fight: 'Fight', elite: 'Elite', rest: 'Rest', shop: 'Shop', event: 'Event', treasure: 'Chest', boss: 'Boss' };
   function mapScr() {
     var R = U.R, rows = R.map.rows, ch = ED.choices(R), can = {}; ch.forEach(function (c) { can[c.r + ',' + c.i] = 1; });
     var boss = D.ENEMIES[R.map.boss];
-    $('#main').innerHTML = '<div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div></div><div id="mapbox"><svg class="lines"></svg></div></div>';
+    var H = D.HEROES[R.hero], M = U.M, nu = D.UNLOCKS.filter(function (u) { return u.lvl > M.level; })[0];
+    var side = '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div class="loglines"><div>HP ' + R.hp + ' of ' + R.maxhp + '</div><div>' + R.deck.length + ' cards in your deck</div></div>' +
+      (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<span class="relic" title="' + esc(D.RELICS[id].name + ': ' + D.RELICS[id].d) + '" style="background-image:' + img(D.RELICS[id].art) + '"></span>'; }).join('') + '</div>' : '') + '</div>';
+    var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + Object.keys(NODE_ART).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; }).map(function (t) { return '<div class="li" style="padding:4px 0"><span class="relic" style="background-image:' + img(NODE_ART[t]) + '"></span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
+      (nu ? '<div class="h1">Next unlock</div><div class="loglines"><div>Level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') + '</div>';
+    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div></div><div id="mapbox"><svg class="lines"></svg></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), W = box.clientWidth, H = box.clientHeight, n = rows.length;
-    var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: H - 30 - (H - 80) * r / (n - 1) }; };
+    var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: r === n - 1 ? 44 : H - 40 - (H - 150) * r / (n - 2) }; };
     var svg = '';
     rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = R.pos && R.pos.r === r && R.pos.i === i; svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#ffd36b' : '#8a6a3c') + '" stroke-width="' + (lit ? 3 : 2) + '" stroke-dasharray="' + (lit ? '' : '5 5') + '" opacity="' + (nd.done || lit ? 1 : .6) + '"/>'; }); }); });
     $('svg', box).innerHTML = svg;
@@ -2855,7 +2896,7 @@ if (typeof module !== 'undefined') module.exports = EDBOT;
     var ih = '';
     if (it) { var k = it.kinds; ih = '<div class="intent' + (it.a ? ' atk' : '') + '" title="' + esc(it.n) + '">' + (it.a ? IC.atk + '<span>' + it.a + (it.x > 1 ? 'x' + it.x : '') + '</span>' : '') + (k.indexOf('blk') >= 0 ? IC.blk + (it.a ? '' : '<span>' + it.b + '</span>') : '') + (k.indexOf('buf') >= 0 ? IC.buf : '') + (k.indexOf('dbf') >= 0 ? IC.dbf : '') + '</div>'; }
     else ih = '<div class="intent" style="visibility:hidden"></div>';
-    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en.' + j + '.hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
+    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
   }
   function needsT() { var R = U.R; return U.sel != null && R.c.hand[U.sel] && ED.needsTarget(R.c.hand[U.sel]); }
   // place hand cards in a fan; mark playable/selected; targets glow; preview numbers

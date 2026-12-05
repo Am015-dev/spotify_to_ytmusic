@@ -193,14 +193,19 @@
   U.scene = scene;
 
   // ---------- map
-  var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile-treasure' };
+  var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile' };
   var NODE_NAME = { fight: 'Fight', elite: 'Elite', rest: 'Rest', shop: 'Shop', event: 'Event', treasure: 'Chest', boss: 'Boss' };
   function mapScr() {
     var R = U.R, rows = R.map.rows, ch = ED.choices(R), can = {}; ch.forEach(function (c) { can[c.r + ',' + c.i] = 1; });
     var boss = D.ENEMIES[R.map.boss];
-    $('#main').innerHTML = '<div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div></div><div id="mapbox"><svg class="lines"></svg></div></div>';
+    var H = D.HEROES[R.hero], M = U.M, nu = D.UNLOCKS.filter(function (u) { return u.lvl > M.level; })[0];
+    var side = '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div class="loglines"><div>HP ' + R.hp + ' of ' + R.maxhp + '</div><div>' + R.deck.length + ' cards in your deck</div></div>' +
+      (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<span class="relic" title="' + esc(D.RELICS[id].name + ': ' + D.RELICS[id].d) + '" style="background-image:' + img(D.RELICS[id].art) + '"></span>'; }).join('') + '</div>' : '') + '</div>';
+    var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + Object.keys(NODE_ART).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; }).map(function (t) { return '<div class="li" style="padding:4px 0"><span class="relic" style="background-image:' + img(NODE_ART[t]) + '"></span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
+      (nu ? '<div class="h1">Next unlock</div><div class="loglines"><div>Level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') + '</div>';
+    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div></div><div id="mapbox"><svg class="lines"></svg></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), W = box.clientWidth, H = box.clientHeight, n = rows.length;
-    var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: H - 30 - (H - 80) * r / (n - 1) }; };
+    var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: r === n - 1 ? 44 : H - 40 - (H - 150) * r / (n - 2) }; };
     var svg = '';
     rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = R.pos && R.pos.r === r && R.pos.i === i; svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#ffd36b' : '#8a6a3c') + '" stroke-width="' + (lit ? 3 : 2) + '" stroke-dasharray="' + (lit ? '' : '5 5') + '" opacity="' + (nd.done || lit ? 1 : .6) + '"/>'; }); }); });
     $('svg', box).innerHTML = svg;

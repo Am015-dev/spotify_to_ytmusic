@@ -174,8 +174,8 @@ var ED = (function () {
     var asc = R.asc;
     var en = ids.map(function (id, j) {
       var E = ENEMIES[id], hp = E.hp[0] + ri(R, E.hp[1] - E.hp[0] + 1);
-      if (asc >= 2) hp = Math.round(hp * 1.1);
-      if (asc >= 4 && E.kind === 'b') hp = Math.round(hp * 1.15);
+      if (asc >= 2) hp = Math.round(hp * 1.06);
+      if (asc >= 4 && E.kind === 'b') hp = Math.round(hp * 1.08);
       hp = Math.round(hp * (X.TUNE.hp[E.act] || 1));
       return { id: id, hp: hp, max: hp, blk: 0, st: {}, mi: E.kind === 'b' || E.pat === 'rnd' ? 0 : ri(R, E.moves.length), last: [], k: j };
     });
@@ -214,7 +214,7 @@ var ED = (function () {
     return Math.max(0, Math.floor(d));
   }
   X.atkDmg = atkDmg;
-  function enemyDmgMul(R, E) { var m = X.TUNE.dmg[E.act] || 1; if (R.asc >= 3 && E.kind === 'e') m *= 1.2; if (R.asc >= 10 && E.kind === 'b') m *= 1.2; return m; }
+  function enemyDmgMul(R, E) { var m = X.TUNE.dmg[E.act] || 1; if (R.asc >= 3 && E.kind === 'e') m *= 1.1; if (R.asc >= 10 && E.kind === 'b') m *= 1.1; return m; }
 
   // damage to an enemy (j index), from the player when attack=true
   function hitEnemy(R, j, raw, attack, srcCard, pierce) {

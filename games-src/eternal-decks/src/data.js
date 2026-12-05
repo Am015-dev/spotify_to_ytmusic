@@ -20,8 +20,8 @@ var ED_DATA = (function () {
       keys: ['Might', 'Guard'], blurb: 'Big hits. Big shields.', deck: ['k_strike', 'k_strike', 'k_strike', 'k_strike', 'k_guard', 'k_guard', 'k_guard', 'k_bash'] },
     R: { id: 'R', name: 'Sylra Thornwind', title: 'the Ranger', art: 'dk-elf', hp: 72, relic: 'fang', color: '#4f8a3a',
       keys: ['Venom', 'Volley'], blurb: 'Poison them. Watch them wilt.', deck: ['r_strike', 'r_strike', 'r_strike', 'r_strike', 'r_dodge', 'r_dodge', 'r_dodge', 'r_dart'] },
-    M: { id: 'M', name: 'Oswin Ashgrave', title: 'the Ember Mage', art: 'dk-wizard', hp: 72, relic: 'coal', color: '#d0662b',
-      keys: ['Burn', 'Focus'], blurb: 'Set it alight. Let it spread.', deck: ['m_strike', 'm_strike', 'm_strike', 'm_strike', 'm_guard', 'm_guard', 'm_guard', 'm_kindle'] },
+    M: { id: 'M', name: 'Oswin Ashgrave', title: 'the Ember Mage', art: 'dk-wizard', hp: 76, relic: 'coal', color: '#d0662b',
+      keys: ['Burn', 'Focus'], blurb: 'Set it alight. Let it spread.', deck: ['m_strike', 'm_strike', 'm_strike', 'm_kindle', 'm_guard', 'm_guard', 'm_guard', 'm_kindle'] },
     T: { id: 'T', name: 'Nix Halfpenny', title: 'the Cutpurse', art: 'dk-thief', hp: 68, relic: 'knuckle', color: '#6b5aa8',
       keys: ['Shiv', 'Combo'], blurb: 'Many small knives. Very fast.', deck: ['t_strike', 't_strike', 't_strike', 't_strike', 't_guard', 't_guard', 't_guard', 't_sand'] }
   };
@@ -100,12 +100,12 @@ var ED_DATA = (function () {
     ['r_heart', 'Wild Heart', 'R', 'pow', 2, 'r', 'me might 2;me grit 2', 'me might 3;me grit 3', 'dk-hexhen'],
     // ---- Ember Mage (djinn and arcane art)
     ['m_strike', 'Spark', 'M', 'atk', 1, 's', 'dmg 6', 'dmg 9', 'sa-djinn-amir'],
-    ['m_guard', 'Ward', 'M', 'skl', 1, 's', 'blk 5', 'blk 8', 'sa-djinn-burhan'],
+    ['m_guard', 'Ward', 'M', 'skl', 1, 's', 'blk 6', 'blk 9', 'sa-djinn-burhan'],
     ['m_kindle', 'Kindle', 'M', 'atk', 1, 's', 'dmg 4;ap burn 5', 'dmg 5;ap burn 7', 'sa-djinn-dalil'],
     ['m_fireball', 'Fireball', 'M', 'atk', 2, 'c', 'dmg 10;ap burn 3', 'dmg 13;ap burn 4', 'sa-djinn-dukkan'],
     ['m_wave', 'Flame Wave', 'M', 'atk', 1, 'c', 'aoe 3;apa burn 2', 'aoe 4;apa burn 3', 'sa-djinn-fath'],
     ['m_bolt', 'Arc Bolt', 'M', 'atk', 1, 'c', 'dmg 8', 'dmg 11', 'sa-djinn-ghulam'],
-    ['m_frost', 'Frost Shield', 'M', 'skl', 1, 'c', 'blk 7;ap dazed 1', 'blk 9;ap dazed 2', 'dk-frosty'],
+    ['m_frost', 'Frost Shield', 'M', 'skl', 1, 'c', 'blk 8;ap dazed 1', 'blk 11;ap dazed 2', 'dk-frosty'],
     ['m_study', 'Study', 'M', 'skl', 1, 'c', 'draw 2', 'draw 3', 'dk-l1'],
     ['m_cinder', 'Cinder Spray', 'M', 'atk', 0, 'c', 'rnd 3x2', 'rnd 4x2', 'sa-djinn-hafiz'],
     ['m_focus', 'Concentrate', 'M', 'skl', 1, 'c', 'me focus 1;draw 1', 'me focus 2;draw 1', 'sa-djinn-harith'],
@@ -298,7 +298,7 @@ var ED_DATA = (function () {
   var R = [
     ['oath', 'Oath Ring', 'dk-undoring', 's', 'win', 'heal 6', 'Heal 6 after each fight.'],
     ['fang', 'Viper Fang', 'sa-item-horn', 's', 'combat', 'apa venom 2', 'Fights start: foes gain 2 Venom.'],
-    ['coal', 'Ember Coal', 'sa-item-lamp', 's', 'combat', 'apa burn 5', 'Fights start: foes gain 5 Burn.'],
+    ['coal', 'Ember Coal', 'sa-item-lamp', 's', 'combat', 'apa burn 6;me focus 1', 'Fights start: foes get 6 Burn. +1 Focus.'],
     ['knuckle', 'Lucky Knuckle', 'dk-weighted', 's', 'combat', 'add shiv 2', 'Fights start: gain 2 Shivs.'],
     ['anchor', 'Iron Anchor', 'sh-icon-res-roof', 'c', 'combat', 'blk 10', 'Fights start: gain 10 Block.'],
     ['lantern', 'Loop Lantern', 'dk-lantern', 'c', 'turn1', 'en 1', 'First turn: +1 Energy.'],
@@ -397,8 +397,8 @@ var ED_DATA = (function () {
   var LEVEL_EMBERS = function (l) { return Math.round(30 * l + 6 * l * l); };   // embers needed to reach level l
 
   var ASC = [
-    'Elites appear more often.', 'Foes have 10% more HP.', 'Elites hit 20% harder.', 'Bosses have 15% more HP.', 'Rest heals 25%, not 30%.',
-    'Start with 10% less HP.', 'Foes deal 1 more damage.', 'Start with a Doubt curse.', 'Less gold from fights.', 'Bosses hit 20% harder.'
+    'Elites appear more often.', 'Foes have 6% more HP.', 'Elites hit 10% harder.', 'Bosses have 8% more HP.', 'Rest heals 25%, not 30%.',
+    'Start with 10% less HP.', 'Foes deal 1 more damage.', 'Start with a Doubt curse.', 'Less gold from fights.', 'Bosses hit 10% harder.'
   ];
 
   var ACH = [

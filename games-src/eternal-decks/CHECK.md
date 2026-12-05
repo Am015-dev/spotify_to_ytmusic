@@ -21,8 +21,8 @@ Proof files: `proof/m1/eternal-decks-phone-sheet.jpg`, `proof/m1/eternal-decks-p
 | 15 | Board shrinks while choosing | ok | picking a card only lifts it 8px; field stays |
 | 16 | Full rules / components | ok | 164 cards, 47 enemies, 32 relics, 16 events, 4 heroes, 3 acts + bosses, shop, rest, upgrades, ascension 10 |
 | 17 | Story | ok | villain (the Archivist) + recurring cast (Morwen, Pip, Tansy, Wrenna, Hobb, Grub, Bodkin); intro, act scenes, 9 story chapters (campaign.json) |
-| 18 | 40+ hours, progressive unlocks | ok | HOURS.md (sim): completion ~133 h; features unlock by level (relics, upgrades, shop, events, heroes, Eternal slots) |
-| 19 | Balance 35-85% | partial | sim.js: Knight A0 71%, Ranger A0 83%, Cutpurse 63%, Mage A0 38%; Mage A10 and Ranger A10 under 35% (tuning in M2) |
+| 18 | 40+ hours, progressive unlocks | ok | HOURS.md (sim, 3 profiles): completion 46.3 h average (38.8-56.4), first full win 1.5 h; features unlock by level (relics, upgrades, shop, events, heroes, Eternal slots) |
+| 19 | Balance 35-85% | mostly | sim.js 24 runs: A0 Knight 71, Ranger 83, Mage 71, Cutpurse 63; A5 63/75/46/63; A10 54/38/17/63. Mage A10 (top tier) is under 35% |
 | 20 | Game feel | ok | card fly, hit flash, lunge, shake, floating numbers, synth sfx, music slots, mute and fast toggles; fx off under turbo |
 | 21-22 | Commit/push each milestone | ok | pushed to alex/brave-carson-rbpmlk |
 | 23 | Live md5 | after deploy | checked after push |

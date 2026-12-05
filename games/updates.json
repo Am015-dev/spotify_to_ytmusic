@@ -2,19 +2,28 @@
  {
   "date": "2026-12-05",
   "game": "eternal-decks",
-  "title": "New game: Eternal Decks",
+  "title": "Eternal Decks: balance and map",
   "items": [
    "A roguelike deckbuilder: build a deck from 8 cards and climb a map of fights",
    "Keep one card forever when a run ends",
-   "4 heroes, 164 cards, 47 foes, 3 acts, Ascension 1-10"
+   "4 heroes, 164 cards, 47 foes, 3 acts, Ascension 1-10",
+   "Ember Mage is sturdier and its coal adds Focus",
+   "Gentler Ascension steps",
+   "PC map shows your hero, relics and a room legend"
   ],
-  "check": "Start a run and win the first fight",
+  "check": "Open the map on a PC",
   "scn": [
    "ed-board",
+   null,
+   null,
+   "ed-map",
    null,
    null
   ],
   "ask": [
+   null,
+   null,
+   null,
    null,
    null,
    null
