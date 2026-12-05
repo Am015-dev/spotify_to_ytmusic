@@ -305,12 +305,12 @@
     topBar();
     var wide = innerWidth >= 1000;
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="lpanel">' + (wide ? beltHTML() : '') + '<div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div style="color:var(--ink2);font-size:16px">' + esc(H.title) + '</div><div class="kw">' + H.keys.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
-      (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') + (R.feats.relics ? '<div class="h1" style="margin-top:8px">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div id="center"><div id="field"><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
       '<div id="foes">' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
       '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b></button>' + (C.exh.length ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
-      '<div id="rpanel"><div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
+      '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
+      (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
+      '<div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
     if (wide) $('#loglines').innerHTML = U.log.slice(-8).reverse().map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('');
     $$('[data-rel]').forEach(function (e) { e.onclick = function () { var r = D.RELICS[e.dataset.rel]; win(r.name, '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div>' + esc(r.d) + '</div></div>'); }; });
     $('#p-draw').onclick = function () { deckWin(C.draw.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), 'Draw pile (' + C.draw.length + ')'); };
@@ -340,8 +340,9 @@
     var W = hand.clientWidth, n = C.hand.length, gap = 8;
     var portrait = innerHeight > innerWidth && innerWidth < 700, wide = innerWidth >= 1000;
     var per = portrait ? (n <= 6 ? 3 : Math.ceil(n / 2)) : Math.max(n, 1), rows = portrait && n > 3 ? 2 : 1;
-    var maxW = wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
-    var ch = wide ? Math.round(Math.min(cw * 1.42, 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
+    var big = wide && innerWidth >= 1600 && innerHeight >= 900, maxW = big ? 200 : wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
+    var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
+    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
     hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
     var anyPlay = false, pend = C.pend;
@@ -352,8 +353,8 @@
     }).join('');
     $$('.card', hand).forEach(function (e, i) {
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
-      var x0 = (W - (inRow * cw + (inRow - 1) * gap)) / 2, sel = U.sel === i;
-      e.style.left = (x0 + col * (cw + gap)) + 'px'; e.style.top = (8 + row * (ch + gap) - (sel ? 8 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
+      var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
+      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) - (sel ? 8 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
       e.style.transform = '';
       bindCard(e, i);
     });

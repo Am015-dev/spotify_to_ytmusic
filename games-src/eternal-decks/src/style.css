@@ -234,3 +234,32 @@ body.fast .card, body.fast .bar i { transition: none; }
 .bub b { display: block; color: #7a4a10; font-family: var(--fh); margin-bottom: 2px; }
 .bub.coach { border: 2px solid #c9a35a; }
 .chip.opt { text-align: left; width: min(92vw, 460px); padding: 6px 14px 6px 6px; }
+
+/* look2: battlefield fills the screen. Phone: bigger hero. PC: hero and foes scale with height, one slim right column. */
+#hero { width: 40%; max-width: 200px; }
+.card .cost { width: 30px; height: 30px; font-size: 18px; }
+.card .nm { padding-left: 34px; }
+@media (min-width: 1000px) {
+  #rpanel { width: 250px; }
+  #rpanel #belt { position: static; justify-content: flex-start; }
+  #field { padding: 22px 40px 0; gap: 24px; }
+  #hero { width: 30%; max-width: min(46vh, 420px); }
+  #foes { gap: 18px; }
+  .foe { max-width: min(42vh, 380px); }
+  .foe .nm, #hero .nm { font-size: 19px; }
+  .bar { height: 24px; } .bar b { font-size: 16px; }
+  .intent { font-size: 22px; height: 42px; padding: 0 14px; border-radius: 21px; } .intent svg { width: 28px; height: 28px; }
+  .blk { min-width: 34px; height: 34px; font-size: 17px; border-radius: 17px; }
+}
+@media (min-width: 1600px) and (min-height: 900px) {
+  :root { --cw: 196px; --ch: 278px; --fs: 18px; }
+  .card .nm { font-size: 19px; min-height: 42px; padding-left: 42px; } .card .cost { width: 38px; height: 38px; font-size: 22px; } .card .band { font-size: 17px; line-height: 22px; }
+  #rpanel { width: 300px; } #prompt { font-size: 21px; }
+  .drow { height: 110px; } .gem { width: 92px; height: 92px; font-size: 36px; } .endb { width: 110px; height: 84px; font-size: 19px; } .pile { width: 92px; font-size: 17px; }
+}
+@media (hover: hover) and (min-width: 1000px) { #hand .card:hover { z-index: 40 !important; transform: translateY(-6px); } }
+@media (max-width: 700px) and (orientation: portrait) {
+  #hero .pic, .foe .pic { aspect-ratio: 4 / 5; max-height: 29vh; background-position: center 30%; }
+  #field { align-items: center; padding-top: 14px; }
+}
+@media (max-width: 700px) and (orientation: portrait) and (max-height: 720px) { #hero .pic, .foe .pic { max-height: 21vh; } .sts { min-height: 0; } }
