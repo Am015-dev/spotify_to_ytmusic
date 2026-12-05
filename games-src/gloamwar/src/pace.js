@@ -118,14 +118,20 @@ playEvents = function (evs, byAI) {
   if (PACE.on()) { if (PACE.acc) evs.forEach(function (e) { PACE.acc.evs.push(e); if (e.k === 'log' && e.x) PACE.acc.lines.push(e.x); }); evs.forEach(PACE.anim); }
   return _pPlay(evs, byAI);
 };
+var _pAi = aiStep;
+aiStep = function () {   // the rival never moves within 650 ms of the last change, so every change can be seen
+  if (PACE.on() && PACE.lastT) { var w = 650 - (Date.now() - PACE.lastT); if (w > 0) { later(aiStep, w); return; } }
+  return _pAi();
+};
 apply = function (m, byAI, auto) {
+  PACE.lastT = Date.now();
   if (!PACE.on()) return _pApply(m, byAI, auto);
   var s = sideToAct(G); if (!PACE.acc || PACE.acc.side !== s || (!byAI && !auto)) PACE.acc = { side: s, evs: [], lines: [] };
   var seenWin = !!G.win;
   _pApply(m, byAI, auto);
   if (!G) return;
   if (G.win && !seenWin) { PACE.acc = null; return; }
-  var acc = PACE.acc, ranked = acc.evs.some(function (e) { return P_RANK[e.k] && PACE.say(e); }), done = ranked || !G.pend || human(sideToAct(G)) || sideToAct(G) !== s;
+  var acc = PACE.acc, ranked = acc.evs.some(function (e) { return P_RANK[e.k] && PACE.say(e); }), done = ranked || acc.lines.some(function (l) { return !/^Dice:/.test(l); }) || !G.pend || human(sideToAct(G)) || sideToAct(G) !== s;
   if (!done) return;
   if (acc.evs.some(function (e) { return e.k === 'roll'; })) { PACE.acc = null; return; }   // the dice moment is its own beat
   PACE.acc = null;
@@ -143,7 +149,6 @@ apply = function (m, byAI, auto) {
 step = function () {
   if (PACE.on() && G.win && !PACE.won) { PACE.won = true; var me = G.win.side === UI.side; PACE.flashBanner(me ? 'Victory!' : 'Defeat', me ? UI.side : other(UI.side), 'big pa-end', 2200); try { sfx(me ? 'win' : 'lose'); } catch (e) { } }
   var r = _pStep();
-  if (PACE.on() && SIMPLE.pending === 'check' && PACE.ck !== G.turn) { PACE.ck = G.turn; PACE.flashBanner('Turn ' + G.turn, null, 'turn', 1200); }
   return r;
 };
 startGame = function (o) { PACE.cur = null; PACE.last = null; PACE.acc = null; PACE.said = null; PACE.won = false; PACE.lw = null; PACE.ck = 0; clearTimeout(PACE.at); PACE.unbanner(); return _pStart(o); };
@@ -164,7 +169,7 @@ SIMPLE.dock = function () {
       + '<div class="sbtns"><button type="button" class="sbtn pri" data-act="beat" data-primary="1"><b>Continue</b><span class="sml">' + nx + '</span></button>'
       + (human(sideToAct(G)) ? '' : '<div class="ssec"><button type="button" class="sbtn sec" data-act="bskip" data-secondary="1"><b>Skip to my turn</b><span class="sml">play the rest fast</span></button></div>') + '</div>'
       + '<button type="button" class="pwhat" id="pwhat" aria-label="What just happened? Replay the last move">What just happened?</button>';
-  } else if (!P && UI.hold && !human(sideToAct(G)) && !G.win) {
+  } else if (!P && !human(sideToAct(G)) && !G.win && !(G.pend && G.pend.h === 'battle')) {
     el.innerHTML = '<div class="sql"><p class="sq">' + rival + ' is choosing…</p></div><p class="ssub">' + (PACE.last ? 'Last: ' + PACE.last.text : 'Watch the map') + '</p>'
       + '<div class="sbtns"><button type="button" class="sbtn sec" data-act="skip" data-secondary="1"><b>Skip to my turn</b><span class="sml">play the rival’s moves fast</span></button></div>';
   } else {

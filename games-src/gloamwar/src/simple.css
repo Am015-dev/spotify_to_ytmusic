@@ -109,3 +109,6 @@ body.pa-shake #app,body.pa-shake #sscene .sbox{animation:paShake .4s cubic-bezie
 .gl{list-style:none;margin:0 0 12px;padding:0}.gl li{margin:0 0 10px;font-size:15px;line-height:1.35}
 .gl-n{display:flex;gap:12px;align-items:flex-start}.gl-e{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #fff3d6}
 .gl-n p{margin:2px 0 0}.gl-n small{opacity:.8;font-size:13px}#sheet h3{margin:12px 0 8px;font-size:17px}
+.uic.plost{opacity:1;animation:paLost .45s ease-in forwards}
+@keyframes paLost{0%{opacity:1;transform:none}40%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(10px) scale(.4);width:0;margin:0}}
+.nofx .uic.plost{display:none}@media (prefers-reduced-motion:reduce){.uic.plost{display:none}}

@@ -332,7 +332,7 @@ SIMPLE.scene = function () {
     var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld, pic = who === 'D' ? sArt(['portrait-warden', 'bg-battle-2']) : sArt(['guard-ash-jaguar', 'bg-battle-3']);
     var hits = R && R.B ? (att ? R.B.takenA : R.B.takenD) : 0;
     return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><i class="sart" style="background-image:url(' + pic + ')"></i><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
-      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + '</p><b class="snum">' + n + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
+      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + n + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
   };
   var dice = '';
   if (R && R.B) { var mk2 = function (o, cls) { o = o || {}; return (o.r || []).map(function (v) { var hit = v !== 1 && v >= (o.need || 5); return '<span class="sd ' + cls + (hit ? ' hit' : '') + '">' + v + '</span>'; }).join(''); };
