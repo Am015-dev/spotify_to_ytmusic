@@ -106,20 +106,26 @@ body.fast .card, body.fast .bar i { transition: none; }
 .hcard .pic { width: 100%; aspect-ratio: 1; border-radius: 8px; background: center/cover no-repeat; }
 .hcard.on { border-color: #ffd36b; box-shadow: 0 0 14px rgba(255, 200, 80, .6); }
 .hcard.lock { filter: grayscale(1) brightness(.5); }
-/* map */
-#map { position: absolute; inset: 0; display: flex; flex-direction: column; }
-#map .mhead { flex: none; text-align: center; padding: 8px 10px 2px; }
-#map .mhead .h1 { font-size: 20px; color: #ffe2a0; }
-#map .mhead .sub { font-size: 14px; color: var(--ink2); }
-#mapbox { position: relative; flex: 1; min-height: 0; margin: 4px auto 10px; width: min(100%, 560px); }
-#mapbox svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.node { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 2px solid #6b5233; background: #2a1d13 center/cover no-repeat; padding: 0; box-shadow: 0 3px 8px rgba(0,0,0,.7); }
-.node.done { filter: grayscale(.9) brightness(.55); }
-.node.far { opacity: .78; }
-.node.here { box-shadow: 0 0 0 4px #fff, 0 0 18px #fff; }
-.node.can { border-color: #ffd36b; }
-.node.boss { width: 70px; height: 70px; margin: -35px 0 0 -35px; border-color: #c0573f; }
-.node .lb { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); font-size: 13px; font-weight: 700; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+/* map: a parchment sheet on the tavern table, big icon rooms, scrolls on a phone */
+#map { position: absolute; inset: 0; display: flex; flex-direction: column; background: #2a1a0e url(media/ec-bg-map.webp) center/cover no-repeat; }
+#map .mhead { flex: none; text-align: center; padding: 8px 10px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+#map .banner { display: inline-block; padding: 6px 26px; border-radius: 6px; background: linear-gradient(#8e2f22, #5c1a12); border: 2px solid #e2b55c; box-shadow: 0 4px 12px rgba(0,0,0,.6); }
+#map .banner .h1 { font-size: 19px; color: #ffe9b8; text-shadow: 0 1px 2px #000; }
+#map .mhead .sub { font-size: 15px; font-weight: 700; color: #ffe7a8; text-shadow: 0 1px 3px #000; }
+#mapbox { position: relative; flex: 1; min-height: 0; margin: 4px 8px 8px; overflow-y: auto; overflow-x: hidden; border-radius: 10px; -webkit-overflow-scrolling: touch; }
+#sheet { position: relative; background: url(media/dk-ui-parchment.webp) center/100% 100% no-repeat; }
+#sheet svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.node { position: absolute; border-radius: 50%; border: 3px solid #3a2612; background: #2a1d13 center/cover no-repeat; padding: 0; display: grid; place-items: center; box-shadow: 0 3px 0 #3a2612, 0 5px 10px rgba(0,0,0,.45); }
+.node svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.node.done { filter: grayscale(.85) brightness(.75); opacity: .7; }
+.node.far { filter: saturate(.55); opacity: .82; }
+.node.here { border-color: #fff; animation: herep 1.3s infinite; }
+@keyframes herep { 50% { box-shadow: 0 0 0 6px rgba(255,255,255,.55), 0 0 22px 6px rgba(255,255,255,.5); } }
+.node.can { border-color: #ffd36b; opacity: 1; filter: none; }
+.node.boss { border-color: #c0573f; border-width: 4px; }
+.node .lb { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); font-size: 13px; font-weight: 800; white-space: nowrap; color: #2a1608; background: rgba(255, 240, 205, .92); border: 1px solid #8a6a3c; border-radius: 8px; padding: 0 6px; line-height: 18px; }
+.node .lb.go { background: #ffd36b; color: #2a1608; border-color: #7a4a10; }
+.mleg { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #3a2612; flex: none; }
 /* reward / shop / event / rest */
 .cards { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .cards .card { position: relative; }
@@ -189,8 +195,7 @@ body.fast .card, body.fast .bar i { transition: none; }
   .gem { width: 78px; height: 78px; font-size: 30px; }
   .endb { width: 90px; height: 72px; font-size: 16px; }
   .pile { width: 76px; font-size: 14px; }
-  .node { width: 54px; height: 54px; margin: -27px 0 0 -27px; } .node.boss { width: 84px; height: 84px; margin: -42px 0 0 -42px; } .node .lb { font-size: 14px; }
-  #mapbox { width: min(100%, 760px); }
+  #map .banner .h1 { font-size: 24px; }
   #title .logo { font-size: 72px; } #title .tag { font-size: 20px; }
   .hcard { width: 130px; font-size: 15px; }
   .chip { font-size: 17px; }

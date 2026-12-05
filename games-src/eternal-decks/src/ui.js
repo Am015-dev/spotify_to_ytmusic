@@ -218,33 +218,57 @@
   function statusWin(k, n) { var x = D.STATUS[k] || { n: k, d: '' }; win(x.n + ' ' + n, '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div>' + esc(x.d) + '</div></div>'); }
 
   // ---------- map
-  var NODE_ART = { fight: 'dk-hellmouse', elite: 'dk-furious', rest: 'dk-lantern', shop: 'sa-icon-coin', event: 'sa-icon-rules', treasure: 'dk-pile' };
   var NODE_NAME = { fight: 'Fight', elite: 'Elite', rest: 'Rest', shop: 'Shop', event: 'Event', treasure: 'Chest', boss: 'Boss' };
+  // room icons: white glyph on a coloured disc, one shape per room type (no emoji)
+  var NODE_SVG = {
+    fight: '<path d="M4 4l11 11M20 4L9 15" stroke-width="2.6"/><path d="M12 18l6-6M6 12l6 6" stroke-width="2.2"/><path d="M16.5 16.5l3.5 3.5M7.5 16.5L4 20" stroke-width="3"/>',
+    elite: '<path d="M4 4l3 5M20 4l-3 5"/><path d="M6 13a6 6 0 0 1 12 0v3l-2 3H8l-2-3z"/><circle cx="9.5" cy="13.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="13.5" r="1.4" fill="#fff"/><path d="M10 19v-2M14 19v-2"/>',
+    rest: '<path d="M12 3c3 4 4 6 2 9 2 0 3-2 3-3 2 3 1 7-5 7s-7-4-5-7c0 2 1 3 2 3-1-3 1-6 3-9z"/><path d="M4 21l16-3M4 18l16 3"/>',
+    shop: '<path d="M8 7h8l3 4v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7z"/><path d="M9 7l-1-3h8l-1 3"/><path d="M12 11v7M10 13h3a1.5 1.5 0 0 1 0 3h-2"/>',
+    event: '<path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v1"/><circle cx="12" cy="19" r="1.2" fill="#fff"/>',
+    treasure: '<path d="M3 10h18v9H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 10v4h4v-4"/>'
+  };
+  var NODE_COL = { fight: '#9c3b2b', elite: '#6a2457', rest: '#2f7040', shop: '#9a7417', event: '#2d5788', treasure: '#a8651c' };
+  function nodeIco(t, sz) { return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + NODE_SVG[t] + '</svg>'; }
   function mapScr() {
     var R = U.R, rows = R.map.rows, ch = ED.choices(R), can = {}; ch.forEach(function (c) { can[c.r + ',' + c.i] = 1; });
     var boss = D.ENEMIES[R.map.boss];
     var H = D.HEROES[R.hero], M = U.M, nu = D.UNLOCKS.filter(function (u) { return u.lvl > M.level; })[0];
     var side = '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div class="loglines"><div>HP ' + R.hp + ' of ' + R.maxhp + '</div><div>' + R.deck.length + ' cards in your deck</div></div>' +
       (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<span class="relic" title="' + esc(D.RELICS[id].name + ': ' + D.RELICS[id].d) + '" style="background-image:' + img(D.RELICS[id].art) + '"></span>'; }).join('') + '</div>' : '') + '</div>';
-    var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + Object.keys(NODE_ART).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; }).map(function (t) { return '<div class="li" style="padding:4px 0"><span class="relic" style="background-image:' + img(NODE_ART[t]) + '"></span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
+    var types = Object.keys(NODE_SVG).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; });
+    var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + types.map(function (t) { return '<div class="li" style="padding:4px 0"><span class="mleg" style="background:' + NODE_COL[t] + '">' + nodeIco(t, 26) + '</span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
       (nu ? '<div class="h1">Next unlock</div><div class="loglines"><div>Level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') + '</div>';
-    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="h1">Act ' + R.act + ': ' + esc(['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act]) + '</div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><svg class="lines"></svg></div></div></div>' + legend + '</div>';
-    var box = $('#mapbox'), W = box.clientWidth, H = box.clientHeight, n = rows.length;
-    var pos = function (r, i) { return { x: (0.08 + 0.84 * rows[r][i].x) * W, y: r === n - 1 ? 44 : H - 40 - (H - 150) * r / (n - 2) }; };
+    var actName = ['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act];
+    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
+    var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
+    var horiz = bw > bh * 1.15, NS = horiz ? 60 : 56, BS = NS + 36;
+    // sheet size: fill the box; on a phone rows get >= 78px so it scrolls instead of squeezing
+    var SW = bw, SH = horiz ? bh : Math.max(bh, 70 + (n - 1) * 78 + 70);
+    sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
+    var pos = function (r, i) {
+      var lat = 0.2 + 0.6 * rows[r][i].x;
+      if (horiz) return { x: r === n - 1 ? SW - 82 : 100 + (SW - 310) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
+      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - 220) * r / (n - 2) };
+    };
     var svg = '';
-    rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = R.pos && R.pos.r === r && R.pos.i === i; svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#ffd36b' : '#8a6a3c') + '" stroke-width="' + (lit ? 3 : 2) + '" stroke-dasharray="' + (lit ? '' : '5 5') + '" opacity="' + (nd.done || lit ? 1 : .6) + '"/>'; }); }); });
-    $('svg', box).innerHTML = svg;
+    rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = (R.pos && R.pos.r === r && R.pos.i === i) || (!R.pos && r === -1); svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#b8741a' : '#5a3e22') + '" stroke-width="' + (lit ? 5 : 3) + '" stroke-linecap="round" stroke-dasharray="' + (lit ? '' : '2 9') + '" opacity="' + (nd.done || lit ? .95 : .55) + '"/>'; }); }); });
+    $('svg', sheet).innerHTML = svg;
     var html = '';
     rows.forEach(function (row, r) {
       row.forEach(function (nd, i) {
-        var p = pos(r, i), k = r + ',' + i, here = R.pos && R.pos.r === r && R.pos.i === i;
-        var art = nd.t === 'boss' ? boss.art : NODE_ART[nd.t];
-        html += '<button data-t="' + nd.t + '" class="node' + (nd.t === 'boss' ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;background-image:' + img(art) + '">' + (can[k] || nd.t === 'boss' ? '<span class="lb">' + (nd.t === 'boss' ? esc(boss.name) : NODE_NAME[nd.t]) + '</span>' : '') + '</button>';
+        var p = pos(r, i), k = r + ',' + i, here = R.pos && R.pos.r === r && R.pos.i === i, isB = nd.t === 'boss';
+        var sz = isB ? BS : NS, inner = isB ? '' : nodeIco(nd.t, Math.round(sz * .58));
+        var lb = isB ? esc(boss.name) : here ? 'You' : can[k] ? NODE_NAME[nd.t] : '';
+        html += '<button data-t="' + nd.t + '" class="node' + (isB ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px;' + (isB ? 'background-image:' + img(boss.art) : 'background-color:' + NODE_COL[nd.t]) + '">' + inner + (lb ? '<span class="lb' + (can[k] ? ' go' : '') + '">' + lb + '</span>' : '') + '</button>';
       });
     });
-    box.insertAdjacentHTML('beforeend', html);
+    sheet.insertAdjacentHTML('beforeend', html);
+    // scroll the reachable rooms into view (phone)
+    var first = $('.node.can', sheet) || $('.node.here', sheet);
+    if (first && !horiz) box.scrollTop = Math.max(0, parseFloat(first.style.top) - bh * 0.6);
     bindBelt();
-    $$('.node', box).forEach(function (e) { e.onclick = function () { if (!e.classList.contains('can')) { flashPrompt(NODE_NAME[rows[+e.dataset.r][+e.dataset.i].t] + ': not reachable yet'); return; } go(+e.dataset.r, +e.dataset.i); }; });
+    $$('.node', sheet).forEach(function (e) { e.onclick = function () { if (!e.classList.contains('can')) { flashPrompt(NODE_NAME[rows[+e.dataset.r][+e.dataset.i].t] + ': not reachable yet'); return; } go(+e.dataset.r, +e.dataset.i); }; });
     function go(r, i) {
       ED.goNode(R, r, i); drain();
       if (R.screen === 'combat') { music('fight'); var bossN = R.c.kind === 'b'; if (bossN && !U.turbo && !U.M.seen['boss' + R.map.boss]) { U.M.seen['boss' + R.map.boss] = 1; var e = D.ENEMIES[R.map.boss]; return bossIntro(e, render); } }
