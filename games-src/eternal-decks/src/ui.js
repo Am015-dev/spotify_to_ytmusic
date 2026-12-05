@@ -152,19 +152,31 @@
   U.render = render;
 
   // ---------- title
+  // title: full-bleed scene, one hero at a time (arrows), its starting deck and Eternal cards, one lit button
   function title() {
-    var M = U.M, hs = ED.heroes(M), saved = lsGet('ed-run');
+    var M = U.M, hs = ED.heroes(M), saved = lsGet('ed-run'), all = ['K', 'R', 'M', 'T'];
     if (hs.indexOf(U.hero) < 0) U.hero = hs[0];
+    var showH = U.showH && all.indexOf(U.showH) >= 0 ? U.showH : U.hero, H = D.HEROES[showH], ok = hs.indexOf(showH) >= 0;
     var ascMax = M.asc[U.hero] || 0; if (U.asc > ascMax) U.asc = ascMax;
-    $('#main').innerHTML = '<div class="scr" id="title"><div class="center"><div class="logo">ETERNAL<br>DECKS</div><div class="tag">Every run keeps one card forever.</div>' +
-      (hs.length > 1 ? '<div class="heroes">' + ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], ok = hs.indexOf(h) >= 0; return '<button class="hcard' + (U.hero === h ? ' on' : '') + (ok ? '' : ' lock') + '" data-h="' + h + '"' + (ok ? '' : ' disabled') + '><div class="pic" style="background-image:' + img(H.art) + '"></div>' + (ok ? H.name.split(' ')[0] : 'Locked') + '</button>'; }).join('') + '</div>' : '') +
-      (ascMax > 0 ? '<div class="row"><span>Ascension</span><span class="seg">' + Array.apply(null, Array(ascMax + 1)).map(function (_, i) { return '<button data-a="' + i + '" class="' + (U.asc === i ? 'on' : '') + '">' + i + '</button>'; }).join('') + '</span></div>' : '') +
-      '<button class="btn pri glow" id="b-start">' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') +
+    var cnt = {}; H.deck.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; });
+    var deckTxt = Object.keys(cnt).map(function (id) { return cnt[id] + ' ' + D.CARDS[id].name; }).join(', ');
+    var v = (M.vault[showH] || []).slice(-ED.slots(M)), un = D.UNLOCKS.filter(function (u) { return u.f === 'hero_' + showH; })[0];
+    var et = v.length ? '<div class="etrow">' + v.slice(-2).map(function (c) { return cardHTML({ id: c.id, up: c.up, et: 1, u: 0 }, ' inline mini'); }).join('') + '</div>'
+      : '<div class="etnone">None yet. Finish a run and one card from your deck stays with this hero forever.</div>';
+    var nav = '<button class="ib arr" id="h-prev" aria-label="Previous hero"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
+    var navR = '<button class="ib arr" id="h-next" aria-label="Next hero"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+    $('#main').innerHTML = '<div class="scr" id="title"><div class="tbg"></div><div class="center"><div class="logo">ETERNAL<br>DECKS</div><div class="tag">Every run keeps one card forever.</div>' +
+      '<div class="hpanel' + (ok ? '' : ' lock') + '"><div class="hrow">' + nav + '<div class="hpic" style="background-image:' + img(H.art) + '"></div>' + navR + '</div>' +
+      '<div class="hname">' + esc(H.name) + '</div><div class="htitle">' + esc(H.title) + (ok ? (H.blurb ? ' &middot; ' + esc(H.blurb) : '') : ' &middot; unlocks at level ' + (un ? un.lvl : '?')) + '</div>' +
+      '<div class="hdeck"><b>Starts with</b> ' + esc(deckTxt) + '</div><div class="h1 eth">Eternal cards</div>' + et + '</div>' +
+      (ascMax > 0 && ok ? '<div class="row"><span>Ascension</span><span class="seg">' + Array.apply(null, Array(ascMax + 1)).map(function (_, i) { return '<button data-a="' + i + '" class="' + (U.asc === i ? 'on' : '') + '">' + i + '</button>'; }).join('') + '</span></div>' : '') +
+      '<button class="btn pri glow" id="b-start"' + (ok || saved ? '' : ' disabled') + '>' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') +
       '<div class="tag" id="lvl">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div></div></div>';
-    $$('.hcard').forEach(function (e) { e.onclick = function () { U.hero = e.dataset.h; title(); }; });
+    var step = function (d) { var i = all.indexOf(showH); U.showH = all[(i + d + all.length) % all.length]; if (hs.indexOf(U.showH) >= 0) U.hero = U.showH; title(); };
+    $('#h-prev').onclick = function () { step(-1); }; $('#h-next').onclick = function () { step(1); };
     $$('[data-a]').forEach(function (e) { e.onclick = function () { U.asc = +e.dataset.a; title(); }; });
-    $('#b-start').onclick = function () { ac(); if (saved) { U.R = saved; render(); } else newRun(); };
-    if (saved) $('#b-new').onclick = function () { lsSet('ed-run', null); newRun(); };
+    $('#b-start').onclick = function () { ac(); if (saved) { U.R = saved; render(); } else if (ok) newRun(); };
+    if (saved) $('#b-new').onclick = function () { lsSet('ed-run', null); if (ok) newRun(); else { U.showH = U.hero; title(); } };
   }
   function newRun(opt) {
     opt = opt || {};
