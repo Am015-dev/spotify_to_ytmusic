@@ -43,9 +43,22 @@ function sMarch(s, m) {
   armies.forEach(function (r) { moveArmyTargets(G, s, r, m.a === 'lmove').forEach(function (to) { var c = aiClone(G); moveArmy(c, s, r, to, G.A[r]); var g = posVal(c, s) - base; if (g > bv) { bv = g; best = { from: r, to: to }; } }); });
   return best;
 }
+SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the lit ones (war: rally those nations; walk: the lantern; take: attack those places)
+  var g = G.scn && G.scn.goal; if (!g || !G.scn || G.scn.side !== s) return 0;
+  switch (g.k) {
+    case 'war': return m.a === 'dip' && (g.nats || [g.nat]).indexOf(m.n) >= 0 ? 4 : m.a === 'csep' ? 0.5 : 0;
+    case 'walk': case 'road': return m.a === 'cmove' || m.a === 'chide' ? 2.5 : 0;
+    case 'safe': return m.a === 'chide' ? 1.5 : 0;
+    case 'taint': return m.a === 'nzmove' ? 2 : 0;
+    case 'take': case 'clear': case 'vp': case 'hold':
+      if (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie') { var t = sAtk(s, m), rs = g.rids || (g.rid ? [g.rid] : []); return t && (rs.indexOf(t.to) >= 0 || g.k === 'vp' && settleVal(t.to) >= 1) ? 3 : 0.5; }
+      return m.a === 'amove' || m.a === 'lmove' ? 0.5 : 0;
+  }
+  return 0;
+};
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
-  ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
+  ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
   if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
   var allow = SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
