@@ -5,14 +5,14 @@ var WHAI = (function () {
   var CFG = {
     easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
-    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true },
+    hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
   function hash(G) { var h = (G.seed * 2654435761 + G.turn * 40503 + G.pend.length * 977 + G.log.length * 131) >>> 0; return h; }
   function rng(st) { st.v = (st.v * 1103515245 + 12345) % 2147483648; return st.v / 2147483648; }
   function lite(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   // evaluation weights (tunable; WHW env override is for the tuning harness only)
   var W = { m: 0.15, m2: 0.05, inc: 0.12, occ: 5, x: 0.6, rep: 0.6, up: 2.5, wk: 1.5, pz: 2.2, un: 1.8, hb: 0.4, hcap: 6, fit: 0.3, fitCap: 14, unfit: 0.12,
-    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4 };
+    sl: 0.08, cell: 0.4, urg: 8, pace: 4, fin: 1, vpw: 1, pp: 0.3, ppTop: 3, pv: 4, wbs: 3 };
   try { if (typeof process !== 'undefined' && process.env && process.env.WHW) { var o = JSON.parse(process.env.WHW); for (var k in o) W[k] = o[k]; } } catch (e) { }
   try { if (typeof process !== 'undefined' && process.env && process.env.WHC) { var oc = JSON.parse(process.env.WHC); for (var lv in oc) for (var k2 in oc[lv]) CFG[lv][k2] = oc[lv][k2]; } } catch (e) { }
   function freeCells(G, s) {
@@ -35,6 +35,21 @@ var WHAI = (function () {
       return true;
     });
     return R.length ? R : L;
+  }
+  // smallest standard enclosure size (>= animal size, <= 5) with a legal placement now that meets the animal's rock/water need; 0 = none.
+  // memoised by map + covered cells + build upgrade
+  var PZ = {}, PZn = 0;
+  function placeZ(G, s, a) {
+    var p = G.pl[s], sig = p.map + (p.up.build ? 'u' : '') + (WH_.API.hasSp(p, 219) ? 'f' : '') + p.bld.map(function (b) { return b.cells.join(','); }).join('/');
+    var key = sig + '#' + a.size + a.rock + a.water;
+    if (key in PZ) return PZ[key];
+    if (++PZn > 20000) { PZ = {}; PZn = 0; }
+    var z = 0, feat = WH_.API.hasSp(p, 219);
+    for (var n = Math.max(1, a.size); n <= 5 && !z; n++) {
+      var L = WH_.legalPlacements(G, s, 'enc' + n);
+      for (var i = 0; i < L.length; i++) if (feat || (WH_.MAP.adjOf(p.map, L[i], 'R').length >= a.rock && WH_.MAP.adjOf(p.map, L[i], 'W').length >= a.water)) { z = n; break; }
+    }
+    return (PZ[key] = z);
   }
   // conservation projects: open levels in play (or project cards in hand) that our icons reach or nearly reach
   function projCount(G, s, pr, c) {
@@ -197,6 +212,27 @@ var WHAI = (function () {
     });
     return H.length ? H : null;
   }
+  // weak-build lever: a Build turn below strength 3 is kept only if it houses an affordable hand animal or covers a bonus hex
+  function weakBuildOk(G, s, str) {
+    var p = G.pl[s], I = WH_.MAP.info(p.map);
+    var need = p.hand.some(function (c) { var a = WH_.CARD[c]; if (!a || a.type !== 'animal' || !a.std || !WH_.reqOk(G, s, a) || WH_.homes(G, s, a).length) return false; var z = placeZ(G, s, a); return z && z <= str && p.money >= WH_.animalCost(G, s, a, 0) + 2 * z; });
+    if (need) return true;
+    for (var n = 1; n <= str; n++) {
+      var L = WH_.legalPlacements(G, s, n === 1 ? 'pavilion' : 'enc' + n);
+      for (var i = 0; i < L.length; i++) if (L[i].some(function (k) { return I.cells[k].bonus && !p.got[k]; })) return true;
+    }
+    return false;
+  }
+  function noWeakBuild(G, s, L) {
+    var p = G.pl[s], at = slot(p, 'build'), mods = (p.venom.build || 0) + (p.constr.build || 0), ok = {};
+    var R = L.filter(function (m) {
+      if (m.t !== 'act' || m.a !== 'build') return true;
+      var str = at + m.x - mods; if (str >= W.wbs) return true;
+      if (!(str in ok)) ok[str] = weakBuildOk(G, s, str);
+      return ok[str];
+    });
+    return R.length ? R : L;
+  }
   function choose(G, level) {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
@@ -206,7 +242,7 @@ var WHAI = (function () {
       var pool = nz.length ? nz : L; return pool[Math.floor(rng(st) * pool.length)];
     }
     if (cfg.plan) {
-      if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } }
+      if (e.k === 'turn') { var pl = planMoves(G, s, L); if (pl) { if (pl.length === 1) return pl[0]; L = pl; } if (cfg.wb) L = noWeakBuild(G, s, L); }
       else if (e.k === 'build' && cfg.zoo && e.n === 0) { var hb = homeBuilds(G, s, L, st); if (hb) L = hb; }
       else if (e.k === 'assoc') { var pj = L.filter(function (m) { return m.k === 'proj'; }); if (pj.length) L = pj; }
       else if (e.k === 'upgrade') { for (var u = 0; u < UPORD.length; u++) { var um = L.filter(function (m) { return m.a === UPORD[u]; }); if (um.length) return um[0]; } }

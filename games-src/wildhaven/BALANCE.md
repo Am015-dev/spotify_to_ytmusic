@@ -110,3 +110,45 @@ Levers, each measured alone on the bench (normal + hard unless noted):
 
 Next lever: the hand. Hard holds big animals it cannot house for many turns; a Cards/discard policy that keeps the hand matched to the
 build strength it can reach, plus fewer strength-1 Build turns, is where the remaining solo gap is.
+
+## AI round 5: hand / weak-build levers (before = commit d1becd95, after = this commit)
+
+Bench: solo tuning seeds 4000-4039, solo held-out 4100-4119, hard vs normal 2p seeds 1000-1039 (seats rotated), same as round 4.
+
+| metric | before | after | goal |
+|---|---|---|---|
+| hard beats normal (2p) | 31/40 (77.5%) | 32/40 (80%) | >= 65% (met) |
+| normal beats easy | 40-0 | 40-0 (normal and easy unchanged) | >= 80% (met) |
+| 2p turns per player (hard/normal) | 44.9 | 44.9 | 25-40 (NOT met) |
+| solo hard, tuning 4000-4039 | 0/40, -28.4 | 0/40, -26.4 | >= 50% wins (NOT met) |
+| solo hard, held-out 4100-4119 | 1/20, -21.4 | 0/20, -20.8 | |
+| solo normal, tuning / held-out | -36.4 / -29.9 | -36.4 / -29.9 (unchanged) | 25-60% wins (NOT met) |
+| hard vs hard 2p, time per game (seeds 7000-7005) | 4.7 s | 4.8 s | < 5 s (met) |
+
+Engine check first (instrumented 10 solo hard games, 270 turn decisions): of the hand animals with requirements met and no home,
+297 could be housed by a legal enclosure placement on the map right now (size, rock/water adjacency, border/adjacency rule, II
+spaces) and only 23 could not. The placement rules match research rules 3.3 and 3.1 (enclosure size >= animal size, distinct
+adjacent rock/water spaces, one animal per standard enclosure, first building on a border, later ones edge-adjacent, no rock/water,
+II spaces only after the upgrade, kiosks 3 apart). Shapes are enumerated in all 6 rotations over every map cell (map.js), so the
+sampler does not miss legal larger placements for lack of enumeration. No engine bug found; the mismatch is the AI's choice, not legality.
+Build strength at Build turns (round 4 code): 1:21, 2:15, 3:12, 4:16, 5:14; built 31 pavilions, 16 kiosks, 6/21/10/6/4 enclosures of size 1-5.
+
+Levers, each measured on the bench (hard unless noted):
+- KEPT, hard only: "wb" no weak Build: a Build turn below strength 3 stays in the choice only if it can house an affordable hand animal
+  (a legal fitting placement of size <= the strength exists, money for enclosure + animal) or cover an unclaimed bonus hex; otherwise
+  the turn goes to Cards / Sponsors / Animals / the X-token action. Tuning -28.4 -> -26.4, held-out -21.4 -> -20.8, Hard>Normal 31 -> 32/40.
+  Threshold 2: -27.0 / -20.9; threshold 4: -26.3 / -22.7. On normal: tuning +2.7 but held-out -4.6, so normal unchanged.
+- "bf" buildable-home value in the hand evaluation (a homeless animal whose enclosure can be placed now worth a share of a housed one):
+  share 0.3 / 0.5 / 0.7 / 0.85 / 1.0 gave tuning -33.1 / -30.4 / -28.0 / -32.9 / -41.5 (with a floor at the old value, 0.7: -24.5
+  tuning but -22.9 held-out). The hand value is very sensitive (too high and the AI stops building; too low and it keeps dead cards). Dropped.
+- "ub" dead-card discount (an animal with no legal home on the map valued as a dead card for drop / keep / take / snap):
+  -27.6 / -23.1 with wb. Dropped (only 23 of 320 homeless hand animals were truly unplaceable, so it rarely matters).
+- "zr" the rollout builds homes like the real Build choice (so the turn lookahead sees build-then-play): tuning -23.8 but held-out
+  -24.9 (60-game mean -24.2 vs -24.5). Inside noise; dropped.
+
+Reading: game-to-game spread in solo is about 8 VP, so 20 held-out games resolve about 3.5 VP; every lever this round except wb was
+inside that or harmful. The solo gap (about 21-26 VP to a win) is not a hand or legality problem; a greedy one-turn lookahead cannot
+plan the 3-4 turn sequences (build two enclosures at strength 5, then Animals II at 5 with both homes ready) that winning solo needs.
+That needs a different search (multi-turn plan templates scored by playout), not more evaluation weights.
+
+Gates: logic-test 348/348 PASS; fuzz 2000 games 0 failures (643 s).
