@@ -69,7 +69,7 @@
       { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
   GXS.add({ id: 'gw-board', name: 'Map, dice and dock', ask: 'Can you see the map, your dice and the one thing to do?', seed: 5, when: booted,
     setup: function () { simpleAct(5); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Company' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
+    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Lantern' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
       { kind: 'fn', name: '104 regions', fn: function () { return document.querySelectorAll('.rg').length === 104 || 'regions ' + document.querySelectorAll('.rg').length; } },
       { kind: 'fn', name: 'armies drawn', fn: function () { return document.querySelectorAll('#dyn .tok').length > 20 || 'tokens ' + document.querySelectorAll('#dyn .tok').length; } }] });
   GXS.add({ id: 'gw-gloam', name: 'Play the Gloam', ask: 'As the Gloam, can you choose how hard to hunt?', seed: 6, when: booted,
@@ -100,14 +100,14 @@
     checks: [{ kind: 'visible', sel: '#sheet .ntok', name: 'nation tokens' },
       { kind: 'tap', sel: '#sheet .ib.x', name: 'close the nations', state: sheetOn, expect: function (b, a) { return (b === true && a === false) || 'nations did not close'; } },
       { kind: 'tap', sel: '#tNat', name: 'nations reopen', state: function () { return sheetOn() ? document.querySelectorAll('#sheet .ntok').length : 0; }, expect: function (b, a) { return (b === 0 && a === 8) || 'tokens ' + a; } }] });
-  GXS.add({ id: 'gw-company', name: 'Move the Company', ask: 'Tap the Character die, then Move Company', seed: 8, when: booted,
+  GXS.add({ id: 'gw-company', name: 'Move the Lantern', ask: 'Tap the Character die, then Move Lantern', seed: 8, when: booted,
     setup: function () { begin({ side: 'D', seed: 8, dice: DICE }); toAct('D'); pickDie('C'); return wait(300); },
     checks: [{ kind: 'visible', sel: '#mydice .die[data-f="C"]', name: 'Character die' },
-      { kind: 'visible', sel: '#acts .act[data-key="cmove"]', name: 'Move Company button' },
+      { kind: 'visible', sel: '#acts .act[data-key="cmove"]', name: 'Move Lantern button' },
       { kind: 'play', name: 'company moves', snap: function () { return { p: G.F.prog, t: G.F.tried }; },
         steps: [{ sel: '#mydice .die[data-f="C"]', skip: function () { return UI.die === dieIdx('C'); } }, { sel: '#acts .act[data-key="cmove"]' }], idle: function () { return true; },
         verify: function (b, a) { return a.t && !b.t || 'company did not move ' + JSON.stringify(a); } }],
-    mut: [{ name: 'dead Move Company button', js: "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#acts .act[data-key=\"cmove\"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true)" }] });
+    mut: [{ name: 'dead Move Lantern button', js: "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#acts .act[data-key=\"cmove\"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true)" }] });
   GXS.add({ id: 'gw-muster', name: 'Stir a nation', ask: 'Tap the Muster die, then stir a nation', seed: 9, when: booted,
     setup: function () { begin({ side: 'D', seed: 9, dice: DICE }); toAct('D'); if (pickDie('M') >= 0) { UI.sub = 'dip'; render(); } return wait(300); },
     checks: [{ kind: 'visible', sel: '#acts .act[data-key^="dip-"]', name: 'nation buttons' },

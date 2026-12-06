@@ -129,7 +129,7 @@ charBadges = function (G, rid, list) {   // heroes and minions: single taller fi
   });
   return s;
 };
-companySvg = function (G, viewer) {   // the Company: a hooded lantern-bearer on the road, the lantern glowing
+companySvg = function (G, viewer) {   // the Lantern: a hooded lantern-bearer on the road, the lantern glowing
   var F = G.F, p;
   if (F.road >= 0) p = ROAD_PTS[Math.min(F.road, ROAD_PTS.length - 1)]; else { var r = REG[F.loc]; p = r.set ? [r.x + 50, r.y + 6] : [r.x - 60, r.y - 18]; }
   var s = '<g class="tok co tbf" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="22" ry="9" opacity="0"/>' +

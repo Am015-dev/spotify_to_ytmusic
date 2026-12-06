@@ -10,8 +10,8 @@ var FACE_ICON = { C: 'char', A: 'army', M: 'muster', X: 'helm', E: 'raven', W: '
 // each die reads at a glance: a coloured icon + one word in our own words, and a one-line tip the first time that face is tapped
 var FACE_WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Hunt' };
 var FACE_INK = { C: '#8a5a00', A: '#a3261c', M: '#2f6b2a', X: '#1f5a7a', E: '#5b3a8a', W: '#1d4fb8', Y: '#9a2117' };
-var FACE_TIP = { C: 'Hero die: walk the Company (the lantern) or move your heroes.', A: 'March die: move armies or attack.', M: 'Rally die: wake a nation for war or raise troops.',
-  X: 'Troops die: rally OR march, your choice.', E: 'Card die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Hunt die: it goes to the hunt for the Company.' };
+var FACE_TIP = { C: 'Hero die: walk the Lantern or move your heroes.', A: 'March die: move armies or attack.', M: 'Rally die: wake a nation for war or raise troops.',
+  X: 'Troops die: rally OR march, your choice.', E: 'Card die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Hunt die: it goes to the hunt for the Lantern.' };
 function faceTip(f) { var k = 'gw-tip-' + f, seen = false; try { seen = !!localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) { } if (!seen && FACE_TIP[f]) toast(FACE_TIP[f]); }
 function sideName(s) { return s === 'D' ? 'Dawn' : 'Gloam'; }
 function rn(rid) { return REG[rid] ? REG[rid].n : rid; }
@@ -41,10 +41,10 @@ function startGame(o) {
 }
 function goalCard(done) {
   var d = UI.side === 'D', el = $('#battle');
-  el.innerHTML = '<h3>' + (d ? 'You lead the Dawn League' : 'You command the Gloam') + '</h3><p class="bnote">' + (d ? 'Walk the lantern to the Kiln, the red mountain.' : 'Hunt the lantern until its danger reaches 12.') + '</p><p class="bnote">' + (d ? 'Or take 4 points of Gloam strongholds.' : 'Or take 10 points of Dawn cities and strongholds.') + '</p><p class="bnote">Each turn: tap a die, then pick an action.</p><div class="row" style="justify-content:center"><button class="btn pri big" type="button" id="goalGo">Start</button></div>';
+  el.innerHTML = '<h3>' + (d ? 'You lead the Dawn' : 'You command the Gloam') + '</h3><p class="bnote">' + (d ? 'Walk the lantern to the Kiln, the red mountain.' : 'Hunt the lantern until its danger reaches 12.') + '</p><p class="bnote">' + (d ? 'Or take 4 points of Gloam strongholds.' : 'Or take 10 points of Dawn cities and strongholds.') + '</p><p class="bnote">Each turn: tap a die, then pick an action.</p><div class="row" style="justify-content:center"><button class="btn pri big" type="button" id="goalGo">Start</button></div>';
   el.classList.remove('on'); el.innerHTML = '';
   var c = document.getElementById('company'), cr = c ? c.getBoundingClientRect() : null;
-  var b = bubble('<b>' + (d ? 'You lead the Dawn League' : 'You command the Gloam') + '</b><br>' + (d ? 'This lantern is your Company. Walk it to the Kiln (red mountain), or take 4 points of Gloam strongholds.' : 'Hunt this lantern until its danger reaches 12, or take 10 points of Dawn cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
+  var b = bubble('<b>' + (d ? 'You lead the Dawn' : 'You command the Gloam') + '</b><br>' + (d ? 'This is your Lantern. Walk it to the Kiln (red mountain), or take 4 points of Gloam strongholds.' : 'Hunt this lantern until its danger reaches 12, or take 10 points of Dawn cities.') + '<br>Each turn: tap a die, then pick an action.<br><button class="btn pri" type="button" id="goalGo">Start</button>', cr || { left: 180, right: 220, top: 200, bottom: 240 }, { cls: 'goal' });
   $('#goalGo').onclick = function () { closeBubble(b); done(); };
 }
 function later(f, ms) { clearTimeout(UI.timer); UI.due = Date.now() + ms; UI.timer = setTimeout(function () { UI.due = 0; f(); }, ms); }
@@ -85,7 +85,7 @@ function apply(m, byAI, auto) {
   render();
   later(step, UI.fast ? 20 : byAI ? Math.min(Math.max(AIDELAY, wait), 650) : Math.max(120, Math.min(wait, 900)));
 }
-/* score / damage floater over a region (or the Company): pops in under 300 ms, gone after ~1 s; skipped under the fake clock */
+/* score / damage floater over a region (or the Lantern): pops in under 300 ms, gone after ~1 s; skipped under the fake clock */
 function floatAt(rid, text, cls) {
   if (UI.fast || document.documentElement.classList.contains('nofx') || !REG[rid]) return;
   try { var r = MV.rectOf(rid), e = mk('div', 'gwfl ' + (cls || ''), text); e.style.left = ((r.left + r.right) / 2) + 'px'; e.style.top = ((r.top + r.bottom) / 2) + 'px'; document.body.appendChild(e);
@@ -104,11 +104,11 @@ function playEvents(evs, byAI) {
       case 'capture': capBanner(sideName(e.s) + ' takes ' + rn(e.rid), e.s); if (e.s === UI.side) pop(e.rid, VP[REG[e.rid].set] ? '★ +' + VP[REG[e.rid].set] + ' point' + (VP[REG[e.rid].set] > 1 ? 's' : '') : '★ region taken'); if (VP[REG[e.rid].set]) floatAt(e.rid, '+' + VP[REG[e.rid].set] + ' pt', e.s === 'G' ? 'g' : 'd'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
       case 'round': showRound(e); if (!(window.SIMPLE && SIMPLE.active())) wait = Math.max(wait, battleDice(e) + 700); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
-      case 'hunt': if (e.rolls.length) { said = e.hits ? 'The hunt finds the Company!' : 'The hunt misses the Company'; sfx('hunt');
-        var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Hunt', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Gloam hunts the Company · ' + e.need + '+ finds it', result: e.hits ? 'Found! A hunt tile is drawn' : 'Missed: the Company slips by', hold: 1000 });
+      case 'hunt': if (e.rolls.length) { said = e.hits ? 'The hunt finds the Lantern!' : 'The hunt misses the Lantern'; sfx('hunt');
+        var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Hunt', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Gloam hunts the Lantern · ' + e.need + '+ finds it', result: e.hits ? 'Found! A hunt tile is drawn' : 'Missed: the Lantern slips by', hold: 1000 });
         wait = Math.max(wait, hd + 1100); } break;
       case 'tile': if (e.dmg > 0) floatAt(G.F.loc, '+' + e.dmg + ' danger', 'g'); toast('Hunt tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' danger' : ''), true); wait = Math.max(wait, 1200); break;
-      case 'reveal': toast('The Company is revealed!', true); break;
+      case 'reveal': toast('The Lantern is revealed!', true); break;
       case 'card': cardFly(e.c, e.s); if (e.s !== UI.side) { toast(sideName(e.s) + ' plays ' + CARD[e.c].n, e.s === 'G'); wait = Math.max(wait, 1300); } sfx('card'); break;
       case 'recruit': MV.flash(e.rid); floatAt(e.rid, '+troops', NATIONS[e.nat].side === 'G' ? 'g' : 'd'); said = said || NATIONS[e.nat].short + ' musters at ' + rn(e.rid); wait = Math.max(wait, 500); break;
       case 'pol': said = said || NATIONS[e.n].n + ': ' + polText(G, e.n); wait = Math.max(wait, 600); break;
@@ -116,7 +116,7 @@ function playEvents(evs, byAI) {
       case 'death': toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G'); wait = Math.max(wait, 1000); break;
       case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Gloam' : 'Dawn') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Shade Rider flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
-      case 'road': toast('The Company reaches the Ashen Road', false); break;
+      case 'road': toast('The Lantern reaches the Ashen Road', false); break;
       case 'roll': said = 'New dice rolled'; UI.rolled = true; wait = Math.max(wait, actionDice(e) + 500); break;
     }
   });
@@ -177,10 +177,10 @@ $('#vD').textContent = vpOf(G, 'D') + '/' + VPWIN.D; $('#vG').textContent = vpOf
   $('#tCards').style.display = has('cards') ? '' : 'none'; $('#tNat').style.display = has('politics') ? '' : 'none';
   var lb = document.querySelector('#acts .act[data-key="lamp"]'); if (lb && !has('lamps')) lb.style.display = 'none';
   var me2 = UI.side, gD = me2 === 'D', bar = function (t, v, mx) { return '<div class="gl"><span>' + t + '</span><b>' + v + '/' + mx + '</b><em><u style="width:' + Math.min(100, v / mx * 100).toFixed(0) + '%"></u></em></div>'; };
-  $('#recent').innerHTML = '<h4>Your goal</h4><div class="gmm">' + miniMap() + '<div class="gbars">' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) + bar('Danger on the Company', G.F.taint, TAINT_MAX) : bar('Danger on the Company', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G) + bar('Your points taken', vpOf(G, 'D'), VPWIN.D)) + '</div></div>'
+  $('#recent').innerHTML = '<h4>Your goal</h4><div class="gmm">' + miniMap() + '<div class="gbars">' + (gD ? bar('Kiln road steps', Math.max(0, G.F.road), ROAD_STEPS) + bar('Gloam points taken', vpOf(G, 'D'), VPWIN.D) + bar('Danger on the Lantern', G.F.taint, TAINT_MAX) : bar('Danger on the Lantern', G.F.taint, TAINT_MAX) + bar('Dawn points taken', vpOf(G, 'G'), VPWIN.G) + bar('Your points taken', vpOf(G, 'D'), VPWIN.D)) + '</div></div>'
     + '<h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-6).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('');
 }
-/* PC side panel mini-map: every region in its side colour, the Company (Dawn only, or once revealed) and the coach's target; tap = pan the big map there */
+/* PC side panel mini-map: every region in its side colour, the Lantern (Dawn only, or once revealed) and the coach's target; tap = pan the big map there */
 var MM_D = null;
 function miniMap() {
   if (!MM_D) { MM_D = {}; REGIONS.forEach(function (r) { MM_D[r.id] = polyD(r.poly); }); }
@@ -267,8 +267,8 @@ function chromeVars() {
 }
 try { if (window.visualViewport) { visualViewport.addEventListener('resize', chromeVars); visualViewport.addEventListener('scroll', chromeVars); } addEventListener('orientationchange', function () { setTimeout(chromeVars, 200); }); } catch (e) { }
 function phaseBanner() {
-  var s = sideToAct(G), ph = G.pend ? (G.pend.h === 'battle' ? 'Battle' : 'Action') : { company: 'Company', hunt: 'Hunt', act: 'Action', over: 'Game over' }[G.phase] || 'Action';
-  var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Company', 'Hunt', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
+  var s = sideToAct(G), ph = G.pend ? (G.pend.h === 'battle' ? 'Battle' : 'Action') : { company: 'Lantern', hunt: 'Hunt', act: 'Action', over: 'Game over' }[G.phase] || 'Action';
+  var who = G.win ? '' : human(s) ? 'Your turn' : sideName(s) + "'s turn", order = ['Lantern', 'Hunt', 'Action'], cur = ph === 'Battle' ? 2 : order.indexOf(ph);
   var me = UI.side, used = (G.used[me] || []).filter(Boolean).length, tot = (G.dice[me] || []).length;
   $('#phT').textContent = 'Turn ' + G.turn + ' · ' + ph + ' phase' + (who ? ' · ' + who : '') + (ph === 'Action' && tot ? ' · ' + (tot - used) + ' dice left' : '');
   if (G.scn && window.CAMP && CAMP.goal) $('#phT').textContent = CAMP.goal(G);   // campaign: the chapter goal and turn limit replace the phase line
@@ -280,7 +280,7 @@ function renderTabs(ms) {
   var atWar = NAT_ORDER.filter(function (k) { return NATIONS[k].side === UI.side && G.pol[k].s === 0; }).length;
   $('#tCards').innerHTML = ico('event', '#fff', 26) + '<em>' + n + '</em>'; $('#tCards').classList.toggle('can', canPlay);
   $('#tNat').innerHTML = ico('strong', '#fff', 26) + '<em>' + atWar + '</em>'; $('#tNat').title = atWar + ' of your nations at war';
-  $('#tComp').innerHTML = ico('lantern', '#fff', 26) + '<em>' + G.F.taint + '</em>'; $('#tComp').title = 'Company: danger ' + G.F.taint;
+  $('#tComp').innerHTML = ico('lantern', '#fff', 26) + '<em>' + G.F.taint + '</em>'; $('#tComp').title = 'Lantern: danger ' + G.F.taint;
 }
 function tutOk(a) { try { if (window.TUT && TUT.on) TUT.act(a); } catch (e) { } return true; } /* the tutorial never blocks a tap */
 // ---------------------------------------------------------------- phase UIs (return the one-line message)
@@ -290,17 +290,17 @@ function companyUI(ms, hl, acts) {
   UI.tap = function (kind, rid) { var m = decl.filter(function (x) { return x.to === rid; })[0]; if (m) { if (!tutOk({ type: 'tap', what: 'declare', rid: rid })) return; apply(m); return true; } };
   acts.push({ t: 'Keep hidden', s: 'move it later with a die', cls: 'pri', key: 'cdone', f: function () { apply({ t: 'cdone' }); } });
   ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Ashen Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
-  ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: 'New guide: ' + CHARS[m.c].short, s: CHARS[m.c].short + ' leads the Company', key: 'guide', f: function () { apply(m); } }); });
+  ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: 'New guide: ' + CHARS[m.c].short, s: CHARS[m.c].short + ' leads the Lantern', key: 'guide', f: function () { apply(m); } }); });
   var gm = ms.some(function (m) { return m.t === 'guide'; });
-  return decl.length ? 'Tap a glowing region to place the Company, or keep it hidden' : gm ? 'Your Company starts hidden. Keep it hidden, or pick a new guide?' : 'Your Company stays hidden. Tap Keep hidden to go on';
+  return decl.length ? 'Tap a glowing region to place the Lantern, or keep it hidden' : gm ? 'Your Lantern starts hidden. Keep it hidden, or pick a new guide?' : 'Your Lantern stays hidden. Tap Keep hidden to go on';
 }
 function huntUI(ms, acts) {
   var many = ms.length > 4;   // up to 8 choices (0-7 dice): one compact number row instead of 8 big buttons
-  var tot = diceCount(G, 'G');   // each choice shows the trade-off: chance to find the Company on its next move vs dice left for the war
+  var tot = diceCount(G, 'G');   // each choice shows the trade-off: chance to find the Lantern on its next move vs dice left for the war
   ms.forEach(function (m) { var rk = m.n ? ADV.huntRisk(m.n) + '%' : '0%'; acts.push({ t: many ? String(m.n) : m.n + (m.n === 1 ? ' die' : ' dice'), s: many ? rk : 'find ' + rk + ' · ' + (tot - m.n) + ' for war', cls: many ? 'num' : '', key: 'hunt' + m.n, f: function () { apply(m); } }); });
-  return 'Hunt dice: % = chance to find the Company';
+  return 'Hunt dice: % = chance to find the Lantern';
 }
-var ACT_LABEL = { cmove: ['Walk the Company', ''], chide: ['Hide the Company', 'the rival loses sight of it'], csep: ['Send a hero off', 'one companion leaves the lantern'], charmove: ['Move heroes', 'your heroes walk the map'], nzmove: ['Fly riders', 'Shade Riders fly anywhere'],
+var ACT_LABEL = { cmove: ['Walk the Lantern', ''], chide: ['Hide the Lantern', 'the rival loses sight of it'], csep: ['Send a hero off', 'one companion leaves the lantern'], charmove: ['Move heroes', 'your heroes walk the map'], nzmove: ['Fly riders', 'Shade Riders fly anywhere'],
   lmove: ['March with a captain', 'an army with a captain moves'], lattack: ['Attack with a captain', 'captain re-rolls misses'], amove: ['March armies', 'up to 2 armies, 1 step each'], attack: ['Attack', 'one army fights next door'], sortie: ['Break out', 'the trapped army fights'],
   recruit: ['Raise troops', 'new units in your towns'], draw: ['Draw a card', ''], card: ['Play a card', ''], skip: ['Skip this die', 'nothing happens'] };
 var ACT_ICON = { cmove: 'foot', chide: 'hidden', csep: 'char', charmove: 'char', nzmove: 'wraith', lmove: 'leader', lattack: 'swords', amove: 'army', attack: 'swords', sortie: 'swords', recruit: 'muster',
@@ -327,7 +327,7 @@ function actUI(ms, hl, acts) {
   // the Will of the Dawn: first pick which face it becomes (or a hero)
   if (f === 'W' && !UI.asFace) {
     var faces = {}; dms.forEach(function (m) { if (m.as) faces[m.as] = 1; });
-    [['C', 'Hero', 'walk the Company, move heroes'], ['A', 'March', 'march or attack'], ['M', 'Rally', 'wake nations, raise troops'], ['E', 'Card', 'draw or play cards']].forEach(function (x) { if (faces[x[0]]) acts.push({ t: x[1], s: x[2], ic: FACE_ICON[x[0]], key: 'as-' + x[0], cls: x[0] === 'C' ? 'pri' : '', f: function () { UI.asFace = x[0]; render(); } }); });
+    [['C', 'Hero', 'walk the Lantern, move heroes'], ['A', 'March', 'march or attack'], ['M', 'Rally', 'wake nations, raise troops'], ['E', 'Card', 'draw or play cards']].forEach(function (x) { if (faces[x[0]]) acts.push({ t: x[1], s: x[2], ic: FACE_ICON[x[0]], key: 'as-' + x[0], cls: x[0] === 'C' ? 'pri' : '', f: function () { UI.asFace = x[0]; render(); } }); });
     dms.filter(function (m) { return m.a === 'hero'; }).forEach(function (m) { acts.push({ t: CHARS[m.c].short, s: 'rises at ' + rn(m.to), cls: 'red', key: 'hero-' + m.c, f: function () { apply(m); } }); });
     dms.filter(function (m) { return m.a === 'skip'; }).slice(0, 1).forEach(function (m) { acts.push({ t: 'Skip this die', s: 'nothing happens', key: 'skip', f: function () { apply(m); } }); });
     return 'Any die: pick the face it becomes';
@@ -382,7 +382,7 @@ function pendUI(ms, hl, acts) {
         else acts.push({ t: m.c === 'random' ? 'A random hero' : CHARS[m.c].short + ' falls', s: m.c === 'random' ? 'cuts danger by their level' : 'cuts ' + Math.min(d.dmg, CHARS[m.c].lv) + ' danger', key: 'absorb-' + m.c, f: function () { apply(m); } });
       });
       return 'The Hunt strikes: ' + d.dmg + ' danger';
-    case 'reveal': return regionPick(ms, 'to', hl, acts, 'Revealed: tap where the Company is seen');
+    case 'reveal': return regionPick(ms, 'to', hl, acts, 'Revealed: tap where the Lantern is seen');
     case 'attack': var at = ms.filter(function (m) { return m.t === 'atk'; }), mine = units(atWarPart(G, G.A[d.from] || {}));   // each target: foes, win chance and expected losses (ADV.sim)
       at.forEach(function (m) { var r = ADV.sim(m, 16); acts.push({ t: rn(m.to), s: units(G.A[m.to] || {}) + ' foes' + (r ? ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : '') : ''), key: 'atk-' + m.to, f: function () { apply(m); } }); });
       return regionPick(at, 'to', hl, acts, 'Attack with ' + mine + ': pick a target', ms.filter(function (m) { return m.t === 'cancel'; })[0]);
@@ -442,8 +442,8 @@ function sepUI(ms, hl, acts) {
     return regionPick(mine, 'to', hl, acts, 'Tap where ' + (mine[0].cs.length > 1 ? 'they go' : CHARS[mine[0].cs[0]].short + ' goes'));
   }
   var groups = {}; ms.forEach(function (m) { groups[m.cs.join()] = m.cs; });
-  Object.keys(groups).forEach(function (k) { var cs = groups[k]; acts.push({ t: cs.length > 1 ? 'Everyone' : CHARS[cs[0]].short, s: cs.length > 1 ? 'the whole Company' : 'level ' + CHARS[cs[0]].lv + (cs[0] === guideOf(G) ? ' · guide' : ''), key: 'sep-' + k, f: function () { UI.src = { kind: 'sep', cs: k }; render(); } }); });
-  return 'Who leaves the Company?';
+  Object.keys(groups).forEach(function (k) { var cs = groups[k]; acts.push({ t: cs.length > 1 ? 'Everyone' : CHARS[cs[0]].short, s: cs.length > 1 ? 'the whole Lantern' : 'level ' + CHARS[cs[0]].lv + (cs[0] === guideOf(G) ? ' · guide' : ''), key: 'sep-' + k, f: function () { UI.src = { kind: 'sep', cs: k }; render(); } }); });
+  return 'Who leaves the Lantern?';
 }
 function effectUI(ms, hl, acts) {
   var d = G.pend.d, op = d.cur, c = CARD[d.cid];
@@ -518,9 +518,9 @@ function showResult() {
   try { if (window.GXT && GXT.active()) { GXT.act({ type: 'event', what: 'done' }); return; } } catch (e) { }
   sfx(won ? 'win' : 'lose');
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');
-  $('#rWho').textContent = (w.side === 'D' ? 'The Dawn League' : 'The Gloam') + (won ? ' prevails' : ' prevails over you');
+  $('#rWho').textContent = (w.side === 'D' ? 'The Dawn' : 'The Gloam') + (won ? ' prevails' : ' prevails over you');
   $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'lantern' : 'leader'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
-  $('#resP').textContent = { taint: 'The Hollow Crown overcame the Bearers. The Gloam rules the dark.', kiln: 'The Hollow Crown was unmade in the Kiln of Kaldur. Dawn breaks.', vp: w.side === 'G' ? 'The Gloam took ten points of Dawn cities and strongholds.' : 'The Dawn League took four points of Gloam strongholds.' }[w.why];
+  $('#resP').textContent = { taint: 'The Hollow Crown overcame the Lantern. The Gloam rules the dark.', kiln: 'The Hollow Crown was unmade in the Kiln of Kaldur. Dawn breaks.', vp: w.side === 'G' ? 'The Gloam took ten points of Dawn cities and strongholds.' : 'The Dawn took four points of Gloam strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = [[G.turn, G.turn === 1 ? 'turn' : 'turns'], [(G.stats['w' + me] || 0) + '/' + G.stats.battles, 'battles won'], [G.stats['c' + me] || 0, 'cards played'], [G.stats['k' + me] || 0, 'cities taken']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
   var row = $('#resRow'); row.innerHTML = '';
@@ -555,7 +555,7 @@ function boot() {
   $('#startB').onclick = startMain; $('#contB').onclick = resumeGame;
   $('#quickB').onclick = function () { ls('gw-played', 1); startGame({ side: UI.side, level: UI.level }); };
   $('#howB').onclick = function () { GXH.rules(); };
-  $('#helpB').onclick = function () { try { GXH.rules(phaseId() || undefined); } catch (e) { helpMenu(); } };   // the ? is Rules (owner's bar: Cards, Company, Log, Rules, Menu)
+  $('#helpB').onclick = function () { try { GXH.rules(phaseId() || undefined); } catch (e) { helpMenu(); } };   // the ? is Rules (owner's bar: Cards, Lantern, Log, Rules, Menu)
   $('#menuB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#1f1812" stroke-width="2.4" stroke-linecap="round"/></svg>';
   $('#tCards').onclick = function () { openCards(); }; $('#tNat').onclick = openNations; $('#tComp').onclick = openCompany;
   $('#cT').onclick = openCompany; $('#logB').onclick = openLog; $('#logB').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h10l3 3v13H6zM9 9h7M9 13h7M9 17h5" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

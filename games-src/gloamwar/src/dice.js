@@ -8,10 +8,10 @@ var DICE = (function () {
   D.WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Eye' };
   D.SHORT = { D: { C: 'lantern, heroes', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', W: 'any face' },
     G: { C: 'captains', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', Y: 'hunts lantern' } };
-  D.USE = { D: { C: 'Walk the Company (the lantern) one step, or move a hero.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
+  D.USE = { D: { C: 'Walk the Lantern one step, or move a hero.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
     X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', W: 'Turns into any face you need, or calls a new hero.' },
     G: { C: 'Move your captains or fly the Shade Riders.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
-    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', Y: 'Goes to the hunt: more eyes on the Company.' } };
+    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', Y: 'Goes to the hunt: more eyes on the Lantern.' } };
   D.word = function (f) { return D.WORD[f] || f; };
   D.short = function (s, f) { return (D.SHORT[s] || {})[f] || ''; };
   D.use = function (s, f) { return (D.USE[s] || {})[f] || ''; };

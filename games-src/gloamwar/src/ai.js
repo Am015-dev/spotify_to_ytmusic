@@ -39,7 +39,7 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
   });
   // politics
   NAT_ORDER.forEach(function (n) { var p = G.pol[n], w = (3 - p.s) * 1.2 + (p.a ? 0.6 : 0); v += natSide(n) === s ? w : -w; });
-  // the Company
+  // the Lantern
   var F = G.F, ring = 0;
   var road = F.road >= 0 ? (ROAD_STEPS - F.road) : ROAD_STEPS + Math.max(0, gateDist(F.loc) - F.prog * 0.7);
   ring -= road * 3.2; ring -= F.taint * 2.3 + (F.taint >= 9 ? (F.taint - 8) * 4 : 0);

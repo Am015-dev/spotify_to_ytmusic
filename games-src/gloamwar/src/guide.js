@@ -15,9 +15,9 @@ var $q = function (s) { return document.querySelector(s); };
 function cAct(k) { return function () { return $q('#acts .act[data-key="' + k + '"]'); }; }
 function cReg(r) { return function () { return document.getElementById(tokId(r)) || document.getElementById('ban-' + r) || document.getElementById('rg-' + r); }; }
 function cTok(r) { return function () { return document.getElementById(tokId(r)) || document.getElementById('rg-' + r); }; }
-var WHY = { cmove: 'walk the Company toward the Kiln', chide: 'hide the Company so it can walk again', csep: 'send a hero to wake a nation', dip: 'bring a nation closer to war',
+var WHY = { cmove: 'walk the Lantern toward the Kiln', chide: 'hide the Lantern so it can walk again', csep: 'send a hero to wake a nation', dip: 'bring a nation closer to war',
   recruit: 'raise new troops', amove: 'march armies to the front', attack: 'this attack has good odds', lattack: 'a captain makes this attack strong', lmove: 'move a led army',
-  card: 'play a card', draw: 'draw a card for later', nzmove: 'fly riders to hunt the Company', charmove: 'move your heroes', sortie: 'break the siege', skip: 'nothing better to do with it',
+  card: 'play a card', draw: 'draw a card for later', nzmove: 'fly riders to hunt the Lantern', charmove: 'move your heroes', sortie: 'break the siege', skip: 'nothing better to do with it',
   minion: 'a servant joins the war', hero: 'a hero joins the war' };
 COACH.get = function () {
   if (!COACH.active()) return null;
@@ -57,11 +57,11 @@ COACH.get = function () {
       default: return null;
     }
   } else if (G.phase === 'company') {
-    if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Declare the Company at ' + rn(m.to); }
-    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Company stays secret'; }
+    if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Declare the Lantern at ' + rn(m.to); }
+    else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Lantern stays secret'; }
     else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Ashen Road'; }
     else return null;
-  } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Company' : 'Keep every die for war'; }
+  } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Lantern' : 'Keep every die for war'; }
   else if (G.phase === 'act') {
     if (m.t === 'pass') { el = cAct('pass'); t = 'Pass: let the rival act first'; }
     else if (m.t === 'lamp') return null;
@@ -81,7 +81,7 @@ COACH.get = function () {
   t = t.charAt(0).toUpperCase() + t.slice(1);
   // pr: the map region this step is about (pulsed on the map even when the tap target is a die or a button)
   var pr = rid || m.to || m.rid || m.from || (m.c && G.C && G.C[m.c]) || null;
-  if (!pr && (m.a === 'cmove' || m.a === 'chide' || m.t === 'road' || m.t === 'cdone' || G.phase === 'hunt') && G.F && UI.side === 'D') pr = G.F.loc;   // the Gloam never learns where the hidden Company is
+  if (!pr && (m.a === 'cmove' || m.a === 'chide' || m.t === 'road' || m.t === 'cdone' || G.phase === 'hunt') && G.F && UI.side === 'D') pr = G.F.loc;   // the Gloam never learns where the hidden Lantern is
   if (pr && !REG[pr]) pr = null;
   var el0 = el;   // an open window that hides the target: ring its close button first ("Close the cards")
   if (UI.sheet && !(m.t === 'discard') && !(m.a === 'card' && UI.sheet === 'cards')) el = function () { var e = el0 && el0(); if (e && e.closest && e.closest('#sheet')) return e; return $q('#sheet.on .ib.x') || e; }, t = el0 && el0() && el0().closest && el0().closest('#sheet') ? t : 'Close this window to go on';

@@ -1,4 +1,4 @@
-/* Gloamwar simple play (the default): a turn rail with the real turn steps, the Company's road as a hero strip, ONE primary
+/* Gloamwar simple play (the default): a turn rail with the real turn steps, the Lantern's road as a hero strip, ONE primary
    button and at most two secondary choices. The engine, the AI and the full controls stay underneath ("Full controls").
    Every option is a legal move ranked by the AI's own scoring (ai.js scoreTop), so the label and the move always match. */
 var SIMPLE = { on: true, pending: null, cur: null, checkT: 0, rollT: 0, skip: false, intent: null, sb: null, round: null, key: '' };
@@ -18,7 +18,7 @@ var S_WHY = { cmove: 'The lantern reaching the Kiln wins the war.', chide: 'A hi
 function sJ(m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return JSON.stringify(c); }
 function sEq(a, b) { return !!a && !!b && sJ(a) === sJ(b); }
 SIMPLE.chap = function () { try { if (!G || !G.scn) return 99; var ch = CAMPAIGN.chapters; for (var i = 0; i < ch.length; i++) if (ch[i].id === G.scn.id) return i + 1; } catch (e) { } return 99; };
-// what the player may choose between: chapters 1-5 only the Company, battles and marches (plus what the chapter goal needs); the rest unlocks with the campaign
+// what the player may choose between: chapters 1-5 only the Lantern, battles and marches (plus what the chapter goal needs); the rest unlocks with the campaign
 SIMPLE.cats = function () {
   var n = SIMPLE.chap(), ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; }, c = { lantern: 1, attack: 1, march: 1 };
   var g = G.scn && G.scn.goal ? G.scn.goal.k : '';
@@ -236,7 +236,7 @@ SIMPLE.railStep = function () {
   if (G.phase === 'hunt') return human('G') ? 'lantern' : 'roll';
   return human(sideToAct(G)) ? 'act' : 'rival';
 };
-SIMPLE.track = function () {   // the Company's road: steps walked toward the gates, then the Ashen Road to the Kiln
+SIMPLE.track = function () {   // the Lantern's road: steps walked toward the gates, then the Ashen Road to the Kiln
   var d0 = gateDist('lanternvale'), F = G.F, w = F.road >= 0 ? d0 + F.road : Math.max(0, d0 - Math.max(0, gateDist(F.loc) - F.prog));
   return { w: Math.min(w, d0 + ROAD_STEPS), n: d0 + ROAD_STEPS, gate: d0 };
 };
@@ -272,7 +272,7 @@ function sBtn(o, i, pri) {
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
   SIMPLE.why = '';
-  if (G.win) { q = G.win.side === me ? 'Victory!' : 'Defeat'; sub = 'The war is decided.'; }
+  if (G.win) { q = G.scn ? (G.win.side === me ? 'Chapter won!' : 'Chapter lost') : G.win.side === me ? 'Victory!' : 'Defeat'; sub = G.scn ? '' : 'The war is decided.'; }
   else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Lantern ' + t.w + ' of ' + t.n + ' steps · danger ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; btns = '<button type="button" class="sbtn pri" data-act="next" data-primary="1"><b>Next turn</b><span class="sml">' + (window.PACE && PACE.mode() === 'slow' && !UI.fast ? 'start turn ' + G.turn : 'goes on by itself in a moment') + '</span></button>'; SIMPLE.why = 'Each turn: the lantern, the dice, your moves, the rival\'s moves, then this check.'; }
   else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its hunt dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><span class="sml">each die is one action this turn</span></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
   else if (P === 'round') { q = 'Battle'; sub = ''; }
@@ -354,7 +354,7 @@ SIMPLE.scene = function () {
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
-SIMPLE.huntScene = function (el) {   // the Company's step: the hunt dice roll, then unseen or found (+taint)
+SIMPLE.huntScene = function (el) {   // the Lantern's step: the hunt dice roll, then unseen or found (+taint)
   var h = SIMPLE.hunt, e = h.e, found = e.hits > 0, me = UI.side === 'D';
   var dice = e.rolls.map(function (v) { return '<span class="sd f' + (v >= e.need ? ' hit' : '') + '">' + v + '</span>'; }).join('');
   var res = found ? (me ? 'Found! ' : 'Found it! ') + (h.dmg > 0 ? '+' + h.dmg + ' danger' : h.tile ? h.tile : '') : (me ? 'Unseen. The lantern walks on.' : 'Missed. The lantern slips past.');
