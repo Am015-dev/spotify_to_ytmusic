@@ -150,3 +150,23 @@ body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
 #sheetlayer{position:fixed;inset:0;z-index:40;pointer-events:none}#sheetlayer>.sheet{pointer-events:auto}
 body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none}   /* the face-up rival card is the one thing on screen */
 @media (min-width:1000px){#rivcard{width:280px}#rivcard .card.face{font-size:17px}}
+/* battle panel: each side is its own miniature formation on plain painted ground (no photos), fits the screen, shows the number needed to hit */
+#sscene .sbox{background:linear-gradient(#2a1e12,#1a1209);max-height:92vh;max-height:92dvh;overflow-y:auto}
+#sscene .sbox>.sfield{flex-shrink:1;min-height:0}
+#sscene .sarmy{background:radial-gradient(ellipse at 50% 78%,#6f8f55 0,#4d6b3d 55%,#2f4528 100%)}
+#sscene .sarmy.g{background:radial-gradient(ellipse at 50% 78%,#8a6a4a 0,#5e432c 55%,#37261a 100%)}
+#sscene .sarmy .swho,#sscene .sarmy .snum{text-shadow:0 1px 3px #000,0 0 6px #000}
+#sscene .sarmy .sun.tbsun{width:100%;margin-top:0}
+#sscene .sarmy .sun.tbsun svg{max-width:320px;max-height:30vh}
+.slbl{font:600 13px/1 'Alegreya Sans',sans-serif;margin-left:2px}
+.sneed{display:flex;justify-content:space-between;gap:8px;margin-top:-4px}.sneed span{flex:1 1 0;font:700 14px/1.2 'Alegreya Sans',sans-serif;color:#ffe08a}.sneed span:last-child{text-align:right}
+@media (min-width:1000px){.slbl{font-size:16px}.sneed span{font-size:16px}}
+@media (max-height:820px){
+ #sscene .sbox{padding:10px 12px;gap:6px}#sscene .sbox h3{font-size:19px}
+ #sscene .sarmy{padding:4px}#sscene .sarmy .sun.tbsun svg{max-height:21vh}
+ #sscene .sd{width:30px;height:30px;font-size:17px}#sscene .snum{font-size:24px}
+ #sscene .sbtn{padding-top:6px;padding-bottom:6px}
+}
+/* a rival card shown in a battle: the type glyph frame, never a mismatched photo or cartoon */
+#rivcard .card.face .cart{background-image:none!important;display:grid;place-items:center;background-color:rgba(120,90,50,.18)}
+#rivcard .card.face .cart .cglyph{display:grid;transform:scale(2.4)}
