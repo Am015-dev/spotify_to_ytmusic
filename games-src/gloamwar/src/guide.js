@@ -159,7 +159,7 @@ ADV.mine = function (c, side) { var n = 0; [c.A, c.IN || {}].forEach(function (A
 ADV.sim = function (mv, N, base) {
   var G = base || window.G; N = N || 24; var key = JSON.stringify(mv) + '|' + G.rs + '|' + G.log.length + '|' + JSON.stringify(G.pend && G.pend.d && [G.pend.d.stage, G.pend.d.round]) + (base ? '|b' + JSON.stringify(G.used) : '');
   if (ADV.cache[key]) return ADV.cache[key];
-  var me = UI.side, s0 = AI.s, B0 = G.pend && G.pend.h === 'battle' ? G.pend.d : null, to = mv.to && !B0 ? mv.to : B0 && B0.to, att = B0 ? B0.as : me;
+  var me = UI.side, s0 = AI.s, B0 = G.pend && G.pend.h === 'battle' ? G.pend.d : null, to = mv.to && !B0 ? mv.to : B0 && B0.to, att = B0 ? B0.as : G.pend && G.pend.h === 'attack' && G.pend.side ? G.pend.side : me;   // a rival's attack target: win = you still hold it
   if (!to) return null;
   var m0 = ADV.mine(G, me), win = 0, lost = 0, n = 0;
   for (var i = 0; i < N; i++) {
