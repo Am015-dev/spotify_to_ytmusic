@@ -62,8 +62,8 @@ var FIGS = {
     '<circle class="lglow" cx="13" cy="-15" r="13" fill="url(#tbglow)"/><path d="M9.5,-20 h7 l-1,9 h-5z" fill="#ffd95a"' + tbS(1.1) + '/><path d="M9,-20.5 h8" stroke="' + TBK + '" stroke-width="1.6"/>'
 };
 // box each slot fills (x, y, w, h relative to the feet) and how a replacement image is anchored inside it: images keep their aspect
-var SLOTBOX = { rider: [-20, -62, 46, 62], shade: [-20, -62, 46, 62], siege: [-20, -50, 40, 50], dwarf: [-14, -46, 36, 46] };
-TB.slotUrl = function (slot) { return TB.slots[slot] ? 'media/' + TB.slots[slot] : null; };
+var SLOTBOX = {"foot":[-13,-59,24,59],"archer":[-11,-51,25,50],"dwarf":[-11,-42,31,42],"militia":[-9,-57,24,57],"rider":[-21,-64,46,63],"ghoul":[-8,-47,22,46],"brass":[-15,-43,30,42],"siege":[-18,-44,38,44],"raider":[-7,-47,21,46],"captain":[-12,-63,37,63],"warlord":[-11,-62,35,62],"shade":[-26,-54,51,53],"hero":[-8,-53,20,53],"minion":[-9,-49,23,48],"lantern":[-8,-47,34,46]};   // = the drawn figure's box: a replacement image fills the same footprint
+TB.slotUrl = function (slot) { var v = TB.slots[slot]; return v ? (/^(data:|https?:|blob:)/.test(v) ? v : 'media/' + v) : null; };
 TB.defs = function () {   // one <g> per figure in the map's <defs>, used by every army (cheap: <use> instances)
   var svg = document.querySelector('#map svg'); if (!svg) return; var d = svg.querySelector('#tbdefs');
   if (!d) { d = document.createElementNS(SVGNS, 'defs'); d.id = 'tbdefs'; svg.insertBefore(d, svg.firstChild); }
@@ -76,7 +76,7 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
   d.innerHTML = h;
 };
 TB.probe = function () {   // a listed slot whose file fails to load falls back to the drawn figure
-  Object.keys(TB.slots).forEach(function (s) { var im = new Image(); im.onerror = function () { delete TB.slots[s]; TB.defs(); if (window.G && window.render) try { render(); } catch (e) { } }; im.src = 'media/' + TB.slots[s]; });
+  Object.keys(TB.slots).forEach(function (s) { var im = new Image(); im.onerror = function () { delete TB.slots[s]; TB.defs(); if (window.G && window.render) try { render(); } catch (e) { } }; im.src = TB.slotUrl(s); });
 };
 // ---------------------------------------------------------------- armies as formations
 var FORM = { 1: [[0, 4]], 2: [[-14, 1], [13, 8]], 3: [[-19, -1], [17, -2], [-1, 11]], 4: [[-20, -4], [8, -6], [-8, 11], [20, 10]], 5: [[-24, -5], [0, -8], [23, -4], [-12, 11], [13, 12]], 6: [[-24, -6], [0, -9], [24, -6], [-24, 11], [0, 12], [24, 11]] };
@@ -139,9 +139,9 @@ companySvg = function (G, viewer) {   // the Company: a hooded lantern-bearer on
 };
 // ---------------------------------------------------------------- buildings
 plateSvg = function (set, x, y, col) {
-  var u = TB.slotUrl('bld-' + set), W = { strong: 60, city: 52, fort: 42, town: 36 }[set] || 36, H = W * 0.9, s = '<g class="bld b-' + set + '" transform="translate(' + x + ',' + (y + 10) + ')">';
+  var u = TB.slotUrl('bld-' + set), BX = { strong: [58, 49, 0, -50], city: [50, 41, 4, -41], fort: [40, 40, 0, -40], town: [34, 22, -8, -22] }[set] || [34, 22, -8, -22], W = BX[0], H = BX[1], s = '<g class="bld b-' + set + '" transform="translate(' + x + ',' + (y + 10) + ')">';
   s += '<ellipse cx="2" cy="2" rx="' + (W * 0.55) + '" ry="' + (W * 0.17) + '" fill="#000" opacity=".32"/>';
-  if (u) return s + '<image href="' + u + '" x="' + (-W / 2) + '" y="' + (-H) + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMax meet"/>' + tbFlag(0, -H, col) + '</g>';
+  if (u) return s + '<image href="' + u + '" x="' + (-W / 2) + '" y="' + (-H) + '" width="' + W + '" height="' + H + '" preserveAspectRatio="xMidYMax meet"/>' + tbFlag(BX[2], BX[3], col) + '</g>';
   var st = '#d8ccb0', st2 = '#b9ab8c';
   function tower(tx, w, h, roof) { return '<rect x="' + (tx - w / 2) + '" y="' + (-h) + '" width="' + w + '" height="' + h + '" fill="' + st + '"' + tbS(1.4) + '/><path d="M' + (tx - w / 2 - 2) + ',' + (-h) + ' L' + tx + ',' + (-h - w * 0.9) + ' L' + (tx + w / 2 + 2) + ',' + (-h) + 'Z" fill="' + roof + '"' + tbS(1.3) + '/><rect x="' + (tx - 1.5) + '" y="' + (-h + 5) + '" width="3" height="5" fill="' + TBK + '"/>'; }
   function house(hx, w, h) { return '<rect x="' + (hx - w / 2) + '" y="' + (-h) + '" width="' + w + '" height="' + h + '" fill="#e6d7b4"' + tbS(1.3) + '/><path d="M' + (hx - w / 2 - 2) + ',' + (-h) + ' L' + hx + ',' + (-h - w * 0.6) + ' L' + (hx + w / 2 + 2) + ',' + (-h) + 'Z" fill="#9a4a2a"' + tbS(1.2) + '/><rect x="' + (hx - 2) + '" y="' + (-h * 0.55) + '" width="4" height="' + (h * 0.55) + '" fill="#5a3a1c"/>'; }
@@ -255,12 +255,6 @@ MV.init = function () {
   var svg = m && m.querySelector('svg'); if (svg && !document.getElementById('tbfx')) { var g = document.createElementNS(SVGNS, 'g'); g.id = 'tbfx'; g.setAttribute('pointer-events', 'none'); svg.appendChild(g); }
   TB.defs(); TB.probe();
   if (b && !document.getElementById('ribbons')) { var rb = document.createElement('div'); rb.id = 'ribbons'; rb.setAttribute('aria-hidden', 'true'); b.appendChild(rb); }
-  if (b && !document.getElementById('tbflat')) {
-    var fb = document.createElement('button'); fb.type = 'button'; fb.id = 'tbflat'; fb.className = 'rb';
-    fb.onclick = function (e) { e.stopPropagation(); try { localStorage.setItem('gw-flat', TB.flat() ? '0' : '1'); } catch (x) { } TB.setTilt(); };
-    fb.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); fb.addEventListener('pointerup', function (e) { e.stopPropagation(); });
-    b.appendChild(fb);
-  }
   if (b) {   // long-press an army: its count tag shows while held
     var lpT = null, lpEl = null;
     b.addEventListener('pointerdown', function (e) { var el = e.target.closest && e.target.closest('.tok.tbf'); clearTimeout(lpT); if (!el) return; lpT = setTimeout(function () { lpEl = el; el.classList.add('lp'); }, 420); }, true);
@@ -303,6 +297,8 @@ TB.ribbons = function () {
 var _tbApply = MV.apply;
 MV.apply = function () { _tbApply.apply(this, arguments); if (TB.on() && !TB._rq) TB._rq = requestAnimationFrame(function () { TB._rq = 0; TB.ribbons(); }); };
 addEventListener('resize', function () { if (document.getElementById('tilt')) TB.setTilt(); });
+// Menu > Sound & speed: Board = Tilted table | Flat (accessibility; saved)
+if (window.GX && GX.settings) { var _tbGS = GX.settings; GX.settings = function (o) { if (o && o.id === 'setd' && o.sound) { var s0 = o.sound; o.sound = function (S) { s0(S); S.appendChild(GX.row('Board', GX.seg([['3d', 'Tilted table'], ['flat', 'Flat']], TB.flat() ? 'flat' : '3d', function (v) { try { localStorage.setItem('gw-flat', v === 'flat' ? '1' : '0'); } catch (x) { } TB.setTilt(); }, 'Board view'))); }; } return _tbGS.apply(this, arguments); }; }
 // ---------------------------------------------------------------- the hero strip: the Danger track as a dark vial filling up
 if (window.SIMPLE && SIMPLE.hero) {
   var _tbHero = SIMPLE.hero;
