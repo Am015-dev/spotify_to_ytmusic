@@ -41,4 +41,4 @@ Per chapter with three plans: a plain bot and three strategy bots (relic: favour
 | 60 | c48 The Unlit King | 16 | 55% | 50% | 50% | 65% | 15 |
 
 Chapters 6-20 with three plans: 9. Each plan wins >= 25% in: relic 9, walls 9, raise 9 of them.
-Honest note: the raise bot is the strongest or tied in most chapters (levying is cheap), but no plan stops the others from winning: every bot wins >= 35% everywhere and the spread is <= 35 points in all but one chapter. Chapters 11, 12, 20, 24 and 34 keep their single goal (their own goal already wins > 85% with plans added). Night Court chapters keep their single goal.
+Honest note: the raise bot is the strongest or tied in most chapters (levying is cheap), but no plan stops the others from winning: every bot wins >= 30% everywhere (lowest: relic bot 30% in chapter 18) and the spread is <= 35 points in all but one chapter. Chapters 11, 12, 20, 24 and 34 keep their single goal (their own goal already wins > 85% with plans added). Night Court chapters keep their single goal.
