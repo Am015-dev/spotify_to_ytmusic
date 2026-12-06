@@ -480,6 +480,9 @@ var WHP = (function () {
      (Continue when a save exists), three large tiles (Journey, Quick game, Lessons), settings in a window */
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
+    // scene: bg-title (wide) / bg-title-tall (portrait) when dropped in, else the nearest present picture; only present files are requested
+    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-start', 'bg-title'] : ['bg-title', 'ui-map', 'bg-scene']).map(WHART.url).filter(Boolean)[0];
+    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none');
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');

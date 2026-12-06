@@ -310,6 +310,8 @@ body.wh-nohand .wh-emptyhand{padding:6px 10px}
 @media (max-width:520px){.gxc-head{gap:6px;padding:8px}.gxc-head .gxc-htitle{font-size:15px}.gxc-head .gxc-ib{padding-left:10px;padding-right:10px}}
 @media (min-width:900px){#wh-goal{font-size:14px}#wh-goal .wh-gk,#wh-goal .wh-gtw{font-size:14px}.wh-jnote,.wh-jprev,.wh-jpt2 small{font-size:14px}}
 
+/* a picture that fails to load hides; the drawn fallback under it shows (art.js) */
+img.wh-broken{visibility:hidden!important}
 /* ===== FEEL1: simple HUD, big action cards, living zoo, particles (phone first, PC fills the screen) ===== */
 .wh-hud{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
 .wh-hs{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border-radius:14px;padding:4px 10px;min-height:48px;box-shadow:0 3px 10px rgba(0,0,0,.28);border:2px solid #d8c79a}
@@ -366,7 +368,7 @@ body.wh-motion .wh-visitor{transition:none}
   .wh-hs .wh-sv{font-size:22px}
   .wh-brk{height:20px}.wh-brk span{line-height:18px}
   .wh-astr{width:34px;height:34px;font-size:20px;left:4px;top:4px}
-  .wh-aname{font-size:14px;padding:5px 0;letter-spacing:-.3px}
+  .wh-aname{font-size:14px;padding:4px 1px;letter-spacing:-.3px;white-space:normal!important;overflow-wrap:anywhere;hyphens:auto;line-height:1.05}
   .wh-act.wh-sel{transform:translateY(-8px) scale(1.04)}
   .wh-chn{font-size:14px}.wh-chc{font-size:13px}
   #wh-alt .wh-sec{font-size:14px}
@@ -394,8 +396,7 @@ body.wh-motion .wh-visitor{transition:none}
 }
 
 /* start screen */
-#wh-title.wh-start{justify-content:flex-end;padding:24px 16px calc(28px + env(safe-area-inset-bottom));background:url(media/bg-title.webp) center/cover,url(media/ui-map.webp) center/cover,#1f3a2b}
-@media (orientation:portrait){#wh-title.wh-start{background:url(media/bg-title-tall.webp) center/cover,url(media/bg-start.webp) center/cover,url(media/ui-map.webp) center/cover,#1f3a2b}}
+#wh-title.wh-start{justify-content:flex-end;padding:24px 16px calc(28px + env(safe-area-inset-bottom));background:var(--wh-tbg,none) center/cover,#1f3a2b}
 #wh-title.wh-start .shade{background:linear-gradient(to bottom,rgba(10,22,14,.15),rgba(10,22,14,.1) 35%,rgba(10,22,14,.85) 78%)}
 .wh-start .wh-tbox{background:none;gap:16px;max-width:620px;padding:0}
 .wh-start .ttl{font-size:clamp(44px,12vw,84px)!important;letter-spacing:.02em;text-shadow:0 4px 0 #3b2a0e,0 8px 30px rgba(0,0,0,.7)!important}

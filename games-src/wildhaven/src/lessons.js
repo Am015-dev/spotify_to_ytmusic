@@ -192,7 +192,7 @@ var WHL = (function () {
     if (!cur || ended) return; ended = true;
     var G = WHP.game(), l = cur, i = idx(l.id), got = l.got(G), won = got[0] && !timeUp, n = got.filter(Boolean).length;
     if (won) saveBest(l.id, n);
-    hide();
+    hide(); document.querySelectorAll('.wh-coach-t').forEach(function (e) { e.classList.remove('wh-coach-t'); });
     WHP.onEnd = null; WHP.hold = null; cur = null;
     if (typeof WHL.onDone === 'function') { var cb = WHL.onDone; WHL.onDone = null; cb({ id: l.id, won: won, got: won ? got : [false, false, false], stars: won ? n : 0 }); return; }
     if (!window.GXSE) { WHP.toast(won ? 'Lesson complete' : 'Try again'); return; }
@@ -274,7 +274,7 @@ var WHL = (function () {
     if (window.WHZ) { WHZ.confetti(h); setTimeout(function () { WHZ.confetti(h); }, 500); }
     var done = false, end = function () { if (done) return; done = true; f.remove(); then(); };
     go.onclick = end;
-    if (window.WH_TURBO) end(); else setTimeout(end, 6000);
+    if (window.WH_TURBO) end(); else setTimeout(end, window.GXS && GXS.on ? 250 : 6000);
   }
   function place() {
     banner();
