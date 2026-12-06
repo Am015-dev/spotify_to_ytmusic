@@ -35,25 +35,26 @@ const rows = [];
 Object.keys(sims).forEach(id => {
   const c = DATA.chapters.find(x => x.id === id), S = sims[id]; if (c.setup.side !== 'D') return; const cd = cands(c);
   let best = null;
-  cd.R.forEach(R => cd.Y.forEach(Y => {
-    const rs = {}; STR.forEach(s => rs[s] = rate(S[s], R, Y, cd.lim, cd.hold));
+  [0, 1, 2, 3, 4, 5].map(k => cd.lim - k).filter(L => L >= 3).forEach(L => cd.R.forEach(R => cd.Y.forEach(Y => {
+    const rs = {}; STR.forEach(s => rs[s] = rate(S[s], R, Y, L, cd.hold));
     const ps = ['relic', 'walls', 'rally'].map(s => rs[s].p), mn = Math.min(...ps), mx = Math.max(...ps);
     let pen = 0; const pn = rs.none.p;
-    if (pn < 0.35) pen += (0.35 - pn) * 4; if (pn > 0.85) pen += (pn - 0.85) * 4;
+    if (pn < 0.35) pen += (0.35 - pn) * 4; if (pn > 0.85) pen += 1 + (pn - 0.85) * 20;
     ps.forEach(p => { if (p < 0.25) pen += (0.25 - p) * 3; });
     if (mx - mn > 0.35) pen += (mx - mn - 0.35) * 2;
     pen += Math.abs(pn - 0.6) * 0.2 + (mx - mn) * 0.2;
     if (Y.k === 'vp') pen += 0.2;   // rallying is about nations: points only when no nation set works
     // each plan should win mostly through its own path
     ['relic', 'walls', 'rally'].forEach(s => { const own = rs[s].by[s] / Math.max(1, S[s].length); if (own < 0.15) pen += (0.15 - own); });
-    if (!best || pen < best.pen) best = { pen, R, Y, rs };
-  }));
+    pen += (cd.lim - L) * 0.06;   // keep the chapter's own clock unless it is far too easy
+    if (!best || pen < best.pen) best = { pen, R, Y, rs, L };
+  })));
   const t = TUNE[id] = {};
   if (best.R.k === 'walk') t.walk = best.R.n; else if (best.R.k === 'taint') t.taint = best.R.n; else t.road = best.R.n;
   if (best.Y.k === 'war') t.nats = best.Y.nats; else t.vp = best.Y.n;
   t.p = +best.rs.none.p.toFixed(2); t.rates = {}; STR.forEach(s => t.rates[s] = +best.rs[s].p.toFixed(2)); t.own = {}; ['relic', 'walls', 'rally'].forEach(s => t.own[s] = +(best.rs[s].by[s] / S[s].length).toFixed(2));
-  t.n = S.none.length;
-  rows.push(id + ' ' + JSON.stringify(best.R) + ' ' + JSON.stringify(best.Y) + ' none ' + t.rates.none + ' relic ' + t.rates.relic + ' walls ' + t.rates.walls + ' rally ' + t.rates.rally + ' own ' + JSON.stringify(t.own) + ' pen ' + best.pen.toFixed(2));
+  t.n = S.none.length; if (best.L !== cd.lim) t.lim = best.L;
+  rows.push(id + (t.lim ? ' lim ' + t.lim : '') + ' ' + JSON.stringify(best.R) + ' ' + JSON.stringify(best.Y) + ' none ' + t.rates.none + ' relic ' + t.rates.relic + ' walls ' + t.rates.walls + ' rally ' + t.rates.rally + ' own ' + JSON.stringify(t.own) + ' pen ' + best.pen.toFixed(2));
 });
 fs.writeFileSync(OUTF, JSON.stringify(TUNE, null, 1) + '\n');
 console.log(rows.join('\n'));

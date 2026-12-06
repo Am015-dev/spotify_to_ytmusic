@@ -79,7 +79,8 @@ function evFor(c, G, fr, idx) {
 }
 // ---- paths (chapter 6 on): the chapter's own goal is "hold the walls" unless it is a Relic goal; thresholds from arc-tune.json
 function paths(c, G, pos) {
-  if (pos < 6 || c.setup.side !== 'D') return null;   // the three plans are the Empire's (Night Court chapters keep their one goal)
+  if (pos < 6 || c.setup.side !== 'D') return null;
+  if (TUNE[c.id] && TUNE[c.id].p > 0.85) return null;   // its own goal already wins too often: three plans would make it a walkover (DESIGN-PASS.md)   // the three plans are the Empire's (Night Court chapters keep their one goal)
   const me = c.setup.side, foe = other(me), t = TUNE[c.id] || {}, g = c.goal, out = [];
   // relic
   if (me === 'D') out.push({ s: 'relic', goal: G.F.road >= 0 || g.k === 'road' ? { k: 'road', n: t.road != null ? t.road : Math.max(1, (g.k === 'road' ? g.n : 1)) } : { k: 'walk', n: t.walk || Math.max(3, Math.round(c.setup.lim * 0.7)) } });
@@ -100,6 +101,7 @@ function paths(c, G, pos) {
 }
 let n = 0;
 DATA.chapters.forEach((c, i) => {
+  if (TUNE[c.id] && TUNE[c.id].lim && TUNE[c.id].p <= 0.85 && c.setup.side === 'D' && i + 1 >= 6) c.setup.lim = TUNE[c.id].lim;   // the tuner shortened a far too easy clock
   const G = dealt(c), fr = fronts(c, G);
   const arc = { fronts: fr };
   arc.ev = evFor(c, G, fr, i);

@@ -1,212 +1,786 @@
 {
  "c06": {
-  "walk": 8,
-  "vp": 2,
-  "p": 0.67,
-  "rates": {
-   "none": 0.67,
-   "relic": 0.33,
-   "walls": 0.5,
-   "rally": 0.5
-  },
-  "own": {
-   "relic": 0,
-   "walls": 0.25,
-   "rally": 0.25
-  },
-  "n": 12
- },
- "c14": {
-  "walk": 8,
+  "walk": 11,
   "nats": [
-   "au",
    "df"
   ],
-  "p": 0.83,
+  "p": 0.85,
   "rates": {
-   "none": 0.83,
-   "relic": 0.75,
+   "none": 0.85,
+   "relic": 0.45,
    "walls": 0.75,
-   "rally": 0.92
+   "rally": 0.75
   },
   "own": {
-   "relic": 0.17,
-   "walls": 0.58,
-   "rally": 0.33
+   "relic": 0.25,
+   "walls": 0.05,
+   "rally": 0.7
   },
-  "n": 12
+  "n": 20
  },
  "c11": {
   "walk": 4,
   "nats": [
-   "gr"
+   "au"
   ],
-  "p": 0.92,
+  "p": 0.95,
   "rates": {
-   "none": 0.92,
-   "relic": 0.58,
-   "walls": 0.92,
+   "none": 0.95,
+   "relic": 0.85,
+   "walls": 0.95,
    "rally": 1
   },
   "own": {
-   "relic": 0.08,
-   "walls": 0.83,
-   "rally": 0.83
+   "relic": 0.5,
+   "walls": 0.35,
+   "rally": 1
   },
-  "n": 12
+  "n": 20
  },
  "c15": {
-  "walk": 5,
+  "walk": 4,
   "nats": [
    "au",
+   "hl"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 1,
+   "walls": 0.65,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.9,
+   "walls": 0.2,
+   "rally": 0.9
+  },
+  "n": 20,
+  "lim": 4
+ },
+ "c52": {
+  "walk": 12,
+  "nats": [
+   "au",
+   "df",
+   "va"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.6,
+   "walls": 0.8,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0.15,
+   "rally": 0.95
+  },
+  "n": 20
+ },
+ "c18": {
+  "walk": 11,
+  "vp": 3,
+  "p": 0.5,
+  "rates": {
+   "none": 0.5,
+   "relic": 0.3,
+   "walls": 0.4,
+   "rally": 0.5
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0.3,
+   "rally": 0.1
+  },
+  "n": 20
+ },
+ "c23": {
+  "walk": 13,
+  "nats": [
+   "df"
+  ],
+  "p": 0.7,
+  "rates": {
+   "none": 0.7,
+   "relic": 0.7,
+   "walls": 0.6,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.25,
+   "walls": 0,
+   "rally": 0.85
+  },
+  "n": 20
+ },
+ "c27": {
+  "walk": 8,
+  "nats": [
+   "gr",
+   "df"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 1,
+   "walls": 0.9,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.85,
+   "walls": 0.15,
+   "rally": 0.95
+  },
+  "n": 20
+ },
+ "c53": {
+  "walk": 10,
+  "nats": [
+   "df"
+  ],
+  "p": 0.5,
+  "rates": {
+   "none": 0.5,
+   "relic": 0.6,
+   "walls": 0.6,
+   "rally": 0.65
+  },
+  "own": {
+   "relic": 0.35,
+   "walls": 0.1,
+   "rally": 0.55
+  },
+  "n": 20
+ },
+ "c32": {
+  "walk": 6,
+  "nats": [
+   "gr",
+   "df"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.95,
+   "walls": 0.65,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.25,
+   "walls": 0.55,
+   "rally": 0.3
+  },
+  "n": 20,
+  "lim": 11
+ },
+ "c36": {
+  "walk": 9,
+  "nats": [
+   "au",
+   "df"
+  ],
+  "p": 0.7,
+  "rates": {
+   "none": 0.7,
+   "relic": 0.65,
+   "walls": 0.65,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.4,
+   "walls": 0,
+   "rally": 0.9
+  },
+  "n": 20
+ },
+ "c40": {
+  "road": 3,
+  "nats": [
    "hl",
+   "va"
+  ],
+  "p": 0.6,
+  "rates": {
+   "none": 0.6,
+   "relic": 0.4,
+   "walls": 0.55,
+   "rally": 0.55
+  },
+  "own": {
+   "relic": 0.4,
+   "walls": 0.05,
+   "rally": 0.15
+  },
+  "n": 20
+ },
+ "c45": {
+  "walk": 12,
+  "nats": [
+   "gr",
+   "df"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.65,
+   "walls": 0.8,
+   "rally": 0.8
+  },
+  "own": {
+   "relic": 0,
+   "walls": 0.65,
+   "rally": 0.45
+  },
+  "n": 20
+ },
+ "c57": {
+  "walk": 10,
+  "nats": [
+   "gr",
+   "df",
+   "hl"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.75,
+   "walls": 0.9,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0.65,
+   "rally": 0.4
+  },
+  "n": 20
+ },
+ "c48": {
+  "road": 5,
+  "nats": [
+   "au",
+   "gr",
+   "df"
+  ],
+  "p": 0.55,
+  "rates": {
+   "none": 0.55,
+   "relic": 0.5,
+   "walls": 0.5,
+   "rally": 0.65
+  },
+  "own": {
+   "relic": 0.5,
+   "walls": 0,
+   "rally": 0.15
+  },
+  "n": 20
+ },
+ "c08": {
+  "walk": 7,
+  "p": 0.75,
+  "rates": {
+   "none": 0.75,
+   "relic": 1,
+   "walls": 0.75,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.7,
+   "walls": 0.4,
+   "rally": 0.85
+  },
+  "n": 20
+ },
+ "c12": {
+  "walk": 4,
+  "nats": [
+   "au",
+   "gr",
+   "df"
+  ],
+  "p": 0.9,
+  "rates": {
+   "none": 0.9,
+   "relic": 0.95,
+   "walls": 0.95,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.95,
+   "walls": 0.35,
+   "rally": 0.45
+  },
+  "n": 20
+ },
+ "c49": {
+  "walk": 6,
+  "vp": 3,
+  "p": 0.65,
+  "rates": {
+   "none": 0.65,
+   "relic": 0.8,
+   "walls": 0.95,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.8,
+   "walls": 0.15,
+   "rally": 0.25
+  },
+  "n": 20
+ },
+ "c16": {
+  "walk": 13,
+  "vp": 3,
+  "p": 0.65,
+  "rates": {
+   "none": 0.65,
+   "relic": 0.45,
+   "walls": 0.45,
+   "rally": 0.5
+  },
+  "own": {
+   "relic": 0.25,
+   "walls": 0.1,
+   "rally": 0.1
+  },
+  "n": 20
+ },
+ "c20": {
+  "walk": 4,
+  "p": 1,
+  "rates": {
+   "none": 1,
+   "relic": 1,
+   "walls": 0.95,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.8,
+   "walls": 0.2,
+   "rally": 0.95
+  },
+  "n": 20
+ },
+ "c24": {
+  "road": 0,
+  "nats": [
+   "au",
+   "gr",
+   "df"
+  ],
+  "p": 0.9,
+  "rates": {
+   "none": 0.9,
+   "relic": 0.8,
+   "walls": 0.85,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.8,
+   "walls": 0,
+   "rally": 0.35
+  },
+  "n": 20
+ },
+ "c29": {
+  "walk": 7,
+  "nats": [
+   "gr"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.75,
+   "walls": 0.8,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.55,
+   "walls": 0.55,
+   "rally": 0.9
+  },
+  "n": 20
+ },
+ "c54": {
+  "walk": 7,
+  "nats": [
+   "df"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.8,
+   "walls": 0.8,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.75,
+   "walls": 0,
+   "rally": 0.75
+  },
+  "n": 20
+ },
+ "c33": {
+  "walk": 9,
+  "nats": [
+   "hl"
+  ],
+  "p": 0.7,
+  "rates": {
+   "none": 0.7,
+   "relic": 0.7,
+   "walls": 0.7,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.3,
+   "walls": 0.15,
+   "rally": 1
+  },
+  "n": 20
+ },
+ "c37": {
+  "walk": 6,
+  "nats": [
+   "au",
+   "df"
+  ],
+  "p": 0.8,
+  "rates": {
+   "none": 0.8,
+   "relic": 0.85,
+   "walls": 0.65,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.75,
+   "walls": 0.4,
+   "rally": 0.7
+  },
+  "n": 20
+ },
+ "c42": {
+  "walk": 11,
+  "nats": [
+   "df",
+   "hl"
+  ],
+  "p": 0.6,
+  "rates": {
+   "none": 0.6,
+   "relic": 0.7,
+   "walls": 0.65,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0.35,
+   "rally": 0.95
+  },
+  "n": 20
+ },
+ "c46": {
+  "road": 3,
+  "nats": [
+   "va"
+  ],
+  "p": 0.8,
+  "rates": {
+   "none": 0.8,
+   "relic": 0.45,
+   "walls": 0.9,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0,
+   "rally": 0.9
+  },
+  "n": 20
+ },
+ "c58": {
+  "walk": 9,
+  "nats": [
+   "gr"
+  ],
+  "p": 0.6,
+  "rates": {
+   "none": 0.6,
+   "relic": 0.65,
+   "walls": 0.65,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.2,
+   "walls": 0,
+   "rally": 1
+  },
+  "n": 20
+ },
+ "c09": {
+  "walk": 8,
+  "nats": [
+   "au",
+   "gr"
+  ],
+  "p": 0.8,
+  "rates": {
+   "none": 0.8,
+   "relic": 0.85,
+   "walls": 0.8,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.65,
+   "walls": 0.35,
+   "rally": 1
+  },
+  "n": 20
+ },
+ "c14": {
+  "walk": 10,
+  "nats": [
+   "au",
+   "df",
+   "va"
+  ],
+  "p": 0.8,
+  "rates": {
+   "none": 0.8,
+   "relic": 0.65,
+   "walls": 0.7,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.15,
+   "walls": 0.6,
+   "rally": 0.4
+  },
+  "n": 20
+ },
+ "c50": {
+  "walk": 10,
+  "vp": 2,
+  "p": 0.6,
+  "rates": {
+   "none": 0.6,
+   "relic": 0.35,
+   "walls": 0.7,
+   "rally": 0.6
+  },
+  "own": {
+   "relic": 0.3,
+   "walls": 0.1,
+   "rally": 0.5
+  },
+  "n": 20
+ },
+ "c17": {
+  "walk": 9,
+  "nats": [
+   "gr",
+   "df"
+  ],
+  "p": 0.75,
+  "rates": {
+   "none": 0.75,
+   "relic": 0.65,
+   "walls": 0.8,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.65,
+   "walls": 0.2,
+   "rally": 0.75
+  },
+  "n": 20,
+  "lim": 15
+ },
+ "c21": {
+  "walk": 9,
+  "nats": [
+   "au",
+   "gr",
+   "df",
+   "hl"
+  ],
+  "p": 0.8,
+  "rates": {
+   "none": 0.8,
+   "relic": 0.65,
+   "walls": 0.7,
+   "rally": 0.9
+  },
+  "own": {
+   "relic": 0.55,
+   "walls": 0.3,
+   "rally": 0.8
+  },
+  "n": 20,
+  "lim": 12
+ },
+ "c26": {
+  "walk": 7,
+  "nats": [
+   "gr",
+   "df",
+   "hl"
+  ],
+  "p": 0.85,
+  "rates": {
+   "none": 0.85,
+   "relic": 0.6,
+   "walls": 0.7,
+   "rally": 0.95
+  },
+  "own": {
+   "relic": 0.55,
+   "walls": 0.15,
+   "rally": 0.65
+  },
+  "n": 20
+ },
+ "c30": {
+  "walk": 8,
+  "nats": [
+   "df"
+  ],
+  "p": 0.55,
+  "rates": {
+   "none": 0.55,
+   "relic": 0.45,
+   "walls": 0.65,
+   "rally": 0.75
+  },
+  "own": {
+   "relic": 0.25,
+   "walls": 0,
+   "rally": 0.65
+  },
+  "n": 20
+ },
+ "c56": {
+  "walk": 7,
+  "nats": [
+   "au",
+   "gr",
+   "df",
+   "hl"
+  ],
+  "p": 0.65,
+  "rates": {
+   "none": 0.65,
+   "relic": 0.55,
+   "walls": 0.55,
+   "rally": 0.85
+  },
+  "own": {
+   "relic": 0.55,
+   "walls": 0.15,
+   "rally": 0.55
+  },
+  "n": 20
+ },
+ "c34": {
+  "walk": 6,
+  "nats": [
+   "gr",
+   "df"
+  ],
+  "p": 0.95,
+  "rates": {
+   "none": 0.95,
+   "relic": 1,
+   "walls": 0.95,
+   "rally": 1
+  },
+  "own": {
+   "relic": 0.05,
+   "walls": 0.95,
+   "rally": 0.05
+  },
+  "n": 20,
+  "lim": 7
+ },
+ "c39": {
+  "walk": 4,
+  "nats": [
    "va"
   ],
   "p": 0.75,
   "rates": {
    "none": 0.75,
-   "relic": 0.92,
-   "walls": 0.58,
+   "relic": 0.95,
+   "walls": 0.8,
    "rally": 1
   },
   "own": {
-   "relic": 0.83,
-   "walls": 0.33,
-   "rally": 1
-  },
-  "n": 12
- },
- "c52": {
-  "walk": 7,
-  "nats": [
-   "au",
-   "df"
-  ],
-  "p": 0.83,
-  "rates": {
-   "none": 0.83,
-   "relic": 1,
-   "walls": 0.92,
-   "rally": 1
-  },
-  "own": {
-   "relic": 0.58,
+   "relic": 0.6,
    "walls": 0,
    "rally": 1
   },
-  "n": 12
+  "n": 20
  },
- "c08": {
-  "walk": 5,
-  "p": 0.83,
-  "rates": {
-   "none": 0.83,
-   "relic": 1,
-   "walls": 0.83,
-   "rally": 1
-  },
-  "own": {
-   "relic": 0.92,
-   "walls": 0.17,
-   "rally": 0.75
-  },
-  "n": 12
- },
- "c12": {
+ "c43": {
   "walk": 6,
   "nats": [
    "au",
    "gr",
    "df"
   ],
-  "p": 0.83,
+  "p": 0.55,
   "rates": {
-   "none": 0.83,
-   "relic": 1,
-   "walls": 0.92,
-   "rally": 0.92
+   "none": 0.55,
+   "relic": 0.55,
+   "walls": 0.55,
+   "rally": 0.55
   },
   "own": {
-   "relic": 1,
-   "walls": 0.33,
-   "rally": 0.67
+   "relic": 0.55,
+   "walls": 0.2,
+   "rally": 0.25
   },
-  "n": 12
+  "n": 20
  },
- "c49": {
-  "walk": 6,
+ "c47": {
+  "road": 4,
   "nats": [
-   "au",
-   "gr"
+   "au"
   ],
-  "p": 0.75,
+  "p": 0.55,
   "rates": {
-   "none": 0.75,
-   "relic": 0.67,
-   "walls": 0.75,
-   "rally": 1
+   "none": 0.55,
+   "relic": 0.55,
+   "walls": 0.55,
+   "rally": 0.6
   },
   "own": {
-   "relic": 0.42,
+   "relic": 0.15,
    "walls": 0,
-   "rally": 1
+   "rally": 0.45
   },
-  "n": 12
+  "n": 20
  },
- "c16": {
-  "walk": 6,
-  "vp": 5,
-  "p": 0.75,
-  "rates": {
-   "none": 0.75,
-   "relic": 1,
-   "walls": 0.92,
-   "rally": 1
-  },
-  "own": {
-   "relic": 0.92,
-   "walls": 0.08,
-   "rally": 0
-  },
-  "n": 12
- },
- "c09": {
-  "walk": 6,
+ "c60": {
+  "walk": 8,
   "nats": [
-   "gr"
-  ],
-  "p": 0.67,
-  "rates": {
-   "none": 0.67,
-   "relic": 0.58,
-   "walls": 0.67,
-   "rally": 1
-  },
-  "own": {
-   "relic": 0.25,
-   "walls": 0.33,
-   "rally": 1
-  },
-  "n": 12
- },
- "c50": {
-  "walk": 6,
-  "nats": [
-   "au",
    "df"
   ],
-  "p": 0.67,
+  "p": 0.75,
   "rates": {
-   "none": 0.67,
-   "relic": 0.75,
-   "walls": 0.58,
-   "rally": 0.75
+   "none": 0.75,
+   "relic": 0.65,
+   "walls": 0.7,
+   "rally": 0.8
   },
   "own": {
-   "relic": 0.67,
-   "walls": 0,
-   "rally": 0.67
+   "relic": 0.5,
+   "walls": 0.1,
+   "rally": 0.75
   },
-  "n": 12
+  "n": 20
  }
 }
