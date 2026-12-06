@@ -139,7 +139,7 @@ var WHP = (function () {
     var multi = function (ms, need, tt, lab) {   // tap to toggle up to need cards, one confirm applies them in order
       U.picks = (U.picks || []).filter(function (c) { return ms.some(function (m) { return m.c === c; }); });
       ms.forEach(function (m) { if (P.hand[m.c]) return; P.hand[m.c] = function () { var i = U.picks.indexOf(m.c); if (i >= 0) U.picks.splice(i, 1); else if (U.picks.length < need) U.picks.push(m.c); sfx('select'); render(); }; });
-      P.kept = U.picks.slice(); P.dimOthers = false;
+      P.kept = U.picks.slice(); P.dimOthers = false; P.pickDrop = tt === 'drop';
       if (U.picks.length === need) P.primary = { label: lab(need), fn: function () { var cs = U.picks.slice(), b0 = brkSnap(); cs.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === tt && x.c === c; })[0]; if (m) WH.apply(G, m); }); U = { mapWhole: U.mapWhole }; undo = null; autoDone(); sfx('card'); save(); hooks.act.forEach(function (f) { try { f(G, { t: tt }, H); } catch (e) { console.error(e); } }); breakCard(b0); render(); runAI(); } };
       else P.sub2 = U.picks.length + ' of ' + need + ' picked';
     };
