@@ -91,3 +91,9 @@ body.gws #tbar,#tbar{background:linear-gradient(#3a1450,#22092f)!important;borde
 .rwho::after{content:'';display:block;height:8px;width:120px;margin:8px auto 0;background:var(--byz-key) 0 0/16px 8px repeat-x;border-top:1px solid var(--byz-gold3);border-bottom:1px solid var(--byz-gold3)}
 .rstats div{background:#fbf6e8;border-color:var(--byz-gold3)}.rstats b{font-family:var(--byz-disp)!important;font-weight:700;color:var(--byz-purple2)}
 #res .btn.big{background:#fbf6e8;border-color:var(--byz-gold3)}#res .btn.pri{background:var(--byz-purple);color:var(--byz-ivory);border-color:var(--byz-gold)}
+/* PC dock: buttons were squeezed below their text (words ran into the next button); keep their natural height */
+@media (min-width:1000px){#sdock .ssec .sbtn{flex-basis:auto}}
+/* contrast: Watch count on the porphyry bar, the Empire chip, campaign act discs in the palette */
+#rival #hunt{color:#ffb4aa}
+#tbar .pc.d{background:linear-gradient(#24447f,#0e2858)}
+:root{--gxc-a1:#1f4f9a;--gxc-a2:#5a2370;--gxc-a3:#8e1b1b;--gxc-go:#4a1a5e;--gxc-gold:#d4a937;--gxc-road:#b8862a}
