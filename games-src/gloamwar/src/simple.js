@@ -399,7 +399,7 @@ SIMPLE.huntScene = function (el) {   // the Lantern's step: the Watch dice roll,
   var res = found ? (me ? 'Found! ' : 'Found it! ') + (h.dmg > 0 ? '+' + h.dmg + ' corruption' : h.tile ? h.tile : '') : (me ? 'Unseen. The relic walks on.' : 'Missed. The relic slips past.');
   var good = found !== me;
   el.innerHTML = '<div class="sbox shunt" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.88)),url(' + sArt(['site-drowned-hall', 'card-trail', 'bg-event']) + ')"><h3>' + (me ? 'The relic walks' : 'The Watch') + '</h3>'
-    + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' hunt ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
+    + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' Watch ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
     + '<p class="sres ' + (good ? 'w' : 'l') + '">' + res + '</p><p class="ssub2">' + (found && h.dmg > 0 && me ? 'Next: take the corruption, or a hero takes the blow' : 'Corruption ' + G.F.taint + ' of 12') + '</p><div class="sbtns"><button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">back to the map</span></button></div></div>';
   el.classList.add('on');
   if (window.DICE) { var hk = 'h' + G.turn + ':' + G.log.length + ':' + e.rolls.join(''), sres = el.querySelector('.shunt .sres'); var hd = DICE.fill(el.querySelector('.sdrc > div'), { kind: 'hunt', key: hk, side: 'G', dice: e.rolls, need: e.need });

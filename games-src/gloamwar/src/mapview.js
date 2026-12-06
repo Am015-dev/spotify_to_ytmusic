@@ -58,7 +58,7 @@ function mapStatic() {
     var y = r.set ? c[1] + (r.set === 'strong' ? 50 : 44) : r.y + 34;
     h.push('<text class="mlbl' + (major ? '' : ' minor') + '" data-rid="' + r.id + '" data-set="' + (r.set || '') + '" style="--b:' + fs + '" data-x="' + (r.set ? c[0] : r.x) + '" x="' + (r.set ? c[0] : r.x) + '" y="' + y + '" font-size="' + fs + '" text-anchor="middle">' + r.n + '</text>');
   });
-  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">The Pale Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Bitter Mere</text></g>');
+  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">Halkyon Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Pikra Limni</text></g>');
   return h.join('');
 }
 function roadPts() { return [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938], KILN]; }
