@@ -53,8 +53,7 @@ var WHL = (function () {
       got: function (G) { var b = G.pl[0].bld.slice(startBld); return [b.some(function (x) { return /^enc/.test(x.type); }), gotN(G) > startGot, b.some(function (x) { return x.type === 'enc3'; })]; },
       done: function (G) { return G.pl[0].bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }); },
       steps: [
-        { t: '[data-act="build"]', say: 'Build at strength 3. Tap it!', ok: function (G) { return ui().act === 'build' || top(G).k === 'build'; }, learn: 'Strength 3 builds up to size 3.' },
-        { t: '#wh-go', say: 'The other cards slide up and get stronger.', ok: function (G) { return top(G).k === 'build'; }, learn: 'Waiting makes a card stronger.' },
+        { t: '[data-act="build"]', say: 'Build at strength 3. Tap it! The other cards slide up and get stronger.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build'; }, learn: 'Strength 3 builds up to size 3.' },
         { t: '[data-bld="enc3"]', say: 'Size 3 costs 2 money per space.', ok: function (G) { return ui().bld === 'enc3' || G.pl[0].bld.length > startBld; }, learn: 'Each space costs 2 money.' },
         { t: function () { return legalHex(bonusCell); }, say: 'Cover the round badge!', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'Badges pay out once.' },
         { t: '#wh-go', say: 'The green line shows what you get. Build!', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Previews show the gain first.' }
@@ -75,8 +74,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [p.hand.length > startHand, p.hand.some(function (c) { return lesDisp && lesDisp.indexOf(c) >= 0; }), p.money >= 25]; },
       done: function (G) { return G.pl[0].hand.length > startHand && (top(G).seat !== 0 || top(G).k === 'turn'); },
       steps: [
-        { t: '[data-act="cards"]', say: 'Strength 5 Cards can snap the display!', ok: function (G) { return ui().act === 'cards' || top(G).k === 'cards'; }, learn: 'Strength 5 Cards snaps from the display.' },
-        { t: '#wh-go', say: 'Cards also pushes the break 2 spaces. Go!', ok: function (G) { return top(G).k === 'cards' || G.pl[0].hand.length > startHand; }, learn: 'Cards moves the break marker.' },
+        { t: '[data-act="cards"]', say: 'Strength 5 Cards can snap the display, and pushes the break 2 spaces.', ok: function (G) { return ui().act === 'cards' || top(G).k === 'cards'; }, learn: 'Strength 5 Cards snaps from the display.' },
         { t: function () { return litDisp(); }, say: 'Pick this glowing card.', ok: function (G) { return (ui().mv && ui().mv.t === 'snap') || G.pl[0].hand.length > startHand; }, learn: 'You chose instead of drawing blind.' },
         { t: '#wh-go', say: 'Take it!', ok: function (G) { return G.pl[0].hand.length > startHand; }, learn: 'Reputation decides how far you can reach.' }
       ] },
@@ -87,8 +85,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [p.partners.length > 0, p.wFree < p.wTotal, p.money >= 25]; },
       done: function (G) { return G.pl[0].partners.length > 0; },
       steps: [
-        { t: '[data-act="assoc"]', say: 'Association sends a helper on one task.', ok: function (G) { return ui().act === 'assoc' || top(G).k === 'assoc'; }, learn: 'Strength pays for the task.' },
-        { t: '#wh-go', say: 'Strength 5 affords any task. Go!', ok: function (G) { return top(G).k === 'assoc'; }, learn: 'Helpers come home at each break.' },
+        { t: '[data-act="assoc"]', say: 'Association sends a helper on one task. Strength 5 affords any task.', ok: function (G) { return ui().act === 'assoc' || top(G).k === 'assoc'; }, learn: 'Strength pays for the task.' },
         { t: function () { return choice(/partner zoo/i); }, say: 'Pick the partner zoo.', ok: function (G) { return G.pl[0].partners.length > 0; }, learn: 'Partner zoos make matching animals cheaper.' }
       ] },
     { id: 'l6', title: 'Patrons', goal: 'Play a sponsor',
@@ -97,8 +94,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [p.spons.length > startSp, p.spons.indexOf('s223') >= 0, p.money >= 20]; },
       done: function (G) { return G.pl[0].spons.length > startSp; },
       steps: [
-        { t: '[data-act="sponsors"]', say: 'A sponsor needs strength at least its level. This card is in slot 4.', ok: function (G) { return ui().act === 'sponsors' || top(G).k === 'sponsors'; }, learn: 'Sponsor level must fit the strength.' },
-        { t: '#wh-go', say: 'If no sponsor fits, this action can take money and push the break instead. Today one fits. Use it.', ok: function (G) { return top(G).k === 'sponsors'; }, learn: 'Sponsors always has a money option.' },
+        { t: '[data-act="sponsors"]', say: 'A sponsor needs strength at least its level. This card is in slot 4. If none fits, the action takes money instead.', ok: function (G) { return ui().act === 'sponsors' || top(G).k === 'sponsors'; }, learn: 'Sponsor level must fit the strength.' },
         { t: '[data-hand="s223"]', say: 'Level 3 fits strength 4. The other card is level 5: too strong for now.', ok: function (G) { return !!ui().mv || !!ui().card || G.pl[0].spons.length > startSp; }, learn: 'Lit cards are the ones you can play.' },
         { t: '#wh-go', say: 'Sponsors stay in your zoo and keep their icons and effects. Play it.', ok: function (G) { return G.pl[0].spons.length > startSp; }, learn: 'Sponsor icons count like animal icons.' }
       ] },
@@ -108,8 +104,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [G.breaks > startBrk, G.breaks > startBrk && p.hand.length <= 3, G.breaks > startBrk]; },
       done: function (G) { return G.breaks > startBrk && top(G).k === 'turn'; },
       steps: [
-        { t: '[data-act="cards"]', say: 'The break marker is 1 space from the end. Cards pushes it 2 spaces.', ok: function (G) { return ui().act === 'cards' || top(G).k !== 'turn'; }, learn: 'Many actions push the break marker.' },
-        { t: '#wh-go', say: 'Whoever triggers the break takes an X-token. Use Cards.', ok: function (G) { return top(G).k !== 'turn'; }, learn: 'Triggering the break gives an X-token.' },
+        { t: '[data-act="cards"]', say: 'The break marker is 1 space from the end. Cards pushes it 2 spaces and whoever triggers the break takes an X-token.', ok: function (G) { return ui().act === 'cards' || top(G).k !== 'turn'; }, learn: 'Many actions push the break marker.' },
         { t: '#wh-go', say: 'Draw first. Then the break: hand limit, helpers home, display refills, income paid.', ok: function (G) { return top(G).k !== 'cards'; }, learn: 'The break resets the board.' }
       ] },
     { id: 'l8', title: 'Saving Species', goal: 'Support a project',
