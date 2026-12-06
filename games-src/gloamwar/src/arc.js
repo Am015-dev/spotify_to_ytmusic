@@ -241,6 +241,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         var room = 3 - keep.length; out = keep.concat(fo.slice(0, room)).concat(out.filter(function (o) { return keep.indexOf(o) < 0; })).slice(0, 3);
       }
     }
+    if (SIMPLE.lampsOn(true, ms)) out = out.slice(0, 2);   // the lamp chip is a control too: at most 6 on screen
     return out;
   };
   // no tap that decides nothing: a lone walk gets its real alternative (camp), any other lone move plays itself with a toast

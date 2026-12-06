@@ -268,14 +268,14 @@
     "side": "D",
     "lim": 7,
     "seed": null,
-    "huntMax": 2,
+    "huntMax": 3,
     "calm": true
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Relic 9 steps by the end of turn 7.",
+    "text": "Walk the Relic 8 steps by the end of turn 7.",
     "k": "walk",
-    "n": 9
+    "n": 8
    },
    "twist": null,
    "hints": true,
@@ -324,8 +324,8 @@
     }
    ],
    "bal": {
-    "p": 0.78,
-    "games": 20,
+    "p": 0.72,
+    "games": 40,
     "moves": 39
    },
    "brief": "Varkas's hired spears came over the frontier for the monks' lamp oil and stayed for the wine. Kosmas wants the Relic out of the bakehouse at Artopoli before anyone asks why its gold is frosting in a warm kitchen. Slip past them, keep it hooded, and walk it toward the Furnace.",
