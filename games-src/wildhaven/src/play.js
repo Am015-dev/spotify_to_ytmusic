@@ -2,7 +2,7 @@
    banner and ONE Continue button, previews before commit, score pops, windows, title, save. Rules live only in the engine (WH). */
 var WHP = (function () {
   'use strict';
-  var G = null, U = {}, P = {}, undo = null, aiPause = 0, lastAct = null, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
+  var G = null, U = {}, P = {}, undo = null, aiPause = 0, aiCarry = [], lastAct = null, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c, x) { return WHR.el(t, c, x); };
   var turbo = function () { return !!window.WH_TURBO; };
@@ -126,7 +126,7 @@ var WHP = (function () {
   function plan() {
     var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
     if (!G) return P;
-    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells;
+    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = narrow() ? '' : aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells;
       P.alt = [{ label: 'Skip to my turn', fn: function () { skipAI = true; aiWait.go(); } }]; return P; }
     if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
     var t = top(); if (!t) return P;
@@ -285,7 +285,7 @@ var WHP = (function () {
     document.body.classList.toggle('wh-keepsug', !!P.only);
     var lc = window.WHL && WHL.cur && WHL.cur(); document.body.classList.toggle('wh-early', !!(opts.lesson && lc && /^l[1-3]$/.test(lc.id)));   // lessons 1-3: only what they teach
     document.body.classList.toggle('wh-keepstep', !!(top() && top().k === 'keep' && !aiWait));
-    var M = $('#wh-map'); M.innerHTML = ''; var ms = aiWait && aiWait.seat !== H ? aiWait.seat : H; M.appendChild(WHR.map(G, ms, P)); document.body.classList.toggle('wh-rivview', ms !== H); if (ms !== H) { var rl = el('div', 'wh-rivlab', seatName(ms) + "'s zoo"); M.appendChild(rl); }
+    var M = $('#wh-map'); M.innerHTML = ''; var ms = aiWait && aiWait.seat !== H ? aiWait.seat : H; M.appendChild(WHR.map(G, ms, P)); document.body.classList.toggle('wh-rivview', ms !== H); 
     var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, Object.assign({}, P, { dock: c })));
     var Hd = $('#wh-hand'); Hd.innerHTML = '';
     if (c) {   // phone: the hand is a drawer; its button sits in the HUD row and opens the hand inside the dock
@@ -460,8 +460,9 @@ var WHP = (function () {
     var mv = WHAI.choose(G, G.seats[s].ai), k0 = brkSnap(); WH.apply(G, mv);
     pops(b0, snap(G, H)); breakCard(k0);
     if (G.over) { aiWait = null; hideBanner(); render(); showEnd(); return; }
-    var lines = G.log.slice(n0).map(function (e) { return WHR.logLine(G, e); });
+    var lines = aiCarry.concat(G.log.slice(n0).map(function (e) { return WHR.logLine(G, e); })); aiCarry = [];
     if (!lines.length || t.k === 'keep') { timer = setTimeout(runAI, 0); return; }
+    if (mv.t === 'act' && top() && top().seat === s && !G.over) { aiCarry = lines.map(function (l) { return l.replace(/^(\S+ )uses /, '$1uses '); }); timer = setTimeout(runAI, 0); return; }   // the action pick rides on its result: one stop per rival action
     var cells = mv.cells || (mv.t === 'animal' && G.pl[s].bld[mv.home] ? G.pl[s].bld[mv.home].cells : []);
     sfx('ai');
     aiWait = { seat: s, who: seatName(s), text: lines.slice(0, 3).join('. '), cells: cells, go: function () { aiWait = null; hideBanner(); runAI(); } };
@@ -476,7 +477,8 @@ var WHP = (function () {
   }
   function showBanner(w) {
     var b = $('#wh-banner'); b.innerHTML = '';
-    b.appendChild(el('b', '', w.who)); b.appendChild(el('span', '', ' ' + w.text.replace(new RegExp('^' + w.who + ' '), '')));
+    if (w.seat !== H) b.appendChild(el('small', 'wh-bkick', w.who + "'s zoo"));
+    b.appendChild(el('b', '', w.who)); b.appendChild(el('span', '', ' ' + w.text.replace(new RegExp('^' + w.who + ' '), '').split('. ' + w.who + ' ').join(', then ').replace(/ \((Animals|Build|Cards|Association|Sponsors|Build action|Cards action|Animals action|Association action|Sponsors action)\)/g, '')));
     b.hidden = false;
   }
   function hideBanner() { var b = $('#wh-banner'); if (b) b.hidden = true; }
