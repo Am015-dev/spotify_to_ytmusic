@@ -2,6 +2,11 @@
 
 Older notes (everything from "Nightrun TIMING" down, and all shelf-wide history) moved to games-src/HANDOFF-ARCHIVE.md on 21 Oct 2026. Nothing was deleted.
 
+
+## Wildhaven (new, 6 Dec 2026): zoo card-engine adaptation, live at https://am015-dev.github.io/spotify_to_ytmusic/wildhaven/
+- Source games-src/wildhaven/ (HANDOFF.md there: engine API, UI, journey, M4). Rules 348/348 (logic-test.js, RULES-CHECKLIST.md; HOUSE/UNVERIFIED rows listed in rules-notes.md), fuzz 2000/0, 47+ scn, mutation 91%, journey 45 scenarios + 10 lessons (HOURS.md 42.6 h at 20 s/decision).
+- Open: AI misses targets after 5 rounds (2p ~45 turns/player vs 25-40; solo AI 0 wins, ~21-26 VP short; Hard>Normal 80%). Next step = multi-turn plan templates scored by playout (BALANCE.md round 5). Art gaps: no elephant/turtle art (tapir/shell stand-ins), 3 weak reptiles; PC journey map narrow (shell); PC card text 14 px.
+
 ## Eternal Decks (new, 5 Dec 2026): original roguelike deckbuilder, live at /eternal-decks/
 
 - Source `games-src/eternal-decks/` (DESIGN.md, CHECK.md, ART-MAP.md, HOURS.md). Slug `eternal-decks`, shelf id `eternal`. All art reused from Doorkick/Sands/Shipwreck (`tools-art.py`).
