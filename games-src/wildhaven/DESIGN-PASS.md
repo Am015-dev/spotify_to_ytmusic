@@ -90,5 +90,80 @@ The core rules engine is unchanged (`logic-test.js` 348/348). Everything new is 
 `VIS_SLUGS="," python3 scripts/build-all.py --deploy wildhaven` was refused by the session permission check (Undermining
 Oversight), as in earlier rounds. Everything is committed and pushed, and the orchestrator deploys.
 
-## Review rounds
-(filled in below)
+## Review rounds (fresh independent reviewers, real UI at real speed, ?fx=1, phone 402x874 + insets and PC 1366x768)
+| Row | R3 (before) | R4 (design1) | R5 (design2) |
+|---|---|---|---|
+| FUN | 4 | 6 | 7 |
+| CLARITY | 5 | 5 | 6 |
+| LESSONS | 5 | 6 | 6 |
+| GAME FEEL | 5 | 7 | 8 |
+| THEME/STORY | 5 | 7 | 6 |
+| STRATEGY | 5 | 6 | 7 |
+| AI TURN | 4 | 7 | 8 |
+| PHONE LAYOUT | 5 | 6 | 7 |
+| PC LAYOUT | 6 | 8 | 6 |
+| TEXT READABILITY | 7 | 7 | 7 |
+| STABILITY | 8 | 6 | 8 |
+| Verdict | no | no | **yes** |
+| PASS (FUN >= 7, all rows >= 7, yes) | FAIL | FAIL | FAIL (4 rows at 6) |
+
+Reviews: `FUN-REVIEW-R4.md`, `FUN-REVIEW-R5.md`. The R5 reviewer led at every break of an 18-round quick game, lost 34-36 in
+the last round and "wanted a rematch at once".
+
+### Fixed after R4 (design2)
+- **Scenario 1 trap.** The opening hand now holds 2 promised small animals, and the rest is suggested from plain animals that fit a
+  small fence. A petting-yard, reptile-house or aviary animal now says where it lives.
+  - An advisor-following sim (always the Best card) wins s01 20/20, normal AI 90%, shed 0%. The goal is now 9 appeal.
+- **Results and breaks.**
+  - The short game hides the finish-line and final-score rows, and the "game over [-87,-85]" debug log line is gone.
+  - The last break's ceremony shows before the result, and there is no pointless discard when the game ends at that break.
+  - The short game is now 18 rounds.
+- **Phone.** The hand toggle works during the turn decision, and chip rows fade at the edge.
+- **Text and labels.**
+  - The gazette line now follows the score gap.
+  - The loss card names what was missing ("Missed: homes with animals 1 of 2").
+  - Lessons opened from the Lessons list show "Lesson N of 10".
+- **Lesson 1.** It starts with 14 money, so a size 3 fence leaves too little for the wombat (explained, then a retry). The choice
+  now has a consequence.
+- **PC fan.** A playable card is never covered. Before this, the blind tester got stuck tapping a covered lit card.
+
+### Fixed after R5 (design3, not re-reviewed: the brief caps reviews at 2 rounds)
+- **Association.** The project "Support" tasks (the conservation points) are listed first.
+- **Animals refused.** The "can't place" message now gives the reason for every animal in hand, not only the first one.
+- **Labels.**
+  - Scenario result cards say "Scenario N of 45" again. This was my design2 regression: the kind strip was skipped once the
+    scenario had ended.
+  - Scenario 3 is renamed "First Crowds", so it no longer shares lesson 3's name.
+  - "Start with this card" and "Keep this one" replace "these 1".
+- **Lesson finale.** "See my stars" waits 300 ms, so the same tap cannot land on the next card.
+- **Gazette.** The line now varies per break.
+- **PC left panel.** It scrolls instead of cutting off below X-tokens.
+
+### Final gates (design3 build)
+- `logic-test` 348/348; `camp-test` PASS (2761 checks).
+- Blind tester PASS: lessons 1-5; journey phone and PC to the Scenario 1 result (the blind bot completes it but loses).
+  Scenarios 2-3 were not run blind, because the blind bot only scripts the path to Scenario 1.
+- `iphone-test --sat 59 --sab 34` PASS (design2 build).
+- `build-all --quick`: every functional ?scn= check passes. Only the 3 visual snapshots fail, because no baseline exists yet.
+- Monkey 1000 x 3 seeds: 0 errors, 0 stuck (1000 / 992 / 1000 steps).
+- Contact sheets: `proof/design1/` (design1 build; the later changes are small text and order fixes).
+
+## Remaining, honestly
+1. **LESSONS 6.**
+   - Lessons 2, 4 and 5 end after one action, and the Best tag points at the answer, so the "choice" is easy to skip past.
+   - Next: hide the Best tag in lessons, and make L4/L5 two-turn puzzles where the taught move clearly wins.
+2. **CLARITY 6.**
+   - The final scoring card is not shown during play (only in the end table).
+   - A "Bonus tile" choice pops up without naming its source.
+3. **THEME/STORY 6.**
+   - Placeholder animal art mismatches names (Ribbon Snake, Sunrise Agama, Rainbow Lorikeet, Duckbill). This waits for the owner's
+     Google Flow art (ASSET-SLOTS.md).
+   - The story still lives mostly on cards.
+4. **PC LAYOUT 6.**
+   - Fanned hand names show only 4-5 letters.
+   - Fixed after R5 but not re-reviewed: the left panel overflow.
+5. **Not deployed.** The deploy command was refused by the permission check. Everything is pushed for the orchestrator.
+
+FUN: no, because although the round 5 reviewer called it fun (FUN 7, verdict yes), the owner's PASS bar needs every row at 7 or
+more, and Lessons, Clarity, Theme/Story and PC Layout stayed at 6. The lessons are still thin, and the placeholder art mismatches
+animal names.

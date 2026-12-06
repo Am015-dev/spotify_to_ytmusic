@@ -141,7 +141,7 @@ var WHJ = (function () {
       if (c.nextLabel === 'Next chapter' && c.next && c.next.id) { var nl = lbl(D.chapters[idx(c.next.id)]); if (nl) c.nextLabel = 'Next ' + nl.word.split(' ')[0].toLowerCase(); }
       ['mapLabel', 'backLabel'].forEach(function (f) { if (c[f] === 'Chapter map') c[f] = 'Journey map'; });
       if (c.progress && typeof c.progress.label === 'string') { c.progress = Object.assign({}, c.progress, { label: relabel(c.progress.label) }); }
-      if (CUR && c.progress && c.progress.nodes && D && D.chapters[c.progress.i]) c.progress = kindStrip(c.progress);
+      if (c.progress && c.progress.nodes && D && D.chapters[c.progress.i]) c.progress = kindStrip(c.progress);
       if (STASH && /^(Scenario|Lesson|Chapter)\b/.test(c.kicker || '') && c.onPlay) { c.notes = STASH.concat(c.notes || []); STASH = null; }
       return c; };
     var st0 = G.start, rs0 = G.result;

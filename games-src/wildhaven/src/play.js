@@ -161,10 +161,10 @@ var WHP = (function () {
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
         P.sub = 'Picked for a strong start.';
-        P.primary = { label: 'Start with these ' + left + ' cards', fn: function () { sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
+        P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
       } else {
-        multi(km, left, 'keep', function (n) { return 'Keep these ' + n; });
+        multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
         P.prompt = 'Pick ' + left + ' cards to keep';
         P.sub = 'Tap to pick, tap again to put back.';
       }
@@ -346,6 +346,7 @@ var WHP = (function () {
       var cl = el('div', 'wh-choices');
       // phone, more than 6 options: pick the kind first (Partner zoo / University / ...), then one of its options (max 6 targets a step)
       var grp = {}, order = []; P.choices.forEach(function (x, i) { var k = x.label.indexOf(':') > 0 ? x.label.split(':')[0] : x.label; if (!grp[k]) { grp[k] = []; order.push(k); } grp[k].push(i); });
+      order.sort(function (a, b) { return (/^Support/.test(b) ? 1 : 0) - (/^Support/.test(a) ? 1 : 0); });   // conservation (the points) first, never below the fold
       var grouped = c && P.choices.length > 6 && order.length < P.choices.length && order.length <= 6;
       if (grouped && U.grp && !grp[U.grp]) U.grp = null;
       var mk = function (x, i) { var b = el('button', 'wh-choice'); b.type = 'button'; b.setAttribute('data-choice', i); b.appendChild(el('b', '', x.label)); if (x.sub) b.appendChild(el('span', '', x.sub)); b.onclick = x.fn; cl.appendChild(b); };
@@ -525,6 +526,7 @@ var WHP = (function () {
       var line = me >= rv + 3 ? (star ? '"The ' + star + ' stole the show. Best day out in town!"' : '"Big, bold and busy. Best day out in town!"')
         : me > rv - 3 ? (star ? '"Come for the ' + star + ', stay for the picnic. Neck and neck with ' + seatName(rs) + '."' : '"Neck and neck with ' + seatName(rs) + '. Who will blink first?"')
         : '"' + seatName(rs) + '\'s zoo had the crowds today. ' + (ids.length ? 'More animals, please!' : 'Where are the animals?') + '"';
+      var tail = ['', ' Queues at the gate!', ' Families stayed till closing.', ' Even the pigeons came back.'][G.breaks % 4]; if (me >= rv + 3) line = line.replace(/"$/, tail + '"');
       c.appendChild(el('p', 'wh-review', line)); c.appendChild(el('small', 'wh-revby', 'The Wildhaven Gazette'));
     }
     var go = el('button', 'wh-primary wh-pulse', 'Next season'); go.type = 'button'; go.id = 'wh-brkgo'; go.setAttribute('data-gx-primary', '');
@@ -837,7 +839,7 @@ var WHP = (function () {
     return '';
   }
   function noUse(k) {
-    if (k === 'animals') { var hs = G.pl[H].hand.filter(function (c) { return WH.CARD[c] && WH.CARD[c].type === 'animal'; }); if (!hs.length) return 'Animals: no animal card in your hand. Cards draws more.'; var w = animalWhy(hs[0]); if (w) return w; }
+    if (k === 'animals') { var hs = G.pl[H].hand.filter(function (c) { return WH.CARD[c] && WH.CARD[c].type === 'animal'; }); if (!hs.length) return 'Animals: no animal card in your hand. Cards draws more.'; var w = hs.slice(0, 3).map(animalWhy).filter(Boolean).join(' '); if (w) return w; }
     var why = { animals: 'no animal fits an empty enclosure you can afford', build: 'no building fits or you lack money', sponsors: 'no sponsor fits', cards: 'nothing to draw', assoc: 'no task you can do at this strength' }[k] || 'nothing to do with it now';
     return WHR.actName(k) + ': ' + why + '.';
   }
