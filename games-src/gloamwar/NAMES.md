@@ -10,19 +10,19 @@ The Empire (side D, was Dawn) of themes ruled from the gold-domed Golden City; t
 ## Nations
 | Key | Name | Short | Emblem | Side | Line |
 |---|---|---|---|---|---|
-| gr | Mountain Monks | Monks | candle | Empire | Cliff monasteries that kept the Imperial Relic, and know its first road. |
+| gr | Mountain Monks | Monks | bell | Empire | Cliff monasteries that kept the Imperial Relic, and know its first road. |
 | df | Chaldon Smiths | Smiths | hammer | Empire | Mine towns of the eastern hills: few soldiers, all in good mail. |
-| au | Golden City | Golden City | crown | Empire | The capital under the gold dome, seat of the Basilissa; the Court's first target. |
+| au | Golden City | Golden City | dome | Empire | The capital under the gold dome, seat of the Basilissa; the Court's first target. |
 | hl | Anatol Plains | Anatol | wheat | Empire | Grain farms and river towns that feed the City, slow to arm. |
 | va | Thrakan Horse | Thrakans | horse | Empire | Border horsemen of the open plains, quick to answer a call. |
 | pt | Night Throne | Throne | eye | Night Court | The Unlit King's main host, with the flying Lamp Wraiths. |
-| cv | Dark Lamp Cult | Lamp Cult | fire | Night Court | A hierophant's tower in the west and the cult that tends its black lamp. |
+| cv | Dark Lamp Cult | Lamp Cult | lamp | Night Court | A hierophant's tower in the west and the cult that tends its black lamp. |
 | sh | Salt Corsairs | Corsairs | ship | Night Court | Fire-ship crews and salt-flat riders from the south and east. |
 
 Units: regular = Skutatoi, elite = Cataphracts, leader = Strategos, leaders = Strategoi, rider = Lamp Wraith, riders = Lamp Wraiths, char = Champions.
 Dice: C = Envoy, A = March, M = Levy, X = Legion, E = Decree, W = Any, Y = Watch.
 Tracks: Corruption, Furnace Road.
-Cast: pell = Nikon, hobb = Lukas, orrin = Kosmas, kestrel = Zoe, darian = Leon, sylwen = Theodora, brokk = Stavros, murk = Varkas, skarn = Ostrak, grell = Nyssa, vael = Hierax, king = the Unlit King.
+Cast: pell = Nikon, hobb = Lukas, orrin = Kosmas, kestrel = Zoe, darian = Leon, sylwen = Theodora, brokk = Stavros, murk = Varkas, skarn = Ostrak, grell = Nyssa, vael = Hierax, king = the Unlit King, ennet = Tasos, tibb = Fotis, ballast = Fava (Zoe's horse).
 
 ## Regions (id: name)
 sailhaven: Limanos, lanternvale: Lychnia, silverbough: Argyra, oakthrone: Dendropolis, hammerdeep: Sideros, westdelve: Dytika, ironreach: Chalkeia, citadel: Chrysopolis, seawatch: Pharion, brinemouth: Halmyra, crossing: Porthmos, lampfield: Kerostasi, thistledown: Akanthi, brightwater: Hydrea, kettlecross: Lebetos, ferrystone: Pontika, northmarch: Boreon, shieldkeep: Aspida, hallowmead: Agrinia, fords: Diavata, windmere: Anemoupoli, corvel: Pyrgion, nbrass: Melankos, sbrass: Skotia, spire: Nyktos, gallowmere: Thanatra, wraithpass: Phasma Pass, blackgate: Mavropyle, hollowdeep: Koilada, cragmaw: Spilia, ashfields: Tephra, cinderplain: Spodion, dunesreach: Ammoudia, saltfang: Halikarna, khazmar: Zarmeia, steppegate: Kampania, redsand: Erythra, whisperwood: Psithyra, emberwaste: Kaustra, coldmoor: Psychra, ashfen: Elodes, oxendale: Boukolia, heronmarsh: Erodia, aldertor: Klethra, belllea: Kodonia, grimmere: Zofera, thornholt: Vatoussa, wetherbarrow: Kriokastro, ottercrag: Enydra, hobstead: Artopoli, ironwold: Molybos, briarreach: Rhodakion, cairncombe: Lithos, wrenhollow: Kalyva, nabbrook: Potamia, nettlemoor: Knesia, frostdowns: Pagonia, rowanfield: Sorbia, quarryglen: Latomia, dunridge: Rachi, scorchford: Flogera, stagheath: Elafonisi, teaselwick: Ktenari, glimwash: Glaukos, hollinfen: Prinari, yarrowdale: Milopotamos, badgermarsh: Telmatia, tansytor: Vounos, mirelea: Vourko, marrowmere: Marmaros, emberholt: Dadion, hazelbarrow: Karydia, sorrelcrag: Oxala, coldstead: Chionia, rookwold: Kalamos, ravenreach: Korax, barleycombe: Krithi, duskhollow: Hespera, gorsebrook: Spartos, bleakmoor: Erimos, haredowns: Lagovouni, lindenfield: Filyra, charglen: Kapnikon, larkridge: Korydalla, drakeford: Drakontion, redheath: Kokkina, mallowwick: Molocha, bramwash: Vrysoula, pikefen: Loutra, mossdale: Vryonas, birchmarsh: Semyda, coppertor: Orichal, fernlea: Pteris, umbermere: Ombria, willowholt: Itea, flintbarrow: Pyritis, kellcrag: Kelionas, kestlestead: Kastron, cinderwold: Sapropolis, saltreach: Salina, sootcombe: Aithali, ashhollow: Thymari, oxenbrook: Tavrokampos, heronmoor: Geranos

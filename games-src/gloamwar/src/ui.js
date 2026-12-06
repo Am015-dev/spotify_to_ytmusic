@@ -11,7 +11,7 @@ var FACE_ICON = { C: 'char', A: 'army', M: 'muster', X: 'helm', E: 'raven', W: '
 var FACE_WORD = NAMES.dice;   // Envoy, March, Levy, Legion, Decree, Any, Watch
 var FACE_INK = { C: '#8a5a00', A: '#a3261c', M: '#2f6b2a', X: '#1f5a7a', E: '#5b3a8a', W: '#1d4fb8', Y: '#9a2117' };
 var FACE_TIP = { C: 'Envoy die: walk the Relic or move your heroes.', A: 'March die: move armies or attack.', M: 'Levy die: wake a nation for war or raise troops.',
-  X: 'Legion die: rally OR march, your choice.', E: 'Decree die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Watch die: it goes to the hunt for the Relic.' };
+  X: 'Legion die: rally OR march, your choice.', E: 'Decree die: draw or play an event card.', W: 'Any die: turn it into any face you need.', Y: 'Watch die: it goes to the Watch for the Relic.' };
 function faceTip(f) { var k = 'gw-tip-' + f, seen = false; try { seen = !!localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) { } if (!seen && FACE_TIP[f]) toast(FACE_TIP[f]); }
 function sideName(s) { return s === 'D' ? 'Empire' : 'Night Court'; }
 function rn(rid) { return REG[rid] ? REG[rid].n : rid; }
@@ -104,7 +104,7 @@ function playEvents(evs, byAI) {
       case 'capture': capBanner(sideName(e.s) + ' takes ' + rn(e.rid), e.s); if (e.s === UI.side) pop(e.rid, VP[REG[e.rid].set] ? '★ +' + VP[REG[e.rid].set] + ' point' + (VP[REG[e.rid].set] > 1 ? 's' : '') : '★ region taken'); if (VP[REG[e.rid].set]) floatAt(e.rid, '+' + VP[REG[e.rid].set] + ' pt', e.s === 'G' ? 'g' : 'd'); MV.flash(e.rid); sfx('drum'); buzz(30); wait = Math.max(wait, 1100); break;
       case 'battle': sfx('drum'); if (!MV.seen(e.to)) MV.focus(e.to); break;
       case 'round': showRound(e); if (!(window.SIMPLE && SIMPLE.active())) wait = Math.max(wait, battleDice(e) + 700); if (e.B) { if (e.B.takenD) floatAt(e.to, '−' + e.B.takenD, 'hit'); if (e.B.takenA && e.from) floatAt(e.from, '−' + e.B.takenA, 'hit'); } wait = Math.max(wait, 1300); break;
-      case 'hunt': if (e.rolls.length) { said = e.hits ? 'The hunt finds the Relic!' : 'The hunt misses the Relic'; sfx('hunt');
+      case 'hunt': if (e.rolls.length) { said = e.hits ? 'The Watch finds the Relic!' : 'The Watch misses the Relic'; sfx('hunt');
         var hd = window.SIMPLE && SIMPLE.active() ? 0 : DICE.roll([{ label: 'Watch', side: 'G', kind: 'd6', dice: e.rolls, need: e.need }], { kind: 'hunt', title: 'The Night Court hunts the Relic · ' + e.need + '+ finds it', result: e.hits ? 'Found! A watch tile is drawn' : 'Missed: the Relic slips by', hold: 1000 });
         wait = Math.max(wait, hd + 1100); } break;
       case 'tile': if (e.dmg > 0) floatAt(G.F.loc, '+' + e.dmg + ' corruption', 'g'); toast('Watch tile: ' + tileName(e.t) + (e.dmg > 0 ? ' · ' + e.dmg + ' corruption' : ''), true); wait = Math.max(wait, 1200); break;
@@ -126,8 +126,8 @@ function playEvents(evs, byAI) {
 /* the dice moments (dice.js draws them): action dice at the start of the turn, battle rounds */
 function actionDice(e) {
   if (!e.D) return 0; var me = UI.side, them = other(me), list = function (s) { return s === 'G' ? e.G.concat(Array(e.gz || 0).fill('Y')) : e.D; };
-  var rows = [{ label: 'You', side: me, dice: list(me) }, { label: sideName(them), side: them, dice: list(them), note: them === 'G' && e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the hunt' : '' }];
-  if (me === 'G' && e.gz) rows[0].note = e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the hunt';
+  var rows = [{ label: 'You', side: me, dice: list(me) }, { label: sideName(them), side: them, dice: list(them), note: them === 'G' && e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch' : '' }];
+  if (me === 'G' && e.gz) rows[0].note = e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the Watch';
   var t = DICE.roll(rows, { kind: 'act', title: 'Turn ' + G.turn + ': the dice are cast', hold: 1100 });
   if (human(me)) setTimeout(function () { DICE.explain(me, list(me)); }, t + 1300);
   return t;
@@ -310,7 +310,7 @@ function actUI(ms, hl, acts) {
   if (UI.die == null) {
     G.dice[me].forEach(function (f, i) { if (!G.used[me][i]) hl.dice = 1; });
     ms.filter(function (m) { return m.t === 'pass'; }).forEach(function (m) { acts.push({ t: 'Pass', s: 'the rival acts first', key: 'pass', f: function () { apply(m); } }); });
-    if (ms.some(function (m) { return m.t === 'lamp'; })) acts.push({ t: me === 'D' ? 'Lamp of the Empire' : 'Shuttered Lamp', s: 'change one die', key: 'lamp', f: function () { lampPick(ms); } });
+    if (ms.some(function (m) { return m.t === 'lamp'; })) acts.push({ t: me === 'D' ? 'Imperial Lamp' : 'Dark Lamp', s: 'change one die', key: 'lamp', f: function () { lampPick(ms); } });
     UI.tap = function (kind, rid) { return false; };
     return 'Tap a die to see its uses';
   }
@@ -351,7 +351,7 @@ function actUI(ms, hl, acts) {
     if (a === 'card') { if (seen.card) return; seen.card = 1; acts.push({ t: 'Play a card', s: dms.filter(function (x) { return x.a === 'card'; }).length + ' cards can be played', key: 'card', f: function () { openCards(); } }); return; }
     if (seen[a]) return; seen[a] = 1;
     var lab = ACT_LABEL[a] || [a, '']; var sub = lab[1];
-    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Unlit Road' : 'hunt risk ' + Math.round(riskOfMove(G) * 100) + '%';
+    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Unlit Road' : 'Watch risk ' + Math.round(riskOfMove(G) * 100) + '%';
     if ((a === 'attack' || a === 'lattack' || a === 'sortie') && window.ADV) { var ba = ADV.bestAttack(dms.filter(function (y) { return y.a === a; })); if (ba) sub = rn(ba.to) + ' · win ' + ba.p + '%'; }
     var x = { t: lab[0], s: sub, key: a, cls: a === 'cmove' || a === 'chide' ? 'pri' : '', f: null };
     if (a === 'attack' || a === 'lattack' || a === 'lmove' || a === 'sortie') { var cnt = dms.filter(function (y) { return y.a === a; }); x.f = function () { if (cnt.length === 1) apply(cnt[0]); else { UI.src = { kind: 'attackFrom', a: a }; render(); } }; }
@@ -519,7 +519,7 @@ function showResult() {
   sfx(won ? 'win' : 'lose');
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
-  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'lantern' : 'leader'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
+  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
   $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = [[G.turn, G.turn === 1 ? 'turn' : 'turns'], [(G.stats['w' + me] || 0) + '/' + G.stats.battles, 'battles won'], [G.stats['c' + me] || 0, 'cards played'], [G.stats['k' + me] || 0, 'cities taken']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
@@ -538,11 +538,11 @@ function resumeGame() {
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
 }
 // ---------------------------------------------------------------- boot
-function crest() {
-  var s = '<circle cx="100" cy="100" r="94" fill="#eadbb4" stroke="#1f1812" stroke-width="4"/><circle cx="100" cy="100" r="86" fill="none" stroke="#1f1812" stroke-width="1.5"/><circle cx="100" cy="100" r="58" fill="#1f1812"/>';
-  for (var i = 0; i < 32; i++) { var a = i / 32 * Math.PI * 2, r1 = 60, r2 = i % 2 ? 76 : 84; s += '<path d="M' + (100 + Math.cos(a - 0.05) * r1).toFixed(1) + ',' + (100 + Math.sin(a - 0.05) * r1).toFixed(1) + ' L' + (100 + Math.cos(a) * r2).toFixed(1) + ',' + (100 + Math.sin(a) * r2).toFixed(1) + ' L' + (100 + Math.cos(a + 0.05) * r1).toFixed(1) + ',' + (100 + Math.sin(a + 0.05) * r1).toFixed(1) + 'Z" fill="' + (i % 2 ? '#1f1812' : '#9a2117') + '"/>'; }
-  s += '<path d="' + ICONS.lantern + '" transform="translate(66,70) scale(.133)" fill="#f2d98a"/>';
-  s += '<path d="' + ICONS.leader + '" transform="translate(78,40) scale(.086)" fill="#eadbb4"/>';
+function crest() {   // gold double-headed eagle in a laurel wreath on a porphyry disc (own placeholder vectors)
+  var s = '<defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e7a6"/><stop offset=".45" stop-color="#d4a937"/><stop offset=".6" stop-color="#f2d27a"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>'
+    + '<circle cx="100" cy="100" r="95" fill="#2a0d38" stroke="url(#crG)" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="#4a1a5e" stroke="#d4a937" stroke-width="1.5" stroke-dasharray="3 4"/>';
+  s += '<path d="' + ICONS.laurel + '" transform="translate(18,20) scale(.32)" fill="url(#crG)"/>';
+  s += '<path d="' + ICONS.eagle + '" transform="translate(54,52) scale(.18)" fill="url(#crG)" stroke="#2a0d38" stroke-width="10"/>';
   $('#crest').innerHTML = s;
 }
 function boot() {

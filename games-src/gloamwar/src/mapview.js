@@ -1,7 +1,7 @@
 /* Gloamwar map view: a woodcut-and-ink map on aged parchment (SVG). Static layer drawn once; tokens and highlights redrawn on render.
    Pan with one finger, pinch or wheel to zoom, tap a region or a token. MV.render(G, hl) ; MV.focus(rid) ; MV.onTap = fn(kind, rid). */
 var MV = { k: 0.4, tx: 0, ty: 0, minK: 0.3, maxK: 2.6, onTap: null, hl: null, keep: {}, target: null };
-var OWN = { D: '#2f6bd6', G: '#c4241c', N: '#a59d84' }, OWNS = { D: '#0b2a6b', G: '#4a0606' };   // side colours: Dawn blue, Gloam red, neutral muted
+var OWN = { D: '#2f5fb8', G: '#a51d1d', N: '#a59d84' }, OWNS = { D: '#2a0d38', G: '#140608' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
 var SVGNS = 'http://www.w3.org/2000/svg';
 var KILN = [872, 958];
 var ROAD_PTS = null;
@@ -11,8 +11,8 @@ function polyD(p) { return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; 
 /* Map language (owner will replace art; shapes and colours carry the meaning):
    region fill = nation colour (Dawn cool, Gloam warm), thick dark border between nations; settlement plate colour = who holds it now;
    army = round token with a big white number (blue Dawn, red Gloam); hero/minion = shield; Lantern = lantern disc. Every shape has a class ico-* listed in LEGEND. */
-var TINT = { gr: '#86b86c', df: '#6fb8ab', au: '#8eaee0', hl: '#c4d77c', va: '#ecc865', pt: '#c45a52', cv: '#a07cc4', sh: '#e8935a' };
-var SIDECOL = { D: '#1d4fae', G: '#b3161c' };
+var TINT = { gr: '#86b86c', df: '#6fb8ab', au: '#a993cc', hl: '#c4d77c', va: '#ecc865', pt: '#c45a52', cv: '#a07cc4', sh: '#e8935a' };
+var SIDECOL = { D: '#1f4f9a', G: '#8e1b1b' };
 var LAND = '#cfc49a', SEA = '#2a5468';
 function mapStatic() {
   var h = [];
@@ -20,7 +20,7 @@ function mapStatic() {
   h.push('<pattern id="tex" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#000" opacity=".10"/><circle cx="10" cy="9" r="0.9" fill="#fff" opacity=".10"/><circle cx="6" cy="12" r="0.7" fill="#000" opacity=".08"/></pattern>');
   h.push('<pattern id="waves" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0,9 q5,-5 10,0 t10,0" fill="none" stroke="#9cc2dc" stroke-width="1.2" opacity=".22"/></pattern>');
   if (window.GWIMG) h.push('<pattern id="terr" width="400" height="400" patternUnits="userSpaceOnUse"><image href="' + GWIMG.terrain + '" width="400" height="400"/></pattern>');
-  h.push('<radialGradient id="gD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#5d8fe6"/><stop offset=".6" stop-color="#1d4fae"/><stop offset="1" stop-color="#0f2c66"/></radialGradient><radialGradient id="gG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ef5a4c"/><stop offset=".6" stop-color="#b3161c"/><stop offset="1" stop-color="#5e0a0d"/></radialGradient><radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0f05" stop-opacity=".55"/></radialGradient>');
+  h.push('<radialGradient id="gD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#5b84d6"/><stop offset=".6" stop-color="#1f4f9a"/><stop offset="1" stop-color="#2a0d38"/></radialGradient><radialGradient id="gG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#d4473f"/><stop offset=".6" stop-color="#8e1b1b"/><stop offset="1" stop-color="#1a0406"/></radialGradient><radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0f05" stop-opacity=".55"/></radialGradient>');
   h.push('<clipPath id="land"><path d="' + polyD(COAST) + '"/></clipPath>');
   h.push('</defs>');
   h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="' + SEA + '"/><rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#waves)"/>');
@@ -58,7 +58,7 @@ function mapStatic() {
     var y = r.set ? c[1] + (r.set === 'strong' ? 50 : 44) : r.y + 34;
     h.push('<text class="mlbl' + (major ? '' : ' minor') + '" data-rid="' + r.id + '" data-set="' + (r.set || '') + '" style="--b:' + fs + '" data-x="' + (r.set ? c[0] : r.x) + '" x="' + (r.set ? c[0] : r.x) + '" y="' + y + '" font-size="' + fs + '" text-anchor="middle">' + r.n + '</text>');
   });
-  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">The Pale Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Bitter Mere</text></g>');
+  h.push('<g pointer-events="none" font-family="Arial, sans-serif" fill="#eef6fb" stroke="#0d2230" stroke-width="3" paint-order="stroke"><text x="60" y="1075" font-size="26" font-style="italic" transform="rotate(-80 60 1075)">Halkyon Sea</text><text x="912" y="528" font-size="16" font-style="italic" text-anchor="middle">Pikra Limni</text></g>');
   return h.join('');
 }
 function roadPts() { return [[788, 800], [812, 850], [836, 885], [858, 915], [866, 938], KILN]; }

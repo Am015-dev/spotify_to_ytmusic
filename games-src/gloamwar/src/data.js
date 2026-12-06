@@ -49,8 +49,8 @@ var MINIONS = ['vael', 'marshal', 'voice'];
 // hunt tiles. v: number | 'eye' | 'die'; r: reveals; stop: blocks a step on the Ashen Road. [unverified split, see rules-notes]
 var HUNT_STD = [{ v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 0 }, { v: 0 }, { v: 1 }, { v: 1 }, { v: 1, r: 1 }, { v: 1, r: 1 }, { v: 2 }, { v: 2, r: 1 }, { v: 2, r: 1 }, { v: 3 }, { v: 3 }, { v: 3 }];
 var HUNT_SPECIAL = {   // added by event cards, enter the pool when the Lantern reaches the Ashen Road
-  dlantern: { v: -2, side: 'D', n: 'Hooded relic' }, dcloak: { v: -1, side: 'D', n: 'Ashcloth cloaks' }, drope: { v: 0, side: 'D', n: 'Knotted rope', r: 0 }, dmoss: { v: -1, side: 'D', n: 'Bitter moss' },
-  gcoil: { v: 'die', side: 'G', n: 'The coil', stop: 1 }, gcrown: { v: 'die', side: 'G', n: 'The relic calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cave maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Watchers', stop: 1, r: 1 } };
+  dlantern: { v: -2, side: 'D', n: 'Veiled reliquary' }, dcloak: { v: -1, side: 'D', n: 'Pilgrim cloaks' }, drope: { v: 0, side: 'D', n: 'Prayer rope', r: 0 }, dmoss: { v: -1, side: 'D', n: 'Bitter herbs' },
+  gcoil: { v: 'die', side: 'G', n: 'The black coil', stop: 1 }, gcrown: { v: 'die', side: 'G', n: 'The lamp calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cistern maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Court spies', stop: 1, r: 1 } };
 var ROAD_STEPS = 5;           // steps on the Ashen Road to the Kiln of Kaldur
 var VP = { city: 1, strong: 2 }, VPWIN = { G: 10, D: 4 }, TAINT_MAX = 12;
 REGIONS.forEach(function (r) { if (NAMES.regions[r.id]) r.n = NAMES.regions[r.id]; });
