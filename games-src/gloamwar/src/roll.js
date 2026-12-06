@@ -1,13 +1,23 @@
 /* Rolls you can follow (loaded after pace.js; simple play, real speed only). One thing at a time:
    - Action dice: the player taps Roll; the dice tumble 1.3 s, settle and STAY. Each of your dice lights for 0.6 s with what it
-     allows, then the tray shows them all with their uses and the rival's dice ("Gloam rolls 4"). Nothing behind changes until
-     Got it (Slow), or 3 s (Normal) / 1.2 s (Fast). Instant = the old quick tray.
+     allows, then the tray shows them all with their uses and the rival's dice ("Gloam rolls 4"), and your moves come straight
+     after (no Got it). Taps on a freshly swapped button are ignored for 400 ms (ROLL.guard). Instant = the old quick tray.
    - Battle round: attacker's dice roll, settle, each hit lifts with a tick (350 ms apart, counter 1, 2, 3); then the defender's;
      then "Dawn deals 3 · Gloam deals 1"; then losses fade one at a time (400 ms apart); then Continue. The hunt: same, one row.
-   - Rival die spends are said as "Gloam uses Troops to march on Long Fords"; a card it plays is shown face up until Continue.
+   - Rival moves are said by what they mean for you (pace.js PACE.mean); a card it plays is shown face up during its beat.
    - "What just happened?" replays the last roll with its uses. A Speed chip sits on the dice card.
    Under the fake clock (UI.fast), reduced motion or Speed Instant nothing here runs: the old paths stay. */
-var ROLL = { tt: [], last: null, stage: null, key: null, die: null, fresh: false, HOLD: { normal: 3000, fast: 1200 }, STEP: 600, TICK: 350, LOSS: 400 };
+var ROLL = { tt: [], last: null, stage: null, key: null, die: null, fresh: false, HOLD: { slow: 1300, normal: 900, fast: 500 }, STEP: 600, TICK: 350, LOSS: 400, gT: 0, gsig: {} };
+/* tap guard: a button that just appeared in the place of another (auto-advance, Skip ahead -> Continue) ignores taps for 400 ms */
+ROLL.guard = function (el, key) {
+  if (!el) return; var b = el.querySelector('.sbtns .sbtn'), sig = b ? (b.getAttribute('data-act') || '') + '|' + (b.getAttribute('data-o') || '') + '|' + b.textContent : '';
+  if (sig !== ROLL.gsig[key]) { if (sig) ROLL.gT = Date.now(); ROLL.gsig[key] = sig; }
+};
+document.addEventListener('click', function (ev) {
+  if (typeof UI === 'undefined' || UI.fast || !window.SIMPLE || !SIMPLE.active() || Date.now() - ROLL.gT >= 400) return;
+  var b = ev.target && ev.target.closest && ev.target.closest('#sdock .sbtn, #sscene .sbtn, #sdock .stdie');
+  if (b) { ev.stopPropagation(); ev.preventDefault(); }
+}, true);
 ROLL.mode = function () { return window.PACE ? PACE.mode() : 'normal'; };
 ROLL.on = function () { return !!(window.PACE && PACE.on() && !PACE.still() && ROLL.mode() !== 'instant'); };
 ROLL.sc = function () { return ROLL.mode() === 'fast' ? 0.6 : 1; };
@@ -21,7 +31,7 @@ ROLL.tick = function (n) {   // a short wooden tick per counted hit, pitch rises
 };
 ROLL.SPEEDS = [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']];
 ROLL.speedName = function () { var m = ROLL.mode(); return (ROLL.SPEEDS.filter(function (s) { return s[0] === m; })[0] || ['', m])[1]; };
-ROLL.cycle = function () { var m = ROLL.mode(), i = ROLL.SPEEDS.map(function (s) { return s[0]; }).indexOf(m), n = ROLL.SPEEDS[(i + 1) % 4][0]; PACE.setMode(n); DICE.setQuick(n === 'fast'); try { sfx('tap'); } catch (e) { } if (SIMPLE.pending === 'dice' && ROLL.stage && ROLL.stage.done) ROLL.autoGot(); render(); };
+ROLL.cycle = function () { var m = ROLL.mode(), i = ROLL.SPEEDS.map(function (s) { return s[0]; }).indexOf(m), n = ROLL.SPEEDS[(i + 1) % 4][0]; PACE.setMode(n); DICE.setQuick(n === 'fast'); try { sfx('tap'); } catch (e) { } render(); };
 // ---------------------------------------------------------------- timeline: events at fixed times; a repaint resumes from the clock
 ROLL.run = function (key, ev) {
   if (ROLL.key !== key) { ROLL.key = key; ROLL.t0 = Date.now(); ROLL.fin = false; }
@@ -63,7 +73,7 @@ function rHold(el, endAt, ev) {
   var html = b.outerHTML, wrap = b.parentNode;
   b.removeAttribute('data-primary'); b.setAttribute('data-secondary', '1'); b.className = 'sbtn sec rskip'; b.innerHTML = '<b>Skip ahead</b><span class="sml">show the result now</span>';
   b.onclick = function () { try { sfx('tap'); } catch (e) { } ROLL.finish(); };
-  ev.push({ at: endAt, f: function () { var n = wrap.querySelector('.rskip'); if (!n) return; n.outerHTML = html; var nb = wrap.querySelector('[data-act]'); if (nb) { nb.onclick = function () { SIMPLE.act(nb.getAttribute('data-act')); }; nb.classList.add('rready'); } } });
+  ev.push({ at: endAt, f: function () { var n = wrap.querySelector('.rskip'); if (!n) return; n.outerHTML = html; ROLL.gT = Date.now(); var nb = wrap.querySelector('[data-act]'); if (nb) { nb.onclick = function () { SIMPLE.act(nb.getAttribute('data-act')); }; nb.classList.add('rready'); } } });
 }
 // ---------------------------------------------------------------- battle round as a turn-by-turn scene
 ROLL.battle = function (el, k, R, sb) {
@@ -116,6 +126,7 @@ SIMPLE.scene = function () {
   if (H) { k = 'h' + G.turn + ':' + G.log.length + ':' + H.e.rolls.join(''); DICE.seen[k + '|G'] = 1; }   // the old fill paints them settled; we animate
   else if (R && R.B) { var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : SIMPLE.sb && SIMPLE.sb.to; k = 'b' + G.turn + ':' + to + ':' + (R.B.round || 0) + ':' + G.log.length; DICE.seen[k + '|D'] = DICE.seen[k + '|G'] = 1; }
   var r = _rScene();
+  if (el && el.classList.contains('on')) ROLL.guard(el, 'scene');
   if (!k || !el.classList.contains('on')) return r;
   if (H) ROLL.hunt(el, k, H); else if (SIMPLE.sb) ROLL.battle(el, k, R, SIMPLE.sb);
   return r;
@@ -136,7 +147,7 @@ actionDice = function (e) {
   var say = function (h) { x.innerHTML = h; };
   ROLL.at(t + 30, function () { say('Your dice: one action each'); });
   mine.forEach(function (f, i) { ROLL.at(step0 + i * ROLL.STEP, function () { row0.classList.add('seq'); cubes.forEach(function (c) { c.classList.remove('lit'); }); if (cubes[i]) cubes[i].classList.add('lit'); say('<b>' + DICE.word(f) + ':</b> ' + DICE.use(me, f)); ROLL.tick(i + 1); }); });
-  ROLL.at(step0 + mine.length * ROLL.STEP, function () { ROLL.labelled(tr); ROLL.stage.done = true; ROLL.autoGot(); render(); });
+  ROLL.at(step0 + mine.length * ROLL.STEP, function () { ROLL.labelled(tr); ROLL.stage.done = true; render(); ROLL.at(ROLL.HOLD[ROLL.mode()] || 600, ROLL.got); });   // then straight to your moves
   return t;
 };
 ROLL.uses = function (me, dice) {   // one chip per face: Hero ×2 · lantern, heroes
@@ -150,23 +161,23 @@ ROLL.labelled = function (tr) {
   var x = tr.querySelector('.dt-x'); if (x) x.innerHTML = me === 'D' ? 'You act first, then ' + rv + ': one die each, in turn.' : rv + ' acts first, then you: one die each, in turn.';
   tr.classList.add('labelled');
 };
-ROLL.autoGot = function () { var md = ROLL.mode(); clearTimeout(ROLL.gt); if (md === 'normal' || md === 'fast' || md === 'instant') { var t = G.turn; ROLL.gt = setTimeout(function () { if (SIMPLE.pending === 'dice' && G && G.turn === t) ROLL.got(); }, ROLL.HOLD[md] || 600); } };
-ROLL.got = function () {
+ROLL.got = function () {   // the dice stage ends: your moves (the dock's dice tray) come next
   if (SIMPLE.pending !== 'dice') return;
-  if (ROLL.stage && !ROLL.stage.done) { ROLL.clear(); ROLL.labelled(document.getElementById('dtray')); ROLL.stage.done = true; ROLL.autoGot(); render(); return; }   // first tap: show them all
+  if (ROLL.stage) ROLL.stage.done = true;
   clearTimeout(ROLL.gt); ROLL.clear(); SIMPLE.pending = null; DICE.hide(); step();
 };
 // ---------------------------------------------------------------- dock while the dice are shown; the Speed chip; replay
 var _rDock = SIMPLE.dock;
 SIMPLE.dock = function () {
-  if (SIMPLE.pending !== 'dice' || !G) return _rDock.apply(this, arguments);
+  if (SIMPLE.pending !== 'dice' || !G) { var r = _rDock.apply(this, arguments); ROLL.guard(document.getElementById('sdock'), 'dock'); return r; }
   var el = document.getElementById('sdock'); if (!el) return;
   var done = ROLL.stage && ROLL.stage.done, md = ROLL.mode();
-  el.innerHTML = '<div class="sql"><p class="sq">Your dice this turn</p></div><p class="ssub">' + (done ? (md === 'slow' ? 'Read your dice, then tap Got it.' : 'Goes on in a moment.') : 'Each die is shown with what it does.') + '</p>'
-    + '<div class="sbtns">' + (done ? '<button type="button" class="sbtn pri" data-act="gotit" data-primary="1"><b>Got it</b><span class="sml">start the turn</span></button>'
-      : '<button type="button" class="sbtn sec" data-act="gotit" data-secondary="1"><b>Show all</b><span class="sml">skip the one-by-one</span></button>') + '</div>'
+  el.innerHTML = '<div class="sql"><p class="sq">Your dice this turn</p></div><p class="ssub">' + (done ? 'Your moves are next.' : 'Each die is shown with what it does.') + '</p>'
+    + '<div class="sbtns"></div>'   // no button where your first move will appear (a tap must never land on a move)
+    + (done ? '' : '<button type="button" class="pspeed" data-act="gotit" data-secondary="1" aria-label="Skip the dice: show my moves">My moves</button>')
     + '<button type="button" class="pspeed" data-act="speed" aria-label="Game speed: ' + ROLL.speedName() + '. Tap to change">Speed: ' + ROLL.speedName() + '</button>';
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
+  ROLL.guard(el, 'dock');
 };
 var _rAct = SIMPLE.act;
 SIMPLE.act = function (a) {
@@ -194,12 +205,11 @@ var R_BASE = { marches: 'march', takes: 'take', attacks: 'attack', plays: 'play'
 var _rSent = PACE.sentence;
 PACE.sentence = function (acc) {
   var t = _rSent(acc), d = ROLL.die; if (!t || !d || d.s !== acc.side || acc.side === UI.side || !G) return t;
-  ROLL.die = null; var w = DICE.word(d.f), nm = sideName(acc.side), m = t.indexOf(nm + ' ') === 0 && t.slice(nm.length + 1).match(/^(\w+)(.*)$/);
-  return m && R_BASE[m[1]] ? nm + ' uses ' + w + ' to ' + R_BASE[m[1]] + m[2] : nm + ' uses ' + w + ': ' + t.charAt(0).toLowerCase() + t.slice(1);
+  ROLL.die = null; return t;   // no die jargon ("Gloam uses Card: ..."): the beat says what the move means (PACE.mean)
 };
 var _rBeat = PACE.beat;
 PACE.beat = function (acc) {
-  var r = _rBeat(acc); if (!r || !ROLL.on()) return r;
+  var r = _rBeat(acc); if (acc.side !== UI.side) ROLL.die = null; if (!r || !ROLL.on()) return r;
   var c = null; acc.evs.forEach(function (e) { if (e.k === 'card' && e.s !== UI.side && CARD[e.c]) c = e.c; });
   if (c && window.cardHtml) { var old = document.getElementById('rivcard'); if (old) old.remove(); var d = mk('div', '', cardHtml(c)); d.id = 'rivcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
     try { document.body.classList.add('rivcard-on'); var bn = document.getElementById('pbeat').getBoundingClientRect(), dk = document.getElementById('dock').getBoundingClientRect(), top = Math.round(bn.bottom + 10), room = (dk.top > top + 120 ? dk.top : innerHeight) - top - 10;   // between the banner and the dock, never over Continue
