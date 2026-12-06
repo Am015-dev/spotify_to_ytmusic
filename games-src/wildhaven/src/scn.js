@@ -1,6 +1,7 @@
 /* Wildhaven ?scn= scenarios (gx-scenario.js). Each builds one exact, legal engine state, then acts with REAL taps and checks the
    OUTCOME in the engine (PLAYBOOK A). Fixtures use only engine data; animals/sponsors in fixtures are real cards placed for the test. */
 (function () {
+  var sc = function (q) { return function () { var e = document.querySelector(q); if (e && e.closest('.wh-chips')) try { e.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) { } return e; }; };   // a player scrolls the building row to the card
   if (!window.GXS) return;
   // a lit choice that is already picked (wh-sel) stays lit but tapping it again is a no-op by design (select is idempotent): the glow-answers-tap check skips it
   GXS.glowSel = '.bf-tgt:not(.wh-sel),.glow:not(.wh-sel),[data-legal]:not(.wh-sel)';
@@ -36,7 +37,7 @@
   // ---- looks
   GXS.add({ id: pre('board'), name: 'Board: your zoo', ask: 'Does the zoo fill the screen?', ls: LS, when: when,
     setup: function () { go(base(5, true)); },
-    checks: [{ kind: 'visible', sel: '#wh-map svg', name: 'map' }, { kind: 'visible', sel: '.wh-act', name: 'action cards' }, { kind: 'visible', sel: '#wh-go', name: 'primary button' },
+    checks: [{ kind: 'visible', sel: '#wh-map svg', name: 'map' }, { kind: 'visible', sel: '.wh-act', name: 'action cards' }, { kind: 'visible', sel: '#dock', name: 'the one dock' }, { kind: 'fn', name: 'no dead primary button', fn: function () { var g = document.querySelector('#wh-go'); return !g.disabled || getComputedStyle(g).display === 'none' || 'disabled primary shown'; } },
       { kind: 'eq', name: 'money shown', a: function () { return GXS.num('.wh-s-money .wh-sv'); }, b: function () { return P0().money; } },
       { kind: 'fn', name: 'map is big', fn: function () { var r = document.querySelector('#wh-map svg').getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.2 || 'map ' + Math.round(r.width) + 'x' + Math.round(r.height); } }] });
   GXS.add({ id: pre('zoom'), name: 'Card: read a card big', ask: 'Can you read the whole card?', ls: LS, when: when,
@@ -63,7 +64,7 @@
   GXS.add({ id: pre('place'), name: 'Map: build an enclosure', ask: 'Pick Enclosure 2, a glowing space, Build', ls: LS, when: when,
     setup: function () { var G = base(9, true); setSlot(G, 'build', 3); WH.apply(G, { t: 'act', a: 'build', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'build Enclosure 2', snap: function () { return { n: P0().bld.length, m: P0().money }; },
-      steps: [{ sel: '[data-bld="enc2"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 }],
+      steps: [{ sel: sc('[data-bld="enc2"]'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 }],
       idle: idle,
       verify: function (b, a) { var p = P0(), nb = p.bld[p.bld.length - 1]; return (p.bld.length === b.n + 1 && nb.type === 'enc2' && nb.cells.length === 2 && p.money <= b.m - 4) || 'bld ' + p.bld.length + ' money ' + p.money; } }],
     mut: [{ name: 'hexes do not respond', js: 'document.addEventListener("click",function(e){if(e.target.closest(".wh-hex"))e.stopPropagation()},true)' }] });
@@ -88,7 +89,7 @@
   GXS.add({ id: pre('cons'), name: 'Association: support a project', ask: 'Support the project, gain conservation', ls: LS, when: when,
     setup: function () { var G = base(32); setSlot(G, 'assoc', 5); WH.DATA.animals.filter(function (a) { return a.cont.indexOf('ame') >= 0; }).slice(0, 3).forEach(function (a) { zooAdd(G, a.id); G.pl[0].appeal += a.ap; }); WH.apply(G, { t: 'act', a: 'assoc', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'support Two Americas Trust', snap: function () { return { c: P0().cons }; },
-      steps: [{ sel: function () { return [].filter.call(document.querySelectorAll('.wh-choice'), function (b) { return /Support/.test(b.textContent); })[0]; }, after: 200 },
+      steps: [{ sel: function () { var e = [].filter.call(document.querySelectorAll('.wh-choice'), function (b) { return /Support/.test(b.textContent); })[0]; if (e) try { e.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) { } return e; }, after: 200 },
         { sel: '.wh-choice', until: function () { return P0().cons > 0 || top(G).seat !== 0; }, max: 3, after: 200 }],
       idle: function () { return idle() || (window.WHP && WHP.state().ai); },
       verify: function (b, a) { return P0().cons > b.c || 'cons ' + P0().cons; } }],
@@ -127,7 +128,7 @@
   GXS.add({ id: pre('jend'), name: 'Lesson end: stars and Next', ask: 'Finish lesson 2, see the star card', ls: LS, when: function () { return when() && window.WHL; },
     setup: function () { WHL.play('l2'); },
     checks: [{ kind: 'fn', name: 'bubble on top, numbers = engine', fn: engineOk }, { kind: 'play', name: 'build the enclosure, reach the stage-end card', snap: function () { return { n: P0().bld.length }; },
-      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '[data-bld="enc3"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 600 }],
+      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: sc('[data-bld="enc3"]'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 600 }],
       idle: function () { return !!document.querySelector('#gxse:not([hidden]) .gxse-go'); },
       verify: function (b, a) { var g = document.querySelector('#gxse .gxse-go'); return (P0().bld.length === b.n + 1 && g && /next/i.test(g.textContent) && document.querySelectorAll('#gxse .gxse-stars li').length === 3) || 'card ' + (g && g.textContent); } }],
     mut: [{ name: 'lesson never ends', js: 'WHP.hooks.render.length=0' }] });
@@ -216,7 +217,7 @@
   GXS.add({ id: pre('preview'), name: 'Preview before commit', ask: 'The rail shows the cost before you build', ls: LS, when: when,
     setup: function () { var G = base(9); setSlot(G, 'build', 3); G.pl[0].money = 25; go(G); },
     checks: [{ kind: 'play', name: 'preview money left equals the result', snap: function () { return {}; },
-      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '[data-bld="enc3"]', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 250 }],
+      steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: sc('[data-bld="enc3"]'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 250 }],
       idle: idle,
       verify: function () { var t = (document.querySelector('.wh-prev') || {}).textContent || '', m = t.match(/left (\d+)/); if (!m) return 'preview ' + t; var want = +m[1]; document.querySelector('#wh-go').click(); return (P0().money === want && /Covers 3 spaces/.test(t)) || 'preview ' + want + ' money ' + P0().money; } }],
     mut: [{ name: 'build costs 1 more', js: 'var _a=WH.apply;WH.apply=function(g,m){var r=_a(g,m);if(m.t==="build"&&g===window.G)g.pl[0].money-=1;return r}' }] });

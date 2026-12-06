@@ -316,6 +316,7 @@ var WHP = (function () {
     if (!c) return '';
     if (aiWait || (top() && isAI(top().seat))) return 'ai';
     var hex = Object.keys(P.hex).length > 0;
+    if (U.handOpen) return 'hand';
     if (Object.keys(P.acts).length) return 'act';
     if (P.chips && !U.bld) return 'pick';
     if (hex && (U.bld || U.card || U.mv)) return 'place';
@@ -342,6 +343,7 @@ var WHP = (function () {
     if (key !== mapPan.key) { mapPan.key = key; mapPan.x = null; }
     var cx = f[0] + f[2] / 2;
     if (lit.length) { var a = 1e9, b = -1e9; lit.forEach(function (e) { try { var bb = e.getBBox(); a = Math.min(a, bb.x); b = Math.max(b, bb.x + bb.width); } catch (x) { } }); if (b > a) cx = (a + b) / 2; }
+    if (lit.length && b - a > vw) { s.setAttribute('viewBox', f.join(' ')); return; }   // targets wider than the zoomed view: show the whole map so every glowing hex is on screen
     var x0 = mapPan.x != null ? mapPan.x : cx - vw / 2;
     x0 = Math.max(f[0], Math.min(f[0] + f[2] - vw, x0)); mapPan.x0 = x0; mapPan.vw = vw; mapPan.f = f;
     s.setAttribute('viewBox', x0.toFixed(1) + ' ' + f[1] + ' ' + vw.toFixed(1) + ' ' + f[3]);

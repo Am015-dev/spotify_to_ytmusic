@@ -1,6 +1,7 @@
 /* Wildhaven M3 ?scn= scenarios for the journey (gx-scenario.js): map, scenario start (goal + twist), live goal progress, stage-end card,
    zoo charter, story choice, easier offer, journey-end card. Each acts with REAL taps and checks the outcome in the engine / the save. */
 (function () {
+  var sc = function (q) { return function () { var e = document.querySelector(q); if (e && e.closest('.wh-chips')) try { e.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) { } return e; }; };
   if (!window.GXS) return;
   var LS = { 'wh-speed': 'tap', 'wh-mute': '1', 'wh-words-seen': '{"all":1}' };
   var when = function () { return window.WHP && window.WHJ && WHJ.data() && window.GXC; };
@@ -47,7 +48,7 @@
     setup: function () { seed('c3', 3); WHJ.start(GXC.resolve(c('s01'), false)); },
     checks: [{ kind: 'play', name: 'keep 4, build once, progress = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
       steps: [{ sel: '#wh-hand .wh-card.wh-ok', until: function () { return top().k !== 'keep'; }, max: 6, after: 120 }, { sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 },
-        { sel: '.wh-chip.wh-ok', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 },
+        { sel: sc('.wh-chip.wh-ok'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 },
         { sel: '#wh-go', skip: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, until: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, max: 14, after: 150 }],
       idle: function () { return WHP.idle() && top().seat === 0 && top().k === 'turn'; },
       verify: function (b) { var r = WH_SCEN.goal(G, 's01'), t = document.querySelector('#wh-goal .wh-gp').textContent; return (r.m.builds > b.b && t === r.progressText && t.indexOf('buildings ' + r.m.builds + ' of 7') === 0) || 'builds ' + r.m.builds + ' text ' + t; } }],
