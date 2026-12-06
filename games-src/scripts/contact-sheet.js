@@ -57,6 +57,6 @@ const AUDIT = function (MINPX) {
   }
   await b.close(); fs.writeFileSync(path.join(OUT, `${slug}-${mode}${SIZE ? '-' + SIZE : ''}-flags.txt`), flags.join('\n') || 'no flags');
   const py = `from PIL import Image,ImageDraw\nimport glob,os\nd=${JSON.stringify(dir)}\nfs=sorted(glob.glob(d+'/*.png'))\nW,H=(${VP.width},${VP.height})\ncols=7 if ${mob ? 'True' : 'False'} else 3;sc=.42 if ${mob ? 'True' : 'False'} else .3\ntw,th=int(W*sc),int(H*sc);rows=(len(fs)+cols-1)//cols\nS=Image.new('RGB',(cols*(tw+4)+4,rows*(th+16)+4),(20,19,17));dr=ImageDraw.Draw(S)\nfor i,f in enumerate(fs):\n x=4+(i%cols)*(tw+4);y=4+(i//cols)*(th+16);S.paste(Image.open(f).convert('RGB').resize((tw,th)),(x,y+14));dr.text((x,y+1),os.path.basename(f)[:-4][:26],fill=(236,231,223))\nS.save(${JSON.stringify(path.join(OUT, `${slug}-${mode}${SIZE ? "-" + SIZE : ""}-sheet.jpg`))},quality=80)`;
-  cp.execFileSync('python3', ['-c', py]); console.log(`${slug} ${mode}: ${shots.length} cells -> ${OUT}/${slug}-${mode}-sheet.jpg ; flags: ${flags.length} ; tiny: ${T} ; lowcontrast: ${L} ; clipped/offscreen: ${H}`);
+  cp.execFileSync('python3', ['-c', py]); console.log(`${slug} ${mode}: ${shots.length} cells -> ${OUT}/${slug}-${mode}${SIZE ? "-" + SIZE : ""}-sheet.jpg ; flags: ${flags.length} ; tiny: ${T} ; lowcontrast: ${L} ; clipped/offscreen: ${H}`);
   if (strict && (T || L || H)) process.exit(1);
 })();

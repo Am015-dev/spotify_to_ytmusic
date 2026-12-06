@@ -473,6 +473,10 @@ body.wh-motion .wh-visitor{transition:none}
 #wh-rail{display:none}
 @media (min-width:1000px) and (orientation:landscape),(min-width:1200px){
   #wh-map:has(#wh-lgoal){padding-top:54px}
+  .wh-mapsvg text{font-size:17px}
+  .wh-choice span,.wh-choice b{font-size:16px}
+  .wh-card .wh-more,.wh-card button:not(.wh-cinfo){font-size:16px}
+  .wh-card .wh-ctext{font-size:16px}
   .wh-chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .wh-chip{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:0 0 8px;border-radius:14px;border:3px solid #8a7a52;background:#fffaf0;overflow:hidden;text-align:center;min-height:0}
   .wh-chip img{width:100%;height:84px;border-radius:0;object-fit:cover;background:#cfe0b4;grid-row:auto}
@@ -505,13 +509,15 @@ body.wh-motion .wh-visitor{transition:none}
   body.wh-lgon .gx-bar h1,body.wh-lgon #barstat{display:none}
   .gx-bar #wh-lgoal{position:static;transform:none;width:auto;flex:1 1 auto;min-width:0;min-height:40px;margin:0;padding:3px 10px;box-shadow:none;border-width:1px;gap:8px}
   .gx-bar #wh-lgoal .wh-lgtx{flex-direction:column;align-items:flex-start;gap:0}
-  .gx-bar #wh-lgoal .wh-lgtx small{font-size:12px;line-height:1.1}
+  .gx-bar #wh-lgoal .wh-lgtx small{font-size:13px;line-height:1.1}
   .gx-bar #wh-lgoal .wh-lgtx b{font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .gx-bar #wh-lgoal .wh-lgbar i{width:10px;height:10px}
   .gx-bar{overflow:visible}
   /* HUD: one slim row (icon + number), Hand + Zoo buttons, the break meter as a thin line under it */
   #wh-left{overflow:visible;background:linear-gradient(#1f3a2b,#183024);box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:3}
-  .wh-hud{position:relative;flex-wrap:nowrap;align-items:center;gap:6px;padding:2px 8px 6px}
+  .wh-hud{position:relative;flex-wrap:nowrap;align-items:center;gap:6px;padding:1px 8px 5px}
+  .wh-cgrp b::after{content:' \203A'}
+  .wh-cback{flex-basis:84px!important;background:#efe6cc!important}
   .wh-hs{flex:0 1 auto;min-height:40px;padding:2px 10px 2px 4px;border-radius:999px;box-shadow:none;border-width:1px;gap:4px}
   .wh-hsi{width:28px;height:28px;flex-basis:28px}
   .wh-hs .wh-sv{font-size:20px}
@@ -550,7 +556,7 @@ body.wh-motion .wh-visitor{transition:none}
   body[data-ph="act"] #wh-go{flex:1 1 200px}body[data-ph="act"] #wh-alt{flex:1 1 120px}
   .wh-chip img{height:56px!important}
   .wh-chn{font-size:14px!important}.wh-chc .wh-ic{width:18px;height:18px;flex-basis:18px}
-  .wh-hs{flex:1 1 0!important;min-width:0;max-width:86px}.wh-handtog,.wh-sheetbtn{flex:none}
+  .wh-hs{flex:1 1 0!important;min-width:0;max-width:78px}.wh-handtog,.wh-sheetbtn{flex:none}
   #wh-sheetbtn{margin-left:0}
   .wh-card.wh-dockc{display:flex;flex-direction:column;height:var(--cardh)!important}
   .wh-dockc .wh-ctop{flex:none;min-height:34px;padding:3px 5px}

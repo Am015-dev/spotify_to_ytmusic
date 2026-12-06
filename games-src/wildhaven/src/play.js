@@ -290,7 +290,14 @@ var WHP = (function () {
     }
     if (P.choices.length) {
       var cl = el('div', 'wh-choices');
-      P.choices.forEach(function (x, i) { var b = el('button', 'wh-choice'); b.type = 'button'; b.setAttribute('data-choice', i); b.appendChild(el('b', '', x.label)); if (x.sub) b.appendChild(el('span', '', x.sub)); b.onclick = x.fn; cl.appendChild(b); });
+      // phone, more than 6 options: pick the kind first (Partner zoo / University / ...), then one of its options (max 6 targets a step)
+      var grp = {}, order = []; P.choices.forEach(function (x, i) { var k = x.label.indexOf(':') > 0 ? x.label.split(':')[0] : x.label; if (!grp[k]) { grp[k] = []; order.push(k); } grp[k].push(i); });
+      var grouped = c && P.choices.length > 6 && order.length < P.choices.length && order.length <= 6;
+      if (grouped && U.grp && !grp[U.grp]) U.grp = null;
+      var mk = function (x, i) { var b = el('button', 'wh-choice'); b.type = 'button'; b.setAttribute('data-choice', i); b.appendChild(el('b', '', x.label)); if (x.sub) b.appendChild(el('span', '', x.sub)); b.onclick = x.fn; cl.appendChild(b); };
+      if (!grouped) P.choices.forEach(mk);
+      else if (U.grp) { grp[U.grp].slice(0, 5).forEach(function (i) { mk(P.choices[i], i); }); var bk = el('button', 'wh-choice wh-cback'); bk.type = 'button'; bk.appendChild(el('b', '', 'Back')); bk.appendChild(el('span', '', 'Other tasks')); bk.onclick = function () { U.grp = null; sfx('tap'); render(); }; cl.insertBefore(bk, cl.firstChild); }
+      else order.forEach(function (k) { var ix = grp[k]; if (ix.length === 1) return mk(P.choices[ix[0]], ix[0]); var b = el('button', 'wh-choice wh-cgrp'); b.type = 'button'; b.setAttribute('data-group', k); b.appendChild(el('b', '', k)); b.appendChild(el('span', '', ix.length + ' choices')); b.onclick = function () { U.grp = k; sfx('select'); render(); }; cl.appendChild(b); });
       ctl.appendChild(cl);
     }
     var go = $('#wh-go'); go.className = 'wh-primary' + (P.primary ? ' wh-pulse' : ''); go.setAttribute('data-gx-primary', '');

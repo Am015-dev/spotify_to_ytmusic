@@ -90,7 +90,7 @@ var WHR = (function () {
   function fitText(card, tb, id) {
     var run = function () {
       if (!tb.isConnected) return;
-      var F = innerWidth >= 1000 ? 14 : 12;   /* smallest card text: 12 px phone, 14 px PC; below that the face shows the ability word + More */
+      var F = innerWidth >= 1000 ? 16 : 12;   /* smallest card text: 12 px phone, 16 px PC; below that the face shows the ability word + More */
       var max = parseFloat(getComputedStyle(tb).fontSize) || F, size = Math.max(max, F), tries = 0;
       tb.style.fontSize = size + 'px';
       if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;

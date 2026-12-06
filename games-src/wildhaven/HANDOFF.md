@@ -123,3 +123,25 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - Sound: thud, pop, cheer, step, chirp; gentle ambient bird chirps every 4-9 s in a game (off on the title, muted with everything in Menu).
 - Weak / next: wh-end, wh-score and wh-solo fixtures still put animals in the zoo without enclosures (results are right, the map is not);
   card face text on phone is 12-13 px (zoom shows it big); PC map keeps its hex aspect (side margins show the map backdrop).
+
+## IPHONE1 (6 Dec 2026): map-first phone screen, one dock, one coach
+- Owner on the live feel1 build: "shit quality, not a PC/phone game" (proof/owner/phone-iphone-lesson1.png). Redesign, rules untouched.
+- Phone (`narrow()`): `#wh` = HUD row + map only. play.js moves `#wh-acts` and `#wh-hand` INTO the dock (`#wh-dock`); `body[data-ph]`
+  = act | pick | place | hand | choice | ai | other (`phase()`) and CSS shows only that step: act = the 5 action cards (selected lifts,
+  primary appears only after a pick), pick = building picture cards in a scrolling row, place = slim bar (action chip, prompt, Back,
+  primary with the gain on it as `.wh-gosub`), hand = compact dock cards (`card(...,{dock:true})`: no rules text, size/rock/water as
+  icons, i button reads it). Hand button (`#wh-handtog`, card icon + count) and Zoo button sit in the HUD row; break meter = 4 px line.
+- Disabled primary is never shown (`.wh-primary:disabled{display:none}`); step rail dropped. Action chip = `lastAct` (set in act()).
+- Map: `fitMap()` zooms the hex SVG to fill the map box height and centres on the lit hexes (whole map when they spread wider);
+  drag pans (`panOn`, a drag cancels the click), round button `#wh-mapwhole` toggles the whole map.
+- Lessons: goal banner = one line 'Lesson N' + short goal (`short` field, l1-l5) + 3 pips; on phone it lives in the top bar
+  (`body.wh-lgon` hides title/barstat), on PC on the map with the map padded below it. Cheer flashes over the banner
+  (`#wh-cheer.wh-cheer-in`), the coach hides while it shows; coach lines l1-l5 <= 8 words; no portrait, no voice line.
+  Word tips never during lessons/AI/coach; phone tip sits under the HUD, PC tip above the hand row.
+- Safe areas: the phone `.gx-bar{padding}` override had wiped the shell's top inset; now `calc(2px + var(--sat,env(...)))`.
+  Dock bottom = sab - 14 px (home indicator room, no dead band).
+- Art: action cards = owner's painted woodland set (architect, historian, postal pigeon, king; bard stays) in assets.json/ART-MAP.
+- Tests: `node tests/iphone-test.js --sat 59 --sab 34 [--size WxH] [--pc] [--shots dir] [--only l1,game]` measures every step.
+  `scripts/contact-sheet.js` got `--sat/--sab/--size`.
+- Weak / next: the association task list (9 options) and the 8-card keep are > 6 tap targets (rule-given choices, scrolling rows);
+  375x667 map share is 45-53 %; a grouped association picker (category first) would cut that step to 4.
