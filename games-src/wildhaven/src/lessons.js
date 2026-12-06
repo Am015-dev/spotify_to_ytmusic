@@ -141,7 +141,7 @@ var WHL = (function () {
       ] }
   ];
   function best() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  function saveBest(id, n) { var b = best(); if (!(b[id] >= n)) b[id] = n; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { } }
+  function saveBest(id, n) { var b = best(); if (!(b[id] >= n)) b[id] = n; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { } try { if (window.WHJ && WHJ.sync && !WHL.onDone) WHJ.sync(); } catch (e) { } }
   function idx(id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return -1; }
   var lesDisp = null, doneT = 0, restart = false, curO = null;
   // feature reveal: lessons 1-3 use only Animals and Build; Cards opens in lesson 4, Association in 5, Sponsors in 6
@@ -180,7 +180,7 @@ var WHL = (function () {
       GXSE.start({ kicker: 'Lesson ' + (idx(l.id) + 1) + ' of ' + L.length, title: l.title, goal: l.goal, notes: [], stars: GXSE.rows(l.stars, []), progress: prog(idx(l.id)), theme: { acc: '#e0a93b' }, art: WHART.url('ui-map'), onPlay: function () { WHP.render(); }, onBack: function () { WHL.quit(); WHP.title(); } });
     }
   }
-  function prog(i) { var b = best(); return { label: 'Lessons', i: i, nodes: L.map(function (x, k) { return { label: String(k + 1), stars: b[x.id] || 0, state: k === i ? 'cur' : b[x.id] ? 'done' : 'open' }; }) }; }
+  function prog(i) { var b = best(); return { label: 'Lesson ' + (i + 1) + ' of ' + L.length, window: L.length, i: i, nodes: L.map(function (x, k) { return { label: String(k + 1), stars: b[x.id] || 0, state: k === i ? 'cur' : b[x.id] ? 'done' : 'open' }; }) }; }
   function finish(timeUp) {
     if (!cur || ended) return; ended = true;
     var G = WHP.game(), l = cur, i = idx(l.id), got = l.got(G), won = got[0] && !timeUp, n = got.filter(Boolean).length;
@@ -197,7 +197,7 @@ var WHL = (function () {
     var ids = L.map(function (x) { return x.id; });
     GXSE.result({ won: won, noun: 'Lesson', kicker: 'Lesson ' + (i + 1), title: won ? l.title + ': done' : 'Not yet', stars: GXSE.rows(l.stars, won ? got : [false, false, false]), progress: prog(i),
       next: GXSE.next(ids, i, function () { return true; }), hint: won ? '' : 'Build big enough first, then fill it with Animals.',
-      onNext: function () { if (i + 1 < L.length) play(L[i + 1].id); else WHP.newGame({}); }, onReplay: function () { play(l.id); }, onRetry: function () { play(l.id); }, onMap: function () { WHP.title(); } });
+      onNext: function () { if (i + 1 < L.length) play(L[i + 1].id); else WHP.newGame({}); }, onReplay: function () { play(l.id); }, onRetry: function () { play(l.id); }, onMap: function () { if (window.WHJ && WHJ.open) { WHJ.sync(); WHJ.open(); } else WHP.title(); } });
   }
   // ---------------------------------------------------------------- coach bubble next to its target
   function target() {

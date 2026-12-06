@@ -299,8 +299,9 @@ var WHR = (function () {
     if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
     (P.only || p.hand).forEach(function (id) {
       var c = card(id, { G: G, seat: seat, tag: 'button', dock: P.dock }); c.type = 'button';
-      if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
-      if (P.kept && P.kept.indexOf(id) >= 0) c.classList.add('wh-kept');
+      var kp = P.kept && P.kept.indexOf(id) >= 0;
+      if (lit[id] && !kp) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
+      if (kp) c.classList.add(P.pickDrop ? 'wh-dropk' : 'wh-kept');
       if (P.selCard === id) c.classList.add('wh-sel');
       if (P.dimOthers && !lit[id]) c.classList.add('wh-dim');
       c.setAttribute('data-hand', id);
