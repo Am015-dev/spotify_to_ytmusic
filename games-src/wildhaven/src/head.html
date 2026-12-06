@@ -241,7 +241,7 @@ svg{display:block}
   .wh-actrow{width:100%}
   .wh-act{flex:1;width:auto}
   .wh-astr{width:28px;height:28px;font-size:16px;left:4px;top:4px}
-  .wh-aname{font-size:13px;padding:4px 1px;letter-spacing:-.2px}
+  .wh-aname{font-size:13px;padding:4px 1px;letter-spacing:-.3px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;line-height:1.1}
   .wh-aup{font-size:12px}
   .wh-steps li{font-size:12px;padding:3px 1px}
   .wh-pline{font-size:16px}
@@ -282,6 +282,7 @@ svg{display:block}
 .wh-jpt-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .gxc-pt .wh-jpt{width:100%!important;height:100%!important}
 /* scenic backdrops for the story scene, the twist/rival card and the stage cards (a light shade keeps the parchment readable) */
+.gxc{background:linear-gradient(rgba(10,14,10,.35),rgba(10,14,10,.6)),url(media/bg-start.webp) center/cover,#1f3a2b}
 .gxc.gxc-scene-on{background:linear-gradient(rgba(10,14,10,.25),rgba(10,14,10,.55)),url(media/bg-scene.webp) center/cover,#1f3a2b}
 .gxc.gxc-boss-on{background:linear-gradient(rgba(10,14,10,.25),rgba(10,14,10,.55)),url(media/bg-twist.webp) center/cover,#1f3a2b}
 #gxse{background:linear-gradient(rgba(8,10,8,.35),rgba(8,10,8,.62)),var(--gxse-art,none) center/cover,#0b0912}
@@ -289,8 +290,8 @@ svg{display:block}
 #wh-map{position:relative;overflow:hidden}
 .wh-fly{box-shadow:0 10px 24px rgba(0,0,0,.45);border-radius:10px}
 .wh-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,236,170,.55) 50%,transparent 70%);z-index:5}
-body.wh-nohand .wh-emptyhand{padding:6px 10px;font-size:13px}
-@media (max-width:719px),(max-width:999px) and (orientation:portrait){body.wh-nohand:not(.wh-many) #wh{grid-template-rows:auto minmax(0,1fr) 96px 34px}body.wh-nohand #wh-hand{overflow:hidden}}
+body.wh-nohand .wh-emptyhand{padding:6px 10px}
+@media (max-width:719px),(max-width:999px) and (orientation:portrait){body.wh-nohand:not(.wh-many) #wh{grid-template-rows:auto minmax(0,1fr) 96px 34px}body.wh-nohand #wh-hand{overflow:hidden}body.wh-nohand .wh-emptyhand{font-size:13px}}
 .wh-jwin h3{margin:0 50px 6px 0;font-size:22px}
 .wh-jx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:24px;line-height:1;cursor:pointer}
 .wh-jbank{font-size:16px;font-weight:700;margin:4px 0}

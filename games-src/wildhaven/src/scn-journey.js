@@ -91,7 +91,7 @@
         verify: function () { var list = WHJ.data().chapters, i = -1, nx; list.forEach(function (x, k) { if (x.id === 's01') i = k; }); nx = list[i + 1];
           var r = nx ? (GXC.progress().ch[nx.id] || {}) : {}, sc = document.querySelector('.gxc:not([hidden]) .gxc-scene'), se = document.querySelector('#gxse:not([hidden])');
           return (!!nx && r.tries >= 1 && ((sc && GXS.vis(sc)) || (se && se.textContent.indexOf(nx.title) >= 0))) || 'next ' + (nx && nx.id) + ' tries ' + r.tries; } }],
-    mut: [{ name: 'finish never reported', js: 'GXC.finish=function(){return Promise.resolve()}' },
+    mut: [{ name: 'save loses the result', js: 'GXC.progress=function(){return {ch:{}}}' },
       { name: 'Next button does nothing', js: "addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#gxse [data-se=\"next\"]');if(b){e.stopImmediatePropagation();e.preventDefault();}},true)" }] });
 
   GXS.add({ id: 'wh-jshop', name: 'Zoo charter: buy a perk with stars', ask: 'Can you buy Small loan and see what it changes?', ls: LS, when: when,
