@@ -1,5 +1,6 @@
 // Dice pacing acceptance at REAL speed, Speed = Slow (plays as the Dawn, taps the lit primary after READ ms, never Skip):
-//  roll never automatic (2.5 s at "Roll dice" without a tap: no dice); settled action dice stay >= 2.0 s without a tap;
+//  roll never automatic (2.5 s at "Roll dice" without a tap: no dice); after the dice your move choice waits >= 2.5 s without a tap
+//  (FUN-REVIEW-R1 #1/#7: no Got it any more, and no move is ever played for you);
 //  battle/hunt hit counter climbs one per >= 330 ms; losses fall one per >= 380 ms; no two unrelated state changes < 800 ms;
 //  beat banners >= 1.2 s. Then the fake clock (?fast=1): no dice stage, no waits, 3 turns in < 25 s.
 // node tools/dice-pace-test.js [W] [H] [maxSeconds]  -> JSON; exit 1 on a failure
@@ -25,16 +26,16 @@ const primary = () => [...document.querySelectorAll('[data-primary]')].find(e =>
   const res = { size: W + 'x' + H, rollHolds: 0, diceHolds: 0, ticks: 0, losses: 0, minTickGap: null, minLossGap: null, fastPairs: 0, minBanner: null, fails: [], errors: errs };
   const tEnd = Date.now() + MAXS * 1000; let visK = null, visT = 0, rollSeen = '', diceSeen = '';
   while (Date.now() < tEnd) {
-    const st = await p.evaluate(() => ({ pend: SIMPLE.pending, done: !!(ROLL.stage && ROLL.stage.done), turn: G.turn, win: !!G.win, ticks: __dt.tick.length, loss: __dt.loss.length, n: __dt.ch.length, last: DICE.last ? DICE.last.t0 : 0 }));
+    const st = await p.evaluate(() => ({ pend: SIMPLE.pending, done: !!(ROLL.stage && ROLL.stage.done), choice: !SIMPLE.pending && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold && !!(SIMPLE.cur && SIMPLE.cur.opts), turn: G.turn, win: !!G.win, ticks: __dt.tick.length, loss: __dt.loss.length, n: __dt.ch.length, last: DICE.last ? DICE.last.t0 : 0 }));
     if (st.win) break;
     if (st.turn >= 4 && st.loss >= 2 && st.ticks >= 3 && res.rollHolds >= 2 && res.diceHolds >= 2) break;
     if (st.pend === 'roll' && rollSeen !== 't' + st.turn && res.rollHolds < 3) {   // never automatic
       rollSeen = 't' + st.turn; await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ pend: SIMPLE.pending, last: DICE.last ? DICE.last.t0 : 0 }));
       res.rollHolds++; if (s2.pend !== 'roll' || s2.last !== st.last) res.fails.push('dice rolled without a tap on turn ' + st.turn); continue;
     }
-    if (st.pend === 'dice' && st.done && diceSeen !== 't' + st.turn && res.diceHolds < 3) {   // settled dice stay until Got it
-      diceSeen = 't' + st.turn; await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ pend: SIMPLE.pending, on: document.getElementById('dtray').classList.contains('on'), n: __dt.ch.length }));
-      res.diceHolds++; if (s2.pend !== 'dice' || !s2.on || s2.n !== st.n) res.fails.push('dice left or game moved without a tap on turn ' + st.turn); continue;
+    if (st.choice && diceSeen !== 't' + st.turn && res.diceHolds < 3) {   // the first move choice after the dice waits for a tap
+      diceSeen = 't' + st.turn; await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ choice: !!(SIMPLE.cur && SIMPLE.cur.opts), n: __dt.ch.length }));
+      res.diceHolds++; if (!s2.choice || s2.n !== st.n) res.fails.push('a move was played without a tap on turn ' + st.turn); continue;
     }
     const pr = await p.evaluate(f => { const e = eval(f)(); return e ? (e.getAttribute('data-act') || 'o') + e.textContent.trim().slice(0, 20) : null; }, "(" + primary.toString() + ")").catch(() => null);
     if (pr) {
