@@ -199,7 +199,7 @@ var WHR = (function () {
         /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
         var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
         an.slice(0, 3).forEach(function (aid, j) {
-          var u = WHART.card(aid), R = big ? 16 : 13, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
+          var u = WHART.card(aid), R = big ? 20 : 16, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
           var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
           a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
           var bod = sv('g', { class: 'wh-abody' });
@@ -218,7 +218,7 @@ var WHR = (function () {
           else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
           g.appendChild(pic);
         } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
-        if (enc) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
+        if (enc && !b.occ) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
       }
       s.appendChild(g);
     });
@@ -298,7 +298,7 @@ var WHR = (function () {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);
     if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
-    (P.only || p.hand).forEach(function (id) {
+    (P.only || p.hand.slice().sort(function (x, y) { return (lit[y] ? 1 : 0) - (lit[x] ? 1 : 0); })).forEach(function (id) {   // playable cards first
       var c = card(id, { G: G, seat: seat, tag: 'button', dock: P.dock }); c.type = 'button';
       var kp = P.kept && P.kept.indexOf(id) >= 0;
       if (lit[id] && !kp) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
