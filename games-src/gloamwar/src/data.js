@@ -27,11 +27,11 @@ var SETUP = {
 var REINF = { df: [2, 3, 3], gr: [2, 4, 0], au: [6, 4, 3], hl: [6, 4, 3], va: [6, 4, 3], cv: [6, 5, 0], pt: [8, 4, 4], sh: [10, 3, 0] };
 // action dice faces: C character, A army, M muster, X muster/army, E event, W will of the dawn, Y the Gaze (eye)
 var FACES = { D: ['C', 'C', 'M', 'X', 'E', 'W'], G: ['C', 'A', 'M', 'X', 'E', 'Y'] };
-var FACE_NAME = { C: 'Character', A: 'Army', M: 'Muster', X: 'Muster or Army', E: 'Event', W: 'Will of the Empire', Y: 'Watch' };
+var FACE_NAME = { C: NAMES.dice.C, A: NAMES.dice.A, M: NAMES.dice.M, X: NAMES.dice.X, E: NAMES.dice.E, W: NAMES.dice.W, Y: NAMES.dice.Y };   // player text: the word printed on the die (names.js)
 var DICE0 = { D: 4, G: 7 }, DICEMAX = { D: 6, G: 10 };
 // the Lantern and its bearers and the other characters. lv = level (moves / hunt absorb), ld = leadership. Abilities are our own.
 var CHARS = {
-  orrin: { n: 'Kosmas the Lamplighter', short: 'Kosmas', lv: 3, ld: 1, nat: null, start: 'F', icon: 'staff', guide: 'After you play a card with an Event die, draw a card of the same deck type.', out: 'Adds +1 die in a battle where he stands (max 5).' },
+  orrin: { n: 'Kosmas the Lamplighter', short: 'Kosmas', lv: 3, ld: 1, nat: null, start: 'F', icon: 'staff', guide: 'After you play a card with a Decree die, draw a card of the same deck type.', out: 'Adds +1 die in a battle where he stands (max 5).' },
   kestrel: { n: 'Zoe the Ranger', short: 'Zoe', lv: 3, ld: 1, nat: null, start: 'F', icon: 'bow', guide: 'Numbered watch tiles with a reveal mark do not reveal the Relic.', out: 'Adds +1 die in a battle where she stands. Can be crowned.' },
   darian: { n: 'Leon of the Golden City', short: 'Leon', lv: 2, ld: 1, nat: 'au', start: 'F', icon: 'sword', guide: 'If a hunt deals 2 or more corruption, reduce it by 1 once per turn.', out: 'Battles he joins in Golden City or Thrakans: one extra strategos re-roll.' },
   sylwen: { n: 'Theodora the Warden', short: 'Theodora', lv: 2, ld: 1, nat: 'gr', start: 'F', icon: 'oak', guide: 'Lamp Wraiths in the Relic\'s region give no hunt re-roll.', out: 'First battle round: one of her army\'s misses becomes a hit.' },
@@ -43,7 +43,7 @@ var CHARS = {
   wretch: { n: 'The Hollow Wretch', short: 'Wretch', lv: 0, ld: 0, nat: null, start: 'out', icon: 'ghost', guide: 'Guides only when no companions remain. Once per turn: reveal the Relic to cut a hunt by 1.', out: '' },
   vael: { n: 'Hierax the Lamp Hierophant', short: 'Hierax', lv: 0, ld: 1, nat: 'cv', start: 'out', side: 'G', icon: 'pointy', out: 'Never leaves Pyrgion. Dark Lamp Cult skutatoi there fight as cataphracts. One more action die.', die: 'G' },
   marshal: { n: 'The Wraith-Marshal', short: 'Marshal', lv: 99, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'wraith', out: 'Flies like a Lamp Wraith. After a battle where you played a combat card, draw a card. One more action die.', die: 'G' },
-  voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3 and ignores armies when alone. Once per turn: turn a Muster die into an Army die. One more action die.', die: 'G' } };
+  voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3 and ignores armies when alone. Once per turn: turn a Levy die into a March die. One more action die.', die: 'G' } };
 var COMPANIONS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'pell', 'hobb'];
 var MINIONS = ['vael', 'marshal', 'voice'];
 // hunt tiles. v: number | 'eye' | 'die'; r: reveals; stop: blocks a step on the Ashen Road. [unverified split, see rules-notes]

@@ -113,10 +113,10 @@ function playEvents(evs, byAI) {
       case 'recruit': MV.flash(e.rid); floatAt(e.rid, '+troops', NATIONS[e.nat].side === 'G' ? 'g' : 'd'); said = said || NATIONS[e.nat].short + ' musters at ' + rn(e.rid); wait = Math.max(wait, 500); break;
       case 'pol': said = said || NATIONS[e.n].n + ': ' + polText(G, e.n); wait = Math.max(wait, 600); break;
       case 'company': MV.flash(e.rid); break;
-      case 'death': toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G'); wait = Math.max(wait, 1000); break;
+      case 'death': if (!(UI.mode === 'camp' && !UI.fast && window.CAMPAIGN && CAMPAIGN.cast && CAMPAIGN.cast[e.c])) toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G');   // in a chapter the cast's fall bubble (story.js) tells it wait = Math.max(wait, 1000); break;
       case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Night Court' : 'Empire') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Lamp Wraith flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
-      case 'road': toast('The Relic reaches the Unlit Road', false); break;
+      case 'road': toast('The Relic reaches the Furnace Road', false); break;
       case 'roll': said = 'New dice rolled'; UI.rolled = true; wait = Math.max(wait, actionDice(e) + 500); break;
     }
   });
@@ -289,7 +289,7 @@ function companyUI(ms, hl, acts) {
   decl.forEach(function (m) { hl.regions.push(m.to); });
   UI.tap = function (kind, rid) { var m = decl.filter(function (x) { return x.to === rid; })[0]; if (m) { if (!tutOk({ type: 'tap', what: 'declare', rid: rid })) return; apply(m); return true; } };
   acts.push({ t: 'Keep hidden', s: 'move it later with a die', cls: 'pri', key: 'cdone', f: function () { apply({ t: 'cdone' }); } });
-  ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Unlit Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
+  ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Furnace Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
   ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: 'New guide: ' + CHARS[m.c].short, s: CHARS[m.c].short + ' leads the Relic', key: 'guide', f: function () { apply(m); } }); });
   var gm = ms.some(function (m) { return m.t === 'guide'; });
   return decl.length ? 'Tap a glowing region to place the Relic, or keep it hidden' : gm ? 'Your Relic starts hidden. Keep it hidden, or pick a new guide?' : 'Your Relic stays hidden. Tap Keep hidden to go on';
@@ -351,7 +351,7 @@ function actUI(ms, hl, acts) {
     if (a === 'card') { if (seen.card) return; seen.card = 1; acts.push({ t: 'Play a card', s: dms.filter(function (x) { return x.a === 'card'; }).length + ' cards can be played', key: 'card', f: function () { openCards(); } }); return; }
     if (seen[a]) return; seen[a] = 1;
     var lab = ACT_LABEL[a] || [a, '']; var sub = lab[1];
-    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Unlit Road' : 'Watch risk ' + Math.round(riskOfMove(G) * 100) + '%';
+    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Furnace Road' : 'Watch risk ' + Math.round(riskOfMove(G) * 100) + '%';
     if ((a === 'attack' || a === 'lattack' || a === 'sortie') && window.ADV) { var ba = ADV.bestAttack(dms.filter(function (y) { return y.a === a; })); if (ba) sub = rn(ba.to) + ' · win ' + ba.p + '%'; }
     var x = { t: lab[0], s: sub, key: a, cls: a === 'cmove' || a === 'chide' ? 'pri' : '', f: null };
     if (a === 'attack' || a === 'lattack' || a === 'lmove' || a === 'sortie') { var cnt = dms.filter(function (y) { return y.a === a; }); x.f = function () { if (cnt.length === 1) apply(cnt[0]); else { UI.src = { kind: 'attackFrom', a: a }; render(); } }; }
@@ -519,7 +519,7 @@ function showResult() {
   sfx(won ? 'win' : 'lose');
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
-  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'lantern' : 'leader'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
+  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
   $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = [[G.turn, G.turn === 1 ? 'turn' : 'turns'], [(G.stats['w' + me] || 0) + '/' + G.stats.battles, 'battles won'], [G.stats['c' + me] || 0, 'cards played'], [G.stats['k' + me] || 0, 'cities taken']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');

@@ -12,8 +12,8 @@ var S_WHY = { cmove: 'The relic reaching the Furnace wins the war.', chide: 'A h
   recruit: 'More troops win more battles.', minion: 'Every champion gives you one more die.', hero: 'Every champion gives you one more die.', card: 'Cards bend the rules once.',
   draw: 'More cards, more options next turn.', csep: 'A hero at home wakes his nation.', charmove: 'Heroes lead armies and wake nations.', lamp: 'The Lamp turns a die into the one you need.',
   pass: 'Let the rival spend dice first.', skip: 'Nothing useful for this die now.', hunt: 'More Watch dice find the relic more often, but leave fewer for war.',
-  taint: 'Corruption 12 loses the game.', absorb: 'A hero can take the blow instead of the relic.', cdone: 'Hidden, the relic walks without being seen.', road: 'From the Unlit Road the relic climbs to the Furnace.',
-  declare: 'Resting in a friendly city heals 1 corruption.', bcard: 'A combat card changes this round only.', cont: 'Fight on while you are stronger.', cease: 'Stop before you lose more troops.',
+  taint: 'Corruption 12 loses the game.', absorb: 'A hero can take the blow instead of the relic.', cdone: 'Hidden, the relic walks without being seen.', road: 'From the Furnace Road the relic climbs to the Furnace.',
+  declare: 'Banking puts the hidden relic on the map; in a friendly city it heals 1 corruption.', bcard: 'A combat card changes this round only.', cont: 'Fight on while you are stronger.', cease: 'Stop before you lose more troops.',
   field: 'In the field both sides roll.', walls: 'Behind walls the enemy hits less often.', stand: 'Standing keeps the region.', retreat: 'Retreat saves the army.' };
 function sJ(m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return JSON.stringify(c); }
 function sEq(a, b) { return !!a && !!b && sJ(a) === sJ(b); }
@@ -58,6 +58,7 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
 };
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
+  if (G.scn && G.scn.calm && G.scn.side === s) { var cm = ms.filter(function (m) { var c = sCat(m); return !(m.t === 'die' && (c === 'attack' || c === 'march' || c === 'rally')); }); if (cm.length) ms = cm; }   // chapter 1 teaches only the Relic and the hunt: army and levy uses wait for chapter 2
   if (SIMPLE.dieF) { var fm = ms.filter(function (m) { return m.t === 'die' && G.dice[s][m.i] === SIMPLE.dieF; }); if (fm.length) ms = fm; else SIMPLE.dieF = null; }   // a tapped die: only its own uses
   ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
@@ -74,16 +75,24 @@ SIMPLE.actOpts = function (ms) {
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
   return out;
 };
+// a march that puts a 2+ unit Dawn army beside a Gloam city/stronghold makes the rival keep a hunt die home
+function sThreat(s, v) {
+  if (s !== 'D' || G.F.road >= 0) return '';
+  var c = aiClone(G), a = G.A[v.from]; moveArmy(c, s, v.from, v.to, a);
+  if (armyThreats(c) <= armyThreats(G)) return '';
+  var t = adj(v.to).filter(function (x) { var r = REG[x].set; return (r === 'city' || r === 'strong') && controller(G, x) === 'G'; })[0];
+  return t ? 'threatens ' + rn(t) + ', the hunt sends 1 die fewer' : '';
+}
 function sRisky(o) { return !!o && o.m && o.m.t === 'die' && o.m.a === 'cmove' && G.F.road < 0 && riskOfMove(G) > 0.5; }
 // label: [title, benefit and cost in one line, region to show]
 SIMPLE.label = function (o) {
   var m = o.m, s = UI.side, F = G.F, k = m.t === 'die' ? m.a : m.t, d = G.pend && G.pend.d;
   switch (k) {
-    case 'cmove': return F.road >= 0 ? ['Climb the Unlit Road', 'one step nearer the Furnace, but the Watch rolls', F.loc] : ['Walk the relic', 'one step nearer the Furnace, but the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '%', F.loc];
+    case 'cmove': return F.road >= 0 ? ['Climb the Furnace Road', 'one step nearer the Furnace, but the Watch rolls', F.loc] : ['Walk the relic', 'one step nearer the Furnace, but the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '%', F.loc];
     case 'chide': return ['Hide the relic', 'it can walk unseen again, but uses this die', F.loc];
     case 'nzmove': return ['Riders hunt the relic', 'a stronger hunt near it, but uses this die', F.road < 0 ? F.loc : null];
     case 'attack': case 'lattack': case 'sortie': var a = o.atk || sAtk(s, m); return a ? ['Attack ' + rn(a.to), 'your ' + a.ua + ' troops vs ' + a.ud + ', but you may lose some', a.to] : ['Attack', 'fight a battle, but risk troops', m.from];
-    case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), 'ready to strike from ' + rn(v.from) + ', but exposed', v.to] : ['March', 'move an army, but it may be exposed', m.from];
+    case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), sThreat(s, v) || 'ready to strike from ' + rn(v.from) + ', but exposed', v.to] : ['March', 'move an army, but it may be exposed', m.from];
     case 'dip': return ['Levy ' + NATIONS[m.n].n, (G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war') + ', uses this die', null];
     case 'recruit': return ['Raise troops', 'new units in your cities, uses this die', null];
     case 'minion': case 'hero': return ['Call ' + CHARS[m.c].short, '+1 action die from now on, uses this die', m.to];
@@ -95,8 +104,8 @@ SIMPLE.label = function (o) {
     case 'pass': return ['Wait', 'see the rival’s move first, but it acts first', null];
     case 'skip': return ['Rest this die', 'no risk, but no gain', null];
     case 'cdone': return ['Stay hidden', 'safe from the Watch, but no step now', F.loc];
-    case 'declare': var dh = dawnHold(G, m.to); return ['Rest at ' + rn(m.to), (dh && F.taint > 0 ? 'heal 1 corruption' : dh ? 'wakes ' + (NATIONS[REG[m.to].nat] || { n: 'its nation' }).n : 'start a fresh walk') + ', but the Watch sees you', m.to];
-    case 'road': return ['Enter the Unlit Road', 'the last climb to the Furnace, but hunted every step', F.loc];
+    case 'declare': var dh = dawnHold(G, m.to); return ['Bank ' + F.prog + ' step' + (F.prog === 1 ? '' : 's') + ' at ' + rn(m.to), 'the relic stands there for real' + (dh && F.taint > 0 ? ' and heals 1 corruption' : dh ? ' and wakes ' + (NATIONS[REG[m.to].nat] || { n: 'its nation' }).n : '') + ', but the Watch sees it', m.to];
+    case 'road': return ['Enter the Furnace Road', 'the last climb to the Furnace, but hunted every step', F.loc];
     case 'guide': return [CHARS[m.c].short + ' guides', 'a new guide', null];
     case 'hunt': return ['Watch with ' + m.n + ' dice', 'finds it ' + ADV.huntRisk(m.n) + '%, but only ' + (diceCount(G, 'G') - m.n) + ' dice for war', F.road < 0 ? F.loc : null];
     case 'taint': return ['Take ' + d.dmg + ' corruption', 'corruption ' + Math.min(12, F.taint + d.dmg) + ' of 12', F.loc];
@@ -291,7 +300,7 @@ function sBtn(o, i, pri) {
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
   var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
   var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = o._sim || ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
-  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
@@ -399,7 +408,7 @@ SIMPLE.huntScene = function (el) {   // the Lantern's step: the Watch dice roll,
   var res = found ? (me ? 'Found! ' : 'Found it! ') + (h.dmg > 0 ? '+' + h.dmg + ' corruption' : h.tile ? h.tile : '') : (me ? 'Unseen. The relic walks on.' : 'Missed. The relic slips past.');
   var good = found !== me;
   el.innerHTML = '<div class="sbox shunt" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.88)),url(' + sArt(['site-drowned-hall', 'card-trail', 'bg-event']) + ')"><h3>' + (me ? 'The relic walks' : 'The Watch') + '</h3>'
-    + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' hunt ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
+    + '<div class="slanbig">' + ico('lantern', '#2a1a05', 54) + '</div><p class="ssub2">' + e.rolls.length + ' Watch ' + (e.rolls.length > 1 ? 'dice' : 'die') + ' · each ' + e.need + '+ finds it</p><div class="sdr sdrc"><div>' + dice + '</div></div>'
     + '<p class="sres ' + (good ? 'w' : 'l') + '">' + res + '</p><p class="ssub2">' + (found && h.dmg > 0 && me ? 'Next: take the corruption, or a hero takes the blow' : 'Corruption ' + G.F.taint + ' of 12') + '</p><div class="sbtns"><button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">back to the map</span></button></div></div>';
   el.classList.add('on');
   if (window.DICE) { var hk = 'h' + G.turn + ':' + G.log.length + ':' + e.rolls.join(''), sres = el.querySelector('.shunt .sres'); var hd = DICE.fill(el.querySelector('.sdrc > div'), { kind: 'hunt', key: hk, side: 'G', dice: e.rolls, need: e.need });

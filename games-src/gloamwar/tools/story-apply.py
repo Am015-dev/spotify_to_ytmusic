@@ -18,6 +18,7 @@ for c in d['chapters']:
     c['title'] = s['t']; c['intro'] = L(s['i']); c['outro'] = L(s['o']); c['brief'] = s['b']; c['sum'] = s['s']; c['bg'] = s['bg']; c['why'] = s['y']
     c['echo'] = [{'f': f, 'v': v, 'who': w, 'text': t, 'tag': g} for f, v, w, t, g in S.ECHO.get(c['id'], [])]
     if not c['echo']: del c['echo']
+    if c['id'] in getattr(S, 'MARKS', {}): c['stage']['mark']['label'] = S.MARKS[c['id']]
 FLAG_AT = {'coal': 'c03', 'hands': 'c12', 'confess': 'c26', 'keep': 'c30', 'brass': 'c32'}
 for f, (q, a, b, ea, eb) in S.CHOICES.items():
     c = next((x for x in d['chapters'] if x.get('choice') and x['choice']['f'] == f), None)
