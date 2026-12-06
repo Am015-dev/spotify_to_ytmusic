@@ -1,6 +1,7 @@
 /* Wildhaven feel scenarios (?scn=): living zoo, HUD, start screen, lesson celebration. Real taps, verified against the engine / DOM;
    one named mutant each (scripts/scenario-mutate.js). Inlined after scn-journey.js. */
 (function () {
+  var sc = function (q) { return function () { var e = document.querySelector(q); if (e && e.closest('.wh-chips')) try { e.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (x) { } return e; }; };
   if (!window.GXS) return;
   var LS = { 'wh-speed': 'tap', 'wh-mute': '1' };
   var when = function () { return window.WHP && window.WH && window.WHAI && window.WHZ; };
@@ -19,7 +20,7 @@
       var toks = document.querySelectorAll('#wh-map .wh-animal').length, vis = document.querySelectorAll('#wh-map .wh-visitor').length, ph = document.querySelector('#wh-map .wh-mapsvg').getAttribute('data-phase');
       return (inEnc > 0 && toks === inEnc && vis >= 2 && /day|afternoon|dusk/.test(ph)) || 'tokens ' + toks + '/' + inEnc + ' visitors ' + vis + ' phase ' + ph; } },
       { kind: 'play', name: 'build: a new building group appears on the map', snap: function () { return { n: G.pl[0].bld.length }; },
-        steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: '.wh-chip.wh-ok', after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 400 }],
+        steps: [{ sel: '[data-act="build"]', after: 150 }, { sel: '#wh-go', after: 200 }, { sel: sc('.wh-chip.wh-ok'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 400 }],
         idle: function () { return WHP.idle() || top(G).k === 'build'; },
         verify: function (b) { var n = G.pl[0].bld.length; return (n === b.n + 1 && !!document.querySelector('#wh-map .wh-bld[data-bld="' + (n - 1) + '"]')) || 'buildings ' + b.n + ' -> ' + n; } }],
     mut: [{ name: 'animals not drawn on the map', js: 'var _m=WHR.map;WHR.map=function(){var s=_m.apply(this,arguments);[].forEach.call(s.querySelectorAll(".wh-animal"),function(e){e.remove()});return s}' }] });
@@ -44,10 +45,10 @@
     mut: [{ name: 'Quick game tile dead', js: 'document.addEventListener("click",function(e){if(e.target.closest("#wh-quick"))e.stopImmediatePropagation()},true)' }] });
   GXS.add({ id: 'wh-lfun', name: 'Lesson 1: goal banner, cheer per step', ask: 'Does every step celebrate?', ls: LS, when: function () { return when() && window.WHL; },
     setup: function () { WHL.play('l1'); },
-    checks: [{ kind: 'fn', name: 'goal banner with step bar, one ring', fn: function () { var b = document.querySelector('#wh-lgoal'); return (b && b.querySelectorAll('.wh-lgbar i').length === WHL.cur().steps.length && document.querySelectorAll('.wh-coach-t').length === 1) || 'banner ' + !!b; } },
+    checks: [{ kind: 'fn', name: 'goal banner with step bar, one ring', fn: function () { var b = document.querySelector('#wh-lgoal'); return (b && b.querySelectorAll('.wh-lgbar i').length === 3 && b.querySelector('.wh-lgbar').getAttribute('aria-label') === 'Step 1 of ' + WHL.cur().steps.length && document.querySelectorAll('.wh-coach-t').length === 1) || 'banner ' + !!b; } },
       { kind: 'play', name: 'two steps = two cheers, bar advances', snap: function () { return { c: WHL.cheers() }; },
         steps: [{ sel: '[data-act="build"]', after: 200 }, { sel: '#wh-go', after: 300 }],
         idle: function () { return top(G).k === 'build'; },
-        verify: function (b) { var on = document.querySelectorAll('#wh-lgoal .wh-lgbar i.on').length; return (WHL.cheers() === b.c + 2 && on === 2 && !!document.querySelector('#wh-cheer[data-n]')) || 'cheers ' + b.c + ' -> ' + WHL.cheers() + ' bar ' + on; } }],
+        verify: function (b) { var on = ((document.querySelector('#wh-lgoal .wh-lgbar') || {}).getAttribute || function () { return ''; }).call(document.querySelector('#wh-lgoal .wh-lgbar'), 'aria-label'); return (WHL.cheers() === b.c + 2 && on === 'Step 3 of ' + WHL.cur().steps.length && !!document.querySelector('#wh-cheer[data-n]')) || 'cheers ' + b.c + ' -> ' + WHL.cheers() + ' bar ' + on; } }],
     mut: [{ name: 'no cheer', js: 'WHL.cheers=function(){return 0}' }] });
 })();

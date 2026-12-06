@@ -294,10 +294,10 @@ Every picture is reused repo art (resized, webp). Ids are research ids; subject 
 | id | stem | source | subject |
 |---|---|---|---|
 | ui-act-animals | ui-act-animals | games-src/hollowbough/art/bard.webp | bard |
-| ui-act-build | ui-act-build | games-src/free-library/vale-of-banners/tile-bld-store.webp | tile bld store |
-| ui-act-cards | ui-act-cards | games/doorkick-dungeon/media/icon-hand.webp | icon hand |
-| ui-act-association | ui-act-association | games-src/free-library/vale-of-banners/icon-workers.webp | icon workers |
-| ui-act-sponsors | ui-act-sponsors | games-src/free-library/perch-and-plume/portrait-corvin.webp | portrait corvin |
+| ui-act-build | ui-act-build | games-src/hollowbough/art/architect.webp | architect |
+| ui-act-cards | ui-act-cards | games-src/hollowbough/art/historian.webp | historian |
+| ui-act-association | ui-act-association | games-src/hollowbough/art/postal_pigeon.webp | postal pigeon |
+| ui-act-sponsors | ui-act-sponsors | games-src/hollowbough/art/king.webp | king |
 
 ## UI
 

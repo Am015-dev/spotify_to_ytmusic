@@ -1,0 +1,4 @@
+wh-zoom:  small 12px "+10" | small 12px "+1"
+wh-first:  offscreen "Spectacled Langur" | offscreen "12" | offscreen "2" | offscreen "+5" | offscreen "Whiteface Capuchin" | offscreen "11"
+wh-place:  offscreen "Enclosure 2" | offscreen "4" | offscreen "2" | offscreen "Enclosure 3" | offscreen "6" | offscreen "3"
+wh-cons:  offscreen "Partner zoo: Americas" | offscreen "+1 partner zoo" | offscreen "Partner zoo: Asia" | offscreen "+1 partner zoo" | offscreen "Partner zoo: Oceania" | offscreen "+1 partner zoo"

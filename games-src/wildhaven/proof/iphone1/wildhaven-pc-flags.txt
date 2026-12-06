@@ -1,0 +1,2 @@
+wh-zoom:  tiny 15px "Size 5"
+wh-first:  offscreen "Whiteface Capuchin" | offscreen "11" | offscreen "Size 2" | offscreen "Swipe" | offscreen "+5" | offscreen "More"
