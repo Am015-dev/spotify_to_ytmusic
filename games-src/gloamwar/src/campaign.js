@@ -63,13 +63,15 @@ var CAMPX = (function () {
     return false;
   };
   // steps walked this chapter: the banked turns plus this turn's steps (so the goal chip moves the moment a walk succeeds)
-  X.walked = function (G) { var s = G.scn || {}; return (s.walk || 0) + (s.wt === G.turn ? 0 : (G.F.moved || 0)); };
+  X.walked = function (G) { var s = G.scn || {}; return (s.walk || 0) + (s.wt === G.turn ? 0 : (G.F.moved || 0)) + Math.max(0, G.F.road); };   // road steps count too
   X.limText = function (t, lim) { return String(t || '').replace(/turn \d+/g, 'turn ' + lim); };   // goal text always shows the chapter's real turn limit
   function end(G, side, why) { G.win = { side: side, why: why }; G.phase = 'over'; log(G, side, why === 'scn' ? 'Chapter goal met' : 'Chapter lost', 'win'); return true; }
   // called at the end of every turn (engine.js endActions) when G.scn is set
   X.check = function (G) {
     var s = G.scn; if (!s || G.win) return false;
-    if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; }
+    if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
+    if (s.noend) return false;   // the arc sim records trajectories past the goal
+    if (s.paths && typeof ARC !== 'undefined') { var r = ARC.check(G, s.side, X.met, X.isHold); if (r.win === true) { s.won = r.p.s; return end(G, s.side, 'scn'); } if (r.win === false) return end(G, other(s.side), 'scnlost'); return false; }
     var me = s.side, ok = X.met(G, s.goal, me);
     if (X.isHold(s.goal)) { if (!ok) return end(G, other(me), 'scnlost'); if (G.turn >= s.lim) return end(G, me, 'scn'); return false; }
     if (ok) return end(G, me, 'scn');
@@ -126,6 +128,7 @@ var CAMPX = (function () {
     if (up.rank) { if (side === 'D') { if (G.F.road < 0) G.F.prog += 1; if (up.rank > 1) G.F.taint = Math.max(0, G.F.taint - 1); } else X.op(G, ['put', 'blackgate', 'pt', 0, 0, up.rank]); }
     G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, calm: !!c.setup.calm, feat: feats || [], u0: sideUnits(G, side),
       cam: sg.cam || (sg.lan || null), marks: sg.mark ? [{ region: sg.mark.region, kind: sg.mark.kind, label: sg.mark.label }] : [] };
+    if (typeof ARC !== 'undefined') ARC.deal(G, c);   // fronts, the event card and the three paths (arc.js)
     // a nation's step count may sit at 1 only if it is awake, or the track would stall; wake those
     NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 3 && natSide(n) === 'G') G.pol[n].a = true; });
   };
