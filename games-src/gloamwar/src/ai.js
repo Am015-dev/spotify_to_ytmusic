@@ -6,6 +6,11 @@ var DIST = (function () { var D = {}; REGIONS.forEach(function (r) { D[r.id] = d
 var GATES = ['blackgate', 'wraithpass'], SETTLE_BY_SIDE = {};
 var RING2 = (function () { var R = {}; REGIONS.forEach(function (r) { var l = []; r.adj.forEach(function (x) { adj(x).forEach(function (y) { if (y !== r.id && r.adj.indexOf(y) < 0) l.push(y); }); }); R[r.id] = l; }); return R; })();   // second ring, with repeats (same weights as walking it)
 function gateDist(rid) { return Math.min(DIST[rid].blackgate, DIST[rid].wraithpass); }
+// Dawn armies of 2+ units standing next to a Gloam city/stronghold: each pulls one die home from the hunt (at most 2)
+function armyThreats(G) {
+  var n = 0; armiesOf(G, 'D').forEach(function (r) { if (units(G.A[r]) < 2) return; if (adj(r).some(function (a) { var s = REG[a].set; return (s === 'city' || s === 'strong') && controller(G, a) === 'G'; })) n++; });
+  return Math.min(2, n);
+}
 function aiClone(G) { var l = G.log, e = G.ev; G.log = []; G.ev = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; G.ev = e; return c; }
 function aiRand(G) { AI.s = ((AI.s || 12345) * 1103515245 + 12345) & 0x7fffffff; return AI.s / 0x7fffffff; }
 function strengthOf(a) { if (!a) return 0; var s = 0; for (var n in a) s += a[n][0] + a[n][1] * 1.6 + a[n][2] * 0.5; return s; }
@@ -135,6 +140,7 @@ function aiPick(G, L) {
   }
   if (G.phase === 'hunt') {
     var hr = huntRange(G), want = F.road >= 0 ? 9 : gateDist(F.loc) - F.prog <= 4 ? Math.max(3, companions(G).length - 1) : 2; if (companions(G).length >= 5 && G.turn >= 3) want++; if (L === 'easy') want = Math.max(1, want - 1); if (G.turn === 1) want = Math.max(hr[0], 1); if (G.scn && G.scn.huntMax) want = Math.min(want, G.scn.huntMax);   // a teaching chapter caps the rival's hunt so the Lantern can walk
+    if (F.road < 0 && G.turn > 1) want -= armyThreats(G);   // armies at the gates keep dice home to guard
     return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], want)) };
   }
   // action phase
