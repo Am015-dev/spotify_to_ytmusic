@@ -196,7 +196,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
       var x = (q.left + q.right) / 2 - B.left, y = q.top + q.height * 0.85 - B.top; if (x < 60 || y < 34 || x > B.width - 60 || y > B.height - 10) return;
       if (placed.some(function (p) { return Math.abs(p[0] - x) < 170 && Math.abs(p[1] - y) < 34; })) y += 36; placed.push([x, y]);
       var hd = ARC.holder(G, f.rid), cl = hd === 'D' ? 'd' : hd === 'G' ? 'g' : 'n';
-      h += '<span class="arcf ' + cl + '" data-rid="' + f.rid + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + svgI(ARC.FRONT[f.k].icon, '#f2c879') + ARC.FRONT[f.k].n + ' <small>' + SHORT[f.k][hd === 'D' || hd === 'G' ? hd : me()] + '</small></span>';
+      h += '<span class="arcf ' + cl + '" data-rid="' + f.rid + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + svgI(ARC.FRONT[f.k].icon, '#f2c879') + ARC.FRONT[f.k].n + (innerWidth < 700 ? '' : ' <small>' + SHORT[f.k][hd === 'D' || hd === 'G' ? hd : me()] + '</small>') + '</span>';   // phone: name only (the war table spells out the stake)
     });
     if (box._h !== h) { box._h = h; box.innerHTML = h; }
   }
@@ -440,11 +440,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
           var name = { spare: 'turns to spare', walk1: 'most steps in one turn', taint: 'corruption', keep: 'troops kept (%)', wins: 'battles won', vp: 'points', comps: 'companions left', caps: 'places taken', cards: 'cards played', road: 'road step' }[k] || k;
           return 'you: ' + (v == null ? 0 : v) + ' ' + name + ' (needed ' + (t.test.op === '<=' ? 'at most ' : '') + t.test.v + ')';
         };
+        var pass = function (t, i) { if (!r.won) return false; if (i === 0) return true; var v = m[t.test.k] || 0, w = t.test.v; return t.test.op === '<=' ? v <= w : t.test.op === '<' ? v < w : t.test.op === '>' ? v > w : v >= w; };
         var stars = r.def.stars || [], used = 0;
         [].forEach.call(lis, function (li) {
           if (used >= stars.length || li.querySelector('.arcwhy')) return;
           var tx = li.textContent; if (tx.indexOf(stars[used].text) < 0) return;
-          var s = document.createElement('small'); s.className = 'arcwhy'; s.textContent = why(stars[used]); li.appendChild(s); used++;
+          var s = document.createElement('small'); s.className = 'arcwhy'; s.textContent = why(stars[used]); li.appendChild(s); li.classList.toggle('on', pass(stars[used], used)); used++;   // light the stars you earned, not the first N rows
         });
         var mem = ARC.memory(G.scn.id), box = lis.length ? lis[lis.length - 1].parentNode : null;
         if (mem && box && !document.querySelector('.arcrem')) { var p = document.createElement('p'); p.className = 'arcrem'; p.textContent = 'The story remembers: ' + mem + '.'; box.insertAdjacentElement('afterend', p); }
