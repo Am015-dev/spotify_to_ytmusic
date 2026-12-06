@@ -1,7 +1,7 @@
 /* Basileia chapter arc (DESIGN-PASS.md). Data on top of the rules, only in Story chapters (G.scn.arc, campaign.json `arc`):
    fronts: 2-3 places whose holder gets a bonus at the end of every turn (watch, supply, levy, muster), drawn as plaques;
    ev:     one mid-chapter event card with two choices (a gain, a cost and a rule twist for the rest of the chapter);
-   paths:  from chapter 6, three ways to win (rush the Relic / hold the walls / rally the themes).
+   paths:  from chapter 6, three ways to win (rush the Relic / hold the walls / raise the themes).
    Node-safe core ARC (camp-sim.js, tools/arc-sim.js); the page part is at the bottom. Core rules are untouched:
    without G.scn.arc nothing here runs (full game, rules-test, RULES-AUDIT). */
 var ARC = (function () {
@@ -17,7 +17,7 @@ var ARC = (function () {
   A.PATH = {
     relic: { n: 'Rush the Relic', icon: 'lantern' },
     walls: { n: 'Hold the walls', icon: 'castle' },
-    rally: { n: 'Rally the themes', icon: 'crown' }
+    rally: { n: 'Raise the themes', icon: 'crown' }
   };
   function sc(G) { return G && G.scn && G.scn.arc ? G.scn : null; }
   A.on = function (G) { return !!sc(G); };
