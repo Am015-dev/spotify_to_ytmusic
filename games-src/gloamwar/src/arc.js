@@ -171,7 +171,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     '#arcev .arcw{display:flex;gap:10px;align-items:flex-start}#arcev .arcpt{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px solid #c9a24a}#arcev .arcpt svg{width:34px;height:34px}' +
     '#arcev p.arct{font-size:16px;line-height:1.4;margin:0}#arcev .arcb{display:flex;flex-direction:column;gap:10px;margin-top:14px}#arcev .sbtn{text-align:left;width:100%}' +
     '#arcev .arcn{font-size:14px;color:#5a4030;margin:10px 0 0}' +
-    '.arcwhy{display:block;font-size:14px;font-weight:400;opacity:.9}.arcrem{margin:8px 0 0;font-size:15px}' +
+    '.gxc-slist li{flex-wrap:wrap}.arcwhy{display:block;flex:1 0 100%;padding-left:26px;font-size:14px;font-weight:400;opacity:.9}.arcrem{margin:8px 0 0;font-size:15px}' +
     '@media (min-width:900px){.arcf,.arcf small{font-size:16px}.arcp{font-size:16px}#arcev p.arct{font-size:18px}#sdock.arcwar .sbtn .arcst{font-size:15px}.arcwt{font-size:17px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function svgI(n, c) { return '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + ((window.ICONS && (ICONS[n] || ICONS.lantern)) || '') + '" fill="' + (c || '#f6e9c8') + '"/></svg>'; }
@@ -227,6 +227,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     if (ARC.darkOk(G, sideToAct(G)) && out.some(function (o) { return o.m.t === 'die' && o.m.a === 'cmove'; }) && riskOfMove(G) >= 0.25) {
       var dk = { m: { t: 'dark' }, v: 0, c: 'dark', dark: 1 };
       if (out.length >= 2) out[out.length - 1] = dk; else out.push(dk);
+    }
+    // push your luck, but not blindly: a second step this turn at more than 35% lights Camp, the walk stays a choice
+    if (out[0].m.t === 'die' && out[0].m.a === 'cmove' && G.F.road < 0 && G.F.moved >= 1 && riskOfMove(G) > 0.35) {
+      var cp = out.filter(function (o) { return o.c === 'skip' || o.c === 'pass'; })[0] || (function () { var m = ms.filter(function (x) { return x.a === 'skip' && x.i === out[0].m.i; })[0] || ms.filter(function (x) { return x.t === 'pass'; })[0]; return m ? { m: m, v: -1, c: m.t === 'pass' ? 'pass' : 'skip' } : null; })();
+      if (cp) out = [cp].concat(out.filter(function (o) { return o !== cp; })).slice(0, 3);
     }
     // the war table: the best move toward each front (strike it, reinforce it, march on it) joins the choices
     if (!SIMPLE.dieF && !SIMPLE.lampSel && G.phase === 'act' && !G.pend && !G.scn.calm) {
@@ -344,7 +349,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   // ---- the mid-chapter event card: a story beat with two choices (gain, cost, rule twist), told once
   ARC.showing = false;
   ARC.evCard = function () {
-    if (ARC.showing || !on() || !ARC.due(G) || G.pend || !human(me())) return false;
+    if (ARC.showing || !on() || !ARC.due(G) || G.pend || !human(me()) || SIMPLE.round || SIMPLE.qb || document.querySelector('#sscene.on')) return false;
     var e = G.scn.arc.ev, who = (window.CAMPAIGN && CAMPAIGN.cast[e.who]) || { name: '', icon: 'lantern', color: '#5a3a20' };
     ARC.showing = true; try { if (window.DICE) DICE.hide(); } catch (er) { }
     var x = document.createElement('div'); x.id = 'arcev'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-label', e.title);
@@ -406,9 +411,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     var res0 = GXC.result;
     GXC.result = function (r) {
       var out = res0.apply(this, arguments);
-      try {
-        if (!window.G || !G.scn || !r || !r.def) return out;
-        var m = CAMPX.metrics(G), lis = document.querySelectorAll('.gxc-screen.on .gxc-stars + ul li, .gxc-screen.on ul.gxc-sl li, .gxc-screen.on li');
+      setTimeout(function () { try {
+        if (!window.G || !G.scn || !r || !r.def) return;
+        var m = CAMPX.metrics(G), uls = document.querySelectorAll('ul.gxc-slist'), lis = uls.length ? uls[uls.length - 1].querySelectorAll('li') : [];
         var why = function (t) {
           if (!t || !t.test) return '';
           var k = t.test.k, v = m[k];
@@ -424,7 +429,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         });
         var mem = ARC.memory(G.scn.id), box = lis.length ? lis[lis.length - 1].parentNode : null;
         if (mem && box && !document.querySelector('.arcrem')) { var p = document.createElement('p'); p.className = 'arcrem'; p.textContent = 'The story remembers: ' + mem + '.'; box.insertAdjacentElement('afterend', p); }
-      } catch (e) { }
+      } catch (e) { } }, 0);
       return out;
     };
   }
