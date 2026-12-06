@@ -74,6 +74,14 @@ SIMPLE.actOpts = function (ms) {
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
   return out;
 };
+// a march that puts a 2+ unit Dawn army beside a Gloam city/stronghold makes the rival keep a hunt die home
+function sThreat(s, v) {
+  if (s !== 'D' || G.F.road >= 0) return '';
+  var c = aiClone(G), a = G.A[v.from]; moveArmy(c, s, v.from, v.to, a);
+  if (armyThreats(c) <= armyThreats(G)) return '';
+  var t = adj(v.to).filter(function (x) { var r = REG[x].set; return (r === 'city' || r === 'strong') && controller(G, x) === 'G'; })[0];
+  return t ? 'threatens ' + rn(t) + ', the hunt sends 1 die fewer' : '';
+}
 function sRisky(o) { return !!o && o.m && o.m.t === 'die' && o.m.a === 'cmove' && G.F.road < 0 && riskOfMove(G) > 0.5; }
 // label: [title, benefit and cost in one line, region to show]
 SIMPLE.label = function (o) {
@@ -83,7 +91,7 @@ SIMPLE.label = function (o) {
     case 'chide': return ['Hide the relic', 'it can walk unseen again, but uses this die', F.loc];
     case 'nzmove': return ['Riders hunt the relic', 'a stronger hunt near it, but uses this die', F.road < 0 ? F.loc : null];
     case 'attack': case 'lattack': case 'sortie': var a = o.atk || sAtk(s, m); return a ? ['Attack ' + rn(a.to), 'your ' + a.ua + ' troops vs ' + a.ud + ', but you may lose some', a.to] : ['Attack', 'fight a battle, but risk troops', m.from];
-    case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), 'ready to strike from ' + rn(v.from) + ', but exposed', v.to] : ['March', 'move an army, but it may be exposed', m.from];
+    case 'amove': case 'lmove': var v = o.mv || sMarch(s, m); return v ? ['March to ' + rn(v.to), sThreat(s, v) || 'ready to strike from ' + rn(v.from) + ', but exposed', v.to] : ['March', 'move an army, but it may be exposed', m.from];
     case 'dip': return ['Levy ' + NATIONS[m.n].n, (G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war') + ', uses this die', null];
     case 'recruit': return ['Raise troops', 'new units in your cities, uses this die', null];
     case 'minion': case 'hero': return ['Call ' + CHARS[m.c].short, '+1 action die from now on, uses this die', m.to];
