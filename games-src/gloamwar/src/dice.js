@@ -2,7 +2,7 @@
    bounces, settles, then fades. Pointer-events none: it never blocks a tap. Under the fake clock (UI.fast), reduced motion or
    Menu > Fast dice the cubes land at once. DICE.last records what was shown (tests read it). */
 var DICE = (function () {
-  var D = { last: null, quick: false };
+  var D = { last: null, quick: false, DU: 1300 };   // tumble 1.3 s, eased out (keyframes dttumble)
   try { D.quick = localStorage.getItem('gw-fastdice') === '1'; } catch (e) { }
   // what each face is for: the word on the die, a 2-3 word use on the tray chip, a full line for the first-time card
   D.WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Eye' };
@@ -17,7 +17,7 @@ var DICE = (function () {
   D.use = function (s, f) { return (D.USE[s] || {})[f] || ''; };
   var PIP = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
   var FT = ['rotateY(0deg)', 'rotateY(180deg)', 'rotateY(90deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
-  function still() { try { if (UI.fast || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) { } return false; }
+  function still() { try { if (UI.fast || (window.PACE && PACE.mode() === 'instant') || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; } catch (e) { } return false; }
   function pips(v) { var h = '<span class="pp">'; for (var k = 1; k <= 9; k++) h += '<i' + (PIP[v].indexOf(k) >= 0 ? ' class="on"' : '') + '></i>'; return h + '</span>'; }
   function faceHtml(kind, side, x) { return kind === 'd6' ? pips(x) : ico(FACE_ICON[x], FACE_INK[x] || '#1f1812', 30); }
   function cube(kind, side, x, i, cfg) {
@@ -46,8 +46,8 @@ var DICE = (function () {
     var tr = document.getElementById('dtray'); if (!tr) { tr = mk('div', '', ''); tr.id = 'dtray'; tr.setAttribute('aria-live', 'polite'); document.body.appendChild(tr); }
     try { var tb = document.getElementById('tbar'), bd = document.getElementById('board').getBoundingClientRect(); tr.style.top = Math.round((tb ? tb.getBoundingClientRect().bottom : 56) + 8) + 'px'; tr.style.left = Math.round(bd.left + bd.width / 2) + 'px'; } catch (e) { }
     clearTimeout(D.t1); clearTimeout(D.t2); (D.tt || []).forEach(clearTimeout); D.tt = [];
-    var st = still(), sc = D.quick ? .45 : 1, n = 0; rows.forEach(function (r) { n += r.dice.length; });
-    var stag = n > 8 ? 18 : n > 5 ? 28 : 40, du = Math.round(560 * sc), maxEnd = 0;
+    var st = still() || !!opts.still, sc = D.quick ? .45 : 1, n = 0; rows.forEach(function (r) { n += r.dice.length; });
+    var stag = n > 8 ? 18 : n > 5 ? 28 : 40, du = Math.round(D.DU * sc), maxEnd = 0;
     tr.innerHTML = (opts.title ? '<p class="dt-t">' + opts.title + '</p>' : '');
     tr.dataset.kind = opts.kind || 'act'; tr.dataset.settled = st ? '1' : '0'; tr.className = 'on' + (st ? ' still' : '');
     var rec = { kind: opts.kind || 'act', rows: [], t0: performance.now(), settled: st, settleMs: 0 };
@@ -73,6 +73,7 @@ var DICE = (function () {
     D.last = rec;
     var settle = function () { tr.dataset.settled = '1'; tr.classList.add('done'); rec.settled = true; rec.settleMs = Math.round(performance.now() - rec.t0); };
     if (st) settle(); else { tr.classList.add('shake'); rattle(n, du); D.t1 = setTimeout(settle, maxEnd + 20); }
+    if (opts.keep) return st ? 0 : maxEnd;   // the caller clears it (roll.js: Got it)
     var hold = (opts.hold != null ? opts.hold : 900) * (D.quick ? .5 : 1);
     D.t2 = setTimeout(function () { tr.classList.add('out'); D.tt.push(setTimeout(function () { tr.className = ''; }, 260)); }, (st ? (UI.fast ? 1500 : 900) : maxEnd) + hold);
     return st ? 0 : maxEnd;
@@ -80,7 +81,7 @@ var DICE = (function () {
   /* the same cubes inside another box (the battle scene, the hunt moment): animate once per key, settled on every later paint */
   D.seen = {};
   D.fill = function (box, o) {
-    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(560 * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
+    if (!box) return 0; var sk = o.key + '|' + o.side, st = still() || D.seen[sk], sc = D.quick ? .45 : 1, du = Math.round(D.DU * sc), need = o.need || 7, ok = function (v) { return v !== 1 && v >= need; }, hits = 0, maxEnd = 0;
     D.seen[sk] = 1; box.innerHTML = ''; box.classList.add('dfill');
     var cnt = mk('b', 'dt-c', '0 hits');
     o.dice.forEach(function (v, i) {
@@ -113,6 +114,7 @@ var DICE = (function () {
     e.classList.add('on'); e.onclick = function () { e.classList.remove('on'); };
     clearTimeout(D.t3); D.t3 = setTimeout(function () { e.classList.remove('on'); }, 3000 + 600 * Math.max(0, fresh.length - 2));
   };
+  D.cube = cube; D.rattle = rattle; D.isStill = still;
   D.setQuick = function (v) { D.quick = !!v; try { localStorage.setItem('gw-fastdice', v ? '1' : '0'); } catch (e) { } };
   return D;
 })();
