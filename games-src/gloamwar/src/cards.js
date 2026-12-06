@@ -4,8 +4,8 @@
    pre: precondition key (effects.js cardPre); effects: ops run by effects.js; table: the card stays in play until its discard condition. */
 var CARDS = [], CARD = {};
 function K(id, deck, type, n, pre, eff, text, cb, tab) { var c = { id: id, deck: deck, type: type, n: n, pre: pre || '', eff: eff, text: text, cb: { t: cb[0], i: cb[1], op: cb[2], a: cb[3] || 1, need: cb[4] || '', text: cb[5] }, tab: tab || null }; CARDS.push(c); CARD[id] = c; }
-// ------------------------------------------------ Dawn League: character deck (24 character cards)
-K('dc01', 'DC', 'C', 'Fog on the Fens', 'hidden', [{ o: 'cmove', card: 1 }], 'The Company slips 1 step on. No die goes to the hunt box.', ['Blinding Fog', 3, 'minus', 1, 'def', 'Defending: Gloam rolls -1 this round.']);
+// ------------------------------------------------ Dawn: character deck (24 character cards)
+K('dc01', 'DC', 'C', 'Fog on the Fens', 'hidden', [{ o: 'cmove', card: 1 }], 'The Lantern slips 1 step on. No die goes to the hunt box.', ['Blinding Fog', 3, 'minus', 1, 'def', 'Defending: Gloam rolls -1 this round.']);
 K('dc02', 'DC', 'C', 'The Hooded Lantern', '', [{ o: 'tile', k: 'dlantern' }], 'Add the Hooded lantern tile (-2 danger) for the Ashen Road.', ['Lantern Signal', 6, 'lead', 1, '', '+1 captain re-roll.']);
 K('dc03', 'DC', 'C', 'Ashcloth Cloaks', '', [{ o: 'tile', k: 'dcloak' }], 'Add the Ashcloth cloaks tile (-1 danger) for the Ashen Road.', ['Grey Mantles', 2, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
 K('dc04', 'DC', 'C', 'The Knotted Rope', '', [{ o: 'tile', k: 'drope' }], 'Add the Knotted rope tile (0 danger) for the Ashen Road.', ['Tied Ranks', 5, 'shield', 1, '', 'Ignore 1 hit.']);
@@ -14,8 +14,8 @@ K('dc06', 'DC', 'C', 'Healing Spring', 'offroad', [{ o: 'heal', n: 2 }], 'Remove
 K('dc07', 'DC', 'C', 'A Quiet Night', '', [{ o: 'heal', n: 1 }, { o: 'draw', d: 'DC' }], 'Remove 1 danger and draw a character card.', ['Rested Troops', 9, 'plus', 1, 'def', 'Defending: +1 to your rolls.']);
 K('dc08', 'DC', 'C', 'Hidden Trail', '', [], 'Stays in play. The next hunt tile deals 1 less danger.', ['Unseen Path', 4, 'stop', 1, 'def', 'Defending: the battle ends after this round.'], 'trail');
 K('dc09', 'DC', 'C', 'Lamplight Vigil', 'orrinF', [], 'Stays in play while Orrin guides. Cancels the next hunt tile.', ['Staff of Light', 1, 'cancel', 1, '', 'Cancel the enemy combat card.'], 'vigil');
-K('dc10', 'DC', 'C', 'The Ranger\'s Path', 'kestrelF', [{ o: 'hide' }, { o: 'cmove', card: 1 }], 'Hide the Company, then it moves 1 step. No die to the hunt box.', ['Ranger\'s Eye', 4, 'reroll', 1, '', 'Re-roll your misses once more.']);
-K('dc11', 'DC', 'C', 'An Old Riverfolk Song', 'smallF', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'Remove 1 danger and hide the Company.', ['Brave Hearts', 6, 'plus', 1, 'def', 'Defending: +1 to your rolls.']);
+K('dc10', 'DC', 'C', 'The Ranger\'s Path', 'kestrelF', [{ o: 'hide' }, { o: 'cmove', card: 1 }], 'Hide the Lantern, then it moves 1 step. No die to the hunt box.', ['Ranger\'s Eye', 4, 'reroll', 1, '', 'Re-roll your misses once more.']);
+K('dc11', 'DC', 'C', 'An Old Riverfolk Song', 'smallF', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'Remove 1 danger and hide the Lantern.', ['Brave Hearts', 6, 'plus', 1, 'def', 'Defending: +1 to your rolls.']);
 K('dc12', 'DC', 'C', 'Back Roads', '', [], 'Stays in play. The next reveal is ignored.', ['Feint', 3, 'minus', 1, '', 'Enemy rolls -1 this round.'], 'backroads');
 K('dc13', 'DC', 'C', 'Kestrel\'s Call', 'kestrelMap', [{ o: 'recHere', c: 'kestrel', u: 'e' }], 'Kestrel raises 1 knight of the nation where she stands.', ['Rally to Me', 5, 'lead', 2, 'char', 'With a companion: +2 captain re-rolls.']);
 K('dc14', 'DC', 'C', 'Darian\'s Horn', 'darianMap', [{ o: 'pol', nat: 'au', n: 1, wake: 1 }, { o: 'pol', nat: 'va', n: 0, wake: 1 }], 'White Kingdom wakes and steps toward war. Horse Lords wakes.', ['Horn Blast', 2, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
@@ -28,8 +28,8 @@ K('dc20', 'DC', 'C', 'Courage of Small Folk', 'small', [{ o: 'wakeAny' }], 'Wake
 K('dc21', 'DC', 'C', 'Messenger Birds', '', [{ o: 'draw', d: 'DC' }, { o: 'draw', d: 'DS' }], 'Draw a character card and a strategy card.', ['Warning Cry', 9, 'lead', 1, '', '+1 captain re-roll.']);
 K('dc22', 'DC', 'C', 'Sudden Ambush', 'leadAdj', [{ o: 'attack', lead: 1 }], 'An army with a captain attacks now.', ['Ambush', 2, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
 K('dc23', 'DC', 'C', 'The Wardens Watch', '', [], 'Stays in play until the Ashen Road. Shade Riders give the Hunt no re-roll.', ['Watchful', 6, 'nolead', 1, 'def', 'Defending: the enemy gets no re-rolls.'], 'watch');
-K('dc24', 'DC', 'C', 'Last Light', 'onroad', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'On the Ashen Road: remove 1 danger and hide the Company.', ['Final Stand', 1, 'plus', 1, '', '+1 to your rolls.']);
-// ------------------------------------------------ Dawn League: strategy deck (12 muster + 12 army)
+K('dc24', 'DC', 'C', 'Last Light', 'onroad', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'On the Ashen Road: remove 1 danger and hide the Lantern.', ['Final Stand', 1, 'plus', 1, '', '+1 to your rolls.']);
+// ------------------------------------------------ Dawn: strategy deck (12 muster + 12 army)
 K('ds01', 'DS', 'M', 'Call of the Forest Wardens', 'own:lanternvale', [{ o: 'rec', at: ['lanternvale'], nat: 'gr', u: ['e'] }], 'Lanternvale raises 1 Forest Wardens knight.', ['Forest Bows', 4, 'hit', 1, 'nat:gr', 'Forest Wardens army: score 1 extra hit.']);
 K('ds02', 'DS', 'M', 'Ironmonger Levy', 'own:hammerdeep', [{ o: 'rec', at: ['hammerdeep'], nat: 'df', u: ['r', 'r'] }], 'Hammerdeep raises 2 Stonehold Dwarves footmen.', ['Hammer and Anvil', 5, 'dice', 1, 'nat:df', 'Stonehold Dwarves army: +1 die.']);
 K('ds03', 'DS', 'M', 'Citadel Muster', 'own:citadel', [{ o: 'rec', at: ['citadel'], nat: 'au', u: ['e', 'l'] }], 'White Citadel raises 1 knight and 1 captain.', ['White Walls', 3, 'shield', 1, 'siege', 'In a siege: ignore 1 hit.']);
@@ -59,23 +59,23 @@ K('gc01', 'GC', 'C', 'The Coil', '', [{ o: 'tile', k: 'gcoil' }], 'Add the Coil 
 K('gc02', 'GC', 'C', 'The Crown Calls', '', [{ o: 'tile', k: 'gcrown' }], 'Add the Crown calls tile (a die, reveals, stops) for the Ashen Road.', ['Dread Call', 2, 'nolead', 1, '', 'The enemy gets no re-rolls.']);
 K('gc03', 'GC', 'C', 'The Cave Maw', '', [{ o: 'tile', k: 'gmaw' }], 'Add the Cave maw tile (3 danger, stops) for the Ashen Road.', ['From the Deep', 5, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
 K('gc04', 'GC', 'C', 'The Watchers', '', [{ o: 'tile', k: 'gwatch' }], 'Add the Watchers tile (1 danger, reveals, stops) for the Ashen Road.', ['Silent Sentries', 7, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
-K('gc05', 'GC', 'C', 'Sniffing Hounds', 'huntbox', [{ o: 'hunttile' }], 'Draw a hunt tile against the Company now (the Hunt counts 0).', ['Hounds', 6, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
-K('gc06', 'GC', 'C', 'Whispers of the Crown', 'revealed', [{ o: 'taint', n: 1 }], 'The Company is revealed: +1 danger.', ['Whispers', 8, 'minus', 1, 'def', 'Defending: enemy rolls -1.']);
-K('gc07', 'GC', 'C', 'Eyes in the Dark', 'riderNear', [{ o: 'reveal' }], 'A Shade Rider is in or next to the Company\'s region: reveal it.', ['Eyes Everywhere', 3, 'cancel', 1, '', 'Cancel the enemy combat card.']);
-K('gc08', 'GC', 'C', 'Black Tidings', 'revealed', [{ o: 'hunttile' }], 'The Company is revealed: draw a hunt tile (the Hunt counts 0).', ['Despair', 4, 'nolead', 1, 'att', 'Attacking: the enemy gets no re-rolls.']);
+K('gc05', 'GC', 'C', 'Sniffing Hounds', 'huntbox', [{ o: 'hunttile' }], 'Draw a hunt tile against the Lantern now (the Hunt counts 0).', ['Hounds', 6, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
+K('gc06', 'GC', 'C', 'Whispers of the Crown', 'revealed', [{ o: 'taint', n: 1 }], 'The Lantern is revealed: +1 danger.', ['Whispers', 8, 'minus', 1, 'def', 'Defending: enemy rolls -1.']);
+K('gc07', 'GC', 'C', 'Eyes in the Dark', 'riderNear', [{ o: 'reveal' }], 'A Shade Rider is in or next to the Lantern\'s region: reveal it.', ['Eyes Everywhere', 3, 'cancel', 1, '', 'Cancel the enemy combat card.']);
+K('gc08', 'GC', 'C', 'Black Tidings', 'revealed', [{ o: 'hunttile' }], 'The Lantern is revealed: draw a hunt tile (the Hunt counts 0).', ['Despair', 4, 'nolead', 1, 'att', 'Attacking: the enemy gets no re-rolls.']);
 K('gc09', 'GC', 'C', 'The Hunters\' Net', '', [], 'Stays in play until the Ashen Road. Each hunt roll gets 1 more re-roll.', ['Net', 9, 'lead', 1, '', '+1 captain re-roll.'], 'net');
-K('gc10', 'GC', 'C', 'Bitter Cold', 'prog2', [{ o: 'taint', n: 1 }], 'The Company has moved 2+ steps unseen: +1 danger.', ['Frostbite', 7, 'minus', 1, '', 'Enemy rolls -1 this round.']);
+K('gc10', 'GC', 'C', 'Bitter Cold', 'prog2', [{ o: 'taint', n: 1 }], 'The Lantern has moved 2+ steps unseen: +1 danger.', ['Frostbite', 7, 'minus', 1, '', 'Enemy rolls -1 this round.']);
 K('gc11', 'GC', 'C', 'Betrayal in the Camp', 'betray', [{ o: 'kill', who: 'random' }], 'Revealed next to a Gloam army: a random companion falls.', ['Knife in the Dark', 1, 'hit', 1, '', 'Score 1 extra hit.']);
-K('gc12', 'GC', 'C', 'The Crown\'s Weight', 'onroad', [{ o: 'taint', n: 1 }], 'The Company is on the Ashen Road: +1 danger.', ['Heavy Burden', 5, 'stop', 1, 'def', 'Defending: the battle ends after this round.']);
+K('gc12', 'GC', 'C', 'The Crown\'s Weight', 'onroad', [{ o: 'taint', n: 1 }], 'The Lantern is on the Ashen Road: +1 danger.', ['Heavy Burden', 5, 'stop', 1, 'def', 'Defending: the battle ends after this round.']);
 K('gc13', 'GC', 'C', 'Riders Abroad', 'riders', [{ o: 'nzmove' }], 'Move your Shade Riders and minions.', ['Wings of Dread', 3, 'nolead', 1, '', 'The enemy gets no re-rolls.']);
 K('gc14', 'GC', 'C', 'Summon the Riders', 'ridersPool', [{ o: 'recRiders', n: 2 }], 'Place 2 Shade Riders from reserve in Throne strongholds.', ['Shrieks', 6, 'minus', 1, '', 'Enemy rolls -1 this round.']);
 K('gc15', 'GC', 'C', 'The Marshal\'s Terror', 'marshalArmy', [{ o: 'attack', c: 'marshal' }], 'The Wraith-Marshal\'s army attacks now.', ['Black Captain', 2, 'lead', 2, 'lead', 'With a captain: +2 captain re-rolls.']);
 K('gc16', 'GC', 'C', 'Vael\'s Sermon', 'vael', [], 'Stays in play while Vael lives. Horse Lords cannot be stirred by dice.', ['Silver Tongue', 1, 'cancel', 1, '', 'Cancel the enemy combat card.'], 'sermon');
 K('gc17', 'GC', 'C', 'Brass Engines', 'vael', [{ o: 'rec', at: ['corvel'], nat: 'cv', u: ['r', 'r'] }], 'Vael in play: Brass Tower raises 2 footmen.', ['Brass Engines', 4, 'dice', 1, 'nat:cv', 'Brass Mages army: +1 die.']);
-K('gc18', 'GC', 'C', 'The Voice Speaks', 'voice', [{ o: 'discardOpp', n: 2 }], 'The Voice in play: the Dawn League discards 2 random cards.', ['Parley', 5, 'stop', 1, '', 'The battle ends after this round.']);
+K('gc18', 'GC', 'C', 'The Voice Speaks', 'voice', [{ o: 'discardOpp', n: 2 }], 'The Voice in play: the Dawn discards 2 random cards.', ['Parley', 5, 'stop', 1, '', 'The battle ends after this round.']);
 K('gc19', 'GC', 'C', 'Terror on the Wind', 'riderOnDawn', [{ o: 'hitsRider', n: 1 }], 'A Dawn army sharing a region with a Shade Rider takes 1 hit.', ['Terror', 3, 'hit', 1, 'lead', 'With a captain: score 1 extra hit.']);
 K('gc20', 'GC', 'C', 'Dark Wings', 'riders', [{ o: 'nzmove' }, { o: 'draw', d: 'GC' }], 'Move your Shade Riders, then draw a character card.', ['Swoop', 8, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
-K('gc21', 'GC', 'C', 'Treachery', '', [{ o: 'discardOpp', n: 1 }, { o: 'draw', d: 'GC' }], 'The Dawn League discards a random card. Draw a character card.', ['Traitor Gate', 2, 'minus', 1, 'att', 'Attacking: enemy rolls -1.']);
+K('gc21', 'GC', 'C', 'Treachery', '', [{ o: 'discardOpp', n: 1 }, { o: 'draw', d: 'GC' }], 'The Dawn discards a random card. Draw a character card.', ['Traitor Gate', 2, 'minus', 1, 'att', 'Attacking: enemy rolls -1.']);
 K('gc22', 'GC', 'C', 'Spite of the Throne', 'loneComp', [{ o: 'killLone' }], 'A companion standing without a Dawn army falls.', ['Spite', 6, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
 K('gc23', 'GC', 'C', 'Cruel Muster', '', [{ o: 'rec', at: ['spire', 'gallowmere', 'wraithpass', 'blackgate', 'hollowdeep', 'cragmaw'], nat: 'pt', u: ['e'] }], 'A Throne stronghold raises 1 knight.', ['Cruelty', 7, 'plus', 1, 'att', 'Attacking: +1 to your rolls.']);
 K('gc24', 'GC', 'C', 'Ill Omens', '', [{ o: 'draw', d: 'GC' }, { o: 'draw', d: 'GS' }], 'Draw a character card and a strategy card.', ['Omen', 9, 'lead', 1, '', '+1 captain re-roll.']);
@@ -88,7 +88,7 @@ K('gs05', 'GS', 'M', 'Pits of Cragmaw', 'own:cragmaw', [{ o: 'rec', at: ['cragma
 K('gs06', 'GS', 'M', 'Hollowdeep Stirs', 'own:hollowdeep', [{ o: 'rec', at: ['hollowdeep'], nat: 'pt', u: ['r', 'r'], same: 1 }], 'Hollowdeep raises 2 Throne footmen.', ['Tunnels', 5, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
 K('gs07', 'GS', 'M', 'The Throne Commands', '', [{ o: 'pol', nat: 'pt', n: 1 }, { o: 'draw', d: 'GS' }], 'The Pale Throne steps toward war. Draw a strategy card.', ['Iron Will', 6, 'lead', 1, '', '+1 captain re-roll.']);
 K('gs08', 'GS', 'M', 'Brass Mages Mobilises', '', [{ o: 'pol', nat: 'cv', n: 1 }, { o: 'rec', at: ['corvel'], nat: 'cv', u: ['e'] }], 'Brass Mages steps toward war. Brass Tower raises 1 knight.', ['Brass Shields', 4, 'shield', 1, '', 'Ignore 1 hit.']);
-K('gs09', 'GS', 'M', 'Threats and Bribes', '', [], 'Stays in play until a Dawn nation goes to war. The Dawn League cannot stir nations with dice.', ['Bribed Captain', 2, 'cancel', 1, '', 'Cancel the enemy combat card.'], 'bribes');
+K('gs09', 'GS', 'M', 'Threats and Bribes', '', [], 'Stays in play until a Dawn nation goes to war. The Dawn cannot stir nations with dice.', ['Bribed Captain', 2, 'cancel', 1, '', 'Cancel the enemy combat card.'], 'bribes');
 K('gs10', 'GS', 'M', 'Gold for Swords', '', [{ o: 'recWar', n: 2 }], 'Raise 1 footman in each of 2 settlements of nations at war.', ['Mercenaries', 9, 'dice', 1, 'att', 'Attacking: +1 die.']);
 K('gs11', 'GS', 'M', 'Endless Columns', 'own:blackgate', [{ o: 'rec', at: ['blackgate'], nat: 'pt', u: ['r', 'r', 'r'], same: 1 }], 'Blackgate raises 3 Throne footmen.', ['Endless Ranks', 7, 'dice', 1, '', '+1 combat die (max 5).']);
 K('gs12', 'GS', 'M', 'The Fell Smiths', 'own:spire', [{ o: 'rec', at: ['spire'], nat: 'pt', u: ['e', 'e'], same: 1 }], 'Morvast Spire raises 2 Throne knights.', ['Black Steel', 3, 'plus', 1, '', '+1 to your rolls.']);

@@ -1,4 +1,4 @@
-/* Gloamwar simple play (the default): a turn rail with the real turn steps, the Company's road as a hero strip, ONE primary
+/* Gloamwar simple play (the default): a turn rail with the real turn steps, the Lantern's road as a hero strip, ONE primary
    button and at most two secondary choices. The engine, the AI and the full controls stay underneath ("Full controls").
    Every option is a legal move ranked by the AI's own scoring (ai.js scoreTop), so the label and the move always match. */
 var SIMPLE = { on: true, pending: null, cur: null, checkT: 0, rollT: 0, skip: false, intent: null, sb: null, round: null, key: '' };
@@ -18,7 +18,7 @@ var S_WHY = { cmove: 'The lantern reaching the Kiln wins the war.', chide: 'A hi
 function sJ(m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return JSON.stringify(c); }
 function sEq(a, b) { return !!a && !!b && sJ(a) === sJ(b); }
 SIMPLE.chap = function () { try { if (!G || !G.scn) return 99; var ch = CAMPAIGN.chapters; for (var i = 0; i < ch.length; i++) if (ch[i].id === G.scn.id) return i + 1; } catch (e) { } return 99; };
-// what the player may choose between: chapters 1-5 only the Company, battles and marches (plus what the chapter goal needs); the rest unlocks with the campaign
+// what the player may choose between: chapters 1-5 only the Lantern, battles and marches (plus what the chapter goal needs); the rest unlocks with the campaign
 SIMPLE.cats = function () {
   var n = SIMPLE.chap(), ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; }, c = { lantern: 1, attack: 1, march: 1 };
   var g = G.scn && G.scn.goal ? G.scn.goal.k : '';
@@ -259,7 +259,7 @@ SIMPLE.railStep = function () {
   if (G.phase === 'hunt') return human('G') ? 'lantern' : 'roll';
   return human(sideToAct(G)) ? 'act' : 'rival';
 };
-SIMPLE.track = function () {   // the Company's road: steps walked toward the gates, then the Ashen Road to the Kiln
+SIMPLE.track = function () {   // the Lantern's road: steps walked toward the gates, then the Ashen Road to the Kiln
   var d0 = gateDist('lanternvale'), F = G.F, w = F.road >= 0 ? d0 + F.road : Math.max(0, d0 - Math.max(0, gateDist(F.loc) - F.prog));
   return { w: Math.min(w, d0 + ROAD_STEPS), n: d0 + ROAD_STEPS, gate: d0 };
 };
@@ -290,13 +290,13 @@ function sBtn(o, i, pri) {
   var L = SIMPLE.label(o), nw = '';
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
   var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
-  var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
+  var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = o._sim || ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
   return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
   SIMPLE.why = '';
-  if (G.win) { q = G.win.side === me ? 'Victory!' : 'Defeat'; sub = 'The war is decided.'; }
+  if (G.win) { q = G.scn ? (G.win.side === me ? 'Chapter won!' : 'Chapter lost') : G.win.side === me ? 'Victory!' : 'Defeat'; sub = G.scn ? '' : 'The war is decided.'; }
   else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Lantern ' + t.w + ' of ' + t.n + ' steps · danger ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; SIMPLE.why = 'Each turn: the lantern, the dice, your moves, the rival\'s moves, then this check.'; }
   else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its hunt dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><span class="sml">each die is one action this turn</span></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
   else if (P === 'round') { q = 'Battle'; sub = ''; }
@@ -314,6 +314,12 @@ SIMPLE.dock = function () {
     if (cur.lamp) { q = 'Lamp: turn your ' + DICE.word(SIMPLE.lampDie) + ' die into'; sub = 'Pick the face. Tap the lamp to keep the die.'; } else if (SIMPLE.lampSel) { q = 'Lamp: tap the die to change'; sub = 'Tap the lamp again to keep your dice.'; } }
   if ((G.pend && G.pend.h === 'battle') || P === 'round' || P === 'hunt') btns = '';
   var lg = innerWidth >= 1000 ? '<div class="slog"><h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('') + '</div>' : '';
+  if (lg && G.scn && G.scn.goal) {   // PC: the chapter goal card fills the dock under the moves (goal, live progress, star goals)
+    var gi = null; try { gi = window.TB && TB.goalInfo ? TB.goalInfo(G) : null; } catch (e) { }
+    var chd = (window.CAMPAIGN && CAMPAIGN.chapters || []).filter(function (c) { return c.id === G.scn.id; })[0];
+    lg = '<div class="slog sgoalc"><h4>' + (chd ? chd.title : 'This chapter') + '</h4><p>' + G.scn.goal.text + '</p>' + (gi && gi.parts.length ? '<p class="gp">' + gi.parts.join(' · ') + '</p>' : '')
+      + (chd && chd.stars ? '<ul>' + chd.stars.map(function (st) { return '<li>' + st.text + '</li>'; }).join('') + '</ul>' : '') + '<p class="gt">Turn ' + G.turn + (G.scn.lim ? ' of ' + G.scn.lim : '') + '</p></div>' + lg;
+  }
   el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div>' + tray + '<p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
   el.querySelectorAll('.stdie').forEach(function (d) { d.onclick = function () { if (d.getAttribute('data-lamp')) SIMPLE.lamp(); else if (d.getAttribute('data-f')) SIMPLE.pickDie(d.getAttribute('data-f')); }; d.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); } }; });
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
@@ -357,7 +363,7 @@ SIMPLE.scene = function () {
     var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld;
     var hits = R && R.B ? (att ? R.B.takenA : R.B.takenD) : 0;
     return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
-      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + (n + (l || 0)) + '<span class="slbl"> figures</span>' + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
+      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + (n + (l || 0)) + '<span class="slbl"> standing</span>' + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
   };
   var dice = '';
   if (R && R.B) { var mk2 = function (o, cls) { o = o || {}; return (o.r || []).map(function (v) { var hit = v !== 1 && v >= (o.need || 5); return '<span class="sd ' + cls + (hit ? ' hit' : '') + '">' + v + '</span>'; }).join(''); };
@@ -369,7 +375,13 @@ SIMPLE.scene = function () {
   else if (R) res = '<p class="sres">Round ' + (R.B.round || sb.round) + ': you lose ' + ((meA ? R.B.takenA : R.B.takenD) || 0) + ', they lose ' + ((meA ? R.B.takenD : R.B.takenA) || 0) + '</p>';
   var cur = SIMPLE.cur, btns;
   if (R) btns = '<button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">' + (B ? 'next step of the battle' : 'back to the map') + '</span></button>';
-  else if (cur && cur.opts && cur.scene) btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
+  else if (cur && cur.opts && cur.scene) {
+    if (G.pend && G.pend.h === 'battle' && window.ADV && !cur._odds) {   // the lit battle choice is the one with the best odds (fewest losses on a tie); Retreat is never lit
+      cur._odds = 1; cur.opts.forEach(function (o) { o._p = -1; o._l = 0; if (['cont', 'stand', 'field', 'walls', 'bcard'].indexOf(o.m.t) >= 0) { try { var r = ADV.sim(o.m, 16); if (r) { o._p = r.p; o._l = r.lost || 0; o._sim = r; } } catch (e) { } } });
+      cur.opts.sort(function (a, b) { return (b._p - a._p) || (a._l - b._l); });
+    }
+    btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
+  }
   else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">the battle goes on</span></button>';
   el.innerHTML = '<div class="sbox"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
@@ -381,7 +393,7 @@ SIMPLE.scene = function () {
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
   el.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { SIMPLE.act(b.getAttribute('data-act')); }; });
 };
-SIMPLE.huntScene = function (el) {   // the Company's step: the hunt dice roll, then unseen or found (+taint)
+SIMPLE.huntScene = function (el) {   // the Lantern's step: the hunt dice roll, then unseen or found (+taint)
   var h = SIMPLE.hunt, e = h.e, found = e.hits > 0, me = UI.side === 'D';
   var dice = e.rolls.map(function (v) { return '<span class="sd f' + (v >= e.need ? ' hit' : '') + '">' + v + '</span>'; }).join('');
   var res = found ? (me ? 'Found! ' : 'Found it! ') + (h.dmg > 0 ? '+' + h.dmg + ' danger' : h.tile ? h.tile : '') : (me ? 'Unseen. The lantern walks on.' : 'Missed. The lantern slips past.');

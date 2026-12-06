@@ -3,8 +3,8 @@
 // makes real moves on the real board and learns the rule from the consequence. Test: node gloamwar/tools/lessons-test.js (402x874 and 1366x768).
 //
 // RULE -> LESSON
-//   the hooded Character die walks the Company one step; each step may wake the hunt .......... walk
-//   a revealed Company must hide before it can walk again ...................................... hide
+//   the hooded Character die walks the Lantern one step; each step may wake the hunt .......... walk
+//   a revealed Lantern must hide before it can walk again ...................................... hide
 //   a Muster die steps one nation toward war; only nations at war fight ........................ war
 //   an Army die moves up to two armies one region; armies can stand together .................. march
 //   an Army die attacks next door: dice hit on 5 or 6, a battle ends the fight ................. fight
@@ -21,7 +21,7 @@
   var tokOf = function (rid, side) { return function () { return document.getElementById('tok-' + rid + '-' + side) || $('[data-tap="s:' + rid + '"]'); }; };
   var dieOf = function (f) { return function () { return $('#mydice .die.can[data-f="' + f + '"]') || $('#mydice .die[data-f="' + f + '"]'); }; };
   var actBtn = function (k) { return function () { return $('#acts .act[data-key="' + k + '"]'); }; };
-  // build the real game, then overwrite the table: Dawn dice (the Gloam has none, so the rival never acts), nations, armies, Company, hand
+  // build the real game, then overwrite the table: Dawn dice (the Gloam has none, so the rival never acts), nations, armies, Lantern, hand
   function stage(sp) {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { if (window.TUT) TUT.stop(); } catch (e) { }
     UI.fast = false; AIDELAY = 20; window.ANIM = false;
@@ -37,19 +37,19 @@
     render(); L.base = sp.base ? sp.base() : 0;
   }
   var lessons = [
-    { id: 'walk', title: 'Walk the Company', rule: 'The hooded Character die walks the Company one step toward the Kiln. A step can wake the Hunt.', par: 1,
-      goal: 'Move the Company one step.',
+    { id: 'walk', title: 'Walk the Lantern', rule: 'The hooded Character die walks the Lantern one step toward the Kiln. A step can wake the Hunt.', par: 1,
+      goal: 'Move the Lantern one step.',
       setup: function () { stage({ dice: ['C', 'X', 'E'], focus: 'lanternvale' }); },
       success: function () { return G.F.tried; },
-      fail: function () { return usedN() > 0 && !G.F.tried ? 'That die cannot walk the Company. Only the hooded Character die does.' : false; },
-      hints: ['Which of your three dice shows a hooded figure?', { say: 'Tap the hooded die, then Move Company.', target: function () { return UI.die == null ? dieOf('C')() : actBtn('cmove')(); } }],
-      debrief: 'One Character die, one step. The Company has now moved, so it is easier to find.' },
-    { id: 'hide', title: 'Hide the Company', rule: 'A revealed Company cannot walk until it hides again. Hiding also costs a Character die.', par: 1,
-      goal: 'Hide the Company again.',
+      fail: function () { return usedN() > 0 && !G.F.tried ? 'That die cannot walk the Lantern. Only the hooded Character die does.' : false; },
+      hints: ['Which of your three dice shows a hooded figure?', { say: 'Tap the hooded die, then Move Lantern.', target: function () { return UI.die == null ? dieOf('C')() : actBtn('cmove')(); } }],
+      debrief: 'One Character die, one step. The Lantern has now moved, so it is easier to find.' },
+    { id: 'hide', title: 'Hide the Lantern', rule: 'A revealed Lantern cannot walk until it hides again. Hiding also costs a Character die.', par: 1,
+      goal: 'Hide the Lantern again.',
       setup: function () { stage({ dice: ['C', 'M', 'E'], hid: false, focus: 'lanternvale' }); },
       success: function () { return G.F.hid; },
-      fail: function () { return usedN() > 0 && !G.F.hid ? 'That die cannot hide the Company. Use the hooded Character die.' : false; },
-      hints: ['The lantern disc is red: the Company is seen. Which die hides it?', { say: 'Tap the hooded die, then Hide Company.', target: function () { return UI.die == null ? dieOf('C')() : actBtn('chide')(); } }],
+      fail: function () { return usedN() > 0 && !G.F.hid ? 'That die cannot hide the Lantern. Use the hooded Character die.' : false; },
+      hints: ['The lantern disc is red: the Lantern is seen. Which die hides it?', { say: 'Tap the hooded die, then Hide Lantern.', target: function () { return UI.die == null ? dieOf('C')() : actBtn('chide')(); } }],
       debrief: 'Hidden again: next turn it can walk.' },
     { id: 'war', title: 'Wake a nation', rule: 'A Muster die steps one nation closer to war. Only nations at war can fight or muster troops.', par: 1,
       goal: 'Bring White Kingdom to war.',

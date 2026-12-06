@@ -103,13 +103,13 @@ function recSpots(G, side, op, u) { var ki = u === 'r' ? 0 : u === 'e' ? 1 : 2; 
 function autoOp(G, s, op, d, p) {
   switch (op.o) {
     case 'cmove': companyMove(G, true); return G.pend !== p ? 'sub' : 'done';
-    case 'hide': G.F.hid = true; log(G, 'D', 'The Company hides', 'company'); return 'done';
+    case 'hide': G.F.hid = true; log(G, 'D', 'The Lantern hides', 'company'); return 'done';
     case 'heal': G.F.taint = Math.max(0, G.F.taint - op.n); log(G, 'D', 'Danger -' + op.n + ' (' + G.F.taint + ')', 'heal'); return 'done';
     case 'taint': G.F.taint = Math.min(TAINT_MAX, G.F.taint + op.n); log(G, 'G', '+' + op.n + ' danger (' + G.F.taint + ')', 'taint'); checkRingWin(G); return 'done';
     case 'tile': addSpecial(G, op.k); return 'done';
     case 'draw': drawCard(G, s, op.d); return handLimit(G, s) ? 'sub' : 'done';
     case 'pol': if (op.wake) wake(G, op.nat, 'card'); if (op.n) polStep(G, op.nat, op.n, 'card'); ev(G, { k: 'pol', n: op.nat }); return 'done';
-    case 'discardOpp': for (var i = 0; i < op.n; i++) { var h = G.hand[other(s)]; if (!h.length) break; var c = h.splice(Math.floor(rngNext(G) * h.length), 1)[0]; G.disc.push(c); } log(G, s, (s === 'D' ? 'The Gloam' : 'The Dawn League') + ' loses ' + op.n + ' card' + (op.n > 1 ? 's' : ''), 'discard'); return 'done';
+    case 'discardOpp': for (var i = 0; i < op.n; i++) { var h = G.hand[other(s)]; if (!h.length) break; var c = h.splice(Math.floor(rngNext(G) * h.length), 1)[0]; G.disc.push(c); } log(G, s, (s === 'D' ? 'The Gloam' : 'The Dawn') + ' loses ' + op.n + ' card' + (op.n > 1 ? 's' : ''), 'discard'); return 'done';
     case 'hunttile': var t = drawTile(G); resolveTile(G, t, 'card', 0); return G.pend !== p ? 'sub' : 'done';
     case 'reveal': if (G.F.hid) { revealCompany(G); return G.pend !== p ? 'sub' : 'done'; } return 'done';
     case 'kill': var cs = companions(G); if (cs.length) killChar(G, cs[Math.floor(rngNext(G) * cs.length)], 'betrayed'); return 'done';

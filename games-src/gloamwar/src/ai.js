@@ -39,7 +39,7 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
   });
   // politics
   NAT_ORDER.forEach(function (n) { var p = G.pol[n], w = (3 - p.s) * 1.2 + (p.a ? 0.6 : 0); v += natSide(n) === s ? w : -w; });
-  // the Company
+  // the Lantern
   var F = G.F, ring = 0;
   var road = F.road >= 0 ? (ROAD_STEPS - F.road) : ROAD_STEPS + Math.max(0, gateDist(F.loc) - F.prog * 0.7);
   ring -= road * 3.2; ring -= F.taint * 2.3 + (F.taint >= 9 ? (F.taint - 8) * 4 : 0);
@@ -134,7 +134,7 @@ function aiPick(G, L) {
     return { t: 'cdone' };
   }
   if (G.phase === 'hunt') {
-    var hr = huntRange(G), want = F.road >= 0 ? 9 : gateDist(F.loc) - F.prog <= 4 ? Math.max(3, companions(G).length - 1) : 2; if (companions(G).length >= 5 && G.turn >= 3) want++; if (L === 'easy') want = Math.max(1, want - 1); if (G.turn === 1) want = Math.max(hr[0], 1);
+    var hr = huntRange(G), want = F.road >= 0 ? 9 : gateDist(F.loc) - F.prog <= 4 ? Math.max(3, companions(G).length - 1) : 2; if (companions(G).length >= 5 && G.turn >= 3) want++; if (L === 'easy') want = Math.max(1, want - 1); if (G.turn === 1) want = Math.max(hr[0], 1); if (G.scn && G.scn.huntMax) want = Math.min(want, G.scn.huntMax);   // a teaching chapter caps the rival's hunt so the Lantern can walk
     return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], want)) };
   }
   // action phase
