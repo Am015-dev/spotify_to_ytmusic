@@ -73,6 +73,9 @@ svg{display:block}
 .wh-aup{position:absolute;right:6px;top:6px;background:var(--gold);color:var(--ink);border-radius:8px;padding:1px 6px;font-weight:800;font-size:14px}
 .wh-act.wh-ok{border-color:#ffe27a;box-shadow:0 0 0 3px rgba(255,226,122,.55),0 3px 8px rgba(0,0,0,.35);animation:whpulse 1.4s ease-in-out infinite}
 .wh-act.wh-sel{transform:translateY(-6px);border-color:#fff;box-shadow:0 0 0 4px var(--leaf),0 8px 16px rgba(0,0,0,.4);animation:none}
+.wh-actone{justify-content:center}
+.wh-actone .wh-act{width:min(220px,60%)}
+.wh-achg{position:absolute;right:6px;top:8px;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px}
 @keyframes whpulse{50%{box-shadow:0 0 0 6px rgba(255,226,122,.25),0 3px 8px rgba(0,0,0,.35)}}
 /* card faces */
 .wh-handrow{display:flex;gap:8px;height:100%;align-items:flex-end;padding:4px 4px 2px}
@@ -554,6 +557,7 @@ body.wh-motion .wh-visitor{transition:none}
   body[data-ph="hand"] #wh-prompt .wh-prev{display:none}
   body[data-ph="act"]:has(#wh-go:not(:disabled)) #wh-prompt{display:none}
   body[data-ph="act"] #wh-go{flex:1 1 200px}body[data-ph="act"] #wh-alt{flex:1 1 120px}
+  body.wh-keepsug #wh-prompt{display:none}body.wh-keepsug #wh-go{flex:1 1 200px}body.wh-keepsug #wh-alt{flex:1 1 120px;flex-direction:row}
   .wh-chip img{height:56px!important}
   .wh-chn{font-size:14px!important}.wh-chc .wh-ic{width:18px;height:18px;flex-basis:18px}
   .wh-hs{flex:1 1 0!important;min-width:0;max-width:78px}.wh-handtog,.wh-sheetbtn{flex:none}

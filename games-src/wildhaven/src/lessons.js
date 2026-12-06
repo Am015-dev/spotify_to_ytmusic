@@ -72,7 +72,7 @@ var WHL = (function () {
       steps: [] },
     { id: 'l4', title: 'New Cards', short: 'Snap a card from the display', goal: 'Snap the card you want from the display!', voice: 'The display shows what is on offer. Pick, do not guess.', finale: 'New card in hand!',
       reward: { stem: 'ui-act-cards', name: 'Cards action', line: 'Unlocked: draw and snap cards' },
-      setup: function () { var G = base(24); setSlot(G, 0, 'cards', 5); return G; },
+      setup: function () { var G = base(24); setSlot(G, 0, 'cards', 5); G.disp = G.disp.slice(0, 3).concat([null, null, null]); return G; },
       stars: [{ text: 'Card taken', want: 'Get a new card', how: 'Use Cards' }, { text: 'Snapped from the display', want: 'Snap a display card', how: 'Take a lit display card instead of drawing' }, { text: 'Kept 25 money', want: 'Spend nothing', how: 'Cards costs no money' }],
       got: function (G) { var p = G.pl[0]; return [p.hand.length > startHand, p.hand.some(function (c) { return lesDisp && lesDisp.indexOf(c) >= 0; }), p.money >= 25]; },
       done: function (G) { return G.pl[0].hand.length > startHand && (top(G).seat !== 0 || top(G).k === 'turn'); },

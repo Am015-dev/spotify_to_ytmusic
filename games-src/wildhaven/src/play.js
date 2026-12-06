@@ -113,6 +113,16 @@ var WHP = (function () {
   }
 
   // ------------------------------------------------------------------ plan: what the current decision lights up
+  function suggestKeep(n) {
+    var g = WH.clone(G), s = WH.toMove(g), out = [];
+    try { for (var i = 0; i < n; i++) { var t = g.pend[g.pend.length - 1]; if (!t || t.k !== 'keep' || t.seat !== s) break; var mv = WHAI.choose(g, 'normal'); if (!mv || mv.t !== 'keep') break; out.push(mv.c); WH.apply(g, mv); } } catch (e) { return null; }
+    return out.length === n ? out : null;
+  }
+  function act0() {   // after applying moves directly (suggested keep): same follow-up as act() without a new move
+    U = { mapWhole: U.mapWhole }; sfx('card'); toast('Hand kept'); save();
+    hooks.act.forEach(function (f) { try { f(G, { t: 'keep' }, H); } catch (e) { console.error(e); } });
+    render(); runAI();
+  }
   function plan() {
     var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
     if (!G) return P;
@@ -129,10 +139,20 @@ var WHP = (function () {
     P.why = t.why || '';
     if (k === 'keep') {
       P.step = 0; P.kept = t.kept || [];
-      by(function (m) { return m.t === 'keep'; }).forEach(function (m) { use(m); P.hand[m.c] = function () { toast('Kept ' + WHR.nm(m.c)); act(m); }; });
-      var left = (t.n || 4) - P.kept.length;
-      P.prompt = 'Keep ' + left + ' more card' + (left === 1 ? '' : 's');
-      P.sub = 'Tap the cards you want to start with.';
+      var left = (t.n || 4) - P.kept.length, km = by(function (m) { return m.t === 'keep'; });
+      var sug = U.keepOwn || P.kept.length ? null : suggestKeep(left);
+      km.forEach(use);
+      if (sug) {   // first-time friendly: one suggested starting hand (AI pick), one tap; picking your own is opt-in
+        P.only = sug;
+        P.prompt = 'Your starting hand';
+        P.sub = 'Picked for a strong start.';
+        P.primary = { label: 'Start with these ' + left + ' cards', fn: function () { sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
+        P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
+      } else {
+        km.forEach(function (m) { P.hand[m.c] = function () { toast('Kept ' + WHR.nm(m.c)); act(m); }; });
+        P.prompt = 'Keep ' + left + ' more card' + (left === 1 ? '' : 's');
+        P.sub = 'Tap the cards you want to start with.';
+      }
     } else if (k === 'turn') {
       var actsM = by(function (m) { return m.t === 'act'; });
       // lessons reveal features step by step: locked action cards are not lit (never empties the list, so no stall)
@@ -247,8 +267,9 @@ var WHP = (function () {
     if (c && A0.parentNode !== dockB) { dockB.insertBefore(H0, $('#wh-prompt')); dockB.insertBefore(A0, H0); }
     if (!c && A0.parentNode !== bot) { bot.appendChild(A0); bot.appendChild(H0); }
     var ph = phase(c, needHand); document.body.setAttribute('data-ph', ph);
+    document.body.classList.toggle('wh-keepsug', !!P.only);
     var M = $('#wh-map'); M.innerHTML = ''; M.appendChild(WHR.map(G, H, P));
-    var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, P));
+    var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, Object.assign({}, P, { dock: c })));
     var Hd = $('#wh-hand'); Hd.innerHTML = '';
     if (c) {   // phone: the hand is a drawer; its button sits in the HUD row and opens the hand inside the dock
       var nh = G.pl[H].hand.length, hb2 = L.querySelector('.wh-hud'), ht = el('button', 'wh-handtog' + (U.handOpen ? ' wh-on' : '')); ht.type = 'button'; ht.id = 'wh-handtog';
@@ -463,7 +484,7 @@ var WHP = (function () {
     if (!G || G.over || ((window.WH_TURBO || (window.GXS && GXS.on)) && !window.WH_TIPS)) return;
     var co = document.getElementById('wh-coach'); if ((co && !co.hidden) || (window.WHL && WHL.cur()) || aiWait) return;   // one bubble at a time: lessons coach, the tip waits
     var seen; try { seen = JSON.parse(localStorage.getItem('wh-words-seen') || '{}') || {}; } catch (e) { seen = {}; }
-    var cards = [].slice.call(document.querySelectorAll('[data-hand], [data-disp]'));
+    var cards = [].slice.call(document.querySelectorAll('[data-hand].wh-sel, [data-hand].wh-ok, [data-disp].wh-sel, [data-disp].wh-ok'));   // only the cards this step is about
     for (var i = 0; i < cards.length; i++) {
       var ce = cards[i], zq = ce.querySelector('[data-zoom]'), id = ce.getAttribute('data-hand') || (zq && zq.getAttribute('data-zoom'));
       if (!id || !WH.CARD[id]) continue;
@@ -641,7 +662,7 @@ var WHP = (function () {
     var o = t.closest('[data-opp]'); if (o) { oppWin(+o.getAttribute('data-opp')); return; }
     if (t.closest('#wh-dispbtn')) { dispWin(); return; }
     if (t.closest('#wh-go')) { if (P.primary) P.primary.fn(); return; }
-    var a = t.closest('[data-act]'); if (a && !t.closest('.wh-oppwin')) { var k = a.getAttribute('data-act'); if (P.acts[k]) { U.act = k; U.x = 0; sfx('select'); render(); } else { if (P.locked && P.locked.indexOf(k) >= 0) toast(WHR.lockWhy(k)); nudge(); } return; }
+    var a = t.closest('[data-act]'); if (a && !t.closest('.wh-oppwin')) { var k = a.getAttribute('data-act'); if (P.acts[k]) { U.act = (U.act === k && narrow()) ? null : k; U.x = 0; sfx('select'); render(); } else { if (P.locked && P.locked.indexOf(k) >= 0) toast(WHR.lockWhy(k)); nudge(); } return; }
     var h = t.closest('[data-hand]'); if (h) { var f = P.hand[h.getAttribute('data-hand')]; if (f) f(); else zoom(h.getAttribute('data-hand')); return; }
     var d = t.closest('[data-disp]'); if (d) { var i = +d.getAttribute('data-disp'), g = P.disp[i]; if (g) { if (GX.open) GX.close(); g(); } else zoom(G.disp[i]); return; }
     var x = t.closest('.wh-hex'); if (x && !t.closest('.wh-oppwin')) { var hf = P.hex[x.getAttribute('data-cell')]; if (hf) hf(); else if (Object.keys(P.hex).length) nudge(); return; }

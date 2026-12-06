@@ -218,7 +218,7 @@ var WHR = (function () {
           else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
           g.appendChild(pic);
         } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
-        if (enc) { var t = sv('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+        if (enc) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
       }
       s.appendChild(g);
     });
@@ -275,6 +275,7 @@ var WHR = (function () {
   function acts(G, seat, P) {
     var p = G.pl[seat], row = el('div', 'wh-actrow'), lit = P.acts || {};
     p.slots.forEach(function (a, i) {
+      if (P.dock && P.selAct && P.selAct !== a) return;   // phone: once picked, only the chosen card stays (tap it to change)
       var b = el('button', 'wh-act' + (lit[a] ? ' wh-ok' : '') + (P.selAct === a ? ' wh-sel' : '')); b.type = 'button'; b.setAttribute('data-act', a);
       if (lit[a]) b.setAttribute('data-legal', '1');
       var u = WHART.url(ACTIMG[a]); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
@@ -282,7 +283,8 @@ var WHR = (function () {
       b.appendChild(el('span', 'wh-aname', a === 'assoc' ? 'Asso\u00ADciation' : actName(a)));
       if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
       if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
-      b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : ''));
+      if (P.dock && P.selAct === a) { row.classList.add('wh-actone'); b.appendChild(el('span', 'wh-achg', 'Change')); }
+      b.setAttribute('aria-label', (P.dock && P.selAct === a ? 'Change action. ' : '') + actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : ''));
       row.appendChild(b);
     });
     return row;
@@ -295,7 +297,7 @@ var WHR = (function () {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);
     if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
-    p.hand.forEach(function (id) {
+    (P.only || p.hand).forEach(function (id) {
       var c = card(id, { G: G, seat: seat, tag: 'button', dock: P.dock }); c.type = 'button';
       if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
       if (P.kept && P.kept.indexOf(id) >= 0) c.classList.add('wh-kept');
