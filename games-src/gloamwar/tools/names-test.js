@@ -19,6 +19,6 @@ Object.keys(N.regions).forEach(id => ok(W.REG[id] && W.REG[id].n === N.regions[i
 const olds = N.old.map(p => p[0]).filter(o => !N.old.some(p => p[1].includes(o)) && o !== 'taint' && o !== 'Taint');
 const LIT = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g;
 const files = fs.readdirSync(path.join(D, 'src')).filter(f => /\.(js|html)$/.test(f) && !['names.js', 'map.js', 'icons.js'].includes(f)).map(f => path.join(D, 'src', f)).concat([path.join(D, 'campaign.json')]);
-files.forEach(f => { const t = fs.readFileSync(f, 'utf8'); (t.match(LIT) || []).forEach(s => { if (!/ |^.[A-Z]/.test(s) || /pa-|^.\s*[#.\[]/.test(s)) return; olds.forEach(o => { if (new RegExp('(?<![A-Za-z])' + o + '(?![a-z])').test(s)) ok(false, path.basename(f) + ': old name "' + o + '" in ' + s.slice(0, 80)); }); if (/(?<![A-Za-z.])[Tt]aint(?![a-z])/.test(s) && / /.test(s)) ok(false, path.basename(f) + ': "taint" in ' + s.slice(0, 80)); }); });
+files.forEach(f => { const t = fs.readFileSync(f, 'utf8'); (t.match(LIT) || []).forEach(s => { if (!/ |^.[A-Z]/.test(s) || /pa-|^.\s*[#.\[]/.test(s)) return; olds.forEach(o => { if (new RegExp('(?<![A-Za-z_#./-])' + o + '(?![a-z_=-])').test(s)) ok(false, path.basename(f) + ': old name "' + o + '" in ' + s.slice(0, 80)); }); if (/(?<![A-Za-z.])[Tt]aint(?![a-z])/.test(s) && / /.test(s)) ok(false, path.basename(f) + ': "taint" in ' + s.slice(0, 80)); }); });
 console.log(fail ? 'names-test: ' + fail + ' failures' : 'names-test OK: ' + nat.length + ' nations, ' + all.length + ' names, no look-alikes, no old names');
 process.exit(fail ? 1 : 0);

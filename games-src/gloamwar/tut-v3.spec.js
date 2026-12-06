@@ -19,13 +19,13 @@ const ov = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.b
       const hud = parts.map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { s, r: { left: r.left, top: r.top, right: r.right, bottom: r.bottom } }; });
       const w = document.getElementById('tw-guide').getBoundingClientRect(); return { L, parts, hud, w: { left: w.left, top: w.top, right: w.right, bottom: w.bottom }, lines: document.querySelectorAll('#guide line').length }; });
     ok(g.L.length === g.parts.length, tag + ' guide labels ' + g.L.length + ' of ' + g.parts.length + ' HUD parts, missing ' + g.parts.filter(s => !g.L.some(l => l.f === s)).join(','));
-    ok(g.lines >= g.L.length, tag + ' captain lines');
+    ok(g.lines >= g.L.length, tag + ' strategos lines');
     g.L.forEach((a, i) => { g.L.forEach((c, j) => { if (j > i && ov(a.r, c.r)) fails.push(tag + ' labels overlap ' + a.f + ' ' + c.f); }); if (ov(a.r, g.w)) fails.push(tag + ' label over guide window ' + a.f); g.hud.forEach(h => { if (ov(a.r, h.r)) fails.push(tag + ' label ' + a.f + ' covers ' + h.s); }); if (a.r.left < 0 || a.r.right > W || a.r.top < 0 || a.r.bottom > H) fails.push(tag + ' label off screen ' + a.f); });
     for (const l of g.L) { await tap('#guide .gl[data-for="' + l.f + '"]'); const t = await p.textContent('#gtext'); ok(t.length > 10 && !t.startsWith('Every'), tag + ' label explains ' + l.f); }
     await p.screenshot({ path: OUT + '/v3-' + tag + '-1-hud-guide.png' });
     await tap('#gNext'); await p.waitForTimeout(200);
     // 2. non-highlighted taps still work during the tutorial (lessons window open, a ring is showing)
-    await tap('#cG'); ok(await p.evaluate(() => !!UI.sheet || document.getElementById('sheet').classList.contains('on')), tag + ' Gloam card opens during tutorial'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    await tap('#cG'); ok(await p.evaluate(() => !!UI.sheet || document.getElementById('sheet').classList.contains('on')), tag + ' Night Court card opens during tutorial'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
     const tp = await p.evaluate((W) => { const bd = document.getElementById('board').getBoundingClientRect(); const hr = (MV.hl && MV.hl.regions) || []; for (const e of document.querySelectorAll('#dyn .tok:not(.co):not(.ch)')) { if (hr.indexOf(e.id.split('-')[1]) >= 0) continue; const r = e.querySelector('.ts,.tc').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (y > bd.top + 140 && y < bd.bottom - 80 && x > 80 && x < W - 150) { const hit = document.elementFromPoint(x, y); if (hit && hit.closest('.tok') === e) return { x, y, id: e.id }; } } return null; }, W);
     ok(tp, tag + ' a token to tap');
     if (tp) { await p.touchscreen.tap(tp.x, tp.y); await p.waitForTimeout(200); ok(await p.$('.gwb.rcard .what'), tag + ' tapping a token shows its name + use (' + tp.id + ') ' + await p.evaluate(() => [G.phase, !!UI.rcard, document.querySelectorAll('.gwb').length].join())); await p.screenshot({ path: OUT + '/v3-' + tag + '-2-token-info.png' }); }

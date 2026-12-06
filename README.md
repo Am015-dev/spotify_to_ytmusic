@@ -322,4 +322,6 @@ information, and LICENSE-spotify2ytmusic for the full terms.
 The Game Night Shelf (`games/`, `games-src/` and `skills/`) is copyright (c) 2026
 Am015-dev, all rights reserved. See LICENSE.
 
+Slug note: the game at `games/gloamwar` (source `games-src/gloamwar`) is titled Basileia; the slug stays for saves and links.
+
 [//]: # " vim: set tw=90 ts=4 sw=4 ai: "

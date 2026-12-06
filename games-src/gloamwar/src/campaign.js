@@ -10,16 +10,16 @@ var CAMPX = (function () {
   X.FEAT = {
     dice: { n: 'Action dice', t: 'Each die is one move. Pick the lit one.' },
     armies: { n: 'Armies', t: 'March armies and win battles.' },
-    company: { n: 'The Lantern', t: 'Walk the Lantern east to the Kiln.' },
+    company: { n: 'The Relic', t: 'Walk the Relic east to the Furnace.' },
     cards: { n: 'Cards', t: 'A card bends one rule, once.' },
-    politics: { n: 'Nations', t: 'Rally a nation until it goes to war.' },
+    politics: { n: 'Nations', t: 'Levy a nation until it goes to war.' },
     muster: { n: 'Mustering', t: 'Raise new troops at home.' },
     sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
-    hunt: { n: 'The hunt', t: 'Gloam dice in the hunt box can find the Lantern.' },
+    hunt: { n: 'The hunt', t: 'Night Court dice in the watch box can find the Relic.' },
     lamps: { n: 'Lamps', t: 'A lamp turns one die to any face, once a turn.' },
-    heroes: { n: 'Heroes on the map', t: 'Companions can leave the Lantern to lead armies.' },
-    minions: { n: 'Gloam captains', t: 'The Gloam can send its dread captains to war.' },
-    road: { n: 'The Ashen Road', t: 'At the gate, the Lantern climbs the road to the Kiln.' }
+    heroes: { n: 'Heroes on the map', t: 'Companions can leave the Relic to lead armies.' },
+    minions: { n: 'Night Court strategoi', t: 'The Night Court can send its dread strategoi to war.' },
+    road: { n: 'The Unlit Road', t: 'At the gate, the Relic climbs the road to the Furnace.' }
   };
   X.featsUpTo = function (data, id) {
     var out = [], ch = data.chapters;
@@ -32,16 +32,16 @@ var CAMPX = (function () {
   X.goalText = function (g, lim, side) {
     var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
     switch (g.k) {
-      case 'road': return g.n <= 0 ? 'Bring the Lantern onto the Ashen Road' + by : 'Climb the Ashen Road to step ' + g.n + by;
-      case 'taint': return 'Push the Lantern\'s danger to ' + g.n + by;
+      case 'road': return g.n <= 0 ? 'Bring the Relic onto the Unlit Road' + by : 'Climb the Unlit Road to step ' + g.n + by;
+      case 'taint': return 'Push the Relic\'s corruption to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
       case 'war': return 'Bring ' + list((g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; })) + ' to war' + by;
-      case 'walk': return 'Walk the Lantern ' + g.n + ' steps' + by;
+      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + until;
-      case 'safe': return 'Keep the danger below ' + g.n + until;
+      case 'safe': return 'Keep the corruption below ' + g.n + until;
     }
     return 'Win' + by;
   };
@@ -137,19 +137,19 @@ var CAMPX = (function () {
   X.load = function (store) { var p = null; try { p = JSON.parse(store.getItem(X.KEY)); } catch (e) { } if (!p || p.v !== 1) p = X.blank(); var b = X.blank(); for (var k in b) if (p[k] == null) p[k] = b[k]; return p; };
   X.save = function (store, p) { try { store.setItem(X.KEY, JSON.stringify(p)); return true; } catch (e) { return false; } };
   X.UPS = {
-    vet: { n: 'Veteran guard', t: '+1 knight at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
+    vet: { n: 'Veteran guard', t: '+1 cataphract at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
     cards: { n: 'War chest', t: '+1 card in hand at the start.', cost: [50, 110], max: 2 },
-    lamp: { n: 'Spare lamp', t: '+1 lamp in Dawn chapters.', cost: [60], max: 1 },
-    rank: { n: 'Hero rank', t: 'Dawn: the Lantern starts 1 step ahead, then 1 less danger. Gloam: +1 Shade Rider.', cost: [70, 150], max: 2 }
+    lamp: { n: 'Spare lamp', t: '+1 lamp in Empire chapters.', cost: [60], max: 1 },
+    rank: { n: 'Hero rank', t: 'Empire: the Relic starts 1 step ahead, then 1 less corruption. Night Court: +1 Lamp Wraith.', cost: [70, 150], max: 2 }
   };
   X.buy = function (p, k) { var u = X.UPS[k], lv = p.up[k] || 0; if (!u || lv >= u.max) return false; var c = u.cost[lv]; if (p.renown - p.spent < c) return false; p.spent += c; p.up[k] = lv + 1; return true; };
   X.ACH = [
-    ['first', 'First light', 'Win your first chapter.'], ['gloam', 'Other side', 'Win a chapter as the Gloam.'],
-    ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Brass melted', 'Beat the Act 2 boss.'], ['boss3', 'Dawn breaks', 'Beat the final boss.'],
+    ['first', 'First light', 'Win your first chapter.'], ['gloam', 'Other side', 'Win a chapter as the Night Court.'],
+    ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Lamp snuffed', 'Beat the Act 2 boss.'], ['boss3', 'Night lifts', 'Beat the final boss.'],
     ['clean', 'Flawless act', 'Win every chapter of an act without a loss.'], ['three', 'Full marks', 'Get 3 stars on a chapter.'],
-    ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the Lantern on the Ashen Road.'], ['kiln', 'Unmade', 'Unmake the Hollow Crown in the Kiln.'],
-    ['pure', 'Clean hands', 'Win a Dawn chapter with no danger.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
-    ['fellows', 'All together', 'Win a Dawn chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the danger to 8 or more as the Gloam.'],
+    ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the Relic on the Unlit Road.'], ['kiln', 'Unmade', 'Unmake the Relic in the Furnace.'],
+    ['pure', 'Clean hands', 'Win an Empire chapter with no corruption.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
+    ['fellows', 'All together', 'Win an Empire chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the corruption to 8 or more as the Night Court.'],
     ['veteran', 'Outfitted', 'Buy your first upgrade.'], ['decider', 'Hard choices', 'Make every campaign choice.'], ['renown', 'Legend', 'Earn 600 renown.']
   ];
   // awards earned by a finished game (pure: returns the new ids)
@@ -164,7 +164,7 @@ var CAMPX = (function () {
       if (inAct.every(function (x) { return p.stars[x.id] && !p.fails[x.id]; })) add('clean');
     }
     if (me === 'G' && G.F.taint >= 8) add('hunter');
-    if ((G.log || []).some(function (l) { return l.k === 'capture' && l.s === me && /Gloam takes|Dawn takes/.test(l.x) && REGIONS.some(function (r) { return r.set === 'strong' && l.x.indexOf(r.n + ' (') >= 0; }); })) add('walls');
+    if ((G.log || []).some(function (l) { return l.k === 'capture' && l.s === me && /Night Court takes|Empire takes/.test(l.x) && REGIONS.some(function (r) { return r.set === 'strong' && l.x.indexOf(r.n + ' (') >= 0; }); })) add('walls');
     var tot = 0; for (var k in p.stars) tot += p.stars[k]; if (Object.keys(p.stars).some(function (k) { return p.stars[k] >= 3; })) add('three'); if (tot >= 60) add('hoard');
     if (p.renown >= 600) add('renown');
     var chs = data.chapters.filter(function (x) { return x.choice; }); if (chs.length && chs.every(function (x) { return p.flags[x.choice.f]; })) add('decider');
@@ -328,21 +328,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   if (window.MV && MV.apply) { var apply0 = MV.apply, mq = 0; MV.apply = function () { var r = apply0.apply(this, arguments); if (!mq) mq = requestAnimationFrame(function () { mq = 0; try { drawMarks(); } catch (e) { } }); return r; }; }
   // ---- Help's first page in a chapter: 'This chapter' (goal, how, how to lose) before the full-game rules
   var HOW = {
-    walk: 'Use a hero die to walk the Lantern one step at a time. Walk when the hunt is weak; hide it again after it is found.',
-    road: 'Walk the Lantern to Blackgate or Wraithpass, then climb the Ashen Road one step per hero die.',
-    taint: 'Send dice to the hunt. Every time the hunt finds the Lantern, its danger goes up.',
-    vp: 'March armies into the Dawn\'s cities (1 point) and strongholds (2 points) and win the battles there.',
+    walk: 'Use a hero die to walk the Relic one step at a time. Walk when the hunt is weak; hide it again after it is found.',
+    road: 'Walk the Relic to Mavropyle or Phasma Pass, then climb the Unlit Road one step per hero die.',
+    taint: 'Send dice to the hunt. Every time the hunt finds the Relic, its corruption goes up.',
+    vp: 'March armies into the Empire\'s cities (1 point) and strongholds (2 points) and win the battles there.',
     take: 'Gather a strong army next to the place, then attack with a march die until it falls.',
     clear: 'Attack that army with bigger armies until none of it is left.',
     war: 'Use rally dice on those nations until they reach At War.',
-    kill: 'Hunt the Lantern. Each time the hunt finds it, a companion may fall.',
+    kill: 'Chase the Relic. Each time the hunt finds it, a companion may fall.',
     hold: 'Keep an army in each of those places and strike enemy armies that march next to them.',
-    safe: 'Walk the Lantern only when the hunt is weak. Resting in a Dawn city heals 1 danger.'
+    safe: 'Walk the Relic only when the hunt is weak. Resting in an Empire city heals 1 corruption.'
   };
   function chapterHelp(g) {
-    var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the danger reaches ' + s.goal.n + '.' :
-      'You lose if turn ' + lim + ' ends first' + (s.side === 'D' ? ', or if the Lantern\'s danger reaches 12.' : '.');
-    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + '\nDanger: the hunt adds danger each time it finds the Lantern. At 12 the Lantern is lost.';
+    var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the corruption reaches ' + s.goal.n + '.' :
+      'You lose if turn ' + lim + ' ends first' + (s.side === 'D' ? ', or if the Relic\'s corruption reaches 12.' : '.');
+    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
   if (typeof RULES !== 'undefined' && RULES.unshift) {
     var CH = {}; RULES.unshift(CH);
