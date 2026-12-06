@@ -10,13 +10,13 @@ The Empire (side D, was Dawn) of themes ruled from the gold-domed Golden City; t
 ## Nations
 | Key | Name | Short | Emblem | Side | Line |
 |---|---|---|---|---|---|
-| gr | Mountain Monks | Monks | candle | Empire | Cliff monasteries that kept the Imperial Relic, and know its first road. |
+| gr | Mountain Monks | Monks | bell | Empire | Cliff monasteries that kept the Imperial Relic, and know its first road. |
 | df | Chaldon Smiths | Smiths | hammer | Empire | Mine towns of the eastern hills: few soldiers, all in good mail. |
-| au | Golden City | Golden City | crown | Empire | The capital under the gold dome, seat of the Basilissa; the Court's first target. |
+| au | Golden City | Golden City | dome | Empire | The capital under the gold dome, seat of the Basilissa; the Court's first target. |
 | hl | Anatol Plains | Anatol | wheat | Empire | Grain farms and river towns that feed the City, slow to arm. |
 | va | Thrakan Horse | Thrakans | horse | Empire | Border horsemen of the open plains, quick to answer a call. |
 | pt | Night Throne | Throne | eye | Night Court | The Unlit King's main host, with the flying Lamp Wraiths. |
-| cv | Dark Lamp Cult | Lamp Cult | fire | Night Court | A hierophant's tower in the west and the cult that tends its black lamp. |
+| cv | Dark Lamp Cult | Lamp Cult | lamp | Night Court | A hierophant's tower in the west and the cult that tends its black lamp. |
 | sh | Salt Corsairs | Corsairs | ship | Night Court | Fire-ship crews and salt-flat riders from the south and east. |
 
 Units: regular = Skutatoi, elite = Cataphracts, leader = Strategos, leaders = Strategoi, rider = Lamp Wraith, riders = Lamp Wraiths, char = Champions.
