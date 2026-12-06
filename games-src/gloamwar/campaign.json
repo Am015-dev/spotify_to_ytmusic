@@ -52,7 +52,7 @@
    "icon": "oak",
    "color": "#2f5a30",
    "role": "Warden of Silverbough woods.",
-   "want": "No fire near her trees. She would drown the lantern in Gallowmere.",
+   "want": "No fire near her trees. She would drown the Lantern in Gallowmere.",
    "fear": "Fire.",
    "voice": "Slow, seasons, dry jokes.",
    "line": "I like my trees unburnt. But I lost the vote.",
@@ -77,7 +77,7 @@
    "name": "Pell",
    "icon": "bindle",
    "color": "#6e8a34",
-   "role": "Cook's boy from Hobstead, 16. Carries the lantern.",
+   "role": "Cook's boy from Hobstead, 16. Carries the Lantern.",
    "want": "To see past the next hill, then to finish what he started.",
    "fear": "Being the one who drops it.",
    "voice": "Questions, food, cheek.",
@@ -129,7 +129,7 @@
    "name": "Ashwife Grell",
    "icon": "moon",
    "color": "#3a2f45",
-   "role": "Ashwife of Charglen. Hunts the lantern by its cold.",
+   "role": "Ashwife of Charglen. Hunts the Lantern by its cold.",
    "want": "The Crown, to warm her village. Not dead children.",
    "fear": "Another winter of graves.",
    "voice": "Soft. Says \"little ones\".",
@@ -217,7 +217,7 @@
   {
    "id": "king",
    "where": "setup",
-   "how": "both captains on the map and the lantern deep in danger"
+   "how": "both captains on the map and the Lantern deep in danger"
   }
  ],
  "chapters": [
@@ -271,7 +271,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the lantern 3 steps by the end of turn 5.",
+    "text": "Walk the Lantern 3 steps by the end of turn 5.",
     "k": "walk",
     "n": 3
    },
@@ -293,7 +293,7 @@
      }
     },
     {
-     "text": "Danger 2 or less",
+     "text": "Danger 2 or less (danger rises each time the hunt finds the Lantern)",
      "test": {
       "k": "taint",
       "op": "<=",
@@ -318,18 +318,43 @@
     {
      "type": "title",
      "id": "f-c01",
-     "text": "Feature: Action dice, The Company"
+     "text": "Feature: Action dice, The Lantern"
     }
    ],
    "bal": {
-    "p": 0.85,
+    "p": 0.7,
     "games": 20,
-    "moves": 36
+    "moves": 39
    },
-   "brief": "Captain Murk's raiders came north for coal and stayed for the cider. Orrin wants the lantern out of Hobstead before anyone asks why its glass is frosting in a warm kitchen. Slip past them, keep the lantern hooded, and walk it three steps toward the Kiln by the end of turn 5.",
-   "sum": "Orrin and Hobb took Pell and the lantern out of Hobstead, past Murk's drinking raiders.",
+   "brief": "Captain Murk's raiders came north for coal and stayed for the cider. Orrin wants the Lantern out of Hobstead before anyone asks why its glass is frosting in a warm kitchen. Slip past them, keep the Lantern hooded, and walk it three steps toward the Kiln by the end of turn 5.",
+   "sum": "Orrin and Hobb took Pell and the Lantern out of Hobstead, past Murk's drinking raiders.",
    "bg": "hobstead",
-   "why": "They must leave before Murk notices the frost."
+   "why": "They must leave before Murk notices the frost.",
+   "stage": {
+    "lan": "hobstead",
+    "cut": [
+     "cut",
+     "cragmaw",
+     "pt",
+     1,
+     0,
+     0
+    ],
+    "foe": [
+     "put",
+     "bramwash",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "hobstead",
+    "mark": {
+     "region": "hobstead",
+     "kind": "cart",
+     "label": "Coal carts"
+    }
+   }
   },
   {
    "id": "c02",
@@ -448,14 +473,23 @@
     }
    ],
    "bal": {
-    "p": 0.65,
+    "p": 0.55,
     "games": 20,
-    "moves": 76
+    "moves": 75
    },
-   "brief": "Murk's men camp at Cragmaw, close enough to see Ferrystone's bridge and the Oakthrone hall. If either falls, the lantern's road west is shut before it opens. Sylwen has archers. Brokk has opinions. Hold Ferrystone and Oakthrone until the end of turn 8.",
-   "sum": "Sylwen and Brokk held Ferrystone and Oakthrone; Brokk hooded the lantern in iron and fur.",
+   "brief": "Murk's men camp at Cragmaw, close enough to see Ferrystone's bridge and the Oakthrone hall. If either falls, the Lantern's road west is shut before it opens. Sylwen has archers. Brokk has opinions. Hold Ferrystone and Oakthrone until the end of turn 8.",
+   "sum": "Sylwen and Brokk held Ferrystone and Oakthrone; Brokk hooded the Lantern in iron and fur.",
    "bg": "woods",
-   "why": "Ferrystone and Oakthrone are the lantern's road west."
+   "why": "Ferrystone and Oakthrone are the Lantern's road west.",
+   "stage": {
+    "lan": "heronmarsh",
+    "cam": "ferrystone",
+    "mark": {
+     "region": "ferrystone",
+     "kind": "bridge",
+     "label": "Ferrystone bridge"
+    }
+   }
   },
   {
    "id": "c03",
@@ -596,14 +630,31 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.8,
+    "p": 0.35,
     "games": 20,
-    "moves": 34
+    "moves": 54
    },
    "brief": "Cragmaw is a tollhouse with walls, and Murk uses it to tax the coal carts. Today it is thinly held. Kestrel has counted the guards twice, and Darian wants it done before she counts a third time. Take Cragmaw by the end of turn 5, before Murk's men wake up.",
-   "sum": "The Dawn League took Cragmaw and caught Ennet, a blue-lipped Gloam boy, stealing coal.",
+   "sum": "The Dawn took Cragmaw and caught Ennet, a blue-lipped Gloam boy, stealing coal.",
    "bg": "cragmaw",
-   "why": "Murk left Cragmaw thin while his men sleep it off."
+   "why": "Murk left Cragmaw thin while his men sleep it off.",
+   "stage": {
+    "lan": "ashhollow",
+    "foe": [
+     "put",
+     "coldstead",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "cragmaw",
+    "mark": {
+     "region": "cragmaw",
+     "kind": "cart",
+     "label": "Coal carts"
+    }
+   }
   },
   {
    "id": "c04",
@@ -644,7 +695,7 @@
     "cast": "kestrel",
     "personality": "A ranger. Quick to strike, quick to vanish.",
     "aiLevel": "easy",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -720,14 +771,31 @@
     }
    ],
    "bal": {
-    "p": 0.8,
+    "p": 0.5,
     "games": 20,
-    "moves": 76
+    "moves": 107
    },
    "brief": "Now you lead the Gloam. Ashwife Grell's people in Charglen have burned their chairs and started on the doors. Ferrystone sits on the river with a full coal barge and a warm inn. The Wraith-Marshal wants a lesson taught. Grell wants the coal. Take Ferrystone by the end of turn 16.",
    "sum": "Playing the Gloam, Grell took Ferrystone's coal barge for her freezing village.",
    "bg": "camp",
-   "why": "Charglen is burning its doors for heat; Ferrystone has a coal barge."
+   "why": "Charglen is burning its doors for heat; Ferrystone has a coal barge.",
+   "stage": {
+    "lan": "hazelbarrow",
+    "foe": [
+     "put",
+     "ashhollow",
+     "gr",
+     2,
+     0,
+     0
+    ],
+    "cam": "ferrystone",
+    "mark": {
+     "region": "ferrystone",
+     "kind": "boat",
+     "label": "Coal barge"
+    }
+   }
   },
   {
    "id": "c05",
@@ -772,12 +840,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Riverfolk and Stonehold Dwarves to war by the end of turn 11.",
+    "text": "Bring Riverfolk and Stonehold Dwarves to war by the end of turn 9.",
     "k": "war",
     "nats": [
      "hl",
@@ -859,12 +927,21 @@
    "bal": {
     "p": 0.8,
     "games": 20,
-    "moves": 95
+    "moves": 89
    },
    "brief": "The Riverfolk and the Stonehold Dwarves have watched the war from their porches, warm and comfortable. Murk's raiders are three valleys off. Pell knows every miller by name, and Hobb knows what they drink. Talk both peoples into the war by the end of turn 11, before Murk knocks on their doors.",
    "sum": "Pell and Hobb rang the Riverfolk and the Dwarves into the war with bells and beer.",
    "bg": "river",
-   "why": "Comfortable people only fight when the raiders are close."
+   "why": "Comfortable people only fight when the raiders are close.",
+   "stage": {
+    "lan": "kettlecross",
+    "cam": "coldmoor",
+    "mark": {
+     "region": "northmarch",
+     "kind": "bell",
+     "label": "Riverfolk bells"
+    }
+   }
   },
   {
    "id": "c06",
@@ -1027,12 +1104,21 @@
    "bal": {
     "p": 0.55,
     "games": 20,
-    "moves": 139
+    "moves": 136
    },
-   "brief": "Murk has spent his coal and his patience. He comes down from Coldmoor for the granaries of Thistledown and Kettlecross, which feed half the Riverfolk through winter. The lantern can't move until the roads clear. Raise your own people and hold both towns until the end of turn 14.",
+   "brief": "Murk has spent his coal and his patience. He comes down from Coldmoor for the granaries of Thistledown and Kettlecross, which feed half the Riverfolk through winter. The Lantern can't move until the roads clear. Raise your own people and hold both towns until the end of turn 14.",
    "sum": "The Riverfolk held their granaries at Thistledown and Kettlecross against Murk.",
    "bg": "river",
-   "why": "Murk is out of money and wants the granaries."
+   "why": "Murk is out of money and wants the granaries.",
+   "stage": {
+    "lan": "tansytor",
+    "cam": "thistledown",
+    "mark": {
+     "region": "thistledown",
+     "kind": "granary",
+     "label": "Granaries"
+    }
+   }
   },
   {
    "id": "c07",
@@ -1048,7 +1134,7 @@
    "intro": [
     {
      "who": "murk",
-     "text": "Kettlecross bakes for the Dawn League now. Terrible bread, but it isn't in my belly."
+     "text": "Kettlecross bakes for the Dawn now. Terrible bread, but it isn't in my belly."
     },
     {
      "who": "grell",
@@ -1074,7 +1160,7 @@
     "cast": "hobb",
     "personality": "Cheerful, and luckier than he looks.",
     "aiLevel": "easy",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -1159,14 +1245,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.4,
+    "p": 0.5,
     "games": 20,
-    "moves": 161
+    "moves": 170
    },
    "brief": "Playing the Gloam again. Murk wants to get paid, Grell wants to feed children, and both want the granaries at Northmarch and Kettlecross. The Riverfolk have locked their doors and lit their stoves. Take Northmarch and Kettlecross by the end of turn 14.",
    "sum": "Playing the Gloam, Murk and Grell took the Riverfolk granaries and argued over who eats.",
    "bg": "camp",
-   "why": "Murk wants payment, Grell wants grain; both want the granaries."
+   "why": "Murk wants payment, Grell wants grain; both want the granaries.",
+   "stage": {
+    "lan": "flintbarrow",
+    "cam": "northmarch",
+    "mark": {
+     "region": "northmarch",
+     "kind": "granary",
+     "label": "Granary"
+    }
+   }
   },
   {
    "id": "c08",
@@ -1287,14 +1382,23 @@
     }
    ],
    "bal": {
-    "p": 0.6,
+    "p": 0.65,
     "games": 20,
-    "moves": 52
+    "moves": 59
    },
    "brief": "Brokk's people in the Stonehold hills have warm forges and cold feet. Skarn's Sand Raiders are riding up from the south for their iron. Brokk swears his clans will march if somebody makes them angry enough. Bring the Stonehold Dwarves to war by the end of turn 6, before Skarn reaches the forges.",
    "sum": "Brokk shamed the Stonehold Dwarves into the war; Skarn's riders looked half starved.",
    "bg": "hills",
-   "why": "Skarn rides for Stonehold iron; the clans need a push."
+   "why": "Skarn rides for Stonehold iron; the clans need a push.",
+   "stage": {
+    "lan": "frostdowns",
+    "cam": "redheath",
+    "mark": {
+     "region": "redheath",
+     "kind": "banner",
+     "label": "Raider camp"
+    }
+   }
   },
   {
    "id": "c09",
@@ -1341,12 +1445,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 14,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Hammerdeep and Brightwater until the end of turn 14.",
+    "text": "Hold Hammerdeep and Brightwater until the end of turn 11.",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -1467,14 +1571,23 @@
     }
    ],
    "bal": {
-    "p": 0.6,
+    "p": 0.5,
     "games": 20,
-    "moves": 141
+    "moves": 329
    },
    "brief": "Hammerdeep's great forge burns Kiln coal, the last cartload bought forty winters ago and used a shovel at a time. Skarn wants the forge and the market at Brightwater below it. Brokk wants Skarn's horses for glue. Hold Hammerdeep and Brightwater until the end of turn 14.",
    "sum": "Hammerdeep held; Brokk revealed his forge runs on the last coal from the Kiln.",
    "bg": "hills",
-   "why": "Hammerdeep has the last forge hot enough for steel."
+   "why": "Hammerdeep has the last forge hot enough for steel.",
+   "stage": {
+    "lan": "stagheath",
+    "cam": "hammerdeep",
+    "mark": {
+     "region": "hammerdeep",
+     "kind": "forge",
+     "label": "Great forge"
+    }
+   }
   },
   {
    "id": "c10",
@@ -1515,7 +1628,7 @@
     "cast": "brokk",
     "personality": "Stubborn smith. Never gives ground.",
     "aiLevel": "easy",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -1585,12 +1698,20 @@
    "bal": {
     "p": 0.8,
     "games": 20,
-    "moves": 32
+    "moves": 42
    },
    "brief": "Playing the Gloam. Skarn's Sand Raiders come from the far south, where the sand freezes hard enough to crack a hoof. Brightwater has hay, wells that never freeze, and walls nobody has mended in years. Ride in from Redheath and take Brightwater by the end of turn 12.",
    "sum": "Playing the Gloam, Skarn took Brightwater's hay for his starving horses.",
    "bg": "steppe",
-   "why": "The southern sand freezes; Brightwater has hay."
+   "why": "The southern sand freezes; Brightwater has hay.",
+   "stage": {
+    "cam": "brightwater",
+    "mark": {
+     "region": "brightwater",
+     "kind": "granary",
+     "label": "Hay barns"
+    }
+   }
   },
   {
    "id": "c11",
@@ -1609,7 +1730,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hood the lantern. Hands in pockets, Pell. Four days to the far edge of the trees."
+     "text": "Hood the Lantern. Hands in pockets, Pell. Four days to the far edge of the trees."
     }
    ],
    "outro": [
@@ -1704,12 +1825,28 @@
    "bal": {
     "p": 0.7,
     "games": 20,
-    "moves": 41
+    "moves": 40
    },
-   "brief": "Ashwife Grell can smell cold the way a cook smells burning. The lantern is hidden in Silverbough woods, and every time it moves it leaves frost on the ferns. Sylwen knows every hollow; Kestrel knows how far Grell walks in a day. Keep the danger below 4 until the end of turn 4.",
-   "sum": "The Company hid from Grell in Silverbough; she wears her children's hair round her neck.",
+   "brief": "Ashwife Grell can smell cold the way a cook smells burning. The Lantern is hidden in Silverbough woods, and every time it moves it leaves frost on the ferns. Sylwen knows every hollow; Kestrel knows how far Grell walks in a day. Keep the danger below 4 until the end of turn 4.",
+   "sum": "The Lantern hid from Grell in Silverbough; she wears her children's hair round her neck.",
    "bg": "woods",
-   "why": "Grell tracks the lantern by the frost it leaves."
+   "why": "Grell tracks the Lantern by the frost it leaves.",
+   "stage": {
+    "foe": [
+     "put",
+     "ashfen",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "badgermarsh",
+    "mark": {
+     "region": "badgermarsh",
+     "kind": "fern",
+     "label": "Frosted ferns"
+    }
+   }
   },
   {
    "id": "c12",
@@ -1725,7 +1862,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "Lamps, lad. Light one near the lantern and the Crown drinks the lamp instead of you."
+     "text": "Lamps, lad. Light one near the Lantern and the Crown drinks the lamp instead of you."
     },
     {
      "who": "pell",
@@ -1760,7 +1897,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the lantern 4 steps by the end of turn 7.",
+    "text": "Walk the Lantern 4 steps by the end of turn 7.",
     "k": "walk",
     "n": 4
    },
@@ -1805,12 +1942,6 @@
     [
      "taint",
      1
-    ],
-    [
-     "pol",
-     "pt",
-     0,
-     1
     ]
    ],
    "ifs": [],
@@ -1838,14 +1969,39 @@
     }
    ],
    "bal": {
-    "p": 0.6,
+    "p": 0.8,
     "games": 20,
-    "moves": 69
+    "moves": 56
    },
-   "brief": "Past Coldstead the road is open and the wind comes straight off the frozen south. Orrin has six lamps from the White Citadel lamp-house, each filled by his own hand. Every lamp burned near the lantern is one mouthful the Crown doesn't take from the bearers. Walk the lantern four steps by the end of turn 7.",
+   "brief": "Past Coldstead the road is open and the wind comes straight off the frozen south. Orrin has six lamps from the White Citadel lamp-house, each filled by his own hand. Every lamp burned near the Lantern is one mouthful the Crown doesn't take from the bearers. Walk the Lantern four steps by the end of turn 7.",
    "sum": "Orrin taught the bearers to feed lamps to the Crown; Pell's fingers had turned white.",
    "bg": "river",
-   "why": "Orrin's lamps feed the Crown so it feeds less on the bearers."
+   "why": "Orrin's lamps feed the Crown so it feeds less on the bearers.",
+   "stage": {
+    "lan": "coldstead",
+    "cut": [
+     "cut",
+     "cragmaw",
+     "pt",
+     1,
+     0,
+     0
+    ],
+    "foe": [
+     "put",
+     "umbermere",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "coldstead",
+    "mark": {
+     "region": "tansytor",
+     "kind": "lamp",
+     "label": "Six lamps"
+    }
+   }
   },
   {
    "id": "c13",
@@ -1887,7 +2043,7 @@
     "cast": "pell",
     "personality": "Small, brave, hard to catch.",
     "aiLevel": "easy",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -1896,7 +2052,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's danger to 3 by the end of turn 8.",
+    "text": "Push the Lantern's danger to 3 by the end of turn 8.",
     "k": "taint",
     "n": 3
    },
@@ -1950,11 +2106,11 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.7,
+    "p": 0.65,
     "games": 20,
-    "moves": 48
+    "moves": 52
    },
-   "brief": "Playing the Gloam. Grell has found the Company's trail at Coldstead: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Grell wants the Crown, not dead children. She hunts anyway. Push the danger to 3 by the end of turn 8.",
+   "brief": "Playing the Gloam. Grell has found the Lantern's trail at Coldstead: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Grell wants the Crown, not dead children. She hunts anyway. Push the danger to 3 by the end of turn 8.",
    "sum": "Playing the Gloam, Grell hunted the bearers at Coldstead, hating every step of it.",
    "bg": "camp",
    "why": "Cold works faster on frightened people.",
@@ -1966,7 +2122,23 @@
      "text": "The small one's hands are wrapped. Somebody loves him. That makes it worse.",
      "tag": "Because Pell showed Hobb his hands"
     }
-   ]
+   ],
+   "stage": {
+    "foe": [
+     "put",
+     "coldstead",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    "cam": "ottercrag",
+    "mark": {
+     "region": "ottercrag",
+     "kind": "mitten",
+     "label": "A mitten in a ditch"
+    }
+   }
   },
   {
    "id": "c14",
@@ -2129,14 +2301,14 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.85,
+    "p": 0.6,
     "games": 20,
-    "moves": 55
+    "moves": 73
    },
-   "brief": "Murk retook Cragmaw while the Riverfolk argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Company's food. The Oakthrone council wants him gone for good. Send two armies at one target. Take Cragmaw by the end of turn 8.",
+   "brief": "Murk retook Cragmaw while the Riverfolk argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Lantern's food. The Oakthrone council wants him gone for good. Send two armies at one target. Take Cragmaw by the end of turn 8.",
    "sum": "The council at Oakthrone threw Murk out of Cragmaw for good, over Sylwen's vote.",
    "bg": "woods",
-   "why": "Murk retook Cragmaw and is taxing the Company's food.",
+   "why": "Murk retook Cragmaw and is taxing the Lantern's food.",
    "echo": [
     {
      "f": "coal",
@@ -2152,7 +2324,24 @@
      "text": "Murk's men have a story about us now. A boy, a coal shed and some very cold northerners.",
      "tag": "Because you took Ennet's coal"
     }
-   ]
+   ],
+   "stage": {
+    "lan": "pikefen",
+    "foe": [
+     "put",
+     "ottercrag",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "cragmaw",
+    "mark": {
+     "region": "cragmaw",
+     "kind": "cart",
+     "label": "Tax carts"
+    }
+   }
   },
   {
    "id": "c15",
@@ -2284,14 +2473,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.4,
+    "p": 0.35,
     "games": 20,
-    "moves": 30
+    "moves": 35
    },
    "brief": "Sailhaven ships timber west and silver comes back. Murk has hired every leaky boat in Duskhollow to cut the trade, and the Stonehold mine at Westdelve sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Sailhaven and Westdelve until the end of turn 5.",
    "sum": "Sailhaven and Westdelve held against Murk's hired boats.",
    "bg": "coast",
-   "why": "Murk hired boats to cut the timber and silver trade."
+   "why": "Murk hired boats to cut the timber and silver trade.",
+   "stage": {
+    "lan": "rookwold",
+    "cam": "sailhaven",
+    "mark": {
+     "region": "sailhaven",
+     "kind": "boat",
+     "label": "Leaky boats"
+    }
+   }
   },
   {
    "id": "c49",
@@ -2422,14 +2620,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.4,
     "games": 20,
-    "moves": 545
+    "moves": 324
    },
    "brief": "Skarn's riders have learned the Stonehold passes. One band sits at Kellcrag, another circles Ironreach, waiting for the forges to run cold. Brokk says his people can hold anything if they're fed. Sylwen sends barrels from the woods. Hold Hammerdeep and Ironreach until the end of turn 15.",
    "sum": "The Dwarves held Kellcrag's hills; Kestrel adopted Ballast, a starving Raider horse.",
    "bg": "hills",
-   "why": "Skarn waits for the Stonehold forges to run cold."
+   "why": "Skarn waits for the Stonehold forges to run cold.",
+   "stage": {
+    "lan": "redheath",
+    "cam": "hammerdeep",
+    "mark": {
+     "region": "hammerdeep",
+     "kind": "cart",
+     "label": "Food barrels"
+    }
+   }
   },
   {
    "id": "c50",
@@ -2555,14 +2762,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.5,
     "games": 20,
-    "moves": 126
+    "moves": 133
    },
-   "brief": "The Pale Throne's host marches out of Hollowdeep with axes, not swords. South of the pass firewood is worth more than gold, and Silverbough is the biggest stack of it in the world. Sylwen would rather drown the lantern than let a tree fall. Hold Lanternvale and Silverbough until the end of turn 16.",
+   "brief": "The Pale Throne's host marches out of Hollowdeep with axes, not swords. South of the pass firewood is worth more than gold, and Silverbough is the biggest stack of it in the world. Sylwen would rather drown the Lantern than let a tree fall. Hold Lanternvale and Silverbough until the end of turn 16.",
    "sum": "The Forest Wardens kept Silverbough's trees from the Pale Throne's axes.",
    "bg": "woods",
-   "why": "South of the pass, firewood is worth more than gold."
+   "why": "South of the pass, firewood is worth more than gold.",
+   "stage": {
+    "lan": "wetherbarrow",
+    "cam": "lanternvale",
+    "mark": {
+     "region": "lanternvale",
+     "kind": "wood",
+     "label": "Woodpile"
+    }
+   }
   },
   {
    "id": "c51",
@@ -2604,7 +2820,7 @@
     "cast": "pell",
     "personality": "Small, brave, hard to catch.",
     "aiLevel": "easy",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -2676,12 +2892,29 @@
    "bal": {
     "p": 0.8,
     "games": 20,
-    "moves": 80
+    "moves": 104
    },
-   "brief": "Playing the Gloam. Murk has noticed the Dawn League's armies are all in the hills and the woods. The Riverfolk road through Wetherbarrow has nobody on it but farmers. Grell's grain carts need a granary on the way south. Take Kettlecross or Thistledown by the end of turn 16.",
+   "brief": "Playing the Gloam. Murk has noticed the Dawn's armies are all in the hills and the woods. The Riverfolk road through Wetherbarrow has nobody on it but farmers. Grell's grain carts need a granary on the way south. Take Kettlecross or Thistledown by the end of turn 16.",
    "sum": "Playing the Gloam, Murk taxed the Riverfolk road and quietly sent half the grain to Charglen.",
    "bg": "camp",
-   "why": "The Dawn League's armies are away; the farm road is open."
+   "why": "The Dawn's armies are away; the farm road is open.",
+   "stage": {
+    "lan": "belllea",
+    "foe": [
+     "put",
+     "rookwold",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    "cam": "kettlecross",
+    "mark": {
+     "region": "kettlecross",
+     "kind": "cart",
+     "label": "Grain carts"
+    }
+   }
   },
   {
    "id": "c52",
@@ -2813,14 +3046,22 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.4,
     "games": 20,
-    "moves": 113
+    "moves": 112
    },
    "brief": "Skarn has emptied his camps. Six bands of Sand Raiders ride up from Hazelbarrow and Redheath for the hay of Brightwater and the halls of Oakthrone. Hobb counted the riders, then counted again, because the riders look like they're dying. Hold Brightwater and Oakthrone until the end of turn 14.",
    "sum": "Brightwater and Oakthrone held; a Raider's note said the southern sand is frozen.",
    "bg": "river",
-   "why": "The Raiders are starving; Brightwater has hay."
+   "why": "The Raiders are starving; Brightwater has hay.",
+   "stage": {
+    "cam": "brightwater",
+    "mark": {
+     "region": "brightwater",
+     "kind": "banner",
+     "label": "Six raider bands"
+    }
+   }
   },
   {
    "id": "c16",
@@ -3014,14 +3255,23 @@
     }
    ],
    "bal": {
-    "p": 0.4,
+    "p": 0.35,
     "games": 20,
-    "moves": 154
+    "moves": 160
    },
    "brief": "The Wraith-Marshal has come north in person. He rides a Shade Rider over the lines and strikes where the walls are thin. His men call him the last soldier of Wraithpass. Orrin has gone quiet. Darian has gone loud. Take Cragmaw by the end of turn 13, with the Marshal in it.",
-   "sum": "The Dawn League broke the Wraith-Marshal at Cragmaw; his herald shouted about Orrin.",
+   "sum": "The Dawn broke the Wraith-Marshal at Cragmaw; his herald shouted about Orrin.",
    "bg": "cragmaw",
-   "why": "The Marshal came north to find the lantern himself."
+   "why": "The Marshal came north to find the Lantern himself.",
+   "stage": {
+    "lan": "briarreach",
+    "cam": "cragmaw",
+    "mark": {
+     "region": "cragmaw",
+     "kind": "banner",
+     "label": "Marshal's banner"
+    }
+   }
   },
   {
    "id": "c17",
@@ -3178,12 +3428,21 @@
    "bal": {
     "p": 0.65,
     "games": 20,
-    "moves": 154
+    "moves": 140
    },
-   "brief": "The White Citadel has never fallen. Darian's grandfather held it with the Crown on his head, and the story is carved over the main gate. Now the Gloam come down from Wraithpass and Quarryglen, and Darian wants the lantern opened. Orrin says no. Hold the White Citadel and Varrow Crossing until the end of turn 16.",
+   "brief": "The White Citadel has never fallen. Darian's grandfather held it with the Crown on his head, and the story is carved over the main gate. Now the Gloam come down from Wraithpass and Quarryglen, and Darian wants the Lantern opened. Orrin says no. Hold the White Citadel and Varrow Crossing until the end of turn 16.",
    "sum": "The White Citadel held without the Crown, though Darian wanted it opened.",
    "bg": "citadel",
-   "why": "Darian's city is the Gloam's first real target."
+   "why": "Darian's city is the Gloam's first real target.",
+   "stage": {
+    "lan": "mallowwick",
+    "cam": "citadel",
+    "mark": {
+     "region": "citadel",
+     "kind": "gate",
+     "label": "Carved gate"
+    }
+   }
   },
   {
    "id": "c18",
@@ -3305,14 +3564,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.7,
     "games": 20,
-    "moves": 116
+    "moves": 99
    },
    "brief": "Wraithpass is a cut in the mountains, the only road south wide enough for an army. Forty winters ago a whole Gloam host froze solid in it, and the ice never fully melted. Kestrel has seen the pass emptied for a supply run. Take Wraithpass by the end of turn 14.",
    "sum": "Kestrel took Wraithpass and saw the frozen army in its ice.",
    "bg": "pass",
-   "why": "The pass was emptied for a supply run."
+   "why": "The pass was emptied for a supply run.",
+   "stage": {
+    "lan": "nabbrook",
+    "foe": [
+     "put",
+     "charglen",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "wraithpass",
+    "mark": {
+     "region": "wraithpass",
+     "kind": "cart",
+     "label": "Supply wagons"
+    }
+   }
   },
   {
    "id": "c19",
@@ -3355,7 +3631,7 @@
     "cast": "darian",
     "personality": "Proud captain of the white walls.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -3439,12 +3715,21 @@
    "bal": {
     "p": 0.7,
     "games": 20,
-    "moves": 102
+    "moves": 110
    },
-   "brief": "Playing the Gloam. The Voice of the Throne speaks for the Ashen King, word for word, and never raises his voice. The Wraith-Marshal walked out of the frozen pass forty winters ago. Nobody else did. The Dawn League wants it back. Hold Wraithpass until the end of turn 11.",
+   "brief": "Playing the Gloam. The Voice of the Throne speaks for the Ashen King, word for word, and never raises his voice. The Wraith-Marshal walked out of the frozen pass forty winters ago. Nobody else did. The Dawn wants it back. Hold Wraithpass until the end of turn 11.",
    "sum": "Playing the Gloam, the Marshal held the pass where his brothers froze.",
    "bg": "pass",
-   "why": "The Marshal walked out of that ice forty winters ago."
+   "why": "The Marshal walked out of that ice forty winters ago.",
+   "stage": {
+    "lan": "ravenreach",
+    "cam": "wraithpass",
+    "mark": {
+     "region": "wraithpass",
+     "kind": "ice",
+     "label": "Frozen pass"
+    }
+   }
   },
   {
    "id": "c20",
@@ -3558,14 +3843,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
+    "p": 0.75,
     "games": 20,
-    "moves": 39
+    "moves": 35
    },
    "brief": "The Horse Lords graze the plains between the White Kingdom and the Brass Tower. Vael has offered them brass ploughs that never tire. Darian has offered them glory, which they already have plenty of. Pell has offered them a stew. Bring the Horse Lords to war by the end of turn 5.",
    "sum": "Pell's stew, not Darian's speech, brought the Horse Lords into the war.",
    "bg": "plains",
-   "why": "The Horse Lords ride for whoever feeds them best."
+   "why": "The Horse Lords ride for whoever feeds them best.",
+   "stage": {
+    "lan": "birchmarsh",
+    "cam": "sbrass",
+    "mark": {
+     "region": "sbrass",
+     "kind": "cart",
+     "label": "Brass ploughs"
+    }
+   }
   },
   {
    "id": "c21",
@@ -3612,12 +3906,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 13,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Long Fords and Shieldkeep until the end of turn 16.",
+    "text": "Hold Long Fords and Shieldkeep until the end of turn 13.",
     "k": "hold",
     "rids": [
      "fords",
@@ -3708,12 +4002,21 @@
    "bal": {
     "p": 0.4,
     "games": 20,
-    "moves": 519
+    "moves": 100
    },
    "brief": "Vael the Brass Magus builds soldiers that never eat, never sleep and never feel cold. He sends them into the Long Fords to see how they do in deep water. If the Fords fall, Shieldkeep is next and the plains are open. Hold the Long Fords and Shieldkeep until the end of turn 16.",
    "sum": "The Long Fords held against Vael's brass soldiers, who never eat or feel cold.",
    "bg": "plains",
-   "why": "Vael tests his brass soldiers on the river crossing."
+   "why": "Vael tests his brass soldiers on the river crossing.",
+   "stage": {
+    "lan": "larkridge",
+    "cam": "fords",
+    "mark": {
+     "region": "fords",
+     "kind": "banner",
+     "label": "Brass soldiers"
+    }
+   }
   },
   {
    "id": "c22",
@@ -3756,7 +4059,7 @@
     "cast": "kestrel",
     "personality": "A ranger. Quick to strike, quick to vanish.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -3836,12 +4139,29 @@
    "bal": {
     "p": 0.65,
     "games": 20,
-    "moves": 127
+    "moves": 138
    },
    "brief": "Playing the Gloam's ally. Vael the Brass Magus sells to the Ashen King, but he has his own sums. A colder world is a world where only brass works, and the man with the key to the brass decides everything. Take the Long Fords or Hallowmead by the end of turn 16.",
    "sum": "Playing the Gloam, Vael took the plains and admitted he wants the whole world cold.",
    "bg": "brass",
-   "why": "Vael wants the plains for his foundries."
+   "why": "Vael wants the plains for his foundries.",
+   "stage": {
+    "lan": "umbermere",
+    "foe": [
+     "put",
+     "barleycombe",
+     "gr",
+     2,
+     0,
+     0
+    ],
+    "cam": "fords",
+    "mark": {
+     "region": "fords",
+     "kind": "banner",
+     "label": "Vael's camp"
+    }
+   }
   },
   {
    "id": "c23",
@@ -3968,14 +4288,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.5,
     "games": 20,
-    "moves": 140
+    "moves": 164
    },
-   "brief": "Gearmoor and Brassmoor are foundry towns that ring all night. Every soldier Vael sends at the Long Fords was poured in one of them. The Horse Lords will ride for the foundries if the Dawn League goes first. Take Gearmoor or Brassmoor by the end of turn 16.",
-   "sum": "The Dawn League took a brass foundry town; Vael's workers were paid in coal.",
+   "brief": "Gearmoor and Brassmoor are foundry towns that ring all night. Every soldier Vael sends at the Long Fords was poured in one of them. The Horse Lords will ride for the foundries if the Dawn goes first. Take Gearmoor or Brassmoor by the end of turn 16.",
+   "sum": "The Dawn took a brass foundry town; Vael's workers were paid in coal.",
    "bg": "brass",
-   "why": "The brass towns feed the Brass Tower."
+   "why": "The brass towns feed the Brass Tower.",
+   "stage": {
+    "lan": "willowholt",
+    "foe": [
+     "put",
+     "birchmarsh",
+     "cv",
+     2,
+     0,
+     0
+    ],
+    "cam": "nbrass",
+    "mark": {
+     "region": "nbrass",
+     "kind": "bell",
+     "label": "Bells"
+    }
+   }
   },
   {
    "id": "c24",
@@ -4025,7 +4362,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring the lantern onto the Ashen Road by the end of turn 16.",
+    "text": "Bring the Lantern onto the Ashen Road by the end of turn 16.",
     "k": "road",
     "n": 0
    },
@@ -4102,14 +4439,14 @@
     }
    ],
    "bal": {
-    "p": 0.85,
+    "p": 0.75,
     "games": 20,
-    "moves": 44
+    "moves": 57
    },
-   "brief": "Past Wraithpass the Kiln Road starts at the black gate and climbs five steps to the mouth of the Kiln. No army can follow the Company up there. Orrin walks slower every day and won't say why. Hobb counts nineteen candles. Bring the lantern onto the Kiln Road by the end of turn 16.",
-   "sum": "The Company reached the Kiln Road at the black gate with nineteen candles left.",
+   "brief": "Past Wraithpass the Kiln Road starts at the black gate and climbs five steps to the mouth of the Kiln. No army can follow the Lantern up there. Orrin walks slower every day and won't say why. Hobb counts nineteen candles. Bring the Lantern onto the Kiln Road by the end of turn 16.",
+   "sum": "The Lantern reached the Kiln Road at the black gate with nineteen candles left.",
    "bg": "road",
-   "why": "The gate is two regions away; the lantern must reach the Kiln Road.",
+   "why": "The gate is two regions away; the Lantern must reach the Kiln Road.",
    "echo": [
     {
      "f": "hands",
@@ -4125,7 +4462,23 @@
      "text": "Why do you keep your gloves on to eat, Pell? Take them off. Now.",
      "tag": "Because Pell hid his hands"
     }
-   ]
+   ],
+   "stage": {
+    "foe": [
+     "put",
+     "aldertor",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "fernlea",
+    "mark": {
+     "region": "nabbrook",
+     "kind": "candle",
+     "label": "Nineteen candles"
+    }
+   }
   },
   {
    "id": "c25",
@@ -4166,7 +4519,7 @@
     "cast": "orrin",
     "personality": "Steady old lamplighter. Plays the long game.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -4175,7 +4528,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's danger to 7 by the end of turn 3.",
+    "text": "Push the Lantern's danger to 7 by the end of turn 3.",
     "k": "taint",
     "n": 7
    },
@@ -4233,11 +4586,11 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.8,
+    "p": 0.75,
     "games": 20,
-    "moves": 19
+    "moves": 21
    },
-   "brief": "Playing the Gloam. The Voice of the Throne walks out onto the Kiln Road alone and speaks to the Company in a courteous, carrying voice. He tells them who made the Hollow Crown, and whose summer it drank. The bearers listen. The cold gets in. Push the danger to 7 by the end of turn 3.",
+   "brief": "Playing the Gloam. The Voice of the Throne walks out onto the Kiln Road alone and speaks to the Lantern in a courteous, carrying voice. He tells them who made the Hollow Crown, and whose summer it drank. The bearers listen. The cold gets in. Push the danger to 7 by the end of turn 3.",
    "sum": "The Voice told the bearers the truth: the north made the Crown, and Orrin carried it up the Kiln.",
    "bg": "road",
    "why": "The Voice tells the bearers the truth, and the truth is cold.",
@@ -4256,7 +4609,24 @@
      "text": "You sent Tibb back with a message. Here is His Majesty's reply.",
      "tag": "Because you sent Tibb back"
     }
-   ]
+   ],
+   "stage": {
+    "lan": "emberwaste",
+    "foe": [
+     "put",
+     "rowanfield",
+     "au",
+     2,
+     0,
+     0
+    ],
+    "cam": "emberwaste",
+    "mark": {
+     "region": "emberwaste",
+     "kind": "ash",
+     "label": "Ash on the road"
+    }
+   }
   },
   {
    "id": "c26",
@@ -4381,7 +4751,7 @@
    "feat": [],
    "choice": {
     "f": "confess",
-    "q": "Pell holds the lantern out to Orrin.",
+    "q": "Pell holds the Lantern out to Orrin.",
     "a": [
      "Pell keeps carrying it",
      "Pell carries on. His hands stay white."
@@ -4394,14 +4764,23 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.5,
+    "p": 0.55,
     "games": 20,
-    "moves": 103
+    "moves": 104
    },
-   "brief": "The Voice told the bearers the north made the Crown. Pell has not spoken since. The Company sits in Lampfield's lamp-house while Orrin tries to explain, and Skarn's corsairs land at Sorrelcrag to take the harbour from under them. Hold Brinemouth and Lampfield until the end of turn 14. Nobody leaves until the old man finishes.",
+   "brief": "The Voice told the bearers the north made the Crown. Pell has not spoken since. The Lantern sits in Lampfield's lamp-house while Orrin tries to explain, and Skarn's corsairs land at Sorrelcrag to take the harbour from under them. Hold Brinemouth and Lampfield until the end of turn 14. Nobody leaves until the old man finishes.",
    "sum": "At Lampfield Orrin admitted he carried the Crown into the Kiln as a boy, for Darian's grandfather.",
    "bg": "coast",
-   "why": "The Company will not move until Orrin explains."
+   "why": "The Lantern will not move until Orrin explains.",
+   "stage": {
+    "lan": "yarrowdale",
+    "cam": "brinemouth",
+    "mark": {
+     "region": "lampfield",
+     "kind": "lamp",
+     "label": "Lamp-house"
+    }
+   }
   },
   {
    "id": "c27",
@@ -4448,12 +4827,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Varrow Crossing and White Citadel until the end of turn 16.",
+    "text": "Hold Varrow Crossing and White Citadel until the end of turn 14.",
     "k": "hold",
     "rids": [
      "crossing",
@@ -4535,14 +4914,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.7,
+    "p": 0.4,
     "games": 20,
-    "moves": 155
+    "moves": 142
    },
    "brief": "The Wraith-Marshal has brought eight banners to Quarryglen and sent one message: a Hale for a Hale. Darian has read his grandfather's story over the gate every day of his life. Tonight he read it again and it said something different. Hold Varrow Crossing and the White Citadel until the end of turn 16.",
    "sum": "The Marshal besieged the Citadel for a Hale; Darian began to doubt the story over his gate.",
    "bg": "citadel",
-   "why": "The Marshal wants a Hale; Darian learns why."
+   "why": "The Marshal wants a Hale; Darian learns why.",
+   "stage": {
+    "lan": "duskhollow",
+    "cam": "crossing",
+    "mark": {
+     "region": "quarryglen",
+     "kind": "banner",
+     "label": "Eight banners"
+    }
+   }
   },
   {
    "id": "c28",
@@ -4584,7 +4972,7 @@
     "cast": "hobb",
     "personality": "Cheerful, and luckier than he looks.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -4652,14 +5040,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.5,
     "games": 20,
-    "moves": 99
+    "moves": 67
    },
-   "brief": "Playing the Gloam's ally. The Brass Magus has worked out that the Dawn League is busy at the Citadel. Hallowmead holds the harvest feast every year whatever happens, and its cellars are full of copper. Vael wants both, the copper more. Take Hallowmead by the end of turn 9.",
+   "brief": "Playing the Gloam's ally. The Brass Magus has worked out that the Dawn is busy at the Citadel. Hallowmead holds the harvest feast every year whatever happens, and its cellars are full of copper. Vael wants both, the copper more. Take Hallowmead by the end of turn 9.",
    "sum": "Playing the Gloam, Vael took Hallowmead's copper and planned to sell brass to both sides.",
    "bg": "brass",
-   "why": "Vael wants Hallowmead's copper and its feast hall."
+   "why": "Vael wants Hallowmead's copper and its feast hall.",
+   "stage": {
+    "lan": "barleycombe",
+    "foe": [
+     "put",
+     "oxenbrook",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    "cam": "hallowmead",
+    "mark": {
+     "region": "hallowmead",
+     "kind": "chest",
+     "label": "Copper cellars"
+    }
+   }
   },
   {
    "id": "c29",
@@ -4778,14 +5183,31 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.8,
     "games": 20,
-    "moves": 40
+    "moves": 49
    },
-   "brief": "The Company hides in a burned farm near Torchholt with Grell's hounds working the next field. The farm's family fled south days ago, joining a road full of people with carts and nowhere warm to go. Pell has not touched the lantern since Lampfield. Keep the danger below 6 until the end of turn 5.",
-   "sum": "The Company hid from Grell at Torchholt while refugees filled the roads.",
+   "brief": "The Lantern hides in a burned farm near Torchholt with Grell's hounds working the next field. The farm's family fled south days ago, joining a road full of people with carts and nowhere warm to go. Pell has not touched the Lantern since Lampfield. Keep the danger below 6 until the end of turn 5.",
+   "sum": "The Lantern hid from Grell at Torchholt while refugees filled the roads.",
    "bg": "plains",
-   "why": "Grell is back and closer than ever."
+   "why": "Grell is back and closer than ever.",
+   "stage": {
+    "lan": "emberholt",
+    "foe": [
+     "put",
+     "dunridge",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "emberholt",
+    "mark": {
+     "region": "emberholt",
+     "kind": "cart",
+     "label": "Refugee carts"
+    }
+   }
   },
   {
    "id": "c30",
@@ -4962,14 +5384,23 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.45,
     "games": 20,
-    "moves": 193
+    "moves": 102
    },
-   "brief": "Vael's brass soldiers walk on Shieldkeep and Hallowmead with paid Gloam companies behind them. Darian holds the line and doesn't sleep. He has stopped asking for the lantern to be opened. Now he wants something else, for after. Hold Shieldkeep and Hallowmead until the end of turn 16.",
+   "brief": "Vael's brass soldiers walk on Shieldkeep and Hallowmead with paid Gloam companies behind them. Darian holds the line and doesn't sleep. He has stopped asking for the Lantern to be opened. Now he wants something else, for after. Hold Shieldkeep and Hallowmead until the end of turn 16.",
    "sum": "Shieldkeep held; Darian asked to keep the Crown for the Citadel instead of melting it.",
    "bg": "plains",
-   "why": "Vael throws everything at Shieldkeep."
+   "why": "Vael throws everything at Shieldkeep.",
+   "stage": {
+    "lan": "whisperwood",
+    "cam": "shieldkeep",
+    "mark": {
+     "region": "shieldkeep",
+     "kind": "banner",
+     "label": "Darian's line"
+    }
+   }
   },
   {
    "id": "c31",
@@ -4984,7 +5415,7 @@
    "intro": [
     {
      "who": "voice",
-     "text": "Seven walk with the lantern. Two of them still think they are the heroes."
+     "text": "Seven walk with the Lantern. Two of them still think they are the heroes."
     },
     {
      "who": "voice",
@@ -5010,7 +5441,7 @@
     "cast": "orrin",
     "personality": "Steady old lamplighter. Plays the long game.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -5079,12 +5510,28 @@
    "bal": {
     "p": 0.75,
     "games": 20,
-    "moves": 20
+    "moves": 39
    },
-   "brief": "Playing the Gloam. The Voice of the Throne has followed the Company for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the north was right. Strike down 2 companions by the end of turn 16.",
+   "brief": "Playing the Gloam. The Voice of the Throne has followed the Lantern for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the north was right. Strike down 2 companions by the end of turn 16.",
    "sum": "Playing the Gloam, the Voice hunted two companions; he taught the King to read in the dark.",
    "bg": "road",
-   "why": "The Voice hunts the companions who argue for the north."
+   "why": "The Voice hunts the companions who argue for the north.",
+   "stage": {
+    "foe": [
+     "put",
+     "aldertor",
+     "au",
+     2,
+     0,
+     0
+    ],
+    "cam": "scorchford",
+    "mark": {
+     "region": "scorchford",
+     "kind": "banner",
+     "label": "Voice's hunters"
+    }
+   }
   },
   {
    "id": "c53",
@@ -5218,12 +5665,21 @@
    "bal": {
     "p": 0.45,
     "games": 20,
-    "moves": 142
+    "moves": 103
    },
    "brief": "The Gloam know Lampfield now: the place where the old lamplighter confessed. Two hosts march on it, one from Quarryglen, one up the coast from Nettlemoor. Orrin has asked for one thing in this war. He asked for his lamp-house. Hold Lampfield and the White Citadel until the end of turn 15.",
    "sum": "Lampfield and its lamp-house held; Darian and Orrin made a kind of peace.",
    "bg": "coast",
-   "why": "Two hosts converge on the coast road."
+   "why": "Two hosts converge on the coast road.",
+   "stage": {
+    "lan": "drakeford",
+    "cam": "lampfield",
+    "mark": {
+     "region": "lampfield",
+     "kind": "lamp",
+     "label": "Orrin's lamp-house"
+    }
+   }
   },
   {
    "id": "c54",
@@ -5347,14 +5803,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.6,
     "games": 20,
-    "moves": 159
+    "moves": 128
    },
    "brief": "Brassmoor is the last foundry town still ringing. The Horse Lords have lost horses to brass spears all season and want to pay it back. Without Brassmoor, Vael has only the soldiers he already poured. Take Brassmoor by the end of turn 16.",
    "sum": "The Horse Lords took Brassmoor, the last of Vael's foundries.",
    "bg": "plains",
-   "why": "The Horse Lords want to settle with the brass."
+   "why": "The Horse Lords want to settle with the brass.",
+   "stage": {
+    "lan": "mossdale",
+    "foe": [
+     "put",
+     "willowholt",
+     "cv",
+     2,
+     0,
+     0
+    ],
+    "cam": "sbrass",
+    "mark": {
+     "region": "sbrass",
+     "kind": "bell",
+     "label": "Bells"
+    }
+   }
   },
   {
    "id": "c55",
@@ -5397,7 +5870,7 @@
     "cast": "darian",
     "personality": "Proud captain of the white walls.",
     "aiLevel": "normal",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -5486,14 +5959,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.4,
     "games": 20,
-    "moves": 367
+    "moves": 88
    },
    "brief": "Playing the Gloam's ally. Vael has lost his foundries but not his tower. Every brass soldier he has left stands on the walls of the Brass Tower and in Gearmoor below it. If he holds until the snow, both sides will have to buy from him again. Hold the Brass Tower and Gearmoor until the end of turn 15.",
    "sum": "Playing the Gloam, Vael held his tower, now unpaid by either side.",
    "bg": "brass",
-   "why": "Vael defends his tower with what brass he has left."
+   "why": "Vael defends his tower with what brass he has left.",
+   "stage": {
+    "lan": "oxenbrook",
+    "cam": "corvel",
+    "mark": {
+     "region": "nbrass",
+     "kind": "forge",
+     "label": "Gearmoor foundry"
+    }
+   }
   },
   {
    "id": "c56",
@@ -5619,14 +6101,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.5,
     "games": 20,
-    "moves": 108
+    "moves": 101
    },
    "brief": "The Voice of the Throne has learned from his King: hunger ends wars faster than steel. A Gloam host comes for the harvest at Windmere and Hallowmead, the grain that feeds the Citadel through winter. The Horse Lords are still out chasing brass. Hold Hallowmead and Windmere until the end of turn 11.",
    "sum": "The Windmere harvest was saved; Sylwen sent part of it to the refugees.",
    "bg": "plains",
-   "why": "The Voice wants the harvest to starve the north."
+   "why": "The Voice wants the harvest to starve the north.",
+   "stage": {
+    "lan": "bramwash",
+    "cam": "hallowmead",
+    "mark": {
+     "region": "hallowmead",
+     "kind": "granary",
+     "label": "Windmere harvest"
+    }
+   }
   },
   {
    "id": "c32",
@@ -5830,14 +6321,22 @@
     }
    ],
    "bal": {
-    "p": 0.65,
+    "p": 0.55,
     "games": 20,
-    "moves": 121
+    "moves": 135
    },
    "brief": "Vael the Brass Magus has bet everything on a cold world. If the Crown is never melted, the Long Night spreads north and only brass soldiers can march in it. He stands in his tower with three hundred of them and a ledger of every sale. Take the Brass Tower by the end of turn 14.",
-   "sum": "The Dawn League took the Brass Tower; Vael fled and left his soldiers standing.",
+   "sum": "The Dawn took the Brass Tower; Vael fled and left his soldiers standing.",
    "bg": "brass",
-   "why": "Vael waits for the winter and sells to both sides."
+   "why": "Vael waits for the winter and sells to both sides.",
+   "stage": {
+    "cam": "corvel",
+    "mark": {
+     "region": "corvel",
+     "kind": "tower",
+     "label": "Brass Tower"
+    }
+   }
   },
   {
    "id": "c33",
@@ -5978,14 +6477,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.4,
     "games": 20,
-    "moves": 82
+    "moves": 74
    },
    "brief": "South of Wraithpass the sea freezes in sheets and the harbours are the only open water. Skarn's corsairs sail out of Saltfang for Brinemouth and Seawatch, where the refugee boats are moored. Kestrel has finally told the others where her mother was born. Hold Brinemouth and Seawatch until the end of turn 11.",
    "sum": "Brinemouth held; Kestrel and Hobb confessed their own secrets on the southern coast.",
    "bg": "coast",
-   "why": "Skarn's hired corsairs come back with a bigger fleet."
+   "why": "Skarn's hired corsairs come back with a bigger fleet.",
+   "stage": {
+    "lan": "thornholt",
+    "cam": "brinemouth",
+    "mark": {
+     "region": "seawatch",
+     "kind": "boat",
+     "label": "Refugee boats"
+    }
+   }
   },
   {
    "id": "c34",
@@ -6111,12 +6619,20 @@
    "bal": {
     "p": 0.8,
     "games": 20,
-    "moves": 65
+    "moves": 59
    },
    "brief": "Thornholt is a fishing camp turned corsair base, the last dry beach on the frozen coast. Everything the raiders burn comes out of it, and so does everything they eat. Darian wants it gone. Kestrel wants the families out first. Destroy the army at Thornholt by the end of turn 11.",
-   "sum": "The Dawn League broke the Thornholt corsair camp, letting the families walk out first.",
+   "sum": "The Dawn broke the Thornholt corsair camp, letting the families walk out first.",
    "bg": "coast",
-   "why": "The Thornholt camp feeds the raids."
+   "why": "The Thornholt camp feeds the raids.",
+   "stage": {
+    "cam": "thornholt",
+    "mark": {
+     "region": "thornholt",
+     "kind": "banner",
+     "label": "Corsair camp"
+    }
+   }
   },
   {
    "id": "c35",
@@ -6160,7 +6676,7 @@
     "cast": "darian",
     "personality": "Proud captain of the white walls.",
     "aiLevel": "hard",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -6242,14 +6758,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
+    "p": 0.55,
     "games": 20,
-    "moves": 95
+    "moves": 88
    },
-   "brief": "Playing the Gloam. Skarn of the Sand Raiders needs open water to ship grain from the north before the steppe herds die. Brinemouth's harbour has never frozen, even in forty winters. The Dawn League holds it. Take Brinemouth by the end of turn 14.",
+   "brief": "Playing the Gloam. Skarn of the Sand Raiders needs open water to ship grain from the north before the steppe herds die. Brinemouth's harbour has never frozen, even in forty winters. The Dawn holds it. Take Brinemouth by the end of turn 14.",
    "sum": "Playing the Gloam, Skarn took Brinemouth's ice-free harbour for his people.",
    "bg": "steppe",
-   "why": "Skarn wants a harbour that stays open in the cold."
+   "why": "Skarn wants a harbour that stays open in the cold.",
+   "stage": {
+    "lan": "nabbrook",
+    "foe": [
+     "put",
+     "drakeford",
+     "au",
+     2,
+     0,
+     0
+    ],
+    "cam": "brinemouth",
+    "mark": {
+     "region": "brinemouth",
+     "kind": "boat",
+     "label": "Open harbour"
+    }
+   }
   },
   {
    "id": "c36",
@@ -6381,14 +6914,22 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.75,
+    "p": 0.8,
     "games": 20,
-    "moves": 142
+    "moves": 130
    },
-   "brief": "Steppegate is a walled town at the top of the steppe road, where the frozen south meets the warm north. Every Raider band of the year rode through it. Shut it, and the Company's flank is safe while it climbs the Kiln Road. Take Steppegate by the end of turn 16.",
-   "sum": "The Dawn League shut Steppegate on the Raiders.",
+   "brief": "Steppegate is a walled town at the top of the steppe road, where the frozen south meets the warm north. Every Raider band of the year rode through it. Shut it, and the Lantern's flank is safe while it climbs the Kiln Road. Take Steppegate by the end of turn 16.",
+   "sum": "The Dawn shut Steppegate on the Raiders.",
    "bg": "steppe",
-   "why": "Steppegate lets the Raiders into the north."
+   "why": "Steppegate lets the Raiders into the north.",
+   "stage": {
+    "cam": "steppegate",
+    "mark": {
+     "region": "steppegate",
+     "kind": "gate",
+     "label": "Steppe gate"
+    }
+   }
   },
   {
    "id": "c37",
@@ -6435,12 +6976,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Oakthrone and Brightwater until the end of turn 16.",
+    "text": "Hold Oakthrone and Brightwater until the end of turn 8.",
     "k": "hold",
     "rids": [
      "oakthrone",
@@ -6531,14 +7072,22 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.35,
+    "p": 0.45,
     "games": 20,
-    "moves": 74
+    "moves": 69
    },
    "brief": "The last free bands of the steppe come north from Khazmar for the grass of Oakthrone and Brightwater. They are not raiding. They are moving, with grandmothers on the carts. Skarn rides at their head. Hold Oakthrone and Brightwater until the end of turn 16.",
    "sum": "Oakthrone held; Skarn offered a truce: grass for peace.",
    "bg": "steppe",
-   "why": "The riders from Khazmar come north for grass."
+   "why": "The riders from Khazmar come north for grass.",
+   "stage": {
+    "cam": "oakthrone",
+    "mark": {
+     "region": "oakthrone",
+     "kind": "cart",
+     "label": "Steppe carts"
+    }
+   }
   },
   {
    "id": "c38",
@@ -6581,7 +7130,7 @@
     "cast": "kestrel",
     "personality": "A ranger. Quick to strike, quick to vanish.",
     "aiLevel": "hard",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -6670,14 +7219,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.85,
+    "p": 0.8,
     "games": 20,
-    "moves": 140
+    "moves": 128
    },
-   "brief": "Playing the Gloam. Skarn has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Sand Raiders on the southern towns of the Dawn League, taking granaries and walls before the snow closes the roads. Win 3 points of enemy cities and strongholds by the end of turn 16.",
+   "brief": "Playing the Gloam. Skarn has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Sand Raiders on the southern towns of the Dawn, taking granaries and walls before the snow closes the roads. Win 3 points of enemy cities and strongholds by the end of turn 16.",
    "sum": "Playing the Gloam, Skarn took southern towns for food, with the Voice watching.",
    "bg": "steppe",
-   "why": "Skarn grabs what he can before winter."
+   "why": "Skarn grabs what he can before winter.",
+   "stage": {
+    "lan": "ravenreach",
+    "foe": [
+     "put",
+     "nabbrook",
+     "gr",
+     2,
+     0,
+     0
+    ],
+    "cam": "lampfield",
+    "mark": {
+     "region": "lampfield",
+     "kind": "granary",
+     "label": "Granary"
+    }
+   }
   },
   {
    "id": "c39",
@@ -6698,7 +7264,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Now. Strike while he's away. And no, Sylwen, we're not drowning the lantern in it."
+     "text": "Now. Strike while he's away. And no, Sylwen, we're not drowning the Lantern in it."
     }
    ],
    "outro": [
@@ -6825,12 +7391,29 @@
    "bal": {
     "p": 0.65,
     "games": 20,
-    "moves": 129
+    "moves": 106
    },
    "brief": "Gallowmere is a lake town that feeds the Pale Throne's armies, and Sylwen still thinks its lake is deep enough to sink the Crown forever. The Wraith-Marshal has taken most of the garrison to the black gate. Kestrel has counted the rest. Take Gallowmere by the end of turn 14.",
    "sum": "Gallowmere fell; Sylwen let go of drowning the Crown.",
    "bg": "woods",
-   "why": "The Marshal has ridden south; Gallowmere is half empty."
+   "why": "The Marshal has ridden south; Gallowmere is half empty.",
+   "stage": {
+    "lan": "coldstead",
+    "foe": [
+     "put",
+     "hobstead",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "gallowmere",
+    "mark": {
+     "region": "gallowmere",
+     "kind": "boat",
+     "label": "Lake boats"
+    }
+   }
   },
   {
    "id": "c40",
@@ -6949,14 +7532,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.7,
+    "p": 0.55,
     "games": 20,
-    "moves": 32
+    "moves": 28
    },
-   "brief": "The Company climbs the Kiln Road through falling ash. There is no wind, no birdsong and no sound but boots. The Crown is heavier the closer it gets to the mountain it drank, as if it wants to go home. Climb the Kiln Road to step 3 by the end of turn 16.",
-   "sum": "The Company climbed halfway up the Kiln Road; the Crown grew heavier near home.",
+   "brief": "The Lantern climbs the Kiln Road through falling ash. There is no wind, no birdsong and no sound but boots. The Crown is heavier the closer it gets to the mountain it drank, as if it wants to go home. Climb the Kiln Road to step 3 by the end of turn 16.",
+   "sum": "The Lantern climbed halfway up the Kiln Road; the Crown grew heavier near home.",
    "bg": "road",
-   "why": "The bearers must climb while the armies hold the gate."
+   "why": "The bearers must climb while the armies hold the gate.",
+   "stage": {
+    "lan": "gorsebrook",
+    "foe": [
+     "put",
+     "quarryglen",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "gorsebrook",
+    "mark": {
+     "region": "gorsebrook",
+     "kind": "ash",
+     "label": "Falling ash"
+    }
+   }
   },
   {
    "id": "c41",
@@ -6985,7 +7585,7 @@
     },
     {
      "who": "voice",
-     "text": "Good. The lantern is ours soon."
+     "text": "Good. The Lantern is ours soon."
     },
     {
      "who": "grell",
@@ -6997,7 +7597,7 @@
     "cast": "orrin",
     "personality": "Steady old lamplighter. Plays the long game.",
     "aiLevel": "hard",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -7006,7 +7606,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the lantern's danger to 9 by the end of turn 16.",
+    "text": "Push the Lantern's danger to 9 by the end of turn 16.",
     "k": "taint",
     "n": 9
    },
@@ -7066,12 +7666,29 @@
    "bal": {
     "p": 0.7,
     "games": 20,
-    "moves": 33
+    "moves": 62
    },
-   "brief": "Playing the Gloam. Grell has hunted the Company across the whole map and now they are on the Ashen King's own mountain. The Voice wants the Crown for the King's head. Grell has started to wonder if a melted Crown would warm Charglen just as well. She hunts anyway. Push the danger to 9 by the end of turn 16.",
+   "brief": "Playing the Gloam. Grell has hunted the Lantern across the whole map and now they are on the Ashen King's own mountain. The Voice wants the Crown for the King's head. Grell has started to wonder if a melted Crown would warm Charglen just as well. She hunts anyway. Push the danger to 9 by the end of turn 16.",
    "sum": "Playing the Gloam, Grell hunted the bearers to the Kiln and began to doubt the King.",
    "bg": "road",
-   "why": "Grell and the Voice close in near the Kiln."
+   "why": "Grell and the Voice close in near the Kiln.",
+   "stage": {
+    "lan": "bleakmoor",
+    "foe": [
+     "put",
+     "rowanfield",
+     "au",
+     2,
+     0,
+     0
+    ],
+    "cam": "bleakmoor",
+    "mark": {
+     "region": "bleakmoor",
+     "kind": "banner",
+     "label": "Grell's hounds"
+    }
+   }
   },
   {
    "id": "c42",
@@ -7102,7 +7719,7 @@
     },
     {
      "who": "kestrel",
-     "text": "The armies need someone at the Citadel for the end. Or the lantern needs Orrin."
+     "text": "The armies need someone at the Citadel for the end. Or the Lantern needs Orrin."
     },
     {
      "who": "orrin",
@@ -7201,7 +7818,7 @@
    "feat": [],
    "choice": {
     "f": "last",
-    "q": "Who goes with the lantern at the end?",
+    "q": "Who goes with the Lantern at the end?",
     "a": [
      "Orrin stays with it",
      "The Kiln chapter starts with 1 less danger."
@@ -7213,11 +7830,11 @@
    },
    "unlock": [],
    "bal": {
-    "p": 0.55,
+    "p": 0.5,
     "games": 20,
-    "moves": 120
+    "moves": 130
    },
-   "brief": "Darian leads the last armies of the Dawn League back into Wraithpass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Kiln Road to face it. Every soldier who looks north is one less hunting the bearers. Take Wraithpass by the end of turn 14.",
+   "brief": "Darian leads the last armies of the Dawn back into Wraithpass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Kiln Road to face it. Every soldier who looks north is one less hunting the bearers. Take Wraithpass by the end of turn 14.",
    "sum": "Darian retook Wraithpass and apologised to the frozen army.",
    "bg": "pass",
    "why": "Taking the pass forces the Gloam to look away from the Kiln.",
@@ -7236,7 +7853,24 @@
      "text": "You said you'd think about my walls. Think faster. Take the pass.",
      "tag": "Because you said you'd think about it"
     }
-   ]
+   ],
+   "stage": {
+    "lan": "larkridge",
+    "foe": [
+     "put",
+     "rowanfield",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "wraithpass",
+    "mark": {
+     "region": "wraithpass",
+     "kind": "ice",
+     "label": "Frozen faces"
+    }
+   }
   },
   {
    "id": "c43",
@@ -7344,12 +7978,12 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.4,
+    "p": 0.85,
     "games": 20,
-    "moves": 47
+    "moves": 69
    },
-   "brief": "The last road to the black gate runs through Charglen, Grell's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Company walks through on the last two candles. Keep the danger below 11 until the end of turn 7.",
-   "sum": "The Company walked through Charglen on its last two candles; Kestrel found her aunt's grave.",
+   "brief": "The last road to the black gate runs through Charglen, Grell's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Lantern walks through on the last two candles. Keep the danger below 11 until the end of turn 7.",
+   "sum": "The Lantern walked through Charglen on its last two candles; Kestrel found her aunt's grave.",
    "bg": "charglen",
    "why": "The last road to the gate runs through Grell's village.",
    "echo": [
@@ -7367,7 +8001,24 @@
      "text": "Nobody in Charglen will open a door to us. Somebody remembers Cragmaw.",
      "tag": "Because you took Ennet's coal"
     }
-   ]
+   ],
+   "stage": {
+    "lan": "lindenfield",
+    "foe": [
+     "put",
+     "ashfen",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "lindenfield",
+    "mark": {
+     "region": "lindenfield",
+     "kind": "grave",
+     "label": "Graves"
+    }
+   }
   },
   {
    "id": "c44",
@@ -7411,7 +8062,7 @@
     "cast": "darian",
     "personality": "Proud captain of the white walls.",
     "aiLevel": "hard",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
@@ -7514,14 +8165,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.65,
+    "p": 0.7,
     "games": 20,
     "moves": 93
    },
    "brief": "Playing the Gloam. The Ashen King has come down from the Pale Throne for the first time in the war. He is forty-eight and looks seventy. He walks the black gate and counts the graves of Charglen from the wall. Hold Blackgate and Wraithpass until the end of turn 8.",
    "sum": "Playing the Gloam, the Ashen King held his gate and counted the graves of Charglen.",
    "bg": "camp",
-   "why": "The King himself takes the field at the black gate."
+   "why": "The King himself takes the field at the black gate.",
+   "stage": {
+    "lan": "hazelbarrow",
+    "cam": "blackgate",
+    "mark": {
+     "region": "blackgate",
+     "kind": "crown",
+     "label": "The King on the wall"
+    }
+   }
   },
   {
    "id": "c45",
@@ -7670,14 +8330,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.8,
+    "p": 0.7,
     "games": 20,
-    "moves": 460
+    "moves": 87
    },
    "brief": "Cinderplain is a field of black glass at the foot of the Kiln, where the mountain's fire ran out forty winters ago and cooled in waves. The Pale Throne's last field host stands on it. Behind them, the Kiln Road climbs to the top. Destroy the army at Cinderplain by the end of turn 10.",
-   "sum": "The Dawn League cleared Cinderplain, the black-glass field at the foot of the Kiln.",
+   "sum": "The Dawn cleared Cinderplain, the black-glass field at the foot of the Kiln.",
    "bg": "road",
-   "why": "A host waits on the plain before the Kiln."
+   "why": "A host waits on the plain before the Kiln.",
+   "stage": {
+    "lan": "mallowwick",
+    "cam": "cinderplain",
+    "mark": {
+     "region": "cinderplain",
+     "kind": "ash",
+     "label": "Black glass"
+    }
+   }
   },
   {
    "id": "c46",
@@ -7692,7 +8361,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "The Voice has come for the lantern himself. He's standing on step two."
+     "text": "The Voice has come for the Lantern himself. He's standing on step two."
     },
     {
      "who": "kestrel",
@@ -7796,21 +8465,21 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
+    "p": 0.45,
     "games": 20,
-    "moves": 92
+    "moves": 89
    },
    "brief": "The Voice of the Throne stands on the Kiln Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Crown could do on the right head: warm the south in a single night. He even sounds sorry. Climb the Kiln Road to step 3 by the end of turn 16.",
    "sum": "The Voice tried to talk the bearers into giving the Crown to the King, and failed.",
    "bg": "road",
-   "why": "The Voice comes for the lantern himself.",
+   "why": "The Voice comes for the Lantern himself.",
    "echo": [
     {
      "f": "confess",
      "v": "b",
      "who": "orrin",
      "text": "My hands are still white from Lampfield. Fair price for forty years warm.",
-     "tag": "Because Orrin carried the lantern"
+     "tag": "Because Orrin carried the Lantern"
     },
     {
      "f": "confess",
@@ -7819,7 +8488,23 @@
      "text": "I never gave it back to Orrin. I'm glad. It's mine to finish.",
      "tag": "Because Pell kept carrying it"
     }
-   ]
+   ],
+   "stage": {
+    "foe": [
+     "put",
+     "scorchford",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "glimwash",
+    "mark": {
+     "region": "glimwash",
+     "kind": "banner",
+     "label": "King's guard"
+    }
+   }
   },
   {
    "id": "c47",
@@ -7937,14 +8622,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
+    "p": 0.5,
     "games": 20,
-    "moves": 28
+    "moves": 26
    },
-   "brief": "Hobb's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Kiln breathes warm air down the road for the first time in forty years, and the Crown in the lantern drinks it as fast as it comes. Climb the Kiln Road to step 4 by the end of turn 16.",
-   "sum": "The candles ran out and nobody turned round; the Company reached the last step.",
+   "brief": "Hobb's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Kiln breathes warm air down the road for the first time in forty years, and the Crown in the Lantern drinks it as fast as it comes. Climb the Kiln Road to step 4 by the end of turn 16.",
+   "sum": "The candles ran out and nobody turned round; the Lantern reached the last step.",
    "bg": "kiln",
-   "why": "The heat of the mountain fights the Crown's cold."
+   "why": "The heat of the mountain fights the Crown's cold.",
+   "stage": {
+    "lan": "rowanfield",
+    "foe": [
+     "put",
+     "emberwaste",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "rowanfield",
+    "mark": {
+     "region": "aldertor",
+     "kind": "candle",
+     "label": "The empty candle box"
+    }
+   }
   },
   {
    "id": "c57",
@@ -8069,14 +8771,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.8,
+    "p": 0.7,
     "games": 20,
-    "moves": 56
+    "moves": 88
    },
-   "brief": "Saltfang is the corsairs' last harbour, a ring of black rock where Skarn's hired ships winter. While the Company climbs, the Dawn League's fleets must cut off the raiders so nothing reaches the black gate by sea. Take Saltfang by the end of turn 16.",
+   "brief": "Saltfang is the corsairs' last harbour, a ring of black rock where Skarn's hired ships winter. While the Lantern climbs, the Dawn's fleets must cut off the raiders so nothing reaches the black gate by sea. Take Saltfang by the end of turn 16.",
    "sum": "The fleets took Saltfang and freed the refugee boats.",
    "bg": "coast",
-   "why": "Saltfang is the last harbour feeding the raids."
+   "why": "Saltfang is the last harbour feeding the raids.",
+   "stage": {
+    "lan": "wetherbarrow",
+    "foe": [
+     "put",
+     "saltreach",
+     "sh",
+     2,
+     0,
+     0
+    ],
+    "cam": "saltfang",
+    "mark": {
+     "region": "saltfang",
+     "kind": "boat",
+     "label": "Corsair ships"
+    }
+   }
   },
   {
    "id": "c58",
@@ -8208,14 +8927,31 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.7,
+    "p": 0.75,
     "games": 20,
-    "moves": 154
+    "moves": 127
    },
    "brief": "Ashfields is a valley of grey barley that grows in ash and feeds the Pale Throne's Spire guard. Take it and the guard on the Kiln Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Kiln. Take Ashfields by the end of turn 16.",
-   "sum": "The Dawn League took Ashfields and left the farmers their grey barley.",
+   "sum": "The Dawn took Ashfields and left the farmers their grey barley.",
    "bg": "road",
-   "why": "Ashfields feeds the Spire and its guard."
+   "why": "Ashfields feeds the Spire and its guard.",
+   "stage": {
+    "lan": "yarrowdale",
+    "foe": [
+     "put",
+     "cairncombe",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "ashfields",
+    "mark": {
+     "region": "ashfields",
+     "kind": "granary",
+     "label": "Grey barley"
+    }
+   }
   },
   {
    "id": "c59",
@@ -8258,16 +8994,16 @@
     "cast": "sylwen",
     "personality": "Patient warden of the woods.",
     "aiLevel": "hard",
-    "aiStyle": "Dawn League"
+    "aiStyle": "Dawn"
    },
    "setup": {
     "side": "G",
-    "lim": 16,
+    "lim": 13,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Gallowmere and Blackgate until the end of turn 16.",
+    "text": "Hold Gallowmere and Blackgate until the end of turn 13.",
     "k": "hold",
     "rids": [
      "gallowmere",
@@ -8347,14 +9083,23 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
+    "p": 0.4,
     "games": 20,
-    "moves": 165
+    "moves": 118
    },
    "brief": "Playing the Gloam. Sylwen's Forest Wardens march on Gallowmere and the black gate behind it, to keep the Pale Throne's eyes off the Kiln. The Marshal knows exactly what they are doing. He holds anyway, because holding is all he has ever done. Hold Gallowmere and Blackgate until the end of turn 16.",
    "sum": "Playing the Gloam, the Marshal held Gallowmere and saw the Kiln begin to glow.",
    "bg": "camp",
-   "why": "The Marshal defends the Throne's lake and gate."
+   "why": "The Marshal defends the Throne's lake and gate.",
+   "stage": {
+    "lan": "stagheath",
+    "cam": "gallowmere",
+    "mark": {
+     "region": "gallowmere",
+     "kind": "banner",
+     "label": "Warden banners"
+    }
+   }
   },
   {
    "id": "c60",
@@ -8375,7 +9120,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold them. Buy the lantern time. Then come and eat plums at my orchard."
+     "text": "Hold them. Buy the Lantern time. Then come and eat plums at my orchard."
     }
    ],
    "outro": [
@@ -8480,11 +9225,11 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.45,
+    "p": 0.4,
     "games": 20,
     "moves": 117
    },
-   "brief": "The Ashen King has thrown everything left at the White Citadel, hoping a fallen city will call the Company back from the Kiln. Darian stands under the carving of his grandfather. Today he will hold the walls the hard way, with soldiers and no crown. Hold Varrow Crossing and the White Citadel until the end of turn 12.",
+   "brief": "The Ashen King has thrown everything left at the White Citadel, hoping a fallen city will call the Lantern back from the Kiln. Darian stands under the carving of his grandfather. Today he will hold the walls the hard way, with soldiers and no crown. Hold Varrow Crossing and the White Citadel until the end of turn 12.",
    "sum": "The White Citadel held the last attack the hard way, without the Crown.",
    "bg": "citadel",
    "why": "Everything the Gloam have left comes for the Citadel.",
@@ -8503,7 +9248,16 @@
      "text": "Vael's engineers patched the north gate with brass. It holds. I still don't trust it.",
      "tag": "Because you kept Vael's engineers"
     }
-   ]
+   ],
+   "stage": {
+    "lan": "tansytor",
+    "cam": "crossing",
+    "mark": {
+     "region": "citadel",
+     "kind": "banner",
+     "label": "Last banners"
+    }
+   }
   },
   {
    "id": "c48",
@@ -8525,7 +9279,7 @@
     },
     {
      "who": "pell",
-     "text": "Then let's not waste it. Arms round the lantern. Up."
+     "text": "Then let's not waste it. Arms round the Lantern. Up."
     }
    ],
    "outro": [
@@ -8564,7 +9318,7 @@
    },
    "twist": {
     "id": "king",
-    "text": "The Marshal and the Voice are both in play. The lantern starts at danger 2."
+    "text": "The Marshal and the Voice are both in play. The Lantern starts at danger 2."
    },
    "hints": false,
    "stars": [
@@ -8595,7 +9349,7 @@
     "aiLevel": "normal",
     "twist": {
      "id": "king",
-     "text": "The Marshal and the Voice are both in play. The lantern starts at danger 2."
+     "text": "The Marshal and the Voice are both in play. The Lantern starts at danger 2."
     },
     "maxStars": 2,
     "text": "The rival plays gentler and you get 2 more turns"
@@ -8660,7 +9414,7 @@
    "bal": {
     "p": 0.5,
     "games": 20,
-    "moves": 38
+    "moves": 39
    },
    "brief": "The Ashen King stands at the mouth of the Kiln with the Marshal and the Voice. He wants the Crown on his head and the south warm by morning, and he will freeze the north to do it. Pell can't feel his hands. Climb the Kiln Road to step 5 by the end of turn 16.",
    "sum": "Pell dropped the Crown into the Kiln; the mountain lit and rain fell on the Pale Throne.",
@@ -8681,7 +9435,23 @@
      "text": "Go on, then. You told me no once. Tell the King no.",
      "tag": "Because you told Darian no"
     }
-   ]
+   ],
+   "stage": {
+    "foe": [
+     "put",
+     "quarryglen",
+     "pt",
+     2,
+     0,
+     0
+    ],
+    "cam": "aldertor",
+    "mark": {
+     "region": "aldertor",
+     "kind": "crown",
+     "label": "The Ashen King"
+    }
+   }
   }
  ],
  "story": {
@@ -8729,7 +9499,7 @@
     },
     {
      "who": "darian",
-     "text": "Welcome to my walls. Give me the lantern and the Gloam never reach them.",
+     "text": "Welcome to my walls. Give me the Lantern and the Gloam never reach them.",
      "bg": "act2"
     },
     {
@@ -8769,7 +9539,7 @@
   "ending": [
    {
     "who": "narrator",
-    "text": "Pell opened the lantern over the Kiln. The Crown went in like a stone into a well.",
+    "text": "Pell opened the Lantern over the Kiln. The Crown went in like a stone into a well.",
     "bg": "end-1"
    },
    {
