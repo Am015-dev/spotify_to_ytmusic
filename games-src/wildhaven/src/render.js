@@ -233,7 +233,7 @@ var WHR = (function () {
       var gap = -WH.vp(G, seat);
       race.appendChild(el('div', 'wh-rt', gap > 0 ? 'Meet in ' + gap : 'Tracks met'));
       var bar = el('div', 'wh-bar'), a = el('i', 'wh-bar-a'), c = el('i', 'wh-bar-c');
-      var tot = 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
+      var tot = p.meet || 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
       bar.appendChild(a); bar.appendChild(c); race.appendChild(bar);
       race.appendChild(el('div', 'wh-rnote', 'Appeal grows right, conservation left. The game ends when they meet.'));
       box.appendChild(race);
