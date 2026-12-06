@@ -1,0 +1,385 @@
+/* Wildhaven rendering (global WHR): pure DOM builders from the engine state G and a plan P (what the current human decision lights up).
+   The controller (play.js) owns the game loop and calls WHR.all(G, P). No game rules here: legality comes from WH.legal via the plan. */
+var WHR = (function () {
+  'use strict';
+  var N = window.WH_NAMES || {}, D = WH.DATA, CARD = WH.CARD;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || id; }
+  function actName(a) { return (N.actions && N.actions[a]) || a; }
+  function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
+  function iconName(k) { return (N.icons && N.icons[k]) || k; }
+  var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, at) { var e = document.createElementNS(SVGNS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  // small inline icons (no emoji)
+  var IC = {
+    money: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e7b33c" stroke="#7a5310" stroke-width="2"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 010 3.6h-3a1.8 1.8 0 000 3.6h4" stroke="#5b3c08" stroke-width="1.8" fill="none"/></svg>',
+    appeal: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.4"/></svg>',
+    cons: '<svg viewBox="0 0 24 24"><path d="M12 21C6 17 4 13 4 9a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 4-2 8-8 12z" fill="#2f8f8a" stroke="#134543" stroke-width="1.4"/></svg>',
+    rep: '<svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5z" fill="#7a5aa8" stroke="#33204f" stroke-width="1.4"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#3b4a5a" stroke="#c9d6e2" stroke-width="1.6"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4"/></svg>',
+    worker: '<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#d9783b" stroke="#5c2a0c" stroke-width="1.4"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8z" fill="#d9783b" stroke="#5c2a0c" stroke-width="1.4"/></svg>',
+    brk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#f6efdc" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#f6efdc" stroke-width="2" fill="none"/></svg>',
+    card: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#f6efdc" stroke="#2b2418" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#2b2418" stroke-width="1.4"/></svg>',
+    sci: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3" fill="#e9f4ff" stroke="#2b5a8a" stroke-width="1.6"/></svg>',
+    info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#2b2418"/><path d="M12 10.5v6M12 7.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.6"/><path d="M12 6.5l5.5 6h-3.5v5h-4v-5H6.5z" fill="#2b2418"/></svg>',
+    inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
+  function picIcon(k) {
+    var u = WHART.icon(k);
+    if (u) { var i = el('img', 'wh-pic'); i.src = u; i.alt = iconName(k); i.title = iconName(k); return i; }
+    var s = ic(k === 'sci' ? 'sci' : 'card'); s.title = iconName(k); return s;
+  }
+  function stat(k, v, label, eng) {
+    var b = el('div', 'wh-stat wh-s-' + k); b.appendChild(ic(k));
+    var t = el('span', 'wh-sv', String(v)); if (eng) t.setAttribute('data-engine', eng); b.appendChild(t);
+    if (label) b.appendChild(el('span', 'wh-sl', label));
+    return b;
+  }
+
+  // ------------------------------------------------------------------ card faces
+  function card(id, o) {
+    o = o || {};
+    var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
+    var e = el(o.tag || 'div', 'wh-card wh-' + type + (o.mini ? ' wh-mini' : '') + (o.big ? ' wh-big' : ''));
+    e.setAttribute('data-card', id);
+    var top = el('div', 'wh-ctop'); top.appendChild(el('span', 'wh-cname', nm(id)));
+    var cost = type === 'animal' ? (o.seat != null && WH.animalCost ? safe(function () { return WH.animalCost(o.G, o.seat, c); }, c.cost) : c.cost) : type === 'sponsor' ? c.lvl : null;
+    if (cost != null) { var cc = el('span', 'wh-cost' + (type === 'sponsor' ? ' wh-lvl' : ''), String(cost)); cc.title = type === 'sponsor' ? 'Sponsor level ' + cost : 'Costs ' + cost + ' money'; top.appendChild(cc); }
+    e.appendChild(top);
+    var art = el('div', 'wh-cart'), u = WHART.card(id);
+    if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false; art.appendChild(im); }
+    e.appendChild(art);
+    var row = el('div', 'wh-icons');
+    if (type === 'animal') {
+      (c.cat || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      (c.cont || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      var sz = el('span', 'wh-size', 'Size ' + c.size); row.appendChild(sz);
+      if (c.rock) row.appendChild(el('span', 'wh-req wh-rock', c.rock + ' rock'));
+      if (c.water) row.appendChild(el('span', 'wh-req wh-water', c.water + ' water'));
+    } else if (type === 'sponsor') {
+      (c.icons || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      row.appendChild(el('span', 'wh-size', 'Sponsor'));
+    } else if (type === 'project') {
+      row.appendChild(el('span', 'wh-size', 'Project'));
+      (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
+    }
+    if (!o.mini) e.appendChild(row);
+    if (!o.mini && c.text) { var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
+    var gain = el('div', 'wh-gain');
+    if (c.ap) { var g1 = el('span', 'wh-g wh-g-ap'); g1.appendChild(ic('appeal')); g1.appendChild(document.createTextNode('+' + c.ap)); gain.appendChild(g1); }
+    if (c.cp) { var g2 = el('span', 'wh-g wh-g-cp'); g2.appendChild(ic('cons')); g2.appendChild(document.createTextNode('+' + c.cp)); gain.appendChild(g2); }
+    if (c.rp) { var g3 = el('span', 'wh-g wh-g-rp'); g3.appendChild(ic('rep')); g3.appendChild(document.createTextNode('+' + c.rp)); gain.appendChild(g3); }
+    if (gain.childNodes.length) e.appendChild(gain);
+    if (!o.big && !o.noInfo) { var ib = el('button', 'wh-cinfo'); ib.type = 'button'; ib.setAttribute('aria-label', 'Read ' + nm(id)); ib.appendChild(ic('info')); ib.setAttribute('data-zoom', id); e.appendChild(ib); }
+    return e;
+  }
+  function safe(f, d) { try { var v = f(); return v == null ? d : v; } catch (e) { return d; } }
+  // shrink the effect text until it fits its box (12px floor); if it still does not fit, add a "More" button that opens the zoom
+  function fitText(card, tb, id) {
+    var run = function () {
+      if (!tb.isConnected) return;
+      var max = parseFloat(getComputedStyle(tb).fontSize) || 12, size = Math.max(max, 12), tries = 0;
+      tb.style.fontSize = size + 'px';
+      if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;
+      while (tb.scrollHeight > tb.clientHeight + 1 && size > 12 && tries++ < 12) { size = Math.max(12, size - 0.5); tb.style.fontSize = size + 'px'; }
+      // still too long at 12px: show only the ability word (text before the first colon) and a More button; never clipped text
+      if (tb.scrollHeight > tb.clientHeight + 1 || tb.clientHeight < 13) {
+        var c0 = (CARD[id] && CARD[id].text) || tb.textContent, k = c0.indexOf(':');
+        tb.textContent = k > 0 && k < 28 ? c0.slice(0, k) : '';
+        if (!tb.textContent || tb.scrollHeight > tb.clientHeight + 1) tb.style.display = 'none';
+        var more = el('button', 'wh-more', 'More'); more.type = 'button'; more.setAttribute('data-zoom', id);
+        more.setAttribute('aria-label', 'Read all of ' + nm(id)); card.appendChild(more);
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else run();
+  }
+
+  // ------------------------------------------------------------------ hex map
+  var HW = 40, HH = 46;   // pointy hex: width, height
+  function hexPts(cx, cy) { var p = [], r = HH / 2; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+  function center(r, c) { return [HW / 2 + c * HW + (r & 1 ? HW / 2 : 0), HH / 2 + r * HH * 0.75]; }
+  var BCOL = { kiosk: '#d9783b', pavilion: '#c55a8c', enc1: '#a77b4a', enc2: '#a77b4a', enc3: '#a77b4a', enc4: '#a77b4a', enc5: '#a77b4a', petting: '#d1a33a', reptile: '#4f8a5b', aviary: '#4d7fb3' };
+  // bonus kind -> icon key in IC, plain name, one-line effect, optional number shown next to the icon
+  var BON = { x: 'x', m5: 'money', card: 'card', rep: 'rep', worker: 'worker', cp: 'cons', cp1: 'cons', upgrade: 'up', inc3: 'inc' };
+  var BONN = { x: 'X-token', m5: 'Money', card: 'Card', rep: 'Reputation', worker: 'Helper', cp: 'Conservation', cp1: 'Conservation', upgrade: 'Upgrade', inc3: 'Income' };
+  var BONX = { x: 'Take 1 X-token.', m5: 'Gain 5 money.', card: 'Take 1 card from the deck or from the display in reach.', rep: 'Gain 1 reputation.', worker: 'Wake 1 more helper for Association tasks.', cp: 'Gain 1 conservation.', upgrade: 'Upgrade one of your action cards.', inc3: 'Adds income at the break. No bonus now.' };
+  var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
+  var BONORDER = ['x', 'm5', 'card', 'rep', 'worker'];
+  // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
+  function bonusG(kind, cx, cy) {
+    var key = BON[kind] || 'x', num = BONNUM[kind], g = sv('g', { class: 'wh-bon' });
+    var t = sv('title', {}); t.textContent = BONN[kind] || kind; g.appendChild(t);
+    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
+    var sz = num ? 13 : 18, ix = num ? cx - 13 : cx - sz / 2, iy = cy - sz / 2;
+    var holder = sv('g', {});
+    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + ix + '" y="' + iy + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24">');
+    while (holder.firstChild) g.appendChild(holder.firstChild);
+    if (num) { var tx = sv('text', { x: cx + 0.5, y: cy + 5, 'font-size': num.length > 1 ? 11 : 14, 'font-weight': 800, fill: '#2b2418' }); tx.textContent = num; g.appendChild(tx); }
+    return g;
+  }
+  // legend rows for the Rules book (s2): one icon + one plain line per bonus kind
+  function bonusLegend() {
+    var box = el('div', 'wh-legend');
+    BONORDER.forEach(function (k) {
+      var row = el('div', 'wh-lrow'), s = sv('svg', { viewBox: '0 0 30 30', width: 34, height: 34, 'aria-hidden': 'true', class: 'wh-lic' });
+      s.appendChild(bonusG(k, 15, 15)); row.appendChild(s);
+      var tx = el('div', 'wh-ltx'); tx.appendChild(el('b', '', BONN[k] + ': ')); tx.appendChild(document.createTextNode(BONX[k])); row.appendChild(tx);
+      box.appendChild(row);
+    });
+    return box;
+  }
+  /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
+     (the pattern stretches it to one tile, preserveAspectRatio slice) */
+  function groundDefs(defs, seat) {
+    var T = { g: ['tile-grass', '#8fbf6a', '<path d="M4 14l1-4M5 14l2-3M18 6l1-4M19 6l2-3M11 22l1-3M12 22l2-3" stroke="#6fa04e" stroke-width="1.2"/><circle cx="25" cy="18" r="1.2" fill="#f4e27a"/>'],
+      w: ['tile-water', '#5aa3cf', '<path d="M3 9q4-3 8 0t8 0M13 21q4-3 8 0t8 0" stroke="#d6efff" stroke-width="1.3" fill="none" opacity=".8"/>'],
+      r: ['tile-rock', '#9a8d78', '<circle cx="8" cy="10" r="4" fill="#857862"/><circle cx="21" cy="20" r="5" fill="#7a6d58"/><circle cx="23" cy="7" r="2" fill="#b3a68e"/>'],
+      p: ['tile-path', '#d9c08a', '<circle cx="6" cy="8" r="1.4" fill="#b99c63"/><circle cx="20" cy="17" r="1.6" fill="#c4a873"/><circle cx="13" cy="25" r="1.1" fill="#a88a52"/>'] };
+    Object.keys(T).forEach(function (k) {
+      var u = WHART.url(T[k][0]), pt = sv('pattern', { id: 'whg' + seat + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 });
+      pt.appendChild(sv('rect', { width: 30, height: 30, fill: T[k][1] }));
+      if (u) pt.appendChild(sv('image', { href: u, width: 30, height: 30, preserveAspectRatio: 'xMidYMid slice' }));
+      else { var gg = sv('g', {}); gg.innerHTML = T[k][2]; pt.appendChild(gg); }
+      defs.appendChild(pt);
+    });
+  }
+  function map(G, seat, P) {
+    P = P || {};
+    var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
+    rows.forEach(function (r) { cols = Math.max(cols, r.length); });
+    var W = cols * HW + HW / 2 + 4, H = rows.length * HH * 0.75 + HH / 4 + 4;
+    var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
+    s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
+    groundDefs(defs, seat); s.appendChild(defs);
+    var owner = {}; p.bld.forEach(function (b, bi) { b.cells.forEach(function (k) { owner[k] = bi; }); });
+    var lit = P.hex || {}, ghost = {}; (P.ghost || []).forEach(function (k) { ghost[k] = 1; });
+    var changed = {}; (P.changed || []).forEach(function (k) { changed[k] = 1; });
+    I.keys.forEach(function (k) {
+      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k];
+      var g = sv('g', { class: 'wh-hex', 'data-cell': k });
+      var fill = 'url(#whg' + seat + (cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g') + ')';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : /^enc/.test(p.bld[bi].type) ? 'url(#whg' + seat + 'p)' : (BCOL[p.bld[bi].type] || '#b98a54');
+      var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? (/^enc/.test(p.bld[bi].type) ? '#6b4a22' : '#3a2a14') : 'rgba(40,70,30,.35)', 'stroke-width': bi != null ? 2.2 : 0.8 });
+      if (bi != null && /^enc/.test(p.bld[bi].type)) poly.setAttribute('stroke-dasharray', '5 2');
+      g.appendChild(poly);
+      if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); }
+      if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
+      if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
+      if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
+      if (bi == null && cell.bonus && !(p.got && p.got[k])) g.appendChild(bonusG(cell.bonus, xy[0], xy[1]));
+      if (lit[k]) { g.setAttribute('class', 'wh-hex wh-legal'); g.setAttribute('data-legal', '1'); }
+      if (ghost[k]) g.setAttribute('class', 'wh-hex wh-ghost' + (lit[k] ? ' wh-legal' : ''));
+      if (changed[k]) g.setAttribute('class', g.getAttribute('class') + ' wh-changed');
+      g.appendChild(sv('polygon', { points: hexPts(xy[0], xy[1]), fill: 'transparent', class: 'wh-hit' }));
+      s.appendChild(g);
+    });
+    // building art + occupants on top
+    p.bld.forEach(function (b, bi) {
+      var cx = 0, cy = 0; b.cells.forEach(function (k) { var c = I.cells[k]; var xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; });
+      cx /= b.cells.length; cy /= b.cells.length;
+      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cx': cx.toFixed(1), 'data-cy': cy.toFixed(1), 'pointer-events': 'none' });
+      var an = b.an || [];
+      if (b.blocked) {
+        g.appendChild(sv('circle', { cx: cx - 6, cy: cy + 4, r: 4, fill: '#8a8073' })); g.appendChild(sv('circle', { cx: cx + 5, cy: cy - 3, r: 5, fill: '#544c43' }));
+      } else if (an.length) {
+        /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
+        var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
+        an.slice(0, 3).forEach(function (aid, j) {
+          var u = WHART.card(aid), R = big ? 16 : 13, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
+          var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
+          a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
+          var bod = sv('g', { class: 'wh-abody' });
+          bod.appendChild(sv('circle', { cx: cx + ox, cy: cy + oy, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.6 }));
+          if (u) { var f = WHART.slot('a-' + aid.slice(1)); bod.appendChild(sv('image', { href: u, x: cx + ox - R + 1, y: cy + oy - R + 1, width: 2 * R - 2, height: 2 * R - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
+          else { var ti = sv('text', { x: cx + ox, y: cy + oy + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
+          a.appendChild(bod); g.appendChild(a);
+        });
+      } else {
+        var stem = WHART.bld(b.type) ? ({ kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', enc1: 'ui-enclosure', enc2: 'ui-enclosure', enc3: 'ui-big-enclosure', enc4: 'ui-big-enclosure', enc5: 'ui-big-enclosure', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' })[b.type] : null;
+        var u2 = stem && WHART.url(stem), enc = /^enc/.test(b.type), S = enc ? 22 : 30;
+        if (u2) {
+          var sl = WHART.slot(stem), pic = sv('g', { class: 'wh-bpic' });
+          pic.appendChild(sv('ellipse', { cx: cx, cy: cy + S / 2 - 1, rx: S * 0.45, ry: 3.5, fill: 'rgba(0,0,0,.3)' }));
+          if (sl[2]) pic.appendChild(sv('image', { href: u2, x: cx - S / 2, y: cy - S / 2 - 3, width: S, height: S, preserveAspectRatio: 'xMidYMax meet' }));
+          else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
+          g.appendChild(pic);
+        } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
+        if (enc) { var t = sv('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+      }
+      s.appendChild(g);
+    });
+    return s;
+  }
+
+  // ------------------------------------------------------------------ panels
+  function tracks(G, seat, compact) {
+    var p = G.pl[seat], box = el('div', compact ? 'wh-strip' : 'wh-tracks'), pre = 'G.pl[' + seat + '].';
+    if (!compact) {
+      var race = el('div', 'wh-race');
+      var gap = -WH.vp(G, seat);
+      race.appendChild(el('div', 'wh-rt', gap > 0 ? 'Meet in ' + gap : 'Tracks met'));
+      var bar = el('div', 'wh-bar'), a = el('i', 'wh-bar-a'), c = el('i', 'wh-bar-c');
+      var tot = 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
+      bar.appendChild(a); bar.appendChild(c); race.appendChild(bar);
+      race.appendChild(el('div', 'wh-rnote', 'Appeal grows right, conservation left. The game ends when they meet.'));
+      box.appendChild(race);
+    }
+    box.appendChild(stat('appeal', p.appeal, compact ? '' : 'Appeal', pre + 'appeal'));
+    box.appendChild(stat('cons', p.cons, compact ? '' : 'Conservation', pre + 'cons'));
+    box.appendChild(stat('money', p.money, compact ? '' : 'Money', pre + 'money'));
+    box.appendChild(stat('rep', p.rep, compact ? '' : 'Reputation', pre + 'rep'));
+    box.appendChild(stat('x', p.x, compact ? '' : 'X-tokens', pre + 'x'));
+    if (!compact) box.appendChild(stat('worker', p.wFree + '/' + p.wTotal, 'Workers free'));
+    if (G.brkMax) box.appendChild(stat('brk', G.brk + '/' + G.brkMax, compact ? '' : 'Break track'));
+    return box;
+  }
+  /* HUD: money, appeal, conservation as three big icon + number chips, and a slim break meter (income comes when it fills) */
+  function hud(G, seat) {
+    var p = G.pl[seat], h = el('div', 'wh-hud'), pre = 'G.pl[' + seat + '].';
+    [['money', p.money, 'Money'], ['appeal', p.appeal, 'Appeal'], ['cons', p.cons, 'Conservation']].forEach(function (x) {
+      var b = el('div', 'wh-hs wh-s-' + x[0]); b.setAttribute('role', 'img'); b.setAttribute('aria-label', x[2] + ' ' + x[1]);
+      var u = WHART.url('hud-' + x[0]);   /* hud-money / hud-appeal / hud-cons slots; drawn icon until a file is dropped */
+      if (u) { var im = el('img', 'wh-hsi'); im.src = u; im.alt = ''; im.style.objectFit = 'contain'; b.appendChild(im); } else b.appendChild(ic(x[0], 'wh-hsi'));
+      var v = el('b', 'wh-sv', String(x[1])); v.setAttribute('data-engine', pre + (x[0] === 'cons' ? 'cons' : x[0])); b.appendChild(v);
+      b.appendChild(el('small', '', x[2]));
+      h.appendChild(b);
+    });
+    if (G.brkMax) {
+      var m = el('div', 'wh-brk wh-s-brk'); m.setAttribute('aria-label', 'Break track ' + G.brk + ' of ' + G.brkMax + ': income when it fills');
+      var f = el('i'); f.style.width = Math.min(100, G.brk / G.brkMax * 100) + '%'; m.appendChild(f);
+      m.appendChild(el('span', '', 'Break ' + G.brk + '/' + G.brkMax)); h.appendChild(m);
+    }
+    return h;
+  }
+  function opp(G, s) {
+    var p = G.pl[s], b = el('button', 'wh-opp'); b.type = 'button'; b.setAttribute('data-opp', s);
+    b.appendChild(el('b', '', (G.seats[s] && G.seats[s].name) || 'Rival'));
+    var r = el('span', 'wh-oppst'); r.appendChild(stat('appeal', p.appeal)); r.appendChild(stat('cons', p.cons)); r.appendChild(stat('money', p.money)); b.appendChild(r);
+    b.appendChild(el('small', '', 'Tap to see their zoo'));
+    return b;
+  }
+  function acts(G, seat, P) {
+    var p = G.pl[seat], row = el('div', 'wh-actrow'), lit = P.acts || {};
+    p.slots.forEach(function (a, i) {
+      var b = el('button', 'wh-act' + (lit[a] ? ' wh-ok' : '') + (P.selAct === a ? ' wh-sel' : '')); b.type = 'button'; b.setAttribute('data-act', a);
+      if (lit[a]) b.setAttribute('data-legal', '1');
+      var u = WHART.url(ACTIMG[a]); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
+      b.appendChild(el('span', 'wh-astr', String(i + 1)));
+      b.appendChild(el('span', 'wh-aname', actName(a)));
+      if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
+      if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
+      b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : ''));
+      row.appendChild(b);
+    });
+    return row;
+  }
+  var LOCKAT = { cards: 4, assoc: 5, sponsors: 6 };
+  function lockWhy(a, short) {
+    if (window.WHJ && WHJ.lockWhy) { var j = WHJ.lockWhy(a, short); if (j) return j; }
+    var n = LOCKAT[a] || 4; return short ? 'Lesson ' + n : actName(a) + ' unlocks in lesson ' + n + '.'; }
+  function hand(G, seat, P) {
+    var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
+    if (P.showDisp) return disp(G, P, true);
+    if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
+    p.hand.forEach(function (id) {
+      var c = card(id, { G: G, seat: seat, tag: 'button' }); c.type = 'button';
+      if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
+      if (P.kept && P.kept.indexOf(id) >= 0) c.classList.add('wh-kept');
+      if (P.selCard === id) c.classList.add('wh-sel');
+      if (P.dimOthers && !lit[id]) c.classList.add('wh-dim');
+      c.setAttribute('data-hand', id);
+      row.appendChild(c);
+    });
+    return row;
+  }
+  function disp(G, P, inHand) {
+    var row = el('div', inHand ? 'wh-handrow wh-disprow' : 'wh-dispgrid'), lit = P.disp || {};
+    if (inHand) row.appendChild(el('div', 'wh-dhead', 'Display: tap a lit card'));
+    G.disp.forEach(function (id, i) {
+      if (!id) return;
+      var c = card(id, { G: G, tag: 'button', mini: !inHand }); c.type = 'button'; c.setAttribute('data-disp', i);
+      c.appendChild(el('span', 'wh-folder', 'Slot ' + (i + 1)));
+      if (lit[i] != null) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
+      if (P.selDisp === i) c.classList.add('wh-sel');
+      row.appendChild(c);
+    });
+    return row;
+  }
+  function rail(P) {
+    var r = el('ol', 'wh-steps'), steps = ['Pick action', 'Choose', 'Confirm', 'Rival'];
+    steps.forEach(function (s, i) { var li = el('li', (P.step === i ? 'on' : P.step > i ? 'done' : ''), s); r.appendChild(li); });
+    return r;
+  }
+  // plain words for any legal move (used by choice lists, banners, tests)
+  function describe(G, mv) {
+    var t = mv.t;
+    switch (t) {
+      case 'act': return 'Use ' + actName(mv.a) + (mv.x ? ' with ' + mv.x + ' X-token' + (mv.x > 1 ? 's' : '') : '');
+      case 'xtok': return 'Skip ' + actName(mv.a) + ': take 1 X-token';
+      case 'keep': return 'Keep ' + nm(mv.c);
+      case 'animal': return 'Place ' + nm(mv.c);
+      case 'build': return 'Build ' + bldName(mv.b);
+      case 'draw': return 'Draw from the deck';
+      case 'pick': return 'Take from the display';
+      case 'snap': return 'Take ' + nm(G.disp[mv.i]) + ' from the display';
+      case 'take': return mv.from === 'deck' ? 'Take a card from the deck' : 'Take ' + nm(G.disp[mv.from]);
+      case 'drop': return 'Discard ' + nm(mv.c);
+      case 'sponsor': return 'Play ' + nm(mv.c);
+      case 'sbreak': return 'Take money instead (break track moves)';
+      case 'done': return 'Finish this action';
+      case 'skip': return 'Skip';
+      case 'stop': return 'Stop';
+      case 'task':
+        if (mv.k === 'rep') return 'Gain reputation';
+        if (mv.k === 'zoo') return 'Partner zoo: ' + iconName(mv.c);
+        if (mv.k === 'uni') return 'University: ' + (unis(mv.u));
+        if (mv.k === 'proj') return 'Support ' + nm(mv.p) + (mv.slot != null ? ' (level ' + (mv.slot + 1) + ')' : '') + (mv.animal ? ' with ' + nm(mv.animal) : '');
+        return 'Association task';
+      case 'donate': return 'Donate to conservation';
+      case 'upgrade': return 'Upgrade ' + actName(mv.a);
+      case 'choose': return chooseName(mv.o);
+      case 'tile': return 'Bonus tile: ' + chooseName(mv.o);
+      case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + (lc === 'inc3' ? ' (frees income space)' : '') : ''); }
+      case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
+      case 'extra': return 'Extra ' + actName(mv.a) + ' action';
+      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
+      case 'tok': return 'Token on ' + actName(mv.a);
+      case 'mult': return 'Multiplier on ' + actName(mv.a);
+      case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
+      case 'uni': return 'University: ' + unis(mv.u);
+      case 'dropFinal': return 'Drop final card ' + nm(mv.f);
+      case 'keepFinal': return 'Keep final card ' + nm(mv.f);
+      case 'tuck': return 'Tuck ' + nm(mv.c);
+      case 'sell': return 'Sell ' + nm(mv.c);
+      case 'keepOf': return 'Keep ' + nm(mv.c);
+      case 'digDisp': return 'Take ' + nm(G.disp[mv.i]);
+      case 'digHand': return 'Swap ' + nm(mv.c);
+      case 'moveIn': return 'Move in ' + nm(mv.c);
+      case 'assert': return 'Claim ' + nm(mv.p);
+      case 'trance': return 'Copy ' + ((G.seats[mv.who] && G.seats[mv.who].name) || 'rival') + "'s " + actName(mv.a);
+      case 'pilf': return 'Give ' + mv.give;
+      case 'drive': return 'Push ' + actName(mv.a);
+      case 'driveX': return 'Push ' + actName(mv.a) + ' (X-token)';
+      case 'waza': return mv.o === 'small' ? 'Small animals' : 'Large animals';
+      default: return t;
+    }
+  }
+  function unis(u) { var x = (D.unis || []).filter(function (q) { return q.id === u; })[0]; return x ? x.name : u; }
+  function chooseName(o) {
+    var M = { upgrade: 'Upgrade an action card', worker: 'Wake a helper', m10: '+10 money', x3: '+3 X-tokens', rep2: '+2 reputation', enc3: 'Free size 3 enclosure', inc3: 'More income at breaks', mult: 'Double token', uni: 'Free university', zoo: 'Free partner zoo', m5: '+5 money', card3: 'Draw 3 cards', x: '+1 X-token', rep: '+1 reputation', card: 'Draw a card', tileOrMoney: 'Bonus tile or money', cp1: '+1 conservation' };
+    return M[o] || String(o);
+  }
+  function logLine(G, e) {
+    var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
+    var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary)\b/g, function (m) { return bldName(m); });
+    if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
+    return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
+  }
+  return { el: el, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+})();
+if (typeof module !== 'undefined') module.exports = WHR;

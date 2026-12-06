@@ -176,4 +176,33 @@ GXS.add({
       skin
     ]
   });
+
+  // ---- Journey stage end / start (shared card shell/gx-stage-end.js): play a real stage, set the purses, let the game end and record it
+  var jWait = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var e = document.querySelector(sel); if ((e && GXS.vis(e)) || Date.now() - t0 > 9000) { clearInterval(k); r(); } }, 100); }); };
+  var jEnd = function (id, you, riv, prep) { return function () { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } if (prep) prep(); jPlay(id); GXSE.close(); UI.modal = null; G.pl[0].coins = you; for (var s = 1; s < G.np; s++) G.pl[s].coins = riv; finish(); render(); return jWait('#gxse .gxse-acts'); }; };
+  var jChecks = function (o) { return [
+    { kind: 'visible', sel: '#gxse .gxse-card', name: 'the result card' },
+    { kind: 'eq', name: 'lit stars = stars earned', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return o.stars; } },
+    { kind: 'eq', name: 'stars saved = stars shown', a: function () { return (jS().stars[JR.st.id] || 0) >= o.stars; }, b: function () { return true; } },
+    { kind: 'text', sel: '#gxse .gxse-go', re: o.go, name: 'primary button' },
+    { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary buttons'; } },
+    { kind: 'fn', name: 'every unearned star says how to earn it', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse .gxse-stars li.off'), function (li) { return !li.querySelector('small'); }); return !bad.length || bad.length + ' without a how'; } },
+    { kind: 'fn', name: 'progress strip marks this stage', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
+    { kind: 'fn', name: 'no old end window behind', fn: function () { var m = document.getElementById('modal'); return !m || m.hidden || !GXS.vis(m) || 'old window visible'; } },
+    { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } }
+  ].concat(o.more || []); };
+  GXS.add({ id: 'sq-jend-win1', name: 'Journey: stage cleared with 1 star', ask: 'Do you see 1 star, how to earn the others, and a big Next stage?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(1, 60, 55), checks: jChecks({ stars: 1, go: /next stage/i, more: [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next stage starts stage 2 with its goal card', state: function () { return JR.st && JR.st.id; }, expect: function (a, b) { return (b === 2 && !!document.querySelector('#gxse.gxse-start')) || 'now on ' + b; } }] }) });
+  GXS.add({ id: 'sq-jend-win3', name: 'Journey: stage cleared with 3 stars', ask: 'Do all 3 stars light up?', seed: 5, when: booted, group: 'Journey', setup: jEnd(1, 100, 40), checks: jChecks({ stars: 3, go: /next stage/i }) });
+  GXS.add({ id: 'sq-jend-lose', name: 'Journey: stage lost', ask: 'Is Try again the big button, with a tip?', seed: 5, when: booted, group: 'Journey', setup: jEnd(3, 30, 60, function () { var s = jS(); s.stars[1] = s.stars[2] = 1; }),
+    checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'a tip what to change' }] }) });
+  GXS.add({ id: 'sq-jend-locked', name: 'Journey: won but missed the goal (next stage stays locked)', ask: 'Does it say the goal was missed?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(6, 100, 50, function () { var s = jS(); for (var i = 1; i < 6; i++) s.stars[i] = 1; }), checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /missed the goal/i, name: 'goal missed, what to reach' }] }) });
+  GXS.add({ id: 'sq-jend-last', name: 'Journey: last stage beaten', ask: 'Does it say the journey is complete?', seed: 5, when: booted, group: 'Journey',
+    setup: jEnd(112, 150, 0, function () { var s = jS(); for (var i = 1; i < 112; i++) s.stars[i] = 3; }), checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /complete/i, name: 'journey complete line' }] }) });
+  GXS.add({ id: 'sq-jstart', name: 'Journey: stage start card', ask: 'Do you know the goal and the 3 stars before you play?', seed: 5, when: booted, group: 'Journey',
+    setup: function () { try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } var s = jS(); for (var i = 1; i < 6; i++) s.stars[i] = 2; jPlay(6); return jWait('#gxse .gxse-go'); },
+    checks: [{ kind: 'text', sel: '#gxse .gxse-goal', re: /120/, name: 'goal' }, { kind: 'eq', name: '3 stars listed', a: function () { return document.querySelectorAll('#gxse .gxse-stars li').length; }, b: function () { return 3; } },
+      { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } },
+      { kind: 'tap', sel: '#gxse .gxse-go', name: 'Start closes the card and the game waits for you', state: function () { return GXSE.isOpen() + '|' + UI.modal; }, expect: function (a, b) { return b === 'false|null' || 'now ' + b; } }] });
 })();

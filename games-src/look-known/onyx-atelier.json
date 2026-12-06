@@ -1,0 +1,24 @@
+{
+"phone": {
+"look": [],
+"axe": [],
+"axe_pages": [
+"menu-phone.json",
+"oa-board-phone.json",
+"oa-buy-phone.json",
+"oa-jend-last-phone.json",
+"oa-jend-lose-phone.json",
+"oa-jend-win1-phone.json",
+"oa-jend-win3-phone.json",
+"oa-jstart-phone.json",
+"oa-result-phone.json",
+"oa-story-ch1-phone.json",
+"oa-story-ch12-phone.json",
+"oa-story-ch6-phone.json",
+"oa-story-map-phone.json",
+"oa-take-phone.json",
+"oa-zoom-phone.json",
+"story-scene-phone.json"
+]
+}
+}

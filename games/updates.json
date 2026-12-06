@@ -1,5 +1,107 @@
 [
  {
+  "date": "2026-12-06",
+  "game": "wildhaven",
+  "title": "Wildhaven: painted cast portraits, landscape story scenes, better animal pictures, smoother moves",
+  "items": [
+   "item"
+  ],
+  "check": "Open the journey, start First Fence: the story shows a painted portrait on a landscape; map shows L1-L3 and scenario 1",
+  "scn": [
+   "wh-jstage"
+  ],
+  "ask": [
+   null
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "game": "wildhaven",
+  "title": "Wildhaven: test gate fix",
+  "items": [
+   "Board-first zoo: hex map, 5 action cards, real card faces",
+   "Lessons 1-3 teach Build and Animals",
+   "Rival turns shown one move at a time with Continue",
+   "Lessons 4-10 teach cards, association, sponsors, the break, conservation, upgrades and final scoring",
+   "Map bonus icons, word tips and a full Rules book with a bonus legend",
+   "End screen with the full score breakdown; Solo in Quick game",
+   "Start opens the Wildhaven Journey: 6 acts, 45 scenarios and the 10 lessons, with stars, boss rivals and a twist card at each start",
+   "A goal box shows your live progress; locked action cards open scenario by scenario",
+   "Stage-end card with ONE Next scenario button, Replay for more stars, and an easier offer after two losses",
+   "Zoo charter: spend stars on 9 perks; 5 story choices change the scenarios that follow",
+   "Test harness no longer flags already-picked cards and hexes as unresponsive"
+  ],
+  "check": "Open Wildhaven and pick an action card",
+  "scn": [
+   "wh-jend",
+   null,
+   null,
+   "wh-l4",
+   "wh-legend",
+   "wh-result",
+   "wh-jmap",
+   null,
+   null,
+   null,
+   "wh-pick"
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "game": "eternal-decks",
+  "title": "Eternal Decks: full rules, every rule taught",
+  "items": [
+   "A roguelike deckbuilder: build a deck from 8 cards and climb a map of fights",
+   "Keep one card forever when a run ends",
+   "4 heroes, 164 cards, 47 foes, 3 acts, Ascension 1-10",
+   "Ember Mage is sturdier and its coal adds Focus",
+   "Gentler Ascension steps",
+   "PC map shows your hero, relics and a room legend",
+   "Potions: 3 slots, drink or throw",
+   "Cards that let you pick a card to discard, exhaust or upgrade",
+   "Boss relic choice, opening blessing, Innate, Retain, Ethereal",
+   "Each of 31 rules is explained beside its target the first time it matters"
+  ],
+  "check": "Start a run and watch the bubbles",
+  "scn": [
+   "ed-board",
+   null,
+   null,
+   "ed-map",
+   null,
+   null,
+   "ed-coach",
+   null,
+   null,
+   null
+  ],
+  "ask": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ {
   "date": "2026-12-01",
   "game": "wickdeep",
   "title": "Wickdeep: painted title and results",

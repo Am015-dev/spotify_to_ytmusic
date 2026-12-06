@@ -1,0 +1,42 @@
+<body>
+<div class="gx-app">
+<header class="gx-bar">
+  <h1><span class="tt">Wildhaven</span></h1>
+  <span id="barstat"></span>
+  <span class="gx-sp"></span>
+  <button class="gx-ibtn" id="rulesbtn" data-gx="rulesd" type="button" aria-label="Rules" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z M12 6v13"/></svg><span>Rules</span></button>
+  <button class="gx-ibtn" id="glossbtn" data-gx="glossd" type="button" aria-label="Words" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6"/></svg><span>Words</span></button>
+  <button class="gx-ibtn" id="menubtn" data-gx="setd" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</header>
+<div class="gx-main">
+  <main class="gx-board" id="board" aria-label="Zoo board">
+    <div id="wh">
+      <div id="wh-left" aria-label="Tracks"></div>
+      <div id="wh-map" aria-label="Zoo map"></div>
+      <div id="wh-bottom">
+        <div id="wh-acts" role="group" aria-label="Action cards"></div>
+        <div id="wh-hand" role="group" aria-label="Your hand"></div>
+      </div>
+    </div>
+  </main>
+  <aside class="gx-dock" id="dock" aria-label="What to do now">
+    <div class="gx-dock-head"><span class="gx-grab" data-gx="sheet"></span><span class="gx-dt">Your turn</span><button class="gx-ibtn" data-gx="dock" type="button" aria-label="Hide panel">&#8677;</button></div>
+    <div class="gx-dock-body" id="wh-dock">
+      <div id="wh-goal" hidden aria-live="polite"></div>
+      <div id="wh-rail" aria-label="Turn steps"></div>
+      <div id="wh-prompt" aria-live="polite"></div>
+      <button class="wh-primary" id="wh-go" type="button" disabled>Wait</button>
+      <div id="wh-alt"></div>
+      <div id="wh-disp" aria-label="Display"></div>
+    </div>
+  </aside>
+  <button class="gx-ibtn gx-reopen" data-gx="dock" type="button">&#9776; Panel</button>
+</div>
+</div>
+<div id="wh-title" class="ovl" hidden></div>
+<div id="wh-banner" hidden></div>
+<div id="wh-pop" aria-live="polite"></div>
+<div id="wh-coach" hidden></div>
+<div id="wh-win" hidden></div>
+<!--SCRIPTS-->
+</body></html>

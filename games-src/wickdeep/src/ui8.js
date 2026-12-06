@@ -143,13 +143,14 @@
     var plan = document.createElement('div'); plan.className = 'plan';
     [0, 1].forEach(function (i) {
       var c = picked[i], s = document.createElement('div'); s.className = 'slot' + (c ? ' on' : '');
-      s.innerHTML = '<span class="sn">' + (i ? '2nd' : '1st') + '</span>' + (c ? '<span class="sc"><b>' + D.CARD[c].i + '</b>' + esc(D.CARD[c].n) + '</span>' : '<span class="sc empty">pick a card</span>');
+      s.innerHTML = '<span class="sn">' + (i ? '2nd' : '1st') + '</span>' + (c ? '<span class="sc"><b>' + D.CARD[c].i + '</b>' + esc(D.CARD[c].n) + '</span>' : '<span class="sc empty">no card yet</span>');
       plan.appendChild(s);
     });
     top.appendChild(plan); top.insertAdjacentHTML('beforeend', pilesHTML(f));
     var fan = document.createElement('div'); fan.className = 'fan'; fan.setAttribute('aria-label', 'Your hand');
     cards.forEach(function (c) { fan.appendChild(c); });
     tray.innerHTML = ''; tray.className = 'hand3'; tray.appendChild(top); tray.appendChild(fan);
+    if (UI.fanFig !== f.id) { UI.fanFig = f.id; UI.fanX = null; }   // another hero's hand starts at its first card, not at the last hero's scroll
     var keep = UI.fanX; if (keep != null) fan.scrollLeft = keep;
     fan.addEventListener('scroll', function () { UI.fanX = fan.scrollLeft; }, { passive: true });
   };
@@ -159,9 +160,12 @@
     var dh = dockOver(); if (CAM.fit && G && Math.abs(dh - (UI.dockH || 0)) > 24) { UI.dockH = dh; fitCam(); draw(); }   // wide screens: the hand overlays the board bottom
   };   // ui5 adds the old 2-row mini-card grid
   // the ringed card (next-action ring, ui5) must be on screen: scroll its row when its centre is outside the row
+  // once when a hero's hand opens (per round), and only as far as needed (46 px: clear of the scroll arrows): never move the hand after the player scrolls or picks
+  var ringLast = null;
   function ringInView() {
-    var t = q('#tray .nx-t'); if (!t) return; var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;
-    if (cx < a.left + 8 || cx > a.right - 8) { sc.scrollLeft += cx - (a.left + a.right) / 2; if (sc.classList.contains('fan')) UI.fanX = sc.scrollLeft; }
+    var t = q('#tray .nx-t'); if (!t || !t.offsetWidth) return; var key = (UI.fanFig || '') + ':' + (G ? G.round : ''); if (key === ringLast) return; ringLast = key;
+    var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;
+    if (cx < a.left + 8 || cx > a.right - 8) { sc.scrollLeft += r.left < a.left ? r.left - a.left - 46 : r.right - a.right + 46; if (sc.classList.contains('fan')) UI.fanX = sc.scrollLeft; }
   }
   setInterval(ringInView, 500);
   var _st = startScenario; startScenario = function (id, o) { UI.fanX = null; _st(id, o); };

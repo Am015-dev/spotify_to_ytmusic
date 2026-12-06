@@ -79,7 +79,7 @@ function cardPre(G, side, c) {
   return true;
 }
 function playCard(G, s, cid, face) {
-  var c = CARD[cid]; G.hand[s].splice(G.hand[s].indexOf(cid), 1);
+  var c = CARD[cid]; G.hand[s].splice(G.hand[s].indexOf(cid), 1); G.stats['c' + s] = (G.stats['c' + s] || 0) + 1;   // cards played (chapter stars)
   log(G, s, (s === 'D' ? 'Dawn' : 'Gloam') + ' plays ' + c.n, 'card'); ev(G, { k: 'card', c: cid, s: s });
   if (c.tab) { G.table[s].push(cid); return; }
   G.disc.push(cid);
@@ -104,8 +104,8 @@ function autoOp(G, s, op, d, p) {
   switch (op.o) {
     case 'cmove': companyMove(G, true); return G.pend !== p ? 'sub' : 'done';
     case 'hide': G.F.hid = true; log(G, 'D', 'The Company hides', 'company'); return 'done';
-    case 'heal': G.F.taint = Math.max(0, G.F.taint - op.n); log(G, 'D', 'Taint -' + op.n + ' (' + G.F.taint + ')', 'heal'); return 'done';
-    case 'taint': G.F.taint = Math.min(TAINT_MAX, G.F.taint + op.n); log(G, 'G', '+' + op.n + ' taint (' + G.F.taint + ')', 'taint'); checkRingWin(G); return 'done';
+    case 'heal': G.F.taint = Math.max(0, G.F.taint - op.n); log(G, 'D', 'Danger -' + op.n + ' (' + G.F.taint + ')', 'heal'); return 'done';
+    case 'taint': G.F.taint = Math.min(TAINT_MAX, G.F.taint + op.n); log(G, 'G', '+' + op.n + ' danger (' + G.F.taint + ')', 'taint'); checkRingWin(G); return 'done';
     case 'tile': addSpecial(G, op.k); return 'done';
     case 'draw': drawCard(G, s, op.d); return handLimit(G, s) ? 'sub' : 'done';
     case 'pol': if (op.wake) wake(G, op.nat, 'card'); if (op.n) polStep(G, op.nat, op.n, 'card'); ev(G, { k: 'pol', n: op.nat }); return 'done';

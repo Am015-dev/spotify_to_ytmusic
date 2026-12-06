@@ -18,6 +18,7 @@ const SIZES = [[402, 874, true], [1366, 768, false]];
     ok(await p.locator('.gxc-node.open').count() === 1 && await p.locator('.gxc-node.locked').count() === 11, '1 open, 11 locked');
     await p.click('.gxc-node.open'); await p.click('.gxc-sheet .gxc-btn.go');
     await p.waitForSelector('.gxc-scene'); await p.click('.gxc-scene .gxc-btn.ghost');   // skip the scene
+    await p.click('#gxse [data-se="play"]');   // the chapter's start card (goal + 3 stars), then play
     await p.waitForSelector('#obj'); ok(await p.evaluate(() => getComputedStyle(document.getElementById('obj')).pointerEvents) === 'none', 'goal card ignores taps');
     // scripted moves: my side plays the hard plan, one move at a time through the real act()
     const end = await p.evaluate(async () => {
@@ -30,13 +31,13 @@ const SIZES = [[402, 874, true], [1366, 768, false]];
       return T.U.G.over;
     });
     ok(end && end.winner === 0, 'chapter 1 won (' + JSON.stringify(end) + ')');
-    await p.waitForSelector('.gxc-res');
-    ok(/won/i.test(await p.textContent('.gxc-res h2')), 'result says Chapter won');
-    ok(await p.locator('.gxc-res .oa-story-out').count() === 1, 'story outcome line');
-    ok(await p.locator('.gxc-res button:has-text("Next chapter")').count() === 1, 'Next chapter button');
+    await p.waitForSelector('#gxse .gxse-card');   // the shared stage card (shell/gx-stage-end.js) replaced the old result sheet
+    ok(/cleared/i.test(await p.textContent('#gxse .gxse-card')), 'stage card says Chapter cleared');
+    ok(await p.locator('#gxse .gxse-stars li.on').count() >= 1, 'at least one star lit');
+    ok(await p.locator('#gxse .gxse-go:has-text("Next chapter")').count() === 1, 'Next chapter button');
     const prog = await p.evaluate(() => JSON.parse(localStorage.getItem('gns-campaign-onyx-atelier')));
     ok(prog && prog.ch.c1 && prog.ch.c1.beaten && prog.ch.c1.stars >= 1, 'stars saved: ' + JSON.stringify(prog && prog.ch.c1));
-    await p.click('.gxc-res [data-gxc-esc]');   // Map: the outro scene plays first
+    await p.click('#gxse [data-se="map"]');   // Journey map: the outro scene plays first
     await p.waitForSelector('.gxc-scene'); await p.click('.gxc-scene .gxc-btn.ghost');
     await p.waitForSelector('.gxc-node');
     ok(await p.evaluate(() => document.querySelectorAll('.gxc-node')[1].classList.contains('open')), 'chapter 2 unlocked');

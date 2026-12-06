@@ -1,0 +1,752 @@
+{
+ "game": "eternal-decks",
+ "title": "The Eternal Deck",
+ "version": 1,
+ "cast": {
+  "morwen": {
+   "name": "Old Morwen",
+   "portrait": "dk-camp-morwen.webp",
+   "color": "#7a5a9c"
+  },
+  "pip": {
+   "name": "Pip",
+   "portrait": "dk-camp-pip.webp",
+   "color": "#b8862e"
+  },
+  "tansy": {
+   "name": "Tansy",
+   "portrait": "dk-camp-tansy.webp",
+   "color": "#4f8a3a"
+  },
+  "wrenna": {
+   "name": "Wrenna",
+   "portrait": "dk-camp-wrenna.webp",
+   "color": "#b8452e"
+  },
+  "hobb": {
+   "name": "Hobb",
+   "portrait": "dk-camp-hobb.webp",
+   "color": "#5b7a9c"
+  },
+  "archivist": {
+   "name": "The Archivist",
+   "portrait": "dk-dread.webp",
+   "color": "#3a2a4a"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "The Cellar Loop",
+   "blurb": "Learn the loop."
+  },
+  {
+   "act": 2,
+   "title": "The Drowned Stacks",
+   "blurb": "Go deeper."
+  },
+  {
+   "act": 3,
+   "title": "The Archive",
+   "blurb": "Face the Archivist."
+  }
+ ],
+ "twists": [
+  {
+   "id": "asc",
+   "where": "setup",
+   "how": "run starts at Ascension N (param)"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "The First Loop",
+   "boss": false,
+   "intro": [
+    {
+     "who": "morwen",
+     "text": "The Archivist tore the Eternal Deck apart. Climb the cellar."
+    },
+    {
+     "who": "morwen",
+     "text": "Each run, one card stays with you forever."
+    }
+   ],
+   "outro": [
+    {
+     "who": "morwen",
+     "text": "One page is yours now. Keep it."
+    }
+   ],
+   "opponent": {
+    "name": "Grumblehide",
+    "portrait": "dk-troll.webp",
+    "cast": null,
+    "personality": "A troll who guards the cellar stairs.",
+    "aiLevel": "easy",
+    "aiStyle": "brute"
+   },
+   "setup": {
+    "acts": 1,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat the cellar boss."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Pages in the Dark",
+   "boss": false,
+   "intro": [
+    {
+     "who": "hobb",
+     "text": "Every run teaches the deck something. Try again, deeper."
+    },
+    {
+     "who": "morwen",
+     "text": "Bring your Eternal card. It remembers."
+    }
+   ],
+   "outro": [
+    {
+     "who": "hobb",
+     "text": "Your Eternal cards grow with you."
+    }
+   ],
+   "opponent": {
+    "name": "Mother Slobber",
+    "portrait": "dk-slobber.webp",
+    "cast": null,
+    "personality": "Spits slime and swallows hope.",
+    "aiLevel": "easy",
+    "aiStyle": "brute"
+   },
+   "setup": {
+    "acts": 1,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Clear Act 1 with a full deck."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Gilded Mummy",
+   "boss": true,
+   "intro": [
+    {
+     "who": "tansy",
+     "text": "A gold mummy blocks the stair down."
+    },
+    {
+     "who": "archivist",
+     "text": "A gold guard for a gold page. Mine."
+    }
+   ],
+   "outro": [
+    {
+     "who": "tansy",
+     "text": "The stair to the Stacks is open."
+    }
+   ],
+   "opponent": {
+    "name": "The Gilded Mummy",
+    "portrait": "dk-pharaoh.webp",
+    "cast": null,
+    "personality": "Curses first, then crushes.",
+    "aiLevel": "easy",
+    "aiStyle": "curse",
+    "taunt": "Back to the first page with you.",
+    "praise": "A page... torn from me."
+   },
+   "setup": {
+    "acts": 1,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat the Act 1 boss."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "The Drowned Stacks",
+   "boss": false,
+   "intro": [
+    {
+     "who": "morwen",
+     "text": "Below the cellar, the library is flooded."
+    },
+    {
+     "who": "archivist",
+     "text": "You tore one page from me. I have thousands."
+    }
+   ],
+   "outro": [
+    {
+     "who": "morwen",
+     "text": "Act 2 is yours to walk."
+    }
+   ],
+   "opponent": {
+    "name": "Stormgriffin",
+    "portrait": "dk-skygrif.webp",
+    "cast": null,
+    "personality": "A storm with claws.",
+    "aiLevel": "normal",
+    "aiStyle": "storm"
+   },
+   "setup": {
+    "acts": 2,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Clear two acts in one run."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Pip's Bargain",
+   "boss": false,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "I sell what the Archivist lost. Gold first."
+    },
+    {
+     "who": "pip",
+     "text": "Shops open when you have earned them."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Pleasure doing business."
+    }
+   ],
+   "opponent": {
+    "name": "Cindermaw",
+    "portrait": "dk-inferno.webp",
+    "cast": null,
+    "personality": "Breathes fire, then stokes it.",
+    "aiLevel": "normal",
+    "aiStyle": "burn"
+   },
+   "setup": {
+    "acts": 2,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Clear two acts in one run."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Tentacled Abbot",
+   "boss": true,
+   "intro": [
+    {
+     "who": "wrenna",
+     "text": "The Abbot preaches doubt. Do not listen."
+    },
+    {
+     "who": "morwen",
+     "text": "Keep your deck thin. Doubt fattens it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wrenna",
+     "text": "The Archive gates are open."
+    }
+   ],
+   "opponent": {
+    "name": "The Tentacled Abbot",
+    "portrait": "dk-tentacles.webp",
+    "cast": null,
+    "personality": "Fills your deck with Doubt.",
+    "aiLevel": "normal",
+    "aiStyle": "doubt",
+    "taunt": "Back to the first page with you.",
+    "praise": "A page... torn from me."
+   },
+   "setup": {
+    "acts": 2,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat the Act 2 boss."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "The Archive",
+   "boss": false,
+   "intro": [
+    {
+     "who": "archivist",
+     "text": "Come, then. I will write your ending."
+    },
+    {
+     "who": "morwen",
+     "text": "The top of the Archive. Three acts in one run."
+    }
+   ],
+   "outro": [
+    {
+     "who": "morwen",
+     "text": "You have seen the top. Now take it."
+    }
+   ],
+   "opponent": {
+    "name": "The Archivist",
+    "portrait": "dk-dread.webp",
+    "cast": null,
+    "personality": "Rewrites your cards into curses.",
+    "aiLevel": "hard",
+    "aiStyle": "rewrite"
+   },
+   "setup": {
+    "acts": 3,
+    "asc": 0
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Reach the Archive."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Steeper Loops",
+   "boss": false,
+   "intro": [
+    {
+     "who": "morwen",
+     "text": "Ascension makes the loop harder. And kinder to the brave."
+    },
+    {
+     "who": "archivist",
+     "text": "Harder loops. Sharper pages."
+    }
+   ],
+   "outro": [
+    {
+     "who": "morwen",
+     "text": "The loop bends to you."
+    }
+   ],
+   "opponent": {
+    "name": "The Archivist",
+    "portrait": "dk-dread.webp",
+    "cast": null,
+    "personality": "Faster, angrier.",
+    "aiLevel": "hard",
+    "aiStyle": "rewrite"
+   },
+   "setup": {
+    "acts": 3,
+    "asc": 1
+   },
+   "twist": {
+    "id": "asc",
+    "param": 1,
+    "text": "Ascension 1: elites appear more often."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win on Ascension 1."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Last Page",
+   "boss": true,
+   "intro": [
+    {
+     "who": "archivist",
+     "text": "Every run you fall, I write you out again."
+    },
+    {
+     "who": "morwen",
+     "text": "Not this time."
+    }
+   ],
+   "outro": [
+    {
+     "who": "morwen",
+     "text": "The Eternal Deck is whole. For now."
+    }
+   ],
+   "opponent": {
+    "name": "The Archivist",
+    "portrait": "dk-dread.webp",
+    "cast": null,
+    "personality": "The author of the loop.",
+    "aiLevel": "hard",
+    "aiStyle": "rewrite",
+    "taunt": "Back to the first page with you.",
+    "praise": "A page... torn from me."
+   },
+   "setup": {
+    "acts": 3,
+    "asc": 2
+   },
+   "twist": {
+    "id": "asc",
+    "param": 2,
+    "text": "Ascension 2: foes have 10% more HP."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Defeat the Archivist on Ascension 2."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Finish the run",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Beat 10 foes",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "End with 30 HP or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 30
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "asc": 0
+    },
+    "maxStars": 2,
+    "text": "Ascension is off for this try."
+   },
+   "unlock": []
+  }
+ ]
+}

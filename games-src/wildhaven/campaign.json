@@ -1,0 +1,7675 @@
+{
+ "game": "wildhaven",
+ "title": "The Wildhaven Journey",
+ "version": 2,
+ "cast": {
+  "guide": {
+   "name": "Warden Ada",
+   "icon": "leaf",
+   "color": "#3f8f4e"
+  },
+  "rival": {
+   "name": "Juniper",
+   "icon": "fox",
+   "color": "#b5442f"
+  },
+  "pip": {
+   "name": "Pip",
+   "icon": "paw",
+   "color": "#d9892b"
+  },
+  "marrow": {
+   "name": "Doctor Marrow",
+   "icon": "cross",
+   "color": "#3b7a8c"
+  },
+  "quill": {
+   "name": "Chair Quill",
+   "icon": "pen",
+   "color": "#6a5aa8"
+  },
+  "fenn": {
+   "name": "Mr Fenn",
+   "icon": "coin",
+   "color": "#9a7b1e"
+  },
+  "lark": {
+   "name": "Professor Lark",
+   "icon": "book",
+   "color": "#2d6a6a"
+  },
+  "sorrel": {
+   "name": "Captain Sorrel",
+   "icon": "compass",
+   "color": "#8a5a2b"
+  },
+  "ferris": {
+   "name": "Ferris",
+   "icon": "key",
+   "color": "#7a3b3b"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "Opening Day",
+   "blurb": "Fences, first animals, the association, your first rival."
+  },
+  {
+   "act": 2,
+   "title": "The Busy Season",
+   "blurb": "Sponsors, the break, conservation and partner zoos."
+  },
+  {
+   "act": 3,
+   "title": "Roots and Wings",
+   "blurb": "Universities, many kinds, final marks and upgrades."
+  },
+  {
+   "act": 4,
+   "title": "The Rival Offers",
+   "blurb": "Crowded races, a quiet inspection and a buyout bid."
+  },
+  {
+   "act": 5,
+   "title": "Hard Winter",
+   "blurb": "Little money, little room, long nights."
+  },
+  {
+   "act": 6,
+   "title": "Wildhaven Rising",
+   "blurb": "Fill the map, save the wild, face Juniper once more."
+  }
+ ],
+ "twists": [
+  {
+   "id": "rubble",
+   "where": "setup",
+   "how": "N map hexes are blocked by old walls (map A only)"
+  },
+  {
+   "id": "purse",
+   "where": "setup",
+   "how": "starting money is lower"
+  },
+  {
+   "id": "headstart",
+   "where": "setup",
+   "how": "the rival starts with extra money and appeal"
+  },
+  {
+   "id": "promised",
+   "where": "setup",
+   "how": "some opening cards are chosen for you"
+  },
+  {
+   "id": "prebuilt",
+   "where": "setup",
+   "how": "an enclosure is already built"
+  },
+  {
+   "id": "rivalmap",
+   "where": "setup",
+   "how": "the rival plays a different zoo map"
+  },
+  {
+   "id": "order",
+   "where": "setup",
+   "how": "action cards start in a set order"
+  },
+  {
+   "id": "solo",
+   "where": "setup",
+   "how": "one player, no rival seat"
+  },
+  {
+   "id": "upgraded",
+   "where": "setup",
+   "how": "an action card starts upgraded"
+  }
+ ],
+ "feats": [
+  {
+   "id": "animals",
+   "label": "Animals",
+   "at": "s01"
+  },
+  {
+   "id": "build",
+   "label": "Build",
+   "at": "s01"
+  },
+  {
+   "id": "cards",
+   "label": "Cards",
+   "at": "s04"
+  },
+  {
+   "id": "assoc",
+   "label": "Association",
+   "at": "s06"
+  },
+  {
+   "id": "sponsors",
+   "label": "Sponsors",
+   "at": "s09"
+  },
+  {
+   "id": "break",
+   "label": "The break",
+   "at": "s10"
+  },
+  {
+   "id": "conservation",
+   "label": "Conservation projects",
+   "at": "s12"
+  },
+  {
+   "id": "partners",
+   "label": "Partner zoos",
+   "at": "s14"
+  },
+  {
+   "id": "universities",
+   "label": "Universities",
+   "at": "s17"
+  },
+  {
+   "id": "finals",
+   "label": "Final scoring cards",
+   "at": "s20"
+  },
+  {
+   "id": "upgrades",
+   "label": "Upgrades",
+   "at": "s21"
+  }
+ ],
+ "perks": [
+  {
+   "id": "purse",
+   "name": "Small loan",
+   "text": "Start every scenario with 5 more money.",
+   "levels": [
+    {
+     "cost": 3,
+     "set": {
+      "money": 5
+     }
+    },
+    {
+     "cost": 4,
+     "set": {
+      "money": 5
+     }
+    },
+    {
+     "cost": 6,
+     "set": {
+      "money": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "fame",
+   "name": "Early fame",
+   "text": "Start with 2 more appeal.",
+   "levels": [
+    {
+     "cost": 4,
+     "set": {
+      "appeal": 2
+     }
+    },
+    {
+     "cost": 6,
+     "set": {
+      "appeal": 2
+     }
+    },
+    {
+     "cost": 8,
+     "set": {
+      "appeal": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "name": "Eager hands",
+   "text": "Keep 5 of your 8 opening cards, not 4.",
+   "levels": [
+    {
+     "cost": 8,
+     "set": {
+      "keep": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "press",
+   "name": "Friendly press",
+   "text": "Start with reputation 2.",
+   "levels": [
+    {
+     "cost": 6,
+     "set": {
+      "rep": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "name": "Sturdy tools",
+   "text": "Start with the Build card upgraded.",
+   "levels": [
+    {
+     "cost": 10,
+     "set": {
+      "up": "build"
+     }
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": "Keeper school",
+   "text": "Start with the Animals card upgraded.",
+   "levels": [
+    {
+     "cost": 14,
+     "set": {
+      "up": "animals"
+     }
+    }
+   ]
+  },
+  {
+   "id": "helper",
+   "name": "Second helper",
+   "text": "Start with one more helper awake.",
+   "levels": [
+    {
+     "cost": 12,
+     "set": {
+      "helpers": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "slot",
+   "name": "Good order",
+   "text": "Start with Animals in slot 3.",
+   "levels": [
+    {
+     "cost": 5,
+     "set": {
+      "slotAnimals": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "xtok",
+   "name": "Spare tokens",
+   "text": "Start with 1 X-token, then 2.",
+   "levels": [
+    {
+     "cost": 4,
+     "set": {
+      "x": 1
+     }
+    },
+    {
+     "cost": 6,
+     "set": {
+      "x": 1
+     }
+    }
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "id": "loan",
+   "after": "s08",
+   "who": "rival",
+   "text": "Juniper offers a loan to help you grow. It comes with strings.",
+   "options": [
+    {
+     "v": "a",
+     "label": "Take the loan",
+     "effect": "8 more money in the next 8 scenarios, but Juniper starts the Crestmoor Visit 3 appeal ahead."
+    },
+    {
+     "v": "b",
+     "label": "Refuse it",
+     "effect": "Chair Quill backs you: 1 more reputation in the next 8 scenarios."
+    }
+   ]
+  },
+  {
+   "id": "cub",
+   "after": "s16",
+   "who": "fenn",
+   "text": "Mr Fenn has found a sick cub. Hide it or show it?",
+   "options": [
+    {
+     "v": "a",
+     "label": "Care for it quietly",
+     "effect": "Keep 5 of your 8 opening cards for the next 8 scenarios."
+    },
+    {
+     "v": "b",
+     "label": "Show it to the crowds",
+     "effect": "Start the next 8 scenarios with 4 more appeal."
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "after": "s24",
+   "who": "lark",
+   "text": "Professor Lark has spare funds. Students or a lab?",
+   "options": [
+    {
+     "v": "a",
+     "label": "Hire the students",
+     "effect": "One more helper awake in the next 14 scenarios."
+    },
+    {
+     "v": "b",
+     "label": "Build the lab",
+     "effect": "10 more money in the next 14 scenarios."
+    }
+   ]
+  },
+  {
+   "id": "flood",
+   "after": "s31",
+   "who": "sorrel",
+   "text": "The river is rising. Move your animals or help Crestmoor?",
+   "options": [
+    {
+     "v": "a",
+     "label": "Move your animals",
+     "effect": "4 more appeal and 1 X-token in the next 9 scenarios."
+    },
+    {
+     "v": "b",
+     "label": "Help Crestmoor",
+     "effect": "10 more money in the next 9 scenarios."
+    }
+   ]
+  },
+  {
+   "id": "offer",
+   "after": "s38",
+   "who": "rival",
+   "text": "Juniper wants a truce before the last scenarios.",
+   "options": [
+    {
+     "v": "a",
+     "label": "Shake hands",
+     "effect": "Juniper gives you a head start: 3 more appeal in the last 5 scenarios."
+    },
+    {
+     "v": "b",
+     "label": "Refuse",
+     "effect": "8 more money for you, but Juniper starts 3 appeal ahead, in the last 5 scenarios."
+    }
+   ]
+  }
+ ],
+ "sim": {
+  "secPerDecision": 20,
+  "secPerRivalTurn": 4,
+  "overheadSec": 60,
+  "note": "see HOURS.md"
+ },
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "A Place to Live",
+   "boss": false,
+   "lesson": "l1",
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Every zoo starts with a fence. Let us build one."
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "An empty enclosure is a promise. Next, an animal."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Patient, builds slowly."
+   },
+   "goal": "Build an enclosure",
+   "stars": [
+    "Build an enclosure",
+    "Cover a bonus space",
+    "Build size 3"
+   ]
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "First Arrival",
+   "boss": false,
+   "lesson": "l2",
+   "intro": [
+    {
+     "who": "guide",
+     "text": "The wombat crate is here. Find it a home."
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "Visitors are lining up. Appeal pays you at every break."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Patient, builds slowly."
+   },
+   "goal": "Place an animal",
+   "stars": [
+    "Place an animal",
+    "Gain 4 appeal",
+    "Keep 10 money"
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Opening Week",
+   "boss": false,
+   "lesson": "l3",
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Now on your own: build and fill. Two animals by the end of the week."
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "A real zoo at last. The association wants to meet you."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Patient, builds slowly."
+   },
+   "goal": "2 animals in 8 turns",
+   "stars": [
+    "2 animals in 8 turns",
+    "Within 6 turns",
+    "Reach 8 appeal"
+   ]
+  },
+  {
+   "id": "s01",
+   "act": 1,
+   "title": "First Fence",
+   "boss": false,
+   "feat": [
+    "animals",
+    "build"
+   ],
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Welcome to Wildhaven. Today you are the director, and the fence is still wet."
+    },
+    {
+     "who": "pip",
+     "text": "I carry the planks. You pick the spots!"
+    },
+    {
+     "who": "guide",
+     "text": "Build enclosures on the map. Animals come next."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Ha! It looks like a zoo already."
+    },
+    {
+     "who": "guide",
+     "text": "Fences first. Always."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 30,
+    "slots": [
+     "cards",
+     "assoc",
+     "sponsors",
+     "build",
+     "animals"
+    ]
+   },
+   "ifs": [],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Build 7 buildings within 8 rounds",
+    "tpl": "Build {n} buildings within 8 rounds",
+    "tests": [
+     {
+      "m": "builds",
+      "op": ">=",
+      "v": 7
+     }
+    ],
+    "lim": 8,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 10
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Build 7 buildings",
+     "want": "Build 7 buildings within 8 rounds",
+     "how": "Build 7 buildings within 8 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 7 rounds or fewer",
+     "how": "Finish in 7 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 7
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 7 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 35+ money",
+     "how": "Finish with 35+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 35
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 35+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "animals+build",
+     "text": "New: Animals and Build"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.714,
+    "p2": 0.5,
+    "p3": 0.214,
+    "dec": 18.7,
+    "decWin": 19.5,
+    "decLoss": 16.8,
+    "rounds": 7.5,
+    "minWin": 8,
+    "minLoss": 7.1,
+    "tries": 1.36,
+    "minutes": 10.6
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s02",
+   "act": 1,
+   "title": "The Wombat Crate",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "A crate just arrived. Something is snoring in it."
+    },
+    {
+     "who": "guide",
+     "text": "Wombats need a size 2 home. You already have one."
+    },
+    {
+     "who": "pip",
+     "text": "Move them in before the visitors arrive!"
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Look at them waddle. The queue is out the gate."
+    },
+    {
+     "who": "guide",
+     "text": "Animals bring appeal, and appeal brings money."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 30,
+    "slots": [
+     "cards",
+     "assoc",
+     "sponsors",
+     "build",
+     "animals"
+    ],
+    "pre": [
+     "enc2"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "maxCost": 6,
+      "maxSize": 2
+     }
+    ]
+   },
+   "ifs": [],
+   "twist": {
+    "id": "promised",
+    "text": "Three cheap animals are waiting in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Welcome 3 animals and reach 11 appeal within 10 rounds",
+    "tpl": "Welcome 3 animals and reach {n} appeal within 10 rounds",
+    "tests": [
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 3
+     },
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 11
+     }
+    ],
+    "lim": 10,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 30
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Welcome 3 animals and reach 11 appeal",
+     "want": "Welcome 3 animals and reach 11 appeal within 10 rounds",
+     "how": "Welcome 3 animals and reach 11 appeal within 10 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 6 rounds or fewer",
+     "how": "Finish in 6 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 6
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 6 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 11+ appeal",
+     "how": "Finish with 11+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 11
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 11+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.5,
+    "dec": 16.8,
+    "decWin": 14,
+    "decLoss": 19.6,
+    "rounds": 7.6,
+    "minWin": 6,
+    "minLoss": 8.2,
+    "tries": 1.71,
+    "minutes": 12
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s03",
+   "act": 1,
+   "title": "Opening Week",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Your first full week. Fill your zoo and let the crowds in."
+    },
+    {
+     "who": "pip",
+     "text": "What if nobody comes?"
+    },
+    {
+     "who": "guide",
+     "text": "They come for animals. Give them animals."
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "A good week. The ticket box is heavy."
+    },
+    {
+     "who": "pip",
+     "text": "I counted twice. Twice!"
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 28,
+    "slots": [
+     "cards",
+     "assoc",
+     "sponsors",
+     "build",
+     "animals"
+    ],
+    "hand": [
+     {
+      "n": 2,
+      "maxCost": 7,
+      "maxSize": 3
+     }
+    ]
+   },
+   "ifs": [],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 11 appeal within 12 rounds",
+    "tpl": "Reach {n} appeal within 12 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 11
+     }
+    ],
+    "lim": 12,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 3,
+     "hi": 25
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Reach 11 appeal",
+     "want": "Reach 11 appeal within 12 rounds",
+     "how": "Reach 11 appeal within 12 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 11 rounds or fewer",
+     "how": "Finish in 11 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 11
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 11 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 2+ animals",
+     "how": "House 2+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 2
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 2+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.286,
+    "p3": 0.571,
+    "dec": 22,
+    "decWin": 21.3,
+    "decLoss": 23,
+    "rounds": 11.2,
+    "minWin": 8.8,
+    "minLoss": 9.5,
+    "tries": 1.57,
+    "minutes": 14.3
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s04",
+   "act": 1,
+   "title": "Cards in the Mail",
+   "boss": false,
+   "feat": "cards",
+   "intro": [
+    {
+     "who": "guide",
+     "text": "New this week: the Cards action. It draws animals and sponsors into your hand."
+    },
+    {
+     "who": "marrow",
+     "text": "Good animals travel by post. Check the display too."
+    },
+    {
+     "who": "guide",
+     "text": "Draw what you need, then house it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "Healthy arrivals, all of them."
+    },
+    {
+     "who": "guide",
+     "text": "A full hand is a full plan."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 20,
+    "slots": [
+     "sponsors",
+     "assoc",
+     "animals",
+     "build",
+     "cards"
+    ]
+   },
+   "ifs": [],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Welcome 2 animals within 14 rounds",
+    "tpl": "Welcome {n} animals within 14 rounds",
+    "tests": [
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 14,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 8
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Welcome 2 animals",
+     "want": "Welcome 2 animals within 14 rounds",
+     "how": "Welcome 2 animals within 14 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 10 rounds or fewer",
+     "how": "Finish in 10 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 10
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 10 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 9+ money",
+     "how": "Finish with 9+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 9
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 9+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "cards",
+     "text": "New: Cards"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.429,
+    "p3": 0.214,
+    "dec": 27.2,
+    "decWin": 24,
+    "decLoss": 31.5,
+    "rounds": 11.6,
+    "minWin": 9.7,
+    "minLoss": 12.4,
+    "tries": 1.93,
+    "minutes": 21.4
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s05",
+   "act": 1,
+   "title": "Full House",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Empty homes make me sad. Can we fill them all?"
+    },
+    {
+     "who": "guide",
+     "text": "Every occupied enclosure pays you at the break."
+    },
+    {
+     "who": "marrow",
+     "text": "And every animal needs a bed. Mind the sizes."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Every bed has a snoozer!"
+    },
+    {
+     "who": "marrow",
+     "text": "Calm animals, calm keepers."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 26,
+    "slots": [
+     "cards",
+     "assoc",
+     "sponsors",
+     "build",
+     "animals"
+    ],
+    "pre": [
+     "enc3"
+    ]
+   },
+   "ifs": [],
+   "twist": {
+    "id": "prebuilt",
+    "text": "A size 3 enclosure is already built."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Fill 2 enclosures with animals within 16 rounds",
+    "tpl": "Fill {n} enclosures with animals within 16 rounds",
+    "tests": [
+     {
+      "m": "occ",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 16,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 8
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Fill 2 enclosures with animals",
+     "want": "Fill 2 enclosures with animals within 16 rounds",
+     "how": "Fill 2 enclosures with animals within 16 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 13 rounds or fewer",
+     "how": "Finish in 13 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 13
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 13 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 16+ appeal",
+     "how": "Finish with 16+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 16
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 16+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.714,
+    "p2": 0.5,
+    "p3": 0.214,
+    "dec": 26.5,
+    "decWin": 23.3,
+    "decLoss": 34.5,
+    "rounds": 11.2,
+    "minWin": 9.4,
+    "minLoss": 13.6,
+    "tries": 1.36,
+    "minutes": 14.9
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s06",
+   "act": 1,
+   "title": "Meet the Association",
+   "boss": false,
+   "feat": "assoc",
+   "intro": [
+    {
+     "who": "quill",
+     "text": "I chair the zoo association. Your helpers can run my errands."
+    },
+    {
+     "who": "guide",
+     "text": "Send a helper to the Association. Reputation opens bigger hands."
+    },
+    {
+     "who": "quill",
+     "text": "Do well and I will remember your name."
+    }
+   ],
+   "outro": [
+    {
+     "who": "quill",
+     "text": "Tidy work. Reputation is slow to earn and quick to lose."
+    },
+    {
+     "who": "guide",
+     "text": "Keep that name shining."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 25,
+    "slots": [
+     "cards",
+     "sponsors",
+     "build",
+     "animals",
+     "assoc"
+    ],
+    "up": []
+   },
+   "ifs": [],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach reputation 5 and welcome 2 animals within 16 rounds",
+    "tpl": "Reach reputation 5 and welcome {n} animals within 16 rounds",
+    "tests": [
+     {
+      "m": "rep",
+      "op": ">=",
+      "v": 5
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 16,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 10
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Reach reputation 5 and welcome 2 animals",
+     "want": "Reach reputation 5 and welcome 2 animals within 16 rounds",
+     "how": "Reach reputation 5 and welcome 2 animals within 16 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 12 rounds or fewer",
+     "how": "Finish in 12 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 12
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 12 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 14+ money",
+     "how": "Finish with 14+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 14
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 14+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "assoc",
+     "text": "New: Association"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.786,
+    "p2": 0.429,
+    "p3": 0.286,
+    "dec": 28.4,
+    "decWin": 27.3,
+    "decLoss": 32.3,
+    "rounds": 13,
+    "minWin": 10.9,
+    "minLoss": 12.8,
+    "tries": 1.21,
+    "minutes": 13.6
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s07",
+   "act": 1,
+   "title": "Busy Saturday",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Saturday! The gates open in an hour!"
+    },
+    {
+     "who": "guide",
+     "text": "Animals, enclosures and the association: use it all."
+    },
+    {
+     "who": "rival",
+     "text": "Crestmoor Zoo is across the river. Do not get too proud."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Best day ever. My feet hurt."
+    },
+    {
+     "who": "rival",
+     "text": "Cute little zoo. Enjoy it while it lasts."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 25
+   },
+   "ifs": [],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 14 appeal within 18 rounds",
+    "tpl": "Reach {n} appeal within 18 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 14
+     }
+    ],
+    "lim": 18,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 6,
+     "hi": 45
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Reach 14 appeal",
+     "want": "Reach 14 appeal within 18 rounds",
+     "how": "Reach 14 appeal within 18 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 15 rounds or fewer",
+     "how": "Finish in 15 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 15
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 15 rounds or fewer"
+    },
+    {
+     "tpl": "Reach reputation {v}+",
+     "want": "Reach reputation 7+",
+     "how": "Reach reputation 7+",
+     "test": {
+      "m": "rep",
+      "op": ">=",
+      "v": 7
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Reach reputation 7+"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 37.6,
+    "decWin": 34.7,
+    "decLoss": 40.4,
+    "rounds": 16.4,
+    "minWin": 13.6,
+    "minLoss": 15.7,
+    "tries": 2.21,
+    "minutes": 31.7
+   },
+   "s3metric": "rep"
+  },
+  {
+   "id": "s08",
+   "act": 1,
+   "title": "Ribbon Day",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Ribbon Day. Every zoo is judged, and Juniper of Crestmoor is judging you."
+    },
+    {
+     "who": "rival",
+     "text": "I will win this ribbon like I won the last. Do keep up."
+    },
+    {
+     "who": "pip",
+     "text": "We can take her!"
+    },
+    {
+     "who": "guide",
+     "text": "Both zoos arrive with big crowds today, so the day is short and sharp."
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "The ribbon is yours. Juniper smiles, but not with her eyes."
+    },
+    {
+     "who": "rival",
+     "text": "A fluke. We meet again."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "taunt": "Ribbons are for people who plan ahead. Better luck next year.",
+    "praise": "Well built. Wildhaven earned that ribbon."
+   },
+   "setup": {
+    "map": "A",
+    "ff": 81,
+    "rival": [
+     "easy"
+    ],
+    "rb": {
+     "money": 4
+    },
+    "edge": 0
+   },
+   "ifs": [],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 30 rounds",
+    "tpl": "Win the game within 30 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 30,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 30 rounds",
+     "how": "Win the game within 30 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 25+ points ahead",
+     "how": "Be 25+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 25
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 25+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 31+ points ahead",
+     "how": "Be 31+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 31
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 31+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "keeper",
+     "text": "Title: Head Keeper"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.143,
+    "dec": 56.6,
+    "decWin": 56.7,
+    "decLoss": 56.4,
+    "rounds": 28.9,
+    "minWin": 21.8,
+    "minLoss": 21.8,
+    "tries": 1.93,
+    "minutes": 43.2
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s09",
+   "act": 2,
+   "title": "Patron's Offer",
+   "boss": false,
+   "feat": "sponsors",
+   "intro": [
+    {
+     "who": "fenn",
+     "text": "I like quiet zoos. I would like to sponsor a loud one."
+    },
+    {
+     "who": "guide",
+     "text": "Sponsor cards pay you, or give you tools. Play them with the Sponsors action."
+    },
+    {
+     "who": "fenn",
+     "text": "Show me what my coins can do."
+    }
+   ],
+   "outro": [
+    {
+     "who": "fenn",
+     "text": "Good value. I shall tell my friends."
+    },
+    {
+     "who": "guide",
+     "text": "A patron is worth ten ticket queues."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 25,
+    "rival": [
+     "easy"
+    ],
+    "hand": [
+     {
+      "sponsor": true,
+      "n": 2,
+      "maxLvl": 4
+     }
+    ],
+    "slots": [
+     "cards",
+     "assoc",
+     "animals",
+     "build",
+     "sponsors"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Two sponsors wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Play a sponsor and welcome 2 animals within 22 rounds",
+    "tpl": "Play a sponsor and welcome {n} animals within 22 rounds",
+    "tests": [
+     {
+      "m": "sponsors",
+      "op": ">=",
+      "v": 1
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 22,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 12
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Play a sponsor and welcome 2 animals",
+     "want": "Play a sponsor and welcome 2 animals within 22 rounds",
+     "how": "Play a sponsor and welcome 2 animals within 22 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 9 rounds or fewer",
+     "how": "Finish in 9 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 9
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 9 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 12+ money",
+     "how": "Finish with 12+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 12
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 12+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "sponsors",
+     "text": "New: Sponsors"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 35.6,
+    "decWin": 24,
+    "decLoss": 47.1,
+    "rounds": 16,
+    "minWin": 9.7,
+    "minLoss": 18.2,
+    "tries": 1.64,
+    "minutes": 20.6
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s10",
+   "act": 2,
+   "title": "First Break",
+   "boss": false,
+   "feat": "break",
+   "intro": [
+    {
+     "who": "guide",
+     "text": "Every few turns comes the break. Visitors pay, helpers wake up and the cards reset."
+    },
+    {
+     "who": "quill",
+     "text": "Keep your hand small before it starts: three cards at most."
+    },
+    {
+     "who": "pip",
+     "text": "So much money at once!"
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "A good break fills the purse. Appeal pays you every time."
+    },
+    {
+     "who": "quill",
+     "text": "Remember the hand limit. It bites."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 25,
+    "rival": [
+     "easy"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Hold 37 money (after 2 breaks) within 24 rounds",
+    "tpl": "Hold {n} money (after 2 breaks) within 24 rounds",
+    "tests": [
+     {
+      "m": "money",
+      "op": ">=",
+      "v": 37
+     },
+     {
+      "m": "breaks",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 24,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 15,
+     "hi": 150
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Hold 37 money (after 2 breaks)",
+     "want": "Hold 37 money (after 2 breaks) within 24 rounds",
+     "how": "Hold 37 money (after 2 breaks) within 24 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 17 rounds or fewer",
+     "how": "Finish in 17 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 17
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 17 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 14+ appeal",
+     "how": "Finish with 14+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 14
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 14+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "break",
+     "text": "New: The break"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 44.1,
+    "decWin": 34.4,
+    "decLoss": 53.9,
+    "rounds": 19.9,
+    "minWin": 13.5,
+    "minLoss": 20.6,
+    "tries": 1.86,
+    "minutes": 30.4
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s11",
+   "act": 2,
+   "title": "Rubble Rows",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Old walls everywhere. Who built a zoo on a ruin?"
+    },
+    {
+     "who": "guide",
+     "text": "Work around them. Not every hex is yours."
+    },
+    {
+     "who": "marrow",
+     "text": "Tight places make clever keepers."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "We even found a coin in the wall."
+    },
+    {
+     "who": "guide",
+     "text": "Constraints make good designers."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 30,
+    "blocked": 6,
+    "rival": [
+     "easy"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": {
+    "id": "rubble",
+    "text": "Six map spaces are blocked by old walls."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Welcome 5 animals within 24 rounds",
+    "tpl": "Welcome {n} animals within 24 rounds",
+    "tests": [
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 24,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 12
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Welcome 5 animals",
+     "want": "Welcome 5 animals within 24 rounds",
+     "how": "Welcome 5 animals within 24 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 19 rounds or fewer",
+     "how": "Finish in 19 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 19
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 19 rounds or fewer"
+    },
+    {
+     "tpl": "Cover {v}+ map spaces",
+     "want": "Cover 25+ map spaces",
+     "how": "Cover 25+ map spaces",
+     "test": {
+      "m": "cells",
+      "op": ">=",
+      "v": 25
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Cover 25+ map spaces"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.429,
+    "p3": 0.286,
+    "dec": 47.1,
+    "decWin": 42.6,
+    "decLoss": 53.2,
+    "rounds": 20.2,
+    "minWin": 16.4,
+    "minLoss": 20.3,
+    "tries": 1.86,
+    "minutes": 33.5
+   },
+   "s3metric": "cells"
+  },
+  {
+   "id": "s12",
+   "act": 2,
+   "title": "Save the Marsh",
+   "boss": false,
+   "feat": "conservation",
+   "intro": [
+    {
+     "who": "marrow",
+     "text": "The marsh is drying out. Animals there will vanish."
+    },
+    {
+     "who": "guide",
+     "text": "Support a project, or donate, with the Association. It scores for good."
+    },
+    {
+     "who": "marrow",
+     "text": "Conservation and appeal meet in the middle. That is how you win."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "The marsh breathes again."
+    },
+    {
+     "who": "guide",
+     "text": "Conservation is a score, and a promise."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 28,
+    "rival": [
+     "easy"
+    ],
+    "up": [
+     "assoc"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": {
+    "id": "upgraded",
+    "text": "Your Association card starts upgraded, so you can donate."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Reach 10 conservation within 28 rounds",
+    "tpl": "Reach {n} conservation within 28 rounds",
+    "tests": [
+     {
+      "m": "cons",
+      "op": ">=",
+      "v": 10
+     }
+    ],
+    "lim": 28,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 12
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 10 conservation",
+     "want": "Reach 10 conservation within 28 rounds",
+     "how": "Reach 10 conservation within 28 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 27 rounds or fewer",
+     "how": "Finish in 27 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 27
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 27 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 16+ appeal",
+     "how": "Finish with 16+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 16
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 16+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "conservation",
+     "text": "New: Conservation projects"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 72.5,
+    "decWin": 74.3,
+    "decLoss": 70.7,
+    "rounds": 26.7,
+    "minWin": 27.5,
+    "minLoss": 26.4,
+    "tries": 1.79,
+    "minutes": 49
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s13",
+   "act": 2,
+   "title": "Tight Purse",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "fenn",
+     "text": "Funds are late this month, I am afraid."
+    },
+    {
+     "who": "guide",
+     "text": "Twelve coins. Spend them well."
+    },
+    {
+     "who": "rival",
+     "text": "Poor little Wildhaven. Need a loan?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "guide",
+     "text": "You built a zoo from pocket change."
+    },
+    {
+     "who": "fenn",
+     "text": "My coins will arrive soon. Sorry."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 12,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": {
+    "id": "purse",
+    "text": "You start with only 12 money."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Reach 30 appeal within 26 rounds",
+    "tpl": "Reach {n} appeal within 26 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 30
+     }
+    ],
+    "lim": 26,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 6,
+     "hi": 50
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 30 appeal",
+     "want": "Reach 30 appeal within 26 rounds",
+     "how": "Reach 30 appeal within 26 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 24 rounds or fewer",
+     "how": "Finish in 24 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 24 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 11+ money",
+     "how": "Finish with 11+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 11
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 11+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 56.5,
+    "decWin": 52.7,
+    "decLoss": 60.3,
+    "rounds": 24.1,
+    "minWin": 20,
+    "minLoss": 22.8,
+    "tries": 2.57,
+    "minutes": 56.8
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s14",
+   "act": 2,
+   "title": "Friends Abroad",
+   "boss": false,
+   "feat": "partners",
+   "intro": [
+    {
+     "who": "sorrel",
+     "text": "Captain Sorrel, savanna partner zoo. I hear you need friends."
+    },
+    {
+     "who": "guide",
+     "text": "A partner zoo brings icons and reputation. Visit them with the Association."
+    },
+    {
+     "who": "sorrel",
+     "text": "We swap keepers and stories. Fair deal?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "sorrel",
+     "text": "Come visit anytime. The lions miss company."
+    },
+    {
+     "who": "guide",
+     "text": "Friends in far places make a zoo big."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 28,
+    "rival": [
+     "easy"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
+    "tpl": "Partner with 3 zoos and welcome {n} animals within 28 rounds",
+    "tests": [
+     {
+      "m": "partners",
+      "op": ">=",
+      "v": 3
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 28,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 2,
+     "hi": 16
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Partner with 3 zoos and welcome 5 animals",
+     "want": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
+     "how": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 24 rounds or fewer",
+     "how": "Finish in 24 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 24 rounds or fewer"
+    },
+    {
+     "tpl": "Reach reputation {v}+",
+     "want": "Reach reputation 8+",
+     "how": "Reach reputation 8+",
+     "test": {
+      "m": "rep",
+      "op": ">=",
+      "v": 8
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Reach reputation 8+"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "partners",
+     "text": "New: Partner zoos"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.643,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 80,
+    "decWin": 76.3,
+    "decLoss": 86.6,
+    "rounds": 25.5,
+    "minWin": 28.1,
+    "minLoss": 31.7,
+    "tries": 1.43,
+    "minutes": 41.4
+   },
+   "s3metric": "rep"
+  },
+  {
+   "id": "s15",
+   "act": 2,
+   "title": "Rainy Week",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "It never stops raining. And now there are two rival zoos."
+    },
+    {
+     "who": "rival",
+     "text": "This is my deputy, Ferris. We share everything."
+    },
+    {
+     "who": "guide",
+     "text": "Three zoos, one rainy week. Stay dry and stay ahead."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "We even got a rainbow."
+    },
+    {
+     "who": "ferris",
+     "text": "Juniper will hear about this."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper and Ferris",
+    "cast": "rival",
+    "aiLevel": "easy",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "names": [
+     "Juniper",
+     "Ferris"
+    ]
+   },
+   "setup": {
+    "np": 3,
+    "map": "B",
+    "money": 25,
+    "rival": [
+     "easy",
+     "easy"
+    ],
+    "rnames": [
+     "Juniper",
+     "Ferris"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    }
+   ],
+   "twist": {
+    "id": "rivalmap",
+    "text": "Two rival zoos share the river."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Reach 34 appeal within 28 rounds",
+    "tpl": "Reach {n} appeal within 28 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 34
+     }
+    ],
+    "lim": 28,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 6,
+     "hi": 50
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 34 appeal",
+     "want": "Reach 34 appeal within 28 rounds",
+     "how": "Reach 34 appeal within 28 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 24 rounds or fewer",
+     "how": "Finish in 24 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 24 rounds or fewer"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 48+ points ahead",
+     "how": "Be 48+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 48
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Be 48+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 81.5,
+    "decWin": 79.1,
+    "decLoss": 83.9,
+    "rounds": 26.3,
+    "minWin": 30.7,
+    "minLoss": 32.7,
+    "tries": 1.79,
+    "minutes": 56.5
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s16",
+   "act": 2,
+   "title": "Crestmoor Visit",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "I am visiting Wildhaven. I brought my own judges."
+    },
+    {
+     "who": "guide",
+     "text": "She wants to buy you out by proving you are small."
+    },
+    {
+     "who": "pip",
+     "text": "Then let us be big!"
+    }
+   ],
+   "outro": [
+    {
+     "who": "rival",
+     "text": "Hmph. The judges liked your lions. Traitors."
+    },
+    {
+     "who": "guide",
+     "text": "You held your ground. That is rare."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "taunt": "Small zoos make big promises. Mine makes ribbons.",
+    "praise": "You grow fast. I did not expect that."
+   },
+   "setup": {
+    "map": "B",
+    "rmap": "C",
+    "ff": 26,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 6
+    },
+    "edge": 7
+   },
+   "ifs": [
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "money": 8
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "b",
+     "setup": {
+      "rep": 1
+     }
+    },
+    {
+     "flag": "loan",
+     "v": "a",
+     "setup": {
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 34 rounds",
+    "tpl": "Win the game within 34 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 34,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 34 rounds",
+     "how": "Win the game within 34 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 30+ points ahead",
+     "how": "Be 30+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 30
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 30+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 53+ points ahead",
+     "how": "Be 53+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 53
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 53+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "rising",
+     "text": "Title: Rising Director"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.429,
+    "p2": 0.214,
+    "p3": 0.143,
+    "dec": 92.6,
+    "decWin": 93.2,
+    "decLoss": 92.1,
+    "rounds": 32.6,
+    "minWin": 34.1,
+    "minLoss": 34,
+    "tries": 2,
+    "minutes": 67.9
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s17",
+   "act": 3,
+   "title": "Campus Day",
+   "boss": false,
+   "feat": "universities",
+   "intro": [
+    {
+     "who": "lark",
+     "text": "Professor Lark. My students study animals but have no animals to study."
+    },
+    {
+     "who": "guide",
+     "text": "Universities and sponsors give research icons. Send a helper to a university."
+    },
+    {
+     "who": "lark",
+     "text": "Give us a quiet corner. We bring microscopes."
+    }
+   ],
+   "outro": [
+    {
+     "who": "lark",
+     "text": "A beautiful partnership. Data for you, data for us."
+    },
+    {
+     "who": "guide",
+     "text": "Science helps animals, and science helps score."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 28,
+    "rival": [
+     "normal"
+    ],
+    "helpers": 1
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Gather a research icon and welcome 7 animals within 30 rounds",
+    "tpl": "Gather a research icon and welcome {n} animals within 30 rounds",
+    "tests": [
+     {
+      "m": "sci",
+      "op": ">=",
+      "v": 1
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 7
+     }
+    ],
+    "lim": 30,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 14
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Gather a research icon and welcome 7 animals",
+     "want": "Gather a research icon and welcome 7 animals within 30 rounds",
+     "how": "Gather a research icon and welcome 7 animals within 30 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 25 rounds or fewer",
+     "how": "Finish in 25 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 25
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 25 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 47+ appeal",
+     "how": "Finish with 47+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 47
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 47+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "universities",
+     "text": "New: Universities"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 86.7,
+    "decWin": 82.7,
+    "decLoss": 90.7,
+    "rounds": 28.2,
+    "minWin": 30.3,
+    "minLoss": 33.2,
+    "tries": 1.93,
+    "minutes": 60
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s18",
+   "act": 3,
+   "title": "Many Kinds",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "marrow",
+     "text": "A zoo with only one kind of animal is a farm."
+    },
+    {
+     "who": "guide",
+     "text": "Birds, grazers, hunters, primates, reptiles, bears: collect many kinds."
+    },
+    {
+     "who": "pip",
+     "text": "Can we have a bear?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "Variety is health."
+    },
+    {
+     "who": "pip",
+     "text": "I named the bear. Do not tell Doctor Marrow."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 28,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
+    "tpl": "House 4 different kinds of animals and welcome {n} animals within 32 rounds",
+    "tests": [
+     {
+      "m": "kinds",
+      "op": ">=",
+      "v": 4
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 32,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 2,
+     "hi": 14
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 4 different kinds of animals and welcome 5 animals",
+     "want": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
+     "how": "House 4 different kinds of animals and welcome 5 animals within 32 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 24 rounds or fewer",
+     "how": "Finish in 24 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 24 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 5+ animals",
+     "how": "House 5+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 5+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.5,
+    "dec": 86.9,
+    "decWin": 76.1,
+    "decLoss": 97.7,
+    "rounds": 28.5,
+    "minWin": 28,
+    "minLoss": 35.7,
+    "tries": 1.79,
+    "minutes": 56.5
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s19",
+   "act": 3,
+   "title": "Reptile Row",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "There are lizards in my boots again."
+    },
+    {
+     "who": "marrow",
+     "text": "House a row of reptiles and we will call it Reptile Row."
+    },
+    {
+     "who": "guide",
+     "text": "Some need special reptile houses. Plan your hexes."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "Warm rocks, warm hearts."
+    },
+    {
+     "who": "pip",
+     "text": "The snake likes me. I think."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 30,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "cat": "rept",
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three reptiles wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "House 4 reptiles within 30 rounds",
+    "tpl": "House {n} reptiles within 30 rounds",
+    "tests": [
+     {
+      "m": "rept",
+      "op": ">=",
+      "v": 4
+     }
+    ],
+    "lim": 30,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 12
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 4 reptiles",
+     "want": "House 4 reptiles within 30 rounds",
+     "how": "House 4 reptiles within 30 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 22 rounds or fewer",
+     "how": "Finish in 22 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 22
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 22 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 5+ animals",
+     "how": "House 5+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 5+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.429,
+    "dec": 71.6,
+    "decWin": 60,
+    "decLoss": 83.3,
+    "rounds": 25.9,
+    "minWin": 22.4,
+    "minLoss": 30.8,
+    "tries": 1.71,
+    "minutes": 45.5
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s20",
+   "act": 3,
+   "title": "Final Marks",
+   "boss": false,
+   "feat": "finals",
+   "intro": [
+    {
+     "who": "quill",
+     "text": "Every zoo holds two secret scoring cards. They pay out at the end."
+    },
+    {
+     "who": "guide",
+     "text": "Choose a plan early and build toward it."
+    },
+    {
+     "who": "quill",
+     "text": "Final marks decide close games. I will be watching."
+    }
+   ],
+   "outro": [
+    {
+     "who": "quill",
+     "text": "You played toward your goal, and it showed."
+    },
+    {
+     "who": "guide",
+     "text": "Scoring cards are a plan in your pocket."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "ff": 13,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 3
+    },
+    "edge": 5
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 36 rounds",
+    "tpl": "Win the game within 36 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 36,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 36 rounds",
+     "how": "Win the game within 36 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 24+ points ahead",
+     "how": "Be 24+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 24+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 57+ points ahead",
+     "how": "Be 57+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 57
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 57+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "finals",
+     "text": "New: Final scoring cards"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.643,
+    "p2": 0.357,
+    "p3": 0.143,
+    "dec": 107.2,
+    "decWin": 107.7,
+    "decLoss": 106.4,
+    "rounds": 34.6,
+    "minWin": 39.1,
+    "minLoss": 38.9,
+    "tries": 1.57,
+    "minutes": 60.9
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s21",
+   "act": 3,
+   "title": "Upgrade Day",
+   "boss": false,
+   "feat": "upgrades",
+   "intro": [
+    {
+     "who": "pip",
+     "text": "The Build card has a shiny back side!"
+    },
+    {
+     "who": "guide",
+     "text": "Upgraded cards are stronger. Conservation spaces and some bonuses let you flip one."
+    },
+    {
+     "who": "marrow",
+     "text": "Flip the right one at the right time."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Everything is better on its shiny side."
+    },
+    {
+     "who": "guide",
+     "text": "Upgrades last all game."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Upgrade 5 action cards within 30 rounds",
+    "tpl": "Upgrade {n} action cards within 30 rounds",
+    "tests": [
+     {
+      "m": "upgrades",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 30,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 5
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Upgrade 5 action cards",
+     "want": "Upgrade 5 action cards within 30 rounds",
+     "how": "Upgrade 5 action cards within 30 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 23 rounds or fewer",
+     "how": "Finish in 23 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 23
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 23 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 28+ appeal",
+     "how": "Finish with 28+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 28
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 28+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "feature",
+     "id": "upgrades",
+     "text": "New: Upgrades"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 80.2,
+    "decWin": 70.9,
+    "decLoss": 89.6,
+    "rounds": 26.6,
+    "minWin": 26.2,
+    "minLoss": 32.9,
+    "tries": 2,
+    "minutes": 59
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s22",
+   "act": 3,
+   "title": "Bird Season",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Thousands of geese are passing overhead. They want a place to rest."
+    },
+    {
+     "who": "guide",
+     "text": "Aviary or enclosure, house the birds."
+    },
+    {
+     "who": "marrow",
+     "text": "Keep their water clean."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "They sang. All night."
+    },
+    {
+     "who": "marrow",
+     "text": "Healthy birds, loud birds."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 28,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "cat": "bird",
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three birds wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "House 2 birds within 32 rounds",
+    "tpl": "House {n} birds within 32 rounds",
+    "tests": [
+     {
+      "m": "bird",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 32,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 14
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 2 birds",
+     "want": "House 2 birds within 32 rounds",
+     "how": "House 2 birds within 32 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 27 rounds or fewer",
+     "how": "Finish in 27 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 27
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 27 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 6+ animals",
+     "how": "House 6+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 6
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 6+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 76.3,
+    "decWin": 64.1,
+    "decLoss": 92.5,
+    "rounds": 27,
+    "minWin": 23.9,
+    "minLoss": 34,
+    "tries": 1.71,
+    "minutes": 46.2
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s23",
+   "act": 3,
+   "title": "Small Wonders",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Small animals, small homes, small cost!"
+    },
+    {
+     "who": "guide",
+     "text": "Animals of size 1 or 2 fit anywhere and score in many ways."
+    },
+    {
+     "who": "quill",
+     "text": "Several scoring cards reward small animals."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Tiny paws everywhere."
+    },
+    {
+     "who": "quill",
+     "text": "Do not underestimate the little ones."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 24,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "House 4 small animals within 32 rounds",
+    "tpl": "House {n} small animals within 32 rounds",
+    "tests": [
+     {
+      "m": "small",
+      "op": ">=",
+      "v": 4
+     }
+    ],
+    "lim": 32,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 14
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 4 small animals",
+     "want": "House 4 small animals within 32 rounds",
+     "how": "House 4 small animals within 32 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 26 rounds or fewer",
+     "how": "Finish in 26 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 26
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 26 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 36+ appeal",
+     "how": "Finish with 36+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 36
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 36+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.714,
+    "p2": 0.429,
+    "p3": 0.214,
+    "dec": 75.6,
+    "decWin": 68.9,
+    "decLoss": 92.3,
+    "rounds": 26.8,
+    "minWin": 25.6,
+    "minLoss": 33.9,
+    "tries": 1.36,
+    "minutes": 37.9
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s24",
+   "act": 3,
+   "title": "The Lab Race",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "lark",
+     "text": "Crestmoor is building a lab to steal our students."
+    },
+    {
+     "who": "rival",
+     "text": "Science is my next ribbon."
+    },
+    {
+     "who": "guide",
+     "text": "Race her. Win, and win by something."
+    }
+   ],
+   "outro": [
+    {
+     "who": "lark",
+     "text": "The students stay. We owe you."
+    },
+    {
+     "who": "rival",
+     "text": "You are more stubborn than I thought."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "taunt": "Brains and money. You have one of them.",
+    "praise": "Impressive. The lab is yours."
+   },
+   "setup": {
+    "map": "D",
+    "rmap": "B",
+    "ff": 27,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 8,
+     "appeal": 2
+    },
+    "edge": -1
+   },
+   "ifs": [
+    {
+     "flag": "cub",
+     "v": "a",
+     "setup": {
+      "keep": 1
+     }
+    },
+    {
+     "flag": "cub",
+     "v": "b",
+     "setup": {
+      "appeal": 4
+     }
+    }
+   ],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win by 1+ points within 40 rounds",
+    "tpl": "Win by {n}+ points within 40 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     },
+     {
+      "m": "margin",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 40,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win by 1+ points",
+     "want": "Win by 1+ points within 40 rounds",
+     "how": "Win by 1+ points within 40 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 12+ points ahead",
+     "how": "Be 12+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 12
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 12+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 20+ points ahead",
+     "how": "Be 20+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 20
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 20+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "dir",
+     "text": "Title: Zoo Director"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.643,
+    "p2": 0.357,
+    "p3": 0.143,
+    "dec": 105.7,
+    "decWin": 107,
+    "decLoss": 103.4,
+    "rounds": 33.9,
+    "minWin": 38.9,
+    "minLoss": 37.7,
+    "tries": 1.43,
+    "minutes": 55.2
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s25",
+   "act": 4,
+   "title": "Two Rivals",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "ferris",
+     "text": "Juniper says hello. I say watch your back."
+    },
+    {
+     "who": "guide",
+     "text": "Three zoos, one winner."
+    },
+    {
+     "who": "pip",
+     "text": "I made snacks for the way home."
+    }
+   ],
+   "outro": [
+    {
+     "who": "ferris",
+     "text": "I will tell her you did well."
+    },
+    {
+     "who": "guide",
+     "text": "Two rivals at once is a lot. Good."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper and Ferris",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "names": [
+     "Juniper",
+     "Ferris"
+    ]
+   },
+   "setup": {
+    "np": 3,
+    "map": "B",
+    "ff": 8,
+    "rival": [
+     "normal",
+     "easy"
+    ],
+    "rnames": [
+     "Juniper",
+     "Ferris"
+    ],
+    "edge": 1
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 44 rounds",
+    "tpl": "Win the game within 44 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 44,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 44 rounds",
+     "how": "Win the game within 44 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 17+ points ahead",
+     "how": "Be 17+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 17
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 17+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 24+ points ahead",
+     "how": "Be 24+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 24+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.286,
+    "p3": 0.143,
+    "dec": 124.2,
+    "decWin": 128.1,
+    "decLoss": 119,
+    "rounds": 39.4,
+    "minWin": 49,
+    "minLoss": 45.9,
+    "tries": 1.57,
+    "minutes": 74.4
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s26",
+   "act": 4,
+   "title": "Big Cats",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "The big cats are here. I am not going in."
+    },
+    {
+     "who": "sorrel",
+     "text": "Savanna cats, fed and brushed. They need space."
+    },
+    {
+     "who": "guide",
+     "text": "Hunters need big homes and strong plans."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sorrel",
+     "text": "Magnificent. They remember my voice."
+    },
+    {
+     "who": "pip",
+     "text": "I went in. Briefly."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 30,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "cat": "pred",
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three predators wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "House 4 predators within 36 rounds",
+    "tpl": "House {n} predators within 36 rounds",
+    "tests": [
+     {
+      "m": "pred",
+      "op": ">=",
+      "v": 4
+     }
+    ],
+    "lim": 36,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 15
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 4 predators",
+     "want": "House 4 predators within 36 rounds",
+     "how": "House 4 predators within 36 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 27 rounds or fewer",
+     "how": "Finish in 27 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 27
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 27 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 40+ appeal",
+     "how": "Finish with 40+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 40
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 40+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 85.2,
+    "decWin": 66.9,
+    "decLoss": 109.7,
+    "rounds": 29.2,
+    "minWin": 24.9,
+    "minLoss": 40,
+    "tries": 1.57,
+    "minutes": 46.5
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s27",
+   "act": 4,
+   "title": "Quiet Inspection",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "quill",
+     "text": "An inspector will visit. No rival this week, just you and the clock."
+    },
+    {
+     "who": "guide",
+     "text": "Build and fill. Keep it calm."
+    },
+    {
+     "who": "pip",
+     "text": "He frowns a lot."
+    }
+   ],
+   "outro": [
+    {
+     "who": "quill",
+     "text": "The inspector smiled. Twice."
+    },
+    {
+     "who": "guide",
+     "text": "Quiet weeks are rare. Enjoy it."
+    }
+   ],
+   "opponent": {
+    "name": "The inspector",
+    "cast": "quill",
+    "aiLevel": "easy",
+    "personality": "Silent. Watches the gate."
+   },
+   "setup": {
+    "np": 1,
+    "map": "A",
+    "solo": "normal"
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "solo",
+    "text": "No rival: the inspector watches from the gate."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Reach 53 appeal within 24 rounds",
+    "tpl": "Reach {n} appeal within 24 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 53
+     }
+    ],
+    "lim": 24,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 22,
+     "hi": 80
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 53 appeal",
+     "want": "Reach 53 appeal within 24 rounds",
+     "how": "Reach 53 appeal within 24 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 21 rounds or fewer",
+     "how": "Finish in 21 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 21
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 21 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 5+ animals",
+     "how": "House 5+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 5+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.429,
+    "dec": 65.2,
+    "decWin": 63.6,
+    "decLoss": 66.9,
+    "rounds": 23,
+    "minWin": 22.2,
+    "minLoss": 23.3,
+    "tries": 1.93,
+    "minutes": 44.1
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s28",
+   "act": 4,
+   "title": "Four Continents",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "sorrel",
+     "text": "Africa, Asia, the Americas, Oceania, Europe. A great zoo has most of them."
+    },
+    {
+     "who": "guide",
+     "text": "Animals carry their home continent. Gather many."
+    },
+    {
+     "who": "sorrel",
+     "text": "Partner zoos count too."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sorrel",
+     "text": "A little of everything. That is Wildhaven."
+    },
+    {
+     "who": "guide",
+     "text": "The map shrinks when the world visits."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Welcome animals from 4 continents and have 7 animals within 36 rounds",
+    "tpl": "Welcome animals from 4 continents and have {n} animals within 36 rounds",
+    "tests": [
+     {
+      "m": "conts",
+      "op": ">=",
+      "v": 4
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 7
+     }
+    ],
+    "lim": 36,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 2,
+     "hi": 16
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Welcome animals from 4 continents and have 7 animals",
+     "want": "Welcome animals from 4 continents and have 7 animals within 36 rounds",
+     "how": "Welcome animals from 4 continents and have 7 animals within 36 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 32 rounds or fewer",
+     "how": "Finish in 32 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 32
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 32 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 7+ animals",
+     "how": "House 7+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 7
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 7+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.5,
+    "dec": 100,
+    "decWin": 91.6,
+    "decLoss": 108.4,
+    "rounds": 33.6,
+    "minWin": 33.6,
+    "minLoss": 39.5,
+    "tries": 1.93,
+    "minutes": 72.1
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s29",
+   "act": 4,
+   "title": "Donor Night",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "fenn",
+     "text": "A donor night. My friends write cheques for good causes."
+    },
+    {
+     "who": "guide",
+     "text": "Donations and projects raise conservation."
+    },
+    {
+     "who": "quill",
+     "text": "Do not forget: it counts double toward the end."
+    }
+   ],
+   "outro": [
+    {
+     "who": "fenn",
+     "text": "The cheques will clear by morning."
+    },
+    {
+     "who": "guide",
+     "text": "Wild places need your coins."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 16 conservation within 40 rounds",
+    "tpl": "Reach {n} conservation within 40 rounds",
+    "tests": [
+     {
+      "m": "cons",
+      "op": ">=",
+      "v": 16
+     }
+    ],
+    "lim": 40,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 20
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 16 conservation",
+     "want": "Reach 16 conservation within 40 rounds",
+     "how": "Reach 16 conservation within 40 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 37 rounds or fewer",
+     "how": "Finish in 37 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 37
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 37 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 47+ appeal",
+     "how": "Finish with 47+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 47
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 47+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 108.1,
+    "decWin": 106,
+    "decLoss": 110.3,
+    "rounds": 37.9,
+    "minWin": 38.7,
+    "minLoss": 40.4,
+    "tries": 1.93,
+    "minutes": 76.9
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s30",
+   "act": 4,
+   "title": "Ten Points Ahead",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "You like winning. I like winning by a mile."
+    },
+    {
+     "who": "guide",
+     "text": "She is bragging. Win, and win by more than she expects."
+    },
+    {
+     "who": "pip",
+     "text": "A mile is long."
+    }
+   ],
+   "outro": [
+    {
+     "who": "rival",
+     "text": "...A mile. Impressive."
+    },
+    {
+     "who": "guide",
+     "text": "A clear win is a polite win."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "ff": 8,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 4
+    },
+    "edge": 3
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win by 5+ points within 44 rounds",
+    "tpl": "Win by {n}+ points within 44 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     },
+     {
+      "m": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 44,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 40
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win by 5+ points",
+     "want": "Win by 5+ points within 44 rounds",
+     "how": "Win by 5+ points within 44 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 22+ points ahead",
+     "how": "Be 22+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 22
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 22+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 33+ points ahead",
+     "how": "Be 33+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 33
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 33+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.143,
+    "dec": 124.3,
+    "decWin": 121,
+    "decLoss": 127.6,
+    "rounds": 38.8,
+    "minWin": 43.8,
+    "minLoss": 46.2,
+    "tries": 2,
+    "minutes": 88.7
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s31",
+   "act": 4,
+   "title": "Buyout Bid",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "I have a cheque for Wildhaven. Sell, or lose."
+    },
+    {
+     "who": "guide",
+     "text": "She wants the land by the river. Do not sign."
+    },
+    {
+     "who": "pip",
+     "text": "No selling!"
+    }
+   ],
+   "outro": [
+    {
+     "who": "rival",
+     "text": "You are not for sale. Fine. I will beat you instead."
+    },
+    {
+     "who": "guide",
+     "text": "You saved the park. The fight is not over."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "taunt": "Everything has a price. Yours is lower than you think.",
+    "praise": "You wrote the better plan."
+   },
+   "setup": {
+    "map": "C",
+    "rmap": "D",
+    "ff": 8,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 4,
+     "appeal": 2
+    },
+    "edge": 5
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 48 rounds",
+    "tpl": "Win the game within 48 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 48,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 48 rounds",
+     "how": "Win the game within 48 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 20+ points ahead",
+     "how": "Be 20+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 20
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 20+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 40+ points ahead",
+     "how": "Be 40+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 40
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 40+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "owner",
+     "text": "Title: Park Owner"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.643,
+    "p2": 0.357,
+    "p3": 0.143,
+    "dec": 120.1,
+    "decWin": 119.4,
+    "decLoss": 121.2,
+    "rounds": 37.9,
+    "minWin": 43.3,
+    "minLoss": 44.1,
+    "tries": 1.57,
+    "minutes": 68.5
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s32",
+   "act": 5,
+   "title": "Frozen Pipes",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "The pipes burst and the walls fell. Everyone is cold."
+    },
+    {
+     "who": "guide",
+     "text": "Little money, little room. Be sharp."
+    },
+    {
+     "who": "marrow",
+     "text": "Warm animals first."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "We kept everyone warm."
+    },
+    {
+     "who": "marrow",
+     "text": "You did well with so little."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 15,
+    "blocked": 8,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "rubble",
+    "text": "Eight map spaces are blocked and you start with 15 money."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Welcome 7 animals within 40 rounds",
+    "tpl": "Welcome {n} animals within 40 rounds",
+    "tests": [
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 7
+     }
+    ],
+    "lim": 40,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 3,
+     "hi": 16
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Welcome 7 animals",
+     "want": "Welcome 7 animals within 40 rounds",
+     "how": "Welcome 7 animals within 40 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 31 rounds or fewer",
+     "how": "Finish in 31 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 31
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 31 rounds or fewer"
+    },
+    {
+     "tpl": "Cover {v}+ map spaces",
+     "want": "Cover 35+ map spaces",
+     "how": "Cover 35+ map spaces",
+     "test": {
+      "m": "cells",
+      "op": ">=",
+      "v": 35
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Cover 35+ map spaces"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.643,
+    "p2": 0.357,
+    "p3": 0.214,
+    "dec": 103.6,
+    "decWin": 95.8,
+    "decLoss": 117.6,
+    "rounds": 34.7,
+    "minWin": 35,
+    "minLoss": 42.9,
+    "tries": 1.57,
+    "minutes": 59.7
+   },
+   "s3metric": "cells"
+  },
+  {
+   "id": "s33",
+   "act": 5,
+   "title": "Long Shadows",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "marrow",
+     "text": "The marsh needs us again. No rival this time, only the clock."
+    },
+    {
+     "who": "guide",
+     "text": "Support conservation projects before the evening comes."
+    },
+    {
+     "who": "pip",
+     "text": "The shadows are long."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "The wild things have a chance."
+    },
+    {
+     "who": "guide",
+     "text": "Quiet work, loud result."
+    }
+   ],
+   "opponent": {
+    "name": "The inspector",
+    "cast": "quill",
+    "aiLevel": "easy",
+    "personality": "Silent. Watches the gate."
+   },
+   "setup": {
+    "np": 1,
+    "map": "B",
+    "solo": "normal",
+    "helpers": 1,
+    "x": 1
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "solo",
+    "text": "Solo scenario: no rival."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Support 3 conservation projects within 26 rounds",
+    "tpl": "Support {n} conservation projects within 26 rounds",
+    "tests": [
+     {
+      "m": "supports",
+      "op": ">=",
+      "v": 3
+     }
+    ],
+    "lim": 26,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 6
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Support 3 conservation projects",
+     "want": "Support 3 conservation projects within 26 rounds",
+     "how": "Support 3 conservation projects within 26 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 23 rounds or fewer",
+     "how": "Finish in 23 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 23
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 23 rounds or fewer"
+    },
+    {
+     "tpl": "Reach {v}+ conservation",
+     "want": "Reach 13+ conservation",
+     "how": "Reach 13+ conservation",
+     "test": {
+      "m": "cons",
+      "op": ">=",
+      "v": 13
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Reach 13+ conservation"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.429,
+    "p3": 0.214,
+    "dec": 75.9,
+    "decWin": 72.9,
+    "decLoss": 80,
+    "rounds": 23.6,
+    "minWin": 25.3,
+    "minLoss": 27.7,
+    "tries": 1.71,
+    "minutes": 44
+   },
+   "s3metric": "cons"
+  },
+  {
+   "id": "s34",
+   "act": 5,
+   "title": "Sponsors' Ball",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "fenn",
+     "text": "The Sponsors Ball. Everyone brings a pocket of coins."
+    },
+    {
+     "who": "guide",
+     "text": "Sponsor cards can pay, score or carry animals."
+    },
+    {
+     "who": "fenn",
+     "text": "Dance with the right partner."
+    }
+   ],
+   "outro": [
+    {
+     "who": "fenn",
+     "text": "The band played all night."
+    },
+    {
+     "who": "guide",
+     "text": "Sponsors are friends who pay."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 25,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "sponsor": true,
+      "n": 3,
+      "maxLvl": 4
+     }
+    ],
+    "slots": [
+     "cards",
+     "assoc",
+     "animals",
+     "build",
+     "sponsors"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three sponsors wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Play 4 sponsors within 40 rounds",
+    "tpl": "Play {n} sponsors within 40 rounds",
+    "tests": [
+     {
+      "m": "sponsors",
+      "op": ">=",
+      "v": 4
+     }
+    ],
+    "lim": 40,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 10
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Play 4 sponsors",
+     "want": "Play 4 sponsors within 40 rounds",
+     "how": "Play 4 sponsors within 40 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 33 rounds or fewer",
+     "how": "Finish in 33 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 33
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 33 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 12+ money",
+     "how": "Finish with 12+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 12
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 12+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.357,
+    "p2": 0.214,
+    "p3": 0.143,
+    "dec": 105.8,
+    "decWin": 88.2,
+    "decLoss": 115.6,
+    "rounds": 37.1,
+    "minWin": 32.5,
+    "minLoss": 42.2,
+    "tries": 2.5,
+    "minutes": 98.5
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s35",
+   "act": 5,
+   "title": "Great Apes",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "marrow",
+     "text": "The apes are clever. They open every door."
+    },
+    {
+     "who": "pip",
+     "text": "One took my hat."
+    },
+    {
+     "who": "guide",
+     "text": "House primates. They are worth a lot."
+    }
+   ],
+   "outro": [
+    {
+     "who": "marrow",
+     "text": "They like their new home."
+    },
+    {
+     "who": "pip",
+     "text": "The hat is gone for good."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 30,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "cat": "prim",
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three primates wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "House 2 primates within 40 rounds",
+    "tpl": "House {n} primates within 40 rounds",
+    "tests": [
+     {
+      "m": "prim",
+      "op": ">=",
+      "v": 2
+     }
+    ],
+    "lim": 40,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 2,
+     "hi": 14
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 2 primates",
+     "want": "House 2 primates within 40 rounds",
+     "how": "House 2 primates within 40 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 10 rounds or fewer",
+     "how": "Finish in 10 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 10
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 10 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 21+ appeal",
+     "how": "Finish with 21+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 21
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 21+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 83.1,
+    "decWin": 50.4,
+    "decLoss": 115.7,
+    "rounds": 28.2,
+    "minWin": 18.9,
+    "minLoss": 42.2,
+    "tries": 2,
+    "minutes": 64.2
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s36",
+   "act": 5,
+   "title": "Race to the Top",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "Beat the break track. Can your little zoo keep up?"
+    },
+    {
+     "who": "guide",
+     "text": "A race against the break track. Do not lag."
+    },
+    {
+     "who": "quill",
+     "text": "Be quick but be sound."
+    }
+   ],
+   "outro": [
+    {
+     "who": "quill",
+     "text": "A new record for the association."
+    },
+    {
+     "who": "rival",
+     "text": "Luck. Pure luck."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 63 appeal before break 7 within 52 rounds",
+    "tpl": "Reach {n} appeal before break 7 within 52 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 63
+     },
+     {
+      "m": "breaks",
+      "op": "<=",
+      "v": 6
+     }
+    ],
+    "lim": 52,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 20,
+     "hi": 100
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 63 appeal before break 7",
+     "want": "Reach 63 appeal before break 7 within 52 rounds",
+     "how": "Reach 63 appeal before break 7 within 52 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 37 rounds or fewer",
+     "how": "Finish in 37 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 37
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 37 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ money",
+     "want": "Finish with 25+ money",
+     "how": "Finish with 25+ money",
+     "test": {
+      "m": "money",
+      "op": ">=",
+      "v": 25
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 25+ money"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 121.4,
+    "decWin": 117.3,
+    "decLoss": 125.4,
+    "rounds": 39.4,
+    "minWin": 42.7,
+    "minLoss": 45.5,
+    "tries": 1.86,
+    "minutes": 80.7
+   },
+   "s3metric": "money"
+  },
+  {
+   "id": "s37",
+   "act": 5,
+   "title": "Open Range",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "sorrel",
+     "text": "Big animals need big land. Map D has plenty."
+    },
+    {
+     "who": "guide",
+     "text": "Large animals have size 4 or 5. They score and they pay."
+    },
+    {
+     "who": "marrow",
+     "text": "They also eat a lot."
+    }
+   ],
+   "outro": [
+    {
+     "who": "sorrel",
+     "text": "Giants on the plain."
+    },
+    {
+     "who": "marrow",
+     "text": "Mind the budget. Hay is not cheap."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "House 3 large animals within 44 rounds",
+    "tpl": "House {n} large animals within 44 rounds",
+    "tests": [
+     {
+      "m": "large",
+      "op": ">=",
+      "v": 3
+     }
+    ],
+    "lim": 44,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "House 3 large animals",
+     "want": "House 3 large animals within 44 rounds",
+     "how": "House 3 large animals within 44 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 35 rounds or fewer",
+     "how": "Finish in 35 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 35
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 35 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 62+ appeal",
+     "how": "Finish with 62+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 62
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 62+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.429,
+    "p2": 0.286,
+    "p3": 0.143,
+    "dec": 118.7,
+    "decWin": 100.8,
+    "decLoss": 132.1,
+    "rounds": 37.9,
+    "minWin": 36.8,
+    "minLoss": 47.9,
+    "tries": 2.71,
+    "minutes": 113.1
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s38",
+   "act": 5,
+   "title": "Blizzard Cup",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "ferris",
+     "text": "Blizzard Cup. Three zoos, one cup."
+    },
+    {
+     "who": "rival",
+     "text": "Winter is my season."
+    },
+    {
+     "who": "guide",
+     "text": "Wildhaven is warmer than it looks. Win it."
+    }
+   ],
+   "outro": [
+    {
+     "who": "ferris",
+     "text": "Juniper threw her glove. Twice."
+    },
+    {
+     "who": "guide",
+     "text": "You stood in the snow and won."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper and Ferris",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "names": [
+     "Juniper",
+     "Ferris"
+    ],
+    "taunt": "You cannot out-wait me. I have more everything.",
+    "praise": "You deserved the cup."
+   },
+   "setup": {
+    "np": 3,
+    "map": "D",
+    "rmap": "A",
+    "ff": 8,
+    "rival": [
+     "normal",
+     "normal"
+    ],
+    "rnames": [
+     "Juniper",
+     "Ferris"
+    ],
+    "rb": {
+     "money": 5
+    },
+    "edge": 0
+   },
+   "ifs": [
+    {
+     "flag": "lab",
+     "v": "a",
+     "setup": {
+      "helpers": 1
+     }
+    },
+    {
+     "flag": "lab",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 52 rounds",
+    "tpl": "Win the game within 52 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 52,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 52 rounds",
+     "how": "Win the game within 52 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 20+ points ahead",
+     "how": "Be 20+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 20
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 20+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 32+ points ahead",
+     "how": "Be 32+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 32
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 32+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "cup",
+     "text": "Title: Cup Holder"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.286,
+    "p3": 0.143,
+    "dec": 121.6,
+    "decWin": 123.9,
+    "decLoss": 118.5,
+    "rounds": 37.7,
+    "minWin": 47.3,
+    "minLoss": 45.6,
+    "tries": 1.5,
+    "minutes": 70.5
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s39",
+   "act": 6,
+   "title": "Full Map",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Every hex has a plan today."
+    },
+    {
+     "who": "guide",
+     "text": "Covering the whole map earns a big appeal bonus. Fill the gaps."
+    },
+    {
+     "who": "marrow",
+     "text": "Leave room for walkways. Humans trip."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "Not a hex wasted."
+    },
+    {
+     "who": "guide",
+     "text": "A full map is a full promise."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "A",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Cover 48 map spaces within 56 rounds",
+    "tpl": "Cover {n} map spaces within 56 rounds",
+    "tests": [
+     {
+      "m": "cells",
+      "op": ">=",
+      "v": 48
+     }
+    ],
+    "lim": 56,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 12,
+     "hi": 55
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Cover 48 map spaces",
+     "want": "Cover 48 map spaces within 56 rounds",
+     "how": "Cover 48 map spaces within 56 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 50 rounds or fewer",
+     "how": "Finish in 50 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 50
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 50 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 56+ appeal",
+     "how": "Finish with 56+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 56
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 56+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.286,
+    "dec": 125.7,
+    "decWin": 121.4,
+    "decLoss": 130,
+    "rounds": 48.4,
+    "minWin": 44.7,
+    "minLoss": 47.5,
+    "tries": 1.64,
+    "minutes": 75.7
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s40",
+   "act": 6,
+   "title": "Conservation Gala",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "fenn",
+     "text": "A gala to honour the wild. Dress warmly."
+    },
+    {
+     "who": "marrow",
+     "text": "Conservation is the score nobody sees until the end."
+    },
+    {
+     "who": "guide",
+     "text": "Support projects and donate wisely."
+    }
+   ],
+   "outro": [
+    {
+     "who": "fenn",
+     "text": "A fine evening. A finer cause."
+    },
+    {
+     "who": "marrow",
+     "text": "Thank you. The wild thanks you too."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "flood",
+     "v": "a",
+     "setup": {
+      "appeal": 4,
+      "x": 1
+     }
+    },
+    {
+     "flag": "flood",
+     "v": "b",
+     "setup": {
+      "money": 10
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 22 conservation within 56 rounds",
+    "tpl": "Reach {n} conservation within 56 rounds",
+    "tests": [
+     {
+      "m": "cons",
+      "op": ">=",
+      "v": 22
+     }
+    ],
+    "lim": 56,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 3,
+     "hi": 25
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 22 conservation",
+     "want": "Reach 22 conservation within 56 rounds",
+     "how": "Reach 22 conservation within 56 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 49 rounds or fewer",
+     "how": "Finish in 49 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 49
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 49 rounds or fewer"
+    },
+    {
+     "tpl": "Finish with {v}+ appeal",
+     "want": "Finish with 63+ appeal",
+     "how": "Finish with 63+ appeal",
+     "test": {
+      "m": "appeal",
+      "op": ">=",
+      "v": 63
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Finish with 63+ appeal"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 132.3,
+    "decWin": 139.3,
+    "decLoss": 125.3,
+    "rounds": 46.9,
+    "minWin": 50.6,
+    "minLoss": 45.8,
+    "tries": 1.79,
+    "minutes": 86
+   },
+   "s3metric": "appeal"
+  },
+  {
+   "id": "s41",
+   "act": 6,
+   "title": "Splash Season",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Splash! The otters are back."
+    },
+    {
+     "who": "guide",
+     "text": "Water icons come from animals and sponsors. Gather them."
+    },
+    {
+     "who": "marrow",
+     "text": "Some animals need water beside their home."
+    }
+   ],
+   "outro": [
+    {
+     "who": "pip",
+     "text": "I am wet. Happy, but wet."
+    },
+    {
+     "who": "marrow",
+     "text": "Clean water, clean zoo."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 30,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "minWater": 1,
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "offer",
+     "v": "a",
+     "setup": {
+      "appeal": 3
+     }
+    },
+    {
+     "flag": "offer",
+     "v": "b",
+     "setup": {
+      "money": 8,
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three animals that need water wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Gather 5 water icons within 48 rounds",
+    "tpl": "Gather {n} water icons within 48 rounds",
+    "tests": [
+     {
+      "m": "water",
+      "op": ">=",
+      "v": 5
+     }
+    ],
+    "lim": 48,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 24
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Gather 5 water icons",
+     "want": "Gather 5 water icons within 48 rounds",
+     "how": "Gather 5 water icons within 48 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 23 rounds or fewer",
+     "how": "Finish in 23 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 23
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 23 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 5+ animals",
+     "how": "House 5+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 5+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.357,
+    "p2": 0.214,
+    "p3": 0.286,
+    "dec": 109.3,
+    "decWin": 76.2,
+    "decLoss": 127.7,
+    "rounds": 39.6,
+    "minWin": 28.2,
+    "minLoss": 46.7,
+    "tries": 3.21,
+    "minutes": 129.5
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s42",
+   "act": 6,
+   "title": "Cliff Days",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "sorrel",
+     "text": "Cliffs, caves and climbers. A rock garden!"
+    },
+    {
+     "who": "guide",
+     "text": "Rock icons come from animals and sponsors. Gather them."
+    },
+    {
+     "who": "pip",
+     "text": "Can I climb it?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "sorrel",
+     "text": "The goats are home."
+    },
+    {
+     "who": "pip",
+     "text": "I did climb it. Briefly."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "C",
+    "money": 30,
+    "rival": [
+     "normal"
+    ],
+    "hand": [
+     {
+      "n": 3,
+      "minRock": 1,
+      "maxCost": 9
+     }
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "offer",
+     "v": "a",
+     "setup": {
+      "appeal": 3
+     }
+    },
+    {
+     "flag": "offer",
+     "v": "b",
+     "setup": {
+      "money": 8,
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": {
+    "id": "promised",
+    "text": "Three animals that need rock wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Gather 3 rock icons within 48 rounds",
+    "tpl": "Gather {n} rock icons within 48 rounds",
+    "tests": [
+     {
+      "m": "rock",
+      "op": ">=",
+      "v": 3
+     }
+    ],
+    "lim": 48,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 1,
+     "hi": 24
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Gather 3 rock icons",
+     "want": "Gather 3 rock icons within 48 rounds",
+     "how": "Gather 3 rock icons within 48 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 27 rounds or fewer",
+     "how": "Finish in 27 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 27
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 27 rounds or fewer"
+    },
+    {
+     "tpl": "House {v}+ animals",
+     "want": "House 5+ animals",
+     "how": "House 5+ animals",
+     "test": {
+      "m": "animals",
+      "op": ">=",
+      "v": 5
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "House 5+ animals"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.357,
+    "p3": 0.286,
+    "dec": 88.6,
+    "decWin": 63.6,
+    "decLoss": 122,
+    "rounds": 31.4,
+    "minWin": 23.7,
+    "minLoss": 44.5,
+    "tries": 1.71,
+    "minutes": 58.5
+   },
+   "s3metric": "animals"
+  },
+  {
+   "id": "s43",
+   "act": 6,
+   "title": "Crestmoor's Last Offer",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "A last offer: merge our zoos or watch me take your best animals."
+    },
+    {
+     "who": "ferris",
+     "text": "She means it."
+    },
+    {
+     "who": "guide",
+     "text": "Win clearly. Then she has nothing to offer."
+    }
+   ],
+   "outro": [
+    {
+     "who": "rival",
+     "text": "Fine. No merger. We play for the park itself."
+    },
+    {
+     "who": "guide",
+     "text": "One scenario left, and it is the big one."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "D",
+    "rmap": "C",
+    "ff": 8,
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 4,
+     "appeal": 1
+    },
+    "edge": 5
+   },
+   "ifs": [
+    {
+     "flag": "offer",
+     "v": "a",
+     "setup": {
+      "appeal": 3
+     }
+    },
+    {
+     "flag": "offer",
+     "v": "b",
+     "setup": {
+      "money": 8,
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Win by 15+ points within 52 rounds",
+    "tpl": "Win by {n}+ points within 52 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     },
+     {
+      "m": "margin",
+      "op": ">=",
+      "v": 15
+     }
+    ],
+    "lim": 52,
+    "tune": {
+     "kind": "n",
+     "i": 1,
+     "lo": 1,
+     "hi": 40
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win by 15+ points",
+     "want": "Win by 15+ points within 52 rounds",
+     "how": "Win by 15+ points within 52 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 24+ points ahead",
+     "how": "Be 24+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 24
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 24+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 32+ points ahead",
+     "how": "Be 32+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 32
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 32+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.357,
+    "p3": 0.143,
+    "dec": 115.6,
+    "decWin": 113,
+    "decLoss": 118.3,
+    "rounds": 36,
+    "minWin": 41,
+    "minLoss": 42.9,
+    "tries": 1.71,
+    "minutes": 72
+   },
+   "s3metric": "margin"
+  },
+  {
+   "id": "s44",
+   "act": 6,
+   "title": "Open Day",
+   "boss": false,
+   "feat": null,
+   "intro": [
+    {
+     "who": "pip",
+     "text": "Open Day! Everyone is here. Even Doctor Marrow smiled."
+    },
+    {
+     "who": "guide",
+     "text": "A long game. Build, fill, support and plan."
+    },
+    {
+     "who": "quill",
+     "text": "The association is watching."
+    }
+   ],
+   "outro": [
+    {
+     "who": "quill",
+     "text": "Wildhaven is now a name."
+    },
+    {
+     "who": "guide",
+     "text": "You built something real."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late."
+   },
+   "setup": {
+    "map": "B",
+    "money": 30,
+    "rival": [
+     "normal"
+    ]
+   },
+   "ifs": [
+    {
+     "flag": "offer",
+     "v": "a",
+     "setup": {
+      "appeal": 3
+     }
+    },
+    {
+     "flag": "offer",
+     "v": "b",
+     "setup": {
+      "money": 8,
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "text": "Reach 56 appeal within 63 rounds",
+    "tpl": "Reach {n} appeal within 63 rounds",
+    "tests": [
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 56
+     }
+    ],
+    "lim": 63,
+    "tune": {
+     "kind": "n",
+     "i": 0,
+     "lo": 30,
+     "hi": 112
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Reach 56 appeal",
+     "want": "Reach 56 appeal within 63 rounds",
+     "how": "Reach 56 appeal within 63 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Finish in {v} rounds or fewer",
+     "want": "Finish in 44 rounds or fewer",
+     "how": "Finish in 44 rounds or fewer",
+     "test": {
+      "m": "rounds",
+      "op": "<=",
+      "v": 44
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "min"
+     },
+     "text": "Finish in 44 rounds or fewer"
+    },
+    {
+     "tpl": "Reach {v}+ conservation",
+     "want": "Reach 18+ conservation",
+     "how": "Reach 18+ conservation",
+     "test": {
+      "m": "cons",
+      "op": ">=",
+      "v": 18
+     },
+     "tune": {
+      "q": 0.3,
+      "dir": "max"
+     },
+     "text": "Reach 18+ conservation"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [],
+   "bal": {
+    "n": 14,
+    "p": 0.5,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 134.8,
+    "decWin": 129.4,
+    "decLoss": 140.1,
+    "rounds": 45.4,
+    "minWin": 47.1,
+    "minLoss": 50.8,
+    "tries": 2,
+    "minutes": 99.2
+   },
+   "s3metric": "cons"
+  },
+  {
+   "id": "s45",
+   "act": 6,
+   "title": "Juniper's Zoo",
+   "boss": true,
+   "feat": null,
+   "intro": [
+    {
+     "who": "rival",
+     "text": "No head starts, no loans, no tricks. A full game of zoo."
+    },
+    {
+     "who": "guide",
+     "text": "This is it. Everything you learned is yours."
+    },
+    {
+     "who": "pip",
+     "text": "Go, Director!"
+    }
+   ],
+   "outro": [
+    {
+     "who": "rival",
+     "text": "You are a better director than I am. I will say it once."
+    },
+    {
+     "who": "guide",
+     "text": "Wildhaven is yours. Wild and free."
+    }
+   ],
+   "opponent": {
+    "name": "Juniper",
+    "cast": "rival",
+    "aiLevel": "normal",
+    "personality": "Ambitious and proud. Builds fast, plans late.",
+    "taunt": "I wrote the book. You only read it.",
+    "praise": "The best zoo wins, and today it is yours."
+   },
+   "setup": {
+    "map": "A",
+    "rmap": "D",
+    "rival": [
+     "normal"
+    ],
+    "rb": {
+     "money": 10,
+     "appeal": 4
+    },
+    "ff": 8,
+    "edge": 2
+   },
+   "ifs": [
+    {
+     "flag": "offer",
+     "v": "a",
+     "setup": {
+      "appeal": 3
+     }
+    },
+    {
+     "flag": "offer",
+     "v": "b",
+     "setup": {
+      "money": 8,
+      "rb": {
+       "appeal": 3
+      }
+     }
+    }
+   ],
+   "twist": {
+    "id": "headstart",
+    "text": "Boss rule: the rival starts with a head start."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Win the game within 63 rounds",
+    "tpl": "Win the game within 63 rounds",
+    "tests": [
+     {
+      "m": "won",
+      "op": ">=",
+      "v": 1
+     }
+    ],
+    "lim": 63,
+    "tune": {
+     "kind": "edge",
+     "lo": -6,
+     "hi": 8
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "want": "Win the game within 63 rounds",
+     "how": "Win the game within 63 rounds",
+     "test": {
+      "m": "won",
+      "op": ">=",
+      "v": 0
+     }
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 12+ points ahead",
+     "how": "Be 12+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 12
+     },
+     "tune": {
+      "q": 0.5,
+      "dir": "max"
+     },
+     "text": "Be 12+ points ahead"
+    },
+    {
+     "tpl": "Be {v}+ points ahead",
+     "want": "Be 14+ points ahead",
+     "how": "Be 14+ points ahead",
+     "test": {
+      "m": "margin",
+      "op": ">=",
+      "v": 14
+     },
+     "tune": {
+      "q": 0.2,
+      "dir": "max"
+     },
+     "text": "Be 14+ points ahead"
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "rival": "easy",
+    "setup": {
+     "edge": 2,
+     "lim": 4
+    },
+    "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
+    "maxStars": 2
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "champ",
+     "text": "Title: Wildhaven Champion"
+    }
+   ],
+   "bal": {
+    "n": 14,
+    "p": 0.571,
+    "p2": 0.286,
+    "p3": 0.214,
+    "dec": 122.1,
+    "decWin": 130.4,
+    "decLoss": 111.2,
+    "rounds": 38.7,
+    "minWin": 47.1,
+    "minLoss": 40.5,
+    "tries": 2.14,
+    "minutes": 93.6
+   },
+   "s3metric": "margin"
+  }
+ ]
+}

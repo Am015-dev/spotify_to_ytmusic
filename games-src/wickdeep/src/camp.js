@@ -79,9 +79,18 @@
       if (g.WDS) out.unlocked = out.unlocked.concat(g.WDS.openPaths(c));   // branch paths opened by earlier choices
       ((sc.reward && sc.reward.items) || []).forEach(function (it) { if (c.shop.indexOf(it) < 0) { c.shop.push(it); out.shop.push(it); } });
     }
+    var f = C.starFlags(done), n = f.filter(Boolean).length; c.stars = c.stars || {}; out.prevStars = c.stars[scId] || 0; out.got = f; out.stars = n; if (n > out.prevStars) c.stars[scId] = n;
     c.history.push({ sc: scId, won: done.won, round: done.round });
     return out;
   };
+  // stars per scenario (best kept): won, no hero exhausted, every hero met their secret goal. Shown on the result card and the briefing.
+  C.STARS = [{ text: 'Won', how: 'Complete the scenario goal' }, { text: 'No hero exhausted', how: 'Win with every hero still standing' }, { text: 'All secret goals', how: 'Win and every hero finishes their secret goal' }];
+  C.starFlags = function (done) {
+    var won = !!(done && done.won), res = (done && done.res) || [];
+    var goals = res.length > 0 && res.every(function (r) { var gl = r.goal && D.GOAL_BY[r.goal]; return !!(gl && gl.test(r)); });
+    return [won, won && res.length > 0 && res.every(function (r) { return !r.exh; }), won && goals];
+  };
+  C.nextScen = function (c) { var a = C.available(c).map(Number).sort(function (x, y) { return x - y; }); return a.length ? a[0] : null; };
   C.finished = function (c) { return !!c.done[g.WDS ? g.WDS.FINAL : 21]; };
   g.WDC = C;
 })(typeof window !== 'undefined' ? window : globalThis);

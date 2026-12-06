@@ -45,11 +45,18 @@ GAMES = {
     "wildmark":         ("wildmark",             "python3 build.py", "wildmark.html"),
     "vinegrave":        ("vinegrave",            "python3 build.py", "vinegrave.html"),
     "gloamwar":         ("gloamwar",             "python3 build.py", "gloamwar.html"),
+    "wildhaven": ("wildhaven", "python3 build.py", "wildhaven.html"),
+    "eternal-decks":    ("eternal-decks",        "python3 build.py", "eternal-decks.html"),
+    "onyx-atelier":     ("onyx-atelier",         "python3 build.py", "onyx-atelier.html"),
+    "wickdeep":         ("wickdeep",             "python3 build.py", "wickdeep.html"),
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
 SWEEPS = {
+    "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
     "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js"]),
+    "onyx-atelier":     ("onyx-atelier",        ["rules-test.js", "story-test.js"]),
+    "wickdeep":         ("wickdeep",            ["rules-test.js"]),
     "cauldron-fair":    ("cauldron-fair",       ["sweep.js", "rotate-test.js"]),
     "crown-city-smash": ("kot",                 ["rules-test.js", "sweep.js"]),
     "doorkick-dungeon": ("munch",               ["sweep.js"]),
@@ -72,6 +79,7 @@ SWEEPS = {
     "tidewake":         ("tidewake/game",       ["sweep.js"]),
     "twin-thrones":     ("twin-thrones",        ["rules-test.js", "endline-test.js"]),
     "vale-of-banners":  ("vale-of-banners",     ["rules-test.js"]),
+    "wildhaven":        ("wildhaven",           ["logic-test.js"]),
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
 }

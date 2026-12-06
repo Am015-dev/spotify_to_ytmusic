@@ -6,8 +6,9 @@ var TYPE_NAME = { C: 'Character', A: 'Army', M: 'Muster' };
 var TYPE_ICON = { C: 'char', A: 'army', M: 'muster' };
 function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel (the type stamp), event text, combat half with its initiative
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
-  return '<div class="card face' + (g ? ' g' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
-    '<div class="ct">' + c.n + '</div><div class="cart" aria-hidden="true">' + ico(TYPE_ICON[c.type], g ? '#6e130d' : '#3b2c1e', 54) + '</div><div class="eff">' + c.text + '</div>' +
+  var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
+  return '<div class="card face' + (g ? ' g' : '') + (c.tab ? ' cstay' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
+    '<div class="ct">' + c.n + '</div><div class="cart"' + art + ' aria-hidden="true"><span class="cglyph">' + ico(TYPE_ICON[c.type], g ? '#f6e3d3' : '#1f1812', 16) + '</span></div><div class="eff">' + c.text + '</div>' +
     '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
 function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }
@@ -36,15 +37,15 @@ function openNations() {
   var body = '<p>Each nation moves down to <b>At War</b>. Only nations at war can attack and muster with dice. Sleeping Dawn nations stop one step short until something wakes them: an attack, an invasion, a hero or the Company.</p><div class="pol">';
   ['3 steps', '2 steps', '1 step', 'At War'].forEach(function (l) { body += '<div class="lab">' + l + '</div>'; });
   [3, 2, 1, 0].forEach(function (s) { body += '<div class="box' + (s === 0 ? ' war' : '') + '">' + NAT_ORDER.filter(function (n) { return G.pol[n].s === s; }).map(natTok).join('') + '</div>'; });
-  body += '</div><h2 style="font-size:1.1rem">Reserves</h2><p style="font-size:.95rem">' + NAT_ORDER.map(function (n) { var r = G.R[n]; return '<b>' + NATIONS[n].short + '</b> ' + r[0] + ' regular, ' + r[1] + ' elite' + (r[2] ? ', ' + r[2] + (n === 'pt' ? ' Gloamrider' : ' leader') : ''); }).join(' · ') + '</p>';
+  body += '</div><h2 style="font-size:1.1rem">Reserves</h2><p style="font-size:.95rem">' + NAT_ORDER.map(function (n) { var r = G.R[n]; return '<b>' + NATIONS[n].short + '</b> ' + r[0] + ' footman, ' + r[1] + ' knight' + (r[2] ? ', ' + r[2] + (n === 'pt' ? ' Shade Rider' : ' captain') : ''); }).join(' · ') + '</p>';
   body += '<p style="font-size:.9rem;color:var(--ink2)">Dawn losses are gone for good. Gloam losses return to its reserves.</p>';
   openSheet('nations', { title: 'Nations', body: body });
 }
 function tileHtml(t) { var cls = 'tile' + (t.r ? ' r' : '') + (t.sp ? (HUNT_SPECIAL[t.sp].side === 'D' ? ' d' : ' sp') : ''); var face = t.v === 'eye' ? ico('eye', '#9a2117', 20) : t.v === 'die' ? 'd6' : t.v; return '<span class="' + cls + '" title="' + tileName(t) + '">' + face + '</span>'; }
 function openCompany() { try { if (window.TUT && TUT.on) TUT.act({ what: 'taint' }); } catch (e) { }
   var F = G.F, me = UI.side, g = guideOf(G), body = '';
-  body += '<p>The Company carries the Hollow Crown. Walk it to the Kiln of Kaldur: reach a gate (Blackgate or Wraithpass), then take 5 steps on the Ashen Road. <b>12 taint</b> and the Gloam wins.</p>';
-  body += '<div class="ctype" style="font-size:.9rem;text-transform:uppercase;letter-spacing:.06em">Taint</div><div class="track">'; for (var i = 0; i <= 12; i++) body += '<span class="' + (i === F.taint ? 'on' : i === 12 ? 'end' : '') + '">' + i + '</span>'; body += '</div>';
+  body += '<p>The Company carries the Hollow Crown. Walk it to the Kiln of Kaldur: reach a gate (Blackgate or Wraithpass), then take 5 steps on the Ashen Road. <b>12 danger</b> and the Gloam wins.</p>';
+  body += '<div class="ctype" style="font-size:.9rem;text-transform:uppercase;letter-spacing:.06em">Danger</div><div class="track">'; for (var i = 0; i <= 12; i++) body += '<span class="' + (i === F.taint ? 'on' : i === 12 ? 'end' : '') + '">' + i + '</span>'; body += '</div>';
   body += '<p>' + (F.road >= 0 ? 'On the Ashen Road: step <b>' + F.road + ' of 5</b>.' : 'Last seen at <b>' + rn(F.loc) + '</b>, ' + gateDist(F.loc) + ' regions from a gate. Moved <b>' + F.prog + '</b> unseen.') + ' The Company is <b>' + (F.hid ? 'hidden' : 'revealed: hide it before it moves') + '</b>.</p>';
   body += '<div class="comp">'; COMPANIONS.concat(['wretch']).forEach(function (c) { var l = G.C[c]; if (c === 'wretch' && l !== 'F') return; body += '<div class="cmp' + (c === g ? ' guide' : '') + (l === 'dead' ? ' dead' : '') + '">' + ico(CHARS[c].icon, '#1f1812', 22) + '<div><b style="font-family:var(--fell);font-weight:400">' + CHARS[c].short + '</b><br><small>' + (l === 'F' ? (c === g ? 'guide · ' : '') + 'level ' + CHARS[c].lv : l === 'dead' ? 'fallen' : rn(l)) + '</small></div></div>'; }); body += '</div>';
   if (g && CHARS[g].guide) body += '<p><b>Guide ' + CHARS[g].short + ':</b> ' + CHARS[g].guide + '</p>';
@@ -61,11 +62,11 @@ function openVP(side) { try { if (window.TUT && TUT.on) TUT.act({ what: 'vp' });
   body += '<p>' + lst.map(function (r) { return (G.ctl[r.id] === side ? '<b style="color:var(--red)">✓ ' : '') + r.n + ' (' + VP[r.set] + ')' + (G.ctl[r.id] === side ? '</b>' : ''); }).join(' · ') + '</p>';
   openSheet('vp', { title: (side === 'D' ? 'Dawn' : 'Gloam') + ' points to win', body: body });
 }
-function armyText(a) { if (!a) return ''; return natsIn(a).map(function (n) { var x = a[n]; return NATIONS[n].short + ': ' + [x[0] ? x[0] + ' regular' : '', x[1] ? x[1] + ' elite' : '', x[2] ? x[2] + (n === 'pt' ? ' Gloamrider' : ' leader') : ''].filter(Boolean).join(', '); }).join('<br>'); }
+function armyText(a) { if (!a) return ''; return natsIn(a).map(function (n) { var x = a[n]; return NATIONS[n].short + ': ' + [x[0] ? x[0] + ' footman' : '', x[1] ? x[1] + ' knight' : '', x[2] ? x[2] + (n === 'pt' ? ' Shade Rider' : ' captain') : ''].filter(Boolean).join(', '); }).join('<br>'); }
 var WHAT = {
   t: ['Army', 'A round token: the number is its troops. It moves and attacks with an Army die.'],
   'in': ['Besieged garrison', 'Troops shut inside their stronghold walls. Attackers need a siege to get in.'],
-  co: ['The Company', 'Carries the Hollow Crown. Walk it to the Kiln to win; the Hunt adds taint.'],
+  co: ['The Company', 'Carries the Hollow Crown. Walk it to the Kiln to win; the Hunt adds danger.'],
   s: ['Settlement', 'Its plate colour shows who holds it. Strongholds give 2 points, cities 1.'],
   r: ['Region', 'One space of the map. Armies move one region per step.'] };
 function regionInfo(rid, kind, extra, hint) {
@@ -78,14 +79,21 @@ function regionInfo(rid, kind, extra, hint) {
   regionCard(rid, r.n, body);
 }
 function charInfo(c) { var d = CHARS[c]; openSheet('char', { title: d.n, body: '<p class="what">' + (d.side === 'G' ? 'Minion (dark shield): a Gloam champion. Each one gives the Gloam +1 action die.' : 'Hero (light shield): a Dawn champion. Leads armies and protects the Company.') + '</p><p>Level ' + (d.lv > 50 ? 'flies' : d.lv) + ' · leadership ' + d.ld + '</p>' + (d.guide ? '<p><b>As guide:</b> ' + d.guide + '</p>' : '') + (d.out ? '<p><b>On the map:</b> ' + d.out + '</p>' : '') }); }
+function glossary() {   // every nation with its emblem and one line, then the words the game uses (all from names.js)
+  var N = NAMES, row = function (k) { var x = N.nations[k], c = NATIONS[k]; return '<li class="gl-n"><i class="gl-e" style="background:' + c.col + '">' + ico(x.emblem, '#fff', 22) + '</i><div><b>' + x.n + '</b> <small>' + (c.side === 'D' ? 'Dawn' : 'Gloam') + '</small><p>' + x.line + '</p></div></li>'; };
+  var u = N.units, d = N.dice;
+  openSheet('glossary', { title: 'Glossary', body: '<h3>Dawn nations</h3><ul class="gl">' + NAT_ORDER.filter(function (k) { return NATIONS[k].side === 'D'; }).map(row).join('') + '</ul><h3>Gloam nations</h3><ul class="gl">' + NAT_ORDER.filter(function (k) { return NATIONS[k].side === 'G'; }).map(row).join('') + '</ul>'
+    + '<h3>Words</h3><ul class="gl gw"><li><b>' + u.regular + '</b> take 1 hit. <b>' + u.elite + '</b> take 2. A <b>' + u.leader + '</b> lets an army re-roll misses; the Throne\'s captains are <b>' + u.riders + '</b>.</li><li><b>' + u.char + '</b>: heroes and dark champions; each one brings one more die.</li>'
+    + '<li><b>Dice</b>: ' + Object.keys(d).map(function (f) { return d[f]; }).join(', ') + '.</li><li><b>' + N.tracks.road + '</b>: the lantern\'s walk to the Kiln. <b>' + N.tracks.taint + '</b>: 12 and the lantern is lost.</li></ul>' });
+}
 // ---------------------------------------------------------------- menu + rules
 function menuInit() {
   try {
     GX.init({ key: 'gw' });
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
-      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); },
+      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Glossary', function () { glossary(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
+      sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Gloamwar', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });
     if (GX.aiDelay && !UI.fast) AIDELAY = GX.aiDelay(700);
@@ -94,22 +102,22 @@ function menuInit() {
 }
 function rp(t) { return '<div class="rpic" style="display:flex;gap:6px;align-items:center;justify-content:center;font-family:var(--fell)">' + t + '</div>'; }
 var RULES = [
-  { phase: ['act', 'company', 'hunt'], title: 'How to win', text: 'Dawn League: unmake the Hollow Crown in the Kiln, or hold 4 points of Gloam cities and strongholds. The Gloam: 12 taint on the Bearers, or 10 points of Dawn cities and strongholds.', pic: function () { return rp(ico('lantern', '#9a2117', 34) + ' → ' + ico('volcano', '#6e130d', 34)); } },
+  { phase: ['act', 'company', 'hunt'], title: 'How to win', text: 'Dawn League: unmake the Hollow Crown in the Kiln, or hold 4 points of Gloam cities and strongholds. The Gloam: 12 danger on the Bearers, or 10 points of Dawn cities and strongholds.', pic: function () { return rp(ico('lantern', '#9a2117', 34) + ' → ' + ico('volcano', '#6e130d', 34)); } },
   { phase: 'act', title: 'A turn', text: 'Draw a card from each deck. The Dawn may declare the Company. The Gloam sends dice to the Hunt. Both roll. Then you take turns using one die each, Dawn first.', pic: function () { return rp(ico('char', '#1f1812', 30) + ico('army', '#1f1812', 30) + ico('muster', '#1f1812', 30) + ico('raven', '#1f1812', 30)); } },
-  { phase: 'act', title: 'Action dice', text: 'Character: move the Company, heroes, Gloamriders, or an army with a leader. Army: move two armies or attack. Muster: stir a nation or raise troops. Event: draw or play any card. Will of the Dawn: any of these. The Gaze goes to the Hunt.', pic: function () { return rp(ico('will', '#1f1812', 30) + ' = any · ' + ico('eye', '#9a2117', 30) + ' = hunt'); } },
-  { phase: ['company', 'act'], title: 'The Company', text: 'Each move is one step, unseen. Then the Gloam rolls its hunt dice: every 6 finds you (easier for each move this turn). A found Company draws a hunt tile: taint, and maybe revealed.', pic: function () { return rp(ico('eye', '#9a2117', 30) + ' 6 = found'); } },
-  { phase: 'damage', title: 'Hunt damage', text: 'Take the taint, or let the guide or a random companion fall: they cut it by their level. A reveal moves the Company up to its steps and it must hide before moving again.', pic: function () { return rp(ico('hood', '#1f1812', 30) + ' level = taint saved'); } },
-  { phase: 'company', title: 'Declaring', text: 'In the Company phase you may place the Company anywhere within its unseen steps. In a Dawn city or stronghold it rests: 1 taint heals and that nation wakes.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' −1 taint'); } },
-  { phase: 'company', title: 'The Ashen Road', text: 'From Blackgate or Wraithpass the Company enters the Ashen Road. No hunt rolls there: each move draws a tile, the Gaze tile counts every hunt die. 5 steps reach the Kiln. Standing still costs 1 taint a turn.', pic: function () { return rp('1 · 2 · 3 · 4 · 5 → ' + ico('volcano', '#6e130d', 30)); } },
+  { phase: 'act', title: 'Action dice', text: 'Character: move the Company, heroes, Shade Riders, or an army with a captain. Army: move two armies or attack. Muster: stir a nation or raise troops. Event: draw or play any card. Will of the Dawn: any of these. Hunt goes to the Hunt.', pic: function () { return rp(ico('will', '#1f1812', 30) + ' = any · ' + ico('eye', '#9a2117', 30) + ' = hunt'); } },
+  { phase: ['company', 'act'], title: 'The Company', text: 'Each move is one step, unseen. Then the Gloam rolls its hunt dice: every 6 finds you (easier for each move this turn). A found Company draws a hunt tile: danger, and maybe revealed.', pic: function () { return rp(ico('eye', '#9a2117', 30) + ' 6 = found'); } },
+  { phase: 'damage', title: 'Hunt damage', text: 'Take the danger, or let the guide or a random companion fall: they cut it by their level. A reveal moves the Company up to its steps and it must hide before moving again.', pic: function () { return rp(ico('hood', '#1f1812', 30) + ' level = danger saved'); } },
+  { phase: 'company', title: 'Declaring', text: 'In the Company phase you may place the Company anywhere within its unseen steps. In a Dawn city or stronghold it rests: 1 danger heals and that nation wakes.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' −1 danger'); } },
+  { phase: 'company', title: 'The Ashen Road', text: 'From Blackgate or Wraithpass the Company enters the Ashen Road. No hunt rolls there: each move draws a tile, the Hunt tile counts every hunt die. 5 steps reach the Kiln. Standing still costs 1 danger a turn.', pic: function () { return rp('1 · 2 · 3 · 4 · 5 → ' + ico('volcano', '#6e130d', 30)); } },
   { phase: 'act', title: 'Nations and war', text: 'Nations step down the political track to At War. Only nations at war attack or muster with dice. Sleeping Dawn nations stop one step short until woken by an attack, invasion, a hero or the Company.', pic: function () { return rp('3 → 2 → 1 → war'); } },
-  { phase: 'battle', title: 'Battle', text: 'Roll one die per unit, up to 5. Hits on 5 or 6. Leaders and heroes re-roll misses, up to 5. Each hit kills a regular or turns an elite into a regular. Cities and forts: the attacker needs 6s in round 1.', pic: function () { return rp('<span class="cd6 hit">5</span><span class="cd6 hit">6</span><span class="cd6">3</span>'); } },
-  { phase: 'battle', title: 'Sieges and cards', text: 'A stronghold\'s defenders may go behind the walls (5 units). Storming the walls needs 6s and lasts one round, unless the attacker spends an elite to press on. Each round both sides may play one card for its battle half.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' 6 to hit'); } },
+  { phase: 'battle', title: 'Battle', text: 'Roll one die per unit, up to 5. Hits on 5 or 6. Captains and heroes re-roll misses, up to 5. Each hit kills a footman or turns an knight into a footman. Cities and forts: the attacker needs 6s in round 1.', pic: function () { return rp('<span class="cd6 hit">5</span><span class="cd6 hit">6</span><span class="cd6">3</span>'); } },
+  { phase: 'battle', title: 'Sieges and cards', text: 'A stronghold\'s defenders may go behind the walls (5 units). Storming the walls needs 6s and lasts one round, unless the attacker spends an knight to press on. Each round both sides may play one card for its battle half.', pic: function () { return rp(ico('strong', '#1f1812', 30) + ' 6 to hit'); } },
   { phase: 'act', title: 'Heroes and minions', text: 'Companions can leave the Company to wake their nations and lead armies. The Gloam brings in Vael, the Wraith-Marshal and the Voice with muster dice; the Dawn can crown Kestrel or kindle Orrin. Each adds an action die.', pic: function () { return rp(ico('crown', '#1f1812', 30) + ico('wraith', '#6e130d', 30)); } },
-  { phase: 'act', title: 'Lamps of Dawn', text: 'Three Lamps change one Dawn die to any other face, once per turn. A used Lamp passes to the Gloam, who may use it once to turn a die into the Gaze.', pic: function () { return rp(ico('candle', '#1f1812', 30) + ' ×3'); } }];
+  { phase: 'act', title: 'Lamps of Dawn', text: 'Three Lamps change one Dawn die to any other face, once per turn. A used Lamp passes to the Gloam, who may use it once to turn a die into the Hunt.', pic: function () { return rp(ico('candle', '#1f1812', 30) + ' ×3'); } }];
 function suggest() {
   if (!G || !human(sideToAct(G)) || UI.hold) return null; var m = AI.move(G, 'hard'); if (!m) return null;
   var why = 'A strong move here.', target = null;
-  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-i="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Gloamriders to the Company to help the Hunt.' }[m.a] || why; }
+  if (m.t === 'die') { target = function () { return document.querySelector('#mydice .die[data-is~="' + m.i + '"]'); }; why = { cmove: 'The hunt is weak now: move the Company.', chide: 'Hide the Company so it can move again.', dip: 'Bring a nation closer to war.', recruit: 'Raise troops where the fight is.', amove: 'March armies toward the front.', attack: 'This attack has good odds.', card: 'Play ' + (CARD[m.c] ? CARD[m.c].n : 'a card') + '.', draw: 'Draw a card for later.', nzmove: 'Fly Shade Riders to the Company to help the Hunt.' }[m.a] || why; }
   else if (m.t === 'cdone') { target = function () { return document.querySelector('#acts .act'); }; why = 'Keep the Company hidden and move on.'; }
   else if (m.to && REG[m.to]) { why = 'Choose ' + rn(m.to) + '.'; MV.focus(m.to); target = function () { return document.getElementById('rg-' + m.to); }; }
   return target ? { target: target, why: why } : null;
