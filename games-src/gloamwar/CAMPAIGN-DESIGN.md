@@ -13,11 +13,10 @@ wins the war outright, the chapter is won; if the rival does, it is lost.
 - `camp-sim.js`: AI vs AI balance batches. `camp-test.js`: checks. `HOURS.md`: play-time estimate.
 
 ## Story
-The Ashen King of the Pale Throne wants the Hollow Crown back. A small Company carries it in a lantern to the Kiln.
-The cast speaks between chapters: Orrin (old lamplighter), Kestrel (ranger), Darian (captain of the white walls),
-Sylwen (forest warden), Brokk (smith), Pell and Hobb (shire folk). On the Gloam side: Captain Murk (raider),
-Skarn of the Hosts (steppe rider), Ashwife Grell (lantern hunter), and the villains: the Wraith-Marshal, the Voice of
-the Throne, Vael the Brass Magus and the Ashen King. 16 chapters let you play the Gloam, voiced by its captains.
+See STORY-BIBLE.md (premise, cast with wants, reversal at chapters 29-31, 12 choices, ending) and ASSET-SLOTS.md (art slots).
+Text lives in `tools/story_data.py`; `python3 tools/story-apply.py` writes it into campaign.json; `node ../scripts/story-lint.js .` checks it.
+The page part is `src/story.js`: beat cards, briefing card (with consequences of earlier choices), opening cutscene, act breaks,
+ending, Journal window. Scenarios: ?scn=gw-story-beat, gw-story-brief, gw-journal, gw-opening.
 
 ## Acts, theatres, bosses
 | Act | Theatres | Rival level | Boss |
@@ -48,9 +47,9 @@ UI can hide the rest of the dock.
 - Upgrades (Camp button on the map): Veteran guard (+1 elite at your home stronghold, 3 levels), War chest (+1 card, 2),
   Spare lamp (+1 lamp, Dawn), Hero rank (Dawn: lantern 1 step ahead, then 1 less taint; Gloam: +1 Gloamrider, 2).
   Upgrades are not in the balance sims; they make chapters easier than the table in HOURS.md.
-- Choices (7): after c06 (Ferrystone or Citadel), c09 (blades or shields), c16 (spare or send back the herald),
-  c24 (Pell or Hobb scouts), c29 (refugees to Varrn or the coast), c37 (truce or strike), c42 (Orrin or Kestrel at the
-  end). Each sets a flag that adds troops, cards or less taint to a later chapter (`ifs`). The sims play both branches.
+- Choices (12): 7 change a later setup through `ifs` (c06 ferry, c09 forge, c16 herald, c24 scout, c29 refuge, c37 steppe,
+  c42 last; the sims play both branches) and 5 are story-only (c03 coal, c12 hands, c26 confess, c30 keep, c32 brass) and
+  come back as tagged echo lines. Both kinds are listed in STORY-BIBLE.md.
 - Awards (18): see `CAMPX.ACH`; shown in the Camp panel, new ones on the result screen.
 
 ## Balance

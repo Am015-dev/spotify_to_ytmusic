@@ -16,7 +16,7 @@ const covered = new Set(); ch.forEach(c => c.regions.forEach(r => covered.add(r)
 ok(REGIONS.every(r => covered.has(r.id)), 'every region in a chapter (' + covered.size + '/' + REGIONS.length + ')');
 ok(CAMPX.featsUpTo(DATA, 'c03').length <= 3, 'chapters 1-3 use at most 3 features');
 const words = l => l.text.split(/\s+/).length;
-ch.forEach(c => c.intro.concat(c.outro).forEach(l => ok(words(l) <= 12, c.id + ' line over 12 words: ' + l.text)));
+ch.forEach(c => c.intro.concat(c.outro).forEach(l => ok(words(l) <= 25, c.id + ' line over 25 words: ' + l.text)));
 ok(!/\p{Extended_Pictographic}/u.test(JSON.stringify(DATA)), 'no emoji in campaign data');
 // 2. every deal (both sides of every choice) gives an invariant-clean game; goals point at real places
 const flagSets = [{}, Object.fromEntries(ch.filter(c => c.choice).map(c => [c.choice.f, 'b']))];

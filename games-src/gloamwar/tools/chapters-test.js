@@ -13,7 +13,7 @@ const FILE = 'file://' + path.join(__dirname, '..', 'gloamwar.html'), A = +(proc
       localStorage.setItem('gw-played', '1'); try { closeSheet(); battleClose(); } catch (e) { }
       const c = CAMPAIGN.chapters[i];
       CAMP.startChapter(c.id); await new Promise(r => setTimeout(r, 300));
-      for (let k = 0; k < 8; k++) { const s = [...document.querySelectorAll('.gxc button')].find(x => /skip|start|play|fight|begin|meet|ready|go/i.test(x.textContent)); if (!s) break; s.click(); await new Promise(r => setTimeout(r, 250)); }
+      for (let k = 0; k < 8; k++) { const s = [...document.querySelectorAll('.gxc button, .gwst button')].find(x => /skip|start|play|fight|begin|meet|ready|go/i.test(x.textContent)); if (!s) break; s.click(); await new Promise(r => setTimeout(r, 250)); }
       if (typeof G === 'undefined' || !G || G.mode !== 'camp' && UI.mode !== 'camp') return { id: c.id, err: 'no camp game' };
       UI.fast = true; AIDELAY = 0; window.ANIM = false; let n = 0;
       while (!G.win && n++ < 6000) { const m = AI.move(G, 'normal'); if (!m) break; performMove(G, m); G.ev = []; }

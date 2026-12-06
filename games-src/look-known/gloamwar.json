@@ -12,13 +12,17 @@
 "gw-focus-phone.json",
 "gw-gloam-phone.json",
 "gw-huntroll-phone.json",
+"gw-journal-phone.json",
 "gw-menu-phone.json",
 "gw-muster-phone.json",
 "gw-nations-phone.json",
+"gw-opening-phone.json",
 "gw-rail-phone.json",
 "gw-result-phone.json",
 "gw-rules-phone.json",
 "gw-scene-phone.json",
+"gw-story-beat-phone.json",
+"gw-story-brief-phone.json",
 "menu-phone.json",
 "story-scene-phone.json"
 ]
