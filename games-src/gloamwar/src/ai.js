@@ -104,6 +104,7 @@ function scoreTop(G, s, m, L) {
     case 'card': return cardVal(G, s, m.c) + waste;
     case 'amove': case 'lmove': return amoveGain(G, s, m) + waste;
     case 'attack': case 'lattack': case 'sortie':
+      if (G.scn && G.scn.calm && s !== G.scn.side) return -99;   // a teaching chapter (c01 setup.calm): the rival never attacks
       var best = -9, ts = m.a === 'sortie' ? [m.from] : attackTargets(G, s, m.from, m.a === 'lattack');
       ts.forEach(function (to) { if (to === m.from && inAt(G, to) && armySide(G.IN[to]) !== s) { var ua = units(atWarPart(G, G.A[to])), ud = units(G.IN[to]); var ss = 2.5 + settleVal(to) * 2.5 + (ua - ud) * 0.6 - (ua < ud + 1 ? 4 : 0); if (ss > best) best = ss; return; }
         var o = battleOdds(G, s, m.from, to); var sc = (o.r - 1.35) * 6 + (o.r >= 1.2 ? settleVal(to) * 3 : 0) + (o.ud <= 1 ? 1 : 0) - (settleVal(to) === 0 ? 1 : 0); if (sc > best) best = sc; });

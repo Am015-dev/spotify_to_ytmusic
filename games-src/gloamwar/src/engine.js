@@ -132,7 +132,7 @@ function nextActor(G, first) {
   G.act = a;
 }
 function endActions(G) {
-  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Relic lingers on the Unlit Road: +1 corruption', 'taint'); if (checkRingWin(G)) return; }
+  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Relic lingers on the Furnace Road: +1 corruption', 'taint'); if (checkRingWin(G)) return; }
   tableEndOfTurn(G);
   if (typeof campCheck === 'function' && G.scn && campCheck(G)) return;
   if (checkMilitary(G)) return;
@@ -160,7 +160,7 @@ function declare(G, to) {
   ev(G, { k: 'company', rid: to });
 }
 function enterRoad(G) {
-  G.F.road = 0; G.F.prog = 0; log(G, 'D', 'The Relic sets foot on the Unlit Road', 'company');
+  G.F.road = 0; G.F.prog = 0; log(G, 'D', 'The Relic sets foot on the Furnace Road', 'company');
   G.drawn.forEach(function (t) { if (t.v === 'eye') G.pool.push(t); }); G.drawn = G.drawn.filter(function (t) { return t.v !== 'eye'; });
   G.specIn.forEach(function (k) { G.pool.push(specialTile(k)); }); G.specIn = [];
   tableDrop(G, 'watch'); tableDrop(G, 'net');
@@ -228,7 +228,7 @@ function finishDamage(G) {
   var p = G.pend.d; G.pend = p.back || null;
   if (p.dmg > 0) { G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' corruption (' + G.F.taint + '/12)', 'taint'); }
   if (checkRingWin(G)) return;
-  if (p.step) { G.F.road++; log(G, 'D', 'Unlit Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
+  if (p.step) { G.F.road++; log(G, 'D', 'Furnace Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
   if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Relic is revealed', 'reveal'); }
   if (G.pend && G.pend.h === 'damage' && G.pend.d.dmg === 0) finishDamage(G);
 }

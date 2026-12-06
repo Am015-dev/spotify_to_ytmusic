@@ -12,8 +12,8 @@ var S_WHY = { cmove: 'The relic reaching the Furnace wins the war.', chide: 'A h
   recruit: 'More troops win more battles.', minion: 'Every champion gives you one more die.', hero: 'Every champion gives you one more die.', card: 'Cards bend the rules once.',
   draw: 'More cards, more options next turn.', csep: 'A hero at home wakes his nation.', charmove: 'Heroes lead armies and wake nations.', lamp: 'The Lamp turns a die into the one you need.',
   pass: 'Let the rival spend dice first.', skip: 'Nothing useful for this die now.', hunt: 'More Watch dice find the relic more often, but leave fewer for war.',
-  taint: 'Corruption 12 loses the game.', absorb: 'A hero can take the blow instead of the relic.', cdone: 'Hidden, the relic walks without being seen.', road: 'From the Unlit Road the relic climbs to the Furnace.',
-  declare: 'Resting in a friendly city heals 1 corruption.', bcard: 'A combat card changes this round only.', cont: 'Fight on while you are stronger.', cease: 'Stop before you lose more troops.',
+  taint: 'Corruption 12 loses the game.', absorb: 'A hero can take the blow instead of the relic.', cdone: 'Hidden, the relic walks without being seen.', road: 'From the Furnace Road the relic climbs to the Furnace.',
+  declare: 'Banking puts the hidden relic on the map; in a friendly city it heals 1 corruption.', bcard: 'A combat card changes this round only.', cont: 'Fight on while you are stronger.', cease: 'Stop before you lose more troops.',
   field: 'In the field both sides roll.', walls: 'Behind walls the enemy hits less often.', stand: 'Standing keeps the region.', retreat: 'Retreat saves the army.' };
 function sJ(m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return JSON.stringify(c); }
 function sEq(a, b) { return !!a && !!b && sJ(a) === sJ(b); }
@@ -58,6 +58,7 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
 };
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
+  if (G.scn && G.scn.calm && G.scn.side === s) { var cm = ms.filter(function (m) { var c = sCat(m); return !(m.t === 'die' && (c === 'attack' || c === 'march' || c === 'rally')); }); if (cm.length) ms = cm; }   // chapter 1 teaches only the Relic and the hunt: army and levy uses wait for chapter 2
   if (SIMPLE.dieF) { var fm = ms.filter(function (m) { return m.t === 'die' && G.dice[s][m.i] === SIMPLE.dieF; }); if (fm.length) ms = fm; else SIMPLE.dieF = null; }   // a tapped die: only its own uses
   ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
@@ -87,7 +88,7 @@ function sRisky(o) { return !!o && o.m && o.m.t === 'die' && o.m.a === 'cmove' &
 SIMPLE.label = function (o) {
   var m = o.m, s = UI.side, F = G.F, k = m.t === 'die' ? m.a : m.t, d = G.pend && G.pend.d;
   switch (k) {
-    case 'cmove': return F.road >= 0 ? ['Climb the Unlit Road', 'one step nearer the Furnace, but the Watch rolls', F.loc] : ['Walk the relic', 'one step nearer the Furnace, but the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '%', F.loc];
+    case 'cmove': return F.road >= 0 ? ['Climb the Furnace Road', 'one step nearer the Furnace, but the Watch rolls', F.loc] : ['Walk the relic', 'one step nearer the Furnace, but the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '%', F.loc];
     case 'chide': return ['Hide the relic', 'it can walk unseen again, but uses this die', F.loc];
     case 'nzmove': return ['Riders hunt the relic', 'a stronger hunt near it, but uses this die', F.road < 0 ? F.loc : null];
     case 'attack': case 'lattack': case 'sortie': var a = o.atk || sAtk(s, m); return a ? ['Attack ' + rn(a.to), 'your ' + a.ua + ' troops vs ' + a.ud + ', but you may lose some', a.to] : ['Attack', 'fight a battle, but risk troops', m.from];
@@ -103,8 +104,8 @@ SIMPLE.label = function (o) {
     case 'pass': return ['Wait', 'see the rival’s move first, but it acts first', null];
     case 'skip': return ['Rest this die', 'no risk, but no gain', null];
     case 'cdone': return ['Stay hidden', 'safe from the Watch, but no step now', F.loc];
-    case 'declare': var dh = dawnHold(G, m.to); return ['Rest at ' + rn(m.to), (dh && F.taint > 0 ? 'heal 1 corruption' : dh ? 'wakes ' + (NATIONS[REG[m.to].nat] || { n: 'its nation' }).n : 'start a fresh walk') + ', but the Watch sees you', m.to];
-    case 'road': return ['Enter the Unlit Road', 'the last climb to the Furnace, but hunted every step', F.loc];
+    case 'declare': var dh = dawnHold(G, m.to); return ['Bank ' + F.prog + ' step' + (F.prog === 1 ? '' : 's') + ' at ' + rn(m.to), 'the relic stands there for real' + (dh && F.taint > 0 ? ' and heals 1 corruption' : dh ? ' and wakes ' + (NATIONS[REG[m.to].nat] || { n: 'its nation' }).n : '') + ', but the Watch sees it', m.to];
+    case 'road': return ['Enter the Furnace Road', 'the last climb to the Furnace, but hunted every step', F.loc];
     case 'guide': return [CHARS[m.c].short + ' guides', 'a new guide', null];
     case 'hunt': return ['Watch with ' + m.n + ' dice', 'finds it ' + ADV.huntRisk(m.n) + '%, but only ' + (diceCount(G, 'G') - m.n) + ' dice for war', F.road < 0 ? F.loc : null];
     case 'taint': return ['Take ' + d.dmg + ' corruption', 'corruption ' + Math.min(12, F.taint + d.dmg) + ' of 12', F.loc];

@@ -116,7 +116,7 @@ function playEvents(evs, byAI) {
       case 'death': toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G'); wait = Math.max(wait, 1000); break;
       case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Night Court' : 'Empire') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Lamp Wraith flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
-      case 'road': toast('The Relic reaches the Unlit Road', false); break;
+      case 'road': toast('The Relic reaches the Furnace Road', false); break;
       case 'roll': said = 'New dice rolled'; UI.rolled = true; wait = Math.max(wait, actionDice(e) + 500); break;
     }
   });
@@ -289,7 +289,7 @@ function companyUI(ms, hl, acts) {
   decl.forEach(function (m) { hl.regions.push(m.to); });
   UI.tap = function (kind, rid) { var m = decl.filter(function (x) { return x.to === rid; })[0]; if (m) { if (!tutOk({ type: 'tap', what: 'declare', rid: rid })) return; apply(m); return true; } };
   acts.push({ t: 'Keep hidden', s: 'move it later with a die', cls: 'pri', key: 'cdone', f: function () { apply({ t: 'cdone' }); } });
-  ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Unlit Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
+  ms.filter(function (m) { return m.t === 'road'; }).forEach(function () { acts.push({ t: 'Furnace Road', s: 'start the last 5 steps', cls: 'red', key: 'road', f: function () { apply({ t: 'road' }); } }); });
   ms.filter(function (m) { return m.t === 'guide'; }).forEach(function (m) { acts.push({ t: 'New guide: ' + CHARS[m.c].short, s: CHARS[m.c].short + ' leads the Relic', key: 'guide', f: function () { apply(m); } }); });
   var gm = ms.some(function (m) { return m.t === 'guide'; });
   return decl.length ? 'Tap a glowing region to place the Relic, or keep it hidden' : gm ? 'Your Relic starts hidden. Keep it hidden, or pick a new guide?' : 'Your Relic stays hidden. Tap Keep hidden to go on';
@@ -351,7 +351,7 @@ function actUI(ms, hl, acts) {
     if (a === 'card') { if (seen.card) return; seen.card = 1; acts.push({ t: 'Play a card', s: dms.filter(function (x) { return x.a === 'card'; }).length + ' cards can be played', key: 'card', f: function () { openCards(); } }); return; }
     if (seen[a]) return; seen[a] = 1;
     var lab = ACT_LABEL[a] || [a, '']; var sub = lab[1];
-    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Unlit Road' : 'Watch risk ' + Math.round(riskOfMove(G) * 100) + '%';
+    if (a === 'cmove') sub = F.road >= 0 ? 'step on the Furnace Road' : 'Watch risk ' + Math.round(riskOfMove(G) * 100) + '%';
     if ((a === 'attack' || a === 'lattack' || a === 'sortie') && window.ADV) { var ba = ADV.bestAttack(dms.filter(function (y) { return y.a === a; })); if (ba) sub = rn(ba.to) + ' · win ' + ba.p + '%'; }
     var x = { t: lab[0], s: sub, key: a, cls: a === 'cmove' || a === 'chide' ? 'pri' : '', f: null };
     if (a === 'attack' || a === 'lattack' || a === 'lmove' || a === 'sortie') { var cnt = dms.filter(function (y) { return y.a === a; }); x.f = function () { if (cnt.length === 1) apply(cnt[0]); else { UI.src = { kind: 'attackFrom', a: a }; render(); } }; }
