@@ -285,7 +285,7 @@ var WHP = (function () {
     var ph = phase(c, needHand); document.body.setAttribute('data-ph', ph);
     document.body.classList.toggle('wh-keepsug', !!P.only);
     var lc = window.WHL && WHL.cur && WHL.cur(); document.body.classList.toggle('wh-early', !!(opts.lesson && lc && /^l[1-3]$/.test(lc.id)));   // lessons 1-3: only what they teach
-    document.body.classList.toggle('wh-keepstep', !!(top() && top().k === 'keep' && !aiWait));
+    document.body.classList.toggle('wh-keepstep', !!(top() && /^(keep|drop|handLimit|sell|pouch)$/.test(top().k) && top().seat === H && !aiWait));   // PC: card-picking steps get the full bottom row for the hand
     var M = $('#wh-map'); M.innerHTML = ''; var ms = aiWait && aiWait.seat !== H ? aiWait.seat : H; M.appendChild(WHR.map(G, ms, P)); document.body.classList.toggle('wh-rivview', ms !== H); 
     var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, Object.assign({}, P, { dock: c })));
     var Hd = $('#wh-hand'); Hd.innerHTML = '';
