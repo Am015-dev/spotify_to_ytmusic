@@ -126,10 +126,10 @@
    "portrait": "p-skarn"
   },
   "grell": {
-   "name": "Ashwife Nyssa",
+   "name": "Mother Nyssa",
    "icon": "moon",
    "color": "#3a2f45",
-   "role": "Ashwife of Kapnikon, the Night Court's hunter of the Relic. Tracks it by its frost.",
+   "role": "Lamp-keeper of Kapnikon, the Night Court's hunter of the Relic. Tracks it by its frost.",
    "want": "The Relic, to light her village. Not dead children.",
    "fear": "Another winter of graves.",
    "voice": "Soft. Says \"little ones\".",
@@ -1749,7 +1749,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "easy",
@@ -1885,7 +1885,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "easy",
@@ -5102,7 +5102,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "normal",
@@ -7451,7 +7451,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "hard",
@@ -7908,7 +7908,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "hard",
@@ -8541,7 +8541,7 @@
     }
    ],
    "opponent": {
-    "name": "Ashwife Nyssa",
+    "name": "Mother Nyssa",
     "cast": "grell",
     "personality": "A hunter of relics. Patient and cruel.",
     "aiLevel": "hard",
