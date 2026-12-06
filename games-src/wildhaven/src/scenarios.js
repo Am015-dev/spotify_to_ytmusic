@@ -216,8 +216,42 @@ var WH_SCEN = (function () {
     });
   }
 
+  // ---------------------------------------------------------------- goal items (one pip row per test) and story events (data: chapter.event)
+  //   goalItems(G) -> [{label, have, need, done}]   event(G) -> the chapter's mid-scenario event when due (seat 0 turn start), else null
+  //   choose(G, i) applies option i's eff ({money, appeal, cons, rep} for me; {rival:{...}} for every rival; snap:true = best display card to my hand)
+  function goalItems(G) {
+    var c = chap(G.scn && G.scn.id); if (!c) return [];
+    var m = metrics(G);
+    return c.goal.tests.filter(function (t) { return !isLimit(t) && t.m !== 'won'; }).map(function (t) {
+      var have = m[t.m] || 0; return { label: t.label || LBL[t.m] || t.m, have: have, need: t.v, done: pass(m, t) }; });
+  }
+  function event(G) {
+    var c = chap(G.scn && G.scn.id); if (!c || !c.event || G.over || G.scn.ev != null) return null;
+    var t = G.pend[G.pend.length - 1]; if (!t || t.seat !== 0 || t.k !== 'turn') return null;
+    return Math.floor(G.turn / G.n) >= (c.event.round || 3) ? c.event : null;
+  }
+  function boostP(q, b) {
+    if (b.money) q.money = Math.max(0, q.money + b.money);
+    if (b.appeal) q.appeal = Math.max(0, Math.min(D.maxAppeal, q.appeal + b.appeal));
+    if (b.cons) q.cons = Math.max(0, q.cons + b.cons);
+    if (b.rep) q.rep = Math.max(0, Math.min(D.maxRep, q.rep + b.rep));
+  }
+  function choose(G, i) {
+    var ev = event(G); if (!ev) return false;
+    var o = ev.opts[i] || ev.opts[0], e = o.eff || {};
+    boostP(G.pl[0], e);
+    if (e.rival) for (var s = 1; s < G.n; s++) boostP(G.pl[s], e.rival);
+    if (e.snap) {   // take the best-appeal animal on the display into your hand
+      var bi = -1, bv = -1; G.disp.forEach(function (id, k) { var a = id && WH.CARD[id]; if (a && a.type === 'animal' && (a.ap || 0) > bv) { bv = a.ap || 0; bi = k; } });
+      if (bi >= 0) { WH.API.takeDisp(G, 0, bi); WH.API.refill(G); }
+    }
+    G.scn.ev = i;
+    G.log.push({ seat: 0, what: (ev.title || 'Event') + ': ' + o.label, why: 'story event' });
+    return true;
+  }
+
   var api = { setup: setup, start: start, goal: goal, filter: filter, metrics: metrics, evalGoal: evalGoal, progressText: progressText, feats: feats, chap: chap, chapters: chapters,
-    perkEffects: perkEffects, perkCost: perkCost, LBL: LBL, END: END, isLimit: isLimit, pass: pass, data: function () { return DATA; } };
+    perkEffects: perkEffects, perkCost: perkCost, LBL: LBL, END: END, isLimit: isLimit, pass: pass, goalItems: goalItems, event: event, choose: choose, data: function () { return DATA; } };
   return api;
 })();
 if (typeof module !== 'undefined') module.exports = WH_SCEN;
