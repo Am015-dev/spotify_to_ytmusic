@@ -356,7 +356,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   function chapterHelp(g) {
     var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the corruption reaches ' + s.goal.n + '.' :
       'You lose if turn ' + lim + ' ends first' + (s.side === 'D' ? ', or if the Relic\'s corruption reaches 12.' : '.');
-    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
+    if (s.paths) lose = 'You lose if turn ' + lim + ' ends before any way is done, or if the Relic\'s corruption reaches 12.';
+    var ex = '';
+    if (s.paths) ex += '\nThree plans: rush the Relic (Envoy dice walk it), hold the walls (armies guard the places), rally the themes (Levy dice bring nations to war). Any one wins.';
+    if (s.arc && s.arc.fronts && s.arc.fronts.length) ex += '\nFronts: ' + s.arc.fronts.map(function (f) { return f.n + ' (Empire holds it: ' + ARC.FRONT[f.k].D + '; Night Court holds it: ' + ARC.FRONT[f.k].G + ')'; }).join('; ') + '. The war table offers to strike, seize or reinforce them.';
+    if (s.arc && s.arc.ev) ex += '\nTurn ' + s.arc.ev.t + ': an event card asks you to choose. Each choice changes the rest of the chapter.';
+    if (s.side === 'D') ex += '\nPower at a price: at corruption 2 or more you may burn the trail once a turn (the Watch rolls 1 die fewer, corruption +1).';
+    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
   if (typeof RULES !== 'undefined' && RULES.unshift) {
     var CH = {}; RULES.unshift(CH);

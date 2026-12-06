@@ -122,4 +122,17 @@
       UI.hold = false; render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#battle.on', name: 'battle overlay' },
       { kind: 'play', name: 'a round is fought', snap: function () { return G.stats.battles; }, steps: [{ sel: '#battle .btn' }], idle: function () { return true; }, verify: function (b, a) { var B = G.pend && G.pend.d; return !G.pend || G.pend.h !== 'battle' || (B && B.round >= 1) || 'no round'; } }] });
+  // design pass (arc.js): a chapter's war table with its fronts on the board, and the mid-chapter event card
+  function chapterAct(id, seed) {
+    var c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(function (x) { return x.id === id; })[0])), feats = CAMPX.featsUpTo(CAMPAIGN, id);
+    begin({ side: 'D', seed: seed, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } });
+    toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render();
+  }
+  GXS.add({ id: 'gw-war', name: 'War table', ask: 'Do the fronts on the map and the war table say what each strike or march wins?', seed: 6, when: booted,
+    setup: function () { chapterAct('c09', 6); return wait(500); },
+    checks: [{ kind: 'visible', sel: '#sdock.arcwar', name: 'war table' }, { kind: 'visible', sel: '#sdock .arcst', name: 'front stake on an option' },
+      { kind: 'fn', name: 'paths shown', fn: function () { return document.querySelectorAll('#shero .arcp').length === 3 || 'paths ' + document.querySelectorAll('#shero .arcp').length; } }] });
+  GXS.add({ id: 'gw-event', name: 'Event card', ask: 'Is the event clear, and do both choices say what they cost?', seed: 7, when: booted,
+    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; ARC.evCard(); return wait(500); },
+    checks: [{ kind: 'visible', sel: '#arcev [data-primary]', name: 'event choice' }, { kind: 'visible', sel: '#arcev [data-secondary]', name: 'other choice' }] });
 })();

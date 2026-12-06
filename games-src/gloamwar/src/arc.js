@@ -383,6 +383,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         toast(t, p.h !== me());
       }
       drawFronts();
+      if (on() && !G.scn.echoed && G.turn === 1) {   // last chapter's choice comes back once, as the new chapter opens
+        G.scn.echoed = 1; var ch = CAMPAIGN.chapters, ix = ch.findIndex(function (c) { return c.id === G.scn.id; }), pm = ix > 0 ? ARC.memory(ch[ix - 1].id) : null;
+        if (pm) setTimeout(function () { toast('Last chapter you chose: ' + pm.split(': ').slice(1).join(': ') + '. Word of it has spread.'); }, 1200);
+      }
       if (on() && SIMPLE.pending === 'roll' && ARC.due(G) && !G.pend && !ARC.showing) setTimeout(function () { if (SIMPLE.pending === 'roll' && ARC.due(G)) ARC.evCard(); }, UI.fast ? 0 : 500);   // the turn opens with the event, before the roll
     } catch (e) { }
     return r;
