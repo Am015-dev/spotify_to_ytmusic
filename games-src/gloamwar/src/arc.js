@@ -1,7 +1,7 @@
 /* Basileia chapter arc (DESIGN-PASS.md). Data on top of the rules, only in Story chapters (G.scn.arc, campaign.json `arc`):
    fronts: 2-3 places whose holder gets a bonus at the end of every turn (watch, supply, levy, muster), drawn as plaques;
    ev:     one mid-chapter event card with two choices (a gain, a cost and a rule twist for the rest of the chapter);
-   paths:  from chapter 6, three ways to win (rush the Relic / hold the walls / raise the themes).
+   paths:  from chapter 6, three ways to win (rush the Relic / hold the walls / raise the nations).
    Node-safe core ARC (camp-sim.js, tools/arc-sim.js); the page part is at the bottom. Core rules are untouched:
    without G.scn.arc nothing here runs (full game, rules-test, RULES-AUDIT). */
 var ARC = (function () {
@@ -17,7 +17,7 @@ var ARC = (function () {
   A.PATH = {
     relic: { n: 'Rush the Relic', icon: 'lantern' },
     walls: { n: 'Hold the walls', icon: 'castle' },
-    rally: { n: 'Raise the themes', icon: 'crown' }
+    rally: { n: 'Raise the nations', icon: 'crown' }
   };
   function sc(G) { return G && G.scn && G.scn.arc ? G.scn : null; }
   A.on = function (G) { return !!sc(G); };
@@ -107,6 +107,16 @@ var ARC = (function () {
     var one = function (p) { return gt(p.goal, c.setup.lim, c.setup.side).replace(/ (by|until) the end of turn \d+\.$/, ''); };
     return 'Win one way by the end of turn ' + c.setup.lim + ': ' + c.arc.paths.map(function (p) { return A.PATH[p.s].n.toLowerCase() + ' (' + one(p) + ')'; }).join('; ') + '.';
   };
+  // a goal you reach in the middle of a turn wins at once (no more moves asked of you after it is done)
+  A.checkNow = function (G) {
+    var s = G && G.scn; if (!s || G.win || typeof CAMPX === 'undefined' || s.noend) return false;
+    var hit = null, me = s.side;
+    (s.paths || [{ s: null, goal: s.goal }]).forEach(function (p) { if (!hit && !CAMPX.isHold(p.goal) && CAMPX.met(G, p.goal, me)) hit = p; });
+    if (!hit) return false;
+    if (hit.s) s.won = hit.s;
+    G.win = { side: me, why: 'scn' }; G.phase = 'over'; G.pend = null; if (typeof log === 'function') log(G, me, 'Chapter goal met', 'win');
+    return true;
+  };
   // progress 0..1 toward one path (the UI's path cards and the sims)
   A.progress = function (G, g, me) {
     var X = typeof CAMPX !== 'undefined' ? CAMPX : null; if (!X) return 0;
@@ -171,18 +181,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     '#arcev .arcw{display:flex;gap:10px;align-items:flex-start}#arcev .arcpt{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px solid #c9a24a}#arcev .arcpt svg{width:34px;height:34px}' +
     '#arcev p.arct{font-size:16px;line-height:1.4;margin:0}#arcev .arcb{display:flex;flex-direction:column;gap:10px;margin-top:14px}#arcev .sbtn{text-align:left;width:100%}' +
     '#arcev .arcn{font-size:14px;color:#5a4030;margin:10px 0 0}' +
-    '.gxc-slist li{flex-wrap:wrap}.arcwhy{display:block;flex:1 0 100%;padding-left:26px;font-size:14px;font-weight:400;opacity:.9}.arcrem{margin:8px 0 0;font-size:15px}' +
-    '@media (min-width:900px){.arcf,.arcf small{font-size:16px}.arcp{font-size:16px}#arcev p.arct{font-size:18px}#sdock.arcwar .sbtn .arcst{font-size:15px}.arcwt{font-size:17px}}';
+    '.gxc-slist li{flex-wrap:wrap}.gxc-slist li>span{flex:1 1 0;min-width:0}.arcwhy{display:block;flex:1 0 100%;padding-left:26px;font-size:14px;font-weight:400;opacity:.9}.arcrem{margin:8px 0 0;font-size:15px}' +
+    '@media (min-width:900px){#sdock.arcwar .sbtns{grid-template-columns:1fr}#sdock.arcwar .sbtn{min-height:0}.arcf,.arcf small{font-size:16px}.arcp{font-size:16px}#arcev p.arct{font-size:18px}#sdock.arcwar .sbtn .arcst{font-size:15px}.arcwt{font-size:17px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function svgI(n, c) { return '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + ((window.ICONS && (ICONS[n] || ICONS.lantern)) || '') + '" fill="' + (c || '#f6e9c8') + '"/></svg>'; }
   function drawFronts() {
     var b = document.getElementById('board'); if (!b) return;
     var box = document.getElementById('arcfr'); if (!on()) { if (box) box.innerHTML = ''; return; }
     if (!box) { box = document.createElement('div'); box.id = 'arcfr'; box.setAttribute('aria-hidden', 'true'); b.appendChild(box); }
-    var B = b.getBoundingClientRect(), h = '';
+    var B = b.getBoundingClientRect(), h = '', placed = [];
+    [].forEach.call(document.querySelectorAll('#gwmarks .gw-mark'), function (m) { var r = m.getBoundingClientRect(); placed.push([(r.left + r.right) / 2 - B.left, r.bottom - B.top]); });
     G.scn.arc.fronts.forEach(function (f) {
       var e = document.getElementById('rg-' + f.rid); if (!e) return; var q = e.getBoundingClientRect(); if (!q.width) return;
-      var x = (q.left + q.right) / 2 - B.left, y = q.top + q.height * 0.25 - B.top; if (x < 60 || y < 34 || x > B.width - 60 || y > B.height - 10) return;
+      var x = (q.left + q.right) / 2 - B.left, y = q.top + q.height * 0.85 - B.top; if (x < 60 || y < 34 || x > B.width - 60 || y > B.height - 10) return;
+      if (placed.some(function (p) { return Math.abs(p[0] - x) < 170 && Math.abs(p[1] - y) < 34; })) y += 36; placed.push([x, y]);
       var hd = ARC.holder(G, f.rid), cl = hd === 'D' ? 'd' : hd === 'G' ? 'g' : 'n';
       h += '<span class="arcf ' + cl + '" data-rid="' + f.rid + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + svgI(ARC.FRONT[f.k].icon, '#f2c879') + ARC.FRONT[f.k].n + ' <small>' + SHORT[f.k][hd === 'D' || hd === 'G' ? hd : me()] + '</small></span>';
     });
@@ -207,7 +219,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     var m = o.m, k = m.t === 'die' ? m.a : m.t;
     if (k === 'dark') return ['Burn the trail', 'the Watch loses 1 die this turn, but +1 corruption (the Relic’s fire)', G.F.loc];
     if (k === 'cmove' && G.F.road < 0 && G.F.moved >= 1) { L = L.slice(); L[0] = 'Press on'; L[1] = 'step ' + (G.F.moved + 1) + ' this turn: the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '% (found: corruption)'; }
-    if ((k === 'skip' || k === 'pass') && G.F.moved >= 1 && G.scn.side === 'D') { L = L.slice(); L[0] = k === 'skip' ? 'Camp' : 'Camp and wait'; L[1] = 'keep the ' + G.F.moved + ' step' + (G.F.moved > 1 ? 's' : '') + ' walked, no more risk' + (k === 'pass' ? '; the rival moves first' : ''); }
+    if (o.camp) { L = L.slice(); L[0] = 'Camp'; L[1] = 'end the walk this turn: the ' + G.F.moved + ' step' + (G.F.moved > 1 ? 's' : '') + ' walked stay counted, no more risk' + (k === 'pass' ? ', your die stays' : ''); }
     if (o.front) {
       var F0 = ARC.FRONT[o.front.k].n, R0 = REG[o.front.rid].n;
       if (o.fk === 'strike') return ['Strike ' + R0, o.odds + ': your ' + o.atk.ua + ' vs ' + o.atk.ud, o.front.rid, F0 + ': ' + ARC.stake(o.front)];
@@ -223,6 +235,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   var ao0 = SIMPLE.actOpts;
   SIMPLE.actOpts = function (ms) {
     var out = ao0(ms); if (!on() || !out.length) return out;
+    if (G.scn.camped === G.turn) { var nc = out.filter(function (o) { return !(o.m.t === 'die' && o.m.a === 'cmove') && !o.camp; }); if (nc.length) out = nc; }   // camped: the walk is over for this turn
+    out.forEach(function (o) { if ((o.c === 'skip' || o.c === 'pass') && G.F.moved >= 1 && G.scn.side === 'D' && G.scn.camped !== G.turn && G.F.road < 0) o.camp = true; });
     // the dark option: Relic chapters, corruption 2+, a walk on offer and a real Watch to fear
     if (ARC.darkOk(G, sideToAct(G)) && out.some(function (o) { return o.m.t === 'die' && o.m.a === 'cmove'; }) && riskOfMove(G) >= 0.25) {
       var dk = { m: { t: 'dark' }, v: 0, c: 'dark', dark: 1 };
@@ -249,8 +263,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   SIMPLE.decide = function () {
     var r = dc0.apply(this, arguments); if (!on() || !r || !r.opts || r.opts.length !== 1 || r.die || r.lamp || G.pend || G.phase !== 'act') return r;
     var o = r.opts[0], ms = validMoves(G);
-    if (o.m.t === 'die' && o.m.a === 'cmove') { var cp = ms.filter(function (m) { return m.a === 'skip' && m.i === o.m.i; })[0] || ms.filter(function (m) { return m.t === 'pass'; })[0]; if (cp) r.opts.push({ m: cp, v: -1, c: 'skip' }); return r; }
-    if (o.c !== 'lantern') return { auto: o.m, say: SIMPLE.label(o)[0] };
+    if (o.m.t === 'die' && o.m.a === 'cmove') { var cp = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip' && m.i === o.m.i; })[0]; if (cp) r.opts.push({ m: cp, v: -1, c: cp.t === 'pass' ? 'pass' : 'skip', camp: G.F.moved >= 1 }); return r; }
+    var rs = ms.filter(function (m) { return m.a === 'skip' && (o.m.i == null || m.i === o.m.i); })[0] || ms.filter(function (m) { return m.t === 'pass'; })[0];
+    if (rs && !sEq(rs, o.m)) r.opts.push({ m: rs, v: -1, c: rs.t === 'pass' ? 'pass' : 'skip' });   // never spend your die without your tap: a lone move gets 'rest' beside it
     return r;
   };
   function oddsWord(r) { return r >= 1.5 ? 'Likely win' : r >= 1.05 ? 'Even fight' : r >= 0.7 ? 'Long shot' : 'Hopeless'; }
@@ -281,6 +296,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   };
   var ch0 = SIMPLE.choose;
   SIMPLE.choose = function (o) {
+    if (o && o.camp) G.scn.camped = G.turn;
     if (o && o.dark) { try { sfx('hunt'); } catch (e) { } ARC.dark(G); toast('The Relic’s fire burns the trail: the Watch rolls 1 die fewer this turn. Corruption ' + G.F.taint + '/12'); SIMPLE.cur = SIMPLE.decide(); render(); return; }
     return ch0(o);
   };
@@ -359,11 +375,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
       + '<div class="arcb">' + btn('a', true) + btn('b', false) + '</div><p class="arcn">Your choice changes the rest of this chapter, and the story remembers it.</p></div>';
     document.body.appendChild(x);
     x.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () {
-      if (Date.now() - x._t0 < 400) return;
+      if (Date.now() - x._t0 < 150) return;
       var k = b.getAttribute('data-k'), o = e[k]; try { sfx('tap'); } catch (er) { }
       ARC.choose(G, k); ARC.remember(G.scn.id, e.title, o[0]);
       x.remove(); ARC.showing = false; toast(e.title + ': ' + o[1]); try { saveGame(); } catch (er) { }
-      SIMPLE.cur = null; render(); step();
+      SIMPLE.cur = null; render(); if (SIMPLE.pending !== 'roll') step();
     }; });
     x._t0 = Date.now();
     return true;
@@ -372,6 +388,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   ARC.memory = function (id) { try { return JSON.parse(localStorage.getItem('gw-arc-ev') || '{}')[id] || null; } catch (e) { return null; } };
   var step0 = step;
   step = function () {
+    if (on() && ARC.checkNow(G)) { try { toast('Goal met!'); } catch (e) { } return step0.apply(this, arguments); }
     if (on() && ARC.due(G) && human(me()) && !G.pend && !UI.hold && !SIMPLE.pending && (G.phase === 'act' || G.phase === 'company') && sideToAct(G) === me()) { if (ARC.evCard()) return; }
     if (ARC.showing) return;
     return step0.apply(this, arguments);
@@ -393,6 +410,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         G.scn.echoed = 1; var ch = CAMPAIGN.chapters, ix = ch.findIndex(function (c) { return c.id === G.scn.id; }), pm = ix > 0 ? ARC.memory(ch[ix - 1].id) : null;
         if (pm) setTimeout(function () { toast('Last chapter you chose: ' + pm.split(': ').slice(1).join(': ') + '. Word of it has spread.'); }, 1200);
       }
+      if (on() && SIMPLE.pending === 'roll' && !ARC.due(G) && !ARC.showing && !ARC.rollT) ARC.rollT = setTimeout(function () { ARC.rollT = 0; if (SIMPLE.pending === 'roll' && !ARC.showing && !UI.hold) SIMPLE.act('roll'); }, UI.fast ? 30 : 900);   // the dice roll themselves at turn start
       if (on() && SIMPLE.pending === 'roll' && ARC.due(G) && !G.pend && !ARC.showing) setTimeout(function () { if (SIMPLE.pending === 'roll' && ARC.due(G)) ARC.evCard(); }, UI.fast ? 0 : 500);   // the turn opens with the event, before the roll
     } catch (e) { }
     return r;
@@ -402,10 +420,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   setInterval(function () {
     if (!window.G || !SIMPLE.active() || UI.fast) return;
     var sc = document.getElementById('sscene'); if (!sc || !sc.classList.contains('on')) { acT = 0; return; }
-    var bs = sc.querySelectorAll('.sbtns button'), b = bs.length === 1 && bs[0].getAttribute('data-act') === 'cont' && bs[0].classList.contains('rready') ? bs[0] : null;
+    var bs = [].filter.call(sc.querySelectorAll('.sbtns button'), function (x) { return x.offsetParent; }), b = bs.length === 1 && bs[0].getAttribute('data-act') === 'cont' && !sc.querySelector('.rskip') ? bs[0] : null;
     if (!b || (window.PACE && PACE.mode && PACE.mode() === 'hold')) { acT = 0; return; }
     if (!acT) { acT = Date.now(); return; }
-    if (Date.now() - acT > 1500) { acT = 0; b.click(); }
+    if (Date.now() - acT > 1300) { acT = 0; b.click(); }
   }, 250);
   // ---- the payoff: each star with the reason it was or was not earned, the way you won, what the story remembers
   if (window.GXC && GXC.result) {

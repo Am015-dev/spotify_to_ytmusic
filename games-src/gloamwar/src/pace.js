@@ -8,7 +8,7 @@ PACE.mode = function () {
   var v = null; try { v = localStorage.getItem('gw-speed'); } catch (e) { }
   if (v === 'tap') return 'slow';   // old saves: Tap is now Slow
   if (v === 'slow' || v === 'normal' || v === 'fast' || v === 'instant') return v;
-  return window.SIMPLE && SIMPLE.chap() > 10 && SIMPLE.chap() < 99 ? 'normal' : 'slow';   // Slow (waits for every tap) for the first 10 chapters
+  return window.SIMPLE && SIMPLE.chap() > 1 && SIMPLE.chap() < 99 ? 'normal' : 'slow';   // Slow only for chapter 1 (a review found rival turns of 30-77 s)   // Slow (waits for every tap) for the first 10 chapters
 };
 PACE.setMode = function (v) { try { localStorage.setItem('gw-speed', v); } catch (e) { } };
 PACE.on = function () { return !UI.fast && window.SIMPLE && SIMPLE.active() && !!G; };

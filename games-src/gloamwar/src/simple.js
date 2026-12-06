@@ -101,7 +101,7 @@ SIMPLE.label = function (o) {
     case 'dip': return ['Levy ' + NATIONS[m.n].n, (G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war') + ', uses this die', null];
     case 'recruit': return ['Raise troops', 'new units in your cities, uses this die', null];
     case 'minion': case 'hero': return ['Call ' + CHARS[m.c].short, '+1 action die from now on, uses this die', m.to];
-    case 'card': return ['Play ' + CARD[m.c].n, CARD[m.c].text.split('. ')[0].slice(0, 60) + ', uses the card', null];
+    case 'card': return ['Play ' + CARD[m.c].n, CARD[m.c].text.split('. ')[0].slice(0, 60).replace(/\.+$/, '') + ', uses the card', null];
     case 'draw': return ['Draw a card', 'more options later, uses this die', null];
     case 'csep': return ['A hero sets out', 'to wake a nation, but leaves the relic', F.loc];
     case 'charmove': return ['Move your heroes', 'they lead armies, uses this die', null];
