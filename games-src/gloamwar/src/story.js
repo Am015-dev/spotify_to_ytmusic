@@ -18,7 +18,7 @@
   function btn(cls, txt, on) { var b = el('button', 'gxc-btn ' + cls, txt); b.type = 'button'; b.addEventListener('click', function (e) { e.stopPropagation(); on(); }); return b; }
 
   var css = '.gwst{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:#120c08;color:#f6ead2;font-family:"Alegreya Sans",system-ui,sans-serif;overflow:hidden}' +
-    '.gwst-bg{position:absolute;inset:0;background-size:cover;background-position:center}.gwst-bg svg{width:100%;height:100%;display:block}' +
+    '.gwst-bg{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}.gwst-bg svg{width:100%;height:100%;display:block}' +
     '.gwst-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,8,0) 35%,rgba(18,12,8,.82) 78%,rgba(18,12,8,.95))}' +
     '.gwst-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 0;z-index:2}' +
     '.gwst-ttl{font:700 14px/1.2 Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:#f2c879;text-shadow:0 1px 3px #000}' +
@@ -93,7 +93,7 @@
       close(); var root = el('div', 'gwst'); root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', o.title || 'Story'); OPEN = root; document.body.appendChild(root);
       var i = 0, bgSlot = null, bgEl = null;
       var finish = function () { close(); done(); };
-      var toBrief = function () { if (o.brief) { keyFn = null; root.innerHTML = ''; root.appendChild(backdrop(o.bg || 'road')); o.brief(root, finish); } else finish(); };
+      var inBeats = false; var toBrief = function () { inBeats = false; if (o.brief) { keyFn = null; root.innerHTML = ''; root.appendChild(backdrop(o.bg || 'road')); o.brief(root, finish); } else finish(); };
       if (!beats.length) return toBrief();
       var top = el('div', 'gwst-top'); top.appendChild(el('div', 'gwst-ttl', o.title || ''));
       var card = el('div', 'gwst-card'), pt = el('div'), say = el('div', 'gwst-say'), tag = el('span', 'gwst-tag'), name = el('div', 'gwst-name'), txt = el('p', 'gwst-text');
@@ -103,7 +103,7 @@
       var next = btn('go', 'Next', function () { i++; if (i >= beats.length) toBrief(); else show(); });
       row.appendChild(dots); row.appendChild(skip); row.appendChild(next);
       root.appendChild(top); root.appendChild(card); root.appendChild(row);
-      card.addEventListener('click', function () { next.click(); });
+      inBeats = true; root.addEventListener('click', function (e) { if (inBeats && !e.target.closest('button')) next.click(); });   // tap anywhere to go on
       keyFn = function (e) { if (e.key === 'Escape') { e.preventDefault(); toBrief(); } else if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement !== skip) { e.preventDefault(); next.click(); } } };
       document.addEventListener('keydown', onKey);
       function show() {

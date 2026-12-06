@@ -524,7 +524,7 @@ CH = {
        ('kestrel', "Hold my orchard for me if I don't come back, Darian. You owe me plums.")],
     b="Darian leads the last armies of the Dawn League back into Wraithpass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Kiln Road to face it. Every soldier who looks north is one less hunting the bearers. Take Wraithpass by the end of turn 14.",
     o=[('darian', "The pass is ours again. I put my hand on the ice. I said sorry. It's a start."),
-       ('kestrel', "The armies need a leader at the Citadel for the end. Or the lantern needs Orrin."),
+       ('kestrel', "The armies need someone at the Citadel for the end. Or the lantern needs Orrin."),
        ('orrin', "Somebody decide. My legs have about four steps left in them.")],
     s="Darian retook Wraithpass and apologised to the frozen army."),
 'c43': dict(t='Charglen Dark', bg='charglen', y='The last road to the gate runs through Grell\'s village.',
