@@ -12,6 +12,7 @@
 "wh-cons-phone.json",
 "wh-end-phone.json",
 "wh-first-phone.json",
+"wh-hud-phone.json",
 "wh-jchoice-phone.json",
 "wh-jeasy-phone.json",
 "wh-jend-phone.json",
@@ -32,6 +33,7 @@
 "wh-lesslist-phone.json",
 "wh-lesson-phone.json",
 "wh-lessons-phone.json",
+"wh-lfun-phone.json",
 "wh-lock-phone.json",
 "wh-pick-phone.json",
 "wh-place-phone.json",
@@ -43,8 +45,10 @@
 "wh-solo-phone.json",
 "wh-soloend-phone.json",
 "wh-sponsor-phone.json",
+"wh-start-phone.json",
 "wh-tip-phone.json",
 "wh-words-phone.json",
+"wh-zoo-phone.json",
 "wh-zoom-phone.json"
 ]
 }
