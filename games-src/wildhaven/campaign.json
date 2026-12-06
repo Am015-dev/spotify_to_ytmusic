@@ -582,13 +582,23 @@
      "sponsors",
      "build",
      "animals"
+    ],
+    "hand": [
+     {
+      "n": 2,
+      "maxCost": 8,
+      "maxSize": 2
+     }
     ]
    },
    "ifs": [],
-   "twist": null,
+   "twist": {
+    "id": "promised",
+    "text": "Two small animals wait in your opening cards."
+   },
    "goal": {
     "type": "custom",
-    "text": "Fill 2 enclosures and reach 7 appeal within 10 rounds",
+    "text": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
     "tests": [
      {
       "m": "occ",
@@ -599,7 +609,7 @@
      {
       "m": "appeal",
       "op": ">=",
-      "v": 7
+      "v": 9
      }
     ],
     "lim": 10
@@ -607,9 +617,9 @@
    "hints": true,
    "stars": [
     {
-     "text": "Fill 2 enclosures and reach 7 appeal",
-     "want": "Fill 2 enclosures and reach 7 appeal within 10 rounds",
-     "how": "Fill 2 enclosures and reach 7 appeal within 10 rounds",
+     "text": "Fill 2 enclosures and reach 9 appeal",
+     "want": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
+     "how": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",

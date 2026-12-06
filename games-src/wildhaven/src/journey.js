@@ -135,12 +135,13 @@ var WHJ = (function () {
   // GXSE cards (start / result): kicker and play label rewrite 'Chapter K'
   function wrapGXSE() {
     var G = window.GXSE; if (!G || G.__wh) return; G.__wh = true;
-    var rw = function (o) { var c = {}; for (var k in o) c[k] = o[k]; ['kicker', 'playLabel', 'title'].forEach(function (f) { if (typeof c[f] === 'string') c[f] = relabel(c[f]); });
+    var rw = function (o) { if (!CUR && /^Lesson/.test(o.kicker || '')) return o;   // the Lessons list: its own 'Lesson N of 10' strip
+      var c = {}; for (var k in o) c[k] = o[k]; ['kicker', 'playLabel', 'title'].forEach(function (f) { if (typeof c[f] === 'string') c[f] = relabel(c[f]); });
       var w = /^(Scenario|Lesson)\b/.exec(c.kicker || ''); if (w && c.noun === 'Chapter') c.noun = w[1];
       if (c.nextLabel === 'Next chapter' && c.next && c.next.id) { var nl = lbl(D.chapters[idx(c.next.id)]); if (nl) c.nextLabel = 'Next ' + nl.word.split(' ')[0].toLowerCase(); }
       ['mapLabel', 'backLabel'].forEach(function (f) { if (c[f] === 'Chapter map') c[f] = 'Journey map'; });
       if (c.progress && typeof c.progress.label === 'string') { c.progress = Object.assign({}, c.progress, { label: relabel(c.progress.label) }); }
-      if (c.progress && c.progress.nodes && D && D.chapters[c.progress.i]) c.progress = kindStrip(c.progress);
+      if (CUR && c.progress && c.progress.nodes && D && D.chapters[c.progress.i]) c.progress = kindStrip(c.progress);
       if (STASH && /^(Scenario|Lesson|Chapter)\b/.test(c.kicker || '') && c.onPlay) { c.notes = STASH.concat(c.notes || []); STASH = null; }
       return c; };
     var st0 = G.start, rs0 = G.result;
@@ -219,6 +220,12 @@ var WHJ = (function () {
     WHP.onEnd = null; WHP.hold = null; CUR = null; goalBox(false); var s1 = $('#wh-gstrip'); if (s1) s1.remove();
     if (LAST.won && def.id === 's45') { S.jend = true; save(); }
     try { WHSFX && WHSFX.play && WHSFX.play(LAST.won ? 'win' : 'lose'); } catch (e) { }
+    if (!LAST.won && !def.lesson) {   // the loss card names what was missing, not the goal again
+      var G0 = WHP.game(), miss = WH_SCEN.goalItems(G0).filter(function (x) { return !x.done; }).map(function (x) { return x.label + ' ' + x.have + ' of ' + x.need; });
+      var ch = (D.chapters || []).filter(function (x) { return x.id === def.id; })[0];
+      var tip = miss.length ? 'Missed: ' + miss.join(', ') + '. ' + (miss.some(function (m) { return /homes|animals/.test(m); }) ? 'Check an animal\'s size before you build its fence.' : 'Watch the strip on the map: it shows each goal.') : 'Out of rounds: aim for the goal strip first.';
+      if (ch) ch.lose = tip; def.lose = tip;
+    }
     GXC.finish(WHP.game(), { won: LAST.won, stars: LAST.won ? trueN(LAST.got) : 0 });
   }
   function quit() { var e0 = $('#wh-event'); if (e0) e0.remove(); EVT = null; var s0 = $('#wh-gstrip'); if (s0) s0.remove(); if (!CUR) return; CUR = null; ENDED = true; WHP.onEnd = null; WHP.hold = null; if (window.WHL) WHL.onDone = null; goalBox(false); }

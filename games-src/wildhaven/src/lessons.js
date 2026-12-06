@@ -31,13 +31,13 @@ var WHL = (function () {
   var L = [
     { id: 'l1', title: 'Your First Zoo', short: 'Enclosure + first animal', goal: 'Pick a fence that fits the wombat, then move it in!', voice: 'Fresh grass, a fence and one happy wombat: that is a zoo!', finale: 'You built a zoo!',
       reward: { stem: 'a-450', name: 'Burrow Wombat', line: 'Your first resident' },
-      setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 25; give(G, 'a450'); return G; },
+      setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 14; give(G, 'a450'); return G; },
       stars: [{ text: 'Enclosure built', want: 'Build an enclosure', how: 'Build any enclosure' }, { text: 'Animal moved in', want: 'Welcome an animal', how: 'Place the wombat' }, { text: 'Under 90 seconds', want: 'Finish in 90 seconds', how: 'Follow the glow without stopping' }],
       got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, Date.now() - t0 <= 90000]; },
       done: function (G) { return G.pl[0].zoo.length > startZoo; },
       steps: [
         { t: '[data-act="build"]', say: 'Tap Build: slot 3 means strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength. A used card goes back to slot 1.' },
-        { t: '[data-bld="enc3"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc2"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'The wombat is size 2. Size 2 fits for 4 money; size 3 costs 6 with room to spare.'; },
+        { t: '[data-bld="enc2"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'You have 14 money and the wombat costs 9. Size 2 costs 4, size 3 costs 6: which fence still leaves enough?'; },
           ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a fence at least their size.' },
         { t: function () { return legalHex(); }, say: 'Tap a glowing hex beside your zoo.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
         { t: '#wh-go', auto: true, say: 'Building it...', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Your fence stands. Your turn ends and the rival plays.' },
@@ -323,6 +323,9 @@ var WHL = (function () {
     var adv = false;
     if (cur.id === 'l1' && !restart && G.pl[0].bld.length > startBld && parseInt((G.pl[0].bld[G.pl[0].bld.length - 1].type || '').slice(3), 10) < 2) {
       restart = true; WHP.toast('Size 1 is too small: the wombat needs size 2. Try again!'); setTimeout(function () { play('l1', curO); }, window.WH_TURBO ? 50 : 1500); return;
+    }
+    if (cur.id === 'l1' && !restart && G.pl[0].zoo.length === startZoo && G.pl[0].bld.slice(startBld).some(function (x) { return x.type === 'enc3'; }) && G.pl[0].money < 9) {
+      restart = true; WHP.toast('Size 3 left ' + G.pl[0].money + ' money, and the wombat costs 9. Try size 2!'); setTimeout(function () { play('l1', curO); }, window.WH_TURBO ? 50 : 1800); return;
     }
     while (s && s.ok(G)) { learned = s.learn; si++; s = cur.steps[si]; adv = true; }
     if (s && s.auto) { var s0 = s; setTimeout(function () { var g = $('#wh-go'); if (cur && cur.steps[si] === s0 && g && !g.disabled && vis(g)) g.click(); }, window.WH_TURBO || (window.GXS && GXS.on) ? 60 : 900); }
