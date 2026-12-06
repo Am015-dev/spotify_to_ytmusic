@@ -241,19 +241,20 @@
   GXS.add({ id: pre('quicksolo'), name: 'Quick game: Solo', ask: 'Pick Solo, read its rules, start', ls: LS, when: when,
     setup: function () { WHP.title(); },
     checks: [{ kind: 'play', name: 'Solo starts a one-player game', snap: function () { return {}; },
-      steps: [{ sel: function () { return [].filter.call(document.querySelectorAll('.wh-seg button'), function (b) { return b.textContent === 'Solo'; })[0]; }, after: 150 }, { sel: '#wh-quick', after: 300 }],
+      steps: [{ sel: '#wh-quick', after: 300 }, { sel: function () { return [].filter.call(document.querySelectorAll('.wh-seg button'), function (b) { return b.textContent === 'Solo'; })[0]; }, after: 150 }, { sel: '#wh-qstart', after: 300 }],
       idle: function () { return !!window.G && !!document.querySelector('#wh-title[hidden]'); },
       verify: function () { return (G.n === 1 && G.solo && G.soloLeft === 7) || 'n ' + G.n; } }],
     mut: [{ name: 'solo becomes 2 players', js: 'var _n=WH.newGame;WH.newGame=function(o){if(o.players===1){o.players=2;o.seats=[{ai:null,name:"You"},{ai:"easy",name:"R"}];delete o.solo}return _n(o)}' }] });
   // ---- looks: windows open for the contact sheet (engine-finished game, real windows)
-  function endState(G) { var p = G.pl[0], ap = 0; WH.DATA.animals.slice(20, 60).forEach(function (a) { if (ap < 90) { zooAdd(G, a.id); ap += a.ap; } }); p.appeal = ap; p.cons = Math.ceil((114 - ap) / 2) + 2; WH.finish(G); return G; }
+  // a REAL finished game (both seats played by the AI to the end), so every number on the result screen is legal and consistent (MISTAKES 29)
+  function endState(G) { var seat0 = G.seats[0].ai; G.seats.forEach(function (x) { x.ai = x.ai || 'normal'; }); for (var i = 0; i < 6000 && !G.over; i++) WH.apply(G, WHAI.choose(G, G.seats[WH.toMove(G)].ai)); G.seats[0].ai = seat0 || null; return G; }
   GXS.add({ id: pre('result'), name: 'Result: score breakdown', ask: 'Is every scoring part listed?', ls: LS, when: when,
     setup: function () { go(endState(base(35))); setTimeout(function () { WHP.showEnd(); }, 50); },
     checks: [{ kind: 'visible', sel: '.wh-result .wh-rtab', name: 'breakdown table' }, { kind: 'fn', name: 'final score row = engine', fn: function () { var t = [].filter.call(document.querySelectorAll('.wh-rtab tr'), function (r) { return /Final score/.test(r.textContent); })[0]; return (t && t.querySelectorAll('td')[0].textContent === String(WH.vp(G, 0))) || 'row ' + (t && t.textContent); } }],
     mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
   GXS.add({ id: pre('soloend'), name: 'Solo result', ask: 'Does it show the 0 target?', ls: LS, when: when,
     setup: function () { var G = WH.newGame({ players: 1, seats: [{ ai: null, name: 'You' }], seed: 45, map: 'A', solo: 'easy' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(endState(G)); setTimeout(function () { WHP.showEnd(); }, 50); },
-    checks: [{ kind: 'visible', sel: '.wh-result .wh-rsolo', name: 'solo target line' }, { kind: 'fn', name: 'solo win at score >= 0', fn: function () { return (G.winner === 0 && /You won/.test(document.querySelector('.wh-rtitle').textContent)) || 'winner ' + G.winner; } }],
+    checks: [{ kind: 'visible', sel: '.wh-result .wh-rsolo', name: 'solo target line' }, { kind: 'fn', name: 'solo title matches score >= 0', fn: function () { var v = WH.vp(G, 0), t = document.querySelector('.wh-rtitle').textContent; return ((v >= 0) === /You won/.test(t) && document.querySelector('.wh-rsolo').textContent.indexOf(String(v)) >= 0) || 'vp ' + v + ' title ' + t; } }],
     mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
   GXS.add({ id: pre('rules'), name: 'Rules book open', ask: 'Is the Rules book complete and readable?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); var d = document.querySelector('#rulesd .wh-legend'); if (d) d.scrollIntoView(); }, 80); },

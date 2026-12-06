@@ -415,4 +415,53 @@ body.wh-motion .wh-visitor{transition:none}
 .gx-drawer .wh-seg button.on{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 .gx-drawer .wh-solo{color:var(--ink);text-align:left}
 @media (min-width:1000px){.wh-start .wh-tbox{margin-bottom:4vh}.wh-tile{min-height:132px}.wh-tile b{font-size:21px}.wh-tile small{font-size:16px}}
+
+/* lessons: one glowing target; the rest goes quiet */
+.wh-lmute{opacity:.5;filter:saturate(.6)}
+.wh-hex.wh-lmute{opacity:1;filter:none}
+#wh-alt .wh-lmute{display:none}
+/* lessons: goal banner on the map, step bar, cheer, finale */
+#wh-lgoal{position:absolute;left:8px;right:8px;top:8px;z-index:6;display:flex;align-items:center;gap:10px;background:rgba(255,251,233,.96);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:6px 12px 8px 6px;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none}
+.wh-lgpt{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#3f8f4e;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:20px}
+.wh-lgtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.wh-lgtx small{font-size:13px;font-weight:800;color:#7a5a12;text-transform:uppercase;letter-spacing:.06em}
+.wh-lgtx b{font-size:17px;line-height:1.2}
+.wh-lgtx b.wh-voice{font-style:italic;font-weight:700;color:#2c5a26}
+.wh-lgbar{display:flex;gap:3px;margin-top:3px}
+.wh-lgbar i{flex:1;height:7px;border-radius:4px;background:#e2d6b4}
+.wh-lgbar i.on{background:var(--leaf)}
+.wh-lgbar i.cur{background:var(--gold);animation:whcur 1s ease-in-out infinite alternate}
+@keyframes whcur{to{opacity:.55}}
+#wh-cheer{position:fixed;left:50%;top:36%;z-index:62;transform:translate(-50%,-14px) scale(.85);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#3f8f4e,#2c6a39);color:#fff;border:3px solid #f3dfa6;border-radius:18px;padding:8px 20px;box-shadow:0 10px 26px rgba(0,0,0,.45);max-width:min(92vw,460px);text-align:center;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+#wh-cheer.wh-cheer-on{opacity:1;transform:translate(-50%,0) scale(1)}
+#wh-cheer b{font-family:'Cinzel',serif;font-size:22px;color:#ffe9a8}
+#wh-cheer span{font-size:16px;font-weight:700}
+#wh-finale{position:fixed;inset:0;z-index:88;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(63,143,78,.55),rgba(10,22,14,.88) 70%);color:#fff;text-align:center;animation:whfin .5s ease-out}
+@keyframes whfin{from{opacity:0}}
+#wh-finale h2{font-family:'Cinzel',serif;font-size:clamp(36px,10vw,68px);margin:0;color:#ffe9a8;text-shadow:0 4px 0 #3b2a0e,0 10px 30px rgba(0,0,0,.6);animation:whpopin .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes whpopin{from{transform:scale(.3);opacity:0}}
+.wh-fstars{display:flex;gap:12px}
+.wh-fstars i{width:58px;height:58px;background:#55584a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:whpopin .5s cubic-bezier(.3,1.6,.5,1) both}
+.wh-fstars i.on{background:linear-gradient(#ffe9a8,#e0a93b)}
+.wh-freward{display:flex;align-items:center;gap:14px;background:rgba(246,239,220,.97);color:var(--ink);border-radius:18px;padding:12px 18px 12px 12px;border:3px solid var(--gold);max-width:420px;text-align:left;animation:whpopin .6s .5s cubic-bezier(.3,1.6,.5,1) both}
+.wh-frimg{width:96px;height:96px;border-radius:14px;flex:0 0 96px;background:#cfc29c}
+.wh-freward div{display:flex;flex-direction:column;gap:2px}
+.wh-freward small{font-size:14px;font-weight:900;color:#b5442f;text-transform:uppercase}
+.wh-freward b{font-size:22px;font-family:'Cinzel',serif}
+.wh-freward span{font-size:16px}
+#wh-finale .wh-primary{min-width:240px;min-height:56px;font-size:20px}
+@media (min-width:1000px){.wh-lgtx b{font-size:19px}.wh-lgtx small{font-size:14px}#wh-lgoal{left:50%;right:auto;transform:translateX(-50%);width:min(620px,92%)}}
+
+/* result: big scores, highlights, breakdown on demand */
+.wh-rbig{display:flex;gap:10px;flex-wrap:wrap}
+.wh-rsc{flex:1 1 140px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fffaf0;border:2px solid #d6c79f;border-radius:16px;padding:10px}
+.wh-rsc.wh-me{border-color:var(--gold);background:#fff4d6}
+.wh-rsc small{font-size:15px;font-weight:800;color:#4a3f2c}
+.wh-rsc b{font-size:44px;font-weight:900;line-height:1;font-family:'Cinzel',serif}
+.wh-rsc span{font-size:14px;color:#4a3f2c;text-align:center}
+.wh-rhl{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.wh-rhl div{display:flex;flex-direction:column;align-items:center;background:var(--deep);color:#f3dfa6;border-radius:12px;padding:8px 2px}
+.wh-rhl b{font-size:22px}.wh-rhl span{font-size:13px;color:var(--paper)}
+.wh-rdet summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+@media (min-width:1000px){.wh-rhl span{font-size:15px}.wh-rsc span{font-size:15px}}
 </style></head>
