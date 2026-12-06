@@ -45,6 +45,8 @@
     '.gwst-cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.gwst-cc{display:flex;gap:10px;padding:8px;border:2px solid #d9c49a;border-radius:10px;background:#fbf3e0}' +
     '.gwst-cc .gwst-pt{width:56px;height:56px;border-width:2px;border-radius:10px}.gwst-cc b{display:block;font-size:16px}.gwst-cc small{display:block;font-size:14px;line-height:1.3;color:#4a3420}.gwst-cc q{display:block;font-size:14px;font-style:italic;margin-top:3px}' +
     '.gwst-hookline{max-width:30em;margin:8px auto 0;font-style:italic}' +
+    '.gwst-jbtn svg{width:22px;height:22px;display:block;margin:auto}.gwst-jbtn span{margin-left:6px}.gwst-jbtn{display:inline-flex;align-items:center;justify-content:center}' +
+    '@media (max-width:599px){.gxc-head .gwst-jbtn{padding:4px 0;width:44px}.gwst-jbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gxc-head .gxc-ib[aria-label^="War camp"],.gxc-head .gxc-score{padding-left:10px;padding-right:10px}}' +
     '@media (min-width:900px){.gwst-pt{width:124px;height:124px}.gwst-text{font-size:22px}.gwst-name{font-size:17px}.gwst-brief{padding:24px 26px 18px}.gwst-brief h2{font-size:28px}.gwst-brief p{font-size:18px}.gwst-ttl{font-size:16px}.gwst-brief .gwst-lbl,.gwst-goal b,.gwst-cons b,.gwst-new b,.gwst-cons,.gwst-new,.gwst-ch,.gwst-cc small,.gwst-cc q,.gwst-tag,.gwst-goal{font-size:16px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -186,7 +188,7 @@
     var r = open0.apply(GXC, a);
     try {
       var head = document.querySelector('.gxc .gxc-score'); if (head && !document.querySelector('.gwst-jbtn')) {
-        var jb = el('button', 'gxc-ib gwst-jbtn', 'Journal'); jb.type = 'button'; jb.setAttribute('aria-label', 'Journal: the story so far and the cast');
+        var jb = el('button', 'gxc-ib gwst-jbtn'); jb.type = 'button'; jb.innerHTML = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + ((window.ICONS || {}).candle || '') + '" fill="currentColor"/></svg><span>Journal</span>'; jb.setAttribute('aria-label', 'Journal: the story so far and the cast');
         jb.addEventListener('click', function () { S.journal(); }); head.parentNode.insertBefore(jb, head);
       }
     } catch (e) { }
