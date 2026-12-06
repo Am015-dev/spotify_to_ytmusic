@@ -48,7 +48,7 @@ function rRow(ev, box, cap, o, start, sc) {
   } });
   ev.push({ at: land, f: function () {
     cubes.forEach(function (c, i) { c.classList.add('down'); if (!ok(o.dice[i])) c.classList.add('miss'); });
-    if (o.rec) { o.rec.settled = true; o.rec.settleMs = land; }
+    if (o.rec) { o.rec.settled = true; o.rec.settleMs = land - start; }   // this row's tumble
     if (!hits) cnt.textContent = 'no hits';
   } });
   var k = 0; o.dice.forEach(function (v, i) {
@@ -201,12 +201,12 @@ var _rBeat = PACE.beat;
 PACE.beat = function (acc) {
   var r = _rBeat(acc); if (!r || !ROLL.on()) return r;
   var c = null; acc.evs.forEach(function (e) { if (e.k === 'card' && e.s !== UI.side && CARD[e.c]) c = e.c; });
-  if (c && window.cardHtml) { var old = document.getElementById('rcard'); if (old) old.remove(); var d = mk('div', '', cardHtml(c)); d.id = 'rcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
-    try { document.body.classList.add('rcard-on'); var bn = document.getElementById('pbeat').getBoundingClientRect(), dk = document.getElementById('dock').getBoundingClientRect(), top = Math.round(bn.bottom + 10), room = (dk.top > top + 120 ? dk.top : innerHeight) - top - 10;   // between the banner and the dock, never over Continue
+  if (c && window.cardHtml) { var old = document.getElementById('rivcard'); if (old) old.remove(); var d = mk('div', '', cardHtml(c)); d.id = 'rivcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
+    try { document.body.classList.add('rivcard-on'); var bn = document.getElementById('pbeat').getBoundingClientRect(), dk = document.getElementById('dock').getBoundingClientRect(), top = Math.round(bn.bottom + 10), room = (dk.top > top + 120 ? dk.top : innerHeight) - top - 10;   // between the banner and the dock, never over Continue
       d.style.top = top + 'px'; var h = d.offsetHeight; if (h > room) d.style.width = Math.max(120, Math.floor(200 * room / h)) + 'px'; } catch (x) { } }
   return r;
 };
 var _rUnb = PACE.unbanner;
-PACE.unbanner = function () { var c = document.getElementById('rcard'); if (c) c.remove(); document.body.classList.remove('rcard-on'); return _rUnb(); };
+PACE.unbanner = function () { var c = document.getElementById('rivcard'); if (c) c.remove(); document.body.classList.remove('rivcard-on'); return _rUnb(); };
 var _rStart = startGame;
-startGame = function (o) { ROLL.clear(); clearTimeout(ROLL.gt); ROLL.stage = null; ROLL.last = null; ROLL.key = null; ROLL.die = null; ROLL.fresh = false; var c = document.getElementById('rcard'); if (c) c.remove(); return _rStart(o); };
+startGame = function (o) { ROLL.clear(); clearTimeout(ROLL.gt); ROLL.stage = null; ROLL.last = null; ROLL.key = null; ROLL.die = null; ROLL.fresh = false; var c = document.getElementById('rivcard'); if (c) c.remove(); return _rStart(o); };

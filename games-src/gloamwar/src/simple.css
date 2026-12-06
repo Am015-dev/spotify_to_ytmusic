@@ -134,10 +134,10 @@ body:has(#sheet.on) #pbeat{opacity:0}
 .uic.plost.rpend{opacity:1;animation:none}
 .sbtn.rready{animation:spop .3s ease-out}
 .pspeed{display:block;margin:8px auto 0;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #c9a352;background:rgba(40,28,12,.9);color:#ffe9b8;font:inherit;font-size:14px;cursor:pointer}
-#rcard{position:fixed;left:50%;z-index:61;pointer-events:none;transform:translateX(-50%);width:200px;animation:rfade .25s ease-out}
+#rivcard{position:fixed;left:50%;z-index:61;pointer-events:none;transform:translateX(-50%);width:200px;animation:rfade .25s ease-out}
 @keyframes rfade{from{opacity:0}}
-#rcard .card.face{min-height:0;opacity:1!important}
-#rcard::before{content:'Rival card';display:block;width:max-content;margin:0 auto 6px;padding:3px 12px;border-radius:12px;background:#8f1f22;font:700 16px 'Alegreya Sans',Arial,sans-serif;color:#fff}
-body.rcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
+#rivcard .card.face{min-height:0;opacity:1!important}
+#rivcard::before{content:'Rival card';display:block;width:max-content;margin:0 auto 6px;padding:3px 12px;border-radius:12px;background:#8f1f22;font:700 16px 'Alegreya Sans',Arial,sans-serif;color:#fff}
+body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
 @media (min-width:1000px){#dtray .dt-x{font-size:17px}#dtray .dt-uses span{font-size:16px}.rcap{font-size:17px}.sdr>b.rcap{font-size:16px;max-width:130px}.rdeal{font-size:20px}.rdeal b{font-size:40px}.pspeed{font-size:16px}}
 #sscene .sbox>*{flex-shrink:0}
