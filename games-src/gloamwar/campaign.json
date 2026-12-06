@@ -353,7 +353,7 @@
     "mark": {
      "region": "hobstead",
      "kind": "cart",
-     "label": "Coal carts"
+     "label": "Oil carts"
     }
    }
   },
@@ -653,7 +653,7 @@
     "mark": {
      "region": "cragmaw",
      "kind": "cart",
-     "label": "Coal carts"
+     "label": "Oil carts"
     }
    }
   },
@@ -794,7 +794,7 @@
     "mark": {
      "region": "ferrystone",
      "kind": "boat",
-     "label": "Coal barge"
+     "label": "Oil barge"
     }
    }
   },
@@ -1397,7 +1397,7 @@
     "mark": {
      "region": "redheath",
      "kind": "banner",
-     "label": "Raider camp"
+     "label": "Corsair camp"
     }
    }
   },
@@ -1717,7 +1717,7 @@
   {
    "id": "c11",
    "act": 1,
-   "title": "Nyssa Hunts",
+   "title": "Nyssa's Hounds",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -3060,7 +3060,7 @@
     "mark": {
      "region": "brightwater",
      "kind": "banner",
-     "label": "Six raider bands"
+     "label": "Six Corsair bands"
     }
    }
   },
@@ -3441,7 +3441,7 @@
     "mark": {
      "region": "citadel",
      "kind": "gate",
-     "label": "Carved gate"
+     "label": "Gold mosaic gate"
     }
    }
   },
@@ -3728,7 +3728,7 @@
     "mark": {
      "region": "wraithpass",
      "kind": "ice",
-     "label": "Frozen pass"
+     "label": "Black-glass pass"
     }
    }
   },
@@ -3858,7 +3858,7 @@
     "mark": {
      "region": "sbrass",
      "kind": "cart",
-     "label": "Brass ploughs"
+     "label": "Bronze ploughs"
     }
    }
   },
@@ -4015,7 +4015,7 @@
     "mark": {
      "region": "fords",
      "kind": "banner",
-     "label": "Brass soldiers"
+     "label": "Bronze soldiers"
     }
    }
   },
@@ -6364,7 +6364,7 @@
    "outro": [
     {
      "who": "kestrel",
-     "text": "Kapnikon. My mother left at sixteen, the winter the fire went out. She never got warm."
+     "text": "Kapnikon. My mother left at sixteen, the winter the lamps went out. She never got warm."
     },
     {
      "who": "hobb",
@@ -6482,8 +6482,8 @@
     "games": 20,
     "moves": 74
    },
-   "brief": "South of Phasma Pass the sea freezes in sheets and the harbours are the only open water. Ostrak's corsairs sail out of Halikarna for Halmyra and Pharion, where the refugee boats are moored. Zoe has finally told the others where her mother was born. Hold Halmyra and Pharion until the end of turn 11.",
-   "sum": "Halmyra held; Zoe and Lukas confessed their own secrets on the southern coast.",
+   "brief": "Past Phasma Pass the sea is grey and the harbours freeze at the edges. Ostrak's corsairs sail out of Halikarna for Halmyra and Pharion, where the refugee boats are moored. Zoe has finally told the others where her mother was born. Hold Halmyra and Pharion.",
+   "sum": "Halmyra held; Zoe and Lukas confessed their own secrets on the grey coast.",
    "bg": "coast",
    "why": "Ostrak's hired corsairs come back with a bigger fleet.",
    "stage": {
@@ -6516,7 +6516,7 @@
     },
     {
      "who": "darian",
-     "text": "Burn it out. Then they can't sail. Then we walk south in peace."
+     "text": "Burn it out. Then they can't sail. Then we walk on in peace."
     }
    ],
    "outro": [
@@ -6526,7 +6526,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Their children asked me if the north still has summer. I said yes."
+     "text": "Their children asked me if the Empire still has summer. I said yes."
     },
     {
      "who": "darian",
@@ -6622,8 +6622,8 @@
     "games": 20,
     "moves": 59
    },
-   "brief": "Vatoussa is a fishing camp turned corsair base, the last dry beach on the frozen coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Destroy the army at Vatoussa by the end of turn 11.",
-   "sum": "The Empire League broke the Vatoussa corsair camp, letting the families walk out first.",
+   "brief": "Vatoussa is a fishing camp turned corsair base, the last dry beach on the grey coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Break the army camped at Vatoussa.",
+   "sum": "The Empire broke the Vatoussa corsair camp, letting the families walk out first.",
    "bg": "coast",
    "why": "The Vatoussa camp feeds the raids.",
    "stage": {
@@ -6669,7 +6669,7 @@
     },
     {
      "who": "skarn",
-     "text": "Charge the northerners. Not my people, Varkas. They've paid enough."
+     "text": "Charge the imperials. Not my people, Varkas. They've paid enough."
     }
    ],
    "opponent": {
@@ -6763,7 +6763,7 @@
     "games": 20,
     "moves": 88
    },
-   "brief": "Playing the Night Court. Ostrak of the Salt Corsairs needs open water to ship grain from the north before the steppe herds die. Halmyra's harbour has never frozen, even in forty winters. The Empire League holds it. Take Halmyra by the end of turn 14.",
+   "brief": "Playing the Night Court. Ostrak of the Salt Corsairs needs open water to ship grain home across the grey sea before the herds die. Halmyra's harbour has never frozen, even in forty winters. The Empire holds it. Varkas has already worked out the mooring fees. Take Halmyra.",
    "sum": "Playing the Night Court, Ostrak took Halmyra's ice-free harbour for his people.",
    "bg": "steppe",
    "why": "Ostrak wants a harbour that stays open in the cold.",
@@ -6801,7 +6801,7 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Steppe Gate lets the riders in. Every raid this year came through it."
+     "text": "Kampania lets the riders in. Every raid this year came through it."
     },
     {
      "who": "brokk",
@@ -6811,7 +6811,7 @@
    "outro": [
     {
      "who": "sylwen",
-     "text": "The gate is shut. The steppe is quiet. Too quiet. They're waiting for something."
+     "text": "The gate is shut. The salt road is quiet. Too quiet. They're waiting for something."
     },
     {
      "who": "kestrel",
@@ -6819,7 +6819,7 @@
     },
     {
      "who": "brokk",
-     "text": "So have I. My forge needs Furnace coal. We all need that mountain lit, whatever the Kalas say."
+     "text": "So have I. My forge needs Furnace embers. We all need that Furnace lit, whatever the Kalas say."
     }
    ],
    "opponent": {
@@ -6919,10 +6919,10 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Kampania is a walled town at the top of the steppe road, where the frozen south meets the warm north. Every Raider band of the year rode through it. Shut it, and the Company's flank is safe while it climbs the Furnace Road. Take Kampania by the end of turn 16.",
-   "sum": "The Empire League shut Kampania on the Corsairs.",
+   "brief": "Kampania is a walled town at the top of the salt road, where the grey country meets the green. Every Corsair band of the year rode through it. Shut it, and the Embassy's flank is safe while it climbs the Unlit Road. Take Kampania.",
+   "sum": "The Empire shut Kampania on the Corsairs.",
    "bg": "steppe",
-   "why": "Kampania lets the Corsairs into the north.",
+   "why": "Kampania lets the Corsairs over the frontier.",
    "stage": {
     "cam": "steppegate",
     "mark": {
@@ -6947,7 +6947,7 @@
    "intro": [
     {
      "who": "brokk",
-     "text": "The riders from Zarmeia come north. Thousands. Their horses look like coat racks."
+     "text": "The riders from Zarmeia are coming. Thousands. Their horses look like coat racks."
     },
     {
      "who": "sylwen",
@@ -7077,10 +7077,10 @@
     "games": 20,
     "moves": 69
    },
-   "brief": "The last free bands of the steppe come north from Zarmeia for the grass of Dendropolis and Hydrea. They are not raiding. They are moving, with grandmothers on the carts. Ostrak rides at their head. Hold Dendropolis and Hydrea until the end of turn 16.",
+   "brief": "The last free bands of the salt flats ride out of Zarmeia for the green grass of Dendropolis and Hydrea. They are not raiding. They are moving, with grandmothers on the carts and cooking pots tied under them. Ostrak rides at their head. Hold Dendropolis and Hydrea.",
    "sum": "Dendropolis held; Ostrak offered a truce: grass for peace.",
    "bg": "steppe",
-   "why": "The riders from Zarmeia come north for grass.",
+   "why": "The riders from Zarmeia come over the frontier for grass.",
    "stage": {
     "cam": "oakthrone",
     "mark": {
@@ -7105,7 +7105,7 @@
    "intro": [
     {
      "who": "skarn",
-     "text": "The south is ripe for taking. Cities, strongholds. Take what feeds us."
+     "text": "The Empire's border is ripe for taking. Cities, forts. Take what feeds us."
     },
     {
      "who": "voice",
@@ -7115,11 +7115,11 @@
    "outro": [
     {
      "who": "skarn",
-     "text": "The south bends. My people eat this winter. My horses eat this winter. That's all I ever asked for."
+     "text": "The border bends. My people eat this winter. My horses eat this winter. That's all I ever asked for."
     },
     {
      "who": "voice",
-     "text": "His Majesty thanks you. He also notes you offered the north a truce."
+     "text": "His Majesty thanks you. He also notes you offered the Empire a truce."
     },
     {
      "who": "skarn",
@@ -7224,8 +7224,8 @@
     "games": 20,
     "moves": 128
    },
-   "brief": "Playing the Night Court. Ostrak has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Salt Corsairs on the southern towns of the Empire League, taking granaries and walls before the snow closes the roads. Win 3 points of enemy cities and strongholds by the end of turn 16.",
-   "sum": "Playing the Night Court, Ostrak took southern towns for food, with the Voice watching.",
+   "brief": "Playing the Night Court. Ostrak has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Salt Corsairs on the border towns of the Empire, taking granaries and walls before the snow closes the roads. Take their cities and strongholds.",
+   "sum": "Playing the Night Court, Ostrak took border towns for food, with the Voice watching.",
    "bg": "steppe",
    "why": "Ostrak grabs what he can before winter.",
    "stage": {
@@ -7261,11 +7261,11 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Thanatra is half empty. The Marshal rode south to guard the gate."
+     "text": "Thanatra is half empty. The Marshal rode off to guard the gate."
     },
     {
      "who": "kestrel",
-     "text": "Now. Strike while he's away. And no, Theodora, we're not drowning the relic in it."
+     "text": "Now. Strike while he's away. And no, Abbess, we're not sinking the Relic in it."
     }
    ],
    "outro": [
@@ -7275,11 +7275,11 @@
     },
     {
      "who": "orrin",
-     "text": "And the south stays dark forever. The Relic doesn't melt in water, Warden. Only in the Furnace."
+     "text": "And their lamps stay dark forever. Water won't take that fire back, Abbess. Only the Furnace will."
     },
     {
      "who": "sylwen",
-     "text": "I know. I wanted somebody to say it out loud. Fine. The mountain."
+     "text": "I know. I wanted somebody to say it out loud. Fine. The Furnace."
     }
    ],
    "opponent": {
@@ -7394,10 +7394,10 @@
     "games": 20,
     "moves": 106
    },
-   "brief": "Thanatra is a lake town that feeds the Night Throne's armies, and Theodora still thinks its lake is deep enough to sink the Relic forever. The Wraith-Marshal has taken most of the garrison to the black gate. Zoe has counted the rest. Take Thanatra by the end of turn 14.",
-   "sum": "Thanatra fell; Theodora let go of drowning the Relic.",
+   "brief": "Thanatra is a lake town that feeds the Night Throne's armies, and Theodora still thinks its lake is deep enough to hide the Relic forever. The Wraith-Marshal has taken most of the garrison to Mavropyle. Zoe has counted the rest. Take Thanatra.",
+   "sum": "Thanatra fell; Theodora let go of sinking the Relic.",
    "bg": "woods",
-   "why": "The Marshal has ridden south; Thanatra is half empty.",
+   "why": "The Marshal has ridden to the gate; Thanatra is half empty.",
    "stage": {
     "lan": "coldstead",
     "foe": [
@@ -7419,7 +7419,7 @@
   {
    "id": "c40",
    "act": 3,
-   "title": "The Furnace Road",
+   "title": "The Unlit Road",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -7429,7 +7429,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "Reach the gate, then three steps up. Lamp in front, lad. Always."
+     "text": "Mavropyle, then three steps up. Lamp in front, lad. Always."
     },
     {
      "who": "pell",
@@ -7439,7 +7439,7 @@
    "outro": [
     {
      "who": "orrin",
-     "text": "Over halfway. You can see the Furnace's mouth from here. Dark as a cold oven."
+     "text": "Over halfway. You can see the Furnace doors from here. Dark as a cold oven."
     },
     {
      "who": "pell",
@@ -7537,8 +7537,8 @@
     "games": 20,
     "moves": 28
    },
-   "brief": "The Company climbs the Furnace Road through falling ash. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the mountain it drank, as if it wants to go home. Climb the Furnace Road to step 3 by the end of turn 16.",
-   "sum": "The Company climbed halfway up the Furnace Road; the Relic grew heavier near home.",
+   "brief": "The Embassy climbs the Unlit Road through falling ash, past houses in Nyktos that have been dark for forty years. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the Furnace it came from, as if it wants to go home. Climb the Unlit Road.",
+   "sum": "The Embassy climbed halfway up the Unlit Road; the Relic grew heavier near home.",
    "bg": "road",
    "why": "The bearers must climb while the armies hold the gate.",
    "stage": {
@@ -7572,25 +7572,25 @@
    "intro": [
     {
      "who": "grell",
-     "text": "They're close to the Furnace. If they melt it, His Majesty gets nothing to wear."
+     "text": "They're close to the Furnace. If they unmake it, His Majesty gets nothing to wear."
     },
     {
      "who": "voice",
-     "text": "Push them hard. His Majesty would rather have the Relic than a summer he didn't take."
+     "text": "Push them hard. His Majesty would rather have the Relic than a fire he didn't take."
     }
    ],
    "outro": [
     {
      "who": "grell",
-     "text": "They stumble. The small one carries it with his elbows now. His hands are gone white."
+     "text": "They stumble. The small one carries it with his elbows now. His hands have gone white."
     },
     {
      "who": "voice",
-     "text": "Good. The relic is ours soon."
+     "text": "Good. The Relic is ours soon."
     },
     {
      "who": "grell",
-     "text": "Is it? If they melt it, the mountain lights. Kapnikon gets warm. Why do we need a relic?"
+     "text": "Is it? If they unmake it, the Furnace lights. Kapnikon gets warm. Why do we need a relic?"
     }
    ],
    "opponent": {
@@ -7669,7 +7669,7 @@
     "games": 20,
     "moves": 62
    },
-   "brief": "Playing the Night Court. Nyssa has hunted the Company across the whole map and now they are on the Unlit King's own mountain. The Voice wants the Relic for the King's head. Nyssa has started to wonder if a melted Relic would warm Kapnikon just as well. She hunts anyway. Push the corruption to 9 by the end of turn 16.",
+   "brief": "Playing the Night Court. Nyssa has hunted the Embassy across the whole map, and now they are in the Unlit King's own city. The Voice wants the Relic round the King's neck. Nyssa has started to wonder if an unmade Relic would light Kapnikon just as well. Wear the bearers down.",
    "sum": "Playing the Night Court, Nyssa hunted the bearers to the Furnace and began to doubt the King.",
    "bg": "road",
    "why": "Nyssa and the Voice close in near the Furnace.",
@@ -7706,7 +7706,7 @@
    "intro": [
     {
      "who": "darian",
-     "text": "Phasma Pass guards the Throne's flank. Take it and the Night Court have to look at us, not the mountain."
+     "text": "Phasma Pass guards the Throne's flank. Take it and the Night Court have to look at us, not the Furnace."
     },
     {
      "who": "kestrel",
@@ -7716,11 +7716,11 @@
    "outro": [
     {
      "who": "darian",
-     "text": "The pass is ours again. I put my hand on the ice. I said sorry. It's a start."
+     "text": "The pass is ours again. I put my hand on the glass. I said sorry. It's a start."
     },
     {
      "who": "kestrel",
-     "text": "The armies need someone at the Citadel for the end. Or the relic needs Kosmas."
+     "text": "The armies need someone at the City for the end. Or the Relic needs Kosmas."
     },
     {
      "who": "orrin",
@@ -7835,8 +7835,8 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Leon leads the last armies of the Empire League back into Phasma Pass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Furnace Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass by the end of turn 14.",
-   "sum": "Leon retook Phasma Pass and apologised to the frozen army.",
+   "brief": "Leon leads the last armies of the Empire back into Phasma Pass, past the faces in the black glass. If the pass falls, the Marshal must turn his host away from the Unlit Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass.",
+   "sum": "Leon retook Phasma Pass and apologised to the burned army in the glass.",
    "bg": "pass",
    "why": "Taking the pass forces the Night Court to look away from the Furnace.",
    "echo": [
@@ -7869,7 +7869,7 @@
     "mark": {
      "region": "wraithpass",
      "kind": "ice",
-     "label": "Frozen faces"
+     "label": "Faces in the glass"
     }
    }
   },
@@ -7900,7 +7900,7 @@
     },
     {
      "who": "kestrel",
-     "text": "My mother's sister is in that row. I found the name. Southern letters."
+     "text": "My mother's sister is in that row. I found the name. Frontier letters."
     },
     {
      "who": "hobb",
@@ -7983,8 +7983,8 @@
     "games": 20,
     "moves": 69
    },
-   "brief": "The last road to the black gate runs through Kapnikon, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Company walks through on the last two candles. Keep the corruption below 11 until the end of turn 7.",
-   "sum": "The Company walked through Kapnikon on its last two candles; Zoe found her aunt's grave.",
+   "brief": "The last road to Mavropyle runs through Kapnikon, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Embassy walks through on its last two candles. Keep the frost off the bearers.",
+   "sum": "The Embassy walked through Kapnikon on its last two candles; Zoe found her aunt's grave.",
    "bg": "charglen",
    "why": "The last road to the gate runs through Nyssa's village.",
    "echo": [
@@ -8047,7 +8047,7 @@
    "outro": [
     {
      "who": "king",
-     "text": "Let them knock. The gate is mine, and the mountain behind it."
+     "text": "Let them knock. The gate is mine, and the Furnace behind it."
     },
     {
      "who": "king",
@@ -8055,7 +8055,7 @@
     },
     {
      "who": "marshal",
-     "text": "And if they melt it, Majesty? The summer comes back without you wearing anything."
+     "text": "And if they unmake it, Majesty? The fire comes home without you wearing anything."
     }
    ],
    "opponent": {
@@ -8170,7 +8170,7 @@
     "games": 20,
     "moves": 93
    },
-   "brief": "Playing the Night Court. The Unlit King has come down from the Night Throne for the first time in the war. He is forty-eight and looks seventy. He walks the black gate and counts the graves of Kapnikon from the wall. Hold Mavropyle and Phasma Pass until the end of turn 8.",
+   "brief": "Playing the Night Court. The Unlit King has come down from Nyktos for the first time in the war. He is forty-eight and looks seventy. He walks the walls of Mavropyle and counts the graves of Kapnikon from them, one name at a time. Hold Mavropyle and Phasma Pass.",
    "sum": "Playing the Night Court, the Unlit King held his gate and counted the graves of Kapnikon.",
    "bg": "camp",
    "why": "The King himself takes the field at the black gate.",
@@ -8198,7 +8198,7 @@
    "intro": [
     {
      "who": "kestrel",
-     "text": "The plain before the Furnace. One host left, and it's standing in our way."
+     "text": "The plain below the Furnace. One host left, and it's standing in our way."
     },
     {
      "who": "darian",
@@ -8335,10 +8335,10 @@
     "games": 20,
     "moves": 87
    },
-   "brief": "Spodion is a field of black glass at the foot of the Furnace, where the mountain's fire ran out forty winters ago and cooled in waves. The Night Throne's last field host stands on it. Behind them, the Furnace Road climbs to the top. Destroy the army at Spodion by the end of turn 10.",
-   "sum": "The Empire League cleared Spodion, the black-glass field at the foot of the Furnace.",
+   "brief": "Spodion is a field of black glass below Nyktos, where the Furnace's last fire ran out forty winters ago and cooled in waves. The Night Throne's last field host stands on it. Behind them, the Unlit Road climbs to the Furnace doors. Break the army at Spodion.",
+   "sum": "The Empire cleared Spodion, the black-glass field below the Furnace.",
    "bg": "road",
-   "why": "A host waits on the plain before the Furnace.",
+   "why": "A host waits on the plain below the Furnace.",
    "stage": {
     "lan": "mallowwick",
     "cam": "cinderplain",
@@ -8362,7 +8362,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "The Voice has come for the relic himself. He's standing on step two."
+     "text": "The Voice has come for the Relic himself. He's standing on step two."
     },
     {
      "who": "kestrel",
@@ -8372,11 +8372,11 @@
    "outro": [
     {
      "who": "voice",
-     "text": "On the King's head it would warm my country by morning. You know that's true."
+     "text": "Round the King's neck it would light my country by morning. You know that's true."
     },
     {
      "who": "pell",
-     "text": "And freeze ours by the next one. You know that's true too."
+     "text": "And burn ours by the next one. You know that's true too."
     },
     {
      "who": "orrin",
@@ -8470,10 +8470,10 @@
     "games": 20,
     "moves": 89
    },
-   "brief": "The Voice of the Throne stands on the Furnace Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Relic could do on the right head: warm the south in a single night. He even sounds sorry. Climb the Furnace Road to step 3 by the end of turn 16.",
+   "brief": "The Voice of the Throne stands on the Unlit Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Relic could do round the right neck: light his country in a single night. He even sounds sorry. Climb the Unlit Road.",
    "sum": "The Voice tried to talk the bearers into giving the Relic to the King, and failed.",
    "bg": "road",
-   "why": "The Voice comes for the relic himself.",
+   "why": "The Voice comes for the Relic himself.",
    "echo": [
     {
      "f": "confess",
@@ -8510,7 +8510,7 @@
   {
    "id": "c47",
    "act": 3,
-   "title": "Furnace Fires",
+   "title": "Furnace Doors",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -8519,11 +8519,11 @@
    "intro": [
     {
      "who": "hobb",
-     "text": "No candles left. The last one burned down at the gate. I can feel the mountain from here."
+     "text": "No candles left. The last one burned down at the gate. I can feel the Furnace from here."
     },
     {
      "who": "pell",
-     "text": "Gate, then four steps. We carry each other. You said that once, at home."
+     "text": "Four steps. We carry each other. You said that once, at home."
     }
    ],
    "outro": [
@@ -8627,10 +8627,10 @@
     "games": 20,
     "moves": 26
    },
-   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the Relic in the relic drinks it as fast as it comes. Climb the Furnace Road to step 4 by the end of turn 16.",
-   "sum": "The candles ran out and nobody turned round; the Company reached the last step.",
+   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the flame in the Relic drinks it as fast as it comes. Climb the Unlit Road.",
+   "sum": "The candles ran out and nobody turned round; the Embassy reached the last step.",
    "bg": "kiln",
-   "why": "The heat of the mountain fights the Relic's cold.",
+   "why": "The heat of the Furnace fights the Relic's cold.",
    "stage": {
     "lan": "rowanfield",
     "foe": [
@@ -8682,7 +8682,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Is he? Nobody knows. He's on the mountain. We hold the sea and hope."
+     "text": "Is he? Nobody knows. He's at the Furnace. We hold the sea and hope."
     }
    ],
    "opponent": {
@@ -8776,7 +8776,7 @@
     "games": 20,
     "moves": 88
    },
-   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock where Ostrak's hired ships winter. While the Company climbs, the Empire League's fleets must cut off the raiders so nothing reaches the black gate by sea. Take Halikarna by the end of turn 16.",
+   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock past Salina where Ostrak's hired ships winter. While the Embassy climbs, the Empire's fleets must cut off the raiders so nothing reaches Mavropyle by sea. The fire-ships are ready. Take Halikarna.",
    "sum": "The fleets took Halikarna and freed the refugee boats.",
    "bg": "coast",
    "why": "Halikarna is the last harbour feeding the raids.",
@@ -8814,11 +8814,11 @@
    "intro": [
     {
      "who": "kestrel",
-     "text": "Tephra feeds the Spire. Grey barley. It's the only thing that grows here."
+     "text": "Tephra feeds Nyktos. Grey barley. It's the only thing that grows here."
     },
     {
      "who": "darian",
-     "text": "Take it. Make them hungry enough to come down off the mountain."
+     "text": "Take it. Make them hungry enough to come down off the road."
     }
    ],
    "outro": [
@@ -8828,7 +8828,7 @@
     },
     {
      "who": "darian",
-     "text": "Then leave them their barley. We're here for the Spire, not their supper."
+     "text": "Then leave them their barley. We're here for Nyktos, not their supper."
     },
     {
      "who": "kestrel",
@@ -8932,10 +8932,10 @@
     "games": 20,
     "moves": 127
    },
-   "brief": "Tephra is a valley of grey barley that grows in ash and feeds the Night Throne's Spire guard. Take it and the guard on the Furnace Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Furnace. Take Tephra by the end of turn 16.",
-   "sum": "The Empire League took Tephra and left the farmers their grey barley.",
+   "brief": "Tephra is a valley of grey barley that grows in ash and feeds the King's guard in Nyktos. Take it and the guard on the Unlit Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Furnace. Take Tephra.",
+   "sum": "The Empire took Tephra and left the farmers their grey barley.",
    "bg": "road",
-   "why": "Tephra feeds the Spire and its guard.",
+   "why": "Tephra feeds the King's guard in Nyktos.",
    "stage": {
     "lan": "yarrowdale",
     "foe": [
@@ -8969,25 +8969,25 @@
    "intro": [
     {
      "who": "marshal",
-     "text": "The woods people march on Thanatra. Again. The Warden wants my lake."
+     "text": "The monks march on Thanatra. Again. The Abbess wants my lake."
     },
     {
      "who": "king",
-     "text": "Hold it, and my gate. Whatever happens on the mountain."
+     "text": "Hold it, and my gate. Whatever happens at the Furnace."
     }
    ],
    "outro": [
     {
      "who": "marshal",
-     "text": "They bled on our walls. Good bowmen. Better than ours."
+     "text": "They bled on our walls. Good bowmen, for monks. Better than ours."
     },
     {
      "who": "king",
-     "text": "Marshal. Look at the mountain. My eyes are old. Tell me. Is it glowing?"
+     "text": "Marshal. Look up at the Furnace. My eyes are old. Tell me. Is it glowing?"
     },
     {
      "who": "marshal",
-     "text": "It's glowing, Majesty. For the first time since I came out of the ice. I'd forgotten that colour."
+     "text": "It's glowing, Majesty. For the first time since I walked out of the pass. I'd forgotten that colour."
     }
    ],
    "opponent": {
@@ -9088,7 +9088,7 @@
     "games": 20,
     "moves": 118
    },
-   "brief": "Playing the Night Court. Theodora's Mountain Monks march on Thanatra and the black gate behind it, to keep the Night Throne's eyes off the Furnace. The Marshal knows exactly what they are doing. He holds anyway, because holding is all he has ever done. Hold Thanatra and Mavropyle until the end of turn 16.",
+   "brief": "Playing the Night Court. Theodora's Mountain Monks march on Thanatra and the black gate behind it, to keep the Night Throne's eyes off the Furnace. The Marshal knows exactly what they are doing. He holds anyway, because holding is all he has ever done. Hold Thanatra and Mavropyle.",
    "sum": "Playing the Night Court, the Marshal held Thanatra and saw the Furnace begin to glow.",
    "bg": "camp",
    "why": "The Marshal defends the Throne's lake and gate.",
@@ -9098,7 +9098,7 @@
     "mark": {
      "region": "gallowmere",
      "kind": "banner",
-     "label": "Warden banners"
+     "label": "Monks' banners"
     }
    }
   },
@@ -9121,7 +9121,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold them. Buy the relic time. Then come and eat plums at my orchard."
+     "text": "Hold them. Buy the Relic time. Then come and eat plums at my orchard."
     }
    ],
    "outro": [
@@ -9131,11 +9131,11 @@
     },
     {
      "who": "kestrel",
-     "text": "Look south, Leon. The sky over the Furnace has gone orange. That's no sunset. That's the mountain."
+     "text": "Look past the frontier, Leon. The sky over Nyktos has gone orange. That's no sunset. That's the Furnace."
     },
     {
      "who": "darian",
-     "text": "Go, little ones. Go. Finish it. I'll chisel the gate myself afterwards."
+     "text": "Go, little ones. Go. Finish it. I'll pick my grandfather out of that mosaic myself."
     }
    ],
    "opponent": {
@@ -9230,10 +9230,10 @@
     "games": 20,
     "moves": 117
    },
-   "brief": "The Unlit King has thrown everything left at the Chrysopolis, hoping a fallen city will call the Company back from the Furnace. Leon stands under the carving of his grandfather. Today he will hold the walls the hard way, with soldiers and no relic. Hold Porthmos and the Chrysopolis until the end of turn 12.",
-   "sum": "The Chrysopolis held the last attack the hard way, without the Relic.",
+   "brief": "The Unlit King has thrown everything left at Chrysopolis, hoping a fallen city will call the Embassy back from the Furnace. Leon stands under his grandfather's mosaic. Today he will hold the walls the hard way, with soldiers and no relic. Hold Porthmos and Chrysopolis.",
+   "sum": "Chrysopolis held the last attack the hard way, without the Relic.",
    "bg": "citadel",
-   "why": "Everything the Night Court have left comes for the Citadel.",
+   "why": "Everything the Night Court have left comes for Chrysopolis.",
    "echo": [
     {
      "f": "brass",
@@ -9280,17 +9280,17 @@
     },
     {
      "who": "pell",
-     "text": "Then let's not waste it. Arms round the relic. Up."
+     "text": "Then let's not waste it. Arms round the Relic. Up."
     }
    ],
    "outro": [
     {
      "who": "orrin",
-     "text": "The Relic's gone in. Listen to it hiss. Like a wet wick."
+     "text": "The fire's gone in. Listen to it roar. Like the lamp-house at dusk."
     },
     {
      "who": "kestrel",
-     "text": "The ash has stopped falling. Look up. That's rain. That's rain on the Night Throne."
+     "text": "The ash has stopped falling. Look up. That's rain. That's rain on Nyktos."
     },
     {
      "who": "pell",
@@ -9417,8 +9417,8 @@
     "games": 20,
     "moves": 39
    },
-   "brief": "The Unlit King stands at the mouth of the Furnace with the Marshal and the Voice. He wants the Relic on his head and the south warm by morning, and he will freeze the north to do it. Nikon can't feel his hands. Climb the Furnace Road to step 5 by the end of turn 16.",
-   "sum": "Nikon dropped the Relic into the Furnace; the mountain lit and rain fell on the Night Throne.",
+   "brief": "The Unlit King stands at the Furnace doors with the Marshal and the Voice. He wants the Relic round his neck and its fire turned on the Golden City, and he has the graves to justify it. Nikon can't feel his hands. Climb the Unlit Road to the Furnace.",
+   "sum": "Nikon gave the fire back to the Furnace; it roared, and rain fell on Nyktos.",
    "bg": "kiln",
    "why": "The King and both strategoi stand between the bearers and the Furnace.",
    "echo": [
