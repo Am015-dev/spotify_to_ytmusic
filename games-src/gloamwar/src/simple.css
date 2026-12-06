@@ -128,7 +128,7 @@ body:has(#sheet.on) #pbeat{opacity:0}
 .rcap{display:block;text-align:center;font:700 15px/1.2 var(--gx-ui,'Alegreya Sans',sans-serif);color:#ffe08a;min-height:1.2em;margin:4px 0}
 .sdr>b.rcap{flex:0 0 auto;max-width:96px;color:#ffe08a;font-size:14px}
 .rcap.g{color:#ffb1a6}.rcap.d{color:#b6d3ff}
-.rdeal{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 4px;font:700 17px/1.1 Cinzel,serif;color:#fff3d6}
+.rdeal{position:static!important;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:10px 0 4px;font:700 17px/1.1 Cinzel,serif;color:#fff3d6}
 .rdeal b{font-size:34px;margin-left:6px;vertical-align:-4px}.rdeal .d b{color:#9cc4ff}.rdeal .g b{color:#ff8a7a}
 .rdeal.pop{animation:spop .35s ease-out}
 .uic.plost.rpend{opacity:1;animation:none}

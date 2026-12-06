@@ -81,7 +81,7 @@ ROLL.battle = function (el, k, R, sb) {
   var aEnd = rRow(ev, aBox, mid, ra, 0, sc), dEnd = rRow(ev, dBox, mid, rd, aEnd, sc);
   var deal = mk('p', 'rdeal', '<span class="' + (as === 'G' ? 'g' : 'd') + '">' + sideName(as) + ' deals <b>' + (R.B.hA || 0) + '</b></span><span class="' + (ds === 'G' ? 'g' : 'd') + '">' + sideName(ds) + ' deals <b>' + (R.B.hD || 0) + '</b></span>');
   deal.style.display = 'none'; (res || el.querySelector('.sbtns')).insertAdjacentElement('beforebegin', deal);
-  ev.push({ at: dEnd, f: function (anim) { deal.style.display = ''; if (anim) { deal.classList.add('pop'); try { sfx('hit'); buzz(25); } catch (x) { } if (fld) fld.classList.add('clash'); } else if (fld) fld.classList.add('clashed'); } });
+  ev.push({ at: dEnd, f: function (anim) { deal.style.display = ''; if (mid) { mid.className = 'rcap'; mid.textContent = ''; } if (anim) { deal.classList.add('pop'); try { sfx('hit'); buzz(25); } catch (x) { } if (fld) fld.classList.add('clash'); } else if (fld) fld.classList.add('clashed'); } });
   // losses: the defender's first (the attacker's hits), then the attacker's; each fades 400 ms after the last
   var lost = [], t = dEnd + 1250;
   [dArm, aArm].forEach(function (A) { if (A) A.querySelectorAll('.uic.plost').forEach(function (u) { u.style.animation = 'none'; u.classList.add('rpend'); lost.push({ u: u, arm: A }); }); });
