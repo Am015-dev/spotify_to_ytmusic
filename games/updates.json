@@ -1,5 +1,20 @@
 [
  {
+  "date": "2026-12-06",
+  "game": "wildhaven",
+  "title": "Wildhaven: painted cast portraits, landscape story scenes, better animal pictures, smoother moves",
+  "items": [
+   "item"
+  ],
+  "check": "Open the journey, start First Fence: the story shows a painted portrait on a landscape; map shows L1-L3 and scenario 1",
+  "scn": [
+   "wh-jstage"
+  ],
+  "ask": [
+   null
+  ]
+ },
+ {
   "date": "2026-12-05",
   "game": "wildhaven",
   "title": "Wildhaven: test gate fix",
