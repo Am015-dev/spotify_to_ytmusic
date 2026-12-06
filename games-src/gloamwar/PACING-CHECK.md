@@ -65,3 +65,8 @@ Engine and AI untouched (only the words in their log lines changed).
   "Skip to my turn" is always there.
 - Nation-wide moves (go to war, card draws) have no single place, so their beat has no camera move.
 - The pc `menu` scenario failure is shared-shell work for the orchestrator.
+
+## dice2 (6 Dec 2026): dice you can follow
+See `DICE-PACING.md`. Speed is now Slow (waits for every tap; default chapters 1-10; old "Tap" saves map to it) / Normal /
+Fast / Instant. Beats stay >= 1.3 s, the rival never moves within 850 ms of the last change (gate 800 ms). Scenarios 54/54 (the
+PC menu failure above is fixed in the game).
