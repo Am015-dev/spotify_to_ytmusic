@@ -519,7 +519,7 @@ function showResult() {
   sfx(won ? 'win' : 'lose');
   $('#resH').textContent = won ? 'Victory' : 'Defeat'; $('#res').className = 'scr' + (won ? ' won' : ' lost');
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
-  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'lantern' : 'leader'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
+  $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
   $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = [[G.turn, G.turn === 1 ? 'turn' : 'turns'], [(G.stats['w' + me] || 0) + '/' + G.stats.battles, 'battles won'], [G.stats['c' + me] || 0, 'cards played'], [G.stats['k' + me] || 0, 'cities taken']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
