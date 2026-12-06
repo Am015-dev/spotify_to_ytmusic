@@ -2,11 +2,12 @@
    the camera goes there, the change animates (stacks slide, flags rise, clash + shake, taint pulse, lantern glow, cards fly),
    then Continue (Speed: Tap to continue / Slow / Normal / Fast in Menu). "What just happened?" replays the last move.
    Under the fake clock (?fast=1) there are no beats and no motion; reduced motion keeps the beats but drops the motion. */
-var PACE = { cur: null, last: null, acc: null, t0: 0, lw: null, won: false, AUTO: { slow: 2600, normal: 1600, fast: 950 } };
+var PACE = { cur: null, last: null, acc: null, t0: 0, lw: null, won: false, AUTO: { normal: 1600, fast: 950, instant: 450 } };
 PACE.mode = function () {
   var v = null; try { v = localStorage.getItem('gw-speed'); } catch (e) { }
-  if (v === 'tap' || v === 'slow' || v === 'normal' || v === 'fast') return v;
-  return window.SIMPLE && SIMPLE.chap() > 10 && SIMPLE.chap() < 99 ? 'normal' : 'tap';   // tap to continue for the first 10 chapters
+  if (v === 'tap') return 'slow';   // old saves: Tap is now Slow
+  if (v === 'slow' || v === 'normal' || v === 'fast' || v === 'instant') return v;
+  return window.SIMPLE && SIMPLE.chap() > 10 && SIMPLE.chap() < 99 ? 'normal' : 'slow';   // Slow (waits for every tap) for the first 10 chapters
 };
 PACE.setMode = function (v) { try { localStorage.setItem('gw-speed', v); } catch (e) { } };
 PACE.on = function () { return !UI.fast && window.SIMPLE && SIMPLE.active() && !!G; };
@@ -80,7 +81,7 @@ PACE.banner = function (t, s, cls) {
   b.textContent = t; b.className = 'pbeat on ' + (s === 'G' ? 'g' : s === 'D' ? 'd' : '') + (cls ? ' ' + cls : ''); PACE.bt = Date.now(); clearTimeout(PACE.bto);
 };
 PACE.unbanner = function () { var b = document.getElementById('pbeat'); if (b) b.className = 'pbeat'; };
-PACE.flashBanner = function (t, s, cls, ms) { PACE.banner(t, s, cls); PACE.bto = setTimeout(PACE.unbanner, Math.max(900, ms || 1300)); };
+PACE.flashBanner = function (t, s, cls, ms) { PACE.banner(t, s, cls); PACE.bto = setTimeout(PACE.unbanner, Math.max(1300, ms || 1300)); };
 // ---------------------------------------------------------------- the beat: show, wait, continue
 PACE.beat = function (acc) {
   var text = PACE.sentence(acc); if (!text) return false;
@@ -91,12 +92,12 @@ PACE.beat = function (acc) {
   PACE.banner(text, acc.side); var dx = document.getElementById('dexp'); if (dx) dx.classList.remove('on');   // the dice card steps aside
   if (rids[0] && !MV.seen(rids[0])) MV.focus(rids[0], innerWidth < 700 ? Math.max(MV.k, 0.9) : 0, true);
   var md = PACE.mode(); clearTimeout(PACE.at);
-  if (md !== 'tap') { var t = G.turn; PACE.at = setTimeout(function () { if (SIMPLE.pending === 'beat' && G && G.turn === t) PACE.go(); }, PACE.AUTO[md]); }
+  if (md !== 'slow') { var t = G.turn; PACE.at = setTimeout(function () { if (SIMPLE.pending === 'beat' && G && G.turn === t) PACE.go(); }, PACE.AUTO[md]); }
   return true;
 };
 PACE.go = function (skip) {
   if (SIMPLE.pending !== 'beat') return;
-  var wait = 900 - (Date.now() - PACE.bt); if (wait > 0 && !skip) { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, wait); return; }   // every banner stays at least 0.9 s
+  var wait = 1300 - (Date.now() - PACE.bt); if (wait > 0 && !skip) { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, wait); return; }   // every banner stays at least 1.3 s (gate 1.2 s)
   clearTimeout(PACE.at); clearTimeout(PACE.gt); PACE.unbanner(); SIMPLE.pending = null;
   if (skip) SIMPLE.skip = true;
   step();
@@ -119,8 +120,8 @@ playEvents = function (evs, byAI) {
   return _pPlay(evs, byAI);
 };
 var _pAi = aiStep;
-aiStep = function () {   // the rival never moves within 650 ms of the last change, so every change can be seen
-  if (PACE.on() && PACE.lastT) { var w = 650 - (Date.now() - PACE.lastT); if (w > 0) { later(aiStep, w); return; } }
+aiStep = function () {   // the rival never moves within 850 ms of the last change, so every change can be seen
+  if (PACE.on() && PACE.lastT) { var w = 850 - (Date.now() - PACE.lastT); if (w > 0) { later(aiStep, w); return; } }
   return _pAi();
 };
 apply = function (m, byAI, auto) {
@@ -164,8 +165,8 @@ SIMPLE.dock = function () {
   var el = document.getElementById('sdock'); if (!el) return;
   var P = SIMPLE.pending, rival = sideName(other(UI.side));
   if (P === 'beat' && PACE.cur) {
-    var md = PACE.mode(), nx = human(sideToAct(G)) ? 'your turn next' : md === 'tap' ? 'next ' + rival + ' move' : 'goes on in a moment';
-    el.innerHTML = '<div class="sql"><p class="sq">' + PACE.cur.text + '</p></div><p class="ssub">' + rival + '’s move ' + PACE.cur.n + ' · ' + (md === 'tap' ? 'tap Continue when ready' : 'Speed: ' + md) + '</p>'
+    var md = PACE.mode(), nx = human(sideToAct(G)) ? 'your turn next' : md === 'slow' ? 'next ' + rival + ' move' : 'goes on in a moment';
+    el.innerHTML = '<div class="sql"><p class="sq">' + PACE.cur.text + '</p></div><p class="ssub">' + rival + '’s move ' + PACE.cur.n + ' · ' + (md === 'slow' ? 'tap Continue when ready' : 'Speed: ' + md) + '</p>'
       + '<div class="sbtns"><button type="button" class="sbtn pri" data-act="beat" data-primary="1"><b>Continue</b><span class="sml">' + nx + '</span></button>'
       + (human(sideToAct(G)) ? '' : '<div class="ssec"><button type="button" class="sbtn sec" data-act="bskip" data-secondary="1"><b>Skip to my turn</b><span class="sml">play the rest fast</span></button></div>') + '</div>'
       + '<button type="button" class="pwhat" id="pwhat" aria-label="What just happened? Replay the last move">What just happened?</button>';
