@@ -44,6 +44,7 @@ var WHJ = (function () {
   function lessonChap(l, base, act) {
     var st = (l.stars || []).map(function (s) { return typeof s === 'string' ? { text: s, how: s } : { text: s.text, want: s.want, how: s.how || s.text }; });
     while (st.length < 3) st.push({ text: ['Finish the lesson', 'Finish it quickly', 'Finish it well'][st.length], how: 'Follow the glowing target' });
+    st.forEach(function (s, i) { s.test = { k: 's' + i }; });   // the result card lights the stars the lesson actually gave (metrics s0..s2)
     return { id: base.id, act: act, title: l.title, boss: false, lesson: l.id, intro: base.intro || [{ who: 'guide', text: 'A short lesson: follow the glowing target.' }], outro: base.outro || [],
       opponent: JSON.parse(JSON.stringify(base.opponent)), setup: {}, twist: null, goal: { type: 'custom', text: l.goal }, hints: true, stars: st,
       easier: { maxStars: 2, text: 'Same lesson, take your time.' }, unlock: [] };

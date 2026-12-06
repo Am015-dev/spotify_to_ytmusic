@@ -37,7 +37,7 @@ var WHL = (function () {
       done: function (G) { return G.pl[0].zoo.length > startZoo; },
       steps: [
         { t: '[data-act="build"]', say: 'Tap Build: slot 3 means strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength. A used card goes back to slot 1.' },
-        { t: '[data-bld="enc3"]', alt: function () { return [$('[data-bld="enc1"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2. Pick size 3.' : 'The wombat is size 2. Pick a fence that fits: size 1 or size 3?'; },
+        { t: '[data-bld="enc3"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc2"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'The wombat is size 2. Size 2 fits for 4 money; size 3 costs 6 with room to spare.'; },
           ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a fence at least their size.' },
         { t: function () { return legalHex(); }, say: 'Tap a glowing hex beside your zoo.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
         { t: '#wh-go', say: 'Build it!', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Your fence stands. Your turn ends and the rival plays.' },
@@ -308,6 +308,8 @@ var WHL = (function () {
     else if (r.bottom + bh + 14 < H) { side = 'down'; y = r.bottom + 12; x = r.left + r.width / 2 - bw / 2; }
     else if (r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }
     else { side = 'right'; x = r.right + 12; y = r.top + r.height / 2 - bh / 2; }
+    var hitAlt = function () { return alts.some(function (e) { var q = e.getBoundingClientRect(); return q.width && x < q.right && x + bw > q.left && y < q.bottom && y + bh > q.top; }); };
+    if (hitAlt() && r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }   // never cover the other choices (UI-BAR 10)
     x = Math.max(8, Math.min(W - bw - 8, x)); y = Math.max(50, Math.min(H - bh - 8, y));
     c.className = 'wh-coach-' + side;
     c.style.left = x + 'px'; c.style.top = y + 'px';
