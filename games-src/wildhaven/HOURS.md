@@ -12,22 +12,22 @@ Source: `node camp-sim.js` (AI stand-in for the human, `normal` tier limited to 
 ## Result (45 scenarios)
 | | hours |
 |---|---|
-| Act 1 | 2.7 |
+| Act 1 | 2.8 |
 | Act 2 | 5.9 |
 | Act 3 | 7.0 |
 | Act 4 | 7.9 |
 | Act 5 | 8.8 |
 | Act 6 | 10.2 |
-| **Main path (with retries)** | **42.6** |
+| **Main path (with retries)** | **42.7** |
 | Optional star replays | 10.7 |
-| Total with replays | 53.2 |
+| Total with replays | 53.3 |
 
 Balance: AI-as-human win rate per scenario 36% to 79% (gate 35-85%). Charter perks and choice bonuses make the real game easier than this table, so retry time is lower for players who buy perks; the numbers are the floor-perk case.
 
 ## Per scenario
 | id | act | title | rounds | win | 2 stars | 3 stars | decisions | rounds played | tries | minutes (with retries) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| s01 | 1 | First Fence | 8 | 71% | 50% | 21% | 18.7 | 7.5 | 1.36 | 10.6 |
+| s01 | 1 | First Fence | 10 | 50% | 43% | 21% | 18.9 | 9.1 | 2 | 15.6 |
 | s02 | 1 | The Wombat Crate | 10 | 50% | 36% | 50% | 16.8 | 7.6 | 1.71 | 12 |
 | s03 | 1 | Opening Week | 12 | 57% | 29% | 57% | 22 | 11.2 | 1.57 | 14.3 |
 | s04 | 1 | Cards in the Mail | 14 | 57% | 43% | 21% | 27.2 | 11.6 | 1.93 | 21.4 |
