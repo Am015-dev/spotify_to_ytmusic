@@ -121,7 +121,7 @@ var CAMPX = (function () {
     if (up.cards) X.op(G, ['cards', side, up.cards]);
     if (up.lamp && side === 'D') X.op(G, ['lamps', 'D', up.lamp]);
     if (up.rank) { if (side === 'D') { if (G.F.road < 0) G.F.prog += 1; if (up.rank > 1) G.F.taint = Math.max(0, G.F.taint - 1); } else X.op(G, ['put', 'blackgate', 'pt', 0, 0, up.rank]); }
-    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, feat: feats || [], u0: sideUnits(G, side),
+    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, feat: feats || [], u0: sideUnits(G, side),
       cam: sg.cam || (sg.lan || null), marks: sg.mark ? [{ region: sg.mark.region, kind: sg.mark.kind, label: sg.mark.label }] : [] };
     // a nation's step count may sit at 1 only if it is awake, or the track would stall; wake those
     NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 3 && natSide(n) === 'G') G.pol[n].a = true; });

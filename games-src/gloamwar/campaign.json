@@ -267,13 +267,14 @@
    "setup": {
     "side": "D",
     "lim": 5,
-    "seed": null
+    "seed": null,
+    "huntMax": 2
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Lantern 3 steps by the end of turn 5.",
+    "text": "Walk the Lantern 4 steps by the end of turn 5.",
     "k": "walk",
-    "n": 3
+    "n": 4
    },
    "twist": null,
    "hints": true,
