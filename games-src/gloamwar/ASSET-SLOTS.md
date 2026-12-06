@@ -53,6 +53,28 @@ Missing slots fall back to a painted gradient backdrop and the cast icon, so eve
 | end-4 | ending | No candles left. So I lit a new one off your mountain. For your window, Grell. |
 | end-5 | ending | That winter was a hard one in the north. Nobody minded much. |
 
+## Story vignettes (1600x900 webp, one per scene; used when a chapter's backdrop slot above is empty)
+Every story scene draws a placeholder vignette (src/story.js `vignette`) with the speaker standing in it and a speech bubble.
+A `v-<scene>.webp` in `src/art/story/` replaces the drawing for every backdrop of that scene; a backdrop slot above still wins.
+Keep the main object in the middle third (x 600-1000): phones show only the middle of the picture.
+| Slot | Backdrops | Scene |
+|---|---|---|
+| v-inn | hobstead, open-2..4, open-6 | Hobstead inn, the lit back door |
+| v-woods | woods | Silverbough trees, frost on the ferns |
+| v-mill | river | Riverfolk river mill with its wheel |
+| v-forge | hills | Hammerdeep forge mouth, anvil, smoke |
+| v-toll | cragmaw | Cragmaw tollhouse walls and a coal cart |
+| v-camp | camp | Gloam tents round a fire, a banner |
+| v-steppe | steppe | Frozen steppe, a raider tent and a horse |
+| v-lamphouse | coast, act3, end-3..5 | Lampfield lamp-house on the shore, its beam over the sea |
+| v-walls | citadel, act2 | The White Citadel walls and gate |
+| v-pass | pass | Wraithpass cliffs, faces in the ice |
+| v-plains | plains | Horse Lords plains, Shieldkeep tower, a fence |
+| v-tower | brass | The Brass Tower between two foundries |
+| v-road | road | The Kiln Road zigzagging up the mountain |
+| v-graves | charglen | Charglen: dark houses, rows of graves |
+| v-kiln | kiln, open-1, open-5, end-1, end-2 | The glowing mouth of the Kiln |
+
 # Tabletop slots (the map's miniatures, buildings and table)
 
 Drop `<slot>.webp` (or `.png`) into `games/gloamwar/media/` and rebuild: build.py lists the files there (`GWSLOTS`), `src/table.js` loads
