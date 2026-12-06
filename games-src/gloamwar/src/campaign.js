@@ -350,8 +350,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     var camp = function () { return !!(window.G && G.scn && UI.mode === 'camp'); };
     Object.defineProperty(CH, 'title', { get: function () { if (!camp()) return 'This game'; var d = GXC.active(); return 'This chapter' + (d ? ': ' + d.title : ''); } });
     Object.defineProperty(CH, 'text', { get: function () { if (camp()) return chapterHelp(G); var me = window.UI && UI.side === 'G' ? 'G' : 'D';   // a quick game: your side's goal and the one habit that matters
-      return me === 'D' ? 'You lead the Dawn.\nGoal: walk the Lantern to the Kiln and unmake the Crown, or take 4 points of Gloam cities.\nHow: walk when the hunt is weak (the % on each walk), and keep armies in your cities.\nThe lit move is a safe pick; every option says what it costs.'
-        : 'You lead the Gloam.\nGoal: raise the Lantern\'s danger to 12 with the hunt, or take 10 points of Dawn cities.\nHow: each die you send to the hunt raises the chance to find it, but is one die less for your armies.\nThe lit move is a safe pick; every option says what it costs.'; } });
+      return me === 'D' ? 'You lead the Empire.\nGoal: carry the Relic to the Furnace and unmake it, or take 4 points of Night Court cities.\nHow: walk when the Watch is weak (the % on each walk), and keep armies in your cities.\nThe lit move is a safe pick; every option says what it costs.'
+        : 'You lead the Night Court.\nGoal: raise the Relic\'s corruption to 12 with the Watch, or take 10 points of Empire cities.\nHow: each die you send to the Watch raises the chance to find it, but is one die less for your armies.\nThe lit move is a safe pick; every option says what it costs.'; } });
     CH.pic = function () { return '<div class="rpic" style="display:flex;gap:6px;align-items:center;justify-content:center">' + svgIcon('lantern', '#9a2117').replace('<svg', '<svg width="40" height="40"') + '</div>'; };
   }
   // ---- end screen: plain unlock tags (no 'TITLE:' kind leaking), folded under the stars
