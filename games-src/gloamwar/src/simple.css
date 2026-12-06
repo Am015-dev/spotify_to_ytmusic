@@ -141,3 +141,10 @@ body:has(#sheet.on) #pbeat{opacity:0}
 body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
 @media (min-width:1000px){#dtray .dt-x{font-size:17px}#dtray .dt-uses span{font-size:16px}.rcap{font-size:17px}.sdr>b.rcap{font-size:16px;max-width:130px}.rdeal{font-size:20px}.rdeal b{font-size:40px}.pspeed{font-size:16px}}
 #sscene .sbox>*{flex-shrink:0}
+/* PC Menu = a modal layer: the drawer spans the screen (taps pass through its empty sides to the scrim, which closes it) and
+   paints its parchment panel centred, so the title or board behind is a screen under a window, not text half-covered by it */
+@media (min-width:900px){#setd.gx-drawer{--pw:min(680px,calc(100vw - 32px));left:0;right:0;width:auto;transform:translateY(24px);background:none;box-shadow:none;border-radius:0;padding-left:calc((100vw - var(--pw)) / 2);padding-right:calc((100vw - var(--pw)) / 2);pointer-events:none}
+  #setd.gx-drawer.on{transform:none}#setd.gx-drawer>*{pointer-events:auto;position:relative}
+  #setd.gx-drawer::before{content:'';position:absolute;top:0;bottom:0;left:calc((100vw - var(--pw)) / 2 - 31px);width:calc(var(--pw) + 62px);background:rgb(239,226,191);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:none}}
+/* windows (#sheet) sit in a full-screen click-through layer: a window over the board, never text half-covering the map */
+#sheetlayer{position:fixed;inset:0;z-index:40;pointer-events:none}#sheetlayer>.sheet{pointer-events:auto}
