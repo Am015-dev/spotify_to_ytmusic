@@ -280,7 +280,7 @@ var WHL = (function () {
     document.body.appendChild(f);
     try { WHSFX.play('win'); } catch (e) { }
     if (window.WHZ) { WHZ.confetti(h); setTimeout(function () { WHZ.confetti(h); }, 500); }
-    var done = false, end = function () { if (done) return; done = true; f.remove(); then(); };
+    var done = false, end = function () { if (done) return; done = true; f.remove(); setTimeout(then, 300); };   // the same tap must not land on the result card's Next
     go.onclick = end;
     if (window.WH_TURBO || (window.GXS && GXS.on)) end(); else setTimeout(end, 6000);
   }
