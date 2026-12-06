@@ -19,10 +19,10 @@ var WHFX = (function () {
       g.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;z-index:80;pointer-events:none';
       document.body.appendChild(g); pend.ghost = g; pend.from = r; }
   }
-  function flyGhost(G) {
-    var g = pend.ghost, mv = pend.mv; if (!g) return;
+  function flyGhost(G, pd) {
+    pd = pd || pend; if (!pd) return; var g = pd.ghost, mv = pd.mv; if (!g) return;
     var t = mv.t === 'animal' && mv.home != null ? q('#wh-map [data-bld="' + mv.home + '"]') : q('#wh-tracks, .wh-tracks, .wh-strip');
-    var tr = rect(t) || { left: innerWidth / 2, top: innerHeight / 3, width: 0, height: 0 }, f = pend.from;
+    var tr = rect(t) || { left: innerWidth / 2, top: innerHeight / 3, width: 0, height: 0 }, f = pd.from;
     var dx = tr.left + tr.width / 2 - (f.left + f.width / 2), dy = tr.top + tr.height / 2 - (f.top + f.height / 2);
     var a = g.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.25)', opacity: 0.15 }], { duration: 560, easing: 'cubic-bezier(.4,.1,.3,1)' });
     a.onfinish = a.oncancel = function () { g.remove(); };
@@ -34,7 +34,7 @@ var WHFX = (function () {
     document.body.classList.toggle('wh-nohand', nohand);
     if (!G) return;
     var quiet = off(), p0 = pend; pend = null;
-    if (p0 && p0.ghost) { if (quiet) p0.ghost.remove(); else flyGhost(G); }
+    if (p0 && p0.ghost) { if (quiet) p0.ghost.remove(); else flyGhost(G, p0); }
     if (!quiet) {
       // a new building drops in and settles
       if (p0 && G.pl[p0.seat] && G.pl[p0.seat].bld.length > p0.nb && p0.seat === 0) {

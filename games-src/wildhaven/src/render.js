@@ -231,11 +231,12 @@ var WHR = (function () {
     if (!compact) {
       var race = el('div', 'wh-race');
       var gap = -WH.vp(G, seat);
-      race.appendChild(el('div', 'wh-rt', gap > 0 ? 'Meet in ' + gap : 'Tracks met'));
+      var pts = p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0);
+      race.appendChild(el('div', 'wh-rt', G.roundLim ? 'Your points: ' + pts : gap > 0 ? gap + ' points to the finish line' : 'Finish line reached'));
       var bar = el('div', 'wh-bar'), a = el('i', 'wh-bar-a'), c = el('i', 'wh-bar-c');
       var tot = p.meet || 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
       bar.appendChild(a); bar.appendChild(c); race.appendChild(bar);
-      race.appendChild(el('div', 'wh-rnote', 'Appeal grows right, conservation left. The game ends when they meet.'));
+      race.appendChild(el('div', 'wh-rnote', G.roundLim ? 'Points = appeal + conservation points. Most points after round ' + G.roundLim + ' wins.' : 'Appeal grows right, conservation left. The game ends when they meet.'));
       box.appendChild(race);
     }
     box.appendChild(stat('appeal', p.appeal, compact ? '' : 'Appeal', pre + 'appeal'));
