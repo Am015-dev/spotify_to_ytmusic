@@ -264,8 +264,21 @@ MV.init = function () {
   TB.setTilt();
 };
 // the tilted board is smaller than the flat one at the same zoom (the near edge widens): fit to the projected size
-var _tbFit = MV.fit;
-MV.fit = function () { _tbFit.apply(this, arguments); };
+// the camera under the tilt: the far (top) edge is pulled toward the middle, so the map may pan further up than the flat rule allows
+TB.P = 1300; TB.SC = 0.92;
+TB.flatY = function (sy, H) {   // flat board y that the tilted board shows at screen y (bisection on the CSS projection)
+  var a = TB.ANG() * Math.PI / 180, cy = H / 2, py = H * 0.3, lo = -4 * H, hi = 5 * H;
+  function proj(Y) { var dy = (Y - cy) * TB.SC, z = dy * Math.sin(a); return py + (cy + dy * Math.cos(a) - py) * TB.P / (TB.P - z); }
+  for (var i = 0; i < 40; i++) { var m = (lo + hi) / 2; if (proj(m) < sy) lo = m; else hi = m; } return (lo + hi) / 2;
+};
+var _tbClamp = MV.clamp;
+MV.clamp = function () {
+  _tbClamp.apply(this, arguments); if (!TB.on()) return;
+  var b = document.getElementById('board'); if (!b || !b.clientHeight) return; var H = b.clientHeight, mh = MAPH * MV.k, top = TB.flatY(2, H), bot = TB.flatY(H - 2, H);
+  if (mh <= bot - top) MV.ty = top + (bot - top - mh) / 2; else MV.ty = Math.min(top, Math.max(bot - mh, MV.ty));
+};
+var _tbFocus = MV.focus;
+MV.focus = function (rid, k, smooth) { if (!TB.on()) return _tbFocus.apply(this, arguments); _tbFocus.apply(this, arguments); };
 // screen geometry under the tilt comes from the drawn region, not from the flat formula
 var _tbRect = MV.rectOf;
 MV.rectOf = function (rid) { if (!TB.on()) return _tbRect(rid); var e = document.getElementById('rg-' + rid); if (!e) return _tbRect(rid); var q = e.getBoundingClientRect(); return { left: q.left, top: q.top, right: q.right, bottom: q.bottom }; };
