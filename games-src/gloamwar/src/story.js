@@ -180,12 +180,10 @@
     return play(beatsOf(ST.acts[c.act], 'act' + c.act), { title: 'Act ' + c.act + ' · ' + ((DATA.acts[c.act - 1] || {}).title || ''), last: 'Continue' })
       .then(function () { mark(k); BUSY = false; return play0.apply(GXC, args); });
   };
-  // opening cutscene before the campaign map, once; the Journal button on the map head
+  // the Journal button on the map head
   var open0 = GXC.open;
   GXC.open = function () {
-    var a = arguments;
-    if (!seen().opening && (ST.opening || []).length) { mark('opening'); return S.opening().then(function () { return GXC.open.apply(GXC, a); }); }
-    var r = open0.apply(GXC, a);
+    var r = open0.apply(GXC, arguments);
     try {
       var head = document.querySelector('.gxc .gxc-score'); if (head && !document.querySelector('.gwst-jbtn')) {
         var jb = el('button', 'gxc-ib gwst-jbtn'); jb.type = 'button'; jb.innerHTML = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + ((window.ICONS || {}).candle || '') + '" fill="currentColor"/></svg><span>Journal</span>'; jb.setAttribute('aria-label', 'Journal: the story so far and the cast');
@@ -195,6 +193,11 @@
     return r;
   };
 
+  // the player's way in (title Start -> CAMP.open): the opening cutscene first, once. GXC.open itself stays direct (tests, audits).
+  if (window.CAMP && CAMP.open) {
+    var campOpen0 = CAMP.open;
+    CAMP.open = function () { var a = arguments; if (!seen().opening && (ST.opening || []).length) { mark('opening'); try { closeSheet(); battleClose(); } catch (e) { } return S.opening().then(function () { return campOpen0.apply(CAMP, a); }); } return campOpen0.apply(CAMP, a); };
+  }
   // ---------- journal
   function journal(tab) {
     var j = el('div', 'gwst-j'), s = el('div', 'gwst-js'); s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'Journal');
