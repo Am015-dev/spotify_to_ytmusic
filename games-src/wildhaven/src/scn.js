@@ -186,7 +186,7 @@
     checks: [{ kind: 'play', name: 'start lesson 2 from the list', snap: function () { return {}; },
       steps: [{ sel: '#wh-lessons', after: 250 }, { sel: '[data-lesson="l2"]', after: 300 }],
       idle: function () { return !!WHL.cur(); },
-      verify: function () { return (WHL.cur() && WHL.cur().id === 'l2' && P0().hand.indexOf('a450') >= 0) || 'cur ' + (WHL.cur() && WHL.cur().id); } }],
+      verify: function () { return (WHL.cur() && WHL.cur().id === 'l2' && P0().slots[2] === 'build') || 'cur ' + (WHL.cur() && WHL.cur().id); } }],
     mut: [{ name: 'list opens nothing', js: 'WHL.listWin=function(){}' }] });
   // ---- glossary: words on a card in the zoom window
   GXS.add({ id: pre('words'), name: 'Card words explained', ask: 'Tap a card: its ability is explained', ls: LS, when: when,

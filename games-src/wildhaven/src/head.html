@@ -337,7 +337,7 @@ img.wh-broken{visibility:hidden!important}
 .wh-act:not(.wh-locked):not(.wh-sel):hover{transform:translateY(-4px)}
 /* slim turn rail */
 .wh-steps{gap:3px}
-.wh-steps li{font-size:0;height:6px;padding:0;border-radius:3px}
+.wh-steps li{font-size:14px;color:transparent;line-height:6px;height:6px;padding:0;border-radius:3px;overflow:hidden;white-space:nowrap}
 #wh-rail{position:relative}
 /* living zoo */
 #wh-map{background:radial-gradient(ellipse at 50% 45%,rgba(120,170,100,.35),rgba(0,0,0,.25) 80%),url(media/ui-map.webp) center/cover,#2d4a33}
@@ -370,9 +370,9 @@ body.wh-motion .wh-visitor{transition:none}
   .wh-astr{width:34px;height:34px;font-size:20px;left:4px;top:4px}
   .wh-aname{font-size:14px;padding:4px 1px;letter-spacing:-.3px;white-space:normal!important;overflow-wrap:anywhere;hyphens:auto;line-height:1.05}
   .wh-act.wh-sel{transform:translateY(-8px) scale(1.04)}
+  .wh-aup{font-size:13px!important}
   .wh-chn{font-size:14px}.wh-chc{font-size:13px}
   #wh-alt .wh-sec{font-size:14px}
-  .wh-steps li{font-size:0}
 }
 /* PC: big map centre, zoo-sheet column left, display drawer right, action fan bottom */
 @media (min-width:1000px) and (orientation:landscape),(min-width:1200px){
@@ -389,7 +389,9 @@ body.wh-motion .wh-visitor{transition:none}
   .wh-actrow{gap:10px;padding-top:12px}
   .wh-astr{width:46px;height:46px;font-size:26px}
   .wh-aname{font-size:18px}
-  .wh-steps li{height:8px}
+  .wh-steps li{height:8px;line-height:8px}
+  .wh-aup{font-size:16px}.wh-cname{--cname:16px}.wh-cost{font-size:16px;min-width:30px;height:30px;border-radius:15px}.wh-size,.wh-req,.wh-folder,.wh-g{font-size:16px}
+  .wh-brk span{font-size:16px!important}.wh-lgtx small{font-size:16px!important}.wh-alock{font-size:16px}
   #wh-prompt .wh-pline{font-size:20px}
   .wh-psub,.wh-rnote,.wh-sl,#wh-log li{font-size:16px}
   .wh-chc{font-size:15px}.wh-chn{font-size:16px}

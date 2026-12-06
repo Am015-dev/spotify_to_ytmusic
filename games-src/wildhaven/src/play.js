@@ -2,7 +2,7 @@
    banner and ONE Continue button, previews before commit, score pops, windows, title, save. Rules live only in the engine (WH). */
 var WHP = (function () {
   'use strict';
-  var G = null, U = {}, P = {}, aiWait = null, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
+  var G = null, U = {}, P = {}, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c, x) { return WHR.el(t, c, x); };
   var turbo = function () { return !!window.WH_TURBO; };
@@ -116,7 +116,8 @@ var WHP = (function () {
   function plan() {
     var P = { hex: {}, hand: {}, disp: {}, acts: {}, alt: [], choices: [], step: 1 };
     if (!G) return P;
-    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = aiWait.text; P.primary = { label: 'Continue', fn: aiWait.go }; P.changed = aiWait.cells; return P; }
+    if (aiWait) { P.step = 3; P.prompt = aiWait.who + "'s move"; P.sub = aiWait.text; P.primary = { label: 'Tap to continue', fn: aiWait.go }; P.changed = aiWait.cells;
+      P.alt = [{ label: 'Skip to my turn', fn: function () { skipAI = true; aiWait.go(); } }]; return P; }
     if (G.over) { P.step = 3; P.prompt = 'The game is over'; P.primary = { label: 'See the result', fn: showEnd }; return P; }
     var t = top(); if (!t) return P;
     if (isAI(t.seat)) { P.step = 3; P.prompt = seatName(t.seat) + ' is playing'; P.primary = { label: 'Continue', fn: runAI }; return P; }
@@ -314,7 +315,7 @@ var WHP = (function () {
     clearTimeout(timer);
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
-    var t = top(); if (!t || !isAI(t.seat)) { aiWait = null; render(); return; }
+    var t = top(); if (!t || !isAI(t.seat)) { aiWait = null; skipAI = false; render(); return; }
     if (WHP.hold && WHP.hold()) { render(); return; }
     var s = t.seat, n0 = G.log.length, b0 = snap(G, H);
     var mv = WHAI.choose(G, G.seats[s].ai); WH.apply(G, mv);
@@ -329,7 +330,7 @@ var WHP = (function () {
     save();
     render();
     var sp = speed(); if (opts.lesson && sp === 'tap') sp = 'fast';   // lessons: the rival never asks for a pointless tap
-    if (turbo() || sp === 'instant') timer = setTimeout(aiWait.go, 0);
+    if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 600);
     else if (sp === 'normal') timer = setTimeout(aiWait.go, 1300);

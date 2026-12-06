@@ -82,10 +82,11 @@ var WHR = (function () {
   function fitText(card, tb, id) {
     var run = function () {
       if (!tb.isConnected) return;
-      var max = parseFloat(getComputedStyle(tb).fontSize) || 12, size = Math.max(max, 12), tries = 0;
+      var F = innerWidth >= 1000 ? 14 : 12;   /* smallest card text: 12 px phone, 14 px PC; below that the face shows the ability word + More */
+      var max = parseFloat(getComputedStyle(tb).fontSize) || F, size = Math.max(max, F), tries = 0;
       tb.style.fontSize = size + 'px';
       if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;
-      while (tb.scrollHeight > tb.clientHeight + 1 && size > 12 && tries++ < 12) { size = Math.max(12, size - 0.5); tb.style.fontSize = size + 'px'; }
+      while (tb.scrollHeight > tb.clientHeight + 1 && size > F && tries++ < 12) { size = Math.max(F, size - 0.5); tb.style.fontSize = size + 'px'; }
       // still too long at 12px: show only the ability word (text before the first colon) and a More button; never clipped text
       if (tb.scrollHeight > tb.clientHeight + 1 || tb.clientHeight < 13) {
         var c0 = (CARD[id] && CARD[id].text) || tb.textContent, k = c0.indexOf(':');
@@ -209,7 +210,7 @@ var WHR = (function () {
           else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
           g.appendChild(pic);
         } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
-        if (enc) { var t = sv('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+        if (enc) { var t = sv('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
       }
       s.appendChild(g);
     });

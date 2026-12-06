@@ -274,7 +274,7 @@ var WHL = (function () {
     if (window.WHZ) { WHZ.confetti(h); setTimeout(function () { WHZ.confetti(h); }, 500); }
     var done = false, end = function () { if (done) return; done = true; f.remove(); then(); };
     go.onclick = end;
-    if (window.WH_TURBO) end(); else setTimeout(end, window.GXS && GXS.on ? 250 : 6000);
+    if (window.WH_TURBO || (window.GXS && GXS.on)) end(); else setTimeout(end, 6000);
   }
   function place() {
     banner();
