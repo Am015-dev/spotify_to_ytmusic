@@ -261,6 +261,7 @@ var WHP = (function () {
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
     if (!P.primary && L.length === 1 && used.indexOf(L[0]) < 0) { var only = L[0]; P.primary = { label: WHR.describe(G, only), fn: function () { act(only); } }; P.alt = []; }
+    if (P.undoFn && (opts.lesson || (P.chips ? P.chips.length : 0) + Math.min(P.choices.length, 6) + Object.keys(P.hand).length + Object.keys(P.disp).length + (P.primary ? 1 : 0) + P.alt.length >= 6)) P.undoFn = null;   // Back only where it fits the 6-control budget (never in lessons)
     if (P.primary && U.mv) P.preview = previewLines(U.mv);
     else if (P.primary && k === 'turn' && U.act) P.preview = '';
     return P;
@@ -718,7 +719,7 @@ var WHP = (function () {
     var xs = L.map(function (m) { return m.x || 0; }), minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
     if (!L.length || maxX > minX) { U.act = k; U.x = 0; sfx('select'); render(); return; }   // X-tokens can raise strength: pick it first
     var mv = L.filter(function (m) { return (m.x || 0) === minX; })[0];
-    var back = { G: WH.clone(G), a: k }; act(mv); undo = back;
+    var back = { G: WH.clone(G), a: k }; act(mv); undo = (G.breaks === back.G.breaks && G.pl[H].hand.length === back.G.pl[H].hand.length && G.deck.length === back.G.deck.length && !G.over) ? back : null;   // no Back once hidden cards were seen
     render();
   }
   function noUse(k) {
