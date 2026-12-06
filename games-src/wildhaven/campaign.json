@@ -582,31 +582,24 @@
      "sponsors",
      "build",
      "animals"
-    ],
-    "hand": [
-     {
-      "n": 2,
-      "maxCost": 9,
-      "maxSize": 2
-     }
     ]
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Build 5 buildings and welcome 2 animals within 10 rounds",
-    "tpl": "Build {n} buildings and welcome 2 animals within 10 rounds",
+    "text": "Build 7 buildings and welcome 1 animal within 10 rounds",
+    "tpl": "Build {n} buildings and welcome 1 animal within 10 rounds",
     "tests": [
      {
       "m": "builds",
       "op": ">=",
-      "v": 5
+      "v": 7
      },
      {
       "m": "animals",
       "op": ">=",
-      "v": 2
+      "v": 1
      }
     ],
     "lim": 10,
@@ -620,9 +613,9 @@
    "hints": true,
    "stars": [
     {
-     "text": "Build 5 buildings and welcome 2 animals",
-     "want": "Build 5 buildings and welcome 2 animals within 10 rounds",
-     "how": "Build 5 buildings and welcome 2 animals within 10 rounds",
+     "text": "Build 7 buildings and welcome 1 animal",
+     "want": "Build 7 buildings and welcome 1 animal within 10 rounds",
+     "how": "Build 7 buildings and welcome 1 animal within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -646,18 +639,18 @@
     },
     {
      "tpl": "Finish with {v}+ money",
-     "want": "Finish with 12+ money",
-     "how": "Finish with 12+ money",
+     "want": "Finish with 23+ money",
+     "how": "Finish with 23+ money",
      "test": {
       "m": "money",
       "op": ">=",
-      "v": 12
+      "v": 23
      },
      "tune": {
       "q": 0.3,
       "dir": "max"
      },
-     "text": "Finish with 12+ money"
+     "text": "Finish with 23+ money"
     }
    ],
    "easier": {
@@ -680,16 +673,16 @@
    "bal": {
     "n": 14,
     "p": 0.5,
-    "p2": 0.429,
+    "p2": 0.5,
     "p3": 0.214,
-    "dec": 18.9,
-    "decWin": 19.1,
-    "decLoss": 18.7,
-    "rounds": 9.1,
-    "minWin": 7.9,
-    "minLoss": 7.9,
-    "tries": 2,
-    "minutes": 15.6
+    "dec": 21.9,
+    "decWin": 20.3,
+    "decLoss": 23.6,
+    "rounds": 9,
+    "minWin": 8.3,
+    "minLoss": 9.5,
+    "tries": 1.71,
+    "minutes": 15.2
    },
    "s3metric": "money"
   },

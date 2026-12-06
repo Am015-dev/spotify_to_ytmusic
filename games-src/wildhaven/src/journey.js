@@ -4,7 +4,7 @@
    the first scenario after their chapter; the zoo charter (perks bought with stars) opens from the map header. Save: GXC's own record +
    localStorage 'wh-journey' {flags, perks, spent, jend}. */
 var WHJ = (function () {
-  var KEY = 'wh-journey', S = { flags: {}, perks: {}, spent: 0, jend: false }, D = null, CUR = null, ENDED = false, LAST = { won: false, got: [false, false, false] };
+  var KEY = 'wh-journey', S = { flags: {}, perks: {}, spent: 0, jend: false }, D = null, CUR = null, STASH = null, ENDED = false, LAST = { won: false, got: [false, false, false] };
   var KINDS = ['animals', 'build', 'cards', 'assoc', 'sponsors'];
   var LES_AT = { l4: 's04', l5: 's06', l6: 's09', l7: 's10', l8: 's12', l10: 's20', l9: 's21' };
   var PAD = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
@@ -66,6 +66,21 @@ var WHJ = (function () {
     src.chapters = out;
     return src;
   }
+  // one progress store: lessons cleared in the Lessons menu (localStorage 'wh-lessons') count as beaten journey lesson chapters
+  function sync() {
+    try {
+      if (!D || !window.WHL || !window.GXC) return;
+      var b = WHL.best(), key = 'gns-campaign-wildhaven', raw = JSON.parse(localStorage.getItem(key) || 'null'), chg = false;
+      if (!raw || raw.v !== 1) raw = { v: 1, ch: {}, unlocked: [], last: null };
+      raw.ch = raw.ch || {};
+      D.chapters.forEach(function (c) {
+        var n = c.lesson && b[c.lesson]; if (!n) return;
+        var r = raw.ch[c.id] || (raw.ch[c.id] = { beaten: false, stars: 0, best: null, tries: 0, losses: 0, easy: false });
+        if (!r.beaten || (r.stars || 0) < n) { r.beaten = true; r.stars = Math.max(r.stars || 0, n); r.tries = Math.max(r.tries || 0, 1); chg = true; }
+      });
+      if (chg) { localStorage.setItem(key, JSON.stringify(raw)); GXC.load(); }
+    } catch (e) { }
+  }
   function trueN(a) { return (a || []).filter(Boolean).length; }
   function prog() { try { return GXC.progress(); } catch (e) { return { ch: {} }; } }
   function earned() { var p = prog().ch || {}, n = 0; for (var k in p) n += p[k].stars || 0; return n; }
@@ -103,6 +118,19 @@ var WHJ = (function () {
     var sm = document.querySelector('.gxc-sheet .gxc-sh-t small');
     if (sm) sm.textContent = relabel(sm.textContent);
   }
+  // one count everywhere: a lesson card strips down to the 10 lessons, a scenario card to the 45 scenarios
+  function kindStrip(pr) {
+    var cur = D.chapters[pr.i], isL = !!cur.lesson, keep = [], ni = 0, pre = (pr.label || '').split(' \u00b7 ');
+    pr.nodes.forEach(function (n, k) {
+      var ch = D.chapters[k]; if (!ch || !!ch.lesson !== isL) return;
+      var m = lbl(ch), num = m ? parseInt(m.disc.replace(/^L/, ''), 10) : n.label;
+      keep.push(Object.assign({}, n, { label: n.label === 'B' ? 'B' : String(num) })); if (k === pr.i) ni = keep.length - 1;
+    });
+    var m0 = lbl(cur), num0 = m0 ? parseInt(m0.disc.replace(/^L/, ''), 10) : ni + 1;
+    var out = Object.assign({}, pr, { nodes: keep, i: ni, label: (!isL && pre.length > 1 ? pre[0] + ' \u00b7 ' : '') + (isL ? 'Lesson ' : 'Scenario ') + num0 + ' of ' + keep.length });
+    if (isL) out.window = keep.length;
+    return out;
+  }
   // GXSE cards (start / result): kicker and play label rewrite 'Chapter K'
   function wrapGXSE() {
     var G = window.GXSE; if (!G || G.__wh) return; G.__wh = true;
@@ -111,6 +139,8 @@ var WHJ = (function () {
       if (c.nextLabel === 'Next chapter' && c.next && c.next.id) { var nl = lbl(D.chapters[idx(c.next.id)]); if (nl) c.nextLabel = 'Next ' + nl.word.split(' ')[0].toLowerCase(); }
       ['mapLabel', 'backLabel'].forEach(function (f) { if (c[f] === 'Chapter map') c[f] = 'Journey map'; });
       if (c.progress && typeof c.progress.label === 'string') { c.progress = Object.assign({}, c.progress, { label: relabel(c.progress.label) }); }
+      if (c.progress && c.progress.nodes && D && D.chapters[c.progress.i]) c.progress = kindStrip(c.progress);
+      if (STASH && /^(Scenario|Lesson|Chapter)\b/.test(c.kicker || '') && c.onPlay) { c.notes = STASH.concat(c.notes || []); STASH = null; }
       return c; };
     var st0 = G.start, rs0 = G.result;
     G.start = function (o) { return st0.call(G, rw(o)); };
@@ -241,7 +271,7 @@ var WHJ = (function () {
   // ---------------------------------------------------------------- boot
   function boot() {
     if (!window.GXC || !window.WH_SCEN || !window.WHP || !window.CAMPAIGN) return;
-    load(); D = build();
+    load(); D = build(); sync();
     var art = window.WHART && WHART.url('ui-map');
     var bgStart = WHART.url('bg-start'), bgResult = WHART.url('bg-result'), bgTwist = WHART.url('bg-twist');
     GXC.init({ game: 'wildhaven', data: D, stageCard: true, cardTheme: { acc: '#e0a93b' }, startArt: bgStart, endArt: { win: bgResult, lose: bgTwist },
@@ -255,20 +285,28 @@ var WHJ = (function () {
     GXC.open = function () {
       var T = $('#wh-title'); if (T) T.hidden = true;
       if (S.jend) { S.jend = false; save(); return api.journeyEnd(); }
+      sync(); STASH = null;
       var r = open0.apply(GXC, arguments);
       try { document.querySelectorAll('.gxc-lock').forEach(function (l) { l.innerHTML = PAD; }); } catch (e) { }
       try { labelMap(); var ov = document.querySelector('.gxc'); if (ov && !ov.__whl) { ov.__whl = true; ov.addEventListener('click', function () { setTimeout(labelSheet, 0); }, true); } } catch (e) { }
       return r;
     };
     wrapGXSE();
+    // fewer taps: a normal chapter's story lines ride on its start card (rival, rule and goal are there already); only bosses keep the story scenes
+    var scene0 = GXC.scene;
+    GXC.scene = function (lines, opts) {
+      var d = opts && opts.def;
+      if (d && !d.boss && opts.title) { STASH = (lines || []).slice(0, 2).map(function (l) { var t = typeof l === 'string' ? l : l.text; return t ? cast(l.who).name + ': \u201c' + t + '\u201d' : ''; }).filter(Boolean); return Promise.resolve(); }
+      return scene0.apply(GXC, arguments);
+    };
     var boss0 = GXC.bossCard;
-    GXC.bossCard = function () { var r = boss0.apply(GXC, arguments); try { var g = $('.gxc-boss .gxc-btn.go'); if (g) g.textContent = 'Start'; } catch (e) { } return r; };
+    GXC.bossCard = function (def) { if (def && !def.boss) return Promise.resolve(true); var r = boss0.apply(GXC, arguments); try { var g = $('.gxc-boss .gxc-btn.go'); if (g) g.textContent = 'Start'; } catch (e) { } return r; };
     var play0 = GXC.play;
     GXC.play = function (id, opt) { var ch = pendingChoice(id); if (ch) return api.choice(ch).then(function () { play0.call(GXC, id, opt); }); return play0.call(GXC, id, opt); };
     WHP.hooks.render.push(function () { check(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
-  var api = { open: function () { GXC.open(); }, start: start, check: check, locked: locked, lockWhy: lockWhy, active: active, hasProgress: hasProgress, shop: shop, choice: choice,
+  var api = { open: function () { GXC.open(); }, sync: sync, start: start, check: check, locked: locked, lockWhy: lockWhy, active: active, hasProgress: hasProgress, shop: shop, choice: choice,
     journeyEnd: journeyEnd, quit: quit, state: function () { return S; }, save: save, load: load, last: function () { return LAST; }, data: function () { return D; }, fin: fin, mapBack: function () { open0.call(GXC); }, pendingChoice: pendingChoice, earned: earned };
   return api;
 })();
