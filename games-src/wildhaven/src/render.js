@@ -82,10 +82,11 @@ var WHR = (function () {
   function fitText(card, tb, id) {
     var run = function () {
       if (!tb.isConnected) return;
-      var max = parseFloat(getComputedStyle(tb).fontSize) || 12, size = Math.max(max, 12), tries = 0;
+      var F = innerWidth >= 1000 ? 14 : 12;   /* smallest card text: 12 px phone, 14 px PC; below that the face shows the ability word + More */
+      var max = parseFloat(getComputedStyle(tb).fontSize) || F, size = Math.max(max, F), tries = 0;
       tb.style.fontSize = size + 'px';
       if (tb.parentNode && tb.clientHeight === 0 && tb.scrollHeight === 0) return;
-      while (tb.scrollHeight > tb.clientHeight + 1 && size > 12 && tries++ < 12) { size = Math.max(12, size - 0.5); tb.style.fontSize = size + 'px'; }
+      while (tb.scrollHeight > tb.clientHeight + 1 && size > F && tries++ < 12) { size = Math.max(F, size - 0.5); tb.style.fontSize = size + 'px'; }
       // still too long at 12px: show only the ability word (text before the first colon) and a More button; never clipped text
       if (tb.scrollHeight > tb.clientHeight + 1 || tb.clientHeight < 13) {
         var c0 = (CARD[id] && CARD[id].text) || tb.textContent, k = c0.indexOf(':');
@@ -132,6 +133,21 @@ var WHR = (function () {
     });
     return box;
   }
+  /* ground: a tile picture (tile-grass / tile-water / tile-rock / tile-path) when present, else a drawn texture; any image size fits
+     (the pattern stretches it to one tile, preserveAspectRatio slice) */
+  function groundDefs(defs, seat) {
+    var T = { g: ['tile-grass', '#8fbf6a', '<path d="M4 14l1-4M5 14l2-3M18 6l1-4M19 6l2-3M11 22l1-3M12 22l2-3" stroke="#6fa04e" stroke-width="1.2"/><circle cx="25" cy="18" r="1.2" fill="#f4e27a"/>'],
+      w: ['tile-water', '#5aa3cf', '<path d="M3 9q4-3 8 0t8 0M13 21q4-3 8 0t8 0" stroke="#d6efff" stroke-width="1.3" fill="none" opacity=".8"/>'],
+      r: ['tile-rock', '#9a8d78', '<circle cx="8" cy="10" r="4" fill="#857862"/><circle cx="21" cy="20" r="5" fill="#7a6d58"/><circle cx="23" cy="7" r="2" fill="#b3a68e"/>'],
+      p: ['tile-path', '#d9c08a', '<circle cx="6" cy="8" r="1.4" fill="#b99c63"/><circle cx="20" cy="17" r="1.6" fill="#c4a873"/><circle cx="13" cy="25" r="1.1" fill="#a88a52"/>'] };
+    Object.keys(T).forEach(function (k) {
+      var u = WHART.url(T[k][0]), pt = sv('pattern', { id: 'whg' + seat + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 });
+      pt.appendChild(sv('rect', { width: 30, height: 30, fill: T[k][1] }));
+      if (u) pt.appendChild(sv('image', { href: u, width: 30, height: 30, preserveAspectRatio: 'xMidYMid slice' }));
+      else { var gg = sv('g', {}); gg.innerHTML = T[k][2]; pt.appendChild(gg); }
+      defs.appendChild(pt);
+    });
+  }
   function map(G, seat, P) {
     P = P || {};
     var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
@@ -139,16 +155,18 @@ var WHR = (function () {
     var W = cols * HW + HW / 2 + 4, H = rows.length * HH * 0.75 + HH / 4 + 4;
     var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp); s.appendChild(defs);
+    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
+    groundDefs(defs, seat); s.appendChild(defs);
     var owner = {}; p.bld.forEach(function (b, bi) { b.cells.forEach(function (k) { owner[k] = bi; }); });
     var lit = P.hex || {}, ghost = {}; (P.ghost || []).forEach(function (k) { ghost[k] = 1; });
     var changed = {}; (P.changed || []).forEach(function (k) { changed[k] = 1; });
     I.keys.forEach(function (k) {
       var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k];
       var g = sv('g', { class: 'wh-hex', 'data-cell': k });
-      var fill = cell.t === 'R' ? '#9a8d78' : cell.t === 'W' ? '#5aa3cf' : '#8fbf6a';
-      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : (BCOL[p.bld[bi].type] || '#b98a54');
-      var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? '#3a2a14' : '#557a3d', 'stroke-width': bi != null ? 1.6 : 1 });
+      var fill = 'url(#whg' + seat + (cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g') + ')';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : /^enc/.test(p.bld[bi].type) ? 'url(#whg' + seat + 'p)' : (BCOL[p.bld[bi].type] || '#b98a54');
+      var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? (/^enc/.test(p.bld[bi].type) ? '#6b4a22' : '#3a2a14') : 'rgba(40,70,30,.35)', 'stroke-width': bi != null ? 2.2 : 0.8 });
+      if (bi != null && /^enc/.test(p.bld[bi].type)) poly.setAttribute('stroke-dasharray', '5 2');
       g.appendChild(poly);
       if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); }
       if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
@@ -165,23 +183,34 @@ var WHR = (function () {
     p.bld.forEach(function (b, bi) {
       var cx = 0, cy = 0; b.cells.forEach(function (k) { var c = I.cells[k]; var xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; });
       cx /= b.cells.length; cy /= b.cells.length;
-      var g = sv('g', { class: 'wh-bld', 'data-bld': bi, 'pointer-events': 'none' });
+      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cx': cx.toFixed(1), 'data-cy': cy.toFixed(1), 'pointer-events': 'none' });
       var an = b.an || [];
       if (b.blocked) {
         g.appendChild(sv('circle', { cx: cx - 6, cy: cy + 4, r: 4, fill: '#8a8073' })); g.appendChild(sv('circle', { cx: cx + 5, cy: cy - 3, r: 5, fill: '#544c43' }));
       } else if (an.length) {
+        /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
+        var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
         an.slice(0, 3).forEach(function (aid, j) {
-          var u = WHART.card(aid), ox = (j - (Math.min(an.length, 3) - 1) / 2) * 16;
-          g.appendChild(sv('circle', { cx: cx + ox, cy: cy, r: 13, fill: '#fff', stroke: '#2b2418', 'stroke-width': 1.5 }));
-          if (u) { var im = sv('image', { href: u, x: cx + ox - 12, y: cy - 12, width: 24, height: 24, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }); g.appendChild(im); }
+          var u = WHART.card(aid), R = big ? 16 : 13, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
+          var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
+          a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
+          var bod = sv('g', { class: 'wh-abody' });
+          bod.appendChild(sv('circle', { cx: cx + ox, cy: cy + oy, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.6 }));
+          if (u) { var f = WHART.slot('a-' + aid.slice(1)); bod.appendChild(sv('image', { href: u, x: cx + ox - R + 1, y: cy + oy - R + 1, width: 2 * R - 2, height: 2 * R - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
+          else { var ti = sv('text', { x: cx + ox, y: cy + oy + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
+          a.appendChild(bod); g.appendChild(a);
         });
       } else {
-        var u2 = WHART.bld(b.type);
-        if (u2 && b.cells.length >= 1) {
-          g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.2 }));
-          g.appendChild(sv('image', { href: u2, x: cx - 12, y: cy - 12, width: 24, height: 24, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
-        }
-        if (/^enc/.test(b.type)) { var t = sv('text', { x: cx, y: cy + 25, 'text-anchor': 'middle', 'font-size': 12, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
+        var stem = WHART.bld(b.type) ? ({ kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', enc1: 'ui-enclosure', enc2: 'ui-enclosure', enc3: 'ui-big-enclosure', enc4: 'ui-big-enclosure', enc5: 'ui-big-enclosure', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' })[b.type] : null;
+        var u2 = stem && WHART.url(stem), enc = /^enc/.test(b.type), S = enc ? 22 : 30;
+        if (u2) {
+          var sl = WHART.slot(stem), pic = sv('g', { class: 'wh-bpic' });
+          pic.appendChild(sv('ellipse', { cx: cx, cy: cy + S / 2 - 1, rx: S * 0.45, ry: 3.5, fill: 'rgba(0,0,0,.3)' }));
+          if (sl[2]) pic.appendChild(sv('image', { href: u2, x: cx - S / 2, y: cy - S / 2 - 3, width: S, height: S, preserveAspectRatio: 'xMidYMax meet' }));
+          else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
+          g.appendChild(pic);
+        } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
+        if (enc) { var t = sv('text', { x: cx, y: cy + 22, 'text-anchor': 'middle', 'font-size': 14, fill: '#fff', 'font-weight': 700, class: 'wh-empty' }); t.textContent = 'empty'; g.appendChild(t); }
       }
       s.appendChild(g);
     });
@@ -209,6 +238,24 @@ var WHR = (function () {
     if (!compact) box.appendChild(stat('worker', p.wFree + '/' + p.wTotal, 'Workers free'));
     if (G.brkMax) box.appendChild(stat('brk', G.brk + '/' + G.brkMax, compact ? '' : 'Break track'));
     return box;
+  }
+  /* HUD: money, appeal, conservation as three big icon + number chips, and a slim break meter (income comes when it fills) */
+  function hud(G, seat) {
+    var p = G.pl[seat], h = el('div', 'wh-hud'), pre = 'G.pl[' + seat + '].';
+    [['money', p.money, 'Money'], ['appeal', p.appeal, 'Appeal'], ['cons', p.cons, 'Conservation']].forEach(function (x) {
+      var b = el('div', 'wh-hs wh-s-' + x[0]); b.setAttribute('role', 'img'); b.setAttribute('aria-label', x[2] + ' ' + x[1]);
+      var u = WHART.url('hud-' + x[0]);   /* hud-money / hud-appeal / hud-cons slots; drawn icon until a file is dropped */
+      if (u) { var im = el('img', 'wh-hsi'); im.src = u; im.alt = ''; im.style.objectFit = 'contain'; b.appendChild(im); } else b.appendChild(ic(x[0], 'wh-hsi'));
+      var v = el('b', 'wh-sv', String(x[1])); v.setAttribute('data-engine', pre + (x[0] === 'cons' ? 'cons' : x[0])); b.appendChild(v);
+      b.appendChild(el('small', '', x[2]));
+      h.appendChild(b);
+    });
+    if (G.brkMax) {
+      var m = el('div', 'wh-brk wh-s-brk'); m.setAttribute('aria-label', 'Break track ' + G.brk + ' of ' + G.brkMax + ': income when it fills');
+      var f = el('i'); f.style.width = Math.min(100, G.brk / G.brkMax * 100) + '%'; m.appendChild(f);
+      m.appendChild(el('span', '', 'Break ' + G.brk + '/' + G.brkMax)); h.appendChild(m);
+    }
+    return h;
   }
   function opp(G, s) {
     var p = G.pl[s], b = el('button', 'wh-opp'); b.type = 'button'; b.setAttribute('data-opp', s);
@@ -334,6 +381,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, card: card, map: map, tracks: tracks, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

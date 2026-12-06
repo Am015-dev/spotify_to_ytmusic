@@ -46,6 +46,12 @@ def expected():
     by = defaultdict(dict)
     for it in json.load(open('games-src/next-wave/expected-assets.json', encoding='utf-8')):
         by[it['slug']][norm(it['stem'])] = it
+    for sp in sorted(__import__('glob').glob('games-src/*/asset-slots.json')):   # a game's own slot list (e.g. wildhaven/slots.py): every file it loads by name
+        for e in json.load(open(sp, encoding='utf-8'))['slots']:
+            k = norm(e['stem'])
+            if k not in by[e['slug']]:
+                by[e['slug']][k] = dict(id=e['slug'] + ':' + e['stem'], slug=e['slug'], kind='art', stem=e['stem'], element=e.get('shows', ''), save_as=e['file'],
+                    repo_target=f"games/{e['slug']}/media/{e['file']}", size=f"{e['w']}x{e['h']}", ratio='', transparent=bool(e.get('transparent')), tag='')
     nr = 'games-src/nightrun/assets-manifest.json'      # Nightrun's own list (sizes), same inbox
     if os.path.exists(nr):
         for e in json.load(open(nr)):

@@ -11,6 +11,26 @@ var WHART = (function () {
   var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', enc1: 'ui-enclosure', enc2: 'ui-enclosure', enc3: 'ui-big-enclosure',
     enc4: 'ui-big-enclosure', enc5: 'ui-big-enclosure', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' };
   function url(stem) { return stem && have[stem] ? 'media/' + stem + '.webp' : null; }
+  /* Every slot (window.WH_SLOTS, from slots.py) is a stable file name. A present file is checked once with new Image(); if it fails
+     (onerror) the stem is dropped from `have` and every <img> of it is hidden, so the drawn fallback under it shows. Any <img> that
+     fails later gets .wh-broken (hidden) and its parent .wh-noart. Crop = the slot's object-fit/position, so any size fits. */
+  var SL = window.WH_SLOTS || {};
+  function slot(stem) { return SL[stem + '.webp'] || ['cover', '50% 50%', 0]; }
+  function img(stem, cls, alt) {
+    var u = url(stem); if (!u) return null;
+    var e = document.createElement('img'); e.className = cls || ''; e.alt = alt || ''; e.decoding = 'async'; e.draggable = false;
+    var f = slot(stem); e.style.objectFit = f[0]; e.style.objectPosition = f[1]; e.setAttribute('data-slot', stem);
+    e.onerror = function () { e.classList.add('wh-broken'); if (e.parentNode) e.parentNode.classList.add('wh-noart'); };
+    e.src = u; return e;
+  }
+  function verify() {
+    Object.keys(have).forEach(function (s) {
+      if (!/^(bg-|ui-map|tile-|fx-|pt-)/.test(s)) return;      /* big/scene slots: confirm they load before CSS layers rely on them */
+      var t = new Image(); t.onerror = function () { delete have[s]; document.documentElement.classList.add('wh-miss-' + s); }; t.src = 'media/' + s + '.webp';
+    });
+  }
+  try { addEventListener('error', function (ev) { var t = ev.target; if (t && t.tagName === 'IMG' && !t.classList.contains('wh-broken')) { t.classList.add('wh-broken'); if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('wh-noart'); } }, true); } catch (e) { }
+  setTimeout(verify, 0);
   function pad3(d) { while (d.length < 3) d = '0' + d; return d; }
   function cardStem(id) {
     var m = /^([asp])(\d+)$/.exec(id) || /^(f)(\d+)$/.exec(id);
@@ -20,7 +40,10 @@ var WHART = (function () {
     return null;
   }
   return {
-    url: url,
+    /* motion gate for every effect: off under the fake clock (WH_TURBO), prefers-reduced-motion and webdriver, unless forced on with
+       localStorage 'wh-fx' = '1' or ?fx=1 (frame-strip proof at real speed) */
+    motion: function () { try { if (window.WH_TURBO) return false; if (/[?&]fx=1/.test(location.search) || localStorage.getItem('wh-fx') === '1') return true; return !navigator.webdriver && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Element.prototype.animate === 'function'; } catch (e) { return false; } },
+    url: url, img: img, slot: slot, has: function (s) { return !!have[s]; },
     card: function (id) { return url(cardStem(String(id))); },
     icon: function (key) { return ICON[key] ? url(ICON[key]) : null; },   /* sci (research) has no picture */
     bld: function (type) { return BLD[type] ? url(BLD[type]) : null; }

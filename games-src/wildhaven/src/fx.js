@@ -4,7 +4,7 @@
    (after: animate from there). Also marks body.wh-nohand so the empty hand strip collapses and the map gets the room. */
 var WHFX = (function () {
   var pend = null, bars = {}, acts = {}, brk = null, seatBld = null;
-  function off() { try { return !!window.WH_TURBO || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function'; } catch (e) { return true; } }
+  function off() { return !WHART.motion(); }
   function rect(e) { return e && e.getBoundingClientRect ? e.getBoundingClientRect() : null; }
   function q(s) { return document.querySelector(s); }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }

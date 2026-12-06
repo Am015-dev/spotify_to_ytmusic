@@ -96,3 +96,30 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - Speed in Menu: Tap (default) / Slow 2.2 s / Normal / Fast / Instant (play.js runAI). Sounds: WHSFX per event, mute in Menu (unchanged).
 - wh-jstage: setup reaches the stage-end card (7 buildings, keep resolved, intro tapped); checks: save + Next scenario opens the next chapter; mutants 5/5.
 - Next: PC journey map column is narrow (shared kit); journey strip says 'scenario 1 of 55' (counts lessons); act-1 in-game coach.
+
+## FEEL1 (6 Dec 2026): feels like a game on phone and PC; art-ready
+- Art slots: `slots.py` writes `asset-slots.json` + `ASSET-SLOTS.md` (311 slots: file, size, aspect, transparent, fit/position, what it shows).
+  build.py lists every present file (WH_HAVE) and every slot name (WH_SLOTS); `art.js` WHART.img/slot/has/motion; a failing picture hides
+  (`img.wh-broken`) and the drawn fallback shows. `scripts/ingest-assets.py` reads any `games-src/*/asset-slots.json`, so a file dropped in
+  `assets-inbox/wildhaven/` under a slot name is cropped, written to media/ and is 'auto' (no code change; deploy Wildhaven).
+  New empty slots: bg-title, bg-title-tall, tile-grass/water/rock/path, hud-money/appeal/cons, fx-visitor. `tests/slots-test.js`.
+- Living zoo: render.js map = ground patterns (tile slots or drawn), enclosure ground with a fence, building pictures standing on their hexes,
+  animal tokens with idle bob + wander (CSS on the element, any picture), shadow; `src/zoo.js` (WHZ) adds visitors walking a loop between
+  buildings (count from appeal), a day/night tint from the break track, and bursts (dust on build, hop + sparkle + "+N appeal" flying to the
+  HUD on a new animal, coins on income, leaves on conservation, confetti for finales). Motion gate: WHART.motion() (off under WH_TURBO,
+  webdriver, reduced motion; forced on with localStorage wh-fx=1 or ?fx=1 for frame strips).
+- HUD: `WHR.hud` three big chips (money, appeal, conservation) + slim break meter; phone 'Zoo' button opens the Zoo sheet window (all tracks,
+  rivals, display); PC keeps the zoo-sheet column. Hand is a drawer on phone (`body.wh-handshut`, 'Your hand: N cards - show') and opens
+  itself when a hand card is lit. Action cards bigger, bold gold strength badge, the chosen one lifts. Disabled primary says what to tap.
+- Start screen: full-bleed scene (bg-title / bg-title-tall when dropped, else bg-start / ui-map), big title, ONE pulsing Play (Continue with a
+  save), tiles Journey / Quick game (window: rivals + level) / Lessons, settings gear opens Menu.
+- Lessons 1-5 rewritten (`lessons.js`): l1 Your First Zoo (build + wombat + visitors, 11 taps, ~11 s at real speed), l2 Bonus Hunter,
+  l3 Opening Week, l4 New Cards, l5 Friends Abroad. Goal banner on the map (guide portrait, goal sentence, voice line first 4 s, step bar),
+  one glowing target (others muted `.wh-lmute`), cheer banner + sparkle + sfx on every step, finale (title, stars, reward picture) before
+  the GXSE stage card. Rival moves auto at 'fast' in lessons. `tests/feel-test.js` (real speed, asserts all of it).
+- Result: big count-up scores, 'N points - 114 finish line', highlights strip, breakdown table in 'How the score is counted'
+  (rows incl. 'Appeal + conservation points' and 'Finish line' 114, so Final = total - 114 reads consistently). Result fixtures
+  (wh-result, wh-soloend) are real AI-played games (MISTAKES 29). AI turns: 'Tap to continue' + 'Skip to my turn'.
+- Sound: thud, pop, cheer, step, chirp; gentle ambient bird chirps every 4-9 s in a game (off on the title, muted with everything in Menu).
+- Weak / next: wh-end, wh-score and wh-solo fixtures still put animals in the zoo without enclosures (results are right, the map is not);
+  card face text on phone is 12-13 px (zoom shows it big); PC map keeps its hex aspect (side margins show the map backdrop).

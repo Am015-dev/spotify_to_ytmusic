@@ -8,22 +8,25 @@ rd = lambda p: open(p, encoding='utf-8').read()
 
 # assets.json = the picture slots; only media/<stem>.webp files that exist are listed, so the page never requests a missing file
 man = json.load(open(os.path.join(D, 'assets.json'), encoding='utf-8'))
-stems = {i['stem'] for i in man['items']}
+slots = json.load(open(os.path.join(D, 'asset-slots.json'), encoding='utf-8'))['slots']   # slots.py: every picture slot by file name
+stems = {i['stem'] for i in man['items']} | {o['stem'] for o in slots}
 media = os.path.join(REPO, 'games', 'wildhaven', 'media')
 have = sorted(h for h in (os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(media, '*.webp'))) if h in stems)
 campath = os.path.join(D, 'campaign.json')
 camp_obj = json.load(open(campath, encoding='utf-8')) if os.path.exists(campath) else {}
-pre = ('window.WH_HAVE=' + json.dumps(have) + ';window.WH_MUSIC=[];\n'
+# WH_SLOTS: file -> [fit, position, transparent]; loaded through new Image() with onerror fallback (art.js), so a missing file costs nothing
+slotmap = {o['file']: [o['fit'], o['pos'], 1 if o['transparent'] else 0] for o in slots}
+pre = ('window.WH_HAVE=' + json.dumps(have) + ';window.WH_MUSIC=[];\n' + 'window.WH_SLOTS=' + json.dumps(slotmap, separators=(',', ':')) + ';\n'
        + 'window.CAMPAIGN=' + json.dumps(camp_obj, separators=(',', ':'), ensure_ascii=False) + ';\n')
 
 # (name, path, required). Order = load order. Engine files come before the UI files.
-SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', os.path.join(S, 'scn.js')), ('scn-journey.js', os.path.join(S, 'scn-journey.js')), ('shell.js', os.path.join(SH, 'shell.js')),
+SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', os.path.join(S, 'scn.js')), ('scn-journey.js', os.path.join(S, 'scn-journey.js')), ('scn-feel.js', os.path.join(S, 'scn-feel.js')), ('shell.js', os.path.join(SH, 'shell.js')),
             ('gx-kit.js', os.path.join(SH, 'gx-kit.js')), ('gx-viewport.js', os.path.join(SH, 'gx-viewport.js')), ('gx-help.js', os.path.join(SH, 'gx-help.js')),
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js'))]
 ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
-UI_JS = ['art.js', 'sfx.js', 'render.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js']
-OPTIONAL = {'scn.js', 'scn-journey.js'} | set(UI_JS)
+UI_JS = ['art.js', 'sfx.js', 'render.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js', 'zoo.js']
+OPTIONAL = {'scn.js', 'scn-journey.js', 'scn-feel.js'} | set(UI_JS)
 
 SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), False) for f in ENGINE_JS] + [(f, os.path.join(S, f), True) for f in UI_JS]
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-campaign.css', 'gx-stage-end.css'))
