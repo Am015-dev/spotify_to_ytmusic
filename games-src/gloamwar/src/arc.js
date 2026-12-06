@@ -151,20 +151,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   // what a front means to the player, in one line: keep it / take it, and what it does
   ARC.stake = function (f) {
     var h = ARC.holder(G, f.rid), mine = h === me(), take = SHORT[f.k][me()], lose = SHORT[f.k][other(me())];
-    return mine ? 'keep it: ' + take : 'take it: ' + take + (h === other(me()) ? ' (now ' + lose + ')' : '');
+    return (mine ? 'hold it: ' : 'take it: ') + take;
   };
   // ---- fronts on the board: a plaque over each front region (screen space, readable at every zoom), coloured by its holder
   var css = '#arcfr{position:absolute;inset:0;pointer-events:none;z-index:3}.arcf{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:5px;' +
     'white-space:nowrap;padding:3px 10px 4px 6px;font:700 13px/1.2 "Alegreya Sans",Arial,sans-serif;color:#fff8e8;border:2px solid #f2c879;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.55)}' +
     '.arcf.d{background:#1f3f7a}.arcf.g{background:#7a1c1c}.arcf.n{background:#4a3a2a}.arcf svg{width:18px;height:18px;flex:0 0 auto}.arcf small{font-weight:400;font-size:13px;opacity:.95}' +
     '.arcf:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#f2c879;border-bottom:0}' +
-    '#sdock.arcwar .sbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sdock.arcwar .ssec{display:contents}' +
+    '#sdock.arcwar .sql{flex-wrap:wrap}#sdock.arcwar .sbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sdock.arcwar .ssec{display:contents}' +
     '#sdock.arcwar .sbtn{text-align:left;min-height:88px;border-radius:12px}#sdock.arcwar .sbtn .arcst{display:block;margin-top:4px;padding:2px 6px;border-radius:6px;background:rgba(242,200,121,.22);font-weight:700;font-size:13px;line-height:1.25;white-space:normal}' +
-    '.arcwt{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:700 15px/1.2 Cinzel,serif;letter-spacing:.04em;color:#f6e6b8}.arcwt svg{width:20px;height:20px}' +
+    '.arcwt{flex:1 0 100%;display:flex;align-items:center;gap:6px;margin:0 0 4px;font:700 15px/1.2 Cinzel,serif;letter-spacing:.04em;color:#f6e6b8}.arcwt svg{width:20px;height:20px}' +
     '.arcpaths{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}.arcp{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(20,12,30,.55);border:1.5px solid #c9a24a;font:700 13px/1.25 "Alegreya Sans",Arial,sans-serif;color:#fff4dc}' +
     '.arcp svg{width:15px;height:15px}.arcp.ok{border-color:#9be27a;background:rgba(40,90,30,.6)}.arcp i{display:inline-block;width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;font-style:normal}.arcp i b{display:block;height:100%;background:#ffd95a}' +
     '.scd{white-space:nowrap}.scd.hot{color:#ffb35a}' +
-    '#arcev{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:rgba(12,6,18,.72)}' +
+    '#arcev{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));background:rgba(12,6,18,.72)}' +
     '#arcev .arcc{max-width:560px;width:100%;max-height:100%;overflow:auto;background:#f4ead2;color:#2a1a10;border:3px solid #c9a24a;border-radius:16px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.6);animation:arcin .35s ease-out}' +
     '@keyframes arcin{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}' +
     '#arcev .arck{font:700 13px/1.2 "Alegreya Sans",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a1c1c;margin:0}#arcev h3{font:700 22px/1.2 Cinzel,serif;margin:4px 0 8px;color:#3a1450}' +
@@ -208,6 +208,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     if (k === 'dark') return ['Burn the trail', 'the Watch loses 1 die this turn, but +1 corruption (the Relic’s fire)', G.F.loc];
     if (k === 'cmove' && G.F.road < 0 && G.F.moved >= 1) { L = L.slice(); L[0] = 'Press on'; L[1] = 'step ' + (G.F.moved + 1) + ' this turn: the Watch finds it ' + Math.round(riskOfMove(G) * 100) + '% (found: corruption)'; }
     if ((k === 'skip' || k === 'pass') && G.F.moved >= 1 && G.scn.side === 'D') { L = L.slice(); L[0] = k === 'skip' ? 'Camp' : 'Camp and wait'; L[1] = 'keep the ' + G.F.moved + ' step' + (G.F.moved > 1 ? 's' : '') + ' walked, no more risk' + (k === 'pass' ? '; the rival moves first' : ''); }
+    if (o.front) {
+      var F0 = ARC.FRONT[o.front.k].n, R0 = REG[o.front.rid].n;
+      if (o.fk === 'strike') return ['Strike ' + R0, o.odds + ': your ' + o.atk.ua + ' vs ' + o.atk.ud, o.front.rid, F0 + ': ' + ARC.stake(o.front)];
+      if (o.fk === 'guard') return ['Reinforce ' + R0, 'march from ' + REG[o.mv.from].n + ' so it holds', o.front.rid, F0 + ': ' + ARC.stake(o.front)];
+      if (o.fk === 'seize') return ['Seize ' + R0, 'march in from ' + REG[o.mv.from].n + ', no one defends it', o.front.rid, F0 + ': ' + ARC.stake(o.front)];
+      return ['March on ' + R0, 'to ' + REG[o.mv.to].n + ', ready to strike next', o.mv.to, F0 + ': ' + ARC.stake(o.front)];
+    }
     var to = (o.atk && o.atk.to) || (o.mv && o.mv.to) || null;
     if (to && front(to)) { L = L.slice(); L[3] = ARC.FRONT[front(to).k].n + ': ' + ARC.stake(front(to)); }
     else if (o.mv && o.mv.from && front(o.mv.from) && ARC.holder(G, o.mv.from) === me()) { L = L.slice(); L[3] = 'leaves the ' + ARC.FRONT[front(o.mv.from).k].n + ' open'; }
@@ -219,7 +226,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     // the dark option: Relic chapters, corruption 2+, a walk on offer and a real Watch to fear
     if (ARC.darkOk(G, sideToAct(G)) && out.some(function (o) { return o.m.t === 'die' && o.m.a === 'cmove'; }) && riskOfMove(G) >= 0.25) {
       var dk = { m: { t: 'dark' }, v: 0, c: 'dark', dark: 1 };
-      if (out.length >= 3) out[2] = dk; else out.push(dk);
+      if (out.length >= 2) out[out.length - 1] = dk; else out.push(dk);
+    }
+    // the war table: the best move toward each front (strike it, reinforce it, march on it) joins the choices
+    if (!SIMPLE.dieF && !SIMPLE.lampSel && G.phase === 'act' && !G.pend && !G.scn.calm) {
+      var fo = ARC.frontOpts(ms, sideToAct(G)).filter(function (f) { return !out.some(function (o) { var t = (o.atk && o.atk.to) || (o.mv && o.mv.to); return t === f.front.rid || (o.front && o.front.rid === f.front.rid); }); });
+      if (fo.length) {
+        var keep = out.filter(function (o, i) { return i === 0 || o.c === 'lantern' || o.dark; }).slice(0, 2);
+        var room = 3 - keep.length; out = keep.concat(fo.slice(0, room)).concat(out.filter(function (o) { return keep.indexOf(o) < 0; })).slice(0, 3);
+      }
     }
     return out;
   };
@@ -231,6 +246,32 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     if (o.m.t === 'die' && o.m.a === 'cmove') { var cp = ms.filter(function (m) { return m.a === 'skip' && m.i === o.m.i; })[0] || ms.filter(function (m) { return m.t === 'pass'; })[0]; if (cp) r.opts.push({ m: cp, v: -1, c: 'skip' }); return r; }
     if (o.c !== 'lantern') return { auto: o.m, say: SIMPLE.label(o)[0] };
     return r;
+  };
+  function oddsWord(r) { return r >= 1.5 ? 'Likely win' : r >= 1.05 ? 'Even fight' : r >= 0.7 ? 'Long shot' : 'Hopeless'; }
+  ARC.frontOpts = function (ms, s) {
+    var out = [];
+    (G.scn.arc.fronts || []).forEach(function (f) {
+      var h = ARC.holder(G, f.rid), best = null;
+      ms.forEach(function (m) {
+        if (m.t !== 'die') return;
+        if ((m.a === 'attack' || m.a === 'lattack') && h !== s) {
+          if (attackTargets(G, s, m.from, m.a === 'lattack').indexOf(f.rid) < 0) return;
+          var o = battleOdds(G, s, m.from, f.rid); if (o.r < 0.7) return;
+          var v = 10 + o.r; if (!best || v > best.v) best = { m: m, v: v, c: 'attack', front: f, atk: { to: f.rid, ua: o.ua, ud: o.ud }, odds: oddsWord(o.r), fk: 'strike' };
+        }
+        if (m.a === 'amove' || m.a === 'lmove') {
+          (m.a === 'lmove' ? [m.from] : armiesOf(G, s)).forEach(function (r) {
+            if (r === f.rid) return;
+            var ts = moveArmyTargets(G, s, r, m.a === 'lmove');
+            if (ts.indexOf(f.rid) >= 0 && (h === s || !armyAt(G, f.rid, other(s)))) { var v1 = (h === s ? 6 : 8) + units(G.A[r]) * 0.1; if (!best || v1 > best.v) best = { m: m, v: v1, c: 'march', front: f, mv: { from: r, to: f.rid }, fk: h === s ? 'guard' : 'seize' }; return; }
+            var nx = ts.filter(function (t) { return adj(t).indexOf(f.rid) >= 0 && !armyAt(G, t, other(s)); })[0];
+            if (nx && h !== s) { var v2 = 4 + units(G.A[r]) * 0.1; if (!best || v2 > best.v) best = { m: m, v: v2, c: 'march', front: f, mv: { from: r, to: nx }, fk: 'near' }; }
+          });
+        }
+      });
+      if (best) out.push(best);
+    });
+    return out.sort(function (a, b) { return b.v - a.v; });
   };
   var ch0 = SIMPLE.choose;
   SIMPLE.choose = function (o) {
@@ -276,7 +317,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
       case 'walk': return Math.min(g.n, CAMPX.walked(G)) + '/' + g.n + ' steps';
       case 'road': return G.F.road < 0 ? 'reach the road' : 'road ' + G.F.road + '/' + g.n;
       case 'taint': return 'corruption ' + G.F.taint + '/' + g.n;
-      case 'war': var ns = g.nats || [g.nat]; return ns.map(function (n) { return NATIONS[n].short + ' ' + (G.pol[n].s === 0 ? 'at war' : G.pol[n].s + ' to war'); }).join(', ');
+      case 'war': var ns = g.nats || [g.nat]; if (ns.length === 1) return NATIONS[ns[0]].short + (G.pol[ns[0]].s === 0 ? ' at war' : ' ' + G.pol[ns[0]].s + ' to war'); return ns.filter(function (n) { return G.pol[n].s === 0; }).length + '/' + ns.length + ' nations at war';
       case 'hold': return 'hold ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + g.rids.length + ' to turn ' + G.scn.lim;
       case 'take': return 'taken ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + (g.n || g.rids.length);
       case 'vp': return vpOf(G, s) + '/' + g.n + ' points';
@@ -303,9 +344,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   // ---- the mid-chapter event card: a story beat with two choices (gain, cost, rule twist), told once
   ARC.showing = false;
   ARC.evCard = function () {
-    if (ARC.showing || !on() || !ARC.due(G) || G.pend || UI.hold || !human(me())) return false;
+    if (ARC.showing || !on() || !ARC.due(G) || G.pend || !human(me())) return false;
     var e = G.scn.arc.ev, who = (window.CAMPAIGN && CAMPAIGN.cast[e.who]) || { name: '', icon: 'lantern', color: '#5a3a20' };
-    ARC.showing = true;
+    ARC.showing = true; try { if (window.DICE) DICE.hide(); } catch (er) { }
     var x = document.createElement('div'); x.id = 'arcev'; x.setAttribute('role', 'dialog'); x.setAttribute('aria-label', e.title);
     var btn = function (k, pri) { var o = e[k]; return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + '" data-k="' + k + '"' + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '><b>' + esc(o[0]) + '</b><span class="sml">' + esc(o[1]) + '</span></button>'; };
     x.innerHTML = '<div class="arcc"><p class="arck">Turn ' + G.turn + ' · a turn of fate</p><h3>' + esc(e.title) + '</h3><div class="arcw"><div class="arcpt" style="background:' + (who.color || '#5a3a20') + '">' + svgI(who.icon || 'lantern') + '</div><p class="arct">' + esc(e.text) + (who.name ? ' <b>(' + esc(who.name) + ')</b>' : '') + '</p></div>'
@@ -342,6 +383,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
         toast(t, p.h !== me());
       }
       drawFronts();
+      if (on() && SIMPLE.pending === 'roll' && ARC.due(G) && !G.pend && !ARC.showing) setTimeout(function () { if (SIMPLE.pending === 'roll' && ARC.due(G)) ARC.evCard(); }, UI.fast ? 0 : 500);   // the turn opens with the event, before the roll
     } catch (e) { }
     return r;
   };
