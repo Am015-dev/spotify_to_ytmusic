@@ -1,8 +1,9 @@
 /* Gloamwar pacing: the game waits for the player. Each finished rival action is ONE beat: a banner says it in one plain sentence,
    the camera goes there, the change animates (stacks slide, flags rise, clash + shake, taint pulse, lantern glow, cards fly),
-   then Continue (Speed: Tap to continue / Slow / Normal / Fast in Menu). "What just happened?" replays the last move.
+   then the next rival move plays by itself (Slow 1.7 s, Normal 1.3 s, Fast 0.95 s); Hold pauses, Go on resumes. Rival lines say
+   what the move means for you (PACE.mean); "What just happened?" gives the consequence. Toasts queue: one message at a time.
    Under the fake clock (?fast=1) there are no beats and no motion; reduced motion keeps the beats but drops the motion. */
-var PACE = { cur: null, last: null, acc: null, t0: 0, lw: null, won: false, AUTO: { normal: 1600, fast: 950, instant: 450 } };
+var PACE = { cur: null, last: null, acc: null, t0: 0, lw: null, won: false, AUTO: { slow: 1700, normal: 1300, fast: 950, instant: 450 }, held: false };
 PACE.mode = function () {
   var v = null; try { v = localStorage.getItem('gw-speed'); } catch (e) { }
   if (v === 'tap') return 'slow';   // old saves: Tap is now Slow
@@ -41,6 +42,42 @@ PACE.sentence = function (acc) {
   var ls = acc.lines.filter(function (l) { return !/^Dice:/.test(l); }); if (!best && ls.length) best = ls[ls.length - 1];
   return best ? best.replace(/^./, function (c) { return c.toUpperCase(); }) : null;
 };
+// ---------------------------------------------------------------- what a rival move means for you: <= 8 words, the places, the why
+function pNatUnits(n) { var u = 0; ['A', 'IN'].forEach(function (k) { for (var r in G[k]) { var a = G[k][r][n]; if (a) u += a[0] + a[1]; } }); return u; }
+function pNatRegs(n) { var v = function (r) { return REG[r].set === 'strong' ? 0 : REG[r].set === 'city' ? 1 : 2; }; return Object.keys(REG).filter(function (r) { return REG[r].nat === n; }).sort(function (a, b) { return v(a) - v(b); }); }
+function pMine(rid) { return !!REG[rid] && (controller(G, rid) === UI.side || !!armyAt(G, rid, UI.side)); }
+function pMean(e) {
+  var me = UI.side, foe = other(me), lan = me === 'D' ? 'your lantern' : 'the lantern', Lan = me === 'D' ? 'Your lantern' : 'The lantern', here = REG[G.F.loc] && G.F.road < 0 ? [G.F.loc] : [];
+  switch (e.k) {
+    case 'pol': if (!NATIONS[e.n] || !G.pol[e.n]) return null; var nn = NATIONS[e.n].n, pl = /s$|folk$/.test(nn), st = G.pol[e.n].s, foeN = natSide(e.n) !== me, regs = pNatRegs(e.n);
+      if (st === 0) return foeN ? { t: nn + (pl ? ' join' : ' joins') + ' the ' + sideName(foe) + ': ' + pNatUnits(e.n) + ' more enemy troops', why: 'Their armies can now march, attack you and raise troops.', rids: regs }
+        : { t: nn + (pl ? ' go' : ' goes') + ' to war on your side', why: 'Their armies can now march and attack for you.', rids: regs };
+      return { t: nn + ' now ' + st + ' step' + (st > 1 ? 's' : '') + ' from war', why: foeN ? 'Once at war, their armies can attack you.' : 'Once at war, their armies fight for you.', rids: regs.slice(0, 1) };
+    case 'move': if (e.s !== foe || !REG[e.to]) return null;
+      if (pMine(e.to)) return { t: 'Enemy army enters your ' + rn(e.to), why: 'Your army or city there must fight or fall.', rids: [e.to] };
+      var nb = adj(e.to).filter(pMine); if (nb.length) return { t: 'Enemy army now next to ' + rn(nb[0]), why: 'It can attack ' + rn(nb[0]) + ' with its next march.', rids: [e.to, nb[0]] };
+      return { t: 'Enemy army moves to ' + rn(e.to), why: 'No threat to your places yet.', rids: [e.to] };
+    case 'capture': if (e.s !== foe) return null; return { t: (ownerSide(e.rid) === me ? 'You lose ' : 'Enemy takes ') + rn(e.rid), why: 'Cities are victory points: the rival has ' + vpOf(G, foe) + ' now.', rids: [e.rid] };
+    case 'battle': if (e.s !== foe) return null; return { t: 'Enemy attacks you at ' + rn(e.to), why: 'Lose the battle and you lose troops or the region.', rids: [e.to] };
+    case 'recruit': if (!NATIONS[e.nat] || natSide(e.nat) === me) return null; return { t: 'New enemy troops at ' + rn(e.rid), why: 'More troops make its attacks stronger.', rids: [e.rid] };
+    case 'card': if (e.s !== foe || !CARD[e.c]) return null; return { t: 'Rival card: ' + CARD[e.c].n, why: CARD[e.c].text || 'It bends the rules once.', rids: [] };
+    case 'hunt': if (!e.rolls.length) return null; return e.hits ? { t: 'The hunt finds ' + lan, why: 'Found: the lantern takes danger. Danger 12 loses for the Dawn.', rids: here } : { t: Lan + ' slips past the hunt', why: 'No danger this time.', rids: [] };
+    case 'tile': if (!(e.dmg > 0)) return null; return { t: Lan + ' takes ' + e.dmg + ' danger', why: 'Danger is ' + G.F.taint + ' of 12. At 12 the Dawn loses.', rids: here };
+    case 'company': if (me === 'D') return null; return { t: 'The lantern slips toward the Kiln', why: 'Hunt it down before it reaches the Kiln.', rids: REG[e.rid] ? [e.rid] : [] };
+    case 'rider': if (me === 'G') return null; return { t: 'A rider closes in on ' + rn(e.to), why: 'Riders near the lantern make the hunt stronger.', rids: [e.to] };
+    case 'char': if (!CHARS[e.c] || (CHARS[e.c].side || 'D') === me) return null; return { t: 'Enemy champion ' + CHARS[e.c].short + ' arrives', why: 'Each champion gives the rival one more die a turn.', rids: REG[e.rid] ? [e.rid] : [] };
+    case 'death': if (!CHARS[e.c]) return null; return { t: CHARS[e.c].short + ' falls', why: (CHARS[e.c].side || 'D') === me ? 'You lose that hero for good.' : 'One enemy champion fewer: one die less for the rival.', rids: [] };
+    case 'road': return { t: 'The lantern reaches the Ashen Road', why: 'Only a few steps remain to the Kiln.', rids: [] };
+    case 'reveal': return { t: 'The hunt sees ' + lan, why: 'It must hide again before it can walk.', rids: here };
+  }
+  return null;
+}
+PACE.mean = function (acc) {
+  if (!acc || acc.side === UI.side || !G) return null;
+  var best = null, br = -1; acc.evs.forEach(function (e) { var r = P_RANK[e.k] || 0; if (r > br) { var m = null; try { m = pMean(e); } catch (x) { } if (m) { br = r; best = m; } } });
+  if (!best && acc.evs.some(function (e) { return e.k === 'log' && e.c === 'draw'; })) best = { t: 'The rival draws a card', why: 'It can play the card on a later move.', rids: [] };
+  return best;
+};
 function pRid(e) { return e.to || e.rid || (e.k === 'company' || e.k === 'tile' || e.k === 'hunt' ? G.F.loc : null); }
 // ---------------------------------------------------------------- animations (each 300-900 ms; elements carry .pa-* classes)
 function pCtr(rid) { var r = MV.rectOf(rid); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2, w: r.right - r.left }; }
@@ -78,25 +115,32 @@ PACE.cardIn = function (s) {   // a drawn card flies from the deck into the hand
 };
 PACE.banner = function (t, s, cls) {
   var b = document.getElementById('pbeat'); if (!b) { b = mk('div', ''); b.id = 'pbeat'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+  var te = document.getElementById('toast'); if (te && /\bon\b/.test(te.className) && PACE.on()) te.className = '';   // the banner is the one message now
   b.textContent = t; b.className = 'pbeat on ' + (s === 'G' ? 'g' : s === 'D' ? 'd' : '') + (cls ? ' ' + cls : ''); PACE.bt = Date.now(); clearTimeout(PACE.bto);
 };
 PACE.unbanner = function () { var b = document.getElementById('pbeat'); if (b) b.className = 'pbeat'; };
 PACE.flashBanner = function (t, s, cls, ms) { PACE.banner(t, s, cls); PACE.bto = setTimeout(PACE.unbanner, Math.max(1300, ms || 1300)); };
 // ---------------------------------------------------------------- the beat: show, wait, continue
 PACE.beat = function (acc) {
-  var text = PACE.sentence(acc); if (!text) return false;
-  var rids = []; acc.evs.forEach(function (e) { var r = pRid(e); if (r && REG[r] && rids.indexOf(r) < 0) rids.push(r); });
+  var mn = PACE.mean(acc), text = mn ? mn.t : PACE.sentence(acc); if (!text) return false;
+  var rids = mn ? mn.rids.filter(function (r) { return REG[r]; }) : []; acc.evs.forEach(function (e) { var r = pRid(e); if (r && REG[r] && rids.indexOf(r) < 0) rids.push(r); });
   PACE.cur = { text: text, side: acc.side, rids: rids, n: (PACE.cur && PACE.cur.turn === G.turn ? PACE.cur.n : 0) + 1, turn: G.turn };
-  PACE.last = { text: text, lines: acc.lines.slice(-4), evs: acc.evs.filter(function (e) { return e.k !== 'log'; }), side: acc.side, rids: rids };
+  PACE.last = { text: text, why: mn && mn.why, lines: acc.lines.slice(-4), evs: acc.evs.filter(function (e) { return e.k !== 'log'; }), side: acc.side, rids: rids };
   clearTimeout(UI.timer); UI.due = 0; SIMPLE.pending = 'beat'; SIMPLE.cur = null; PACE.said = null;
   PACE.banner(text, acc.side); var dx = document.getElementById('dexp'); if (dx) dx.classList.remove('on');   // the dice card steps aside
   if (rids[0] && !MV.seen(rids[0])) MV.focus(rids[0], innerWidth < 700 ? Math.max(MV.k, 0.9) : 0, true);
-  var md = PACE.mode(); clearTimeout(PACE.at);
-  if (md !== 'slow') { var t = G.turn; PACE.at = setTimeout(function () { if (SIMPLE.pending === 'beat' && G && G.turn === t) PACE.go(); }, PACE.AUTO[md]); }
+  if (mn) setTimeout(function () { rids.slice(0, 6).forEach(PACE.ring); }, 250);   // the places it touches pulse
+  PACE.auto();
   return true;
 };
+PACE.auto = function () {   // the next rival move plays by itself unless the player holds
+  clearTimeout(PACE.at); if (PACE.held || SIMPLE.pending !== 'beat') return;
+  var t = G.turn, n = PACE.cur && PACE.cur.n; PACE.at = setTimeout(function () { if (SIMPLE.pending === 'beat' && !PACE.held && G && G.turn === t && PACE.cur && PACE.cur.n === n) PACE.go(); }, PACE.AUTO[PACE.mode()] || 1300);
+};
+PACE.hold = function (on) { PACE.held = on; clearTimeout(PACE.at); clearTimeout(PACE.gt); try { sfx('tap'); } catch (e) { } if (on) render(); else PACE.go(); };
 PACE.go = function (skip) {
   if (SIMPLE.pending !== 'beat') return;
+  if (PACE.held && !skip) return;
   var wait = 1300 - (Date.now() - PACE.bt); if (wait > 0 && !skip) { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, wait); return; }   // every banner stays at least 1.3 s (gate 1.2 s)
   clearTimeout(PACE.at); clearTimeout(PACE.gt); PACE.unbanner(); SIMPLE.pending = null;
   if (skip) SIMPLE.skip = true;
@@ -109,14 +153,14 @@ PACE.what = function () {   // "What just happened?": the last move in one sente
   setTimeout(function () { L.evs.forEach(PACE.anim); L.rids.forEach(PACE.ring); }, 60);
   PACE.flashBanner(L.text, L.side, 'replay', 1600);
   var old = document.getElementById('pwhatb'); if (old) old.remove();
-  var b = mk('div', '', '<p><b>' + L.text + '.</b></p>' + (L.lines.length > 1 ? '<p class="pl">' + L.lines.slice(0, 3).join('. ') + '.</p>' : '')); b.id = 'pwhatb'; b.setAttribute('role', 'status'); document.body.appendChild(b);
+  var b = mk('div', '', '<p><b>' + L.text + '.</b></p>' + (L.why ? '<p class="pl">' + L.why + '</p>' : L.lines.length > 1 ? '<p class="pl">' + L.lines.slice(0, 3).join('. ') + '.</p>' : '')); b.id = 'pwhatb'; b.setAttribute('role', 'status'); document.body.appendChild(b);
   setTimeout(function () { var off = function (ev) { if (!b.contains(ev.target)) { b.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
   setTimeout(function () { b.remove(); }, 4000);
 };
 // ---------------------------------------------------------------- wrappers (simple play only)
 var _pApply = apply, _pPlay = playEvents, _pStep = step, _pRender = render, _pDock = SIMPLE.dock, _pAct = SIMPLE.act, _pStart = startGame;
 playEvents = function (evs, byAI) {
-  if (PACE.on()) { if (PACE.acc) evs.forEach(function (e) { PACE.acc.evs.push(e); if (e.k === 'log' && e.x) PACE.acc.lines.push(e.x); }); evs.forEach(PACE.anim); }
+  if (PACE.on()) { if (PACE.acc) evs.forEach(function (e) { PACE.acc.evs.push(e); if (e.k === 'log' && e.x && e.c !== 'turn') PACE.acc.lines.push(e.x); }); evs.forEach(PACE.anim); }
   return _pPlay(evs, byAI);
 };
 var _pAi = aiStep;
@@ -138,7 +182,7 @@ apply = function (m, byAI, auto) {
   PACE.acc = null;
   if (byAI) {
     if (SIMPLE.pending || SIMPLE.skip) { if (SIMPLE.pending === 'round' || SIMPLE.pending === 'hunt') { PACE.last = { text: PACE.sentence(acc) || 'Battle', lines: acc.lines, evs: acc.evs.filter(function (e) { return e.k !== 'log'; }), side: s, rids: [] }; } return; }
-    if (G.pend && G.pend.h === 'battle') { var bt = PACE.sentence(acc); if (bt) PACE.flashBanner(bt, s, '', 1400); return; }   // the battle scene is its own beat (Continue per round)
+    if (G.pend && G.pend.h === 'battle') { var bm = PACE.mean(acc), bt = bm ? bm.t : PACE.sentence(acc); if (bt) PACE.flashBanner(bt, s, '', 1400); return; }   // the battle scene is its own beat (Continue per round)
     if (PACE.beat(acc)) render();
   } else {   // our own move: say it once in the prompt line and the chip, ring what changed
     var t = PACE.sentence(acc); if (!t) return;
@@ -152,11 +196,12 @@ step = function () {
   var r = _pStep();
   return r;
 };
-startGame = function (o) { PACE.cur = null; PACE.last = null; PACE.acc = null; PACE.said = null; PACE.won = false; PACE.lw = null; PACE.ck = 0; clearTimeout(PACE.at); PACE.unbanner(); return _pStart(o); };
+startGame = function (o) { PACE.held = false; P_TQ.length = 0; PACE.cur = null; PACE.last = null; PACE.acc = null; PACE.said = null; PACE.won = false; PACE.lw = null; PACE.ck = 0; clearTimeout(PACE.at); PACE.unbanner(); return _pStart(o); };
 SIMPLE.act = function (a) {
-  if (a === 'beat') { try { sfx('tap'); } catch (e) { } return PACE.go(); }
+  if (a === 'beat') { if (PACE.held) return PACE.hold(false); try { sfx('tap'); } catch (e) { } return PACE.go(); }
+  if (a === 'hold') return PACE.hold(true);
   if (a === 'go' && SIMPLE.pending === 'beat') return PACE.go();
-  if (a === 'bskip') { try { sfx('tap'); } catch (e) { } return PACE.go(true); }
+  if (a === 'bskip') { try { sfx('tap'); } catch (e) { } PACE.held = false; return PACE.go(true); }
   return _pAct(a);
 };
 SIMPLE.dock = function () {
@@ -165,10 +210,11 @@ SIMPLE.dock = function () {
   var el = document.getElementById('sdock'); if (!el) return;
   var P = SIMPLE.pending, rival = sideName(other(UI.side));
   if (P === 'beat' && PACE.cur) {
-    var md = PACE.mode(), nx = human(sideToAct(G)) ? 'your turn next' : md === 'slow' ? 'next ' + rival + ' move' : 'goes on in a moment';
-    el.innerHTML = '<div class="sql"><p class="sq">' + PACE.cur.text + '</p></div><p class="ssub">' + rival + '’s move ' + PACE.cur.n + ' · ' + (md === 'slow' ? 'tap Continue when ready' : 'Speed: ' + md) + '</p>'
-      + '<div class="sbtns"><button type="button" class="sbtn pri" data-act="beat" data-primary="1"><b>Continue</b><span class="sml">' + nx + '</span></button>'
+    var H = PACE.held, nx = human(sideToAct(G)) ? 'your turn next' : 'next ' + rival + ' move';   // rival moves play by themselves; Hold pauses
+    el.innerHTML = '<div class="sql"><p class="sq">' + PACE.cur.text + '</p></div><p class="ssub">' + rival + '’s move ' + PACE.cur.n + ' · ' + (H ? 'paused' : nx + ' in a moment') + '</p>'
+      + '<div class="sbtns">' + (H ? '<button type="button" class="sbtn pri" data-act="beat" data-primary="1"><b>Go on</b><span class="sml">' + nx + '</span></button>' : '')
       + (human(sideToAct(G)) ? '' : '<div class="ssec"><button type="button" class="sbtn sec" data-act="bskip" data-secondary="1"><b>Skip to my turn</b><span class="sml">play the rest fast</span></button></div>') + '</div>'
+      + (H ? '' : '<button type="button" class="pspeed phold" data-act="hold" aria-label="Hold: pause the rival’s moves">Hold</button>')
       + '<button type="button" class="pwhat" id="pwhat" aria-label="What just happened? Replay the last move">What just happened?</button>';
   } else if (!P && !human(sideToAct(G)) && !G.win && !(G.pend && G.pend.h === 'battle')) {
     el.innerHTML = '<div class="sql"><p class="sq">' + rival + ' is choosing…</p></div><p class="ssub">' + (PACE.last ? 'Last: ' + PACE.last.text : 'Watch the map') + '</p>'
@@ -184,9 +230,22 @@ SIMPLE.dock = function () {
 render = function () {
   _pRender();
   if (!PACE.on()) return;
+  var sc = document.getElementById('sscene'), te = document.getElementById('toast'); if (sc && sc.classList.contains('on') && te && /\bon\b/.test(te.className)) te.className = '';   // no toast over a battle
   var l = document.querySelector('#shero .slan'); if (!l) return;   // the lantern travels along the Kiln road with a glow
   var nl = l.style.left; if (PACE.lw && PACE.lw !== nl && !PACE.still()) { l.style.transition = 'none'; l.style.left = PACE.lw; l.classList.add('pa-glow'); void l.offsetWidth; l.style.transition = 'left .8s cubic-bezier(.3,.7,.3,1)'; l.style.left = nl; setTimeout(function () { l.classList.remove('pa-glow'); }, 1200); }
   PACE.lw = nl;
+};
+// ---------------------------------------------------------------- one message at a time: toasts wait for banners, battles, rival turns
+var P_TQ = [], _pToast = toast;
+toast = function (t, red) { if (!PACE.on() || UI.fast) return _pToast(t, red); if (!P_TQ.some(function (x) { return x[0] === t; })) P_TQ.push([t, red, Date.now()]); PACE.tq(); };
+PACE.busy = function () {
+  var b = document.getElementById('pbeat'), sc = document.getElementById('sscene'), te = document.getElementById('toast'), P = SIMPLE.pending;
+  return !!(b && /\bon\b/.test(b.className)) || !!(sc && sc.classList.contains('on')) || !!(te && /\bon\b/.test(te.className)) || P === 'beat' || P === 'check' || P === 'dice' || P === 'round' || P === 'hunt' || !!document.getElementById('pwhatb');
+};
+PACE.tq = function () {
+  clearTimeout(PACE.tqt); while (P_TQ.length && Date.now() - P_TQ[0][2] > 20000) P_TQ.shift(); if (!P_TQ.length) return;
+  if (PACE.busy()) { PACE.tqt = setTimeout(PACE.tq, 350); return; }
+  var x = P_TQ.shift(); _pToast(x[0], x[1]); clearTimeout(UI.tt); UI.tt = setTimeout(function () { var te = document.getElementById('toast'); if (te) te.className = ''; }, 2600); PACE.tqt = setTimeout(PACE.tq, 2900);
 };
 if (window.DICE && DICE.explain) { var _pEx = DICE.explain; DICE.explain = function (me, list, n) {   // the dice card never covers a rival beat or a window: it waits
   n = n || 0; if (PACE.on() && (SIMPLE.pending === 'beat' || document.body.classList.contains('scr-on') || (document.getElementById('sheet') || {}).className && /\bon\b/.test(document.getElementById('sheet').className))) { if (n < 20) setTimeout(function () { DICE.explain(me, list, n + 1); }, 1000); return; }
