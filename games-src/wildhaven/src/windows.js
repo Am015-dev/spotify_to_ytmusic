@@ -12,17 +12,13 @@ var WHW = (function () {
 
   // ------------------------------------------------------------------ rules book (plain player wording)
   var RULES = [
-    { h: 'Components', p: [
-      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 4 zoo maps.',
-      'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).'
-    ] },
-    { h: 'Setup', p: [
-      'Everyone starts with 25 money, 0 conservation and reputation 1. Appeal starts at 0, 1, 2 or 3 by seat.',
-      'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
-      'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
-      'With 2 players, three base project levels and the left donation column are not used. Map A starts with a kiosk and an empty size-3 enclosure.'
+    { h: 'How to win', p: [
+      'Build a zoo that draws crowds. Animals, buildings and sponsors raise your appeal; conservation projects raise your conservation.',
+      'Appeal and conservation both count towards one score. Reach the finish line first and the game ends soon after.',
+      'When the game ends, the highest score wins.'
     ] },
     { h: 'Your turn', p: [
+      'Pick one of your five action cards. Its slot number is its strength: slot 3 means strength 3. The card then moves to slot 1, and the others slide up and get stronger.',
       'Use one of your five action cards. Its strength is its slot number. Each X-token you spend adds +1 strength. Hold at most 5 X-tokens.',
       'After you use a card it moves to slot 1. An upgraded card works on its side II from your next use.',
       'Or spend an X-token to take one X-token, move any card to slot 1, and end your turn. You may not pass.'
@@ -36,6 +32,13 @@ var WHW = (function () {
         ['5', '3 / 1', '4 / 1', '2', '2']
       ]
     } },
+    { h: 'The 5 actions', p: [
+      'Animals: pay for an animal and place it in an empty enclosure that is big enough.',
+      'Build: put enclosures, kiosks and pavilions on your map. Each space costs 2 money.',
+      'Cards: draw cards, or snap one from the display, and push the break marker.',
+      'Association: send a helper to sign a partner zoo or university, raise reputation or support a conservation project.',
+      'Sponsors: play a sponsor card for lasting icons and effects.'
+    ] },
     { h: 'Animals card', p: [
       'Side I: pay the animal\'s cost. Each matching continent icon of a partner zoo you have makes it 3 money cheaper. Meet its conditions, then place it in an empty standard enclosure at least its size. The enclosure must touch enough rock or water.',
       'Special enclosures take animals with the matching icon: the ' + bName('petting', 'petting yard') + ' (3 tokens), the ' + bName('reptile', 'reptile enclosure') + ' (5) and the ' + bName('aviary', 'aviary') + ' (5).',
@@ -85,8 +88,8 @@ var WHW = (function () {
       'A kiosk earns 1 money for each neighbouring occupied building, except empty enclosures and other kiosks.'
     ] },
     { h: 'Game end and score', p: [
-      'Your score = appeal + 2 per conservation up to 10 + 3 per conservation above 10, minus 114.',
-      'Think of appeal and conservation as two tracks meeting. Appeal counts up, conservation points count up, and 114 is the meeting point. When the total reaches 114 your score is 0 or more.',
+      'Your score = appeal + 2 per conservation up to 10 + 3 per conservation above 10, minus the finish line (114 in a full game, shorter in a quick game).',
+      'Think of appeal and conservation as two tracks meeting. Appeal counts up, conservation points count up, and the finish line is the meeting point (114 in a full game). When the total reaches the finish line your score is 0 or more.',
       'The first player whose score reaches 0 at the end of their turn ends the game: every other player takes one more turn. If it happens in a break, everyone takes one more turn.',
       'Ties are broken by the most project supports.'
     ] },
@@ -99,6 +102,16 @@ var WHW = (function () {
       'A break happens after each of the first five rounds.',
       'Start appeal depends on difficulty: easy and normal 20, hard 10, expert 0.',
       'You win if your final score is 0 or more.'
+    ] },
+    { h: 'Components', p: [
+      '128 animal cards, 64 sponsor cards, 32 conservation project cards, 11 final scoring cards, 3 university kinds, 5 partner zoos, 9 bonus tiles and 4 zoo maps.',
+      'The zoo deck is the animal, sponsor and non-starting project cards together (212 cards).'
+    ] },
+    { h: 'Setup', p: [
+      'Everyone starts with 25 money, 0 conservation and reputation 1. Appeal starts at 0, 1, 2 or 3 by seat.',
+      'Everyone has 1 active helper (4 at most). One Animals card goes in slot 1 of your action row; the other cards are shuffled into the rest.',
+      'Draw 8 cards and keep 4. Take 2 final scoring cards. The display has 6 cards. Put 3 base projects out (4 with 4 players).',
+      'With 2 players, three base project levels and the left donation column are not used. Map A starts with a kiosk and an empty size-3 enclosure.'
     ] },
     { h: 'Map bonus spaces', bonus: true }
   ];
