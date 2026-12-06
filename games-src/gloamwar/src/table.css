@@ -53,3 +53,8 @@ body.gws:not(.gws-all) #dyn .tok.tbf:not(.fx),#map.picking .tok.tbf:not(.legal):
 @keyframes tbtop{from{transform:none;opacity:1}to{transform:rotate(80deg) translateY(2px);opacity:.45}}
 html.nofx #sscene .tbl{animation:none;transform:rotate(80deg);opacity:.45}
 @media (prefers-reduced-motion:reduce){#sscene .tbl{animation:none;transform:rotate(80deg);opacity:.45}}
+/* tags keep >=13 px (phone) / >=16 px (PC) on screen at any zoom */
+#map .tok.tbf .tg{transform:scale(max(1,calc(var(--ik,1) * .95)))}
+@media (min-width:900px){#map .tok.tbf .tg{transform:scale(max(1,calc(var(--ik,1) * 1.2)))}}
+/* the calm map hides badge text away from the step; a miniature group keeps its '+N' (part of the figure count) and a held/selected count */
+body.gws:not(.gws-all) #dyn .tok.tbf .more text,body.gws:not(.gws-all) #dyn .tok.tbf.lp .cnt text,body.gws:not(.gws-all) #dyn .tok.tbf.sel .cnt text,body.gws:not(.gws-all) #dyn .tok.tbf.legal .cnt text{display:inline}

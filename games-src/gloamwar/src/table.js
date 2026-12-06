@@ -115,8 +115,8 @@ tokenSvg = function (G, rid, side, a, garrison) {
   var s = '<g class="tok tbf' + (garrison ? ' gar' : '') + '" data-tap="t:' + rid + (garrison ? ':in' : '') + '" data-rid="' + rid + '" data-n="' + P.n + '" data-u="' + P.u + '" data-l="' + P.l + '" data-side="' + side + '" id="tok-' + rid + (garrison ? '-in' : '') + '-' + side + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
     '<circle class="hit" cy="-18" r="64"/><g class="ts"><ellipse class="tokring" cy="5" rx="42" ry="17" opacity="0"/><g class="figs">' + TB.formation(side, P, seed, garrison) + '</g>';
   if (garrison) s += '<path class="gwall" d="M-24,6 v-8 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h3 v8z" fill="#cfc2a4"' + tbS(1.4) + '/>';
-  if (more > 0) s += '<g class="more" transform="translate(36,10)"><rect x="-14" y="-12" width="28" height="22" rx="11" fill="' + TBK + '" stroke="' + SIDECOL[side] + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="17" fill="#fff"' + NUMF + '>+' + more + '</text></g>';
-  s += '<g class="cnt" transform="translate(-36,-50)"><rect x="-14" y="-13" width="28" height="24" rx="6" fill="#f2c230" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="18" fill="' + TBK + '"' + NUMF + '>' + P.n + '</text></g>';
+  if (more > 0) s += '<g class="more" transform="translate(36,10)"><g class="tg"><rect x="-15" y="-12" width="30" height="22" rx="11" fill="' + TBK + '" stroke="' + SIDECOL[side] + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="17" fill="#fff"' + NUMF + '>+' + more + '</text></g></g>';
+  s += '<g class="cnt" transform="translate(-34,-48)"><g class="tg"><rect x="-14" y="-13" width="28" height="24" rx="6" fill="#f2c230" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="18" fill="' + TBK + '"' + NUMF + '>' + P.n + '</text></g></g>';
   return s + '</g></g>';
 };
 charBadges = function (G, rid, list) {   // heroes and minions: single taller figures with their emblem on a small disc
