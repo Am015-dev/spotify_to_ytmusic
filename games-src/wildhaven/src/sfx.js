@@ -15,7 +15,13 @@ var WHSFX = (function () {
     break:  [[330, 0.22, 'sawtooth', 0, 0.06, 165]],
     win:    [[523, 0.14, 'triangle', 0, 0.14], [659, 0.14, 'triangle', 0.12, 0.14], [784, 0.14, 'triangle', 0.24, 0.14], [1047, 0.30, 'triangle', 0.36, 0.14]],
     lose:   [[392, 0.22, 'triangle', 0, 0.12], [330, 0.22, 'triangle', 0.2, 0.12], [262, 0.40, 'triangle', 0.4, 0.12]],
-    error:  [[150, 0.16, 'sawtooth', 0, 0.07]]
+    error:  [[150, 0.16, 'sawtooth', 0, 0.07]],
+    thud:   [[110, 0.18, 'sine', 0, 0.22, 55], [70, 0.12, 'triangle', 0.02, 0.12]],
+    pop:    [[600, 0.06, 'sine', 0, 0.16, 1200], [900, 0.08, 'triangle', 0.06, 0.10]],
+    cheer:  [[523, 0.10, 'triangle', 0, 0.12], [659, 0.10, 'triangle', 0.08, 0.12], [784, 0.18, 'triangle', 0.16, 0.12]],
+    step:   [[784, 0.06, 'sine', 0, 0.12], [1175, 0.10, 'sine', 0.05, 0.10]],
+    chirp:  [[2400, 0.05, 'sine', 0, 0.025, 3200], [2800, 0.06, 'sine', 0.09, 0.02, 2200]],
+    whoosh: [[300, 0.25, 'sawtooth', 0, 0.025, 900]]
   };
   function prefsOff() {
     try { var p = JSON.parse(localStorage.getItem('gns-prefs') || 'null'); return !!(p && p.sfx === 0); } catch (e) { return false; }
@@ -62,6 +68,12 @@ var WHSFX = (function () {
       } catch (e) { /* never break the game for a sound */ }
     },
     mute: mute,
-    muted: muted
+    muted: muted,
+    /* gentle ambient loop: a soft bird chirp every 4-9 s while a game is on screen (muted with everything else in Menu) */
+    ambient: function (on) {
+      var self = this; clearTimeout(self._amb);
+      if (!on) return;
+      (function tick() { self._amb = setTimeout(function () { if (!document.hidden && !document.body.classList.contains('wh-titleon')) self.play('chirp'); tick(); }, 4000 + Math.random() * 5000); })();
+    }
   };
 })();
