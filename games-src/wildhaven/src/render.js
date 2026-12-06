@@ -25,6 +25,7 @@ var WHR = (function () {
     info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#2b2418"/><path d="M12 10.5v6M12 7.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>',
     up: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.6"/><path d="M12 6.5l5.5 6h-3.5v5h-4v-5H6.5z" fill="#2b2418"/></svg>',
+    hexz: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#8fc46a" stroke="#2f5a1f" stroke-width="1.8"/></svg>',
     inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
   function ic(k, cls) { var s = el('span', 'wh-ic ' + (cls || '')); s.innerHTML = IC[k] || ''; s.setAttribute('aria-hidden', 'true'); return s; }
@@ -44,7 +45,7 @@ var WHR = (function () {
   function card(id, o) {
     o = o || {};
     var c = CARD[id] || {}, type = c.type || (/^a/.test(id) ? 'animal' : /^s/.test(id) ? 'sponsor' : /^p/.test(id) ? 'project' : 'other');
-    var e = el(o.tag || 'div', 'wh-card wh-' + type + (o.mini ? ' wh-mini' : '') + (o.big ? ' wh-big' : ''));
+    var e = el(o.tag || 'div', 'wh-card wh-' + type + (o.mini ? ' wh-mini' : '') + (o.big ? ' wh-big' : '') + (o.dock ? ' wh-dockc' : ''));
     e.setAttribute('data-card', id);
     var top = el('div', 'wh-ctop'); top.appendChild(el('span', 'wh-cname', nm(id)));
     var cost = type === 'animal' ? (o.seat != null && WH.animalCost ? safe(function () { return WH.animalCost(o.G, o.seat, c); }, c.cost) : c.cost) : type === 'sponsor' ? c.lvl : null;
@@ -68,7 +69,8 @@ var WHR = (function () {
       (c.slots || []).forEach(function (s) { row.appendChild(el('span', 'wh-req', s.need + ' : +' + s.cp)); });
     }
     if (!o.mini) e.appendChild(row);
-    if (!o.mini && c.text) { var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
+    if (!o.mini && !o.dock && c.text) {   /* phone dock cards: no rules text (the i button reads it big) */
+ var tb = el('div', 'wh-ctext wh-len-' + (c.text.length > 150 ? 'xl' : c.text.length > 95 ? 'l' : c.text.length > 50 ? 'm' : 's'), c.text); e.appendChild(tb); if (!o.big) fitText(e, tb, id); }
     var gain = el('div', 'wh-gain');
     if (c.ap) { var g1 = el('span', 'wh-g wh-g-ap'); g1.appendChild(ic('appeal')); g1.appendChild(document.createTextNode('+' + c.ap)); gain.appendChild(g1); }
     if (c.cp) { var g2 = el('span', 'wh-g wh-g-cp'); g2.appendChild(ic('cons')); g2.appendChild(document.createTextNode('+' + c.cp)); gain.appendChild(g2); }
@@ -271,10 +273,10 @@ var WHR = (function () {
       if (lit[a]) b.setAttribute('data-legal', '1');
       var u = WHART.url(ACTIMG[a]); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
       b.appendChild(el('span', 'wh-astr', String(i + 1)));
-      b.appendChild(el('span', 'wh-aname', actName(a)));
+      b.appendChild(el('span', 'wh-aname', a === 'assoc' ? 'Asso\u00ADciation' : actName(a)));
       if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
       if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
-      b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : ''));
+      b.setAttribute('aria-label', actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : ''));
       row.appendChild(b);
     });
     return row;
@@ -288,7 +290,7 @@ var WHR = (function () {
     if (P.showDisp) return disp(G, P, true);
     if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
     p.hand.forEach(function (id) {
-      var c = card(id, { G: G, seat: seat, tag: 'button' }); c.type = 'button';
+      var c = card(id, { G: G, seat: seat, tag: 'button', dock: P.dock }); c.type = 'button';
       if (lit[id]) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
       if (P.kept && P.kept.indexOf(id) >= 0) c.classList.add('wh-kept');
       if (P.selCard === id) c.classList.add('wh-sel');
@@ -303,7 +305,7 @@ var WHR = (function () {
     if (inHand) row.appendChild(el('div', 'wh-dhead', 'Display: tap a lit card'));
     G.disp.forEach(function (id, i) {
       if (!id) return;
-      var c = card(id, { G: G, tag: 'button', mini: !inHand }); c.type = 'button'; c.setAttribute('data-disp', i);
+      var c = card(id, { G: G, tag: 'button', mini: !inHand, dock: inHand && P.dock }); c.type = 'button'; c.setAttribute('data-disp', i);
       c.appendChild(el('span', 'wh-folder', 'Slot ' + (i + 1)));
       if (lit[i] != null) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
       if (P.selDisp === i) c.classList.add('wh-sel');

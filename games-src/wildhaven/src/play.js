@@ -2,7 +2,7 @@
    banner and ONE Continue button, previews before commit, score pops, windows, title, save. Rules live only in the engine (WH). */
 var WHP = (function () {
   'use strict';
-  var G = null, U = {}, P = {}, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
+  var G = null, U = {}, P = {}, lastAct = null, aiWait = null, skipAI = false, opts = {}, H = 0, booted = false, timer = null, lastLog = 0;
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c, x) { return WHR.el(t, c, x); };
   var turbo = function () { return !!window.WH_TURBO; };
@@ -243,16 +243,30 @@ var WHP = (function () {
     else { var hb = L.querySelector('.wh-hud'), zb = el('button', 'wh-sheetbtn', 'Zoo'); zb.id = 'wh-sheetbtn'; zb.type = 'button'; zb.setAttribute('aria-label', 'Zoo sheet: all your numbers, rivals and the display'); zb.onclick = sheetWin; hb.insertBefore(zb, hb.querySelector('.wh-brk')); }
     var needHand = Object.keys(P.hand).length > 0 || (P.showDisp && c) || !!(top() && top().k === 'keep');
     document.body.classList.toggle('wh-handshut', c && !needHand && !U.handOpen);
+    var dockB = $('#wh-dock'), bot = $('#wh-bottom'), A0 = $('#wh-acts'), H0 = $('#wh-hand');
+    if (c && A0.parentNode !== dockB) { dockB.insertBefore(H0, $('#wh-prompt')); dockB.insertBefore(A0, H0); }
+    if (!c && A0.parentNode !== bot) { bot.appendChild(A0); bot.appendChild(H0); }
+    var ph = phase(c, needHand); document.body.setAttribute('data-ph', ph);
     var M = $('#wh-map'); M.innerHTML = ''; M.appendChild(WHR.map(G, H, P));
     var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, P));
     var Hd = $('#wh-hand'); Hd.innerHTML = '';
-    if (c && document.body.classList.contains('wh-handshut')) {
-      var ht = el('button', 'wh-handtog', G.pl[H].hand.length ? 'Your hand: ' + G.pl[H].hand.length + ' card' + (G.pl[H].hand.length === 1 ? '' : 's') + ' - show' : 'No cards in hand'); ht.type = 'button'; ht.id = 'wh-handtog';
-      ht.disabled = !G.pl[H].hand.length; ht.onclick = function () { U.handOpen = true; render(); }; Hd.appendChild(ht);
-    } else Hd.appendChild(WHR.hand(G, H, Object.assign({}, P, { showDisp: P.showDisp && c })));
+    if (c) {   // phone: the hand is a drawer; its button sits in the HUD row and opens the hand inside the dock
+      var nh = G.pl[H].hand.length, hb2 = L.querySelector('.wh-hud'), ht = el('button', 'wh-handtog' + (U.handOpen ? ' wh-on' : '')); ht.type = 'button'; ht.id = 'wh-handtog';
+      ht.innerHTML = WHR.IC.card; ht.appendChild(el('b', '', String(nh)));
+      ht.setAttribute('aria-label', nh ? (U.handOpen ? 'Hide your hand' : 'Show your hand: ' + nh + ' card' + (nh === 1 ? '' : 's')) : 'No cards in hand');
+      ht.disabled = !nh || (needHand && !U.handOpen); ht.onclick = function () { U.handOpen = !U.handOpen; render(); }; hb2.insertBefore(ht, hb2.querySelector('#wh-sheetbtn'));
+    }
+    if (!c || !document.body.classList.contains('wh-handshut')) Hd.appendChild(WHR.hand(G, H, Object.assign({}, P, { showDisp: P.showDisp && c, dock: c })));
     var R = $('#wh-rail'); R.innerHTML = ''; R.appendChild(WHR.rail(P));
     var pr = $('#wh-prompt'); pr.innerHTML = '';
+    if (c && ph !== 'act' && ph !== 'ai' && lastAct && top() && top().k !== 'turn' && top().seat === H) {   // chip: the action in use (the other action cards are hidden)
+      var chip = el('span', 'wh-ctxa'), ai2 = WHART.url && WHART.url({ animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' }[lastAct.a]);
+      if (ai2) { var ci = el('img'); ci.src = ai2; ci.alt = ''; chip.appendChild(ci); }
+      chip.appendChild(el('span', '', WHR.actName(lastAct.a) + ' ' + lastAct.n)); pr.appendChild(chip);
+    }
     pr.appendChild(el('b', 'wh-pline', P.prompt || ''));
+    var cancel = c && (U.bld || U.card || (U.handOpen && ph === 'hand' && !needHand)) ? function () { if (U.handOpen && !U.bld && !U.card) U.handOpen = false; U.bld = null; U.card = null; U.mv = null; sfx('tap'); render(); } : null;
+    if (cancel) { var cx = el('button', 'wh-sec wh-cancel', U.handOpen && !U.bld && !U.card ? 'Close' : 'Back'); cx.type = 'button'; cx.id = 'wh-cancel'; cx.onclick = cancel; pr.appendChild(cx); }
     if (P.sub) pr.appendChild(el('span', 'wh-psub', P.sub));
     if (P.preview && P.preview.length) { var pv = el('div', 'wh-prev'); P.preview.slice(0, 2).forEach(function (t) { var ln = el('span', '', t); ln.style.display = 'block'; pv.appendChild(ln); }); pr.appendChild(pv); }
     var ctl = $('#wh-ctl'); if (!ctl) { ctl = el('div'); ctl.id = 'wh-ctl'; $('#wh-go').parentNode.insertBefore(ctl, $('#wh-go')); }
@@ -268,7 +282,8 @@ var WHP = (function () {
       P.chips.forEach(function (x) {
         var b = el('button', 'wh-chip' + (x.sel ? ' wh-sel' : ' wh-ok')); b.type = 'button'; b.setAttribute('data-bld', x.b); if (!x.sel) b.setAttribute('data-legal', '1');
         var u = WHART.bld(x.b); if (u) { var im = el('img'); im.src = u; im.alt = ''; b.appendChild(im); }
-        b.appendChild(el('span', 'wh-chn', x.label)); b.appendChild(el('span', 'wh-chc', x.cost + ' money, size ' + x.size));
+        b.appendChild(el('span', 'wh-chn', x.label)); var cc = el('span', 'wh-chc'), m1 = el('span'), z1 = el('span'); m1.appendChild(WHR.ic('money')); m1.appendChild(document.createTextNode(String(x.cost))); z1.appendChild(WHR.ic('hexz')); z1.appendChild(document.createTextNode(String(x.size))); cc.appendChild(m1); cc.appendChild(z1); b.appendChild(cc);
+        b.setAttribute('aria-label', x.label + ': ' + x.cost + ' money, size ' + x.size);
         b.onclick = x.fn; ch.appendChild(b);
       });
       ctl.appendChild(ch);
@@ -287,12 +302,62 @@ var WHP = (function () {
     lg.innerHTML = ''; G.log.slice(-3).forEach(function (e) { lg.appendChild(el('li', '', WHR.logLine(G, e))); });
     var dp = $('#wh-disp'); dp.innerHTML = '';
     if (!c) { dp.appendChild(el('h3', '', 'Display')); dp.appendChild(WHR.disp(G, P)); }
-    var bs = $('#barstat'); if (bs) bs.textContent = 'Turn ' + (G.turn + 1) + (G.brkMax ? ' - Break ' + G.brk + '/' + G.brkMax : '');
+    var bs = $('#barstat'); if (bs) bs.textContent = 'Turn ' + (G.turn + 1) + (c && G.brkMax ? ' · Break ' + G.brk + '/' + G.brkMax : '');
     $('.gx-dt') && ($('.gx-dt').textContent = aiWait ? seatName(aiWait.seat) + "'s turn" : G.over ? 'Game over' : (top() && isAI(top().seat) ? seatName(top().seat) + "'s turn" : 'Your turn'));
     if (P.primary || P.choices.length) try { GX.showDock(); } catch (e) { }
     try { var app = document.querySelector('.gx-app'); document.body.classList.toggle('wh-many', c && P.choices.length > 2); } catch (e) { }
     hooks.render.forEach(function (f) { try { f(G, P); } catch (e) { console.error(e); } });
+    try { fitMap(); } catch (e) { console.error(e); }
     setTimeout(wordTip, 30);
+  }
+  // phone step: what the one dock shows (act = the 5 action cards, pick = building cards, place = slim bar, hand, choice)
+  function phase(c, needHand) {
+    if (!c) return '';
+    if (aiWait || (top() && isAI(top().seat))) return 'ai';
+    var hex = Object.keys(P.hex).length > 0;
+    if (Object.keys(P.acts).length) return 'act';
+    if (P.chips && !U.bld) return 'pick';
+    if (hex && (U.bld || U.card || U.mv)) return 'place';
+    if (needHand || U.handOpen) return 'hand';
+    if (hex) return 'place';
+    if (P.choices.length) return 'choice';
+    return 'other';
+  }
+  // phone map: fill the map box (zoomed so the hexes fill its height), centred on what to tap; drag to pan, button for the whole map
+  var mapPan = { key: '', x: null };
+  function fitMap() {
+    var M = $('#wh-map'), s = M && M.querySelector('svg.wh-mapsvg'); if (!s) return;
+    var f = (s.getAttribute('data-vb') || s.getAttribute('viewBox')).split(' ').map(Number); s.setAttribute('data-vb', f.join(' '));
+    var r = s.getBoundingClientRect(), whole = !narrow() || U.mapWhole || !r.width || !r.height;
+    var vw = f[3] * r.width / r.height;
+    if (!narrow()) return;
+    var wb = el('button', 'wh-mapwhole' + (U.mapWhole ? ' wh-on' : '')); wb.type = 'button'; wb.id = 'wh-mapwhole'; wb.setAttribute('aria-label', U.mapWhole ? 'Zoom in on the map' : 'Show the whole map');
+    wb.innerHTML = U.mapWhole ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    wb.onclick = function () { U.mapWhole = !U.mapWhole; render(); }; M.appendChild(wb);
+    if (whole || vw >= f[2] - 1) { s.setAttribute('viewBox', f.join(' ')); return; }
+    var lit = [].slice.call(s.querySelectorAll('.wh-hex.wh-legal, .wh-hex.wh-ghost, .wh-hex.wh-coach-t'));
+    if (!lit.length) lit = [].slice.call(s.querySelectorAll('.wh-bld'));
+    var key = lit.map(function (e) { return e.getAttribute('data-cell') || e.getAttribute('data-cx'); }).join(',');
+    if (key !== mapPan.key) { mapPan.key = key; mapPan.x = null; }
+    var cx = f[0] + f[2] / 2;
+    if (lit.length) { var a = 1e9, b = -1e9; lit.forEach(function (e) { try { var bb = e.getBBox(); a = Math.min(a, bb.x); b = Math.max(b, bb.x + bb.width); } catch (x) { } }); if (b > a) cx = (a + b) / 2; }
+    var x0 = mapPan.x != null ? mapPan.x : cx - vw / 2;
+    x0 = Math.max(f[0], Math.min(f[0] + f[2] - vw, x0)); mapPan.x0 = x0; mapPan.vw = vw; mapPan.f = f;
+    s.setAttribute('viewBox', x0.toFixed(1) + ' ' + f[1] + ' ' + vw.toFixed(1) + ' ' + f[3]);
+    if (!M.__pan) { M.__pan = 1; panOn(M); }
+  }
+  function panOn(M) {
+    var d = null, moved = false;
+    M.addEventListener('pointerdown', function (e) { if (!mapPan.f || U.mapWhole || !narrow()) return; d = { x: e.clientX, x0: mapPan.x0, w: M.querySelector('svg.wh-mapsvg').getBoundingClientRect().width }; moved = false; });
+    M.addEventListener('pointermove', function (e) {
+      if (!d) return; var dx = e.clientX - d.x; if (!moved && Math.abs(dx) < 10) return; moved = true;
+      var s = M.querySelector('svg.wh-mapsvg'), f = mapPan.f; if (!s) return;
+      var x0 = Math.max(f[0], Math.min(f[0] + f[2] - mapPan.vw, d.x0 - dx * mapPan.vw / d.w)); mapPan.x = mapPan.x0 = x0;
+      s.setAttribute('viewBox', x0.toFixed(1) + ' ' + f[1] + ' ' + mapPan.vw.toFixed(1) + ' ' + f[3]);
+    });
+    var up = function () { d = null; setTimeout(function () { moved = false; }, 0); };
+    M.addEventListener('pointerup', up); M.addEventListener('pointercancel', up);
+    M.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
 
   // ------------------------------------------------------------------ acting
@@ -301,8 +366,9 @@ var WHP = (function () {
     var L = WH.legal(G), ok = L.some(function (m) { return same(m, mv); });
     if (!ok) { sfx('error'); return; }
     var s = WH.toMove(G), before = snap(G, H);
+    if (mv.t === 'act' && s === H) lastAct = { a: mv.a, n: G.pl[H].slots.indexOf(mv.a) + 1 };
     WH.apply(G, mv);
-    U = {};
+    var keep = { mapWhole: U.mapWhole }; U = keep;
     var after = snap(G, H);
     sfx(mv.t === 'build' ? 'build' : mv.t === 'animal' ? 'place' : mv.t === 'act' ? 'tap' : after.money > before.money ? 'coin' : 'card');
     pops(before, after);
@@ -385,7 +451,7 @@ var WHP = (function () {
   function wordTip() {
     var old = $('#wh-tip'); if (old) { if (G && old.getAttribute('data-at') === String(G.log.length) + ':' + G.turn) return; old.remove(); }
     if (!G || G.over || ((window.WH_TURBO || (window.GXS && GXS.on)) && !window.WH_TIPS)) return;
-    var co = document.getElementById('wh-coach'); if (co && !co.hidden) return;
+    var co = document.getElementById('wh-coach'); if ((co && !co.hidden) || (window.WHL && WHL.cur()) || aiWait) return;   // one bubble at a time: lessons coach, the tip waits
     var seen; try { seen = JSON.parse(localStorage.getItem('wh-words-seen') || '{}') || {}; } catch (e) { seen = {}; }
     var cards = [].slice.call(document.querySelectorAll('[data-hand], [data-disp]'));
     for (var i = 0; i < cards.length; i++) {
@@ -402,6 +468,7 @@ var WHP = (function () {
       document.body.appendChild(tip);
       var tw = Math.min(300, innerWidth - 24), th = tip.offsetHeight, top = r.top - th - 10;
       if (top < 8) top = Math.min(r.bottom + 10, innerHeight - th - 8);
+      if (narrow()) { tip.style.width = tw + 'px'; th = tip.offsetHeight; top = $('#wh-left').getBoundingClientRect().bottom + 8; }   // phone: under the HUD, never over the dock's choices
       tip.style.width = tw + 'px'; tip.style.left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width / 2 - tw / 2)) + 'px'; tip.style.top = Math.max(8, top) + 'px';
       return;
     }

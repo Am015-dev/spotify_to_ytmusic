@@ -2363,37 +2363,37 @@
    "stem": "ui-act-build",
    "kind": "action",
    "id": "ui-act-build",
-   "w": 256,
-   "h": 256,
-   "src": "games-src/free-library/vale-of-banners/tile-bld-store.webp",
-   "subject": "tile bld store"
+   "w": 384,
+   "h": 384,
+   "src": "games-src/hollowbough/art/architect.webp",
+   "subject": "architect"
   },
   {
    "stem": "ui-act-cards",
    "kind": "action",
    "id": "ui-act-cards",
-   "w": 96,
-   "h": 96,
-   "src": "games/doorkick-dungeon/media/icon-hand.webp",
-   "subject": "icon hand"
+   "w": 384,
+   "h": 384,
+   "src": "games-src/hollowbough/art/historian.webp",
+   "subject": "historian"
   },
   {
    "stem": "ui-act-association",
    "kind": "action",
    "id": "ui-act-association",
-   "w": 96,
-   "h": 96,
-   "src": "games-src/free-library/vale-of-banners/icon-workers.webp",
-   "subject": "icon workers"
+   "w": 384,
+   "h": 384,
+   "src": "games-src/hollowbough/art/postal_pigeon.webp",
+   "subject": "postal pigeon"
   },
   {
    "stem": "ui-act-sponsors",
    "kind": "action",
    "id": "ui-act-sponsors",
-   "w": 512,
-   "h": 512,
-   "src": "games-src/free-library/perch-and-plume/portrait-corvin.webp",
-   "subject": "portrait corvin"
+   "w": 384,
+   "h": 384,
+   "src": "games-src/hollowbough/art/king.webp",
+   "subject": "king"
   },
   {
    "stem": "ui-cat-predator",
