@@ -25,7 +25,7 @@ SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn.js', o
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js'))]
 ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
-UI_JS = ['art.js', 'sfx.js', 'render.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js', 'zoo.js']
+UI_JS = ['art.js', 'sfx.js', 'render.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js', 'zoo.js']
 OPTIONAL = {'scn.js', 'scn-journey.js', 'scn-feel.js'} | set(UI_JS)
 
 SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), False) for f in ENGINE_JS] + [(f, os.path.join(S, f), True) for f in UI_JS]

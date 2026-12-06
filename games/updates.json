@@ -1,6 +1,16 @@
 [
  {
   "date": "2026-12-06",
+  "game": "gloamwar",
+  "title": "Gloamwar is now Basileia",
+  "items": [
+   "A Byzantine retheme: the Empire and its gold-domed capital against the Night Court",
+   "New names, story, cards, purple-and-gold look; rules unchanged"
+  ],
+  "check": "Open Basileia: gold title, purple mosaic board, Empire vs Night Court"
+ },
+ {
+  "date": "2026-12-06",
   "game": "wildhaven",
   "title": "Wildhaven: painted cast portraits, landscape story scenes, better animal pictures, smoother moves",
   "items": [

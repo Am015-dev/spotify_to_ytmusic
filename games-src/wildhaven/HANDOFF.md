@@ -145,3 +145,6 @@ reputation range beyond the two known points; requirement numbers hidden in the 
   `scripts/contact-sheet.js` got `--sat/--sab/--size`.
 - Weak / next: the association task list (9 options) and the 8-card keep are > 6 tap targets (rule-given choices, scrolling rows);
   375x667 map share is 45-53 %; a grouped association picker (category first) would cut that step to 4.
+
+## Fun loop (6 Dec 2026)
+Three independent review -> fix rounds: FUN 4 / 3 / 4, verdict no. See FUN-FINAL.md (fixed, gates, remaining, next steps) and FUN-REVIEW-R1..R3.md. fun0..fun3 committed and pushed, NOT deployed (deploy refused by the permission check).

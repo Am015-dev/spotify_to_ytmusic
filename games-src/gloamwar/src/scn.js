@@ -22,7 +22,7 @@
   function simpleAct(seed) { begin({ side: 'D', seed: seed, dice: DICE, simple: true }); toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; step(); }
   GXS.add({ id: 'gw-rail', name: 'Turn rail', ask: 'Is it clear which step you are on and what to tap?', seed: 5, when: booted,
     setup: function () { simpleAct(5); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#srail li.on', name: 'lit step' }, { kind: 'visible', sel: '#shero .slan', name: 'lantern on the road' },
+    checks: [{ kind: 'visible', sel: '#srail li.on', name: 'lit step' }, { kind: 'visible', sel: '#shero .slan', name: 'relic on the road' },
       { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } },
       { kind: 'play', name: 'primary plays a move', snap: function () { return G.used.D.filter(Boolean).length + ':' + G.log.length; }, steps: [{ sel: '#sdock [data-primary]' }], idle: function () { return true; },
         verify: function (b, a) { return a !== b || 'nothing happened'; } }] });
@@ -47,11 +47,11 @@
   GXS.add({ id: 'gw-dicetray', name: 'Dice tray', ask: 'Can you tell what each die is for?', seed: 5, when: booted,
     setup: function () { simpleAct(5); playEvents([{ k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: 1 }], false); render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#sdock .stray .stdie', name: 'dice chips' },
-      { kind: 'fn', name: 'one chip per face, each with a use', fn: function () { var f = {}; G.dice.D.forEach(function (x, i) { f[x] = 1; }); var c = shown('#sdock .stdie'); return c.length === Object.keys(f).length && c.every(function (e) { return e.querySelector('small').textContent.length > 2; }) || 'chips ' + c.length + ' faces ' + Object.keys(f).length; } },
+      { kind: 'fn', name: 'one chip per face, each with a use', fn: function () { var f = {}; G.dice.D.forEach(function (x, i) { f[x] = 1; }); var c = shown('#sdock .stdie:not(.stlamp)'); return c.length === Object.keys(f).length && c.every(function (e) { return e.querySelector('small').textContent.length > 2; }) || 'chips ' + c.length + ' faces ' + Object.keys(f).length; } },
       { kind: 'fn', name: 'roll tray shows every die rolled', fn: function () { var n = shown('#dtray .d3').length, want = G.dice.D.length + G.dice.G.length + 1; return n === want && window.DICE.last.settled || 'cubes ' + n + ' want ' + want; } },
       { kind: 'play', name: 'a tapped die shows only its uses', snap: function () { return window.SIMPLE.dieF || ''; }, steps: [{ sel: '#sdock .stdie:not(.lit):not(.used)' }], idle: function () { return true; },
         verify: function () { var f = window.SIMPLE.dieF, b = shown('#sdock .sbtn[data-o]'); return !!f && b.length > 0 && b.every(function (x) { return x.getAttribute('data-f') === f || !x.getAttribute('data-f'); }) || 'die ' + f + ' buttons ' + b.map(function (x) { return x.getAttribute('data-f'); }).join(','); } }] });
-  GXS.add({ id: 'gw-huntroll', name: 'Hunt roll', ask: 'Do you see the hunt dice land and which ones find the lantern?', seed: 7, when: booted,
+  GXS.add({ id: 'gw-huntroll', name: 'Watch roll', ask: 'Do you see the hunt dice land and which ones find the relic?', seed: 7, when: booted,
     setup: function () { simpleAct(7); var e = { k: 'hunt', rolls: [6, 2, 5], need: 5, hits: 2 }; SIMPLE.hunt = { e: e, dmg: 1, tile: null }; SIMPLE.pending = 'hunt'; render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#sscene.on .shunt .d3', name: 'hunt dice' },
       { kind: 'fn', name: '3 hunt dice, 2 lit as hits, settled', fn: function () { var n = shown('#sscene .shunt .d3').length, h = shown('#sscene .shunt .d3.hit').length; return n === 3 && h === 2 && window.DICE.last.settled || 'dice ' + n + ' hits ' + h; } },
@@ -69,10 +69,10 @@
       { kind: 'fn', name: 'one primary', fn: function () { return prim().length === 1 || 'primaries ' + prim().length; } }] });
   GXS.add({ id: 'gw-board', name: 'Map, dice and dock', ask: 'Can you see the map, your dice and the one thing to do?', seed: 5, when: booted,
     setup: function () { simpleAct(5); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Lantern' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
+    checks: [{ kind: 'visible', sel: '#sdock .stdie', name: 'a die' }, { kind: 'visible', sel: '#company', name: 'the Relic' }, { kind: 'visible', sel: '#sdock .sq', name: 'one line' },
       { kind: 'fn', name: '104 regions', fn: function () { return document.querySelectorAll('.rg').length === 104 || 'regions ' + document.querySelectorAll('.rg').length; } },
       { kind: 'fn', name: 'armies drawn', fn: function () { return document.querySelectorAll('#dyn .tok').length > 20 || 'tokens ' + document.querySelectorAll('#dyn .tok').length; } }] });
-  GXS.add({ id: 'gw-gloam', name: 'Play the Gloam', ask: 'As the Gloam, can you choose how hard to hunt?', seed: 6, when: booted,
+  GXS.add({ id: 'gw-gloam', name: 'Play the Night Court', ask: 'As the Night Court, can you choose how hard to hunt?', seed: 6, when: booted,
     setup: function () { begin({ side: 'G', seed: 6, simple: true }); var k = 0; while (G.phase !== 'hunt' && k++ < 20) performMove(G, AI.move(G, 'normal')); G.ev = []; SIMPLE.checkT = G.turn; UI.hold = false; step(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#srail li.on', name: 'lit step' },
       { kind: 'play', name: 'hunt dice sent', snap: function () { return G.phase; }, steps: [{ sel: '#sdock [data-o]' }], idle: function () { return true; }, verify: function (b, a) { return b === 'hunt' && a !== 'hunt' || 'phase ' + a; } }] });
@@ -100,15 +100,15 @@
     checks: [{ kind: 'visible', sel: '#sheet .ntok', name: 'nation tokens' },
       { kind: 'tap', sel: '#sheet .ib.x', name: 'close the nations', state: sheetOn, expect: function (b, a) { return (b === true && a === false) || 'nations did not close'; } },
       { kind: 'tap', sel: '#tNat', name: 'nations reopen', state: function () { return sheetOn() ? document.querySelectorAll('#sheet .ntok').length : 0; }, expect: function (b, a) { return (b === 0 && a === 8) || 'tokens ' + a; } }] });
-  GXS.add({ id: 'gw-company', name: 'Move the Lantern', ask: 'Tap the Character die, then Move Lantern', seed: 8, when: booted,
+  GXS.add({ id: 'gw-company', name: 'Move the Relic', ask: 'Tap the Envoy die, then Move Relic', seed: 8, when: booted,
     setup: function () { begin({ side: 'D', seed: 8, dice: DICE }); toAct('D'); pickDie('C'); return wait(300); },
-    checks: [{ kind: 'visible', sel: '#mydice .die[data-f="C"]', name: 'Character die' },
-      { kind: 'visible', sel: '#acts .act[data-key="cmove"]', name: 'Move Lantern button' },
+    checks: [{ kind: 'visible', sel: '#mydice .die[data-f="C"]', name: 'Envoy die' },
+      { kind: 'visible', sel: '#acts .act[data-key="cmove"]', name: 'Move Relic button' },
       { kind: 'play', name: 'company moves', snap: function () { return { p: G.F.prog, t: G.F.tried }; },
         steps: [{ sel: '#mydice .die[data-f="C"]', skip: function () { return UI.die === dieIdx('C'); } }, { sel: '#acts .act[data-key="cmove"]' }], idle: function () { return true; },
         verify: function (b, a) { return a.t && !b.t || 'company did not move ' + JSON.stringify(a); } }],
-    mut: [{ name: 'dead Move Lantern button', js: "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#acts .act[data-key=\"cmove\"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true)" }] });
-  GXS.add({ id: 'gw-muster', name: 'Stir a nation', ask: 'Tap the Muster die, then stir a nation', seed: 9, when: booted,
+    mut: [{ name: 'dead Move Relic button', js: "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#acts .act[data-key=\"cmove\"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true)" }] });
+  GXS.add({ id: 'gw-muster', name: 'Stir a nation', ask: 'Tap the Levy die, then stir a nation', seed: 9, when: booted,
     setup: function () { begin({ side: 'D', seed: 9, dice: DICE }); toAct('D'); if (pickDie('M') >= 0) { UI.sub = 'dip'; render(); } return wait(300); },
     checks: [{ kind: 'visible', sel: '#acts .act[data-key^="dip-"]', name: 'nation buttons' },
       { kind: 'play', name: 'nation steps', snap: function () { return ['gr', 'df', 'au', 'hl', 'va'].reduce(function (t, n) { return t + G.pol[n].s; }, 0); },
@@ -122,4 +122,17 @@
       UI.hold = false; render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#battle.on', name: 'battle overlay' },
       { kind: 'play', name: 'a round is fought', snap: function () { return G.stats.battles; }, steps: [{ sel: '#battle .btn' }], idle: function () { return true; }, verify: function (b, a) { var B = G.pend && G.pend.d; return !G.pend || G.pend.h !== 'battle' || (B && B.round >= 1) || 'no round'; } }] });
+  // design pass (arc.js): a chapter's war table with its fronts on the board, and the mid-chapter event card
+  function chapterAct(id, seed) {
+    var c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(function (x) { return x.id === id; })[0])), feats = CAMPX.featsUpTo(CAMPAIGN, id);
+    begin({ side: 'D', seed: seed, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } });
+    toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render();
+  }
+  GXS.add({ id: 'gw-war', name: 'War table', ask: 'Do the fronts on the map and the war table say what each strike or march wins?', seed: 6, when: booted,
+    setup: function () { chapterAct('c09', 6); return wait(500); },
+    checks: [{ kind: 'visible', sel: '#sdock.arcwar', name: 'war table' }, { kind: 'visible', sel: '#sdock .arcst', name: 'front stake on an option' },
+      { kind: 'fn', name: 'paths shown', fn: function () { return document.querySelectorAll('#shero .arcp').length === 3 || 'paths ' + document.querySelectorAll('#shero .arcp').length; } }] });
+  GXS.add({ id: 'gw-event', name: 'Event card', ask: 'Is the event clear, and do both choices say what they cost?', seed: 7, when: booted,
+    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; ARC.evCard(); return wait(500); },
+    checks: [{ kind: 'visible', sel: '#arcev [data-primary]', name: 'event choice' }, { kind: 'visible', sel: '#arcev [data-secondary]', name: 'other choice' }] });
 })();

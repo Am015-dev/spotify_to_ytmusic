@@ -199,7 +199,7 @@ var WHR = (function () {
         /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
         var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
         an.slice(0, 3).forEach(function (aid, j) {
-          var u = WHART.card(aid), R = big ? 16 : 13, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
+          var u = WHART.card(aid), R = nA === 1 ? (big ? 27 : b.cells.length === 2 ? 23 : 20) : (big ? 21 : 17), ox = (j - (nA - 1) / 2) * (R + 3), oy = (j % 2) * 5 - (nA === 1 ? 3 : 0);
           var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
           a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
           var bod = sv('g', { class: 'wh-abody' });
@@ -218,7 +218,7 @@ var WHR = (function () {
           else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
           g.appendChild(pic);
         } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
-        if (enc) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
+        if (enc && !b.occ) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
       }
       s.appendChild(g);
     });
@@ -231,11 +231,12 @@ var WHR = (function () {
     if (!compact) {
       var race = el('div', 'wh-race');
       var gap = -WH.vp(G, seat);
-      race.appendChild(el('div', 'wh-rt', gap > 0 ? 'Meet in ' + gap : 'Tracks met'));
+      var pts = p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0);
+      race.appendChild(el('div', 'wh-rt', G.roundLim ? 'Your points: ' + pts : gap > 0 ? gap + ' points to the finish line' : 'Finish line reached'));
       var bar = el('div', 'wh-bar'), a = el('i', 'wh-bar-a'), c = el('i', 'wh-bar-c');
       var tot = p.meet || 114; a.style.width = Math.min(100, p.appeal / tot * 100) + '%'; c.style.width = Math.min(100, (2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0)) / tot * 100) + '%';
       bar.appendChild(a); bar.appendChild(c); race.appendChild(bar);
-      race.appendChild(el('div', 'wh-rnote', 'Appeal grows right, conservation left. The game ends when they meet.'));
+      race.appendChild(el('div', 'wh-rnote', G.roundLim ? 'Points = appeal + conservation points. Most points after round ' + G.roundLim + ' wins.' : 'Appeal grows right, conservation left. The game ends when they meet.'));
       box.appendChild(race);
     }
     box.appendChild(stat('appeal', p.appeal, compact ? '' : 'Appeal', pre + 'appeal'));
@@ -282,9 +283,14 @@ var WHR = (function () {
       b.appendChild(el('span', 'wh-astr', String(i + 1)));
       b.appendChild(el('span', 'wh-aname', a === 'assoc' ? 'Asso\u00ADciation' : actName(a)));
       if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
+      var pv = P.apv && P.apv.acts[a] && lit[a] && !P.selAct ? P.apv.acts[a] : null;
+      if (pv) {   // the best this card can do right now, before you pick it
+        var q = el('span', 'wh-apv' + (pv.key ? '' : ' wh-apv0')); q.appendChild(el('b', '', pv.label)); if (pv.gains.length) q.appendChild(el('em', '', pv.gains[0])); b.appendChild(q);
+        if (P.apv.best === a) { b.classList.add('wh-best'); b.appendChild(el('span', 'wh-abest', 'Best')); }
+      }
       if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
       if (P.dock && P.selAct === a) { row.classList.add('wh-actone'); b.appendChild(el('span', 'wh-achg', 'Change')); }
-      b.setAttribute('aria-label', (P.dock && P.selAct === a ? 'Change action. ' : '') + actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : ''));
+      b.setAttribute('aria-label', (P.dock && P.selAct === a ? 'Change action. ' : '') + actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : '') + (pv ? '. Best now: ' + pv.label + (pv.gains[0] ? ', ' + pv.gains[0] : '') + (P.apv.best === a ? ' (recommended)' : '') : ''));
       row.appendChild(b);
     });
     return row;
@@ -297,7 +303,7 @@ var WHR = (function () {
     var p = G.pl[seat], row = el('div', 'wh-handrow'), lit = P.hand || {};
     if (P.showDisp) return disp(G, P, true);
     if (!p.hand.length) row.appendChild(el('div', 'wh-emptyhand', 'No cards in hand. The Cards action draws more.'));
-    (P.only || p.hand).forEach(function (id) {
+    (P.only || p.hand.slice().sort(function (x, y) { return (lit[y] ? 1 : 0) - (lit[x] ? 1 : 0); })).forEach(function (id) {   // playable cards first
       var c = card(id, { G: G, seat: seat, tag: 'button', dock: P.dock }); c.type = 'button';
       var kp = P.kept && P.kept.indexOf(id) >= 0;
       if (lit[id] && !kp) { c.classList.add('wh-ok'); c.setAttribute('data-legal', '1'); }
@@ -359,7 +365,7 @@ var WHR = (function () {
       case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + (lc === 'inc3' ? ' (frees income space)' : '') : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action';
-      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
+      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
       case 'tok': return 'Token on ' + actName(mv.a);
       case 'mult': return 'Multiplier on ' + actName(mv.a);
       case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
@@ -388,6 +394,7 @@ var WHR = (function () {
   }
   function logLine(G, e) {
     var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
+    if (e.what === 'game over') return 'The game is over.';
     var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary)\b/g, function (m) { return bldName(m); });
     what = what.replace(/\((afr|ame|asi|aus|eur)\)/g, function (m, k) { return ({ afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' })[k]; }).replace(/\bu([1-3])\b/g, 'university $1');
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
