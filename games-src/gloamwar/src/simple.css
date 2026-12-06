@@ -148,3 +148,5 @@ body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
   #setd.gx-drawer::before{content:'';position:absolute;top:0;bottom:0;left:calc((100vw - var(--pw)) / 2 - 31px);width:calc(var(--pw) + 62px);background:rgb(239,226,191);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);pointer-events:none}}
 /* windows (#sheet) sit in a full-screen click-through layer: a window over the board, never text half-covering the map */
 #sheetlayer{position:fixed;inset:0;z-index:40;pointer-events:none}#sheetlayer>.sheet{pointer-events:auto}
+body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none}   /* the face-up rival card is the one thing on screen */
+@media (min-width:1000px){#rivcard{width:280px}#rivcard .card.face{font-size:17px}}

@@ -193,7 +193,7 @@ apply = function (m, byAI, auto) {
 var R_BASE = { marches: 'march', takes: 'take', attacks: 'attack', plays: 'play' };
 var _rSent = PACE.sentence;
 PACE.sentence = function (acc) {
-  var t = _rSent(acc), d = ROLL.die; if (!t || !d || d.s !== acc.side || acc.side === UI.side || !G || d.turn !== G.turn) return t;
+  var t = _rSent(acc), d = ROLL.die; if (!t || !d || d.s !== acc.side || acc.side === UI.side || !G) return t;
   ROLL.die = null; var w = DICE.word(d.f), nm = sideName(acc.side), m = t.indexOf(nm + ' ') === 0 && t.slice(nm.length + 1).match(/^(\w+)(.*)$/);
   return m && R_BASE[m[1]] ? nm + ' uses ' + w + ' to ' + R_BASE[m[1]] + m[2] : nm + ' uses ' + w + ': ' + t.charAt(0).toLowerCase() + t.slice(1);
 };
@@ -203,7 +203,7 @@ PACE.beat = function (acc) {
   var c = null; acc.evs.forEach(function (e) { if (e.k === 'card' && e.s !== UI.side && CARD[e.c]) c = e.c; });
   if (c && window.cardHtml) { var old = document.getElementById('rivcard'); if (old) old.remove(); var d = mk('div', '', cardHtml(c)); d.id = 'rivcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
     try { document.body.classList.add('rivcard-on'); var bn = document.getElementById('pbeat').getBoundingClientRect(), dk = document.getElementById('dock').getBoundingClientRect(), top = Math.round(bn.bottom + 10), room = (dk.top > top + 120 ? dk.top : innerHeight) - top - 10;   // between the banner and the dock, never over Continue
-      d.style.top = top + 'px'; var h = d.offsetHeight; if (h > room) d.style.width = Math.max(120, Math.floor(200 * room / h)) + 'px'; } catch (x) { } }
+      d.style.top = top + 'px'; var h = d.offsetHeight; if (h > room) d.style.width = Math.max(120, Math.floor(d.offsetWidth * room / h)) + 'px'; } catch (x) { } }
   return r;
 };
 var _rUnb = PACE.unbanner;
