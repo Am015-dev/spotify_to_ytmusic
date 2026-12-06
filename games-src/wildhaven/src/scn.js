@@ -268,6 +268,17 @@
     setup: function () { var G = WH.newGame({ players: 1, seats: [{ ai: null, name: 'You' }], seed: 45, map: 'A', solo: 'easy' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); go(endState(G)); setTimeout(function () { WHP.showEnd(); }, 50); },
     checks: [{ kind: 'visible', sel: '.wh-result .wh-rsolo', name: 'solo target line' }, { kind: 'fn', name: 'solo title matches score >= 0', fn: function () { var v = WH.vp(G, 0), t = document.querySelector('.wh-rtitle').textContent; return ((v >= 0) === /You won/.test(t) && document.querySelector('.wh-rsolo').textContent.indexOf(String(v)) >= 0) || 'vp ' + v + ' title ' + t; } }],
     mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
+  // ---- design pass looks: the break ceremony, the rival's turn in its own frame, a story event, turn previews
+  GXS.add({ id: pre('ceremony'), name: 'Closing time ceremony', ask: 'Does the break feel like the high point?', ls: LS, when: when,
+    setup: function () { var G = endState(base(36)); G.over = false; go(G); setTimeout(function () { var b0 = { n: 0, m: G.pl.map(function (p) { return p.money - 9; }), ap: G.pl.map(function (p) { return p.appeal; }) }; WHP.ceremony(b0); }, 80); },
+    checks: [{ kind: 'visible', sel: '#wh-brkgo', name: 'one Next season button' }, { kind: 'fn', name: 'vs-rival bar', fn: function () { return !!document.querySelector('#wh-break .wh-cmpb') || 'no bar'; } }] });
+  GXS.add({ id: pre('rivalshow'), name: 'Rival turn: own frame + one sentence', ask: 'Is it obviously the rival\'s zoo?', ls: LS, when: when,
+    setup: function () { var G = base(37); for (var i = 0; i < 400 && !(top(G).seat === 1 && top(G).k === 'turn'); i++) WH.apply(G, WHAI.choose(G, 'normal')); G.seats[1].ai = 'normal'; go(G); setTimeout(function () { WHP.rivalLook(1); }, 300); },
+    idle: function () { return !!document.querySelector('.wh-rplate'); },
+    checks: [{ kind: 'fn', name: 'name plate or narration', fn: function () { return !!document.querySelector('.wh-rplate,.wh-rnarr') || 'no rival frame (seat ' + top(G).seat + ')'; } }] });
+  GXS.add({ id: pre('event'), name: 'Story event card', ask: 'Are both options real choices?', ls: LS, when: function () { return when() && window.WH_SCEN && window.WHJ && WHJ.eventCard; },
+    setup: function () { var G = WH_SCEN.start('s01', {}, {}, { seed: 7 }); for (var i = 0; i < 200 && top(G).k === 'keep'; i++) WH.apply(G, WH.legal(G)[0]); G.turn = 3 * G.n; go(G); setTimeout(function () { WHJ.eventCard(G); }, 60); },
+    checks: [{ kind: 'fn', name: '2 options', fn: function () { return document.querySelectorAll('#wh-event .wh-evopt').length === 2 || 'options ' + document.querySelectorAll('#wh-event .wh-evopt').length; } }] });
   GXS.add({ id: pre('rules'), name: 'Rules book open', ask: 'Is the Rules book complete and readable?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); var d = document.querySelector('#rulesd .wh-legend'); if (d) d.scrollIntoView(); }, 80); },
     checks: [{ kind: 'visible', sel: '.gx-drawer.on .wh-legend', name: 'bonus legend' }, { kind: 'fn', name: '17 sections', fn: function () { return document.querySelectorAll('.gx-drawer.on .wh-rh').length >= 17 || 'sections ' + document.querySelectorAll('.gx-drawer.on .wh-rh').length; } }] });

@@ -695,11 +695,11 @@ var WHP = (function () {
     var cd = el('div', 'wh-fcard' + (won ? ' wh-fwon' : ''));
     var riv = G.n > 1 ? seatName(order.filter(function (q) { return q !== H; })[0]) : '';
     cd.appendChild(el('div', 'wh-fk', G.solo ? 'Solo game' : 'Ribbon Day'));
-    cd.appendChild(el('h2', '', won ? 'Wildhaven wins the ribbon!' : G.solo ? 'So close!' : riv + ' takes the ribbon'));
+    var rt0 = w.querySelector('.wh-rtitle'); cd.appendChild(el('h2', 'wh-rtitle', G.solo ? (rt0 ? rt0.textContent : '') : won ? 'Wildhaven wins the ribbon!' : riv + ' takes the ribbon'));
     var star = me.zoo.length ? WHR.nm(me.zoo[me.zoo.length - 1]) : '';
     cd.appendChild(el('p', 'wh-fstory', won ? 'The town keeps your land.' + (star ? ' Children queue for the ' + star + '.' : '') + (riv ? ' ' + riv + ' tips her hat: "Next year."' : '')
       : (riv ? riv + '\'s crowds were bigger this time. Warden Ada: "More animals, sooner. We go again."' : 'Warden Ada: "More animals, sooner. We go again."')));
-    [].slice.call(w.children).forEach(function (x) { if (!x.classList.contains('wh-rtitle')) cd.appendChild(x); });
+    if (rt0) rt0.remove(); cd.appendChild(w);
     ov.appendChild(cd); document.body.appendChild(ov);
     again.onclick = function () { ov.remove(); newGame(opts); };
     tt.onclick = function () { ov.remove(); title(); };
@@ -839,7 +839,8 @@ var WHP = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
-    newGame: newGame, load: load, act: act, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
+    newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
+    rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };

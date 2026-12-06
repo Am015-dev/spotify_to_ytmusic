@@ -346,6 +346,6 @@ var WHJ = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); }); else setTimeout(boot, 0);
   var api = { open: function () { GXC.open(); }, sync: sync, start: start, check: check, locked: locked, lockWhy: lockWhy, active: active, hasProgress: hasProgress, shop: shop, choice: choice,
-    journeyEnd: journeyEnd, quit: quit, state: function () { return S; }, save: save, load: load, last: function () { return LAST; }, data: function () { return D; }, fin: fin, mapBack: function () { open0.call(GXC); }, pendingChoice: pendingChoice, earned: earned };
+    journeyEnd: journeyEnd, eventCard: eventCard, quit: quit, state: function () { return S; }, save: save, load: load, last: function () { return LAST; }, data: function () { return D; }, fin: fin, mapBack: function () { open0.call(GXC); }, pendingChoice: pendingChoice, earned: earned };
   return api;
 })();

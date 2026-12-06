@@ -13,7 +13,7 @@ var WHD = (function () {
   }
   function val(g) {
     var p = g.pl[H], v = p.appeal * 1.6 + p.cons * 3 + p.rep * 0.7 + p.money * 0.2 + p.hand.length * 0.6 + p.zoo.length * 1.5 + p.spons.length * 1.5 + p.partners.length * 1.5 + (p.x || 0) * 0.4;
-    if (fitsNow(g)) v += 1.5;   // a home ready for an animal you hold
+    if (fitsNow(g)) v += 3;   // a home ready for an animal you hold
     if (window.WH_SCEN && g.scn) WH_SCEN.goalItems(g).forEach(function (it) { v += 3 * Math.min(1, it.have / Math.max(1, it.need)); });
     return v;
   }
@@ -52,8 +52,9 @@ var WHD = (function () {
       if (!key && best.t !== 'done') key = best;
       WH.apply(g, best);
     }
-    var b = snap(g);
-    return { key: key, label: key ? label(G, key) : '', gains: gains(a, b), v: val(g), placed: b.zoo > a.zoo };
+    var b = snap(g), gl = gains(a, b).filter(function (x) { return x[0] === '+'; });   // headline: what it brings (costs are in the step itself)
+    if (key && key.t === 'build' && !fitsNow(G) && fitsNow(g)) gl.unshift('home for an animal');
+    return { key: key, label: key ? label(G, key) : '', gains: gl, v: val(g), placed: b.zoo > a.zoo };
   }
   var cache = { k: '', v: null };
   function actPreview(G) {
