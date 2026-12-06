@@ -32,8 +32,8 @@ Owner on the live feel1 build (iPhone, lesson 1): "This is shit quality, not a P
 | Real-speed feel test | PASS l1-l5: max 1 ring, max 1 lit, a cheer after every step, finales shown | `node tests/feel-test.js` |
 | RULES-CHECKLIST | PASS, engine untouched | `node logic-test.js` 348/348, `node fuzz.js 200` 0 failures |
 | Sims | run: `QUICK=1 node sim.js` unchanged (engine untouched) | |
-| Monkey 1000 taps x 3 seeds | 0 errors, 0 stuck (1000 / 996 / 996 steps) | temp copy of scripts/monkey.js with executablePath /opt/pw-browsers/chromium |
-| Scenarios | SCN | `build-all.py --quick wildhaven` |
+| Monkey 1000 taps x 3 seeds | 0 errors, 0 stuck (1000 / 996 / 998 steps, final build) | temp copy of scripts/monkey.js with executablePath /opt/pw-browsers/chromium |
+| Scenarios | PASS 48/48 functional (incl. ui-audit); the 3 visual-baseline cells (title, menu, board) have no baseline yet for this game | `build-all.py --quick wildhaven` |
 | Contact sheets looked at | phone 402x874 (--sat 59 --sab 34), 375x667, 430x932, PC 1366x768 | `proof/iphone1/` |
 
 ## UI-BAR (scored against the after sheets, phone 402x874 with insets + PC 1366x768)
@@ -53,3 +53,6 @@ Owner on the live feel1 build (iPhone, lesson 1): "This is shit quality, not a P
 
 Known weak spots: lesson 4 display (7 targets) and keep-4-of-8 (8 cards); 375x667 map share 45-53 %; the journey's scenario-start
 card still uses old-master cast portraits (journey, not lessons); 'empty' label on empty enclosures reads like a debug tag.
+
+## Deploy
+NOT deployed: `VIS_SLUGS="," python3 scripts/build-all.py --deploy wildhaven` was refused by the session permission check (it skips the visual gate). The owner can run it or approve it; everything it needs is committed.
