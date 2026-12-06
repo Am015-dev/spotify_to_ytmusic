@@ -267,7 +267,8 @@ function sBtn(o, i, pri) {
   var L = SIMPLE.label(o), nw = '';
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
   var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
-  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
+  var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
@@ -329,14 +330,16 @@ SIMPLE.scene = function () {
   if (B) { var ar = bArmies(G, B); SIMPLE.sb = { as: B.as, ds: B.ds, to: B.to, from: B.from, round: B.round, ua: units(ar.att), ud: units(ar.def), ea: bElites(ar.att), ed: bElites(ar.def), la: leaders(ar.att), ld: leaders(ar.def), siege: !!B.siege }; }
   var sb = SIMPLE.sb; if (!sb || (!B && !R)) { el.classList.remove('on'); el.innerHTML = ''; return; }
   var meA = sb.as === UI.side, side = function (att) {
-    var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld, pic = who === 'D' ? sArt(['portrait-warden', 'bg-battle-2']) : sArt(['guard-ash-jaguar', 'bg-battle-3']);
+    var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld;
     var hits = R && R.B ? (att ? R.B.takenA : R.B.takenD) : 0;
-    return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><i class="sart" style="background-image:url(' + pic + ')"></i><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
-      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + n + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
+    return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
+      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + (n + (l || 0)) + '<span class="slbl"> figures</span>' + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
   };
   var dice = '';
   if (R && R.B) { var mk2 = function (o, cls) { o = o || {}; return (o.r || []).map(function (v) { var hit = v !== 1 && v >= (o.need || 5); return '<span class="sd ' + cls + (hit ? ' hit' : '') + '">' + v + '</span>'; }).join(''); };
-    dice = '<div class="sdr"><div>' + mk2(meA ? R.B.ra : R.B.rd, 'm') + '</div><b>roll</b><div>' + mk2(meA ? R.B.rd : R.B.ra, 'f') + '</div></div>'; }
+    var cd = R.B.cards || {}, nd = function (o, cd1) { var nn = (o || {}).need || 5; return (nn >= 6 ? 'hits on 6' : 'hits on ' + nn + '+') + (cd1 ? ' with card' : ''); };
+    dice = '<div class="sdr"><div>' + mk2(meA ? R.B.ra : R.B.rd, 'm') + '</div><b>roll</b><div>' + mk2(meA ? R.B.rd : R.B.ra, 'f') + '</div></div>'
+      + '<div class="sneed"><span>' + nd(meA ? R.B.ra : R.B.rd, meA ? cd.att : cd.def) + '</span><span>' + nd(meA ? R.B.rd : R.B.ra, meA ? cd.def : cd.att) + '</span></div>'; }
   var res = '';
   if (R && !B) { var won = SIMPLE.wonLast(); res = '<p class="sres ' + (won === true ? 'w' : won === false ? 'l' : '') + '">' + (won === true ? 'Victory at ' + rn(sb.to) + '!' : won === false ? 'Defeat at ' + rn(sb.to) : 'The battle ends') + '</p>'; }
   else if (R) res = '<p class="sres">Round ' + (R.B.round || sb.round) + ': you lose ' + ((meA ? R.B.takenA : R.B.takenD) || 0) + ', they lose ' + ((meA ? R.B.takenD : R.B.takenA) || 0) + '</p>';
@@ -344,7 +347,7 @@ SIMPLE.scene = function () {
   if (R) btns = '<button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">' + (B ? 'next step of the battle' : 'back to the map') + '</span></button>';
   else if (cur && cur.opts && cur.scene) btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
   else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">the battle goes on</span></button>';
-  el.innerHTML = '<div class="sbox" style="background-image:linear-gradient(rgba(20,12,6,.55),rgba(20,12,6,.86)),url(' + sArt(['bg-battle-1']) + ')"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
+  el.innerHTML = '<div class="sbox"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
   if (R && R.B && window.DICE) { var dv = el.querySelectorAll('.sdr > div'), k = 'b' + G.turn + ':' + sb.to + ':' + (R.B.round || 0) + ':' + G.log.length, mo = meA ? R.B.ra : R.B.rd, fo = meA ? R.B.rd : R.B.ra, me2 = UI.side;
     var fresh = !DICE.seen[k + '|' + me2], t1 = DICE.fill(dv[0], { kind: 'battle', key: k, side: me2, dice: (mo || {}).r || [], need: (mo || {}).need || 5, rr: (mo || {}).rr }), t2 = DICE.fill(dv[1], { kind: 'battle', key: k, side: other(me2), dice: (fo || {}).r || [], need: (fo || {}).need || 5, rr: (fo || {}).rr });
