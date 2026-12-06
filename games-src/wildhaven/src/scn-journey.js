@@ -44,15 +44,18 @@
         return (rub === 6 && drawn >= 6 && !gb.hidden && /Welcome 5 animals/.test(gb.textContent) && /Twist/.test(gb.textContent) && p.money === 38) || 'rubble ' + rub + '/' + drawn + ' money ' + p.money + ' box ' + gb.textContent; } }],
     mut: [{ name: 'no goal from the scenario', js: 'WH_SCEN.goal=function(){return null}' }, { name: 'twist off', js: 'WH_SCEN.start=(function(s){return function(i,p,f,o){var g=s(i,p,f,o);g.pl[0].bld=g.pl[0].bld.filter(function(b){return !b.blocked});return g}})(WH_SCEN.start)' }] });
 
-  GXS.add({ id: 'wh-jgoal', name: 'Goal progress: build, the count goes up', ask: 'Does the goal box count your buildings?', ls: LS, when: when,
-    setup: function () { seed('c3', 3); WHJ.start(GXC.resolve(c('s01'), false)); },
-    checks: [{ kind: 'play', name: 'start with the suggested 4, build once, progress = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
+  GXS.add({ id: 'wh-jgoal', name: 'Goal strip: pips and bars = engine', ask: 'Does the goal strip show each goal and the rounds left?', ls: LS, when: when,
+    setup: function () { seed('c3', 3); var s0 = WH_SCEN.start; WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; g.pl[0].appeal = 3; return g; }; WHJ.start(GXC.resolve(c('s01'), false)); },
+    checks: [{ kind: 'play', name: 'start with the suggested 4, build once, strip = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
       steps: [{ sel: '#wh-go', skip: function () { return top().k !== 'keep'; }, after: 150 }, { sel: '[data-act="build"]', after: 150 },
         { sel: sc('.wh-chip.wh-ok'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 },
         { sel: '#wh-go', skip: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, until: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, max: 14, after: 150 }],
       idle: function () { return WHP.idle() && top().seat === 0 && top().k === 'turn'; },
-      verify: function (b) { var r = WH_SCEN.goal(G, 's01'), t = document.querySelector('#wh-goal .wh-gp').textContent; return (r.m.builds > b.b && t === r.progressText && t.indexOf('buildings ' + r.m.builds + ' of 7') === 0) || 'builds ' + r.m.builds + ' text ' + t; } }],
-    mut: [{ name: 'progress text frozen', js: 'WH_SCEN.goal=(function(g){return function(G,i){var r=g(G,i);if(r)r.progressText="buildings 0 of 7 / 8 rounds left";return r}})(WH_SCEN.goal)' }] });
+      verify: function (b) { var it = WH_SCEN.goalItems(G), gi = document.querySelectorAll('#wh-gstrip .wh-gi'), r = WH_SCEN.goal(G, 's01'), cd = document.querySelector('#wh-gstrip .wh-gcd');
+        var ok = r.m.builds > b.b && gi.length === it.length && it.every(function (x, k) { var e = gi[k]; return x.need <= 6 ? e.querySelectorAll('.wh-pips i.on').length === Math.min(x.have, x.need) : e.querySelector('em').textContent === Math.min(x.have, x.need) + '/' + x.need; })
+          && cd && cd.textContent.indexOf(String(r.lim - r.m.rounds)) === 0;
+        return ok || 'items ' + JSON.stringify(it) + ' strip ' + [].map.call(gi, function (e) { return e.textContent; }).join('|') + ' cd ' + (cd && cd.textContent); } }],
+    mut: [{ name: 'strip frozen at zero', js: 'WH_SCEN.goalItems=(function(g){return function(G){return g(G).map(function(x){x.have=0;return x})}})(WH_SCEN.goalItems)' }] });
 
   // taps through the intro (story scene, twist/rival card, start card) until the stage-end card with a Next button is up; resolves anyway after 10 s
   function tapIntro() {
@@ -69,13 +72,13 @@
     });
   }
 
-  GXS.add({ id: 'wh-jstage', name: 'Stage end: 7th building, stars, Next scenario', ask: 'Is there ONE big Next scenario button?', ls: LS, when: when,
+  GXS.add({ id: 'wh-jstage', name: 'Stage end: 2 homes filled, stars, Next scenario', ask: 'Is there ONE big Next scenario button?', ls: LS, when: when,
     setup: function () {
       seed('c3', 3);
       var s0 = WH_SCEN.start;
       WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; var pl = g.pl[0];
-        for (var k = 0; k < 7; k++) { var ls = WH.API.legalPlacements(g, 0, 'enc1'); if (ls.length) pl.bld.push({ type: 'enc1', cells: ls[0].slice(), occ: false, tok: 0, an: [] }); }
-        pl.zoo.push('a450');   // the goal is now 7 buildings AND 1 animal
+        ['a450', 'a404'].forEach(function (aid) { var ls = WH.API.legalPlacements(g, 0, 'enc2'); if (ls.length) pl.bld.push({ type: 'enc2', cells: ls[0].slice(), occ: true, tok: 0, an: [aid] }); pl.zoo.push(aid); });
+        pl.appeal = Math.max(pl.appeal, 8);   // the goal is 2 homes with animals AND 7 appeal
         // resolve the opening 'keep' decisions through the engine, so the first decision is seat 0's turn and the goal (7 buildings) is met at once
         for (var n = 0; n < 40 && g.pend.length; n++) {
           var e = g.pend[g.pend.length - 1]; if (e.k === 'turn' && e.seat === 0) break;

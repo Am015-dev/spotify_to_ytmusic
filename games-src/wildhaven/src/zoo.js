@@ -33,7 +33,7 @@ var WHZ = (function () {
     d += ' Z';
     var g = sv('g', { class: 'wh-visitors', 'pointer-events': 'none' });
     g.appendChild(sv('path', { d: d, fill: 'none', stroke: 'rgba(240,222,170,.55)', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 7', id: 'whpath' }));
-    var n = Math.max(2, Math.min(14, 2 + Math.floor(p.appeal / 3))), cols = ['#e85d5d', '#4f7fd8', '#f2c14e', '#9b5de5', '#f28cb1', '#3fb6a8'];
+    var n = Math.max(2, Math.min(24, 2 + Math.floor(p.appeal / 2))), cols = ['#e85d5d', '#4f7fd8', '#f2c14e', '#9b5de5', '#f28cb1', '#3fb6a8'];
     var vimg = WHART.url('fx-visitor'), dur = 16 + pts.length * 2;
     for (var k = 0; k < n; k++) {
       var v = sv('g', { class: 'wh-visitor' });

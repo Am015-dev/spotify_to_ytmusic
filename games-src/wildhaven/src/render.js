@@ -199,7 +199,7 @@ var WHR = (function () {
         /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
         var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
         an.slice(0, 3).forEach(function (aid, j) {
-          var u = WHART.card(aid), R = big ? 20 : 16, ox = (j - (nA - 1) / 2) * (R + 4), oy = (j % 2) * 4;
+          var u = WHART.card(aid), R = nA === 1 ? (big ? 27 : b.cells.length === 2 ? 23 : 20) : (big ? 21 : 17), ox = (j - (nA - 1) / 2) * (R + 3), oy = (j % 2) * 5 - (nA === 1 ? 3 : 0);
           var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
           a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
           var bod = sv('g', { class: 'wh-abody' });
@@ -283,9 +283,14 @@ var WHR = (function () {
       b.appendChild(el('span', 'wh-astr', String(i + 1)));
       b.appendChild(el('span', 'wh-aname', a === 'assoc' ? 'Asso\u00ADciation' : actName(a)));
       if (p.up && p.up[a]) b.appendChild(el('span', 'wh-aup', 'Up'));
+      var pv = P.apv && P.apv.acts[a] && lit[a] && !P.selAct ? P.apv.acts[a] : null;
+      if (pv) {   // the best this card can do right now, before you pick it
+        var q = el('span', 'wh-apv' + (pv.key ? '' : ' wh-apv0')); q.appendChild(el('b', '', pv.label)); if (pv.gains.length) q.appendChild(el('em', '', pv.gains[0])); b.appendChild(q);
+        if (P.apv.best === a) { b.classList.add('wh-best'); b.appendChild(el('span', 'wh-abest', 'Best')); }
+      }
       if (P.locked && P.locked.indexOf(a) >= 0) { b.classList.add('wh-locked'); var lk = el('span', 'wh-alock'); lk.appendChild(ic('lock')); lk.appendChild(el('span', '', lockWhy(a, true))); b.appendChild(lk); }
       if (P.dock && P.selAct === a) { row.classList.add('wh-actone'); b.appendChild(el('span', 'wh-achg', 'Change')); }
-      b.setAttribute('aria-label', (P.dock && P.selAct === a ? 'Change action. ' : '') + actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : ''));
+      b.setAttribute('aria-label', (P.dock && P.selAct === a ? 'Change action. ' : '') + actName(a) + ', strength ' + (i + 1) + (p.up && p.up[a] ? ', upgraded' : '') + (P.locked && P.locked.indexOf(a) >= 0 ? ', locked: ' + lockWhy(a, false) : '') + (pv ? '. Best now: ' + pv.label + (pv.gains[0] ? ', ' + pv.gains[0] : '') + (P.apv.best === a ? ' (recommended)' : '') : ''));
       row.appendChild(b);
     });
     return row;
