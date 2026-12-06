@@ -538,11 +538,11 @@ function resumeGame() {
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
 }
 // ---------------------------------------------------------------- boot
-function crest() {
-  var s = '<circle cx="100" cy="100" r="94" fill="#eadbb4" stroke="#1f1812" stroke-width="4"/><circle cx="100" cy="100" r="86" fill="none" stroke="#1f1812" stroke-width="1.5"/><circle cx="100" cy="100" r="58" fill="#1f1812"/>';
-  for (var i = 0; i < 32; i++) { var a = i / 32 * Math.PI * 2, r1 = 60, r2 = i % 2 ? 76 : 84; s += '<path d="M' + (100 + Math.cos(a - 0.05) * r1).toFixed(1) + ',' + (100 + Math.sin(a - 0.05) * r1).toFixed(1) + ' L' + (100 + Math.cos(a) * r2).toFixed(1) + ',' + (100 + Math.sin(a) * r2).toFixed(1) + ' L' + (100 + Math.cos(a + 0.05) * r1).toFixed(1) + ',' + (100 + Math.sin(a + 0.05) * r1).toFixed(1) + 'Z" fill="' + (i % 2 ? '#1f1812' : '#9a2117') + '"/>'; }
-  s += '<path d="' + ICONS.lantern + '" transform="translate(66,70) scale(.133)" fill="#f2d98a"/>';
-  s += '<path d="' + ICONS.leader + '" transform="translate(78,40) scale(.086)" fill="#eadbb4"/>';
+function crest() {   // gold double-headed eagle in a laurel wreath on a porphyry disc (own placeholder vectors)
+  var s = '<defs><linearGradient id="crG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e7a6"/><stop offset=".45" stop-color="#d4a937"/><stop offset=".6" stop-color="#f2d27a"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>'
+    + '<circle cx="100" cy="100" r="95" fill="#2a0d38" stroke="url(#crG)" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="#4a1a5e" stroke="#d4a937" stroke-width="1.5" stroke-dasharray="3 4"/>';
+  s += '<path d="' + ICONS.laurel + '" transform="translate(18,20) scale(.32)" fill="url(#crG)"/>';
+  s += '<path d="' + ICONS.eagle + '" transform="translate(54,52) scale(.18)" fill="url(#crG)" stroke="#2a0d38" stroke-width="10"/>';
   $('#crest').innerHTML = s;
 }
 function boot() {

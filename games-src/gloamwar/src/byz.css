@@ -68,3 +68,16 @@ body.gws #tbar,#tbar{background:linear-gradient(#3a1450,#22092f)!important;borde
 #tbar .rb.sall{background:rgba(242,210,122,.12);color:var(--byz-gold2)}
 /* PC: seven dice chips in a narrow rail clipped their words; let them take two rows instead */
 @media (min-width:1000px){#sdock .stray{flex-wrap:wrap}#sdock .stray .stdie{min-width:64px;flex-basis:64px}}
+/* title: BASILEIA set in Cinzel gold leaf over porphyry, eagle-and-laurel crest, gold-framed quick-game row */
+#title{background:#12061c}
+#title .logo{font-family:var(--byz-disp);font-weight:700;font-size:clamp(2.6rem,12.5vw,5rem);letter-spacing:.08em;line-height:1;color:#f2d27a;background:var(--byz-leaf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #2a0d38) drop-shadow(0 3px 0 #120414) drop-shadow(0 0 18px rgba(212,169,55,.45));padding:0 .1em}
+#title .sub{margin:-4px 0 0;font-family:var(--byz-disp);font-weight:700;font-size:clamp(14px,3.9vw,20px);letter-spacing:.14em;text-transform:uppercase;color:var(--byz-ivory);text-shadow:0 1px 4px #120414;display:flex;align-items:center;gap:10px}
+#title .sub::before,#title .sub::after{content:'';width:clamp(18px,8vw,48px);height:8px;background:var(--byz-key) 0 0/16px 8px repeat-x;border-top:1px solid var(--byz-gold3);border-bottom:1px solid var(--byz-gold3)}
+#title #crest{width:104px;height:104px;filter:drop-shadow(0 0 14px rgba(212,169,55,.45)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+#title .tag{color:var(--byz-ivory)}
+#title .btn{background:rgba(42,13,56,.9);color:var(--byz-ivory);border-color:var(--byz-gold)}
+#title .btn.pri{background:var(--byz-leaf);color:var(--byz-ink);border-color:#fff0c0;font-family:var(--byz-disp);font-weight:700;letter-spacing:.08em}
+#title .seg{border-color:var(--byz-gold);background:rgba(42,13,56,.9)}#title .seg button+button{border-color:var(--byz-gold)}#title .seg button.on{background:var(--byz-ivory);color:var(--byz-ink)}
+#title .qrow{background:rgba(23,8,34,.82);border:1px solid rgba(212,169,55,.6);box-shadow:inset 0 0 0 3px rgba(23,8,34,.82),inset 0 0 0 4px rgba(212,169,55,.3)}
+#title .tcorner .rb{background:rgba(42,13,56,.9);border:2px solid var(--byz-gold);color:var(--byz-ivory)}#title .tcorner .rb svg path{stroke:var(--byz-ivory)}
+@media (max-width:600px){#title .sub{letter-spacing:.08em}#title .sub::before,#title .sub::after{display:none}}
