@@ -1,5 +1,5 @@
 /* Gloamwar static data (node + page). Original world, names and characters. Structure (counts, faces, tracks) follows the rules in rules-notes.md / COMPONENTS.md. */
-var SIDES = { D: 'Dawn League', G: 'the Gloam' };
+var SIDES = { D: 'Dawn', G: 'the Gloam' };
 // pol = steps from war at start (3 top box, 0 = At War); act = active at start
 var NATIONS = {
   gr: { n: 'Forest Wardens', short: 'Forest Wardens', side: 'D', pol: 3, act: true, col: '#3f6b3a', who: 'forest wardens' },
@@ -29,18 +29,18 @@ var REINF = { df: [2, 3, 3], gr: [2, 4, 0], au: [6, 4, 3], hl: [6, 4, 3], va: [6
 var FACES = { D: ['C', 'C', 'M', 'X', 'E', 'W'], G: ['C', 'A', 'M', 'X', 'E', 'Y'] };
 var FACE_NAME = { C: 'Character', A: 'Army', M: 'Muster', X: 'Muster or Army', E: 'Event', W: 'Will of the Dawn', Y: 'Hunt' };
 var DICE0 = { D: 4, G: 7 }, DICEMAX = { D: 6, G: 10 };
-// the Lantern Company and the other characters. lv = level (moves / hunt absorb), ld = leadership. Abilities are our own.
+// the Lantern and its bearers and the other characters. lv = level (moves / hunt absorb), ld = leadership. Abilities are our own.
 var CHARS = {
   orrin: { n: 'Orrin the Lamplighter', short: 'Orrin', lv: 3, ld: 1, nat: null, start: 'F', icon: 'staff', guide: 'After you play a card with an Event die, draw a card of the same deck type.', out: 'Adds +1 die in a battle where he stands (max 5).' },
-  kestrel: { n: 'Kestrel the Ranger', short: 'Kestrel', lv: 3, ld: 1, nat: null, start: 'F', icon: 'bow', guide: 'Numbered hunt tiles with a reveal mark do not reveal the Company.', out: 'Adds +1 die in a battle where she stands. Can be crowned.' },
+  kestrel: { n: 'Kestrel the Ranger', short: 'Kestrel', lv: 3, ld: 1, nat: null, start: 'F', icon: 'bow', guide: 'Numbered hunt tiles with a reveal mark do not reveal the Lantern.', out: 'Adds +1 die in a battle where she stands. Can be crowned.' },
   darian: { n: 'Darian of the White Kingdom', short: 'Darian', lv: 2, ld: 1, nat: 'au', start: 'F', icon: 'sword', guide: 'If a hunt deals 2 or more danger, reduce it by 1 once per turn.', out: 'Battles he joins in White Kingdom or Horse Lords: one extra captain re-roll.' },
-  sylwen: { n: 'Sylwen the Warden', short: 'Sylwen', lv: 2, ld: 1, nat: 'gr', start: 'F', icon: 'oak', guide: 'Shade Riders in the Company\'s region give no hunt re-roll.', out: 'First battle round: one of her army\'s misses becomes a hit.' },
-  brokk: { n: 'Brokk Stonehold', short: 'Brokk', lv: 2, ld: 1, nat: 'df', start: 'F', icon: 'axe', guide: 'Gloam armies in the Company\'s region give no hunt re-roll.', out: 'His army ignores the first hit it takes each battle.' },
+  sylwen: { n: 'Sylwen the Warden', short: 'Sylwen', lv: 2, ld: 1, nat: 'gr', start: 'F', icon: 'oak', guide: 'Shade Riders in the Lantern\'s region give no hunt re-roll.', out: 'First battle round: one of her army\'s misses becomes a hit.' },
+  brokk: { n: 'Brokk Stonehold', short: 'Brokk', lv: 2, ld: 1, nat: 'df', start: 'F', icon: 'axe', guide: 'Gloam armies in the Lantern\'s region give no hunt re-roll.', out: 'His army ignores the first hit it takes each battle.' },
   pell: { n: 'Pell Underhill', short: 'Pell', lv: 1, ld: 1, nat: null, start: 'F', icon: 'bindle', guide: 'Once per turn, change the guide before a hunt tile is taken.', out: 'Wakes any Dawn nation he enters (city or stronghold).' },
-  hobb: { n: 'Hobb Brightwater', short: 'Hobb', lv: 1, ld: 1, nat: null, start: 'F', icon: 'candle', guide: 'When the Company is revealed, you may move it 1 region less.', out: 'Wakes any Dawn nation he enters (city or stronghold).' },
-  queen: { n: 'Kestrel, Crowned Queen', short: 'Queen', lv: 3, ld: 2, nat: null, start: 'out', icon: 'crown', guide: '', out: 'Adds +1 die in battles. Gives the Dawn League one more action die.', die: 'D' },
+  hobb: { n: 'Hobb Brightwater', short: 'Hobb', lv: 1, ld: 1, nat: null, start: 'F', icon: 'candle', guide: 'When the Lantern is revealed, you may move it 1 region less.', out: 'Wakes any Dawn nation he enters (city or stronghold).' },
+  queen: { n: 'Kestrel, Crowned Queen', short: 'Queen', lv: 3, ld: 2, nat: null, start: 'out', icon: 'crown', guide: '', out: 'Adds +1 die in battles. Gives the Dawn one more action die.', die: 'D' },
   kindled: { n: 'Orrin the Kindled', short: 'Kindled', lv: 3, ld: 1, nat: null, start: 'out', icon: 'fire', guide: '', out: 'Moves 4 alone. Can cancel all Shade Rider leadership in a battle. One more action die.', die: 'D' },
-  wretch: { n: 'The Hollow Wretch', short: 'Wretch', lv: 0, ld: 0, nat: null, start: 'out', icon: 'ghost', guide: 'Guides only when no companions remain. Once per turn: reveal the Company to cut a hunt by 1.', out: '' },
+  wretch: { n: 'The Hollow Wretch', short: 'Wretch', lv: 0, ld: 0, nat: null, start: 'out', icon: 'ghost', guide: 'Guides only when no companions remain. Once per turn: reveal the Lantern to cut a hunt by 1.', out: '' },
   vael: { n: 'Vael the Brass Magus', short: 'Vael', lv: 0, ld: 1, nat: 'cv', start: 'out', side: 'G', icon: 'pointy', out: 'Never leaves Brass Tower. Brass Mages footmen there fight as knights. One more action die.', die: 'G' },
   marshal: { n: 'The Wraith-Marshal', short: 'Marshal', lv: 99, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'wraith', out: 'Flies like a Shade Rider. After a battle where you played a combat card, draw a card. One more action die.', die: 'G' },
   voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3 and ignores armies when alone. Once per turn: turn a Muster die into an Army die. One more action die.', die: 'G' } };
@@ -48,7 +48,7 @@ var COMPANIONS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'pell', 'hobb
 var MINIONS = ['vael', 'marshal', 'voice'];
 // hunt tiles. v: number | 'eye' | 'die'; r: reveals; stop: blocks a step on the Ashen Road. [unverified split, see rules-notes]
 var HUNT_STD = [{ v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 0 }, { v: 0 }, { v: 1 }, { v: 1 }, { v: 1, r: 1 }, { v: 1, r: 1 }, { v: 2 }, { v: 2, r: 1 }, { v: 2, r: 1 }, { v: 3 }, { v: 3 }, { v: 3 }];
-var HUNT_SPECIAL = {   // added by event cards, enter the pool when the Company reaches the Ashen Road
+var HUNT_SPECIAL = {   // added by event cards, enter the pool when the Lantern reaches the Ashen Road
   dlantern: { v: -2, side: 'D', n: 'Hooded lantern' }, dcloak: { v: -1, side: 'D', n: 'Ashcloth cloaks' }, drope: { v: 0, side: 'D', n: 'Knotted rope', r: 0 }, dmoss: { v: -1, side: 'D', n: 'Bitter moss' },
   gcoil: { v: 'die', side: 'G', n: 'The coil', stop: 1 }, gcrown: { v: 'die', side: 'G', n: 'The crown calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cave maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Watchers', stop: 1, r: 1 } };
 var ROAD_STEPS = 5;           // steps on the Ashen Road to the Kiln of Kaldur

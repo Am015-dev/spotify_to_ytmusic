@@ -10,7 +10,7 @@ function smoothPath(pts) { var d = 'M' + pts[0][0] + ',' + pts[0][1]; for (var i
 function polyD(p) { return 'M' + p.map(function (q) { return q[0] + ',' + q[1]; }).join('L') + 'Z'; }
 /* Map language (owner will replace art; shapes and colours carry the meaning):
    region fill = nation colour (Dawn cool, Gloam warm), thick dark border between nations; settlement plate colour = who holds it now;
-   army = round token with a big white number (blue Dawn, red Gloam); hero/minion = shield; Company = lantern disc. Every shape has a class ico-* listed in LEGEND. */
+   army = round token with a big white number (blue Dawn, red Gloam); hero/minion = shield; Lantern = lantern disc. Every shape has a class ico-* listed in LEGEND. */
 var TINT = { gr: '#86b86c', df: '#6fb8ab', au: '#8eaee0', hl: '#c4d77c', va: '#ecc865', pt: '#c45a52', cv: '#a07cc4', sh: '#e8935a' };
 var SIDECOL = { D: '#1d4fae', G: '#b3161c' };
 var LAND = '#cfc49a', SEA = '#2a5468';

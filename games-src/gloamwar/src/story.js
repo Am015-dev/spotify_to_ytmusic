@@ -27,6 +27,14 @@
     '.gwst-pt img{width:100%;height:100%;object-fit:cover;display:block}.gwst-pt svg{width:64%;height:64%}' +
     '.gwst-say{flex:1 1 auto;min-width:0}.gwst-name{font:700 15px/1.2 Cinzel,serif;letter-spacing:.06em;color:#f2c879;margin:2px 0 6px}' +
     '.gwst-text{font-size:19px;line-height:1.4;margin:0;text-shadow:0 1px 2px rgba(0,0,0,.7)}.gwst-text.in{animation:gwstIn .22s ease-out}' +
+    // the speaker stands in the scene (portrait as the head, a cloak in their colour) and talks in a speech bubble beside them
+    '.gwst-card{align-items:flex-end;gap:6px}.gwst-fig{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:92px}' +
+    '.gwst-card .gwst-pt{width:66px;height:66px;border-radius:50%;position:relative;z-index:1}.gwst-body{width:92px;height:116px;margin-top:-12px;display:block}' +
+    '.gwst-card .gwst-say{position:relative;background:#f6ead2;color:#2a1a0c;border:2px solid #b98a52;border-radius:18px;padding:12px 16px 14px;margin:0 0 64px 12px;box-shadow:0 8px 22px rgba(0,0,0,.55)}' +
+    '.gwst-card .gwst-say:before{content:"";position:absolute;left:-21px;top:20px;border:12px solid transparent;border-right:20px solid #b98a52;border-left:0}' +
+    '.gwst-card .gwst-say:after{content:"";position:absolute;left:-16px;top:22px;border:10px solid transparent;border-right:17px solid #f6ead2;border-left:0}' +
+    '.gwst-card .gwst-name{color:#8a5a2b}.gwst-card .gwst-text{text-shadow:none;font-size:18px}' +
+    '@media (min-width:900px){.gwst-fig{width:136px}.gwst-card .gwst-pt{width:100px;height:100px}.gwst-body{width:136px;height:172px}.gwst-card .gwst-say{margin-bottom:104px}.gwst-card .gwst-text{font-size:21px}}' +
     '@keyframes gwstIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
     '.gwst-tag{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;background:#e2b866;color:#2a1a0c;font-size:13px;font-weight:700}' +
     '.gwst-row{position:relative;z-index:2;display:flex;gap:10px;justify-content:flex-end;align-items:center;width:min(720px,calc(100% - 32px));margin:0 16px max(16px,env(safe-area-inset-bottom))}' +
@@ -61,13 +69,62 @@
     if (/^end-[12]/.test(slot)) return ['#1a0e0a', '#f07a30', 2]; if (/^end/.test(slot)) return ['#2a2226', '#c89060', 2];
     return ['#1a1410', '#6a4a30', 1];
   }
+  // a drawn vignette per scene (placeholder art until the owner's backdrop or v-<scene> slot is dropped in; ASSET-SLOTS.md).
+  // The scene's main object sits around x 600-1000 so a phone (which shows only the middle of the 1600-wide picture) still sees it.
+  var SCENE = { hobstead: 'inn', woods: 'woods', river: 'mill', hills: 'forge', cragmaw: 'toll', camp: 'camp', steppe: 'steppe', coast: 'lamphouse', citadel: 'walls', pass: 'pass',
+    plains: 'plains', brass: 'tower', road: 'road', charglen: 'graves', kiln: 'kiln', act2: 'walls', act3: 'lamphouse' };
+  function sceneOf(slot) { return SCENE[slot] || (/^open-[15]|^end-[12]/.test(slot) ? 'kiln' : /^open/.test(slot) ? 'inn' : /^end/.test(slot) ? 'lamphouse' : 'road'); }
+  function vignette(sc, p) {
+    var dk = '#120c08', md = p[0], lt = p[1], glow = '#ffc45a', g = '';
+    var hill = '<path d="M0 640 C300 560 520 600 800 570 C1080 540 1300 600 1600 560 L1600 900 L0 900Z" fill="' + md + '"/>';
+    switch (sc) {
+      case 'inn': g = hill + '<path d="M560 600 V400 L760 290 L960 400 V600Z" fill="#3a2414"/><path d="M540 410 L760 280 L980 410 L960 420 L760 305 L560 420Z" fill="' + dk + '"/>' +
+        '<rect x="700" y="470" width="86" height="130" rx="40" ry="40" fill="' + glow + '"/><rect x="600" y="440" width="60" height="50" fill="' + glow + '" opacity=".8"/><rect x="860" y="440" width="60" height="50" fill="' + glow + '" opacity=".55"/>' +
+        '<rect x="880" y="250" width="34" height="90" fill="' + dk + '"/><ellipse cx="560" cy="585" rx="34" ry="24" fill="#5a3a20"/><ellipse cx="1000" cy="585" rx="34" ry="24" fill="#5a3a20"/>'; break;
+      case 'mill': g = hill + '<path d="M0 700 C300 660 600 720 800 690 C1000 660 1300 720 1600 680 L1600 760 C1300 800 1000 740 800 770 C600 800 300 740 0 780Z" fill="#5f7f8f" opacity=".9"/>' +
+        '<path d="M640 640 V420 L760 340 L880 420 V640Z" fill="#4a3220"/><circle cx="940" cy="560" r="110" fill="none" stroke="' + dk + '" stroke-width="18"/>' +
+        [0, 45, 90, 135].map(function (a) { return '<line x1="940" y1="560" x2="' + (940 + 110 * Math.cos(a * Math.PI / 180)).toFixed(0) + '" y2="' + (560 + 110 * Math.sin(a * Math.PI / 180)).toFixed(0) + '" stroke="' + dk + '" stroke-width="10"/><line x1="940" y1="560" x2="' + (940 - 110 * Math.cos(a * Math.PI / 180)).toFixed(0) + '" y2="' + (560 - 110 * Math.sin(a * Math.PI / 180)).toFixed(0) + '" stroke="' + dk + '" stroke-width="10"/>'; }).join('') +
+        '<rect x="730" y="470" width="50" height="60" fill="' + glow + '" opacity=".8"/>'; break;
+      case 'woods': g = hill + [460, 560, 650, 760, 850, 950, 1060, 1150].map(function (x, i) { var h = 260 + (i * 53) % 120; return '<path d="M' + (x - 60) + ' 640 L' + x + ' ' + (640 - h) + ' L' + (x + 60) + ' 640Z" fill="' + (i % 2 ? dk : '#1a2a18') + '"/>'; }).join('') +
+        '<g fill="#e8f0f4" opacity=".55">' + [520, 700, 880, 1010].map(function (x) { return '<circle cx="' + x + '" cy="630" r="10"/>'; }).join('') + '</g>'; break;
+      case 'forge': g = '<path d="M300 650 L700 330 L1100 360 L1400 650Z" fill="' + md + '"/><rect x="900" y="200" width="60" height="200" fill="' + dk + '"/><path d="M640 640 V470 Q780 380 920 470 V640Z" fill="#2a1a10"/>' +
+        '<path d="M700 640 V540 Q780 480 860 540 V640Z" fill="#ff7a1a"/><ellipse cx="780" cy="600" rx="70" ry="40" fill="' + glow + '" opacity=".8"/><path d="M960 590 h130 l-20 30 h-90 z M1000 620 h40 v30 h-40z" fill="' + dk + '"/>' +
+        '<g fill="#a89888" opacity=".4"><circle cx="930" cy="170" r="30"/><circle cx="960" cy="120" r="40"/><circle cx="1000" cy="70" r="50"/></g>'; break;
+      case 'toll': g = hill + '<rect x="520" y="420" width="560" height="200" fill="#4a3a30"/>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<rect x="' + (520 + i * 84) + '" y="395" width="44" height="30" fill="#4a3a30"/>'; }).join('') +
+        '<path d="M740 620 V520 Q800 460 860 520 V620Z" fill="' + dk + '"/><rect x="600" y="300" width="90" height="140" fill="#3a2c24"/><g fill="' + dk + '"><rect x="1100" y="560" width="120" height="50"/><circle cx="1125" cy="615" r="16"/><circle cx="1195" cy="615" r="16"/></g><path d="M1105 560 q55 -50 110 0Z" fill="#1a1414"/>'; break;
+      case 'camp': g = hill + [560, 760, 960].map(function (x, i) { return '<path d="M' + (x - 110) + ' 620 L' + x + ' ' + (440 - i * 20) + ' L' + (x + 110) + ' 620Z" fill="' + (i === 1 ? '#5a1e18' : '#3a1612') + '"/><path d="M' + (x - 20) + ' 620 L' + x + ' 560 L' + (x + 20) + ' 620Z" fill="' + dk + '"/>'; }).join('') +
+        '<ellipse cx="860" cy="640" rx="70" ry="22" fill="#ff7a1a" opacity=".8"/><rect x="1100" y="360" width="8" height="260" fill="' + dk + '"/><path d="M1108 365 h90 l-20 30 l20 30 h-90z" fill="#7a1e18"/>'; break;
+      case 'steppe': g = '<path d="M0 620 C400 600 1200 640 1600 610 L1600 900 L0 900Z" fill="' + md + '"/><path d="M640 620 Q640 520 760 500 Q880 520 880 620Z" fill="#5a4a3a"/><rect x="740" y="470" width="40" height="40" fill="#3a2e24"/>' +
+        '<path d="M960 600 l20 -50 h90 l20 -20 l12 18 l-20 22 l0 30 m-110 0 v20 m100 -20 v20" stroke="' + dk + '" stroke-width="12" fill="none"/><path d="M380 560 q60 -40 120 0" stroke="#d8d0c0" stroke-width="6" fill="none" opacity=".5"/>'; break;
+      case 'lamphouse': g = '<path d="M0 640 C400 620 1200 660 1600 630 L1600 900 L0 900Z" fill="#3e5a6a"/><path d="M500 640 L620 560 L760 600 V640Z" fill="' + md + '"/>' +
+        '<path d="M740 640 L770 330 H850 L880 640Z" fill="#d8d0c0"/><rect x="760" y="270" width="100" height="70" fill="' + dk + '"/><rect x="775" y="282" width="70" height="46" fill="' + glow + '"/><path d="M740 270 L810 220 L880 270Z" fill="' + dk + '"/>' +
+        '<path d="M845 300 L1300 230 L1300 370Z" fill="' + glow + '" opacity=".18"/><path d="M1000 640 l40 -40 h120 l40 40z M1080 600 v-80 l40 60z" fill="' + dk + '"/>'; break;
+      case 'walls': g = hill + '<rect x="380" y="380" width="840" height="240" fill="#d8dce2"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<rect x="' + (380 + i * 88) + '" y="350" width="48" height="34" fill="#d8dce2"/>'; }).join('') +
+        '<path d="M720 620 V500 Q800 420 880 500 V620Z" fill="' + dk + '"/><rect x="740" y="400" width="120" height="44" fill="#8a8e96"/><rect x="560" y="250" width="100" height="140" fill="#c8ccd2"/><rect x="940" y="250" width="100" height="140" fill="#c8ccd2"/>'; break;
+      case 'pass': g = '<path d="M0 900 V200 L520 120 L700 640 L620 900Z" fill="' + dk + '"/><path d="M1600 900 V180 L1080 140 L900 640 L980 900Z" fill="' + dk + '"/><path d="M700 640 L800 300 L900 640Z" fill="#a8c0d4" opacity=".45"/>' +
+        '<g fill="#cfe0ec" opacity=".7"><ellipse cx="640" cy="420" rx="26" ry="34"/><ellipse cx="960" cy="380" rx="26" ry="34"/><ellipse cx="600" cy="540" rx="22" ry="30"/></g>'; break;
+      case 'plains': g = '<path d="M0 620 C300 560 600 600 900 570 C1200 540 1400 590 1600 560 L1600 900 L0 900Z" fill="' + md + '"/><rect x="900" y="330" width="110" height="250" fill="#5a4a3a"/><path d="M890 330 L955 270 L1020 330Z" fill="' + dk + '"/>' +
+        [460, 540, 620, 700, 780].map(function (x) { return '<rect x="' + x + '" y="560" width="8" height="70" fill="' + dk + '"/>'; }).join('') + '<rect x="460" y="575" width="328" height="8" fill="' + dk + '"/>'; break;
+      case 'tower': g = hill + '<path d="M740 620 L760 200 L840 200 L860 620Z" fill="#c8963a"/><path d="M730 200 L800 120 L870 200Z" fill="#8a5a1a"/><rect x="780" y="260" width="40" height="50" fill="' + glow + '"/>' +
+        '<rect x="520" y="500" width="160" height="120" fill="#4a3a28"/><rect x="560" y="400" width="30" height="110" fill="' + dk + '"/><rect x="960" y="480" width="180" height="140" fill="#4a3a28"/><rect x="1060" y="380" width="30" height="110" fill="' + dk + '"/>' +
+        '<g fill="#8a8078" opacity=".45"><circle cx="575" cy="370" r="28"/><circle cx="1075" cy="350" r="30"/></g>'; break;
+      case 'road': g = '<path d="M500 900 L900 120 L1300 900Z" fill="' + md + '"/><path d="M820 640 L740 560 L860 480 L780 400 L880 320 L840 250" stroke="#8a7a6a" stroke-width="22" fill="none" stroke-linecap="round"/>' +
+        '<path d="M860 170 q40 -60 80 -10" stroke="#3a2a24" stroke-width="16" fill="none"/>'; break;
+      case 'graves': g = hill + '<rect x="560" y="420" width="160" height="200" fill="#26262e"/><path d="M550 425 L640 360 L730 425Z" fill="' + dk + '"/><rect x="900" y="440" width="140" height="180" fill="#26262e"/><path d="M890 445 L970 390 L1050 445Z" fill="' + dk + '"/>' +
+        [620, 700, 780, 860, 940, 1020].map(function (x, i) { return '<path d="M' + (x - 14) + ' 680 v-34 q14 -18 28 0 v34z" fill="#5a5a68" transform="translate(0 ' + (i % 2) * 18 + ')"/>'; }).join(''); break;
+      case 'kiln': g = '<path d="M300 900 L700 300 Q800 250 900 300 L1300 900Z" fill="' + md + '"/><path d="M720 320 Q800 270 880 320 L840 380 Q800 360 760 380Z" fill="#ff7a1a"/>' +
+        '<path d="M790 380 C760 480 840 540 800 640" stroke="#ff5a1f" stroke-width="14" fill="none" opacity=".8"/>'; break;
+    }
+    return g;
+  }
   function backdrop(slot) {
-    var d = el('div', 'gwst-bg'); if (ART[slot]) { d.style.backgroundImage = 'url(' + ART[slot] + ')'; return d; }
+    var d = el('div', 'gwst-bg'), sc = sceneOf(slot); d.dataset.scene = sc;
+    if (ART[slot]) { d.style.backgroundImage = 'url(' + ART[slot] + ')'; return d; }
+    if (ART['v-' + sc]) { d.style.backgroundImage = 'url(' + ART['v-' + sc] + ')'; return d; }
     var p = palette(slot), glow = p[2] === 2 ? '<radialGradient id="gk" cx=".5" cy=".55" r=".35"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>' : '';
     d.innerHTML = '<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[0] + '"/></linearGradient>' + glow + '</defs>' +
       '<rect width="1600" height="900" fill="url(#gs)"/>' + (glow ? '<ellipse cx="800" cy="430" rx="420" ry="260" fill="url(#gk)"/>' : '') +
-      '<path d="M0 620 L260 470 L420 560 L640 380 L800 300 L960 380 L1180 520 L1340 450 L1600 590 L1600 900 L0 900Z" fill="' + p[0] + '" opacity=".75"/>' +
-      '<path d="M0 720 L200 640 L460 700 L700 620 L980 690 L1240 630 L1600 700 L1600 900 L0 900Z" fill="#120c08" opacity=".85"/>' +
+      vignette(sc, p) + '<path d="M0 760 C400 720 1200 780 1600 740 L1600 900 L0 900Z" fill="#120c08" opacity=".85"/>' +
       (p[2] === 1 ? '<g fill="#e8e0d8" opacity=".35">' + [80, 240, 410, 590, 760, 930, 1120, 1290, 1470].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (90 + (i * 137) % 420) + '" r="3"/>'; }).join('') + '</g>' : '') + '</svg>';
     return d;
   }
@@ -84,6 +141,7 @@
     return d;
   }
 
+  function cloak(col) { return '<svg class="gwst-body" viewBox="0 0 92 116" aria-hidden="true"><ellipse cx="46" cy="112" rx="42" ry="4" fill="rgba(0,0,0,.5)"/><path d="M46 4 C29 4 21 17 19 32 L7 112 H85 L73 32 C71 17 63 4 46 4Z" fill="' + col + '" stroke="#120c08" stroke-width="3"/><path d="M46 22 V112 M30 40 L22 104 M62 40 L70 104" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/></svg>'; }
   // ---------- the player: beats then (optionally) a briefing card
   var OPEN = null;
   function close() { if (OPEN && OPEN.parentNode) OPEN.parentNode.removeChild(OPEN); OPEN = null; document.removeEventListener('keydown', onKey); }
@@ -98,8 +156,8 @@
       var inBeats = false; var toBrief = function () { inBeats = false; if (o.brief) { keyFn = null; root.innerHTML = ''; root.appendChild(backdrop(o.bg || 'road')); o.brief(root, finish); } else finish(); };
       if (!beats.length) return toBrief();
       var top = el('div', 'gwst-top'); top.appendChild(el('div', 'gwst-ttl', o.title || ''));
-      var card = el('div', 'gwst-card'), pt = el('div'), say = el('div', 'gwst-say'), tag = el('span', 'gwst-tag'), name = el('div', 'gwst-name'), txt = el('p', 'gwst-text');
-      txt.setAttribute('aria-live', 'polite'); say.appendChild(tag); say.appendChild(name); say.appendChild(txt); card.appendChild(pt); card.appendChild(say);
+      var card = el('div', 'gwst-card'), fig = el('div', 'gwst-fig'), pt = el('div'), body = el('div'), say = el('div', 'gwst-say'), tag = el('span', 'gwst-tag'), name = el('div', 'gwst-name'), txt = el('p', 'gwst-text');
+      txt.setAttribute('aria-live', 'polite'); say.appendChild(tag); say.appendChild(name); say.appendChild(txt); fig.appendChild(pt); fig.appendChild(body); card.appendChild(fig); card.appendChild(say);
       var row = el('div', 'gwst-row'), dots = el('div', 'gwst-dots'); beats.forEach(function () { dots.appendChild(el('i')); });
       var skip = btn('ghost', 'Skip', function () { toBrief(); });
       var next = btn('go', 'Next', function () { i++; if (i >= beats.length) toBrief(); else show(); });
@@ -112,7 +170,7 @@
         var b = beats[i], slot = b.bg || o.bg || 'road';
         if (slot !== bgSlot) { var nb = backdrop(slot); if (bgEl) root.replaceChild(nb, bgEl); else root.insertBefore(nb, root.firstChild); bgEl = nb; bgSlot = slot; }
         pt.innerHTML = ''; pt.appendChild(portrait(b.who || 'narrator', o.def));
-        var c = castOf(b.who || 'narrator', o.def); name.textContent = c.name || ''; name.style.display = c.name ? '' : 'none';
+        var c = castOf(b.who || 'narrator', o.def); body.innerHTML = cloak(c.color || '#5a3a20'); name.textContent = c.name || ''; name.style.display = c.name ? '' : 'none';
         tag.textContent = b.tag || ''; tag.style.display = b.tag ? '' : 'none';
         txt.textContent = b.text; txt.classList.remove('in'); void txt.offsetWidth; txt.classList.add('in');
         for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === i ? 'on' : k < i ? 'was' : '';

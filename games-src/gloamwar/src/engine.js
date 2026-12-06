@@ -1,6 +1,6 @@
 /* Gloamwar rules engine. All state in one JSON-safe G (no functions); pending questions are {h, side, d}. Node + page.
    API: newGame(o), validMoves(G), performMove(G, mv), sideToAct(G), checkInvariants(G), vpOf(G, side).
-   Sides: 'D' Dawn League (free peoples), 'G' the Gloam. Combat lives in combat.js, card effects in effects.js. */
+   Sides: 'D' Dawn (free peoples), 'G' the Gloam. Combat lives in combat.js, card effects in effects.js. */
 var ENG = {};
 function rngNext(G) { var t = G.rs = (G.rs + 0x6D2B79F5) | 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
 function d6(G) { return 1 + Math.floor(rngNext(G) * 6); }
@@ -87,14 +87,14 @@ function capture(G, rid, side) {
 function checkRingWin(G) {
   if (G.win) return true;
   if (G.F.taint > TAINT_MAX) G.F.taint = TAINT_MAX;
-  if (G.F.taint >= TAINT_MAX) { G.win = { side: 'G', why: 'taint' }; G.phase = 'over'; log(G, 'G', 'The Hollow Crown takes the Bearers', 'win'); return true; }
+  if (G.F.taint >= TAINT_MAX) { G.win = { side: 'G', why: 'taint' }; G.phase = 'over'; log(G, 'G', 'The Hollow Crown takes the Lantern', 'win'); return true; }
   if (G.F.road >= ROAD_STEPS) { G.win = { side: 'D', why: 'kiln' }; G.phase = 'over'; log(G, 'D', 'The Hollow Crown is unmade in the Kiln', 'win'); return true; }
   return false;
 }
 function checkMilitary(G) {
   if (G.win) return true;
   if (vpOf(G, 'G') >= VPWIN.G) { G.win = { side: 'G', why: 'vp' }; G.phase = 'over'; log(G, 'G', 'The Gloam conquers the West', 'win'); return true; }
-  if (vpOf(G, 'D') >= VPWIN.D) { G.win = { side: 'D', why: 'vp' }; G.phase = 'over'; log(G, 'D', 'The Dawn League breaks the Gloam', 'win'); return true; }
+  if (vpOf(G, 'D') >= VPWIN.D) { G.win = { side: 'D', why: 'vp' }; G.phase = 'over'; log(G, 'D', 'The Dawn breaks the Gloam', 'win'); return true; }
   return false;
 }
 
@@ -132,18 +132,18 @@ function nextActor(G, first) {
   G.act = a;
 }
 function endActions(G) {
-  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Bearers linger on the Ashen Road: +1 danger', 'taint'); if (checkRingWin(G)) return; }
+  if (G.F.road >= 0 && !G.F.tried) { G.F.taint++; log(G, 'D', 'The Lantern lingers on the Ashen Road: +1 danger', 'taint'); if (checkRingWin(G)) return; }
   tableEndOfTurn(G);
   if (typeof campCheck === 'function' && G.scn && campCheck(G)) return;
   if (checkMilitary(G)) return;
   startTurn(G);
 }
 
-// ---------------------------------------------------------------- the Company
+// ---------------------------------------------------------------- the Lantern
 function guideOf(G) { var cs = companions(G); if (!cs.length) return G.C.wretch === 'F' ? 'wretch' : null; return cs.indexOf(G.F.guide) >= 0 ? G.F.guide : cs.sort(function (a, b) { return CHARS[b].lv - CHARS[a].lv; })[0]; }
 function fixGuide(G) {
   var cs = companions(G);
-  if (!cs.length) { if (G.C.wretch === 'out' && G.F.road < 99) { G.C.wretch = 'F'; log(G, 'D', 'The Hollow Wretch creeps in to guide the Bearers', 'comp'); } G.F.guide = G.C.wretch === 'F' ? 'wretch' : null; return; }
+  if (!cs.length) { if (G.C.wretch === 'out' && G.F.road < 99) { G.C.wretch = 'F'; log(G, 'D', 'The Hollow Wretch creeps in to guide the Lantern', 'comp'); } G.F.guide = G.C.wretch === 'F' ? 'wretch' : null; return; }
   var top = Math.max.apply(null, cs.map(function (c) { return CHARS[c].lv; }));
   if (cs.indexOf(G.F.guide) < 0 || CHARS[G.F.guide].lv < top) G.F.guide = cs.filter(function (c) { return CHARS[c].lv === top; })[0];
 }
@@ -155,12 +155,12 @@ function declareTargets(G) {
 }
 function dawnHold(G, rid) { var s = REG[rid].set; return (s === 'city' || s === 'strong') && ownerSide(rid) === 'D' && controller(G, rid) === 'D'; }
 function declare(G, to) {
-  G.F.loc = to; G.F.prog = 0; G.F.declared = true; log(G, 'D', 'The Company is declared at ' + REG[to].n, 'company');
-  if (dawnHold(G, to)) { wake(G, REG[to].nat, 'the Company arrives'); if (G.F.taint > 0) { G.F.taint--; log(G, 'D', 'Rest in ' + REG[to].n + ': danger -1', 'heal'); } }
+  G.F.loc = to; G.F.prog = 0; G.F.declared = true; log(G, 'D', 'The Lantern is declared at ' + REG[to].n, 'company');
+  if (dawnHold(G, to)) { wake(G, REG[to].nat, 'the Lantern arrives'); if (G.F.taint > 0) { G.F.taint--; log(G, 'D', 'Rest in ' + REG[to].n + ': danger -1', 'heal'); } }
   ev(G, { k: 'company', rid: to });
 }
 function enterRoad(G) {
-  G.F.road = 0; G.F.prog = 0; log(G, 'D', 'The Company sets foot on the Ashen Road', 'company');
+  G.F.road = 0; G.F.prog = 0; log(G, 'D', 'The Lantern sets foot on the Ashen Road', 'company');
   G.drawn.forEach(function (t) { if (t.v === 'eye') G.pool.push(t); }); G.drawn = G.drawn.filter(function (t) { return t.v !== 'eye'; });
   G.specIn.forEach(function (k) { G.pool.push(specialTile(k)); }); G.specIn = [];
   tableDrop(G, 'watch'); tableDrop(G, 'net');
@@ -184,7 +184,7 @@ function rerollReasons(G) {
 function companyMove(G, byCard) {   // one step: hunt roll (or road tile)
   G.F.tried = true;
   if (G.F.road >= 0) { if (!byCard) G.hb.d++; var t = drawTile(G); resolveTile(G, t, 'road'); return; }
-  G.F.prog++; G.F.moved++; log(G, 'D', 'The Company moves on (step ' + G.F.prog + ')', 'company');
+  G.F.prog++; G.F.moved++; log(G, 'D', 'The Lantern moves on (step ' + G.F.prog + ')', 'company');
   var n = Math.min(5, G.hb.g), need = 6 - G.hb.d, hits = 0, rolls = [];
   if (n > 0) {
     var rr = rerollReasons(G).length;
@@ -229,7 +229,7 @@ function finishDamage(G) {
   if (p.dmg > 0) { G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' danger (' + G.F.taint + '/12)', 'taint'); }
   if (checkRingWin(G)) return;
   if (p.step) { G.F.road++; log(G, 'D', 'Ashen Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
-  if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Company is revealed', 'reveal'); }
+  if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Lantern is revealed', 'reveal'); }
   if (G.pend && G.pend.h === 'damage' && G.pend.d.dmg === 0) finishDamage(G);
 }
 function revealTargets(G) {
@@ -237,7 +237,7 @@ function revealTargets(G) {
   var t = Object.keys(d).filter(function (r) { return !dawnHold(G, r); }); if (!t.length) t = [G.F.loc]; return t;
 }
 function revealCompany(G) {
-  G.F.hid = false; log(G, 'D', 'The Company is revealed', 'reveal'); ev(G, { k: 'reveal' });
+  G.F.hid = false; log(G, 'D', 'The Lantern is revealed', 'reveal'); ev(G, { k: 'reveal' });
   var t = revealTargets(G);
   if (t.length === 1 || G.F.prog === 0) { placeRevealed(G, t[0]); return; }
   G.pend = { h: 'reveal', side: 'D', d: { back: G.pend } };
@@ -250,7 +250,7 @@ function placeRevealed(G, rid) {
 }
 function separate(G, cs, to) {
   cs.forEach(function (c) { G.C[c] = to; activateByChar(G, c, to); }); fixGuide(G);
-  log(G, 'D', cs.map(function (c) { return CHARS[c].short; }).join(' and ') + ' leave the Company for ' + REG[to].n, 'comp'); ev(G, { k: 'charmove', cs: cs, to: to, from: G.F.loc });
+  log(G, 'D', cs.map(function (c) { return CHARS[c].short; }).join(' and ') + ' leave the Lantern for ' + REG[to].n, 'comp'); ev(G, { k: 'charmove', cs: cs, to: to, from: G.F.loc });
 }
 function activateByChar(G, c, rid) {
   var r = REG[rid]; if (!r.nat || natSide(r.nat) !== 'D' || !(r.set === 'city' || r.set === 'strong') || controller(G, rid) !== 'D') return;
@@ -434,7 +434,7 @@ function performMove(G, mv) {
     case 'cdone': G.phase = 'hunt'; G.act = 'G'; if (huntRange(G)[1] === 0) { G.phase = 'act'; rollDice(G); } break;
     case 'declare': declare(G, mv.to); break;
     case 'road': enterRoad(G); break;
-    case 'guide': G.F.guide = mv.c; log(G, 'D', CHARS[mv.c].short + ' now guides the Company', 'comp'); break;
+    case 'guide': G.F.guide = mv.c; log(G, 'D', CHARS[mv.c].short + ' now guides the Lantern', 'comp'); break;
     case 'hunt': G.hb.g = mv.n; log(G, 'G', mv.n + ' ' + (mv.n === 1 ? 'die' : 'dice') + ' to the Hunt', 'hunt'); rollDice(G); break;
     case 'pass': log(G, s, (s === 'D' ? 'Dawn' : 'Gloam') + ' passes', 'pass'); nextActor(G); break;
     case 'lamp': G.dice[s][mv.i] = mv.f; G.lampUsed[s] = 1; G.lamps[s]--; if (s === 'D') G.lamps.G++;
@@ -450,7 +450,7 @@ function doDie(G, s, mv) {
   switch (mv.a) {
     case 'skip': log(G, s, 'A die is set aside', 'skip'); break;
     case 'cmove': companyMove(G); break;
-    case 'chide': G.F.hid = true; G.F.tried = true; log(G, 'D', 'The Company hides again', 'company'); break;
+    case 'chide': G.F.hid = true; G.F.tried = true; log(G, 'D', 'The Lantern hides again', 'company'); break;
     case 'csep': G.pend = { h: 'sep', side: s, d: {} }; break;
     case 'charmove': G.pend = { h: 'charmove', side: s, d: { done: [] } }; break;
     case 'nzmove': G.pend = { h: 'nzmove', side: s, d: { moved: {}, arrived: {}, done: [] } }; break;

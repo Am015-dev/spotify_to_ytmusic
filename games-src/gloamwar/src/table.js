@@ -133,7 +133,7 @@ TB.coPos = function (G, loc) {   // where the lantern-bearer stands: on the road
   var F = G.F; if (F.road >= 0 && loc == null) return ROAD_PTS[Math.min(F.road, ROAD_PTS.length - 1)];
   var r = REG[loc == null ? F.loc : loc]; return r.set ? [r.x + 46, r.y + 8] : [r.x - 26, r.y + 14];
 };
-companySvg = function (G, viewer) {   // the Company: a lantern-bearer figure; while hidden a hooded '?' figure on the last known region (its trail: TB.trail)
+companySvg = function (G, viewer) {   // the Lantern: a lantern-bearer figure; while hidden a hooded '?' figure on the last known region (its trail: TB.trail)
   var F = G.F, p = TB.coPos(G), hid = F.hid && F.road < 0;
   var s = '<g class="tok co tbf' + (hid ? ' hid' : '') + '" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="22" ry="9" opacity="0"/>' +
     '<g class="figs"><g class="fig f-lead" transform="scale(1.05)">' + TBP.shadow + '<ellipse rx="11" ry="4.2" fill="' + (F.hid ? '#2a2018' : '#b3161c') + '" stroke="#ffcf5a" stroke-width="2"/><g class="up"><use href="#fg-lantern"/>' +
