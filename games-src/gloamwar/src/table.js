@@ -324,3 +324,32 @@ if (window.SIMPLE && SIMPLE.hero) {
     return h.replace(/<div class="smet">[\s\S]*?<\/div>/, vial);
   };
 }
+// ---------------------------------------------------------------- the battle scene: two formations of the same miniatures face off; lost ones topple
+if (window.SIMPLE && SIMPLE.scene) {
+  var _tbScene = SIMPLE.scene;
+  SIMPLE.scene = function () {
+    var B = window.G && G.pend && G.pend.h === 'battle' ? G.pend.d : null;
+    if (B) try { var ar = bArmies(G, B); TB.bat = { a: JSON.parse(JSON.stringify(ar.att)), d: JSON.parse(JSON.stringify(ar.def)), as: B.as, ds: B.ds }; } catch (e) { }
+    var r = _tbScene.apply(this, arguments); try { TB.sceneFigs(); } catch (e) { } return r;
+  };
+}
+function tbArmy(side, u, e, l) { var o = {}; o[side === 'D' ? 'au' : 'sh'] = [Math.max(0, u - e), e, l || 0]; return o; }
+TB.sceneFigs = function () {
+  var el = document.getElementById('sscene'); if (!el || !el.classList.contains('on') || !SIMPLE.sb) return; var sb = SIMPLE.sb;
+  if (!TB.bat || TB.bat.as !== sb.as) TB.bat = { as: sb.as, ds: sb.ds, syn: 1 };   // a scene opened without the battle question (a jump): build the armies from its counts
+  var meA = SIMPLE.sb.as === UI.side;
+  el.querySelectorAll('.sarmy').forEach(function (box, i) {
+    var att = i === 0 ? meA : !meA, army = att ? TB.bat.a : TB.bat.d, side = att ? TB.bat.as : TB.bat.ds, sun = box.querySelector('.sun'); if (!sun || (!army && !TB.bat.syn)) return;
+    var lost = sun.querySelectorAll('.plost').length; if (TB.bat.syn) army = att ? tbArmy(sb.as, sb.ua + lost, sb.ea, sb.la) : tbArmy(sb.ds, sb.ud + lost, sb.ed, sb.ld);
+    var P = TB.pieces(side, army), show = P.all.slice(0, 8), X = [-45, -15, 15, 45], s = '';
+    var it = show.map(function (f, j) { var row = j < 4 ? Math.min(4, show.length) : show.length - 4, c = j < 4 ? j : j - 4; return { f: f, x: (c - (row - 1) / 2) * 30, y: j < 4 ? 14 : -6, j: j }; }).sort(function (a, b) { return a.y - b.y; });
+    it.forEach(function (o) {
+      var f = o.f, down = o.j >= show.length - lost, d = 700 + (show.length - 1 - o.j) * 220;
+      s += '<g transform="translate(' + o.x + ',' + o.y + ') scale(' + (f.k === 'lead' ? 1.12 : f.k === 'elite' ? 1.02 : 0.92) + ')"><g class="' + (down ? 'tbl' : '') + '"' + (down ? ' style="animation-delay:' + d + 'ms"' : '') + '>' + TBP.shadow +
+        '<ellipse rx="11" ry="4.2" fill="' + (f.k === 'reg' ? SIDECOL[side] : '#e3b341') + '" stroke="' + TBK + '" stroke-width="1.2"/><use href="#fg-' + f.t + '" style="color:' + f.c + '"/></g></g>';
+    });
+    var more = P.n - show.length;
+    sun.classList.add('tbsun');
+    sun.innerHTML = '<svg viewBox="-66 -66 132 90" aria-label="' + P.n + ' pieces" role="img"><g' + (i === 1 ? ' transform="scale(-1,1)"' : '') + '>' + s + '</g>' + (more > 0 ? '<text x="58" y="20" text-anchor="end" font-size="15" fill="#fff" stroke="' + TBK + '" stroke-width="3" paint-order="stroke"' + NUMF + '>+' + more + '</text>' : '') + '</svg>';
+  });
+};

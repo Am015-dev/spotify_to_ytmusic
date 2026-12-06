@@ -46,3 +46,10 @@ body.gws:not(.gws-all) #dyn .tok.tbf:not(.fx) .more{display:inline}
 /* figures stay solid (painted miniatures, not ghosts): the calm map only softens armies away from the step */
 #map .tok.tbf,#map.picking .tok.tbf{opacity:1}
 body.gws:not(.gws-all) #dyn .tok.tbf:not(.fx),#map.picking .tok.tbf:not(.legal):not(.near):not(.sel),#dyn .tok.tbf.fade{opacity:.8}
+/* battle scene formations */
+#sscene .sun.tbsun{display:block;margin:4px 0 0}
+#sscene .sun.tbsun svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto;overflow:visible}
+#sscene .tbl{transform-box:fill-box;transform-origin:50% 100%;animation:tbtop .55s ease-in both}
+@keyframes tbtop{from{transform:none;opacity:1}to{transform:rotate(80deg) translateY(2px);opacity:.45}}
+html.nofx #sscene .tbl{animation:none;transform:rotate(80deg);opacity:.45}
+@media (prefers-reduced-motion:reduce){#sscene .tbl{animation:none;transform:rotate(80deg);opacity:.45}}
