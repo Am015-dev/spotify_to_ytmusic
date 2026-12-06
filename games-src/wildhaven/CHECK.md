@@ -1,5 +1,8 @@
 # Wildhaven UI check (M1 5 Dec 2026, M2 + M3 updates same day)
 
+M4 evidence (6 Dec 2026): `proof/m4/wildhaven-phone-sheet.jpg`, `proof/m4/wildhaven-pc-sheet.jpg` (journey map with L1-L10 lesson discs and scenario numbers, story scene with a painted portrait on a landscape, stage-end 'Scenario cleared!' in wh-jstage, choice, charter, lessons with the empty hand collapsed, board, AI turn, zoom, break, result; looked at), `build-all.py --quick wildhaven` PASS, scenario-mutate wh-jstage 5/5, blind bot `--journey` PASS phone + PC, monkey 1000 taps x3 seeds 0 errors 0 stuck, camp-test PASS, logic-test 348/348, motion run with webdriver off (300 taps, 1218 animations, 0 errors).
+M4 re-tick: 1-4 ok (phone action names fit at 375 px; PC text 14px as before), 5 better (cast portraits, scenic backdrops, 41 animal slots re-pictured; elephants show a tapir and tortoises a shell: no elephant/turtle art in the repo), 6-8 ok, 9-15 ok, 16-18 ok, 19 open (AI worker), 20 ok (motion 300-900 ms, sfx, mute, reduced motion and turbo skip), 21-27 ok, 28 ok (wh-jstage now shows the stage-end card), 29-32 ok. PC journey map is still the kit's narrow parchment column, now on a landscape backdrop (3: partial).
+
 M3 evidence: `proof/m3/wildhaven-phone-sheet.jpg`, `proof/m3/wildhaven-pc-sheet.jpg` (journey map, scenario start with twist + goal box, goal progress, stage-end card, charter, choice, easier offer, journey end; looked at), `build-all.py --quick wildhaven`, blind bot `--journey` PASS phone + PC (s01 to its stage-end card), monkey 3 seeds 0 errors 0 stuck, camp-test PASS, logic-test 348/348.
 
 

@@ -88,3 +88,11 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 - Tests: `node tests/blind-bot.js --journey [--pc]` (title Start -> map -> s01, taps only the primary or else the first lit target -> stage-end card).
 - Weak / next: scenario numbering on the map counts lessons (s01 is node 4); no in-game coach in act-1 scenarios (hints flag unused); journey scenarios are
   not resumable mid-game; the act-title unlocks are listed as rewards only.
+
+## M4 (6 Dec 2026): feel and polish
+- Art: cast portraits `media/pt-<cast id>.webp` (Met CC0 paintings), story backdrops `bg-scene` (scene), `bg-twist` (twist card, lose card), `bg-start` (start card, journey map), `bg-result` (stage-end win) from NGA CC0 landscapes; `journey.js portrait()` draws the picture (initials only as fallback; cast id from who, name or chapter opponent). 41 animal slots re-pictured with the owner's Shipwreck Isle beasts (games-src/rc/art), wildmark fox plates and hollowbough animal folk (assets.json, ART-MAP.md, THIRD-PARTY.md). Still weak: elephants (tapir), tortoises/pond turtles (shell, frog), some primates (animal folk), 486/477/493 reptiles: no matching art in the repo.
+- Journey labels: map discs show scenario numbers (s01 = 1) and lessons as L1-L10; GXSE start/result cards and the chapter sheet say 'Scenario N' / 'Lesson N', 'Next scenario', 'Journey map' (journey.js relabel/labelMap/wrapGXSE; shell untouched).
+- `src/fx.js` (WHFX, after journey.js): hand card ghost flies to the enclosure, new buildings drop and settle, action row FLIP (used card back to slot 1), appeal/conservation bars glide, break sweep over the map; off under WH_TURBO, webdriver, reduced motion. `body.wh-nohand` collapses the empty hand strip on phone so the map grows.
+- Speed in Menu: Tap (default) / Slow 2.2 s / Normal / Fast / Instant (play.js runAI). Sounds: WHSFX per event, mute in Menu (unchanged).
+- wh-jstage: setup reaches the stage-end card (7 buildings, keep resolved, intro tapped); checks: save + Next scenario opens the next chapter; mutants 5/5.
+- Next: PC journey map column is narrow (shared kit); journey strip says 'scenario 1 of 55' (counts lessons); act-1 in-game coach.
