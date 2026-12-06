@@ -232,7 +232,7 @@ var WH = (function () {
   function sponsorLvl(p, sp) { return sp.lvl; }
 
   // ---------------------------------------------------------------- scoring
-  function vpOf(p) { return p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0) - 114; }
+  function vpOf(p) { return p.appeal + 2 * Math.min(p.cons, 10) + 3 * Math.max(p.cons - 10, 0) - (p.meet || 114); }   // p.meet: optional short-game finish line
 
   // ---------------------------------------------------------------- setup
   function newGame(o) {
@@ -256,6 +256,7 @@ var WH = (function () {
         slots: ['animals'].concat(shuffle(G, ['build', 'cards', 'assoc', 'sponsors'])), up: {}, upNext: {}, hand: [], zoo: [], spons: [], tuck: {}, partners: [], unis: [],
         wTotal: 1, wFree: 1, left: D.maps.filter(function (m) { return m.id === (maps[i] || o.map || 'A'); })[0].left.slice(), leftUsed: [false, false, false, false, false, false, false],
         supports: 0, supported: [], finals: [], mult: {}, venom: {}, constr: {}, repDone: {}, spTok: {}, waza: null, handLimit: 3, released: 0 };
+      if (o.meet) p.meet = o.meet;
       G.pl.push(p);
       var mi = M.info(p.map);
       if (mi.m.kiosk) { p.bld.push({ type: 'kiosk', cells: [mi.m.kiosk], occ: false, tok: 0, an: [], printed: true }); p.bld.push({ type: 'enc3', cells: mi.m.enc3.slice(), occ: false, tok: 0, an: [] }); }
@@ -332,7 +333,7 @@ var WH = (function () {
       var st = Math.max(0, slotOf(p, mv.a) + mv.x + strengthMods(p, mv.a));
       delete p.venom[mv.a]; delete p.constr[mv.a];
       var twice = !!p.mult[mv.a]; if (twice) { p.mult[mv.a]--; if (!p.mult[mv.a]) delete p.mult[mv.a]; }
-      log(G, s, 'uses ' + NAMES_ACT(mv.a) + ' at strength ' + st, mv.x ? mv.x + ' X-token(s)' : '');
+      log(G, s, 'uses ' + NAMES_ACT(mv.a) + ' at strength ' + st, mv.x ? mv.x + (mv.x > 1 ? ' X-tokens' : ' X-token') : '');
       var side = upg(p, mv.a) && !p.upNext[mv.a] ? 2 : 1;
       var list = [{ k: 'action', seat: s, a: mv.a, st: st, side: side }];
       if (twice) list.push({ k: 'action', seat: s, a: mv.a, st: st, side: side, again: true });

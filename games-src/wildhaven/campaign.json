@@ -442,20 +442,24 @@
    "intro": [
     {
      "who": "guide",
-     "text": "Every zoo starts with a fence. Let us build one."
+     "text": "Every zoo starts with a fence. A wombat is size 2, so pick a fence that fits."
+    },
+    {
+     "who": "rival",
+     "text": "Ribbon Day is coming. If my zoo out-draws yours, the town gives me your land."
     }
    ],
    "outro": [
     {
      "who": "guide",
-     "text": "An empty enclosure is a promise. Next, an animal."
+     "text": "A fence that fits and a wombat inside. That is a zoo, Director."
     }
    ],
    "opponent": {
     "name": "Juniper",
     "cast": "rival",
     "aiLevel": "easy",
-    "personality": "Patient, builds slowly."
+    "personality": "Ambitious and proud. Builds fast, plans late."
    },
    "goal": "Build an enclosure",
    "stars": [
@@ -467,32 +471,36 @@
   {
    "id": "c2",
    "act": 1,
-   "title": "First Arrival",
+   "title": "Bonus Hunter",
    "boss": false,
    "lesson": "l2",
    "intro": [
     {
      "who": "guide",
-     "text": "The wombat crate is here. Find it a home."
+     "text": "See the round badges on the map? Build over one and it pays you once."
+    },
+    {
+     "who": "rival",
+     "text": "I already grabbed two. Try to keep up."
     }
    ],
    "outro": [
     {
      "who": "guide",
-     "text": "Visitors are lining up. Appeal pays you at every break."
+     "text": "Badge covered, money in the till. Juniper pretends not to look."
     }
    ],
    "opponent": {
     "name": "Juniper",
     "cast": "rival",
     "aiLevel": "easy",
-    "personality": "Patient, builds slowly."
+    "personality": "Ambitious and proud. Builds fast, plans late."
    },
-   "goal": "Place an animal",
+   "goal": "Cover a bonus badge with a big enclosure",
    "stars": [
-    "Place an animal",
-    "Gain 4 appeal",
-    "Keep 10 money"
+    "Build an enclosure",
+    "Cover a bonus space",
+    "Build size 3"
    ]
   },
   {
@@ -504,20 +512,24 @@
    "intro": [
     {
      "who": "guide",
-     "text": "Now on your own: build and fill. Two animals by the end of the week."
+     "text": "Opening week. Build big enough, then fill it. Two animals before the week ends."
+    },
+    {
+     "who": "rival",
+     "text": "I open at noon. Fast beats perfect."
     }
    ],
    "outro": [
     {
      "who": "guide",
-     "text": "A real zoo at last. The association wants to meet you."
+     "text": "Two residents and a queue at the gate. A real zoo at last."
     }
    ],
    "opponent": {
     "name": "Juniper",
     "cast": "rival",
     "aiLevel": "easy",
-    "personality": "Patient, builds slowly."
+    "personality": "Ambitious and proud. Builds fast, plans late."
    },
    "goal": "2 animals in 8 turns",
    "stars": [
@@ -538,25 +550,21 @@
    "intro": [
     {
      "who": "guide",
-     "text": "Welcome to Wildhaven. Today you are the director, and the fence is still wet."
+     "text": "Welcome to Wildhaven, Director. The fence paint is still wet."
     },
     {
      "who": "pip",
-     "text": "I carry the planks. You pick the spots!"
-    },
-    {
-     "who": "guide",
-     "text": "Build enclosures on the map. Animals come next."
+     "text": "I carry the planks. You pick the spots, and bring animals to fill them!"
     }
    ],
    "outro": [
     {
      "who": "pip",
-     "text": "Ha! It looks like a zoo already."
+     "text": "Fences and animals. Now that looks like a zoo!"
     },
     {
      "who": "guide",
-     "text": "Fences first. Always."
+     "text": "Fences first, then residents. Always."
     }
    ],
    "opponent": {
@@ -574,35 +582,47 @@
      "sponsors",
      "build",
      "animals"
+    ],
+    "hand": [
+     {
+      "n": 2,
+      "maxCost": 9,
+      "maxSize": 2
+     }
     ]
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Build 7 buildings within 8 rounds",
-    "tpl": "Build {n} buildings within 8 rounds",
+    "text": "Build 5 buildings and welcome 2 animals within 10 rounds",
+    "tpl": "Build {n} buildings and welcome 2 animals within 10 rounds",
     "tests": [
      {
       "m": "builds",
       "op": ">=",
-      "v": 7
+      "v": 5
+     },
+     {
+      "m": "animals",
+      "op": ">=",
+      "v": 2
      }
     ],
-    "lim": 8,
+    "lim": 10,
     "tune": {
      "kind": "n",
      "i": 0,
-     "lo": 1,
-     "hi": 10
+     "lo": 3,
+     "hi": 7
     }
    },
    "hints": true,
    "stars": [
     {
-     "text": "Build 7 buildings",
-     "want": "Build 7 buildings within 8 rounds",
-     "how": "Build 7 buildings within 8 rounds",
+     "text": "Build 5 buildings and welcome 2 animals",
+     "want": "Build 5 buildings and welcome 2 animals within 10 rounds",
+     "how": "Build 5 buildings and welcome 2 animals within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -611,33 +631,33 @@
     },
     {
      "tpl": "Finish in {v} rounds or fewer",
-     "want": "Finish in 7 rounds or fewer",
-     "how": "Finish in 7 rounds or fewer",
+     "want": "Finish in 8 rounds or fewer",
+     "how": "Finish in 8 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
-      "v": 7
+      "v": 8
      },
      "tune": {
       "q": 0.5,
       "dir": "min"
      },
-     "text": "Finish in 7 rounds or fewer"
+     "text": "Finish in 8 rounds or fewer"
     },
     {
      "tpl": "Finish with {v}+ money",
-     "want": "Finish with 35+ money",
-     "how": "Finish with 35+ money",
+     "want": "Finish with 12+ money",
+     "how": "Finish with 12+ money",
      "test": {
       "m": "money",
       "op": ">=",
-      "v": 35
+      "v": 12
      },
      "tune": {
       "q": 0.3,
       "dir": "max"
      },
-     "text": "Finish with 35+ money"
+     "text": "Finish with 12+ money"
     }
    ],
    "easier": {
@@ -659,17 +679,17 @@
    ],
    "bal": {
     "n": 14,
-    "p": 0.714,
-    "p2": 0.5,
+    "p": 0.5,
+    "p2": 0.429,
     "p3": 0.214,
-    "dec": 18.7,
-    "decWin": 19.5,
-    "decLoss": 16.8,
-    "rounds": 7.5,
-    "minWin": 8,
-    "minLoss": 7.1,
-    "tries": 1.36,
-    "minutes": 10.6
+    "dec": 18.9,
+    "decWin": 19.1,
+    "decLoss": 18.7,
+    "rounds": 9.1,
+    "minWin": 7.9,
+    "minLoss": 7.9,
+    "tries": 2,
+    "minutes": 15.6
    },
    "s3metric": "money"
   },
