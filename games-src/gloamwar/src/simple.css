@@ -170,3 +170,5 @@ body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none
 /* a rival card shown in a battle: the type glyph frame, never a mismatched photo or cartoon */
 #rivcard .card.face .cart{background-image:none!important;display:grid;place-items:center;background-color:rgba(120,90,50,.18)}
 #rivcard .card.face .cart .cglyph{display:grid;transform:scale(2.4)}
+
+.sgoalc ul{margin:6px 0 4px;padding-left:20px}.sgoalc li{font-size:16px;line-height:1.3;color:var(--hudtx);margin:0 0 3px}.sgoalc li::marker{content:'\2605  ';color:var(--gold2)}.sgoalc .gp{color:var(--gold2);font-weight:700}.sgoalc .gt{opacity:.8}

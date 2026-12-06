@@ -290,7 +290,7 @@ function sBtn(o, i, pri) {
   var L = SIMPLE.label(o), nw = '';
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
   var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
-  var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
+  var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = o._sim || ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
   return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
 }
 SIMPLE.dock = function () {
@@ -314,6 +314,12 @@ SIMPLE.dock = function () {
     if (cur.lamp) { q = 'Lamp: turn your ' + DICE.word(SIMPLE.lampDie) + ' die into'; sub = 'Pick the face. Tap the lamp to keep the die.'; } else if (SIMPLE.lampSel) { q = 'Lamp: tap the die to change'; sub = 'Tap the lamp again to keep your dice.'; } }
   if ((G.pend && G.pend.h === 'battle') || P === 'round' || P === 'hunt') btns = '';
   var lg = innerWidth >= 1000 ? '<div class="slog"><h4>Last moves</h4>' + G.log.filter(function (l) { return l.k !== 'turn' && !/^Dice:/.test(l.x); }).slice(-3).reverse().map(function (l) { return '<p class="' + (l.s === 'G' ? 'g' : l.s === 'D' ? 'd' : '') + '">' + l.x + '</p>'; }).join('') + '</div>' : '';
+  if (lg && G.scn && G.scn.goal) {   // PC: the chapter goal card fills the dock under the moves (goal, live progress, star goals)
+    var gi = null; try { gi = window.TB && TB.goalInfo ? TB.goalInfo(G) : null; } catch (e) { }
+    var chd = (window.CAMPAIGN && CAMPAIGN.chapters || []).filter(function (c) { return c.id === G.scn.id; })[0];
+    lg = '<div class="slog sgoalc"><h4>' + (chd ? chd.title : 'This chapter') + '</h4><p>' + G.scn.goal.text + '</p>' + (gi && gi.parts.length ? '<p class="gp">' + gi.parts.join(' · ') + '</p>' : '')
+      + (chd && chd.stars ? '<ul>' + chd.stars.map(function (st) { return '<li>' + st.text + '</li>'; }).join('') + '</ul>' : '') + '<p class="gt">Turn ' + G.turn + (G.scn.lim ? ' of ' + G.scn.lim : '') + '</p></div>' + lg;
+  }
   el.innerHTML = '<div class="sql"><p class="sq">' + q + '</p>' + dice + '</div>' + tray + '<p class="ssub">' + sub + '</p><div class="sbtns">' + btns + '</div>' + lg;
   el.querySelectorAll('.stdie').forEach(function (d) { d.onclick = function () { if (d.getAttribute('data-lamp')) SIMPLE.lamp(); else if (d.getAttribute('data-f')) SIMPLE.pickDie(d.getAttribute('data-f')); }; d.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); d.click(); } }; });
   el.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+b.getAttribute('data-o')]); }; });
@@ -357,7 +363,7 @@ SIMPLE.scene = function () {
     var who = att ? sb.as : sb.ds, n = att ? sb.ua : sb.ud, e = att ? sb.ea : sb.ed, l = att ? sb.la : sb.ld;
     var hits = R && R.B ? (att ? R.B.takenA : R.B.takenD) : 0;
     return '<div class="sarmy ' + (who === 'D' ? 'd' : 'g') + '"><b class="swho">' + (who === UI.side ? 'You' : 'Rival') + ' · ' + (att ? 'attack' : 'defend') + '</b>'
-      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + (n + (l || 0)) + '<span class="slbl"> figures</span>' + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
+      + '<p class="sun">' + unitRow('regular', Math.max(0, n - e)) + (e ? unitRow('elite', e) : '') + (l ? unitRow('leader', Math.min(l, 3)) : '') + (hits ? Array(Math.min(hits, 6) + 1).join('x').split('').map(function (_, i) { return '<i class="uic plost" style="animation-delay:' + (700 + i * 220) + 'ms">' + ico('regular', '#7a1c10', 22) + '</i>'; }).join('') : '') + '</p><b class="snum">' + (n + (l || 0)) + '<span class="slbl"> standing</span>' + (hits ? '<em class="shit">−' + hits + '</em>' : '') + '</b></div>';
   };
   var dice = '';
   if (R && R.B) { var mk2 = function (o, cls) { o = o || {}; return (o.r || []).map(function (v) { var hit = v !== 1 && v >= (o.need || 5); return '<span class="sd ' + cls + (hit ? ' hit' : '') + '">' + v + '</span>'; }).join(''); };
@@ -369,7 +375,13 @@ SIMPLE.scene = function () {
   else if (R) res = '<p class="sres">Round ' + (R.B.round || sb.round) + ': you lose ' + ((meA ? R.B.takenA : R.B.takenD) || 0) + ', they lose ' + ((meA ? R.B.takenD : R.B.takenA) || 0) + '</p>';
   var cur = SIMPLE.cur, btns;
   if (R) btns = '<button type="button" class="sbtn pri" data-act="cont" data-primary="1"><b>Continue</b><span class="sml">' + (B ? 'next step of the battle' : 'back to the map') + '</span></button>';
-  else if (cur && cur.opts && cur.scene) btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
+  else if (cur && cur.opts && cur.scene) {
+    if (G.pend && G.pend.h === 'battle' && window.ADV && !cur._odds) {   // the lit battle choice is the one with the best odds (fewest losses on a tie); Retreat is never lit
+      cur._odds = 1; cur.opts.forEach(function (o) { o._p = -1; o._l = 0; if (['cont', 'stand', 'field', 'walls', 'bcard'].indexOf(o.m.t) >= 0) { try { var r = ADV.sim(o.m, 16); if (r) { o._p = r.p; o._l = r.lost || 0; o._sim = r; } } catch (e) { } } });
+      cur.opts.sort(function (a, b) { return (b._p - a._p) || (a._l - b._l); });
+    }
+    btns = sBtn(cur.opts[0], 0, true) + '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>';
+  }
   else btns = '<button type="button" class="sbtn pri" data-act="go" data-primary="1"><b>Continue</b><span class="sml">the battle goes on</span></button>';
   el.innerHTML = '<div class="sbox"><h3>Battle at ' + rn(sb.to) + (sb.siege ? ' · siege' : '') + '</h3><div class="sfield">' + side(meA) + '<b class="svs">vs</b>' + side(!meA) + '</div>' + dice + res + '<div class="sbtns">' + btns + '</div></div>';
   el.classList.add('on');
