@@ -144,7 +144,8 @@ var WHP = (function () {
       else P.sub2 = U.picks.length + ' of ' + need + ' picked';
     };
     P.why = t.why || '';
-    if (undo && k !== 'turn' && !isAI(t.seat)) P.alt.push({ label: 'Back', fn: function () { var a = undo.a; G = undo.G; undo = null; U = { act: a, mapWhole: U.mapWhole }; sfx('tap'); save(); render(); } });
+    if (undo && k !== 'turn' && !isAI(t.seat)) P.undoFn = function () { var a = undo.a; G = undo.G; undo = null; U = { act: a, mapWhole: U.mapWhole }; sfx('tap'); save(); render(); };
+    if (undo && k !== 'turn' && !isAI(t.seat) && !narrow()) P.alt.push({ label: 'Back', fn: function () { var a = undo.a; G = undo.G; undo = null; U = { act: a, mapWhole: U.mapWhole }; sfx('tap'); save(); render(); } });
     if (k === 'keep') {
       P.step = 0; P.kept = t.kept || [];
       var left = (t.n || 4) - P.kept.length, km = by(function (m) { return m.t === 'keep'; });
@@ -282,6 +283,8 @@ var WHP = (function () {
     if (!c && A0.parentNode !== bot) { bot.appendChild(A0); bot.appendChild(H0); }
     var ph = phase(c, needHand); document.body.setAttribute('data-ph', ph);
     document.body.classList.toggle('wh-keepsug', !!P.only);
+    var lc = window.WHL && WHL.cur && WHL.cur(); document.body.classList.toggle('wh-early', !!(opts.lesson && lc && /^l[1-3]$/.test(lc.id)));   // lessons 1-3: only what they teach
+    document.body.classList.toggle('wh-keepstep', !!(top() && top().k === 'keep' && !aiWait));
     var M = $('#wh-map'); M.innerHTML = ''; var ms = aiWait && aiWait.seat !== H ? aiWait.seat : H; M.appendChild(WHR.map(G, ms, P)); document.body.classList.toggle('wh-rivview', ms !== H); if (ms !== H) { var rl = el('div', 'wh-rivlab', seatName(ms) + "'s zoo"); M.appendChild(rl); }
     var A = $('#wh-acts'); A.innerHTML = ''; A.appendChild(WHR.acts(G, H, Object.assign({}, P, { dock: c })));
     var Hd = $('#wh-hand'); Hd.innerHTML = '';
@@ -295,9 +298,9 @@ var WHP = (function () {
     var R = $('#wh-rail'); R.innerHTML = ''; R.appendChild(WHR.rail(P));
     var pr = $('#wh-prompt'); pr.innerHTML = '';
     if (c && ph !== 'act' && ph !== 'ai' && lastAct && top() && top().k !== 'turn' && top().seat === H) {   // chip: the action in use (the other action cards are hidden)
-      var chip = el('span', 'wh-ctxa'), ai2 = WHART.url && WHART.url({ animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' }[lastAct.a]);
+      var chip = el(P.undoFn ? 'button' : 'span', 'wh-ctxa' + (P.undoFn ? ' wh-undo' : '')), ai2 = WHART.url && WHART.url({ animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' }[lastAct.a]);
       if (ai2) { var ci = el('img'); ci.src = ai2; ci.alt = ''; chip.appendChild(ci); }
-      chip.appendChild(el('span', '', WHR.actName(lastAct.a) + ' ' + lastAct.n)); pr.appendChild(chip);
+      chip.appendChild(el('span', '', WHR.actName(lastAct.a) + ' ' + lastAct.n)); if (P.undoFn) { chip.type = 'button'; chip.onclick = P.undoFn; chip.setAttribute('aria-label', 'Back: pick another action'); chip.appendChild(el('span', 'wh-undox', 'Back')); } pr.appendChild(chip);
     }
     pr.appendChild(el('b', 'wh-pline', (P.prompt || '') + (P.sub2 ? ' (' + P.sub2 + ')' : '')));
     var cancel = c && (U.bld || U.card || (U.handOpen && ph === 'hand' && !needHand)) ? function () { if (U.handOpen && !U.bld && !U.card) U.handOpen = false; U.bld = null; U.card = null; U.mv = null; sfx('tap'); render(); } : null;
@@ -385,7 +388,10 @@ var WHP = (function () {
     if (key !== mapPan.key) { mapPan.key = key; mapPan.x = null; }
     var cx = f[0] + f[2] / 2;
     if (lit.length) { var a = 1e9, b = -1e9; lit.forEach(function (e) { try { var bb = e.getBBox(); a = Math.min(a, bb.x); b = Math.max(b, bb.x + bb.width); } catch (x) { } }); if (b > a) cx = (a + b) / 2; }
-    if (lit.length && b - a > vw) { s.setAttribute('viewBox', f.join(' ')); return; }   // targets wider than the zoomed view: show the whole map so every glowing hex is on screen
+    if (lit.length && b - a > vw) {   // targets wider than the zoomed view: stay zoomed (big hexes) on the densest band of targets; drag or the whole-map button shows the rest
+      var xs = lit.map(function (e) { try { var bb = e.getBBox(); return bb.x + bb.width / 2; } catch (x) { return cx; } }).sort(function (p, q) { return p - q; }), best = 0;
+      xs.forEach(function (x) { var n = xs.filter(function (y) { return y >= x && y <= x + vw * 0.8; }).length; if (n > best) { best = n; cx = x + vw * 0.4; } });
+    }
     var x0 = mapPan.x != null ? mapPan.x : cx - vw / 2;
     x0 = Math.max(f[0], Math.min(f[0] + f[2] - vw, x0)); mapPan.x0 = x0; mapPan.vw = vw; mapPan.f = f;
     s.setAttribute('viewBox', x0.toFixed(1) + ' ' + f[1] + ' ' + vw.toFixed(1) + ' ' + f[3]);
@@ -723,6 +729,7 @@ var WHP = (function () {
     if (booted) return; booted = true;
     try { GX.init({ key: 'wh' }); } catch (e) { }
     document.addEventListener('click', onClick);
+    document.addEventListener('wheel', function (e) { var r = e.target.closest && e.target.closest('.wh-handrow'); if (!r || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || r.scrollWidth <= r.clientWidth + 2) return; r.scrollLeft += e.deltaY; e.preventDefault(); }, { passive: false });   // PC: the mouse wheel scrolls card rows sideways
     var rz = null; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 120); });
     if (!(window.GXS && GXS.on)) title();
   }

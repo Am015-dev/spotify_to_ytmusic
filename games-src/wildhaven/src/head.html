@@ -551,8 +551,8 @@ body.wh-motion .wh-visitor{transition:none}
   #wh-hand .wh-handrow{align-items:stretch}
   .wh-alock{top:auto;bottom:6px;left:50%;right:auto;transform:translateX(-50%);width:34px;height:34px;padding:0;border-radius:50%}
   .wh-alock .wh-ic{width:20px;height:20px;flex-basis:20px}
-  :root{--cardh:120px;--cardw:106px}
-  .gx-dock,body.wh-many .gx-dock{padding-bottom:max(6px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 14px))}
+  :root{--cardh:108px;--cardw:100px}
+  .gx-dock,body.wh-many .gx-dock{padding-bottom:max(6px,calc(var(--sab,env(safe-area-inset-bottom,0px)) - 8px))}
   body[data-ph="pick"] #wh-prompt .wh-psub,body[data-ph="place"] #wh-prompt .wh-psub{flex:1 1 auto}
   body[data-ph="hand"] #wh-prompt .wh-prev{display:none}
   body[data-ph="act"]:has(#wh-go:not(:disabled)) #wh-prompt{display:none}
@@ -641,4 +641,7 @@ body.wh-rivview #wh-map{box-shadow:inset 0 0 0 4px #b5442f,inset 0 0 40px rgba(0
 .wh-brkt{margin:12px 0 0;font-size:14px;opacity:.75}
 @keyframes whbrkin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.wh-brkcard{animation:none}}
+button.wh-ctxa{border:0;cursor:pointer;font:inherit}.wh-undox{margin-left:6px;padding:1px 7px;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:800}
+@media (min-width:720px){body.wh-keepstep:not(.wh-narrow) #wh-acts,body.wh-keepstep:not(.wh-narrow) #wh-disp{display:none}
+  body.wh-early:not(.wh-narrow) #wh-disp,body.wh-early:not(.wh-narrow) .wh-tracks,body.wh-early:not(.wh-narrow) .wh-opp{display:none}}
 </style></head>
