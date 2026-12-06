@@ -47,7 +47,7 @@
     setup: function () { WHL.play('l1'); },
     checks: [{ kind: 'fn', name: 'goal banner with step bar, one ring', fn: function () { var b = document.querySelector('#wh-lgoal'); return (b && b.querySelectorAll('.wh-lgbar i').length === 3 && b.querySelector('.wh-lgbar').getAttribute('aria-label') === 'Step 1 of ' + WHL.cur().steps.length && document.querySelectorAll('.wh-coach-t').length === 1) || 'banner ' + !!b; } },
       { kind: 'play', name: 'two steps = two cheers, bar advances', snap: function () { return { c: WHL.cheers() }; },
-        steps: [{ sel: '[data-act="build"]', after: 200 }, { sel: '#wh-go', after: 300 }],
+        steps: [{ sel: '[data-act="build"]', after: 300 }, { sel: sc('[data-bld="enc3"]'), after: 300 }],
         idle: function () { return top(G).k === 'build'; },
         verify: function (b) { var on = ((document.querySelector('#wh-lgoal .wh-lgbar') || {}).getAttribute || function () { return ''; }).call(document.querySelector('#wh-lgoal .wh-lgbar'), 'aria-label'); return (WHL.cheers() === b.c + 2 && on === 'Step 3 of ' + WHL.cur().steps.length && !!document.querySelector('#wh-cheer[data-n]')) || 'cheers ' + b.c + ' -> ' + WHL.cheers() + ' bar ' + on; } }],
     mut: [{ name: 'no cheer', js: 'WHL.cheers=function(){return 0}' }] });
