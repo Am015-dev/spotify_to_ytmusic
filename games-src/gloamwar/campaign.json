@@ -3277,7 +3277,7 @@
   {
    "id": "c17",
    "act": 2,
-   "title": "White Walls",
+   "title": "Golden Walls",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -3293,7 +3293,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold the Citadel and the Crossing. And stop calling it your city."
+     "text": "Hold Chrysopolis and Porthmos. And stop calling it your city."
     }
    ],
    "outro": [
@@ -3431,8 +3431,8 @@
     "games": 20,
     "moves": 140
    },
-   "brief": "The Chrysopolis has never fallen. Leon's grandfather held it with the Relic on his head, and the story is carved over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the relic opened. Kosmas says no. Hold the Chrysopolis and Porthmos until the end of turn 16.",
-   "sum": "The Chrysopolis held without the Relic, though Leon wanted it opened.",
+   "brief": "Chrysopolis has never fallen. Leon's grandfather held it with the Relic round his neck, and the story is set in gold mosaic over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the Relic opened. Kosmas says no. Hold Chrysopolis and Porthmos.",
+   "sum": "Chrysopolis held without the Relic, though Leon wanted it opened.",
    "bg": "citadel",
    "why": "Leon's city is the Night Court's first real target.",
    "stage": {
@@ -3470,11 +3470,11 @@
    "outro": [
     {
      "who": "kestrel",
-     "text": "The pass is ours. The ice in it has faces, Leon. Hundreds of them."
+     "text": "The pass is ours. The glass in it has faces, Leon. Hundreds of them."
     },
     {
      "who": "darian",
-     "text": "That is the army my grandfather stopped. With the Relic. It saved the Citadel."
+     "text": "That is the army my grandfather stopped. With the Relic. It saved the City."
     },
     {
      "who": "kestrel",
@@ -3569,8 +3569,8 @@
     "games": 20,
     "moves": 99
    },
-   "brief": "Phasma Pass is a cut in the mountains, the only road south wide enough for an army. Forty winters ago a whole Night Court host froze solid in it, and the ice never fully melted. Zoe has seen the pass emptied for a supply run. Take Phasma Pass by the end of turn 14.",
-   "sum": "Zoe took Phasma Pass and saw the frozen army in its ice.",
+   "brief": "Phasma Pass is a cut in the mountains, the only road through the frontier wide enough for an army. Forty winters ago a whole Night Court host burned in it, and the rock ran into black glass. Zoe has seen the pass emptied for a supply run. Take Phasma Pass.",
+   "sum": "Zoe took Phasma Pass and saw the burned army in its black glass.",
    "bg": "pass",
    "why": "The pass was emptied for a supply run.",
    "stage": {
@@ -3606,21 +3606,21 @@
    "intro": [
     {
      "who": "voice",
-     "text": "His Majesty notes that the Golden City has taken our pass. Again."
+     "text": "His Majesty notes that the Empire has taken our pass. Again."
     },
     {
      "who": "marshal",
-     "text": "Hold Phasma Pass. I lost my brothers in that ice. I won't lose it twice."
+     "text": "Hold Phasma Pass. I lost my brothers in that glass. I won't lose it twice."
     }
    ],
    "outro": [
     {
      "who": "voice",
-     "text": "The pass is still ours. His Majesty sends his thanks, Marshal, and a blanket."
+     "text": "The pass is still ours. His Majesty sends his thanks, Marshal, and a lamp."
     },
     {
      "who": "marshal",
-     "text": "I don't need a blanket. I've worn this armour since the ice. It keeps me cold enough to remember."
+     "text": "I don't want a lamp. I've sat in the dark since the pass. It keeps me angry enough to remember."
     },
     {
      "who": "voice",
@@ -3718,10 +3718,10 @@
     "games": 20,
     "moves": 110
    },
-   "brief": "Playing the Night Court. The Voice of the Throne speaks for the Unlit King, word for word, and never raises his voice. The Wraith-Marshal walked out of the frozen pass forty winters ago. Nobody else did. The Empire League wants it back. Hold Phasma Pass until the end of turn 11.",
-   "sum": "Playing the Night Court, the Marshal held the pass where his brothers froze.",
+   "brief": "Playing the Night Court. The Voice of the Throne speaks for the Unlit King, word for word, and never raises his voice. The Wraith-Marshal walked out of the burning pass forty winters ago. Nobody else did. The Empire wants it back. Hold Phasma Pass.",
+   "sum": "Playing the Night Court, the Marshal held the pass where his brothers burned.",
    "bg": "pass",
-   "why": "The Marshal walked out of that ice forty winters ago.",
+   "why": "The Marshal walked out of that fire forty winters ago.",
    "stage": {
     "lan": "ravenreach",
     "cam": "wraithpass",
@@ -3764,7 +3764,7 @@
     },
     {
      "who": "hobb",
-     "text": "Wild garlic. Twenty-three candles, Strategos. We should go."
+     "text": "Wild garlic. Twenty-three candles left, Strategos. We should go before they want fourths."
     }
    ],
    "opponent": {
@@ -3848,7 +3848,7 @@
     "games": 20,
     "moves": 35
    },
-   "brief": "The Thrakans graze the plains between the Golden City and the Pyrgion. Hierax has offered them brass ploughs that never tire. Leon has offered them glory, which they already have plenty of. Nikon has offered them a stew. Bring the Thrakans to war by the end of turn 5.",
+   "brief": "The Thrakan horsemen graze the plains between the Golden City and Pyrgion. Hierax has offered them bronze ploughs that never tire. Leon has offered them glory, which they already have plenty of. Nikon has offered them a stew. Bring the Thrakans to war.",
    "sum": "Nikon's stew, not Leon's speech, brought the Thrakans into the war.",
    "bg": "plains",
    "why": "The Thrakans ride for whoever feeds them best.",
@@ -3877,25 +3877,25 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Hierax is sending brass soldiers at the Diavata. They walk straight through the river."
+     "text": "Hierax is sending bronze soldiers at the Diavata. They walk straight through the river."
     },
     {
      "who": "darian",
-     "text": "Hold the Fords and Aspida. Brass rusts. Make it stand in the water."
+     "text": "Hold the Diavata and Aspida. Bronze goes green. Make it stand in the water."
     }
    ],
    "outro": [
     {
      "who": "sylwen",
-     "text": "The river ran orange with rust. We held. They don't scream, you know. It's worse."
+     "text": "The river ran green with them. We held. They don't scream, you know. It's worse."
     },
     {
      "who": "brokk",
-     "text": "I took one apart. No heart, no stomach, a key in the back. Good brass, though."
+     "text": "I took one apart. No heart, no stomach, a key in the back. Good bronze, though."
     },
     {
      "who": "darian",
-     "text": "Hierax doesn't need the Relic's cold. Why does he want it?"
+     "text": "Hierax doesn't need the Relic's fire. Why does he want it?"
     }
    ],
    "opponent": {
@@ -4005,10 +4005,10 @@
     "games": 20,
     "moves": 100
    },
-   "brief": "Hierax the Lamp Hierophant builds soldiers that never eat, never sleep and never feel cold. He sends them into the Diavata to see how they do in deep water. If the Fords fall, Aspida is next and the plains are open. Hold the Diavata and Aspida until the end of turn 16.",
-   "sum": "The Diavata held against Hierax's brass soldiers, who never eat or feel cold.",
+   "brief": "Hierax, Hierophant of the Dark Lamp, builds soldiers of bronze that never eat, never sleep and need no light. He sends them into the Diavata to see how they do in deep water. If the fords fall, Aspida is next and the plains are open. Hold the Diavata and Aspida.",
+   "sum": "The Diavata held against Hierax's bronze soldiers, who never eat or need light.",
    "bg": "plains",
-   "why": "Hierax tests his brass soldiers on the river crossing.",
+   "why": "Hierax tests his bronze soldiers on the river crossing.",
    "stage": {
     "lan": "larkridge",
     "cam": "fords",
@@ -4022,7 +4022,7 @@
   {
    "id": "c22",
    "act": 2,
-   "title": "Brass Hills Muster",
+   "title": "Bronze Muster",
    "boss": false,
    "theatre": "Dark Lamp Cult",
    "regions": [
@@ -4034,11 +4034,11 @@
    "intro": [
     {
      "who": "vael",
-     "text": "My brass soldiers are ready. Six hundred, and not one of them wants supper."
+     "text": "My bronze soldiers are ready. Six hundred, and not one of them wants supper."
     },
     {
      "who": "vael",
-     "text": "The Fords or Agrinia. Bring me one. Agrinia has copper under the barley."
+     "text": "The Diavata or Agrinia. Bring me one. Agrinia has copper under the barley."
     }
    ],
    "outro": [
@@ -4048,11 +4048,11 @@
     },
     {
      "who": "vael",
-     "text": "The Unlit King wants the Relic to warm his people. I want it to cool everyone else's."
+     "text": "The Unlit King wants the Relic to light his people. I want it to put out everyone else's."
     },
     {
      "who": "vael",
-     "text": "He'll pay for brass either way. So will the north. Brass needs no supper, and no side."
+     "text": "He'll pay for bronze either way. So will the Empire. Bronze needs no supper, and no side."
     }
    ],
    "opponent": {
@@ -4142,8 +4142,8 @@
     "games": 20,
     "moves": 138
    },
-   "brief": "Playing the Night Court's ally. Hierax the Lamp Hierophant sells to the Unlit King, but he has his own sums. A colder world is a world where only brass works, and the man with the key to the brass decides everything. Take the Diavata or Agrinia by the end of turn 16.",
-   "sum": "Playing the Night Court, Hierax took the plains and admitted he wants the whole world cold.",
+   "brief": "Playing the Night Court's ally. Hierax of the Dark Lamp sells to the Unlit King, but he has his own sums. A darker world is a world where only bronze can march, and the man with the key to the bronze decides everything. Take the Diavata or Agrinia.",
+   "sum": "Playing the Night Court, Hierax took the plains and admitted he wants every lamp put out.",
    "bg": "brass",
    "why": "Hierax wants the plains for his foundries.",
    "stage": {
@@ -4179,25 +4179,25 @@
    "intro": [
     {
      "who": "hobb",
-     "text": "The brass towns feed Hierax's tower. Copper in, soldiers out."
+     "text": "The foundry towns feed Hierax's tower. Copper in, soldiers out."
     },
     {
      "who": "kestrel",
-     "text": "Take one. Starve him. Melankos's closer, Skotia's emptier. Pick fast."
+     "text": "Take one. Starve him. Melankos is closer, Skotia's emptier. Pick fast."
     }
    ],
    "outro": [
     {
      "who": "hobb",
-     "text": "One brass town down. The foundry went cold an hour after we took it."
+     "text": "One foundry town down. The furnace there went cold an hour after we took it."
     },
     {
      "who": "kestrel",
-     "text": "The workers were Anatol. Hierax paid them in coal. Nobody here pays in anything else now."
+     "text": "The workers were Anatol. Hierax paid them in lamp oil. Nobody here pays in anything else now."
     },
     {
      "who": "pell",
-     "text": "Coal again. Everybody wants to be warm. Isn't that what the war is about?"
+     "text": "Oil again. Everybody wants a light in the window. Isn't that what the war is about?"
     }
    ],
    "opponent": {
@@ -4293,10 +4293,10 @@
     "games": 20,
     "moves": 164
    },
-   "brief": "Melankos and Skotia are foundry towns that ring all night. Every soldier Hierax sends at the Diavata was poured in one of them. The Thrakans will ride for the foundries if the Empire League goes first. Take Melankos or Skotia by the end of turn 16.",
-   "sum": "The Empire League took a brass foundry town; Hierax's workers were paid in coal.",
+   "brief": "Melankos and Skotia are foundry towns past Psithyra that ring all night. Every soldier Hierax sends at the Diavata was poured in one of them. The Thrakans will ride for the foundries if the Empire goes first. Take Melankos or Skotia.",
+   "sum": "The Empire took a foundry town; Hierax's workers were paid in lamp oil.",
    "bg": "brass",
-   "why": "The brass towns feed the Pyrgion.",
+   "why": "The foundry towns feed Pyrgion.",
    "stage": {
     "lan": "willowholt",
     "foe": [
@@ -4328,11 +4328,11 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "The gate is close now. Two regions, then the Furnace Road begins."
+     "text": "The gate is close now. Mavropyle, then the Unlit Road begins."
     },
     {
      "who": "pell",
-     "text": "And then what? Walk up a mountain that's meant to be on fire?"
+     "text": "And then what? Walk up to a furnace that's meant to be on fire?"
     }
    ],
    "outro": [
@@ -4444,10 +4444,10 @@
     "games": 20,
     "moves": 57
    },
-   "brief": "Past Phasma Pass the Furnace Road starts at the black gate and climbs five steps to the mouth of the Furnace. No army can follow the Company up there. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the relic onto the Furnace Road by the end of turn 16.",
-   "sum": "The Company reached the Furnace Road at the black gate with nineteen candles left.",
+   "brief": "Past Phasma Pass the Furnace Road reaches Mavropyle, the black gate of the old capital, and becomes the Unlit Road: five steps up dead streets to the Furnace doors. No army can follow. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the Relic onto the Unlit Road.",
+   "sum": "The Embassy reached the Unlit Road at Mavropyle with nineteen candles left.",
    "bg": "road",
-   "why": "The gate is two regions away; the relic must reach the Furnace Road.",
+   "why": "The gate is close; the Relic must reach the Unlit Road.",
    "echo": [
     {
      "f": "hands",
@@ -4504,15 +4504,15 @@
    "outro": [
     {
      "who": "voice",
-     "text": "Your Lord Kalas had the Relic forged to win one battle. It drank our Furnace to do it."
+     "text": "Your Lord Kalas had our Furnace emptied into a box to win one battle."
     },
     {
      "who": "voice",
-     "text": "Your lamplighter carried it up. Ask him. Forty winters we've waited for the thief to come back."
+     "text": "Your lamplighter carried it out. Ask him. Forty winters we've waited for the thief to come back."
     },
     {
      "who": "pell",
-     "text": "Kosmas? Kosmas, say he's lying. Kosmas. Say something."
+     "text": "Kosmas? Kosmas, say he's lying. You lit lamps. You never stole anything. Say something."
     }
    ],
    "opponent": {
@@ -4591,8 +4591,8 @@
     "games": 20,
     "moves": 21
    },
-   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Furnace Road alone and speaks to the Company in a courteous, carrying voice. He tells them who made the Relic, and whose summer it drank. The bearers listen. The cold gets in. Push the corruption to 7 by the end of turn 3.",
-   "sum": "The Voice told the bearers the truth: the north made the Relic, and Kosmas carried it up the Furnace.",
+   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Unlit Road alone and speaks to the Embassy in a courteous, carrying voice. He tells them who made the Relic, and whose fire burns inside it. The bearers listen. The cold gets in. Break the bearers with the truth.",
+   "sum": "The Voice told the bearers the truth: the Empire took the Relic's fire from the Furnace, and Kosmas carried it.",
    "bg": "road",
    "why": "The Voice tells the bearers the truth, and the truth is cold.",
    "echo": [
@@ -4654,15 +4654,15 @@
    "outro": [
     {
      "who": "orrin",
-     "text": "I was eleven. Lord Kalas paid me a silver penny to carry a cold box up a hot mountain."
+     "text": "I was eleven. Lord Kalas paid me a silver coin to carry an empty box into a hot furnace."
     },
     {
      "who": "pell",
-     "text": "And you never asked what was in it?"
+     "text": "And carry it out full? You never asked what was in it?"
     },
     {
      "who": "orrin",
-     "text": "I asked. He said summer. He never said whose. I've been warm for forty years on it."
+     "text": "I asked. He said holy fire. He never said whose. I've been warm for forty years on it."
     }
    ],
    "opponent": {
@@ -4769,10 +4769,10 @@
     "games": 20,
     "moves": 104
    },
-   "brief": "The Voice told the bearers the north made the Relic. Nikon has not spoken since. The Company sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Oxala to take the harbour from under them. Hold Halmyra and Kerostasi until the end of turn 14. Nobody leaves until the old man finishes.",
-   "sum": "At Kerostasi Kosmas admitted he carried the Relic into the Furnace as a boy, for Leon's grandfather.",
+   "brief": "The Voice told the bearers the Empire stole the Furnace's fire. Nikon has not spoken since. The Embassy sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Oxala to take the harbour from under them. Nobody leaves until the old man finishes. Hold Halmyra and Kerostasi.",
+   "sum": "At Kerostasi Kosmas admitted he carried the fire out of the Furnace as a boy, for Leon's grandfather.",
    "bg": "coast",
-   "why": "The Company will not move until Kosmas explains.",
+   "why": "The Embassy will not move until Kosmas explains.",
    "stage": {
     "lan": "yarrowdale",
     "cam": "brinemouth",
@@ -4802,17 +4802,17 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold the Crossing and the Citadel. And maybe don't answer him, Leon."
+     "text": "Hold Porthmos and the City. And maybe don't answer him, Leon."
     }
    ],
    "outro": [
     {
      "who": "marshal",
-     "text": "Your grandfather stood on that wall with a relic on and my brothers turned to ice."
+     "text": "Your grandfather stood on that wall with the Relic open, and my brothers burned to glass."
     },
     {
      "who": "darian",
-     "text": "He saved this city. That's what the gate says. That's what I was taught."
+     "text": "He saved this city. That's what the mosaic says. That's what I was taught."
     },
     {
      "who": "marshal",
@@ -4919,8 +4919,8 @@
     "games": 20,
     "moves": 142
    },
-   "brief": "The Wraith-Marshal has brought eight banners to Latomia and sent one message: a Kalas for a Kalas. Leon has read his grandfather's story over the gate every day of his life. Tonight he read it again and it said something different. Hold Porthmos and the Chrysopolis until the end of turn 16.",
-   "sum": "The Marshal besieged the Citadel for a Kalas; Leon began to doubt the story over his gate.",
+   "brief": "The Wraith-Marshal has brought eight banners to Latomia and sent one message: a Kalas for a Kalas. Leon has looked up at his grandfather's mosaic every day of his life. Tonight he looked again and it showed something different. Hold Porthmos and Chrysopolis.",
+   "sum": "The Marshal besieged Chrysopolis for a Kalas; Leon began to doubt the mosaic over his gate.",
    "bg": "citadel",
    "why": "The Marshal wants a Kalas; Leon learns why.",
    "stage": {
@@ -4965,7 +4965,7 @@
     },
     {
      "who": "vael",
-     "text": "The north has ordered none. Yet. They will, once the Citadel's walls start to crack."
+     "text": "The Empire has ordered none. Yet. They will, once the City's walls start to crack."
     }
    ],
    "opponent": {
@@ -5045,8 +5045,8 @@
     "games": 20,
     "moves": 67
    },
-   "brief": "Playing the Night Court's ally. The Lamp Hierophant has worked out that the Empire League is busy at the Citadel. Agrinia holds the harvest feast every year whatever happens, and its cellars are full of copper. Hierax wants both, the copper more. Take Agrinia by the end of turn 9.",
-   "sum": "Playing the Night Court, Hierax took Agrinia's copper and planned to sell brass to both sides.",
+   "brief": "Playing the Night Court's ally. Hierax has worked out that the Empire is busy at Chrysopolis. Agrinia holds its saint's-day feast every year whatever happens, and its cellars are full of copper. Hierax wants both, the copper more. Take Agrinia.",
+   "sum": "Playing the Night Court, Hierax took Agrinia's copper and planned to sell bronze to both sides.",
    "bg": "brass",
    "why": "Hierax wants Agrinia's copper and its feast hall.",
    "stage": {
@@ -5094,7 +5094,7 @@
     },
     {
      "who": "kestrel",
-     "text": "The refugees are a mile long on the south road. Burned farms, all of them."
+     "text": "The refugees are a mile long on the coast road. Burned farms, all of them."
     },
     {
      "who": "hobb",
@@ -5188,8 +5188,8 @@
     "games": 20,
     "moves": 49
    },
-   "brief": "The Company hides in a burned farm near Dadion with Nyssa's hounds working the next field. The farm's family fled south days ago, joining a road full of people with carts and nowhere warm to go. Nikon has not touched the relic since Kerostasi. Keep the corruption below 6 until the end of turn 5.",
-   "sum": "The Company hid from Nyssa at Dadion while refugees filled the roads.",
+   "brief": "The Embassy hides in a burned farm near Dadion with Nyssa's hounds working the next field. The farm's family fled days ago, joining a road full of people with carts and nowhere warm to go. Nikon has not touched the Relic since Kerostasi. Keep the frost off the bearers till morning.",
+   "sum": "The Embassy hid from Nyssa at Dadion while refugees filled the roads.",
    "bg": "plains",
    "why": "Nyssa is back and closer than ever.",
    "stage": {
@@ -5225,25 +5225,25 @@
    "intro": [
     {
      "who": "darian",
-     "text": "Hierax throws everything at Aspida. Brass and paid men both."
+     "text": "Hierax throws everything at Aspida. Bronze and paid men both."
     },
     {
      "who": "sylwen",
-     "text": "Hold it and Agrinia. Just hold. Then talk, Strategos. You've a face like a speech."
+     "text": "Hold it and Agrinia. Just hold. Then talk, Strategos. You've a face like a sermon."
     }
    ],
    "outro": [
     {
      "who": "darian",
-     "text": "The keep stands. Hierax is short of brass. Now listen to me."
+     "text": "The fort stands. Hierax is short of bronze. Now listen to me."
     },
     {
      "who": "darian",
-     "text": "When this is done, the Furnace melts the Relic and the south gets warm. The north gets weaker."
+     "text": "When this is done, the Furnace takes the fire back and their lamps light. The Empire gets weaker."
     },
     {
      "who": "darian",
-     "text": "Keep it. Not to wear. To have on the wall, so nobody tries again. I'm asking."
+     "text": "Keep it. Not to open. To have on the wall, so nobody tries again. I'm asking."
     }
    ],
    "opponent": {
@@ -5389,8 +5389,8 @@
     "games": 20,
     "moves": 102
    },
-   "brief": "Hierax's brass soldiers walk on Aspida and Agrinia with paid Night Court companies behind them. Leon holds the line and doesn't sleep. He has stopped asking for the relic to be opened. Now he wants something else, for after. Hold Aspida and Agrinia until the end of turn 16.",
-   "sum": "Aspida held; Leon asked to keep the Relic for the Citadel instead of melting it.",
+   "brief": "Hierax's bronze soldiers walk on Aspida and Agrinia with paid Night Court companies behind them. Leon holds the line and doesn't sleep. He has stopped asking for the Relic to be opened. Now he wants something else, for after the war. Hold Aspida and Agrinia.",
+   "sum": "Aspida held; Leon asked to keep the Relic for the City instead of unmaking it.",
    "bg": "plains",
    "why": "Hierax throws everything at Aspida.",
    "stage": {
@@ -5416,7 +5416,7 @@
    "intro": [
     {
      "who": "voice",
-     "text": "Seven walk with the relic. Two of them still think they are the heroes."
+     "text": "Seven walk with the Relic. Two of them still think they are the heroes."
     },
     {
      "who": "voice",
@@ -5430,7 +5430,7 @@
     },
     {
      "who": "voice",
-     "text": "I taught the King to read, you know. He was eight when the fire went out."
+     "text": "I taught the King to read, you know. He was eight when the lamps went out."
     },
     {
      "who": "voice",
@@ -5513,10 +5513,10 @@
     "games": 20,
     "moves": 39
    },
-   "brief": "Playing the Night Court. The Voice of the Throne has followed the Company for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the north was right. Strike down 2 companions by the end of turn 16.",
-   "sum": "Playing the Night Court, the Voice hunted two companions; he taught the King to read in the dark.",
+   "brief": "Playing the Night Court. The Voice of the Throne has followed the Embassy for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the Empire was right. Strike down two of the envoys before they reach the Furnace.",
+   "sum": "Playing the Night Court, the Voice hunted two envoys; he taught the King to read in the dark.",
    "bg": "road",
-   "why": "The Voice hunts the companions who argue for the north.",
+   "why": "The Voice hunts the envoys who argue for the Empire.",
    "stage": {
     "foe": [
      "put",
@@ -5553,7 +5553,7 @@
     },
     {
      "who": "hobb",
-     "text": "Keep Kerostasi and the Citadel. Kosmas's lamp-house is there. He wants it standing."
+     "text": "Keep Kerostasi and the City. Kosmas's lamp-house is there. He wants it standing."
     }
    ],
    "outro": [
@@ -5567,7 +5567,7 @@
     },
     {
      "who": "darian",
-     "text": "Not yet, old man. You owe the south a mountain first, and you owe me a story with the true ending."
+     "text": "Not yet, old man. You owe the Furnace a fire first, and you owe me a mosaic with the true ending."
     }
    ],
    "opponent": {
@@ -5668,7 +5668,7 @@
     "games": 20,
     "moves": 103
    },
-   "brief": "The Night Court know Kerostasi now: the place where the old lamplighter confessed. Two hosts march on it, one from Latomia, one up the coast from Knesia. Kosmas has asked for one thing in this war. He asked for his lamp-house. Hold Kerostasi and the Chrysopolis until the end of turn 15.",
+   "brief": "The Night Court know Kerostasi now: the place where the old lamplighter confessed. Two hosts march on it, one from Latomia, one up the coast from Knesia. Kosmas has asked for one thing in this war. He asked for his lamp-house. Hold Kerostasi and Chrysopolis.",
    "sum": "Kerostasi and its lamp-house held; Leon and Kosmas made a kind of peace.",
    "bg": "coast",
    "why": "Two hosts converge on the coast road.",
@@ -5706,7 +5706,7 @@
    "outro": [
     {
      "who": "kestrel",
-     "text": "The brass town is ours. The foundry's out. Hierax has no new soldiers coming."
+     "text": "The foundry town is ours. The fires are out. Hierax has no new soldiers coming."
     },
     {
      "who": "brokk",
@@ -5808,10 +5808,10 @@
     "games": 20,
     "moves": 128
    },
-   "brief": "Skotia is the last foundry town still ringing. The Thrakans have lost horses to brass spears all season and want to pay it back. Without Skotia, Hierax has only the soldiers he already poured. Take Skotia by the end of turn 16.",
+   "brief": "Skotia is the last foundry town still ringing. The Thrakans have lost horses to bronze spears all season and want to pay it back. Without Skotia, Hierax has only the soldiers he already poured. Stavros has asked for the moulds. Take Skotia.",
    "sum": "The Thrakans took Skotia, the last of Hierax's foundries.",
    "bg": "plains",
-   "why": "The Thrakans want to settle with the brass.",
+   "why": "The Thrakans want to settle with the bronze.",
    "stage": {
     "lan": "mossdale",
     "foe": [
@@ -5833,7 +5833,7 @@
   {
    "id": "c55",
    "act": 2,
-   "title": "Brass Night",
+   "title": "Bronze Night",
    "boss": false,
    "theatre": "Thrakans",
    "regions": [
@@ -5849,7 +5849,7 @@
     },
     {
      "who": "vael",
-     "text": "Hold the Pyrgion and Melankos. Each soldier counted. Each one worth ten men."
+     "text": "Hold Pyrgion and Melankos. Each soldier counted. Each one worth ten men."
     }
    ],
    "outro": [
@@ -5859,11 +5859,11 @@
     },
     {
      "who": "vael",
-     "text": "The Unlit King has stopped paying. The north never started. Ungrateful, both of them."
+     "text": "The Unlit King has stopped paying. The Empire never started. Ungrateful, both of them."
     },
     {
      "who": "vael",
-     "text": "No matter. Winter comes whether they pay or not. Then they'll pay double. Brass doesn't haggle."
+     "text": "No matter. Winter comes whether they pay or not. Then they'll pay double. Bronze doesn't haggle."
     }
    ],
    "opponent": {
@@ -5964,10 +5964,10 @@
     "games": 20,
     "moves": 88
    },
-   "brief": "Playing the Night Court's ally. Hierax has lost his foundries but not his tower. Every brass soldier he has left stands on the walls of the Pyrgion and in Melankos below it. If he holds until the snow, both sides will have to buy from him again. Hold the Pyrgion and Melankos until the end of turn 15.",
+   "brief": "Playing the Night Court's ally. Hierax has lost his foundries but not his tower. Every bronze soldier he has left stands on the walls of Pyrgion and in Melankos below it. If he holds until the snow, both sides will have to buy from him again. Hold Pyrgion and Melankos.",
    "sum": "Playing the Night Court, Hierax held his tower, now unpaid by either side.",
    "bg": "brass",
-   "why": "Hierax defends his tower with what brass he has left.",
+   "why": "Hierax defends his tower with what bronze he has left.",
    "stage": {
     "lan": "oxenbrook",
     "cam": "corvel",
@@ -5997,13 +5997,13 @@
     },
     {
      "who": "darian",
-     "text": "Agrinia and Anemoupoli must not fall. That grain is the Citadel's winter."
+     "text": "Agrinia and Anemoupoli must not fall. That grain is the City's winter."
     }
    ],
    "outro": [
     {
      "who": "sylwen",
-     "text": "The harvest is in. Eleven carts to the Citadel, two to the refugees."
+     "text": "The harvest is in. Eleven carts to the City, two to the refugees."
     },
     {
      "who": "darian",
@@ -6106,10 +6106,10 @@
     "games": 20,
     "moves": 101
    },
-   "brief": "The Voice of the Throne has learned from his King: hunger ends wars faster than steel. A Night Court host comes for the harvest at Anemoupoli and Agrinia, the grain that feeds the Citadel through winter. The Thrakans are still out chasing brass. Hold Agrinia and Anemoupoli until the end of turn 11.",
+   "brief": "The Voice of the Throne has learned from his King: hunger ends wars faster than steel. A Night Court host comes for the harvest at Anemoupoli and Agrinia, the grain that feeds Chrysopolis through winter. The Thrakans are still out chasing bronze. Hold Agrinia and Anemoupoli.",
    "sum": "The Anemoupoli harvest was saved; Theodora sent part of it to the refugees.",
    "bg": "plains",
-   "why": "The Voice wants the harvest to starve the north.",
+   "why": "The Voice wants the harvest to starve the City.",
    "stage": {
     "lan": "bramwash",
     "cam": "hallowmead",
@@ -6123,7 +6123,7 @@
   {
    "id": "c32",
    "act": 2,
-   "title": "Hierax the Lamp Hierophant",
+   "title": "Hierax of the Dark Lamp",
    "boss": true,
    "theatre": "Dark Lamp Cult",
    "regions": [
@@ -6136,7 +6136,7 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "The Pyrgion. Hierax is inside, with every soldier he's got left."
+     "text": "Pyrgion. Hierax is inside, with every soldier he's got left."
     },
     {
      "who": "darian",
@@ -6146,7 +6146,7 @@
    "outro": [
     {
      "who": "sylwen",
-     "text": "The tower is quiet. Hierax's gone, out the back with his ledger. The brass is just standing there."
+     "text": "The tower is quiet. Hierax's gone, out the back with his ledger. The bronze is just standing there."
     },
     {
      "who": "brokk",
@@ -6154,7 +6154,7 @@
     },
     {
      "who": "darian",
-     "text": "Melt it for steel, or keep it for the walls. Either way the key's in our hand."
+     "text": "Melt it for blades, or keep it for the walls. Either way the key's in our hand."
     }
    ],
    "opponent": {
@@ -6326,8 +6326,8 @@
     "games": 20,
     "moves": 135
    },
-   "brief": "Hierax the Lamp Hierophant has bet everything on a cold world. If the Relic is never melted, the Long Night spreads north and only brass soldiers can march in it. He stands in his tower with three hundred of them and a ledger of every sale. Take the Pyrgion by the end of turn 14.",
-   "sum": "The Empire League took the Pyrgion; Hierax fled and left his soldiers standing.",
+   "brief": "Hierax has bet everything on a dark world: a long war, fewer lamps every year, and soldiers that need neither bread nor light. He stands in his tower at Pyrgion with three hundred of them and a ledger of every sale he made to both sides. Take Pyrgion.",
+   "sum": "The Empire took Pyrgion; Hierax fled and left his soldiers standing.",
    "bg": "brass",
    "why": "Hierax waits for the winter and sells to both sides.",
    "stage": {
