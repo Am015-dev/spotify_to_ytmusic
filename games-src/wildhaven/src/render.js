@@ -25,6 +25,8 @@ var WHR = (function () {
     info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#2b2418"/><path d="M12 10.5v6M12 7.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#2b2418"/></svg>',
     up: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0a93b" stroke="#6b4b0e" stroke-width="1.6"/><path d="M12 6.5l5.5 6h-3.5v5h-4v-5H6.5z" fill="#2b2418"/></svg>',
+    rock: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#9a8f84" stroke="#3f3a34" stroke-width="1.8"/><circle cx="10" cy="11" r="2.4" fill="#6d645a"/><circle cx="14.5" cy="14.5" r="2" fill="#6d645a"/></svg>',
+    water: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#5aa7d8" stroke="#1d4f73" stroke-width="1.8"/><path d="M7 12c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',
     hexz: '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z" fill="#8fc46a" stroke="#2f5a1f" stroke-width="1.8"/></svg>',
     inc: '<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.5" fill="#e7b33c" stroke="#7a5310" stroke-width="1.6"/><path d="M17.5 11V3.5M14.3 6.7l3.2-3.2 3.2 3.2" stroke="#2b2418" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -58,9 +60,13 @@ var WHR = (function () {
     if (type === 'animal') {
       (c.cat || []).forEach(function (k) { row.appendChild(picIcon(k)); });
       (c.cont || []).forEach(function (k) { row.appendChild(picIcon(k)); });
+      var dk = function (k, n, w) { var x = el('span', 'wh-req wh-dk wh-' + k); x.appendChild(ic(k === 'size' ? 'hexz' : k)); x.appendChild(document.createTextNode(String(n))); x.setAttribute('aria-label', w); x.title = w; return x; };   /* phone dock cards: icon + number */
+      if (o.dock) { row.appendChild(dk('size', c.size, 'Size ' + c.size)); if (c.rock) row.appendChild(dk('rock', c.rock, c.rock + ' rock')); if (c.water) row.appendChild(dk('water', c.water, c.water + ' water')); }
+      else {
       var sz = el('span', 'wh-size', 'Size ' + c.size); row.appendChild(sz);
       if (c.rock) row.appendChild(el('span', 'wh-req wh-rock', c.rock + ' rock'));
       if (c.water) row.appendChild(el('span', 'wh-req wh-water', c.water + ' water'));
+      }
     } else if (type === 'sponsor') {
       (c.icons || []).forEach(function (k) { row.appendChild(picIcon(k)); });
       row.appendChild(el('span', 'wh-size', 'Sponsor'));

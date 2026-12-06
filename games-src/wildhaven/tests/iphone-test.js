@@ -23,7 +23,7 @@ const MEASURE = () => {
     const r = document.createRange(); r.selectNodeContents(e); const t = r.getBoundingClientRect();
     for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflow !== 'visible' || s.overflowX !== 'visible' || s.overflowY !== 'visible') {
       if (p.scrollWidth > p.clientWidth + 2 && /auto|scroll/.test(s.overflowX)) break;   // a scrolling row: its content may run off by design
-      const b = p.getBoundingClientRect(); if (t.top < b.top - 1 || t.bottom > b.bottom + 1 || t.left < b.left - 1 || t.right > b.right + 1) clip.push(e.textContent.trim().slice(0, 24)); break; } }
+      const b = p.getBoundingClientRect(); if (t.top < b.top - 1 || t.bottom > b.bottom + 1 || t.left < b.left - 1 || t.right > b.right + 1) clip.push(e.textContent.trim().slice(0, 24) + ' [' + String(e.className).slice(0, 14) + ']'); break; } }
     if (t.bottom > innerHeight + 1 || t.top < -1) clip.push('offscreen ' + e.textContent.trim().slice(0, 20));
   });
   const ph = document.body.getAttribute('data-ph') || '';

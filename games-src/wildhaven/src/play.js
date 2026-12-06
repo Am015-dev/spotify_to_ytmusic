@@ -296,6 +296,7 @@ var WHP = (function () {
     var go = $('#wh-go'); go.className = 'wh-primary' + (P.primary ? ' wh-pulse' : ''); go.setAttribute('data-gx-primary', '');
     go.textContent = P.primary ? P.primary.label : Object.keys(P.acts).length ? 'Pick a glowing action card' : P.chips && !U.bld ? 'Pick a building' : Object.keys(P.hex).length ? 'Tap a glowing space' : Object.keys(P.hand).length ? 'Tap a glowing card' : Object.keys(P.disp).length ? 'Pick a glowing display card' : P.choices.length ? 'Pick one option' : aiWait ? seatName(aiWait.seat) + ' is playing' : 'Wait';
     go.disabled = !P.primary;
+    if (c && P.primary && P.preview && P.preview.length && P.preview[0].length <= 36 && document.body.getAttribute('data-ph') !== 'act') { go.appendChild(el('small', 'wh-gosub', P.preview[0])); }   // phone: what you get rides on the button (one element, not a second line)
     var alt = $('#wh-alt'); alt.innerHTML = '';
     P.alt.forEach(function (x, i) { var b = el('button', 'wh-sec', x.label); b.type = 'button'; b.setAttribute('data-alt', i); b.onclick = x.fn; alt.appendChild(b); });
     var lg = $('#wh-log'); if (!lg) { lg = el('ul'); lg.id = 'wh-log'; alt.parentNode.insertBefore(lg, $('#wh-disp')); }
@@ -468,6 +469,7 @@ var WHP = (function () {
       document.body.appendChild(tip);
       var tw = Math.min(300, innerWidth - 24), th = tip.offsetHeight, top = r.top - th - 10;
       if (top < 8) top = Math.min(r.bottom + 10, innerHeight - th - 8);
+      if (!narrow() && ce.closest('#wh-bottom')) { tip.style.width = tw + 'px'; th = tip.offsetHeight; top = $('#wh-bottom').getBoundingClientRect().top - th - 10; }   // PC: above the hand row, never over it
       if (narrow()) { tip.style.width = tw + 'px'; th = tip.offsetHeight; top = $('#wh-left').getBoundingClientRect().bottom + 8; }   // phone: under the HUD, never over the dock's choices
       tip.style.width = tw + 'px'; tip.style.left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width / 2 - tw / 2)) + 'px'; tip.style.top = Math.max(8, top) + 'px';
       return;
