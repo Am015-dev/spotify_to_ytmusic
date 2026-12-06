@@ -349,7 +349,17 @@ TB.sceneFigs = function () {
         '<ellipse rx="11" ry="4.2" fill="' + (f.k === 'reg' ? SIDECOL[side] : '#e3b341') + '" stroke="' + TBK + '" stroke-width="1.2"/><use href="#fg-' + f.t + '" style="color:' + f.c + '"/></g></g>';
     });
     var more = P.n - show.length;
+    var keep = Array.prototype.slice.call(sun.querySelectorAll('.uic.plost'));   // roll.js reveals losses one by one through these: keep them (hidden), figures follow
     sun.classList.add('tbsun');
     sun.innerHTML = '<svg viewBox="-66 -66 132 90" aria-label="' + P.n + ' pieces" role="img"><g' + (i === 1 ? ' transform="scale(-1,1)"' : '') + '>' + s + '</g>' + (more > 0 ? '<text x="58" y="20" text-anchor="end" font-size="15" fill="#fff" stroke="' + TBK + '" stroke-width="3" paint-order="stroke"' + NUMF + '>+' + more + '</text>' : '') + '</svg>';
+    if (keep.length) {
+      var hid = document.createElement('span'); hid.className = 'tbkeep'; keep.forEach(function (u) { hid.appendChild(u); }); sun.appendChild(hid);
+      var figs = Array.prototype.slice.call(sun.querySelectorAll('.tbl'));
+      figs.sort(function (a, b) { return parseFloat(a.style.animationDelay) - parseFloat(b.style.animationDelay); });
+      keep.forEach(function (u, k) {
+        var f = figs[k]; if (!f) return; var sync = function () { if (u.classList.contains('rpend')) { f.classList.add('hold'); f.classList.remove('go'); } else if (f.classList.contains('hold')) { f.classList.remove('hold'); f.classList.add('go'); } };
+        sync(); new MutationObserver(sync).observe(u, { attributes: true, attributeFilter: ['class'] });
+      });
+    }
   });
 };

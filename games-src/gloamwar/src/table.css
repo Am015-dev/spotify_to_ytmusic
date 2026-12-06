@@ -61,3 +61,7 @@ body.gws:not(.gws-all) #dyn .tok.tbf .more text,body.gws:not(.gws-all) #dyn .tok
 /* static map text drawn for the flat board (Kiln road steps, water names) gets a little larger under the tilt so it stays >=16 px on PC */
 body.tb3d #map .ico-road text{font-size:20px}
 body.tb3d #map g[pointer-events="none"] > text[font-size="16"]{font-size:19px}
+/* paced losses (roll.js): a figure waits while its loss is pending, then topples when roll.js reveals it */
+#sscene .tbkeep{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#sscene .tbl.hold{animation:none}
+#sscene .tbl.go{animation:tbtop .55s ease-in both;animation-delay:0s!important}
