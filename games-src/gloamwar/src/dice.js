@@ -5,13 +5,13 @@ var DICE = (function () {
   var D = { last: null, quick: false, DU: 1300 };   // tumble 1.3 s, eased out (keyframes dttumble)
   try { D.quick = localStorage.getItem('gw-fastdice') === '1'; } catch (e) { }
   // what each face is for: the word on the die, a 2-3 word use on the tray chip, a full line for the first-time card
-  D.WORD = { C: 'Hero', A: 'March', M: 'Rally', X: 'Troops', E: 'Card', W: 'Any', Y: 'Eye' };
-  D.SHORT = { D: { C: 'lantern, heroes', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', W: 'any face' },
-    G: { C: 'captains', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', Y: 'hunts lantern' } };
-  D.USE = { D: { C: 'Walk the Lantern one step, or move a hero.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
+  D.WORD = NAMES.dice;
+  D.SHORT = { D: { C: 'relic, heroes', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', W: 'any face' },
+    G: { C: 'captains', A: 'march, attack', M: 'wake, troops', X: 'troops, march', E: 'draw, play', Y: 'hunts relic' } };
+  D.USE = { D: { C: 'Walk the Relic one step, or move a hero.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
     X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', W: 'Turns into any face you need, or calls a new hero.' },
-    G: { C: 'Move your captains or fly the Shade Riders.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
-    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', Y: 'Goes to the hunt: more eyes on the Lantern.' } };
+    G: { C: 'Move your strategoi or fly the Lamp Wraiths.', A: 'March your armies or attack.', M: 'Wake a nation for war, or raise new troops.',
+    X: 'Raise troops OR march an army: your choice.', E: 'Draw a card, or play one from your hand.', Y: 'Goes to the hunt: more eyes on the Relic.' } };
   D.word = function (f) { return D.WORD[f] || f; };
   D.short = function (s, f) { return (D.SHORT[s] || {})[f] || ''; };
   D.use = function (s, f) { return (D.USE[s] || {})[f] || ''; };

@@ -286,7 +286,7 @@
           if (c.choice && f[c.choice.f]) body.appendChild(el('p', 'gwst-ch', 'You chose: ' + c.choice[f[c.choice.f]][0] + '.'));
         });
       });
-      if (!any) body.appendChild(el('p', null, 'Nothing has happened yet. Your story starts at chapter 1, in Hobstead.'));
+      if (!any) body.appendChild(el('p', null, 'Nothing has happened yet. Your story starts at chapter 1, in Artopoli.'));
       var rb = btn('ghost', 'Watch the opening again', function () { shut(); S.opening(); }); rb.style.marginTop = '12px'; body.appendChild(rb);
     };
     [['story', 'The story so far'], ['cast', 'Cast']].forEach(function (t) { var b = btn('ghost', t[1], function () { show(t[0]); }); b.dataset.t = t[0]; tabs.appendChild(b); });
@@ -309,7 +309,7 @@
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var on = function (sel) { return function () { return !!document.querySelector(sel); }; };
     GXS.add({ id: 'gw-story-beat', name: 'Story beat card', ask: 'Do you see who speaks, their picture, one line, and how to go on?', seed: 1, when: ready,
-      setup: function () { var c = byId('c26'); play(beatsOf(c.intro, c.bg).concat([{ who: 'orrin', text: 'My hands are still white from Lampfield. Fair price for forty years warm.', tag: 'Because Orrin carried the lantern', bg: c.bg }]), { title: 'Chapter ' + num(c) + ' · ' + c.title, bg: c.bg, brief: briefCard(c, null, 'Start', []) }); return wait(300); },
+      setup: function () { var c = byId('c26'); play(beatsOf(c.intro, c.bg).concat([{ who: 'orrin', text: 'My hands are still white from Kerostasi. Fair price for forty years warm.', tag: 'Because Kosmas carried the relic', bg: c.bg }]), { title: 'Chapter ' + num(c) + ' · ' + c.title, bg: c.bg, brief: briefCard(c, null, 'Start', []) }); return wait(300); },
       checks: [{ kind: 'visible', sel: '.gwst .gwst-pt', name: 'portrait' }, { kind: 'visible', sel: '.gwst .gwst-text', name: 'line' }, { kind: 'visible', sel: '.gwst .gwst-name', name: 'speaker' },
         { kind: 'tap', sel: '.gwst .gwst-row .gxc-btn.go', name: 'next beat', state: function () { var t = document.querySelector('.gwst .gwst-text'); return t && t.textContent; }, expect: function (b, a) { return (a && a !== b) || 'line did not change'; } }] });
     GXS.add({ id: 'gw-story-brief', name: 'Chapter briefing', ask: 'Do you know why this chapter matters and what to do?', seed: 1, when: ready,

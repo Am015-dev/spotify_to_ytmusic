@@ -18,7 +18,14 @@ Object.keys(N.regions).forEach(id => ok(W.REG[id] && W.REG[id].n === N.regions[i
 // no old name left in player-facing text (string literals that read as text; campaign.json string values)
 const olds = N.old.map(p => p[0]).filter(o => !N.old.some(p => p[1].includes(o)) && o !== 'taint' && o !== 'Taint');
 const LIT = /'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g;
-const files = fs.readdirSync(path.join(D, 'src')).filter(f => /\.(js|html)$/.test(f) && !['names.js', 'map.js', 'icons.js'].includes(f)).map(f => path.join(D, 'src', f)).concat([path.join(D, 'campaign.json')]);
-files.forEach(f => { const t = fs.readFileSync(f, 'utf8'); (t.match(LIT) || []).forEach(s => { if (!/ |^.[A-Z]/.test(s) || /pa-|^.\s*[#.\[]/.test(s)) return; olds.forEach(o => { if (new RegExp('(?<![A-Za-z])' + o + '(?![a-z])').test(s)) ok(false, path.basename(f) + ': old name "' + o + '" in ' + s.slice(0, 80)); }); if (/(?<![A-Za-z.])[Tt]aint(?![a-z])/.test(s) && / /.test(s)) ok(false, path.basename(f) + ': "taint" in ' + s.slice(0, 80)); }); });
+const files = fs.readdirSync(path.join(D, 'src')).filter(f => /\.(js|html)$/.test(f) && !['names.js', 'map.js', 'icons.js'].includes(f)).map(f => path.join(D, 'src', f)).concat([path.join(D, 'campaign.json'), path.join(D, 'tools', 'story_data.py')]);
+files.forEach(f => { const t = fs.readFileSync(f, 'utf8'); (t.match(LIT) || []).forEach(s => { if (!/ |^.[A-Z]/.test(s) || /pa-|^.\s*[#.\[]/.test(s)) return; olds.forEach(o => { if (new RegExp('(?<![A-Za-z_#./-])' + o + '(?![a-z_=-])').test(s)) ok(false, path.basename(f) + ': old name "' + o + '" in ' + s.slice(0, 80)); }); if (/(?<![A-Za-z.])[Tt]aint(?![a-z])/.test(s) && / /.test(s)) ok(false, path.basename(f) + ': "taint" in ' + s.slice(0, 80)); }); });
+// html text between tags (not only quoted strings), the page title and the shelf entry say Basileia
+['body.html', 'head.html'].forEach(f => { const t = fs.readFileSync(path.join(D, 'src', f), 'utf8'); (t.match(/>[^<>]*[A-Za-z][^<>]*</g) || []).forEach(s => olds.forEach(o => { if (new RegExp('(?<![A-Za-z_#./-])' + o + '(?![a-z_=-])').test(s)) ok(false, f + ': old name "' + o + '" in ' + s.slice(0, 80)); })); });
+ok(/<title>Basileia<\/title>/.test(fs.readFileSync(path.join(D, 'src', 'head.html'), 'utf8')), 'page title is Basileia');
+const shelf = path.join(D, '..', '..', 'games', 'index.html'); if (fs.existsSync(shelf)) ok(/id:"gloamwar"[^\n]*name:"Basileia"/.test(fs.readFileSync(shelf, 'utf8')), 'shelf entry gloamwar is named Basileia');
+// cast names: no two closer than edit distance 3, and none close to a place name
+const cast = Object.values(N.cast || {}).map(c => c.replace(/^the /, ''));
+for (let i = 0; i < cast.length; i++) { for (let j = i + 1; j < cast.length; j++) ok(ed(cast[i], cast[j]) >= 3, 'look-alike cast ' + cast[i] + ' / ' + cast[j]); all.forEach(n => ok(ed(cast[i], n) >= 3, 'cast looks like a place ' + cast[i] + ' / ' + n)); }
 console.log(fail ? 'names-test: ' + fail + ' failures' : 'names-test OK: ' + nat.length + ' nations, ' + all.length + ' names, no look-alikes, no old names');
 process.exit(fail ? 1 : 0);
