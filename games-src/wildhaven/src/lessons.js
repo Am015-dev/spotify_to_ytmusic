@@ -308,6 +308,8 @@ var WHL = (function () {
     else if (r.bottom + bh + 14 < H) { side = 'down'; y = r.bottom + 12; x = r.left + r.width / 2 - bw / 2; }
     else if (r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }
     else { side = 'right'; x = r.right + 12; y = r.top + r.height / 2 - bh / 2; }
+    var hitAlt = function () { return alts.some(function (e) { var q = e.getBoundingClientRect(); return q.width && x < q.right && x + bw > q.left && y < q.bottom && y + bh > q.top; }); };
+    if (hitAlt() && r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }   // never cover the other choices (UI-BAR 10)
     x = Math.max(8, Math.min(W - bw - 8, x)); y = Math.max(50, Math.min(H - bh - 8, y));
     c.className = 'wh-coach-' + side;
     c.style.left = x + 'px'; c.style.top = y + 'px';
