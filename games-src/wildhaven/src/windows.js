@@ -206,7 +206,7 @@ var WHW = (function () {
       },
       speed: function (S) {
         var cur = speedGet();
-        S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap to continue'], ['normal', 'Normal'], ['fast', 'Fast']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
+        S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
       about: { name: 'Wildhaven', version: 'M2', text: 'Art reused from the shelf; see credits.' }

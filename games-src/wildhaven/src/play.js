@@ -324,7 +324,8 @@ var WHP = (function () {
     save();
     render();
     var sp = speed();
-    if (turbo()) timer = setTimeout(aiWait.go, 0);
+    if (turbo() || sp === 'instant') timer = setTimeout(aiWait.go, 0);
+    else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 600);
     else if (sp === 'normal') timer = setTimeout(aiWait.go, 1300);
   }

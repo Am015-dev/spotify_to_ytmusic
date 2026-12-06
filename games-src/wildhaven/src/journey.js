@@ -106,7 +106,12 @@ var WHJ = (function () {
   // GXSE cards (start / result): kicker and play label rewrite 'Chapter K'
   function wrapGXSE() {
     var G = window.GXSE; if (!G || G.__wh) return; G.__wh = true;
-    var rw = function (o) { var c = {}; for (var k in o) c[k] = o[k]; ['kicker', 'playLabel', 'title'].forEach(function (f) { if (typeof c[f] === 'string') c[f] = relabel(c[f]); }); return c; };
+    var rw = function (o) { var c = {}; for (var k in o) c[k] = o[k]; ['kicker', 'playLabel', 'title'].forEach(function (f) { if (typeof c[f] === 'string') c[f] = relabel(c[f]); });
+      var w = /^(Scenario|Lesson)\b/.exec(c.kicker || ''); if (w && c.noun === 'Chapter') c.noun = w[1];
+      if (c.nextLabel === 'Next chapter' && c.next && c.next.id) { var nl = lbl(D.chapters[idx(c.next.id)]); if (nl) c.nextLabel = 'Next ' + nl.word.split(' ')[0].toLowerCase(); }
+      ['mapLabel', 'backLabel'].forEach(function (f) { if (c[f] === 'Chapter map') c[f] = 'Journey map'; });
+      if (c.progress && typeof c.progress.label === 'string') { c.progress = Object.assign({}, c.progress, { label: relabel(c.progress.label) }); }
+      return c; };
     var st0 = G.start, rs0 = G.result;
     G.start = function (o) { return st0.call(G, rw(o)); };
     G.result = function (o) { return rs0.call(G, rw(o)); };
