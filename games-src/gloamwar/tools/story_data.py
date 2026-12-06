@@ -611,5 +611,5 @@ CH = {
 }
 
 ACT_TITLES = {1: ('The Cold Lantern', 'The north. A cook\'s boy, a lamplighter and a box of candles.'),
-              2: ('What Orrin Carried', 'White walls, brass soldiers and a confession.'),
+              2: ('The White Walls', 'White walls, brass soldiers and a confession.'),
               3: ('Into the Ash', 'The frozen south, the black gate and the Kiln.')}
