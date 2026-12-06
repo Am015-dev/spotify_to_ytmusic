@@ -57,9 +57,9 @@ COACH.get = function () {
       default: return null;
     }
   } else if (G.phase === 'company') {
-    if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Declare the Relic at ' + rn(m.to); }
+    if (m.t === 'declare') { rid = m.to; el = function () { return document.getElementById('rg-' + m.to); }; t = 'Bank the steps at ' + rn(m.to); }
     else if (m.t === 'cdone') { el = cAct('cdone'); t = 'Tap Keep hidden: the Relic stays secret'; }
-    else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Unlit Road'; }
+    else if (m.t === 'road') { el = cAct('road'); t = 'Step onto the Furnace Road'; }
     else return null;
   } else if (G.phase === 'hunt') { el = cAct('hunt' + m.n); t = m.n ? 'Send ' + m.n + (m.n === 1 ? ' die' : ' dice') + ' to hunt the Relic' : 'Keep every die for war'; }
   else if (G.phase === 'act') {

@@ -100,15 +100,15 @@
     checks: [{ kind: 'visible', sel: '#sheet .ntok', name: 'nation tokens' },
       { kind: 'tap', sel: '#sheet .ib.x', name: 'close the nations', state: sheetOn, expect: function (b, a) { return (b === true && a === false) || 'nations did not close'; } },
       { kind: 'tap', sel: '#tNat', name: 'nations reopen', state: function () { return sheetOn() ? document.querySelectorAll('#sheet .ntok').length : 0; }, expect: function (b, a) { return (b === 0 && a === 8) || 'tokens ' + a; } }] });
-  GXS.add({ id: 'gw-company', name: 'Move the Relic', ask: 'Tap the Character die, then Move Relic', seed: 8, when: booted,
+  GXS.add({ id: 'gw-company', name: 'Move the Relic', ask: 'Tap the Envoy die, then Move Relic', seed: 8, when: booted,
     setup: function () { begin({ side: 'D', seed: 8, dice: DICE }); toAct('D'); pickDie('C'); return wait(300); },
-    checks: [{ kind: 'visible', sel: '#mydice .die[data-f="C"]', name: 'Character die' },
+    checks: [{ kind: 'visible', sel: '#mydice .die[data-f="C"]', name: 'Envoy die' },
       { kind: 'visible', sel: '#acts .act[data-key="cmove"]', name: 'Move Relic button' },
       { kind: 'play', name: 'company moves', snap: function () { return { p: G.F.prog, t: G.F.tried }; },
         steps: [{ sel: '#mydice .die[data-f="C"]', skip: function () { return UI.die === dieIdx('C'); } }, { sel: '#acts .act[data-key="cmove"]' }], idle: function () { return true; },
         verify: function (b, a) { return a.t && !b.t || 'company did not move ' + JSON.stringify(a); } }],
     mut: [{ name: 'dead Move Relic button', js: "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#acts .act[data-key=\"cmove\"]')) { e.stopImmediatePropagation(); e.preventDefault(); } }, true)" }] });
-  GXS.add({ id: 'gw-muster', name: 'Stir a nation', ask: 'Tap the Muster die, then stir a nation', seed: 9, when: booted,
+  GXS.add({ id: 'gw-muster', name: 'Stir a nation', ask: 'Tap the Levy die, then stir a nation', seed: 9, when: booted,
     setup: function () { begin({ side: 'D', seed: 9, dice: DICE }); toAct('D'); if (pickDie('M') >= 0) { UI.sub = 'dip'; render(); } return wait(300); },
     checks: [{ kind: 'visible', sel: '#acts .act[data-key^="dip-"]', name: 'nation buttons' },
       { kind: 'play', name: 'nation steps', snap: function () { return ['gr', 'df', 'au', 'hl', 'va'].reduce(function (t, n) { return t + G.pol[n].s; }, 0); },

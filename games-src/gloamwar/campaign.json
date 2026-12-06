@@ -268,7 +268,8 @@
     "side": "D",
     "lim": 5,
     "seed": null,
-    "huntMax": 2
+    "huntMax": 2,
+    "calm": true
    },
    "goal": {
     "type": "custom",
@@ -294,10 +295,10 @@
      }
     },
     {
-     "text": "Corruption 2 or less (corruption rises each time the hunt finds the Relic)",
+     "text": "Walk 2 steps in one turn (a risky push: each step can wake the Watch)",
      "test": {
-      "k": "taint",
-      "op": "<=",
+      "k": "walk1",
+      "op": ">=",
       "v": 2
      }
     }
@@ -1974,10 +1975,10 @@
     "games": 20,
     "moves": 56
    },
-   "brief": "Past Chionia the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. Every lamp burned near the Relic is one mouthful its fire doesn't take from the bearers. Walk the Relic on toward the Furnace.",
+   "brief": "Past Chionia the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. When the dice go against them, Kosmas lights one and chooses the road himself: a lamp turns any die to any face. Walk the Relic on toward the Furnace.",
    "sum": "Kosmas taught the bearers to feed lamps to the Relic; Nikon's fingers had turned white.",
    "bg": "river",
-   "why": "Kosmas's lamps feed the Relic's fire so it feeds less on the bearers.",
+   "why": "Kosmas's lamps let him choose the road: each turns one die to any face.",
    "stage": {
     "lan": "coldstead",
     "cut": [
@@ -4328,7 +4329,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "The gate is close now. Mavropyle, then the Unlit Road begins."
+     "text": "The gate is close now. Mavropyle, then the Furnace Road begins."
     },
     {
      "who": "pell",
@@ -4363,7 +4364,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring the Relic onto the Unlit Road by the end of turn 16.",
+    "text": "Bring the Relic onto the Furnace Road by the end of turn 16.",
     "k": "road",
     "n": 0
    },
@@ -4436,7 +4437,7 @@
     {
      "type": "title",
      "id": "f-c24",
-     "text": "Feature: The Unlit Road"
+     "text": "Feature: The Furnace Road"
     }
    ],
    "bal": {
@@ -4444,10 +4445,10 @@
     "games": 20,
     "moves": 57
    },
-   "brief": "Past Phasma Pass the Furnace Road reaches Mavropyle, the black gate of the old capital, and becomes the Unlit Road: five steps up dead streets to the Furnace doors. No army can follow. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the Relic onto the Unlit Road.",
-   "sum": "The Embassy reached the Unlit Road at Mavropyle with nineteen candles left.",
+   "brief": "Past Phasma Pass the Furnace Road reaches Mavropyle, the black gate of the old capital, and becomes the Furnace Road: five steps up dead streets to the Furnace doors. No army can follow. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the Relic onto the Furnace Road.",
+   "sum": "The Embassy reached the Furnace Road at Mavropyle with nineteen candles left.",
    "bg": "road",
-   "why": "The gate is close; the Relic must reach the Unlit Road.",
+   "why": "The gate is close; the Relic must reach the Furnace Road.",
    "echo": [
     {
      "f": "hands",
@@ -4591,7 +4592,7 @@
     "games": 20,
     "moves": 21
    },
-   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Unlit Road alone and speaks to the Embassy in a courteous, carrying voice. He tells them who made the Relic, and whose fire burns inside it. The bearers listen. The cold gets in. Break the bearers with the truth.",
+   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Furnace Road alone and speaks to the Embassy in a courteous, carrying voice. He tells them who made the Relic, and whose fire burns inside it. The bearers listen. The cold gets in. Break the bearers with the truth.",
    "sum": "The Voice told the bearers the truth: the Empire took the Relic's fire from the Furnace, and Kosmas carried it.",
    "bg": "road",
    "why": "The Voice tells the bearers the truth, and the truth is cold.",
@@ -6919,7 +6920,7 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Kampania is a walled town at the top of the salt road, where the grey country meets the green. Every Corsair band of the year rode through it. Shut it, and the Embassy's flank is safe while it climbs the Unlit Road. Take Kampania.",
+   "brief": "Kampania is a walled town at the top of the salt road, where the grey country meets the green. Every Corsair band of the year rode through it. Shut it, and the Embassy's flank is safe while it climbs the Furnace Road. Take Kampania.",
    "sum": "The Empire shut Kampania on the Corsairs.",
    "bg": "steppe",
    "why": "Kampania lets the Corsairs over the frontier.",
@@ -7419,7 +7420,7 @@
   {
    "id": "c40",
    "act": 3,
-   "title": "The Unlit Road",
+   "title": "The Furnace Road",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -7464,7 +7465,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Unlit Road to step 3 by the end of turn 16.",
+    "text": "Climb the Furnace Road to step 3 by the end of turn 16.",
     "k": "road",
     "n": 3
    },
@@ -7537,8 +7538,8 @@
     "games": 20,
     "moves": 28
    },
-   "brief": "The Embassy climbs the Unlit Road through falling ash, past houses in Nyktos that have been dark for forty years. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the Furnace it came from, as if it wants to go home. Climb the Unlit Road.",
-   "sum": "The Embassy climbed halfway up the Unlit Road; the Relic grew heavier near home.",
+   "brief": "The Embassy climbs the Furnace Road through falling ash, past houses in Nyktos that have been dark for forty years. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the Furnace it came from, as if it wants to go home. Climb the Furnace Road.",
+   "sum": "The Embassy climbed halfway up the Furnace Road; the Relic grew heavier near home.",
    "bg": "road",
    "why": "The bearers must climb while the armies hold the gate.",
    "stage": {
@@ -7835,7 +7836,7 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Leon leads the last armies of the Empire back into Phasma Pass, past the faces in the black glass. If the pass falls, the Marshal must turn his host away from the Unlit Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass.",
+   "brief": "Leon leads the last armies of the Empire back into Phasma Pass, past the faces in the black glass. If the pass falls, the Marshal must turn his host away from the Furnace Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass.",
    "sum": "Leon retook Phasma Pass and apologised to the burned army in the glass.",
    "bg": "pass",
    "why": "Taking the pass forces the Night Court to look away from the Furnace.",
@@ -8335,7 +8336,7 @@
     "games": 20,
     "moves": 87
    },
-   "brief": "Spodion is a field of black glass below Nyktos, where the Furnace's last fire ran out forty winters ago and cooled in waves. The Night Throne's last field host stands on it. Behind them, the Unlit Road climbs to the Furnace doors. Break the army at Spodion.",
+   "brief": "Spodion is a field of black glass below Nyktos, where the Furnace's last fire ran out forty winters ago and cooled in waves. The Night Throne's last field host stands on it. Behind them, the Furnace Road climbs to the Furnace doors. Break the army at Spodion.",
    "sum": "The Empire cleared Spodion, the black-glass field below the Furnace.",
    "bg": "road",
    "why": "A host waits on the plain below the Furnace.",
@@ -8397,7 +8398,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Unlit Road to step 3 by the end of turn 16.",
+    "text": "Climb the Furnace Road to step 3 by the end of turn 16.",
     "k": "road",
     "n": 3
    },
@@ -8470,7 +8471,7 @@
     "games": 20,
     "moves": 89
    },
-   "brief": "The Voice of the Throne stands on the Unlit Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Relic could do round the right neck: light his country in a single night. He even sounds sorry. Climb the Unlit Road.",
+   "brief": "The Voice of the Throne stands on the Furnace Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Relic could do round the right neck: light his country in a single night. He even sounds sorry. Climb the Furnace Road.",
    "sum": "The Voice tried to talk the bearers into giving the Relic to the King, and failed.",
    "bg": "road",
    "why": "The Voice comes for the Relic himself.",
@@ -8554,7 +8555,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Unlit Road to step 4 by the end of turn 16.",
+    "text": "Climb the Furnace Road to step 4 by the end of turn 16.",
     "k": "road",
     "n": 4
    },
@@ -8627,7 +8628,7 @@
     "games": 20,
     "moves": 26
    },
-   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the flame in the Relic drinks it as fast as it comes. Climb the Unlit Road.",
+   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the flame in the Relic drinks it as fast as it comes. Climb the Furnace Road.",
    "sum": "The candles ran out and nobody turned round; the Embassy reached the last step.",
    "bg": "kiln",
    "why": "The heat of the Furnace fights the Relic's cold.",
@@ -8932,7 +8933,7 @@
     "games": 20,
     "moves": 127
    },
-   "brief": "Tephra is a valley of grey barley that grows in ash and feeds the King's guard in Nyktos. Take it and the guard on the Unlit Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Furnace. Take Tephra.",
+   "brief": "Tephra is a valley of grey barley that grows in ash and feeds the King's guard in Nyktos. Take it and the guard on the Furnace Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Furnace. Take Tephra.",
    "sum": "The Empire took Tephra and left the farmers their grey barley.",
    "bg": "road",
    "why": "Tephra feeds the King's guard in Nyktos.",
@@ -9313,7 +9314,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Unlit Road to step 5 by the end of turn 16.",
+    "text": "Climb the Furnace Road to step 5 by the end of turn 16.",
     "k": "road",
     "n": 5
    },
@@ -9417,7 +9418,7 @@
     "games": 20,
     "moves": 39
    },
-   "brief": "The Unlit King stands at the Furnace doors with the Marshal and the Voice. He wants the Relic round his neck and its fire turned on the Golden City, and he has the graves to justify it. Nikon can't feel his hands. Climb the Unlit Road to the Furnace.",
+   "brief": "The Unlit King stands at the Furnace doors with the Marshal and the Voice. He wants the Relic round his neck and its fire turned on the Golden City, and he has the graves to justify it. Nikon can't feel his hands. Climb the Furnace Road to the Furnace.",
    "sum": "Nikon gave the fire back to the Furnace; it roared, and rain fell on Nyktos.",
    "bg": "kiln",
    "why": "The King and both strategoi stand between the bearers and the Furnace.",

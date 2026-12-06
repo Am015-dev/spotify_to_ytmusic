@@ -6,11 +6,11 @@ var CARDS = [], CARD = {};
 function K(id, deck, type, n, pre, eff, text, cb, tab) { var c = { id: id, deck: deck, type: type, n: n, pre: pre || '', eff: eff, text: text, cb: { t: cb[0], i: cb[1], op: cb[2], a: cb[3] || 1, need: cb[4] || '', text: cb[5] }, tab: tab || null }; CARDS.push(c); CARD[id] = c; }
 // ------------------------------------------------ Dawn: character deck (24 character cards)
 K('dc01', 'DC', 'C', 'Sea Mist on the Strait', 'hidden', [{ o: 'cmove', card: 1 }], 'The Relic slips 1 step on. No die goes to the watch box.', ['Blinding Mist', 3, 'minus', 1, 'def', 'Defending: Night Court rolls -1 this round.']);
-K('dc02', 'DC', 'C', 'The Veiled Reliquary', '', [{ o: 'tile', k: 'dlantern' }], 'Add the Veiled reliquary tile (-2 corruption) for the Unlit Road.', ['Beacon Signal', 6, 'lead', 1, '', '+1 strategos re-roll.']);
-K('dc03', 'DC', 'C', 'Pilgrim Cloaks', '', [{ o: 'tile', k: 'dcloak' }], 'Add the Pilgrim cloaks tile (-1 corruption) for the Unlit Road.', ['Grey Cowls', 2, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
-K('dc04', 'DC', 'C', 'The Prayer Rope', '', [{ o: 'tile', k: 'drope' }], 'Add the Prayer rope tile (0 corruption) for the Unlit Road.', ['Closed Ranks', 5, 'shield', 1, '', 'Ignore 1 hit.']);
-K('dc05', 'DC', 'C', 'Bitter Herbs', '', [{ o: 'tile', k: 'dmoss' }], 'Add the Bitter herbs tile (-1 corruption) for the Unlit Road.', ['Field Surgeon', 7, 'shield', 1, '', 'Ignore 1 hit.']);
-K('dc06', 'DC', 'C', 'Holy Spring', 'offroad', [{ o: 'heal', n: 2 }], 'Remove 2 corruption. Not on the Unlit Road.', ['Fresh Water', 8, 'lead', 1, '', '+1 strategos re-roll.']);
+K('dc02', 'DC', 'C', 'The Veiled Reliquary', '', [{ o: 'tile', k: 'dlantern' }], 'Add the Veiled reliquary tile (-2 corruption) for the Furnace Road.', ['Beacon Signal', 6, 'lead', 1, '', '+1 strategos re-roll.']);
+K('dc03', 'DC', 'C', 'Pilgrim Cloaks', '', [{ o: 'tile', k: 'dcloak' }], 'Add the Pilgrim cloaks tile (-1 corruption) for the Furnace Road.', ['Grey Cowls', 2, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
+K('dc04', 'DC', 'C', 'The Prayer Rope', '', [{ o: 'tile', k: 'drope' }], 'Add the Prayer rope tile (0 corruption) for the Furnace Road.', ['Closed Ranks', 5, 'shield', 1, '', 'Ignore 1 hit.']);
+K('dc05', 'DC', 'C', 'Bitter Herbs', '', [{ o: 'tile', k: 'dmoss' }], 'Add the Bitter herbs tile (-1 corruption) for the Furnace Road.', ['Field Surgeon', 7, 'shield', 1, '', 'Ignore 1 hit.']);
+K('dc06', 'DC', 'C', 'Holy Spring', 'offroad', [{ o: 'heal', n: 2 }], 'Remove 2 corruption. Not on the Furnace Road.', ['Fresh Water', 8, 'lead', 1, '', '+1 strategos re-roll.']);
 K('dc07', 'DC', 'C', 'Night in the Cloister', '', [{ o: 'heal', n: 1 }, { o: 'draw', d: 'DC' }], 'Remove 1 corruption and draw a character card.', ['Rested Troops', 9, 'plus', 1, 'def', 'Defending: +1 to your rolls.']);
 K('dc08', 'DC', 'C', 'Shepherd Track', '', [], 'Stays in play. The next watch tile deals 1 less corruption.', ['Unseen Path', 4, 'stop', 1, 'def', 'Defending: the battle ends after this round.'], 'trail');
 K('dc09', 'DC', 'C', 'Vigil of the Icon', 'orrinF', [], 'Stays in play while Kosmas guides. Cancels the next watch tile.', ['Blessed Staff', 1, 'cancel', 1, '', 'Cancel the enemy combat card.'], 'vigil');
@@ -27,8 +27,8 @@ K('dc19', 'DC', 'C', 'The Skutatoi Wall', 'compArmy', [{ o: 'recComp', u: 'e' }]
 K('dc20', 'DC', 'C', 'Courage of the Humble', 'small', [{ o: 'wakeAny' }], 'Wake one sleeping Empire nation.', ['Unlooked-for Aid', 7, 'dice', 1, '', '+1 combat die (max 5).']);
 K('dc21', 'DC', 'C', 'Imperial Couriers', '', [{ o: 'draw', d: 'DC' }, { o: 'draw', d: 'DS' }], 'Draw a character card and a strategy card.', ['Alarm Bells', 9, 'lead', 1, '', '+1 strategos re-roll.']);
 K('dc22', 'DC', 'C', 'Ambush in the Pass', 'leadAdj', [{ o: 'attack', lead: 1 }], 'An army with a strategos attacks now.', ['Ambush', 2, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
-K('dc23', 'DC', 'C', 'The Monks Watch', '', [], 'Stays in play until the Unlit Road. Lamp Wraiths give the Watch no re-roll.', ['Watchful', 6, 'nolead', 1, 'def', 'Defending: the enemy gets no re-rolls.'], 'watch');
-K('dc24', 'DC', 'C', 'Last Prayer', 'onroad', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'On the Unlit Road: remove 1 corruption and hide the Relic.', ['Final Stand', 1, 'plus', 1, '', '+1 to your rolls.']);
+K('dc23', 'DC', 'C', 'The Monks Watch', '', [], 'Stays in play until the Furnace Road. Lamp Wraiths give the Watch no re-roll.', ['Watchful', 6, 'nolead', 1, 'def', 'Defending: the enemy gets no re-rolls.'], 'watch');
+K('dc24', 'DC', 'C', 'Last Prayer', 'onroad', [{ o: 'heal', n: 1 }, { o: 'hide' }], 'On the Furnace Road: remove 1 corruption and hide the Relic.', ['Final Stand', 1, 'plus', 1, '', '+1 to your rolls.']);
 // ------------------------------------------------ Dawn: strategy deck (12 muster + 12 army)
 K('ds01', 'DS', 'M', 'Call of the Monks', 'own:lanternvale', [{ o: 'rec', at: ['lanternvale'], nat: 'gr', u: ['e'] }], 'Lychnia raises 1 Mountain Monks cataphract.', ['Cliff Bows', 4, 'hit', 1, 'nat:gr', 'Mountain Monks army: score 1 extra hit.']);
 K('ds02', 'DS', 'M', 'Armourers\' Levy', 'own:hammerdeep', [{ o: 'rec', at: ['hammerdeep'], nat: 'df', u: ['r', 'r'] }], 'Sideros raises 2 Chaldon Smiths skutatoi.', ['Hammer and Anvil', 5, 'dice', 1, 'nat:df', 'Chaldon Smiths army: +1 die.']);
@@ -55,18 +55,18 @@ K('ds22', 'DS', 'A', 'The Strategoi Council', '', [{ o: 'draw', d: 'DS' }, { o: 
 K('ds23', 'DS', 'A', 'Ambush at the Ford', 'adjD', [{ o: 'attack' }], 'An Empire army attacks now.', ['Ford Ambush', 3, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
 K('ds24', 'DS', 'A', 'Eunuch\'s Whisper', '', [{ o: 'discardOpp', n: 1 }, { o: 'draw', d: 'DS' }], 'The Night Court discards a random card. Draw a strategy card.', ['Double Agent', 1, 'cancel', 1, '', 'Cancel the enemy combat card.']);
 // ------------------------------------------------ the Gloam: character deck (24 character cards)
-K('gc01', 'GC', 'C', 'The Black Coil', '', [{ o: 'tile', k: 'gcoil' }], 'Add the Black coil tile (a die of corruption, stops a step) for the Unlit Road.', ['Strangling Coil', 4, 'minus', 1, '', 'Enemy rolls -1 this round.']);
-K('gc02', 'GC', 'C', 'The Dark Lamp Calls', '', [{ o: 'tile', k: 'gcrown' }], 'Add the Lamp calls tile (a die, reveals, stops) for the Unlit Road.', ['Dread Call', 2, 'nolead', 1, '', 'The enemy gets no re-rolls.']);
-K('gc03', 'GC', 'C', 'The Cistern Maw', '', [{ o: 'tile', k: 'gmaw' }], 'Add the Cistern maw tile (3 corruption, stops) for the Unlit Road.', ['From Below', 5, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
-K('gc04', 'GC', 'C', 'The Court Spies', '', [{ o: 'tile', k: 'gwatch' }], 'Add the Court spies tile (1 corruption, reveals, stops) for the Unlit Road.', ['Silent Sentries', 7, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
+K('gc01', 'GC', 'C', 'The Black Coil', '', [{ o: 'tile', k: 'gcoil' }], 'Add the Black coil tile (a die of corruption, stops a step) for the Furnace Road.', ['Strangling Coil', 4, 'minus', 1, '', 'Enemy rolls -1 this round.']);
+K('gc02', 'GC', 'C', 'The Dark Lamp Calls', '', [{ o: 'tile', k: 'gcrown' }], 'Add the Lamp calls tile (a die, reveals, stops) for the Furnace Road.', ['Dread Call', 2, 'nolead', 1, '', 'The enemy gets no re-rolls.']);
+K('gc03', 'GC', 'C', 'The Cistern Maw', '', [{ o: 'tile', k: 'gmaw' }], 'Add the Cistern maw tile (3 corruption, stops) for the Furnace Road.', ['From Below', 5, 'hit', 1, 'att', 'Attacking: score 1 extra hit.']);
+K('gc04', 'GC', 'C', 'The Court Spies', '', [{ o: 'tile', k: 'gwatch' }], 'Add the Court spies tile (1 corruption, reveals, stops) for the Furnace Road.', ['Silent Sentries', 7, 'shield', 1, 'def', 'Defending: ignore 1 hit.']);
 K('gc05', 'GC', 'C', 'Court Hounds', 'huntbox', [{ o: 'hunttile' }], 'Draw a watch tile against the Relic now (the Watch counts 0).', ['Baying Pack', 6, 'charge', 1, 'att', 'Attacking: +1 to rolls in round 1.']);
 K('gc06', 'GC', 'C', 'Whispers of the Lamp', 'revealed', [{ o: 'taint', n: 1 }], 'The Relic is revealed: +1 corruption.', ['Whispers', 8, 'minus', 1, 'def', 'Defending: enemy rolls -1.']);
 K('gc07', 'GC', 'C', 'Eyes in the Crowd', 'riderNear', [{ o: 'reveal' }], 'A Lamp Wraith is in or next to the Relic\'s region: reveal it.', ['Eyes Everywhere', 3, 'cancel', 1, '', 'Cancel the enemy combat card.']);
 K('gc08', 'GC', 'C', 'Omens of Ruin', 'revealed', [{ o: 'hunttile' }], 'The Relic is revealed: draw a watch tile (the Watch counts 0).', ['Despair', 4, 'nolead', 1, 'att', 'Attacking: the enemy gets no re-rolls.']);
-K('gc09', 'GC', 'C', 'The Spies\' Web', '', [], 'Stays in play until the Unlit Road. Each watch roll gets 1 more re-roll.', ['Net', 9, 'lead', 1, '', '+1 strategos re-roll.'], 'net');
+K('gc09', 'GC', 'C', 'The Spies\' Web', '', [], 'Stays in play until the Furnace Road. Each watch roll gets 1 more re-roll.', ['Net', 9, 'lead', 1, '', '+1 strategos re-roll.'], 'net');
 K('gc10', 'GC', 'C', 'Mountain Frost', 'prog2', [{ o: 'taint', n: 1 }], 'The Relic has moved 2+ steps unseen: +1 corruption.', ['Frostbite', 7, 'minus', 1, '', 'Enemy rolls -1 this round.']);
 K('gc11', 'GC', 'C', 'Traitor in the Camp', 'betray', [{ o: 'kill', who: 'random' }], 'Revealed next to a Night Court army: a random companion falls.', ['Dagger in the Dark', 1, 'hit', 1, '', 'Score 1 extra hit.']);
-K('gc12', 'GC', 'C', 'The Relic\'s Weight', 'onroad', [{ o: 'taint', n: 1 }], 'The Relic is on the Unlit Road: +1 corruption.', ['Heavy Burden', 5, 'stop', 1, 'def', 'Defending: the battle ends after this round.']);
+K('gc12', 'GC', 'C', 'The Relic\'s Weight', 'onroad', [{ o: 'taint', n: 1 }], 'The Relic is on the Furnace Road: +1 corruption.', ['Heavy Burden', 5, 'stop', 1, 'def', 'Defending: the battle ends after this round.']);
 K('gc13', 'GC', 'C', 'Wraiths Abroad', 'riders', [{ o: 'nzmove' }], 'Move your Lamp Wraiths and minions.', ['Wings of Dread', 3, 'nolead', 1, '', 'The enemy gets no re-rolls.']);
 K('gc14', 'GC', 'C', 'Summon the Wraiths', 'ridersPool', [{ o: 'recRiders', n: 2 }], 'Place 2 Lamp Wraiths from reserve in Throne strongholds.', ['Shrieks', 6, 'minus', 1, '', 'Enemy rolls -1 this round.']);
 K('gc15', 'GC', 'C', 'The Marshal\'s Terror', 'marshalArmy', [{ o: 'attack', c: 'marshal' }], 'The Wraith-Marshal\'s army attacks now.', ['Black Strategos', 2, 'lead', 2, 'lead', 'With a strategos: +2 strategos re-rolls.']);

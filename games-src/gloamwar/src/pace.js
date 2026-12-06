@@ -31,7 +31,7 @@ PACE.say = function (e) {
     case 'rider': return 'A rider flies to ' + rn(e.to);
     case 'char': return CHARS[e.c].short + ' joins at ' + rn(e.rid);
     case 'death': return CHARS[e.c].short + ' falls';
-    case 'road': return 'The relic reaches the Unlit Road';
+    case 'road': return 'The relic reaches the Furnace Road';
     case 'reveal': return 'The relic is revealed';
   }
   return null;
@@ -67,7 +67,7 @@ function pMean(e) {
     case 'rider': if (me === 'G') return null; return { t: 'A rider closes in on ' + rn(e.to), why: 'Riders near the relic make the Watch stronger.', rids: [e.to] };
     case 'char': if (!CHARS[e.c] || (CHARS[e.c].side || 'D') === me) return null; return { t: 'Enemy champion ' + CHARS[e.c].short + ' arrives', why: 'Each champion gives the rival one more die a turn.', rids: REG[e.rid] ? [e.rid] : [] };
     case 'death': if (!CHARS[e.c]) return null; return { t: CHARS[e.c].short + ' falls', why: (CHARS[e.c].side || 'D') === me ? 'You lose that hero for good.' : 'One enemy champion fewer: one die less for the rival.', rids: [] };
-    case 'road': return { t: 'The relic reaches the Unlit Road', why: 'Only a few steps remain to the Furnace.', rids: [] };
+    case 'road': return { t: 'The relic reaches the Furnace Road', why: 'Only a few steps remain to the Furnace.', rids: [] };
     case 'reveal': return { t: 'The Watch sees ' + lan, why: 'It must hide again before it can walk.', rids: here };
   }
   return null;

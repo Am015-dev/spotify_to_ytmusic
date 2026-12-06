@@ -388,7 +388,7 @@ TB.goalInfo = function (G) {
     case 'war': (g.nats || [g.nat]).forEach(function (n) { var s = G.pol[n].s, t = TB.p0[n] = Math.max(TB.p0[n] || 0, s, 1), c = TB.cap(n); out.parts.push(NATIONS[n].short + ' ' + (t - s) + '/' + t); if (c) out.marks.push({ rid: c, nat: n, done: t - s, tot: t, ok: s === 0 }); }); break;
     case 'take': case 'hold': i = 0; g.rids.forEach(function (r) { var ok = controller(G, r) === me; if (ok) i++; out.marks.push({ rid: r, ok: ok }); }); out.parts.push((g.k === 'take' ? 'Taken ' : 'Held ') + i + '/' + (g.n || g.rids.length)); break;
     case 'clear': i = !armyAt(G, g.rid, other(me)); out.marks.push({ rid: g.rid, ok: i }); out.parts.push(i ? 'Army gone' : 'Army still there'); break;
-    case 'walk': out.parts.push('Steps ' + Math.min(g.n, (G.scn.walk || 0)) + '/' + g.n); break;
+    case 'walk': out.parts.push('Steps ' + Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)) + '/' + g.n); break;   // same count as the win test (campaign.js X.walked)
     case 'road': out.parts.push(G.F.road < 0 ? 'Not on the road yet' : g.n > 0 ? 'Road step ' + G.F.road + '/' + g.n : 'On the road'); break;
     case 'taint': out.parts.push('Corruption ' + G.F.taint + '/' + g.n); break;
     case 'safe': out.parts.push('Corruption ' + G.F.taint + ', lose at ' + g.n); break;
