@@ -30,7 +30,7 @@ COACH.get = function () {
       case 'reveal': case 'attack': rid = m.to; el = cReg(m.to); t = (p.h === 'attack' ? 'Attack ' : 'Tap ') + rn(m.to); break;
       case 'recruit':
         if (m.t === 'recdone') { el = cAct('recdone'); t = 'Done mustering'; }
-        else if (UI.src && UI.src.kind === 'rec') { if (UI.src.rid !== m.rid) return null; el = cAct('rec-' + m.k); t = 'Raise ' + ({ r: 'a skutatos', e: 'an cataphract', l: 'a strategos' }[m.k]) + ' at ' + rn(m.rid); }
+        else if (UI.src && UI.src.kind === 'rec') { if (UI.src.rid !== m.rid) return null; el = cAct('rec-' + m.k); t = 'Raise ' + ({ r: 'a skutatos', e: 'a cataphract', l: 'a strategos' }[m.k]) + ' at ' + rn(m.rid); }
         else { rid = m.rid; el = cReg(m.rid); t = 'Muster at ' + rn(m.rid); }
         break;
       case 'amove': case 'charmove': case 'nzmove':
