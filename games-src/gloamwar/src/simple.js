@@ -178,7 +178,7 @@ step = function () {
   if (!SIMPLE.active() || !G) return _gwStep();
   if (SIMPLE.pending) { render(); return; }
   if (G.win) { SIMPLE.cur = null; return _gwStep(); }
-  if (SIMPLE.checkT < G.turn) { SIMPLE.checkT = G.turn; if (G.turn > 1) { SIMPLE.pending = 'check'; SIMPLE.skip = false; SIMPLE.cur = null; render(); var tc = G.turn; if (!UI.fast && !(window.PACE && PACE.mode() === 'tap')) setTimeout(function () { if (SIMPLE.pending === 'check' && G && G.turn === tc) SIMPLE.act('next'); }, 1800); return; } }
+  if (SIMPLE.checkT < G.turn) { SIMPLE.checkT = G.turn; if (G.turn > 1) { SIMPLE.pending = 'check'; SIMPLE.skip = false; SIMPLE.cur = null; render(); var tc = G.turn; if (!UI.fast && !(window.PACE && PACE.mode() === 'slow')) setTimeout(function () { if (SIMPLE.pending === 'check' && G && G.turn === tc) SIMPLE.act('next'); }, 1800); return; } }
   var s = sideToAct(G);
   if (!human(s)) {
     SIMPLE.cur = null;
@@ -273,7 +273,7 @@ SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
   SIMPLE.why = '';
   if (G.win) { q = G.win.side === me ? 'Victory!' : 'Defeat'; sub = 'The war is decided.'; }
-  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Lantern ' + t.w + ' of ' + t.n + ' steps · danger ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; btns = '<button type="button" class="sbtn pri" data-act="next" data-primary="1"><b>Next turn</b><span class="sml">' + (window.PACE && PACE.mode() === 'tap' && !UI.fast ? 'start turn ' + G.turn : 'goes on by itself in a moment') + '</span></button>'; SIMPLE.why = 'Each turn: the lantern, the dice, your moves, the rival\'s moves, then this check.'; }
+  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Lantern ' + t.w + ' of ' + t.n + ' steps · danger ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; btns = '<button type="button" class="sbtn pri" data-act="next" data-primary="1"><b>Next turn</b><span class="sml">' + (window.PACE && PACE.mode() === 'slow' && !UI.fast ? 'start turn ' + G.turn : 'goes on by itself in a moment') + '</span></button>'; SIMPLE.why = 'Each turn: the lantern, the dice, your moves, the rival\'s moves, then this check.'; }
   else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its hunt dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><span class="sml">each die is one action this turn</span></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
   else if (P === 'round') { q = 'Battle'; sub = ''; }
   else if (P === 'hunt') { q = 'The hunt'; sub = ''; }

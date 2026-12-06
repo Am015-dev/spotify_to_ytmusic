@@ -9,7 +9,7 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
        'icons.js': os.path.join(S, 'icons.js'), 'names.js': os.path.join(S, 'names.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
        'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'dice.js': os.path.join(S, 'dice.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'),
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'), 'roll.js': os.path.join(S, 'roll.js'),
        'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
