@@ -58,3 +58,6 @@ html.nofx #sscene .tbl{animation:none;transform:rotate(80deg);opacity:.45}
 @media (min-width:900px){#map .tok.tbf .tg{transform:scale(max(1,calc(var(--ik,1) * 1.2)))}}
 /* the calm map hides badge text away from the step; a miniature group keeps its '+N' (part of the figure count) and a held/selected count */
 body.gws:not(.gws-all) #dyn .tok.tbf .more text,body.gws:not(.gws-all) #dyn .tok.tbf.lp .cnt text,body.gws:not(.gws-all) #dyn .tok.tbf.sel .cnt text,body.gws:not(.gws-all) #dyn .tok.tbf.legal .cnt text{display:inline}
+/* static map text drawn for the flat board (Kiln road steps, water names) gets a little larger under the tilt so it stays >=16 px on PC */
+body.tb3d #map .ico-road text{font-size:20px}
+body.tb3d #map g[pointer-events="none"] > text[font-size="16"]{font-size:19px}
