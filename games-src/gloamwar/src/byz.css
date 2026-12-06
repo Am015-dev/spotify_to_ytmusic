@@ -1,0 +1,83 @@
+/* ---------- Basileia look (6 Dec 2026): imperial purple, gold leaf, lapis, deep red, ivory. Loaded last; look only (colours,
+   textures, frames, fonts), never sizes or positions. Patterns are inline SVG, no requests. */
+:root{--byz-purple:#4a1a5e;--byz-purple2:#2a0d38;--byz-night:#170a22;--byz-gold:#d4a937;--byz-gold2:#f2d27a;--byz-gold3:#b8862a;
+ --byz-lapis:#1f4f9a;--byz-lapis2:#12336e;--byz-red:#8e1b1b;--byz-red2:#4a0a0c;--byz-ivory:#f6eedb;--byz-ivory2:#e9dcbc;--byz-ink:#22102c;
+ --byz-disp:'Cinzel',Georgia,serif;
+ --byz-mosaic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' fill='%23140820'/%3E%3Cg fill='%23321243'%3E%3Crect x='1' y='1' width='10' height='10'/%3E%3Crect x='37' y='13' width='10' height='10'/%3E%3Crect x='73' y='1' width='10' height='10'/%3E%3Crect x='13' y='49' width='10' height='10'/%3E%3Crect x='61' y='61' width='10' height='10'/%3E%3Crect x='85' y='37' width='10' height='10'/%3E%3Crect x='25' y='85' width='10' height='10'/%3E%3C/g%3E%3Cg fill='%232a0f3a'%3E%3Crect x='13' y='1' width='10' height='10'/%3E%3Crect x='49' y='1' width='10' height='10'/%3E%3Crect x='1' y='25' width='10' height='10'/%3E%3Crect x='25' y='37' width='10' height='10'/%3E%3Crect x='73' y='25' width='10' height='10'/%3E%3Crect x='49' y='49' width='10' height='10'/%3E%3Crect x='1' y='73' width='10' height='10'/%3E%3Crect x='85' y='73' width='10' height='10'/%3E%3Crect x='61' y='85' width='10' height='10'/%3E%3C/g%3E%3Cg fill='%23241038'%3E%3Crect x='25' y='1' width='10' height='10'/%3E%3Crect x='61' y='13' width='10' height='10'/%3E%3Crect x='13' y='25' width='10' height='10'/%3E%3Crect x='49' y='25' width='10' height='10'/%3E%3Crect x='37' y='61' width='10' height='10'/%3E%3Crect x='73' y='73' width='10' height='10'/%3E%3Crect x='1' y='49' width='10' height='10'/%3E%3Crect x='49' y='85' width='10' height='10'/%3E%3C/g%3E%3Cg fill='%2316284d'%3E%3Crect x='85' y='13' width='10' height='10'/%3E%3Crect x='25' y='61' width='10' height='10'/%3E%3Crect x='61' y='37' width='10' height='10'/%3E%3C/g%3E%3Cg fill='%23a8842c' opacity='.55'%3E%3Crect x='37' y='37' width='10' height='10'/%3E%3Crect x='85' y='85' width='10' height='10'/%3E%3Crect x='13' y='73' width='10' height='10'/%3E%3C/g%3E%3C/svg%3E");
+ --byz-key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='24' height='24' fill='%232a0d38'/%3E%3Cpath d='M0 21H20V3H4V15H14V9H9' fill='none' stroke='%23d4a937' stroke-width='2.4'/%3E%3C/svg%3E");
+ --byz-leaf:linear-gradient(135deg,#f9e7a6 0%,#d9ae3c 34%,#f4d983 52%,#c08f2c 78%,#e9c768 100%);
+ --gold2:#f2d27a}
+/* the table: a purple mosaic floor instead of driftwood; the map framed in gold */
+body{background:var(--byz-night)}
+.gx-app{background:linear-gradient(rgba(20,8,32,.35),rgba(20,8,32,.55)),var(--byz-mosaic) 0 0/96px 96px,var(--byz-night)}
+#board,body.tb3d #board{background:radial-gradient(120% 90% at 50% 45%,rgba(74,26,94,.25),rgba(12,5,18,.8)),var(--byz-mosaic) 0 0/96px 96px,var(--byz-night)}
+#map{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 4px var(--byz-gold),0 0 0 7px var(--byz-purple2),0 0 0 9px var(--byz-gold3)}
+/* top bar: porphyry with a gold rule and a Greek-key band under it */
+body.gws #tbar,#tbar{background:linear-gradient(#3a1450,#22092f)!important;border-bottom:2px solid var(--byz-gold)}
+#tbar::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:8px;background:var(--byz-key) 0 0/16px 8px repeat-x;border-bottom:1px solid var(--byz-gold3);pointer-events:none}
+#tbar .rb:not(.sall),#tbar .tab,#zoomb button{background:radial-gradient(circle at 40% 35%,var(--byz-ivory) 0 55%,var(--byz-ivory2) 70%)!important;border:2px solid var(--byz-gold)!important;box-shadow:0 0 0 1px var(--byz-purple2),0 2px 4px rgba(0,0,0,.5)!important}
+#tbar .pc{border-color:var(--byz-gold)}
+#tbar .pc.d{background:linear-gradient(#3a63b8,var(--byz-lapis2))}#tbar .pc.g{background:linear-gradient(#b0262a,var(--byz-red2))}
+.srl li{background:rgba(242,210,122,.09);border:1px solid rgba(242,210,122,.18)}
+.srl li.on{background:var(--byz-leaf);color:var(--byz-ink);box-shadow:0 0 0 2px #fff0c0,0 0 14px rgba(242,210,122,.55)}
+#tbar .rb.sall{border-color:rgba(242,210,122,.5)}
+/* the dock: a dark porphyry panel with a gold edge */
+#dock,body.gws #dock{background:linear-gradient(rgba(42,13,56,.92),rgba(23,10,34,.96)),var(--byz-mosaic) 0 0/96px 96px;border-top:2px solid var(--byz-gold);box-shadow:inset 0 1px 0 rgba(242,210,122,.25),0 -3px 10px rgba(0,0,0,.45)}
+@media (min-width:1000px){#dock,body.gws #dock{border-top:0;border-left:2px solid var(--byz-gold);box-shadow:inset 3px 0 0 var(--byz-purple2),inset 5px 0 0 rgba(212,169,55,.5)}}
+.sq{border-left-color:var(--byz-gold)}
+.slog{background:rgba(12,5,18,.55);border-color:rgba(212,169,55,.45)}.slog h4{font-family:var(--byz-disp);color:var(--byz-gold2)}
+/* dice chips and buttons: ivory tiles, gold leaf for the main action, purple glass for the rest */
+.stdie{background:linear-gradient(145deg,#fdf8ea,var(--byz-ivory2));border-color:var(--byz-gold3);box-shadow:0 3px 0 #7a5a1c}
+.gws.gside .stdie,.stdie.g{border-color:var(--byz-red)}
+.stdie.lit{box-shadow:0 3px 0 #7a5a1c,0 0 0 3px var(--byz-gold2),0 0 12px 2px rgba(242,210,122,.7)}
+.stdie small{color:#3a2a14}
+.sbtn.pri{background:var(--byz-leaf);color:var(--byz-ink);border:2px solid #fff0c0;box-shadow:0 3px 0 #7a5a1c,0 0 18px rgba(242,210,122,.35)}
+.sbtn.sec{background:rgba(74,26,94,.55);border:1.5px solid rgba(242,210,122,.55)}
+.sbtn .sbd,.sdie,.sun .uic{background:var(--byz-ivory)}
+.snew{background:var(--byz-gold2);color:var(--byz-ink)}
+.die{background:linear-gradient(145deg,#fdf8ea,var(--byz-ivory2));border-color:var(--byz-gold3)}.die.g{background:linear-gradient(145deg,#6a1418,#2a0608);border-color:var(--byz-gold)}
+/* windows: ivory with a gold double frame; scene boxes get an arched-window top and a gold halo */
+.sheet{background:linear-gradient(rgba(246,238,219,.96),rgba(233,220,188,.98));background-color:var(--byz-ivory);border:3px solid var(--byz-purple)!important;box-shadow:inset 0 0 0 2px var(--byz-gold),inset 0 0 0 5px var(--byz-ivory),inset 0 0 0 6px var(--byz-gold3),0 12px 30px rgba(0,0,0,.6)}
+@media (min-width:1000px){.sheet{background:linear-gradient(rgba(246,238,219,.96),rgba(233,220,188,.98))}}
+.sheet h2,#battle h3{font-family:var(--byz-disp)!important;font-weight:700;color:var(--byz-purple2)}
+#battle{background:linear-gradient(var(--byz-ivory),var(--byz-ivory2))!important;border:3px solid var(--byz-purple)!important;box-shadow:inset 0 0 0 3px var(--byz-gold),0 12px 30px rgba(0,0,0,.6)!important}
+.tw{background:linear-gradient(var(--byz-ivory),var(--byz-ivory2));border-color:var(--byz-purple);box-shadow:inset 0 0 0 2px var(--byz-gold),0 10px 26px rgba(0,0,0,.6)}
+.tw header{background:linear-gradient(#3a1450,#22092f);color:var(--byz-gold2)}
+#cbub,#cbub .ca{background:var(--byz-ivory);border-color:var(--byz-purple)}
+#sscene{background:rgba(12,5,18,.78)}
+.sbox{border:2px solid var(--byz-gold);border-radius:50% 50% 14px 14px/44px 44px 14px 14px;background-color:var(--byz-purple2);box-shadow:0 0 0 4px var(--byz-purple2),0 0 0 6px var(--byz-gold3),0 0 30px rgba(242,210,122,.25),0 14px 36px rgba(0,0,0,.6);padding-top:22px}
+.sbox h3{color:var(--byz-gold2);letter-spacing:.04em}
+.sarmy{background:rgba(12,5,18,.5)}.sarmy.d{border-color:#6f8fe0}.sarmy.g{border-color:#e0574c}
+.sart,.bart{box-shadow:0 0 0 2px var(--byz-gold),0 0 12px rgba(242,210,122,.55)}
+.sd{background:var(--byz-ivory);color:var(--byz-ink)}.sd.hit{background:var(--byz-gold2);box-shadow:0 0 0 2px #fff6d8,0 0 10px var(--byz-gold)}
+/* the tray: 3D dice in ivory and gold; pips are small Greek crosses */
+#dtray{background:linear-gradient(rgba(42,13,56,.95),rgba(23,10,34,.97));border-color:var(--byz-gold)!important}
+#dtray .dt-t,#dexp .dx-t{font-family:var(--byz-disp);color:var(--byz-gold2)}
+#dtray .dt-l{background:var(--byz-lapis)}#dtray .dt-row.g .dt-l{background:var(--byz-red)}
+.d3 .fc{background:linear-gradient(145deg,#fdf8ea,var(--byz-ivory2));border-color:var(--byz-gold3)}
+.d3.g .fc{background:linear-gradient(145deg,#fbeee6,#ead2c6);border-color:var(--byz-red)}
+.d3 .pp i{border-radius:0;margin:7%}
+.d3 .pp i.on{background:var(--byz-purple);clip-path:polygon(36% 0,64% 0,64% 36%,100% 36%,100% 64%,64% 64%,64% 100%,36% 100%,36% 64%,0 64%,0 36%,36% 36%)}
+.d3.g .pp i.on{background:var(--byz-red)}
+.d3.hit .fc:first-child{background:var(--byz-leaf);border-color:#fff0c0;box-shadow:0 0 14px 4px rgba(242,210,122,.85)}
+/* banners and beats: porphyry ribbons edged in gold, Cinzel letters */
+#gwban{font-family:var(--byz-disp)!important;font-weight:700;letter-spacing:.06em;color:var(--byz-gold2);background:linear-gradient(90deg,transparent,rgba(42,13,56,.92) 18%,rgba(42,13,56,.92) 82%,transparent);border-top:1px solid rgba(212,169,55,.7);border-bottom:1px solid rgba(212,169,55,.7)}
+#pbeat{font-family:var(--byz-disp);font-weight:700;background:rgba(42,13,56,.94);border-color:var(--byz-gold);color:var(--byz-ivory)}
+#pbeat.d{background:rgba(18,40,90,.95);border-color:var(--byz-gold)}#pbeat.g{background:rgba(70,10,12,.95);border-color:var(--byz-gold)}
+#ribbons .ribbon{background:linear-gradient(var(--byz-ivory),var(--byz-ivory2));border-color:var(--byz-gold3);color:var(--byz-ink)}
+#tbar .rb.sall{background:rgba(242,210,122,.12);color:var(--byz-gold2)}
+/* PC: seven dice chips in a narrow rail clipped their words; let them take two rows instead */
+@media (min-width:1000px){#sdock .stray{flex-wrap:wrap}#sdock .stray .stdie{min-width:64px;flex-basis:64px}}
+/* title: BASILEIA set in Cinzel gold leaf over porphyry, eagle-and-laurel crest, gold-framed quick-game row */
+#title{background:#12061c}
+#title .logo{font-family:var(--byz-disp);font-weight:700;font-size:clamp(2.6rem,12.5vw,5rem);letter-spacing:.08em;line-height:1;color:#f2d27a;background:var(--byz-leaf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #2a0d38) drop-shadow(0 3px 0 #120414) drop-shadow(0 0 18px rgba(212,169,55,.45));padding:0 .1em}
+#title .sub{margin:-4px 0 0;font-family:var(--byz-disp);font-weight:700;font-size:clamp(14px,3.9vw,20px);letter-spacing:.14em;text-transform:uppercase;color:var(--byz-ivory);text-shadow:0 1px 4px #120414;display:flex;align-items:center;gap:10px}
+#title .sub::before,#title .sub::after{content:'';width:clamp(18px,8vw,48px);height:8px;background:var(--byz-key) 0 0/16px 8px repeat-x;border-top:1px solid var(--byz-gold3);border-bottom:1px solid var(--byz-gold3)}
+#title #crest{width:104px;height:104px;filter:drop-shadow(0 0 14px rgba(212,169,55,.45)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+#title .tag{color:var(--byz-ivory)}
+#title .btn{background:rgba(42,13,56,.9);color:var(--byz-ivory);border-color:var(--byz-gold)}
+#title .btn.pri{background:var(--byz-leaf);color:var(--byz-ink);border-color:#fff0c0;font-family:var(--byz-disp);font-weight:700;letter-spacing:.08em}
+#title .seg{border-color:var(--byz-gold);background:rgba(42,13,56,.9)}#title .seg button+button{border-color:var(--byz-gold)}#title .seg button.on{background:var(--byz-ivory);color:var(--byz-ink)}
+#title .qrow{background:rgba(23,8,34,.82);border:1px solid rgba(212,169,55,.6);box-shadow:inset 0 0 0 3px rgba(23,8,34,.82),inset 0 0 0 4px rgba(212,169,55,.3)}
+#title .tcorner .rb{background:rgba(42,13,56,.9);border:2px solid var(--byz-gold);color:var(--byz-ivory)}#title .tcorner .rb svg path{stroke:var(--byz-ivory)}
+@media (max-width:600px){#title .sub{letter-spacing:.08em}#title .sub::before,#title .sub::after{display:none}}

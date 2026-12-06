@@ -65,7 +65,7 @@ const url = 'file://' + path.join(__dirname, '..', 'gloamwar.html');
   ['move', 'battle', 'taint', 'card'].forEach(k => { if (!pt.seen[k]) res.fails.push('no ' + k + ' animation seen in play'); });
   if (!pt.seen.capture) {   // a capture may not happen in 3 turns: fire the real capture animation on a real region and check the flag element
     const ok = await p.evaluate(() => { PACE.anim({ k: 'capture', rid: 'silverbough', s: 'G' }); return !!document.querySelector('.pa-flag'); });
-    res.capture = ok ? 'flag element shown (forced on Silverbough, not reached in play)' : 'missing'; if (!ok) res.fails.push('no capture flag');
+    res.capture = ok ? 'flag element shown (forced on Argyra, not reached in play)' : 'missing'; if (!ok) res.fails.push('no capture flag');
   }
   if (errs.length) res.fails.push('page errors');
   res.fails = res.fails.slice(0, 12);

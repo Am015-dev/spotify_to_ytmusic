@@ -25,5 +25,6 @@ for f, (q, a, b, ea, eb) in S.CHOICES.items():
         c = next(x for x in d['chapters'] if x['id'] == FLAG_AT[f]); c['choice'] = {'f': f, 'q': q, 'a': [a, ea], 'b': [b, eb], 'story': True}
     else:
         c['choice']['q'] = q; c['choice']['a'][0] = a; c['choice']['b'][0] = b
+        if ea is not None: c['choice']['a'][1] = ea; c['choice']['b'][1] = eb   # story-only choices: the effect is story text
 json.dump(d, open(P, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(P, 'a').write('\n')
 print('story applied:', len(d['chapters']), 'chapters,', sum(1 for c in d['chapters'] if c.get('choice')), 'choices')

@@ -1,9 +1,9 @@
 /* Rolls you can follow (loaded after pace.js; simple play, real speed only). One thing at a time:
    - Action dice: the player taps Roll; the dice tumble 1.3 s, settle and STAY. Each of your dice lights for 0.6 s with what it
-     allows, then the tray shows them all with their uses and the rival's dice ("Gloam rolls 4"), and your moves come straight
+     allows, then the tray shows them all with their uses and the rival's dice ("Night Court rolls 4"), and your moves come straight
      after (no Got it). Taps on a freshly swapped button are ignored for 400 ms (ROLL.guard). Instant = the old quick tray.
    - Battle round: attacker's dice roll, settle, each hit lifts with a tick (350 ms apart, counter 1, 2, 3); then the defender's;
-     then "Dawn deals 3 · Gloam deals 1"; then losses fade one at a time (400 ms apart); then Continue. The hunt: same, one row.
+     then "Empire deals 3 · Night Court deals 1"; then losses fade one at a time (400 ms apart); then Continue. The hunt: same, one row.
    - Rival moves are said by what they mean for you (pace.js PACE.mean); a card it plays is shown face up during its beat.
    - "What just happened?" replays the last roll with its uses. A Speed chip sits on the dice card.
    Under the fake clock (UI.fast), reduced motion or Speed Instant nothing here runs: the old paths stay. */
@@ -205,7 +205,7 @@ var R_BASE = { marches: 'march', takes: 'take', attacks: 'attack', plays: 'play'
 var _rSent = PACE.sentence;
 PACE.sentence = function (acc) {
   var t = _rSent(acc), d = ROLL.die; if (!t || !d || d.s !== acc.side || acc.side === UI.side || !G) return t;
-  ROLL.die = null; return t;   // no die jargon ("Gloam uses Card: ..."): the beat says what the move means (PACE.mean)
+  ROLL.die = null; return t;   // no die jargon ("Night Court uses Card: ..."): the beat says what the move means (PACE.mean)
 };
 var _rBeat = PACE.beat;
 PACE.beat = function (acc) {

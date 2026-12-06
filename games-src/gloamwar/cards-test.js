@@ -14,10 +14,10 @@ function check(c, s, B, A) {   // returns '' when the effect matches the card, e
   const e = c.eff, has = o => e.some(x => x.o === o), fails = [];
   e.forEach(op => {
     switch (op.o) {
-      case 'cmove': if (!(A.F.prog === B.F.prog + 1 || A.F.prog === 1 || !A.F.hid || A.F.road !== B.F.road)) fails.push('company did not move'); if (A.hb.d !== B.hb.d) fails.push('a die went to the hunt box'); break;
+      case 'cmove': if (!(A.F.prog === B.F.prog + 1 || A.F.prog === 1 || !A.F.hid || A.F.road !== B.F.road)) fails.push('company did not move'); if (A.hb.d !== B.hb.d) fails.push('a die went to the watch box'); break;
       case 'tile': if (!A.specIn.concat(A.pool.map(t => t.sp)).includes(op.k)) fails.push('tile ' + op.k + ' not added'); break;
-      case 'heal': if (!has('taint') && !has('cmove') && A.F.taint !== Math.max(0, B.F.taint - op.n)) fails.push('danger ' + B.F.taint + '->' + A.F.taint); break;
-      case 'taint': if (A.F.taint !== Math.min(12, B.F.taint + op.n)) fails.push('danger ' + B.F.taint + '->' + A.F.taint); break;
+      case 'heal': if (!has('taint') && !has('cmove') && A.F.taint !== Math.max(0, B.F.taint - op.n)) fails.push('corruption ' + B.F.taint + '->' + A.F.taint); break;
+      case 'taint': if (A.F.taint !== Math.min(12, B.F.taint + op.n)) fails.push('corruption ' + B.F.taint + '->' + A.F.taint); break;
       case 'hide': if (!A.F.hid && !has('cmove')) fails.push('not hidden'); break;
       case 'draw': { const k = e.filter(x => x.o === 'draw' && x.d === op.d).length; if (B.deck[op.d].length - A.deck[op.d].length !== Math.min(k, B.deck[op.d].length)) fails.push('deck ' + op.d + ' not drawn'); break; }
       case 'pol': { const p0 = B.pol[op.nat], p1 = A.pol[op.nat]; if (op.wake && W.NATIONS[op.nat].side === 'D' && !p1.a) fails.push(op.nat + ' asleep'); if (op.n && p0.s > 0 && p1.s >= p0.s && !(p0.s === 1 && !p1.a) && !(A.table.G.some(x => W.CARD[x].tab === 'bribes'))) fails.push(op.nat + ' did not step'); break; }
@@ -32,7 +32,7 @@ function check(c, s, B, A) {   // returns '' when the effect matches the card, e
       case 'wakeAny': if (['gr', 'df', 'au', 'hl', 'va'].filter(n => A.pol[n].a).length !== ['gr', 'df', 'au', 'hl', 'va'].filter(n => B.pol[n].a).length + 1) fails.push('nobody woke'); break;
       case 'polAny': { const st = ['gr', 'df', 'au', 'hl', 'va'].filter(n => A.pol[n].s < B.pol[n].s).length; if (st < Math.min(op.n, ['gr', 'df', 'au', 'hl', 'va'].filter(n => B.pol[n].a && B.pol[n].s > 0).length)) fails.push('only ' + st + ' stepped'); break; }
       case 'rec': { const want = op.u.length, got = ['r', 'e', 'l'].reduce((t, u, i) => t + B.R[op.nat][i] - A.R[op.nat][i], 0); if (got < 1 || got > want) fails.push('raised ' + got + ' of ' + want); break; }
-      case 'recHere': case 'recComp': { const sd = s; if (onMap(A, sd) !== onMap(B, sd) + 1) fails.push('no knight raised'); break; }
+      case 'recHere': case 'recComp': { const sd = s; if (onMap(A, sd) !== onMap(B, sd) + 1) fails.push('no cataphract raised'); break; }
       case 'recWar': case 'recRiders': { if (onMap(A, s) - onMap(B, s) < 1 || onMap(A, s) - onMap(B, s) > op.n) fails.push('raised ' + (onMap(A, s) - onMap(B, s))); break; }
       case 'hitsNear': case 'hitsNearG': case 'hitsIn': case 'hitsRider': case 'hitsDawnNear': { const d = enemyHits(B, s) - enemyHits(A, s); if (d < 1 || d > op.n + 1) fails.push('enemy lost ' + d + ' hit points'); break; }
       default: fails.push('op ' + op.o + ' has no check');
