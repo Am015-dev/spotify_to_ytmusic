@@ -139,6 +139,9 @@ actionDice = function (e) {
   var eyes = e.gz ? e.gz + ' eye' + (e.gz > 1 ? 's' : '') + ' join the hunt' : '';
   var rows = [{ label: 'You roll ' + mine.length, side: me, dice: mine, note: me === 'G' ? eyes : '' }, { label: rv + ' rolls ' + theirs.length, side: them, dice: theirs, note: them === 'G' ? eyes : '' }];
   ROLL.last = { rows: rows, me: me, turn: G.turn }; ROLL.fresh = true;
+  if (G.turn > 1) {   // after turn 1 the cast is a small strip (both rows) under the top bar and your moves follow at once: no big panel, no tap
+    rows[0].label = 'You'; rows[1].label = rv; var tm = DICE.roll(rows, { kind: 'act', hold: 1100 }), tg = document.getElementById('dtray'); if (tg) tg.classList.add('mini'); return tm;
+  }
   var t = DICE.roll(rows, { kind: 'act', title: 'Turn ' + G.turn + ': the dice are cast', keep: true });
   SIMPLE.pending = 'dice'; ROLL.stage = { done: false, turn: G.turn }; ROLL.clear(); ROLL.key = null;
   var tr = document.getElementById('dtray'); tr.classList.add('hold');
@@ -211,7 +214,7 @@ var _rBeat = PACE.beat;
 PACE.beat = function (acc) {
   var r = _rBeat(acc); if (acc.side !== UI.side) ROLL.die = null; if (!r || !ROLL.on()) return r;
   var c = null; acc.evs.forEach(function (e) { if (e.k === 'card' && e.s !== UI.side && CARD[e.c]) c = e.c; });
-  if (c && window.cardHtml) { var old = document.getElementById('rivcard'); if (old) old.remove(); var d = mk('div', '', cardHtml(c)); d.id = 'rivcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
+  if (c && window.cardHtml) { var old = document.getElementById('rivcard'); if (old) old.remove(); var cd = CARD[c], d = mk('div', '', '<div class="rcb' + (cd.deck[0] === 'G' ? ' g' : '') + '"><span class="rci">' + ico(TYPE_ICON[cd.type], cd.deck[0] === 'G' ? '#f6e3d3' : '#1f1812', 64) + '</span><span class="rct"><em>Rival card</em><b>' + cd.n + '</b><span>' + cd.text + '</span></span></div>'); d.id = 'rivcard'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Card played: ' + CARD[c].n); document.body.appendChild(d);
     try { document.body.classList.add('rivcard-on'); var bn = document.getElementById('pbeat').getBoundingClientRect(), dk = document.getElementById('dock').getBoundingClientRect(), top = Math.round(bn.bottom + 10), room = (dk.top > top + 120 ? dk.top : innerHeight) - top - 10;   // between the banner and the dock, never over Continue
       d.style.top = top + 'px'; var h = d.offsetHeight; if (h > room) d.style.width = Math.max(120, Math.floor(d.offsetWidth * room / h)) + 'px'; } catch (x) { } }
   return r;

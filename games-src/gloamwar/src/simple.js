@@ -299,7 +299,7 @@ function sBtn(o, i, pri) {
   try { if (o.c && o.c !== 'lantern' && o.c !== 'attack' && o.c !== 'march' && !localStorage.getItem('gw-new-' + o.c)) nw = '<em class="snew">New</em>'; } catch (e) { }
   var df = o.m.t === 'die' && G.dice[UI.side] ? G.dice[UI.side][o.m.i] : null, di = df ? '<i class="sbd" title="uses your ' + DICE.word(df) + ' die">' + ico(FACE_ICON[df], FACE_INK[df] || '#1f1812', 20) + '</i>' : '';
   var od = ''; try { if (G.pend && G.pend.h === 'battle' && window.ADV && ['cont', 'stand', 'field', 'walls', 'retreat', 'bcard'].indexOf(o.m.t) >= 0) { var r = o._sim || ADV.sim(o.m, 16); if (r) od = o.m.t === 'retreat' ? ' · gives up ' + rn(G.pend.d.to) + (r.lost >= 0.5 ? ', −' + Math.round(r.lost) + ' troops' : ', no troops lost') : ' · win ' + r.p + '%' + (r.lost >= 0.5 ? ' · −' + Math.round(r.lost) : ''); } } catch (e) { }
-  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + (df ? ' · ' + DICE.word(df) + ' die' : '') + '</span></button>';
+  return '<button type="button" class="sbtn ' + (pri ? 'pri' : 'sec') + (di ? ' hasd' : '') + '" data-o="' + i + '"' + (df ? ' data-f="' + df + '"' : '') + (pri ? ' data-primary="1"' : ' data-secondary="1"') + '>' + di + '<b>' + nw + L[0] + '</b><span class="sml">' + L[1] + od + '</span></button>';
 }
 SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
