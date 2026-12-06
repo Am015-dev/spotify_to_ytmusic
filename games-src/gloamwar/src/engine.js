@@ -99,7 +99,7 @@ function checkMilitary(G) {
 }
 
 // ---------------------------------------------------------------- turn flow
-function diceCount(G, side) { var n = DICE0[side]; for (var c in CHARS) if (CHARS[c].die === side && G.C[c] !== 'out' && G.C[c] !== 'dead') n++; return Math.min(n, DICEMAX[side]); }
+function diceCount(G, side) { var n = DICE0[side]; for (var c in CHARS) if (CHARS[c].die === side && G.C[c] !== 'out' && G.C[c] !== 'dead') n++; n = Math.min(n, DICEMAX[side]); if (G.scn && G.scn.xd) n = Math.max(1, n + (G.scn.xd[side] || 0)); return n; }   // a Story chapter's fronts/event can add or take a die (arc.js)
 function drawCard(G, side, k) { var d = G.deck[k]; if (!d.length) return null; var c = d.pop(); G.hand[side].push(c); return c; }
 function startTurn(G) {
   G.turn++; G.phase = 'start';
@@ -111,7 +111,7 @@ function startTurn(G) {
 }
 function handLimit(G, side) { if (G.hand[side].length > 6) { G.pend = { h: 'discard', side: side, d: { back: G.pend } }; return true; } return false; }
 function companions(G) { return COMPANIONS.concat(['wretch']).filter(function (c) { return G.C[c] === 'F' && c !== 'wretch'; }); }
-function huntRange(G) { var mx = Math.max(1, companions(G).length); mx = Math.min(mx, diceCount(G, 'G')); var mn = G.retrieved > 0 ? 1 : 0; return [mn, mx]; }
+function huntRange(G) { var mx = Math.max(1, companions(G).length); mx = Math.min(mx, diceCount(G, 'G')); var mn = G.retrieved > 0 ? 1 : 0; if (G.scn && G.scn.hmod) mx = Math.max(mn, Math.min(diceCount(G, 'G'), mx + G.scn.hmod)); return [mn, mx]; }   // a Story chapter's watchtower/event moves the Watch's cap (arc.js)
 function rollDice(G) {
   G.phase = 'act';
   var nd = diceCount(G, 'D'), ng = diceCount(G, 'G') - G.hb.g;

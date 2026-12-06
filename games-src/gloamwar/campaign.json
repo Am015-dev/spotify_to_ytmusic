@@ -266,16 +266,16 @@
    },
    "setup": {
     "side": "D",
-    "lim": 5,
+    "lim": 7,
     "seed": null,
     "huntMax": 2,
     "calm": true
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Relic 4 steps by the end of turn 5.",
+    "text": "Walk the Relic 9 steps by the end of turn 7.",
     "k": "walk",
-    "n": 4
+    "n": 9
    },
    "twist": null,
    "hints": true,
@@ -287,11 +287,11 @@
      }
     },
     {
-     "text": "Win with 2 turns to spare",
+     "text": "Win with 1 turn to spare",
      "test": {
       "k": "spare",
       "op": ">=",
-      "v": 2
+      "v": 1
      }
     },
     {
@@ -324,7 +324,7 @@
     }
    ],
    "bal": {
-    "p": 0.7,
+    "p": 0.78,
     "games": 20,
     "moves": 39
    },
@@ -355,6 +355,51 @@
      "region": "hobstead",
      "kind": "cart",
      "label": "Oil carts"
+    }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     }
+    ],
+    "ev": {
+     "title": "The smugglers’ boat",
+     "who": "pell",
+     "text": "Nikon has found a boatman below Artopoli who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+     "a": [
+      "Take the boat",
+      "+2 steps now, but +2 corruption",
+      [
+       [
+        "steps",
+        2
+       ],
+       [
+        "dt",
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Keep to the hills",
+      "the Watch rolls 1 die fewer from now on, but you get 1 action die fewer for 2 turns",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        2
+       ]
+      ]
+     ],
+     "t": 3
     }
    }
   },
@@ -490,6 +535,71 @@
      "region": "ferrystone",
      "kind": "bridge",
      "label": "Pontika bridge"
+    }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "cragmaw",
+      "k": "levy",
+      "n": "Muster field of Spilia"
+     },
+     {
+      "rid": "hammerdeep",
+      "k": "muster",
+      "n": "Barracks of Sideros"
+     },
+     {
+      "rid": "brightwater",
+      "k": "watch",
+      "n": "Watchtower of Hydrea"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Sideros are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Spilia",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "cragmaw",
+        "pt",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Sideros (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "hammerdeep",
+        "gr",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 4
     }
    }
   },
@@ -656,6 +766,54 @@
      "kind": "cart",
      "label": "Oil carts"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ferrystone",
+      "k": "muster",
+      "n": "Barracks of Pontika"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Pontika wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Pontika and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "ferrystone",
+        "hl",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 2
+    }
    }
   },
   {
@@ -796,6 +954,62 @@
      "region": "ferrystone",
      "kind": "boat",
      "label": "Oil barge"
+    }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "oakthrone",
+      "k": "levy",
+      "n": "Muster field of Dendropolis"
+     },
+     {
+      "rid": "cragmaw",
+      "k": "muster",
+      "n": "Barracks of Spilia"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Spilia. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Spilia",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "cragmaw",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
     }
    }
   },
@@ -943,6 +1157,58 @@
      "kind": "bell",
      "label": "Anatol bells"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "spire",
+      "k": "levy",
+      "n": "Muster field of Nyktos"
+     },
+     {
+      "rid": "northmarch",
+      "k": "muster",
+      "n": "Barracks of Boreon"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Nyktos walk up to Boreon under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Boreon, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "northmarch",
+        "gr",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 4
+    }
    }
   },
   {
@@ -995,7 +1261,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Akanthi and Lebetos until the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Akanthi and Lebetos); rally the themes (Win 2 points of enemy cities and strongholds).",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -1104,9 +1370,15 @@
     }
    ],
    "bal": {
-    "p": 0.55,
-    "games": 20,
-    "moves": 136
+    "p": 0.67,
+    "games": 12,
+    "moves": 136,
+    "paths": {
+     "none": 0.67,
+     "relic": 0.33,
+     "walls": 0.5,
+     "rally": 0.5
+    }
    },
    "brief": "Varkas has spent his pay and his patience. He comes down from Psychra for the granaries of Akanthi and Lebetos, which feed half the Anatol through winter. The Relic can't move until the roads clear, so the Embassy waits in a mill and listens. Raise the levies and hold Akanthi and Lebetos.",
    "sum": "The Anatol held their granaries at Akanthi and Lebetos against Varkas.",
@@ -1120,6 +1392,97 @@
      "kind": "granary",
      "label": "Granaries"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "hollowdeep",
+      "k": "levy",
+      "n": "Muster field of Koilada"
+     },
+     {
+      "rid": "northmarch",
+      "k": "muster",
+      "n": "Barracks of Boreon"
+     },
+     {
+      "rid": "nbrass",
+      "k": "watch",
+      "n": "Watchtower of Melankos"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Boreon are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Koilada",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "hollowdeep",
+        "pt",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Boreon (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "northmarch",
+        "hl",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "thistledown",
+        "kettlecross"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "vp",
+       "n": 2
+      }
+     }
+    ]
    }
   },
   {
@@ -1263,6 +1626,54 @@
      "kind": "granary",
      "label": "Granary"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "westdelve",
+      "k": "levy",
+      "n": "Muster field of Dytika"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "muster",
+      "n": "Barracks of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 6
+    }
    }
   },
   {
@@ -1313,7 +1724,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Chaldon Smiths to war by the end of turn 6.",
+    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 5 steps); hold the walls (Hold Hydrea and Chalkeia); rally the themes (Bring Chaldon Smiths to war).",
     "k": "war",
     "nat": "df"
    },
@@ -1384,9 +1795,15 @@
     }
    ],
    "bal": {
-    "p": 0.65,
-    "games": 20,
-    "moves": 59
+    "p": 0.83,
+    "games": 12,
+    "moves": 59,
+    "paths": {
+     "none": 0.83,
+     "relic": 1,
+     "walls": 0.83,
+     "rally": 1
+    }
    },
    "brief": "Stavros's people in the Chaldon hills have warm forges and cold feet. Ostrak's Salt Corsairs are riding up over the frontier for their iron. Stavros swears his clans will march if somebody makes them angry enough. Bring the Chaldon Smiths to war before Ostrak reaches the forges.",
    "sum": "Stavros shamed the Chaldon Smiths into the war; Ostrak's riders looked half starved.",
@@ -1400,6 +1817,86 @@
      "kind": "banner",
      "label": "Corsair camp"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "steppegate",
+      "k": "levy",
+      "n": "Muster field of Kampania"
+     },
+     {
+      "rid": "brightwater",
+      "k": "muster",
+      "n": "Barracks of Hydrea"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Kampania will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Kampania, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "steppegate",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Hydrea; the rival keeps his men",
+      [
+       [
+        "put",
+        "brightwater",
+        "gr",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 3
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 5
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "brightwater",
+        "ironreach"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nat": "df"
+      }
+     }
+    ]
    }
   },
   {
@@ -1452,7 +1949,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Sideros and Hydrea until the end of turn 11.",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Sideros and Hydrea); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -1573,9 +2070,15 @@
     }
    ],
    "bal": {
-    "p": 0.5,
-    "games": 20,
-    "moves": 329
+    "p": 0.67,
+    "games": 12,
+    "moves": 329,
+    "paths": {
+     "none": 0.67,
+     "relic": 0.58,
+     "walls": 0.67,
+     "rally": 1
+    }
    },
    "brief": "Sideros's great forge burns on embers from the Great Furnace, a clay pot of them carried home forty winters ago and fed a shovel at a time. Ostrak wants the forge and the market at Hydrea below it. Stavros wants Ostrak's horses for glue. Hold Sideros and Hydrea.",
    "sum": "Sideros held; Stavros revealed his forge runs on the last embers from the Furnace.",
@@ -1589,6 +2092,91 @@
      "kind": "forge",
      "label": "Great forge"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "steppegate",
+      "k": "levy",
+      "n": "Muster field of Kampania"
+     },
+     {
+      "rid": "ironreach",
+      "k": "muster",
+      "n": "Barracks of Chalkeia"
+     },
+     {
+      "rid": "oakthrone",
+      "k": "watch",
+      "n": "Watchtower of Dendropolis"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Kampania walk up to Chalkeia under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Chalkeia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "ironreach",
+        "df",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 6
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "hammerdeep",
+        "brightwater"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -1713,6 +2301,62 @@
      "kind": "granary",
      "label": "Hay barns"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ironreach",
+      "k": "levy",
+      "n": "Muster field of Chalkeia"
+     },
+     {
+      "rid": "steppegate",
+      "k": "muster",
+      "n": "Barracks of Kampania"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Kampania. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Kampania",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "steppegate",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 5
+    }
    }
   },
   {
@@ -1763,7 +2407,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the corruption below 4 until the end of turn 4.",
+    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 4 steps); hold the walls (Hold Argyra); rally the themes (Bring Mountain Monks to war).",
     "k": "safe",
     "n": 4
    },
@@ -1825,9 +2469,15 @@
     }
    ],
    "bal": {
-    "p": 0.7,
-    "games": 20,
-    "moves": 40
+    "p": 0.92,
+    "games": 12,
+    "moves": 40,
+    "paths": {
+     "none": 0.92,
+     "relic": 0.58,
+     "walls": 0.92,
+     "rally": 1
+    }
    },
    "brief": "Ashwife Nyssa can smell cold the way a cook smells burning. The Relic is hidden in the woods of Argyra, and every time it moves it leaves frost on the ferns. Theodora knows every hermit's cave; Zoe knows how far Nyssa walks in a day. Keep the frost off the bearers.",
    "sum": "The Embassy hid from Nyssa in Argyra; she wears her children's hair round her neck.",
@@ -1848,6 +2498,83 @@
      "kind": "fern",
      "label": "Frosted ferns"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "gallowmere",
+      "k": "watch",
+      "n": "Watchtower of Thanatra"
+     },
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     }
+    ],
+    "ev": {
+     "title": "Sanctuary",
+     "who": "sylwen",
+     "text": "The monks of Argyra open their gate to the embassy. Theodora says the Relic has not been this quiet in weeks. Kosmas says weeks are what we do not have.",
+     "a": [
+      "Rest in the monastery",
+      "corruption −2, but 1 turn less on the clock",
+      [
+       [
+        "dt",
+        -2
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Press on before dawn",
+      "+1 action die for 2 turns, but +1 corruption",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 2
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 4
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "silverbough"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -1899,7 +2626,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Relic 4 steps by the end of turn 7.",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 4 steps); hold the walls (Hold Lychnia and Pontika); rally the themes (Bring Golden City, Mountain Monks and Chaldon Smiths to war).",
     "k": "walk",
     "n": 4
    },
@@ -1971,9 +2698,15 @@
     }
    ],
    "bal": {
-    "p": 0.8,
-    "games": 20,
-    "moves": 56
+    "p": 0.83,
+    "games": 12,
+    "moves": 56,
+    "paths": {
+     "none": 0.83,
+     "relic": 1,
+     "walls": 0.92,
+     "rally": 0.92
+    }
    },
    "brief": "Past Chionia the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. When the dice go against them, Kosmas lights one and chooses the road himself: a lamp turns any die to any face. Walk the Relic on toward the Furnace.",
    "sum": "Kosmas taught the bearers to feed lamps to the Relic; Nikon's fingers had turned white.",
@@ -2003,6 +2736,84 @@
      "kind": "lamp",
      "label": "Six lamps"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "cragmaw",
+      "k": "watch",
+      "n": "Watchtower of Spilia"
+     },
+     {
+      "rid": "ferrystone",
+      "k": "supply",
+      "n": "Supply road of Pontika"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Chionia offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 3
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 4
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "lanternvale",
+        "ferrystone"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "gr",
+        "df"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2140,6 +2951,54 @@
      "kind": "mitten",
      "label": "A mitten in a ditch"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ferrystone",
+      "k": "levy",
+      "n": "Muster field of Pontika"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "muster",
+      "n": "Barracks of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 4
+    }
    }
   },
   {
@@ -2195,7 +3054,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Spilia by the end of turn 8.",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 8 steps); hold the walls (Take Spilia); rally the themes (Bring Golden City and Chaldon Smiths to war).",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -2303,9 +3162,15 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.6,
-    "games": 20,
-    "moves": 73
+    "p": 0.83,
+    "games": 12,
+    "moves": 73,
+    "paths": {
+     "none": 0.83,
+     "relic": 0.75,
+     "walls": 0.75,
+     "rally": 0.92
+    }
    },
    "brief": "Varkas retook Spilia while the Anatol argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Embassy's food. The council at Dendropolis wants him gone for good. Send two armies at one target. Take Spilia.",
    "sum": "The council at Dendropolis threw Varkas out of Spilia for good, over Theodora's vote.",
@@ -2343,6 +3208,94 @@
      "kind": "cart",
      "label": "Tax carts"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ferrystone",
+      "k": "muster",
+      "n": "Barracks of Pontika"
+     },
+     {
+      "rid": "lanternvale",
+      "k": "levy",
+      "n": "Muster field of Lychnia"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Pontika are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Spilia",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "cragmaw",
+        "pt",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Pontika (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "ferrystone",
+        "hl",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 4
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "cragmaw"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "df"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2395,7 +3348,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Limanos and Dytika until the end of turn 5.",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 5 steps); hold the walls (Hold Limanos and Dytika); rally the themes (Bring Golden City, Anatol Plains and Thrakan Horse to war).",
     "k": "hold",
     "rids": [
      "sailhaven",
@@ -2475,9 +3428,15 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.35,
-    "games": 20,
-    "moves": 35
+    "p": 0.75,
+    "games": 12,
+    "moves": 35,
+    "paths": {
+     "none": 0.75,
+     "relic": 0.92,
+     "walls": 0.58,
+     "rally": 1
+    }
    },
    "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Hespera to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika.",
    "sum": "Limanos and Dytika held against Varkas's hired boats.",
@@ -2491,6 +3450,84 @@
      "kind": "boat",
      "label": "Leaky boats"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "northmarch",
+      "k": "muster",
+      "n": "Barracks of Boreon"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Boreon wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Boreon and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "northmarch",
+        "gr",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 2
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 5
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "sailhaven",
+        "westdelve"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "hl",
+        "va"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2542,7 +3579,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Sideros and Chalkeia until the end of turn 15.",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Sideros and Chalkeia); rally the themes (Bring Golden City and Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -2622,9 +3659,15 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.4,
-    "games": 20,
-    "moves": 324
+    "p": 0.75,
+    "games": 12,
+    "moves": 324,
+    "paths": {
+     "none": 0.75,
+     "relic": 0.67,
+     "walls": 0.75,
+     "rally": 1
+    }
    },
    "brief": "Ostrak's riders have learned the Chaldon passes. One band sits at Kelionas, another circles Chalkeia, waiting for the forges to run cold. Stavros says his people can hold anything if they're fed. Theodora sends barrels down from Lychnia. Hold Sideros and Chalkeia.",
    "sum": "The Smiths held the hills round Kelionas; Zoe adopted Fava, a starving Corsair horse.",
@@ -2638,6 +3681,94 @@
      "kind": "cart",
      "label": "Food barrels"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "cragmaw",
+      "k": "levy",
+      "n": "Muster field of Spilia"
+     },
+     {
+      "rid": "oakthrone",
+      "k": "muster",
+      "n": "Barracks of Dendropolis"
+     },
+     {
+      "rid": "steppegate",
+      "k": "watch",
+      "n": "Watchtower of Kampania"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Spilia will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Spilia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "cragmaw",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Dendropolis; the rival keeps his men",
+      [
+       [
+        "put",
+        "oakthrone",
+        "df",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 6
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "hammerdeep",
+        "ironreach"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2690,7 +3821,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Lychnia and Argyra until the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Lychnia and Argyra); rally the themes (Bring Golden City and Chaldon Smiths to war).",
     "k": "hold",
     "rids": [
      "lanternvale",
@@ -2764,9 +3895,15 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.5,
-    "games": 20,
-    "moves": 133
+    "p": 0.67,
+    "games": 12,
+    "moves": 133,
+    "paths": {
+     "none": 0.67,
+     "relic": 0.75,
+     "walls": 0.58,
+     "rally": 0.75
+    }
    },
    "brief": "The Night Throne's host marches out of Koilada with axes, not swords. Beyond the frontier firewood is worth more than gold, and the woods of Argyra below the monastery are the biggest stack of it anywhere. Theodora would rather sink the Relic in a lake than let a tree fall. Hold Lychnia and Argyra.",
    "sum": "The Mountain Monks kept Argyra's trees from the Night Throne's axes.",
@@ -2780,6 +3917,87 @@
      "kind": "wood",
      "label": "Woodpile"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "hollowdeep",
+      "k": "levy",
+      "n": "Muster field of Koilada"
+     },
+     {
+      "rid": "kettlecross",
+      "k": "muster",
+      "n": "Barracks of Lebetos"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Koilada walk up to Lebetos under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Lebetos, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "kettlecross",
+        "gr",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 6
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "lanternvale",
+        "silverbough"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "df"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -2916,6 +4134,62 @@
      "kind": "cart",
      "label": "Grain carts"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "northmarch",
+      "k": "levy",
+      "n": "Muster field of Boreon"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "muster",
+      "n": "Barracks of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Koilada. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Koilada",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "hollowdeep",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -2968,7 +4242,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Hydrea and Dendropolis until the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 7 steps); hold the walls (Hold Hydrea and Dendropolis); rally the themes (Bring Golden City and Chaldon Smiths to war).",
     "k": "hold",
     "rids": [
      "brightwater",
@@ -3048,9 +4322,15 @@
    "choice": null,
    "unlock": [],
    "bal": {
-    "p": 0.4,
-    "games": 20,
-    "moves": 112
+    "p": 0.83,
+    "games": 12,
+    "moves": 112,
+    "paths": {
+     "none": 0.83,
+     "relic": 1,
+     "walls": 0.92,
+     "rally": 1
+    }
    },
    "brief": "Ostrak has emptied his camps. Six bands of Salt Corsairs ride up from Karydia and Kokkina for the hay of Hydrea and the halls of Dendropolis. Lukas counted the riders, then counted again, because the riders look like they're dying. Hold Hydrea and Dendropolis.",
    "sum": "Hydrea and Dendropolis held; a Corsair's note said the grass beyond the frontier is grey.",
@@ -3063,6 +4343,93 @@
      "kind": "banner",
      "label": "Six Corsair bands"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "steppegate",
+      "k": "levy",
+      "n": "Muster field of Kampania"
+     },
+     {
+      "rid": "ironreach",
+      "k": "muster",
+      "n": "Barracks of Chalkeia"
+     },
+     {
+      "rid": "ferrystone",
+      "k": "watch",
+      "n": "Watchtower of Pontika"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Chalkeia wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Chalkeia and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "ironreach",
+        "gr",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 7
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "brightwater",
+        "oakthrone"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au",
+        "df"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -3121,7 +4488,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Spilia by the end of turn 13.",
+    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 6 steps); hold the walls (Take Spilia); rally the themes (Win 5 points of enemy cities and strongholds).",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -3257,9 +4624,15 @@
     }
    ],
    "bal": {
-    "p": 0.35,
-    "games": 20,
-    "moves": 160
+    "p": 0.75,
+    "games": 12,
+    "moves": 160,
+    "paths": {
+     "none": 0.75,
+     "relic": 1,
+     "walls": 0.92,
+     "rally": 1
+    }
    },
    "brief": "The Wraith-Marshal has come in person. He rides a Lamp Wraith over the lines and strikes where the walls are thin. His men call him the last soldier of Phasma Pass. Kosmas has gone quiet. Leon has gone loud. Take Spilia with the Marshal in it.",
    "sum": "The Empire broke the Wraith-Marshal at Spilia; his herald shouted about Kosmas.",
@@ -3273,6 +4646,85 @@
      "kind": "banner",
      "label": "Marshal's banner"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ferrystone",
+      "k": "muster",
+      "n": "Barracks of Pontika"
+     },
+     {
+      "rid": "oakthrone",
+      "k": "levy",
+      "n": "Muster field of Dendropolis"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Spilia will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Spilia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "cragmaw",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Pontika; the rival keeps his men",
+      [
+       [
+        "put",
+        "ferrystone",
+        "hl",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 6
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "cragmaw"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "vp",
+       "n": 5
+      }
+     }
+    ]
    }
   },
   {
@@ -3325,7 +4777,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Chrysopolis and Porthmos until the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Hold Chrysopolis and Porthmos); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "citadel",
@@ -3444,6 +4896,86 @@
      "kind": "gate",
      "label": "Gold mosaic gate"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     },
+     {
+      "rid": "lampfield",
+      "k": "muster",
+      "n": "Barracks of Kerostasi"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Phasma Pass walk up to Kerostasi under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Kerostasi, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "lampfield",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "citadel",
+        "crossing"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -3496,7 +5028,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Phasma Pass by the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Take Phasma Pass); rally the themes (Bring Mountain Monks to war).",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -3590,6 +5122,98 @@
      "kind": "cart",
      "label": "Supply wagons"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ashfields",
+      "k": "levy",
+      "n": "Muster field of Tephra"
+     },
+     {
+      "rid": "brinemouth",
+      "k": "muster",
+      "n": "Barracks of Halmyra"
+     },
+     {
+      "rid": "spire",
+      "k": "watch",
+      "n": "Watchtower of Nyktos"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Halmyra are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Tephra",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "ashfields",
+        "pt",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Halmyra (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "brinemouth",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "wraithpass"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -3731,6 +5355,54 @@
      "kind": "ice",
      "label": "Black-glass pass"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "brinemouth",
+      "k": "levy",
+      "n": "Muster field of Halmyra"
+     },
+     {
+      "rid": "spire",
+      "k": "muster",
+      "n": "Barracks of Nyktos"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 5
+    }
    }
   },
   {
@@ -3782,7 +5454,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Thrakan Horse to war by the end of turn 5.",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 4 steps); hold the walls (Hold Diavata); rally the themes (Bring Thrakan Horse to war).",
     "k": "war",
     "nat": "va"
    },
@@ -3861,6 +5533,85 @@
      "kind": "cart",
      "label": "Bronze ploughs"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "sbrass",
+      "k": "levy",
+      "n": "Muster field of Skotia"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Skotia will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Skotia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "sbrass",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Diavata; the rival keeps his men",
+      [
+       [
+        "put",
+        "fords",
+        "gr",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 2
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 4
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "fords"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nat": "va"
+      }
+     }
+    ]
    }
   },
   {
@@ -3913,7 +5664,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Diavata and Aspida until the end of turn 13.",
+    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 9 steps); hold the walls (Hold Diavata and Aspida); rally the themes (Bring Golden City to war).",
     "k": "hold",
     "rids": [
      "fords",
@@ -4018,6 +5769,91 @@
      "kind": "banner",
      "label": "Bronze soldiers"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "sbrass",
+      "k": "levy",
+      "n": "Muster field of Skotia"
+     },
+     {
+      "rid": "hallowmead",
+      "k": "muster",
+      "n": "Barracks of Agrinia"
+     },
+     {
+      "rid": "corvel",
+      "k": "watch",
+      "n": "Watchtower of Pyrgion"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Skotia walk up to Agrinia under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Agrinia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "hallowmead",
+        "va",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 9
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "fords",
+        "shieldkeep"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -4163,6 +5999,62 @@
      "kind": "banner",
      "label": "Hierax's camp"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "windmere",
+      "k": "levy",
+      "n": "Muster field of Anemoupoli"
+     },
+     {
+      "rid": "corvel",
+      "k": "muster",
+      "n": "Barracks of Pyrgion"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Pyrgion. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Pyrgion",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "corvel",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -4215,7 +6107,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Melankos and Skotia by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Take 1 of Melankos and Skotia); rally the themes (Bring Golden City to war).",
     "k": "take",
     "rids": [
      "nbrass",
@@ -4314,6 +6206,93 @@
      "kind": "bell",
      "label": "Bells"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "corvel",
+      "k": "levy",
+      "n": "Muster field of Pyrgion"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     },
+     {
+      "rid": "hallowmead",
+      "k": "watch",
+      "n": "Watchtower of Agrinia"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Diavata wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Diavata and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "fords",
+        "gr",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "nbrass",
+        "sbrass"
+       ],
+       "n": 1
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -4364,7 +6343,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Bring the Relic onto the Furnace Road by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Bring the Relic onto the Furnace Road); hold the walls (Hold Anemoupoli); rally the themes (Bring Golden City to war).",
     "k": "road",
     "n": 0
    },
@@ -4480,6 +6459,88 @@
      "kind": "candle",
      "label": "Nineteen candles"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "hollowdeep",
+      "k": "watch",
+      "n": "Watchtower of Koilada"
+     },
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     },
+     {
+      "rid": "corvel",
+      "k": "levy",
+      "n": "Muster field of Pyrgion"
+     }
+    ],
+    "ev": {
+     "title": "The smugglers’ boat",
+     "who": "pell",
+     "text": "Nikon has found a boatman below Argyra who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+     "a": [
+      "Take the boat",
+      "+2 steps now, but +2 corruption",
+      [
+       [
+        "steps",
+        2
+       ],
+       [
+        "dt",
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Keep to the hills",
+      "the Watch rolls 1 die fewer from now on, but you get 1 action die fewer for 2 turns",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "road",
+       "n": 0
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "windmere"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -4628,6 +6689,54 @@
      "kind": "ash",
      "label": "Ash on the road"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "crossing",
+      "k": "levy",
+      "n": "Muster field of Porthmos"
+     },
+     {
+      "rid": "wraithpass",
+      "k": "muster",
+      "n": "Barracks of Phasma Pass"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 2
+    }
    }
   },
   {
@@ -4680,7 +6789,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Halmyra and Kerostasi until the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Hold Halmyra and Kerostasi); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -4782,6 +6891,99 @@
      "kind": "lamp",
      "label": "Lamp-house"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "saltfang",
+      "k": "levy",
+      "n": "Muster field of Halikarna"
+     },
+     {
+      "rid": "seawatch",
+      "k": "muster",
+      "n": "Barracks of Pharion"
+     },
+     {
+      "rid": "wraithpass",
+      "k": "watch",
+      "n": "Watchtower of Phasma Pass"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Pharion are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Halikarna",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "saltfang",
+        "sh",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Pharion (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "seawatch",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "brinemouth",
+        "lampfield"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -4834,7 +7036,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Porthmos and Chrysopolis until the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Hold Porthmos and Chrysopolis); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "crossing",
@@ -4932,6 +7134,92 @@
      "kind": "banner",
      "label": "Eight banners"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     },
+     {
+      "rid": "windmere",
+      "k": "muster",
+      "n": "Barracks of Anemoupoli"
+     },
+     {
+      "rid": "lampfield",
+      "k": "watch",
+      "n": "Watchtower of Kerostasi"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Anemoupoli wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Anemoupoli and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "windmere",
+        "au",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "crossing",
+        "citadel"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -5066,6 +7354,62 @@
      "kind": "chest",
      "label": "Copper cellars"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "windmere",
+      "k": "levy",
+      "n": "Muster field of Anemoupoli"
+     },
+     {
+      "rid": "corvel",
+      "k": "muster",
+      "n": "Barracks of Pyrgion"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Pyrgion. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Pyrgion",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "corvel",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 4
+    }
    }
   },
   {
@@ -5116,7 +7460,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the corruption below 6 until the end of turn 5.",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 4 steps); hold the walls (Hold Anemoupoli and Agrinia); rally the themes (Bring Golden City to war).",
     "k": "safe",
     "n": 6
    },
@@ -5209,6 +7553,82 @@
      "kind": "cart",
      "label": "Refugee carts"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "sbrass",
+      "k": "watch",
+      "n": "Watchtower of Skotia"
+     },
+     {
+      "rid": "windmere",
+      "k": "supply",
+      "n": "Supply road of Anemoupoli"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Dadion offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 2
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 4
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "windmere",
+        "hallowmead"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -5261,7 +7681,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Aspida and Agrinia until the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Hold Aspida and Agrinia); rally the themes (Bring Golden City to war).",
     "k": "hold",
     "rids": [
      "shieldkeep",
@@ -5402,6 +7822,99 @@
      "kind": "banner",
      "label": "Leon's line"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "sbrass",
+      "k": "levy",
+      "n": "Muster field of Skotia"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     },
+     {
+      "rid": "corvel",
+      "k": "watch",
+      "n": "Watchtower of Pyrgion"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Diavata are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Skotia",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "sbrass",
+        "sh",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Diavata (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "fords",
+        "va",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "shieldkeep",
+        "hallowmead"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -5533,6 +8046,54 @@
      "kind": "banner",
      "label": "Voice's hunters"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "silverbough",
+      "k": "levy",
+      "n": "Muster field of Argyra"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "muster",
+      "n": "Barracks of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -5585,7 +8146,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Kerostasi and Chrysopolis until the end of turn 15.",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 11 steps); hold the walls (Hold Kerostasi and Chrysopolis); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "lampfield",
@@ -5681,6 +8242,93 @@
      "kind": "lamp",
      "label": "Kosmas's lamp-house"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     },
+     {
+      "rid": "crossing",
+      "k": "muster",
+      "n": "Barracks of Porthmos"
+     },
+     {
+      "rid": "brinemouth",
+      "k": "watch",
+      "n": "Watchtower of Halmyra"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Phasma Pass will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Phasma Pass, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "wraithpass",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Porthmos; the rival keeps his men",
+      [
+       [
+        "put",
+        "crossing",
+        "au",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "lampfield",
+        "citadel"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -5732,7 +8380,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Skotia by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Take Skotia); rally the themes (Bring Golden City to war).",
     "k": "take",
     "rids": [
      "sbrass"
@@ -5829,6 +8477,90 @@
      "kind": "bell",
      "label": "Bells"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "corvel",
+      "k": "levy",
+      "n": "Muster field of Pyrgion"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     },
+     {
+      "rid": "shieldkeep",
+      "k": "watch",
+      "n": "Watchtower of Aspida"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Pyrgion walk up to Diavata under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Diavata, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "fords",
+        "va",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "sbrass"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -5977,6 +8709,62 @@
      "kind": "forge",
      "label": "Melankos foundry"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "fords",
+      "k": "levy",
+      "n": "Muster field of Diavata"
+     },
+     {
+      "rid": "sbrass",
+      "k": "muster",
+      "n": "Barracks of Skotia"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Skotia. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Skotia",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "sbrass",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -6029,7 +8817,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Agrinia and Anemoupoli until the end of turn 11.",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Agrinia and Anemoupoli); rally the themes (Bring Golden City to war).",
     "k": "hold",
     "rids": [
      "hallowmead",
@@ -6119,6 +8907,92 @@
      "kind": "granary",
      "label": "Anemoupoli harvest"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "corvel",
+      "k": "levy",
+      "n": "Muster field of Pyrgion"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "watch",
+      "n": "Watchtower of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Diavata wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Diavata and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "fords",
+        "va",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "hallowmead",
+        "windmere"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -6174,7 +9048,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Pyrgion by the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Take Pyrgion); rally the themes (Bring Mountain Monks to war).",
     "k": "take",
     "rids": [
      "corvel"
@@ -6338,6 +9212,92 @@
      "kind": "tower",
      "label": "Pyrgion"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "sbrass",
+      "k": "levy",
+      "n": "Muster field of Skotia"
+     },
+     {
+      "rid": "fords",
+      "k": "muster",
+      "n": "Barracks of Diavata"
+     },
+     {
+      "rid": "nbrass",
+      "k": "watch",
+      "n": "Watchtower of Melankos"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Skotia will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Skotia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "sbrass",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Diavata; the rival keeps his men",
+      [
+       [
+        "put",
+        "fords",
+        "gr",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "corvel"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -6390,7 +9350,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Halmyra and Pharion until the end of turn 11.",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Halmyra and Pharion); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -6495,6 +9455,91 @@
      "kind": "boat",
      "label": "Refugee boats"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "saltfang",
+      "k": "levy",
+      "n": "Muster field of Halikarna"
+     },
+     {
+      "rid": "lampfield",
+      "k": "muster",
+      "n": "Barracks of Kerostasi"
+     },
+     {
+      "rid": "wraithpass",
+      "k": "watch",
+      "n": "Watchtower of Phasma Pass"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Halikarna walk up to Kerostasi under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Kerostasi, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "lampfield",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "brinemouth",
+        "seawatch"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -6548,7 +9593,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Vatoussa by the end of turn 11.",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 8 steps); hold the walls (Destroy the army at Vatoussa); rally the themes (Bring Mountain Monks to war).",
     "k": "clear",
     "rid": "thornholt"
    },
@@ -6634,6 +9679,96 @@
      "kind": "banner",
      "label": "Corsair camp"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "saltfang",
+      "k": "levy",
+      "n": "Muster field of Halikarna"
+     },
+     {
+      "rid": "brinemouth",
+      "k": "muster",
+      "n": "Barracks of Halmyra"
+     },
+     {
+      "rid": "redsand",
+      "k": "watch",
+      "n": "Watchtower of Erythra"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Halmyra are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Halikarna",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "saltfang",
+        "sh",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Halmyra (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "brinemouth",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "clear",
+       "rid": "thornholt"
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -6784,6 +9919,54 @@
      "kind": "boat",
      "label": "Open harbour"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "lampfield",
+      "k": "levy",
+      "n": "Muster field of Kerostasi"
+     },
+     {
+      "rid": "saltfang",
+      "k": "muster",
+      "n": "Barracks of Halikarna"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 6
+    }
    }
   },
   {
@@ -6837,7 +10020,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Kampania by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Take Kampania); rally the themes (Bring Golden City to war).",
     "k": "take",
     "rids": [
      "steppegate"
@@ -6931,6 +10114,92 @@
      "kind": "gate",
      "label": "Steppe gate"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "dunesreach",
+      "k": "levy",
+      "n": "Muster field of Ammoudia"
+     },
+     {
+      "rid": "oakthrone",
+      "k": "muster",
+      "n": "Barracks of Dendropolis"
+     },
+     {
+      "rid": "redsand",
+      "k": "watch",
+      "n": "Watchtower of Erythra"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Ammoudia will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Ammoudia, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "dunesreach",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Dendropolis; the rival keeps his men",
+      [
+       [
+        "put",
+        "oakthrone",
+        "hl",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "steppegate"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -6983,7 +10252,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Dendropolis and Hydrea until the end of turn 8.",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Dendropolis and Hydrea); rally the themes (Bring Golden City to war).",
     "k": "hold",
     "rids": [
      "oakthrone",
@@ -7089,6 +10358,91 @@
      "kind": "cart",
      "label": "Steppe carts"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "steppegate",
+      "k": "levy",
+      "n": "Muster field of Kampania"
+     },
+     {
+      "rid": "ferrystone",
+      "k": "muster",
+      "n": "Barracks of Pontika"
+     },
+     {
+      "rid": "hammerdeep",
+      "k": "watch",
+      "n": "Watchtower of Sideros"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Kampania walk up to Pontika under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Pontika, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "ferrystone",
+        "hl",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 4
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 6
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "oakthrone",
+        "brightwater"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -7245,6 +10599,62 @@
      "kind": "granary",
      "label": "Granary"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "brinemouth",
+      "k": "levy",
+      "n": "Muster field of Halmyra"
+     },
+     {
+      "rid": "lampfield",
+      "k": "muster",
+      "n": "Barracks of Kerostasi"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Kerostasi. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Kerostasi",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "lampfield",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -7297,7 +10707,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Thanatra by the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Take Thanatra); rally the themes (Bring Golden City to war).",
     "k": "take",
     "rids": [
      "gallowmere"
@@ -7415,6 +10825,91 @@
      "kind": "boat",
      "label": "Lake boats"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "hollowdeep",
+      "k": "levy",
+      "n": "Muster field of Koilada"
+     },
+     {
+      "rid": "silverbough",
+      "k": "muster",
+      "n": "Barracks of Argyra"
+     },
+     {
+      "rid": "ferrystone",
+      "k": "watch",
+      "n": "Watchtower of Pontika"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Argyra wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Argyra and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "silverbough",
+        "gr",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "gallowmere"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -7465,7 +10960,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Furnace Road to step 3 by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Climb the Furnace Road to step 3); hold the walls (Win 2 points of enemy cities and strongholds); rally the themes (Bring Golden City to war).",
     "k": "road",
     "n": 3
    },
@@ -7558,6 +11053,84 @@
      "kind": "ash",
      "label": "Falling ash"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "watch",
+      "n": "Watchtower of Phasma Pass"
+     },
+     {
+      "rid": "crossing",
+      "k": "supply",
+      "n": "Supply road of Porthmos"
+     },
+     {
+      "rid": "khazmar",
+      "k": "levy",
+      "n": "Muster field of Zarmeia"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Spartos offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "road",
+       "n": 3
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "vp",
+       "n": 2
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -7690,6 +11263,54 @@
      "kind": "banner",
      "label": "Nyssa's hounds"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "silverbough",
+      "k": "levy",
+      "n": "Muster field of Argyra"
+     },
+     {
+      "rid": "spire",
+      "k": "muster",
+      "n": "Barracks of Nyktos"
+     }
+    ],
+    "ev": {
+     "title": "A traitor in the embassy",
+     "who": "grell",
+     "text": "Mother Nyssa has a candle-seller who will mark the embassy’s road with wax. Wax is cheap. Traitors are not.",
+     "a": [
+      "Buy the traitor",
+      "the Watch rolls 1 die more from now on, but the Empire gets +1 action die for 2 turns",
+      [
+       [
+        "hm",
+        1
+       ],
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Trust the hounds",
+      "+1 action die for 2 turns",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    }
    }
   },
   {
@@ -7742,7 +11363,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Phasma Pass by the end of turn 14.",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 10 steps); hold the walls (Take Phasma Pass); rally the themes (Bring Mountain Monks to war).",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -7872,6 +11493,98 @@
      "kind": "ice",
      "label": "Faces in the glass"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ashfields",
+      "k": "levy",
+      "n": "Muster field of Tephra"
+     },
+     {
+      "rid": "brinemouth",
+      "k": "muster",
+      "n": "Barracks of Halmyra"
+     },
+     {
+      "rid": "spire",
+      "k": "watch",
+      "n": "Watchtower of Nyktos"
+     }
+    ],
+    "ev": {
+     "title": "Famine in the theme",
+     "who": "hobb",
+     "text": "The granaries at Halmyra are half rot. Lukas counts sacks by candlelight: feed the soldiers or feed the town, not both.",
+     "a": [
+      "Feed the soldiers",
+      "+1 action die for 3 turns, but the rival raises 2 men at Tephra",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        3
+       ],
+       [
+        "put",
+        "ashfields",
+        "pt",
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Feed the town",
+      "+2 soldiers at Halmyra (the town takes up spears), but 1 action die fewer next turn",
+      [
+       [
+        "put",
+        "brinemouth",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 10
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "wraithpass"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -7922,7 +11635,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the corruption below 11 until the end of turn 7.",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 5 steps); hold the walls (Win 2 points of enemy cities and strongholds); rally the themes (Bring Golden City to war).",
     "k": "safe",
     "n": 11
    },
@@ -8020,6 +11733,79 @@
      "kind": "grave",
      "label": "Graves"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "steppegate",
+      "k": "watch",
+      "n": "Watchtower of Kampania"
+     },
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Filyra offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 3
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 5
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "vp",
+       "n": 2
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -8183,6 +11969,62 @@
      "kind": "crown",
      "label": "The King on the wall"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "silverbough",
+      "k": "levy",
+      "n": "Muster field of Argyra"
+     },
+     {
+      "rid": "gallowmere",
+      "k": "muster",
+      "n": "Barracks of Thanatra"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Thanatra. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Thanatra",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "gallowmere",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 4
+    }
    }
   },
   {
@@ -8234,7 +12076,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Destroy the army at Spodion by the end of turn 10.",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 7 steps); hold the walls (Destroy the army at Spodion); rally the themes (Bring Mountain Monks to war).",
     "k": "clear",
     "rid": "cinderplain"
    },
@@ -8348,6 +12190,88 @@
      "kind": "ash",
      "label": "Black glass"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ashfields",
+      "k": "levy",
+      "n": "Muster field of Tephra"
+     },
+     {
+      "rid": "crossing",
+      "k": "muster",
+      "n": "Barracks of Porthmos"
+     },
+     {
+      "rid": "wraithpass",
+      "k": "watch",
+      "n": "Watchtower of Phasma Pass"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Tephra walk up to Porthmos under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Porthmos, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "crossing",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 7
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "clear",
+       "rid": "cinderplain"
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -8398,7 +12322,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Furnace Road to step 3 by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Climb the Furnace Road to step 3); hold the walls (Hold Argyra); rally the themes (Bring Golden City to war).",
     "k": "road",
     "n": 3
    },
@@ -8506,6 +12430,86 @@
      "kind": "banner",
      "label": "King's guard"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "gallowmere",
+      "k": "watch",
+      "n": "Watchtower of Thanatra"
+     },
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     },
+     {
+      "rid": "spire",
+      "k": "levy",
+      "n": "Muster field of Nyktos"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Argyra offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "road",
+       "n": 3
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "silverbough"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -8555,7 +12559,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Furnace Road to step 4 by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Climb the Furnace Road to step 4); hold the walls (Win 2 points of enemy cities and strongholds); rally the themes (Bring Golden City to war).",
     "k": "road",
     "n": 4
    },
@@ -8648,6 +12652,86 @@
      "kind": "candle",
      "label": "The empty candle box"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "watch",
+      "n": "Watchtower of Phasma Pass"
+     },
+     {
+      "rid": "crossing",
+      "k": "supply",
+      "n": "Supply road of Porthmos"
+     },
+     {
+      "rid": "ashfields",
+      "k": "levy",
+      "n": "Muster field of Tephra"
+     }
+    ],
+    "ev": {
+     "title": "The smugglers’ boat",
+     "who": "pell",
+     "text": "Nikon has found a boatman below Sorbia who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+     "a": [
+      "Take the boat",
+      "+2 steps now, but +2 corruption",
+      [
+       [
+        "steps",
+        2
+       ],
+       [
+        "dt",
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Keep to the hills",
+      "the Watch rolls 1 die fewer from now on, but you get 1 action die fewer for 2 turns",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "xd",
+        "D",
+        -1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "road",
+       "n": 4
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "vp",
+       "n": 2
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -8700,7 +12784,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Halikarna by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Take Halikarna); rally the themes (Bring Mountain Monks to war).",
     "k": "take",
     "rids": [
      "saltfang"
@@ -8797,6 +12881,92 @@
      "kind": "boat",
      "label": "Corsair ships"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "redsand",
+      "k": "levy",
+      "n": "Muster field of Erythra"
+     },
+     {
+      "rid": "brinemouth",
+      "k": "muster",
+      "n": "Barracks of Halmyra"
+     },
+     {
+      "rid": "dunesreach",
+      "k": "watch",
+      "n": "Watchtower of Ammoudia"
+     }
+    ],
+    "ev": {
+     "title": "The betrayal",
+     "who": "murk",
+     "text": "Strategos Varkas sends a letter: for gold, his men at Erythra will stand aside. He wore three coats this year. He may wear a fourth.",
+     "a": [
+      "Pay him",
+      "2 enemy soldiers leave Erythra, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "cut",
+        "redsand",
+        null,
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the letter",
+      "+1 soldier at Halmyra; the rival keeps his men",
+      [
+       [
+        "put",
+        "brinemouth",
+        "au",
+        1,
+        0,
+        0
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "saltfang"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -8850,7 +13020,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Take Tephra by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps); hold the walls (Take Tephra); rally the themes (Bring Mountain Monks to war).",
     "k": "take",
     "rids": [
      "ashfields"
@@ -8953,6 +13123,85 @@
      "kind": "granary",
      "label": "Grey barley"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     },
+     {
+      "rid": "dunesreach",
+      "k": "watch",
+      "n": "Watchtower of Ammoudia"
+     }
+    ],
+    "ev": {
+     "title": "Deserters at the gate",
+     "who": "darian",
+     "text": "Forty men from Phasma Pass walk up to Chrysopolis under a white cloth. Their lord fled. Leon could use spears; Kosmas remembers the last time a gate was opened at night.",
+     "a": [
+      "Take them in",
+      "+2 soldiers at Chrysopolis, but the rival gets +1 action die for 2 turns",
+      [
+       [
+        "put",
+        "citadel",
+        "au",
+        2,
+        0,
+        0
+       ],
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ]
+      ]
+     ],
+     "b": [
+      "Turn them away",
+      "+1 action die for 2 turns, but no new men",
+      [
+       [
+        "xd",
+        "D",
+        1,
+        2
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 11
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "take",
+       "rids": [
+        "ashfields"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -9101,6 +13350,62 @@
      "kind": "banner",
      "label": "Monks' banners"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "ferrystone",
+      "k": "levy",
+      "n": "Muster field of Pontika"
+     },
+     {
+      "rid": "hollowdeep",
+      "k": "muster",
+      "n": "Barracks of Koilada"
+     }
+    ],
+    "ev": {
+     "title": "Plague in the camps",
+     "who": "voice",
+     "text": "Coughing in the tents below Koilada. The Voice of the Throne says the King does not wait for coughs.",
+     "a": [
+      "March the sick",
+      "+1 action die for 2 turns, but 2 of your soldiers fall at Koilada",
+      [
+       [
+        "xd",
+        "G",
+        1,
+        2
+       ],
+       [
+        "cut",
+        "hollowdeep",
+        null,
+        2,
+        0,
+        0
+       ]
+      ]
+     ],
+     "b": [
+      "Burn the tents and wait",
+      "1 more turn on the clock, but 1 action die fewer next turn",
+      [
+       [
+        "lim",
+        1
+       ],
+       [
+        "xd",
+        "G",
+        -1,
+        1
+       ]
+      ]
+     ],
+     "t": 6
+    }
    }
   },
   {
@@ -9153,7 +13458,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Porthmos and Chrysopolis until the end of turn 12.",
+    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Porthmos and Chrysopolis); rally the themes (Bring Mountain Monks to war).",
     "k": "hold",
     "rids": [
      "crossing",
@@ -9259,6 +13564,87 @@
      "kind": "banner",
      "label": "Last banners"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     },
+     {
+      "rid": "lampfield",
+      "k": "muster",
+      "n": "Barracks of Kerostasi"
+     }
+    ],
+    "ev": {
+     "title": "A miracle at the walls",
+     "who": "sylwen",
+     "text": "The icon over the gate of Kerostasi wept oil at dawn. The soldiers kneel. Theodora does not know if it is a miracle or a leaking roof, and she says so.",
+     "a": [
+      "Proclaim the miracle",
+      "+1 cataphract at Kerostasi and +1 card, but 1 turn less on the clock",
+      [
+       [
+        "put",
+        "lampfield",
+        "au",
+        0,
+        1,
+        0
+       ],
+       [
+        "cards",
+        "D",
+        1
+       ],
+       [
+        "lim",
+        -1
+       ]
+      ]
+     ],
+     "b": [
+      "Tell the truth",
+      "1 more turn on the clock, but no gift",
+      [
+       [
+        "lim",
+        1
+       ]
+      ]
+     ],
+     "t": 5
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "walk",
+       "n": 8
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "hold",
+       "rids": [
+        "crossing",
+        "citadel"
+       ]
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "gr"
+       ]
+      }
+     }
+    ]
    }
   },
   {
@@ -9314,7 +13700,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Climb the Furnace Road to step 5 by the end of turn 16.",
+    "text": "Win one way by the end of turn 16: rush the relic (Climb the Furnace Road to step 5); hold the walls (Win 2 points of enemy cities and strongholds); rally the themes (Bring Golden City to war).",
     "k": "road",
     "n": 5
    },
@@ -9453,6 +13839,84 @@
      "kind": "crown",
      "label": "The Unlit King"
     }
+   },
+   "arc": {
+    "fronts": [
+     {
+      "rid": "hollowdeep",
+      "k": "watch",
+      "n": "Watchtower of Koilada"
+     },
+     {
+      "rid": "silverbough",
+      "k": "supply",
+      "n": "Supply road of Argyra"
+     },
+     {
+      "rid": "wraithpass",
+      "k": "levy",
+      "n": "Muster field of Phasma Pass"
+     }
+    ],
+    "ev": {
+     "title": "A guide who knows too much",
+     "who": "kestrel",
+     "text": "A shepherd from Argyra offers the hidden path, and he knows it is a relic you carry. Zoe watches his hands. Someone paid him once already.",
+     "a": [
+      "Trust the shepherd",
+      "+1 step now, but the Watch rolls 1 die more from now on",
+      [
+       [
+        "steps",
+        1
+       ],
+       [
+        "hm",
+        1
+       ]
+      ]
+     ],
+     "b": [
+      "Send him away",
+      "the Watch rolls 1 die fewer from now on, but +1 corruption",
+      [
+       [
+        "hm",
+        -1
+       ],
+       [
+        "dt",
+        1
+       ]
+      ]
+     ],
+     "t": 7
+    },
+    "paths": [
+     {
+      "s": "relic",
+      "goal": {
+       "k": "road",
+       "n": 5
+      }
+     },
+     {
+      "s": "walls",
+      "goal": {
+       "k": "vp",
+       "n": 2
+      }
+     },
+     {
+      "s": "rally",
+      "goal": {
+       "k": "war",
+       "nats": [
+        "au"
+       ]
+      }
+     }
+    ]
    }
   }
  ],
