@@ -9,7 +9,7 @@ SRC = {'gx-scenario.js': os.path.join(SH, 'gx-scenario.js'), 'scn.js': os.path.j
        'icons.js': os.path.join(S, 'icons.js'), 'names.js': os.path.join(S, 'names.js'), 'map.js': os.path.join(S, 'map.js'), 'data.js': os.path.join(S, 'data.js'), 'cards.js': os.path.join(S, 'cards.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'combat.js': os.path.join(S, 'combat.js'), 'effects.js': os.path.join(S, 'effects.js'), 'ai.js': os.path.join(S, 'ai.js'),
        'titleart.js': os.path.join(S, 'titleart.js'), 'mapview.js': os.path.join(S, 'mapview.js'), 'ui.js': os.path.join(S, 'ui.js'), 'dice.js': os.path.join(S, 'dice.js'), 'sheets.js': os.path.join(S, 'sheets.js'), 'guide.js': os.path.join(S, 'guide.js'), 'tutor.js': os.path.join(S, 'tutor.js'),
-       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'), 'roll.js': os.path.join(S, 'roll.js'),
+       'gx-scenario-tutor.js': os.path.join(SH, 'gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'), 'simple.js': os.path.join(S, 'simple.js'), 'pace.js': os.path.join(S, 'pace.js'), 'roll.js': os.path.join(S, 'roll.js'), 'table.js': os.path.join(S, 'table.js'),
        'gx-campaign.js': os.path.join(SH, 'gx-campaign.js'), 'campaign.js': os.path.join(S, 'campaign.js'), 'story.js': os.path.join(S, 'story.js')}
 font = lambda fam, f: "@font-face{font-family:'%s';font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, base64.b64encode(open(os.path.join(S, f), 'rb').read()).decode())
 css = '\n'.join(rd(os.path.join(SH, f)) for f in ('shell.css', 'gx-kit.css', 'gx-help.css', 'gx-tutor.css', 'gx-menu.css', 'gx-scenario-tutor.css', 'gx-campaign.css'))
@@ -22,7 +22,7 @@ def art(f):  # shared painted art from Shipwreck Isle (games/shipwreck-isle/medi
 skin = re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'skin.css')))
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(SH, 'fonts', f), 'rb').read()).decode())
 menu_faces = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # the shelf's two menu faces, self-hosted
-h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n</style>\n</head>', 1)
+h = h.replace('</head>', '<style>\n' + menu_faces + skin + '\n' + rd(os.path.join(S, 'simple.css')) + '\n' + re.sub(r"ART\('([\w.-]+)'\)", lambda m: art(m.group(1)), rd(os.path.join(S, 'table.css'))) + '\n</style>\n</head>', 1)
 body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
 cardimg = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, 'cards', f), 'rb').read()).decode() for f in sorted(os.listdir(os.path.join(GA, 'cards'))) if f.endswith('.webp')}   # card pictures, one copy each
@@ -31,7 +31,9 @@ cardart = {cid: os.path.splitext(os.path.basename(p))[0] for cid, p in cardart.i
 assert all(s in cardimg for s in cardart.values()), 'card picture missing: run tools/card-art.py'
 SA = os.path.join(GA, 'story')   # story art slots (ASSET-SLOTS.md): src/art/story/<slot>.webp, embedded when present
 storyart = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(SA, f), 'rb').read()).decode() for f in sorted(os.listdir(SA)) if f.endswith('.webp')} if os.path.isdir(SA) else {}
-body = body.replace('<script src="icons.js"></script>', '<script>var GWIMG=%s;var CARDIMG=%s;var CARDART=%s;var GWSTORYART=%s;</script>\n<script src="icons.js"></script>' % (json.dumps(gwimg), json.dumps(cardimg), json.dumps(cardart), json.dumps(storyart)), 1)
+MED = os.path.join(SP, '..', 'games', 'gloamwar', 'media')   # tabletop art slots (ASSET-SLOTS.md): files there replace the drawn figures/buildings
+gwslots = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(MED)) if f.lower().endswith(('.webp', '.png'))} if os.path.isdir(MED) else {}
+body = body.replace('<script src="icons.js"></script>', '<script>var GWSLOTS=%s;var GWIMG=%s;var CARDIMG=%s;var CARDART=%s;var GWSTORYART=%s;</script>\n<script src="icons.js"></script>' % (json.dumps(gwslots), json.dumps(gwimg), json.dumps(cardimg), json.dumps(cardart), json.dumps(storyart)), 1)
 for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     js = rd(p)
