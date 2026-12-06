@@ -19,7 +19,7 @@ function rn(rid) { return REG[rid] ? REG[rid].n : rid; }
 var SND = { on: ls('gw-snd') !== false, ctx: null };
 function sfx(k) {
   if (!SND.on || UI.fast) return; try { var C = SND.ctx || (SND.ctx = new (window.AudioContext || window.webkitAudioContext)()); var t = C.currentTime;
-    var seq = { tap: [[300, .03, 'triangle']], move: [[180, .08, 'triangle'], [240, .06, 'triangle']], drum: [[90, .16, 'sine'], [70, .2, 'sine']], hit: [[140, .12, 'sawtooth']], win: [[392, .12, 'triangle'], [523, .14, 'triangle'], [659, .3, 'triangle']], lose: [[220, .3, 'sine'], [165, .45, 'sine']], hunt: [[880, .05, 'sine'], [660, .12, 'sine']], card: [[520, .05, 'triangle'], [700, .06, 'triangle']], taint: [[110, .22, 'sine'], [82, .3, 'sine']] }[k] || [[440, .05, 'triangle']];
+    var seq = { tap: [[300, .03, 'triangle']], move: [[180, .08, 'triangle'], [240, .06, 'triangle']], drum: [[90, .16, 'sine'], [70, .2, 'sine']], hit: [[140, .12, 'sawtooth']], win: [[392, .12, 'triangle'], [523, .14, 'triangle'], [659, .3, 'triangle']], lose: [[220, .3, 'sine'], [165, .45, 'sine']], hunt: [[880, .05, 'sine'], [660, .12, 'sine']], card: [[520, .05, 'triangle'], [700, .06, 'triangle']], taint: [[110, .22, 'sine'], [82, .3, 'sine']], horn: [[147, .2, 'sawtooth'], [196, .25, 'sawtooth'], [196, .55, 'sawtooth']] }[k] || [[440, .05, 'triangle']];
     seq.forEach(function (n, i) { var o = C.createOscillator(), g = C.createGain(); o.type = n[2]; o.frequency.value = n[0]; o.connect(g); g.connect(C.destination); var s = t + i * .08; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.16, s + .01); g.gain.exponentialRampToValueAtTime(.0001, s + n[1] + .06); o.start(s); o.stop(s + n[1] + .08); });
   } catch (e) { }
 }

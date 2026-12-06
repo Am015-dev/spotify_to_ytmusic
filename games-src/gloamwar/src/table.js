@@ -129,11 +129,15 @@ charBadges = function (G, rid, list) {   // heroes and minions: single taller fi
   });
   return s;
 };
-companySvg = function (G, viewer) {   // the Company: a hooded lantern-bearer on the road, the lantern glowing
-  var F = G.F, p;
-  if (F.road >= 0) p = ROAD_PTS[Math.min(F.road, ROAD_PTS.length - 1)]; else { var r = REG[F.loc]; p = r.set ? [r.x + 50, r.y + 6] : [r.x - 60, r.y - 18]; }
-  var s = '<g class="tok co tbf" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="22" ry="9" opacity="0"/>' +
-    '<g class="figs"><g class="fig f-lead" transform="scale(1.05)">' + TBP.shadow + '<ellipse rx="11" ry="4.2" fill="' + (F.hid ? '#2a2018' : '#b3161c') + '" stroke="#ffcf5a" stroke-width="2"/><g class="up"><use href="#fg-lantern"/></g></g></g>';
+TB.coPos = function (G, loc) {   // where the lantern-bearer stands: on the road step, or inside its region (beside the building), never on a border
+  var F = G.F; if (F.road >= 0 && loc == null) return ROAD_PTS[Math.min(F.road, ROAD_PTS.length - 1)];
+  var r = REG[loc == null ? F.loc : loc]; return r.set ? [r.x + 46, r.y + 8] : [r.x - 26, r.y + 14];
+};
+companySvg = function (G, viewer) {   // the Company: a lantern-bearer figure; while hidden a hooded '?' figure on the last known region (its trail: TB.trail)
+  var F = G.F, p = TB.coPos(G), hid = F.hid && F.road < 0;
+  var s = '<g class="tok co tbf' + (hid ? ' hid' : '') + '" id="company" data-tap="co:' + F.loc + '" transform="translate(' + p[0] + ',' + p[1] + ')"><circle class="hit" cy="-14" r="54"/><g class="ts ico-company"><ellipse class="tokring" cy="3" rx="22" ry="9" opacity="0"/>' +
+    '<g class="figs"><g class="fig f-lead" transform="scale(1.05)">' + TBP.shadow + '<ellipse rx="11" ry="4.2" fill="' + (F.hid ? '#2a2018' : '#b3161c') + '" stroke="#ffcf5a" stroke-width="2"/><g class="up"><use href="#fg-lantern"/>' +
+    (hid ? '<g class="coq" transform="translate(0,-62)"><circle r="11" fill="' + TBK + '" stroke="#ffcf5a" stroke-width="2"/><path d="M-4,-3.5 Q-4,-8 0,-8 Q4.5,-8 4.5,-4 Q4.5,-1 0.5,0.5 V3" fill="none" stroke="#ffcf5a" stroke-width="2.6" stroke-linecap="round"/><circle cy="6.6" r="1.7" fill="#ffcf5a"/></g>' : '') + '</g></g></g>';
   if (F.prog > 0 && F.road < 0) s += '<g class="ico-progress" transform="translate(22,-40)"><circle r="12" fill="#ffcf5a" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" fill="' + TBK + '"' + NUMF + '>+' + F.prog + '</text></g>';
   return s + '</g></g>';
 };
@@ -291,21 +295,23 @@ MV.labels = function () {
   document.querySelectorAll('#map text.mlbl').forEach(function (t) { t.classList.add('hid'); if (t._mp) t._mp.style.display = 'none'; });
   TB.ribbons();
 };
-TB.ribbons = function () {
-  var rb = document.getElementById('ribbons'), b = document.getElementById('board'); if (!rb || !b) return;
+TB.ribbons = function () {   // ribbons live in board space (an SVG layer at each region's centre-low point), so they pan and tilt with their region
+  var lay = TB.layer('tbrib', null), rb = document.getElementById('ribbons'); if (rb && rb.innerHTML) rb.innerHTML = ''; if (!lay) return;
+  if (!TB.on()) { if (lay.innerHTML) lay.innerHTML = ''; TB._rk = ''; return; }
   var list = [], simple = document.body.classList.contains('gws'), all = document.body.classList.contains('gws-all');
   if (simple && !all && window.SIMPLE && SIMPLE.fx) Object.keys(SIMPLE.fx).forEach(function (r) { if (SIMPLE.fx[r] === 1) list.push(r); });
   else { if (MV.target) list.push(MV.target); Object.keys(MV.keep || {}).forEach(function (r) { if (list.indexOf(r) < 0) list.push(r); }); if (!list.length || all) REGIONS.forEach(function (r) { if (r.set === 'strong' && list.indexOf(r.id) < 0) list.push(r.id); }); }
-  var B = b.getBoundingClientRect(), placed = [], h = '';
+  var px = innerWidth < 900 ? 16 : 18, fs = px / (MV.k * TB.SC), key = list.slice(0, 12).join() + '|' + fs.toFixed(2); if (key === TB._rk) return; TB._rk = key;
+  var placed = [], h = '';
   list.slice(0, 12).forEach(function (rid) {
-    var e = document.getElementById('rg-' + rid), r = REG[rid]; if (!e || !r) return; var q = e.getBoundingClientRect(); if (!q.width) return;
-    var x = (q.left + q.right) / 2 - B.left, y = q.top + q.height * 0.8 - B.top, nm = (window.rn ? rn(rid) : r.n), w = nm.length * (innerWidth < 900 ? 8 : 9) + 30;
-    if (x < 8 || x > B.width - 8 || y < 8 || y > B.height - 8) return;
-    x = Math.max(w / 2 + 4, Math.min(B.width - w / 2 - 4, x));
-    var R = { l: x - w / 2, r: x + w / 2, t: y - 13, b: y + 13 }; if (placed.some(function (p) { return R.l < p.r && R.r > p.l && R.t < p.b && R.b > p.t; })) return; placed.push(R);
-    h += '<span class="ribbon" data-rid="' + rid + '" style="left:' + x.toFixed(0) + 'px;top:' + y.toFixed(0) + 'px">' + nm + '</span>';
+    var r = REG[rid]; if (!r) return; var bot = -1e9; r.poly.forEach(function (q) { bot = Math.max(bot, q[1]); });
+    var nm = (window.rn ? rn(rid) : r.n), w = nm.length * fs * 0.56 + fs * 1.8, hh = fs * 1.6, x = r.x, y0 = r.y + Math.max(fs * 1.6, (bot - r.y) * 0.55), y = null;
+    [0, hh * 1.1, -hh * 1.1].some(function (d) { var R = { l: x - w / 2, r: x + w / 2, t: y0 + d - hh / 2, b: y0 + d + hh / 2 }; if (placed.some(function (p) { return R.l < p.r && R.r > p.l && R.t < p.b && R.b > p.t; })) return false; placed.push(R); y = y0 + d; return true; });
+    if (y == null) return; var W = w / 2, H = hh / 2, n = w * 0.04;
+    h += '<g class="rib" data-rid="' + rid + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')"><g class="rup"><path d="M' + (-W) + ',' + (-H) + 'H' + W + 'L' + (W - n) + ',0L' + W + ',' + H + 'H' + (-W) + 'L' + (-W + n) + ',0Z" fill="url(#tbribg)" stroke="#6b4a1e" stroke-width="' + (fs * 0.1).toFixed(2) + '"/>' +
+      '<text y="' + (fs * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + fs.toFixed(1) + '" font-weight="700" fill="#2a1a08" font-family="Alegreya Sans, Arial, sans-serif">' + nm + '</text></g></g>';
   });
-  rb.innerHTML = h;
+  lay.innerHTML = '<defs><linearGradient id="tbribg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3e3b8"/><stop offset="1" stop-color="#d9c08a"/></linearGradient></defs>' + h;
 };
 var _tbApply = MV.apply;
 MV.apply = function () { _tbApply.apply(this, arguments); if (TB.on() && !TB._rq) TB._rq = requestAnimationFrame(function () { TB._rq = 0; TB.ribbons(); }); };
@@ -363,3 +369,155 @@ TB.sceneFigs = function () {
     }
   });
 };
+// ---------------------------------------------------------------- R1: the chapter goal on the board, big moments, the lantern's trail, clean outlines
+// Public hook for the pacing (pace.js / ui.js): TB.moment(kind, arg) -> ms plays a 1.5-2 s board moment ('war' nation id, 'win', 'reveal')
+// and returns its length (0 under ?fast=1 / nofx / reduced motion / skip). TB.busy() -> ms left of the running moment. The rival's next
+// move (aiStep), the auto Continue (PACE.go) and the end card (showResult) wait for TB.busy() through the small wrappers at the end of this file.
+TB.layer = function (id, before) {   // a <g> of ours inside the map svg (no taps), before the element with id `before` or on top
+  var svg = document.querySelector('#map svg'); if (!svg) return null; var g = document.getElementById(id); if (g) return g;
+  g = document.createElementNS(SVGNS, 'g'); g.id = id; g.setAttribute('pointer-events', 'none'); var b = before && document.getElementById(before);
+  if (b && b.parentNode === svg) svg.insertBefore(g, b); else svg.appendChild(g); if (id === 'tbrib') TB._rk = ''; return g;
+};
+TB.cap = function (n) { var s = null, c = null; REGIONS.forEach(function (r) { if (r.nat !== n) return; if (r.set === 'strong' && !s) s = r.id; if (r.set === 'city' && !c) c = r.id; }); return s || c; };
+TB.p0 = {};   // the steps each goal nation needed (the most seen this chapter): progress = needed - left
+TB.goalInfo = function (G) {
+  var g = G && G.scn && G.scn.goal; if (!g) return null;
+  var me = G.scn.side, out = { k: g.k, marks: [], parts: [] }, i;
+  if (TB.p0.id !== G.scn.id) TB.p0 = { id: G.scn.id };
+  switch (g.k) {
+    case 'war': (g.nats || [g.nat]).forEach(function (n) { var s = G.pol[n].s, t = TB.p0[n] = Math.max(TB.p0[n] || 0, s, 1), c = TB.cap(n); out.parts.push(NATIONS[n].short + ' ' + (t - s) + '/' + t); if (c) out.marks.push({ rid: c, nat: n, done: t - s, tot: t, ok: s === 0 }); }); break;
+    case 'take': case 'hold': i = 0; g.rids.forEach(function (r) { var ok = controller(G, r) === me; if (ok) i++; out.marks.push({ rid: r, ok: ok }); }); out.parts.push((g.k === 'take' ? 'Taken ' : 'Held ') + i + '/' + (g.n || g.rids.length)); break;
+    case 'clear': i = !armyAt(G, g.rid, other(me)); out.marks.push({ rid: g.rid, ok: i }); out.parts.push(i ? 'Army gone' : 'Army still there'); break;
+    case 'walk': out.parts.push('Steps ' + Math.min(g.n, (G.scn.walk || 0)) + '/' + g.n); break;
+    case 'road': out.parts.push(G.F.road < 0 ? 'Not on the road yet' : g.n > 0 ? 'Road step ' + G.F.road + '/' + g.n : 'On the road'); break;
+    case 'taint': out.parts.push('Danger ' + G.F.taint + '/' + g.n); break;
+    case 'safe': out.parts.push('Danger ' + G.F.taint + ', lose at ' + g.n); break;
+    case 'vp': out.parts.push('Points ' + vpOf(G, me) + '/' + g.n); break;
+    case 'kill': out.parts.push('Struck down ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n); break;
+  }
+  return out;
+};
+TB.goalDraw = function (G) {   // a glowing outline on each goal region (inner stroke), a war-track pip plaque on a goal nation's capital, a goal banner on a place
+  var lay = TB.layer('tbgoal', 'dyn'); if (!lay) return; var gi = TB.goalInfo(G), h = '';
+  if (gi) gi.marks.forEach(function (m) {
+    var r = REG[m.rid]; if (!r) return; var d = polyD(r.poly), col = m.nat ? NATIONS[m.nat].col : '#ffd95a';
+    h += '<clipPath id="tbgc-' + m.rid + '"><path d="' + d + '"/></clipPath><path class="tbgr' + (m.ok ? ' ok' : '') + '" d="' + d + '" clip-path="url(#tbgc-' + m.rid + ')"/>';
+    var x = r.x, y = r.y + (r.set ? 38 : 26), s = '';
+    if (m.nat) {   // the war track: one pip per step, filled = done
+      var w = m.tot * 21 + 36; s = '<rect x="' + (-w / 2) + '" y="-32" width="' + w + '" height="32" rx="16" fill="' + TBK + '" stroke="' + (m.ok ? '#9be27a' : '#ffd95a') + '" stroke-width="2.5"/>' +
+        '<path d="M' + (-w / 2 + 12) + ',-7 v-19 l12,4.5 l-12,4.5" fill="' + col + '" stroke="#f4ead2" stroke-width="1.2"/>';
+      for (var i = 0; i < m.tot; i++) s += '<circle cx="' + (-w / 2 + 38 + i * 21) + '" cy="-16" r="7" fill="' + (i < m.done ? '#ffd95a' : 'none') + '" stroke="#ffd95a" stroke-width="2.2"/>';
+    } else {   // a goal banner: pole, gold pennant, star
+      x = r.x + (r.set ? -34 : 0); y = r.y + (r.set ? 10 : 18);
+      s = '<path d="M0,0 V-44" stroke="#4a3018" stroke-width="2.4"/><path class="flag" d="M0,-44 H22 L17,-36 L22,-28 H0Z" fill="' + (m.ok ? '#9be27a' : '#ffd95a') + '" stroke="' + TBK + '" stroke-width="1.4"/>' +
+        '<path d="M8,-40 l1.6,3.4 3.6,.4 -2.7,2.4 .8,3.6 -3.3,-1.9 -3.3,1.9 .8,-3.6 -2.7,-2.4 3.6,-.4z" fill="' + TBK + '"/><ellipse rx="6" ry="2.4" fill="' + TBK + '"/>';
+    }
+    h += '<g class="tbgm" data-rid="' + m.rid + '" transform="translate(' + x + ',' + y + ')"><g class="tbps">' + s + '</g></g>';
+  });
+  if (lay._h !== h) { lay._h = h; lay.innerHTML = h; }
+};
+TB.path = function (from, to, n) {   // up to n regions from `from`: the shortest way to `to`, else the way toward the gates (where the lantern goes)
+  var out = [], cur = from, seen = {}; seen[from] = 1;
+  if (to && to !== from && REG[to]) { var prev = {}, q = [from], f = {}; f[from] = 1; while (q.length && !f[to]) { var x = q.shift(); (REG[x].adj || []).forEach(function (y) { if (!f[y] && REG[y]) { f[y] = 1; prev[y] = x; q.push(y); } }); }
+    if (f[to]) { var p = [to]; while (p[0] !== from) p.unshift(prev[p[0]]); return p.slice(1, n + 1); } }
+  for (var i = 0; i < n; i++) { var best = null; (REG[cur].adj || []).forEach(function (y) { if (!REG[y] || seen[y] || !window.DIST || !DIST[y]) return; if (!best || gateDist(y) < gateDist(best)) best = y; }); if (!best) break; seen[best] = 1; out.push(best); cur = best; }
+  return out;
+};
+TB.trail = function (G) {   // hidden lantern: one ghost-footprint token per step walked, along its way; a rest/heal highlight shows the figure where it would rest
+  var lay = TB.layer('tbtrail', 'dyn'); if (!lay) return; var F = G.F, h = '';
+  if (F.hid && F.road < 0 && REG[F.loc]) {
+    var hl = (MV.hl && MV.hl.regions) || [], rest = G.phase === 'company' ? hl.filter(function (r) { return r !== F.loc && REG[r]; }) : [];
+    if (F.prog > 0) {
+      var path = TB.path(F.loc, rest[0], F.prog), pts = [TB.coPos(G)].concat(path.map(function (r) { return [REG[r].x, REG[r].y + 16]; }));
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90;
+        h += '<path d="M' + a[0] + ',' + a[1] + 'L' + b[0] + ',' + b[1] + '" stroke="#2a1a08" stroke-width="3.5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6" fill="none"/>' +
+          '<g class="tbfoot' + (i === pts.length - 1 ? ' new' : '') + '" transform="translate(' + b[0] + ',' + b[1] + ') rotate(' + ang.toFixed(0) + ') scale(1.5)"><ellipse cx="-5" cy="3" rx="3.8" ry="6.8" fill="#2a1a08" stroke="#ffe7a8" stroke-width="1.6"/><ellipse cx="5" cy="-6" rx="3.8" ry="6.8" fill="#2a1a08" stroke="#ffe7a8" stroke-width="1.6"/></g>';
+      }
+    }
+    rest.slice(0, 2).forEach(function (r) { var p = TB.coPos(G, r); h += '<g class="tbghost" transform="translate(' + p[0] + ',' + p[1] + ')"><g class="fig"><ellipse rx="11" ry="4.2" fill="#2a2018" stroke="#ffcf5a" stroke-width="2"/><g class="up"><use href="#fg-lantern"/></g></g></g>'; });
+  }
+  if (lay._h !== h) { lay._h = h; lay.innerHTML = h; }
+};
+TB.clips = function () {   // highlighted regions draw their outline inside their own shape, so two outlines never overlap on one border
+  var defs = TB.layer('tbclips', null); if (!defs) return; var rs = ((MV.hl && MV.hl.regions) || []).filter(function (r) { return REG[r]; }), t = MV.target, key = rs.join() + '|' + t;
+  var gl = document.querySelectorAll('#dyn path.rgglow'), pu = document.getElementById('pulse');
+  if (defs._k !== key) { defs._k = key; var h = ''; rs.concat(t ? [t] : []).forEach(function (r) { h += '<clipPath id="tbcl-' + r + '"><path d="' + polyD(REG[r].poly) + '"/></clipPath>'; }); defs.innerHTML = h; }
+  Array.prototype.forEach.call(gl, function (p, i) { if (rs[i]) { p.setAttribute('clip-path', 'url(#tbcl-' + rs[i] + ')'); p.classList.add('tbin'); } });
+  if (pu) { if (t && REG[t]) { pu.setAttribute('clip-path', 'url(#tbcl-' + t + ')'); pu.classList.add('tbin'); } else pu.removeAttribute('clip-path'); }
+};
+// ---- big moments
+TB.until = 0;
+TB.busy = function () { return Math.max(0, TB.until - Date.now()); };
+TB.hold = function (ms) { TB.until = Math.max(TB.until, Date.now() + ms); return ms; };
+TB.moment = function (kind, a) {
+  if (TB.calm() || document.hidden || (window.SIMPLE && SIMPLE.skip) || !document.getElementById('tbfx')) return 0;
+  try { var ms = kind === 'war' ? TB.mWar(a) : kind === 'win' ? TB.mWin() : kind === 'reveal' ? TB.mWalk(a.from, a.to, a.hop) : 0; return ms ? TB.hold(ms) : 0; } catch (e) { return 0; }
+};
+TB.mWar = function (n) {   // a nation goes to war: its regions flash its colour, its figures rise, a horn, its banner goes up
+  var N = NATIONS[n]; if (!N) return 0; var fx = document.getElementById('tbfx'), regs = REGIONS.filter(function (r) { return r.nat === n; }), cap = TB.cap(n);
+  if (cap && !MV.seen(cap)) MV.focus(cap, 0, true);
+  regs.forEach(function (r) {
+    var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', polyD(r.poly)); p.setAttribute('fill', N.col); p.setAttribute('stroke', '#ffe7a8'); p.setAttribute('stroke-width', '4'); fx.appendChild(p);
+    var an = p.animate([{ opacity: 0 }, { opacity: 0.75 }, { opacity: 0.2 }, { opacity: 0.7 }, { opacity: 0 }], { duration: 1700, easing: 'ease-in-out', fill: 'both' }); an.onfinish = function () { p.remove(); };
+    ['tok-' + r.id + '-D', 'tok-' + r.id + '-in-D'].forEach(function (id, j) { var e = document.getElementById(id), f = e && e.querySelector('.figs'); if (f) f.animate([{ translate: '0 30px', opacity: 0 }, { translate: '0 -8px', opacity: 1, offset: 0.7 }, { translate: '0 0', opacity: 1 }], { duration: 800, delay: 150 + j * 120, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }); });
+  });
+  if (cap) { var b = document.getElementById('ban-' + cap); if (b) { b.classList.remove('raise'); void b.getBBox(); b.classList.add('raise'); setTimeout(function () { b.classList.remove('raise'); }, 1400); } TB.burst(REG[cap].x, REG[cap].y - 20, N.col, 0); }
+  try { sfx('horn'); } catch (e) { }
+  return 1700;
+};
+TB.burst = function (x, y, col, delay) {   // rings and sparks fly out from a point
+  var fx = document.getElementById('tbfx'); if (!fx) return;
+  for (var i = 0; i < 3; i++) { var c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 20); c.setAttribute('fill', 'none'); c.setAttribute('stroke', i ? '#ffd95a' : col); c.setAttribute('stroke-width', 6); fx.appendChild(c);
+    var an = c.animate([{ r: '10px', opacity: 1 }, { r: (90 + i * 40) + 'px', opacity: 0 }], { duration: 1100, delay: delay + i * 220, easing: 'ease-out', fill: 'both' }); (function (c) { an.onfinish = function () { c.remove(); }; })(c); }
+  for (var k = 0; k < 10; k++) { var s = document.createElementNS(SVGNS, 'path'), a = k * Math.PI / 5; s.setAttribute('d', 'M0,-7 L2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2Z'); s.setAttribute('fill', k % 2 ? '#fff4c2' : '#ffd95a'); fx.appendChild(s);
+    var an2 = s.animate([{ transform: 'translate(' + x + 'px,' + y + 'px) scale(.4)', opacity: 1 }, { transform: 'translate(' + (x + Math.cos(a) * 110) + 'px,' + (y + Math.sin(a) * 80 - 30) + 'px) scale(1.3) rotate(90deg)', opacity: 0 }], { duration: 1200, delay: delay + 120, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }); (function (s) { an2.onfinish = function () { s.remove(); }; })(s); }
+};
+TB.mWalk = function (from, to, hop) {   // the lantern-bearer walks from one spot to another (reveal, rest, the road), hopping
+  var e = document.getElementById('company'); if (!e || !from || !to) return 0; var d = Math.hypot(to[0] - from[0], to[1] - from[1]); if (d < 4 && !hop) return 0;
+  var dur = 700 + Math.min(500, d * 1.2);
+  e.animate([{ transform: 'translate(' + from[0] + 'px,' + from[1] + 'px)' }, { transform: 'translate(' + to[0] + 'px,' + to[1] + 'px)' }], { duration: dur, easing: 'cubic-bezier(.4,.1,.4,1)' });
+  var f = e.querySelector('.figs'); if (f) f.animate([{ translate: '0 0' }, { translate: '0 -9px' }, { translate: '0 0' }], { duration: 260, iterations: Math.ceil(dur / 260) });
+  return dur + 150;
+};
+TB.mWin = function () {   // a chapter win: the lantern takes its last step (or the goal places light up), then a gold flourish, before the end card
+  var G = window.G, gi = TB.goalInfo(G), pts = [], e = document.getElementById('company'), co = TB.tpos('company');
+  if (gi && gi.marks.length) gi.marks.forEach(function (m) { if (REG[m.rid]) pts.push([REG[m.rid].x, REG[m.rid].y - 20]); });
+  if (!pts.length && co) pts.push([co[0], co[1] - 30]);
+  if (!pts.length) return 0;
+  if (!MV.seen(gi && gi.marks[0] ? gi.marks[0].rid : G.F.loc)) MV.focus(gi && gi.marks[0] ? gi.marks[0].rid : G.F.loc, 0, true);
+  var w = 0; if (e && co && (!gi || !gi.marks.length)) { w = TB.mWalk([co[0] - 34, co[1] + 8], co, 1); }
+  pts.slice(0, 3).forEach(function (p, i) { TB.burst(p[0], p[1], '#fff4c2', w * 0.6 + i * 180); });
+  return Math.max(1800, w + 1300);
+};
+// ---- watching the state: a nation reaching war, the chapter won, the lantern moving
+TB.watch = function (G) {
+  var F = G.F, pol = {}; NAT_ORDER.forEach(function (n) { pol[n] = G.pol[n].s; });
+  var now = { g: G, pol: pol, loc: F.loc, hid: F.hid, road: F.road, p: TB.tpos('company'), win: !!G.win }, was = TB.st; TB.st = now;
+  if (!was || was.g !== G) return;
+  NAT_ORDER.forEach(function (n) { if (was.pol[n] > 0 && pol[n] === 0) TB.moment('war', n); });
+  if ((was.loc !== now.loc || was.road !== now.road) && was.p && now.p) TB.moment('reveal', { from: was.p, to: now.p });
+  if (!was.win && G.win && G.scn && G.win.side === G.scn.side) TB.moment('win');
+};
+var _tbAfter = TB.after;
+TB.after = function (G) {
+  if (!document.getElementById('tbdefs')) TB.defs();
+  try { TB.goalDraw(G); TB.trail(G); TB.clips(); TB.watch(G); } catch (e) { if (window.console) console.warn('tabletop goal', e); }
+  if (window.showResult && !showResult._tb) { var sr = showResult; showResult = function () { var w = TB.busy(); if (w > 0) { later(showResult, w + 100); return; } return sr.apply(this, arguments); }; showResult._tb = 1; }
+  return _tbAfter.apply(this, arguments);
+};
+var _tbSetT = MV.setTarget;
+MV.setTarget = function () { _tbSetT.apply(this, arguments); try { TB.clips(); } catch (e) { } };
+// the pace waits for a running moment: the rival's next move, and the auto Continue of a rival beat
+if (window.aiStep) { var _tbAi = aiStep; aiStep = function () { var w = TB.busy(); if (w > 0 && !UI.fast) { later(aiStep, w); return; } return _tbAi.apply(this, arguments); }; }
+if (window.PACE && PACE.go) { var _tbGo = PACE.go; PACE.go = function (skip) { var w = TB.busy(); if (w > 0 && !skip && window.SIMPLE && SIMPLE.pending === 'beat') { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, w); return; } return _tbGo.apply(this, arguments); }; }
+// the goal chip: the chapter goal with its progress ('To war: Riverfolk 1/3 · Stonehold Dwarves 0/3')
+if (window.SIMPLE && SIMPLE.hero) {
+  var _tbHero2 = SIMPLE.hero;
+  SIMPLE.hero = function () {
+    var h = _tbHero2.apply(this, arguments), gi = null; try { gi = TB.goalInfo(G); } catch (e) { }
+    if (!gi || !gi.parts.length) return h;
+    return h.replace(/<p class="sgoal">([\s\S]*?)<\/p>/, function (m, inner) { if (gi.k === 'war') inner = inner.replace(/·\s*Bring [\s\S]*$/, '· To war:'); else inner = inner.replace(/ (by|until) the end of turn \d+\.?\s*$/, '') + ' ·';
+      return '<p class="sgoal">' + inner + ' ' + gi.parts.map(function (t) { return '<span class="tbprog">' + t + '</span>'; }).join(' · ') + '</p>'; });
+  };
+}

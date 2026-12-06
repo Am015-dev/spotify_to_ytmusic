@@ -65,3 +65,21 @@ body.tb3d #map g[pointer-events="none"] > text[font-size="16"]{font-size:19px}
 #sscene .tbkeep{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 #sscene .tbl.hold{animation:none}
 #sscene .tbl.go{animation:tbtop .55s ease-in both;animation-delay:0s!important}
+/* R1: goal marks (inner glowing outline, war-track pip plaque, goal banner), the hidden lantern's trail, pinned ribbons, inner outlines */
+#map .tbgr{fill:rgba(255,217,90,.10);stroke:#ffd95a;stroke-width:16;stroke-linejoin:round;opacity:.9}
+#map .tbgr.ok{stroke:#9be27a;fill:rgba(155,226,122,.10)}
+#map .tbps,#map .rib .rup{transform:scaleY(var(--tbup,1));transform-box:fill-box;transform-origin:50% 100%}
+#map .tbps{transform:scale(max(1,calc(var(--ik,1) * .8))) scaleY(var(--tbup,1))}
+#map .rib .rup{transform-origin:50% 50%}
+#map .tbfoot{opacity:.7}
+#map .tbghost{opacity:.62}
+#map .tok.co.hid .fig use{filter:brightness(.7)}
+#map .rgglow.tbin{stroke-width:14px}
+#map .rgpulse.tbin{stroke-width:16px}
+.sgoal .tbprog{color:#ffe27a;font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.nofx) #map .tbgr:not(.ok){animation:tbgoal 1.8s ease-in-out infinite}
+  html:not(.nofx) #map .tbfoot.new{animation:tbstep .6s ease-out}
+}
+@keyframes tbgoal{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes tbstep{from{opacity:0}to{opacity:.7}}

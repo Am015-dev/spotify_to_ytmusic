@@ -1,7 +1,7 @@
 // Pacing acceptance test at REAL speed (no ?fast=1), Speed = Tap to continue. Plays a quick game as the Dawn like a person
 // (taps the lit primary after READ ms, never Skip) and asserts:
-//  (1) during the rival's turn nothing changes until Continue is tapped (rival moves arrive one per tap): at each beat it waits
-//      HOLD ms without tapping and checks no state change happened;
+//  (1) rival moves play by themselves (FUN-REVIEW-R1 #7: no Continue per move), and Hold pauses them: at the first beats it taps
+//      Hold, waits HOLD ms and checks no state change happened, then taps Go on; later beats must advance without any tap;
 //  (2) no two state changes within 600 ms unless they belong to one action (a follow-up step of the same side's pending move);
 //  (3) every beat banner is visible >= 900 ms;
 //  (4) animation elements appear in play: move, capture (flag), battle (clash/shake), taint (danger pulse), card fly.
@@ -32,10 +32,11 @@ const url = 'file://' + path.join(__dirname, '..', 'gloamwar.html');
       return { beat: SIMPLE.pending === 'beat', bt: PACE.cur ? PACE.cur.text + PACE.cur.n + ':' + G.turn : '', n: __pt.ch.length, prim: pr ? (pr.getAttribute('data-act') || 'o') + pr.textContent.trim().slice(0, 20) : null, turn: G.turn, win: !!G.win, seen: Object.keys(__pt.seen).length }; });
     res.turns = st.turn;
     if (st.win) break;
-    if (st.seen >= 6 && st.turn >= 3 && res.holdChecks >= 3) break;
+    if (st.seen >= 6 && st.turn >= 3 && res.holdChecks >= 3 && res.autoBeats) break;
     if (st.beat && st.bt !== lastBeat) {   // a new rival beat: hold (no tap) and check nothing else happens
       lastBeat = st.bt; res.beats++;
-      if (res.holdChecks < 4) { const n0 = st.n; await p.waitForTimeout(HOLD); const n1 = await p.evaluate(() => __pt.ch.length); res.holdChecks++; if (n1 !== n0) { res.holdFails++; res.fails.push('rival moved without a tap at beat ' + st.bt); } }
+      if (res.holdChecks < 4) { const n0 = st.n, held = await p.evaluate(() => { const h = document.querySelector('#sdock [data-act="hold"]'); if (h) h.click(); return !!h; }); await p.waitForTimeout(HOLD); const n1 = await p.evaluate(() => __pt.ch.length); res.holdChecks++; if (!held) res.fails.push('no Hold control at beat ' + st.bt); else if (n1 !== n0) { res.holdFails++; res.fails.push('rival moved while held at beat ' + st.bt); } }
+      else res.autoBeats = (res.autoBeats || 0) + 1;
     }
     if (st.prim && !/^skip/.test(st.prim)) {
       if (visK !== st.prim) { visK = st.prim; visT = Date.now(); }
@@ -60,6 +61,7 @@ const url = 'file://' + path.join(__dirname, '..', 'gloamwar.html');
   if (res.minBanner !== null && res.minBanner < 900) res.fails.push('banner shown ' + res.minBanner + ' ms');
   if (res.maxRivalChangesPerTap > 1) res.fails.push('rival played ' + res.maxRivalChangesPerTap + ' actions on one tap');
   if (!res.beats || res.holdChecks < 3) res.fails.push('too few rival beats checked: ' + res.holdChecks);
+  if (!res.autoBeats) res.fails.push('no rival move played by itself');
   ['move', 'battle', 'taint', 'card'].forEach(k => { if (!pt.seen[k]) res.fails.push('no ' + k + ' animation seen in play'); });
   if (!pt.seen.capture) {   // a capture may not happen in 3 turns: fire the real capture animation on a real region and check the flag element
     const ok = await p.evaluate(() => { PACE.anim({ k: 'capture', rid: 'silverbough', s: 'G' }); return !!document.querySelector('.pa-flag'); });
