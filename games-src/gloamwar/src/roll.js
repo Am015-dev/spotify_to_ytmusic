@@ -68,12 +68,15 @@ function rRow(ev, box, cap, o, start, sc) {
   return land + 300 + Math.max(0, hits - 1) * ROLL.TICK + 450;
 }
 /* the Continue of a scene is held back while the dice talk: it becomes "Skip ahead" (secondary), then turns back into the lit Continue */
-function rHold(el, endAt, ev) {
+function rHold(el, endAt, ev) {   // every choice of the scene (Continue, or Stand / Retreat after a round) waits behind Skip ahead
   var b = el.querySelector('.sbtns [data-primary]'); if (!b) return;
-  var html = b.outerHTML, wrap = b.parentNode;
-  b.removeAttribute('data-primary'); b.setAttribute('data-secondary', '1'); b.className = 'sbtn sec rskip'; b.innerHTML = '<b>Skip ahead</b><span class="sml">show the result now</span>';
-  b.onclick = function () { try { sfx('tap'); } catch (e) { } ROLL.finish(); };
-  ev.push({ at: endAt, f: function () { var n = wrap.querySelector('.rskip'); if (!n) return; n.outerHTML = html; ROLL.gT = Date.now(); var nb = wrap.querySelector('[data-act]'); if (nb) { nb.onclick = function () { SIMPLE.act(nb.getAttribute('data-act')); }; nb.classList.add('rready'); } } });
+  var wrap = el.querySelector('.sbtns'), html = wrap.innerHTML;
+  wrap.innerHTML = '<button type="button" class="sbtn sec rskip" data-secondary="1"><b>Skip ahead</b><span class="sml">show the result now</span></button>';
+  wrap.querySelector('.rskip').onclick = function () { try { sfx('tap'); } catch (e) { } ROLL.finish(); };
+  ev.push({ at: endAt, f: function () { if (!wrap.querySelector('.rskip')) return; wrap.innerHTML = html; ROLL.gT = Date.now();
+    wrap.querySelectorAll('[data-act]').forEach(function (nb) { nb.onclick = function () { SIMPLE.act(nb.getAttribute('data-act')); }; });
+    wrap.querySelectorAll('[data-o]').forEach(function (nb) { nb.onclick = function () { var c = SIMPLE.cur; if (c && c.opts) SIMPLE.choose(c.opts[+nb.getAttribute('data-o')]); }; });
+    var pb = wrap.querySelector('[data-primary]'); if (pb) pb.classList.add('rready'); } });
 }
 // ---------------------------------------------------------------- battle round as a turn-by-turn scene
 ROLL.battle = function (el, k, R, sb) {
@@ -122,9 +125,9 @@ ROLL.hunt = function (el, k, h) {
 var _rScene = SIMPLE.scene;
 SIMPLE.scene = function () {
   if (!ROLL.on()) return _rScene();
-  var el = document.getElementById('sscene'), R = SIMPLE.pending === 'round' ? SIMPLE.round : null, H = SIMPLE.pending === 'hunt' ? SIMPLE.hunt : null, k = null;
+  var el = document.getElementById('sscene'), R = SIMPLE.roundNow ? SIMPLE.roundNow() : SIMPLE.pending === 'round' ? SIMPLE.round : null, H = SIMPLE.pending === 'hunt' ? SIMPLE.hunt : null, k = null;
   if (H) { k = 'h' + G.turn + ':' + G.log.length + ':' + H.e.rolls.join(''); DICE.seen[k + '|G'] = 1; }   // the old fill paints them settled; we animate
-  else if (R && R.B) { var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : SIMPLE.sb && SIMPLE.sb.to; k = 'b' + G.turn + ':' + to + ':' + (R.B.round || 0) + ':' + G.log.length; DICE.seen[k + '|D'] = DICE.seen[k + '|G'] = 1; }
+  else if (R && R.B) { var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : SIMPLE.sb && SIMPLE.sb.to; k = SIMPLE.roundK || 'b' + G.turn + ':' + to + ':' + (R.B.round || 0) + ':' + G.log.length; DICE.seen[k + '|D'] = DICE.seen[k + '|G'] = 1; }
   var r = _rScene();
   if (el && el.classList.contains('on')) ROLL.guard(el, 'scene');
   if (!k || !el.classList.contains('on')) return r;
