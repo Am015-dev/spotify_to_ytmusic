@@ -52,3 +52,37 @@ Missing slots fall back to a painted gradient backdrop and the cast icon, so eve
 | end-3 | ending | You could have worn it and ruled me. Why didn't you? |
 | end-4 | ending | No candles left. So I lit a new one off your mountain. For your window, Grell. |
 | end-5 | ending | That winter was a hard one in the north. Nobody minded much. |
+
+# Tabletop slots (the map's miniatures, buildings and table)
+
+Drop `<slot>.webp` (or `.png`) into `games/gloamwar/media/` and rebuild: build.py lists the files there (`GWSLOTS`), `src/table.js` loads
+them and falls back to the drawn figure if a file is missing or fails. Every image is fitted (aspect kept, anchored at the bottom
+centre, i.e. the feet) into the box below, so a picture of any size keeps the layout (checked by `tools/table-test.js`: a 300x90,
+64x400, 50x200 and 900x120 dummy change no token box by more than 3%). Figures: transparent background, one standing figure seen
+from the front, slightly from above, feet at the bottom edge, no base (the base and shadow are drawn in the side colour).
+Recommended size: 4x the box (e.g. 96x236 for a 24x59 box).
+
+| Slot | Box w x h (map units) | Transparent | What it shows |
+|---|---|---|---|
+| fig-foot | 24 x 59 | yes | White Kingdom spearman with a round shield (regulars; elites are the same figure, taller, gold base) |
+| fig-archer | 25 x 50 | yes | Forest Wardens hooded archer with a longbow |
+| fig-dwarf | 31 x 42 | yes | Stonehold dwarf with a beard, horned helm and axe |
+| fig-militia | 24 x 57 | yes | Riverfolk farmer militia, straw hat, pitchfork |
+| fig-rider | 46 x 63 | yes | Horse Lords rider with a lance on a brown horse (side view, facing right) |
+| fig-ghoul | 22 x 46 | yes | Pale Throne ghoul soldier, spiked crown, red eyes, notched blade |
+| fig-brass | 30 x 42 | yes | Brass Mages brass golem with a glowing eye |
+| fig-siege | 38 x 44 | yes | Brass Mages siege engine (trebuchet on wheels): their elite |
+| fig-raider | 21 x 46 | yes | Sand Raiders turbaned raider with a scimitar |
+| fig-captain | 37 x 63 | yes | Dawn captain (leader): crown, cape, banner pole with a flag |
+| fig-warlord | 35 x 62 | yes | Gloam warlord (leader): horned skull helm, black banner |
+| fig-shade | 51 x 53 | yes | Shade Rider: hooded wraith on a black horse (facing right) |
+| fig-hero | 20 x 53 | yes | Dawn hero/champion, hooded, staff with a light |
+| fig-minion | 23 x 48 | yes | Gloam minion, hooded, red eyes, blade |
+| fig-lantern | 34 x 46 | yes | The Company: small hooded walker holding a glowing lantern at the right |
+| bld-strong | 58 x 49 | yes | Stronghold: walled keep with two towers and a gate (roofs plain: the banner is drawn in the holder's colour) |
+| bld-city | 50 x 41 | yes | City: low wall, houses and one tower |
+| bld-fort | 40 x 40 | yes | Fort: wooden palisade and a watch tower |
+| bld-town | 34 x 22 | yes | Town: two cottages |
+| table.webp (src/art) | 1600 x 1000 | no | The wooden table under the board (cover-cropped, any aspect) |
+
+Not slots (drawn in code, side-coloured on purpose): bases, shadows, banners/flags, siege cracks and fire, smoke, count tags.
