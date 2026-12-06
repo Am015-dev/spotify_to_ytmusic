@@ -53,7 +53,7 @@ var WHD = (function () {
       WH.apply(g, best);
     }
     var b = snap(g), gl = gains(a, b).filter(function (x) { return x[0] === '+'; });   // headline: what it brings (costs are in the step itself)
-    if (key && key.t === 'build' && !fitsNow(G) && fitsNow(g)) gl.unshift('home for an animal');
+    if (key && key.t === 'build' && !fitsNow(G) && fitsNow(g)) gl.unshift('new home');
     return { key: key, label: key ? label(G, key) : '', gains: gl, v: val(g), placed: b.zoo > a.zoo };
   }
   var cache = { k: '', v: null };
