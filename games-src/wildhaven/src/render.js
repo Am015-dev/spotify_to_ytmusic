@@ -365,7 +365,7 @@ var WHR = (function () {
       case 'left': { var lp = G.pl[WH.toMove(G)], lc = lp && lp.left[mv.i]; return 'Take marker ' + (mv.i + 1) + (lc ? ': ' + chooseName(lc) + (lc === 'inc3' ? ' (frees income space)' : '') : ''); }
       case 'animRep': return mv.yes ? 'Yes, gain reputation' : 'No';
       case 'extra': return 'Extra ' + actName(mv.a) + ' action';
-      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to;
+      case 'slot': return 'Move ' + actName(mv.a) + ' to slot ' + mv.to + (mv.to === 5 ? ': strength 5 next time' : ': the cards above it gain 1 strength');
       case 'tok': return 'Token on ' + actName(mv.a);
       case 'mult': return 'Multiplier on ' + actName(mv.a);
       case 'zoo': return 'Partner zoo: ' + iconName(mv.c);
@@ -394,6 +394,7 @@ var WHR = (function () {
   }
   function logLine(G, e) {
     var who = (G.seats[e.seat] && G.seats[e.seat].name) || 'Seat ' + (e.seat + 1);
+    if (e.what === 'game over') return 'The game is over.';
     var what = String(e.what).replace(/\b(kiosk|pavilion|enc[1-5]|petting|reptile|aviary)\b/g, function (m) { return bldName(m); });
     what = what.replace(/\((afr|ame|asi|aus|eur)\)/g, function (m, k) { return ({ afr: 'Africa', ame: 'Americas', asi: 'Asia', aus: 'Australia', eur: 'Europe' })[k]; }).replace(/\bu([1-3])\b/g, 'university $1');
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });

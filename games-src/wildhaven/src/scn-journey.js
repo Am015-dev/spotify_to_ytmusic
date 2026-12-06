@@ -78,7 +78,7 @@
       var s0 = WH_SCEN.start;
       WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; var pl = g.pl[0];
         ['a450', 'a404'].forEach(function (aid) { var ls = WH.API.legalPlacements(g, 0, 'enc2'); if (ls.length) pl.bld.push({ type: 'enc2', cells: ls[0].slice(), occ: true, tok: 0, an: [aid] }); pl.zoo.push(aid); });
-        pl.appeal = Math.max(pl.appeal, 8);   // the goal is 2 homes with animals AND 7 appeal
+        pl.appeal = Math.max(pl.appeal, 10);   // the goal is 2 homes with animals AND 9 appeal
         // resolve the opening 'keep' decisions through the engine, so the first decision is seat 0's turn and the goal (7 buildings) is met at once
         for (var n = 0; n < 40 && g.pend.length; n++) {
           var e = g.pend[g.pend.length - 1]; if (e.k === 'turn' && e.seat === 0) break;
