@@ -12,12 +12,12 @@
    "name": "Kosmas",
    "icon": "staff",
    "color": "#4d5b6b",
-   "role": "Retired lamplighter of the Chrysopolis, 78.",
+   "role": "Retired lamplighter of Chrysopolis, 78. Leads the Basilissa's Embassy.",
    "want": "To finish a job he started at eleven, before his heart quits.",
    "fear": "That the Unlit King is right about him.",
    "voice": "Short, dry, lamp words: wick, trim, soot. Calls Nikon \"lad\".",
-   "line": "Trim the wick low and the Relic drinks the lamp, not you.",
-   "secret": "He carried the Relic up the Furnace as a boy, for Leon's grandfather. That is how the south went dark.",
+   "line": "Trim the wick low and the fire drinks the lamp, not you.",
+   "secret": "At eleven he carried the fire out of the Great Furnace for Leon's grandfather. That is how the Long Night began.",
    "reveal": "c26",
    "portrait": "p-orrin"
   },
@@ -25,12 +25,12 @@
    "name": "Zoe",
    "icon": "bow",
    "color": "#3f6b3a",
-   "role": "Ranger of the Mountain Monks.",
+   "role": "Scout of the Mountain Monks.",
    "want": "A short war, then home to her orchard.",
    "fear": "Getting people killed by going too fast.",
-   "voice": "Hours and miles. Blunt. Speaks a little Southern.",
+   "voice": "Hours and miles. Blunt. Knows the frontier tongue.",
    "line": "Six hours up, three down. I can be there before they refill it.",
-   "secret": "Her mother was born in Kapnikon, in the south.",
+   "secret": "Her mother was born in Kapnikon, beyond the frontier.",
    "reveal": "c33",
    "portrait": "p-kestrel"
   },
@@ -38,12 +38,12 @@
    "name": "Leon",
    "icon": "sword",
    "color": "#6f7e8c",
-   "role": "Strategos of the Chrysopolis, a Kalas.",
+   "role": "Strategos of Chrysopolis, of the Kalas house.",
    "want": "His walls standing, and the Relic on the wall to keep them standing.",
-   "fear": "Being the Kalas who lost the Citadel.",
+   "fear": "Being the Kalas who lost the City.",
    "voice": "Formal. \"My walls\". Rank and duty.",
-   "line": "My grandfather froze an army at Phasma Pass and saved this city.",
-   "secret": "He always knew the Relic was a weapon. He did not know where its cold came from.",
+   "line": "My grandfather burned an army at Phasma Pass and saved this city.",
+   "secret": "He always knew the Relic was a weapon. He never asked whose fire was in it.",
    "reveal": "c27",
    "portrait": "p-darian"
   },
@@ -51,8 +51,8 @@
    "name": "Theodora",
    "icon": "oak",
    "color": "#2f5a30",
-   "role": "Warden of Argyra woods.",
-   "want": "No fire near her trees. She would drown the Relic in Thanatra.",
+   "role": "Abbess of the Mountain Monks at Lychnia, keeper of the Relic.",
+   "want": "No fire near her monastery. She would sink the Relic in Thanatra lake.",
    "fear": "Fire.",
    "voice": "Slow, seasons, dry jokes.",
    "line": "I like my trees unburnt. But I lost the vote.",
@@ -65,11 +65,11 @@
    "icon": "axe",
    "color": "#8a5a2b",
    "role": "Smith of Sideros, Chaldon Smiths.",
-   "want": "The Furnace lit again, so northern forges can make real steel. And to be paid.",
+   "want": "The Furnace lit again, so his forges can make real steel. And to be paid.",
    "fear": "A cold forge.",
    "voice": "Loud, prices, \"drinks are on me\".",
-   "line": "Blades or shields. I have coal for one, not both.",
-   "secret": "His forge runs on the last Furnace coal, bought forty winters ago.",
+   "line": "Blades or shields. I have embers for one, not both.",
+   "secret": "His forge runs on a pot of Furnace embers bought forty winters ago.",
    "reveal": "c09",
    "portrait": "p-brokk"
   },
@@ -77,11 +77,11 @@
    "name": "Nikon",
    "icon": "bindle",
    "color": "#6e8a34",
-   "role": "Cook's boy from Artopoli, 16. Carries the Relic.",
+   "role": "Kitchen boy of the Mountain Monks' bakehouse at Artopoli, 16. Carries the Relic.",
    "want": "To see past the next hill, then to finish what he started.",
    "fear": "Being the one who drops it.",
    "voice": "Questions, food, cheek.",
-   "line": "There's a relic in it. Why is it frosting the glass?",
+   "line": "It's gold, and there's a flame inside. Why is it frosting the glass?",
    "secret": "His fingers have been white since Chionia. He keeps his gloves on to eat.",
    "reveal": "c12",
    "portrait": "p-pell"
@@ -90,7 +90,7 @@
    "name": "Lukas",
    "icon": "candle",
    "color": "#a8842c",
-   "role": "Chandler, Nikon's uncle. Carries the candles.",
+   "role": "Chandler of Artopoli, Nikon's uncle. Carries the candles.",
    "want": "To bring Nikon home with ten fingers.",
    "fear": "The dark, and Nikon's mother.",
    "voice": "Grumbles, counts candles, practical.",
@@ -103,9 +103,9 @@
    "name": "Strategos Varkas",
    "icon": "orc",
    "color": "#4a3a30",
-   "role": "Night Court raider strategos for hire. Wears three coats.",
-   "want": "Coal, paid in coal.",
-   "fear": "Being cold again.",
+   "role": "Mercenary for hire from beyond the frontier. Wears three coats.",
+   "want": "To be paid, in oil or silver.",
+   "fear": "Being cold and dark again.",
    "voice": "Haggles. Jokes. Never fights for free.",
    "line": "I'm not a monster, Nyssa. I'm a businessman.",
    "secret": "He sends half his loot to Kapnikon and tells nobody.",
@@ -117,11 +117,11 @@
    "icon": "wolf",
    "color": "#a4512c",
    "role": "Chief of the Salt Corsairs.",
-   "want": "Grass for his horses. The southern sand is frozen.",
+   "want": "Green grass for his horses. Beyond the frontier it grows grey.",
    "fear": "Losing the herds.",
    "voice": "Few words. Horses.",
    "line": "I don't want their land. I want my summer back.",
-   "secret": "He would take a truce tomorrow if the north offered one.",
+   "secret": "He would take a truce tomorrow if the Empire offered one.",
    "reveal": "c37",
    "portrait": "p-skarn"
   },
@@ -129,8 +129,8 @@
    "name": "Ashwife Nyssa",
    "icon": "moon",
    "color": "#3a2f45",
-   "role": "Ashwife of Kapnikon. Hunts the Relic by its cold.",
-   "want": "The Relic, to warm her village. Not dead children.",
+   "role": "Ashwife of Kapnikon, the Night Court's hunter of the Relic. Tracks it by its frost.",
+   "want": "The Relic, to light her village. Not dead children.",
    "fear": "Another winter of graves.",
    "voice": "Soft. Says \"little ones\".",
    "line": "It is not good. It is necessary. Learn the difference.",
@@ -142,11 +142,11 @@
    "name": "The Wraith-Marshal",
    "icon": "wraith",
    "color": "#2b2b33",
-   "role": "The Unlit King's general. The one soldier who walked out of the frozen pass.",
-   "want": "To see a Kalas freeze.",
-   "fear": "The ice at Phasma Pass.",
-   "voice": "Terse. Frostbitten. Hates the Kalas.",
-   "line": "I lost my brothers in that ice. I will not lose it twice.",
+   "role": "The Unlit King's general. The one soldier who walked out of the burning pass.",
+   "want": "To see a Kalas burn.",
+   "fear": "Fire.",
+   "voice": "Terse. Scarred. Hates the Kalas.",
+   "line": "I lost my brothers in that glass. I will not lose it twice.",
    "secret": "He wears his brothers' names scratched inside his mask.",
    "reveal": "c27",
    "portrait": "p-marshal"
@@ -156,11 +156,11 @@
    "icon": "skull",
    "color": "#5a1a1a",
    "role": "Herald of the Night Throne. Speaks the King's words exactly.",
-   "want": "The truth said out loud, in the north.",
+   "want": "The truth said out loud, inside the Empire.",
    "fear": "Nothing he admits to.",
    "voice": "Courteous, precise, \"His Majesty notes\".",
    "line": "His Majesty notes that you are warm. He asks you to wonder why.",
-   "secret": "He was the King's tutor when the fire went out.",
+   "secret": "He was the King's tutor when the lamps went out.",
    "reveal": "c25",
    "portrait": "p-voice"
   },
@@ -168,12 +168,12 @@
    "name": "Hierax the Lamp Hierophant",
    "icon": "pointy",
    "color": "#6a5a2a",
-   "role": "The Lamp Hierophant of the Pyrgion.",
-   "want": "A world too cold for anything but brass. Then his soldiers rule it.",
+   "role": "Hierophant of the Dark Lamp at Pyrgion. Builds bronze soldiers.",
+   "want": "A world without lamps, where only his bronze can march. Then he rules it.",
    "fear": "Being needed by no one.",
-   "voice": "Smug. Numbers. \"Brass needs no supper.\"",
-   "line": "Brass needs no supper, no blanket and no reason.",
-   "secret": "He sells brass to both sides and keeps the ledger.",
+   "voice": "Smug. Numbers. \"Bronze needs no supper.\"",
+   "line": "Bronze needs no supper, no blanket and no reason.",
+   "secret": "He sells bronze to both sides and keeps the ledger.",
    "reveal": "c32",
    "portrait": "p-vael"
   },
@@ -181,12 +181,12 @@
    "name": "The Unlit King",
    "icon": "crown",
    "color": "#7a1e1e",
-   "role": "The Unlit King of the Night Throne. Eight years old when the fire went out.",
-   "want": "The Relic on his head, to pull the heat home to the south.",
+   "role": "The Unlit King of the Night Throne at Nyktos. Eight years old when the lamps went out.",
+   "want": "The Relic round his neck, and the fire home.",
    "fear": "Another forty winters.",
    "voice": "Tired. Exact. Counts graves.",
    "line": "Count my graves before you call me the thief.",
-   "secret": "He means it about the graves. He would also freeze the north to fill his hearths.",
+   "secret": "He means it about the graves. He would also turn the fire on the Golden City.",
    "reveal": "c44",
    "portrait": "p-king"
   }
@@ -195,17 +195,17 @@
   {
    "act": 1,
    "title": "The Cold Relic",
-   "blurb": "The north. A cook's boy, a lamplighter and a box of candles."
+   "blurb": "The themes. A kitchen boy, a lamplighter and a box of candles."
   },
   {
    "act": 2,
-   "title": "The White Walls",
-   "blurb": "White walls, brass soldiers and a confession."
+   "title": "The Golden Walls",
+   "blurb": "Gold walls, bronze soldiers and a confession."
   },
   {
    "act": 3,
-   "title": "Into the Ash",
-   "blurb": "The frozen south, the black gate and the Furnace."
+   "title": "The Grey Country",
+   "blurb": "Beyond the frontier, the black gate and the Furnace."
   }
  ],
  "twists": [
@@ -236,11 +236,11 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "Out the back door, lad, not the front. Varkas's men are drinking in the taproom."
+     "text": "Out the back door, lad, not the front. Varkas's men are drinking in the guesthouse."
     },
     {
      "who": "pell",
-     "text": "They're drinking our cider. I made that cider."
+     "text": "They're drinking the monks' wine. I carried that wine up the hill myself."
     }
    ],
    "outro": [
@@ -254,7 +254,7 @@
     },
     {
      "who": "pell",
-     "text": "Nobody asked me about any of this. I'd have asked for more cider."
+     "text": "Nobody asked me about any of this. I'd have asked for more bread."
     }
    ],
    "opponent": {
@@ -327,8 +327,8 @@
     "games": 20,
     "moves": 39
    },
-   "brief": "Strategos Varkas's raiders came north for coal and stayed for the cider. Kosmas wants the Relic out of Artopoli before anyone asks why its glass is frosting in a warm kitchen. Slip past them, keep the Relic hooded, and walk it four steps toward the Furnace by the end of turn 5.",
-   "sum": "Kosmas and Lukas took Nikon and the Relic out of Artopoli, past Varkas's drinking raiders.",
+   "brief": "Varkas's hired spears came over the frontier for the monks' lamp oil and stayed for the wine. Kosmas wants the Relic out of the bakehouse at Artopoli before anyone asks why its gold is frosting in a warm kitchen. Slip past them, keep it hooded, and walk it toward the Furnace.",
+   "sum": "Kosmas and Lukas took Nikon and the Relic out of Artopoli, past Varkas's drinking mercenaries.",
    "bg": "hobstead",
    "why": "They must leave before Varkas notices the frost.",
    "stage": {
@@ -371,11 +371,11 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Varkas followed the cider smell to Spilia. Now he wants my bridge at Pontika."
+     "text": "Varkas followed the smell of our wine to Spilia. Now he wants my bridge at Pontika."
     },
     {
      "who": "brokk",
-     "text": "And Dendropolis, where I left my good hammer. Hold both and I'll make that relic a proper hood."
+     "text": "And Dendropolis, where I left my good hammer. Hold both and I'll make that Relic a proper hood."
     }
    ],
    "outro": [
@@ -389,7 +389,7 @@
     },
     {
      "who": "hobb",
-     "text": "The glass still frosts right through it. Thirty-eight candles left."
+     "text": "The gold still frosts right through it. Thirty-eight candles left."
     }
    ],
    "opponent": {
@@ -478,7 +478,7 @@
     "games": 20,
     "moves": 75
    },
-   "brief": "Varkas's men camp at Spilia, close enough to see Pontika's bridge and the Dendropolis hall. If either falls, the Relic's road west is shut before it opens. Theodora has archers. Stavros has opinions. Hold Pontika and Dendropolis until the end of turn 8.",
+   "brief": "Varkas's men camp at Spilia, close enough to see Pontika's bridge and the hall at Dendropolis. If either falls, the Relic's road west is shut before it opens. Abbess Theodora has archers. Stavros has opinions. Nobody has enough of either. Hold Pontika and Dendropolis.",
    "sum": "Theodora and Stavros held Pontika and Dendropolis; Stavros hooded the Relic in iron and fur.",
    "bg": "woods",
    "why": "Pontika and Dendropolis are the Relic's road west.",
@@ -509,13 +509,13 @@
     },
     {
      "who": "darian",
-     "text": "Then we take the walls in four. I did not ride from the Chrysopolis to watch a door."
+     "text": "Then we take the walls in four. I did not ride from Chrysopolis to watch a door."
     }
    ],
    "outro": [
     {
      "who": "kestrel",
-     "text": "Spilia's ours. Found a Night Court boy in the coal shed, stuffing lumps down his shirt."
+     "text": "Spilia's ours. Found a boy in the cellar, stuffing oil flasks down his shirt."
     },
     {
      "who": "darian",
@@ -523,7 +523,7 @@
     },
     {
      "who": "kestrel",
-     "text": "He's eleven, Strategos, and his lips are blue. His name is Ennet. He's from Kapnikon."
+     "text": "He's eleven, Strategos, and his lips are blue. His name is Tasos. He's from Kapnikon."
     }
    ],
    "opponent": {
@@ -618,14 +618,14 @@
    "feat": [],
    "choice": {
     "f": "coal",
-    "q": "Ennet has a shirt full of stolen coal and a long walk home to Kapnikon.",
+    "q": "Tasos has a shirt full of stolen lamp oil and a long walk home to Kapnikon.",
     "a": [
      "Let him keep it",
-     "Ennet goes home warm. He may remember you."
+     "Tasos goes home with a light. He may remember you."
     ],
     "b": [
      "Take it back",
-     "The coal stays north. So does the grudge."
+     "The oil stays here. So does the grudge."
     ],
     "story": true
    },
@@ -635,8 +635,8 @@
     "games": 20,
     "moves": 54
    },
-   "brief": "Spilia is a tollhouse with walls, and Varkas uses it to tax the coal carts. Today it is thinly held. Zoe has counted the guards twice, and Leon wants it done before she counts a third time. Take Spilia by the end of turn 5, before Varkas's men wake up.",
-   "sum": "The Empire took Spilia and caught Ennet, a blue-lipped Night Court boy, stealing coal.",
+   "brief": "Spilia is a tollhouse with walls, and Varkas uses it to tax the oil carts on the west road. Today it is thinly held. Zoe has counted the guards twice, and Leon wants it done before she counts a third time. Take Spilia before Varkas's men wake up.",
+   "sum": "The Empire took Spilia and caught Tasos, a blue-lipped boy from beyond the frontier, stealing oil.",
    "bg": "cragmaw",
    "why": "Varkas left Spilia thin while his men sleep it off.",
    "stage": {
@@ -660,7 +660,7 @@
   {
    "id": "c04",
    "act": 1,
-   "title": "Pontika Has Coal",
+   "title": "Pontika Has Oil",
    "boss": false,
    "theatre": "the Night Throne",
    "regions": [
@@ -670,17 +670,17 @@
    "intro": [
     {
      "who": "grell",
-     "text": "Pontika has a coal barge tied up at the bridge. My village burned its own doors last winter."
+     "text": "Pontika has an oil barge tied up at the bridge. My village burned its own doors last winter."
     },
     {
      "who": "marshal",
-     "text": "Take the barge. Take the town. Teach the north what cold costs."
+     "text": "Take the barge. Take the town. Teach the Empire what cold costs."
     }
    ],
    "outro": [
     {
      "who": "grell",
-     "text": "Eight tons of coal. That is Kapnikon through to spring, if we're careful."
+     "text": "Forty jars of oil. That is Kapnikon lit through to spring, if we're careful."
     },
     {
      "who": "marshal",
@@ -688,7 +688,7 @@
     },
     {
      "who": "grell",
-     "text": "Burn a bridge, with the coal right here? You've been cold too long, Marshal. Load the barge."
+     "text": "Burn a bridge, with the oil right here? You've been cold too long, Marshal. Load the barge."
     }
    ],
    "opponent": {
@@ -776,10 +776,10 @@
     "games": 20,
     "moves": 107
    },
-   "brief": "Now you lead the Night Court. Ashwife Nyssa's people in Kapnikon have burned their chairs and started on the doors. Pontika sits on the river with a full coal barge and a warm inn. The Wraith-Marshal wants a lesson taught. Nyssa wants the coal. Take Pontika by the end of turn 16.",
-   "sum": "Playing the Night Court, Nyssa took Pontika's coal barge for her freezing village.",
+   "brief": "Now you lead the Night Court. Ashwife Nyssa's people in Kapnikon have burned their chairs and started on the doors. Pontika sits on the river with a full oil barge and a warm inn. The Wraith-Marshal wants a lesson taught. Nyssa wants the oil. Take Pontika.",
+   "sum": "Playing the Night Court, Nyssa took Pontika's oil barge for her dark village.",
    "bg": "camp",
-   "why": "Kapnikon is burning its doors for heat; Pontika has a coal barge.",
+   "why": "Kapnikon is burning its doors for heat; Pontika has an oil barge.",
    "stage": {
     "lan": "hazelbarrow",
     "foe": [
@@ -815,7 +815,7 @@
     },
     {
      "who": "hobb",
-     "text": "Then we ring the mill bell and buy the first round. Stavros can pay for the Smiths."
+     "text": "Then we ring the church bells and buy the first round. Stavros can pay for the Smiths."
     }
    ],
    "outro": [
@@ -829,7 +829,7 @@
     },
     {
      "who": "hobb",
-     "text": "That you'll be home for the harvest dance. Your mother asked. Thirty-five candles."
+     "text": "That you'll be home for the harvest feast. Your mother asked. Thirty-five candles."
     }
    ],
    "opponent": {
@@ -930,7 +930,7 @@
     "games": 20,
     "moves": 89
    },
-   "brief": "The Anatol and the Chaldon Smiths have watched the war from their porches, warm and comfortable. Varkas's raiders are three valleys off. Nikon knows every miller by name, and Lukas knows what they drink. Talk both peoples into the war by the end of turn 11, before Varkas knocks on their doors.",
+   "brief": "The Anatol farmers and the Chaldon Smiths have watched the war from their porches, warm and comfortable. Varkas's spears are three valleys off. Nikon knows every miller by name, and Lukas knows what they drink. Talk both peoples into the war before Varkas knocks on their doors.",
    "sum": "Nikon and Lukas rang the Anatol and the Smiths into the war with bells and beer.",
    "bg": "river",
    "why": "Comfortable people only fight when the raiders are close.",
@@ -959,7 +959,7 @@
    "intro": [
     {
      "who": "hobb",
-     "text": "Smoke over Boreon. Varkas's out of cider money, so he's come for the granaries."
+     "text": "Smoke over Boreon. Varkas is out of wine money, so he's come for the granaries."
     },
     {
      "who": "pell",
@@ -1091,7 +1091,7 @@
      "Pontika gets 2 more troops later."
     ],
     "b": [
-     "Reinforce the Citadel",
+     "Reinforce Chrysopolis",
      "The Citadel gets 2 cataphracts in Act 2."
     ]
    },
@@ -1107,7 +1107,7 @@
     "games": 20,
     "moves": 136
    },
-   "brief": "Varkas has spent his coal and his patience. He comes down from Psychra for the granaries of Akanthi and Lebetos, which feed half the Anatol through winter. The Relic can't move until the roads clear. Raise your own people and hold both towns until the end of turn 14.",
+   "brief": "Varkas has spent his pay and his patience. He comes down from Psychra for the granaries of Akanthi and Lebetos, which feed half the Anatol through winter. The Relic can't move until the roads clear, so the Embassy waits in a mill and listens. Raise the levies and hold Akanthi and Lebetos.",
    "sum": "The Anatol held their granaries at Akanthi and Lebetos against Varkas.",
    "bg": "river",
    "why": "Varkas is out of money and wants the granaries.",
@@ -1153,7 +1153,7 @@
     },
     {
      "who": "murk",
-     "text": "Give it away? That isn't how strategoi work, Nyssa. I'll lend it. Very slowly."
+     "text": "Give it away? That isn't how mercenaries work, Nyssa. I'll lend it. Very slowly."
     }
    ],
    "opponent": {
@@ -1250,7 +1250,7 @@
     "games": 20,
     "moves": 170
    },
-   "brief": "Playing the Night Court again. Varkas wants to get paid, Nyssa wants to feed children, and both want the granaries at Boreon and Lebetos. The Anatol have locked their doors and lit their stoves. Take Boreon and Lebetos by the end of turn 14.",
+   "brief": "Playing the Night Court again. Varkas wants to get paid, Nyssa wants to feed children, and both want the granaries at Boreon and Lebetos. The Anatol have locked their doors and lit their stoves. Nobody in Kalyva has slept for a week. Take Boreon and Lebetos.",
    "sum": "Playing the Night Court, Varkas and Nyssa took the Anatol granaries and argued over who eats.",
    "bg": "camp",
    "why": "Varkas wants payment, Nyssa wants grain; both want the granaries.",
@@ -1277,11 +1277,11 @@
    "intro": [
     {
      "who": "brokk",
-     "text": "My clans sit by their forges saying the war is a Anatol problem."
+     "text": "My clans sit by their forges saying the war is an Anatol problem."
     },
     {
      "who": "kestrel",
-     "text": "Tell them the Salt Corsairs want their iron. It's true, and it's quicker than the truth."
+     "text": "Tell them the Salt Corsairs want their iron. It's true, and it's quicker than the whole truth."
     }
    ],
    "outro": [
@@ -1291,7 +1291,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Ostrak's riders looked half frozen when they turned. Their horses are all ribs."
+     "text": "Ostrak's riders looked half starved when they turned. Their horses are all ribs."
     },
     {
      "who": "brokk",
@@ -1387,7 +1387,7 @@
     "games": 20,
     "moves": 59
    },
-   "brief": "Stavros's people in the Chaldon hills have warm forges and cold feet. Ostrak's Salt Corsairs are riding up from the south for their iron. Stavros swears his clans will march if somebody makes them angry enough. Bring the Chaldon Smiths to war by the end of turn 6, before Ostrak reaches the forges.",
+   "brief": "Stavros's people in the Chaldon hills have warm forges and cold feet. Ostrak's Salt Corsairs are riding up over the frontier for their iron. Stavros swears his clans will march if somebody makes them angry enough. Bring the Chaldon Smiths to war before Ostrak reaches the forges.",
    "sum": "Stavros shamed the Chaldon Smiths into the war; Ostrak's riders looked half starved.",
    "bg": "hills",
    "why": "Ostrak rides for Chaldon iron; the clans need a push.",
@@ -1416,7 +1416,7 @@
    "intro": [
     {
      "who": "brokk",
-     "text": "Ostrak wants Sideros. It's the only forge north of the pass that runs hot enough for steel."
+     "text": "Ostrak wants Sideros. It's the only forge this side of the pass that runs hot enough for steel."
     },
     {
      "who": "darian",
@@ -1434,7 +1434,7 @@
     },
     {
      "who": "brokk",
-     "text": "Blades or shields. I've Furnace coal for one big order, not both. Forty years I've made it last."
+     "text": "Blades or shields. I've Furnace embers for one big order, not both. Forty years I've made them last."
     }
    ],
    "opponent": {
@@ -1554,7 +1554,7 @@
    ],
    "choice": {
     "f": "forge",
-    "q": "Stavros has Furnace coal left for one big order.",
+    "q": "Stavros has Furnace embers left for one big order.",
     "a": [
      "Blades",
      "Act 2 armies get 1 more cataphract."
@@ -1576,8 +1576,8 @@
     "games": 20,
     "moves": 329
    },
-   "brief": "Sideros's great forge burns Furnace coal, the last cartload bought forty winters ago and used a shovel at a time. Ostrak wants the forge and the market at Hydrea below it. Stavros wants Ostrak's horses for glue. Hold Sideros and Hydrea until the end of turn 14.",
-   "sum": "Sideros held; Stavros revealed his forge runs on the last coal from the Furnace.",
+   "brief": "Sideros's great forge burns on embers from the Great Furnace, a clay pot of them carried home forty winters ago and fed a shovel at a time. Ostrak wants the forge and the market at Hydrea below it. Stavros wants Ostrak's horses for glue. Hold Sideros and Hydrea.",
+   "sum": "Sideros held; Stavros revealed his forge runs on the last embers from the Furnace.",
    "bg": "hills",
    "why": "Sideros has the last forge hot enough for steel.",
    "stage": {
@@ -1603,7 +1603,7 @@
    "intro": [
     {
      "who": "skarn",
-     "text": "My horses eat snow. Hydrea has hay barns the size of temples."
+     "text": "My horses eat grey grass and die. Hydrea has hay barns the size of churches."
     },
     {
      "who": "murk",
@@ -1701,10 +1701,10 @@
     "games": 20,
     "moves": 42
    },
-   "brief": "Playing the Night Court. Ostrak's Salt Corsairs come from the far south, where the sand freezes hard enough to crack a hoof. Hydrea has hay, wells that never freeze, and walls nobody has mended in years. Ride in from Kokkina and take Hydrea by the end of turn 12.",
+   "brief": "Playing the Night Court. Ostrak's Salt Corsairs ride from beyond the frontier, where the grass has grown grey and thin for forty years. Hydrea has hay, wells that never freeze, and walls nobody has mended in years. Ride in from Kokkina and take Hydrea.",
    "sum": "Playing the Night Court, Ostrak took Hydrea's hay for his starving horses.",
    "bg": "steppe",
-   "why": "The southern sand freezes; Hydrea has hay.",
+   "why": "Beyond the frontier the grass is grey; Hydrea has hay.",
    "stage": {
     "cam": "brightwater",
     "mark": {
@@ -1727,7 +1727,7 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Nyssa is in my woods. She walks ahead of her hounds, sniffing like one of them."
+     "text": "Nyssa is in our woods. She walks ahead of her hounds, sniffing like one of them."
     },
     {
      "who": "kestrel",
@@ -1828,8 +1828,8 @@
     "games": 20,
     "moves": 40
    },
-   "brief": "Ashwife Nyssa can smell cold the way a cook smells burning. The Relic is hidden in Argyra woods, and every time it moves it leaves frost on the ferns. Theodora knows every hollow; Zoe knows how far Nyssa walks in a day. Keep the corruption below 4 until the end of turn 4.",
-   "sum": "The Relic hid from Nyssa in Argyra; she wears her children's hair round her neck.",
+   "brief": "Ashwife Nyssa can smell cold the way a cook smells burning. The Relic is hidden in the woods of Argyra, and every time it moves it leaves frost on the ferns. Theodora knows every hermit's cave; Zoe knows how far Nyssa walks in a day. Keep the frost off the bearers.",
+   "sum": "The Embassy hid from Nyssa in Argyra; she wears her children's hair round her neck.",
    "bg": "woods",
    "why": "Nyssa tracks the Relic by the frost it leaves.",
    "stage": {
@@ -1863,11 +1863,11 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "Lamps, lad. Light one near the Relic and the Relic drinks the lamp instead of you."
+     "text": "Lamps, lad. Light one near the Relic and its fire drinks the lamp instead of you."
     },
     {
      "who": "pell",
-     "text": "You've done this before, haven't you? You light them like you've done it a thousand times."
+     "text": "You've done this before, haven't you? You light them like you've done it every night of your life."
     }
    ],
    "outro": [
@@ -1974,10 +1974,10 @@
     "games": 20,
     "moves": 56
    },
-   "brief": "Past Chionia the road is open and the wind comes straight off the frozen south. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. Every lamp burned near the Relic is one mouthful the Relic doesn't take from the bearers. Walk the Relic four steps by the end of turn 7.",
+   "brief": "Past Chionia the road is open and the wind comes straight off the grey country. Kosmas has six lamps from the Chrysopolis lamp-house, each filled by his own hand. Every lamp burned near the Relic is one mouthful its fire doesn't take from the bearers. Walk the Relic on toward the Furnace.",
    "sum": "Kosmas taught the bearers to feed lamps to the Relic; Nikon's fingers had turned white.",
    "bg": "river",
-   "why": "Kosmas's lamps feed the Relic so it feeds less on the bearers.",
+   "why": "Kosmas's lamps feed the Relic's fire so it feeds less on the bearers.",
    "stage": {
     "lan": "coldstead",
     "cut": [
@@ -2018,7 +2018,7 @@
    "intro": [
     {
      "who": "grell",
-     "text": "The little ones walk near Chionia. I can smell the frost on their relic from here."
+     "text": "The little ones walk near Chionia. I can smell the frost on their Relic from here."
     },
     {
      "who": "marshal",
@@ -2111,7 +2111,7 @@
     "games": 20,
     "moves": 52
    },
-   "brief": "Playing the Night Court. Nyssa has found the Relic's trail at Chionia: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Nyssa wants the Relic, not dead children. She hunts anyway. Push the corruption to 3 by the end of turn 8.",
+   "brief": "Playing the Night Court. Nyssa has found the Embassy's trail at Chionia: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Nyssa wants the Relic, not dead children. She hunts anyway. Wear the bearers down.",
    "sum": "Playing the Night Court, Nyssa hunted the bearers at Chionia, hating every step of it.",
    "bg": "camp",
    "why": "Cold works faster on frightened people.",
@@ -2155,7 +2155,7 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "Varkas crept back into Spilia. The Dendropolis council voted to strike first, eleven to one."
+     "text": "Varkas crept back into Spilia. The council at Dendropolis voted to strike first, eleven to one."
     },
     {
      "who": "darian",
@@ -2169,7 +2169,7 @@
    "outro": [
     {
      "who": "darian",
-     "text": "The north road is clear. Varkas has gone east with his three coats and our cheese."
+     "text": "The west road is clear. Varkas has gone east with his three coats and our cheese."
     },
     {
      "who": "sylwen",
@@ -2306,24 +2306,24 @@
     "games": 20,
     "moves": 73
    },
-   "brief": "Varkas retook Spilia while the Anatol argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Relic's food. The Dendropolis council wants him gone for good. Send two armies at one target. Take Spilia by the end of turn 8.",
+   "brief": "Varkas retook Spilia while the Anatol argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Embassy's food. The council at Dendropolis wants him gone for good. Send two armies at one target. Take Spilia.",
    "sum": "The council at Dendropolis threw Varkas out of Spilia for good, over Theodora's vote.",
    "bg": "woods",
-   "why": "Varkas retook Spilia and is taxing the Relic's food.",
+   "why": "Varkas retook Spilia and is taxing the Embassy's food.",
    "echo": [
     {
      "f": "coal",
      "v": "a",
      "who": "kestrel",
-     "text": "Varkas's men say a Night Court boy told Kapnikon we gave him coal. They're confused about us.",
-     "tag": "Because you let Ennet keep the coal"
+     "text": "Varkas's men say a Kapnikon boy told everyone we gave him oil. They're confused about us.",
+     "tag": "Because you let Tasos keep the oil"
     },
     {
      "f": "coal",
      "v": "b",
      "who": "kestrel",
-     "text": "Varkas's men have a story about us now. A boy, a coal shed and some very cold northerners.",
-     "tag": "Because you took Ennet's coal"
+     "text": "Varkas's men have a story about us now. A boy, an oil cellar and some very stingy imperials.",
+     "tag": "Because you took Tasos's oil"
     }
    ],
    "stage": {
@@ -2478,7 +2478,7 @@
     "games": 20,
     "moves": 35
    },
-   "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Hespera to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika until the end of turn 5.",
+   "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Hespera to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika.",
    "sum": "Limanos and Dytika held against Varkas's hired boats.",
    "bg": "coast",
    "why": "Varkas hired boats to cut the timber and silver trade.",
@@ -2510,7 +2510,7 @@
     },
     {
      "who": "sylwen",
-     "text": "Hold Sideros and Chalkeia. I'll send the beer. Nobody tell my council."
+     "text": "Hold Sideros and Chalkeia. I'll send the monastery's beer. Nobody tell the brothers."
     }
    ],
    "outro": [
@@ -2520,7 +2520,7 @@
     },
     {
      "who": "kestrel",
-     "text": "I've named her Ballast. She's coming with us, and nobody is eating her."
+     "text": "I've named her Fava. She's coming with us, and nobody is eating her."
     },
     {
      "who": "pell",
@@ -2625,8 +2625,8 @@
     "games": 20,
     "moves": 324
    },
-   "brief": "Ostrak's riders have learned the Chaldon passes. One band sits at Kelionas, another circles Chalkeia, waiting for the forges to run cold. Stavros says his people can hold anything if they're fed. Theodora sends barrels from the woods. Hold Sideros and Chalkeia until the end of turn 15.",
-   "sum": "The Smiths held Kelionas's hills; Zoe adopted Ballast, a starving Raider horse.",
+   "brief": "Ostrak's riders have learned the Chaldon passes. One band sits at Kelionas, another circles Chalkeia, waiting for the forges to run cold. Stavros says his people can hold anything if they're fed. Theodora sends barrels down from Lychnia. Hold Sideros and Chalkeia.",
+   "sum": "The Smiths held the hills round Kelionas; Zoe adopted Fava, a starving Corsair horse.",
    "bg": "hills",
    "why": "Ostrak waits for the Chaldon forges to run cold.",
    "stage": {
@@ -2654,7 +2654,7 @@
    "intro": [
     {
      "who": "sylwen",
-     "text": "They want my woods now. Firewood. The Night Throne's whole host is short of firewood."
+     "text": "They want our woods now. Firewood. The Night Throne's whole host is short of firewood."
     },
     {
      "who": "kestrel",
@@ -2664,11 +2664,11 @@
    "outro": [
     {
      "who": "sylwen",
-     "text": "The trees stand. They took fourteen. I'll plant fourteen, and I'll learn their names."
+     "text": "The trees stand. They took fourteen. We'll plant fourteen, and the brothers will learn their names."
     },
     {
      "who": "kestrel",
-     "text": "My orchard's fine. Ballast ate the plums, so it's slightly less fine."
+     "text": "My orchard's fine. Fava ate the plums, so it's slightly less fine."
     },
     {
      "who": "darian",
@@ -2767,10 +2767,10 @@
     "games": 20,
     "moves": 133
    },
-   "brief": "The Night Throne's host marches out of Koilada with axes, not swords. South of the pass firewood is worth more than gold, and Argyra is the biggest stack of it in the world. Theodora would rather drown the Relic than let a tree fall. Hold Lychnia and Argyra until the end of turn 16.",
+   "brief": "The Night Throne's host marches out of Koilada with axes, not swords. Beyond the frontier firewood is worth more than gold, and the woods of Argyra below the monastery are the biggest stack of it anywhere. Theodora would rather sink the Relic in a lake than let a tree fall. Hold Lychnia and Argyra.",
    "sum": "The Mountain Monks kept Argyra's trees from the Night Throne's axes.",
    "bg": "woods",
-   "why": "South of the pass, firewood is worth more than gold.",
+   "why": "Beyond the frontier, firewood is worth more than gold.",
    "stage": {
     "lan": "wetherbarrow",
     "cam": "lanternvale",
@@ -2799,7 +2799,7 @@
     },
     {
      "who": "grell",
-     "text": "Take Lebetos or Akanthi. Charge what you like, Varkas, but send the grain south."
+     "text": "Take Lebetos or Akanthi. Charge what you like, Varkas, but send the grain home."
     }
    ],
    "outro": [
@@ -2813,7 +2813,7 @@
     },
     {
      "who": "murk",
-     "text": "Already rolling south. Half of it's for Kapnikon. Don't tell anyone, it's bad for business."
+     "text": "Already over the frontier. Half of it's for Kapnikon. Don't tell anyone, it's bad for business."
     }
    ],
    "opponent": {
@@ -2895,7 +2895,7 @@
     "games": 20,
     "moves": 104
    },
-   "brief": "Playing the Night Court. Varkas has noticed the Empire's armies are all in the hills and the woods. The Anatol road through Kriokastro has nobody on it but farmers. Nyssa's grain carts need a granary on the way south. Take Lebetos or Akanthi by the end of turn 16.",
+   "brief": "Playing the Night Court. Varkas has noticed the Empire's armies are all in the hills and the woods. The Anatol road through Kriokastro has nobody on it but farmers. Nyssa's grain carts need a granary on the way home to Kapnikon. Take Lebetos or Akanthi.",
    "sum": "Playing the Night Court, Varkas taxed the Anatol road and quietly sent half the grain to Kapnikon.",
    "bg": "camp",
    "why": "The Empire's armies are away; the farm road is open.",
@@ -2932,7 +2932,7 @@
    "intro": [
     {
      "who": "hobb",
-     "text": "Riders from the steppe. Lots of them. Their horses are thin and the riders look worse."
+     "text": "Riders from the salt flats. Lots of them. Their horses are thin and the riders look worse."
     },
     {
      "who": "brokk",
@@ -2946,11 +2946,11 @@
     },
     {
      "who": "kestrel",
-     "text": "It's Southern. It says: the sand is frozen, we came for grass. That's all it says."
+     "text": "It's in their tongue. It says: the grass is grey, we came for green. That's all it says."
     },
     {
      "who": "orrin",
-     "text": "Forty winters of frozen sand. Hm. Pass me a lamp, lad."
+     "text": "Forty winters of grey grass. Hm. Pass me a lamp, lad."
     }
    ],
    "opponent": {
@@ -3051,8 +3051,8 @@
     "games": 20,
     "moves": 112
    },
-   "brief": "Ostrak has emptied his camps. Six bands of Salt Corsairs ride up from Karydia and Kokkina for the hay of Hydrea and the halls of Dendropolis. Lukas counted the riders, then counted again, because the riders look like they're dying. Hold Hydrea and Dendropolis until the end of turn 14.",
-   "sum": "Hydrea and Dendropolis held; a Raider's note said the southern sand is frozen.",
+   "brief": "Ostrak has emptied his camps. Six bands of Salt Corsairs ride up from Karydia and Kokkina for the hay of Hydrea and the halls of Dendropolis. Lukas counted the riders, then counted again, because the riders look like they're dying. Hold Hydrea and Dendropolis.",
+   "sum": "Hydrea and Dendropolis held; a Corsair's note said the grass beyond the frontier is grey.",
    "bg": "river",
    "why": "The Corsairs are starving; Hydrea has hay.",
    "stage": {
@@ -3079,11 +3079,11 @@
    "intro": [
     {
      "who": "kestrel",
-     "text": "The Wraith-Marshal holds Spilia himself. A face like frostbite under an iron mask."
+     "text": "The Wraith-Marshal holds Spilia himself. A burned face under an iron mask."
     },
     {
      "who": "orrin",
-     "text": "I've seen that face before. Break him there and the north is clear."
+     "text": "I've seen that face before. Break him there and the west is clear."
     },
     {
      "who": "darian",
@@ -3093,7 +3093,7 @@
    "outro": [
     {
      "who": "kestrel",
-     "text": "He fled east. His herald didn't. Tibb. He's in the coal shed, shouting."
+     "text": "He fled east. His herald didn't. Fotis. He's in the oil cellar, shouting."
     },
     {
      "who": "darian",
@@ -3101,7 +3101,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Ask the old lamplighter what he carried up the mountain. Over and over. Kosmas's gone white."
+     "text": "Ask the old lamplighter what he carried out of the Furnace. Over and over. Kosmas has gone white."
     }
    ],
    "opponent": {
@@ -3238,7 +3238,7 @@
    ],
    "choice": {
     "f": "herald",
-    "q": "Tibb, the Marshal's herald, is shouting in the coal shed about Kosmas.",
+    "q": "Fotis, the Marshal's herald, is shouting in the oil cellar about Kosmas.",
     "a": [
      "Keep him and let him talk",
      "He talks. Hierax's tower starts weaker."
@@ -3260,10 +3260,10 @@
     "games": 20,
     "moves": 160
    },
-   "brief": "The Wraith-Marshal has come north in person. He rides a Lamp Wraith over the lines and strikes where the walls are thin. His men call him the last soldier of Phasma Pass. Kosmas has gone quiet. Leon has gone loud. Take Spilia by the end of turn 13, with the Marshal in it.",
+   "brief": "The Wraith-Marshal has come in person. He rides a Lamp Wraith over the lines and strikes where the walls are thin. His men call him the last soldier of Phasma Pass. Kosmas has gone quiet. Leon has gone loud. Take Spilia with the Marshal in it.",
    "sum": "The Empire broke the Wraith-Marshal at Spilia; his herald shouted about Kosmas.",
    "bg": "cragmaw",
-   "why": "The Marshal came north to find the Relic himself.",
+   "why": "The Marshal came over the frontier to find the Relic himself.",
    "stage": {
     "lan": "briarreach",
     "cam": "cragmaw",
@@ -3431,7 +3431,7 @@
     "games": 20,
     "moves": 140
    },
-   "brief": "The Chrysopolis has never fallen. Leon's grandfather held it with the Relic on his head, and the story is carved over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the Relic opened. Kosmas says no. Hold the Chrysopolis and Porthmos until the end of turn 16.",
+   "brief": "The Chrysopolis has never fallen. Leon's grandfather held it with the Relic on his head, and the story is carved over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the relic opened. Kosmas says no. Hold the Chrysopolis and Porthmos until the end of turn 16.",
    "sum": "The Chrysopolis held without the Relic, though Leon wanted it opened.",
    "bg": "citadel",
    "why": "Leon's city is the Night Court's first real target.",
@@ -3718,7 +3718,7 @@
     "games": 20,
     "moves": 110
    },
-   "brief": "Playing the Night Court. The Voice of the Throne speaks for the Unlit King, word for word, and never raises his voice. The Wraith-Marshal walked out of the frozen pass forty winters ago. Nobody else did. The Empire wants it back. Hold Phasma Pass until the end of turn 11.",
+   "brief": "Playing the Night Court. The Voice of the Throne speaks for the Unlit King, word for word, and never raises his voice. The Wraith-Marshal walked out of the frozen pass forty winters ago. Nobody else did. The Empire League wants it back. Hold Phasma Pass until the end of turn 11.",
    "sum": "Playing the Night Court, the Marshal held the pass where his brothers froze.",
    "bg": "pass",
    "why": "The Marshal walked out of that ice forty winters ago.",
@@ -4293,8 +4293,8 @@
     "games": 20,
     "moves": 164
    },
-   "brief": "Melankos and Skotia are foundry towns that ring all night. Every soldier Hierax sends at the Diavata was poured in one of them. The Thrakans will ride for the foundries if the Empire goes first. Take Melankos or Skotia by the end of turn 16.",
-   "sum": "The Empire took a brass foundry town; Hierax's workers were paid in coal.",
+   "brief": "Melankos and Skotia are foundry towns that ring all night. Every soldier Hierax sends at the Diavata was poured in one of them. The Thrakans will ride for the foundries if the Empire League goes first. Take Melankos or Skotia by the end of turn 16.",
+   "sum": "The Empire League took a brass foundry town; Hierax's workers were paid in coal.",
    "bg": "brass",
    "why": "The brass towns feed the Pyrgion.",
    "stage": {
@@ -4444,10 +4444,10 @@
     "games": 20,
     "moves": 57
    },
-   "brief": "Past Phasma Pass the Furnace Road starts at the black gate and climbs five steps to the mouth of the Furnace. No army can follow the Relic up there. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the Relic onto the Furnace Road by the end of turn 16.",
-   "sum": "The Relic reached the Furnace Road at the black gate with nineteen candles left.",
+   "brief": "Past Phasma Pass the Furnace Road starts at the black gate and climbs five steps to the mouth of the Furnace. No army can follow the Company up there. Kosmas walks slower every day and won't say why. Lukas counts nineteen candles. Bring the relic onto the Furnace Road by the end of turn 16.",
+   "sum": "The Company reached the Furnace Road at the black gate with nineteen candles left.",
    "bg": "road",
-   "why": "The gate is two regions away; the Relic must reach the Furnace Road.",
+   "why": "The gate is two regions away; the relic must reach the Furnace Road.",
    "echo": [
     {
      "f": "hands",
@@ -4591,7 +4591,7 @@
     "games": 20,
     "moves": 21
    },
-   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Furnace Road alone and speaks to the Relic in a courteous, carrying voice. He tells them who made the Relic, and whose summer it drank. The bearers listen. The cold gets in. Push the corruption to 7 by the end of turn 3.",
+   "brief": "Playing the Night Court. The Voice of the Throne walks out onto the Furnace Road alone and speaks to the Company in a courteous, carrying voice. He tells them who made the Relic, and whose summer it drank. The bearers listen. The cold gets in. Push the corruption to 7 by the end of turn 3.",
    "sum": "The Voice told the bearers the truth: the north made the Relic, and Kosmas carried it up the Furnace.",
    "bg": "road",
    "why": "The Voice tells the bearers the truth, and the truth is cold.",
@@ -4600,15 +4600,15 @@
      "f": "herald",
      "v": "a",
      "who": "voice",
-     "text": "Tibb came home with his tongue loose. Never mind. I will tell them myself.",
-     "tag": "Because you let Tibb talk"
+     "text": "Fotis came home with his tongue loose. Never mind. I will tell them myself.",
+     "tag": "Because you let Fotis talk"
     },
     {
      "f": "herald",
      "v": "b",
      "who": "voice",
-     "text": "You sent Tibb back with a message. Here is His Majesty's reply.",
-     "tag": "Because you sent Tibb back"
+     "text": "You sent Fotis back with a message. Here is His Majesty's reply.",
+     "tag": "Because you sent Fotis back"
     }
    ],
    "stage": {
@@ -4769,10 +4769,10 @@
     "games": 20,
     "moves": 104
    },
-   "brief": "The Voice told the bearers the north made the Relic. Nikon has not spoken since. The Relic sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Oxala to take the harbour from under them. Hold Halmyra and Kerostasi until the end of turn 14. Nobody leaves until the old man finishes.",
+   "brief": "The Voice told the bearers the north made the Relic. Nikon has not spoken since. The Company sits in Kerostasi's lamp-house while Kosmas tries to explain, and Ostrak's corsairs land at Oxala to take the harbour from under them. Hold Halmyra and Kerostasi until the end of turn 14. Nobody leaves until the old man finishes.",
    "sum": "At Kerostasi Kosmas admitted he carried the Relic into the Furnace as a boy, for Leon's grandfather.",
    "bg": "coast",
-   "why": "The Relic will not move until Kosmas explains.",
+   "why": "The Company will not move until Kosmas explains.",
    "stage": {
     "lan": "yarrowdale",
     "cam": "brinemouth",
@@ -5045,7 +5045,7 @@
     "games": 20,
     "moves": 67
    },
-   "brief": "Playing the Night Court's ally. The Lamp Hierophant has worked out that the Empire is busy at the Citadel. Agrinia holds the harvest feast every year whatever happens, and its cellars are full of copper. Hierax wants both, the copper more. Take Agrinia by the end of turn 9.",
+   "brief": "Playing the Night Court's ally. The Lamp Hierophant has worked out that the Empire League is busy at the Citadel. Agrinia holds the harvest feast every year whatever happens, and its cellars are full of copper. Hierax wants both, the copper more. Take Agrinia by the end of turn 9.",
    "sum": "Playing the Night Court, Hierax took Agrinia's copper and planned to sell brass to both sides.",
    "bg": "brass",
    "why": "Hierax wants Agrinia's copper and its feast hall.",
@@ -5188,8 +5188,8 @@
     "games": 20,
     "moves": 49
    },
-   "brief": "The Relic hides in a burned farm near Dadion with Nyssa's hounds working the next field. The farm's family fled south days ago, joining a road full of people with carts and nowhere warm to go. Nikon has not touched the Relic since Kerostasi. Keep the corruption below 6 until the end of turn 5.",
-   "sum": "The Relic hid from Nyssa at Dadion while refugees filled the roads.",
+   "brief": "The Company hides in a burned farm near Dadion with Nyssa's hounds working the next field. The farm's family fled south days ago, joining a road full of people with carts and nowhere warm to go. Nikon has not touched the relic since Kerostasi. Keep the corruption below 6 until the end of turn 5.",
+   "sum": "The Company hid from Nyssa at Dadion while refugees filled the roads.",
    "bg": "plains",
    "why": "Nyssa is back and closer than ever.",
    "stage": {
@@ -5372,7 +5372,7 @@
    "feat": [],
    "choice": {
     "f": "keep",
-    "q": "Leon asks you to keep the Relic for the Citadel's walls once this is over.",
+    "q": "Leon asks you to keep the Relic for the City's walls once this is over.",
     "a": [
      "Tell him no",
      "Leon knows where you stand."
@@ -5389,7 +5389,7 @@
     "games": 20,
     "moves": 102
    },
-   "brief": "Hierax's brass soldiers walk on Aspida and Agrinia with paid Night Court companies behind them. Leon holds the line and doesn't sleep. He has stopped asking for the Relic to be opened. Now he wants something else, for after. Hold Aspida and Agrinia until the end of turn 16.",
+   "brief": "Hierax's brass soldiers walk on Aspida and Agrinia with paid Night Court companies behind them. Leon holds the line and doesn't sleep. He has stopped asking for the relic to be opened. Now he wants something else, for after. Hold Aspida and Agrinia until the end of turn 16.",
    "sum": "Aspida held; Leon asked to keep the Relic for the Citadel instead of melting it.",
    "bg": "plains",
    "why": "Hierax throws everything at Aspida.",
@@ -5416,7 +5416,7 @@
    "intro": [
     {
      "who": "voice",
-     "text": "Seven walk with the Relic. Two of them still think they are the heroes."
+     "text": "Seven walk with the relic. Two of them still think they are the heroes."
     },
     {
      "who": "voice",
@@ -5513,7 +5513,7 @@
     "games": 20,
     "moves": 39
    },
-   "brief": "Playing the Night Court. The Voice of the Throne has followed the Relic for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the north was right. Strike down 2 companions by the end of turn 16.",
+   "brief": "Playing the Night Court. The Voice of the Throne has followed the Company for a month and knows each of them by voice. He sends hunters after the two who argue loudest that the north was right. Strike down 2 companions by the end of turn 16.",
    "sum": "Playing the Night Court, the Voice hunted two companions; he taught the King to read in the dark.",
    "bg": "road",
    "why": "The Voice hunts the companions who argue for the north.",
@@ -6303,14 +6303,14 @@
    "feat": [],
    "choice": {
     "f": "brass",
-    "q": "Hierax's brass soldiers stand still in the courtyard, waiting for orders.",
+    "q": "Hierax's bronze soldiers stand still in the courtyard, waiting for orders.",
     "a": [
      "Melt them down",
-     "Good steel for Stavros, nothing left to fight with."
+     "Good bronze for Stavros, nothing left to fight with."
     ],
     "b": [
      "Keep Hierax's engineers",
-     "Brass for the Citadel gate, and engineers nobody trusts."
+     "Bronze for the City gate, and engineers nobody trusts."
     ],
     "story": true
    },
@@ -6327,7 +6327,7 @@
     "moves": 135
    },
    "brief": "Hierax the Lamp Hierophant has bet everything on a cold world. If the Relic is never melted, the Long Night spreads north and only brass soldiers can march in it. He stands in his tower with three hundred of them and a ledger of every sale. Take the Pyrgion by the end of turn 14.",
-   "sum": "The Empire took the Pyrgion; Hierax fled and left his soldiers standing.",
+   "sum": "The Empire League took the Pyrgion; Hierax fled and left his soldiers standing.",
    "bg": "brass",
    "why": "Hierax waits for the winter and sells to both sides.",
    "stage": {
@@ -6623,7 +6623,7 @@
     "moves": 59
    },
    "brief": "Vatoussa is a fishing camp turned corsair base, the last dry beach on the frozen coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Destroy the army at Vatoussa by the end of turn 11.",
-   "sum": "The Empire broke the Vatoussa corsair camp, letting the families walk out first.",
+   "sum": "The Empire League broke the Vatoussa corsair camp, letting the families walk out first.",
    "bg": "coast",
    "why": "The Vatoussa camp feeds the raids.",
    "stage": {
@@ -6763,7 +6763,7 @@
     "games": 20,
     "moves": 88
    },
-   "brief": "Playing the Night Court. Ostrak of the Salt Corsairs needs open water to ship grain from the north before the steppe herds die. Halmyra's harbour has never frozen, even in forty winters. The Empire holds it. Take Halmyra by the end of turn 14.",
+   "brief": "Playing the Night Court. Ostrak of the Salt Corsairs needs open water to ship grain from the north before the steppe herds die. Halmyra's harbour has never frozen, even in forty winters. The Empire League holds it. Take Halmyra by the end of turn 14.",
    "sum": "Playing the Night Court, Ostrak took Halmyra's ice-free harbour for his people.",
    "bg": "steppe",
    "why": "Ostrak wants a harbour that stays open in the cold.",
@@ -6919,8 +6919,8 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Kampania is a walled town at the top of the steppe road, where the frozen south meets the warm north. Every Raider band of the year rode through it. Shut it, and the Relic's flank is safe while it climbs the Furnace Road. Take Kampania by the end of turn 16.",
-   "sum": "The Empire shut Kampania on the Corsairs.",
+   "brief": "Kampania is a walled town at the top of the steppe road, where the frozen south meets the warm north. Every Raider band of the year rode through it. Shut it, and the Company's flank is safe while it climbs the Furnace Road. Take Kampania by the end of turn 16.",
+   "sum": "The Empire League shut Kampania on the Corsairs.",
    "bg": "steppe",
    "why": "Kampania lets the Corsairs into the north.",
    "stage": {
@@ -7224,7 +7224,7 @@
     "games": 20,
     "moves": 128
    },
-   "brief": "Playing the Night Court. Ostrak has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Salt Corsairs on the southern towns of the Empire, taking granaries and walls before the snow closes the roads. Win 3 points of enemy cities and strongholds by the end of turn 16.",
+   "brief": "Playing the Night Court. Ostrak has stopped waiting for anyone's mercy. With the Voice riding beside him, he leads the Salt Corsairs on the southern towns of the Empire League, taking granaries and walls before the snow closes the roads. Win 3 points of enemy cities and strongholds by the end of turn 16.",
    "sum": "Playing the Night Court, Ostrak took southern towns for food, with the Voice watching.",
    "bg": "steppe",
    "why": "Ostrak grabs what he can before winter.",
@@ -7265,7 +7265,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Now. Strike while he's away. And no, Theodora, we're not drowning the Relic in it."
+     "text": "Now. Strike while he's away. And no, Theodora, we're not drowning the relic in it."
     }
    ],
    "outro": [
@@ -7537,8 +7537,8 @@
     "games": 20,
     "moves": 28
    },
-   "brief": "The Relic climbs the Furnace Road through falling ash. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the mountain it drank, as if it wants to go home. Climb the Furnace Road to step 3 by the end of turn 16.",
-   "sum": "The Relic climbed halfway up the Furnace Road; the Relic grew heavier near home.",
+   "brief": "The Company climbs the Furnace Road through falling ash. There is no wind, no birdsong and no sound but boots. The Relic is heavier the closer it gets to the mountain it drank, as if it wants to go home. Climb the Furnace Road to step 3 by the end of turn 16.",
+   "sum": "The Company climbed halfway up the Furnace Road; the Relic grew heavier near home.",
    "bg": "road",
    "why": "The bearers must climb while the armies hold the gate.",
    "stage": {
@@ -7586,7 +7586,7 @@
     },
     {
      "who": "voice",
-     "text": "Good. The Relic is ours soon."
+     "text": "Good. The relic is ours soon."
     },
     {
      "who": "grell",
@@ -7669,7 +7669,7 @@
     "games": 20,
     "moves": 62
    },
-   "brief": "Playing the Night Court. Nyssa has hunted the Relic across the whole map and now they are on the Unlit King's own mountain. The Voice wants the Relic for the King's head. Nyssa has started to wonder if a melted Relic would warm Kapnikon just as well. She hunts anyway. Push the corruption to 9 by the end of turn 16.",
+   "brief": "Playing the Night Court. Nyssa has hunted the Company across the whole map and now they are on the Unlit King's own mountain. The Voice wants the Relic for the King's head. Nyssa has started to wonder if a melted Relic would warm Kapnikon just as well. She hunts anyway. Push the corruption to 9 by the end of turn 16.",
    "sum": "Playing the Night Court, Nyssa hunted the bearers to the Furnace and began to doubt the King.",
    "bg": "road",
    "why": "Nyssa and the Voice close in near the Furnace.",
@@ -7720,7 +7720,7 @@
     },
     {
      "who": "kestrel",
-     "text": "The armies need someone at the Citadel for the end. Or the Relic needs Kosmas."
+     "text": "The armies need someone at the Citadel for the end. Or the relic needs Kosmas."
     },
     {
      "who": "orrin",
@@ -7835,7 +7835,7 @@
     "games": 20,
     "moves": 130
    },
-   "brief": "Leon leads the last armies of the Empire back into Phasma Pass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Furnace Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass by the end of turn 14.",
+   "brief": "Leon leads the last armies of the Empire League back into Phasma Pass, past the frozen faces in the ice. If the pass falls, the Marshal must turn his host away from the Furnace Road to face it. Every soldier who looks north is one less hunting the bearers. Take Phasma Pass by the end of turn 14.",
    "sum": "Leon retook Phasma Pass and apologised to the frozen army.",
    "bg": "pass",
    "why": "Taking the pass forces the Night Court to look away from the Furnace.",
@@ -7983,8 +7983,8 @@
     "games": 20,
     "moves": 69
    },
-   "brief": "The last road to the black gate runs through Kapnikon, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Relic walks through on the last two candles. Keep the corruption below 11 until the end of turn 7.",
-   "sum": "The Relic walked through Kapnikon on its last two candles; Zoe found her aunt's grave.",
+   "brief": "The last road to the black gate runs through Kapnikon, Nyssa's village, where the windows have been dark for forty years and the graves are dug in autumn before the ground freezes. The Company walks through on the last two candles. Keep the corruption below 11 until the end of turn 7.",
+   "sum": "The Company walked through Kapnikon on its last two candles; Zoe found her aunt's grave.",
    "bg": "charglen",
    "why": "The last road to the gate runs through Nyssa's village.",
    "echo": [
@@ -7992,15 +7992,15 @@
      "f": "coal",
      "v": "a",
      "who": "kestrel",
-     "text": "The coal boy from Spilia is here. Ennet. He knows a warm way through Kapnikon.",
-     "tag": "Because you let Ennet keep the coal"
+     "text": "The oil boy from Spilia is here. Tasos. He knows a lit way through Kapnikon.",
+     "tag": "Because you let Tasos keep the oil"
     },
     {
      "f": "coal",
      "v": "b",
      "who": "kestrel",
      "text": "Nobody in Kapnikon will open a door to us. Somebody remembers Spilia.",
-     "tag": "Because you took Ennet's coal"
+     "tag": "Because you took Tasos's oil"
     }
    ],
    "stage": {
@@ -8336,7 +8336,7 @@
     "moves": 87
    },
    "brief": "Spodion is a field of black glass at the foot of the Furnace, where the mountain's fire ran out forty winters ago and cooled in waves. The Night Throne's last field host stands on it. Behind them, the Furnace Road climbs to the top. Destroy the army at Spodion by the end of turn 10.",
-   "sum": "The Empire cleared Spodion, the black-glass field at the foot of the Furnace.",
+   "sum": "The Empire League cleared Spodion, the black-glass field at the foot of the Furnace.",
    "bg": "road",
    "why": "A host waits on the plain before the Furnace.",
    "stage": {
@@ -8362,7 +8362,7 @@
    "intro": [
     {
      "who": "orrin",
-     "text": "The Voice has come for the Relic himself. He's standing on step two."
+     "text": "The Voice has come for the relic himself. He's standing on step two."
     },
     {
      "who": "kestrel",
@@ -8473,14 +8473,14 @@
    "brief": "The Voice of the Throne stands on the Furnace Road with the King's own guard. He does not shout. He tells the bearers, step by step, what the Relic could do on the right head: warm the south in a single night. He even sounds sorry. Climb the Furnace Road to step 3 by the end of turn 16.",
    "sum": "The Voice tried to talk the bearers into giving the Relic to the King, and failed.",
    "bg": "road",
-   "why": "The Voice comes for the Relic himself.",
+   "why": "The Voice comes for the relic himself.",
    "echo": [
     {
      "f": "confess",
      "v": "b",
      "who": "orrin",
      "text": "My hands are still white from Kerostasi. Fair price for forty years warm.",
-     "tag": "Because Kosmas carried the Relic"
+     "tag": "Because Kosmas carried the relic"
     },
     {
      "f": "confess",
@@ -8627,8 +8627,8 @@
     "games": 20,
     "moves": 26
    },
-   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the Relic in the Relic drinks it as fast as it comes. Climb the Furnace Road to step 4 by the end of turn 16.",
-   "sum": "The candles ran out and nobody turned round; the Relic reached the last step.",
+   "brief": "Lukas's box is empty. That was the deal: when the candles run out, they turn round. Nobody turns round. The Furnace breathes warm air down the road for the first time in forty years, and the Relic in the relic drinks it as fast as it comes. Climb the Furnace Road to step 4 by the end of turn 16.",
+   "sum": "The candles ran out and nobody turned round; the Company reached the last step.",
    "bg": "kiln",
    "why": "The heat of the mountain fights the Relic's cold.",
    "stage": {
@@ -8776,7 +8776,7 @@
     "games": 20,
     "moves": 88
    },
-   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock where Ostrak's hired ships winter. While the Relic climbs, the Empire's fleets must cut off the raiders so nothing reaches the black gate by sea. Take Halikarna by the end of turn 16.",
+   "brief": "Halikarna is the corsairs' last harbour, a ring of black rock where Ostrak's hired ships winter. While the Company climbs, the Empire League's fleets must cut off the raiders so nothing reaches the black gate by sea. Take Halikarna by the end of turn 16.",
    "sum": "The fleets took Halikarna and freed the refugee boats.",
    "bg": "coast",
    "why": "Halikarna is the last harbour feeding the raids.",
@@ -8933,7 +8933,7 @@
     "moves": 127
    },
    "brief": "Tephra is a valley of grey barley that grows in ash and feeds the Night Throne's Spire guard. Take it and the guard on the Furnace Road must come down or starve. Every soldier who comes down is one less standing between the bearers and the Furnace. Take Tephra by the end of turn 16.",
-   "sum": "The Empire took Tephra and left the farmers their grey barley.",
+   "sum": "The Empire League took Tephra and left the farmers their grey barley.",
    "bg": "road",
    "why": "Tephra feeds the Spire and its guard.",
    "stage": {
@@ -9121,7 +9121,7 @@
     },
     {
      "who": "kestrel",
-     "text": "Hold them. Buy the Relic time. Then come and eat plums at my orchard."
+     "text": "Hold them. Buy the relic time. Then come and eat plums at my orchard."
     }
    ],
    "outro": [
@@ -9230,7 +9230,7 @@
     "games": 20,
     "moves": 117
    },
-   "brief": "The Unlit King has thrown everything left at the Chrysopolis, hoping a fallen city will call the Relic back from the Furnace. Leon stands under the carving of his grandfather. Today he will hold the walls the hard way, with soldiers and no relic. Hold Porthmos and the Chrysopolis until the end of turn 12.",
+   "brief": "The Unlit King has thrown everything left at the Chrysopolis, hoping a fallen city will call the Company back from the Furnace. Leon stands under the carving of his grandfather. Today he will hold the walls the hard way, with soldiers and no relic. Hold Porthmos and the Chrysopolis until the end of turn 12.",
    "sum": "The Chrysopolis held the last attack the hard way, without the Relic.",
    "bg": "citadel",
    "why": "Everything the Night Court have left comes for the Citadel.",
@@ -9239,14 +9239,14 @@
      "f": "brass",
      "v": "a",
      "who": "darian",
-     "text": "We melted Hierax's brass for Stavros's blades. I'd give a lot for a brass gate now.",
-     "tag": "Because you melted the brass"
+     "text": "We melted Hierax's bronze for Stavros's blades. I'd give a lot for a bronze gate now.",
+     "tag": "Because you melted the bronze"
     },
     {
      "f": "brass",
      "v": "b",
      "who": "darian",
-     "text": "Hierax's engineers patched the north gate with brass. It holds. I still don't trust it.",
+     "text": "Hierax's engineers patched the north gate with bronze. It holds. I still don't trust it.",
      "tag": "Because you kept Hierax's engineers"
     }
    ],
@@ -9280,7 +9280,7 @@
     },
     {
      "who": "pell",
-     "text": "Then let's not waste it. Arms round the Relic. Up."
+     "text": "Then let's not waste it. Arms round the relic. Up."
     }
    ],
    "outro": [
@@ -9456,33 +9456,33 @@
   }
  ],
  "story": {
-  "hook": "A cook's boy carries a relic that freezes his hands to the one mountain that can melt it.",
+  "hook": "A kitchen boy carries the Empire's relic to the furnace that can unmake it. The Night Court want it first.",
   "motif": "Lukas's box of forty candles, one lit each night. When they run out, they turn round.",
-  "antagonist": "Your grandfathers took our summer to win one battle. Count my graves before you call me the thief.",
+  "antagonist": "Your grandfathers stole our fire to win one battle. Count my graves before you call me the thief.",
   "opening": [
    {
     "who": "narrator",
-    "text": "Forty winters ago the fire went out of the Great Furnace. The south has not had a summer since.",
+    "text": "Forty winters ago the Great Furnace went cold. Beyond the frontier, no lamp has burned bright since.",
     "bg": "open-1"
    },
    {
     "who": "narrator",
-    "text": "Down there they call it the Long Night. Up here, in the Anatol villages, we called it good weather.",
+    "text": "Out there they call it the Long Night. In the Anatol villages we called it good weather.",
     "bg": "open-2"
    },
    {
     "who": "orrin",
-    "text": "I need a relic carried south, lad. Not a big one. Heavier than it looks.",
+    "text": "The Basilissa needs a relic carried to the Furnace, lad. Small. Heavier than it looks.",
     "bg": "open-3"
    },
    {
     "who": "pell",
-    "text": "There's a relic in it. Black iron, and it's hollow. Why is it frosting the glass?",
+    "text": "It's gold, and there's a flame inside no bigger than my thumb. Why is it frosting the glass?",
     "bg": "open-4"
    },
    {
     "who": "orrin",
-    "text": "Because it drinks heat. Hold it long and it drinks yours. Only the Furnace can melt it.",
+    "text": "Because it drinks heat. Hold it long and it drinks yours. Only the Furnace can unmake it.",
     "bg": "open-5"
    },
    {
@@ -9495,7 +9495,7 @@
    "2": [
     {
      "who": "narrator",
-     "text": "The Chrysopolis has eleven gates and one lamp-house. Kosmas lit every lamp in it, once.",
+     "text": "Chrysopolis has eleven gates, a gold dome and one lamp-house. Kosmas lit every lamp in it, once.",
      "bg": "act2"
     },
     {
@@ -9505,19 +9505,19 @@
     },
     {
      "who": "orrin",
-     "text": "You know what's in it, Strategos. Your grandfather knew too.",
+     "text": "You know whose fire is in it, Strategos. Your grandfather knew too.",
      "bg": "act2"
     },
     {
      "who": "darian",
-     "text": "My grandfather froze an army at Phasma Pass and saved this city. I would do it again.",
+     "text": "My grandfather burned an army at Phasma Pass and saved this city. It's in the mosaic over the gate.",
      "bg": "act2"
     }
    ],
    "3": [
     {
      "who": "narrator",
-     "text": "South of Phasma Pass the snow is grey with ash. Children skate on Halmyra harbour in what should be summer.",
+     "text": "Past Phasma Pass the grass is grey and the sun is a coin in smoke. Halmyra harbour freezes in summer.",
      "bg": "act3"
     },
     {
@@ -9527,7 +9527,7 @@
     },
     {
      "who": "pell",
-     "text": "We did this. Up north, eating figs off the boats, we did this.",
+     "text": "We did this. In the themes, eating figs off the boats, we did this.",
      "bg": "act3"
     },
     {
@@ -9540,12 +9540,12 @@
   "ending": [
    {
     "who": "narrator",
-    "text": "Nikon opened the Relic over the Furnace. The Relic went in like a stone into a well.",
+    "text": "Nikon opened the Relic over the Furnace. The little flame dropped in like a coin into a well.",
     "bg": "end-1"
    },
    {
     "who": "narrator",
-    "text": "The mountain coughed, then glowed. By morning rain was falling on the Night Throne instead of ash.",
+    "text": "The Furnace coughed, then roared. By morning rain was falling on Nyktos, and its lamps burned yellow.",
     "bg": "end-2"
    },
    {
@@ -9555,12 +9555,12 @@
    },
    {
     "who": "pell",
-    "text": "Because then you'd be the one carrying it north. Somebody has to stop carrying it.",
+    "text": "Because then you'd be the one carrying it to our walls. Somebody has to stop carrying it.",
     "bg": "end-3"
    },
    {
     "who": "hobb",
-    "text": "No candles left. So I lit a new one off your mountain. For your window, Nyssa.",
+    "text": "No candles left. So I lit a new one off your Furnace. For your window, Nyssa.",
     "bg": "end-4"
    },
    {
@@ -9570,7 +9570,7 @@
    },
    {
     "who": "narrator",
-    "text": "That winter was a hard one in the north. Nobody minded much.",
+    "text": "That winter was a hard one in the Golden City. Nobody minded much.",
     "bg": "end-5"
    }
   ]
