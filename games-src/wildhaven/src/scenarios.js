@@ -34,13 +34,15 @@ var WH_SCEN = (function () {
     for (var i = 0; i < l.length; i++) { if (l[i].feat) [].concat(l[i].feat).forEach(function (f) { if (out.indexOf(f) < 0) out.push(f); }); if (l[i].id === id) break; }
     return out;
   }
+  function covered(G, k) { return !!(G.scn && G.scn.cover != null && +String(k).split(',')[1] >= G.scn.cover); }
   function featSet(G) { var s = {}; ((G.scn && G.scn.feats) || []).forEach(function (f) { s[f] = 1; }); return s; }
   function filter(G, moves) {
     if (!G || !G.scn || G.scn.all || !moves.length) return moves;
     var e = G.pend[G.pend.length - 1]; if (!e || e.seat !== 0) return moves;
     var f = featSet(G), R = moves;
-    if (e.k === 'turn') R = moves.filter(function (m) { return f[FEAT_KIND[m.a] ? m.a : '_'] && true; });
-    else if (e.k === 'assoc') R = moves.filter(function (m) {
+    if (G.scn.cover != null) R = R.filter(function (m) { return !m.cells || !m.cells.some(function (k) { return covered(G, k); }); });
+    if (e.k === 'turn') R = R.filter(function (m) { return f[FEAT_KIND[m.a] ? m.a : '_'] && true; });
+    else if (e.k === 'assoc') R = R.filter(function (m) {
       if (m.t === 'donate') return !!f.conservation;
       if (m.t !== 'task') return true;
       if (m.k === 'proj') return !!f.conservation;
@@ -188,6 +190,7 @@ var WH_SCEN = (function () {
   function tweakGame(G, c, P, eff, feat, o) {
     var p = G.pl[0], seed = G.seed;
     G.scn = { id: c.id, lim: c.goal.lim + (P.lim || 0), feats: feat, all: !!o.all };
+    if (P.cover && !o.all) G.scn.cover = P.cover;   // starter table: map columns >= cover are covered (not part of the board yet)
     var boost = function (q, b) { if (b.money) q.money += b.money; if (b.appeal) q.appeal = Math.min(D.maxAppeal, q.appeal + b.appeal); if (b.cons) q.cons += b.cons; if (b.rep) q.rep = Math.min(D.maxRep, q.rep + b.rep); };
     // every seat: head start to shorten the game
     if (P.ff) { var ffc = Math.ceil(P.ff / 8); G.pl.forEach(function (q) { boost(q, { appeal: P.ff - 2 * ffc, cons: ffc }); }); }   // ff = total points of head start (3/4 appeal, 1/4 as conservation)
@@ -210,7 +213,7 @@ var WH_SCEN = (function () {
     G.pend.forEach(function (d) { if (d.k === 'keep' && d.seat === 0) d.n = Math.min(8, keep); });
     if (P.blocked && G.pl[0].map === 'A') pickBlocked(G, P.blocked, seed).forEach(function (k) { p.bld.push({ type: 'pavilion', cells: [k], occ: false, tok: 0, an: [], pre: true, blocked: true }); });
     (P.pre || []).forEach(function (t) {
-      var I = WH.MAP.info(p.map), ls = WH.API.legalPlacements(G, 0, t).filter(function (cs) { return cs.every(function (k) { return !I.cells[k].bonus; }); });
+      var I = WH.MAP.info(p.map), ls = WH.API.legalPlacements(G, 0, t).filter(function (cs) { return cs.every(function (k) { return !I.cells[k].bonus && !covered(G, k); }); });
       if (!ls.length) ls = WH.API.legalPlacements(G, 0, t);
       if (ls.length) p.bld.push({ type: t, cells: ls[Math.floor(ls.length / 2)].slice(), occ: false, tok: 0, an: [], pre: true });
     });

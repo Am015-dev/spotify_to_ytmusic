@@ -295,6 +295,7 @@ var WHT = (function () {
     var c = el('button', 'wht-scard'); c.type = 'button'; c.setAttribute('aria-label', 'Scenario card');
     var ch = G.scn ? WH_SCEN.chap(G.scn.id) : null;
     c.appendChild(el('b', 'wht-stitle', lesson ? lesson.title : ch ? ch.title : 'Scenario'));
+    if (lesson && lesson.goal) c.appendChild(el('span', 'wht-sline', lesson.goal));
     var items = G.scn ? WH_SCEN.goalItems(G) : [];
     items.forEach(function (g) {
       var row = el('div', 'wht-grow' + (g.done ? ' wht-gdone' : '')); row.appendChild(el('span', 'wht-glab', g.label.replace(/^homes with animals$/, 'full homes')));
@@ -400,18 +401,35 @@ var WHT = (function () {
     var all = lit.concat(hexLit); if (!all.length) return null;
     if (all.length === 1) return all[0];
     if (!starter(G)) return null;
-    // scripted starter turns: the move the table would make, shown by the hand
-    var t = top(G), key = G.turn + '|' + G.pend.length + '|' + t.k;
-    if (hintCache.k !== key) { hintCache.k = key; try { var g2 = WH.clone(G); hintCache.mv = WHAI.choose(g2, 'normal'); } catch (e) { hintCache.mv = null; } }
-    var mv = hintCache.mv, U = WHP.ui(); if (!mv) return all[0];
-    var q = function (s) { return root.querySelector(s); };
-    if (mv.t === 'act') return q('[data-act="' + mv.a + '"].wht-lit') || all[0];
-    if (mv.t === 'animal') { if (!U.card) return (mv.from === 'hand' ? q('[data-hand="' + mv.c + '"].wht-lit') : q('[data-disp="' + mv.from + '"].wht-lit')) || all[0]; var bl = G.pl[WHP.seat()].bld[mv.home]; return (bl && R.board.querySelector('.wh-hex.wh-legal[data-cell="' + bl.cells[0] + '"]')) || hexLit[0] || all[0]; }
-    if (mv.t === 'build') { if (U.bld !== mv.b) return q('[data-chip="' + mv.b + '"]') || all[0]; return R.board.querySelector('.wh-hex.wh-legal[data-cell="' + mv.cells[0] + '"]') || hexLit[0] || all[0]; }
-    if (mv.t === 'snap' || mv.t === 'take') return q('[data-disp="' + (mv.i != null ? mv.i : mv.from) + '"].wht-lit') || q('[data-deck].wht-lit') || all[0];
-    if (mv.t === 'draw' || mv.t === 'pick') return q('[data-deck].wht-lit') || all[0];
-    if (mv.t === 'keep') return q('.wht-tok.wht-prim') || all[0];
-    return all[0];
+    // scripted starter turns: the table shows a sensible move (a home for the animals you hold, then the animal)
+    return teach(G, P) || all[0];
+  }
+  function teach(G, P) {
+    var H = WHP.seat(), p = G.pl[H], t = top(G), U = WHP.ui(), C = WH.CARD, q = function (x) { return root.querySelector(x); };
+    var hexLit = R.board.querySelector('.wh-hex.wh-legal');
+    var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
+    if (t.k === 'turn') {
+      var order = P.acts.animals ? ['animals'] : animals.length && P.acts.build ? ['build'] : ['cards', 'build', 'animals', 'sponsors', 'assoc'];
+      for (var i = 0; i < order.length; i++) { var a = q('[data-act="' + order[i] + '"].wht-lit'); if (a) return a; }
+      return null;
+    }
+    if (t.k === 'build' || t.k === 'freeBuild') {
+      if (!U.bld || !(P.chips || []).some(function (c) { return c.b === U.bld; })) {
+        var sizes = animals.map(function (id) { return C[id].std === false ? 9 : C[id].size; }).filter(function (z) { return z < 9; }).sort();
+        var chips = (P.chips || []).filter(function (c) { return /^enc/.test(c.b); });
+        var pick = null; sizes.some(function (z) { pick = chips.filter(function (c) { return c.size >= z; }).sort(function (x, y) { return x.size - y.size; })[0]; return !!pick; });
+        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || [])[0];
+        if (pick) return q('[data-chip="' + pick.b + '"]');
+      }
+      return hexLit;
+    }
+    if (t.k === 'animals') {
+      if (!U.card) { var best = null, bv = -1; Object.keys(P.hand).forEach(function (id) { var v = (C[id] && C[id].ap) || 0; if (v > bv) { bv = v; best = id; } }); if (best) return q('[data-hand="' + best + '"]'); var d = q('[data-disp].wht-lit'); if (d) return d; }
+      return hexLit;
+    }
+    if (t.k === 'cards') { var dd = q('[data-disp].wht-lit'); return q('[data-deck].wht-lit') || dd; }
+    if (t.k === 'keep') return q('.wht-tok.wht-prim');
+    return null;
   }
   function ghost(G, P, mine) {
     var g = root.querySelector('.wht-hand-ghost'); if (g) g.remove();
@@ -445,7 +463,11 @@ var WHT = (function () {
     root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '');
     // board: always your zoo (play.js may have drawn the rival's map into it during its turn)
     R.board.innerHTML = ''; R.board.appendChild(WHR.map(G, H, mine ? P : {}));
-    if (G.scn && G.scn.cover != null) R.board.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
+    if (G.scn && G.scn.cover != null) {   // a starter table: the board is smaller (the covered columns are not on the table yet)
+      R.board.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
+      var svg0 = R.board.querySelector('svg'), vb = svg0.getAttribute('viewBox').split(' ').map(Number); vb[2] = G.scn.cover * 40 + 24; svg0.setAttribute('viewBox', vb.join(' '));
+      R.boardwrap.style.setProperty('--ar', (vb[2] + 2 * 17) + ' / ' + (vb[3] + 2 * 17));
+    } else R.boardwrap.style.removeProperty('--ar');
     try { if (window.WHZ) WHZ.decorate(G); } catch (e) { }
     trayFill(G, P, mine);
     drawActs(G, P, H, mine, R.acts); drawHand(G, P, mine); drawDisp(G, P, mine); drawBreak(G); drawSeat(G, H, R.seat); drawScn(G); drawRival(G, P);
