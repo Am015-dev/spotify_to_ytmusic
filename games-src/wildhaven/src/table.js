@@ -529,7 +529,7 @@ var WHT = (function () {
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'keep') return P.kept && P.kept.length ? 'Tap Keep to start with these cards' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
-      if (DIET) { if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick an action card to play'; }
+      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick an action card to play'; }
       if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: bigger number, stronger action';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
@@ -540,7 +540,7 @@ var WHT = (function () {
       return 'Pick an action card to play';
     }
     if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Discard one card: tap it twice'; }
-    if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return 'Tap the lit spot again to build';
+    if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return k === 'animals' ? 'Tap the lit pen again to place it' : 'Tap the lit spot again to build';
     if (k === 'build' || k === 'freeBuild') {
       if (!U.bld) return 'Pick a pen: bigger pens hold bigger animals';
       return 'Tap a lit space to place it';
@@ -759,7 +759,7 @@ var WHT = (function () {
     var handNeeded = !!(Object.keys(P.hand).length || (t && t.k === 'keep') || P.selCard || (t && /^(drop|handLimit)$/.test(t.k) && mine));
     var stepNow = stepOf(G);
     var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
-    if (!showPile) peek = false;
+    if (!showPile || (P && P.xpick)) peek = false;
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
     if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
