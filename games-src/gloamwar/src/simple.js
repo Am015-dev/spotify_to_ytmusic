@@ -101,7 +101,7 @@ SIMPLE.label = function (o) {
     case 'dip': return ['Levy ' + NATIONS[m.n].n, (G.pol[m.n].s <= 1 ? 'it goes to war' : 'one step nearer war') + ', uses this die', null];
     case 'recruit': return ['Raise troops', 'new units in your cities, uses this die', null];
     case 'minion': case 'hero': return ['Call ' + CHARS[m.c].short, '+1 action die from now on, uses this die', m.to];
-    case 'card': return ['Play ' + CARD[m.c].n, CARD[m.c].text.split('. ')[0].slice(0, 60) + ', uses the card', null];
+    case 'card': return ['Play ' + CARD[m.c].n, CARD[m.c].text.split('. ')[0].slice(0, 60).replace(/\.+$/, '') + ', uses the card', null];
     case 'draw': return ['Draw a card', 'more options later, uses this die', null];
     case 'csep': return ['A hero sets out', 'to wake a nation, but leaves the relic', F.loc];
     case 'charmove': return ['Move your heroes', 'they lead armies, uses this die', null];
@@ -364,7 +364,7 @@ SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
   SIMPLE.why = '';
   if (G.win) { q = G.scn ? (G.win.side === me ? 'Chapter won!' : 'Chapter lost') : G.win.side === me ? 'Victory!' : 'Defeat'; sub = G.scn ? '' : 'The war is decided.'; }
-  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = 'Relic ' + t.w + ' of ' + t.n + ' steps · corruption ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; SIMPLE.why = 'Each turn: the relic, the dice, your moves, the rival\'s moves, then this check.'; }
+  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = (G.scn && window.CAMPX && G.scn.goal.k === 'walk' ? 'Steps ' + Math.min(G.scn.goal.n, CAMPX.walked(G)) + ' of ' + G.scn.goal.n : 'Relic ' + t.w + ' of ' + t.n + ' steps') + ' · corruption ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; SIMPLE.why = 'Each turn: the relic, the dice, your moves, the rival\'s moves, then this check.'; }
   else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its Watch dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><span class="sml">each die is one action this turn</span></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
   else if (P === 'round') { q = 'Battle'; sub = ''; }
   else if (P === 'hunt') { q = 'The Watch'; sub = ''; }

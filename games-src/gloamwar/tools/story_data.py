@@ -614,7 +614,7 @@ CH = {
     s="Nikon gave the fire back to the Furnace; it roared, and rain fell on Nyktos."),
 }
 
-ACT_TITLES = {1: ('The Cold Relic', 'The themes. A kitchen boy, a lamplighter and a box of candles.'),
+ACT_TITLES = {1: ('The Cold Relic', 'A kitchen boy, a lamplighter and a box of candles.'),
               2: ('The Golden Walls', 'Gold walls, bronze soldiers and a confession.'),
               3: ('The Grey Country', 'Beyond the frontier, the black gate and the Furnace.')}
 

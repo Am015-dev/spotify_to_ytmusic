@@ -114,7 +114,7 @@ function playEvents(evs, byAI) {
       case 'pol': said = said || NATIONS[e.n].n + ': ' + polText(G, e.n); wait = Math.max(wait, 600); break;
       case 'company': MV.flash(e.rid); break;
       case 'death': if (!(UI.mode === 'camp' && !UI.fast && window.CAMPAIGN && CAMPAIGN.cast && CAMPAIGN.cast[e.c])) toast(CHARS[e.c].short + ' falls', CHARS[e.c].side !== 'G');   // in a chapter the cast's fall bubble (story.js) tells it wait = Math.max(wait, 1000); break;
-      case 'char': toast(CHARS[e.c].short + ' joins the ' + (CHARS[e.c].side === 'G' ? 'Night Court' : 'Empire') + ': +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
+      case 'char': toast(CHARS[e.c].side === 'G' ? CHARS[e.c].short + ' joins the Night Court: +1 die' : CHARS[e.c].short + ' rises again as the Empire\'s champion: +1 die', CHARS[e.c].side === 'G'); MV.flash(e.rid); wait = Math.max(wait, 1100); break;
       case 'rider': MV.flash(e.to); said = said || 'A Lamp Wraith flies to ' + rn(e.to); wait = Math.max(wait, 450); break;
       case 'road': toast('The Relic reaches the Furnace Road', false); break;
       case 'roll': said = 'New dice rolled'; UI.rolled = true; wait = Math.max(wait, actionDice(e) + 500); break;
