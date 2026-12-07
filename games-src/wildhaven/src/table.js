@@ -113,7 +113,7 @@ var WHT = (function () {
 
   // ------------------------------------------------------------------ skeleton (built once)
   function skeleton() {
-    root = el('div', ''); root.id = 'wht'; root.setAttribute('aria-label', 'The table');
+    root = el('div', ''); root.id = 'wht'; root.hidden = true; root.setAttribute('aria-label', 'The table');
     var mk = function (k, cls, parent) { var e = el('div', 'wht-' + cls); R[k] = e; (parent || root).appendChild(e); return e; };
     mk('top', 'top');
     mk('deck', 'deck', R.top); mk('disp', 'disp', R.top); mk('brk', 'brk', R.top);

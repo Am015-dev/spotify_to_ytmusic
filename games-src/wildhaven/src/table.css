@@ -214,7 +214,7 @@ body.wh-tableon .gx-app {
 .wht-ph .wht-racts { justify-content: space-between; --cw: 66px; --ch: 80px; }
 .wht-ph.wht-v-zoo .wht-top, .wht-ph.wht-v-zoo .wht-rival { display: none; }
 .wht-ph.wht-v-disp .wht-boardwrap, .wht-ph.wht-v-disp .wht-rival, .wht-ph.wht-v-disp .wht-scn, .wht-ph.wht-v-disp .wht-acts { display: none; }
-.wht-ph.wht-v-disp .wht-mid { grid-template-rows: auto; }
+.wht-ph.wht-v-disp .wht-mid { grid-template-rows: auto; grid-template-areas: "seat"; }
 .wht-ph.wht-v-disp { grid-template-rows: minmax(0, 1fr) auto auto auto auto; }
 .wht-ph.wht-v-rival .wht-top, .wht-ph.wht-v-rival .wht-boardwrap, .wht-ph.wht-v-rival .wht-seat, .wht-ph.wht-v-rival .wht-scn, .wht-ph.wht-v-rival .wht-hand, .wht-ph.wht-v-rival .wht-tray { display: none; }
 .wht-ph.wht-v-rival .wht-mid { grid-template-areas: "rival"; grid-template-rows: auto; }
@@ -226,3 +226,15 @@ body.wh-tableon .gx-app {
 
 .wht-log { font-size: 15px; line-height: 1.4; padding-left: 20px; }
 .wht-long .wht-cpic { height: 50%; } .wht-long .wht-cname { top: 50%; }
+/* PC: printed text >= 14 px (TABLETOP-SPEC rule 13) */
+.wht-pc .wht-cname { font-size: 14px; line-height: 1.02; }
+.wht-pc .wht-ccost, .wht-pc .wht-cap, .wht-pc .wht-coin, .wht-pc .wht-xd, .wht-pc .wht-upmark { font-size: 14px; }
+.wht-pc .wht-ccost, .wht-pc .wht-cap { min-width: 25px; height: 25px; }
+.wht-pc .wht-rt { font-size: 14px; }
+.wht-pc .wht-grow, .wht-pc .wht-tr-cons::before, .wht-pc .wht-tr-rep::before, .wht-pc .wht-tile b, .wht-pc .wht-tok.wht-choicecard small { font-size: 14px; }
+.wht-pc .wht-an { font-size: 14px; }
+.wht-pc .wht-seat .wht-track { margin-top: 18px; }
+.wht-pc .wht-tr-cons::before, .wht-pc .wht-tr-rep::before { top: -20px; }
+.wht-pc .wht-cname { left: 2px; right: 2px; }
+/* phone: 13 px on cards so a fanned (rotated) card still measures >= 12 px */
+.wht-ph .wht-cname, .wht-ph .wht-ccost, .wht-ph .wht-cap, .wht-ph .wht-coin, .wht-ph .wht-an, .wht-ph .wht-grow, .wht-ph .wht-rt { font-size: 13px; }
