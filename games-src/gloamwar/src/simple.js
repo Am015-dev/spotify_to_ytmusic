@@ -61,22 +61,17 @@ SIMPLE.actOpts = function (ms) {
   if (G.scn && G.scn.calm && G.scn.side === s) { var cm = ms.filter(function (m) { var c = sCat(m); return !(m.t === 'die' && (c === 'attack' || c === 'march' || c === 'rally')); }); if (cm.length) ms = cm; }   // chapter 1 teaches only the Relic and the hunt: army and levy uses wait for chapter 2
   if (SIMPLE.dieF) { var fm = ms.filter(function (m) { return m.t === 'die' && G.dice[s][m.i] === SIMPLE.dieF; }); if (fm.length) ms = fm; else SIMPLE.dieF = null; }   // a tapped die: only its own uses
   ms.forEach(function (m) { var c = sCat(m); if (!c || c === 'skip') return; var v; try { v = scoreTop(G, s, m, 'hard'); } catch (e) { v = -9; } if (m.as) v -= 0.01; if (v > -0.5) v += SIMPLE.goalBonus(s, m); if (!best[c] || v > best[c].v) best[c] = { m: m, v: v, c: c }; });
-  var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });
+  var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });   // (score order only decides 'nothing useful'; the shown order is neutral, below)
   if (SIMPLE.dieF && (!list.length || list[0].v < -0.9)) { var sk0 = ms.filter(function (m) { return m.a === 'skip'; })[0]; return list.length ? list.slice(0, 3).concat(sk0 ? [{ m: sk0, v: -1, c: 'skip' }] : []).slice(0, 3) : [{ m: sk0 || ms[0], v: 0, c: 'skip' }]; }
   if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
-  var allow = SIMPLE.dieF ? { lantern: 1, attack: 1, march: 1, rally: 1, card: 1, heroes: 1 } : SIMPLE.cats(), first = SIMPLE.chap() <= 5 ? list.filter(function (o) { return allow[o.c] && o.v > -0.5; })[0] || list[0] : list[0], out = [first];
-  list = [first].concat(list.filter(function (o) { return o !== first; }));
-  list.slice(1).forEach(function (o) { if (out.length < 3 && allow[o.c] && o.v > -0.5 && o.c !== 'pass' && o.c !== 'lamp') out.push(o); });
-  if (sRisky(out[0])) {   // the lit move is never a walk the Watch finds more often than not: a safer choice is lit, the walk stays a choice
-    var safe = list.filter(function (o) { return !sRisky(o) && o.v > -0.5 && o.c !== 'pass' && o.c !== 'lamp' && (allow[o.c] || SIMPLE.dieF); })[0];
-    if (!safe) { var rs = ms.filter(function (m) { return m.a === 'skip' && (!SIMPLE.dieF || G.dice[s][m.i] === SIMPLE.dieF); })[0] || ms.filter(function (m) { return m.t === 'pass'; })[0]; if (rs) safe = { m: rs, v: 0, c: 'skip' }; }
-    if (safe) out = [safe].concat(out.filter(function (o) { return o !== safe; })).slice(0, 3);
-  }
-  var gk = G.scn && G.scn.side === s && G.scn.goal ? G.scn.goal.k : '';
-  if ((gk === 'walk' || gk === 'road' || gk === 'safe') && !(out[0].m.t === 'die' && out[0].m.a === 'cmove')) {   // a Lantern chapter: Walk is lit while the Watch finds it 50% or less
-    var wm = ms.filter(function (m) { return m.t === 'die' && m.a === 'cmove'; })[0], rk = 1; try { rk = riskOfMove(G); } catch (e) { }
-    if (wm && rk <= 0.5) { var wo = out.filter(function (o) { return sEq(o.m, wm) || o.m.t === 'die' && o.m.a === 'cmove'; })[0] || { m: wm, v: 0, c: 'lantern' }; out = [wo].concat(out.filter(function (o) { return o !== wo; })).slice(0, 3); }
-  }
+  // GUIDANCE IS NOT THE SOLUTION (challenge pass): every useful use is shown in the order of the dice in the tray (left to right), never by the AI's
+  // score, and nothing about the order says which one is best; the first is lit only because a button must be first.
+  var allow = SIMPLE.dieF ? { lantern: 1, attack: 1, march: 1, rally: 1, card: 1, heroes: 1 } : SIMPLE.cats();
+  var shown = list.filter(function (o) { return allow[o.c] && o.v > -3 && o.c !== 'pass' && o.c !== 'lamp'; });
+  if (!shown.length) shown = list.slice(0, 1);
+  var dieAt = function (o) { return o.m.t === 'die' ? o.m.i : 99; }, CAT_ORD = ['lantern', 'attack', 'march', 'rally', 'card', 'heroes', 'other'];
+  shown.sort(function (a, b) { return (dieAt(a) - dieAt(b)) || (CAT_ORD.indexOf(a.c) - CAT_ORD.indexOf(b.c)); });
+  var out = shown.slice(0, 3);
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
   return out;
 };
@@ -125,10 +120,14 @@ SIMPLE.label = function (o) {
   }
   return [k, '', null];
 };
-SIMPLE.pair = function (ms, aiM, alts) {   // the AI's pick first, then up to two other legal choices of a different kind
-  var out = [{ m: aiM }];
-  (alts || ms).forEach(function (m) { if (out.length < 3 && !out.some(function (o) { return sEq(o.m, m) || o.m.t === m.t && m.t !== 'hunt' && m.t !== 'absorb' && m.t !== 'retreat'; })) out.push({ m: m }); });
-  return out;
+SIMPLE.pair = function (ms, aiM, alts) {   // up to three legal choices of a different kind in the rules' own order (the AI's pick is one of them, never put first)
+  var out = [], dup = function (m) { return out.some(function (o) { return sEq(o.m, m) || o.m.t === m.t && m.t !== 'hunt' && m.t !== 'absorb' && m.t !== 'retreat'; }); };
+  (alts || ms).forEach(function (m) { if (out.length < 2 && !dup(m)) out.push({ m: m }); });
+  if (aiM && !out.some(function (o) { return sEq(o.m, aiM); })) { if (dup(aiM)) out = out.filter(function (o) { return o.m.t !== aiM.t; }); out.push({ m: aiM }); }
+  (alts || ms).forEach(function (m) { if (out.length < 3 && !dup(m)) out.push({ m: m }); });
+  var key = function (o) { return o.m.t === 'hunt' ? o.m.n : 0; };
+  if (out.every(function (o) { return o.m.t === 'hunt'; })) out.sort(function (a, b) { return key(a) - key(b); });
+  return out.length ? out : [{ m: aiM }];
 };
 SIMPLE.battleDec = function (ms) {
   var B = G.pend.d, st = B.stage, aiM = AI.move(G, 'hard'), noCard = { t: 'bcard', c: null };
@@ -143,10 +142,10 @@ SIMPLE.battleDec = function (ms) {
     var p0 = SIMPLE.bp(noCard), bc = null, bp = -1;
     cards.forEach(function (m) { var p = SIMPLE.bp(m); if (p > bp) { bp = p; bc = m; } });
     if (!bc || bp - p0 < 15) return { auto: noCard };
-    return { opts: [{ m: bc }, { m: noCard }], scene: 1 };
+    return { opts: [{ m: noCard }, { m: bc }], scene: 1 };
   }
   if (st === 'cont' || st === 'choose') return { opts: SIMPLE.pair(ms, aiM), scene: 1 };
-  if (st === 'retreat') { var alt = aiM.t === 'stand' ? ms.filter(function (m) { return m.t === 'walls'; })[0] || ms.filter(function (m) { return m.t === 'retreat'; })[0] : { t: 'stand' }; return alt ? { opts: [{ m: aiM }, { m: alt }], scene: 1 } : { auto: aiM }; }
+  if (st === 'retreat') { var alt = aiM.t === 'stand' ? ms.filter(function (m) { return m.t === 'walls'; })[0] || ms.filter(function (m) { return m.t === 'retreat'; })[0] : { t: 'stand' }; return alt ? { opts: [{ t: 'stand' }, alt, aiM].filter(function (m, i, a) { return a.findIndex(function (x) { return sEq(x, m); }) === i && ms.some(function (y) { return sEq(y, m); }); }).slice(0, 2).map(function (m) { return { m: m }; }), scene: 1 } : { auto: aiM }; }   // Stand first (the rules' default), never the AI's pick first
   return { auto: aiM };
 };
 SIMPLE.bp = function (m) { try { var r = ADV.sim(m, 16); return r ? r.p : -1; } catch (e) { return -1; } };
@@ -371,7 +370,7 @@ SIMPLE.dock = function () {
   else if (cur && cur.opts) {
     var o0 = cur.opts[0], L0 = SIMPLE.label(o0), k0 = o0.m.t === 'die' ? o0.m.a : o0.m.t;
     q = G.pend && G.pend.h === 'damage' ? 'The Watch found the relic' : G.phase === 'company' ? 'The relic' : G.phase === 'hunt' ? 'How hard do you hunt?' : 'Choose your move';
-    sub = cur.opts.length > 1 ? 'Best move is lit. Others are real choices.' : '';
+    sub = cur.opts.length > 1 ? 'Each choice has a cost. Read them.' : '';
     SIMPLE.why = S_WHY[k0] || '';
     btns = sBtn(o0, 0, true) + (cur.opts.length > 1 ? '<div class="ssec">' + cur.opts.slice(1).map(function (o, i) { return sBtn(o, i + 1, false); }).join('') + '</div>' : '');
   } else if (!human(sideToAct(G)) || UI.hold) { q = sideName(sideToAct(G)) + '’s move'; sub = UI.say || 'Thinking…'; btns = '<button type="button" class="sbtn pri" data-act="skip" data-primary="1"><b>Skip</b><span class="sml">play the rival’s moves fast</span></button>'; }
@@ -446,7 +445,7 @@ SIMPLE.scene = function () {
   else if (cur && cur.opts && cur.scene) {
     if (G.pend && G.pend.h === 'battle' && window.ADV && !cur._odds) {   // the lit battle choice is the one with the best odds (fewest losses on a tie)
       cur._odds = 1; cur.opts.forEach(function (o) { o._p = -1; o._l = 0; o._safe = o.m.t === 'cease'; if (['cont', 'stand', 'field', 'walls', 'bcard', 'retreat'].indexOf(o.m.t) >= 0) { try { var r = ADV.sim(o.m, 16); if (r) { o._sim = r; if (o.m.t === 'retreat') o._safe = r.lost < 0.5; else { o._p = r.p; o._l = r.lost || 0; } } } catch (e) { } } });
-      cur.opts.sort(function (a, b) { return (b._p - a._p) || (a._l - b._l); });
+      // the odds are shown on each button; the order stays the rules' own (the best-odds choice is not lit)
       var sf = cur.opts.filter(function (o) { return o._safe; })[0];   // a long shot (under 20%) is never lit over a way out that loses nothing
       if (sf && cur.opts[0]._p < 20 && cur.opts[0] !== sf) cur.opts = [sf].concat(cur.opts.filter(function (o) { return o !== sf; }));
     }

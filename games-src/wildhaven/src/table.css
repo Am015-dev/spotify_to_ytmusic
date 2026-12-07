@@ -355,3 +355,21 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wht-ph .wht-hand { --ch: 92px; --cw: 70px; }
 /* lit cards lie on top of the fan so a tap on them always lands */
 .wht-hand .wht-card.wht-lit { z-index: 3; } .wht-hand .wht-card.wht-pulse, .wht-hand .wht-card.wht-sel { z-index: 6; }
+
+/* ===== DIET (owner 7 Dec): only touchable pieces and printed board art. No turn mat, no seat marker, no counters, no plates.
+   The one sentence (.wht-line) sits where the mat was: >= 16 px, 4-10 words, tap = the rulebook page. ONE gold pulse. */
+#wht.wht-diet .wht-seatmark,#wht.wht-diet .wht-steps,#wht.wht-diet .wht-matmk,#wht.wht-diet .wht-scn,#wht.wht-diet .wht-mini,#wht.wht-diet .wht-hplab{display:none!important}
+#wht.wht-diet .wht-rival:not(.wht-big){display:none!important}
+#wht.wht-diet .wht-mat{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;min-height:0!important}
+#wht.wht-diet .wht-line{font-size:17px!important;line-height:1.25;font-weight:700;text-align:center;cursor:pointer;background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 8px!important;min-height:44px;display:flex;align-items:center;justify-content:center}
+#wht.wht-diet.wht-pc:not(.wht-displive) .wht-top{display:none!important}
+#wht.wht-diet [data-trk]{cursor:pointer}
+.wh-tvturn{font-weight:800;font-size:16px;margin:0 0 8px}.wh-tvnums{font-size:15px}
+.wh-tvhand{display:flex;flex-wrap:wrap;gap:6px}.wh-tvc{min-height:40px;padding:4px 10px;border-radius:10px;border:2px solid #c9a23a;background:#fff;color:#2b2414;font:inherit;font-size:15px}
+.wh-tvlog{margin:0;padding-left:18px;font-size:15px}.wh-rh.wh-rhon{background:#fff3c4;border-radius:6px;padding:2px 6px}
+#wht.wht-diet .wht-line{color:#fbf1d8!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#wht.wht-diet.wht-pc .wht-left{display:flex;flex-direction:column;justify-content:flex-end}
+#wht.wht-diet.wht-pc .wht-line{font-size:20px!important;padding:16px 10px!important}
+
+#wht .wht-cname{overflow:visible}
+.wht-ph .wht-hand .wht-cname,.wht-ph .wht-card .wht-cname{font-size:12px!important;letter-spacing:-.3px;overflow-wrap:anywhere;left:1px;right:1px}

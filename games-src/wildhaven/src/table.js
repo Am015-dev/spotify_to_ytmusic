@@ -16,6 +16,20 @@ var WHT = (function () {
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var SVGNS = 'http://www.w3.org/2000/svg';
   function sv(t, a) { var e = document.createElementNS(SVGNS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  var DIET = true;   // owner 7 Dec: only touchable pieces and printed board art on the table; everything else lives in Table view
+  var PAGE = { keep: 'Setup', turn: 'Your turn', animals: 'Animals', build: 'Build', freeBuild: 'Build', cards: 'Cards', take: 'Cards', snap: 'Cards', drop: 'Cards', handLimit: 'Break', assoc: 'Association', sponsors: 'Sponsors', okapi: 'Sponsors' };
+  function statusWin() {   // Table view: the ONE read-only status window
+    var G = WHP.game(); if (!G) return say('Start a game first, then look');
+    var H = WHP.seat(), t = top(G), p = G.pl[H], w = el('div', 'wh-sheet');
+    w.appendChild(el('p', 'wh-tvturn', (G.over ? 'Game over' : t && t.seat !== H ? who(G, t.seat) + "'s turn" : 'Your turn') + ' · Round ' + (Math.floor(G.turn / G.n) + 1) + (G.brkMax ? ' · Closing time track ' + G.brk + ' of ' + G.brkMax : '')));
+    if (G.scn && window.WH_SCEN) { try { var gl = WH_SCEN.goal(G, G.scn.id); if (gl) { w.appendChild(el('h3', '', 'Your goal')); w.appendChild(el('p', '', gl.text + ' (' + gl.progressText + ')')); } } catch (e) { } }
+    w.appendChild(el('p', 'wh-tvnums', 'Money ' + p.money + ' · Appeal ' + p.appeal + ' · Conservation ' + p.cons + ' · Reputation ' + p.rep + ' · X-tokens ' + p.x + ' · Helpers free ' + p.wFree + ' of ' + p.wTotal));
+    if (window.WHR) { w.appendChild(WHR.tracks(G, H, false)); w.appendChild(el('h3', '', 'Your hand (' + p.hand.length + ')')); var hh = el('div', 'wh-tvhand'); p.hand.forEach(function (c) { var b = el('button', 'wh-tvc', nm(c)); b.type = 'button'; b.setAttribute('data-zoom', c); hh.appendChild(b); }); w.appendChild(hh);
+      for (var s2 = 0; s2 < G.n; s2++) if (s2 !== H) { w.appendChild(el('h3', '', who(G, s2) + "'s zoo")); w.appendChild(el('p', '', 'Money ' + G.pl[s2].money + ' · Appeal ' + G.pl[s2].appeal + ' · Conservation ' + G.pl[s2].cons + ' · Cards in hand ' + G.pl[s2].hand.length)); var om = el('div', 'wh-oppmap'); om.appendChild(WHR.map(G, s2, {})); w.appendChild(om); }
+      w.appendChild(el('h3', '', 'Display')); w.appendChild(WHR.disp(G, {})); }
+    w.appendChild(el('h3', '', 'Last moves')); var ul = el('ul', 'wh-tvlog'); G.log.slice(-8).forEach(function (e) { ul.appendChild(el('li', '', WHR.logLine(G, e))); }); w.appendChild(ul);
+    WHP.openWin('Table view', w);
+  }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function motion() { return !(window.WHART && WHART.motion && !WHART.motion()) && !window.WH_TURBO; }
   function narrow() { return innerWidth < 720 || (innerWidth < 1000 && innerHeight > innerWidth); }
@@ -169,12 +183,12 @@ var WHT = (function () {
     var mk = function (id, label, path) { var b = el('button', 'gx-ibtn wht-ibtn'); b.id = id; b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'; return b; };
     var menu = $('#menubtn'), rules = $('#rulesbtn');
     var tv = mk('whtview', 'Table view', 'M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4'), un = mk('whtundo', 'Undo (hold: replay the last move)', 'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3');
-    tv.onclick = function () { cycleView(); };
+    tv.onclick = function () { if (DIET) statusWin(); else cycleView(); };
     var held = false, ht = null;
     un.addEventListener('pointerdown', function () { held = false; clearTimeout(ht); ht = setTimeout(function () { held = true; replay(); }, 550); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { un.addEventListener(ev, function () { clearTimeout(ht); }); });
     un.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    un.onclick = function () { if (held) { held = false; return; } var P = WHP.plan(); if (P && P.undoFn) { sfx('slide'); P.undoFn(); } else shake(un); };
+    un.onclick = function () { if (held) { held = false; return; } var P = WHP.plan(); if (P && P.undoFn) { sfx('slide'); P.undoFn(); } else { shake(un); say(WHP.state().ai ? 'Wait for your turn, then undo' : 'Nothing to undo: hold it to replay'); } };
     var sp = bar.querySelector('.gx-sp'); bar.insertBefore(menu, sp.nextSibling); bar.insertBefore(rules, menu.nextSibling); bar.insertBefore(tv, rules.nextSibling); bar.insertBefore(un, tv.nextSibling);
   }
   function cycleView() {
@@ -200,6 +214,8 @@ var WHT = (function () {
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
+    if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
+    if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-tok]'))) { stop(); var f = TOK[+x.getAttribute('data-tok')]; if (f) { sfx('knock'); f(); } return; }
     if ((x = t.closest('[data-deck]'))) { stop(); if (DECK) { sfx('slide'); DECK(); } else shake(x); return; }
@@ -340,18 +356,18 @@ var WHT = (function () {
     var plate = el('div', 'wht-plate wht-mk' + seat + 'b'); plate.setAttribute('data-k', 'plate-' + seat);
     plate.appendChild(el('i', 'wht-seatmk wht-mk' + seat)); plate.appendChild(el('b', '', me ? 'Your zoo' : who(G, seat) + "'s zoo"));
     if (top(G) && top(G).seat === seat && !G.over) plate.classList.add('wht-cur');
-    parts.top.appendChild(plate);
-    parts.top.appendChild(strack(G, seat, 'appeal', num));
-    parts.bot.appendChild(coins(p.money, 'coins-' + seat, !num));
-    if (feat(G, 'conservation') || p.cons > 0 || !G.scn) parts.bot.appendChild(strack(G, seat, 'cons', num));
-    if (feat(G, 'assoc') || p.rep > 1) parts.bot.appendChild(repShield(G, seat, num));
-    if (me && (p.x > 0 || feat(G, 'upgrades'))) {
+    if (!DIET) parts.top.appendChild(plate);
+    var tA = strack(G, seat, 'appeal', num); tA.setAttribute('data-trk', '1'); parts.top.appendChild(tA);
+    if (!DIET) parts.bot.appendChild(coins(p.money, 'coins-' + seat, !num));
+    if (feat(G, 'conservation') || p.cons > 0 || !G.scn) { var tC = strack(G, seat, 'cons', num); tC.setAttribute('data-trk', '1'); parts.bot.appendChild(tC); }
+    if (!DIET && (feat(G, 'assoc') || p.rep > 1)) parts.bot.appendChild(repShield(G, seat, num));
+    if (me && (DIET ? !!(P && P.xstep) : (p.x > 0 || feat(G, 'upgrades')))) {
       var xt = el('div', 'wht-xtray'); xt.setAttribute('aria-label', p.x + ' X-tokens');
       var xl = P && P.xstep;
       for (var i = 0; i < Math.max(1, p.x); i++) { var d = el('i', 'wht-xd' + (i < p.x ? ' wht-xon' : '')); if (i < p.x) { d.textContent = 'X'; d.setAttribute('data-k', 'x-' + seat + '-' + i); if (xl) { d.setAttribute('data-xd', i); d.classList.add('wht-lit'); if (i < (WHP.ui().x || 0)) d.classList.add('wht-xused'); } } xt.appendChild(d); }
       parts.bot.appendChild(xt);
     }
-    if (me && feat(G, 'assoc')) {
+    if (!DIET && me && feat(G, 'assoc')) {
       var wk = el('div', 'wht-workers'); wk.setAttribute('aria-label', p.wFree + ' of ' + p.wTotal + ' helpers free');
       for (var j = 0; j < p.wTotal; j++) { var w = el('i', 'wht-meeple' + (j >= p.wFree ? ' wht-used' : '')); w.setAttribute('data-k', 'mp-' + seat + '-' + j); wk.appendChild(w); }
       parts.bot.appendChild(wk);
@@ -480,8 +496,7 @@ var WHT = (function () {
   function fit(s) {   // 4-9 plain words
     s = String(s || '').replace(/\s*\([^)]*\)/g, '').replace(/[.!]+$/, '').trim(); var w = s.split(/\s+/).filter(Boolean);
     if (w.length > 9) w = w.slice(0, 9);
-    var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); }
-    while (w.length && w.length < 4) w.push(pads[pi++ % 3]);
+    if (!DIET) { var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); } while (w.length && w.length < 4) w.push(pads[pi++ % 3]); }
     return w.join(' ');
   }
   function suggest(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
@@ -508,6 +523,7 @@ var WHT = (function () {
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'keep') return P.kept && P.kept.length ? 'Tap Keep to start with these cards' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
+      if (DIET) return 'Your turn: pick an action card to play';
       if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: bigger number, stronger action';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
@@ -571,8 +587,10 @@ var WHT = (function () {
       spons: G.pl.map(function (p) { return (p.spons || p.played || []).length; }), act: last && last.act, actSeat: last && last.actSeat };
   }
   // gold ring on every changed thing for 2 s (data-k of the piece); the log feeds the FOLLOW-CHECK test
+  var ringQ = null, RPRI = ['build', 'animal', 'slots', 'display', 'hand', 'appeal', 'cons', 'x', 'break', 'money', 'rep'];
   function ringOn(e, why) {
     if (!e) return;
+    if (ringQ) { ringQ.push([e, why]); return; }
     e.classList.remove('wht-gold'); if (e instanceof SVGElement) e.getBoundingClientRect(); else void e.offsetWidth; e.classList.add('wht-gold');
     rings.push({ why: why, k: e.getAttribute('data-k') || e.getAttribute('data-bld') || e.className.baseVal || e.className, at: Date.now() });
     if (rings.length > 400) rings.splice(0, rings.length - 400);
@@ -582,6 +600,7 @@ var WHT = (function () {
   function physical(G, old, force) {
     var s = snapG(G), b = force || (last && last.G === G ? last : null);
     var H = WHP.seat(), fresh = false, actor = null, said = null, changed = [];
+    if (DIET) ringQ = [];
     if (b && b.turn <= s.turn + 1) {
       G.pl.forEach(function (p, seat) {
         var q = function (k) { return root.querySelector('[data-k="' + k + '"]'); };
@@ -616,6 +635,9 @@ var WHT = (function () {
       if (!said && fresh && actor != null) said = who(G, s.actSeat) + ' played the ' + ACT[G.pl[s.actSeat].slots[0]] + ' card';
       if (said) { setNews(said, 3000); if (actor != null && actor !== H) rivalSaid = said; }
     }
+    if (ringQ) { var q0 = ringQ; ringQ = null; var vis0 = function (e) { var r = e.getBoundingClientRect && e.getBoundingClientRect(); return r && r.width > 2 && r.height > 2; };
+      q0 = q0.filter(function (x) { return vis0(x[0]); }).sort(function (a, b) { return RPRI.indexOf(a[1]) - RPRI.indexOf(b[1]); });
+      if (q0.length) ringOn(q0[0][0], q0[0][1]); }   // diet: ONE soft gold pulse on the most important change
     if (!fresh && last) { s.act = last.act; s.actSeat = last.actSeat; }
     s.fresh = fresh; last = s; lastChanged = changed;
   }
@@ -711,7 +733,7 @@ var WHT = (function () {
     if (!ph && view === 'disp') view = 'zoo';
     if (G.n < 2 && view === 'rival') view = 'zoo';
     if (document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
-    root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
+    root.className = (DIET ? 'wht-diet ' : '') + (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
     // place the boards: the acting one in the middle, the other across the table (PC: left column)
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
     if (big.parentNode !== R.center) R.center.appendChild(big);
@@ -732,14 +754,14 @@ var WHT = (function () {
     if (!showPile) peek = false;
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
-    if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
+    if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
     if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
     root.classList.toggle('wht-trayon', !R.tray.hidden && !handNeeded);
     root.classList.toggle('wht-trayhand', !R.tray.hidden && handNeeded);
     root.classList.toggle('wht-handon', handNeeded);
     root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
-    root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
+    root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-displive', !!(mine && (Object.keys(P.disp).length || deckNow || (t && /^(take|snap|cards)$/.test(t.k))))); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
     // the maps last: they size themselves to their box
@@ -779,7 +801,7 @@ var WHT = (function () {
     G.log.slice(-60).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what; } if (t) w.appendChild(el('li', '', t)); });
     WHP.openWin('Game log', w);
   }
-  return { on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; },
+  return { statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; },
     setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; },
     step: function () { var G = WHP.game(); return G ? stepOf(G) : ''; }, caption: function () { return R.line ? R.line.textContent : ''; }, rings: function () { return rings; }, changed: function () { return lastChanged; }, replay: replay };
 })();
