@@ -47,7 +47,8 @@ const SIG = () => JSON.stringify([G && G.log.length, G && G.phase, G && G.turn, 
     const dead = [];
     for (const g of s.groups) {
       ({ p, ctx } = await open(sz, id)); await p.evaluate(SCAN, TOUCH);
-      const r = await p.evaluate(({ k, name, nth, SIGs }) => { const sig = eval(SIGs); const t = [...document.querySelectorAll('[data-aud]')].filter(e => e.getAttribute('data-aname') === name)[nth]; if (!t) return { gone: 1 }; const q = t.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y); return { x, y, cover: !(hit && (t === hit || t.contains(hit))), before: sig() }; }, { k: g.k, name: g.name, nth: s.groups.filter(h => h.name === g.name).indexOf(g), SIGs: '(' + SIG.toString() + ')' });
+      const r = await p.evaluate(({ k, name, TOUCH, nth, SIGs }) => { const sig = eval(SIGs); const nmOf = t => (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (t.getAttribute('aria-label') ? ' (' + t.getAttribute('aria-label').slice(0, 26) + ')' : '');   /* the table repaints: find the object again by name, not by a tag */
+        const t = [...document.querySelectorAll(TOUCH)].filter(e => !e.closest('#map') && e.getBoundingClientRect().width > 1 && nmOf(e) === name)[nth]; if (!t) return { gone: 1 }; const q = t.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y); return { x, y, cover: !(hit && (t === hit || t.contains(hit))), before: sig() }; }, { k: g.k, name: g.name, TOUCH, nth: s.groups.filter(h => h.name === g.name).indexOf(g), SIGs: '(' + SIG.toString() + ')' });
       if (r.gone) { dead.push(g.name + ' (not found on reload)'); await ctx.close(); continue; }
       if (sz.w < 700) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y);
       await p.waitForTimeout(900); const after = await p.evaluate('(' + SIG.toString() + ')()');

@@ -501,7 +501,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   if (G.win || !(T2.myTurn() || P === 'roll')) return '';   // the rival's turn: nothing at the table edge
   var actNow = T2.myTurn() && G.phase === 'act' && !G.pend && !P, ms = actNow ? validMoves(G) : [], roll = P === 'roll';
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
-    if (used[i] || !T2.faceInPlay(f)) return '';   // spent dice and dice this chapter does not use leave the tray
+    if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
     var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (T2.lampI === i ? ' up' : '') + (bestT === 'die' + i ? ' pulse' : '') + (T2.lamp && T2.lampI < 0 ? ' tgt' : '');
     return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? '' : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
@@ -555,11 +555,18 @@ T2.paint = function () {
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
   document.getElementById('t2tray').innerHTML = T2.trayHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
-  T2.board(); T2.battle(); T2.wireDom(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
+  T2.board(); T2.battle(); T2.wireDom(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
   if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); }, 1300); }
 };
-T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };   // INDICATOR-DIET: no edge arrows (the board always shows the whole map)
+T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
+T2.seeTarget = function () {   // the ONE lit thing is always on the visible board: if it sits outside the view, the camera glides to it (no edge arrows)
+  var bt = T2.bestTarget || ''; if (!T2.myTurn() || !bt) return;
+  var el = bt === 'relic' ? document.getElementById('company') : bt.indexOf('r:') === 0 ? document.getElementById('rg-' + bt.slice(2)) : null, b = document.getElementById('board'); if (!el || !b) return;
+  var q = el.getBoundingClientRect(), bb = b.getBoundingClientRect(); if (!q.width) return;
+  var cx = q.left + q.width / 2, cy = q.top + q.height / 2, m = 30; if (cx > bb.left + m && cx < bb.right - m && cy > bb.top + m + 20 && cy < bb.bottom - m) return;
+  MV.tx += (bb.left + bb.width / 2) - cx; MV.ty += (bb.top + bb.height / 2) - cy; MV.apply();
+};   // INDICATOR-DIET: no edge arrows (the board always shows the whole map)
 T2.edgesOld = function () {   // a ring or the pulsing place outside the board view: a gold arrow token at the board's edge points to it (tap: look there)
   var b = document.getElementById('board'); if (!b) return; var E = document.getElementById('t2edge'); if (!E) { E = document.createElement('div'); E.id = 't2edge'; E.setAttribute('data-tbl', 'edge'); b.appendChild(E); }
   var bq = b.getBoundingClientRect(), now = Date.now(), want = {}, h = '';
