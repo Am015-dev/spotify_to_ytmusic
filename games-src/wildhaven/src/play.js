@@ -7,6 +7,7 @@ var WHP = (function () {
   var el = function (t, c, x) { return WHR.el(t, c, x); };
   var turbo = function () { return !!window.WH_TURBO; };
   var quiet = function () { return !WHART.motion(); };
+  var table = function () { return !!(window.WHT && WHT.on()); };   // tabletop mode: no toasts, banners, pops or ceremony cards (src/table.js)
   function speed() { try { return localStorage.getItem('wh-speed') || 'normal'; } catch (e) { return 'normal'; } }
   function sfx(n) { try { if (window.WHSFX) WHSFX.play(n); } catch (e) { } }
   function top() { return G && G.pend[G.pend.length - 1]; }
@@ -268,7 +269,7 @@ var WHP = (function () {
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
     if (!P.primary && L.length === 1 && used.indexOf(L[0]) < 0) { var only = L[0]; P.primary = { label: WHR.describe(G, only), fn: function () { act(only); } }; P.alt = []; }
-    if (P.undoFn && (opts.lesson || (P.chips ? P.chips.length : 0) + Math.min(P.choices.length, 6) + Object.keys(P.hand).length + Object.keys(P.disp).length + (P.primary ? 1 : 0) + P.alt.length >= 6)) P.undoFn = null;   // Back only where it fits the 6-control budget (never in lessons)
+    if (P.undoFn && !table() && (opts.lesson || (P.chips ? P.chips.length : 0) + Math.min(P.choices.length, 6) + Object.keys(P.hand).length + Object.keys(P.disp).length + (P.primary ? 1 : 0) + P.alt.length >= 6)) P.undoFn = null;   // Back only where it fits the 6-control budget (never in lessons)
     if (P.primary && U.mv) P.preview = previewLines(U.mv);
     else if (P.primary && k === 'turn' && U.act) P.preview = '';
     return P;
@@ -391,6 +392,7 @@ var WHP = (function () {
   // phone map: fill the map box (zoomed so the hexes fill its height), centred on what to tap; drag to pan, button for the whole map
   var mapPan = { key: '', x: null };
   function fitMap() {
+    if (table()) return;
     var M = $('#wh-map'), s = M && M.querySelector('svg.wh-mapsvg'); if (!s) return;
     var f = (s.getAttribute('data-vb') || s.getAttribute('viewBox')).split(' ').map(Number); s.setAttribute('data-vb', f.join(' '));
     var r = s.getBoundingClientRect(), whole = !narrow() || U.mapWhole || !r.width || !r.height;
@@ -477,6 +479,7 @@ var WHP = (function () {
   function beat() {   // my turn is over: show what it brought, and the rival waits until the beat has played
     if (!turnB || !window.WHD) return;
     var t = top(); if (!G.over && t && t.seat === H && t.k !== 'turn') return;
+    if (table()) { turnB = null; if (!quiet() && !turbo()) aiPause = Math.max(aiPause, Date.now() + 900); return; }
     var ms = WHD.settle(G, turnB); turnB = null;
     if (ms && !quiet() && !turbo()) aiPause = Math.max(aiPause, Date.now() + ms);
   }
@@ -486,7 +489,7 @@ var WHP = (function () {
     if (b0 && (G.breaks || 0) > b0.n && !brkPend) brkPend = b0;
     if (!brkPend || G.pend.some(function (e) { return /^(break|handLimit|breakReset|income)$/.test(e.k); })) return;
     b0 = brkPend; brkPend = null;
-    if (quiet()) return;
+    if (quiet() || table()) return;
     ceremony(b0);
   }
   // Closing time: the high point of the loop. Gates close, each resident is lit as its visitors pay, income and appeal count up,
@@ -557,12 +560,14 @@ var WHP = (function () {
     save();
     render();
     var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
+    if (table() && !turbo() && !skipAI) { timer = setTimeout(aiWait.go, WHT.aiDelay()); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 1200);
     else if (sp === 'normal') timer = setTimeout(aiWait.go, 3200);
   }
   function showBanner(w) {
+    if (table()) return;
     var b = $('#wh-banner'); b.innerHTML = '';
     if (w.seat !== H) b.appendChild(el('small', 'wh-bkick', w.who + "'s zoo"));
     if (w.plain) { b.hidden = true; return; }   // told once, on the rival's map (render)
@@ -571,7 +576,7 @@ var WHP = (function () {
   }
   function hideBanner() { var b = $('#wh-banner'); if (b) b.hidden = true; }
   function pops(a, b) {
-    if (quiet()) return;
+    if (quiet() || table()) return;
     var host = $('#wh-pop');
     STATS.forEach(function (k, i) {
       var d = b[k] - a[k]; if (!d) return;
@@ -584,6 +589,7 @@ var WHP = (function () {
   }
   var toastT = null;
   function toast(msg) {
+    if (table()) return;
     var t = $('#wh-toast'); if (!t) { t = el('div'); t.id = 'wh-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, Math.max(1600, Math.min(5000, msg.length * 55)));
   }
@@ -858,6 +864,6 @@ var WHP = (function () {
     newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
-    game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
+    sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();

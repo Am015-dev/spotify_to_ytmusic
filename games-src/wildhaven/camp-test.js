@@ -44,7 +44,8 @@ ids.forEach(id => {
   f.forEach(x => { const o = FEAT_ORDER.indexOf(x); ok(o >= 0, 'known feature ' + x); });
   seen = f;
 });
-ok(SC.feats('s01').join() === 'animals,build' && SC.feats('s03').join() === 'animals,build', 'scenarios 1-3 use only Animals and Build');
+ok(SC.feats('s01').join() === 'animals,build,cards' && SC.feats('s05').join() === 'animals,build,cards', 'starter tables s01-s05: 3 action cards (Animals, Build, Cards)');
+{ const g = SC.start('s01', {}, {}); ok(g.scn.cover === 6, 'starter table s01 covers map columns 6+'); }
 ok(SC.feats('s04').includes('cards') && !SC.feats('s05').includes('assoc'), 'cards arrive at s04, association later');
 ok(SC.feats('s45').length === FEAT_ORDER.length, 'every feature unlocked at the end');
 DATA.feats.forEach(f => ok(SC.feats(f.at).includes(f.id) && (!ids[ids.indexOf(f.at) - 1] || !SC.feats(ids[ids.indexOf(f.at) - 1]).includes(f.id)), 'feature ' + f.id + ' first appears at ' + f.at));
@@ -53,7 +54,7 @@ DATA.feats.forEach(f => ok(SC.feats(f.at).includes(f.id) && (!ids[ids.indexOf(f.
   const G = SC.start('s01', {}, {});
   while (G.pend[G.pend.length - 1].k === 'keep') WH.apply(G, WH.legal(G)[0]);
   const raw = WH.legal(G), f = SC.filter(G, raw);
-  ok(raw.length > f.length && f.length > 0 && f.every(m => m.a === 'animals' || m.a === 'build'), 'filter keeps only Animals and Build in s01');
+  ok(raw.length > f.length && f.length > 0 && f.every(m => m.a === 'animals' || m.a === 'build' || m.a === 'cards'), 'filter keeps only Animals, Build and Cards in s01');
 }
 
 // ---- setup: legal for every scenario, with no perks, all perks, both choice branches, easier mode

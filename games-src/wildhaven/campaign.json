@@ -142,7 +142,7 @@
   {
    "id": "cards",
    "label": "Cards",
-   "at": "s04"
+   "at": "s01"
   },
   {
    "id": "assoc",
@@ -545,7 +545,8 @@
    "boss": false,
    "feat": [
     "animals",
-    "build"
+    "build",
+    "cards"
    ],
    "intro": [
     {
@@ -589,7 +590,8 @@
       "maxCost": 8,
       "maxSize": 2
      }
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": {
@@ -752,7 +754,8 @@
       "maxCost": 6,
       "maxSize": 2
      }
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": {
@@ -916,7 +919,8 @@
       "maxCost": 7,
       "maxSize": 3
      }
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": null,
@@ -1025,7 +1029,6 @@
    "act": 1,
    "title": "Cards in the Mail",
    "boss": false,
-   "feat": "cards",
    "intro": [
     {
      "who": "guide",
@@ -1065,7 +1068,8 @@
      "animals",
      "build",
      "cards"
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": null,
@@ -1225,7 +1229,8 @@
     ],
     "pre": [
      "enc3"
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": {
@@ -1690,7 +1695,7 @@
     "rb": {
      "money": 4
     },
-    "edge": 0
+    "edge": -2
    },
    "ifs": [],
    "twist": {

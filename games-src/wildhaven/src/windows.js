@@ -213,12 +213,19 @@ var WHW = (function () {
         ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
         S.appendChild(GX.row('Game', [nw, ls, tt]));
       },
+      table: function (S) {   // tabletop: everything that is not on the table lives in a window from here
+        if (!(window.WHT && WHT.on())) return;
+        var b = function (lab, fn) { var x = el('button', 'gx-sb', lab); x.type = 'button'; x.onclick = function () { closeAll(); setTimeout(function () { try { fn(); } catch (e) { } }, 60); }; return x; };
+        S.appendChild(GX.row('Windows', [b('Scores', function () { WHP.sheetWin(); }), b('Scenario card', function () { WHT.scnWin(); }), b('Game log', function () { WHT.logWin(); }), b('Words', function () { var g = document.querySelector('#glossbtn'); if (g) g.click(); })]));
+        if (window.WHJ && WHJ.open) S.appendChild(GX.row('Journey', [b('Journey map', function () { WHJ.open(); })]));
+      },
       sound: function (S) {
         var on = !(window.WHSFX && WHSFX.muted && WHSFX.muted());
         S.appendChild(GX.row('Game sound', GX.onoff(on, function (v) { if (window.WHSFX) WHSFX.mute(!v); }, 'Game sound'), 'Card, build and turn sounds'));
       },
       speed: function (S) {
         var cur = speedGet();
+        if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur === 'tap' ? 'normal' : cur, function (v) { speedSet(v); }, 'Rival move speed'), 'How fast the rival moves its pieces')); return; }
         S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
