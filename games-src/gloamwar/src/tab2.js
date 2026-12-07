@@ -247,7 +247,8 @@ T2.rimHtml = function () {
   var lim = G.scn && G.scn.lim ? G.scn.lim : Math.max(8, G.turn + 2), tt = '';
   for (i = 1; i <= lim; i++) tt += '<i class="' + (i < G.turn ? 'past' : '') + (i === G.turn ? ' now' : '') + '">' + (i === G.turn ? '<b class="tmark"></b>' : '') + '</i>';
   var act = sideToAct(G), seat = '<span class="t2seat ' + (act === 'D' ? 'd' : 'g') + (T2.myTurn() ? ' mine' : '') + ((T2.tg && T2.tg.seat) ? ' tgt' + (bestT === 'seat' ? ' pulse' : '') : '') + '" id="t2seat" role="img" aria-label="' + (act === me ? 'Your seat acts' : 'The rival acts') + '">' + ico(act === 'D' ? 'crown' : 'eye', '#f6ead0', 16) + '</span>';
-  var rs = me === 'D' ? 'G' : 'D', rd = (G.dice[rs] || []).map(function (f, k) { return T2.dieHtml(f, 'r' + (G.used[rs][k] ? ' used' : ''), '', 14); }).join('');
+  var rs = me === 'D' ? 'G' : 'D', ru = (G.used[rs] || []).map(Boolean), pu = T2.prevRU && T2.prevRU.t === G.turn ? T2.prevRU.u : ru; T2.prevRU = { t: G.turn, u: ru };
+  var rd = (G.dice[rs] || []).map(function (f, k) { var just = ru[k] && !pu[k] && T2.fx(); if (just) T2.sfx('clack'); return T2.dieHtml(f, 'r' + (ru[k] ? ' used' : '') + (just ? ' just' : ''), '', 14); }).join('');
   var nat = '';
   if (T2.has('nations')) {
     NAT_ORDER.forEach(function (n) { if (natSide(n) !== me) return; var P = G.pol[n], tg = T2.tg && T2.tg.nat[n], cells = '';
@@ -376,7 +377,7 @@ T2.board = function () {
   var poly = function (rid) { var r = REG[rid]; return r && r.poly ? 'M' + r.poly.map(function (q) { return q[0] + ',' + q[1]; }).join('L') + 'Z' : ''; };
   if (T2.small() && !G.win) { var on = T2.inPlay(); REGIONS.forEach(function (r) { if (!on[r.id]) h += '<path class="t2veil" d="' + poly(r.id) + '"/>'; }); }
   if (tg.home) h += '<path class="t2g home" d="' + poly(tg.home) + '"/>';
-  Object.keys(tg.r).forEach(function (rid) { var k = tg.r[rid].some(function (x) { return x.kind === 'atk'; }) ? 'atk' : tg.r[rid].some(function (x) { return x.kind === 'from'; }) ? 'from' : 'go'; h += '<path class="t2g ' + k + (rid === bestR ? ' pulse' : '') + '" d="' + poly(rid) + '"/>'; });
+  Object.keys(tg.r).forEach(function (rid) { var k = tg.r[rid].some(function (x) { return x.kind === 'atk'; }) ? 'atk' : tg.r[rid].some(function (x) { return x.kind === 'from'; }) ? 'from' : 'go'; h += '<path class="t2g ' + k + (rid === bestR ? ' pulse' : '') + '" data-tap="r:' + rid + '" pointer-events="all" d="' + poly(rid) + '"/>'; });
   if (L._h !== h) { L._h = h; L.innerHTML = h; }
   var co = document.getElementById('company'); if (co) { co.classList.toggle('t2tgt', !!tg.relic); co.classList.toggle('t2pulse', T2.bestTarget === 'relic'); }
   document.body.classList.toggle('t2pick', Object.keys(tg.r).length > 0);
@@ -465,7 +466,8 @@ T2.dieZoom = function (i, side) {
 T2.wireDom = function () {
   var tray = document.getElementById('t2tray'), rim = document.getElementById('t2rim'), bt = document.getElementById('t2bt');
   var lp = function (el, fn) { var t = null; el.addEventListener('pointerdown', function () { t = setTimeout(function () { t = 'done'; fn(); }, 520); }); el.addEventListener('pointerup', function (e) { if (t === 'done') { e.preventDefault(); e.stopPropagation(); el._lp = Date.now(); } else clearTimeout(t); t = null; }); el.addEventListener('pointerleave', function () { if (t !== 'done') clearTimeout(t); t = null; }); };
-  var tap = function (el, fn) { el.onclick = function (e) { if (el._lp && Date.now() - el._lp < 400) return; e.stopPropagation(); fn(e); }; el.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(ev); } }; };
+  var tap = function (el, fn) { var go = function (e) { if (el._lp && Date.now() - el._lp < 400) return; if (el._t && Date.now() - el._t < 450) return; el._t = Date.now(); e.stopPropagation(); fn(e); };
+    el.onclick = go; if (el.closest('#t2bt')) { el.addEventListener('pointerdown', function (e) { el._pd = [e.clientX, e.clientY]; }); el.addEventListener('pointerup', function (e) { var d = el._pd; if (d && Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) < 12) go(e); }); } el.onkeydown = function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(ev); } }; };
   tray.querySelectorAll('.t2d[data-i]').forEach(function (d) { var i = +d.getAttribute('data-i'); tap(d, function () { T2.pickDie(i); }); lp(d, function () { T2.dieZoom(i, T2.me()); }); });
   tray.querySelectorAll('[data-lf]').forEach(function (d) { tap(d, function () { var m = validMoves(G).filter(function (x) { return x.t === 'lamp' && x.i === T2.lampI && x.f === d.getAttribute('data-lf'); })[0]; if (m) T2.play(m); }); });
   tray.querySelectorAll('[data-lamp]').forEach(function (d) { tap(d, function () { if (!SIMPLE.lampsOn(T2.myTurn())) { T2.shake(d); return; } T2.lamp = !T2.lamp; T2.lampI = -1; T2.sel = -1; T2.sfx('lift'); render(); }); });
@@ -499,7 +501,7 @@ T2.wire = function () {
     if (T2.myTurn() && Object.keys((T2.tg || { r: {} }).r).length) { T2.sfx('knock'); }
     return mt(kind, rid, extra, ev, under);
   };
-  window.addEventListener('resize', function () { if (T2.active()) setTimeout(function () { T2.battle(); }, 60); });
+  window.addEventListener('resize', function () { if (T2.active()) setTimeout(function () { var el = document.getElementById('t2bt'), B = G && G.pend && G.pend.h === 'battle' ? G.pend.d : null, R = SIMPLE.roundNow ? SIMPLE.roundNow() : null, to = B ? B.to : R ? R.to : null; if (el && to) T2.place(el, to); }, 60); });
 };
 // ---------------------------------------------------------------- wiring into the old layers: they keep the rules flow, lose their overlays
 (function () {
