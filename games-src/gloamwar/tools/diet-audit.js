@@ -40,8 +40,8 @@ const SIG = () => JSON.stringify([G && G.log.length, G && G.phase, G && G.turn, 
   [...document.querySelectorAll('[role=dialog],#setd,.gx-drawer,.gxh-rules,.gxc-screen,.book,#bookw,.scr.on')].filter(e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden').length, document.body.className.replace(/\bt2pick\b/, '')]);
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.EXE || '/opt/pw-browsers/chromium' }); let fails = 0; const rows = [];
-  const open = async (sz, id) => { const ctx = await b.newContext({ viewport: { width: sz.w, height: sz.h }, hasTouch: sz.w < 700, isMobile: sz.w < 700 }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto(BASE + '?scn=' + id + '&fx=1'); await p.waitForTimeout(2800); await p.evaluate(() => { if (window.T2) T2.zoomClose(); }); await p.waitForTimeout(300); return { p, ctx, errs }; };
+  const open = async (sz, id) => { const ctx = await b.newContext({ viewport: { width: sz.w, height: sz.h }, hasTouch: sz.w < 700, isMobile: sz.w < 700 }); const p = await ctx.newPage(); await p.addInitScript(() => { window.addEventListener('load', () => { if (window.T2) T2.autoClear = function () { }; }); });   /* a sampled state holds still (battle results would clear by themselves after 2.6 s) */ const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE + '?scn=' + id + '&fx=1'); await p.waitForTimeout(2200); await p.waitForFunction(() => window.T2 && document.querySelector('#t2rim .t2tr') && (document.querySelector('.t2say') || {}).textContent, null, { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(800); await p.evaluate(() => { if (window.T2) T2.zoomClose(); }); await p.waitForTimeout(300); return { p, ctx, errs }; };
   const job = async (sz, id) => {
     let { p, ctx, errs } = await open(sz, id); const s = await p.evaluate(SCAN, TOUCH); await ctx.close();
     const dead = [];
