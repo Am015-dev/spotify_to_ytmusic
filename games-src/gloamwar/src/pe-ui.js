@@ -86,16 +86,16 @@
     '<pattern id="pe-fog" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="4" fill="#3b332b"/><path d="M0 0v4" stroke="#2c261f" stroke-width="1.6"/></pattern></defs>';
 
   // ---------- drawing the board ----------
-  var BD = PE.BOARD, poly = function (pts) { return pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' '); };
-  function centroid(i) { var c = BD.cells[i], x = 0, y = 0; c.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / c.length * 0.4 + BD.seeds[i][0] * 0.6, y / c.length * 0.4 + BD.seeds[i][1] * 0.6]; }
+  var BD = PE.BOARD, SY = 1.18, CELLS = BD.cells.map(function (c) { return c.map(function (q) { return [q[0], q[1] * SY]; }); }), poly = function (pts) { return pts.map(function (p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }).join(' '); };
+  function centroid(i) { var c = CELLS[i], x = 0, y = 0; c.forEach(function (p) { x += p[0]; y += p[1]; }); return [x / c.length * 0.4 + BD.seeds[i][0] * 0.6, y / c.length * 0.4 + BD.seeds[i][1] * SY * 0.6]; }
   var CEN = BD.seeds.map(function (_, i) { return centroid(i); });
   U.cen = CEN;
   function fillOf(i) { if (!PE.lit(S, i)) return 'url(#pe-fog)'; var o = S.p[i].o; return o === 'E' ? '#d9bfe0' : o === 'N' ? '#98a59e' : '#eadcbc'; }
   function drawBoard() {
-    var c = PE.ch(S), h = defs + '<rect width="100" height="140" fill="#e2d2ad"/><g id="pe-land" filter="url(#pe-paper)">';
-    for (var i = 0; i < 14; i++) h += '<polygon class="pe-prov' + (PE.lit(S, i) ? '' : ' dark') + '" data-p="' + i + '" points="' + poly(BD.cells[i]) + '" fill="' + fillOf(i) + '"/>';
+    var c = PE.ch(S), h = defs + '<rect width="100" height="' + 140 * SY + '" fill="#e2d2ad"/><g id="pe-land" filter="url(#pe-paper)">';
+    for (var i = 0; i < 14; i++) h += '<polygon class="pe-prov' + (PE.lit(S, i) ? '' : ' dark') + '" data-p="' + i + '" points="' + poly(CELLS[i]) + '" fill="' + fillOf(i) + '"/>';
     h += '</g><g id="pe-edges" filter="url(#pe-ink)" pointer-events="none">';
-    for (i = 0; i < 14; i++) h += '<polygon points="' + poly(BD.cells[i]) + '" fill="none" stroke="#4a3622" stroke-width=".55" stroke-linejoin="round"/>';
+    for (i = 0; i < 14; i++) h += '<polygon points="' + poly(CELLS[i]) + '" fill="none" stroke="#4a3622" stroke-width=".55" stroke-linejoin="round"/>';
     h += '</g><g id="pe-tg" pointer-events="none"></g><g id="pe-deco" pointer-events="none">';
     // the road drawn across the map (the stations are on the road track beside the board)
     var path = PE.ROAD.filter(function (p, k, a) { return a.indexOf(p) === k; }).map(function (p) { return CEN[p]; });
@@ -112,11 +112,11 @@
   }
   function fit() {   // the SVG works in screen pixels (so printed names are real 13-15 px text); the map sits in a scaled group. Small chapters frame only the provinces in play.
     var box = $('#pe-bwrap').getBoundingClientRect(), W = Math.max(50, box.width), H = Math.max(50, box.height), c = PE.ch(S);
-    var xs = [], ys = []; c.lit.forEach(function (i) { BD.cells[i].forEach(function (q) { xs.push(q[0]); ys.push(q[1]); }); });
+    var xs = [], ys = []; c.lit.forEach(function (i) { CELLS[i].forEach(function (q) { xs.push(q[0]); ys.push(q[1]); }); });
     var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.max(0, Math.min.apply(0, ys) - 4), y1 = Math.max.apply(0, ys);
     var k = Math.min(W / (x1 - x0), H / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2 - x0 * k, oy = (H - (y1 - y0) * k) / 2 - y0 * k;
     B.setAttribute('viewBox', '0 0 ' + W + ' ' + H); $('#pe-world').setAttribute('transform', 'matrix(' + k + ' 0 0 ' + k + ' ' + ox + ' ' + oy + ')');
-    U.k = k; var fs = innerWidth >= 820 ? 15 : 13, nh = '';
+    U.k = k; var fs = innerWidth >= 820 ? 16 : 13, nh = '';
     for (var i = 0; i < 14; i++) { if (!PE.lit(S, i)) continue; nh += '<text class="pe-name" x="' + (CEN[i][0] * k + ox).toFixed(1) + '" y="' + ((CEN[i][1] + 9.3) * k + oy).toFixed(1) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + BD.names[i] + '</text>'; }
     $('#pe-names').innerHTML = nh;
   }
@@ -132,7 +132,7 @@
     }
     $('#pe-figs').innerHTML = h;
     var tg = '';
-    Object.keys(U.rings).forEach(function (k) { var c = CEN[k]; tg += '<polygon class="pe-ring" points="' + poly(BD.cells[k]) + '"/>'; });
+    Object.keys(U.rings).forEach(function (k) { var c = CEN[k]; tg += '<polygon class="pe-ring" points="' + poly(CELLS[k]) + '"/>'; });
     $('#pe-fx').innerHTML = $('#pe-fx').innerHTML.replace(/<polygon class="pe-ring"[^>]*><\/polygon>|<polygon class="pe-ring"[^>]*\/>/g, '') + tg;
   }
   function ring(i) { U.rings[i] = 1; setTimeout(function () { delete U.rings[i]; var r = B.querySelectorAll('.pe-ring'); if (r.length) drawFigs(); }, FX ? 2000 : 0); }
@@ -194,7 +194,7 @@
     if (k == null || S.turn !== 'E') { g.innerHTML = ''; return; }
     var f = typeof k === 'string' ? k : S.dice.E[k], tg = PE.targets(S, f);
     tg.forEach(function (t) {
-      if (typeof t === 'number') { h += '<polygon class="pe-glow" points="' + poly(BD.cells[t]) + '"/>'; var pg = B.querySelector('polygon.pe-prov[data-p="' + t + '"]'); if (pg) pg.classList.add('pe-tgt'); }
+      if (typeof t === 'number') { h += '<polygon class="pe-glow" points="' + poly(CELLS[t]) + '"/>'; var pg = B.querySelector('polygon.pe-prov[data-p="' + t + '"]'); if (pg) pg.classList.add('pe-tgt'); }
       else { var box = t === 'road' ? $('#pe-road') : t === 'corr' ? $('#pe-corr') : null; if (box) box.classList.add('pe-tgt'); }
     });
     g.innerHTML = h;
@@ -223,9 +223,11 @@
   function tryPlace(t) {
     var k = U.lift; if (k == null || t == null) return false;
     var ok = PE.place(S, k, t);
-    if (ok) { U.lift = null; snd('knock'); say(''); render(); if (U.onPlace) U.onPlace(); return true; }
+    if (ok) { U.lift = nextLive(); snd('knock'); say(''); render(); if (U.onPlace) U.onPlace(); return true; }
     return false;
   }
+  function nextLive() { var i = PE.unplaced(S).filter(function (j) { return PE.targets(S, S.dice.E[j]).length; })[0]; return i == null ? null : i; }   // the next die comes to your hand by itself
+  U.nextLive = function () { return nextLive(); };
   function myTurn() { return S && !S.win && S.turn === 'E' && !U.busy; }
   root.addEventListener('click', function (ev) {
     var e = ev.target;
@@ -235,7 +237,7 @@
     if (e.closest('#pe-win')) { if (e.closest('.pe-x') || e === $('#pe-win')) closeWin(); return; }
     if (U.dragged) { U.dragged = false; return; }
     if (!myTurn()) { if (S && !S.win && (e.closest('#pe-tray') || e.closest('#pe-board'))) shake(e.closest('.pe-die') || $('#pe-tray')); return; }
-    var pd = e.closest('.pe-pdie,.pe-pd'); if (pd) { var pi = pd.dataset.pi; PE.unplace(S, /^\d+$/.test(pi) ? +pi : pi); snd('clack'); render(); return; }
+    var pd = e.closest('.pe-pdie,.pe-pd'); if (pd) { var pi = pd.dataset.pi; PE.unplace(S, /^\d+$/.test(pi) ? +pi : pi); U.lift = /^\d+$/.test(pi) ? +pi : nextLive(); snd('clack'); render(); return; }
     if (e.closest('#pe-done')) return done();
     if (S.phase === 'roll') { if (e.closest('#pe-tray') || e.closest('#pe-seat')) return roll(); return shake($('#pe-tray')); }
     var d = e.closest('.pe-die.E'); if (d) { var i = +d.dataset.i; if (!PE.targets(S, S.dice.E[i]).length) return shake(d); return lift(i); }
@@ -272,7 +274,7 @@
   function hover(t, pv) {   // ghost preview: the source arrow and a ghost figure on the target
     var fx = $('#pe-fx'); fx.querySelectorAll('.pe-hov').forEach(function (e) { e.remove(); });
     if (t == null || typeof t !== 'number') return;
-    var h = '<polygon class="pe-hov pe-hovp" points="' + poly(BD.cells[t]) + '"/>', c = CEN[t];
+    var h = '<polygon class="pe-hov pe-hovp" points="' + poly(CELLS[t]) + '"/>', c = CEN[t];
     if (pv && pv.from >= 0) { var a = CEN[pv.from]; h += '<path class="pe-hov pe-arrow2" d="M' + a[0] + ' ' + a[1] + ' L' + (c[0] + (a[0] - c[0]) * 0.2) + ' ' + (c[1] + (a[1] - c[1]) * 0.2) + '"/>'; }
     else h += '<g class="pe-hov" opacity=".55">' + figSvg('f', 'E', c[0] + 9, c[1] + 6, 1) + '</g>';
     fx.insertAdjacentHTML('beforeend', h);
@@ -290,7 +292,7 @@
     if (!myTurn() || S.phase !== 'roll') return;
     U.busy = true; $('#pe-tray').classList.remove('pulse');
     var force = teachRoll(); PE.roll(S, force);
-    return tumble('#pe-tray', S.dice.E, 'E').then(function () { U.busy = false; render(); if (U.onRoll) U.onRoll(); });
+    return tumble('#pe-tray', S.dice.E, 'E').then(function () { U.busy = false; U.lift = nextLive(); render(); if (U.onRoll) U.onRoll(); });
   }
   U.roll = roll;
   function done() {
@@ -300,9 +302,8 @@
   }
   U.done = done;
   function playPlan(side) {   // resolve the placed dice one at a time
-    var p = Promise.resolve();
-    (function next() { p = p.then(function () { if (!S.plan.length || S.win) return; var m = S.plan[0], ev = PE.resolveNext(S); return animate(ev, side, m).then(next); }); })();
-    return p;
+    function next() { if (!S.plan.length || S.win) return Promise.resolve(); var m = S.plan[0], ev = PE.resolveNext(S); return animate(ev, side, m).then(next); }
+    return next();
   }
   function endOf(side) { var ev = PE.finish(S); return animate(ev, side); }
   function rival() {

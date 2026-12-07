@@ -85,7 +85,7 @@
 .pe-hovp{fill:rgba(255,240,180,.45);stroke:#fff3c0;stroke-width:1.4}
 .pe-ring{fill:none;stroke:#ffd75e;stroke-width:1.6;animation:pering 2s ease-out forwards}
 .pe-name{font-family:'Alegreya Sans',sans-serif;font-weight:700;fill:#2a1c12;paint-order:stroke;stroke:#f5ead0;stroke-width:3px;stroke-linejoin:round}
-.pe-arrow,.pe-arrow2{fill:none;stroke:#8a2433;stroke-width:1.1;stroke-dasharray:2 1.2;stroke-linecap:round}
+.pe-arrow,.pe-arrow2{pointer-events:none;fill:none;stroke:#8a2433;stroke-width:1.1;stroke-dasharray:2 1.2;stroke-linecap:round}
 .pe-pdie{cursor:pointer}
 .pe-walk{transition:transform .65s cubic-bezier(.4,.1,.3,1)}
 .pe-cd.lost{opacity:.4}.pe-cd.won rect{stroke:#ffd75e;stroke-width:.9}
@@ -139,8 +139,8 @@
   .pe-die{width:72px;height:72px;padding:7px}.pe-slot{width:72px;height:72px}
   #pe-cards>*+*{margin-left:6px}.pe-card,.pe-cslot{width:84px;height:100px}.pe-card svg{height:58px}.pe-card b{display:block;font-size:14px}
   #pe-done{width:76px;height:100px}
-  #pe-far{grid-column:1;grid-row:2;flex-direction:column;justify-content:center;align-items:flex-end;height:auto;gap:16px;padding:12px}#pe-far .pe-mat{flex:none;flex-direction:column;width:200px;padding:10px;gap:8px}#pe-wdice,#pe-cdice{flex-wrap:wrap;justify-content:center}.pe-wd{width:38px;height:38px}.pe-wd svg{width:30px;height:30px}.pe-die.N{width:46px;height:46px}.pe-matt{font-size:15px}
-  .pe-track{width:56px}.pe-big{font-size:32px}#pe-say{font-size:17px}.pe-chap{font-size:18px}
+  #pe-far{grid-column:1;grid-row:2;flex-direction:column;justify-content:center;align-items:flex-end;height:auto;gap:16px;padding:12px}#pe-far .pe-mat{flex:none;flex-direction:column;width:200px;padding:10px;gap:8px}#pe-wdice,#pe-cdice{flex-wrap:wrap;justify-content:center}.pe-wd{width:38px;height:38px}.pe-wd svg{width:30px;height:30px}.pe-die.N{width:46px;height:46px}.pe-matt{font-size:16px}
+  .pe-track{width:56px}.pe-st{font-size:17px}.pe-big{font-size:32px}#pe-say{font-size:17px}.pe-chap{font-size:18px}
 }
 @media (max-height:620px) and (max-width:819px){
   #pe-top{min-height:36px}.pe-ic{width:44px;height:36px;border-radius:18px}
