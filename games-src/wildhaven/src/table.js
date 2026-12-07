@@ -631,7 +631,10 @@ var WHT = (function () {
   // ------------------------------------------------------------------ teaching: a ghost hand on the ONE thing to touch
   function starter(G) { return !!(G.scn && (G.scn.id === 's01' || (/^s0[2-5]$/.test(G.scn.id) && G.turn < 2 * G.n + 1))) || !!(window.WHL && WHL.cur && WHL.cur()); }
   function hintEl(G, P) {
-    var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return e.offsetParent !== null || e instanceof SVGElement; });
+    var tk0 = top(G), prim0 = root.querySelector('.wht-tok.wht-prim'), pH = G.pl[WHP.seat()];
+    var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : pH.hand.length - pH.handLimit) > 1;
+    if (multi && prim0 && prim0.offsetParent !== null) return prim0;   // the picks are made: the token finishes
+    var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return (e.offsetParent !== null || e instanceof SVGElement) && !(multi && e.classList.contains('wht-sel')); });   // multi-pick: never point at a card already picked
     var hexLit = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal'));
     var U0 = WHP.ui(), t0 = top(G);
     if (t0 && t0.k === 'turn' && U0.act && P.primary) return root.querySelector('[data-act="' + U0.act + '"]');
