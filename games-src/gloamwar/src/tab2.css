@@ -274,3 +274,7 @@ html.nofx #t2R .t2ring circle, html.nofx .t2pl.ring, html.nofx .t2hand.ring { an
   body.t2 .t2dice .t2d { --dz: 62px; } .t2d .dw { font-size: 15px; }
 }
 body.t2 #map .tok.tbf.fx .cnt { display: none; } body.t2 #map .tok.tbf.fx.t2n .cnt, body.t2 #map .tok.tbf.lp .cnt { display: inline; }
+/* readable sizes (contact-sheet audit): phone >= 13px printed text, PC >= 16px */
+body.t2 .t2card b { font-size: 13px; letter-spacing: -.02em; line-height: 1; padding: 2px 1px; } .t2d.used .dw { display: none; }
+.t2st em, body.t2 .t2seat em { font-size: 13px; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2card b { font-size: 16px; } .t2d .dw, .t2pl .turn { font-size: 16px; } }
