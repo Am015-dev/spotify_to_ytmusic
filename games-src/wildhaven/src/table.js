@@ -245,11 +245,12 @@ var WHT = (function () {
   function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') : s; }
   function trayFill(G, P, mine) {
     TOK = []; DECK = null;
-    var tr = R.tray; tr.innerHTML = '';
+    var tr = R.tray, ev0 = $('#wh-event'); if (ev0 && ev0.parentNode === tr) tr.removeChild(ev0);   // keep the story card alive across re-renders
+    tr.innerHTML = '';
     var t = top(G), k = t && t.k;
     var addTok = function (label, fn, cls) { var b = el('button', 'wht-tok wht-lit' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('data-tok', TOK.length); b.setAttribute('data-k', 'tok-' + label); b.appendChild(el('span', '', shortLab(label))); TOK.push(fn); tr.appendChild(b); return b; };
+    var ev = ev0 || $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }   // a story card waits for you even if the rival is next
     if (!mine) return;
-    var ev = $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }
     var prim = P.primary;
     if (prim && /deck|Draw|Take cards/.test(prim.label)) { DECK = prim.fn; prim = null; }
     (P.chips || []).forEach(function (c) {   // building tiles from the supply: the tile shows its real shape
@@ -487,6 +488,7 @@ var WHT = (function () {
   function caption(G, P, mine, step, rname) {
     var t = top(G), H = WHP.seat(), p = G.pl[H], U = WHP.ui(), C = WH.CARD;
     if (G.over) return 'Game over: the result card shows the score';
+    if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (step === 'rival') return fit(rname + ' is taking a turn now');
     if (step === 'break' && !mine) return 'Closing time: every zoo collects its income';
     if (!mine || !t) return 'Wait a moment for the next turn';
@@ -693,7 +695,7 @@ var WHT = (function () {
       manual = false; } }
     if (!ph && view === 'disp') view = 'zoo';
     if (G.n < 2 && view === 'rival') view = 'zoo';
-    if (mine && document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
+    if (document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
     root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
     // place the boards: the acting one in the middle, the other across the table (PC: left column)
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
