@@ -373,3 +373,5 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 
 #wht .wht-cname{overflow:visible}
 .wht-ph .wht-hand .wht-cname,.wht-ph .wht-card .wht-cname{font-size:12px!important;letter-spacing:-.3px;overflow-wrap:anywhere;left:1px;right:1px}
+
+.wh-sheet{user-select:none;-webkit-user-select:none;touch-action:pan-y}
