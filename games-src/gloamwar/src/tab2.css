@@ -29,8 +29,8 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 .road { flex: 1.5; } .road .cells > i.w { background: #e2c169; } .road .cells > i.ash { background: #cbb9a0; } .road .cells > i.ash.w { background: #b08b3c; }
 .road .cells > i.gate { border-left: 3px solid #5a1f12; } .road .cells > i.kiln { background: #4a1d10; border-color: #2a0d06; flex: 0 0 18px; }
 .road .pawn { position: absolute; top: -5px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #e2b23e 60%, #8a5a12); box-shadow: 0 2px 3px rgba(0, 0, 0, .45), 0 0 10px #ffd76a; display: grid; place-items: center; transition: left .9s ease; }
-.taint { flex: 1; } .taint .cells > i.on { background: #6f1d1a; border-color: #3a0c0a; } .taint .cells > i.end { background: #241008; }
-.taint .vial { position: absolute; top: -6px; width: 12px; height: 24px; margin-left: -6px; border-radius: 6px 6px 8px 8px; background: linear-gradient(180deg, rgba(255, 255, 255, .8) 0 18%, #a51d1d 30%, #4a0606); box-shadow: 0 2px 3px rgba(0, 0, 0, .5); transition: left .9s ease; }
+.corr { flex: 1; } .corr .cells > i.on { background: #6f1d1a; border-color: #3a0c0a; } .corr .cells > i.end { background: #241008; }
+.corr .vial { position: absolute; top: -6px; width: 12px; height: 24px; margin-left: -6px; border-radius: 6px 6px 8px 8px; background: linear-gradient(180deg, rgba(255, 255, 255, .8) 0 18%, #a51d1d 30%, #4a0606); box-shadow: 0 2px 3px rgba(0, 0, 0, .5); transition: left .9s ease; }
 .t2box.watch { display: flex; align-items: center; gap: 4px; padding: 2px 6px; min-height: 26px; background: #2c1a10; border: 2px solid #7a4a1e; border-radius: 6px; color: #f3c9b5; }
 .t2box.watch .t2lb { color: #f3c9b5; } .t2box .wd { display: flex; gap: 3px; } .t2box .wd em { width: 14px; }
 .t2wd { width: 18px; height: 18px; border-radius: 4px; background: #5a1410; display: grid; place-items: center; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .35); }
