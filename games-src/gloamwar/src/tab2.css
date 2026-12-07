@@ -340,3 +340,7 @@ body.t2 #t2mat .t2say { cursor: pointer; text-decoration: underline dotted rgba(
 /* recover: the dice fly back into the tray; victory: the goal marker slides */
 .t2dice.recov .t2d { animation: t2recov .6s cubic-bezier(.3, 1.2, .5, 1) both; animation-delay: calc(var(--k, 0) * 70ms); } @keyframes t2recov { from { transform: translateY(-90px) rotate(-30deg) scale(.6); opacity: 0; } }
 html.nofx .t2dice.recov .t2d, html.nofx #t2gprev.on { animation: none !important; }
+body.t2 #t2ghost.on.drag { animation: t2hdrag 2.2s ease-in-out infinite; }
+@keyframes t2hdrag { 0%, 12% { transform: translate(0, 0) scale(1); } 22% { transform: translate(0, 4px) scale(.9); } 70%, 82% { transform: translate(var(--dx), var(--dy)) scale(.9); } 92%, 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.t2hand .t2card.drawn { animation: t2draw .7s cubic-bezier(.3, 1.1, .5, 1) both; } @keyframes t2draw { from { transform: translate(90px, -20px) rotate(14deg) scale(.7); opacity: .2; } }
+html.nofx .t2hand .t2card.drawn { animation: none !important; }

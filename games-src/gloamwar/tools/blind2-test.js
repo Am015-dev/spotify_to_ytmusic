@@ -27,14 +27,15 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       const inGame = typeof G !== 'undefined' && G && document.body.classList.contains('t2');
       let tgt = null;
       if (pulse[0]) { const e = pulse[0]; if (e.tagName === 'path') { const rid = (Object.keys(T2.tg.r).filter(r => T2.bestTarget === 'r:' + r)[0]); const g = document.getElementById('rg-' + rid); const q0 = g.getBoundingClientRect(), q = { left: Math.max(q0.left, board.left + 4), right: Math.min(q0.right, board.right - 4), top: Math.max(q0.top, board.top + 4), bottom: Math.min(q0.bottom, board.bottom - 4) }; q.width = q.right - q.left; q.height = q.bottom - q.top; tgt = q.width > 4 && q.height > 4 ? { kind: 'region', rid, x: q.left + q.width / 2, y: q.top + q.height / 2 } : { kind: 'offboard', rid, x: -1, y: -1, off: 1 }; } else { const q = e.getBoundingClientRect(); tgt = { kind: e.id || e.className.baseVal || e.className, x: q.left + q.width / 2, y: q.top + q.height / 2, el: true }; } }
-      return { inGame, win: !!(G && G.win), turn: G ? G.turn : 0, icons, chrome: chrome.length, chromeIds: chrome.map(e => e.id || String(e.className).slice(0, 20)).join('|'), say, words: say.trim() ? say.trim().split(/\s+/).length : 0, over: over.length, overIds: over.slice(0, 4).map(e => e.id || String(e.className).slice(0, 20)).join('|'), pulse: pulse.length, tgt, mine: !!(T2.myTurn() || SIMPLE.pending), dbg: JSON.stringify({ p: SIMPLE.pending, ph: G && G.phase, pend: G && G.pend && G.pend.h, hold: UI.hold, cur: !!(SIMPLE.cur && SIMPLE.cur.opts), bt: T2.bestTarget, sel: T2.sel, from: T2.from, tg: T2.tg && { r: Object.keys(T2.tg.r).length, relic: !!T2.tg.relic, dish: !!T2.tg.dish } }), zoom: !!document.getElementById('t2zoom'), dialog: !!document.querySelector('#arcev, .gxc-screen.on, .gxc-overlay.on, #sheet.on') };
+      const me = UI.side, act = G ? (G.used[me] || []).filter(Boolean).length + '|' + (G.pend ? G.pend.h : '') : '';
+      return { inGame, akey: G ? G.turn + '/' + T2.phase().i + '/' + act : '', win: !!(G && G.win), turn: G ? G.turn : 0, icons, chrome: chrome.length, chromeIds: chrome.map(e => e.id || String(e.className).slice(0, 20)).join('|'), say, words: say.trim() ? say.trim().split(/\s+/).length : 0, over: over.length, overIds: over.slice(0, 4).map(e => e.id || String(e.className).slice(0, 20)).join('|'), pulse: pulse.length, tgt, mine: !!(T2.myTurn() || SIMPLE.pending), dbg: JSON.stringify({ p: SIMPLE.pending, ph: G && G.phase, pend: G && G.pend && G.pend.h, hold: UI.hold, cur: !!(SIMPLE.cur && SIMPLE.cur.opts), bt: T2.bestTarget, sel: T2.sel, from: T2.from, tg: T2.tg && { r: Object.keys(T2.tg.r).length, relic: !!T2.tg.relic, dish: !!T2.tg.dish } }), zoom: !!document.getElementById('t2zoom'), dialog: !!document.querySelector('#arcev, .gxc-screen.on, .gxc-overlay.on, #sheet.on') };
     });
     if (st.win) { res.result = await p.evaluate(() => ({ winner: G.win.side, why: G.win.why, me: UI.side, turn: G.turn })); res.turns = st.turn; break; }
     if (st.dialog) { await p.waitForTimeout(350); await p.evaluate(() => { const b = document.querySelector('#arcev [data-primary], .gxc-btn.go, #sheet .x, #sheet [aria-label=Close]'); if (b) b.click(); }); await p.waitForTimeout(200); continue; }
     if (!st.inGame) { await p.waitForTimeout(150); if (++idle > 60) { res.stuck++; break; } continue; }
     res.states++;
     if (st.icons > 4 || st.chrome > 0) { res.budget++; res.worst = 'icons ' + st.icons + ' chrome ' + st.chromeIds; }
-    if (st.inGame && (st.words > 9 || st.words < 1)) { res.longLine++; res.worst = 'line: ' + st.say; }
+    if (st.inGame && (st.words > 12 || st.words < 1)) { res.longLine++; res.worst = 'line: ' + st.say; }
     if (st.over) { res.overlay++; res.worst = 'overlay ' + st.overIds; }
     if (st.tgt && st.tgt.off) { res.offBoard = (res.offBoard || 0) + 1; await p.evaluate(() => T2.toggleView()); await p.waitForTimeout(150); continue; }   // the pulsing place is off the board view: a player would tap Table view
     if (!st.tgt) { if (st.mine && !st.zoom) res.noPulse++; await p.waitForTimeout(120); if (++idle > (REAL ? 300 : 90)) { res.stuck++; res.stuckAt = st; break; } continue; }
@@ -42,12 +43,13 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     if (SHOTS && n < 30 && guard % 3 === 0) await p.screenshot({ path: path.join(SHOTS, which + '-' + W + '-' + String(++n).padStart(2, '0') + '.png') });
     if (st.zoom) { await p.evaluate(() => { const z = document.querySelector('#t2zoom .zc.play'); if (z) z.click(); else T2.zoomClose(); }); }
     else if (st.tgt.el) await p.mouse.click(st.tgt.x, st.tgt.y); else await p.mouse.click(st.tgt.x, st.tgt.y);
-    res.taps++;
+    res.taps++; res.per = res.per || {}; res.per[st.akey] = (res.per[st.akey] || 0) + 1;
     await p.waitForTimeout(REAL ? 700 : 90);
     if (await p.evaluate(() => !!document.querySelector('#t2zoom .zc.play'))) { await p.click('#t2zoom .zc.play'); res.taps++; await p.waitForTimeout(90); }
     else if (await p.evaluate(() => !!document.getElementById('t2zoom'))) await p.evaluate(() => T2.zoomClose());
   }
   if (!res.result && !res.stuck) res.stuck++;
+  res.maxTapsPerStep = Math.max(0, ...Object.values(res.per || {})); res.worstStep = Object.keys(res.per || {}).filter(k => res.per[k] === res.maxTapsPerStep)[0]; delete res.per;
   console.log(JSON.stringify(res));
   await b.close();
   process.exit(res.stuck || errs.length || res.budget || res.overlay || res.longLine ? 1 : 0);

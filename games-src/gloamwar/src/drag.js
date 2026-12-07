@@ -127,6 +127,7 @@
   T2.track = function () {
     var before = Object.assign({}, T2.rings), riv = G && !G.win && !T2.myTurn() && !SIMPLE.pending;
     _track.apply(this, arguments);
+    var hb = G && G.hb ? G.hb.g + '/' + G.hb.d : ''; if (DR.hb != null && hb !== DR.hb && hb !== '0/0') { T2.wbT = Date.now() + 1600; T2.sfx('clack'); } DR.hb = hb;   // dice dropped into the Watch box: the box flashes
     if (riv) { var nw = Object.keys(T2.rings).filter(function (r) { return !before[r]; }); if (nw.length) DR.fly(nw[0]); }
   };
   // ------------------------------------------------ wiring (after every paint)

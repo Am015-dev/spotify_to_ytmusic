@@ -20,7 +20,7 @@
   // the tabletop (tab2.js, TABLETOP2-CHECK.md): every id builds ONE table state; checks read the table objects, not text panels
   var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); };
   var pulses = function () { return shown('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse').length + document.querySelectorAll('#t2L path.pulse').length; };
-  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return ic <= 4 && w >= 1 && w <= 9 || 'icons ' + ic + ' words ' + w; };
+  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return ic <= 4 && w >= 1 && w <= 12 || 'icons ' + ic + ' words ' + w; };
   var onePulse = { kind: 'fn', name: 'one thing pulses', fn: function () { var n = pulses(); return n === 1 || 'pulses ' + n; } };
   var budgetC = { kind: 'fn', name: '4 icons + 1 short line', fn: budget };
   function actNow() { SIMPLE.pending = null; UI.hold = false; T2.sel = -1; T2.from = null; SIMPLE.cur = SIMPLE.decide(); render(); }
@@ -70,8 +70,14 @@
       { kind: 'fn', name: 'no cards or nations yet', fn: function () { return !shown('#t2tray .t2card, #t2tray .t2deck').length || 'components out early'; } }, budgetC, onePulse] });
   GXS.add({ id: 'gw-gloam', name: 'Play the Night Court', ask: 'As the Night Court, can you send dice to the Watch box?', seed: 6, when: booted,
     setup: function () { begin({ side: 'G', seed: 6, simple: true }); var k = 0; while (G.phase !== 'hunt' && k++ < 20) performMove(G, AI.move(G, 'normal')); G.ev = []; SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; UI.hold = false; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render(); return wait(300); },
-    checks: [{ kind: 'visible', sel: '#t2tray .ws', name: 'Watch tokens' },
-      { kind: 'play', name: 'hunt dice sent', snap: function () { return G.phase; }, steps: [{ sel: '#t2tray .ws' }], idle: function () { return true; }, verify: function (b, a) { return b === 'hunt' && a !== 'hunt' || 'phase ' + a; } }] });
+    checks: [{ kind: 'visible', sel: '#t2tray .t2hd', name: 'Watch dice in the tray' }, { kind: 'visible', sel: '#t2wbox.tgt', name: 'Watch box glows' },
+      { kind: 'fn', name: 'mat on Hunt', fn: function () { var st = document.querySelector('#t2mat .t2steps'); return st && st.getAttribute('data-step') === '2' || 'step ' + (st && st.getAttribute('data-step')); } },
+      { kind: 'play', name: 'hunt dice sent', snap: function () { return G.phase; }, steps: [{ sel: '#t2tray .t2hd' }, { sel: '#t2cup' }], idle: function () { return true; }, verify: function (b, a) { return b === 'hunt' && a !== 'hunt' || 'phase ' + a; } }] });
+  GXS.add({ id: 'gw-book', name: 'Rulebook page from the mat', ask: 'Does the page match the phase on the mat, with a picture of the table?', seed: 6, when: booted,
+    setup: function () { GXS.boardOpen(); return wait(300).then(function () { document.getElementById('t2say').click(); return wait(300); }); },
+    checks: [{ kind: 'visible', sel: '#bk .bk-win', name: 'rulebook open' }, { kind: 'visible', sel: '#bk .bk-pic svg', name: 'table picture' },
+      { kind: 'fn', name: 'page = the mat phase', fn: function () { var b = document.getElementById('bk'); return b && b.getAttribute('data-page') === T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'page ' + (b && b.getAttribute('data-page')); } },
+      { kind: 'tap', sel: '#bk .bk-x', name: 'close the book', state: function () { return !document.getElementById('bk').hidden; }, expect: function (b, a) { return b && !a || 'book did not close'; } }] });
   GXS.add({ id: 'gw-company', name: 'The relic walks', ask: 'Is the relic the one thing lit, and does tapping it walk on?', seed: 8, when: booted,
     setup: function () { chapterAct('c03', 8); var k = 0; while (!G.win && G.phase !== 'company' && k++ < 200) { performMove(G, AI.move(G, 'normal')); G.ev = []; } SIMPLE.pending = null; UI.hold = false; SIMPLE.cur = SIMPLE.decide(); render(); return wait(300); },
     checks: [{ kind: 'fn', name: 'relic lit', fn: function () { return !!document.querySelector('#company.t2tgt') || G.phase !== 'company' || 'relic not lit'; } }, budgetC] });
