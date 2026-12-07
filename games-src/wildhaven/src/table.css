@@ -245,12 +245,13 @@ body.wh-tableon .gx-app {
 #wht.wht-trayhand .wht-bot { grid-template-rows: auto auto; }
 #wht.wht-trayhand .wht-bot .wht-tray { grid-row: 2; grid-column: 1 / -1; justify-content: center; padding-top: 0; }
 #wht.wht-trayhand .wht-bot .wht-hand { grid-column: 2; grid-row: 1; }
-.wht-ph .wht-bot .wht-tray { grid-column: 1; grid-row: 2; }
-.wht-ph.wht-trayhand .wht-bot { grid-template-rows: auto auto auto; }
-.wht-ph.wht-trayhand .wht-bot .wht-hand { grid-column: 1; grid-row: 3; }
-.wht-ph.wht-trayhand .wht-bot .wht-tray { grid-row: 2; }
+#wht.wht-ph .wht-bot .wht-tray { grid-column: 1; grid-row: 2; }
+#wht.wht-ph.wht-trayhand .wht-bot { grid-template-rows: auto auto auto; }
+#wht.wht-ph.wht-trayhand .wht-bot .wht-hand { grid-column: 1; grid-row: 3; }
+#wht.wht-ph.wht-trayhand .wht-bot .wht-tray { grid-row: 2; }
 .wht-tok { min-width: 54px; min-height: 54px; font-size: 13px; }
 .wht-tok.wht-choicecard { min-height: 58px; max-width: 170px; padding: 5px 8px; }
 .wht-evcard .wh-evcard { max-width: 340px; padding: 10px 12px; font-size: 14px; }
 .wht-evcard .wh-evcard h2 { font-size: 17px; margin: 2px 0; }
 .wht-disp:empty { background: none; box-shadow: none; }
+#wht.wht-trayhand .wht-bot .wht-tray { padding-bottom: 12px; position: relative; z-index: 7; overflow: visible; }
