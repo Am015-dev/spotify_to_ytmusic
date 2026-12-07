@@ -226,7 +226,7 @@ MV.spread = function () {
 MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || !REG[rid]) return; f.setAttribute('d', polyD(REG[rid].poly)); f.style.opacity = '1'; clearTimeout(MV.ft); MV.ft = setTimeout(function () { f.style.opacity = '0'; }, 700); };
 // ---------------------------------------------------------------- camera
 MV.minfix = function () {   // the board can change height after MV.fit (dock appears): keep the whole-map zoom exact so nothing is cut
-  var b = document.getElementById('board'); if (!b || !b.clientWidth) return false; var ins = MV.inset(b.clientWidth), nm = Math.min((b.clientWidth - 8) / MAPW, (b.clientHeight - ins.t - ins.b - 8) / MAPH);
+  var b = document.getElementById('board'); if (!b || !b.clientWidth) return false; var ins = MV.inset(b.clientWidth), nm = Math.min((b.clientWidth - 8) / MAPW, (b.clientHeight - ins.t - ins.b - 8) / MAPH) * (MV.kf || 1);   /* kf: the tilted table's whole-board fit (tab2.js) */
   if (Math.abs(nm - MV.minK) < 1e-4) return false; MV.minK = nm; if (MV.k < nm) { MV.k = nm; MV.clamp(); return true; } return false; };
 MV.apply = function () { var m = document.getElementById('map'); if (!m) return; MV.minfix(); m.style.transform = 'translate(' + MV.tx.toFixed(1) + 'px,' + MV.ty.toFixed(1) + 'px) scale(' + MV.k.toFixed(4) + ')'; var b = document.getElementById('board'); if (b) b.classList.toggle('zoomed-out', MV.k < 0.62);
   MV.vars(MV._lk === MV.k ? (MV.shr || 1) : 1);
@@ -239,7 +239,7 @@ MV.edge = function () {   // a token wholly outside the board is not drawn
   var b = document.getElementById('board'); if (!b) return; var R = b.getBoundingClientRect(), L = Math.max(R.left, 0), T = Math.max(R.top, 0), Rr = Math.min(R.right, innerWidth), Bb = Math.min(R.bottom, innerHeight);
   document.querySelectorAll('#dyn .tok').forEach(function (g) { g.classList.remove('off'); var q = g.getBoundingClientRect(); if (q.width && (q.right <= L || q.left >= Rr || q.bottom <= T || q.top >= Bb)) g.classList.add('off'); });   // a token wholly outside the board is not drawn (its number would sit under the dock, cut by the screen edge)
 };
-MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min((W - 8) / MAPW, (Hi - 8) / MAPH); MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
+MV.fit = function () { var b = document.getElementById('board'); if (!b || !b.clientWidth) return; var W = b.clientWidth, H = b.clientHeight, ins = MV.inset(W), Hi = H - ins.t - ins.b; MV.minK = Math.min((W - 8) / MAPW, (Hi - 8) / MAPH) * (MV.kf || 1); MV.k0 = Math.max(MV.minK, Math.min(W / MAPW, 1.2)); if (W < 700) MV.k0 = Math.max(MV.k0, 0.82); if (!MV.k || MV.k < MV.minK || MV.k > MV.maxK) MV.k = MV.k0; MV.clamp(); MV.apply(); MV.labels(); };
 // place names: dark plate + light text, >=12px (phone) / 14px (PC) on screen at any zoom; laid out in screen space around the region centre
 // (below, above, right, left, then shifted), only where they touch no token, plate, zoom button, other name or board edge. strongholds > cities > active region > others
 MV.labels = function () {

@@ -47,8 +47,9 @@ T2.build = function () {
     ub.setAttribute('aria-label', 'Undo (long-press: replay the last move)');
   }
   if (!document.getElementById('t2rim')) { var rim = document.createElement('div'); rim.id = 't2rim'; rim.setAttribute('data-tbl', 'rim'); rim.setAttribute('data-art', 'track'); board.appendChild(rim); ['pointerdown', 'mousedown', 'touchstart'].forEach(function (k) { rim.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); }); }
-  T2.el('t2mat', 'div', app).setAttribute('data-tbl', 'mat');
-  T2.el('t2tray', 'div', app).setAttribute('data-tbl', 'tray');
+  var mE = T2.el('t2mat', 'div', app); mE.setAttribute('data-tbl', 'mat'); mE.setAttribute('data-art', 'table');   /* the wooden table edge itself: printed surface, never an indicator */
+  var tE = T2.el('t2tray', 'div', app); tE.setAttribute('data-tbl', 'tray'); tE.setAttribute('data-art', 'table');
+  var tp2 = document.getElementById('t2top'); if (tp2) tp2.setAttribute('data-art', 'table');
   var btE = T2.el('t2bt', 'div', board); btE.setAttribute('data-tbl', 'battle'); if (!btE._w) { btE._w = 1; ['pointerdown', 'mousedown', 'touchstart'].forEach(function (k) { btE.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); }); }
   T2.el('t2ghost', 'div', document.body).setAttribute('aria-hidden', 'true');
   if (!T2.wired) { T2.wired = true; T2.wire(); }
@@ -185,16 +186,16 @@ T2.tapRegion = function (rid) {
   T2.play(m); return true;
 };
 T2.pickDie = function (i) {
-  var me = T2.me(); if (!(T2.myTurn() && G.phase === 'act' && !G.pend && !SIMPLE.pending) || G.used[me][i]) { T2.shake('.t2d[data-i="' + i + '"]'); return; }
+  var me = T2.me(); if (!(T2.myTurn() && G.phase === 'act' && !G.pend && !SIMPLE.pending) || G.used[me][i]) { T2.dieZoom(i, me); return; }
   var f0 = G.dice[me][i], why0 = !T2.faceInPlay(f0) ? DICE.word(f0) + ' die: not used in this chapter yet' : !validMoves(G).some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }) ? DICE.word(f0) + ' die: nothing it can do now' : '';
-  if (why0 && !T2.lamp) { T2.res = { txt: why0, until: Date.now() + 2200 }; T2.shake('.t2d[data-i="' + i + '"]'); T2.later(2250); render(); return; }
+  if (why0 && !T2.lamp) { T2.sfx('knock'); T2.dieZoom(i, me); return; }
   if (T2.lamp) {   // the lamp turns this die into another face: the faces it can become appear beside it
     T2.lampI = T2.lampI === i ? -1 : i; T2.sfx('lift'); render(); return;
   }
   T2.res = null; T2.from = null; T2.sel = T2.sel === i ? -1 : i; T2.sfx(T2.sel >= 0 ? 'lift' : 'knock'); render();
 };
 T2.undo = function () {
-  if (!T2.snap || !T2.myTurn() || T2.snap.t !== G.turn) { T2.shake('#t2undo'); return; }
+  if (!T2.snap || !T2.myTurn() || T2.snap.t !== G.turn) { T2.sfx('card'); T2.zoom('<div class="scard"><p class="sk">Undo</p><h3>Nothing to take back</h3><p>Undo takes back your last move of this turn, before the next one. Hold the button to watch the last move again.</p></div>', null); return; }
   try { G = JSON.parse(T2.snap.g); } catch (e) { return; }
   T2.snap = null; T2.sel = -1; T2.from = null; SIMPLE.cur = null; SIMPLE.pending = null; T2.sfx('knock'); clearTimeout(UI.timer); UI.due = 0; UI.hold = false; step();
 };
@@ -209,14 +210,14 @@ T2.corners = function () {   // the map's 4 corners on screen (the tilt makes th
 };
 T2.fitAll = function () {   // the board fills its place on the table edge to edge (a little tilt); Table view shows the whole map. Pinch or drag to look around
   var b = document.getElementById('board'), svg = document.querySelector('#map svg'); if (!b || !b.clientWidth || !svg) return; try { if (window.TB && TB.setTilt && document.getElementById('tilt')) TB.setTilt(); } catch (e) { }
-  var whole = !T2.small(); MV.fit();   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
+  var whole = !T2.small(); MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
     var f = whole ? Math.min((bb.width - 10) / (c.r - c.l), (bb.height - 40) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
-    MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole && MV.k < MV.minK) MV.minK = MV.k; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
+    MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; } MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
     q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + bb.height / 2) - (q.top + q.height / 2); MV.apply();
   }
-  if (whole) { MV.ty += 14; MV.apply(); }   // the printed tracks run along the board's top edge
+  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += 14; MV.apply(); }   // the printed tracks run along the board's top edge
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
@@ -294,7 +295,7 @@ T2.bar = function (n, v, cls, extra) { var h = ''; for (var i = 0; i < n; i++) h
 T2.wboxHtml = function () {   // the Watch box beside the relic road: the dice the Night Court sent to find the relic (dark), the Empire's walking dice (ivory)
   var hn = T2.huntNow && T2.huntNow(), g = hn ? T2.huntN() : (G.hb && G.hb.g) || 0, d = hn ? 0 : (G.hb && G.hb.d) || 0, h = '';
   for (var i = 0; i < Math.min(g, 6); i++) h += '<i class="wd g"></i>'; for (var j = 0; j < Math.min(d, 4); j++) h += '<i class="wd d"></i>';
-  return '<span class="t2wbox' + (hn ? ' tgt' + (T2.bestTarget === 'wb2' ? ' pulse' : '') : '') + (T2.wbT > Date.now() ? ' ring' : '') + '" id="t2wbox" role="button" tabindex="0" aria-label="Watch box: ' + g + ' Night Court dice">' + ico('eye', '#f6ead0', 12) + h + '</span>';
+  return '<span class="t2wbox' + (hn ? ' tgt' + (T2.bestTarget === 'wb2' ? ' pulse' : '') : '') + (T2.wbT > Date.now() ? ' ring' : '') + '" id="t2wbox" role="button" tabindex="0" aria-label="Watch box">' + ico('eye', '#f6ead0', 22) + h + '</span>';
 };
 T2.rimHtml = function () {   // INDICATOR-DIET: the three tracks are printed on the board's border, flat, no numbers (tap = the Table view window; lit only when a move uses them)
   var t = SIMPLE.track(), F = G.F, gn = T2.goalNum(), tg = T2.tg || {}, bt = T2.bestTarget || '', max = window.TAINT_MAX || 12;
@@ -410,7 +411,7 @@ T2.line = function () {
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
-  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more dice in, or tap Done' : 'Put hunt dice in the Watch box';
+  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more hunt dice in, or tap Done' : 'Put hunt dice in the Watch box';
   if (T2.lamp) return T2.lampI < 0 ? 'Lamp lifted: tap the die to change' : 'Tap the face this die becomes';
   if (T2.sel >= 0) {
     if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r].some(function (x) { return x.kind === 'atk'; }); }) ? 'Tap gold to march, or red to attack' : 'Tap a gold region to march there';

@@ -423,3 +423,7 @@ body.t2 #t2tray .t2cards { height: auto !important; min-height: 0 !important; ma
 body.t2 .t2hds { max-width: none !important; flex: 1 1 100%; }
 body.t2 #t2tray .t2wbox { position: static !important; transform: none !important; left: auto; top: auto; }
 body.t2 #t2tray .t2wbox.tgt { box-shadow: inset 0 3px 8px rgba(0, 0, 0, .7), 0 0 0 3px #ffd76a, 0 0 14px rgba(255, 215, 106, .6); }
+body.t2 .t2hds { display: contents !important; }
+@media (max-width: 899px) { body.t2 #t2tray .t2card { width: 92px !important; height: 116px !important; } body.t2 #t2tray .t2card .art { flex-basis: 40px; } body.t2 #t2tray { gap: 4px; } }
+body.t2 .t2dice { gap: 6px; } body.t2 .t2hd { width: 56px !important; height: 56px !important; } body.t2 #t2tray .t2wbox { min-width: 104px; }
+body.t2 #t2tray .t2done { margin-left: 4px; }
