@@ -142,10 +142,11 @@ body.t2 #t2ghost.on { display: block; position: fixed; z-index: 30; width: 44px;
   body.t2 #t2top { grid-column: 1 / 3; } body.t2 #t2rim { grid-column: 1; grid-row: 2; } body.t2 #board { grid-column: 1 !important; grid-row: 3 !important; }
   body.t2 #t2tray { grid-column: 2; grid-row: 2 / 4; border-top: 0; border-left: 3px solid #8a6326; justify-content: flex-start; padding: 10px 12px 14px; gap: 10px; }
   #t2rim { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; } #t2rim .t2row.r1 { flex: 1 1 520px; } #t2rim .t2row.r2 { flex: 1 1 520px; }
-  .t2lb { font-size: 14px; } .t2trk .cells > i { height: 16px; } .t2nat b { font-size: 14px; }
+  .t2lb { font-size: 16px; } .t2trk .cells > i { height: 16px; } .t2nat b { font-size: 16px; } body.t2 .t2scen em { font-size: 16px; } body.t2 .t2scen { width: 84px; height: 108px; transform: none; } body.t2 .t2tok b, body.t2 .bneed { font-size: 16px; }
   .t2say { font-size: 16px; line-height: 20px; min-height: 40px; order: 2; margin-top: auto; } .t2cards { order: 1; } .t2dice { order: 3; }
+  #t2zoom .zc { transform: scale(1.3); max-height: 66vh; animation: none; } .wslots .ws { font-size: 17px; min-width: 32px; height: 32px; line-height: 32px; }
   .t2cards { flex-direction: column; align-items: stretch; gap: 12px; } .t2scen { width: 74px; height: 100px; align-self: flex-start; font-size: 15px; }
-  .t2hand { height: 120px; } .t2card { width: 78px; height: 110px; margin: 0 -12px; } .t2card b { font-size: 14px; }
+  .t2hand { height: 120px; } .t2card { width: 84px; height: 116px; margin: 0 -12px; } .t2card b { font-size: 16px; }
   .t2decks { justify-content: flex-end; } .t2deck { width: 50px; height: 70px; }
   .t2dice { flex-wrap: wrap; } .t2d { width: 52px; height: 52px; } .t2d svg { width: 34px; height: 34px; }
   .t2p { width: 34px; height: 34px; } .t2tok b { font-size: 14px; }
@@ -174,3 +175,7 @@ html.nofx .t2d.roll, html.nofx .t2p, html.nofx .pulse, html.nofx #t2ghost { anim
 .scard .gflags span { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 10px; background: #b0261e; color: #fff; font-weight: 700; } .scard .gflags span.ok { background: #2f5fc4; }
 .t2rd { padding: 3px 4px; border-radius: 6px; background: #2a170b; box-shadow: inset 0 2px 4px rgba(0,0,0,.7); }
 #t2rim .t2rd .t2d { border-radius: 5px !important; background: linear-gradient(150deg, #8a2a20, #4a0c08) !important; box-shadow: inset 0 -2px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25), 0 2px 2px rgba(0,0,0,.5) !important; }
+
+body.t2 #map text.t2hide { display: none; }
+.t2row.r0.acting { background: linear-gradient(90deg, transparent, rgba(176,38,30,.28)); border-radius: 6px; } .t2row.r0.acting .t2rd { box-shadow: 0 0 0 2px #e0533f, 0 0 12px #e0533f, inset 0 2px 4px rgba(0,0,0,.7); }
+.t2seat.g { animation: t2pulse 1.4s ease-in-out infinite; }

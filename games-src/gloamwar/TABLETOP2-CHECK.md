@@ -48,4 +48,29 @@ takes over the main screen and switches the old layers' overlays off. Rules engi
 | (e) Monkey 1000 taps x 3 seeds (temp copy with executablePath) | seeds 1, 2, 3: **0 errors, 0 stuck** |
 | (f) Scenarios rewritten for the table (gw-table, gw-die, gw-army, gw-battle, gw-watch, gw-card, gw-scen, gw-rival, gw-small, gw-gloam, gw-company, gw-event + result, rules, menu) | build-all --quick: **PASS** (all scenarios, 3 sizes) |
 | Contact sheets (phone --sat 59 --sab 34, PC) `proof/table2/` | looked at: whole board, tracks, tray, battle tray beside the region, card zoom, scenario card, veiled small table |
-| Frame rate, full board (104 regions, 38 armies), panned every frame | see below |
+| Frame rate, full board (104 regions, 38 armies), panned every frame (`tools/t2-fps.js`) | phone emulation 49-57 fps on this GPU-less box under load 5-6 (old screen, same probe and load: 26-36 fps). Board glows are static so they never repaint the tilted board per frame. Real phones not measured |
+| Bot sim note | A fresh plain-bot camp-sim (AI 'normal' both sides, no chapter plan, 20 games each, own limits) of the first 20 chapters: 0-95% (c02 0%, c11 5%: hold chapters the plain bot gives up; c10, c13, c51 95%). Engine and campaign data are untouched here, so this is the existing balance, not a regression; camp-test's bands pass and the lit-only blind player wins c01 and c05 |
+
+## Casual-gamer reviews (fresh Opus reviewers, phone 402x874, real taps, real speed, about 20 min each)
+| | Round 1 (`CASUAL-REVIEW.md`) | Round 2 (`CASUAL-REVIEW-2.md`) |
+|---|---|---|
+| FUN / CLARITY / TABLETOP FEEL / PACING / PHONE | 5 / 4 / 7 / 4 / 6 | 5 / 4 / 6 / 4 / 6 |
+| "Feels like the real board game" | no | no |
+
+Fixed after round 1: objective flags on the goal towns (blue held, red not), named on the scenario card; retreat from a goal town
+glows red and the line says so; battle rows labelled with a side crest, the hit number (5+) and a sword per hit, plus a losses row;
+the lifted army stays lifted; the veil never hides your armies or goals; the scenario card shows the chapter title; the dish and the
+rival dice look like pieces; long-press hint in chapters 1-2; quicker rival; result line "you kept 97% of your troops".
+Fixed after round 2: an off-target tap mid-move does nothing (no info card, never over a battle); the lifted die stays lifted;
+the relic answers taps on its figures in the close view; the points track shows only in chapters that score points; the rival's
+edge glows while it acts; quicker rival steps (normal 0.6 s per action); PC text >= 16 px; whole board re-fitted on every resize.
+
+Not fixed (kept by the owner's spec or outside this redesign): dice stay until tapped (spec); chapter 1 length and its lack of a
+real choice, the story and briefing slides before play, "60 chapters" (campaign content); a Furnace step counter on the board
+(next); first-time cards for new dice faces (long-press reads any die).
+
+## Deploys
+09:20 UTC and 09:43 UTC (`build-all.py --deploy gloamwar`, scenarios PASS), stamped; live md5 == `games/gloamwar/index.html`.
+
+FEELS LIKE THE REAL BOARD GAME: no (both reviewers), because the table now looks the part, but chapters 1-2 still play as a
+short repeated loop with few real choices and long story/briefing windows before play, which is campaign pacing work.
