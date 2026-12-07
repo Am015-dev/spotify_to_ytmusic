@@ -33,7 +33,16 @@ function play(c, g, bot, lv) {
   if (!res) res = { won: false, rounds: SC.metrics(G).rounds, stuck: true };
   res.dec = dec; res.lim = lim; return res;
 }
-module.exports = { play, BOTS };
+// the title screen's quick game: you vs one rival at lv, 18 rounds (roundLim), highest score wins
+function playQuick(g, bot, lv, len) {
+  const G = WH.newGame({ players: 2, seats: [{ ai: null, name: 'You' }, { ai: lv || 'normal', name: 'Rival' }], seed: 4000 + g * 7919, map: 'A', roundLim: len == null ? 18 : len });
+  R = 555 + g * 101; let steps = 0, dec = 0;
+  while (!G.over && steps++ < 80000) { const seat = WH.toMove(G); let mv; if (seat === 0) { if (origLegal(G).length > 1) dec++; mv = bot === 'random' ? pick(origLegal(G)) : bot === 'lit' ? (G.pend[G.pend.length - 1].k === 'keep' ? AI.choose(G, 'normal') : origLegal(G)[0]) : AI.choose(G, bot === 'expert' ? 'hard' : 'normal'); } else mv = AI.choose(G, G.seats[seat].ai); WH.apply(G, mv); }
+  const v0 = WH.vp(G, 0), v1 = WH.vp(G, 1);
+  return { won: G.over && v0 > v1, margin: v0 - v1, dec, over: G.over };
+}
+module.exports = { play, playQuick, BOTS };
+if (require.main === module && A.quick) { const n = +(A.n || 20), rs = []; for (let g = 0; g < n; g++) rs.push(playQuick(g, A.bot || 'random', A.lv, A.len != null ? +A.len : 18)); process.stdout.write(JSON.stringify({ quick: A.lv || 'normal', bot: A.bot, w: rs.filter(r => r.won).length, n, margin: rs.map(r => r.margin), over: rs.filter(r => r.over).length }) + '\n'); process.exit(0); }
 if (require.main === module) {
   const bot = A.bot || 'random', n = +(A.n || 20), off = +(A.off || 0), ids = A.ids && A.ids !== 'all' ? A.ids.split(',') : null;
   const [sh, shs] = (A.shard || '0/1').split('/').map(Number);
