@@ -137,9 +137,9 @@
   PE.owned = function (s, side) { var c = PE.ch(s); return c.lit.filter(function (i) { return s.p[i].o === side; }).length; };
 
   // ---------- rolling ----------
-  PE.roll = function (s) {   // R2: the side to act rolls its dice; each face is one picture of its chapter's die
+  PE.roll = function (s, force) {   // R2: the side to act rolls its dice; each face is one picture of its chapter's die (force: scripted teaching rolls)
     var c = PE.ch(s), faces = s.turn === 'E' ? c.facesE : c.facesN, n = PE.nDice(s, s.turn);
-    s.dice[s.turn] = []; for (var i = 0; i < n; i++) s.dice[s.turn].push(faces[Math.floor(rnd(s) * 6)]);
+    s.dice[s.turn] = []; for (var i = 0; i < n; i++) { var f = faces[Math.floor(rnd(s) * 6)]; s.dice[s.turn].push(force && force[i] ? force[i] : f); }
     s.plan = []; s.phase = 'place'; return s.dice[s.turn].slice();
   };
 
@@ -256,10 +256,14 @@
   };
 
   // ---------- resolving the plan (Done) ----------
-  PE.commit = function (s) {   // returns the events, in order, for the table to animate
-    var side = s.turn, ev = [], c = PE.ch(s);
-    s.plan.forEach(function (m) {
-      if (s.win) return;
+  PE.commit = function (s) {   // resolve the whole plan and end the turn; returns the events, in order, for the table to animate
+    var ev = []; while (s.plan.length && !s.win) ev = ev.concat(PE.resolveNext(s)); return ev.concat(PE.finish(s));
+  };
+  PE.finish = function (s) { var ev = []; s.plan = []; s.dice[s.turn] = []; if (!s.win) endTurn(s, ev); return ev; };
+  PE.resolveNext = function (s) {   // resolve the first placed die/card only (the table animates one at a time)
+    var side = s.turn, ev = [], c = PE.ch(s), m = s.plan.shift();
+    if (!m || s.win) return ev;
+    (function () {
       var t = m.t, p = typeof t === 'number' ? s.p[t] : null;
       if (m.k === 'B' && p && p.o === side) {   // R5 muster
         if (figs(p) < 3) { if (horseMuster(s, side, t)) p.h++; else p.f++; ev.push({ t: 'muster', p: t, side: side, kind: horseMuster(s, side, t) ? 'h' : 'f' }); }
@@ -283,9 +287,8 @@
       else if (m.k === 'fire' && p) { var burnt = lose(p, Math.min(2, p.f + p.h)); s.cardsUsed.push('fire'); ev.push({ t: 'fire', p: t, lost: burnt }); }
       else if (m.k === 'varan' && p) { var add = 2; while (add-- > 0) { if (figs(p) < 3) p.h++; else if (p.f > 0) { p.f--; p.h++; } } s.cardsUsed.push('varan'); ev.push({ t: 'varan', p: t }); }
       else if (m.k === 'bless') { s.corr = Math.max(0, s.corr - 2); s.cardsUsed.push('bless'); ev.push({ t: 'cleanse', n: 2, corr: s.corr, card: 1 }); }
-    });
-    s.plan = []; s.dice[side] = [];
-    if (!s.win) endTurn(s, ev);
+    })();
+    ev.forEach(function (e) { e.die = m.k; e.side = e.side || side; });
     return ev;
   };
   function step(s, ev) {   // R13-R16: relic one station on; at the Furnace you win; otherwise the Watch rolls
