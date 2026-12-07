@@ -47,7 +47,30 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
   v += s === 'D' ? ring : -ring;
   v += (G.hand[s].length - G.hand[o].length) * 0.4;
   ['queen', 'kindled', 'vael', 'marshal', 'voice'].forEach(function (c) { if (isOnMap(G, c)) v += (CHARS[c].side || 'D') === s ? 3 : -3; });
-  return v;
+  return v + goalVal(G, s);
+}
+// a campaign chapter's goal, seen by both computer players: the chapter's side pushes it, the rival fights it (AI.gw by level; same
+// information the human has: the goal is on screen)
+AI.GW = { easy: 0.35, normal: 1, hard: 1.4, expert: 1.4 };
+function goalProg(G) {
+  var sc = G.scn, g = sc.goal, me = sc.side, o = other(me);
+  switch (g.k) {
+    case 'take': case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8; }, 0);
+    case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3;
+    case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0);
+    case 'walk': return ((sc.walk || 0) + (G.F.moved || 0)) * 6 - G.F.taint * 1.5;
+    case 'road': return Math.max(0, G.F.road + 1) * 7 - Math.max(0, gateDist(G.F.loc) - G.F.prog) * 3 - G.F.taint * 1.5;
+    case 'safe': return -G.F.taint * 4 - (G.F.hid ? 0 : 2);
+    case 'taint': return G.F.taint * 5 + (G.F.hid ? 0 : 2);
+    case 'vp': return vpOf(G, me) * 8;
+    case 'kill': return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
+  }
+  return 0;
+}
+function goalVal(G, s) {
+  if (!G.scn || !G.scn.goal) return 0;
+  var w = AI.GW[AI._lv || 'normal'] || 1; if (!w) return 0;
+  return (s === G.scn.side ? 1 : -1) * w * goalProg(G);
 }
 function riskOfMove(G) {
   if (G.F.road >= 0) return 1;
@@ -114,7 +137,7 @@ function amoveGain(G, s, m) {   // greedy: best single move gain (memo per decis
 }
 function pickBest(list, L, G) {
   if (!list.length) return null;
-  var noise = L === 'easy' ? 3.2 : L === 'normal' ? 0.7 : 0.15;
+  var noise = L === 'easy' ? 3.2 : L === 'normal' ? 0.7 : L === 'expert' ? 0 : 0.15;
   list.forEach(function (x) { x.v += (aiRand(G) - 0.5) * noise; });
   list.sort(function (a, b) { return b.v - a.v; });
   return list[0].m;
@@ -122,7 +145,7 @@ function pickBest(list, L, G) {
 function evalMoves(G, s, ms, L) {   // exact one-step lookahead on a clone
   return pickBest(ms.map(function (m) { var c = aiClone(G); try { performMove(c, m); } catch (e) { return { m: m, v: -1e6 }; } return { m: m, v: posVal(c, s) }; }), L, G);
 }
-AI.move = function (G, L) { var m = aiPick(G, L); if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
+AI.move = function (G, L) { var pl = AI._lv; AI._lv = L || 'normal'; var m; try { m = aiPick(G, L); } finally { AI._lv = pl; } if (m) { var c = {}; for (var k in m) if (k[0] !== '_') c[k] = m[k]; return c; } return m; };
 function aiPick(G, L) {
   L = L || 'normal'; var s = sideToAct(G), ms = validMoves(G); if (!ms.length) return null; if (ms.length === 1) return ms[0];
   var F = G.F;
@@ -134,14 +157,27 @@ function aiPick(G, L) {
     return { t: 'cdone' };
   }
   if (G.phase === 'hunt') {
-    var hr = huntRange(G), want = F.road >= 0 ? 9 : gateDist(F.loc) - F.prog <= 4 ? Math.max(3, companions(G).length - 1) : 2; if (companions(G).length >= 5 && G.turn >= 3) want++; if (L === 'easy') want = Math.max(1, want - 1); if (G.turn === 1) want = Math.max(hr[0], 1); if (G.scn && G.scn.huntMax) want = Math.min(want, G.scn.huntMax);   // a teaching chapter caps the rival's hunt so the Lantern can walk
+    var hr = huntRange(G), want = F.road >= 0 ? 9 : gateDist(F.loc) - F.prog <= 4 ? Math.max(3, companions(G).length - 1) : 2; if (companions(G).length >= 5 && G.turn >= 3) want++; if (L === 'easy') want = Math.max(1, want - 1); else if (G.scn && G.scn.side === 'D' && s === 'G' && /^(walk|road|safe)$/.test(G.scn.goal.k)) want++; if (G.turn === 1) want = Math.max(hr[0], 1); if (G.scn && G.scn.huntMax) want = Math.min(want, G.scn.huntMax);   // a teaching chapter caps the rival's hunt so the Lantern can walk
     return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], want)) };
   }
   // action phase
   AI._memo = {};
   var sc = ms.map(function (m) { return { m: m, v: scoreTop(G, s, m, L) }; });
+  if (L === 'expert') return expertPick(G, s, sc);
   return pickBest(sc, L, G);
 };
+// expert: the best few top-level moves are played out on a copy (follow-ups by the hard player) and judged by the position after
+function expertPick(G, s, sc) {
+  sc.sort(function (a, b) { return b.v - a.v; });
+  var base = posVal(G, s), top = sc.slice(0, 5), best = null;
+  top.forEach(function (x) {
+    var c = aiClone(G), k = 0;
+    try { performMove(c, x.m); while (!c.win && c.pend && sideToAct(c) === s && k++ < 30) { var f = aiPick(c, 'hard'); if (!f) break; performMove(c, f); } } catch (e) { return; }
+    var v = (posVal(c, s) - base) + x.v * 0.6;
+    if (!best || v > best.v) best = { m: x.m, v: v };
+  });
+  return best ? best.m : sc[0].m;
+}
 function pendChoice(G, s, ms, L) {
   var p = G.pend, F = G.F, d = p.d;
   switch (p.h) {
