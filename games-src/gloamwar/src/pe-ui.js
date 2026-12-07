@@ -71,8 +71,8 @@
     '<div id="pe-top"><button class="pe-ic" id="pe-menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
     '<span class="pe-chap" id="pe-chap"></span>' +
     '<button class="pe-ic" id="pe-rules" type="button" aria-label="Rulebook"><svg viewBox="0 0 24 24"><path d="M5 4h6c1 0 1 1 1 1v15s0-1-1-1H5zM19 4h-6c-1 0-1 1-1 1v15s0-1 1-1h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>' +
+    '<div id="pe-far"><div id="pe-watch" class="pe-mat" aria-label="The Watch mat"><b class="pe-matt">Watch</b><div id="pe-wdice"></div></div><div id="pe-ctray" class="pe-mat" aria-label="Night Court dice"><b class="pe-matt">Night Court</b><div id="pe-cdice"></div></div></div>' +
     '<div id="pe-wrap" data-board>' +
-      '<div id="pe-far"><div id="pe-watch" class="pe-mat" aria-label="The Watch mat"><b class="pe-matt">Watch</b><div id="pe-wdice"></div></div><div id="pe-ctray" class="pe-mat" aria-label="Night Court dice"><b class="pe-matt">Night Court</b><div id="pe-cdice"></div></div></div>' +
       '<div id="pe-mid"><div id="pe-road" class="pe-track" aria-label="The relic road" data-tgt="road"></div><div id="pe-bwrap"><svg id="pe-board" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet"></svg></div><div id="pe-corr" class="pe-track" aria-label="Corruption" data-tgt="corr"></div></div>' +
       '<div id="pe-near"><div id="pe-say" aria-live="polite"></div><div id="pe-rounds" aria-label="Rounds left"></div></div>' +
     '</div>' +
@@ -104,15 +104,21 @@
     var cp = CEN[0], fu = CEN[12];
     h += '<g transform="translate(' + (cp[0] + 9) + ' ' + (cp[1] + 2) + ')"><path d="M-4 0v-3a4 4 0 0 1 8 0V0z" fill="#e3b13e" stroke="#5a3a10" stroke-width=".4"/><path d="M0-7v-2" stroke="#5a3a10" stroke-width=".5"/><rect x="-5" y="0" width="10" height="2" fill="#c4932c" stroke="#5a3a10" stroke-width=".4"/></g>';
     h += '<g transform="translate(' + (fu[0] + 9) + ' ' + (fu[1] + 2) + ')"><path d="M-4 2l1-7h6l1 7z" fill="#4a2a1a" stroke="#1a0c06" stroke-width=".4"/><path d="M-1.6-1c-.6-2 1-3 .6-5 2 1.4 2.4 3 1.6 5z" fill="#f08a24"/></g>';
-    for (i = 0; i < 14; i++) { if (!PE.lit(S, i)) continue; var nm = BD.names[i]; h += '<text class="pe-name" x="' + CEN[i][0] + '" y="' + (CEN[i][1] + 9.3) + '" text-anchor="middle">' + nm + '</text>'; }
     // nation banners
     c.allies.concat(c.foes).forEach(function (k) { var nat = PE.NATIONS[k], p = CEN[nat.p], col = nat.side === 'E' ? '#b8862c' : '#4f7a64'; h += '<g class="pe-nat" transform="translate(' + (p[0] - 9.5) + ' ' + (p[1] - 1) + ')"><path d="M0 4V-7" stroke="#2a1c10" stroke-width=".6"/><path d="M0-7h5l-1.5 2 1.5 2H0z" fill="' + col + '" stroke="#2a1c10" stroke-width=".3"/></g>'; });
     h += '</g><g id="pe-figs" pointer-events="none"></g><g id="pe-pd"></g><g id="pe-fx" pointer-events="none"></g>';
-    B.innerHTML = h;
-    // small chapters: the camera frames only the provinces in play (bigger provinces on the phone)
+    B.innerHTML = defs + '<g id="pe-world">' + h.slice(defs.length) + '</g><g id="pe-names" pointer-events="none"></g>';
+    fit();
+  }
+  function fit() {   // the SVG works in screen pixels (so printed names are real 13-15 px text); the map sits in a scaled group. Small chapters frame only the provinces in play.
+    var box = $('#pe-bwrap').getBoundingClientRect(), W = Math.max(50, box.width), H = Math.max(50, box.height), c = PE.ch(S);
     var xs = [], ys = []; c.lit.forEach(function (i) { BD.cells[i].forEach(function (q) { xs.push(q[0]); ys.push(q[1]); }); });
     var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.max(0, Math.min.apply(0, ys) - 4), y1 = Math.max.apply(0, ys);
-    B.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + (x1 - x0) + ' ' + (y1 - y0));
+    var k = Math.min(W / (x1 - x0), H / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2 - x0 * k, oy = (H - (y1 - y0) * k) / 2 - y0 * k;
+    B.setAttribute('viewBox', '0 0 ' + W + ' ' + H); $('#pe-world').setAttribute('transform', 'matrix(' + k + ' 0 0 ' + k + ' ' + ox + ' ' + oy + ')');
+    U.k = k; var fs = innerWidth >= 820 ? 15 : 13, nh = '';
+    for (var i = 0; i < 14; i++) { if (!PE.lit(S, i)) continue; nh += '<text class="pe-name" x="' + (CEN[i][0] * k + ox).toFixed(1) + '" y="' + ((CEN[i][1] + 9.3) * k + oy).toFixed(1) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + BD.names[i] + '</text>'; }
+    $('#pe-names').innerHTML = nh;
   }
   function drawFigs() {
     var h = '';
@@ -173,12 +179,12 @@
     var pd = '';
     S.plan.forEach(function (m, j) {
       var face = FACE[m.k] ? dieSvg(FACE[m.k]) : null;
-      if (typeof m.t === 'number') { var cc = CEN[m.t]; pd += '<g class="pe-pdie" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="#3a2a1a" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<text x="4.5" y="6.6" font-size="5" text-anchor="middle">★</text>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
+      if (typeof m.t === 'number') { var cc = CEN[m.t]; pd += '<g class="pe-pdie" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="#3a2a1a" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
     });
     $('#pe-pd').innerHTML = pd;
     var offB = S.plan.filter(function (m) { return typeof m.t !== 'number'; }), ro = '';
     $('#pe-road').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); }); $('#pe-corr').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); }); $('#pe-watch').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); });
-    offB.forEach(function (m) { var box = m.t === 'road' ? $('#pe-road') : m.t === 'corr' ? $('#pe-corr') : $('#pe-watch'); var d = el('button', 'pe-pd', FACE[m.k] ? dieSvg(FACE[m.k]) : '★'); d.type = 'button'; d.dataset.pi = m.i >= 0 ? m.i : m.k; d.setAttribute('aria-label', 'Take the die back'); box.appendChild(d); });
+    offB.forEach(function (m) { var box = m.t === 'road' ? $('#pe-road') : m.t === 'corr' ? $('#pe-corr') : $('#pe-watch'); var d = el('button', 'pe-pd', FACE[m.k] ? dieSvg(FACE[m.k]) : '<svg viewBox="0 0 100 70">' + CARDART[m.k] + '</svg>'); d.type = 'button'; d.dataset.pi = m.i >= 0 ? m.i : m.k; d.setAttribute('aria-label', 'Take the die back'); box.appendChild(d); });
   }
   function drawCourt(dice, placedN) {
     var h = ''; (dice || []).forEach(function (f, i) { h += i < (placedN || 0) ? '<span class="pe-slot n"></span>' : dieHtml(f, i, 'N'); }); $('#pe-cdice').innerHTML = h;
@@ -315,7 +321,7 @@
   }
   function markUsed(i) { var d = $('#pe-cdice').querySelectorAll('.pe-die')[i]; if (d) d.classList.add('spent'); }
   function rectOf(t) {
-    if (typeof t === 'number') { var pg = B.querySelector('polygon.pe-prov[data-p="' + t + '"]'), m = B.getScreenCTM(); if (!m) return null; var c = CEN[t], pt = B.createSVGPoint(); pt.x = c[0]; pt.y = c[1]; var q = pt.matrixTransform(m); return { x: q.x, y: q.y }; }
+    if (typeof t === 'number') { var m = $('#pe-world').getScreenCTM(); if (!m) return null; var c = CEN[t], pt = B.createSVGPoint(); pt.x = c[0]; pt.y = c[1]; var q = pt.matrixTransform(m); return { x: q.x, y: q.y }; }
     var e = t === 'road' ? $('#pe-relic') : t === 'corr' ? $('#pe-cn') : $('#pe-watch'); if (!e) return null; var r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
   function flyCourtDie(m, k) {
@@ -417,10 +423,10 @@
   var RULES = [
     ['Roll', 'Tap your tray: 3 dice roll. Each face is a picture.', '<g transform="translate(6 10)">' + [0, 1, 2].map(function (j) { return '<g transform="translate(' + j * 30 + ' ' + (j % 2) * 4 + ') rotate(' + (j * 14 - 12) + ' 12 12)"><rect width="24" height="24" rx="5" fill="#f6efdf" stroke="#3a2a1a"/><svg x="2" y="2" width="20" height="20" viewBox="0 0 100 100">' + FACE['BLS'[j]] + '</svg></g>'; }).join('') + '</g>'],
     ['Place', 'Drag each die onto the board. March on your land = +1 figure. March next door = attack.', '<rect x="4" y="6" width="44" height="34" rx="4" fill="#d9bfe0" stroke="#4a3622"/><rect x="52" y="6" width="44" height="34" rx="4" fill="#98a59e" stroke="#4a3622"/>' + figSvg('f', 'E', 20, 30, 1.8) + figSvg('f', 'E', 32, 30, 1.8) + figSvg('f', 'N', 74, 30, 1.8) + '<path d="M34 16 Q50 4 66 16" fill="none" stroke="#8a2433" stroke-width="2.4" marker-end="url(#ar)"/>'],
-    ['Battle', 'One die per figure. Highest against highest; the lower die loses a figure. Ties: attacker.', '<g transform="translate(18 6)">' + [5, 3].map(function (v, j) { return '<g transform="translate(' + j * 18 + ' 0)"><rect width="15" height="15" rx="3" fill="#f6efdf" stroke="#3a2a1a"/><svg width="15" height="15" viewBox="0 0 100 100">' + pips(v) + '</svg></g>'; }).join('') + '<g transform="translate(0 20)"><rect width="15" height="15" rx="3" fill="#2c3634" stroke="#3a2a1a"/><svg width="15" height="15" viewBox="0 0 100 100" fill="#e8efe6">' + pips(4) + '</svg></g><path d="M40 7l12 0M40 27l12 0" stroke="#3a2a1a" stroke-width="1.5"/><text x="56" y="11" font-size="9" fill="#2a6a2a">win</text><text x="56" y="31" font-size="9" fill="#8a2433">loses 1</text></g>'],
+    ['Battle', 'One die per figure. Highest against highest; the lower die loses a figure. Ties: attacker.', '<g transform="translate(18 6)">' + [5, 3].map(function (v, j) { return '<g transform="translate(' + j * 18 + ' 0)"><rect width="15" height="15" rx="3" fill="#f6efdf" stroke="#3a2a1a"/><svg width="15" height="15" viewBox="0 0 100 100">' + pips(v) + '</svg></g>'; }).join('') + '<g transform="translate(0 20)"><rect width="15" height="15" rx="3" fill="#2c3634" stroke="#3a2a1a"/><svg width="15" height="15" viewBox="0 0 100 100" fill="#e8efe6">' + pips(4) + '</svg></g><path d="M18 22l4-12" stroke="#2a6a2a" stroke-width="2"/>' + figSvg('f', 'N', 52, 30, 1.6) + '<path d="M46 20l12 10M58 20l-12 10" stroke="#8a2433" stroke-width="2.4"/></g>'],
     ['Relic', 'A Relic die moves the relic 1 step. Then the Watch rolls: each skull = Corruption +1.', '<g transform="translate(8 8)"><svg width="26" height="26" viewBox="0 0 100 100">' + FACE.L + '</svg><path d="M32 13h14" stroke="#3a2a1a" stroke-width="2"/>' + [0, 1, 2].map(function (j) { return '<g transform="translate(' + (50 + j * 15) + ' 4)"><rect width="13" height="13" rx="3" fill="#e9e1cf" stroke="#3a2a1a"/>' + (j === 1 ? '<svg width="13" height="13" viewBox="0 0 100 100">' + SKULL + '</svg>' : '<svg width="13" height="13" viewBox="0 0 100 100">' + pips(j + 3) + '</svg>') + '</g>'; }).join('') + '</g>'],
-    ['Fortify', 'A shield adds a defending die. Or put it on Corruption: -1.', '<g transform="translate(10 6)"><svg width="30" height="30" viewBox="0 0 100 100">' + FACE.S + '</svg><text x="40" y="22" font-size="11" fill="#2a1c12">+1 die  or  -1 Corruption</text></g>'],
-    ['Win', 'Relic reaches the Furnace, or you hold enough provinces 3 rounds. Lose: capital falls, Corruption 8, or time runs out.', '<g transform="translate(8 4)"><svg width="30" height="34" viewBox="0 0 20 20"><path d="M4 18l2-12h8l2 12z" fill="#4a2a1a"/><path d="M8 12c-1-3 2-4 1-8 3 2 4 5 2 8z" fill="#f08a24"/></svg><svg x="44" y="2" width="30" height="30" viewBox="0 0 100 100">' + SKULL + '</svg><text x="78" y="22" font-size="11">8</text></g>']
+    ['Fortify', 'A shield adds a defending die. Or put it on Corruption: -1.', '<g transform="translate(10 6)"><svg width="30" height="30" viewBox="0 0 100 100">' + FACE.S + '</svg><path d="M36 16h10" stroke="#3a2a1a" stroke-width="2"/><rect x="50" y="6" width="16" height="16" rx="3" fill="#2c3634"/><svg x="50" y="6" width="16" height="16" viewBox="0 0 100 100" fill="#e8efe6">' + pips(3) + '</svg><rect x="74" y="4" width="14" height="22" rx="3" fill="#efe3c6" stroke="#5a1a14"/><path d="M77 15h8" stroke="#8a1a14" stroke-width="2.4"/></g>'],
+    ['Win', 'Relic reaches the Furnace, or you hold enough provinces 3 rounds. Lose: capital falls, Corruption 8, or time runs out.', '<g transform="translate(8 4)"><svg width="30" height="34" viewBox="0 0 20 20"><path d="M4 18l2-12h8l2 12z" fill="#4a2a1a"/><path d="M8 12c-1-3 2-4 1-8 3 2 4 5 2 8z" fill="#f08a24"/></svg><svg x="44" y="2" width="30" height="30" viewBox="0 0 100 100">' + SKULL + '</svg><g transform="translate(76 4)">' + [0, 1, 2, 3].map(function (j) { return '<rect x="' + (j % 2) * 8 + '" y="' + Math.floor(j / 2) * 13 + '" width="6" height="11" rx="1.5" fill="#8a1a14"/>'; }).join('') + '</g></g>']
   ];
   function openRules() {
     openWin('<h2>Rulebook</h2><div class="pe-rules">' + RULES.map(function (r, i) { return '<figure class="pe-rule"><svg viewBox="0 0 100 46"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a2433"/></marker></defs>' + r[2] + '</svg><figcaption><b>' + (i + 1) + '. ' + r[0] + '</b> ' + r[1] + '</figcaption></figure>'; }).join('') + '</div><p class="pe-small">Your turn: roll, place, press the hourglass. Then the Night Court does the same. You can take a die back until you press the hourglass.</p>', 'rules');
@@ -487,6 +493,6 @@
     handLoop();
     addBack();
   }
-  window.addEventListener('resize', function () { if (S) render(); });
+  window.addEventListener('resize', function () { if (S) { fit(); render(); } });
   boot();
 })();
