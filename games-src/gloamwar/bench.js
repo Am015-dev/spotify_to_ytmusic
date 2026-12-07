@@ -28,13 +28,14 @@ function play(c, g, bot, lv, capAdd) {
   const G = newGame({ seed: 9001 + g * 7919 + c.id.charCodeAt(2) * 31 + c.id.charCodeAt(1) * 7, deal: G => CAMPX.deal(G, c, flags, null, feats) });
   AI.s = 31 + g * 17; R = 555 + g * 101; SIMPLE._int = null;
   if (capAdd) G.scn.lim += capAdd;   // tuner: the limit lifted, win/loss turns recorded
-  const me = c.setup.side, rl = lvFor(c, lv), lim = c.setup.lim; let k = 0, bad = null, dec = 0, maxTaint = 0;
+  const me = c.setup.side, rl = lvFor(c, lv), lim = c.setup.lim; let k = 0, bad = null, dec = 0, maxTaint = 0, tk = 0, kt = 0;
   while (!G.win && k < 12000) {
     const s = sideToAct(G); let m;
     if (s === me) { if (validMoves(G).length > 1) dec++; m = BOTS[bot](G); } else m = AI.move(G, rl);
     if (!m) { bad = 'no move'; break; }
     try { performMove(G, m); } catch (e) { bad = 'throw ' + e.message; break; }
     G.ev = []; k++; if (G.F.taint > maxTaint) maxTaint = G.F.taint;
+    if (G.turn !== tk) { tk = G.turn; kt = 0; } else if (++kt > 600) { bad = 'loop t' + G.turn; break; }
   }
   const won = !!(G.win && G.win.side === me);
   return { g, won, turn: G.turn, lim, why: G.win ? G.win.why : 'stuck', dec, early: !won && G.turn < lim, bad, wt: won ? G.turn : null, lt: G.win && !won ? G.turn : null };
