@@ -162,7 +162,7 @@
     var me = S.turn === 'E' && !S.win, dice = S.dice.E, t = '';
     root.classList.toggle('turnE', me); root.classList.toggle('turnN', S.turn === 'N' && !S.win);
     if (me && S.phase === 'roll') { for (var i = 0; i < 3; i++) t += dieHtml(null, i, 'E idle'); }
-    else if (me) dice.forEach(function (f, i) { var placed = S.plan.some(function (m) { return m.i === i; }); t += placed ? '<span class="pe-slot"></span>' : dieHtml(f, i, 'E' + (U.lift === i ? ' up' : '') + (PE.targets(S, f).length ? ' live' : ' dead')); });
+    else if (me) dice.forEach(function (f, i) { var placed = U.busy || S.plan.some(function (m) { return m.i === i; }); t += placed ? '<span class="pe-slot"></span>' : dieHtml(f, i, 'E' + (U.lift === i ? ' up' : '') + (PE.targets(S, f).length ? ' live' : ' dead')); });
     $('#pe-tray').innerHTML = t;
     $('#pe-tray').classList.toggle('pulse', me && S.phase === 'roll' && !U.busy);
     var allPlaced = me && S.phase === 'place' && !PE.unplaced(S).some(function (i) { return PE.targets(S, dice[i]).length; });
@@ -179,7 +179,7 @@
     var pd = '';
     S.plan.forEach(function (m, j) {
       var face = FACE[m.k] ? dieSvg(FACE[m.k]) : null;
-      if (typeof m.t === 'number') { var cc = CEN[m.t]; pd += '<g class="pe-pdie" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="#3a2a1a" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
+      if (typeof m.t === 'number') { var cc = CEN[m.t]; var dk = S.turn === 'N'; pd += '<g class="pe-pdie' + (dk ? ' n' : '') + '" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (dk ? '#2c3634' : m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="' + (dk ? '#86b79c' : '#3a2a1a') + '" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
     });
     $('#pe-pd').innerHTML = pd;
     var offB = S.plan.filter(function (m) { return typeof m.t !== 'number'; }), ro = '';
@@ -310,11 +310,11 @@
     U.busy = true; render();
     PE.roll(S); var faces = S.dice.N.slice();
     return wait(500).then(function () { return tumble('#pe-cdice', faces, 'N'); }).then(function () {
-      PE.autoPlan(S, S.ai, 'court'); var plan = S.plan.slice(), placed = 0, p = Promise.resolve();
+      PE.autoPlan(S, S.ai, 'court'); var plan = S.plan.slice(), placed = 0, p = Promise.resolve(); S.plan = [];
       plan.forEach(function (m) {
         p = p.then(function () {
           if (S.win) return;
-          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); var ev = PE.resolveNext(S); return animate(ev, 'N', m); });
+          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); S.plan = [m]; var ev = PE.resolveNext(S); return animate(ev, 'N', m); });
         });
       });
       return p.then(function () { return endOf('N'); });
