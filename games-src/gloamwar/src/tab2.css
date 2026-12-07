@@ -220,14 +220,14 @@ body.t2 .t2seat.mine { box-shadow: 0 0 0 2px #ffd76a, 0 2px 3px rgba(0, 0, 0, .4
 .t2disc.riv.g { background: radial-gradient(circle at 35% 30%, #f0a090, #b0261e 55%, #4a0606); box-shadow: 0 2px 4px rgba(0, 0, 0, .55), 0 0 10px rgba(224, 83, 63, .8); }
 .t2disc.riv.d { background: radial-gradient(circle at 35% 30%, #a8c0f0, #2f5fc4 55%, #0c2a6b); box-shadow: 0 2px 4px rgba(0, 0, 0, .55), 0 0 10px rgba(80, 130, 230, .8); }
 .t2st.now i svg path, .t2st.now i svg rect { stroke: #2a1408; }
-body.t2 #t2mat .t2say { margin: 0; min-height: 38px; display: flex; align-items: center; justify-content: center; font: 700 16px/19px 'Alegreya Sans', sans-serif; color: #1a0d04; text-shadow: none; text-align: center; padding: 0 4px; }
+body.t2 #t2mat .t2say { margin: 0; min-height: 20px; display: flex; align-items: center; justify-content: center; font: 700 16px/19px 'Alegreya Sans', sans-serif; color: #1a0d04; text-shadow: none; text-align: center; padding: 0 4px; }
 /* the tray: big ivory dice with their word */
 body.t2 #t2tray { gap: 4px; padding-top: 6px; }
-body.t2 .t2cards { min-height: 0; margin-top: 0; height: 66px; align-items: center; }
-body.t2 .t2hand { height: 66px; align-items: center; }
-body.t2 .t2card { width: 46px; height: 64px; margin: 0 -7px; } body.t2 .t2card b { font-size: 12px; }
-body.t2 .t2deck { width: 38px; height: 54px; }
-body.t2 .t2dice { padding: 6px 8px 20px; min-height: 0; gap: 6px; }
+body.t2 .t2cards { min-height: 0; margin-top: 0; height: 58px; align-items: center; }
+body.t2 .t2hand { height: 58px; align-items: center; }
+body.t2 .t2card { width: 42px; height: 58px; margin: 0 -6px; } body.t2 .t2card b { font-size: 12px; }
+body.t2 .t2deck { width: 36px; height: 50px; }
+body.t2 .t2dice { padding: 5px 8px 18px; min-height: 0; gap: 6px; }
 body.t2 .t2dd { gap: 6px; flex-wrap: nowrap; }
 body.t2 .t2dice .t2d { --dz: min(58px, calc((100vw - 150px) / var(--n, 4))); width: var(--dz); height: var(--dz); border-radius: 10px; }
 body.t2 .t2dice .t2d > svg { width: 64%; height: 64%; }
@@ -251,7 +251,7 @@ html.nofx #t2R .t2ring circle, html.nofx .t2pl.ring, html.nofx .t2hand.ring { an
 .zbs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; } .zbtn { flex: 1 1 auto; min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 2px solid #8a6326; background: #ffd76a; color: #2a1408; font: 700 15px/1.1 'Alegreya Sans', sans-serif; cursor: pointer; } .zbtn.ghost { background: #f3e2b8; }
 /* PC: the turn mat at the left, the board in the middle, the tray at the right */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  body.t2 .gx-app { grid-template-columns: 236px minmax(0, 1fr) 256px !important; grid-template-rows: auto minmax(0, 1fr) !important; }
+  body.t2 .gx-app { grid-template-columns: 220px minmax(0, 1fr) 240px !important; grid-template-rows: auto minmax(0, 1fr) !important; }
   body.t2 #t2top { grid-column: 1; grid-row: 1; flex-wrap: wrap; padding: 10px 10px 4px; gap: 6px; background: #3b2414; }
   body.t2 #t2top .t2i { order: 0; } body.t2 #t2view { margin-left: auto; }
   body.t2 #t2rim { order: 9; flex: 1 1 100%; flex-direction: column; gap: 8px; margin-top: 6px; }
@@ -273,3 +273,4 @@ html.nofx #t2R .t2ring circle, html.nofx .t2pl.ring, html.nofx .t2hand.ring { an
   body.t2 .t2dice { flex-wrap: wrap; padding: 10px 10px 26px; row-gap: 26px; } body.t2 .t2dd { flex-wrap: wrap; row-gap: 26px; flex: 1 1 100%; }
   body.t2 .t2dice .t2d { --dz: 62px; } .t2d .dw { font-size: 15px; }
 }
+body.t2 #map .tok.tbf.fx .cnt { display: none; } body.t2 #map .tok.tbf.fx.t2n .cnt, body.t2 #map .tok.tbf.lp .cnt { display: inline; }

@@ -1,5 +1,5 @@
 // TABLETOP2-CHECK acceptance (a) + (b): in 10 sampled table states on phone 402x874 and PC 1366x768 the main screen shows
-// (a) at most 4 icons (#t2top) + at most 1 text line outside the table's printed objects (the quiet line .t2say, <= 8 words), and
+// (a) at most 4 icons (#t2top) + at most 1 text line outside the table's printed objects (the mat caption .t2say, 1-9 words; the turn mat counts as table, spec rule 2 as updated 7 Dec), and
 // (b) no fixed/absolute element over the board except table objects ([data-tbl]: tracks, tray, battle tray), the card zoom and windows.
 // Also: no visible element of the old chrome (turn rail, dock buttons, banners, toasts, odds chips, coach, war-table cards).
 // node tools/t2-audit.js [base=http://localhost:8790/gloamwar.html]  -> table of results; exit 1 on any breach.
@@ -27,7 +27,7 @@ const OLD = '#srail, #shero, #sdock, #pbeat, #toast, #gwban, #sscene, .arcwt, .a
       const say = (document.querySelector('.t2say') || {}).textContent || '';
       return { icons, lines: lines.length, lineTxt: lines.join(' | '), words: say.trim() ? say.trim().split(/\s+/).length : 0, over, old, t2: document.body.classList.contains('t2') };
     }, OLD);
-    const ok = r.t2 && r.icons <= 4 && r.lines <= 1 && r.words <= 8 && !r.over.length && !r.old.length && !errs.length;
+    const ok = r.t2 && r.icons <= 4 && r.lines <= 1 && r.words >= 1 && r.words <= 9 && !r.over.length && !r.old.length && !errs.length;
     if (!ok) bad++;
     rows.push(`${sz.n.padEnd(5)} ${id.padEnd(11)} icons ${r.icons} lines ${r.lines} words ${r.words} over ${r.over.length} old ${r.old.length} ${ok ? 'PASS' : 'FAIL ' + JSON.stringify({ l: r.lineTxt, o: r.over, old: r.old, e: errs.slice(0, 2), t2: r.t2 })}`);
     await p.close();

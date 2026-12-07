@@ -1,6 +1,6 @@
 // Blind tester for the tabletop (tab2.js): plays a chapter through the real page tapping ONLY the one pulsing thing on the table
 // (a die, a glowing region, the relic, a card, a deck, the dish, the cup, the battle dice, a battle token, the Watch box).
-// At every state it asserts the TABLETOP-SPEC budget: non-table UI = at most 4 icons (#t2top) + at most 1 text line (.t2say, <= 8 words),
+// At every state it asserts the TABLETOP-SPEC budget: non-table UI = at most 4 icons (#t2top) + at most 1 text line (.t2say, 1-9 words, never blank),
 // and no fixed/absolute element over the board except table objects ([data-tbl]), the card zoom (#t2zoom) and windows.
 // node tools/blind2-test.js <c01|c05|...> [W] [H]   -> JSON line; exit 1 if stuck, page error or a budget breach.
 const path = require('path'), { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } })();
@@ -23,7 +23,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       const chrome = [...document.querySelectorAll('button,[role=button],a[href]')].filter(e => vis(e) && !e.closest('[data-tbl],#map,#t2top') && !win(e));
       const say = (document.querySelector('.t2say') || {}).textContent || '';
       const over = [...document.body.children, ...document.getElementById('app').children, ...document.getElementById('board').children].filter(e => { if (!vis(e) || e.contains(document.getElementById('board')) || e.closest('[data-tbl],#map,#t2top') || win(e) || e.id === 't2ghost') return false; const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'absolute') return false; const r = e.getBoundingClientRect(); return r.right > board.left + 2 && r.left < board.right - 2 && r.bottom > board.top + 2 && r.top < board.bottom - 2 && (r.width * r.height > 400) && !e.closest('#app > #board > *:not(#t2bt)') ; });
-      const pulse = [...document.querySelectorAll('#t2tray .pulse, #t2rim .pulse, #t2bt .pulse, #company.t2pulse, #t2L path.pulse')].filter(e => e.tagName === 'path' || vis(e));
+      const pulse = [...document.querySelectorAll('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse, #t2L path.pulse')].filter(e => e.tagName === 'path' || vis(e));
       const inGame = typeof G !== 'undefined' && G && document.body.classList.contains('t2');
       let tgt = null;
       if (pulse[0]) { const e = pulse[0]; if (e.tagName === 'path') { const rid = (Object.keys(T2.tg.r).filter(r => T2.bestTarget === 'r:' + r)[0]); const g = document.getElementById('rg-' + rid); const q = g.getBoundingClientRect(); tgt = { kind: 'region', rid, x: q.left + q.width / 2, y: q.top + q.height / 2 }; } else { const q = e.getBoundingClientRect(); tgt = { kind: e.id || e.className.baseVal || e.className, x: q.left + q.width / 2, y: q.top + q.height / 2, el: true }; } }
@@ -34,7 +34,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     if (!st.inGame) { await p.waitForTimeout(150); if (++idle > 60) { res.stuck++; break; } continue; }
     res.states++;
     if (st.icons > 4 || st.chrome > 0) { res.budget++; res.worst = 'icons ' + st.icons + ' chrome ' + st.chromeIds; }
-    if (st.words > 8) { res.longLine++; res.worst = 'line: ' + st.say; }
+    if (st.inGame && (st.words > 9 || st.words < 1)) { res.longLine++; res.worst = 'line: ' + st.say; }
     if (st.over) { res.overlay++; res.worst = 'overlay ' + st.overIds; }
     if (!st.tgt) { if (st.mine && !st.zoom) res.noPulse++; await p.waitForTimeout(120); if (++idle > (REAL ? 300 : 90)) { res.stuck++; res.stuckAt = st; break; } continue; }
     idle = 0;

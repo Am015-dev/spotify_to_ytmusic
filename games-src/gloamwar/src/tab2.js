@@ -399,12 +399,12 @@ T2.sum1 = function (e) {   // one log line in the player's words (<= 9 words), o
   switch (e.k) {
     case 'move': return whose + ' army marched to ' + tail(/→ (.+)$/);
     case 'battle': return who + ' attacked ' + tail(/(?:attacks|walls of|sallies out at) (.+)$/);
-    case 'round': var m = x.match(/: (Empire|Night Court) (\d+) hits?, (Empire|Night Court) (\d+)/); if (!m) return ''; var mine = me === 'D' ? 'Empire' : 'Night Court', a = m[1] === mine ? m[2] : m[4], b = m[1] === mine ? m[4] : m[2]; return 'Battle round: you hit ' + a + ', they hit ' + b;
+    case 'round': var m = x.match(/: (Empire|Night Court) (\d+) hits?, (Empire|Night Court) (\d+)/); if (!m) return ''; var mine = me === 'D' ? 'Empire' : 'Night Court', a = m[1] === mine ? m[2] : m[4], b = m[1] === mine ? m[4] : m[2]; return 'Battle round: you hit ' + T2.num(a) + ', they hit ' + T2.num(b);
     case 'capture': return who + ' took ' + tail(/takes (.+)$/);
     case 'company': if (/moves on/.test(x)) return 'The relic walked one step on'; if (/Road step/.test(x)) return 'The relic walked a step down the road'; if (/hides again/.test(x) || /hides$/.test(x)) return 'The relic hid from the Watch'; if (/declared/.test(x)) return 'The relic rested at ' + tail(/at (.+)$/); if (/sets foot/.test(x)) return 'The relic reached the Furnace Road!'; return '';
     case 'reveal': return 'The relic was revealed!';
     case 'hunt': if (/finds them/.test(x)) return 'The Watch found the relic!'; if (/misses|finds nothing/.test(x)) return 'The Watch missed the relic'; if (/to the Watch/.test(x)) return T2.rival() === who || e.s !== me ? T2.rival() + ' sent dice to the Watch' : 'You sent dice to the Watch'; if (/sees them/.test(x)) return 'A stronghold spotted the relic'; return '';
-    case 'taint': var n = x.match(/\+(\d+)/); return n ? 'The relic gained ' + n[1] + ' corruption' : 'The relic gained corruption';
+    case 'taint': var n = x.match(/\+(\d+)/); return n ? 'The relic gained ' + T2.num(n[1]) + ' corruption' : 'The relic gained corruption';
     case 'heal': return 'The relic\'s corruption went down';
     case 'card': return T2.w9(who + ' played ' + tail(/plays (.+)$/), who + ' played a card');
     case 'draw': return who ? who + ' drew a card' : '';
@@ -426,6 +426,7 @@ T2.sum1 = function (e) {   // one log line in the player's words (<= 9 words), o
   }
   return '';
 };
+T2.num = function (n) { return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][+n] || String(n); };   // the line spells small numbers: the tracks carry the figures
 T2.PRI = { win: 9, capture: 8, war: 7, death: 7, reveal: 6, hunt: 6, taint: 5, round: 5, battle: 4, company: 4, card: 4, recruit: 3, move: 3, pol: 3, hit: 3, retreat: 3, siege: 3, heal: 3, hero: 3, minion: 3, charmove: 2, rider: 2, lamp: 1, draw: 1, pass: 1, skip: 1 };
 T2.summary = function (ents) { var best = '', bp = -1; ents.forEach(function (e) { var s = ''; try { s = T2.sum1(e); } catch (x) { } s = s && T2.w9(s.replace(/\s+/g, ' ').trim(), ''); var p = T2.PRI[e.k] || 0; if (s && s.split(' ').length >= 3 && p >= bp) { bp = p; best = s; } }); return best; };
 T2.track = function () {   // diff the table against the last paint: ring what changed, say what happened
@@ -740,7 +741,7 @@ T2.wire = function () {
     if (!T2.active()) return _focus();
     MV.render(G, { regions: [], tokens: [] }, UI.side);
     SIMPLE.fx = {}; var tg = T2.targets(); Object.keys(tg.r).forEach(function (r) { SIMPLE.fx[r] = 1; });
-    document.querySelectorAll('#dyn .tok').forEach(function (g) { var t = (g.getAttribute('data-tap') || '').split(':'), r = g.getAttribute('data-rid') || t[1]; g.classList.toggle('fx', !!SIMPLE.fx[r] || r === T2.from); });
+    document.querySelectorAll('#dyn .tok').forEach(function (g) { var t = (g.getAttribute('data-tap') || '').split(':'), r = g.getAttribute('data-rid') || t[1]; g.classList.toggle('fx', !!SIMPLE.fx[r] || r === T2.from); g.classList.toggle('t2n', !!T2.from && (r === T2.from || !!(tg.r[r] && tg.r[r].some(function (x) { return x.kind === 'atk'; })))); });   // troop numbers only for the lifted army and what it may attack (long-press reads any)
     if (MV.target) MV.setTarget(null, []);
     SIMPLE.labels();
   };

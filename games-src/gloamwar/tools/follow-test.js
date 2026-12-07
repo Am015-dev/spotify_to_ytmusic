@@ -1,0 +1,71 @@
+// FOLLOW-CHECK acceptance (games-src/gloamwar/FOLLOW-CHECK.md). node tools/follow-test.js [base=file://.../gloamwar.html]
+// (1) (the Night Court's dice roll by itself after its hunt choice, so its run has no Roll step to see)
+// (1) the turn mat's step + disc colour match the engine phase at EVERY render, across full turns played as the Empire and as the Night Court
+// (2) the mat caption is never blank and never over 9 words (same runs)
+// (3) every state change (army, owner, hero, relic per region) gets a gold ring on that region in the same render (same runs)
+// (4) the board takes >= 65% of the viewport on phone 402x874 and PC 1366x768, map edge to edge inside it (no wood), in 10 states
+// (5) at most 12 numbers are visible on the table in those 10 states
+const path = require('path'), { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } })();
+const BASE = process.argv[2] || 'file://' + path.join(__dirname, '..', 'gloamwar.html');
+const STATES = ['gw-table', 'gw-die', 'gw-army', 'gw-battle', 'gw-watch', 'gw-rival', 'gw-small', 'gw-gloam', 'gw-company', 'gw-card'];
+const SIZES = [{ n: 'phone', w: 402, h: 874 }, { n: 'pc', w: 1366, h: 768 }];
+let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log((ok ? 'PASS ' : 'FAIL ') + t); };
+// in the page: expected mat step for the engine phase (written from the rules, not from tab2.js)
+const HOOK = () => {
+  window.FT = { n: 0, stepBad: [], capBad: [], ringMiss: [], changes: 0, seen: {}, prev: null };
+  const exp = () => { const P = SIMPLE.pending; if (G.win) return [4, G.win.side]; if (P === 'check') return [4, UI.side]; if (P === 'roll') return [2, UI.side]; const s = G.pend ? G.pend.side : G.act; return [{ company: 0, hunt: 1 }[G.phase] ?? 3, s]; };
+  const snap = () => { const o = {}; REGIONS.forEach(r => { o[r.id] = JSON.stringify(G.A[r.id] || null) + controller(G, r.id); }); for (const c in G.C) if (REG[G.C[c]]) o[G.C[c]] += c; if (REG[G.F.loc] && UI.side === 'D') o[G.F.loc] += 'F'; return o; };
+  const _p = T2.paint; T2.paint = function () {
+    _p.apply(this, arguments); if (!T2.active() || !G) return; const F = window.FT; F.n++;
+    const st = document.querySelector('#t2mat .t2steps'), e = exp(), i = +st.getAttribute('data-step'), sd = st.getAttribute('data-side');
+    const disc = st.querySelector('.t2disc').getBoundingClientRect(), now = st.querySelectorAll('.t2st')[e[0]].getBoundingClientRect(), dc = { x: disc.left + disc.width / 2, y: disc.top + disc.height / 2 };
+    const discOn = getComputedStyle(st.querySelector('.t2disc')).getPropertyValue('--i').trim() === String(e[0]);
+    const discCls = st.querySelector('.t2disc').classList.contains(e[1] === UI.side ? 'me' : 'riv');
+    if (i !== e[0] || sd !== e[1] || !discOn || !discCls) F.stepBad.push(`${G.phase}/${SIMPLE.pending}: mat ${i}/${sd} want ${e[0]}/${e[1]} disc ${discOn} ${discCls}`);
+    F.seen[e[0] + e[1]] = 1;
+    const c = (document.querySelector('#t2mat .t2say').textContent || '').trim(), w = c ? c.split(/\s+/).length : 0; if (w < 1 || w > 9) F.capBad.push(`"${c}" (${w})`);
+    const s = snap(); if (F.prev) { const ch = Object.keys(s).filter(r => s[r] !== F.prev[r]); F.changes += ch.length; ch.forEach(r => { if (!document.querySelector('#t2R [data-r="' + r + '"]')) F.ringMiss.push(r + '@' + G.turn); }); } F.prev = s;
+  };
+};
+const drive = async (p, side, turns) => p.evaluate(async ({ side, turns }) => {
+  const sl = ms => new Promise(r => setTimeout(r, ms));
+  SIMPLE.on = true; UI.fast = false; window.ANIM = false; PACE.mode = () => 'instant'; startGame({ side, seed: 5, simple: true, noGoal: true }); window.FT.prev = null;
+  let k = 0;
+  while (G && !G.win && G.turn <= turns && k++ < 1500) {
+    await sl(45); document.getElementById('t2zoom') && T2.zoomClose();
+    const P = SIMPLE.pending; if (P === 'roll') { SIMPLE.act('roll'); continue; } if (P === 'round' || P === 'hunt') { SIMPLE.act('cont'); continue; } if (P) continue;
+    if (T2.myTurn() && SIMPLE.cur) { const m = AI.move(G, 'normal'); if (m) T2.play(m); }
+  }
+  return { turn: G.turn, win: G.win, k };
+}, { side, turns });
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.EXE || '/opt/pw-browsers/chromium' });
+  // 1-3: full turns on both sides
+  for (const side of ['D', 'G']) {
+    const p = await (await b.newContext({ viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true })).newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE); await p.waitForFunction(() => typeof startGame === 'function' && window.T2 && window.SIMPLE); await p.evaluate(HOOK);
+    const r = await drive(p, side, 2); const F = await p.evaluate(() => window.FT);
+    const steps = Object.keys(F.seen).sort().join(' ');
+    say(!F.stepBad.length && (side === 'D' ? [0, 1, 2, 3, 4] : [0, 1, 3, 4]).every(i => Object.keys(F.seen).some(k => k[0] === String(i))) && !errs.length, `mat phase (${side}): ${F.n} renders to turn ${r.turn}, steps seen ${steps}, mismatches ${F.stepBad.length} ${F.stepBad.slice(0, 3).join(' | ')} ${errs.slice(0, 2).join(' | ')}`);
+    say(!F.capBad.length, `caption 1-9 words (${side}): ${F.n} renders, bad ${F.capBad.length} ${F.capBad.slice(0, 4).join(' | ')}`);
+    say(!F.ringMiss.length && F.changes > 0, `gold ring on every change (${side}): ${F.changes} region changes, missed ${F.ringMiss.length} ${F.ringMiss.slice(0, 6).join(' ')}`);
+    await p.close();
+  }
+  // 4-5: board area and visible numbers in 10 states x 2 sizes
+  for (const sz of SIZES) for (const id of STATES) {
+    const p = await (await b.newContext({ viewport: { width: sz.w, height: sz.h }, hasTouch: sz.w < 700, isMobile: sz.w < 700 })).newPage();
+    await p.goto(BASE + '?scn=' + id); await p.waitForTimeout(2600); await p.evaluate(() => T2.zoomClose());
+    const r = await p.evaluate(() => {
+      const b = document.getElementById('board').getBoundingClientRect(), vb = { l: Math.max(0, b.left), t: Math.max(0, b.top), r: Math.min(innerWidth, b.right), b: Math.min(innerHeight, b.bottom) };
+      const area = (vb.r - vb.l) * (vb.b - vb.t) / (innerWidth * innerHeight), c = T2.corners(), cover = c && c.l <= b.left + 2 && c.r >= b.right - 2 && c.t <= b.top + 2 && c.b >= b.bottom - 2;
+      const vis = e => { const q = e.getBoundingClientRect(); if (!q.width || !q.height || q.bottom < vb.t - 1 && q.top < 0 || q.right < 0 || q.left > innerWidth || q.top > innerHeight || q.bottom < 0) return false; for (let a = e; a && a.nodeType === 1; a = a.parentElement) { const cs = getComputedStyle(a); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return false; } return true; };
+      const nums = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) { const t = n.textContent, e = n.parentElement; if (!/\d/.test(t) || !e || e.closest('script,style,#t2zoom,[role=dialog],#gxscn-tag,#gxlab-bar,.sheet') || !vis(e)) continue; if (e.closest('#map')) { const q = e.getBoundingClientRect(); if (q.right < b.left || q.left > b.right || q.bottom < b.top || q.top > b.bottom) continue; } (t.match(/\d+/g) || []).forEach(x => nums.push(x)); }
+      return { area: +(area * 100).toFixed(1), cover: !!cover, nums: nums.length, list: nums.join(',') };
+    });
+    say(r.area >= 65 && r.cover, `board ${sz.n} ${id}: ${r.area}% of the viewport, map edge to edge ${r.cover}`);
+    say(r.nums <= 12, `numbers ${sz.n} ${id}: ${r.nums} visible (${r.list})`);
+    await p.close();
+  }
+  await b.close(); console.log(bad ? `follow-test: ${bad} FAIL` : 'follow-test: ALL PASS'); process.exit(bad ? 1 : 0);
+})();
