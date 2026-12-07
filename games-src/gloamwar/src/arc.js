@@ -438,6 +438,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
           var k = t.test.k, v = m[k];
           if (k === 'won') return r.won ? 'goal met' + (G.scn.won ? ': ' + ARC.PATH[G.scn.won].n.toLowerCase() : '') : 'goal not met';
           var name = { spare: 'turns to spare', walk1: 'most steps in one turn', taint: 'corruption', keep: 'troops kept (%)', wins: 'battles won', vp: 'points', comps: 'companions left', caps: 'places taken', cards: 'cards played', road: 'road step' }[k] || k;
+          if (k === 'keep') return 'you kept ' + (v == null ? 0 : v) + '% of your troops (needed ' + t.test.v + '%)';
           return 'you: ' + (v == null ? 0 : v) + ' ' + name + ' (needed ' + (t.test.op === '<=' ? 'at most ' : '') + t.test.v + ')';
         };
         var pass = function (t, i) { if (!r.won) return false; if (i === 0) return true; var v = m[t.test.k] || 0, w = t.test.v; return t.test.op === '<=' ? v <= w : t.test.op === '<' ? v < w : t.test.op === '>' ? v > w : v >= w; };
