@@ -70,10 +70,10 @@
       idle: function () { return idle() && top().k === 'build'; },
       verify: function () { var t = top(); return (t.k === 'build' && t.st === 3) || 'top ' + t.k + ' st ' + t.st; } }],
     mut: [{ name: 'strength off by one', js: 'var _a=WH.apply;WH.apply=function(g,m){if(m&&m.t==="act")m=Object.assign({},m,{x:(m.x||0)+1});return _a(g,m)}' }] });
-  GXS.add({ id: pre('build'), name: 'Build: tile from the supply onto the board', ask: 'Tap a tile, a lit spot, then the spot again', ls: LS, when: when,
+  GXS.add({ id: pre('build'), name: 'Build: tile from the supply onto the board', ask: 'Tap a tile, then a lit spot', ls: LS, when: when,
     setup: function () { var G = base(9, true); setSlot(G, 'build', 3); G.pl[0].x = 0; WH.apply(G, { t: 'act', a: 'build', x: 0 }); go(G); },
-    checks: [{ kind: 'play', name: 'Enclosure 2 tile -> lit spot -> again = built, 4 coins paid', snap: function () { return { n: P0().bld.length, m: P0().money }; },
-      steps: [{ sel: q('#wht [data-chip="enc2"]'), after: 200 }, { sel: q('#wht .wh-hex.wh-legal .wh-hit'), after: 200 }, { sel: q('#wht .wh-hex.wh-ghost .wh-hit'), after: 300 }],
+    checks: [{ kind: 'play', name: 'Enclosure 2 tile -> lit spot = built, 4 coins paid', snap: function () { return { n: P0().bld.length, m: P0().money }; },
+      steps: [{ sel: q('#wht [data-chip="enc2"]'), after: 200 }, { sel: q('#wht .wh-hex.wh-legal .wh-hit'), after: 300 }],
       idle: function () { return idle() && P0().bld.length > 0 && top().k !== 'build' || (idle() && top().k === 'build' && top().n > 0); },
       verify: function (b) { var nb = P0().bld[P0().bld.length - 1]; return (P0().bld.length === b.n + 1 && nb.type === 'enc2' && P0().money === b.m - 4) || 'bld ' + P0().bld.length + ' money ' + P0().money; } }],
     mut: [{ name: 'build is free', js: 'var _a=WH.apply;WH.apply=function(g,m){var mo=g.pl[0].money;var r=_a(g,m);if(m&&m.t==="build")g.pl[0].money=mo;return r}' }] });

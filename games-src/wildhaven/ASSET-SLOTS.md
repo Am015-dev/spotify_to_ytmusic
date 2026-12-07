@@ -321,3 +321,13 @@ Motion (idle bob, hop-in, drop with dust, visitor walk, day/night tint) is CSS/S
 | `tile-rock.webp` | tile | 256x256 | 1:1 | no | cover 50% 50% | rocky ground, seen from above, seamless | seamless ground texture, repeated over the zoo map hexes | empty |
 | `tile-path.webp` | tile | 256x256 | 1:1 | no | cover 50% 50% | sand visitor path, seen from above, seamless | seamless ground texture, repeated over the zoo map hexes | empty |
 | `fx-visitor.webp` | sprite | 128x128 | 1:1 | yes | contain 50% 100% | a tiny visitor figure seen from the side, full body, feet at the bottom edge | tiny walking figure on the zoo path | empty |
+
+## Art that does not match its card (casual review 2, 7 Dec): replace in these slots
+Placeholder pictures whose subject or style does not fit the card name. The table shows the slot picture on cards and fills enclosures
+with it, so a mismatch is very visible. Drop a matching painted image (same storybook watercolour style) into the slot file:
+- Wall Lizard: shows an octopus.
+- Spike Devil: beige line-art placeholder.
+- Woolly Ewe: 3D voxel render.
+- Monkey Grove: period oil portrait.
+- Masked Forager: a cat photo.
+- Ape Patronage: a 3D cartoon man.
