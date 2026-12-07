@@ -159,3 +159,6 @@
 .pe-hold{display:none}
 .pe-matt{line-height:1.05}
 .pe-matt small{white-space:normal;max-width:76px;line-height:1.05}
+@media (min-width:820px) and (min-aspect-ratio:5/4){
+  #pe-held{font-size:16px}.pe-matt small{font-size:16px;max-width:none}.pe-card b{font-size:16px}.pe-kick{font-size:16px}.pe-card,.pe-cslot{width:96px}
+}

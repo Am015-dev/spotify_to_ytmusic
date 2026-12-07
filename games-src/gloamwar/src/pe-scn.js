@@ -24,7 +24,7 @@
   var phase = function (p) { return { kind: 'fn', name: 'table shows phase ' + p, fn: function () { return document.getElementById('pe').dataset.phase === p || 'phase ' + document.getElementById('pe').dataset.phase; } }; };
   function fresh(n, seed) { U.start(n, seed || 7); U.closeWin(); return U.state(); }
   function rolled(n, seed) { var s = fresh(n, seed); return Promise.resolve(U.roll()).then(function () { return U.state(); }); }
-  function placeAll(s) { var c = PE.clone(s); c.plan = []; PE.autoPlan(c, 'hard', 'balanced'); c.plan.forEach(function (m) { PE.place(s, m.i >= 0 ? m.i : m.k, m.t); }); U.render(); }
+  function placeAll(s) { U.lift = null; var c = PE.clone(s); c.plan = []; PE.autoPlan(c, 'hard', 'balanced'); c.plan.forEach(function (m) { PE.place(s, m.i >= 0 ? m.i : m.k, m.t); }); U.lift = null; U.render(); }
   var st = function () { return U.state(); };
 
   GXS.add({ id: 'pe-roll', name: 'Phone Edition: dice in the tray', ask: 'Is it clear you tap the tray to roll?', seed: 7, when: booted,

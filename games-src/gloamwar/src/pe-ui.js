@@ -106,7 +106,7 @@
     h += '<g transform="translate(' + (fu[0] + 9) + ' ' + (fu[1] + 2) + ')"><path d="M-4 2l1-7h6l1 7z" fill="#4a2a1a" stroke="#1a0c06" stroke-width=".4"/><path d="M-1.6-1c-.6-2 1-3 .6-5 2 1.4 2.4 3 1.6 5z" fill="#f08a24"/></g>';
     // nation banners
     c.allies.concat(c.foes).forEach(function (k) { var nat = PE.NATIONS[k], p = CEN[nat.p], col = nat.side === 'E' ? '#b8862c' : '#4f7a64'; h += '<g class="pe-nat" transform="translate(' + (p[0] - 9.5) + ' ' + (p[1] - 1) + ')"><path d="M0 4V-7" stroke="#2a1c10" stroke-width=".6"/><path d="M0-7h5l-1.5 2 1.5 2H0z" fill="' + col + '" stroke="#2a1c10" stroke-width=".3"/></g>'; });
-    h += '</g><g id="pe-figs" pointer-events="none"></g><g id="pe-pd"></g><g id="pe-fx" pointer-events="none"></g>';
+    h += '</g><g id="pe-figs" pointer-events="none"></g><g id="pe-pd"></g><g id="pe-fx" pointer-events="none"></g><g id="pe-rings" pointer-events="none"></g>';
     B.innerHTML = defs + '<g id="pe-world">' + h.slice(defs.length) + '</g><g id="pe-names" pointer-events="none"></g>';
     fit();
   }
@@ -133,7 +133,7 @@
     $('#pe-figs').innerHTML = h;
     var tg = '';
     Object.keys(U.rings).forEach(function (k) { var c = CEN[k]; tg += '<polygon class="pe-ring" points="' + poly(CELLS[k]) + '"/>'; });
-    $('#pe-fx').innerHTML = $('#pe-fx').innerHTML.replace(/<polygon class="pe-ring"[^>]*><\/polygon>|<polygon class="pe-ring"[^>]*\/>/g, '') + tg;
+    $('#pe-rings').innerHTML = tg;
   }
   function ring(i) { U.rings[i] = 1; setTimeout(function () { delete U.rings[i]; var r = B.querySelectorAll('.pe-ring'); if (r.length) drawFigs(); }, FX ? 2000 : 0); }
 
@@ -181,12 +181,12 @@
     var pd = '';
     S.plan.forEach(function (m, j) {
       var face = FACE[m.k] ? dieSvg(FACE[m.k]) : null;
-      if (typeof m.t === 'number') { var cc = CEN[m.t]; var dk = S.turn === 'N'; pd += '<g class="pe-pdie' + (dk ? ' n' : '') + '" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (dk ? '#2c3634' : m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="' + (dk ? '#86b79c' : '#3a2a1a') + '" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
+      if (typeof m.t === 'number') { var cc = CEN[m.t]; var dk = S.turn === 'N'; var same = S.plan.slice(0, j).filter(function (x) { return x.t === m.t; }).length; pd += '<g class="pe-pdie' + (dk ? ' n' : '') + '" data-t="' + m.t + '" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13 + same * 10) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (dk ? '#2c3634' : m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="' + (dk ? '#86b79c' : '#3a2a1a') + '" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
     });
     $('#pe-pd').innerHTML = pd;
     var offB = S.plan.filter(function (m) { return typeof m.t !== 'number'; }), ro = '';
     $('#pe-road').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); }); $('#pe-corr').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); }); $('#pe-watch').querySelectorAll('.pe-pd').forEach(function (e) { e.remove(); });
-    offB.forEach(function (m) { var box = m.t === 'road' ? $('#pe-road') : m.t === 'corr' ? $('#pe-corr') : $('#pe-watch'); var d = el('button', 'pe-pd', FACE[m.k] ? dieSvg(FACE[m.k]) : '<svg viewBox="0 0 100 70">' + CARDART[m.k] + '</svg>'); d.type = 'button'; d.dataset.pi = m.i >= 0 ? m.i : m.k; d.setAttribute('aria-label', 'Take the die back'); box.appendChild(d); });
+    offB.forEach(function (m) { var box = m.t === 'road' ? $('#pe-road') : m.t === 'corr' ? $('#pe-corr') : $('#pe-watch'); var d = el('button', 'pe-pd', FACE[m.k] ? dieSvg(FACE[m.k]) : '<svg viewBox="0 0 100 70">' + CARDART[m.k] + '</svg>'); d.type = 'button'; d.dataset.pi = m.i >= 0 ? m.i : m.k; d.dataset.t = m.t; d.setAttribute('aria-label', 'Take the die back'); box.appendChild(d); });
   }
   function drawCourt(dice, placedN) {
     var h = ''; (dice || []).forEach(function (f, i) { h += i < (placedN || 0) ? '<span class="pe-slot n"></span>' : dieHtml(f, i, 'N'); }); $('#pe-cdice').innerHTML = h;
@@ -205,7 +205,7 @@
   function render() {
     if (!S) return;
     $('#pe-chap').textContent = S.ch + ' · ' + (PE.ch(S).title || '');
-    if (!U.busy) document.querySelectorAll('.pe-walk,.pe-fly').forEach(function (x) { x.remove(); });
+    if (!U.busy) { document.querySelectorAll('.pe-walk,.pe-fly').forEach(function (x) { x.remove(); }); var fxl = $('#pe-fx'); if (fxl) fxl.querySelectorAll('g').forEach(function (x) { x.remove(); }); }
     drawFigs(); drawTracks(); drawSeat(); drawTargets();
     if (!(S.turn === 'N' && U.busy)) drawCourt(S.turn === 'N' ? S.dice.N : [], 0);
     root.dataset.phase = S.win ? 'over' : S.turn === 'E' ? S.phase : 'rival';
@@ -213,6 +213,7 @@
   }
   var LIFT = { B: 'March: +1 figure, or attack next door', S: 'Fortify: +1 shield, or Corruption -1', L: 'Relic: one step up the road', fire: 'Greek Fire: burn 2 enemy figures', varan: 'Varangians: +2 Cataphracts', bless: 'Blessing: Corruption -2' };
   function hint() {   // the one quiet line: only when you have a choice to make (max 8 words)
+    if (S && S.win && !U.busy) return 'Tap your seat to see the result';
     if (!S || S.win || S.turn !== 'E' || U.busy) return '';
     if (S.phase === 'roll') return 'Your turn: tap your dice to roll';
     if (U.note) return U.note;
@@ -227,7 +228,7 @@
   function lift(k) { U.lift = U.lift === k ? null : k; if (U.lift != null) snd('clack'); render(); }
   function tgtAt(x, y) {
     var e = document.elementFromPoint(x, y); if (!e) return null;
-    var pd = e.closest && e.closest('.pe-pdie,.pe-pd'); if (pd) { return null; }
+    var pd = e.closest && e.closest('.pe-pdie,.pe-pd'); if (pd) { var tt = pd.getAttribute('data-t'); return tt == null ? null : /^\d+$/.test(tt) ? +tt : tt; }
     var p = e.closest && e.closest('[data-p]'); if (p && B.contains(p)) return +p.dataset.p;
     var t = e.closest && e.closest('[data-tgt]'); if (t) return t.dataset.tgt;
     var w = e.closest && e.closest('#pe-watch'); if (w) return 'watch';
@@ -238,10 +239,10 @@
     var f0 = typeof k === 'string' ? k : S.dice.E[k], pv0 = PE.targets(S, f0).indexOf(t) >= 0 ? PE.preview(S, f0, t) : null;
     var ok = PE.place(S, k, t);
     if (ok && pv0) { U.note = pv0.line; clearTimeout(U.noteT); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? 1800 : 0); }
-    if (ok) { U.lift = nextLive(); snd('knock'); say(''); render(); if (U.onPlace) U.onPlace(); return true; }
+    if (ok) { U.lift = nextLive(f0); snd('knock'); say(''); render(); if (U.onPlace) U.onPlace(); return true; }
     return false;
   }
-  function nextLive() { var i = PE.unplaced(S).filter(function (j) { return PE.targets(S, S.dice.E[j]).length; })[0]; return i == null ? null : i; }   // the next die comes to your hand by itself
+  function nextLive(face) { var live = PE.unplaced(S).filter(function (j) { return PE.targets(S, S.dice.E[j]).length; }), same = live.filter(function (j) { return S.dice.E[j] === face; }); var i = same.length ? same[0] : live[0]; return i == null ? null : i; }   // the next die comes to your hand by itself
   U.nextLive = function () { return nextLive(); };
   function note(t) { U.note = t; clearTimeout(U.noteT); say(t); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? 2000 : 0); }
   function whyNot(k, t) {   // one short reason when a tap cannot place the die there
@@ -263,8 +264,9 @@
     if (e.closest('#pe-chap')) return openCard(false);
     if (e.closest('#pe-win')) { if (e.closest('.pe-x') || e === $('#pe-win')) closeWin(); return; }
     if (U.dragged) { U.dragged = false; return; }
+    if (S && S.win && (e.closest('#pe-seat') || e.closest('#pe-board'))) return result();
     if (!myTurn()) { if (S && !S.win && (e.closest('#pe-tray') || e.closest('#pe-board'))) shake(e.closest('.pe-die') || $('#pe-tray')); return; }
-    var pd = e.closest('.pe-pdie,.pe-pd'); if (pd) { var pi = pd.dataset.pi; PE.unplace(S, /^\d+$/.test(pi) ? +pi : pi); U.lift = /^\d+$/.test(pi) ? +pi : nextLive(); snd('clack'); render(); return; }
+    var pd = U.lift == null && e.closest('.pe-pdie,.pe-pd'); if (pd) { var pi = pd.dataset.pi; PE.unplace(S, /^\d+$/.test(pi) ? +pi : pi); U.lift = /^\d+$/.test(pi) ? +pi : nextLive(); snd('clack'); render(); return; }
     if (e.closest('#pe-done')) return done();
     if (S.phase === 'roll') { if (e.closest('#pe-tray') || e.closest('#pe-seat')) return roll(); return shake($('#pe-tray')); }
     var d = e.closest('.pe-die.E'); if (d) { var i = +d.dataset.i; if (!PE.targets(S, S.dice.E[i]).length) return shake(d); return lift(i); }
@@ -344,7 +346,7 @@
       plan.forEach(function (m) {
         p = p.then(function () {
           if (S.win) return;
-          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); S.plan = [m]; var ev = PE.resolveNext(S); ev.forEach(function (x) { if (x.t === 'battle' || x.t === 'walk') U.lastHit = x; }); return animate(ev, 'N', m).then(function () { return wait(500); }); });
+          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); S.plan = [m]; var ev = PE.resolveNext(S); ev.forEach(function (x) { if (x.t === 'battle' || x.t === 'walk') U.lastHit = x; }); return animate(ev, 'N', m).then(function () { return wait(900); }); });
         });
       });
       return p.then(function () { return endOf('N'); });
@@ -386,7 +388,7 @@
     g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(1.7) translate(' + -(x0 + bw / 3.4) + ' ' + -(y0 + 8) + ')');
     g.innerHTML = '<rect x="' + (x0 - 1.4) + '" y="' + (y0 - 1.4) + '" width="' + (Math.max(na, nd) * 7.4 + 1.4) + '" height="16.6" rx="2" fill="#2a1c12" opacity=".72"/>' + h;
     fx.appendChild(g); snd('roll');
-    return wait(FX && S.turn === 'N' ? 1800 : 1350).then(function () { snd('clash'); g.classList.add('done'); return wait(450); }).then(function () { g.remove(); });
+    return wait(FX && S.turn === 'N' ? 2300 : 1500).then(function () { snd('clash'); g.classList.add('done'); return wait(450); }).then(function () { g.remove(); });
   }
   function anim1(e, side) {
     var t = e.t;
@@ -405,8 +407,9 @@
     var box = $('#pe-wdice'); box.innerHTML = e.dice.map(function (v) { return '<span class="pe-wd roll">' + dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v)) + '</span>'; }).join(''); snd('roll');
     return wait(900).then(function () {
       box.innerHTML = e.dice.map(function (v) { var sk = v <= e.skull; return '<span class="pe-wd ' + (sk ? 'skull' : 'blank') + '">' + (sk ? dieSvg(SKULL) : dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v))) + '</span>'; }).join('');
-      if (e.skulls) { drawTracks(); box.innerHTML = e.dice.map(function (v) { var sk = v <= e.skull; return '<span class="pe-wd ' + (sk ? 'skull' : 'blank') + '">' + (sk ? dieSvg(SKULL) : dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v))) + '</span>'; }).join(''); var cn = $('#pe-cn'); if (cn) { cn.classList.remove('flash'); void cn.offsetWidth; cn.classList.add('flash'); } }
-      return wait(e.skulls ? 1100 : 700);
+      if (e.skulls) { say('Watch: ' + e.skulls + (e.skulls > 1 ? ' skulls' : ' skull') + ', Corruption +' + e.skulls + (e.slip ? ', relic slips back' : '')); drawTracks(); box.innerHTML = e.dice.map(function (v) { var sk = v <= e.skull; return '<span class="pe-wd ' + (sk ? 'skull' : 'blank') + '">' + (sk ? dieSvg(SKULL) : dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v))) + '</span>'; }).join(''); var cn = $('#pe-cn'); if (cn) { cn.classList.remove('flash'); void cn.offsetWidth; cn.classList.add('flash'); } }
+      if (!e.skulls) say('Watch: no skull');
+      return wait(e.skulls ? 1500 : 800);
     }).then(function () { if (e.slip) { var r = $('#pe-relic'); if (r) r.style.setProperty('--k', e.relic); snd('horn'); return wait(700); } });
   }
 
@@ -493,7 +496,7 @@
   }
   function result() {
     var lh = U.lastHit, capWhy = lh && lh.p === 0 ? 'The Court marched ' + (lh.a ? lh.a.length : lh.n) + ' figures into Chrysopolis' + (lh.d ? ' against ' + lh.d.length + ' defending dice.' : ', which stood empty.') : 'The capital fell.';
-    var win = S.win === 'E', c = PE.ch(S), why = { relic: 'The relic reached the Furnace.', hold: 'You held the land for three rounds.', boss: 'The champion fell.', capital: capWhy + ' Keep 2+ figures and shields at home.', corruption: 'Corruption reached 8.', night: 'Night fell: out of rounds.' }[S.why] || '';
+    var win = S.win === 'E', c = PE.ch(S), why = { relic: 'The relic reached the Furnace.', hold: 'You held the land for three rounds.', boss: 'The champion fell.', capital: capWhy + (c.n >= 4 ? ' Keep 2+ figures and shields at home.' : ' Keep 2+ figures at home.'), corruption: 'Corruption reached 8.', night: 'Night fell: out of rounds.' }[S.why] || '';
     if (win) { save.won[S.ch] = 1; save.top = Math.max(save.top, Math.min(PE.NCH, S.ch + 1)); if (teachingDone()) save.tut[S.ch] = 1; }
     store(); snd(win ? 'horn' : 'knock');
     var out = win && PE.STORY && PE.STORY[S.ch - 1] && (PE.STORY[S.ch - 1].outro || [])[0];
