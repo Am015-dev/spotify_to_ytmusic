@@ -59,7 +59,75 @@ Cataphracts both sides, swarm, short night, wild towns, exposed capital, long ni
 sim tuner (`node pe-tune.js`, writes `PE.BAL`). AI: Easy (noisy), Normal, Hard (no noise, looks one die ahead); the player's Rival setting
 moves it one tier and Easy adds 2 rounds.
 
-SIM_TABLE
+Bot sims (`node pe-sim.js 100 1 60`, 100 games per chapter and strategy, Empire bot without noise vs the chapter's Court AI at Normal):
+
+| Ch | Twist | Balanced bot win % | Relic-rush % | Conquest % | Avg rounds | Ends (balanced) |
+|---|---|---|---|---|---|---|
+| 1 | sleep | 79 | 81 | 81 | 5.2 | relic 78, night 21, hold 1 |
+| 2 | - | 73 | 71 | 76 | 5.1 | relic 73, capital 27 |
+| 3 | ahead | 81 | 81 | 86 | 3.7 | relic 81, capital 19 |
+| 4 | swarm | 78 | 74 | 82 | 7.6 | relic 78, capital 16, night 5, corruption 1 |
+| 5 | storm | 79 | 80 | 19 | 8.2 | relic 79, corruption 10, capital 6, night 5 |
+| 6 | exposed | 89 | 88 | 92 | 7.7 | relic 89, capital 9, corruption 1, night 1 |
+| 7 | tainted | 81 | 87 | 82 | 8.1 | relic 81, night 9, corruption 8, capital 2 |
+| 8 | walls | 82 | 77 | 35 | 8.4 | relic 81, corruption 14, night 4, hold 1 |
+| 9 | wild | 82 | 84 | 29 | 8.6 | relic 82, night 9, corruption 9 |
+| 10 | tainted | 58 | 68 | 37 | 8.3 | relic 58, corruption 31, night 11 |
+| 11 | raid | 76 | 81 | 27 | 8.4 | relic 76, corruption 18, night 6 |
+| 12 | short | 54 | 60 | 30 | 7.9 | relic 54, night 35, corruption 11 |
+| 13 | ahead | 79 | 81 | 39 | 6.4 | relic 79, corruption 20, night 1 |
+| 14 | long | 62 | 73 | 14 | 9.2 | relic 61, corruption 36, night 2, hold 1 |
+| 15 | swarm | 71 | 83 | 34 | 8.1 | relic 71, corruption 19, night 10 |
+| 16 | storm | 55 | 61 | 12 | 8.4 | relic 54, corruption 34, night 11, hold 1 |
+| 17 | exposed | 86 | 88 | 35 | 8.8 | relic 86, night 9, corruption 5 |
+| 18 | horse | 88 | 90 | 42 | 8.2 | relic 88, corruption 7, night 5 |
+| 19 | walls | 81 | 77 | 42 | 8.5 | relic 81, corruption 17, night 2 |
+| 20 | boss | 71 | 53 | 23 | 7.9 | relic 57, corruption 24, boss 14, night 4, capital 1 |
+| 21 | tainted | 82 | 80 | 48 | 8.5 | relic 81, corruption 12, night 6, hold 1 |
+| 22 | raid | 72 | 83 | 28 | 8.6 | relic 72, corruption 16, night 12 |
+| 23 | short | 55 | 58 | 39 | 8.0 | relic 53, night 35, corruption 10, hold 2 |
+| 24 | ahead | 81 | 87 | 47 | 6.8 | relic 80, corruption 18, night 1, hold 1 |
+| 25 | boss | 54 | 48 | 21 | 8.0 | relic 41, corruption 34, boss 13, night 12 |
+| 26 | swarm | 64 | 78 | 24 | 8.2 | relic 64, corruption 29, night 7 |
+| 27 | storm | 38 | 50 | 16 | 8.2 | corruption 52, relic 38, night 10 |
+| 28 | exposed | 64 | 69 | 23 | 8.4 | relic 63, corruption 20, night 11, capital 5, hold 1 |
+| 29 | horse | 78 | 71 | 37 | 8.7 | relic 78, corruption 12, night 10 |
+| 30 | walls | 76 | 70 | 18 | 8.5 | relic 75, corruption 16, night 8, hold 1 |
+| 31 | wild | 73 | 77 | 18 | 8.6 | relic 73, corruption 18, night 9 |
+| 32 | tainted | 67 | 65 | 23 | 8.5 | relic 66, corruption 29, night 4, hold 1 |
+| 33 | raid | 76 | 73 | 27 | 8.3 | relic 76, corruption 18, night 6 |
+| 34 | short | 42 | 49 | 17 | 7.9 | relic 42, night 38, corruption 20 |
+| 35 | boss | 49 | 48 | 24 | 7.9 | corruption 44, relic 42, night 7, boss 7 |
+| 36 | long | 51 | 60 | 8 | 8.9 | relic 50, corruption 44, night 5, hold 1 |
+| 37 | swarm | 82 | 72 | 33 | 8.5 | relic 81, corruption 13, night 5, hold 1 |
+| 38 | storm | 51 | 47 | 23 | 8.3 | relic 43, corruption 39, night 10, hold 8 |
+| 39 | exposed | 72 | 79 | 32 | 8.4 | relic 72, corruption 19, night 9 |
+| 40 | boss | 43 | 44 | 10 | 8.3 | corruption 50, relic 41, night 7, boss 1, hold 1 |
+| 41 | walls | 81 | 73 | 54 | 8.4 | relic 79, corruption 15, night 4, hold 2 |
+| 42 | wild | 80 | 85 | 23 | 8.7 | relic 80, corruption 11, night 9 |
+| 43 | tainted | 49 | 55 | 30 | 8.2 | relic 49, corruption 43, night 8 |
+| 44 | raid | 74 | 80 | 17 | 8.7 | relic 74, corruption 19, night 7 |
+| 45 | boss | 57 | 54 | 27 | 7.9 | relic 42, corruption 33, boss 15, night 10 |
+| 46 | ahead | 74 | 79 | 52 | 6.7 | relic 74, corruption 25, capital 1 |
+| 47 | long | 60 | 63 | 28 | 8.2 | relic 54, corruption 38, hold 6, night 2 |
+| 48 | swarm | 77 | 82 | 27 | 8.6 | relic 72, corruption 17, night 6, hold 5 |
+| 49 | storm | 50 | 47 | 14 | 8.4 | relic 50, corruption 39, night 11 |
+| 50 | exposed | 81 | 92 | 31 | 8.1 | relic 74, corruption 12, hold 7, night 5, capital 2 |
+| 51 | horse | 79 | 80 | 30 | 8.8 | relic 79, night 11, corruption 10 |
+| 52 | walls | 75 | 72 | 27 | 8.1 | relic 74, corruption 15, night 8, capital 2, hold 1 |
+| 53 | wild | 77 | 81 | 26 | 8.6 | relic 77, corruption 17, night 6 |
+| 54 | tainted | 63 | 64 | 28 | 8.4 | relic 61, corruption 27, night 10, hold 2 |
+| 55 | boss | 45 | 46 | 16 | 8.1 | corruption 45, relic 36, night 10, boss 9 |
+| 56 | short | 54 | 58 | 31 | 7.8 | relic 52, night 32, corruption 14, hold 2 |
+| 57 | ahead | 75 | 88 | 50 | 7.1 | relic 74, corruption 22, night 3, hold 1 |
+| 58 | long | 49 | 49 | 4 | 9.0 | relic 49, corruption 44, night 6, capital 1 |
+| 59 | swarm | 76 | 76 | 35 | 8.1 | relic 76, corruption 18, night 6 |
+| 60 | boss | 50 | 52 | 12 | 8.5 | relic 48, corruption 39, night 11, boss 2 |
+
+Chapters 1-20 inside 35-85% (balanced bot): **17 of 20** (outside: 6 (89%), 17 (86%), 18 (88%)). Average win over ch1-20: balanced 75%, relic rush 77%, conquest 46% (all three strategies win; conquest is the weakest).
+
+Hours: sum over 60 chapters of avg rounds x 30 s a round / win rate = **6.2 h** for one pass at Normal. The 40-hour target is NOT met by this edition (rounds are short by design); see HOURS.md.
+
 
 ## Acceptance
 - (a) Rules module DOM-free, 28 rules, 28 assertions: `node pe-test.js` -> 28/28. AI at 3 levels. Bot sims above.
@@ -68,7 +136,7 @@ SIM_TABLE
   pe-relic, pe-placed, pe-back, pe-rival, pe-ch4, pe-full, pe-boss, pe-danger) at phone 390x763, small phone 375x553 and PC 1366x768,
   plus 4 window scenarios (pe-rules, pe-menu, pe-card, pe-result): 45/45 pass with the universal invariants.
 - (d) Blind tester (`node pe-blind.js 3`, real touch taps, only the lit thing): wins chapters 1, 2 and 3 (retries allowed).
-- (e) Monkey 1000 taps x 3 seeds (temp copy of scripts/monkey.js with executablePath, plays on through results): MONKEY_RESULT.
+- (e) Monkey 1000 taps x 3 seeds (temp copy of scripts/monkey.js with executablePath, plays on through results): 3 x 1000 steps, 0 errors, 0 stuck.
   Contact sheets: proof/phone1 (phone 402x874 with --sat 59 --sab 34, 375x667, PC 1366x768), looked at.
 
 REVIEWS

@@ -37,6 +37,7 @@
   // ---------- chapters: one small board, different starts, goals and ONE twist each; the ladder adds 1-2 parts at a time ----------
   var TWISTS = {
     sleep: 'The Court will not attack your capital this time.',
+    raidwarn: 'Now the Court attacks: keep figures at home.',
     raid: 'The Court rolls 4 dice.',
     walls: 'The capital starts with 2 shields.',
     storm: 'The Watch rolls 1 more die.',
@@ -85,7 +86,7 @@
     else if (n <= 11) { E = { 0: [2, 0, 1], 1: [1, 0, 0], 2: [1, 0, 0], 4: [1, 0, 0] }; N = { 9: [3, 0, 0], 8: [1, 0, 0], 10: [1, 0, 0], 7: [2, 0, 0] }; X = { 3: 1, 5: 1, 6: 1 }; }
     else { E = { 0: [2, 0, 1], 1: [1, 0, 0], 2: [1, 0, 0], 4: [1, 0, 0] }; N = { 12: [3, 0, 1], 11: [1, 0, 0], 13: [1, 0, 0], 9: [2, 0, 0], 7: [1, 0, 0] }; X = { 3: 1, 5: 1, 6: 1, 8: 1, 10: 1 }; }
     c.E = E; c.N = N; c.X = X;
-    c.twist = n === 1 ? 'sleep' : n === 2 ? null : n === 3 ? 'ahead' : n === 7 ? 'tainted' : (n % 20 === 0 || (n > 20 && n % 10 === 5)) ? 'boss' : TWIST_CYCLE[(n * 7) % TWIST_CYCLE.length];
+    c.twist = n === 1 ? 'sleep' : n === 2 ? 'raidwarn' : n === 3 ? 'ahead' : n === 7 ? 'tainted' : (n % 20 === 0 || (n > 20 && n % 10 === 5)) ? 'boss' : TWIST_CYCLE[(n * 7) % TWIST_CYCLE.length];
     var t = c.twist;
     if (n === 1) c.rounds = 6;
     if (t === 'raid') c.courtDice = 4;

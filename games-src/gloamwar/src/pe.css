@@ -10,16 +10,16 @@
 .pe.turnE #pe-wrap{box-shadow:inset 0 0 0 3px #3a2616,0 0 0 3px #e3b13e,0 0 22px rgba(227,177,62,.55)}
 .pe.turnN #pe-wrap{box-shadow:inset 0 0 0 3px #3a2616,0 0 0 3px #4f7a64,0 0 22px rgba(79,122,100,.6)}
 #pe-far{display:flex;gap:6px;padding:0 4px 3px;height:46px;flex:none}
-.pe-mat{position:relative;border-radius:10px;display:flex;align-items:center;gap:6px;padding:2px 8px}
+.pe-mat{position:relative;border-radius:10px;display:flex;align-items:center;gap:4px;padding:2px 6px}
 .pe-matt{font:700 12px 'Cinzel',serif;letter-spacing:.03em;white-space:nowrap}
-#pe-watch{flex:1;background:#d9cdb0;border:2px solid #5a4630;color:#3a2a1a}
+#pe-watch{flex:1;min-width:0;background:#d9cdb0;border:2px solid #5a4630;color:#3a2a1a}
 #pe-watch.flash,#pe-cn.flash{animation:peflash .7s}
-#pe-ctray{flex:1.2;background:#2c3634;border:2px solid #86b79c;color:#cfe3d6;transition:box-shadow .3s}
+#pe-ctray{flex:1.25;min-width:0;background:#2c3634;border:2px solid #86b79c;color:#cfe3d6;transition:box-shadow .3s}
 .pe.turnN #pe-ctray{box-shadow:0 0 14px #86b79c}
 #pe-wdice,#pe-cdice{display:flex;gap:4px;align-items:center}
-.pe-wd{width:30px;height:30px;border-radius:6px;background:#efe6d2;border:1.5px solid #3a2a1a;display:grid;place-items:center;opacity:.5}
+.pe-wd{width:26px;height:26px;border-radius:6px;background:#efe6d2;border:1.5px solid #3a2a1a;display:grid;place-items:center;opacity:.5}
 .pe-wd.x{border-color:#4f7a64;border-width:2.5px}
-.pe-wd svg{width:24px;height:24px}
+.pe-wd svg{width:20px;height:20px}
 .pe-wd.roll{opacity:1;animation:petumble .3s linear infinite}
 .pe-wd.skull{opacity:1;background:#f6d2c8;box-shadow:0 0 8px #c0392b}
 .pe-wd.blank{opacity:.8}
@@ -58,7 +58,7 @@
 #pe-tray.pulse{animation:pepulse 1.4s ease-in-out infinite}
 .pe-die{width:50px;height:50px;border-radius:11px;border:2px solid #3a2a1a;background:#f6efdf;padding:5px;box-shadow:0 3px 0 #b8a888,0 5px 8px rgba(0,0,0,.4);cursor:grab;transition:transform .18s,box-shadow .18s;flex:none;touch-action:none}
 .pe-die svg{width:100%;height:100%;display:block;pointer-events:none}
-.pe-die.N{background:#2c3634;border-color:#86b79c;box-shadow:0 3px 0 #101614,0 5px 8px rgba(0,0,0,.5);width:36px;height:36px;padding:3px;border-radius:8px}
+.pe-die.N{background:#2c3634;border-color:#86b79c;box-shadow:0 3px 0 #101614,0 5px 8px rgba(0,0,0,.5);width:30px;height:30px;padding:2px;border-radius:7px}
 .pe-die.N.spent{opacity:.2}
 .pe-die.idle{opacity:.85}
 .pe-die.live{box-shadow:0 3px 0 #b8a888,0 0 0 3px #e3b13e,0 6px 10px rgba(0,0,0,.4)}
@@ -66,7 +66,7 @@
 .pe-die.up{transform:translateY(-10px) scale(1.08);box-shadow:0 0 0 4px #ffd75e,0 10px 16px rgba(0,0,0,.5)}
 .pe-die.roll{animation:petumble .25s linear infinite}
 .pe-slot{width:50px;height:50px;border-radius:11px;border:2px dashed rgba(255,255,255,.25);flex:none}
-.pe-slot.n{width:36px;height:36px}
+.pe-slot.n{width:30px;height:30px}
 .pe-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.92}
 .pe-fly{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.4,.1,.3,1),top .8s cubic-bezier(.4,.1,.3,1),transform .8s}
 #pe-done{width:52px;height:72px;border:none;border-radius:12px;background:#3a281a;box-shadow:0 0 0 3px #c9a24a;padding:4px;cursor:pointer;flex:none}
@@ -148,3 +148,14 @@
   #pe-seat{min-height:60px;padding-top:2px;padding-bottom:calc(2px + var(--sab,env(safe-area-inset-bottom,0px)))}#pe-tray{min-height:50px;padding:3px 8px}
   .pe-die,.pe-slot{width:42px;height:42px;padding:4px}#pe-done{width:42px;height:54px}.pe-card,.pe-cslot{width:34px;height:52px}
 }
+
+.pe-matt small{display:block;font:700 12px 'Alegreya Sans',sans-serif;letter-spacing:0;opacity:.85}
+.pe-wd.eye{opacity:1;background:#2c3634;border-color:#86b79c}
+#pe-held{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:3px 0;color:#2a1c12;font:700 13px 'Alegreya Sans',sans-serif}
+#pe-held .pe-hf{width:12px;height:12px;border-radius:3px;background:#d9bfe0;border:1.5px solid #7b3f8c}
+#pe-held u{width:8px;height:8px;border-radius:50%;border:1.5px solid #6a4a1a;text-decoration:none;display:inline-block}#pe-held u.on{background:#e3b13e}
+#pe-held.ok b{color:#7b3f8c}
+#pe-rounds{display:flex;justify-content:center;gap:4px;height:14px;align-items:center;flex:none}
+.pe-hold{display:none}
+.pe-matt{line-height:1.05}
+.pe-matt small{white-space:normal;max-width:76px;line-height:1.05}
