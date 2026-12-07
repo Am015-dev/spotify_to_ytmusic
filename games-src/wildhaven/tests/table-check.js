@@ -25,7 +25,7 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
     const barText = [...bar.childNodes].filter(n => n.nodeType === 1 && vis(n) && !/BUTTON|A/.test(n.tagName) && !n.classList.contains('gx-sp') && n.textContent.trim()).map(n => n.tagName + '#' + n.id);
     const lines = [...tbl.querySelectorAll('.wht-line')].filter(e => vis(e) && e.textContent.trim()).map(e => e.textContent.trim());
     const longLine = lines.filter(t => t.split(/\s+/).length > 8);
-    const win = (e) => e.closest('.gx-drawer, .wh-zoom, .gx-scrim, #wht');
+    const win = (e) => e.closest('.gx-drawer, .wh-zoom, .gx-scrim, #wht, .wh-fly');
     const outside = [...document.querySelectorAll('body > *:not(script):not(.gx-app), .gx-app > *:not(#wht):not(.gx-bar):not(.gx-main)')].filter(e => vis(e) && !win(e)).map(e => (e.id ? '#' + e.id : e.tagName + '.' + e.className).slice(0, 40));
     const br = board && board.getBoundingClientRect();
     const over = br ? [...document.querySelectorAll('body *')].filter(e => { if (!vis(e) || win(e)) return false; const s = getComputedStyle(e); if (s.position !== 'fixed' && s.position !== 'absolute') return false; if (e.contains(board)) return false; const r = e.getBoundingClientRect(); return r.left < br.right && r.right > br.left && r.top < br.bottom && r.bottom > br.top; }).map(e => (e.id ? '#' + e.id : e.tagName + '.' + e.className).slice(0, 40)) : ['no board'];
@@ -40,6 +40,8 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
   for (let i = 0; i < 400 && samples.length < 9; i++) {
     const st = await pg.evaluate(() => { const G = WHP.game(), t = G.pend[G.pend.length - 1], u = WHP.ui(); return (t ? t.k : '') + (WHP.state().ai ? '/rival' : '') + (u.bld ? '/tile' : '') + (u.mv ? '/staged' : ''); });
     if (!seen.has(st)) { seen.add(st); await take('quick ' + st); }
+    const opened = await pg.evaluate(() => { const d = document.querySelector('.gx-drawer.on'); if (!d) return ''; const bt = [...d.querySelectorAll('button')].filter(x => x.offsetParent && !/close|×|✕/i.test(x.getAttribute('aria-label') || x.textContent)); if (bt[0]) { bt[0].click(); return 'picked'; } const c = d.querySelector('[aria-label*="lose"]'); if (c) c.click(); return 'closed'; });
+    if (opened) { await pg.waitForTimeout(250); continue; }   // a choice that needs a list window: pick its first option like a player
     const tg = await pg.evaluate(() => { if (!WHP.idle()) return null; const v = e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.top < innerHeight && r.bottom > 0; }; window.__r = ((window.__r || 7) * 1103515245 + 12345) % 2147483648; const L = [...document.querySelectorAll('#wht .wht-lit, #wht .wh-hex.wh-legal')].filter(v); const e = L[(window.__r >> 16) % Math.max(1, L.length)]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
     if (!tg) { nt++; if (nt === 20) console.log('no target for a while at', st, await pg.evaluate(() => (document.querySelector('#wht .wht-line') || {}).textContent)); await pg.waitForTimeout(300); continue; }
     nt = 0;

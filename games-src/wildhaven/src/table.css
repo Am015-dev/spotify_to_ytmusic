@@ -257,7 +257,7 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-ph.wht-actson .wht-acts { display: flex; }
 #wht.wht-ph.wht-handon .wht-hand { display: flex; }
 #wht.wht-ph.wht-actson.wht-handon .wht-acts { display: none; }
-#wht.wht-ph.wht-actson.wht-trayon .wht-acts { display: none; }
+#wht.wht-ph.wht-actson.wht-trayon:not(.wht-turnk) .wht-acts { display: none; }
 .wht-ph.wht-v-disp .wht-center { display: none; }
 .wht-ph.wht-v-disp .wht-top { display: grid; grid-row: 1; align-self: stretch; align-content: start; overflow: auto; --ch: 150px; }
 .wht-ph.wht-v-disp .wht-disp .wht-cname { font-size: 14px; }
@@ -343,3 +343,13 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wht-card.wht-long .wht-cpic { height: 46%; } .wht-card.wht-long .wht-cname { top: 46%; }
 .wht-pc .wht-an { font-size: 16px; height: 24px; } .wht-pc .wht-apow { font-size: 14px; top: calc(52% + 24px); }
 .wht-pc .wht-card.wht-long .wht-cname { font-size: 14px; line-height: 1; }
+
+.wht-racts .wht-ran { top: auto; bottom: 0; height: 20px; font-size: 13px; }
+.wht-pc .wht-racts .wht-ran { font-size: 15px; height: 22px; }
+
+.wht-ph .wht-tray .wht-tile { min-width: 0; flex: 1 1 0; max-width: 92px; padding: 5px 3px; }
+.wht-ph .wht-tray .wht-hexpic { width: 44px; height: 34px; }
+#wht.wht-ph.wht-trayhand .wht-hand { --cw: 68px; --ch: 90px; padding-top: 6px; }
+#wht.wht-ph.wht-trayhand .wht-tray { gap: 3px; padding-bottom: 2px; }
+#wht.wht-ph.wht-trayhand .wht-tok { min-height: 42px; min-width: 52px; padding: 3px 6px; }
+.wht-ph .wht-hand { --ch: 92px; --cw: 70px; }

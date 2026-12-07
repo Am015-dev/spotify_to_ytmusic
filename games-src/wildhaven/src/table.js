@@ -11,7 +11,7 @@ var WHT = (function () {
   'use strict';
   var ON = (function () { try { if (/[?&]table=0/.test(location.search)) return false; return localStorage.getItem('wh-table') !== '0'; } catch (e) { return true; } })();
   var lingered = false, lingerT = null, root = null, R = {}, view = 'zoo', viewKey = '', manual = false, last = null, slow = 1;
-  var peek = false, news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
+  var rivalSaid = '', lastSeatShown = null, peek = false, news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
   var $ = function (s) { return document.querySelector(s); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -245,11 +245,12 @@ var WHT = (function () {
   function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') : s; }
   function trayFill(G, P, mine) {
     TOK = []; DECK = null;
-    var tr = R.tray; tr.innerHTML = '';
+    var tr = R.tray, ev0 = $('#wh-event'); if (ev0 && ev0.parentNode === tr) tr.removeChild(ev0);   // keep the story card alive across re-renders
+    tr.innerHTML = '';
     var t = top(G), k = t && t.k;
     var addTok = function (label, fn, cls) { var b = el('button', 'wht-tok wht-lit' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('data-tok', TOK.length); b.setAttribute('data-k', 'tok-' + label); b.appendChild(el('span', '', shortLab(label))); TOK.push(fn); tr.appendChild(b); return b; };
+    var ev = ev0 || $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }   // a story card waits for you even if the rival is next
     if (!mine) return;
-    var ev = $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }
     var prim = P.primary;
     if (prim && /deck|Draw|Take cards/.test(prim.label)) { DECK = prim.fn; prim = null; }
     (P.chips || []).forEach(function (c) {   // building tiles from the supply: the tile shows its real shape
@@ -280,6 +281,7 @@ var WHT = (function () {
       if (seat === H) c.setAttribute('data-act', a); c.setAttribute('aria-label', ACT[a] + ' card in slot ' + (i + 1) + ': ' + POWER[a]);
       var im = art(ACTIMG[a], 'wht-aart'); if (im) c.appendChild(im);
       if (seat === H) { c.appendChild(el('b', 'wht-an', ph && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', ph ? POWERPH[a] : POWER[a])); }
+      else if (view === 'rival') c.appendChild(el('b', 'wht-an wht-ran', ph && a === 'assoc' ? 'Assoc.' : ACT[a]));
       if (p.up[a]) c.appendChild(el('span', 'wht-upmark', 'II'));
       if (mine && seat === H && P.acts[a]) c.classList.add('wht-lit');
       if (seat === H && (U.act === a || P.selAct === a)) c.classList.add('wht-sel');
@@ -435,6 +437,7 @@ var WHT = (function () {
     var st = WHP.state(), t = top(G), H = WHP.seat();
     if (!t || G.over) return 'pick';
     if (G.pend.some(function (e) { return BRK.test(e.k); })) return 'break';
+    if (st.aiPre) return 'do';
     if (st.ai || (t.seat !== H && G.seats[t.seat] && G.seats[t.seat].ai)) return 'rival';
     if ((t.k === 'turn' && !WHP.ui().act) || t.k === 'keep') return 'pick';
     return 'do';
@@ -459,6 +462,12 @@ var WHT = (function () {
     var mk = el('i', 'wht-matmk'); mk.setAttribute('data-k', 'matmk'); mk.setAttribute('aria-hidden', 'true'); R.steps.appendChild(mk);
     requestAnimationFrame(function () { var now = R.steps.querySelector('.wht-now'); if (!now) return; var a = now.getBoundingClientRect(), b = R.steps.getBoundingClientRect(); mk.style.transform = 'translate(' + (narrow() ? a.left - b.left + a.width / 2 - 9 : a.left - b.left + 9).toFixed(1) + 'px,' + (a.top - b.top + (narrow() ? 2 : a.height / 2 - 9)).toFixed(1) + 'px)'; });
     var mySeat = step !== 'rival' && !(step === 'break' && t && t.seat !== H);
+    if (lastSeatShown !== null && lastSeatShown !== mySeat) {   // a result line never outlives the turn it belongs to; back to you: what the rival did, once
+      news.until = 0;
+      if (mySeat && rivalSaid && !G.over && !/^Closing/.test(rivalSaid)) setNews(rivalSaid.length <= 24 ? rivalSaid + ', your turn now' : rivalSaid, 3500);
+      if (!mySeat) rivalSaid = '';
+    }
+    lastSeatShown = mySeat;
     R.seatmk.innerHTML = ''; R.seatmk.className = 'wht-seatmark wht-mk' + (mySeat ? H : rs) + 'b';
     R.seatmk.appendChild(el('i', 'wht-seatmk wht-mk' + (mySeat ? H : rs)));
     R.seatmk.appendChild(el('b', '', G.over ? 'Game over' : mySeat ? 'Your turn' : rname + "'s turn"));
@@ -487,13 +496,15 @@ var WHT = (function () {
   function caption(G, P, mine, step, rname) {
     var t = top(G), H = WHP.seat(), p = G.pl[H], U = WHP.ui(), C = WH.CARD;
     if (G.over) return 'Game over: the result card shows the score';
+    if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (step === 'rival') return fit(rname + ' is taking a turn now');
-    if (step === 'break' && !mine) return 'Closing time: every zoo collects its income';
+    if (step === 'break' && !mine) return 'Closing time: every zoo gets income';
     if (!mine || !t) return 'Wait a moment for the next turn';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'keep') return P.kept && P.kept.length ? 'Tap Keep to start with these cards' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
+      if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: bigger number, stronger action';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
       if (a === 'build') return an ? 'Pick Build: your animal needs a pen' : 'Pick Build: animals need a pen first';
@@ -502,7 +513,7 @@ var WHT = (function () {
       if (a === 'assoc') return 'Pick Association: send a helper for rewards';
       return 'Pick an action card to play';
     }
-    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd) + ' of them') : 'Too many cards: tap one twice to discard'; }
+    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Discard one card: tap it twice'; }
     if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return 'Tap the lit spot again to build';
     if (k === 'build' || k === 'freeBuild') {
       if (!U.bld) return 'Pick a pen: bigger pens hold bigger animals';
@@ -580,7 +591,7 @@ var WHT = (function () {
         if (s.nb[seat] > b.nb[seat]) { mark('build'); sfx('knock'); var nbld = boardOf(seat).querySelector('.wh-bld[data-bld="' + (s.nb[seat] - 1) + '"]'); if (nbld) { nbld.classList.add('wht-drop'); ringOn(nbld, 'build'); } if (!said) said = who(G, seat) + ' built ' + (/^enc/.test(p.bld[p.bld.length - 1].type) ? 'a new pen' : 'a ' + nm(p.bld[p.bld.length - 1].type)); }
         var newA = s.zoo[seat].filter(function (id) { return b.zoo[seat].indexOf(id) < 0; });
         if (newA.length) { mark('animal'); sfx('chirp'); var id = newA[newA.length - 1], tok = boardOf(seat).querySelector('.wh-animal[data-an="' + id + '"]'), src = old['c-' + id];
-          var cn = (WH.CARD[id] && WH.CARD[id].name) || nm(id); said = who(G, seat) + ' added a ' + cn + (cn.split(' ').length < 3 ? (seat === H ? ' to your zoo' : ' to the zoo') : '');
+          var cn = (WH.CARD[id] && WH.CARD[id].name) || nm(id); said = who(G, seat) + ' added a ' + cn + (cn.split(' ').length < 2 ? (seat === H ? ' to your zoo' : ' to the zoo') : '');
           if (tok) { ringOn(tok, 'animal'); var bg = tok.closest('.wh-bld'); if (bg) ringOn(bg, 'animal'); }
           if (tok && src && motion()) { var tr = tok.getBoundingClientRect(), fc = el('div', 'wht-fly wht-flycard'); fc.style.left = src.left + 'px'; fc.style.top = src.top + 'px'; fc.style.width = src.width + 'px'; fc.style.height = src.height + 'px'; fc.style.transitionDuration = (0.7 * slow) + 's'; var im = art('a-' + id.slice(1)); if (im) fc.appendChild(im); root.appendChild(fc);
             setTimeout(function () { fc.style.transform = 'translate(' + (tr.left + tr.width / 2 - src.left - src.width / 2) + 'px,' + (tr.top + tr.height / 2 - src.top - src.height / 2) + 'px) scale(' + (tr.width / src.width).toFixed(2) + ')'; fc.style.opacity = '.2'; }, 20);
@@ -597,9 +608,9 @@ var WHT = (function () {
       });
       if (s.disp !== b.disp) { changed.push('display'); G.disp.forEach(function (id, i) { if ((b.disp.split(',')[i] || '') !== (id || '')) ringOn(R.disp.querySelector('[data-disp="' + i + '"]'), 'display'); }); }
       if (s.brk !== b.brk) { changed.push('break'); ringOn(root.querySelector('[data-k="brkmk"]'), 'break'); }
-      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Closing time: every zoo collected income'; }
+      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Closing time: every zoo gets income'; }
       if (!said && fresh && actor != null) said = who(G, s.actSeat) + ' played the ' + ACT[G.pl[s.actSeat].slots[0]] + ' card';
-      if (said) setNews(said, 3000);
+      if (said) { setNews(said, 3000); if (actor != null && actor !== H) rivalSaid = said; }
     }
     if (!fresh && last) { s.act = last.act; s.actSeat = last.actSeat; }
     s.fresh = fresh; last = s; lastChanged = changed;
@@ -688,12 +699,11 @@ var WHT = (function () {
     var want = st.ai && G.n > 1 ? 'rival' : 'zoo';
     if (dk !== viewKey && !isReplay) { viewKey = dk; peek = false; if (!manual || st.ai || mine) {
       var nv = want;
-      if (view === 'rival' && nv !== 'rival' && !manual && motion() && !lingerT && !lingered) { lingered = true; lingerT = setTimeout(function () { lingerT = null; view = 'zoo'; viewKey = ''; WHP.render(); }, 1100); }   // the rival's last move stays in view a moment
-      else if (!lingerT) { view = nv; if (nv === 'rival') lingered = false; }
+      view = nv;
       manual = false; } }
     if (!ph && view === 'disp') view = 'zoo';
     if (G.n < 2 && view === 'rival') view = 'zoo';
-    if (mine && document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
+    if (document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
     root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
     // place the boards: the acting one in the middle, the other across the table (PC: left column)
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
@@ -722,7 +732,7 @@ var WHT = (function () {
     root.classList.toggle('wht-trayhand', !R.tray.hidden && handNeeded);
     root.classList.toggle('wht-handon', handNeeded);
     root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
-    root.classList.toggle('wht-mkton', !!mkt);
+    root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
     // the maps last: they size themselves to their box
@@ -748,6 +758,8 @@ var WHT = (function () {
     var lastSz = '';
     if (window.ResizeObserver) new ResizeObserver(function () { var r = R.center.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === lastSz || !r.width) return; lastSz = k; if (WHP.game() && !replaying) WHP.render(); }).observe(R.center);
     // never an empty table: no game, no title, no journey map open (e.g. the map closed from code) -> back to the title
+    var stall = 0;
+    setInterval(function () { var G = WHP.game(), t = G && G.pend[G.pend.length - 1], st = WHP.state(); if (!G || G.over || !t || st.ai || st.aiPre || !(G.seats[t.seat] && G.seats[t.seat].ai) || (WHP.hold && WHP.hold()) || replaying) { stall = 0; return; } if (++stall >= 6) { stall = 0; try { WHP.runAI(); } catch (e) { } } }, 1000);   // the rival's turn never stalls
     var voidNow = function () { var t = $('#wh-title'), c = document.querySelector('.gxc-screen'); return !WHP.game() && t && t.hidden && !(c && c.offsetParent !== null) && !document.querySelector('.gx-drawer.on'); }, watching = false;
     setInterval(function () { if (watching || !voidNow()) return; watching = true; var n = 0;   // counted in frames, not timers (test clocks speed timers up)
       (function tick() { if (!voidNow()) { watching = false; return; } if (++n >= 30) { watching = false; try { WHP.title(); } catch (e) { } return; } requestAnimationFrame(tick); })(); }, 400);

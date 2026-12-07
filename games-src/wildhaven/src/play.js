@@ -538,12 +538,15 @@ var WHP = (function () {
     sfx('coin'); setTimeout(function () { sfx('coin'); }, 500);
     aiPause = Date.now() + 864e5;
   }
+  var humanLast = false, aiPre = false;
   function runAI() {
     clearTimeout(timer);
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }
-    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; render(); return; }
+    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; humanLast = true; render(); return; }
+    if (humanLast && table() && !turbo() && !skipAI && t.k !== 'keep') { humanLast = false; aiPre = true; render(); timer = setTimeout(function () { aiPre = false; runAI(); }, 1300); return; }   // your move stays in view a moment before the rival starts
+    humanLast = false;
     if (WHP.hold && WHP.hold()) { render(); return; }
     var s = t.seat, n0 = G.log.length, b0 = snap(G, H);
     var mv = WHAI.choose(G, G.seats[s].ai), k0 = brkSnap(); WH.apply(G, mv);
@@ -863,7 +866,7 @@ var WHP = (function () {
   return {
     newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
-    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();
