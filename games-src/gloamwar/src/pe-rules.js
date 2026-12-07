@@ -66,7 +66,7 @@
   PE.FACES = { B: 'March', S: 'Fortify', L: 'Relic', E: 'Watch' };
   var TWIST_CYCLE = ['raid', 'walls', 'storm', 'ahead', 'tainted', 'horse', 'swarm', 'short', 'wild', 'exposed', 'long'];
   var ALLY_CYCLE = ['va', 'gr', 'df', 'hl'], FOE_CYCLE = ['sh', 'cv', 'pt'];
-  PE.BAL = [5,-2,0,2,0,4,5,1,4,0,2,0,2,0,1,-3,5,0,5,5,0,0,0,5,5,0,-3,0,0,0,0,0,0,-3,5,0,0,-3,5,0,0,0,0,0,5,0,0,0,-3,0,5,0,0,0,5,0,1,0,1,1];   // BAL
+  PE.BAL = [5,0,0,5,4,4,1,1,4,0,2,0,2,0,1,-3,5,0,5,5,0,0,0,5,2,0,-3,0,0,0,0,0,0,-3,5,0,0,-3,5,0,0,0,0,0,3,0,0,0,-3,0,5,0,0,0,5,0,1,0,1,1];   // BAL
   PE.STORY = null;   // [{title, opponent, intro:[{who,text}]}] from campaign.json (the browser sets it from window.CAMPAIGN)
   PE.NCH = 60;
   PE.chapter = function (n) {   // n = 1..60
@@ -212,6 +212,7 @@
     for (k = 0; k < p.f; k++) d.push({ b: plus, kind: 'f' });
     for (k = 0; k < p.h; k++) d.push({ b: 1 + plus, kind: 'h' });
     if (p.boss) { d.push({ b: 1, kind: 'boss' }); d.push({ b: 1, kind: 'boss' }); d.push({ b: 1, kind: 'boss' }); }
+    if (!att && (i === 0 || i === 12)) d.push({ b: 0, kind: 'w' });   // R29: the capital's golden walls and the Furnace's gate always roll one extra defender die
     if (!att) { var smith = p.o === 'E' && natOn(s, 'df') ? 2 : 1; for (k = 0; k < p.sh * smith; k++) d.push({ b: 0, kind: 's' }); }
     return d;
   }
@@ -230,7 +231,7 @@
   PE.odds = function (s, from, t, side) {
     var ps = planned(s).ps, q = split(JSON.parse(JSON.stringify(ps[from]))), att = { f: q.f, h: q.h, sh: 0, boss: false }, def = ps[t], tmp = { rs: 12345 }, wins = 0, N = 400;
     if (figs(def) === 0 && def.sh === 0) return 1;
-    var key = [att.f, att.h, def.f, def.h, def.sh, def.boss ? 1 : 0, def.o, side === 'N' && natOn(s, 'pt') && from === NATIONS.pt.p ? 1 : 0, def.o === 'E' && natOn(s, 'df') ? 1 : 0].join();
+    var key = [t === 0 || t === 12 ? 1 : 0, att.f, att.h, def.f, def.h, def.sh, def.boss ? 1 : 0, def.o, side === 'N' && natOn(s, 'pt') && from === NATIONS.pt.p ? 1 : 0, def.o === 'E' && natOn(s, 'df') ? 1 : 0].join();
     if (ODDS[key] != null) return ODDS[key];
     for (var k = 0; k < N; k++) { var aa = JSON.parse(JSON.stringify(att)), dd = JSON.parse(JSON.stringify(def)), r = battle(tmp, aa, dd, s, side, from, t); lose(dd, r.dL); lose(aa, r.aL); if (figs(dd) === 0 && figs(aa) > 0) wins++; }
     return (ODDS[key] = wins / N);
