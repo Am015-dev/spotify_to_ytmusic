@@ -16,7 +16,7 @@
   // the sheet / rules window is open right after setup: closing it with its own ✕ is the first check, reopening it by its tab is the second
   var sheetOn = function () { return $('#sheet').classList.contains('on'); };
   var DICE = { D: ['C', 'M', 'X', 'E'], G: ['C', 'A', 'M', 'X', 'E', 'A', 'M'] };
-  GXS.boardOpen = function () { if (!booted()) return; begin({ side: 'D', seed: 11, dice: DICE }); toAct('D'); };
+  GXS.boardOpen = function () { if (!booted()) return; begin({ side: 'D', seed: 11, dice: DICE, simple: true }); toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render(); };
   // the tabletop (tab2.js, TABLETOP2-CHECK.md): every id builds ONE table state; checks read the table objects, not text panels
   var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); };
   var pulses = function () { return shown('#t2tray .pulse, #t2rim .pulse, #t2bt .pulse, #company.t2pulse').length + document.querySelectorAll('#t2L path.pulse').length; };
