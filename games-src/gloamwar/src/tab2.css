@@ -98,9 +98,10 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 .t2dish.tgt, .t2cup.tgt, .t2seat.tgt, .t2nat.tgt, .t2box.tgt, .t2trk.tgt .cells { box-shadow: 0 0 0 3px #ffd76a, 0 0 14px #ffd76a; }
 .t2toks { display: flex; gap: 6px; }
 .t2tok { min-width: 54px; height: 46px; padding: 2px 6px; border-radius: 23px; background: radial-gradient(circle at 40% 30%, #fff6dc, #e8d29a 70%, #b8964e); border: 2px solid #6b4a24; box-shadow: 0 0 0 2px #ffd76a, 0 3px 5px rgba(0, 0, 0, .55);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; } .t2tok b { font: 700 12px/1 'Alegreya Sans', sans-serif; color: #2a1408; }
+  display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; } .t2tok b { font: 700 13px/1 'Alegreya Sans', sans-serif; color: #2a1408; }
 /* ---- pulse: the ONE thing to touch */
-.pulse, #company.t2pulse { animation: t2pulse 1.4s ease-in-out infinite; }
+.pulse { animation: t2pulse 1.4s ease-in-out infinite; }
+#company.t2pulse circle:first-child { stroke: #fff6c8; stroke-width: 9; }
 .t2no { animation: t2shake .3s; }
 /* ---- board glows (svg, inside the map) */
 #t2L .t2veil { fill: rgba(40, 24, 12, .72); stroke: none; }
@@ -108,7 +109,7 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 #t2L .t2g.from { fill: rgba(255, 240, 200, .26); stroke: #fff1c4; stroke-width: 8; stroke-dasharray: 18 10; }
 #t2L .t2g.atk { fill: rgba(224, 83, 63, .38); stroke: #ff6a52; }
 #t2L .t2g.home { fill: rgba(255, 255, 255, .3); stroke: #fff; stroke-width: 12; }
-#t2L .t2g.pulse { animation: t2gp 1.4s ease-in-out infinite; }
+#t2L .t2g.pulse { stroke: #fff6c8; stroke-width: 14; fill-opacity: 1; }   /* static: an animated path would repaint the whole tilted board every frame */
 #company.t2tgt circle:first-child { stroke: #ffd76a; stroke-width: 6; }
 /* ---- the battle tray beside the region */
 body.t2 #t2bt.on { display: flex; position: absolute; z-index: 4; flex-direction: column; gap: 6px; align-items: center; pointer-events: auto; }
@@ -159,3 +160,17 @@ body.t2 #t2ghost.on { display: block; position: fixed; z-index: 30; width: 44px;
 @keyframes t2lift { from { transform: scale(.85) translateY(20px); opacity: .4; } to { transform: none; opacity: 1; } }
 html.nofx .t2d.roll, html.nofx .t2p, html.nofx .pulse, html.nofx #t2ghost { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .t2d.roll, .t2p, .pulse, #t2L .t2g.pulse, #t2ghost { animation: none !important; } }
+
+/* review 1: objective flags, readable battle rows, dish and scenario card look, rival dice as dice */
+#t2L .t2obj .pole { stroke: #3a2410; stroke-width: 6; } #t2L .t2obj .flag { fill: #b0261e; stroke: #3a0c0a; stroke-width: 3; } #t2L .t2obj .base { fill: #3a2410; }
+#t2L .t2obj .ring { fill: none; stroke: #b0261e; stroke-width: 7; stroke-dasharray: 14 8; } #t2L .t2obj.ok .flag { fill: #2f5fc4; stroke: #0c2a6b; } #t2L .t2obj.ok .ring { stroke: #2f5fc4; }
+.bdr { align-items: center; } .bcrest { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; } .bcrest.d { background: #1d4fb8; } .bcrest.g { background: #a51d1d; } .bcrest.me { box-shadow: 0 0 0 2px #ffd76a; }
+.bneed { font: 700 13px/1 'Alegreya Sans', sans-serif; color: #f3e2b8; background: rgba(0,0,0,.35); border-radius: 4px; padding: 3px 4px; flex: 0 0 auto; }
+.bhits { display: flex; gap: 1px; min-width: 14px; } .bres { display: flex; gap: 8px; justify-content: center; padding-top: 3px; border-top: 1px dashed #8a6326; }
+.bloss { display: flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 10px; } .bloss.d { background: rgba(29,79,184,.55); } .bloss.g { background: rgba(165,29,29,.55); }
+#t2bt.fresh .bhits, #t2bt.fresh .bres { animation: t2late .3s ease 1.6s both; } @keyframes t2late { from { opacity: 0; } to { opacity: 1; } }
+.t2dish::after { content: ''; display: block; width: 22px; height: 22px; margin: 12px auto; border-radius: 5px; border: 2px dashed rgba(243,226,184,.45); transform: rotate(-12deg); }
+.t2scen { width: 64px; padding: 3px; } .t2scen b { font-size: 18px; } .t2scen em { font: 700 13px/1.05 'Alegreya Sans', sans-serif; font-style: normal; text-align: center; color: #3a2410; }
+.scard .gflags span { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 10px; background: #b0261e; color: #fff; font-weight: 700; } .scard .gflags span.ok { background: #2f5fc4; }
+.t2rd { padding: 3px 4px; border-radius: 6px; background: #2a170b; box-shadow: inset 0 2px 4px rgba(0,0,0,.7); }
+#t2rim .t2rd .t2d { border-radius: 5px !important; background: linear-gradient(150deg, #8a2a20, #4a0c08) !important; box-shadow: inset 0 -2px 0 rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25), 0 2px 2px rgba(0,0,0,.5) !important; }
