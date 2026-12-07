@@ -37,7 +37,7 @@ const seed = +(a.includes('--seed') ? a[a.indexOf('--seed') + 1] : 11);
     const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const G = WHP.game(), t = G && G.pend[G.pend.length - 1], H = WHP.seat(), st = WHP.state();
     const BRK = /^(break|handLimit|breakReset|income|breakEnd)$/;
-    let want = !t || G.over ? 'pick' : G.pend.some(e => BRK.test(e.k)) ? 'break' : (st.ai || (t.seat !== H && G.seats[t.seat].ai)) ? 'rival' : ((t.k === 'turn' && !WHP.ui().act) || t.k === 'keep') ? 'pick' : 'do';
+    let want = !t || G.over ? 'pick' : st.aiPre ? 'do' : G.pend.some(e => BRK.test(e.k)) ? 'break' : (st.ai || (t.seat !== H && G.seats[t.seat].ai)) ? 'rival' : ((t.k === 'turn' && !WHP.ui().act) || t.k === 'keep') ? 'pick' : 'do';
     const now = document.querySelector('#wht .wht-step.wht-now'), seatTxt = (document.querySelector('#wht .wht-seatmark') || {}).textContent || '';
     const cap = (document.querySelector('#wht .wht-line') || {}).textContent || '', words = cap.trim().split(/\s+/).filter(Boolean).length;
     const mySeat = want !== 'rival' && !(want === 'break' && t && t.seat !== H);

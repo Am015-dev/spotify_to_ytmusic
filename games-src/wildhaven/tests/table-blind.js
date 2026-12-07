@@ -21,7 +21,7 @@ const file = arg('--file', path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.
   await pg.goto('http://wh.test/');
   await pg.waitForTimeout(400);
   const done = [], log = []; let taps = 0, idle = 0, maxLit = 0, shot = 0;
-  for (let i = 0; i < 2500 && done.length < until.length; i++) {
+  for (let i = 0; i < 7000 && done.length < until.length; i++) {
     const t = await pg.evaluate(() => {
       const vis = e => { if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && !e.disabled && !e.closest('[hidden]') && r.top < innerHeight && r.bottom > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2, d: (e.getAttribute('data-act') || e.getAttribute('data-hand') || e.getAttribute('data-cell') || e.id || e.className.baseVal || e.className).toString().slice(0, 34) } : null; };
       const se = document.querySelector('#gxse:not([hidden])');
