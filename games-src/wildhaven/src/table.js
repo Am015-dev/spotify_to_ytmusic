@@ -464,7 +464,7 @@ var WHT = (function () {
     var mySeat = step !== 'rival' && !(step === 'break' && t && t.seat !== H);
     if (lastSeatShown !== null && lastSeatShown !== mySeat) {   // a result line never outlives the turn it belongs to; back to you: what the rival did, once
       news.until = 0;
-      if (mySeat && rivalSaid && !G.over) { var rw = rivalSaid.split(/\s+/); if (rw.length <= 6) setNews(rivalSaid + ', your turn now', 3500); }
+      if (mySeat && rivalSaid && !G.over && !/^Closing/.test(rivalSaid)) setNews(rivalSaid.length <= 24 ? rivalSaid + ', your turn now' : rivalSaid, 3500);
       if (!mySeat) rivalSaid = '';
     }
     lastSeatShown = mySeat;
