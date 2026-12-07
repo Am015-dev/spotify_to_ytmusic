@@ -353,3 +353,5 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-ph.wht-trayhand .wht-tray { gap: 3px; padding-bottom: 2px; }
 #wht.wht-ph.wht-trayhand .wht-tok { min-height: 42px; min-width: 52px; padding: 3px 6px; }
 .wht-ph .wht-hand { --ch: 92px; --cw: 70px; }
+/* lit cards lie on top of the fan so a tap on them always lands */
+.wht-hand .wht-card.wht-lit { z-index: 3; } .wht-hand .wht-card.wht-pulse, .wht-hand .wht-card.wht-sel { z-index: 6; }
