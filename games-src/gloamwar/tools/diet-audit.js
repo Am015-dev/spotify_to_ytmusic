@@ -29,7 +29,7 @@ const SCAN = (TOUCH) => {
     if (art(e)) continue;
     out.bad.push((e.id ? '#' + e.id : e.tagName.toLowerCase() + '.' + String(e.className && e.className.baseVal != null ? e.className.baseVal : e.className).split(' ')[0]) + ' "' + (e.textContent || '').trim().slice(0, 24) + '"');
   }
-  let k = 0; for (const t of gs.keys()) { const q = t.getBoundingClientRect(); t.setAttribute('data-aud', String(k++)); out.groups.push({ k: k - 1, x: q.left + q.width / 2, y: q.top + q.height / 2, name: (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (t.getAttribute('aria-label') ? ' (' + t.getAttribute('aria-label').slice(0, 26) + ')' : ''), top: !!t.closest('#t2top'), say: t.id === 't2say', art: !!t.closest('[data-art=track]') }); }
+  let k = 0; for (const t of gs.keys()) { const q = t.getBoundingClientRect(); t.setAttribute('data-aud', String(k++)); const nm = (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (t.getAttribute('aria-label') ? ' (' + t.getAttribute('aria-label').slice(0, 26) + ')' : ''); t.setAttribute('data-aname', nm); out.groups.push({ k: k - 1, x: q.left + q.width / 2, y: q.top + q.height / 2, name: (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (t.getAttribute('aria-label') ? ' (' + t.getAttribute('aria-label').slice(0, 26) + ')' : ''), top: !!t.closest('#t2top'), say: t.id === 't2say', art: !!t.closest('[data-art=track]') }); }
   out.icons = [...document.querySelectorAll('#t2top button')].filter(vis).length;
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) { const tx = n.textContent.trim(), e = n.parentElement; if (!tx || !e || skip(e) || win(e) || !vis(e) || e.closest('#map,.t2card,.t2done,.t2tok,[data-art=track]')) continue; out.text.push(tx.slice(0, 50)); }
@@ -47,7 +47,7 @@ const SIG = () => JSON.stringify([G && G.log.length, G && G.phase, G && G.turn, 
     const dead = [];
     for (const g of s.groups) {
       ({ p, ctx } = await open(sz, id)); await p.evaluate(SCAN, TOUCH);
-      const r = await p.evaluate(({ k, SIGs }) => { const sig = eval(SIGs); const t = document.querySelector('[data-aud="' + k + '"]'); if (!t) return { gone: 1 }; const q = t.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y); return { x, y, cover: !(hit && (t === hit || t.contains(hit))), before: sig() }; }, { k: g.k, SIGs: '(' + SIG.toString() + ')' });
+      const r = await p.evaluate(({ k, name, nth, SIGs }) => { const sig = eval(SIGs); const t = [...document.querySelectorAll('[data-aud]')].filter(e => e.getAttribute('data-aname') === name)[nth]; if (!t) return { gone: 1 }; const q = t.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y); return { x, y, cover: !(hit && (t === hit || t.contains(hit))), before: sig() }; }, { k: g.k, name: g.name, nth: s.groups.filter(h => h.name === g.name).indexOf(g), SIGs: '(' + SIG.toString() + ')' });
       if (r.gone) { dead.push(g.name + ' (not found on reload)'); await ctx.close(); continue; }
       if (sz.w < 700) await p.touchscreen.tap(r.x, r.y); else await p.mouse.click(r.x, r.y);
       await p.waitForTimeout(900); const after = await p.evaluate('(' + SIG.toString() + ')()');

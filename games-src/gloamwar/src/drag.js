@@ -144,6 +144,6 @@
       d.addEventListener('pointerdown', function (ev) { DR.start(ev, d, { hunt: 1, html: d.outerHTML }); });
       d.onclick = function (e) { if (d._t && Date.now() - d._t < 450) return; e.stopPropagation(); T2.huntAdd(1); };
     });
-    var wb = document.getElementById('t2wbox'); if (wb && T2.huntNow()) wb.onclick = function (e) { e.stopPropagation(); T2.huntAdd(-1); };
+    var wb = document.getElementById('t2wbox'); if (wb && T2.huntNow()) wb.onclick = function (e) { e.stopPropagation(); T2.huntAdd(T2.huntN() > T2.huntRange()[0] ? -1 : 1); };   /* tap the box: one die back out (an empty box takes one in) */
   };
 })();
