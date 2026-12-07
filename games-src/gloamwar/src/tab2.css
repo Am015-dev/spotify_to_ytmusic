@@ -100,7 +100,8 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 .t2tok { min-width: 54px; height: 46px; padding: 2px 6px; border-radius: 23px; background: radial-gradient(circle at 40% 30%, #fff6dc, #e8d29a 70%, #b8964e); border: 2px solid #6b4a24; box-shadow: 0 0 0 2px #ffd76a, 0 3px 5px rgba(0, 0, 0, .55);
   display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; } .t2tok b { font: 700 12px/1 'Alegreya Sans', sans-serif; color: #2a1408; }
 /* ---- pulse: the ONE thing to touch */
-.pulse, #company.t2pulse { animation: t2pulse 1.4s ease-in-out infinite; }
+.pulse { animation: t2pulse 1.4s ease-in-out infinite; }
+#company.t2pulse circle:first-child { stroke: #fff6c8; stroke-width: 9; }
 .t2no { animation: t2shake .3s; }
 /* ---- board glows (svg, inside the map) */
 #t2L .t2veil { fill: rgba(40, 24, 12, .72); stroke: none; }
@@ -108,7 +109,7 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 #t2L .t2g.from { fill: rgba(255, 240, 200, .26); stroke: #fff1c4; stroke-width: 8; stroke-dasharray: 18 10; }
 #t2L .t2g.atk { fill: rgba(224, 83, 63, .38); stroke: #ff6a52; }
 #t2L .t2g.home { fill: rgba(255, 255, 255, .3); stroke: #fff; stroke-width: 12; }
-#t2L .t2g.pulse { animation: t2gp 1.4s ease-in-out infinite; }
+#t2L .t2g.pulse { stroke: #fff6c8; stroke-width: 14; fill-opacity: 1; }   /* static: an animated path would repaint the whole tilted board every frame */
 #company.t2tgt circle:first-child { stroke: #ffd76a; stroke-width: 6; }
 /* ---- the battle tray beside the region */
 body.t2 #t2bt.on { display: flex; position: absolute; z-index: 4; flex-direction: column; gap: 6px; align-items: center; pointer-events: auto; }

@@ -5,7 +5,7 @@ const W = +(process.argv[2] || 402), H = +(process.argv[3] || 874);
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.EXE || '/opt/pw-browsers/chromium' });
   const p = await (await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: W < 700, deviceScaleFactor: 1 })).newPage();
-  await p.goto('file://' + path.join(__dirname, '..', 'gloamwar.html')); await p.waitForTimeout(800);
+  await p.goto('file://' + path.join(__dirname, '..', 'gloamwar.html') + (process.env.Q || '')); await p.waitForTimeout(800);
   await p.evaluate(() => { var c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === 'c09')[0])), feats = CAMPX.featsUpTo(CAMPAIGN, 'c09'); startGame({ side: 'D', seed: 6, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); });
   await p.waitForTimeout(2500);
   const r = await p.evaluate(() => new Promise(res => { const t0 = performance.now(); let n = 0, last = t0, worst = 0, tx0 = MV.tx;
