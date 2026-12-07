@@ -224,7 +224,7 @@ var WHT = (function () {
     if ((x = t.closest('[data-act]'))) {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
-      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(WHY[k] || 'That card cannot be played now'); return; }
+      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(WHY[k] || 'That card cannot be played now'); else say(WHP.state().ai ? 'Wait: it is the rival\'s turn' : 'Finish this step before another card'); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
     }
     if ((x = t.closest('.wh-hex'))) {
