@@ -54,7 +54,7 @@ GAMES = {
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
 SWEEPS = {
     "eternal-decks":    ("eternal-decks",       ["rules-test.js"]),
-    "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js"]),
+    "gloamwar":         ("gloamwar",            ["rules-test.js", "cards-test.js", "challenge-test.js"]),
     "onyx-atelier":     ("onyx-atelier",        ["rules-test.js", "story-test.js"]),
     "wickdeep":         ("wickdeep",            ["rules-test.js"]),
     "cauldron-fair":    ("cauldron-fair",       ["sweep.js", "rotate-test.js"]),
@@ -79,7 +79,7 @@ SWEEPS = {
     "tidewake":         ("tidewake/game",       ["sweep.js"]),
     "twin-thrones":     ("twin-thrones",        ["rules-test.js", "endline-test.js"]),
     "vale-of-banners":  ("vale-of-banners",     ["rules-test.js"]),
-    "wildhaven":        ("wildhaven",           ["logic-test.js"]),
+    "wildhaven":        ("wildhaven",           ["logic-test.js", "challenge-test.js"]),
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
 }

@@ -22,12 +22,13 @@ const BOTS = {
   lit: G => { const d = uiDecide(G); if (d.opts && d.opts.length) return chooseOpt(d.opts[0]); return d.auto || pick(validMoves(G)); },
 };
 function lvFor(c, lv) { return !lv || lv === 'act' ? c.opponent.aiLevel : lv; }
-function play(c, g, bot, lv) {
+function play(c, g, bot, lv, capAdd) {
   const flags = {}; (c.ifs || []).forEach(f => { flags[f.f] = (g % 2) ? 'b' : 'a'; });
   const feats = CAMPX.featsUpTo(DATA, c.id);
   const G = newGame({ seed: 9001 + g * 7919 + c.id.charCodeAt(2) * 31 + c.id.charCodeAt(1) * 7, deal: G => CAMPX.deal(G, c, flags, null, feats) });
   AI.s = 31 + g * 17; R = 555 + g * 101; SIMPLE._int = null;
-  const me = c.setup.side, rl = lvFor(c, lv), lim = G.scn.lim; let k = 0, bad = null, dec = 0, maxTaint = 0;
+  if (capAdd) G.scn.lim += capAdd;   // tuner: the limit lifted, win/loss turns recorded
+  const me = c.setup.side, rl = lvFor(c, lv), lim = c.setup.lim; let k = 0, bad = null, dec = 0, maxTaint = 0;
   while (!G.win && k < 12000) {
     const s = sideToAct(G); let m;
     if (s === me) { if (validMoves(G).length > 1) dec++; m = BOTS[bot](G); } else m = AI.move(G, rl);
@@ -36,7 +37,7 @@ function play(c, g, bot, lv) {
     G.ev = []; k++; if (G.F.taint > maxTaint) maxTaint = G.F.taint;
   }
   const won = !!(G.win && G.win.side === me);
-  return { g, won, turn: G.turn, lim, why: G.win ? G.win.why : 'stuck', dec, early: !won && G.turn < lim, bad };
+  return { g, won, turn: G.turn, lim, why: G.win ? G.win.why : 'stuck', dec, early: !won && G.turn < lim, bad, wt: won ? G.turn : null, lt: G.win && !won ? G.turn : null };
 }
 module.exports = { play, DATA, BOTS };
 if (require.main === module) {
