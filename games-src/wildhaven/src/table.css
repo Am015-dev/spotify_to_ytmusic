@@ -268,7 +268,8 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 /* the map box is sized to the map (table.js mapInto); the ledge takes what is left (phone: the scenario card lies there) */
 .wht-ledge { min-height: 0; display: flex; align-items: center; justify-content: center; }
 .wht-measure { grid-template-rows: auto minmax(0, 1fr) auto auto auto !important; }
-.wht-ph .wht-ledge .wht-scn { display: block; width: 100%; }
+.wht-measure > .wht-ledge { display: none !important; }
+.wht-ph .wht-ledge .wht-scn:not([hidden]) { display: block; width: 100%; }
 .wht-ph .wht-scard { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; transform: none; padding: 6px 10px; }
 .wht-ph .wht-scard .wht-stitle { width: 100%; }
 
@@ -320,3 +321,25 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wht-pc .wht-hand { --cw: 84px; --ch: 118px; }
 /* while you do the action, only the played card keeps its slot number (fewer numbers to read) */
 #wht[data-step="do"] .wht-acts .wht-slot:not(:first-child) .wht-sn, #wht[data-step="rival"] .wht-boardwrap .wht-sn { visibility: hidden; }
+
+/* phone: your hand lies face down beside the action cards; tap it to look (tap again for the action cards) */
+.wht-hpile { display: none; }
+#wht.wht-ph .wht-dock { position: relative; }
+#wht.wht-ph .wht-hpile:not([hidden]) { display: block; position: absolute; right: 4px; bottom: 2px; width: 44px; height: 92px; border: 0; padding: 0; background: none; cursor: pointer; --cw: 36px; --ch: 52px; }
+.wht-hpile .wht-card { position: absolute; left: calc(2px + var(--d) * 3px); top: calc(8px + var(--d) * 4px); border-width: 2px; transform: rotate(calc(var(--d) * 6deg - 6deg)); }
+.wht-hpile .wht-mini { background: #fbf5e6; }
+.wht-hplab { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 12px; font-weight: 900; color: #fff4dc; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+#wht.wht-ph:not(.wht-handon) .wht-dock:has(.wht-hpile:not([hidden])) .wht-acts { --aw: 66px; gap: 3px; justify-content: flex-start; margin-right: 46px; }
+#wht.wht-ph .wht-dock:has(.wht-hpile:not([hidden])) .wht-hand { margin-right: 46px; }
+#wht #wh-map.wht-board, #wht .wht-rmap { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+#wht .wht-board > .wh-mapsvg, #wht .wht-rmap > .wh-mapsvg { width: 100% !important; height: 100% !important; max-height: none !important; }
+.wht-ph .wht-an { font-size: 13px; letter-spacing: -.2px; }
+.wht-boardwrap, .wht-rival, .wht-mapbox, .wht-measure, .wht-measure > * { transition: none !important; }
+/* PC: chrome text >= 16 px (contact-sheet audit) */
+.wht-pc .wht-step, .wht-pc .wht-plate, .wht-pc .wht-stlab, .wht-pc .wht-left .wht-plate { font-size: 16px; }
+.wht-pc .wht-replab { font-size: 14px; } .wht-pc .wht-rep { width: 46px; height: 52px; } .wht-pc .wht-rep b { font-size: 18px; }
+.wht-pc .wht-left .wht-replab { font-size: 0; }
+.wht-pc .wht-xd { font-size: 14px; width: 28px; height: 28px; }
+.wht-card.wht-long .wht-cpic { height: 46%; } .wht-card.wht-long .wht-cname { top: 46%; }
+.wht-pc .wht-an { font-size: 16px; height: 24px; } .wht-pc .wht-apow { font-size: 14px; top: calc(52% + 24px); }
+.wht-pc .wht-card.wht-long .wht-cname { font-size: 14px; line-height: 1; }

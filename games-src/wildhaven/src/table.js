@@ -11,7 +11,7 @@ var WHT = (function () {
   'use strict';
   var ON = (function () { try { if (/[?&]table=0/.test(location.search)) return false; return localStorage.getItem('wh-table') !== '0'; } catch (e) { return true; } })();
   var lingered = false, lingerT = null, root = null, R = {}, view = 'zoo', viewKey = '', manual = false, last = null, slow = 1;
-  var news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
+  var peek = false, news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
   var $ = function (s) { return document.querySelector(s); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -25,7 +25,7 @@ var WHT = (function () {
   function who(G, s) { return s === WHP.seat() ? 'You' : ((G.seats[s] && G.seats[s].name) || 'Rival'); }
   var ACT = { animals: 'Animals', build: 'Build', cards: 'Cards', assoc: 'Association', sponsors: 'Sponsors' };
   var POWER = { animals: 'Move animals into your pens', build: 'Build a pen up to slot size', cards: 'Draw new cards to play', assoc: 'Send a helper for a reward', sponsors: 'Play a sponsor or take money' };
-  var POWERPH = { animals: 'Animals into pens', build: 'Build a pen', cards: 'Draw cards', assoc: 'Helper task', sponsors: 'Sponsor or money' };
+  var POWERPH = { animals: 'Fill your pens', build: 'Build a pen', cards: 'Draw cards', assoc: 'Helper task', sponsors: 'Sponsor or cash' };
   var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
   var ACTCOL = { animals: '#c9772e', build: '#6f8f3a', cards: '#3d7fa8', assoc: '#8a5aa8', sponsors: '#b8475a' };
   var NUMW = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
@@ -157,6 +157,7 @@ var WHT = (function () {
     mk('deck', 'deck', R.top); mk('disp', 'disp', R.top); mk('brk', 'brk', R.top);
     mk('dock', 'dock', R.right);
     mk('hand', 'hand', R.dock); mk('tray', 'tray', R.dock);
+    R.hpile = el('button', 'wht-hpile'); R.hpile.type = 'button'; R.hpile.setAttribute('data-hpile', '1'); R.dock.appendChild(R.hpile);   // phone: your hand lies beside the action cards
     var app = $('.gx-app'); app.insertBefore(root, $('.gx-main'));
     root.addEventListener('click', onTap, true);
     var lp = null; root.addEventListener('pointerdown', function (e) { var c = e.target.closest && e.target.closest('.wht-card[data-k^="c-"]'); clearTimeout(lp); if (!c) return; lp = setTimeout(function () { lp = 'done'; WHP.zoom(c.getAttribute('data-k').slice(2)); }, 520); }, true);
@@ -199,6 +200,7 @@ var WHT = (function () {
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
+    if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
     if ((x = t.closest('[data-tok]'))) { stop(); var f = TOK[+x.getAttribute('data-tok')]; if (f) { sfx('knock'); f(); } return; }
     if ((x = t.closest('[data-deck]'))) { stop(); if (DECK) { sfx('slide'); DECK(); } else shake(x); return; }
     if ((x = t.closest('[data-chip]'))) { stop(); var ch = (P.chips || []).filter(function (c) { return c.b === x.getAttribute('data-chip'); })[0]; if (ch) { sfx('select'); ch.fn(); } else shake(x); return; }
@@ -300,7 +302,7 @@ var WHT = (function () {
       c.style.setProperty('--i', i); c.style.setProperty('--r', ((i - (n - 1) / 2) * Math.min(narrow() ? 3 : 4, 22 / Math.max(1, n))).toFixed(1) + 'deg');
       h.appendChild(c);
     });
-    var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - 30;
+    var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - 44;
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * 0.7, ov);
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
@@ -344,7 +346,7 @@ var WHT = (function () {
     if (me && (p.x > 0 || feat(G, 'upgrades'))) {
       var xt = el('div', 'wht-xtray'); xt.setAttribute('aria-label', p.x + ' X-tokens');
       var xl = P && P.xstep;
-      for (var i = 0; i < 5; i++) { var d = el('i', 'wht-xd' + (i < p.x ? ' wht-xon' : '')); if (i < p.x) { d.textContent = 'X'; d.setAttribute('data-k', 'x-' + seat + '-' + i); if (xl) { d.setAttribute('data-xd', i); d.classList.add('wht-lit'); if (i < (WHP.ui().x || 0)) d.classList.add('wht-xused'); } } xt.appendChild(d); }
+      for (var i = 0; i < Math.max(1, p.x); i++) { var d = el('i', 'wht-xd' + (i < p.x ? ' wht-xon' : '')); if (i < p.x) { d.textContent = 'X'; d.setAttribute('data-k', 'x-' + seat + '-' + i); if (xl) { d.setAttribute('data-xd', i); d.classList.add('wht-lit'); if (i < (WHP.ui().x || 0)) d.classList.add('wht-xused'); } } xt.appendChild(d); }
       parts.bot.appendChild(xt);
     }
     if (me && feat(G, 'assoc')) {
@@ -365,8 +367,9 @@ var WHT = (function () {
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), rot = false;
     // measure the room the board leaves for the map, turn a wide map a quarter when that room is tall (phone), then size the map box to the map
     var box = host.parentNode, wrap = box && box.parentNode;
+    var led = wrap && wrap.querySelector(':scope > .wht-ledge'), ledH = led && led.firstElementChild && !led.firstElementChild.hidden ? led.firstElementChild.offsetHeight + 4 : 0;
     if (wrap) { wrap.classList.add('wht-measure'); box.style.height = ''; }
-    var bw = (box && box.clientWidth) || 1, bh = (box && box.clientHeight) || 1;
+    var bw = (box && box.clientWidth) || 1, bh = Math.max(1, ((box && box.clientHeight) || 1) - ledH);
     if (vb[2] > vb[3] * 1.05 && bh > bw * 1.05) {
       var s0 = Math.min(bw / vb[2], bh / vb[3]), s1 = Math.min(bw / vb[3], bh / vb[2]);
       if (s1 > s0 * 1.08) rot = true;
@@ -681,9 +684,9 @@ var WHT = (function () {
     // which board takes the middle of the table: yours, or the rival's while it acts (then back)
     var dk = (st.ai ? 'ai' : '') + '|' + G.pend.length + '|' + (t && t.k) + '|' + G.turn;
     var deckNow = mine && P.primary && /deck|Draw|Take cards/.test(P.primary.label);
-    var mkt = mine && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
+    var mkt = mine && t && t.k !== 'turn' && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
     var want = st.ai && G.n > 1 ? 'rival' : 'zoo';
-    if (dk !== viewKey && !isReplay) { viewKey = dk; if (!manual || st.ai || mine) {
+    if (dk !== viewKey && !isReplay) { viewKey = dk; peek = false; if (!manual || st.ai || mine) {
       var nv = want;
       if (view === 'rival' && nv !== 'rival' && !manual && motion() && !lingerT && !lingered) { lingered = true; lingerT = setTimeout(function () { lingerT = null; view = 'zoo'; viewKey = ''; WHP.render(); }, 1100); }   // the rival's last move stays in view a moment
       else if (!lingerT) { view = nv; if (nv === 'rival') lingered = false; }
@@ -708,11 +711,17 @@ var WHT = (function () {
     R.tray.hidden = !R.tray.childNodes.length;
     var handNeeded = !!(Object.keys(P.hand).length || (t && t.k === 'keep') || P.selCard || (t && /^(drop|handLimit)$/.test(t.k) && mine));
     var stepNow = stepOf(G);
+    var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && R.tray.hidden && !mkt && nh > 0 && stepNow !== 'do';
+    if (!showPile) peek = false;
+    R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
+    R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
+    if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
+    if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
     root.classList.toggle('wht-trayon', !R.tray.hidden && !handNeeded);
     root.classList.toggle('wht-trayhand', !R.tray.hidden && handNeeded);
     root.classList.toggle('wht-handon', handNeeded);
-    root.classList.toggle('wht-actson', !(ph && mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick'));
+    root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
     root.classList.toggle('wht-mkton', !!mkt);
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
@@ -735,6 +744,13 @@ var WHT = (function () {
     var om = document.querySelector('.gx-main #wh-map'); if (om) om.id = 'wh-map0';
     WHP.hooks.render.push(function (G, P) { render(G, P); });
     var rz = null; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (WHP.game()) WHP.render(); }, 140); });
+    // the map box is sized from the room the table leaves: re-measure whenever that room changes (first layout, fonts, dock height)
+    var lastSz = '';
+    if (window.ResizeObserver) new ResizeObserver(function () { var r = R.center.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === lastSz || !r.width) return; lastSz = k; if (WHP.game() && !replaying) WHP.render(); }).observe(R.center);
+    // never an empty table: no game, no title, no journey map open (e.g. the map closed from code) -> back to the title
+    var voidNow = function () { var t = $('#wh-title'), c = document.querySelector('.gxc-screen'); return !WHP.game() && t && t.hidden && !(c && c.offsetParent !== null) && !document.querySelector('.gx-drawer.on'); }, watching = false;
+    setInterval(function () { if (watching || !voidNow()) return; watching = true; var n = 0;   // counted in frames, not timers (test clocks speed timers up)
+      (function tick() { if (!voidNow()) { watching = false; return; } if (++n >= 30) { watching = false; try { WHP.title(); } catch (e) { } return; } requestAnimationFrame(tick); })(); }, 400);
     if (WHP.game()) WHP.render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
