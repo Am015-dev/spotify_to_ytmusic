@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const A = {}; process.argv.slice(2).forEach(a => { const [k, v] = a.split('='); A[k] = v; });
 global.window = {}; global.UI = { side: 'D', mode: 'camp' };
-['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8'));
 global.CAMPAIGN = DATA;
 { const s = fs.readFileSync(path.join(__dirname, 'src', 'simple.js'), 'utf8'); const cut = s.indexOf('var _gwStep'); vm.runInThisContext(s.slice(0, cut), { filename: 'simple.js' }); }
