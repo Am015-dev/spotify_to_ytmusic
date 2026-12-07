@@ -168,7 +168,7 @@ function aiPick(G, L) {
     return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], want)) };
   }
   // action phase
-  if (G.scn && /^c(0\d|1\d|20)$/.test(G.scn.id || '') && G.scn.side && s !== G.scn.side && G.log.some(function (l) { return l.t === G.turn && l.s === s && l.k === 'battle'; })) {   // act 1: the rival attacks at most once per turn
+  if (G.scn && /^c0[1-3]$/.test(G.scn.id || '') && G.scn.side && s !== G.scn.side && G.log.some(function (l) { return l.t === G.turn && l.s === s && l.k === 'battle'; })) {   // the starter chapters (1-3): the rival attacks at most once per turn (challenge pass: the rest of act 1 fights for real)
     var calm = ms.filter(function (m) { return !(m.t === 'die' && (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie')); }); if (calm.length) ms = calm; }
   AI._memo = {};
   var bi = AI.bias && AI.bias[s];   // a strategy bot (tools/arc-sim.js) leans toward one plan
