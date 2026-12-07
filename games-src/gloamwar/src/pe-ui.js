@@ -206,6 +206,16 @@
     drawFigs(); drawTracks(); drawSeat(); drawTargets();
     if (!(S.turn === 'N' && U.busy)) drawCourt(S.turn === 'N' ? S.dice.N : [], 0);
     root.dataset.phase = S.win ? 'over' : S.turn === 'E' ? S.phase : 'rival';
+    if (!U.drag) say(hint());
+  }
+  var LIFT = { B: 'March: +1 figure, or attack next door', S: 'Fortify: +1 shield, or Corruption -1', L: 'Relic: one step up the road', fire: 'Greek Fire: burn 2 enemy figures', varan: 'Varangians: +2 Cataphracts', bless: 'Blessing: Corruption -2' };
+  function hint() {   // the one quiet line: only when you have a choice to make (max 8 words)
+    if (!S || S.win || S.turn !== 'E' || U.busy) return '';
+    if (S.phase === 'roll') return 'Your turn: tap your dice to roll';
+    if (U.note) return U.note;
+    if (U.lift != null) return LIFT[typeof U.lift === 'string' ? U.lift : S.dice.E[U.lift]] || '';
+    if (S.phase === 'place') return 'Tap the hourglass to end your turn';
+    return '';
   }
   U.render = render;
 
@@ -222,7 +232,9 @@
   }
   function tryPlace(t) {
     var k = U.lift; if (k == null || t == null) return false;
+    var f0 = typeof k === 'string' ? k : S.dice.E[k], pv0 = PE.targets(S, f0).indexOf(t) >= 0 ? PE.preview(S, f0, t) : null;
     var ok = PE.place(S, k, t);
+    if (ok && pv0) { U.note = pv0.line; clearTimeout(U.noteT); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? 1800 : 0); }
     if (ok) { U.lift = nextLive(); snd('knock'); say(''); render(); if (U.onPlace) U.onPlace(); return true; }
     return false;
   }
@@ -262,7 +274,7 @@
     g.ghost.style.left = ev.clientX + 'px'; g.ghost.style.top = ev.clientY + 'px';
     g.ghost.style.display = 'none'; var t = tgtAt(ev.clientX, ev.clientY); g.ghost.style.display = '';
     var f = typeof g.k === 'string' ? g.k : S.dice.E[g.k];
-    if (t != null && PE.targets(S, f).indexOf(t) >= 0) { var pv = PE.preview(S, f, t); say(pv.line); hover(t, pv); } else { say(''); hover(null); }
+    if (t != null && PE.targets(S, f).indexOf(t) >= 0) { var pv = PE.preview(S, f, t); say(pv.line); hover(t, pv); } else { say(LIFT[f] || ''); hover(null); }
   });
   window.addEventListener('pointerup', function (ev) {
     var g = U.drag; U.drag = null; if (!g || !g.on) return;
