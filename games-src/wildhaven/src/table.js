@@ -489,6 +489,10 @@ var WHT = (function () {
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
     if (P.acts.animals && free) return 'animals';
+    var pens = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).map(function (b) { return b.cells.length; });
+    var homeless = animals.filter(function (id) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); });
+    if (homeless.length && P.acts.build) return 'build';   // an animal in your hand has no pen big enough
+    if (P.acts.cards) return 'cards';   // pens are waiting (or no animals yet): get animals
     if (animals.length && P.acts.build) return 'build';
     if (P.acts.cards) return 'cards';
     return ['build', 'animals', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0] || null;
