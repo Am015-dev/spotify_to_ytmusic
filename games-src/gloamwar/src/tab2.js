@@ -302,9 +302,9 @@ T2.rimHtml = function () {   // INDICATOR-DIET: the three tracks are printed on 
   var t = SIMPLE.track(), F = G.F, gn = T2.goalNum(), tg = T2.tg || {}, bt = T2.bestTarget || '', max = window.TAINT_MAX || 12;
   var sq = function (n, v, mark) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="' + (i < v ? 'on' : '') + (mark ? mark(i) : '') + '"></i>'; return h; };
   var pw = Math.min(Math.max(0, t.w), t.n - 1);
-  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span></span>'
-    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<span class="sq">' + sq(max, F.taint) + '</span></span>'
-    + '<span class="t2tr goal" id="t2goal" role="button" tabindex="0" aria-label="Goal track">' + ico(gn.ico, '#1d4fb8', 14) + '<span class="sq">' + sq(Math.min(gn.need, 12), Math.min(gn.have, 12)) + '</span></span>';
+  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<em>Relic road</em><span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span></span>'
+    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<em>Corruption</em><span class="sq">' + sq(max, F.taint) + '</span></span>'
+    + '<span class="t2tr goal" id="t2goal" role="button" tabindex="0" aria-label="Goal track">' + ico(gn.ico, '#1d4fb8', 14) + '<em>Goal</em><span class="sq">' + sq(Math.min(gn.need, 12), Math.min(gn.have, 12)) + '</span></span>';
 };
 T2.statusZoom = function () {   // the ONE status window (Table view icon): every number the table used to show, read-only
   var me = T2.me(), rs = me === 'D' ? 'G' : 'D', t = SIMPLE.track(), gn = T2.goalNum(), max = window.TAINT_MAX || 12, ph = T2.phase(), st = T2.STEPS[ph.i];
@@ -375,6 +375,7 @@ T2.usesOf = function (tg) {   // what the lifted die can do, from its glowing ta
 T2.caption = function () {   // the one sentence: 4-10 words, names the current phase and what to do (tools/diet-audit.js maps every engine phase to it)
   var ph = T2.phase(), k = T2.STEPS[ph.i][0], me = T2.me();
   if (G.win) return T2.line();
+  if (SIMPLE.pending === 'round' || SIMPLE.pending === 'hunt') return T2.line();   // battle and Watch results are read by both sides
   if (ph.s !== me) return T2.rival() + ' is acting';
   if (k === 'victory') return 'Victory check: nobody has won yet';
   if (k === 'recover') return 'New turn: your dice come back';
@@ -385,7 +386,8 @@ T2.line = function () {
   if (G.win) return G.win.side === me ? 'You won this chapter: well played!' : rv + ' won this time: try again';
   if (P === 'check') return 'New turn: the relic moves first';
   if (P === 'roll') return 'Roll your dice: tap the tray';
-  if (P === 'round') return 'Battle over: tap the battle dice';
+  if (P === 'round') { var R0 = SIMPLE.roundNow && SIMPLE.roundNow(), L0 = R0 && R0.B; if (L0 && L0.takenA != null) { var ia = R0.as === me, ml = ia ? L0.takenA : L0.takenD, tl = ia ? L0.takenD : L0.takenA;   /* review 11: a battle always says how it went */
+      return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + T2.num(tl) + ', you ' + T2.num(ml); } return 'Battle over: tap the battle dice'; }
   if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
   if (!T2.myTurn()) {
     return rv + ' is acting';
@@ -414,6 +416,8 @@ T2.line = function () {
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
   if (G.phase === 'hunt') return T2.huntN() ? 'Drag more Watch dice in, or tap Done' : 'Put Watch dice in the Watch box';
   if (T2.lamp) return T2.lampI < 0 ? 'Lamp lifted: tap the die to change' : 'Tap the face this die becomes';
+  var hg = G.scn && G.scn.goal && G.scn.goal.k === 'hold' ? G.scn.goal.rids || [] : [];
+  if (T2.from && hg.indexOf(T2.from) >= 0 && REG[T2.from] && !REG[T2.from].set) return 'Careful: leaving this goal town can lose the chapter';   // review 11: warn before the hold is lost
   if (T2.sel >= 0) {
     if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r].some(function (x) { return x.kind === 'atk'; }); }) ? 'Tap gold to march, or red to attack' : 'Tap a gold region to march there';
     var u = T2.usesOf(tg); return u ? T2.w9('This die can: ' + u, 'This die can: ' + u.split(' or ')[0]) : 'No use now: tap Done to set it aside';
@@ -556,17 +560,23 @@ T2.paint = function () {
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
   document.getElementById('t2tray').innerHTML = T2.trayHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
-  T2.board(); T2.battle(); T2.wireDom(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
+  T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
   if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); }, 1300); }
 };
 T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
+T2.camGuard = function () {   // review 11: other layers (story camera, focus on a rival move) may move the map; unless the player moved it, the board snaps back to the table view
+  var b = document.getElementById('board'); if (!b) return; if (!b._cg) { b._cg = 1; ['wheel', 'touchmove', 'pointermove'].forEach(function (k) { b.addEventListener(k, function (e) { if (k !== 'pointermove' || e.buttons) T2.userCam = Date.now(); }, { passive: true }); }); }
+  if (T2.userCam && Date.now() - T2.userCam < 20000) return; if (T2.small()) { T2.keepIn(); MV.apply(); return; }
+  var c = T2.corners(), bq = b.getBoundingClientRect(); if (!c) return;
+  if (c.l < bq.left - 4 || c.r > bq.right + 4 || c.t < bq.top - 4 || c.b > bq.bottom + 4 || Math.abs(MV.k - (T2.allK || MV.k)) > .01) T2.fitAll();
+};
 T2.seeTarget = function () {   // the ONE lit thing is always on the visible board: if it sits outside the view, the camera glides to it (no edge arrows)
-  var bt = T2.bestTarget || ''; if (!T2.myTurn() || !bt) return;
+  var bt = T2.bestTarget || ''; if (!T2.myTurn() || !bt || !T2.small()) return;
   var el = bt === 'relic' ? document.getElementById('company') : bt.indexOf('r:') === 0 ? document.getElementById('rg-' + bt.slice(2)) : null, b = document.getElementById('board'); if (!el || !b) return;
   var q = el.getBoundingClientRect(), bb = b.getBoundingClientRect(); if (!q.width) return;
   var cx = q.left + q.width / 2, cy = q.top + q.height / 2, m = 30; if (cx > bb.left + m && cx < bb.right - m && cy > bb.top + m + 20 && cy < bb.bottom - m) return;
-  MV.tx += (bb.left + bb.width / 2) - cx; MV.ty += (bb.top + bb.height / 2) - cy; MV.apply();
+  MV.tx += (bb.left + bb.width / 2) - cx; MV.ty += (bb.top + bb.height / 2) - cy; MV.apply(); T2.keepIn(); MV.apply();   // review 11: never park the map half off the board
 };   // INDICATOR-DIET: no edge arrows (the board always shows the whole map)
 T2.edgesOld = function () {   // a ring or the pulsing place outside the board view: a gold arrow token at the board's edge points to it (tap: look there)
   var b = document.getElementById('board'); if (!b) return; var E = document.getElementById('t2edge'); if (!E) { E = document.createElement('div'); E.id = 't2edge'; E.setAttribute('data-tbl', 'edge'); b.appendChild(E); }
@@ -581,7 +591,7 @@ T2.edgesOld = function () {   // a ring or the pulsing place outside the board v
 };
 T2.autoClear = function () {   // battle and Watch results stay on the table 2.6 s, then clear by themselves (a tap clears them sooner)
   var P = SIMPLE.pending; if (P !== 'round' && P !== 'hunt' || !T2.fx()) return; var k = P + G.log.length + ':' + G.turn; if (T2._ac === k) return; T2._ac = k;
-  setTimeout(function () { if (T2.active() && SIMPLE.pending === P && T2._ac === P + G.log.length + ':' + G.turn) SIMPLE.act('cont'); }, 2600);
+  setTimeout(function () { if (T2.active() && SIMPLE.pending === P && T2._ac === P + G.log.length + ':' + G.turn) SIMPLE.act('cont'); }, 3600);
 };
 T2.seeBattle = function () {   // a battle wholly off the board view glides into view once (the only time the table moves the camera)
   var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : null; if (!to || T2._sb === to + G.turn) return; T2._sb = to + G.turn;

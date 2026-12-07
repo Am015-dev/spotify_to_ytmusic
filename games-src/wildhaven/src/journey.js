@@ -198,7 +198,7 @@ var WHJ = (function () {
   // mid-scenario story event: one card, two real options (the AI waits)
   var EVT = null;
   function eventCard(G) {
-    var ev = WH_SCEN.event(G); if (!ev || EVT) return;
+    var ev = WH_SCEN.event(G); if (!ev || EVT || document.querySelector('#wh-event')) return;
     EVT = ev;
     var cast = (D && D.cast) || (window.CAMPAIGN && window.CAMPAIGN.cast) || {}, who = cast[ev.who] || { name: '' };
     var w = el('div', ''); w.id = 'wh-event'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', ev.title);
@@ -209,7 +209,7 @@ var WHJ = (function () {
     ev.opts.forEach(function (o, i) {
       var b = el('button', 'wh-choice wh-evopt'); b.type = 'button'; b.setAttribute('data-ev', i);
       b.appendChild(el('b', '', o.label)); b.appendChild(el('span', '', o.sub));
-      b.onclick = function () { WH_SCEN.choose(WHP.game(), i); EVT = null; w.remove(); try { WHSFX.play('select'); } catch (e) { } WHP.toast(ev.title + ': ' + o.sub); WHP.render(); };
+      b.onclick = function (e) { if (e) { e.stopPropagation(); e.preventDefault(); } if (EVT !== ev) return; WH_SCEN.choose(WHP.game(), i); EVT = null; w.remove(); try { WHSFX.play('select'); } catch (e) { } WHP.toast(ev.title + ': ' + o.sub); WHP.render(); };
       row.appendChild(b);
     });
     c.appendChild(row); w.appendChild(c); document.body.appendChild(w);

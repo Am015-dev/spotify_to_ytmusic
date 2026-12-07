@@ -417,6 +417,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
         ul.innerHTML = ''; ul.appendChild(el('b', null, 'Unlocked')); ul.appendChild(row); if (rest.childNodes.length) ul.appendChild(rest);
         if (fx && row.animate) { var bu = el('div', 'gwu-burst'); row.insertBefore(bu, row.firstChild); var an = bu.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(46)', opacity: 0 }], { duration: 1200, delay: 200, easing: 'ease-out', fill: 'both' }); an.onfinish = function () { bu.remove(); }; }
       }
+      if (!r.won && box && window.G && G.scn && !box.querySelector('.gwu-why')) {   // INDICATOR-DIET / review 11: a loss always says why
+        var why = '', me = G.scn.side, lost = window.T2 ? T2.goals().filter(function (o) { return !o.ok; }) : [], gn = window.T2 ? T2.goalNum() : null;
+        if (X.isHold(G.scn.goal) && lost.length) why = rn(lost[0].rid) + ' was lost: every goal town must stay yours until turn ' + (G.scn.lim || '?') + '.';
+        else if (G.win && G.win.why === 'taint') why = 'The relic took too much corruption.';
+        else if (gn) why = 'Out of turns: ' + gn.w.toLowerCase() + ' ' + gn.have + ' of ' + gn.need + ' by turn ' + (G.scn.lim || G.turn) + '.';
+        if (why) { var wy = el('p', 'gwu-why', why); wy.style.cssText = 'margin:6px 0 10px;font:600 16px/1.35 "Alegreya Sans",sans-serif;color:#7a1d14;text-align:center'; var h2 = box.querySelector('h2'); if (h2 && h2.nextSibling) box.insertBefore(wy, h2.nextSibling); else box.appendChild(wy); }
+      }
       if (r.won && box && c && !box.querySelector('.gwu-say')) {
         var who = winSpeaker(c), cs = DATA.cast[who] || {}, say = el('div', 'gwu-say'), tx = el('div');
         say.appendChild(portrait(who)); tx.appendChild(el('b', null, cs.name || '')); tx.appendChild(el('p', null, '“' + (WINL[c.goal && c.goal.k] || cs.line || '') + '”')); say.appendChild(tx);

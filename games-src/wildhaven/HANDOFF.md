@@ -148,3 +148,14 @@ reputation range beyond the two known points; requirement numbers hidden in the 
 
 ## Fun loop (6 Dec 2026)
 Three independent review -> fix rounds: FUN 4 / 3 / 4, verdict no. See FUN-FINAL.md (fixed, gates, remaining, next steps) and FUN-REVIEW-R1..R3.md. fun0..fun3 committed and pushed, NOT deployed (deploy refused by the permission check).
+
+## DIET1 + FAIR1 (7 Dec 2026, on the tabletop build)
+- Owner: "unplayable ... distractions ... indicators that do not work, inconsistent rules and unfair gameplay". See INDICATOR-DIET.md and FAIRNESS.md.
+- Engine `WH.view(G, s)`: what seat s may know (deck order, rivals' hands and final cards re-dealt from the sorted unseen pool, seat-local rng).
+  `WHAI.choose` always thinks on the view, so the AI cannot read hidden state (tests/fair-test.js; the old AI's move changed in 12/121 re-deals).
+- campaign.json: no rival head starts (`rb` removed, negative `edge` banned, tune lo >= 0); story-choice trade-offs stay (player's choice, both sides said).
+- table.js `DIET = true`: no turn mat/seat marker/caption advisor/plate/coins/reputation/helpers/scenario card/small rival board/market when not takeable;
+  `.wht-line` is the one sentence (tap = `WHW.page`); `ringQ` = one gold pulse per move; `statusWin()` = Table view (icon + tracks); `WHT.say` for answers.
+- Tests: tests/diet-audit.js (indicator audit + tap fuzzer, table DOM), tests/oracle.js (UI moves == engine moves), tests/rules-text.js (27 statements),
+  tests/fair-test.js, tests/fair-sim.js (seat / advice sims), tests/drive.js (human-speed driver for blind reviews; logs truth.jsonl).
+- Known: PC side windows overlap the dock column (pc scenario project only; deploy runs phone); journey goal values re-tuned only where < 35%.
