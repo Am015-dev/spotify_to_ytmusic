@@ -235,6 +235,14 @@ var WHW = (function () {
     };
   }
 
+  // open the Rules book at the section whose heading starts with name (the sentence line and refusals point here)
+  function page(name) {
+    try { GX.show('rulesd'); } catch (e) { return; }
+    var hs = [].slice.call(document.querySelectorAll('.wh-rules .wh-rh')), n = String(name || '').toLowerCase();
+    var h = hs.filter(function (x) { return x.textContent.toLowerCase().indexOf(n) === 0; })[0] || hs[0];
+    hs.forEach(function (x) { x.classList.toggle('wh-rhon', x === h); });
+    if (h) try { h.scrollIntoView({ block: 'start' }); } catch (e) { }
+  }
   // ------------------------------------------------------------------ boot
   var done = false;
   function init() {
@@ -247,5 +255,5 @@ var WHW = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
   else setTimeout(init, 0);
 
-  return { init: init, rules: rulesBody, gloss: glossBody, entries: entries, define: define, speed: speedGet, setSpeed: speedSet };
+  return { init: init, page: page, RULES: RULES, rules: rulesBody, gloss: glossBody, entries: entries, define: define, speed: speedGet, setSpeed: speedSet };
 })();
