@@ -8,7 +8,7 @@
 var WHT = (function () {
   'use strict';
   var ON = (function () { try { if (/[?&]table=0/.test(location.search)) return false; return localStorage.getItem('wh-table') !== '0'; } catch (e) { return true; } })();
-  var lingerT = null, root = null, R = {}, view = 'zoo', viewKey = '', manual = false, last = null, ghostT = null, hintCache = { k: '', mv: null }, starterLeft = {};
+  var lingered = false, lingerT = null, root = null, R = {}, view = 'zoo', viewKey = '', manual = false, last = null, ghostT = null, hintCache = { k: '', mv: null }, starterLeft = {};
   var $ = function (s) { return document.querySelector(s); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -48,7 +48,7 @@ var WHT = (function () {
     var g = Math.floor(money / 5), s = money % 5, stacks = [];
     for (var i = 0; i < g; i++) { if (!stacks.length || stacks[stacks.length - 1].length === 5) stacks.push([]); stacks[stacks.length - 1].push('g'); }
     if (s) { stacks.push([]); for (var j = 0; j < s; j++) stacks[stacks.length - 1].push('s'); }
-    stacks.forEach(function (st) { var e = el('div', 'wht-stack'); st.forEach(function (ty, q) { var c = el('i', 'wht-coin wht-' + ty); if (q === st.length - 1) c.textContent = ty === 'g' ? '5' : '1'; c.style.setProperty('--q', q); e.appendChild(c); }); e.style.height = 'calc(var(--coin) * .62 + ' + (st.length - 1) * 4 + 'px)'; w.appendChild(e); });
+    stacks.forEach(function (st) { var e = el('div', 'wht-stack'); st.forEach(function (ty) { var c = el('i', 'wht-coin wht-' + ty); c.textContent = ty === 'g' ? '5' : '1'; e.appendChild(c); }); w.appendChild(e); });
     if (!money) w.appendChild(el('div', 'wht-stack wht-nocoin'));
     return w;
   }
@@ -150,6 +150,9 @@ var WHT = (function () {
   }
 
   // ------------------------------------------------------------------ taps on table pieces
+  var WHY = { animals: 'No animal fits a home you can afford', build: 'No money or space to build', cards: 'Cards cannot be played now', assoc: 'No association task at this strength', sponsors: 'No sponsor you can play' };
+  var sayT = null;
+  function say(t) { if (!R.line) return; clearTimeout(sayT); R.line.textContent = t; R.line.hidden = false; R.line.classList.add('wht-why'); sayT = setTimeout(function () { R.line.classList.remove('wht-why'); WHP.render(); }, 2600); }
   function shake(e) { if (!e) return; e.classList.remove('wht-shake'); void e.offsetWidth; e.classList.add('wht-shake'); sfx('error'); }
   function onTap(ev) {
     var t = ev.target; if (!t.closest) return;
@@ -163,7 +166,7 @@ var WHT = (function () {
     if ((x = t.closest('[data-act]'))) {
       var k = x.getAttribute('data-act'), U = WHP.ui();
       if (U.act === k && P.primary) { stop(); sfx('slide'); P.primary.fn(); return; }
-      if (!P.acts[k]) { stop(); shake(x); return; }
+      if (!P.acts[k]) { stop(); shake(x); var tk = top(G); if (tk && tk.k === 'turn' && !WHP.state().ai) say(WHY[k] || 'That card cannot be played now'); return; }
       sfx('slide'); return;   // play.js plays it (one tap) and re-renders
     }
     if ((x = t.closest('.wh-hex'))) {
@@ -325,7 +328,7 @@ var WHT = (function () {
       var row = el('div', 'wht-grow' + (g.done ? ' wht-gdone' : '')); row.appendChild(el('span', 'wht-glab', g.label.replace(/^homes with animals$/, 'full homes')));
       var pips = el('span', 'wht-gpips'); var need = Math.min(14, g.need);
       for (var i = 0; i < need; i++) pips.appendChild(el('i', i < Math.round(Math.min(g.have, g.need) * need / g.need) ? 'wht-gon' : ''));
-      row.appendChild(pips); c.appendChild(row);
+      row.appendChild(pips); row.appendChild(el('span', 'wht-gnum', Math.min(g.have, g.need) + '/' + g.need)); c.appendChild(row);
     });
     if (G.scn && G.scn.lim) {
       var used = Math.min(G.scn.lim, Math.floor(G.turn / G.n)), rt = el('div', 'wht-grow wht-rounds'); rt.appendChild(el('span', 'wht-glab', 'rounds'));
@@ -486,10 +489,11 @@ var WHT = (function () {
     var want = st.ai && G.n > 1 ? 'rival' : deckNow || (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k) && mine) ? 'disp' : 'zoo';
     if (dk !== viewKey) { viewKey = dk; if (!manual || st.ai || mine) {
       var nv = ph ? want : (st.ai ? 'zoo' : view === 'rival' && mine ? 'zoo' : view);
-      if (ph && view === 'rival' && nv !== 'rival' && !manual && motion() && !lingerT) { lingerT = setTimeout(function () { lingerT = null; viewKey = ''; WHP.render(); }, 1100); }   // the rival's last move stays in view a moment
-      else if (!lingerT) view = nv;
+      if (ph && view === 'rival' && nv !== 'rival' && !manual && motion() && !lingerT && !lingered) { lingered = true; lingerT = setTimeout(function () { lingerT = null; view = 'zoo'; viewKey = ''; WHP.render(); }, 1100); }   // the rival's last move stays in view a moment
+      else if (!lingerT) { view = nv; if (nv === 'rival') lingered = false; }
       manual = false; } }
     if (!ph && view === 'disp') view = 'zoo';
+    if (mine && document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
     root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '');
     // board: always your zoo (play.js may have drawn the rival's map into it during its turn)
     R.board.innerHTML = ''; R.board.appendChild(WHR.map(G, H, mine ? P : {}));

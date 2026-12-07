@@ -53,6 +53,14 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
   await pg.evaluate(() => { const e = document.querySelector('#wh-event'); if (e) e.remove(); WHP.newGame({ rivals: 1, seed: 21 }); }); await pg.waitForTimeout(300);
   await pg.evaluate(() => WHT.setView('disp')); await take('table view: display');
   await pg.evaluate(() => WHT.setView('rival')); await take('table view: rival');
+  // (c2) after the rival's turn the table comes back to your zoo by itself (motion on: ?fx=1, normal speed)
+  const back = await pg.evaluate(async () => { localStorage.setItem('wh-speed', 'normal'); WHP.newGame({ rivals: 1, seed: 5 }); const w = ms => new Promise(r => setTimeout(r, ms)); await w(300);
+    document.querySelector('.wht-tok.wht-prim').click(); await w(500); document.querySelector('[data-act="build"]').click(); await w(400); document.querySelector('.wht-tile.wht-lit').click(); await w(300);
+    const hx = document.querySelector('#wht .wh-hex.wh-legal .wh-hit'); hx.dispatchEvent(new MouseEvent('click', { bubbles: true })); let sawRival = false;
+    for (let i = 0; i < 40; i++) { await w(250); if (WHT.view() === 'rival') sawRival = true; if (sawRival && WHP.idle() && WHT.view() === 'zoo') return { ok: true, ms: i * 250 }; }
+    return { ok: !innerWidth || innerWidth >= 720 ? WHT.view() === 'zoo' : false, view: WHT.view(), sawRival }; });
+  console.log('back to your zoo after the rival turn: ' + JSON.stringify(back));
+  if (!back.ok) samples.push({ tag: 'rival view stuck', icons: 9, barText: [], lines: [], longLine: [], outside: ['stuck on ' + back.view], over: [] });
   const bad = samples.filter(m => m.icons > 4 || m.barText.length || m.lines.length > 1 || m.longLine.length || m.outside.length || m.over.length);
   samples.forEach(m => console.log((bad.includes(m) ? 'FAIL ' : 'ok   ') + m.tag.padEnd(28) + ' icons ' + m.icons + ' lines ' + m.lines.length + (m.lines[0] ? ' "' + m.lines[0] + '"' : '') + (m.outside.length ? ' outside:' + m.outside.join(',') : '') + (m.over.length ? ' over:' + m.over.join(',') : '') + (m.barText.length ? ' bar:' + m.barText.join(',') : '')));
   const ok = samples.length >= 10 && !bad.length && !errs.length;

@@ -61,4 +61,18 @@ never comes in 24 rounds): it is now judged live, lead 5, Normal rival. s08 was 
   turn (now only when words are needed); discard line did not say how many; no coin flight for "Take money instead" on phone; big
   event/choice cards (compact); "Your seat" label. Art mismatches (octopus "Wall Lizard", voxel sheep, photo cat ...) are owner art
   slots: listed in ASSET-SLOTS.md.
-- Review 3 (`CASUAL-REVIEW-3.md`): see below.
+- Review 3 (`CASUAL-REVIEW-3.md`): verdict **no**, 16 distractions. It found a real bug introduced by the review-2 fix: on phone the
+  rival-view linger re-armed itself, so the table stayed on the rival's board after every turn, and the tray (with Scenario 1's
+  round-3 story event card) was hidden there, which looked like a lock-up 3 runs out of 3. Fixed: the linger runs once, a story event
+  always shows on your side of the table; regression check in `tests/table-check.js` with motion on (the earlier gates ran with
+  motion off, which skips the linger, so they missed it). Also fixed: coins now lie flat with every value printed (the stack showed
+  only its top "5"); the display stays on the phone table as a compact row of 6 cards above the board; a shaken action card says
+  in one line why it cannot be played; tokens no longer cut off at the tray edge; goal pips carry "have/need" numbers.
+  Not fixed (judged as the spec's own chrome): the 4 top icons, the one prompt line, the scenario card; art mismatches wait for the
+  owner's art (ASSET-SLOTS.md).
+
+## Verdict
+FEELS LIKE THE REAL BOARD GAME: no, because neither independent reviewer said yes. Both said the table, cards, numbered action row,
+coins and tracks read as a physical board game, but review 2 was broken by a shrinking board, dialogs and clashing art, and review 3 by
+a lock-up bug (now fixed and covered by a test). The fixed build has not been re-reviewed (the brief allowed two review rounds), and the
+mismatched placeholder art still breaks the illusion until the owner's paintings are in the slots.

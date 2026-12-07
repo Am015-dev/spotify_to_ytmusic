@@ -255,3 +255,22 @@ body.wh-tableon .gx-app {
 .wht-evcard .wh-evcard h2 { font-size: 17px; margin: 2px 0; }
 .wht-disp:empty { background: none; box-shadow: none; }
 #wht.wht-trayhand .wht-bot .wht-tray { padding-bottom: 12px; position: relative; z-index: 7; overflow: visible; }
+
+/* coins lie flat, slightly overlapping, every value printed: count them like real coins */
+.wht-coins .wht-stack { position: static; width: auto; height: auto; display: flex; flex-direction: row; }
+.wht-coins .wht-stack .wht-coin { position: static; width: var(--coin); height: var(--coin); font-size: 12px; }
+.wht-coins .wht-stack .wht-coin + .wht-coin { margin-left: calc(var(--coin) * -0.18); }
+.wht-pc .wht-coins .wht-stack .wht-coin { font-size: 13px; }
+#wht.wht-pc { --coin: 26px; } #wht.wht-ph { --coin: 22px; }
+
+.wht-tray, .wht-bot .wht-tray, #wht.wht-trayhand .wht-bot .wht-tray { justify-content: safe center; }
+.wht-gnum { font-size: 12px; font-weight: 800; color: #5a4320; margin-left: 2px; }
+.wht-pc .wht-gnum { font-size: 14px; }
+.wht-line.wht-why { color: #ffe3a8; }
+/* phone zoo view: the display stays on the table as a compact row of 6 small cards above the board (tap one to read it) */
+.wht-ph.wht-v-zoo .wht-top { display: flex; flex-wrap: nowrap; gap: 4px; }
+.wht-ph.wht-v-zoo .wht-deck, .wht-ph.wht-v-zoo .wht-brk { display: none; }
+.wht-ph.wht-v-zoo .wht-disp { --cw: 58px; --ch: 66px; gap: 4px; padding: 3px; justify-content: center; flex-wrap: nowrap; }
+.wht-ph.wht-v-zoo .wht-disp .wht-cpic { height: 100%; }
+.wht-ph.wht-v-zoo .wht-disp .wht-cname, .wht-ph.wht-v-zoo .wht-disp .wht-csize, .wht-ph.wht-v-zoo .wht-disp .wht-cap { display: none; }
+.wht-ph.wht-v-zoo .wht-disp .wht-card { border-width: 2px; }
