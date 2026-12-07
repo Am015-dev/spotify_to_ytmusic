@@ -16,7 +16,7 @@
   // the sheet / rules window is open right after setup: closing it with its own ✕ is the first check, reopening it by its tab is the second
   var sheetOn = function () { return $('#sheet').classList.contains('on'); };
   var DICE = { D: ['C', 'M', 'X', 'E'], G: ['C', 'A', 'M', 'X', 'E', 'A', 'M'] };
-  GXS.boardOpen = function () { if (!booted()) return; begin({ side: 'D', seed: 11, dice: DICE }); toAct('D'); };
+  GXS.boardOpen = function () { if (!booted()) return; begin({ side: 'D', seed: 11, dice: DICE, simple: true }); toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render(); };
   // the tabletop (tab2.js, TABLETOP2-CHECK.md): every id builds ONE table state; checks read the table objects, not text panels
   var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); };
   var pulses = function () { return shown('#t2tray .pulse, #t2rim .pulse, #t2bt .pulse, #company.t2pulse').length + document.querySelectorAll('#t2L path.pulse').length; };
@@ -38,7 +38,7 @@
   GXS.add({ id: 'gw-army', name: 'An army lifted', ask: 'Gold = march, red = attack: can you tell where it may go?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); if (liftUse('amove') >= 0 || liftUse('attack') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
     checks: [{ kind: 'fn', name: 'home + destinations glow', fn: function () { return document.querySelectorAll('#t2L .t2g.home').length === 1 && document.querySelectorAll('#t2L .t2g.go, #t2L .t2g.atk').length >= 1 || 'glows ' + document.querySelectorAll('#t2L .t2g').length; } }, budgetC,
-      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: function () { var g = document.querySelector('#t2L .t2g.go, #t2L .t2g.atk'), r = g && Object.keys(T2.tg.r).filter(function (x) { return T2.tg.r[x].some(function (a) { return a.kind !== 'from'; }); })[0]; return r ? '#rg-' + r : '#rg-none'; } }], idle: function () { return true; }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
+      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], idle: function () { return true; }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,
     setup: function () {
       chapterAct('c09', 3); G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
@@ -95,7 +95,8 @@
     begin({ side: 'D', seed: seed, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } });
     toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render();
   }
-  GXS.add({ id: 'gw-event', name: 'Event card', ask: 'Is the event clear, and do both choices say what they cost?', seed: 7, when: booted,
-    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; ARC.evCard(); return wait(500); },
-    checks: [{ kind: 'visible', sel: '#arcev [data-primary]', name: 'event choice' }, { kind: 'visible', sel: '#arcev [data-secondary]', name: 'other choice' }] });
+  GXS.add({ id: 'gw-event', name: 'Fate card', ask: 'Is a fate card dealt onto the table, and does tapping it show its two choices?', seed: 7, when: booted,
+    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; actNow(); ARC.evCard(); render(); return wait(500); },
+    checks: [{ kind: 'visible', sel: '#t2fate', name: 'fate card on the table' }, onePulse,
+      { kind: 'tap', sel: '#t2fate', name: 'tap reads the card', state: function () { return !!document.querySelector('#arcev [data-primary]'); }, expect: function (b, a) { return b === false && a === true || 'no fate choices'; } }] });
 })();
