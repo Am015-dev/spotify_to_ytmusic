@@ -71,10 +71,10 @@
     '<div id="pe-top"><button class="pe-ic" id="pe-menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
     '<span class="pe-chap" id="pe-chap"></span>' +
     '<button class="pe-ic" id="pe-rules" type="button" aria-label="Rulebook"><svg viewBox="0 0 24 24"><path d="M5 4h6c1 0 1 1 1 1v15s0-1-1-1H5zM19 4h-6c-1 0-1 1-1 1v15s0-1 1-1h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></div>' +
-    '<div id="pe-far"><div id="pe-watch" class="pe-mat" aria-label="The Watch mat"><b class="pe-matt">Watch</b><div id="pe-wdice"></div></div><div id="pe-ctray" class="pe-mat" aria-label="Night Court dice"><b class="pe-matt">Night Court</b><div id="pe-cdice"></div></div></div>' +
+    '<div id="pe-far"><div id="pe-watch" class="pe-mat" aria-label="The Watch mat"><b class="pe-matt">Watch<small>skull = +1 Corruption</small></b><div id="pe-wdice"></div></div><div id="pe-ctray" class="pe-mat" aria-label="Night Court dice"><b class="pe-matt">Night Court</b><div id="pe-cdice"></div></div></div>' +
     '<div id="pe-wrap" data-board>' +
-      '<div id="pe-mid"><div id="pe-road" class="pe-track" aria-label="The relic road" data-tgt="road"></div><div id="pe-bwrap"><svg id="pe-board" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet"></svg></div><div id="pe-corr" class="pe-track" aria-label="Corruption" data-tgt="corr"></div></div>' +
-      '<div id="pe-near"><div id="pe-say" aria-live="polite"></div><div id="pe-rounds" aria-label="Rounds left"></div></div>' +
+      '<div id="pe-rounds" aria-label="Rounds: night falls after the last"></div><div id="pe-mid"><div id="pe-road" class="pe-track" aria-label="The relic road" data-tgt="road"></div><div id="pe-bwrap"><svg id="pe-board" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid meet"></svg></div><div id="pe-corr" class="pe-track" aria-label="Corruption" data-tgt="corr"></div></div>' +
+      '<div id="pe-near"><div id="pe-say" aria-live="polite"></div></div>' +
     '</div>' +
     '<div id="pe-seat"><div id="pe-cards" aria-label="Your cards"></div><div id="pe-tray" aria-label="Your dice"></div><button type="button" id="pe-done" aria-label="Done"><svg viewBox="0 0 60 80"><path d="M10 6h40M10 74h40" stroke="#6a4312" stroke-width="6" stroke-linecap="round"/><path d="M14 8c0 20 14 22 14 32S14 52 14 72h32c0-20-14-22-14-32S46 28 46 8z" fill="#f3e3b0" stroke="#8a5a14" stroke-width="3"/><path class="pe-sand1" d="M20 14h20c-2 10-10 14-10 20-0-6-8-10-10-20z" fill="#d9a43a"/><path class="pe-sand2" d="M18 70c2-10 12-12 12-18 0 6 10 8 12 18z" fill="#d9a43a"/></svg></button></div>' +
     '<div id="pe-hand" aria-hidden="true"><svg viewBox="0 0 40 48"><path d="M14 4c2-2 5-1 5 2v14l2-1c2-1 4 0 4 2l2-1c2-1 4 0 4 2l2-1c2 0 3 1 3 3v10c0 7-5 12-12 12h-2c-5 0-8-2-11-6L4 30c-1-2 0-4 2-4 2-1 3 0 5 2l3 3V6z" fill="#fff8ec" stroke="#3a2a1a" stroke-width="2"/></svg></div>' +
@@ -148,12 +148,14 @@
     $('#pe-road').innerHTML = r;
     var cr = '<b class="pe-big" id="pe-cn">' + S.corr + '</b>';
     for (k = 8; k >= 1; k--) cr += '<div class="pe-cs' + (k <= S.corr ? ' on' : '') + (k >= 6 ? ' hot' : '') + (k === 8 ? ' end' : '') + '">' + (k === 8 ? dieSvg(SKULL) : '') + '</div>';
-    cr += '<div class="pe-hold" aria-label="Rounds held">' + [0, 1, 2].map(function (j) { return '<i class="' + (j < S.hold ? 'on' : '') + '"></i>'; }).join('') + '</div>';
+    cr += '<div id="pe-held" aria-label="Provinces held, rounds held"></div>';
     $('#pe-corr').innerHTML = cr;
+    var own = PE.owned(S, 'E'); $('#pe-held').innerHTML = '<i class="pe-hf"></i><b>' + own + '/' + c.hold + '</b>' + [0, 1, 2].map(function (j) { return '<u class="' + (j < S.hold ? 'on' : '') + '"></u>'; }).join(''); $('#pe-held').classList.toggle('ok', own >= c.hold);
     var rd = ''; for (k = 1; k <= S.rounds; k++) rd += '<i class="' + (k < S.round ? 'past' : k === S.round ? 'now' : '') + '"></i>';
     $('#pe-rounds').innerHTML = rd;
     var wn = PE.watchDice(S, Math.min(S.relic + 1, PE.ROAD_END)), wd = '';
     for (k = 0; k < wn; k++) wd += '<span class="pe-wd' + (k >= c.watch ? ' x' : '') + '">' + dieSvg(SKULL) + '</span>';
+    for (k = 0; k < S.eyes; k++) wd += '<span class="pe-wd eye" aria-label="Court eye: +1 Watch die">' + dieSvg(FACE.E) + '</span>';
     $('#pe-wdice').innerHTML = wd;
   }
   // ---------- seats: your tray, card slots, the Court's tray ----------
@@ -203,6 +205,7 @@
   function render() {
     if (!S) return;
     $('#pe-chap').textContent = S.ch + ' · ' + (PE.ch(S).title || '');
+    if (!U.busy) document.querySelectorAll('.pe-walk,.pe-fly').forEach(function (x) { x.remove(); });
     drawFigs(); drawTracks(); drawSeat(); drawTargets();
     if (!(S.turn === 'N' && U.busy)) drawCourt(S.turn === 'N' ? S.dice.N : [], 0);
     root.dataset.phase = S.win ? 'over' : S.turn === 'E' ? S.phase : 'rival';
@@ -240,6 +243,18 @@
   }
   function nextLive() { var i = PE.unplaced(S).filter(function (j) { return PE.targets(S, S.dice.E[j]).length; })[0]; return i == null ? null : i; }   // the next die comes to your hand by itself
   U.nextLive = function () { return nextLive(); };
+  function note(t) { U.note = t; clearTimeout(U.noteT); say(t); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? 2000 : 0); }
+  function whyNot(k, t) {   // one short reason when a tap cannot place the die there
+    var f = typeof k === 'string' ? k : S.dice.E[k];
+    if (t == null) return '';
+    if (typeof t !== 'number') return f === 'L' ? '' : 'That die does not go there';
+    var p = S.p[t]; if (!PE.lit(S, t)) return 'That land is not in play';
+    if (f === 'B' && p.o === 'E') return 'That province is full (3 figures)';
+    if (f === 'B') return PE.BOARD.adj[t].some(function (j) { return S.p[j].o === 'E'; }) ? 'Attack needs 2+ figures next door' : 'Too far: attack only next door';
+    if (f === 'S') return p.o === 'E' ? 'Already 2 shields there' : 'Shields go on your own land';
+    if (f === 'L') return 'The relic die goes on the road';
+    return 'Not there';
+  }
   function myTurn() { return S && !S.win && S.turn === 'E' && !U.busy; }
   root.addEventListener('click', function (ev) {
     var e = ev.target;
@@ -255,7 +270,7 @@
     var d = e.closest('.pe-die.E'); if (d) { var i = +d.dataset.i; if (!PE.targets(S, S.dice.E[i]).length) return shake(d); return lift(i); }
     var cd = e.closest('.pe-card'); if (cd) { if (cd.classList.contains('used') || !PE.targets(S, cd.dataset.card).length) return shake(cd); return lift(cd.dataset.card); }
     var t = tgtAt(ev.clientX, ev.clientY);
-    if (U.lift != null) { if (!tryPlace(t)) shake(e.closest('[data-p]') ? B : e); return; }
+    if (U.lift != null) { if (!tryPlace(t)) { shake(e.closest('[data-p]') ? B : e); var wn = whyNot(U.lift, t); if (wn) note(wn); } return; }
   });
   // drag: press on a die, move, release over a target
   root.addEventListener('pointerdown', function (ev) {
@@ -309,6 +324,9 @@
   U.roll = roll;
   function done() {
     if (!myTurn() || S.phase !== 'place') return;
+    var left = PE.unplaced(S).filter(function (i) { return PE.targets(S, S.dice.E[i]).length; }).length;
+    if (left && !(U.skipAsk && Date.now() - U.skipAsk < 4000)) { U.skipAsk = Date.now(); note(left + (left > 1 ? ' dice' : ' die') + ' unused: tap again to skip'); $('#pe-tray').querySelectorAll('.pe-die.live').forEach(shake); return; }
+    U.skipAsk = 0;
     U.lift = null; U.busy = true; say(''); render(); snd('knock');
     return playPlan('E').then(function () { return endOf('E'); }).then(function () { if (!S.win) return rival(); }).then(function () { U.busy = false; store(); render(); if (S.win) return result(); if (U.onRound) U.onRound(); });
   }
@@ -326,7 +344,7 @@
       plan.forEach(function (m) {
         p = p.then(function () {
           if (S.win) return;
-          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); S.plan = [m]; var ev = PE.resolveNext(S); return animate(ev, 'N', m); });
+          return flyCourtDie(m, placed).then(function () { placed++; markUsed(m.i); S.plan = [m]; var ev = PE.resolveNext(S); ev.forEach(function (x) { if (x.t === 'battle' || x.t === 'walk') U.lastHit = x; }); return animate(ev, 'N', m).then(function () { return wait(500); }); });
         });
       });
       return p.then(function () { return endOf('N'); });
@@ -364,9 +382,11 @@
     var row = function (vals, kinds, y, side, isA) { vals.forEach(function (v, j) { var won = j < pairs && (isA ? v >= e.d[j] : e.a[j] < v); h += '<g class="pe-cd' + (j < pairs ? (won ? ' won' : ' lost') : ' idle') + '" transform="translate(' + (x0 + j * 7.4) + ' ' + y + ')"><rect width="6.4" height="6.4" rx="1.2" fill="' + (side === 'E' ? '#f6efdf' : side === 'N' ? '#2c3634' : '#b8b0a2') + '" stroke="' + (kinds[j] === 'h' || kinds[j] === 'boss' ? '#d9a93a' : '#1a120c') + '" stroke-width="' + (kinds[j] === 'h' || kinds[j] === 'boss' ? '.8' : '.4') + '"/><svg width="6.4" height="6.4" viewBox="0 0 100 100" fill="' + (side === 'N' ? '#e8efe6' : '#1a120c') + '">' + pips(v) + '</svg></g>'; }); };
     var defSide = e.was || 'X';
     row(e.a, e.aKind, y0, e.side, true); row(e.d, e.dKind, y0 + 7.6, defSide, false);
+    var bw = (Math.max(na, nd) * 7.4 + 1.4) * 1.7, cx = Math.max(bw / 2 + 1, Math.min(99 - bw / 2, x0 + bw / 3.4)), cy = Math.max(16, y0 + 8);
+    g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(1.7) translate(' + -(x0 + bw / 3.4) + ' ' + -(y0 + 8) + ')');
     g.innerHTML = '<rect x="' + (x0 - 1.4) + '" y="' + (y0 - 1.4) + '" width="' + (Math.max(na, nd) * 7.4 + 1.4) + '" height="16.6" rx="2" fill="#2a1c12" opacity=".72"/>' + h;
     fx.appendChild(g); snd('roll');
-    return wait(1350).then(function () { snd('clash'); g.classList.add('done'); return wait(450); }).then(function () { g.remove(); });
+    return wait(FX && S.turn === 'N' ? 1800 : 1350).then(function () { snd('clash'); g.classList.add('done'); return wait(450); }).then(function () { g.remove(); });
   }
   function anim1(e, side) {
     var t = e.t;
@@ -385,7 +405,7 @@
     var box = $('#pe-wdice'); box.innerHTML = e.dice.map(function (v) { return '<span class="pe-wd roll">' + dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v)) + '</span>'; }).join(''); snd('roll');
     return wait(900).then(function () {
       box.innerHTML = e.dice.map(function (v) { var sk = v <= e.skull; return '<span class="pe-wd ' + (sk ? 'skull' : 'blank') + '">' + (sk ? dieSvg(SKULL) : dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v))) + '</span>'; }).join('');
-      var cn = $('#pe-cn'); if (e.skulls && cn) { cn.textContent = e.corr; cn.classList.remove('flash'); void cn.offsetWidth; cn.classList.add('flash'); }
+      if (e.skulls) { drawTracks(); box.innerHTML = e.dice.map(function (v) { var sk = v <= e.skull; return '<span class="pe-wd ' + (sk ? 'skull' : 'blank') + '">' + (sk ? dieSvg(SKULL) : dieSvg('<rect x="6" y="6" width="88" height="88" rx="16" fill="#e9e1cf"/>' + pips(v))) + '</span>'; }).join(''); var cn = $('#pe-cn'); if (cn) { cn.classList.remove('flash'); void cn.offsetWidth; cn.classList.add('flash'); } }
       return wait(e.skulls ? 1100 : 700);
     }).then(function () { if (e.slip) { var r = $('#pe-relic'); if (r) r.style.setProperty('--k', e.relic); snd('horn'); return wait(700); } });
   }
@@ -472,7 +492,8 @@
     b.onclick = function (ev) { var e = ev.target.closest('.pe-ch'); if (!e || e.disabled) return; closeWin(); start(+e.dataset.n); };
   }
   function result() {
-    var win = S.win === 'E', c = PE.ch(S), why = { relic: 'The relic reached the Furnace.', hold: 'You held the land for three rounds.', boss: 'The champion fell.', capital: 'The capital fell.', corruption: 'Corruption reached 8.', night: 'Night fell: out of rounds.' }[S.why] || '';
+    var lh = U.lastHit, capWhy = lh && lh.p === 0 ? 'The Court marched ' + (lh.a ? lh.a.length : lh.n) + ' figures into Chrysopolis' + (lh.d ? ' against ' + lh.d.length + ' defending dice.' : ', which stood empty.') : 'The capital fell.';
+    var win = S.win === 'E', c = PE.ch(S), why = { relic: 'The relic reached the Furnace.', hold: 'You held the land for three rounds.', boss: 'The champion fell.', capital: capWhy + ' Keep 2+ figures and shields at home.', corruption: 'Corruption reached 8.', night: 'Night fell: out of rounds.' }[S.why] || '';
     if (win) { save.won[S.ch] = 1; save.top = Math.max(save.top, Math.min(PE.NCH, S.ch + 1)); if (teachingDone()) save.tut[S.ch] = 1; }
     store(); snd(win ? 'horn' : 'knock');
     var out = win && PE.STORY && PE.STORY[S.ch - 1] && (PE.STORY[S.ch - 1].outro || [])[0];

@@ -34,7 +34,7 @@
   GXS.add({ id: 'pe-place', name: 'Phone Edition: rolled dice', ask: 'Do the dice show what they do?', seed: 7, when: booted,
     setup: function () { return rolled(1); },
     checks: BASE.concat([phase('place'), { kind: 'visible', sel: '#pe-tray .pe-die.live', name: 'a live die' },
-      { kind: 'tap', sel: '#pe-tray .pe-die.live', name: 'tap a die lifts it', state: function () { return U.lift; }, expect: function (a, b) { return a == null && b != null || a + '>' + b; } }]) });
+      { kind: 'tap', sel: '#pe-tray .pe-die.live', name: 'tap a die picks it up or puts it down', state: function () { return U.lift; }, expect: function (a, b) { return a !== b || a + '>' + b; } }]) });
   GXS.add({ id: 'pe-lift', name: 'Phone Edition: a lifted die', ask: 'Do the places it can go glow?', seed: 7, when: booted,
     setup: function () { return rolled(1).then(function (s) { U.lift = s.dice.E.indexOf('B'); U.render(); }); },
     checks: BASE.concat([{ kind: 'visible', sel: '#pe-tray .pe-die.up', name: 'lifted die' }, { kind: 'fn', name: 'targets glow', fn: function () { return document.querySelectorAll('#pe-tg .pe-glow').length >= 1 || 'no glow'; } },
