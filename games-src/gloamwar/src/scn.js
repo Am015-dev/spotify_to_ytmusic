@@ -24,6 +24,7 @@
   var onePulse = { kind: 'fn', name: 'one thing pulses', fn: function () { var n = pulses(); return n === 1 || 'pulses ' + n; } };
   var budgetC = { kind: 'fn', name: '4 icons + 1 short line', fn: budget };
   function actNow() { SIMPLE.pending = null; UI.hold = false; T2.sel = -1; T2.from = null; SIMPLE.cur = SIMPLE.decide(); render(); }
+  function liftUse(a) { var me = UI.side, m = validMoves(G).filter(function (x) { return x.t === 'die' && x.a === a && !x.as; })[0]; if (m) { T2.sel = m.i; render(); return m.i; } return -1; }
   function liftFace(f) { var me = UI.side, i = G.dice[me].findIndex(function (x, k) { return x === f && !G.used[me][k]; }); if (i >= 0) { T2.sel = i; render(); } return i; }
   GXS.add({ id: 'gw-table', name: 'The table', ask: 'Does it look like a board game on a table: board, tracks, dice tray, cards?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); return wait(400); },
@@ -32,10 +33,10 @@
       { kind: 'fn', name: 'no turn rail, dock or banner', fn: function () { return !shown('#srail li, #sdock .sbtn, #pbeat.on, #toast.on').length || 'old chrome visible'; } },
       { kind: 'play', name: 'tapping the pulsing die lifts it', snap: function () { return T2.sel; }, steps: [{ sel: '#t2tray .t2d.pulse' }], idle: function () { return true; }, verify: function (b, a) { return a >= 0 && b < 0 || 'die not lifted ' + a; } }] });
   GXS.add({ id: 'gw-die', name: 'A die lifted', ask: 'With the Legion die lifted, do your armies glow?', seed: 6, when: booted,
-    setup: function () { chapterAct('c09', 6); actNow(); liftFace('A') < 0 && liftFace('C'); return wait(400); },
+    setup: function () { chapterAct('c09', 6); actNow(); liftUse('amove') < 0 && liftUse('cmove') < 0 && liftFace('C'); return wait(400); },
     checks: [{ kind: 'visible', sel: '#t2tray .t2d.up', name: 'lifted die' }, { kind: 'fn', name: 'targets glow', fn: function () { return document.querySelectorAll('#t2L .t2g').length + shown('#t2tray .tgt, #t2rim .tgt, #company.t2tgt').length >= 1 || 'no glow'; } }, budgetC] });
   GXS.add({ id: 'gw-army', name: 'An army lifted', ask: 'Gold = march, red = attack: can you tell where it may go?', seed: 6, when: booted,
-    setup: function () { chapterAct('c09', 6); actNow(); if (liftFace('A') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
+    setup: function () { chapterAct('c09', 6); actNow(); if (liftUse('amove') >= 0 || liftUse('attack') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
     checks: [{ kind: 'fn', name: 'home + destinations glow', fn: function () { return document.querySelectorAll('#t2L .t2g.home').length === 1 && document.querySelectorAll('#t2L .t2g.go, #t2L .t2g.atk').length >= 1 || 'glows ' + document.querySelectorAll('#t2L .t2g').length; } }, budgetC,
       { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: function () { var g = document.querySelector('#t2L .t2g.go, #t2L .t2g.atk'), r = g && Object.keys(T2.tg.r).filter(function (x) { return T2.tg.r[x].some(function (a) { return a.kind !== 'from'; }); })[0]; return r ? '#rg-' + r : '#rg-none'; } }], idle: function () { return true; }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,

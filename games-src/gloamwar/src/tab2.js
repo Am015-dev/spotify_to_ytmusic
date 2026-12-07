@@ -45,7 +45,7 @@ T2.build = function () {
   }
   if (!document.getElementById('t2rim')) { var rim = document.createElement('div'); rim.id = 't2rim'; rim.setAttribute('data-tbl', 'rim'); board.parentNode.insertBefore(rim, board); }
   T2.el('t2tray', 'div', app).setAttribute('data-tbl', 'tray');
-  T2.el('t2bt', 'div', board).setAttribute('data-tbl', 'battle');
+  var btE = T2.el('t2bt', 'div', board); btE.setAttribute('data-tbl', 'battle'); if (!btE._w) { btE._w = 1; ['pointerdown', 'mousedown', 'touchstart'].forEach(function (k) { btE.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); }); }
   T2.el('t2ghost', 'div', document.body).setAttribute('aria-hidden', 'true');
   if (!T2.wired) { T2.wired = true; T2.wire(); }
   return true;
@@ -377,12 +377,13 @@ T2.board = function () {
   var co = document.getElementById('company'); if (co) { co.classList.toggle('t2tgt', !!tg.relic); co.classList.toggle('t2pulse', T2.bestTarget === 'relic'); }
   document.body.classList.toggle('t2pick', Object.keys(tg.r).length > 0);
 };
-T2.inPlay = function () {   // chapters 1-5: regions within two steps of your armies, the relic and the goal places
-  var key = G.turn + ':' + G.log.length; if (T2._ipk === key) return T2._ip; var me = T2.me(), src = armiesOf(G, me).slice(), on = {};
-  if (G.F && REG[G.F.loc]) src.push(G.F.loc);
-  try { var gi = TB.goalInfo && TB.goalInfo(G); if (gi && gi.rids) src = src.concat(gi.rids); } catch (e) { }
-  if (G.scn && G.scn.goal && G.scn.goal.rids) src = src.concat(G.scn.goal.rids);
-  var fr = src.filter(function (r) { return REG[r]; }); fr.forEach(function (r) { on[r] = 1; });
+T2.inPlay = function () {   // chapters 1-5: the chapter's own corner of the map (its camera place, goal places and the relic), two steps out
+  var key = G.turn + ':' + G.log.length; if (T2._ipk === key) return T2._ip; var on = {}, src = [];
+  if (G.scn && G.scn.cam) src.push(G.scn.cam); if (G.scn && G.scn.goal && G.scn.goal.rids) src = src.concat(G.scn.goal.rids);
+  if (G.F && REG[G.F.loc] && G.F.road < 0) src.push(G.F.loc);
+  (G.scn && G.scn.marks || []).forEach(function (m) { src.push(m.region); });
+  var fr = src.filter(function (r) { return REG[r]; }); if (!fr.length) { REGIONS.forEach(function (r) { on[r.id] = 1; }); T2._ipk = key; T2._ip = on; return on; }
+  fr.forEach(function (r) { on[r] = 1; });
   for (var d = 0; d < 2; d++) { var nx = []; fr.forEach(function (r) { adj(r).forEach(function (x) { if (!on[x]) { on[x] = 1; nx.push(x); } }); }); fr = nx; }
   T2._ipk = key; T2._ip = on; return on;
 };
