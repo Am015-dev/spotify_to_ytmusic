@@ -38,7 +38,7 @@ function play(c, g, bot, lv, capAdd) {
     if (G.turn !== tk) { tk = G.turn; kt = 0; } else if (++kt > 600) { bad = 'loop t' + G.turn; break; }
   }
   const won = !!(G.win && G.win.side === me);
-  return { g, won, turn: G.turn, lim, why: G.win ? G.win.why : 'stuck', dec, early: !won && G.turn < lim, bad, wt: won ? G.turn : null, lt: G.win && !won ? G.turn : null };
+  return { g, won, path: G.scn.won || null, turn: G.turn, lim, why: G.win ? G.win.why : 'stuck', dec, early: !won && G.turn < lim, bad, wt: won ? G.turn : null, lt: G.win && !won ? G.turn : null };
 }
 module.exports = { play, DATA, BOTS };
 if (require.main === module) {

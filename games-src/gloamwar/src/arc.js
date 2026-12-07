@@ -96,8 +96,10 @@ var ARC = (function () {
     var hit = null;
     s.paths.forEach(function (p) { if (!hit && !isHold(p.goal) && met(G, p.goal, me)) hit = p; });
     if (hit) return { win: true, p: hit };
+    // a hold path is a promise for every turn (like the plain hold goal): the turn a held place falls, that path is closed for the chapter
+    s.paths.forEach(function (p) { if (isHold(p.goal) && !p.shut && !met(G, p.goal, me)) { p.shut = G.turn; if (typeof log === 'function') log(G, other(me), A.PATH[p.s] ? A.PATH[p.s].n + ': a held place fell, that way is closed' : 'A held place fell', 'win'); } });
     if (G.turn >= s.lim) {
-      s.paths.forEach(function (p) { if (!hit && isHold(p.goal) && met(G, p.goal, me)) hit = p; });
+      s.paths.forEach(function (p) { if (!hit && isHold(p.goal) && !p.shut && met(G, p.goal, me)) hit = p; });
       return hit ? { win: true, p: hit } : { win: false };
     }
     return { win: null };

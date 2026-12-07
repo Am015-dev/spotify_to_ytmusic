@@ -56,9 +56,14 @@ function posVal(G, s) {   // position value for side s (higher = better for s)
 }
 // a campaign chapter's goal, seen by both computer players: the chapter's side pushes it, the rival fights it (AI.gw by level; same
 // information the human has: the goal is on screen)
-AI.GW = { easy: 0.35, normal: 1, hard: 1.4, expert: 1.4 };
+AI.GW = { easy: 0.6, normal: 1.2, hard: 1.6, expert: 1.6 };
 function goalProg(G) {
-  var sc = G.scn, g = sc.goal, me = sc.side, o = other(me);
+  var sc = G.scn;
+  if (sc.paths && sc.paths.length) return sc.paths.reduce(function (a, p) { return a + (p.shut ? 0 : goalProg1(G, p.goal)); }, 0);   // three ways to win: every open way counts
+  return goalProg1(G, sc.goal);
+}
+function goalProg1(G, g) {
+  var sc = G.scn, me = sc.side, o = other(me);
   switch (g.k) {
     case 'take': case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8; }, 0);
     case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3;

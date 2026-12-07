@@ -29,7 +29,7 @@ if (A.merge) {
   D.chapters.forEach((c, idx) => {
     const res = all[c.id]; if (!res) return; const p = pickL(c, idx, res, CAMPX);
     console.log(c.id, 'act' + c.act, c.goal.k, 'lim', c.setup.lim, '->', p.L, 'pen', p.pen.toFixed(2), JSON.stringify(p.r));
-    if (A.apply) { c.setup.lim = p.L; c.goal.text = CAMPX.goalText(c.goal, p.L, c.setup.side); c.bal = Object.assign({}, c.bal || {}, { ch: { L: p.L, n: res.competent.length, comp: +p.r.competent.toFixed(2), lit: +p.r.lit.toFixed(2), rnd: +p.r.random.toFixed(2) } }); }
+    if (A.apply) { c.setup.lim = p.L; c.goal.text = /one way/.test(c.goal.text) ? CAMPX.limText(c.goal.text, p.L) : CAMPX.goalText(c.goal, p.L, c.setup.side); c.bal = Object.assign({}, c.bal || {}, { ch: { L: p.L, n: res.competent.length, comp: +p.r.competent.toFixed(2), lit: +p.r.lit.toFixed(2), rnd: +p.r.random.toFixed(2) } }); }
   });
   if (A.apply) fs.writeFileSync(FILE, JSON.stringify(D, null, 1) + '\n');
 } else {
