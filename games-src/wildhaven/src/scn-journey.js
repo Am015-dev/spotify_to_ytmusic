@@ -62,7 +62,7 @@
     checks: [{ kind: 'play', name: 'Keep token, build once on the table, card = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
       steps: [{ sel: '#gxse:not([hidden]) .gxse-go', skip: function () { return !document.querySelector('#gxse:not([hidden])'); }, after: 300 },
         { sel: '#wht .wht-tok.wht-prim', skip: function () { return top().k !== 'keep'; }, after: 200 }, { sel: '#wht [data-act="build"]', after: 200 },
-        { sel: '#wht .wht-tile.wht-lit', after: 200 }, { sel: '#wht .wh-hex.wh-legal .wh-hit', after: 200 }, { sel: '#wht .wh-hex.wh-ghost .wh-hit', after: 300 }],
+        { sel: '#wht .wht-tile.wht-lit', after: 200 }, { sel: '#wht .wh-hex.wh-legal .wh-hit', after: 300 }],
       idle: function () { return WHP.idle() && top().seat === 0 && top().k === 'turn'; },
       verify: function (b) { var it = WH_SCEN.goalItems(G), r = WH_SCEN.goal(G, 's01'), rows = document.querySelectorAll('#wht .wht-scard .wht-grow:not(.wht-rounds)');
         var ok = r.m.builds > b.b && rows.length === it.length && it.every(function (x, k) { var n = Math.min(14, x.need); return rows[k].querySelectorAll('.wht-gon').length === Math.round(Math.min(x.have, x.need) * n / x.need); })
