@@ -13,7 +13,7 @@ const URL0 = process.argv[2] || 'http://localhost:8790/gloamwar.html?fx=1', W = 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.EXE || '/opt/pw-browsers/chromium' });
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: W < 700, isMobile: W < 700 });
-  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); const t0 = Date.now();
+  const p = await ctx.newPage(); if (W < 700 && !process.env.NOSAFE) { try { const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34, left: 0, right: 0 } }); } catch (e) { } } const errs = []; p.on('pageerror', e => errs.push(e.message)); const t0 = Date.now();
   await p.goto(URL0); await p.waitForTimeout(1200);
   http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x'), q = k => u.searchParams.get(k), n = k => +q(k);
@@ -23,6 +23,9 @@ const URL0 = process.argv[2] || 'http://localhost:8790/gloamwar.html?fx=1', W = 
       else if (u.pathname === '/long') { await p.mouse.move(n('x'), n('y')); await p.mouse.down(); await p.waitForTimeout(650); await p.mouse.up(); res.end('ok'); }
       else if (u.pathname === '/drag') { await p.mouse.move(n('x'), n('y')); await p.mouse.down(); for (let i = 1; i <= 10; i++) { await p.mouse.move(n('x') + (n('x2') - n('x')) * i / 10, n('y') + (n('y2') - n('y')) * i / 10); await p.waitForTimeout(16); } await p.mouse.up(); res.end('ok'); }
       else if (u.pathname === '/wait') { await p.waitForTimeout(Math.min(10000, n('ms') || 1000)); res.end('ok'); }
+      else if (u.pathname === '/truth') {   // sealed ground truth for scoring a reviewer's 'what is happening?' answers: appended to a file the reviewer must not read
+        const t = await p.evaluate(() => { try { const ph = T2.phase(); return { at: new Date().toISOString(), turn: G && G.turn, step: T2.STEPS[ph.i][3], actor: ph.s === UI.side ? 'you' : T2.rival(), myTurn: T2.myTurn(), pending: SIMPLE.pending, phase: G && G.phase, pend: G && G.pend && G.pend.h, caption: (document.querySelector('.t2say') || {}).textContent, best: T2.bestTarget, chapter: G && G.scn && G.scn.id }; } catch (e) { return { at: new Date().toISOString(), screen: 'not in a game', title: document.title }; } });
+        require('fs').appendFileSync(q('f') || '/tmp/truth.jsonl', JSON.stringify(Object.assign({ tag: q('tag') }, t)) + '\n'); res.end('ok'); }
       else if (u.pathname === '/info') { res.end(JSON.stringify({ seconds: Math.round((Date.now() - t0) / 1000), errors: errs.slice(-5) })); }
       else if (u.pathname === '/quit') { res.end('bye'); await b.close(); process.exit(0); }
       else res.end('?');

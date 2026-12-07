@@ -188,7 +188,7 @@ T2.pickDie = function (i) {
   if (T2.lamp) {   // the lamp turns this die into another face: the faces it can become appear beside it
     T2.lampI = T2.lampI === i ? -1 : i; T2.sfx('lift'); render(); return;
   }
-  T2.from = null; T2.sel = T2.sel === i ? -1 : i; T2.sfx(T2.sel >= 0 ? 'lift' : 'knock'); render();
+  T2.res = null; T2.from = null; T2.sel = T2.sel === i ? -1 : i; T2.sfx(T2.sel >= 0 ? 'lift' : 'knock'); render();
 };
 T2.undo = function () {
   if (!T2.snap || !T2.myTurn() || T2.snap.t !== G.turn) { T2.shake('#t2undo'); return; }
