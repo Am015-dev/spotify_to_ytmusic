@@ -498,7 +498,7 @@ var WHT = (function () {
     if (G.over) return 'Game over: the result card shows the score';
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (step === 'rival') return fit(rname + ' is taking a turn now');
-    if (step === 'break' && !mine) return 'Closing time: every zoo collects its income';
+    if (step === 'break' && !mine) return 'Closing time: every zoo gets income';
     if (!mine || !t) return 'Wait a moment for the next turn';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
@@ -591,7 +591,7 @@ var WHT = (function () {
         if (s.nb[seat] > b.nb[seat]) { mark('build'); sfx('knock'); var nbld = boardOf(seat).querySelector('.wh-bld[data-bld="' + (s.nb[seat] - 1) + '"]'); if (nbld) { nbld.classList.add('wht-drop'); ringOn(nbld, 'build'); } if (!said) said = who(G, seat) + ' built ' + (/^enc/.test(p.bld[p.bld.length - 1].type) ? 'a new pen' : 'a ' + nm(p.bld[p.bld.length - 1].type)); }
         var newA = s.zoo[seat].filter(function (id) { return b.zoo[seat].indexOf(id) < 0; });
         if (newA.length) { mark('animal'); sfx('chirp'); var id = newA[newA.length - 1], tok = boardOf(seat).querySelector('.wh-animal[data-an="' + id + '"]'), src = old['c-' + id];
-          var cn = (WH.CARD[id] && WH.CARD[id].name) || nm(id); said = who(G, seat) + ' added a ' + cn + (cn.split(' ').length < 3 ? (seat === H ? ' to your zoo' : ' to the zoo') : '');
+          var cn = (WH.CARD[id] && WH.CARD[id].name) || nm(id); said = who(G, seat) + ' added a ' + cn + (cn.split(' ').length < 2 ? (seat === H ? ' to your zoo' : ' to the zoo') : '');
           if (tok) { ringOn(tok, 'animal'); var bg = tok.closest('.wh-bld'); if (bg) ringOn(bg, 'animal'); }
           if (tok && src && motion()) { var tr = tok.getBoundingClientRect(), fc = el('div', 'wht-fly wht-flycard'); fc.style.left = src.left + 'px'; fc.style.top = src.top + 'px'; fc.style.width = src.width + 'px'; fc.style.height = src.height + 'px'; fc.style.transitionDuration = (0.7 * slow) + 's'; var im = art('a-' + id.slice(1)); if (im) fc.appendChild(im); root.appendChild(fc);
             setTimeout(function () { fc.style.transform = 'translate(' + (tr.left + tr.width / 2 - src.left - src.width / 2) + 'px,' + (tr.top + tr.height / 2 - src.top - src.height / 2) + 'px) scale(' + (tr.width / src.width).toFixed(2) + ')'; fc.style.opacity = '.2'; }, 20);
@@ -608,7 +608,7 @@ var WHT = (function () {
       });
       if (s.disp !== b.disp) { changed.push('display'); G.disp.forEach(function (id, i) { if ((b.disp.split(',')[i] || '') !== (id || '')) ringOn(R.disp.querySelector('[data-disp="' + i + '"]'), 'display'); }); }
       if (s.brk !== b.brk) { changed.push('break'); ringOn(root.querySelector('[data-k="brkmk"]'), 'break'); }
-      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Closing time: every zoo collected income'; }
+      if (s.breaks > b.breaks) { sfx('knock'); setTimeout(function () { sfx('clack'); }, 300); said = 'Closing time: every zoo gets income'; }
       if (!said && fresh && actor != null) said = who(G, s.actSeat) + ' played the ' + ACT[G.pl[s.actSeat].slots[0]] + ' card';
       if (said) { setNews(said, 3000); if (actor != null && actor !== H) rivalSaid = said; }
     }
