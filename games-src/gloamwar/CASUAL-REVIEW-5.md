@@ -1,82 +1,127 @@
-# Casual review 5
+> **INVALID REVIEW (orchestrator note, 7 Dec):** the sealed truth log for all 5 moments shows no Basileia game in progress (no turn, no phase), and the game described below (flag orders, hourglass button, teal frame, lamps placed on a track) is not this game's table. The reviewer's driver almost certainly reached another session's page. Not scored; replaced by CASUAL-REVIEW-6.md.
 
-## Persona
-30 years old. I play puzzle, casual strategy and card games on my phone. I have never played a board game beyond the usual family ones. Nobody explained this game to me. I played it on a phone-sized screen (390x763) by tapping and dragging, at normal animation speed.
+# Basileia casual review 5: "can I follow every turn?"
 
-## Session
-- About 15 minutes of real play (15:05 to 15:20 UTC).
-- Chapter 1 "Out the Back Door": won after about 5 rounds. I carried the lamp up the left track to the fire.
-- Chapter 2 "Hold the Vale": lost the first try ("The capital fell"). I had attacked out of my capital and left it thin, and the enemy walked in through Porthmos. Retried from the menu and won by racing the lamp again.
-- Chapter 3 "Riders at Spilia": won in about 4 rounds the same way (lamp dice on the track, flag dice to grow armies).
-- Chapter 4 "Pontika Has Oil": lost ("The capital fell"). The map is bigger, the enemy is much stronger and there is a new shield die. I wasted one whole turn because my taps did nothing (see Findings).
-- Result: 3 wins, 2 losses. Furthest chapter: 4 of 60.
-- Rulebook: I did not open it until the start of chapter 4 (about 10 minutes in). I had just lost chapter 2 once, and chapter 4's card said "New: the Fortify die", which I did not understand. I wrote my own understanding first (below), then opened the rulebook.
+- **Persona:** 30-year-old phone gamer (match-3, battle royale, card battlers), has never played a tabletop strategy game.
+- **Setup:** local build `http://localhost:8790/gloamwar/?fx=1`, review driver, 402x874 phone with iPhone safe areas, motion on, real taps.
+  Screenshots kept outside the repo (scratch dir `rev5/`, names below).
+- **Time played:** 17:51 by `/info` (1071 s). **Taps:** about 240. **Page errors:** none (`errors: []` the whole session).
+- **Progress:** chapter 1 ("Out the Back Door") only. Lost it 4 times (3 on Normal, 1 on Easy), every time "Night fell: out of rounds".
+  Chapter 2 stayed Locked, so I never reached it.
 
-## The 5 moments
+## Timeline (mm:ss, from /info)
+- 00:05 001 chapter 1 intro card (Out the Back Door) shown directly on load
+- 00:13 002 tapped To the table; board, hand points at dice tray
+- 00:22 003 tapped dice: rolled flag, lamp, flag. Hand pointer hovering.
+- 00:30 004 tapped lamp die; left track lit
+- 00:36 005 tapped track; lamp die sits near top of track. Hand moves to Porthmos
+- 00:44 006 tapped a flag die: 4 provinces glow
+- 00:51 007 tapped Porthmos: flag token sits on it with red dashed arrow from Chrysopolis
+- 01:06-01:14 008-010 placed 2nd flag on Limanos (only Limanos/Chrysopolis allowed; no arrow). Hand moves to hourglass.
+- 01:24 011 tapped hourglass: frame turns teal, dice tray empty; relic pawn on left track now at "1" above 0 (track renumbered: 0 at bottom)
+- 01:27 012 back to my dice, round pip 2 lit. Porthmos still grey 1 soldier, Limanos unchanged. Could not see what my flags did nor what the rival did.
+- 01:39 013 rolled lamp, flag, lamp. 014-017 put both lamps on the left track (stack at top). 018-019 flag on Porthmos again with arrow.
+- 02:03 020-021 tapped hourglass: a white die "4" appears in the Watch box top-left; relic pawn climbs to 2. Lamp tokens still shown.
+- 02:05 022 frame goes teal, tray shrinks to a green pill. Porthmos STILL grey neutral; my flag march seemed to do nothing again.
+- 02:16-02:18 023-024 round 3 pip lit, dice ready again. Rival turn showed nothing I could see.
+- 02:31 025 rolled flag, flag, lamp. 026 long-press on die = just selects (no explanation). 027 opened Rulebook (book icon): 6 clear picture rows. Helpful.
+- 02:54-03:06 028-034 flag on Porthmos (attack), 2nd flag only allowed on my own lands -> Chrysopolis, lamp on track.
+- 03:15 035-040 hourglass: this time battle dice pop up over Porthmos, Porthmos turns purple.
+- 03:27 041-043 round 4: Porthmos has 2 purple, Chrysopolis down to 1. Relic pawn still at 2 (lamp did nothing?). Rival turn not seen at all.
+- 03:44 044 rolled 3 lamps. 045 all 3 on track.
+- 03:54-04:06 046-053 hourglass: Watch box shows a die (6 then 4); relic pawn rises to 4. Then frame teal, tiny rival dice show in the Night Court box (3 red flags, then shield+eye+eye), ~2 s; I saw no change on the map. Round 5 dice ready.
+- 04:18 054 round 5: lamp, flag, flag. Relic pawn actually at 3.
+- 04:24-04:35 055-058 lamp on track; flag -> Pharion now allowed (arrow from Porthmos).
+- 04:46-05:00 061-072 hourglass: watch die 2, relic to 4; my Pharion attack token just vanished, no battle dice shown, Pharion still grey; Porthmos still 2 (the +1 flag on it showed nothing). Rival: tiny icons flag/shield/shield then eye/shield/eye in Night Court box, no map change I could see. Round 6 (last pip).
+- 05:15-05:31 073-079 round 6: 3 lamps on track. Relic only climbs to 5 (+1 for 3 lamps?!). Watch die shows a skull -> right track turns red at the bottom, counter "1". Rival dice flicker.
+- 05:42 081 "Defeat - Night fell: out of rounds." Try again / Chapters. Relic never got near 8; I never understood why 3 lamps = 1 step.
+- 05:52 082 tapped Try again: same chapter card. 083-084 same opening roll (flag, lamp, flag).
+- 06:12-06:16 085-090 flag attack Porthmos, flag +1 Chrysopolis, lamp dropped on the relic pawn.
+- 06:16-06:31 091-102 hourglass: battle dice over Porthmos (a few small dice, I can't read who won), Porthmos stays grey -> I lost; Chrysopolis down to 2. Relic did NOT move at all this time (last game the same move gave +1). Rival dice flicker in its box. Round 2.
+- 06:54-07:05 103-109 round 2: lamp, flag, lamp. Both lamps on track, flag (+1) on Chrysopolis.
+- 07:28 113-120 by the time I looked, rival turn was over: round 3. Chrysopolis +1 happened.
+- 07:38-07:58 121-129 rolled 3 flags. +1 Chrysopolis; tried a second flag on Chrysopolis = refused silently; attack Porthmos; +1 Limanos.
+- 08:00-08:15 130-141 hourglass: tokens vanish, Chrysopolis flashes yellow, no battle dice at Porthmos, Porthmos still grey, Limanos still 1. Rival dice in its box. Round 4. Don't know why attack and Limanos +1 did nothing.
+- 08:31 142 round 4: 3 lamps. 143-144 first lamp on track.
+- 08:56 145 relic at 2, round 5. 146-160 flag attack Porthmos (from Chrysopolis 3), +1 Chrysopolis, lamp: battle dice over Porthmos, captured it (Porthmos+Chrysopolis flash yellow).
+- 09:35-09:57 161-168 round 6: attack Pharion, +1 Porthmos, lamp. Defeat again "Night fell: out of rounds" (relic ~3).
+- 10:06 169 Chapters grid: only ch1 open, 2-60 Locked. 170-172 back to ch1 (third try), same seeded roll.
+- 10:29 173 tried dragging lamp to track step 1: still parks at top slot, same as tapping.
+- 10:37-10:51 174-178 +1 Chrysopolis, +1 Limanos, lamp: relic to 1, but neither +1 showed (Chrys 3, Limanos 1).
+- 11:00-11:13 179-191 lamps x2 + attack Porthmos from 3: flag token vanished, no battle dice at all, Porthmos still grey. Relic to 2. Rival dice eye/shield/eye. Round 3.
+- 11:31-11:55 192-205 round 3: attack Porthmos (lost, Chrys down to 2), +1 Chrys, lamp: relic stays 2.
+- 12:19 206 round 4: 3 lamps -> relic 3 (+1 only).
+- 12:27-12:42 207-219 round 5: 3 flags, captured Porthmos (1 figure). 
+- 12:53-13:04 220-222 round 6: lamps + attack Pharion. Defeat #3, out of rounds.
+- 13:13 223-224 Menu: Chapters / chapter card / Restart / Rulebook / Rival Easy-Normal-Hard / Speed / Sound / Classic Edition.
+- 13:22-13:36 225-228 set Rival Easy, Restart chapter: card now says 8 rounds.
+- 13:36-14:02 229 round 1 Easy: attack Porthmos + lamp + +1 Chrys -> captured Porthmos (2 figures). Relic 0 (lamp did nothing).
+- 14:02-14:25 230 round 2: 2 lamps + attack Pharion: attack token vanished silently again; relic 1. Theory: the rival's "eye" dice cancel my orders? Never explained.
+- 14:54 231 round 3: 3 lamps -> relic 2 (+1). Watch rolled 3.
+- 15:18 232 round 4: attack Pharion, +1 Porthmos, lamp: Porthmos dropped to 1, relic stuck at 2, Pharion still grey.
+- 15:42 233 round 5: 2 lamps + +1 Porthmos: relic 3, Porthmos +1 vanished (still 1).
+- 16:06 234 round 6: +1 Porthmos, +1 Chrys, lamp: Porthmos 2, relic stuck 3.
+- 16:30 235 round 7: attack Pharion, +1 Chrys, lamp: Porthmos back to 1, relic stuck 3.
+- 16:53 236 round 8: 2 lamps + +1 Porthmos: relic 4, skull -> Corruption 1.
+- 17:01-17:44 237-240 Defeat #4 dialog (236c) was dismissed by my stray tap outside it -> stuck on dim board with no prompt; only the menu gets you out.
 
-### Moment 1 (chapter 1, round 1, just after the opponent's first turn)
-What I saw: the map with my purple lands at the bottom (Limanos, Chrysopolis with the gold dome) and green enemy lands at the top. The lamp figure was at 2 on the left track. The dice tray had three blank dice and a hand pointing at it.
-1. What is happening? A new round has started. Nothing is moving.
-2. Whose turn? Mine. The hand points at my dice and the hourglass is dim.
-3. What do I do next? Tap the tray to roll my three dice.
-4. Why did the last thing happen? The enemy (the "Night Court") just took its turn, and the lamp moved up because I used lamp dice last turn.
+## The 5 "what is happening?" moments (answers written before calling /truth)
+1. **00:51, `007.png`**, my turn, partway through placing orders.
+   (a) I put one flag die as an order to send troops from Chrysopolis into Porthmos (a grey neutral guy is there). It's planned but hasn't happened yet; one flag die left.
+   (b) My turn (the Court? not sure which side I am, purple I think).
+   (c) Place the last flag die somewhere, then probably tap the hourglass to end/resolve.
+2. **02:05, `022.png`**, the rival's turn.
+   (a) My orders were just carried out (the relic climbed one step; a watch die rolled a 4). Now the frame is teal, so I think the rival (Night Court) is taking its turn.
+   (b) Rival's turn.
+   (c) Nothing, wait.
+3. **04:35, `058.png`**, my turn, partway through a move.
+   (a) I'm setting up orders: relic lamp placed, one flag attacking Pharion from Porthmos; one flag die left in the tray.
+   (b) My turn.
+   (c) Put the last flag on one of my lands (probably Porthmos so the attackers are stronger?), then tap the hourglass.
+4. **07:14, `112.png`**, while my orders resolve.
+   (a) My orders are resolving: the relic pawn just moved up one step (to 1), the Watch rolled a 6 (no skull, so no corruption), my +1 flag on Chrysopolis is still waiting to happen.
+   (b) Still my turn being played out (resolving).
+   (c) Nothing, wait; then the Night Court moves.
+5. **08:39, `144.png`**, my turn, partway through placing dice.
+   (a) I'm placing my dice: one relic lamp is on the track, two lamp dice left in the tray; I'm trying to push the relic up (it's at 1 of 8, rival hasn't done much).
+   (b) My turn.
+   (c) Put the other two lamps on the track and tap the hourglass.
 
-### Moment 2 (chapter 1, start of round 3)
-What I saw: Pharion (right) is now purple with one of my soldiers in it. Chrysopolis has only one soldier. The lamp is at 3 and the tray is blank again.
-1. What is happening? Start of my next turn. I now own Pharion.
-2. Whose turn? Mine.
-3. What do I do next? Roll, then put lamp dice on the track and flags on my lands.
-4. Why did the last thing happen? I put a flag die on Pharion, which was empty or neutral, so a soldier marched over from the capital and took it. That is why the capital has fewer soldiers.
+**I could follow every turn: no.** I always knew whose turn it was (gold frame = me, teal frame = rival), but after I pressed the hourglass I often could not tell what my orders had done or what the rival did, so "what next" was a guess about strategy, not a clear choice.
 
-### Moment 3 (chapter 1, a later round)
-What I saw: the lamp is at 6 on the left track, two steps from the fire icon. The board looks the same as before and the tray is blank.
-1. What is happening? I am close to winning by moving the lamp.
-2. Whose turn? Mine. The tray is lit.
-3. What do I do next? Roll and hope for two lamp faces, then put both on the track.
-4. Why did the last thing happen? I put two lamp dice on the track last turn, so the lamp moved up two steps. The enemy did not stop it.
+**Feels like the real board game: no.** Rolling picture dice and placing them as orders feels like a tabletop game, but too much happens out of sight (orders vanish, the rival's dice flash for two seconds) for me to feel I'm sitting at the table watching the pieces move.
 
-### Moment 4 (chapter 2 second try, during the opponent's turn)
-What I saw: Agrinia (top left, green) has a yellow outline. The "Night Court" box at top right shows three dark dice icons, faded. My tray and hourglass are greyed out.
-1. What is happening? The enemy is doing its moves one by one. Right now it is doing something in Agrinia.
-2. Whose turn? The enemy's (Night Court).
-3. What do I do next? Wait.
-4. Why did the last thing happen? I think the enemy put a flag die on Agrinia to add a soldier there. I was guessing; nothing told me.
+## Scores (1-10)
+| FUN | CLARITY | TABLETOP FEEL | PACING | PHONE LAYOUT |
+|---|---|---|---|---|
+| 5 | 4 | 5 | 6 | 8 |
 
-### Moment 5 (chapter 2 second try, my turn after an enemy attack)
-What I saw: Porthmos (middle) is now green with three enemy soldiers. Agrinia has more soldiers. The red bar on the right shows "1" with one red block filled. Two skulls showed up earlier in the Watch box. The lamp is at 4.
-1. What is happening? The enemy took Porthmos, which touches my capital. My "corruption" (the red thing) is at 1.
-2. Whose turn? Mine. The tray is lit.
-3. What do I do next? Roll. I should probably put flags on the capital to defend it, but I will probably race the lamp anyway.
-4. Why did the last thing happen? The enemy attacked Porthmos and won the dice fight. The red block filled because the Watch rolled a skull after I moved the lamp. I only partly understood that part at the time.
+## CONFUSIONS
+1. **My orders vanish with no result** (`061-072`, `130-141`, `185-190`, `230a`→`230`). Attack flags on Porthmos/Pharion and "+1 figure" flags on Limanos/Porthmos often just disappear: no battle dice, no figure added, nothing changes. Sometimes the same move shows battle dice and works (`035-040`, `152-159`). I expected every placed die to visibly do its thing, or a short "cancelled by X" message.
+2. **Relic lamps: 3 dice = 1 step.** The rulebook says "A Relic die moves the relic 1 step", but 1, 2 or 3 lamp dice all moved the pawn one step at most, and sometimes zero (`090`→`102`: one lamp, no move; `044`-`053`: three lamps, +1). The lamps all park in the same top slot whether I tap or drag to a track step (`173`). I never worked out how to reach 8 steps in 6 rounds.
+3. **What did the rival do?** Its turn is two seconds of tiny icons (flag, shield, eye) in the "Night Court" box (`046-053`, `130-135`), then it's my turn again. I could never tell what changed on the map. What does the eye mean? Is it what cancels my orders?
+4. **Battles are unreadable.** A small cluster of dice pops over the province for about one second (`037`, `093-097`). I couldn't see whose dice were whose or who won until the colour did or didn't change. Losses (Chrysopolis 3→2, Porthmos 2→1) happened without any "-1" marker (`102`, `232`).
+5. **Why is my second attack refused?** With two flag dice, the second one could only go on my own lands (`009`, `031`); Pharion and others stopped lighting up. Nothing tells me there's one attack per turn (or whatever the rule is). Tapping Chrysopolis twice silently did nothing (`126`).
+6. **Defeat dialog dismissed by a stray tap = stuck** (`236c`→`237-239`). Tapping outside the Defeat box closed it and left me on a dimmed board with no dice and no prompt; only the hamburger menu gets you out (`240`). I expected the result box to stay until I picked Try again / Chapters.
+7. **Which side am I, and what do the colours mean?** Purple = me, dark green-grey = "Night Court"? The grey single soldiers on Porthmos/Pharion are never explained (neutral? enemy?). The top "Watch" box with a skull and the red "0" column on the right took me a game to connect to Corruption.
+8. **The opening skips the intro.** The page loaded straight into the chapter 1 card (`001`) with no title screen or tutorial step. The pointing hand helps for the first 2-3 taps, then it points at odd spots (`003`, empty area; `109`, Limanos after all dice were placed).
+9. **The left track's numbers shift.** After the first turn the relic track went from 7…1 + pawn to 7…0 with the pawn on a numbered step (`011`), and with lamp tokens stacked on top it was hard to read where the pawn really was (I misread 3 as 4 at `053`/`054`).
+10. **The win goal feels impossible on Normal** with what I understood: 6 rounds and roughly 1 relic step per round, against a goal of 8. Switching to Easy gave 8 rounds but still ended at 4/8 (`236`). Losing four times in a row in chapter 1, with chapters 2-60 locked (`169`), would make me quit.
 
-## How the game works (my words, after about 10 minutes, before the rulebook)
-- You are purple and hold the bottom of a small map with a capital (the gold dome). The green "Night Court" holds the top.
-- Each turn you tap the tray and roll three picture dice. Then you tap each die and then tap where it goes, and press the hourglass to end your turn.
-- Lamp die: put it on the left track and the lamp walks up one step. Get it to the fire at the top and you win the chapter. This is the easy way to win.
-- Flag die: put it on one of your lands to add a soldier, or next to an enemy land to attack it. Battles show small dice over the land. Whoever rolls higher wins, and the loser loses soldiers.
-- Shield die (from chapter 4): goes on your land as extra defence, or on the red track on the right to lower it.
-- Red track on the right ("corruption"): after you move the lamp, the "Watch" rolls skulls, and each skull adds one. I think reaching the top loses the game.
-- Other win: hold a certain number of lands for 3 rounds in a row (the purple-square line on the chapter card). I never tracked this, because nothing on the board counts it.
-- You lose if the enemy takes your capital, corruption hits 8, or 12 rounds pass.
-- The enemy rolls its own three dice (shown at top right). It adds soldiers, attacks, gets shields, and its "eye" die seems to make my corruption go up. Mostly it marches toward my capital.
-- After reading the rulebook: mostly right. New to me: "one battle die per figure, highest against highest, ties go to the attacker", and that you can take a die back before pressing the hourglass.
+## BOREDOM
+- Four tries at the same chapter with the **same seeded dice rolls** each time (flag-lamp-flag, then lamp-flag-lamp, ...). The third try felt like a replay.
+- Waiting about 10 s per round for resolution and the rival, while not understanding what was happening, made the waits feel empty.
 
-## Findings
-1. **Taps that do nothing give no feedback.** Where: chapter 4, Limanos and the capital. With a flag die selected, tapping Limanos (my land with 3 soldiers) did nothing. With a shield selected, tapping my capital did nothing (it already had shields). No shake, no toast, no "full" label. I guess there is a cap, but I had to work that out from the missing highlight. How bad: 3. Fix: when a target is invalid, shake it and show a one-line reason ("Limanos is full", "Max 2 shields").
-2. **The hourglass lets you end your turn with all dice unused.** Where: chapter 4, round 4. My taps had silently failed, I pressed the hourglass, and the whole turn passed with three dice still in the tray. The lamp did not move. How bad: 3. Fix: if dice are left in the tray, ask "End turn with 3 unused dice?", or pulse the unused dice.
-3. **I could not follow the enemy's turn, and the defeat screen does not explain anything.** Where: every Night Court turn, and both "The capital fell" losses. Their dice icons fade at the top right, a land flashes yellow, tiny battle dice pop up for about a second, and then soldiers have changed. In chapter 2 I went from "my capital has 1 soldier" to "Defeat" in about 2 seconds. How bad: 3. Fix: slow the enemy turn down a bit and show a short caption per action ("Night Court attacks Chrysopolis: 5 vs 3, you lose 1"). Make the battle dice bigger. On defeat, add one line saying which attack did it.
-4. **Racing the lamp beats everything in chapters 1-3, then chapter 4 is a wall.** Where: chapters 1-3 vs 4. I won three chapters by putting every lamp on the track and ignoring the war. Chapter 4 adds more enemy land, shields and a stronger rival, and I lost the first try. How bad: 2. Fix: let the enemy threaten the lamp earlier (chapters 2-3), so learning to defend comes before the difficulty jump.
-5. **Corruption, the Watch and the enemy's eye die are unclear, and the counter lags.** Where: right-hand red track and the "Watch" box. The big number said 3 while only one red block was filled. The blocks caught up a turn later. I did not know skulls came from moving the lamp until the rulebook. The eye die appeared on Aspida and I still don't know exactly what it did. How bad: 2. Fix: update the number and the blocks together. When a skull rolls, fly it onto the track with "+1 Corruption (Watch saw the relic move)". Label the eye die's effect when it lands.
-6. **The capital showed mixed colours.** Where: chapter 4. Green enemy soldiers stood inside my purple capital, next to my shields, for a whole round. I could not tell whether it was under siege, taken, or a drawing glitch. How bad: 2. Fix: show a clear "besieged" state or flip the colour. Never show both armies standing in one land with no explanation.
-7. **No counter for the "hold N provinces for 3 rounds" win.** Where: chapter cards and the board. The card says it, but nothing on the board shows "4/4 held, round 1 of 3". I ignored this way to win completely. How bad: 2. Fix: add a small counter near the purple square icon, or on the round dots.
-8. **The story text names places that are not on the map.** Where: chapter cards ("Spilia", "Pontika", "Dendropolis", the bridge). The map says Limanos, Pharion, Porthmos and so on, so I could not connect the story to the board. How bad: 1. Fix: use map names in the dialogue, or mark the story place on the map.
-9. **The battle dice and the soldier counts are tiny.** Where: battle pop-ups over lands, and the 3-4 soldier figures per land. I had to squint to count soldiers, and the battle dice are about 15 px. How bad: 2. Fix: put a number badge on each land with its soldier count, and make the battle dice at least twice as big.
-10. **"Watch" and "Night Court" header boxes look like empty slots.** Where: top bar. Most of the time they sit empty or faded and take a lot of room. I did not know what "Watch" meant until skulls appeared. How bad: 1. Fix: hide them when empty, or put a tiny caption under each.
-11. **Things that worked:** selecting a die by tapping it, the yellow highlight on valid targets, drag-and-drop, the "x" on the defeat screen to look at the board, and the chapter card with icons. None of it looked like a spreadsheet.
+## DISTRACTIONS
+- Lamp tokens stacked over the top of the relic track hide the 7/6 numbers.
+- The pointing hand sometimes points at nothing useful.
+- The rival's dice icons are tiny and sit in the top-right corner, far from the map where my eyes are.
 
-## Fun
-- Fun: rolling three picture dice and deciding where they go is quick and satisfying, like a mini puzzle each turn. Watching the lamp climb and getting the win popup with a silly line ("They threw stones at the ducks") felt good. Short chapters of 3-6 rounds are perfect for a phone.
-- Boring: in chapters 1-3 my choice was basically "lamp on the track, flags anywhere". The war part felt optional. Waiting through enemy turns I couldn't read was dead time. Losing chapter 4 partly because my taps silently failed was annoying, not fun.
+## "What just happened?" (after rival moves)
+Almost never. I could tell the rival's turn had happened (teal frame, icons flickering in its box), but in every round I watched, no figure visibly moved, appeared or vanished because of it. Yet my orders sometimes failed or my figures went down. I suspect the rival's dice (eye/shield) are what cancel my moves or defend, but the screen never says so. A one-line caption ("Night Court: shield on Pharion, eye cancels your march") or arrows on the map would fix most of my confusion.
 
-I understood what was happening: yes. I got the core loop (roll, place, race the lamp, don't lose the capital) within two rounds, but most enemy turns and both losses still felt like they happened to me without explanation.
-I would play another round: yes. The roll-and-place turns are quick and pleasant, and I want to beat chapter 4 now that I know shields go on the capital early.
+## What worked
+- The Rulebook (book icon, `027`) is short, with a picture per step. Best thing in the UI.
+- Gold frame vs teal frame makes whose turn it is clear at a glance.
+- Dice and targets light up clearly when you pick a die; the phone layout fits with no scrolling and big tap targets.
+- No page errors in nearly 18 minutes.
