@@ -286,3 +286,4 @@ html.nofx #t2R .t2ring.bat circle { animation: none !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { .t2d .dw { font-size: 16px; } body.t2 .t2card { width: 80px; height: 110px; margin: 0 -14px; } body.t2 .t2card b { font-size: 16px; } }
 body.t2 .t2card { margin: 0 -4px; } body.t2 .t2card b { text-align: left; padding: 2px 8px 2px 3px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2card { margin: 0 -8px; } }
+#t2R .t2rp { fill: #2a1408; } #t2R .t2rn { stroke: none; fill: #fff8e6; }
