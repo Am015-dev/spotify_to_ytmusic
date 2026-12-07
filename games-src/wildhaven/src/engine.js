@@ -898,6 +898,20 @@ var WH = (function () {
   function clone(G) { return JSON.parse(JSON.stringify(G)); }
   function serialize(G) { return JSON.stringify(G); }
   function deserialize(s) { return JSON.parse(s); }
+  // view(G, s): what seat s may know. Hidden: deck order, rivals' hands, rivals' final scoring cards, the final deck, the rng.
+  // The unseen cards are pooled, SORTED (so their real order and split cannot leak), re-dealt with a seat-local rng.
+  // A decision made on view(G, s) cannot depend on hidden state (tests/fair-test.js proves it by re-dealing hidden cards).
+  function view(G, s) {
+    var V = clone(G), pool = V.deck.slice(), fpool = V.finDeck.slice(), i;
+    for (i = 0; i < V.n; i++) if (i !== s) { pool = pool.concat(V.pl[i].hand); fpool = fpool.concat(V.pl[i].finals); }
+    var cmp = function (a, b) { return String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0; };
+    pool.sort(cmp); fpool.sort(cmp);
+    var R = { rng: ((V.seed * 31 + s * 7 + V.turn * 131 + pool.length) % 2147483647) || 1 };
+    shuffle(R, pool); shuffle(R, fpool);
+    for (i = 0; i < V.n; i++) if (i !== s) { var h = V.pl[i].hand.length, f = V.pl[i].finals.length; V.pl[i].hand = pool.splice(0, h); V.pl[i].finals = fpool.splice(0, f); }
+    V.deck = pool; V.finDeck = fpool; V.rng = R.rng; V.viewOf = s;
+    return V;
+  }
 
   var API = { D: D, M: M, H: H, CARD: CARD, FINAL: FINAL, KINDS: KINDS, CATS: CATS, CONTS: CONTS, BASE_PROJ: BASE_PROJ, P: P, log: log, push: push, seq: seq, rnd: rnd, shuffle: shuffle,
     gainMoney: gainMoney, gainX: gainX, gainAppeal: gainAppeal, gainCons: gainCons, gainRep: gainRep, hire: hire, bonus: bonus, icons: icons, allIcons: allIcons, distinct: distinct,
@@ -907,7 +921,7 @@ var WH = (function () {
   FX.install(API);
 
   return { newGame: newGame, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
-    clone: clone, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, finalPoints: finalPoints, legalPlacements: legalPlacements,
+    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, finalPoints: finalPoints, legalPlacements: legalPlacements,
     animalCost: animalCost, reqOk: reqOk, homes: homes, sponsorOk: sponsorOk, projectSlots: projectSlots, donationCost: donationCost, feasible: feasible,
     folderMax: folderMax, finish: finish, KINDS: KINDS, CARD: CARD, DATA: D, MAP: M, API: API };
 })();

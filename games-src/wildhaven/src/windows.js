@@ -22,7 +22,7 @@ var WHW = (function () {
       'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and Closing time (the break). Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
       'Each X-token you spend adds +1 strength to the card you play. Hold at most 5 X-tokens.',
       'After you use a card it moves to slot 1. An upgraded card works on its side II from your next use.',
-      'Or spend an X-token to take one X-token, move any card to slot 1, and end your turn. You may not pass.'
+      'Instead of an action you may take 1 X-token (only while you hold fewer than 5): the card you picked moves to slot 1 and your turn ends. You may not pass.', 'X-tokens never raise Animals or Cards above strength 5.'
     ], table: {
       head: ['Strength', 'Cards side I draw / drop', 'Cards side II draw / drop', 'Animals side I', 'Animals side II'],
       rows: [

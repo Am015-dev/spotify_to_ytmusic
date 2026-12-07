@@ -237,6 +237,8 @@ var WHAI = (function () {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
     var e = G.pend[G.pend.length - 1], s = e.seat;
+    // fair play: think on what this seat may know (deck order, rivals' hands and final cards hidden), then answer with the same move
+    if (G.viewOf !== s) { var V = WH_.view(G, s), mv = choose(V, level), k = JSON.stringify(mv); return L.filter(function (m) { return JSON.stringify(m) === k; })[0] || L[0]; }
     if (cfg.noise && rng(st) < cfg.noise) {   // easy: often a plain random choice (but never a silly pass when something else exists)
       var nz = L.filter(function (m) { return m.t !== 'skip' && m.t !== 'stop' && m.t !== 'xtok'; });
       var pool = nz.length ? nz : L; return pool[Math.floor(rng(st) * pool.length)];
