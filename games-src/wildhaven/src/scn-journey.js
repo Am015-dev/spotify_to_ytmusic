@@ -44,20 +44,6 @@
         return (rub === 6 && drawn >= 6 && !gb.hidden && /Welcome 5 animals/.test(gb.textContent) && /Twist/.test(gb.textContent) && p.money === 38) || 'rubble ' + rub + '/' + drawn + ' money ' + p.money + ' box ' + gb.textContent; } }],
     mut: [{ name: 'no goal from the scenario', js: 'WH_SCEN.goal=function(){return null}' }, { name: 'twist off', js: 'WH_SCEN.start=(function(s){return function(i,p,f,o){var g=s(i,p,f,o);g.pl[0].bld=g.pl[0].bld.filter(function(b){return !b.blocked});return g}})(WH_SCEN.start)' }] });
 
-  GXS.add({ id: 'wh-jgoal', name: 'Goal strip: pips and bars = engine', ask: 'Does the goal strip show each goal and the rounds left?', ls: LS, when: when,
-    setup: function () { seed('c3', 3); var s0 = WH_SCEN.start; WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; g.pl[0].appeal = 3; return g; }; WHJ.start(GXC.resolve(c('s01'), false)); },
-    checks: [{ kind: 'play', name: 'start with the suggested 4, build once, strip = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
-      steps: [{ sel: '#wh-go', skip: function () { return top().k !== 'keep'; }, after: 150 }, { sel: '[data-act="build"]', after: 150 },
-        { sel: sc('.wh-chip.wh-ok'), after: 150 }, { sel: '#wh-map .wh-hex.wh-legal .wh-hit', after: 150 }, { sel: '#wh-go', after: 200 },
-        { sel: '#wh-go', skip: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, until: function () { return WHP.idle() && top().k === 'turn' && top().seat === 0; }, max: 14, after: 150 }],
-      idle: function () { return WHP.idle() && top().seat === 0 && top().k === 'turn'; },
-      verify: function (b) { var it = WH_SCEN.goalItems(G), gi = document.querySelectorAll('#wh-gstrip .wh-gi'), r = WH_SCEN.goal(G, 's01'), cd = document.querySelector('#wh-gstrip .wh-gcd');
-        var ok = r.m.builds > b.b && gi.length === it.length && it.every(function (x, k) { var e = gi[k]; return x.need <= 6 ? e.querySelectorAll('.wh-pips i.on').length === Math.min(x.have, x.need) : e.querySelector('em').textContent === Math.min(x.have, x.need) + '/' + x.need; })
-          && cd && cd.textContent.indexOf(String(r.lim - r.m.rounds)) === 0;
-        return ok || 'items ' + JSON.stringify(it) + ' strip ' + [].map.call(gi, function (e) { return e.textContent; }).join('|') + ' cd ' + (cd && cd.textContent); } }],
-    mut: [{ name: 'strip frozen at zero', js: 'WH_SCEN.goalItems=(function(g){return function(G){return g(G).map(function(x){x.have=0;return x})}})(WH_SCEN.goalItems)' }] });
-
-  // taps through the intro (story scene, twist/rival card, start card) until the stage-end card with a Next button is up; resolves anyway after 10 s
   function tapIntro() {
     return new Promise(function (res) {
       var t0 = Date.now();
@@ -71,7 +57,18 @@
       })();
     });
   }
-
+  GXS.add({ id: 'wh-jgoal', name: 'Scenario card: goal pips = engine', ask: 'Does the scenario card track each goal and the rounds?', ls: LS, when: when,
+    setup: function () { seed('c3', 3); var s0 = WH_SCEN.start; WH_SCEN.start = function (i, p, f, o) { var g = s0(i, p, f, o); WH_SCEN.start = s0; g.pl[0].appeal = 3; return g; }; WHJ.start(GXC.resolve(c('s01'), false)); },
+    checks: [{ kind: 'play', name: 'Keep token, build once on the table, card = engine', snap: function () { return { b: WH_SCEN.metrics(G).builds }; },
+      steps: [{ sel: '#gxse:not([hidden]) .gxse-go', skip: function () { return !document.querySelector('#gxse:not([hidden])'); }, after: 300 },
+        { sel: '#wht .wht-tok.wht-prim', skip: function () { return top().k !== 'keep'; }, after: 200 }, { sel: '#wht [data-act="build"]', after: 200 },
+        { sel: '#wht .wht-tile.wht-lit', after: 200 }, { sel: '#wht .wh-hex.wh-legal .wh-hit', after: 200 }, { sel: '#wht .wh-hex.wh-ghost .wh-hit', after: 300 }],
+      idle: function () { return WHP.idle() && top().seat === 0 && top().k === 'turn'; },
+      verify: function (b) { var it = WH_SCEN.goalItems(G), r = WH_SCEN.goal(G, 's01'), rows = document.querySelectorAll('#wht .wht-scard .wht-grow:not(.wht-rounds)');
+        var ok = r.m.builds > b.b && rows.length === it.length && it.every(function (x, k) { var n = Math.min(14, x.need); return rows[k].querySelectorAll('.wht-gon').length === Math.round(Math.min(x.have, x.need) * n / x.need); })
+          && document.querySelectorAll('#wht .wht-scard .wht-rp i').length === r.lim;
+        return ok || 'items ' + JSON.stringify(it) + ' rows ' + rows.length; } }],
+    mut: [{ name: 'card frozen at zero', js: 'WH_SCEN.goalItems=(function(g){return function(G){return g(G).map(function(x){x.have=0;return x})}})(WH_SCEN.goalItems)' }] });
   GXS.add({ id: 'wh-jstage', name: 'Stage end: 2 homes filled, stars, Next scenario', ask: 'Is there ONE big Next scenario button?', ls: LS, when: when,
     setup: function () {
       seed('c3', 3);

@@ -481,7 +481,8 @@ var WHT = (function () {
     var ph = narrow();
     // which part of the table the phone shows: follow the decision unless the player flipped it by hand
     var dk = (st.ai ? 'ai' : '') + '|' + G.pend.length + '|' + (t && t.k) + '|' + G.turn;
-    var want = st.ai && G.n > 1 ? 'rival' : (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k) && mine) ? 'disp' : 'zoo';
+    var deckNow = mine && P.primary && /deck|Draw|Take cards/.test(P.primary.label);
+    var want = st.ai && G.n > 1 ? 'rival' : deckNow || (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k) && mine) ? 'disp' : 'zoo';
     if (dk !== viewKey) { viewKey = dk; if (!manual || st.ai || mine) { view = ph ? want : (st.ai ? 'zoo' : view === 'rival' && mine ? 'zoo' : view); manual = false; } }
     if (!ph && view === 'disp') view = 'zoo';
     root.className = (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '');

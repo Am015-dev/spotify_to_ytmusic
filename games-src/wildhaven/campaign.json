@@ -1690,12 +1690,12 @@
     "map": "A",
     "ff": 81,
     "rival": [
-     "easy"
+     "normal"
     ],
     "rb": {
      "money": 4
     },
-    "edge": -2
+    "edge": 0
    },
    "ifs": [],
    "twist": {
@@ -2037,7 +2037,7 @@
     "map": "C",
     "money": 25,
     "rival": [
-     "easy"
+     "normal"
     ]
    },
    "ifs": [
@@ -2059,7 +2059,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Lead Juniper after 2 breaks within 24 rounds",
+    "text": "Lead Juniper by 5 points after 2 breaks within 24 rounds",
     "tests": [
      {
       "m": "breaks",
@@ -2070,7 +2070,7 @@
      {
       "m": "margin",
       "op": ">=",
-      "v": 1,
+      "v": 5,
       "label": "points ahead of Juniper"
      }
     ],

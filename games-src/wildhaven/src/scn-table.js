@@ -100,7 +100,8 @@
   GXS.add({ id: pre('rival'), name: 'Rival turn: its pieces move, no text', ask: 'Can you see what the rival did?', ls: LS, when: when,
     setup: function () { var G = base(13, true); setSlot(G, 'cards', 1); go(G); },
     checks: [{ kind: 'play', name: 'after your Cards action the rival plays on its own board and hands back the turn', snap: function () { return { n: G.log.filter(function (e) { return e.seat === 1; }).length }; },
-      steps: [{ sel: q('#wht [data-act="cards"]'), after: 300 }, { sel: q('#wht [data-deck].wht-lit'), skip: function () { return !document.querySelector('#wht [data-deck].wht-lit'); }, after: 300 }],
+      steps: [{ sel: q('#wht [data-act="cards"]'), after: 300 }, { sel: q('#wht [data-deck].wht-lit'), skip: function () { return !document.querySelector('#wht [data-deck].wht-lit'); }, after: 300 },
+        { sel: q('#wht .wht-hand .wht-card.wht-lit'), skip: function () { return !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, until: function () { return top().k !== 'drop'; }, max: 3, after: 300 }],
       idle: function () { var t = top(); return idle() && t.seat === 0 && t.k === 'turn' && G.turn >= 2; },
       verify: function (b) { return G.log.filter(function (e) { return e.seat === 1; }).length > b.n || 'rival did nothing'; } },
       { kind: 'fn', name: 'no banner or toast', fn: screen }] });
