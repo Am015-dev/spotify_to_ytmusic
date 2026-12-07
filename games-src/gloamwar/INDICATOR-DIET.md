@@ -31,4 +31,47 @@ corruption, Watch box dice, the rival's cards and dice, your hand (tap a card to
 phase's rule, star goals, "Rules for this phase".
 
 ## Acceptance
-RESULTS
+| Gate | Result |
+|---|---|
+| **Indicator audit** `tools/diet-audit.js` (12 states x phone 402x874 + PC 1366x768; every painting element classified; every touchable object really tapped on a fresh page) | **24/24 PASS**: 0 elements that are neither touchable nor board art; every touchable responds; top strip exactly 4 icons; non-board text = 1 sentence; table-edge touchables <= 8 (max 8, Watch phase) |
+| Sentence = engine phase (`tools/onegame-test.js` 1-3, full turns both sides) | Empire 111 renders, Court 104 renders: 0 mismatches; 4-10 words always; at most one pulse, on what changed (0 missed) |
+| Engine untouched | rules-test 110/110, cards-test 96/96 + 96/96, camp-test 60 chapters OK, book-test 65/65 (RULES-AUDIT rows), names-test OK |
+| Gauntlet 20 games | Empire 8 / Court 12 = 40% (band 35-85%), 0 errors |
+| Blind tester (taps the one lit thing) | c01 won turn 3, c02 finished turn 4 (lost), c05 won turn 6; 0 stuck, 0 budget/overlay breaches, 0 errors. It found two bugs, fixed: the relic target panned off the board in c01 (the camera now glides to the lit target), and an empty roll tray |
+| Monkey 1000 taps x 3 seeds | 0 errors, 0 stuck (each seed) |
+| Scenarios (Playwright, phone) | 22/22 scenario specs PASS (gw-table, gw-rival, gw-gloam rewritten: one sentence per phase, no indicators, rival turn = "Night Court is acting"); 3 visual snapshot specs need the baselines pulled at deploy |
+| Contact sheets `proof/diet1` (phone 402x874 with insets 59/34, 375x667, PC) | looked at; PC 0 flags after 16 px card text; phone 1 flag (12 px card text, at the minimum) |
+| Deploy | build-all.py --deploy was refused by a permission check in this session: everything is committed and pushed, not yet live |
+
+Audit table (final build):
+```
+pc    gw-army     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+pc    gw-battle   elements A  9 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 1 PASS
+pc    gw-card     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+pc    gw-company  elements A  8 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 0 PASS
+pc    gw-die      elements A 14 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 6 PASS
+pc    gw-event    elements A 13 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 5 PASS
+pc    gw-gloam    elements A 16 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 8 PASS
+pc    gw-rival    elements A  8 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 0 PASS
+pc    gw-scen     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+pc    gw-small    elements A 10 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 2 PASS
+pc    gw-table    elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+pc    gw-watch    elements A  9 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 1 PASS
+phone gw-army     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+phone gw-battle   elements A  9 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 1 PASS
+phone gw-card     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+phone gw-company  elements A  8 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 0 PASS
+phone gw-die      elements A 14 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 6 PASS
+phone gw-event    elements A 13 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 5 PASS
+phone gw-gloam    elements A 16 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 8 PASS
+phone gw-rival    elements A  8 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 0 PASS
+phone gw-scen     elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+phone gw-small    elements A 10 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 2 PASS
+phone gw-table    elements A 12 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 4 PASS
+phone gw-watch    elements A  9 (all respond: yes) C 0 | icons 4 | text 1 | table-edge touchables 1 PASS
+diet-audit: 24/24 PASS (0 elements that are neither touchable nor board art)
+```
+
+## Casual reviews
+REVIEWS
+

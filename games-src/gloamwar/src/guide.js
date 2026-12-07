@@ -4,11 +4,11 @@
    COACH.get() -> { m, el(), text } or null. Tested by tools/coach-test.js (the target always matches a legal move). */
 var COACH = { on: true, cache: null, bub: null, ringT: null, focused: null };
 try { COACH.on = JSON.parse(localStorage.getItem('gw-coach') || 'true') !== false; } catch (e) { }
-COACH.active = function () { return !!(G && !G.win && G.turn <= 2 && !document.body.classList.contains('scr-on') && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
+COACH.active = function () { return !!(G && !G.win && (G.turn <= 2 || (window.ADV && ADV.asked)) && !document.body.classList.contains('scr-on') && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
 COACH.best = function () {
   var key = G.rs + '|' + G.turn + '|' + G.phase + '|' + JSON.stringify(G.used) + '|' + JSON.stringify(G.pend) + '|' + G.log.length;
   if (COACH.cache && COACH.cache.k === key) return COACH.cache.m;
-  var s = AI.s, m = null; try { m = AI.move(G, 'hard'); } catch (e) { } AI.s = s;   // never disturb the rival's own random stream
+  var s = AI.s, m = null; try { m = AI.move(G, G.turn <= 2 ? 'hard' : 'normal'); } catch (e) { } AI.s = s;   // after the 2-turn demo the advisor (asked only) is a fair adviser, not the best player   // never disturb the rival's own random stream
   COACH.cache = { k: key, m: m }; return m;
 };
 var $q = function (s) { return document.querySelector(s); };

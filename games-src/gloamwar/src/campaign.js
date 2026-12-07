@@ -72,11 +72,25 @@ var CAMPX = (function () {
     if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
     if (s.noend) return false;   // the arc sim records trajectories past the goal
     if (s.paths && typeof ARC !== 'undefined') { var r = ARC.check(G, s.side, X.met, X.isHold); if (r.win === true) { s.won = r.p.s; return end(G, s.side, 'scn'); } if (r.win === false) return end(G, other(s.side), 'scnlost'); return false; }
+    if (s.surge && G.turn % s.surge === 0) X.surge(G);   // optional chapter rule (off in the base game): the rival's reinforcements keep coming
     var me = s.side, ok = X.met(G, s.goal, me);
     if (X.isHold(s.goal)) { if (!ok) return end(G, other(me), 'scnlost'); if (G.turn >= s.lim) return end(G, me, 'scn'); return false; }
     if (ok) return end(G, me, 'scn');
     if (G.turn >= s.lim) return end(G, other(me), 'scnlost');
     return false;
+  };
+  // ---- surge (optional chapter rule, campaign.json setup.surge = k): at the end of every k-th turn the rival raises one regular, from its own
+  // reserves, in its city or stronghold nearest the chapter's goal (or the Relic); a nation at war only. The log says where.
+  X.surge = function (G) {
+    var s = G.scn, o = other(s.side), g = s.goal, aim = g.rids ? g.rids[0] : g.rid || G.F.loc, best = null, bd = 1e9;
+    REGIONS.forEach(function (r) {
+      if ((r.set !== 'strong' && r.set !== 'city') || controller(G, r.id) !== o || armyAt(G, r.id, s.side) || !REG[aim]) return;
+      var d = dist(r.id, 99)[aim]; if (d == null) return; if (d < bd) { bd = d; best = r.id; }
+    });
+    if (!best) return;
+    var n = NAT_ORDER.filter(function (k) { return natSide(k) === o && atWar(G, k) && G.R[k][0] > 0 && (REG[best].nat === k || !REG[best].nat || natSide(REG[best].nat) !== o); })[0] || NAT_ORDER.filter(function (k) { return natSide(k) === o && atWar(G, k) && G.R[k][0] > 0; })[0];
+    if (!n || room(G, best) < 1) return;
+    put(G, best, n, 1, 0, 0); log(G, o, 'Reinforcements reach ' + rn(best), 'muster');
   };
   // ---- deal: ops are JSON arrays applied to a fresh game (units move between the board and the reserves, so counts stay true)
   function take(G, n, i, k) { var m = Math.min(k, G.R[n][i]); G.R[n][i] -= m; return m; }
@@ -126,7 +140,7 @@ var CAMPX = (function () {
     if (up.cards) X.op(G, ['cards', side, up.cards]);
     if (up.lamp && side === 'D') X.op(G, ['lamps', 'D', up.lamp]);
     if (up.rank) { if (side === 'D') { if (G.F.road < 0) G.F.prog += 1; if (up.rank > 1) G.F.taint = Math.max(0, G.F.taint - 1); } else X.op(G, ['put', 'blackgate', 'pt', 0, 0, up.rank]); }
-    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, calm: !!c.setup.calm, feat: feats || [], u0: sideUnits(G, side),
+    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, surge: c.setup.surge || 0, calm: !!c.setup.calm, feat: feats || [], u0: sideUnits(G, side),
       cam: sg.cam || (sg.lan || null), marks: sg.mark ? [{ region: sg.mark.region, kind: sg.mark.kind, label: sg.mark.label }] : [] };
     if (typeof ARC !== 'undefined') ARC.deal(G, c);   // fronts, the event card and the three paths (arc.js)
     // a nation's step count may sit at 1 only if it is awake, or the track would stall; wake those
