@@ -104,6 +104,7 @@ const SIG = () => { const d = window.GX && GX.open; return (document.body.innerH
   };
   let nTouch = 0, nDead = 0;
   for (const n of names) {
+    if (process.env.ONLY && n !== process.env.ONLY) continue;
     const st = states[n];
     if (n === 'ai') { // a rival move waiting for Continue: give the turn away first
       await load(states.turn); await pg.evaluate(() => { const L = WH.legal(WHP.game()); const m = L.find(x => x.t === 'xtok') || L.find(x => x.t === 'act'); WHP.act(m); });
@@ -129,9 +130,9 @@ const SIG = () => { const d = window.GX && GX.open; return (document.body.innerH
       await pg.waitForTimeout(220);
       const s1 = await pg.evaluate(`(${SIG})()`); nTouch++;
       if (s0 === s1 && n !== 'ai') {   // once more after the table settles (pieces slide in after a reload)
-        await load(st); await pg.waitForTimeout(600); const r0 = await pg.evaluate(`(${SIG})()`);
+        await load(st); await pg.waitForTimeout(600); const A2 = await pg.evaluate(`(${AUDIT})()`), t2 = A2.touch.find(z => z.name === t.name) || t; t.x = t2.x; t.y = t2.y; const r0 = await pg.evaluate(`(${SIG})()`);   // re-find the piece: the board re-measures after a reload
         if (pc) await pg.mouse.click(t.x, t.y); else await pg.touchscreen.tap(t.x, t.y); await pg.waitForTimeout(300);
-        if (r0 === await pg.evaluate(`(${SIG})()`)) { dead.push(t.name); nDead++; }
+        if (r0 === await pg.evaluate(`(${SIG})()`)) { dead.push(t.name); nDead++; if (process.env.DBG) console.log('DEAD', t.name, t.x, t.y, await pg.evaluate(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? (h.tagName + '.' + (h.className.baseVal || h.className) + ' trk:' + !!(h.closest && h.closest('[data-trk]'))) : 'none'; }, [t.x, t.y])); }
       } else if (s0 === s1) { dead.push(t.name); nDead++; }
       if (n === 'ai') { await pg.evaluate(() => { try { GX.close(); } catch (e) { } }); await pg.waitForTimeout(80); if (!(await pg.evaluate(() => WHP.state().ai))) break; }
       else await load(st);
