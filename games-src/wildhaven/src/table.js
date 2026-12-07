@@ -59,6 +59,29 @@ var WHT = (function () {
     return t;
   }
 
+  // ------------------------------------------------------------------ the zoo is the hero: each resident's painting fills its enclosure
+  function cen(r, c) { return [20 + c * 40 + (r & 1 ? 20 : 0), 23 + r * 34.5]; }
+  function hexPts(cx, cy) { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + 23 * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + 23 * Math.sin(a)).toFixed(1)); } return p.join(' '); }
+  function pens(host, G, seat) {
+    var svg = host.querySelector('svg.wh-mapsvg'); if (!svg) return;
+    var p = G.pl[seat], defs = svg.querySelector('defs') || svg.insertBefore(sv('defs', {}), svg.firstChild);
+    p.bld.forEach(function (b, bi) {
+      var an = b.an || []; if (!an.length || b.blocked) return;
+      var u = window.WHART && WHART.card(an[0]); if (!u) return;
+      var id = 'whtpen' + seat + '-' + bi, cp = sv('clipPath', { id: id }), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      b.cells.forEach(function (k) { var rc = k.split(',').map(Number), c = cen(rc[0], rc[1]); cp.appendChild(sv('polygon', { points: hexPts(c[0], c[1]) })); x0 = Math.min(x0, c[0] - 20); x1 = Math.max(x1, c[0] + 20); y0 = Math.min(y0, c[1] - 23); y1 = Math.max(y1, c[1] + 23); });
+      defs.appendChild(cp);
+      var g = svg.querySelector('.wh-bld[data-bld="' + bi + '"]'); if (!g) return;
+      var toks = g.querySelectorAll('.wh-animal'); if (toks[0]) toks[0].style.display = 'none';
+      var pen = sv('g', { class: 'wh-animal wht-pen', 'data-an': an[0], 'clip-path': 'url(#' + id + ')' });
+      pen.appendChild(sv('image', { href: u, x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'xMidYMid slice' }));
+      pen.appendChild(sv('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: 'none', stroke: 'rgba(60,40,15,.55)', 'stroke-width': 6 }));
+      g.insertBefore(pen, g.firstChild);
+      b.cells.forEach(function (k) { var rc = k.split(',').map(Number), c = cen(rc[0], rc[1]); g.appendChild(sv('polygon', { points: hexPts(c[0], c[1]), fill: 'none', stroke: '#6b4a22', 'stroke-width': 1.6, 'stroke-dasharray': '5 2', 'pointer-events': 'none' })); });
+      [].slice.call(toks, 1).forEach(function (t) { g.appendChild(t); });   // more residents: their round tokens stand in front
+    });
+  }
+
   // ------------------------------------------------------------------ the appeal track printed around the board edge
   function ring(wrap, G) {
     var old = wrap.querySelector('.wht-ring'); if (old) old.remove();
@@ -325,6 +348,7 @@ var WHT = (function () {
     var s = 1, H = WHP.seat(); if (s === H) s = 0;
     var st = WHP.state(), ai = st.ai, b = el('div', 'wht-rboard');
     b.appendChild(WHR.map(G, s, { changed: ai ? P.changed : [] }));
+    pens(b, G, s);
     var acts = el('div', 'wht-racts'); drawActs(G, P, s, false, acts);
     var seat = el('div', 'wht-rseat'); drawSeat(G, s, seat, true);
     r.appendChild(seat); r.appendChild(b); r.appendChild(acts);
@@ -469,6 +493,7 @@ var WHT = (function () {
     }
     var vb = R.board.querySelector('svg').getAttribute('viewBox').split(' ').map(Number), rc = ph ? 17 : 22;
     R.boardwrap.style.setProperty('--ar', (vb[2] + 2 * rc) + ' / ' + (vb[3] + 2 * rc));
+    pens(R.board, G, H);
     try { if (window.WHZ) WHZ.decorate(G); } catch (e) { }
     trayFill(G, P, mine);
     drawActs(G, P, H, mine, R.acts); drawHand(G, P, mine); drawDisp(G, P, mine); drawBreak(G); drawSeat(G, H, R.seat); drawScn(G); drawRival(G, P);

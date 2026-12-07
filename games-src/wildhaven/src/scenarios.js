@@ -16,7 +16,7 @@ var WH_SCEN = (function () {
   var D = WH.DATA;
   var KINDS = ['animals', 'build', 'cards', 'assoc', 'sponsors'];
   var CATS = ['bird', 'herb', 'pred', 'prim', 'rept', 'bear', 'pet'], CONTS = ['afr', 'ame', 'asi', 'aus', 'eur'];
-  var END = { won: 1, margin: 1 };   // metrics only judged when the game is over
+  var END = { won: 1 };   // metrics only judged when the game is over (a lead over the rival counts the moment the other goals are met)
   var FEAT_KIND = { animals: 'animals', build: 'build', cards: 'cards', assoc: 'assoc', sponsors: 'sponsors' };
   var LBL = { enc: 'enclosures', builds: 'buildings', animals: 'animals', occ: 'homes with animals', appeal: 'appeal', cons: 'conservation', supports: 'projects supported',
     sponsors: 'sponsors', partners: 'partner zoos', unis: 'universities', rep: 'reputation', kinds: 'kinds', conts: 'continents', small: 'small animals', large: 'large animals',

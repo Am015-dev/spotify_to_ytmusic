@@ -1,6 +1,6 @@
 /* Wildhaven tabletop (src/table.js): the board game on a wooden table. Loaded last. */
 body.wh-table .gx-main, body.wh-table .gx-reopen, body.wh-table #wh-banner, body.wh-table #wh-pop, body.wh-table #wh-coach,
-body.wh-table #wh-toast, body.wh-table #wh-beat, body.wh-table #wh-break, body.wh-table .wh-wordtip, body.wh-table #wh-gstrip,
+body.wh-table #wh-toast, body.wh-table #wh-beat, body.wh-table #wh-cheer, body.wh-table #wh-finale, body.wh-table #wh-break, body.wh-table .wh-wordtip, body.wh-table #wh-gstrip,
 body.wh-table .gxt-strip, body.wh-table .gxt-bubble, body.wh-table .gxt-ring, body.wh-table .wh-lstrip, body.wh-table .wh-lban,
 body.wh-table .gx-bar h1, body.wh-table #barstat, body.wh-table #wh-lgoal, body.wh-table #glossbtn { display: none !important; }
 body.wh-table .gx-bar .gx-ibtn > span { display: none; }
