@@ -513,7 +513,7 @@ var WHT = (function () {
       if (a === 'assoc') return 'Pick Association: send a helper for rewards';
       return 'Pick an action card to play';
     }
-    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd) + ' of them') : 'Too many cards: tap one twice to discard'; }
+    if (/^(drop|handLimit)$/.test(k)) { var nd = k === 'drop' ? (t.n || 1) : Math.max(1, p.hand.length - p.handLimit); return nd > 1 ? fit('Too many cards: discard ' + numw(nd)) : 'Discard one card: tap it twice'; }
     if (P.step === 2 && P.ghost && P.ghost.length && P.primary) return 'Tap the lit spot again to build';
     if (k === 'build' || k === 'freeBuild') {
       if (!U.bld) return 'Pick a pen: bigger pens hold bigger animals';

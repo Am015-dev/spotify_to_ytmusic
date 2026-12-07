@@ -352,3 +352,4 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-ph.wht-trayhand .wht-hand { --cw: 68px; --ch: 90px; padding-top: 6px; }
 #wht.wht-ph.wht-trayhand .wht-tray { gap: 3px; padding-bottom: 2px; }
 #wht.wht-ph.wht-trayhand .wht-tok { min-height: 42px; min-width: 52px; padding: 3px 6px; }
+.wht-ph .wht-hand { --ch: 92px; --cw: 70px; }
