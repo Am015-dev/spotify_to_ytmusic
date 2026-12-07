@@ -732,7 +732,7 @@ var WHT = (function () {
     root.classList.toggle('wht-trayhand', !R.tray.hidden && handNeeded);
     root.classList.toggle('wht-handon', handNeeded);
     root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
-    root.classList.toggle('wht-mkton', !!mkt);
+    root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
     // the maps last: they size themselves to their box

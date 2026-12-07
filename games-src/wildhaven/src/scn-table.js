@@ -37,7 +37,7 @@
   // ---- the table itself
   GXS.add({ id: pre('board'), name: 'Table: your zoo board', ask: 'Does it look like a board game on a table?', ls: LS, when: when,
     setup: function () { go(base(5, true)); },
-    checks: [{ kind: 'visible', sel: '#wht .wht-boardwrap', name: 'zoo board' }, { kind: 'visible', sel: '#wht .wht-st-appeal .wht-stlab', name: 'printed appeal track' }, { kind: 'visible', sel: '#wht .wht-seatmark', name: 'turn mat seat marker' },
+    checks: [{ kind: 'visible', sel: '#wht .wht-boardwrap', name: 'zoo board' }, { kind: 'visible', sel: '#wht .wht-boardwrap .wht-st-appeal .wht-stlab', name: 'printed appeal track' }, { kind: 'visible', sel: '#wht .wht-seatmark', name: 'turn mat seat marker' },
       { kind: 'visible', sel: '#wht [data-act="animals"]', name: 'action card' },
       { kind: 'fn', name: 'only 4 icons + 1 line', fn: screen },
       { kind: 'fn', name: '5 printed slots', fn: function () { return document.querySelectorAll('#wht .wht-acts .wht-slot').length === 5 || 'slots ' + document.querySelectorAll('#wht .wht-acts .wht-slot').length; } },

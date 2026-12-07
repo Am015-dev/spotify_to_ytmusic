@@ -257,7 +257,7 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 #wht.wht-ph.wht-actson .wht-acts { display: flex; }
 #wht.wht-ph.wht-handon .wht-hand { display: flex; }
 #wht.wht-ph.wht-actson.wht-handon .wht-acts { display: none; }
-#wht.wht-ph.wht-actson.wht-trayon .wht-acts { display: none; }
+#wht.wht-ph.wht-actson.wht-trayon:not(.wht-turnk) .wht-acts { display: none; }
 .wht-ph.wht-v-disp .wht-center { display: none; }
 .wht-ph.wht-v-disp .wht-top { display: grid; grid-row: 1; align-self: stretch; align-content: start; overflow: auto; --ch: 150px; }
 .wht-ph.wht-v-disp .wht-disp .wht-cname { font-size: 14px; }
