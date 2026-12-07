@@ -176,12 +176,20 @@ var WHP = (function () {
       if (opts.journey && window.WHJ && WHJ.locked) lk = WHJ.locked();
       var open = actsM.filter(function (m) { return lk.indexOf(m.a) < 0; });
       if (open.length) { P.locked = lk; actsM.forEach(function (m) { if (lk.indexOf(m.a) >= 0) use(m); }); actsM = open; }
+      var xtm = by(function (m) { return m.t === 'xtok'; }); xtm.forEach(use);
+      if (U.xpick && xtm.length) {   // X-token turn: take 1 X-token, the card you tap moves to slot 1, turn ends
+        xtm.forEach(function (m) { P.acts[m.a] = 1; }); P.xpick = true; U.act = null;
+        P.prompt = 'Tap the card to move to slot 1';
+        P.alt.push({ label: 'Cancel the X-token turn', fn: function () { U.xpick = false; sfx('tap'); render(); } });
+        return P;
+      }
+      U.xpick = false;
       actsM.forEach(function (m) { use(m); P.acts[m.a] = 1; });
-      by(function (m) { return m.t === 'xtok'; }).forEach(use);
+      if (xtm.length && !U.act) P.alt.push({ label: 'Take an X-token instead', fn: function () { U.xpick = true; sfx('select'); render(); } });
       P.step = U.act ? 2 : 0;
       if (U.act && !P.acts[U.act]) U.act = null;
       if (!U.act) { P.prompt = 'Pick an action card'; P.sub = 'Each card shows its best move right now.';
-        if (window.WHD && !isAI(t.seat)) { P.apv = WHD.actPreview(G); if (P.apv && P.apv.best) { if (U.why) P.sub = 'Advisor: ' + WHR.actName(P.apv.best) + '. ' + P.apv.why; else P.alt.push({ label: 'Advisor: why that one?', fn: function () { U.why = 1; sfx('tap'); render(); } }); } } }
+        if (false && window.WHD && !isAI(t.seat)) { P.apv = WHD.actPreview(G); if (P.apv && P.apv.best) { if (U.why) P.sub = 'Advisor: ' + WHR.actName(P.apv.best) + '. ' + P.apv.why; else P.alt.push({ label: 'Advisor: why that one?', fn: function () { U.why = 1; sfx('tap'); render(); } }); } } }
       else {
         var mine = actsM.filter(function (m) { return m.a === U.act; }), xs = mine.map(function (m) { return m.x || 0; }), maxX = Math.max.apply(null, xs), minX = Math.min.apply(null, xs);
         U.x = Math.max(minX, Math.min(U.x || 0, maxX));
@@ -192,7 +200,7 @@ var WHP = (function () {
         if (minX > 0) P.sub += ' (needs ' + minX + ' X-token' + (minX > 1 ? 's' : '') + ')';
         P.primary = { label: 'Use ' + WHR.actName(U.act) + ' (' + n + ')', fn: function () { act(mv); } };
         var xt = L.filter(function (m) { return m.t === 'xtok' && m.a === U.act; })[0];
-        if (xt) P.alt.push({ label: 'Skip: +1 X-token', fn: function () { act(xt); } });
+        if (xt) P.alt.push({ label: 'Take an X-token instead', fn: function () { act(xt); } });
       }
     } else if (k === 'animals') {
       var am = by(function (m) { return m.t === 'animal'; }); am.forEach(use);
@@ -828,6 +836,7 @@ var WHP = (function () {
     var x = t.closest('.wh-hex'); if (x && !t.closest('.wh-oppwin')) { var hf = P.hex[x.getAttribute('data-cell')]; if (hf) hf(); else if (Object.keys(P.hex).length) nudge(); return; }
   }
   function tapAct(k) {
+    if (U.xpick) { var xm = WH.legal(G).filter(function (m) { return m.t === 'xtok' && m.a === k; })[0]; U.xpick = false; if (xm) act(xm); else render(); return; }
     if (U.act === k) { if (narrow()) { U.act = null; sfx('select'); render(); } return; }
     var L = WH.legal(G).filter(function (m) { return m.t === 'act' && m.a === k; });
     var xs = L.map(function (m) { return m.x || 0; }), minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);

@@ -1537,23 +1537,23 @@
    },
    "setup": {
     "map": "B",
-    "money": 25
+    "money": 30
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
+    "text": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 14
+      "v": 12
      },
      {
       "m": "kinds",
       "op": ">=",
-      "v": 3,
+      "v": 2,
       "label": "different kinds"
      }
     ],
@@ -1562,9 +1562,9 @@
    "hints": true,
    "stars": [
     {
-     "text": "Reach 14 appeal with 3 kinds of animal",
-     "want": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
-     "how": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
+     "text": "Reach 12 appeal with 2 kinds of animal",
+     "want": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
+     "how": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
      "test": {
       "m": "won",
       "op": ">=",
