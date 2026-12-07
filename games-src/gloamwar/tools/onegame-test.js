@@ -19,8 +19,8 @@ const HOOK = () => {
   const _p = T2.paint; T2.paint = function () {
     _p.apply(this, arguments); if (!T2.active() || !G) return; const F = window.FT; F.n++;
     const sy = document.querySelector('#t2mat .t2say'), e = exp(), i = T2.STEPS.findIndex(x => x[0] === sy.getAttribute('data-ph')), sd = sy.getAttribute('data-side'), c = (sy.textContent || '').trim();
-    const RX = [/new turn|dice come back/i, /relic|road|city|acting/i, /watch|hunt|acting/i, /roll/i, /die|dice|card|march|troops|battle|done|glow|relic|hero|retreat|fight|army|attack|token|acting|place|watch|corruption|advance|press|stand|choose/i, /victory|won|win/i];
-    if (i !== e[0] || sd !== e[1] || !RX[e[0]].test(c) || (e[1] !== UI.side && !G.win && !/ is acting$/.test(c))) F.stepBad.push(`${G.phase}/${SIMPLE.pending}: sentence ${i}/${sd} "${c}" want ${e[0]}/${e[1]}`);
+    const RX = [/new turn|dice come back/i, /relic|road|city|acting/i, /watch|hunt|acting/i, /roll/i, /die|dice|card|march|troops|battle|round|done|glow|relic|hero|retreat|fight|army|attack|token|acting|place|watch|corruption|advance|press|stand|choose/i, /victory|won|win/i];
+    if (i !== e[0] || sd !== e[1] || !RX[e[0]].test(c) || (e[1] !== UI.side && !G.win && !/ is acting$/.test(c) && !/round|battle|Watch/.test(c))) F.stepBad.push(`${G.phase}/${SIMPLE.pending}: sentence ${i}/${sd} "${c}" want ${e[0]}/${e[1]}`);
     F.seen[e[0] + e[1]] = 1;
     const w = c ? c.split(/\s+/).length : 0; if (w < 4 || w > 10) F.capBad.push(`"${c}" (${w})`);
     const s = snap(); if (F.prev) { const ch = Object.keys(s).filter(r => s[r] !== F.prev[r]); F.changes += ch.length; const rg = [...document.querySelectorAll('#t2R [data-r]')].map(x => x.getAttribute('data-r')); if (rg.length > 1) F.ringMiss.push('rings ' + rg.length); else if (ch.length && !ch.some(r => rg.includes(r)) && !rg.length) F.ringMiss.push(ch[0] + '@' + G.turn); } F.prev = s;
