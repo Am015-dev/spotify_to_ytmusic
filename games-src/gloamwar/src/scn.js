@@ -20,16 +20,18 @@
   // the tabletop (tab2.js, TABLETOP2-CHECK.md): every id builds ONE table state; checks read the table objects, not text panels
   var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); };
   var pulses = function () { return shown('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse').length + document.querySelectorAll('#t2L path.pulse').length; };
-  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return ic <= 4 && w >= 1 && w <= 12 || 'icons ' + ic + ' words ' + w; };
+  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return ic === 4 && w >= 4 && w <= 10 || 'icons ' + ic + ' words ' + w; };
   var onePulse = { kind: 'fn', name: 'one thing pulses', fn: function () { var n = pulses(); return n === 1 || 'pulses ' + n; } };
-  var budgetC = { kind: 'fn', name: '4 icons + 1 short line', fn: budget };
+  var budgetC = { kind: 'fn', name: '4 icons + 1 sentence (4-10 words)', fn: budget };
+  var sayPh = function (k) { return { kind: 'fn', name: 'the one sentence names the ' + k + ' phase', fn: function () { var s = document.querySelector('#t2mat .t2say'); return s && s.getAttribute('data-ph') === k && s.getAttribute('data-ph') === T2.STEPS[T2.phase().i][0] || 'sentence phase ' + (s && s.getAttribute('data-ph')); } }; };
+  var noInd = { kind: 'fn', name: 'no counters, pills, phase strip or seat token', fn: function () { return !shown('.t2pl, .t2seat, .t2steps, .t2st, #t2edge .t2ed, .t2rcp, #t2tray .dw, .bhd, .bneed').length || 'indicator visible'; } };
   function actNow() { SIMPLE.pending = null; UI.hold = false; T2.sel = -1; T2.from = null; SIMPLE.cur = SIMPLE.decide(); render(); }
   function liftUse(a) { var me = UI.side, m = validMoves(G).filter(function (x) { return x.t === 'die' && x.a === a && !x.as; })[0]; if (m) { T2.sel = m.i; render(); return m.i; } return -1; }
   function liftFace(f) { var me = UI.side, i = G.dice[me].findIndex(function (x, k) { return x === f && !G.used[me][k]; }); if (i >= 0) { T2.sel = i; render(); } return i; }
   GXS.add({ id: 'gw-table', name: 'The table', ask: 'Does it look like a board game on a table: board, tracks, dice tray, cards?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); return wait(400); },
-    checks: [{ kind: 'visible', sel: '#t2road .pawn', name: 'relic on the Furnace Road' }, { kind: 'visible', sel: '#t2corr', name: 'corruption track' }, { kind: 'fn', name: 'turn mat disc on the current step', fn: function () { var d = shown('#t2mat .t2disc'), st = document.querySelector('#t2mat .t2steps'); return d.length === 1 && st && getComputedStyle(d[0]).getPropertyValue('--i').trim() === st.getAttribute('data-step') || 'no disc'; } }, { kind: 'visible', sel: '#t2tray .t2d', name: 'a die in the tray' },
-      { kind: 'visible', sel: '#t2tray .t2card', name: 'a card in the hand' }, { kind: 'visible', sel: '#t2goal', name: 'goal track (scenario card)' }, budgetC, onePulse,
+    checks: [{ kind: 'visible', sel: '#t2road .pawn', name: 'relic on the Furnace Road' }, { kind: 'visible', sel: '#t2corr', name: 'corruption track' }, sayPh('act'), { kind: 'visible', sel: '#t2tray .t2d', name: 'a die in the tray' },
+      noInd, { kind: 'visible', sel: '#t2goal', name: 'goal track printed on the border' }, budgetC, onePulse,
       { kind: 'fn', name: 'no turn rail, dock or banner', fn: function () { return !shown('#srail li, #sdock .sbtn, #pbeat.on, #toast.on').length || 'old chrome visible'; } },
       { kind: 'play', name: 'tapping the pulsing die lifts it', snap: function () { return T2.sel; }, steps: [{ sel: '#t2tray .t2d.pulse' }], idle: function () { return true; }, verify: function (b, a) { return a >= 0 && b < 0 || 'die not lifted ' + a; } }] });
   GXS.add({ id: 'gw-die', name: 'A die lifted', ask: 'With the Legion die lifted, do your armies glow?', seed: 6, when: booted,
@@ -63,7 +65,7 @@
       { kind: 'tap', sel: '#t2zoom .zx', name: 'close it', state: function () { return !!document.getElementById('t2zoom'); }, expect: function (b, a) { return b === true && a === false || 'zoom did not close'; } }] });
   GXS.add({ id: 'gw-rival', name: 'Rival seat', ask: 'Is it clear the rival acts (seat token), with nothing to tap?', seed: 5, when: booted,
     setup: function () { chapterAct('c09', 5); var k = 0; while (!G.win && !(G.phase === 'act' && sideToAct(G) === 'G') && k++ < 300) { performMove(G, AI.move(G, 'normal')); G.ev = []; } SIMPLE.pending = null; SIMPLE.cur = null; UI.hold = true; render(); return wait(300); },
-    checks: [{ kind: 'visible', sel: '#t2seat.g', name: 'rival seat token' }, { kind: 'fn', name: 'nothing pulses, the mat shows the rival', fn: function () { var say = (document.querySelector('.t2say') || {}).textContent || '', st = document.querySelector('#t2mat .t2steps'); return pulses() === 0 && !!say.trim() && st && st.getAttribute('data-side') === 'G' || 'pulses ' + pulses() + ' line ' + say; } }, budgetC] });
+    checks: [{ kind: 'fn', name: 'nothing pulses, nothing at the table edge, one sentence: Night Court is acting', fn: function () { var s = document.querySelector('#t2mat .t2say'), say = s ? s.textContent.trim() : ''; return pulses() === 0 && say === 'Night Court is acting' && s.getAttribute('data-side') === 'G' && !shown('#t2tray .t2d, #t2tray .t2done').length || 'pulses ' + pulses() + ' line ' + say; } }, noInd, budgetC] });
   GXS.add({ id: 'gw-small', name: 'Smaller table', ask: 'Chapter 2: is the rest of the map folded away, two dice faces in play?', seed: 4, when: booted,
     setup: function () { chapterAct('c02', 4); actNow(); return wait(400); },
     checks: [{ kind: 'fn', name: 'out-of-play regions veiled', fn: function () { var n = document.querySelectorAll('#t2L .t2veil').length; return n >= 20 && n < 104 || 'veils ' + n; } },
@@ -71,7 +73,7 @@
   GXS.add({ id: 'gw-gloam', name: 'Play the Night Court', ask: 'As the Night Court, can you send dice to the Watch box?', seed: 6, when: booted,
     setup: function () { begin({ side: 'G', seed: 6, simple: true }); var k = 0; while (G.phase !== 'hunt' && k++ < 20) performMove(G, AI.move(G, 'normal')); G.ev = []; SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; UI.hold = false; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#t2tray .t2hd', name: 'Watch dice in the tray' }, { kind: 'visible', sel: '#t2wbox.tgt', name: 'Watch box glows' },
-      { kind: 'fn', name: 'mat on Watch', fn: function () { var st = document.querySelector('#t2mat .t2steps'); return st && st.getAttribute('data-step') === '2' || 'step ' + (st && st.getAttribute('data-step')); } },
+      sayPh('hunt'),
       { kind: 'play', name: 'hunt dice sent', snap: function () { return G.phase; }, steps: [{ sel: '#t2tray .t2hd' }, { sel: '#t2cup' }], idle: function () { return true; }, verify: function (b, a) { return b === 'hunt' && a !== 'hunt' || 'phase ' + a; } }] });
   GXS.add({ id: 'gw-book', name: 'Rulebook page from the mat', ask: 'Does the page match the phase on the mat, with a picture of the table?', seed: 6, when: booted,
     setup: function () { GXS.boardOpen(); return wait(300).then(function () { document.getElementById('t2say').click(); return wait(300); }); },

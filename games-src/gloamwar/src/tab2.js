@@ -673,7 +673,7 @@ T2.battle = function () {
   var toks = tg && tg.btok && tg.btok.length && B ? '<div class="btoks">' + tg.btok.map(function (o, k) { return '<span class="t2tok' + (T2.bestTarget === 'btok' + o.m.t ? ' pulse' : '') + '" data-bt="' + k + '" role="button" tabindex="0">' + ico(o.ico, '#2a1a05', 18) + '<b>' + o.w + '</b></span>'; }).join('') + '</div>' : '';
   var live = (tg && (tg.bdice)) ? ' tgt' + (T2.bestTarget === 'bdice' ? ' pulse' : '') : '';
   el.className = 'on' + (T2.bkey !== key && last && T2.fx() ? ' fresh' : '');
-  el.innerHTML = '<div class="btray' + live + '" id="t2bdice" role="button" tabindex="0" aria-label="Battle dice at ' + T2.esc(rn(to)) + '"><p class="bhd">Battle at ' + T2.esc(rn(to)) + ': each die hits on its mark</p>' + dd + '</div>' + toks;
+  el.innerHTML = '<div class="btray' + live + '" id="t2bdice" role="button" tabindex="0" aria-label="Battle dice at ' + T2.esc(rn(to)) + '">' + dd + '</div>' + toks;
   if (T2.bkey !== key && last) { T2.sfx('rattle'); T2.bkey = key; }
   T2.place(el, to);
 };

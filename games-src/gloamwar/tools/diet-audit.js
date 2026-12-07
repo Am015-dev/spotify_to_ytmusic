@@ -9,7 +9,7 @@
 // touchable objects at the table edge (not counting the 4 icons, the sentence and the board's own glows) are <= 8.
 const path = require('path'), { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } })();
 const BASE = process.argv.find(a => /^(file|http)/.test(a)) || 'file://' + path.join(__dirname, '..', 'gloamwar.html');
-const STATES = ['gw-table', 'gw-die', 'gw-army', 'gw-battle', 'gw-watch', 'gw-rival', 'gw-small', 'gw-gloam', 'gw-company', 'gw-event', 'gw-card', 'gw-scen'];
+const STATES = process.env.ONLY ? process.env.ONLY.split(',') : ['gw-table', 'gw-die', 'gw-army', 'gw-battle', 'gw-watch', 'gw-rival', 'gw-small', 'gw-gloam', 'gw-company', 'gw-event', 'gw-card', 'gw-scen'];
 const SIZES = [{ n: 'phone', w: 402, h: 874 }, { n: 'pc', w: 1366, h: 768 }];
 const TOUCH = 'button,[role=button],[data-i],[data-c],[data-lamp],[data-lf],[data-wn],[data-bt],[data-d]';
 const SCAN = (TOUCH) => {
@@ -32,7 +32,7 @@ const SCAN = (TOUCH) => {
   let k = 0; for (const t of gs.keys()) { const q = t.getBoundingClientRect(); t.setAttribute('data-aud', String(k++)); out.groups.push({ k: k - 1, x: q.left + q.width / 2, y: q.top + q.height / 2, name: (t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className).split(' ')[0]) + (t.getAttribute('aria-label') ? ' (' + t.getAttribute('aria-label').slice(0, 26) + ')' : ''), top: !!t.closest('#t2top'), say: t.id === 't2say', art: !!t.closest('[data-art=track]') }); }
   out.icons = [...document.querySelectorAll('#t2top button')].filter(vis).length;
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; (n = tw.nextNode());) { const tx = n.textContent.trim(), e = n.parentElement; if (!tx || !e || skip(e) || win(e) || !vis(e) || e.closest('#map,.t2card,.t2done,[data-art=track]')) continue; out.text.push(tx.slice(0, 50)); }
+  for (let n; (n = tw.nextNode());) { const tx = n.textContent.trim(), e = n.parentElement; if (!tx || !e || skip(e) || win(e) || !vis(e) || e.closest('#map,.t2card,.t2done,.t2tok,[data-art=track]')) continue; out.text.push(tx.slice(0, 50)); }
   out.tray = out.groups.filter(g => !g.top && !g.say && !g.art).length;
   return out;
 };
@@ -56,7 +56,7 @@ const SIG = () => JSON.stringify([G && G.log.length, G && G.phase, G && G.turn, 
     }
     const tooMuchText = s.text.length > 1, ok = !s.bad.length && !dead.length && s.icons === 4 && !tooMuchText && s.tray <= 8 && !errs.length;
     if (!ok) fails++;
-    rows.push({ id: sz.n + ' ' + id, line: `${sz.n.padEnd(5)} ${id.padEnd(11)} elements A ${String(s.groups.length).padStart(2)} (all respond: ${dead.length ? 'NO' : 'yes'}) C ${s.bad.length} | icons ${s.icons} | text ${s.text.length} | table-edge touchables ${s.tray} ${ok ? 'PASS' : 'FAIL ' + JSON.stringify({ C: s.bad.slice(0, 6), dead, text: s.text, errs: errs.slice(0, 2) })}` });
+    const L = `${sz.n.padEnd(5)} ${id.padEnd(11)} elements A ${String(s.groups.length).padStart(2)} (all respond: ${dead.length ? 'NO' : 'yes'}) C ${s.bad.length} | icons ${s.icons} | text ${s.text.length} | table-edge touchables ${s.tray} ${ok ? 'PASS' : 'FAIL ' + JSON.stringify({ C: s.bad.slice(0, 6), dead, text: s.text, errs: errs.slice(0, 2) })}`; console.error(L); rows.push({ id: sz.n + ' ' + id, line: L });
   };
   const jobs = []; for (const sz of SIZES) for (const id of STATES) jobs.push([sz, id]);
   const N = 4; await Promise.all(Array.from({ length: N }, async () => { while (jobs.length) { const [sz, id] = jobs.shift(); await job(sz, id); } }));
