@@ -386,7 +386,7 @@ T2.line = function () {
   if (P === 'check') return 'New turn: the relic moves first';
   if (P === 'roll') return 'Roll your dice: tap the tray';
   if (P === 'round') { var R0 = SIMPLE.roundNow && SIMPLE.roundNow(), L0 = R0 && R0.B; if (L0 && L0.takenA != null) { var ia = R0.as === me, ml = ia ? L0.takenA : L0.takenD, tl = ia ? L0.takenD : L0.takenA;   /* review 11: a battle always says how it went */
-      return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + T2.num(tl) + ', you ' + T2.num(ml); } return 'Battle over: tap the battle dice'; }
+      return (tl > ml ? 'You won the round: ' : tl < ml ? 'You lost the round: ' : 'Even round: ') + 'they lost ' + (tl ? T2.num(tl) : 'none') + ', you ' + (ml ? T2.num(ml) : 'none'); } return 'Battle over: tap the battle dice'; }
   if (P === 'hunt') { var H = SIMPLE.hunt && SIMPLE.hunt.e; return H && H.hits ? 'The Watch found the relic: tap its dice' : 'The Watch missed the relic: tap its dice'; }
   if (!T2.myTurn()) {
     return rv + ' is acting';
@@ -402,7 +402,7 @@ T2.line = function () {
       if (/extend/.test(ks)) return 'Press the attack, or stop here';
       if (/adv|stay/.test(ks)) return 'Advance into the region, or stay put';
       return 'Choose a token beside the battle'; }
-    if (h === 'damage') return 'Relic takes corruption (12 loses), or a hero';
+    if (h === 'damage') return tg.taint && !Object.keys(tg.r).length ? 'Found! Tap the Corruption track to take it' : 'Found! Tap Corruption, or a glowing hero';
     if (h === 'reveal') return 'The Watch saw the relic: place it on a glow';
     if (h === 'discard') return 'Too many cards: discard one glowing card';
     if (h === 'amove' || h === 'lmove') return T2.from ? 'Tap a gold region to march there' : tg.die ? 'March another army, or tap Done' : 'Tap a glowing army to march it';
@@ -522,7 +522,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   if (hr0) wt = '<span class="t2hds">' + Array.apply(null, Array(Math.min(6, Math.max(0, hr0[1] - T2.huntN())))).map(function (x, k) { return '<span class="t2hd' + (bestT === 'hd' && k === 0 ? ' pulse' : '') + '" role="button" tabindex="0" aria-label="Watch die: drag it into the Watch box">' + ico('eye', '#f6ead0', 30) + '</span>'; }).join('') + '</span>' + T2.wboxHtml();
   else if (Object.keys(tg.watch || {}).length) wt = '<span class="t2toks">' + Object.keys(tg.watch).map(function (n) { return '<span class="t2tok ws' + (bestT === 'watch' + n ? ' pulse' : '') + '" data-wn="' + n + '" role="button" tabindex="0" aria-label="Send ' + n + ' dice to the Watch">' + (+n ? T2.pips(Math.min(6, +n), 'g') + (+n > 6 ? T2.pips(+n - 6, 'g') : '') : ico('broken', '#2a1a05', 18)) + '</span>'; }).join('') + '</span>';
   var fate = T2.fateOk() ? '<span class="t2fate' + (bestT === 'fate' ? ' pulse' : '') + '" id="t2fate" role="button" tabindex="0" aria-label="A fate card was dealt: tap to read it"><b>' + ico('event', '#f6ead0', 26) + '</b></span>' : '';
-  var cards = '', cids = T2.has('cards') ? Object.keys(tg.card || {}) : [], decks = '';
+  var cards = '', cids = Object.keys(tg.card || {}), decks = '';
   if (cids.length) cards = '<span class="t2hand" aria-label="Cards you can play">' + cids.map(function (cid, k, all) {
     var c = CARD[cid], t = tg.card[cid], rot = (k - (all.length - 1) / 2) * 4, img = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]];
     return '<span class="t2card' + (c.deck[0] === 'G' ? ' gc' : '') + ' tgt' + (t.discard ? ' disc' : '') + (bestT === 'card' + cid ? ' pulse' : '') + '" data-c="' + cid + '" role="button" tabindex="0" style="--r:' + rot + 'deg" aria-label="Card: ' + T2.esc(c.n) + '"><span class="art"' + (img ? ' style="background-image:url(' + img + ')"' : '') + '></span><b>' + T2.esc(c.n) + '</b><em>' + T2.esc(c.text) + '</em></span>';
@@ -589,7 +589,7 @@ T2.edgesOld = function () {   // a ring or the pulsing place outside the board v
   if (E._h !== h) { E._h = h; E.innerHTML = h; E.querySelectorAll('[data-er]').forEach(function (d) { d.onclick = function (e) { e.stopPropagation(); var g = document.getElementById('rg-' + d.getAttribute('data-er')); if (!g) return; var q = g.getBoundingClientRect(), b2 = b.getBoundingClientRect(); MV.tx += (b2.left + b2.width / 2) - (q.left + q.width / 2); MV.ty += (b2.top + b2.height / 2) - (q.top + q.height / 2); MV.clamp(); MV.apply(); T2.sfx('knock'); render(); }; ['pointerdown', 'touchstart', 'mousedown'].forEach(function (k) { d.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); }); }); }
 };
 T2.autoClear = function () {   // battle and Watch results stay on the table 2.6 s, then clear by themselves (a tap clears them sooner)
-  var P = SIMPLE.pending; if (P !== 'round' && P !== 'hunt' || !T2.fx()) return; var k = P + G.log.length + ':' + G.turn; if (T2._ac === k) return; T2._ac = k;
+  var P = SIMPLE.pending; if (P !== 'round' || !T2.fx()) return;   /* review 12: the Watch result waits for your tap */ var k = P + G.log.length + ':' + G.turn; if (T2._ac === k) return; T2._ac = k;
   setTimeout(function () { if (T2.active() && SIMPLE.pending === P && T2._ac === P + G.log.length + ':' + G.turn) SIMPLE.act('cont'); }, 3600);
 };
 T2.seeBattle = function () {   // a battle wholly off the board view glides into view once (the only time the table moves the camera)
@@ -778,7 +778,7 @@ T2.dieZoom = function (i, side) {
   var f = G.dice[side][i], why = '';
   if (side === T2.me()) { var ok = T2.myTurn() && G.phase === 'act' && !G.pend && !SIMPLE.pending;
     if (G.used[side][i]) why = 'Already used this turn.'; else if (!T2.faceInPlay(f)) why = 'Not used in this chapter yet: it is set aside by itself.'; else if (!ok) why = T2.myTurn() ? 'Finish the current move first.' : 'Wait for your turn.';
-    else if (!validMoves(G).some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); })) why = 'Nothing it can do right now: put it in the dish.'; }
+    else if (!validMoves(G).some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); })) why = 'Nothing it can do right now: tap Done to set it aside.'; }
   T2.zoom('<div class="scard dz">' + T2.dieHtml(f, 'big', '', 54) + '<h3>' + T2.esc(DICE.word(f)) + ' die</h3><p>' + T2.esc(DICE.use(side, f)) + '</p>' + (why ? '<p class="why">' + why + '</p>' : '') + '</div>', null);
 };
 // ---------------------------------------------------------------- input
