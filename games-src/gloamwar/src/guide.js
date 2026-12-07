@@ -4,7 +4,7 @@
    COACH.get() -> { m, el(), text } or null. Tested by tools/coach-test.js (the target always matches a legal move). */
 var COACH = { on: true, cache: null, bub: null, ringT: null, focused: null };
 try { COACH.on = JSON.parse(localStorage.getItem('gw-coach') || 'true') !== false; } catch (e) { }
-COACH.active = function () { return !!(G && !G.win && !document.body.classList.contains('scr-on') && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
+COACH.active = function () { return !!(G && !G.win && G.turn <= 2 && !document.body.classList.contains('scr-on') && UI.mode !== 'tut' && UI.mode !== 'lesson' && human(sideToAct(G)) && !UI.hold && !(window.GXT && GXT.active && GXT.active())); };
 COACH.best = function () {
   var key = G.rs + '|' + G.turn + '|' + G.phase + '|' + JSON.stringify(G.used) + '|' + JSON.stringify(G.pend) + '|' + G.log.length;
   if (COACH.cache && COACH.cache.k === key) return COACH.cache.m;
