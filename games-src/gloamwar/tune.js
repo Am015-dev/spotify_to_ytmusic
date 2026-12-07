@@ -23,7 +23,7 @@ function pickL(c, idx, res, X) {
 }
 if (A.merge) {
   global.window = undefined;
-  const vm = require('vm'); ['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
+  const vm = require('vm'); ['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
   const D = JSON.parse(fs.readFileSync(FILE, 'utf8')), all = {};
   process.argv.slice(3).filter(f => f.endsWith('.json')).forEach(f => Object.assign(all, JSON.parse(fs.readFileSync(f, 'utf8'))));
   D.chapters.forEach((c, idx) => {
@@ -31,7 +31,7 @@ if (A.merge) {
     console.log(c.id, 'act' + c.act, c.goal.k, 'lim', c.setup.lim, '->', p.L, 'pen', p.pen.toFixed(2), JSON.stringify(p.r));
     if (A.apply) { c.setup.lim = p.L; c.goal.text = CAMPX.goalText(c.goal, p.L, c.setup.side); c.bal = Object.assign({}, c.bal || {}, { ch: { L: p.L, n: res.competent.length, comp: +p.r.competent.toFixed(2), lit: +p.r.lit.toFixed(2), rnd: +p.r.random.toFixed(2) } }); }
   });
-  if (A.apply) fs.writeFileSync(FILE, JSON.stringify(D, null, 2) + '\n');
+  if (A.apply) fs.writeFileSync(FILE, JSON.stringify(D, null, 1) + '\n');
 } else {
   const B = require('./bench.js'), n = +(A.n || 10), cap = +(A.cap || 4), ids = A.ids && A.ids !== 'all' ? A.ids.split(',') : null;
   const [sh, shs] = (A.shard || '0/1').split('/').map(Number), out = {};

@@ -239,8 +239,8 @@ var WH_SCEN = (function () {
     if (b.cons) q.cons = Math.max(0, q.cons + b.cons);
     if (b.rep) q.rep = Math.max(0, Math.min(D.maxRep, q.rep + b.rep));
   }
-  function choose(G, i) {
-    var ev = event(G); if (!ev) return false;
+  function choose(G, i) {   // applies once, whatever the pending decision is now (the card may wait through a rival move)
+    var c0 = chap(G.scn && G.scn.id), ev = c0 && c0.event; if (!ev || G.over || G.scn.ev != null) return false;
     var o = ev.opts[i] || ev.opts[0], e = o.eff || {};
     boostP(G.pl[0], e);
     if (e.rival) for (var s = 1; s < G.n; s++) boostP(G.pl[s], e.rival);
@@ -249,7 +249,7 @@ var WH_SCEN = (function () {
       if (bi >= 0) { WH.API.takeDisp(G, 0, bi); WH.API.refill(G); }
     }
     G.scn.ev = i;
-    G.log.push({ seat: 0, what: (ev.title || 'Event') + ': ' + o.label, why: 'story event' });
+    G.log.push({ seat: 0, what: 'chose "' + o.label + '"', why: ev.title || 'story event' });
     return true;
   }
 

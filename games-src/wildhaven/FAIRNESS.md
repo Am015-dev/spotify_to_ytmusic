@@ -19,7 +19,15 @@ All removed; where the stand-in's win rate would leave the band, the PLAYER's st
 Story choices that trade (e.g. "take the loan: +8 money, the rival gets 3 appeal") stay: you pick them and both options say what they change.
 
 ## Journey winnability (camp-sim, 14 attempts per scenario, stand-in = Normal AI limited to unlocked features)
-SEE_TABLE
+| | | | | | | | | |
+|---|---|---|---|---|---|---|---|---|
+| s01 71% | s02 86% | s03 57%* | s04 71% | s05 43% | s06 71% | s07 70%* | s08 43%* | s09 79% |
+| s10 43% | s11 57% | s12 57% | s13 36% | s14 79% | s15 43% | s16 43% | s17 36% | s18 86% |
+| s19 50% | s20 57% | s21 57% | s22 50% | s23 79% | s24 50% | s25 57% | s26 57% | s27 36% |
+| s28 64% | s29 57% | s30 64% | s31 50% | s32 79% | s33 57%* | s34 50% | s35 64% | s36 36% |
+| s37 57% | s38 64% | s39 64% | s40 43% | s41 43% | s42 57% | s43 57% | s44 50% | s45 36% |
+
+All 45 scenarios >= 35% (lowest 36%). * = re-tuned on the player's side after the stronger Easy AI: s03 15 rounds, s07 12 appeal / 2 kinds / 30 money, s08 player edge 3, s33 2 project supports; re-measured (s07 over 20 attempts).
 
 ## Consistency (rules)
 - Legality oracle `node tests/oracle.js [--pc]`: 500 random mid-game states, the moves the UI lets you start == `WH.legal` (0 offered-but-illegal, 0 legal-but-hidden, every wired control visible), phone and PC.

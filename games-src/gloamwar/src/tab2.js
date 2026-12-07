@@ -150,6 +150,7 @@ T2.battleTg = function (tg, ms) {
 // the ONE thing that pulses: the computer's own best move for you, mapped onto the table
 T2.best = function () {
   if (!T2.myTurn() || SIMPLE.pending) return null; var m = null;
+  if (G.turn > 2 && !(UI.mode === 'tut' || UI.mode === 'lesson')) return null;   // challenge pass: the pulse is the 2-turn demo only; after that every legal target glows the same and nothing marks the best
   try { var c = SIMPLE.cur; if (G.phase === 'act' && !G.pend && c && c.opts) { var a = SIMPLE.actOpts(validMoves(G)); m = a && a[0] && a[0].m; SIMPLE.dieF = null; } else m = AI.move(G, 'hard'); } catch (e) { m = null; }
   return m;
 };
