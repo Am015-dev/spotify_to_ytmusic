@@ -67,7 +67,7 @@
   PE.FACES = { B: 'March', S: 'Fortify', L: 'Relic', E: 'Watch' };
   var TWIST_CYCLE = ['raid', 'walls', 'storm', 'ahead', 'tainted', 'horse', 'swarm', 'short', 'wild', 'exposed', 'long'];
   var ALLY_CYCLE = ['va', 'gr', 'df', 'hl'], FOE_CYCLE = ['sh', 'cv', 'pt'];
-  PE.BAL = [5,0,0,6,4,6,9,1,8,0,2,0,2,0,1,-3,9,8,6,8,0,1,0,5,2,0,-3,0,1,0,0,0,0,-3,5,0,0,-3,5,-3,0,0,0,0,3,0,0,0,-3,0,8,0,0,0,5,0,1,0,1,0];   // BAL
+  PE.BAL = [5,0,1,6,4,6,9,1,8,0,2,0,2,0,1,-3,9,8,6,8,0,1,0,5,2,0,-3,0,1,0,0,0,0,-3,5,0,0,-3,5,-3,0,0,0,0,3,0,0,0,-3,0,8,0,0,0,5,0,1,0,1,0];   // BAL
   PE.STORY = null;   // [{title, opponent, intro:[{who,text}]}] from campaign.json (the browser sets it from window.CAMPAIGN)
   PE.NCH = 60;
   PE.chapter = function (n) {   // n = 1..60
@@ -88,7 +88,7 @@
     c.E = E; c.N = N; c.X = X;
     c.twist = n === 1 ? 'sleep' : n === 2 ? 'raidwarn' : n === 3 ? 'ahead' : n === 7 ? 'tainted' : (n % 20 === 0 || (n > 20 && n % 10 === 5)) ? 'boss' : TWIST_CYCLE[(n * 7) % TWIST_CYCLE.length];
     var t = c.twist;
-    if (n === 1) c.rounds = 6;
+    if (n === 1) c.rounds = 7;
     if (t === 'raid') c.courtDice = 4;
     if (t === 'walls') c.E[0] = [c.E[0][0], c.E[0][1], 2];
     if (t === 'storm') c.watch += 1;
@@ -151,8 +151,8 @@
   function split(p) {   // R8: all figures but one march (Cataphracts first); a champion stays and holds alone
     var n = movable(p), h = Math.min(p.h, n), f = n - h; p.h -= h; p.f -= f; return { f: f, h: h };
   }
-  function bestSource(ps, side, t, s) {   // R7: a march comes from your adjacent province with the most movable figures (ties: lowest number)
-    var best = -1, bv = 0; PE.BOARD.adj[t].forEach(function (j) { if (ps[j].o === side && lit(s, j) && movable(ps[j]) > 0) { var q = split(JSON.parse(JSON.stringify(ps[j]))), v = q.f + q.h * 1.5; if (v > bv) { bv = v; best = j; } } }); return best;
+  function bestSource(ps, side, t, s) {   // R7: a march comes from your adjacent province with the most movable figures (your capital / the Furnace only when it has more; ties: lowest number)
+    var best = -1, bv = 0; PE.BOARD.adj[t].forEach(function (j) { if (ps[j].o === side && lit(s, j) && movable(ps[j]) > 0) { var q = split(JSON.parse(JSON.stringify(ps[j]))), v = q.f + q.h * 1.5 - (j === (side === 'E' ? 0 : 12) ? 0.6 : 0); if (v > bv) { bv = v; best = j; } } }); return best;
   }
   function planned(s) {   // the board after the deterministic parts of the plan (musters, shields, card troops); marches empty their source
     var ps = JSON.parse(JSON.stringify(s.p)), side = s.turn, x = { ps: ps, corr: s.corr, attacked: {}, eyes: s.eyes, relic: s.relic };
@@ -247,7 +247,7 @@
     if (k === 'S') return { line: '+1 shield', good: 0.7 };
     if (k === 'varan') return { line: '+2 Cataphracts', good: 0.9 };
     if (k === 'fire') return { line: 'Burn 2 figures', good: 0.9 };
-    if (p.o === side) return { line: figs(p) < 3 ? (horseMuster(s, side, t) ? '+1 Cataphract' : '+1 Skutatos') : 'Skutatos becomes Cataphract', good: 0.7 };
+    if (p.o === side) return { line: figs(p) < 3 ? (horseMuster(s, side, t) ? '+1 horseman' : '+1 figure') : 'A figure becomes a horseman', good: 0.7 };
     var from = bestSource(ps, side, t, s), n = movable(ps[from]), dn = figs(p) + p.sh + (p.boss ? 1 : 0);
     if (!figs(p) && !p.sh) return { line: 'March ' + n + ' in: take it', good: 1, from: from };
     var o = PE.odds(s, from, t, side), w = o >= 0.65 ? 'likely win' : o >= 0.4 ? 'even fight' : 'long shot';
