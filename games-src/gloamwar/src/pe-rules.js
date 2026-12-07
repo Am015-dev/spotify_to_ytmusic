@@ -66,7 +66,7 @@
   PE.FACES = { B: 'March', S: 'Fortify', L: 'Relic', E: 'Watch' };
   var TWIST_CYCLE = ['raid', 'walls', 'storm', 'ahead', 'tainted', 'horse', 'swarm', 'short', 'wild', 'exposed', 'long'];
   var ALLY_CYCLE = ['va', 'gr', 'df', 'hl'], FOE_CYCLE = ['sh', 'cv', 'pt'];
-  PE.BAL = [5,0,0,6,4,6,8,1,8,0,2,0,2,0,1,-3,9,8,6,8,0,0,0,5,2,0,-3,0,0,0,0,0,0,-3,5,0,0,-3,5,0,0,0,0,0,3,0,0,0,-3,0,5,0,0,0,5,0,1,0,1,1];   // BAL
+  PE.BAL = [5,0,0,6,4,6,9,1,8,0,2,0,2,0,1,-3,9,8,6,8,0,1,0,5,2,0,-3,0,1,0,0,0,0,-3,5,0,0,-3,5,-3,0,0,0,0,3,0,0,0,-3,0,8,0,0,0,5,0,1,0,1,0];   // BAL
   PE.STORY = null;   // [{title, opponent, intro:[{who,text}]}] from campaign.json (the browser sets it from window.CAMPAIGN)
   PE.NCH = 60;
   PE.chapter = function (n) {   // n = 1..60
