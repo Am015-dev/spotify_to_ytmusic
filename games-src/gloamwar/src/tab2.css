@@ -139,10 +139,10 @@ body.t2 #t2ghost.on { display: block; position: fixed; z-index: 30; width: 44px;
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 330px !important; grid-template-rows: auto auto minmax(0, 1fr) !important; }
   body.t2 #t2top { grid-column: 1 / 3; } body.t2 #t2rim { grid-column: 1; grid-row: 2; } body.t2 #board { grid-column: 1 !important; grid-row: 3 !important; }
-  body.t2 #t2tray { grid-column: 2; grid-row: 2 / 4; border-top: 0; border-left: 3px solid #8a6326; justify-content: flex-end; padding: 10px 12px 14px; gap: 10px; }
+  body.t2 #t2tray { grid-column: 2; grid-row: 2 / 4; border-top: 0; border-left: 3px solid #8a6326; justify-content: flex-start; padding: 10px 12px 14px; gap: 10px; }
   #t2rim { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; } #t2rim .t2row.r1 { flex: 1 1 520px; } #t2rim .t2row.r2 { flex: 1 1 520px; }
   .t2lb { font-size: 14px; } .t2trk .cells > i { height: 16px; } .t2nat b { font-size: 14px; }
-  .t2say { font-size: 16px; line-height: 20px; min-height: 40px; }
+  .t2say { font-size: 16px; line-height: 20px; min-height: 40px; order: 2; margin-top: auto; } .t2cards { order: 1; } .t2dice { order: 3; }
   .t2cards { flex-direction: column; align-items: stretch; gap: 12px; } .t2scen { width: 74px; height: 100px; align-self: flex-start; font-size: 15px; }
   .t2hand { height: 120px; } .t2card { width: 78px; height: 110px; margin: 0 -12px; } .t2card b { font-size: 14px; }
   .t2decks { justify-content: flex-end; } .t2deck { width: 50px; height: 70px; }

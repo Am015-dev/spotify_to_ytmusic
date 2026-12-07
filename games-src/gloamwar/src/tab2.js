@@ -193,7 +193,7 @@ T2.undo = function () {
 };
 T2.toggleView = function () {
   T2.view = T2.view === 'all' ? 'near' : 'all'; T2.sfx('knock');
-  if (T2.view === 'all') T2.fitAll(); else { var r = G && G.F && REG[G.F.loc] ? G.F.loc : null, tg = T2.tg && Object.keys(T2.tg.r)[0]; MV.focus(tg || r || 'lanternvale', innerWidth < 700 ? 1.1 : 1.4, true); }
+  if (T2.view === 'all') T2.fitAll(); else { var r = G && G.F && REG[G.F.loc] ? G.F.loc : null, tg = T2.tg && Object.keys(T2.tg.r)[0]; T2.camOK = true; try { MV.focus(tg || r || (G.scn && G.scn.cam) || 'lanternvale', innerWidth < 700 ? 1.1 : 1.4, true); } finally { T2.camOK = false; } }
 };
 T2.fitAll = function () {   // the whole board in view under the tilt (measured), pinch or drag to look closer
   var b = document.getElementById('board'), svg = document.querySelector('#map svg'); if (!b || !b.clientWidth || !svg) return; MV.fit(); MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = 0; MV.clamp(); MV.apply();
@@ -510,7 +510,7 @@ T2.wire = function () {
   render = function () {
     _render.apply(this, arguments);
     var on = T2.active(); document.body.classList.toggle('t2', on);
-    if (on) { if (!T2.fitted) { T2.fitted = true; setTimeout(function () { try { window.dispatchEvent(new Event('resize')); T2.fitAll(); } catch (e) { } }, 30); } T2.paint(); }
+    if (on) { if (!T2.fitted) { T2.fitted = true; setTimeout(function () { try { window.dispatchEvent(new Event('resize')); T2.fitAll(); } catch (e) { } }, 30); setTimeout(function () { try { if (T2.view === 'all') T2.fitAll(); } catch (e) { } }, 450); } T2.paint(); }
     else { T2.fitted = false; }
   };
   SIMPLE.paint = function () {
@@ -570,5 +570,7 @@ T2.wire = function () {
   if (window.ROLL) { var _ron = ROLL.on; ROLL.on = function () { return !T2.active() && _ron.apply(this, arguments); }; }
   if (window.DICE) { var _dr = DICE.roll; DICE.roll = function () { if (T2.active()) return 0; return _dr.apply(this, arguments); }; }
   if (window.ARC && ARC.evCard) { var _ev = ARC.evCard; ARC.evCard = function () { if (!T2.active() || T2.fateTap) { T2.fateTap = false; return _ev.apply(this, arguments); } if (!T2.fate) { T2.fate = true; T2.sfx('card'); setTimeout(render, 0); } return false; }; }
+  var _mf = MV.focus; MV.focus = function () { if (T2.active() && !T2.camOK) return; return _mf.apply(this, arguments); };   // no camera jumps on the table: only the player moves it
+  var _ms = MV.setTarget; MV.setTarget = function (rid, rids, pan) { if (T2.active() && !T2.camOK) return _ms.call(this, null, []); return _ms.apply(this, arguments); };
   var _start = startGame; startGame = function (o) { T2.sel = -1; T2.from = null; T2.lamp = false; T2.snap = null; T2.rc = []; T2.fate = false; T2.bkey = ''; T2.fitted = false; T2.view = 'all'; return _start.apply(this, arguments); };
 })();
