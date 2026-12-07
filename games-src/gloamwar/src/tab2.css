@@ -301,3 +301,5 @@ html.nofx .t2ed.go i, html.nofx #t2L .t2obj.threat .ring, html.nofx body.t2 .t2s
 body.t2 .t2toks { flex-wrap: wrap; justify-content: center; flex: 1; gap: 5px; } body.t2 .t2tok.ws { min-width: 40px; height: 44px; padding: 2px 4px; } body.t2 .t2tok.ws b { font-size: 15px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2seat em { font-size: 18px; } .t2st .lw { font-size: 16px; } }
 body.t2 .t2dd:empty { display: none; } body.t2 .t2dice:has(.t2tok.ws) .t2dish, body.t2 .t2dice:has(.t2tok.ws) .t2cup { display: none; }
+body.t2 .t2tok.ws { flex-direction: row; gap: 2px; min-width: 36px; padding: 2px 4px; } body.t2 .t2tok.ws .t2p { width: 24px; height: 24px; } body.t2 .t2toks { flex-wrap: nowrap; }
+body.t2 .t2toks { gap: 3px; } body.t2 .t2tok.ws { min-width: 0; padding: 2px 5px; height: 40px; } body.t2 .t2tok.ws .t2p { width: 22px; height: 22px; } body.t2 .t2dice:has(.t2tok.ws) { padding-left: 4px; padding-right: 4px; }
