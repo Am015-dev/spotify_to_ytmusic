@@ -926,7 +926,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 11 appeal with animals from 2 continents within 12 rounds",
+    "text": "Reach 11 appeal with animals from 2 continents within 15 rounds",
     "tests": [
      {
       "m": "appeal",
@@ -940,14 +940,14 @@
       "label": "continents"
      }
     ],
-    "lim": 12
+    "lim": 15
    },
    "hints": true,
    "stars": [
     {
      "text": "Reach 11 appeal with animals from 2 continents",
-     "want": "Reach 11 appeal with animals from 2 continents within 12 rounds",
-     "how": "Reach 11 appeal with animals from 2 continents within 12 rounds",
+     "want": "Reach 11 appeal with animals from 2 continents within 15 rounds",
+     "how": "Reach 11 appeal with animals from 2 continents within 15 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1543,7 +1543,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 14 appeal with 3 kinds of animal within 18 rounds",
+    "text": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
     "tests": [
      {
       "m": "appeal",
@@ -1557,14 +1557,14 @@
       "label": "different kinds"
      }
     ],
-    "lim": 18
+    "lim": 22
    },
    "hints": true,
    "stars": [
     {
      "text": "Reach 14 appeal with 3 kinds of animal",
-     "want": "Reach 14 appeal with 3 kinds of animal within 18 rounds",
-     "how": "Reach 14 appeal with 3 kinds of animal within 18 rounds",
+     "want": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
+     "how": "Reach 14 appeal with 3 kinds of animal within 22 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1692,7 +1692,7 @@
     "rival": [
      "normal"
     ],
-    "edge": 0
+    "edge": 3
    },
    "ifs": [],
    "twist": {
@@ -5712,13 +5712,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Support 3 conservation projects within 26 rounds",
+    "text": "Support 2 conservation projects within 26 rounds",
     "tpl": "Support {n} conservation projects within 26 rounds",
     "tests": [
      {
       "m": "supports",
       "op": ">=",
-      "v": 3
+      "v": 2
      }
     ],
     "lim": 26,
@@ -5732,9 +5732,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Support 3 conservation projects",
-     "want": "Support 3 conservation projects within 26 rounds",
-     "how": "Support 3 conservation projects within 26 rounds",
+     "text": "Support 2 conservation projects",
+     "want": "Support 2 conservation projects within 26 rounds",
+     "how": "Support 2 conservation projects within 26 rounds",
      "test": {
       "m": "won",
       "op": ">=",
