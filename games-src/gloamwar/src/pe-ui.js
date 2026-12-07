@@ -181,7 +181,7 @@
     var pd = '';
     S.plan.forEach(function (m, j) {
       var face = FACE[m.k] ? dieSvg(FACE[m.k]) : null;
-      if (typeof m.t === 'number') { var cc = CEN[m.t]; var dk = S.turn === 'N'; var same = S.plan.slice(0, j).filter(function (x) { return x.t === m.t; }).length; pd += '<g class="pe-pdie' + (dk ? ' n' : '') + '" data-t="' + m.t + '" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 13 + same * 10) + ' ' + (cc[1] - 9) + ')"><rect width="9" height="9" rx="1.6" fill="' + (dk ? '#2c3634' : m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="' + (dk ? '#86b79c' : '#3a2a1a') + '" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
+      if (typeof m.t === 'number') { var cc = CEN[m.t]; var dk = S.turn === 'N'; var same = S.plan.slice(0, j).filter(function (x) { return x.t === m.t; }).length; pd += '<g class="pe-pdie' + (dk ? ' n' : '') + '" data-t="' + m.t + '" data-pi="' + (m.i >= 0 ? m.i : m.k) + '" transform="translate(' + (cc[0] - 12 + same * 8) + ' ' + (cc[1] - 17) + ') scale(.8)"><rect width="9" height="9" rx="1.6" fill="' + (dk ? '#2c3634' : m.i >= 0 ? '#f6efdf' : '#e9d29a') + '" stroke="' + (dk ? '#86b79c' : '#3a2a1a') + '" stroke-width=".5"/>' + (face ? '<svg x=".7" y=".7" width="7.6" height="7.6" viewBox="0 0 100 100">' + FACE[m.k] + '</svg>' : '<path d="M4.5 1.6l.9 2 2.1.2-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.2z" fill="#8a5a14"/>') + '</g>'; if (m.from >= 0) { var a = CEN[m.from], b = CEN[m.t]; pd += '<path class="pe-arrow" d="M' + a[0] + ' ' + a[1] + ' Q' + ((a[0] + b[0]) / 2 + 4) + ' ' + ((a[1] + b[1]) / 2) + ' ' + (b[0] + (a[0] - b[0]) * 0.25) + ' ' + (b[1] + (a[1] - b[1]) * 0.25) + '"/>'; } }
     });
     $('#pe-pd').innerHTML = pd;
     var offB = S.plan.filter(function (m) { return typeof m.t !== 'number'; }), ro = '';
@@ -213,7 +213,7 @@
   }
   var LIFT = { B: 'March: +1 figure, or attack next door', S: 'Fortify: +1 shield, or Corruption -1', L: 'Relic: one step up the road', fire: 'Greek Fire: burn 2 enemy figures', varan: 'Varangians: +2 Cataphracts', bless: 'Blessing: Corruption -2' };
   function hint() {   // the one quiet line: only when you have a choice to make (max 8 words)
-    if (S && S.win && !U.busy) return 'Tap your seat to see the result';
+    if (S && S.win && !U.busy) return $('#pe-win').hidden ? 'Tap your seat to see the result' : '';
     if (!S || S.win || S.turn !== 'E' || U.busy) return '';
     if (S.phase === 'roll') return 'Your turn: tap your dice to roll';
     if (U.note) return U.note;
@@ -244,7 +244,7 @@
   }
   function nextLive(face) { var live = PE.unplaced(S).filter(function (j) { return PE.targets(S, S.dice.E[j]).length; }), same = live.filter(function (j) { return S.dice.E[j] === face; }); var i = same.length ? same[0] : live[0]; return i == null ? null : i; }   // the next die comes to your hand by itself
   U.nextLive = function () { return nextLive(); };
-  function note(t) { U.note = t; clearTimeout(U.noteT); say(t); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? 2000 : 0); }
+  function note(t, long) { U.note = t; clearTimeout(U.noteT); say(t); U.noteT = setTimeout(function () { U.note = ''; if (S && !U.drag) say(hint()); }, FX ? (long ? 7000 : 2600) : 0); }
   function whyNot(k, t) {   // one short reason when a tap cannot place the die there
     var f = typeof k === 'string' ? k : S.dice.E[k];
     if (t == null) return '';
@@ -272,6 +272,7 @@
     var d = e.closest('.pe-die.E'); if (d) { var i = +d.dataset.i; if (!PE.targets(S, S.dice.E[i]).length) return shake(d); return lift(i); }
     var cd = e.closest('.pe-card'); if (cd) { if (cd.classList.contains('used') || !PE.targets(S, cd.dataset.card).length) return shake(cd); return lift(cd.dataset.card); }
     var t = tgtAt(ev.clientX, ev.clientY);
+    if (U.lift == null && t != null && S.phase === 'place') { note(PE.unplaced(S).length ? 'Pick a die first' : 'Tap the hourglass to end your turn'); return; }
     if (U.lift != null) { if (!tryPlace(t)) { shake(e.closest('[data-p]') ? B : e); var wn = whyNot(U.lift, t); if (wn) note(wn); } return; }
   });
   // drag: press on a die, move, release over a target
@@ -327,7 +328,7 @@
   function done() {
     if (!myTurn() || S.phase !== 'place') return;
     var left = PE.unplaced(S).filter(function (i) { return PE.targets(S, S.dice.E[i]).length; }).length;
-    if (left && !(U.skipAsk && Date.now() - U.skipAsk < 4000)) { U.skipAsk = Date.now(); note(left + (left > 1 ? ' dice' : ' die') + ' unused: tap again to skip'); $('#pe-tray').querySelectorAll('.pe-die.live').forEach(shake); return; }
+    if (left && !(U.skipAsk && Date.now() - U.skipAsk < 8000)) { U.skipAsk = Date.now(); note(left + (left > 1 ? ' dice' : ' die') + ' unused: tap again to skip', true); $('#pe-tray').querySelectorAll('.pe-die.live').forEach(shake); return; }
     U.skipAsk = 0;
     U.lift = null; U.busy = true; say(''); render(); snd('knock');
     return playPlan('E').then(function () { return endOf('E'); }).then(function () { if (!S.win) return rival(); }).then(function () { U.busy = false; store(); render(); if (S.win) return result(); if (U.onRound) U.onRound(); });
@@ -384,9 +385,13 @@
     var row = function (vals, kinds, y, side, isA) { vals.forEach(function (v, j) { var won = j < pairs && (isA ? v >= e.d[j] : e.a[j] < v); h += '<g class="pe-cd' + (j < pairs ? (won ? ' won' : ' lost') : ' idle') + '" transform="translate(' + (x0 + j * 7.4) + ' ' + y + ')"><rect width="6.4" height="6.4" rx="1.2" fill="' + (side === 'E' ? '#f6efdf' : side === 'N' ? '#2c3634' : '#b8b0a2') + '" stroke="' + (kinds[j] === 'h' || kinds[j] === 'boss' ? '#d9a93a' : '#1a120c') + '" stroke-width="' + (kinds[j] === 'h' || kinds[j] === 'boss' ? '.8' : '.4') + '"/><svg width="6.4" height="6.4" viewBox="0 0 100 100" fill="' + (side === 'N' ? '#e8efe6' : '#1a120c') + '">' + pips(v) + '</svg></g>'; }); };
     var defSide = e.was || 'X';
     row(e.a, e.aKind, y0, e.side, true); row(e.d, e.dKind, y0 + 7.6, defSide, false);
+    var chip = function (sd, y) { return '<rect x="' + (x0 - 5.2) + '" y="' + (y + 0.6) + '" width="3.2" height="5.2" rx=".8" fill="' + (sd === 'E' ? '#b07ac0' : sd === 'N' ? '#86b79c' : '#b8b0a2') + '" stroke="#1a120c" stroke-width=".3"/>'; };
+    h = chip(e.side, y0) + chip(defSide, y0 + 7.6) + h;
+    var mine = e.side === 'E', nm = BD.names[e.p];
+    say(e.taken ? (mine ? 'You take ' + nm : 'The Court takes ' + nm) : (mine ? 'Attack on ' + nm + ' fails' : nm + ' holds'));
     var bw = (Math.max(na, nd) * 7.4 + 1.4) * 1.7, cx = Math.max(bw / 2 + 1, Math.min(99 - bw / 2, x0 + bw / 3.4)), cy = Math.max(16, y0 + 8);
     g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ') scale(1.7) translate(' + -(x0 + bw / 3.4) + ' ' + -(y0 + 8) + ')');
-    g.innerHTML = '<rect x="' + (x0 - 1.4) + '" y="' + (y0 - 1.4) + '" width="' + (Math.max(na, nd) * 7.4 + 1.4) + '" height="16.6" rx="2" fill="#2a1c12" opacity=".72"/>' + h;
+    g.innerHTML = '<rect x="' + (x0 - 6.4) + '" y="' + (y0 - 1.4) + '" width="' + (Math.max(na, nd) * 7.4 + 6.4) + '" height="16.6" rx="2" fill="#2a1c12" opacity=".72"/>' + h;
     fx.appendChild(g); snd('roll');
     return wait(FX && S.turn === 'N' ? 2300 : 1500).then(function () { snd('clash'); g.classList.add('done'); return wait(450); }).then(function () { g.remove(); });
   }
@@ -442,7 +447,7 @@
   U.closeWin = closeWin;
   function goalHtml(c) {
     return '<div class="pe-goals"><div class="pe-goal"><span class="pe-gi">' + dieSvg(FACE.L) + '</span><span>Carry the relic up the road to the <b>Furnace</b> (8 steps)</span></div>' +
-      '<div class="pe-goal"><span class="pe-gi pe-gflag"></span><span>or hold <b>' + c.hold + '</b> provinces at the end of <b>3</b> rounds in a row</span></div>' +
+      '<div class="pe-goal"><span class="pe-gi">' + dieSvg(FACE.B) + '</span><span>or hold <b>' + c.hold + '</b> provinces at the end of <b>3</b> rounds in a row</span></div>' +
       (c.boss != null ? '<div class="pe-goal"><span class="pe-gi">' + '<svg viewBox="0 0 20 20">' + figSvg('boss', 'N', 10, 17, 1.2) + '</svg></span><span>or take <b>' + BD.names[c.boss] + '</b> from the champion</span></div>' : '') +
       '<div class="pe-goal bad"><span class="pe-gi">' + dieSvg(SKULL) + '</span><span>Lose if the capital falls, Corruption reaches 8, or ' + S.rounds + ' rounds pass</span></div></div>';
   }
