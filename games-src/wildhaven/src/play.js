@@ -147,7 +147,7 @@ var WHP = (function () {
       U.picks = (U.picks || []).filter(function (c) { return ms.some(function (m) { return m.c === c; }); });
       ms.forEach(function (m) { if (P.hand[m.c]) return; P.hand[m.c] = function () { var i = U.picks.indexOf(m.c); if (i >= 0) U.picks.splice(i, 1); else if (U.picks.length < need) U.picks.push(m.c); sfx('select'); render(); }; });
       P.kept = U.picks.slice(); P.dimOthers = false; P.pickDrop = tt === 'drop';
-      if (U.picks.length === need) P.primary = { label: lab(need), fn: function () { var cs = U.picks.slice(), b0 = brkSnap(); cs.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === tt && x.c === c; })[0]; if (m) WH.apply(G, m); }); U = { mapWhole: U.mapWhole }; undo = null; autoDone(); beat(); sfx('card'); save(); hooks.act.forEach(function (f) { try { f(G, { t: tt }, H); } catch (e) { console.error(e); } }); breakCard(b0); render(); runAI(); } };
+      if (U.picks.length === need) P.primary = { label: lab(need), fn: function () { var cs = U.picks.slice(), b0 = brkSnap(); if (window.WH_ORACLE) { cs.forEach(function (c) { WH_ORACLE({ t: tt, c: c }); }); return; } cs.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === tt && x.c === c; })[0]; if (m) WH.apply(G, m); }); U = { mapWhole: U.mapWhole }; undo = null; autoDone(); beat(); sfx('card'); save(); hooks.act.forEach(function (f) { try { f(G, { t: tt }, H); } catch (e) { console.error(e); } }); breakCard(b0); render(); runAI(); } };
       else P.sub2 = U.picks.length + ' of ' + need + ' picked';
     };
     P.why = t.why || '';
@@ -162,7 +162,7 @@ var WHP = (function () {
         P.only = P.kept.concat(sug);
         P.prompt = 'Your starting hand';
         P.sub = 'Picked for a strong start.';
-        P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
+        P.primary = { label: 'Start with ' + (left === 1 ? 'this card' : 'these ' + left + ' cards'), fn: function () { if (window.WH_ORACLE) { sug.forEach(function (c) { WH_ORACLE({ t: 'keep', c: c }); }); return; } sug.forEach(function (c) { var m = WH.legal(G).filter(function (x) { return x.t === 'keep' && x.c === c; })[0]; if (m) WH.apply(G, m); }); act0(); } };
         P.alt.push({ label: 'Choose my own', fn: function () { U.keepOwn = 1; render(); } });
       } else {
         multi(km, left, 'keep', function (n) { return n === 1 ? 'Keep this one' : 'Keep these ' + n; });
@@ -214,7 +214,7 @@ var WHP = (function () {
       var types = []; bm.forEach(function (m) { if (types.indexOf(m.b) < 0) types.push(m.b); });
       if (types.length === 1) U.bld = types[0];
       if (U.bld && types.indexOf(U.bld) < 0) U.bld = null;
-      P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b] || {}; return { b: b, label: WHR.bldName(b), cost: k === 'freeBuild' ? 0 : bd.cost, size: bd.size, sel: U.bld === b, fn: function () { U.bld = b; U.mv = null; sfx('select'); render(); } }; });
+      P.chips = types.map(function (b) { var bd = WH.DATA.buildings[b] || {}; return { b: b, label: WHR.bldName(b), cost: k === 'freeBuild' ? 0 : bd.cost, size: bd.size, sel: U.bld === b, fn: function () { if (U.bld === b) { if (types.length > 1) { U.bld = null; U.mv = null; sfx('select'); render(); } else if (window.WHT && WHT.say) WHT.say(WHR.bldName(b) + ' is picked: tap a lit space'); else toast(WHR.bldName(b) + ' is picked: tap a lit space'); return; } U.bld = b; U.mv = null; sfx('select'); render(); } }; });
       if (U.bld) {
         var bmm = bm.filter(function (m) { return m.b === U.bld; });
         bmm.forEach(function (m) { m.cells.forEach(function (c) { P.hex[c] = function () { var cs = bmm.filter(function (x) { return x.cells.indexOf(c) >= 0; }); var i = U.mv && U.mv.b === U.bld && U.mv.cells.indexOf(c) >= 0 ? (cs.findIndex(function (x) { return same(x, U.mv); }) + 1) % cs.length : 0; setMv(cs[i]); }; }); });
@@ -279,6 +279,7 @@ var WHP = (function () {
   function render() {
     if (!G) return;
     P = plan();
+    if (window.WH_ORACLE) return;   // legality oracle: plan only
     var c = narrow();
     document.body.classList.toggle('wh-narrow', c);
     var L = $('#wh-left'); L.innerHTML = '';
@@ -433,6 +434,7 @@ var WHP = (function () {
 
   // ------------------------------------------------------------------ acting
   function act(mv) {
+    if (window.WH_ORACLE) { WH_ORACLE(mv); return; }   // tests/oracle.js: record, do not apply
     if (!G || G.over) return;
     var L = WH.legal(G), ok = L.some(function (m) { return same(m, mv); });
     if (!ok) { sfx('error'); return; }
@@ -864,7 +866,7 @@ var WHP = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
-    newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
+    tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }

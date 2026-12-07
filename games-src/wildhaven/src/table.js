@@ -200,7 +200,7 @@ var WHT = (function () {
 
   // ------------------------------------------------------------------ taps on table pieces
   var WHY = { animals: 'No animal fits a home you can afford', build: 'No money or space to build now', cards: 'Cards cannot be played right now', assoc: 'No helper task at this strength', sponsors: 'No sponsor you can play now' };
-  function say(t) { setNews(t, 2600); }
+  function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
   function shake(e) { if (!e) return; e.classList.remove('wht-shake'); void e.offsetWidth; e.classList.add('wht-shake'); sfx('error'); }
   function penAt(G, seat, cell) { var p = G.pl[seat]; for (var i = 0; i < p.bld.length; i++) if (p.bld[i].cells.indexOf(cell) >= 0) return p.bld[i]; return null; }
   function penZoom(G, seat, cell) {   // tap an enclosure: a card zoom of its animals
@@ -490,12 +490,13 @@ var WHT = (function () {
     R.mat.setAttribute('data-step', step);
     R.mat.setAttribute('aria-label', 'Turn mat: ' + (mySeat ? 'your turn' : rname + "'s turn") + ', step: ' + (STEPS.filter(function (s) { return s[0] === step; })[0] || [0, ''])[1]);
     var cap = caption(G, P, mine, step, rname);
-    var n = Date.now() < news.until ? news.t : '';
+    var n = Date.now() < news.until && (!DIET || !mine || news.force) ? news.t : '';
     R.line.textContent = n || cap; R.line.classList.toggle('wht-news', !!n);
   }
   function fit(s) {   // 4-9 plain words
     s = String(s || '').replace(/\s*\([^)]*\)/g, '').replace(/[.!]+$/, '').trim(); var w = s.split(/\s+/).filter(Boolean);
     if (w.length > 9) w = w.slice(0, 9);
+    if (DIET && w.length && w.length < 4) { w.push('this'); w.push('turn'); }
     if (!DIET) { var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); } while (w.length && w.length < 4) w.push(pads[pi++ % 3]); }
     return w.join(' ');
   }
@@ -551,7 +552,9 @@ var WHT = (function () {
     if (k === 'income' || k === 'breakEnd') return 'Closing time: every zoo collects its income';
     return fit(P.prompt || 'Tap a lit piece to continue');
   }
-  function setNews(t, ms) { news = { t: fit(t), until: Date.now() + (ms || 3000) * slow }; clearTimeout(newsT); newsT = setTimeout(function () { if (WHP.game()) WHP.render(); }, (ms || 3000) * slow + 30); if (R.line) { R.line.textContent = news.t; R.line.classList.add('wht-news'); } }
+  function mineNow() { var G = WHP.game(), t = top(G); return !!(G && t && !G.over && !WHP.state().ai && !(G.seats[t.seat] && G.seats[t.seat].ai)); }
+  function setNews(t, ms, force) { if (DIET && !force && mineNow()) return;   // diet: on your turn the sentence says what to do, never a recap
+    news = { t: fit(t), until: Date.now() + (ms || 3000) * slow, force: !!force }; clearTimeout(newsT); newsT = setTimeout(function () { if (WHP.game()) WHP.render(); }, (ms || 3000) * slow + 30); if (R.line) { R.line.textContent = news.t; R.line.classList.add('wht-news'); } }
 
   // ------------------------------------------------------------------ motion: FLIP every keyed piece from where it was
   function rects() { var o = {}; if (!root) return o; root.querySelectorAll('[data-k]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o[e.getAttribute('data-k')] = r; }); return o; }
@@ -801,7 +804,7 @@ var WHT = (function () {
     G.log.slice(-60).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what; } if (t) w.appendChild(el('li', '', t)); });
     WHP.openWin('Game log', w);
   }
-  return { statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; },
+  return { say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; },
     setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; },
     step: function () { var G = WHP.game(); return G ? stepOf(G) : ''; }, caption: function () { return R.line ? R.line.textContent : ''; }, rings: function () { return rings; }, changed: function () { return lastChanged; }, replay: replay };
 })();
