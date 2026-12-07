@@ -351,6 +351,7 @@ T2.line = function () {
     return T2.w9(rv + ' is moving: watch the gold rings', 'The rival is moving: watch the rings');
   }
   if (T2.bestTarget === 'fate' && T2.sel < 0) return 'A fate card was dealt: tap to read it';
+  if ((T2.bestTarget || '').indexOf('r:') === 0) { var ge = document.getElementById('rg-' + T2.bestTarget.slice(2)), bo = document.getElementById('board'); if (ge && bo) { var gq = ge.getBoundingClientRect(), bq = bo.getBoundingClientRect(); if (gq.width && (gq.right < bq.left + 8 || gq.left > bq.right - 8 || gq.bottom < bq.top + 8 || gq.top > bq.bottom - 8)) return 'The glowing place is off view: drag the map'; } }
   if (G.pend) {
     var p = G.pend, h = p.h;
     if (h === 'battle') { var st = p.d.stage, ks = tg.btok.map(function (o) { return o.m.t; }).join(' ');
