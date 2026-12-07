@@ -117,7 +117,7 @@
   T2.huntGo = function () { var n = T2.huntN(), m = validMoves(G).filter(function (x) { return x.t === 'hunt' && x.n === n; })[0]; if (m) { T2.rolling = true; T2.sfx('rattle'); T2.play(m); } };
   // ------------------------------------------------ rival dice: a dark die flies from the rival seat to where it acted
   DR.fly = function (rid) {
-    if (!T2.fx()) return; var seat = document.getElementById('t2seat'), g = document.getElementById('rg-' + rid); if (!seat || !g) return;
+    if (!T2.fx()) return; var seat = document.getElementById('t2say'), g = document.getElementById('rg-' + rid); if (!seat || !g) return;
     var a = seat.getBoundingClientRect(), b = g.getBoundingClientRect(); if (!b.width) return;
     var f = document.createElement('div'); f.className = 't2fly ' + (T2.me() === 'D' ? 'g' : 'd'); f.setAttribute('data-tbl', '1'); f.style.left = (a.left + a.width / 2) + 'px'; f.style.top = (a.top + a.height / 2) + 'px';
     document.body.appendChild(f); void f.offsetWidth; f.style.transform = 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) rotate(200deg)';
