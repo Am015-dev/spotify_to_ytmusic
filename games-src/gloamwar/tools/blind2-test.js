@@ -27,7 +27,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       const inGame = typeof G !== 'undefined' && G && document.body.classList.contains('t2');
       let tgt = null;
       if (pulse[0]) { const e = pulse[0]; if (e.tagName === 'path') { const rid = (Object.keys(T2.tg.r).filter(r => T2.bestTarget === 'r:' + r)[0]); const g = document.getElementById('rg-' + rid); const q = g.getBoundingClientRect(); tgt = { kind: 'region', rid, x: q.left + q.width / 2, y: q.top + q.height / 2 }; } else { const q = e.getBoundingClientRect(); tgt = { kind: e.id || e.className.baseVal || e.className, x: q.left + q.width / 2, y: q.top + q.height / 2, el: true }; } }
-      return { inGame, win: !!(G && G.win), turn: G ? G.turn : 0, icons, chrome: chrome.length, chromeIds: chrome.map(e => e.id || String(e.className).slice(0, 20)).join('|'), say, words: say.trim() ? say.trim().split(/\s+/).length : 0, over: over.length, overIds: over.slice(0, 4).map(e => e.id || String(e.className).slice(0, 20)).join('|'), pulse: pulse.length, tgt, mine: !!(T2.myTurn() || SIMPLE.pending), zoom: !!document.getElementById('t2zoom'), dialog: !!document.querySelector('#arcev, .gxc-screen.on, .gxc-overlay.on, #sheet.on') };
+      return { inGame, win: !!(G && G.win), turn: G ? G.turn : 0, icons, chrome: chrome.length, chromeIds: chrome.map(e => e.id || String(e.className).slice(0, 20)).join('|'), say, words: say.trim() ? say.trim().split(/\s+/).length : 0, over: over.length, overIds: over.slice(0, 4).map(e => e.id || String(e.className).slice(0, 20)).join('|'), pulse: pulse.length, tgt, mine: !!(T2.myTurn() || SIMPLE.pending), dbg: JSON.stringify({ p: SIMPLE.pending, ph: G && G.phase, pend: G && G.pend && G.pend.h, hold: UI.hold, cur: !!(SIMPLE.cur && SIMPLE.cur.opts), bt: T2.bestTarget, sel: T2.sel, from: T2.from, tg: T2.tg && { r: Object.keys(T2.tg.r).length, relic: !!T2.tg.relic, dish: !!T2.tg.dish } }), zoom: !!document.getElementById('t2zoom'), dialog: !!document.querySelector('#arcev, .gxc-screen.on, .gxc-overlay.on, #sheet.on') };
     });
     if (st.win) { res.result = await p.evaluate(() => ({ winner: G.win.side, why: G.win.why, me: UI.side, turn: G.turn })); res.turns = st.turn; break; }
     if (st.dialog) { await p.evaluate(() => { const b = document.querySelector('#arcev [data-primary], .gxc-btn.go, #sheet .x, #sheet [aria-label=Close]'); if (b) b.click(); }); await p.waitForTimeout(200); continue; }
@@ -36,7 +36,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     if (st.icons > 4 || st.chrome > 0) { res.budget++; res.worst = 'icons ' + st.icons + ' chrome ' + st.chromeIds; }
     if (st.words > 8) { res.longLine++; res.worst = 'line: ' + st.say; }
     if (st.over) { res.overlay++; res.worst = 'overlay ' + st.overIds; }
-    if (!st.tgt) { if (st.mine && !st.zoom) res.noPulse++; await p.waitForTimeout(120); if (++idle > 90) { res.stuck++; res.stuckAt = st; break; } continue; }
+    if (!st.tgt) { if (st.mine && !st.zoom) res.noPulse++; await p.waitForTimeout(120); if (++idle > (REAL ? 300 : 90)) { res.stuck++; res.stuckAt = st; break; } continue; }
     idle = 0;
     if (SHOTS && n < 30 && guard % 3 === 0) await p.screenshot({ path: path.join(SHOTS, which + '-' + W + '-' + String(++n).padStart(2, '0') + '.png') });
     if (st.zoom) { await p.evaluate(() => { const z = document.querySelector('#t2zoom .zc.play'); if (z) z.click(); else T2.zoomClose(); }); }

@@ -1,7 +1,7 @@
 /* Basileia tabletop 2 (tab2.js): the board, its printed border tracks, the table edge with dice, cards and the scenario card. Loaded last. */
 body.t2 #tbar, body.t2 #dock, body.t2 #toast, body.t2 #gwban, body.t2 #pbeat, body.t2 #sscene, body.t2 #dtray, body.t2 #zoomb, body.t2 #swhy,
 body.t2 #tbgoal, body.t2 #tbrib, body.t2 .pa-ring, body.t2 #dcard, body.t2 .gwfloat, body.t2 .float, body.t2 #battle, body.t2 #sall, body.t2 .ptoast, body.t2 #coach,
-body.t2 #gxscn-tag, body.t2 .arcf, body.t2 .arcwt, body.t2 .arcpaths, body.t2 .arcfronts, body.t2 .gw-mark, body.t2 #gwmarks, body.t2 #ribbons, body.t2 #arcfr { display: none !important; }
+body.t2 #gxscn-tag, body.t2 .arcf, body.t2 .arcwt, body.t2 .arcpaths, body.t2 .arcfronts, body.t2 .gw-mark, body.t2 #gwmarks, body.t2 #ribbons, body.t2 #arcfr, body.t2 .gwlive { display: none !important; }
 body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto minmax(0, 1fr) auto !important; background: #3b2414 radial-gradient(ellipse at 50% 40%, #6b4527 0%, #3b2414 70%, #24150b 100%) !important; }
 body.t2 #t2top { grid-row: 1; grid-column: 1; }
 body.t2 #t2rim { grid-row: 2; grid-column: 1; }
@@ -61,6 +61,8 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 .t2cards { display: flex; align-items: flex-end; gap: 8px; min-height: 76px; margin-top: 10px; }
 .t2scen { flex: 0 0 auto; width: 54px; height: 74px; border-radius: 5px; background: #f3e2b8 linear-gradient(160deg, #f8ecd0, #e2c992); border: 2px solid #8a6326; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); transform: rotate(-4deg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: #3a2410; font: 700 13px/1 'IM Fell English SC', serif; }
+.t2fate { flex: 0 0 auto; width: 54px; height: 74px; border-radius: 5px; border: 2px solid #1a0805; background: #5b3a8a repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 3px, transparent 3px 8px); box-shadow: 0 0 0 3px #ffd76a, 0 0 14px #ffd76a; display: grid; place-items: center; transform: rotate(5deg); cursor: pointer; animation: t2deal .5s ease both; }
+@keyframes t2deal { from { transform: translate(60px, -40px) rotate(40deg); opacity: 0; } to { transform: rotate(5deg); opacity: 1; } }
 .t2hand { flex: 1; display: flex; justify-content: center; align-items: flex-end; min-width: 0; height: 80px; }
 .t2card { width: 54px; height: 76px; margin: 0 -9px; border-radius: 5px; background: #f6ead0; border: 2px solid #3a2410; box-shadow: 0 3px 6px rgba(0, 0, 0, .55); transform: rotate(var(--r, 0deg)) translateY(calc(var(--lift, 0px)));
   transform-origin: 50% 120%; transition: transform .18s; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; position: relative; }
