@@ -1,3 +1,5 @@
+> **INVALID REVIEW (orchestrator note, 7 Dec):** the sealed truth log for all 5 moments shows no Basileia game in progress (no turn, no phase), and the game described below (flag orders, hourglass button, teal frame, lamps placed on a track) is not this game's table. The reviewer's driver almost certainly reached another session's page. Not scored; replaced by CASUAL-REVIEW-6.md.
+
 # Basileia casual review 5: "can I follow every turn?"
 
 - **Persona:** 30-year-old phone gamer (match-3, battle royale, card battlers), has never played a tabletop strategy game.
