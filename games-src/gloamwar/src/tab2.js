@@ -216,7 +216,7 @@ T2.fitAll = function () {   // the board fills its place on the table edge to ed
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
-      if (u) { var bz = b.getBoundingClientRect(), fz = Math.max(1, Math.min(2, Math.min(bz.width / (u.r - u.l), bz.height / (u.b - u.t)) * .96)); if (fz > 1.02) { var cx = (u.l + u.r) / 2 - bz.left, cy = (u.t + u.b) / 2 - bz.top; MV.tx = cx - (cx - MV.tx) * fz; MV.ty = cy - (cy - MV.ty) * fz; MV.k *= fz; MV.apply(); MV.tx += bz.width / 2 - cx; MV.ty += bz.height / 2 - cy; MV.apply(); T2.keepIn(); MV.apply(); T2.allK = MV.k; try { MV.labels(); } catch (e) { } return; } }
+      if (u) { var bz = b.getBoundingClientRect(), fz = Math.max(1, Math.min(1.6, Math.min(bz.width / (u.r - u.l), bz.height / (u.b - u.t)) * .96)); if (fz > 1.02) { var cx = (u.l + u.r) / 2 - bz.left, cy = (u.t + u.b) / 2 - bz.top; MV.tx = cx - (cx - MV.tx) * fz; MV.ty = cy - (cy - MV.ty) * fz; MV.k *= fz; MV.apply(); MV.tx += bz.width / 2 - cx; MV.ty += bz.height / 2 - cy; MV.apply(); T2.keepIn(); MV.apply(); T2.allK = MV.k; try { MV.labels(); } catch (e) { } return; } }
     }
     var fr = T2.focusRid(), g = fr && document.getElementById('rg-' + fr);
     if (g) { var gq = g.getBoundingClientRect(), bb2 = b.getBoundingClientRect(); MV.tx += (bb2.left + bb2.width / 2) - (gq.left + gq.width / 2); MV.ty += (bb2.top + bb2.height / 2) - (gq.top + gq.height / 2); }
@@ -328,7 +328,7 @@ T2.matHtml = function () {
 // ---------------------------------------------------------------- the one line: what to do now and why, 4-9 words, never blank
 T2.w9 = function (a, b) { return String(a).trim().split(/\s+/).length <= 9 ? a : b; };
 T2.USE = { cmove: 'walk the relic', chide: 'hide the relic', csep: 'send a hero off', charmove: 'move a hero', nzmove: 'fly a Lamp Wraith', amove: 'march an army', lmove: 'march an army',
-  attack: 'attack the enemy', lattack: 'attack the enemy', sortie: 'break the siege', dip: 'stir a nation', recruit: 'raise new troops', hero: 'bring a hero', minion: 'bring a captain', draw: 'draw a card', card: 'play a card' };
+  attack: 'attack the enemy', lattack: 'attack the enemy', sortie: 'break the siege', dip: 'stir a nation', recruit: 'raise new troops', hero: 'bring a hero', minion: 'bring a strategos', draw: 'draw a card', card: 'play a card' };
 T2.usesOf = function (tg) {   // what the lifted die can do, from its glowing targets
   var u = [], add = function (s) { if (u.indexOf(s) < 0) u.push(s); };
   if (tg.relic) add('walk the relic');
@@ -414,7 +414,7 @@ T2.sum1 = function (e) {   // one log line in the player's words (<= 9 words), o
     case 'recruit': return who + ' raised troops at ' + tail(/joins at (.+)$/);
     case 'hit': return T2.w9(tail(/^(.+) takes/) + ' was hit', 'A town was hit');
     case 'death': return T2.w9(tail(/^(.+) falls/) + ' fell', 'A hero fell');
-    case 'hero': case 'minion': return T2.w9(tail(/^(.+?) (?:rises|enters)/) + ' joined at ' + tail(/at (.+)$/), 'A new leader joined');
+    case 'hero': case 'minion': return T2.w9(tail(/^(.+?) (?:rises|enters)/) + ' joined at ' + tail(/at (.+)$/), 'A new hero joined');
     case 'charmove': return T2.w9(tail(/^(.+) goes to/) + ' went to ' + tail(/goes to (.+)$/), 'A hero moved');
     case 'rider': return T2.w9(x, 'A Lamp Wraith moved');
     case 'retreat': return 'Defenders retreated to ' + tail(/retreat to (.+)$/);
@@ -507,7 +507,7 @@ T2.guideZoom = function () {
 };
 T2.paint = function () {
   if (!T2.build()) return;
-  T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); T2.track(); T2.say = T2.line();
+  T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ T2.track(); T2.say = T2.line();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
   document.getElementById('t2tray').innerHTML = T2.trayHtml();
   T2.board(); T2.battle(); T2.wireDom(); T2.ghost();
