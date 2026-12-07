@@ -95,7 +95,7 @@
   {
    "id": "headstart",
    "where": "setup",
-   "how": "the rival starts with extra money and appeal"
+   "how": "boss game: a full game against your sharpest rival so far"
   },
   {
    "id": "promised",
@@ -1692,15 +1692,12 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4
-    },
     "edge": 0
    },
    "ifs": [],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -1715,7 +1712,7 @@
     "lim": 30,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -2997,9 +2994,6 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 6
-    },
     "edge": 7
    },
    "ifs": [
@@ -3029,7 +3023,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -3045,7 +3039,7 @@
     "lim": 34,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -3641,10 +3635,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 3
-    },
-    "edge": 5
+    "edge": 4
    },
    "ifs": [
     {
@@ -3677,7 +3668,7 @@
     "lim": 36,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -4265,11 +4256,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 8,
-     "appeal": 2
-    },
-    "edge": -1
+    "edge": 0
    },
    "ifs": [
     {
@@ -4289,7 +4276,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -4310,7 +4297,7 @@
     "lim": 40,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -4475,7 +4462,7 @@
     "lim": 44,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -5203,10 +5190,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4
-    },
-    "edge": 3
+    "edge": 2
    },
    "ifs": [
     {
@@ -5364,11 +5348,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4,
-     "appeal": 2
-    },
-    "edge": 5
+    "edge": 3
    },
    "ifs": [
     {
@@ -5388,7 +5368,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -5404,7 +5384,7 @@
     "lim": 48,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -6562,9 +6542,6 @@
      "Juniper",
      "Ferris"
     ],
-    "rb": {
-     "money": 5
-    },
     "edge": 0
    },
    "ifs": [
@@ -6600,7 +6577,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -6616,7 +6593,7 @@
     "lim": 52,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -7363,11 +7340,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4,
-     "appeal": 1
-    },
-    "edge": 5
+    "edge": 3
    },
    "ifs": [
     {
@@ -7679,12 +7652,8 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 10,
-     "appeal": 4
-    },
     "ff": 8,
-    "edge": 2
+    "edge": 0
    },
    "ifs": [
     {
@@ -7707,7 +7676,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -7723,7 +7692,7 @@
     "lim": 63,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
