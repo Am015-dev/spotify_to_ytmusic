@@ -59,7 +59,7 @@ const AUDIT = () => {
   if (bar) [...bar.querySelectorAll('*')].filter(vis).forEach(e => { if (e.matches('button')) res.topBtns++; else if (!e.closest('button')) res.topOther.push(e.tagName + '.' + e.className); });
   document.querySelectorAll('body *').forEach(e => {
     if (!vis(e) || e.matches('.gx-scrim') || e.closest('#wh-final,#wh-break,.gx-drawer,.gx-sheet-win,#gxscn-tag,#gxlab-bar,[data-gx-skip],script,style')) return;
-    if (e.closest('svg.wh-mapsvg') || e.closest('#wht svg') || e.closest('.wht-strack') || e.closest('.wht-actback') || e.closest('.wht-rival') || e.matches('.wht-sn')) return;   // + printed slot numbers   // board art layers (maps, printed tracks, covered starter cards)
+    if (e.closest('svg.wh-mapsvg') || e.closest('#wht svg') || e.closest('.wht-strack') || e.closest('.wht-actback') || e.closest('.wht-rival') || e.closest('.wht-brk') || e.matches('.wht-sn')) return;   // + printed slot numbers and the printed closing-time track   // + printed slot numbers   // board art layers (maps, printed tracks, covered starter cards)
     if (e.closest(TOUCH)) return;
     if (e.matches('svg') && e.closest('#wh-map')) return;
     const cs = getComputedStyle(e), r = e.getBoundingClientRect();
@@ -75,7 +75,9 @@ const AUDIT = () => {
     if (e.matches('.wh-hex') && seen.size && [...document.querySelectorAll('.wh-hex.wh-legal')].indexOf(e) > 2) return;   // 3 lit spaces are enough per state
     seen.add(e); const r = e.getBoundingClientRect(), L = Math.max(r.left, 0), R = Math.min(r.right, innerWidth), T = Math.max(r.top, 0), B = Math.min(r.bottom, innerHeight);
     if (R - L < 6 || B - T < 6) return;
-    let px = (L + R) / 2, py = (T + B) / 2; const hit = document.elementFromPoint(px, py); if (hit && !e.contains(hit) && !hit.contains(e)) { px = L + 4; py = T + 4; }
+    let px = (L + R) / 2, py = (T + B) / 2;   // tap where the piece is really on top (a fanned card is half under its neighbour)
+    const pts = [[.5, .5], [.25, .3], [.75, .3], [.25, .75], [.75, .75], [.1, .1], [.9, .1], [.1, .9], [.9, .9]].map(([fx, fy]) => [L + (R - L) * fx, T + (B - T) * fy]);
+    const okp = pts.find(([x, y]) => { const h = document.elementFromPoint(x, y); return h && (e.contains(h) || h.contains(e)); }); if (!okp) return; px = okp[0]; py = okp[1];
     res.touch.push({ x: px, y: py, name: (e.id || e.getAttribute('aria-label') || e.getAttribute('data-act') || e.getAttribute('data-hand') || e.getAttribute('data-cell') || e.className.baseVal || e.className || '').toString().slice(0, 30) });
   });
   return res;
@@ -102,6 +104,7 @@ const SIG = () => { const d = window.GX && GX.open; return (document.body.innerH
   };
   let nTouch = 0, nDead = 0;
   for (const n of names) {
+    if (process.env.ONLY && n !== process.env.ONLY) continue;
     const st = states[n];
     if (n === 'ai') { // a rival move waiting for Continue: give the turn away first
       await load(states.turn); await pg.evaluate(() => { const L = WH.legal(WHP.game()); const m = L.find(x => x.t === 'xtok') || L.find(x => x.t === 'act'); WHP.act(m); });
@@ -126,7 +129,11 @@ const SIG = () => { const d = window.GX && GX.open; return (document.body.innerH
       if (pc) await pg.mouse.click(t.x, t.y); else await pg.touchscreen.tap(t.x, t.y);
       await pg.waitForTimeout(220);
       const s1 = await pg.evaluate(`(${SIG})()`); nTouch++;
-      if (s0 === s1) { dead.push(t.name); nDead++; }
+      if (s0 === s1 && n !== 'ai') {   // once more after the table settles (pieces slide in after a reload)
+        await load(st); await pg.waitForTimeout(600); const A2 = await pg.evaluate(`(${AUDIT})()`), t2 = A2.touch.find(z => z.name === t.name) || t; t.x = t2.x; t.y = t2.y; const r0 = await pg.evaluate(`(${SIG})()`);   // re-find the piece: the board re-measures after a reload
+        if (pc) await pg.mouse.click(t.x, t.y); else await pg.touchscreen.tap(t.x, t.y); await pg.waitForTimeout(300);
+        if (r0 === await pg.evaluate(`(${SIG})()`)) { dead.push(t.name); nDead++; if (process.env.DBG) console.log('DEAD', t.name, t.x, t.y, await pg.evaluate(([x, y]) => { const h = document.elementFromPoint(x, y); return h ? (h.tagName + '.' + (h.className.baseVal || h.className) + ' trk:' + !!(h.closest && h.closest('[data-trk]'))) : 'none'; }, [t.x, t.y])); }
+      } else if (s0 === s1) { dead.push(t.name); nDead++; }
       if (n === 'ai') { await pg.evaluate(() => { try { GX.close(); } catch (e) { } }); await pg.waitForTimeout(80); if (!(await pg.evaluate(() => WHP.state().ai))) break; }
       else await load(st);
     }
