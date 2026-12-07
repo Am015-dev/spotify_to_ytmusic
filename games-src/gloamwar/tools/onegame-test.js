@@ -52,7 +52,7 @@ const drive = async (p, side, turns) => p.evaluate(async ({ side, turns }) => {
     await p.goto(BASE); await p.waitForFunction(() => typeof startGame === 'function' && window.T2 && window.SIMPLE); await p.evaluate(HOOK);
     const r = await drive(p, side, 2); const F = await p.evaluate(() => window.FT);
     const steps = Object.keys(F.seen).sort().join(' ');
-    say(!F.stepBad.length && (side === 'D' ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 4, 5]).every(i => Object.keys(F.seen).some(k => k[0] === String(i))) && !errs.length, `mat phase (${side}): ${F.n} renders to turn ${r.turn}, steps seen ${steps}, mismatches ${F.stepBad.length} ${F.stepBad.slice(0, 3).join(' | ')} ${errs.slice(0, 2).join(' | ')}`);
+    say(!F.stepBad.length && (side === 'D' ? [0, 1, 2, 3, 4, 5] : [0, 1, 2, 4, 5]).every(i => Object.keys(F.seen).some(k => k[0] === String(i))) && !errs.length, `sentence = engine phase (${side}): ${F.n} renders to turn ${r.turn}, steps seen ${steps}, mismatches ${F.stepBad.length} ${F.stepBad.slice(0, 3).join(' | ')} ${errs.slice(0, 2).join(' | ')}`);
     say(!F.capBad.length, `sentence 4-10 words (${side}): ${F.n} renders, bad ${F.capBad.length} ${F.capBad.slice(0, 4).join(' | ')}`);
     say(!F.ringMiss.length && F.changes > 0, `one gold pulse on what changed (${side}): ${F.changes} region changes, missed ${F.ringMiss.length} ${F.ringMiss.slice(0, 6).join(' ')}`);
     await p.close();

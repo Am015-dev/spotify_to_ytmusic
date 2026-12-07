@@ -416,7 +416,8 @@ body.t2 #t2tray .t2deck { width: 56px; height: 78px; }
   body.t2 .t2say { font-size: 20px !important; line-height: 26px !important; text-align: left; }
   body.t2 #t2tray .t2d { width: 64px !important; height: 64px !important; } body.t2 #t2tray .t2d svg { width: 44px !important; height: 44px !important; }
   body.t2 .t2cards { flex-wrap: wrap; } body.t2 #t2tray .t2card { width: 120px !important; height: 168px !important; } body.t2 #t2tray .t2card .art { flex-basis: 64px; }
-  body.t2 #t2tray .t2card b { font-size: 15px !important; } body.t2 #t2tray .t2card em { font-size: 14px; }
+  body.t2 #t2tray .t2card b { font-size: 16px !important; } body.t2 #t2tray .t2card em { font-size: 16px; line-height: 1.15; }
+  body.t2 #t2tray .t2card { width: 132px !important; height: 184px !important; }
   body.t2 #t2rim { height: 24px; } .t2tr .sq { height: 10px; }
 }
 body.t2 #t2tray .t2cards { height: auto !important; min-height: 0 !important; margin: 0 !important; position: static !important; }
