@@ -23,7 +23,7 @@ SIMPLE.cats = function () {
   var n = SIMPLE.chap(), ft = G.scn && G.scn.feat, has = function (f) { return !ft || ft.indexOf(f) >= 0; }, c = { lantern: 1, attack: 1, march: 1 };
   var g = G.scn && G.scn.goal ? G.scn.goal.k : '';
   if (g === 'war') c.rally = 1;
-  if (n > 5) { if (has('politics') || has('muster')) c.rally = 1; if (has('cards')) c.card = 1; if (has('heroes')) c.heroes = 1; if (has('lamps')) c.lamp = 1; }
+  if (has('politics') || has('muster')) c.rally = 1; if (has('cards')) c.card = 1; if (has('heroes')) c.heroes = 1; if (has('lamps')) c.lamp = 1;   // each chapter adds its own real component (ch4 the cards, ch5 politics...)
   return c;
 };
 function sCat(m) {

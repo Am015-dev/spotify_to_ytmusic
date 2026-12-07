@@ -92,7 +92,7 @@ function menuInit() {
     GX.init({ key: 'gw' });
     var b = function (label, f) { var x = mk('button', 'btn', label); x.type = 'button'; x.onclick = function () { GX.close(); f(); }; return x; };
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Glossary', function () { glossary(); }), b('Tutorial', function () { startTutorial(); }), b('Restart', function () { startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
+      game: function (S) { S.appendChild(GX.row('This game', [b('Rules', function () { GXH.rules(); }), b('Glossary', function () { glossary(); }), b('Chapters', function () { CAMP.open(); }), b('Restart', function () { if (G && G.scn && window.CAMP) CAMP.direct(G.scn.id); else startGame({ side: UI.side, level: UI.level }); }), b('Title', showTitle)])); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; ls('gw-snd', v); }))); S.appendChild(GX.row('Speed', GX.seg([['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], PACE.mode(), function (v) { PACE.setMode(v); DICE.setQuick(v === 'fast'); }, 'Game speed'))); },
       help: function (S) { try { S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Basileia', version: '1.0', text: 'An original world for the Game Night Shelf. Font: IM Fell English (SIL OFL). Icons: game-icons.net by Lorc and Delapouite, CC BY 3.0. Map and tokens drawn in code.' } });

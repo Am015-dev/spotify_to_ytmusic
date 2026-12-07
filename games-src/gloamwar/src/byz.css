@@ -97,3 +97,5 @@ body.gws #tbar,#tbar{background:linear-gradient(#3a1450,#22092f)!important;borde
 #rival #hunt{color:#ffb4aa}
 #tbar .pc.d{background:linear-gradient(#24447f,#0e2858)}
 :root{--gxc-a1:#1f4f9a;--gxc-a2:#5a2370;--gxc-a3:#8e1b1b;--gxc-go:#4a1a5e;--gxc-gold:#d4a937;--gxc-road:#b8862a}
+
+#title .qrow{display:none}  /* one Start: the chapters (the full war is the last chapters, same rules) */
