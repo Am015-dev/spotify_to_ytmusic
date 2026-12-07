@@ -41,7 +41,7 @@ var CAMPX = (function () {
       case 'walk': return 'Walk the Relic ' + g.n + ' steps' + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + until;
-      case 'safe': return 'Keep the corruption below ' + g.n + until;
+      case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
     }
     return 'Win' + by;
   };
@@ -58,7 +58,7 @@ var CAMPX = (function () {
       case 'kill': return deadComps(G) >= g.n;
       case 'walk': return X.walked(G) >= g.n;
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side; });
-      case 'safe': return G.F.taint < g.n;
+      case 'safe': return G.F.taint < g.n && (!g.w || !G.scn || G.turn < G.scn.lim || X.walked(G) >= g.w);   // g.w (optional): the Relic must also walk w steps by the limit
     }
     return false;
   };
@@ -70,9 +70,9 @@ var CAMPX = (function () {
   X.check = function (G) {
     var s = G.scn; if (!s || G.win) return false;
     if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
+    if (s.surge && G.turn % s.surge === 0) X.surge(G);   // optional chapter rule (off in the base game): the rival's reinforcements keep coming
     if (s.noend) return false;   // the arc sim records trajectories past the goal
     if (s.paths && typeof ARC !== 'undefined') { var r = ARC.check(G, s.side, X.met, X.isHold); if (r.win === true) { s.won = r.p.s; return end(G, s.side, 'scn'); } if (r.win === false) return end(G, other(s.side), 'scnlost'); return false; }
-    if (s.surge && G.turn % s.surge === 0) X.surge(G);   // optional chapter rule (off in the base game): the rival's reinforcements keep coming
     var me = s.side, ok = X.met(G, s.goal, me);
     if (X.isHold(s.goal)) { if (!ok) return end(G, other(me), 'scnlost'); if (G.turn >= s.lim) return end(G, me, 'scn'); return false; }
     if (ok) return end(G, me, 'scn');

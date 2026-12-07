@@ -73,5 +73,28 @@ diet-audit: 24/24 PASS (0 elements that are neither touchable nor board art)
 ```
 
 ## Casual reviews
-REVIEWS
+Two fresh casual-gamer reviews (Opus, persona: 30-year-old phone gamer, no board games; real taps at real speed with ?fx=1; no explanation; ~15 min).
+
+| Review | Understood | Nothing distracted | Another round | FUN / CLARITY / TABLETOP / PACING / PHONE |
+|---|---|---|---|---|
+| CASUAL-REVIEW-11 | no | no | yes | 6 / 4 / 7 / 6 / 6 |
+| CASUAL-REVIEW-12 | no | no | yes | 6 / 3 / 7 / 6 / 6 |
+
+**PASS (all 'yes' from the last reviewer) is NOT met.**
+
+Fixed after review 11 (shipped before review 12): a lost chapter says why on the result card; battle rounds say who won and the
+losses, on both sides' turns; the camera never parks off the map; printed names on the border tracks (Relic road, Corruption, Goal);
+a warning before marching out of a must-hold town; the sentence's tap area is its own words only.
+
+Fixed after review 12: "they lost no" now reads "they lost none"; stale "dish" wording in the die card; a card you must discard or
+play is always shown; the Watch-found choice says what to tap ("Found! Tap the Corruption track to take it"); the Watch result waits
+for your tap instead of closing itself.
+
+Still open (what reviewers still did not understand), for the next pass:
+1. The rival acts after each of your dice (the real alternating rule): reviewers read it as "my turn ended".
+2. Map marks a newcomer cannot read: the "+N" troop badges, the "?" (relic hidden) badge, grey towns, the kiln ring path, the siege
+   tower. They are figure art, but need an inspect card on a plain tap (today only a long-press shows one).
+3. Cards live only in Table view until one is playable; both reviewers wanted their hand on the main screen.
+4. The battle tray's crests, shields and swords are unreadable; which army is mine is unclear.
+5. The camera still follows rival moves in the zoomed chapters 1-5.
 
