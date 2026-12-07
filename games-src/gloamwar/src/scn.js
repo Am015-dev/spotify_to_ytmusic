@@ -71,7 +71,7 @@
   GXS.add({ id: 'gw-gloam', name: 'Play the Night Court', ask: 'As the Night Court, can you send dice to the Watch box?', seed: 6, when: booted,
     setup: function () { begin({ side: 'G', seed: 6, simple: true }); var k = 0; while (G.phase !== 'hunt' && k++ < 20) performMove(G, AI.move(G, 'normal')); G.ev = []; SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; UI.hold = false; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#t2tray .t2hd', name: 'Watch dice in the tray' }, { kind: 'visible', sel: '#t2wbox.tgt', name: 'Watch box glows' },
-      { kind: 'fn', name: 'mat on Hunt', fn: function () { var st = document.querySelector('#t2mat .t2steps'); return st && st.getAttribute('data-step') === '2' || 'step ' + (st && st.getAttribute('data-step')); } },
+      { kind: 'fn', name: 'mat on Watch', fn: function () { var st = document.querySelector('#t2mat .t2steps'); return st && st.getAttribute('data-step') === '2' || 'step ' + (st && st.getAttribute('data-step')); } },
       { kind: 'play', name: 'hunt dice sent', snap: function () { return G.phase; }, steps: [{ sel: '#t2tray .t2hd' }, { sel: '#t2cup' }], idle: function () { return true; }, verify: function (b, a) { return b === 'hunt' && a !== 'hunt' || 'phase ' + a; } }] });
   GXS.add({ id: 'gw-book', name: 'Rulebook page from the mat', ask: 'Does the page match the phase on the mat, with a picture of the table?', seed: 6, when: booted,
     setup: function () { GXS.boardOpen(); return wait(300).then(function () { document.getElementById('t2say').click(); return wait(300); }); },
@@ -86,9 +86,10 @@
     checks: [{ kind: 'visible', sel: '#resRow .btn', name: 'Play again' }, { kind: 'tap', sel: '#resRow .btn', name: 'new game', state: function () { return !!G && !G.win; }, expect: function (b, a) { return a === true || 'no new game'; } }] });
   GXS.add({ id: 'gw-rules', name: 'Rules drawer', ask: 'Do the rules read clearly?', seed: 4, when: booted,
     setup: function () { chapterAct('c09', 4); GXH.rules(); return wait(300); },
-    checks: [{ kind: 'visible', sel: '.gxh-rules .gxh-card', name: 'rules card' },
-      { kind: 'tap', sel: '.gxh-rules .gxh-x', name: 'close the rules', state: function () { return !!document.querySelector('.gxh-rules'); }, expect: function (b, a) { return (b === true && a === false) || 'rules did not close'; } },
-      { kind: 'tap', sel: '#t2rules', name: 'Rules icon opens the turn guide', state: function () { return !!document.querySelector('#t2zoom .tguide #t2showme'); }, expect: function (b, a) { return (b === false && a === true) || 'no turn guide'; } }] });
+    checks: [{ kind: 'visible', sel: '#bk .bk-win', name: 'rulebook page' }, { kind: 'visible', sel: '#bk .bk-tabs', name: 'page tabs' },
+      { kind: 'tap', sel: '#bk [data-d="1"]', name: 'next page', state: function () { return document.getElementById('bk').getAttribute('data-page'); }, expect: function (b, a) { return b !== a || 'page did not turn'; } },
+      { kind: 'tap', sel: '#bk .bk-x', name: 'close the rulebook', state: function () { return !document.getElementById('bk').hidden; }, expect: function (b, a) { return (b === true && a === false) || 'rulebook did not close'; } },
+      { kind: 'tap', sel: '#t2rules', name: 'Rules icon opens the page of this phase', state: function () { var b = document.getElementById('bk'); return !!b && !b.hidden; }, expect: function (b, a) { return (b === false && a === true) || 'no rulebook'; } }] });
   GXS.add({ id: 'gw-menu', name: 'Game menu', ask: 'Can you read the menu?', seed: 4, when: booted,
     setup: function () { chapterAct('c09', 4); GX.show('setd'); return wait(400); },
     checks: [{ kind: 'visible', sel: '#setd .gx-drawer-head h2', name: 'Menu title' },

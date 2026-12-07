@@ -307,10 +307,10 @@ T2.rimHtml = function () {
   return road + corr + goal;
 };
 // ---------------------------------------------------------------- the turn mat (#t2mat): the turn's 5 steps, a gold disc on the current one, the seat, the one line
-T2.STEPS = [['recover', 'raven', 'Recover', 'Recover dice, draw'], ['embassy', 'lantern', 'Embassy', 'Move the relic'], ['hunt', 'eye', 'Hunt', 'Dice to the Watch'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
+T2.STEPS = [['recover', 'raven', 'Recover', 'Recover dice, draw'], ['embassy', 'lantern', 'Embassy', 'Move the relic'], ['hunt', 'eye', 'Watch', 'Dice to the Watch'], ['roll', 'die', 'Roll', 'Roll the dice'], ['act', 'hand', 'Actions', 'Use dice in turn'], ['victory', 'laurel', 'Victory', 'Check victory']];
 T2.STEXT = { recover: 'your dice come back to the tray and each side draws a card.', embassy: 'the Empire walks the relic on its road, or rests it in a city.', hunt: 'the Night Court puts dice in the Watch box to find the relic.',
   roll: 'both sides roll all their remaining action dice.', act: 'take turns, one die each: walk the relic, march, raise troops, play cards.', victory: 'the victory markers move: did anyone reach the goal? Then a new turn.' };
-T2.RULE = { recover: 'Recover: dice back to the tray, draw cards', embassy: 'Embassy: walk the relic on, or rest it', hunt: 'Hunt: dice in the Watch box find the relic',
+T2.RULE = { recover: 'Recover: dice back to the tray, draw cards', embassy: 'Embassy: walk the relic on, or rest it', hunt: 'Watch: dice in the Watch box find the relic',
   roll: 'Roll: all remaining dice are rolled together', act: 'Actions: one die each, in turn', victory: 'Victory: the markers move, then a new turn' };   // the plain rule of each phase (the caption when nothing else is said)
 T2.PAGE = { recover: 'turn', embassy: 'relic', hunt: 'watch', roll: 'dice', act: 'dice', victory: 'victory' };   // mat step -> rulebook page
 T2.phase = function () {   // which phase of the real turn the table is in, and whose disc sits on it (engine phase -> mat step; rules-notes.md 'Turn')

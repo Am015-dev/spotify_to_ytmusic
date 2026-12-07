@@ -86,7 +86,7 @@
       if (DR.key(t) !== DR.key(cur)) {
         document.querySelectorAll('.t2hov').forEach(function (x) { x.classList.remove('t2hov'); });
         DR.arrow(null); cur = t; DR.ghost(t);
-        if (t) { t.el.classList && t.el.classList.add('t2hov'); DR.say(DR.what(t)); T2.sfx('tick'); } else DR.say(o.hunt ? 'Hunt: drop dice in the Watch box' : 'Carry the die to a glowing place');
+        if (t) { t.el.classList && t.el.classList.add('t2hov'); DR.say(DR.what(t)); T2.sfx('tick'); } else DR.say(o.hunt ? 'Watch: drop dice in the Watch box' : 'Carry the die to a glowing place');
       }
     };
     var up = function (e) {
