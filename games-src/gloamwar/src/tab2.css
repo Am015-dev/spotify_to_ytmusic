@@ -18,7 +18,7 @@ body.t2 #t2top, body.t2 #t2rim, body.t2 #t2tray { display: flex; }
 .t2i:focus-visible { outline: 2px solid #ffd76a; outline-offset: 2px; }
 /* ---- the board's printed border: tracks */
 #t2rim { flex-direction: column; gap: 3px; margin: 0 6px; padding: 5px 8px 6px; background: #efe0bd linear-gradient(180deg, #f3e7c8, #e4d0a4); border: 3px solid #8a6326; border-bottom: 0; border-radius: 8px 8px 0 0;
-  box-shadow: inset 0 0 0 1px #c9a45a, inset 0 -6px 10px -6px rgba(90, 60, 20, .35); color: #3a2410; font: 12px/1.1 'Alegreya Sans', 'IM Fell English', serif; position: relative; z-index: 2; }
+  box-shadow: inset 0 0 0 1px #c9a45a, inset 0 -6px 10px -6px rgba(90, 60, 20, .35); color: #3a2410; font: 13px/1.1 'Alegreya Sans', 'IM Fell English', serif; position: relative; z-index: 2; }
 .t2row { display: flex; align-items: center; gap: 8px; min-width: 0; height: 26px; flex: 0 0 auto; } .t2row.r3 { height: auto; min-height: 22px; }
 .t2lb i { display: none; } .t2lb i svg { display: block; }
 @media (max-width: 899px) { .t2lb em { display: none; } .t2lb i { display: block; } .t2box.watch .t2lb i svg path { fill: #f3c9b5; } }
@@ -207,12 +207,12 @@ body.t2 #t2rim { flex: 1; flex-direction: row; gap: 4px; margin: 0; padding: 0; 
 .t2mrow { display: flex; align-items: stretch; gap: 6px; }
 body.t2 .t2seat { width: auto; height: auto; flex: 0 0 66px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px; cursor: pointer; animation: none; }
 body.t2 .t2seat b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .25); }
-body.t2 .t2seat em { font: 700 12.5px/1.05 'Alegreya Sans', sans-serif; font-style: normal; color: #fff8e6; text-align: center; }
+body.t2 .t2seat em { font: 700 13px/1.05 'Alegreya Sans', sans-serif; font-style: normal; color: #fff8e6; text-align: center; }
 body.t2 .t2seat.mine { box-shadow: 0 0 0 2px #ffd76a, 0 2px 3px rgba(0, 0, 0, .45); }
 .t2steps { flex: 1; display: flex; position: relative; min-width: 0; border-radius: 8px; background: rgba(90, 58, 20, .1); }
 .t2st { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 0 2px; position: relative; z-index: 2; cursor: pointer; min-width: 0; }
 .t2st i { width: 30px; height: 30px; display: grid; place-items: center; } .t2st i svg { display: block; }
-.t2st em { font: 700 12.5px/1.05 'Alegreya Sans', sans-serif; font-style: normal; color: #5a3a14; white-space: nowrap; } .t2st .lw { display: none; }
+.t2st em { font: 700 13px/1.05 'Alegreya Sans', sans-serif; font-style: normal; color: #5a3a14; white-space: nowrap; } .t2st .lw { display: none; }
 .t2st.past { opacity: .5; } .t2st.now em { color: #1a0d04; }
 .t2st + .t2st::before { content: ''; position: absolute; left: -4px; top: 15px; width: 8px; height: 2px; background: #8a6326; opacity: .6; }
 .t2disc { position: absolute; z-index: 1; top: 2px; left: calc((var(--i) + .5) * 100% / var(--n, 6)); width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; transition: left .5s cubic-bezier(.3, 1.3, .5, 1), top .5s cubic-bezier(.3, 1.3, .5, 1);
@@ -429,7 +429,7 @@ body.t2 .t2hds { display: contents !important; }
 body.t2 .t2dice { gap: 6px; } body.t2 .t2hd { width: 56px !important; height: 56px !important; } body.t2 #t2tray .t2wbox { min-width: 104px; }
 body.t2 #t2tray .t2done { margin-left: 4px; }
 /* review 11: the printed tracks carry their printed names (board text, ink on the border); the sentence's tap area is its own words only */
-body.t2 #t2rim { height: 24px; } .t2tr em { font: 700 12px/1 'IM Fell English SC', 'Alegreya Sans', serif; font-style: normal; color: #4a2c0e; white-space: nowrap; flex: 0 0 auto; }
+body.t2 #t2rim { height: 24px; } .t2tr em { font: 700 13px/1 'IM Fell English SC', 'Alegreya Sans', serif; font-style: normal; color: #4a2c0e; white-space: nowrap; flex: 0 0 auto; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim { height: 28px; } .t2tr em { font-size: 15px; } }
 body.t2 #t2mat { text-align: center; } body.t2 .t2say { display: inline-block !important; } body.t2 #t2tray { padding-top: 8px !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2mat { text-align: left; } }
