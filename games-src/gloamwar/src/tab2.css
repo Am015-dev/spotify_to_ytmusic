@@ -298,3 +298,6 @@ body.t2 .t2seat.ring { animation: t2seatf .4s ease-in-out 4; } @keyframes t2seat
 .btray .bhd { margin: 0 0 2px; font: 700 13px/1.1 'Alegreya Sans', sans-serif; color: #f3e2b8; max-width: 240px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { .btray .bhd, .t2ed b { font-size: 16px; } }
 html.nofx .t2ed.go i, html.nofx #t2L .t2obj.threat .ring, html.nofx body.t2 .t2seat.ring { animation: none !important; }
+body.t2 .t2toks { flex-wrap: wrap; justify-content: center; flex: 1; gap: 5px; } body.t2 .t2tok.ws { min-width: 40px; height: 44px; padding: 2px 4px; } body.t2 .t2tok.ws b { font-size: 15px; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2seat em { font-size: 18px; } .t2st .lw { font-size: 16px; } }
+body.t2 .t2dd:empty { display: none; } body.t2 .t2dice:has(.t2tok.ws) .t2dish, body.t2 .t2dice:has(.t2tok.ws) .t2cup { display: none; }
