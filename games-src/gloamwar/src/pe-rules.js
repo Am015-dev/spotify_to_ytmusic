@@ -36,7 +36,7 @@
 
   // ---------- chapters: one small board, different starts, goals and ONE twist each; the ladder adds 1-2 parts at a time ----------
   var TWISTS = {
-    sleep: 'The Court only gathers troops this time.',
+    sleep: 'The Court will not attack your capital this time.',
     raid: 'The Court rolls 4 dice.',
     walls: 'The capital starts with 2 shields.',
     storm: 'The Watch rolls 1 more die.',
@@ -49,7 +49,7 @@
     wild: 'Free towns hold 2 figures each.',
     exposed: 'The capital starts with 1 figure.',
     long: '15 rounds, but the Watch rolls 1 more die.',
-    boss: 'A Court champion holds the Furnace road.'
+    boss: 'A Court champion holds the road; the Watch rolls 1 more die.'
   };
   PE.TWISTS = TWISTS;
   var NATIONS = {   // banner province -> one power, active while its side holds that province
@@ -66,7 +66,7 @@
   PE.FACES = { B: 'March', S: 'Fortify', L: 'Relic', E: 'Watch' };
   var TWIST_CYCLE = ['raid', 'walls', 'storm', 'ahead', 'tainted', 'horse', 'swarm', 'short', 'wild', 'exposed', 'long'];
   var ALLY_CYCLE = ['va', 'gr', 'df', 'hl'], FOE_CYCLE = ['sh', 'cv', 'pt'];
-  PE.BAL = [5,-2,0,2,0,4,5,1,4,0,2,0,2,0,1,-3,5,0,5,5,0,0,0,5,5,0,-3,0,0,0,0,0,0,-3,5,0,0,-3,5,0,0,0,0,0,5,0,0,0,-3,0,5,0,0,0,5,0,1,0,1,1];   // BAL
+  PE.BAL = [5,0,0,6,4,6,9,1,8,0,2,0,2,0,1,-3,9,8,6,8,0,1,0,5,2,0,-3,0,1,0,0,0,0,-3,5,0,0,-3,5,-3,0,0,0,0,3,0,0,0,-3,0,8,0,0,0,5,0,1,0,1,0];   // BAL
   PE.STORY = null;   // [{title, opponent, intro:[{who,text}]}] from campaign.json (the browser sets it from window.CAMPAIGN)
   PE.NCH = 60;
   PE.chapter = function (n) {   // n = 1..60
@@ -85,7 +85,7 @@
     else if (n <= 11) { E = { 0: [2, 0, 1], 1: [1, 0, 0], 2: [1, 0, 0], 4: [1, 0, 0] }; N = { 9: [3, 0, 0], 8: [1, 0, 0], 10: [1, 0, 0], 7: [2, 0, 0] }; X = { 3: 1, 5: 1, 6: 1 }; }
     else { E = { 0: [2, 0, 1], 1: [1, 0, 0], 2: [1, 0, 0], 4: [1, 0, 0] }; N = { 12: [3, 0, 1], 11: [1, 0, 0], 13: [1, 0, 0], 9: [2, 0, 0], 7: [1, 0, 0] }; X = { 3: 1, 5: 1, 6: 1, 8: 1, 10: 1 }; }
     c.E = E; c.N = N; c.X = X;
-    c.twist = n === 1 ? 'sleep' : n === 2 ? null : n === 3 ? 'ahead' : (n % 20 === 0 || (n > 20 && n % 10 === 5)) ? 'boss' : TWIST_CYCLE[(n * 7) % TWIST_CYCLE.length];
+    c.twist = n === 1 ? 'sleep' : n === 2 ? null : n === 3 ? 'ahead' : n === 7 ? 'tainted' : (n % 20 === 0 || (n > 20 && n % 10 === 5)) ? 'boss' : TWIST_CYCLE[(n * 7) % TWIST_CYCLE.length];
     var t = c.twist;
     if (n === 1) c.rounds = 6;
     if (t === 'raid') c.courtDice = 4;
@@ -93,15 +93,16 @@
     if (t === 'storm') c.watch += 1;
     if (t === 'ahead') { c.relic = 2; if (n > 3) c.corr = 2; }
     if (t === 'tainted') c.corr = 3;
-    if (t === 'horse') { c.E[0] = [1, 1, c.E[0][2]]; if (c.E[1]) c.E[1] = [0, 1, 0]; Object.keys(c.N).forEach(function (k) { if (c.N[k][0] < 3) c.N[k][0]++; }); }
+    if (t === 'horse') { c.E[0] = [1, 1, c.E[0][2]]; if (c.E[1]) c.E[1] = [0, 1, 0]; Object.keys(c.N).forEach(function (k) { if (c.N[k][0] + c.N[k][1] < 3) c.N[k][1]++; else if (c.N[k][0] > 0) { c.N[k][0]--; c.N[k][1]++; } }); }
     if (t === 'swarm') { Object.keys(c.X).slice(-2).forEach(function (k) { c.N[k] = [1, 0, 0]; delete c.X[k]; }); }
     if (t === 'short') c.rounds = 9;
     if (t === 'wild') Object.keys(c.X).forEach(function (k) { c.X[k] = 2; });
     if (t === 'exposed') c.E[0] = [1, 0, c.E[0][2]];
     if (t === 'long') { c.rounds = 15; c.watch++; }
-    if (t === 'boss') { c.boss = n <= 3 ? 5 : c.lit.indexOf(9) >= 0 ? 9 : 7; c.N[c.boss] = [1, 0, 0]; c.rounds = 14; }
+    if (t === 'boss') { c.boss = n <= 3 ? 5 : c.lit.indexOf(9) >= 0 ? 9 : 7; c.N[c.boss] = [1, 0, 1]; c.rounds = 12; c.watch++; }
     var b = PE.BAL[n - 1] || 0, ks = Object.keys(b > 0 ? c.N : c.E), side = b > 0 ? c.N : c.E;   // balance: extra figures from the sim tuner (pe-tune.js)
-    for (var k = 0; k < Math.abs(b); k++) { var key = ks[k % ks.length]; if (side[key][0] + side[key][1] < 3) side[key][0]++; }
+    if (b >= 9) c.courtDice = 4;   // the tuner's last step: the Court rolls a fourth die
+    for (var k = 0; k < Math.min(8, Math.abs(b)); k++) { var key = ks[k % ks.length]; if (side[key][0] + side[key][1] < 3) side[key][0]++; else if (b > 0) { var fk = Object.keys(c.X).filter(function (x) { return c.X[x] < 3; })[0]; if (fk != null) c.X[fk]++; } }
     c.hold = Math.ceil(c.lit.length * 0.57);   // hold this many provinces at 3 round ends in a row = victory (8 of 14)
     var st = PE.STORY && PE.STORY[n - 1];
     c.title = st ? st.title : 'Chapter ' + n; c.opponent = st ? st.opponent : 'the Night Court'; c.intro = st ? st.intro : [];
@@ -212,6 +213,7 @@
     for (k = 0; k < p.f; k++) d.push({ b: plus, kind: 'f' });
     for (k = 0; k < p.h; k++) d.push({ b: 1 + plus, kind: 'h' });
     if (p.boss) { d.push({ b: 1, kind: 'boss' }); d.push({ b: 1, kind: 'boss' }); d.push({ b: 1, kind: 'boss' }); }
+    if (!att && (i === 0 || i === 12)) d.push({ b: 0, kind: 'w' });   // R29: the capital's golden walls and the Furnace's gate always roll one extra defender die
     if (!att) { var smith = p.o === 'E' && natOn(s, 'df') ? 2 : 1; for (k = 0; k < p.sh * smith; k++) d.push({ b: 0, kind: 's' }); }
     return d;
   }
@@ -230,7 +232,7 @@
   PE.odds = function (s, from, t, side) {
     var ps = planned(s).ps, q = split(JSON.parse(JSON.stringify(ps[from]))), att = { f: q.f, h: q.h, sh: 0, boss: false }, def = ps[t], tmp = { rs: 12345 }, wins = 0, N = 400;
     if (figs(def) === 0 && def.sh === 0) return 1;
-    var key = [att.f, att.h, def.f, def.h, def.sh, def.boss ? 1 : 0, def.o, side === 'N' && natOn(s, 'pt') && from === NATIONS.pt.p ? 1 : 0, def.o === 'E' && natOn(s, 'df') ? 1 : 0].join();
+    var key = [t === 0 || t === 12 ? 1 : 0, att.f, att.h, def.f, def.h, def.sh, def.boss ? 1 : 0, def.o, side === 'N' && natOn(s, 'pt') && from === NATIONS.pt.p ? 1 : 0, def.o === 'E' && natOn(s, 'df') ? 1 : 0].join();
     if (ODDS[key] != null) return ODDS[key];
     for (var k = 0; k < N; k++) { var aa = JSON.parse(JSON.stringify(att)), dd = JSON.parse(JSON.stringify(def)), r = battle(tmp, aa, dd, s, side, from, t); lose(dd, r.dL); lose(aa, r.aL); if (figs(dd) === 0 && figs(aa) > 0) wins++; }
     return (ODDS[key] = wins / N);
@@ -354,7 +356,7 @@
       PE.unplaced(s).forEach(function (i) {
         var k = s.dice[s.turn][i];
         PE.targets(s, k).forEach(function (t) {
-          if (sleep && k === 'B' && typeof t === 'number' && s.p[t].o !== s.turn) return;
+          if (sleep && k === 'B' && t === 0) return;   // chapter 1: the Court never strikes the capital
           var v = scoreMove(s, k, t, st) + (noise ? (rnd(r) - 0.5) * 2 * noise : 0);
           if (level === 'hard' && k === 'B' && typeof t === 'number' && s.p[t].o === s.turn) {   // look one die ahead: a muster that sets up a march
             PE.place(s, i, t); var nx = PE.unplaced(s).filter(function (j) { return s.dice[s.turn][j] === 'B'; });

@@ -1,0 +1,74 @@
+# Basileia: Phone Edition (the new default game, 7 Dec 2026)
+
+Owner, 7 Dec: "Basileia steps are very confusing; make it like a board game but that plays on phone, less distractions." Attempt ~12 had
+104 regions, 8 nations, 4+ die types, event cards and 60 chapters of steps. This edition **fixes the game, not the screen**: a small board,
+3 dice, 3 beats a turn. The old full game stays untouched as **Menu > Classic Edition** (the classic title gets a "Phone Edition" button back).
+
+## The game in one minute
+- 2 players: you (the Empire, purple and gold) against the Night Court (AI, ash and green). 14 provinces on one painted map: your capital
+  Chrysopolis (gold dome) at the near edge, the Great Furnace (Kaustra) at the far edge.
+- The **relic road** (8 steps, capital gate to the Furnace) runs up the left edge of the board with the Embassy figure on it. The
+  **Corruption track** (0-8, skull at 8) runs up the right edge. The **Watch mat** (its dice) lies at the far edge beside the Court's dice tray.
+- Your turn = 3 beats: **Roll** (tap your tray: 3 ivory dice tumble), **Place** (each die goes onto a province, the road or the Corruption
+  track; the next die comes to your hand by itself; tap a glowing place or drag the die there; tap a placed die to take it back),
+  **Done** (the gold hourglass). The dice then resolve in the order you placed them; then the Court rolls and places its dice one at a time.
+- Win: the relic reaches the Furnace, or you hold enough provinces (8 of 14) at 3 round ends in a row (or take a champion's province).
+  Lose: the capital falls, Corruption reaches 8, or the chapter's rounds run out.
+- Pieces: Skutatoi (foot) and Cataphracts (horse, +1 in battle); 1-3 figures per province, no number badges. Shields are tokens.
+- Cards (one use per chapter, unlocked on the ladder): Greek Fire, Call the Varangians, Patriarch's Blessing.
+
+## Rules checklist (one assertion each in `node pe-test.js`, 28/28 pass)
+Rules module: `src/pe-rules.js` (no DOM, runs in node and the browser). Chapters, AI and bots are in the same file.
+
+| # | Rule |
+|---|---|
+| R1 | 14 provinces, one connected map, each touches 2+ others; the capital is 4+ steps from the Furnace |
+| R2 | The side to act rolls 3 dice from its chapter's faces (the Court rolls 4 on a raid / with the Corsairs banner) |
+| R3 | A Relic die goes only on the road, never past the Furnace |
+| R4 | A Fortify die: your province with fewer than 2 shields, or the Corruption track when Corruption > 0 (from chapter 4) |
+| R5 | March on your province: +1 Skutatos (max 3); on a full province a Skutatos becomes a Cataphract (from chapter 5) |
+| R6 | March on another province: only next to your province with 2+ figures |
+| R7 | The march comes from the neighbour with the most movable figures |
+| R8 | All figures but one march |
+| R9 | A placed die can be taken back until Done; placements that depended on it are dropped |
+| R10 | An empty, unshielded province is simply taken |
+| R11 | Battle dice: one per figure; Cataphract +1; each shield one defender die; a champion rolls 3 dice at +1 |
+| R12 | Highest against highest; ties go to the attacker; each lost pair costs one figure |
+| R13 | Taken when no defender is left: survivors move in, shields go; a failed attack goes home |
+| R14 | Watch dice = chapter dice + Court eyes, +1 if the relic stands in Court land, -1 in yours, never under 1 |
+| R15 | Each skull adds 1 Corruption; the Court's eyes are spent by the roll |
+| R16 | At 6+ Corruption a skull pushes the relic back one station |
+| R17 | The relic reaching the Furnace wins at once (no Watch roll) |
+| R18 | Corruption 8 loses |
+| R19 | The capital falling loses |
+| R20 | Holding enough provinces at 3 round ends in a row wins; dropping below resets the count |
+| R21 | Running out of rounds loses |
+| R22 | The Court's Watch die adds a die to the next Watch roll (max 2) |
+| R23 | Cards: once per chapter; Greek Fire burns 2 figures next to you, Varangians +2 Cataphracts, Blessing Corruption -2 |
+| R24 | A nation's banner power works only while its side holds the banner province |
+| R25 | Taking the champion's province wins the chapter |
+| R26 | The ladder: 60 chapters; ch1-3 March + Relic dice only, 6 provinces; ch4 Fortify; ch5 Cataphracts; ch6 first card; ch8 Court Watch die; ch10 / ch14 more cards; ch12 banners and all 14 provinces; ch16 Court banners; ch20 first champion |
+| R27 | The AI makes only legal plans at 3 levels, and Hard beats Easy more often |
+| R28 | Same seed, same game |
+| R29 | The capital's golden walls and the Furnace gate always roll one extra defender die (asserted inside R11/R19 play) |
+
+## Chapters (progressive disclosure)
+60 chapters on the same board (the 60 story chapters of the campaign retold: title, opponent and two story lines on the chapter card,
+outro line on the result card). Each has its own start, goal line and ONE twist (the Court sleeps, raid, walls, storm, relic ahead, tainted,
+Cataphracts both sides, swarm, short night, wild towns, exposed capital, long night, champion). Balance figures per chapter come from the
+sim tuner (`node pe-tune.js`, writes `PE.BAL`). AI: Easy (noisy), Normal, Hard (no noise, looks one die ahead); the player's Rival setting
+moves it one tier and Easy adds 2 rounds.
+
+SIM_TABLE
+
+## Acceptance
+- (a) Rules module DOM-free, 28 rules, 28 assertions: `node pe-test.js` -> 28/28. AI at 3 levels. Bot sims above.
+- (b) Taps per round: the blind tester counts **5 taps a round** (roll, 3 places, hourglass; max 5 over 27 rounds); dragging is the same count.
+- (c) Main screen: 2 icons (Menu, Rules) + the 3 mats on the table, no overlays: asserted by 10 table scenarios (pe-roll, pe-place, pe-lift,
+  pe-relic, pe-placed, pe-back, pe-rival, pe-ch4, pe-full, pe-boss, pe-danger) at phone 390x763, small phone 375x553 and PC 1366x768,
+  plus 4 window scenarios (pe-rules, pe-menu, pe-card, pe-result): 45/45 pass with the universal invariants.
+- (d) Blind tester (`node pe-blind.js 3`, real touch taps, only the lit thing): wins chapters 1, 2 and 3 (retries allowed).
+- (e) Monkey 1000 taps x 3 seeds (temp copy of scripts/monkey.js with executablePath, plays on through results): MONKEY_RESULT.
+  Contact sheets: proof/phone1 (phone 402x874 with --sat 59 --sab 34, 375x667, PC 1366x768), looked at.
+
+REVIEWS
