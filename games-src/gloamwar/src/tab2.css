@@ -278,3 +278,12 @@ body.t2 #map .tok.tbf.fx .cnt { display: none; } body.t2 #map .tok.tbf.fx.t2n .c
 body.t2 .t2card b { font-size: 13px; letter-spacing: -.02em; line-height: 1; padding: 2px 1px; } .t2d.used .dw { display: none; }
 .t2st em, body.t2 .t2seat em { font-size: 13px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2card b { font-size: 16px; } .t2d .dw, .t2pl .turn { font-size: 16px; } }
+#t2R .t2ring.bat circle { stroke: #ff6a52; stroke-width: 14; animation: t2ring .9s ease-in-out infinite both; filter: drop-shadow(0 0 8px #ff6a52); }
+#t2R .t2rn { text-anchor: middle; font-family: 'Alegreya Sans', sans-serif; font-weight: 700; fill: #fff8e6; stroke: #2a1408; stroke-width: 5px; paint-order: stroke; }
+html.nofx #t2R .t2ring.bat circle { animation: none !important; }
+/* scenario audit: printed text >= 13px, card names never clipped */
+.t2d .dw { font-size: 13px; } body.t2 .t2card { width: 54px; height: 64px; margin: 0 -8px; } body.t2 .t2card b { font-size: 13px; overflow-wrap: anywhere; letter-spacing: -.03em; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { .t2d .dw { font-size: 16px; } body.t2 .t2card { width: 80px; height: 110px; margin: 0 -14px; } body.t2 .t2card b { font-size: 16px; } }
+body.t2 .t2card { margin: 0 -4px; } body.t2 .t2card b { text-align: left; padding: 2px 8px 2px 3px; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2card { margin: 0 -8px; } }
+#t2R .t2rp { fill: #2a1408; } #t2R .t2rn { stroke: none; fill: #fff8e6; }

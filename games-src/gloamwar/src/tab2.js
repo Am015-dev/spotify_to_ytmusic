@@ -13,7 +13,7 @@ T2.active = function () { return !!(T2.on && window.SIMPLE && SIMPLE.active() &&
 T2.me = function () { return UI.side; };
 T2.myTurn = function () { return !!G && !G.win && human(sideToAct(G)) && !UI.hold; };
 T2.fx = function () { return !UI.fast && !document.documentElement.classList.contains('nofx'); };
-T2.speed = function () { var m = window.PACE ? PACE.mode() : 'normal'; return { slow: 1000, normal: 620, fast: 380, instant: 150 }[m] || 620; };
+T2.speed = function () { var m = window.PACE ? PACE.mode() : 'normal'; return { slow: 1000, normal: 500, fast: 320, instant: 150 }[m] || 500; };
 T2.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 // ---------------------------------------------------------------- components on the table (chapters add one each)
 T2.chap = function () { return SIMPLE.chap(); };
@@ -338,7 +338,7 @@ T2.usesOf = function (tg) {   // what the lifted die can do, from its glowing ta
 };
 T2.line = function () {
   var tg = T2.tg || { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [] }, me = T2.me(), rv = T2.rival(), P = SIMPLE.pending;
-  if (T2.res && Date.now() < T2.res.until) return T2.res.txt;
+  if (T2.res && Date.now() < T2.res.until && !(T2.myTurn() && !SIMPLE.pending && T2.res.riv && Date.now() > T2.res.until - 1800)) return T2.res.txt;   // a rival's result gives way to your instruction sooner
   if (G.win) return G.win.side === me ? 'You won this chapter: well played!' : rv + ' won this time: try again';
   if (P === 'check') return 'New turn: the relic moves first';
   if (P === 'roll') return 'Tap the cup to roll this turn\'s dice';
@@ -363,6 +363,7 @@ T2.line = function () {
       if (/adv|stay/.test(ks)) return 'Advance into the region, or stay put';
       return 'Choose a token beside the battle'; }
     if (h === 'damage') return 'Take the corruption, or a hero takes it';
+    if (h === 'reveal') return 'The Watch saw the relic: place it on a glow';
     if (h === 'discard') return 'Too many cards: discard one glowing card';
     if (h === 'amove' || h === 'lmove') return T2.from ? 'Tap a gold region to march there' : tg.die ? 'March another army, or tap the dish' : 'Tap a glowing army to march it';
     if (h === 'recruit') return tg.die ? 'Raise more troops, or tap the dish' : 'Tap a glowing city to raise troops';
@@ -375,7 +376,7 @@ T2.line = function () {
   if (G.phase === 'hunt') return 'Send dice to the Watch to hunt the relic';
   if (T2.lamp) return T2.lampI < 0 ? 'Lamp lifted: tap the die to change' : 'Tap the face this die becomes';
   if (T2.sel >= 0) {
-    if (T2.from) return 'Tap gold to march, or red to attack';
+    if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r].some(function (x) { return x.kind === 'atk'; }); }) ? 'Tap gold to march, or red to attack' : 'Tap a gold region to march there';
     var u = T2.usesOf(tg); return u ? T2.w9('This die can: ' + u, 'This die can: ' + u.split(' or ')[0]) : 'No use here: put it in the dish';
   }
   var bt = T2.bestTarget || '', bm = T2.bestM;
@@ -403,7 +404,7 @@ T2.sum1 = function (e) {   // one log line in the player's words (<= 9 words), o
     case 'round': var m = x.match(/: (Empire|Night Court) (\d+) hits?, (Empire|Night Court) (\d+)/); if (!m) return ''; var mine = me === 'D' ? 'Empire' : 'Night Court', a = m[1] === mine ? m[2] : m[4], b = m[1] === mine ? m[4] : m[2]; return 'Battle round: you hit ' + T2.num(a) + ', they hit ' + T2.num(b);
     case 'capture': return who + ' took ' + tail(/takes (.+)$/);
     case 'company': if (/moves on/.test(x)) return 'The relic walked one step on'; if (/Road step/.test(x)) return 'The relic walked a step down the road'; if (/hides again/.test(x) || /hides$/.test(x)) return 'The relic hid from the Watch'; if (/declared/.test(x)) return 'The relic rested at ' + tail(/at (.+)$/); if (/sets foot/.test(x)) return 'The relic reached the Furnace Road!'; return '';
-    case 'reveal': return 'The relic was revealed!';
+    case 'reveal': return 'The Watch spotted the relic: it is revealed';
     case 'hunt': if (/finds them/.test(x)) return 'The Watch found the relic!'; if (/misses|finds nothing/.test(x)) return 'The Watch missed the relic'; if (/to the Watch/.test(x)) return T2.rival() === who || e.s !== me ? T2.rival() + ' sent dice to the Watch' : 'You sent dice to the Watch'; if (/sees them/.test(x)) return 'A stronghold spotted the relic'; return '';
     case 'taint': var n = x.match(/\+(\d+)/); return n ? 'The relic gained ' + T2.num(n[1]) + ' corruption' : 'The relic gained corruption';
     case 'heal': return 'The relic\'s corruption went down';
@@ -439,8 +440,8 @@ T2.track = function () {   // diff the table against the last paint: ring what c
   ch.forEach(function (r) { T2.rings[r] = now + 2000; });
   if (Object.keys(fl).length) { T2.flash = fl; T2.flashT = now + 2000; }
   T2.last = { rids: ch, fl: fl, moves: T2.movesOf(ents), res: res || (T2.last && T2.last.res) || '' };
-  if (res) T2.res = { txt: res, until: now + 3000 };
-  T2.later(2050); if (res) T2.later(3050);
+  if (res) T2.res = { txt: res, until: now + 3000, riv: !/^(You|Your)\b/.test(res) };
+  T2.later(2050); T2.later(1250); if (res) T2.later(3050);
 };
 T2.later = function (ms) { setTimeout(function () { if (T2.active()) { T2.paint(); } }, ms); };
 T2.replay = function () {   // long-press Undo: the last move again, slowly
@@ -499,7 +500,7 @@ T2.seatZoom = function () {
   T2.zoom('<div class="scard"><p class="sk">' + (ph.s === T2.me() ? 'Your turn' : T2.rival() + '\'s turn') + '</p><h3>' + now[3] + '</h3><p>Now: ' + T2.STEXT[now[0]] + '</p><p><b>' + T2.rival() + '</b> has ' + (G.hand[rs] || []).length + ' cards in hand and these dice (dim = used):</p><p class="sdice">' + (d || 'none yet') + '</p></div>', null);
 };
 T2.guideZoom = function () {
-  var h = '<div class="scard tguide"><p class="sk">Rules</p><h3>How a turn works</h3><ol>' + T2.STEPS.map(function (s) { return '<li><b>' + s[3] + '</b>: ' + T2.STEXT[s[0]] + '</li>'; }).join('') + '</ol><p>The gold disc on the mat shows the step you are in; the line under it says what to do.</p>'
+  var h = '<div class="scard tguide"><p class="sk">Rules</p><h3>How a turn works</h3><ol>' + T2.STEPS.map(function (s) { return '<li><b>' + s[3] + '</b>: ' + T2.STEXT[s[0]] + '</li>'; }).join('') + '</ol><p>The gold disc on the mat shows the step you are in; the line under it says what to do. The three plaques at the top: the road of the relic to the Furnace, its corruption (12 loses it), and your chapter goal. Tap any of them to read it.</p>'
     + '<p class="zbs"><button type="button" class="zbtn" id="t2showme">Show me the next move</button><button type="button" class="zbtn ghost" id="t2fullr">Full rules</button></p></div>';
   T2.zoom(h, null);
   var sm = document.getElementById('t2showme'), fr = document.getElementById('t2fullr');
@@ -511,9 +512,21 @@ T2.paint = function () {
   T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ T2.track(); T2.say = T2.line();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
   document.getElementById('t2tray').innerHTML = T2.trayHtml();
-  T2.board(); T2.battle(); T2.wireDom(); T2.ghost();
+  T2.board(); T2.battle(); T2.wireDom(); T2.ghost(); T2.autoClear(); T2.seeBattle();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
   if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); }, 1300); }
+};
+T2.autoClear = function () {   // battle and Watch results stay on the table 2.6 s, then clear by themselves (a tap clears them sooner)
+  var P = SIMPLE.pending; if (P !== 'round' && P !== 'hunt' || !T2.fx()) return; var k = P + G.log.length + ':' + G.turn; if (T2._ac === k) return; T2._ac = k;
+  setTimeout(function () { if (T2.active() && SIMPLE.pending === P && T2._ac === P + G.log.length + ':' + G.turn) SIMPLE.act('cont'); }, 2600);
+};
+T2.seeBattle = function () {   // a battle wholly off the board view glides into view once (the only time the table moves the camera)
+  var to = G.pend && G.pend.h === 'battle' ? G.pend.d.to : null; if (!to || T2._sb === to + G.turn) return; T2._sb = to + G.turn;
+  var g = document.getElementById('rg-' + to), b = document.getElementById('board'); if (!g || !b) return; var q = g.getBoundingClientRect(), bq = b.getBoundingClientRect();
+  if (q.right > bq.left + 20 && q.left < bq.right - 20 && q.bottom > bq.top + 20 && q.top < bq.bottom - 20) return;
+  var dx = (bq.left + bq.width / 2) - (q.left + q.width / 2), dy = (bq.top + bq.height / 2) - (q.top + q.height / 2), m = document.getElementById('map');
+  if (m && T2.fx()) { m.style.transition = 'transform .7s ease'; setTimeout(function () { m.style.transition = ''; }, 750); }
+  MV.tx += dx; MV.ty += dy; MV.clamp(); MV.apply(); setTimeout(function () { if (T2.active()) { var el = document.getElementById('t2bt'); if (el && el.className) T2.place(el, to); try { MV.labels(); } catch (e) { } } }, 760);
 };
 T2.fateOk = function () { try { return !!(T2.fate && window.ARC && ARC.due(G) && !ARC.showing && T2.myTurn() && !G.pend && !SIMPLE.pending && (G.phase === 'act' || G.phase === 'company')); } catch (e) { return false; } };
 T2.okBest = function (k) {
@@ -564,8 +577,10 @@ T2.board = function () {
   if (tg.home) h += '<path class="t2g home" d="' + poly(tg.home) + '"/>';
   Object.keys(tg.r).forEach(function (rid) { var k = tg.r[rid].some(function (x) { return x.kind === 'atk'; }) ? 'atk' : tg.r[rid].some(function (x) { return x.kind === 'from'; }) ? 'from' : 'go'; h += '<path class="t2g ' + k + (rid === bestR ? ' pulse' : '') + '" data-tap="r:' + rid + '" pointer-events="all" d="' + poly(rid) + '"/>'; });
   if (L._h !== h) { L._h = h; L.innerHTML = h; }
-  var RL = TB.layer('t2R'), now = Date.now(), rh = '';   // what just changed: a pulsing gold ring for 2 s (own layer, so other glows never restart it)
-  if (RL) { Object.keys(T2.rings).forEach(function (r) { if (T2.rings[r] < now || !REG[r]) { delete T2.rings[r]; return; } rh += '<g class="t2ring" data-r="' + r + '" transform="translate(' + REG[r].x + ',' + REG[r].y + ')"><circle r="66"/></g>'; }); if (RL._h !== rh) { RL._h = rh; RL.innerHTML = rh; } }
+  var bB = G.pend && G.pend.h === 'battle' ? G.pend.d.to : (SIMPLE.roundNow && SIMPLE.roundNow() ? SIMPLE.roundNow().to : null);
+  var RL = TB.layer('t2R'), now = Date.now(), rh = '', fs = Math.round(Math.max(18, Math.min(60, 15 / (MV.k || .5)))), nm = function (r) { var n = REG[r].n, w = Math.round(n.length * fs * .56 + fs * .8); return '<g aria-hidden="true"><rect class="t2rp" x="' + (-w / 2) + '" y="' + 90 + '" width="' + w + '" height="' + Math.round(fs * 1.35) + '" rx="' + Math.round(fs * .3) + '"/><text class="t2rn" y="' + Math.round(90 + fs * 1.02) + '" font-size="' + fs + '">' + T2.esc(n) + '</text></g>'; };
+  if (bB && REG[bB]) rh += '<g class="t2ring bat" data-b="' + bB + '" transform="translate(' + REG[bB].x + ',' + REG[bB].y + ')"><circle r="80"/>' + nm(bB) + '</g>';   // what just changed: a pulsing gold ring for 2 s (own layer, so other glows never restart it)
+  if (RL) { Object.keys(T2.rings).forEach(function (r) { if (T2.rings[r] < now || !REG[r]) { delete T2.rings[r]; return; } rh += '<g class="t2ring" data-r="' + r + '" transform="translate(' + REG[r].x + ',' + REG[r].y + ')"><circle r="66"/>' + (r === bB ? '' : nm(r)) + '</g>'; }); if (RL._h !== rh) { RL._h = rh; RL.innerHTML = rh; } }
   var co = document.getElementById('company'); if (co) { co.classList.toggle('t2tgt', !!tg.relic); co.classList.toggle('t2pulse', T2.bestTarget === 'relic'); }
   document.body.classList.toggle('t2pick', Object.keys(tg.r).length > 0);
 };
