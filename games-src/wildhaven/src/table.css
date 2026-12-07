@@ -31,7 +31,7 @@ body.wh-tableon .gx-app {
 .wht-tray[hidden] { display: none; }
 .wht-bot { grid-area: bot; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: end; min-width: 0; }
 .wht-seat { grid-area: seat; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-height: 0; overflow: hidden; padding: 8px; border-radius: 10px; background: rgba(40, 22, 10, .28); box-shadow: inset 0 0 0 1px rgba(255, 230, 190, .12); }
-.wht-boardwrap { grid-area: board; position: relative; min-height: 0; min-width: 0; padding: var(--rc); border-radius: 14px; align-self: center; justify-self: center; width: 100%; height: 100%; max-width: calc((100% ) ); box-sizing: border-box;
+.wht-boardwrap { grid-area: board; position: relative; min-height: 0; min-width: 0; padding: var(--rc); border-radius: 14px; align-self: center; justify-self: center; height: 100%; width: auto; aspect-ratio: var(--ar, 428 / 316); max-width: 100%; box-sizing: border-box;
   background: linear-gradient(160deg, #e7d6a8, #d4bd86); box-shadow: 0 2px 0 #b89c62, 0 6px 0 #8f7444, 0 14px 26px rgba(0, 0, 0, .55); }
 .wht-board { width: 100%; height: 100%; }
 .wht-board .wh-mapsvg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
@@ -194,8 +194,8 @@ body.wh-tableon .gx-app {
 
 /* phone: one part of the table at a time (Table view flips it) */
 #wht.wht-ph { --cw: 70px; --ch: 98px; --coin: 18px; padding: 4px 6px calc(4px + var(--sab, env(safe-area-inset-bottom, 0px))); gap: 4px; }
-.wht-ph .wht-mid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "board" "seat" "scn"; gap: 6px; align-content: start; }
-.wht-ph .wht-boardwrap { --rc: 17px; height: auto; aspect-ratio: var(--ar, 386 / 274); max-height: 100%; max-width: 100%; }
+.wht-ph .wht-mid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; grid-template-areas: "board" "seat" "scn"; gap: 6px; }
+.wht-ph .wht-boardwrap { --rc: 17px; height: 100%; width: auto; aspect-ratio: var(--ar, 386 / 274); max-height: 100%; max-width: 100%; min-height: 200px; }
 .wht-sline { font-size: 13px; font-weight: 700; }
 .wht-ph .wht-seat { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; gap: 8px 12px; overflow: visible; }
 .wht-ph .wht-seat .wht-track { margin-top: 16px; }
@@ -223,3 +223,6 @@ body.wh-tableon .gx-app {
 /* PC: the rival view swaps which board is large */
 .wht-pc.wht-v-rival .wht-mid { grid-template-columns: 196px 330px minmax(0, 1fr); grid-template-areas: "seat board rival" "scn board rival"; }
 @media (max-height: 700px) and (min-width: 720px) { #wht.wht-pc { --cw: 74px; --ch: 102px; } }
+
+.wht-log { font-size: 15px; line-height: 1.4; padding-left: 20px; }
+.wht-long .wht-cpic { height: 50%; } .wht-long .wht-cname { top: 50%; }

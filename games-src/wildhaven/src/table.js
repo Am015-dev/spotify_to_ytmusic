@@ -28,7 +28,7 @@ var WHT = (function () {
   function cardFace(id, o) {
     o = o || {};
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
-    var e = el('div', 'wht-card wht-' + ty); e.setAttribute('data-k', 'c-' + id);
+    var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
     var im = stem && art(stem); if (im) pic.appendChild(im); else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
@@ -465,9 +465,10 @@ var WHT = (function () {
     R.board.innerHTML = ''; R.board.appendChild(WHR.map(G, H, mine ? P : {}));
     if (G.scn && G.scn.cover != null) {   // a starter table: the board is smaller (the covered columns are not on the table yet)
       R.board.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
-      var svg0 = R.board.querySelector('svg'), vb = svg0.getAttribute('viewBox').split(' ').map(Number); vb[2] = G.scn.cover * 40 + 24; svg0.setAttribute('viewBox', vb.join(' '));
-      R.boardwrap.style.setProperty('--ar', (vb[2] + 2 * 17) + ' / ' + (vb[3] + 2 * 17));
-    } else R.boardwrap.style.removeProperty('--ar');
+      var svg0 = R.board.querySelector('svg'), vb0 = svg0.getAttribute('viewBox').split(' ').map(Number); vb0[2] = G.scn.cover * 40 + 24; svg0.setAttribute('viewBox', vb0.join(' '));
+    }
+    var vb = R.board.querySelector('svg').getAttribute('viewBox').split(' ').map(Number), rc = ph ? 17 : 22;
+    R.boardwrap.style.setProperty('--ar', (vb[2] + 2 * rc) + ' / ' + (vb[3] + 2 * rc));
     try { if (window.WHZ) WHZ.decorate(G); } catch (e) { }
     trayFill(G, P, mine);
     drawActs(G, P, H, mine, R.acts); drawHand(G, P, mine); drawDisp(G, P, mine); drawBreak(G); drawSeat(G, H, R.seat); drawScn(G); drawRival(G, P);
@@ -475,6 +476,7 @@ var WHT = (function () {
     R.tray.hidden = !R.tray.childNodes.length;
     var line = mine ? words8(P.prompt) : '';
     if (mine && t && t.k === 'turn' && !WHP.ui().act) line = 'Play an action card';
+    if (mine && P.step === 2 && P.ghost && P.ghost.length && P.primary) line = 'Tap the lit spot again to build';
     R.line.textContent = line; R.line.hidden = !line;
     var un = $('#whtundo'); if (un) un.disabled = !P.undoFn;
     requestAnimationFrame(function () { ring(R.boardwrap, G); flip(old, G); physical(G, old); ghost(G, P, mine); });
@@ -492,5 +494,10 @@ var WHT = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   function aiDelay() { var s = 'normal'; try { s = localStorage.getItem('wh-speed') || 'normal'; } catch (e) { } return { slow: 1500, normal: 1000, fast: 800, tap: 1000, instant: 0 }[s] != null ? { slow: 1500, normal: 1000, fast: 800, tap: 1000, instant: 0 }[s] : 1000; }
-  return { on: function () { return ON; }, render: render, aiDelay: aiDelay, view: function () { return view; }, setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; } };
+  function logWin() {
+    var G = WHP.game(); if (!G) return; var w = el('ol', 'wht-log');
+    G.log.slice(-60).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what; } if (t) w.appendChild(el('li', '', t)); });
+    WHP.openWin('Game log', w);
+  }
+  return { on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; }, setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; } };
 })();
