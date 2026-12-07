@@ -428,3 +428,8 @@ body.t2 .t2hds { display: contents !important; }
 @media (max-width: 899px) { body.t2 #t2tray .t2card { width: 92px !important; height: 116px !important; } body.t2 #t2tray .t2card .art { flex-basis: 40px; } body.t2 #t2tray { gap: 4px; } }
 body.t2 .t2dice { gap: 6px; } body.t2 .t2hd { width: 56px !important; height: 56px !important; } body.t2 #t2tray .t2wbox { min-width: 104px; }
 body.t2 #t2tray .t2done { margin-left: 4px; }
+/* review 11: the printed tracks carry their printed names (board text, ink on the border); the sentence's tap area is its own words only */
+body.t2 #t2rim { height: 24px; } .t2tr em { font: 700 12px/1 'IM Fell English SC', 'Alegreya Sans', serif; font-style: normal; color: #4a2c0e; white-space: nowrap; flex: 0 0 auto; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim { height: 28px; } .t2tr em { font-size: 15px; } }
+body.t2 #t2mat { text-align: center; } body.t2 .t2say { display: inline-block !important; } body.t2 #t2tray { padding-top: 8px !important; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2mat { text-align: left; } }
