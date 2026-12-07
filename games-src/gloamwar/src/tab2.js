@@ -8,7 +8,8 @@
    dice tumble and stay until you tap them. The rival's turn plays as moves on the table, one at a time, no text.
    No turn rail, dock, banners, toasts, coach, odds chips or Continue buttons while T2 is on (?t2=0 turns it off). */
 var T2 = { on: true, sel: -1, from: null, lamp: false, lampI: -1, intent: null, bt: null, rc: [], ghostT: 0, snap: null, comp: {}, view: 'all', lastRoll: '', say: '' };
-try { T2.on = !/[?&]t2=0/.test(location.search) && localStorage.getItem('gw-t2') !== '0'; } catch (e) { }
+T2.on = !/[?&]t2=0/.test(location.search);   // one game: the table is the only screen (?t2=0 = developer view of the old screen)
+try { ['gwpe1', 'gwpe_ed', 'gw-t2'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { }   // saves of the archived side game are dropped cleanly
 T2.active = function () { return !!(T2.on && window.SIMPLE && SIMPLE.active() && G && !document.body.classList.contains('scr-on')); };
 T2.me = function () { return UI.side; };
 T2.myTurn = function () { return !!G && !G.win && human(sideToAct(G)) && !UI.hold; };

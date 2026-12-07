@@ -1,7 +1,3 @@
-# Phone Edition (default game, 7 Dec 2026)
-
-Sim estimate: 6.2 h for one Normal pass of the 60 Phone Edition chapters (avg rounds x 30 s / bot win rate, `node pe-sim.js`). Below 40 h: honest number, not yet met. The Classic Edition estimate follows.
-
 # The Long Night: play-time estimate
 
 Source: `camp-sim.js` batches, 20 AI-vs-AI games per chapter at the chapter's own turn limit (your side 'normal',
