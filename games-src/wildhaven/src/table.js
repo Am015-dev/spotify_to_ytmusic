@@ -419,7 +419,7 @@ var WHT = (function () {
   }
 
   // ------------------------------------------------------------------ teaching: a ghost hand on the ONE thing to touch
-  function starter(G) { return !!(G.scn && /^s0[1-5]$/.test(G.scn.id) && G.turn < 2 * G.n + 1) || !!(window.WHL && WHL.cur && WHL.cur()); }
+  function starter(G) { return !!(G.scn && (G.scn.id === 's01' || (/^s0[2-5]$/.test(G.scn.id) && G.turn < 2 * G.n + 1))) || !!(window.WHL && WHL.cur && WHL.cur()); }
   function hintEl(G, P) {
     var lit = [].slice.call(root.querySelectorAll('.wht-lit')).filter(function (e) { return e.offsetParent !== null || e instanceof SVGElement; });
     var hexLit = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal'));

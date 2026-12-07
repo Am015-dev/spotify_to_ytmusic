@@ -44,7 +44,7 @@ the fake clock or reduced motion. Sounds (synthesized): coin clack, card slide, 
 |---|---|
 | (a) chrome budget, 11 sampled states (keep, turn, association, rival turn, build supply, build, cards, discard, journey s01, lesson 1), phone + PC (`tests/table-check.js`) | phone **PASS** (10 states), PC **PASS** (14 states): 4 icons, <= 1 line, 0 outside elements |
 | (b) no fixed/absolute overlay over the board except card zoom and windows (same test) | phone + PC: **0** overlays |
-| (c) blind tester, taps only the lit thing / ghost hand, title -> lessons c1, c2, c3 -> scenario 1 (`tests/table-blind.js`) | phone PASS (46 taps after review fixes; 79 before), PC PASS (49 taps), 0 errors |
+| (c) blind tester, taps only the lit thing / ghost hand, title -> lessons c1, c2, c3 -> scenario 1 (`tests/table-blind.js`) | phone PASS (44 taps), PC PASS (70 taps), 0 errors (ghost hand: lessons, all of scenario 1, first 2 turns of s02-s05) |
 | (d) bot sims `tests/strat-sim.js --n=20`, normal AI win % s01-s10 | 80 60 75 80 55 80 45 45 40 50 (all 35-85%); shed (smallest fences) 0% everywhere |
 | (e) rules | `logic-test` 348/348; `camp-test` PASS 2765 checks |
 | (e) monkey 1000 taps x 3 seeds (temp copy with executablePath) | seeds 1/2/3: 982/956/919 steps, **0 errors, 0 stuck** |
