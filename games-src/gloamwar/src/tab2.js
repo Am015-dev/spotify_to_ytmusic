@@ -411,7 +411,7 @@ T2.line = function () {
     return tg.die ? 'Tap a glowing place, or tap Done' : 'Tap a glowing place to finish the move';
   }
   if (G.phase === 'company') return tg.road ? 'Tap the road track to enter the Furnace Road' : Object.keys(tg.r).length ? 'Tap the relic to walk, or a city to rest' : 'Tap the relic to start this turn';
-  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more hunt dice in, or tap Done' : 'Put hunt dice in the Watch box';
+  if (G.phase === 'hunt') return T2.huntN() ? 'Drag more Watch dice in, or tap Done' : 'Put Watch dice in the Watch box';
   if (T2.lamp) return T2.lampI < 0 ? 'Lamp lifted: tap the die to change' : 'Tap the face this die becomes';
   if (T2.sel >= 0) {
     if (T2.from) return Object.keys(tg.r).some(function (r) { return tg.r[r].some(function (x) { return x.kind === 'atk'; }); }) ? 'Tap gold to march, or red to attack' : 'Tap a gold region to march there';
@@ -515,7 +515,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   var done = hunt ? '<button type="button" class="t2done' + (bestT === 'cup' ? ' pulse' : '') + '" id="t2cup">Done</button>'
     : doneOk ? '<button type="button" class="t2done' + (/^(dish|die|seat)$/.test(bestT) ? ' pulse' : '') + '" id="t2dish">Done</button>' : '';
   var hr0 = T2.huntNow && T2.huntNow() ? T2.huntRange() : null, wt = '';
-  if (hr0) wt = '<span class="t2hds">' + Array.apply(null, Array(Math.max(0, hr0[1] - T2.huntN()))).map(function (x, k) { return '<span class="t2hd' + (bestT === 'hd' && k === 0 ? ' pulse' : '') + '" role="button" tabindex="0" aria-label="Hunt die: drag it into the Watch box">' + ico('eye', '#f6ead0', 30) + '</span>'; }).join('') + '</span>' + T2.wboxHtml();
+  if (hr0) wt = '<span class="t2hds">' + Array.apply(null, Array(Math.max(0, hr0[1] - T2.huntN()))).map(function (x, k) { return '<span class="t2hd' + (bestT === 'hd' && k === 0 ? ' pulse' : '') + '" role="button" tabindex="0" aria-label="Watch die: drag it into the Watch box">' + ico('eye', '#f6ead0', 30) + '</span>'; }).join('') + '</span>' + T2.wboxHtml();
   else if (Object.keys(tg.watch || {}).length) wt = '<span class="t2toks">' + Object.keys(tg.watch).map(function (n) { return '<span class="t2tok ws' + (bestT === 'watch' + n ? ' pulse' : '') + '" data-wn="' + n + '" role="button" tabindex="0" aria-label="Send ' + n + ' dice to the Watch">' + (+n ? T2.pips(Math.min(6, +n), 'g') + (+n > 6 ? T2.pips(+n - 6, 'g') : '') : ico('broken', '#2a1a05', 18)) + '</span>'; }).join('') + '</span>';
   var fate = T2.fateOk() ? '<span class="t2fate' + (bestT === 'fate' ? ' pulse' : '') + '" id="t2fate" role="button" tabindex="0" aria-label="A fate card was dealt: tap to read it"><b>' + ico('event', '#f6ead0', 26) + '</b></span>' : '';
   var cards = '', cids = T2.has('cards') ? Object.keys(tg.card || {}) : [], decks = '';
