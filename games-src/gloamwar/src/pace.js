@@ -8,7 +8,7 @@ PACE.mode = function () {
   var v = null; try { v = localStorage.getItem('gw-speed'); } catch (e) { }
   if (v === 'tap') return 'slow';   // old saves: Tap is now Slow
   if (v === 'slow' || v === 'normal' || v === 'fast' || v === 'instant') return v;
-  return window.SIMPLE && SIMPLE.chap() > 10 && SIMPLE.chap() < 99 ? 'normal' : 'slow';   // Slow (waits for every tap) for the first 10 chapters
+  return window.SIMPLE && SIMPLE.chap() > 1 && SIMPLE.chap() < 99 ? 'normal' : 'slow';   // Slow only for chapter 1 (a review found rival turns of 30-77 s)   // Slow (waits for every tap) for the first 10 chapters
 };
 PACE.setMode = function (v) { try { localStorage.setItem('gw-speed', v); } catch (e) { } };
 PACE.on = function () { return !UI.fast && window.SIMPLE && SIMPLE.active() && !!G; };
@@ -25,14 +25,14 @@ PACE.say = function (e) {
     case 'recruit': return NATIONS[e.nat].n + ' raise troops at ' + rn(e.rid);
     case 'pol': return NATIONS[e.n].n + (G.pol[e.n].s === 0 ? ' go to war' : ' move closer to war');
     case 'card': return S(e.s) + ' ' + v(e.s, 'play', 'plays') + ' ' + CARD[e.c].n;
-    case 'hunt': return e.rolls.length ? (e.hits ? 'The hunt finds the lantern' : 'The hunt misses the lantern') : null;
-    case 'tile': return e.dmg > 0 ? 'The lantern takes ' + e.dmg + ' danger' : null;
-    case 'company': return 'The lantern moves to ' + rn(e.rid);
+    case 'hunt': return e.rolls.length ? (e.hits ? 'The Watch finds the relic' : 'The Watch misses the relic') : null;
+    case 'tile': return e.dmg > 0 ? 'The relic takes ' + e.dmg + ' corruption' : null;
+    case 'company': return 'The relic moves to ' + rn(e.rid);
     case 'rider': return 'A rider flies to ' + rn(e.to);
     case 'char': return CHARS[e.c].short + ' joins at ' + rn(e.rid);
     case 'death': return CHARS[e.c].short + ' falls';
-    case 'road': return 'The lantern reaches the Ashen Road';
-    case 'reveal': return 'The lantern is revealed';
+    case 'road': return 'The relic reaches the Furnace Road';
+    case 'reveal': return 'The relic is revealed';
   }
   return null;
 };
@@ -47,7 +47,7 @@ function pNatUnits(n) { var u = 0; ['A', 'IN'].forEach(function (k) { for (var r
 function pNatRegs(n) { var v = function (r) { return REG[r].set === 'strong' ? 0 : REG[r].set === 'city' ? 1 : 2; }; return Object.keys(REG).filter(function (r) { return REG[r].nat === n; }).sort(function (a, b) { return v(a) - v(b); }); }
 function pMine(rid) { return !!REG[rid] && (controller(G, rid) === UI.side || !!armyAt(G, rid, UI.side)); }
 function pMean(e) {
-  var me = UI.side, foe = other(me), lan = me === 'D' ? 'your lantern' : 'the lantern', Lan = me === 'D' ? 'Your lantern' : 'The lantern', here = REG[G.F.loc] && G.F.road < 0 ? [G.F.loc] : [];
+  var me = UI.side, foe = other(me), lan = me === 'D' ? 'your relic' : 'the relic', Lan = me === 'D' ? 'Your relic' : 'The relic', here = REG[G.F.loc] && G.F.road < 0 ? [G.F.loc] : [];
   switch (e.k) {
     case 'pol': if (!NATIONS[e.n] || !G.pol[e.n]) return null; var nn = NATIONS[e.n].n, pl = /s$|folk$/.test(nn), st = G.pol[e.n].s, foeN = natSide(e.n) !== me, regs = pNatRegs(e.n);
       if (st === 0) return foeN ? { t: nn + (pl ? ' join' : ' joins') + ' the ' + sideName(foe) + ': ' + pNatUnits(e.n) + ' more enemy troops', why: 'Their armies can now march, attack you and raise troops.', rids: regs }
@@ -61,14 +61,14 @@ function pMean(e) {
     case 'battle': if (e.s !== foe) return null; return { t: 'Enemy attacks you at ' + rn(e.to), why: 'Lose the battle and you lose troops or the region.', rids: [e.to] };
     case 'recruit': if (!NATIONS[e.nat] || natSide(e.nat) === me) return null; return { t: 'New enemy troops at ' + rn(e.rid), why: 'More troops make its attacks stronger.', rids: [e.rid] };
     case 'card': if (e.s !== foe || !CARD[e.c]) return null; return { t: 'Rival card: ' + CARD[e.c].n, why: CARD[e.c].text || 'It bends the rules once.', rids: [] };
-    case 'hunt': if (!e.rolls.length) return null; return e.hits ? { t: 'The hunt finds ' + lan, why: 'Found: the lantern takes danger. Danger 12 loses for the Dawn.', rids: here } : { t: Lan + ' slips past the hunt', why: 'No danger this time.', rids: [] };
-    case 'tile': if (!(e.dmg > 0)) return null; return { t: Lan + ' takes ' + e.dmg + ' danger', why: 'Danger is ' + G.F.taint + ' of 12. At 12 the Dawn loses.', rids: here };
-    case 'company': if (me === 'D') return null; return { t: 'The lantern slips toward the Kiln', why: 'Hunt it down before it reaches the Kiln.', rids: REG[e.rid] ? [e.rid] : [] };
-    case 'rider': if (me === 'G') return null; return { t: 'A rider closes in on ' + rn(e.to), why: 'Riders near the lantern make the hunt stronger.', rids: [e.to] };
+    case 'hunt': if (!e.rolls.length) return null; return e.hits ? { t: 'The Watch finds ' + lan, why: 'Found: the relic takes corruption. Corruption 12 loses for the Empire.', rids: here } : { t: Lan + ' slips past the Watch', why: 'No corruption this time.', rids: [] };
+    case 'tile': if (!(e.dmg > 0)) return null; return { t: Lan + ' takes ' + e.dmg + ' corruption', why: 'Corruption is ' + G.F.taint + ' of 12. At 12 the Empire loses.', rids: here };
+    case 'company': if (me === 'D') return null; return { t: 'The relic slips toward the Furnace', why: 'Watch it down before it reaches the Furnace.', rids: REG[e.rid] ? [e.rid] : [] };
+    case 'rider': if (me === 'G') return null; return { t: 'A rider closes in on ' + rn(e.to), why: 'Riders near the relic make the Watch stronger.', rids: [e.to] };
     case 'char': if (!CHARS[e.c] || (CHARS[e.c].side || 'D') === me) return null; return { t: 'Enemy champion ' + CHARS[e.c].short + ' arrives', why: 'Each champion gives the rival one more die a turn.', rids: REG[e.rid] ? [e.rid] : [] };
     case 'death': if (!CHARS[e.c]) return null; return { t: CHARS[e.c].short + ' falls', why: (CHARS[e.c].side || 'D') === me ? 'You lose that hero for good.' : 'One enemy champion fewer: one die less for the rival.', rids: [] };
-    case 'road': return { t: 'The lantern reaches the Ashen Road', why: 'Only a few steps remain to the Kiln.', rids: [] };
-    case 'reveal': return { t: 'The hunt sees ' + lan, why: 'It must hide again before it can walk.', rids: here };
+    case 'road': return { t: 'The relic reaches the Furnace Road', why: 'Only a few steps remain to the Furnace.', rids: [] };
+    case 'reveal': return { t: 'The Watch sees ' + lan, why: 'It must hide again before it can walk.', rids: here };
   }
   return null;
 }

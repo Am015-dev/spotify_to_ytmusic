@@ -10,16 +10,16 @@ var CAMPX = (function () {
   X.FEAT = {
     dice: { n: 'Action dice', t: 'Each die is one move. Pick the lit one.' },
     armies: { n: 'Armies', t: 'March armies and win battles.' },
-    company: { n: 'The Lantern', t: 'Walk the Lantern east to the Kiln.' },
+    company: { n: 'The Relic', t: 'Walk the Relic east to the Furnace.' },
     cards: { n: 'Cards', t: 'A card bends one rule, once.' },
-    politics: { n: 'Nations', t: 'Rally a nation until it goes to war.' },
+    politics: { n: 'Nations', t: 'Levy a nation until it goes to war.' },
     muster: { n: 'Mustering', t: 'Raise new troops at home.' },
     sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
-    hunt: { n: 'The hunt', t: 'Gloam dice in the hunt box can find the Lantern.' },
+    hunt: { n: 'The hunt', t: 'Night Court dice in the watch box can find the Relic.' },
     lamps: { n: 'Lamps', t: 'A lamp turns one die to any face, once a turn.' },
-    heroes: { n: 'Heroes on the map', t: 'Companions can leave the Lantern to lead armies.' },
-    minions: { n: 'Gloam captains', t: 'The Gloam can send its dread captains to war.' },
-    road: { n: 'The Ashen Road', t: 'At the gate, the Lantern climbs the road to the Kiln.' }
+    heroes: { n: 'Heroes on the map', t: 'Companions can leave the Relic to lead armies.' },
+    minions: { n: 'Night Court strategoi', t: 'The Night Court can send its dread strategoi to war.' },
+    road: { n: 'The Furnace Road', t: 'At the gate, the Relic climbs the road to the Furnace.' }
   };
   X.featsUpTo = function (data, id) {
     var out = [], ch = data.chapters;
@@ -32,16 +32,16 @@ var CAMPX = (function () {
   X.goalText = function (g, lim, side) {
     var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
     switch (g.k) {
-      case 'road': return g.n <= 0 ? 'Bring the Lantern onto the Ashen Road' + by : 'Climb the Ashen Road to step ' + g.n + by;
-      case 'taint': return 'Push the Lantern\'s danger to ' + g.n + by;
+      case 'road': return g.n <= 0 ? 'Bring the Relic onto the Furnace Road' + by : 'Climb the Furnace Road to step ' + g.n + by;
+      case 'taint': return 'Push the Relic\'s corruption to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
       case 'war': return 'Bring ' + list((g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; })) + ' to war' + by;
-      case 'walk': return 'Walk the Lantern ' + g.n + ' steps' + by;
+      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + until;
-      case 'safe': return 'Keep the danger below ' + g.n + until;
+      case 'safe': return 'Keep the corruption below ' + g.n + until;
     }
     return 'Win' + by;
   };
@@ -56,17 +56,22 @@ var CAMPX = (function () {
       case 'clear': return !armyAt(G, g.rid, other(side));
       case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; });
       case 'kill': return deadComps(G) >= g.n;
-      case 'walk': return (G.scn && G.scn.walk || 0) >= g.n;
+      case 'walk': return X.walked(G) >= g.n;
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side; });
       case 'safe': return G.F.taint < g.n;
     }
     return false;
   };
+  // steps walked this chapter: the banked turns plus this turn's steps (so the goal chip moves the moment a walk succeeds)
+  X.walked = function (G) { var s = G.scn || {}; return (s.walk || 0) + (s.wt === G.turn ? 0 : (G.F.moved || 0)) + Math.max(0, G.F.road); };   // road steps count too
+  X.limText = function (t, lim) { return String(t || '').replace(/turn \d+/g, 'turn ' + lim); };   // goal text always shows the chapter's real turn limit
   function end(G, side, why) { G.win = { side: side, why: why }; G.phase = 'over'; log(G, side, why === 'scn' ? 'Chapter goal met' : 'Chapter lost', 'win'); return true; }
   // called at the end of every turn (engine.js endActions) when G.scn is set
   X.check = function (G) {
     var s = G.scn; if (!s || G.win) return false;
-    s.walk = (s.walk || 0) + (G.F.moved || 0);
+    if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
+    if (s.noend) return false;   // the arc sim records trajectories past the goal
+    if (s.paths && typeof ARC !== 'undefined') { var r = ARC.check(G, s.side, X.met, X.isHold); if (r.win === true) { s.won = r.p.s; return end(G, s.side, 'scn'); } if (r.win === false) return end(G, other(s.side), 'scnlost'); return false; }
     var me = s.side, ok = X.met(G, s.goal, me);
     if (X.isHold(s.goal)) { if (!ok) return end(G, other(me), 'scnlost'); if (G.turn >= s.lim) return end(G, me, 'scn'); return false; }
     if (ok) return end(G, me, 'scn');
@@ -121,15 +126,16 @@ var CAMPX = (function () {
     if (up.cards) X.op(G, ['cards', side, up.cards]);
     if (up.lamp && side === 'D') X.op(G, ['lamps', 'D', up.lamp]);
     if (up.rank) { if (side === 'D') { if (G.F.road < 0) G.F.prog += 1; if (up.rank > 1) G.F.taint = Math.max(0, G.F.taint - 1); } else X.op(G, ['put', 'blackgate', 'pt', 0, 0, up.rank]); }
-    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, feat: feats || [], u0: sideUnits(G, side),
+    G.scn = { id: c.id, side: side, goal: c.goal, lim: c.setup.lim, huntMax: c.setup.huntMax || 0, calm: !!c.setup.calm, feat: feats || [], u0: sideUnits(G, side),
       cam: sg.cam || (sg.lan || null), marks: sg.mark ? [{ region: sg.mark.region, kind: sg.mark.kind, label: sg.mark.label }] : [] };
+    if (typeof ARC !== 'undefined') ARC.deal(G, c);   // fronts, the event card and the three paths (arc.js)
     // a nation's step count may sit at 1 only if it is awake, or the track would stall; wake those
     NAT_ORDER.forEach(function (n) { if (G.pol[n].s < 3 && natSide(n) === 'G') G.pol[n].a = true; });
   };
   X.metrics = function (G) {
     var s = G.scn || {}, me = s.side || 'D', won = !!(G.win && G.win.side === me);
     return { won: won, spare: won ? Math.max(0, (s.lim || 0) - G.turn) : 0, taint: G.F.taint, comps: COMPANIONS.filter(function (c) { return G.C[c] === 'F' || REG[G.C[c]]; }).length,
-      vp: vpOf(G, me), wins: G.stats['w' + me] || 0, cards: G.stats['c' + me] || 0, caps: G.stats['k' + me] || 0, keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn };
+      vp: vpOf(G, me), wins: G.stats['w' + me] || 0, cards: G.stats['c' + me] || 0, caps: G.stats['k' + me] || 0, keep: s.u0 ? Math.round(100 * sideUnits(G, me) / s.u0) : 100, road: G.F.road, turn: G.turn, walk1: s.wmax || 0 };
   };
   // ---- profile: renown, upgrades, choice flags, awards, features (one localStorage key)
   X.KEY = 'gw-camp-v1';
@@ -137,19 +143,19 @@ var CAMPX = (function () {
   X.load = function (store) { var p = null; try { p = JSON.parse(store.getItem(X.KEY)); } catch (e) { } if (!p || p.v !== 1) p = X.blank(); var b = X.blank(); for (var k in b) if (p[k] == null) p[k] = b[k]; return p; };
   X.save = function (store, p) { try { store.setItem(X.KEY, JSON.stringify(p)); return true; } catch (e) { return false; } };
   X.UPS = {
-    vet: { n: 'Veteran guard', t: '+1 knight at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
+    vet: { n: 'Veteran guard', t: '+1 cataphract at your home stronghold each chapter.', cost: [40, 80, 140], max: 3 },
     cards: { n: 'War chest', t: '+1 card in hand at the start.', cost: [50, 110], max: 2 },
-    lamp: { n: 'Spare lamp', t: '+1 lamp in Dawn chapters.', cost: [60], max: 1 },
-    rank: { n: 'Hero rank', t: 'Dawn: the Lantern starts 1 step ahead, then 1 less danger. Gloam: +1 Shade Rider.', cost: [70, 150], max: 2 }
+    lamp: { n: 'Spare lamp', t: '+1 lamp in Empire chapters.', cost: [60], max: 1 },
+    rank: { n: 'Hero rank', t: 'Empire: the Relic starts 1 step ahead, then 1 less corruption. Night Court: +1 Lamp Wraith.', cost: [70, 150], max: 2 }
   };
   X.buy = function (p, k) { var u = X.UPS[k], lv = p.up[k] || 0; if (!u || lv >= u.max) return false; var c = u.cost[lv]; if (p.renown - p.spent < c) return false; p.spent += c; p.up[k] = lv + 1; return true; };
   X.ACH = [
-    ['first', 'First light', 'Win your first chapter.'], ['gloam', 'Other side', 'Win a chapter as the Gloam.'],
-    ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Brass melted', 'Beat the Act 2 boss.'], ['boss3', 'Dawn breaks', 'Beat the final boss.'],
+    ['first', 'First light', 'Win your first chapter.'], ['gloam', 'Other side', 'Win a chapter as the Night Court.'],
+    ['boss1', 'Marshal broken', 'Beat the Act 1 boss.'], ['boss2', 'Lamp snuffed', 'Beat the Act 2 boss.'], ['boss3', 'Night lifts', 'Beat the final boss.'],
     ['clean', 'Flawless act', 'Win every chapter of an act without a loss.'], ['three', 'Full marks', 'Get 3 stars on a chapter.'],
-    ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the Lantern on the Ashen Road.'], ['kiln', 'Unmade', 'Unmake the Hollow Crown in the Kiln.'],
-    ['pure', 'Clean hands', 'Win a Dawn chapter with no danger.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
-    ['fellows', 'All together', 'Win a Dawn chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the danger to 8 or more as the Gloam.'],
+    ['hoard', 'Star hoard', 'Collect 60 stars.'], ['road', 'On the road', 'Win with the Relic on the Furnace Road.'], ['kiln', 'Unmade', 'Unmake the Relic in the Furnace.'],
+    ['pure', 'Clean hands', 'Win an Empire chapter with no corruption.'], ['walls', 'Walls breached', 'Take a stronghold.'], ['swift', 'Swift', 'Win with 4 turns to spare.'],
+    ['fellows', 'All together', 'Win an Empire chapter with all seven companions.'], ['hunter', 'Hunter', 'Push the corruption to 8 or more as the Night Court.'],
     ['veteran', 'Outfitted', 'Buy your first upgrade.'], ['decider', 'Hard choices', 'Make every campaign choice.'], ['renown', 'Legend', 'Earn 600 renown.']
   ];
   // awards earned by a finished game (pure: returns the new ids)
@@ -164,7 +170,7 @@ var CAMPX = (function () {
       if (inAct.every(function (x) { return p.stars[x.id] && !p.fails[x.id]; })) add('clean');
     }
     if (me === 'G' && G.F.taint >= 8) add('hunter');
-    if ((G.log || []).some(function (l) { return l.k === 'capture' && l.s === me && /Gloam takes|Dawn takes/.test(l.x) && REGIONS.some(function (r) { return r.set === 'strong' && l.x.indexOf(r.n + ' (') >= 0; }); })) add('walls');
+    if ((G.log || []).some(function (l) { return l.k === 'capture' && l.s === me && /Night Court takes|Empire takes/.test(l.x) && REGIONS.some(function (r) { return r.set === 'strong' && l.x.indexOf(r.n + ' (') >= 0; }); })) add('walls');
     var tot = 0; for (var k in p.stars) tot += p.stars[k]; if (Object.keys(p.stars).some(function (k) { return p.stars[k] >= 3; })) add('three'); if (tot >= 60) add('hoard');
     if (p.renown >= 600) add('renown');
     var chs = data.chapters.filter(function (x) { return x.choice; }); if (chs.length && chs.every(function (x) { return p.flags[x.choice.f]; })) add('decider');
@@ -200,7 +206,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     '#gwmarks{position:absolute;inset:0;pointer-events:none;z-index:2}.gw-mark{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 9px 3px 5px;' +
     'font:700 13px/1.2 "Alegreya Sans",Arial,sans-serif;color:#fff4dc;background:#6e2a12;border:1.5px solid #f2c879;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.5)}' +
     '.gw-mark svg{width:18px;height:18px;flex:0 0 auto}.gw-mark:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:#f2c879;border-bottom:0}' +
-    '.gxh-rx{white-space:pre-line}.gxc-unl details summary{cursor:pointer;font-weight:700;min-height:32px}' +
+    '.gxh-rx{white-space:pre-line}' +
     '@media (min-width:900px){.gwc-x .gxc-sheet{font-size:16px}.gw-mark{font-size:16px}.gw-mark svg{width:22px;height:22px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function svgIcon(name, fill) { return '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.lantern) + '" fill="' + (fill || '#f6e9c8') + '"/></svg>'; }
@@ -261,7 +267,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     var p = prof(), feats = X.featsUpTo(DATA, def.id);
     feats.forEach(function (f) { if (p.feats.indexOf(f) < 0) p.feats.push(f); }); keep();
     var c = JSON.parse(JSON.stringify(byId(def.id))); c.setup = def.setup; c.easy = def.easy;
-    if (def.easy) c.setup = Object.assign({}, c.setup, { lim: c.setup.lim + (X.isHold(c.goal) ? -1 : 2) });
+    c.goal.text = X.limText(c.goal.text, c.setup.lim);   // the easier mode's limit came in def.setup (GXC.play below)
     startGame({ side: c.setup.side, level: def.opponent.aiLevel, seed: (Date.now() & 0x7fffffff), mode: 'camp', noGoal: true, deal: function (G) { X.deal(G, c, p.flags, p.up, feats); } });
     try { if (G.scn && G.scn.cam) MV.focus(G.scn.cam, MV.k0, false); } catch (e) { }   // open on this chapter's part of the map
   }
@@ -273,6 +279,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     scores: function (G) { return [vpOf(G, G.scn ? G.scn.side : 'D'), vpOf(G, G.scn ? other(G.scn.side) : 'G')]; },
     seats: function (G) { var d = GXC.active(); return [{ name: 'You', me: true }, { name: d ? d.opponent.name : 'Rival', ai: d ? d.opponent.aiLevel : 'normal' }]; }
   });
+  // easier mode: the kit's goal card and the game read the same turn limit (2 more turns, or 1 fewer to hold)
+  var play0 = GXC.play;
+  GXC.play = function (id, opt) {
+    var c = byId(id); if (!c || !(opt && opt.easy)) return play0.apply(this, arguments);
+    var t = c.goal.text, e = c.easier = c.easier || {}, s0 = e.setup, lim = c.setup.lim + (X.isHold(c.goal) ? -1 : 2);
+    e.setup = Object.assign({}, s0 || {}, { lim: lim }); c.goal.text = X.limText(t, lim);
+    try { return play0.apply(this, arguments); } finally { c.goal.text = t; if (s0) e.setup = s0; else delete e.setup; }
+  };
   var open0 = GXC.open;
   GXC.open = function () {
     var r = open0.apply(this, arguments);
@@ -328,39 +342,71 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
   if (window.MV && MV.apply) { var apply0 = MV.apply, mq = 0; MV.apply = function () { var r = apply0.apply(this, arguments); if (!mq) mq = requestAnimationFrame(function () { mq = 0; try { drawMarks(); } catch (e) { } }); return r; }; }
   // ---- Help's first page in a chapter: 'This chapter' (goal, how, how to lose) before the full-game rules
   var HOW = {
-    walk: 'Use a hero die to walk the Lantern one step at a time. Walk when the hunt is weak; hide it again after it is found.',
-    road: 'Walk the Lantern to Blackgate or Wraithpass, then climb the Ashen Road one step per hero die.',
-    taint: 'Send dice to the hunt. Every time the hunt finds the Lantern, its danger goes up.',
-    vp: 'March armies into the Dawn\'s cities (1 point) and strongholds (2 points) and win the battles there.',
-    take: 'Gather a strong army next to the place, then attack with a march die until it falls.',
+    walk: 'Use an Envoy die to walk the Relic one step at a time. Walk when the hunt is weak; hide it again after it is found.',
+    road: 'Walk the Relic to Mavropyle or Phasma Pass, then climb the Furnace Road one step per Envoy die.',
+    taint: 'Send dice to the hunt. Every time the hunt finds the Relic, its corruption goes up.',
+    vp: 'March armies into the Empire\'s cities (1 point) and strongholds (2 points) and win the battles there.',
+    take: 'Gather a strong army next to the place, then attack with a March or Legion die until it falls.',
     clear: 'Attack that army with bigger armies until none of it is left.',
-    war: 'Use rally dice on those nations until they reach At War.',
-    kill: 'Hunt the Lantern. Each time the hunt finds it, a companion may fall.',
+    war: 'Use Levy dice on those nations until they reach At War.',
+    kill: 'Chase the Relic. Each time the hunt finds it, a companion may fall.',
     hold: 'Keep an army in each of those places and strike enemy armies that march next to them.',
-    safe: 'Walk the Lantern only when the hunt is weak. Resting in a Dawn city heals 1 danger.'
+    safe: 'Walk the Relic only when the hunt is weak. Banking the steps in an Empire city heals 1 corruption.'
   };
   function chapterHelp(g) {
-    var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the danger reaches ' + s.goal.n + '.' :
-      'You lose if turn ' + lim + ' ends first' + (s.side === 'D' ? ', or if the Lantern\'s danger reaches 12.' : '.');
-    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + '\nDanger: the hunt adds danger each time it finds the Lantern. At 12 the Lantern is lost.';
+    var s = g.scn, k = s.goal.k, lim = s.lim, lose = k === 'hold' ? 'You lose at once if the rival takes one of those places.' : k === 'safe' ? 'You lose at once if the corruption reaches ' + s.goal.n + '.' :
+      'You lose if turn ' + lim + ' ends first' + (s.side === 'D' ? ', or if the Relic\'s corruption reaches 12.' : '.');
+    if (s.paths) lose = 'You lose if turn ' + lim + ' ends before any way is done, or if the Relic\'s corruption reaches 12.';
+    var ex = '';
+    if (s.paths) ex += '\nThree plans: rush the Relic (Envoy dice walk it), hold the walls (armies guard the places), raise the nations (Levy dice bring nations to war). Any one wins.';
+    if (s.arc && s.arc.fronts && s.arc.fronts.length) ex += '\nFronts: ' + s.arc.fronts.map(function (f) { return f.n + ' (Empire holds it: ' + ARC.FRONT[f.k].D + '; Night Court holds it: ' + ARC.FRONT[f.k].G + ')'; }).join('; ') + '. The war table offers to strike, seize or reinforce them.';
+    if (s.arc && s.arc.ev) ex += '\nTurn ' + s.arc.ev.t + ': an event card asks you to choose. Each choice changes the rest of the chapter.';
+    if (s.side === 'D') ex += '\nPower at a price: at corruption 2 or more you may burn the trail once a turn (the Watch rolls 1 die fewer, corruption +1).';
+    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
   if (typeof RULES !== 'undefined' && RULES.unshift) {
     var CH = {}; RULES.unshift(CH);
     Object.defineProperty(CH, 'phase', { get: function () { var on = window.G && G.scn && UI.mode === 'camp'; return on ? [typeof phaseId === 'function' ? phaseId() : null, 'act', 'company', 'hunt', 'battle', 'damage'] : '__off'; } });
-    Object.defineProperty(CH, 'title', { get: function () { var d = GXC.active(); return 'This chapter' + (d ? ': ' + d.title : ''); } });
-    Object.defineProperty(CH, 'text', { get: function () { return window.G && G.scn ? chapterHelp(G) : ''; } });
+    var camp = function () { return !!(window.G && G.scn && UI.mode === 'camp'); };
+    Object.defineProperty(CH, 'title', { get: function () { if (!camp()) return 'This game'; var d = GXC.active(); return 'This chapter' + (d ? ': ' + d.title : ''); } });
+    Object.defineProperty(CH, 'text', { get: function () { if (camp()) return chapterHelp(G); var me = window.UI && UI.side === 'G' ? 'G' : 'D';   // a quick game: your side's goal and the one habit that matters
+      return me === 'D' ? 'You lead the Empire.\nGoal: carry the Relic to the Furnace and unmake it, or take 4 points of Night Court cities.\nHow: walk when the Watch is weak (the % on each walk), and keep armies in your cities.\nThe lit move is a safe pick; every option says what it costs.'
+        : 'You lead the Night Court.\nGoal: raise the Relic\'s corruption to 12 with the Watch, or take 10 points of Empire cities.\nHow: each die you send to the Watch raises the chance to find it, but is one die less for your armies.\nThe lit move is a safe pick; every option says what it costs.'; } });
     CH.pic = function () { return '<div class="rpic" style="display:flex;gap:6px;align-items:center;justify-content:center">' + svgIcon('lantern', '#9a2117').replace('<svg', '<svg width="40" height="40"') + '</div>'; };
   }
-  // ---- end screen: plain unlock tags (no 'TITLE:' kind leaking), folded under the stars
+  // ---- end screen: the win's peak. Unlocks stand open as 2-3 big icons that pop in, a companion speaks one line, a light burst behind
+  // them (skipped under ?fast / nofx / reduced motion); the rest of the unlocks follow as plain lines.
+  var UICO = { 'new': 'lantern', feature: 'key', award: 'crown', renown: 'laurel', title: 'eagle' };
+  var WINL = { walk: 'Steps behind us, lad. Trim the wick and keep walking.', road: 'One more stair climbed. The Furnace is listening.', war: 'They heard us. Their banners are up.',
+    take: 'It is ours. Hold it, and the road stays open.', hold: 'We held. Tonight they count their dead, not ours.', clear: 'That army is gone. The way is clear.',
+    vp: 'The map is turning our colour.', taint: 'The Relic is heavy with it now.', kill: 'One less companion at the Relic.', safe: 'Still clean. Keep it that way.' };
+  var calmFx = function () { try { return (window.UI && UI.fast) || document.documentElement.classList.contains('nofx') || matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+  var css2 = '.gwu-row{display:flex;gap:10px;justify-content:center;margin:8px 0 6px;position:relative}.gwu-i{flex:1 1 0;max-width:150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:14px;line-height:1.25;font-weight:700}' +
+    '.gwu-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff1c4,#e2a83c 60%,#a8641c);box-shadow:0 0 0 3px #f6dc9a,0 6px 16px rgba(120,60,10,.45)}' +
+    '.gwu-ic svg{width:60%;height:60%}.gwu-rest{font-size:14px;margin-top:4px}.gwu-rest div{padding:2px 0}.gwu-say{display:flex;gap:10px;align-items:center;text-align:left;margin:8px 0 2px}.gwu-say .gwc-pt{width:48px;height:48px;border-radius:50%;flex:0 0 auto}' +
+    '.gwu-say b{display:block;font-size:14px}.gwu-say p{margin:0;font-size:15px;font-style:italic}.gwu-burst{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6d0 0,rgba(255,214,110,.75) 35%,rgba(255,214,110,0) 70%)}' +
+    '@media (min-width:900px){.gwu-i,.gwu-rest,.gwu-say b{font-size:16px}.gwu-say p{font-size:17px}.gwu-ic{width:76px;height:76px}}';
+  var st2 = document.createElement('style'); st2.textContent = css2; document.head.appendChild(st2);
+  function winSpeaker(c) { var w = ((c && c.intro) || []).concat((c && c.outro) || []).map(function (b) { return b.who; }).filter(function (k) { return k && k !== 'narrator' && COMPANIONS.indexOf(k) >= 0 && (!window.G || !G.C || G.C[k] !== 'dead'); }); return w[0] || 'orrin'; }
   var res1 = GXC.result;
   GXC.result = function (r) {
     (r.unlocks || []).forEach(function (u) { if (u.type === 'title' && /^Feature:\s*/.test(u.text)) { u.type = 'new'; u.text = u.text.replace(/^Feature:\s*/, ''); } });
     var p = res1.apply(GXC, arguments);
     try {
-      var ul = document.querySelector('.gxc-unl'); if (ul && !ul.querySelector('details')) {
-        var d = document.createElement('details'), sm = document.createElement('summary'), items = ul.querySelectorAll('.gxc-unl-i');
-        sm.textContent = 'Unlocked (' + items.length + ')'; d.appendChild(sm); [].forEach.call(items, function (x) { d.appendChild(x); });
-        ul.innerHTML = ''; ul.appendChild(d);
+      var ul = document.querySelector('.gxc-unl'), box = document.querySelector('.gxc-res'), def = r.def || GXC.active(), c = def && byId(def.id), us = r.unlocks || [];
+      if (ul && us.length && !ul.querySelector('.gwu-row')) {
+        var order = ['new', 'feature', 'award', 'renown'], rk = function (t) { var i = order.indexOf(t); return i < 0 ? 9 : i; }, big = us.slice().sort(function (a, b) { return rk(a.type) - rk(b.type); }).slice(0, 3);
+        var row = el('div', 'gwu-row'), rest = el('div', 'gwu-rest'), fx = !calmFx();
+        big.forEach(function (u, i) { var it = el('div', 'gwu-i'), ic = el('div', 'gwu-ic'); ic.innerHTML = svgIcon(UICO[u.type] || 'key', '#5a2e0c'); it.appendChild(ic); it.appendChild(el('span', null, u.text)); row.appendChild(it);
+          if (fx && it.animate) it.animate([{ transform: 'translateY(26px) scale(.4)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.1)', opacity: 1, offset: 0.7 }, { transform: 'none', opacity: 1 }], { duration: 650, delay: 350 + i * 220, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' }); });
+        us.filter(function (u) { return big.indexOf(u) < 0; }).forEach(function (u) { rest.appendChild(el('div', null, u.text)); });
+        ul.innerHTML = ''; ul.appendChild(el('b', null, 'Unlocked')); ul.appendChild(row); if (rest.childNodes.length) ul.appendChild(rest);
+        if (fx && row.animate) { var bu = el('div', 'gwu-burst'); row.insertBefore(bu, row.firstChild); var an = bu.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(46)', opacity: 0 }], { duration: 1200, delay: 200, easing: 'ease-out', fill: 'both' }); an.onfinish = function () { bu.remove(); }; }
+      }
+      if (r.won && box && c && !box.querySelector('.gwu-say')) {
+        var who = winSpeaker(c), cs = DATA.cast[who] || {}, say = el('div', 'gwu-say'), tx = el('div');
+        say.appendChild(portrait(who)); tx.appendChild(el('b', null, cs.name || '')); tx.appendChild(el('p', null, '“' + (WINL[c.goal && c.goal.k] || cs.line || '') + '”')); say.appendChild(tx);
+        var at = box.querySelector('.gxc-slist'); if (at && at.nextSibling) box.insertBefore(say, at.nextSibling); else box.appendChild(say);
       }
     } catch (e) { }
     return p;

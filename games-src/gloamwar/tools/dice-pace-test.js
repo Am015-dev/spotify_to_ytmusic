@@ -26,9 +26,9 @@ const primary = () => [...document.querySelectorAll('[data-primary]')].find(e =>
   const res = { size: W + 'x' + H, rollHolds: 0, diceHolds: 0, ticks: 0, losses: 0, minTickGap: null, minLossGap: null, fastPairs: 0, minBanner: null, fails: [], errors: errs };
   const tEnd = Date.now() + MAXS * 1000; let visK = null, visT = 0, rollSeen = '', diceSeen = '';
   while (Date.now() < tEnd) {
-    const st = await p.evaluate(() => ({ pend: SIMPLE.pending, done: !!(ROLL.stage && ROLL.stage.done), choice: !SIMPLE.pending && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold && !!(SIMPLE.cur && SIMPLE.cur.opts), turn: G.turn, win: !!G.win, ticks: __dt.tick.length, loss: __dt.loss.length, n: __dt.ch.length, last: DICE.last ? DICE.last.t0 : 0 }));
+    const st = await p.evaluate(() => ({ pend: SIMPLE.pending, done: !!(ROLL.stage && ROLL.stage.done), choice: !SIMPLE.pending && G.phase === 'act' && !G.pend && human(sideToAct(G)) && !UI.hold && !!(SIMPLE.cur && SIMPLE.cur.opts), turn: G.turn, win: !!G.win, ticks: __dt.tick.length, pair: __dt.tick.some((c, i) => i && __dt.tick[i - 1].k === c.k && c.n === __dt.tick[i - 1].n + 1), loss: __dt.loss.length, n: __dt.ch.length, last: DICE.last ? DICE.last.t0 : 0 }));
     if (st.win) break;
-    if (st.turn >= 4 && st.loss >= 2 && st.ticks >= 3 && res.rollHolds >= 2 && res.diceHolds >= 2) break;
+    if (st.turn >= 4 && st.loss >= 2 && st.ticks >= 3 && st.pair && res.rollHolds >= 2 && res.diceHolds >= 2) break;
     if (st.pend === 'roll' && rollSeen !== 't' + st.turn && res.rollHolds < 3) {   // never automatic
       rollSeen = 't' + st.turn; await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ pend: SIMPLE.pending, last: DICE.last ? DICE.last.t0 : 0 }));
       res.rollHolds++; if (s2.pend !== 'roll' || s2.last !== st.last) res.fails.push('dice rolled without a tap on turn ' + st.turn); continue;

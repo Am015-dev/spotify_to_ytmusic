@@ -286,7 +286,7 @@
           if (c.choice && f[c.choice.f]) body.appendChild(el('p', 'gwst-ch', 'You chose: ' + c.choice[f[c.choice.f]][0] + '.'));
         });
       });
-      if (!any) body.appendChild(el('p', null, 'Nothing has happened yet. Your story starts at chapter 1, in Hobstead.'));
+      if (!any) body.appendChild(el('p', null, 'Nothing has happened yet. Your story starts at chapter 1, in Artopoli.'));
       var rb = btn('ghost', 'Watch the opening again', function () { shut(); S.opening(); }); rb.style.marginTop = '12px'; body.appendChild(rb);
     };
     [['story', 'The story so far'], ['cast', 'Cast']].forEach(function (t) { var b = btn('ghost', t[1], function () { show(t[0]); }); b.dataset.t = t[0]; tabs.appendChild(b); });
@@ -309,7 +309,7 @@
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     var on = function (sel) { return function () { return !!document.querySelector(sel); }; };
     GXS.add({ id: 'gw-story-beat', name: 'Story beat card', ask: 'Do you see who speaks, their picture, one line, and how to go on?', seed: 1, when: ready,
-      setup: function () { var c = byId('c26'); play(beatsOf(c.intro, c.bg).concat([{ who: 'orrin', text: 'My hands are still white from Lampfield. Fair price for forty years warm.', tag: 'Because Orrin carried the lantern', bg: c.bg }]), { title: 'Chapter ' + num(c) + ' · ' + c.title, bg: c.bg, brief: briefCard(c, null, 'Start', []) }); return wait(300); },
+      setup: function () { var c = byId('c26'); play(beatsOf(c.intro, c.bg).concat([{ who: 'orrin', text: 'My hands are still white from Kerostasi. Fair price for forty years warm.', tag: 'Because Kosmas carried the relic', bg: c.bg }]), { title: 'Chapter ' + num(c) + ' · ' + c.title, bg: c.bg, brief: briefCard(c, null, 'Start', []) }); return wait(300); },
       checks: [{ kind: 'visible', sel: '.gwst .gwst-pt', name: 'portrait' }, { kind: 'visible', sel: '.gwst .gwst-text', name: 'line' }, { kind: 'visible', sel: '.gwst .gwst-name', name: 'speaker' },
         { kind: 'tap', sel: '.gwst .gwst-row .gxc-btn.go', name: 'next beat', state: function () { var t = document.querySelector('.gwst .gwst-text'); return t && t.textContent; }, expect: function (b, a) { return (a && a !== b) || 'line did not change'; } }] });
     GXS.add({ id: 'gw-story-brief', name: 'Chapter briefing', ask: 'Do you know why this chapter matters and what to do?', seed: 1, when: ready,
@@ -328,4 +328,65 @@
         { kind: 'fn', name: 'six beats', fn: function () { var n = document.querySelectorAll('.gwst .gwst-dots i').length; return n === 6 || n + ' beats'; } },
         { kind: 'tap', sel: '.gwst .gwst-row .gxc-btn.ghost', name: 'skip ends it', state: on('.gwst'), expect: function (b, a) { return (b && !a) || 'opening did not close'; } }] });
   }
+})();
+// ---------- story during play: a one-line portrait bubble from the cast at the token where it happens (a companion or champion falls,
+// a nation goes to war, a named champion arrives). ~2 s each, queued and paced (TB.hold makes the rival wait); a fall is a bigger
+// 2.4 s beat. Skipped under ?fast / nofx / reduced motion (TB.calm) and on skip-to-my-turn.
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !window.CAMPAIGN) return;
+  var CAST = window.CAMPAIGN.cast || {}, prev = null, Q = [], until = 0, box = null;
+  var LAST = { orrin: 'Trim the wick, lad. You know the way now.', kestrel: 'Go on without me. You know the hours.', darian: 'Tell the City my walls held.',
+    sylwen: 'Plant something where I fall.', brokk: 'Shields, then. It was always shields.', pell: 'I only came for the bread. Keep it safe.', hobb: 'Count the candles for me.',
+    marshal: 'The glass takes me too, brothers.', voice: 'His Majesty will note this.', vael: 'Bronze needs no reason. Nor does falling.' };
+  var ARRIVE = { kindled: ['orrin', 'The fire remembers me. This time it burns for us.'], queen: ['kestrel', 'A diadem. Fine. Then follow me home.'] };
+  var css = '.gwlive{position:fixed;z-index:55;display:flex;gap:10px;align-items:center;max-width:min(340px,calc(100vw - 32px));padding:8px 14px 8px 8px;border-radius:14px;background:#fff4dc;color:#2a1d10;' +
+    'border:2px solid #b98a52;box-shadow:0 8px 22px rgba(0,0,0,.5);font:600 15px/1.3 "Alegreya Sans",Arial,sans-serif;pointer-events:none;transform:translate(-50%,-100%)}' +
+    '.gwlive i{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #f2c879}.gwlive i svg{width:62%;height:62%}.gwlive img{width:100%;height:100%;border-radius:50%;object-fit:cover}' +
+    '.gwlive b{display:block;font-size:14px;color:#7a4a12}.gwlive.fall{border-color:#9a2117;max-width:min(420px,calc(100vw - 32px));padding:12px 18px 12px 12px}.gwlive.fall i{width:64px;height:64px;filter:grayscale(.6)}' +
+    '.gwlive.fall b{color:#9a2117;font-size:16px}@media (min-width:900px){.gwlive{font-size:17px}.gwlive b{font-size:16px}.gwlive.fall b{font-size:18px}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  function off() { try { return TB.calm() || document.hidden || (window.SIMPLE && SIMPLE.skip); } catch (e) { return true; } }
+  function nm(k) { return (CAST[k] && CAST[k].name) || (window.CHARS && CHARS[k] ? CHARS[k].short : k); }
+  function anchor(where) {   // screen point of the token: a region, or the relic ('F': only if the player may see it)
+    var e = null; if (where === 'F') { if (!(window.UI && UI.side === 'G' && G.F.hid)) e = document.getElementById('company'); } else if (where) e = document.getElementById('rg-' + where);
+    var r = e && e.getBoundingClientRect(), b = document.getElementById('board'), B = b ? b.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    var x = r && r.width ? r.left + r.width / 2 : B.left + B.width / 2, y = r && r.width ? r.top + r.height * 0.35 : B.top + B.height / 2;
+    return [Math.max(B.left + 40, Math.min(B.left + B.width - 40, x)), Math.max(B.top + 110, Math.min(B.top + B.height - 20, y))];
+  }
+  function show(it) {
+    if (box) box.remove(); var c = CAST[it.who] || CAST.narrator || {}, d = document.createElement('div'), pic = document.createElement('i'), tx = document.createElement('div');
+    d.className = 'gwlive' + (it.fall ? ' fall' : ''); d.setAttribute('role', 'status');
+    var art = (window.GWSTORYART || {})[c.portrait || ('p-' + it.who)];
+    if (art) pic.innerHTML = '<img alt="" src="' + art + '">'; else { pic.style.background = c.color || '#5a3a20'; pic.innerHTML = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="' + ((window.ICONS || {})[c.icon] || (window.ICONS || {}).lantern || '') + '" fill="#f6e9c8"/></svg>'; }
+    var h = document.createElement('b'); h.textContent = it.head; var p = document.createElement('span'); p.textContent = '“' + it.line + '”';
+    tx.appendChild(h); tx.appendChild(p); d.appendChild(pic); d.appendChild(tx); document.body.appendChild(d); box = d;
+    var a = anchor(it.at), w = d.offsetWidth; d.style.left = Math.max(16 + w / 2, Math.min(innerWidth - 16 - w / 2, a[0])) + 'px'; d.style.top = Math.max(d.offsetHeight + 8, a[1] - 10) + 'px';
+    if (d.animate) d.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 240, easing: 'ease-out' });
+    setTimeout(function () { if (box === d) { d.remove(); box = null; } next(); }, it.ms);
+  }
+  function next() { var it = Q.shift(); if (!it) return; if (off()) { Q = []; return; } show(it); }
+  function push(it) { if (off()) return; it.ms = it.fall ? 2400 : 2000; Q.push(it); var now = Date.now(); until = Math.max(until, now) + it.ms; TB.hold(until - now); if (!box) next(); }
+  function snap(G) { var c = {}, p = {}; for (var k in G.C) c[k] = G.C[k]; NAT_ORDER.forEach(function (n) { p[n] = G.pol[n].s; }); return { g: G, c: c, p: p }; }
+  function friend(G) { var a = (window.COMPANIONS || []).filter(function (k) { return G.C[k] && G.C[k] !== 'dead' && G.C[k] !== 'out'; }); return a[0] || 'orrin'; }
+  function watch(G) {
+    if (!G || !G.C || !G.pol) return; var now = snap(G), was = prev; prev = now;
+    if (!was || was.g !== G || !G.scn || G.win || (window.UI && UI.mode === 'lesson')) return;
+    Object.keys(now.c).forEach(function (k) {
+      var a = was.c[k], b = now.c[k];
+      if (a !== 'dead' && b === 'dead' && CAST[k]) push({ who: k, head: nm(k) + ' falls', line: LAST[k] || CAST[k].line || '', at: a, fall: 1 });
+      else if (a === 'out' && b && b !== 'out' && b !== 'dead') {
+        if (ARRIVE[k]) push({ who: ARRIVE[k][0], head: (window.CHARS && CHARS[k] ? CHARS[k].n : nm(k)) + ' rises', line: ARRIVE[k][1], at: b });
+        else if (CAST[k] && (window.MINIONS || []).indexOf(k) >= 0) push({ who: k, head: nm(k) + ' arrives', line: CAST[k].line || '', at: b });
+      }
+    });
+    NAT_ORDER.forEach(function (n) {
+      if (!(was.p[n] > 0 && now.p[n] === 0)) return; var N = NATIONS[n], mine = natSide(n) === 'D';
+      var op = window.GXC && GXC.active && GXC.active(), foe = op && op.opponent && CAST[op.opponent.cast] ? op.opponent.cast : 'king';
+      push({ who: mine ? friend(G) : foe, head: N.n + ' goes to war', line: mine ? N.n + ' marches with us. Their banners are up.' : N.n + ' answers the Throne. Let them come.', at: TB.cap(n) });
+    });
+  }
+  (function install() {   // table.js loads after this file
+    if (!window.TB || !TB.after || !TB.hold) { setTimeout(install, 200); return; }
+    var after0 = TB.after; TB.after = function (G) { var r = after0.apply(this, arguments); try { watch(G); } catch (e) { } return r; };
+  })();
 })();

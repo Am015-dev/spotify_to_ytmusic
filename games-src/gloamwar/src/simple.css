@@ -134,11 +134,30 @@ body:has(#sheet.on) #pbeat{opacity:0}
 .uic.plost.rpend{opacity:1;animation:none}
 .sbtn.rready{animation:spop .3s ease-out}
 .pspeed{display:block;margin:8px auto 0;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #c9a352;background:rgba(40,28,12,.9);color:#ffe9b8;font:inherit;font-size:14px;cursor:pointer}
-#rivcard{position:fixed;left:50%;z-index:61;pointer-events:none;transform:translateX(-50%);width:200px;animation:rfade .25s ease-out}
-@keyframes rfade{from{opacity:0}}
-#rivcard .card.face{min-height:0;opacity:1!important}
-#rivcard::before{content:'Rival card';display:block;width:max-content;margin:0 auto 6px;padding:3px 12px;border-radius:12px;background:#8f1f22;font:700 16px 'Alegreya Sans',Arial,sans-serif;color:#fff}
 body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
+/* the rival's card: a compact banner (type icon 64 px, name, one-line effect), no art box */
+#rivcard{position:fixed;left:50%;z-index:61;pointer-events:none;transform:translateX(-50%);width:min(380px,calc(100vw - 24px));animation:rfade .25s ease-out}
+@keyframes rfade{from{opacity:0}}
+#rivcard .rcb{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:12px;border:2px solid #2a1f15;background:linear-gradient(#f3e6c4,#e8d6aa);color:#1f1812;box-shadow:0 2px 0 #2a1f15,0 8px 20px rgba(0,0,0,.5)}
+#rivcard .rcb.g{background:linear-gradient(#ecd3bd,#dcb597)}
+#rivcard .rci{flex:0 0 64px;width:64px;height:64px;display:grid;place-items:center;border-radius:10px;background:#1d4fae}
+#rivcard .rcb.g .rci{background:#8f1f22}
+#rivcard .rci svg{width:44px;height:44px}
+#rivcard .rct{min-width:0;display:flex;flex-direction:column;gap:2px}
+#rivcard .rct em{font:700 13px/1.1 'Alegreya Sans',Arial,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:#8f1f22}
+#rivcard .rct b{font:700 18px/1.15 var(--fell,Georgia,serif)}
+#rivcard .rct span{font:600 13px/1.25 'Alegreya Sans',Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* after turn 1 the dice cast is a small strip at the top right (both rows), never a panel over the board */
+#dtray.mini,#dtray.mini.on,#dtray.mini.out{left:auto!important;right:8px;transform:none;padding:4px 8px 6px;border-width:2px;border-radius:12px;max-width:calc(100vw - 16px)}
+#dtray.mini .dt-row{flex-wrap:nowrap;gap:6px;padding:2px 0;justify-content:flex-end}
+#dtray.mini .dt-dice{flex-wrap:nowrap;gap:4px;max-width:none}
+#dtray.mini .d3{--sz:28px;--hz:14px;height:calc(var(--sz) + 4px)}
+#dtray.mini .d3 .dl,#dtray.mini .dt-n{display:none}
+#dtray.mini .dt-l{font-size:13px;padding:2px 7px}
+@media (min-width:1000px){#dtray.mini,#dtray.mini.on,#dtray.mini.out{right:380px}#dtray.mini .d3{--sz:34px;--hz:17px}#dtray.mini .dt-l{font-size:16px}#rivcard .rct span{font-size:16px}#rivcard .rct b{font-size:21px}}
+/* phone: the corruption meter shrinks to fit its column (it was cut at the screen edge), and the dock clears the home indicator by 8 px more */
+.stnt{flex:0 1 92px;min-width:70px}.stnt .smet.tbvial{min-width:0;width:100%}
+@media (max-width:999px){body.gws #dock{padding-bottom:calc(6px + min(40px,var(--sab,0px)) + min(8px,var(--sab,0px)))}}
 @media (min-width:1000px){#dtray .dt-x{font-size:17px}#dtray .dt-uses span{font-size:16px}.rcap{font-size:17px}.sdr>b.rcap{font-size:16px;max-width:130px}.rdeal{font-size:20px}.rdeal b{font-size:40px}.pspeed{font-size:16px}}
 #sscene .sbox>*{flex-shrink:0}
 /* PC Menu = a modal layer: the drawer spans the screen (taps pass through its empty sides to the scrim, which closes it) and
@@ -149,7 +168,7 @@ body.rivcard-on #pbeat{top:calc(var(--tbh,64px) + 10px)}
 /* windows (#sheet) sit in a full-screen click-through layer: a window over the board, never text half-covering the map */
 #sheetlayer{position:fixed;inset:0;z-index:40;pointer-events:none}#sheetlayer>.sheet{pointer-events:auto}
 body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none}   /* the face-up rival card is the one thing on screen */
-@media (min-width:1000px){#rivcard{width:280px}#rivcard .card.face{font-size:17px}}
+@media (min-width:1000px){#rivcard{width:460px}#rivcard .rct b{font-size:21px}#rivcard .rct span,#rivcard .rct em{font-size:16px}}
 /* battle panel: each side is its own miniature formation on plain painted ground (no photos), fits the screen, shows the number needed to hit */
 #sscene .sbox{background:linear-gradient(#2a1e12,#1a1209);max-height:92vh;max-height:92dvh;overflow-y:auto}
 #sscene .sbox>.sfield{flex-shrink:1;min-height:0}
@@ -168,7 +187,5 @@ body.rivcard-on .cfly,body.rivcard-on #gwban,body.rivcard-on #toast{display:none
  #sscene .sbtn{padding-top:6px;padding-bottom:6px}
 }
 /* a rival card shown in a battle: the type glyph frame, never a mismatched photo or cartoon */
-#rivcard .card.face .cart{background-image:none!important;display:grid;place-items:center;background-color:rgba(120,90,50,.18)}
-#rivcard .card.face .cart .cglyph{display:grid;transform:scale(2.4)}
 
 .sgoalc ul{margin:6px 0 4px;padding-left:20px}.sgoalc li{font-size:16px;line-height:1.3;color:var(--hudtx);margin:0 0 3px}.sgoalc li::marker{content:'\2605  ';color:var(--gold2)}.sgoalc .gp{color:var(--gold2);font-weight:700}.sgoalc .gt{opacity:.8}

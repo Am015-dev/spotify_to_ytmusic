@@ -13,32 +13,32 @@ eq([cnt('D', 'strong'), cnt('D', 'city'), cnt('G', 'strong'), cnt('G', 'city')],
 eq(R.filter(r => r.set === 'fort').length, 2, 'fortifications');
 const vpAvail = side => R.filter(r => r.nat && W.NATIONS[r.nat].side === side).reduce((t, r) => t + (W.VP[r.set] || 0), 0);
 eq([vpAvail('D'), vpAvail('G')], [20, 18], 'victory points on the map');
-eq(Object.keys(W.NATIONS).filter(n => W.NATIONS[n].side === 'D').length, 5, 'Dawn nations'); eq(Object.keys(W.NATIONS).filter(n => W.NATIONS[n].side === 'G').length, 3, 'Gloam nations');
+eq(Object.keys(W.NATIONS).filter(n => W.NATIONS[n].side === 'D').length, 5, 'Empire nations'); eq(Object.keys(W.NATIONS).filter(n => W.NATIONS[n].side === 'G').length, 3, 'Night Court nations');
 eq(W.NAT_ORDER.map(n => W.NATIONS[n].pol), [3, 3, 2, 3, 3, 1, 1, 2], 'political start steps');
-eq(W.NAT_ORDER.filter(n => W.NATIONS[n].act).sort(), ['cv', 'gr', 'pt', 'sh'], 'active at start: Forest Wardens + all Gloam');
+eq(W.NAT_ORDER.filter(n => W.NATIONS[n].act).sort(), ['cv', 'gr', 'pt', 'sh'], 'active at start: Mountain Monks + all Night Court');
 const tot = {}; W.NAT_ORDER.forEach(n => { tot[n] = W.REINF[n].slice(); }); Object.values(W.SETUP).forEach(s => Object.keys(s).forEach(n => s[n].forEach((v, i) => tot[n][i] += v)));
 const sum = (side, i) => W.NAT_ORDER.filter(n => W.NATIONS[n].side === side).reduce((t, n) => t + tot[n][i], 0);
-eq([sum('D', 0), sum('D', 1), sum('D', 2)], [45, 30, 20], 'Dawn footmen, knights, captains');
-eq([sum('G', 0), sum('G', 1), tot.pt[2]], [72, 18, 8], 'Gloam footmen, knights, Shade Riders');
+eq([sum('D', 0), sum('D', 1), sum('D', 2)], [45, 30, 20], 'Empire skutatoi, cataphracts, strategoi');
+eq([sum('G', 0), sum('G', 1), tot.pt[2]], [72, 18, 8], 'Night Court skutatoi, cataphracts, Lamp Wraiths');
 eq(W.NAT_ORDER.map(n => tot[n][0] + tot[n][1]), [15, 10, 20, 15, 15, 42, 18, 30], 'units per nation');
 const faces = s => W.FACES[s].slice().sort().join('');
 eq([faces('D'), faces('G')], ['CCEMWX', 'ACEMXY'], 'action die faces');
 eq([W.DICE0.D, W.DICE0.G, W.DICEMAX.D, W.DICEMAX.G], [4, 7, 6, 10], 'dice start and max');
-eq(W.HUNT_STD.length, 16, 'standard hunt tiles'); eq(Object.values(W.HUNT_SPECIAL).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special hunt tiles 4 + 4');
-ok(Object.values(W.HUNT_SPECIAL).filter(t => t.side === 'G').every(t => t.stop), 'every Gloam special tile stops a step');
+eq(W.HUNT_STD.length, 16, 'standard watch tiles'); eq(Object.values(W.HUNT_SPECIAL).map(t => t.side).sort().join(''), 'DDDDGGGG', 'special watch tiles 4 + 4');
+ok(Object.values(W.HUNT_SPECIAL).filter(t => t.side === 'G').every(t => t.stop), 'every Night Court special tile stops a step');
 eq(W.CARDS.length, 96, 'event cards'); ['DC', 'DS', 'GC', 'GS'].forEach(d => eq(W.CARDS.filter(c => c.deck === d).length, 24, d + ' size'));
 ok(W.CARDS.filter(c => c.deck[1] === 'C').every(c => c.type === 'C'), 'character decks hold character cards');
 ['DS', 'GS'].forEach(d => eq([W.CARDS.filter(c => c.deck === d && c.type === 'M').length, W.CARDS.filter(c => c.deck === d && c.type === 'A').length], [12, 12], d + ' muster/army split'));
 ok(W.CARDS.every(c => c.cb && c.cb.i >= 1 && c.cb.i <= 9 && c.cb.op), 'every card has a combat half');
 eq(new Set(W.CARDS.map(c => c.n)).size >= 94, true, 'card titles nearly all unique');
 eq(W.COMPANIONS.length, 7, 'companions'); eq(W.COMPANIONS.map(c => W.CHARS[c].lv), [3, 3, 2, 2, 2, 1, 1], 'companion levels'); eq(W.MINIONS.length, 3, 'minions');
-eq(W.ROAD_STEPS, 5, 'Ashen Road steps'); eq(W.TAINT_MAX, 12, 'danger limit'); eq([W.VPWIN.G, W.VPWIN.D], [10, 4], 'military thresholds');
+eq(W.ROAD_STEPS, 5, 'Unlit Road steps'); eq(W.TAINT_MAX, 12, 'corruption limit'); eq([W.VPWIN.G, W.VPWIN.D], [10, 4], 'military thresholds');
 // ---------------- rules
 function fresh(seed) { const G = W.newGame({ seed: seed || 7 }); return G; }
 let G = fresh();
 eq([G.hand.D.length, G.hand.G.length], [2, 2], 'turn 1: one card from each deck');
 eq(W.huntRange(G), [0, 7], 'hunt allocation 0..companions on turn 1');
-G.retrieved = 1; eq(W.huntRange(G)[0], 1, 'at least 1 hunt die after the Dawn retrieved one');
+G.retrieved = 1; eq(W.huntRange(G)[0], 1, 'at least 1 hunt die after the Empire retrieved one');
 // passive nation stops one step short
 G = fresh(); G.pol.au.s = 1; G.pol.au.a = false; W.polStep(G, 'au', 1, 'dip'); eq(G.pol.au.s, 1, 'sleeping nation cannot reach war');
 G.pol.au.a = true; W.polStep(G, 'au', 1, 'dip'); eq(G.pol.au.s, 0, 'awake nation goes to war');
@@ -51,85 +51,85 @@ function battle(att, def, to, opts) { const G = fresh(); G.A = {}; G.IN = {}; G.
 let undo = fixed(5); G = battle({ pt: [3, 0, 0] }, { hl: [3, 0, 0] }, 'wrenhollow'); W.startBattle(G, 'G', 'wetherbarrow', 'kettlecross'.replace('kettlecross', 'tansytor'), null, {}); undo();
 G = fresh(); G.A = { tansytor: { pt: [3, 0, 0] } }; G.A[W.REG.tansytor.adj[0]] = { hl: [3, 0, 0] }; G.pol.pt.s = 0; G.pol.hl.s = 0; G.pol.hl.a = true; G.hand.D = []; G.hand.G = []; G.phase = 'act';
 undo = fixed(5); const tgt = W.REG.tansytor.adj[0]; W.startBattle(G, 'G', 'tansytor', tgt, null, {}); undo();
-ok(!W.armyAt(G, tgt, 'D'), 'field battle: 5s hit (3 dice kill 3 footmen)');
+ok(!W.armyAt(G, tgt, 'D'), 'field battle: 5s hit (3 dice kill 3 skutatoi)');
 G = fresh(); G.A = { wenhollow: null }; G.A = {}; const city = 'thistledown', from = W.REG.thistledown.adj[0]; G.A[from] = { pt: [3, 0, 0] }; G.A[city] = { hl: [3, 0, 0] }; G.pol.pt.s = 0; G.hand.D = []; G.hand.G = []; G.phase = 'act';
 undo = fixed(5); W.startBattle(G, 'G', from, city, null, {}); undo(); eq(W.units(G.A[city]), 3, 'city: attacker needs 6 in round 1');
 G = fresh(); G.A = {}; G.A.lanternvale = { pt: [4, 0, 0] }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.pol.pt.s = 0; G.hand.D = []; G.hand.G = []; G.phase = 'act';
 undo = fixed(5); W.startBattle(G, 'G', 'lanternvale', 'lanternvale', null, {}); undo(); eq(W.units(G.IN.lanternvale), 2, 'siege: attacker needs 6');
-ok(G.pend && G.pend.h === 'battle' && G.pend.d.stage === 'extend', 'siege lasts one round unless an knight presses on');
+ok(G.pend && G.pend.h === 'battle' && G.pend.d.stage === 'extend', 'siege lasts one round unless an cataphract presses on');
 // elite takes one hit -> regular
-G = fresh(); const a = { va: [0, 1, 0] }; W.takeHits(G, a, 1, false, null, {}, false); eq(a.va, [1, 0, 0], 'one hit turns an knight into a footman');
-const b2 = { va: [0, 1, 0] }; W.takeHits(G, b2, 2, false, null, {}, false); eq(b2.va, [0, 0, 0], 'two hits remove an knight');
+G = fresh(); const a = { va: [0, 1, 0] }; W.takeHits(G, a, 1, false, null, {}, false); eq(a.va, [1, 0, 0], 'one hit turns an cataphract into a skutatos');
+const b2 = { va: [0, 1, 0] }; W.takeHits(G, b2, 2, false, null, {}, false); eq(b2.va, [0, 0, 0], 'two hits remove an cataphract');
 // leader re-rolls capped at 5
-undo = fixed(4); const rs = W.rollSide(G, 5, 5, 9, false); undo(); eq(rs.rr.length, 5, 'captain re-rolls capped at 5');
+undo = fixed(4); const rs = W.rollSide(G, 5, 5, 9, false); undo(); eq(rs.rr.length, 5, 'strategos re-rolls capped at 5');
 // stack limit and siege capacity
 G = fresh(); G.A.wenhollow = undefined; G.A = { tansytor: { pt: [8, 0, 0] } }; const nb = W.REG.tansytor.adj[1]; G.A[nb] = { pt: [6, 0, 0] }; W.moveArmy(G, 'G', nb, 'tansytor', { pt: [6, 0, 0] }); ok(W.units(G.A.tansytor) <= 10, 'stack limit 10');
 // company movement and the hunt
-G = fresh(); G.phase = 'act'; G.hb = { g: 0, d: 0 }; W.companyMove(G); eq([G.F.prog, G.hb.d], [1, 1], 'a company move: one step, Dawn die into the hunt box');
-G = fresh(); G.phase = 'act'; G.hb = { g: 3, d: 0 }; undo = fixed(6); G.pool = [{ v: 'eye', r: 0 }]; W.companyMove(G); undo(); ok(G.pend && G.pend.h === 'damage' && G.pend.d.dmg === 3, 'the Hunt tile deals one danger per hunt success');
-G = fresh(); G.F.road = 0; G.F.loc = 'blackgate'; G.hb = { g: 2, d: 1 }; G.pool = [{ v: 'eye', r: 0 }]; W.companyMove(G); ok(G.pend && G.pend.d.dmg === 4, 'on the Ashen Road the Hunt counts every hunt-box die');
-G = fresh(); G.F.road = 4; G.pool = [{ v: 0, r: 0 }]; W.companyMove(G); ok(G.win && G.win.side === 'D', 'fifth road step unmakes the Crown');
-G = fresh(); G.F.taint = 11; G.F.taint += 1; W.checkRingWin(G); ok(G.win && G.win.side === 'G', '12 danger: Gloam wins');
-G = fresh(); G.F.loc = 'blackgate'; eq(W.validMoves(G).some(m => m.t === 'road'), true, 'the Ashen Road starts at a gate');
+G = fresh(); G.phase = 'act'; G.hb = { g: 0, d: 0 }; W.companyMove(G); eq([G.F.prog, G.hb.d], [1, 1], 'a company move: one step, Empire die into the watch box');
+G = fresh(); G.phase = 'act'; G.hb = { g: 3, d: 0 }; undo = fixed(6); G.pool = [{ v: 'eye', r: 0 }]; W.companyMove(G); undo(); ok(G.pend && G.pend.h === 'damage' && G.pend.d.dmg === 3, 'the Watch tile deals one corruption per hunt success');
+G = fresh(); G.F.road = 0; G.F.loc = 'blackgate'; G.hb = { g: 2, d: 1 }; G.pool = [{ v: 'eye', r: 0 }]; W.companyMove(G); ok(G.pend && G.pend.d.dmg === 4, 'on the Unlit Road the Watch counts every hunt-box die');
+G = fresh(); G.F.road = 4; G.pool = [{ v: 0, r: 0 }]; W.companyMove(G); ok(G.win && G.win.side === 'D', 'fifth road step unmakes the Relic');
+G = fresh(); G.F.taint = 11; G.F.taint += 1; W.checkRingWin(G); ok(G.win && G.win.side === 'G', '12 corruption: Night Court wins');
+G = fresh(); G.F.loc = 'blackgate'; eq(W.validMoves(G).some(m => m.t === 'road'), true, 'the Unlit Road starts at a gate');
 G = fresh(); G.F.prog = 2; ok(W.declareTargets(G).length > 2, 'declare within the unseen steps');
 // military victory checked at end of turn
 G = fresh(); ['lanternvale', 'silverbough', 'oakthrone', 'sailhaven', 'brightwater'].forEach(r => G.ctl[r] = 'G'); eq(W.vpOf(G, 'G'), 9, 'VP count'); G.ctl.thistledown = 'G'; W.checkMilitary(G); ok(G.win && G.win.why === 'vp', '10 VP wins');
-G = fresh(); G.ctl.hollowdeep = 'D'; G.ctl.cragmaw = 'D'; W.checkMilitary(G); ok(G.win && G.win.side === 'D', 'Dawn wins at 4 VP');
+G = fresh(); G.ctl.hollowdeep = 'D'; G.ctl.cragmaw = 'D'; W.checkMilitary(G); ok(G.win && G.win.side === 'D', 'Empire wins at 4 VP');
 // recruitment only for nations at war, max per muster
 G = fresh(); eq(W.recruitSpots(G, 'D', 'r').length, 0, 'no nation at war: no muster'); G.pol.au.s = 0; ok(W.recruitSpots(G, 'D', 'r').indexOf('citadel') >= 0, 'nation at war musters in its free settlements');
-G.pend = { h: 'recruit', side: 'D', d: { got: [{ rid: 'citadel', k: 'e' }] } }; eq(W.recruitOpts(G, 'D', G.pend.d).length, 0, 'one knight ends the muster');
+G.pend = { h: 'recruit', side: 'D', d: { got: [{ rid: 'citadel', k: 'e' }] } }; eq(W.recruitOpts(G, 'D', G.pend.d).length, 0, 'one cataphract ends the muster');
 // non-belligerent borders
 G = fresh(); const ta = W.moveArmyTargets(G, 'D', 'thistledown'); ok(ta.every(r => !W.REG[r].nat || W.REG[r].nat === 'hl'), 'nations not at war stay out of other nations');
 // hand limit
 G = fresh(); G.hand.D = ['dc01', 'dc02', 'dc03', 'dc04', 'dc05', 'dc06', 'dc07']; ok(W.handLimit(G, 'D') && G.pend.h === 'discard', 'hand limit 6');
 // lamps
-G = fresh(); G.phase = 'act'; G.dice.D = ['E']; G.used.D = [false]; G.act = 'D'; W.performMove(G, { t: 'lamp', i: 0, f: 'C' }); eq([G.dice.D[0], G.lamps.D, G.lamps.G], ['C', 2, 1], 'a used Lamp changes a die and passes to the Gloam');
+G = fresh(); G.phase = 'act'; G.dice.D = ['E']; G.used.D = [false]; G.act = 'D'; W.performMove(G, { t: 'lamp', i: 0, f: 'C' }); eq([G.dice.D[0], G.lamps.D, G.lamps.G], ['C', 2, 1], 'a used Lamp changes a die and passes to the Night Court');
 ok(!W.validMoves(G).some(m => m.t === 'lamp'), 'one Lamp per turn');
 // minion brings a die
-G = fresh(); G.C.vael = 'corvel'; eq(W.diceCount(G, 'G'), 8, 'a minion adds a Gloam die');
+G = fresh(); G.C.vael = 'corvel'; eq(W.diceCount(G, 'G'), 8, 'a minion adds a Night Court die');
 // ---------------- audit additions (RULES-AUDIT.md rows)
 const atk = (G) => { G.pol.pt.s = 0; G.pol.hl.s = 0; G.pol.hl.a = true; G.pol.gr.s = 0; G.hand.D = []; G.hand.G = []; G.phase = 'act'; return G; };
 // Siege Ladders (Gloam table card) helps only a Gloam stormer
-G = atk(fresh()); G.A = { hollowdeep: { hl: [4, 0, 0] } }; G.IN = { hollowdeep: { pt: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'D', 'hollowdeep', 'hollowdeep', null, {}); undo(); eq(W.units(G.IN.hollowdeep), 2, 'Gloam Siege Ladders do not help a Dawn stormer (still 6s)');
-G = atk(fresh()); G.A = { lanternvale: { pt: [4, 0, 0] } }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'G', 'lanternvale', 'lanternvale', null, {}); undo(); ok(!W.inAt(G, 'lanternvale'), 'Siege Ladders: a Gloam stormer hits on 5');
+G = atk(fresh()); G.A = { hollowdeep: { hl: [4, 0, 0] } }; G.IN = { hollowdeep: { pt: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'D', 'hollowdeep', 'hollowdeep', null, {}); undo(); eq(W.units(G.IN.hollowdeep), 2, 'Night Court Siege Ladders do not help an Empire stormer (still 6s)');
+G = atk(fresh()); G.A = { lanternvale: { pt: [4, 0, 0] } }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.table.G = ['gs14']; undo = fixed(5); W.startBattle(G, 'G', 'lanternvale', 'lanternvale', null, {}); undo(); ok(!W.inAt(G, 'lanternvale'), 'Siege Ladders: a Night Court stormer hits on 5');
 // combat cards: cancel always wins; siege-only cards only for the stormer; initiative order
 { const m = W.cardOps({}, { cards: { att: 'gc07', def: 'dc24' }, round: 1 }); eq(m.def.plus, 0, 'a cancel card cancels a lower-initiative card too'); }
 { const m = W.cardOps({}, { cards: { att: 'ds11', def: 'gc16' }, round: 1 }); eq([m.att.plus, m.def.plus], [0, 0], 'two cancels: the first in initiative order (defender on ties) wins'); }
 G = atk(fresh()); { const B = { siege: true, as: 'G', ds: 'D', from: 'lanternvale', to: 'lanternvale' }; ok(W.combatOK(G, B, 'G', 'gs14') && !W.combatOK(G, B, 'D', 'gs14'), 'hit-on-5 siege card: stormer only'); }
 { const B = { siege: false, as: 'G', ds: 'D', from: 'a', to: 'b' }; ok(!W.combatOK(fresh(), B, 'G', 'gs20'), 'siege cards not playable in a field battle'); ok(!W.combatOK(fresh(), B, 'D', 'dc22'), 'attack-only cards not for the defender'); }
 // Gloamriders and lone leaders
-G = fresh(); G.A = { tansytor: { hl: [0, 0, 1] } }; ok(!W.riderOK(G, 'tansytor'), 'Shade Riders never fly into a region with Dawn pieces');
-G = fresh(); { const nb = W.REG.tansytor.adj[0]; G.A = { tansytor: { pt: [0, 0, 2] } }; G.A[nb] = { hl: [3, 0, 0] }; G.pol.hl.s = 0; const r0 = G.R.pt[2]; W.moveArmy(G, 'D', nb, 'tansytor', { hl: [3, 0, 0] }); eq([Object.keys(G.A.tansytor).join(), G.R.pt[2] - r0], ['hl', 2], 'an army entering drives lone Shade Riders back to reserve'); ok(!W.checkInvariants(G).some(x => /mixed/.test(x)), 'one side per army object'); }
+G = fresh(); G.A = { tansytor: { hl: [0, 0, 1] } }; ok(!W.riderOK(G, 'tansytor'), 'Lamp Wraiths never fly into a region with Empire pieces');
+G = fresh(); { const nb = W.REG.tansytor.adj[0]; G.A = { tansytor: { pt: [0, 0, 2] } }; G.A[nb] = { hl: [3, 0, 0] }; G.pol.hl.s = 0; const r0 = G.R.pt[2]; W.moveArmy(G, 'D', nb, 'tansytor', { hl: [3, 0, 0] }); eq([Object.keys(G.A.tansytor).join(), G.R.pt[2] - r0], ['hl', 2], 'an army entering drives lone Lamp Wraiths back to reserve'); ok(!W.checkInvariants(G).some(x => /mixed/.test(x)), 'one side per army object'); }
 // sieges
 G = fresh(); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [2, 0, 0] } }; G.pol.pt.s = 0; W.moveArmy(G, 'G', 'lanternvale', 'kettlecross', { pt: [3, 0, 0] }); ok(!G.IN.lanternvale && G.A.lanternvale && G.A.lanternvale.gr, 'the garrison comes out when the besieger leaves'); }
-G = atk(fresh()); { const nb = W.REG.lanternvale.adj[0]; G.A = { lanternvale: { gr: [6, 3, 1] } }; G.A[nb] = { pt: [8, 0, 0] }; W.startBattle(G, 'G', nb, 'lanternvale', null, {}); ok(G.pend.d.stage === 'choose', 'stronghold defender may fall back behind the walls'); W.performMove(G, { t: 'walls' }); ok(W.units(G.IN.lanternvale) === 5 && G.IN.lanternvale.gr[1] === 3, 'at most 5 units behind the walls (knights first)'); }
+G = atk(fresh()); { const nb = W.REG.lanternvale.adj[0]; G.A = { lanternvale: { gr: [6, 3, 1] } }; G.A[nb] = { pt: [8, 0, 0] }; W.startBattle(G, 'G', nb, 'lanternvale', null, {}); ok(G.pend.d.stage === 'choose', 'stronghold defender may fall back behind the walls'); W.performMove(G, { t: 'walls' }); ok(W.units(G.IN.lanternvale) === 5 && G.IN.lanternvale.gr[1] === 3, 'at most 5 units behind the walls (cataphracts first)'); }
 G = atk(fresh()); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [3, 0, 0] } }; undo = fixed(5); W.startBattle(G, 'D', 'lanternvale', 'lanternvale', null, { sortie: true }); undo(); ok(!W.armyAt(G, 'lanternvale', 'G'), 'sortie is a field battle: the garrison hits on 5'); }
 // casualties: Dawn gone for good, Gloam back to reserve; leaders fall with the last unit
-G = fresh(); { const d0 = G.dead.hl[0], r0 = G.R.pt[0]; W.takeHits(G, { hl: [1, 0, 0] }, 1, false, null, {}, false); W.takeHits(G, { pt: [1, 0, 0] }, 1, true, null, {}, false); eq([G.dead.hl[0] - d0, G.R.pt[0] - r0], [1, 1], 'Dawn losses are gone, Gloam losses return to reserve'); }
-G = fresh(); G.A = { tansytor: { hl: [0, 0, 2] } }; W.clean(G, 'tansytor'); ok(!G.A.tansytor && G.dead.hl[2] === 2, 'Dawn captains without units fall');
+G = fresh(); { const d0 = G.dead.hl[0], r0 = G.R.pt[0]; W.takeHits(G, { hl: [1, 0, 0] }, 1, false, null, {}, false); W.takeHits(G, { pt: [1, 0, 0] }, 1, true, null, {}, false); eq([G.dead.hl[0] - d0, G.R.pt[0] - r0], [1, 1], 'Empire losses are gone, Night Court losses return to reserve'); }
+G = fresh(); G.A = { tansytor: { hl: [0, 0, 2] } }; W.clean(G, 'tansytor'); ok(!G.A.tansytor && G.dead.hl[2] === 2, 'Empire strategoi without units fall');
 // the hunt
-G = fresh(); G.phase = 'act'; G.hb = { g: 1, d: 2 }; G.pool = [{ v: 1, r: 0 }]; undo = fixed(4); W.companyMove(G); undo(); ok(G.pend && G.pend.h === 'damage', 'each Dawn die already in the hunt box makes the hunt need 1 less (4 hits after 2 moves)');
+G = fresh(); G.phase = 'act'; G.hb = { g: 1, d: 2 }; G.pool = [{ v: 1, r: 0 }]; undo = fixed(4); W.companyMove(G); undo(); ok(G.pend && G.pend.h === 'damage', 'each Empire die already in the watch box makes the hunt need 1 less (4 hits after 2 moves)');
 G = fresh(); G.phase = 'act'; G.hb = { g: 1, d: 5 }; G.pool = [{ v: 1, r: 0 }]; undo = fixed(1); W.companyMove(G); undo(); ok(!G.pend, 'a hunt roll of 1 always misses');
-G = fresh(); G.phase = 'act'; G.A[G.F.loc] = { pt: [2, 0, 0] }; G.F.guide = 'orrin'; eq(W.rerollReasons(G), ['army'], 'a Gloam army in the Company region gives the Hunt a re-roll');
+G = fresh(); G.phase = 'act'; G.A[G.F.loc] = { pt: [2, 0, 0] }; G.F.guide = 'orrin'; eq(W.rerollReasons(G), ['army'], 'a Night Court army in the Company region gives the Watch a re-roll');
 G = fresh(); G.F.prog = 3; G.pend = { h: 'damage', side: 'D', d: { dmg: 3, reveal: false, step: false, why: 'hunt', back: null } }; W.performMove(G, { t: 'absorb', c: 'orrin' }); eq([G.C.orrin, G.F.taint], ['dead', 0], 'a companion who falls cuts the damage by his level');
 G = fresh(); W.COMPANIONS.forEach(c => G.C[c] = 'dead'); W.fixGuide(G); eq([G.C.wretch, W.guideOf(G)], ['F', 'wretch'], 'no companions left: the Hollow Wretch guides');
-G = fresh(); G.phase = 'act'; G.F.road = 1; G.F.tried = false; G.used = { D: [], G: [] }; G.dice = { D: [], G: [] }; const t0 = G.F.taint; W.endActions(G); eq(G.F.taint, t0 + 1, 'on the Ashen Road without moving or hiding: +1 danger');
-G = fresh(); G.F.taint = 2; G.F.prog = 2; W.declare(G, 'lanternvale'); eq([G.F.taint, G.F.loc], [1, 'lanternvale'], 'declared in a Dawn stronghold: heal 1');
+G = fresh(); G.phase = 'act'; G.F.road = 1; G.F.tried = false; G.used = { D: [], G: [] }; G.dice = { D: [], G: [] }; const t0 = G.F.taint; W.endActions(G); eq(G.F.taint, t0 + 1, 'on the Unlit Road without moving or hiding: +1 corruption');
+G = fresh(); G.F.taint = 2; G.F.prog = 2; W.declare(G, 'lanternvale'); eq([G.F.taint, G.F.loc], [1, 'lanternvale'], 'declared in an Empire stronghold: heal 1');
 G = fresh(); G.F.prog = 2; G.F.loc = 'kettlecross'; G.F.hid = true; G.pool = [{ v: 1, r: 1 }]; W.resolveTile(G, { v: 1, r: 1 }, 'hunt', 1); W.performMove(G, { t: 'taint' }); ok(!G.F.hid, 'a reveal tile reveals the Company');
 // dice, actions and turn order
 G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['C']; G.used.D = [false]; G.dice.G = ['C', 'C']; G.used.G = [false, false]; ok(W.validMoves(G).some(m => m.t === 'pass'), 'a side with fewer dice left may pass'); G.dice.D = ['C', 'C']; G.used.D = [false, false]; ok(!W.validMoves(G).some(m => m.t === 'pass'), 'no pass with as many dice');
-G = fresh(); G.phase = 'act'; G.act = 'G'; G.dice.G = ['E']; G.used.G = [false]; G.lamps = { D: 2, G: 1 }; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'Y') && W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'C'), 'Gloam Lamp: any face but the Hunt');
-G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['E']; G.used.D = [false]; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'W'), 'Dawn Lamp: never to Will of the Dawn');
+G = fresh(); G.phase = 'act'; G.act = 'G'; G.dice.G = ['E']; G.used.G = [false]; G.lamps = { D: 2, G: 1 }; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'Y') && W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'C'), 'Night Court Lamp: any face but the Watch');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['E']; G.used.D = [false]; ok(!W.validMoves(G).some(m => m.t === 'lamp' && m.f === 'W'), 'Empire Lamp: never to Will of the Empire');
 G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['E']; G.used.D = [false]; ok(W.dieActions(G, 'D', 0).some(m => m.a === 'draw'), 'Event die draws a card');
-G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['W']; G.used.D = [false]; { const as = W.dieActions(G, 'D', 0); ok(['C', 'A', 'M', 'E'].every(f => as.some(m => m.as === f)), 'Will of the Dawn is any face'); }
-G = fresh(); G.phase = 'act'; G.C.kestrel = 'citadel'; ok(W.heroOK(G, 'queen'), 'Kestrel in a Dawn city of the south can be crowned (Will die)');
-G = fresh(); G.C.queen = 'citadel'; eq(W.diceCount(G, 'D'), 5, 'Kestrel Crowned adds a Dawn die');
-G = fresh(); G.phase = 'act'; G.act = 'D'; G.pol.hl.s = 0; G.A = { thistledown: { hl: [2, 0, 0] } }; G.dice.D = ['C']; G.used.D = [false]; ok(!W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves only an army with a captain'); G.A.thistledown.hl[2] = 1; ok(W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves an army with a captain');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.dice.D = ['W']; G.used.D = [false]; { const as = W.dieActions(G, 'D', 0); ok(['C', 'A', 'M', 'E'].every(f => as.some(m => m.as === f)), 'Will of the Empire is any face'); }
+G = fresh(); G.phase = 'act'; G.C.kestrel = 'citadel'; ok(W.heroOK(G, 'queen'), 'Zoe in an Empire city of the south can be crowned (Will die)');
+G = fresh(); G.C.queen = 'citadel'; eq(W.diceCount(G, 'D'), 5, 'Zoe Crowned adds an Empire die');
+G = fresh(); G.phase = 'act'; G.act = 'D'; G.pol.hl.s = 0; G.A = { thistledown: { hl: [2, 0, 0] } }; G.dice.D = ['C']; G.used.D = [false]; ok(!W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves only an army with a strategos'); G.A.thistledown.hl[2] = 1; ok(W.dieActions(G, 'D', 0).some(m => m.a === 'lmove'), 'Character die moves an army with a strategos');
 G = fresh(); G.phase = 'act'; G.act = 'D'; G.pol.hl.s = 0; G.dice.D = ['A']; G.used.D = [false]; W.performMove(G, { t: 'die', i: 0, a: 'amove' }); eq([G.pend.h, G.pend.d.max], ['amove', 2], 'Army die moves up to two armies');
-G = fresh(); G.pol.au.s = 0; G.pend = { h: 'recruit', side: 'D', d: { got: [{ rid: 'citadel', k: 'r' }] } }; { const o = W.recruitOpts(G, 'D', G.pend.d); ok(o.length && o.every(x => x.rid !== 'citadel' && (x.k === 'r' || x.k === 'l')), 'muster: second footman or captain, in a different settlement'); }
-G = fresh(); G.pol.pt.s = 0; ok(W.recruitSpots(G, 'G', 'l').every(r => W.REG[r].set === 'strong' && W.REG[r].nat === 'pt'), 'Shade Riders only in Throne strongholds');
+G = fresh(); G.pol.au.s = 0; G.pend = { h: 'recruit', side: 'D', d: { got: [{ rid: 'citadel', k: 'r' }] } }; { const o = W.recruitOpts(G, 'D', G.pend.d); ok(o.length && o.every(x => x.rid !== 'citadel' && (x.k === 'r' || x.k === 'l')), 'muster: second skutatos or strategos, in a different settlement'); }
+G = fresh(); G.pol.pt.s = 0; ok(W.recruitSpots(G, 'G', 'l').every(r => W.REG[r].set === 'strong' && W.REG[r].nat === 'pt'), 'Lamp Wraiths only in Throne strongholds');
 G = fresh(); G.A = {}; G.A.lanternvale = { gr: [3, 0, 0] }; G.A.kettlecross = { pt: [9, 0, 0] }; G.pol.pt.s = 0; { const B = { as: 'G', ds: 'D', from: 'kettlecross', to: 'lanternvale' }; ok(W.retreatTargets(G, B).every(r => r !== 'kettlecross'), 'retreat never into the enemy'); }
-G = fresh(); G.C.marshal = 'blackgate'; G.C.voice = 'spire'; eq(W.diceCount(G, 'G'), 9, 'each minion adds a Gloam die (max 10)'); G.C.vael = 'corvel'; G.C.marshal = 'blackgate'; eq(W.diceCount(G, 'G'), 10, 'Gloam dice max 10');
+G = fresh(); G.C.marshal = 'blackgate'; G.C.voice = 'spire'; eq(W.diceCount(G, 'G'), 9, 'each minion adds a Night Court die (max 10)'); G.C.vael = 'corvel'; G.C.marshal = 'blackgate'; eq(W.diceCount(G, 'G'), 10, 'Night Court dice max 10');
 G = atk(fresh()); { G.A = { lanternvale: { pt: [3, 0, 0] } }; G.IN = { lanternvale: { gr: [1, 0, 0] } }; G.hand.G = ['gs20']; G.deck.GS = G.deck.GS.filter(c => c !== 'gs20'); G.act = 'G'; G.dice.G = ['A']; G.used.G = [false]; W.performMove(G, { t: 'die', i: 0, a: 'card', c: 'gs20' }); W.performMove(G, { t: 'ehit', r: 'in:lanternvale' }); ok(!G.IN.lanternvale && W.controller(G, 'lanternvale') === 'G', 'a garrison destroyed by a card: the besieger takes the settlement'); }
 // a full game finishes without errors
 G = fresh(31); W.AI.s = 5; let k = 0; while (!G.win && k++ < 5000) { W.performMove(G, W.AI.move(G, 'normal')); const inv = W.checkInvariants(G); if (inv.length) { ok(false, 'invariants ' + inv[0]); break; } } ok(!!G.win, 'AI game ends with a winner (' + (G.win && G.win.why) + ', turn ' + G.turn + ')');
