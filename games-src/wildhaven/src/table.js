@@ -732,7 +732,7 @@ var WHT = (function () {
     // which board takes the middle of the table: yours, or the rival's while it acts (then back)
     var dk = (st.ai ? 'ai' : '') + '|' + G.pend.length + '|' + (t && t.k) + '|' + G.turn;
     var deckNow = mine && P.primary && /deck|Draw|Take cards/.test(P.primary.label);
-    var mkt = mine && t && t.k !== 'turn' && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hand).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
+    var mkt = mine && t && t.k !== 'turn' && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
     var want = st.ai && G.n > 1 ? 'rival' : 'zoo';
     if (dk !== viewKey && !isReplay) { viewKey = dk; peek = false; if (!manual || st.ai || mine) {
       var nv = want;
