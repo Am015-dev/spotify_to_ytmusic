@@ -36,4 +36,4 @@ Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold r
 4. Never edit the prefix. If a result drifts, regenerate with the reference attached.
 5. Save each result under its slot name (`hero-warden.png`, `mon-rat.png` ...) into `assets-inbox/wickdeep/`, then run `python3 games-src/scripts/ingest-assets.py`.
 
-Prompts per slot: `games-src/next-wave/flow-2d/wickdeep/prompts-wave*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.
+Prompts per slot: `games-src/next-wave/flow-2d/wickdeep/prompts-art*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.

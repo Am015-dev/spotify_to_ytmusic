@@ -36,4 +36,4 @@ Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, c
 4. Never change the prefix between pictures. If a result drifts (new colours, 3D look), regenerate with the reference attached rather than editing the prompt.
 5. Save each result under the exact slot name (`fig-foot.png`, `p-pell.png` ...) into `assets-inbox/gloamwar/`, then run `python3 games-src/scripts/ingest-assets.py`.
 
-Prompts per slot: `games-src/next-wave/flow-2d/gloamwar/prompts-wave*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.
+Prompts per slot: `games-src/next-wave/flow-2d/gloamwar/prompts-art*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.

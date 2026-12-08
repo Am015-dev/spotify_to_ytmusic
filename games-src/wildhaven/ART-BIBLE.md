@@ -34,6 +34,6 @@ Warm naturalist storybook illustration in gouache and watercolour over a light p
 2. Save it as the project's style reference; attach it to every later prompt and keep the same seed.
 3. Animals: make the `sheet-animals` turnaround sheet once and attach it with the style sheet so every animal shares line and light.
 4. Never edit the prefix. If a result drifts, regenerate with the reference attached.
-5. Save each result under its slot name (`a-401.png`, `bld-kiosk.png` ...) into `assets-inbox/wildhaven/`, then run `python3 games-src/scripts/ingest-assets.py`.
+5. Save each result under its slot name (`a-401.png`, `ui-kiosk.png` ...) into `assets-inbox/wildhaven/`, then run `python3 games-src/scripts/ingest-assets.py`.
 
-Prompts per slot: `games-src/next-wave/flow-2d/wildhaven/prompts-wave*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.
+Prompts per slot: `games-src/next-wave/flow-2d/wildhaven/prompts-art*.json` (made by `python3 games-src/scripts/art-packs.py`), listed by batch on `games/next-wave.html`.

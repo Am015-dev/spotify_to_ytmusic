@@ -1,0 +1,70 @@
+{
+ "wave": 13,
+ "ratio": "16:9",
+ "flow_aspect": "16:9",
+ "style": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wildhaven art batch 13, picture tool aspect 16:9 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wildhaven/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wildhaven",
+  "title": "Wildhaven",
+  "count": 4,
+  "z-PZ-Americas": {
+   "tag": "art",
+   "element": "partner_zoo: z-PZ-Americas",
+   "save_as": "z-PZ-Americas.png",
+   "target": "games/wildhaven/media/z-PZ-Americas.webp",
+   "size": "512x320",
+   "ratio": "8:5",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": false,
+   "bg": "",
+   "why": "partner zoo card art (a zoo scene from that continent)"
+  },
+  "z-PZ-Europe": {
+   "tag": "art",
+   "element": "partner_zoo: z-PZ-Europe",
+   "save_as": "z-PZ-Europe.png",
+   "target": "games/wildhaven/media/z-PZ-Europe.webp",
+   "size": "512x320",
+   "ratio": "8:5",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": false,
+   "bg": "",
+   "why": "partner zoo card art (a zoo scene from that continent)"
+  },
+  "z-PZ-Asia": {
+   "tag": "art",
+   "element": "partner_zoo: z-PZ-Asia",
+   "save_as": "z-PZ-Asia.png",
+   "target": "games/wildhaven/media/z-PZ-Asia.webp",
+   "size": "512x320",
+   "ratio": "8:5",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": false,
+   "bg": "",
+   "why": "partner zoo card art (a zoo scene from that continent)"
+  },
+  "z-PZ-Australia": {
+   "tag": "art",
+   "element": "partner_zoo: z-PZ-Australia",
+   "save_as": "z-PZ-Australia.png",
+   "target": "games/wildhaven/media/z-PZ-Australia.webp",
+   "size": "512x320",
+   "ratio": "8:5",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": false,
+   "bg": "",
+   "why": "partner zoo card art (a zoo scene from that continent)"
+  }
+ },
+ "cards": {
+  "z-PZ-Americas": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A friendly zoo scene typical of Americas. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 512x320 px; make it at 16:9 and at least 1024 px on the long side.",
+  "z-PZ-Europe": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A friendly zoo scene typical of Europe. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 512x320 px; make it at 16:9 and at least 1024 px on the long side.",
+  "z-PZ-Asia": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A friendly zoo scene typical of Asia. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 512x320 px; make it at 16:9 and at least 1024 px on the long side.",
+  "z-PZ-Australia": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A friendly zoo scene typical of Australia. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 512x320 px; make it at 16:9 and at least 1024 px on the long side."
+ }
+}
