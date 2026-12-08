@@ -201,7 +201,7 @@ html.rd:not(.ph) .arena .sline .n{font-size:34px!important}
 html.rd:not(.ph) .arena:has(>.vs){row-gap:2px!important}
 html.rd:not(.ph) .arena .card.stg:not([style*="--awmin"]){min-height:336px!important}
 /* short phones (<= 700 px tall): the hand keeps one row on show (scroll down for the rest) so the stage card keeps its size */
-@media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px)!important}}
+@media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px + var(--rdpeek,0px))!important}}
 /* narrow phones (<= 390 px): thinner margins so the stage card keeps >= 52% of the width */
 @media (max-width:390px){html.rd.ph .gx-board{padding-left:0!important;padding-right:0!important}html.rd.ph .tbl{padding-left:3px!important;padding-right:3px!important}}
 /* wide screens (1920x1080): the stage, piles and hand grow with the table */
@@ -268,3 +268,5 @@ html.rd:not(.ph) .arena .sline{display:flex!important;flex-direction:row!importa
 html.rd:not(.ph) .arena .sline .sd{margin:0!important}
 html.rd:not(.ph) #prompt.bfq{padding:2px 16px!important}
 html.rd:not(.ph) #prompt.bfq>.acts .btn{min-height:40px!important}
+html.rd .mine{flex-shrink:0!important}
+html.rd:not(.ph) .mine .hand>.small{font-size:16px!important}

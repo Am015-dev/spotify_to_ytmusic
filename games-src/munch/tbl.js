@@ -95,7 +95,10 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
 // ---- readable table (rd.css): the centre card is the stage, the hand is whole cards, the picked card grows off the stage ----
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
   const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.max(120,Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w));hd.style.setProperty('--rdhgap',g+'px')}
-  hd.style.setProperty('--rdhw',w+'px')}
+  hd.style.setProperty('--rdhw',w+'px');
+  // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
+  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),show=Math.min(rows,ph&&!matchMedia('(max-height:700px)').matches?2:1);
+    const cs=getComputedStyle(hd);const peek=rows>show?26:0;hd.style.minHeight=(show*c0.offsetHeight+(show-1)*gap+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
 // the stage card: the full text (and a monster's Bad Stuff), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
