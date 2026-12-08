@@ -1,0 +1,28 @@
+{
+ "wave": 1,
+ "ratio": "9:16",
+ "flow_aspect": "9:16",
+ "style": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wickdeep art batch 1, picture tool aspect 9:16 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wickdeep/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wickdeep",
+  "title": "Wickdeep",
+  "count": 1,
+  "bg-title-phone": {
+   "tag": "art",
+   "element": "backdrop: bg-title-phone",
+   "save_as": "bg-title-phone.png",
+   "target": "games-src/wickdeep/art/own/bg-title-phone.webp",
+   "size": "720x1280",
+   "ratio": "9:16",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "title screen backdrop (phone)"
+  }
+ },
+ "cards": {
+  "bg-title-phone": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. The same drowned candle abbey seen tall, candles on the steps, four tiny heroes at the gate. Tall scene, painted edge to edge, main subject in the middle, the top third open sky for the title, the bottom fifth calm. Final picture 720x1280 px; make it at 9:16 and at least 1024 px on the long side."
+ }
+}

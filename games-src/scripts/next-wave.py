@@ -322,12 +322,13 @@ W7_NOTE = {'poses': 'Pose set: reuse the reference painting and the same seed; f
 def from_wave7(titles):
     import glob
     items = []
-    for f in sorted(glob.glob('games-src/next-wave/flow-2d/*/prompts-wave[0-9]*.json') + glob.glob('games-src/next-wave/flow-3d/*/prompts-3d-wave*.json')):
+    for f in sorted(glob.glob('games-src/next-wave/flow-2d/*/prompts-wave[0-9]*.json') + glob.glob('games-src/next-wave/flow-3d/*/prompts-3d-wave*.json') + glob.glob('games-src/next-wave/flow-2d/*/prompts-art[0-9]*.json')):
         slug = f.split('/')[-2]
-        if slug not in titles: continue
         try: d = json.load(open(f, encoding='utf-8'))
         except ValueError: continue
         meta = d.get('meta', {})
+        if slug not in titles and isinstance(meta.get('title'), str): titles[slug] = meta['title']   # art packs (art-packs.py) of games outside the old shelf list
+        if slug not in titles: continue
         if os.path.basename(f).startswith('prompts-wave6'): continue   # wave 6 is written by this script itself
         for name, prompt in d.get('cards', {}).items():
             m = meta.get(name)
@@ -339,7 +340,7 @@ def from_wave7(titles):
                 ch = m.get('group') or name.rsplit('-', 1)[0]
                 note += f" Then: python3 games-src/scripts/cutout.py {ch}-*.png --out games/{slug}/media/poses --size 512 --align {m.get('align') or 'feet'}"
             items.append(dict(slug=slug, game=titles[slug], kind='model3d' if tag == '3d' else 'art', stem=name, element=m.get('element', name), files=[m.get('save_as', name + '.png')],
-                              save_as=m.get('save_as', name + '.png'), repo_target=m.get('target', ''), size=m.get('size', ''), ratio=m.get('ratio', '1:1'), transparent=False,
+                              save_as=m.get('save_as', name + '.png'), repo_target=m.get('target', ''), size=m.get('size', ''), ratio=m.get('ratio', '1:1'), transparent=bool(m.get('transparent')),
                               prompt=prompt, style=d.get('style', ''), why=m.get('why', ''), source='wave7', priority=3 + int(m.get('pri', 3)), note=note.strip(),
                               crop=m.get('thumb', ''), tag=tag, bg=m.get('bg', ''), align=m.get('align', ''), wave=m.get('wave', '')))
     return items
@@ -394,7 +395,7 @@ def main():
             if not merged[k].get('crop') and it.get('crop'): merged[k]['crop'] = it['crop']
         else:
             it['sources'] = [it['source']]; merged[k] = it
-    items = sorted(merged.values(), key=lambda x: (x['slug'], x['priority'], {'': 0, 'poses': 1, '3d': 2, 'art': 3}[x.get('tag', '')], {'art': 0, 'model3d': 1, 'video': 2, 'music': 3}[x['kind']], x['element'], x['stem']))
+    items = sorted(merged.values(), key=lambda x: (x['slug'], x['priority'], {'': 0, 'poses': 1, '3d': 2, 'art': 3, 'ref': 4}[x.get('tag', '')], {'art': 0, 'model3d': 1, 'video': 2, 'music': 3}[x['kind']], x['element'], x['stem']))
     for it in items:
         it['id'] = f"{it['slug']}:{it['stem']}"
         it['ratio_flow'] = flow_ratio(it['ratio']) if it['kind'] in ('art', 'model3d') else ''
@@ -416,7 +417,7 @@ def main():
                    items=[{k: v for k, v in it.items() if k in ('id', 'slug', 'kind', 'priority', 'stem', 'tag', 'wave')} for it in items]),
               open('games/next-wave.json', 'w', encoding='utf-8'), separators=(',', ':'))
     # expected-asset manifest for ingest-assets.py / asset-inbox-status.py: the drop name, target path, size, ratio, transparency
-    json.dump([{k: it.get(k, '') for k in ('id', 'slug', 'kind', 'stem', 'element', 'save_as', 'repo_target', 'size', 'ratio', 'transparent', 'tag', 'priority')} for it in items],
+    json.dump([{k: it.get(k, '') for k in ('id', 'slug', 'kind', 'stem', 'element', 'save_as', 'repo_target', 'size', 'ratio', 'transparent', 'tag', 'priority')} for it in items if it.get('tag') != 'ref'],   # ref: Flow reference sheets, never a game file
               open('games-src/next-wave/expected-assets.json', 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
     subprocess.run([sys.executable, 'games-src/scripts/game-status.py'], stdout=subprocess.DEVNULL)
     core = [it for it in items if not it.get('tag')]
@@ -553,7 +554,7 @@ const KEY='nextwave-made-v1';let made={},F='todo',T='',WV='',cur={},opened={};
 try{const h=location.hash.match(/^#g-([\w-]+)/);if(h)opened[h[1]]=true}catch(e){}
 try{made=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){made={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(made))}catch(e){}}
-const KL={art:'painting',music:'music',model3d:'3D painting',video:'video'},PL={1:'look-check',2:'facelift',3:'missing',4:'top pick',5:'next',6:'later'},TL={poses:'Poses','3d':'3D variety',art:'Art variety'};
+const KL={art:'painting',music:'music',model3d:'3D painting',video:'video'},PL={1:'look-check',2:'facelift',3:'missing',4:'top pick',5:'next',6:'later'},TL={poses:'Poses','3d':'3D variety',art:'Art variety',ref:'Reference sheet'};
 function copy(text,btn){
   const ok=()=>{const o=btn.dataset.l||btn.textContent;btn.dataset.l=o;btn.textContent='Copied';btn.classList.add('on');setTimeout(()=>{btn.textContent=o;btn.classList.remove('on')},1400)};
   const fb=()=>{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok()};

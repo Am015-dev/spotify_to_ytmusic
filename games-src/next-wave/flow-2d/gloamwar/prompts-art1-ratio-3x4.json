@@ -1,0 +1,84 @@
+{
+ "wave": 1,
+ "ratio": "3:4",
+ "flow_aspect": "3:4",
+ "style": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Basileia art batch 1, picture tool aspect 3:4 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/gloamwar/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "gloamwar",
+  "title": "Basileia",
+  "count": 5,
+  "fig-dwarf": {
+   "tag": "art",
+   "element": "tabletop: fig-dwarf",
+   "save_as": "fig-dwarf.png",
+   "target": "games/gloamwar/media/fig-dwarf.webp",
+   "size": "186x252",
+   "ratio": "7:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "fig-rider": {
+   "tag": "art",
+   "element": "tabletop: fig-rider",
+   "save_as": "fig-rider.png",
+   "target": "games/gloamwar/media/fig-rider.webp",
+   "size": "276x378",
+   "ratio": "7:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "fig-brass": {
+   "tag": "art",
+   "element": "tabletop: fig-brass",
+   "save_as": "fig-brass.png",
+   "target": "games/gloamwar/media/fig-brass.webp",
+   "size": "180x252",
+   "ratio": "5:7",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "fig-siege": {
+   "tag": "art",
+   "element": "tabletop: fig-siege",
+   "save_as": "fig-siege.png",
+   "target": "games/gloamwar/media/fig-siege.webp",
+   "size": "228x264",
+   "ratio": "19:22",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "fig-lantern": {
+   "tag": "art",
+   "element": "tabletop: fig-lantern",
+   "save_as": "fig-lantern.png",
+   "target": "games/gloamwar/media/fig-lantern.webp",
+   "size": "204x276",
+   "ratio": "17:23",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  }
+ },
+ "cards": {
+  "fig-dwarf": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Chaldon Smith in a bronze helm and mail, short hammer and tower shield. One standing tabletop miniature figure seen from the front and slightly above (3/4 top-down, about 30 degrees), full body, feet touching the bottom margin, nothing cut off, the figure fills about 80% of the frame height, centred, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 186x252 px; make it at 3:4 and at least 1024 px on the long side.",
+  "fig-rider": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Thrakan Horse cataphract: mounted, lance, scale barding, brown horse (side view, facing right). One tabletop miniature seen from the side and slightly above, facing right, the whole rider and mount inside the frame, hooves on the bottom margin, filling about 85% of the width, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 276x378 px; make it at 3:4 and at least 1024 px on the long side.",
+  "fig-brass": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Dark Lamp Cult acolyte in black robes with a glowing dark lamp. One standing tabletop miniature figure seen from the front and slightly above (3/4 top-down, about 30 degrees), full body, feet touching the bottom margin, nothing cut off, the figure fills about 80% of the frame height, centred, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 180x252 px; make it at 3:4 and at least 1024 px on the long side.",
+  "fig-siege": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Dark Lamp Cult siege engine (fire-siphon cart or trebuchet on wheels): their cataphract. One tabletop miniature seen from the side and slightly above, facing right, the whole rider and mount inside the frame, hooves on the bottom margin, filling about 85% of the width, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 228x264 px; make it at 3:4 and at least 1024 px on the long side.",
+  "fig-lantern": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. The Embassy: small hooded envoy holding a glowing reliquary at the right. One standing tabletop miniature figure seen from the front and slightly above (3/4 top-down, about 30 degrees), full body, feet touching the bottom margin, nothing cut off, the figure fills about 80% of the frame height, centred, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 204x276 px; make it at 3:4 and at least 1024 px on the long side."
+ }
+}

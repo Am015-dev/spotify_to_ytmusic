@@ -1,0 +1,70 @@
+{
+ "wave": 1,
+ "ratio": "16:9",
+ "flow_aspect": "16:9",
+ "style": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wickdeep art batch 1, picture tool aspect 16:9 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wickdeep/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wickdeep",
+  "title": "Wickdeep",
+  "count": 4,
+  "bg-title": {
+   "tag": "art",
+   "element": "backdrop: bg-title",
+   "save_as": "bg-title.png",
+   "target": "games-src/wickdeep/art/own/bg-title.webp",
+   "size": "1600x900",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "title screen backdrop (PC)"
+  },
+  "desk-tavern": {
+   "tag": "art",
+   "element": "backdrop: desk-tavern",
+   "save_as": "desk-tavern.png",
+   "target": "games-src/wickdeep/art/own/desk-tavern.webp",
+   "size": "1376x768",
+   "ratio": "18:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "PC desk around the board (tavern)"
+  },
+  "style-sheet": {
+   "tag": "ref",
+   "element": "ref: style-sheet",
+   "save_as": "style-sheet.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  },
+  "sheet-monsters": {
+   "tag": "ref",
+   "element": "ref: sheet-monsters",
+   "save_as": "sheet-monsters.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  }
+ },
+ "cards": {
+  "bg-title": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A drowned candle abbey at night, thousands of candles on the steps, four tiny heroes at the gate. Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1600x900 px; make it at 16:9 and at least 1024 px on the long side.",
+  "desk-tavern": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A tavern table seen from above, worn oak planks, candle wax, mugs at the far edges only. Straight top-down view of a surface, painted edge to edge, no objects in the middle, even light, slightly darker edges. Final picture 1376x768 px; make it at 16:9 and at least 1024 px on the long side.",
+  "style-sheet": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Style sheet for the whole game: on one panel, a hero bust with a lantern, a wax ghoul, a treasure chest, a flame token and a row of the palette swatches as painted shapes (no words). Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "sheet-monsters": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Five dungeon monsters: a mire rat, a tallow wight made of candle wax, a quarry ogre, a brine crab, a chain ghoul, on a dark abbey background. Turnaround and style sheet: the listed figures standing side by side in one row, same scale, same light, evenly spaced, each with clear empty space around it. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side."
+ }
+}
