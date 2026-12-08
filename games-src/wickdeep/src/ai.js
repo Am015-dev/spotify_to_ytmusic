@@ -122,6 +122,7 @@
       case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
       case 'srest': return (A.must || f.hand.length <= 2) ? { t: 'srest' } : { t: 'nosrest' };
       case 'srest2': return { t: 'srest' };
+      case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
       case 'stunned': return { t: 'ok' };
       case 'block': {
         var left = f.hand.length + f.disc.length;

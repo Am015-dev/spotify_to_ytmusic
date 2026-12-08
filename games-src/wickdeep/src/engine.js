@@ -203,7 +203,8 @@
     if (d.cur == null) { drawMon(G, type); }
     if (G.order.some(function (o) { return o.mt === type; })) return;
     var init = D.MDECK[d.fam][d.cur].i, cur = G.order[G.ti], pos = G.ti + 1;
-    if (!cur || init >= cur.init) { pos = G.ti + 1; while (pos < G.order.length && G.order[pos].init <= init) pos++; }
+    if (cur && init < cur.init) return;   // its initiative has already passed: it waits for next round (truth TERR-11/12)
+    while (pos < G.order.length && G.order[pos].init <= init) pos++;
     G.order.splice(pos, 0, { mt: type, init: init });
   }
   function drawMon(G, type) {
@@ -625,8 +626,8 @@
     if (alive && fig(G, tgt.id)) {
       (a.cond || []).concat(m.conds, hi ? (att.armed || []).filter(function (x) { return x.k === 'cnd'; }).map(function (x) { return x.v; }) : []).forEach(function (c) { addCond(G, tgt, c); });
       var psh = (a.push || 0) + (hi ? itemBonus(att, 'psh') : 0);
-      if (psh) pushPull(G, att, tgt, psh, 1);
-      if (a.pull) pushPull(G, att, tgt, a.pull, -1);
+      if (psh) shove(G, att, tgt, psh, 1);
+      if (a.pull) shove(G, att, tgt, a.pull, -1);
     }
     if (m.heal && att.pos) healFig(G, att, m.heal, att);
     if (a.healSelf) healFig(G, att, a.healSelf, att);
@@ -668,6 +669,17 @@
   function healFig(G, t, n, src) {
     if (t.cond.wnd || t.cond.poi) { var had = !!t.cond.poi; delete t.cond.wnd; delete t.cond.poi; ev(G, { e: 'cure', id: t.id }); if (had) { ev(G, { e: 'heal', id: t.id, n: 0 }); return; } }
     var h = Math.min(n, t.max - t.hp); t.hp += h; ev(G, { e: 'heal', id: t.id, n: h });
+  }
+  // hexes one step farther from (push) or closer to (pull) the attacker that the target can be moved into
+  function shoveOpts(G, att, tgt, dir) {
+    if (!att.pos || !tgt.pos) return [];
+    var d0 = dist(att.pos, tgt.pos);
+    return nb(tgt.pos).filter(function (k) { if (!passable(G, k, tgt) || figAt(G, k) || G.hex[k].t === 'door') return false; var d1 = dist(att.pos, k); return dir > 0 ? d1 > d0 : (d1 < d0 && k !== att.pos); });
+  }
+  // a hero attacker chooses each step (truth ACT-21/22); monsters and summons take the farthest / closest hex
+  function shove(G, att, tgt, n, dir) {
+    if (att.kind === 'hero' && !G.pend && G.pushAsk !== false) { var o = shoveOpts(G, att, tgt, dir); if (o.length > 1) { G.pend = { h: 'push', id: att.id, t: tgt.id, n: n, dir: dir, hexes: o }; return; } }
+    pushPull(G, att, tgt, n, dir);
   }
   function pushPull(G, att, tgt, n, dir) {
     for (var i = 0; i < n; i++) {
@@ -776,7 +788,8 @@
     G.curMon = null;
   }
   function monSummon(G, m, type) {
-    var spot = nb(m.pos).filter(function (k) { return passable(G, k, m) && !figAt(G, k) && G.hex[k].t !== 'door'; })[0];
+    var info = monInfo(G, m), foc = findFocus(G, m, { r: 0, tg: 1 }, info);
+    var spot = nb(m.pos).filter(function (k) { return passable(G, k, m) && !figAt(G, k) && G.hex[k].t !== 'door'; }).sort(function (a, b) { return foc ? rdist(G, a, foc.pos) - rdist(G, b, foc.pos) : 0; })[0];   // nearest the focus (truth MON-13)
     if (!spot) return;
     var st = monStats(type, G.L, false), used = G.figs.filter(function (f) { return f.type === type; }).map(function (f) { return f.num; }), n = 1; while (used.indexOf(n) >= 0) n++;
     var f = { id: 'm' + (G.uid++), kind: 'mon', team: 'm', type: type, elite: false, pos: spot, hp: st.hp, max: st.hp, cond: {}, rnd: {}, num: n, summoned: 1 };
@@ -851,6 +864,7 @@
     var range = spec.r || 1;
     var cands = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj' && rdist(G, m.pos, o.pos) <= range && los(G, m.pos, o.pos); });
     if (!cands.length) return;
+    if (focus && cands.indexOf(focus) < 0) return;   // no attack unless the focus can be attacked; extra targets only with it (truth AI-15)
     cands.sort(function (a, b) { return (a === focus ? -1 : 0) - (b === focus ? -1 : 0) || dist(a.pos, m.pos) - dist(b.pos, m.pos) || initOf(G, a) - initOf(G, b); });
     cands.slice(0, spec.tg || 1).forEach(function (o) { if (!fig(G, m.id) || !o.pos) return; doAttack(G, m, o, spec); });
   }
@@ -958,6 +972,7 @@
         return out;
       case 'first': case 'second': return halfOptions(G, f).concat(itemMoves(G));
       case 'stunned': return [{ t: 'ok' }];
+      case 'push': return A.hexes.map(function (k) { return { t: 'hex', k: k }; });
       case 'consume': return [{ t: 'consume' }, { t: 'noconsume' }];
       case 'aoe': return A.opts.map(function (o, i) { return { t: 'aoe', o: i }; }).concat([{ t: 'skip' }], itemMoves(G));
       case 'move': return A.hexes.map(function (k) { return { t: 'hex', k: k }; }).concat([{ t: 'skip' }], itemMoves(G));
@@ -1014,6 +1029,13 @@
       case 'hex':
         if (A.h === 'move') { var a = G.act.q[G.act.i], R = reach(G, f, A.v, { jump: A.jump, hero: 1 }); walk(G, f, pathTo(R, mv.k), { jump: A.jump }); G.act.cur.did = true; spendArmed(f, 'mov'); persBonus(G, f, 'mov', true); a.done = 1; G.act.i++; afterHeroStep(G, f); return G; }
         if (A.h === 'summon') { summonAt(G, f, A.sid, mv.k); G.act.i++; afterHeroStep(G, f); return G; }
+        if (A.h === 'push') {
+          var tg7 = fig(G, A.t); G.ask = null; if (A.hexes.indexOf(mv.k) < 0) throw new Error('bad push hex');
+          walk(G, tg7, [mv.k], {});
+          if (fig(G, A.t) && tg7.pos && A.n > 1) { var o7 = shoveOpts(G, f, tg7, A.dir); if (o7.length > 1) { G.ask = { h: 'push', id: f.id, t: A.t, n: A.n - 1, dir: A.dir, hexes: o7 }; return G; } pushPull(G, f, tg7, A.n - 1, A.dir); }
+          if (G.pend) { G.ask = G.pend; G.pend = null; return G; }
+          resume(G); return G;
+        }
         break;
       case 'tgt':
         if (A.h === 'target') {
