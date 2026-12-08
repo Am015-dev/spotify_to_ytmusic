@@ -125,7 +125,7 @@ var WHT = (function () {
   }
   /* the zoo grounds around the plan: a hedge with evenly spaced bushes, a paved walk all round, and the ENTRANCE GATE at the
      bottom centre with a short paved path into the zoo (animals arrive through it). Symmetric about the vertical axis. */
-  var FRAME = { m: 8, mb: 18 };
+  var FRAME = { m: 8, mb: 18 }, rotMemo = {};
   var insetProbe = null;
   function usableH() {   // the screen height minus the notch and home-bar insets (CSS --sat/--sab or the device's safe area)
     if (!insetProbe) { insetProbe = el('div', ''); insetProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))'; document.body.appendChild(insetProbe); }
@@ -411,6 +411,8 @@ var WHT = (function () {
       var s0 = Math.min(bw / (vb[2] + fw), bh / (vb[3] + fh)), s1 = Math.min(bw / (vb[3] + fw), bh / (vb[2] + fh));
       if (s1 > s0 * 1.08) rot = true;
     }
+    var rk = innerWidth + 'x' + innerHeight + (G.scn && G.scn.cover != null ? 'c' : '');   // the plan never turns between steps: the first decision per screen size sticks
+    if (rotMemo[rk] == null) rotMemo[rk] = rot; else rot = rotMemo[rk];
     var ar = rot ? (vb[3] + fw) / (vb[2] + fh) : (vb[2] + fw) / (vb[3] + fh);
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
     if (rot) rotate(svg);
