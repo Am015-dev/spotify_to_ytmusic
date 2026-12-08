@@ -1,0 +1,112 @@
+{
+ "wave": 1,
+ "ratio": "16:9",
+ "flow_aspect": "16:9",
+ "style": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Basileia art batch 1, picture tool aspect 16:9 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/gloamwar/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "gloamwar",
+  "title": "Basileia",
+  "count": 7,
+  "camp": {
+   "tag": "art",
+   "element": "backdrop: camp",
+   "save_as": "camp.png",
+   "target": "games-src/gloamwar/src/art/story/camp.webp",
+   "size": "1600x900",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story backdrop (ch 4, 7, 13, 18, 52, 58)"
+  },
+  "citadel": {
+   "tag": "art",
+   "element": "backdrop: citadel",
+   "save_as": "citadel.png",
+   "target": "games-src/gloamwar/src/art/story/citadel.webp",
+   "size": "1600x900",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story backdrop (ch 21, 31, 59)"
+  },
+  "bld-town": {
+   "tag": "art",
+   "element": "tabletop: bld-town",
+   "save_as": "bld-town.png",
+   "target": "games/gloamwar/media/bld-town.webp",
+   "size": "204x132",
+   "ratio": "17:11",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "table": {
+   "tag": "art",
+   "element": "table: table",
+   "save_as": "table.png",
+   "target": "games-src/gloamwar/src/art/table.webp",
+   "size": "1600x1000",
+   "ratio": "8:5",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "the wooden table under the board (cover-cropped)"
+  },
+  "style-sheet": {
+   "tag": "ref",
+   "element": "ref: style-sheet",
+   "save_as": "style-sheet.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  },
+  "sheet-empire": {
+   "tag": "ref",
+   "element": "ref: sheet-empire",
+   "save_as": "sheet-empire.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  },
+  "sheet-night": {
+   "tag": "ref",
+   "element": "ref: sheet-night",
+   "save_as": "sheet-night.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  }
+ },
+ "cards": {
+  "camp": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A Night Court war camp in snow, black tents, dark lamps on poles. Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1600x900 px; make it at 16:9 and at least 1024 px on the long side.",
+  "citadel": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Chrysopolis under its gold dome, eleven gates, the carved gate, mosaic walls. Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1600x900 px; make it at 16:9 and at least 1024 px on the long side.",
+  "bld-town": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Town: two stone cottages and a small chapel. One building seen from the front and slightly above (top-down 3/4 board view, about 35 degrees), the whole building inside the frame, its base on the bottom margin, filling about 85% of the width. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 204x132 px; make it at 16:9 and at least 1024 px on the long side.",
+  "table": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. An old dark walnut wargaming table with a purple felt runner and faint gold inlay at the edges. Straight top-down view of a surface, painted edge to edge, no objects in the middle, even light, slightly darker edges. Final picture 1600x1000 px; make it at 16:9 and at least 1024 px on the long side.",
+  "style-sheet": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Style sheet for the whole game: on one panel, an icon-style portrait bust, a small Empire miniature, a small Night Court miniature, a domed city building and a strip of the palette swatches as painted shapes (no words). Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "sheet-empire": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Five Empire miniatures: skutatos with round shield and spear, hooded monk archer, Chaldon smith with hammer, theme militia with scythe, strategos in a purple cloak. Turnaround and style sheet: the listed figures standing side by side in one row, same scale, same light, evenly spaced, each with clear empty space around it. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "sheet-night": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Five Night Court miniatures: soldier with a dark lamp on a pole, cult acolyte with a glowing black lamp, salt corsair with a curved sword, horned-helm strategos with a black banner, hooded minion with red eyes. Turnaround and style sheet: the listed figures standing side by side in one row, same scale, same light, evenly spaced, each with clear empty space around it. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side."
+ }
+}

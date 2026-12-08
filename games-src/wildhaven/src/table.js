@@ -421,8 +421,11 @@ var WHT = (function () {
       var s0 = Math.min(bw / (vb[2] + fw), bh / (vb[3] + fh)), s1 = Math.min(bw / (vb[3] + fw), bh / (vb[2] + fh));
       if (s1 > s0 * 1.08) rot = true;
     }
-    var rk = innerWidth + 'x' + innerHeight + (G.scn && G.scn.cover != null ? 'c' : '');   // the plan never turns between steps: the first decision per screen size sticks
-    if (rotMemo[rk] == null) rotMemo[rk] = rot; else rot = rotMemo[rk];
+    if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
+      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 200 : 252) - 60;
+      var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
+      rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
+    }
     var ar = rot ? (vb[3] + fw) / (vb[2] + fh) : (vb[2] + fw) / (vb[3] + fh);
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
     if (rot) rotate(svg);

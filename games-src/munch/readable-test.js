@@ -5,7 +5,7 @@
 // Layout sanity (centre card uncovered, hand below it, nothing off-screen sideways) at 375x667, 430x932, 1920x1080. Exit 1 on any failure.
 const { chromium } = require(require.resolve('playwright', { paths: [__dirname + '/../node_modules', process.cwd()] }));
 const a = process.argv.slice(2), BASE = (a.indexOf('--base') > -1 ? a[a.indexOf('--base') + 1] : 'http://localhost:8779/doorkick-dungeon/');
-const STATES = ['dk-board', 'dk-rd-fight', 'dk-rd-win', 'dk-rd-helper', 'dk-rd-two', 'dk-rd-curse', 'dk-rd-loot', 'dk-rd-won', 'dk-rd-run', 'dk-boss-inferno', 'dk-boss-pharaoh', 'dk-boss-skygrif'];
+const STATES = ['dk-board', 'dk-rd-fight', 'dk-rd-win', 'dk-rd-helper', 'dk-rd-two', 'dk-rd-curse', 'dk-rd-loot', 'dk-rd-won', 'dk-rd-run', 'dk-rd-four', 'dk-boss-inferno', 'dk-boss-pharaoh', 'dk-boss-skygrif'];
 const SIZES = [{ n: 'phone', w: 402, h: 874, mob: 1, sat: 59, sab: 34 }, { n: 'pc', w: 1366, h: 768 }];
 const EXTRA = [{ n: 'phone-s', w: 375, h: 667, mob: 1 }, { n: 'phone-l', w: 430, h: 932, mob: 1, sat: 59, sab: 34 }, { n: 'wide', w: 1920, h: 1080 }];
 const MEASURE = function (T) {

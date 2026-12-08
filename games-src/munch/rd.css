@@ -76,7 +76,7 @@ html.rd:not(.ph) .arena .sline .sd{font-size:17px!important}
 html.rd:not(.ph) .arena:has(>.vs)>.vs{display:contents!important}
 html.rd:not(.ph) .arena:has(>.vs) .vsx{display:none!important}
 html.rd:not(.ph) .arena:has(>.vs) .score.hero{grid-area:hero;justify-self:end;align-self:center;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;--hav:104px}
-html.rd:not(.ph) .arena:has(>.vs) .score.mons{display:none!important;grid-area:mon;justify-self:start;align-self:end;display:flex!important;flex-direction:column!important;align-items:center!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.rd:not(.ph) .arena:has(>.vs) .score.mons{display:none!important}
 html.rd:not(.ph) .arena:has(>.vs) .score .num{font-size:44px!important;min-width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%}
 html.rd:not(.ph) .arena:has(>.vs) .score .sl{display:block!important;font:700 17px/1.1 var(--title)!important;color:#f3e3c0!important;background:rgba(18,8,3,.88);padding:3px 10px;border-radius:9px;white-space:nowrap;max-width:none!important;overflow:visible!important}
 html.rd:not(.ph) .arena:has(>.vs)>.row.mons{grid-area:card;align-self:center;justify-self:center;display:flex!important;gap:12px!important;margin:0!important}
@@ -201,7 +201,7 @@ html.rd:not(.ph) .arena .sline .n{font-size:34px!important}
 html.rd:not(.ph) .arena:has(>.vs){row-gap:2px!important}
 html.rd:not(.ph) .arena .card.stg:not([style*="--awmin"]){min-height:336px!important}
 /* short phones (<= 700 px tall): the hand keeps one row on show (scroll down for the rest) so the stage card keeps its size */
-@media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px)!important}}
+@media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px + var(--rdpeek,0px))!important}}
 /* narrow phones (<= 390 px): thinner margins so the stage card keeps >= 52% of the width */
 @media (max-width:390px){html.rd.ph .gx-board{padding-left:0!important;padding-right:0!important}html.rd.ph .tbl{padding-left:3px!important;padding-right:3px!important}}
 /* wide screens (1920x1080): the stage, piles and hand grow with the table */
@@ -259,3 +259,14 @@ html.rd.ph .mine .gear .gchip :is(.gi,b){font-size:15px!important}
 html.rd.ph .mine .gear .gchip .bfx{font-size:12px!important}
 /* a card squeezed by a short table: smaller badge so it stays on the picture */
 html.rd .card.stg[style*="--awmin"] .tag{font-size:20px!important}
+/* PC: worn gear stays on one line next to the hero strip (no "In play" label once there is gear) */
+html.rd:not(.ph) .mine .gear:has(.gchip) .gl{display:none!important}
+html.rd:not(.ph) .mine .gear{flex-wrap:nowrap!important}
+html.rd:not(.ph) .mine .gear .gchip{padding:3px 8px!important;white-space:nowrap}
+/* PC: the YOU vs MONSTERS chip and its "-4: need help" line on ONE row (more height for the card) */
+html.rd:not(.ph) .arena .sline{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+html.rd:not(.ph) .arena .sline .sd{margin:0!important}
+html.rd:not(.ph) #prompt.bfq{padding:2px 16px!important}
+html.rd:not(.ph) #prompt.bfq>.acts .btn{min-height:40px!important}
+html.rd .mine{flex-shrink:0!important}
+html.rd:not(.ph) .mine .hand>.small{font-size:16px!important}
