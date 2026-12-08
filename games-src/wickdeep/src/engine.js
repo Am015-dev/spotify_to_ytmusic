@@ -72,7 +72,7 @@
   function mkAmd(G, perks) { var d = baseAmd(); (perks || []).forEach(function (p) { applyPerk(d, p); }); return { draw: shuffle(G, d), disc: [], resh: false }; }
   function drawOne(G, deck) {
     if (!deck.draw.length) { deck.draw = shuffle(G, deck.disc); deck.disc = []; }
-    var c = deck.draw.pop();
+    var c = deck.draw.pop(); deck.last = c;
     if (c.tmp) { /* bless / curse leave the deck */ } else deck.disc.push(c);
     if (c.sh) deck.resh = true;
     return c;

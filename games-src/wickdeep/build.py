@@ -11,6 +11,17 @@ open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.j
 DKD = os.path.join(D, 'art', 'dk')
 art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}) + ';\n'
 CAD = os.path.join(D, 'art', 'cards')   # painted ability-card art (Doorkick Dungeon card set), used by ui12
+# rulebook window (ui18): RULES-TRUTH sections in our own words; rules about the source's specific heroes are left out
+import json
+rb, cur = [], None
+for ln in rd(os.path.join(D, 'RULES-TRUTH.md')).split('\n'):
+    m = re.match(r'^## ([A-Z]+) \((.*)\)', ln)
+    if m: cur = {'id': m.group(1), 't': m.group(2), 'r': []}; rb.append(cur); continue
+    if ln.startswith('## '): cur = None; continue
+    m = re.match(r'^- \*\*([A-Z]+-\d+)\*\* (.*?)\s*`\[src:[^`]*\]`\s*\((basic|advanced)\)', ln)
+    if m and cur is not None and m.group(1) not in ('HAND-5', 'HAND-6', 'HAND-7', 'HAND-8', 'HAND-9', 'HAND-10', 'HAND-12', 'SCEN-13'):
+        cur['r'].append([m.group(1), m.group(2), 1 if m.group(3) == 'basic' else 0])
+art += 'window.WD_RULEBOOK=' + json.dumps(rb) + ';\n'
 art += 'window.WD_ARTN=' + rd(os.path.join(D, 'art', 'art-map.json')) + ';\n'
 art += 'window.WD_CA=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}) + ';\n'
 MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins (Doorkick Dungeon UI set), used by ui13

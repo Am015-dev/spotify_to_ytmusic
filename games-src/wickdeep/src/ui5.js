@@ -101,7 +101,7 @@
     });
     _sp(text, btns); nxUpdate();
   };
-  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = 'Round ' + G.round; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (top bar): some cards use it for a bonus.'); } };
+  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (top bar): some cards use it for a bonus.'); } };
 
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
