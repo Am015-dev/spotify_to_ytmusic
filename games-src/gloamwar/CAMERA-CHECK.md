@@ -1,0 +1,67 @@
+# Basileia camera check (8 Dec 2026): the director camera
+
+Owner (8 Dec): "Basileia game is impossible to follow: tokens move around, the gamer waits and does not understand a thing. The camera is
+unfocused, not on the action. Very bad." Diagnosis before: `CAMERA-REVIEW.md` (30-48% of rival moves off screen in corner chapters,
+51-67 px regions in full-map chapters, "Night Court is acting" for every rival move, camera cuts and snaps, battles as one lump).
+
+## What changed (presentation only: `src/director.js` new, a few lines in tab2.css, table.js, scn.js; engine, AI, chapter data untouched)
+- **Every event is a shot.** Before a move is applied, the director reads it on a copy of the game (same dice, same result), then:
+  glide 420 ms to frame actor + target (their box spans at most half the view, so it sits in the central 70%; too far apart = frame the
+  target, the origin is drawn as a trail), 250 ms beat, the move is applied (figures walk with their path drawn, flag rises, dice tumble),
+  a 700-900 ms hold with ONE gold pulse, then the next shot. Shots are strictly one at a time; if anything moved the frame since the glide
+  (a refit, a window closing) the shot cuts back to it before anything moves.
+- **One plain sentence per shot** (<= 10 words) in the bottom line for the whole shot: "Night Court marches on Latomia", "Night Court
+  attacks Pontika", "The Watch searches the road: found!", "Thrakan Horse goes to war!" (the capital is framed), "Night Court raises
+  troops at Koilada", and a chapter-ending move says so on the goal. A small » after the sentence = tap anywhere to skip.
+- **Battles in beats** on the contested region: attacker dice (0.8 s), defender dice (0.8 s), hits lit (0.8 s), then the losses (the move is
+  applied: figures topple) and a result shot "You lose one, Night Court loses two".
+- **Rival turn = a short show**: die choices and steps nobody needs to watch are merged into the shot they start; after 4 shot slots
+  (a battle counts 2) the minor moves are gathered into ONE wide closing shot ("Night Court makes three more moves", trails + pulses);
+  a long turn plays its later shots a third faster. The rival waits while a window covers the table. After the turn the camera glides
+  back to the overview; your dice and prompt appear only when it is home. Long-press Undo replays the rival's last turn as the same shots.
+- **Your decision**: no camera motion by itself (old `seeTarget`/`seeBattle`/`camGuard` jumps are off; refits and synthetic resizes keep the
+  frame; a tray that grows keeps the middle region where it was). It moves only to show the consequence of your action (a march landing
+  off view, the Watch roll, a battle round), then back. Tap = skip the shot; drag/pinch takes the camera.
+- **Overview**: the chapter's places (camera place, goals, marks, the relic), the fronts next to them and your lit targets, zoomed so a
+  region reads (>= 64 px phone, 72 px PC), never the whole 104-region board squeezed, never one corner only. Board >= 65% of the screen
+  (phone: 81%; the phone table edge keeps a fixed minimum height, so the board does not jump when dice come and go).
+- **Phone board flat by default** (top-down, figures not foreshortened); Menu > Board: Tilted table brings the tilt back. PC keeps 18°.
+- **Armies read as figure stacks**: a bigger army shows a back rank of smaller figures; the "+N" badge is gone.
+
+## Acceptance (`tools/camera-check.js 20 4`: 20 games bot-vs-bot at a fake clock (?dirclock=8) + 4 real-speed recordings, phone 402x874
+with insets and PC 1366x768, chapters c01-c20 + quick; 805 shots, 595 decision windows)
+| Gate | Result |
+|---|---|
+| (a) mover + destination inside the visible view AND its central 70% when the action starts | **805/805 shots (100%) PASS** |
+| (b) one shot at a time | **0 overlaps PASS** |
+| (b) no rival map move outside a shot | 4 of ~1000 rival moves: a strategos entering at the very start of the rival's first turn (logged outside a shot); open |
+| (c) no camera motion in decision windows (a region's screen position stable within 10 px unless the player panned) | 13 of 595 windows moved (2.2%; was 6 per 3 rounds on PC before); **not met**, open |
+| (d) every shot has a sentence of 1-10 words, shown for the whole shot (sampled every 25 ms) | **0 bad, 0 not shown PASS** |
+| (e) real speed, rival turn average <= 10 s, worst <= 14 s | **3.2 / 4.3 / 4.5 / 4.0 s average, worst 14.0 s PASS** (was 3.6-5.7 s avg, 13-18 s worst, all captioned "Night Court is acting") |
+| (e) <= 6 shots per rival turn | 22/24 runs; 2 fake runs had 7 (two battles in one turn); **not fully met** |
+| (f) real speed, no empty wait > 1.2 s | 15 waits of 1.22-1.33 s over 4 runs (was 2-10 per run up to 1.6 s, with nothing to read); every one has a sentence on screen; **not met by 0.1 s** |
+| Scenarios added | `gw-shot` (rival shot frozen mid-hold: places in the central 70%, the line = the shot's sentence) and `gw-beat` (battle frozen in beat 2-3 beside its region, "Battle at ...") pass in the check script, phone + PC; the full scenario run belongs to the deploy, which was refused (below) |
+| Rules: rules-test / cards-test / camp-test / book-test (RULES-AUDIT) / names-test / gauntlet | 110/110, 96/96 + 96/96, 60 chapters OK, **65/65**, OK, 20 games 0 errors (Empire 8 / Court 12 = 40%) |
+| Indicator audit `tools/diet-audit.js` | **24/24 PASS** |
+| Turn flow `tools/onegame-test.js` | **49 PASS, 0 FAIL** (it now accepts the shot sentence during a shot; it found two rings at once, fixed: one pulse) |
+| Blind tester (fast clock) | c01 won turn 3, c02 lost turn 6, c05 lost turn 7: completed, 0 stuck, 0 budget/overlay breaches, 0 errors |
+| Monkey 1000 taps x 3 seeds (temp copy, executablePath) | 0 errors, 0 stuck each |
+| Phone frame rate (`tools/t2-fps.js`, board panned every frame) | 53.7 fps, worst frame 33 ms (the glides are CSS transitions: one label pass at the end); **60 not reached** |
+| Frame strips (real speed) `proof/camera1/strip-*.jpg`; contact sheets `proof/camera1/gloamwar-{phone,pc}-sheet.jpg` | looked at: shots framed on the action, beats readable, flat phone board; PC sheet flags = 15 px rim track labels (unchanged by this work) |
+
+## Casual reviews (Opus reviewer, persona 30-year-old phone gamer, no explanation, real taps, ?fx=1, ~15 min, after each rival turn
+"what did the Night Court do? where? what changed?")
+| Review | Camera always on the action | Always knew what happened | Never waited without something to read | CLARITY / CAMERA / PACING |
+|---|---|---|---|---|
+| CASUAL-REVIEW-13 | no | no | no | 4 / 4 / 6 |
+
+Fixed after review 13 (all in this push): pieces vanished after a glide (the token culling ran mid-transition; now redrawn when the camera
+lands); the losing goal town was not shown (a chapter-ending move is now its own shot on the goal); marches showed no path (every march
+draws its trail); one sentence spread over two places (the die choice's actor joins only marches and attacks); "goes to war" showed nothing
+(the nation's capital is framed); dice and prompt appeared while the camera was still away (they wait until it is home); the camera stayed
+in the south at the start of my turn (it always glides home). Not done: the battle tray can still sit next to (not on) a small region.
+
+**PASS (all 'yes' from the last reviewer) is NOT met**: the second review round (14) was not run; the time budget was used.
+
+## Deploy
+`build-all.py --deploy gloamwar` was refused by a permission check in this session: everything is committed and pushed, not live.

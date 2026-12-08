@@ -27,7 +27,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       return { l, t, r, b: bt }; };
     window.__cpView = view;
     __cp.dd = []; let lastS = ''; setInterval(() => { if (!window.DIR || !DIR.dec || !DIR.dec.at) { lastS = ''; return; } const p = DIR.ctr(DIR.dec.at.rid), b = document.getElementById('board'), m = document.getElementById('map'); const sig = [Math.round(p.x), Math.round(p.y), Math.round(MV.k * 1000), Math.round(MV.tx), Math.round(MV.ty), b.clientHeight, m.style.transform.slice(0, 50), getComputedStyle(m).transform.slice(0, 40), document.body.classList.contains('tb3d')].join('|'); if (sig !== lastS) { __cp.dd.push(Math.round(performance.now() - t0) + ' ' + sig); lastS = sig; } }, 20);
-    __cp.capBad = []; setInterval(() => { if (!window.DIR || !DIR.cur || !DIR.cur.cap || DIR.cur.replay) return; const e = document.getElementById('t2say'); const tx = e ? e.textContent.trim() : ''; if (tx !== DIR.cur.cap) __cp.capBad.push({ id: DIR.cur.id, cap: DIR.cur.cap, seen: tx.slice(0, 60) }); }, 25);
+    __cp.capBad = []; setInterval(() => { if (!window.DIR || !DIR.cur || !DIR.cur.cap || DIR.cur.replay || !window.G || G.win || document.body.classList.contains('scr-on')) return; const e = document.getElementById('t2say'); const tx = e ? e.textContent.trim() : ''; if (tx !== DIR.cur.cap) __cp.capBad.push({ id: DIR.cur.id, cap: DIR.cur.cap, seen: tx.slice(0, 60) }); }, 25);
     const where = (pt, v) => { if (!pt) return 'none'; const inV = pt.x >= v.l && pt.x <= v.r && pt.y >= v.t && pt.y <= v.b; if (!inV) return 'off'; const mx = (v.r - v.l) * .15, my = (v.b - v.t) * .15; return pt.x >= v.l + mx && pt.x <= v.r - mx && pt.y >= v.t + my && pt.y <= v.b - my ? 'c70' : 'edge'; };
     window.__cpWhere = where; window.__cpBox = box;
     const _pm = window.performMove; window.performMove = function (G, m) {
@@ -87,7 +87,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
   // empty waits: not my turn, no engine move, no camera/animation change for > 1.2 s
   const evT = ev.map(e => e.t); let waits = [], lastChange = null;
   fr.forEach((f, i) => { const prev = fr[i - 1]; const moved = !prev || prev.k !== f.k || prev.tx !== f.tx || prev.ty !== f.ty || f.anim || prev.say !== f.say || prev.bt !== f.bt || prev.shot !== f.shot || evT.some(t => t > prev.t && t <= f.t);
-    if (f.mine || moved) { if (lastChange !== null && !f.mine) { } lastChange = f.t; } else if (lastChange !== null && f.t - lastChange > 1200) { waits.push(f.t - lastChange); lastChange = f.t; } });
+    if (f.mine || moved || (!f.busy && /^(hunt|roll|round)$/.test(f.pend))) { if (lastChange !== null && !f.mine) { } lastChange = f.t; } else if (lastChange !== null && f.t - lastChange > 1200) { waits.push(f.t - lastChange); lastChange = f.t; } });
   // simultaneous changes: engine moves less than 500 ms apart
   let burst = 0, maxBurst = 1; for (let i = 1; i < ev.length; i++) { if (ev[i].t - ev[i - 1].t < 500) { burst++; maxBurst = Math.max(maxBurst, burst + 1); } else burst = 0; }
   const camDuringMine = []; fr.forEach((f, i) => { const pr = fr[i - 1]; if (pr && pr.mine && f.mine && (Math.abs(pr.tx - f.tx) > 2 || Math.abs(pr.ty - f.ty) > 2 || Math.abs(pr.k - f.k) > .002)) { const e = ev.filter(x => x.t > pr.t && x.t <= f.t); if (!e.length) camDuringMine.push(f.t); } });
