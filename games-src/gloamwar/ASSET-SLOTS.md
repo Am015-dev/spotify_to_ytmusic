@@ -1,5 +1,11 @@
 # Basileia story art slots
 
+**Owner route (all slots below):** drop `<slot>.png` (any size) into `assets-inbox/gloamwar/` and run `python3 games-src/scripts/ingest-assets.py`.
+It fits each file to its slot and writes it where the build reads it: portraits, backdrops and vignettes to `src/art/story/`, figures and
+buildings to `games/gloamwar/media/`, `table` and `terrain` to `src/art/`, card pictures to `src/art/cards/own-<card id>.webp`.
+Style: `ART-BIBLE.md`. Prompts for every slot, in batches: `games-src/next-wave/flow-2d/gloamwar/prompts-art*.json` (shown on `games/next-wave.html`).
+Full slot list with sizes: `asset-slots.json` (made by `games-src/scripts/art-packs.py`).
+
 Art direction: Eastern-Roman look. Empire = icon-style saints with gold halos, mosaic backdrops, gold domes, mounted cataphracts, dromon ships, skutatoi shield walls. Night Court = black and deep red with dark lamps. Slot file names below never change.
 
 Drop a webp named `<slot>.webp` into `src/art/story/` and rebuild: build.py embeds it and the story layer (src/story.js) uses it.
@@ -110,3 +116,10 @@ Recommended size: 4x the box (e.g. 96x236 for a 24x59 box).
 | table.webp (src/art) | 1600 x 1000 | no | The wooden table under the board (cover-cropped, any aspect) |
 
 Not slots (drawn in code, side-coloured on purpose): bases, shadows, banners/flags, siege cracks and fire, smoke, count tags.
+
+# Card slots (96 event cards)
+
+`card-<card id>` (e.g. `card-dc01`, `card-gs24`), 400x240 (5:3), full picture, no text. Ingest writes `src/art/cards/own-<card id>.webp`;
+build.py then uses it instead of the borrowed picture in `card-art.json` (hand, battle cards, card sheets: all `background-size: cover`).
+Decks: `dc`/`ds` = Empire character/strategy, `gc`/`gs` = Night Court character/strategy. Card titles and scenes: the prompt pack.
+

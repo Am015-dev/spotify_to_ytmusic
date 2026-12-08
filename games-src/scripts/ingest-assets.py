@@ -51,7 +51,7 @@ def expected():
             k = norm(e['stem'])
             if k not in by[e['slug']]:
                 by[e['slug']][k] = dict(id=e['slug'] + ':' + e['stem'], slug=e['slug'], kind='art', stem=e['stem'], element=e.get('shows', ''), save_as=e['file'],
-                    repo_target=f"games/{e['slug']}/media/{e['file']}", size=f"{e['w']}x{e['h']}", ratio='', transparent=bool(e.get('transparent')), tag='')
+                    repo_target=e.get('target') or f"games/{e['slug']}/media/{e['file']}", size=f"{e['w']}x{e['h']}", ratio='', transparent=bool(e.get('transparent')), tag='')   # target: art-packs.py slots that live in games-src (embedded at build)
     nr = 'games-src/nightrun/assets-manifest.json'      # Nightrun's own list (sizes), same inbox
     if os.path.exists(nr):
         for e in json.load(open(nr)):
@@ -122,6 +122,9 @@ def fit_save(im, it, target, dest, check, transparent):
             sc = min(tw / im.width, th / im.height, 1.0); iw, ih = max(1, round(im.width * sc)), max(1, round(im.height * sc))
             canvas = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); canvas.paste(im.resize((iw, ih), Image.LANCZOS), ((tw - iw) // 2, (th - ih) // 2)); im = canvas
         else:
+            if im.mode == 'RGBA' and has_alpha(im):   # a full-picture slot delivered with transparent padding: crop to the painted part first
+                bb = im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
+                if bb: im = im.crop(bb)
             r, tr = im.width / im.height, tw / th
             if abs(r / tr - 1) > 0.01:
                 if r > tr: nw = round(im.height * tr); x = (im.width - nw) // 2; im = im.crop((x, 0, x + nw, im.height))

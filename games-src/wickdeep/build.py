@@ -1,6 +1,6 @@
 # Builds wickdeep.html (one self-contained file) and x.js (all scripts joined, for node --check).
 # Shelf shell inlined from games-src/shell (never copied): gx-scenario, shell.js + gx-kit + gx-viewport, plus gameaudio.
-import os, re, base64
+import os, re, base64, json
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..'))
 S = os.path.join(D, 'src')
 rd = lambda p: open(p, encoding='utf-8').read()
@@ -9,10 +9,21 @@ parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lam
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
 # Doorkick Dungeon painted portraits (art/dk, made by art/make-dk.py), inlined as data URIs
 DKD = os.path.join(D, 'art', 'dk')
-art = 'window.WD_DK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}) + ';\n'
+dk = {f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DKD, f)) for f in sorted(os.listdir(DKD)) if f.endswith('.webp')}
+# owner art slots (ASSET-SLOTS.md, filled by ingest-assets.py): art/own/<slot>.webp replaces the borrowed picture of that id; a missing slot keeps it
+OWN = os.path.join(D, 'art', 'own')
+own = {f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(OWN, f)) for f in sorted(os.listdir(OWN)) if f.endswith('.webp')} if os.path.isdir(OWN) else {}
+for s, u in own.items():
+    if s.split('-')[0] in ('hero', 'sum', 'mon', 'boss', 'item', 'el', 'cond', 'tile'): dk['own-' + s] = u
+if 'tile-floor' in own: dk['floor'] = own['tile-floor']
+ownt = {}   # figure and prop slots present: the page points D.HERO/SUMMON/MON/BOSS[id].tile and TILE at them (patch at the end of ui.js)
+for s in own:
+    p, _, i = s.partition('-')
+    if p in ('hero', 'sum', 'mon', 'boss'): ownt.setdefault(p, []).append(i)
+    elif p == 'tile' and s != 'tile-floor': ownt.setdefault('prop', []).append(s)
+art = 'window.WD_DK=' + repr(dk) + ';window.WD_OWNT=' + json.dumps(ownt) + ';\n'
 CAD = os.path.join(D, 'art', 'cards')   # painted ability-card art (Doorkick Dungeon card set), used by ui12
 # rulebook window (ui18): RULES-TRUTH sections in our own words; rules about the source's specific heroes are left out
-import json
 rb, cur = [], None
 for ln in rd(os.path.join(D, 'RULES-TRUTH.md')).split('\n'):
     m = re.match(r'^## ([A-Z]+) \((.*)\)', ln)
@@ -22,19 +33,39 @@ for ln in rd(os.path.join(D, 'RULES-TRUTH.md')).split('\n'):
     if m and cur is not None and m.group(1) not in ('HAND-5', 'HAND-6', 'HAND-7', 'HAND-8', 'HAND-9', 'HAND-10', 'HAND-12', 'SCEN-13'):
         cur['r'].append([m.group(1), m.group(2), 1 if m.group(3) == 'basic' else 0])
 art += 'window.WD_RULEBOOK=' + json.dumps(rb) + ';\n'
-art += 'window.WD_ARTN=' + rd(os.path.join(D, 'art', 'art-map.json')) + ';\n'
-art += 'window.WD_CA=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}) + ';\n'
+artn = json.loads(rd(os.path.join(D, 'art', 'art-map.json')))
+for k in ('item', 'el', 'cond'):
+    for i in artn[k]:
+        if f'{k}-{i}' in own: artn[k][i] = f'own-{k}-{i}'
+art += 'window.WD_ARTN=' + json.dumps(artn) + ';\n'
+ca = {f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(CAD, f)) for f in sorted(os.listdir(CAD)) if f.endswith('.webp')}
+ca.update({k: own['ca-' + k] for k in ca if 'ca-' + k in own})
+art += 'window.WD_CA=' + repr(ca) + ';\n'
 MAPD = os.path.join(D, 'art', 'map')   # campaign map parchment + location pins (Doorkick Dungeon UI set), used by ui13
 DSK = os.path.join(D, 'art', 'desk')   # PC desk backdrop: painted tavern table + stone slab (Doorkick Dungeon set, shelf-owned)
-art += 'window.WD_DESK=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DSK, f)) for f in sorted(os.listdir(DSK)) if f.endswith('.webp')}) + ';\n'
-art += 'window.WD_MAP=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(MAPD, f)) for f in sorted(os.listdir(MAPD)) if f.endswith('.webp')}) + ';\n'
+desk = {f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(DSK, f)) for f in sorted(os.listdir(DSK)) if f.endswith('.webp')}
+desk.update({k: own[s] for k, s in (('table-tavern', 'desk-tavern'), ('table-vault-stone', 'desk-vault')) if s in own and k in desk})
+art += 'window.WD_DESK=' + repr(desk) + ';\n'
+mp = {f[:-5]: 'data:image/webp;base64,' + b64(os.path.join(MAPD, f)) for f in sorted(os.listdir(MAPD)) if f.endswith('.webp')}
+mp.update({k: own['map-' + k] for k in mp if 'map-' + k in own})
+art += 'window.WD_MAP=' + repr(mp) + ';\n'
 fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield', 'sfx', 'feel'))
+# owner figure/prop slots: point the ids at their own picture once data + ui are loaded (tiles are read live by figTile/sprite)
+OWN_PATCH = r'''
+(function () { var O = window.WD_OWNT || {}, D = window.WDD; if (!D) return;
+  [['HERO', 'hero'], ['SUMMON', 'sum'], ['MON', 'mon'], ['BOSS', 'boss']].forEach(function (p) { (O[p[1]] || []).forEach(function (id) { if (D[p[0]] && D[p[0]][id]) D[p[0]][id].tile = 'dk:own-' + p[1] + '-' + id; }); });
+  var P = {}; (O.prop || []).forEach(function (s) { P[s] = 1; DKP['own-' + s] = 1; });
+  if (P['tile-door']) { TILE.door = 'dk:own-tile-door'; TILE.doorOpen = 'dk:own-tile-door!open'; }
+  if (P['tile-trap']) TILE.trap = 'dk:own-tile-trap'; if (P['tile-chest']) TILE.chest = 'dk:own-tile-chest'; if (P['tile-rubble']) TILE.rubble = 'dk:own-tile-rubble';
+  ['tile-rock-1', 'tile-rock-2', 'tile-rock-3'].forEach(function (s, i) { if (P[s]) TILE.obstacles[i] = 'dk:own-' + s; });
+})();
+'''
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
        'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'), 'stats.js': os.path.join(S, 'stats.js'), 'heroes2.js': os.path.join(S, 'heroes2.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'legacy.js': os.path.join(S, 'legacy.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
 # painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
-pics = ':root{' + ''.join("--wd-%s:url(data:image/webp;base64,%s);" % (n, b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
+pics = ':root{' + ''.join("--wd-%s:url(%s);" % (n, own.get('bg-' + n) or 'data:image/webp;base64,' + b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
 css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css', 'gx-stage-end.css')) + '\n' + pics + rd(os.path.join(S, 'style.css'))
 fonts = ''.join("@font-face{font-family:'%s';font-weight:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (n, w, b64(p)) for n, w, p in (
     ('Silkscreen', 700, os.path.join(D, 'art', 'silkscreen-700.woff2')), ('Silkscreen', 400, os.path.join(D, 'art', 'silkscreen-400.woff2')),
@@ -45,6 +76,7 @@ for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     src = fx if f == 'fx.js' else rd(p)
     if f == 'data.js': src = art + src
+    if f == 'ui.js': src += OWN_PATCH
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 out = h + body
 open(os.path.join(D, 'wickdeep.html'), 'w', encoding='utf-8').write(out)

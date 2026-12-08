@@ -27,6 +27,7 @@ body = rd(os.path.join(S, 'body.html'))
 gwimg = {k: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, k + '.webp'), 'rb').read()).decode() for k in ('terrain',)}
 cardimg = {os.path.splitext(f)[0]: 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(GA, 'cards', f), 'rb').read()).decode() for f in sorted(os.listdir(os.path.join(GA, 'cards'))) if f.endswith('.webp')}   # card pictures, one copy each
 cardart = json.load(open(os.path.join(D, 'card-art.json'), encoding='utf-8'))
+cardart.update({cid: 'own-' + cid for cid in cardart if 'own-' + cid in cardimg})   # owner card art (ART-HOWTO.md): src/art/cards/own-<card id>.webp replaces the borrowed picture
 cardart = {cid: os.path.splitext(os.path.basename(p))[0] for cid, p in cardart.items()}   # card id -> picture stem
 assert all(s in cardimg for s in cardart.values()), 'card picture missing: run tools/card-art.py'
 SA = os.path.join(GA, 'story')   # story art slots (ASSET-SLOTS.md): src/art/story/<slot>.webp, embedded when present

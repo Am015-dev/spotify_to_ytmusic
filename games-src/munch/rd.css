@@ -270,3 +270,10 @@ html.rd:not(.ph) #prompt.bfq{padding:2px 16px!important}
 html.rd:not(.ph) #prompt.bfq>.acts .btn{min-height:40px!important}
 html.rd .mine{flex-shrink:0!important}
 html.rd:not(.ph) .mine .hand>.small{font-size:16px!important}
+/* scenario invariants: nothing pokes out of a clipping box */
+html.rd:not(.ph) #app{overflow:visible!important}
+html.rd.ph .felt:has(>.arena>.vs){padding-top:54px!important}
+html.rd.ph .felt:has(>.arena>.vs) .arena>.sline{top:8px!important}
+html.rd.ph .pile .stack .n{top:-2px!important}
+html.rd.ph .pile{padding-top:6px!important}
+html.rd .mine .hand>.card .tag{font-size:min(var(--rdhb),18px)!important}
