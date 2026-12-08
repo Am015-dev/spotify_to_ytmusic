@@ -157,7 +157,12 @@ DIR.next = function () {
   if (cam && !DIR.skipping) { s.glided = true; DIR.glide(cam, 420, 'shot', go); } else go();
 };
 DIR.act = function (s, rids, cut) {
-  var V = DIR.view(); s.log.at = DIR.vt(); s.log.inView = rids.map(function (r) { return DIR.where(r, V); });
+  var V = DIR.view();
+  if (rids.length && !DIR.userCam) {   // something moved the camera since the glide (a refit, a window closing): cut back to the frame before anything moves
+    var want = cut && s.to ? [s.to] : rids;
+    if (!want.every(function (r) { return DIR.where(r, V) === 'c70'; })) { var c2 = DIR.fit(want, .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax()); if (c2) { var mp = document.getElementById('map'); if (mp) mp.style.transition = ''; clearTimeout(DIR.gt); DIR.moving = false; DIR.inCam = true; MV.k = c2.k; MV.tx = c2.tx; MV.ty = c2.ty; try { MV.apply(); } finally { DIR.inCam = false; } s.log.recut = 1; V = DIR.view(); } }
+  }
+  s.log.at = DIR.vt(); s.log.inView = rids.map(function (r) { return DIR.where(r, V); });
   if (cut && s.moves && s.moves.length) T2.glide(s.moves);
   if (s.battle2) return DIR.beats(s);
   s.acted = true; if (s.m) DIR.doMove(s); if (!s.replay && !s.wide && !(s.moves && s.moves.length) && rids.length) { var n0 = Date.now(); rids.forEach(function (r) { T2.rings[r] = n0 + 1600; }); try { T2.paint(); } catch (e) { } } if ((s.replay || s.wide) && s.moves && s.moves.length) { T2.glide(s.moves); var now = Date.now(); rids.forEach(function (r) { T2.rings[r] = now + 1800; }); T2.paint(); }
@@ -199,7 +204,7 @@ DIR.stage = function (m, byAI, auto) {
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + T2.num(myLoss) + ', ' + T2.rival() + ' loses ' + T2.num(foeLoss)), 'The battle round is over');
-    if (byAI) DIR.nShots = (DIR.nShots || 0) + 1;
+    if (byAI) DIR.nShots = (DIR.nShots || 0) + 2;
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
     DIR.push({ kind: 'result', side: side, cap: c2, rids: [to], dur: 0, hold: 900 });
     return true;
@@ -210,19 +215,19 @@ DIR.stage = function (m, byAI, auto) {
     return false;
   }
   var rids = (carry || []).concat(p.rids).filter(function (r, i, a) { return REG[r] && a.indexOf(r) === i; }).slice(0, 4);
-  if (byAI && (DIR.nShots || 0) >= 5 && p.pri < 7 && !p.battle && !p.hunt) {   // a long rival turn: minor moves after the 5th shot are gathered into ONE wide shot at its end
+  if (byAI && (DIR.nShots || 0) >= 4 && p.pri < 7 && !p.battle && !p.hunt) {   // a long rival turn: minor moves after the 5th shot are gathered into ONE wide shot at its end
     DIR.merged.push({ rids: rids, moves: p.moves, cap: p.cap }); DIR.mute = true; DIR.inAct = true;
     try { _dApply(m, true, auto); } finally { DIR.inAct = false; DIR.mute = false; }
     if (G && !G.win) { clearTimeout(UI.timer); UI.due = 0; if (!SIMPLE.pending) later(step, DIR.ms(40)); }
     return true;
   }
   if (byAI) DIR.nShots = (DIR.nShots || 0) + 1;
-  var dur = p.moves.length ? 1050 : p.hunt ? 1300 : p.battle ? 800 : rids.length ? 450 : 250;
+  var dur = p.moves.length ? 1050 : p.hunt ? 950 : p.battle ? 550 : rids.length ? 450 : 250;
   if (!byAI && !p.hunt && !p.battle && !p.evs.some(function (e) { return e.k === 'capture' || e.k === 'war'; })) {   // my own plain move: shown where I made it, unless it lands off the view
     var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) return false;
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, hold: p.moves.length || p.hunt || p.battle ? 850 : 760, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, hold: p.moves.length ? 850 : p.hunt ? 800 : p.battle ? 700 : 760, moves: p.moves, to: to });
   return true;
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy), then the losses (applied now)
@@ -288,6 +293,7 @@ step = function () {
 };
 (function () {
   if (!window.T2) return;
+  var _mf = MV.fit; MV.fit = function () { var c0 = { k: MV.k, tx: MV.tx, ty: MV.ty }, r = _mf.apply(this, arguments); if (DIR.on() && T2.fitted && (DIR.busy() || DIR.dec) && T2.view === 'all') { DIR.inCam = true; MV.k = Math.max(MV.minK, c0.k); MV.tx = c0.tx; MV.ty = c0.ty; try { MV.apply(); } finally { DIR.inCam = false; } } return r; };
   var _ma = MV.apply; MV.apply = function () { var a = [MV.k, MV.tx, MV.ty]; var r = _ma.apply(this, arguments); if (DIR.dec && !DIR.inCam && !DIR.userPanned && DIR.lastCam && (Math.abs(DIR.lastCam[0] - a[0]) > .002 || Math.abs(DIR.lastCam[1] - a[1]) > 2 || Math.abs(DIR.lastCam[2] - a[2]) > 2)) DIR.L({ ev: 'camInDecide', why: (new Error().stack || '').split('\n').slice(2, 8).map(function (x) { return x.trim().replace(/^at /, '').split(' (')[0]; }).join(' < ') }); DIR.lastCam = [MV.k, MV.tx, MV.ty]; return r; };
   if (window.TB && TB.after) { var _ta = TB.after; TB.after = function () { if (DIR.mute) TB.q = []; return _ta.apply(this, arguments); }; }
   var _cap = T2.caption; T2.caption = function () { if (DIR.cap && DIR.on()) return DIR.cap; return _cap.apply(this, arguments); };
@@ -295,7 +301,7 @@ step = function () {
   var _see = T2.seeTarget; T2.seeTarget = function () { if (DIR.on()) return; return _see.apply(this, arguments); };   // no camera jumps while you decide
   var _sb = T2.seeBattle; T2.seeBattle = function () { if (DIR.on()) return; return _sb.apply(this, arguments); };
   var _fit = T2.fitAll; T2.fitAll = function () { if (!DIR.ready && !DIR.readyT) DIR.readyT = setTimeout(function () { DIR.ready = true; DIR.readyT = 0; try { T2.paint(); } catch (e) { } }, 700); var c0 = { k: MV.k, tx: MV.tx, ty: MV.ty }, r = _fit.apply(this, arguments);
-    if (DIR.on() && (DIR.cur || DIR.homing || DIR.moving)) { DIR.inCam = true; MV.k = c0.k; MV.tx = c0.tx; MV.ty = c0.ty; try { MV.apply(); } finally { DIR.inCam = false; } return r; }   /* a shot is running: the refit keeps its frame */
+    if (DIR.on() && (DIR.cur || DIR.homing || DIR.moving || DIR.dec) && c0.k) { DIR.inCam = true; MV.k = c0.k; MV.tx = c0.tx; MV.ty = c0.ty; try { MV.apply(); } finally { DIR.inCam = false; } return r; }   /* a shot is running: the refit keeps its frame */
     if (DIR.on() && T2.view === 'all' && !DIR.cur) { var sv = DIR.saved, bh = (document.getElementById('board') || {}).clientHeight; DIR.L({ ev: 'refit', sv: sv ? [sv.w, sv.h, sv.turn] : null, bh: bh, w: innerWidth, turn: G.turn, act: T2.active(), cls: document.body.className.slice(0, 80) }); if (sv && sv.w === innerWidth && Math.abs(sv.h - bh) < 4 && sv.g === (G && G.seed) && G.turn - sv.turn <= 1) { DIR.inCam = true; MV.k = sv.k; MV.tx = sv.tx; MV.ty = sv.ty; try { MV.apply(); } finally { DIR.inCam = false; } } else { try { T2.tg = T2.tg || T2.targets(); } catch (e) { } DIR.home(true); } } return r; };
   var _rp = T2.replay; T2.replay = function () { if (DIR.on() && DIR.replay()) return; return _rp.apply(this, arguments); };
   var _bt = T2.battle; T2.battle = function () { var r = _bt.apply(this, arguments); var e = document.getElementById('t2bt'); if (e && e.className && DIR.cur && DIR.cur.battle2 && DIR.bstage) e.classList.add('dirb', 'b' + DIR.bstage); else if (e) e.classList.remove('dirb', 'b1', 'b2', 'b3', 'b4'); return r; };
