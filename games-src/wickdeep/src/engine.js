@@ -178,7 +178,7 @@
     }
     var st = monStats(L.m, G.L, p.elite);
     var used = G.figs.filter(function (f) { return f.type === L.m; }).map(function (f) { return f.num; });
-    var n = 1; while (used.indexOf(n) >= 0) n++;
+    var free = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(function (x) { return used.indexOf(x) < 0; }), n = free.length ? free[Math.floor(rnd(G) * free.length)] : used.length + 1;
     G.figs.push({ id: 'm' + (G.uid++), kind: 'mon', team: 'm', type: L.m, elite: !!p.elite, pos: p.k, hp: st.hp, max: st.hp, cond: {}, rnd: {}, num: n });
     ensureDeck(G, L.m, D.MON[L.m].deck);
   }
@@ -238,6 +238,7 @@
     heroes(G).forEach(function (f, i) { f.pos = G.starts[i] || G.starts[0]; });
     var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
     G.ev = [];
+    if (o.pickStart && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
     beginSelect(G);
     return G;
   }
@@ -332,11 +333,12 @@
     }
     endFigTurn(G, f); G.cur = null;
     // infusions become strong at the end of the turn
-    (G.infq || []).forEach(function (e) { G.el[e] = 2; ev(G, { e: 'infuse', el: e }); }); G.infq = [];
+    flushInf(G);
     G.act = null; G.ask = null;
     if (checkEnd(G)) return;
     nextTurn(G);
   }
+  function flushInf(G) { (G.infq || []).forEach(function (e) { G.el[e] = 2; ev(G, { e: 'infuse', el: e }); }); G.infq = []; }
   function endFigTurn(G, f) {
     Object.keys(f.cond).forEach(function (c) { if (!TIMED[c]) return; if (f.cond[c] === 'keep') f.cond[c] = 'go'; else delete f.cond[c]; });
   }
@@ -402,7 +404,7 @@
       var a = A.q[A.i];
       if (f.exh) return cardDone(G, f);
       if (!a.done0) {
-        if (a.use && a.useOk == null && canConsume(G, a.use.e)) { G.ask = { h: 'consume', id: f.id, e: canConsume(G, a.use.e), b: a.use.b }; return; }
+        if (a.use && a.useOk == null && canConsume(G, a.use.e)) { G.ask = { h: 'consume', id: f.id, e: canConsume(G, a.use.e), b: a.use.b, any: a.use.e === 'any' }; return; }
         a.done0 = 1; if (a.useOk === 0) a.use = null; useConsume(G, a); if (a.xpb) A.cur.xp = (A.cur.xp || 0) + a.xpb;
       }
       var need = heroAction(G, f, a);
@@ -623,7 +625,7 @@
     var e = { e: 'atk', a: att.id, t: tgt.id, base: base, mod: pick.map(function (c) { return c.v; }), other: other ? other.map(function (c) { return c.v; }) : null, adv: adv, dis: dis, sh: sh, dmg: dmg, nul: m.nul, x2: m.x2 };
     ev(G, e);
     if (att.kind === 'hero') att.dealt += dmg;
-    m.elems.forEach(function (x) { G.el[x] = 2; });
+    m.elems.forEach(function (x) { (G.infq = G.infq || []).push(x); });
     var alive = damage(G, tgt, dmg, att);
     if (alive && fig(G, tgt.id)) {
       (a.cond || []).concat(m.conds, hi ? (att.armed || []).filter(function (x) { return x.k === 'cnd'; }).map(function (x) { return x.v; }) : []).forEach(function (c) { addCond(G, tgt, c); });
@@ -746,7 +748,7 @@
       if (fig(G, m.id)) endFigTurn(G, m);
       G.curMon = null; Q.i++; Q.started = 0;
     }
-    G.mq = null; G.curMon = null;
+    G.mq = null; G.curMon = null; flushInf(G);
     return false;
   }
   function monInfo(G, m) {
@@ -778,7 +780,7 @@
     }
     else if (a.t === 'shield') { m.rnd.shd = (m.rnd.shd || 0) + a.v; ev(G, { e: 'shield', id: m.id, v: a.v }); }
     else if (a.t === 'retal') { m.rnd.ret = (m.rnd.ret || 0) + a.v; m.rnd.retr = a.r || 1; ev(G, { e: 'retal', id: m.id, v: a.v }); }
-    else if (a.t === 'infuse') { G.el[a.e] = 2; ev(G, { e: 'infuse', el: a.e }); }
+    else if (a.t === 'infuse') { (G.infq = G.infq || []).push(a.e === 'any' ? 'dark' : a.e); }
     else if (a.t === 'selfc') addCond(G, m, a.c);
     else if (a.t === 'summon') monSummon(G, m, a.id);
     else if (a.t === 'special') bossSpecial(G, m, a.v, Q);
@@ -813,6 +815,10 @@
     return Object.keys(RM).filter(function (k) { return RM[k] <= range && G.hex[k] && G.hex[k].t !== 'o' && los(G, k, tgt.pos); });
   }
   function findFocus(G, m, spec, info) {
+    var Q = G.mq; if (Q && Q.foc && Q.foc[m.id] !== undefined) { var fx = Q.foc[m.id] && fig(G, Q.foc[m.id]); if (fx && fx.pos && !fx.cond.inv) return fx; if (Q.foc[m.id] === null) return null; }
+    var r = findFocus0(G, m, spec, info); if (Q && Q.ids && Q.ids.indexOf(m.id) >= 0) { Q.foc = Q.foc || {}; Q.foc[m.id] = r ? r.id : null; } return r;
+  }
+  function findFocus0(G, m, spec, info) {
     var R = reach(G, m, null, { fly: info.fly }), best = null;
     var foes = G.figs.filter(function (o) { return o.team !== m.team && o.pos && !o.exh && !o.cond.inv && o.kind !== 'obj'; });
     foes.forEach(function (o) {
@@ -831,6 +837,10 @@
     // hexes it can stop on this turn
     var stops = Object.keys(R).filter(function (k) { return R[k].c <= mv && G.hex[k].t !== 'o' && (!figAt(G, k) || figAt(G, k) === m); });
     var ranged = range > 1;
+    // walking distance from every hex to the nearest free hex it could attack the focus from (enemies block, traps cost extra)
+    var FLD = {}, fq = attackHexes(G, m, focus, range).filter(function (h) { return R[h] && (!figAt(G, h) || figAt(G, h) === m); });
+    fq.forEach(function (h) { FLD[h] = 0; });
+    for (var qi = 0; qi < fq.length; qi++) nb(fq[qi]).forEach(function (k) { if (FLD[k] != null || !R[k]) return; FLD[k] = FLD[fq[qi]] + 1; fq.push(k); });
     var score = function (k) {
       var x = R[k], s = 0;
       if (good(k)) {
@@ -840,9 +850,7 @@
         s += Math.min(extra, (spec.tg || 1) - 1) * 500;
       } else {
         // get as close as possible to a hex it could attack from
-        var bestRem = 999;
-        attackHexes(G, m, focus, range).forEach(function (h) { if (!R[h]) return; if (figAt(G, h) && figAt(G, h) !== m) return; var d = R[h].c - R[k].c; var dd = dist(k, h); if (dd < bestRem) bestRem = dd; });
-        s -= bestRem * 10;
+        s -= (FLD[k] == null ? 999 : FLD[k]) * 10;
       }
       s -= x.pen * 100000; s -= x.c;
       return s;
@@ -974,8 +982,9 @@
         return out;
       case 'first': case 'second': return halfOptions(G, f).concat(itemMoves(G));
       case 'stunned': return [{ t: 'ok' }];
+      case 'start': return G.starts.filter(function (k) { return !figAt(G, k); }).map(function (k) { return { t: 'hex', k: k }; });
       case 'push': return A.hexes.map(function (k) { return { t: 'hex', k: k }; });
-      case 'consume': return [{ t: 'consume' }, { t: 'noconsume' }];
+      case 'consume': return (A.any ? EL.filter(function (x) { return G.el[x] > 0; }).map(function (x) { return { t: 'consume', e: x }; }) : [{ t: 'consume' }]).concat([{ t: 'noconsume' }]);
       case 'aoe': return A.opts.map(function (o, i) { return { t: 'aoe', o: i }; }).concat([{ t: 'skip' }], itemMoves(G));
       case 'move': return A.hexes.map(function (k) { return { t: 'hex', k: k }; }).concat([{ t: 'skip' }], itemMoves(G));
       case 'target': return A.ids.map(function (id) { return { t: 'tgt', id: id }; }).concat([{ t: 'skip' }], itemMoves(G));
@@ -1014,7 +1023,7 @@
       case 'stamina': for (var n = 0; n < d.v && f.disc.length; n++) f.hand.push(f.disc.pop()); break;
       case 'str': addCond(G, f, 'str'); break;
       case 'inv': addCond(G, f, 'inv'); break;
-      case 'inf': G.el[d.v] = 2; ev(G, { e: 'infuse', el: d.v }); break;
+      case 'inf': (G.infq = G.infq || []).push(d.v); break;
     }
     // refresh the current question (a boot may reach further, a hood may reach further foes)
     if (G.act && G.act.cur && (G.ask.h === 'move' || G.ask.h === 'target')) { var a = G.act.q[G.act.i]; var nx = heroAction(G, f, a); if (nx) G.ask = nx; }
@@ -1037,6 +1046,7 @@
             var R2 = reach(G, f, left, { jump: A.jump, hero: 1 }), ks2 = Object.keys(R2).filter(function (k) { return k !== f.pos && !figAt(G, k) && R2[k].c <= left && G.hex[k].t !== 'o'; });
             if (ks2.length) { G.act.cur.did = true; G.ask = { h: 'move', id: f.id, v: left, hexes: ks2, jump: A.jump }; return G; }
           } G.act.cur.did = true; spendArmed(f, 'mov'); persBonus(G, f, 'mov', true); a.done = 1; G.act.i++; afterHeroStep(G, f); return G; }
+        if (A.h === 'start') { if (G.starts.indexOf(mv.k) < 0 || figAt(G, mv.k)) throw new Error('bad start hex'); f.pos = mv.k; var nxt = heroes(G).filter(function (h) { return !h.pos; })[0]; if (nxt) G.ask = { h: 'start', id: nxt.id }; else { G.ask = null; beginSelect(G); } return G; }
         if (A.h === 'summon') { summonAt(G, f, A.sid, mv.k); G.act.i++; afterHeroStep(G, f); return G; }
         if (A.h === 'push') {
           var tg7 = fig(G, A.t); G.ask = null; if (A.hexes.indexOf(mv.k) < 0) throw new Error('bad push hex');
@@ -1065,7 +1075,8 @@
       case 'nosrest': G.srq.shift(); nextShortRest(G); return G;
       case 'take': case 'block': case 'block2': resolveBlock(G, f, mv); return G;
       case 'item': useItem(G, f, mv.i); return G;
-      case 'consume': case 'noconsume': G.act.q[G.act.i].useOk = mv.t === 'consume' ? 1 : 0; afterHeroStep(G, f); return G;
+      case 'concede': ev(G, { e: 'concede' }); finish(G, false); return G;
+      case 'consume': case 'noconsume': { var a8 = G.act.q[G.act.i]; a8.useOk = mv.t === 'consume' ? 1 : 0; if (mv.e && a8.use) a8.use = { e: mv.e, b: a8.use.b }; afterHeroStep(G, f); return G; }
       case 'aoe': {
         var a6 = G.act.q[G.act.i], op = A.opts[mv.o]; if (!op) throw new Error('bad area option');
         op.ids.forEach(function (id) { var t6 = fig(G, id); if (!t6 || !t6.pos || f.exh || !f.pos) return; doAttack(G, f, t6, a6); });
@@ -1113,7 +1124,7 @@
   function checkInvariants(G) {
     var errs = [], pos = {};
     G.figs.forEach(function (f) {
-      if (!f.pos) { if (f.kind !== 'hero' || !f.exh) errs.push('no pos ' + f.id); return; }
+      if (!f.pos) { if (f.kind !== 'hero' || !(f.exh || G.phase === 'start')) errs.push('no pos ' + f.id); return; }
       if (pos[f.pos]) errs.push('two figures on ' + f.pos); pos[f.pos] = 1;
       if (!G.hex[f.pos]) errs.push('off map ' + f.id);
       if (G.hex[f.pos] && G.hex[f.pos].t === 'o') errs.push('on obstacle ' + f.id);

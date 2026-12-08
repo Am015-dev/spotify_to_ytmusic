@@ -139,7 +139,7 @@ function storyLine(l) { var m = /^([A-Z][A-Za-z ]{1,16}): (.*)$/.exec(l); return
 function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
-  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut });
+  G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, pickStart: !o.tut });
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
 }

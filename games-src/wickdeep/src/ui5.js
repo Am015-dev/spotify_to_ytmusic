@@ -147,7 +147,7 @@
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'tgt': { var t = E.fig(G, m.id); return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
