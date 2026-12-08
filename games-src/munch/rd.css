@@ -190,3 +190,17 @@ html.rd .zoom .btn{background-color:#f3e5c4}
 html.rd .menu .mrow.gxh-set>span:first-child{background-color:#f3e5c4;color:#2b1a0c;border-radius:6px;padding:2px 6px}
 html.rd:not(.ph) .zoom .zgrid{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:12px!important}
 html.rd:not(.ph) .zoom .zgrid>div:not(:has(.card)){width:100%;box-sizing:border-box}
+html.rd .tbfly .tbbadge{font-size:30px!important;min-width:56px!important;height:56px!important}
+/* fixes from readable-test.js */
+html.rd .arena .bfdoor{max-width:none!important;max-height:none!important}
+html.rd.ph .arena .bfdoor{width:min(236px,100%)!important;height:auto!important}
+html.rd.ph .arena .bfstage .row .card.stg .cn{font-size:var(--stn,18px)!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+html.rd.ph .arena .bfstage .row .card.stg .cx{display:block!important;font-size:var(--stx,14px)!important}
+html.rd.ph .arena .bfstage .row .card.stg .tag{font-size:var(--stb,26px)!important}
+html.rd:not(.ph) .arena .sline .n{font-size:34px!important}
+html.rd:not(.ph) .arena:has(>.vs){row-gap:2px!important}
+html.rd:not(.ph) .arena .card.stg{min-height:336px!important}
+/* short phones (<= 700 px tall): the hand keeps one row on show (scroll down for the rest) so the stage card keeps its size */
+@media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px)!important}}
+/* narrow phones (<= 390 px): thinner margins so the stage card keeps >= 52% of the width */
+@media (max-width:390px){html.rd.ph .gx-board{padding-left:0!important;padding-right:0!important}html.rd.ph .tbl{padding-left:3px!important;padding-right:3px!important}}
