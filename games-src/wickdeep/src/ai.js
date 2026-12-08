@@ -28,7 +28,7 @@
     acts.forEach(function (a) { if (a.t === 'move') mv = a.v; });
     acts.forEach(function (a) {
       switch (a.t) {
-        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.splash ? 1.6 : 1) * (can ? 1 : 0.15) + (a.cond ? a.cond.length * 0.8 : 0); break; }
+        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.aoe ? 1.6 : 1) * (can ? 1 : 0.15) + (a.cond ? a.cond.length * 0.8 : 0); break; }
         case 'move': v += a.v * (near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0); break;
         case 'heal': v += Math.min(a.v, a.r ? Math.max(hurt, 2) : hurt) * (a.all ? 1.5 : 1.1); break;
         case 'shield': v += a.v * (near <= 4 ? 1.4 : 0.3); break;
@@ -125,7 +125,7 @@
       case 'stunned': return { t: 'ok' };
       case 'block': {
         var left = f.hand.length + f.disc.length;
-        if (left <= 2) return { t: 'take' };
+        if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
         if (f.disc.length >= 2 && f.hand.length >= 3) return { t: 'block2' };
         var okc = mv.filter(function (m) { return m.t === 'block'; }).map(function (m) { return m.c; });
         var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < cv) { cv = v; cheap = c; } });

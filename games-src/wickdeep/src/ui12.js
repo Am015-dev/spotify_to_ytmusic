@@ -17,7 +17,7 @@
   function kindOf(a) {
     if (!a) return 'other';
     switch (a.t) {
-      case 'atk': if (a.cond && a.cond[0] && P[a.cond[0]]) return a.cond[0]; return a.all || a.splash || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
+      case 'atk': if (a.cond && a.cond[0] && P[a.cond[0]]) return a.cond[0]; return a.all || a.aoe || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
       case 'move': return a.jump ? 'jump' : 'move';
       case 'selfc': return a.c === 'inv' ? 'inv' : 'str';
       case 'blessall': return 'bless';

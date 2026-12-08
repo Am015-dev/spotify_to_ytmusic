@@ -118,7 +118,7 @@ ok('element wanes at round end', G.el.light === 1);
 G = mk(1); G.el.light = 1; const a = E.parse('a2 r3 C:light:+2')[0]; const x = JSON.parse(JSON.stringify(a));
 // direct consume via a hero half
 selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww07', 'ww01'] : ['br01', 'br02'] }));
-toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww07', h: 'top' }); ok('consume uses the element', G.el.light === 0);
+toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww07', h: 'top' }); ok('ELEM-6 hero is asked whether to consume', G.ask && G.ask.h === 'consume'); E.apply(G, { t: 'consume' }); ok('consume uses the element', G.el.light === 0);
 // modifier math
 eq('x2 doubles', E.modValue([{ v: 'x2' }], 3).v, 6);
 eq('miss is 0', E.modValue([{ v: 'null' }], 3).v, 0);
@@ -153,7 +153,7 @@ ok('door opens, next room revealed and monsters appear', G.hex[doorOf(G)].open &
 // trap
 G = mk(1); f0 = G.figs[0]; const tk = E.nb(f0.pos).find(k => G.hex[k] && G.hex[k].t === 'f' && !E.figAt(G, k)); G.hex[tk].t = 'trap'; const hp0 = f0.hp; selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br09', 'br07'] })); toHero(G, 'h0'); const from = f0.pos;
 G.act.q = [{ t: 'move', v: 1 }]; G.act.i = 0; G.act.cur = { c: f0.sel[0], h: 'bot', did: false }; f0.pos = from; G.ask = { h: 'move', id: 'h0', v: 1, hexes: [tk] };
-E.apply(G, { t: 'hex', k: tk }); ok('trap deals 2+level then is gone', f0.hp === hp0 - D.trapDmg(G.L) && G.hex[tk].t === 'f');
+E.apply(G, { t: 'hex', k: tk }); ok('DMG-7 trap damage may be negated with a card', G.ask && G.ask.h === 'block'); E.apply(G, { t: 'take' }); ok('trap deals 2+level then is gone', f0.hp === hp0 - D.trapDmg(G.L) && G.hex[tk].t === 'f');
 // coin pickup at end of turn
 G = mk(1); f0 = G.figs[0]; const coinHex = Object.keys(G.hex).find(k => G.hex[k].coin); f0.pos = coinHex; selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] })); toHero(G, 'h0');
 E.apply(G, { t: 'half', c: 'ww06', h: 'top' }); E.apply(G, { t: 'half', c: 'ww01', h: 'bot' }); while (G.ask && G.ask.h === 'move' && G.ask.id === 'h0') E.apply(G, { t: 'skip' });

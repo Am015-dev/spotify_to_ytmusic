@@ -68,7 +68,7 @@
       var t = actText(a), w = t.txt || t.tag || '';
       switch (a.t) {
         case 'move': main += ic('move', a.v, a.jump ? 'move jump' : 'move', w); break;
-        case 'atk': main += ic('atk', a.v, 'atk', w); if (a.r) ext += ic('range', a.r, 'sm', 'range ' + a.r); if (a.tg > 1) ext += '<span class="xt">x' + a.tg + '</span>'; if (a.all || a.splash) ext += '<span class="xt">area</span>'; if (a.cond) ext += a.cond.map(function (c) { return '<span class="xt">' + esc(D.COND_NAME[c] || c) + '</span>'; }).join(''); break;
+        case 'atk': main += ic('atk', a.v, 'atk', w); if (a.r) ext += ic('range', a.r, 'sm', 'range ' + a.r); if (a.tg > 1) ext += '<span class="xt">x' + a.tg + '</span>'; if (a.all || a.aoe) ext += '<span class="xt">area</span>'; if (a.cond) ext += a.cond.map(function (c) { return '<span class="xt">' + esc(D.COND_NAME[c] || c) + '</span>'; }).join(''); break;
         case 'heal': main += ic('heal', a.v, 'heal', w); break;
         case 'shield': main += ic('shield', a.v, 'shield', w); break;
         case 'retal': main += ic('retal', a.v, 'retal', w); break;
@@ -156,6 +156,9 @@
       case 'nosrest': return { el: btnByText('No'), say: pre + 'keep your cards: tap No.' };
       case 'srest-redo': return { el: btnByText('Swap (−1 HP)'), say: pre + 'tap Swap.' };
       case 'take': return { el: btnByText('Take it'), say: pre + 'tap Take it.' };
+      case 'consume': return { el: btnByText('Use'), say: pre + 'use the glowing element for the bonus: tap Use.' };
+      case 'noconsume': return { el: btnByText('No'), say: pre + 'save the element: tap No.' };
+      case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
       case 'block2': return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to stay up.' };
       case 'lrest': return { el: $('lrbtn'), say: pre + 'tap Rest.' };
       case 'card': case 'lose': case 'block': return { el: cardBtn(m.c), say: pre + (m.t === 'card' ? 'take back the glowing card.' : 'lose the glowing card.') };

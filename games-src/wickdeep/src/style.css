@@ -808,3 +808,5 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
   #tray.hand3 .fan{margin:0 -6px;padding:8px 0 4px 6px!important;gap:6px;scroll-snap-type:x mandatory;scroll-padding:0 0 0 6px}
   #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:calc(100vw / 3 - 6px);flex:0 0 var(--cw)!important;width:var(--cw);scroll-snap-align:start}
 }
+/* printed area shape on a card row */
+.ar svg.aoe{height:1.7em;width:auto;margin-left:.3em;vertical-align:middle;flex:none}

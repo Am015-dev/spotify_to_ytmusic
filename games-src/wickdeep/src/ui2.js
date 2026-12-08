@@ -23,7 +23,7 @@ function actText(a, mon) {
       if (a.r) s += ' · range ' + (a.rrel && a.r > 0 ? '+' : '') + a.r;
       if (a.tg > 1) s += ' · ' + a.tg + ' foes';
       if (a.all) s += ' · all next to you';
-      if (a.splash) s += ' · + its neighbours';
+      if (a.aoe && D.AOE[a.aoe]) s += ' · area: ' + D.AOE[a.aoe].n.toLowerCase();
       if (a.pierce) s += ' · pierce ' + a.pierce;
       if (a.push) s += ' · push ' + a.push; if (a.pull) s += ' · pull ' + a.pull;
       if (a.cond) s += ' · ' + condWords(a.cond);
@@ -126,6 +126,7 @@ function computeGlow() {
   if (A.h === 'move' || A.h === 'summon') A.hexes.forEach(function (k) { UI.glow[k] = 'mv'; });
   if (A.h === 'target') A.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'atk'; UI.tglow[id] = previewHit(f, t, A.a); });
   if (A.h === 'heal') A.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'heal'; });
+  if (A.h === 'aoe') { if (UI.aoeA !== A) { UI.aoeA = A; UI.aoeI = 0; } var op = A.opts[UI.aoeI] || A.opts[0]; op.hexes.forEach(function (k) { UI.glow[k] = 'aoe'; }); op.ids.forEach(function (id) { var t = E.fig(G, id); UI.glow[t.pos] = 'atk'; UI.tglow[id] = previewHit(f, t, A.a); }); }
   if ((A.h === 'first' || A.h === 'second') && UI.pick) {
     var c = D.CARD[UI.pick.c], text = UI.pick.basic ? (UI.pick.h === 'top' ? 'a2' : 'm2') : c[UI.pick.h];
     var acts = E.parse(text), mv = acts.filter(function (a) { return a.t === 'move'; })[0], at = acts.filter(function (a) { return a.t === 'atk'; })[0];
@@ -173,6 +174,8 @@ function renderDock0() {
     case 'stunned': setPrompt(H.n + ' is stunned', [{ t: 'OK', cls: 'go', fn: function () { doMove({ t: 'ok' }); } }]); return;
     case 'move': setPrompt(H.n + ': move up to ' + A.v, [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return;
     case 'target': setPrompt(H.n + ': tap a red foe' + (A.left > 1 ? ' (' + A.left + ')' : ''), [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return;
+    case 'consume': setPrompt(H.n + ': use ' + D.EL_NAME[A.e] + ' for ' + bonusWord(A.b) + '?', [{ t: 'Use', cls: 'go', fn: function () { doMove({ t: 'consume' }); } }, { t: 'No', fn: function () { doMove({ t: 'noconsume' }); } }]); return;
+    case 'aoe': { var op = A.opts[UI.aoeI || 0] || A.opts[0]; setPrompt(H.n + ': ' + D.AOE[A.a.aoe].n + ' hits ' + op.ids.length + '. Tap a red hex to turn it', [{ t: 'Attack', cls: 'go', fn: function () { doMove({ t: 'aoe', o: A.opts.indexOf(op) }); } }, { t: 'Turn', fn: function () { UI.aoeI = ((UI.aoeI || 0) + 1) % A.opts.length; computeGlow(); draw(); renderDock(); } }, { t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); itemsCol(f); return; }
     case 'heal': setPrompt('Heal ' + A.a.v + ': tap a friend', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'summon': setPrompt('Place your ' + D.SUMMON[A.sid].n, [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); return;
     case 'recover': setPrompt('Take one card back', [{ t: 'Skip', fn: function () { doMove({ t: 'skip' }); } }]); A.cs.forEach(function (c) { var el = cardEl(c); el.addEventListener('click', function () { doMove({ t: 'card', c: c }); }); tray.appendChild(el); }); return;
@@ -188,12 +191,13 @@ function renderDock0() {
       tray.appendChild(cardEl(A.pick, { lost: true })); return;
     }
     case 'block': {
-      setPrompt(H.n + ': ' + A.n + ' damage knocks you out', [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { doMove({ t: 'block2' }); } }] : []));
+      setPrompt(H.n + ': ' + A.n + ' damage' + (A.n >= f.hp ? ' knocks you out' : ' coming'), [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { doMove({ t: 'block2' }); } }] : []));
       E.validMoves(G).filter(function (m) { return m.t === 'block'; }).forEach(function (m) { var el = cardEl(m.c); el.addEventListener('click', function () { doMove(m); }); tray.appendChild(el); });
-      tray.insertBefore(infoP('Lose a card to ignore the hit:'), tray.firstChild); return;
+      tray.insertBefore(infoP('Lose 1 card from hand or 2 played cards to ignore all of it:'), tray.firstChild); return;
     }
   }
 }
+function bonusWord(b) { var m; if ((m = /^\+(\d+)$/.exec(b))) return '+' + m[1]; if ((m = /^\+(\d+)r$/.exec(b))) return '+' + m[1] + ' range'; if ((m = /^\+(\d+)t$/.exec(b))) return '+' + m[1] + ' target'; if ((m = /^xp(\d+)$/.exec(b))) return m[1] + ' XP'; if ((m = /^h(\d+)$/.exec(b))) return 'heal ' + m[1]; if ((m = /^push(\d+)$/.exec(b))) return 'push ' + m[1]; return D.COND_NAME[b] || b; }
 function infoP(t) { var p = document.createElement('p'); p.className = 'info'; p.textContent = t; return p; }
 function heroTabs() {
   var heroes = E.liveHeroes(G); if (heroes.length < 2) return null;
@@ -284,6 +288,7 @@ function onBoardTap(k) {
   var f = E.figAt(G, k);
   if (A && A.h === 'target' && f && A.ids.indexOf(f.id) >= 0) return doMove({ t: 'tgt', id: f.id });
   if (A && A.h === 'heal' && f && A.ids.indexOf(f.id) >= 0) return doMove({ t: 'tgt', id: f.id });
+  if (A && A.h === 'aoe') { var n = A.opts.length, cur = UI.aoeI || 0; if (A.opts[cur] && A.opts[cur].hexes.indexOf(k) >= 0 && f && A.opts[cur].ids.indexOf(f.id) >= 0 && UI.aoeTap === k) return doMove({ t: 'aoe', o: cur }); for (var i = 1; i <= n; i++) { var j = (cur + i) % n; if (A.opts[j].hexes.indexOf(k) >= 0) { UI.aoeI = j; UI.aoeTap = k; computeGlow(); draw(); renderDock(); return; } } }
   if (f) return showFig(f);
   var h = G.hex[k]; if (h && E.seen(G, k)) showHex(k);
 }
