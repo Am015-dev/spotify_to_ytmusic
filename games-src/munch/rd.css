@@ -277,3 +277,9 @@ html.rd.ph .felt:has(>.arena>.vs) .arena>.sline{top:8px!important}
 html.rd.ph .pile .stack .n{top:-2px!important}
 html.rd.ph .pile{padding-top:6px!important}
 html.rd .mine .hand>.card .tag{font-size:min(var(--rdhb),18px)!important}
+/* phone: the door leaves room for its caption; pile labels stay inside their 80 px column */
+html.rd.ph .arena .bfdoor{width:auto!important;height:min(326px,calc(100% - 30px))!important;aspect-ratio:236/326!important;max-width:100%!important}
+html.rd.ph .arena:has(.bfdoor)>.bfstage{height:100%!important;justify-content:center}
+html.rd.ph .pile .lbl{font-size:12.5px!important;padding:2px 4px!important;max-width:80px;box-sizing:border-box;letter-spacing:-.01em}
+html.rd:not(.ph) .pile .stack .n{top:2px!important;right:-6px!important}
+@media (max-height:700px){html.rd.ph .arena .bfstage:has(.bfdoor) .bfcap{display:none!important}html.rd.ph .arena .bfdoor{height:min(326px,calc(100% - 4px))!important}}
