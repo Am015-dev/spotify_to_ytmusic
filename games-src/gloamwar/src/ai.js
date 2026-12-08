@@ -66,7 +66,7 @@ function goalProg1(G, g) {
   var sc = G.scn, me = sc.side, o = other(me);
   switch (g.k) {
     case 'take': case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8 + (g.gar && g.k === 'hold' ? Math.min(g.gar, CAMPX.gar(G, r, me)) * 3 : 0); }, 0);
-    case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3;
+    case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3 + (g.occ && armyAt(G, g.rid, me) ? 10 : 0);
     case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0) + (g.env ? Math.min(g.env, sc.env || 0) * 9 : 0);
     case 'walk': return ((sc.walk || 0) + (G.F.moved || 0)) * 6 - G.F.taint * (g.t ? 3 : 1.5) - (g.t && G.F.taint > g.t ? 30 : 0);
     case 'road': return Math.max(0, G.F.road + 1) * 7 - Math.max(0, gateDist(G.F.loc) - G.F.prog) * 3 - G.F.taint * 1.5;
@@ -175,6 +175,8 @@ function aiPick(G, L) {
   // action phase
   if (G.scn && /^c0[1-3]$/.test(G.scn.id || '') && G.scn.side && s !== G.scn.side && G.log.some(function (l) { return l.t === G.turn && l.s === s && l.k === 'battle'; })) {   // the starter chapters (1-3): the rival attacks at most once per turn (challenge pass: the rest of act 1 fights for real)
     var calm = ms.filter(function (m) { return !(m.t === 'die' && (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie')); }); if (calm.length) ms = calm; }
+  if (G.scn && G.scn.side === 'G' && s === 'D' && L !== 'easy' && /^(taint|kill)$/.test(G.scn.goal.k) && riskOfMove(G) >= 0.35) {   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt (Normal/Hard)
+    var safe = ms.filter(function (m) { return !(m.t === 'die' && m.a === 'cmove'); }); if (safe.length) ms = safe; }
   AI._memo = {};
   var bi = AI.bias && AI.bias[s];   // a strategy bot (tools/arc-sim.js) leans toward one plan
   var sc = ms.map(function (m) { return { m: m, v: scoreTop(G, s, m, L) + (bi && m.t === 'die' ? bi[m.a] || 0 : 0) }; });

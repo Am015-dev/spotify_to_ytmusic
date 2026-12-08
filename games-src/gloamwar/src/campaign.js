@@ -36,7 +36,7 @@ var CAMPX = (function () {
       case 'taint': return 'Push the Relic\'s corruption to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
-      case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
+      case 'clear': return 'Destroy the army at ' + rn(g.rid) + (g.occ ? ' and stand there' : '') + by;
       case 'war': var nn = (g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; });
         if (g.env) return 'Bring ' + nn.join(', then ') + ' to war with ' + g.env + ' envoy steps of your own' + by;   // envoy rule: in that order
         return 'Bring ' + list(nn) + ' to war' + by;
@@ -55,7 +55,7 @@ var CAMPX = (function () {
       case 'taint': return G.F.taint >= g.n;
       case 'vp': return vpOf(G, side) >= g.n;
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === side; }).length >= (g.n || g.rids.length);
-      case 'clear': return !armyAt(G, g.rid, other(side));
+      case 'clear': return !armyAt(G, g.rid, other(side)) && (!g.occ || !!armyAt(G, g.rid, side));   // g.occ (optional chapter rule): your army must stand there
       case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; }) && (!g.env || ((G.scn && G.scn.env) || 0) >= g.env);   // g.env (optional chapter rule): that many steps must be your own envoys / cards
       case 'kill': return deadComps(G) >= g.n;
       case 'walk': return X.walked(G) >= g.n && (!g.t || G.F.taint <= g.t);   // g.t (optional chapter rule): a safe walk, corruption at most t
