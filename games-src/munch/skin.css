@@ -105,7 +105,7 @@ html.dk-bt .gxh-a-bottom .gxh-arr{bottom:-19px}html.dk-bt .gxh-a-top .gxh-arr{to
 
 html.sk .btn.bigb,html.sk .btn.primary,html.sk .btn.gxt-menu{border-image-width:9px 12px;padding-top:8px;padding-bottom:8px}
 body:has(.gxh-bub.on) #prompt .bfline{display:none}
-html.sk .gx-drawer{padding:33px}
+.gx-drawer,html.sk .gx-drawer{padding:33px}  /* same box with or without the skin (GXSK.audit) */
 
 /* start screen (one column): every row the same width, text 15px+, 16px inset for bare text inside the framed column */
 html.sk .dlg.dk2{max-width:480px;padding-left:30px;padding-right:30px;display:flex;flex-direction:column;gap:10px}
