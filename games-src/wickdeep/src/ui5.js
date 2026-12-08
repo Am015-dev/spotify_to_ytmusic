@@ -101,7 +101,7 @@
     });
     _sp(text, btns); nxUpdate();
   };
-  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (top bar): some cards use it for a bonus.'); } };
+  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
 
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
@@ -152,10 +152,10 @@
       case 'tgt': { var t = E.fig(G, m.id); return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
-      case 'srest': return { el: btnByText('Rest') || btnByText('OK'), say: pre + 'rest to get your played cards back.' };
-      case 'nosrest': return { el: btnByText('No'), say: pre + 'keep your cards: tap No.' };
+      case 'srest': return { el: btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
+      case 'nosrest': return { el: btnByText('No'), say: pre + 'a short rest loses 1 random played card to get the others back. Not needed yet: tap No.' };
       case 'srest-redo': return { el: btnByText('Swap (−1 HP)'), say: pre + 'tap Swap.' };
-      case 'take': return { el: btnByText('Take it'), say: pre + 'tap Take it.' };
+      case 'take': return { el: btnByText('Take it'), say: pre + 'you may lose cards to ignore damage; it is only a small hit: tap Take it.' };
       case 'consume': return { el: btnByText('Use'), say: pre + 'use the glowing element for the bonus: tap Use.' };
       case 'noconsume': return { el: btnByText('No'), say: pre + 'save the element: tap No.' };
       case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
@@ -173,6 +173,7 @@
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var el = n.el && n.el.offsetParent !== null ? n.el : null;
+    if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play');
