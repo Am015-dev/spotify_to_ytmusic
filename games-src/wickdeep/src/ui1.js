@@ -341,6 +341,7 @@ function initBoardInput() {
   b.addEventListener('wheel', function (e) { e.preventDefault(); CAM.z = Math.max(14, Math.min(70, CAM.z * (e.deltaY < 0 ? 1.12 : 0.89))); CAM.fit = false; draw(); }, { passive: false });
   $('zin').addEventListener('click', function () { CAM.z = Math.min(70, CAM.z * 1.25); CAM.fit = false; var f = curFig(); if (f && f.pos) { var w = hexWorld(f.pos); CAM.x = w.x; CAM.y = w.y; } clampCam(); draw(); });
   $('zout').addEventListener('click', function () { CAM.fit = true; fitCam(true); draw(); });
+  setInterval(function () { var zi = $('zin'), zo = $('zout'); if (zi) zi.disabled = CAM.z >= 70; if (zo) zo.disabled = !!CAM.fit; }, 300);   // no dead taps at the zoom limits
 }
 function curFig() { return G && G.ask && G.ask.id ? E.fig(G, G.ask.id) : null; }
 
