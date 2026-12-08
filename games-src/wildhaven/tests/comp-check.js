@@ -84,7 +84,8 @@ const ALIGN = (M) => {
 };
 const SIZE = () => {
   const big = document.querySelector('#wht .wht-center > .wht-big'), out = {};
-  if (big) { const r = big.getBoundingClientRect(); out.share = r.width * r.height / (innerWidth * innerHeight); }
+  const st = getComputedStyle(document.documentElement), ins = (parseFloat(st.getPropertyValue('--sat')) || 0) + (parseFloat(st.getPropertyValue('--sab')) || 0);   // the notch and home bar are not screen for content
+  if (big) { const r = big.getBoundingClientRect(); out.share = r.width * r.height / (innerWidth * (innerHeight - ins)); }
   const hs = [...document.querySelectorAll('#wht .wht-center > .wht-big .wh-hex .wh-hit')].map(h => h.getBoundingClientRect()).filter(r => r.width > 2);
   out.cell = hs.length ? Math.min(...hs.map(r => Math.min(r.width, r.height))) : 0;
   return out;

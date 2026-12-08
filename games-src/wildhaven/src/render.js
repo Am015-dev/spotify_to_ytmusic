@@ -227,13 +227,13 @@ var WHR = (function () {
     var grounds = p.bld.map(function (b) { return b.blocked ? 'gravel' : penGround(I, b); });
     // paving under the whole board: the paths between the plots
     var pave = sv('g', { class: 'wh-paving' });
-    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)' })); });
+    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)', 'data-pave': c.c })); });
     s.appendChild(pave);
     I.keys.forEach(function (k) {
       var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g';
       var g = sv('g', { class: 'wh-hex wh-t' + terr, 'data-cell': k });
       var full = bi != null || terr !== 'g', fill = 'url(#whg' + seat + terr + ')';
-      if (bi != null) fill = 'url(#whpg' + seat + grounds[bi] + ')';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : 'url(#whpg' + seat + grounds[bi] + ')';
       g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], full ? 1.02 : 0.9), fill: fill, stroke: full ? 'none' : 'rgba(60,80,30,.35)', 'stroke-width': 0.8, class: 'wh-ground' }));
       if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
       if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
