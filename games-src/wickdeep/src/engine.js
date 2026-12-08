@@ -1035,7 +1035,7 @@
     switch (mv.t) {
       case 'sel': { var h = fig(G, mv.id); h.sel = mv.cards.slice(); h.lrest = false; G.sel[h.id] = 1; ev(G, { e: 'sel', id: h.id }); break; }
       case 'lrest': { var h2 = fig(G, mv.id); h2.sel = null; h2.lrest = true; G.sel[h2.id] = 1; ev(G, { e: 'sel', id: h2.id, lrest: 1 }); break; }
-      case 'half': if (!f || !f.sel || f.sel.indexOf(mv.c) < 0 || G.act.used.indexOf(mv.c) >= 0) throw new Error('card not in play'); playHalf(G, f, mv); return G;
+      case 'half': if (!f || !f.sel || f.sel.indexOf(mv.c) < 0 || G.act.used.indexOf(mv.c) >= 0) throw new Error('card not in play'); if (G.act.step === 'second' && mv.h === G.act.firstHalf) throw new Error('play the other half'); playHalf(G, f, mv); return G;
       case 'ok': G.act.used = f.sel.slice(); f.hand = f.hand.filter(function (c) { return f.sel.indexOf(c) < 0; }); f.disc = f.disc.concat(f.sel); endHeroTurn(G, f); return G;
       case 'hex':
         if (A.h === 'move') {
@@ -1144,5 +1144,6 @@
   g.WD = { K: K, P: P, nb: nb, dist: dist, parse: parse, parseMap: parseMap, newScenario: newScenario, validMoves: validMoves, apply: apply, sideToAct: sideToAct,
     checkInvariants: checkInvariants, itemMoves: itemMoves, fig: fig, figAt: figAt, heroes: heroes, liveHeroes: liveHeroes, reach: reach, pathTo: pathTo, los: los, attackTargets: attackTargets,
     seen: seen, shieldOf: shieldOf, monInfo: monInfo, findFocus: findFocus, baseAmd: baseAmd, applyPerk: applyPerk, rnd: rnd, shuffle: shuffle, clone: clone, EL: EL, DIRS: DIRS, goalState: goalState, initOf: initOf,
-    modValue: modValue, monsterStep: monsterStep, rdist: rdist, aoeOptions: aoeOptions, drawFor: drawFor, addTmp: addTmp, tmpCount: tmpCount };
+    modValue: modValue, monsterStep: monsterStep, rdist: rdist, aoeOptions: aoeOptions, drawFor: drawFor, addTmp: addTmp, tmpCount: tmpCount,
+    _t: { startMonTurn: startMonTurn, doAttack: doAttack, damage: damage, addCond: addCond, endRound: endRound, startRound: startRound, healFig: healFig, mkAmd: mkAmd, drawOne: drawOne, endFigTurn: endFigTurn, walk: walk, kill: kill, lateJoin: lateJoin, reveal: reveal, finish: finish, checkEnd: checkEnd, beginSelect: beginSelect, flushInf: flushInf, useConsume: useConsume, shoveOpts: shoveOpts, exhaust: exhaust } };
 })(typeof window !== 'undefined' ? window : globalThis);
