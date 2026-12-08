@@ -173,10 +173,11 @@
   // the ringed card (next-action ring, ui5) must be on screen: scroll its row when its centre is outside the row
   // once when a hero's hand opens (per round), and only as far as needed (46 px: clear of the scroll arrows): never move the hand after the player scrolls or picks
   var ringLast = null;
+  // the scroll arrows cover 46 px at each edge: a ringed card's centre must be clear of them
   function ringInView() {
-    var t = q('#tray .nx-t'); if (!t || !t.offsetWidth) return; var key = (UI.fanFig || '') + ':' + (G ? G.round : ''); if (key === ringLast) return; ringLast = key;
+    var t = q('#tray .nx-t'); if (!t || !t.offsetWidth) return; var key = (UI.fanFig || '') + ':' + (G ? G.round : '') + ':' + (t.dataset.c || t.getAttribute('aria-label') || ''); if (key === ringLast) return; ringLast = key;
     var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;
-    if (cx < a.left + 8 || cx > a.right - 8) { sc.scrollLeft += r.left < a.left ? r.left - a.left - 46 : r.right - a.right + 46; if (sc.classList.contains('fan')) UI.fanX = sc.scrollLeft; }
+    if (cx < a.left + 46 || cx > a.right - 46) { sc.scrollLeft += r.left < a.left ? r.left - a.left - 46 : r.right - a.right + 46; if (sc.classList.contains('fan')) UI.fanX = sc.scrollLeft; }
   }
   setInterval(ringInView, 500);
   var _st = startScenario; startScenario = function (id, o) { UI.fanX = null; _st(id, o); };

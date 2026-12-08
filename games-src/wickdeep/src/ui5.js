@@ -122,7 +122,7 @@
     if (!$('camp').hidden) return { el: q('#enterbtn') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], say: '' };
     var gx = [].slice.call(document.querySelectorAll('.gxst-ib[aria-label="Close"]')).filter(function (b) { return b.offsetParent !== null; })[0];
     if (gx) return { el: gx, say: 'Close the lesson to go back.' };
-    var dr = q('.gx-drawer.open .gx-x, .gx-drawer.open [data-close], [role=dialog]:not([hidden]) .x'); if (dr && dr.offsetParent) return { el: dr, say: 'Close this to keep playing.' };
+    var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
     if (!G || G.done) return { el: null, say: G && G.done ? (G.done.won ? 'Room clear!' : 'Knocked out.') : '' };
     if (UI.busy || !G.ask) return { el: null, say: 'Watch the foes act.', wait: 1 };
     if (UI.insp && !UI.insp.lesson) return { el: $('inspx'), say: 'Tap Close to go back to your cards.' };
@@ -173,7 +173,8 @@
   var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
-    var el = n.el && n.el.offsetParent !== null ? n.el : null;
+    var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
+    var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
