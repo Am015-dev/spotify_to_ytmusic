@@ -54,7 +54,7 @@ var WHT = (function () {
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
     var im = stem && art(stem); if (im) pic.appendChild(im); else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
-    var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{9,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
+    var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');
     if (o.sel) e.classList.add('wht-sel');
@@ -219,6 +219,16 @@ var WHT = (function () {
     return WHY[k] || 'That card cannot be played now';
   }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
+  // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
+  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at closing time' };
+  function spaceWord(G, cell) {
+    var p = G.pl[WHP.seat()], c = WH.MAP.info(p.map).cells[cell]; if (!c) return '';
+    if (/\d/.test(c.t)) return 'Locked: upgrade your Build card to build here';
+    if (c.bonus && !(p.got && p.got[cell])) return SPACE[c.bonus] || '';
+    if (c.t === 'R') return 'Rocks: rock-loving animals need a pen beside them';
+    if (c.t === 'W') return 'Pond: water animals need a pen beside it';
+    return '';
+  }
   function shake(e) { if (!e) return; e.classList.remove('wht-shake'); void e.offsetWidth; e.classList.add('wht-shake'); sfx('error'); }
   function penAt(G, seat, cell) { var p = G.pl[seat]; for (var i = 0; i < p.bld.length; i++) if (p.bld[i].cells.indexOf(cell) >= 0) return p.bld[i]; return null; }
   function penZoom(G, seat, cell) {   // tap an enclosure: a card zoom of its animals
@@ -251,7 +261,7 @@ var WHT = (function () {
       if (t.closest('.wht-rival')) { stop(); penZoom(G, G.n > 1 ? (WHP.seat() === 1 ? 0 : 1) : 0, cell); return; }
       if (P.primary && P.ghost && P.ghost.indexOf(cell) >= 0 && P.step === 2) { stop(); sfx('knock'); P.primary.fn(); return; }
       var hf = P.hex[cell];
-      if (!hf) { stop(); if (!penZoom(G, WHP.seat(), cell) && Object.keys(P.hex).length) shake(x); return; }
+      if (!hf) { stop(); if (penZoom(G, WHP.seat(), cell)) return; var sp = spaceWord(G, cell); if (sp) { sfx('slide'); say(sp); } else if (Object.keys(P.hex).length) shake(x); return; }
       stop(); hf();
       var P2 = WHP.plan(), U2 = WHP.ui();
       if (P2.primary && U2.mv && U2.mv.t === 'animal') { sfx('chirp'); P2.primary.fn(); }   // an animal goes in on the first tap
@@ -669,8 +679,15 @@ var WHT = (function () {
      along the path, 0.8 s), then a hold with ONE gold pulse. While you decide, the camera is at rest (no zoom). */
   var camTf = { };
   function centralBox() { return { l: innerWidth * 0.15, r: innerWidth * 0.85, t: innerHeight * 0.15, b: innerHeight * 0.85 }; }
-  function camera(host, key, keys) {
+  function camera(host, key, keys) {   // review 8: a zoom read as 'the rival board is clipped'. The whole plan stays in view; the changed cells are spotlit (the rest dims) and pulse gold
     if (!host) return;
+    var svg0 = host.querySelector('svg'); host.style.transform = ''; camTf[key] = '';
+    if (!svg0) return;
+    var on = !!(keys && keys.length);
+    svg0.classList.toggle('wht-spot', on);
+    if (on) keys.forEach(function (k) { var e = svg0.querySelector('.wh-hex[data-cell="' + k + '"]'); if (e) e.classList.add('wh-spoton'); var b = svg0.querySelectorAll('.wh-bld'); });
+    if (on) svg0.querySelectorAll('.wh-bld').forEach(function (b) { var cs = (b.getAttribute('data-cells') || ''); if (keys.some(function (k) { return cs.split(' ').indexOf(k) >= 0; })) b.classList.add('wh-spoton'); });
+    return;
     var prev = camTf[key] || '';
     host.style.transformOrigin = '0 0';
     if (!(keys && keys.length && motion())) { if (prev) { host.style.transition = 'none'; host.style.transform = prev; void host.offsetWidth; } host.style.transition = 'transform .3s cubic-bezier(.3,.7,.3,1)'; host.style.transform = ''; camTf[key] = ''; return; }

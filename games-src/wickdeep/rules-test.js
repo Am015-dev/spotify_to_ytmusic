@@ -204,6 +204,23 @@ scs.forEach(id => parties.forEach(p => { for (let i = 0; i < N; i++) {
   } catch (e) { errs++; console.log('FAIL game sc' + id + ' ' + p + ': ' + e.message); }
 } }));
 ok('test games finish without errors', errs === 0, errs + ' errors');
+// ---------- regressions from the fidelity review (8 Dec) ----------
+{
+  const T = E._t, sc = 950; D.SCEN[sc] = { id: sc, n: 't', map: ['.......', '..S.S..', '.......', '.......'], legend: {}, goal: { t: 'survive', n: 99 }, intro: [], lines: {} };
+  const G = E.newScenario(sc, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 3 }), h = G.figs[0];
+  h.rnd.ret = 9; const mk = (k, n) => { const st = D.monStats('rat', G.L, true), f = { id: 'm' + (G.uid++), kind: 'mon', team: 'm', type: 'rat', elite: true, pos: k, hp: st.hp, max: st.hp, cond: {}, rnd: {}, num: n }; G.figs.push(f); return f; };
+  const nb = E.nb(h.pos).filter(k => G.hex[k]), r1 = mk(nb[0], 1), r2 = mk(nb[1], 2);
+  D.MDECK.treg = [{ i: 40, a: 'a+0 poi' }]; G.md.rat = { fam: 'treg', draw: [], disc: [], cur: 0, resh: false, acted: true };
+  G.mamd.draw = [{ v: 0 }, { v: 0 }, { v: 0 }]; G.phase = 'turns'; G.order = [{ mt: 'rat', init: 40 }]; G.ti = 0; G.ask = null;
+  T.startMonTurn(G, 'rat');
+  ok('review ACT-29/DMG-8: retaliate and conditions wait for the negate answer', G.ask && G.ask.h === 'block' && E.fig(G, r1.id) && !h.cond.poi);
+  E.apply(G, { t: 'take' });
+  ok('review COND-1: conditions land after the answer', !!h.cond.poi || h.exh);
+  ok('review ACT-29: retaliate after the answer kills the attacker', !E.fig(G, r1.id));
+  ok('review TURN-14: the next elite still takes its turn', (G.ask && G.ask.h === 'block') || G.log.filter(e => e.e === 'atk' && e.a === r2.id).length === 1);
+  const G2 = E.newScenario(sc, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: 3 }), f2 = G2.figs[0]; f2.disc = f2.hand.splice(0); G2.figs[1].disc = []; T.endRound(G2);
+  ok('review REST-8: a hero with no cards in hand is never forced to short rest', G2.ask && G2.ask.h === 'srest' && E.validMoves(G2).some(m => m.t === 'nosrest'));
+}
 console.log('games ' + games + ' (helper wins ' + wins + ')');
 console.log((fail ? 'FAIL' : 'PASS') + ' wickdeep rules-test: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

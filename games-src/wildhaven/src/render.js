@@ -251,7 +251,7 @@ var WHR = (function () {
       var cx = 0, cy = 0, cc = b.cells.map(function (k) { var c = I.cells[k], xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; return { k: k, x: xy[0], y: xy[1] }; });
       cx /= cc.length; cy /= cc.length;
       cc.sort(function (a, c) { return Math.hypot(a.x - cx, a.y - cy) - Math.hypot(c.x - cx, c.y - cy) || a.k.localeCompare(c.k); });   // the most central cell first
-      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cx': cc[0].x.toFixed(1), 'data-cy': cc[0].y.toFixed(1), 'pointer-events': 'none' });
+      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cells': b.cells.join(' '), 'data-cx': cc[0].x.toFixed(1), 'data-cy': cc[0].y.toFixed(1), 'pointer-events': 'none' });
       var fd = fenceD(I, b.cells), enc = /^enc/.test(b.type);
       if (!b.blocked) {
         g.appendChild(sv('path', { d: fd, class: 'wh-fence', stroke: enc ? '#5b3b17' : '#6d5634', 'stroke-width': 4.2, 'stroke-linecap': 'round', fill: 'none' }));
