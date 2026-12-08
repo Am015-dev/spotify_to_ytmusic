@@ -1,0 +1,84 @@
+{
+ "wave": 1,
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Basileia art batch 1, picture tool aspect 1:1 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/gloamwar/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "gloamwar",
+  "title": "Basileia",
+  "count": 5,
+  "p-pell": {
+   "tag": "art",
+   "element": "portrait: p-pell",
+   "save_as": "p-pell.png",
+   "target": "games-src/gloamwar/src/art/story/p-pell.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story portrait of Nikon: speaker card, live lines on the map"
+  },
+  "p-king": {
+   "tag": "art",
+   "element": "portrait: p-king",
+   "save_as": "p-king.png",
+   "target": "games-src/gloamwar/src/art/story/p-king.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story portrait of The Unlit King: speaker card, live lines on the map"
+  },
+  "fig-shade": {
+   "tag": "art",
+   "element": "tabletop: fig-shade",
+   "save_as": "fig-shade.png",
+   "target": "games/gloamwar/media/fig-shade.webp",
+   "size": "306x318",
+   "ratio": "10:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "bld-fort": {
+   "tag": "art",
+   "element": "tabletop: bld-fort",
+   "save_as": "bld-fort.png",
+   "target": "games/gloamwar/media/bld-fort.webp",
+   "size": "240x240",
+   "ratio": "1:1",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "terrain": {
+   "tag": "art",
+   "element": "table: terrain",
+   "save_as": "terrain.png",
+   "target": "games-src/gloamwar/src/art/terrain.webp",
+   "size": "1024x1024",
+   "ratio": "1:1",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "map ground texture (tiled every 400 map units, multiplied over the regions)"
+  }
+ },
+ "cards": {
+  "p-pell": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Icon-style saint portrait, gold-leaf halo, flat tempera face: Nikon, a cook's boy from Artopoli, 16, holding a plain bundle (the Relic). Head-and-shoulders portrait, frontal, face in the upper middle third, painted background edge to edge, nothing written. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "p-king": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Black and deep red icon: the Unlit King of the Night Throne, a child of eight with a dark halo, a snuffed lamp in his hands. Head-and-shoulders portrait, frontal, face in the upper middle third, painted background edge to edge, nothing written. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "fig-shade": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Lamp Wraith: hooded wraith on a black horse (facing right). One tabletop miniature seen from the side and slightly above, facing right, the whole rider and mount inside the frame, hooves on the bottom margin, filling about 85% of the width, only one figure. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 306x318 px; make it at 1:1 and at least 1024 px on the long side.",
+  "bld-fort": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Fort: stone palisade and a watch tower. One building seen from the front and slightly above (top-down 3/4 board view, about 35 degrees), the whole building inside the frame, its base on the bottom margin, filling about 85% of the width. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 240x240 px; make it at 1:1 and at least 1024 px on the long side.",
+  "terrain": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Painted parchment-and-earth map ground: faint hills, field strokes and pale mosaic speckle in ivory and umber. Seamless tileable texture seen straight from above, no focal object, even light, the edges wrap without seams. Final picture 1024x1024 px; make it at 1:1 and at least 1024 px on the long side."
+ }
+}

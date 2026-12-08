@@ -1,0 +1,112 @@
+{
+ "wave": 13,
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wildhaven art batch 13, picture tool aspect 1:1 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wildhaven/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wildhaven",
+  "title": "Wildhaven",
+  "count": 7,
+  "ui-frame-1": {
+   "tag": "art",
+   "element": "ui: ui-frame-1",
+   "save_as": "ui-frame-1.png",
+   "target": "games/wildhaven/media/ui-frame-1.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "magenta",
+   "why": "decor"
+  },
+  "ui-frame-2": {
+   "tag": "art",
+   "element": "ui: ui-frame-2",
+   "save_as": "ui-frame-2.png",
+   "target": "games/wildhaven/media/ui-frame-2.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "magenta",
+   "why": "decor"
+  },
+  "ui-frame-3": {
+   "tag": "art",
+   "element": "ui: ui-frame-3",
+   "save_as": "ui-frame-3.png",
+   "target": "games/wildhaven/media/ui-frame-3.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "magenta",
+   "why": "decor"
+  },
+  "ui-frame-4": {
+   "tag": "art",
+   "element": "ui: ui-frame-4",
+   "save_as": "ui-frame-4.png",
+   "target": "games/wildhaven/media/ui-frame-4.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "magenta",
+   "why": "decor"
+  },
+  "ui-parchment": {
+   "tag": "art",
+   "element": "ui: ui-parchment",
+   "save_as": "ui-parchment.png",
+   "target": "games/wildhaven/media/ui-parchment.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "green",
+   "why": "decor"
+  },
+  "ui-parchment-2": {
+   "tag": "art",
+   "element": "ui: ui-parchment-2",
+   "save_as": "ui-parchment-2.png",
+   "target": "games/wildhaven/media/ui-parchment-2.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "green",
+   "why": "decor"
+  },
+  "ui-parchment-3": {
+   "tag": "art",
+   "element": "ui: ui-parchment-3",
+   "save_as": "ui-parchment-3.png",
+   "target": "games/wildhaven/media/ui-parchment-3.webp",
+   "size": "512x512",
+   "ratio": "1:1",
+   "pri": 3,
+   "wave": "Art batch 13",
+   "transparent": true,
+   "bg": "green",
+   "why": "decor"
+  }
+ },
+ "cards": {
+  "ui-frame-1": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. An ornamental wooden-and-vine card frame corner piece. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma magenta #FF00FF background (the subject is green), no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-frame-2": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. An ornamental wooden-and-vine card frame corner piece. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma magenta #FF00FF background (the subject is green), no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-frame-3": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. An ornamental wooden-and-vine card frame corner piece. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma magenta #FF00FF background (the subject is green), no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-frame-4": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. An ornamental wooden-and-vine card frame corner piece. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma magenta #FF00FF background (the subject is green), no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-parchment": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A sheet of warm field-notebook paper with soft torn edges. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-parchment-2": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A sheet of warm field-notebook paper with soft torn edges. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side.",
+  "ui-parchment-3": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A sheet of warm field-notebook paper with soft torn edges. One single object, front view, centred, filling about 80% of the frame, crisp readable silhouette at small size. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 512x512 px; make it at 1:1 and at least 1024 px on the long side."
+ }
+}

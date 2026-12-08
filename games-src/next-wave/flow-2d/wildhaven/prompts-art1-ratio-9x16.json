@@ -1,0 +1,28 @@
+{
+ "wave": 1,
+ "ratio": "9:16",
+ "flow_aspect": "9:16",
+ "style": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wildhaven art batch 1, picture tool aspect 9:16 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wildhaven/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wildhaven",
+  "title": "Wildhaven",
+  "count": 1,
+  "bg-title-tall": {
+   "tag": "art",
+   "element": "backdrop: bg-title-tall",
+   "save_as": "bg-title-tall.png",
+   "target": "games/wildhaven/media/bg-title-tall.webp",
+   "size": "1080x1920",
+   "ratio": "9:16",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story backdrop"
+  }
+ },
+ "cards": {
+  "bg-title-tall": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. tall title scene: same zoo valley, title space at the top third (phone start screen). Tall scene, painted edge to edge, main subject in the middle, the top third open sky for the title, the bottom fifth calm. Final picture 1080x1920 px; make it at 9:16 and at least 1024 px on the long side."
+ }
+}
