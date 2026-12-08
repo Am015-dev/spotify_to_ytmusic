@@ -192,7 +192,13 @@ function renderDock0() {
       tray.appendChild(cardEl(A.pick, { lost: true })); return;
     }
     case 'block': {
-      setPrompt(H.n + ': ' + A.n + ' damage' + (A.n >= f.hp ? ' knocks you out' : ' coming'), [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { doMove({ t: 'block2' }); } }] : []));
+      if (UI.b2A !== A) { UI.b2A = A; UI.b2 = null; }
+      if (UI.b2) {   // choosing the two played cards to lose
+        setPrompt('Tap 2 played cards to lose (' + UI.b2.length + '/2)', [{ t: 'Back', fn: function () { UI.b2 = null; renderDock(); } }]);
+        f.disc.forEach(function (c) { var el = cardEl(c, { lost: UI.b2.indexOf(c) >= 0 }); el.addEventListener('click', function () { var i = UI.b2.indexOf(c); if (i >= 0) UI.b2.splice(i, 1); else UI.b2.push(c); if (UI.b2.length === 2) { var cs = UI.b2.slice(); UI.b2 = null; doMove({ t: 'block2', cs: f.disc.filter(function (x) { return cs.indexOf(x) >= 0; }) }); } else renderDock(); }); tray.appendChild(el); });
+        return;
+      }
+      setPrompt(H.n + ': ' + A.n + ' damage' + (A.n >= f.hp ? ' knocks you out' : ' coming'), [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : []));
       E.validMoves(G).filter(function (m) { return m.t === 'block'; }).forEach(function (m) { var el = cardEl(m.c); el.addEventListener('click', function () { doMove(m); }); tray.appendChild(el); });
       tray.insertBefore(infoP('Lose 1 card from hand or 2 played cards to ignore all of it:'), tray.firstChild); return;
     }

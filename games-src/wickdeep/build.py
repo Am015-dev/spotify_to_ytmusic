@@ -20,8 +20,8 @@ art += 'window.WD_MAP=' + repr({f[:-5]: 'data:image/webp;base64,' + b64(os.path.
 fx = ''.join(rd(os.path.join(D, 'fx', f + '.js')) + '\n' for f in ('slash', 'impact', 'heal', 'shield', 'sfx', 'feel'))
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-viewport.js': SH('gx-viewport.js'), 'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'),
-       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'), 'stats.js': os.path.join(S, 'stats.js'),
-       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+       'fx.js': None, 'data.js': os.path.join(S, 'data.js'), 'scen.js': os.path.join(S, 'scen.js'), 'content.js': os.path.join(S, 'content.js'), 'stats.js': os.path.join(S, 'stats.js'), 'heroes2.js': os.path.join(S, 'heroes2.js'),
+       'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'camp.js': os.path.join(S, 'camp.js'), 'gx-stage-end.js': SH('gx-stage-end.js'), 'town.js': os.path.join(S, 'town.js'), 'legacy.js': os.path.join(S, 'legacy.js'), 'story.js': os.path.join(S, 'story.js'), 'ui.js': os.path.join(D, 'ui.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
 # painted backdrops reused from Doorkick Dungeon (owner art): title + result screens, inlined as CSS variables
 pics = ':root{' + ''.join("--wd-%s:url(data:image/webp;base64,%s);" % (n, b64(os.path.join(D, 'art', 'wd-%s.webp' % n))) for n in ('title', 'title-phone', 'end-win', 'end-lose')) + '}\n'
 css = '\n'.join(rd(SH(f)) for f in ('shell.css', 'gx-kit.css', 'gx-scenario-tutor.css', 'gx-stage-end.css')) + '\n' + pics + rd(os.path.join(S, 'style.css'))

@@ -1,6 +1,6 @@
 // The bot plays the whole campaign, once per branch pair, levelling up between scenarios. node story-proof.js
 global.window = global; global.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-['data', 'scen', 'content', 'stats', 'story', 'engine', 'ai', 'camp', 'town'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai', 'camp', 'town', 'legacy'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC, S = WDS;
 let bad = 0;
 for (const pick of [[0, 0], [1, 1], [0, 1], [1, 0]]) {   // [Hobb choice, bell choice]

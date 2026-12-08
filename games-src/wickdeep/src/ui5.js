@@ -159,7 +159,7 @@
       case 'consume': return { el: btnByText('Use'), say: pre + 'use the glowing element for the bonus: tap Use.' };
       case 'noconsume': return { el: btnByText('No'), say: pre + 'save the element: tap No.' };
       case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
-      case 'block2': return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to stay up.' };
+      case 'block2': if (UI.b2) { var nx = m.cs.filter(function (c) { return UI.b2.indexOf(c) < 0; })[0]; return { el: cardBtn(nx), say: pre + 'tap the glowing played card to lose it.' }; } return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to ignore the damage.' };
       case 'lrest': return { el: $('lrbtn'), say: pre + 'tap Rest.' };
       case 'card': case 'lose': case 'block': return { el: cardBtn(m.c), say: pre + (m.t === 'card' ? 'take back the glowing card.' : 'lose the glowing card.') };
       case 'item': { var it = D.ITEM_BY[fig.items[m.i].id]; return { el: q('#tray .itm[aria-label^="Use ' + it.n + '"]'), say: pre + 'use your ' + it.n + '.' }; }

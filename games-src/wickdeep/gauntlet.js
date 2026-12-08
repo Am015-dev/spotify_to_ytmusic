@@ -1,5 +1,5 @@
 // Headless test games: the hero helper plays every scenario; invariants after every move. node gauntlet.js [games per scenario] [heroes csv] [scen csv]
-global.window = global; ['data', 'scen', 'content', 'stats', 'story', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
+global.window = global; ['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI;
 const N = +process.argv[2] || 4, cls = (process.argv[3] || 'warden,ringer').split(','), only = process.argv[4] ? process.argv[4].split(',').map(Number) : null;
 let fails = 0, tot = 0, wins = 0; const rows = [];

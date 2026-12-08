@@ -2,7 +2,7 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'content', 'stats', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'content', 'stats', 'heroes2', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
@@ -15,10 +15,10 @@ function toHero(G, id) { while (G.ask && G.ask.id !== id && !G.done) E.apply(G, 
 function selAll(G, pick) { while (G.ask && G.ask.h === 'sel') { const id = E.validMoves(G)[0].id, f = E.fig(G, id); E.apply(G, pick ? pick(f) : { t: 'sel', id, cards: f.hand.slice(0, 2) }); } }
 
 // ---------- components ----------
-eq('4 heroes', Object.keys(D.HERO).length, 4);
+eq('4 starting heroes + 2 unlockable', [D.HERO_ORDER.length, D.HERO_UNLOCK.length, Object.keys(D.HERO).length], [4, 2, 6]);
 eq('hand sizes', D.HERO_ORDER.map(h => D.HERO[h].hand), [10, 10, 9, 11]);
 eq('HP curves', D.HERO_ORDER.map(h => D.HERO[h].hp.join(',')), ['10,12,14,16,18,20,22,24,26', '8,9,11,12,14,15,17,18,20', '8,9,11,12,14,15,17,18,20', '6,7,8,9,10,11,12,13,14']);
-D.HERO_ORDER.forEach(h => {
+D.HERO_ORDER.concat(D.HERO_UNLOCK).forEach(h => {
   const H = D.HERO[h], by = l => H.cards.filter(c => c[2] === l).length;
   eq(h + ' level-1 cards = hand size', by('1'), H.hand);
   eq(h + ' 3 level-X cards', by('X'), 3);

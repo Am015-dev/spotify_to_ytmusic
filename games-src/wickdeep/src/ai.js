@@ -127,10 +127,12 @@
       case 'block': {
         var left = f.hand.length + f.disc.length;
         if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
-        if (f.disc.length >= 2 && f.hand.length >= 3) return { t: 'block2' };
+        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); };
+        var cheap2 = b2s.sort(function (x, y) { return val(x.cs[0]) + val(x.cs[1]) - val(y.cs[0]) - val(y.cs[1]); })[0];
+        if (cheap2 && f.hand.length >= 3) return cheap2;
         var okc = mv.filter(function (m) { return m.t === 'block'; }).map(function (m) { return m.c; });
         var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < cv) { cv = v; cheap = c; } });
-        return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (f.disc.length >= 2 ? { t: 'block2' } : { t: 'take' });
+        return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (cheap2 || { t: 'take' });
       }
     }
     return mv[0];
