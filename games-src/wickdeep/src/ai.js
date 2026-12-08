@@ -28,7 +28,7 @@
     acts.forEach(function (a) { if (a.t === 'move') mv = a.v; });
     acts.forEach(function (a) {
       switch (a.t) {
-        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.splash ? 1.6 : 1) * (can ? 1 : 0.15) + (a.cond ? a.cond.length * 0.8 : 0); break; }
+        case 'atk': { var reachD = (a.r || 1) + mv + (f.cond.imm ? -mv : 0); var can = near <= reachD + 2; v += (a.v + 1) * (a.tg || 1) * (a.all || a.aoe ? 1.6 : 1) * (can ? 1 : 0.15) + (a.cond ? a.cond.length * 0.8 : 0); break; }
         case 'move': v += a.v * (near > 1 ? 0.8 : 0.25) + (a.jump ? 0.5 : 0); break;
         case 'heal': v += Math.min(a.v, a.r ? Math.max(hurt, 2) : hurt) * (a.all ? 1.5 : 1.1); break;
         case 'shield': v += a.v * (near <= 4 ? 1.4 : 0.3); break;
@@ -102,7 +102,7 @@
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
           if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
-          if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
+          if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
           if (G.hex[k].coin) s += 2;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
           if (f.hp <= 3 && fs.length && d <= 1) s -= 10;
@@ -122,14 +122,17 @@
       case 'lrest': { var low = null, lv = 1e9; f.disc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < lv) { lv = v; low = c; } }); return { t: 'lose', c: low }; }
       case 'srest': return (A.must || f.hand.length <= 2) ? { t: 'srest' } : { t: 'nosrest' };
       case 'srest2': return { t: 'srest' };
+      case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
       case 'stunned': return { t: 'ok' };
       case 'block': {
         var left = f.hand.length + f.disc.length;
-        if (left <= 2) return { t: 'take' };
-        if (f.disc.length >= 2 && f.hand.length >= 3) return { t: 'block2' };
+        if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
+        var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); };
+        var cheap2 = b2s.sort(function (x, y) { return val(x.cs[0]) + val(x.cs[1]) - val(y.cs[0]) - val(y.cs[1]); })[0];
+        if (cheap2 && f.hand.length >= 3) return cheap2;
         var okc = mv.filter(function (m) { return m.t === 'block'; }).map(function (m) { return m.c; });
         var cheap = null, cv = 1e9; okc.forEach(function (c) { var C = D.CARD[c], v = halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); if (v < cv) { cv = v; cheap = c; } });
-        return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (f.disc.length >= 2 ? { t: 'block2' } : { t: 'take' });
+        return (okc.length >= 2 && cheap) ? { t: 'block', c: cheap } : (cheap2 || { t: 'take' });
       }
     }
     return mv[0];

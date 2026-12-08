@@ -68,7 +68,7 @@
       var t = actText(a), w = t.txt || t.tag || '';
       switch (a.t) {
         case 'move': main += ic('move', a.v, a.jump ? 'move jump' : 'move', w); break;
-        case 'atk': main += ic('atk', a.v, 'atk', w); if (a.r) ext += ic('range', a.r, 'sm', 'range ' + a.r); if (a.tg > 1) ext += '<span class="xt">x' + a.tg + '</span>'; if (a.all || a.splash) ext += '<span class="xt">area</span>'; if (a.cond) ext += a.cond.map(function (c) { return '<span class="xt">' + esc(D.COND_NAME[c] || c) + '</span>'; }).join(''); break;
+        case 'atk': main += ic('atk', a.v, 'atk', w); if (a.r) ext += ic('range', a.r, 'sm', 'range ' + a.r); if (a.tg > 1) ext += '<span class="xt">x' + a.tg + '</span>'; if (a.all || a.aoe) ext += '<span class="xt">area</span>'; if (a.cond) ext += a.cond.map(function (c) { return '<span class="xt">' + esc(D.COND_NAME[c] || c) + '</span>'; }).join(''); break;
         case 'heal': main += ic('heal', a.v, 'heal', w); break;
         case 'shield': main += ic('shield', a.v, 'shield', w); break;
         case 'retal': main += ic('retal', a.v, 'retal', w); break;
@@ -101,7 +101,7 @@
     });
     _sp(text, btns); nxUpdate();
   };
-  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = 'Round ' + G.round; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (top bar): some cards use it for a bonus.'); } };
+  var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (top bar): some cards use it for a bonus.'); } };
 
   // ---------- the next action ----------
   function heroForSel() { var hs = E.liveHeroes(G), i = UI.tab < hs.length ? UI.tab : 0; if (hs[i] && G.sel[hs[i].id]) { var nx = hs.findIndex(function (h) { return !G.sel[h.id]; }); if (nx >= 0) i = nx; } return hs[i]; }
@@ -147,7 +147,7 @@
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
-        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
+        return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
       case 'tgt': { var t = E.fig(G, m.id); return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
@@ -156,7 +156,10 @@
       case 'nosrest': return { el: btnByText('No'), say: pre + 'keep your cards: tap No.' };
       case 'srest-redo': return { el: btnByText('Swap (−1 HP)'), say: pre + 'tap Swap.' };
       case 'take': return { el: btnByText('Take it'), say: pre + 'tap Take it.' };
-      case 'block2': return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to stay up.' };
+      case 'consume': return { el: btnByText('Use'), say: pre + 'use the glowing element for the bonus: tap Use.' };
+      case 'noconsume': return { el: btnByText('No'), say: pre + 'save the element: tap No.' };
+      case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
+      case 'block2': if (UI.b2) { var nx = m.cs.filter(function (c) { return UI.b2.indexOf(c) < 0; })[0]; return { el: cardBtn(nx), say: pre + 'tap the glowing played card to lose it.' }; } return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to ignore the damage.' };
       case 'lrest': return { el: $('lrbtn'), say: pre + 'tap Rest.' };
       case 'card': case 'lose': case 'block': return { el: cardBtn(m.c), say: pre + (m.t === 'card' ? 'take back the glowing card.' : 'lose the glowing card.') };
       case 'item': { var it = D.ITEM_BY[fig.items[m.i].id]; return { el: q('#tray .itm[aria-label^="Use ' + it.n + '"]'), say: pre + 'use your ' + it.n + '.' }; }

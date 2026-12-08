@@ -32,7 +32,7 @@
   function kindOf(a) {
     if (!a) return 'other';
     switch (a.t) {
-      case 'atk': if (a.cond && a.cond[0] && POOL[a.cond[0]]) return a.cond[0]; return a.all || a.splash || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
+      case 'atk': if (a.cond && a.cond[0] && POOL[a.cond[0]]) return a.cond[0]; return a.all || a.aoe || a.tg > 1 ? 'area' : a.r ? 'ranged' : 'melee';
       case 'move': return a.jump ? 'jump' : 'move';
       case 'selfc': return a.c === 'inv' ? 'inv' : 'str';
       case 'blessall': return 'bless';
@@ -68,10 +68,21 @@
   }
   window.WD_ARTHTML = artHTML;
   // ---------- action rows: icon + value + verb, plain-word modifiers under it ----------
+  // the printed area shape as a tiny hex picture (grey = the attacker, red = hexes hit)
+  function aoeSvg(name) {
+    var S = D.AOE[name]; if (!S) return '';
+    var cells = S.h.map(function (o) { return { q: o[0], r: o[1], c: '#d9573f' }; }); if (S.melee) cells.push({ q: 0, r: 0, c: '#8a8378' });
+    var pts = cells.map(function (c) { return { x: Math.sqrt(3) * (c.q + c.r / 2), y: 1.5 * c.r, c: c.c }; });
+    var x0 = Math.min.apply(null, pts.map(function (p) { return p.x; })) - 1, y0 = Math.min.apply(null, pts.map(function (p) { return p.y; })) - 1.1;
+    var w = Math.max.apply(null, pts.map(function (p) { return p.x; })) + 1 - x0, h = Math.max.apply(null, pts.map(function (p) { return p.y; })) + 1.1 - y0;
+    var hex = function (p) { var s = ''; for (var i = 0; i < 6; i++) { var t = Math.PI / 180 * (60 * i - 30); s += (p.x + Math.cos(t) * 0.94).toFixed(2) + ',' + (p.y + Math.sin(t) * 0.94).toFixed(2) + ' '; } return '<polygon points="' + s + '" fill="' + p.c + '" stroke="#2a1d12" stroke-width=".12"/>'; };
+    return '<svg class="aoe" role="img" aria-label="' + S.n + '" viewBox="' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' ' + w.toFixed(2) + ' ' + h.toFixed(2) + '">' + pts.map(hex).join('') + '</svg>';
+  }
+  window.WD_AOESVG = aoeSvg;
   function mods(a) {
     var m = [];
     if (a.r) m.push('range ' + (a.rrel && a.r > 0 ? '+' : '') + a.r);
-    if (a.tg > 1) m.push(a.tg + ' targets'); if (a.all) m.push('all next to you'); if (a.splash) m.push('area: + its neighbours');
+    if (a.tg > 1) m.push(a.tg + ' targets'); if (a.all) m.push('all next to you'); if (a.aoe && D.AOE[a.aoe]) m.push('area: ' + D.AOE[a.aoe].n.toLowerCase());
     if (a.pierce) m.push('pierce ' + a.pierce); if (a.push) m.push('push ' + a.push); if (a.pull) m.push('pull ' + a.pull);
     (a.cond || []).forEach(function (c) { m.push(D.COND_NAME[c] || c); });
     if (a.use) m.push('uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b));
@@ -91,7 +102,7 @@
       else word = v ? VERB[a.t] : (actText(a).txt || '');
       var m = a.t === 'loot' ? [actText(a).txt.replace(/^Loot /, '')] : a.t === 'heal' ? (a.r ? ['range ' + a.r] : a.all ? [] : ['yourself']).concat(a.use ? ['uses ' + D.EL_NAME[a.use.e] + ': ' + bonusText(a.use.b)] : []) : a.t === 'shield' && a.r ? ['friends in range ' + a.r] : mods(a);
       rows += '<div class="ar ' + a.t + '"><span class="ai">' + ico(k) + '</span>' + (v ? '<b class="av">' + a.v + '</b>' : '') + '<span class="aw">' + esc(word) + '</span>' +
-        (m.length ? '<span class="am">' + esc(m.join(' · ')) + '</span>' : '') + '</div>';
+        (m.length ? '<span class="am">' + esc(m.join(' · ')) + '</span>' : '') + (a.aoe ? aoeSvg(a.aoe) : '') + '</div>';
     });
     return rows + (tags ? '<div class="tgs">' + tags + '</div>' : '');
   }

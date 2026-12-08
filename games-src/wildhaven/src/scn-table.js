@@ -98,7 +98,7 @@
       steps: [{ sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 200 }, { sel: q('#wht .wh-hex.wh-legal .wh-hit'), after: 400 }],
       idle: function () { return idle() && P0().zoo.length > 0; },
       verify: function (b) { var c = WH.CARD[b.id]; return (P0().zoo.length === b.z + 1 && P0().money === b.m - c.cost) || 'zoo ' + P0().zoo.length + ' money ' + P0().money; } },
-      { kind: 'fn', name: 'its painting fills the enclosure', fn: function () { return !!document.querySelector('#wht .wht-board .wht-pen image') || 'no pen art'; } }],
+      { kind: 'fn', name: 'each animal stands in its own fenced cell', fn: function () { var a = document.querySelectorAll('#wht .wht-board .wh-acell[data-cell] .wh-animal'); return (a.length > 0 && !!document.querySelector('#wht .wht-board .wh-fence')) || 'no animal in a fenced cell'; } }],
     mut: [{ name: 'animal free', js: 'var _a=WH.apply;WH.apply=function(g,m){var mo=g.pl[0].money;var r=_a(g,m);if(m&&m.t==="animal")g.pl[0].money=mo;return r}' }] });
   GXS.add({ id: pre('draw'), name: 'Cards: draw from the deck', ask: 'Tap the lit deck', ls: LS, when: when,
     setup: function () { var G = base(11); setSlot(G, 'cards', 1); WH.apply(G, { t: 'act', a: 'cards', x: 0 }); go(G); },
