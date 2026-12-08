@@ -94,7 +94,7 @@ html.rd:not(.ph) .arena .bfdoor{width:250px!important;height:auto!important;aspe
 html.rd:not(.ph) .arena>:is(.empty,.outcome){font-size:17px!important;color:#f3e3c0;background:rgba(18,8,3,.88);padding:6px 14px;border-radius:10px;max-width:520px;text-align:center}
 html.rd:not(.ph) .arena>.rollbox .small{font-size:16px!important;color:#f3e3c0!important;background:rgba(18,8,3,.88);padding:3px 8px;border-radius:8px}
 /* PC hand: one centred row of whole cards; the hero strip text at 16px */
-html.rd:not(.ph) .mine .hand{gap:var(--rdhgap,12px)!important;padding:8px 8px 6px!important;max-height:calc(var(--rdhw)*1.25 + 16px)}
+html.rd:not(.ph) .mine .hand{gap:var(--rdhgap,12px)!important;padding:12px 8px 6px!important;max-height:calc(var(--rdhw)*1.25 + 20px)}
 html.rd:not(.ph) .mine .top :is(.small,.str,.warn,.muted,small,.who){font-size:16px!important}
 /* the kick reveal: the found card is big and readable too */
 html.rd .bfrev .bfrc .card{--w:260px!important;width:260px!important}
@@ -289,3 +289,4 @@ html.rd .gx-bar .gxst-q{width:auto!important;min-width:46px}
 html.rd:not(.ph) .opps .opp .lb{font-size:16px!important}
 /* PC bottom bar: the main buttons share one width */
 html.rd:not(.ph) #prompt .acts.main{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr}
+html.rd #prompt .acts .btn:not(.primary){background-color:#efe1bf!important;background-clip:padding-box!important}
