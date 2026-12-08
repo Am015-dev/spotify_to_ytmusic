@@ -66,7 +66,7 @@
   function bodyHTML() {
     if (!G) return '<p>Start a scenario to see the table.</p>';
     var t = UI.ttab || 'sc', f = { sc: scHTML, heroes: heroesHTML, decks: decksHTML, els: elsHTML, items: itemsHTML }[t];
-    return '<div class="ttabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" role="tab" class="ttab' + (x[0] === t ? ' on' : '') + '" aria-selected="' + (x[0] === t) + '" data-tt="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="tbody">' + f() + '</div>';
+    return '<div class="ttabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" role="tab" class="ttab' + (x[0] === t ? ' on' : '') + '" aria-selected="' + (x[0] === t) + '"' + (x[0] === t ? ' disabled' : '') + ' data-tt="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="tbody">' + f() + '</div>';
   }
   function paint() { var d = $('tabled'); if (d) d.querySelector('.gx-drawer-body').innerHTML = bodyHTML(); }
   window.WD_TABLE = { open: function (t) { UI.ttab = t || UI.ttab || 'sc'; GX.show('tabled'); paint(); }, html: bodyHTML };

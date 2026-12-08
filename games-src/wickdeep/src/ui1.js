@@ -22,7 +22,7 @@ function dkSprite(name, open) {
     x.lineWidth = 3; x.strokeStyle = '#2b1a0a'; x.beginPath(); (x.roundRect ? x.roundRect(4, 4, 56, 56, 9) : x.rect(4, 4, 56, 56)); x.stroke();
     x.lineWidth = 1.5; x.strokeStyle = '#c9923a'; x.beginPath(); (x.roundRect ? x.roundRect(5.5, 5.5, 53, 53, 8) : x.rect(5.5, 5.5, 53, 53)); x.stroke();
   } else {
-    x.save(); x.beginPath(); x.arc(32, 32, 28, 0, 7); x.clip(); x.drawImage(i, 22, 8, 84, 84, 0, 0, 64, 64); x.restore();
+    x.save(); x.beginPath(); x.arc(32, 32, 28, 0, 7); x.clip(); var kw = i.naturalWidth / 128, kh = i.naturalHeight / 128; x.drawImage(i, 22 * kw, 8 * kh, 84 * kw, 84 * kh, 0, 0, 64, 64); x.restore();
     x.lineWidth = 4; x.strokeStyle = '#2b1a0a'; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.stroke();
     x.lineWidth = 2; x.strokeStyle = '#e0a84a'; x.beginPath(); x.arc(32, 32, 27, 0, 7); x.stroke();
   }
@@ -341,6 +341,7 @@ function initBoardInput() {
   b.addEventListener('wheel', function (e) { e.preventDefault(); CAM.z = Math.max(14, Math.min(70, CAM.z * (e.deltaY < 0 ? 1.12 : 0.89))); CAM.fit = false; draw(); }, { passive: false });
   $('zin').addEventListener('click', function () { CAM.z = Math.min(70, CAM.z * 1.25); CAM.fit = false; var f = curFig(); if (f && f.pos) { var w = hexWorld(f.pos); CAM.x = w.x; CAM.y = w.y; } clampCam(); draw(); });
   $('zout').addEventListener('click', function () { CAM.fit = true; fitCam(true); draw(); });
+  setInterval(function () { var zi = $('zin'), zo = $('zout'); if (zi) zi.disabled = CAM.z >= 70; if (zo) zo.disabled = !!CAM.fit; }, 300);   // no dead taps at the zoom limits
 }
 function curFig() { return G && G.ask && G.ask.id ? E.fig(G, G.ask.id) : null; }
 

@@ -199,3 +199,7 @@ games-src/nightrun/playtest/*
 !games-src/nightrun/playtest/story-sim.json
 games-src/redline-rally/redline-rally.html
 games-src/*/benchmark/
+
+# art-wiring-check.py full-size shots and json (a curated webp set lives in proof/art-wiring/sel/)
+games-src/*/proof/art-wiring/*.png
+games-src/*/proof/art-wiring/*.json

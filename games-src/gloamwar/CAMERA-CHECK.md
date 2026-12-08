@@ -65,3 +65,30 @@ in the south at the start of my turn (it always glides home). Not done: the batt
 
 ## Deploy
 `build-all.py --deploy gloamwar` was refused by a permission check in this session: everything is committed and pushed, not live.
+
+## Round 2 (8 Dec, 15:00-16:20 UTC): fixes for the open gates, WebKit (iPhone engine) run
+Fixes: no glide home once the player already has the decision; the rival waits while the table is covered, not yet drawn, or a
+battle/Watch result is up; shot budget held at 6 per rival turn (after 4 slots minor moves are gathered, after 6 everything but a battle;
+a late battle is ONE shot with the result as its sentence); long turns play later shots 35-50% faster; one map redraw per state per task
+and no suggestion search during shots (frame rate); the rival's flying die no longer crosses the sentence. The probe now counts finite CSS
+motion (dice tumbling, figures toppling) as visible change: the 1.22-1.33 s "waits" of round 1 were the Watch dice tumbling (the check was wrong).
+
+`tools/camera-check.js 20 4` (857 shots, 644 decision windows):
+| Gate | Round 1 | Round 2 |
+|---|---|---|
+| (a) framed in the central 70% when the action starts | 805/805 | **857/857 PASS** |
+| (b) one shot at a time / no rival map move outside a shot | 0 / 4 | 0 / **2** (the first strategos of chapter 6 at the start of the rival's first turn, same seed twice; open) |
+| (c) camera still in decision windows | 13 of 595 moved | **4 of 644** moved (0.6%; open) |
+| (d) sentence 1-10 words, shown the whole shot | PASS | **PASS** |
+| (e) <= 6 shots per rival turn | 22/24 runs | **24/24 PASS** |
+| (e) real speed, rival turn avg <= 10 s / worst <= 14 s | 4.5 s / 14.0 s | **3.1-4.6 s avg PASS**; worst 6.9 / 13.3 / **15.2** / 9.7 s (one c06 PC turn over by 1.2 s; open) |
+| (f) real speed, no empty wait > 1.2 s | 15 waits (the check missed CSS motion) | **0 PASS** |
+| Phone fps during shots (`tools/dir-fps.js`, c06, 40 s of shots) | 53.4 avg, worst 267 ms | **p95 frame 16.8 ms (60 fps for 95% of frames)**, average 56.7 fps (one ~60 ms map redraw per state change), worst 150 ms |
+| Turn flow `onegame-test` / indicator `diet-audit` | 49/0, 24/24 | **49/0, 24/24** |
+
+WebKit, iPhone 15 profile (`tools/webkit-play.js`, chapter 1, 2 full rounds, touch taps on the lit thing, screenshot every ~2 s, looked at):
+24 taps, **0 dead taps, 0 page/console errors, 0 stuck** (one 20 s rival turn was WebKit's slow screenshots, 1-3 s each, stalling the page;
+it finished on its own). Layout, flat board, framing, sentences and beats render as in Chromium; the only difference seen (the rival's flying
+die crossing the sentence) is fixed.
+
+Deploy: `build-all.py --deploy gloamwar` was refused again by a permission check in this session; everything is committed and pushed, not live.

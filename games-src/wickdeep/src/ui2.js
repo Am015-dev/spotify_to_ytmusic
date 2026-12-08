@@ -215,7 +215,8 @@ function heroTabs() {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'itm' + (i === UI.tab ? ' tut' : '') + (G.sel[f.id] ? ' used' : '');
     b.style.borderColor = D.HERO[f.cls].col; b.setAttribute('aria-label', D.HERO[f.cls].n + (G.sel[f.id] ? ' ready' : ''));
     var cv = tileCanvas(D.HERO[f.cls].tile); cv.style.width = cv.style.height = '28px'; b.appendChild(cv);
-    b.addEventListener('click', function () { UI.tab = i; renderDock(); });
+    if (i === UI.tab) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', function () { if ((UI.tab === i || G.sel[f.id]) && f.pos) { showFig(f); return; } UI.tab = i; renderDock(); });   // tapping the hero already shown opens its sheet
     d.appendChild(b);
   });
   return d;
@@ -363,7 +364,8 @@ function doMove(mv) {
 }
 async function play(evs) {
   UI.busy = true; UI.fast = false; refresh();
-  for (var i = 0; i < evs.length; i++) { try { await playEv(evs[i]); } catch (e) { console.error(e); } }
+  // every animation step is capped at 3 s: a missing animationend/transitionend (WebKit) can never keep input locked
+  for (var i = 0; i < evs.length; i++) { try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) { console.error(e); } }
   UI.busy = false; UI.view = null; UI.actId = null; $('modc').hidden = true;
   if (CAM.fit) fitCam();
   refresh();
