@@ -1,0 +1,65 @@
+// WebKit (iPhone Safari engine) play-through with REAL touch taps (locator.tap), like a person following what is lit.
+// From a fresh load: title, intro, Start, tutorial rooms, scenario results, the campaign map and the next scenarios (stops after --scen results).
+// Logs: dead taps (nothing changed 1.5 s after the tap), covered controls (elementFromPoint at the tap point is not the target),
+// page errors, stuck (nothing tappable for 4 s while the game waits). Screenshots every --every steps.
+// setup once: PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk node $(npm root -g)/playwright/cli.js install webkit && node $(npm root -g)/playwright/cli.js install-deps webkit
+// usage: PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk NODE_PATH=$(npm root -g) node games-src/wickdeep/webkit-play.js [url] [--steps 700] [--scen 3] [--out dir] [--seed 1]
+const fs = require('fs'), path = require('path');
+const PW = process.env.NODE_PATH && fs.existsSync(path.join(process.env.NODE_PATH, 'playwright')) ? path.join(process.env.NODE_PATH, 'playwright') : 'playwright';   // the global playwright matches the WebKit in /tmp/pwwk
+const { webkit, devices } = require(PW);
+const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
+const URL0 = a[0] && !a[0].startsWith('--') ? a[0] : 'file://' + path.resolve(__dirname, 'wickdeep.html');
+const STEPS = +arg('--steps', 700), SCEN = +arg('--scen', 3), OUT = arg('--out', '/tmp/wkplay'), EVERY = +arg('--every', 15); let seed = +arg('--seed', 1);
+fs.mkdirSync(OUT, { recursive: true });
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+(async () => {
+  const b = await webkit.launch(), ctx = await b.newContext({ ...devices['iPhone 15'] }), p = await ctx.newPage();
+  const errs = [], dead = [], covered = [], stuck = [], log = [];
+  p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
+  p.on('console', m => { if (m.type() === 'error' && !/AudioContext|autoplay|ResizeObserver/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
+  // signature of everything a tap may change
+  const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; return JSON.stringify([window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
+    (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('[role=dialog]:not([hidden]),.gx-drawer.open,.tev')].length, document.body.innerText.length]); } catch (e) { return 'err'; } });
+  // the next thing a person would tap: the ringed element, else a lit hex, else a primary button, else any enabled button
+  const pick = () => p.evaluate((r) => {
+    const vis = e => { if (!e || e.disabled) return false; const s = getComputedStyle(e), q = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && q.width >= 12 && q.height >= 12 && q.bottom > 0 && q.right > 0 && q.top < innerHeight && q.left < innerWidth; };
+    const deny = e => /menu|restart|new game|quit|settings|sound|reset|delete|erase|back to title/i.test((e.getAttribute('aria-label') || '') + ' ' + e.textContent);
+    const onTop = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!t && (t === e || e.contains(t) || t.contains(e)); };
+    const ring = [...document.querySelectorAll('.nx-t')].filter(vis), hitOf = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t ? (t.id || String(t.className).slice(0, 24)) : 'none'; };
+    const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' : null;
+    let cand = ring.filter(onTop);
+    if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
+    if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
+    if (!cand.length) cand = [...document.querySelectorAll('button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e));
+    if (!cand.length) return ringCovered ? { none: 1, ringCovered } : null;
+    const e = cand[Math.floor(r * cand.length) % cand.length], q = e.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2, top = document.elementFromPoint(cx, cy);
+    document.querySelectorAll('[data-wkt]').forEach(x => x.removeAttribute('data-wkt')); e.setAttribute('data-wkt', '1');
+    const busy = !!(window.UI && UI.busy);
+    return { ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
+  }, rnd());
+  let results = 0, idleSince = Date.now(), lastDone = null;
+  for (let step = 0; step < STEPS && results < SCEN; step++) {
+    const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
+    if (st.done && lastDone !== st.sc + ':' + step) { const k = st.sc; if (lastDone == null || !String(lastDone).startsWith(k + ':')) { results++; log.push('result scenario ' + k + (st.won ? ' won' : ' lost')); } lastDone = k + ':' + step; }
+    if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
+    const t = await pick();
+    if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }
+    idleSince = Date.now();
+    if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
+    if (t.ringCovered) covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer');
+    if (t.none) { await p.waitForTimeout(300); continue; }
+    const before = await sig();
+    const L = p.locator('[data-wkt="1"]').first();
+    try { await L.tap({ timeout: 1500 }); } catch (e) {   // pulsing buttons never count as "stable": a person still taps them, so tap again without the stability wait
+      try { await L.tap({ force: true, timeout: 1500 }); } catch (e2) { dead.push('step ' + step + ' tap failed on "' + t.txt + '": ' + e2.message.split('\n')[0].slice(0, 80)); continue; } }
+    let changed = false; for (let w = 0; w < 6 && !changed; w++) { await p.waitForTimeout(250); changed = (await sig()) !== before; }
+    if (!changed) { const busy = await p.evaluate(() => !!(window.UI && UI.busy)); if (!busy) { dead.push('step ' + step + ' no effect: "' + t.txt + '" (' + t.cls + ')'); await p.screenshot({ path: OUT + '/dead-' + step + '.png' }); } }
+    log.push(step + ' ' + t.txt); if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), step, changed ? 'ok ' : 'NO ', t.txt);
+    if (step % EVERY === 0) await p.screenshot({ path: OUT + '/s' + String(step).padStart(3, '0') + '.png' });
+  }
+  await p.screenshot({ path: OUT + '/final.png' });
+  const out = { url: URL0, results, dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 15), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
+  console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(OUT + '/result.json', JSON.stringify(out, null, 1));
+  await b.close(); process.exit(dead.length || stuck.length || errs.length ? 1 : 0);
+})();

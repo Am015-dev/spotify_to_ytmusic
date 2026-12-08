@@ -1,0 +1,56 @@
+{
+ "wave": 5,
+ "ratio": "16:9",
+ "flow_aspect": "16:9",
+ "style": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wickdeep art batch 5, picture tool aspect 16:9 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wickdeep/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wickdeep",
+  "title": "Wickdeep",
+  "count": 3,
+  "bg-end-win": {
+   "tag": "art",
+   "element": "backdrop: bg-end-win",
+   "save_as": "bg-end-win.png",
+   "target": "games-src/wickdeep/art/own/bg-end-win.webp",
+   "size": "1280x720",
+   "ratio": "16:9",
+   "pri": 3,
+   "wave": "Art batch 5",
+   "transparent": false,
+   "bg": "",
+   "why": "result screen: win"
+  },
+  "bg-end-lose": {
+   "tag": "art",
+   "element": "backdrop: bg-end-lose",
+   "save_as": "bg-end-lose.png",
+   "target": "games-src/wickdeep/art/own/bg-end-lose.webp",
+   "size": "1280x720",
+   "ratio": "16:9",
+   "pri": 3,
+   "wave": "Art batch 5",
+   "transparent": false,
+   "bg": "",
+   "why": "result screen: lose"
+  },
+  "desk-vault": {
+   "tag": "art",
+   "element": "backdrop: desk-vault",
+   "save_as": "desk-vault.png",
+   "target": "games-src/wickdeep/art/own/desk-vault.webp",
+   "size": "1376x768",
+   "ratio": "18:10",
+   "pri": 3,
+   "wave": "Art batch 5",
+   "transparent": false,
+   "bg": "",
+   "why": "PC desk around the board (vault)"
+  }
+ },
+ "cards": {
+  "bg-end-win": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Heroes raising lanterns in a sunrise-lit abbey hall, the dark retreating. Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1280x720 px; make it at 16:9 and at least 1024 px on the long side.",
+  "bg-end-lose": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Snuffed candles in a flooded crypt, a dropped lantern floating. Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1280x720 px; make it at 16:9 and at least 1024 px on the long side.",
+  "desk-vault": "Dark fantasy dungeon painting in thick gouache with a hand-inked outline, bold readable silhouettes, palette of candle amber #E8A33C, wax ivory #F2E3C0, tallow gold #C9923A, abbey stone grey #5E5A55, drowned teal #2F6B6A, soot black #16110D and blood red #9E2B25, warm candlelight from the upper left against cool teal shadows, chunky shapes that read at small size, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. A stone vault slab seen from above, cracks and candle wax at the edges only. Straight top-down view of a surface, painted edge to edge, no objects in the middle, even light, slightly darker edges. Final picture 1376x768 px; make it at 16:9 and at least 1024 px on the long side."
+ }
+}

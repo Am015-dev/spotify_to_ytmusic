@@ -1086,18 +1086,18 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring Anatol Plains, then Chaldon Smiths to war with 3 envoy steps of your own by the end of turn 11.",
+    "text": "Bring Anatol Plains, then Chaldon Smiths to war with 4 envoy steps of your own by the end of turn 9.",
     "k": "war",
     "nats": [
      "hl",
      "df"
     ],
-    "env": 3
+    "env": 4
    },
    "twist": null,
    "hints": true,
@@ -3404,7 +3404,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 5 steps with corruption at most 9); hold the walls (Hold Limanos and Dytika and keep 2 soldiers in each); raise the nations (Bring Golden City, then Anatol Plains, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 8 steps with corruption at most 6); hold the walls (Hold Limanos and Dytika and keep 2 soldiers in each); raise the nations (Bring Golden City, then Anatol Plains, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "sailhaven",
@@ -3566,8 +3566,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 5,
-       "t": 9
+       "n": 8,
+       "t": 6
       }
      },
      {
@@ -3886,7 +3886,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 12 steps with corruption at most 9); hold the walls (Hold Lychnia and Argyra and keep 2 soldiers in each); raise the nations (Win 2 points of enemy cities and strongholds).",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 15 steps with corruption at most 6); hold the walls (Hold Lychnia and Argyra and keep 2 soldiers in each); raise the nations (Win 2 points of enemy cities and strongholds).",
     "k": "hold",
     "rids": [
      "lanternvale",
@@ -4039,8 +4039,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 12,
-       "t": 9
+       "n": 15,
+       "t": 6
       }
      },
      {
@@ -10225,8 +10225,8 @@
      "put",
      "sorrelcrag",
      "sh",
-     7,
-     2,
+     5,
+     1,
      0
     ],
     [
@@ -10258,6 +10258,22 @@
      2,
      1,
      0
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     0,
+     2,
+     0
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     0,
+     0,
+     2
     ]
    ],
    "ifs": [],
@@ -11398,12 +11414,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 4,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 4: rush the relic (Climb the Furnace Road to step 3); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Anatol Plains, then Thrakan Horse, then Mountain Monks to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 6: rush the relic (Climb the Furnace Road to step 3); hold the walls (Win 3 points of enemy cities and strongholds); raise the nations (Bring Anatol Plains, then Thrakan Horse, then Mountain Monks to war with 7 envoy steps of your own).",
     "k": "road",
     "n": 3
    },
@@ -11574,7 +11590,7 @@
       "s": "walls",
       "goal": {
        "k": "vp",
-       "n": 2
+       "n": 3
       }
      },
      {

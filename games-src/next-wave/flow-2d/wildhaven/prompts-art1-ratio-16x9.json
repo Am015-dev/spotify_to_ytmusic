@@ -1,0 +1,70 @@
+{
+ "wave": 1,
+ "ratio": "16:9",
+ "flow_aspect": "16:9",
+ "style": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wildhaven art batch 1, picture tool aspect 16:9 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wildhaven/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wildhaven",
+  "title": "Wildhaven",
+  "count": 4,
+  "ui-map": {
+   "tag": "art",
+   "element": "ui: ui-map",
+   "save_as": "ui-map.png",
+   "target": "games/wildhaven/media/ui-map.webp",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "magenta",
+   "why": "decor"
+  },
+  "bg-title": {
+   "tag": "art",
+   "element": "backdrop: bg-title",
+   "save_as": "bg-title.png",
+   "target": "games/wildhaven/media/bg-title.webp",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "story backdrop"
+  },
+  "style-sheet": {
+   "tag": "ref",
+   "element": "ref: style-sheet",
+   "save_as": "style-sheet.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  },
+  "sheet-animals": {
+   "tag": "ref",
+   "element": "ref: sheet-animals",
+   "save_as": "sheet-animals.png",
+   "target": "",
+   "size": "1920x1080",
+   "ratio": "16:9",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "Reference picture: generate first, attach to every later prompt; never drop it into the inbox."
+  }
+ },
+ "cards": {
+  "ui-map": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. zoo map backdrop under the hex grid (meadow seen from above). Straight top-down view of a surface, painted edge to edge, no objects in the middle, even light, slightly darker edges. Flat chroma magenta #FF00FF background (the subject is green), no ground, no base, no cast shadow. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "bg-title": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. wide title scene: a lively zoo valley, space for the title at the top centre (PC start screen). Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "style-sheet": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Style sheet for the whole game: on one panel, a giraffe, a flamingo, a small wooden kiosk building, a patch of meadow seen from above and a row of the palette swatches as painted shapes (no words). Wide establishing scene, eye level, painted edge to edge, main subject in the middle third, the bottom third kept calm and darker for a text card. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side.",
+  "sheet-animals": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Five zoo animals in three-quarter view: lion, elephant, zebra, chimpanzee, flamingo, on a soft cream paper background. Turnaround and style sheet: the listed figures standing side by side in one row, same scale, same light, evenly spaced, each with clear empty space around it. Final picture 1920x1080 px; make it at 16:9 and at least 1024 px on the long side."
+ }
+}
