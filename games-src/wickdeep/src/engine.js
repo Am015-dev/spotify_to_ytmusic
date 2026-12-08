@@ -220,7 +220,7 @@
     var sc = D.SCEN[scId], np = Math.max(2, party.length);
     if (o.tut && sc.map) { sc = Object.assign({}, sc, { map: sc.map.map(function (r, i) { return i === 3 ? '...o.a.' : r; }) }); }  // tutorial: a rat in the first room, two steps away
     var avg = party.reduce(function (s, p) { return s + (p.lvl || 1); }, 0) / party.length;
-    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0)));
+    var L = Math.max(0, Math.min(7, Math.ceil(avg / 2) + (o.diff || 0) + (party.length === 1 ? 1 : 0) + (sc.ladj || 0)));   // ladj: per-scenario tuning (stats.js)
     var G = { v: 1, sc: scId, np: np, nh: party.length, L: L, rs: (o.seed || 1) | 0, round: 0, phase: 'select', figs: [], md: {}, el: {}, ev: [], log: [], uid: 1, order: [], ti: 0, ask: null, act: null, done: null, sel: {}, mamd: null, hexes: 0, tut: !!o.tut };
     EL.forEach(function (e) { G.el[e] = 0; });
     var m = parseMap(sc, np); G.hex = m.hex; G.place = m.place; G.starts = m.starts; G.rooms = m.rooms; G.rev = {};
@@ -237,6 +237,7 @@
     // place heroes on the first start hexes
     heroes(G).forEach(function (f, i) { f.pos = G.starts[i] || G.starts[0]; });
     var r0 = G.hex[G.starts[0]].room; reveal(G, r0);
+    if (sc.goal.t === 'survive' || sc.goal.t === 'protect') Object.keys(G.hex).forEach(function (k) { if (G.hex[k].t === 'door') { G.hex[k].open = true; G.hex[k].rooms.forEach(function (r) { reveal(G, r); }); } });   // hold-outs: the doors are already open
     G.ev = [];
     if (o.pickStart && G.starts.length > heroes(G).length) { heroes(G).forEach(function (f) { f.pos = null; }); G.round = 0; G.phase = 'start'; G.ask = { h: 'start', id: 'h0' }; return G; }
     beginSelect(G);
@@ -888,10 +889,26 @@
     var decks = [G.mamd].concat(heroes(G).map(function (f) { return f.amd; }));
     decks.forEach(function (dk) { if (dk.resh) { dk.draw = shuffle(G, dk.draw.concat(dk.disc)); dk.disc = []; dk.resh = false; } });
     if (D.SCEN[G.sc].goal.t === 'escort') allyWalk(G);
+    reinforce(G);
     ev(G, { e: 'endround', n: G.round });
     if (checkEnd(G, true)) return;
     G.srq = liveHeroes(G).filter(function (f) { return f.disc.length >= 2 && !f.lrest; }).map(function (f) { return f.id; });
     nextShortRest(G);
+  }
+  // scenario special rule for hold-out goals (survive / protect): from round 2 on, reinforcements arrive at the end of each round,
+  // each round one normal monster (two with 3+ heroes) of a type already in the scenario, on the free revealed hex farthest from the heroes
+  function reinforce(G) {
+    var gl = D.SCEN[G.sc].goal; if ((gl.t !== 'survive' && gl.t !== 'protect') || G.round < 2 || !gl.reinf) return;
+    var types = []; G.place.forEach(function (p) { if (p.L && p.L.m && types.indexOf(p.L.m) < 0) types.push(p.L.m); }); if (!types.length) return;
+    var hs = liveHeroes(G).filter(function (f) { return f.pos; }); if (!hs.length) return;
+    for (var n = 0; n < (gl.reinf || 1) * (G.np >= 3 ? 2 : 1); n++) {
+      var free = Object.keys(G.hex).filter(function (k) { var h = G.hex[k]; return seen(G, k) && h.t === 'f' && !figAt(G, k) && !h.ex; });
+      if (!free.length) return;
+      var md = function (k) { var d = Math.min.apply(null, hs.map(function (f) { return dist(k, f.pos); })); return d >= 3 ? d : 99; };   // 3 hexes from the nearest hero, else as close as allowed
+      free.sort(function (a, b) { return md(a) - md(b) || (a < b ? -1 : 1); });
+      var type = types[(G.round + n) % types.length]; spawn(G, { k: free[0], L: { m: type }, elite: false });
+      var f = G.figs[G.figs.length - 1]; f.summoned = 1; ev(G, { e: 'spawn', id: f.id, f: clone(f), reinf: 1 });
+    }
   }
   // escort: at the end of each round the ally walks (move 2, its own speed) toward the nearest free exit it can see; closed doors stop it
   function allyWalk(G) {
