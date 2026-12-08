@@ -1,5 +1,5 @@
 // Challenge bench: per chapter, a player bot vs the chapter's rival, stopped at the chapter's own turn limit.
-// Bots: random (uniform legal moves, every sub-choice too), click (random tap among the buttons simple play shows; the rest is what the
+// Bots: s_relic/s_walls/s_rally (competent leaning to one path), random (uniform legal moves, every sub-choice too), click (random tap among the buttons simple play shows; the rest is what the
 // page auto-plays), lit (always the lit / primary button, else what the page auto-plays), competent (AI 'normal'), expert (AI 'expert').
 //   node bench.js bot=random n=20 ids=all|c01,c05 lv=act|easy|normal|hard off=0 shard=0/1   -> JSON on stdout
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -19,8 +19,13 @@ const BOTS = {
   hard: G => AI.move(G, 'hard'),
   expert: G => AI.move(G, AI.expert ? 'expert' : 'hard'),
   click: G => { const d = uiDecide(G); if (d.opts && d.opts.length) return chooseOpt(pick(d.opts)); return d.auto || pick(validMoves(G)); },
+  // strategy bots (three-path chapters): the competent player leaning to one plan (same lean table as tools/arc-sim.js)
+  s_relic: G => lean(G, 'relic'), s_walls: G => lean(G, 'walls'), s_rally: G => lean(G, 'rally'),
   lit: G => { const d = uiDecide(G); if (d.opts && d.opts.length) return chooseOpt(d.opts[0]); return d.auto || pick(validMoves(G)); },
 };
+const LEAN = { D: { relic: { cmove: 3, chide: 2.5 }, walls: { attack: 1.5, lattack: 1.5, sortie: 1.5, amove: 1, lmove: 1, recruit: 1.5 }, rally: { dip: 4, csep: 2, charmove: 1 } },
+  G: { relic: { nzmove: 3 }, walls: { attack: 1.5, lattack: 1.5, sortie: 1.5, amove: 1, lmove: 1, recruit: 1.5 }, rally: { dip: 4, minion: 1.5 } } };
+function lean(G, k) { const s = G.scn.side; AI.bias = { [s]: LEAN[s][k] }; try { return AI.move(G, 'normal'); } finally { AI.bias = null; } }
 function lvFor(c, lv) { return !lv || lv === 'act' ? c.opponent.aiLevel : lv; }
 function play(c, g, bot, lv, capAdd) {
   const flags = {}; (c.ifs || []).forEach(f => { flags[f.f] = (g % 2) ? 'b' : 'a'; });

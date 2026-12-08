@@ -37,10 +37,12 @@ var CAMPX = (function () {
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + by;
-      case 'war': return 'Bring ' + list((g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; })) + ' to war' + by;
-      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + by;
+      case 'war': var nn = (g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; });
+        if (g.env) return 'Bring ' + nn.join(', then ') + ' to war with ' + g.env + ' envoy steps of your own' + by;   // envoy rule: in that order
+        return 'Bring ' + list(nn) + ' to war' + by;
+      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + (g.t ? ' with corruption at most ' + g.t : '') + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
-      case 'hold': return 'Hold ' + list(g.rids) + until;
+      case 'hold': return 'Hold ' + list(g.rids) + (g.gar ? ' and keep ' + g.gar + ' soldier' + (g.gar > 1 ? 's' : '') + (g.rids.length > 1 ? ' in each' : ' there') : '') + until;
       case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
     }
     return 'Win' + by;
@@ -54,15 +56,16 @@ var CAMPX = (function () {
       case 'vp': return vpOf(G, side) >= g.n;
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === side; }).length >= (g.n || g.rids.length);
       case 'clear': return !armyAt(G, g.rid, other(side));
-      case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; });
+      case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; }) && (!g.env || ((G.scn && G.scn.env) || 0) >= g.env);   // g.env (optional chapter rule): that many steps must be your own envoys / cards
       case 'kill': return deadComps(G) >= g.n;
-      case 'walk': return X.walked(G) >= g.n;
-      case 'hold': return g.rids.every(function (r) { return controller(G, r) === side; });
+      case 'walk': return X.walked(G) >= g.n && (!g.t || G.F.taint <= g.t);   // g.t (optional chapter rule): a safe walk, corruption at most t
+      case 'hold': return g.rids.every(function (r) { return controller(G, r) === side && (!g.gar || !G.scn || G.turn < G.scn.lim || X.gar(G, r, side) >= g.gar); });   // g.gar (optional chapter rule): that many of your soldiers in each place at the limit
       case 'safe': return G.F.taint < g.n && (!g.w || !G.scn || G.turn < G.scn.lim || X.walked(G) >= g.w);   // g.w (optional): the Relic must also walk w steps by the limit
     }
     return false;
   };
   // steps walked this chapter: the banked turns plus this turn's steps (so the goal chip moves the moment a walk succeeds)
+  X.gar = function (G, r, side) { return armyAt(G, r, side) ? units(G.A[r]) : 0; };
   X.walked = function (G) { var s = G.scn || {}; return (s.walk || 0) + (s.wt === G.turn ? 0 : (G.F.moved || 0)) + Math.max(0, G.F.road); };   // road steps count too
   X.limText = function (t, lim) { return String(t || '').replace(/turn \d+/g, 'turn ' + lim); };   // goal text always shows the chapter's real turn limit
   function end(G, side, why) { G.win = { side: side, why: why }; G.phase = 'over'; log(G, side, why === 'scn' ? 'Chapter goal met' : 'Chapter lost', 'win'); return true; }
@@ -192,6 +195,12 @@ var CAMPX = (function () {
   };
   return X;
 })();
+// chapter-only envoy count (goal.env): political steps the chapter's side made with its own dice or cards; steps forced by the rival's attacks do
+// not count. Base game untouched (no G.scn).
+// Ordered: only a step on the first listed nation not yet at war counts (raise them one after another, in the goal's order).
+CAMPX.envGoal = function (s) { var g = s.paths ? (s.paths.filter(function (p) { return p.goal.k === 'war' && p.goal.env; })[0] || {}).goal : s.goal; return g && g.k === 'war' && g.env ? g : null; };
+CAMPX.envNext = function (G, g) { return (g.nats || [g.nat]).filter(function (n) { return G.pol[n].s > 0; })[0] || null; };
+if (typeof polStep === 'function') (function () { var ps0 = polStep; polStep = function (G, n, k, why) { var b = G.pol[n].s, s = G.scn, g = s && CAMPX.envGoal(s), nx = g && CAMPX.envNext(G, g); ps0(G, n, k, why); if (g && n === nx && b > G.pol[n].s && (why === 'dip' || why === 'card')) s.env = (s.env || 0) + b - G.pol[n].s; }; })();
 function campCheck(G) { return CAMPX.check(G); }
 if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
 

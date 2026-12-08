@@ -87,6 +87,8 @@
           if (m.basic) v -= 0.3;
           // prefer moving before attacking when nothing is in reach
           if (A.h === 'first' && /^m|^j/.test(text) && nearestFoeDist(G, f) > 1) v += 0.6;
+          // an attack that leads the half is wasted if nobody can be hit from here: move first instead
+          var lead = E.parse(text)[0]; if (lead && lead.t === 'atk' && !lead.aoe && !lead.all && !E.attackTargets(G, f, lead).length) v -= A.h === 'first' ? 6 : 2;
           if (v > bv2) { bv2 = v; best2 = m; }
         });
         return best2;
@@ -102,7 +104,7 @@
           if (sc.goal.t === 'escape' || sc.goal.t === 'reach') { var gd = GF[k] != null ? GF[k] : 99; if (gd < 99) s -= gd * 6; if (G.hex[k].ex) s += 60; }
           if (sc.goal.t === 'loot' && G.hex[k].tr) s += 80;
           if (sc.goal.t === 'escort' && G.hex[k].ex) s -= 40;   // keep the exits free for the ally
-          if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
+          if (sc.goal.t === 'survive' && fs.length && d < 99) s += Math.min(d, 5) * 5 - (atk && d <= range ? 0 : 0); else if (fs.length && d < 99) s -= d * 3; else { var gdd = GF[k] != null ? GF[k] : 99; s -= gdd * 4; }
           if (G.hex[k].coin) s += 2;
           if (G.hex[k].t === 'trap') s -= 25; if (G.hex[k].t === 'haz') s -= 8;
           if (f.hp <= 3 && fs.length && d <= 1) s -= 10;
