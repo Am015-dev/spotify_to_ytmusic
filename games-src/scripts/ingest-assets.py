@@ -122,6 +122,9 @@ def fit_save(im, it, target, dest, check, transparent):
             sc = min(tw / im.width, th / im.height, 1.0); iw, ih = max(1, round(im.width * sc)), max(1, round(im.height * sc))
             canvas = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); canvas.paste(im.resize((iw, ih), Image.LANCZOS), ((tw - iw) // 2, (th - ih) // 2)); im = canvas
         else:
+            if im.mode == 'RGBA' and has_alpha(im):   # a full-picture slot delivered with transparent padding: crop to the painted part first
+                bb = im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
+                if bb: im = im.crop(bb)
             r, tr = im.width / im.height, tw / th
             if abs(r / tr - 1) > 0.01:
                 if r > tr: nw = round(im.height * tr); x = (im.width - nw) // 2; im = im.crop((x, 0, x + nw, im.height))
