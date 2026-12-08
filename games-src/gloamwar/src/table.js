@@ -115,7 +115,11 @@ tokenSvg = function (G, rid, side, a, garrison) {
   var s = '<g class="tok tbf' + (garrison ? ' gar' : '') + '" data-tap="t:' + rid + (garrison ? ':in' : '') + '" data-rid="' + rid + '" data-n="' + P.n + '" data-u="' + P.u + '" data-l="' + P.l + '" data-side="' + side + '" id="tok-' + rid + (garrison ? '-in' : '') + '-' + side + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
     '<circle class="hit" cy="-18" r="64"/><g class="ts"><ellipse class="tokring" cy="5" rx="42" ry="17" opacity="0"/><g class="figs">' + TB.formation(side, P, seed, garrison) + '</g>';
   if (garrison) s += '<path class="gwall" d="M-24,6 v-8 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h5 v3 h5 v-3 h3 v8z" fill="#cfc2a4"' + tbS(1.4) + '/>';
-  if (more > 0) s += '<g class="more" transform="translate(36,10)"><g class="tg"><rect x="-15" y="-12" width="30" height="22" rx="11" fill="' + TBK + '" stroke="' + SIDECOL[side] + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="17" fill="#fff"' + NUMF + '>+' + more + '</text></g></g>';
+  if (more > 0) {   // CAMERA-CHECK: a bigger army reads as more figures (a back rank of smaller ones), never a "+N" number badge
+    var f0 = P.show[P.show.length - 1] || P.show[0], k = Math.min(6, more), bk = '';
+    for (var mi = 0; mi < k; mi++) bk += '<g class="fig f-reg" transform="translate(' + (-25 + mi * 10 + (mi % 2) * 2) + ',' + (-16 - (mi % 2) * 4) + ') scale(.58)"><ellipse rx="11" ry="4.2" fill="' + SIDECOL[side] + '" stroke="' + TBK + '" stroke-width="1.2"/><g class="up"><use href="#fg-' + (f0 ? f0.t : 'foot') + '" style="color:' + (f0 ? f0.c : SIDECOL[side]) + '"/></g></g>';
+    s = s.replace('<g class="figs">', '<g class="figs"><g class="back" aria-hidden="true">' + bk + '</g>');
+  }
   s += '<g class="cnt" transform="translate(-34,-48)"><g class="tg"><rect x="-14" y="-13" width="28" height="24" rx="6" fill="#f2c230" stroke="' + TBK + '" stroke-width="2"/><text y="5" text-anchor="middle" font-size="18" fill="' + TBK + '"' + NUMF + '>' + P.n + '</text></g></g>';
   return s + '</g></g>';
 };
@@ -323,7 +327,7 @@ if (window.SIMPLE && SIMPLE.hero) {
   var _tbHero = SIMPLE.hero;
   SIMPLE.hero = function () {
     var h = _tbHero.apply(this, arguments), tn = G.F.taint, f = Math.min(1, tn / TAINT_MAX);
-    var vial = '<div class="smet tbvial" role="img" aria-label="Danger ' + tn + ' of ' + TAINT_MAX + '"><svg viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tbliq" x1="0" x2="1"><stop offset="0" stop-color="#3b0f3f"/><stop offset="1" stop-color="#8a1c3c"/></linearGradient></defs>' +
+    var vial = '<div class="smet tbvial" role="img" aria-label="Corruption ' + tn + ' of ' + TAINT_MAX + '"><svg viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tbliq" x1="0" x2="1"><stop offset="0" stop-color="#3b0f3f"/><stop offset="1" stop-color="#8a1c3c"/></linearGradient></defs>' +
       '<rect x="4" y="5" width="112" height="16" rx="8" fill="#120d0b" stroke="#c9b48a" stroke-width="2"/><rect x="6" y="7" width="' + (108 * f).toFixed(1) + '" height="12" rx="6" fill="url(#tbliq)"/>' +
       (function () { var t = ''; for (var i = 1; i < TAINT_MAX; i++) t += '<path d="M' + (6 + 108 * i / TAINT_MAX).toFixed(1) + ',8 v' + (i % 4 ? 3 : 6) + '" stroke="#c9b48a" stroke-width="1" opacity=".55"/>'; return t; })() +
       '<rect x="10" y="8" width="96" height="3" rx="1.5" fill="#fff" opacity=".18"/></svg></div>';
@@ -388,10 +392,10 @@ TB.goalInfo = function (G) {
     case 'war': (g.nats || [g.nat]).forEach(function (n) { var s = G.pol[n].s, t = TB.p0[n] = Math.max(TB.p0[n] || 0, s, 1), c = TB.cap(n); out.parts.push(NATIONS[n].short + ' ' + (t - s) + '/' + t); if (c) out.marks.push({ rid: c, nat: n, done: t - s, tot: t, ok: s === 0 }); }); break;
     case 'take': case 'hold': i = 0; g.rids.forEach(function (r) { var ok = controller(G, r) === me; if (ok) i++; out.marks.push({ rid: r, ok: ok }); }); out.parts.push((g.k === 'take' ? 'Taken ' : 'Held ') + i + '/' + (g.n || g.rids.length)); break;
     case 'clear': i = !armyAt(G, g.rid, other(me)); out.marks.push({ rid: g.rid, ok: i }); out.parts.push(i ? 'Army gone' : 'Army still there'); break;
-    case 'walk': out.parts.push('Steps ' + Math.min(g.n, (G.scn.walk || 0)) + '/' + g.n); break;
+    case 'walk': out.parts.push('Steps ' + Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)) + '/' + g.n); break;   // same count as the win test (campaign.js X.walked)
     case 'road': out.parts.push(G.F.road < 0 ? 'Not on the road yet' : g.n > 0 ? 'Road step ' + G.F.road + '/' + g.n : 'On the road'); break;
-    case 'taint': out.parts.push('Danger ' + G.F.taint + '/' + g.n); break;
-    case 'safe': out.parts.push('Danger ' + G.F.taint + ', lose at ' + g.n); break;
+    case 'taint': out.parts.push('Corruption ' + G.F.taint + '/' + g.n); break;
+    case 'safe': out.parts.push('Corruption ' + G.F.taint + ', lose at ' + g.n); break;
     case 'vp': out.parts.push('Points ' + vpOf(G, me) + '/' + g.n); break;
     case 'kill': out.parts.push('Struck down ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n); break;
   }
@@ -511,7 +515,7 @@ MV.setTarget = function () { _tbSetT.apply(this, arguments); try { TB.clips(); }
 // the pace waits for a running moment: the rival's next move, and the auto Continue of a rival beat
 if (window.aiStep) { var _tbAi = aiStep; aiStep = function () { var w = TB.busy(); if (w > 0 && !UI.fast) { later(aiStep, w); return; } return _tbAi.apply(this, arguments); }; }
 if (window.PACE && PACE.go) { var _tbGo = PACE.go; PACE.go = function (skip) { var w = TB.busy(); if (w > 0 && !skip && window.SIMPLE && SIMPLE.pending === 'beat') { clearTimeout(PACE.gt); PACE.gt = setTimeout(PACE.go, w); return; } return _tbGo.apply(this, arguments); }; }
-// the goal chip: the chapter goal with its progress ('To war: Riverfolk 1/3 · Stonehold Dwarves 0/3')
+// the goal chip: the chapter goal with its progress ('To war: Anatol 1/3 · Chaldon Smiths 0/3')
 if (window.SIMPLE && SIMPLE.hero) {
   var _tbHero2 = SIMPLE.hero;
   SIMPLE.hero = function () {

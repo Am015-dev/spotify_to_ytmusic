@@ -808,3 +808,36 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
   #tray.hand3 .fan{margin:0 -6px;padding:8px 0 4px 6px!important;gap:6px;scroll-snap-type:x mandatory;scroll-padding:0 0 0 6px}
   #tray.hand3 .fan .cd.wc,#tray.hand3 .fan .cd.wc.sel{--cw:calc(100vw / 3 - 6px);flex:0 0 var(--cw)!important;width:var(--cw);scroll-snap-align:start}
 }
+/* printed area shape on a card row */
+.ar svg.aoe{height:1.7em;width:auto;margin-left:.3em;vertical-align:middle;flex:none}
+/* attack modifier decks on the desk: face-down pile with count, last drawn card face up */
+.amdrow{display:flex;flex-direction:column;gap:4px;background:rgba(18,12,10,.9);border:2px solid #4a3424;border-radius:12px;padding:6px}
+.amdrow .dh{margin:0 0 2px}
+.amd{display:grid;grid-template-columns:1fr 34px 64px 14px;align-items:center;gap:6px;padding:2px 4px;border-radius:8px}
+.amd.on{background:rgba(255,217,138,.14);box-shadow:inset 0 0 0 1px #ffd98a}
+.amn{font:700 14px/1.1 var(--tx);color:#efe3c8;overflow-wrap:anywhere}
+.amb{height:44px;border-radius:5px;background:repeating-linear-gradient(45deg,#5a3a22 0 4px,#3a2414 4px 8px);border:2px solid #c9a46a;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 #2a1a10,4px 4px 0 #1a100a}
+.amb b{font:700 14px/1 var(--px);color:#ffe9b8;text-shadow:0 1px 0 #000}
+.amf{height:44px;border-radius:5px;background:linear-gradient(#f4e8cc,#e0c99c);border:2px solid #2a1d12;color:#2a1a10;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.amf.fresh{animation:amflip .35s ease-out}
+.amf b{font:700 17px/1 var(--px)}.amf small{font:700 11px/1.05 var(--tx);text-align:center}
+.amf.crit{background:linear-gradient(#ffe38a,#e8b33c)}.amf.miss{background:linear-gradient(#5a5048,#3a322c);color:#f0e4d0}
+.amf.bless{background:linear-gradient(#fff6d0,#f0d77a);box-shadow:0 0 6px #ffe48a}.amf.curse{background:linear-gradient(#4a2a4a,#2a142a);color:#f0d0f0}
+.amf.empty{background:rgba(255,255,255,.04);border-style:dashed;border-color:#6b4c30;animation:none}
+.amr{color:#ffd98a;font:700 14px/1 var(--px)}
+@keyframes amflip{from{transform:rotateY(90deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.amf{animation:none}}
+/* full rulebook chapters in the Rules window */
+.wdrb details.rbs{border-top:1px solid rgba(201,164,106,.35);padding:4px 0}
+.wdrb summary{cursor:pointer;font:700 16px/1.3 var(--tx);color:#ffd98a;min-height:44px;display:flex;align-items:center;gap:8px}
+.wdrb summary small{font:700 12px/1 var(--px);color:#cdb58e}
+.wdrb ol{margin:4px 0 8px 1.2em;padding:0;font:400 15px/1.4 var(--tx)}.wdrb li{margin:3px 0}.wdrb li.adv{opacity:.85}
+.wdrb li em{font:700 11px/1 var(--px);color:#cdb58e;font-style:normal;margin-left:4px}
+/* phone: the top bar keeps room for every button: only charged elements show there (all six stay on the Table window) */
+@media (max-width:700px){#els .el.s0{display:none}#els{flex:none;max-width:96px;overflow:hidden}
+  #toast{bottom:auto;top:96px;max-width:calc(100vw - 32px);text-align:center}}
+/* first-use keyword tips never swallow a tap meant for the card under them */
+.kwtip{pointer-events:none}.kwtip button,.kwtip a{pointer-events:auto}
+#tray.hand3 .planrow #lrbtn{min-height:52px;flex:0 0 auto;padding:0 12px;margin-left:auto}
+#tray.hand3 .planrow #lrbtn+#readybtn{margin-left:6px}
+@media (max-width:700px){#tray.hand3 .planrow #lrbtn{padding:0 8px;min-width:0}#tray.hand3 .planrow:has(#lrbtn) #readybtn{min-width:64px;padding:0 10px}}

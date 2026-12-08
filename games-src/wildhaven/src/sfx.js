@@ -5,6 +5,10 @@ var WHSFX = (function () {
   var KEY = 'wh-mute', ctx = null, master = null, failed = false;
   var SOUNDS = {
     tap:    [[660, 0.05, 'sine', 0, 0.12]],
+    clack:  [[2400, 0.025, 'square', 0, 0.04], [1700, 0.04, 'triangle', 0.015, 0.09]],
+    slide:  [[340, 0.07, 'sine', 0, 0.05], [290, 0.09, 'sine', 0.03, 0.05], [250, 0.08, 'sine', 0.07, 0.03]],
+    knock:  [[150, 0.07, 'sine', 0, 0.28], [105, 0.09, 'sine', 0.02, 0.22]],
+    chirp:  [[1850, 0.05, 'sine', 0, 0.07], [2500, 0.05, 'sine', 0.06, 0.07], [2100, 0.04, 'sine', 0.12, 0.05]],
     select: [[520, 0.06, 'triangle', 0, 0.14], [780, 0.05, 'triangle', 0.04, 0.10]],
     place:  [[330, 0.09, 'triangle', 0, 0.16], [495, 0.08, 'triangle', 0.05, 0.10]],
     build:  [[220, 0.12, 'square', 0, 0.07], [330, 0.12, 'square', 0.08, 0.07], [440, 0.14, 'square', 0.16, 0.07]],

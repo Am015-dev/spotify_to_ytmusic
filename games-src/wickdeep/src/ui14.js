@@ -107,11 +107,32 @@
     var eb = document.createElement('div'); eb.className = 'elboard'; eb.setAttribute('aria-label', 'Elements');
     eb.innerHTML = E.EL.map(function (e) { var s = G.el[e]; return '<span class="eb s' + s + '" style="--ec:' + ELC[e] + '" title="' + D.EL_NAME[e] + ': ' + (s === 2 ? 'strong, can be used now' : s === 1 ? 'waning, can still be used, gone at round end' : 'inert. Cards with this element infuse it') + '">' + artImg('el', e) + '<i>' + (s === 2 ? 'Strong' : s === 1 ? 'Waning' : D.EL_NAME[e]) + '</i></span>'; }).join('');
     R.appendChild(eb);
+    // attack modifier decks as physical decks: face-down pile (cards left) + the last card drawn face up
+    R.appendChild(amdRow());
     // monster stat cards
     var ts = monTypesOnBoard();
     if (ts.length) { var h2 = document.createElement('h3'); h2.className = 'dh'; h2.textContent = 'Monsters'; R.appendChild(h2); }
     ts.forEach(function (t) { R.appendChild(monCard(t, G.figs.filter(function (f) { return f.type === t && (f.kind === 'mon' || f.kind === 'boss') && f.hp > 0 && f.pos && E.seen(G, f.pos); }).sort(function (a, b) { return (a.num || 0) - (b.num || 0); }))); });
     if (!ts.length) { var p = document.createElement('p'); p.className = 'dnote'; p.textContent = 'No monsters in sight. Open a door to reveal the next room.'; R.appendChild(p); }
+  }
+  var AMK = {};
+  function amdFace(c) {
+    if (!c) return '<span class="amf empty" aria-label="no card drawn yet"></span>';
+    var v = c.v === 'x2' ? '\u00d72' : c.v === 'null' ? 'MISS' : (c.v >= 0 ? '+' : '\u2212') + Math.abs(c.v);
+    var x = (c.roll ? ' \u21bb' : '') + (c.c ? ' ' + (D.COND_NAME[c.c] || c.c) : '') + (c.e ? ' ' + D.EL_NAME[c.e] : '') + (c.heal ? ' heal ' + c.heal : '');
+    return '<span class="amf' + (c.bless ? ' bless' : c.curse ? ' curse' : c.v === 'x2' ? ' crit' : c.v === 'null' ? ' miss' : '') + '"><b>' + v + '</b>' + (x ? '<small>' + esc(x.trim()) + '</small>' : '') + '</span>';
+  }
+  function amdRow() {
+    var w = document.createElement('div'); w.className = 'amdrow'; w.setAttribute('aria-label', 'Attack modifier decks');
+    var cur = G.act && G.act.id ? E.fig(G, G.act.id) : null, decks = [];
+    E.heroes(G).forEach(function (f) { if (!f.exh) decks.push({ n: D.HERO[f.cls].n, d: f.amd, on: cur === f }); });
+    decks.push({ n: 'Monsters', d: G.mamd, on: !cur });
+    w.innerHTML = '<h3 class="dh">Modifier decks</h3>' + decks.map(function (x) {
+      var last = x.d.last || x.d.disc[x.d.disc.length - 1], key = x.d.draw.length + ':' + x.d.disc.length;
+      return '<div class="amd' + (x.on ? ' on' : '') + '" title="' + esc(x.n) + ': ' + x.d.draw.length + ' cards left, ' + x.d.disc.length + ' drawn' + (x.d.resh ? '; reshuffles at the end of the round' : '') + '">' +
+        '<span class="amn">' + esc(x.n) + '</span><span class="amb"><b>' + x.d.draw.length + '</b></span>' + amdFace(last).replace('class="amf', 'class="amf' + (AMK[x.n] != null && AMK[x.n] !== key ? ' fresh' : '')) + ((AMK[x.n] = key), '') + (x.d.resh ? '<span class="amr" aria-label="reshuffles">\u21ba</span>' : '') + '</div>';
+    }).join('');
+    return w;
   }
   function monTypesOnBoard() {
     var t = [];

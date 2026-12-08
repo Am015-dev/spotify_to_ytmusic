@@ -18,10 +18,11 @@ var WHW = (function () {
       'When the game ends, the highest score wins.'
     ] },
     { h: 'Your turn', p: [
-      'Pick one of your five action cards. Its slot number is its strength: slot 3 means strength 3. The card then moves to slot 1, and the others slide up and get stronger.',
-      'Use one of your five action cards. Its strength is its slot number. Each X-token you spend adds +1 strength. Hold at most 5 X-tokens.',
+      'Stronger card = bigger slot. Pick one of your five action cards: its slot number (the big badge) is its strength, so slot 3 means strength 3. The card then moves to slot 1, and the others slide up and get stronger.',
+      'The turn mat beside your board shows where you are in the turn: Pick an action card, Do it, the rival\'s turn, and Closing time (the break). Its caption says what to do next or what just happened. A gold ring marks everything that just changed; hold Undo to replay the last move slowly.',
+      'Each X-token you spend adds +1 strength to the card you play. Hold at most 5 X-tokens.',
       'After you use a card it moves to slot 1. An upgraded card works on its side II from your next use.',
-      'Or spend an X-token to take one X-token, move any card to slot 1, and end your turn. You may not pass.'
+      'Instead of an action you may take 1 X-token (only while you hold fewer than 5): the card you picked moves to slot 1 and your turn ends. You may not pass.', 'X-tokens never raise Animals or Cards above strength 5.'
     ], table: {
       head: ['Strength', 'Cards side I draw / drop', 'Cards side II draw / drop', 'Animals side I', 'Animals side II'],
       rows: [
@@ -201,6 +202,12 @@ var WHW = (function () {
   }
 
   // ------------------------------------------------------------------ menu (GX.settings)
+  function tableRows(S) {   // tabletop: everything that is not on the table lives in a window from here
+    if (!(window.WHT && WHT.on())) return;
+    var b = function (lab, fn) { var x = el('button', 'gx-sb', lab); x.type = 'button'; x.onclick = function () { closeAll(); setTimeout(function () { try { fn(); } catch (e) { } }, 60); }; return x; };
+    S.appendChild(GX.row('Windows', [b('Scores', function () { WHP.sheetWin(); }), b('Scenario card', function () { WHT.scnWin(); }), b('Game log', function () { WHT.logWin(); }), b('Words', function () { var g = document.querySelector('#glossbtn'); if (g) g.click(); })]));
+    if (window.WHJ && WHJ.open) S.appendChild(GX.row('Journey', [b('Journey map', function () { WHJ.open(); })]));
+  }
   function menuOpts() {
     return {
       id: 'setd', title: 'Menu',
@@ -212,6 +219,7 @@ var WHW = (function () {
         var ls = el('button', 'gx-sb', 'Lessons'); ls.type = 'button';
         ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
         S.appendChild(GX.row('Game', [nw, ls, tt]));
+        tableRows(S);
       },
       sound: function (S) {
         var on = !(window.WHSFX && WHSFX.muted && WHSFX.muted());
@@ -219,6 +227,7 @@ var WHW = (function () {
       },
       speed: function (S) {
         var cur = speedGet();
+        if (window.WHT && WHT.on()) { S.appendChild(GX.row('Speed', GX.seg([['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur === 'tap' ? 'normal' : cur, function (v) { speedSet(v); }, 'Rival move speed'), 'How fast the rival moves its pieces')); return; }
         S.appendChild(GX.row('Opponent turns', GX.seg([['tap', 'Tap'], ['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']], cur, function (v) { speedSet(v); }, 'Opponent turn speed'),
           'Tap to continue waits for you after each rival move'));
       },
@@ -226,6 +235,14 @@ var WHW = (function () {
     };
   }
 
+  // open the Rules book at the section whose heading starts with name (the sentence line and refusals point here)
+  function page(name) {
+    try { GX.show('rulesd'); } catch (e) { return; }
+    var hs = [].slice.call(document.querySelectorAll('.wh-rules .wh-rh')), n = String(name || '').toLowerCase();
+    var h = hs.filter(function (x) { return x.textContent.toLowerCase().indexOf(n) === 0; })[0] || hs[0];
+    hs.forEach(function (x) { x.classList.toggle('wh-rhon', x === h); });
+    if (h) try { h.scrollIntoView({ block: 'start' }); } catch (e) { }
+  }
   // ------------------------------------------------------------------ boot
   var done = false;
   function init() {
@@ -238,5 +255,5 @@ var WHW = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
   else setTimeout(init, 0);
 
-  return { init: init, rules: rulesBody, gloss: glossBody, entries: entries, define: define, speed: speedGet, setSpeed: speedSet };
+  return { init: init, page: page, RULES: RULES, rules: rulesBody, gloss: glossBody, entries: entries, define: define, speed: speedGet, setSpeed: speedSet };
 })();

@@ -1,0 +1,1 @@
+gw-die:  small 12px "Ambush at the Ford" | small 12px "An Empire army attacks n"

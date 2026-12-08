@@ -95,7 +95,7 @@
   {
    "id": "headstart",
    "where": "setup",
-   "how": "the rival starts with extra money and appeal"
+   "how": "boss game: a full game against your sharpest rival so far"
   },
   {
    "id": "promised",
@@ -142,7 +142,7 @@
   {
    "id": "cards",
    "label": "Cards",
-   "at": "s04"
+   "at": "s01"
   },
   {
    "id": "assoc",
@@ -545,7 +545,8 @@
    "boss": false,
    "feat": [
     "animals",
-    "build"
+    "build",
+    "cards"
    ],
    "intro": [
     {
@@ -582,40 +583,45 @@
      "sponsors",
      "build",
      "animals"
-    ]
-   },
-   "ifs": [],
-   "twist": null,
-   "goal": {
-    "type": "custom",
-    "text": "Build 7 buildings and welcome 1 animal within 10 rounds",
-    "tpl": "Build {n} buildings and welcome 1 animal within 10 rounds",
-    "tests": [
+    ],
+    "hand": [
      {
-      "m": "builds",
-      "op": ">=",
-      "v": 7
-     },
-     {
-      "m": "animals",
-      "op": ">=",
-      "v": 1
+      "n": 2,
+      "maxCost": 8,
+      "maxSize": 2
      }
     ],
-    "lim": 10,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 3,
-     "hi": 7
-    }
+    "cover": 6
+   },
+   "ifs": [],
+   "twist": {
+    "id": "promised",
+    "text": "Two small animals wait in your opening cards."
+   },
+   "goal": {
+    "type": "custom",
+    "text": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
+    "tests": [
+     {
+      "m": "occ",
+      "op": ">=",
+      "v": 2,
+      "label": "homes with animals"
+     },
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 9
+     }
+    ],
+    "lim": 10
    },
    "hints": true,
    "stars": [
     {
-     "text": "Build 7 buildings and welcome 1 animal",
-     "want": "Build 7 buildings and welcome 1 animal within 10 rounds",
-     "how": "Build 7 buildings and welcome 1 animal within 10 rounds",
+     "text": "Fill 2 enclosures and reach 9 appeal",
+     "want": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
+     "how": "Fill 2 enclosures and reach 9 appeal within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -623,34 +629,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 8 rounds or fewer",
      "want": "Finish in 8 rounds or fewer",
      "how": "Finish in 8 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 8
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 8 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ money",
-     "want": "Finish with 23+ money",
-     "how": "Finish with 23+ money",
+     "text": "House 2 different kinds",
+     "want": "House 2 different kinds",
+     "how": "House 2 different kinds",
      "test": {
-      "m": "money",
+      "m": "kinds",
       "op": ">=",
-      "v": 23
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 23+ money"
+      "v": 2
+     }
     }
    ],
    "easier": {
@@ -663,13 +659,7 @@
     "text": "The rival plays gently, you start with a small head start and get 4 more rounds.",
     "maxStars": 2
    },
-   "unlock": [
-    {
-     "type": "feature",
-     "id": "animals+build",
-     "text": "New: Animals and Build"
-    }
-   ],
+   "unlock": [],
    "bal": {
     "n": 14,
     "p": 0.5,
@@ -684,7 +674,30 @@
     "tries": 1.71,
     "minutes": 15.2
    },
-   "s3metric": "money"
+   "s3metric": "money",
+   "event": {
+    "round": 3,
+    "who": "guide",
+    "title": "The inspector visits",
+    "text": "The town inspector wants a tour before opening day.",
+    "opts": [
+     {
+      "label": "Give a grand tour",
+      "sub": "+2 appeal, -4 money",
+      "eff": {
+       "appeal": 2,
+       "money": -4
+      }
+     },
+     {
+      "label": "Send her the paperwork",
+      "sub": "+3 money",
+      "eff": {
+       "money": 3
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s02",
@@ -741,7 +754,8 @@
       "maxCost": 6,
       "maxSize": 2
      }
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": {
@@ -750,8 +764,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Welcome 3 animals and reach 11 appeal within 10 rounds",
-    "tpl": "Welcome 3 animals and reach {n} appeal within 10 rounds",
+    "text": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
     "tests": [
      {
       "m": "animals",
@@ -759,25 +772,25 @@
       "v": 3
      },
      {
+      "m": "kinds",
+      "op": ">=",
+      "v": 2,
+      "label": "different kinds"
+     },
+     {
       "m": "appeal",
       "op": ">=",
       "v": 11
      }
     ],
-    "lim": 10,
-    "tune": {
-     "kind": "n",
-     "i": 1,
-     "lo": 1,
-     "hi": 30
-    }
+    "lim": 10
    },
    "hints": true,
    "stars": [
     {
-     "text": "Welcome 3 animals and reach 11 appeal",
-     "want": "Welcome 3 animals and reach 11 appeal within 10 rounds",
-     "how": "Welcome 3 animals and reach 11 appeal within 10 rounds",
+     "text": "Welcome 3 animals of 2 kinds and reach 11 appeal",
+     "want": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
+     "how": "Welcome 3 animals of 2 kinds and reach 11 appeal within 10 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -785,34 +798,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
-     "want": "Finish in 6 rounds or fewer",
-     "how": "Finish in 6 rounds or fewer",
+     "text": "Finish in 7 rounds or fewer",
+     "want": "Finish in 7 rounds or fewer",
+     "how": "Finish in 7 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
-      "v": 6
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 6 rounds or fewer"
+      "v": 7
+     }
     },
     {
-     "tpl": "Finish with {v}+ appeal",
-     "want": "Finish with 11+ appeal",
-     "how": "Finish with 11+ appeal",
+     "text": "Finish with 13+ appeal",
+     "want": "Finish with 13+ appeal",
+     "how": "Finish with 13+ appeal",
      "test": {
       "m": "appeal",
       "op": ">=",
-      "v": 11
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 11+ appeal"
+      "v": 13
+     }
     }
    ],
    "easier": {
@@ -840,12 +843,34 @@
     "tries": 1.71,
     "minutes": 12
    },
-   "s3metric": "appeal"
+   "s3metric": "appeal",
+   "event": {
+    "round": 4,
+    "who": "pip",
+    "title": "Storm in the night",
+    "text": "A storm knocked over fence posts. Visitors can see the mess.",
+    "opts": [
+     {
+      "label": "Repair it now",
+      "sub": "-5 money",
+      "eff": {
+       "money": -5
+      }
+     },
+     {
+      "label": "Leave it for later",
+      "sub": "-2 appeal",
+      "eff": {
+       "appeal": -2
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s03",
    "act": 1,
-   "title": "Opening Week",
+   "title": "First Crowds",
    "boss": false,
    "feat": null,
    "intro": [
@@ -894,35 +919,35 @@
       "maxCost": 7,
       "maxSize": 3
      }
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 11 appeal within 12 rounds",
-    "tpl": "Reach {n} appeal within 12 rounds",
+    "text": "Reach 11 appeal with animals from 2 continents within 15 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
       "v": 11
+     },
+     {
+      "m": "conts",
+      "op": ">=",
+      "v": 2,
+      "label": "continents"
      }
     ],
-    "lim": 12,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 3,
-     "hi": 25
-    }
+    "lim": 15
    },
    "hints": true,
    "stars": [
     {
-     "text": "Reach 11 appeal",
-     "want": "Reach 11 appeal within 12 rounds",
-     "how": "Reach 11 appeal within 12 rounds",
+     "text": "Reach 11 appeal with animals from 2 continents",
+     "want": "Reach 11 appeal with animals from 2 continents within 15 rounds",
+     "how": "Reach 11 appeal with animals from 2 continents within 15 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -930,34 +955,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
-     "want": "Finish in 11 rounds or fewer",
-     "how": "Finish in 11 rounds or fewer",
+     "text": "Finish in 10 rounds or fewer",
+     "want": "Finish in 10 rounds or fewer",
+     "how": "Finish in 10 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
-      "v": 11
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 11 rounds or fewer"
+      "v": 10
+     }
     },
     {
-     "tpl": "House {v}+ animals",
-     "want": "House 2+ animals",
-     "how": "House 2+ animals",
+     "text": "House 3+ animals",
+     "want": "House 3+ animals",
+     "how": "House 3+ animals",
      "test": {
       "m": "animals",
       "op": ">=",
-      "v": 2
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "House 2+ animals"
+      "v": 3
+     }
     }
    ],
    "easier": {
@@ -985,14 +1000,35 @@
     "tries": 1.57,
     "minutes": 14.3
    },
-   "s3metric": "animals"
+   "s3metric": "animals",
+   "event": {
+    "round": 4,
+    "who": "guide",
+    "title": "A donor calls",
+    "text": "A retired sailor loved your opening. He offers a gift: which one?",
+    "opts": [
+     {
+      "label": "A cheque",
+      "sub": "+6 money",
+      "eff": {
+       "money": 6
+      }
+     },
+     {
+      "label": "A newspaper story",
+      "sub": "+2 appeal",
+      "eff": {
+       "appeal": 2
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s04",
    "act": 1,
    "title": "Cards in the Mail",
    "boss": false,
-   "feat": "cards",
    "intro": [
     {
      "who": "guide",
@@ -1032,35 +1068,34 @@
      "animals",
      "build",
      "cards"
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Welcome 2 animals within 14 rounds",
-    "tpl": "Welcome {n} animals within 14 rounds",
+    "text": "Welcome 2 animals and reach 8 appeal within 14 rounds",
     "tests": [
      {
       "m": "animals",
       "op": ">=",
       "v": 2
+     },
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 8
      }
     ],
-    "lim": 14,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 2,
-     "hi": 8
-    }
+    "lim": 14
    },
    "hints": true,
    "stars": [
     {
-     "text": "Welcome 2 animals",
-     "want": "Welcome 2 animals within 14 rounds",
-     "how": "Welcome 2 animals within 14 rounds",
+     "text": "Welcome 2 animals and reach 8 appeal",
+     "want": "Welcome 2 animals and reach 8 appeal within 14 rounds",
+     "how": "Welcome 2 animals and reach 8 appeal within 14 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1068,34 +1103,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 10 rounds or fewer",
      "want": "Finish in 10 rounds or fewer",
      "how": "Finish in 10 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 10
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 10 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ money",
+     "text": "Finish with 9+ money",
      "want": "Finish with 9+ money",
      "how": "Finish with 9+ money",
      "test": {
       "m": "money",
       "op": ">=",
       "v": 9
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 9+ money"
+     }
     }
    ],
    "easier": {
@@ -1129,7 +1154,32 @@
     "tries": 1.93,
     "minutes": 21.4
    },
-   "s3metric": "money"
+   "s3metric": "money",
+   "event": {
+    "round": 4,
+    "who": "rival",
+    "title": "Juniper wants your card",
+    "text": "Juniper is bidding on the best animal in the display.",
+    "opts": [
+     {
+      "label": "Outbid her",
+      "sub": "-4 money, the best display animal joins your hand",
+      "eff": {
+       "money": -4,
+       "snap": true
+      }
+     },
+     {
+      "label": "Let her have it",
+      "sub": "Juniper +2 appeal",
+      "eff": {
+       "rival": {
+        "appeal": 2
+       }
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s05",
@@ -1179,7 +1229,8 @@
     ],
     "pre": [
      "enc3"
-    ]
+    ],
+    "cover": 6
    },
    "ifs": [],
    "twist": {
@@ -1188,29 +1239,28 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Fill 2 enclosures with animals within 16 rounds",
-    "tpl": "Fill {n} enclosures with animals within 16 rounds",
+    "text": "Fill 2 enclosures and reach 14 appeal within 16 rounds",
     "tests": [
      {
       "m": "occ",
       "op": ">=",
-      "v": 2
+      "v": 2,
+      "label": "homes with animals"
+     },
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 14
      }
     ],
-    "lim": 16,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 2,
-     "hi": 8
-    }
+    "lim": 16
    },
    "hints": true,
    "stars": [
     {
-     "text": "Fill 2 enclosures with animals",
-     "want": "Fill 2 enclosures with animals within 16 rounds",
-     "how": "Fill 2 enclosures with animals within 16 rounds",
+     "text": "Fill 2 enclosures and reach 14 appeal",
+     "want": "Fill 2 enclosures and reach 14 appeal within 16 rounds",
+     "how": "Fill 2 enclosures and reach 14 appeal within 16 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1218,34 +1268,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 13 rounds or fewer",
      "want": "Finish in 13 rounds or fewer",
      "how": "Finish in 13 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 13
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 13 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ appeal",
+     "text": "Finish with 16+ appeal",
      "want": "Finish with 16+ appeal",
      "how": "Finish with 16+ appeal",
      "test": {
       "m": "appeal",
       "op": ">=",
       "v": 16
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 16+ appeal"
+     }
     }
    ],
    "easier": {
@@ -1273,7 +1313,30 @@
     "tries": 1.36,
     "minutes": 14.9
    },
-   "s3metric": "appeal"
+   "s3metric": "appeal",
+   "event": {
+    "round": 5,
+    "who": "pip",
+    "title": "School trip",
+    "text": "Forty children at the gate, a day early. Let them in?",
+    "opts": [
+     {
+      "label": "Open the gates",
+      "sub": "+2 appeal, -3 money",
+      "eff": {
+       "appeal": 2,
+       "money": -3
+      }
+     },
+     {
+      "label": "Ask them to come back",
+      "sub": "+2 money",
+      "eff": {
+       "money": 2
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s06",
@@ -1327,8 +1390,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach reputation 5 and welcome 2 animals within 16 rounds",
-    "tpl": "Reach reputation 5 and welcome {n} animals within 16 rounds",
+    "text": "Reach reputation 5 with animals from 2 continents within 16 rounds",
     "tests": [
      {
       "m": "rep",
@@ -1339,22 +1401,22 @@
       "m": "animals",
       "op": ">=",
       "v": 2
+     },
+     {
+      "m": "conts",
+      "op": ">=",
+      "v": 2,
+      "label": "continents"
      }
     ],
-    "lim": 16,
-    "tune": {
-     "kind": "n",
-     "i": 1,
-     "lo": 1,
-     "hi": 10
-    }
+    "lim": 16
    },
    "hints": true,
    "stars": [
     {
-     "text": "Reach reputation 5 and welcome 2 animals",
-     "want": "Reach reputation 5 and welcome 2 animals within 16 rounds",
-     "how": "Reach reputation 5 and welcome 2 animals within 16 rounds",
+     "text": "Reach reputation 5 with animals from 2 continents",
+     "want": "Reach reputation 5 with animals from 2 continents within 16 rounds",
+     "how": "Reach reputation 5 with animals from 2 continents within 16 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1362,34 +1424,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 12 rounds or fewer",
      "want": "Finish in 12 rounds or fewer",
      "how": "Finish in 12 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 12
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 12 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ money",
+     "text": "Finish with 14+ money",
      "want": "Finish with 14+ money",
      "how": "Finish with 14+ money",
      "test": {
       "m": "money",
       "op": ">=",
       "v": 14
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 14+ money"
+     }
     }
    ],
    "easier": {
@@ -1423,7 +1475,29 @@
     "tries": 1.21,
     "minutes": 13.6
    },
-   "s3metric": "money"
+   "s3metric": "money",
+   "event": {
+    "round": 5,
+    "who": "guide",
+    "title": "Letter from abroad",
+    "text": "A zoo overseas offers help. What do we ask for?",
+    "opts": [
+     {
+      "label": "A good word",
+      "sub": "+1 reputation",
+      "eff": {
+       "rep": 1
+      }
+     },
+     {
+      "label": "A crate of supplies",
+      "sub": "+5 money",
+      "eff": {
+       "money": 5
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s07",
@@ -1463,35 +1537,34 @@
    },
    "setup": {
     "map": "B",
-    "money": 25
+    "money": 30
    },
    "ifs": [],
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Reach 14 appeal within 18 rounds",
-    "tpl": "Reach {n} appeal within 18 rounds",
+    "text": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 14
+      "v": 12
+     },
+     {
+      "m": "kinds",
+      "op": ">=",
+      "v": 2,
+      "label": "different kinds"
      }
     ],
-    "lim": 18,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 6,
-     "hi": 45
-    }
+    "lim": 22
    },
    "hints": true,
    "stars": [
     {
-     "text": "Reach 14 appeal",
-     "want": "Reach 14 appeal within 18 rounds",
-     "how": "Reach 14 appeal within 18 rounds",
+     "text": "Reach 12 appeal with 2 kinds of animal",
+     "want": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
+     "how": "Reach 12 appeal with 2 kinds of animal within 22 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1499,34 +1572,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 15 rounds or fewer",
      "want": "Finish in 15 rounds or fewer",
      "how": "Finish in 15 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 15
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 15 rounds or fewer"
+     }
     },
     {
-     "tpl": "Reach reputation {v}+",
+     "text": "Reach reputation 7+",
      "want": "Reach reputation 7+",
      "how": "Reach reputation 7+",
      "test": {
       "m": "rep",
       "op": ">=",
       "v": 7
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Reach reputation 7+"
+     }
     }
    ],
    "easier": {
@@ -1554,7 +1617,32 @@
     "tries": 2.21,
     "minutes": 31.7
    },
-   "s3metric": "rep"
+   "s3metric": "rep",
+   "event": {
+    "round": 6,
+    "who": "pip",
+    "title": "The TV crew",
+    "text": "A TV crew wants to film here. They need a clean zoo and a fee.",
+    "opts": [
+     {
+      "label": "Pay for the shoot",
+      "sub": "+3 appeal, -6 money",
+      "eff": {
+       "appeal": 3,
+       "money": -6
+      }
+     },
+     {
+      "label": "Say no thanks",
+      "sub": "Juniper gets the show: Juniper +2 appeal",
+      "eff": {
+       "rival": {
+        "appeal": 2
+       }
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s08",
@@ -1602,22 +1690,18 @@
     "map": "A",
     "ff": 81,
     "rival": [
-     "easy"
+     "normal"
     ],
-    "rb": {
-     "money": 4
-    },
-    "edge": 0
+    "edge": 3
    },
    "ifs": [],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
     "text": "Win the game within 30 rounds",
-    "tpl": "Win the game within 30 rounds",
     "tests": [
      {
       "m": "won",
@@ -1628,7 +1712,7 @@
     "lim": 30,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -1645,34 +1729,24 @@
      }
     },
     {
-     "tpl": "Be {v}+ points ahead",
+     "text": "Be 25+ points ahead",
      "want": "Be 25+ points ahead",
      "how": "Be 25+ points ahead",
      "test": {
       "m": "margin",
       "op": ">=",
       "v": 25
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "max"
-     },
-     "text": "Be 25+ points ahead"
+     }
     },
     {
-     "tpl": "Be {v}+ points ahead",
+     "text": "Be 31+ points ahead",
      "want": "Be 31+ points ahead",
      "how": "Be 31+ points ahead",
      "test": {
       "m": "margin",
       "op": ">=",
       "v": 31
-     },
-     "tune": {
-      "q": 0.2,
-      "dir": "max"
-     },
-     "text": "Be 31+ points ahead"
+     }
     }
    ],
    "easier": {
@@ -1706,7 +1780,32 @@
     "tries": 1.93,
     "minutes": 43.2
    },
-   "s3metric": "margin"
+   "s3metric": "margin",
+   "event": {
+    "round": 6,
+    "who": "rival",
+    "title": "Juniper's posters",
+    "text": "Juniper put up posters all over town: \"The only real zoo\".",
+    "opts": [
+     {
+      "label": "Print our own",
+      "sub": "+3 appeal, -6 money",
+      "eff": {
+       "appeal": 3,
+       "money": -6
+      }
+     },
+     {
+      "label": "Ignore them",
+      "sub": "Juniper +3 appeal",
+      "eff": {
+       "rival": {
+        "appeal": 3
+       }
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s09",
@@ -1787,8 +1886,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Play a sponsor and welcome 2 animals within 22 rounds",
-    "tpl": "Play a sponsor and welcome {n} animals within 22 rounds",
+    "text": "Play a sponsor, welcome 2 animals and reach 10 appeal within 22 rounds",
     "tests": [
      {
       "m": "sponsors",
@@ -1799,22 +1897,21 @@
       "m": "animals",
       "op": ">=",
       "v": 2
+     },
+     {
+      "m": "appeal",
+      "op": ">=",
+      "v": 10
      }
     ],
-    "lim": 22,
-    "tune": {
-     "kind": "n",
-     "i": 1,
-     "lo": 1,
-     "hi": 12
-    }
+    "lim": 22
    },
    "hints": false,
    "stars": [
     {
-     "text": "Play a sponsor and welcome 2 animals",
-     "want": "Play a sponsor and welcome 2 animals within 22 rounds",
-     "how": "Play a sponsor and welcome 2 animals within 22 rounds",
+     "text": "Play a sponsor, welcome 2 animals and reach 10 appeal",
+     "want": "Play a sponsor, welcome 2 animals and reach 10 appeal within 22 rounds",
+     "how": "Play a sponsor, welcome 2 animals and reach 10 appeal within 22 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1822,34 +1919,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 9 rounds or fewer",
      "want": "Finish in 9 rounds or fewer",
      "how": "Finish in 9 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 9
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 9 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ money",
+     "text": "Finish with 12+ money",
      "want": "Finish with 12+ money",
      "how": "Finish with 12+ money",
      "test": {
       "m": "money",
       "op": ">=",
       "v": 12
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 12+ money"
+     }
     }
    ],
    "easier": {
@@ -1883,7 +1970,29 @@
     "tries": 1.64,
     "minutes": 20.6
    },
-   "s3metric": "money"
+   "s3metric": "money",
+   "event": {
+    "round": 5,
+    "who": "guide",
+    "title": "The patron's dinner",
+    "text": "Your new patron throws a dinner for your zoo.",
+    "opts": [
+     {
+      "label": "Invite the press",
+      "sub": "+2 appeal",
+      "eff": {
+       "appeal": 2
+      }
+     },
+     {
+      "label": "Pass round the hat",
+      "sub": "+5 money",
+      "eff": {
+       "money": 5
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s10",
@@ -1925,7 +2034,7 @@
     "map": "C",
     "money": 25,
     "rival": [
-     "easy"
+     "normal"
     ]
    },
    "ifs": [
@@ -1947,34 +2056,29 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Hold 37 money (after 2 breaks) within 24 rounds",
-    "tpl": "Hold {n} money (after 2 breaks) within 24 rounds",
+    "text": "Lead Juniper by 5 points after 2 breaks within 24 rounds",
     "tests": [
-     {
-      "m": "money",
-      "op": ">=",
-      "v": 37
-     },
      {
       "m": "breaks",
       "op": ">=",
-      "v": 2
+      "v": 2,
+      "label": "breaks"
+     },
+     {
+      "m": "margin",
+      "op": ">=",
+      "v": 5,
+      "label": "points ahead of Juniper"
      }
     ],
-    "lim": 24,
-    "tune": {
-     "kind": "n",
-     "i": 0,
-     "lo": 15,
-     "hi": 150
-    }
+    "lim": 24
    },
    "hints": false,
    "stars": [
     {
-     "text": "Hold 37 money (after 2 breaks)",
-     "want": "Hold 37 money (after 2 breaks) within 24 rounds",
-     "how": "Hold 37 money (after 2 breaks) within 24 rounds",
+     "text": "Lead Juniper after 2 breaks",
+     "want": "Lead Juniper after 2 breaks within 24 rounds",
+     "how": "Lead Juniper after 2 breaks within 24 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -1982,34 +2086,24 @@
      }
     },
     {
-     "tpl": "Finish in {v} rounds or fewer",
+     "text": "Finish in 17 rounds or fewer",
      "want": "Finish in 17 rounds or fewer",
      "how": "Finish in 17 rounds or fewer",
      "test": {
       "m": "rounds",
       "op": "<=",
       "v": 17
-     },
-     "tune": {
-      "q": 0.5,
-      "dir": "min"
-     },
-     "text": "Finish in 17 rounds or fewer"
+     }
     },
     {
-     "tpl": "Finish with {v}+ appeal",
+     "text": "Finish with 14+ appeal",
      "want": "Finish with 14+ appeal",
      "how": "Finish with 14+ appeal",
      "test": {
       "m": "appeal",
       "op": ">=",
       "v": 14
-     },
-     "tune": {
-      "q": 0.3,
-      "dir": "max"
-     },
-     "text": "Finish with 14+ appeal"
+     }
     }
    ],
    "easier": {
@@ -2043,7 +2137,29 @@
     "tries": 1.86,
     "minutes": 30.4
    },
-   "s3metric": "appeal"
+   "s3metric": "appeal",
+   "event": {
+    "round": 6,
+    "who": "rival",
+    "title": "Juniper poaches a keeper",
+    "text": "Juniper offers your best keeper double pay.",
+    "opts": [
+     {
+      "label": "Match the offer",
+      "sub": "-5 money",
+      "eff": {
+       "money": -5
+      }
+     },
+     {
+      "label": "Let him go",
+      "sub": "-2 appeal",
+      "eff": {
+       "appeal": -2
+      }
+     }
+    ]
+   }
   },
   {
    "id": "s11",
@@ -2878,9 +2994,6 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 6
-    },
     "edge": 7
    },
    "ifs": [
@@ -2910,7 +3023,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -2926,7 +3039,7 @@
     "lim": 34,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -3522,10 +3635,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 3
-    },
-    "edge": 5
+    "edge": 4
    },
    "ifs": [
     {
@@ -3558,7 +3668,7 @@
     "lim": 36,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -4146,11 +4256,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 8,
-     "appeal": 2
-    },
-    "edge": -1
+    "edge": 0
    },
    "ifs": [
     {
@@ -4170,7 +4276,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -4191,7 +4297,7 @@
     "lim": 40,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -4356,7 +4462,7 @@
     "lim": 44,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -5084,10 +5190,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4
-    },
-    "edge": 3
+    "edge": 2
    },
    "ifs": [
     {
@@ -5245,11 +5348,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4,
-     "appeal": 2
-    },
-    "edge": 5
+    "edge": 3
    },
    "ifs": [
     {
@@ -5269,7 +5368,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -5285,7 +5384,7 @@
     "lim": 48,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -5613,13 +5712,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Support 3 conservation projects within 26 rounds",
+    "text": "Support 2 conservation projects within 26 rounds",
     "tpl": "Support {n} conservation projects within 26 rounds",
     "tests": [
      {
       "m": "supports",
       "op": ">=",
-      "v": 3
+      "v": 2
      }
     ],
     "lim": 26,
@@ -5633,9 +5732,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Support 3 conservation projects",
-     "want": "Support 3 conservation projects within 26 rounds",
-     "how": "Support 3 conservation projects within 26 rounds",
+     "text": "Support 2 conservation projects",
+     "want": "Support 2 conservation projects within 26 rounds",
+     "how": "Support 2 conservation projects within 26 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -6443,9 +6542,6 @@
      "Juniper",
      "Ferris"
     ],
-    "rb": {
-     "money": 5
-    },
     "edge": 0
    },
    "ifs": [
@@ -6481,7 +6577,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -6497,7 +6593,7 @@
     "lim": 52,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },
@@ -7244,11 +7340,7 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 4,
-     "appeal": 1
-    },
-    "edge": 5
+    "edge": 3
    },
    "ifs": [
     {
@@ -7560,12 +7652,8 @@
     "rival": [
      "normal"
     ],
-    "rb": {
-     "money": 10,
-     "appeal": 4
-    },
     "ff": 8,
-    "edge": 2
+    "edge": 0
    },
    "ifs": [
     {
@@ -7588,7 +7676,7 @@
    ],
    "twist": {
     "id": "headstart",
-    "text": "Boss rule: the rival starts with a head start."
+    "text": "Boss game: same rules and same start for both zoos."
    },
    "goal": {
     "type": "custom",
@@ -7604,7 +7692,7 @@
     "lim": 63,
     "tune": {
      "kind": "edge",
-     "lo": -6,
+     "lo": 0,
      "hi": 8
     }
    },

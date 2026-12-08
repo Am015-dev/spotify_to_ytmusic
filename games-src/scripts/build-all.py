@@ -79,7 +79,7 @@ SWEEPS = {
     "tidewake":         ("tidewake/game",       ["sweep.js"]),
     "twin-thrones":     ("twin-thrones",        ["rules-test.js", "endline-test.js"]),
     "vale-of-banners":  ("vale-of-banners",     ["rules-test.js"]),
-    "wildhaven":        ("wildhaven",           ["logic-test.js"]),
+    "wildhaven":        ("wildhaven",           ["logic-test.js", "challenge-test.js"]),
     "wildmark":         ("wildmark",            ["rules-test.js"]),
     "vinegrave":        ("vinegrave",           ["rules-test.js"]),
 }

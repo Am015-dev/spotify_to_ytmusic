@@ -3,7 +3,7 @@
 var WHAI = (function () {
   var WH_ = (typeof module !== 'undefined' && typeof require === 'function') ? require('./engine.js') : WH;
   var CFG = {
-    easy: { noise: 0.55, roll: 0, cand: 6, depth: 0 },
+    easy: { noise: 0.2, roll: 3, cand: 10, depth: 5, look: 1, cand2: 6, plan: true },   // challenge pass: Easy is the same player with a little noise and shallow look-ahead (was near-random: random clicks won 25%)
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
     hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
@@ -237,6 +237,8 @@ var WHAI = (function () {
     var cfg = CFG[level] || CFG.normal, L = WH_.legal(G), st = { v: hash(G) || 1 };
     if (L.length === 1) return L[0];
     var e = G.pend[G.pend.length - 1], s = e.seat;
+    // fair play: think on what this seat may know (deck order, rivals' hands and final cards hidden), then answer with the same move
+    if (G.viewOf !== s) { var V = WH_.view(G, s), mv = choose(V, level), k = JSON.stringify(mv); return L.filter(function (m) { return JSON.stringify(m) === k; })[0] || L[0]; }
     if (cfg.noise && rng(st) < cfg.noise) {   // easy: often a plain random choice (but never a silly pass when something else exists)
       var nz = L.filter(function (m) { return m.t !== 'skip' && m.t !== 'stop' && m.t !== 'xtok'; });
       var pool = nz.length ? nz : L; return pool[Math.floor(rng(st) * pool.length)];

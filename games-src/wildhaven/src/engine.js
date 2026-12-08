@@ -257,6 +257,7 @@ var WH = (function () {
         wTotal: 1, wFree: 1, left: D.maps.filter(function (m) { return m.id === (maps[i] || o.map || 'A'); })[0].left.slice(), leftUsed: [false, false, false, false, false, false, false],
         supports: 0, supported: [], finals: [], mult: {}, venom: {}, constr: {}, repDone: {}, spTok: {}, waza: null, handLimit: 3, released: 0 };
       if (o.meet) p.meet = o.meet;
+      if (o.roundLim) G.roundLim = o.roundLim;
       G.pl.push(p);
       var mi = M.info(p.map);
       if (mi.m.kiosk) { p.bld.push({ type: 'kiosk', cells: [mi.m.kiosk], occ: false, tok: 0, an: [], printed: true }); p.bld.push({ type: 'enc3', cells: mi.m.enc3.slice(), occ: false, tok: 0, an: [] }); }
@@ -390,6 +391,7 @@ var WH = (function () {
     }
     // game end trigger at the end of your own turn
     if (G.endLeft < 0 && vpOf(p) >= 0) { G.endLeft = G.n - 1; G.endBy = s; log(G, s, 'triggers the game end', 'appeal and conservation meet'); }
+    else if (G.endLeft < 0 && G.roundLim && s === G.n - 1 && G.turn >= G.roundLim * G.n) { G.endLeft = 0; G.endBy = s; log(G, s, 'last round played', 'short game'); }   // optional round limit (short game); off by default
     else if (G.endLeft > 0) G.endLeft--;
     var list = [];
     if (G.breakBy != null) list.push({ k: 'break', seat: s });
@@ -896,6 +898,20 @@ var WH = (function () {
   function clone(G) { return JSON.parse(JSON.stringify(G)); }
   function serialize(G) { return JSON.stringify(G); }
   function deserialize(s) { return JSON.parse(s); }
+  // view(G, s): what seat s may know. Hidden: deck order, rivals' hands, rivals' final scoring cards, the final deck, the rng.
+  // The unseen cards are pooled, SORTED (so their real order and split cannot leak), re-dealt with a seat-local rng.
+  // A decision made on view(G, s) cannot depend on hidden state (tests/fair-test.js proves it by re-dealing hidden cards).
+  function view(G, s) {
+    var V = clone(G), pool = V.deck.slice(), fpool = V.finDeck.slice(), i;
+    for (i = 0; i < V.n; i++) if (i !== s) { pool = pool.concat(V.pl[i].hand); fpool = fpool.concat(V.pl[i].finals); }
+    var cmp = function (a, b) { return String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0; };
+    pool.sort(cmp); fpool.sort(cmp);
+    var R = { rng: ((V.seed * 31 + s * 7 + V.turn * 131 + pool.length) % 2147483647) || 1 };
+    shuffle(R, pool); shuffle(R, fpool);
+    for (i = 0; i < V.n; i++) if (i !== s) { var h = V.pl[i].hand.length, f = V.pl[i].finals.length; V.pl[i].hand = pool.splice(0, h); V.pl[i].finals = fpool.splice(0, f); }
+    V.deck = pool; V.finDeck = fpool; V.rng = R.rng; V.viewOf = s;
+    return V;
+  }
 
   var API = { D: D, M: M, H: H, CARD: CARD, FINAL: FINAL, KINDS: KINDS, CATS: CATS, CONTS: CONTS, BASE_PROJ: BASE_PROJ, P: P, log: log, push: push, seq: seq, rnd: rnd, shuffle: shuffle,
     gainMoney: gainMoney, gainX: gainX, gainAppeal: gainAppeal, gainCons: gainCons, gainRep: gainRep, hire: hire, bonus: bonus, icons: icons, allIcons: allIcons, distinct: distinct,
@@ -905,7 +921,7 @@ var WH = (function () {
   FX.install(API);
 
   return { newGame: newGame, legal: legal, apply: apply, flow: flow, toMove: toMove, score: score, vp: function (G, s) { return vpOf(G.pl[s]); }, isOver: function (G) { return G.over; },
-    clone: clone, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, finalPoints: finalPoints, legalPlacements: legalPlacements,
+    clone: clone, view: view, serialize: serialize, deserialize: deserialize, icons: icons, incomeOf: incomeOf, kioskIncome: kioskIncome, finalPoints: finalPoints, legalPlacements: legalPlacements,
     animalCost: animalCost, reqOk: reqOk, homes: homes, sponsorOk: sponsorOk, projectSlots: projectSlots, donationCost: donationCost, feasible: feasible,
     folderMax: folderMax, finish: finish, KINDS: KINDS, CARD: CARD, DATA: D, MAP: M, API: API };
 })();

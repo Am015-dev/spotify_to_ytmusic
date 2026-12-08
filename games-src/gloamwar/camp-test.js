@@ -32,7 +32,7 @@ ch.forEach(c => {
   (g.rids || []).forEach(r => ok(REG[r] && ['town', 'city', 'strong', 'fort'].includes(REG[r].set), c.id + ' goal region is a settlement: ' + r));
   if (g.rid) ok(REG[g.rid], c.id + ' clear region');
   if (g.nat) ok(NATIONS[g.nat], c.id + ' nation');
-  ok(c.goal.text === CAMPX.goalText(c.goal, c.setup.lim, c.setup.side), c.id + ' goal text matches limit');
+  ok(c.goal.text === (c.arc && c.arc.paths ? ARC.pathsText(c, CAMPX.goalText) : CAMPX.goalText(c.goal, c.setup.lim, c.setup.side)), c.id + ' goal text matches limit');   // three-path chapters name every way (arc.js)
   // 3. stored balance (measured by the sim at this limit): reachable and in band
   ok(c.bal && c.bal.games >= 20, c.id + ' has 20+ sim games');
   ok(c.bal && c.bal.p >= 0.35 && c.bal.p <= 0.85, c.id + ' win rate in 35-85%: ' + (c.bal && c.bal.p));

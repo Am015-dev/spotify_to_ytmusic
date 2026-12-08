@@ -18,7 +18,7 @@
         ['ww01', 'Tallow Bash', '1', 32, 'a3', 'm3'],
         ['ww02', 'Candle Guard', '1', 12, 'a2 imm', 's2'],
         ['ww03', 'Wickflare', '1', 20, 'a3, I:light, xp1', 'm2, h2 self'],
-        ['ww04', 'Lantern Swing', '1', 45, 'a2 all', 'm4'],
+        ['ww04', 'Lantern Swing', '1', 45, 'a2 aoe:arc3', 'm4'],
         ['ww05', 'Molten Grip', '1', 18, 'a2 imm, xp1', 'm3'],
         ['ww06', 'Holdfast', '1', 8, 'R2 C:light:+1, xp1', 's1, m2'],
         ['ww07', 'Hot Wax Hurl', '1', 60, 'a2 r3 C:light:+2', 'm3, L1'],
@@ -32,7 +32,7 @@
         ['ww15', 'Waxen Shell', 2, 10, 's3, lost, xp1', 'm3, h2 self'],
         ['ww16', 'Searing Brand', 3, 28, 'a4 wnd, xp1', 'm3, I:fire'],
         ['ww17', 'Steadfast', 3, 14, 'p:ret:2:4, lost, xp2', 'm4'],
-        ['ww18', 'Lantern Cleave', 4, 40, 'a3 all, I:light, xp1', 'm4'],
+        ['ww18', 'Lantern Cleave', 4, 40, 'a3 aoe:cone, I:light, xp1', 'm4'],
         ['ww19', 'Cinder Step', 4, 35, 'a4 C:fire:+2', 'j4'],
         ['ww20', 'Unmoving', 5, 9, 's2 r1, R2, xp2', 'm3'],
         ['ww21', 'Wickstorm', 5, 50, 'a3 r2 t3, lost, xp2', 'm5'],
@@ -50,7 +50,7 @@
       cards: [
         ['br01', 'Toll', '1', 22, 'a2 r3 push1', 'm3'],
         ['br02', 'Knell', '1', 41, 'a3 r3 C:air:+1', 'm3, I:air'],
-        ['br03', 'Hum of the Deep', '1', 15, 'a1 r3 splash, xp1', 'm4'],
+        ['br03', 'Hum of the Deep', '1', 15, 'a1 r3 aoe:tri, xp1', 'm4'],
         ['br04', 'Dull Clang', '1', 58, 'a2 r2 mud', 'm3, L1'],
         ['br05', 'Cracked Bell', '1', 33, 'a4 r3, lost, xp2', 'm4'],
         ['br06', 'Ringing Ears', '1', 12, 'a2 r2 stn, lost, xp1', 'm3'],
@@ -59,7 +59,7 @@
         ['br09', 'Low Note', '1', 70, 'a2 r3 C:dark:poi, xp1', 'm3'],
         ['br10', 'Resonance', '1', 47, 'p:atk:1:3, lost, xp1', 'm4'],
         ['br11', 'Peal', 'X', 27, 'a2 r3 t2', 'm3'],
-        ['br12', 'Thunder Bell', 'X', 52, 'a3 r2 splash C:air:push1, lost, xp2', 'm3, I:air'],
+        ['br12', 'Thunder Bell', 'X', 52, 'a3 r2 aoe:tri C:air:push1, lost, xp2', 'm3, I:air'],
         ['br13', 'Silence', 'X', 10, 'a2 r3 dis, xp1', 'm2, self:inv'],
         ['br14', 'Hollow Ring', 2, 30, 'a3 r3 push2, xp1', 'm4'],
         ['br15', 'Shatter Note', 2, 44, 'a4 r2 P2, xp1', 'm3, I:dark'],
@@ -67,7 +67,7 @@
         ['br17', 'Deafen', 3, 17, 'a2 r3 stn, xp1', 'm3'],
         ['br18', 'Long Peal', 4, 55, 'a3 r5, xp1', 'm5'],
         ['br19', 'Undertow Hum', 4, 36, 'a3 r3 pull2 C:dark:+2', 'm3'],
-        ['br20', 'Grand Toll', 5, 49, 'a4 r3 splash, lost, xp2', 'm4'],
+        ['br20', 'Grand Toll', 5, 49, 'a4 r3 aoe:tri, lost, xp2', 'm4'],
         ['br21', 'Tuning', 5, 13, 'p:atk:1:5, lost, xp2', 'm4, s1'],
         ['br22', 'Crack the Air', 6, 31, 'a3 r3 t2 C:air:+1t, xp1', 'j4'],
         ['br23', 'Bell Rope', 6, 62, 'a4 pull1 imm', 'm5'],
@@ -75,7 +75,7 @@
         ['br25', 'Ward Chime', 7, 14, 's2 r2, xp2', 'm5'],
         ['br26', 'Shock Wave', 8, 23, 'a3 all push2 stn, lost, xp2', 'm5'],
         ['br27', 'Night Peal', 8, 46, 'a4 r4 C:dark:+2, xp1', 'm4, L2'],
-        ['br28', 'Toll for the Tide', 9, 20, 'a5 r4 splash stn, lost, xp3', 'm5'],
+        ['br28', 'Toll for the Tide', 9, 20, 'a5 r4 aoe:burst stn, lost, xp3', 'm5'],
         ['br29', 'Perfect Pitch', 9, 34, 'a4 r5 t2, xp2', 'j5']
       ] },
     ratter: { n: 'Ratcatcher', role: 'Quick knives, poison and pet ferrets', tile: 'dk:thief', hand: 9, hp: MID, col: '#9bc46a',
@@ -96,12 +96,12 @@
         ['rc13', 'Ferret Pack', 2, 25, 'sum:ferret2, lost, xp2', 'm4'],
         ['rc14', 'Sting', 2, 16, 'a3 r2 poi, xp1', 'm4'],
         ['rc15', 'Gnaw', 3, 34, 'a4 wnd', 'm3, L1'],
-        ['rc16', 'Muck Bomb', 3, 44, 'a2 r3 splash mud, xp1', 'm3, I:earth'],
+        ['rc16', 'Muck Bomb', 3, 44, 'a2 r3 aoe:tri mud, xp1', 'm3, I:earth'],
         ['rc17', 'Pack Tactics', 4, 11, 'p:atk:1:4, lost, xp2', 'm4'],
         ['rc18', 'Ankle Biter', 4, 38, 'a3 imm poi', 'j4'],
         ['rc19', "Rat King's Gift", 5, 55, 'sum:ratking, lost, xp2', 'm4'],
         ['rc20', 'Twin Knives', 5, 19, 'a3 t2, xp1', 'm4'],
-        ['rc21', 'Toxic Cloud', 6, 42, 'a3 r2 splash poi C:earth:+1, lost, xp2', 'm5'],
+        ['rc21', 'Toxic Cloud', 6, 42, 'a3 r2 aoe:tri poi C:earth:+1, lost, xp2', 'm5'],
         ['rc22', 'Slip Away', 6, 8, 'a3', 'm4, self:inv'],
         ['rc23', 'Open Vein', 7, 27, 'a5 wnd, xp2', 'm4'],
         ['rc24', 'Swarm Rush', 7, 33, 'a2 all poi', 'j5'],
@@ -121,7 +121,7 @@
         ['ll06', 'Hearth Blessing', '1', 75, 'bless, lost, xp1', 'm3'],
         ['ll07', 'Fire Ward', '1', 28, 's1 r2, xp1', 'm3, h2 self'],
         ['ll08', 'Ember Darts', '1', 40, 'a2 r3 t2', 'm3'],
-        ['ll09', 'Wildfire', '1', 59, 'a3 r2 splash C:fire:wnd, lost, xp2', 'm4'],
+        ['ll09', 'Wildfire', '1', 59, 'a3 r2 aoe:tri C:fire:wnd, lost, xp2', 'm4'],
         ['ll10', 'Oil Spill', '1', 44, 'a2 r3 imm', 'm3, L1'],
         ['ll11', 'Warm Hands', '1', 80, 'h4 r1', 'm2, s1'],
         ['ll12', 'Sunburst', 'X', 11, 'a2 all C:light:stn', 'm3, I:light'],
@@ -129,7 +129,7 @@
         ['ll14', 'Rekindle', 'X', 63, 'rec:1, lost, xp1', 'm3, h2 self'],
         ['ll15', 'Flame Lash', 2, 32, 'a3 r3 push1, xp1', 'm4'],
         ['ll16', 'Candlemass', 2, 70, 'h3 r3 C:light:+2', 'm3, I:light'],
-        ['ll17', 'Firebloom', 3, 41, 'a3 r3 splash, lost, xp2', 'm4'],
+        ['ll17', 'Firebloom', 3, 41, 'a3 r3 aoe:tri, lost, xp2', 'm4'],
         ['ll18', 'Guiding Light', 3, 16, 'a2 r4 C:light:stn, xp1', 'm4'],
         ['ll19', 'Phoenix Wick', 4, 85, 'h5 r2, lost, xp2', 'm3, I:fire'],
         ['ll20', 'Scorch', 4, 30, 'a4 r2 wnd', 'm4'],
@@ -137,9 +137,9 @@
         ['ll22', 'Fire Rain', 5, 47, 'a2 r3 t3 C:fire:+1, xp1', 'm4'],
         ['ll23', 'Lantern March', 6, 60, 'h2 r3 all, xp2', 'j4'],
         ['ll24', 'Blaze', 6, 37, 'a5 r3, lost, xp2', 'm4'],
-        ['ll25', 'Dawnbreak', 7, 13, 'a3 r3 splash stn C:light:+1, lost, xp3', 'm5'],
+        ['ll25', 'Dawnbreak', 7, 13, 'a3 r3 aoe:tri stn C:light:+1, lost, xp3', 'm5'],
         ['ll26', 'Second Wind', 7, 72, 'h3 r3, bless', 'm4'],
-        ['ll27', 'Inferno', 8, 43, 'a4 r2 splash wnd C:fire:+2, lost, xp3', 'm5'],
+        ['ll27', 'Inferno', 8, 43, 'a4 r2 aoe:blob4 wnd C:fire:+2, lost, xp3', 'm5'],
         ['ll28', 'Kind Fire', 8, 66, 'h4 r4', 'm5, I:light'],
         ['ll29', 'Last Candle', 9, 90, 'h4 r4 all, lost, xp3', 'm5'],
         ['ll30', 'Star Wick', 9, 21, 'a5 r4 t2 C:light:+2, xp2', 'j5']
@@ -234,6 +234,18 @@
     ooze: [{ i: 36, a: 'm+0, a+0 poi' }, { i: 48, a: 'm+1, a-1' }, { i: 57, a: 'h2, m+0, a-1' }, { i: 59, a: 'a+1', sh: 1 }, { i: 66, a: 'm-1, a+1 imm' }, { i: 75, a: 'm+0, a+0, I:ice' }, { i: 82, a: 'm+1, a+0' }, { i: 94, a: 's2, a+0', sh: 1 }],
     beast: [{ i: 4, a: 'm+2, a-1' }, { i: 19, a: 'm+1, a+0' }, { i: 27, a: 'm+1, a+0 wnd' }, { i: 38, a: 'm+2, a+0', sh: 1 }, { i: 49, a: 'm+0, a+1' }, { i: 58, a: 'm+3, a-1' }, { i: 69, a: 'm+1, a+1', sh: 1 }, { i: 78, a: 'm+0, a+1 push1' }],
     boss: [{ i: 11, a: 'sp1' }, { i: 14, a: 'sp1' }, { i: 35, a: 'm+0, a+0' }, { i: 52, a: 'sp2' }, { i: 61, a: 'm+1, a-1 t2' }, { i: 73, a: 'sp2', sh: 1 }, { i: 79, a: 'm+0, a+1', sh: 1 }, { i: 85, a: 'm-1, a+2' }]
+  };
+  // printed area shapes as hex data (axial offsets). melee: drawn from the attacker's hex (grey), first red hex next to it, any of 6 turns.
+  // ranged: placed anywhere one red hex is within range, any of 6 turns. Card text uses them as "a3 aoe:arc3" or "a2 r3 aoe:tri".
+  D.AOE = {
+    pair:  { n: 'Two-hex sweep', melee: 1, h: [[1, 0], [1, -1]] },
+    arc3:  { n: 'Three-hex arc', melee: 1, h: [[0, 1], [1, 0], [1, -1]] },
+    line2: { n: 'Line of two', melee: 1, h: [[1, 0], [2, 0]] },
+    line3: { n: 'Line of three', melee: 1, h: [[1, 0], [2, 0], [3, 0]] },
+    cone:  { n: 'Cone', melee: 1, h: [[1, 0], [2, 0], [2, -1]] },
+    tri:   { n: 'Triangle', h: [[0, 0], [1, 0], [1, -1]] },
+    blob4: { n: 'Four-hex blob', h: [[0, 0], [1, 0], [1, -1], [2, -1]] },
+    burst: { n: 'Burst of seven', h: [[0, 0], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]] }
   };
   D.trapDmg = function (L) { return 2 + L; };
   D.goldPerCoin = function (L) { return [2, 2, 3, 3, 4, 4, 5, 6][L]; };

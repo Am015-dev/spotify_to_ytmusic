@@ -16,7 +16,7 @@ var WH_SCEN = (function () {
   var D = WH.DATA;
   var KINDS = ['animals', 'build', 'cards', 'assoc', 'sponsors'];
   var CATS = ['bird', 'herb', 'pred', 'prim', 'rept', 'bear', 'pet'], CONTS = ['afr', 'ame', 'asi', 'aus', 'eur'];
-  var END = { won: 1, margin: 1 };   // metrics only judged when the game is over
+  var END = { won: 1 };   // metrics only judged when the game is over (a lead over the rival counts the moment the other goals are met)
   var FEAT_KIND = { animals: 'animals', build: 'build', cards: 'cards', assoc: 'assoc', sponsors: 'sponsors' };
   var LBL = { enc: 'enclosures', builds: 'buildings', animals: 'animals', occ: 'homes with animals', appeal: 'appeal', cons: 'conservation', supports: 'projects supported',
     sponsors: 'sponsors', partners: 'partner zoos', unis: 'universities', rep: 'reputation', kinds: 'kinds', conts: 'continents', small: 'small animals', large: 'large animals',
@@ -34,13 +34,15 @@ var WH_SCEN = (function () {
     for (var i = 0; i < l.length; i++) { if (l[i].feat) [].concat(l[i].feat).forEach(function (f) { if (out.indexOf(f) < 0) out.push(f); }); if (l[i].id === id) break; }
     return out;
   }
+  function covered(G, k) { return !!(G.scn && G.scn.cover != null && +String(k).split(',')[1] >= G.scn.cover); }
   function featSet(G) { var s = {}; ((G.scn && G.scn.feats) || []).forEach(function (f) { s[f] = 1; }); return s; }
   function filter(G, moves) {
     if (!G || !G.scn || G.scn.all || !moves.length) return moves;
     var e = G.pend[G.pend.length - 1]; if (!e || e.seat !== 0) return moves;
     var f = featSet(G), R = moves;
-    if (e.k === 'turn') R = moves.filter(function (m) { return f[FEAT_KIND[m.a] ? m.a : '_'] && true; });
-    else if (e.k === 'assoc') R = moves.filter(function (m) {
+    if (G.scn.cover != null) R = R.filter(function (m) { return !m.cells || !m.cells.some(function (k) { return covered(G, k); }); });
+    if (e.k === 'turn') R = R.filter(function (m) { return f[FEAT_KIND[m.a] ? m.a : '_'] && true; });
+    else if (e.k === 'assoc') R = R.filter(function (m) {
       if (m.t === 'donate') return !!f.conservation;
       if (m.t !== 'task') return true;
       if (m.k === 'proj') return !!f.conservation;
@@ -188,6 +190,7 @@ var WH_SCEN = (function () {
   function tweakGame(G, c, P, eff, feat, o) {
     var p = G.pl[0], seed = G.seed;
     G.scn = { id: c.id, lim: c.goal.lim + (P.lim || 0), feats: feat, all: !!o.all };
+    if (P.cover && !o.all) G.scn.cover = P.cover;   // starter table: map columns >= cover are covered (not part of the board yet)
     var boost = function (q, b) { if (b.money) q.money += b.money; if (b.appeal) q.appeal = Math.min(D.maxAppeal, q.appeal + b.appeal); if (b.cons) q.cons += b.cons; if (b.rep) q.rep = Math.min(D.maxRep, q.rep + b.rep); };
     // every seat: head start to shorten the game
     if (P.ff) { var ffc = Math.ceil(P.ff / 8); G.pl.forEach(function (q) { boost(q, { appeal: P.ff - 2 * ffc, cons: ffc }); }); }   // ff = total points of head start (3/4 appeal, 1/4 as conservation)
@@ -210,14 +213,48 @@ var WH_SCEN = (function () {
     G.pend.forEach(function (d) { if (d.k === 'keep' && d.seat === 0) d.n = Math.min(8, keep); });
     if (P.blocked && G.pl[0].map === 'A') pickBlocked(G, P.blocked, seed).forEach(function (k) { p.bld.push({ type: 'pavilion', cells: [k], occ: false, tok: 0, an: [], pre: true, blocked: true }); });
     (P.pre || []).forEach(function (t) {
-      var I = WH.MAP.info(p.map), ls = WH.API.legalPlacements(G, 0, t).filter(function (cs) { return cs.every(function (k) { return !I.cells[k].bonus; }); });
+      var I = WH.MAP.info(p.map), ls = WH.API.legalPlacements(G, 0, t).filter(function (cs) { return cs.every(function (k) { return !I.cells[k].bonus && !covered(G, k); }); });
       if (!ls.length) ls = WH.API.legalPlacements(G, 0, t);
       if (ls.length) p.bld.push({ type: t, cells: ls[Math.floor(ls.length / 2)].slice(), occ: false, tok: 0, an: [], pre: true });
     });
   }
 
+  // ---------------------------------------------------------------- goal items (one pip row per test) and story events (data: chapter.event)
+  //   goalItems(G) -> [{label, have, need, done}]   event(G) -> the chapter's mid-scenario event when due (seat 0 turn start), else null
+  //   choose(G, i) applies option i's eff ({money, appeal, cons, rep} for me; {rival:{...}} for every rival; snap:true = best display card to my hand)
+  function goalItems(G) {
+    var c = chap(G.scn && G.scn.id); if (!c) return [];
+    var m = metrics(G);
+    return c.goal.tests.filter(function (t) { return !isLimit(t) && t.m !== 'won'; }).map(function (t) {
+      var have = m[t.m] || 0; return { label: t.label || LBL[t.m] || t.m, have: have, need: t.v, done: pass(m, t) }; });
+  }
+  function event(G) {
+    var c = chap(G.scn && G.scn.id); if (!c || !c.event || G.over || G.scn.ev != null) return null;
+    var t = G.pend[G.pend.length - 1]; if (!t || t.seat !== 0 || t.k !== 'turn') return null;
+    return Math.floor(G.turn / G.n) >= (c.event.round || 3) ? c.event : null;
+  }
+  function boostP(q, b) {
+    if (b.money) q.money = Math.max(0, q.money + b.money);
+    if (b.appeal) q.appeal = Math.max(0, Math.min(D.maxAppeal, q.appeal + b.appeal));
+    if (b.cons) q.cons = Math.max(0, q.cons + b.cons);
+    if (b.rep) q.rep = Math.max(0, Math.min(D.maxRep, q.rep + b.rep));
+  }
+  function choose(G, i) {   // applies once, whatever the pending decision is now (the card may wait through a rival move)
+    var c0 = chap(G.scn && G.scn.id), ev = c0 && c0.event; if (!ev || G.over || G.scn.ev != null) return false;
+    var o = ev.opts[i] || ev.opts[0], e = o.eff || {};
+    boostP(G.pl[0], e);
+    if (e.rival) for (var s = 1; s < G.n; s++) boostP(G.pl[s], e.rival);
+    if (e.snap) {   // take the best-appeal animal on the display into your hand
+      var bi = -1, bv = -1; G.disp.forEach(function (id, k) { var a = id && WH.CARD[id]; if (a && a.type === 'animal' && (a.ap || 0) > bv) { bv = a.ap || 0; bi = k; } });
+      if (bi >= 0) { WH.API.takeDisp(G, 0, bi); WH.API.refill(G); }
+    }
+    G.scn.ev = i;
+    G.log.push({ seat: 0, what: 'chose "' + o.label + '"', why: ev.title || 'story event' });
+    return true;
+  }
+
   var api = { setup: setup, start: start, goal: goal, filter: filter, metrics: metrics, evalGoal: evalGoal, progressText: progressText, feats: feats, chap: chap, chapters: chapters,
-    perkEffects: perkEffects, perkCost: perkCost, LBL: LBL, END: END, isLimit: isLimit, pass: pass, data: function () { return DATA; } };
+    perkEffects: perkEffects, perkCost: perkCost, LBL: LBL, END: END, isLimit: isLimit, pass: pass, goalItems: goalItems, event: event, choose: choose, data: function () { return DATA; } };
   return api;
 })();
 if (typeof module !== 'undefined') module.exports = WH_SCEN;
