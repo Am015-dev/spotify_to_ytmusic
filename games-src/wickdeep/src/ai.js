@@ -87,6 +87,8 @@
           if (m.basic) v -= 0.3;
           // prefer moving before attacking when nothing is in reach
           if (A.h === 'first' && /^m|^j/.test(text) && nearestFoeDist(G, f) > 1) v += 0.6;
+          // an attack that leads the half is wasted if nobody can be hit from here: move first instead
+          var lead = E.parse(text)[0]; if (lead && lead.t === 'atk' && !lead.aoe && !lead.all && !E.attackTargets(G, f, lead).length) v -= A.h === 'first' ? 6 : 2;
           if (v > bv2) { bv2 = v; best2 = m; }
         });
         return best2;

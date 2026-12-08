@@ -833,3 +833,8 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 .wdrb summary small{font:700 12px/1 var(--px);color:#cdb58e}
 .wdrb ol{margin:4px 0 8px 1.2em;padding:0;font:400 15px/1.4 var(--tx)}.wdrb li{margin:3px 0}.wdrb li.adv{opacity:.85}
 .wdrb li em{font:700 11px/1 var(--px);color:#cdb58e;font-style:normal;margin-left:4px}
+/* phone: the top bar keeps room for every button: only charged elements show there (all six stay on the Table window) */
+@media (max-width:700px){#els .el.s0{display:none}#els{flex:none;max-width:96px;overflow:hidden}
+  #toast{bottom:auto;top:96px;max-width:calc(100vw - 32px);text-align:center}}
+/* first-use keyword tips never swallow a tap meant for the card under them */
+.kwtip{pointer-events:none}.kwtip button,.kwtip a{pointer-events:auto}
