@@ -5,7 +5,7 @@ const RD={seen:{}};
 // the old layers shrank cards to fit; rd.css sizes them, so those passes stop (and their inline sizes are cleared once)
 tbFan=function(){const hd=document.querySelector('.mine .hand');if(hd){['--hw','--ov','--vis'].forEach(k=>hd.style.removeProperty(k));hd.classList.remove('scrolls','tight');hd.classList.toggle('row',document.documentElement.classList.contains('ph'));hd.querySelectorAll('.cn').forEach(n=>n.style.fontSize='')}};
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
-  const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(86+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.max(120,Math.min(132,w));hd.style.setProperty('--rdhgap',g+'px')}
+  const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.max(120,Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w));hd.style.setProperty('--rdhgap',g+'px')}
   hd.style.setProperty('--rdhw',w+'px')}
 tbFit=function(){const ar=document.querySelector('.arena');if(ar){ar.style.removeProperty('--cw');ar.classList.remove('tight')}};
 // the stage card: the full text (and a monster's Bad Stuff), not the 7-word teaser

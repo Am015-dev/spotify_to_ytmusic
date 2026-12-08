@@ -204,3 +204,17 @@ html.rd:not(.ph) .arena .card.stg{min-height:336px!important}
 @media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px)!important}}
 /* narrow phones (<= 390 px): thinner margins so the stage card keeps >= 52% of the width */
 @media (max-width:390px){html.rd.ph .gx-board{padding-left:0!important;padding-right:0!important}html.rd.ph .tbl{padding-left:3px!important;padding-right:3px!important}}
+/* wide screens (1920x1080): the stage, piles and hand grow with the table */
+@media (min-width:1700px) and (min-height:1000px){
+  html.rd:not(.ph) .arena .card.stg,html.rd:not(.ph) .bfstage .row .card.stg{--w:330px!important;width:330px!important;--stn:28px;--stb:42px;--stx:21px;--stk:19px;--awmin:150px;min-height:440px!important}
+  html.rd:not(.ph) .arena .row.mons[style*="--n:2"] .card.stg{--w:270px!important;width:270px!important}
+  html.rd:not(.ph) .arena .bfdoor{width:320px!important}
+  html.rd:not(.ph) .felt{grid-template-columns:200px minmax(0,1fr) 200px!important}
+  html.rd:not(.ph) .pile .stack{width:130px!important;height:182px!important}
+  html.rd:not(.ph) .pile>.card{--w:176px!important;width:176px!important}
+  html.rd:not(.ph) .pile>.card .cn{font-size:19px!important}
+  html.rd:not(.ph){--rdhn:19px;--rdhb:24px;--rdhg:18px}
+  html.rd:not(.ph) .arena .sline .n{font-size:48px!important}
+  html.rd:not(.ph) .arena:has(>.vs) .score.hero{--hav:140px}
+  html.rd:not(.ph) .arena:has(>.vs)>.fbtns .btn{font-size:22px!important;min-height:58px}
+}
