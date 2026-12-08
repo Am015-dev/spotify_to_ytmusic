@@ -931,6 +931,14 @@
      4,
      0,
      1
+    ],
+    [
+     "put",
+     "ferrystone",
+     "hl",
+     3,
+     1,
+     0
     ]
    ],
    "ifs": [],
@@ -1636,6 +1644,22 @@
      "northmarch",
      "hl",
      1,
+     0,
+     0
+    ],
+    [
+     "put",
+     "northmarch",
+     "hl",
+     2,
+     0,
+     0
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     2,
      0,
      0
     ]
@@ -2873,9 +2897,9 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the Relic's corruption to 3 by the end of turn 8.",
+    "text": "Push the Relic's corruption to 4 by the end of turn 8.",
     "k": "taint",
-    "n": 3
+    "n": 4
    },
    "twist": null,
    "hints": true,
@@ -4118,6 +4142,22 @@
      5,
      1,
      1
+    ],
+    [
+     "put",
+     "kettlecross",
+     "hl",
+     3,
+     0,
+     0
+    ],
+    [
+     "put",
+     "thistledown",
+     "hl",
+     3,
+     1,
+     0
     ]
    ],
    "ifs": [],
@@ -7379,12 +7419,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 2,
+    "lim": 4,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Agrinia by the end of turn 2.",
+    "text": "Take Agrinia by the end of turn 4.",
     "k": "take",
     "rids": [
      "hallowmead"
@@ -7434,6 +7474,14 @@
      "whisperwood",
      "cv",
      5,
+     1,
+     0
+    ],
+    [
+     "put",
+     "hallowmead",
+     "va",
+     3,
      1,
      0
     ]
@@ -8105,14 +8153,14 @@
    },
    "setup": {
     "side": "G",
-    "lim": 16,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Strike down 2 companions by the end of turn 16.",
+    "text": "Strike down 3 companions by the end of turn 8.",
     "k": "kill",
-    "n": 2
+    "n": 3
    },
    "twist": null,
    "hints": false,
@@ -10097,6 +10145,14 @@
      "brinemouth",
      "au",
      1
+    ],
+    [
+     "put",
+     "brinemouth",
+     "au",
+     4,
+     2,
+     0
     ]
    ],
    "ifs": [],
@@ -11463,14 +11519,14 @@
    },
    "setup": {
     "side": "G",
-    "lim": 16,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the Relic's corruption to 9 by the end of turn 16.",
+    "text": "Push the Relic's corruption to 10 by the end of turn 8.",
     "k": "taint",
-    "n": 9
+    "n": 10
    },
    "twist": null,
    "hints": false,
