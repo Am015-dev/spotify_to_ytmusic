@@ -5,7 +5,7 @@
 const { chromium } = require('playwright'), path = require('path');
 const N = +process.argv[2] || 500;
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 768 } });
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), p = await b.newPage({ viewport: { width: 1366, height: 768 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(1200);
   let checked = 0, bad = [], games = 0, seed = 1; const hist = {};

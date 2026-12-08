@@ -108,4 +108,19 @@
     setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; actNow(); ARC.evCard(); render(); return wait(500); },
     checks: [{ kind: 'visible', sel: '#t2fate', name: 'fate card on the table' }, onePulse,
       { kind: 'tap', sel: '#t2fate', name: 'tap reads the card', state: function () { return !!document.querySelector('#arcev [data-primary]'); }, expect: function (b, a) { return b === false && a === true || 'no fate choices'; } }] });
+  // director camera (director.js, CAMERA-CHECK.md): a rival shot frozen mid-hold, and a battle frozen on its dice beats
+  function shotOn(want) {   // play on (both sides by the computer) until the rival's next move is a shot of this kind, then stage it with the director on
+    var k = 0, m = null, p = null;
+    while (G && !G.win && k++ < 500) { m = AI.move(G, 'normal'); p = null; if (sideToAct(G) === 'G') { try { p = DIR.preview(m, 'G'); } catch (e) { } } if (p && want(p, m)) break; performMove(G, m); G.ev = []; m = null; }
+    if (!m) return wait(10); UI.fast = false; window.ANIM = true; DIR.clock = 1; SIMPLE.pending = null; SIMPLE.cur = null; UI.hold = true; clearTimeout(UI.timer); render(); T2.fitAll();
+    return wait(700).then(function () { DIR.ready = true; clearTimeout(UI.timer); try { DIR.home(true); } catch (e) { } DIR.stage(m, true, false); });
+  }
+  function inFrame() { var s = DIR.cur; if (!s) return 'no shot running'; var V = DIR.view(), w = (s.rids || []).map(function (r) { return DIR.where(r, V); }); return w.length && w.every(function (x) { return x === 'c70'; }) || 'frame ' + w.join('/'); }
+  function capOk() { var s = DIR.cur, e = document.getElementById('t2say'), t = e ? e.textContent.trim() : ''; return !!s && t === s.cap && t.split(' ').length <= 10 && document.body.classList.contains('dirshot') || 'line ' + t + ' / shot ' + (s && s.cap); }
+  GXS.add({ id: 'gw-shot', name: 'Rival shot', ask: 'Is the camera on the rival\'s move (mover and target framed, central), with ONE sentence saying what it does?', seed: 5, when: booted,
+    setup: function () { chapterAct('c09', 5); DIR.freeze = false; return shotOn(function (p) { return p.rids.length >= 1 && p.cap && !p.round; }).then(function () { return wait(1150); }).then(function () { DIR.freeze = true; return wait(50); }); },
+    checks: [{ kind: 'fn', name: 'a shot is running, its places in the central 70%', fn: inFrame }, { kind: 'fn', name: 'the line is the shot\'s sentence (<= 10 words) for the whole shot', fn: capOk }, budgetC] });
+  GXS.add({ id: 'gw-beat', name: 'Battle beats', ask: 'Does the battle play in beats on its region (attacker dice, then defender dice), with the battle sentence?', seed: 6, when: booted,
+    setup: function () { chapterAct('c09', 6); DIR.freeze = false; return shotOn(function (p) { return !!(p.round && p.round.B); }).then(function () { return wait(1600); }).then(function () { DIR.freeze = true; return wait(60); }); },
+    checks: [{ kind: 'fn', name: 'battle tray in beat 2 or 3 beside the region', fn: function () { var e = document.getElementById('t2bt'); return !!e && /\bdirb\b/.test(e.className) && /\bb[23]\b/.test(e.className) || 'tray ' + (e && e.className); } }, { kind: 'fn', name: 'battle region framed', fn: inFrame }, { kind: 'fn', name: 'battle sentence', fn: function () { var r = capOk(); return r === true && /^Battle at /.test(DIR.cur.cap) || r; } }] });
 })();
