@@ -27,7 +27,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const deny = e => /menu|restart|new game|quit|settings|sound|reset|delete|erase|back to title/i.test((e.getAttribute('aria-label') || '') + ' ' + e.textContent);
     const onTop = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!t && (t === e || e.contains(t) || t.contains(e)); };
     const ring = [...document.querySelectorAll('.nx-t')].filter(vis), hitOf = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t ? (t.id || String(t.className).slice(0, 24)) : 'none'; };
-    const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' : null;
+    const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' + [...document.querySelectorAll('.gx-drawer.on')].map(d => { const q = d.getBoundingClientRect(), c = getComputedStyle(d); return ' open ' + d.id + ' ' + Math.round(q.x) + ',' + Math.round(q.y) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height) + ' op ' + c.opacity + ' z ' + c.zIndex + ' tf ' + c.transform + ' vis ' + c.visibility; }).join('') : null;
     let cand = ring.filter(onTop);
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
@@ -38,7 +38,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const busy = !!(window.UI && UI.busy);
     return { ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
   }, rnd());
-  let results = 0, idleSince = Date.now(), lastDone = null;
+  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null;
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
     if (st.done && lastDone !== st.sc + ':' + step) { const k = st.sc; if (lastDone == null || !String(lastDone).startsWith(k + ':')) { results++; log.push('result scenario ' + k + (st.won ? ' won' : ' lost')); } lastDone = k + ':' + step; }
@@ -52,7 +52,9 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const before = await sig();
     const L = p.locator('[data-wkt="1"]').first();
     try { await L.tap({ timeout: 1500 }); } catch (e) {   // pulsing buttons never count as "stable": a person still taps them, so tap again without the stability wait
-      try { await L.tap({ force: true, timeout: 1500 }); } catch (e2) { dead.push('step ' + step + ' tap failed on "' + t.txt + '": ' + e2.message.split('\n')[0].slice(0, 80)); continue; } }
+      try { await L.tap({ force: true, timeout: 1500 }); } catch (e2) {   // a control re-drawn mid-tap: a person taps again; dead only if the same control fails twice running
+        if (lastFail === t.txt) dead.push('step ' + step + ' tap failed twice on "' + t.txt + '": ' + e2.message.split('\n')[0].slice(0, 80)); lastFail = t.txt; continue; } }
+    lastFail = null;
     let changed = false; for (let w = 0; w < 6 && !changed; w++) { await p.waitForTimeout(250); changed = (await sig()) !== before; }
     if (!changed) { const busy = await p.evaluate(() => !!(window.UI && UI.busy)); if (!busy) { dead.push('step ' + step + ' no effect: "' + t.txt + '" (' + t.cls + ')'); await p.screenshot({ path: OUT + '/dead-' + step + '.png' }); } }
     log.push(step + ' ' + t.txt); if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), step, changed ? 'ok ' : 'NO ', t.txt);

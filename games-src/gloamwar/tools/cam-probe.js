@@ -57,7 +57,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       const dlg = !!document.querySelector('#arcev [data-primary], .gxc-btn.go');
       const mine = T2.myTurn() && !SIMPLE.pending && (window.DIR ? !DIR.busy() : true);
       const mapEl = document.getElementById('map'); const camMoving = !!(window.DIR && DIR.camMoving && DIR.camMoving());
-      const anim = document.querySelectorAll('#map .walker, #map .fallen, #t2bt.fresh, .t2glide').length;
+      const anim = document.querySelectorAll('#map .walker, #map .fallen, .t2glide').length + (document.getAnimations ? document.getAnimations().filter(x => x.playState === 'running' && x.effect && x.effect.getComputedTiming().iterations !== Infinity && x.effect.target && x.effect.target.closest && x.effect.target.closest('#t2bt, #map, #t2rim')).length : 0);   // finite motion only (dice tumbling, figures walking/toppling, flags); endless pulses do not count
       const busy = !!(window.DIR && DIR.busy()); const bt = (document.getElementById('t2bt') || {}).className || ''; return { t, bt, busy, shot: window.DIR && DIR.cur ? DIR.cur.id : 0, turn: G.turn, win: !!G.win, mine, dlg, pend: SIMPLE.pending || '', zoom: !!document.getElementById('t2zoom'), say: (document.querySelector('.t2say') || {}).textContent || '', anim, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), camMoving };
     });
     if (st.none) { await p.waitForTimeout(150); continue; }

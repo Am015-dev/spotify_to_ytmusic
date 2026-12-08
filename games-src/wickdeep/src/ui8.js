@@ -175,7 +175,7 @@
   var ringLast = null;
   // the scroll arrows cover 46 px at each edge: a ringed card's centre must be clear of them
   function ringInView() {
-    var t = q('#tray .nx-t'); if (!t || !t.offsetWidth) return; var key = (UI.fanFig || '') + ':' + (G ? G.round : ''); if (key === ringLast) return; ringLast = key;
+    var t = q('#tray .nx-t'); if (!t || !t.offsetWidth) return; var key = (UI.fanFig || '') + ':' + (G ? G.round : '') + ':' + (t.dataset.c || t.getAttribute('aria-label') || ''); if (key === ringLast) return; ringLast = key;
     var sc = t.closest('.fan') || $('tray'), a = sc.getBoundingClientRect(), r = t.getBoundingClientRect(), cx = (r.left + r.right) / 2;
     if (cx < a.left + 46 || cx > a.right - 46) { sc.scrollLeft += r.left < a.left ? r.left - a.left - 46 : r.right - a.right + 46; if (sc.classList.contains('fan')) UI.fanX = sc.scrollLeft; }
   }

@@ -124,7 +124,7 @@
     if (gx) return { el: gx, say: 'Close the lesson to go back.' };
     var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
     if (!G || G.done) return { el: null, say: G && G.done ? (G.done.won ? 'Room clear!' : 'Knocked out.') : '' };
-    if (UI.busy || !G.ask) return { el: null, say: 'Watch the foes act.', wait: 1 };
+    if (UI.busy || !G.ask) { var mt = G.order && G.order[G.ti] && G.order[G.ti].mt; return { el: null, say: (mt ? (D.MON[mt] || D.BOSS[mt]).n + ' turn' : 'Turns play out') + ': watching… tap the board to speed up.', wait: 1 }; }
     if (UI.insp && !UI.insp.lesson) return { el: $('inspx'), say: 'Tap Close to go back to your cards.' };
     var A = G.ask, hs = E.liveHeroes(G), two = hs.length > 1, who = function (f) { return two && f ? D.HERO[f.cls].n + ': ' : ''; };
     if (A.h === 'sel') {
