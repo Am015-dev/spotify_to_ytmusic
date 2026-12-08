@@ -340,7 +340,7 @@ var WHT = (function () {
       h.appendChild(c);
     });
     var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - 44;
-    var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * 0.7, ov);
+    var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
   }

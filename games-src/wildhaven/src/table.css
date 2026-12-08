@@ -457,3 +457,4 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 /* the iPhone with insets: the plan a little bigger (cells >= 44 px) */
 #wht.wht-short.wht-ph .wht-acts { --ah: 68px; padding-top: 10px; }
 #wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
+.wht-pc .wht-stlab { flex-basis: 112px; width: 112px; }
