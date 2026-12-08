@@ -67,7 +67,7 @@ function goalProg1(G, g) {
   switch (g.k) {
     case 'take': case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8; }, 0);
     case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3;
-    case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0);
+    case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0) + (g.env ? Math.min(g.env, sc.env || 0) * 9 : 0);
     case 'walk': return ((sc.walk || 0) + (G.F.moved || 0)) * 6 - G.F.taint * 1.5;
     case 'road': return Math.max(0, G.F.road + 1) * 7 - Math.max(0, gateDist(G.F.loc) - G.F.prog) * 3 - G.F.taint * 1.5;
     case 'safe': return -G.F.taint * 4 - (G.F.hid ? 0 : 2);
