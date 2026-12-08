@@ -5,6 +5,7 @@
 "axe_pages": [
 "gw-army-phone.json",
 "gw-battle-phone.json",
+"gw-beat-phone.json",
 "gw-book-phone.json",
 "gw-card-phone.json",
 "gw-company-phone.json",
@@ -18,6 +19,7 @@
 "gw-rival-phone.json",
 "gw-rules-phone.json",
 "gw-scen-phone.json",
+"gw-shot-phone.json",
 "gw-small-phone.json",
 "gw-story-beat-phone.json",
 "gw-story-brief-phone.json",
