@@ -11,7 +11,7 @@ function target(c, idx) {
 }
 function rateAt(hold, rs, L) { return rs.filter(r => hold ? !(r.lt != null && r.lt <= L) && (r.lt != null || r.wt != null || true) : (r.wt != null && r.wt <= L)).length / rs.length; }
 function pickL(c, idx, res, X) {
-  const hold = X.isHold(c.goal) && !(c.arc && c.arc.paths), t = target(c, idx)   // three-path chapters are won only when a path completes, lim = c.setup.lim, cap = res.cap;
+  const hold = X.isHold(c.goal) && !(c.arc && c.arc.paths), t = target(c, idx), lim = c.setup.lim, cap = res.cap;   // three-path chapters are won only when a path completes
   let best = null;
   for (let L = Math.max(2, lim - cap); L <= lim + cap; L++) {
     const r = {}; BOTS.forEach(b => { r[b] = rateAt(hold, res[b], L); });

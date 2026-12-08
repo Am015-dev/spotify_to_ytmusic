@@ -219,6 +219,16 @@ var WHT = (function () {
     return WHY[k] || 'That card cannot be played now';
   }
   function say(t) { setNews(t, 2600, true); }   // a refusal or answer to your tap: always shown
+  // review 8: a printed space answers a tap with what it is (the sentence line, <= 10 words)
+  var SPACE = { x: 'X-token space: build over it to take one', m5: 'Coin space: build over it for 5 money', card: 'Card space: build over it to take a card', rep: 'Shield space: build over it for reputation', worker: 'Helper space: build over it for a helper', cp: 'Leaf space: build over it for conservation', upgrade: 'Upgrade space: build over it to upgrade a card', inc3: 'Income space: more money at closing time' };
+  function spaceWord(G, cell) {
+    var p = G.pl[WHP.seat()], c = WH.MAP.info(p.map).cells[cell]; if (!c) return '';
+    if (/\d/.test(c.t)) return 'Locked: upgrade your Build card to build here';
+    if (c.bonus && !(p.got && p.got[cell])) return SPACE[c.bonus] || '';
+    if (c.t === 'R') return 'Rocks: rock-loving animals need a pen beside them';
+    if (c.t === 'W') return 'Pond: water animals need a pen beside it';
+    return '';
+  }
   function shake(e) { if (!e) return; e.classList.remove('wht-shake'); void e.offsetWidth; e.classList.add('wht-shake'); sfx('error'); }
   function penAt(G, seat, cell) { var p = G.pl[seat]; for (var i = 0; i < p.bld.length; i++) if (p.bld[i].cells.indexOf(cell) >= 0) return p.bld[i]; return null; }
   function penZoom(G, seat, cell) {   // tap an enclosure: a card zoom of its animals
@@ -251,7 +261,7 @@ var WHT = (function () {
       if (t.closest('.wht-rival')) { stop(); penZoom(G, G.n > 1 ? (WHP.seat() === 1 ? 0 : 1) : 0, cell); return; }
       if (P.primary && P.ghost && P.ghost.indexOf(cell) >= 0 && P.step === 2) { stop(); sfx('knock'); P.primary.fn(); return; }
       var hf = P.hex[cell];
-      if (!hf) { stop(); if (!penZoom(G, WHP.seat(), cell) && Object.keys(P.hex).length) shake(x); return; }
+      if (!hf) { stop(); if (penZoom(G, WHP.seat(), cell)) return; var sp = spaceWord(G, cell); if (sp) { sfx('slide'); say(sp); } else if (Object.keys(P.hex).length) shake(x); return; }
       stop(); hf();
       var P2 = WHP.plan(), U2 = WHP.ui();
       if (P2.primary && U2.mv && U2.mv.t === 'animal') { sfx('chirp'); P2.primary.fn(); }   // an animal goes in on the first tap
