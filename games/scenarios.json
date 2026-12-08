@@ -453,6 +453,70 @@
    "sizes": "all",
    "group": "Story",
    "mut": 0
+  },
+  {
+   "id": "dk-rd-fight",
+   "name": "Readable: Fight: losing",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-win",
+   "name": "Readable: Fight: winning",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-helper",
+   "name": "Readable: Fight: a rival helps",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-two",
+   "name": "Readable: Fight: two monsters",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-curse",
+   "name": "Readable: Kick: a curse",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-loot",
+   "name": "Readable: Kick: a card for your hand",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-won",
+   "name": "Readable: Fight won",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
+   "id": "dk-rd-run",
+   "name": "Readable: Run away",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
   }
  ],
  "emberclimb": [

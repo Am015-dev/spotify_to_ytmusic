@@ -409,7 +409,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-ph:not(.wht-handon) .wht-dock:has(.wht-hpile:not([hidden])) .wht-acts { gap: var(--g); justify-content: space-between; }
 #wht.wht-ph .wht-dock:has(.wht-hpile:not([hidden])) .wht-hand { margin-right: 0; }
 .wht-ph .wht-acts .wht-sn { left: -4px; top: -8px; }
-#wht.wht-ph .wht-tray { flex: 0 1 auto; padding: 0; justify-content: center; }
+#wht.wht-ph .wht-tray { flex: 0 1 auto; max-width: 100%; min-width: 0; padding: 0; justify-content: safe center; overflow-x: auto; }
 #wht.wht-ph .wht-tray[hidden] { display: none; }
 #wht.wht-ph .wht-hpile:not([hidden]) { position: relative; right: auto; bottom: auto; flex: 0 0 auto; width: 56px; height: 56px; --cw: 34px; --ch: 48px; }
 #wht.wht-ph .wht-hpile .wht-card { left: calc(6px + var(--d) * 4px); top: calc(2px + var(--d) * 1px); }
@@ -428,19 +428,33 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 .wht-pc .wht-boardwrap.wht-big { padding: var(--g) 16px; gap: var(--g); }
 .wht-pc .wht-acts { justify-content: center; }
 /* short phones (375x667): a compact dock so the board keeps >= 60% of the screen */
-@media (max-height: 720px) and (max-width: 719px) {
-  .wht-ph .wht-line { min-height: 32px; font-size: 16px !important; padding: 2px 8px; }
-  #wht.wht-ph .wht-acts { --ah: 72px; padding: 10px var(--g) 4px; }
-  .wht-ph .wht-acts .wht-apow { display: none; }
-  #wht.wht-ph .wht-hpile:not([hidden]) { width: 48px; height: 44px; --cw: 28px; --ch: 40px; }
-  #wht.wht-ph .wht-tok { min-height: 40px; padding: 2px 12px; }
-  .wht-ph .wht-boardwrap, .wht-ph .wht-rival { padding: 4px var(--g); gap: 4px; }
-  .wht-ph .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
-  .wht-ph .wht-stcells { height: 14px; }
-  #wht.wht-ph .wht-hand { --cw: 62px; --ch: 84px; padding-top: 6px; }
-}
+/* short usable height (375x667, or a tall phone minus its notch and home bar): a compact dock so the plan keeps big cells */
+#wht.wht-short.wht-ph .wht-line { min-height: 32px; font-size: 16px !important; padding: 2px 8px; }
+#wht.wht-short.wht-ph .wht-acts { --ah: 72px; padding: 10px var(--g) 4px; }
+#wht.wht-short.wht-ph .wht-acts .wht-apow { display: none; }
+#wht.wht-short.wht-ph .wht-hpile:not([hidden]) { width: 48px; height: 44px; --cw: 28px; --ch: 40px; }
+#wht.wht-short.wht-ph .wht-tok { min-height: 40px; padding: 2px 12px; }
+#wht.wht-short.wht-ph .wht-boardwrap, #wht.wht-short.wht-ph .wht-rival { padding: 4px var(--g); gap: 4px; }
+#wht.wht-short.wht-ph .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
+#wht.wht-short.wht-ph .wht-stcells { height: 14px; }
+#wht.wht-short.wht-ph .wht-hand { --cw: 62px; --ch: 84px; padding-top: 6px; }
 /* the board's spare height is shared equally above and below its contents (no empty band between the plan and a track) */
 #wht .wht-boardwrap:not(.wht-measure), #wht .wht-rival:not(.wht-measure) { grid-template-rows: auto auto auto auto auto; align-content: center; }
 /* while the rival acts, nothing in your dock moves (one animated group at a time: the acting board) */
 #wht.wht-wait .wht-dock *, #wht.wht-wait .wht-line { transition: none !important; animation: none !important; }
-.wht-center .wht-mapbox { background: #55803e; }
+.wht-center .wht-mapbox { background: transparent; }
+/* title without the owner's picture: the same style as the table (hedge green, the zoo's hex plots and paths), no stray painting */
+#wh-title.wh-start.wh-tclean {
+  background:
+    radial-gradient(90% 60% at 50% 35%, rgba(255, 236, 170, .18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.50' height='84' viewBox='0 0 48.50 84'%3E%3Cpath d='M24.25 0.00L48.50 14.00L48.50 42.00L24.25 56.00L0.00 42.00L0.00 14.00z M0.00 42.00L24.25 56.00L24.25 84.00L0.00 98.00L-24.25 84.00L-24.25 56.00z M48.50 42.00L72.75 56.00L72.75 84.00L48.50 98.00L24.25 84.00L24.25 56.00z M0.00 -42.00L24.25 -28.00L24.25 0.00L0.00 14.00L-24.25 0.00L-24.25 -28.00z M48.50 -42.00L72.75 -28.00L72.75 0.00L48.50 14.00L24.25 0.00L24.25 -28.00z' fill='%2386b862' stroke='%23dccaa0' stroke-width='4'/%3E%3C/svg%3E") center / 48.50px 84px,
+    #55803e;
+}
+#wh-title.wh-tclean .shade { background: linear-gradient(to bottom, rgba(30, 50, 25, .15), rgba(26, 42, 20, .82) 72%); }
+/* card names wrap at word boundaries (a long word shrinks or hyphenates, never splits mid-letter) */
+.wht-cname { overflow-wrap: anywhere; }
+#wht .wht-cname.wht-lw { font-size: 12px; letter-spacing: -.4px; }
+/* the iPhone with insets: the plan a little bigger (cells >= 44 px) */
+#wht.wht-short.wht-ph .wht-acts { --ah: 68px; padding-top: 10px; }
+#wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
+.wht-pc .wht-stlab { flex-basis: 112px; width: 112px; }

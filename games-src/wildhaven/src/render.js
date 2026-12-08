@@ -227,13 +227,13 @@ var WHR = (function () {
     var grounds = p.bld.map(function (b) { return b.blocked ? 'gravel' : penGround(I, b); });
     // paving under the whole board: the paths between the plots
     var pave = sv('g', { class: 'wh-paving' });
-    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)' })); });
+    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)', 'data-pave': c.c })); });
     s.appendChild(pave);
     I.keys.forEach(function (k) {
       var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g';
       var g = sv('g', { class: 'wh-hex wh-t' + terr, 'data-cell': k });
       var full = bi != null || terr !== 'g', fill = 'url(#whg' + seat + terr + ')';
-      if (bi != null) fill = 'url(#whpg' + seat + grounds[bi] + ')';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : 'url(#whpg' + seat + grounds[bi] + ')';
       g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], full ? 1.02 : 0.9), fill: fill, stroke: full ? 'none' : 'rgba(60,80,30,.35)', 'stroke-width': 0.8, class: 'wh-ground' }));
       if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
       if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
@@ -267,7 +267,7 @@ var WHR = (function () {
           pic.appendChild(sv('ellipse', { cx: picCell.x, cy: picCell.y + 13, rx: 12, ry: 3, fill: 'rgba(0,0,0,.28)' }));
           if (u2) { var sl = WHART.slot(stem); if (sl[2]) pic.appendChild(sv('image', { href: u2, x: picCell.x - S / 2, y: picCell.y - S / 2 - 1, width: S, height: S, preserveAspectRatio: 'xMidYMid meet' }));
             else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: picCell.x - 13.5, y: picCell.y - 14.5, width: 27, height: 27, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); } }
-          else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: BCOL[b.type] || '#b98a54', stroke: '#3a2a14', 'stroke-width': 1.4 })); var lb = sv('text', { x: picCell.x, y: picCell.y + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff' }); lb.textContent = bldName(b.type).slice(0, 1); pic.appendChild(lb); }
+          else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: BCOL[b.type] || '#b98a54', stroke: '#3a2a14', 'stroke-width': 1.4 })); var X = picCell.x, Y = picCell.y - 1; pic.appendChild(sv('path', { d: 'M' + (X - 8) + ' ' + (Y + 7) + 'v-7l8-6 8 6v7z M' + (X - 2.5) + ' ' + (Y + 7) + 'v-5h5v5', fill: '#fff8e6', stroke: '#3a2a14', 'stroke-width': 1.1, 'stroke-linejoin': 'round' })); var bt = sv('title', {}); bt.textContent = bldName(b.type); pic.appendChild(bt); }
           g.appendChild(pic);
         }
         // one animal per cell; more animals than cells (big houses) share cells two by two, smaller
