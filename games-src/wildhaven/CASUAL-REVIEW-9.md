@@ -1,0 +1,59 @@
+# Casual review 9 (phone player, no board-game experience)
+
+Running notes:
+- s001 title: hex background, Wildhaven, Play + Journey/Quick game/Lessons. Looks clean.
+- s002 journey map: "Charter" button meaning unclear; label "Lesson: Friends Abroad" squeezed on two lines.
+- s004/s015 lesson strip: the first circle "1" and its stars are cut off at the left edge of the box; the strip also runs off the right.
+- s005 board: lots of icons on the board (coin, shield, page, X, lock) with no explanation. Cards 1,4,5 face-down: why?
+- s006 pen picker: number badges (2,2,4,6,6) - cost or size? Top of the "6" badge on Petting Yard cut off.
+- s007->s008: lit hexes were a vertical column on the left, but the pen landed as a slanted 2-hex shape across the top; not what the highlight showed.
+- s008-s011: "Wait a moment for the next turn" but nothing visible happened; no rival anywhere.
+- s013: "Tap the lit pen AGAIN" - I had not tapped it before.
+- s014: wombat is a tiny green blob sitting in one hex of the 2-hex pen, off-centre. Appeal jumped to 4, nice.
+- s015 Perfect! 3 stars. Lesson 1 took ~6 taps.
+- s017 lesson 2: a pen was already on my board that I didn't build. The hand pointer sat on face-down card 4 while card 3 (Build) glowed - which one?
+- s019->s020: tapped the shield badge and the result screen popped instantly; never saw the pen land or any money pop out. "Money in the till" - which money? My money is never shown.
+- s023/s035: "No animal fits a home you can afford" - I have an empty 3-hex pen and a wombat card, and I never see how much money I have. Afford with what?
+- s024: Build now offers fewer pens than before (4 vs 6); no idea why (card position?).
+- s025/s037: the chosen pen card pops up and its number badge gets cut off at the top.
+- s030: animal cards fanned crooked (tilted left/right) - looks a bit messy.
+- s032: llama shows as a round photo token in ONE hex of its 2-hex pen, at the edge, not centred. Same with wombat in 3-hex pen (s043, stuck in the corner hex).
+- s038-s040: one hex of my new pen turned grey/dirt colour - why?
+- s043: "Tuck a card under this animal" + Stop button. No idea what tucking does. Then the result popped before I chose.
+- Lessons 1-3 never showed any rival doing anything, even though "Juniper" is named as rival.
+- s046 Scenario 1 start: hand of opening cards is a messy overlapping heap, names chopped ("Gold M", "Hel Adv", "Oce Sc", "Saddlebac k Tapir").
+- s046+: my board sits in the top 2/3 of the parchment; big empty parchment strip under it. Appeal bar has a red flag (goal?) not explained.
+- s050: after placing the tapir I got a "Take a lit card" row + "Swap Spike Devil / Swap Goldthroat Marten / Swap Science Push / Stop". Why? Card names broken mid-word ("Armore d Rhi", "Breedin g Circle", "Grassla nd Return"). Buttons bleed off both screen edges.
+- s050: tapir token sits ON the fence line at the bottom hex of the 3-hex pen.
+- Rival turn 1 (s055-s056): the screen swapped to another board (red frame, appeal 1) with caption "Juniper gained reputation this turn". No name on the board itself, I never saw what she built; "reputation" appears nowhere else.
+- s058: Build shows 8 pen cards jammed side by side, overlapping, cut off at both screen edges.
+- Rival turn 2 (s061-s063): Juniper's board again; her bottom-left pen spotlit, rest dimmed; "Juniper added a Quill Porcupine". Clear this time, but the porcupine is a tiny token.
+- s065: my Armored Rhino I just took has vanished from the animal choices; Spike Devil greyed with no reason.
+- s067: "Bonus: Goldthroat Marten this turn" + a single button "Keep Silvertip Bear" - a bear came from nowhere; no choice, no explanation.
+- Rival turn 3 (s070-s071): Juniper built a pavilion - a single gold-ringed hex on the left edge of her board. Appeal 5.
+- s072: event "The inspector visits" popup. My tap on "Give a grand tour" opened the RULES sheet instead (s073)!
+- s073 rules: a wall of text ("slot number is strength", "turn mat beside your board" - there is no turn mat I can see).
+- s074: after closing rules, the whole layout jumped - board shrank and moved up, event moved to the bottom.
+- s075: picked grand tour and instantly "Perfect!" - I never saw appeal hit 9/10 or my money change. My money has still never been shown anywhere.
+- s077: again the heap of overlapping, chopped cards on the Keep screen ("Wal", "Cri Leg", "Po Pe", "Chi Sl").
+- s081: Glass Lizard placed - appeal only 0->2. Agama 2->5. Animal tokens are round photos, tiny, always parked in one hex at the pen edge (s084 agama at bottom-left hex).
+- s084: "Sell cards for money?" - suddenly, mid-turn. How much money? What do I have? Still no money counter visible.
+- Rival turn 4 (s087-s088): Juniper's board, "Cards" tile lit gold, "Juniper took a new card". Nothing on her board changed. OK but dull.
+- s091-s092: the new pen covered the gold coin icon that was on the board - did I get the coin? No feedback.
+- Rival turn 5 (s093-s094): happened in under 2 s and I saw NOTHING - straight back to "Your turn". Missed it completely.
+- s094: Animals card (slot 2) not lit, no reason given why I can't use it.
+- s098: "Discard one card: tap it twice" right after drawing - feels like a chore, no reason given.
+- Rival turn 6 (s101-s102): Juniper built a "Splash Playground" (gold-ringed 2 hexes next to her first pen). Her appeal 6 vs my 5. Clear.
+- s104: "No animal fits a home you can afford" AGAIN while I have an empty 2-hex pen. Holding the card shows nothing.
+- s106: found my money only by opening the layers icon: "Table view" with Money 18. So I DO have money, yet "can't afford"? Contradiction / no explanation. The table view is a pure spreadsheet: "Money 18 · Appeal 5 · Conservation 0 · Reputation 1 · X-tokens 0 · Helpers free 1 of 1", "109 points to the finish line", "Break track 4/9".
+- s108-s109: took an X-token. Nothing on screen shows I now have one (the X icon on the board didn't change).
+- Rival turn 7 (s110-s111): Juniper's board, nothing lit, "gained reputation this turn". Nothing to see.
+- s112-s113: "Storm in the night" event - tapping "Repair it now" opened the RULES sheet AGAIN (2/2 times, bug). s114 layout jumps again. s115 paid "-5 money" with zero feedback.
+- s116: tapping Cards made the whole board jump up ~13 px and a little "X" coin appeared under it; s118 board jumps back down. Visible layout jumping.
+- s118: the card display shows the exact same 6 cards as 4 turns ago (s097); then I drew from the deck blind (s119) - never saw what I got.
+- Rival turn 8 (s119-s121): invisible again; straight back to "Your turn". No idea what Juniper did.
+- s124: "No animal fits a home you can afford" for the 3rd time; I'm stuck with an empty pen and can't tell what animal I'd need.
+- s125-s126: tapped the little X coin to boost the Build card to strength 4 - it works, but the X coin is tiny and floats alone under the board's left corner.
+- s127: pen picker has the "Petting Yard" card cut off at the right edge.
+- s129: pavilion built, appeal 5->6, small but nice.
+- Rival turn 9 (s130): "Juniper took two new cards". Her board now shows a pavilion I never saw her build (must have been in the invisible turn 8).
