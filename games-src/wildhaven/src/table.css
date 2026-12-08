@@ -458,3 +458,10 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-short.wht-ph .wht-acts { --ah: 68px; padding-top: 10px; }
 #wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
 .wht-pc .wht-stlab { flex-basis: 112px; width: 112px; }
+/* review 8: the rival's change is spotlit on the whole plan (no zoom): other cells dim, the changed cells pulse gold three times */
+.wh-mapsvg.wht-spot .wh-hex:not(.wh-spoton), .wh-mapsvg.wht-spot .wh-bld:not(.wh-spoton) { filter: brightness(.72) saturate(.8); transition: filter .25s; }
+.wh-mapsvg.wht-spot .wh-hex.wh-spoton polygon:first-child { stroke: #ffd447; stroke-width: 4; animation: whtSpot .6s ease-in-out 3 alternate; }
+@keyframes whtSpot { from { stroke-opacity: .35; } to { stroke-opacity: 1; } }
+/* review 8: the board never moves when the bottom panel changes: the board row has a fixed height, the panel below varies */
+#wht.wht-ph { --dockR: 252px; grid-template-rows: minmax(0, calc(100% - var(--dockR))) auto auto auto; align-content: start; }
+#wht.wht-ph.wht-short { --dockR: 200px; }

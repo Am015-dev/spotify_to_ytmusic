@@ -120,7 +120,7 @@ const CONTAIN = () => {
   delete states.ai;   // the rival's turn is checked by tests/shot-check.js (moving camera)
   const names = Object.keys(states); console.log(`${pc ? 'PC' : 'phone'} ${W}x${H}${SAT ? ' insets ' + SAT + '/' + SAB : ''}: ${names.length} states: ${names.join(', ')}`);
   const M = pc ? 16 : 8;
-  let nAnim = 0, nFrames = 0, minCell = 1e9, minShare = 1e9;
+  let nAnim = 0, nFrames = 0, minCell = 1e9, minShare = 1e9, boardAt = null;
   for (const n of names) {
     const st = states[n];
     await pg.evaluate(s => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true; const g = WH.deserialize(s.g); WHP.load(g, {}); if (s.u && Object.keys(s.u).length) WHP.set(Object.assign({}, WHP.ui(), s.u)); }, st);
@@ -132,6 +132,8 @@ const CONTAIN = () => {
       for (let f = 0; f < 60; f++) { const C = await pg.evaluate(`(${CONTAIN})()`); nFrames++; nAnim += C.n; if (C.bad.length) { bad(`${n} frame ${f}: ${C.bad.slice(0, 3).join(' | ')}`); break; } await pg.waitForTimeout(50); }
     }
     if (win) { console.log(`  ${n}: result window open, layout checks skipped`); continue; }
+    if (ONLY.includes('align') && !pc) { const br = await pg.evaluate(() => { const b = document.querySelector('#wht .wht-center > .wht-big'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round).join(','); });   // review 8: the board never moves between steps
+      if (br) { if (boardAt == null) boardAt = br; else if (br !== boardAt) bad(`${n}: the board moved (${boardAt} -> ${br})`); } }
     if (ONLY.includes('align')) { const A = await pg.evaluate(`(${ALIGN})(${M})`); if (A.v.length) bad(`${n}: ${A.v.join(' | ')}`); else console.log(`  ${n}: aligned (${A.rows.join('; ')})`); }
     if (ONLY.includes('size')) { const S = await pg.evaluate(`(${SIZE})()`); if (S.share != null) minShare = Math.min(minShare, S.share); if (S.cell) minCell = Math.min(minCell, S.cell); }
   }
