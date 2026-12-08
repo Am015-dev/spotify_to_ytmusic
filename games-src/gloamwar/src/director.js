@@ -55,7 +55,7 @@ DIR.glide = function (cam, ms, why, done) {
   var d = Math.round(DIR.ms(ms)), e = DIR.L({ ev: 'cam', why: why, ms: Math.round(ms * DIR.mul()), from: [+MV.k.toFixed(3), Math.round(MV.tx), Math.round(MV.ty)], to: [+cam.k.toFixed(3), Math.round(cam.tx), Math.round(cam.ty)] });
   m.style.transition = 'transform ' + d + 'ms cubic-bezier(.33,0,.2,1)'; DIR.moving = true; DIR.inCam = true;
   MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; try { MV.apply(); } finally { DIR.inCam = false; }
-  clearTimeout(DIR.gt); DIR.gt = setTimeout(function () { m.style.transition = ''; DIR.moving = false; e.t1 = DIR.vt(); try { MV.labels(); } catch (x) { } DIR.pin(); if (done) done(); }, d + 30);
+  clearTimeout(DIR.gt); DIR.gt = setTimeout(function () { m.style.transition = ''; DIR.moving = false; e.t1 = DIR.vt(); try { MV.labels(); MV.edge(); } catch (x) { } DIR.pin(); if (done) done(); }, d + 30);
 };
 DIR.pin = function () { DIR.saved = { k: MV.k, tx: MV.tx, ty: MV.ty, w: innerWidth, h: (document.getElementById('board') || {}).clientHeight, g: G && G.seed, turn: G && G.turn }; DIR.pin0(); };
 DIR.pin0 = function () {   // remember which region sits mid-view and where: a board resize (the tray grows) keeps it there instead of jumping
@@ -84,7 +84,7 @@ DIR.homeRids = function () {
 DIR.homeCam = function () { var r = DIR.homeRids(); if (!r.length) return null; var kMin = Math.max(DIR.kWhole(), Math.min(DIR.kRead() * .82, DIR.kMax())); return DIR.fit(r, r.length > 1 ? .86 : .5, kMin, DIR.kWhole() * (innerWidth < 700 ? 2.6 : 2.2)); };
 DIR.home = function (instant, why) {
   if (!DIR.on() && !instant) return; var cam = DIR.homeCam(); if (!cam) return;
-  if (instant) { var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.inCam = true; MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; try { MV.apply(); MV.labels(); } finally { DIR.inCam = false; } DIR.homeK = cam.k; DIR.pin(); return; }
+  if (instant) { var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.inCam = true; MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; try { MV.apply(); MV.labels(); MV.edge(); } finally { DIR.inCam = false; } DIR.homeK = cam.k; DIR.pin(); return; }
   DIR.homing = true; DIR.glide(cam, 420, why || 'home', function () { DIR.homing = false; DIR.homeK = cam.k; DIR.openDecide(); });
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
@@ -133,6 +133,9 @@ DIR.preview = function (m, side) {
   var round = evs.filter(function (e) { return e.k === 'round' && e.B; })[0], hunt = evs.filter(function (e) { return e.k === 'hunt' && e.rolls && e.rolls.length; })[0];
   if (G.F && c.F && (c.F.loc !== G.F.loc || hunt || (best && (best.e.k === 'company' || best.e.k === 'reveal' || best.e.k === 'taint')))) { add(G.F.road < 0 ? G.F.loc : null); add(c.F.road < 0 ? c.F.loc : null); }
   if (round) { add(round.to || (G.pend && G.pend.d && G.pend.d.to)); }
+  if (best && (best.e.k === 'war' || best.e.k === 'pol')) Object.keys(NATIONS).forEach(function (n) { if (best.e.x.indexOf(NATIONS[n].n) === 0) { try { add(T2.capOf(n)); } catch (e) { } } });
+  var win = ents.filter(function (e) { return e.k === 'win'; })[0];
+  if (win || c.win) { (G.scn && G.scn.goal && (G.scn.goal.rids || [G.scn.goal.rid]) || []).forEach(add); best = { e: win || { k: 'win', x: '' }, s: DIR.w10(String((win && win.x) || '').replace(/\.$/, ''), (c.win && c.win.side === T2.me() ? 'You win this chapter!' : T2.rival() + ' wins this chapter')) }; bp = 9; }
   var cap = best ? DIR.w10(best.s) : '';
   return { ents: ents, evs: evs, rids: rids.slice(0, 4), cap: cap, pri: bp, round: round, hunt: hunt, moves: mv, battle: evs.some(function (e) { return e.k === 'battle'; }), c: c };
 };
@@ -140,7 +143,7 @@ DIR.preview = function (m, side) {
 DIR.push = function (s) { s.id = (DIR.sid = (DIR.sid || 0) + 1); DIR.q.push(s); if (!DIR.cur) DIR.next(); };
 DIR.next = function () {
   if (DIR.cur) return; var s = DIR.q.shift();
-  if (!s) { DIR.cap = ''; document.body.classList.remove('dirshot'); DIR.settle(); return; }
+  if (!s) { DIR.settle(); return; }
   DIR.cur = s; DIR.closeDecide(); clearTimeout(DIR.st);
   DIR.setCap(s.cap); document.body.classList.add('dirshot');
   var V = DIR.view(), cam = null, rids = (s.rids || []).filter(function (r) { return REG[r]; }), cut = false;
@@ -160,12 +163,12 @@ DIR.act = function (s, rids, cut) {
   var V = DIR.view();
   if (rids.length && !DIR.userCam) {   // something moved the camera since the glide (a refit, a window closing): cut back to the frame before anything moves
     var want = cut && s.to ? [s.to] : rids;
-    if (!want.every(function (r) { return DIR.where(r, V) === 'c70'; })) { var c2 = DIR.fit(want, .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax()); if (c2) { var mp = document.getElementById('map'); if (mp) mp.style.transition = ''; clearTimeout(DIR.gt); DIR.moving = false; DIR.inCam = true; MV.k = c2.k; MV.tx = c2.tx; MV.ty = c2.ty; try { MV.apply(); } finally { DIR.inCam = false; } s.log.recut = 1; V = DIR.view(); } }
+    if (!want.every(function (r) { return DIR.where(r, V) === 'c70'; })) { var c2 = DIR.fit(want, .5, Math.max(DIR.kWhole(), Math.min(DIR.kRead(), DIR.kMax())), DIR.kMax()); if (c2) { var mp = document.getElementById('map'); if (mp) mp.style.transition = ''; clearTimeout(DIR.gt); DIR.moving = false; DIR.inCam = true; MV.k = c2.k; MV.tx = c2.tx; MV.ty = c2.ty; try { MV.apply(); MV.edge(); } finally { DIR.inCam = false; } s.log.recut = 1; V = DIR.view(); } }
   }
   s.log.at = DIR.vt(); s.log.inView = rids.map(function (r) { return DIR.where(r, V); });
-  if (cut && s.moves && s.moves.length) T2.glide(s.moves);
+  if (s.moves && s.moves.length && !s.replay && !s.wide) T2.glide(s.moves);
   if (s.battle2) return DIR.beats(s);
-  s.acted = true; if (s.m) DIR.doMove(s); if (!s.replay && !s.wide && !(s.moves && s.moves.length) && rids.length) { var n0 = Date.now(); rids.forEach(function (r) { T2.rings[r] = n0 + 1600; }); try { T2.paint(); } catch (e) { } } if ((s.replay || s.wide) && s.moves && s.moves.length) { T2.glide(s.moves); var now = Date.now(); rids.forEach(function (r) { T2.rings[r] = now + 1800; }); T2.paint(); }
+  s.acted = true; if (s.m) DIR.doMove(s); if (!s.replay && !s.wide && !(s.moves && s.moves.length) && rids.length && !Object.keys(T2.rings || {}).length) { T2.rings = {}; T2.rings[s.to && REG[s.to] ? s.to : rids[rids.length - 1]] = Date.now() + 1600; try { T2.paint(); } catch (e) { } }   // the ONE gold pulse if ((s.replay || s.wide) && s.moves && s.moves.length) { T2.glide(s.moves); T2.rings = {}; T2.rings[s.to && REG[s.to] ? s.to : rids[rids.length - 1]] = Date.now() + 1800; T2.paint(); }
   DIR.wait((s.dur || 650) + (s.hold || 850), function () { DIR.done(s); });
 };
 DIR.doMove = function (s) {
@@ -188,8 +191,8 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
       DIR.push({ kind: 'wide', side: sideToAct(G) === T2.me() ? other(T2.me()) : sideToAct(G), cap: cap, rids: rr.slice(0, 6), moves: mv, replay: false, wide: true, dur: 700, hold: 800, to: rr[rr.length - 1] }); return;
     }
     DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
-    if (DIR.on()) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.setCap(''); DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
-    DIR.openDecide();
+    if (DIR.on()) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
+    DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.openDecide();
   }, DIR.ms(140));
 };
 DIR.closeStretch = function () { if (DIR.turnShots.length) { DIR.lastTurn = DIR.turnShots; DIR.turnShots = []; } if (DIR.sOpen) { DIR.sOpen.t1 = DIR.vt(); DIR.sOpen = null; } };
@@ -214,6 +217,7 @@ DIR.stage = function (m, byAI, auto) {
     if (byAI && m && (m.from || m.rid)) DIR.carry = [m.from || m.rid];
     return false;
   }
+  if (!(p.moves.length || p.battle)) carry = null;
   var rids = (carry || []).concat(p.rids).filter(function (r, i, a) { return REG[r] && a.indexOf(r) === i; }).slice(0, 4);
   if (byAI && (DIR.nShots || 0) >= 4 && p.pri < 7 && !p.battle && !p.hunt) {   // a long rival turn: minor moves after the 5th shot are gathered into ONE wide shot at its end
     DIR.merged.push({ rids: rids, moves: p.moves, cap: p.cap }); DIR.mute = true; DIR.inAct = true;
