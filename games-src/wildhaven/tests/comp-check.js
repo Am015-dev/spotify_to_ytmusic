@@ -8,10 +8,11 @@
 // size:    the board is >= 60% of the screen; a zoo cell is >= 44 px (phone) on its short side.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const { chromium } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
+const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
+// --webkit: the iPhone Safari engine (iPhone 15 profile; needs PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk with webkit installed, see scripts/webkit-shot.js)
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
 const pc = a.includes('--pc'), [W, H] = arg('--size', pc ? '1366x768' : '402x874').split('x').map(Number), SAT = +arg('--sat', 0), SAB = +arg('--sab', 0);
-const ONLY = arg('--only', 'contain,align,size').split(','), SHOTS = arg('--shots', '');
+const ONLY = arg('--only', 'contain,align,size').split(','), SHOTS = arg('--shots', ''), WK = a.includes('--webkit'), STATES = arg('--states', '');
 const file = path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
 let fails = 0; const bad = (m) => { fails++; console.log('FAIL ' + m); };
 // the 12 sampled states of the indicator audit (same builder), plus a late game with full pens
@@ -108,8 +109,8 @@ const CONTAIN = () => {
   return out;
 };
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-  const ctx = await b.newContext(pc ? { viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const b = WK ? await webkit.launch() : await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const ctx = await b.newContext(WK ? { ...devices['iPhone 15'] } : pc ? { viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.route('http://wh.test/**', r => { const u = new URL(r.request().url()); const f = u.pathname === '/' ? file : path.join(ROOT, 'games', 'wildhaven', u.pathname);
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: f.endsWith('.webp') ? 'image/webp' : 'text/html' }); });
@@ -118,7 +119,8 @@ const CONTAIN = () => {
   await pg.goto('http://wh.test/?fx=1'); await pg.waitForTimeout(500);
   const states = Object.assign(await pg.evaluate(`(${MAKE0})()`), await pg.evaluate(`(${LATE})()`));
   delete states.ai;   // the rival's turn is checked by tests/shot-check.js (moving camera)
-  const names = Object.keys(states); console.log(`${pc ? 'PC' : 'phone'} ${W}x${H}${SAT ? ' insets ' + SAT + '/' + SAB : ''}: ${names.length} states: ${names.join(', ')}`);
+  if (STATES) Object.keys(states).forEach(k => { if (!STATES.split(',').includes(k)) delete states[k]; });
+  const names = Object.keys(states); console.log(`${WK ? 'WEBKIT iPhone 15 ' : ''}${pc ? 'PC' : 'phone'} ${W}x${H}${SAT ? ' insets ' + SAT + '/' + SAB : ''}: ${names.length} states: ${names.join(', ')}`);
   const M = pc ? 16 : 8;
   let nAnim = 0, nFrames = 0, minCell = 1e9, minShare = 1e9, boardAt = null;
   for (const n of names) {
