@@ -13,7 +13,7 @@ function startBattle(G, s, from, to, u, o) {
     return;
   }
   attackedNations(G, ar.def, 'attacked');
-  log(G, s, (s === 'D' ? 'Dawn' : 'Gloam') + (B.siege ? ' storms the walls of ' : B.sortie ? ' sallies out at ' : ' attacks ') + REG[to].n, 'battle');
+  log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + (B.siege ? ' storms the walls of ' : B.sortie ? ' sallies out at ' : ' attacks ') + REG[to].n, 'battle');
   ev(G, { k: 'battle', from: from, to: to, s: s });
   G.pend = { h: 'battle', side: B.ds, d: B };
   if (!B.siege && !B.sortie && REG[to].set === 'strong' && controller(G, to) === B.ds && !inAt(G, to)) { B.stage = 'choose'; return; }
@@ -128,7 +128,7 @@ function resolveRound(G, B) {
   B.last = { round: B.round, ra: ra, rd: rd, hA: hA, hD: hD, takenA: takenA, takenD: takenD, cards: { att: B.cards.att || null, def: B.cards.def || null }, A: A, D: D };
   ['att', 'def'].forEach(function (r) { if (B.cards[r]) G.disc.push(B.cards[r]); }); var usedCards = B.cards; B.cards = {};
   if (B.round === 1 && (usedCards.att || usedCards.def)) { var ms = G.C.marshal; if (ms && (ms === B.to || ms === B.from) && usedCards[B.as === 'G' ? 'att' : 'def']) { drawCard(G, 'G', G.deck.GC.length ? 'GC' : 'GS'); } }
-  log(G, null, 'Round ' + B.round + ': ' + (B.as === 'D' ? 'Dawn' : 'Gloam') + ' ' + hA + ' hit' + (hA === 1 ? '' : 's') + ', ' + (B.ds === 'D' ? 'Dawn' : 'Gloam') + ' ' + hD, 'round');
+  log(G, null, 'Round ' + B.round + ': ' + (B.as === 'D' ? 'Empire' : 'Night Court') + ' ' + hA + ' hit' + (hA === 1 ? '' : 's') + ', ' + (B.ds === 'D' ? 'Empire' : 'Night Court') + ' ' + hD, 'round');
   ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from, as: B.as });
   ar = bArmies(G, B); var ua = units(ar.att), ud = units(ar.def);
   if (ud === 0) { wipe(G, B, false); if (ua > 0 && !B.siege && !B.sortie) { B.stage = 'advance'; G.pend.side = B.as; B.won = true; return; } if (B.siege) captureSiege(G, B); endBattle(G, B, 'won'); return; }

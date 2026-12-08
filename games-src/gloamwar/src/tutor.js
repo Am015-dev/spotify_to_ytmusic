@@ -2,23 +2,23 @@
    Every window floats, drags, minimises to a chip and closes. Nothing dims the screen or blocks a tap. */
 var TUT_DICE = { D: ['C', 'M', 'X', 'E'], G: ['A', 'M', 'C', 'E', 'X', 'A', 'M'] };
 var LEGEND = [
-  ['ico-army', 'Army', 'Round token, big number = troops. Blue is Dawn, red is Gloam.', function () { return '<circle cx="20" cy="20" r="17" fill="#0d0a07"/><circle cx="20" cy="20" r="14" fill="#1d4fae" stroke="#fff" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Arial">3</text>'; }],
-  ['ico-elite', 'Knight troops', 'Gold square on an army: how many knights. An knight takes two hits.', function () { return '<rect x="7" y="7" width="26" height="26" rx="4" fill="#f2c230" stroke="#0d0a07" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" font-family="Arial">2</text>'; }],
-  ['ico-leader', 'Captain', 'White shield on an army: captains let you re-roll misses.', function () { return '<path transform="translate(20,20)" d="' + shieldD(28) + '" fill="#fff" stroke="#0d0a07" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4fae" font-family="Arial">1</text>'; }],
+  ['ico-army', 'Army', 'Round token, big number = troops. Blue is Empire, red is Night Court.', function () { return '<circle cx="20" cy="20" r="17" fill="#0d0a07"/><circle cx="20" cy="20" r="14" fill="#1d4fae" stroke="#fff" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Arial">3</text>'; }],
+  ['ico-elite', 'Cataphract troops', 'Gold square on an army: how many cataphracts. A cataphract takes two hits.', function () { return '<rect x="7" y="7" width="26" height="26" rx="4" fill="#f2c230" stroke="#0d0a07" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" font-family="Arial">2</text>'; }],
+  ['ico-leader', 'Strategos', 'White shield on an army: strategoi let you re-roll misses.', function () { return '<path transform="translate(20,20)" d="' + shieldD(28) + '" fill="#fff" stroke="#0d0a07" stroke-width="2.5"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4fae" font-family="Arial">1</text>'; }],
   ['ico-garrison', 'Besieged garrison', 'Square token: troops inside their walls. Hard to attack.', function () { return '<rect x="6" y="9" width="28" height="26" rx="4" fill="#b3161c" stroke="#fff" stroke-width="2.5"/><path d="M6,9 h6 v-4 h6 v4 h6 v-4 h6 v4 h4" fill="none" stroke="#fff" stroke-width="2"/>'; }],
-  ['ico-rider', 'Shade Rider', 'Black disc with a wraith: a Gloam captain that flies anywhere.', function () { return '<circle cx="20" cy="20" r="16" fill="#0d0a07" stroke="#ff4b4b" stroke-width="2.5"/>' + icoPath('wraith', 20, 19, 24, '#fff'); }],
-  ['ico-hero', 'Hero', 'Light shield: a Dawn champion who leads armies.', function () { return '<path transform="translate(20,20)" d="' + shieldD(30) + '" fill="#f4f1ea" stroke="#1d4fae" stroke-width="3"/>' + icoPath('sword', 20, 19, 20, '#1d4fae'); }],
-  ['ico-minion', 'Minion', 'Dark shield: a Gloam champion. Each gives the Gloam +1 die.', function () { return '<path transform="translate(20,20)" d="' + shieldD(30) + '" fill="#2a0d0d" stroke="#b3161c" stroke-width="3"/>' + icoPath('skull', 20, 19, 20, '#ff6b6b'); }],
-  ['ico-company', 'The Lantern', 'Lantern disc: carries the Crown. Black while hidden, red once found.', function () { return '<circle cx="20" cy="20" r="16" fill="#14100c" stroke="#ffcf5a" stroke-width="3"/>' + icoPath('lantern', 20, 19, 20, '#ffcf5a'); }],
-  ['ico-progress', 'Lantern steps', 'Gold +N on the lantern: steps walked since it was last seen.', function () { return '<circle cx="20" cy="20" r="14" fill="#ffcf5a" stroke="#0d0a07" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="15" font-weight="700" font-family="Arial">+2</text>'; }],
-  ['ico-strong', 'Stronghold', 'Square castle plate, 2 points. Plate colour = who holds it.', function () { return plateSvg('strong', 20, 20, '#1d4fae').replace(/46/g, '30'); }],
+  ['ico-rider', 'Lamp Wraith', 'Black disc with a wraith: a Night Court strategos that flies anywhere.', function () { return '<circle cx="20" cy="20" r="16" fill="#0d0a07" stroke="#ff4b4b" stroke-width="2.5"/>' + icoPath('wraith', 20, 19, 24, '#fff'); }],
+  ['ico-hero', 'Hero', 'Light shield: an Empire champion who leads armies.', function () { return '<path transform="translate(20,20)" d="' + shieldD(30) + '" fill="#f4f1ea" stroke="#1d4fae" stroke-width="3"/>' + icoPath('sword', 20, 19, 20, '#1d4fae'); }],
+  ['ico-minion', 'Minion', 'Dark shield: a Night Court champion. Each gives the Night Court +1 die.', function () { return '<path transform="translate(20,20)" d="' + shieldD(30) + '" fill="#2a0d0d" stroke="#b3161c" stroke-width="3"/>' + icoPath('skull', 20, 19, 20, '#ff6b6b'); }],
+  ['ico-company', 'The Relic', 'Relic disc: carries the Relic. Black while hidden, red once found.', function () { return '<circle cx="20" cy="20" r="16" fill="#14100c" stroke="#ffcf5a" stroke-width="3"/>' + icoPath('lantern', 20, 19, 20, '#ffcf5a'); }],
+  ['ico-progress', 'Relic steps', 'Gold +N on the relic: steps walked since it was last seen.', function () { return '<circle cx="20" cy="20" r="14" fill="#ffcf5a" stroke="#0d0a07" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="15" font-weight="700" font-family="Arial">+2</text>'; }],
+  ['ico-strong', 'Stronghold', 'Square fortress plate, 2 points. Plate colour = who holds it.', function () { return plateSvg('strong', 20, 20, '#1d4fae').replace(/46/g, '30'); }],
   ['ico-city', 'City', 'Round town plate, 1 point. Plate colour = who holds it.', function () { return '<circle cx="20" cy="20" r="16" fill="#b3161c" stroke="#fff" stroke-width="3"/>' + icoPath('city', 20, 20, 22, '#fff'); }],
   ['ico-fort', 'Fortification', 'Diamond plate: a river crossing that defends well. No points.', function () { return '<path d="M20,3 L37,20 L20,37 L3,20Z" fill="#1d4fae" stroke="#fff" stroke-width="3"/>' + icoPath('fort', 20, 20, 18, '#fff'); }],
   ['ico-town', 'Town', 'Small round plate: musters troops. No points.', function () { return '<circle cx="20" cy="20" r="13" fill="#1d4fae" stroke="#fff" stroke-width="3"/>' + icoPath('watch', 20, 20, 16, '#fff'); }],
   ['ico-mountain', 'Mountain wall', 'Grey peaks: nobody crosses them.', function () { return peak(20, 26, 30); }],
   ['ico-river', 'River', 'Blue line: only a border, armies may cross.', function () { return '<path d="M2,30 C12,10 26,34 38,12" fill="none" stroke="#0d0a07" stroke-width="7"/><path d="M2,30 C12,10 26,34 38,12" fill="none" stroke="#6fb0dc" stroke-width="4"/>'; }],
-  ['ico-road', 'Ashen Road step', 'Numbered gold dots: the last 5 steps to the Kiln.', function () { return '<circle cx="20" cy="20" r="13" fill="#1a1410" stroke="#ffcf5a" stroke-width="3"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#ffcf5a" font-family="Arial">3</text>'; }],
-  ['ico-kiln', 'The Kiln', 'Orange mountain: bring the Lantern here to win.', function () { return '<circle cx="20" cy="20" r="17" fill="#1a1410" stroke="#ff7a1a" stroke-width="3"/>' + icoPath('volcano', 20, 20, 24, '#ff7a1a'); }]];
+  ['ico-road', 'Furnace Road step', 'Numbered gold dots: the last 5 steps to the Furnace.', function () { return '<circle cx="20" cy="20" r="13" fill="#1a1410" stroke="#ffcf5a" stroke-width="3"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#ffcf5a" font-family="Arial">3</text>'; }],
+  ['ico-kiln', 'The Furnace', 'Orange mountain: bring the Relic here to win.', function () { return '<circle cx="20" cy="20" r="17" fill="#1a1410" stroke="#ff7a1a" stroke-width="3"/>' + icoPath('volcano', 20, 20, 24, '#ff7a1a'); }]];
 function infoKey(k) { var x = LEGEND.filter(function (l) { return l[0] === 'ico-' + k; })[0]; if (x) TUT.win('info', x[1], '<p>' + x[2] + '</p>', { near: true }); }
 var TUT = { on: false, done: {}, cur: null };
 TUT.stop = function () { TUT.on = false; ['lessons', 'guide', 'lesson'].forEach(function (k) { TUT.close(k); }); TUT.ring(null); TUT.guideOff(); document.body.classList.remove('tut'); };
@@ -60,7 +60,7 @@ function helpMenu() {
 }
 function openLegend() {
   var present = {}; document.querySelectorAll('#map [class*="ico-"]').forEach(function (e) { (e.getAttribute('class') || '').split(/\s+/).forEach(function (c) { if (c.indexOf('ico-') === 0) present[c] = 1; }); });
-  var html = '<div id="legend">' + LEGEND.map(function (l) { return '<div class="lg" data-k="' + l[0] + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + l[3]() + '</svg><div><b>' + l[1] + '</b><span>' + l[2] + '</span></div></div>'; }).join('') + '</div><p class="why"><b>Region colour = nation.</b> Tap anything on the map for its name.</p><div style="display:flex;flex-wrap:wrap;gap:6px">' + NAT_ORDER.map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:.87rem"><i style="width:16px;height:16px;border-radius:4px;border:2px solid #14100c;background:' + TINT[k] + '"></i>' + NATIONS[k].short + ' (' + (NATIONS[k].side === 'D' ? 'Dawn' : 'Gloam') + ')</span>'; }).join('') + '</div>';
+  var html = '<div id="legend">' + LEGEND.map(function (l) { return '<div class="lg" data-k="' + l[0] + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + l[3]() + '</svg><div><b>' + l[1] + '</b><span>' + l[2] + '</span></div></div>'; }).join('') + '</div><p class="why"><b>Region colour = nation.</b> Tap anything on the map for its name.</p><div style="display:flex;flex-wrap:wrap;gap:6px">' + NAT_ORDER.map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:.87rem"><i style="width:16px;height:16px;border-radius:4px;border:2px solid #14100c;background:' + TINT[k] + '"></i>' + NATIONS[k].short + ' (' + (NATIONS[k].side === 'D' ? 'Empire' : 'Night Court') + ')</span>'; }).join('') + '</div>';
   TUT.win('key', 'Map key', html, { chip: 'Key' });
   try { if (window.TUT && TUT.on) TUT.act({ what: 'legend' }); } catch (e) { }
 }
@@ -70,10 +70,10 @@ var HUD_PARTS = [
   ['#helpB', 'Help', 'Opens this guide, the lessons, the map key and the rules.'],
   ['#logB', 'War log', 'Everything that happened, including every dice roll.'],
   ['#msg', 'What to do now', 'One line that always says your next step.'],
-  ['#cD', 'Dawn card', 'Dawn points to win, troops and regions held. Tap for the list.'],
-  ['#cG', 'Gloam card', 'Gloam points to win, troops and regions held. Tap for the list.'],
-  ['#cT', 'Danger track', 'At 12 danger the Gloam wins. The Hunt pushes it up.'],
-  ['#rival', 'Rival dice', 'The dice the rival rolled this turn, and its hunt box.'],
+  ['#cD', 'Empire card', 'Empire points to win, troops and regions held. Tap for the list.'],
+  ['#cG', 'Night Court card', 'Night Court points to win, troops and regions held. Tap for the list.'],
+  ['#cT', 'Corruption track', 'At 12 corruption the Night Court wins. The Watch pushes it up.'],
+  ['#rival', 'Rival dice', 'The dice the rival rolled this turn, and its watch box.'],
   ['#keyB', 'Map key', 'What every token and icon on the map means.'],
   ['#bulbbtn', 'Hint', 'Suggests a good move when you are stuck.'],
   ['#zin', 'Zoom', 'Zoom in and out; you can also pinch and drag the map.'],
@@ -81,7 +81,7 @@ var HUD_PARTS = [
   ['#mydice', 'Your dice', 'Your action dice. Tap one, then choose what it does.'],
   ['#tCards', 'Cards', 'Your hand of cards; the number is how many.'],
   ['#tNat', 'Nations', 'How close each nation is to war; the number is how many fight.'],
-  ['#tComp', 'Lantern', 'The Lantern and its danger; the number is the danger.'],
+  ['#tComp', 'Relic', 'The Relic and its corruption; the number is the corruption.'],
   ['#acts', 'Choices', 'The things you can do right now.']];
 TUT.guideOff = function () { var g = document.getElementById('guide'); if (g) g.remove(); };
 TUT.guideOn = function () {
@@ -117,14 +117,14 @@ TUT.guide = function () {
 /* ---- lessons: a tick-off checklist on the real board, any order */
 var q = function (s) { return function () { return document.querySelector(s); }; };
 var LESSONS = [
-  { id: 'win', t: 'What wins', target: q('#cD'), say: ['The Dawn wins by carrying the Lantern into the Kiln, or by taking 4 points of Gloam strongholds and cities.', 'The Gloam wins with 10 points of Dawn places, or when danger reaches 12.'], why: 'So every move either walks the Lantern or guards your points.', ok: function (a) { return a.what === 'vp'; } },
-  { id: 'turn', t: 'How a turn works', target: q('#phase'), say: ['Each turn has phases: Lantern (hide or reveal it), Hunt (the Gloam sets dice aside to hunt), then Actions.', 'In Actions both sides take turns, one die each, until all dice are used.'], why: 'The strip under the banner shows where you are in the turn.', ok: function (a) { return a.what === 'move' && G && G.phase === 'act'; } },
-  { id: 'dice', t: 'Your action dice', target: function () { return document.querySelector('#mydice .die.can') || document.querySelector('#mydice'); }, say: ['Each die face is a kind of action: hood = Character (the Lantern and heroes), crossed swords = Army, scroll = Muster (troops and nations), helmet = Muster or Army, raven = Event (cards).', 'Tap a die to see what it can do.'], why: 'Dice are your whole budget: plan which job each one does.', ok: function (a) { return a.what === 'die'; } },
+  { id: 'win', t: 'What wins', target: q('#cD'), say: ['The Empire wins by carrying the Relic into the Furnace, or by taking 4 points of Night Court strongholds and cities.', 'The Night Court wins with 10 points of Empire places, or when corruption reaches 12.'], why: 'So every move either walks the Relic or guards your points.', ok: function (a) { return a.what === 'vp'; } },
+  { id: 'turn', t: 'How a turn works', target: q('#phase'), say: ['Each turn has phases: Relic (hide or reveal it), Watch (the Night Court sets dice aside to hunt), then Actions.', 'In Actions both sides take turns, one die each, until all dice are used.'], why: 'The strip under the banner shows where you are in the turn.', ok: function (a) { return a.what === 'move' && G && G.phase === 'act'; } },
+  { id: 'dice', t: 'Your action dice', target: function () { return document.querySelector('#mydice .die.can') || document.querySelector('#mydice'); }, say: ['Each die face is a kind of action: hood = Envoy (the Relic and heroes), crossed swords = March, scroll = Levy (troops and nations), helmet = Legion (march or levy), raven = Decree (cards).', 'Tap a die to see what it can do.'], why: 'Dice are your whole budget: plan which job each one does.', ok: function (a) { return a.what === 'die'; } },
   { id: 'move', t: 'Move an army', target: function () { return document.querySelector('#mydice .die.can[data-f="X"]') || document.querySelector('#acts .act[data-key="amove"]') || document.querySelector('#dyn .tok.legal'); }, say: ['Tap the helmet or crossed-swords die, then Move armies.', 'Tap a glowing army, then a glowing region next to it.'], why: 'Armies must stand next to a target before they can attack it.', ok: function (a) { return a.what === 'move' && a.side === UI.side && (a.evs || []).some(function (e) { return e.k === 'move' && e.s === UI.side; }); } },
-  { id: 'attack', t: 'Attack and dice', target: q('#cG'), say: ['An attack rolls one die per troop, up to 5. Each 5 or 6 is a hit (a 1 always misses); captains re-roll misses.', 'Each hit removes a troop. Only nations at war can attack.'], why: 'Big armies hit more often, so gather troops before you strike.', ok: function (a) { return a.what === 'move' && (a.evs || []).some(function (e) { return e.k === 'battle' || e.k === 'round'; }); } },
-  { id: 'card', t: 'Use a card', target: q('#tCards'), say: ['The Event die draws a card or plays one. The badge shows how many you hold.', 'Cards also help in battles: one is played each round.'], why: 'Cards bend the rules in your favour at the right moment.', ok: function (a) { return a.what === 'move' && (a.evs || []).some(function (e) { return e.k === 'card' || e.k === 'draw'; }) || a.what === 'cards'; } },
-  { id: 'track', t: 'The danger track', target: q('#cT'), say: ['When the Lantern moves, the Gloam rolls its hunt dice. Each 6 finds it and adds danger.', 'Danger never goes down easily: at 12 the Gloam wins.'], why: 'Move the Lantern in bursts, and hide again when the hunt grows.', ok: function (a) { return a.what === 'taint'; } },
-  { id: 'end', t: 'What ends the game', target: q('#cG'), say: ['The game ends at once when the Lantern reaches the Kiln or danger hits 12.', 'Points are checked at the end of each turn.'], why: 'A race: the Dawn sprints, the Gloam counts points and danger.', ok: function () { return false; } }];
+  { id: 'attack', t: 'Attack and dice', target: q('#cG'), say: ['An attack rolls one die per troop, up to 5. Each 5 or 6 is a hit (a 1 always misses); strategoi re-roll misses.', 'Each hit removes a troop. Only nations at war can attack.'], why: 'Big armies hit more often, so gather troops before you strike.', ok: function (a) { return a.what === 'move' && (a.evs || []).some(function (e) { return e.k === 'battle' || e.k === 'round'; }); } },
+  { id: 'card', t: 'Use a card', target: q('#tCards'), say: ['The Decree die draws a card or plays one. The badge shows how many you hold.', 'Cards also help in battles: one is played each round.'], why: 'Cards bend the rules in your favour at the right moment.', ok: function (a) { return a.what === 'move' && (a.evs || []).some(function (e) { return e.k === 'card' || e.k === 'draw'; }) || a.what === 'cards'; } },
+  { id: 'track', t: 'The corruption track', target: q('#cT'), say: ['When the Relic moves, the Night Court rolls its Watch dice. Each 6 finds it and adds corruption.', 'Corruption never goes down easily: at 12 the Night Court wins.'], why: 'Move the Relic in bursts, and hide again when the Watch grows.', ok: function (a) { return a.what === 'taint'; } },
+  { id: 'end', t: 'What ends the game', target: q('#cG'), say: ['The game ends at once when the Relic reaches the Furnace or corruption hits 12.', 'Points are checked at the end of each turn.'], why: 'A race: the Empire sprints, the Night Court counts points and corruption.', ok: function () { return false; } }];
 TUT.lessons = function () {
   var n = LESSONS.filter(function (l) { return TUT.done[l.id]; }).length;
   var html = '<p>' + n + ' of ' + LESSONS.length + ' done. Pick any lesson; you can keep playing while you learn.</p><ul>' + LESSONS.map(function (l) { return '<li class="' + (TUT.done[l.id] ? 'done' : '') + '"><button type="button" data-l="' + l.id + '"><i>' + (TUT.done[l.id] ? '✓' : '') + '</i>' + l.t + '</button></li>'; }).join('') + '</ul>';
@@ -141,7 +141,7 @@ TUT.lesson = function (id) {
 TUT.tick = function (id) {
   TUT.done[id] = 1; TUT.close('lesson'); TUT.cur = null; TUT.close('lessons');
   var left = LESSONS.filter(function (l) { return !TUT.done[l.id]; });
-  if (!left.length) { TUT.win('lesson', 'You know the basics', '<p>Hide the Lantern, wake the nations, and reach the Kiln.</p><p class="why">The ? button reopens the guide, the lessons and the map key at any time.</p><div class="row2"><button type="button" class="pri" id="lDone">Play on</button></div>', {}); $('#lDone').onclick = function () { TUT.close('lesson'); TUT.on = false; ls('gw-played', 1); }; return; }
+  if (!left.length) { TUT.win('lesson', 'You know the basics', '<p>Hide the Relic, wake the nations, and reach the Furnace.</p><p class="why">The ? button reopens the guide, the lessons and the map key at any time.</p><div class="row2"><button type="button" class="pri" id="lDone">Play on</button></div>', {}); $('#lDone').onclick = function () { TUT.close('lesson'); TUT.on = false; ls('gw-played', 1); }; return; }
   TUT.lessons();
 };
 TUT.act = function (a) {
@@ -155,3 +155,27 @@ function startTutorial() {
   startGame({ side: 'D', level: 'easy', seed: 4242, mode: 'tut', dice: TUT_DICE });
   setTimeout(function () { TUT.guide(); }, 350);
 }
+// ---- first time the Watch finds the relic: one bubble next to "Hide the relic" says what hiding does (once per player, then never again)
+(function () {
+  var KEY = 'gw-taught-hide', tip = null, tm = 0, done = false;
+  try { done = !!localStorage.getItem(KEY); } catch (e) { }
+  function drop() { clearTimeout(tm); if (tip) { tip.remove(); tip = null; } }
+  function find() { var bs = document.querySelectorAll('#sdock .sbtn'); for (var i = 0; i < bs.length; i++) { var b = bs[i].querySelector('b'); if (b && /^Hide the relic/i.test(b.textContent)) return bs[i]; } return null; }
+  function check() {
+    var b = find();
+    if (!b) { drop(); return; } if (tip || done) return;
+    var r = b.getBoundingClientRect(); if (!r.width) return;
+    done = true; try { localStorage.setItem(KEY, '1'); } catch (e) { }
+    tip = document.createElement('div'); tip.className = 'gwtip'; tip.setAttribute('role', 'status');
+    tip.textContent = 'The Watch found the relic. Hide it first: a hidden relic can walk again, and the Watch loses its trail.';
+    var pc = innerWidth >= 900, w = Math.min(320, innerWidth - 32);
+    tip.style.cssText = 'position:fixed;z-index:60;width:' + w + 'px;padding:10px 12px;border-radius:12px;background:#fff4dc;color:#2a1d10;border:2px solid #c9662a;box-shadow:0 6px 18px rgba(0,0,0,.45);font:600 ' + (pc ? 17 : 15) + 'px/1.3 "Alegreya Sans",Arial,sans-serif;cursor:pointer';
+    document.body.appendChild(tip);
+    var h = tip.offsetHeight, x = Math.max(16, Math.min(innerWidth - w - 16, r.left + r.width / 2 - w / 2)), y = r.top - h - 12;
+    if (pc && r.left > w + 40) { x = r.left - w - 12; y = r.top + r.height / 2 - h / 2; }
+    tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
+    tip.addEventListener('click', drop); tm = setTimeout(drop, 9000);
+  }
+  function hook() { var d = document.getElementById('sdock'); if (!d) { setTimeout(hook, 500); return; } new MutationObserver(function () { setTimeout(check, 60); }).observe(d, { childList: true, subtree: true }); }
+  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') setTimeout(hook, 500);
+})();

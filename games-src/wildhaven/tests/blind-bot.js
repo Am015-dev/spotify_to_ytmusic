@@ -38,7 +38,7 @@ const file = a.includes('--file') ? a[a.indexOf('--file') + 1] : path.join(ROOT,
         if (ov) return vis(ov.querySelector('.gxc-sheet .gxc-btn.go') || ov.querySelector('.gxc-scene .gxc-btn.go') || ov.querySelector('.gxc-boss .gxc-btn.go') || ov.querySelector('.gxc-node.next'));
         const go = vis(document.querySelector('#wh-go:not(:disabled)')); if (go) return go;
         // no primary: the first lit target (what the turn rail says to tap); never an unlit one
-        for (const q of ['#wh-map .wh-hex.wh-legal .wh-hit', '#wh-hand .wh-card.wh-ok', '.wh-choice', '.wh-chip.wh-ok:not(.wh-sel)', '.wh-act.wh-ok']) { let e = [...document.querySelectorAll(q)].filter(x => vis(x)); if (q === '.wh-act.wh-ok' && e.length > 1) { const l = window.__lastAct; e = e.filter(x => x.getAttribute('data-act') !== l).concat(e); }   // no memory of rules: just do not repeat the card you used last
+        for (const q of ['#wh-map .wh-hex.wh-legal .wh-hit', '#wh-hand .wh-card.wh-ok', '[data-disp].wh-ok', '.wh-choice', '.wh-chip.wh-ok:not(.wh-sel)', '.wh-act.wh-ok']) { let e = [...document.querySelectorAll(q)].filter(x => vis(x)); if (q === '.wh-act.wh-ok' && e.length > 1) { const l = window.__lastAct; e = e.filter(x => x.getAttribute('data-act') !== l).concat(e); }   // no memory of rules: just do not repeat the card you used last
           if (e.length) { if (q.startsWith('.wh-chip') && e.length > 1) return vis(e[1]);   // not the smallest fence: blind but not silly
             if (q === '.wh-act.wh-ok') window.__lastAct = e[0].getAttribute('data-act'); return vis(e[0]); } }
         return null;

@@ -3,7 +3,7 @@
 // args 7: seed offset (games off..off+N-1); LIMCAP=1 stops each game at the chapter's own limit.
 // Engine runs in this context (vm.runInThisContext): ~3x faster than load.js's sandbox.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
+['names.js', 'map.js', 'data.js', 'cards.js', 'engine.js', 'combat.js', 'effects.js', 'ai.js', 'campaign.js', 'arc.js'].forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, 'src', f), 'utf8'), { filename: f }));
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'campaign.json'), 'utf8'));
 function simChapter(c, N, cap, opt) {
   opt = opt || {};
@@ -19,6 +19,7 @@ function simChapter(c, N, cap, opt) {
     AI.s = 99 + g * 13;
     const me = c.setup.side, pm = [0], pd = [0]; let k = 0;
     while (!G.win && !bad && k < 9000 && G.turn <= cap) {
+      if (ARC.due(G)) ARC.choose(G, (g >> 1) % 2 ? 'b' : 'a');   // the mid-chapter event card: both choices get played
       const s = sideToAct(G), real = s === me && validMoves(G).length > 1, m = AI.move(G, s === me ? 'normal' : c.opponent.aiLevel);
       if (!m) { bad = 'no move'; break; }
       try { performMove(G, m); } catch (e) { bad = 'throw ' + e.message; break; }
