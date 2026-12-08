@@ -420,6 +420,10 @@
    ['loot', 'Kick: a card for your hand', function () { var c = pull(doorOf('race') || doorOf('class')); takeKicked(P(0), c); }],
    ['won', 'Fight won: loot and level', function () { P(0).lvl = 8; var m = pull(monOf(1, 4)); takeKicked(P(0), m); gameAct({ act: 'fight' }, 0);
      for (var k = 0; k < 20 && G.cb; k++) { var s = sideToAct(); if (s < 0) break; var vm = validMoves(s); gameAct(vm.filter(function (x) { return x.act === 'pass'; })[0] || vm.filter(function (x) { return x.act === 'fight'; })[0] || vm[0], s); } }],
+   ['four', 'Fight: four heroes, gear worn, a help offer', function () { newGame('solo', 4); UI.hints = false; G.learn = false; G.active = 0; G.phase = 'main'; P(0).lvl = 3;
+     var it = function (sl) { return Object.keys(G.C).map(Number).filter(function (i) { var c = cd(i); return c.t === 'item' && c.slot === sl && G.tr.indexOf(i) >= 0; })[0]; };
+     ['armor', 'head', 'foot'].forEach(function (sl, k) { var x = it(sl); if (x != null) { pull(x); P(0).eq.push({ id: x, on: k !== 0 }); } });
+     var m = pull(monOf(8, 12)); takeKicked(P(0), m); G.q = { who: 0, kind: 'help', from: 1, n: 1 }; }],
    ['run', 'Run away: the dice', function () { P(0).lvl = 2; var m = pull(monOf(10, 13)); takeKicked(P(0), m); gameAct({ act: 'run' }, 0); }]
   ].forEach(function (d, i) {
     GXS.add({

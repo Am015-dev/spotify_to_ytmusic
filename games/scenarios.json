@@ -511,6 +511,14 @@
    "mut": 0
   },
   {
+   "id": "dk-rd-four",
+   "name": "Readable: Fight: four heroes, gear worn, a help offer",
+   "ask": "Is the centre card big, its name, level and text readable?",
+   "sizes": "all",
+   "group": "Readable",
+   "mut": 0
+  },
+  {
    "id": "dk-rd-run",
    "name": "Readable: Run away",
    "ask": "Is the centre card big, its name, level and text readable?",

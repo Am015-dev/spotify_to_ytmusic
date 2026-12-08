@@ -17,7 +17,9 @@ function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bf
 // the stage card takes the table's free height (a bigger picture), never more than a real card's shape
 function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const cs=[...ar.querySelectorAll('.card.stg')];if(!cs.length)return;cs.forEach(e=>e.style.removeProperty('height'));const A=ar.getBoundingClientRect();let lo=1e9,hi=-1e9;
   ar.querySelectorAll(':scope>*,:scope>.bfstage>*,:scope>.vs>*').forEach(x=>{if(x.classList.contains('vs')||x.classList.contains('bfstage'))return;const r=x.getBoundingClientRect();if(!r.height)return;lo=Math.min(lo,r.top);hi=Math.max(hi,r.bottom)});
-  const slack=Math.floor(A.height-(hi-lo)-6);if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
+  const slack=Math.floor(A.height-(hi-lo)-6);
+  if(slack<-2){cs.forEach(e=>{e.style.setProperty('--awmin','36px');const r=e.getBoundingClientRect();e.style.height=Math.max(120,r.height+slack).toFixed(0)+'px'});return}   // too tall for the table: the picture gives way, the words never do
+  cs.forEach(e=>e.style.removeProperty('--awmin'));if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
 // the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)
 function rdLift(){const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e)return;e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
   const r=e.getBoundingClientRect();if(!r.width)return;const ph=document.documentElement.classList.contains('ph');let s=(ph?168:206)/r.width;if(s<1)s=1;

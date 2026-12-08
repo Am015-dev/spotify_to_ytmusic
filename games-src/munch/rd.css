@@ -199,7 +199,7 @@ html.rd.ph .arena .bfstage .row .card.stg .cx{display:block!important;font-size:
 html.rd.ph .arena .bfstage .row .card.stg .tag{font-size:var(--stb,26px)!important}
 html.rd:not(.ph) .arena .sline .n{font-size:34px!important}
 html.rd:not(.ph) .arena:has(>.vs){row-gap:2px!important}
-html.rd:not(.ph) .arena .card.stg{min-height:336px!important}
+html.rd:not(.ph) .arena .card.stg:not([style*="--awmin"]){min-height:336px!important}
 /* short phones (<= 700 px tall): the hand keeps one row on show (scroll down for the rest) so the stage card keeps its size */
 @media (max-height:700px){html.rd.ph .mine .hand{max-height:calc(var(--rdhw)*1.02 + 12px)!important}}
 /* narrow phones (<= 390 px): thinner margins so the stage card keeps >= 52% of the width */
@@ -218,3 +218,44 @@ html.rd:not(.ph) .arena .card.stg{min-height:336px!important}
   html.rd:not(.ph) .arena:has(>.vs) .score.hero{--hav:140px}
   html.rd:not(.ph) .arena:has(>.vs)>.fbtns .btn{font-size:22px!important;min-height:58px}
 }
+/* ---- reviewer findings (8 Dec) ---- */
+/* PC, 3 rivals: they also sit in the top bar (name + strength; gear on hold / in the rivals panel), so the stage keeps its height */
+html.rd:not(.ph) .opps.n3{position:fixed!important;top:2px;left:calc(50% + 100px);transform:translateX(-50%);z-index:60;height:50px;padding:0!important;gap:8px!important;width:auto!important;align-items:center!important;overflow:visible!important}
+html.rd:not(.ph) .opps.n3 .opp.seat{height:48px!important;min-height:0!important;padding:3px 10px 3px 5px!important}
+html.rd:not(.ph) .opps.n3 .opp.seat .sav{width:38px!important;height:38px!important}
+html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat .sg{display:none!important}
+html.rd:not(.ph) .opps:is(.n1,.n2,.n3) .opp.seat :is(.snm,.sw){color:#fff3d6!important;font-size:16px!important}
+/* phone: a monster's boosts sit UNDER its card (wrapping), never beside it */
+html.rd.ph .arena .row.mons .mon{flex-direction:column!important;align-items:center!important;gap:4px!important}
+html.rd.ph .arena .row.mons .mon>.row{flex-wrap:wrap!important;gap:4px!important}
+html.rd.ph .arena .row.mons .gchip{font-size:13px!important;max-width:100%;white-space:normal}
+html.rd.ph .arena>.row.small{flex-wrap:wrap!important}
+/* phone: the question in the bottom bar (help offer, rescue ...) in dark ink on the parchment, never cut */
+html.rd.ph #prompt .say{color:#2b1a0c!important;text-shadow:none!important;font-weight:700!important;font-size:14px!important;overflow:visible!important;white-space:normal!important;line-height:1.2!important}
+/* phone: worn gear wraps (up to two lines, then scrolls down) instead of running off the screen edge */
+html.rd.ph .mine .gear{flex-wrap:wrap!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:78px;align-content:center!important;row-gap:4px!important}
+html.rd.ph .mine .gear .gchip{font-size:13px!important;flex:0 1 auto;min-width:0}
+/* the kick reveal: words on a dark plate; a rival's card smaller so everything fits */
+html.rd .bfrev :is(.bfban,.bfsub,.bfwho){background:rgba(18,8,3,.9);padding:4px 14px;border-radius:12px;max-width:min(90vw,520px);box-sizing:border-box}
+html.rd .bfrev:not(.mine) .bfrc .card{--w:190px!important;width:190px!important}
+html.rd.ph .bfrev:not(.mine) .bfrc .card{--w:160px!important;width:160px!important;--stn:15px;--stx:13px;--stb:20px}
+html.rd.ph .bfrev .bfban{font-size:34px!important}
+/* PC: a question in the bottom bar is ONE row (the words, then the answers), so the table keeps its height */
+html.rd:not(.ph) #prompt.bfq{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:14px!important;padding:4px 16px!important}
+html.rd:not(.ph) #prompt.bfq>:is(.order,.who,.bfline,.fightnote,.tip){display:none!important}
+html.rd:not(.ph) #prompt.bfq>.say{margin:0!important;flex:1 1 auto;font-size:17px!important}
+html.rd:not(.ph) #prompt.bfq>.acts{display:flex!important;flex-direction:row!important;flex:none!important;gap:10px!important;margin:0!important;width:auto!important}
+html.rd:not(.ph) #prompt.bfq>.acts .btn{width:auto!important;flex:none!important;min-height:44px!important;padding:0 26px!important;font-size:17px!important}
+/* PC in-play gear chips at 16px, wrapping inside their strip */
+html.rd:not(.ph) .mine .gear{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px!important;-webkit-mask-image:none!important;mask-image:none!important}
+html.rd:not(.ph) .mine .gear .gchip{font-size:16px!important}
+html.rd:not(.ph) .mine .gear .gchip :is(b,.bfx){font-size:16px!important}
+html.rd .mine .gear .gchip .bfx{font-size:max(12px,1em)!important}
+html.rd .bfbub{font-size:max(16px,1em)!important}
+html.rd.ph .bfbub{font-size:14px!important}
+/* phone gear chips: icon + bonus (name in the zoom), so all of them fit on one line */
+html.rd.ph .mine .gear .gchip{font-size:0!important;padding:4px 7px!important;gap:3px!important}
+html.rd.ph .mine .gear .gchip :is(.gi,b){font-size:15px!important}
+html.rd.ph .mine .gear .gchip .bfx{font-size:12px!important}
+/* a card squeezed by a short table: smaller badge so it stays on the picture */
+html.rd .card.stg[style*="--awmin"] .tag{font-size:20px!important}
