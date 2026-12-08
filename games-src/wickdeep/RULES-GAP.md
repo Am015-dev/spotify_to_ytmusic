@@ -1,3 +1,5 @@
+> 8 Dec 2026: superseded by the fidelity audit: RULES-TRUTH.md (independent truth list), RULES-DIFF.md (baseline diff), truth-coverage.md (current coverage), FIDELITY.md.
+
 # Wickdeep: rules gap vs the source game
 
 Source game = the published cooperative card-driven dungeon crawl Wickdeep is modelled on (named only as "the source game").

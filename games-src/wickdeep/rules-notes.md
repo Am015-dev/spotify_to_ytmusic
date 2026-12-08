@@ -3,7 +3,7 @@
 Wickdeep is a cooperative tactical dungeon-crawl campaign for 1 to 4 heroes (the player controls all of them; default 2).
 The rules follow the compact starter edition of the top-ranked co-op card-driven dungeon crawler, written here from the
 builder's own knowledge of the genre's rules. Every hero, card, monster, item, map and story beat is our own design
-(see COMPONENTS.md for how the structure maps). Engine: `src/engine.js`. Checked by `rules-test.js` (439 checks).
+(see COMPONENTS.md for how the structure maps). Engine: `src/engine.js`. Checked by `rules-test.js` and `truth-test.js` (one assertion per RULES-TRUTH rule).
 
 ## Setup
 - Pick a scenario on the campaign map. Each hero brings exactly its hand size in ability cards.
@@ -63,15 +63,16 @@ builder's own knowledge of the genre's rules. Every hero, card, monster, item, m
 - Gold buys items (head, body, legs, two hand slots or one two-hand item, small items = level / 2 rounded up).
   Items are "spent" (back after a long rest) or used once per scenario.
 
-## Simplified on purpose (interface shortcuts, not rule cuts)
-- You are asked to block with cards only when a hit would knock you out; trap and retaliate damage cannot be blocked.
-- Armor items are used on your own turn and shield you for the rest of that round (not as a reaction to a hit).
-- The optional short rest is only offered when your hand is down to 3 cards or fewer (or you must rest); the long rest is always available.
-- Push and pull pick the best hex automatically (furthest from / closest to the attacker).
-- An element bonus is always used when the element is available.
-- Line of sight is traced centre to centre (with a tiny nudge each way) instead of corner to corner.
-- Monster stat tables come from a per-type formula (our own design) rather than printed tables.
-- Advantage with rolling cards: each draw is a full rolling chain; the better chain counts.
+## Simplified on purpose (8 Dec 2026, after the fidelity audit; see RULES-TRUTH.md, RULES-DIFF.md, truth-coverage.md)
+Fixed in the audit (no longer simplified): damage negation is offered for every hit, trap and retaliate (pick which 2 played cards);
+push/pull hexes are chosen by the attacker; element use is optional (wild consume picks the element); line of sight is corner to corner
+and range is counted around walls; printed area shapes (D.AOE) replace the old "splash"; stat cards are printed tables per level (stats.js);
+the hero picks the lead card and the start hex; monsters keep one focus per turn and only attack it; rolling cards follow the
+advantage/disadvantage rule; a null still applies the attack's conditions (truth AMD-5; disputed by the diff reviewer, kept per the truth list).
+Still simplified (deferred, listed in truth-coverage.md with reasons): wound damage at the start of a turn cannot be negated with cards;
+armour items are used on your own turn, not as a reaction; two monster types on the same initiative act in a fixed order; persistent cards
+cannot be removed early; no pressure plates, charged items, random item deck or casual replays.
+Hold-out scenarios (survive / protect) start with their doors open and some get end-of-round reinforcements (scenario special rules).
 
 ## [unverified]
 - The starter edition's exact counts of monster types, items, perks per class and secret goals; we use 16 types + 4 bosses,
