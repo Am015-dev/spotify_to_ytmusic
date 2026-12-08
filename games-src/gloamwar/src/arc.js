@@ -130,7 +130,7 @@ var ARC = (function () {
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === me; }).length / (g.n || g.rids.length);
       case 'vp': return Math.min(1, vpOf(G, me) / g.n);
       case 'hold': return g.rids.filter(function (r) { return controller(G, r) === me && (!g.gar || X.gar(G, r, me) >= g.gar); }).length / g.rids.length;
-      case 'clear': return armyAt(G, g.rid, other(me)) ? 0 : 1;
+      case 'clear': return armyAt(G, g.rid, other(me)) ? 0 : g.occ && !armyAt(G, g.rid, me) ? 0.5 : 1;
       case 'safe': return G.F.taint < g.n ? 1 : 0;
       case 'kill': return Math.min(1, COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length / g.n);
     }

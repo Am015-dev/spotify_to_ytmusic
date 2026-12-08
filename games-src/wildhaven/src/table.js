@@ -54,7 +54,7 @@ var WHT = (function () {
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
     var im = stem && art(stem); if (im) pic.appendChild(im); else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
-    e.appendChild(el('div', 'wht-cname', c.name || nm(id)));
+    var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');
     if (o.sel) e.classList.add('wht-sel');
@@ -125,8 +125,14 @@ var WHT = (function () {
   }
   /* the zoo grounds around the plan: a hedge with evenly spaced bushes, a paved walk all round, and the ENTRANCE GATE at the
      bottom centre with a short paved path into the zoo (animals arrive through it). Symmetric about the vertical axis. */
-  var FRAME = { m: 8, mb: 18 };
-  function frameDims(ph) { return ph && innerHeight < 720 ? { m: 6, mb: 14 } : FRAME; }
+  var FRAME = { m: 8, mb: 18 }, rotMemo = {};
+  var insetProbe = null;
+  function usableH() {   // the screen height minus the notch and home-bar insets (CSS --sat/--sab or the device's safe area)
+    if (!insetProbe) { insetProbe = el('div', ''); insetProbe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))'; document.body.appendChild(insetProbe); }
+    var cs = getComputedStyle(insetProbe); return innerHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+  }
+  function short() { return narrow() && usableH() < 800; }
+  function frameDims(ph) { return ph && short() ? { m: 6, mb: 14 } : FRAME; }
   function frame(svg, fm) {
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), x = vb[0], y = vb[1], w = vb[2], h = vb[3], m = fm.m, mb = fm.mb;
     var X = x - m, Y = y - m, Wd = w + 2 * m, Hd = h + m + mb, cx = X + Wd / 2;
@@ -226,7 +232,7 @@ var WHT = (function () {
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
-    if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label)) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
+    if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label) && !t.closest('[data-tok],[data-hpile],[data-trk],.wht-line,.wh-evopt,[data-hand],[data-disp],[data-deck],[data-xd]')) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
@@ -334,7 +340,7 @@ var WHT = (function () {
       h.appendChild(c);
     });
     var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - 44;
-    var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * 0.7, ov);
+    var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
   }
@@ -391,6 +397,7 @@ var WHT = (function () {
     var svg = WHR.map(G, seat, P); host.appendChild(svg);
     if (G.scn && G.scn.cover != null && seat === WHP.seat()) {   // a starter table: the board is smaller (the covered columns are not on the table yet)
       svg.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
+      svg.querySelectorAll('[data-pave]').forEach(function (x) { if (+x.getAttribute('data-pave') >= G.scn.cover) x.remove(); });
       var vb0 = svg.getAttribute('viewBox').split(' ').map(Number); vb0[2] = G.scn.cover * 40 + 24; svg.setAttribute('viewBox', vb0.join(' '));
     }
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), rot = false;
@@ -404,6 +411,8 @@ var WHT = (function () {
       var s0 = Math.min(bw / (vb[2] + fw), bh / (vb[3] + fh)), s1 = Math.min(bw / (vb[3] + fw), bh / (vb[2] + fh));
       if (s1 > s0 * 1.08) rot = true;
     }
+    var rk = innerWidth + 'x' + innerHeight + (G.scn && G.scn.cover != null ? 'c' : '');   // the plan never turns between steps: the first decision per screen size sticks
+    if (rotMemo[rk] == null) rotMemo[rk] = rot; else rot = rotMemo[rk];
     var ar = rot ? (vb[3] + fw) / (vb[2] + fh) : (vb[2] + fw) / (vb[3] + fh);
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
     if (rot) rotate(svg);
@@ -660,8 +669,15 @@ var WHT = (function () {
      along the path, 0.8 s), then a hold with ONE gold pulse. While you decide, the camera is at rest (no zoom). */
   var camTf = { };
   function centralBox() { return { l: innerWidth * 0.15, r: innerWidth * 0.85, t: innerHeight * 0.15, b: innerHeight * 0.85 }; }
-  function camera(host, key, keys) {
+  function camera(host, key, keys) {   // review 8: a zoom read as 'the rival board is clipped'. The whole plan stays in view; the changed cells are spotlit (the rest dims) and pulse gold
     if (!host) return;
+    var svg0 = host.querySelector('svg'); host.style.transform = ''; camTf[key] = '';
+    if (!svg0) return;
+    var on = !!(keys && keys.length);
+    svg0.classList.toggle('wht-spot', on);
+    if (on) keys.forEach(function (k) { var e = svg0.querySelector('.wh-hex[data-cell="' + k + '"]'); if (e) e.classList.add('wh-spoton'); var b = svg0.querySelectorAll('.wh-bld'); });
+    if (on) svg0.querySelectorAll('.wh-bld').forEach(function (b) { var cs = (b.getAttribute('data-cells') || ''); if (keys.some(function (k) { return cs.split(' ').indexOf(k) >= 0; })) b.classList.add('wh-spoton'); });
+    return;
     var prev = camTf[key] || '';
     host.style.transformOrigin = '0 0';
     if (!(keys && keys.length && motion())) { if (prev) { host.style.transition = 'none'; host.style.transform = prev; void host.offsetWidth; } host.style.transition = 'transform .3s cubic-bezier(.3,.7,.3,1)'; host.style.transform = ''; camTf[key] = ''; return; }
@@ -795,7 +811,7 @@ var WHT = (function () {
     if (!ph && view === 'disp') view = 'zoo';
     if (G.n < 2 && view === 'rival') view = 'zoo';
     if (document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
-    root.className = (DIET ? 'wht-diet ' : '') + (ph ? 'wht-ph' : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
+    root.className = (DIET ? 'wht-diet ' : '') + (ph ? 'wht-ph' + (short() ? ' wht-short' : '') : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
     // place the boards: the acting one in the middle, the other across the table (PC: left column)
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
     if (big.parentNode !== R.center) R.center.appendChild(big);

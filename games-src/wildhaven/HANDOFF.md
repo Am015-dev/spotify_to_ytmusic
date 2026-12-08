@@ -159,3 +159,13 @@ Three independent review -> fix rounds: FUN 4 / 3 / 4, verdict no. See FUN-FINAL
 - Tests: tests/diet-audit.js (indicator audit + tap fuzzer, table DOM), tests/oracle.js (UI moves == engine moves), tests/rules-text.js (27 statements),
   tests/fair-test.js, tests/fair-sim.js (seat / advice sims), tests/drive.js (human-speed driver for blind reviews; logs truth.jsonl).
 - Known: PC side windows overlap the dock column (pc scenario project only; deploy runs phone); journey goal values re-tuned only where < 35%.
+
+## COMP1 (8 Dec 2026): composition + motion (see COMPOSITION-CHECK.md)
+- render.js `map()`: inset grass plots on paving (paths), boulders/ponds as terrain, ONE bonus icon style (`bonusG`, incl. 'lock'),
+  one fence outline per pen (`fenceD`), pen grounds (`PENG`/`penGround`), animals one per cell (`animalTok`, clip per cell, `data-cell`),
+  upright pieces carry `data-up` (table.js `rotate()` turns each back about its own centre). table.js `pens()` (pen painting) removed.
+- table.js: `frame()` hedge + walk + entrance gate (svg `data-gate`), `frameDims`/`short()` (usable height < 800 -> `.wht-short` compact
+  dock), `rotMemo` (one orientation per screen size); DIRECTOR: `camera()` (rival shots frame the changed cells), `walkIn()` (animal walks
+  from the gate, `walking` keeps the token hidden across re-renders), `shotMs()`; tap on the table during the rival's turn = Skip.
+- play.js runAI: <= 6 shots / <= 10 s per rival turn (`aiShots`, `aiT0`). Title: owner's bg-title slots only, else `.wh-tclean`.
+- Tests: `tests/comp-check.js` (containment, alignment, size), `tests/shot-check.js` (shots, duration, captions, central 70%, groups, skip).

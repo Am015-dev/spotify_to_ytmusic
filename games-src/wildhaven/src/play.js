@@ -748,8 +748,8 @@ var WHP = (function () {
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
     // scene: bg-title (wide) / bg-title-tall (portrait) when dropped in, else the nearest present picture; only present files are requested
-    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-start', 'bg-title'] : ['bg-title', 'ui-map', 'bg-scene']).map(WHART.url).filter(Boolean)[0];
-    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none');
+    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-title'] : ['bg-title']).map(WHART.url).filter(Boolean)[0];   // owner's title slots only; else the clean table-style backdrop (no stray painting)
+    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none'); T.classList.toggle('wh-tclean', !pick);
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');
