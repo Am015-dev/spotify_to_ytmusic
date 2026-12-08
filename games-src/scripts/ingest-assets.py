@@ -51,7 +51,7 @@ def expected():
             k = norm(e['stem'])
             if k not in by[e['slug']]:
                 by[e['slug']][k] = dict(id=e['slug'] + ':' + e['stem'], slug=e['slug'], kind='art', stem=e['stem'], element=e.get('shows', ''), save_as=e['file'],
-                    repo_target=f"games/{e['slug']}/media/{e['file']}", size=f"{e['w']}x{e['h']}", ratio='', transparent=bool(e.get('transparent')), tag='')
+                    repo_target=e.get('target') or f"games/{e['slug']}/media/{e['file']}", size=f"{e['w']}x{e['h']}", ratio='', transparent=bool(e.get('transparent')), tag='')   # target: art-packs.py slots that live in games-src (embedded at build)
     nr = 'games-src/nightrun/assets-manifest.json'      # Nightrun's own list (sizes), same inbox
     if os.path.exists(nr):
         for e in json.load(open(nr)):
