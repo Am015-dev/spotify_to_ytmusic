@@ -369,7 +369,7 @@
     ],
     setup: function () {
       table(43);
-      var h = document.createElement('div'); h.id = 'artprobe'; h.style.cssText = 'position:fixed;left:-999px;top:0;width:200px'; h.innerHTML = '<div class="mine"><span class="lv"><small>Lv</small> 1</span></div><div class="gxh-bub gxh-a-bottom"><i class="gxh-arr"></i></div>'; document.body.appendChild(h);
+      var h = document.createElement('div'); h.id = 'artprobe'; h.style.cssText = 'position:fixed;left:-999px;top:0;width:200px;visibility:hidden'; h.innerHTML = '<div class="mine"><span class="lv"><small>Lv</small> 1</span></div><div class="gxh-bub gxh-a-bottom"><i class="gxh-arr"></i></div>'; document.body.appendChild(h);
       var files = ['media/icon-hand', 'media/icon-level', 'media/ui-bubble-tail'].concat(['pip', 'morwen', 'grub', 'tansy'].map(function (k) { return 'models/hero-' + k; }), ['pip', 'morwen', 'grub', 'tansy'].map(function (k) { return 'models/hero-' + k + '@512'; }));
       window.__art = {};
       return Promise.all(files.map(function (f) { return new Promise(function (r) { var i = new Image(); i.onload = function () { window.__art[f] = i.naturalWidth > 0; r(); }; i.onerror = function () { window.__art[f] = false; r(); }; i.src = f + '.webp'; }); })).then(function () { return idle(900); });
@@ -405,6 +405,28 @@
         return new Promise(function (r) { setTimeout(function () { var d = document.querySelector('.bfdoor'); if (d) d.click(); setTimeout(r, 500); }, 300); });
       },
       checks: [{ kind: 'fn', name: 'the ' + k + ' clip element is there', fn: function () { return !!document.getElementById('bfclip') || document.querySelector('.arena .row.mons .card') ? true : 'neither clip nor monster card'; } }]
+    });
+  });
+
+  // readable table (READABLE-CHECK.md): one state each for the centre stage, built with the engine's own calls
+  var monOf = function (lo, hi) { return Object.keys(G.C).map(Number).filter(function (i) { var c = cd(i); return c.t === 'monster' && !c.sp && c.lvl >= lo && c.lvl <= hi && G.door.concat(G.dd).indexOf(i) >= 0; })[0]; };
+  var doorOf = function (t) { return Object.keys(G.C).map(Number).filter(function (i) { var c = cd(i); return c.t === t && !c.sp && G.door.indexOf(i) >= 0; })[0]; };
+  var stageOk = function () { return document.querySelector('.arena .card.stg, .arena .bfdoor') ? true : 'no centre card'; };
+  [['fight', 'Fight: losing, the monster card big', function () { P(0).lvl = 3; var m = pull(monOf(8, 12)); takeKicked(P(0), m); }],
+   ['win', 'Fight: winning, Fight! button', function () { P(0).lvl = 8; var m = pull(monOf(1, 4)); takeKicked(P(0), m); }],
+   ['helper', 'Fight: a rival helps', function () { P(0).lvl = 4; var m = pull(monOf(8, 12)); takeKicked(P(0), m); G.cb.help = 1; G.cb.offer = 1; }],
+   ['two', 'Fight: two monsters', function () { P(0).lvl = 5; var a = pull(monOf(5, 8)); takeKicked(P(0), a); var b = pull(monOf(1, 4)); enterMonster(b, 0, false); }],
+   ['curse', 'Kick: a curse', function () { var c = pull(doorOf('curse')); takeKicked(P(0), c); G.q = null; }],
+   ['loot', 'Kick: a card for your hand', function () { var c = pull(doorOf('race') || doorOf('class')); takeKicked(P(0), c); }],
+   ['won', 'Fight won: loot and level', function () { P(0).lvl = 8; var m = pull(monOf(1, 4)); takeKicked(P(0), m); gameAct({ act: 'fight' }, 0);
+     for (var k = 0; k < 20 && G.cb; k++) { var s = sideToAct(); if (s < 0) break; var vm = validMoves(s); gameAct(vm.filter(function (x) { return x.act === 'pass'; })[0] || vm.filter(function (x) { return x.act === 'fight'; })[0] || vm[0], s); } }],
+   ['run', 'Run away: the dice', function () { P(0).lvl = 2; var m = pull(monOf(10, 13)); takeKicked(P(0), m); gameAct({ act: 'run' }, 0); }]
+  ].forEach(function (d, i) {
+    GXS.add({
+      id: 'dk-rd-' + d[0], name: 'Readable: ' + d[1], ask: 'Is the centre card big, its name, level and text readable?', ls: { dkd_offer: '1' }, seed: 90 + i, when: booted, group: 'Readable',
+      setup: function () { table(90 + i); G.active = 0; d[2](); UI.pause = true; render();
+        return new Promise(function (r) { setTimeout(function () { if (BF.revClose) { BF.revClose(); BF.revClose = null; } var o = document.getElementById('bfrev'); if (o) o.remove(); setTimeout(r, 500); }, 400); }); },
+      checks: [{ kind: 'fn', name: 'a centre card or the door is on the table', fn: stageOk }]
     });
   });
 })();

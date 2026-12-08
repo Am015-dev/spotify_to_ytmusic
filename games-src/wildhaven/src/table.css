@@ -375,3 +375,93 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wht-ph .wht-hand .wht-cname,.wht-ph .wht-card .wht-cname{font-size:12px!important;letter-spacing:-.3px;overflow-wrap:anywhere;left:1px;right:1px}
 
 .wh-sheet{user-select:none;-webkit-user-select:none;touch-action:pan-y}
+
+/* ================================================================ COMPOSITION pass (8 Dec): animals stay in their cells, a zoo that reads as a zoo */
+/* idle life = a gentle breath (scale 1.00-1.04) and a 1.5 px bob around the cell anchor; no wander, no rotation, no hop-in from outside */
+body .wh-animal, body.wh-motion .wh-animal { animation: none; transform-box: fill-box; transform-origin: 50% 100%; }
+body .wh-animal .wh-abody, body.wh-motion .wh-animal .wh-abody, body.wh-motion .wh-hopin .wh-abody { animation: none; transform: none; }
+body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * -1); }
+@keyframes whBreathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5px) scale(1.04); } }
+.wh-animal.wht-popin { animation: whtSettle .5s ease-out; }
+@keyframes whtSettle { 0% { transform: scale(.85); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+.wh-animal.wht-walkhide { opacity: 0; }
+.wht-board .wh-hex.wh-legal polygon:first-child { stroke-width: 2.4; }
+.wht-mapbox { overflow: hidden; border-radius: 10px; }
+.wht-board .wh-mapsvg, .wht-rmap .wh-mapsvg { filter: none; transform-origin: 0 0; transition: transform .35s cubic-bezier(.3, .7, .3, 1); }
+.wh-acell, .wh-bpic, .wh-bon { pointer-events: none; }
+/* a walker: the new animal walking in through the gate along the path (0.8 s) */
+.wht-walker { position: fixed; z-index: 40; pointer-events: none; border-radius: 50%; border: 2px solid #2b2418; background: #fff8e6 center / cover no-repeat; box-shadow: 0 3px 4px rgba(0, 0, 0, .4); }
+
+/* STRICT LAYOUT GRID (8 px). Phone: every row (board, sentence, action cards, bottom row) spans the same margins (8 px), shares the
+   centre axis, rows 8 px apart. Action cards = 5 equal slots; the bottom row (hand pile + X-token) is one group centred on the axis. */
+#wht { --g: 8px; }
+#wht.wht-ph { padding: 0 var(--g) calc(var(--g) + var(--sab, env(safe-area-inset-bottom, 0px))); row-gap: var(--g); column-gap: 0; }
+.wht-ph .wht-boardwrap, .wht-ph .wht-rival { padding: var(--g); gap: var(--g); border-radius: 12px; }
+.wht-ph > .wht-mat { margin: 0; padding: 0; gap: 0; background: none; box-shadow: none; border: 0; }
+.wht-ph .wht-line { min-height: 40px; box-sizing: border-box; padding: 4px 8px; display: flex; align-items: center; justify-content: center; }
+.wht-ph .wht-dock { padding: 0; gap: var(--g); display: flex; flex-flow: row wrap; justify-content: center; align-items: center; }
+.wht-ph .wht-dock > * { margin: 0 !important; }
+.wht-ph .wht-acts, .wht-ph .wht-hand { flex: 0 0 100%; box-sizing: border-box; }
+#wht.wht-ph .wht-acts { display: none; gap: var(--g); padding: 12px var(--g) var(--g); justify-content: space-between; }
+#wht.wht-ph.wht-actson .wht-acts { display: flex; }
+#wht.wht-ph.wht-actson.wht-handon .wht-acts, #wht.wht-ph.wht-actson.wht-trayon:not(.wht-turnk) .wht-acts { display: none; }
+#wht.wht-ph .wht-acts .wht-slot, #wht.wht-ph:not(.wht-handon) .wht-dock:has(.wht-hpile:not([hidden])) .wht-acts .wht-slot { flex: 1 1 0; min-width: 0; }
+#wht.wht-ph:not(.wht-handon) .wht-dock:has(.wht-hpile:not([hidden])) .wht-acts { gap: var(--g); justify-content: space-between; }
+#wht.wht-ph .wht-dock:has(.wht-hpile:not([hidden])) .wht-hand { margin-right: 0; }
+.wht-ph .wht-acts .wht-sn { left: -4px; top: -8px; }
+#wht.wht-ph .wht-tray { flex: 0 1 auto; max-width: 100%; min-width: 0; padding: 0; justify-content: safe center; overflow-x: auto; }
+#wht.wht-ph .wht-tray[hidden] { display: none; }
+#wht.wht-ph .wht-hpile:not([hidden]) { position: relative; right: auto; bottom: auto; flex: 0 0 auto; width: 56px; height: 56px; --cw: 34px; --ch: 48px; }
+#wht.wht-ph .wht-hpile .wht-card { left: calc(6px + var(--d) * 4px); top: calc(2px + var(--d) * 1px); }
+/* tracks: the two printed tracks share one label column, so their cells start and end on the same x */
+.wht-ptop, .wht-pbot { gap: var(--g); }
+.wht-strack { gap: var(--g); }
+.wht-stlab { flex: 0 0 88px; width: 88px; text-align: right; }
+.wht-ph .wht-stlab { flex-basis: 84px; width: 84px; }
+#wht.wht-ph.wht-mkton:not(.wht-v-disp) .wht-top { margin: 0; }
+#wht.wht-ph.wht-trayhand .wht-dock { flex-direction: row; flex-wrap: wrap; align-items: center; }
+#wht.wht-ph.wht-trayhand .wht-hand { flex: 0 0 100%; }
+#wht.wht-ph.wht-trayhand .wht-tray { flex: 0 1 auto; flex-direction: row; padding: 0; gap: var(--g); }
+.wht-ph .wht-line { min-height: 40px; }
+/* PC: symmetric table: two equal side columns, the board centred, 16 px margins and gutters */
+#wht.wht-pc { grid-template-columns: 200px minmax(0, 1fr) 200px; padding: var(--g) 16px calc(var(--g) + var(--sab, env(safe-area-inset-bottom, 0px))); column-gap: 16px; }
+.wht-pc .wht-boardwrap.wht-big { padding: var(--g) 16px; gap: var(--g); }
+.wht-pc .wht-acts { justify-content: center; }
+/* short phones (375x667): a compact dock so the board keeps >= 60% of the screen */
+/* short usable height (375x667, or a tall phone minus its notch and home bar): a compact dock so the plan keeps big cells */
+#wht.wht-short.wht-ph .wht-line { min-height: 32px; font-size: 16px !important; padding: 2px 8px; }
+#wht.wht-short.wht-ph .wht-acts { --ah: 72px; padding: 10px var(--g) 4px; }
+#wht.wht-short.wht-ph .wht-acts .wht-apow { display: none; }
+#wht.wht-short.wht-ph .wht-hpile:not([hidden]) { width: 48px; height: 44px; --cw: 28px; --ch: 40px; }
+#wht.wht-short.wht-ph .wht-tok { min-height: 40px; padding: 2px 12px; }
+#wht.wht-short.wht-ph .wht-boardwrap, #wht.wht-short.wht-ph .wht-rival { padding: 4px var(--g); gap: 4px; }
+#wht.wht-short.wht-ph .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
+#wht.wht-short.wht-ph .wht-stcells { height: 14px; }
+#wht.wht-short.wht-ph .wht-hand { --cw: 62px; --ch: 84px; padding-top: 6px; }
+/* the board's spare height is shared equally above and below its contents (no empty band between the plan and a track) */
+#wht .wht-boardwrap:not(.wht-measure), #wht .wht-rival:not(.wht-measure) { grid-template-rows: auto auto auto auto auto; align-content: center; }
+/* while the rival acts, nothing in your dock moves (one animated group at a time: the acting board) */
+#wht.wht-wait .wht-dock *, #wht.wht-wait .wht-line { transition: none !important; animation: none !important; }
+.wht-center .wht-mapbox { background: transparent; }
+/* title without the owner's picture: the same style as the table (hedge green, the zoo's hex plots and paths), no stray painting */
+#wh-title.wh-start.wh-tclean {
+  background:
+    radial-gradient(90% 60% at 50% 35%, rgba(255, 236, 170, .18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.50' height='84' viewBox='0 0 48.50 84'%3E%3Cpath d='M24.25 0.00L48.50 14.00L48.50 42.00L24.25 56.00L0.00 42.00L0.00 14.00z M0.00 42.00L24.25 56.00L24.25 84.00L0.00 98.00L-24.25 84.00L-24.25 56.00z M48.50 42.00L72.75 56.00L72.75 84.00L48.50 98.00L24.25 84.00L24.25 56.00z M0.00 -42.00L24.25 -28.00L24.25 0.00L0.00 14.00L-24.25 0.00L-24.25 -28.00z M48.50 -42.00L72.75 -28.00L72.75 0.00L48.50 14.00L24.25 0.00L24.25 -28.00z' fill='%2386b862' stroke='%23dccaa0' stroke-width='4'/%3E%3C/svg%3E") center / 48.50px 84px,
+    #55803e;
+}
+#wh-title.wh-tclean .shade { background: linear-gradient(to bottom, rgba(30, 50, 25, .15), rgba(26, 42, 20, .82) 72%); }
+/* card names wrap at word boundaries (a long word shrinks or hyphenates, never splits mid-letter) */
+.wht-cname { overflow-wrap: anywhere; }
+#wht .wht-cname.wht-lw { font-size: 12px; letter-spacing: -.4px; }
+/* the iPhone with insets: the plan a little bigger (cells >= 44 px) */
+#wht.wht-short.wht-ph .wht-acts { --ah: 68px; padding-top: 10px; }
+#wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
+.wht-pc .wht-stlab { flex-basis: 112px; width: 112px; }
+/* review 8: the rival's change is spotlit on the whole plan (no zoom): other cells dim, the changed cells pulse gold three times */
+.wh-mapsvg.wht-spot .wh-hex:not(.wh-spoton), .wh-mapsvg.wht-spot .wh-bld:not(.wh-spoton) { filter: brightness(.72) saturate(.8); transition: filter .25s; }
+.wh-mapsvg.wht-spot .wh-hex.wh-spoton polygon:first-child { stroke: #ffd447; stroke-width: 4; animation: whtSpot .6s ease-in-out 3 alternate; }
+@keyframes whtSpot { from { stroke-opacity: .35; } to { stroke-opacity: 1; } }
+/* review 8: the board never moves when the bottom panel changes: the board row has a fixed height, the panel below varies */
+#wht.wht-ph { --dockR: 252px; grid-template-rows: minmax(0, calc(100% - var(--dockR))) auto auto auto; align-content: start; }
+#wht.wht-ph.wht-short { --dockR: 200px; }

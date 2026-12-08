@@ -548,13 +548,13 @@ var WHP = (function () {
     sfx('coin'); setTimeout(function () { sfx('coin'); }, 500);
     aiPause = Date.now() + 864e5;
   }
-  var humanLast = false, aiPre = false;
+  var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0;   // director: a rival turn is <= 6 shots and <= 10 s
   function runAI() {
     clearTimeout(timer);
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }
-    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; humanLast = true; render(); return; }
+    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; humanLast = true; aiShots = 0; aiT0 = 0; render(); return; }
     if (humanLast && table() && !turbo() && !skipAI && t.k !== 'keep') { humanLast = false; aiPre = true; render(); timer = setTimeout(function () { aiPre = false; runAI(); }, 1300); return; }   // your move stays in view a moment before the rival starts
     humanLast = false;
     if (WHP.hold && WHP.hold()) { render(); return; }
@@ -573,7 +573,7 @@ var WHP = (function () {
     save();
     render();
     var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
-    if (table() && !turbo() && !skipAI) { timer = setTimeout(aiWait.go, WHT.aiDelay()); return; }
+    if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (aiShots > 6 || Date.now() - aiT0 + ms > 10000) ms = 0; timer = setTimeout(aiWait.go, ms); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 1200);
@@ -748,8 +748,8 @@ var WHP = (function () {
   function title() {
     var T = $('#wh-title'); T.innerHTML = ''; T.style.zIndex = ''; T.className = 'ovl wh-start';
     // scene: bg-title (wide) / bg-title-tall (portrait) when dropped in, else the nearest present picture; only present files are requested
-    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-start', 'bg-title'] : ['bg-title', 'ui-map', 'bg-scene']).map(WHART.url).filter(Boolean)[0];
-    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none');
+    var tall = innerHeight > innerWidth, pick = (tall ? ['bg-title-tall', 'bg-title'] : ['bg-title']).map(WHART.url).filter(Boolean)[0];   // owner's title slots only; else the clean table-style backdrop (no stray painting)
+    T.style.setProperty('--wh-tbg', pick ? 'url(' + pick + ')' : 'none'); T.classList.toggle('wh-tclean', !pick);
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');
