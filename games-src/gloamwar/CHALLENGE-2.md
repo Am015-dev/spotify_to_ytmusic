@@ -120,3 +120,12 @@ chapters are too hard for the competent bot right now.
 1. Run the full build (build.py, chapters-test, monkey x3, scenarios), then `build-all.py --deploy gloamwar` once allowed.
 2. Strengthen the 'normal'/'expert' AI on envoy order and garrison goals; then ease limits where the competent bot is under band.
 3. Act 1 random leaks (c04 c06 c07 c51): thicker garrisons or shorter limits after (2).
+
+## Round 3 (8 Dec, 22:00 UTC): limits for the 40-70% band (criteria: random <= 5%, competent 40-70%; lit not counted)
+On the 30-game table above, 21/60 chapters met these criteria. Turn limits changed, each checked with the real limit (12 games, then 18
+more for most): c01 10, c29 7, c32 16, c33 14, c36 13, c37 13, c38 8, c39 7, c43 5, c52 17, c58 12. Measured competent / random:
+c01 16/30 0, c32 13/30 0, c33 15/30 0, c36 14/30 1, c37 14/30 0, c52 15/30 0, c39 6/12 0, c43 8/12 0, c29 7/12 1, c38 9/12 at 8
+(3/12 at 7), c58 18/30 2 (random just over 5%). Estimate: 30-31/60 meet the criteria (small samples on c29 c38 c39 c43). Tried and
+not kept: c05 c11 (+5/+7: competent 4-5/12), c10 (+5: random 4/12), c21 c23 c60 (hold paths stay under band), c22 c08 (random 2-3/12).
+None of the 12 challenge-test chapters changed. Gates on this tree: chapters-test OK 60, monkey seeds 1/2/3: 942/938/1000 taps,
+0 errors, 0 stuck (45 s limit), camp-test OK, rules-test 110/110.
