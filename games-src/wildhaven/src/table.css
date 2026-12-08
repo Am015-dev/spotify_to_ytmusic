@@ -423,3 +423,21 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-ph.wht-trayhand .wht-hand { flex: 0 0 100%; }
 #wht.wht-ph.wht-trayhand .wht-tray { flex: 0 1 auto; flex-direction: row; padding: 0; gap: var(--g); }
 .wht-ph .wht-line { min-height: 40px; }
+/* PC: symmetric table: two equal side columns, the board centred, 16 px margins and gutters */
+#wht.wht-pc { grid-template-columns: 200px minmax(0, 1fr) 200px; padding: var(--g) 16px calc(var(--g) + var(--sab, env(safe-area-inset-bottom, 0px))); column-gap: 16px; }
+.wht-pc .wht-boardwrap.wht-big { padding: var(--g) 16px; gap: var(--g); }
+.wht-pc .wht-acts { justify-content: center; }
+/* short phones (375x667): a compact dock so the board keeps >= 60% of the screen */
+@media (max-height: 720px) and (max-width: 719px) {
+  .wht-ph .wht-line { min-height: 32px; font-size: 16px !important; padding: 2px 8px; }
+  #wht.wht-ph .wht-acts { --ah: 72px; padding: 10px var(--g) 4px; }
+  .wht-ph .wht-acts .wht-apow { display: none; }
+  #wht.wht-ph .wht-hpile:not([hidden]) { width: 48px; height: 44px; --cw: 28px; --ch: 40px; }
+  #wht.wht-ph .wht-tok { min-height: 40px; padding: 2px 12px; }
+  .wht-ph .wht-boardwrap, .wht-ph .wht-rival { padding: 4px var(--g); gap: 4px; }
+  .wht-ph .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
+  .wht-ph .wht-stcells { height: 14px; }
+  #wht.wht-ph .wht-hand { --cw: 62px; --ch: 84px; padding-top: 6px; }
+}
+/* the board's spare height is shared equally above and below its contents (no empty band between the plan and a track) */
+#wht .wht-boardwrap:not(.wht-measure), #wht .wht-rival:not(.wht-measure) { grid-template-rows: auto auto auto auto auto; align-content: center; }
