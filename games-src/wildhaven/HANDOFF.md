@@ -169,3 +169,9 @@ Three independent review -> fix rounds: FUN 4 / 3 / 4, verdict no. See FUN-FINAL
   from the gate, `walking` keeps the token hidden across re-renders), `shotMs()`; tap on the table during the rival's turn = Skip.
 - play.js runAI: <= 6 shots / <= 10 s per rival turn (`aiShots`, `aiT0`). Title: owner's bg-title slots only, else `.wh-tclean`.
 - Tests: `tests/comp-check.js` (containment, alignment, size), `tests/shot-check.js` (shots, duration, captions, central 70%, groups, skip).
+- STOP (8 Dec 14:30 UTC, owner order). Done: composition, containment, 8 px grid, director shots/walk-in/spotlight, title, review-8
+  fixes, space-tap answers (committed, NOT built/deployed). Gates on the review-8 build: comp-check (4 sizes), shot-check (3 sizes),
+  diet-audit, oracle, logic 348/348, fuzz 200, fair, rules-text, challenge, blind c1-c3+s01, monkey 3x1000: all PASS; scenarios 30/31
+  (menu font check fails on live too). Not done: review round 2 was cut off by the stop (CASUAL-REVIEW-9.md is partial, WIP);
+  deploy not run. Next: rebuild, re-run comp-check/diet-audit/blind, a full round-2 review, then
+  `VIS_SLUGS="," python3 scripts/build-all.py --deploy wildhaven`, stamp, verify live md5.
