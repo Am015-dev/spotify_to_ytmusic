@@ -433,3 +433,16 @@ body.t2 #t2rim { height: 24px; } .t2tr em { font: 700 13px/1 'IM Fell English SC
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim { height: 28px; } .t2tr em { font-size: 15px; } }
 body.t2 #t2mat { text-align: center; } body.t2 .t2say { display: inline-block !important; } body.t2 #t2tray { padding-top: 8px !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2mat { text-align: left; } }
+/* director camera (director.js): battle beats (attacker dice, defender dice, hits, losses) and the skip mark on the sentence during a shot */
+#t2bt.dirb .bdr .t2p { animation: none !important; }
+#t2bt.dirb.b1 .bdr.a .t2p, #t2bt.dirb.b2 .bdr.d .t2p { animation: t2tumble .7s cubic-bezier(.2, .8, .3, 1) both !important; animation-delay: calc(var(--k, 0) * 60ms) !important; }
+#t2bt.dirb.b1 .bdr.d { opacity: 0; }
+#t2bt.dirb.b1 .t2p.hit, #t2bt.dirb.b2 .t2p.hit { box-shadow: 0 2px 4px rgba(0, 0, 0, .4) !important; }
+#t2bt.dirb.b1 .t2p.miss, #t2bt.dirb.b2 .t2p.miss { opacity: 1 !important; }
+#t2bt.dirb:not(.b3):not(.b4) .bhits, #t2bt.dirb:not(.b4) .bres { visibility: hidden; }
+#t2bt.dirb .bhits, #t2bt.dirb .bres { animation: none !important; }
+#t2bt.dirb.b3 .t2p.hit { animation: t2lit .4s ease both !important; }
+#t2bt.dirb.b4 .bres { animation: t2late .3s ease both !important; }
+body.dirshot #t2say::after { content: '\00BB'; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 9px; background: rgba(42, 20, 8, .14); font-weight: 700; opacity: .7; }
+/* director camera: the phone table edge keeps its height, so the board (and the camera's frame) never jumps when dice come and go */
+@media (max-width: 899px) { body.t2 #t2tray, body.t2 #t2tray:empty { display: flex !important; min-height: calc(74px + var(--sab, env(safe-area-inset-bottom, 0px))); box-sizing: border-box; } }

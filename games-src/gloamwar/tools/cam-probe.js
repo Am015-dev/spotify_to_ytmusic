@@ -7,6 +7,7 @@ const path = require('path'), fs = require('fs'), { execFileSync } = require('ch
 const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require(path.join(__dirname, '..', '..', 'node_modules', 'playwright')); } })();
 const which = process.argv[2] || 'c06', W = +(process.argv[3] || 402), H = +(process.argv[4] || 874), ROUNDS = +(process.argv[5] || 3), OUT = process.argv[6];
 const SAT = +(process.env.SAT || (W < 700 ? 59 : 0)), SAB = +(process.env.SAB || (W < 700 ? 34 : 0)), SEED = +(process.env.SEED || 7);
+const CLOCK = +(process.env.CLOCK || 1), READMS = 1200 / CLOCK;
 const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.html');
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
@@ -14,7 +15,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
   const p = await c.newPage();
   if (SAT || SAB) { const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: SAT, bottom: SAB, left: 0, right: 0 } }).catch(() => { }); }
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url + '?fx=1'); await p.waitForTimeout(800);
+  await p.goto(url + '?fx=1' + (CLOCK > 1 ? '&dirclock=' + CLOCK : '')); await p.waitForTimeout(800);
   await p.evaluate(([w, seed]) => {
     try { localStorage.setItem('gw-played', '1'); } catch (e) { }
     const t0 = performance.now(); window.__t0 = t0; const now = () => Math.round(performance.now() - t0);
@@ -25,6 +26,8 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       if (tr) { const q = tr.getBoundingClientRect(); if (q.height && q.width) { if (q.top > innerHeight / 2) bt = Math.min(bt, q.top); else if (q.left > innerWidth / 2) r = Math.min(r, q.left); } }
       return { l, t, r, b: bt }; };
     window.__cpView = view;
+    __cp.dd = []; let lastS = ''; setInterval(() => { if (!window.DIR || !DIR.dec || !DIR.dec.at) { lastS = ''; return; } const p = DIR.ctr(DIR.dec.at.rid), b = document.getElementById('board'), m = document.getElementById('map'); const sig = [Math.round(p.x), Math.round(p.y), Math.round(MV.k * 1000), Math.round(MV.tx), Math.round(MV.ty), b.clientHeight, m.style.transform.slice(0, 50), getComputedStyle(m).transform.slice(0, 40), document.body.classList.contains('tb3d')].join('|'); if (sig !== lastS) { __cp.dd.push(Math.round(performance.now() - t0) + ' ' + sig); lastS = sig; } }, 20);
+    __cp.capBad = []; setInterval(() => { if (!window.DIR || !DIR.cur || !DIR.cur.cap || DIR.cur.replay) return; const e = document.getElementById('t2say'); const tx = e ? e.textContent.trim() : ''; if (tx !== DIR.cur.cap) __cp.capBad.push({ id: DIR.cur.id, cap: DIR.cur.cap, seen: tx.slice(0, 60) }); }, 25);
     const where = (pt, v) => { if (!pt) return 'none'; const inV = pt.x >= v.l && pt.x <= v.r && pt.y >= v.t && pt.y <= v.b; if (!inV) return 'off'; const mx = (v.r - v.l) * .15, my = (v.b - v.t) * .15; return pt.x >= v.l + mx && pt.x <= v.r - mx && pt.y >= v.t + my && pt.y <= v.b - my ? 'c70' : 'edge'; };
     window.__cpWhere = where; window.__cpBox = box;
     const _pm = window.performMove; window.performMove = function (G, m) {
@@ -36,7 +39,8 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
         if (mv.length) { from = mv[mv.length - 1].from; to = mv[mv.length - 1].to; }
         if (m && (m.a === 'cmove' || m.a === 'chide' || m.t === 'cdone') && G.F) to = to || G.F.loc;
         const text = ents.map(e => e.x || e.t || '').filter(Boolean).join(' | ').slice(0, 160);
-        __cp.ev.push({ t: now(), side: s0, me: s0 === UI.side, m: m && (m.a || m.t), turn: G.turn, from, to, wf: where(box(from), v), wt: where(box(to), v), px: (box(to) || box(from) || {}).w || 0, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), text, cap: (document.querySelector('.t2say') || {}).textContent || '' });
+        const inShot = !!(window.DIR && ((DIR.cur && DIR.inAct) || DIR.mute)), mapCh = ents.some(e => /^(move|battle|capture|recruit|minion|hero|hit|retreat|company)$/.test(e.k));
+        __cp.ev.push({ inShot, mapCh, shot: window.DIR && DIR.cur ? DIR.cur.id : 0, t: now(), side: s0, me: s0 === UI.side, m: m && (m.a || m.t), turn: G.turn, from, to, wf: where(box(from), v), wt: where(box(to), v), px: (box(to) || box(from) || {}).w || 0, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), text, cap: (document.querySelector('.t2say') || {}).textContent || '' });
       }
       return r;
     };
@@ -54,7 +58,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       const mine = T2.myTurn() && !SIMPLE.pending && (window.DIR ? !DIR.busy() : true);
       const mapEl = document.getElementById('map'); const camMoving = !!(window.DIR && DIR.camMoving && DIR.camMoving());
       const anim = document.querySelectorAll('#map .walker, #map .fallen, #t2bt.fresh, .t2glide').length;
-      return { t, turn: G.turn, win: !!G.win, mine, dlg, pend: SIMPLE.pending || '', zoom: !!document.getElementById('t2zoom'), say: (document.querySelector('.t2say') || {}).textContent || '', anim, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), camMoving };
+      const busy = !!(window.DIR && DIR.busy()); const bt = (document.getElementById('t2bt') || {}).className || ''; return { t, bt, busy, shot: window.DIR && DIR.cur ? DIR.cur.id : 0, turn: G.turn, win: !!G.win, mine, dlg, pend: SIMPLE.pending || '', zoom: !!document.getElementById('t2zoom'), say: (document.querySelector('.t2say') || {}).textContent || '', anim, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), camMoving };
     });
     if (st.none) { await p.waitForTimeout(150); continue; }
     await p.evaluate(s => __cp.frames.push(s), st);
@@ -62,16 +66,17 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     if (st.win || st.turn > ROUNDS) break;
     if (st.dlg) { await p.evaluate(() => { const b = document.querySelector('#arcev [data-primary], .gxc-btn.go'); if (b) b.click(); }); await p.waitForTimeout(150); continue; }
     if (st.zoom) { await p.evaluate(() => { const z = document.querySelector('#t2zoom .zc.play'); if (z) z.click(); else T2.zoomClose(); }); await p.waitForTimeout(150); continue; }
-    if (st.pend === 'roll' || st.pend === 'round' || st.pend === 'check' || st.pend === 'hunt') {   // a person taps the tray / the battle dice after reading
+    if (st.busy) { myReady = 0; } else if (st.pend === 'roll' || st.pend === 'round' || st.pend === 'check' || st.pend === 'hunt') {   // a person taps the tray / the battle dice after reading
       if (!myReady) myReady = Date.now();
-      if (Date.now() - myReady > 1200) { myReady = 0; await p.evaluate(() => { try { const P = SIMPLE.pending; if (P === 'hunt') { const m = validMoves(G).filter(x => x.t === 'hunt')[0] || AI.move(G, 'hard'); SIMPLE.pending = null; apply(m, false); } else SIMPLE.act(P === 'roll' ? 'roll' : P === 'check' ? 'next' : 'cont'); } catch (e) { } }); }
+      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { const P = SIMPLE.pending; if (P === 'hunt') { const m = validMoves(G).filter(x => x.t === 'hunt')[0] || AI.move(G, 'hard'); SIMPLE.pending = null; apply(m, false); } else SIMPLE.act(P === 'roll' ? 'roll' : P === 'check' ? 'next' : 'cont'); } catch (e) { } }); }
     } else if (st.mine) {
       if (!myReady) myReady = Date.now();
-      if (Date.now() - myReady > 1200) { myReady = 0; await p.evaluate(() => { try { const m = AI.move(G, 'hard'); if (m) { T2.sel = -1; T2.from = null; SIMPLE.cur = null; apply(m, false); } } catch (e) { console.error(e); } }); }
+      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { const m = AI.move(G, 'hard'); if (m) { T2.sel = -1; T2.from = null; SIMPLE.cur = null; apply(m, false); } } catch (e) { console.error(e); } }); }
     } else myReady = 0;
     await p.waitForTimeout(Math.max(10, 150 - 40));
   }
-  const data = await p.evaluate(() => ({ ev: __cp.ev, frames: __cp.frames, dir: window.DIR ? DIR.log : null }));
+  const data = await p.evaluate(() => ({ ev: __cp.ev, frames: __cp.frames, dir: window.DIR ? DIR.log : null, capBad: __cp.capBad, dd: __cp.dd, me: UI.side }));
+  const UIme = data.me; let res0;
   // ---- analysis
   const ev = data.ev, fr = data.frames, me = ev.length ? null : null;
   const rival = ev.filter(e => !e.me), mine = ev.filter(e => e.me);
@@ -81,12 +86,22 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
   fr.forEach(f => { if (!f.mine && !f.win) { if (s0 === null) s0 = f.t; } else if (s0 !== null) { stretches.push(f.t - s0); s0 = null; } });
   // empty waits: not my turn, no engine move, no camera/animation change for > 1.2 s
   const evT = ev.map(e => e.t); let waits = [], lastChange = null;
-  fr.forEach((f, i) => { const prev = fr[i - 1]; const moved = !prev || prev.k !== f.k || prev.tx !== f.tx || prev.ty !== f.ty || f.anim || prev.say !== f.say || evT.some(t => t > prev.t && t <= f.t);
+  fr.forEach((f, i) => { const prev = fr[i - 1]; const moved = !prev || prev.k !== f.k || prev.tx !== f.tx || prev.ty !== f.ty || f.anim || prev.say !== f.say || prev.bt !== f.bt || prev.shot !== f.shot || evT.some(t => t > prev.t && t <= f.t);
     if (f.mine || moved) { if (lastChange !== null && !f.mine) { } lastChange = f.t; } else if (lastChange !== null && f.t - lastChange > 1200) { waits.push(f.t - lastChange); lastChange = f.t; } });
   // simultaneous changes: engine moves less than 500 ms apart
   let burst = 0, maxBurst = 1; for (let i = 1; i < ev.length; i++) { if (ev[i].t - ev[i - 1].t < 500) { burst++; maxBurst = Math.max(maxBurst, burst + 1); } else burst = 0; }
   const camDuringMine = []; fr.forEach((f, i) => { const pr = fr[i - 1]; if (pr && pr.mine && f.mine && (Math.abs(pr.tx - f.tx) > 2 || Math.abs(pr.ty - f.ty) > 2 || Math.abs(pr.k - f.k) > .002)) { const e = ev.filter(x => x.t > pr.t && x.t <= f.t); if (!e.length) camDuringMine.push(f.t); } });
-  const res = { which, size: W + 'x' + H, ms: fr.length ? fr[fr.length - 1].t : 0, events: ev.length, rivalEvents: rival.length, myEvents: mine.length,
+  const D = data.dir || [], shots = D.filter(e => e.ev === 'shot' && !e.skipped && e.side !== 'replay');
+  const aBad = shots.filter(e => e.rids && e.rids.length && e.inView && !(e.cut ? e.inView[e.inView.length - 1] === 'c70' || e.inView.indexOf('c70') >= 0 : e.inView.every(w => w === 'c70')));
+  const overlap = shots.filter((e, i) => i && shots[i - 1].end && e.t < shots[i - 1].end - 1);
+  const rivalOutside = ev.filter(e => !e.me && e.mapCh && !e.inShot);
+  const decs = D.filter(e => e.ev === 'decide' && e.t1 != null), decMoved = decs.filter(e => !e.user && (e.at && e.at1 ? (Math.abs(e.at.x - e.at1.x) > 10 || Math.abs(e.at.y - e.at1.y) > 10 || Math.abs(e.at.s - e.at1.s) > 4) : (Math.abs(e.k - e.k1) > .002 || Math.abs(e.tx - e.tx1) > 2 || Math.abs(e.ty - e.ty1) > 2)));
+  const capWords = shots.filter(e => !e.cap || e.words < 1 || e.words > 10);
+  const st = D.filter(e => e.ev === 'stretch' && e.t1 != null), perSt = {}; shots.forEach(e => { if (e.side !== UIme) perSt[e.stretch] = (perSt[e.stretch] || 0) + 1; });
+  res0 = { shots: shots.length, a_offFrame: aBad.length, a_bad: aBad.slice(0, 3).map(e => e.cap + ' ' + e.inView.join('/')), b_overlap: overlap.length, b_rivalMapMovesOutsideShots: rivalOutside.length, b_ex: rivalOutside.slice(0, 2).map(e => e.text.slice(0, 60)),
+    c_decisions: decs.length, c_camMovedInDecision: decMoved.length, c_why: D.filter(e => e.ev === 'camInDecide').slice(0, 3).map(e => e.why), d_badCaption: capWords.length, d_captionNotShown: (data.capBad || []).length, d_ex: (data.capBad || []).slice(0, 2),
+    e_stretches: st.length, e_avgMs: st.length ? Math.round(st.reduce((a, x) => a + (x.t1 - x.t), 0) / st.length) : 0, e_maxMs: Math.max(0, ...st.map(x => x.t1 - x.t)), e_maxShots: Math.max(0, ...Object.values(perSt)) };
+  const res = { ...res0, which, size: W + 'x' + H, ms: fr.length ? fr[fr.length - 1].t : 0, events: ev.length, rivalEvents: rival.length, myEvents: mine.length,
     rivalOffScreen: offR, rivalInC70: c70R, rivalStretches: stretches.length, rivalAvgMs: stretches.length ? Math.round(stretches.reduce((a, x) => a + x, 0) / stretches.length) : 0, rivalMaxMs: Math.max(0, ...stretches),
     regionPxMedian: (a => a.length ? a.sort((x, y) => x - y)[a.length >> 1] : 0)(rival.map(e => e.px).filter(Boolean)), emptyWaits: waits.length, maxEmptyWait: Math.max(0, ...waits), maxBurst, camMovesInMyDecision: camDuringMine.length, errors: errs };
   if (OUT) {
