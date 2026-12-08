@@ -7688,12 +7688,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 5,
+    "lim": 7,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 7 steps with corruption at most 8); hold the walls (Hold Anemoupoli and Agrinia and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 7 steps with corruption at most 8); hold the walls (Hold Anemoupoli and Agrinia and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 4 envoy steps of your own).",
     "k": "safe",
     "n": 6
    },
@@ -10926,12 +10926,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 4,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win 3 points of enemy cities and strongholds by the end of turn 4.",
+    "text": "Win 3 points of enemy cities and strongholds by the end of turn 8.",
     "k": "vp",
     "n": 3
    },
@@ -11145,12 +11145,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 8,
+    "lim": 7,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 6 steps with corruption at most 8); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 6 steps with corruption at most 8); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "gallowmere"
@@ -12122,12 +12122,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 6,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
     "k": "safe",
     "n": 11
    },
