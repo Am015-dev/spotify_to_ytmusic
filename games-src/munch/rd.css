@@ -168,3 +168,25 @@ html.rd.ph .felt:has(>.arena>.vs){padding-top:46px!important}
 html.rd.ph .felt:has(>.arena>.vs)>.arena{position:static!important}
 html.rd.ph .felt:has(>.arena>.vs) .arena>.sline{position:absolute!important;top:2px!important;left:0!important;right:0!important;width:auto!important;z-index:7}
 html.rd.ph .arena>.outcome~.rollbox{display:none!important}
+/* ---------- the rest of the table at readable sizes (PC text >= 16px, phone >= 12px) ---------- */
+@keyframes rdRise{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+html.rd .bffloat{animation-name:rdRise!important;scale:1!important}
+html.rd:not(.ph) .dlg.end table :is(th,td){font-size:16px!important}
+html.rd .card .sugb{font-size:max(12px,var(--rdsg,12px))!important}
+html.rd:not(.ph) .card .sugb{--rdsg:16px}
+html.rd:not(.ph) .dlg .tagline{font-size:17px!important}
+html.rd:not(.ph) .gxc-sc-title{font-size:16px!important}
+/* the zoom: a bigger card, and its text on a solid parchment plate (contrast >= 4.5:1) */
+html.rd .zoom .zgrid>div:not(:has(.card)){background:#f3e5c4;border-radius:10px;padding:8px 12px;color:#2b1a0c}
+html.rd .zoom .zgrid :is(.small,.muted,.when){color:#2b1a0c!important;opacity:1!important}
+html.rd:not(.ph) .zoom .zgrid :is(p,b,.small){font-size:17px!important}
+html.rd:not(.ph) .zoom .zgrid .card{--w:250px!important;width:250px!important}
+html.rd:not(.ph) .zoom .zgrid .card :is(.cn){font-size:21px!important}
+html.rd:not(.ph) .zoom .zgrid .card :is(.cx,.kind,.gold){font-size:16px!important}
+html.rd:not(.ph) .zoom .zgrid .card .tag{font-size:28px!important}
+html.rd:not(.ph) .zoom .zgrid .card .tag small{font-size:16px!important}
+html.rd .zoom .btn{background-color:#f3e5c4}
+/* menu rows with a label plate: a solid plate under the words */
+html.rd .menu .mrow.gxh-set>span:first-child{background-color:#f3e5c4;color:#2b1a0c;border-radius:6px;padding:2px 6px}
+html.rd:not(.ph) .zoom .zgrid{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:12px!important}
+html.rd:not(.ph) .zoom .zgrid>div:not(:has(.card)){width:100%;box-sizing:border-box}
