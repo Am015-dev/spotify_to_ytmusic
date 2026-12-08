@@ -52,6 +52,8 @@ armour items are used on your own turn, not as a reaction (ITEM-8 asserted on ow
 | blind tester (follow-bot.js, taps only the ringed element) | tutorial rooms 1-3 + campaign scenario 1 finished, 0 fails; it exposed a coach dead end (Rest suggested but hidden on phone), fixed |
 | monkey 1000 taps x 3 seeds (temp copy with executablePath) | seeds 1-3: 0 errors, 0 stuck |
 | contact sheets | `proof/fidelity1/wickdeep-phone-sheet.jpg` (--sat 59 --sab 34), `wickdeep-pc-sheet.jpg`, looked at |
+| WebKit play (webkit-play.js: iPhone 15 WebKit, real touch taps on what is lit, title -> tutorial rooms -> scenario 1 and on) | 3 consecutive runs on one build (md5 53234e74): 0 dead taps, 0 stuck, 0 page errors each (seeds 11-13). Found and fixed on the way: coach never ringed an open window's close button, ringed card under the hand's scroll arrow, current/ready hero tab and zoom limits and the selected Table tab did nothing, enhancer Close off-screen (stuck), a window whose slide-in stalled in WebKit, every animation step capped at 3 s. Remaining diagnostic: the ringed card can be scrolled out of the hand after the player swipes it away (the arrows bring it back) |
+| scenario gate (build-all --quick wickdeep) | 30/30 |
 | deploy | refused by this session's permission check (`VIS_SLUGS="," python3 scripts/build-all.py --deploy wickdeep`); everything committed and pushed |
 
 ## 5. Independent reviews
