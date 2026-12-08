@@ -40,7 +40,7 @@ var CAMPX = (function () {
       case 'war': var nn = (g.nats || [g.nat]).map(function (n) { return typeof NATIONS !== 'undefined' ? NATIONS[n].n : n; });
         if (g.env) return 'Bring ' + nn.join(', then ') + ' to war with ' + g.env + ' envoy steps of your own' + by;   // envoy rule: in that order
         return 'Bring ' + list(nn) + ' to war' + by;
-      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + by;
+      case 'walk': return 'Walk the Relic ' + g.n + ' steps' + (g.t ? ' with corruption at most ' + g.t : '') + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
       case 'hold': return 'Hold ' + list(g.rids) + (g.gar ? ' and keep ' + g.gar + ' soldier' + (g.gar > 1 ? 's' : '') + (g.rids.length > 1 ? ' in each' : ' there') : '') + until;
       case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
@@ -58,7 +58,7 @@ var CAMPX = (function () {
       case 'clear': return !armyAt(G, g.rid, other(side));
       case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; }) && (!g.env || ((G.scn && G.scn.env) || 0) >= g.env);   // g.env (optional chapter rule): that many steps must be your own envoys / cards
       case 'kill': return deadComps(G) >= g.n;
-      case 'walk': return X.walked(G) >= g.n;
+      case 'walk': return X.walked(G) >= g.n && (!g.t || G.F.taint <= g.t);   // g.t (optional chapter rule): a safe walk, corruption at most t
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side && (!g.gar || !G.scn || G.turn < G.scn.lim || X.gar(G, r, side) >= g.gar); });   // g.gar (optional chapter rule): that many of your soldiers in each place at the limit
       case 'safe': return G.F.taint < g.n && (!g.w || !G.scn || G.turn < G.scn.lim || X.walked(G) >= g.w);   // g.w (optional): the Relic must also walk w steps by the limit
     }

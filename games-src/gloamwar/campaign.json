@@ -1292,7 +1292,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 11 steps); hold the walls (Hold Akanthi and Lebetos and keep 2 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 2 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -1500,7 +1500,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 11
+       "n": 13,
+       "t": 9
       }
      },
      {
@@ -1790,7 +1791,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 7 steps); hold the walls (Hold Hydrea and Chalkeia and keep 2 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
+    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 9 steps with corruption at most 9); hold the walls (Hold Hydrea and Chalkeia and keep 2 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
     "k": "war",
     "nat": "df"
    },
@@ -1942,7 +1943,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 7
+       "n": 9,
+       "t": 9
       }
      },
      {
@@ -2020,7 +2022,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Sideros and Hydrea and keep 2 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 10 steps with corruption at most 9); hold the walls (Hold Sideros and Hydrea and keep 2 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -2232,7 +2234,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 8
+       "n": 10,
+       "t": 9
       }
      },
      {
@@ -2359,6 +2362,14 @@
      "redheath",
      "sh",
      6,
+     1,
+     0
+    ],
+    [
+     "put",
+     "brightwater",
+     "hl",
+     3,
      1,
      0
     ]
@@ -2689,9 +2700,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Relic 6 steps by the end of turn 8.",
+    "text": "Walk the Relic 6 steps with corruption at most 9 by the end of turn 8.",
     "k": "walk",
-    "n": 6
+    "n": 6,
+    "t": 9
    },
    "twist": null,
    "hints": true,
@@ -3086,7 +3098,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 10 steps); hold the walls (Take Spilia); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 12 steps with corruption at most 9); hold the walls (Take Spilia); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -3157,6 +3169,14 @@
      "hl",
      3,
      0,
+     0
+    ],
+    [
+     "put",
+     "cragmaw",
+     "pt",
+     3,
+     1,
      0
     ]
    ],
@@ -3305,7 +3325,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 10
+       "n": 12,
+       "t": 9
       }
      },
      {
@@ -3382,7 +3403,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 4 steps); hold the walls (Hold Limanos and Dytika and keep 2 soldiers in each); raise the nations (Bring Golden City, then Anatol Plains, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 6 steps with corruption at most 9); hold the walls (Hold Limanos and Dytika and keep 2 soldiers in each); raise the nations (Bring Golden City, then Anatol Plains, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "sailhaven",
@@ -3544,7 +3565,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 4
+       "n": 6,
+       "t": 9
       }
      },
      {
@@ -3622,7 +3644,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Sideros and Chalkeia and keep 2 soldiers in each); raise the nations (Win 3 points of enemy cities and strongholds).",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 8 steps with corruption at most 9); hold the walls (Hold Sideros and Chalkeia and keep 2 soldiers in each); raise the nations (Win 3 points of enemy cities and strongholds).",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -3788,7 +3810,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 6
+       "n": 8,
+       "t": 9
       }
      },
      {
@@ -3862,7 +3885,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 10 steps); hold the walls (Hold Lychnia and Argyra and keep 2 soldiers in each); raise the nations (Win 2 points of enemy cities and strongholds).",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 12 steps with corruption at most 9); hold the walls (Hold Lychnia and Argyra and keep 2 soldiers in each); raise the nations (Win 2 points of enemy cities and strongholds).",
     "k": "hold",
     "rids": [
      "lanternvale",
@@ -4015,7 +4038,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 10
+       "n": 12,
+       "t": 9
       }
      },
      {
@@ -4304,7 +4328,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 12 steps); hold the walls (Hold Hydrea and Dendropolis and keep 2 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 14 steps with corruption at most 9); hold the walls (Hold Hydrea and Dendropolis and keep 2 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brightwater",
@@ -4475,7 +4499,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 12
+       "n": 14,
+       "t": 9
       }
      },
      {
@@ -4560,7 +4585,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps); hold the walls (Take Spilia); raise the nations (Win 3 points of enemy cities and strongholds).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 15 steps with corruption at most 9); hold the walls (Take Spilia); raise the nations (Win 3 points of enemy cities and strongholds).",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -4784,7 +4809,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 13
+       "n": 15,
+       "t": 9
       }
      },
      {
@@ -4856,7 +4882,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 9 steps); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "citadel",
@@ -5045,7 +5071,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 9
+       "n": 14,
+       "t": 8
       }
      },
      {
@@ -5124,7 +5151,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 11 steps); hold the walls (Take Phasma Pass); raise the nations (Win 3 points of enemy cities and strongholds).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 17 steps with corruption at most 8); hold the walls (Take Phasma Pass); raise the nations (Win 3 points of enemy cities and strongholds).",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -5301,7 +5328,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 11
+       "n": 17,
+       "t": 8
       }
      },
      {
@@ -5762,7 +5790,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 9 steps); hold the walls (Hold Diavata and Aspida and keep 3 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Diavata and Aspida and keep 3 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "fords",
@@ -5935,7 +5963,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 9
+       "n": 14,
+       "t": 8
       }
      },
      {
@@ -6076,6 +6105,22 @@
      "cv",
      3,
      0,
+     0
+    ],
+    [
+     "put",
+     "fords",
+     "va",
+     4,
+     2,
+     0
+    ],
+    [
+     "put",
+     "hallowmead",
+     "va",
+     4,
+     2,
      0
     ]
    ],
@@ -6223,7 +6268,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 13 steps); hold the walls (Take 1 of Melankos and Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 20 steps with corruption at most 8); hold the walls (Take 1 of Melankos and Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "take",
     "rids": [
      "nbrass",
@@ -6290,6 +6335,22 @@
      "va",
      3,
      1,
+     0
+    ],
+    [
+     "put",
+     "nbrass",
+     "cv",
+     4,
+     2,
+     0
+    ],
+    [
+     "put",
+     "sbrass",
+     "cv",
+     4,
+     2,
      0
     ]
    ],
@@ -6398,7 +6459,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 13
+       "n": 20,
+       "t": 8
       }
      },
      {
@@ -6907,7 +6969,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 7 steps); hold the walls (Hold Halmyra and Kerostasi and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 8 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Halmyra and Kerostasi and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 8 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -7092,7 +7154,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 7
+       "n": 11,
+       "t": 8
       }
      },
      {
@@ -7172,7 +7235,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "crossing",
@@ -7346,7 +7409,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 8
+       "n": 12,
+       "t": 8
       }
      },
      {
@@ -7628,7 +7692,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 7 steps); hold the walls (Hold Anemoupoli and Agrinia and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Anemoupoli and Agrinia and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 4 envoy steps of your own).",
     "k": "safe",
     "n": 6
    },
@@ -7780,7 +7844,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 7
+       "n": 11,
+       "t": 8
       }
      },
      {
@@ -7858,7 +7923,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Aspida and Agrinia and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Aspida and Agrinia and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "shieldkeep",
@@ -8082,7 +8147,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 8
+       "n": 12,
+       "t": 8
       }
      },
      {
@@ -8346,7 +8412,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 10 steps); hold the walls (Hold Kerostasi and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 15 steps with corruption at most 8); hold the walls (Hold Kerostasi and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "lampfield",
@@ -8519,7 +8585,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 10
+       "n": 15,
+       "t": 8
       }
      },
      {
@@ -8596,7 +8663,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 7 steps); hold the walls (Take Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Take Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "take",
     "rids": [
      "sbrass"
@@ -8661,6 +8728,14 @@
      "va",
      2,
      0,
+     0
+    ],
+    [
+     "put",
+     "sbrass",
+     "cv",
+     4,
+     2,
      0
     ]
    ],
@@ -8768,7 +8843,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 7
+       "n": 11,
+       "t": 8
       }
      },
      {
@@ -9056,7 +9132,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 7 steps); hold the walls (Hold Agrinia and Anemoupoli and keep 3 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Agrinia and Anemoupoli and keep 3 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "hallowmead",
@@ -9215,7 +9291,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 7
+       "n": 11,
+       "t": 8
       }
      },
      {
@@ -9298,7 +9375,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 6 steps); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "take",
     "rids": [
      "corvel"
@@ -9402,6 +9479,14 @@
      "au",
      3,
      1,
+     0
+    ],
+    [
+     "put",
+     "corvel",
+     "cv",
+     4,
+     2,
      0
     ]
    ],
@@ -9532,7 +9617,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 6
+       "n": 9,
+       "t": 8
       }
      },
      {
@@ -9609,7 +9695,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 9 steps); hold the walls (Hold Halmyra and Pharion and keep 3 soldiers in each); raise the nations (Bring Anatol Plains, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Halmyra and Pharion and keep 3 soldiers in each); raise the nations (Bring Anatol Plains, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -9789,7 +9875,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 9
+       "n": 14,
+       "t": 8
       }
      },
      {
@@ -10292,7 +10379,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 9 steps); hold the walls (Take Kampania); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Kampania); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
     "k": "take",
     "rids": [
      "steppegate"
@@ -10363,6 +10450,14 @@
      "hl",
      3,
      1,
+     0
+    ],
+    [
+     "put",
+     "steppegate",
+     "sh",
+     4,
+     2,
      0
     ]
    ],
@@ -10463,7 +10558,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 9
+       "n": 14,
+       "t": 8
       }
      },
      {
@@ -10540,7 +10636,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 6 steps); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "oakthrone",
@@ -10721,7 +10817,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 6
+       "n": 9,
+       "t": 8
       }
      },
      {
@@ -11019,7 +11116,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 4 steps); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 6 steps with corruption at most 8); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "gallowmere"
@@ -11213,7 +11310,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 4
+       "n": 6,
+       "t": 8
       }
      },
      {
@@ -11713,7 +11811,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 11 steps); hold the walls (Take Phasma Pass); raise the nations (Bring Chaldon Smiths, then Anatol Plains, then Mountain Monks to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 17 steps with corruption at most 8); hold the walls (Take Phasma Pass); raise the nations (Bring Chaldon Smiths, then Anatol Plains, then Mountain Monks to war with 7 envoy steps of your own).",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -11919,7 +12017,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 11
+       "n": 17,
+       "t": 8
       }
      },
      {
@@ -11994,7 +12093,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 6 steps); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
     "k": "safe",
     "n": 11
    },
@@ -12151,7 +12250,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 6
+       "n": 9,
+       "t": 8
       }
      },
      {
@@ -12453,7 +12553,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 12 steps); hold the walls (Destroy the army at Spodion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 18 steps with corruption at most 8); hold the walls (Destroy the army at Spodion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
     "k": "clear",
     "rid": "cinderplain"
    },
@@ -12635,7 +12735,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 12
+       "n": 18,
+       "t": 8
       }
      },
      {
@@ -13201,7 +13302,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 10 steps); hold the walls (Take Halikarna); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 9 envoy steps of your own).",
+    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 15 steps with corruption at most 8); hold the walls (Take Halikarna); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 9 envoy steps of your own).",
     "k": "take",
     "rids": [
      "saltfang"
@@ -13266,6 +13367,14 @@
      "au",
      2,
      1,
+     0
+    ],
+    [
+     "put",
+     "saltfang",
+     "sh",
+     4,
+     2,
      0
     ]
    ],
@@ -13375,7 +13484,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 10
+       "n": 15,
+       "t": 8
       }
      },
      {
@@ -13454,7 +13564,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 9 steps); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "ashfields"
@@ -13525,6 +13635,14 @@
      "va",
      3,
      1,
+     0
+    ],
+    [
+     "put",
+     "ashfields",
+     "pt",
+     4,
+     2,
      0
     ]
    ],
@@ -13627,7 +13745,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 9
+       "n": 14,
+       "t": 8
       }
      },
      {
@@ -13915,7 +14034,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 8 steps); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Porthmos and Chrysopolis and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "crossing",
@@ -14092,7 +14211,8 @@
       "s": "relic",
       "goal": {
        "k": "walk",
-       "n": 8
+       "n": 12,
+       "t": 8
       }
      },
      {
