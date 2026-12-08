@@ -27,7 +27,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const deny = e => /menu|restart|new game|quit|settings|sound|reset|delete|erase|back to title/i.test((e.getAttribute('aria-label') || '') + ' ' + e.textContent);
     const onTop = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!t && (t === e || e.contains(t) || t.contains(e)); };
     const ring = [...document.querySelectorAll('.nx-t')].filter(vis), hitOf = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t ? (t.id || String(t.className).slice(0, 24)) : 'none'; };
-    const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' : null;
+    const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' + [...document.querySelectorAll('.gx-drawer.on')].map(d => { const q = d.getBoundingClientRect(), c = getComputedStyle(d); return ' open ' + d.id + ' ' + Math.round(q.x) + ',' + Math.round(q.y) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height) + ' op ' + c.opacity + ' z ' + c.zIndex + ' tf ' + c.transform + ' vis ' + c.visibility; }).join('') : null;
     let cand = ring.filter(onTop);
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
