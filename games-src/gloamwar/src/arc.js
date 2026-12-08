@@ -123,7 +123,7 @@ var ARC = (function () {
   A.progress = function (G, g, me) {
     var X = typeof CAMPX !== 'undefined' ? CAMPX : null; if (!X) return 0;
     switch (g.k) {
-      case 'walk': return Math.min(1, X.walked(G) / g.n);
+      case 'walk': return g.t && G.F.taint > g.t ? 0 : Math.min(1, X.walked(G) / g.n);
       case 'road': return Math.min(1, (G.F.road + 1) / (g.n + 1));
       case 'taint': return Math.min(1, G.F.taint / g.n);
       case 'war': var ns = g.nats || [g.nat], t = 0; ns.forEach(function (n) { t += Math.max(0, 3 - G.pol[n].s) / 3; }); return Math.min(t / ns.length, g.env ? ((G.scn && G.scn.env) || 0) / g.env : 1);
@@ -338,7 +338,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
   ARC.pathWord = function (p) {
     var g = p.goal, s = me();
     switch (g.k) {
-      case 'walk': return Math.min(g.n, CAMPX.walked(G)) + '/' + g.n + ' steps';
+      case 'walk': return Math.min(g.n, CAMPX.walked(G)) + '/' + g.n + ' steps' + (g.t ? ' · corruption ' + G.F.taint + '/' + g.t : '');
       case 'road': return G.F.road < 0 ? 'reach the road' : 'road ' + G.F.road + '/' + g.n;
       case 'taint': return 'corruption ' + G.F.taint + '/' + g.n;
       case 'war': var ns = g.nats || [g.nat]; if (ns.length === 1) return NATIONS[ns[0]].short + (G.pol[ns[0]].s === 0 ? ' at war' : ' ' + G.pol[ns[0]].s + ' to war') + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : ''); return ns.filter(function (n) { return G.pol[n].s === 0; }).length + '/' + ns.length + ' nations at war' + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : '');
