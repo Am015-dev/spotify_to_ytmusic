@@ -83,6 +83,7 @@
   function goInPlan() {
     var go = $('readybtn'), row = q('#tray.hand3 .planrow'); if (!go || !row) return;
     if (go.parentNode !== row) row.appendChild(go);
+    var rb = $('lrbtn'); if (rb && rb.parentNode !== row) row.insertBefore(rb, go);   // the long rest is a choice of card selection: keep it next to Go on every screen
     go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
     go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
   }
