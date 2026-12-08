@@ -441,3 +441,6 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 }
 /* the board's spare height is shared equally above and below its contents (no empty band between the plan and a track) */
 #wht .wht-boardwrap:not(.wht-measure), #wht .wht-rival:not(.wht-measure) { grid-template-rows: auto auto auto auto auto; align-content: center; }
+/* while the rival acts, nothing in your dock moves (one animated group at a time: the acting board) */
+#wht.wht-wait .wht-dock *, #wht.wht-wait .wht-line { transition: none !important; animation: none !important; }
+.wht-center .wht-mapbox { background: #55803e; }

@@ -548,13 +548,13 @@ var WHP = (function () {
     sfx('coin'); setTimeout(function () { sfx('coin'); }, 500);
     aiPause = Date.now() + 864e5;
   }
-  var humanLast = false, aiPre = false;
+  var humanLast = false, aiPre = false, aiShots = 0, aiT0 = 0;   // director: a rival turn is <= 6 shots and <= 10 s
   function runAI() {
     clearTimeout(timer);
     if (!G) return;
     if (G.over) { render(); showEnd(); return; }
     if (aiPause && Date.now() < aiPause && !turbo()) { timer = setTimeout(runAI, aiPause - Date.now()); return; }
-    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; humanLast = true; render(); return; }
+    var t = top(); if (!t || !isAI(t.seat)) { if (aiWait || skipAI) U.handOpen = false; aiWait = null; skipAI = false; humanLast = true; aiShots = 0; aiT0 = 0; render(); return; }
     if (humanLast && table() && !turbo() && !skipAI && t.k !== 'keep') { humanLast = false; aiPre = true; render(); timer = setTimeout(function () { aiPre = false; runAI(); }, 1300); return; }   // your move stays in view a moment before the rival starts
     humanLast = false;
     if (WHP.hold && WHP.hold()) { render(); return; }
@@ -573,7 +573,7 @@ var WHP = (function () {
     save();
     render();
     var sp = speed(); if (opts.lesson && (sp === 'tap' || sp === 'fast')) sp = 'normal';   // lessons: the rival never asks for a pointless tap
-    if (table() && !turbo() && !skipAI) { timer = setTimeout(aiWait.go, WHT.aiDelay()); return; }
+    if (table() && !turbo() && !skipAI) { if (!aiT0) aiT0 = Date.now(); aiShots++; var ms = WHT.shotMs ? WHT.shotMs(mv) : WHT.aiDelay(); if (aiShots > 6 || Date.now() - aiT0 + ms > 10000) ms = 0; timer = setTimeout(aiWait.go, ms); return; }
     if (turbo() || sp === 'instant' || skipAI) timer = setTimeout(aiWait.go, 0);
     else if (sp === 'slow') timer = setTimeout(aiWait.go, 2200);
     else if (sp === 'fast') timer = setTimeout(aiWait.go, 1200);

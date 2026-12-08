@@ -226,6 +226,7 @@ var WHT = (function () {
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
+    if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label)) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
     if ((x = t.closest('[data-hpile]'))) { stop(); peek = !peek; sfx('slide'); WHP.render(); return; }
@@ -613,7 +614,7 @@ var WHT = (function () {
   function boardOf(seat) { return seat === WHP.seat() ? R.board : R.rival; }
   function physical(G, old, force) {
     var s = snapG(G), b = force || (last && last.G === G ? last : null);
-    var H = WHP.seat(), fresh = false, actor = null, said = null, changed = [];
+    var H = WHP.seat(), fresh = false, actor = null, said = null, changed = [], walkMs = 0;
     if (DIET) ringQ = [];
     if (b && b.turn <= s.turn + 1) {
       G.pl.forEach(function (p, seat) {
@@ -630,10 +631,7 @@ var WHT = (function () {
         if (newA.length) { mark('animal'); sfx('chirp'); var id = newA[newA.length - 1], tok = boardOf(seat).querySelector('.wh-animal[data-an="' + id + '"]'), src = old['c-' + id];
           var cn = (WH.CARD[id] && WH.CARD[id].name) || nm(id); said = who(G, seat) + ' added a ' + cn + (cn.split(' ').length < 2 ? (seat === H ? ' to your zoo' : ' to the zoo') : '');
           if (tok) { ringOn(tok, 'animal'); var bg = tok.closest('.wh-bld'); if (bg) ringOn(bg, 'animal'); }
-          if (tok && src && motion()) { var tr = tok.getBoundingClientRect(), fc = el('div', 'wht-fly wht-flycard'); fc.style.left = src.left + 'px'; fc.style.top = src.top + 'px'; fc.style.width = src.width + 'px'; fc.style.height = src.height + 'px'; fc.style.transitionDuration = (0.7 * slow) + 's'; var im = art('a-' + id.slice(1)); if (im) fc.appendChild(im); root.appendChild(fc);
-            setTimeout(function () { fc.style.transform = 'translate(' + (tr.left + tr.width / 2 - src.left - src.width / 2) + 'px,' + (tr.top + tr.height / 2 - src.top - src.height / 2) + 'px) scale(' + (tr.width / src.width).toFixed(2) + ')'; fc.style.opacity = '.2'; }, 20);
-            setTimeout(function () { fc.remove(); }, 900 * slow); tok.classList.add('wht-popin'); }
-          else if (tok) tok.classList.add('wht-popin'); }
+          if (tok) { walkMs = motion() ? 1050 * slow : 0; walkIn(tok, id, function () { }); } }
         var newC = s.hand[seat].filter(function (id) { return b.hand[seat].indexOf(id) < 0; }), gone = b.hand[seat].length - s.hand[seat].length + newC.length;
         if (newC.length || gone > 0) { mark('hand'); if (seat === H) newC.forEach(function (id) { ringOn(root.querySelector('.wht-hand [data-hand="' + id + '"]'), 'hand'); }); if (seat !== H || !newC.length) ringOn(seat === H ? R.hand : R.rival.querySelector('.wht-plate'), 'hand');
           if (!said && newC.length && s.hand[seat].length > b.hand[seat].length) said = who(G, seat) + (seat === H ? ' took ' : ' took ') + (newC.length === 1 ? 'a new card' : numw(newC.length) + ' new cards'); }
@@ -651,11 +649,61 @@ var WHT = (function () {
     }
     if (ringQ) { var q0 = ringQ; ringQ = null; var vis0 = function (e) { var r = e.getBoundingClientRect && e.getBoundingClientRect(); return r && r.width > 2 && r.height > 2; };
       q0 = q0.filter(function (x) { return vis0(x[0]); }).sort(function (a, b) { return RPRI.indexOf(a[1]) - RPRI.indexOf(b[1]); });
-      if (q0.length) ringOn(q0[0][0], q0[0][1]); }   // diet: ONE soft gold pulse on the most important change
+      if (q0.length) { if (walkMs) { var r0 = q0[0]; setTimeout(function () { ringOn(r0[0], r0[1]); }, walkMs); } else ringOn(q0[0][0], q0[0][1]); } }   // diet: ONE soft gold pulse on the most important change
     if (!fresh && last) { s.act = last.act; s.actSeat = last.actSeat; }
     s.fresh = fresh; last = s; lastChanged = changed;
   }
   var lastChanged = [];
+
+  // ------------------------------------------------------------------ DIRECTOR (8 Dec): one event = one shot, with the view on it
+  /* The rival's stop: the camera frames the changed cells (0.25 s), a 250 ms beat, the action (a new animal walks in from the gate
+     along the path, 0.8 s), then a hold with ONE gold pulse. While you decide, the camera is at rest (no zoom). */
+  var camTf = { };
+  function centralBox() { return { l: innerWidth * 0.15, r: innerWidth * 0.85, t: innerHeight * 0.15, b: innerHeight * 0.85 }; }
+  function camera(host, key, keys) {
+    if (!host) return;
+    var prev = camTf[key] || '';
+    host.style.transformOrigin = '0 0';
+    if (!(keys && keys.length && motion())) { if (prev) { host.style.transition = 'none'; host.style.transform = prev; void host.offsetWidth; } host.style.transition = 'transform .3s cubic-bezier(.3,.7,.3,1)'; host.style.transform = ''; camTf[key] = ''; return; }
+    host.style.transition = 'none'; host.style.transform = 'none';
+    var svg = host.querySelector('svg'), box = host.getBoundingClientRect(), u = null;
+    keys.forEach(function (k) { var e = svg && svg.querySelector('.wh-hex[data-cell="' + k + '"] .wh-hit'); if (!e) return; var r = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, r.left), r: Math.max(u.r, r.right), t: Math.min(u.t, r.top), b: Math.max(u.b, r.bottom) } : { l: r.left, r: r.right, t: r.top, b: r.bottom }; });
+    var tf = '';
+    if (u && box.width > 10) {
+      var z = Math.min(1.3, Math.max(1, Math.min(box.width * 0.45 / (u.r - u.l), box.height * 0.45 / (u.b - u.t))));
+      var cx = (u.l + u.r) / 2 - box.left, cy = (u.t + u.b) / 2 - box.top;
+      var ox = box.width * 0.08, oy = box.height * 0.08, cl = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };   // the plan keeps covering the view (8% overshoot at most)
+      var gr = svg.querySelector('.wht-grounds rect'), c = gr ? gr.getBoundingClientRect() : box, c0 = { l: c.left - box.left, r: c.right - box.left, t: c.top - box.top, b: c.bottom - box.top };
+      var fitAx = function (want, lo, hi, W) { return lo <= hi ? cl(want, lo, hi) : (lo + hi) / 2; };   // the plan keeps covering the view; a plan narrower than the view stays centred
+      var tx = fitAx(box.width / 2 - cx * z, box.width - ox - c0.r * z, ox - c0.l * z), ty = fitAx(box.height / 2 - cy * z, box.height - oy - c0.b * z, oy - c0.t * z);
+      tf = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + z.toFixed(3) + ')';
+    }
+    host.style.transform = prev || 'none'; void host.offsetWidth;
+    host.style.transition = 'transform .25s cubic-bezier(.3,.7,.3,1)'; host.style.transform = tf; camTf[key] = tf;
+  }
+  // a new animal walks in through the gate along the path to its cell (0.8 s after a 250 ms beat); the token appears on arrival
+  var walking = {};
+  function walkTok(id) { return root.querySelector('.wht-center .wh-animal[data-an="' + id + '"]'); }
+  function walkIn(tok, id, cb) {
+    if (!tok || !motion()) { if (tok) tok.classList.add('wht-popin'); cb(0); return; }
+    walking[id] = 1; tok.classList.add('wht-walkhide');
+    var done = function (ok) { delete walking[id]; var t2 = walkTok(id); if (t2) { t2.classList.remove('wht-walkhide'); t2.classList.add('wht-popin'); } cb(ok); };
+    setTimeout(function () {
+      var tk = walkTok(id), svg = tk && tk.ownerSVGElement, gd = svg && svg.getAttribute('data-gate'); if (!gd) return done(0);
+      var m = svg.getScreenCTM(), g = gd.split(',').map(Number), T = tk.getBoundingClientRect(); if (!m || !T.width) return done(0);
+      var pt = function (x, y) { return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; }, gate = pt(g[0], g[1]), cb0 = centralBox(), hb = svg.parentNode.parentNode.getBoundingClientRect();
+      var cl = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+      var sx = cl(gate.x, Math.max(cb0.l, hb.left) + T.width / 2, Math.min(cb0.r, hb.right) - T.width / 2), sy = cl(gate.y, Math.max(cb0.t, hb.top) + T.height / 2, Math.min(cb0.b, hb.bottom) - T.height / 2);
+      var tx = T.left + T.width / 2, ty = T.top + T.height / 2, my = ty + (sy - ty) * 0.4;
+      var w = el('div', 'wht-walker'), u = window.WHART && WHART.card(id); if (u) w.style.backgroundImage = 'url("' + u + '")';
+      w.style.width = T.width + 'px'; w.style.height = T.height + 'px'; w.style.left = (-T.width / 2) + 'px'; w.style.top = (-T.height / 2) + 'px'; w.setAttribute('data-walk', id);
+      root.appendChild(w); sfx('step');
+      var tr = function (x, y, s) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s || 1) + ')'; };
+      var an = w.animate([{ transform: tr(sx, sy, .8), opacity: .4 }, { transform: tr(sx, my, .9), opacity: 1, offset: .35 }, { transform: tr(tx, ty, 1) }], { duration: 800 * slow, easing: 'ease-in-out', fill: 'forwards' });
+      an.onfinish = function () { w.remove(); done(1); };
+    }, 250 * slow);
+  }
+  function shotMs(mv) { var s = 'normal'; try { s = localStorage.getItem('wh-speed') || 'normal'; } catch (e) { } var f = { slow: 1.4, normal: 1, tap: 1, fast: 0.7, instant: 0 }[s]; if (f == null) f = 1; return Math.round((mv && mv.t === 'animal' ? 1900 : 1400) * f); }
 
   // replay the last move slowly (long-press Undo): the table before, then the move again at 40% speed
   function clone(G) { try { return JSON.parse(JSON.stringify(G)); } catch (e) { return null; } }
@@ -781,6 +829,9 @@ var WHT = (function () {
     // the maps last: they size themselves to their box
     mapInto(R.board, G, H, mine ? P : {});
     if (rivalMap) rivalMap();
+    Object.keys(walking).forEach(function (id) { var t2 = walkTok(id); if (t2) t2.classList.add('wht-walkhide'); });
+    var camOn = !!(st.ai && P.changed && P.changed.length);
+    if (view === 'rival') camera(R.rival.querySelector('.wht-rmap'), 'r', camOn ? P.changed : null); else camera(R.board, 'z', camOn && t && t.seat === H ? P.changed : null);
     drawHand(G, P, mine);
     try { if (window.WHZ && !DIET) WHZ.decorate(G); } catch (e) { }
     drawMat(G, P, mine);
@@ -815,7 +866,7 @@ var WHT = (function () {
     G.log.slice(-60).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what; } if (t) w.appendChild(el('li', '', t)); });
     WHP.openWin('Game log', w);
   }
-  return { say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, aiDelay: aiDelay, view: function () { return view; },
+  return { say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, shotMs: shotMs, aiDelay: aiDelay, view: function () { return view; },
     setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; },
     step: function () { var G = WHP.game(); return G ? stepOf(G) : ''; }, caption: function () { return R.line ? R.line.textContent : ''; }, rings: function () { return rings; }, changed: function () { return lastChanged; }, replay: replay };
 })();
