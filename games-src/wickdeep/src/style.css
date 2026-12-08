@@ -841,3 +841,8 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 #tray.hand3 .planrow #lrbtn{min-height:52px;flex:0 0 auto;padding:0 12px;margin-left:auto}
 #tray.hand3 .planrow #lrbtn+#readybtn{margin-left:6px}
 @media (max-width:700px){#tray.hand3 .planrow #lrbtn{padding:0 8px;min-width:0}#tray.hand3 .planrow:has(#lrbtn) #readybtn{min-width:64px;padding:0 10px}}
+/* enhancer: the window scrolls inside the screen, Close stays on top */
+.tevc.enh{max-height:calc(100dvh - 32px);overflow:hidden;display:flex;flex-direction:column}
+.tevc.enh .enhl{overflow-y:auto;min-height:0;flex:1;-webkit-overflow-scrolling:touch}
+.tevc.enh .enhx{align-self:flex-end}
+.enhr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(42,26,16,.2)}.enhr b{flex-basis:100%}
