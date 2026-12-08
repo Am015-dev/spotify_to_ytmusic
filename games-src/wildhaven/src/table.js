@@ -109,28 +109,7 @@ var WHT = (function () {
   // ------------------------------------------------------------------ the zoo is the hero: each resident's painting fills its enclosure
   function cen(r, c) { return [20 + c * 40 + (r & 1 ? 20 : 0), 23 + r * 34.5]; }
   function hexPts(cx, cy) { var p = []; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + 23 * Math.cos(a) * 0.98).toFixed(1) + ',' + (cy + 23 * Math.sin(a)).toFixed(1)); } return p.join(' '); }
-  function pens(host, G, seat, rot) {
-    var svg = host.querySelector('svg.wh-mapsvg'); if (!svg) return;
-    var p = G.pl[seat], defs = svg.querySelector('defs') || svg.insertBefore(sv('defs', {}), svg.firstChild);
-    p.bld.forEach(function (b, bi) {
-      var an = b.an || []; if (!an.length || b.blocked) return;
-      var u = window.WHART && WHART.card(an[0]); if (!u) return;
-      var id = 'whtpen' + seat + '-' + bi, cp = sv('clipPath', { id: id }), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      b.cells.forEach(function (k) { var rc = k.split(',').map(Number), c = cen(rc[0], rc[1]); cp.appendChild(sv('polygon', { points: hexPts(c[0], c[1]) })); x0 = Math.min(x0, c[0] - 20); x1 = Math.max(x1, c[0] + 20); y0 = Math.min(y0, c[1] - 23); y1 = Math.max(y1, c[1] + 23); });
-      defs.appendChild(cp);
-      var g = svg.querySelector('.wh-bld[data-bld="' + bi + '"]'); if (!g) return;
-      var toks = g.querySelectorAll('.wh-animal'); if (toks[0]) toks[0].style.display = 'none';
-      var pen = sv('g', { class: 'wh-animal wht-pen', 'data-an': an[0], 'clip-path': 'url(#' + id + ')' });
-      var w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      if (rot) pen.appendChild(sv('image', { href: u, x: cx - h / 2, y: cy - w / 2, width: h, height: w, preserveAspectRatio: 'xMidYMid slice', transform: 'rotate(-90 ' + cx + ' ' + cy + ')' }));
-      else pen.appendChild(sv('image', { href: u, x: x0, y: y0, width: w, height: h, preserveAspectRatio: 'xMidYMid slice' }));
-      pen.appendChild(sv('rect', { x: x0, y: y0, width: w, height: h, fill: 'none', stroke: 'rgba(60,40,15,.55)', 'stroke-width': 6 }));
-      g.insertBefore(pen, g.firstChild);
-      b.cells.forEach(function (k) { var rc = k.split(',').map(Number), c = cen(rc[0], rc[1]); g.appendChild(sv('polygon', { points: hexPts(c[0], c[1]), fill: 'none', stroke: '#6b4a22', 'stroke-width': 1.6, 'stroke-dasharray': '5 2', 'pointer-events': 'none' })); });
-      [].slice.call(toks, 1).forEach(function (t) { g.appendChild(t); });   // more residents: their round tokens stand in front
-    });
-  }
-  // phone: a wide zoo map is turned a quarter so it fills the tall screen; pictures and icons stay upright
+  // phone: a wide zoo map is turned a quarter so it fills the tall screen; every upright piece ([data-up]) turns back about its OWN cell centre
   function rotate(svg) {
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), W = vb[2], H = vb[3];
     var g = sv('g', { class: 'wht-rotg', transform: 'translate(' + (H - 4) + ',0) rotate(90)' });
@@ -140,9 +119,37 @@ var WHT = (function () {
       var kids = [].slice.call(parent.childNodes).filter(filter); if (!kids.length) return;
       var w = sv('g', { transform: 'rotate(-90 ' + cx + ' ' + cy + ')', class: 'wht-up' }); parent.insertBefore(w, kids[0]); kids.forEach(function (k) { w.appendChild(k); });
     };
-    g.querySelectorAll('.wh-hex').forEach(function (h) { var rc = h.getAttribute('data-cell').split(',').map(Number), c = cen(rc[0], rc[1]); up(h, c[0], c[1], function (n) { return n.nodeName !== 'polygon' && n.nodeName !== 'title'; }); });
-    g.querySelectorAll('.wh-bld').forEach(function (b) { up(b, +b.getAttribute('data-cx'), +b.getAttribute('data-cy'), function (n) { return n.nodeName !== 'polygon' && !(n.classList && n.classList.contains('wht-pen')); }); });
+    g.querySelectorAll('.wh-hex').forEach(function (h) { var rc = h.getAttribute('data-cell').split(',').map(Number), c = cen(rc[0], rc[1]); up(h, c[0], c[1], function (n) { return n.nodeName !== 'polygon' && n.nodeName !== 'title' && !(n.getAttribute && n.getAttribute('data-up')); }); });
+    g.querySelectorAll('[data-up]').forEach(function (e) { var c = e.getAttribute('data-up').split(',').map(Number); up(e, c[0], c[1], function () { return true; }); });
     return true;
+  }
+  /* the zoo grounds around the plan: a hedge with evenly spaced bushes, a paved walk all round, and the ENTRANCE GATE at the
+     bottom centre with a short paved path into the zoo (animals arrive through it). Symmetric about the vertical axis. */
+  var FRAME = { m: 8, mb: 18 };
+  function frameDims(ph) { return ph && innerHeight < 720 ? { m: 6, mb: 14 } : FRAME; }
+  function frame(svg, fm) {
+    var vb = svg.getAttribute('viewBox').split(' ').map(Number), x = vb[0], y = vb[1], w = vb[2], h = vb[3], m = fm.m, mb = fm.mb;
+    var X = x - m, Y = y - m, Wd = w + 2 * m, Hd = h + m + mb, cx = X + Wd / 2;
+    svg.setAttribute('viewBox', [X, Y, Wd, Hd].map(function (v) { return v.toFixed(1); }).join(' '));
+    var g = sv('g', { class: 'wht-grounds', 'pointer-events': 'none' }), hw = Math.max(4, m * 0.45);
+    g.appendChild(sv('rect', { x: X, y: Y, width: Wd, height: Hd, rx: 10, fill: '#55803e' }));
+    g.appendChild(sv('rect', { x: X + hw, y: Y + hw, width: Wd - 2 * hw, height: Hd - 2 * hw, rx: 7, fill: '#dccaa0', stroke: '#b59f6e', 'stroke-width': 1 }));
+    // bushes: same count and spacing on both sides, mirrored
+    var nTop = Math.max(4, Math.round(Wd / 34)), nSide = Math.max(4, Math.round(Hd / 34)), bush = function (bx, by) { g.appendChild(sv('circle', { cx: bx, cy: by + 0.8, r: hw * 0.62, fill: 'rgba(20,40,10,.35)' })); g.appendChild(sv('circle', { cx: bx, cy: by, r: hw * 0.6, fill: '#6f9e4c', stroke: '#3f6a2c', 'stroke-width': 0.8 })); };
+    for (var i = 0; i <= nTop; i++) bush(X + hw / 2 + (Wd - hw) * i / nTop, Y + hw / 2);
+    for (var j = 1; j < nSide; j++) { bush(X + hw / 2, Y + hw / 2 + (Hd - hw) * j / nSide); bush(X + Wd - hw / 2, Y + hw / 2 + (Hd - hw) * j / nSide); }
+    var gw = Math.min(46, Wd * 0.16);   // the gate gap in the bottom hedge
+    for (var k = 0; k <= nTop; k++) { var bx = X + hw / 2 + (Wd - hw) * k / nTop; if (Math.abs(bx - cx) > gw / 2 + hw * 0.6) bush(bx, Y + Hd - hw / 2); }
+    // the path from the gate into the zoo, and the gate itself (two stone pillars and a wooden arch)
+    var gy = Y + Hd - hw, py = y + h - 2;
+    g.appendChild(sv('rect', { x: cx - gw * 0.36, y: py, width: gw * 0.72, height: Y + Hd - py, fill: '#e6d6ae', stroke: '#b59f6e', 'stroke-width': 0.8, class: 'wht-gatepath' }));
+    var gate = sv('g', { class: 'wht-gate', 'data-gate': '1' });
+    [-1, 1].forEach(function (sd) { var px = cx + sd * gw / 2; gate.appendChild(sv('rect', { x: px - 4, y: gy - mb * 0.62, width: 8, height: mb * 0.62 + hw, rx: 1.5, fill: '#b9ab90', stroke: '#5e5442', 'stroke-width': 0.9 })); gate.appendChild(sv('rect', { x: px - 5, y: gy - mb * 0.62 - 3, width: 10, height: 3.5, rx: 1, fill: '#8c8069' })); });
+    gate.appendChild(sv('path', { d: 'M' + (cx - gw / 2) + ' ' + (gy - mb * 0.62) + ' Q' + cx + ' ' + (gy - mb * 1.05) + ' ' + (cx + gw / 2) + ' ' + (gy - mb * 0.62), stroke: '#6b4a22', 'stroke-width': 3.2, fill: 'none', 'stroke-linecap': 'round' }));
+    gate.appendChild(sv('circle', { cx: cx, cy: gy - mb * 0.86, r: Math.max(3.5, mb * 0.2), fill: '#f2c94c', stroke: '#6b4a22', 'stroke-width': 1 }));
+    g.appendChild(gate);
+    svg.insertBefore(g, svg.querySelector('defs') ? svg.querySelector('defs').nextSibling : svg.firstChild);
+    svg.setAttribute('data-gate', cx.toFixed(1) + ',' + (gy - 2).toFixed(1) + ',' + py.toFixed(1));
   }
 
   // ------------------------------------------------------------------ skeleton (built once)
@@ -385,22 +392,21 @@ var WHT = (function () {
       svg.querySelectorAll('.wh-hex').forEach(function (x) { if (+x.getAttribute('data-cell').split(',')[1] >= G.scn.cover) x.classList.add('wht-covered'); });
       var vb0 = svg.getAttribute('viewBox').split(' ').map(Number); vb0[2] = G.scn.cover * 40 + 24; svg.setAttribute('viewBox', vb0.join(' '));
     }
-    // printed bonus spaces show their picture only (the amount is in the Rules book and on a long-press of the hex)
-    svg.querySelectorAll('.wh-bon').forEach(function (g) { var tx = g.querySelector('text'), c = g.querySelector('circle'), ic = g.querySelector('svg'); if (!tx || !c || !ic) return; tx.remove(); var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'); ic.setAttribute('x', cx - 9); ic.setAttribute('y', cy - 9); ic.setAttribute('width', 18); ic.setAttribute('height', 18); });
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), rot = false;
     // measure the room the board leaves for the map, turn a wide map a quarter when that room is tall (phone), then size the map box to the map
     var box = host.parentNode, wrap = box && box.parentNode;
     var led = wrap && wrap.querySelector(':scope > .wht-ledge'), ledH = led && led.firstElementChild && !led.firstElementChild.hidden ? led.firstElementChild.offsetHeight + 4 : 0;
     if (wrap) { wrap.classList.add('wht-measure'); box.style.height = ''; }
     var bw = (box && box.clientWidth) || 1, bh = Math.max(1, ((box && box.clientHeight) || 1) - ledH);
+    var fm = frameDims(narrow()), fw = 2 * fm.m, fh = fm.m + fm.mb;
     if (vb[2] > vb[3] * 1.05 && bh > bw * 1.05) {
-      var s0 = Math.min(bw / vb[2], bh / vb[3]), s1 = Math.min(bw / vb[3], bh / vb[2]);
+      var s0 = Math.min(bw / (vb[2] + fw), bh / (vb[3] + fh)), s1 = Math.min(bw / (vb[3] + fw), bh / (vb[2] + fh));
       if (s1 > s0 * 1.08) rot = true;
     }
-    var ar = rot ? vb[3] / vb[2] : vb[2] / vb[3];
+    var ar = rot ? (vb[3] + fw) / (vb[2] + fh) : (vb[2] + fw) / (vb[3] + fh);
     if (wrap) { box.style.height = Math.max(60, Math.floor(Math.min(bh, bw / ar))) + 'px'; wrap.classList.remove('wht-measure'); }
-    pens(host, G, seat, rot);
     if (rot) rotate(svg);
+    frame(svg, fm);
     host.classList.toggle('wht-rot', rot);
     return svg;
   }

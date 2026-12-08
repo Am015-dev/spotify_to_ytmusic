@@ -119,15 +119,14 @@ var WHR = (function () {
   var BONNUM = { m5: '5', m10: '10', x3: '3', inc3: '3', rep2: '2', cp1: '1', card3: '3' };
   var BONORDER = ['x', 'm5', 'card', 'rep', 'worker'];
   // one bonus badge: round cream disc, icon (nested svg from IC) and optional small number; <title> gives the plain name
-  function bonusG(kind, cx, cy) {
-    var key = BON[kind] || 'x', num = BONNUM[kind], g = sv('g', { class: 'wh-bon' });
-    var t = sv('title', {}); t.textContent = BONN[kind] || kind; g.appendChild(t);
-    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 13, fill: '#f6efdc', stroke: '#6b4b0e', 'stroke-width': 1.2 }));
-    var sz = num ? 13 : 18, ix = num ? cx - 13 : cx - sz / 2, iy = cy - sz / 2;
+  function bonusG(kind, cx, cy) {   // ONE style for every printed space: a 28-unit cream disc, one drop shadow, a 20-unit icon, no number
+    var key = kind === 'lock' ? 'lock' : (BON[kind] || 'x'), g = upright(sv('g', { class: 'wh-bon wh-bon-' + kind }), cx, cy);
+    var t = sv('title', {}); t.textContent = kind === 'lock' ? 'Locked: needs an upgraded Build card' : (BONN[kind] || kind); g.appendChild(t);
+    g.appendChild(sv('circle', { cx: cx, cy: cy + 1.6, r: 14, fill: 'rgba(30,20,8,.32)' }));
+    g.appendChild(sv('circle', { cx: cx, cy: cy, r: 14, fill: kind === 'lock' ? '#d8cfb8' : '#fbf4e2', stroke: '#5e4a22', 'stroke-width': 1.4 }));
     var holder = sv('g', {});
-    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + ix + '" y="' + iy + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24">');
+    holder.innerHTML = (IC[key] || IC.x).replace('<svg viewBox="0 0 24 24">', '<svg x="' + (cx - 10) + '" y="' + (cy - 10) + '" width="20" height="20" viewBox="0 0 24 24">');
     while (holder.firstChild) g.appendChild(holder.firstChild);
-    if (num) { var tx = sv('text', { x: cx + 0.5, y: cy + 5, 'font-size': num.length > 1 ? 11 : 14, 'font-weight': 800, fill: '#2b2418' }); tx.textContent = num; g.appendChild(tx); }
     return g;
   }
   // legend rows for the Rules book (s2): one icon + one plain line per bonus kind
@@ -156,6 +155,60 @@ var WHR = (function () {
       defs.appendChild(pt);
     });
   }
+  /* COMPOSITION pass (8 Dec): the zoo reads as a zoo. Grass plots are inset so pale paths run between them; rock and water are
+     terrain (boulders, ponds) that fill their cells and merge; every pen is ONE fenced enclosure (a fence along the outline of the
+     union of its cells) on a ground that matches the pen; each animal stands centred in its own cell, sized to fit inside it, clipped
+     to that cell (no pixel leaves it). Upright pieces carry data-up="cx,cy" so the phone's quarter turn keeps them upright in place. */
+  var HR = 23;   // hex circumradius (HW = HR * sqrt3 ~ 40, row step 1.5 HR = 34.5)
+  function hexK(cx, cy, k) { var p = [], r = HR * k; for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); p.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); } return p.join(' '); }
+  var PENG = { earth: ['#a9c46e', '<path d="M5 9l1-3M7 9l1-3M20 22l1-3M22 22l1-3" stroke="#7f9c48" stroke-width="1.2"/><ellipse cx="18" cy="9" rx="4" ry="2" fill="#c2a46a" opacity=".7"/><ellipse cx="8" cy="22" rx="3" ry="1.6" fill="#c2a46a" opacity=".6"/>'],
+    wet: ['#8fbf79', '<ellipse cx="20" cy="10" rx="5" ry="2.2" fill="#7fc0dc" opacity=".8"/><path d="M6 22l1-4M8 22l1-3M10 22l0-4" stroke="#5f8f4a" stroke-width="1.2"/>'],
+    gravel: ['#c3b597', '<circle cx="6" cy="7" r="2" fill="#a39477"/><circle cx="19" cy="15" r="2.6" fill="#9c8d70"/><circle cx="11" cy="24" r="1.6" fill="#b1a385"/><circle cx="25" cy="25" r="1.4" fill="#8f816a"/>'],
+    sand: ['#e8d29a', '<circle cx="7" cy="8" r="1.1" fill="#cdb070"/><circle cx="21" cy="18" r="1.3" fill="#cdb070"/><path d="M4 24q4-2 8 0" stroke="#d3b77a" stroke-width="1" fill="none"/>'],
+    straw: ['#e6c873', '<path d="M3 8l9 3M15 5l9 4M6 20l10-2M18 24l9-3" stroke="#c9a54c" stroke-width="1.1"/>'],
+    net: ['#b9d8a6', '<path d="M0 0L30 30M30 0L0 30" stroke="#8fae7e" stroke-width=".8" opacity=".7"/>'],
+    paving: ['#dccaa0', '<path d="M0 10h30M0 20h30M10 0v10M22 10v10M6 20v10" stroke="#c4ae7e" stroke-width=".9"/>'] };
+  var PENKIND = { reptile: 'sand', aviary: 'net', petting: 'straw', kiosk: 'paving', pavilion: 'paving' };
+  function penGround(I, b) {
+    if (PENKIND[b.type]) return PENKIND[b.type];
+    var w = 0, r = 0; b.cells.forEach(function (k) { (I.nb[k] || []).forEach(function (n) { var t = I.cells[n].t; if (t === 'W') w++; if (t === 'R') r++; }); });
+    return w ? 'wet' : r ? 'gravel' : 'earth';
+  }
+  function boulders(g, cx, cy, k) {   // rock terrain: three boulders that fill the cell
+    [[-7, 5, 8.5, '#8c8069'], [7, 6, 7.5, '#7c705b'], [0, -6, 9, '#9a8e76']].forEach(function (q) {
+      g.appendChild(sv('ellipse', { cx: cx + q[0] * k, cy: cy + q[1] * k + 2, rx: q[2] * k, ry: q[2] * k * 0.45, fill: 'rgba(40,30,15,.25)' }));
+      g.appendChild(sv('ellipse', { cx: cx + q[0] * k, cy: cy + q[1] * k, rx: q[2] * k, ry: q[2] * k * 0.8, fill: q[3], stroke: '#5e5442', 'stroke-width': 0.8 }));
+      g.appendChild(sv('ellipse', { cx: cx + q[0] * k - q[2] * k * 0.3, cy: cy + q[1] * k - q[2] * k * 0.35, rx: q[2] * k * 0.35, ry: q[2] * k * 0.2, fill: 'rgba(255,255,255,.28)' }));
+    });
+  }
+  function pond(g, cx, cy) {   // water terrain: ripples and reeds on a pond that fills the cell
+    g.appendChild(sv('path', { d: 'M' + (cx - 11) + ' ' + (cy - 3) + ' q5.5 -4 11 0 t11 0', stroke: '#e3f4ff', 'stroke-width': 1.5, fill: 'none', opacity: .9 }));
+    g.appendChild(sv('path', { d: 'M' + (cx - 8) + ' ' + (cy + 6) + ' q4 -3 8 0 t8 0', stroke: '#e3f4ff', 'stroke-width': 1.3, fill: 'none', opacity: .7 }));
+  }
+  function upright(g, cx, cy) { g.setAttribute('data-up', cx.toFixed(1) + ',' + cy.toFixed(1)); return g; }
+  // one animal token, centred in its cell, inside the cell with a margin; the cell clip keeps every pixel in
+  function animalTok(seat, aid, cx, cy, R, d, clipId, k) {
+    var cg = upright(sv('g', { class: 'wh-acell', 'data-cell': k, 'clip-path': 'url(#' + clipId + ')', 'data-cx': cx.toFixed(1), 'data-cy': cy.toFixed(1) }), cx, cy);
+    var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + d.toFixed(2) + 's' });
+    a.appendChild(sv('ellipse', { cx: cx, cy: cy + R * 0.86, rx: R * 0.78, ry: R * 0.2, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
+    var bod = sv('g', { class: 'wh-abody' }), u = WHART.card(aid);
+    bod.appendChild(sv('circle', { cx: cx, cy: cy - 1, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.4 }));
+    if (u) bod.appendChild(sv('image', { href: u, x: cx - R + 1.5, y: cy - 1 - R + 1.5, width: 2 * R - 3, height: 2 * R - 3, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
+    else { var ti = sv('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
+    a.appendChild(bod); cg.appendChild(a); return cg;
+  }
+  function fenceD(I, cells) {   // the outline of the union of the cells (edges not shared with another cell of the same pen)
+    var cs = cells.map(function (k) { var c = I.cells[k]; return center(c.r, c.c); }), d = '';
+    cs.forEach(function (c) {
+      for (var i = 0; i < 6; i++) {
+        var am = Math.PI / 180 * (60 * i - 60), nx = c[0] + 2 * HR * 0.866 * Math.cos(am), ny = c[1] + 2 * HR * 0.866 * Math.sin(am);
+        if (cs.some(function (o) { return Math.abs(o[0] - nx) < 5 && Math.abs(o[1] - ny) < 5; })) continue;
+        var a0 = Math.PI / 180 * (60 * i - 90), a1 = Math.PI / 180 * (60 * i - 30);
+        d += 'M' + (c[0] + HR * Math.cos(a0)).toFixed(2) + ' ' + (c[1] + HR * Math.sin(a0)).toFixed(2) + 'L' + (c[0] + HR * Math.cos(a1)).toFixed(2) + ' ' + (c[1] + HR * Math.sin(a1)).toFixed(2);
+      }
+    });
+    return d;
+  }
   function map(G, seat, P) {
     P = P || {};
     var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
@@ -164,61 +217,70 @@ var WHR = (function () {
     var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
-    groundDefs(defs, seat); s.appendChild(defs);
+    groundDefs(defs, seat);
+    Object.keys(PENG).forEach(function (k) { var pt = sv('pattern', { id: 'whpg' + seat + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 }); pt.appendChild(sv('rect', { width: 30, height: 30, fill: PENG[k][0] })); var gg = sv('g', {}); gg.innerHTML = PENG[k][1]; pt.appendChild(gg); defs.appendChild(pt); });
+    s.appendChild(defs);
+    var cellClip = function (k) { var id = 'whcc' + seat + '-' + k.replace(',', '-'); if (!defs.querySelector('#' + id)) { var c = I.cells[k], xy = center(c.r, c.c), q = sv('clipPath', { id: id }); q.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1) })); defs.appendChild(q); } return id; };
     var owner = {}; p.bld.forEach(function (b, bi) { b.cells.forEach(function (k) { owner[k] = bi; }); });
     var lit = P.hex || {}, ghost = {}; (P.ghost || []).forEach(function (k) { ghost[k] = 1; });
     var changed = {}; (P.changed || []).forEach(function (k) { changed[k] = 1; });
+    var grounds = p.bld.map(function (b) { return b.blocked ? 'gravel' : penGround(I, b); });
+    // paving under the whole board: the paths between the plots
+    var pave = sv('g', { class: 'wh-paving' });
+    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)' })); });
+    s.appendChild(pave);
     I.keys.forEach(function (k) {
-      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k];
-      var g = sv('g', { class: 'wh-hex', 'data-cell': k });
-      var fill = 'url(#whg' + seat + (cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g') + ')';
-      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : /^enc/.test(p.bld[bi].type) ? 'url(#whg' + seat + 'p)' : (BCOL[p.bld[bi].type] || '#b98a54');
-      var poly = sv('polygon', { points: hexPts(xy[0], xy[1]), fill: fill, stroke: bi != null ? (/^enc/.test(p.bld[bi].type) ? '#6b4a22' : '#3a2a14') : 'rgba(40,70,30,.35)', 'stroke-width': bi != null ? 2.2 : 0.8 });
-      if (bi != null && /^enc/.test(p.bld[bi].type)) poly.setAttribute('stroke-dasharray', '5 2');
-      g.appendChild(poly);
-      if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); }
-      if (bi == null && cell.t === 'R') { g.appendChild(sv('circle', { cx: xy[0] - 6, cy: xy[1] + 4, r: 4, fill: '#7a6d58' })); g.appendChild(sv('circle', { cx: xy[0] + 5, cy: xy[1] - 3, r: 5, fill: '#867860' })); }
-      if (bi == null && cell.t === 'W') { g.appendChild(sv('path', { d: 'M' + (xy[0] - 10) + ' ' + xy[1] + ' q5 -4 10 0 t10 0', stroke: '#e8f6ff', 'stroke-width': 1.6, fill: 'none' })); }
-      if (bi == null && /\d/.test(cell.t)) { var lk = sv('g', { transform: 'translate(' + (xy[0] - 6) + ',' + (xy[1] - 7) + ') scale(.5)' }); lk.innerHTML = '<path d="M7 10V7a5 5 0 0110 0v3h1.5v11h-13V10zm2 0h6V7a3 3 0 00-6 0z" fill="#3c4a2e" opacity=".75"/>'; g.appendChild(lk); }
-      if (bi == null && cell.bonus && !(p.got && p.got[k])) g.appendChild(bonusG(cell.bonus, xy[0], xy[1]));
-      if (lit[k]) { g.setAttribute('class', 'wh-hex wh-legal'); g.setAttribute('data-legal', '1'); }
-      if (ghost[k]) g.setAttribute('class', 'wh-hex wh-ghost' + (lit[k] ? ' wh-legal' : ''));
+      var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g';
+      var g = sv('g', { class: 'wh-hex wh-t' + terr, 'data-cell': k });
+      var full = bi != null || terr !== 'g', fill = 'url(#whg' + seat + terr + ')';
+      if (bi != null) fill = 'url(#whpg' + seat + grounds[bi] + ')';
+      g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], full ? 1.02 : 0.9), fill: fill, stroke: full ? 'none' : 'rgba(60,80,30,.35)', 'stroke-width': 0.8, class: 'wh-ground' }));
+      if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
+      if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
+      if (bi != null && p.bld[bi].blocked) { var rt = sv('title', {}); rt.textContent = 'Rubble: cannot build here'; g.appendChild(rt); boulders(g, xy[0], xy[1], 0.8); }
+      if (bi == null && /\d/.test(cell.t)) g.appendChild(bonusG('lock', xy[0], xy[1]));
+      else if (bi == null && cell.bonus && !(p.got && p.got[k])) g.appendChild(bonusG(cell.bonus, xy[0], xy[1]));
+      if (lit[k]) { g.setAttribute('class', g.getAttribute('class') + ' wh-legal'); g.setAttribute('data-legal', '1'); }
+      if (ghost[k]) g.setAttribute('class', g.getAttribute('class') + ' wh-ghost');
       if (changed[k]) g.setAttribute('class', g.getAttribute('class') + ' wh-changed');
-      g.appendChild(sv('polygon', { points: hexPts(xy[0], xy[1]), fill: 'transparent', class: 'wh-hit' }));
+      g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 0.98), fill: 'transparent', class: 'wh-hit' }));
       s.appendChild(g);
     });
-    // building art + occupants on top
+    // buildings: ONE fenced outline per pen, pictures and animals each centred in their own cell
     p.bld.forEach(function (b, bi) {
-      var cx = 0, cy = 0; b.cells.forEach(function (k) { var c = I.cells[k]; var xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; });
-      cx /= b.cells.length; cy /= b.cells.length;
-      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cx': cx.toFixed(1), 'data-cy': cy.toFixed(1), 'pointer-events': 'none' });
+      var cx = 0, cy = 0, cc = b.cells.map(function (k) { var c = I.cells[k], xy = center(c.r, c.c); cx += xy[0]; cy += xy[1]; return { k: k, x: xy[0], y: xy[1] }; });
+      cx /= cc.length; cy /= cc.length;
+      cc.sort(function (a, c) { return Math.hypot(a.x - cx, a.y - cy) - Math.hypot(c.x - cx, c.y - cy) || a.k.localeCompare(c.k); });   // the most central cell first
+      var g = sv('g', { class: 'wh-bld wh-b-' + b.type, 'data-bld': bi, 'data-cx': cc[0].x.toFixed(1), 'data-cy': cc[0].y.toFixed(1), 'pointer-events': 'none' });
+      var fd = fenceD(I, b.cells), enc = /^enc/.test(b.type);
+      if (!b.blocked) {
+        g.appendChild(sv('path', { d: fd, class: 'wh-fence', stroke: enc ? '#5b3b17' : '#6d5634', 'stroke-width': 4.2, 'stroke-linecap': 'round', fill: 'none' }));
+        g.appendChild(sv('path', { d: fd, class: 'wh-fence2', stroke: enc ? '#e2c48a' : '#efe2c2', 'stroke-width': 1.3, 'stroke-dasharray': enc ? '1.4 5' : 'none', 'stroke-linecap': 'round', fill: 'none' }));
+      }
       var an = b.an || [];
-      if (b.blocked) {
-        g.appendChild(sv('circle', { cx: cx - 6, cy: cy + 4, r: 4, fill: '#8a8073' })); g.appendChild(sv('circle', { cx: cx + 5, cy: cy - 3, r: 5, fill: '#544c43' }));
-      } else if (an.length) {
-        /* living animals: a round token per animal (any picture: the slot crops it), each on its own idle loop (zoo.js / CSS) */
-        var nA = Math.min(an.length, 3), big = b.cells.length >= 3;
-        an.slice(0, 3).forEach(function (aid, j) {
-          var u = WHART.card(aid), R = nA === 1 ? (big ? 27 : b.cells.length === 2 ? 23 : 20) : (big ? 21 : 17), ox = (j - (nA - 1) / 2) * (R + 3), oy = (j % 2) * 5 - (nA === 1 ? 3 : 0);
-          var a = sv('g', { class: 'wh-animal', 'data-an': aid, style: '--d:' + ((bi * 3 + j) % 7) * 0.37 + 's;transform-origin:' + (cx + ox) + 'px ' + (cy + oy + R) + 'px' });
-          a.appendChild(sv('ellipse', { cx: cx + ox, cy: cy + oy + R + 1, rx: R * 0.8, ry: 3, fill: 'rgba(0,0,0,.28)', class: 'wh-shadow' }));
-          var bod = sv('g', { class: 'wh-abody' });
-          bod.appendChild(sv('circle', { cx: cx + ox, cy: cy + oy, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.6 }));
-          if (u) { var f = WHART.slot('a-' + aid.slice(1)); bod.appendChild(sv('image', { href: u, x: cx + ox - R + 1, y: cy + oy - R + 1, width: 2 * R - 2, height: 2 * R - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
-          else { var ti = sv('text', { x: cx + ox, y: cy + oy + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
-          a.appendChild(bod); g.appendChild(a);
-        });
-      } else {
-        var stem = WHART.bld(b.type) ? ({ kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', enc1: 'ui-enclosure', enc2: 'ui-enclosure', enc3: 'ui-big-enclosure', enc4: 'ui-big-enclosure', enc5: 'ui-big-enclosure', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' })[b.type] : null;
-        var u2 = stem && WHART.url(stem), enc = /^enc/.test(b.type), S = enc ? 22 : 30;
-        if (u2) {
-          var sl = WHART.slot(stem), pic = sv('g', { class: 'wh-bpic' });
-          pic.appendChild(sv('ellipse', { cx: cx, cy: cy + S / 2 - 1, rx: S * 0.45, ry: 3.5, fill: 'rgba(0,0,0,.3)' }));
-          if (sl[2]) pic.appendChild(sv('image', { href: u2, x: cx - S / 2, y: cy - S / 2 - 3, width: S, height: S, preserveAspectRatio: 'xMidYMax meet' }));
-          else { pic.appendChild(sv('circle', { cx: cx, cy: cy - 2, r: S / 2, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: cx - S / 2 + 1, y: cy - S / 2 - 1, width: S - 2, height: S - 2, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); }
+      if (!b.blocked) {
+        var slots = cc.slice(), picCell = null;
+        var stem = WHART.bld(b.type) ? ({ kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' })[b.type] : null;
+        if (!enc && an.length < cc.length) picCell = slots.shift();
+        if (picCell) {
+          var u2 = stem && WHART.url(stem), S = 30, pic = upright(sv('g', { class: 'wh-bpic', 'clip-path': 'url(#' + cellClip(picCell.k) + ')' }), picCell.x, picCell.y);
+          pic.appendChild(sv('ellipse', { cx: picCell.x, cy: picCell.y + 13, rx: 12, ry: 3, fill: 'rgba(0,0,0,.28)' }));
+          if (u2) { var sl = WHART.slot(stem); if (sl[2]) pic.appendChild(sv('image', { href: u2, x: picCell.x - S / 2, y: picCell.y - S / 2 - 1, width: S, height: S, preserveAspectRatio: 'xMidYMid meet' }));
+            else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: picCell.x - 13.5, y: picCell.y - 14.5, width: 27, height: 27, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); } }
+          else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: BCOL[b.type] || '#b98a54', stroke: '#3a2a14', 'stroke-width': 1.4 })); var lb = sv('text', { x: picCell.x, y: picCell.y + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff' }); lb.textContent = bldName(b.type).slice(0, 1); pic.appendChild(lb); }
           g.appendChild(pic);
-        } else if (!enc) { var lb = sv('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', class: 'wh-empty' }); lb.textContent = bldName(b.type).slice(0, 1); g.appendChild(lb); }
-        if (enc && !b.occ) { var pw = sv('g', { class: 'wh-empty', transform: 'translate(' + cx + ',' + (cy + 20) + ')', opacity: .8 }); [[0, 3, 6, 5], [-7, -4, 2.6, 3], [-2.5, -8, 2.6, 3], [2.5, -8, 2.6, 3], [7, -4, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#fff' })); }); var tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt); g.appendChild(pw); }
+        }
+        // one animal per cell; more animals than cells (big houses) share cells two by two, smaller
+        var per = Math.max(1, Math.ceil(an.length / Math.max(1, slots.length)));
+        an.forEach(function (aid, j) {
+          var sc = slots[Math.floor(j / per) % Math.max(1, slots.length)] || cc[0], sub = j % per, R = per === 1 ? 14.5 : 9, ox = per === 1 ? 0 : (sub - (per - 1) / 2) * 19;
+          g.appendChild(animalTok(seat, aid, sc.x + ox, sc.y, R, ((bi * 3 + j) % 7) * 0.37, cellClip(sc.k), sc.k));
+        });
+        if (enc && !an.length) {   // an empty pen: a paw print in its middle cell says 'ready for an animal'
+          var pw = upright(sv('g', { class: 'wh-empty', 'clip-path': 'url(#' + cellClip(cc[0].k) + ')' }), cc[0].x, cc[0].y), tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt);
+          [[0, 4, 6, 5], [-7, -3, 2.6, 3], [-2.5, -7.5, 2.6, 3], [2.5, -7.5, 2.6, 3], [7, -3, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: cc[0].x + q[0], cy: cc[0].y + q[1], rx: q[2], ry: q[3], fill: 'rgba(255,255,255,.85)' })); });
+          g.appendChild(pw);
+        }
       }
       s.appendChild(g);
     });
