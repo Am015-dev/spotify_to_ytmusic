@@ -283,3 +283,9 @@ html.rd.ph .arena:has(.bfdoor)>.bfstage{height:100%!important;justify-content:ce
 html.rd.ph .pile .lbl{font-size:12.5px!important;padding:2px 4px!important;max-width:80px;box-sizing:border-box;letter-spacing:-.01em}
 html.rd:not(.ph) .pile .stack .n{top:2px!important;right:-6px!important}
 @media (max-height:700px){html.rd.ph .arena .bfstage:has(.bfdoor) .bfcap{display:none!important}html.rd.ph .arena .bfdoor{height:min(326px,calc(100% - 4px))!important}}
+/* PC top bar: 5 buttons (the rival chips already open the Rivals panel), Lessons fits its frame, rival chip text 16px */
+html.rd:not(.ph) .gx-bar [data-gx="dkOpp"]{display:none!important}
+html.rd .gx-bar .gxst-q{width:auto!important;min-width:46px}
+html.rd:not(.ph) .opps .opp .lb{font-size:16px!important}
+/* PC bottom bar: the main buttons share one width */
+html.rd:not(.ph) #prompt .acts.main{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr}
