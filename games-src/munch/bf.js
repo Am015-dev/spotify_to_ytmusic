@@ -109,7 +109,7 @@ function bfBossClip(id,who){const c=cd(id),k=c.k;if(!k||!BOSS_CLIPS[k]||!BF.moti
     v.addEventListener('error',()=>{if(live)end();else bail()});v.addEventListener('ended',end);
     v.addEventListener('playing',()=>{if(live||fin)return;live=true;clearTimeout(t1);
       box.style.opacity='1';if(D&&D.width){try{box.animate([{...px(D),borderRadius:'10px'},{...px(T),borderRadius:'0px'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}
-        try{door.animate([{transform:'perspective(500px) rotateY(0) scale(1)',opacity:1},{transform:'perspective(500px) rotateY(-75deg) scale(1.25)',opacity:0}],{duration:420,easing:'ease-in'})}catch(e){}}
+        if(door.classList.contains('bfdoor'))try{door.animate([{transform:'perspective(500px) rotateY(0) scale(1)',opacity:1},{transform:'perspective(500px) rotateY(-75deg) scale(1.25)',opacity:0}],{duration:420,easing:'ease-in'})}catch(e){}}
       // the clip has its own roar: duck the music under it and skip the synth one; muted clip (sfx off) = silence, rejected unmuted play() = muted + synth roar
       loud=!v.muted;if(loud){try{if(window.GA)GA.duckTo(.25,.3)}catch(e){}}
       try{if(typeof sfx==='function'){if(!mine)sfx('door');if(!loud)setTimeout(()=>{try{sfx('roar')}catch(e){}},mine?0:200)}}catch(e){}
