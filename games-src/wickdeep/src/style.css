@@ -846,3 +846,5 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 .tevc.enh .enhl{overflow-y:auto;min-height:0;flex:1;-webkit-overflow-scrolling:touch}
 .tevc.enh .enhx{align-self:flex-end}
 .enhr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(42,26,16,.2)}.enhr b{flex-basis:100%}
+/* short phones (e.g. 375x553): the card picture is dropped so every action row fits and the board keeps room */
+@media (max-width:700px) and (max-height:640px){#tray .cd .art,#tray .cd .cart{display:none}}
