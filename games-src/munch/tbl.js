@@ -1,23 +1,10 @@
 // ---------- the dungeon table: fan the hand, hold a seat for rival details, cards fly from the decks and from the seats ----------
 // Rules, engine and AI are untouched. Everything here is looks and touch; the moves still come from validMoves() through uiAct().
+document.documentElement.classList.add('rd');
 const TB={lp:null,lpAt:0,fan:0};
-// the hand is a fan: overlap so every card shows a slice and nothing scrolls (scroll only when ~10+ cards would be too thin)
-function tbFan(){const hd=document.querySelector('.mine .hand');if(!hd)return;const cs=[...hd.querySelectorAll(':scope>.card')];hd.style.removeProperty('--hw');if(!cs.length){hd.classList.remove('scrolls');return}
-  hd.classList.remove('row');const ph=document.documentElement.classList.contains('ph');if(!ph){hd.classList.remove('scrolls');hd.style.removeProperty('--ov');return}
-  const MS=cs.length>=8?30:44,w0=cs[0].offsetWidth||64,avail=hd.clientWidth-18,n=cs.length;if(!avail||!w0)return;
-  // portrait phone, 5+ cards: a fan hides every name, so the hand becomes a row of whole, readable cards that scrolls sideways
-  if(document.documentElement.classList.contains('ph-p')){const gap=6;hd.style.setProperty('--ov',gap+'px');hd.style.setProperty('--vis','100%');
-    // up to 5 cards always fit: shrink them a little instead of scrolling (names stay 14px); 6+ never shrink below 92px and scroll sideways
-    const room=hd.clientWidth-8;if(n<=5){const fw=Math.floor((room-gap*(n-1))/n);if(fw<100)hd.style.setProperty('--hw',Math.max(64,fw)+'px')}else hd.style.setProperty('--hw','92px');
-    hd.classList.add('row');const wN=parseFloat(hd.style.getPropertyValue('--hw'))||100;hd.classList.toggle('scrolls',n*wN+(n-1)*gap>room);hd.classList.remove('tight');cs.forEach(c=>{const m=c.querySelector('.cn');if(m)m.style.fontSize=''});return}
-  // keep every card's visible slice >= 44 px (a finger): shrink the cards a little when the hand is big, scroll when it still does not fit
-  let w=w0;if(n>1){const fit=avail-MS*(n-1);w=Math.max(Math.min(w0,fit),Math.min(w0,56))}
-  const need=n>1?(avail-w)/(n-1):w,sc=n>1&&need<MS,step=sc?MS:Math.min(w*.8,need);
-  if(w!==w0){hd.style.setProperty('--hw',w.toFixed(1)+'px')}
-  hd.style.setProperty('--ov',(step-w).toFixed(1)+'px');hd.style.setProperty('--vis',(step-2).toFixed(1)+'px');
-  hd.classList.toggle('scrolls',sc);hd.classList.toggle('tight',step<44);
-  // each name sits on the visible strip of its card (the next card covers the rest): shrink the type until no word is cut
-  cs.forEach((c,k)=>{const n=c.querySelector('.cn');if(!n)return;n.style.fontSize='';if(k===cs.length-1)return;let fs=parseFloat(getComputedStyle(n).fontSize)||8;for(let i=0;i<10&&n.scrollWidth>n.clientWidth+.5&&fs>5.5;i++){fs-=.5;n.style.fontSize=fs+'px'}})}
+const RD={seen:{}};
+// readable table (rd.css, READABLE-CHECK.md): the hand is whole cards laid out by rd.css + rdHand, so the fan pass only clears the old inline sizes
+function tbFan(){const hd=document.querySelector('.mine .hand');if(hd){['--hw','--ov','--vis'].forEach(k=>hd.style.removeProperty(k));hd.classList.remove('scrolls','tight');hd.classList.toggle('row',document.documentElement.classList.contains('ph'));hd.querySelectorAll('.cn').forEach(n=>n.style.fontSize='')}}
 // bring an element into view inside its OWN sideways scroller (the hand, the gear row) and nothing else: scrollIntoView also scrolls the clipped
 // (overflow:hidden) table board sideways, which pushed the hand, the rival chips and the glow targets off the screen
 function dkReveal(e){for(let p=e&&e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if((o==='auto'||o==='scroll')&&p.scrollWidth>p.clientWidth+1){const r=e.getBoundingClientRect(),q=p.getBoundingClientRect();p.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2);return}}}
@@ -33,16 +20,12 @@ function tbFly(html,fr,to,ms,delay){if(!BF.motion()||!fr||!to)return;const e=doc
   const w=e.firstElementChild?e.firstElementChild.getBoundingClientRect().width||54:54,h=e.firstElementChild?e.firstElementChild.getBoundingClientRect().height||54:54;
   const sx=fr.left+fr.width/2-w/2,sy=fr.top+fr.height/2-h/2,tx=to.left+to.width/2-w/2,ty=to.top+to.height/2-h/2;
   const a=e.animate([{transform:`translate(${sx}px,${sy}px) scale(.8) rotate(-10deg)`,opacity:0},{transform:`translate(${sx}px,${sy}px) scale(1) rotate(-6deg)`,opacity:1,offset:.12},{transform:`translate(${(sx+tx)/2}px,${Math.min(sy,ty)-34}px) scale(1.12) rotate(4deg)`,opacity:1,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.55)`,opacity:0}],{duration:ms||620,delay:delay||0,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'});a.onfinish=()=>e.remove()}
-// the fight must fit inside the table: shrink the cards (never the buttons) until nothing pokes out of it
-function tbFit(){const ar=document.querySelector('.arena'),tb=document.querySelector('.table');if(!ar||!tb||!document.documentElement.classList.contains('ph'))return;ar.style.removeProperty('--cw');
-  if(!ar.querySelector(':scope>.vs'))return;const out=()=>{const t=tb.getBoundingClientRect();for(const e of ar.querySelectorAll('.fbtns,.score .num,.row.mons .card,.hsav,.rollbox,.row.small')){const r=e.getBoundingClientRect();if(r.width&&(r.top<t.top-0.5||r.bottom>t.bottom+0.5))return true}return false};
-  let cw=0;const c=ar.querySelector('.row.mons .card');if(c)cw=c.getBoundingClientRect().width;
-  ar.classList.remove('tight');for(let k=0;k<8&&out()&&cw>44;k++){cw*=.9;ar.style.setProperty('--cw',cw.toFixed(1)+'px');if(k===2&&out())ar.classList.add('tight')}
-  if(out()){ar.classList.add('tight');for(let k=0;k<6&&out()&&cw>36;k++){cw*=.9;ar.style.setProperty('--cw',cw.toFixed(1)+'px')}}}
+// the stage card is sized by rd.css + rdGrow (never shrunk to icons): only clear the old inline sizes
+function tbFit(){const ar=document.querySelector('.arena');if(ar){ar.style.removeProperty('--cw');ar.classList.remove('tight')}}
 (function(){
   const _snap=bfSnap;bfSnap=function(){const r=_snap();if(r){r.hc=G.pl.map(p=>p.hand.length);r.trn=G.tr.length;r.drn=G.door.length;r.lvlMe=r.me>=0&&G.pl[r.me]?G.pl[r.me].lvl:0}return r};
   const _diff=bfDiff;bfDiff=function(S,N){_diff(S,N);try{tbDiff(S,N)}catch(e){UI.lastErr='tb '+e}};
-  const _r=render;render=function(){const x=_r.apply(this,arguments);try{tbFan();tbFit()}catch(e){UI.lastErr='tbfan '+e}return x}})();
+  const _r=render;render=function(){const x=_r.apply(this,arguments);try{tbFan();tbFit();rdHand();rdStage();rdBtns();rdLift()}catch(e){UI.lastErr='tbfan '+e}clearTimeout(RD.g);RD.g=setTimeout(()=>{try{rdGrow()}catch(e){}},260);return x}})();
 function tbDiff(S,N){if(!S||!N||S.gid!==N.gid||!S.hc||!N.hc||!BF.motion())return;const me=viewSeat();
   const seat=s=>s===me?document.querySelector('.mine .hand .card:last-child')||document.querySelector('.mine .hand'):document.querySelector(`#app .opps [data-opp="${s}"]`);
   const deck=(S.trn>N.trn)?'.pile.pr .stack':(S.drn>N.drn)?'.pile.pl .stack':'';
@@ -53,7 +36,7 @@ function tbDiff(S,N){if(!S||!N||S.gid!==N.gid||!S.hc||!N.hc||!BF.motion())return
   // level-up: a gold medal flies from the fight to the hero
   if(me>=0&&N.me===S.me&&N.lvl[me]>S.lvl[me]){const from=document.querySelector('.arena .score.hero')||document.querySelector('.arena');const to=document.querySelector('.mine .bfhero')||document.querySelector('.mine .lv');
     if(from&&to){tbFly(`<div class="tbbadge">+${N.lvl[me]-S.lvl[me]}</div>`,from.getBoundingClientRect(),to.getBoundingClientRect(),700)}}}
-let _tbR=0;addEventListener('resize',()=>{clearTimeout(_tbR);_tbR=setTimeout(()=>{try{tbFan();tbFit()}catch(e){}},120);setTimeout(()=>{try{tbFan();tbFit()}catch(e){}},460)});
+let _tbR=0;addEventListener('resize',()=>{clearTimeout(_tbR);_tbR=setTimeout(()=>{try{tbFan();tbFit()}catch(e){}},120);setTimeout(()=>{try{tbFan();tbFit();rdHand();rdGrow();rdLift()}catch(e){}},460)});
 try{if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(_tbR);_tbR=setTimeout(()=>{try{tbFan()}catch(e){}},120)})}catch(e){}
 
 // ---- short words on the phone: the toast, questions and the dock keep to a few words ----
@@ -108,3 +91,33 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
   // painted HUD pieces: each class goes on <html> once its file has loaded (the CSS fallback stays until then)
   [['dk-slot','ui-slot-head'],['dk-chip','ui-rival-chip'],['dk-gi','icon-gear'],['dk-clash','ui-clash-hero'],['dk-med','ui-medallion'],['dk-par','ui-parchment'],['dk-pile','pile-door'],['dk-curse','token-curse'],['dk-hand','icon-hand'],['dk-lv','icon-level'],['dk-bt','ui-bubble-tail']].forEach(([c,f])=>{const im=new Image();im.onload=()=>R.classList.add(c);im.src='media/'+f+'.webp'});
 })();
+
+// ---- readable table (rd.css): the centre card is the stage, the hand is whole cards, the picked card grows off the stage ----
+function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
+  const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.max(120,Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w));hd.style.setProperty('--rdhgap',g+'px')}
+  hd.style.setProperty('--rdhw',w+'px');
+  // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
+  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),show=Math.min(rows,ph&&!matchMedia('(max-height:700px)').matches?2:1);
+    const cs=getComputedStyle(hd);const peek=rows>show?26:0;hd.style.minHeight=(show*c0.offsetHeight+(show-1)*gap+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
+// the stage card: the full text (and a monster's Bad Stuff), not the 7-word teaser
+function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
+  let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
+  cx.innerHTML=esc(c.x||'')+(c.t==='monster'&&c.badt?`<b class="bad">${esc(c.badt)}</b>`:'');
+  e.style.removeProperty('height');
+  const k=(G?G.gid+':'+G.turn:'')+':'+id;if(!RD.seen[k]){RD.seen[k]=1;if(BF.motion()&&!e.closest('#bfrev'))e.classList.add('rdnew')}});rdGrow()}
+// the stage card takes the table's free height (a bigger picture), never more than a real card's shape
+function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const cs=[...ar.querySelectorAll('.card.stg')];if(!cs.length)return;cs.forEach(e=>e.style.removeProperty('height'));const A=ar.getBoundingClientRect();let lo=1e9,hi=-1e9;
+  ar.querySelectorAll(':scope>*,:scope>.bfstage>*,:scope>.vs>*').forEach(x=>{if(x.classList.contains('vs')||x.classList.contains('bfstage'))return;const r=x.getBoundingClientRect();if(!r.height)return;lo=Math.min(lo,r.top);hi=Math.max(hi,r.bottom)});
+  const slack=Math.floor(A.height-(hi-lo)-6);
+  if(slack<-2){cs.forEach(e=>{e.style.setProperty('--awmin','36px');const r=e.getBoundingClientRect();e.style.height=Math.max(120,r.height+slack).toFixed(0)+'px'});return}   // too tall for the table: the picture gives way, the words never do
+  cs.forEach(e=>e.style.removeProperty('--awmin'));if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
+// the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)
+function rdLift(){const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e)return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
+  const r=e.getBoundingClientRect();e.offsetWidth;e.style.transition=tr;if(!r.width)return;const ph=document.documentElement.classList.contains('ph');let s=(ph?168:206)/r.width;if(s<1)s=1;
+  let top=0;document.querySelectorAll('.arena .card.stg,.arena .bfdoor,.arena .fbtns').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
+  const bot=innerHeight-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
+  let y=0;if(r.bottom-H<top)y=top-(r.bottom-H);if(r.bottom+y>bot)y=bot-r.bottom;
+  const cx=r.left+r.width/2;let x=0;if(cx-W/2<4)x=4-(cx-W/2);if(cx+W/2>innerWidth-4)x=innerWidth-4-(cx+W/2);
+  e.style.setProperty('--ls',s.toFixed(3));e.style.setProperty('--lx',x.toFixed(1)+'px');e.style.setProperty('--ly',y.toFixed(1)+'px')}
+// phone: the fight's Run / Help / Fight! go to the bottom bar, above the one-line status (the stage keeps the room for the card)
+function rdBtns(){if(!document.documentElement.classList.contains('ph'))return;const f=document.querySelector('.arena>.fbtns'),pr=document.querySelector('#prompt');if(f&&pr)pr.prepend(f)}

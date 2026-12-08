@@ -1,0 +1,84 @@
+{
+ "wave": 1,
+ "ratio": "3:4",
+ "flow_aspect": "3:4",
+ "style": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Wildhaven art batch 1, picture tool aspect 3:4 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/wildhaven/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "wildhaven",
+  "title": "Wildhaven",
+  "count": 5,
+  "ui-act-animals": {
+   "tag": "art",
+   "element": "action: ui-act-animals",
+   "save_as": "ui-act-animals.png",
+   "target": "games/wildhaven/media/ui-act-animals.webp",
+   "size": "384x512",
+   "ratio": "3:4",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "big action card face at the bottom of the play screen"
+  },
+  "ui-act-build": {
+   "tag": "art",
+   "element": "action: ui-act-build",
+   "save_as": "ui-act-build.png",
+   "target": "games/wildhaven/media/ui-act-build.webp",
+   "size": "384x512",
+   "ratio": "3:4",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "big action card face at the bottom of the play screen"
+  },
+  "ui-act-cards": {
+   "tag": "art",
+   "element": "action: ui-act-cards",
+   "save_as": "ui-act-cards.png",
+   "target": "games/wildhaven/media/ui-act-cards.webp",
+   "size": "384x512",
+   "ratio": "3:4",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "big action card face at the bottom of the play screen"
+  },
+  "ui-act-association": {
+   "tag": "art",
+   "element": "action: ui-act-association",
+   "save_as": "ui-act-association.png",
+   "target": "games/wildhaven/media/ui-act-association.webp",
+   "size": "384x512",
+   "ratio": "3:4",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "big action card face at the bottom of the play screen"
+  },
+  "ui-act-sponsors": {
+   "tag": "art",
+   "element": "action: ui-act-sponsors",
+   "save_as": "ui-act-sponsors.png",
+   "target": "games/wildhaven/media/ui-act-sponsors.webp",
+   "size": "384x512",
+   "ratio": "3:4",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": false,
+   "bg": "",
+   "why": "big action card face at the bottom of the play screen"
+  }
+ },
+ "cards": {
+  "ui-act-animals": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Animals action: a keeper leading an animal into an enclosure. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 384x512 px; make it at 3:4 and at least 1024 px on the long side.",
+  "ui-act-build": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Build action: builders raising a fence and a hut. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 384x512 px; make it at 3:4 and at least 1024 px on the long side.",
+  "ui-act-cards": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Cards action: a fan of animal cards on a desk. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 384x512 px; make it at 3:4 and at least 1024 px on the long side.",
+  "ui-act-association": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Association action: a helper shaking hands with a partner zoo. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 384x512 px; make it at 3:4 and at least 1024 px on the long side.",
+  "ui-act-sponsors": "Warm naturalist storybook illustration in gouache and watercolour over a light pencil drawing, soft sepia outlines #4A3524, gentle paper grain, palette of meadow green #6E9A4A, sky teal #4E9AA6, savanna ochre #D9A441, terracotta #C4643B, cream #F4EAD2 and bark brown #6B4A2E, warm afternoon sunlight from the upper left, friendly, accurate animal anatomy, clean readable shapes, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Sponsors action: a patron handing over a purse. Picture for a game card: one strong focal subject in the middle, painted background edge to edge, the top fifth and bottom fifth kept quiet for overlays. Final picture 384x512 px; make it at 3:4 and at least 1024 px on the long side."
+ }
+}

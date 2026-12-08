@@ -1,0 +1,42 @@
+{
+ "wave": 1,
+ "ratio": "4:3",
+ "flow_aspect": "4:3",
+ "style": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame.",
+ "notes": "Basileia art batch 1, picture tool aspect 4:3 (each card names its exact final size). Generate at the flow_aspect, save each result as <slot>.png into assets-inbox/gloamwar/ and run python3 games-src/scripts/ingest-assets.py. No text in any picture.",
+ "meta": {
+  "game": "gloamwar",
+  "title": "Basileia",
+  "count": 2,
+  "bld-strong": {
+   "tag": "art",
+   "element": "tabletop: bld-strong",
+   "save_as": "bld-strong.png",
+   "target": "games/gloamwar/media/bld-strong.webp",
+   "size": "348x294",
+   "ratio": "12:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  },
+  "bld-city": {
+   "tag": "art",
+   "element": "tabletop: bld-city",
+   "save_as": "bld-city.png",
+   "target": "games/gloamwar/media/bld-city.webp",
+   "size": "300x246",
+   "ratio": "12:10",
+   "pri": 1,
+   "wave": "Art batch 1",
+   "transparent": true,
+   "bg": "green",
+   "why": "map miniature on the board (fitted into its box, anchored at the feet)"
+  }
+ },
+ "cards": {
+  "bld-strong": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. Stronghold: walled keep with two towers and a gate (roofs plain: the banner is drawn in the holder's colour). One building seen from the front and slightly above (top-down 3/4 board view, about 35 degrees), the whole building inside the frame, its base on the bottom margin, filling about 85% of the width. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 348x294 px; make it at 4:3 and at least 1024 px on the long side.",
+  "bld-city": "Hand-painted Byzantine icon style on a gesso panel: egg tempera and gold leaf, crisp dark-umber outlines of even weight, flat areas of colour with soft tempera modelling, palette of imperial purple #5B2A6E, gold leaf #D4A63A, lapis blue #2B4C8C, cinnabar red #B0302A, ivory #F2E6C9 and umber #3A2414, Night Court subjects in soot black #141014 and deep red #7A1418 with dull dark-lamp glows, warm light from the upper left, painterly but clean edges, strictly two-dimensional painting, no 3D render, no photograph, no text, no letters, no numbers, no logo, no watermark, no border, no frame. City: low wall, domed church, houses and one tower. One building seen from the front and slightly above (top-down 3/4 board view, about 35 degrees), the whole building inside the frame, its base on the bottom margin, filling about 85% of the width. Keep the whole subject inside the frame with about 6% empty margin on every side. Flat chroma green #00FF00 background, no ground, no base, no cast shadow. Final picture 300x246 px; make it at 4:3 and at least 1024 px on the long side."
+ }
+}
