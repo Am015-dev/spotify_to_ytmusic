@@ -11,7 +11,7 @@ var DIR = { merged: [], nShots: 0, log: [], q: [], cur: null, cap: '', off: /[?&
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.mul = function () { var m = window.PACE && PACE.mode ? PACE.mode() : 'normal'; return { slow: 1.4, normal: 1, fast: 0.6, instant: 0.35 }[m] || 1; };
-DIR.ms = function (x) { return Math.max(1, x * DIR.mul() / DIR.clock); };
+DIR.ms = function (x) { var sq = DIR.sOpen && DIR.vt() - DIR.sOpen.t > 7000 * DIR.mul() ? .65 : 1; return Math.max(1, x * DIR.mul() * sq / DIR.clock); };   // a long rival turn (two battles) plays its later shots a third faster
 DIR.vt = function () { return Math.round(performance.now() * DIR.clock); };
 DIR.wait = function (x, f) { clearTimeout(DIR.tm); if (DIR.freeze) { DIR.frozen = f; return; } DIR.tm = setTimeout(function () { if (DIR.freeze) { DIR.frozen = f; return; } f(); }, DIR.ms(x)); };   // DIR.freeze: a scenario holds a shot still
 DIR.L = function (o) { o.t = DIR.vt(); DIR.log.push(o); if (DIR.log.length > 4000) DIR.log.shift(); return o; };
@@ -270,6 +270,7 @@ DIR.replay = function () {   // long-press Undo: the rival's last turn again, th
 // ---------------------------------------------------------------- wiring
 var _dApply = apply, _dAi = aiStep, _dStep = step;
 aiStep = function () {
+  if (!DIR.off && !UI.fast && window.T2 && T2.on && G && !G.win && document.body.classList.contains('scr-on')) { later(aiStep, 250); return; }   // a window covers the table: the rival waits until you can see it
   if (!DIR.on()) return _dAi();
   if (DIR.pendingAct()) { later(aiStep, DIR.ms(60)); return; }
   if (!G || G.win || human(sideToAct(G))) return _dAi();
@@ -312,5 +313,5 @@ step = function () {
   // phone: a flat, top-down board by default (units are not foreshortened); Menu > Board: Tilted table brings the tilt back
   if (window.TB) { var _fl = TB.flat; TB.flat = function () { try { if (!/[?&]flat=/.test(location.search) && localStorage.getItem('gw-flat') == null && innerWidth < 900) return true; } catch (e) { } return _fl.apply(this, arguments); }; }
   try { var bh = 0; new ResizeObserver(function () { var b = document.getElementById('board'); if (!b || !DIR.on() || !T2.fitted) return; var h = b.clientHeight; if (bh && h !== bh) DIR.repin(); bh = h; }).observe(document.getElementById('board')); } catch (e) { }
-  addEventListener('resize', function () { if (DIR.on() && !DIR.busy() && T2.fitted) setTimeout(function () { try { DIR.home(true); } catch (e) { } }, 60); });
+  var ws = innerWidth + 'x' + innerHeight; addEventListener('resize', function () { var w2 = innerWidth + 'x' + innerHeight; if (w2 === ws) return; ws = w2; if (DIR.on() && !DIR.busy() && T2.fitted) setTimeout(function () { try { DIR.home(true); } catch (e) { } }, 60); });   // only a real size change (the table's own refit sends a synthetic resize)
 })();
