@@ -1,0 +1,109 @@
+/* ===== readable table (owner, 8 Dec 2026: "cards in the centre are unreadable, very small"). Loaded LAST: it wins.
+   The centre is the stage: the active card is big with its full text; decks are clear stacks with a count and a readable
+   face-up discard; the hand is whole, readable cards (never cropped, never scrolled sideways). Presentation only. ===== */
+
+/* ---------- shared: the stage card (a monster, the kicked card, the beaten monster) ---------- */
+html.rd .card.stg{height:auto!important;min-height:calc(var(--w)*1.3);grid-template-rows:auto minmax(var(--awmin,80px),1fr) auto auto!important;cursor:zoom-in}
+html.rd .card.stg:hover{transform:none}
+html.rd .card.stg .cn{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+  font-size:var(--stn,20px)!important;line-height:1.08!important;padding:4px 6px!important;max-height:none!important;height:auto!important}
+html.rd .card.stg .tag{font-size:var(--stb,30px)!important;min-width:1.9em!important;height:1.9em!important;padding:0 .2em!important}
+html.rd .card.stg .tag small{font-size:var(--stx,16px)!important;margin-top:0!important}
+html.rd .card.stg .gold{font-size:var(--stx,16px)!important;padding:3px 9px 3px 6px!important}
+html.rd .card.stg .kind{display:block!important;font-size:var(--stk,16px)!important;letter-spacing:.04em!important;padding:2px 10px!important;max-width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin-top:-10px!important}
+html.rd .card.stg .cx{display:block!important;font-size:var(--stx,16px)!important;line-height:1.22!important;padding:6px 9px!important;margin-top:6px!important;color:#1e1208!important;overflow:visible!important;max-height:none!important;-webkit-line-clamp:unset!important}
+html.rd .card.stg .cx .bad{display:block;margin-top:4px;font-weight:800;color:#6a0f06}
+html.rd .card.stg .cx .bad::before{content:"Bad Stuff: ";text-transform:none}
+html.rd .card.stg .aw{min-height:var(--awmin,80px)!important}
+/* the stage card flips in once, then stays */
+@keyframes rdIn{0%{transform:perspective(900px) rotateY(80deg) scale(.7);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+html.rd .card.stg.rdnew{animation:rdIn .42s cubic-bezier(.2,.8,.3,1) both}
+@media (prefers-reduced-motion:reduce){html.rd .card.stg.rdnew{animation:none}}
+
+/* ---------- shared: the face-up discard (its name readable, tap = zoom) ---------- */
+html.rd .pile>.card{cursor:zoom-in}
+html.rd .pile>.card .cn{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;max-height:none!important;height:auto!important;line-height:1.05!important;padding:3px 4px!important}
+html.rd .pile>.card :is(.kind,.cx,.gold,.tag){display:none!important}
+html.rd .pile>.card{height:auto!important;min-height:calc(var(--w)*1.2);grid-template-rows:auto minmax(40px,1fr)!important}
+html.rd .pile .stack .dn{transform:none!important;left:0!important;right:0!important;margin:0 auto;width:max-content;text-align:center}
+html.rd .pile .stack .n{transform:none!important}
+
+/* ---------- shared: the hand is a grid of whole cards ---------- */
+html.rd .mine .hand{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:flex-start!important;overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-mask-image:none!important;mask-image:none!important;scroll-snap-type:none!important}
+html.rd .mine .hand>.card{--w:var(--rdhw)!important;width:var(--rdhw)!important;margin:0!important;rotate:0deg!important;translate:0 0!important;flex:none!important}
+html.rd .mine .hand>.card .cn{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;max-height:none!important;height:auto!important;
+  font-size:var(--rdhn)!important;line-height:1.05!important;padding:3px 3px!important;letter-spacing:0!important}
+html.rd .mine .hand>.card :is(.kind,.cx){display:none!important}
+html.rd .mine .hand>.card .tag{font-size:var(--rdhb)!important;min-width:1.7em!important;height:1.7em!important}
+html.rd .mine .hand>.card .tag small{display:none!important}
+html.rd .mine .hand>.card .gold{font-size:var(--rdhg)!important;display:inline-flex!important}
+html.rd .mine .hand>.card{height:auto!important;min-height:calc(var(--rdhw)*1.18);grid-template-rows:auto minmax(34px,1fr)!important}
+html.rd .mine .hand>.card:hover{transform:translateY(-6px)}
+/* the picked card lifts and grows (rd.js keeps it off the centre stage) */
+html.rd .mine .hand>.card.bf-picked{z-index:40!important;transform:translate(var(--lx,0px),var(--ly,0px)) scale(var(--ls,1.5))!important;transform-origin:50% 100%;box-shadow:0 0 0 3px #ffd76a,0 18px 40px rgba(0,0,0,.75)!important;transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+
+/* ---------- low contrast: text on busy art gets a plate ---------- */
+html.rd .sr{color:#fff!important;background:#000!important}
+
+/* =================== PC =================== */
+html.rd:not(.ph){--rdhw:128px;--rdhn:16px;--rdhb:20px;--rdhg:16px}
+/* two rivals sit in the top bar's free middle: the table gets their row */
+html.rd:not(.ph) .opps:is(.n1,.n2){position:fixed!important;top:2px;left:calc(50% + 100px);transform:translateX(-50%);z-index:60;height:50px;padding:0!important;gap:10px!important;width:auto!important;align-items:center!important;overflow:visible!important}
+html.rd:not(.ph) .opps:is(.n1,.n2) .opp.seat{height:48px!important;min-height:0!important;padding:3px 10px 3px 5px!important}
+html.rd:not(.ph) .opps:is(.n1,.n2) .opp.seat .sav{width:38px!important;height:38px!important}
+/* the table: flat (crisp text), piles in side columns, the stage in the middle */
+html.rd:not(.ph) .felt{transform:none!important;grid-template-columns:150px minmax(0,1fr) 150px!important;align-items:stretch!important;padding:8px 12px!important;gap:10px!important}
+html.rd:not(.ph) .table{perspective:none!important}
+html.rd:not(.ph) .pile{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;--sw:100px}
+html.rd:not(.ph) .pile .stack{width:96px!important;height:134px!important;transform:none!important}
+html.rd:not(.ph) .pile .stack .dn{font-size:17px!important;bottom:-26px!important;letter-spacing:.04em!important;background:rgba(18,8,3,.9);padding:2px 8px;border-radius:8px}
+html.rd:not(.ph) .pile .stack .n{font-size:17px!important;min-width:32px!important;height:32px!important;border-radius:16px!important}
+html.rd:not(.ph) .pile .lbl{display:block!important;margin-top:24px;font:700 16px/1 var(--title)!important;color:#f3e3c0!important;background:rgba(18,8,3,.86);padding:3px 8px;border-radius:8px}
+html.rd:not(.ph) .pile>.card{--w:132px!important;width:132px!important}
+html.rd:not(.ph) .pile>.card .cn{font-size:16px!important}
+/* the stage card on PC */
+html.rd:not(.ph) .arena .card.stg{--w:248px!important;width:248px!important;--stn:22px;--stb:32px;--stx:17px;--stk:16px;--awmin:96px}
+html.rd:not(.ph) .arena .row.mons[style*="--n:2"] .card.stg,html.rd:not(.ph) .arena .row.mons[style*="--n:3"] .card.stg{--w:200px!important;width:200px!important}
+/* PC fight: chip on top; hero (+helper) left, the monster card(s) centre, the monster number and the fight buttons right */
+html.rd:not(.ph) .arena:has(>.vs){display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"chip chip chip" "hero card mon" "xtra card btn"!important;gap:6px 22px!important;padding:2px 0 0!important;align-items:center!important;overflow:visible!important}
+html.rd:not(.ph) .arena:has(>.vs)>.sline{grid-area:chip;position:relative!important;top:auto!important;inset:auto!important;justify-self:center}
+html.rd:not(.ph) .arena .sline .sl1{padding:0 18px!important}
+html.rd:not(.ph) .arena .sline .n{font-size:40px!important}
+html.rd:not(.ph) .arena .sline .sl1 i{font-size:17px!important}
+html.rd:not(.ph) .arena .sline .sd{font-size:17px!important}
+html.rd:not(.ph) .arena:has(>.vs)>.vs{display:contents!important}
+html.rd:not(.ph) .arena:has(>.vs) .vsx{display:none!important}
+html.rd:not(.ph) .arena:has(>.vs) .score.hero{grid-area:hero;justify-self:end;align-self:center;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;--hav:104px}
+html.rd:not(.ph) .arena:has(>.vs) .score.mons{display:none!important;grid-area:mon;justify-self:start;align-self:end;display:flex!important;flex-direction:column!important;align-items:center!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html.rd:not(.ph) .arena:has(>.vs) .score .num{font-size:44px!important;min-width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%}
+html.rd:not(.ph) .arena:has(>.vs) .score .sl{display:block!important;font:700 17px/1.1 var(--title)!important;color:#f3e3c0!important;background:rgba(18,8,3,.88);padding:3px 10px;border-radius:9px;white-space:nowrap;max-width:none!important;overflow:visible!important}
+html.rd:not(.ph) .arena:has(>.vs)>.row.mons{grid-area:card;align-self:center;justify-self:center;display:flex!important;gap:12px!important;margin:0!important}
+html.rd:not(.ph) .arena:has(>.vs) .row.mons .mon{display:flex;flex-direction:column;align-items:center;gap:6px}
+html.rd:not(.ph) .arena:has(>.vs) .mstr{display:none!important}
+html.rd:not(.ph) .arena:has(>.vs)>.fbtns{grid-area:btn;position:relative!important;inset:auto!important;left:auto!important;bottom:auto!important;justify-self:start;align-self:start;display:flex!important;flex-direction:column!important;gap:10px!important;width:auto!important}
+html.rd:not(.ph) .arena:has(>.vs)>.fbtns .btn{font-size:18px!important;min-height:48px;padding:0 18px!important}
+html.rd:not(.ph) .arena:has(>.vs)>:is(.row.small,.rollbox){grid-area:xtra;justify-self:end;align-self:start;max-width:260px}
+html.rd:not(.ph) .arena:has(>.vs)>.row.small .chip{font-size:16px!important;background:rgba(18,8,3,.88)!important;color:#f3e3c0!important}
+/* PC, no fight: the door / the kicked card / the result sit big in the middle */
+html.rd:not(.ph) .arena:not(:has(>.vs)){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:18px!important;padding:0!important}
+html.rd:not(.ph) .arena:not(:has(>.vs))>.row{margin:0!important;flex:none}
+html.rd:not(.ph) .arena:not(:has(>.vs))>:is(.empty,.outcome,.rollbox){flex:0 1 260px;min-width:0}
+html.rd:not(.ph) .arena .bfdoor{width:250px!important;height:auto!important;aspect-ratio:250/345!important;max-height:calc(100% - 8px)}
+html.rd:not(.ph) .arena>:is(.empty,.outcome){font-size:17px!important;color:#f3e3c0;background:rgba(18,8,3,.88);padding:6px 14px;border-radius:10px;max-width:520px;text-align:center}
+html.rd:not(.ph) .arena>.rollbox .small{font-size:16px!important;color:#f3e3c0!important;background:rgba(18,8,3,.88);padding:3px 8px;border-radius:8px}
+/* PC hand: one centred row of whole cards; the hero strip text at 16px */
+html.rd:not(.ph) .mine .hand{gap:var(--rdhgap,12px)!important;padding:8px 8px 6px!important;max-height:calc(var(--rdhw)*1.25 + 16px)}
+html.rd:not(.ph) .mine .top :is(.small,.str,.warn,.muted,small,.who){font-size:16px!important}
+/* the kick reveal: the found card is big and readable too */
+html.rd .bfrev .bfrc .card{--w:260px!important;width:260px!important}
+html.rd.ph .bfrev .bfrc .card{--w:min(60vw,236px)!important;width:min(60vw,236px)!important;--stn:19px;--stb:28px;--stx:15px;--stk:14px}
+html.rd .bfrev .bfsub{font-size:17px!important}
+html.rd.ph .bfrev .bfsub{font-size:15px!important}
+/* PC, the found card: caption left, the card centre, what happened right (nothing stacked above or below it) */
+html.rd:not(.ph) .bfstage:has(>.row){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;grid-template-rows:auto!important;gap:18px!important;align-items:center!important;width:100%}
+html.rd:not(.ph) .bfstage:has(>.row)>.bfcap{grid-column:1;justify-self:end;margin:0!important;font-size:18px!important;color:#f3e3c0;background:rgba(18,8,3,.88);padding:6px 14px;border-radius:10px;max-width:240px;text-align:center}
+html.rd:not(.ph) .bfstage:has(>.row)>.row{grid-column:2;margin:0!important}
+html.rd:not(.ph) .bfstage:has(>.row)>.bfcap.sm{grid-column:3;justify-self:start}
+html.rd .bfstage .row .card.stg{--w:248px!important;width:248px!important}
