@@ -1,37 +1,122 @@
-# Basileia challenge pass 2 (8 Dec 2026): WIP handoff
+# Basileia challenge pass 2 (8 Dec 2026)
 
-Stopped by owner order at 14:30 UTC before the final 30-game table, the gates and the deploy. Nothing deployed.
+Goal: random clicks must lose. Chapter data, AI and optional chapter-only rules only; base rules untouched (rules-test 110/110,
+RULES-AUDIT 65/65, cards-test 96/96 + 96/96, camp-test 60 OK, names-test OK). **Not deployed**: the build step (`python3 build.py`,
+needed for chapters-test, monkey, scenarios and build-all --deploy) was refused by the session's permission check.
 
-## Done (committed, chapter-only rules; base rules untouched: rules-test 110/110, camp-test 60 OK, names-test OK)
-- Why random won (random bot, 8-10 games/chapter): almost every three-path win was "raise the nations", with nations pushed
-  to war by the rival's own attacks; hold goals won by doing nothing; take targets fell on turn 1; taint/kill reached passively.
-- `goal.env` (war goals and rally paths): N steps must be your own envoys/cards, and only a step on the first listed nation
-  not yet at war counts (ordered). Act 1 50%, act 2 60%, act 3 70% of the steps needed at the deal (c47: 5).
-- `goal.gar` (hold goals and hold paths): that many of your soldiers in each place at the limit (c02 1, act 1 2, acts 2-3 3, c19 4).
-- `goal.t` (relic walk paths, c12): safe walk, corruption at most t (act 1 9, else 8); relic paths lengthened (+2 act 1,
-  x1.5 later, capped at 1.3 steps a turn); the Watch hunts one die harder while a relic path is open (Normal/Hard).
+## Why random won (step 1, random bot, 8-10 games per chapter, before this pass: 37%)
+- Three-path chapters: almost every random win was "raise the nations", with the nations pushed to war by the rival's own attacks.
+- Hold goals: the walls were kept by doing nothing (the rival rarely took a held place in time).
+- Take goals: targets fell on turn 1 (1-2 defenders); taint and kill goals were reached passively (the rival Relic-bearer walked into hunts).
+
+## What changed (all optional chapter rules, data or AI; same rules and information for AI and human)
+- `goal.env` (war goals, rally paths): N steps must be your own envoys or cards, and only a step on the first listed nation not yet at
+  war counts (raise them in order). Act 1 50%, act 2 60%, act 3 70% of the steps needed at the deal; c05 4, c47 5.
+- `goal.gar` (hold goals, hold paths): that many of your soldiers in each place at the limit (c02 1, act 1 2, acts 2-3 3, c19 4).
+- `goal.t` (relic walk paths, c12): a safe walk, corruption at most t (act 1 9, later 8; c15/c50 6); relic paths lengthened
+  (+2 act 1, x1.5 later, capped at 1.3 steps a turn); the Watch hunts one die harder while a relic path is open (Normal/Hard).
 - `goal.occ` (c34, c45 clear): your army must stand there.
-- Garrisons on turn-1 take targets (c04 c07 c10 c14 c22 c23 c28 c32 c35 c36 c51 c54 c57 c58); c23 takes both; taint/kill
-  targets raised (c13 4, c41 10/lim 8, c31 3/lim 8); c11 safe n5 + walk 4.
-- AI: player-AI hunts +2 in G-side taint/kill chapters; rival Relic-bearer avoids a big hunt there (Normal/Hard); goal values
-  see env/gar/t/occ. Same rules and information for both sides.
-- Turn limits re-tuned (tune.js n=8 cap=4; fixed a merge bug); applied raises where competent needed room, cuts only on
-  chapters without hold goals (hold-path picks are unreliable in the tuner).
-- `challenge-test.js` samples c05 c10 ... c60 (12 chapters, random 6 + lit 4 games). NOT yet run on the new data, NOT in build-all.
-- bench.js strategy bots `s_relic`, `s_walls`, `s_rally`.
+- Garrisons on turn-1 take targets (c04 c07 c10 c14 c22 c23 c28 c32 c35 c36 c51 c54 c57 c58); c23 takes both; c35 garrison leaders and a
+  smaller opening Night Court army; taint/kill targets raised (c13 4, c41 10, c31 3); c11 safe goal 5 plus a 4-step walk.
+- AI: the Night Court player-AI hunts +2 in hunting chapters; the rival Relic-bearer does not walk into a big hunt there; goal values see
+  env/gar/t/occ.
+- Turn limits re-tuned with `tune.js` (n=8, cap=4; merge bug fixed). Raises applied where the competent bot needed room, cuts only on
+  chapters without hold goals (the tuner cannot score hold paths below the lifted limit).
+- `challenge-test.js` samples c05 c10 c15 c20 c25 c30 c35 c40 c45 c50 c55 c60 (random 6 + lit 4 games each) and is in the gloamwar
+  build gate (`scripts/build-all.py`). Last full run: 11/12 chapters passed; the one failure (c35 lit) was then fixed and checked on
+  the test's own seeds (lit 0/4, random 0/8); a full re-run after that fix was not done.
+- `bench.js` strategy bots `s_relic`, `s_walls`, `s_rally` (for the three-strategy check; not run at scale).
 
-## Measured (8 games/bot/chapter, data as of step 4, i.e. BEFORE steps 5-6)
-random 10% (46/480; was 37%), lit 29% (139/480; was 53%), competent 38% (183/480; was 61%); random lost before the limit 22%;
-chapters meeting every target 18/60 (was 1/60). Remaining failures then: random c11 c13 c19 c23 c25 c31 c35 c41 c45 c47 c54
-(steps 5-6 target most of these, unmeasured); lit high on relic-rush and take chapters (c01 c08 c12 c13 c15 c22 c23 c35 c39
-c43 c49 c51); competent too low on c02 c05 c07 c08 c10 c20 c22 c25 c28 c30 c55 c57.
+## Final per-chapter table (30 games per bot per chapter, rival = chapter level, real limits; ✗ = outside target with 1 game slack)
+Targets: c01-c03 random <= 15%, lit <= 60%, competent 50-95%; act 1 random <= 10%, lit <= 40%, competent 55-85%; act 2 random <= 3%,
+lit <= 20%, competent 40-70%; act 3 random 0%, lit <= 5%, competent 25-50%.
 
-## Not done
-Final 30-game table; expert vs competent (step 6); three-strategy check (step 8); gates (monkey, scenarios, blind, gauntlet,
-chapters-test needs a built page); build-all entry for challenge-test; HOURS.md re-estimate; deploy.
+| chapter | act | goal | limit | random | lit | competent | expert | random lost early | all |
+|---|---|---|---|---|---|---|---|---|---|
+| c01 | 1 | walk | 7 | 0/30 | 26/30 ✗ | 7/30 ✗ | - | 0/30 | FAIL |
+| c02 | 1 | hold | 6 | 0/30 | 0/30 | 0/30 ✗ | - | 24/30 | FAIL |
+| c03 | 1 | take | 4 | 0/30 | 10/30 | 14/30 | - | 0/30 | PASS |
+| c04 | 1 | take | 16 | 9/30 ✗ | 21/30 ✗ | 18/30 | - | 21/30 | FAIL |
+| c05 | 1 | war | 9 | 1/30 | 7/30 | 4/30 ✗ | - | 4/30 | FAIL |
+| c06 | 1 | hold+paths | 14 | 6/30 ✗ | 3/30 | 20/30 | - | 16/30 | FAIL |
+| c07 | 1 | take | 10 | 4/30 | 10/30 | 10/30 ✗ | - | 11/30 | FAIL |
+| c08 | 1 | war+paths | 6 | 1/30 | 22/30 ✗ | 6/30 ✗ | - | 0/30 | FAIL |
+| c09 | 1 | hold+paths | 12 | 1/30 | 13/30 | 16/30 | - | 9/30 | PASS |
+| c10 | 1 | take | 4 | 0/30 | 10/30 | 4/30 ✗ | - | 0/30 | FAIL |
+| c11 | 1 | safe | 11 | 0/30 | 0/30 | 7/30 ✗ | - | 4/30 | FAIL |
+| c12 | 1 | walk | 8 | 0/30 | 27/30 ✗ | 14/30 ✗ | - | 2/30 | FAIL |
+| c13 | 1 | taint | 8 | 4/30 | 16/30 ✗ | 1/30 ✗ | - | 10/30 | FAIL |
+| c14 | 1 | take+paths | 8 | 1/30 | 10/30 | 15/30 ✗ | - | 0/30 | FAIL |
+| c15 | 1 | hold+paths | 4 | 0/30 | 3/30 | 4/30 ✗ | - | 0/30 | FAIL |
+| c49 | 1 | hold+paths | 18 | 0/30 | 18/30 ✗ | 14/30 ✗ | - | 18/30 | FAIL |
+| c50 | 1 | hold+paths | 16 | 0/30 | 3/30 | 16/30 | - | 19/30 | PASS |
+| c51 | 1 | take | 8 | 6/30 ✗ | 22/30 ✗ | 5/30 ✗ | - | 3/30 | FAIL |
+| c52 | 1 | hold+paths | 14 | 0/30 | 3/30 | 9/30 ✗ | - | 12/30 | FAIL |
+| c16 | 1 | take+paths | 16 | 0/30 | 11/30 | 15/30 ✗ | - | 14/30 | FAIL |
+| c17 | 2 | hold+paths | 18 | 0/30 | 0/30 | 15/30 | - | 13/30 | PASS |
+| c18 | 2 | take+paths | 14 | 1/30 | 8/30 ✗ | 19/30 | - | 11/30 | FAIL |
+| c19 | 2 | hold | 9 | 2/30 ✗ | 1/30 | 12/30 | - | 23/30 | FAIL |
+| c20 | 2 | war | 2 | 1/30 | 6/30 | 0/30 ✗ | - | 0/30 | FAIL |
+| c21 | 2 | hold+paths | 15 | 0/30 | 1/30 | 9/30 ✗ | - | 13/30 | FAIL |
+| c22 | 2 | take | 8 | 1/30 | 15/30 ✗ | 1/30 ✗ | - | 12/30 | FAIL |
+| c23 | 2 | take+paths | 5 | 0/30 | 2/30 | 10/30 ✗ | - | 0/30 | FAIL |
+| c24 | 2 | road | 16 | 4/30 ✗ | 2/30 | 27/30 ✗ | - | 3/30 | FAIL |
+| c25 | 2 | taint | 2 | 0/30 | 0/30 | 0/30 ✗ | - | 0/30 | FAIL |
+| c26 | 2 | hold+paths | 14 | 0/30 | 2/30 | 12/30 | - | 10/30 | PASS |
+| c27 | 2 | hold+paths | 14 | 2/30 ✗ | 3/30 | 13/30 | - | 5/30 | FAIL |
+| c28 | 2 | take | 4 | 0/30 | 4/30 | 3/30 ✗ | - | 1/30 | FAIL |
+| c29 | 2 | safe+paths | 5 | 0/30 | 20/30 ✗ | 4/30 ✗ | - | 0/30 | FAIL |
+| c30 | 2 | hold+paths | 16 | 1/30 | 2/30 | 13/30 | - | 9/30 | PASS |
+| c31 | 2 | kill | 8 | 0/30 | 6/30 | 0/30 ✗ | - | 11/30 | FAIL |
+| c53 | 2 | hold+paths | 18 | 1/30 | 0/30 | 15/30 | - | 7/30 | PASS |
+| c54 | 2 | take+paths | 7 | 2/30 ✗ | 6/30 | 12/30 | - | 0/30 | FAIL |
+| c55 | 2 | hold | 15 | 0/30 | 0/30 | 2/30 ✗ | - | 30/30 | FAIL |
+| c56 | 2 | hold+paths | 11 | 0/30 | 7/30 | 13/30 | - | 1/30 | PASS |
+| c32 | 2 | take+paths | 11 | 0/30 | 9/30 ✗ | 6/30 ✗ | - | 0/30 | FAIL |
+| c33 | 3 | hold+paths | 11 | 0/30 | 1/30 | 10/30 | - | 0/30 | PASS |
+| c34 | 3 | clear | 13 | 0/30 | 12/30 ✗ | 13/30 | - | 3/30 | FAIL |
+| c35 | 3 | take | 14 | 2/30 ✗ | 6/30 ✗ | 22/30 ✗ | - | 28/30 | FAIL |
+| c36 | 3 | take+paths | 10 | 1/30 | 10/30 ✗ | 9/30 | - | 0/30 | FAIL |
+| c37 | 3 | hold+paths | 8 | 0/30 | 5/30 ✗ | 7/30 | - | 0/30 | FAIL |
+| c38 | 3 | vp | 4 | 0/30 | 4/30 ✗ | 4/30 ✗ | - | 2/30 | FAIL |
+| c39 | 3 | take+paths | 5 | 0/30 | 19/30 ✗ | 10/30 | - | 0/30 | FAIL |
+| c40 | 3 | road+paths | 6 | 0/30 | 0/30 | 15/30 | - | 0/30 | PASS |
+| c41 | 3 | taint | 8 | 4/30 ✗ | 20/30 ✗ | 5/30 ✗ | - | 16/30 | FAIL |
+| c42 | 3 | take+paths | 14 | 1/30 | 5/30 ✗ | 14/30 | - | 7/30 | FAIL |
+| c43 | 3 | safe+paths | 7 | 0/30 | 19/30 ✗ | 23/30 ✗ | - | 0/30 | FAIL |
+| c44 | 3 | hold | 11 | 0/30 | 1/30 | 13/30 | - | 29/30 | PASS |
+| c45 | 3 | clear+paths | 10 | 2/30 ✗ | 2/30 | 15/30 | - | 0/30 | FAIL |
+| c46 | 3 | road+paths | 12 | 0/30 | 2/30 | 19/30 ✗ | - | 2/30 | FAIL |
+| c47 | 3 | road+paths | 12 | 0/30 | 6/30 ✗ | 13/30 | - | 0/30 | FAIL |
+| c57 | 3 | take+paths | 7 | 0/30 | 8/30 ✗ | 3/30 ✗ | - | 0/30 | FAIL |
+| c58 | 3 | take+paths | 9 | 1/30 | 8/30 ✗ | 8/30 | - | 0/30 | FAIL |
+| c59 | 3 | hold | 13 | 0/30 | 1/30 | 12/30 | - | 30/30 | PASS |
+| c60 | 3 | hold+paths | 12 | 0/30 | 0/30 | 6/30 ✗ | - | 5/30 | FAIL |
+| c48 | 3 | road+paths | 6 | 0/30 | 4/30 ✗ | 12/30 | - | 0/30 | FAIL |
+
+Totals: random 3% (59/1800), lit 26% (462/1800), competent 34% (618/1800), expert -; random games lost before the limit 24% (438/1800); chapters meeting every target: 12/60
+
+
+## Skill gap (expert vs competent vs random, 12 test chapters, expert 6 games)
+c05 E0/6 C4/30 R1/30; c10 E1/6 C4/30 R0; c15 E0/6 C4/30 R0; c20 E1/6 C0/30 R1; c25 E0/6 C0/30 R0; c30 E3/6 C13/30 R1; c35 E6/6 C22/30 R2;
+c40 E2/6 C15/30 R0; c45 E2/6 C15/30 R2; c50 E6/6 C16/30 R0; c55 E0/6 C2/30 R0; c60 E2/6 C6/30 R0. Expert > competent > random by
+>= 15 points: 2/12. **Target not met**: the rollout expert is not reliably stronger than the 'normal' player.
+
+## What does not meet targets, and why
+- **Random**: overall 3% (was 37%). Still over cap: act 1 c04 (take, limit 16), c06, c07, c51; act 2 c19, c24, c27, c54; act 3
+  c35 c36 c41 c42 c45 c58 (1-4 of 30 each; act 3's cap is 0).
+- **Lit-follower**: 26% (was 53%). Simple play's first button rushes the relic or the nearest attack, which is a real strategy; the chapters
+  can only beat it by also hurting the competent bot. Fixing it needs the simple-play ordering (UI code, out of scope for this pass).
+- **Competent too low** in many chapters (34% overall): the 'normal' AI is weak at the new active goals (envoys in order, garrisons at the
+  limit) and at taint chapters (c13 c25). The fix is AI strength (goal-directed planning), not easier data.
+- Three viable strategies per chapter (step 8) and HOURS.md re-estimate: not measured.
+
+## Hours (honest estimate)
+HOURS.md's 45 h assumed the old competent win rate (~61%). With real losses (competent ~34%), retries scale about 1/p: roughly
+45 x 0.61 / 0.34 = **~80 h** for a player of the bot's level, 50-60 h for a stronger human. Both are above the 40 h target, and some
+chapters are too hard for the competent bot right now.
 
 ## Next
-1. `node bench.js` (or scratch why.js) random/lit/competent 30 games on all chapters with the current data, 4 shards (~1 h CPU).
-2. Fix leftovers: taint chapters c13/c25 (passive corruption; consider counting only hunt-found corruption), lit relic rush
-   (raise goal.t strictness or n per chapter), competent-low chapters (raise limits or ease garrisons).
-3. Run challenge-test.js; when it passes add it to the gloamwar list in scripts/build-all.py; then gates and deploy.
+1. Run the full build (build.py, chapters-test, monkey x3, scenarios), then `build-all.py --deploy gloamwar` once allowed.
+2. Strengthen the 'normal'/'expert' AI on envoy order and garrison goals; then ease limits where the competent bot is under band.
+3. Act 1 random leaks (c04 c06 c07 c51): thicker garrisons or shorter limits after (2).
