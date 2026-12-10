@@ -12,7 +12,8 @@
 //    change (DOM changes, a window opens or the sentence answers). A pressable-looking control that does nothing FAILS.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const { chromium } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
+const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));   // --webkit: iPhone 15 Safari engine (PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk)
+const WK = process.argv.includes('--webkit');
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
 const pc = a.includes('--pc'), [W, H] = arg('--size', pc ? '1366x768' : '402x874').split('x').map(Number), SHOTS = arg('--shots', '');
 const file = path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
@@ -85,8 +86,8 @@ const AUDIT = () => {
 const SIG = () => { const d = window.GX && GX.open; return (document.body.innerHTML.length) + ':' + (window.G ? JSON.stringify(G).length + G.pend.length : 0) + ':' + (document.querySelector('#wht .wht-line') || {}).textContent + ':' + document.querySelectorAll('.wht-shake,.wht-gold').length + ':' + document.querySelectorAll('.gx-drawer:not([hidden])').length + ':' + [...document.querySelectorAll('[aria-expanded="true"],.wh-sel,.gx-open')].length + ':' + (d ? 1 : 0) + ':' + location.hash; };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-  const ctx = await b.newContext(pc ? { viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  const b = WK ? await webkit.launch() : await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const ctx = await b.newContext(WK ? { ...devices['iPhone 15'] } : pc ? { viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message));
   await pg.route('http://wh.test/**', r => { const u = new URL(r.request().url()); const f = u.pathname === '/' ? file : path.join(ROOT, 'games', 'wildhaven', u.pathname);
     if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: f.endsWith('.webp') ? 'image/webp' : 'text/html' }); });

@@ -29,6 +29,15 @@
 - Later in the wake: journey map act title on a readable plate (WebKit cut it); 'You got five coins' for income on the rival's turn; 'gained some reputation' (no padded 'this turn'); Table view lists numbers once, one name for helpers; short phones reserve 210 px for the dock (the market row moved the board 2 px); during the rival's turn on phone only its card row shows.
 - Gates: scenarios 30/31 (menu font check = bare local build), oracle, diet-audit phone + PC, rules-text, logic 348/348, fair-test, comp-check Chromium (402x874, inset iPhone, 375x667, 393x659, PC) + WebKit, shot-check Chromium + WebKit, blind tester WebKit PASS.
 
+## Wake 10 Dec 10:22 UTC
+- Runs: 3 WebKit iPhone 15 + 3 Chromium PC full games on the latest build: all finished, 0 alignment / 0 containment issues every turn.
+- iPhone first-time path walked in WebKit (title -> journey -> lesson 1 -> lesson 2). Fixed: the coin stack sat alone above the pen
+  tiles; the 10-stop lesson strip spilled past the stage card; lit spaces were a pale wash (now warm fill + gold edge); journey map
+  had the landscape painting at its sides (now the title's hedge backdrop with shade).
+- New: `tests/diet-audit.js --webkit`: 134 real taps in the Safari engine, 0 dead ("every indicator does something" on iPhone).
+- Gates on the final build: diet-audit, oracle (500 states), comp-check phone / inset iPhone / 375x667 / PC / WebKit, shot-check
+  Chromium + WebKit, WebKit blind tester, rules-text: all PASS. Scenarios 30/31 (menu font check = bare local build only).
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.

@@ -23,6 +23,9 @@
     document.body.appendChild(tip);
     var w = tip.offsetWidth, h = tip.offsetHeight, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10;
     if (y < 60) y = r.bottom + 10;
+    // never on top of the highlighted control: try the other side, then the top of the screen
+    var ringEl = document.querySelector('.nx-t'), hits = function (yy) { if (!ringEl) return false; var q = ringEl.getBoundingClientRect(); return !(x + w < q.left || x > q.right || yy + h < q.top || yy > q.bottom); };
+    if (hits(y)) { var alt = y < r.top ? r.bottom + 10 : r.top - h - 10; y = !hits(alt) && alt > 56 && alt + h < innerHeight ? alt : Math.round(innerHeight * 0.36); }
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
     tip.addEventListener('click', close);
     clearTimeout(tq); tq = setTimeout(close, 6000);

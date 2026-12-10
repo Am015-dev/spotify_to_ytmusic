@@ -29,11 +29,16 @@
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
     var top = topRes() + 4, bot = dockOver() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
-    CAM.z = Math.max(12, Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h));
+    var fitZ = Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h), minZ = BW < 700 ? 22 : 12;   // phones: figures never shrink below a readable size
+    CAM.z = Math.max(minZ, fitZ);
     CAM.x = (r.x0 + r.x1) / 2;
     var yc = top + ah / 2;   // screen y of the room centre
     CAM.y = (r.y0 + r.y1) / 2 + 0.15 - (yc - BH / 2) / CAM.z;
     var sb = WD_ROOMBOX(); CAM.y += ((sb.t + sb.b) / 2 - yc) / CAM.z;   // toScreen has its own offsets: centre on the measured box
+    if (fitZ < minZ) {   // the open rooms do not fit at that size: centre on the heroes (pan or zoom out to see the rest)
+      var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }); if (hs.length) { var cx = 0, cy = 0; hs.forEach(function (f) { var w = hexWorld(f.pos); cx += w.x; cy += w.y; }); CAM.x = cx / hs.length; CAM.y += cy / hs.length - (r.y0 + r.y1) / 2; }
+      if (typeof clampCam === 'function') clampCam();
+    }
   };
   // phone: size the dock so the board is just tall enough for the room at full width
   var sizing = false;
@@ -76,7 +81,7 @@
   }
   function swipeHint(fan) {
     var tr = $('tray'), h = q('.swipe', tr);
-    if (!h) { h = document.createElement('span'); h.className = 'swipe'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'; tr.appendChild(h); }
+    if (!h) { h = document.createElement('button'); h.type = 'button'; h.className = 'swipe'; h.setAttribute('aria-label', 'More cards: scroll the hand'); h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'; h.addEventListener('click', function (e) { e.stopPropagation(); var f = q('#tray.hand3 .fan'); if (f) f.scrollBy({ left: f.clientWidth * 0.7, behavior: 'smooth' }); }); tr.appendChild(h); }
     var upd = function () { var more = fan.scrollWidth - fan.clientWidth - fan.scrollLeft > 8; h.hidden = !more; fan.classList.toggle('more', more); };
     upd(); if (!fan._sw) { fan._sw = 1; fan.addEventListener('scroll', upd, { passive: true }); }
   }

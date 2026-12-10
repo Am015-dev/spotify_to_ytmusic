@@ -13333,12 +13333,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 8,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 8: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Halikarna); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 9 envoy steps of your own).",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Halikarna); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 9 envoy steps of your own).",
     "k": "take",
     "rids": [
      "saltfang"
