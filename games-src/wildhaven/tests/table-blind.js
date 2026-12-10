@@ -5,13 +5,14 @@
 // Needs playwright (games-src/node_modules) and chromium at /opt/pw-browsers/chromium. Runs under turbo (scripts/turbo.js).
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
-const { chromium } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
+const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));   // --webkit: iPhone 15 Safari engine (PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk)
 const { turbo } = require(path.join(ROOT, 'games-src', 'scripts', 'turbo'));
 const a = process.argv.slice(2), pc = a.includes('--pc'), arg = (k, d) => a.includes(k) ? a[a.indexOf(k) + 1] : d;
 const file = arg('--file', path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html')), until = arg('--until', 'c1,c2,c3,s01').split(','), shots = arg('--shots', '');
 (async () => {
-  const b = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined });
-  const ctx = await b.newContext(pc ? { viewport: { width: 1366, height: 768 } } : { viewport: { width: 402, height: 874 }, isMobile: true, hasTouch: true });
+  const WK = process.argv.includes('--webkit');
+  const b = WK ? await webkit.launch() : await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined });
+  const ctx = await b.newContext(WK ? { ...devices['iPhone 15'] } : pc ? { viewport: { width: 1366, height: 768 } } : { viewport: { width: 402, height: 874 }, isMobile: true, hasTouch: true });
   await turbo(ctx);
   const pg = await ctx.newPage(), errs = [];
   pg.on('pageerror', e => errs.push(e.message));
