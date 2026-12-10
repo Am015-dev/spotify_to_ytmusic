@@ -636,7 +636,7 @@ var WHT = (function () {
       var d = Math.hypot(dx, dy); g.d += d; g.items.push([e, dx, dy, d]);
     });
     groups.sort(function (x, y) { return y.d - x.d; });
-    var at = Math.max(0, walkEnd - Date.now()), at0 = at, moved = 0;   // a walk-in in progress finishes first
+    var at = walkEnd > Date.now() ? walkEnd - Date.now() + 80 : 0, at0 = at, moved = 0;   // a walk-in in progress finishes first
     groups.forEach(function (g) {
       var dur = Math.min(1100, 380 + Math.max.apply(null, g.items.map(function (i) { return i[3]; })) * 0.9) * slow, late = at - at0 > 1200 * slow;
       g.items.forEach(function (i) {
@@ -759,18 +759,18 @@ var WHT = (function () {
   function walkIn(tok, id, cb) {
     if (!tok || !motion()) { if (tok) tok.classList.add('wht-popin'); cb(0); return; }
     walking[id] = 1; tok.classList.add('wht-walkhide');
-    var wait = Math.max(250 * slow, flipEnd - Date.now() + 120); walkEnd = Date.now() + wait + 800 * slow;
+    var wait = Math.max(250 * slow, flipEnd - Date.now() + 120); walkEnd = Math.max(walkEnd, Date.now() + wait + 800 * slow);   // reservations only extend (a second walk-in may be queued)
     var done = function (ok) { delete walking[id]; var t2 = walkTok(id); if (t2) { t2.classList.remove('wht-walkhide'); t2.classList.add('wht-popin'); } cb(ok); };
     setTimeout(function () {
       var tk = walkTok(id), svg = tk && tk.ownerSVGElement, gd = svg && svg.getAttribute('data-gate'); if (!gd) return done(0);
       var m = svg.getScreenCTM(), g = gd.split(',').map(Number), T = tk.getBoundingClientRect(); if (!m || !T.width) return done(0);
-      var pt = function (x, y) { return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; }, gate = pt(g[0], g[1]), cb0 = centralBox(), hb = svg.parentNode.parentNode.getBoundingClientRect();
+      var pt = function (x, y) { return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; }, gate = pt(g[0], g[1]), cb0 = centralBox(), hb = svg.getBoundingClientRect();   // the walk starts on the plan itself (it could start on the panel around it)
       var cl = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
       var sx = cl(gate.x, Math.max(cb0.l, hb.left) + T.width / 2, Math.min(cb0.r, hb.right) - T.width / 2), sy = cl(gate.y, Math.max(cb0.t, hb.top) + T.height / 2, Math.min(cb0.b, hb.bottom) - T.height / 2);
       var tx = T.left + T.width / 2, ty = T.top + T.height / 2, my = ty + (sy - ty) * 0.4;
       var w = el('div', 'wht-walker'), u = window.WHART && WHART.card(id); if (u) w.style.backgroundImage = 'url("' + u + '")';
       w.style.width = T.width + 'px'; w.style.height = T.height + 'px'; w.style.left = (-T.width / 2) + 'px'; w.style.top = (-T.height / 2) + 'px'; w.setAttribute('data-walk', id);
-      root.appendChild(w); sfx('step');
+      root.appendChild(w); sfx('step'); walkEnd = Math.max(walkEnd, Date.now() + 800 * slow);
       var tr = function (x, y, s) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s || 1) + ')'; };
       var an = w.animate([{ transform: tr(sx, sy, .8), opacity: .4 }, { transform: tr(sx, my, .9), opacity: 1, offset: .35 }, { transform: tr(tx, ty, 1) }], { duration: 800 * slow, easing: 'ease-in-out', fill: 'forwards' });
       an.onfinish = function () { w.remove(); done(1); };

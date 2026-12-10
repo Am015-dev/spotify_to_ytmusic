@@ -344,7 +344,7 @@
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
-  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '">' + stIcon(k) + esc(s.n) + ' ' + st[k] + '</span>'; }).join(''); }
+  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
     var ih = '';
@@ -362,7 +362,7 @@
     var per = portrait ? (n <= 6 ? 3 : Math.ceil(n / 2)) : Math.max(n, 1), rows = portrait && n > 3 ? 2 : 1;
     var big = wide && innerWidth >= 1600 && innerHeight >= 900, maxW = big ? 200 : wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
     var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
-    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
+    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
     hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
     var anyPlay = false, pend = C.pend;
