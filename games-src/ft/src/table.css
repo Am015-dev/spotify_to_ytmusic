@@ -31,6 +31,10 @@ html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filt
 html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
 html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
 html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
+html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}html body #bd #grid .tile.pt-t5 .ms .mp{--ms:calc(var(--pms) * .44)!important}html body #bd #grid .tile.pt-t5 .ms .mg b{margin-left:-6px}
+/* crowded tiles: the ×N badge takes its own room beside its stack (in flow), so it never covers the next tribe's pawn */
+html body #bd #grid .tile[class*=pt-t] .ms .mg b{position:relative!important;right:auto!important;bottom:auto!important;margin-left:calc(var(--pms) * -.1);align-self:flex-end}
+html body #bd #grid .tile[class*=pt-t] .ms{column-gap:3px!important;flex-wrap:nowrap!important;align-content:flex-end!important}   /* one row (its width is measured by ptFit); small pawns sit down on the name plate, clear of the value disc */
 html body #bd #grid .tile .ms .mg b{position:absolute!important;right:-10px!important;bottom:-1px!important;top:auto!important;left:auto!important;min-width:calc(var(--pbf) + 7px);height:calc(var(--pbf) + 6px);box-sizing:border-box;padding:0 3px!important;border-radius:99px;
   background:#2a1608!important;border:1.5px solid #fff3d0!important;color:#fff!important;font:900 var(--pbf)/calc(var(--pbf) + 3px) var(--ff-b,system-ui)!important;font-size:var(--pbf)!important;letter-spacing:0!important;text-align:center;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 html body #bd #grid .tile .ms>.mp.h{margin:0 1px;transform:translateY(-3px)}
@@ -124,7 +128,8 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
-@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
+html body .gx-bar .gxst-q,html body .gxst-q.gxst-qfix{display:none!important}   /* UI-BAR 4: at most 5 bar buttons on every size; Lessons stays in Menu > Learn to play and on the start screen */
+@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}html.skipon body #bd #line{min-height:44px;box-sizing:border-box;align-items:center}}   /* the 44 px Skip sits inside the line, not over the track below */
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
 html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
@@ -132,7 +137,7 @@ html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important
 @keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
 @media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
 /* the claim note: short, fades fast; the first one carries the ring legend on a second line */
-#cnote.two{white-space:pre;font-size:13px}
+#cnote.two{white-space:pre;font-size:13px}@media (min-width:1024px){#cnote,#cnote.two{font-size:16px}}   /* UI-BAR 1: 16 px on wide screens */
 /* turn-order sheet after your bid: one row of small chips */
 html.bidmin:not(.land) body #bd #whead{min-height:0}
 html.bidmin:not(.land) body #bd #acts{padding:4px!important}

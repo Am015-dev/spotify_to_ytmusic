@@ -448,3 +448,17 @@ body.dirshot #t2say::after { content: '\00BB'; display: inline-block; margin-lef
 @media (max-width: 899px) { body.t2 #t2tray, body.t2 #t2tray:empty { display: flex !important; min-height: calc(74px + var(--sab, env(safe-area-inset-bottom, 0px))); box-sizing: border-box; } }
 body.dirshot #t2tray > * { visibility: hidden; }   /* the rival's shots and the glide home: your dice and cards come back when it is your move */
 body.dirshot .t2fly { display: none; }   /* the shot already frames the rival's action: no die flying over the sentence */
+
+/* the turn mat (10 Dec): six step icons in the top bar between Rules and Table view (no board space); the current step on a disc, the next one outlined; tap = its rule page */
+#t2turnw { flex: 0 1 auto; display: flex; justify-content: center; min-width: 0; }
+.t2turn { display: flex; align-items: center; padding: 2px 5px; border-radius: 16px; background: #e9d6a8 linear-gradient(180deg, #f2e3bf, #dcc391); box-shadow: inset 0 0 0 1px #c9a45a, 0 2px 3px rgba(0, 0, 0, .4); cursor: pointer; }
+.t2turn .tt { display: grid; place-items: center; width: 24px; height: 28px; }
+.t2turn .tt i { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; } .t2turn .tt i svg { width: 15px; height: 15px; display: block; }
+.t2turn .ta { width: 3px; height: 2px; background: #8a6326; opacity: .55; }
+.t2turn .tt.past { opacity: .4; }
+.t2turn .tt.now i { width: 27px; height: 27px; background: radial-gradient(circle at 35% 30%, #fff6cc, #f0c040 55%, #9a6a10); box-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 0 8px rgba(255, 215, 106, .9); }
+.t2turn[data-side=g] .tt.now i { background: radial-gradient(circle at 35% 30%, #f0a090, #b0261e 55%, #4a0606); box-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 0 8px rgba(224, 83, 63, .8); }
+.t2turn[data-side=d] .tt.now i { background: radial-gradient(circle at 35% 30%, #a8c0f0, #2f5fc4 55%, #0c2a6b); box-shadow: 0 1px 3px rgba(0, 0, 0, .55), 0 0 8px rgba(80, 130, 230, .8); }
+.t2turn[data-side=g] .tt.now i svg *, .t2turn[data-side=d] .tt.now i svg * { stroke: #fff8e6; }
+.t2turn .tt.nx i { box-shadow: 0 0 0 2px #8a6326; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2top { flex-wrap: wrap !important; } #t2turnw { order: 9; flex: 1 1 100%; margin-top: 6px; } .t2turn .tt { width: 34px; height: 36px; } .t2turn .tt i { width: 28px; height: 28px; } .t2turn .tt.now i { width: 34px; height: 34px; } .t2turn .tt i svg { width: 20px; height: 20px; } .t2turn .ta { width: 8px; } }

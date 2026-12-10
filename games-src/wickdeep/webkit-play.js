@@ -57,12 +57,13 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (ONLY && st.done && !prevDone) { await p.waitForTimeout(1500); await p.evaluate(n => { const rs = document.getElementById('rs'); if (rs) rs.hidden = true; G = null; WDUI.startScenario(n); }, ONLY); await p.waitForTimeout(1500); prevDone = false; continue; }   // --only N: play scenario N again and again
     prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
+    await p.waitForFunction(() => ![...document.querySelectorAll('.gx-drawer')].some(d => { const c = getComputedStyle(d); return c.visibility !== 'hidden' && c.transform !== 'none' && d.getBoundingClientRect().top < innerHeight; }), null, { timeout: 1500 }).catch(() => {});   // a window still sliding in or out: a person waits for it to settle
     let t = await pick();
     if (SENS && t && !t.none && !t.fromRing && !t.busy) { await p.waitForTimeout(600); t = await pick(); }   // a person waits for the highlight before tapping something else
     if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }
     idleSince = Date.now();
     if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
-    if (t.ringCovered) covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer');
+    if (t.ringCovered) { covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer'); if (covered.length <= 12) await p.screenshot({ path: path.join(OUT, 'cov-' + step + '.png') }); }
     if (t.none && t.ringCovered && / \(not visible -?\d+,-?\d+/.test(t.ringCovered)) { await p.evaluate(() => { const r = document.querySelector('.nx-t'), q = r && r.getBoundingClientRect(); if (r && q.height && (q.bottom < 0 || q.top > innerHeight)) r.scrollIntoView({ block: 'center' }); }); }   // a person scrolls to a glowing control off the screen
     noneRun = t.none ? noneRun + 1 : 0; if (noneRun > 60) { stuck.push('step ' + step + ' highlight out of reach for 60 steps: ' + (t.ringCovered || '')); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; }
     if (t.none) {   // the glowing card is outside the hand's visible strip: swipe the hand toward it, as a person would
