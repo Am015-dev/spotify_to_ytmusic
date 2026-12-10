@@ -68,10 +68,11 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
   var svg = document.querySelector('#map svg'); if (!svg) return; var d = svg.querySelector('#tbdefs');
   if (!d) { d = document.createElementNS(SVGNS, 'defs'); d.id = 'tbdefs'; svg.insertBefore(d, svg.firstChild); }
   var h = '<radialGradient id="tbglow"><stop offset="0" stop-color="#ffe58a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb43a" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient>' +
+    '<filter id="lkdrop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2" dy="3" stdDeviation="1.4" flood-color="#140a04" flood-opacity=".6"/></filter>' +   // look.css: figures stand up off the paper
     '<radialGradient id="tbsmoke"><stop offset="0" stop-color="#3a3530" stop-opacity=".75"/><stop offset="1" stop-color="#3a3530" stop-opacity="0"/></radialGradient>';
   Object.keys(FIGS).forEach(function (k) {
     var u = TB.slotUrl('fig-' + k), b = SLOTBOX[k] || [-20, -60, 40, 60];
-    h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .42).toFixed(1) + '" ry="' + (b[2] * .13).toFixed(1) + '" fill="#140a04" opacity=".42"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
+    h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .5).toFixed(1) + '" ry="' + (b[2] * .17).toFixed(1) + '" fill="#140a04" opacity=".55"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
   });
   d.innerHTML = h;
 };
