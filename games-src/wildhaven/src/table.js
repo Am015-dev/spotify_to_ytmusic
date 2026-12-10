@@ -646,7 +646,7 @@ var WHT = (function () {
         var q = function (k) { return root.querySelector('[data-k="' + k + '"]'); };
         var stack = q('coins-' + seat), r = stack && stack.getBoundingClientRect(), bank = (R.deck && R.deck.getBoundingClientRect());
         var boardR = boardOf(seat).getBoundingClientRect(), mark = function (why) { changed.push(why); if (actor == null) actor = seat; };
-        if (s.m[seat] !== b.m[seat]) { mark('money'); ringOn(stack, 'money'); if (s.m[seat] > b.m[seat]) flyCoins(s.m[seat] - b.m[seat], bank && bank.width ? bank : { left: innerWidth / 2 - 5, top: 40, width: 10, height: 10 }, r); else flyCoins(Math.min(4, b.m[seat] - s.m[seat]), r, boardR); }
+        if (s.m[seat] !== b.m[seat]) { mark('money'); ringOn(stack, 'money'); if (s.breaks > b.breaks || seat !== H || WHP.state().ai) { } else if (s.m[seat] > b.m[seat]) flyCoins(s.m[seat] - b.m[seat], bank && bank.width ? bank : { left: innerWidth / 2 - 5, top: 40, width: 10, height: 10 }, r); else flyCoins(Math.min(4, b.m[seat] - s.m[seat]), r, boardR); }
         if (s.ap[seat] !== b.ap[seat]) { mark('appeal'); ringOn(q('mk-appeal-' + seat), 'appeal'); }
         if (s.cons[seat] !== b.cons[seat]) { mark('cons'); ringOn(q('mk-cons-' + seat), 'cons'); }
         if (s.rep[seat] !== b.rep[seat]) { mark('rep'); ringOn(q('rep-' + seat), 'rep'); }
@@ -857,6 +857,7 @@ var WHT = (function () {
     root.classList.toggle('wht-handon', handNeeded);
     root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
     root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-displive', !!(mine && (Object.keys(P.disp).length || deckNow || (t && /^(take|snap|cards)$/.test(t.k))))); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
+    root.classList.toggle('wht-evon', !!$('#wh-event'));   // a story card takes the dock: action cards, coins and hand step aside
     root.setAttribute('data-step', stepNow);
     R.scn.hidden = R.scn.hidden || false;
     // the maps last: they size themselves to their box
