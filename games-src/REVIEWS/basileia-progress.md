@@ -1,0 +1,35 @@
+# Basileia progress (owner goal: chapters losable, random win <= 5%, >= 50/60 chapters on target, camera follows the action,
+# steps easy to follow on an iPhone)
+
+Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar/bench.js (random / lit / competent / expert bots).
+
+## Fixed (7-10 Dec, chapter data, AI and optional chapter-only rules; base rules untouched: rules-test 110/110, RULES-AUDIT 65/65)
+- **Random clicks lose**: random play won 37% of chapter games before; now **2.8%** (27/960, fresh count, 16 games per chapter,
+  10 Dec). Random games now end in a loss before the turn limit about a quarter of the time (24% on the 30-game table).
+- Why random won, and the fix for each:
+  - "Raise the nations": the rival's own attacks pushed the nations to war. Now the steps must be your own envoys, and only in the
+    goal's order (`goal.env`).
+  - Holds won by doing nothing: a garrison must stand in each place at the limit (`goal.gar`).
+  - Rush the relic: a safe walk is needed, corruption at most t (`goal.t`); relic paths are longer.
+  - Clear goals: your army must stand there (`goal.occ`).
+  - Turn-1 take targets now have real garrisons.
+  - Hunting chapters: the rival's Relic-bearer avoids big hunts.
+- AI (same rules and information as the player):
+  - Goal-aware for every new rule.
+  - With an envoy goal on screen, the chapter side's AI sends envoys to the next nation in order. Competent bot +5-8/16 on
+    nations chapters, e.g. c26 and c56 4 -> 9/16 on the same seeds.
+  - The Watch hunts harder while a relic path is open.
+- Chapters 1-5 each introduce one thing: the Relic walk, holding with armies, battles, cards, envoys.
+- `challenge-test.js` (random and lit caps on 12 sampled chapters) is in the gloamwar build gate and passes.
+- Gates on the current tree: build-all --quick 25/25 scenarios, monkey 3 seeds 0 errors / 0 stuck, chapters-test 60/60
+  (the first run right after a build has twice failed one chapter; re-runs pass), cards-test 96/96 + 96/96, camp-test OK.
+
+## Remaining
+- **Chapters on target (random <= 5%, competent 40-70%)**: **26/60** strict on the fresh 16-game count (random 0/16 and competent
+  7-11/16). Earlier round estimates (31-35) pooled the best small samples, and results swing a lot by seed. Goal 50/60 not met.
+  - Competent bot too weak: taint/kill chapters (c13 c25 c31 c41), short take chapters (c10 c22 c28 c57), starter hold c02,
+    plain holds c55 c59, safe c11, c15. These need AI planning (assaults, hunting), not easier data.
+  - Random still wins a little (1-5/16): c04 c51 c06 c13 c19 c41 c54 c05 c14 c18 c20 c22 c29 c45 c58.
+- Lit-follower (always the first lit button) still wins about 26% (was 53%); fixing that needs the simple-play button order (UI).
+- Expert AI is not reliably stronger than competent (2/12 chapters show the 15-point gap).
+- Camera follows the action and iPhone step clarity: owned by the camera/presentation worker. Not touched in this pass (by brief).
