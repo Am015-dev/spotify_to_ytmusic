@@ -10,6 +10,7 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
   const pc = mode === 'pc';
   const b = pc ? await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }) : await pw.webkit.launch();
   const ctx = await b.newContext(pc ? { viewport: { width: 1366, height: 768 } } : { ...pw.devices['iPhone 15'] });
+  if (process.env.MUTE) await ctx.addInitScript(() => { try { localStorage.setItem('ed-opts', JSON.stringify({ fast: false, sound: false, music: false })); } catch (e) {} });   // isolate audio from layout/crash checks
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('pageerror ' + e.message)); p.on('response', r => { if (r.status() >= 400) errs.push('http ' + r.status() + ' ' + r.url().replace(/^.*?\/\/[^/]+/, '')); }); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console ' + m.text().slice(0, 160)); });
   await p.goto(base + (process.env.Q || '')); await p.waitForTimeout(1500);
   const defects = new Map(); const add = (k, v) => { if (!defects.has(k)) defects.set(k, v); };
@@ -45,8 +46,7 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
         bad.push(['overlap', scr + ': ' + name(e1) + ' x ' + name(e2) + ' (' + Math.round(ox) + 'x' + Math.round(oy) + ')']);
       }
       for (const [e, r] of rr) {
-        const inScroll = e.closest('#mapbox, .wb, #pk, .center');
-        const sc = inScroll && (inScroll.scrollHeight > inScroll.clientHeight + 2);
+        let sc = false; for (let q = e.parentElement; q && !sc; q = q.parentElement) sc = /auto|scroll/.test(getComputedStyle(q).overflowY) && q.scrollHeight > q.clientHeight + 2;   // reachable by scrolling
         if (!sc && (r.left < -2 || r.right > W + 2 || r.top < -2 || r.bottom > H + 2)) bad.push(['clipped', scr + ': ' + name(e) + ' at ' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(',')]);
       }
       const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
