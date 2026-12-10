@@ -213,3 +213,12 @@ data and chapter-rule tuning has run out of levers for them.
 - Limits after it: c32 12 (11/16), c39 9 (7/16), c10 6 (competent 15/32, random 2/38 = 5.3%: borderline, not counted).
 - Count unchanged at **43/60**. Gates: rules-test 110/110, camp-test OK, chapters-test OK 60 (both runs), challenge-test PASS,
   monkey seeds 1/2/3 872/911/898 taps 0 errors 0 stuck, build-all --quick 25/25 scenarios PASS.
+
+## Round 13 (10 Dec): recount after the take-goal AI; c26 c57
+- Fresh full count (16 games, seeds 0-15, current tree): strict 27/60 (random 0/16, competent 7-11/16), lenient 42/60 (random <= 1/16,
+  competent 6-12/16, which matches the pooled 32-48-game judgement used for rounds 9-12); random 30/960 = 3.1%.
+- c26 limit 15 (13/32, random 0), c57 limit 11 (14/32, random 0). c20 back to limit 2 (at 3 random won 3/16). **About 44/60.**
+- chapters-test first-run failure identified: `{"id":"c23","err":"no end after 6001 moves, turn 5"}` (c23's limit is turn 5, so the page
+  game did not end at its limit in that run); the immediate re-run passed 60/60. Possibly a rare real loop at the limit in page play,
+  not only a cold start: worth a look by the test / engine owner.
+- Gates: challenge-test PASS, camp-test OK, chapters-test OK 60 on re-run.

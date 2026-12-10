@@ -34,7 +34,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - The greyed-out Sell button did nothing when tapped. It now says why you can't sell yet.
 - Phone: the picked card grew inside the scrolling hand and was cropped. It now grows as a floating copy above the board.
 - Phone: tapping the board outside an open panel (rivals, card zoom, diary) closes it, and that tap does nothing else.
-- PC: an open card panel stops above the bottom bar, so a pending question and its buttons stay in view behind it.
+- PC card menu: the bottom options were cut off (a click on 'Go up a level' missed). The panel is full height again (the
+  earlier 'stop above the bottom bar' change is reverted; a tap outside closes it) and its card is 200 px, so every option shows.
 - PC: a played card flying to the table keeps its hand size and a readable name (was 6-8px for half a second).
 - Discard prompt says "tap or drag" (was "drag").
 - Earlier the same day: PC top bar 5 buttons, Kick and Sell one width, door deck no longer spins away on a boss clip, menu panel

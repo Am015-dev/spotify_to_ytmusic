@@ -180,7 +180,7 @@ html.rd:not(.ph) .gxc-sc-title{font-size:16px!important}
 html.rd .zoom .zgrid>div:not(:has(.card)){background:#f3e5c4;border-radius:10px;padding:8px 12px;color:#2b1a0c}
 html.rd .zoom .zgrid :is(.small,.muted,.when){color:#2b1a0c!important;opacity:1!important}
 html.rd:not(.ph) .zoom .zgrid :is(p,b,.small){font-size:17px!important}
-html.rd:not(.ph) .zoom .zgrid .card{--w:250px!important;width:250px!important}
+html.rd:not(.ph) .zoom .zgrid .card{--w:200px!important;width:200px!important}
 html.rd:not(.ph) .zoom .zgrid .card :is(.cn){font-size:21px!important}
 html.rd:not(.ph) .zoom .zgrid .card :is(.cx,.kind,.gold){font-size:16px!important}
 html.rd:not(.ph) .zoom .zgrid .card .tag{font-size:28px!important}
@@ -297,7 +297,6 @@ html.rd .rd-lift{box-shadow:0 0 0 3px #ffd76a,0 18px 40px rgba(0,0,0,.75)!import
 html.rd #prompt .btn.off{opacity:.6;filter:saturate(.4)}
 .rd-tip{position:fixed;z-index:70;max-width:min(320px,calc(100vw - 16px));padding:8px 12px;border-radius:10px;background:#f3e5c4;color:#2b1a10;border:2px solid #7a5428;box-shadow:0 8px 20px rgba(0,0,0,.5);font:600 15px/1.3 "Alegreya Sans",var(--hand);pointer-events:none}
 html.rd .felt .pile{cursor:pointer}  /* iPhone Safari only sends a click to things that look tappable */
-html.rd:not(.ph) .gx-drawer{bottom:94px!important}  /* PC: a side panel stops above the bottom bar, so its question buttons stay tappable */
 html.rd:not(.ph) .ghost .card{--w:var(--rdhw)!important;width:var(--rdhw)!important}html.rd:not(.ph) .ghost .card .cn{font-size:var(--rdhn)!important}html.rd:not(.ph) .ghost .card :is(.gold,.tag){font-size:var(--rdhb)!important}  /* PC: a played card flying to the table keeps its hand size and readable name */
 html.rd .ghost .card :is(.kind,.cx){display:none!important}
 html.rd.ph .arena .card.stg[style*="--awmin"] .cx{line-height:1.12!important;padding:4px 8px!important}html.rd.ph .arena .card.stg[style*="--awmin"] .cn{line-height:1.05!important;padding-top:2px!important;padding-bottom:2px!important}  /* a squeezed stage card on a short phone: tighter lines, same font sizes */
@@ -313,3 +312,4 @@ html.rd.ph .gxc-head .gxc-htitle br{display:none}
 html.rd.ph .gxc-act small{display:none!important}  /* the flavour line did not fit the 38 px banner the map is laid out for */
 html.rd.ph .gxc-act b{position:static!important;transform:none!important;font-size:16px!important;line-height:38px!important}
 html.rd .gxc-lab{font-size:15px!important}html.rd .gxc-node.locked .gxc-lab{opacity:.85!important}html.rd:not(.ph) .gxc-act b{font-size:15px!important}  /* story map: chapter labels readable, locked ones less faded */
+html.rd #dkCard .opts .btn{padding-left:22px!important;padding-right:16px!important}  /* card menu options: text clear of the painted button edge */
