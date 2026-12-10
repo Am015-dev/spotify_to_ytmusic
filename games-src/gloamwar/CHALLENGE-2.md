@@ -129,3 +129,12 @@ c01 16/30 0, c32 13/30 0, c33 15/30 0, c36 14/30 1, c37 14/30 0, c52 15/30 0, c3
 not kept: c05 c11 (+5/+7: competent 4-5/12), c10 (+5: random 4/12), c21 c23 c60 (hold paths stay under band), c22 c08 (random 2-3/12).
 None of the 12 challenge-test chapters changed. Gates on this tree: chapters-test OK 60, monkey seeds 1/2/3: 942/938/1000 taps,
 0 errors, 0 stuck (45 s limit), camp-test OK, rules-test 110/110.
+
+## Round 4 (10 Dec, 03:40 UTC): count re-measured, c43 limit 4
+Fresh full count (all 60 chapters, competent + random, 12 games each), pooled with the 30-game table for unchanged chapters and with every
+run of the changed ones: 27/60 strict, plus c29 (23/40, random 2/40), c38 (19/40 at limit 8), c52 (29/58) once their extra runs are
+pooled, and c43 at limit 4 (7/16, random 0): **31/60** meet random <= 5% and competent 40-70%; c58 is borderline (34/58, random 3/58 =
+5.2%). Tried and not kept: c21 garrison 2 (+0/+1/+2 turns: 6/16 each, still under band), c60 garrison 2 (1/16), c23 +2 (3/16),
+c30 +2 (random 2/16), c59 +2 (random 1/16). Gates on this tree: challenge-test PASS (12 chapters), rules-test 110/110,
+cards-test 96/96 + 96/96, camp-test OK, chapters-test OK 60 (one run under full CPU load showed 2 failures; the re-run alone passed),
+monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloamwar 25/25 scenarios PASS (nothing deployed).
