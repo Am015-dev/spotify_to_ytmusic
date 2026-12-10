@@ -7578,7 +7578,7 @@ function dockSelect() {
     // compact hand (2 rows, no sideways scroll): tap selects and shows the card enlarged in the strip
     tray.className = 'hand2';
     var dc = UI.det && f.hand.indexOf(UI.det) >= 0 ? UI.det : (picked.length ? picked[picked.length - 1] : f.hand[0]), cc = D.CARD[dc], dv = document.createElement('div');
-    dv.className = 'cdet'; dv.innerHTML = '<b>' + esc(cc.n) + ' · ' + cc.i + '</b><span><i>Top</i> ' + esc(halfWords(cc.top)) + '</span><span><i>Bottom</i> ' + esc(halfWords(cc.bot)) + '</span><span class="cnt">Played ' + f.disc.length + ' · Lost ' + f.lost.length + '</span>';
+    dv.className = 'cdet'; if (!cc) dv.innerHTML = '<span class="cnt">No cards in hand · Played ' + f.disc.length + ' · Lost ' + f.lost.length + '</span>'; else dv.innerHTML = '<b>' + esc(cc.n) + ' · ' + cc.i + '</b><span><i>Top</i> ' + esc(halfWords(cc.top)) + '</span><span><i>Bottom</i> ' + esc(halfWords(cc.bot)) + '</span><span class="cnt">Played ' + f.disc.length + ' · Lost ' + f.lost.length + '</span>';
     var hr = document.createElement('div'); hr.className = 'hrow'; if (tabs) hr.appendChild(tabs); hr.appendChild(dv); tray.appendChild(hr);
   } else if (tabs) tray.appendChild(tabs);
   f.hand.forEach(function (c) {
