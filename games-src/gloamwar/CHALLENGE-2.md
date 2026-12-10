@@ -178,3 +178,12 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
 - **Fresh count, 16 games per chapter (seeds 0-15): 26/60 strict (random 0/16, competent 7-11/16); random 27/960 = 2.8%.**
   The round 3-7 counts (31-35) pooled each change's best small sample; per-seed swings are large (c26: 9/16 on seeds 300-315,
   3/16 on seeds 0-15). Future rounds should judge on 30+ games per chapter.
+
+## Round 9 (10 Dec): 39/60
+- 32-game pools (seeds 0-31) on the near misses moved c05 c14 c18 c29 c44 c58 into the count. New limits: c20 3, c33 13, c37 14, c53 16,
+  c60 13. c06 needs 5 envoy steps (competent 23/48, random 2/48); c56 hold-path garrison 2 (20/48, random 0).
+  **39/60 on target** (changed chapters judged on 32-48 games).
+- Hunting chapters (c13 c31 c41): no knob separates skill from luck. Player hunt bonus 0-2 and rival caution 0.35-0.6 move the
+  competent bot and random together (e.g. c41 at caution 0.6: 7/12 vs 7/12). Needs a goal redesign.
+- c02: more defenders plus garrison 3 gave competent 16/32 and random 0/32, but failed camp-test ("holding to the limit wins" needs
+  the starting position to satisfy the hold); with one more defender to satisfy it, random held 8/32. Restored the previous setup.
