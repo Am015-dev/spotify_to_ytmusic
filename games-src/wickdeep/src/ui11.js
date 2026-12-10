@@ -43,7 +43,8 @@
     var r = roomBox(); if (!r || sizing) return;
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
-    var minDock = Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
+    var minDock = innerHeight < 640 && q('#tray.hand3') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
+      : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
