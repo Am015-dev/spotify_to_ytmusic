@@ -375,7 +375,9 @@ html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html
 /* slim status strip: name, score, coins, camels; full cards are in the Players window */
 html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
 html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(min-content,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+/* phone chips: the name never shrinks to "Y…"; the djinn end-points chip lives in the Players drawer instead (no room for four counters) */
+html:not(.land) body #bd .sch .sn{min-width:min-content;overflow:visible;text-overflow:clip}html:not(.land) body #bd .sch .dje{display:none!important}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
 html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 .dtx{display:none}
