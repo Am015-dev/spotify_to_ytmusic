@@ -6804,6 +6804,8 @@ function go(m){if(m&&m.act==='f3plan'){UI.chz=null;return f3Plan(m.o)}UI.chz=nul
   const r=performMove(m,s);if(G&&!G.move)UI.moveSnap=G.step==='move'?UI.moveSnap:null;
   if(!r.success&&mine){toast('You cannot do that now.');console.error(r.error)}}
 function toast(t){const el=$('#line');if(!el)return;el.textContent=t;clearTimeout(UI.tt);UI.tt=setTimeout(()=>{if(G)renderLine()},1800)}
+// iOS WebKit fires no click on plain divs (tiles, seats) unless an ancestor below document has a click listener: without this, every tile tap is dead on iPhone.
+document.documentElement.addEventListener('click',()=>{});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tile],[data-seat],input[type=checkbox]');if(!b)return;const d=b.dataset;
   if(d.chz!=null){const c=UI.chz;if(c&&c.opts[+d.chz])go(c.opts[+d.chz].m);return}
   if(UI.chz&&!b.closest('#chz')){UI.chz=null;render();return}   // R25: while a chooser is open everything else is dimmed; a tap there just closes the chooser

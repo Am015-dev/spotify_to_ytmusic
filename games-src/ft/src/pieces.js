@@ -18,7 +18,9 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
   // a crowded tile draws its pawns smaller rather than spilling out of the box
-  for(const e of g.querySelectorAll('.tile .ms')){e.parentNode.classList.remove('pt-t1','pt-t2');if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2){e.parentNode.classList.add('pt-t1');if(e.scrollHeight>e.clientHeight+2)e.parentNode.classList.add('pt-t2')}}}
+  // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
+  const LV=['pt-t1','pt-t2','pt-t3','pt-t4'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
+  for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
 // ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
 function ptPawn(c,big){return `<i class="mp${big?' lg':''}" data-c="${c}"></i>`}
