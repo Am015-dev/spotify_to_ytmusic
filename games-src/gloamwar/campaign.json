@@ -2308,12 +2308,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 4,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Hydrea by the end of turn 4.",
+    "text": "Take Hydrea by the end of turn 6.",
     "k": "take",
     "rids": [
      "brightwater"
@@ -9380,12 +9380,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 13,
+    "lim": 12,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "take",
     "rids": [
      "corvel"
@@ -11146,12 +11146,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 7,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 7: rush the relic (Walk the Relic 6 steps with corruption at most 8); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 6 steps with corruption at most 8); hold the walls (Take Thanatra); raise the nations (Bring Thrakan Horse, then Anatol Plains to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "gallowmere"

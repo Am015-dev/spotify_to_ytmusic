@@ -45,8 +45,11 @@
   aside, the card is compact); a story card always lands in the dock at once (it could stay a pop-up over the board: the blind tester
   tapped the cards behind it for 7,000 taps); the teaching hint stops pointing at another empty pen when the animals cost more than
   you have (Sponsors to take money).
-- Gates: blind tester Chromium 3/3 PASS (75-126 taps) + WebKit PASS, shot-check PC + phone PASS, diet-audit PASS, scenarios 30/31
-  (menu font check = bare local build; wh-jeasy failed once in a parallel run, passed 3 times alone and in the next full run).
+- Late in the wake: WebKit diet-audit found a dead tap in the opening 8-card fan (a selected card grew over its neighbour): cards keep
+  their stack order, a selected card only lifts. wh-jeasy failed intermittently (two long card names overlapping in the 8-card fan):
+  the phone fan now gets its full width, the opening hand uses narrower cards, dimmed cards stay opaque: 5 full scenario runs in a
+  row 30/31 (menu font check = bare local build only).
+- Gates: blind tester Chromium 3/3 + WebKit PASS, shot-check PC + phone PASS, diet-audit phone + WebKit PASS, oracle PASS.
 
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
