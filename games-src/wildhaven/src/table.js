@@ -23,7 +23,7 @@ var WHT = (function () {
     var H = WHP.seat(), t = top(G), p = G.pl[H], w = el('div', 'wh-sheet');
     w.appendChild(el('p', 'wh-tvturn', (G.over ? 'Game over' : t && t.seat !== H ? who(G, t.seat) + "'s turn" : 'Your turn') + ' · Round ' + (Math.floor(G.turn / G.n) + 1) + (G.brkMax ? ' · Closing time track ' + G.brk + ' of ' + G.brkMax : '')));
     if (G.scn && window.WH_SCEN) { try { var gl = WH_SCEN.goal(G, G.scn.id); if (gl) { var gt = gl.text || (WH_SCEN.chap(G.scn.id) || { goal: {} }).goal.text || ''; w.appendChild(el('h3', '', 'Your goal')); w.appendChild(el('p', '', gt + ' (' + gl.progressText + ')')); } } catch (e) { } }
-    w.appendChild(el('p', 'wh-tvnums', 'Money ' + p.money + ' · Appeal ' + p.appeal + ' · Conservation ' + p.cons + ' · Reputation ' + p.rep + ' · X-tokens ' + p.x + ' · Helpers free ' + p.wFree + ' of ' + p.wTotal));
+    // (the numbers are listed once, with their icons, below: no duplicate text line)
     if (window.WHR) { w.appendChild(WHR.tracks(G, H, false)); w.appendChild(el('h3', '', 'Your hand (' + p.hand.length + ')')); var hh = el('div', 'wh-tvhand'); p.hand.forEach(function (c) { var b = el('button', 'wh-tvc', nm(c)); b.type = 'button'; b.setAttribute('data-zoom', c); hh.appendChild(b); }); w.appendChild(hh);
       for (var s2 = 0; s2 < G.n; s2++) if (s2 !== H) { w.appendChild(el('h3', '', who(G, s2) + "'s zoo")); w.appendChild(el('p', '', 'Money ' + G.pl[s2].money + ' · Appeal ' + G.pl[s2].appeal + ' · Conservation ' + G.pl[s2].cons + ' · Cards in hand ' + G.pl[s2].hand.length)); var om = el('div', 'wh-oppmap'); om.appendChild(WHR.map(G, s2, {})); w.appendChild(om); }
       w.appendChild(el('h3', '', 'Display')); w.appendChild(WHR.disp(G, {})); }
@@ -288,7 +288,7 @@ var WHT = (function () {
   // ------------------------------------------------------------------ physical mapping of the plan's buttons (tokens on the table)
   var TOK = [], DECK = null;
   var SKIPALT = /^(Advisor|Skip to my turn|Back$)/;
-  function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') : s; }
+  function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return (w.length > 4 ? w.slice(0, 4).join(' ') : s).replace(/\s*[:;,.\-]+$/, ''); }   // never ends on a stray colon
   function trayFill(G, P, mine) {
     TOK = []; DECK = null;
     var tr = R.tray, ev0 = $('#wh-event'); if (ev0 && ev0.parentNode === tr) tr.removeChild(ev0);   // keep the story card alive across re-renders
@@ -425,7 +425,7 @@ var WHT = (function () {
       if (s1 > s0 * 1.08) rot = true;
     }
     if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
-      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 206 : 252) - 60;
+      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 210 : 252) - 60;
       var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
       rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
     }
@@ -662,9 +662,9 @@ var WHT = (function () {
           if (!said && newC.length && s.hand[seat].length > b.hand[seat].length) said = who(G, seat) + (seat === H ? ' took ' : ' took ') + (newC.length === 1 ? 'a new card' : numw(newC.length) + ' new cards'); }
         if (s.slots[seat] !== b.slots[seat]) { mark('slots'); fresh = true; s.actSeat = seat; s.act = p.slots[0]; var ac = q('act-' + seat + '-' + p.slots[0]); ringOn(ac, 'slots'); }
         if (s.spons[seat] !== b.spons[seat]) mark('sponsor');
-        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + ' took ' + numw(s.m[seat] - b.m[seat]) + ' coins';
+        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + (WHP.state().ai && seat === H ? ' got ' : ' took ') + numw(s.m[seat] - b.m[seat]) + ' coins';   // money that arrives on the rival's turn (income) is 'got', not 'took'
         if (!said && s.cons[seat] > b.cons[seat]) said = who(G, seat) + ' gained conservation points';
-        if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained reputation';
+        if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained some reputation';
       });
       if (s.disp !== b.disp) { changed.push('display'); G.disp.forEach(function (id, i) { if ((b.disp.split(',')[i] || '') !== (id || '')) ringOn(R.disp.querySelector('[data-disp="' + i + '"]'), 'display'); }); }
       if (s.brk !== b.brk) { changed.push('break'); ringOn(root.querySelector('[data-k="brkmk"]'), 'break'); }

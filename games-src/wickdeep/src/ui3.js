@@ -122,7 +122,7 @@ function showBrief(id) {
   CAMP.party.forEach(function (h, i) {
     var opts = C.goalsFor(seed + i * 5), row = el('div', 'goalpick');
     row.appendChild(el('div', 'chip', esc(D.HERO[h.cls].n))); row.lastChild.style.width = '100%';
-    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text, UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }); row.appendChild(b); });
+    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text, UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); x.disabled = false; }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.disabled = true; }); if (UI.goals[i] === gid) b.disabled = true; row.appendChild(b); });
     gp.appendChild(row);
   });
   gp.appendChild(el('p', '', '<small style="color:var(--dim)">Finish a goal and win: 1 check. 3 checks = a perk.</small>'));

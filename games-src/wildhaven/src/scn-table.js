@@ -45,8 +45,8 @@
   GXS.add({ id: pre('coins'), name: 'Table view: your money', ask: 'Does Table view show your money?', ls: LS, when: when,
     setup: function () { var G = base(5, true); G.pl[0].money = 23; go(G); },
     checks: [{ kind: 'play', name: 'Table view icon opens the status window with money = engine', snap: function () { return {}; }, steps: [{ sel: '#whtview', after: 300 }],
-      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-tvnums'); },
-      verify: function () { var m = /Money (\d+)/.exec((document.querySelector('.gx-drawer.on .wh-tvnums') || {}).textContent || ''); return (m && +m[1] === P0().money) || 'money ' + (m && m[1]); } }] });
+      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-s-money .wh-sv'); },
+      verify: function () { var v = (document.querySelector('.gx-drawer.on .wh-s-money .wh-sv') || {}).textContent; return +v === P0().money || 'money ' + v; } }] });
   GXS.add({ id: pre('track'), name: 'Track: appeal marker on the board edge', ask: 'Is your marker on the right space?', ls: LS, when: when,
     setup: function () { var G = base(5, true); G.pl[0].appeal = 12; go(G); },
     checks: [{ kind: 'fn', name: 'marker on space 12 with its number', fn: function () { var m = document.querySelector('#wht .wht-boardwrap [data-k="mk-appeal-0"]'), cs = document.querySelectorAll('#wht .wht-boardwrap .wht-st-appeal .wht-stc'); if (!m || !cs.length) return 'no track'; var c = cs[12].getBoundingClientRect(), r = m.getBoundingClientRect(); return (m.textContent === '12' && Math.abs((c.left + c.width / 2) - (r.left + r.width / 2)) < 4) || 'marker ' + m.textContent + ' at ' + Math.round(r.left) + ' space 12 at ' + Math.round(c.left); } }] });

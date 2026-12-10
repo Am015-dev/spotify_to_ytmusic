@@ -5018,7 +5018,7 @@ window.WD_MAP={'node-boss': 'data:image/webp;base64,UklGRoolAABXRUJQVlA4WAoAAAAQ
 // hold-out tuning: these survive scenarios also get end-of-round reinforcements (engine reinforce())
 (function (g) { var D = g.WDD; [5, 15, 18].forEach(function (id) { if (D.SCEN && D.SCEN[id]) D.SCEN[id].goal.reinf = 1; }); var T = { 5: [6, 'Hold the foundry for 6 rounds'], 7: [4, 'Keep Old Hobb alive for 4 rounds'], 18: [10, 'Hold the steps for 10 rounds'] }; Object.keys(T).forEach(function (id) { if (D.SCEN && D.SCEN[id]) { D.SCEN[id].goal.n = T[id][0]; D.SCEN[id].goal.text = T[id][1]; } }); if (D.SCEN && D.SCEN[18]) D.SCEN[18].goal.reinf = 2; })(typeof window !== 'undefined' ? window : globalThis);
 // per-scenario level tuning so the helper bot wins 35-85% everywhere (gauntlet.js): + harder, - easier
-(function (g) { var D = g.WDD, A = { 1: -1, 5: -1, 7: -2, 8: -1, 9: 1, 18: 2, 19: 2 }; Object.keys(A).forEach(function (id) { if (D.SCEN && D.SCEN[id]) D.SCEN[id].ladj = A[id]; }); })(typeof window !== 'undefined' ? window : globalThis);
+(function (g) { var D = g.WDD, A = { 1: -1, 4: -1, 5: -1, 7: -2, 8: -1, 9: 1, 18: 2, 19: 2 }; Object.keys(A).forEach(function (id) { if (D.SCEN && D.SCEN[id]) D.SCEN[id].ladj = A[id]; }); })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script>
@@ -7514,7 +7514,7 @@ function renderDock0() {
     case 'srest2': {
       var vm = E.validMoves(G);
       setPrompt('Lose this card?', [{ t: 'OK', cls: 'go', fn: function () { doMove({ t: 'srest' }); } }].concat(vm.some(function (m) { return m.t === 'srest-redo'; }) ? [{ t: 'Swap (−1 HP)', fn: function () { doMove({ t: 'srest-redo' }); } }] : []));
-      tray.appendChild(cardEl(A.pick, { lost: true })); return;
+      var pc = cardEl(A.pick, { lost: true }); pc.disabled = true; pc.setAttribute('aria-label', 'Card you would lose: ' + D.CARD[A.pick].n); tray.appendChild(pc); return;   // shown, not tapped: use OK or Swap
     }
     case 'block': {
       if (UI.b2A !== A) { UI.b2A = A; UI.b2 = null; }
@@ -7923,7 +7923,7 @@ function showBrief(id) {
   CAMP.party.forEach(function (h, i) {
     var opts = C.goalsFor(seed + i * 5), row = el('div', 'goalpick');
     row.appendChild(el('div', 'chip', esc(D.HERO[h.cls].n))); row.lastChild.style.width = '100%';
-    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text, UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); }); row.appendChild(b); });
+    opts.forEach(function (gid) { var b = btn(D.GOAL_BY[gid].text, UI.goals[i] === gid ? 'on' : '', function () { UI.goals[i] = gid; row.querySelectorAll('.btn').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }); row.appendChild(b); });
     gp.appendChild(row);
   });
   gp.appendChild(el('p', '', '<small style="color:var(--dim)">Finish a goal and win: 1 check. 3 checks = a perk.</small>'));
@@ -8020,7 +8020,7 @@ function showHero(i) {
   var L = C.lvl(h), next = D.XP_LEVEL[L] || null;
   s.appendChild(el('div', 'panel', '<p>' + esc(H.blurb) + '</p><p>HP ' + H.hp[L - 1] + ' · ' + H.hand + ' cards · ' + h.gold + ' gold · XP ' + h.xp + (next ? ' / ' + next : '') + ' · checks ' + h.checks + '</p>'));
   if (C.cardPending(h)) {
-    var p = el('div', 'panel'); p.appendChild(el('h3', '', 'Level up: take a new card'));
+    var p = el('div', 'panel lvlup'); p.appendChild(el('h3', '', 'Level up: take a new card'));
     var g = el('div', 'cardgrid');
     C.levelChoices(h).forEach(function (c) { var e = cardEl(c); e.addEventListener('click', function () { var out = C.pickCard(h, c); C.save(CAMP); toast(D.CARD[c].n + ' in, ' + (out ? D.CARD[out].n + ' out' : '')); showHero(i); }); g.appendChild(e); });
     p.appendChild(g); s.appendChild(p);
@@ -8344,6 +8344,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
     // overlays first
     if (!$('start').hidden) return { el: q('#playbtn0'), say: '' };
     if (!$('rs').hidden) return { el: q('#rsnext'), say: '' };
+    if (!$('camp').hidden && q('#camp .lvlup .cd')) return { el: q('#camp .lvlup .cd'), say: 'Level up: tap a new card for your hand.' };   // a pending level-up blocks the next scenario: point at it, not at Map
     if (!$('camp').hidden) return { el: q('#enterbtn') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], say: '' };
     var gx = [].slice.call(document.querySelectorAll('.gxst-ib[aria-label="Close"]')).filter(function (b) { return b.offsetParent !== null; })[0];
     if (gx) return { el: gx, say: 'Close the lesson to go back.' };
@@ -8399,6 +8400,10 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
+    // the glowing hand card scrolled out of the hand: point at the arrow on its side (or scroll there when no arrow is shown)
+    var fanEl = n.el && n.el.closest && n.el.closest('.fan');
+    if (fanEl) { var fr = fanEl.getBoundingClientRect(), cr = n.el.getBoundingClientRect(), side = cr.right <= fr.left + 4 ? 'l' : cr.left >= fr.right - 4 ? 'r' : null;
+      if (side) { var arr = q('#tray .harr.' + side); if (arr && arr.getClientRects().length && getComputedStyle(arr).display !== 'none' && getComputedStyle(arr).visibility !== 'hidden') n = { el: arr, say: 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': tap the arrow.' }; else n.say = 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': swipe the hand to find it.'; } }
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
@@ -8945,7 +8950,8 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
     var r = roomBox(); if (!r || sizing) return;
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
-    var minDock = Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
+    var minDock = innerHeight < 640 && q('#tray.hand3') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
+      : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
@@ -9423,21 +9429,18 @@ var WD_GI = {"angel-wings":"M92.438 28.97C75.263 47.722 60.826 69.69 49.593 94L1
   };
   if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
 })();
-// WebKit can leave a drawer's slide-in transition at its start (window "open" but off-screen): if an opened drawer is not on screen
-// 450 ms later, snap it into place without the transition.
+// WebKit can leave a drawer's slide-in transition at its start (window "open" but off-screen). Whatever opens a drawer (icon button,
+// GX.show, toggle), if it is marked open but not on screen 450 ms later, it snaps into place without the transition.
 (function () {
-  if (!window.GX || !GX.show) return;
-  var _show = GX.show.bind(GX);
-  GX.show = function (id) {
-    var r = _show(id);
-    setTimeout(function () {
-      var d = document.getElementById(id); if (!d || !d.classList.contains('on')) return;
-      var q = d.getBoundingClientRect(); if (q.top < innerHeight - 40 && q.bottom > 40) return;
-      d.style.transition = 'none'; d.style.transform = 'none'; void d.offsetHeight;
-      setTimeout(function () { d.style.transition = ''; d.style.transform = ''; }, 50);
-    }, 450);
-    return r;
-  };
+  function check(d) {
+    if (!d.classList.contains('on')) return;
+    var q = d.getBoundingClientRect(); if (q.top < innerHeight - 40 && q.bottom > 40) return;
+    d.style.transition = 'none'; d.style.transform = 'none'; void d.offsetHeight;
+    setTimeout(function () { d.style.transition = ''; d.style.transform = ''; }, 50);
+  }
+  var mo = new MutationObserver(function (list) { list.forEach(function (m) { var d = m.target; if (d.classList && d.classList.contains('gx-drawer') && d.classList.contains('on')) setTimeout(function () { check(d); }, 450); }); });
+  function watch() { [].forEach.call(document.querySelectorAll('.gx-drawer'), function (d) { if (!d._wdw) { d._wdw = 1; mo.observe(d, { attributes: true, attributeFilter: ['class'] }); } }); }
+  watch(); setInterval(watch, 2000);   // drawers created later (lessons, references) are watched too
 })();
 // ui18: the full rulebook in the Rules window, one collapsible chapter per RULES-TRUTH section (same ids as truth-test.js).
 // Basic rules first in each chapter; advanced ones are marked. Data comes from build.py (window.WD_RULEBOOK).

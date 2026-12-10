@@ -20,7 +20,16 @@
 - Found by the final gates and fixed: on iPhone Safari a story card was pushed below the screen by the new coin row (blind tester stuck); a story card now takes the dock. Coins no longer fly during the rival's turn or at closing time (two animation groups at once).
 - Final gates on the last build: WebKit + Chromium blind tester PASS, diet-audit PASS, oracle PASS (500 states), comp-check phone PASS (44.1 px cells, 62% board) and WebKit PASS, shot-check PASS (6 rival turns).
 
+## Wake 10 Dec 09:22 UTC
+- Runs: 3 WebKit iPhone 15 + 3 Chromium PC full games, all finished, 0 alignment / 0 containment issues every turn.
+- Fixed: turn sentence teaches strength ("Your turn: pick a card, slot 5 is strongest"); the X-token button says what it is for;
+  animal medallions bigger and brighter; when a row has lit cards the others fade back; no stray colon on buttons; long animal names
+  fit; WebKit: the coin stack sat ON the X-token button (fixed; the alignment audit now fails on overlapping bottom-row pieces);
+  PC: coins and X-token share the right column's last row (stack was cut off); scenario start/end cards in the table palette.
+- Later in the wake: journey map act title on a readable plate (WebKit cut it); 'You got five coins' for income on the rival's turn; 'gained some reputation' (no padded 'this turn'); Table view lists numbers once, one name for helpers; short phones reserve 210 px for the dock (the market row moved the board 2 px); during the rival's turn on phone only its card row shows.
+- Gates: scenarios 30/31 (menu font check = bare local build), oracle, diet-audit phone + PC, rules-text, logic 348/348, fair-test, comp-check Chromium (402x874, inset iPhone, 375x667, 393x659, PC) + WebKit, shot-check Chromium + WebKit, blind tester WebKit PASS.
+
 ## Remaining
-- Clarity for new players (review 8): money / X-token / slot strength not explained on the table; choice rows read like rule text.
+- Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
 - Babies / visitors / income as physical objects not done.

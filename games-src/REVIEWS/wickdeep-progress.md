@@ -26,6 +26,9 @@ Fixed:
   the hand never scrolls by itself after a pick.
 - Proof the hints are as strong as the bot (Chromium, same page): clicking only the highlight wins scenario 1 5/8, the bot 5/8; scenario 4 6/6.
 
+- Every scenario 1-5 has now been both won and lost on WebKit (scenario 2 lost 3x on the last run); random taps lost scenario 1.
+- Re-tapping the chosen secret goal or Zoom out at full view no longer looks like a dead button (they show as pressed / disabled).
+
 ## 8-9 Dec 2026
 - Rules fidelity audit: RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), truth-test.js now
   basic 195/195, overall 312/320; see games-src/wickdeep/FIDELITY.md.
@@ -35,6 +38,5 @@ Fixed:
   action row fits.
 
 ## Remaining
-- Scenario 2 lose path on WebKit (running now); all other scenarios 1-5 have been both won and lost on WebKit.
 - Random taps: WebKit random run did not win scenario 2 in 3000 taps; engine fuzz random bot 3.2%.
 - Teaching: casual testers follow the taps but do not understand initiative numbers, modifier cards and card loss (teaching ladder not built).

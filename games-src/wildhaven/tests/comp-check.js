@@ -48,6 +48,7 @@ const ALIGN = (M) => {
     add('action cards', q('#wht .wht-dock .wht-acts')[0], true);
     add('hand', q('#wht .wht-dock .wht-hand')[0], true);
     const bot = q('#wht .wht-dock > .wht-tray, #wht .wht-dock > .wht-hpile, #wht .wht-dock > .wht-purse').map(R); if (bot.length) add('bottom row', uni(bot), false, true);
+    for (let i = 0; i < bot.length; i++) for (let j = i + 1; j < bot.length; j++) { const x = bot[i], y = bot[j]; if (x.l < y.r - 1 && y.l < x.r - 1 && x.t < y.b - 1 && y.t < x.b - 1) out.v.push('bottom row pieces overlap each other'); }   // WebKit 10 Dec: the coin stack sat on the X-token
     rows.sort((x, y) => x.t - y.t);
     rows.forEach(r => {
       if (r.full && !(near(r.l, M) && near(r.r, innerWidth - M))) out.v.push(`${r.name}: edges ${r.l.toFixed(1)}..${r.r.toFixed(1)}, grid margins ${M}..${innerWidth - M}`);
