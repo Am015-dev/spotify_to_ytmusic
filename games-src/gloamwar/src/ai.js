@@ -65,7 +65,9 @@ function goalProg(G) {
 function goalProg1(G, g) {
   var sc = G.scn, me = sc.side, o = other(me);
   switch (g.k) {
-    case 'take': case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8 + (g.gar && g.k === 'hold' ? Math.min(g.gar, CAMPX.gar(G, r, me)) * 3 : 0); }, 0);
+    case 'take': if (g.k === 'take') { var mass = g.rids.reduce(function (a, r) { if (controller(G, r) === me) return a; return a + adj(r).reduce(function (b, x) { return Math.max(b, armyAt(G, x, me) ? strengthOf(G.A[x]) : 0); }, 0) * 0.6; }, 0); return mass + g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8; }, 0); }
+    /* falls through */
+    case 'hold': return g.rids.reduce(function (a, r) { var c = controller(G, r) === me ? 1 : 0, d = strengthOf(armyAt(G, r, me) ? G.A[r] : null) - strengthOf(armyAt(G, r, o) ? G.A[r] : null); return a + c * 14 + Math.max(-6, Math.min(6, d)) * 0.8 + (g.gar && g.k === 'hold' ? Math.min(g.gar, CAMPX.gar(G, r, me)) * 3 : 0); }, 0);
     case 'clear': return -strengthOf(armyAt(G, g.rid, o) ? G.A[g.rid] : null) * 3 + (g.occ && armyAt(G, g.rid, me) ? 10 : 0);
     case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0) + (g.env ? Math.min(g.env, sc.env || 0) * 9 : 0);
     case 'walk': return ((sc.walk || 0) + (G.F.moved || 0)) * 6 - G.F.taint * (g.t ? 3 : 1.5) - (g.t && G.F.taint > g.t ? 30 : 0);
@@ -76,6 +78,12 @@ function goalProg1(G, g) {
     case 'kill': return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
   }
   return 0;
+}
+// the towns a take goal (or take path) on screen names, for the chapter's own side only
+function takeRids(G, s) {
+  var sc = G.scn; if (!sc || s !== sc.side) return [];
+  var gs = sc.paths ? sc.paths.filter(function (p) { return !p.shut; }).map(function (p) { return p.goal; }) : [sc.goal];
+  return gs.reduce(function (a, g) { return g.k === 'take' ? a.concat(g.rids.filter(function (r) { return controller(G, r) !== s; })) : a; }, []);
 }
 function goalVal(G, s) {
   if (!G.scn || !G.scn.goal) return 0;
@@ -222,7 +230,7 @@ function pendChoice(G, s, ms, L) {
       var tgt = nz.filter(function (m) { return m.t === 'nz' && armyAt(G, m.to, 'G') && !armyAt(G, m.from, 'G') && (G.A[m.to].pt || {})[2] === undefined; });
       return tgt[0] || done;
     case 'amove': case 'recruit': return evalMoves(G, s, ms, L);
-    case 'attack': var at = ms.filter(function (m) { return m.t === 'atk'; }).map(function (m) { var o = battleOdds(G, s, d.from, m.to); return { m: m, v: o.r * 3 + settleVal(m.to) }; }); return pickBest(at, L, G) || ms[0];
+    case 'attack': var tg = takeRids(G, s); var at = ms.filter(function (m) { return m.t === 'atk'; }).map(function (m) { var o = battleOdds(G, s, d.from, m.to); return { m: m, v: o.r * 3 + settleVal(m.to) + (tg.indexOf(m.to) >= 0 ? 6 : 0) }; }); return pickBest(at, L, G) || ms[0];
     case 'battle': return battleChoice(G, s, ms, L);
     case 'effect': return effectChoice(G, s, ms, L);
   }
