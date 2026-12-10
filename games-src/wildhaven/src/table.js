@@ -312,7 +312,7 @@ var WHT = (function () {
     if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'turn' && WHP.ui().act) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
       addTok(k === 'keep' ? 'Keep' : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
     }
-    P.alt.forEach(function (a) { if (SKIPALT.test(a.label)) return; addTok(/^Choose my own/.test(a.label) ? 'Choose my own' : a.label, a.fn); });
+    P.alt.forEach(function (a) { if (SKIPALT.test(a.label)) return; var b = addTok(/^Choose my own/.test(a.label) ? 'Choose my own' : a.label, a.fn); if (b && /X-token instead/.test(a.label)) { b.classList.add('wht-xtok'); b.appendChild(el('small', '', 'later: +1 strength to a card')); } });   // what an X-token is for, printed on the token
   }
 
   // ------------------------------------------------------------------ the regions
@@ -561,7 +561,7 @@ var WHT = (function () {
     if ($('#wh-event')) return 'Story card: pick one of the two options';
     if (k === 'keep') return P.kept && P.kept.length ? 'Tap Keep to start with these cards' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
-      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick an action card to play'; }
+      if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick a card, slot 5 is strongest'; }
       if (G.turn < 2 * G.n && !(window.WHL && WHL.cur && WHL.cur())) return 'Pick a card: bigger number, stronger action';
       var a = suggest(G, P), an = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; })[0];
       if (a === 'animals') return fit('Pick Animals: an empty pen is waiting');
