@@ -340,3 +340,4 @@ html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip)>.mon{flex:0 0 150px!impo
 html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg{--w:150px!important;width:150px!important;margin:0!important;height:auto!important;min-height:0!important}
 html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg .cx{display:none!important}
 html.rd.ph .arena .row.mons:has(.gchip) .gchip{max-width:100%;white-space:normal}
+html.rd:not(.ph) .arena .bfstage .bfdoor.small{width:auto!important;height:clamp(140px,calc(100cqh - 64px),420px)!important;aspect-ratio:250/345!important}  /* rival door + its caption fit on the table */
