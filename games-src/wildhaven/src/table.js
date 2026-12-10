@@ -132,7 +132,7 @@ var WHT = (function () {
     var cs = getComputedStyle(insetProbe); return innerHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
   }
   function short() { return narrow() && usableH() < 800; }
-  function frameDims(ph) { return ph && short() ? { m: 6, mb: 14 } : FRAME; }
+  function frameDims(ph) { return ph && short() ? { m: 4, mb: 12 } : FRAME; }
   function frame(svg, fm) {
     var vb = svg.getAttribute('viewBox').split(' ').map(Number), x = vb[0], y = vb[1], w = vb[2], h = vb[3], m = fm.m, mb = fm.mb;
     var X = x - m, Y = y - m, Wd = w + 2 * m, Hd = h + m + mb, cx = X + Wd / 2;
@@ -425,7 +425,7 @@ var WHT = (function () {
       if (s1 > s0 * 1.08) rot = true;
     }
     if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
-      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 200 : 252) - 60;
+      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 206 : 252) - 60;
       var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
       rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
     }
