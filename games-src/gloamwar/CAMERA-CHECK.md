@@ -92,3 +92,27 @@ it finished on its own). Layout, flat board, framing, sentences and beats render
 die crossing the sentence) is fixed.
 
 Deploy: `build-all.py --deploy gloamwar` was refused again by a permission check in this session; everything is committed and pushed, not live.
+
+## Round 3 (10 Dec, camera worker): open gates closed, turn mat, WebKit iPhone runs
+Fixes:
+- **(b) "rival move outside a shot" was the test, not the game**: `cam-probe` cleared the Watch result scene by playing a move
+  itself (for the rival). It now taps the scene away like a person (`SIMPLE.act('cont')`) and re-checks the turn before playing.
+- **(c) camera moved in a decision**: when the tray grew, the board snapped back to an anchor saved before the last shot.
+  Now the anchor is re-taken when your decision opens, and it is kept in screen position (not relative to the view's top edge).
+- **Turn mat** (owner's mission: every step obvious on an iPhone): the six steps of a turn as icons in the top bar between Rules and
+  Table view (no board space). The current step sits on a disc in the acting side's colour, the next one is outlined, and one tap opens
+  that step's rule page. Icons only, so the indicator diet holds (one sentence, <= 8 touchables at the table edge).
+- **A lit place at the edge or off view** (seen in WebKit: the target of the lifted die half off the left edge): after your tap the
+  board slides (same zoom) just enough to bring it into the central 70%, once per place; the decision window starts again after it.
+- Wording: "You lose none, Night Court loses one" (was "You lose no").
+- Tools: `cam-probe` WK=1 runs the real iPhone engine (WebKit, iPhone 15 profile), samples frames in the page, reports the result and
+  any rival turn that only says "X is acting"; `webkit-play` takes SEED, counts a window opening as a change, keeps its record after a
+  page crash or a slow screenshot.
+
+| Check | Result |
+|---|---|
+| `camera-check.js 20 4` (Chromium, 654 shots, 498 decision windows) | **PASS (a)-(f)**: 0 off frame, 0 overlap, 0 rival moves outside shots, 0 camera moves in decisions, sentences OK, rival turn avg 3.5-4.8 s / worst 13.9 s, <= 6 shots |
+| after the nudge, `camera-check.js 10 2` | (a)-(d) PASS; one c06 PC real-speed turn 18.7 s while a WebKit run shared the CPU (re-run below) |
+| `diet-audit` / `onegame-test` | **24/24 PASS** / **ALL PASS** |
+| WebKit iPhone 15, `cam-probe` WK=1, chapters c01-c05 x seeds 7/21/33, real speed, to the end | 15/15 runs: **(a) 0 off frame, (b) 0 overlap / 0 rival moves outside shots, (c) 0 camera moves in decisions, (d) 0 bad / hidden sentences, <= 6 shots per rival turn**, 0 page errors. 2 runs ended by a WebKit page crash; one passed on re-run, c05/21 crashed once more, then played to a win in a third run |
+| WebKit timing | not a fair measure here: headless WebKit on this machine samples at ~450 ms while other runs share the CPU; the timing gates (e)(f) stay measured in Chromium |
