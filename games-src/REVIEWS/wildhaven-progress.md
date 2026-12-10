@@ -95,6 +95,7 @@
 - Every round: run-play 0 alignment / 0 containment, shot-check + comp-check pass both engines, scenarios 32/35 (the 3 are title/menu/board
   visual snapshots with no approved local baseline, not behaviour). video-check PC: 0 contain/jump/wander/overlap; 2 groups at once
   (action-row slide + walker) once, in the other motion worker's area.
+- Rounds 6, 7, 8 (1613/1717, 1823/1931, 2039/2143): zero defects -> mission finished, see wildhaven-final.md.
 
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.

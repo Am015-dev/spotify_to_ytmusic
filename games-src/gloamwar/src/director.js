@@ -207,7 +207,7 @@ DIR.stage = function (m, byAI, auto) {
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
-    var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + T2.num(myLoss) + ', ' + T2.rival() + ' loses ' + T2.num(foeLoss)), 'The battle round is over');
+    var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     if (byAI && (DIR.nShots || 0) >= 5) { DIR.nShots++; DIR.push({ kind: 'battle', side: side, cap: c2 === 'The battle round is over' ? DIR.w10('Battle at ' + nm) : DIR.w10('Battle at ' + nm + ': ' + c2.replace(/^You/, 'you'), c2), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, endRound: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves }); return true; }
     if (byAI) DIR.nShots = (DIR.nShots || 0) + 2;
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });

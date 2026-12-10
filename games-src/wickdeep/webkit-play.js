@@ -19,12 +19,12 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   p.on('console', m => { if (m.type() === 'error' && !/AudioContext|autoplay|ResizeObserver/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
   await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500); if (process.env.DIV) await p.evaluate(DIVJS);
-  const FROM = +arg('--from', 0);
-  if (FROM > 1) {   // a saved campaign with every scenario before FROM won (tutorial seen), then a fresh load: the player continues from the map
+  const ONLY = +arg('--only', 0), FROM = ONLY || +arg('--from', 0);
+  if (FROM > 1 || ONLY) {   // a saved campaign with every scenario before FROM won (tutorial seen), then a fresh load: the player continues from the map
     await p.evaluate(n => { localStorage.setItem('wickdeep-intro-v1', '1'); localStorage.setItem('wickdeep-rooms-v1', '1');
       const c = WDC.newCamp(['warden', 'ringer'], 0); for (let id = 1; id < n; id++) { c.done[id] = true; (WDD.SCEN[id].unlock || []).forEach(u => { if (c.unlocked.indexOf(u) < 0) c.unlocked.push(u); }); }
       c.party.forEach(h => { h.xp = 30 * (n - 1); h.gold = 40; }); WDC.save(c); }, FROM);
-    await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500); if (process.env.DIV) await p.evaluate(DIVJS);
+    await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500); if (process.env.DIV) await p.evaluate(DIVJS); if (ONLY) { await p.evaluate(n => { G = null; WDUI.startScenario(n); }, ONLY); await p.waitForTimeout(1500); }
   }
   // signature of everything a tap may change
   const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; const tw = document.querySelector('[data-wkt]'); return JSON.stringify([[...document.querySelectorAll('#camp [aria-pressed="true"]')].map(e => e.textContent).join(','), [...document.querySelectorAll('#tray .fan')].map(f => Math.round(f.scrollLeft)).join(','), tw ? tw.className + '|' + tw.getAttribute('aria-pressed') + '|' + tw.getAttribute('aria-selected') : '', u.ttab, window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
@@ -40,7 +40,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const raw = [...document.querySelectorAll('.nx-t')]; if (!r3 && raw.length && !ring.length && !(window.UI && UI.busy)) { const e0 = raw[0], q0 = e0.getBoundingClientRect(), s0 = getComputedStyle(e0); return { none: 1, ringCovered: (e0.getAttribute('aria-label') || e0.className).slice(0, 30) + ' (not visible ' + [q0.left, q0.top, q0.right, q0.bottom].map(Math.round).join(',') + ' vh ' + innerHeight + ' ' + s0.visibility + ' ' + s0.display + ' op ' + s0.opacity + ' dis ' + !!e0.disabled + ' sc ' + (() => { const o = []; for (let x = e0.parentElement; x; x = x.parentElement) if (x.scrollTop) o.push((x.id || x.tagName) + ':' + x.scrollTop + '/' + x.scrollHeight + '/' + x.clientHeight + '/' + getComputedStyle(x).overflowY); return o.join(' ') + ' win ' + scrollY; })() + ')' }; }
     let cand = r3 ? [] : ring.filter(onTop); const fromRing = cand.length > 0;
     if (!r3 && ring.length && !cand.length && ring[0].closest('.fan')) return { none: 1, ringCovered };   // follow the highlight: swipe to it rather than tap something else
-    if (r3) { cand = [...document.querySelectorAll('#hot .hot,button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !/gx-ibtn|^zin$|^zout$/.test((e.className || '') + ' ' + e.id)); }   // --random: any visible control, the highlight ignored
+    if (r3) { cand = [...document.querySelectorAll('#hot .hot,button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !/gx-ibtn|^zin$|^zout$/.test((e.className || '') + ' ' + e.id) && !(e.closest('.gx-drawer') && !/gx-x/.test(e.className || '')) && !/^(Goal|Hint|Lessons|Help)/i.test(((e.getAttribute('aria-label') || e.textContent || '') + '').trim())); }   // --random: any visible control, the highlight ignored
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !(r2 && /gx-ibtn|^zin$|^zout$|^hintbtn$/.test((e.className || '') + ' ' + e.id)) && !(r2 && /Zoom|Hint|Table|Monsters|Log|How to play|Glossary/.test(e.getAttribute('aria-label') || '')));
@@ -54,6 +54,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
     if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS || RAND) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
+    if (ONLY && st.done && !prevDone) { await p.waitForTimeout(1500); await p.evaluate(n => { const rs = document.getElementById('rs'); if (rs) rs.hidden = true; G = null; WDUI.startScenario(n); }, ONLY); await p.waitForTimeout(1500); prevDone = false; continue; }   // --only N: play scenario N again and again
     prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
     await p.waitForFunction(() => ![...document.querySelectorAll('.gx-drawer')].some(d => { const c = getComputedStyle(d); return c.visibility !== 'hidden' && c.transform !== 'none' && d.getBoundingClientRect().top < innerHeight; }), null, { timeout: 1500 }).catch(() => {});   // a window still sliding in or out: a person waits for it to settle

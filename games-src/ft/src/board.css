@@ -510,7 +510,7 @@ html .tile.owned .tv{top:23px!important;right:3px!important}
 .orow{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .orow .dcard{flex:1 1 90px;min-height:44px}
 .orow .omy{flex:0 0 auto;justify-content:center;background:#2a1a40;min-height:44px;padding:0 10px}
-.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}
+.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}@media (min-width:1024px){.orow .odj em{font-size:14px}}
 .orow .odj.used{filter:saturate(.45) brightness(.8)}
 html.land .orow{flex-direction:column}html.land .orow .dcard{flex:0 0 auto}
 #dinspect{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;padding:14px 56px 12px 16px;background:#fff6dc;color:#2e1a0a;border:3px solid #8a5a1e;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(30,15,5,.5);font:600 15px/1.35 var(--ff-b,system-ui)}
