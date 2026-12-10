@@ -72,7 +72,7 @@ function goalProg1(G, g) {
     case 'war': return (g.nats || [g.nat]).reduce(function (a, n) { return a + (3 - G.pol[n].s) * 7 + (G.pol[n].a ? 2 : 0); }, 0) + (g.env ? Math.min(g.env, sc.env || 0) * 9 : 0);
     case 'walk': return ((sc.walk || 0) + (G.F.moved || 0)) * 6 - G.F.taint * (g.t ? 3 : 1.5) - (g.t && G.F.taint > g.t ? 30 : 0);
     case 'road': return Math.max(0, G.F.road + 1) * 7 - Math.max(0, gateDist(G.F.loc) - G.F.prog) * 3 - G.F.taint * 1.5;
-    case 'safe': return -G.F.taint * 4 - (G.F.hid ? 0 : 2);
+    case 'safe': return -G.F.taint * 4 - (G.F.hid ? 0 : 2) + (g.w ? Math.min(g.w, CAMPX.walked(G)) * 5 : 0);   // a safe walk (goal.w): the steps count too
     case 'taint': return G.F.taint * 5 + (G.F.hid ? 0 : 2);
     case 'vp': return vpOf(G, me) * 8;
     case 'kill': return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
