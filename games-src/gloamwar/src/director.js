@@ -209,14 +209,15 @@ DIR.setCap = function (c) { DIR.cap = c || ''; T2.say = DIR.cap || T2.caption();
 // ---------------------------------------------------------------- staging a move as shots
 DIR.stage = function (m, byAI, auto) {
   var side = byAI ? sideToAct(G) : T2.me(), p = DIR.preview(m, side);
-  if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); DIR.nShots = 0; DIR.merged = []; }
+  if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); DIR.nShots = 0; DIR.merged = []; DIR.lastBattle = null; }
   if (!p) return false;
   var carry = DIR.carry; DIR.carry = null;
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
-    if (byAI && (DIR.nShots || 0) >= 5) { DIR.nShots++; DIR.push({ kind: 'battle', side: side, cap: c2 === 'The battle round is over' ? DIR.w10('Battle at ' + nm) : DIR.w10('Battle at ' + nm + ': ' + c2.replace(/^You/, 'you'), c2), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, endRound: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves }); return true; }
+    var again = byAI && DIR.lastBattle === to; if (byAI) DIR.lastBattle = to;   // the same battle again in this rival turn: one quick shot
+    if (byAI && ((DIR.nShots || 0) >= 5 || again)) { DIR.nShots++; DIR.push({ kind: 'battle', side: side, cap: c2 === 'The battle round is over' ? DIR.w10('Battle at ' + nm) : DIR.w10('Battle at ' + nm + ': ' + c2.replace(/^You/, 'you'), c2), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, endRound: true, fast: again, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves }); return true; }
     if (byAI) DIR.nShots = (DIR.nShots || 0) + 2;
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
     DIR.push({ kind: 'result', side: side, cap: c2, rids: [to], dur: 0, hold: 720 });
@@ -248,9 +249,10 @@ DIR.stage = function (m, byAI, auto) {
 DIR.beats = function (s) {
   var el = function () { return document.getElementById('t2bt'); }, set = function (k) { DIR.bstage = k; var e = el(); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
   DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } set(1); T2.sfx('rattle');
-  DIR.wait(800, function () { set(2); T2.sfx('rattle');
-    DIR.wait(800, function () { set(3); T2.sfx('clack');
-      DIR.wait(800, function () {
+  var bt = s.fast ? 380 : 800;
+  DIR.wait(bt, function () { set(2); T2.sfx('rattle');
+    DIR.wait(bt, function () { set(3); T2.sfx('clack');
+      DIR.wait(bt, function () {
         var lossA = s.B.takenA || 0, lossD = s.B.takenD || 0, ds = s.as === 'D' ? 'G' : 'D', pa = s.from && (TB.tpos('tok-' + s.from + '-' + s.as) || tokPos(s.from)), pd = TB.tpos('tok-' + s.to + '-' + ds) || tokPos(s.to);
         DIR.bprev = null; s.acted = true; DIR.doMove(s); set(4);
         try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
