@@ -29,11 +29,16 @@
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
     var top = topRes() + 4, bot = dockOver() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
-    CAM.z = Math.max(12, Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h));
+    var fitZ = Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h), minZ = BW < 700 ? 22 : 12;   // phones: figures never shrink below a readable size
+    CAM.z = Math.max(minZ, fitZ);
     CAM.x = (r.x0 + r.x1) / 2;
     var yc = top + ah / 2;   // screen y of the room centre
     CAM.y = (r.y0 + r.y1) / 2 + 0.15 - (yc - BH / 2) / CAM.z;
     var sb = WD_ROOMBOX(); CAM.y += ((sb.t + sb.b) / 2 - yc) / CAM.z;   // toScreen has its own offsets: centre on the measured box
+    if (fitZ < minZ) {   // the open rooms do not fit at that size: centre on the heroes (pan or zoom out to see the rest)
+      var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }); if (hs.length) { var cx = 0, cy = 0; hs.forEach(function (f) { var w = hexWorld(f.pos); cx += w.x; cy += w.y; }); CAM.x = cx / hs.length; CAM.y += cy / hs.length - (r.y0 + r.y1) / 2; }
+      if (typeof clampCam === 'function') clampCam();
+    }
   };
   // phone: size the dock so the board is just tall enough for the room at full width
   var sizing = false;

@@ -32,6 +32,12 @@ Fixed:
 - First-time tips (once per device, tap to close): the drawn modifier card now explains itself the first time it appears, and the Rest
   button explains resting the first time it is offered (the old dock lesson panel stays off on purpose; lessons are their own scenarios).
 
+- Casual iPhone (WebKit) review #3: "understood: no" (follows the glow, cannot explain the rules back). Fixed from it: the phone hand arrow
+  scrolls the hand (it was a picture that let taps fall onto a card); first-time tips close on tap and never cover the highlighted control;
+  the coach says when a half has nothing to hit but must be played; the damage hint names the HP change; the drawn modifier card leaves the
+  board after 2.5 s; the top bar keeps the menu on screen with two elements charged; every figure shows its HP at any zoom; monster numbers
+  bigger; phones never zoom the board below a readable size (they centre on the heroes instead).
+
 ## 8-9 Dec 2026
 - Rules fidelity audit: RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), truth-test.js now
   basic 195/195, overall 312/320; see games-src/wickdeep/FIDELITY.md.
@@ -41,5 +47,6 @@ Fixed:
   action row fits.
 
 ## Remaining
-- Random taps: WebKit random run did not win scenario 2 in 3000 taps; engine fuzz random bot 3.2%.
-- Teaching: casual testers follow the taps but do not understand initiative numbers, modifier cards and card loss (teaching ladder not built).
+- Random taps on WebKit: lost scenario 1 and scenario 4, never won scenario 2 in 4500 taps (0 dead, 0 stuck); engine fuzz random bot 3.2%.
+- Teaching: three casual testers followed the taps but could not explain initiative, card halves, lost vs played; the teaching ladder
+  (scenarios 1-5 with fewer pieces, one concept per scenario) is the real fix and is not built. Monster standee numbers are unexplained.
