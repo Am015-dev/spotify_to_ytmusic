@@ -94,7 +94,7 @@ body.fast .card, body.fast .bar i { transition: none; }
 .btn:disabled { opacity: .45; }
 .panel { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
 .h1 { font-family: var(--fh); font-weight: 800; letter-spacing: .04em; }
-.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; overflow-y: auto; }
+.center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; padding: 16px; overflow-y: auto; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
 .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
 .seg button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; background: #22180f; font-size: 15px; font-weight: 700; }
@@ -264,7 +264,7 @@ body.fast .card, body.fast .bar i { transition: none; }
   #field { align-items: center; padding-top: 14px; }
 }
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 720px) { #hero .pic, .foe .pic { max-height: 21vh; } .sts { min-height: 0; }
-  #field:has(.sts .st) #hero .pic, #field:has(.sts .st) .foe .pic { max-height: 17vh; } }   /* status chips under a portrait: shrink the art so the column never runs into the dock */
+  #field.hasst #hero .pic, #field.hasst .foe .pic { max-height: 15vh; } }   /* status chips under a portrait: shrink the art so the column never runs into the dock */
 
 /* look2 title: full-bleed scene, hero panel, one lit button */
 #title .tbg { position: absolute; inset: 0; background: #120d0a url(media/dk-title-phone.webp) center top/cover no-repeat; }
@@ -309,4 +309,11 @@ body.fast .card, body.fast .bar i { transition: none; }
 .node.boss.pinned { z-index: 5; } .node.boss.pinned .lb { left: auto; right: 0; transform: none; }
 
 @media (max-width: 499px) { #top { gap: 6px; padding: 0 8px; } }   /* phone: 3 stats + 3 icons fit one strip */
-@media (max-width: 700px) and (orientation: portrait) and (max-height: 600px) { #hero .pic, .foe .pic, #field:has(.sts .st) #hero .pic, #field:has(.sts .st) .foe .pic { max-height: 11vh; } #field { padding-top: 4px; } }   /* 375x553: the fighters shrink so intents stay under the top bar */
+@media (max-width: 700px) and (orientation: portrait) and (max-height: 600px) { #hero .pic, .foe .pic, #field.hasst #hero .pic, #field.hasst .foe .pic { max-height: 11vh; } #field { padding-top: 4px; } }   /* 375x553: the fighters shrink so intents stay under the top bar */
+#field > #belt { flex-direction: column; left: 2px; top: 4px; } #field > #belt .pot:not(.full) { display: none; }   /* phone fight: potions stack on the left edge, the hero portrait stays tappable */
+@media (max-width: 699px) {   /* phone, 2+ foes: statuses become icon+number tokens (tap one to read it), long names wrap instead of colliding */
+  #foes.multi .sn, .foe.many .sn { display: none; }
+  #foes.multi .st { padding: 1px 3px; gap: 1px; } #foes.multi .sts { gap: 1px; } #foes.multi .foe { padding: 2px 1px; } #foes.multi .st svg { width: 11px; height: 11px; } #foes.multi .intent { padding: 0 4px; gap: 1px; max-width: 100%; } #foes.multi .intent svg { width: 16px; height: 16px; }
+  #foes.multi .foe .nm { overflow-wrap: anywhere; line-height: 1.1; }
+}
+@media (max-width: 359px) { .gem { width: 50px; height: 50px; } .pile { width: 48px; } .endb { width: 54px; } .drow #prompt { font-size: 13px; padding: 2px 4px; } }

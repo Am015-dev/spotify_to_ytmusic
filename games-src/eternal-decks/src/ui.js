@@ -321,8 +321,8 @@
     topBar();
     var wide = innerWidth >= 1000, narrow = innerWidth < 700;   // phone: the Gone pile folds into Discard so the prompt keeps its width
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="center"><div id="field"><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
-      '<div id="foes">' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
+      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
+      '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
       '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
       (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
@@ -344,13 +344,13 @@
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
-  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '">' + stIcon(k) + esc(s.n) + ' ' + st[k] + '</span>'; }).join(''); }
+  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
     var ih = '';
     if (it) { var k = it.kinds; ih = '<div class="intent' + (it.a ? ' atk' : '') + '" title="' + esc(it.n) + '">' + (it.a ? IC.atk + '<span>' + it.a + (it.x > 1 ? 'x' + it.x : '') + '</span>' : '') + (k.indexOf('blk') >= 0 ? IC.blk + (it.a ? '' : '<span>' + it.b + '</span>') : '') + (k.indexOf('buf') >= 0 ? IC.buf : '') + (k.indexOf('dbf') >= 0 ? IC.dbf : '') + '</div>'; }
     else ih = '<div class="intent" style="visibility:hidden"></div>';
-    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
+    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + (Object.keys(e.st || {}).filter(function (k) { return e.st[k]; }).length > 2 ? ' many' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
   }
   function needsT() { var R = U.R; return U.sel != null && R.c.hand[U.sel] && ED.needsTarget(R.c.hand[U.sel]); }
   // place hand cards in a fan; mark playable/selected; targets glow; preview numbers
@@ -362,7 +362,7 @@
     var per = portrait ? (n <= 6 ? 3 : Math.ceil(n / 2)) : Math.max(n, 1), rows = portrait && n > 3 ? 2 : 1;
     var big = wide && innerWidth >= 1600 && innerHeight >= 900, maxW = big ? 200 : wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
     var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
-    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
+    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
     hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
     var anyPlay = false, pend = C.pend;
@@ -587,7 +587,7 @@
       cand.push({ k: sd[0], x: sd[0] === 'right' ? r.right + 12 : r.left - w2 - 12, y: Math.max(8, Math.min(H - h2 - 8, r.top + r.height / 2 - h2 / 2)), ok: h2 < H - 16, mw: w, bw: w2, bh: h2 });
     });
     var CHOICE = '.card.playable, .card.pickable, .node.can, .foe.tgt, #hero.tgt, .chip.glow, .glow, .btn.pri, [data-o], [data-b], #r-skip, #pk-skip';
-    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && !e.contains(target) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
+    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && (!e.contains(target) || e.matches(CHOICE)) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
     var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw) - Math.max(t.l, c.x) > 4 && Math.min(t.b, c.y + chh) - Math.max(t.t, c.y) > 4) n += t.w; }); return n; };
     var best = null; cand.forEach(function (c, i) { if (!c.ok) return; c.cv = cover(c); c.n = c.cv * 10 + i; if (!best || c.n < best.n) best = c; });
     if (!best) best = { k: r.right + bw + 16 < W ? 'right' : 'left', x: r.right + bw + 16 < W ? r.right + 12 : Math.max(8, r.left - bw - 12), y: cy, cv: 100 };
