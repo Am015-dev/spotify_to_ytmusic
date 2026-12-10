@@ -237,6 +237,7 @@ R('Special','Rummaging Rod: take any card from the discard piles.','const a=inst
 R('Special','Uninvited Guest can only be played during a fight, with a monster from your hand.','const g=give(0,"uninvited");give(0,"toads");return E(false,validMoves(0).some(m=>m.card===g))');
 R('Special','Sticky Paste: a hero who gets away must roll again.','P(0).lvl=1;fightNow(0,"hatmuncher");give(1,"paste");rig(6);act({act:"run"},0);return E("glue",G.q&&G.q.kind)');
 R('Special','Porter can be played at any time, even in a fight.','fightNow(0,"imp");const p=give(0,"porter");act({act:"play",card:p},0);return E(p,P(0).hire)');
+R('Turn','Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer.','P(0).lvl=5;P(1).lvl=2;P(2).lvl=2;P(3).lvl=4;for(let i=0;i<8;i++)give(0,["toads","imp","stompy","swash","l1","l2","l3","l4"][i]);G.phase="post";act({act:"end"},0);act({act:"give",card:P(0).hand[0],tgt:1},0);const t=[...new Set(validMoves(0).map(m=>m.tgt))];act({act:"give",card:P(0).hand[0],tgt:2},0);const t2=[...new Set(validMoves(0).map(m=>m.tgt))].sort();return ALL(E([2],t),E([1,2],t2))');
 
 // ============================ harness ============================
 function run(){
