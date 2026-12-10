@@ -4,7 +4,7 @@
 Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar/bench.js (random / lit / competent / expert bots).
 
 ## Fixed (7-10 Dec, chapter data, AI and optional chapter-only rules; base rules untouched: rules-test 110/110, RULES-AUDIT 65/65)
-- **Random clicks lose**: random play won 37% of chapter games before; now **2.8%** (27/960, fresh count, 16 games per chapter,
+- **Random clicks lose**: random play won 37% of chapter games before; now **2.8%** (50/1800 on the 30-game table; earlier 27/960, fresh count, 16 games per chapter,
   10 Dec). Random games now end in a loss before the turn limit about a quarter of the time (24% on the 30-game table).
 - Why random won, and the fix for each:
   - "Raise the nations": the rival's own attacks pushed the nations to war. Now the steps must be your own envoys, and only in the
@@ -26,8 +26,7 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
   (the first run right after a build has twice failed one chapter; re-runs pass), cards-test 96/96 + 96/96, camp-test OK.
 
 ## Remaining
-- **Chapters on target (random <= 5%, competent 40-70%)**: **about 44/60** (10 Dec, round 13; fresh 16-game count: 27 strict, 42 with one random win allowed; c10 borderline; changed chapters judged on 32-48 games,
-  the rest on the fresh 16-game count). Goal 50/60 not met.
+- **Chapters on target (random <= 5%, competent 40-70%)**: **about 37/60** on single 30-game samples (10 Dec, round 16: 32/60 on the full 30-game table, then 5 limit fixes checked on 30 fresh games). Earlier counts of 39-44 pooled the best samples and were too high. Goal 50/60 not met.
   - Competent bot too weak, and random as good as competent: the hunting chapters (c13 c25 c31 c41). Corruption there comes
     from the rival walking, not from the hunter's skill; easing the rival's caution helps random as much as the bot. These need
     a goal redesign, e.g. count only corruption from hunts the player's own riders and dice cause.
