@@ -7,7 +7,10 @@
     ['Light', /Light/, 'An element. A card that makes Light leaves it strong for this round and next; other cards can use it up for a bonus.'],
     ['Hit back', /Hit back/, 'Any foe that attacks this figure from next to it takes this much damage.'],
     ['Shield', /Shield/, 'Lowers the damage of every attack on this figure by this much, until the round ends.'],
-    ['lost / played', /lost/, 'Played cards come back when you rest. A card marked lost is gone for the rest of the scenario.']
+    ['lost / played', /lost/, 'Played cards come back when you rest. A card marked lost is gone for the rest of the scenario.'],
+    // anchored anywhere on the screen (5th field 'doc'), shown once the first time the thing appears
+    ['Modifier card', null, 'Every attack flips one card from its 20-card deck: +0, +1, -1, +2, -2, x2 or MISS. It changes the damage, so no hit is certain.', '#modc:not([hidden])', 'doc'],
+    ['Rest', null, 'Instead of 2 cards you may rest: lose 1 played card and get the others back into your hand. Rest when your hand runs low.', '#lrbtn', 'doc']
   ];
   window.WD_GLOSSARY = KW;
   var seen = {}; try { seen = JSON.parse(localStorage.getItem('wd-kw-seen') || '{}'); } catch (e) { }
@@ -26,17 +29,19 @@
   }
   function scan() {
     if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST)) return;
+    if (G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) return;   // never over a decision prompt
     var tray = $('tray'); if (!tray || !tray.offsetParent) return;
     for (var i = 0; i < KW.length; i++) {
       var k = KW[i]; if (seen[k[0]]) continue;
       var hit = null;
-      if (k[3]) hit = tray.querySelector(k[3]);
+      if (k[3]) { hit = (k[4] === 'doc' ? document : tray).querySelector(k[3]); if (hit && !hit.getClientRects().length) hit = null; }
       else [].some.call(tray.querySelectorAll('.cd.wc .aw, .cd.wc .tg, .cd.wc .am'), function (e) { var r = e.getBoundingClientRect(); if (k[1].test(e.textContent) && r.right > 0 && r.left < innerWidth) { hit = e; return true; } });
       if (!hit) continue;
       seen[k[0]] = 1; try { localStorage.setItem('wd-kw-seen', JSON.stringify(seen)); } catch (e) { }
       show(k, hit); return;
     }
   }
+  setInterval(function () { if (window.G && document.querySelector('#modc:not([hidden])')) scan(); }, 700);   // the modifier card shows mid-animation
   var _rd = renderDock; renderDock = function () { _rd(); if (G && G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
   document.addEventListener('pointerdown', function (e) { if (tip && !tip.contains(e.target)) close(); }, true);
   // Glossary at the top of the Rules window (the drawer is built at boot, before this file runs)
