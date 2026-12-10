@@ -10666,12 +10666,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 13,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "oakthrone",
