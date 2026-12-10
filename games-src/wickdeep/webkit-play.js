@@ -37,6 +37,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const ring = [...document.querySelectorAll('.nx-t')].filter(vis), hitOf = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t ? (t.id || String(t.className).slice(0, 24)) : 'none'; };
     const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' + [...document.querySelectorAll('.gx-drawer.on')].map(d => { const q = d.getBoundingClientRect(), c = getComputedStyle(d); return ' open ' + d.id + ' ' + Math.round(q.x) + ',' + Math.round(q.y) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height) + ' op ' + c.opacity + ' z ' + c.zIndex + ' tf ' + c.transform + ' vis ' + c.visibility; }).join('') : null;
     let cand = r3 ? [] : ring.filter(onTop);
+    if (!r3 && ring.length && !cand.length && ring[0].closest('.fan')) return { none: 1, ringCovered };   // follow the highlight: swipe to it rather than tap something else
     if (r3) { cand = [...document.querySelectorAll('#hot .hot,button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !/gx-ibtn|^zin$|^zout$/.test((e.className || '') + ' ' + e.id)); }   // --random: any visible control, the highlight ignored
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
@@ -58,7 +59,9 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     idleSince = Date.now();
     if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
     if (t.ringCovered) covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer');
-    if (t.none) { await p.waitForTimeout(300); continue; }
+    if (t.none) {   // the glowing card is outside the hand's visible strip: swipe the hand toward it, as a person would
+      await p.evaluate(() => { const r = document.querySelector('.nx-t'), f = r && r.closest('.fan'); if (!f) return; const fr = f.getBoundingClientRect(), cr = r.getBoundingClientRect(); f.scrollLeft += cr.left < fr.left ? cr.left - fr.left - 40 : cr.right - fr.right + 40; });
+      await p.waitForTimeout(300); continue; }
     const before = await sig();
     const L = p.locator('[data-wkt="1"]').first();
     try { await L.tap({ timeout: 1500 }); } catch (e) {   // pulsing buttons never count as "stable": a person still taps them, so tap again without the stability wait
