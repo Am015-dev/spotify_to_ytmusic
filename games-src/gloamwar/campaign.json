@@ -1293,7 +1293,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 2 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 3 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -1513,7 +1513,7 @@
         "thistledown",
         "kettlecross"
        ],
-       "gar": 2
+       "gar": 3
       }
      },
      {
@@ -6533,12 +6533,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Bring the Relic onto the Furnace Road by the end of turn 16.",
+    "text": "Bring the Relic onto the Furnace Road by the end of turn 6.",
     "k": "road",
     "n": 0
    },
@@ -13595,12 +13595,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 12,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "ashfields"
