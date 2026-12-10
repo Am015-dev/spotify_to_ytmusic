@@ -59,7 +59,7 @@ t('SET-10', () => E.EL.every(e => G0().el[e] === 0));
 t('SET-11', () => { const g = C.goalsFor(5); return g.length === 2 && g[0] !== g[1]; });
 t('SET-12', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h.gold = 999; C.buy(c, h, 'i01'); const two = D.ITEM.find(i => i.slot === 'head' && i.id !== 'i01'); return C.canBuy(c, h, two.id) !== ''; });
 defer('SET-14', 'no scenario or event in our campaign starts heroes damaged or cursed');
-t('SET-13', () => { const G = E.newScenario(1, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return G.L === 3; });
+t('SET-13', () => { const G = E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return G.L === 3; });
 t('SET-15', () => { const nums = new Set(); for (let s = 1; s < 12; s++) { const G = revealAll(E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { seed: s })); G.figs.filter(f => f.kind === 'mon').forEach(f => nums.add(f.num)); } return nums.size >= 4; });
 na('SET-16', 'standee counts are a physical limit; scenario data never asks for more than 10 of a type');
 
@@ -281,7 +281,7 @@ t('MON-10', () => { const G = G0(), e = mon(G, 'rat', hx(6, 4), true), n = mon(G
 t('MON-11', () => { const G = G0(), m = mon(G, 'ogre', hx(6, 4)); const ev0 = G.log.length; monTurn(G, 'ogre', 's1, R1'); const e = G.log.slice(ev0).filter(x => x.id === m.id).map(x => x.e); return e.indexOf('shield') < e.indexOf('retal'); });
 t('MON-12', () => { const G = G0(), m = mon(G, 'ogre', hx(6, 4)); m.hp = 2; monTurn(G, 'ogre', 'h2'); return m.hp === 4; });
 t('MON-13', () => { const G = G0(), f = hero(G), m = mon(G, 'mother', hx(5, 4)); monTurn(G, 'mother', 'sum:rat'); const s = G.figs.find(x => x.summoned); return s && E.nb(m.pos).includes(s.pos) && E.nb(m.pos).filter(k => G.hex[k] && !E.figAt(G, k)).every(k => E.rdist(G, k, f.pos) >= E.rdist(G, s.pos, f.pos)); });
-t('MON-14', () => { const G = revealAll(E.newScenario(1, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {})); const m = G.figs.find(x => x.kind === 'mon'); return m.max === D.monStats(m.type, 3, m.elite).hp; });
+t('MON-14', () => { const G = revealAll(E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {})); const m = G.figs.find(x => x.kind === 'mon'); return m.max === D.monStats(m.type, 3, m.elite).hp; });
 t('MON-15', () => { const G = G0(), f = hero(G), m = mon(G, 'ogre', hx(6, 4)); const d0 = E.rdist(G, m.pos, f.pos); monTurn(G, 'ogre', 'm+0'); return E.rdist(G, m.pos, f.pos) < d0; });
 t('MON-16', () => { const G = G0(), m = mon(G, 'archer', hx(6, 4)); return E.monInfo(G, m).rng === D.monStats('archer', G.L, false).rng && E.monInfo(G, mon(G, 'ogre', hx(6, 6))).rng === 0; });
 
@@ -389,9 +389,9 @@ t('BGOAL-4', () => C.goalsFor(1)[0] && C.goalsFor(1 + D.GOAL.length)[0] === C.go
 t('SCEN-1', () => D.SCEN_LIST.every(s => s.goal && s.goal.t));
 t('SCEN-2', () => { const G = E.newScenario(scen(OPEN, {}, { t: 'kill' }), [{ cls: 'warden' }, { cls: 'ringer' }], {}); T.checkEnd(G); const notYet = !G.done && G.goalMet; T.checkEnd(G, true); return notYet && G.done.won; });
 t('SCEN-3', () => { const G = G0(); G.figs.filter(x => x.kind === 'hero').forEach(h => T.exhaust(G, h, 't')); return T.checkEnd(G) && !G.done.won; });
-t('SCEN-4', () => [[1, 1, 1], [2, 3, 2], [5, 5, 3], [9, 9, 5]].every(([a, b, L]) => E.newScenario(1, [{ cls: 'warden', lvl: a }, { cls: 'ringer', lvl: b }], {}).L === L));
-t('SCEN-5', () => E.newScenario(1, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 3 }], { diff: 2 }).L === 4 && E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], { diff: -1 }).L === 0);
-t('SCEN-6', () => { const G = E.newScenario(1, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return D.trapDmg(G.L) === 5 && D.goldPerCoin(G.L) === 3 && D.bonusXp(G.L) === 10; });
+t('SCEN-4', () => [[1, 1, 1], [2, 3, 2], [5, 5, 3], [9, 9, 5]].every(([a, b, L]) => E.newScenario(2, [{ cls: 'warden', lvl: a }, { cls: 'ringer', lvl: b }], {}).L === L));
+t('SCEN-5', () => E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 3 }], { diff: 2 }).L === 4 && E.newScenario(2, [{ cls: 'warden' }, { cls: 'ringer' }], { diff: -1 }).L === 0);
+t('SCEN-6', () => { const G = E.newScenario(2, [{ cls: 'warden', lvl: 5 }, { cls: 'ringer', lvl: 5 }], {}); return D.trapDmg(G.L) === 5 && D.goldPerCoin(G.L) === 3 && D.bonusXp(G.L) === 10; });
 t('SCEN-7', () => [0, 1, 2, 3, 4, 5, 6, 7].map(l => [D.goldPerCoin(l), D.trapDmg(l), D.bonusXp(l)].join('/')).join(' ') === '2/2/4 2/3/6 3/4/8 3/5/10 4/6/12 4/7/14 5/8/16 6/9/18');
 t('SCEN-8', () => { const c = C.newCamp(['warden', 'ringer']); const o = C.result(c, 1, { won: true, round: 3, res: [{ xp: 10, gold: 6 }, { xp: 10, gold: 6 }] }); return c.done[1] && o.unlocked.length >= 1; });
 t('SCEN-9', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 10, gold: 6 }, { xp: 10, gold: 6 }] }); return !c.done[1] && C.available(c).includes(1) && c.party[0].xp === 10; });
@@ -422,7 +422,7 @@ t('CAMP-16', () => typeof C.buy === 'function' && typeof L.donate === 'function'
 t('SCALE-1', () => D.SCEN_LIST.every(s => Object.values(s.legend || {}).every(l => !l.n || l.n.length === 3)));
 t('SCALE-2', () => D.bossHp('engine', 1, 4) === 2 * D.bossHp('engine', 1, 2));
 t('SCALE-3', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }], {}); return G.figs.filter(x => x.kind === 'hero').length === 2; });
-t('SCALE-4', () => E.newScenario(1, [{ cls: 'warden' }], {}).L === 2);
+t('SCALE-4', () => E.newScenario(2, [{ cls: 'warden' }], {}).L === 2);
 t('SCALE-5', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }, { cls: 'ratter' }], {}); T.exhaust(G, hero(G, 2), 't'); return G.np === 3; });
 
 // ---------- coverage ----------

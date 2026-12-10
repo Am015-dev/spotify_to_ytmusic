@@ -58,7 +58,7 @@ let G = mk(1);
 ok('round starts with card choice', G.ask.h === 'sel' && G.round === 1);
 eq('heroes start with full hand', G.figs.filter(f => f.kind === 'hero').map(f => f.hand.length), [10, 10]);
 // scenario level from party level: ceil(avg/2)
-eq('scenario level', [E.newScenario(1, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(1, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
+eq('scenario level', [E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(2, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
 eq('monsters scale by party size', [2, 3, 4].map(n => E.parseMap(D.SCEN[1], n).place.length), [4, 5, 5]);
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
