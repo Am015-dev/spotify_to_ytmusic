@@ -88,7 +88,8 @@ function f3Line(){try{if(F3.playing&&G&&G.move)return 'Dropping along the pathâ€
 // the 'who stays on this tile' chooser sits in the action row at the bottom, never over the goods row or the board
 function f3DockChz(){const el=document.getElementById('chz');if(!el||el.hidden||!UI.chz||!G||G.step!=='move'||!G.move||!UI.chz.opts.every(o=>!o.m||o.m.act==='step'))return;
   const ac=document.getElementById('acts');if(!ac)return;const r=ac.getBoundingClientRect();if(!r.width)return;const h=52;const S=(k,v)=>el.style.setProperty(k,v,'important');
-  S('left','6px');S('right','6px');S('width','auto');S('top',Math.min(innerHeight-h-2,r.top)+'px');S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a');
+  S('left','6px');S('right','6px');S('width','auto');const gb=(document.getElementById('grid')||ac).getBoundingClientRect().bottom;S('top',Math.min(innerHeight-h-2,Math.max(r.top,gb+4))+'px');   // never over the bottom row of tiles when there is room under the grid
+  S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a');
   if(innerWidth>=700){S('width','max-content');S('right','auto');const w=el.offsetWidth;S('left',Math.round(Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2)))+'px')}}   // wide screens: as wide as its buttons, centred on the action row (full width it was an empty bar)
 {const pc=placeChz;placeChz=function(){pc.apply(this,arguments);try{f3DockChz()}catch(e){}}}
 function f3After(){try{f3Draw();f3Warn();f3Sold();f3Shadow()}catch(e){console.error(e)}}
