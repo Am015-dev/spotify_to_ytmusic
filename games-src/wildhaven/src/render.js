@@ -317,7 +317,7 @@ var WHR = (function () {
     box.appendChild(stat('money', p.money, compact ? '' : 'Money', pre + 'money'));
     box.appendChild(stat('rep', p.rep, compact ? '' : 'Reputation', pre + 'rep'));
     box.appendChild(stat('x', p.x, compact ? '' : 'X-tokens', pre + 'x'));
-    if (!compact) box.appendChild(stat('worker', p.wFree + '/' + p.wTotal, 'Workers free'));
+    if (!compact) box.appendChild(stat('worker', p.wFree + '/' + p.wTotal, 'Helpers free'));
     if (G.brkMax) box.appendChild(stat('brk', G.brk + '/' + G.brkMax, compact ? '' : 'Break track'));
     return box;
   }

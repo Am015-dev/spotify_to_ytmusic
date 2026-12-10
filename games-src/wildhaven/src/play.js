@@ -273,7 +273,7 @@ var WHP = (function () {
       // every other decision: a plain list of choices with their previews
       L.forEach(function (m) { use(m); P.choices.push({ label: WHR.describe(G, m), sub: (previewLines(m)[0] || ''), fn: function () { act(m); } }); });
       P.prompt = k === 'assoc' ? 'Pick an association task' : (t.why ? 'Bonus: ' + t.why : 'Make a choice');
-      if (k === 'assoc') P.sub = 'Workers free: ' + p.wFree;
+      if (k === 'assoc') P.sub = 'Helpers free: ' + p.wFree;
     }
     L.forEach(function (m) { if (used.indexOf(m) < 0) { var lab = WHR.describe(G, m); if (m.t === 'sbreak') lab += ': ' + preview(m); P.alt.push({ label: lab, fn: function () { act(m); } }); } });
     if (!P.primary && L.length === 1 && used.indexOf(L[0]) < 0) { var only = L[0]; P.primary = { label: WHR.describe(G, only), fn: function () { act(only); } }; P.alt = []; }
