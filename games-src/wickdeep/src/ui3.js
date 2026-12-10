@@ -187,7 +187,7 @@ function showResult() {
   if (sum.unlocked.length) p.appendChild(el('p', '', 'New: ' + sum.unlocked.map(function (u) { return esc(D.SCEN[u].n); }).join(', ')));
   if (sum.shop.length) p.appendChild(el('p', '', 'Shop gets: ' + sum.shop.map(function (i) { return esc(D.ITEM_BY[i].n); }).join(', ')));
   s.appendChild(p);
-  var id = G.sc, m = el('div', 'menu'); m.style.marginTop = '12px';
+  var id = G.sc, m = el('div', 'menu entermenu'); m.style.marginTop = '12px';
   m.appendChild(btn('Continue', 'go', function () { if (typeof GXSE !== 'undefined' && G && G.done) { stageEnd(sum, won, wasDone); return; } G = null; showCamp(); }, 'rsnext'));   // the story choice (ui10) is applied first, then the star card
   if (!won) m.appendChild(btn('Try again', '', function () { G = null; showBrief(id); }));
   s.appendChild(m);
