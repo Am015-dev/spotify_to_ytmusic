@@ -56,3 +56,10 @@ Fixed:
 - Fixed: "Hits back" lesson follows the real rule: retaliation can be negated by losing a card, so the lesson fails when the melee hit draws retaliation (not only on death).
 - Fixed: initiative texts say the card picked first leads (lessons, dock lesson).
 - Test: lessons-test matches halves by their spoken label too (card text is icon + number). All 7 lessons pass on phone and desktop; build-all --quick wickdeep PASS.
+
+## 10 Dec, WebKit iPhone 15 runs (seeds 41, 42)
+- Fixed: the longer briefing (teaching panel) pushed Enter below the fold, so the run looped Map <-> briefing; Enter now sticks to the bottom of the briefing.
+- Fixed: a ringed hand card half off the right edge of the screen was not pointed at; the coach now points at the hand arrow when the card's centre is off screen.
+- Fixed: a keyword tip could sit on the highlighted control; the tip moves away.
+- Test: webkit-play counts hand scrolling as an effect (swipe taps were false dead taps) and logs the rect of off-screen rings.
+- Result: 2 runs, 0 dead taps, 0 covered rings, 0 stuck, 0 errors. build-all --quick PASS, lessons PASS.
