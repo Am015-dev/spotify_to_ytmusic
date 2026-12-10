@@ -453,7 +453,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wh-title.wh-tclean .shade { background: linear-gradient(to bottom, rgba(30, 50, 25, .15), rgba(26, 42, 20, .82) 72%); }
 /* card names wrap at word boundaries (a long word shrinks or hyphenates, never splits mid-letter) */
 .wht-cname { overflow-wrap: anywhere; }
-#wht .wht-cname.wht-lw { font-size: 12px; letter-spacing: -.4px; }
+#wht .wht-cname.wht-lw { font-size: 12px; letter-spacing: -.6px; padding: 0; left: 1px; right: 1px; }
 /* the iPhone with insets: the plan a little bigger (cells >= 44 px) */
 #wht.wht-short.wht-ph .wht-acts { --ah: 68px; padding-top: 10px; }
 #wht.wht-short.wht-ph .wht-ptop, #wht.wht-short.wht-ph .wht-pbot { min-height: 0; }
@@ -482,3 +482,5 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-ph.wht-evon .wht-dock > .wht-acts, #wht.wht-ph.wht-evon .wht-dock > .wht-purse, #wht.wht-ph.wht-evon .wht-dock > .wht-hpile, #wht.wht-ph.wht-evon .wht-dock > .wht-hand { display: none !important; }
 #wht .wht-tok.wht-xtok small { font-size: 12px; font-weight: 600; }
 .wh-abody image, .wh-bpic image { filter: brightness(1.18) saturate(1.12) contrast(1.04); }
+/* review 8: lit cards must stand out: when a row has a lit card, the others fade back */
+#wht.wht-mine .wht-hand:has(.wht-card.wht-lit) .wht-card:not(.wht-lit):not(.wht-sel), #wht.wht-mine .wht-disp:has(.wht-card.wht-lit) .wht-card:not(.wht-lit) { filter: saturate(.45) brightness(.82); opacity: .78; }

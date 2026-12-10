@@ -288,7 +288,7 @@ var WHT = (function () {
   // ------------------------------------------------------------------ physical mapping of the plan's buttons (tokens on the table)
   var TOK = [], DECK = null;
   var SKIPALT = /^(Advisor|Skip to my turn|Back$)/;
-  function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return w.length > 4 ? w.slice(0, 4).join(' ') : s; }
+  function shortLab(s) { s = String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').trim(); var w = s.split(/\s+/); return (w.length > 4 ? w.slice(0, 4).join(' ') : s).replace(/\s*[:;,.\-]+$/, ''); }   // never ends on a stray colon
   function trayFill(G, P, mine) {
     TOK = []; DECK = null;
     var tr = R.tray, ev0 = $('#wh-event'); if (ev0 && ev0.parentNode === tr) tr.removeChild(ev0);   // keep the story card alive across re-renders
