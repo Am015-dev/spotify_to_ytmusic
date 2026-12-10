@@ -56,6 +56,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS || RAND) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
     prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
+    await p.waitForFunction(() => ![...document.querySelectorAll('.gx-drawer')].some(d => { const c = getComputedStyle(d); return c.visibility !== 'hidden' && c.transform !== 'none' && d.getBoundingClientRect().top < innerHeight; }), null, { timeout: 1500 }).catch(() => {});   // a window still sliding in or out: a person waits for it to settle
     let t = await pick();
     if (SENS && t && !t.none && !t.fromRing && !t.busy) { await p.waitForTimeout(600); t = await pick(); }   // a person waits for the highlight before tapping something else
     if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }

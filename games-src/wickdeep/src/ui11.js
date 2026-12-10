@@ -114,8 +114,8 @@
     document.body.classList.toggle('zfig', hit);
   }
   setInterval(zoomAside, 300);
-  // phone toast sits just above the real dock top (the dock height changes with the phase; a fixed offset landed on Continue)
-  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var top = dk.getBoundingClientRect().top; if (top > 0) el.style.setProperty('bottom', Math.round(innerHeight - top + 10) + 'px', 'important'); };
+  // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
+  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the board's middle: never on the hand, Go or the zoom buttons
   var _rd = renderDock; renderDock = function () {
     _rd(); toBar(); goInPlan(); fitHand();
     $('dock').classList.toggle('sel', !!q('#tray.hand3'));

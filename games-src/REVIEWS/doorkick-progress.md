@@ -99,6 +99,9 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - Long mission, batch 1 (18:50): losing 6/6 finished, sensible 4/6 (both misses were the test driver re-using stale buttons after Escape; fixed), random PC finished (Tansy won turn 56, random player lost at level 6); random WebKit stopped on the same driver bug.
 
+- Batch 2 (19:18, current build, fixed driver that also gears up like a sensible player): sensible 3/3 and losing 3/3 on WebKit iPhone 15 and on Chromium PC, all to a winner, zero stalls, zero small text, zero errors. Random 1/1 per engine to a winner (random player lost both). Phone-check clean (errors 0); scenarios 63/63.
+- The remaining "dead tap" counts (hand cards, ×) were rechecked by hand on both engines: each tap lifts the card with its targets or opens its card view; the driver counted the second tap that puts a lifted card back.
+
 ## Remaining (worst first)
 - Rules text vs engine: "Loot the Leftovers" says "only right after a fight (anyone's)", but the engine allows it only right after your own fight (its help line says so). Rules are frozen; flagged for the rules owner.
 - A random-tap game played all the way to a winner has not been seen yet within 25 minutes (random play is slow, not stuck).

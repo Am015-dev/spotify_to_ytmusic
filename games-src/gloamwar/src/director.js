@@ -60,10 +60,10 @@ DIR.glide = function (cam, ms, why, done) {
 DIR.pin = function () { DIR.saved = { k: MV.k, tx: MV.tx, ty: MV.ty, w: innerWidth, h: (document.getElementById('board') || {}).clientHeight, g: G && G.seed, turn: G && G.turn }; DIR.pin0(); };
 DIR.pin0 = function () {   // remember which region sits mid-view and where: a board resize (the tray grows) keeps it there instead of jumping
   var V = DIR.view(); if (!V || !window.REGIONS) return; var best = null, bd = 1e12;
-  REGIONS.forEach(function (r) { var p = DIR.ctr(r.id); if (!p) return; var d = (p.x - V.cx) * (p.x - V.cx) + (p.y - V.cy) * (p.y - V.cy); if (d < bd) { bd = d; best = { rid: r.id, dx: p.x - V.l, dy: p.y - V.t }; } });
+  REGIONS.forEach(function (r) { var p = DIR.ctr(r.id); if (!p) return; var d = (p.x - V.cx) * (p.x - V.cx) + (p.y - V.cy) * (p.y - V.cy); if (d < bd) { bd = d; best = { rid: r.id, x: p.x, y: p.y }; } });
   DIR.anchor = best;
 };
-DIR.repin = function () { var a = DIR.anchor, V = DIR.view(); if (!a || !V || DIR.moving) return; var p = DIR.ctr(a.rid); if (!p) return; var dx = V.l + a.dx - p.x, dy = V.t + a.dy - p.y; if (Math.abs(dx) + Math.abs(dy) < 1) return; DIR.inCam = true; MV.tx += dx; MV.ty += dy; try { MV.apply(); } finally { DIR.inCam = false; } };
+DIR.repin = function () { var a = DIR.anchor, V = DIR.view(); if (!a || !V || DIR.moving) return; var p = DIR.ctr(a.rid); if (!p) return; var dx = a.x - p.x, dy = a.y - p.y; if (Math.abs(dx) + Math.abs(dy) < 1) return; if (DIR.dec) DIR.L({ ev: 'camInDecide', why: 'repin ' + a.rid + ' ' + Math.round(dx) + ',' + Math.round(dy) }); DIR.inCam = true; MV.tx += dx; MV.ty += dy; try { MV.apply(); } finally { DIR.inCam = false; } };
 DIR.camMoving = function () { return !!DIR.moving; };
 // ---------------------------------------------------------------- the overview: where this chapter is played (relic road, goals, fronts, what you can do now)
 DIR.homeRids = function () {
@@ -88,7 +88,7 @@ DIR.home = function (instant, why) {
   DIR.homing = true; DIR.glide(cam, 420, why || 'home', function () { DIR.homing = false; DIR.homeK = cam.k; DIR.openDecide(); });
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
-DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
+DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
 DIR.closeDecide = function () { if (DIR.dec) { var a = DIR.dec.at, p = a && DIR.ctr(a.rid); DIR.dec.at1 = p ? { x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; DIR.dec.t1 = DIR.vt(); DIR.dec.k1 = MV.k; DIR.dec.tx1 = Math.round(MV.tx); DIR.dec.ty1 = Math.round(MV.ty); DIR.dec.user = !!DIR.userPanned; DIR.dec = null; } DIR.userPanned = false; };
 // ---------------------------------------------------------------- reading a move before it happens (the engine on a copy: same dice, same result)
 DIR.names = null;
