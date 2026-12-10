@@ -253,3 +253,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 199. Uninvited Guest can only be played during a fight, with a monster from your hand.
 200. Sticky Paste: a hero who gets away must roll again.
 201. Porter can be played at any time, even in a fight.
+
+## Turn
+
+202. Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer.

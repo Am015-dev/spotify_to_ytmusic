@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
-const WK = a.includes('--webkit'), pc = a.includes('--pc'), RUNS = +arg('--runs', 3), POL = arg('--policy', 'normal'), OUT = arg('--out', ''), EVERY = +arg('--every', 6);
+const WK = a.includes('--webkit'), pc = a.includes('--pc'), RUNS = +arg('--runs', 3), SEED0 = +arg('--seed', 101), POL = arg('--policy', 'normal'), OUT = arg('--out', ''), EVERY = +arg('--every', 6);
 const file = path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
 const src = fs.readFileSync(path.join(__dirname, 'comp-check.js'), 'utf8');
 const grab = (name) => src.slice(src.indexOf('const ' + name + ' = ') + ('const ' + name + ' = ').length, src.indexOf('\n};', src.indexOf('const ' + name + ' = ')) + 2);
@@ -25,7 +25,7 @@ let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
   const tag = WK ? 'wk' : pc ? 'pc' : 'ph', res = [];
   for (let run = 0; run < RUNS; run++) {
     await pg.evaluate(seed => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true; window.__rng = seed;
-      WHP.load(WH.newGame({ players: 2, seed, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] }), {}); }, 101 + run * 17);
+      WHP.load(WH.newGame({ players: 2, seed, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] }), {}); }, SEED0 + run * 17);
     await pg.waitForTimeout(400);
     let turns = 0, shots = 0, alignBad = 0, containBad = 0, lastTurn = -1, stall = 0;
     for (let step = 0; step < 4000; step++) {
