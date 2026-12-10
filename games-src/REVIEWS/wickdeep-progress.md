@@ -109,3 +109,8 @@ Fixed:
 - Fixed (stuck loop): a push target tile at the board's bottom edge sat under the hand panel and could not be tapped; when centring the camera does not free a lit tile, the board zooms out.
 - Replay seed 84: scenario 4 won, map, scenario 5 won; 0 dead, 0 stuck, 0 errors.
 - Replay seed 85: scenario 4 won, scenario 5 won; 0 dead, 0 stuck, 0 errors (1 one-step highlight on a hand arrow as it hides).
+
+## 10 Dec 18:xx UTC (seed 101 full replay)
+- Replay seed 101 (tutorial, scenarios 1-2): 0 dead, 0 stuck, 0 errors.
+- Fixed: in round 1 the foe to hit could be outside the phone's board view, so no target glowed and the player could only Skip; the camera now moves halfway between the hero and that foe. (A first try that centred on the foe shared state with the covered-tile logic and looped; not pushed.)
+- Checked: after a road event the "Back to the map" button appears on phones.

@@ -615,12 +615,16 @@ var WHT = (function () {
   /* one thing at a time (owner 10 Dec): pieces that share a row (same parent) slide together as ONE group; the group that moved
      furthest slides first, the next one starts when it lands, and anything after ~1.2 s simply snaps into place. flipEnd = when the
      last slide lands (a walk-in waits for it). */
-  var flipEnd = 0;
+  var flipEnd = 0, walkEnd = 0;
   function flip(old) {
     if (!motion()) return;
     var deck = old.deck, groups = [], byP = new Map();
+    // a mat captured mid-transition (cards bunched together) must not drive any slide: skip this flip
+    var ao = Object.keys(old).filter(function (k) { return /^act-/.test(k); }).map(function (k) { return old[k]; }).sort(function (x, y) { return x.left - y.left; });
+    var bunched = ao.some(function (r, i) { return i && r.top === ao[i - 1].top && r.left - ao[i - 1].left < ao[i - 1].width * 0.9; });
+    if (bunched) return 0;
     root.querySelectorAll('[data-k]').forEach(function (e) {
-      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk') return;
+      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
       if (!a && /^c-/.test(k) && deck && e.closest('.wht-hand,.wht-disp')) a = deck;   // a new card comes off the deck
       if (!a) return;
       var dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
@@ -629,9 +633,9 @@ var WHT = (function () {
       var d = Math.hypot(dx, dy); g.d += d; g.items.push([e, dx, dy, d]);
     });
     groups.sort(function (x, y) { return y.d - x.d; });
-    var at = 0, moved = 0;
+    var at = Math.max(0, walkEnd - Date.now()), at0 = at, moved = 0;   // a walk-in in progress finishes first
     groups.forEach(function (g) {
-      var dur = Math.min(1100, 380 + Math.max.apply(null, g.items.map(function (i) { return i[3]; })) * 0.9) * slow, late = at > 1200 * slow;
+      var dur = Math.min(1100, 380 + Math.max.apply(null, g.items.map(function (i) { return i[3]; })) * 0.9) * slow, late = at - at0 > 1200 * slow;
       g.items.forEach(function (i) {
         var e = i[0]; if (late) return;   // late groups snap: they are already where they belong
         e.style.transition = 'none'; e.style.translate = i[1] + 'px ' + i[2] + 'px'; e.style.zIndex = 30; void e.offsetWidth;
@@ -752,6 +756,7 @@ var WHT = (function () {
   function walkIn(tok, id, cb) {
     if (!tok || !motion()) { if (tok) tok.classList.add('wht-popin'); cb(0); return; }
     walking[id] = 1; tok.classList.add('wht-walkhide');
+    var wait = Math.max(250 * slow, flipEnd - Date.now() + 120); walkEnd = Date.now() + wait + 800 * slow;
     var done = function (ok) { delete walking[id]; var t2 = walkTok(id); if (t2) { t2.classList.remove('wht-walkhide'); t2.classList.add('wht-popin'); } cb(ok); };
     setTimeout(function () {
       var tk = walkTok(id), svg = tk && tk.ownerSVGElement, gd = svg && svg.getAttribute('data-gate'); if (!gd) return done(0);
@@ -766,7 +771,7 @@ var WHT = (function () {
       var tr = function (x, y, s) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s || 1) + ')'; };
       var an = w.animate([{ transform: tr(sx, sy, .8), opacity: .4 }, { transform: tr(sx, my, .9), opacity: 1, offset: .35 }, { transform: tr(tx, ty, 1) }], { duration: 800 * slow, easing: 'ease-in-out', fill: 'forwards' });
       an.onfinish = function () { w.remove(); done(1); };
-    }, Math.max(250 * slow, flipEnd - Date.now() + 120));
+    }, wait);
   }
   function shotMs(mv) { var s = 'normal'; try { s = localStorage.getItem('wh-speed') || 'normal'; } catch (e) { } var f = { slow: 1.4, normal: 1, tap: 1, fast: 0.7, instant: 0 }[s]; if (f == null) f = 1; return Math.round((mv && mv.t === 'animal' ? 1900 : 1400) * f); }
 

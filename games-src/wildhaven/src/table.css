@@ -545,3 +545,8 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 
 /* the break light: a soft even wash (it only fades in and out, owner 10 Dec: one moving thing at a time) */
 .wh-sweep { background: radial-gradient(ellipse at 50% 45%, rgba(255, 236, 170, .5), rgba(255, 236, 170, .15) 70%, transparent); }
+/* WebKit: the oval X-token showed its gradient as a rectangle; a pill clips cleanly everywhere. The coin stack glows along its shape, not as a square box */
+#wht .wht-tok { -webkit-appearance: none; appearance: none; background-clip: padding-box; }
+#wht .wht-tok.wht-xtok { border-radius: 999px; }
+#wht .wht-tray:not(:has(.wht-choicecard)) { overflow: visible; }   /* the scroll box clipped the lit glow into a rectangle */
+#wht .wht-gold { animation: whtGoldSvg 2s ease-out; }   /* every 'just changed' glow follows the piece's shape: no square boxes */
