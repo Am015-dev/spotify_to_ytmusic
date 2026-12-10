@@ -47,7 +47,7 @@ const ALIGN = (M) => {
     add('market', q('#wht .wht-top')[0], true);
     add('action cards', q('#wht .wht-dock .wht-acts')[0], true);
     add('hand', q('#wht .wht-dock .wht-hand')[0], true);
-    const bot = q('#wht .wht-dock > .wht-tray, #wht .wht-dock > .wht-hpile').map(R); if (bot.length) add('bottom row', uni(bot), false, true);
+    const bot = q('#wht .wht-dock > .wht-tray, #wht .wht-dock > .wht-hpile, #wht .wht-dock > .wht-purse').map(R); if (bot.length) add('bottom row', uni(bot), false, true);
     rows.sort((x, y) => x.t - y.t);
     rows.forEach(r => {
       if (r.full && !(near(r.l, M) && near(r.r, innerWidth - M))) out.v.push(`${r.name}: edges ${r.l.toFixed(1)}..${r.r.toFixed(1)}, grid margins ${M}..${innerWidth - M}`);
