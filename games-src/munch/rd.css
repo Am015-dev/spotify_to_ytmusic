@@ -304,3 +304,4 @@ html.rd.ph .arena .card.stg[style*="--awmin"] .cx{line-height:1.12!important;pad
 html.rd .end-acts .btn{justify-content:center!important}  /* end screen: Play again / Menu labels centred */
 html.rd .bffly .card :is(.kind,.cx){display:none!important}html.rd .bffly .card .cn{font-size:16px!important;line-height:1.1}html.rd.ph .bffly .card .cn{font-size:13px!important}html.rd .bffly .card :is(.tag,.gold){font-size:15px!important}
 html.rd .rd-lift :is(.kind,.cx){display:none!important}  /* the floating picked card shows what the hand shows: name, badge, picture */
+html.rd:not(.ph) .tableau .card{--w:112px!important;width:112px!important}html.rd:not(.ph) .tableau .card :is(.kind,.cx){display:none!important}html.rd:not(.ph) .tableau .card .cn{font-size:14px!important;line-height:1.1}html.rd:not(.ph) .tableau .card :is(.gold,.tag){font-size:14px!important}  /* PC rivals panel: their race, class and gear readable (were 7 px) */
