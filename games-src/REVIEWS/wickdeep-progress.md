@@ -70,3 +70,5 @@ Fixed:
 - Fixed: Table > Scenario showed the briefing dialogue twice.
 - Result: scenario 5 won, 6 lost, 3 lost x3 (highlight-only player), 0 dead, 0 stuck, 0 errors; 1 covered left: a card scrolled off the LEFT of the hand with no left arrow (banner says swipe).
 - Remaining: left-hand arrow for the phone fan; highlight-only player loses scenario 3 often (helper bot 35-85% is in range).
+- Fixed: phone hand has a left scroll arrow too; the coach points at it for cards scrolled off to the left (run seed 53: 0 covered).
+- Fixed: on phones the played-card pop-up no longer sits on the luck-card message (pop-up moved lower).
