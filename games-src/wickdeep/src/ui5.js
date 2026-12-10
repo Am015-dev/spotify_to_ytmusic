@@ -175,6 +175,10 @@
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
+    // the glowing hand card scrolled out of the hand: point at the arrow on its side (or scroll there when no arrow is shown)
+    var fanEl = n.el && n.el.closest && n.el.closest('.fan');
+    if (fanEl) { var fr = fanEl.getBoundingClientRect(), cr = n.el.getBoundingClientRect(), side = cr.right <= fr.left + 4 ? 'l' : cr.left >= fr.right - 4 ? 'r' : null;
+      if (side) { var arr = q('#tray .harr.' + side); if (arr && arr.getClientRects().length && getComputedStyle(arr).display !== 'none' && getComputedStyle(arr).visibility !== 'hidden') n = { el: arr, say: 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': tap the arrow.' }; else fanEl.scrollLeft += side === 'l' ? cr.left - fr.left - 46 : cr.right - fr.right + 46; } }
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
