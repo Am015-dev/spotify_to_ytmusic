@@ -242,7 +242,7 @@ body{background-color:var(--lac);background-image:
 .ib[aria-pressed="true"]{background:rgba(216,180,90,.18)}
 #status{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.15;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #status.rv{font-size:13px}
-#status.rv{color:#f0a6b0}
+#status.rv{color:#f0a6b0}#status.long{font-size:12px;line-height:1.08;-webkit-line-clamp:3;letter-spacing:0}
 /* player strips */
 .ps{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding:3px 2px;position:relative;border-radius:10px;transition:background .3s}
 .ps.turn{background:linear-gradient(180deg,rgba(216,180,90,.13),rgba(216,180,90,.03))}
@@ -274,6 +274,11 @@ body{background-color:var(--lac);background-image:
 .col .bn.z{display:none}
 .col .cp{font-size:13px;color:var(--mute);line-height:1.1}
 .col.full{border-color:var(--gold)}
+.col.glow{cursor:pointer;border-color:var(--gold2);background:linear-gradient(180deg,#4a3d1c,#2a2312);box-shadow:0 0 0 2px var(--gold2),0 0 12px rgba(241,214,140,.6);animation:colp 1.1s ease-in-out infinite alternate}
+
+.favb.glow svg{filter:drop-shadow(0 0 4px var(--gold2))}
+@keyframes colp{to{box-shadow:0 0 0 2px var(--gold2),0 0 4px rgba(241,214,140,.2)}}
+@media (prefers-reduced-motion:reduce){.col.glow{animation:none}}
 /* board + side */
 #mid{flex:0 0 auto;display:flex;gap:6px;align-items:stretch;justify-content:center;padding:4px 0}
 #boardwrap{position:relative;padding:5px;border-radius:6px;background:linear-gradient(145deg,#2a2418,#0f0d0a);box-shadow:0 0 0 1px var(--gold3),0 0 0 3px var(--lac),0 0 0 4px var(--gold),0 6px 14px rgba(0,0,0,.6)}
@@ -310,7 +315,7 @@ body{background-color:var(--lac);background-image:
 .card.t2{background:radial-gradient(120% 90% at 50% 0%,#33171d,#0d0909 72%)}
 .card.t3{background:radial-gradient(120% 90% at 50% 0%,#0f2b2a,#070c0c 72%)}
 .card .fan{position:absolute;left:50%;top:52%;width:150%;height:150%;transform:translate(-50%,-50%);opacity:.16;pointer-events:none}
-.card .pt{position:absolute;left:4px;top:2px;font-family:var(--deco);font-size:calc(min(var(--ch),var(--cw)*1.3)*.30);line-height:1;color:var(--gold2)}
+.card .pt{position:absolute;left:5px;top:4px;z-index:1;font-family:var(--deco);font-size:calc(min(var(--ch),var(--cw)*1.3)*.36);line-height:1;color:#ffe08a;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 6px rgba(0,0,0,.8)}
 .card .crs{position:absolute;left:3px;top:calc(min(var(--ch),var(--cw)*1.3)*.33);display:flex;gap:0}
 .card .crs svg{width:calc(min(var(--ch),var(--cw)*1.3)*.17);height:calc(min(var(--ch),var(--cw)*1.3)*.17)}
 .card .bg{position:absolute;right:3px;top:3px;width:calc(min(var(--ch),var(--cw)*1.3)*.34);height:calc(min(var(--ch),var(--cw)*1.3)*.34)}
@@ -338,7 +343,7 @@ body{background-color:var(--lac);background-image:
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 #sheet .x,.modal .x{position:absolute;right:6px;top:6px;width:44px;height:44px;padding:0}
 .zoom{display:flex;gap:12px;align-items:flex-start}
-.zoom .card{--cw:112px;--ch:146px;flex:0 0 auto}
+.zoom .card{--cw:112px;--ch:146px;flex:0 0 auto}.zoom .card .chip{min-width:24px;height:24px;font-size:16px}.zoom .card .cost{gap:2px;left:4px;bottom:4px}.btn small.why{color:var(--mute)}
 .zoom .info{flex:1 1 auto;min-width:0;font-size:14px;line-height:1.35;padding-top:2px}
 .zoom h3{margin:0 0 4px;font-family:var(--deco);font-weight:400;color:var(--gold2);font-size:18px;letter-spacing:.03em;padding-right:36px}
 .zoom p{margin:0 0 4px}
@@ -431,7 +436,7 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto 
 #app:not(.wide) .top .resb:not(.gh)::before{content:"";width:9px;height:12px;border:1.5px solid currentColor;border-radius:2px;margin-right:3px}
 #app:not(.wide) .top{gap:3px}#app:not(.wide) .top .pbtn{min-width:48px}#app:not(.wide) .top .av{width:48px}
 #app:not(.wide) #me .top:has(.favb) .gh{display:none}#app:not(.wide)>#rival .favs{display:none}#app:not(.wide) #mid{justify-content:space-evenly}
-html.steal #app:not(.wide)>#rival .cols{display:grid}
+html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>#rival .col{min-height:40px}
 #app:not(.wide) #me>.cols{grid-area:tray}
 #app:not(.wide) #mid{grid-area:mid;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0}
 #app:not(.wide)>#pyr,#app:not(.wide) #side>#sfav,#app:not(.wide) #side>#spat{display:none}
@@ -453,7 +458,7 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}
 #wbody .pat,#wbody .pat svg{width:64px;height:64px}
 #wbody #rival{padding:0 0 6px;background:none}#wbody #rival .top{min-height:48px;font-size:15px}
 #wbody #rival .col{min-height:48px;flex-direction:column}#wbody #rival .col .gm{width:24px;height:24px}#wbody #rival .col .tn{font-size:16px}
-#sfav small{display:none}#wbody #sfav small{display:block}
+#sfav small{display:none}.pex{display:block;font-size:14px;color:var(--mute);margin-top:6px}#wbody #sfav small{display:block}
 /* PC (>= 1000px): board left and large, rival / jewels / you on the right; no dead black */
 @media (min-width:1000px) and (min-height:560px){
 #app.wide{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr) auto;column-gap:24px;padding:8px 20px;
@@ -476,7 +481,7 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}
 @media (min-width:1000px) and (min-height:560px){
 #app.wide{grid-template-columns:minmax(0,1fr) auto var(--rw,360px);grid-template-rows:44px minmax(0,1fr) auto auto auto auto minmax(0,1fr);column-gap:24px;row-gap:12px;
  grid-template-areas:"bar bar bar" "pyr . ." "pyr board rival" "pyr board me" "pyr board pat" "pyr act fav" "pyr . ."}
-#app.wide #rival,#app.wide #me,#app.wide #spat{align-self:start}#app.wide .av{width:74px}
+#app.wide #rival,#app.wide #me,#app.wide #spat{align-self:start}#app.wide .av{width:92px}#app.wide .av .nm{font-size:17px}
 #app.wide #mid,#app.wide #side{display:contents}
 #app.wide #boardwrap{grid-area:board;align-self:center;justify-self:center}
 #app.wide #sact{grid-area:act;flex-direction:row;gap:10px;align-self:start}#app.wide #sact .btn{flex:1 1 0;font-size:16px;min-height:52px}#app.wide #sact .btn small{font-size:16px}
@@ -485,7 +490,7 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}
 #app.wide #pyr{grid-area:pyr;align-self:center;justify-content:center;gap:var(--rg)}
 #app.wide .ps .top{flex-wrap:wrap;row-gap:4px}#app.wide .race{flex:1 1 auto}
 #app.wide #me{border-radius:14px}
-#app.wide .chip{min-width:22px;height:22px;font-size:16px}
+#app.wide .chip{min-width:22px;height:22px;font-size:16px}#app.wide .card .chip{min-width:clamp(20px,calc(var(--cw)*.235),30px);height:clamp(20px,calc(var(--cw)*.235),30px);font-size:clamp(15px,calc(var(--cw)*.17),21px)}
 #app.wide .card.back .left{font-size:16px}
 #app.wide #takebtn .pv{display:inline-flex;vertical-align:middle;margin-left:6px}
 #app.wide .btn small,#app.wide #sfav small,#app.wide .resb{font-size:16px}#app.wide .av .sc{font-size:16px;min-width:26px;height:26px;line-height:22px}#app.wide~#obj{font-size:16px}#dock{display:none!important}
@@ -1456,6 +1461,7 @@ var OAI = (function () {
   // a hint for the human: the best plan at normal strength
   function hint(G) { return pick(E.clone(G), 'normal'); }
   // the hint in plain words for the side to act; names the exact gems, jewel and board space the move m uses
+  function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' }, TIER = ['Ring', 'Brooch', 'Tiara'];
   var PAT = ['the 2-point patron with Encore', 'the 3-point patron', 'the 2-point patron with Favour', 'the 2-point patron with Pinch'];
   function at(s) { return 'row ' + (Math.floor(s / 5) + 1) + ', column ' + (s % 5 + 1); }
@@ -1472,9 +1478,9 @@ var OAI = (function () {
     if (m.t === 'refill') return 'Tap Refill: the bag fills the board, your rival gets a Favour.';
     if (m.t === 'fav') return 'Use a Favour on the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ': tap the scroll, then the gem.';
     if (m.t === 'tok') return 'Take the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ' your power gives.';
-    if (m.t === 'steal') return 'Take a ' + NAME[m.c] + ' from your rival.';
+    if (m.t === 'steal') return 'Take ' + an(NAME[m.c]) + ' from your rival.';
     if (m.t === 'royal') return 'Choose ' + PAT[m.id] + '.';
-    if (m.t === 'disc') return 'You have more than 10: return a ' + NAME[m.c] + '.';
+    if (m.t === 'disc') return 'You have more than 10: return ' + an(NAME[m.c]) + '.';
     if (m.t === 'wild') return 'Join this jewel to your ' + NAME[m.c] + ' jewels.';
     if (m.t === 'pass') return 'Nothing is possible: pass.';
     return 'Make any move.';
@@ -1535,6 +1541,7 @@ var OART = (function () {
 // Onyx Atelier UI: title, board, jewel pyramid, player strips, card sheet, rival turns, hints, patrons, result, rules. (FLAG: none)
 var UI = (function () {
   var E = OE, A = OAI, $ = function (s) { return document.querySelector(s); };
+  function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' };
   var TIER = ['Ring', 'Brooch', 'Tiara'], ROMAN = ['I', 'II', 'III'];
   var ABN = { again: 'Encore', token: 'Polish', priv: 'Favour', steal: 'Pinch' };
@@ -1659,7 +1666,7 @@ var UI = (function () {
     for (var i = 0; i < 3; i++) h += OART.icon(i < g.fav ? 'scroll' : 'scroll0');
     h += '</div><small>Bag ' + g.bag.length + ' gems</small></button>';
     $('#sfav').innerHTML = h; h = '';
-    $('#spat').innerHTML = '<div class="sbox">Patrons<div class="row">' + [0, 1, 2, 3].map(function (i) { return '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>'; }).join('') + '</div></div>';
+    $('#spat').innerHTML = '<div class="sbox">Patrons<div class="row">' + [0, 1, 2, 3].map(function (i) { return '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>'; }).join('') + '</div><small class="pex">At 3 crowns choose one, at 6 a second. You have ' + E.crowns(g.pl[0]) + '. Tap one to read it.</small></div>';
     if (U.sel.length && human()) {
       var run = runFor(U.sel), got = U.sel.map(function (s) { return g.board[s]; }), warn = got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2;
       h += '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take ' + got.length + '<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (warn ? '<small>Rival gets a Favour</small>' : '') + (E.tokens(P) + got.length > 10 ? '<small>Over 10: return ' + (E.tokens(P) + got.length - 10) + '</small>' : '') + '</button>';
@@ -1683,7 +1690,7 @@ var UI = (function () {
     else if (U.sel.length) s = U.sel.length < 3 ? 'Add gems in line, or Take' : 'Tap Take';
     else if (onlyRefill()) s = 'No moves: refill the board';
     else s = 'Take gems, or buy a jewel';
-    el.textContent = s;
+    el.textContent = s; el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long');   // a long recap gets a third, smaller line instead of an ellipsis
   }
   // iOS can place the page below the status bar and still report the inset (a 62 px empty band): keep only the part the viewport reaches (orch/IPHONE-BAND.md)
   function fixInsets() {
@@ -1709,7 +1716,7 @@ var UI = (function () {
     fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
     if (wide) { // PC: market left, board centre (Take / Refill under it), players, patrons and favours docked right
       var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, RW = Math.round(Math.min(440, Math.max(390, W * .27))), ah = $('#sact').offsetHeight || 56;
-      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 480 - 58) / 5))), PW = W - RW - (5 * cl + 10) - 48;
+      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 98) / 12.4))), PW = W - RW - (5 * cl + 10) - 48;
       var chh = Math.floor(Math.min((HH - 44 - 48) / 3, 210)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
       st.setProperty('--rw', RW + 'px'); st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
       var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
@@ -1788,9 +1795,9 @@ var UI = (function () {
     if (m.t === 'refill') return 'Rival refills: you get a Favour';
     if (m.t === 'fav') return 'Rival uses a Favour';
     if (m.t === 'steal') return 'Rival takes your ' + NAME[m.c] + '!';
-    if (m.t === 'tok') return 'Rival takes a ' + NAME[g.board[m.cell]];
+    if (m.t === 'tok') return 'Rival takes ' + an(NAME[g.board[m.cell]]);
     if (m.t === 'royal') return 'Rival wins ' + PAT[m.id].n;
-    if (m.t === 'disc') return 'Rival returns a ' + NAME[m.c];
+    if (m.t === 'disc') return 'Rival returns ' + an(NAME[m.c]);
     if (m.t === 'wild') return 'Rival matches ' + NAME[m.c];
     return 'Rival passes';
   }
@@ -1844,9 +1851,9 @@ var UI = (function () {
     if (c.ab) h += '<p><b>' + ABN[c.ab] + ':</b> ' + ABT[c.ab] + '</p>';
     if (pr.why === 'wild') h += '<p>You need a coloured jewel first.</p>';
     else if (pr.ok) h += '<div class="pay">You pay: ' + chips(pr.pay, pr.gold) + '</div>';
-    else h += '<div class="pay">Short by ' + pr.short + '. Cost after bonus: ' + chips(pr.pay, pr.gold) + '</div>';
+    else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Cost after your bonuses: ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
     h += '</div></div><div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
-    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small>+1 Gold</small></button>';
+    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (P.res.length >= 3 ? '3 kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
     var d = sheet(h);
     var b = d.querySelector('[data-buy]'); if (b) b.onclick = function () { act(buyM); };
@@ -2284,6 +2291,7 @@ var OTUT = (function () {
 
   function go(i) {
     step = i; var s = STEPS[i]; if (!s) return end();
+    T.card = s.card;   // the UI opens the market and lights only this jewel
     s.ticks = s.checks.map(function () { return false; });
     if (s.stage) { try { var g2 = E.clone(U.G); s.stage(g2); E.checkInvariants(g2); U.G = g2; } catch (e) { /* the position cannot be staged: the lesson still teaches by text */ } U.sel = []; U.mode = null; }
     if (s.map !== T.mapOn) showMap(!!s.map);

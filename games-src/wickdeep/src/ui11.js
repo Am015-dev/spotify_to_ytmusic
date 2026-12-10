@@ -52,9 +52,10 @@
       : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
-    var tr = $('tray'), hb = $('herobar'), empty = tr && ![].some.call(tr.children, function (c) { return c.offsetHeight > 4; }) && !($('promptrow') && $('promptrow').offsetHeight > 4);
+    var tr = $('tray'), hb = $('herobar'), pr = $('promptrow'), empty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info') && !(pr && pr.querySelector('button:not([hidden])'));   // by content, never by height (a slim dock squeezes its content to 0 px)
     dock.classList.toggle('slim', !!empty);
     if (empty && hb && dock.contains(hb)) dh = Math.round(hb.offsetHeight + 16 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // turns playing out: nothing to tap in the dock, the board gets the room
+    if (q('#tray.hand3 .fan.grid')) dock.classList.remove('slim');
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
     requestAnimationFrame(function () { sizing = false; resize(); });
@@ -123,6 +124,8 @@
   addEventListener('resize', function () { toBar(); fitHand(); setTimeout(sizeDock, 60); });
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); };
   setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } }, 700);
+  // the dock is sized when the tray's content changes (cards can arrive after renderDock's own sizing; a slim dock must never hold cards)
+  var sdq = 0; if (window.MutationObserver && $('tray')) new MutationObserver(function () { if (sdq) return; sdq = requestAnimationFrame(function () { sdq = 0; if (G && UI.mode === 'play') { fitHand(); sizeDock(); } }); }).observe($('tray'), { childList: true });
   // story banner never sits over an open window
   var mo = new MutationObserver(function () { document.body.classList.toggle('wd-win', !!q('.gx-drawer.on, .gx-drawer.open, #insp:not([hidden])')); });
   mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
