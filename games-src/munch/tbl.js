@@ -138,3 +138,5 @@ document.addEventListener('pointerup',e=>{const d=RD.pd;RD.pd=null;if(!d||Date.n
 document.addEventListener('click',e=>{if(!G||BF.pick!=null||BF.drag)return;const pl=e.target.closest('.pile');if(!pl||e.target.closest('[data-card],.bf-tgt')||pl.classList.contains('bf-tgt'))return;
   const me=viewSeat();if(pl.classList.contains('pl')){if(me>=0&&validMoves(me).some(m=>m.act==='kick')){bfKick();return}rdTip(pl,`Door deck: ${G.door.length} cards left, ${G.dd.length} thrown away.`)}
   else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.`)});
+// phone: a tap on the board outside an open panel closes the panel (and does nothing else), like any phone sheet
+document.addEventListener('pointerdown',e=>{if(!document.documentElement.classList.contains('ph')||typeof GX==='undefined'||!GX.open||!G)return;if(e.target.closest('.gx-drawer,.gx-bar,.dlg,#modal,.gx-reopen'))return;GX.close();BF.eat=Date.now()+450},true);

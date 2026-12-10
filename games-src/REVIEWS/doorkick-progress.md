@@ -18,6 +18,7 @@ logic-test run before each push.
   how much yours add up to, or no selling at level 9).
 - Phone: the picked card grew inside the scrolling hand and was cropped (name cut off, pushed against the screen edge). It now
   grows as a floating copy above the board, fully readable; the real card stays ringed in the hand and takes the taps.
+- Phone: tapping the board outside an open panel (rivals, card zoom, diary) now closes it, and that tap does nothing else.
 - Discard prompt said "drag extras to discard"; it now says "tap or drag".
 - Earlier the same day: PC top bar 5 buttons, Kick and Sell one width, door deck no longer spins away on a boss clip, menu panel
   and story-map nodes keep one size before and after the painted frames load.
@@ -29,10 +30,9 @@ logic-test run before each push.
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
 
 ## Remaining (worst first)
-- Seen once on WebKit (sensible run, 10 Dec 09:10): the card panel stood open over the bottom half with an EMPTY title bar
-  and no close button (zoom of a face-up treasure discard), and the driver found nothing else to tap for 135 taps. Opening
-  and closing the discard zoom by hand works; not reproduced on demand yet. Next: catch the state (GX.open, classes) when it
-  happens and make any open card panel always carry its close button.
+- Panels seen "stuck open" in the sped-up runs (empty title, close button doing nothing) were panels caught mid-slide while
+  game timers ran 8x; re-checked at normal speed on WebKit: Rivals and card zoom close by their x, by Escape, by tapping the
+  seat again and (new) by tapping outside. The driver needs to slow down around panels before its stuck reports can be trusted.
 - Losing runs on PC end correctly (computer wins, turn 24-25). Random and sensible runs on both engines still end on the
   time limit or on driver loops (they keep re-opening card zooms), so "random taps lose" and a full WebKit game are not yet
   proven by a finished run.
