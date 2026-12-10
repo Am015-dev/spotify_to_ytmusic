@@ -102,3 +102,4 @@ Fixed:
 ## 10 Dec 16:xx UTC (random taps, scenarios 2, 3, 5)
 - Fixed (page error): the phone hand crashed when a hero had no cards in hand ("cc.n" undefined); it now shows "No cards in hand" with played/lost counts.
 - Random taps: scenario 3 lost (twice), scenario 2 not finished in 6000 random taps (no win), 0 dead, 0 stuck. With scenarios 1 and 4 lost earlier, random taps never won scenarios 1-5.
+- Re-run after the fix (seeds 193, 195): random taps lost both games, 0 page errors, 0 stuck; 1 dead tap (a hand arrow tapped mid-scroll).
