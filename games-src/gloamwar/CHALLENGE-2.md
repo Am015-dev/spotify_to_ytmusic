@@ -205,3 +205,11 @@ All tried on 16-48 games, all reverted:
   (random 2/16).
 The 17 chapters left need a stronger competent AI (planning assaults and garrisons) or new goals that reward skill in this engine;
 data and chapter-rule tuning has run out of levers for them.
+
+## Round 12 (10 Dec): take-goal AI
+- AI: with a take goal (or take path) on screen, the chapter side's AI favours attacks on the goal towns (+6 on the target pick) and
+  values massing next to them. Why: in c22 it attacked Pontika, Chrysopolis and Halmyra but never the goal towns. Competent bot:
+  c10 4 -> 5/16, c07 7 -> 10/16, c28 0 -> 2/16, c22 1 -> 2/16; take-path chapters stable except c32 (9 -> 12/16) and c39 (10 -> 6/16).
+- Limits after it: c32 12 (11/16), c39 9 (7/16), c10 6 (competent 15/32, random 2/38 = 5.3%: borderline, not counted).
+- Count unchanged at **43/60**. Gates: rules-test 110/110, camp-test OK, chapters-test OK 60 (both runs), challenge-test PASS,
+  monkey seeds 1/2/3 872/911/898 taps 0 errors 0 stuck, build-all --quick 25/25 scenarios PASS.
