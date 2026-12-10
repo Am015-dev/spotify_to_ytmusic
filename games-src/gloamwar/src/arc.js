@@ -125,14 +125,14 @@ var ARC = (function () {
     switch (g.k) {
       case 'walk': return g.t && G.F.taint > g.t ? 0 : Math.min(1, X.walked(G) / g.n);
       case 'road': return Math.min(1, (G.F.road + 1) / (g.n + 1));
-      case 'taint': return Math.min(1, G.F.taint / g.n);
+      case 'taint': return Math.min(1, X.tv(G, g) / g.n);
       case 'war': var ns = g.nats || [g.nat], t = 0; ns.forEach(function (n) { t += Math.max(0, 3 - G.pol[n].s) / 3; }); return Math.min(t / ns.length, g.env ? ((G.scn && G.scn.env) || 0) / g.env : 1);
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === me; }).length / (g.n || g.rids.length);
       case 'vp': return Math.min(1, vpOf(G, me) / g.n);
       case 'hold': return g.rids.filter(function (r) { return controller(G, r) === me && (!g.gar || X.gar(G, r, me) >= g.gar); }).length / g.rids.length;
       case 'clear': return armyAt(G, g.rid, other(me)) ? 0 : g.occ && !armyAt(G, g.rid, me) ? 0.5 : 1;
       case 'safe': return G.F.taint < g.n ? 1 : 0;
-      case 'kill': return Math.min(1, COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length / g.n);
+      case 'kill': return Math.min(1, X.kv(G, g) / g.n);
     }
     return 0;
   };
@@ -340,14 +340,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
     switch (g.k) {
       case 'walk': return Math.min(g.n, CAMPX.walked(G)) + '/' + g.n + ' steps' + (g.t ? ' · corruption ' + G.F.taint + '/' + g.t : '');
       case 'road': return G.F.road < 0 ? 'reach the road' : 'road ' + G.F.road + '/' + g.n;
-      case 'taint': return 'corruption ' + G.F.taint + '/' + g.n;
+      case 'taint': return (g.own ? 'your hunts ' : 'corruption ') + CAMPX.tv(G, g) + '/' + g.n;
       case 'war': var ns = g.nats || [g.nat]; if (ns.length === 1) return NATIONS[ns[0]].short + (G.pol[ns[0]].s === 0 ? ' at war' : ' ' + G.pol[ns[0]].s + ' to war') + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : ''); return ns.filter(function (n) { return G.pol[n].s === 0; }).length + '/' + ns.length + ' nations at war' + (g.env ? ' · envoys ' + Math.min(g.env, G.scn.env || 0) + '/' + g.env : '');
       case 'hold': return 'hold ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + g.rids.length + ' to turn ' + G.scn.lim + (g.gar ? ', ' + g.gar + ' soldiers each' : '');
       case 'take': return 'taken ' + g.rids.filter(function (r) { return controller(G, r) === s; }).length + '/' + (g.n || g.rids.length);
       case 'vp': return vpOf(G, s) + '/' + g.n + ' points';
       case 'clear': return armyAt(G, g.rid, other(s)) ? 'army at ' + REG[g.rid].n : 'cleared';
       case 'safe': return 'corruption under ' + g.n;
-      case 'kill': return 'struck ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n;
+      case 'kill': return 'struck ' + CAMPX.kv(G, g) + '/' + g.n;
     }
     return '';
   };

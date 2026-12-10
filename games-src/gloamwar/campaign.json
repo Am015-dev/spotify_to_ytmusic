@@ -2911,9 +2911,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Push the Relic's corruption to 4 by the end of turn 8.",
+    "text": "Corrupt the Relic by 5 with your own hunts by the end of turn 8. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
-    "n": 4
+    "n": 5,
+    "own": 1
    },
    "twist": null,
    "hints": true,
@@ -6761,14 +6762,15 @@
    },
    "setup": {
     "side": "G",
-    "lim": 2,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the Relic's corruption to 7 by the end of turn 2.",
+    "text": "Corrupt the Relic by 4 with your own hunts by the end of turn 6. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
-    "n": 7
+    "n": 4,
+    "own": 1
    },
    "twist": null,
    "hints": false,
@@ -6807,10 +6809,6 @@
      "comp",
      "aldertor",
      0
-    ],
-    [
-     "taint",
-     2
     ],
     [
      "pol",
@@ -8226,9 +8224,10 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Strike down 3 companions by the end of turn 8.",
+    "text": "Strike down 1 companion with your own hunts by the end of turn 8. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "kill",
-    "n": 3
+    "n": 1,
+    "own": 1
    },
    "twist": null,
    "hints": false,
@@ -8265,12 +8264,8 @@
    "ops": [
     [
      "comp",
-     "scorchford",
+     "yarrowdale",
      0
-    ],
-    [
-     "taint",
-     4
     ],
     [
      "pol",
@@ -11652,14 +11647,15 @@
    },
    "setup": {
     "side": "G",
-    "lim": 8,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Push the Relic's corruption to 10 by the end of turn 8.",
+    "text": "Corrupt the Relic by 4 with your own hunts by the end of turn 9. Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.",
     "k": "taint",
-    "n": 10
+    "n": 4,
+    "own": 1
    },
    "twist": null,
    "hints": false,
@@ -11698,10 +11694,6 @@
      "comp",
      "glimwash",
      0
-    ],
-    [
-     "taint",
-     5
     ],
     [
      "pol",

@@ -394,10 +394,10 @@ TB.goalInfo = function (G) {
     case 'clear': i = !armyAt(G, g.rid, other(me)); out.marks.push({ rid: g.rid, ok: i }); out.parts.push(i ? 'Army gone' : 'Army still there'); break;
     case 'walk': out.parts.push('Steps ' + Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)) + '/' + g.n); break;   // same count as the win test (campaign.js X.walked)
     case 'road': out.parts.push(G.F.road < 0 ? 'Not on the road yet' : g.n > 0 ? 'Road step ' + G.F.road + '/' + g.n : 'On the road'); break;
-    case 'taint': out.parts.push('Corruption ' + G.F.taint + '/' + g.n); break;
+    case 'taint': out.parts.push((g.own ? 'Your hunts ' : 'Corruption ') + CAMPX.tv(G, g) + '/' + g.n); break;
     case 'safe': out.parts.push('Corruption ' + G.F.taint + ', lose at ' + g.n); break;
     case 'vp': out.parts.push('Points ' + vpOf(G, me) + '/' + g.n); break;
-    case 'kill': out.parts.push('Struck down ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n); break;
+    case 'kill': out.parts.push('Struck down ' + CAMPX.kv(G, g) + '/' + g.n); break;
   }
   return out;
 };

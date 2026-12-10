@@ -49,7 +49,7 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
     case 'war': return m.a === 'dip' && (g.nats || [g.nat]).indexOf(m.n) >= 0 ? 4 : m.a === 'csep' ? 0.5 : 0;
     case 'walk': case 'road': return m.a === 'cmove' || m.a === 'chide' ? 2.5 : 0;
     case 'safe': return m.a === 'chide' ? 1.5 : 0;
-    case 'taint': return m.a === 'nzmove' ? 2 : 0;
+    case 'taint': return m.a === 'nzmove' && !g.own ? 2 : 0;   // own-hunt chapters (goal.own): finding the riders is the player's job, not the lit button's
     case 'take': case 'clear': case 'vp': case 'hold':
       if (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie') { var t = sAtk(s, m), rs = g.rids || (g.rid ? [g.rid] : []); return t && (rs.indexOf(t.to) >= 0 || g.k === 'vp' && settleVal(t.to) >= 1) ? 3 : 0.5; }
       return m.a === 'amove' || m.a === 'lmove' ? 0.5 : 0;
@@ -126,7 +126,7 @@ SIMPLE.pair = function (ms, aiM, alts) {   // up to three legal choices of a dif
   if (aiM && !out.some(function (o) { return sEq(o.m, aiM); })) { if (dup(aiM)) out = out.filter(function (o) { return o.m.t !== aiM.t; }); out.push({ m: aiM }); }
   (alts || ms).forEach(function (m) { if (out.length < 3 && !dup(m)) out.push({ m: m }); });
   var key = function (o) { return o.m.t === 'hunt' ? o.m.n : 0; };
-  if (out.every(function (o) { return o.m.t === 'hunt'; })) out.sort(function (a, b) { return key(a) - key(b); });
+  if (out.every(function (o) { return o.m.t === 'hunt'; })) { var dn = G.scn && G.scn.goal && G.scn.goal.own ? -1 : 1; out.sort(function (a, b) { return dn * (key(a) - key(b)); }); }   // own-hunt chapters list the hard hunt first
   return out.length ? out : [{ m: aiM }];
 };
 SIMPLE.battleDec = function (ms) {
@@ -176,6 +176,7 @@ SIMPLE.decide = function () {
     if (p.h === 'damage') return { opts: SIMPLE.pair(ms, aiM) };
     var it = SIMPLE.intent;
     if (it && p.h === 'attack' && it.to) { var a = ms.filter(function (m) { return m.t === 'atk' && m.to === it.to; })[0]; SIMPLE.intent = null; if (a) return { auto: a }; }
+    if (p.h === 'nzmove' && G.scn && G.scn.goal && G.scn.goal.own) { var nl = ms.filter(function (m) { return m.t === 'nz' && m.to === G.F.loc; })[0]; if (nl && !sentNear(G)) return { auto: nl }; }   // riders go where the button's label points (the Relic's last-seen place), not the AI's gate trick
     if (it && p.h === 'amove' && it.mv) { var b = ms.filter(function (m) { return m.t === 'mv' && m.from === it.mv.from && m.to === it.mv.to; })[0]; SIMPLE.intent = null; if (b) return { auto: b }; }
     return { auto: aiM };
   }

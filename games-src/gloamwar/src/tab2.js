@@ -283,10 +283,10 @@ T2.goalNum = function () {   // the chapter goal as a have/need count with its i
       case 'war': var ns = g.nats || [g.nat]; o.ico = 'bell'; o.w = 'At war'; o.need = ns.length; o.have = ns.filter(function (n) { return G.pol[n].s === 0; }).length; break;
       case 'walk': o.ico = 'boot'; o.w = 'Relic steps'; o.need = g.n; o.have = Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)); break;
       case 'road': o.ico = 'fire'; o.w = 'Road steps'; o.need = g.n || ROAD_STEPS; o.have = Math.max(0, G.F.road); break;
-      case 'taint': o.ico = 'skull'; o.w = 'Corruption'; o.need = g.n; o.have = G.F.taint; break;
+      case 'taint': o.ico = 'skull'; o.w = g.own ? 'Your hunts' : 'Corruption'; o.need = g.n; o.have = CAMPX.tv(G, g); break;
       case 'safe': o.ico = 'shield'; o.w = 'Survive turns'; o.need = G.scn.lim || 0; o.have = Math.min(G.turn, o.need); break;
       case 'vp': o.ico = 'laurel'; o.w = 'Points'; o.need = g.n; o.have = vpOf(G, me); break;
-      case 'kill': o.ico = 'skull'; o.w = 'Struck down'; o.need = g.n; o.have = COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; break;
+      case 'kill': o.ico = 'skull'; o.w = g.own ? 'Your hunts struck' : 'Struck down'; o.need = g.n; o.have = CAMPX.kv(G, g); break;
       case 'clear': o.ico = 'swords'; o.w = 'Army driven out'; o.need = 1; o.have = armyAt(G, g.rid, other(me)) ? 0 : 1; break;
     }
   } catch (e) { }
