@@ -293,3 +293,7 @@ html.rd #prompt .acts .btn:not(.primary){background-color:#efe1bf!important;back
 /* phone: the picked card stays in the hand (ring only); its grown copy (.rd-lift, tbl.js rdLift) floats above the board so the scrolling hand never crops it */
 html.rd.ph .mine .hand>.card.bf-picked{transform:none!important}
 html.rd .rd-lift{box-shadow:0 0 0 3px #ffd76a,0 18px 40px rgba(0,0,0,.75)!important;transition:none!important;animation:none!important}
+/* a greyed-out button still answers a tap (rdTip says why); the note itself */
+html.rd #prompt .btn.off{opacity:.6;filter:saturate(.4)}
+.rd-tip{position:fixed;z-index:70;max-width:min(320px,calc(100vw - 16px));padding:8px 12px;border-radius:10px;background:#f3e5c4;color:#2b1a10;border:2px solid #7a5428;box-shadow:0 8px 20px rgba(0,0,0,.5);font:600 15px/1.3 "Alegreya Sans",var(--hand);pointer-events:none}
+html.rd .felt .pile{cursor:pointer}  /* iPhone Safari only sends a click to things that look tappable */

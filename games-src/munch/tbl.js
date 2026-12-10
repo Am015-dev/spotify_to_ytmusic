@@ -125,3 +125,16 @@ function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());c
   e.style.setProperty('--ls',s.toFixed(3));e.style.setProperty('--lx',x.toFixed(1)+'px');e.style.setProperty('--ly',y.toFixed(1)+'px')}
 // phone: the fight's Run / Help / Fight! go to the bottom bar, above the one-line status (the stage keeps the room for the card)
 function rdBtns(){if(!document.documentElement.classList.contains('ph'))return;const f=document.querySelector('.arena>.fbtns'),pr=document.querySelector('#prompt');if(f&&pr)pr.prepend(f)}
+
+// a short note next to something that cannot act right now (a deck, a greyed-out button), so no tap goes unanswered
+function rdTip(el,txt){document.querySelectorAll('.rd-tip').forEach(x=>x.remove());if(!el||!txt)return;const r=el.getBoundingClientRect();const t=document.createElement('div');t.className='rd-tip';t.setAttribute('role','status');t.textContent=txt;document.body.appendChild(t);
+  const w=t.offsetWidth,h=t.offsetHeight;let x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);t.style.left=x+'px';t.style.top=y+'px';clearTimeout(RD.tipT);RD.tipT=setTimeout(()=>t.remove(),3200)}
+// iPhone Safari sends no click for a tap on a plain element (a glowing pile, the hero, a seat): when a short touch press-and-release
+// on a game target gets no click from the browser, send the click ourselves (a real click, if it comes, wins and nothing doubles)
+RD.TAPSEL='[data-bfz],.bf-tgt,.pile,.bfdoor,.seat,[data-opp],.arena .card,.mine .gear,.mine .bfav';
+document.addEventListener('click',()=>{RD.clicked=Date.now()},true);
+document.addEventListener('pointerdown',e=>{const el=e.pointerType==='mouse'?null:e.target.closest(RD.TAPSEL);RD.pd=el?{el,x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+document.addEventListener('pointerup',e=>{const d=RD.pd;RD.pd=null;if(!d||Date.now()-d.t>600||Math.hypot(e.clientX-d.x,e.clientY-d.y)>12||!d.el.contains(e.target))return;const t0=Date.now();setTimeout(()=>{if(!(RD.clicked>=t0)&&d.el.isConnected)d.el.click()},90)},true);
+document.addEventListener('click',e=>{if(!G||BF.pick!=null||BF.drag)return;const pl=e.target.closest('.pile');if(!pl||e.target.closest('[data-card],.bf-tgt')||pl.classList.contains('bf-tgt'))return;
+  const me=viewSeat();if(pl.classList.contains('pl')){if(me>=0&&validMoves(me).some(m=>m.act==='kick')){bfKick();return}rdTip(pl,`Door deck: ${G.door.length} cards left, ${G.dd.length} thrown away.`)}
+  else rdTip(pl,`Treasure deck: ${G.tr.length} cards left, ${G.td.length} thrown away.`)});

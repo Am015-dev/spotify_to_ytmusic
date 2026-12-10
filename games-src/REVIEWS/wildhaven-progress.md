@@ -10,8 +10,16 @@
 - Full runs: `tests/run-play.js` plays whole quick games through the page (WebKit iPhone 15, Chromium PC) with alignment + containment every turn; `--policy random` checks random moves lose.
 - WebKit blind tester (`tests/table-blind.js --webkit`): starter tables 1-3 + scenario 1 PASS, 73 taps.
 
+## Wake 10 Dec 08:30 UTC
+- 3 full runs each on WebKit iPhone 15 and Chromium PC (`tests/run-play.js`): 6/6 finished, 0 alignment issues, 0 containment issues on every turn;
+  the same seeds played engine-only give identical scores (UI == engine). Random moves: 3/3 lost (-105, -85, -52 vs 0-7).
+- Fixed: buildings are round medallions like the animals (no square picture tiles); your money is a coin stack in the bottom row
+  (tap = Table view); occupied pens get a bush/log/trough in their other cells; choice cards show a short title with the explanation
+  small underneath; Safari 393x659: thinner frame/padding (cells 35 -> 36.6 px), the board never moves there either, the result card
+  fits both buttons without scrolling.
+- WebKit blind tester: PASS (73 taps). Oracle, diet-audit, rules-text PASS after the changes.
+
 ## Remaining
 - Clarity for new players (review 8): money / X-token / slot strength not explained on the table; choice rows read like rule text.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
-- Pens of 3-5 cells with one animal look sparse (one medallion in the middle cell).
 - Babies / visitors / income as physical objects not done.

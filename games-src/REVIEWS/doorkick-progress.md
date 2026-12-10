@@ -1,0 +1,44 @@
+# Doorkick Dungeon: play-through progress (iPhone WebKit + PC Chromium)
+
+Goal (owner): plays like the card game on an iPhone, readable centre cards, no stuck or unclickable state, random taps lose,
+every visible element does something.
+
+How it is checked each round: a first-time-player driver plays 3 runs (random taps, sensible, losing) on WebKit iPhone 15 and
+on Chromium 1366x768 (timers sped up; a tap that changes nothing 45 times in a row = stuck, with a screenshot), plus a sweep that
+taps every visible element on the board and in a fight and lists the ones that change nothing. Scenario suite, readable-test and
+logic-test run before each push.
+
+## Fixed (10 Dec)
+- iPhone: tapping a plain target (glowing discard pile, the hero, a rival seat, the door deck) did nothing, because Safari sends
+  no click for a tap on a plain element. Discard by tapping, playing onto the hero and kicking from the deck now work on WebKit
+  (a short touch press-and-release on a game target that gets no click from the browser is turned into one; no double taps).
+- Door and treasure decks did nothing when tapped. Doors now kicks the door when you may kick; otherwise both say how many
+  cards are left and how many were thrown away.
+- The greyed-out Sell button did nothing when tapped. It now says why you can't sell yet (needs 1000 gold of items at once,
+  how much yours add up to, or no selling at level 9).
+- Phone: the picked card grew inside the scrolling hand and was cropped (name cut off, pushed against the screen edge). It now
+  grows as a floating copy above the board, fully readable; the real card stays ringed in the hand and takes the taps.
+- Discard prompt said "drag extras to discard"; it now says "tap or drag".
+- Earlier the same day: PC top bar 5 buttons, Kick and Sell one width, door deck no longer spins away on a boss clip, menu panel
+  and story-map nodes keep one size before and after the painted frames load.
+
+## Results
+- Dead-element sweep, current build: PC board 0 dead of 64, PC fight 0 of 78.
+- Losing runs (PC) played to the end twice: a computer player won on turn 24 and on turn 25, the human stayed at level 1.
+- Discard by tapping on WebKit: tap a card, tap the glowing pile, hand goes 9 -> 8 (was stuck before the fix).
+- Scenarios 63/63, readable-test all pass, logic-test 201/201.
+
+## Remaining (worst first)
+- Seen once on WebKit (sensible run, 10 Dec 09:10): the card panel stood open over the bottom half with an EMPTY title bar
+  and no close button (zoom of a face-up treasure discard), and the driver found nothing else to tap for 135 taps. Opening
+  and closing the discard zoom by hand works; not reproduced on demand yet. Next: catch the state (GX.open, classes) when it
+  happens and make any open card panel always carry its close button.
+- Losing runs on PC end correctly (computer wins, turn 24-25). Random and sensible runs on both engines still end on the
+  time limit or on driver loops (they keep re-opening card zooms), so "random taps lose" and a full WebKit game are not yet
+  proven by a finished run.
+- Many "dead" taps on a panel's close button in the sped-up runs are taps landing while the panel slides shut (timers run 8x);
+  the panel itself closes fine by hand on both engines.
+- Text under 11.5px for half a second in live games: the copy of a played card that flies from the hand to the table
+  (gfx.js ghost) is drawn outside the hand at the default card size. Never seen in a still state; cosmetic.
+- Rare on PC: the card-zoom panel's close button reported as doing nothing once in a long random run; not reproduced since.
+- "You found: ... / It went into your hand" stays in the middle through the end-of-turn discard (informative, blocks nothing).
