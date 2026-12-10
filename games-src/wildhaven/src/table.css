@@ -480,3 +480,5 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
   .wh-fcard p { margin: 2px 0 !important; font-size: 14px !important; line-height: 1.25 !important; }
 }
 #wht.wht-ph.wht-evon .wht-dock > .wht-acts, #wht.wht-ph.wht-evon .wht-dock > .wht-purse, #wht.wht-ph.wht-evon .wht-dock > .wht-hpile, #wht.wht-ph.wht-evon .wht-dock > .wht-hand { display: none !important; }
+#wht .wht-tok.wht-xtok small { font-size: 12px; font-weight: 600; }
+.wh-abody image, .wh-bpic image { filter: brightness(1.18) saturate(1.12) contrast(1.04); }
