@@ -23,6 +23,7 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   phone this was 2 taps per extra card with no shortcut.
 - PC: "choose a card" questions (lose an item, loot a body, ...) showed tiny cards with 7 px names; now named buttons at 17 px.
 - Phone: the floating picked card no longer shows 5 px type and rules lines.
+- PC: the rivals panel showed their race, class and gear as 7 px cards; now 14 px.
 - A card a rival plays flew to the table at 64 px wide with 7 px text; it now flies at 140 px (PC) / 104 px (phone), name 16/13 px.
 - Phone: the floating copy of a picked card lost the hand's text sizes (gold and treasure numbers 7 px); it keeps them now.
 - End screen: Play again / Menu labels centred.
@@ -38,6 +39,7 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   and story-map nodes keep one size before and after the painted frames load.
 
 ## Results
+- Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
 - WebKit SENSIBLE game played to the end with no stuck state (12:26): a computer won on turn 46, the human level 1.
 - Full games played to the end with no stuck state: WebKit losing three times (also turn 21) (computer wins turn 60 and turn 81, human level 1),
   PC losing (turns 24, 25, 66, 104), PC random (turn 47 and turn 29, human level 1 and 3), PC sensible (turn 96).
