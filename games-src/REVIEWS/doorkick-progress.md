@@ -42,7 +42,15 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   and story-map nodes keep one size before and after the painted frames load.
 
 ## Results
+- ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
+  level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
+  (turns 81, 96), PC losing (turns 24-110). Random play has lost every finished game on both engines.
+- Lesson 4 "Run away" on WebKit: one tap on Run -> three stars and the rule explained.
 - Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
+- Round 14:10: 4 of 6 runs finished with no stuck state: losing WebKit (turn 78) and PC (turn 72), sensible WebKit (turn 101)
+  and sensible PC (turn 81, first finished sensible PC game since the morning). No text under 11.5 px in any run.
+- Lessons: the lesson card now stays above the floating +1 numbers (they covered its stars).
+- Lesson 1 "Gear up" on WebKit: tap item, tap the glowing hero, three items -> strength 7 -> three stars, Retry / Next lesson.
 - Story mode on WebKit: map -> chapter 1 intro (Next, Next, Start) -> setup -> 10 turns played with Kick, Run, End turn and
   Discard for me, no stuck state, no page error.
 - WebKit SENSIBLE game played to the end twice (turn 46, turn 97). Losing finished again on WebKit (turn 36) and PC (turn 58).
@@ -66,8 +74,7 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 ## Remaining (worst first)
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
   stop seen once is not the clip; not seen again in 4 WebKit runs since.
-- Random runs on WebKit (897 taps) and sensible on PC still end on driver loops (card panels); random play has finished on PC
-  twice with the human low, and on WebKit the human has never been ahead.
+- Some runs still stop on driver loops (card panels, picks) before the end; every such stop checked by hand works.
 - The empty-panel stops in earlier WebKit runs were the old test speed-up (it gave every element a 1 ms transition); at real
   timing they never happen.
 - "You found: ... / It went into your hand" stays in the middle through the end-of-turn discard (informative, blocks nothing).

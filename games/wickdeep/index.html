@@ -7847,14 +7847,14 @@ function quickPlay() {
 }
 function showParty() {
   var s = $('start'); s.innerHTML = ''; var pick = ['warden', 'ringer'];
-  s.appendChild(el('div', 'logo', 'HEROES')); s.appendChild(el('p', 'sub', 'Pick 1 to 4. Two is a good start.'));
+  s.appendChild(el('div', 'logo', 'HEROES')); s.appendChild(el('p', 'sub', 'Pick 2 to 4. Playing alone? Run two heroes yourself.'));
   var grid = el('div', 'heroes');
   function draw() {
     grid.innerHTML = '';
     D.HERO_ORDER.forEach(function (h) {
       var H = D.HERO[h], d = el('button', 'hpick' + (pick.indexOf(h) >= 0 ? ' on' : '')); d.type = 'button';
       d.appendChild(el('span', 'ck', '✓')); d.appendChild(tileCanvas(H.tile)); d.appendChild(el('b', '', esc(H.n))); d.appendChild(el('small', '', esc(H.role) + '<br>HP ' + H.hp[0] + ' · ' + H.hand + ' cards'));
-      d.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); draw(); go.disabled = !pick.length; });
+      d.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); draw(); go.disabled = pick.length < 2 || pick.length > 4; go.textContent = pick.length < 2 ? 'Pick at least 2 heroes' : pick.length > 4 ? 'At most 4 heroes' : 'Start campaign'; });
       grid.appendChild(d);
     });
   }
@@ -8456,7 +8456,7 @@ window.WDUI = { doMove: doMove, refresh: refresh, startScenario: startScenario, 
   setInterval(nxUpdate, 400); addEventListener('resize', nxUpdate);
   addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
   addEventListener('transitionend', nxUpdate, true);
-  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   // the strip takes the top of the board: keep the map below it
   var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing

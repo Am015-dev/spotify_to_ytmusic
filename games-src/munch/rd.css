@@ -313,3 +313,4 @@ html.rd.ph .gxc-act small{display:none!important}  /* the flavour line did not f
 html.rd.ph .gxc-act b{position:static!important;transform:none!important;font-size:16px!important;line-height:38px!important}
 html.rd .gxc-lab{font-size:15px!important}html.rd .gxc-node.locked .gxc-lab{opacity:.85!important}html.rd:not(.ph) .gxc-act b{font-size:15px!important}  /* story map: chapter labels readable, locked ones less faded */
 html.rd #dkCard .opts .btn{padding-left:22px!important;padding-right:16px!important}  /* card menu options: text clear of the painted button edge */
+html.rd body:has(.gxst-card) .bffloat{z-index:calc(var(--gxst-z,100) - 1)!important}  /* lesson card stays on top of the floating +1 numbers */
