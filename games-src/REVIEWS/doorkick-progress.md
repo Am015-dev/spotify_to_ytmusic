@@ -43,6 +43,9 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 ## Results
 - Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
+- Round 14:10: 4 of 6 runs finished with no stuck state: losing WebKit (turn 78) and PC (turn 72), sensible WebKit (turn 101)
+  and sensible PC (turn 81, first finished sensible PC game since the morning). No text under 11.5 px in any run.
+- Lesson 1 "Gear up" on WebKit: tap item, tap the glowing hero, three items -> strength 7 -> three stars, Retry / Next lesson.
 - Story mode on WebKit: map -> chapter 1 intro (Next, Next, Start) -> setup -> 10 turns played with Kick, Run, End turn and
   Discard for me, no stuck state, no page error.
 - WebKit SENSIBLE game played to the end twice (turn 46, turn 97). Losing finished again on WebKit (turn 36) and PC (turn 58).
