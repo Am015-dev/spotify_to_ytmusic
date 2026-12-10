@@ -26,7 +26,7 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
   (the first run right after a build has twice failed one chapter; re-runs pass), cards-test 96/96 + 96/96, camp-test OK.
 
 ## Remaining
-- **Chapters on target (random <= 5%, competent 40-70%)**: **43/60** (10 Dec, rounds 10-12; c10 borderline at random 5.3%; changed chapters judged on 32-48 games,
+- **Chapters on target (random <= 5%, competent 40-70%)**: **about 44/60** (10 Dec, round 13; fresh 16-game count: 27 strict, 42 with one random win allowed; c10 borderline; changed chapters judged on 32-48 games,
   the rest on the fresh 16-game count). Goal 50/60 not met.
   - Competent bot too weak, and random as good as competent: the hunting chapters (c13 c25 c31 c41). Corruption there comes
     from the rival walking, not from the hunter's skill; easing the rival's caution helps random as much as the bot. These need
@@ -35,5 +35,6 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
     while camp-test requires the starting position to win by holding.
   - Random still wins a little (2-9 of 16-48): c04 c51 c19 c45 c54 c08 c11.
 - Lit-follower (always the first lit button) still wins about 26% (was 53%); fixing that needs the simple-play button order (UI).
+- chapters-test: an occasional first-run failure is `c23: no end after 6001 moves, turn 5` (the page game did not end at its limit); re-runs pass. Possibly a rare loop at the limit: for the engine/test owner.
 - Expert AI is not reliably stronger than competent (2/12 chapters show the 15-point gap).
 - Camera follows the action and iPhone step clarity: owned by the camera/presentation worker. Not touched in this pass (by brief).
