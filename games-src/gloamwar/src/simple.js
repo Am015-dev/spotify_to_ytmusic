@@ -147,6 +147,7 @@ SIMPLE.battleDec = function (ms) {
     if (!bc || bp - p0 < 15) return { auto: noCard };
     return { opts: [{ m: noCard }, { m: bc }], scene: 1 };
   }
+  if (st === 'cont' && ((B.round || 0) >= 12 || units(B.as === UI.side ? bArmies(G, B).att : bArmies(G, B).def) === 0)) { var cz = ms.filter(function (m) { return m.t === 'cease'; })[0]; if (cz) return { auto: cz }; }   // leaders only, or 12 rounds without a result: stop the battle
   if (st === 'cont' || st === 'choose') return { opts: SIMPLE.pair(ms, aiM), scene: 1 };
   if (st === 'retreat') { var alt = aiM.t === 'stand' ? ms.filter(function (m) { return m.t === 'walls'; })[0] || ms.filter(function (m) { return m.t === 'retreat'; })[0] : { t: 'stand' }; return alt ? { opts: [{ t: 'stand' }, alt, aiM].filter(function (m, i, a) { return a.findIndex(function (x) { return sEq(x, m); }) === i && ms.some(function (y) { return sEq(y, m); }); }).slice(0, 2).map(function (m) { return { m: m }; }), scene: 1 } : { auto: aiM }; }   // Stand first (the rules' default), never the AI's pick first
   return { auto: aiM };
