@@ -664,7 +664,7 @@ var WHT = (function () {
         if (s.spons[seat] !== b.spons[seat]) mark('sponsor');
         if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + (WHP.state().ai && seat === H ? ' got ' : ' took ') + numw(s.m[seat] - b.m[seat]) + ' coins';   // money that arrives on the rival's turn (income) is 'got', not 'took'
         if (!said && s.cons[seat] > b.cons[seat]) said = who(G, seat) + ' gained conservation points';
-        if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained reputation';
+        if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained some reputation';
       });
       if (s.disp !== b.disp) { changed.push('display'); G.disp.forEach(function (id, i) { if ((b.disp.split(',')[i] || '') !== (id || '')) ringOn(R.disp.querySelector('[data-disp="' + i + '"]'), 'display'); }); }
       if (s.brk !== b.brk) { changed.push('break'); ringOn(root.querySelector('[data-k="brkmk"]'), 'break'); }
