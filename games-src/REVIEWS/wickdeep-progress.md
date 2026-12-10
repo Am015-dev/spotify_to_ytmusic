@@ -47,6 +47,6 @@ Fixed:
   action row fits.
 
 ## Remaining
-- Random taps: WebKit random run did not win scenario 2 in 3000 taps; engine fuzz random bot 3.2%.
+- Random taps on WebKit: lost scenario 1 and scenario 4, never won scenario 2 in 4500 taps (0 dead, 0 stuck); engine fuzz random bot 3.2%.
 - Teaching: three casual testers followed the taps but could not explain initiative, card halves, lost vs played; the teaching ladder
   (scenarios 1-5 with fewer pieces, one concept per scenario) is the real fix and is not built. Monster standee numbers are unexplained.
