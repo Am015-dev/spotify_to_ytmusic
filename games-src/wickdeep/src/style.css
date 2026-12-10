@@ -908,3 +908,9 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
   #tray.hand3 .fan.grid2~.harr{display:none!important}
 }
 @media (max-width:700px){.gx-dock.slim .gx-dock-body{min-height:0!important}}
+/* phone readability floor (13px) for labels the sweep found at 11-12px */
+@media (max-width:700px){
+  #prompt,.pile em,.cd.wc .nm,.cd.wc .aw,.cd.wc .art.pa .gem,.cd.wc .ord1,.pname,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:13px!important}
+  .cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}
+  .cd.wc .ord1{height:20px;line-height:18px}
+}
