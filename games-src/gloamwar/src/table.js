@@ -71,7 +71,7 @@ TB.defs = function () {   // one <g> per figure in the map's <defs>, used by eve
     '<radialGradient id="tbsmoke"><stop offset="0" stop-color="#3a3530" stop-opacity=".75"/><stop offset="1" stop-color="#3a3530" stop-opacity="0"/></radialGradient>';
   Object.keys(FIGS).forEach(function (k) {
     var u = TB.slotUrl('fig-' + k), b = SLOTBOX[k] || [-20, -60, 40, 60];
-    h += '<g id="fg-' + k + '">' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
+    h += '<g id="fg-' + k + '"><ellipse cx="' + (b[2] * .18).toFixed(1) + '" cy="1" rx="' + (b[2] * .5).toFixed(1) + '" ry="' + (b[2] * .17).toFixed(1) + '" fill="#140a04" opacity=".55"/>' + (u ? '<image href="' + u + '" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" preserveAspectRatio="xMidYMax meet"/>' : FIGS[k]) + '</g>';
   });
   d.innerHTML = h;
 };

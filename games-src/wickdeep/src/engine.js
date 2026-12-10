@@ -129,8 +129,9 @@
         else if (legend[ch]) {
           var L = legend[ch];
           if (L.boss || L.obj || L.ally) place.push({ k: k, L: L, kind: L.boss ? 'boss' : L.ally ? 'ally' : 'obj' });
-          else { var w = L.n[colKey] || L.n[0]; if (w && w !== '-') place.push({ k: k, L: L, elite: w === 'e' }); }
+          else if (L.n) { var w = L.n[colKey] || L.n[0]; if (w && w !== '-') place.push({ k: k, L: L, elite: w === 'e' }); }
           if (L.t) h.t = L.t;
+          if (L.tc) h.tc = L.tc; if (L.td != null) h.td = L.td;   // condition traps: {t:'trap', tc:'poi'} (td = damage, 0 for condition only)
         }
         hex[k] = h;
       }
@@ -300,7 +301,7 @@
   }
   function startTurnFx(G, f) {
     // wound: 1 damage at the start of the turn
-    if (f.cond.wnd) { ev(G, { e: 'wound', id: f.id }); damage(G, f, 1, null, true); }
+    if (f.cond.wnd) { ev(G, { e: 'wound', id: f.id }); damage(G, f, 1, null); }   // a hero may lose cards to negate it (truth DMG-7)
   }
   // ---------- hero turn ----------
   function startHeroTurn(G, f) {
@@ -310,10 +311,14 @@
     sums.forEach(function (s) { if (G.done) return; startTurnFx(G, s); if (fig(G, s.id) && !s.cond.stn) summonTurn(G, s); endFigTurn(G, s); });
     if (G.done || checkEnd(G)) return true;
     startTurnFx(G, f);
+    if (G.pend) { G.ask = G.pend; G.pend = null; G.resume = 'hstart'; return true; }
     if (f.exh) return false;
+    return heroTurnBody(G, f);
+  }
+  function heroTurnBody(G, f) {
     if (f.lrest) {
       if (f.disc.length) { G.ask = { h: 'lrest', id: f.id }; return true; }
-      finishLongRest(G, f, null); endHeroTurn(G, f); return false;
+      finishLongRest(G, f, null); endHeroTurn(G, f); return true;   // endHeroTurn already moved on
     }
     G.act = { id: f.id, step: 'first', used: [], q: [], i: 0 };
     G.ask = { h: 'first', id: f.id };
@@ -531,7 +536,7 @@
       if (o.jump && !last) continue;
       if (h.t === 'door' && !h.open) { h.open = true; G.dopen = null; ev(G, { e: 'door', k: k }); h.rooms.forEach(function (r) { reveal(G, r); }); }
       if (!o.fly) {
-        if (h.t === 'trap') { var td = D.trapDmg(G.L); ev(G, { e: 'trap', id: f.id, k: k, v: td }); h.t = 'f'; damage(G, f, td, null); if (!fig(G, f.id) || f.exh) { ev(G, { e: 'move', id: f.id, path: [from].concat(path.slice(0, i + 1)) }); return; } }
+        if (h.t === 'trap') { var td = h.td != null ? h.td : D.trapDmg(G.L), tc = h.tc; ev(G, { e: 'trap', id: f.id, k: k, v: td, c: tc }); h.t = 'f'; delete h.tc; delete h.td; if (tc) addCond(G, f, tc); damage(G, f, td, null); if (!fig(G, f.id) || f.exh) { ev(G, { e: 'move', id: f.id, path: [from].concat(path.slice(0, i + 1)) }); return; } }
         else if (h.t === 'haz') { var hd = Math.floor(D.trapDmg(G.L) / 2); ev(G, { e: 'haz', id: f.id, k: k, v: hd }); damage(G, f, hd, null); if (!fig(G, f.id) || f.exh) { ev(G, { e: 'move', id: f.id, path: [from].concat(path.slice(0, i + 1)) }); return; } }
       }
     }
@@ -629,7 +634,7 @@
     m.elems.forEach(function (x) { (G.infq = G.infq || []).push(x); });
     var pend0 = G.pend, alive = damage(G, tgt, dmg, att);
     var rest = { a: att.id, t: tgt.id, spec: a, conds: m.conds, heal: m.heal };
-    if (G.pend && G.pend !== pend0 && G.pend.id === tgt.id) { G.pend.after = clone(rest); return; }
+    if (G.pend && G.pend !== pend0 && G.pend.id === tgt.id) { G.pend.after = clone(rest); G.pend.prc = Math.max(0, (a.pierce || 0) + (hi ? itemBonus(att, 'prc') : 0) - shieldOf(G, tgt)); return; }
     attackRest(G, rest, alive);
   }
   // the part of an attack after its damage: conditions and push/pull (target still standing), modifier heal, retaliate
@@ -774,12 +779,12 @@
   function monsterStep(G, m, a, acts, Q) {
     var info = monInfo(G, m);
     if (a.t === 'move') {
-      if (m.cond.imm) return;
-      var nextAtk = null; for (var j = Q.ai; j < acts.length; j++) if (acts[j].t === 'atk') { nextAtk = monsterAttackSpec(G, m, clone(acts[j]), info); break; }
+      if (m.cond.imm || info.mv == null) return;   // a dash for move: it never moves (truth MON-3)
+      var nextAtk = null; for (var j = Q.ai; j < acts.length && info.atk != null; j++) if (acts[j].t === 'atk') { nextAtk = monsterAttackSpec(G, m, clone(acts[j]), info); break; }
       var mv = a.rel ? info.mv + a.v : a.v; if (mv <= 0) return;
       monMove(G, m, mv, nextAtk || { r: 0, tg: 1 }, info);
     } else if (a.t === 'atk') {
-      if (m.cond.dis) return;
+      if (m.cond.dis || info.atk == null) return;   // a dash for attack: it never attacks (truth MON-3)
       var spec = monsterAttackSpec(G, m, a, info);
       monAttack(G, m, spec, Q);
     } else if (a.t === 'heal') {   // h2 = self; h2 r3 = the most hurt ally (or self) within range 3 and line of sight
@@ -1020,6 +1025,7 @@
       case 'srest2': return f.sr && !f.sr.re && f.hp > 1 ? [{ t: 'srest' }, { t: 'srest-redo' }] : [{ t: 'srest' }];
       case 'block':
         out.push({ t: 'take' });
+        if (A.after && !f.cond.stn) f.items.forEach(function (it, i) { if (it.st === 'ok' && D.ITEM_BY[it.id].k === 'shd') out.push({ t: 'item', i: i }); });   // armour as a reaction (truth ITEM-8)
         f.hand.forEach(function (c) { if (!f.sel || f.sel.indexOf(c) < 0 || G.phase !== 'turns') out.push({ t: 'block', c: c }); });
         for (var b1 = 0; b1 < f.disc.length; b1++) for (var b2 = b1 + 1; b2 < f.disc.length; b2++) out.push({ t: 'block2', cs: [f.disc[b1], f.disc[b2]] });
         return out;
@@ -1098,7 +1104,13 @@
       case 'srest': case 'srest-redo': shortRest(G, f, mv); return G;
       case 'nosrest': G.srq.shift(); nextShortRest(G); return G;
       case 'take': case 'block': case 'block2': resolveBlock(G, f, mv); return G;
-      case 'item': useItem(G, f, mv.i); return G;
+      case 'item':
+        if (A.h === 'block') {   // armour used when hit: its shield cuts this hit (less any pierce left) and lasts the round
+          var it9 = f.items[mv.i], d9 = it9 && D.ITEM_BY[it9.id]; if (!d9 || it9.st !== 'ok' || d9.k !== 'shd' || !A.after) throw new Error('item not usable now');
+          useItem(G, f, mv.i); var cut = Math.max(0, d9.v - (A.prc || 0)); A.prc = Math.max(0, (A.prc || 0) - d9.v); A.n -= cut;
+          if (A.n <= 0) resolveBlock(G, f, { t: 'take' }); return G;
+        }
+        useItem(G, f, mv.i); return G;
       case 'concede': ev(G, { e: 'concede' }); finish(G, false); return G;
       case 'consume': case 'noconsume': { var a8 = G.act.q[G.act.i]; a8.useOk = mv.t === 'consume' ? 1 : 0; if (mv.e && a8.use) a8.use = { e: mv.e, b: a8.use.b }; afterHeroStep(G, f); return G; }
       case 'aoe': {
@@ -1133,7 +1145,7 @@
   function resolveBlock(G, f, mv) {
     var A = G.ask; G.ask = null;
     var alive = true;
-    if (mv.t === 'take') { f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
+    if (mv.t === 'take' && A.n > 0) { f.hp -= A.n; f.taken = (f.taken || 0) + A.n; f.minhp = Math.min(f.minhp == null ? f.max : f.minhp, Math.max(0, f.hp)); ev(G, { e: 'dmg', id: f.id, n: A.n, hp: f.hp }); if (f.hp <= 0) { kill(G, f, A.src ? fig(G, A.src) : null); alive = false; } }
     else if (mv.t === 'block') { f.hand.splice(f.hand.indexOf(mv.c), 1); f.lost.push(mv.c); ev(G, { e: 'block', id: f.id, n: A.n, cards: [mv.c] }); }
     else if (mv.t === 'block2') { var two = mv.cs && mv.cs.length === 2 && mv.cs.every(function (c) { return f.disc.indexOf(c) >= 0; }) ? mv.cs.slice() : f.disc.slice(0, 2); f.disc = f.disc.filter(function (c) { return two.indexOf(c) < 0; }); f.lost = f.lost.concat(two); ev(G, { e: 'block', id: f.id, n: A.n, cards: two }); }
     if (A.after) { attackRest(G, A.after, alive); if (G.pend) { G.ask = G.pend; G.pend = null; return; } }
@@ -1143,6 +1155,7 @@
     var r = G.resume; G.resume = null;
     if (checkEnd(G)) return;
     if (r === 'mon') { if (!runMonQueue(G)) nextTurn(G); return; }
+    if (r === 'hstart') { var h = fig(G, G.cur); if (!h || h.exh || !h.pos) return nextTurn(G); heroTurnBody(G, h); return; }
     if (r === 'hero') { var f = fig(G, G.act && G.act.id); if (!f || f.exh) { G.act = null; return nextTurn(G); } return runActions(G, f); }
   }
 
@@ -1171,5 +1184,5 @@
     checkInvariants: checkInvariants, itemMoves: itemMoves, fig: fig, figAt: figAt, heroes: heroes, liveHeroes: liveHeroes, reach: reach, pathTo: pathTo, los: los, attackTargets: attackTargets,
     seen: seen, shieldOf: shieldOf, monInfo: monInfo, findFocus: findFocus, baseAmd: baseAmd, applyPerk: applyPerk, rnd: rnd, shuffle: shuffle, clone: clone, EL: EL, DIRS: DIRS, goalState: goalState, initOf: initOf,
     modValue: modValue, monsterStep: monsterStep, rdist: rdist, aoeOptions: aoeOptions, drawFor: drawFor, addTmp: addTmp, tmpCount: tmpCount,
-    _t: { startMonTurn: startMonTurn, doAttack: doAttack, damage: damage, addCond: addCond, endRound: endRound, startRound: startRound, healFig: healFig, mkAmd: mkAmd, drawOne: drawOne, endFigTurn: endFigTurn, walk: walk, kill: kill, lateJoin: lateJoin, reveal: reveal, finish: finish, checkEnd: checkEnd, beginSelect: beginSelect, flushInf: flushInf, useConsume: useConsume, shoveOpts: shoveOpts, exhaust: exhaust } };
+    _t: { startMonTurn: startMonTurn, startHeroTurn: startHeroTurn, nextTurn: nextTurn, doAttack: doAttack, damage: damage, addCond: addCond, endRound: endRound, startRound: startRound, healFig: healFig, mkAmd: mkAmd, drawOne: drawOne, endFigTurn: endFigTurn, walk: walk, kill: kill, lateJoin: lateJoin, reveal: reveal, finish: finish, checkEnd: checkEnd, beginSelect: beginSelect, flushInf: flushInf, useConsume: useConsume, shoveOpts: shoveOpts, exhaust: exhaust } };
 })(typeof window !== 'undefined' ? window : globalThis);
