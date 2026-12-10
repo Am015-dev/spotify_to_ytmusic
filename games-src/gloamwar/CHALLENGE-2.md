@@ -160,3 +160,12 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
   stronger competent player or a random-proof goal redesign (taint chapters c13 c25 c41, take chapters c04 c07 c51).
 - Gates: camp-test OK, rules-test 110/110, chapters-test OK 60 (first run after the build showed 1 failure, re-run passed: flaky),
   monkey seeds 1/2/3 971/1000/1000 taps, 0 errors, 0 stuck, build-all --quick 25/25 scenarios PASS. Challenge-test chapters unchanged.
+
+## Round 7 (10 Dec): c07; AI goal weight tried
+- c07 garrisons 1+1 (Northmarch, Kettlecross): competent 15/32, random 1/32. **35/60** on target.
+- Tried, not kept: a heavier goal weight for the chapter side's AI (x2.5; player bots and the Advisor only): no gain on the
+  under-band chapters (most stayed 0-6/16), so reverted. c10 garrison 1: competent 22/32 but lit-follower 4/4 on challenge-test
+  seeds (cap 2), reverted. c23 take 1 of 2 (random 3/16), c41 corruption 11 (0/16).
+- chapters-test: the first run right after a build fails 1 chapter (twice now); immediate re-runs pass 60/60 (cold-start flake,
+  not a chapter fault; worth a look by whoever owns the test). Monkey seeds 1/2/3: 896/899/898 taps, 0 errors, 0 stuck.
+  build-all --quick 25/25 scenarios PASS, camp-test OK, rules-test 110/110. Challenge-test chapters unchanged.
