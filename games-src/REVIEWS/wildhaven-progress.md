@@ -17,7 +17,8 @@
   (tap = Table view); occupied pens get a bush/log/trough in their other cells; choice cards show a short title with the explanation
   small underneath; Safari 393x659: thinner frame/padding (cells 35 -> 36.6 px), the board never moves there either, the result card
   fits both buttons without scrolling.
-- WebKit blind tester: PASS (73 taps). Oracle, diet-audit, rules-text PASS after the changes.
+- Found by the final gates and fixed: on iPhone Safari a story card was pushed below the screen by the new coin row (blind tester stuck); a story card now takes the dock. Coins no longer fly during the rival's turn or at closing time (two animation groups at once).
+- Final gates on the last build: WebKit + Chromium blind tester PASS, diet-audit PASS, oracle PASS (500 states), comp-check phone PASS (44.1 px cells, 62% board) and WebKit PASS, shot-check PASS (6 rival turns).
 
 ## Remaining
 - Clarity for new players (review 8): money / X-token / slot strength not explained on the table; choice rows read like rule text.
