@@ -508,3 +508,6 @@ body .gxc-act small { font-size: 13px !important; display: -webkit-box; -webkit-
 /* stage card progress strip: 10 lesson stops never spill past the card (scrolls, centred when it fits) */
 body #gxse .gxse-strip ol { justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 body #gxse .gxse-strip li { flex: 0 0 auto; min-width: 30px; }
+/* lit spaces on the plan read at a glance on a phone: warm fill + a pulsing gold edge (was a pale wash) */
+#wht .wh-hex.wh-legal .wh-hit { fill: rgba(255, 222, 110, .42); }
+#wht .wh-hex.wh-legal polygon:first-child { stroke: #ffd447 !important; stroke-width: 3 !important; }
