@@ -489,3 +489,10 @@ to 0/30), lighter safe-walk weight (c11 unchanged), c11 walk 5-6 at limits 11-14
 | c48 | 3 | road+paths | 6 | 0/30 | 0/6 | 13/30 | on target |
 
 (table: before the c17/c23/c30 limits)
+
+## Round 22 (10 Dec): about 47/60
+- 90 random games each at current limits: c58 3/90 (3.3%) -> on target (competent 18/30); c34 7/90, c36 6/90, c46 6/90 -> still off.
+  After the turn-1 hunt cap came back, random play gets free Relic steps on turn 1 in D-side chapters, so these leak at 6-8%.
+- Tried, not kept: c34 more defenders at Vatoussa (random 5/60, competent 21/60), c36 limit 11-12 (random 4/60 and 3/30),
+  c36 limit 9 (competent 20/60), c28 one more defender (18/60), c46/c58 limit 11 (random 2/30 each).
+**About 47/60 on target** (46 + c58). Random 2.4%, lit-follower 12.5%.
