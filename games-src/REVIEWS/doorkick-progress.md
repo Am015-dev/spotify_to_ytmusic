@@ -35,7 +35,7 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   turn 24, turn 25), PC random (turn 47, human level 1). Random and losing play lose.
 - Dead-element sweep: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
   fight 0 of 61, loot 0 of 59.
-- Sensible WebKit run reached 921 taps (13 min of play) before the driver looped at a discard.
+- Sensible WebKit run played 1040 taps over its full 14 minutes (game still going at the time limit); random WebKit 518 taps.
 - End screen on WebKit (a rival wins): figure, 'Morwen wins', level, Play again / Menu / Details, all readable.
 - Checked by hand on WebKit after driver stops: discard by tapping (hand 9 -> 8), ask a rival for help (tap Help, tap a seat),
   Loot the room, closing every panel (x, Escape, the seat again, tapping outside).
@@ -43,6 +43,9 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
 
 ## Remaining (worst first)
+- To check next: once on WebKit, in a losing fight ("Run (no chance)" / "Help" in the bottom bar), the driver found nothing
+  tappable for 45 taps (everything covered). Possibly the boss clip waiting on a video that never plays headless; catch it
+  with a state dump next round.
 - Sensible and random runs have not yet finished a game on WebKit: every stop so far was the driver (re-opening card panels,
   tapping a target while a card was picked), each checked by hand and working. The driver now presses Escape and uses the
   prompt's buttons after 8 taps without progress; rerunning.
