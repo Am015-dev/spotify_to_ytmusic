@@ -119,6 +119,7 @@
     // overlays first
     if (!$('start').hidden) return { el: q('#playbtn0'), say: '' };
     if (!$('rs').hidden) return { el: q('#rsnext'), say: '' };
+    if (!$('camp').hidden && q('#camp .lvlup .cd')) return { el: q('#camp .lvlup .cd'), say: 'Level up: tap a new card for your hand.' };   // a pending level-up blocks the next scenario: point at it, not at Map
     if (!$('camp').hidden) return { el: q('#enterbtn') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], say: '' };
     var gx = [].slice.call(document.querySelectorAll('.gxst-ib[aria-label="Close"]')).filter(function (b) { return b.offsetParent !== null; })[0];
     if (gx) return { el: gx, say: 'Close the lesson to go back.' };

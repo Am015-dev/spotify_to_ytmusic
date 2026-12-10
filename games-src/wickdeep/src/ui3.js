@@ -219,7 +219,7 @@ function showHero(i) {
   var L = C.lvl(h), next = D.XP_LEVEL[L] || null;
   s.appendChild(el('div', 'panel', '<p>' + esc(H.blurb) + '</p><p>HP ' + H.hp[L - 1] + ' · ' + H.hand + ' cards · ' + h.gold + ' gold · XP ' + h.xp + (next ? ' / ' + next : '') + ' · checks ' + h.checks + '</p>'));
   if (C.cardPending(h)) {
-    var p = el('div', 'panel'); p.appendChild(el('h3', '', 'Level up: take a new card'));
+    var p = el('div', 'panel lvlup'); p.appendChild(el('h3', '', 'Level up: take a new card'));
     var g = el('div', 'cardgrid');
     C.levelChoices(h).forEach(function (c) { var e = cardEl(c); e.addEventListener('click', function () { var out = C.pickCard(h, c); C.save(CAMP); toast(D.CARD[c].n + ' in, ' + (out ? D.CARD[out].n + ' out' : '')); showHero(i); }); g.appendChild(e); });
     p.appendChild(g); s.appendChild(p);
