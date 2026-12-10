@@ -17,6 +17,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Setup: the glowing rival seat was the player who starts turn 1, even while you were setting up. It is now whoever is setting up.
 - A card panel said "You can't use this card right now" for any card of yours shown in the plain zoom; it now says so only when
   the card truly has no move.
+- The bottom line kept saying "Discard: tap the glow" after a picked card was put back (nothing glowing). It now returns to
+  the turn's instruction as soon as the pick is cleared.
 - Door and treasure decks did nothing when tapped. Doors now kicks the door when you may kick; otherwise both say how many
   cards are left and how many were thrown away.
 - The greyed-out Sell button did nothing when tapped. It now says why you can't sell yet.
@@ -33,6 +35,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   turn 24, turn 25), PC random (turn 47, human level 1). Random and losing play lose.
 - Dead-element sweep: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
   fight 0 of 61, loot 0 of 59.
+- Sensible WebKit run reached 921 taps (13 min of play) before the driver looped at a discard.
+- End screen on WebKit (a rival wins): figure, 'Morwen wins', level, Play again / Menu / Details, all readable.
 - Checked by hand on WebKit after driver stops: discard by tapping (hand 9 -> 8), ask a rival for help (tap Help, tap a seat),
   Loot the room, closing every panel (x, Escape, the seat again, tapping outside).
 - Centre cards on WebKit 390x844 and 375x667: single monster 203-218 px wide, name 18, text 14; two monsters 118 px each.
