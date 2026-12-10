@@ -6041,12 +6041,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 8,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Diavata and Agrinia by the end of turn 8.",
+    "text": "Take 1 of Diavata and Agrinia by the end of turn 6.",
     "k": "take",
     "rids": [
      "fords",
@@ -6113,16 +6113,16 @@
      "put",
      "fords",
      "va",
-     4,
      2,
+     0,
      0
     ],
     [
      "put",
      "hallowmead",
      "va",
-     4,
      2,
+     0,
      0
     ]
    ],
@@ -7485,12 +7485,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 4,
+    "lim": 2,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Agrinia by the end of turn 4.",
+    "text": "Take Agrinia by the end of turn 2.",
     "k": "take",
     "rids": [
      "hallowmead"
@@ -7540,14 +7540,6 @@
      "whisperwood",
      "cv",
      5,
-     1,
-     0
-    ],
-    [
-     "put",
-     "hallowmead",
-     "va",
-     3,
      1,
      0
     ]
