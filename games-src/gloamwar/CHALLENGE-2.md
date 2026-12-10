@@ -238,3 +238,74 @@ data and chapter-rule tuning has run out of levers for them.
   within noise. No chapter gained a pass that would not be lost elsewhere: reverted.
 - c02 with 1-2 more defenders at Pontika (garrison 1, so camp-test's starting-position hold still wins): competent = random
   (0/32 or 6/32 each). Not kept.
+
+## Round 16 (10 Dec): honest 30-game table
+One sample of 30 games per bot per chapter (seeds 0-29) on the round-15 tree; on target = random <= 1/30 and competent 12-21/30.
+**32/60 on target; random 50/1800 = 2.8%.** The round 9-15 counts (39-44) pooled each change's best samples and were too high.
+Then limits c16 15, c26 16, c33 12, c37 15, c53 15, c56 12 (fresh 30 games, seeds 100-129): c16 c26 c33 c37 c56 now on target
+(12-18/30, random 0-1); c53 still 22/30; c07 at 11 let random win 5/30, so it stays at 10. **About 37/60** by this method.
+
+| chapter | act | goal | limit | random | competent | result |
+|---|---|---|---|---|---|---|
+| c01 | 1 | walk | 10 | 0/30 | 17/30 | on target |
+| c02 | 1 | hold | 6 | 0/30 | 0/30 | off |
+| c03 | 1 | take | 4 | 0/30 | 21/30 | on target |
+| c04 | 1 | take | 16 | 9/30 | 17/30 | off |
+| c05 | 1 | war | 9 | 1/30 | 13/30 | on target |
+| c06 | 1 | hold+paths | 14 | 2/30 | 13/30 | off |
+| c07 | 1 | take | 10 | 0/30 | 11/30 | off |
+| c08 | 1 | war+paths | 6 | 1/30 | 11/30 | off |
+| c09 | 1 | hold+paths | 12 | 1/30 | 17/30 | on target |
+| c10 | 1 | take | 6 | 2/30 | 10/30 | off |
+| c11 | 1 | safe | 11 | 0/30 | 7/30 | off |
+| c12 | 1 | walk | 8 | 0/30 | 14/30 | on target |
+| c13 | 1 | taint | 8 | 4/30 | 1/30 | off |
+| c14 | 1 | take+paths | 8 | 1/30 | 17/30 | on target |
+| c15 | 1 | hold+paths | 4 | 0/30 | 4/30 | off |
+| c49 | 1 | hold+paths | 18 | 0/30 | 14/30 | on target |
+| c50 | 1 | hold+paths | 16 | 0/30 | 16/30 | on target |
+| c51 | 1 | take | 8 | 6/30 | 5/30 | off |
+| c52 | 1 | hold+paths | 14 | 0/30 | 15/30 | on target |
+| c16 | 1 | take+paths | 16 | 0/30 | 22/30 | off |
+| c17 | 2 | hold+paths | 18 | 0/30 | 21/30 | on target |
+| c18 | 2 | take+paths | 12 | 1/30 | 20/30 | on target |
+| c19 | 2 | hold | 9 | 2/30 | 12/30 | off |
+| c20 | 2 | war | 2 | 1/30 | 8/30 | off |
+| c21 | 2 | hold+paths | 15 | 0/30 | 13/30 | on target |
+| c22 | 2 | take | 8 | 1/30 | 5/30 | off |
+| c23 | 2 | take+paths | 5 | 0/30 | 12/30 | on target |
+| c24 | 2 | road | 6 | 1/30 | 16/30 | on target |
+| c25 | 2 | taint | 2 | 0/30 | 0/30 | off |
+| c26 | 2 | hold+paths | 15 | 0/30 | 11/30 | off |
+| c27 | 2 | hold+paths | 12 | 2/30 | 17/30 | off |
+| c28 | 2 | take | 4 | 0/30 | 3/30 | off |
+| c29 | 2 | safe+paths | 7 | 1/30 | 18/30 | on target |
+| c30 | 2 | hold+paths | 16 | 1/30 | 19/30 | on target |
+| c31 | 2 | kill | 8 | 0/30 | 0/30 | off |
+| c53 | 2 | hold+paths | 16 | 0/30 | 22/30 | off |
+| c54 | 2 | take+paths | 7 | 2/30 | 15/30 | off |
+| c55 | 2 | hold | 15 | 0/30 | 2/30 | off |
+| c56 | 2 | hold+paths | 11 | 0/30 | 11/30 | off |
+| c32 | 2 | take+paths | 12 | 0/30 | 18/30 | on target |
+| c33 | 3 | hold+paths | 13 | 0/30 | 22/30 | off |
+| c34 | 3 | clear | 13 | 0/30 | 13/30 | on target |
+| c35 | 3 | take | 14 | 2/30 | 17/30 | off |
+| c36 | 3 | take+paths | 13 | 1/30 | 15/30 | on target |
+| c37 | 3 | hold+paths | 14 | 0/30 | 11/30 | off |
+| c38 | 3 | vp | 8 | 0/30 | 16/30 | on target |
+| c39 | 3 | take+paths | 9 | 0/30 | 18/30 | on target |
+| c40 | 3 | road+paths | 6 | 0/30 | 15/30 | on target |
+| c41 | 3 | taint | 8 | 4/30 | 5/30 | off |
+| c42 | 3 | take+paths | 12 | 1/30 | 19/30 | on target |
+| c43 | 3 | safe+paths | 7 | 0/30 | 15/30 | on target |
+| c44 | 3 | hold | 11 | 0/30 | 13/30 | on target |
+| c45 | 3 | clear+paths | 10 | 2/30 | 13/30 | off |
+| c46 | 3 | road+paths | 12 | 0/30 | 21/30 | on target |
+| c47 | 3 | road+paths | 12 | 0/30 | 16/30 | on target |
+| c57 | 3 | take+paths | 11 | 0/30 | 13/30 | on target |
+| c58 | 3 | take+paths | 11 | 1/30 | 19/30 | on target |
+| c59 | 3 | hold | 11 | 0/30 | 13/30 | on target |
+| c60 | 3 | hold+paths | 13 | 0/30 | 12/30 | on target |
+| c48 | 3 | road+paths | 6 | 0/30 | 12/30 | on target |
+
+(table above: before the six limit changes)
