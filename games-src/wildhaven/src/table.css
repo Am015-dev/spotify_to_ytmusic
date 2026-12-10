@@ -511,3 +511,12 @@ body #gxse .gxse-strip li { flex: 0 0 auto; min-width: 30px; }
 /* lit spaces on the plan read at a glance on a phone: warm fill + a pulsing gold edge (was a pale wash) */
 #wht .wh-hex.wh-legal .wh-hit { fill: rgba(255, 222, 110, .42); }
 #wht .wh-hex.wh-legal polygon:first-child { stroke: #ffd447 !important; stroke-width: 3 !important; }
+
+/* journey map behind its column: the same table-style backdrop as the title (no stray landscape painting at the sides) */
+body .gxc {
+  background:
+    linear-gradient(rgba(24, 38, 18, .62), rgba(24, 38, 18, .62)),
+    radial-gradient(90% 60% at 50% 35%, rgba(255, 236, 170, .18), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.50' height='84' viewBox='0 0 48.50 84'%3E%3Cpath d='M24.25 0.00L48.50 14.00L48.50 42.00L24.25 56.00L0.00 42.00L0.00 14.00z M0.00 42.00L24.25 56.00L24.25 84.00L0.00 98.00L-24.25 84.00L-24.25 56.00z M48.50 42.00L72.75 56.00L72.75 84.00L48.50 98.00L24.25 84.00L24.25 56.00z M0.00 -42.00L24.25 -28.00L24.25 0.00L0.00 14.00L-24.25 0.00L-24.25 -28.00z M48.50 -42.00L72.75 -28.00L72.75 0.00L48.50 14.00L24.25 0.00L24.25 -28.00z' fill='%2386b862' stroke='%23dccaa0' stroke-width='4'/%3E%3C/svg%3E") center / 48.50px 84px,
+    #55803e;
+}
