@@ -1,0 +1,5 @@
+# Common rules for every long-mission worker (read first, 1 minute)
+- Branch alex/brave-carson-rbpmlk only. Load skills boardgame-builder, fun-game-design, impeccable, karpathy-guidelines, ponytail. Read CLAUDE.md, TABLETOP-SPEC.md, MISTAKES.md, UI-BAR.md, and the game's MODULES.md. Use scripts/find.sh --maps; edit the file that owns the function.
+- Several workers share the repo: touch only files in your own area, commit small, `git fetch origin alex/brave-carson-rbpmlk && git merge` before every push, never force-push, `git add` explicit paths, push every 10 min. No AI attribution, no original game/publisher/designer names anywhere.
+- Test on WebKit iPhone 15 (scripts/webkit-shot.js) AND Chromium PC. Done = scenarios green + the game plays without stuck, unreadable or pointless-indicator moments. Random taps must lose. One game version only.
+- You cannot deploy; the orchestrator deploys passing builds automatically. Do not message the owner. Do not wait for anyone. Keep working until your mission's finish condition is met, then write games-src/REVIEWS/<name>-final.md (5 lines: fixed, remaining, evidence) and stop.

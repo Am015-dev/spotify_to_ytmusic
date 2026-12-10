@@ -1,0 +1,6 @@
+# Wickdeep rules engine re-audit, final (10 Dec 2026)
+- Fixed: armour items can be used as a monster's hit lands (not when stunned; pierce counts); wound damage at turn start can be negated by losing cards; condition traps (legend tc/td); '-' on a stat row = no move / no attack; target count on stat rows. Latent double-advance on an empty-discard long rest closed.
+- Tests: truth-test.js gains mutation-tested deep checks for weakly tested rules (trap pathing for heroes and monsters, extra targets, reactive armour, wound block, stun timing, range round walls, condition traps, stat dash and target count). BASIC 195/195, OVERALL 312/320.
+- RULES-DIFF.md: re-audit table at the end; no basic rule WRONG or MISSING. 4 SHORTCUT rows (owned = equipped, fixed chest list, no charged items, short-rest redraw damage unblockable); 8 advanced rules deferred because no content uses them.
+- Evidence: rules-test 815/815, truth-test 0 fail, fuzz 132 games 0 errors (random bot 3.8%), gauntlet 88 games 0 errors, oracle 0 mismatches, real-tap phone play (Chromium iPhone 15) 2 scenarios 0 dead/stuck/errors.
+- Remaining: WebKit not installed in this session (needs a browser download), so no WebKit run; test/town.test.js already had 2 failures before this work (town layer, outside my area).
