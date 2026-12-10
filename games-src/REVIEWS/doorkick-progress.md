@@ -46,6 +46,10 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - PC, 4 monsters in one fight: the cards stayed full width and pushed Run and Help off the right edge (unclickable). Four monster cards now shrink to 168px; Run and Help hit-test clickable at 1280, 1366 and 1920 wide with 3 and 4 monsters.
 - Phone, 3–4 monsters: cards align at the top, four-monster names are smaller so they fit, and the discard labels hide instead of being half covered.
 
+- Phone, two monsters with boost cards (e.g. +10 each): the second monster dropped below the table, hiding its text and boost chip. Boosted pairs now use the compact side-by-side row; both chips sit on the felt. Deck name tags hide when the row covers them.
+
+- Fight score line now names the helper ("YOU + MORWEN") instead of a bare "+1"; fits on iPhone even with a long name.
+
 ## Results
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
@@ -85,6 +89,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - 15:10 round 2: WebKit sensible 302 taps, no stuck state, no small text. PC random 418 taps; its two "stucks" were the random tapper never pressing Ready or End turn (the button was there). The "dead ×" on the card panel was checked by hand on WebKit in the main and window phases: it closes every time, so the driver had just re-opened the card.
 
 - 16:10 round: WebKit losing finished (turn 102), PC sensible finished (turn 38). WebKit sensible (940 taps) and PC losing (881 taps) hit the time limit mid-game with no stuck state. Random runs on both engines: the flagged stops were the tapper not pressing a visible button; the dead × and the dead level-up card were checked by hand and work.
+
+- 17:10 round: 4 of 6 finished (WebKit sensible turn 49, WebKit losing turn 78, PC sensible turn 82, PC losing turn 70). Random runs on both engines (driver now presses the main button after 12 idle taps): about 9 minutes each, no win, rivals ahead; no stuck state that a visible button could not clear.
 
 ## Remaining (worst first)
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
