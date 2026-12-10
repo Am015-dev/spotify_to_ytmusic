@@ -25,15 +25,18 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
 - Gates on the current tree: build-all --quick 25/25 scenarios, monkey 3 seeds 0 errors / 0 stuck, chapters-test 60/60
   (the first run right after a build has twice failed one chapter; re-runs pass), cards-test 96/96 + 96/96, camp-test OK.
 
+- Hunting chapters c13 c41 redesigned as 'catch' chapters (end N turns with a Rider on the Relic's region): skill wins, random does not.
+- Endless battles (a fight neither side could hurt) now stop after 12 rounds or when the attacker has only leaders.
+
 ## Remaining
-- **Chapters on target (random <= 5%, competent 40-70%)**: **about 42/60** (10 Dec, rounds 16-18, 30-60 games per chapter; round 16: 32/60 on the full 30-game table, then 5 limit fixes checked on 30 fresh games). Earlier counts of 39-44 pooled the best samples and were too high. Goal 50/60 not met.
+- **Chapters on target (random <= 5%, competent 40-70%)**: **about 44/60** (10 Dec, rounds 16-19, 30-60 games per chapter; round 16: 32/60 on the full 30-game table, then 5 limit fixes checked on 30 fresh games). Earlier counts of 39-44 pooled the best samples and were too high. Goal 50/60 not met.
   - Competent bot too weak, and random as good as competent: the hunting chapters (c13 c25 c31 c41). Corruption there comes
     from the rival walking, not from the hunter's skill; easing the rival's caution helps random as much as the bot. These need
     a goal redesign, e.g. count only corruption from hunts the player's own riders and dice cause.
   - Short take chapters (c10 c22 c28) and holds (c02 c55 c15) stay under band; c02 also cannot be made random-proof
     while camp-test requires the starting position to win by holding.
   - Random still wins a little (4-9 of 60): c04 c51 c35 c45 c54 c10.
-- Lit-follower (always the first lit button) still wins about 26% (was 53%); fixing that needs the simple-play button order (UI).
+- Lit-follower: fixed in round 19 (simple-play order by kind, attack and the Relic walk last): 12.8% (was 53%).
 - chapters-test: an occasional first-run failure is `c23: no end after 6001 moves, turn 5` (the page game did not end at its limit); re-runs pass. Possibly a rare loop at the limit: for the engine/test owner.
 - Expert AI is not reliably stronger than competent (2/12 chapters show the 15-point gap).
 - Camera follows the action and iPhone step clarity: owned by the camera/presentation worker. Not touched in this pass (by brief).

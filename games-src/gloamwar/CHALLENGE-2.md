@@ -326,3 +326,18 @@ No data changes; more samples on chapters that missed by one game:
   PASS again. Not kept.
 - Not kept: c35 limit 12/13 (random 2/30), c06 6 envoy steps (random 2/30), c54 two more defenders at Sbrass (random 2/30).
 **About 42/60 on target.**
+
+## Round 19 (10 Dec): lit-follower under 15%, hunting chapters redesigned, battle loop fixed
+- Simple play's shown order is now by kind: march, rally, card, heroes, other, then attack and the Relic walk last (SIMPLE.CAT_ORD); still
+  nothing about the order says which is best. **Lit-follower 53% -> 12.8%** (46/360, all 60 chapters x 6 games; 2+ wins only in c01 the
+  walk-only starter, c13 c41 before their redesign, c46 c22 c31 c47 c08).
+- The new order exposed an endless battle (a defender in walls that neither side could hurt; "continue" pressed for ever): the AI and the
+  simple-play continue button now stop a battle when the attacker has only leaders or after 12 rounds. No loops in 360 lit games;
+  chapters-test 60/60 twice, tut-test finished, challenge-test PASS, monkey 3 x 1000 taps 0 errors, 25/25 scenarios.
+- Hunting chapters: new optional goal `catch` (end N turns with a Rider on the Relic's region; the AI steers Riders toward the Relic; the
+  goal chip shows "Caught x/N"). It rewards positional skill where corruption goals rewarded luck. c13: catch 3 (competent 36/60, random
+  0/60). c41: catch 3 and no starting corruption (25/60, random 3/60). The rival bearer's caution now covers catch chapters too, so the
+  base "corruption 12" win stops paying random play.
+- c25 and c31 stay as they were: their Relic is already on the Furnace Road (no region to catch on), c25 never gains corruption with the
+  cautious bearer (0-1/30 for both bots), c31 kill 1 lets random win 5/30.
+- **About 44/60 on target** (42 + c13 + c41).

@@ -291,7 +291,7 @@ html.land .gx-board{grid-template-rows:auto auto auto auto auto minmax(0,1fr) au
 .asgal h4{margin:10px 0 4px}.asrow{display:flex;flex-wrap:wrap;gap:8px}.asrow figure{margin:0;text-align:center;font:700 13px/1.2 var(--ff-b,system-ui);width:64px}.asrow img{width:56px;height:70px;object-fit:contain;display:block;margin:0 auto 2px}.asrow.show3 figure{width:96px}.asrow canvas.t3d{width:96px;height:96px;display:block}
 .hero3d{position:relative;height:0}.hero3d canvas.t3d{position:absolute;right:4px;top:-8px;width:88px;height:88px;z-index:2;pointer-events:none}
 .chk-ic{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin:0 4px}
-.plpop.up::before{content:'';display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:middle;background:url(media/fx-sparkle.webp) center/contain no-repeat}
+.plpop.up::before{content:'';display:inline-block;flex:none;width:20px;height:20px;margin-right:4px;vertical-align:middle;border-radius:50%;background:#140c06 url(media/fx-sparkle.webp) 42.857% 50%/800% 100% no-repeat}   /* fx-sparkle is an 8-frame strip on black: show the big-star frame as a round badge */
 html.g3d .tok.palm{--sp:var(--g3-palm)}html.g3d .tok.pal{--sp:var(--g3-palace)}
 html.g3d .own.cam{background:var(--pc) var(--g3-camel) center 55%/34px no-repeat}
 html:not(.land) .mcard:not(.empty) .mi{height:26px!important}html:not(.land) .mcard:not(.empty),html:not(.land):not(.short) .mcard:not(.empty){height:46px}
@@ -377,7 +377,7 @@ html body .trk-p i.done{opacity:1;color:#5a3a1e}
 @media (min-width:1024px){html body section.gx-drawer .gx-drawer-body :is(small,p,li,h4 small,.muted){font-size:16px!important}}
 html body .gxc-path .gxc-act small{background:#fff7e4!important;color:#2f1809!important;border-radius:6px}
 @media (min-width:1024px){html body .gxc-path .gxc-act small{font-size:16px!important}}
-html.sk .ab.ghost{background-color:#f6e7c4!important}
+html.sk .ab.ghost{background-color:#f6e7c4!important;background-clip:padding-box!important}   /* the colour stays inside the painted pill (it showed as a square box behind Undo) */
 
 /* W480 polish: bigger tile names and badges on a solid plate; the PC side panel lists the last moves */
 @media (max-width:700px){html body #bd .tile .tn{font-size:15px!important;font-weight:800;background:#fff4d6;border-radius:6px;letter-spacing:-.3px;line-height:19px;color:#2b1306}
@@ -510,7 +510,7 @@ html .tile.owned .tv{top:23px!important;right:3px!important}
 .orow{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .orow .dcard{flex:1 1 90px;min-height:44px}
 .orow .omy{flex:0 0 auto;justify-content:center;background:#2a1a40;min-height:44px;padding:0 10px}
-.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}
+.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}@media (min-width:1024px){.orow .odj em{font-size:14px}}
 .orow .odj.used{filter:saturate(.45) brightness(.8)}
 html.land .orow{flex-direction:column}html.land .orow .dcard{flex:0 0 auto}
 #dinspect{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;padding:14px 56px 12px 16px;background:#fff6dc;color:#2e1a0a;border:3px solid #8a5a1e;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(30,15,5,.5);font:600 15px/1.35 var(--ff-b,system-ui)}

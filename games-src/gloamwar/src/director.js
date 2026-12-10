@@ -60,10 +60,10 @@ DIR.glide = function (cam, ms, why, done) {
 DIR.pin = function () { DIR.saved = { k: MV.k, tx: MV.tx, ty: MV.ty, w: innerWidth, h: (document.getElementById('board') || {}).clientHeight, g: G && G.seed, turn: G && G.turn }; DIR.pin0(); };
 DIR.pin0 = function () {   // remember which region sits mid-view and where: a board resize (the tray grows) keeps it there instead of jumping
   var V = DIR.view(); if (!V || !window.REGIONS) return; var best = null, bd = 1e12;
-  REGIONS.forEach(function (r) { var p = DIR.ctr(r.id); if (!p) return; var d = (p.x - V.cx) * (p.x - V.cx) + (p.y - V.cy) * (p.y - V.cy); if (d < bd) { bd = d; best = { rid: r.id, dx: p.x - V.l, dy: p.y - V.t }; } });
+  REGIONS.forEach(function (r) { var p = DIR.ctr(r.id); if (!p) return; var d = (p.x - V.cx) * (p.x - V.cx) + (p.y - V.cy) * (p.y - V.cy); if (d < bd) { bd = d; best = { rid: r.id, x: p.x, y: p.y }; } });
   DIR.anchor = best;
 };
-DIR.repin = function () { var a = DIR.anchor, V = DIR.view(); if (!a || !V || DIR.moving) return; var p = DIR.ctr(a.rid); if (!p) return; var dx = V.l + a.dx - p.x, dy = V.t + a.dy - p.y; if (Math.abs(dx) + Math.abs(dy) < 1) return; DIR.inCam = true; MV.tx += dx; MV.ty += dy; try { MV.apply(); } finally { DIR.inCam = false; } };
+DIR.repin = function () { var a = DIR.anchor, V = DIR.view(); if (!a || !V || DIR.moving) return; var p = DIR.ctr(a.rid); if (!p) return; var dx = a.x - p.x, dy = a.y - p.y; if (Math.abs(dx) + Math.abs(dy) < 1) return; if (DIR.dec) DIR.L({ ev: 'camInDecide', why: 'repin ' + a.rid + ' ' + Math.round(dx) + ',' + Math.round(dy) }); DIR.inCam = true; MV.tx += dx; MV.ty += dy; try { MV.apply(); } finally { DIR.inCam = false; } };
 DIR.camMoving = function () { return !!DIR.moving; };
 // ---------------------------------------------------------------- the overview: where this chapter is played (relic road, goals, fronts, what you can do now)
 DIR.homeRids = function () {
@@ -88,7 +88,7 @@ DIR.home = function (instant, why) {
   DIR.homing = true; DIR.glide(cam, 420, why || 'home', function () { DIR.homing = false; DIR.homeK = cam.k; DIR.openDecide(); });
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
-DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
+DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
 DIR.closeDecide = function () { if (DIR.dec) { var a = DIR.dec.at, p = a && DIR.ctr(a.rid); DIR.dec.at1 = p ? { x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; DIR.dec.t1 = DIR.vt(); DIR.dec.k1 = MV.k; DIR.dec.tx1 = Math.round(MV.tx); DIR.dec.ty1 = Math.round(MV.ty); DIR.dec.user = !!DIR.userPanned; DIR.dec = null; } DIR.userPanned = false; };
 // ---------------------------------------------------------------- reading a move before it happens (the engine on a copy: same dice, same result)
 DIR.names = null;
@@ -207,7 +207,7 @@ DIR.stage = function (m, byAI, auto) {
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
-    var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + T2.num(myLoss) + ', ' + T2.rival() + ' loses ' + T2.num(foeLoss)), 'The battle round is over');
+    var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     if (byAI && (DIR.nShots || 0) >= 5) { DIR.nShots++; DIR.push({ kind: 'battle', side: side, cap: c2 === 'The battle round is over' ? DIR.w10('Battle at ' + nm) : DIR.w10('Battle at ' + nm + ': ' + c2.replace(/^You/, 'you'), c2), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, endRound: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves }); return true; }
     if (byAI) DIR.nShots = (DIR.nShots || 0) + 2;
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });

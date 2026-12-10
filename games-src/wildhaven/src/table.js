@@ -321,7 +321,7 @@ var WHT = (function () {
 
   // ------------------------------------------------------------------ the regions
   function drawActs(G, P, seat, mine, host) {
-    host.innerHTML = '';
+    host.innerHTML = ''; host.setAttribute('data-rk', 'acts-' + seat);   // the row's own rect: a re-laid-out dock must not read as cards moving
     var p = G.pl[seat], U = WHP.ui(), H = WHP.seat(), ph = narrow();
     var lk = seat === H && G.scn && !G.scn.all ? ['animals', 'build', 'cards', 'assoc', 'sponsors'].filter(function (a) { return !feat(G, a); }) : [];
     if (seat === H && window.WHL && WHL.cur && WHL.cur() && WHL.locked) lk = WHL.locked() || [];
@@ -343,7 +343,7 @@ var WHT = (function () {
     host.setAttribute('aria-label', seat === H ? 'Your action cards (stronger card = bigger slot)' : 'Rival action cards');
   }
   function drawHand(G, P, mine) {
-    var h = R.hand; h.innerHTML = '';
+    var h = R.hand; h.innerHTML = ''; h.setAttribute('data-rk', 'hand');
     var H = WHP.seat(), p = G.pl[H], t = top(G), keep = t && t.k === 'keep' && t.seat === H, ids = p.hand.slice();
     if (keep) { (t.kept || []).forEach(function (c) { if (ids.indexOf(c) < 0) ids.unshift(c); }); }
     var only = P.only || null, picks = P.kept || [];
@@ -611,7 +611,7 @@ var WHT = (function () {
     news = { t: fit(t), until: Date.now() + (ms || 3000) * slow, force: !!force }; clearTimeout(newsT); newsT = setTimeout(function () { if (WHP.game()) WHP.render(); }, (ms || 3000) * slow + 30); if (R.line) { R.line.textContent = news.t; R.line.classList.add('wht-news'); } }
 
   // ------------------------------------------------------------------ motion: FLIP every keyed piece from where it was
-  function rects() { var o = {}; if (!root) return o; root.querySelectorAll('[data-k]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o[e.getAttribute('data-k')] = r; }); return o; }
+  function rects() { var o = {}; if (!root) return o; root.querySelectorAll('[data-k]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o[e.getAttribute('data-k')] = r; }); root.querySelectorAll('[data-rk]').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) o['@' + e.getAttribute('data-rk')] = r; }); o.__view = view; return o; }
   /* one thing at a time (owner 10 Dec): pieces that share a row (same parent) slide together as ONE group; the group that moved
      furthest slides first, the next one starts when it lands, and anything after ~1.2 s simply snaps into place. flipEnd = when the
      last slide lands (a walk-in waits for it). */
@@ -622,12 +622,15 @@ var WHT = (function () {
     // a mat captured mid-transition (cards bunched together) must not drive any slide: skip this flip
     var ao = Object.keys(old).filter(function (k) { return /^act-/.test(k); }).map(function (k) { return old[k]; }).sort(function (x, y) { return x.left - y.left; });
     var bunched = ao.some(function (r, i) { return i && r.top === ao[i - 1].top && r.left - ao[i - 1].left < ao[i - 1].width * 0.9; });
-    if (bunched) return 0;
+    if (bunched || old.__view !== view) return 0;   // a different view: positions don't compare
     root.querySelectorAll('[data-k]').forEach(function (e) {
       var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
       if (!a && /^c-/.test(k) && deck && e.closest('.wht-hand,.wht-disp')) a = deck;   // a new card comes off the deck
-      if (!a) return;
-      var dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+      if (!a || (old[k] && (Math.abs(a.width - b.width) > 4 || Math.abs(a.height - b.height) > 4))) return;   // resized = the layout changed, not a move
+      var dx = a.left - b.left, dy = a.top - b.top;
+      var rw = e.closest('[data-rk]'), ro = rw && old['@' + rw.getAttribute('data-rk')];
+      if (ro && a !== deck) { var rn = rw.getBoundingClientRect(); dx -= ro.left - rn.left; dy -= ro.top - rn.top; }   // the row itself moved (layout): that part snaps
+      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
       var row = e.parentNode.classList.contains('wht-slot') ? e.parentNode.parentNode : e.parentNode;   // the 5 action slots are one row
       var g = byP.get(row); if (!g) { g = { d: 0, items: [] }; byP.set(row, g); groups.push(g); }
       var d = Math.hypot(dx, dy); g.d += d; g.items.push([e, dx, dy, d]);

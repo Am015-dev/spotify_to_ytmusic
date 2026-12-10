@@ -85,6 +85,18 @@
   never pick a kiosk unless the goal needs appeal.
 - Runs every wake: 3 WebKit + 3 PC full games, all finished, 0 alignment / 0 containment issues. Scenarios 30/31 throughout.
 
+## Long mission (10 Dec 18:40 onward): rounds = 1 WebKit iPhone 15 + 1 Chromium PC full game, fresh seeds, frames every 5-6 turns reviewed by eye
+- Round 1 (501/777): coin stack slid over the X-token in WebKit -> coins out of the slide. Fixed.
+- Round 2 (611/883): PC action row caught bunched at turn start -> skip a slide whose old row was bunched. Fixed.
+- Round 3 (919/1031): Safari X-token glow clipped into a rectangle (tray scroll box) -> tray overflow visible unless it holds choice cards, pill
+  button; the 'just changed' gold ring drew square boxes round coins and the hand -> shape-following glow everywhere. Fixed.
+- Round 4 (1201/1307): cards and the appeal marker flew in from another view -> no slide across a view change or a resize. Fixed.
+- Round 5 (1409/1511): PC row slid two slots off the mat (the dock re-laid out) -> a row's own shift snaps, only card moves slide. Fixed.
+- Every round: run-play 0 alignment / 0 containment, shot-check + comp-check pass both engines, scenarios 32/35 (the 3 are title/menu/board
+  visual snapshots with no approved local baseline, not behaviour). video-check PC: 0 contain/jump/wander/overlap; 2 groups at once
+  (action-row slide + walker) once, in the other motion worker's area.
+- Rounds 6, 7, 8 (1613/1717, 1823/1931, 2039/2143): zero defects -> mission finished, see wildhaven-final.md.
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
