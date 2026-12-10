@@ -169,3 +169,12 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
 - chapters-test: the first run right after a build fails 1 chapter (twice now); immediate re-runs pass 60/60 (cold-start flake,
   not a chapter fault; worth a look by whoever owns the test). Monkey seeds 1/2/3: 896/899/898 taps, 0 errors, 0 stuck.
   build-all --quick 25/25 scenarios PASS, camp-test OK, rules-test 110/110. Challenge-test chapters unchanged.
+
+## Round 8 (10 Dec): envoy-order AI, honest recount
+- AI: with an envoy goal on screen, the chapter side's AI sends envoys only to the next nation in the goal's order (it used to stir
+  any nation). Same seeds, with vs without: c26 9/16 vs 4/16, c56 9/16 vs 4/16; c20 0/30 -> 5/16, c21 13/42 -> 12/16.
+- Limits re-tuned after it: c18 12, c27 12, c32 13, c42 12, c43 7, c52 14; c52 and c53 need 5 envoy steps.
+- Tried, reverted: the chapter side presses on when storming a goal town (no gain on c10 c22 c28).
+- **Fresh count, 16 games per chapter (seeds 0-15): 26/60 strict (random 0/16, competent 7-11/16); random 27/960 = 2.8%.**
+  The round 3-7 counts (31-35) pooled each change's best small sample; per-seed swings are large (c26: 9/16 on seeds 300-315,
+  3/16 on seeds 0-15). Future rounds should judge on 30+ games per chapter.
