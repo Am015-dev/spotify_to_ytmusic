@@ -43,6 +43,9 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - Phone, 3–4 monsters in one fight: the cards used to overlap each other and the decks. Now they sit side by side across the felt, compact (name, level, treasure; tap one for its full text), decks pinned in the corners, all inside the table.
 
+- PC, 4 monsters in one fight: the cards stayed full width and pushed Run and Help off the right edge (unclickable). Four monster cards now shrink to 168px; Run and Help hit-test clickable at 1280, 1366 and 1920 wide with 3 and 4 monsters.
+- Phone, 3–4 monsters: cards align at the top, four-monster names are smaller so they fit, and the discard labels hide instead of being half covered.
+
 ## Results
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
@@ -80,6 +83,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
 
 - 15:10 round 2: WebKit sensible 302 taps, no stuck state, no small text. PC random 418 taps; its two "stucks" were the random tapper never pressing Ready or End turn (the button was there). The "dead ×" on the card panel was checked by hand on WebKit in the main and window phases: it closes every time, so the driver had just re-opened the card.
+
+- 16:10 round: WebKit losing finished (turn 102), PC sensible finished (turn 38). WebKit sensible (940 taps) and PC losing (881 taps) hit the time limit mid-game with no stuck state. Random runs on both engines: the flagged stops were the tapper not pressing a visible button; the dead × and the dead level-up card were checked by hand and work.
 
 ## Remaining (worst first)
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
