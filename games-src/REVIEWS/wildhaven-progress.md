@@ -78,6 +78,12 @@
 - Properly counted: rule version 'empty pen only blocks when an animal fits' 1/6; + Build-strength / right-most card / no slot-1
   Cards 1/6; AI pick (Normal AI's action) 1/5; latest (never Build while an empty pen waits + right-most card) being measured.
   Main loss pattern: pens built again and again for animals needing rocks/water beside them; Build at strength 1 only makes 1-cell pens.
+- Wakes 16:22 + 17:22: 'never Build while an empty pen waits' + right-most card + no slot-1 Cards: 2/6; + 'Build only when a pen of
+  the needed size can be placed' and a teaching opening keep on tables 1-3 (standard animals, no rock/water needs, small, cheap): 2/6
+  (plus a mixed-build batch 2/6). Plateau about 1 in 3. Remaining losses: when the hint has no answer the walker taps the first lit
+  card (often Build at slot 1 -> kiosks/pavilions); next: the hint must always name a card (never fall back), and in the build step
+  never pick a kiosk unless the goal needs appeal.
+- Runs every wake: 3 WebKit + 3 PC full games, all finished, 0 alignment / 0 containment issues. Scenarios 30/31 throughout.
 
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.

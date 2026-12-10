@@ -317,3 +317,12 @@ No data changes; more samples on chapters that missed by one game:
 - c07 competent 26/60 (43%), random 0 -> on target. c53 at limit 15: competent 39/60 (65%), random 1/30 -> on target.
 - c08 competent 15/60 (25%), c20 21/60 (35%, random 2/60) -> off. c10 limit 7: random 5/60 -> not kept.
 **About 40/60 on target** (37 after round 16, plus c07, c27, c53).
+
+## Round 18 (10 Dec): c19, c06; about 42/60
+- c19 keep 5 soldiers (was 4) at Phasma Pass: competent 41/90 (46%), random 1/90.
+- c06 hold path keeps 4 soldiers (was 3): competent 42/90 (47%), random 2/90.
+- c45 two more defenders at Cinderplain looked good on 90 games (43/90, random 3/90) but the lit-follower won 2/4 on
+  challenge-test seeds (cap 1): committed by mistake before the test result was read, reverted in the next commit; challenge-test
+  PASS again. Not kept.
+- Not kept: c35 limit 12/13 (random 2/30), c06 6 envoy steps (random 2/30), c54 two more defenders at Sbrass (random 2/30).
+**About 42/60 on target.**

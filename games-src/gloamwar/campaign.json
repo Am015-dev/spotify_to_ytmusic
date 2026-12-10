@@ -1293,7 +1293,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 4 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -1513,7 +1513,7 @@
         "thistledown",
         "kettlecross"
        ],
-       "gar": 3
+       "gar": 4
       }
      },
      {
@@ -5403,12 +5403,12 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Phasma Pass and keep 4 soldiers there until the end of turn 9.",
+    "text": "Hold Phasma Pass and keep 5 soldiers there until the end of turn 9.",
     "k": "hold",
     "rids": [
      "wraithpass"
     ],
-    "gar": 4
+    "gar": 5
    },
    "twist": null,
    "hints": false,
