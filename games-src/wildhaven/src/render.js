@@ -276,6 +276,17 @@ var WHR = (function () {
           var sc = slots[Math.floor(j / per) % Math.max(1, slots.length)] || cc[0], sub = j % per, R = per === 1 ? 14.5 : 9, ox = per === 1 ? 0 : (sub - (per - 1) / 2) * 19;
           g.appendChild(animalTok(seat, aid, sc.x + ox, sc.y, R, ((bi * 3 + j) % 7) * 0.37, cellClip(sc.k), sc.k));
         });
+        if (enc && an.length) {   // the pen's other cells are lived in: a bush, a log, a water trough (small, centred, inside the cell)
+          var used = Math.ceil(an.length / per);
+          slots.slice(used).forEach(function (sc, j) {
+            var pr = upright(sv('g', { class: 'wh-prop', 'clip-path': 'url(#' + cellClip(sc.k) + ')' }), sc.x, sc.y), X = sc.x, Y = sc.y, kind = (bi + j) % 3;
+            pr.appendChild(sv('ellipse', { cx: X, cy: Y + 8, rx: 10, ry: 2.6, fill: 'rgba(0,0,0,.2)' }));
+            if (kind === 0) { [[-5, 2, 6.5], [5, 2, 6], [0, -4, 7]].forEach(function (q) { pr.appendChild(sv('circle', { cx: X + q[0], cy: Y + q[1], r: q[2], fill: '#5f8f3e', stroke: '#3f6a2c', 'stroke-width': .8 })); }); }
+            else if (kind === 1) { pr.appendChild(sv('rect', { x: X - 10, y: Y - 2, width: 20, height: 7, rx: 3.5, fill: '#8a5a2e', stroke: '#5b3b17', 'stroke-width': .8 })); pr.appendChild(sv('circle', { cx: X + 7, cy: Y + 1.5, r: 2.2, fill: '#c89a5e' })); }
+            else { pr.appendChild(sv('rect', { x: X - 9, y: Y - 3, width: 18, height: 8, rx: 2, fill: '#9c8d70', stroke: '#5e5442', 'stroke-width': .8 })); pr.appendChild(sv('rect', { x: X - 7, y: Y - 2, width: 14, height: 3, rx: 1.5, fill: '#7fc0dc' })); }
+            g.appendChild(pr);
+          });
+        }
         if (enc && !an.length) {   // an empty pen: a paw print in its middle cell says 'ready for an animal'
           var pw = upright(sv('g', { class: 'wh-empty', 'clip-path': 'url(#' + cellClip(cc[0].k) + ')' }), cc[0].x, cc[0].y), tt = sv('title', {}); tt.textContent = 'Empty enclosure: ready for an animal'; pw.appendChild(tt);
           [[0, 4, 6, 5], [-7, -3, 2.6, 3], [-2.5, -7.5, 2.6, 3], [2.5, -7.5, 2.6, 3], [7, -3, 2.6, 3]].forEach(function (q) { pw.appendChild(sv('ellipse', { cx: cc[0].x + q[0], cy: cc[0].y + q[1], rx: q[2], ry: q[3], fill: 'rgba(255,255,255,.85)' })); });
