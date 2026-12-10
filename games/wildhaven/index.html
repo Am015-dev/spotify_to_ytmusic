@@ -10425,13 +10425,16 @@ var WHT = (function () {
     var H = WHP.seat(), p = G.pl[H], t = top(G), U = WHP.ui(), C = WH.CARD, q = function (x) { return root.querySelector(x); };
     var hexLit = R.board.querySelector('.wh-hex.wh-legal');
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
-    if (t.k === 'turn') { var a = suggest(G, P); return a ? q('[data-act="' + a + '"].wht-lit') : null; }
+    if (t.k === 'turn') {   // the hand always names a card: the suggestion, else the strongest (right-most) lit card
+      var a = suggest(G, P), ea = a && q('[data-act="' + a + '"].wht-lit'); if (ea) return ea;
+      var best = null, bs = -1; [].forEach.call(root.querySelectorAll('[data-act].wht-lit'), function (e) { if (e.closest('.wht-left, .wht-rival')) return; var si = (p.slots || []).indexOf(e.getAttribute('data-act')); if (si > bs) { bs = si; best = e; } }); return best;
+    }
     if (t.k === 'build' || t.k === 'freeBuild') {
       if (!U.bld || !(P.chips || []).some(function (c) { return c.b === U.bld; })) {
         var sizes = animals.map(function (id) { return C[id].std === false ? 9 : C[id].size; }).filter(function (z) { return z < 9; }).sort();
         var chips = (P.chips || []).filter(function (c) { return /^enc/.test(c.b); });
         var pick = null; sizes.some(function (z) { pick = chips.filter(function (c) { return c.size >= z; }).sort(function (x, y) { return x.size - y.size; })[0]; return !!pick; });
-        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || [])[0];
+        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || []).filter(function (c) { return c.b === 'pavilion'; })[0] || (P.chips || []).filter(function (c) { return c.b !== 'kiosk'; })[0] || (P.chips || [])[0];   // no pen tile: a pavilion (appeal), a kiosk only as the last choice
         if (pick) return q('[data-chip="' + pick.b + '"]');
       }
       var need = animals.map(function (id) { return C[id]; }).filter(function (a) { return a && (a.rock || a.water); })[0];

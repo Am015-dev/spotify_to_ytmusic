@@ -63,3 +63,4 @@ html.sk .gx-drawer-head{background:#f3e3c4}
 
 /* QA W659: story Next label was white on orange */
 html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-weight:800}
+html.sg-ingame .gxst-q.gxst-qfix{display:none}

@@ -90,6 +90,8 @@ html.sk-tk:not(.sp3) .tok small{display:none}html.sk-tk:not(.sp3) .tok.palm{--tp
 html.sk-ic2 .e2{font-size:0;display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:1px;background:center/contain no-repeat}
 html.sk-ic2 .e2[data-i=coin]{background-image:url(media/icon-coin.webp)}html.sk-ic2 .e2[data-i=camel]{background-image:url(media/icon-camel.webp)}
 html.sk-ic2 .e2[data-i=basket]{background-image:url(media/icon-basket.webp)}html.sk-ic2 .e2[data-i=djinn]{background-image:url(media/icon-djinn.webp)}
+/* an .e2 holding a real <img class=pic> (seat chips): size to the picture, no second background icon, so the number never slides under it */
+html.sk-ic2 .e2:has(>.pic){width:auto;height:auto;background:none;vertical-align:middle;margin-right:2px}html.sk-ic2 .e2>.pic{display:block}
 /* turn-order slots: greyscale peg slot tinted with the bidder's colour */
 html.sk-spot .spot{background:url(media/ui-spot.webp) center/contain no-repeat,rgba(255,248,230,.75);border-color:transparent;border-radius:6px}
 html.sk-spot .spot.taken{background:url(media/ui-spot.webp) center/contain no-repeat var(--pc);background-blend-mode:multiply}
@@ -114,6 +116,8 @@ html.sk-pl .tile .tv::before{content:'';position:absolute;inset:0;z-index:-1;bor
 html.sk-pl .dcard .dv{background:#8a4a2a;isolation:isolate;position:relative;color:#fff8e8;font-weight:800;line-height:12px;box-shadow:none}
 html.sk-pl .sti{font-style:normal;color:transparent;background:url(media/icon-star.webp) center/contain no-repeat}
 html.sk-pl .mcard:not(.empty){background:url(media/ui-goods-card.webp) center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
+/* a goods card with its name beside the picture is a wide row: the portrait card frame goes behind the picture at the left (centred it sat as a stray white box mid-row) */
+html.sk-pl .mcard:not(.empty):has(>.mn){background:url(media/ui-goods-card.webp) 4px center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
 html.sk-pl .stat .nm{background:url(media/ui-nameplate.webp) center/100% 100% no-repeat;padding:0 4px;color:#3a2410}
 html.sk-pl .card.dj h4,html.sk-pl .dcard.th{background:url(media/ui-djinn-bar.webp) center/cover no-repeat,#2a1250;color:#ffe9a8;text-indent:10px}
 html.sk-pl #summon b{background:url(media/ui-ribbon.webp) center/100% 100% no-repeat;padding:.3em 1.1em;text-shadow:0 2px 0 #3a1004}
