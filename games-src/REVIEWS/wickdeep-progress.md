@@ -98,3 +98,7 @@ Fixed:
 - Fixed: the coach refreshes when the hand tray changes layout (no highlight left on a hidden arrow).
 - Kept on purpose: after a road event the town panel scrolls into view (the town check needs it); the next scenario is then above, and a person scrolls up. webkit-play now scrolls to an off-screen highlight like a person.
 - Result: scenario 4 won, scenario 5 won, 0 dead, 0 stuck, 0 errors.
+
+## 10 Dec 16:xx UTC (random taps, scenarios 2, 3, 5)
+- Fixed (page error): the phone hand crashed when a hero had no cards in hand ("cc.n" undefined); it now shows "No cards in hand" with played/lost counts.
+- Random taps: scenario 3 lost (twice), scenario 2 not finished in 6000 random taps (no win), 0 dead, 0 stuck. With scenarios 1 and 4 lost earlier, random taps never won scenarios 1-5.
