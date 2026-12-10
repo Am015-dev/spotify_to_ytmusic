@@ -8,6 +8,7 @@ const fs = require('fs'), path = require('path');
 const PW = process.env.NODE_PATH && fs.existsSync(path.join(process.env.NODE_PATH, 'playwright')) ? path.join(process.env.NODE_PATH, 'playwright') : 'playwright';   // the global playwright matches the WebKit in /tmp/pwwk
 const { webkit, devices } = require(PW);
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
+const DIVJS = () => { if (window.__divOn || typeof doMove !== 'function') return; window.__divOn = 1; window.__div = window.__div || []; const od = doMove; doMove = function (mv) { try { if (G && G.ask && mv && mv.t !== 'sel') { const a = AI.choose(G), k = x => JSON.stringify(x, Object.keys(x || {}).sort()); if (a && k(a) !== k(mv)) window.__div.push('r' + G.round + ' ' + G.ask.h + ' ring[' + [...document.querySelectorAll('.nx-t')].map(e => (e.getAttribute('aria-label') || e.className).slice(0, 30)).join('|') + '] wkt[' + ((document.querySelector('[data-wkt]') || {}).getAttribute ? (document.querySelector('[data-wkt]').getAttribute('aria-label') || document.querySelector('[data-wkt]').className).slice(0, 30) : '') + '] ui ' + JSON.stringify(mv) + ' ai ' + JSON.stringify(a)); } else if (mv && mv.t === 'sel' && typeof hintSel === 'function') { const f = E.fig(G, mv.id), h = f && hintSel(f); if (h && JSON.stringify(h) !== JSON.stringify(mv.cards)) window.__div.push('r' + G.round + ' sel ui ' + JSON.stringify(mv.cards) + ' ai ' + JSON.stringify(h)); } } catch (e) { window.__div.push('err ' + e.message); } return od.apply(this, arguments); }; };
 const URL0 = a[0] && !a[0].startsWith('--') ? a[0] : 'file://' + path.resolve(__dirname, 'wickdeep.html');
 const STEPS = +arg('--steps', 700), SCEN = +arg('--scen', 3), OUT = arg('--out', '/tmp/wkplay'), EVERY = +arg('--every', 15); let seed = +arg('--seed', 1);
 fs.mkdirSync(OUT, { recursive: true });
@@ -17,13 +18,13 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const errs = [], dead = [], covered = [], stuck = [], log = [];
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   p.on('console', m => { if (m.type() === 'error' && !/AudioContext|autoplay|ResizeObserver/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
-  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
+  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500); if (process.env.DIV) await p.evaluate(DIVJS);
   const FROM = +arg('--from', 0);
   if (FROM > 1) {   // a saved campaign with every scenario before FROM won (tutorial seen), then a fresh load: the player continues from the map
     await p.evaluate(n => { localStorage.setItem('wickdeep-intro-v1', '1'); localStorage.setItem('wickdeep-rooms-v1', '1');
       const c = WDC.newCamp(['warden', 'ringer'], 0); for (let id = 1; id < n; id++) { c.done[id] = true; (WDD.SCEN[id].unlock || []).forEach(u => { if (c.unlocked.indexOf(u) < 0) c.unlocked.push(u); }); }
       c.party.forEach(h => { h.xp = 30 * (n - 1); h.gold = 40; }); WDC.save(c); }, FROM);
-    await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
+    await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500); if (process.env.DIV) await p.evaluate(DIVJS);
   }
   // signature of everything a tap may change
   const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; const tw = document.querySelector('[data-wkt]'); return JSON.stringify([[...document.querySelectorAll('#camp [aria-pressed="true"]')].map(e => e.textContent).join(','), [...document.querySelectorAll('#tray .fan')].map(f => Math.round(f.scrollLeft)).join(','), tw ? tw.className + '|' + tw.getAttribute('aria-pressed') + '|' + tw.getAttribute('aria-selected') : '', u.ttab, window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
@@ -36,7 +37,8 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const onTop = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!t && (t === e || e.contains(t) || t.contains(e)); };
     const ring = [...document.querySelectorAll('.nx-t')].filter(vis), hitOf = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t ? (t.id || String(t.className).slice(0, 24)) + ' ' + [q.left, q.top, q.right, q.bottom].map(Math.round).join(',') : 'none ' + [q.left, q.top, q.right, q.bottom].map(Math.round).join(',') + ' vw ' + innerWidth + 'x' + innerHeight + ' fan ' + [...document.querySelectorAll('#tray .fan')].map(f => { const r = f.getBoundingClientRect(); return [r.left, r.right, f.scrollLeft, f.scrollWidth, f.clientWidth].map(Math.round).join('/'); }).join(';') + ' sw ' + !!document.querySelector('#tray .swipe:not([hidden])') + ' tray ' + (document.getElementById('tray') || {}).className + ' up ' + [e.parentElement, e.parentElement && e.parentElement.parentElement, e.closest('[id]')].map(x => x ? (x.id || '') + '.' + String(x.className).slice(0, 30) + ' ' + x.scrollWidth + '/' + x.clientWidth + '/' + getComputedStyle(x).overflowX : '-').join(' < '); };
     const ringCovered = ring.length && !ring.some(onTop) ? (ring[0].getAttribute('aria-label') || ring[0].textContent || '').trim().slice(0, 30) + ' (under ' + hitOf(ring[0]) + ')' + [...document.querySelectorAll('.gx-drawer.on')].map(d => { const q = d.getBoundingClientRect(), c = getComputedStyle(d); return ' open ' + d.id + ' ' + Math.round(q.x) + ',' + Math.round(q.y) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height) + ' op ' + c.opacity + ' z ' + c.zIndex + ' tf ' + c.transform + ' vis ' + c.visibility; }).join('') : null;
-    let cand = r3 ? [] : ring.filter(onTop);
+    const raw = [...document.querySelectorAll('.nx-t')]; if (!r3 && raw.length && !ring.length && !(window.UI && UI.busy)) { const e0 = raw[0], q0 = e0.getBoundingClientRect(), s0 = getComputedStyle(e0); return { none: 1, ringCovered: (e0.getAttribute('aria-label') || e0.className).slice(0, 30) + ' (not visible ' + [q0.left, q0.top, q0.right, q0.bottom].map(Math.round).join(',') + ' vh ' + innerHeight + ' ' + s0.visibility + ' ' + s0.display + ' op ' + s0.opacity + ' dis ' + !!e0.disabled + ')' }; }
+    let cand = r3 ? [] : ring.filter(onTop); const fromRing = cand.length > 0;
     if (!r3 && ring.length && !cand.length && ring[0].closest('.fan')) return { none: 1, ringCovered };   // follow the highlight: swipe to it rather than tap something else
     if (r3) { cand = [...document.querySelectorAll('#hot .hot,button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !/gx-ibtn|^zin$|^zout$/.test((e.className || '') + ' ' + e.id)); }   // --random: any visible control, the highlight ignored
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
@@ -46,7 +48,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const e = cand[Math.floor(r * cand.length) % cand.length], q = e.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2, top = document.elementFromPoint(cx, cy);
     document.querySelectorAll('[data-wkt]').forEach(x => x.removeAttribute('data-wkt')); e.setAttribute('data-wkt', '1');
     const busy = !!(window.UI && UI.busy);
-    return { ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
+    return { fromRing, ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
   }, [rnd(), SENS, RAND]);
   let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false; const recent = [];
   for (let step = 0; step < STEPS && results < SCEN; step++) {
@@ -54,7 +56,8 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS || RAND) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
     prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
-    const t = await pick();
+    let t = await pick();
+    if (SENS && t && !t.none && !t.fromRing && !t.busy) { await p.waitForTimeout(600); t = await pick(); }   // a person waits for the highlight before tapping something else
     if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }
     idleSince = Date.now();
     if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
@@ -64,6 +67,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       await p.waitForTimeout(300); continue; }
     const before = await sig();
     const L = p.locator('[data-wkt="1"]').first();
+    if (process.env.DCLICK) await p.evaluate(() => { const e = document.querySelector('[data-wkt="1"]'); if (e) e.click(); }); else
     try { await L.tap({ timeout: 1500 }); } catch (e) {   // pulsing buttons never count as "stable": a person still taps them, so tap again without the stability wait
       try { await L.tap({ force: true, timeout: 1500 }); } catch (e2) {   // a control re-drawn mid-tap: a person taps again; dead only if the same control fails twice running
         if (lastFail === t.txt) dead.push('step ' + step + ' tap failed twice on "' + t.txt + '": ' + e2.message.split('\n')[0].slice(0, 80)); lastFail = t.txt; continue; } }
@@ -78,6 +82,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   }
   await p.screenshot({ path: OUT + '/final.png' });
   const out = { url: URL0, results, outcomes: log.filter(x => x.startsWith('result')), dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 40), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
+  if (process.env.DIV) out.div = await p.evaluate(() => window.__div || []).catch(() => ['eval failed']);
   console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(OUT + '/result.json', JSON.stringify(out, null, 1));
   await b.close(); process.exit(dead.length || stuck.length || errs.length ? 1 : 0);
 })();
