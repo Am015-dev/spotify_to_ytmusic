@@ -306,7 +306,9 @@ var WHT = (function () {
       if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); b.appendChild(cc); }
       tr.appendChild(b);
     });
-    P.choices.slice(0, 8).forEach(function (c) { var b = addTok(c.label, c.fn, 'wht-choicecard'); b.firstChild.textContent = c.label; if (c.sub) b.appendChild(el('small', '', c.sub)); });
+    P.choices.slice(0, 8).forEach(function (c) {   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
+      var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = c.sub || (m ? m[2] : '');
+      var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'turn' && WHP.ui().act) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
       addTok(k === 'keep' ? 'Keep' : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
     }
