@@ -19,6 +19,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   the card truly has no move.
 - The bottom line kept saying "Discard: tap the glow" after a picked card was put back (nothing glowing). It now returns to
   the turn's instruction as soon as the pick is cleared.
+- Phone story map: the title broke mid-word ("GOLD / EN") between the buttons and act banners spilled their text over the
+  path; the title now has its own line and banners show the act name. Chapter labels 15 px (were 13, locked ones faded to 65%).
 - End-of-turn discard: one tap "Discard for me (N)" / "Give away for me (N)" is always offered (was only with hints on); on a
   phone this was 2 taps per extra card with no shortcut.
 - PC: "choose a card" questions (lose an item, loot a body, ...) showed tiny cards with 7 px names; now named buttons at 17 px.
@@ -40,6 +42,9 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 ## Results
 - Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
+- Story mode on WebKit: map -> chapter 1 intro (Next, Next, Start) -> setup -> 10 turns played with Kick, Run, End turn and
+  Discard for me, no stuck state, no page error.
+- WebKit SENSIBLE game played to the end twice (turn 46, turn 97). Losing finished again on WebKit (turn 36) and PC (turn 58).
 - WebKit SENSIBLE game played to the end with no stuck state (12:26): a computer won on turn 46, the human level 1.
 - Full games played to the end with no stuck state: WebKit losing three times (also turn 21) (computer wins turn 60 and turn 81, human level 1),
   PC losing (turns 24, 25, 66, 104), PC random (turn 47 and turn 29, human level 1 and 3), PC sensible (turn 96).

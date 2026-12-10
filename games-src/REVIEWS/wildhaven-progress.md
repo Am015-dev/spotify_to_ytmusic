@@ -51,7 +51,17 @@
   row 30/31 (menu font check = bare local build only).
 - Gates: blind tester Chromium 3/3 + WebKit PASS, shot-check PC + phone PASS, diet-audit phone + WebKit PASS, oracle PASS.
 
+## Wake 10 Dec 12:22 UTC
+- Walked the iPhone path (WebKit) by following only the lit pieces and the teaching hand: scenario 1 was LOST. Causes and fixes:
+  my last wake's affordability check called the engine's animalCost with the card id (no number came back, so no animal counted as
+  affordable and the hint fell back to Cards); an animal counted as homeless by size only (now the real rule: size AND rocks/water
+  beside the pen); Build was suggested even when its slot could not make a pen big enough (now: play another card so Build moves up);
+  the new pen goes on a space beside the rocks/water the waiting animal needs. Result: following the hints wins scenario 1 in 3 of 4
+  walks (was about 1 in 2 or worse); blind tester 46-67 taps (was 75-190).
+- Gates: scenarios 30/31, blind tester Chromium PASS, diet-audit PASS.
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
 - Babies / visitors / income as physical objects not done.
+- Following the hints still loses scenario 1 about 1 time in 4 (the 8-round limit); a stronger hint (which animal to keep at the start) would help.
