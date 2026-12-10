@@ -301,3 +301,4 @@ html.rd:not(.ph) .gx-drawer{bottom:94px!important}  /* PC: a side panel stops ab
 html.rd:not(.ph) .ghost .card{--w:var(--rdhw)!important;width:var(--rdhw)!important}html.rd:not(.ph) .ghost .card .cn{font-size:var(--rdhn)!important}html.rd:not(.ph) .ghost .card :is(.gold,.tag){font-size:var(--rdhb)!important}  /* PC: a played card flying to the table keeps its hand size and readable name */
 html.rd .ghost .card :is(.kind,.cx){display:none!important}
 html.rd.ph .arena .card.stg[style*="--awmin"] .cx{line-height:1.12!important;padding:4px 8px!important}html.rd.ph .arena .card.stg[style*="--awmin"] .cn{line-height:1.05!important;padding-top:2px!important;padding-bottom:2px!important}  /* a squeezed stage card on a short phone: tighter lines, same font sizes */
+html.rd .end-acts .btn{justify-content:center!important}  /* end screen: Play again / Menu labels centred */
