@@ -13,11 +13,11 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('pageerror ' + e.message)); p.on('response', r => { if (r.status() >= 400) errs.push('http ' + r.status() + ' ' + r.url().replace(/^.*?\/\/[^/]+/, '')); }); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console ' + m.text().slice(0, 160)); });
   await p.goto(base + (process.env.Q || '')); await p.waitForTimeout(1500);
   const defects = new Map(); const add = (k, v) => { if (!defects.has(k)) defects.set(k, v); };
-  const T0 = Date.now(); const shotSeen = new Set(); let runsDone = 0, steps = 0, lastSig = '', same = 0; const results = [];
+  const T0 = Date.now(); const whys = []; let stall = 0, lastProg = ''; const shotSeen = new Set(); let runsDone = 0, steps = 0, lastSig = '', same = 0; const results = [];
   while (runsDone < RUNS && steps < 6000) {
     steps++;
     await p.waitForFunction(() => document.getAnimations().filter(x => x.playState === 'running' && x.effect && x.effect.getTiming().iterations !== Infinity).length === 0 && !document.querySelector('.fly'), null, { timeout: 1200, polling: 100 }).catch(() => {});
-    const a = await p.evaluate(() => {
+    let a; try { a = await p.evaluate(() => {
       const U = window.EDUI, R = U && U.R, D = ED.D;
       const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none'; };
       const q = s => [...document.querySelectorAll(s)].filter(vis)[0];
@@ -45,7 +45,7 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
         bad.push(['overlap', scr + ': ' + name(e1) + ' x ' + name(e2) + ' (' + Math.round(ox) + 'x' + Math.round(oy) + ')']);
       }
       for (const [e, r] of rr) {
-        const inScroll = e.closest('#mapbox, .wb, #pk, .scr');
+        const inScroll = e.closest('#mapbox, .wb, #pk, .center');
         const sc = inScroll && (inScroll.scrollHeight > inScroll.clientHeight + 2);
         if (!sc && (r.left < -2 || r.right > W + 2 || r.top < -2 || r.bottom > H + 2)) bad.push(['clipped', scr + ': ' + name(e) + ' at ' + [r.left, r.top, r.right, r.bottom].map(Math.round).join(',')]);
       }
@@ -53,7 +53,7 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
       while ((n = tw.nextNode())) { const t = n.textContent.trim(); if (!t) continue; const el = n.parentElement; if (!vis(el) || layer(el) !== top) continue; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < minF - 0.5) bad.push(['tiny', scr + ': ' + Math.round(fs * 10) / 10 + 'px "' + t.slice(0, 24) + '" in ' + name(el)]); }
       // ---- state signature
       const sig = !R ? 'title' : [R.screen, R.act, R.floor, R.hp, R.gold, R.deck.length, R.c ? [R.c.turn, R.c.energy, R.c.hand.length, R.c.en.map(e => e.hp).join('/'), U.sel, U.busy] : '', winOn, seOpen].join('|');
-      const info = { sig, scr, bad, winOn, seOpen, act: R && R.act, floor: R && R.floor, hp: R && R.hp, maxhp: R && R.maxhp };
+      const info = { sig, scr, bad, turn: R && R.c ? R.c.turn + ':' + R.c.en.map(e => e.hp).join('/') : '', winOn, seOpen, act: R && R.act, floor: R && R.floor, hp: R && R.hp, maxhp: R && R.maxhp };
       // ---- next tap
       let t = null;
       if (U && U.busy) return { ...info, wait: 1 };
@@ -105,12 +105,15 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
       if (R.screen === 'pick') { EDBOT.runStep(S, U.M); const op = R.pend.op; let idx = -1; if (op === 'remove') { idx = R.deck.findIndex(c => D.CARDS[c.id].type === 'cur'); if (idx < 0) idx = R.deck.findIndex(c => D.CARDS[c.id].rar === 's' && !c.et); } else if (op === 'upgrade') idx = R.deck.findIndex(c => ED.canUpgrade(c)); else idx = R.deck.findIndex(c => D.CARDS[c.id].rar === 'r' || D.CARDS[c.id].rar === 'u'); return { ...info, ...at(idx >= 0 ? document.querySelector('#pk .card[data-i="' + idx + '"]') : q('#pk-skip'), 'deck pick') }; }
       if (R.screen === 'over' || R.screen === 'victory') return { ...info, ...at(q('#b-keep'), 'keep card'), end: R.screen, act: R.act, floor: R.floor };
       return { ...info, wait: 1 };
-    });
+    }); } catch (e) { add('crash', { k: 'crash', v: String(e.message).slice(0, 80) + ' after taps: ' + whys.join(', ') + ' at ' + lastProg }); break; }
     if (a.miss) { if (++same > 12) { add('missing ' + a.scr + ' ' + a.miss, { k: 'stuck', v: a.scr + ': no element for ' + a.miss }); same = 0; } }
     for (const [k, v] of a.bad) { const kk = k + ' ' + v.replace(/\[[^\]]*\]|\(\d+x\d+\)|at [\d,-]+|[\d.]+px "[^"]*"/g, ''); if (!defects.has(kk)) { add(kk, { k, v, mode, step: steps }); if (defects.size < 40) await p.screenshot({ path: `${OUT}/${mode}-defect-${defects.size}.png` }); } }
     if (a.sig === lastSig && !a.wait) { if (++same > 12) { add('stuck ' + a.scr + ' ' + a.why, { k: 'stuck', v: a.scr + ' tapping ' + a.why + ' does nothing' }); same = 0; await p.evaluate(() => { const w = document.querySelector('#win.on .x'); if (w) w.click(); }); } } else { same = 0; lastSig = a.sig; }
     const key = a.scr + (a.winOn ? '-win' : '') + (a.seOpen ? '-se' : '');
     if (!shotSeen.has(key)) { shotSeen.add(key); await p.screenshot({ path: `${OUT}/${mode}-r${runsDone + 1}-${String(steps).padStart(4, '0')}-${key}.png` }); }
+    whys.push(a.why || (a.wait ? 'wait' : '?')); if (whys.length > 12) whys.shift();
+    const prog = [a.scr, a.act, a.floor, a.hp, a.turn].join('|');
+    if (prog === lastProg) { if (++stall === 150) { add('stall ' + a.scr, { k: 'stall', v: a.scr + ' no progress in 150 steps; last taps: ' + whys.join(', ') }); await p.screenshot({ path: `${OUT}/${mode}-stall.png` }); break; } } else { stall = 0; lastProg = prog; }
     if (steps % 100 === 0) console.log(`.. step ${steps} ${a.scr} act ${a.act} floor ${a.floor} hp ${a.hp} ${Math.round((Date.now() - T0) / 1000)}s`);
     if (a.end && !results.length || a.end && results[results.length - 1].run !== runsDone) results.push({ run: runsDone, end: a.end, act: a.act, floor: a.floor, hp: a.hp });
     if (a.runEnd) runsDone++;
