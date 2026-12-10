@@ -63,3 +63,10 @@ Fixed:
 - Fixed: a keyword tip could sit on the highlighted control; the tip moves away.
 - Test: webkit-play counts hand scrolling as an effect (swipe taps were false dead taps) and logs the rect of off-screen rings.
 - Result: 2 runs, 0 dead taps, 0 covered rings, 0 stuck, 0 errors. build-all --quick PASS, lessons PASS.
+
+## 10 Dec, WebKit scenarios 3, 5, 6 (seeds 53, 55)
+- Fixed (stuck): a lit hex under the zoom buttons could not be tapped, so the run looped Goal/Close; the camera now centres a lit hex that a button covers.
+- Fixed: a lit card in a scrolling tray row (not the hand fan) stayed half off screen; the tray scrolls it fully into view.
+- Fixed: Table > Scenario showed the briefing dialogue twice.
+- Result: scenario 5 won, 6 lost, 3 lost x3 (highlight-only player), 0 dead, 0 stuck, 0 errors; 1 covered left: a card scrolled off the LEFT of the hand with no left arrow (banner says swipe).
+- Remaining: left-hand arrow for the phone fan; highlight-only player loses scenario 3 often (helper bot 35-85% is in range).
