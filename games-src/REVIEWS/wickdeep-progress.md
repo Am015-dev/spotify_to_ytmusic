@@ -80,3 +80,4 @@ Fixed:
 - Fixed: on phones the luck-card message sat on top of the attack sum, the goal panel and the luck card; it now shows just above the hand.
 - Runs: sensible scen 2 won, 3 lost x3 (0 stuck, 0 errors, 2 one-step covered cards while the hand re-renders); random scen 5: 0 stuck, 0 errors.
 - Remaining: the highlight-only player keeps losing scenario 3 (helper bot 57%); check whether the coach should steer to the chests.
+- Scenario 3 check: started the way the UI does (campaign party, 60 XP), the helper AI wins 27/40 (start-hex choice makes no difference). So the setup is fine; the gap is in how the highlight-following player taps. Next: log each WebKit tap that differs from the AI's move on scenario 3.
