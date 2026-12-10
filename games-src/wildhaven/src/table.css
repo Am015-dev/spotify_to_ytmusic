@@ -479,3 +479,4 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
   .wh-fcard > .wh-primary, .wh-fcard > .wh-sec { min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; margin-top: 2px !important; }
   .wh-fcard p { margin: 2px 0 !important; font-size: 14px !important; line-height: 1.25 !important; }
 }
+#wht.wht-ph.wht-evon .wht-dock > .wht-acts, #wht.wht-ph.wht-evon .wht-dock > .wht-purse, #wht.wht-ph.wht-evon .wht-dock > .wht-hpile, #wht.wht-ph.wht-evon .wht-dock > .wht-hand { display: none !important; }

@@ -20,7 +20,7 @@ const SAMPLE = () => {
     if (an.playState !== 'running') return; const t = an.effect && an.effect.getTiming && an.effect.getTiming(); if (!t || t.iterations === Infinity) return;
     const el = an.effect.target; if (!el || !el.closest) return;
     const k = el.closest('[data-walk]') ? 'board' : el.closest('.wht-center') ? 'board' : el.closest('.wht-dock') ? 'dock' : el.closest('.wht-line') ? 'line' : el.closest('.wht-left') ? 'side' : el.closest('#wht') ? 'table' : null;
-    if (k) g.add(k); if (k === 'dock' && window.__dbg) window.__dbg.push((el.className.baseVal ?? el.className) + ':' + (an.animationName || an.transitionProperty || 'waapi'));
+    if (k) g.add(k); if ((k === 'table' || k === 'side') && window.__dbg) window.__dbg.push((el.className.baseVal ?? el.className) + ':' + (an.animationName || an.transitionProperty || 'waapi'));
   });
   out.groups = [...g];
   return out;
