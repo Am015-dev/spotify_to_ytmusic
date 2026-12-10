@@ -49,11 +49,13 @@
 
   // Facts the lessons read back after stack(): door hex, next room beyond it, coin hex.
   var ctx = {};
+  function hitBack() { var h = hero(), k = function (x) { return x && /^block/.test(x.h) && x.id === h.id; }; return k(G.pend) || k(G.ask) || h.lost.length > 0; }
   // Stack the position: a fresh one-warden game, then the hand, monsters and modifier deck set by hand.
   // sp = { hand: [card ids], hp: hero hp or null, mons: [{ id, type, idx, hp, dist, shield, elite }],
   //        doorAt: n (hero n steps from a door, same room), coin: n (coin n steps from hero), realDeck: keep modifier deck }
   function stack(sp) {
     UI.fast = true;
+    var sb = document.getElementById('story'); if (sb && !sb.hidden) { sb.hidden = true; sb.innerHTML = ''; }
     localStorage.removeItem('wickdeep-game-v1');
     if (!window.__wdlSaveWrapped) {
       window.__wdlSaveWrapped = true;
@@ -62,7 +64,7 @@
     }
     CAMP = WDC.newCamp(['warden'], 0);
     UI.tut = false;
-    WDUI.startScenario(1, { seed: 7, party: [{ cls: 'warden', lvl: 1 }], tut: false });
+    WDUI.startScenario(1, { seed: 7, party: [{ cls: 'warden', lvl: 1 }], tut: false, noStart: 1 });   // lessons stage their own position: heroes are placed at once
     UI.tut = true;
 
     var h = hero();
@@ -116,7 +118,7 @@
   var lessons = [
     {
       id: 'pick', title: 'Pick two cards',
-      rule: 'You act at the lower of your two card initiatives. Lowest first: a monster acts when its card comes up in that order.',
+      rule: 'The card you pick first leads: its initiative is when you act. Lowest first: a monster acts when its card comes up in that order.',
       goal: 'Act before the rat this round.',
       setup: function () {
         return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 3, dist: 3 }] });
@@ -126,15 +128,15 @@
       },
       fail: function () {
         if (G.phase !== 'turns' || !G.order.length || !G.order[0].mt) return false;
-        var h = hero(), low = Math.min(cardInit(h.sel[0]), cardInit(h.sel[1]));
-        return why('Your lowest card initiative is ' + low + ' and the rat\'s card is 29, so the rat acts first.');
+        var h = hero(), lead = cardInit(h.sel[0]);
+        return why('Your first card has initiative ' + lead + ' and the rat\'s card is 29, so the rat acts first. Pick a low card first.');
       },
       par: 1,
       hints: [
-        'Initiative is shown on each card. The lower number acts first.',
+        'Initiative is the big number on each card. The card you pick first sets when you act; lower acts first.',
         { say: 'Pick two cards with low initiative, then tap Ready.', target: '#tray .cd' }
       ],
-      debrief: 'You act at your lower card initiative. Pick low cards to get in before the rat.'
+      debrief: 'You act at your first card\'s initiative. Lead with a low card to get in before the rat.'
     },
     {
       id: 'halves', title: 'Top and bottom',
@@ -183,10 +185,10 @@
       },
       success: function () {
         var g = mon('gh');
-        return !!g && g.hp < 4 && hero().hp > 0;
+        return !!g && g.hp < 4 && hero().hp > 0 && !hitBack();
       },
       fail: function () {
-        if (hero().hp <= 0) return why('The ghoul\'s retaliate 1 killed you at 1 hp: a melee hit draws it back, so use Hot Wax Hurl at range 3.');
+        if (hero().hp <= 0 || hitBack()) return why('The ghoul\'s retaliate 1 hit back: at 1 hp you must lose a card or fall. A melee hit draws it, so use Hot Wax Hurl at range 3.');
         if (!turnOver() || !alive('gh')) return false;
         return why('Your turn ended without hurting the ghoul: Hot Wax Hurl hits it from range 3 without retaliation.');
       },

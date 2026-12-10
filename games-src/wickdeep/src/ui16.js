@@ -31,7 +31,7 @@
     clearTimeout(tq); tq = setTimeout(close, 6000);
   }
   function scan() {
-    if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST)) return;
+    if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST) || (window.GXST && GXST.active && GXST.active())) return;
     if (G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) return;   // never over a decision prompt
     var tray = $('tray'); if (!tray || !tray.offsetParent) return;
     for (var i = 0; i < KW.length; i++) {

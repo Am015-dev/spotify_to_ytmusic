@@ -50,3 +50,9 @@ Fixed:
 - Random taps on WebKit: lost scenario 1 and scenario 4, never won scenario 2 in 4500 taps (0 dead, 0 stuck); engine fuzz random bot 3.2%.
 - Teaching: three casual testers followed the taps but could not explain initiative, card halves, lost vs played; the teaching ladder
   (scenarios 1-5 with fewer pieces, one concept per scenario) is the real fix and is not built. Monster standee numbers are unexplained.
+
+## 10 Dec, guided lessons fixed
+- Fixed: lessons were broken by start-hex choice (heroes unplaced), the story intro overlay and keyword tips covering lesson targets; lessons now place heroes at once, close the intro, and tips stay off during a lesson.
+- Fixed: "Hits back" lesson follows the real rule: retaliation can be negated by losing a card, so the lesson fails when the melee hit draws retaliation (not only on death).
+- Fixed: initiative texts say the card picked first leads (lessons, dock lesson).
+- Test: lessons-test matches halves by their spoken label too (card text is icon + number). All 7 lessons pass on phone and desktop; build-all --quick wickdeep PASS.
