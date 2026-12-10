@@ -662,7 +662,7 @@ var WHT = (function () {
           if (!said && newC.length && s.hand[seat].length > b.hand[seat].length) said = who(G, seat) + (seat === H ? ' took ' : ' took ') + (newC.length === 1 ? 'a new card' : numw(newC.length) + ' new cards'); }
         if (s.slots[seat] !== b.slots[seat]) { mark('slots'); fresh = true; s.actSeat = seat; s.act = p.slots[0]; var ac = q('act-' + seat + '-' + p.slots[0]); ringOn(ac, 'slots'); }
         if (s.spons[seat] !== b.spons[seat]) mark('sponsor');
-        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + ' took ' + numw(s.m[seat] - b.m[seat]) + ' coins';
+        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + (WHP.state().ai && seat === H ? ' got ' : ' took ') + numw(s.m[seat] - b.m[seat]) + ' coins';   // money that arrives on the rival's turn (income) is 'got', not 'took'
         if (!said && s.cons[seat] > b.cons[seat]) said = who(G, seat) + ' gained conservation points';
         if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained reputation';
       });
