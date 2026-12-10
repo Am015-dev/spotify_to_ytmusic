@@ -222,3 +222,12 @@ data and chapter-rule tuning has run out of levers for them.
   game did not end at its limit in that run); the immediate re-run passed 60/60. Possibly a rare real loop at the limit in page play,
   not only a cold start: worth a look by the test / engine owner.
 - Gates: challenge-test PASS, camp-test OK, chapters-test OK 60 on re-run.
+
+## Round 14 (10 Dec): checks, no count change (about 44/60)
+- c23 chapters-test flake: 150 bench games of c23 (lit, click, random, competent) show no loop or stuck game, so the engine and the
+  chapter rules end c23 correctly; the "no end after 6001 moves, turn 5" failure comes from page-level play (UI driving), outside this
+  pass's scope.
+- c55 (Night Court hold, Melankos falls on turn 2-3 to the Empire army next door): more defenders at Melankos (2-4) help random as
+  much as the bot (e.g. 3+1 and limit 11: competent 12/32, random 4/32). Not kept.
+- c11: AI now counts the safe walk's steps (goal.w) in its goal value (it ignored them); no change in results (competent 3-4/16,
+  losses are corruption reaching 5). Shorter walks or a looser corruption cap let random through (3-6/16). Not kept.
