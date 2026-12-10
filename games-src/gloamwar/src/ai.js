@@ -177,6 +177,9 @@ function aiPick(G, L) {
     var calm = ms.filter(function (m) { return !(m.t === 'die' && (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie')); }); if (calm.length) ms = calm; }
   if (G.scn && G.scn.side === 'G' && s === 'D' && /^(taint|kill)$/.test(G.scn.goal.k) && riskOfMove(G) >= 0.35) {   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt
     var safe = ms.filter(function (m) { return !(m.t === 'die' && m.a === 'cmove'); }); if (safe.length) ms = safe; }
+  if (G.scn && s === G.scn.side && typeof CAMPX !== 'undefined' && CAMPX.envGoal) {   // an envoy goal (on screen): envoys go to the next nation in its order
+    var eg = CAMPX.envGoal(G.scn), nx = eg && CAMPX.envNext(G, eg);
+    if (nx) { var ord = ms.filter(function (m) { return !(m.t === 'die' && m.a === 'dip' && m.n !== nx); }); if (ord.length) ms = ord; } }
   AI._memo = {};
   var bi = AI.bias && AI.bias[s];   // a strategy bot (tools/arc-sim.js) leans toward one plan
   var sc = ms.map(function (m) { return { m: m, v: scoreTop(G, s, m, L) + (bi && m.t === 'die' ? bi[m.a] || 0 : 0) }; });
