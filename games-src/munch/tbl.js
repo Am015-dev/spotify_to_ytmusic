@@ -121,6 +121,7 @@ function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());c
   if(ph){// phone: the hand scrolls and would crop the grown card, so a copy floats above the board (taps still go to the real card)
     const c=e.cloneNode(true);c.classList.remove('bf-picked');c.classList.add('rd-lift');c.removeAttribute('data-card');c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.tabIndex=-1;
     Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:'60',pointerEvents:'none',transformOrigin:'50% 100%',transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`});
+    c.style.setProperty('--w',r.width+'px');['.cn','.tag','.gold','.aw'].forEach(q=>{const a=e.querySelectorAll(q),b=c.querySelectorAll(q);a.forEach((x,k)=>{if(b[k]){const cs=getComputedStyle(x);b[k].style.fontSize=cs.fontSize;if(q==='.aw')b[k].style.height=cs.height}})});   // the copy keeps the hand card's own text sizes
     document.body.appendChild(c);return}
   e.style.setProperty('--ls',s.toFixed(3));e.style.setProperty('--lx',x.toFixed(1)+'px');e.style.setProperty('--ly',y.toFixed(1)+'px')}
 // phone: the fight's Run / Help / Fight! go to the bottom bar, above the one-line status (the stage keeps the room for the card)

@@ -38,6 +38,16 @@
 - Gates on the final build: diet-audit, oracle (500 states), comp-check phone / inset iPhone / 375x667 / PC / WebKit, shot-check
   Chromium + WebKit, WebKit blind tester, rules-text: all PASS. Scenarios 30/31 (menu font check = bare local build only).
 
+## Wake 10 Dec 11:22 UTC
+- Runs: 3 WebKit iPhone 15 + 3 Chromium PC full games: all finished, 0 alignment / 0 containment issues every turn.
+- Fixed: animal cards show their continent and kind as small round icons (the goals name them); no flying coins (they ran beside the
+  board's animation on PC: two groups at once); on iPhone a story card no longer shrinks the board to a thumbnail (the sentence steps
+  aside, the card is compact); a story card always lands in the dock at once (it could stay a pop-up over the board: the blind tester
+  tapped the cards behind it for 7,000 taps); the teaching hint stops pointing at another empty pen when the animals cost more than
+  you have (Sponsors to take money).
+- Gates: blind tester Chromium 3/3 PASS (75-126 taps) + WebKit PASS, shot-check PC + phone PASS, diet-audit PASS, scenarios 30/31
+  (menu font check = bare local build; wh-jeasy failed once in a parallel run, passed 3 times alone and in the next full run).
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.

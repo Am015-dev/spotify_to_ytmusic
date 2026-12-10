@@ -547,8 +547,11 @@ var WHT = (function () {
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
     if (P.acts.animals && free) return 'animals';
     var pens = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).map(function (b) { return b.cells.length; });
-    var homeless = animals.filter(function (id) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); });
-    if (homeless.length && P.acts.build) return 'build';   // an animal in your hand has no pen big enough
+    var cost = function (id) { try { return WH.animalCost(G, H, id, 0); } catch (e) { return C[id].cost || 0; } };
+    var afford = animals.filter(function (id) { return cost(id) <= p.money; });
+    var homeless = afford.filter(function (id) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); });
+    if (homeless.length && P.acts.build) return 'build';   // an animal you can pay for has no pen big enough
+    if (free && animals.length && !afford.length && P.acts.sponsors) return 'sponsors';   // pens wait but the animals cost more than you have: take money (never another empty pen)
     if (P.acts.cards) return 'cards';   // pens are waiting (or no animals yet): get animals
     if (animals.length && P.acts.build) return 'build';
     if (P.acts.cards) return 'cards';
@@ -650,7 +653,7 @@ var WHT = (function () {
         var q = function (k) { return root.querySelector('[data-k="' + k + '"]'); };
         var stack = q('coins-' + seat), r = stack && stack.getBoundingClientRect(), bank = (R.deck && R.deck.getBoundingClientRect());
         var boardR = boardOf(seat).getBoundingClientRect(), mark = function (why) { changed.push(why); if (actor == null) actor = seat; };
-        if (s.m[seat] !== b.m[seat]) { mark('money'); ringOn(stack, 'money'); if (s.breaks > b.breaks || seat !== H || WHP.state().ai) { } else if (s.m[seat] > b.m[seat]) flyCoins(s.m[seat] - b.m[seat], bank && bank.width ? bank : { left: innerWidth / 2 - 5, top: 40, width: 10, height: 10 }, r); else flyCoins(Math.min(4, b.m[seat] - s.m[seat]), r, boardR); }
+        if (s.m[seat] !== b.m[seat]) { mark('money'); ringOn(stack, 'money'); }   // the coin stack pulses; no flying coins (they ran beside the board's animation: two groups at once)
         if (s.ap[seat] !== b.ap[seat]) { mark('appeal'); ringOn(q('mk-appeal-' + seat), 'appeal'); }
         if (s.cons[seat] !== b.cons[seat]) { mark('cons'); ringOn(q('mk-cons-' + seat), 'cons'); }
         if (s.rep[seat] !== b.rep[seat]) { mark('rep'); ringOn(q('rep-' + seat), 'rep'); }
