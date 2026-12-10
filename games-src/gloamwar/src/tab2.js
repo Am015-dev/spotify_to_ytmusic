@@ -38,7 +38,7 @@ T2.build = function () {
     var top = T2.el('t2top', 'div', app); top.setAttribute('data-tbl-chrome', '1');
     var ic = function (id, label, svg) { return '<button type="button" class="t2i" id="' + id + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + svg + '</svg></button>'; };
     top.innerHTML = ic('t2menu', 'Menu', '<path d="M4 6h16M4 12h16M4 18h16"/>') + ic('t2rules', 'Rules', '<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>')
-      + ic('t2view', 'Table view', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
+      + '<span id="t2turnw"></span>' + ic('t2view', 'Table view', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
     document.getElementById('t2menu').onclick = function () { var b = document.getElementById('menuB'); if (b) b.click(); };
     document.getElementById('t2rules').onclick = function () { if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); else T2.guideZoom(); };
     document.getElementById('t2view').onclick = function () { T2.sfx('card'); T2.statusZoom(); };
@@ -358,6 +358,13 @@ T2.stIco = function (k) {
   if (k === 'hand') return '<svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M22 60c-4-6-12-16-12-22 0-3 3-4 5-2l5 5V12c0-3 2-5 4-5s4 2 4 5v16c0-3 2-4 4-4s4 1 4 4v2c0-3 2-4 4-4s4 1 4 4v2c0-2 2-3 3.5-3S50 31 50 33v12c0 7-3 11-6 15z" fill="#fff8e6" stroke="#3a2410" stroke-width="3.5"/></svg>';
   return ico(k, '#3a2410', 22);
 };
+T2.turnHtml = function () {   // the turn mat (CAMERA mission 10 Dec): the six steps of a turn as icons (INDICATOR-DIET: no extra words), the current one on a disc in the acting side's colour, the next one outlined; ONE button = the current step's rule page
+  if (!G) return '';
+  var ph = T2.phase(), me = T2.me(), sd = ph.s === me ? 'me' : ph.s === 'G' ? 'g' : 'd';
+  return '<div class="t2turn" id="t2turn" role="button" tabindex="0" data-side="' + sd + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '" aria-label="Turn step ' + (ph.i + 1) + ' of 6: ' + T2.STEPS[ph.i][3] + '. Tap for the rules" onclick="T2.turnTap(this)">' + T2.STEPS.map(function (st, i) {
+    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>';
+};
+T2.turnTap = function (e) { if (window.BOOK) BOOK.open(e.getAttribute('data-pg') || 'turn'); else T2.guideZoom(); };
 T2.matHtml = function () {   // INDICATOR-DIET: the turn mat is gone; ONE sentence names the phase in the player's words (tap = its rulebook page)
   var ph = T2.phase();
   return '<p class="t2say" id="t2say" role="button" tabindex="0" aria-live="polite" data-ph="' + T2.STEPS[ph.i][0] + '" data-side="' + ph.s + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '">' + T2.esc(T2.say) + '</p>';
@@ -559,7 +566,7 @@ T2.paint = function () {
   if (!T2.build()) return;
   T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ T2.track(); T2.say = T2.caption();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
-  document.getElementById('t2tray').innerHTML = T2.trayHtml();
+  document.getElementById('t2tray').innerHTML = T2.trayHtml(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
   T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
