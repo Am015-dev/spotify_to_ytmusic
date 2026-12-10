@@ -76,6 +76,7 @@ function goalProg1(G, g) {
     case 'taint': return G.F.taint * 5 + (G.F.hid ? 0 : 2);
     case 'vp': return vpOf(G, me) * 8;
     case 'kill': return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
+    case 'catch': var rr = riderRegions(G), dmin = rr.reduce(function (a, r) { var d = DIST[r] && DIST[r][G.F.loc]; return d == null ? a : Math.min(a, d); }, 9); return (sc.cg || 0) * 12 + (G.F.road < 0 ? (6 - Math.min(6, dmin)) * 2 : 0);
   }
   return 0;
 }

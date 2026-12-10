@@ -398,6 +398,7 @@ TB.goalInfo = function (G) {
     case 'safe': out.parts.push('Corruption ' + G.F.taint + ', lose at ' + g.n); break;
     case 'vp': out.parts.push('Points ' + vpOf(G, me) + '/' + g.n); break;
     case 'kill': out.parts.push('Struck down ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n); break;
+    case 'catch': out.parts.push('Caught ' + ((G.scn && G.scn.cg) || 0) + '/' + g.n + ' turns'); break;
   }
   return out;
 };
