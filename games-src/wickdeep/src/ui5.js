@@ -206,7 +206,7 @@
   setInterval(nxUpdate, 400); addEventListener('resize', nxUpdate);
   addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
   addEventListener('transitionend', nxUpdate, true);
-  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   // the strip takes the top of the board: keep the map below it
   var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing
