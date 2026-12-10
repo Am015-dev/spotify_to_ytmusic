@@ -616,7 +616,7 @@ var WHT = (function () {
     if (!motion()) return;
     var deck = old.deck, moved = 0;
     root.querySelectorAll('[data-k]').forEach(function (e) {
-      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk') return;
+      var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
       if (!a && /^c-/.test(k) && deck && e.closest('.wht-hand,.wht-disp')) a = deck;   // a new card comes off the deck
       if (!a) return;
       var dx = a.left - b.left, dy = a.top - b.top; if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
