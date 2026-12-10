@@ -55,6 +55,10 @@ var WHT = (function () {
     var im = stem && art(stem); if (im) pic.appendChild(im); else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
     var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
+    if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
+      var ks = [].concat(c.cont || [], c.cat || []).filter(function (k, i, a) { return a.indexOf(k) === i && WHART.icon(k); }).slice(0, 3);
+      if (ks.length) { var ci = el('span', 'wht-cicons'); ks.forEach(function (k) { var im2 = el('img', 'wht-cic'); im2.src = WHART.icon(k); im2.alt = (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; ci.appendChild(im2); }); e.appendChild(ci); }
+    }
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');
     if (o.sel) e.classList.add('wht-sel');

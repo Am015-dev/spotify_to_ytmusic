@@ -111,6 +111,15 @@ function showBrief(id) {
   monTypes(sc).forEach(function (t) { var d = el('span', 'mon'); d.appendChild(tileCanvas(D.MON[t] ? D.MON[t].tile : D.BOSS[t].tile, D.BOSS[t] ? 'rgba(160,30,20,.25)' : '')); d.appendChild(document.createTextNode(D.MON[t] ? D.MON[t].n : D.BOSS[t].n)); ml.appendChild(d); });
   p.appendChild(el('h3', '', 'Foes')); p.appendChild(ml);
   s.appendChild(p);
+  // teaching ladder: the first five scenarios each teach one part of the real rules before you enter
+  var NEW = {
+    1: ['Your turn in three steps', ['Pick <b>2 cards</b> each round. Their big number is the <b>initiative</b>: the card you pick <b>first</b> leads, and its number sets when your hero acts.', 'Everyone acts in initiative order, monsters too (their number is on their ability card).', 'On your turn play the <b>top half</b> of one card and the <b>bottom half</b> of the other. Any top can be Attack 2, any bottom Move 2.']],
+    2: ['Played, lost and resting', ['Used cards go to your <b>played</b> pile. A half marked <b>LOST</b> takes its card away for the scenario.', '<b>Rest</b> to get played cards back: instead of picking cards (lose 1 played card you choose, heal 2), or at the end of a round (lose 1 at random).', 'With fewer than 2 cards and nothing to rest, your hero is <b>exhausted</b>.']],
+    3: ['Luck cards and damage', ['Every attack flips a <b>modifier card</b>: +0, +1, -1, +2, -2, x2 or MISS. A shield takes away that much damage.', 'When you are hit you may <b>lose 1 card from hand or 2 played cards</b> to ignore all of it. Fewer cards means fewer turns.']],
+    4: ['Monsters and bosses', ['A monster walks toward the hero it can hit soonest and attacks; gold-ringed <b>elites</b> are stronger.', 'The small number on a monster is its <b>standee number</b>: elites act first, then the lower numbers.', 'The <b>boss</b> uses its own special moves and shrugs off some conditions.']],
+    5: ['Elements and holding out', ['Some halves <b>charge an element</b> (strong now, waning next round). Another half can <b>use it</b> for a bonus; you choose.', 'Here you must <b>hold out</b> for the rounds shown: more foes keep coming.']]
+  }[id];
+  if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.appendChild(np); }
   var pend = CAMP.party.some(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; });
   var m = el('div', 'menu'); m.style.marginTop = '10px';
   m.appendChild(btn(pend ? 'Level up your heroes first' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
@@ -260,7 +269,7 @@ function nextLesson() {
   var L = function (k, t, x) { return S[k] ? null : { k: k, t: t, h: '<p>' + x + '</p>' }; };
   if (A.h === 'sel') {
     if (G.round > 1 && h && h.disc.length >= 2 && h.hand.length <= 6) { var r = L('rest', 'Resting', 'Played cards wait in your played pile. <b>Rest</b> takes your turn: you lose one played card for good, take the rest back and heal 2. A short rest after a round does the same, losing a random card.'); if (r) return r; }
-    if (h && (UI.sel[h.id] || []).length === 2) { var i = L('init', 'Initiative', 'The small number in a card corner is its <b>initiative</b>. You act at the lower of your two numbers. Lowest goes first; monsters have numbers too (top left bar).'); if (i) return i; }
+    if (h && (UI.sel[h.id] || []).length === 2) { var i = L('init', 'Initiative', 'The small number in a card corner is its <b>initiative</b>. The card you pick first sets when you act. Lowest goes first; monsters have numbers too (top left bar).'); if (i) return i; }
     return L('cards', 'Two cards', 'Each round you secretly choose <b>2 cards</b> from your hand. Tap two cards, then Ready.');
   }
   if (A.h === 'first') return L('halves', 'Top and bottom', 'Every card has a <b>top half</b> and a <b>bottom half</b>. On your turn play the top of one card and the bottom of the other, in either order.');

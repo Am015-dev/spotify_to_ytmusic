@@ -25,7 +25,7 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
   (the first run right after a build has twice failed one chapter; re-runs pass), cards-test 96/96 + 96/96, camp-test OK.
 
 ## Remaining
-- **Chapters on target (random <= 5%, competent 40-70%)**: **43/60** (10 Dec, round 10; changed chapters judged on 32-48 games,
+- **Chapters on target (random <= 5%, competent 40-70%)**: **43/60** (10 Dec, rounds 10-11; changed chapters judged on 32-48 games,
   the rest on the fresh 16-game count). Goal 50/60 not met.
   - Competent bot too weak, and random as good as competent: the hunting chapters (c13 c25 c31 c41). Corruption there comes
     from the rival walking, not from the hunter's skill; easing the rival's caution helps random as much as the bot. These need

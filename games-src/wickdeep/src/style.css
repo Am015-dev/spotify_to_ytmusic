@@ -856,3 +856,6 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 .kwtip{pointer-events:auto}
 /* the phone hand arrow is a button: it sits above the cards it overlaps */
 #tray.hand3 .swipe{z-index:6;pointer-events:auto}
+/* teaching ladder card in the briefing (scenarios 1-5, until won) */
+.panel.newhere{border-color:#c9a46a;background:linear-gradient(#2f2216,#1f160f)}
+.panel.newhere h3{color:#ffd98a;margin:0 0 6px}.panel.newhere ul{margin:0;padding-left:1.1em;font:400 16px/1.4 var(--tx)}.panel.newhere li{margin:4px 0}
