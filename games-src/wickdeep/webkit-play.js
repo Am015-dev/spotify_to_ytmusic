@@ -20,7 +20,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
   // signature of everything a tap may change
   const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; return JSON.stringify([window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
-    (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('[role=dialog]:not([hidden]),.gx-drawer.open,.tev')].length, document.body.innerText.length]); } catch (e) { return 'err'; } });
+    (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('.gx-drawer.on,.tev,#insp:not([hidden])')].map(e => e.id || e.className).join('|'), document.body.innerText.length]); } catch (e) { return 'err'; } });
   // the next thing a person would tap: the ringed element, else a lit hex, else a primary button, else any enabled button
   const pick = () => p.evaluate((r) => {
     const vis = e => { if (!e || e.disabled) return false; const s = getComputedStyle(e), q = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && q.width >= 12 && q.height >= 12 && q.bottom > 0 && q.right > 0 && q.top < innerHeight && q.left < innerWidth; };
