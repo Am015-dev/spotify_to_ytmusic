@@ -425,6 +425,36 @@ t('SCALE-3', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ring
 t('SCALE-4', () => E.newScenario(2, [{ cls: 'warden' }], {}).L === 2);
 t('SCALE-5', () => { const G = E.newScenario(1, [{ cls: 'warden' }, { cls: 'ringer' }, { cls: 'ratter' }], {}); T.exhaust(G, hero(G, 2), 't'); return G.np === 3; });
 
+// ---------- deeper checks (re-audit 10 Dec 2026): a rule passes only if its first assertion AND these hold ----------
+function deep(id, fn) { if (R[id] !== 'pass') return; try { if (!fn()) R[id] = 'FAIL (deep check)'; } catch (e) { R[id] = 'FAIL (deep) ' + e.message.slice(0, 80); } }
+// ACT-1/ACT-5: of two equal-length paths the hero's auto path takes the one without a trap
+deep('ACT-5', () => { const G = G0(), f = hero(G); hero(G, 1).pos = hx(0, 0); f.pos = '2,3'; G.hex['3,3'].t = 'trap'; const p = E.pathTo(E.reach(G, f, 2, { hero: 1 }), '3,4'); return p.length === 2 && p.indexOf('3,3') < 0; });
+// AI-4/AI-12: a monster walks the longer clean way round instead of over the trap on the short way
+const TRAPWAY = ['S.S......', '.#######.', '....^....'];
+const trapWalk = () => { const G = G0(TRAPWAY), f = hero(G), b = hero(G, 1); f.pos = hx(2, 8); b.pos = null; b.exh = true; const m = mon(G, 'ogre', hx(2, 0)); G.blockAsk = false; const hp = m.hp; monTurn(G, 'ogre', 'm+9'); return { G, f, m, hp }; };
+deep('AI-12', () => { const r = trapWalk(); return r.G.hex[hx(2, 4)].t === 'trap' && r.m.hp === r.hp && E.dist(r.m.pos, r.f.pos) === 1; });
+deep('AI-4', () => { const r = trapWalk(); return r.G.hex[hx(2, 4)].t === 'trap' && E.dist(r.m.pos, r.f.pos) === 1; });
+// AI-14: target 2 hits both heroes next to the monster
+deep('AI-14', () => { const G = G0(), f = hero(G), b = hero(G, 1); f.pos = hx(3, 3); b.pos = hx(3, 5); mon(G, 'ogre', hx(3, 4)); G.blockAsk = false; amdFix(G.mamd, [0, 0, 0, 0]); const h0 = f.hp, h1 = b.hp; monTurn(G, 'ogre', 'a+0 t2'); return f.hp < h0 && b.hp < h1; });
+// ITEM-8: armour can be used when a monster's hit lands (outside the hero's turn): it cuts the damage and is spent
+deep('ITEM-8', () => { const G = G0(), f = hero(G); f.items = [{ id: 'i01', st: 'ok' }]; mon(G, 'ogre', E.nb(f.pos)[0]); amdFix(G.mamd, [0, 0]); const hp = f.hp; monTurn(G, 'ogre', 'a+0'); const n = G.ask && G.ask.h === 'block' && G.ask.n, im = E.validMoves(G).find(x => x.t === 'item'); if (!im) return false; E.apply(G, im); if (G.ask && G.ask.h === 'block') E.apply(G, { t: 'take' }); return hp - f.hp === n - 1 && f.items[0].st === 'spent'; });
+deep('ITEM-8', () => { const G = G0(), f = hero(G); f.items = [{ id: 'i01', st: 'ok' }]; f.cond.stn = 1; mon(G, 'ogre', E.nb(f.pos)[0]); amdFix(G.mamd, [0, 0]); monTurn(G, 'ogre', 'a+0'); return G.ask && G.ask.h === 'block' && !E.validMoves(G).some(x => x.t === 'item'); });
+// DMG-7/EXH-5: wound damage at the start of a turn can be negated by losing a card; the turn then goes on
+const woundTurn = () => { const G = G0(), f = hero(G), g = hero(G, 1); f.cond.wnd = 1; f.sel = f.hand.slice(0, 2); g.sel = g.hand.slice(0, 2); G.phase = 'turns'; G.order = [{ id: 'h0', init: 10, hero: 1 }, { id: 'h1', init: 90, hero: 1 }]; G.ti = 0; G.ask = null; T.startHeroTurn(G, f); return { G, f }; };
+deep('DMG-7', () => { const { G, f } = woundTurn(); if (!G.ask || G.ask.h !== 'block') return false; const c = f.hand.find(x => f.sel.indexOf(x) < 0); E.apply(G, { t: 'block', c }); return f.hp === f.max && f.lost.includes(c) && G.ask && G.ask.h === 'first' && G.ask.id === 'h0'; });
+deep('EXH-5', () => { const { G, f } = woundTurn(); f.hp = 1; const c = f.hand.find(x => f.sel.indexOf(x) < 0); E.apply(G, { t: 'block', c }); return !f.exh && f.hp === 1; });
+// COND-14: once a hero's turn has ended, a stun from a monster lasts only through the hero's next turn
+deep('COND-14', () => { const G = G0(), f = hero(G), a = card('s1', 'm1'), b = card('s1', 'm1'); stage(G, 'h0', a, b); play(G, a, 'top'); play(G, b, 'bot', () => ({ t: 'skip' })); T.addCond(G, f, 'stn'); return G.cur === null && f.cond.stn === 'go'; });
+// LOS-3/LOS-4: range goes round the wall (8 steps through the gap, though only 2 rows apart)
+deep('LOS-4', () => { const G = G0(WALL); return E.rdist(G, hx(2, 0), hx(4, 0)) === 8; });
+
+// TERR-3: a condition trap (scenario legend {t:'trap', tc, td}) gives its condition and its own damage, then is gone
+deep('TERR-3', () => { const G = G0(['.........', '...SpS...', '.........'], { p: { t: 'trap', tc: 'poi', td: 1 } }), f = hero(G), k = Object.keys(G.hex).find(x => G.hex[x].tc); G.blockAsk = false; const hp = f.hp; T.walk(G, f, [k], {}); return f.cond.poi && f.hp === hp - 1 && G.hex[k].t === 'f' && !G.hex[k].tc; });
+// MON-3/MON-4: a dash on the stat row means no move / no attack; a target count on the stat row applies to every attack
+const statType = (id, row) => { D.MON[id] = Object.assign({}, D.MON.ogre); D.STAT[id] = { n: Array(8).fill(row), e: Array(8).fill(row) }; return id; };
+deep('MON-3', () => { const G = G0(), f = hero(G), ty = statType('tdash', { hp: 6, mv: '-', atk: '-' }); const m = mon(G, ty, hx(5, 4)); const p0 = m.pos, hp = f.hp; mon(G, 'ogre', hx(0, 0)); G.blockAsk = false; monTurn(G, ty, 'm+2, a+3'); const far = m.pos === p0; m.pos = E.nb(f.pos).find(k => !E.figAt(G, k)); monTurn(G, ty, 'a+3'); return far && f.hp === hp; });
+deep('MON-4', () => { const G = G0(), f = hero(G), b = hero(G, 1), ty = statType('ttg', { hp: 6, mv: 2, atk: 2, tg: 2 }); f.pos = hx(3, 3); b.pos = hx(3, 5); mon(G, ty, hx(3, 4)); G.blockAsk = false; amdFix(G.mamd, [0, 0, 0]); const h0 = f.hp, h1 = b.hp; monTurn(G, ty, 'a+0'); return f.hp === h0 - 2 && b.hp === h1 - 2; });
+
 // ---------- coverage ----------
 const truth = fs.readFileSync(__dirname + '/RULES-TRUTH.md', 'utf8').split('\n').map(l => /^- \*\*([A-Z]+-\d+)\*\*.*\((basic|advanced)\)\s*$/.exec(l)).filter(Boolean).map(m => ({ id: m[1], basic: m[2] === 'basic' }));
 const secs = {}, missing = [], fails = [];

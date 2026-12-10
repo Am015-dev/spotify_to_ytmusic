@@ -48,10 +48,13 @@
     var r = roomBox(); if (!r || sizing) return;
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
-    var minDock = innerHeight < 640 && q('#tray.hand3') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
+    var minDock = innerHeight < 640 && q('#tray.hand3') && !q('#tray.hand3 .fan.grid') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
       : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
+    var tr = $('tray'), hb = $('herobar'), empty = tr && ![].some.call(tr.children, function (c) { return c.offsetHeight > 4; }) && !($('promptrow') && $('promptrow').offsetHeight > 4);
+    dock.classList.toggle('slim', !!empty);
+    if (empty && hb && dock.contains(hb)) dh = Math.round(hb.offsetHeight + 16 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // turns playing out: nothing to tap in the dock, the board gets the room
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
     requestAnimationFrame(function () { sizing = false; resize(); });
@@ -60,9 +63,15 @@
   function fitHand() {
     var fan = q('#tray.hand3 .fan'); if (!fan) return;
     var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
-    if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
+    if (PH()) {   // phone: every card whole on screen in 2 rows (compact faces; long-press for every word), no sideways scroll
+      fan.style.removeProperty('--fw'); fan.classList.add('grid'); fan.style.setProperty('--cols', Math.max(4, Math.ceil(n / 2))); fan.scrollLeft = 0;
+      swipeHint(fan); return;
+    }
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
-    fan.style.setProperty('--fw', Math.max(124, Math.min(150, cw)) + 'px');   // fixall: >= 124px so ability text stays >= 14px; the rest scrolls with arrows
+    var fw = Math.max(124, Math.min(150, cw)); fan.style.setProperty('--fw', fw + 'px');   // fixall: >= 124px so ability text stays >= 14px
+    // too many for one row: 2 rows of compact cards (name, actions in words; no picture) so every card is whole on screen, no sideways scroll
+    var two = n * fw + (n - 1) * gap > w; fan.classList.toggle('grid', two); fan.classList.toggle('grid2', two);
+    if (two) { fan.style.setProperty('--cols', Math.ceil(n / 2)); fan.scrollLeft = 0; }
     arrows(fan);
   }
   // PC: when the hand is wider than its row, arrows at both ends scroll it (never under the plan panel)
@@ -95,6 +104,17 @@
     go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
     go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
   }
+  // zoom buttons step aside (hidden; pinch and drag still zoom) while any figure stands under them, so no monster or hero is covered
+  function zoomAside() {
+    var zb = $('zoombox'), bd = $('board'); if (!zb || !bd || !G || UI.mode !== 'play') { document.body.classList.remove('zfig'); return; }
+    var z = zb.getBoundingClientRect(), b = bd.getBoundingClientRect(), rr = CAM.z * 0.9, hit = false;
+    if (z.width) G.figs.forEach(function (f) { if (hit || !f.pos || f.hp <= 0 || !E.seen(G, f.pos)) return; var p = toScreen(f.pos), x = b.left + p.x, y = b.top + p.y;
+      if (x + rr > z.left && x - rr < z.right && y + rr > z.top && y - rr < z.bottom) hit = true; });
+    document.body.classList.toggle('zfig', hit);
+  }
+  setInterval(zoomAside, 300);
+  // phone toast sits just above the real dock top (the dock height changes with the phase; a fixed offset landed on Continue)
+  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var top = dk.getBoundingClientRect().top; if (top > 0) el.style.setProperty('bottom', Math.round(innerHeight - top + 10) + 'px', 'important'); };
   var _rd = renderDock; renderDock = function () {
     _rd(); toBar(); goInPlan(); fitHand();
     $('dock').classList.toggle('sel', !!q('#tray.hand3'));

@@ -200,8 +200,8 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wht-apow { position: absolute; left: 0; right: 0; bottom: 0; top: calc(52% + 22px); display: grid; place-items: center; padding: 0 4px; text-align: center; background: rgba(255, 250, 236, .97); font-size: 13px; line-height: 1.1; font-weight: 700; color: #4a3a22; }
 .wht-upmark { position: absolute; right: 4px; top: 4px; padding: 0 5px; border-radius: 6px; background: #fff; font-size: 13px; font-weight: 900; }
 .wht-actback { width: 100%; height: var(--ah); }
-.wht-act.wht-played { animation: whtLand .5s ease-out; }
-@keyframes whtLand { 0% { transform: translateY(-22px) rotate(-4deg); } 70% { transform: translateY(2px); } }
+.wht-act.wht-played { animation: whtLandGlow .6s ease-out; }   /* the played card already slides to slot 1: a glow, not a second drop */
+@keyframes whtLandGlow { 0% { filter: brightness(1.35); box-shadow: 0 0 0 3px #ffd447, 0 3px 7px rgba(0, 0, 0, .45); } }
 .wht-racts { display: flex; gap: 3px; justify-content: center; }
 .wht-racts .wht-slot { flex: 1 1 0; }
 .wht-racts .wht-act { height: 34px; border-width: 2px; }
@@ -377,11 +377,11 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 .wh-sheet{user-select:none;-webkit-user-select:none;touch-action:pan-y}
 
 /* ================================================================ COMPOSITION pass (8 Dec): animals stay in their cells, a zoo that reads as a zoo */
-/* idle life = a gentle breath (scale 1.00-1.04) and a 1.5 px bob around the cell anchor; no wander, no rotation, no hop-in from outside */
+/* idle life = a gentle breath only (scale 1.00-1.025 from the cell anchor, no bob: a bob read as shaking); no wander, no rotation, no hop-in from outside */
 body .wh-animal, body.wh-motion .wh-animal { animation: none; transform-box: fill-box; transform-origin: 50% 100%; }
 body .wh-animal .wh-abody, body.wh-motion .wh-animal .wh-abody, body.wh-motion .wh-hopin .wh-abody { animation: none; transform: none; }
 body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * -1); }
-@keyframes whBreathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5px) scale(1.04); } }
+@keyframes whBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
 .wh-animal.wht-popin { animation: whtSettle .5s ease-out; }
 @keyframes whtSettle { 0% { transform: scale(.85); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
 .wh-animal.wht-walkhide { opacity: 0; }
@@ -542,3 +542,11 @@ body .gxc {
 #wht.wht-ph.wht-evon .wht-dock { max-height: calc(var(--dockR) - 8px - var(--sab, env(safe-area-inset-bottom, 0px))); overflow-y: auto; align-content: flex-start; }
 
 body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !important; }
+
+/* the break light: a soft even wash (it only fades in and out, owner 10 Dec: one moving thing at a time) */
+.wh-sweep { background: radial-gradient(ellipse at 50% 45%, rgba(255, 236, 170, .5), rgba(255, 236, 170, .15) 70%, transparent); }
+/* WebKit: the oval X-token showed its gradient as a rectangle; a pill clips cleanly everywhere. The coin stack glows along its shape, not as a square box */
+#wht .wht-tok { -webkit-appearance: none; appearance: none; background-clip: padding-box; }
+#wht .wht-tok.wht-xtok { border-radius: 999px; }
+#wht .wht-tray:not(:has(.wht-choicecard)) { overflow: visible; }   /* the scroll box clipped the lit glow into a rectangle */
+#wht .wht-gold { animation: whtGoldSvg 2s ease-out; }   /* every 'just changed' glow follows the piece's shape: no square boxes */
