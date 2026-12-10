@@ -173,7 +173,7 @@
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
   var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
-  var nxCam = '', nxZK = '', nxScr = null;
+  var nxCam = '', nxZK = '';
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
@@ -185,7 +185,6 @@
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }
     if (el) { var kr = el.getBoundingClientRect(), kt = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2); kt = kt && kt.closest && kt.closest('.kwtip'); if (kt) kt.style.top = (kr.top > innerHeight / 2 ? 64 : Math.round(innerHeight * 0.6)) + 'px'; }   // a keyword tip never sits on the highlighted control
-    if (el && el.closest && el.closest('#camp') && nxScr !== el) { var cr2 = el.getBoundingClientRect(); if (cr2.bottom < 0 || cr2.top > innerHeight) { nxScr = el; try { el.scrollIntoView({ block: 'center' }); } catch (e) { el.scrollIntoView(); } } }   // the lit map node or button scrolled off screen: bring it back
     if (el && el.dataset && el.dataset.k && el.classList.contains('hot')) { var hr = el.getBoundingClientRect(), ht = document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2); if (ht && ht !== el && !el.contains(ht) && !(ht.closest && ht.closest('.kwtip')) ) { if (nxCam !== el.dataset.k + ':' + CAM.z) { nxCam = el.dataset.k + ':' + CAM.z; var hw = hexWorld(el.dataset.k); CAM.x = hw.x; CAM.y = hw.y; clampCam(); draw(); } else if (/^z(in|out)$/.test(ht.id || '') || (ht.closest && ht.closest('#zin,#zout'))) { document.body.classList.add('nxzh'); nxZK = el.dataset.k; } } else if (nxZK !== el.dataset.k) { document.body.classList.remove('nxzh'); nxZK = ''; } } else if (nxZK) { document.body.classList.remove('nxzh'); nxZK = ''; }   // a lit hex under a button (zoom, menu): bring it to the middle   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
