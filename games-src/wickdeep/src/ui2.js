@@ -191,7 +191,7 @@ function renderDock0() {
     case 'srest2': {
       var vm = E.validMoves(G);
       setPrompt('Lose this card?', [{ t: 'OK', cls: 'go', fn: function () { doMove({ t: 'srest' }); } }].concat(vm.some(function (m) { return m.t === 'srest-redo'; }) ? [{ t: 'Swap (−1 HP)', fn: function () { doMove({ t: 'srest-redo' }); } }] : []));
-      tray.appendChild(cardEl(A.pick, { lost: true })); return;
+      var pc = cardEl(A.pick, { lost: true }); pc.disabled = true; pc.setAttribute('aria-label', 'Card you would lose: ' + D.CARD[A.pick].n); tray.appendChild(pc); return;   // shown, not tapped: use OK or Swap
     }
     case 'block': {
       if (UI.b2A !== A) { UI.b2A = A; UI.b2 = null; }

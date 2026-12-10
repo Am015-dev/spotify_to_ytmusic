@@ -184,6 +184,7 @@ var WHT = (function () {
     mk('deck', 'deck', R.top); mk('disp', 'disp', R.top); mk('brk', 'brk', R.top);
     mk('dock', 'dock', R.right);
     mk('hand', 'hand', R.dock); mk('tray', 'tray', R.dock);
+    R.purse = el('button', 'wht-purse'); R.purse.type = 'button'; R.purse.setAttribute('data-trk', '1'); R.dock.appendChild(R.purse);   // your money as a coin stack (tap = Table view)
     R.hpile = el('button', 'wht-hpile'); R.hpile.type = 'button'; R.hpile.setAttribute('data-hpile', '1'); R.dock.appendChild(R.hpile);   // phone: your hand lies beside the action cards
     var app = $('.gx-app'); app.insertBefore(root, $('.gx-main'));
     root.addEventListener('click', onTap, true);
@@ -305,7 +306,9 @@ var WHT = (function () {
       if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); b.appendChild(cc); }
       tr.appendChild(b);
     });
-    P.choices.slice(0, 8).forEach(function (c) { var b = addTok(c.label, c.fn, 'wht-choicecard'); b.firstChild.textContent = c.label; if (c.sub) b.appendChild(el('small', '', c.sub)); });
+    P.choices.slice(0, 8).forEach(function (c) {   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
+      var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = c.sub || (m ? m[2] : '');
+      var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'turn' && WHP.ui().act) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
       addTok(k === 'keep' ? 'Keep' : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
     }
@@ -843,6 +846,7 @@ var WHT = (function () {
     var stepNow = stepOf(G);
     var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
     if (!showPile || (P && P.xpick)) peek = false;
+    var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && handNeeded && !showPile);
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
     if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
