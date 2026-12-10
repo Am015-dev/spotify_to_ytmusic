@@ -19,6 +19,11 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   the card truly has no move.
 - The bottom line kept saying "Discard: tap the glow" after a picked card was put back (nothing glowing). It now returns to
   the turn's instruction as soon as the pick is cleared.
+- End-of-turn discard: one tap "Discard for me (N)" / "Give away for me (N)" is always offered (was only with hints on); on a
+  phone this was 2 taps per extra card with no shortcut.
+- PC: "choose a card" questions (lose an item, loot a body, ...) showed tiny cards with 7 px names; now named buttons at 17 px.
+- Phone: the floating picked card no longer shows 5 px type and rules lines.
+- PC: the rivals panel showed their race, class and gear as 7 px cards; now 14 px.
 - A card a rival plays flew to the table at 64 px wide with 7 px text; it now flies at 140 px (PC) / 104 px (phone), name 16/13 px.
 - Phone: the floating copy of a picked card lost the hand's text sizes (gold and treasure numbers 7 px); it keeps them now.
 - End screen: Play again / Menu labels centred.
@@ -34,10 +39,13 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   and story-map nodes keep one size before and after the painted frames load.
 
 ## Results
-- Full games played to the end with no stuck state: WebKit losing twice (computer wins turn 60 and turn 81, human level 1),
+- Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
+- WebKit SENSIBLE game played to the end with no stuck state (12:26): a computer won on turn 46, the human level 1.
+- Full games played to the end with no stuck state: WebKit losing three times (also turn 21) (computer wins turn 60 and turn 81, human level 1),
   PC losing (turns 24, 25, 66, 104), PC random (turn 47 and turn 29, human level 1 and 3), PC sensible (turn 96).
   Random and losing play lose.
-- A live 60 s game on PC and on WebKit shows no card text under 11.5 px any more.
+- No card text under 11.5 px in a live 60 s game on PC and WebKit, nor in the last PC runs (random 531 taps, sensible 259)
+  and WebKit runs (sensible full game, random 356 taps).
 - Dead-element sweep: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
   fight 0 of 61, loot 0 of 59.
 - WebKit sensible and random runs play 800-1040 taps (13-16 min) each; their stops are the driver (card panels, picks).
@@ -52,9 +60,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 ## Remaining (worst first)
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
   stop seen once is not the clip; not seen again in 4 WebKit runs since.
-- Sensible and random runs have not yet finished a game on WebKit: every stop so far was the driver (re-opening card panels,
-  tapping a target while a card was picked), each checked by hand and working. The driver now presses Escape and uses the
-  prompt's buttons after 8 taps without progress; rerunning.
+- Random runs on WebKit (897 taps) and sensible on PC still end on driver loops (card panels); random play has finished on PC
+  twice with the human low, and on WebKit the human has never been ahead.
 - The empty-panel stops in earlier WebKit runs were the old test speed-up (it gave every element a 1 ms transition); at real
   timing they never happen.
 - "You found: ... / It went into your hand" stays in the middle through the end-of-turn discard (informative, blocks nothing).

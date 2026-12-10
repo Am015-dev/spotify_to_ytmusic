@@ -80,9 +80,11 @@
     upd(); if (!fan._ar) { fan._ar = 1; fan.addEventListener('scroll', upd, { passive: true }); }
   }
   function swipeHint(fan) {
-    var tr = $('tray'), h = q('.swipe', tr);
+    var tr = $('tray'), h = q('.swipe:not(.l)', tr);
     if (!h) { h = document.createElement('button'); h.type = 'button'; h.className = 'swipe'; h.setAttribute('aria-label', 'More cards: scroll the hand'); h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'; h.addEventListener('click', function (e) { e.stopPropagation(); var f = q('#tray.hand3 .fan'); if (f) f.scrollBy({ left: f.clientWidth * 0.7, behavior: 'smooth' }); }); tr.appendChild(h); }
-    var upd = function () { var more = fan.scrollWidth - fan.clientWidth - fan.scrollLeft > 8; h.hidden = !more; fan.classList.toggle('more', more); };
+    var hl = q('.swipe.l', tr);
+    if (!hl) { hl = document.createElement('button'); hl.type = 'button'; hl.className = 'swipe l'; hl.setAttribute('aria-label', 'Earlier cards: scroll the hand back'); hl.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'; hl.addEventListener('click', function (e) { e.stopPropagation(); var f = q('#tray.hand3 .fan'); if (f) f.scrollBy({ left: -f.clientWidth * 0.7, behavior: 'smooth' }); }); tr.appendChild(hl); }
+    var upd = function () { var more = fan.scrollWidth - fan.clientWidth - fan.scrollLeft > 8; h.hidden = !more; hl.hidden = fan.scrollLeft < 8; fan.classList.toggle('more', more); };
     upd(); if (!fan._sw) { fan._sw = 1; fan.addEventListener('scroll', upd, { passive: true }); }
   }
   // Go lives in the plan row, glowing only when the plan is complete
