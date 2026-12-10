@@ -50,7 +50,7 @@ function showParty() {
 // ---------- campaign ----------
 function showCamp() {
   UI.tut = false;
-  var s = $('camp'); s.innerHTML = '';
+  var s = $('camp'); s.innerHTML = ''; s.scrollTop = 0;   // the map opens at the top, not where the last debrief was scrolled
   var head = el('div', 'camphead'); head.appendChild(el('h2', '', 'The Wickdeep')); head.appendChild(btn('Menu', '', showTitle)); s.appendChild(head);
   var party = el('div', 'party');
   CAMP.party.forEach(function (h, i) {
