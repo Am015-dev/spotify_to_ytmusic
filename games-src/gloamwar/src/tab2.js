@@ -287,6 +287,7 @@ T2.goalNum = function () {   // the chapter goal as a have/need count with its i
       case 'safe': o.ico = 'shield'; o.w = 'Survive turns'; o.need = G.scn.lim || 0; o.have = Math.min(G.turn, o.need); break;
       case 'vp': o.ico = 'laurel'; o.w = 'Points'; o.need = g.n; o.have = vpOf(G, me); break;
       case 'kill': o.ico = 'skull'; o.w = 'Struck down'; o.need = g.n; o.have = COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; break;
+      case 'catch': o.ico = 'skull'; o.w = 'Caught'; o.need = g.n; o.have = (G.scn && G.scn.cg) || 0; break;   // hunting chapters (challenge pass 2)
       case 'clear': o.ico = 'swords'; o.w = 'Army driven out'; o.need = 1; o.have = armyAt(G, g.rid, other(me)) ? 0 : 1; break;
     }
   } catch (e) { }

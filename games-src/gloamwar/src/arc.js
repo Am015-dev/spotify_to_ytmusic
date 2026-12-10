@@ -133,6 +133,7 @@ var ARC = (function () {
       case 'clear': return armyAt(G, g.rid, other(me)) ? 0 : g.occ && !armyAt(G, g.rid, me) ? 0.5 : 1;
       case 'safe': return G.F.taint < g.n ? 1 : 0;
       case 'kill': return Math.min(1, COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length / g.n);
+      case 'catch': return Math.min(1, ((G.scn && G.scn.cg) || 0) / g.n);
     }
     return 0;
   };
@@ -348,6 +349,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = ARC;
       case 'clear': return armyAt(G, g.rid, other(s)) ? 'army at ' + REG[g.rid].n : 'cleared';
       case 'safe': return 'corruption under ' + g.n;
       case 'kill': return 'struck ' + COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length + '/' + g.n;
+      case 'catch': return 'caught ' + Math.min(g.n, G.scn.cg || 0) + '/' + g.n + ' turns';
     }
     return '';
   };
