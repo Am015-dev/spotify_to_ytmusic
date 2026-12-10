@@ -23,7 +23,7 @@ var WHT = (function () {
     var H = WHP.seat(), t = top(G), p = G.pl[H], w = el('div', 'wh-sheet');
     w.appendChild(el('p', 'wh-tvturn', (G.over ? 'Game over' : t && t.seat !== H ? who(G, t.seat) + "'s turn" : 'Your turn') + ' · Round ' + (Math.floor(G.turn / G.n) + 1) + (G.brkMax ? ' · Closing time track ' + G.brk + ' of ' + G.brkMax : '')));
     if (G.scn && window.WH_SCEN) { try { var gl = WH_SCEN.goal(G, G.scn.id); if (gl) { var gt = gl.text || (WH_SCEN.chap(G.scn.id) || { goal: {} }).goal.text || ''; w.appendChild(el('h3', '', 'Your goal')); w.appendChild(el('p', '', gt + ' (' + gl.progressText + ')')); } } catch (e) { } }
-    w.appendChild(el('p', 'wh-tvnums', 'Money ' + p.money + ' · Appeal ' + p.appeal + ' · Conservation ' + p.cons + ' · Reputation ' + p.rep + ' · X-tokens ' + p.x + ' · Helpers free ' + p.wFree + ' of ' + p.wTotal));
+    // (the numbers are listed once, with their icons, below: no duplicate text line)
     if (window.WHR) { w.appendChild(WHR.tracks(G, H, false)); w.appendChild(el('h3', '', 'Your hand (' + p.hand.length + ')')); var hh = el('div', 'wh-tvhand'); p.hand.forEach(function (c) { var b = el('button', 'wh-tvc', nm(c)); b.type = 'button'; b.setAttribute('data-zoom', c); hh.appendChild(b); }); w.appendChild(hh);
       for (var s2 = 0; s2 < G.n; s2++) if (s2 !== H) { w.appendChild(el('h3', '', who(G, s2) + "'s zoo")); w.appendChild(el('p', '', 'Money ' + G.pl[s2].money + ' · Appeal ' + G.pl[s2].appeal + ' · Conservation ' + G.pl[s2].cons + ' · Cards in hand ' + G.pl[s2].hand.length)); var om = el('div', 'wh-oppmap'); om.appendChild(WHR.map(G, s2, {})); w.appendChild(om); }
       w.appendChild(el('h3', '', 'Display')); w.appendChild(WHR.disp(G, {})); }

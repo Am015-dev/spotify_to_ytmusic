@@ -503,3 +503,5 @@ body #gxse .gxse-ban small { color: #8a5a10; }
 body .gxc-act { background: rgba(43, 30, 16, .9) !important; border-radius: 10px; border: 2px solid #d9a93a !important; border-image: none !important; padding: 4px 0 6px !important; height: auto !important; max-height: none !important; overflow: visible !important; z-index: 30 !important; }
 body .gxc-act b, body .gxc-act small { color: #fbefd6 !important; text-shadow: none !important; opacity: 1 !important; }
 body .gxc-act small { font-size: 13px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: visible; }
+/* the rival's turn on phone: only the rival's card row shows (yours keeps its place, invisible), never two rows of action cards */
+#wht.wht-ph.wht-wait.wht-v-rival .wht-dock > .wht-acts { visibility: hidden; }
