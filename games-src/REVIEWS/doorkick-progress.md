@@ -44,7 +44,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Full games played to the end with no stuck state: WebKit losing three times (also turn 21) (computer wins turn 60 and turn 81, human level 1),
   PC losing (turns 24, 25, 66, 104), PC random (turn 47 and turn 29, human level 1 and 3), PC sensible (turn 96).
   Random and losing play lose.
-- A live 60 s game on PC and on WebKit shows no card text under 11.5 px any more.
+- No card text under 11.5 px in a live 60 s game on PC and WebKit, nor in the last PC runs (random 531 taps, sensible 259)
+  and WebKit runs (sensible full game, random 356 taps).
 - Dead-element sweep: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
   fight 0 of 61, loot 0 of 59.
 - WebKit sensible and random runs play 800-1040 taps (13-16 min) each; their stops are the driver (card panels, picks).
