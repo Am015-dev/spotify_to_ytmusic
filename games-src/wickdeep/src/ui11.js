@@ -104,6 +104,15 @@
     go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
     go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
   }
+  // zoom buttons step aside (hidden; pinch and drag still zoom) while any figure stands under them, so no monster or hero is covered
+  function zoomAside() {
+    var zb = $('zoombox'), bd = $('board'); if (!zb || !bd || !G || UI.mode !== 'play') { document.body.classList.remove('zfig'); return; }
+    var z = zb.getBoundingClientRect(), b = bd.getBoundingClientRect(), rr = CAM.z * 0.9, hit = false;
+    if (z.width) G.figs.forEach(function (f) { if (hit || !f.pos || f.hp <= 0 || !E.seen(G, f.pos)) return; var p = toScreen(f.pos), x = b.left + p.x, y = b.top + p.y;
+      if (x + rr > z.left && x - rr < z.right && y + rr > z.top && y - rr < z.bottom) hit = true; });
+    document.body.classList.toggle('zfig', hit);
+  }
+  setInterval(zoomAside, 300);
   // phone toast sits just above the real dock top (the dock height changes with the phase; a fixed offset landed on Continue)
   var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var top = dk.getBoundingClientRect().top; if (top > 0) el.style.setProperty('bottom', Math.round(innerHeight - top + 10) + 'px', 'important'); };
   var _rd = renderDock; renderDock = function () {
