@@ -184,7 +184,7 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   GXH.bulb({el:'#whatbtn',suggest:hlpSuggest,rulesFor:hlpPhase});try{GXH.setEnabled(false)}catch(e){}   // bubbles live only in Learn to play; the bulb is the Hints button "What should I do?"
   const hm=document.getElementById('gxhmenu');if(hm)hm.innerHTML=GXH.settingsHTML({rowClass:'',btnClass:'btn sm'});
   // a tap that lands on a bubble only dismisses it (the board under it must not act)
-  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sw=Date.now()},true);
+  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const cs=getComputedStyle(b);if(b.contains(e.target)&&cs.visibility!=='hidden'&&+cs.opacity>0.05)sw=Date.now()},true);   // only a tap really ON a visible bubble is eaten (an invisible 'on' bubble over a tile ate every tap: iPhone game stuck)
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
   document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
