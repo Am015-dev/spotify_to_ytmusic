@@ -76,6 +76,7 @@ function goalProg1(G, g) {
     case 'taint': return G.F.taint * 5 + (G.F.hid ? 0 : 2);
     case 'vp': return vpOf(G, me) * 8;
     case 'kill': return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
+    case 'catch': var rr = riderRegions(G), dmin = rr.reduce(function (a, r) { var d = DIST[r] && DIST[r][G.F.loc]; return d == null ? a : Math.min(a, d); }, 9); return (sc.cg || 0) * 12 + (G.F.road < 0 ? (6 - Math.min(6, dmin)) * 2 : 0);
   }
   return 0;
 }
@@ -244,7 +245,7 @@ function battleChoice(G, s, ms, L) {
       var cards = ms.filter(function (m) { return m.c; }); if (!cards.length || L === 'easy' && aiRand(G) < 0.5) return { t: 'bcard', c: null };
       cards.forEach(function (m) { m._v = 3 - cardVal(G, s, m.c) + ({ hit: 2, cancel: 1.5, shield: 1.4, plus: 1.6, dice: 1.2, reroll: 1.3, lead: 0.8, minus: 1.4, nolead: 1, charge: 1.2, stop: s === B.ds && r < 0.8 ? 2.5 : -2, siege: 2 }[CARD[m.c].cb.op] || 0); });
       cards.sort(function (a, b) { return b._v - a._v; }); return cards[0]._v > 0.5 || units(foe) >= 4 ? cards[0] : { t: 'bcard', c: null };
-    case 'cont': return { t: r >= 0.9 || units(foe) <= 1 ? 'cont' : 'cease' };
+    case 'cont': return { t: units(me) > 0 && (B.round || 0) < 12 && (r >= 0.9 || units(foe) <= 1) ? 'cont' : 'cease' };   // leaders only, or 12 rounds without a result: stop, or the battle can go on for ever
     case 'retreat': var rt = ms.filter(function (m) { return m.t === 'retreat'; }); var w = ms.filter(function (m) { return m.t === 'walls'; })[0]; if (r < 0.6 && w) return w; if (r < 0.5 && rt.length && settleVal(B.to) < 1) return rt[0]; return { t: 'stand' };
     case 'extend': return { t: units(me) >= units(foe) + 2 && bElites(me) > 0 ? 'extend' : 'stop' };
     case 'advance': if (inAt(G, B.to) && armySide(G.IN[B.to]) !== s && units(me) >= units(G.IN[B.to]) + 1) return { t: 'adv' }; return evalMoves(G, s, ms, 'hard');

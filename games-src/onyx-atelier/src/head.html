@@ -29,7 +29,7 @@ body{background-color:var(--lac);background-image:
 .ib[aria-pressed="true"]{background:rgba(216,180,90,.18)}
 #status{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.15;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #status.rv{font-size:13px}
-#status.rv{color:#f0a6b0}
+#status.rv{color:#f0a6b0}#status.long{font-size:12px;line-height:1.08;-webkit-line-clamp:3;letter-spacing:0}
 /* player strips */
 .ps{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding:3px 2px;position:relative;border-radius:10px;transition:background .3s}
 .ps.turn{background:linear-gradient(180deg,rgba(216,180,90,.13),rgba(216,180,90,.03))}
@@ -61,6 +61,11 @@ body{background-color:var(--lac);background-image:
 .col .bn.z{display:none}
 .col .cp{font-size:13px;color:var(--mute);line-height:1.1}
 .col.full{border-color:var(--gold)}
+.col.glow{cursor:pointer;border-color:var(--gold2);background:linear-gradient(180deg,#4a3d1c,#2a2312);box-shadow:0 0 0 2px var(--gold2),0 0 12px rgba(241,214,140,.6);animation:colp 1.1s ease-in-out infinite alternate}
+
+.favb.glow svg{filter:drop-shadow(0 0 4px var(--gold2))}
+@keyframes colp{to{box-shadow:0 0 0 2px var(--gold2),0 0 4px rgba(241,214,140,.2)}}
+@media (prefers-reduced-motion:reduce){.col.glow{animation:none}}
 /* board + side */
 #mid{flex:0 0 auto;display:flex;gap:6px;align-items:stretch;justify-content:center;padding:4px 0}
 #boardwrap{position:relative;padding:5px;border-radius:6px;background:linear-gradient(145deg,#2a2418,#0f0d0a);box-shadow:0 0 0 1px var(--gold3),0 0 0 3px var(--lac),0 0 0 4px var(--gold),0 6px 14px rgba(0,0,0,.6)}
@@ -218,7 +223,7 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto 
 #app:not(.wide) .top .resb:not(.gh)::before{content:"";width:9px;height:12px;border:1.5px solid currentColor;border-radius:2px;margin-right:3px}
 #app:not(.wide) .top{gap:3px}#app:not(.wide) .top .pbtn{min-width:48px}#app:not(.wide) .top .av{width:48px}
 #app:not(.wide) #me .top:has(.favb) .gh{display:none}#app:not(.wide)>#rival .favs{display:none}#app:not(.wide) #mid{justify-content:space-evenly}
-html.steal #app:not(.wide)>#rival .cols{display:grid}
+html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>#rival .col{min-height:40px}
 #app:not(.wide) #me>.cols{grid-area:tray}
 #app:not(.wide) #mid{grid-area:mid;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0}
 #app:not(.wide)>#pyr,#app:not(.wide) #side>#sfav,#app:not(.wide) #side>#spat{display:none}
