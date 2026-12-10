@@ -30,14 +30,14 @@ function quickPlay() {
 }
 function showParty() {
   var s = $('start'); s.innerHTML = ''; var pick = ['warden', 'ringer'];
-  s.appendChild(el('div', 'logo', 'HEROES')); s.appendChild(el('p', 'sub', 'Pick 1 to 4. Two is a good start.'));
+  s.appendChild(el('div', 'logo', 'HEROES')); s.appendChild(el('p', 'sub', 'Pick 2 to 4. Playing alone? Run two heroes yourself.'));
   var grid = el('div', 'heroes');
   function draw() {
     grid.innerHTML = '';
     D.HERO_ORDER.forEach(function (h) {
       var H = D.HERO[h], d = el('button', 'hpick' + (pick.indexOf(h) >= 0 ? ' on' : '')); d.type = 'button';
       d.appendChild(el('span', 'ck', '✓')); d.appendChild(tileCanvas(H.tile)); d.appendChild(el('b', '', esc(H.n))); d.appendChild(el('small', '', esc(H.role) + '<br>HP ' + H.hp[0] + ' · ' + H.hand + ' cards'));
-      d.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); draw(); go.disabled = !pick.length; });
+      d.addEventListener('click', function () { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); else pick.push(h); draw(); go.disabled = pick.length < 2 || pick.length > 4; go.textContent = pick.length < 2 ? 'Pick at least 2 heroes' : pick.length > 4 ? 'At most 4 heroes' : 'Start campaign'; });
       grid.appendChild(d);
     });
   }

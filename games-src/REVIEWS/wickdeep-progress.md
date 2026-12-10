@@ -83,3 +83,8 @@ Fixed:
 - Scenario 3 check: started the way the UI does (campaign party, 60 XP), the helper AI wins 27/40 (start-hex choice makes no difference). So the setup is fine; the gap is in how the highlight-following player taps. Next: log each WebKit tap that differs from the AI's move on scenario 3.
 - Scenario 3 losses explained: webkit-play tapped before the coach drew its highlight (the coach waits two frames after each change) and then fell back to other controls. The play test now waits for the highlight like a person would and can log every tap that differs from the helper AI (DIV=1). With that: scenario 3 won, 1 divergence in a full game. Not a game bug.
 - Test also reports a highlight that exists but is not visible.
+
+## 10 Dec 14:xx UTC
+- Fixed (rule): the hero picker allowed a one-hero campaign; the real game needs 2 to 4 characters (a solo player runs two). Solo was near unwinnable (helper AI 4/200 over scenarios 1-5). Picker now needs 2-4 and says so.
+- Fixed: a scroll arrow that hides at the end of the hand no longer keeps the highlight for up to 400 ms (coach refreshes when an arrow is hidden).
+- WebKit full replay with the corrected test (seed 81): tutorial 3/3 won, scenario 1 won 3 of 5, 0 dead, 0 stuck, 0 errors; 1 tap in the whole run differed from the helper AI.

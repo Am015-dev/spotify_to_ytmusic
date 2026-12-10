@@ -552,7 +552,9 @@ var WHT = (function () {
     var afford = animals.filter(function (id) { return cost(id) <= p.money; });
     var homeless = afford.filter(function (id) { try { return !WH.homes(G, H, C[id]).length; } catch (e) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); } });   // no pen it may live in (size AND rocks/water beside it)
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
-    var buildable = free ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // never another pen while one waits empty; special-house animals never need a pen
+    var housed = afford.length > homeless.length;   // some animal you can pay for already has a pen it may live in
+    var empties = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).length;
+    var buildable = (housed || empties >= 2) ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
     if (buildable.length && P.acts.build) return 'build';   // an animal you can pay for has no pen yet, and Build can make one big enough
     if (homeless.length && !buildable.length) { var other = ['cards', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0]; if (other) return other; }   // too big for Build today: play another card, Build moves up a slot
     if (free && animals.length && !P.acts.animals) {   // a pen waits but Animals is too weak: play a card to its right, so Animals moves up a slot

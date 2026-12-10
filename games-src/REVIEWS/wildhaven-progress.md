@@ -60,6 +60,16 @@
   walks (was about 1 in 2 or worse); blind tester 46-67 taps (was 75-190).
 - Gates: scenarios 30/31, blind tester Chromium PASS, diet-audit PASS.
 
+## Wake 10 Dec 13:22 UTC
+- Runs: 3 WebKit + 3 PC full games, all finished, 0 alignment / 0 containment issues.
+- Fixed: the board row never gives way on phone; a story card taller than the dock scrolls inside the dock (starter tables shrank the
+  board in Safari) - measured in WebKit: board 49-441 with the card open and after it, both options on screen.
+- Teaching hint (scenario 1 walks in WebKit, following only the hand / lit pieces): no new pen while a waiting pen fits an animal
+  you hold; special-house animals never need a pen; when a pen waits but Animals is too weak, point at a playable card to its right
+  so Animals moves up a slot. Walks: 5 of 6 won before the last refinement (an empty 1-cell pen blocked building for size-2 animals),
+  refinement committed; see the next wake for its walk count.
+- Gates: scenarios 30/31, blind tester PASS (74-78 taps), diet-audit PASS.
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
