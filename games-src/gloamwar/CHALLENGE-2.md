@@ -138,3 +138,15 @@ pooled, and c43 at limit 4 (7/16, random 0): **31/60** meet random <= 5% and com
 c30 +2 (random 2/16), c59 +2 (random 1/16). Gates on this tree: challenge-test PASS (12 chapters), rules-test 110/110,
 cards-test 96/96 + 96/96, camp-test OK, chapters-test OK 60 (one run under full CPU load showed 2 failures; the re-run alone passed),
 monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloamwar 25/25 scenarios PASS (nothing deployed).
+
+## Round 5 (10 Dec): c57, chapters 1-5 teach one thing each
+- c57: the Night Court garrison at Saltfang 2+1 (was 4+2), limit 8: competent 9/16, random 0/16. **32/60** on target (random <= 5%,
+  competent 40-70%). 45/60 not reached: every remaining chapter tried this round stays under band or lets random win: c05 envoys 3
+  (4/12, random 1), c08 +1/+2 (4/12, 3/16), c10 thinner garrison +0/+1 (3/12, 3/16), c11 walk 2-3 (random 6-7), c15 +2/+3 (2-3/16),
+  c21 garrison 2 at +0..+3 (24/64 pooled = 37.5%), c22 thinner garrisons (random 2/12-16), c28 (0/12), c60 +4 (2/16).
+  The rest needs a stronger competent player (the 'normal' AI), not easier data.
+- Chapters 1-5 now introduce one thing each (chapter.feat, the "New: ..." intro line): c01 the Relic walk (dice folded in), c02 armies
+  (hold a town), c03 battles (new), c04 cards, c05 nations (envoys, one at a time). Dock gating unchanged (cards and nations unlock
+  where they did before).
+- Gates: camp-test OK, rules-test 110/110, chapters-test OK 60, monkey seed 1: 922 taps, 0 errors, 0 stuck, build-all --quick 25/25
+  scenarios PASS. None of the 12 challenge-test chapters changed since its last PASS.
