@@ -16,17 +16,17 @@ const c = name => ({ sel: '#tray .cd', name }), h = (name, re) => ({ sel: '#tray
   ready = { sel: '#readybtn' }, play = { sel: '#playbtn', opt: 1 }, g = (sel, pick) => ({ sel, pick }), ENGINE = { engine: 1 };
 const SOLVE = {
   pick: [c('Holdfast'), c('Candle Guard'), ready],
-  halves: [c('Lantern Swing'), c('Tallow Bash'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /Hit 3/), play, g('#hot .glow.atk')],
-  shield: [c('Brazier Rush'), c('Tallow Bash'), ready, h('Brazier Rush', /Hit 4/), play, g('#hot .glow.atk')],
-  retal: [c('Hot Wax Hurl'), c('Tallow Bash'), ready, h('Hot Wax Hurl', /Hit 2/), play, g('#hot .glow.atk')],
+  halves: [c('Lantern Swing'), c('Tallow Bash'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')],
+  shield: [c('Brazier Rush'), c('Tallow Bash'), ready, h('Brazier Rush', /(Hit|Attack) 4/), play, g('#hot .glow.atk')],
+  retal: [c('Hot Wax Hurl'), c('Tallow Bash'), ready, h('Hot Wax Hurl', /(Hit|Attack) 2/), play, g('#hot .glow.atk')],
   door: [c('Lantern Swing'), c('Wickflare'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'door')],
-  coin: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /Move 3/), play, g('#hot .glow', 'coin'), h('Holdfast', /Hit back/), play],
+  coin: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /Move 3/), play, g('#hot .glow', 'coin'), h('Holdfast', /Hit back|Retaliate/), play],
   finish: [c('Tallow Bash'), c('Candle Guard'), ready, ENGINE]
 };
 const WRONG = {
   pick: [c('Vigil'), c('Ember Oath'), ready],
-  shield: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /Hit 3/), play, g('#hot .glow.atk'), ENGINE],
-  retal: [c('Tallow Bash'), c('Lantern Swing'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /Hit 3/), play, g('#hot .glow.atk')]
+  shield: [c('Tallow Bash'), c('Holdfast'), ready, h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk'), ENGINE],
+  retal: [c('Tallow Bash'), c('Lantern Swing'), ready, h('Lantern Swing', /Move 4/), play, g('#hot .glow', 'near'), h('Tallow Bash', /(Hit|Attack) 3/), play, g('#hot .glow.atk')]
 };
 
 async function run(b, W, H) {
@@ -60,7 +60,7 @@ async function run(b, W, H) {
         const score = x => a.pick === 'near' ? Math.min(...mons.map(m => dd(x.dataset.k, m.pos))) : -dd(x.dataset.k, hero.pos);
         list = [list.slice().sort((x, y) => score(x) - score(y))[0]];
       }
-      const e = list.find(x => vis(x) && (!a.name || (x.closest('.cd') || x).textContent.includes(a.name)) && (!re || re.test(x.textContent)));
+      const e = list.find(x => vis(x) && (!a.name || (x.closest('.cd') || x).textContent.includes(a.name)) && (!re || re.test(x.textContent) || re.test(x.getAttribute("aria-label") || "")));
       if (!e) return null;
       try { e.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (x) { }
       const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y);

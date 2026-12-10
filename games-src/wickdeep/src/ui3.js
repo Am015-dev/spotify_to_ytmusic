@@ -269,7 +269,7 @@ function nextLesson() {
   var L = function (k, t, x) { return S[k] ? null : { k: k, t: t, h: '<p>' + x + '</p>' }; };
   if (A.h === 'sel') {
     if (G.round > 1 && h && h.disc.length >= 2 && h.hand.length <= 6) { var r = L('rest', 'Resting', 'Played cards wait in your played pile. <b>Rest</b> takes your turn: you lose one played card for good, take the rest back and heal 2. A short rest after a round does the same, losing a random card.'); if (r) return r; }
-    if (h && (UI.sel[h.id] || []).length === 2) { var i = L('init', 'Initiative', 'The small number in a card corner is its <b>initiative</b>. You act at the lower of your two numbers. Lowest goes first; monsters have numbers too (top left bar).'); if (i) return i; }
+    if (h && (UI.sel[h.id] || []).length === 2) { var i = L('init', 'Initiative', 'The small number in a card corner is its <b>initiative</b>. The card you pick first sets when you act. Lowest goes first; monsters have numbers too (top left bar).'); if (i) return i; }
     return L('cards', 'Two cards', 'Each round you secretly choose <b>2 cards</b> from your hand. Tap two cards, then Ready.');
   }
   if (A.h === 'first') return L('halves', 'Top and bottom', 'Every card has a <b>top half</b> and a <b>bottom half</b>. On your turn play the top of one card and the bottom of the other, in either order.');
