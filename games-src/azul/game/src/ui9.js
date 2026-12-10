@@ -123,8 +123,8 @@ html.gray .bf-wall .bf-c{background:#bdb5a8}
 .bf-rvs{font-style:normal;margin-left:6px;color:#1d7a3a;font-weight:800}
 .bf-rvw svg{width:100%;height:auto;display:block}.bf-rvw .bf-ph{font-size:15px;margin-bottom:4px}
 .bf-ban{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:20;text-align:center;pointer-events:none}
-.bf-ban b{display:inline-block;padding:6px 22px;border-radius:14px;background:rgba(10,20,50,.78);font:700 34px var(--ff-h);color:#ffe3a0;box-shadow:0 0 0 2px #c99a3e,0 8px 24px rgba(0,0,0,.5)}
-.bf-ban small{display:block;margin-top:6px;font:800 16px var(--ff);color:#fff;text-shadow:0 1px 3px #000}
+.bf-ban b{display:inline-block;padding:6px 22px;border-radius:14px;background:rgba(10,20,50,.95);font:700 34px var(--ff-h);color:#ffe3a0;box-shadow:0 0 0 2px #c99a3e,0 8px 24px rgba(0,0,0,.5)}
+.bf-ban small{display:table;margin:6px auto 0;padding:2px 10px;border-radius:8px;background:rgba(10,20,50,.88);font:800 16px var(--ff);color:#fff;text-shadow:0 1px 3px #000}
 .bf-tip{position:fixed;left:50%;top:var(--tipy,60%);transform:translate(-50%,-100%);z-index:25;max-width:min(230px,60vw);padding:6px 12px;border-radius:14px;background:#fff4d6;color:#3a2410;font:800 14px/1.25 var(--ff);text-align:center;box-shadow:0 0 0 2px #c99a3e,0 8px 20px rgba(0,0,0,.45);pointer-events:none;animation:bfTipIn .35s ease-out}
 @keyframes bfTipIn{from{transform:translateY(8px);opacity:0}}
 .bf-fing{position:fixed;z-index:63;pointer-events:none;transform-origin:37% 7%;animation:bfTap 1.15s ease-in-out 3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));transition:left .45s ease,top .45s ease}
