@@ -518,7 +518,7 @@ html.land .gx-board{grid-template-rows:auto auto auto auto auto minmax(0,1fr) au
 .asgal h4{margin:10px 0 4px}.asrow{display:flex;flex-wrap:wrap;gap:8px}.asrow figure{margin:0;text-align:center;font:700 13px/1.2 var(--ff-b,system-ui);width:64px}.asrow img{width:56px;height:70px;object-fit:contain;display:block;margin:0 auto 2px}.asrow.show3 figure{width:96px}.asrow canvas.t3d{width:96px;height:96px;display:block}
 .hero3d{position:relative;height:0}.hero3d canvas.t3d{position:absolute;right:4px;top:-8px;width:88px;height:88px;z-index:2;pointer-events:none}
 .chk-ic{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin:0 4px}
-.plpop.up::before{content:'';display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:middle;background:url(media/fx-sparkle.webp) center/contain no-repeat}
+.plpop.up::before{content:'';display:inline-block;flex:none;width:20px;height:20px;margin-right:4px;vertical-align:middle;border-radius:50%;background:#140c06 url(media/fx-sparkle.webp) 42.857% 50%/800% 100% no-repeat}   /* fx-sparkle is an 8-frame strip on black: show the big-star frame as a round badge */
 html.g3d .tok.palm{--sp:var(--g3-palm)}html.g3d .tok.pal{--sp:var(--g3-palace)}
 html.g3d .own.cam{background:var(--pc) var(--g3-camel) center 55%/34px no-repeat}
 html:not(.land) .mcard:not(.empty) .mi{height:26px!important}html:not(.land) .mcard:not(.empty),html:not(.land):not(.short) .mcard:not(.empty){height:46px}
@@ -604,7 +604,7 @@ html body .trk-p i.done{opacity:1;color:#5a3a1e}
 @media (min-width:1024px){html body section.gx-drawer .gx-drawer-body :is(small,p,li,h4 small,.muted){font-size:16px!important}}
 html body .gxc-path .gxc-act small{background:#fff7e4!important;color:#2f1809!important;border-radius:6px}
 @media (min-width:1024px){html body .gxc-path .gxc-act small{font-size:16px!important}}
-html.sk .ab.ghost{background-color:#f6e7c4!important}
+html.sk .ab.ghost{background-color:#f6e7c4!important;background-clip:padding-box!important}   /* the colour stays inside the painted pill (it showed as a square box behind Undo) */
 
 /* W480 polish: bigger tile names and badges on a solid plate; the PC side panel lists the last moves */
 @media (max-width:700px){html body #bd .tile .tn{font-size:15px!important;font-weight:800;background:#fff4d6;border-radius:6px;letter-spacing:-.3px;line-height:19px;color:#2b1306}
@@ -947,6 +947,8 @@ html.sk-tk:not(.sp3) .tok small{display:none}html.sk-tk:not(.sp3) .tok.palm{--tp
 html.sk-ic2 .e2{font-size:0;display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:1px;background:center/contain no-repeat}
 html.sk-ic2 .e2[data-i=coin]{background-image:url(media/icon-coin.webp)}html.sk-ic2 .e2[data-i=camel]{background-image:url(media/icon-camel.webp)}
 html.sk-ic2 .e2[data-i=basket]{background-image:url(media/icon-basket.webp)}html.sk-ic2 .e2[data-i=djinn]{background-image:url(media/icon-djinn.webp)}
+/* an .e2 holding a real <img class=pic> (seat chips): size to the picture, no second background icon, so the number never slides under it */
+html.sk-ic2 .e2:has(>.pic){width:auto;height:auto;background:none;vertical-align:middle;margin-right:2px}html.sk-ic2 .e2>.pic{display:block}
 /* turn-order slots: greyscale peg slot tinted with the bidder's colour */
 html.sk-spot .spot{background:url(media/ui-spot.webp) center/contain no-repeat,rgba(255,248,230,.75);border-color:transparent;border-radius:6px}
 html.sk-spot .spot.taken{background:url(media/ui-spot.webp) center/contain no-repeat var(--pc);background-blend-mode:multiply}
@@ -971,6 +973,8 @@ html.sk-pl .tile .tv::before{content:'';position:absolute;inset:0;z-index:-1;bor
 html.sk-pl .dcard .dv{background:#8a4a2a;isolation:isolate;position:relative;color:#fff8e8;font-weight:800;line-height:12px;box-shadow:none}
 html.sk-pl .sti{font-style:normal;color:transparent;background:url(media/icon-star.webp) center/contain no-repeat}
 html.sk-pl .mcard:not(.empty){background:url(media/ui-goods-card.webp) center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
+/* a goods card with its name beside the picture is a wide row: the portrait card frame goes behind the picture at the left (centred it sat as a stray white box mid-row) */
+html.sk-pl .mcard:not(.empty):has(>.mn){background:url(media/ui-goods-card.webp) 4px center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
 html.sk-pl .stat .nm{background:url(media/ui-nameplate.webp) center/100% 100% no-repeat;padding:0 4px;color:#3a2410}
 html.sk-pl .card.dj h4,html.sk-pl .dcard.th{background:url(media/ui-djinn-bar.webp) center/cover no-repeat,#2a1250;color:#ffe9a8;text-indent:10px}
 html.sk-pl #summon b{background:url(media/ui-ribbon.webp) center/100% 100% no-repeat;padding:.3em 1.1em;text-shadow:0 2px 0 #3a1004}
@@ -1312,6 +1316,10 @@ html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filt
 html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
 html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
 html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
+html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}
+/* crowded tiles: the ×N badge takes its own room beside its stack (in flow), so it never covers the next tribe's pawn */
+html body #bd #grid .tile[class*=pt-t] .ms .mg b{position:relative!important;right:auto!important;bottom:auto!important;margin-left:calc(var(--pms) * -.1);align-self:flex-end}
+html body #bd #grid .tile[class*=pt-t] .ms{column-gap:3px!important;flex-wrap:nowrap!important;align-content:flex-end!important}   /* one row (its width is measured by ptFit); small pawns sit down on the name plate, clear of the value disc */
 html body #bd #grid .tile .ms .mg b{position:absolute!important;right:-10px!important;bottom:-1px!important;top:auto!important;left:auto!important;min-width:calc(var(--pbf) + 7px);height:calc(var(--pbf) + 6px);box-sizing:border-box;padding:0 3px!important;border-radius:99px;
   background:#2a1608!important;border:1.5px solid #fff3d0!important;color:#fff!important;font:900 var(--pbf)/calc(var(--pbf) + 3px) var(--ff-b,system-ui)!important;font-size:var(--pbf)!important;letter-spacing:0!important;text-align:center;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 html body #bd #grid .tile .ms>.mp.h{margin:0 1px;transform:translateY(-3px)}
@@ -7902,7 +7910,7 @@ function feedRender(){const e=feedEl();if(!e)return;if(!G||G.over||G.phase==='bi
   const key=G.logN+':'+rows.length+':'+G.pl.length;e.hidden=!rows.length;if(e.dataset.k!==key||!e.firstChild){e.dataset.k=key}feedHtml(e,rows);feedPlace(e)}
 function feedPlace(e){if((typeof PLQB!=='undefined'&&PLQB)||document.querySelector('.plpop')){e.style.visibility='hidden';return}   // a score pop is up: keep clear of it
     // between the status rows above and the buttons below, never over either
-  let top=0;for(const id of ['seats','line','trk','trk2','whatbtn']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.bottom>top&&r.left>innerWidth*.6)top=r.bottom}}
+  let top=0;for(const id of ['seats','line','trk','trk2','whatbtn','mkt']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.bottom>top&&r.left>innerWidth*.6)top=r.bottom}}
   let bot=innerHeight;for(const id of ['acts','mine']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.top<bot&&r.height>4&&r.left>innerWidth*.6)bot=r.top}}
   for(const x of document.querySelectorAll('#acts button,#acts .arow,#mine button,#skipai')){if(x.hidden||!x.getClientRects().length)continue;const r=x.getBoundingClientRect();if(r.height>4&&r.right>innerWidth*.6&&r.top<bot)bot=r.top}   // F3: every button row counts (the path confirm row sits above the box)
   const h=bot-top-24;if(h<130){e.style.visibility='hidden';return}e.style.visibility='';e.style.top=(top+10)+'px';e.style.bottom='auto';e.style.maxHeight=h+'px';while(e.scrollHeight>e.clientHeight+1&&e.querySelectorAll('.fd-row').length>1)e.lastElementChild.remove()}
@@ -8933,7 +8941,9 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
   // a crowded tile draws its pawns smaller rather than spilling out of the box
-  for(const e of g.querySelectorAll('.tile .ms')){e.parentNode.classList.remove('pt-t1','pt-t2');if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2){e.parentNode.classList.add('pt-t1');if(e.scrollHeight>e.clientHeight+2)e.parentNode.classList.add('pt-t2')}}}
+  // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
+  const LV=['pt-t1','pt-t2','pt-t3','pt-t4'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
+  for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
 // ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
 function ptPawn(c,big){return `<i class="mp${big?' lg':''}" data-c="${c}"></i>`}
