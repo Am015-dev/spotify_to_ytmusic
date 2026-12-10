@@ -88,3 +88,5 @@ Fixed:
 - Fixed (rule): the hero picker allowed a one-hero campaign; the real game needs 2 to 4 characters (a solo player runs two). Solo was near unwinnable (helper AI 4/200 over scenarios 1-5). Picker now needs 2-4 and says so.
 - Fixed: a scroll arrow that hides at the end of the hand no longer keeps the highlight for up to 400 ms (coach refreshes when an arrow is hidden).
 - WebKit full replay with the corrected test (seed 81): tutorial 3/3 won, scenario 1 won 3 of 5, 0 dead, 0 stuck, 0 errors; 1 tap in the whole run differed from the helper AI.
+- Fixed (stuck): after winning scenario 2 the campaign map stayed scrolled down while the next node (3) was ringed 1800 px above the screen; the coach now scrolls a ringed map node or button into view. webkit-play counts a highlight out of reach for 60 steps as stuck (it used to wait silently).
+- Replay seed 82 after the fix: scenario 2 won, map -> scenario 3 played, 0 dead, 0 covered, 0 stuck, 0 errors.

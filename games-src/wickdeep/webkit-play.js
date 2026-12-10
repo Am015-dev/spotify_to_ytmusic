@@ -50,7 +50,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const busy = !!(window.UI && UI.busy);
     return { fromRing, ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
   }, [rnd(), SENS, RAND]);
-  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false; const recent = [];
+  let noneRun = 0, results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false; const recent = [];
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
     if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS || RAND) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
@@ -62,6 +62,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     idleSince = Date.now();
     if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
     if (t.ringCovered) covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer');
+    noneRun = t.none ? noneRun + 1 : 0; if (noneRun > 60) { stuck.push('step ' + step + ' highlight out of reach for 60 steps: ' + (t.ringCovered || '')); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; }
     if (t.none) {   // the glowing card is outside the hand's visible strip: swipe the hand toward it, as a person would
       await p.evaluate(() => { const r = document.querySelector('.nx-t'), f = r && r.closest('.fan'); if (!f) return; const fr = f.getBoundingClientRect(), cr = r.getBoundingClientRect(); f.scrollLeft += cr.left < fr.left ? cr.left - fr.left - 40 : cr.right - fr.right + 40; });
       await p.waitForTimeout(300); continue; }
