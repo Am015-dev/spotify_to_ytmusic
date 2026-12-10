@@ -540,3 +540,5 @@ body .gxc {
    Safari shrank the board while a story card was open) */
 #wht.wht-ph { grid-template-rows: calc(100% - var(--dockR)) auto auto auto; }
 #wht.wht-ph.wht-evon .wht-dock { max-height: calc(var(--dockR) - 8px - var(--sab, env(safe-area-inset-bottom, 0px))); overflow-y: auto; align-content: flex-start; }
+
+body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !important; }
