@@ -309,3 +309,11 @@ Then limits c16 15, c26 16, c33 12, c37 15, c53 15, c56 12 (fresh 30 games, seed
 | c48 | 3 | road+paths | 6 | 0/30 | 12/30 | on target |
 
 (table above: before the six limit changes)
+
+## Round 17 (10 Dec): more games on the edge cases, about 40/60
+No data changes; more samples on chapters that missed by one game:
+- random over 60 games (seeds 0-59): c27 2/60 (3%) -> on target (competent 17/30); c10 2/60 but competent 10/30 (33%);
+  c06 c19 c35 c45 4/60 (6.7%) and c54 6/60 -> still off.
+- c07 competent 26/60 (43%), random 0 -> on target. c53 at limit 15: competent 39/60 (65%), random 1/30 -> on target.
+- c08 competent 15/60 (25%), c20 21/60 (35%, random 2/60) -> off. c10 limit 7: random 5/60 -> not kept.
+**About 40/60 on target** (37 after round 16, plus c07, c27, c53).
