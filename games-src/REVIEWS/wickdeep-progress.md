@@ -108,3 +108,4 @@ Fixed:
 - Fixed (clarity, phone): after a road event the town panel scrolls into view and the next scenario is far above; the panel now has a "Back to the map" button, ringed by the coach, that jumps to the next open scenario.
 - Fixed (stuck loop): a push target tile at the board's bottom edge sat under the hand panel and could not be tapped; when centring the camera does not free a lit tile, the board zooms out.
 - Replay seed 84: scenario 4 won, map, scenario 5 won; 0 dead, 0 stuck, 0 errors.
+- Replay seed 85: scenario 4 won, scenario 5 won; 0 dead, 0 stuck, 0 errors (1 one-step highlight on a hand arrow as it hides).
