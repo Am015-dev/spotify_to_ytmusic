@@ -4,47 +4,44 @@ Goal (owner): plays like the card game on an iPhone, readable centre cards, no s
 every visible element does something.
 
 How it is checked each round: a first-time-player driver plays 3 runs (random taps, sensible, losing) on WebKit iPhone 15 and
-on Chromium 1366x768 (timers sped up; a tap that changes nothing 45 times in a row = stuck, with a screenshot), plus a sweep that
-taps every visible element on the board and in a fight and lists the ones that change nothing. Scenario suite, readable-test and
-logic-test run before each push.
+on Chromium 1366x768 (a tap that changes nothing 45 times in a row = stuck, with a screenshot and a state dump), plus a sweep
+that taps every visible element in a state and lists the ones that change nothing. Scenario suite, readable-test and logic-test
+run before each push. WebKit runs speed up game timers only (no CSS or animation-frame tricks: those broke WebKit's painting).
 
 ## Fixed (10 Dec)
 - iPhone: tapping a plain target (glowing discard pile, the hero, a rival seat, the door deck) did nothing, because Safari sends
   no click for a tap on a plain element. Discard by tapping, playing onto the hero and kicking from the deck now work on WebKit
   (a short touch press-and-release on a game target that gets no click from the browser is turned into one; no double taps).
+- Small iPhone (375x667): a squeezed monster card let its rules text cover the level badge. The picture now never shrinks below
+  the badge, lines are tighter, font sizes unchanged; every stage card stays on the table.
+- Setup: the glowing rival seat was the player who starts turn 1, even while you were setting up. It is now whoever is setting up.
+- A card panel said "You can't use this card right now" for any card of yours shown in the plain zoom; it now says so only when
+  the card truly has no move.
 - Door and treasure decks did nothing when tapped. Doors now kicks the door when you may kick; otherwise both say how many
   cards are left and how many were thrown away.
-- The greyed-out Sell button did nothing when tapped. It now says why you can't sell yet (needs 1000 gold of items at once,
-  how much yours add up to, or no selling at level 9).
-- Phone: the picked card grew inside the scrolling hand and was cropped (name cut off, pushed against the screen edge). It now
-  grows as a floating copy above the board, fully readable; the real card stays ringed in the hand and takes the taps.
-- Phone: tapping the board outside an open panel (rivals, card zoom, diary) now closes it, and that tap does nothing else.
-- PC: an open card panel now stops above the bottom bar, so a pending question and its buttons stay in view behind it.
+- The greyed-out Sell button did nothing when tapped. It now says why you can't sell yet.
+- Phone: the picked card grew inside the scrolling hand and was cropped. It now grows as a floating copy above the board.
+- Phone: tapping the board outside an open panel (rivals, card zoom, diary) closes it, and that tap does nothing else.
+- PC: an open card panel stops above the bottom bar, so a pending question and its buttons stay in view behind it.
 - PC: a played card flying to the table keeps its hand size and a readable name (was 6-8px for half a second).
-- Discard prompt said "drag extras to discard"; it now says "tap or drag".
+- Discard prompt says "tap or drag" (was "drag").
 - Earlier the same day: PC top bar 5 buttons, Kick and Sell one width, door deck no longer spins away on a boss clip, menu panel
   and story-map nodes keep one size before and after the painted frames load.
 
 ## Results
-- Dead-element sweep, current build: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
+- Full games played to the end with no stuck state: WebKit losing (computer wins turn 60, human level 1), PC losing (turn 66,
+  turn 24, turn 25), PC random (turn 47, human level 1). Random and losing play lose.
+- Dead-element sweep: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
   fight 0 of 61, loot 0 of 59.
-- Random run (PC) played to the end: a computer player won on turn 47, the human at level 1 (random taps lose).
-- Losing runs (PC) played to the end twice: a computer player won on turn 24 and on turn 25, the human stayed at level 1.
-- Discard by tapping on WebKit: tap a card, tap the glowing pile, hand goes 9 -> 8 (was stuck before the fix).
+- Checked by hand on WebKit after driver stops: discard by tapping (hand 9 -> 8), ask a rival for help (tap Help, tap a seat),
+  Loot the room, closing every panel (x, Escape, the seat again, tapping outside).
+- Centre cards on WebKit 390x844 and 375x667: single monster 203-218 px wide, name 18, text 14; two monsters 118 px each.
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
 
 ## Remaining (worst first)
-- WebKit runs kept stopping on an empty card panel (no title, no close button) over the hand. Traced to the test harness:
-  its speed-up gives every element a 1 ms transition, and WebKit then leaves random parts of an opening panel hidden (a
-  different element each time, even inside visible parents). At real speed (3 WebKit runs, 10:03) it never happened.
-- Real-speed WebKit runs (random 529 taps, sensible, losing) now all reach the end-of-turn discard and loop there: the driver
-  keeps picking a card, opening its panel and closing it again instead of tapping the glowing pile or the panel's own
-  "Discard" button. By hand on WebKit both ways discard (hand 9 -> 8). Next: teach the driver to use the panel's action
-  button, then a WebKit game can run to the end.
-- Losing runs on PC end correctly (computer wins, turn 24-25). Random and sensible runs on both engines still end on the
-  time limit or on driver loops (they keep re-opening card zooms), so "random taps lose" and a full WebKit game are not yet
-  proven by a finished run.
-- Many "dead" taps on a panel's close button in the sped-up runs are taps landing while the panel slides shut (timers run 8x);
-  the panel itself closes fine by hand on both engines.
-- Rare on PC: the card-zoom panel's close button reported as doing nothing once in a long random run; not reproduced since.
+- Sensible and random runs have not yet finished a game on WebKit: every stop so far was the driver (re-opening card panels,
+  tapping a target while a card was picked), each checked by hand and working. The driver now presses Escape and uses the
+  prompt's buttons after 8 taps without progress; rerunning.
+- The empty-panel stops in earlier WebKit runs were the old test speed-up (it gave every element a 1 ms transition); at real
+  timing they never happen.
 - "You found: ... / It went into your hand" stays in the middle through the end-of-turn discard (informative, blocks nothing).
