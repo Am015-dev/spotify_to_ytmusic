@@ -364,3 +364,45 @@ Probes run (kept in the scratchpad, not in the repo): last-acted hero keeps a mo
 | SCALE-3 | B | Solo play: one player controls two or more heroes, using the scenario setup for that number of heroes. | newScenario accepts any party; one player moves all heroes | OK | - |
 | SCALE-4 | A | Optional solo variant: single hero plays with monsters at a harder level; dedicated solo scenarios exist per class. | 1 hero uses the 2-hero setup at +1 level; no dedicated solo scenarios | PARTIAL | Add solo scenarios |
 | SCALE-5 | A | All player-count dependent rules use the number of heroes starting the scenario, not the number still alive. | G.np fixed at start | OK | - |
+
+## Re-audit, 10 Dec 2026 (current engine): every basic WRONG / MISSING / PARTIAL row above
+
+Baseline rows above are kept for history. Status now, each backed by a check in truth-test.js (first assertion plus a `deep()` check where the first one was too weak; every new deep check was mutation-tested: breaking the rule makes it fail).
+FIXED = implemented and tested. SHORTCUT = the rule holds for all our content; only a physical or interface detail differs (not a wrong or missing rule).
+
+| id | now | evidence (truth-test.js) |
+|---|---|---|
+| SET-4 | FIXED: heroes pick free start hexes (pickStart) | SET-4 |
+| SET-12, ITEM-1 | SHORTCUT: slot limits enforced; owned = equipped (swap by selling at half price) | SET-12, ITEM-1 |
+| SET-15 | FIXED: random standee numbers | SET-15 |
+| HAND-2, ACT-40 | FIXED: xp only when the marked action was done | HAND-2, ACT-40 |
+| TURN-3 | FIXED: both card orders are legal moves | TURN-3 |
+| TURN-12 | FIXED: ties go to the second card; a still-tied pair uses a fixed order (no players to ask, as AI-18) | TURN-12 |
+| TURN-18 | FIXED: every part can be skipped | TURN-18 |
+| ACT-1, ACT-5 | FIXED: of equal-length paths the auto path avoids traps | ACT-5 + deep |
+| ACT-10, LOS-1, LOS-3, LOS-4 | FIXED: corner LOS; range counted around walls | LOS-1, LOS-3, LOS-4 + deep |
+| ACT-39 | FIXED: round bonuses end at round end | ACT-39 |
+| ELEM-3, ELEM-4 | FIXED: all infusions queue to end of turn | ELEM-3, ELEM-4 |
+| ELEM-6 | FIXED: hero may decline a consume | ELEM-6 |
+| ELEM-10 | FIXED: one consume per monster type turn, bonus to all | ELEM-10 |
+| COND-14 | FIXED: a condition from a monster after the hero's turn lasts only the next turn | COND-14 + deep |
+| AMD-5 | OK per RULES-TRUTH: null deals 0, conditions still apply | AMD-5 |
+| AMD-9, AMD-10 | FIXED: two-card rolling rule; rolling ignored under disadvantage | AMD-9, AMD-10 |
+| DMG-7, EXH-5 | FIXED (10 Dec): block offered for any damage incl. traps, hazards, retaliate and now wound at turn start; player picks the discards. Only the 1 self-chosen damage of a short-rest redraw cannot be blocked (blocking it would cost the card the redraw saves) | DMG-7, EXH-5 + deep |
+| DMG-11 | FIXED: summoned monsters drop no coin | DMG-11 |
+| TERR-3 | FIXED (10 Dec): condition traps (legend tc / td) | TERR-3 + deep |
+| TERR-10 | FIXED: leftover move after opening a door | TERR-10 |
+| TERR-11 | FIXED: late-joining types only act if their initiative is still to come | TERR-11 |
+| TERR-16 | SHORTCUT: chest reward from the scenario's fixed list (LOOT-7 deferred, advanced) | TERR-16 |
+| MON-3 | FIXED (10 Dec): '-' on a stat row = no move / no attack | MON-3 + deep |
+| MON-4 | FIXED (10 Dec): target count on stat rows | MON-4 + deep |
+| AI-4, AI-12 | FIXED: monsters take the longer clean path over a trap | AI-4, AI-12 + deep |
+| AI-8 | FIXED: approach by walking distance | AI-8 |
+| AI-14 | FIXED: extra targets hit | AI-14 + deep |
+| AI-20 | FIXED: focus fixed at the start of the monster's turn | AI-20 |
+| ITEM-4 | SHORTCUT: spent and lost items; no charged items in our item list (ITEM-13 deferred, advanced) | ITEM-4 |
+| ITEM-8 | FIXED (10 Dec): armour (shield items) usable as a monster's hit lands, outside the hero's turn, not when stunned; cuts that hit (less pierce) and lasts the round | ITEM-8 + deep |
+| SCEN-13 | OK: kill all enemies in every room (doors must be opened to find them) | SCEN-13 |
+
+Result: no basic rule is WRONG or MISSING. truth-test: BASIC 195/195, OVERALL 312/320 (8 advanced rules deferred, listed in truth-coverage.md).
+Advanced baseline WRONG / MISSING rows: ACT-14, ACT-16, COND-18, MON-13, AI-15, XP-9, SCEN-12 and CAMP-4/6/7/8/12/13/15 now pass truth-test. SET-14, ACT-38, DMG-9, TERR-14, LOOT-7, ITEM-13 are deferred and ACT-46, AMD-14, ITEM-9 are NA, because no scenario, card or item in our content uses them (reasons in truth-coverage.md).
