@@ -61,7 +61,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }
     idleSince = Date.now();
     if (t.busy) { await p.waitForTimeout(250); continue; }   // let animations finish before judging taps
-    if (t.ringCovered) covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer');
+    if (t.ringCovered) { covered.push('step ' + step + ' ringed "' + t.ringCovered + '" is under another layer'); if (covered.length <= 12) await p.screenshot({ path: path.join(OUT, 'cov-' + step + '.png') }); }
     if (t.none && t.ringCovered && / \(not visible -?\d+,-?\d+/.test(t.ringCovered)) { await p.evaluate(() => { const r = document.querySelector('.nx-t'), q = r && r.getBoundingClientRect(); if (r && q.height && (q.bottom < 0 || q.top > innerHeight)) r.scrollIntoView({ block: 'center' }); }); }   // a person scrolls to a glowing control off the screen
     noneRun = t.none ? noneRun + 1 : 0; if (noneRun > 60) { stuck.push('step ' + step + ' highlight out of reach for 60 steps: ' + (t.ringCovered || '')); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; }
     if (t.none) {   // the glowing card is outside the hand's visible strip: swipe the hand toward it, as a person would
