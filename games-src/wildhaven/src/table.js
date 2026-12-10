@@ -542,7 +542,16 @@ var WHT = (function () {
     if (!DIET) { var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); } while (w.length && w.length < 4) w.push(pads[pi++ % 3]); }
     return w.join(' ');
   }
-  function suggest(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
+  var aiPick = { key: '', a: null };
+  function suggest(G, P) {   // the action the Normal AI would play now (it thinks on your view of the table: no hidden cards); rules below are the fallback
+    try {
+      var key = G.turn + '|' + G.pend.length + '|' + G.log.length;
+      if (aiPick.key !== key) { aiPick.key = key; aiPick.a = null; var mv = window.WHAI && WHAI.choose(WH.clone(G), 'normal'); if (mv && mv.t === 'act' && !mv.x) aiPick.a = mv.a; }
+      if (aiPick.a && P.acts[aiPick.a]) return aiPick.a;
+    } catch (e) { }
+    return suggestRules(G, P);
+  }
+  function suggestRules(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
     var H = WHP.seat(), p = G.pl[H], C = WH.CARD;
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
