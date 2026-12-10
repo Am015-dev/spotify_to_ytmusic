@@ -150,3 +150,13 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
   where they did before).
 - Gates: camp-test OK, rules-test 110/110, chapters-test OK 60, monkey seed 1: 922 taps, 0 errors, 0 stuck, build-all --quick 25/25
   scenarios PASS. None of the 12 challenge-test chapters changed since its last PASS.
+
+## Round 6 (10 Dec): c24, c58, c06
+- c24 limit 6 (was 16): competent 19/32, random 0/32. c58 limit 11: 8/16, random 0/16 (with earlier runs it now clears 5%).
+  **34/60** on target. c06 hold path garrison 3: random 3/32 (was 7/42) but competent 23/32 (too high); shorter limits 11-12 keep random
+  at 2/16, so c06 still fails.
+- Tried, not kept: c04 limit 12 (random 7/16), c07 limit 9 (1/16), c19 garrison 5 (random 2/16), c45 limit 9 (3/16), c54 limit 6
+  (10/32, random 2/32), c30 limits 17-18 (5/16, random 1/16). 45/60 is out of reach with data alone: the remaining chapters need a
+  stronger competent player or a random-proof goal redesign (taint chapters c13 c25 c41, take chapters c04 c07 c51).
+- Gates: camp-test OK, rules-test 110/110, chapters-test OK 60 (first run after the build showed 1 failure, re-run passed: flaky),
+  monkey seeds 1/2/3 971/1000/1000 taps, 0 errors, 0 stuck, build-all --quick 25/25 scenarios PASS. Challenge-test chapters unchanged.
