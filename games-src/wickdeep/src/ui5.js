@@ -120,7 +120,7 @@
     if (!$('start').hidden) return { el: q('#playbtn0'), say: '' };
     if (!$('rs').hidden) return { el: q('#rsnext'), say: '' };
     if (!$('camp').hidden && q('#camp .lvlup .cd')) return { el: q('#camp .lvlup .cd'), say: 'Level up: tap a new card for your hand.' };   // a pending level-up blocks the next scenario: point at it, not at Map
-    if (!$('camp').hidden) return { el: q('#enterbtn') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], say: '' };
+    if (!$('camp').hidden) { var ce = q('#enterbtn') || q('#camp .node.open.cur') || q('#camp .node.open') || [].slice.call(document.querySelectorAll('#camp button')).filter(function (b) { return /^(Map|Back|Continue)$/.test(b.textContent.trim()); })[0], cq = ce && ce.getBoundingClientRect(); return { el: ce, say: cq && cq.height && (cq.bottom < 0 || cq.top > innerHeight) ? 'Scroll ' + (cq.bottom < 0 ? 'up' : 'down') + ': the glowing ' + (ce.classList.contains('node') ? 'scenario on the map is next.' : 'button goes on.') : '' }; }
     var gx = [].slice.call(document.querySelectorAll('.gxst-ib[aria-label="Close"]')).filter(function (b) { return b.offsetParent !== null; })[0];
     if (gx) return { el: gx, say: 'Close the lesson to go back.' };
     var dr = q('.gx-drawer.on .gx-x, .gx-drawer.open .gx-x, .gx-drawer.on [data-close], [role=dialog]:not([hidden]) .x');   // the shell marks an open drawer with .on if (dr && dr.getClientRects().length) return { el: dr, say: 'Close this to keep playing.' };
@@ -206,7 +206,7 @@
   setInterval(nxUpdate, 400); addEventListener('resize', nxUpdate);
   addEventListener('scroll', nxUpdate, true); if (window.ResizeObserver) { var ro = new ResizeObserver(nxUpdate); ['dock', 'board', 'tray'].forEach(function (id) { if ($(id)) ro.observe($(id)); }); }
   addEventListener('transitionend', nxUpdate, true);
-  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  if (window.MutationObserver) new MutationObserver(nxUpdate).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
   // the strip takes the top of the board: keep the map below it
   var _fc = fitCam; fitCam = function (force) { var bh = BH, sh = UI.mode === 'play' ? 40 : 0; BH = bh - sh; try { _fc(force); } finally { BH = bh; } if (sh && G) CAM.y -= (sh / 2) / CAM.z; };
   // a wrong board tap says why in one line instead of doing nothing

@@ -50,7 +50,7 @@
     var s = $('camp'); if (!s || !CAMP) return;
     var old = s.querySelectorAll('.chap, .sact, .nodes'); if (!old.length) return;
     var m = build(); s.insertBefore(m, old[0]); old.forEach(function (e) { e.remove(); });
-    var c = m.querySelector('.pin.cur'); if (c) setTimeout(function () { s.scrollTop = Math.max(0, c.offsetTop + m.offsetTop - s.clientHeight / 2); }, 30);
+    var c = m.querySelector('.pin.cur.open') || m.querySelector('.pin.open') || m.querySelector('.pin.cur'); if (c) setTimeout(function () { s.scrollTop = Math.max(0, c.offsetTop + m.offsetTop - s.clientHeight / 2); }, 30);
   };
   if (window.WDUI) WDUI.showCamp = function () { showCamp(); };   // ui3 exported the first version
 })();
