@@ -72,3 +72,5 @@ Fixed:
 - Remaining: left-hand arrow for the phone fan; highlight-only player loses scenario 3 often (helper bot 35-85% is in range).
 - Fixed: phone hand has a left scroll arrow too; the coach points at it for cards scrolled off to the left (run seed 53: 0 covered).
 - Fixed: on phones the played-card pop-up no longer sits on the luck-card message (pop-up moved lower).
+- Random taps (WebKit): lost again (seed 73). Test: picking a secret goal now counts as an effect (was a false dead tap).
+- Remaining: the highlight-only player loses scenario 3 often (helper bot wins 57%, in range); watch for the coach not pointing at chests.
