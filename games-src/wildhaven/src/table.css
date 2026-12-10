@@ -505,3 +505,6 @@ body .gxc-act b, body .gxc-act small { color: #fbefd6 !important; text-shadow: n
 body .gxc-act small { font-size: 13px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: visible; }
 /* the rival's turn on phone: only the rival's card row shows (yours keeps its place, invisible), never two rows of action cards */
 #wht.wht-ph.wht-wait.wht-v-rival .wht-dock > .wht-acts { visibility: hidden; }
+/* stage card progress strip: 10 lesson stops never spill past the card (scrolls, centred when it fits) */
+body #gxse .gxse-strip ol { justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+body #gxse .gxse-strip li { flex: 0 0 auto; min-width: 30px; }
