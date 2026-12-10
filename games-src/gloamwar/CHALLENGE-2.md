@@ -187,3 +187,11 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
   competent bot and random together (e.g. c41 at caution 0.6: 7/12 vs 7/12). Needs a goal redesign.
 - c02: more defenders plus garrison 3 gave competent 16/32 and random 0/32, but failed camp-test ("holding to the limit wins" needs
   the starting position to satisfy the hold); with one more defender to satisfy it, random held 8/32. Restored the previous setup.
+
+## Round 10 (10 Dec): 43/60
+- c26 needs 7 envoy steps (was 8): competent 15/32, random 0. c47 road path 3 steps: 20/48, random 1/48. c59 limit 11 (a hold:
+  shorter is easier): 13/32, random 1/32. c57 limit 10: 19/48, random 0. **43/60 on target.**
+- Hunting chapters, two more tries (reverted): a rival Relic-bearer that always marches (random reaches the same peak corruption as
+  the competent bot: c41 9-12 vs 11-12), and a points goal instead of corruption (random touches 2 points briefly and wins 4-7/16;
+  the stories are about the hunt anyway). They need a hunt-skill goal, which this engine's dice don't reward.
+- Tried, not kept: c11 corruption 6-7 + walk 3 (random 9/48), c15 shorter safe walk (1/16), c28 limit 6 (4/16, random 1).
