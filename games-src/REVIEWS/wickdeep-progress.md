@@ -74,3 +74,10 @@ Fixed:
 - Fixed: on phones the played-card pop-up no longer sits on the luck-card message (pop-up moved lower).
 - Random taps (WebKit): lost again (seed 73). Test: picking a secret goal now counts as an effect (was a false dead tap).
 - Remaining: the highlight-only player loses scenario 3 often (helper bot wins 57%, in range); watch for the coach not pointing at chests.
+
+## 10 Dec 13:xx UTC
+- Fixed: a lit hex at the map edge stayed under the zoom buttons even after the camera moved; the zoom buttons now hide until that hex is no longer the target (random-tap run: 0 under zoom).
+- Fixed: on phones the luck-card message sat on top of the attack sum, the goal panel and the luck card; it now shows just above the hand.
+- Runs: sensible scen 2 won, 3 lost x3 (0 stuck, 0 errors, 2 one-step covered cards while the hand re-renders); random scen 5: 0 stuck, 0 errors.
+- Remaining: the highlight-only player keeps losing scenario 3 (helper bot 57%); check whether the coach should steer to the chests.
+- Scenario 3 check: started the way the UI does (campaign party, 60 XP), the helper AI wins 27/40 (start-hex choice makes no difference). So the setup is fine; the gap is in how the highlight-following player taps. Next: log each WebKit tap that differs from the AI's move on scenario 3.
