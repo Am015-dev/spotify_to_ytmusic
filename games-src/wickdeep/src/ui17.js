@@ -48,19 +48,16 @@
   };
   if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
 })();
-// WebKit can leave a drawer's slide-in transition at its start (window "open" but off-screen): if an opened drawer is not on screen
-// 450 ms later, snap it into place without the transition.
+// WebKit can leave a drawer's slide-in transition at its start (window "open" but off-screen). Whatever opens a drawer (icon button,
+// GX.show, toggle), if it is marked open but not on screen 450 ms later, it snaps into place without the transition.
 (function () {
-  if (!window.GX || !GX.show) return;
-  var _show = GX.show.bind(GX);
-  GX.show = function (id) {
-    var r = _show(id);
-    setTimeout(function () {
-      var d = document.getElementById(id); if (!d || !d.classList.contains('on')) return;
-      var q = d.getBoundingClientRect(); if (q.top < innerHeight - 40 && q.bottom > 40) return;
-      d.style.transition = 'none'; d.style.transform = 'none'; void d.offsetHeight;
-      setTimeout(function () { d.style.transition = ''; d.style.transform = ''; }, 50);
-    }, 450);
-    return r;
-  };
+  function check(d) {
+    if (!d.classList.contains('on')) return;
+    var q = d.getBoundingClientRect(); if (q.top < innerHeight - 40 && q.bottom > 40) return;
+    d.style.transition = 'none'; d.style.transform = 'none'; void d.offsetHeight;
+    setTimeout(function () { d.style.transition = ''; d.style.transform = ''; }, 50);
+  }
+  var mo = new MutationObserver(function (list) { list.forEach(function (m) { var d = m.target; if (d.classList && d.classList.contains('gx-drawer') && d.classList.contains('on')) setTimeout(function () { check(d); }, 450); }); });
+  function watch() { [].forEach.call(document.querySelectorAll('.gx-drawer'), function (d) { if (!d._wdw) { d._wdw = 1; mo.observe(d, { attributes: true, attributeFilter: ['class'] }); } }); }
+  watch(); setInterval(watch, 2000);   // drawers created later (lessons, references) are watched too
 })();
