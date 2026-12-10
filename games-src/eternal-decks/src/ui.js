@@ -587,7 +587,7 @@
       cand.push({ k: sd[0], x: sd[0] === 'right' ? r.right + 12 : r.left - w2 - 12, y: Math.max(8, Math.min(H - h2 - 8, r.top + r.height / 2 - h2 / 2)), ok: h2 < H - 16, mw: w, bw: w2, bh: h2 });
     });
     var CHOICE = '.card.playable, .card.pickable, .node.can, .foe.tgt, #hero.tgt, .chip.glow, .glow, .btn.pri, [data-o], [data-b], #r-skip, #pk-skip';
-    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && !e.contains(target) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
+    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && (!e.contains(target) || e.matches(CHOICE)) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
     var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw) - Math.max(t.l, c.x) > 4 && Math.min(t.b, c.y + chh) - Math.max(t.t, c.y) > 4) n += t.w; }); return n; };
     var best = null; cand.forEach(function (c, i) { if (!c.ok) return; c.cv = cover(c); c.n = c.cv * 10 + i; if (!best || c.n < best.n) best = c; });
     if (!best) best = { k: r.right + bw + 16 < W ? 'right' : 'left', x: r.right + bw + 16 < W ? r.right + 12 : Math.max(8, r.left - bw - 12), y: cy, cv: 100 };
