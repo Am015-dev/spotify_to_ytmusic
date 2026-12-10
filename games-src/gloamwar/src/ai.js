@@ -184,7 +184,7 @@ function aiPick(G, L) {
   // action phase
   if (G.scn && /^c0[1-3]$/.test(G.scn.id || '') && G.scn.side && s !== G.scn.side && G.log.some(function (l) { return l.t === G.turn && l.s === s && l.k === 'battle'; })) {   // the starter chapters (1-3): the rival attacks at most once per turn (challenge pass: the rest of act 1 fights for real)
     var calm = ms.filter(function (m) { return !(m.t === 'die' && (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie')); }); if (calm.length) ms = calm; }
-  if (G.scn && G.scn.side === 'G' && s === 'D' && /^(taint|kill)$/.test(G.scn.goal.k) && riskOfMove(G) >= 0.35) {   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt
+  if (G.scn && G.scn.side === 'G' && s === 'D' && /^(taint|kill|catch)$/.test(G.scn.goal.k) && riskOfMove(G) >= 0.35) {   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt
     var safe = ms.filter(function (m) { return !(m.t === 'die' && m.a === 'cmove'); }); if (safe.length) ms = safe; }
   if (G.scn && s === G.scn.side && typeof CAMPX !== 'undefined' && CAMPX.envGoal) {   // an envoy goal (on screen): envoys go to the next nation in its order
     var eg = CAMPX.envGoal(G.scn), nx = eg && CAMPX.envNext(G, eg);
