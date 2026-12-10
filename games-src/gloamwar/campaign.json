@@ -5403,12 +5403,12 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Phasma Pass and keep 4 soldiers there until the end of turn 9.",
+    "text": "Hold Phasma Pass and keep 5 soldiers there until the end of turn 9.",
     "k": "hold",
     "rids": [
      "wraithpass"
     ],
-    "gar": 4
+    "gar": 5
    },
    "twist": null,
    "hints": false,
