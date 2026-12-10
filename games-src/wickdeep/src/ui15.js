@@ -33,6 +33,7 @@
     _sc(); if (!CAMP || $('camp').hidden) return;
     var s = $('camp'), party = s.querySelector('.party'), p = panel();
     if (party && party.nextSibling && innerWidth >= 700) s.insertBefore(p, party.nextSibling); else s.appendChild(p);
+    if (UI.townFocus && innerWidth < 700) { var mu = btn('Back to the map', 'go mapup', function () { var n = s.querySelector('.node.open.cur') || s.querySelector('.node.open'); mu.remove(); if (n) n.scrollIntoView({ block: 'center' }); else s.scrollTop = 0; }); mu.style.marginTop = '12px'; p.appendChild(mu); }   // phone: the town panel scrolls into view after an event; one tap back to the next scenario
     if (UI.townFocus) { UI.townFocus = 0; setTimeout(function () { try { p.scrollIntoView({ block: 'center' }); } catch (e) { } }, 80); }
     eventCard();
   };

@@ -116,7 +116,7 @@ var WHP = (function () {
   // ------------------------------------------------------------------ plan: what the current decision lights up
   function suggestKeep(n) {
     var f = (G.scn && G.scn.feats) || null;
-    if (f && f.indexOf('cards') < 0) {   // early scenarios: standard animals with no rock/water that fit a size 1-3 fence, cheapest first
+    if ((f && f.indexOf('cards') < 0) || (G.scn && /^s0[1-3]$/.test(G.scn.id))) {   // early scenarios (and the first three journey tables): standard animals with no rock/water that fit a size 1-3 fence, cheapest first
       var t0 = top(), km = WH.legal(G).filter(function (m) { return m.t === 'keep'; }).map(function (m) { return m.c; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var sc = function (c) { var a = WH.CARD[c] || {}; if (a.type !== 'animal') return -20; if (!a.std || a.rock || a.water || Object.keys(a.req || {}).length) return -10; return 20 - a.size * 2 - a.cost / 3 + (a.ap || 0); };
       km.sort(function (x, y) { return sc(y) - sc(x); }); if (t0 && km.length >= n) return km.slice(0, n);

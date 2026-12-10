@@ -70,8 +70,17 @@
   refinement committed; see the next wake for its walk count.
 - Gates: scenarios 30/31, blind tester PASS (74-78 taps), diet-audit PASS.
 
+## Wakes 10 Dec 14:22-16:22 UTC (teaching hint, measured)
+- Runs every wake: 3 WebKit + 3 PC full games, all finished, 0 alignment / 0 containment issues.
+- Measurement fix: the scenario-1 walk loop counted a timed-out walk as a win; earlier '5 of 6' figures were inflated. Now a walk is
+  WON only when the scenario-1 win card is reached (walkloop.sh in the scratchpad: title -> lessons -> scenario 1, WebKit iPhone 15,
+  following only the teaching hand / lit pieces).
+- Properly counted: rule version 'empty pen only blocks when an animal fits' 1/6; + Build-strength / right-most card / no slot-1
+  Cards 1/6; AI pick (Normal AI's action) 1/5; latest (never Build while an empty pen waits + right-most card) being measured.
+  Main loss pattern: pens built again and again for animals needing rocks/water beside them; Build at strength 1 only makes 1-cell pens.
+
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
 - 375x667 and Safari-in-browser 393x659: cells ~35 px (whole plan visible), below the 44 px target.
 - Babies / visitors / income as physical objects not done.
-- Following the hints still loses scenario 1 about 1 time in 4 (the 8-round limit); a stronger hint (which animal to keep at the start) would help.
+- Following ONLY the teaching hand wins scenario 1 rarely (about 1 in 6): the hint needs a real plan (keep animals that fit the starter pens; raise Build before big pens). The scenario itself is winnable (camp-sim 71%).
