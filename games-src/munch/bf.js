@@ -38,7 +38,7 @@ function bfMark(){if(typeof rdLift==='function')setTimeout(rdLift,0);document.qu
       const lab=o.yes!=null?`+${o.str} ✓ yes`:o.wins?`+${o.str} (will say no)`:`+${o.str} not enough`;
       bfEls('p'+o.i).forEach(e=>{e.dataset.bfz='ask'+o.i;e.classList.add('bf-tgt');e.dataset.bfl=lab})}
     bfSay('Tap a rival to ask for help');return}}
-  const id=BF.drag?BF.drag.id:BF.pick;if(id==null)return;const me=viewSeat();const ms=bfMoves(me,id);if(!ms.length){BF.pick=null;return}
+  const id=BF.drag?BF.drag.id:BF.pick;const back=()=>{const t=bfLine(viewSeat());if(t)bfSay(t)};if(id==null){back();return}const me=viewSeat();const ms=bfMoves(me,id);if(!ms.length){BF.pick=null;back();return}
   document.documentElement.classList.add('bf-holding');document.querySelectorAll(`.mine [data-card="${id}"]`).forEach(e=>e.classList.add('bf-picked'));
   const seen={};for(const x of ms){if(seen[x.z])continue;seen[x.z]=1;const lab=ms.filter(y=>y.z===x.z).length>1?bfShort(moveLabel(x.m)).replace(/ .*/,'')+'…':bfShort(moveLabel(x.m));
     bfEls(x.z).forEach((e,k)=>{if(e.dataset.bfz)return;e.dataset.bfz=x.z;e.classList.add('bf-tgt');if(!k)e.dataset.bfl=lab})}
