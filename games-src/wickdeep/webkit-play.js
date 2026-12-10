@@ -18,6 +18,13 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   p.on('console', m => { if (m.type() === 'error' && !/AudioContext|autoplay|ResizeObserver/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
   await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
+  const FROM = +arg('--from', 0);
+  if (FROM > 1) {   // a saved campaign with every scenario before FROM won (tutorial seen), then a fresh load: the player continues from the map
+    await p.evaluate(n => { localStorage.setItem('wickdeep-intro-v1', '1'); localStorage.setItem('wickdeep-rooms-v1', '1');
+      const c = WDC.newCamp(['warden', 'ringer'], 0); for (let id = 1; id < n; id++) { c.done[id] = true; (WDD.SCEN[id].unlock || []).forEach(u => { if (c.unlocked.indexOf(u) < 0) c.unlocked.push(u); }); }
+      c.party.forEach(h => { h.xp = 30 * (n - 1); h.gold = 40; }); WDC.save(c); }, FROM);
+    await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
+  }
   // signature of everything a tap may change
   const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; return JSON.stringify([window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
     (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('.gx-drawer.on,.tev,#insp:not([hidden])')].map(e => e.id || e.className).join('|'), document.body.innerText.length]); } catch (e) { return 'err'; } });
@@ -42,7 +49,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false;
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
-    if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); }
+    if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
     prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
     const t = await pick();
