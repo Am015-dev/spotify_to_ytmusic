@@ -29,6 +29,9 @@ Fixed:
 - Every scenario 1-5 has now been both won and lost on WebKit (scenario 2 lost 3x on the last run); random taps lost scenario 1.
 - Re-tapping the chosen secret goal or Zoom out at full view no longer looks like a dead button (they show as pressed / disabled).
 
+- First-time tips (once per device, tap to close): the drawn modifier card now explains itself the first time it appears, and the Rest
+  button explains resting the first time it is offered (the old dock lesson panel stays off on purpose; lessons are their own scenarios).
+
 ## 8-9 Dec 2026
 - Rules fidelity audit: RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), truth-test.js now
   basic 195/195, overall 312/320; see games-src/wickdeep/FIDELITY.md.

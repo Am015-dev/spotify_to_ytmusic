@@ -248,9 +248,9 @@ function drawFig(f) {
   var by = s.y + R * 0.66 * big;
   CX.fillStyle = '#000'; CX.fillRect(s.x - w / 2 - 1, by - 1, w + 2, Math.max(4, R * 0.16) + 2);
   CX.fillStyle = f.team === 'h' ? '#7fc46a' : '#d0533c'; CX.fillRect(s.x - w / 2, by, w * hpw, Math.max(4, R * 0.16));
-  if (R >= 16) { var br = Math.max(10, R * 0.3), bx = s.x - R * 0.62, bby = s.y + R * 0.2; CX.fillStyle = f.team === 'h' ? '#2f6b2a' : '#8a2418'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath(); CX.arc(bx, bby, br, 0, 7); CX.fill(); CX.stroke(); CX.font = '700 ' + Math.round(Math.max(13, br * 1.1)) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#fff'; CX.fillText(Math.max(0, f.hp), bx, bby + 1); }
+  if (true) { var br = Math.max(9, R * 0.3), bx = s.x - R * 0.62, bby = s.y + R * 0.2; CX.fillStyle = f.team === 'h' ? '#2f6b2a' : '#8a2418'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath(); CX.arc(bx, bby, br, 0, 7); CX.fill(); CX.stroke(); CX.font = '700 ' + Math.round(Math.max(12, br * 1.1)) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#fff'; CX.fillText(Math.max(0, f.hp), bx, bby + 1); }
   // monster number
-  if (f.kind === 'mon') { var nx = s.x + R * 0.55, ny = s.y - R * 0.55; CX.fillStyle = f.elite ? '#f2c94c' : '#e9dfc8'; CX.fillRect(nx - 7, ny - 7, 14, 14); CX.fillStyle = '#000'; CX.font = '700 ' + (innerWidth >= 800 ? 12 : 11) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(f.num, nx, ny + 1); }
+  if (f.kind === 'mon') { var nx = s.x + R * 0.55, ny = s.y - R * 0.55; CX.fillStyle = f.elite ? '#f2c94c' : '#e9dfc8'; CX.fillRect(nx - 9, ny - 9, 18, 18); CX.fillStyle = '#000'; CX.font = '700 ' + (innerWidth >= 800 ? 14 : 13) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(f.num, nx, ny + 1); }
   // conditions
   var cs = Object.keys(f.cond || {}); if (f.rnd && f.rnd.shd) cs.push('shd'); if (f.rnd && f.rnd.ret) cs.push('ret');
   cs.forEach(function (c, i) {
