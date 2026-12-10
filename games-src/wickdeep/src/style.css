@@ -914,3 +914,5 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
   .cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}
   .cd.wc .ord1{height:20px;line-height:18px}
 }
+body.zfig #zin,body.zfig #zout{visibility:hidden}
+@media (min-width:701px){.pile em,.cd.wc .art.pa .gem,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:14px!important}.cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}}

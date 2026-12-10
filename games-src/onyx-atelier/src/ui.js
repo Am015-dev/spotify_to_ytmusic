@@ -150,7 +150,7 @@ var UI = (function () {
     else if (U.sel.length) s = U.sel.length < 3 ? 'Add gems in line, or Take' : 'Tap Take';
     else if (onlyRefill()) s = 'No moves: refill the board';
     else s = 'Take gems, or buy a jewel';
-    el.textContent = s;
+    el.textContent = s; el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long');   // a long recap gets a third, smaller line instead of an ellipsis
   }
   // iOS can place the page below the status bar and still report the inset (a 62 px empty band): keep only the part the viewport reaches (orch/IPHONE-BAND.md)
   function fixInsets() {

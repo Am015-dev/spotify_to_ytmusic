@@ -615,6 +615,10 @@ var WHT = (function () {
   function flip(old) {
     if (!motion()) return;
     var deck = old.deck, moved = 0;
+    // a mat captured mid-transition (cards bunched together) must not drive any slide: skip this flip
+    var ao = Object.keys(old).filter(function (k) { return /^act-/.test(k); }).map(function (k) { return old[k]; }).sort(function (x, y) { return x.left - y.left; });
+    var bunched = ao.some(function (r, i) { return i && r.top === ao[i - 1].top && r.left - ao[i - 1].left < ao[i - 1].width * 0.9; });
+    if (bunched) return 0;
     root.querySelectorAll('[data-k]').forEach(function (e) {
       var k = e.getAttribute('data-k'), a = old[k], b = e.getBoundingClientRect(); if (!b.width || k === 'matmk' || /^coins-/.test(k)) return;   // the coin stack never slides across the bottom row (it overlapped the X-token mid-slide)
       if (!a && /^c-/.test(k) && deck && e.closest('.wht-hand,.wht-disp')) a = deck;   // a new card comes off the deck

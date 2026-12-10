@@ -542,3 +542,8 @@ body .gxc {
 #wht.wht-ph.wht-evon .wht-dock { max-height: calc(var(--dockR) - 8px - var(--sab, env(safe-area-inset-bottom, 0px))); overflow-y: auto; align-content: flex-start; }
 
 body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !important; }
+/* WebKit: the oval X-token showed its gradient as a rectangle; a pill clips cleanly everywhere. The coin stack glows along its shape, not as a square box */
+#wht .wht-tok { -webkit-appearance: none; appearance: none; background-clip: padding-box; }
+#wht .wht-tok.wht-xtok { border-radius: 999px; }
+#wht .wht-tray:not(:has(.wht-choicecard)) { overflow: visible; }   /* the scroll box clipped the lit glow into a rectangle */
+#wht .wht-gold { animation: whtGoldSvg 2s ease-out; }   /* every 'just changed' glow follows the piece's shape: no square boxes */
