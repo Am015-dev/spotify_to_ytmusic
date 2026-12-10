@@ -425,7 +425,7 @@ var WHT = (function () {
       if (s1 > s0 * 1.08) rot = true;
     }
     if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
-      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 206 : 252) - 60;
+      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 210 : 252) - 60;
       var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
       rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
     }

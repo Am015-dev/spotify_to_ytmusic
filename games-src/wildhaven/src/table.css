@@ -464,7 +464,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 @keyframes whtSpot { from { stroke-opacity: .35; } to { stroke-opacity: 1; } }
 /* review 8: the board never moves when the bottom panel changes: the board row has a fixed height, the panel below varies */
 #wht.wht-ph { --dockR: 252px; grid-template-rows: minmax(0, calc(100% - var(--dockR))) auto auto auto; align-content: start; }
-#wht.wht-ph.wht-short { --dockR: 206px; }
+#wht.wht-ph.wht-short { --dockR: 210px; }
 /* your money: a coin stack in the bottom row, left of the X-token (tap = Table view) */
 .wht-purse { border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; min-width: 48px; min-height: 48px; }
 .wht-purse[hidden] { display: none !important; }
