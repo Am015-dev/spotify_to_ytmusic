@@ -9142,7 +9142,7 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Agrinia and Anemoupoli and keep 3 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Agrinia and Anemoupoli and keep 2 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 7 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "hallowmead",
@@ -9313,7 +9313,7 @@
         "hallowmead",
         "windmere"
        ],
-       "gar": 3
+       "gar": 2
       }
      },
      {
