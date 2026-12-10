@@ -41,6 +41,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Earlier the same day: PC top bar 5 buttons, Kick and Sell one width, door deck no longer spins away on a boss clip, menu panel
   and story-map nodes keep one size before and after the painted frames load.
 
+- Phone, 3–4 monsters in one fight: the cards used to overlap each other and the decks. Now they sit side by side across the felt, compact (name, level, treasure; tap one for its full text), decks pinned in the corners, all inside the table.
+
 ## Results
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
@@ -76,6 +78,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
   Loot the room, closing every panel (x, Escape, the seat again, tapping outside).
 - Centre cards on WebKit 390x844 and 375x667: single monster 203-218 px wide, name 18, text 14; two monsters 118 px each.
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
+
+- 15:10 round 2: WebKit sensible 302 taps, no stuck state, no small text. PC random 418 taps; its two "stucks" were the random tapper never pressing Ready or End turn (the button was there). The "dead ×" on the card panel was checked by hand on WebKit in the main and window phases: it closes every time, so the driver had just re-opened the card.
 
 ## Remaining (worst first)
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'

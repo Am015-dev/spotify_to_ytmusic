@@ -70,7 +70,7 @@
   var _res = showResult; showResult = function () {
     var id = G && G.sc, won = G && G.done && G.done.won, tut = UI.tut || UI.room;
     _res();
-    if (!won || tut || !$('rs') || $('rs').hidden) return; var e = entry(id); if (!e) return;
+    if (!won || tut || !$('rs') || $('rs').hidden || q('#rs .sout')) return; var e = entry(id); if (!e) return;   // shown once: a second showResult call keeps the first outro
     var sub = q('#rs .sub'), wrap = document.createElement('div'); wrap.className = 'sout';
     wrap.innerHTML = [].concat(e.outro || S.defaults.outro).map(function (b) { return dlg(b, 'outro'); }).join('');
     var pick = { i: 0 };

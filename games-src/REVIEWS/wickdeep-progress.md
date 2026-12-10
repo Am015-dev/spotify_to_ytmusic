@@ -90,3 +90,11 @@ Fixed:
 - WebKit full replay with the corrected test (seed 81): tutorial 3/3 won, scenario 1 won 3 of 5, 0 dead, 0 stuck, 0 errors; 1 tap in the whole run differed from the helper AI.
 - Fixed (stuck): after winning scenario 2 the campaign map stayed scrolled down while the next node (3) was ringed 1800 px above the screen; the campaign map now opens at the top after each scenario (a first try, scrolling the ringed node into view, broke the town check and was pushed for a few minutes before this fix). webkit-play counts a highlight out of reach for 60 steps as stuck (it used to wait silently).
 - Replay seed 82 after the fix: scenario 2 won, map -> scenario 3 played, 0 dead, 0 covered, 0 stuck, 0 errors.
+
+## 10 Dec 15:xx UTC (scenarios 4-5, seed 84)
+- Fixed: the victory screen showed the boss's closing line twice (the result screen was drawn twice and the story add-on inserted its dialogue each time).
+- Fixed: on the victory screen the Continue button sat below the iPhone screen; the result buttons now stick to the bottom like the briefing's Enter.
+- Fixed: the map centres on the next open scenario (not the one just won), and the coach rings the suggested next node first.
+- Fixed: the coach refreshes when the hand tray changes layout (no highlight left on a hidden arrow).
+- Kept on purpose: after a road event the town panel scrolls into view (the town check needs it); the next scenario is then above, and a person scrolls up. webkit-play now scrolls to an off-screen highlight like a person.
+- Result: scenario 4 won, scenario 5 won, 0 dead, 0 stuck, 0 errors.
