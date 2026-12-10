@@ -325,8 +325,18 @@ html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile.pl{g
 html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile.pr{grid-column:3!important;grid-row:1!important}
 html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]) .card.stg .cx{display:none!important}  /* 3+ monsters: name, level and treasure; tap a card for its full text */
 html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]) .card.stg{height:auto!important;min-height:0!important}
-html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile .lbl{visibility:hidden}  /* 3+ monsters fill the row; deck counts stay */
+html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile :is(.lbl,.dn){visibility:hidden}  /* 3+ monsters fill the row; deck counts stay */
 html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]){align-items:flex-start!important}
 html.rd.ph .arena .row.mons[style*="--n:4"] .card.stg .cn{font-size:14px!important;line-height:1.1!important}
 html.rd.ph .arena .row.mons[style*="--n:4"] .card.stg .tag{font-size:12px!important}
 html.rd:not(.ph) .arena .row.mons[style*="--n:4"] .card.stg{--w:168px!important;width:168px!important;--stn:17px;--stb:26px;--stx:14px;--stk:13px}  /* four monsters: keep Run/Help on screen */
+/* phone, two monsters with boost cards: same compact side-by-side row, so the boost chips stay on the table */
+html.rd.ph .felt:has(.row.mons[style*="--n:2"] .gchip)>.arena{grid-column:1/-1!important;grid-row:1!important;z-index:4;width:auto!important;max-width:none!important}
+html.rd.ph .felt:has(.row.mons[style*="--n:2"] .gchip)>.pile.pl{grid-column:1!important;grid-row:1!important}
+html.rd.ph .felt:has(.row.mons[style*="--n:2"] .gchip)>.pile.pr{grid-column:3!important;grid-row:1!important}
+html.rd.ph .felt:has(.row.mons[style*="--n:2"] .gchip)>.pile :is(.lbl,.dn){visibility:hidden}
+html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip){width:100%!important;grid-column:auto!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important}
+html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip)>.mon{flex:0 0 150px!important;width:150px!important;margin:0!important;transform:none!important;translate:none!important;rotate:none!important}
+html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg{--w:150px!important;width:150px!important;margin:0!important;height:auto!important;min-height:0!important}
+html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg .cx{display:none!important}
+html.rd.ph .arena .row.mons:has(.gchip) .gchip{max-width:100%;white-space:normal}

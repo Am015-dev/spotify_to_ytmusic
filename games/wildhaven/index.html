@@ -7710,7 +7710,7 @@ var WHP = (function () {
   // ------------------------------------------------------------------ plan: what the current decision lights up
   function suggestKeep(n) {
     var f = (G.scn && G.scn.feats) || null;
-    if (f && f.indexOf('cards') < 0) {   // early scenarios: standard animals with no rock/water that fit a size 1-3 fence, cheapest first
+    if ((f && f.indexOf('cards') < 0) || (G.scn && /^s0[1-3]$/.test(G.scn.id))) {   // early scenarios (and the first three journey tables): standard animals with no rock/water that fit a size 1-3 fence, cheapest first
       var t0 = top(), km = WH.legal(G).filter(function (m) { return m.t === 'keep'; }).map(function (m) { return m.c; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var sc = function (c) { var a = WH.CARD[c] || {}; if (a.type !== 'animal') return -20; if (!a.std || a.rock || a.water || Object.keys(a.req || {}).length) return -10; return 20 - a.size * 2 - a.cost / 3 + (a.ap || 0); };
       km.sort(function (x, y) { return sc(y) - sc(x); }); if (t0 && km.length >= n) return km.slice(0, n);
@@ -10194,7 +10194,7 @@ var WHT = (function () {
     var rightOf = function (target) { var ts = (p.slots || []).indexOf(target), best = null, bs = -1; ['cards', 'sponsors', 'assoc', 'build', 'animals'].forEach(function (a) { var si = p.slots.indexOf(a); if (a !== target && P.acts[a] && si > ts && si > bs) { bs = si; best = a; } }); return best; };   // playing the right-most card moves every card before it up a slot
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
     var housed = afford.length > homeless.length;   // some animal you can pay for already has a pen it may live in
-    var buildable = (housed || free) ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
+    var buildable = (housed || free) ? [] : homeless.filter(function (id) { var z = C[id].size || 1; if (C[id].std === false || z > bStr) return false; for (var k = z; k <= Math.min(5, bStr); k++) { try { if (WH.legalPlacements(G, H, 'enc' + k).length) return true; } catch (e) { return true; } } return false; });   // a pen that size can really be placed now   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
     if (buildable.length && P.acts.build) return 'build';   // an animal you can pay for has no pen yet, and Build can make one big enough
     if (homeless.length && !buildable.length && !housed && !free) { var other = rightOf('build'); if (other) return other; }   // too big for Build today: play the right-most card, Build moves up   // too big for Build today: play another card, Build moves up a slot
     if (free && animals.length && !P.acts.animals) {   // a pen waits but Animals is too weak: play a card to its right, so Animals moves up a slot
@@ -10425,13 +10425,16 @@ var WHT = (function () {
     var H = WHP.seat(), p = G.pl[H], t = top(G), U = WHP.ui(), C = WH.CARD, q = function (x) { return root.querySelector(x); };
     var hexLit = R.board.querySelector('.wh-hex.wh-legal');
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
-    if (t.k === 'turn') { var a = suggest(G, P); return a ? q('[data-act="' + a + '"].wht-lit') : null; }
+    if (t.k === 'turn') {   // the hand always names a card: the suggestion, else the strongest (right-most) lit card
+      var a = suggest(G, P), ea = a && q('[data-act="' + a + '"].wht-lit'); if (ea) return ea;
+      var best = null, bs = -1; [].forEach.call(root.querySelectorAll('[data-act].wht-lit'), function (e) { if (e.closest('.wht-left, .wht-rival')) return; var si = (p.slots || []).indexOf(e.getAttribute('data-act')); if (si > bs) { bs = si; best = e; } }); return best;
+    }
     if (t.k === 'build' || t.k === 'freeBuild') {
       if (!U.bld || !(P.chips || []).some(function (c) { return c.b === U.bld; })) {
         var sizes = animals.map(function (id) { return C[id].std === false ? 9 : C[id].size; }).filter(function (z) { return z < 9; }).sort();
         var chips = (P.chips || []).filter(function (c) { return /^enc/.test(c.b); });
         var pick = null; sizes.some(function (z) { pick = chips.filter(function (c) { return c.size >= z; }).sort(function (x, y) { return x.size - y.size; })[0]; return !!pick; });
-        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || [])[0];
+        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || []).filter(function (c) { return c.b === 'pavilion'; })[0] || (P.chips || []).filter(function (c) { return c.b !== 'kiosk'; })[0] || (P.chips || [])[0];   // no pen tile: a pavilion (appeal), a kiosk only as the last choice
         if (pick) return q('[data-chip="' + pick.b + '"]');
       }
       var need = animals.map(function (id) { return C[id]; }).filter(function (a) { return a && (a.rock || a.water); })[0];
