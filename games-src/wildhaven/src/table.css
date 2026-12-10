@@ -531,3 +531,7 @@ body .gxc {
 #wht.wht-ph .wht-evcard .wh-evcard p { margin: 2px 0 6px; font-size: 14px; line-height: 1.25; }
 #wht.wht-ph .wht-evcard .wh-evopt { min-height: 44px; padding: 4px 10px; margin-top: 6px; }
 #wht.wht-ph .wht-dock > .wht-tray:has(.wht-evcard) { flex: 0 0 100%; }
+/* hand fans: every card keeps its place in the stack and a selected card only lifts, so no card ever hides its neighbour's strip
+   (WebKit: the opening 8-card fan had a card almost fully covered by a selected, enlarged neighbour) */
+#wht .wht-hand .wht-card.wht-sel, #wht .wht-hand .wht-card.wht-lit, #wht .wht-hand .wht-card.wht-pulse { z-index: auto; }
+#wht .wht-hand .wht-card.wht-sel { transform: rotate(var(--r)) translateY(-14px) !important; }
