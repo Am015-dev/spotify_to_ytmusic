@@ -356,7 +356,8 @@ var WHT = (function () {
       c.style.setProperty('--i', i); c.style.setProperty('--r', ((i - (n - 1) / 2) * Math.min(narrow() ? 3 : 4, 22 / Math.max(1, n))).toFixed(1) + 'deg');
       h.appendChild(c);
     });
-    var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - 44;
+    h.classList.toggle('wht-many', n >= 7 && narrow());   // a long phone hand (the opening 8) uses narrower cards, so every strip shows its name
+    var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - (narrow() ? 12 : 44);   // phone: the hand pile lives in the bottom row now, the fan gets the full width
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');

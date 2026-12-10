@@ -483,7 +483,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht .wht-tok.wht-xtok small { font-size: 12px; font-weight: 600; }
 .wh-abody image, .wh-bpic image { filter: brightness(1.18) saturate(1.12) contrast(1.04); }
 /* review 8: lit cards must stand out: when a row has a lit card, the others fade back */
-#wht.wht-mine .wht-hand:has(.wht-card.wht-lit) .wht-card:not(.wht-lit):not(.wht-sel), #wht.wht-mine .wht-disp:has(.wht-card.wht-lit) .wht-card:not(.wht-lit) { filter: saturate(.45) brightness(.82); opacity: .78; }
+#wht.wht-mine .wht-hand:has(.wht-card.wht-lit) .wht-card:not(.wht-lit):not(.wht-sel), #wht.wht-mine .wht-disp:has(.wht-card.wht-lit) .wht-card:not(.wht-lit) { filter: saturate(.45) brightness(.78); }   /* opaque: a covered name must never show through */
 /* WebKit: a button is not a reliable grid box; the coin stack button gets a fixed flex box of its own so it never overlaps the X-token */
 #wht .wht-purse { display: flex; align-items: center; justify-content: center; position: relative; width: 56px; height: 52px; flex: 0 0 56px; box-sizing: border-box; overflow: visible; }
 #wht .wht-purse .wht-coins { display: block; width: 44px; height: 44px; }
@@ -535,3 +535,4 @@ body .gxc {
    (WebKit: the opening 8-card fan had a card almost fully covered by a selected, enlarged neighbour) */
 #wht .wht-hand .wht-card.wht-sel, #wht .wht-hand .wht-card.wht-lit, #wht .wht-hand .wht-card.wht-pulse { z-index: auto; }
 #wht .wht-hand .wht-card.wht-sel { transform: rotate(var(--r)) translateY(-14px) !important; }
+#wht.wht-ph .wht-hand.wht-many { --cw: 58px; --ch: 82px; }
