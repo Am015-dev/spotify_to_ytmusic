@@ -26,7 +26,8 @@
   animal medallions bigger and brighter; when a row has lit cards the others fade back; no stray colon on buttons; long animal names
   fit; WebKit: the coin stack sat ON the X-token button (fixed; the alignment audit now fails on overlapping bottom-row pieces);
   PC: coins and X-token share the right column's last row (stack was cut off); scenario start/end cards in the table palette.
-- Gates: scenarios 30/31 (menu font check = bare local build), oracle, diet-audit, rules-text, comp-check Chromium + WebKit PASS.
+- Later in the wake: journey map act title on a readable plate (WebKit cut it); 'You got five coins' for income on the rival's turn; 'gained some reputation' (no padded 'this turn'); Table view lists numbers once, one name for helpers; short phones reserve 210 px for the dock (the market row moved the board 2 px); during the rival's turn on phone only its card row shows.
+- Gates: scenarios 30/31 (menu font check = bare local build), oracle, diet-audit phone + PC, rules-text, logic 348/348, fair-test, comp-check Chromium (402x874, inset iPhone, 375x667, 393x659, PC) + WebKit, shot-check Chromium + WebKit, blind tester WebKit PASS.
 
 ## Remaining
 - Clarity for new players: money, strength and X-tokens are now on the table; what icons on cards mean (continents etc.) is still only in the Rules book.
