@@ -147,3 +147,5 @@ html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #b
 .gxh-card .gxh-rx{white-space:pre-line}
 @media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
 html body #bd #grid .tile .mp,html body #bd #grid .tile .mg,html body #bd #grid .tile .mg b{pointer-events:none}   /* a pawn that pokes past its tile (lifted hand, crowded stack) never takes the tap meant for the tile under the finger */
+html body #bd #grid .tile.owned .ms{transform:none!important}   /* the old 6 px nudge pushed a claimed tile's people into its name plate */
+html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}html body #bd #grid .tile.pt-t4 .ms,html body #bd #grid .tile.pt-t5 .ms{column-gap:1px!important}   /* crowded: start at the left edge so any spill is measurable (centred, it spilled out both sides) */
