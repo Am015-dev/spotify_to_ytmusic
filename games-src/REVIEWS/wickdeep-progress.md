@@ -13,6 +13,11 @@ Fixed:
   without game progress as stuck.
 - scenario 1 (Candle Cellar) runs one level easier for a fresh party (players following the highlight lost it 6 times in a row; the bot now wins 72%).
 - the play script counts an opened window as an effect (it had reported the Monsters button as dead).
+- the first boss (scenario 4, Mother Tallow) runs one level easier: bot win rate 43% -> 83% (band 35-85%); random bot overall 3.2%.
+- short phones (375x553): the board keeps more room while choosing cards (the "board >= 40% of screen" check now passes there).
+- the card shown during a short rest is a picture, not a button that did nothing.
+- random taps on WebKit (`--random`): 3000 taps on scenario 2 never finished it (no win); the dead taps it logged were window tabs and a
+  goal pick that the script could not see change (tabs verified working in WebKit) plus the short-rest card (fixed above).
 
 ## 8-9 Dec 2026
 - Rules fidelity audit: RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), truth-test.js now
@@ -26,6 +31,5 @@ Fixed:
 - Players who follow the highlight lose scenarios 3-5 more often than the gauntlet bot suggests (bot 35-85%); scenario 4 (boss) is the
   hardest at 35%. Check whether the hints play weaker than the bot, or ease 4 for a first campaign.
 - Win path of scenarios 4 and 5 not yet seen on WebKit.
-- Random taps: measuring with `webkit-play.js --random` (engine fuzz: random bot wins 2.3%).
+- Random taps: WebKit random run did not win scenario 2 in 3000 taps; engine fuzz random bot 3.2%.
 - Teaching: casual testers follow the taps but do not understand initiative numbers, modifier cards and card loss (teaching ladder not built).
-- Small phone (375x553): the board is squeezed during card choice (wd-picked "board >= 40%" fails at that size only).
