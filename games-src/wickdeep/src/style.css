@@ -854,3 +854,5 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 @media (max-width:700px){#els .el{width:24px;height:24px;min-width:24px;padding:0}#els .el img,#els .el svg{width:20px;height:20px}#els{max-width:52px;gap:1px}.rnum{font-size:12px;letter-spacing:0}}
 /* first-time tips: tapping one closes it (it never sits on the highlighted control, see ui16) */
 .kwtip{pointer-events:auto}
+/* the phone hand arrow is a button: it sits above the cards it overlaps */
+#tray.hand3 .swipe{z-index:6;pointer-events:auto}
