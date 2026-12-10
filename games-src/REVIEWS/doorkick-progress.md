@@ -92,7 +92,11 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - 17:10 round: 4 of 6 finished (WebKit sensible turn 49, WebKit losing turn 78, PC sensible turn 82, PC losing turn 70). Random runs on both engines (driver now presses the main button after 12 idle taps): about 9 minutes each, no win, rivals ahead; no stuck state that a visible button could not clear.
 
+- 18:10 round (25-minute runs): 4 of 6 finished (WebKit sensible turn 125, WebKit losing turn 134, PC sensible turn 45, PC losing turn 88). PC random ran 25 min (2064 taps) without a winner; a rerun reached turn 44 with everyone at level 2-3, so the game keeps moving, just slowly with random play. The "Empty room: loot" stall on WebKit random was checked: Loot is on screen and tappable. No small text, no script errors in any run.
+- Tried hiding the "You found…" note during the end-of-turn discard: the base screen shows the same note, so it was reverted (it blocks nothing).
+
 ## Remaining (worst first)
+- A random-tap game played all the way to a winner has not been seen yet within 25 minutes (random play is slow, not stuck).
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
   stop seen once is not the clip; not seen again in 4 WebKit runs since.
 - Some runs still stop on driver loops (card panels, picks) before the end; every such stop checked by hand works.

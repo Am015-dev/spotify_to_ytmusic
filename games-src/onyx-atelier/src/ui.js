@@ -1,6 +1,7 @@
 // Onyx Atelier UI: title, board, jewel pyramid, player strips, card sheet, rival turns, hints, patrons, result, rules. (FLAG: none)
 var UI = (function () {
   var E = OE, A = OAI, $ = function (s) { return document.querySelector(s); };
+  function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' };
   var TIER = ['Ring', 'Brooch', 'Tiara'], ROMAN = ['I', 'II', 'III'];
   var ABN = { again: 'Encore', token: 'Polish', priv: 'Favour', steal: 'Pinch' };
@@ -125,7 +126,7 @@ var UI = (function () {
     for (var i = 0; i < 3; i++) h += OART.icon(i < g.fav ? 'scroll' : 'scroll0');
     h += '</div><small>Bag ' + g.bag.length + ' gems</small></button>';
     $('#sfav').innerHTML = h; h = '';
-    $('#spat').innerHTML = '<div class="sbox">Patrons<div class="row">' + [0, 1, 2, 3].map(function (i) { return '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>'; }).join('') + '</div></div>';
+    $('#spat').innerHTML = '<div class="sbox">Patrons<div class="row">' + [0, 1, 2, 3].map(function (i) { return '<button class="pat' + (g.royals.indexOf(i) < 0 ? ' gone' : '') + '" data-pat="' + i + '" aria-label="' + PAT[i].n + '"><svg viewBox="0 0 48 48"><use href="#patron"/></svg></button>'; }).join('') + '</div><small class="pex">At 3 crowns choose one, at 6 a second. You have ' + E.crowns(g.pl[0]) + '. Tap one to read it.</small></div>';
     if (U.sel.length && human()) {
       var run = runFor(U.sel), got = U.sel.map(function (s) { return g.board[s]; }), warn = got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2;
       h += '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take ' + got.length + '<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (warn ? '<small>Rival gets a Favour</small>' : '') + (E.tokens(P) + got.length > 10 ? '<small>Over 10: return ' + (E.tokens(P) + got.length - 10) + '</small>' : '') + '</button>';
@@ -175,7 +176,7 @@ var UI = (function () {
     fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
     if (wide) { // PC: market left, board centre (Take / Refill under it), players, patrons and favours docked right
       var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, RW = Math.round(Math.min(440, Math.max(390, W * .27))), ah = $('#sact').offsetHeight || 56;
-      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 480 - 58) / 5))), PW = W - RW - (5 * cl + 10) - 48;
+      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 98) / 12.4))), PW = W - RW - (5 * cl + 10) - 48;
       var chh = Math.floor(Math.min((HH - 44 - 48) / 3, 210)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
       st.setProperty('--rw', RW + 'px'); st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
       var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
@@ -254,9 +255,9 @@ var UI = (function () {
     if (m.t === 'refill') return 'Rival refills: you get a Favour';
     if (m.t === 'fav') return 'Rival uses a Favour';
     if (m.t === 'steal') return 'Rival takes your ' + NAME[m.c] + '!';
-    if (m.t === 'tok') return 'Rival takes a ' + NAME[g.board[m.cell]];
+    if (m.t === 'tok') return 'Rival takes ' + an(NAME[g.board[m.cell]]);
     if (m.t === 'royal') return 'Rival wins ' + PAT[m.id].n;
-    if (m.t === 'disc') return 'Rival returns a ' + NAME[m.c];
+    if (m.t === 'disc') return 'Rival returns ' + an(NAME[m.c]);
     if (m.t === 'wild') return 'Rival matches ' + NAME[m.c];
     return 'Rival passes';
   }
@@ -310,9 +311,9 @@ var UI = (function () {
     if (c.ab) h += '<p><b>' + ABN[c.ab] + ':</b> ' + ABT[c.ab] + '</p>';
     if (pr.why === 'wild') h += '<p>You need a coloured jewel first.</p>';
     else if (pr.ok) h += '<div class="pay">You pay: ' + chips(pr.pay, pr.gold) + '</div>';
-    else h += '<div class="pay">Short by ' + pr.short + '. Cost after bonus: ' + chips(pr.pay, pr.gold) + '</div>';
+    else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Cost after your bonuses: ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
     h += '</div></div><div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
-    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small>+1 Gold</small></button>';
+    if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (P.res.length >= 3 ? '3 kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
     var d = sheet(h);
     var b = d.querySelector('[data-buy]'); if (b) b.onclick = function () { act(buyM); };
