@@ -112,12 +112,16 @@ function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const 
   if(slack<-2){cs.forEach(e=>{e.style.setProperty('--awmin','36px');const r=e.getBoundingClientRect();e.style.height=Math.max(120,r.height+slack).toFixed(0)+'px'});return}   // too tall for the table: the picture gives way, the words never do
   cs.forEach(e=>e.style.removeProperty('--awmin'));if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
 // the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)
-function rdLift(){const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e)return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
+function rdLift(){document.querySelectorAll('.rd-lift').forEach(x=>x.remove());const e=document.querySelector('.mine .hand>.card.bf-picked');if(!e)return;const tr=e.style.transition;e.style.transition='none';e.style.setProperty('--ls','1');e.style.setProperty('--lx','0px');e.style.setProperty('--ly','0px');
   const r=e.getBoundingClientRect();e.offsetWidth;e.style.transition=tr;if(!r.width)return;const ph=document.documentElement.classList.contains('ph');let s=(ph?168:206)/r.width;if(s<1)s=1;
   let top=0;document.querySelectorAll('.arena .card.stg,.arena .bfdoor,.arena .fbtns').forEach(x=>{const q=x.getBoundingClientRect();if(q.width&&q.right>r.left-r.width&&q.left<r.right+r.width)top=Math.max(top,q.bottom+6)});
   const bot=innerHeight-4;if(r.height*s>bot-top)s=Math.max(1,(bot-top)/r.height);const H=r.height*s,W=r.width*s;
   let y=0;if(r.bottom-H<top)y=top-(r.bottom-H);if(r.bottom+y>bot)y=bot-r.bottom;
   const cx=r.left+r.width/2;let x=0;if(cx-W/2<4)x=4-(cx-W/2);if(cx+W/2>innerWidth-4)x=innerWidth-4-(cx+W/2);
+  if(ph){// phone: the hand scrolls and would crop the grown card, so a copy floats above the board (taps still go to the real card)
+    const c=e.cloneNode(true);c.classList.remove('bf-picked');c.classList.add('rd-lift');c.removeAttribute('data-card');c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.tabIndex=-1;
+    Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:'60',pointerEvents:'none',transformOrigin:'50% 100%',transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`});
+    document.body.appendChild(c);return}
   e.style.setProperty('--ls',s.toFixed(3));e.style.setProperty('--lx',x.toFixed(1)+'px');e.style.setProperty('--ly',y.toFixed(1)+'px')}
 // phone: the fight's Run / Help / Fight! go to the bottom bar, above the one-line status (the stage keeps the room for the card)
 function rdBtns(){if(!document.documentElement.classList.contains('ph'))return;const f=document.querySelector('.arena>.fbtns'),pr=document.querySelector('#prompt');if(f&&pr)pr.prepend(f)}
