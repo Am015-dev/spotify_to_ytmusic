@@ -29,7 +29,7 @@ Detail and per-round numbers: games-src/gloamwar/CHALLENGE-2.md. Bench: gloamwar
 - Endless battles (a fight neither side could hurt) now stop after 12 rounds or when the attacker has only leaders.
 
 ## Remaining
-- **Chapters on target (random <= 5%, competent 40-70%)**: **46/60** on the fresh 30-game table, **49/60** with pooled evidence on other seeds (10 Dec, round 20). Random wins 2.1% of chapter games.
+- **Chapters on target (random <= 5%, competent 40-70%)**: **about 46/60** (10 Dec, round 21, after fixing a hunt-cap bug of mine; 30-game samples). Random wins 2.4% of chapter games, lit-follower 12.5%.
   - Competent bot too weak, and random as good as competent: the hunting chapters (c13 c25 c31 c41). Corruption there comes
     from the rival walking, not from the hunter's skill; easing the rival's caution helps random as much as the bot. These need
     a goal redesign, e.g. count only corruption from hunts the player's own riders and dice cause.
