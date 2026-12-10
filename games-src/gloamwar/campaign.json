@@ -4880,12 +4880,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 18,
+    "lim": 17,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 18: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 17: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "citadel",
@@ -6266,12 +6266,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 5,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 10 steps with corruption at most 8); hold the walls (Take Melankos and Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 10 steps with corruption at most 8); hold the walls (Take Melankos and Skotia); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "take",
     "rids": [
      "nbrass",
@@ -7910,12 +7910,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Aspida and Agrinia and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 12 steps with corruption at most 8); hold the walls (Hold Aspida and Agrinia and keep 3 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "shieldkeep",
