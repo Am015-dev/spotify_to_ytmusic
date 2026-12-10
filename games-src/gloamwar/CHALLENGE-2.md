@@ -195,3 +195,13 @@ monkey seeds 1/2/3: 974/1000/966 taps, 0 errors, 0 stuck, build-all --quick gloa
   the competent bot: c41 9-12 vs 11-12), and a points goal instead of corruption (random touches 2 points briefly and wins 4-7/16;
   the stories are about the hunt anyway). They need a hunt-skill goal, which this engine's dice don't reward.
 - Tried, not kept: c11 corruption 6-7 + walk 3 (random 9/48), c15 shorter safe walk (1/16), c28 limit 6 (4/16, random 1).
+
+## Round 11 (10 Dec): nothing new kept, 43/60 stands
+All tried on 16-48 games, all reverted:
+- Hunting chapters (c13 c41): corruption counts only on turns with 3-4+ dice in the Watch, plus a rival bearer who always marches.
+  Random still wins 10-12/12 (the Watch's dice count includes the eyes rolled, so random fills it too).
+- Take goals that must still be held at the limit (c04 c51 c54): random keeps 2/16.
+- c45 one more envoy step (random 6/48), c08 limit 7 + envoy (3/16), c19 garrison 5 + limit 8 (random 1/16), c22 limit 10
+  (random 2/16).
+The 17 chapters left need a stronger competent AI (planning assaults and garrisons) or new goals that reward skill in this engine;
+data and chapter-rule tuning has run out of levers for them.
