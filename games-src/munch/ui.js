@@ -193,7 +193,8 @@ function autoPlay(me){const s0=pStr(P(me)),l0=P(me).lvl,did=[];for(let k=0;k<12;
 function autoNoteHTML(){const a=UI.autoNote;return a&&G&&a.ln===G.ln?`<div class="since" role="status">${a.t}</div>`:''}
 function runLabel(me,cb){if(typeof runOdds!=='function')return '';try{const o=runOdds(P(me),cb);if(o.rows.length===1){const r=o.rows[0];return r.pr===0?' (this monster can’t be escaped)':r.pr===1?' (sure)':` (need ${r.need}+: ${pct(o.all)})`}return ` (${pct(o.all)})`}catch(e){return ''}}
 function sellBtn(vm,me){if(vm.some(m=>m.act==='sell'))return `<button class="btn" data-a="sellmode">💰 Sell items</button>`;const p=me>=0?P(me):null;if(!p)return '';const g=maxSell(p);
-  return `<button class="btn" disabled title="Sell items worth ${R.SELL} gold at once for a level">💰 Sell (${p.lvl>=R.WIN-1?'not at level '+(R.WIN-1):g?`${g} of ${R.SELL} gold`:'no items yet'})</button>`}
+  const why=p.lvl>=R.WIN-1?`You can't buy the winning level: no selling at level ${R.WIN-1}.`:g?`Selling needs items worth ${R.SELL} gold at once for a level. Yours add up to ${g}.`:`Selling needs items worth ${R.SELL} gold at once for a level. You have none to sell yet.`;
+  return `<button class="btn off" aria-disabled="true" data-a="sellwhy" data-why="${esc(why)}" title="Sell items worth ${R.SELL} gold at once for a level">💰 Sell (${p.lvl>=R.WIN-1?'not at level '+(R.WIN-1):g?`${g} of ${R.SELL} gold`:'no items yet'})</button>`}
 function monTips(cb){const t=[];for(const m of cb.mons){const c=mdef(m);t.push(`<b>${esc(c.n)}</b>: ${esc(c.x||'')} <i>Bad Stuff: ${esc(c.badt||'lose a level')}</i>`)}return t.join('<br>')}
 function abilityBtns(vm,recK){const k=new Set(vm.map(m=>m.act));let h='';const b=m=>`<button class="btn${recK&&mvKey(m)===recK?' rec':''}" data-mv='${esc(JSON.stringify(m))}'>${moveLabel(m)}</button>`;vm.filter(m=>['skip','shoo','charm','bribe'].includes(m.act)).forEach(m=>h+=b(m));
   const pw=['berserk','turn','flight','backstab'].filter(a=>k.has(a));if(pw.length)h+=`<span class="small muted">Class power: tap a card in your hand to ${pw.map(a=>({berserk:'go berserk',turn:'turn undead',flight:'cast flight',backstab:'backstab'})[a]).join(' or ')}.</span>`;return h}
@@ -262,6 +263,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mv],[data-
   if(a==='learnon'){UI.learn=!(UI.learn===true);render();return}
   if(a==='askmenu'){UI.menu={ask:true};render();return}
   if(a==='sellmode'){UI.sell=[];render();return}
+  if(a==='sellwhy'){if(typeof rdTip==='function')rdTip(t,t.dataset.why);return}
   if(a==='sellx'){UI.sell=null;render();return}
   if(a==='sellone'){const me=viewSeat();if(me>=0&&sellable(P(me)).includes(+t.dataset.id)){UI.sell=[+t.dataset.id];UI.menu=null;UI.zoom=null;if(GX.open==='dkCard')GX.close();render()}return}
   if(a==='iam'){UI.lastSeat=UI.pass;UI.pass=null;render();return}
