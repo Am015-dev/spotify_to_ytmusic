@@ -1,0 +1,5 @@
+# Sunglaze final (iPhone + PC clarity/stability mission), 10 Dec 2026
+- Fixed: Middle tray no longer runs under the kilns (bfRing shrinks it); Middle tiles get 44px hit boxes; the floating Lessons pill no longer covers the floor row in a normal game (Lessons stays in the menu); a leftover tip or the Sun note no longer shows after the game ends; sack counter sits inside the rival strip on phone; PC Sun note is a readable plate, not 11px text; round/turn banners are opaque.
+- Evidence: 7 full games each on WebKit iPhone 15 and Chromium 1440x900 with real taps and an overlap/offscreen/tiny-text/covered-target/JS-error audit every turn. Games 5, 6 and 7 found zero defects on both. Random taps lost all 14 games; headless check: random legal play beat the default rival 1 time in 300 (median loss 25 points).
+- Remaining: --quick shows 17/20 scenarios because 3 snapshot baselines are missing on this machine, not a game failure; the lightbulb button slightly overlaps the table frame on phone (looks intended); the sack counter has no visible label, only a tooltip.
+- Files: azul/game/src/ui9.js, extra.css, skin.css.

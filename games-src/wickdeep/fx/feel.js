@@ -98,6 +98,7 @@ var WDFeel = (function () {
     card: function (name, sub) {
       if (!on()) return; css(); var b = document.getElementById('board'); if (!b) return;
       var d = document.createElement('div'); d.className = 'wdcard'; d.textContent = name; if (sub) { var s = document.createElement('small'); s.textContent = sub; d.appendChild(s); }
+      var sb = document.getElementById('sbanner'); if (sb) sb.hidden = true;   // the played card takes the banner's place: never both
       b.appendChild(d); setTimeout(function () { d.remove(); }, 750);
     },
     // victory / defeat banner over the board

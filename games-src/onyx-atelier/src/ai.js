@@ -84,6 +84,7 @@ var OAI = (function () {
   // a hint for the human: the best plan at normal strength
   function hint(G) { return pick(E.clone(G), 'normal'); }
   // the hint in plain words for the side to act; names the exact gems, jewel and board space the move m uses
+  function an(n) { return (/^[AEIOU]/.test(n) ? 'an ' : 'a ') + n; }
   var NAME = { w: 'Diamond', u: 'Sapphire', g: 'Emerald', r: 'Ruby', k: 'Onyx', p: 'Pearl', o: 'Gold' }, TIER = ['Ring', 'Brooch', 'Tiara'];
   var PAT = ['the 2-point patron with Encore', 'the 3-point patron', 'the 2-point patron with Favour', 'the 2-point patron with Pinch'];
   function at(s) { return 'row ' + (Math.floor(s / 5) + 1) + ', column ' + (s % 5 + 1); }
@@ -100,9 +101,9 @@ var OAI = (function () {
     if (m.t === 'refill') return 'Tap Refill: the bag fills the board, your rival gets a Favour.';
     if (m.t === 'fav') return 'Use a Favour on the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ': tap the scroll, then the gem.';
     if (m.t === 'tok') return 'Take the ' + NAME[G.board[m.cell]] + ' at ' + at(m.cell) + ' your power gives.';
-    if (m.t === 'steal') return 'Take a ' + NAME[m.c] + ' from your rival.';
+    if (m.t === 'steal') return 'Take ' + an(NAME[m.c]) + ' from your rival.';
     if (m.t === 'royal') return 'Choose ' + PAT[m.id] + '.';
-    if (m.t === 'disc') return 'You have more than 10: return a ' + NAME[m.c] + '.';
+    if (m.t === 'disc') return 'You have more than 10: return ' + an(NAME[m.c]) + '.';
     if (m.t === 'wild') return 'Join this jewel to your ' + NAME[m.c] + ' jewels.';
     if (m.t === 'pass') return 'Nothing is possible: pass.';
     return 'Make any move.';

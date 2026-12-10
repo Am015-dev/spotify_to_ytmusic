@@ -47,7 +47,7 @@ body.t2 #t2tray .t2d:not(.up) { box-shadow: 0 5px 6px rgba(0, 0, 0, .6), 0 1px 0
 /* battle: the dice box, felt inside a walnut rim */
 body.t2 #t2bt .btray { border: 0 !important; border-radius: 14px !important; background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .07), rgba(0, 0, 0, 0) 70%), var(--lk-grain), var(--lk-felt) !important;
   box-shadow: inset 0 5px 12px rgba(0, 0, 0, .8), inset 0 0 0 2px #1a0d05, 0 0 0 6px #5a361a, 0 0 0 7px #b8862a, 0 16px 22px 6px rgba(0, 0, 0, .6) !important; }
-body.t2 #t2bt .btray.tgt { box-shadow: inset 0 5px 12px rgba(0, 0, 0, .8), inset 0 0 0 2px #1a0d05, 0 0 0 6px #5a361a, 0 0 0 8px #ffd76a, 0 0 22px 8px rgba(255, 215, 106, .45), 0 16px 22px 6px rgba(0, 0, 0, .6) !important; }
+body.t2 #t2bt .btray.tgt { box-shadow: inset 0 5px 12px rgba(0, 0, 0, .8), inset 0 0 0 2px #1a0d05, 0 0 0 6px #5a361a, 0 0 0 7px #e8c060, 0 0 18px 7px rgba(255, 215, 106, .38), 0 16px 22px 6px rgba(0, 0, 0, .6) !important; }
 body.t2 #t2bt .t2p { box-shadow: 0 4px 5px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 0 rgba(0, 0, 0, .25) !important; }
 body.t2 #t2bt .bres { border-top-color: rgba(242, 210, 122, .35) !important; }
 
@@ -65,7 +65,7 @@ body.t2 #t2bt .bres { border-top-color: rgba(242, 210, 122, .35) !important; }
 #t2zoom .card.face.g .cband { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(0, 0, 0, .25)), #7a1618; box-shadow: inset 0 0 0 1px #f2d27a, inset 0 0 0 2.5px #4a0a0c, 0 1px 2px rgba(0, 0, 0, .5); }
 #t2zoom .card.face .ctype { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter-spacing: .12em; color: #f6e2a4; text-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
 #t2zoom .card.face .ct { font-family: 'IM Fell English', Georgia, serif; font-size: 25px; text-align: center; padding: 8px 14px 0; }
-#t2zoom .card.face .cart { margin: 6px 14px 0; border-radius: 999px 999px 4px 4px / 46px 46px 4px 4px; box-shadow: 0 0 0 2px #f4e6c2, 0 0 0 3.5px #a77a2a, inset 0 0 18px rgba(0, 0, 0, .55) !important; filter: sepia(.35) saturate(.85) contrast(1.05); }
+#t2zoom .card.face .cart { align-self: center; width: 200px; height: 120px; margin: 8px auto 2px; border-radius: 3px; box-shadow: 0 0 0 3px #f4e6c2, 0 0 0 4.5px #a77a2a, 0 0 0 5.5px #f4e6c2, 0 0 0 6.5px #6a4a1c, inset 0 0 16px rgba(0, 0, 0, .5) !important; filter: sepia(.3) saturate(.85) contrast(1.05); }   /* card pictures are 200x120: show them at their own size as an inset vignette */
 #t2zoom .card.face .eff { padding: 6px 16px 0; text-align: center; font-size: 16px; }
 #t2zoom .card.face .cb { margin: 6px 11px 11px; border-top: 1px solid rgba(120, 80, 30, .45) !important; background: rgba(120, 80, 30, .08) !important; border-radius: 0 0 6px 6px; }
 #t2zoom .card.face .ini { background: radial-gradient(circle at 35% 30%, #fff1b8, #d4a937 55%, #7a5210) !important; color: #2a1406 !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
@@ -78,3 +78,32 @@ body.t2 .t2card b { background: none !important; }
 body.t2 .t2card.gc { background: linear-gradient(170deg, #2e1210, #1a0807) !important; box-shadow: inset 0 0 0 2px #2a0f0b, inset 0 0 0 3px #b8862a, 0 2px 0 #120504, 0 6px 8px rgba(0, 0, 0, .6) !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2tr em { font-size: 15px !important; } }
 body.t2 #t2bt .btray { margin: 9px; }   /* the walnut rim and glow sit outside the felt: keep them inside the board when T2.place clamps the tray to an edge */
+/* round 2 (fresh-eye review): bone dice set down by hand, misses tipped over, tokens not pills, matte printing, a wax-seal close */
+body.t2 #t2tray .t2d { background: radial-gradient(circle at 30% 25%, #fffaf0, #efe2c4 55%, #d6c39a) !important; border-radius: 13px 11px 12px 10px !important; }
+body.t2 #t2tray .t2dd .t2d:nth-child(4n+1):not(.up) { transform: rotate(-4deg); } body.t2 #t2tray .t2dd .t2d:nth-child(4n+2):not(.up) { transform: rotate(3deg) translateY(2px); }
+body.t2 #t2tray .t2dd .t2d:nth-child(4n+3):not(.up) { transform: rotate(-1.5deg) translateY(-1px); } body.t2 #t2tray .t2dd .t2d:nth-child(4n):not(.up) { transform: rotate(5deg) translateY(1px); }
+body.t2 #t2tray .t2d:not(.up) { box-shadow: 3px 6px 6px rgba(0, 0, 0, .6), 1px 2px 1px rgba(0, 0, 0, .35), inset 0 1px 0 #fff, inset -2px -3px 4px rgba(120, 90, 40, .35) !important; }
+body.t2 #t2tray .t2d svg { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .7)) drop-shadow(0 -1px 0 rgba(0, 0, 0, .25)); }
+body.t2 #t2bt { transform: rotate(-1.2deg); }
+body.t2 #t2bt .t2p.miss { opacity: 1 !important; filter: brightness(.82) saturate(.7); transform: rotate(-24deg) translate(2px, 5px) scale(.9) !important; box-shadow: 3px 4px 3px rgba(0, 0, 0, .55) !important; }
+body.t2 #t2bt .t2p.hit { transform: rotate(3deg); }
+body.t2 #t2bt .bloss { border-radius: 50% / 60% !important; background-image: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .28), rgba(0, 0, 0, .25)) !important; box-shadow: 0 3px 3px rgba(0, 0, 0, .6), inset 0 0 0 1.5px rgba(242, 210, 122, .6) !important; }
+#t2zoom { background: radial-gradient(ellipse at 50% 50%, rgba(10, 5, 2, .15), rgba(10, 5, 2, .45)) !important; }
+#t2zoom .zc { transform: rotate(-2.6deg); }
+#t2zoom .card.face .cband, #t2zoom .card.face.g .cband { background-image: none !important; }
+#t2zoom .zx { background: radial-gradient(circle at 38% 32%, #c8433a, #8e1b1b 55%, #4a0a0c) !important; color: #f6dfa0 !important; border-radius: 47% 53% 50% 48% / 52% 46% 54% 48% !important; box-shadow: 0 3px 5px rgba(0, 0, 0, .6), inset 0 0 0 4px rgba(0, 0, 0, .18), inset 0 2px 2px rgba(255, 200, 180, .35) !important; font-family: 'Cinzel', serif !important; }
+/* round 3: the whole figure layer casts one shadow; corner pieces in grained wood; the lifted card at real card size with a printed title, no header band */
+body.t2 #map #dyn { filter: url(#lkdrop); }
+body.t2 #t2top .t2i { background: radial-gradient(circle at 38% 30%, rgba(255, 220, 160, .22), rgba(0, 0, 0, 0) 55%), var(--lk-wood), radial-gradient(circle at 40% 32%, #6a4422, #2e190a 75%) !important; }
+@media (max-width: 899px) { #t2zoom .zc { width: min(270px, 70vw); max-width: none; } }
+#t2zoom .card.face { aspect-ratio: 63 / 88; min-height: 0; }
+#t2zoom .card.face .cband, #t2zoom .card.face.g .cband { background: none !important; box-shadow: none !important; margin: 12px 14px 0; padding: 0; justify-content: flex-start; }
+#t2zoom .card.face .ctype { color: #7a5214 !important; text-shadow: none !important; font-size: 13px; }
+#t2zoom .card.face.g .ctype { color: #e0b860 !important; }
+#t2zoom .card.face .ct { padding: 2px 14px 0; font-size: 23px; text-align: left; border-bottom: 1px solid rgba(120, 80, 30, .45); margin: 0 14px; padding-left: 0; padding-bottom: 4px; }
+#t2zoom .card.face .cart { width: auto; height: auto; aspect-ratio: 5 / 3; align-self: stretch; margin: 10px 18px 2px; }
+#t2zoom .card.face .eff { flex: 1; }
+/* an empty tray still shows the felt dish (the dice are out in the battle box) */
+body.t2 #t2tray:not(:has(.t2dice))::before { content: ''; display: block; align-self: stretch; box-sizing: border-box; width: calc(100% - 20px); height: 52px; margin: 6px 10px 0; border-radius: 16px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .07), rgba(0, 0, 0, 0) 65%), var(--lk-grain), var(--lk-felt);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, .75), inset 0 0 0 2px #1a0d05, 0 0 0 5px #5a361a, 0 0 0 6px #b8862a, 0 6px 10px 4px rgba(0, 0, 0, .55); }

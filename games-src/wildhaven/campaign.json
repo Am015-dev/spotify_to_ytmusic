@@ -2689,7 +2689,7 @@
    "twist": null,
    "goal": {
     "type": "custom",
-    "text": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
+    "text": "Partner with 3 zoos and welcome 6 animals within 28 rounds",
     "tpl": "Partner with 3 zoos and welcome {n} animals within 28 rounds",
     "tests": [
      {
@@ -2700,7 +2700,7 @@
      {
       "m": "animals",
       "op": ">=",
-      "v": 5
+      "v": 6
      }
     ],
     "lim": 28,
@@ -2714,9 +2714,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Partner with 3 zoos and welcome 5 animals",
-     "want": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
-     "how": "Partner with 3 zoos and welcome 5 animals within 28 rounds",
+     "text": "Partner with 3 zoos and welcome 6 animals",
+     "want": "Partner with 3 zoos and welcome 6 animals within 28 rounds",
+     "how": "Partner with 3 zoos and welcome 6 animals within 28 rounds",
      "test": {
       "m": "won",
       "op": ">=",
@@ -2862,13 +2862,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Reach 34 appeal within 28 rounds",
+    "text": "Reach 32 appeal within 28 rounds",
     "tpl": "Reach {n} appeal within 28 rounds",
     "tests": [
      {
       "m": "appeal",
       "op": ">=",
-      "v": 34
+      "v": 32
      }
     ],
     "lim": 28,
@@ -2882,9 +2882,9 @@
    "hints": false,
    "stars": [
     {
-     "text": "Reach 34 appeal",
-     "want": "Reach 34 appeal within 28 rounds",
-     "how": "Reach 34 appeal within 28 rounds",
+     "text": "Reach 32 appeal",
+     "want": "Reach 32 appeal within 28 rounds",
+     "how": "Reach 32 appeal within 28 rounds",
      "test": {
       "m": "won",
       "op": ">=",

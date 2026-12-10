@@ -202,6 +202,7 @@ function renderDock0() {
       }
       setPrompt(H.n + ': ' + A.n + ' damage ' + (A.n >= f.hp ? 'knocks you out' : '(HP ' + f.hp + ' → ' + (f.hp - A.n) + ')') + ', or lose cards to ignore it', [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : []));
       E.validMoves(G).filter(function (m) { return m.t === 'block'; }).forEach(function (m) { var el = cardEl(m.c); el.addEventListener('click', function () { doMove(m); }); tray.appendChild(el); });
+      itemsCol(f);   // armour can be used as the hit lands
       tray.insertBefore(infoP('Ignore all ' + A.n + ' damage by losing cards for the rest of this scenario: tap 1 card from your hand below, or Lose 2 played. Fewer cards = fewer turns before you tire out.'), tray.firstChild); return;
     }
   }

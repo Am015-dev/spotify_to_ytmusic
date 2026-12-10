@@ -192,7 +192,7 @@
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play');
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     if (!el) { ring.style.display = 'none'; return; }
-    var r = el.getBoundingClientRect(), p = 5;
+    var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? -2 : 5;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
     ring.style.display = 'block'; ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + 2 * p) + 'px'; ring.style.height = (r.height + 2 * p) + 'px';
     ring.classList.toggle('round', el.classList.contains('hot'));
   }
