@@ -312,3 +312,4 @@ html.rd.ph .gxc-head .gxc-htitle b{overflow-wrap:normal!important;word-break:nor
 html.rd.ph .gxc-head .gxc-htitle br{display:none}
 html.rd.ph .gxc-act small{display:none!important}  /* the flavour line did not fit the 38 px banner the map is laid out for */
 html.rd.ph .gxc-act b{position:static!important;transform:none!important;font-size:16px!important;line-height:38px!important}
+html.rd .gxc-lab{font-size:15px!important}html.rd .gxc-node.locked .gxc-lab{opacity:.85!important}html.rd:not(.ph) .gxc-act b{font-size:15px!important}  /* story map: chapter labels readable, locked ones less faded */

@@ -536,3 +536,7 @@ body .gxc {
 #wht .wht-hand .wht-card.wht-sel, #wht .wht-hand .wht-card.wht-lit, #wht .wht-hand .wht-card.wht-pulse { z-index: auto; }
 #wht .wht-hand .wht-card.wht-sel { transform: rotate(var(--r)) translateY(-14px) !important; }
 #wht.wht-ph .wht-hand.wht-many { --cw: 58px; --ch: 82px; }
+/* the board row never gives way: a story card taller than the dock room scrolls inside the dock instead (starter tables on iPhone
+   Safari shrank the board while a story card was open) */
+#wht.wht-ph { grid-template-rows: calc(100% - var(--dockR)) auto auto auto; }
+#wht.wht-ph.wht-evon .wht-dock { max-height: calc(var(--dockR) - 8px - var(--sab, env(safe-area-inset-bottom, 0px))); overflow-y: auto; align-content: flex-start; }
