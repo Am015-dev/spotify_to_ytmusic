@@ -63,6 +63,9 @@
     setup: function () { chapterAct('c09', 6); actNow(); T2.scenZoom(); return wait(300); },
     checks: [{ kind: 'visible', sel: '#t2zoom .scard h3', name: 'chapter title' }, { kind: 'text', sel: '#t2zoom .scard', re: /turn/i, name: 'turn limit' },
       { kind: 'tap', sel: '#t2zoom .zx', name: 'close it', state: function () { return !!document.getElementById('t2zoom'); }, expect: function (b, a) { return b === true && a === false || 'zoom did not close'; } }] });
+  GXS.add({ id: 'gw-own', name: 'Own-hunt goal', ask: 'Does the hunting chapter say only your own hunts (your dice, riders you sent) count?', seed: 6, when: booted,
+    setup: function () { chapterAct('c41', 6); actNow(); T2.scenZoom(); return wait(300); },
+    checks: [{ kind: 'visible', sel: '#t2zoom .scard h3', name: 'chapter title' }, { kind: 'text', sel: '#t2zoom .scard', re: /your own hunts/i, name: 'own-hunt goal' }] });
   GXS.add({ id: 'gw-rival', name: 'Rival seat', ask: 'Is it clear the rival acts (seat token), with nothing to tap?', seed: 5, when: booted,
     setup: function () { chapterAct('c09', 5); var k = 0; while (!G.win && !(G.phase === 'act' && sideToAct(G) === 'G') && k++ < 300) { performMove(G, AI.move(G, 'normal')); G.ev = []; } SIMPLE.pending = null; SIMPLE.cur = null; UI.hold = true; render(); return wait(300); },
     checks: [{ kind: 'fn', name: 'nothing pulses, nothing at the table edge, one sentence: Night Court is acting', fn: function () { var s = document.querySelector('#t2mat .t2say'), say = s ? s.textContent.trim() : ''; return pulses() === 0 && say === 'Night Court is acting' && s.getAttribute('data-side') === 'G' && !shown('#t2tray .t2d, #t2tray .t2done').length || 'pulses ' + pulses() + ' line ' + say; } }, noInd, budgetC] });
