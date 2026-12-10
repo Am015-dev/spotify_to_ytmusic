@@ -213,6 +213,7 @@ var WHJ = (function () {
       row.appendChild(b);
     });
     c.appendChild(row); w.appendChild(c); document.body.appendChild(w);
+    if (window.WHT && WHT.on && WHT.on()) setTimeout(function () { try { WHP.render(); } catch (e) { } }, 0);   // the table puts the card in its dock at once (never a pop-up over the board)
     try { WHSFX.play('ai'); } catch (e) { }
   }
   function fin() {
