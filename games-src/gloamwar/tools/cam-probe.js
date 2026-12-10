@@ -40,7 +40,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
         if (m && (m.a === 'cmove' || m.a === 'chide' || m.t === 'cdone') && G.F) to = to || G.F.loc;
         const text = ents.map(e => e.x || e.t || '').filter(Boolean).join(' | ').slice(0, 160);
         const inShot = !!(window.DIR && ((DIR.cur && DIR.inAct) || DIR.mute)), mapCh = ents.some(e => /^(move|battle|capture|recruit|minion|hero|hit|retreat|company)$/.test(e.k));
-        __cp.ev.push({ inShot, mapCh, shot: window.DIR && DIR.cur ? DIR.cur.id : 0, t: now(), side: s0, me: s0 === UI.side, m: m && (m.a || m.t), turn: G.turn, from, to, wf: where(box(from), v), wt: where(box(to), v), px: (box(to) || box(from) || {}).w || 0, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), text, cap: (document.querySelector('.t2say') || {}).textContent || '' });
+        __cp.ev.push({ inShot, mapCh, shot: window.DIR && DIR.cur ? DIR.cur.id : 0, t: now(), side: s0, me: s0 === UI.side, m: m && (m.a || m.t), turn: G.turn, from, to, wf: where(box(from), v), wt: where(box(to), v), px: (box(to) || box(from) || {}).w || 0, k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), text, cap: (document.querySelector('.t2say') || {}).textContent || '', why: (!inShot && mapCh && s0 !== UI.side) ? 's0=' + s0 + ' ui=' + UI.side + ' now=' + sideToAct(G) + ' m=' + JSON.stringify(m) + ' on=' + (window.DIR && DIR.on()) + ' cur=' + !!(window.DIR && DIR.cur) + ' ' + (new Error().stack || '').split('\n').slice(2, 14).map(x => x.trim().split(' (')[0]).filter(x => x !== 'at apply').join('<') : '' });
       }
       return r;
     };
@@ -68,10 +68,10 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
     if (st.zoom) { await p.evaluate(() => { const z = document.querySelector('#t2zoom .zc.play'); if (z) z.click(); else T2.zoomClose(); }); await p.waitForTimeout(150); continue; }
     if (st.busy) { myReady = 0; } else if (st.pend === 'roll' || st.pend === 'round' || st.pend === 'check' || st.pend === 'hunt') {   // a person taps the tray / the battle dice after reading
       if (!myReady) myReady = Date.now();
-      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { const P = SIMPLE.pending; if (P === 'hunt') { const m = validMoves(G).filter(x => x.t === 'hunt')[0] || AI.move(G, 'hard'); SIMPLE.pending = null; apply(m, false); } else SIMPLE.act(P === 'roll' ? 'roll' : P === 'check' ? 'next' : 'cont'); } catch (e) { } }); }
+      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { const P = SIMPLE.pending; SIMPLE.act(P === 'roll' ? 'roll' : P === 'check' ? 'next' : 'cont'); } catch (e) { } }); }
     } else if (st.mine) {
       if (!myReady) myReady = Date.now();
-      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { const m = AI.move(G, 'hard'); if (m) { T2.sel = -1; T2.from = null; SIMPLE.cur = null; apply(m, false); } } catch (e) { console.error(e); } }); }
+      if (Date.now() - myReady > READMS) { myReady = 0; await p.evaluate(() => { try { if (!T2.myTurn() || SIMPLE.pending || (window.DIR && DIR.busy())) return; const m = AI.move(G, 'hard'); if (m) { T2.sel = -1; T2.from = null; SIMPLE.cur = null; apply(m, false); } } catch (e) { console.error(e); } }); }
     } else myReady = 0;
     await p.waitForTimeout(Math.max(10, 150 - 40));
   }
@@ -98,8 +98,8 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
   const decs = D.filter(e => e.ev === 'decide' && e.t1 != null), decMoved = decs.filter(e => !e.user && (e.at && e.at1 ? (Math.abs(e.at.x - e.at1.x) > 10 || Math.abs(e.at.y - e.at1.y) > 10 || Math.abs(e.at.s - e.at1.s) > 4) : (Math.abs(e.k - e.k1) > .002 || Math.abs(e.tx - e.tx1) > 2 || Math.abs(e.ty - e.ty1) > 2)));
   const capWords = shots.filter(e => !e.cap || e.words < 1 || e.words > 10);
   const st = D.filter(e => e.ev === 'stretch' && e.t1 != null), perSt = {}; shots.forEach(e => { if (e.side !== UIme) perSt[e.stretch] = (perSt[e.stretch] || 0) + 1; });
-  res0 = { shots: shots.length, a_offFrame: aBad.length, a_bad: aBad.slice(0, 3).map(e => e.cap + ' ' + e.inView.join('/')), b_overlap: overlap.length, b_rivalMapMovesOutsideShots: rivalOutside.length, b_ex: rivalOutside.slice(0, 2).map(e => e.text.slice(0, 60)),
-    c_decisions: decs.length, c_camMovedInDecision: decMoved.length, c_why: D.filter(e => e.ev === 'camInDecide').slice(0, 3).map(e => e.why), d_badCaption: capWords.length, d_captionNotShown: (data.capBad || []).length, d_ex: (data.capBad || []).slice(0, 2),
+  res0 = { shots: shots.length, a_offFrame: aBad.length, a_bad: aBad.slice(0, 3).map(e => e.cap + ' ' + e.inView.join('/')), b_overlap: overlap.length, b_rivalMapMovesOutsideShots: rivalOutside.length, b_ex: rivalOutside.slice(0, 2).map(e => e.text.slice(0, 60) + ' [' + e.why + ']'),
+    c_decisions: decs.length, c_camMovedInDecision: decMoved.length, c_why: D.filter(e => e.ev === 'camInDecide').slice(0, 3).map(e => e.why), c_ex: decMoved.slice(0, 3).map(e => ({ at: e.at, at1: e.at1, k: [e.k, e.k1], tx: [e.tx, e.tx1], ty: [e.ty, e.ty1], dur: e.t1 - e.t })), d_badCaption: capWords.length, d_captionNotShown: (data.capBad || []).length, d_ex: (data.capBad || []).slice(0, 2),
     e_stretches: st.length, e_avgMs: st.length ? Math.round(st.reduce((a, x) => a + (x.t1 - x.t), 0) / st.length) : 0, e_maxMs: Math.max(0, ...st.map(x => x.t1 - x.t)), e_maxShots: Math.max(0, ...Object.values(perSt)) };
   const res = { ...res0, which, size: W + 'x' + H, ms: fr.length ? fr[fr.length - 1].t : 0, events: ev.length, rivalEvents: rival.length, myEvents: mine.length,
     rivalOffScreen: offR, rivalInC70: c70R, rivalStretches: stretches.length, rivalAvgMs: stretches.length ? Math.round(stretches.reduce((a, x) => a + x, 0) / stretches.length) : 0, rivalMaxMs: Math.max(0, ...stretches),

@@ -46,6 +46,7 @@ function claimNote(f){if(!G||UI.sim||G.over||f.p==null||f.x==null)return;const t
   UI.cflash={i:t.i,until:Date.now()+800};
   let el=document.getElementById('cnote');if(!el){el=document.createElement('div');el.id='cnote';el.setAttribute('role','status');el.setAttribute('data-help','');document.body.appendChild(el)}
   let seen=0;try{seen=localStorage.getItem('soq_legend')}catch(e){}if(!seen){try{localStorage.setItem('soq_legend','1')}catch(e){}line+='\nRing = owner · palm +3 · palace +5'}   // the first time, the legend rides on the same note: one place, never over the tray
+  if(seen){setTimeout(()=>{try{renderGrid()}catch(e){}},0);return}   // say it once: after the first (legend) note the status line + tile flash tell each claim
   el.style.setProperty('--pc',PCOL[p.i]);el.textContent=line;el.classList.toggle('two',!seen);cnotePlace(el);
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(UI.cnT);UI.cnT=setTimeout(()=>el.classList.remove('on'),seen?2600:4200);
   setTimeout(()=>{try{renderGrid()}catch(e){}},0)}
