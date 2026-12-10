@@ -173,6 +173,7 @@
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
   var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
+  var nxCam = '';
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
@@ -180,9 +181,11 @@
     var fanEl = n.el && n.el.closest && n.el.closest('.fan');
     if (fanEl) { var fr = fanEl.getBoundingClientRect(), cr = n.el.getBoundingClientRect(), cx = (cr.left + cr.right) / 2, side = cx < Math.max(fr.left, 0) ? 'l' : cx > Math.min(fr.right, innerWidth) ? 'r' : null;
       if (side) { var arr = q('#tray .harr.' + side) || (side === 'r' ? q('#tray .swipe:not([hidden])') : null); if (arr && arr.getClientRects().length && getComputedStyle(arr).display !== 'none' && getComputedStyle(arr).visibility !== 'hidden') n = { el: arr, say: 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': tap the arrow.' }; else n.say = 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': swipe the hand to find it.'; } }
+    var trEl = !fanEl && n.el && n.el.closest && n.el.closest('#tray'); if (trEl && trEl.scrollWidth > trEl.clientWidth + 2) { var tR = trEl.getBoundingClientRect(), eR = n.el.getBoundingClientRect(), tl = Math.max(tR.left, 0), tr2 = Math.min(tR.right, innerWidth); if (eR.left < tl - 2 || eR.right > tr2 + 2) trEl.scrollLeft += eR.left < tl ? eR.left - tl - 8 : eR.right - tr2 + 8; }   // tray rows that scroll (not the fan): bring the lit card fully on screen
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }
-    if (el) { var kr = el.getBoundingClientRect(), kt = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2); kt = kt && kt.closest && kt.closest('.kwtip'); if (kt) kt.style.top = (kr.top > innerHeight / 2 ? 64 : Math.round(innerHeight * 0.6)) + 'px'; }   // a keyword tip never sits on the highlighted control   // never ring something hidden under a window
+    if (el) { var kr = el.getBoundingClientRect(), kt = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2); kt = kt && kt.closest && kt.closest('.kwtip'); if (kt) kt.style.top = (kr.top > innerHeight / 2 ? 64 : Math.round(innerHeight * 0.6)) + 'px'; }   // a keyword tip never sits on the highlighted control
+    if (el && el.dataset && el.dataset.k && el.classList.contains('hot')) { var hr = el.getBoundingClientRect(), ht = document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2); if (ht && ht !== el && !el.contains(ht) && !(ht.closest && ht.closest('.kwtip')) && nxCam !== el.dataset.k + ':' + CAM.z) { nxCam = el.dataset.k + ':' + CAM.z; var hw = hexWorld(el.dataset.k); CAM.x = hw.x; CAM.y = hw.y; clampCam(); draw(); } }   // a lit hex under a button (zoom, menu): bring it to the middle   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play');
