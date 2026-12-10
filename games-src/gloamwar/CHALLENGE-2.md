@@ -341,3 +341,76 @@ No data changes; more samples on chapters that missed by one game:
 - c25 and c31 stay as they were: their Relic is already on the Furnace Road (no region to catch on), c25 never gains corruption with the
   cautious bearer (0-1/30 for both bots), c31 kill 1 lets random win 5/30.
 - **About 44/60 on target** (42 + c13 + c41).
+
+## Round 20 (10 Dec): fresh 30-game table, 46/60 strict (49 with pooled evidence)
+Changes since round 19: c22 garrisons 2+2 and limit 6; c28 original garrison, limit 2; the rival bearer avoids big hunts in every Night Court
+chapter (random no longer wins c35 by corruption 12); limits c10 7, c15 10, c16 14, c27 11, c33 11, c37 16, c41 9, c44 9.
+Fresh table (seeds 0-29): **46/60 on target, random 37/1800 = 2.1%.** With the extra runs on other seeds, c27 (34/60, random 2/60),
+c28 (60/90, random 3/90) and c41 (28/60, random 3/60) also meet the targets: **49/60**.
+Still off: c02 c55 (starter / Night Court holds the bot cannot defend), c04 c51 (random takes the town), c08 c45 c54 (random 6-10/90;
+c54: the rival walks its whole garrison out of Skotia on turn 1), c11 (bot 30%), c20 (at limit 3: bot 47%, random 6.7%), c25 c31
+(Relic already on the Furnace Road). Tried and not kept: a goal-value term that makes the rival keep a garrison in goal towns (c23 fell
+to 0/30), lighter safe-walk weight (c11 unchanged), c11 walk 5-6 at limits 11-14 (bot 23-37%).
+
+| chapter | act | goal | limit | random | competent | result |
+|---|---|---|---|---|---|---|
+| c01 | 1 | walk | 10 | 0/30 | 17/30 | on target |
+| c02 | 1 | hold | 6 | 0/30 | 0/30 | off |
+| c03 | 1 | take | 4 | 0/30 | 21/30 | on target |
+| c04 | 1 | take | 16 | 8/30 | 16/30 | off |
+| c05 | 1 | war | 9 | 1/30 | 13/30 | on target |
+| c06 | 1 | hold+paths | 14 | 0/30 | 16/30 | on target |
+| c07 | 1 | take | 10 | 0/30 | 13/30 | on target |
+| c08 | 1 | war+paths | 6 | 1/30 | 11/30 | off |
+| c09 | 1 | hold+paths | 12 | 1/30 | 17/30 | on target |
+| c10 | 1 | take | 7 | 0/30 | 14/30 | on target |
+| c11 | 1 | safe | 11 | 0/30 | 7/30 | off |
+| c12 | 1 | walk | 8 | 0/30 | 14/30 | on target |
+| c13 | 1 | catch | 8 | 0/30 | 19/30 | on target |
+| c14 | 1 | take+paths | 8 | 1/30 | 17/30 | on target |
+| c15 | 1 | hold+paths | 10 | 0/30 | 17/30 | on target |
+| c49 | 1 | hold+paths | 18 | 0/30 | 14/30 | on target |
+| c50 | 1 | hold+paths | 16 | 0/30 | 16/30 | on target |
+| c51 | 1 | take | 8 | 6/30 | 2/30 | off |
+| c52 | 1 | hold+paths | 14 | 0/30 | 15/30 | on target |
+| c16 | 1 | take+paths | 14 | 0/30 | 20/30 | on target |
+| c17 | 2 | hold+paths | 18 | 0/30 | 21/30 | on target |
+| c18 | 2 | take+paths | 12 | 1/30 | 20/30 | on target |
+| c19 | 2 | hold | 9 | 0/30 | 19/30 | on target |
+| c20 | 2 | war | 2 | 1/30 | 8/30 | off |
+| c21 | 2 | hold+paths | 15 | 0/30 | 13/30 | on target |
+| c22 | 2 | take | 6 | 1/30 | 17/30 | on target |
+| c23 | 2 | take+paths | 5 | 0/30 | 12/30 | on target |
+| c24 | 2 | road | 6 | 1/30 | 16/30 | on target |
+| c25 | 2 | taint | 2 | 0/30 | 0/30 | off |
+| c26 | 2 | hold+paths | 16 | 0/30 | 12/30 | on target |
+| c27 | 2 | hold+paths | 11 | 2/30 | 16/30 | off |
+| c28 | 2 | take | 2 | 2/30 | 19/30 | off |
+| c29 | 2 | safe+paths | 7 | 1/30 | 18/30 | on target |
+| c30 | 2 | hold+paths | 16 | 1/30 | 19/30 | on target |
+| c31 | 2 | kill | 8 | 0/30 | 0/30 | off |
+| c53 | 2 | hold+paths | 15 | 0/30 | 20/30 | on target |
+| c54 | 2 | take+paths | 7 | 2/30 | 15/30 | off |
+| c55 | 2 | hold | 15 | 0/30 | 1/30 | off |
+| c56 | 2 | hold+paths | 12 | 0/30 | 14/30 | on target |
+| c32 | 2 | take+paths | 12 | 0/30 | 18/30 | on target |
+| c33 | 3 | hold+paths | 11 | 0/30 | 19/30 | on target |
+| c34 | 3 | clear | 13 | 0/30 | 13/30 | on target |
+| c35 | 3 | take | 14 | 0/30 | 13/30 | on target |
+| c36 | 3 | take+paths | 13 | 1/30 | 15/30 | on target |
+| c37 | 3 | hold+paths | 16 | 0/30 | 12/30 | on target |
+| c38 | 3 | vp | 8 | 0/30 | 20/30 | on target |
+| c39 | 3 | take+paths | 9 | 0/30 | 18/30 | on target |
+| c40 | 3 | road+paths | 6 | 0/30 | 15/30 | on target |
+| c41 | 3 | catch | 9 | 2/30 | 11/30 | off |
+| c42 | 3 | take+paths | 12 | 1/30 | 19/30 | on target |
+| c43 | 3 | safe+paths | 7 | 0/30 | 15/30 | on target |
+| c44 | 3 | hold | 9 | 0/30 | 14/30 | on target |
+| c45 | 3 | clear+paths | 10 | 2/30 | 13/30 | off |
+| c46 | 3 | road+paths | 12 | 0/30 | 21/30 | on target |
+| c47 | 3 | road+paths | 12 | 0/30 | 16/30 | on target |
+| c57 | 3 | take+paths | 11 | 0/30 | 13/30 | on target |
+| c58 | 3 | take+paths | 11 | 1/30 | 19/30 | on target |
+| c59 | 3 | hold | 11 | 0/30 | 13/30 | on target |
+| c60 | 3 | hold+paths | 13 | 0/30 | 12/30 | on target |
+| c48 | 3 | road+paths | 6 | 0/30 | 12/30 | on target |
