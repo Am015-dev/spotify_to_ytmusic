@@ -12122,12 +12122,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 5,
+    "lim": 4,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
+    "text": "Win one way by the end of turn 4: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Win 2 points of enemy cities and strongholds); raise the nations (Bring Golden City, then Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 8 envoy steps of your own).",
     "k": "safe",
     "n": 11
    },
