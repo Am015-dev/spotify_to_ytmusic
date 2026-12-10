@@ -26,7 +26,8 @@ logic-test run before each push.
   and story-map nodes keep one size before and after the painted frames load.
 
 ## Results
-- Dead-element sweep, current build: PC board 0 dead of 64, PC fight 0 of 78; WebKit board 0 of 56, fight 0 of 61, loot 0 of 59.
+- Dead-element sweep, current build: PC board 0 dead of 64, fight 0 of 78, loot 0 of 80, helper fight 0 of 79; WebKit board 0 of 56,
+  fight 0 of 61, loot 0 of 59.
 - Random run (PC) played to the end: a computer player won on turn 47, the human at level 1 (random taps lose).
 - Losing runs (PC) played to the end twice: a computer player won on turn 24 and on turn 25, the human stayed at level 1.
 - Discard by tapping on WebKit: tap a card, tap the glowing pile, hand goes 9 -> 8 (was stuck before the fix).
@@ -35,8 +36,11 @@ logic-test run before each push.
 ## Remaining (worst first)
 - WebKit runs kept stopping on an empty card panel (no title, no close button) over the hand. Traced to the test harness:
   its speed-up gives every element a 1 ms transition, and WebKit then leaves random parts of an opening panel hidden (a
-  different element each time, even inside visible parents). At normal speed the panel shows its card and closes fine. The
-  driver now runs WebKit without the speed-up; next round must redo the 3 WebKit runs that way (slower, real timing).
+  different element each time, even inside visible parents). At real speed (3 WebKit runs, 10:03) it never happened.
+- Real-speed WebKit runs (random 529 taps, sensible, losing) now all reach the end-of-turn discard and loop there: the driver
+  keeps picking a card, opening its panel and closing it again instead of tapping the glowing pile or the panel's own
+  "Discard" button. By hand on WebKit both ways discard (hand 9 -> 8). Next: teach the driver to use the panel's action
+  button, then a WebKit game can run to the end.
 - Losing runs on PC end correctly (computer wins, turn 24-25). Random and sensible runs on both engines still end on the
   time limit or on driver loops (they keep re-opening card zooms), so "random taps lose" and a full WebKit game are not yet
   proven by a finished run.
