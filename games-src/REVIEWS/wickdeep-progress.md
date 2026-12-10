@@ -19,6 +19,13 @@ Fixed:
 - random taps on WebKit (`--random`): 3000 taps on scenario 2 never finished it (no win); the dead taps it logged were window tabs and a
   goal pick that the script could not see change (tabs verified working in WebKit) plus the short-rest card (fixed above).
 
+## 10 Dec 2026 (later)
+- WebKit, following the highlight from a saved campaign: scenario 4 WON, scenario 5 WON (win paths seen), scenario 6 lost 2x; 0 stuck/dead/errors.
+- Found why highlight-followers lost more than the bot: the glowing hand card was often scrolled out of the hand, so the player tapped
+  something else. Now the highlight points at the arrow that brings it back (PC/tablet), or the banner says which way to swipe (phone);
+  the hand never scrolls by itself after a pick.
+- Proof the hints are as strong as the bot (Chromium, same page): clicking only the highlight wins scenario 1 5/8, the bot 5/8; scenario 4 6/6.
+
 ## 8-9 Dec 2026
 - Rules fidelity audit: RULES-TRUTH.md (329 rules, independent), RULES-DIFF.md (baseline basic 78%, overall 70%), truth-test.js now
   basic 195/195, overall 312/320; see games-src/wickdeep/FIDELITY.md.
@@ -28,8 +35,6 @@ Fixed:
   action row fits.
 
 ## Remaining
-- Players who follow the highlight lose scenarios 3-5 more often than the gauntlet bot suggests (bot 35-85%); scenario 4 (boss) is the
-  hardest at 35%. Check whether the hints play weaker than the bot, or ease 4 for a first campaign.
-- Win path of scenarios 4 and 5 not yet seen on WebKit.
+- Scenario 2 lose path on WebKit (running now); all other scenarios 1-5 have been both won and lost on WebKit.
 - Random taps: WebKit random run did not win scenario 2 in 3000 taps; engine fuzz random bot 3.2%.
 - Teaching: casual testers follow the taps but do not understand initiative numbers, modifier cards and card loss (teaching ladder not built).
