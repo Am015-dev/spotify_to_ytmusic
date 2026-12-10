@@ -226,7 +226,7 @@ html.bf-wide #bf .rv-pen{font-size:15px}
 #bf .bf-c em.soon{opacity:.8;font-size:max(12px,calc(var(--cs)*.36))!important}
 #bf .bf-c em.soon.on{opacity:1;color:#145c28}
 #bf .bf-lvup{text-align:center;font:800 15px var(--ff);color:#7a4a10;margin:6px 0 2px}
-html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 50px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
+html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 61px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
 #bf .bf-chip .rv-bd.rv-mini{padding:1px;gap:1px;border-radius:3px;margin:0 2px;flex:none;box-shadow:none}#bf .bf-chip .rv-mini .rv-row{gap:2px}
 #bf .rv-rk .rv-c{background:#c9ad7c}#bf .rv-rk .rv-c.no{background:none;box-shadow:none}
 #bf .rv-row.could{box-shadow:0 0 0 2px rgba(232,162,0,.85)}
