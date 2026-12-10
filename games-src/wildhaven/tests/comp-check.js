@@ -140,7 +140,7 @@ const CONTAIN = () => {
     if (ONLY.includes('size')) { const S = await pg.evaluate(`(${SIZE})()`); if (S.share != null) minShare = Math.min(minShare, S.share); if (S.cell) minCell = Math.min(minCell, S.cell); }
   }
   if (ONLY.includes('contain')) console.log(`containment: ${nFrames} frames, ${nAnim} animal samples`);
-  if (ONLY.includes('size')) { console.log(`board share min ${(minShare * 100).toFixed(0)}%, smallest cell ${minCell.toFixed(1)}px`); const gate = pc || H >= 800;   // a 375x667 phone cannot hold the whole 7x9 plan at 44 px cells next to a usable dock: measured and reported, not gated
+  if (ONLY.includes('size')) { console.log(`board share min ${(minShare * 100).toFixed(0)}%, smallest cell ${minCell.toFixed(1)}px`); const gate = !WK && (pc || H >= 800);   // WebKit runs the iPhone 15 Safari view (393x659): reported   // a 375x667 phone cannot hold the whole 7x9 plan at 44 px cells next to a usable dock: measured and reported, not gated
     if (!gate) console.log('  (small phone: size reported, not gated)'); else { if (minShare < 0.6) bad(`board ${(minShare * 100).toFixed(0)}% of the screen (< 60%)`); if (!pc && minCell < 44) bad(`cell ${minCell.toFixed(1)}px (< 44)`); } }
   if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
   console.log(fails ? `COMP-CHECK FAIL (${fails})` : 'COMP-CHECK PASS');
