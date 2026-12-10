@@ -4,7 +4,7 @@
 //   contain : every visible animal token lies inside its cell's box (0.75 px tolerance)
 //   shake   : an animal's centre, measured from its cell's centre, never jumps > 1 px between two frames, and while it sits in its
 //             cell its centre never wanders more than 1.5 px in total (the 0.6 s settle after it appears is excluded)
-//   overlap : no two animal tokens on one plan overlap; a walker (new animal walking in from the gate) stays inside its plan's box
+//   overlap : no two (round) animal tokens on one plan overlap; a walker (new animal walking in from the gate) stays inside the box of the plan it walks into
 //   groups  : most finite animations running at once (reported; "one thing at a time")
 //   PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk node tests/video-check.js --webkit [--runs 3] [--out dir]     (iPhone 15 profile)
 //   node tests/video-check.js --pc [--runs 3] [--out dir]                                            (Chromium 1366x768)
@@ -50,19 +50,19 @@ const SAMPLER = () => {
             if ((wx > 1.5 || wy > 1.5) && !s.flag) { s.flag = 1; note('wander', `${key} wandered ${r1(wx)} x ${r1(wy)} px inside its cell`); }
           } else { s.mnx = s.mxx = ox; s.mny = s.mxy = oy; }
         }
-        boxes.push([key, A]);
+        const ring = an.querySelector('.wh-abody circle'); boxes.push([key, ring ? ring.getBoundingClientRect() : A]);   // the medallion itself (the box also holds its ground shadow)
       });
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-        const P = boxes[i][1], Q = boxes[j][1], w = Math.min(P.right, Q.right) - Math.max(P.left, Q.left), h = Math.min(P.bottom, Q.bottom) - Math.max(P.top, Q.top);
-        if (w > .5 && h > .5) note('overlap', `${boxes[i][0]} and ${boxes[j][0]} overlap ${r1(w)} x ${r1(h)} px`);
+        // animal tokens are round medallions: two overlap when their circles do (the corners of their boxes may touch across hex rows)
+        const P = boxes[i][1], Q = boxes[j][1], d = Math.hypot((P.left + P.right - Q.left - Q.right) / 2, (P.top + P.bottom - Q.top - Q.bottom) / 2), o = (P.width + Q.width) / 4 + (P.height + Q.height) / 4 - d;
+        if (o > .5) note('overlap', `${boxes[i][0]} and ${boxes[j][0]} overlap by ${r1(o)} px`);
       }
     });
     Object.keys(V.seen).forEach(k => { if (!live[k]) delete V.seen[k]; });   // a token that left (re-render, moved) starts fresh
-    document.querySelectorAll('.wht-walker').forEach(w => {
-      const W = w.getBoundingClientRect(), box = document.querySelector('#wht .wht-board .wht-mapbox, #wht .wht-mapbox');
-      const hosts = [...document.querySelectorAll('#wht .wht-mapbox')].map(e => e.getBoundingClientRect()).filter(r => r.width > 10);
-      const inside = hosts.some(H => W.left >= H.left - 1 && W.right <= H.right + 1 && W.top >= H.top - 1 && W.bottom <= H.bottom + 1);
-      if (!inside && W.width > 1) note('walkOut', `walker ${w.getAttribute('data-walk')} at ${r1(W.left)},${r1(W.top)},${r1(W.right)},${r1(W.bottom)} outside every plan`);
+    document.querySelectorAll('.wht-walker').forEach(w => {   // the walker stays on the plan it walks into (that plan's svg box)
+      const W = w.getBoundingClientRect(), id = w.getAttribute('data-walk'), tk = document.querySelector('#wht .wht-center .wh-animal[data-an="' + id + '"]'), svg = tk && tk.ownerSVGElement;
+      if (!svg || W.width < 1) return; const H = svg.getBoundingClientRect();
+      if (!(W.left >= H.left - 1 && W.right <= H.right + 1 && W.top >= H.top - 1 && W.bottom <= H.bottom + 1)) note('walkOut', `walker ${id} at ${r1(W.left)},${r1(W.top)},${r1(W.right)},${r1(W.bottom)} outside its plan ${r1(H.left)},${r1(H.top)},${r1(H.right)},${r1(H.bottom)}`);
     });
     if (V.frames % 3 === 0) {   // moving groups: a row of siblings sliding together is ONE group; glows/fades are not motion
       const g = new Set(), mv = new Set();
