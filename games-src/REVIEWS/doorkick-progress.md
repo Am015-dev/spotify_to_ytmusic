@@ -24,12 +24,21 @@ logic-test run before each push.
 
 ## Results
 - Dead-element sweep, current build: PC board 0 dead of 64, PC fight 0 of 78.
-- Losing run (PC) played to the end: a computer player won on turn 24, the human stayed at level 1 (losing play loses).
+- Losing runs (PC) played to the end twice: a computer player won on turn 24 and on turn 25, the human stayed at level 1.
+- Discard by tapping on WebKit: tap a card, tap the glowing pile, hand goes 9 -> 8 (was stuck before the fix).
 - Scenarios 63/63, readable-test all pass, logic-test 201/201.
 
-## Remaining
-- No full game yet confirmed on WebKit from start to finish by the driver (runs end on the time limit, not stuck).
-- Text under 11.5px is seen for a moment in live games (card names at 6-8px), likely cards flying in the deal animation; not
-  seen in any still state. To pin down.
+## Remaining (worst first)
+- Seen once on WebKit (sensible run, 10 Dec 09:10): the card panel stood open over the bottom half with an EMPTY title bar
+  and no close button (zoom of a face-up treasure discard), and the driver found nothing else to tap for 135 taps. Opening
+  and closing the discard zoom by hand works; not reproduced on demand yet. Next: catch the state (GX.open, classes) when it
+  happens and make any open card panel always carry its close button.
+- Losing runs on PC end correctly (computer wins, turn 24-25). Random and sensible runs on both engines still end on the
+  time limit or on driver loops (they keep re-opening card zooms), so "random taps lose" and a full WebKit game are not yet
+  proven by a finished run.
+- Many "dead" taps on a panel's close button in the sped-up runs are taps landing while the panel slides shut (timers run 8x);
+  the panel itself closes fine by hand on both engines.
+- Text under 11.5px for half a second in live games: the copy of a played card that flies from the hand to the table
+  (gfx.js ghost) is drawn outside the hand at the default card size. Never seen in a still state; cosmetic.
 - Rare on PC: the card-zoom panel's close button reported as doing nothing once in a long random run; not reproduced since.
 - "You found: ... / It went into your hand" stays in the middle through the end-of-turn discard (informative, blocks nothing).
