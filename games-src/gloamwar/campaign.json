@@ -451,13 +451,13 @@
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Pontika and Dendropolis and keep 1 soldier in each until the end of turn 6.",
+    "text": "Hold Pontika and Dendropolis and keep 3 soldiers in each until the end of turn 6.",
     "k": "hold",
     "rids": [
      "ferrystone",
      "oakthrone"
     ],
-    "gar": 1
+    "gar": 3
    },
    "twist": null,
    "hints": true,
@@ -505,6 +505,14 @@
      4,
      0,
      1
+    ],
+    [
+     "put",
+     "ferrystone",
+     "hl",
+     3,
+     1,
+     0
     ]
    ],
    "ifs": [],
