@@ -48,6 +48,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - Phone, two monsters with boost cards (e.g. +10 each): the second monster dropped below the table, hiding its text and boost chip. Boosted pairs now use the compact side-by-side row; both chips sit on the felt. Deck name tags hide when the row covers them.
 
+- Fight score line now names the helper ("YOU + MORWEN") instead of a bare "+1"; fits on iPhone even with a long name.
+
 ## Results
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
