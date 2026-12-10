@@ -48,13 +48,13 @@ const MEASURE = function (T) {
   const say = document.querySelector('#prompt .say,#prompt p'); if (say && vis(say)) { const s = say.textContent.trim(); if ((s.match(/[.!?](\s|$)/g) || []).length > 1) fails.push('status line is more than one sentence: ' + s); }
   return { fails, info };
 };
-// pick a playable hand card: it must grow to T.lift wide and stay off the centre card
+// pick a playable hand card: it must grow to T.lift wide and stay off the centre card (phone: the grown copy .rd-lift floats above the board)
 const LIFT = async (p, T) => {
   const ids = await p.evaluate(() => [...document.querySelectorAll('.mine .hand>.card')].map(e => +e.dataset.card).filter(id => bfMoves(viewSeat(), id).length));
   for (const id of ids) {
     const h = await p.$(`.mine .hand>.card[data-card="${id}"]`); if (!h) continue;
     await h.click({ force: true }).catch(() => { }); await p.waitForTimeout(350);
-    const r = await p.evaluate(() => { const e = document.querySelector('.mine .hand>.card.bf-picked'); if (!e) return null; const r = e.getBoundingClientRect();
+    const r = await p.evaluate(() => { const e = document.querySelector('.rd-lift') || document.querySelector('.mine .hand>.card.bf-picked'); if (!e) return null; const r = e.getBoundingClientRect();
       const hit = [...document.querySelectorAll('.arena .card.stg')].some(s => { const q = s.getBoundingClientRect(); return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top; });
       return { w: r.width, hit, off: r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 }; });
     if (r) { await p.evaluate(() => { BF.pick = null; bfMark(); }); return r.w < T.lift ? [`picked card ${Math.round(r.w)}px < ${T.lift}`] : r.hit ? ['picked card covers the centre card'] : r.off ? ['picked card off screen'] : []; }
