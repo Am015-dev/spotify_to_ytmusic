@@ -127,6 +127,8 @@
       case 'push': { var pk = A.hexes.filter(function (k) { return G.hex[k].t === 'trap' || G.hex[k].t === 'haz'; })[0]; return { t: 'hex', k: pk || A.hexes[0] }; }
       case 'stunned': return { t: 'ok' };
       case 'block': {
+        var arm = mv.filter(function (m) { return m.t === 'item' && D.ITEM_BY[f.items[m.i].id].use === 'spent'; })[0];
+        if (arm && A.n >= 2) return arm;   // spent armour comes back on a long rest: use it on a real hit
         var left = f.hand.length + f.disc.length;
         if (left <= 2 || (A.n < f.hp && !(A.n >= 5 && left >= 8))) return { t: 'take' };
         var b2s = mv.filter(function (m) { return m.t === 'block2'; }), val = function (c) { var C = D.CARD[c]; return halfValue(G, f, C.top, 1) + halfValue(G, f, C.bot, 0); };
