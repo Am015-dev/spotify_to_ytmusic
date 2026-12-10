@@ -128,6 +128,7 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
+html body .gx-bar .gxst-q,html body .gxst-q.gxst-qfix{display:none!important}   /* UI-BAR 4: at most 5 bar buttons on every size; Lessons stays in Menu > Learn to play and on the start screen */
 @media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}html body #bd #line{min-height:44px;box-sizing:border-box}}   /* the 44 px Skip sits inside the line, not over the track below */
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
