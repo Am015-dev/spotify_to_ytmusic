@@ -89,6 +89,14 @@ DIR.home = function (instant, why) {
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
 DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
+DIR.nudge = function () {   // your tap lit a place at the edge or off the view: slide (same zoom) just enough to bring it into the central 70%, once per lit place
+  var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : null; if (!rid || !REG[rid] || !DIR.dec || DIR.moving || DIR.userPanned || !T2.myTurn()) return;
+  var key = G.log.length + ':' + T2.sel + ':' + rid; if (DIR.nudged === key) return; DIR.nudged = key;
+  var V = DIR.view(), p = DIR.ctr(rid); if (!V || !p || DIR.where(rid, V) === 'c70') return;
+  var mx = V.w * .15 + p.s / 2, my = V.h * .15 + p.s / 2, cl = function (v, lo, hi) { return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)); };
+  var dx = cl(p.x, V.l + mx, V.r - mx) - p.x, dy = cl(p.y, V.t + my, V.b - my) - p.y; if (Math.abs(dx) + Math.abs(dy) < 4) return;
+  DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: MV.tx + dx, ty: MV.ty + dy }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
+};
 DIR.closeDecide = function () { if (DIR.dec) { var a = DIR.dec.at, p = a && DIR.ctr(a.rid); DIR.dec.at1 = p ? { x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; DIR.dec.t1 = DIR.vt(); DIR.dec.k1 = MV.k; DIR.dec.tx1 = Math.round(MV.tx); DIR.dec.ty1 = Math.round(MV.ty); DIR.dec.user = !!DIR.userPanned; DIR.dec = null; } DIR.userPanned = false; };
 // ---------------------------------------------------------------- reading a move before it happens (the engine on a copy: same dice, same result)
 DIR.names = null;
@@ -318,7 +326,7 @@ step = function () {
   var _rp = T2.replay; T2.replay = function () { if (DIR.on() && DIR.replay()) return; return _rp.apply(this, arguments); };
   var _bt = T2.battle; T2.battle = function () { var r = _bt.apply(this, arguments); var e = document.getElementById('t2bt'); if (e && e.className && DIR.cur && DIR.cur.battle2 && DIR.bstage) e.classList.add('dirb', 'b' + DIR.bstage); else if (e) e.classList.remove('dirb', 'b1', 'b2', 'b3', 'b4'); return r; };
   if (window.SIMPLE && SIMPLE.roundNow) { var _rn = SIMPLE.roundNow; SIMPLE.roundNow = function () { if (DIR.bprev) return DIR.bprev; return _rn.apply(this, arguments); }; }
-  var _paint = T2.paint; T2.paint = function () { var r = _paint.apply(this, arguments); DIR.catcher(); if (DIR.cap && DIR.on()) { var e = document.getElementById('t2say'); if (e && e.textContent !== DIR.cap) e.textContent = DIR.cap; } if (!DIR.busy() && DIR.on()) DIR.openDecide(); return r; };
+  var _paint = T2.paint; T2.paint = function () { var r = _paint.apply(this, arguments); DIR.catcher(); if (DIR.cap && DIR.on()) { var e = document.getElementById('t2say'); if (e && e.textContent !== DIR.cap) e.textContent = DIR.cap; } if (!DIR.busy() && DIR.on()) { DIR.openDecide(); DIR.nudge(); } return r; };
   if (window.DR && DR.start) { var _ds = DR.start; DR.start = function () { if (DIR.busy()) return; return _ds.apply(this, arguments); }; }
   var _st = startGame; startGame = function () { DIR.freeze = false; DIR.ready = false; clearTimeout(DIR.readyT); DIR.readyT = 0; DIR.settling = false; DIR.saved = null; DIR.merged = []; DIR.nShots = 0; DIR.q = []; DIR.cur = null; DIR.cap = ''; DIR.bprev = null; DIR.carry = null; DIR.dec = null; DIR.homing = false; DIR.lastTurn = []; DIR.turnShots = []; DIR.sOpen = null; clearTimeout(DIR.tm); clearTimeout(DIR.st); document.body.classList.remove('dirshot'); return _st.apply(this, arguments); };
   // phone: a flat, top-down board by default (units are not foreshortened); Menu > Board: Tilted table brings the tilt back
