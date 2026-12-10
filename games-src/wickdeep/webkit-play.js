@@ -26,7 +26,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'x=' + Date.now(), { waitUntil: 'load' }); await p.waitForTimeout(2500);
   }
   // signature of everything a tap may change
-  const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; return JSON.stringify([window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
+  const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; const tw = document.querySelector('[data-wkt]'); return JSON.stringify([tw ? tw.className + '|' + tw.getAttribute('aria-pressed') + '|' + tw.getAttribute('aria-selected') : '', u.ttab, window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
     (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('.gx-drawer.on,.tev,#insp:not([hidden])')].map(e => e.id || e.className).join('|'), document.body.innerText.length]); } catch (e) { return 'err'; } });
   // the next thing a person would tap: the ringed element, else a lit hex, else a primary button, else any enabled button
   const SENS = a.includes('--sensible'), RAND = a.includes('--random');
@@ -74,7 +74,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (step % EVERY === 0) await p.screenshot({ path: OUT + '/s' + String(step).padStart(3, '0') + '.png' });
   }
   await p.screenshot({ path: OUT + '/final.png' });
-  const out = { url: URL0, results, outcomes: log.filter(x => x.startsWith('result')), dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 15), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
+  const out = { url: URL0, results, outcomes: log.filter(x => x.startsWith('result')), dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 40), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
   console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(OUT + '/result.json', JSON.stringify(out, null, 1));
   await b.close(); process.exit(dead.length || stuck.length || errs.length ? 1 : 0);
 })();
