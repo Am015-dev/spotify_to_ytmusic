@@ -862,3 +862,5 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 #camp .entermenu{position:sticky;bottom:0;z-index:3;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg,#0d0b10) 35%)}
 #tray.hand3 .swipe.l{right:auto;left:2px}
 @media (max-width:700px){body .wdcard{top:40%}}
+body.nxzh #zin,body.nxzh #zout{visibility:hidden}
+@media (max-width:700px){body #toast{top:auto;bottom:calc(var(--gx-sheet-h,40vh) + 12px)}}
