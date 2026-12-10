@@ -365,7 +365,7 @@ function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const t
   if(N){let b=null;for(let c=1;c<=N;c++){const rr=Math.ceil(N/c);const s=Math.min(ts*1.05,R.pw*.96/c,PHH*.9/rr);if(!b||s>b.s)b={c,rr,s}}const p=b.s,gx=R.cx-b.c*p/2,gy=CY-b.rr*p/2;const tz=p*.96,hz=Math.max(tz,44);   // 44px hit box; the drawn tile stays --v (bfClick takes the nearest)
     items.forEach((it,j)=>{const x=gx+(j%b.c)*p,y=gy+Math.floor(j/b.c)*p;const key=it.k==='sun'?'sun':'c_'+it.k;const up=sel&&sel.src<0&&(it.t===SUN||it.t===sel.c||(it.t===PRISM&&sel.j));
       h+=`<i class="bf-t${up?' up':''}${it.t===SUN?' sun':nf(it.t)+(isAdv(-1,it.t)?' adv':'')}${BF.hide.has(key)?' hid':''}" data-k="${key}"${it.t===SUN?' title="Sun token"':` role="button" aria-label="${TNAME[it.t]}"`} style="left:${x+p/2-hz/2}px;top:${y+p/2-hz/2}px;width:${hz}px;height:${hz}px;--v:${p*.9}px">${bfUse(it.t)}</i>`});
-    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="top:${BF.th-23}px">Sun token: −1, you start next round</div>`}
+    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;top:${BF.th-26}px">☀ First to take from the middle: −1, starts next round</div>`}
   return h}
 function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i===pi&&G.phase==='offer'?UI.sel:null;const ok={};
   if(sel)for(const m of movesFor(sel)){try{ok[m.line]={m,X:phNow(m,pi)}}catch(e){ok[m.line]={m,X:null}}}
