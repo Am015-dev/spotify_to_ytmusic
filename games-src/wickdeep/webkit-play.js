@@ -22,7 +22,8 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const sig = () => p.evaluate(() => { try { const g = window.G, u = window.UI || {}; return JSON.stringify([window.CAM && [Math.round(CAM.z * 100), Math.round(CAM.x), Math.round(CAM.y)], u.mode, g && g.sc, g && g.round, g && g.ask, g && g.done && g.done.won, u.sel, !!u.insp, u.aoeI, u.b2, u.det, u.tab,
     (document.querySelector('#camp:not([hidden])') || {}).innerText ? document.querySelector('#camp').innerText.length : 0, [...document.querySelectorAll('.gx-drawer.on,.tev,#insp:not([hidden])')].map(e => e.id || e.className).join('|'), document.body.innerText.length]); } catch (e) { return 'err'; } });
   // the next thing a person would tap: the ringed element, else a lit hex, else a primary button, else any enabled button
-  const pick = () => p.evaluate((r) => {
+  const SENS = a.includes('--sensible');
+  const pick = () => p.evaluate(([r, r2]) => {
     const vis = e => { if (!e || e.disabled) return false; const s = getComputedStyle(e), q = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && q.width >= 12 && q.height >= 12 && q.bottom > 0 && q.right > 0 && q.top < innerHeight && q.left < innerWidth; };
     const deny = e => /menu|restart|new game|quit|settings|sound|reset|delete|erase|back to title/i.test((e.getAttribute('aria-label') || '') + ' ' + e.textContent);
     const onTop = e => { const q = e.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!t && (t === e || e.contains(t) || t.contains(e)); };
@@ -31,17 +32,18 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let cand = ring.filter(onTop);
     if (!cand.length) cand = [...document.querySelectorAll('#hot .hot')].filter(e => vis(e) && onTop(e));
     if (!cand.length) cand = [...document.querySelectorAll('.btn.go,.btn.x,#readybtn.ready')].filter(e => vis(e) && !deny(e) && onTop(e));
-    if (!cand.length) cand = [...document.querySelectorAll('button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e));
+    if (!cand.length) cand = [...document.querySelectorAll('button,[role=button]')].filter(e => vis(e) && !deny(e) && onTop(e) && !(r2 && /gx-ibtn|^zin$|^zout$|^hintbtn$/.test((e.className || '') + ' ' + e.id)) && !(r2 && /Zoom|Hint|Table|Monsters|Log|How to play|Glossary/.test(e.getAttribute('aria-label') || '')));
     if (!cand.length) return ringCovered ? { none: 1, ringCovered } : null;
     const e = cand[Math.floor(r * cand.length) % cand.length], q = e.getBoundingClientRect(), cx = q.left + q.width / 2, cy = q.top + q.height / 2, top = document.elementFromPoint(cx, cy);
     document.querySelectorAll('[data-wkt]').forEach(x => x.removeAttribute('data-wkt')); e.setAttribute('data-wkt', '1');
     const busy = !!(window.UI && UI.busy);
     return { ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
-  }, rnd());
-  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null;
+  }, [rnd(), SENS]);
+  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false;
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
-    if (st.done && lastDone !== st.sc + ':' + step) { const k = st.sc; if (lastDone == null || !String(lastDone).startsWith(k + ':')) { results++; log.push('result scenario ' + k + (st.won ? ' won' : ' lost')); } lastDone = k + ':' + step; }
+    if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); }
+    prevDone = st.done;
     if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), 'step', step, JSON.stringify(st));
     const t = await pick();
     if (!t) { if (Date.now() - idleSince > 4000 && !st.busy) { stuck.push('step ' + step + ' nothing tappable (mode ' + st.mode + ')'); await p.screenshot({ path: OUT + '/stuck-' + step + '.png' }); break; } await p.waitForTimeout(300); continue; }
@@ -61,7 +63,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (step % EVERY === 0) await p.screenshot({ path: OUT + '/s' + String(step).padStart(3, '0') + '.png' });
   }
   await p.screenshot({ path: OUT + '/final.png' });
-  const out = { url: URL0, results, dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 15), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
+  const out = { url: URL0, results, outcomes: log.filter(x => x.startsWith('result')), dead: dead.length, covered: covered.length, stuck: stuck.length, errors: errs.length, deadList: dead.slice(0, 15), coveredList: covered.slice(0, 15), stuckList: stuck, errorList: errs.slice(0, 8), last: log.slice(-6) };
   console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(OUT + '/result.json', JSON.stringify(out, null, 1));
   await b.close(); process.exit(dead.length || stuck.length || errs.length ? 1 : 0);
 })();
