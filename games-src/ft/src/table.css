@@ -152,3 +152,6 @@ html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}
 /* 5 tribes on one tile cannot fit one row: two rows over the tile's whole height, real stacked pawns (as on a board) and no count chips (long-press lists the counts) */
 html body #bd #grid .tile.pt-t6 .ms{flex-wrap:wrap!important;top:2px!important;align-content:flex-end!important;row-gap:1px!important;column-gap:4px!important;justify-content:center!important}
 html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:inline-block!important;margin-left:calc(var(--pms) * -.3)!important}html body #bd #grid .tile.pt-t6 .ms .mg b{display:none!important}
+/* micro board (a sheet took most of the phone): value discs and camels shrink to the cell, pawns wait until the sheet closes */
+html body #bd #grid.ptmicro .tile .ms,html body #bd #grid.ptmicro .tile .tn,html body #bd #grid.ptmicro .tile .tk{display:none!important}
+html body #bd #grid.ptmicro .tile .tv{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}html body #bd #grid.ptmicro .tile .ob{left:1px!important;top:1px!important}

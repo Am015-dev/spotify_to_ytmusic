@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
   let lastShot = 0, idleSince = Date.now(), n = 0;
   const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
   try { for (let g = 0; g < 2500; g++) {
-    if (Date.now() - lastShot > 2000) { lastShot = Date.now(); await shot(p, { path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
+    if (Date.now() - lastShot > +(process.env.SHOTMS || 8000)) { lastShot = Date.now(); await shot(p, { path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
     const st = await p.evaluate(() => {
       if (!window.G) return { none: 1 };
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
