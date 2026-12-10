@@ -121,7 +121,7 @@ function showBrief(id) {
   }[id];
   if (NEW && !CAMP.done[id]) { var np = el('div', 'panel newhere'); np.innerHTML = '<h3>New in this scenario: ' + NEW[0] + '</h3><ul>' + NEW[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; s.appendChild(np); }
   var pend = CAMP.party.some(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; });
-  var m = el('div', 'menu'); m.style.marginTop = '10px';
+  var m = el('div', 'menu entermenu'); m.style.marginTop = '10px';
   m.appendChild(btn(pend ? 'Level up your heroes first' : 'Enter', 'go', function () { if (pend) { showHero(CAMP.party.findIndex(function (h) { return C.cardPending(h) || D.HERO[h.cls].hand !== h.hand.length; })); return; } startScenario(id); }, 'enterbtn'));
   s.appendChild(m);
   // secret goals: each hero picks one of two
