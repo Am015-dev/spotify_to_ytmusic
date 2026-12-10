@@ -283,10 +283,10 @@ function takeKicked(p,id,res){const kv=res?'reaches into the discards':'kicks op
   if(c.sp==='divine'){lg(p.i,`${p.nm} ${kv}…`);G.phase='after';gain(p,id);G.kicked=null;return}
   lg(p.i,`${p.nm} ${res?'takes back':'kicks the door and finds'} ${c.n}. It goes to hand.`);p.hand.push(id);G.phase='after'}
 function lootRoom(){const p=curPl();const id=drawOne('door');if(id!=null){gain(p,id);lg(p.i,`${p.nm} loots the room and draws a face-down door card.`)}G.phase='post'}
-function endTurn(){const p=curPl();if(p.hand.length>handLimit(p)&&!p.dead){G.phase='charity';return}afterEnd()}
+function endTurn(){const p=curPl();if(p.hand.length>handLimit(p)&&!p.dead){G.phase='charity';G.charGot={};return}afterEnd()}
 function afterEnd(){if(G.winner)return;nextTurn()}
 // charity: extras go to the lowest-level player(s); if you are the lowest (or tied), discard them [R §4]
-function charityTargets(p){const others=alive().filter(o=>o!==p&&!o.dead);if(!others.length)return[];const low=Math.min(...others.map(o=>o.lvl));if(p.lvl<=low)return[];return others.filter(o=>o.lvl===low).map(o=>o.i)}
+function charityTargets(p){const others=alive().filter(o=>o!==p&&!o.dead);if(!others.length)return[];const low=Math.min(...others.map(o=>o.lvl));if(p.lvl<=low)return[];const tied=others.filter(o=>o.lvl===low),got=o=>(G.charGot||{})[o.i]||0,few=Math.min(...tied.map(got));return tied.filter(o=>got(o)===few).map(o=>o.i)}  // a tie for lowest splits the extras as evenly as possible [R]
 // a start-of-turn window: before the active player acts, others may curse or level up [H2]
 function openWindow(){if(G.winner)return;const ord=[];for(let j=1;j<G.pl.length;j++){const o=P((G.active+j)%G.pl.length);if(o.gone)continue;if(o.human?humanWindow(o):aiWantsWindow(o))ord.push(o.i)}
   if(!ord.length)return;G.win={ord,i:0,back:G.phase};G.phase='window'}
@@ -410,7 +410,7 @@ function apply(m,s){const p=P(s);const cb=G.cb;
   case 'drop':if(p.hire===m.card){discard(p.hire);p.hire=null;lg(s,`${p.nm} lets the Porter go.`);fixBig(p)}else dropTrait(p,m.card);break;
   case 'play':playCard(p,m.card,m.tgt,m.opt);break;
   case 'join':p.hand.splice(p.hand.indexOf(m.card),1);lg(s,`${p.nm} adds undead ${cname(m.card)} to the fight.`);enterMonster(m.card,s,false);reopen();break;
-  case 'give':{p.hand.splice(p.hand.indexOf(m.card),1);P(m.tgt).hand.push(m.card);lg(s,`${p.nm} gives a card to ${P(m.tgt).nm} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
+  case 'give':{p.hand.splice(p.hand.indexOf(m.card),1);P(m.tgt).hand.push(m.card);G.charGot=G.charGot||{};G.charGot[m.tgt]=(G.charGot[m.tgt]||0)+1;lg(s,`${p.nm} gives a card to ${P(m.tgt).nm} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
   case 'toss':{p.hand.splice(p.hand.indexOf(m.card),1);discard(m.card);lg(s,`${p.nm} discards ${cname(m.card)} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
   case 'ask':{cb.asked.push(m.tgt);const allure=eqItems(p).some(x=>cd(x).sp==='allure');lg(s,`${p.nm} asks ${P(m.tgt).nm} for help${allure?' (Charming Kneepads: no choice)':`, offering ${m.opt} treasure${m.opt===1?'':'s'}`}.`);
     if(allure){cb.help=m.tgt;cb.offer=0;reopen();break}G.q={who:m.tgt,kind:'help',from:s,n:m.opt};break}
