@@ -312,7 +312,6 @@
    "ops": [],
    "ifs": [],
    "feat": [
-    "dice",
     "company"
    ],
    "choice": null,
@@ -734,7 +733,9 @@
     ]
    ],
    "ifs": [],
-   "feat": [],
+   "feat": [
+    "battles"
+   ],
    "choice": {
     "f": "coal",
     "q": "Tasos has a shirt full of stolen lamp oil and a long walk home to Kapnikon.",

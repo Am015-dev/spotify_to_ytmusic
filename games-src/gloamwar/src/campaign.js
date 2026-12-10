@@ -9,10 +9,11 @@ var CAMPX = (function () {
   // ---- features taught one by one (chapter.feat lists the new ones; G.scn.feat is the running list)
   X.FEAT = {
     dice: { n: 'Action dice', t: 'Each die is one move. Pick the lit one.' },
-    armies: { n: 'Armies', t: 'March armies and win battles.' },
-    company: { n: 'The Relic', t: 'Walk the Relic east to the Furnace.' },
+    armies: { n: 'Armies', t: 'March soldiers into a town to hold it.' },
+    battles: { n: 'Battles', t: 'Attack with more soldiers than they have; both sides roll each round.' },
+    company: { n: 'The Relic', t: 'Each die is one move: spend them to walk the Relic east.' },
     cards: { n: 'Cards', t: 'A card bends one rule, once.' },
-    politics: { n: 'Nations', t: 'Levy a nation until it goes to war.' },
+    politics: { n: 'Nations', t: 'Send envoys to bring a nation to war, one nation at a time.' },
     muster: { n: 'Mustering', t: 'Raise new troops at home.' },
     sieges: { n: 'Sieges', t: 'Strongholds hold out. Attack again to break them.' },
     hunt: { n: 'The hunt', t: 'Night Court dice in the watch box can find the Relic.' },
