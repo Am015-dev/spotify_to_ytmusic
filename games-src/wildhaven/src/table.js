@@ -548,10 +548,13 @@ var WHT = (function () {
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
     if (P.acts.animals && free) return 'animals';
     var pens = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).map(function (b) { return b.cells.length; });
-    var cost = function (id) { try { return WH.animalCost(G, H, id, 0); } catch (e) { return C[id].cost || 0; } };
+    var cost = function (id) { try { var v = WH.animalCost(G, H, C[id], 0); return typeof v === 'number' ? v : (C[id].cost || 0); } catch (e) { return C[id].cost || 0; } };   // animalCost takes the card, not its id
     var afford = animals.filter(function (id) { return cost(id) <= p.money; });
-    var homeless = afford.filter(function (id) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); });
-    if (homeless.length && P.acts.build) return 'build';   // an animal you can pay for has no pen big enough
+    var homeless = afford.filter(function (id) { try { return !WH.homes(G, H, C[id]).length; } catch (e) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); } });   // no pen it may live in (size AND rocks/water beside it)
+    var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
+    var buildable = homeless.filter(function (id) { return (C[id].size || 1) <= bStr; });
+    if (buildable.length && P.acts.build) return 'build';   // an animal you can pay for has no pen yet, and Build can make one big enough
+    if (homeless.length && !buildable.length) { var other = ['cards', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0]; if (other) return other; }   // too big for Build today: play another card, Build moves up a slot
     if (free && animals.length && !afford.length && P.acts.sponsors) return 'sponsors';   // pens wait but the animals cost more than you have: take money (never another empty pen)
     if (P.acts.cards) return 'cards';   // pens are waiting (or no animals yet): get animals
     if (animals.length && P.acts.build) return 'build';
@@ -785,6 +788,10 @@ var WHT = (function () {
         if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || [])[0];
         if (pick) return q('[data-chip="' + pick.b + '"]');
       }
+      var need = animals.map(function (id) { return C[id]; }).filter(function (a) { return a && (a.rock || a.water); })[0];
+      if (need && hexLit) { var I = WH.MAP.info(p.map), want = need.rock ? 'R' : 'W';
+        var near = [].slice.call(R.board.querySelectorAll('.wh-hex.wh-legal')).filter(function (h) { var k = h.getAttribute('data-cell'); return (I.nb[k] || []).some(function (n) { return I.cells[n].t === want; }); })[0];
+        if (near) return near; }   // the waiting animal needs rocks/water beside its pen: point at a space next to them
       return hexLit;
     }
     if (t.k === 'animals') {
@@ -909,6 +916,6 @@ var WHT = (function () {
     WHP.openWin('Game log', w);
   }
   return { say: say, statusWin: statusWin, on: function () { return ON; }, scnWin: function () { var G = WHP.game(); if (G) scnWin(G); }, logWin: logWin, render: render, shotMs: shotMs, aiDelay: aiDelay, view: function () { return view; },
-    setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; },
+    setView: function (v) { view = v; manual = true; WHP.render(); }, hint: function () { var G = WHP.game(); return G ? hintEl(G, WHP.plan()) : null; }, suggest: function () { var G = WHP.game(); return G ? suggest(G, WHP.plan()) : null; }, starter: function () { var G = WHP.game(); return G ? starter(G) : null; },
     step: function () { var G = WHP.game(); return G ? stepOf(G) : ''; }, caption: function () { return R.line ? R.line.textContent : ''; }, rings: function () { return rings; }, changed: function () { return lastChanged; }, replay: replay };
 })();
