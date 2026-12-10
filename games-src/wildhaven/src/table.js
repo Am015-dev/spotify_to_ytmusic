@@ -551,18 +551,19 @@ var WHT = (function () {
     var cost = function (id) { try { var v = WH.animalCost(G, H, C[id], 0); return typeof v === 'number' ? v : (C[id].cost || 0); } catch (e) { return C[id].cost || 0; } };   // animalCost takes the card, not its id
     var afford = animals.filter(function (id) { return cost(id) <= p.money; });
     var homeless = afford.filter(function (id) { try { return !WH.homes(G, H, C[id]).length; } catch (e) { var z = C[id].size || 1; return !pens.some(function (n) { return n >= z; }); } });   // no pen it may live in (size AND rocks/water beside it)
+    var rightOf = function (target) { var ts = (p.slots || []).indexOf(target), best = null, bs = -1; ['cards', 'sponsors', 'assoc', 'build', 'animals'].forEach(function (a) { var si = p.slots.indexOf(a); if (a !== target && P.acts[a] && si > ts && si > bs) { bs = si; best = a; } }); return best; };   // playing the right-most card moves every card before it up a slot
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
     var housed = afford.length > homeless.length;   // some animal you can pay for already has a pen it may live in
     var buildable = housed ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
     if (buildable.length && P.acts.build) return 'build';   // an animal you can pay for has no pen yet, and Build can make one big enough
-    if (homeless.length && !buildable.length) { var other = ['cards', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0]; if (other) return other; }   // too big for Build today: play another card, Build moves up a slot
+    if (homeless.length && !buildable.length && !housed) { var other = rightOf('build'); if (other) return other; }   // too big for Build today: play the right-most card, Build moves up   // too big for Build today: play another card, Build moves up a slot
     if (free && animals.length && !P.acts.animals) {   // a pen waits but Animals is too weak: play a card to its right, so Animals moves up a slot
-      var aS = (p.slots || []).indexOf('animals'), right = ['cards', 'sponsors', 'build', 'assoc'].filter(function (a) { return P.acts[a] && p.slots.indexOf(a) > aS; })[0];
+      var right = rightOf('animals');
       if (afford.length && right) return right;
     }
     if (free && animals.length && !afford.length && P.acts.sponsors) return 'sponsors';   // pens wait but the animals cost more than you have: take money (never another empty pen)
-    if (P.acts.cards) return 'cards';   // pens are waiting (or no animals yet): get animals
-    if (animals.length && P.acts.build) return 'build';
+    if (P.acts.cards && p.slots.indexOf('cards') > 0) return 'cards';   // pens are waiting (or no animals yet): get animals (never from slot 1: it changes nothing)
+    var rm = rightOf('none'); if (rm) return rm;
     if (P.acts.cards) return 'cards';
     return ['build', 'animals', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0] || null;
   }
