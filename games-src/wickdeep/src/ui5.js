@@ -145,7 +145,8 @@
     switch (m.t) {
       case 'half': {
         var el = m.basic ? q('#tray .cd[data-c="' + m.c + '"] .basic button[data-b="' + m.h + '"]') : q('#tray .cd[data-c="' + m.c + '"] .half[data-h="' + m.h + '"]'), k = halfKind(m);
-        return { el: el, say: pre + (k === 'move' ? 'tap the glowing boot to walk.' : k === 'atk' ? 'tap the glowing sword to attack.' : k === 'heal' ? 'tap the glowing heart to heal.' : k === 'shield' ? 'tap the glowing shield.' : 'tap the glowing half.') };
+        var noFoe = k === 'atk' && fig && !E.attackTargets(G, fig, E.parse(m.basic ? 'a2' : D.CARD[m.c][m.h])[0]).length;
+        return { el: el, say: pre + (k === 'move' ? 'tap the glowing boot to walk.' : noFoe ? 'nothing to hit from here, but this half must be played: tap it to end your turn.' : k === 'atk' ? 'tap the glowing sword to attack.' : k === 'heal' ? 'tap the glowing heart to heal.' : k === 'shield' ? 'tap the glowing shield.' : 'tap the glowing half.') };
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
@@ -157,7 +158,7 @@
       case 'srest': return { el: btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
       case 'nosrest': return { el: btnByText('No'), say: pre + 'a short rest loses 1 random played card to get the others back. Not needed yet: tap No.' };
       case 'srest-redo': return { el: btnByText('Swap (−1 HP)'), say: pre + 'tap Swap.' };
-      case 'take': return { el: btnByText('Take it'), say: pre + 'you may lose cards to ignore damage; it is only a small hit: tap Take it.' };
+      case 'take': return { el: btnByText('Take it'), say: pre + (A.n && fig ? 'take ' + A.n + ' damage (HP ' + fig.hp + ' to ' + (fig.hp - A.n) + ') and keep your cards: tap Take it.' : 'tap Take it.') };
       case 'consume': return { el: btnByText('Use'), say: pre + 'use the glowing element for the bonus: tap Use.' };
       case 'noconsume': return { el: btnByText('No'), say: pre + 'save the element: tap No.' };
       case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
@@ -178,7 +179,7 @@
     // the glowing hand card scrolled out of the hand: point at the arrow on its side (or scroll there when no arrow is shown)
     var fanEl = n.el && n.el.closest && n.el.closest('.fan');
     if (fanEl) { var fr = fanEl.getBoundingClientRect(), cr = n.el.getBoundingClientRect(), side = cr.right <= fr.left + 4 ? 'l' : cr.left >= fr.right - 4 ? 'r' : null;
-      if (side) { var arr = q('#tray .harr.' + side); if (arr && arr.getClientRects().length && getComputedStyle(arr).display !== 'none' && getComputedStyle(arr).visibility !== 'hidden') n = { el: arr, say: 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': tap the arrow.' }; else n.say = 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': swipe the hand to find it.'; } }
+      if (side) { var arr = q('#tray .harr.' + side) || (side === 'r' ? q('#tray .swipe:not([hidden])') : null); if (arr && arr.getClientRects().length && getComputedStyle(arr).display !== 'none' && getComputedStyle(arr).visibility !== 'hidden') n = { el: arr, say: 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': tap the arrow.' }; else n.say = 'The glowing card is further ' + (side === 'l' ? 'left' : 'right') + ': swipe the hand to find it.'; } }
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });

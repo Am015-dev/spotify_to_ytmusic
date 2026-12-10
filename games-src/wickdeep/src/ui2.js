@@ -411,7 +411,7 @@ async function playEv(e) {
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); return sleep(speed(e.e === 'summon' ? 300 : 60));
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
-      var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false;
+      var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; clearTimeout(mc._t); mc._t = setTimeout(function () { mc.hidden = true; }, 2500);
       var cards = [e.mod].concat(e.other ? [e.other] : []);
       cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'best' : e.dis ? 'worst' : '') : 'other') + '</small>'; mc.appendChild(d); }); });
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
