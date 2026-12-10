@@ -46,7 +46,7 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const busy = !!(window.UI && UI.busy);
     return { ringCovered, txt: (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40), cls: String(e.className).slice(0, 40), ok: !!top && (top === e || e.contains(top) || top.contains(e)), over: top ? (top.id || String(top.className).slice(0, 30)) : 'none', busy };
   }, [rnd(), SENS]);
-  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false;
+  let results = 0, idleSince = Date.now(), lastDone = null, lastFail = null, prevDone = false; const recent = [];
   for (let step = 0; step < STEPS && results < SCEN; step++) {
     const st = await p.evaluate(() => ({ busy: !!(window.UI && UI.busy), done: !!(window.G && G.done), mode: window.UI && UI.mode, sc: window.G && G.sc, won: window.G && G.done && G.done.won }));
     if (st.done && !prevDone) { results++; log.push('result scenario ' + st.sc + (st.won ? ' won' : ' lost')); if (process.env.WKV || SENS) console.log('RESULT', st.sc, st.won ? 'won' : 'lost', 'step', step); fs.writeFileSync(OUT + '/partial.json', JSON.stringify({ results, dead: dead.length, stuck: stuck.length, errors: errs.length, outcomes: log.filter(x => x.startsWith('result')), deadList: dead.slice(0, 10), errorList: errs.slice(0, 5) })); }
@@ -66,7 +66,10 @@ const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     lastFail = null;
     let changed = false; for (let w = 0; w < 6 && !changed; w++) { await p.waitForTimeout(250); changed = (await sig()) !== before; }
     if (!changed) { const busy = await p.evaluate(() => !!(window.UI && UI.busy)); if (!busy) { dead.push('step ' + step + ' no effect: "' + t.txt + '" (' + t.cls + ')'); await p.screenshot({ path: OUT + '/dead-' + step + '.png' }); } }
-    log.push(step + ' ' + t.txt); if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), step, changed ? 'ok ' : 'NO ', t.txt);
+    log.push(step + ' ' + t.txt);
+    // a loop is stuck too: 80 taps on 3 or fewer controls with no round/result progress (e.g. Map <-> a scenario that refuses to start)
+    const prog = await p.evaluate(() => (window.G ? G.sc + ':' + G.round : '') + ':' + !!(window.G && G.done)); recent.push([t.txt, prog]); if (recent.length > 80) recent.shift();
+    if (recent.length === 80 && new Set(recent.map(x => x[0])).size <= 3 && new Set(recent.map(x => x[1])).size === 1) { stuck.push('step ' + step + ' loop: ' + [...new Set(recent.map(x => x[0]))].join(' / ')); await p.screenshot({ path: OUT + '/loop-' + step + '.png' }); break; } if (process.env.WKV) console.log(new Date().toISOString().slice(11, 19), step, changed ? 'ok ' : 'NO ', t.txt);
     if (step % EVERY === 0) await p.screenshot({ path: OUT + '/s' + String(step).padStart(3, '0') + '.png' });
   }
   await p.screenshot({ path: OUT + '/final.png' });
