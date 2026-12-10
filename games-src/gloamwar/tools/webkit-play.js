@@ -8,12 +8,12 @@ fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await webkit.launch(); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 160)); });
-  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&x=' + Date.now()); await p.waitForTimeout(2500);
+  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&seed=' + (process.env.SEED || 7) + '&x=' + Date.now()); await p.waitForTimeout(2500);
   await p.screenshot({ path: path.join(OUT, '000-title.png') });
-  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: 7, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
+  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: +(new URLSearchParams(location.search).get('seed') || 7), simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
   const res = { chapter: CH, taps: 0, dead: [], stuck: 0, shots: 0, turns: 0, result: null, errors: errs, shotsTaken: 0 };
   let lastShot = 0, idleSince = Date.now(), n = 0;
-  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
+  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
   for (let g = 0; g < 2500; g++) {
     if (Date.now() - lastShot > 2000) { lastShot = Date.now(); await p.screenshot({ path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
     const st = await p.evaluate(() => {
@@ -23,7 +23,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const dlg = document.querySelector('#arcev [data-primary], .gxc-btn.go'); if (dlg && vis(dlg)) return { tap: ctr(dlg), what: 'dialog' };
       const z = document.getElementById('t2zoom'); if (z) { const pl = z.querySelector('.zc.play'); if (pl && vis(pl)) return { tap: ctr(pl), what: 'zoom-play' }; return { close: 1 }; }
       if (G.win) return { win: { winner: G.win.side, why: G.win.why, turn: G.turn } };
-      if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn };
+      if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn, why: [DIR.cur ? 'shot:' + DIR.cur.cap : '', 'q' + DIR.q.length, DIR.homing ? 'homing' : '', DIR.settling ? 'settling' : '', 'pend:' + SIMPLE.pending, 'act:' + sideToAct(G), document.body.classList.contains('scr-on') ? 'covered' : '', T2.fitted ? '' : 'unfitted'].filter(Boolean).join(' ') };
       const pulse = [...document.querySelectorAll('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse, #t2L path.pulse')].filter(e => e.tagName === 'path' || vis(e));
       const board = document.getElementById('board').getBoundingClientRect();
       const e = pulse[0]; if (!e) return { idle: 1, turn: G.turn, say: (document.querySelector('.t2say') || {}).textContent };

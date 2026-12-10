@@ -77,6 +77,7 @@ function goalProg1(G, g) {
     case 'taint': return g.own ? (G.F.oc || 0) * 6 + G.F.taint * 0.5 + (G.F.hid ? 0 : 2) : G.F.taint * 5 + (G.F.hid ? 0 : 2);
     case 'vp': return vpOf(G, me) * 8;
     case 'kill': return g.own ? (G.F.ok || 0) * 12 + (G.F.oc || 0) * 1.5 : COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length * 12 + G.F.taint * 1.5;
+    case 'catch': var rr = riderRegions(G), dmin = rr.reduce(function (a, r) { var d = DIST[r] && DIST[r][G.F.loc]; return d == null ? a : Math.min(a, d); }, 9); return (sc.cg || 0) * 12 + (G.F.road < 0 ? (6 - Math.min(6, dmin)) * 2 : 0);
   }
   return 0;
 }
@@ -184,7 +185,7 @@ function aiPick(G, L) {
   // action phase
   if (G.scn && /^c0[1-3]$/.test(G.scn.id || '') && G.scn.side && s !== G.scn.side && G.log.some(function (l) { return l.t === G.turn && l.s === s && l.k === 'battle'; })) {   // the starter chapters (1-3): the rival attacks at most once per turn (challenge pass: the rest of act 1 fights for real)
     var calm = ms.filter(function (m) { return !(m.t === 'die' && (m.a === 'attack' || m.a === 'lattack' || m.a === 'sortie')); }); if (calm.length) ms = calm; }
-  if (G.scn && G.scn.side === 'G' && s === 'D' && /^(taint|kill)$/.test(G.scn.goal.k) && !G.scn.goal.own && riskOfMove(G) >= 0.35) {   /* own-hunt chapters: the bearer keeps walking */   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt
+  if (G.scn && G.scn.side === 'G' && s === 'D' && !G.scn.goal.own && riskOfMove(G) >= 0.35) {   // a hunting chapter: the rival Relic-bearer does not walk into a big hunt (own-hunt chapters, goal.own: the bearer keeps walking)
     var safe = ms.filter(function (m) { return !(m.t === 'die' && m.a === 'cmove'); }); if (safe.length) ms = safe; }
   if (G.scn && s === G.scn.side && typeof CAMPX !== 'undefined' && CAMPX.envGoal) {   // an envoy goal (on screen): envoys go to the next nation in its order
     var eg = CAMPX.envGoal(G.scn), nx = eg && CAMPX.envNext(G, eg);
@@ -246,7 +247,7 @@ function battleChoice(G, s, ms, L) {
       var cards = ms.filter(function (m) { return m.c; }); if (!cards.length || L === 'easy' && aiRand(G) < 0.5) return { t: 'bcard', c: null };
       cards.forEach(function (m) { m._v = 3 - cardVal(G, s, m.c) + ({ hit: 2, cancel: 1.5, shield: 1.4, plus: 1.6, dice: 1.2, reroll: 1.3, lead: 0.8, minus: 1.4, nolead: 1, charge: 1.2, stop: s === B.ds && r < 0.8 ? 2.5 : -2, siege: 2 }[CARD[m.c].cb.op] || 0); });
       cards.sort(function (a, b) { return b._v - a._v; }); return cards[0]._v > 0.5 || units(foe) >= 4 ? cards[0] : { t: 'bcard', c: null };
-    case 'cont': return { t: r >= 0.9 || units(foe) <= 1 ? 'cont' : 'cease' };
+    case 'cont': return { t: units(me) > 0 && (B.round || 0) < 12 && (r >= 0.9 || units(foe) <= 1) ? 'cont' : 'cease' };   // leaders only, or 12 rounds without a result: stop, or the battle can go on for ever
     case 'retreat': var rt = ms.filter(function (m) { return m.t === 'retreat'; }); var w = ms.filter(function (m) { return m.t === 'walls'; })[0]; if (r < 0.6 && w) return w; if (r < 0.5 && rt.length && settleVal(B.to) < 1) return rt[0]; return { t: 'stand' };
     case 'extend': return { t: units(me) >= units(foe) + 2 && bElites(me) > 0 ? 'extend' : 'stop' };
     case 'advance': if (inAt(G, B.to) && armySide(G.IN[B.to]) !== s && units(me) >= units(G.IN[B.to]) + 1) return { t: 'adv' }; return evalMoves(G, s, ms, 'hard');

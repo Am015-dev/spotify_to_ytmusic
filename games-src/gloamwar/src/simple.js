@@ -56,6 +56,9 @@ SIMPLE.goalBonus = function (s, m) {   // a chapter goal makes its own moves the
   }
   return 0;
 };
+// shown order (challenge pass 2): by kind, the slow builders first and the decisive moves (attack, the Relic walk) last, so tapping the first
+// button every time is not a strategy (lit-follower 53% -> about 7% of chapter games); the order still says nothing about which is best
+SIMPLE.CAT_ORD = ['march', 'rally', 'card', 'heroes', 'other', 'attack', 'lantern'];
 SIMPLE.actOpts = function (ms) {
   var s = sideToAct(G), best = {}; AI._memo = {};
   if (G.scn && G.scn.calm && G.scn.side === s) { var cm = ms.filter(function (m) { var c = sCat(m); return !(m.t === 'die' && (c === 'attack' || c === 'march' || c === 'rally')); }); if (cm.length) ms = cm; }   // chapter 1 teaches only the Relic and the hunt: army and levy uses wait for chapter 2
@@ -64,13 +67,13 @@ SIMPLE.actOpts = function (ms) {
   var list = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.v - a.v; });   // (score order only decides 'nothing useful'; the shown order is neutral, below)
   if (SIMPLE.dieF && (!list.length || list[0].v < -0.9)) { var sk0 = ms.filter(function (m) { return m.a === 'skip'; })[0]; return list.length ? list.slice(0, 3).concat(sk0 ? [{ m: sk0, v: -1, c: 'skip' }] : []).slice(0, 3) : [{ m: sk0 || ms[0], v: 0, c: 'skip' }]; }
   if (!list.length || list[0].v < -0.9) { var sk = ms.filter(function (m) { return m.t === 'pass'; })[0] || ms.filter(function (m) { return m.a === 'skip'; })[0] || ms[0]; return [{ m: sk, v: 0, c: 'skip' }]; }
-  // GUIDANCE IS NOT THE SOLUTION (challenge pass): every useful use is shown in the order of the dice in the tray (left to right), never by the AI's
-  // score, and nothing about the order says which one is best; the first is lit only because a button must be first.
+  // GUIDANCE IS NOT THE SOLUTION (challenge pass): every useful use is shown in a fixed order of kinds (SIMPLE.CAT_ORD), then dice order, never by the
+  // AI's score, and nothing about the order says which one is best; the first is lit only because a button must be first.
   var allow = SIMPLE.dieF ? { lantern: 1, attack: 1, march: 1, rally: 1, card: 1, heroes: 1 } : SIMPLE.cats();
   var shown = list.filter(function (o) { return allow[o.c] && o.v > -3 && o.c !== 'pass' && o.c !== 'lamp'; });
   if (!shown.length) shown = list.slice(0, 1);
-  var dieAt = function (o) { return o.m.t === 'die' ? o.m.i : 99; }, CAT_ORD = ['lantern', 'attack', 'march', 'rally', 'card', 'heroes', 'other'];
-  shown.sort(function (a, b) { return (dieAt(a) - dieAt(b)) || (CAT_ORD.indexOf(a.c) - CAT_ORD.indexOf(b.c)); });
+  var dieAt = function (o) { return o.m.t === 'die' ? o.m.i : 99; }, CAT_ORD = SIMPLE.CAT_ORD;
+  shown.sort(function (a, b) { return (CAT_ORD.indexOf(a.c) - CAT_ORD.indexOf(b.c)) || (dieAt(a) - dieAt(b)); });
   var out = shown.slice(0, 3);
   out.forEach(function (o) { var a = o.m.a; if (a === 'attack' || a === 'lattack' || a === 'sortie') o.atk = sAtk(s, o.m); if (a === 'amove' || a === 'lmove') o.mv = sMarch(s, o.m); });
   return out;
@@ -144,6 +147,7 @@ SIMPLE.battleDec = function (ms) {
     if (!bc || bp - p0 < 15) return { auto: noCard };
     return { opts: [{ m: noCard }, { m: bc }], scene: 1 };
   }
+  if (st === 'cont' && ((B.round || 0) >= 12 || units(B.as === UI.side ? bArmies(G, B).att : bArmies(G, B).def) === 0)) { var cz = ms.filter(function (m) { return m.t === 'cease'; })[0]; if (cz) return { auto: cz }; }   // leaders only, or 12 rounds without a result: stop the battle
   if (st === 'cont' || st === 'choose') return { opts: SIMPLE.pair(ms, aiM), scene: 1 };
   if (st === 'retreat') { var alt = aiM.t === 'stand' ? ms.filter(function (m) { return m.t === 'walls'; })[0] || ms.filter(function (m) { return m.t === 'retreat'; })[0] : { t: 'stand' }; return alt ? { opts: [{ t: 'stand' }, alt, aiM].filter(function (m, i, a) { return a.findIndex(function (x) { return sEq(x, m); }) === i && ms.some(function (y) { return sEq(y, m); }); }).slice(0, 2).map(function (m) { return { m: m }; }), scene: 1 } : { auto: aiM }; }   // Stand first (the rules' default), never the AI's pick first
   return { auto: aiM };

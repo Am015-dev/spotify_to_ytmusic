@@ -94,7 +94,7 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
 
 // ---- readable table (rd.css): the centre card is the stage, the hand is whole cards, the picked card grows off the stage ----
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
-  const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.max(120,Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w));hd.style.setProperty('--rdhgap',g+'px')}
+  const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w);let ov=0;if(w<100){w=100;g=Math.floor((room-n*w)/Math.max(1,n-1));if(g<0){ov=g;g=0}}hd.style.setProperty('--rdhgap',g+'px');hd.style.setProperty('--rdhov',ov+'px')}  // PC: always one row (overlap a little past 100px)
   hd.style.setProperty('--rdhw',w+'px');
   // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
   const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),show=Math.min(rows,ph&&!matchMedia('(max-height:700px)').matches?2:1);

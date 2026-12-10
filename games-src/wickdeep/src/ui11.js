@@ -48,10 +48,14 @@
     var r = roomBox(); if (!r || sizing) return;
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
-    var minDock = innerHeight < 640 && q('#tray.hand3') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
+    var minDock = innerHeight < 640 && q('#tray.hand3') && !q('#tray.hand3 .fan.grid') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
       : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
+    var tr = $('tray'), hb = $('herobar'), pr = $('promptrow'), empty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info') && !(pr && pr.querySelector('button:not([hidden])'));   // by content, never by height (a slim dock squeezes its content to 0 px)
+    dock.classList.toggle('slim', !!empty);
+    if (empty && hb && dock.contains(hb)) dh = Math.round(hb.offsetHeight + 16 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // turns playing out: nothing to tap in the dock, the board gets the room
+    if (q('#tray.hand3 .fan.grid')) dock.classList.remove('slim');
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
     requestAnimationFrame(function () { sizing = false; resize(); });
@@ -60,9 +64,15 @@
   function fitHand() {
     var fan = q('#tray.hand3 .fan'); if (!fan) return;
     var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
-    if (PH()) { fan.style.removeProperty('--fw'); swipeHint(fan); return; }
+    if (PH()) {   // phone: every card whole on screen in 2 rows (compact faces; long-press for every word), no sideways scroll
+      fan.style.removeProperty('--fw'); fan.classList.add('grid'); fan.style.setProperty('--cols', Math.max(4, Math.ceil(n / 2))); fan.scrollLeft = 0;
+      swipeHint(fan); return;
+    }
     var w = fan.clientWidth - 16, cw = Math.floor((w - (n - 1) * gap) / n);
-    fan.style.setProperty('--fw', Math.max(124, Math.min(150, cw)) + 'px');   // fixall: >= 124px so ability text stays >= 14px; the rest scrolls with arrows
+    var fw = Math.max(124, Math.min(150, cw)); fan.style.setProperty('--fw', fw + 'px');   // fixall: >= 124px so ability text stays >= 14px
+    // too many for one row: 2 rows of compact cards (name, actions in words; no picture) so every card is whole on screen, no sideways scroll
+    var two = n * fw + (n - 1) * gap > w; fan.classList.toggle('grid', two); fan.classList.toggle('grid2', two);
+    if (two) { fan.style.setProperty('--cols', Math.ceil(n / 2)); fan.scrollLeft = 0; }
     arrows(fan);
   }
   // PC: when the hand is wider than its row, arrows at both ends scroll it (never under the plan panel)
@@ -95,6 +105,17 @@
     go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
     go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
   }
+  // zoom buttons step aside (hidden; pinch and drag still zoom) while any figure stands under them, so no monster or hero is covered
+  function zoomAside() {
+    var zb = $('zoombox'), bd = $('board'); if (!zb || !bd || !G || UI.mode !== 'play') { document.body.classList.remove('zfig'); return; }
+    var z = zb.getBoundingClientRect(), b = bd.getBoundingClientRect(), rr = CAM.z * 0.9, hit = false;
+    if (z.width) G.figs.forEach(function (f) { if (hit || !f.pos || f.hp <= 0 || !E.seen(G, f.pos)) return; var p = toScreen(f.pos), x = b.left + p.x, y = b.top + p.y;
+      if (x + rr > z.left && x - rr < z.right && y + rr > z.top && y - rr < z.bottom) hit = true; });
+    document.body.classList.toggle('zfig', hit);
+  }
+  setInterval(zoomAside, 300);
+  // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
+  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the board's middle: never on the hand, Go or the zoom buttons
   var _rd = renderDock; renderDock = function () {
     _rd(); toBar(); goInPlan(); fitHand();
     $('dock').classList.toggle('sel', !!q('#tray.hand3'));
@@ -103,6 +124,8 @@
   addEventListener('resize', function () { toBar(); fitHand(); setTimeout(sizeDock, 60); });
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); };
   setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } }, 700);
+  // the dock is sized when the tray's content changes (cards can arrive after renderDock's own sizing; a slim dock must never hold cards)
+  var sdq = 0; if (window.MutationObserver && $('tray')) new MutationObserver(function () { if (sdq) return; sdq = requestAnimationFrame(function () { sdq = 0; if (G && UI.mode === 'play') { fitHand(); sizeDock(); } }); }).observe($('tray'), { childList: true });
   // story banner never sits over an open window
   var mo = new MutationObserver(function () { document.body.classList.toggle('wd-win', !!q('.gx-drawer.on, .gx-drawer.open, #insp:not([hidden])')); });
   mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });

@@ -64,7 +64,7 @@
     checks: [{ kind: 'visible', sel: '.evart', name: 'event picture' },
       { kind: 'play', name: 'soak heals 20', snap: function () { return { hp: EDUI.R.hp }; }, steps: [{ sel: '[data-o="0"]' }], idle: idle, verify: function (b, a) { return a.hp === b.hp + 20 || ('hp ' + b.hp + '->' + a.hp); } }] });
   GXS.add({ id: 'ed-relic', name: 'Relics window', ask: 'Can you read your relics?', seed: 14, when: booted,
-    setup: function () { var U = EDUI; U.M = meta(4); U.turbo = true; U.R = ED.newRun(U.M, 'K', 0, 14, { noBless: true }); ['anchor', 'lantern', 'gem7'].forEach(function (id) { ED.gainRelic(U.R, id); }); U.R.ev = []; U.render(); document.querySelector('#b-relics').click(); return wait(300); },
+    setup: function () { var U = EDUI; U.M = meta(4); U.turbo = true; U.R = ED.newRun(U.M, 'K', 0, 14, { noBless: true }); ['anchor', 'lantern', 'gem7'].forEach(function (id) { ED.gainRelic(U.R, id); }); U.R.ev = []; U.render(); (document.querySelector('#b-relics') || document.querySelector('#b-deck')).click(); return wait(300); },   // phone: relics sit at the top of the deck window
     checks: [{ kind: 'fn', name: '4 relics listed', fn: function () { return document.querySelectorAll('#win .li').length === 4 || 'li ' + document.querySelectorAll('#win .li').length; } },
       { kind: 'tap', sel: '#win .x', name: 'close X', state: function () { return document.querySelector('#win').classList.contains('on'); }, expect: function (b, a) { return b && !a; } }] });
   GXS.add({ id: 'ed-over', name: 'Game over', ask: 'Is the run end clear?', seed: 15, when: booted,

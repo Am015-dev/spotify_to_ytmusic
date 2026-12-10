@@ -43,6 +43,7 @@ var CAMPX = (function () {
         return 'Bring ' + list(nn) + ' to war' + by;
       case 'walk': return 'Walk the Relic ' + g.n + ' steps' + (g.t ? ' with corruption at most ' + g.t : '') + by;
       case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + (g.own ? ' with your own hunts' : '') + by + (g.own ? ' Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.' : '');
+      case 'catch': return 'End ' + g.n + ' turns with a Rider on the Relic\'s region' + by;
       case 'hold': return 'Hold ' + list(g.rids) + (g.gar ? ' and keep ' + g.gar + ' soldier' + (g.gar > 1 ? 's' : '') + (g.rids.length > 1 ? ' in each' : ' there') : '') + until;
       case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
     }
@@ -62,6 +63,7 @@ var CAMPX = (function () {
       case 'clear': return !armyAt(G, g.rid, other(side)) && (!g.occ || !!armyAt(G, g.rid, side));   // g.occ (optional chapter rule): your army must stand there
       case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; }) && (!g.env || ((G.scn && G.scn.env) || 0) >= g.env);   // g.env (optional chapter rule): that many steps must be your own envoys / cards
       case 'kill': return X.kv(G, g) >= g.n;
+      case 'catch': return ((G.scn && G.scn.cg) || 0) >= g.n;   // hunting chapters: turns that ended with a Rider on the Relic's region
       case 'walk': return X.walked(G) >= g.n && (!g.t || G.F.taint <= g.t);   // g.t (optional chapter rule): a safe walk, corruption at most t
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side && (!g.gar || !G.scn || G.turn < G.scn.lim || X.gar(G, r, side) >= g.gar); });   // g.gar (optional chapter rule): that many of your soldiers in each place at the limit
       case 'safe': return G.F.taint < g.n && (!g.w || !G.scn || G.turn < G.scn.lim || X.walked(G) >= g.w);   // g.w (optional): the Relic must also walk w steps by the limit
@@ -76,6 +78,7 @@ var CAMPX = (function () {
   // called at the end of every turn (engine.js endActions) when G.scn is set
   X.check = function (G) {
     var s = G.scn; if (!s || G.win) return false;
+    if (s.goal.k === 'catch' && s.ct !== G.turn) { s.ct = G.turn; if (G.F.road < 0 && riderRegions(G).indexOf(G.F.loc) >= 0) s.cg = (s.cg || 0) + 1; }
     if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
     if (s.surge && G.turn % s.surge === 0) X.surge(G);   // optional chapter rule (off in the base game): the rival's reinforcements keep coming
     if (s.noend) return false;   // the arc sim records trajectories past the goal

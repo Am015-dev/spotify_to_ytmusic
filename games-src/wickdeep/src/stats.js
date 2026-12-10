@@ -54,7 +54,7 @@
   };
   D.monStats = function (type, L, elite) {
     var m = D.MON[type], r = D.STAT[type][elite ? 'e' : 'n'][Math.max(0, Math.min(7, L))];
-    return { hp: r.hp, mv: r.mv || 0, atk: r.atk || 0, rng: r.rng || 0, shd: r.shd || 0, ret: r.ret || 0, pierce: r.pierce || 0, tg: 1,
+    return { hp: r.hp, mv: r.mv === '-' ? null : r.mv || 0, atk: r.atk === '-' ? null : r.atk || 0, rng: r.rng || 0, shd: r.shd || 0, ret: r.ret || 0, pierce: r.pierce || 0, tg: r.tg || 1,   // '-' = dash (cannot do it)
       fly: m.fly || m.bur ? 1 : undefined, poi: m.poi, wnd: m.wnd, mud: m.mud };
   };
   D.bossHp = function (b, L, C) { return D.BSTAT[b][Math.max(0, Math.min(7, L))].hp * C; };

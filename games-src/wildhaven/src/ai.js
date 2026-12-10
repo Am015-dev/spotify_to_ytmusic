@@ -3,7 +3,7 @@
 var WHAI = (function () {
   var WH_ = (typeof module !== 'undefined' && typeof require === 'function') ? require('./engine.js') : WH;
   var CFG = {
-    easy: { noise: 0.2, roll: 3, cand: 10, depth: 5, look: 1, cand2: 6, plan: true },   // challenge pass: Easy is the same player with a little noise and shallow look-ahead (was near-random: random clicks won 25%)
+    easy: { noise: 0.1, roll: 3, cand: 10, depth: 5, look: 1, cand2: 6, plan: true },   // challenge pass: Easy is the same player with a little noise and shallow look-ahead (was near-random: random clicks won 25%; 10 Dec: 20% -> 10% noise, random won 3/40 quick games vs Easy, now 1/150)
     normal: { noise: 0, roll: 5, cand: 14, depth: 8, look: 2, cand2: 8, plan: true },
     hard: { noise: 0, roll: 12, cand: 60, depth: 14, fin: true, look: 4, cand2: 14, plan: true, zoo: true, wb: true },
   };
