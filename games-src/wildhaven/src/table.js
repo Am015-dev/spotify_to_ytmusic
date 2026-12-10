@@ -542,16 +542,7 @@ var WHT = (function () {
     if (!DIET) { var pads = ['on', 'the', 'table'], pi = 0; if (w.length && w.length < 4) { w.push('to'); w.push('continue'); } while (w.length && w.length < 4) w.push(pads[pi++ % 3]); }
     return w.join(' ');
   }
-  var aiPick = { key: '', a: null };
-  function suggest(G, P) {   // the action the Normal AI would play now (it thinks on your view of the table: no hidden cards); rules below are the fallback
-    try {
-      var key = G.turn + '|' + G.pend.length + '|' + G.log.length;
-      if (aiPick.key !== key) { aiPick.key = key; aiPick.a = null; var mv = window.WHAI && WHAI.choose(WH.clone(G), 'normal'); if (mv && mv.t === 'act' && !mv.x) aiPick.a = mv.a; }
-      if (aiPick.a && P.acts[aiPick.a]) return aiPick.a;
-    } catch (e) { }
-    return suggestRules(G, P);
-  }
-  function suggestRules(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
+  function suggest(G, P) {   // which action card a sensible player would pick now (same order the ghost hand teaches)
     var H = WHP.seat(), p = G.pl[H], C = WH.CARD;
     var animals = p.hand.filter(function (id) { return C[id] && C[id].type === 'animal'; });
     var free = p.bld.some(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; });
@@ -563,17 +554,16 @@ var WHT = (function () {
     var rightOf = function (target) { var ts = (p.slots || []).indexOf(target), best = null, bs = -1; ['cards', 'sponsors', 'assoc', 'build', 'animals'].forEach(function (a) { var si = p.slots.indexOf(a); if (a !== target && P.acts[a] && si > ts && si > bs) { bs = si; best = a; } }); return best; };   // playing the right-most card moves every card before it up a slot
     var bStr = (p.slots || []).indexOf('build') + 1;   // Build can make a pen up to its slot number now
     var housed = afford.length > homeless.length;   // some animal you can pay for already has a pen it may live in
-    var empties = p.bld.filter(function (b) { return /^enc/.test(b.type) && !b.occ && !b.blocked; }).length;
-    var buildable = (housed || empties >= 2) ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
+    var buildable = (housed || free) ? [] : homeless.filter(function (id) { return C[id].std !== false && (C[id].size || 1) <= bStr; });   // no new pen while a waiting pen fits an animal you hold; special-house animals never need a pen
     if (buildable.length && P.acts.build) return 'build';   // an animal you can pay for has no pen yet, and Build can make one big enough
-    if (homeless.length && !buildable.length && !housed && empties < 2) { var other = rightOf('build'); if (other) return other; }   // too big for Build today: play another card, Build moves up a slot
+    if (homeless.length && !buildable.length && !housed && !free) { var other = rightOf('build'); if (other) return other; }   // too big for Build today: play the right-most card, Build moves up   // too big for Build today: play another card, Build moves up a slot
     if (free && animals.length && !P.acts.animals) {   // a pen waits but Animals is too weak: play a card to its right, so Animals moves up a slot
       var right = rightOf('animals');
       if (afford.length && right) return right;
     }
     if (free && animals.length && !afford.length && P.acts.sponsors) return 'sponsors';   // pens wait but the animals cost more than you have: take money (never another empty pen)
-    if (P.acts.cards) return 'cards';   // pens are waiting (or no animals yet): get animals
-    if (animals.length && P.acts.build) return 'build';
+    if (P.acts.cards && p.slots.indexOf('cards') > 0) return 'cards';   // pens are waiting (or no animals yet): get animals (never from slot 1: it changes nothing)
+    var rm = rightOf('none'); if (rm) return rm;
     if (P.acts.cards) return 'cards';
     return ['build', 'animals', 'sponsors', 'assoc'].filter(function (a) { return P.acts[a]; })[0] || null;
   }
@@ -801,7 +791,7 @@ var WHT = (function () {
         var sizes = animals.map(function (id) { return C[id].std === false ? 9 : C[id].size; }).filter(function (z) { return z < 9; }).sort();
         var chips = (P.chips || []).filter(function (c) { return /^enc/.test(c.b); });
         var pick = null; sizes.some(function (z) { pick = chips.filter(function (c) { return c.size >= z; }).sort(function (x, y) { return x.size - y.size; })[0]; return !!pick; });
-        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || []).filter(function (c) { return c.b === 'pavilion'; })[0] || (P.chips || [])[0];   // no pen tile: a pavilion adds appeal
+        if (!pick) pick = chips.sort(function (x, y) { return y.size - x.size; })[0] || (P.chips || [])[0];
         if (pick) return q('[data-chip="' + pick.b + '"]');
       }
       var need = animals.map(function (id) { return C[id]; }).filter(function (a) { return a && (a.rock || a.water); })[0];
