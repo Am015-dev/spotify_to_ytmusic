@@ -314,3 +314,14 @@ html.rd.ph .gxc-act b{position:static!important;transform:none!important;font-si
 html.rd .gxc-lab{font-size:15px!important}html.rd .gxc-node.locked .gxc-lab{opacity:.85!important}html.rd:not(.ph) .gxc-act b{font-size:15px!important}  /* story map: chapter labels readable, locked ones less faded */
 html.rd #dkCard .opts .btn{padding-left:22px!important;padding-right:16px!important}  /* card menu options: text clear of the painted button edge */
 html.rd body:has(.gxst-card) .bffloat{z-index:calc(var(--gxst-z,100) - 1)!important}  /* lesson card stays on top of the floating +1 numbers */
+/* phone, 3 or 4 monsters in one fight: the row uses the whole table width (over the decks) and the cards sit side by side, never on top of each other */
+html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.arena{grid-column:1/-1!important;grid-row:1!important;z-index:4;width:auto!important;max-width:none!important}
+html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]){width:100%!important;grid-column:auto!important;justify-content:center!important;gap:6px!important}
+html.rd.ph .arena .row.mons[style*="--n:3"]>.mon{flex:0 0 112px!important;width:112px!important}
+html.rd.ph .arena .row.mons[style*="--n:4"]>.mon{flex:0 0 86px!important;width:86px!important}
+html.rd.ph .arena .row.mons[style*="--n:3"] .card.stg{--w:112px!important;width:112px!important;margin:0!important}
+html.rd.ph .arena .row.mons[style*="--n:4"] .card.stg{--w:86px!important;width:86px!important;margin:0!important}
+html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile.pl{grid-column:1!important;grid-row:1!important}
+html.rd.ph .felt:has(.row.mons:is([style*="--n:3"],[style*="--n:4"]))>.pile.pr{grid-column:3!important;grid-row:1!important}
+html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]) .card.stg .cx{display:none!important}  /* 3+ monsters: name, level and treasure; tap a card for its full text */
+html.rd.ph .arena .row.mons:is([style*="--n:3"],[style*="--n:4"]) .card.stg{height:auto!important;min-height:0!important}

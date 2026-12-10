@@ -231,3 +231,10 @@ data and chapter-rule tuning has run out of levers for them.
   much as the bot (e.g. 3+1 and limit 11: competent 12/32, random 4/32). Not kept.
 - c11: AI now counts the safe walk's steps (goal.w) in its goal value (it ignored them); no change in results (competent 3-4/16,
   losses are corruption reaching 5). Shorter walks or a looser corruption cap let random through (3-6/16). Not kept.
+
+## Round 15 (10 Dec): hold-defence AI tried, no count change (about 44/60)
+- AI threat term for hold goals (chapter side reinforces a held place next to a stronger enemy army), on seeds 0-15 vs the round-13
+  count: c02 0 -> 5/16, c19 6 -> 9, c59 6 -> 9, c17 9 -> 11; but c09 8 -> 14 (over band), c56 7 -> 4, c37 6 -> 4, c50 7 -> 10, the rest
+  within noise. No chapter gained a pass that would not be lost elsewhere: reverted.
+- c02 with 1-2 more defenders at Pontika (garrison 1, so camp-test's starting-position hold still wins): competent = random
+  (0/32 or 6/32 each). Not kept.

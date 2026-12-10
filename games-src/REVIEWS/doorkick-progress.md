@@ -45,6 +45,12 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
   (turns 81, 96), PC losing (turns 24-110). Random play has lost every finished game on both engines.
+- Pass-and-play (Friends on one device, 4 players) on WebKit: a full round with the pass screen ('I'm Tansy: show my cards')
+  before every hand, Kick / Loot / End turn / Discard for me per player, and 'Let X go on' for rivals holding a curse.
+- The 'How to win' card closed only on a finger press; its Got it button now also works by keyboard (Enter) or Escape.
+- All 10 lessons open on WebKit with a one-line goal, no page error and no text under 11.5 px; lesson 8 (Charity) passes
+  with three stars through the one-tap "Give away for me" (it keeps both level cards).
+- Start screen sweep on WebKit: every button answers (the only no-change tap is re-choosing the already chosen mode).
 - Lesson 4 "Run away" on WebKit: one tap on Run -> three stars and the rule explained.
 - Run away in a losing fight works on PC and WebKit (Bad Stuff applied, turn moves on).
 - Round 14:10: 4 of 6 runs finished with no stuck state: losing WebKit (turn 78) and PC (turn 72), sensible WebKit (turn 101)

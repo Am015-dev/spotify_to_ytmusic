@@ -253,7 +253,8 @@ const GOAL_TXT={win:'Be the first hero to reach level 10.',pts:['Beat a monster:
 function dkGoal(){if(document.getElementById('dkgoal'))return;const o=document.createElement('div');o.id='dkgoal';o.setAttribute('role','dialog');o.setAttribute('aria-label','How to win');
   const me=typeof viewSeat==='function'&&G?viewSeat():-1;const lv=me>=0&&G.pl[me]?G.pl[me].lvl:1;
   o.innerHTML=`<div class="dkg paper"><p class="dkgk">How to win</p><p class="dkgw">${GOAL_TXT.win}</p><ul>${GOAL_TXT.pts.map(t=>`<li>${t}</li>`).join('')}</ul><p class="dkgy">You are level <b>${lv}</b> of 10</p><button class="btn primary" type="button">Got it</button></div>`;
-  document.body.appendChild(o);UI.goalAt=Date.now()}
+  document.body.appendChild(o);UI.goalAt=Date.now();const gb=o.querySelector('button');if(gb){gb.addEventListener('click',()=>dkGoalClose());try{gb.focus({preventScroll:true})}catch(e){}}}   // keyboard and Enter close it too, not only a finger
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('dkgoal'))dkGoalClose()});
 function dkGoalClose(){const o=document.getElementById('dkgoal');if(o)o.remove()}
 document.addEventListener('pointerdown',e=>{const o=document.getElementById('dkgoal');if(o&&Date.now()-(UI.goalAt||0)>250){e.preventDefault();e.stopPropagation();setTimeout(dkGoalClose,0);return}
   if(e.target.closest&&e.target.closest(document.documentElement.classList.contains('ph')?'#phchip':'#phchip,#docktitle')&&!document.querySelector('.gxh-bub,.gxh-card,#bfrev')&&typeof G!=='undefined'&&G)dkGoal()},true);
