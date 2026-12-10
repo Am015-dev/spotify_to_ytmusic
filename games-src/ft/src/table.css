@@ -149,4 +149,6 @@ html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #b
 html body #bd #grid .tile .mp,html body #bd #grid .tile .mg,html body #bd #grid .tile .mg b{pointer-events:none}   /* a pawn that pokes past its tile (lifted hand, crowded stack) never takes the tap meant for the tile under the finger */
 html body #bd #grid .tile.owned .ms{transform:none!important}   /* the old 6 px nudge pushed a claimed tile's people into its name plate */
 html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}html body #bd #grid .tile.pt-t4 .ms,html body #bd #grid .tile.pt-t5 .ms{column-gap:1px!important}   /* crowded: start at the left edge so any spill is measurable (centred, it spilled out both sides) */
-html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:none!important}   /* the most crowded tiles: one pawn per tribe beside its ×N count */
+/* 5 tribes on one tile cannot fit one row: two rows over the tile's whole height, real stacked pawns (as on a board) and no count chips (long-press lists the counts) */
+html body #bd #grid .tile.pt-t6 .ms{flex-wrap:wrap!important;top:2px!important;align-content:flex-end!important;row-gap:1px!important;column-gap:4px!important;justify-content:center!important}
+html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:inline-block!important;margin-left:calc(var(--pms) * -.3)!important}html body #bd #grid .tile.pt-t6 .ms .mg b{display:none!important}
