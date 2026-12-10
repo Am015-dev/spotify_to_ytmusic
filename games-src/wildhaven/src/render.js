@@ -273,7 +273,7 @@ var WHR = (function () {
         // one animal per cell; more animals than cells (big houses) share cells two by two, smaller
         var per = Math.max(1, Math.ceil(an.length / Math.max(1, slots.length)));
         an.forEach(function (aid, j) {
-          var sc = slots[Math.floor(j / per) % Math.max(1, slots.length)] || cc[0], sub = j % per, R = per === 1 ? 14.5 : 9, ox = per === 1 ? 0 : (sub - (per - 1) / 2) * 19;
+          var sc = slots[Math.floor(j / per) % Math.max(1, slots.length)] || cc[0], sub = j % per, R = per === 1 ? 16 : 9.5, ox = per === 1 ? 0 : (sub - (per - 1) / 2) * 19;
           g.appendChild(animalTok(seat, aid, sc.x + ox, sc.y, R, ((bi * 3 + j) % 7) * 0.37, cellClip(sc.k), sc.k));
         });
         if (enc && an.length) {   // the pen's other cells are lived in: a bush, a log, a water trough (small, centred, inside the cell)
