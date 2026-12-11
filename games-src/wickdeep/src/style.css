@@ -932,3 +932,4 @@ body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next ste
 #setd .gx-set-nav{flex-wrap:wrap}#setd .gx-chip{width:auto!important;min-width:44px;padding:0 12px!important;border-radius:22px!important;white-space:nowrap}
 html.desk h3.dh{display:inline-block;background:rgba(14,9,6,.88);border:1px solid #6b4a24;border-radius:6px;padding:3px 8px;position:relative;z-index:2}   /* desk column headings stay readable over the table art */
 html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%,#1d130b 55%,#0c0806 100%)}   /* a lit table from the first frame: never a black void while the art decodes */
+#board > #hintbtn{position:absolute;left:6px;bottom:6px;z-index:5;min-height:44px}   /* phone: Hint sits in the board corner and never takes a row from the cards */
