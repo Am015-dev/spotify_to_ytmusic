@@ -43,7 +43,7 @@ fs.mkdirSync(OUT, { recursive: true });
     idleSince = Date.now();
     const before = await sig();
     await p.waitForTimeout(700);   // a person looks before tapping
-    { const st2 = await look(); if (st2.tap && st2.what === st.what) st = st2; }   // the camera may have slid while the person looked: tap where the thing is now
+    { const st2 = await look(); if (st2.tap && st2.what === st.what) st = st2; else if (st2.what !== st.what) continue; }   // the highlight moved on while the person looked: follow the new one   // the camera may have slid while the person looked: tap where the thing is now
     if (st.book) { res.book = (res.book || 0) + 1; (res.bookAfter = res.bookAfter || []).push(res.lastTap || ''); }   // a window a person would close; note what opened it
     else res.lastTap = st.what + ' @' + st.tap.x + ',' + st.tap.y;
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
