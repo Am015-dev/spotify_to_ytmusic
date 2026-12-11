@@ -45,6 +45,7 @@
       cards.forEach(function (k) { if (k.k === 'p') v -= 8; if (k.k === 'n' && !fieldable(G, k)) v += 3; });
       S.hand.forEach(function (h) { if (m.cards.indexOf(h.id) < 0 && blockedBy(cu2, h)) v += 4; });
       if (me - cards.length < 2) v -= 10;
+      if (!G.woke.some(function (x) { return x.by === G.cur; }) && G.woke.length < G.np) v -= 18;
       v += riverRisk(cards.length);
     } else if (m.t === 'give') {
       var T = G.seats[m.to], tl = ED.cardsLeft(T);
@@ -75,13 +76,36 @@
       var v = ED.openSpaces(G.rows[r]) === 1 ? 5 : 1; if (v > bv) { bv = v; bestR = r; } } });
     ED.setDisc(G, seat, 0, bestR);
   }
+  // stronger seat: try the top K moves, each in R games played out by the teammates' habits; hidden cards (other hands, all decks) are reshuffled
+  // before each try, so the seat never uses what it cannot see.
+  function think(G, o) {
+    o = o || {}; var K = o.k || 5, R = o.r || 6, cap = o.cap || 40, seed = (G.seed ^ (G.turn * 2654435761)) >>> 0, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var M = ED.legalMoves(G).map(function (m) { return { m: m, v: score(G, m) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K);
+    if (M.length < 2) return M[0] && M[0].m;
+    var me = G.cur, b = null, bv = -1e9;
+    M.forEach(function (c) {
+      var tot = 0;
+      for (var i = 0; i < R; i++) {
+        var H = ED.clone(G), pool = [];
+        H.seats.forEach(function (S, s) { if (s !== me) pool = pool.concat(S.hand); pool = pool.concat(S.deck); });
+        for (var j = pool.length - 1; j > 0; j--) { var k = Math.floor(rnd() * (j + 1)), t = pool[j]; pool[j] = pool[k]; pool[k] = t; }
+        H.seats.forEach(function (S, s) { if (s !== me) S.hand = pool.splice(0, S.hand.length); S.deck = pool.splice(0, S.deck.length); });
+        H.seed = (rnd() * 4294967295) >>> 0;
+        ED.play(H, c.m); var n = 0;
+        while (!H.over && n < cap) { var s0 = H.cur; ED.play(H, best(H, rnd)); signal(H, s0); n++; }
+        tot += H.over === 'win' ? 3 : H.over === 'lose' ? ED.nStars(H) * 0.3 + n * 0.005 : ED.nStars(H) * 0.4 + 0.5;
+      }
+      var v = tot / R + c.v * 0.002; if (v > bv) { bv = v; b = c.m; }
+    });
+    return b;
+  }
   function randomMove(G, rnd) { var M = ED.legalMoves(G); return M[Math.floor((rnd || Math.random)() * M.length)]; }
   // play one whole game headless: policy 'bot' | 'random'
   function playGame(o) {
     var G = ED.newGame(o), t = 0, r = o.rseed || 1, rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
-    while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
+    while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { score: score, best: best, signal: signal, randomMove: randomMove, playGame: playGame };
+  var B = { score: score, best: best, think: think, signal: signal, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);
