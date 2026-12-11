@@ -563,7 +563,7 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 #wht.wht-pc .wht-acts .wht-an { position: static; flex: none; height: auto; padding: 2px 2px 1px; line-height: 1.15; white-space: nowrap; font-size: clamp(11px, 13.5cqi, 16px); }
 #wht.wht-pc .wht-acts .wht-apow { position: static; flex: none; padding: 0 4px 4px; font-size: clamp(9px, 11.5cqi, 14px); line-height: 1.1; }
 /* a fanned hand on PC: a card mostly covered by the next one shows its picture, not a cut name (hover or select shows it whole) */
-#wht.wht-pc .wht-hand.wht-fanned .wht-card:not(:last-child):not(.wht-sel):not(:hover) .wht-cname { visibility: hidden; }
+#wht.wht-pc .wht-hand.wht-fanned .wht-card:not(:last-child):not(:hover) .wht-cname { visibility: hidden; }
 /* phone: the track label and the action names fit Safari's wider glyphs too (WebKit measured 'Conservation' 5 px past its 84 px slot) */
 #wht.wht-ph .wht-stlab { font-size: 12px; letter-spacing: -.2px; }
 #wht.wht-ph .wht-acts .wht-act { container-type: inline-size; }
@@ -803,3 +803,19 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-dock { align-content: flex-start; padding-top: 4px; }
 #wht.wht-pc.wht-evon:not(.wht-sl) { grid-template-columns: clamp(220px, 19vw, 380px) minmax(0, 1fr) clamp(264px, 24vw, 320px) !important; }   /* a story card needs its width */
 #wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-hand { background: rgba(120, 90, 40, .16); box-shadow: none; margin: 4px -4px 0; }   /* your hand lies on your board's front ledge */
+/* the opening 8-card hand on a phone: two straight rows of 4, every name whole (a fan hid each name under the next card) */
+#wht.wht-ph .wht-hand.wht-many { flex-wrap: wrap; align-content: flex-end; gap: 4px; --cw: 80px; --ch: 88px; }
+#wht.wht-ph .wht-hand.wht-many .wht-cpic { height: 48%; } #wht.wht-ph .wht-hand.wht-many .wht-cname { top: 48%; bottom: 4px; }
+#wht.wht-ph .wht-hand.wht-many .wht-card { margin-left: 0 !important; --r: 0deg !important; }
+/* a phone on its side: while the hand is up the action cards step aside (as in portrait) and the hand wraps in their column */
+#wht.wht-sl.wht-handon .wht-right > .wht-acts { display: none; }
+#wht.wht-sl.wht-handon .wht-hand { flex-wrap: wrap; align-content: flex-start; gap: 4px; --cw: 52px; --ch: 70px; }
+#wht.wht-sl.wht-handon .wht-hand .wht-card { margin-left: 0 !important; --r: 0deg !important; }
+#wht.wht-ph:has(.wht-hand.wht-many), #wht.wht-ph.wht-short:has(.wht-hand.wht-many) { --dockR: 318px; }   /* the two rows need the room; the map waits smaller while you choose */
+#wht.wht-pc.wht-sl.wht-handon:has(.wht-hand.wht-many) { grid-template-columns: 150px minmax(0, 1fr) 236px; }   /* the opening 8: two rows of 4 */
+#wht.wht-sl.wht-handon .wht-hand { padding-top: 14px; }   /* room for a lifted (picked) card */
+#wht.wht-sl .wht-hand .wht-cname, #wht.wht-sl .wht-hand .wht-cname.wht-lw { font-size: 0 !important; }   /* too narrow for a whole name: tap a card to read it */
+#wht.wht-sl.wht-handon .wht-hand.wht-many { --cw: 54px; --ch: 72px; }
+#wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 66px; }   /* a journey start deals 10: still two rows (5 a row) */
+#wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(11)) { --cw: 54px; }
+#wht.wht-sl.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 43px; --ch: 60px; }

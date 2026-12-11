@@ -376,7 +376,7 @@ var WHT = (function () {
       c.style.setProperty('--i', i); c.style.setProperty('--r', ((i - (n - 1) / 2) * Math.min(narrow() ? 3 : 4, 22 / Math.max(1, n))).toFixed(1) + 'deg');
       h.appendChild(c);
     });
-    h.classList.toggle('wht-many', n >= 7 && narrow());   // a long phone hand (the opening 8) uses narrower cards, so every strip shows its name
+    h.classList.toggle('wht-many', n >= 7 && (narrow() || innerHeight < 520));   // a long phone hand (the opening 8) uses narrower cards, so every strip shows its name
     var cw = (h.firstElementChild && h.firstElementChild.offsetWidth) || parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - (narrow() ? 12 : 44);   // phone: the hand pile lives in the bottom row now, the fan gets the full width
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
@@ -977,6 +977,7 @@ var WHT = (function () {
     WHP.hooks.render.push(function (G, P) { render(G, P); });
     // PC: an open window stands beside the table, never over its action cards and coins (the ResizeObserver below re-lays the map)
     function side() { var d = document.querySelector('.gx-drawer.on'); if (!root) return; var r = d && d.getBoundingClientRect(), w = r && !narrow() && innerHeight >= 520 && innerWidth - r.width >= 700 ? Math.round(r.width) + 16 : 0, lft = w && r.left < innerWidth / 2;
+      var T = $('#wh-title'); if (T) T.style.paddingRight = w && !lft ? w + 'px' : '';   // the title screen steps aside too (Menu from its gear covered the Lessons tile)
       root.style.paddingRight = w && !lft ? w + 'px' : ''; root.style.paddingLeft = lft ? w + 'px' : ''; root.style.gridTemplateColumns = w ? '0 minmax(0, 1fr) 190px' : ''; if (R.left) R.left.style.display = w ? 'none' : ''; }   // a window is modal: the seats wait (not visibility:hidden: the big map shares its pattern ids with the seat boards), the map and your cards keep the room
     var scr = document.querySelector('.gx-scrim'); if (scr && window.MutationObserver) new MutationObserver(side).observe(scr, { attributes: true, attributeFilter: ['class'] });
     var rz = null, relay = function () { side(); clearTimeout(rz); rz = setTimeout(function () { if (WHP.game()) WHP.render(); }, 140); };
