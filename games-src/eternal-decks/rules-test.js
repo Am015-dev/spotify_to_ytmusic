@@ -113,10 +113,10 @@ T('invariants', bad === 0, bad + ' broken');
 const rate = (np, policy, N, o) => { let w = 0; for (let g = 0; g < N; g++) if (B.playGame(Object.assign({ seed: g * 13 + 5, players: np, rseed: g + 9, policy }, o)).over === 'win') w++; return Math.round(100 * w / N); };
 const out = [];
 for (const np of [2, 3, 4]) {
-  const r = rate(np, 'random', NG), h = rate(np, 'bot', NG), s = rate(np, 'smart', NS);
-  out.push(np + 'p random ' + r + '% (' + NG + ' games), habits ' + h + '% (' + NG + '), AI teammates ' + s + '% (' + NS + ')');
+  const r = rate(np, 'random', NG), h = rate(np, 'bot', NG), s = rate(np, 'team', np === 4 ? NS : NG);
+  out.push(np + 'p random ' + r + '% (' + NG + ' games), habits ' + h + '% (' + NG + '), in-game AI team ' + s + '% (' + (np === 4 ? NS : NG) + ')');
   T('random-' + np, r <= 5, 'random wins ' + r + '%');
-  T('ai-' + np, s >= 40, 'AI teammates win ' + s + '%');
+  T('ai-' + np, s >= 40 && s <= 75, 'AI team wins ' + s + '% (band 40-75)');
 }
 console.log(out.join('\n'));
 console.log((fail ? 'FAILED ' + fail : 'rules-test OK') + ' (' + n + ' checks)'); process.exit(fail ? 1 : 0);

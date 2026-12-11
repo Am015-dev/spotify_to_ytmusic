@@ -99,13 +99,15 @@
     });
     return b;
   }
+  // the in-game teammate: plain habits at 2-3 players, lookahead at 4 (the hardest count), so every count lands near the 40-70% band
+  function teamMove(G) { var x = (G.seed ^ (G.turn * 40503)) >>> 0; return G.np >= 4 ? think(G, { k: 4, r: 4, cap: 30 }) : best(G, function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }); }
   function randomMove(G, rnd) { var M = ED.legalMoves(G); return M[Math.floor((rnd || Math.random)() * M.length)]; }
   // play one whole game headless: policy 'bot' | 'random'
   function playGame(o) {
     var G = ED.newGame(o), t = 0, r = o.rseed || 1, rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
-    while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
+    while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : o.policy === 'smart' ? think(G, o) : o.policy === 'team' ? teamMove(G) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
     return G;
   }
-  var B = { score: score, best: best, think: think, signal: signal, randomMove: randomMove, playGame: playGame };
+  var B = { score: score, best: best, think: think, teamMove: teamMove, signal: signal, randomMove: randomMove, playGame: playGame };
   if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
 })(this);

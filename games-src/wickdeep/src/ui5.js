@@ -107,7 +107,10 @@
       var o = Object.assign({}, b); if (o.t === 'Ready') o.t = 'Go'; if (!o.id) o.id = 'pb-' + String(o.t).toLowerCase().replace(/[^a-z0-9]+/g, '');
       return o;
     });
-    _sp(text, btns); nxUpdate();
+    var oldH = document.querySelector('#board > #hintbtn'); if (oldH) oldH.remove();
+    _sp(text, btns);
+    var hb = $('hintbtn'); if (hb && innerWidth < 700 && hb.parentNode !== $('board')) $('board').appendChild(hb);   // phone: Hint lives in the board corner (a prompt-row button squeezed the played cards under the hero bar)
+    nxUpdate();
   };
   var _rb = renderBar; renderBar = function () { _rb(); $('roundc').textContent = G.round ? 'Round ' + G.round : 'Setup'; var on = E.EL.some(function (e) { return G.el[e] > 0; }); $('els').hidden = !on; if (on && !NX.said.el) { NX.said.el = 1; toast('An element is charged (glowing icon at the top): some cards can use it for a bonus.'); } };
 

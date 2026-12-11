@@ -25,7 +25,7 @@ Hearth row: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yellow
 - R3 Each player has 2 Signal stones. STATED(HTP)
 - R4 Two players: each also shuffles a second colour's Starting Deck, removes 3 unseen and puts the other 2 under their Player Deck (7 cards). STATED(RB)
 - R5 Three players: the 3-player Gem card replaces the "any two" and "any three" recipes with one "any one card" recipe (7 Gems instead of 8; fewer cards spent). DESIGNED (RB only says Gems are fewer and decks run out less often)
-- R6 The Field has 3 rows of 9 spaces. Three sleeping Eternals stand at the right end of each row, so a fresh row has 6 open spaces. DESIGNED (RB: Eternals at the row end shift right after a waking; 9 Eternals, 4 laps per row; the space count is not given)
+- R6 The Field has 3 rows of 6 spaces. Three sleeping Eternals stand at the right end of each row, so lap 1 has 3 open spaces, then 4, 5 and 6 as Eternals leave. DESIGNED (RB: Eternals at the row end shift right after a waking; 9 Eternals, 4 laps per row; the space count is not given. 9 spaces made every bot team lose 100%; 6 gives the balance below)
 - R7 Stage A rows: top = Summit (each number higher than the last), middle = Hollow (each lower), bottom = Hearth (no order). Row rules never change in Stage A. STATED(HTP, RB beginner setup)
 - R8 The River Bonus pile holds 3 River Prisms on top of the Last Light card. STATED(RB)
 - R9 3 Favor tokens, 8 Gems (one per recipe), 6 Stars on the board. STATED(RB)
@@ -49,7 +49,7 @@ Hearth row: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yellow
 ## Waking an Eternal (revival)
 - R22 Filling the last open space of a row (the one next to the Eternals) wakes ONE Eternal of that row; the player who placed the card picks which. STATED(HTP, RB)
 - R23 That Eternal goes to the next space of the Waking line; its 8 cards go under the same player's Player Deck (never split). STATED(HTP, RB)
-- R24 The row's cards go to the discard pile; the other Eternals shift right, so the next lap has one more space (6, 7, 8, then 9). STATED(RB: discard + shift); lap lengths follow from R6 (DESIGNED)
+- R24 The row's cards go to the discard pile; the other Eternals shift right, so the next lap has one more space (3, 4, 5, then 6). STATED(RB: discard + shift); lap lengths follow from R6 (DESIGNED)
 - R25 The woken Eternal's curse is active from now until a Gem covers it. STATED(HTP, RB)
 - R26 Filling a row on its 4th lap (no Eternals left) gives a bonus and closes the row (no more cards there): Summit: the Hearth bonus card turns another open row into a Hearth row; Hollow: all Favor tokens come back; Hearth: gain a Star. STATED(RB)
 
@@ -69,7 +69,7 @@ Hearth row: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yellow
 ## Ability cards
 - R34 An ability card is played to the discard pile and its power happens; or it may go to the River with no power. STATED(FAQ, RB)
 - R35 Summit Eternal ability cards (Ashwing, Saltsinger, Hollow Crown) go on the Crown stand; the third one there gives a Star. STATED(RB)
-- R36 Pale Lantern: everyone shows their hand until the end of the turn. STATED(RB)
+- R36 Pale Lantern: everyone shows their hand until the end of the turn. STATED(RB). On screen the teammates' hands stay face up through the next player's turn so you can read them. DESIGNED (digital timing)
 - R37 Rattlebones: get back one spent Favor token. STATED(RB)
 - R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe). STATED(RB)
 - R39 Mirrorveil: put a Prism card from the discard pile back on the River Bonus pile. STATED(RB)
@@ -86,6 +86,14 @@ Hearth row: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yellow
 
 ## Signal stones and talk
 - R48 You may never say the number or colour of a card in your hand. Signal stones are put on a row or the River at any time, for free, to show where you want to play next. STATED(HTP, FAQ, RB). In this version: AI teammates place a stone where they plan to play and avoid taking a row a teammate has signalled unless they finish it. DESIGNED (AI behaviour)
+
+## Balance (node rules-test.js, Stage A)
+| players | random play | habits bot | in-game AI team |
+|---|---|---|---|
+| 2 | 0% (200) | 72% (200) | 72% (200, habits) |
+| 3 | 0% (200) | 55% (200) | 57% (200, habits) |
+| 4 | 0% (200) | 34% (200) | 60% (30, lookahead) |
+The in-game teammates use habits at 2-3 players and a hidden-information lookahead at 4 (they reshuffle every card they cannot see before each try).
 
 ## Stages B-F
 Not built yet (owner order: only after Stage A is verified). RB: they use 4 Keys instead of Stars, different row cards and objectives.
