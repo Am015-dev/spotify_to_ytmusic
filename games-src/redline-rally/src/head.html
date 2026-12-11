@@ -241,8 +241,9 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 #game .gx-bar #hintT,#game .gx-bar #sndB,.gxst-q{display:none!important}
 @media (max-height:520px){#game .gx-bar h1,#tTrk{display:none}}
 @media (max-height:520px) and (max-width:999px){html #game{--cw:48px}html #game #trk,html #game .gx-dock-head{display:none}html #game .cd .t,html #game .cd .k{font-size:13px}html #game #msg{min-height:28px;padding:2px 8px}html #game #tray{display:none}html #game #hand{row-gap:0}html #game #acts{position:sticky;bottom:0;z-index:3;background:var(--panel);padding-top:4px}}
-@media (min-width:900px){#game .gx-ibtn,#game .gx-ibtn span,.stand small,#banner.rate,.gxc-sh-t small,.gxc-tag,.gxc-small,.gxc-act b,.gxc-act small,.gxc-lab,.gxc-node .gxc-st{font-size:16px}}
+@media (min-width:900px){html body #game .gx-ibtn,html body #game .gx-ibtn span,html body .stand small,html body .gxse-ban small,html body .gx-goal-k,html body #banner.rate,html body [class^=gxc-] small,html body .gxc-tag,html body .gxc-small,html body .gxc-act b,html body .gxc-act small,html body .gxc-lab,html body .gxc-node .gxc-st{font-size:16px!important}html body #modal .stand small,html body #modal .stand div small,html body .gxse-ban small,html body div.gxc-scene .gxc-sc-title{font-size:18px!important}}
 #tray,#trk{cursor:pointer}
 body:has(.gx-drawer.on) #game .gx-dock{visibility:hidden}   /* a Rules/Menu drawer covers part of the dock: hide it while open so nothing sits half-covered */
+@media (max-height:520px) and (min-width:560px){#title .tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:6px;align-items:center;width:min(780px,96vw);padding:12px 18px;max-height:none}#title .tbox>.logo{grid-column:1;grid-row:1/4;align-self:end;margin:0;font-size:32px;line-height:1.1}#title .tbox>.logo small{font-size:16px;letter-spacing:.18em}#title .tbox>.lede{grid-column:1;grid-row:4/6;align-self:start;margin:0}#title .tbox>:not(.logo):not(.lede){grid-column:2}}
 </style>
 </head>
