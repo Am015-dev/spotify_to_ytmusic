@@ -240,3 +240,7 @@ function t2Real() {
   UI.prologue = false; if (pro && typeof GXC !== 'undefined') { G = null; UI.started = false; showStart(); GXC.open(); return; }
   UI.lvl = 'easy'; newGame('vs', { lvl: 'easy', first: 0 });
 }
+
+// Safari only turns a tap into a click on focusable/clickable elements: every tappable [data-a] that is not a button gets tabindex.
+(function () { function fix(r) { try { var l = r.querySelectorAll ? r.querySelectorAll('[data-a]:not(button):not(a):not([tabindex])') : []; Array.prototype.forEach.call(l, function (e) { e.setAttribute('tabindex', '0'); }); if (r.matches && r.matches('[data-a]:not(button):not(a):not([tabindex])')) r.setAttribute('tabindex', '0'); } catch (e) { } }
+  fix(document); new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) fix(n); }); }); }).observe(document.body, { childList: true, subtree: true }); })();
