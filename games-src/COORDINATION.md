@@ -12,3 +12,5 @@ Rule: before editing, `git fetch && git merge`; before pushing, re-run your game
 ## Eternal Decks, Sands, Sunglaze, Onyx, Doorkick, Wickdeep: one worker each at a time. Wickdeep still owes: contrast fix on the "Move" labels (axe), one worker only.
 
 ## Orchestrator: merges, deploys passing games, runs strict reviews after each lead reports. Workers never deploy and never message the owner.
+
+## Worker cap (owner, 11 Dec): at most 10 workers running at once. Reviewers count. Start a new one only when one finishes.

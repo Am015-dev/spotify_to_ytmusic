@@ -210,16 +210,16 @@ var ED_DATA = (function () {
     guard: { n: 'Guard', k: 'b', d: 'Block stays between turns.' }, armor: { n: 'Armor', k: 'b', d: 'Gain this much Block each turn end.' },
     spikes: { n: 'Spikes', k: 'b', d: 'Attackers take this much damage.' }, fury: { n: 'Fury', k: 'b', d: 'Gain this much Might each turn.' },
     jugg: { n: 'Juggernaut', k: 'b', d: 'Gaining Block hits a random foe.' }, miasma: { n: 'Miasma', k: 'b', d: 'Each turn, all foes gain Venom.' },
-    envenom: { n: 'Envenom', k: 'b', d: 'Hits that wound add 1 Venom.' }, insight: { n: 'Insight', k: 'b', d: 'Draw this many extra each turn.' },
+    envenom: { n: 'Envenom', k: 'b', d: 'Hits that wound add this much Venom.' }, insight: { n: 'Insight', k: 'b', d: 'Draw this many extra each turn.' },
     echoblk: { n: 'Afterimage', k: 'b', d: 'Each card you play gives Block.' }, venomup: { n: 'Nightshade', k: 'b', d: 'Venom you apply is stronger.' },
     focus: { n: 'Focus', k: 'b', d: 'Burn you apply is stronger.' }, pyre: { n: 'Pyre', k: 'b', d: 'Burn you apply is stronger.' },
     kindle: { n: 'Kindle', k: 'b', d: 'Each turn, all foes gain Burn.' }, surge: { n: 'Surge', k: 'b', d: 'Gain this much Energy each turn.' },
     echo: { n: 'Echo', k: 'b', d: 'First attack each turn plays twice.' }, quiver: { n: 'Quiver', k: 'b', d: 'Gain Shivs each turn.' },
     flow: { n: 'Flow', k: 'b', d: 'Every third card draws a card.' }, edge: { n: 'Edge', k: 'b', d: 'Shivs deal this much more.' },
     cuts: { n: 'Cuts', k: 'b', d: 'Each card played hits all foes.' }, regen: { n: 'Regen', k: 'b', d: 'Heal this much each turn.' },
-    enrage: { n: 'Enrage', k: 'b', d: 'Gains Might when you play skills.' }, shell: { n: 'Shell', k: 'b', d: 'Takes no more than this per hit.' },
-    dazed: { n: 'Dazed', k: 'd', d: 'Deals 25% less attack damage.' }, exposed: { n: 'Exposed', k: 'd', d: 'Takes 50% more attack damage.' },
-    frail: { n: 'Frail', k: 'd', d: 'Gains 25% less Block.' }, venom: { n: 'Venom', k: 'd', d: 'Loses this much HP each turn, then 1 less.' },
+    enrage: { n: 'Enrage', k: 'b', d: 'Gains Might when you play skills.' }, shell: { n: 'Shell', k: 'b', d: 'Takes at most 12 damage per hit.' },
+    dazed: { n: 'Dazed', k: 'd', d: 'Deals 25% less attack damage. 1 less each turn.' }, exposed: { n: 'Exposed', k: 'd', d: 'Takes 50% more attack damage. 1 less each turn.' },
+    frail: { n: 'Frail', k: 'd', d: 'Gains 25% less Block. 1 less each turn.' }, venom: { n: 'Venom', k: 'd', d: 'Loses this much HP each turn, then 1 less.' },
     burn: { n: 'Burn', k: 'd', d: 'Takes this much at turn end, then loses a third.' }
   };
 
@@ -384,18 +384,18 @@ var ED_DATA = (function () {
     archivist: { name: 'The Archivist', art: 'dk-dread', role: 'Villain' }
   };
 
-  // ---- meta unlocks (Embers): features arrive one by one so the first runs stay simple
+  // ---- meta unlocks (Embers): every core rule is on from run 1; levels add heroes and Eternal slots
   var UNLOCKS = [
-    { lvl: 0, f: 'base', t: 'Fights, rests and one hero.' },
-    { lvl: 1, f: 'relics', t: 'Relics: elites and chests drop them.' },
-    { lvl: 2, f: 'upgrades', t: 'Upgrades: rest sites can sharpen a card.' },
-    { lvl: 3, f: 'shop', t: 'Pip\'s shop opens on the map.' },
-    { lvl: 4, f: 'events', t: 'Events: strangers on the road.' },
-    { lvl: 5, f: 'hero_R', t: 'New hero: Sylra the Ranger.' },
-    { lvl: 6, f: 'slot2', t: 'Eternal vault: bring 2 Eternal cards.' },
-    { lvl: 8, f: 'hero_M', t: 'New hero: Oswin the Ember Mage.' },
-    { lvl: 10, f: 'slot3', t: 'Eternal vault: bring 3 Eternal cards.' },
-    { lvl: 12, f: 'hero_T', t: 'New hero: Nix the Cutpurse.' },
+    { lvl: 0, f: 'base', t: 'Three acts: fights, elites, rests, shops, events, chests.' },
+    { lvl: 0, f: 'relics', t: 'Relics and potions: elites, chests and shops give them.' },
+    { lvl: 0, f: 'upgrades', t: 'Upgrades: rest sites can sharpen a card.' },
+    { lvl: 0, f: 'shop', t: 'Pip\'s shop on the map.' },
+    { lvl: 0, f: 'events', t: 'Events: strangers on the road.' },
+    { lvl: 2, f: 'hero_R', t: 'New hero: Sylra the Ranger.' },
+    { lvl: 4, f: 'slot2', t: 'Eternal vault: bring 2 Eternal cards.' },
+    { lvl: 6, f: 'hero_M', t: 'New hero: Oswin the Ember Mage.' },
+    { lvl: 8, f: 'slot3', t: 'Eternal vault: bring 3 Eternal cards.' },
+    { lvl: 10, f: 'hero_T', t: 'New hero: Nix the Cutpurse.' },
     { lvl: 15, f: 'slot4', t: 'Eternal vault: bring 4 Eternal cards.' }
   ];
   var LEVEL_EMBERS = function (l) { return Math.round(30 * l + 6 * l * l); };   // embers needed to reach level l
@@ -447,7 +447,7 @@ var ED_DATA = (function () {
    ['b_idol', 'Stone Heart', 'sa-icon-star', 'pickup', 'maxhp 25', '+25 max HP.'],
    ['b_bell', 'Cursed Bell', 'sa-icon-sound', 'pickup', 'curse regret', '+1 Energy each turn. Gain a Regret curse.', 'energy 1']
   ].forEach(function (b) { RELICS[b[0]] = { id: b[0], name: b[1], art: b[2], rar: 'b', when: b[3], ops: b[4], d: b[5], pas: b[6] || '' }; });
-  // ---- opening blessing (Old Morwen, run start once relics are unlocked): 3 of these
+  // ---- opening blessing (Old Morwen, at each run start after the tutorial run): 3 of these
   var BLESS = [['maxhp 10', '+10 max HP'], ['card rare', 'A random rare card'], ['remove', 'Remove a card from your deck'], ['gold 100', '100 gold'],
     ['relic', 'A random relic'], ['upgrade', 'Upgrade a card'], ['potion 2', '2 random potions'], ['upgrade;upgrade;hp -8', 'Upgrade 2 cards, lose 8 HP']];
   // ---- the rules of the game (RULES-CHECKLIST.md): each has a coach line taught the first time it matters, beside its target
@@ -480,7 +480,7 @@ var ED_DATA = (function () {
     ['boss', 'Bosses', 'Beat the boss to finish the act and pick a boss relic.'],
     ['hp', 'HP', 'HP carries between fights. At 0 the run ends.'],
     ['eternal', 'The Eternal card', 'When a run ends, one card stays in your deck forever.'],
-    ['embers', 'Embers', 'Runs earn Embers. Levels unlock new rooms, heroes and more.'],
+    ['embers', 'Embers', 'Runs earn Embers. Levels unlock heroes and Eternal slots.'],
     ['ascension', 'Ascension', 'Win all 3 acts to unlock a harder level with one new rule.'],
     ['bless', 'Blessing', 'Each run starts with a gift. Pick one.']
   ];

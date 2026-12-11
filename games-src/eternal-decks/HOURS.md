@@ -7,10 +7,10 @@ early runs, so these numbers are a floor, not a ceiling.
 
 | Milestone | Hours (average of 3) |
 |---|---|
-| All 4 heroes unlocked | 5.8 |
-| First full win (3 acts) | 1.4 |
-| First hero at Ascension 5 | 14.1 |
-| Every hero at Ascension 10 (completion) | **47.5** |
+| All 4 heroes unlocked | 4.5 |
+| First full win (3 acts) | 0.8 |
+| First hero at Ascension 5 | 13.2 |
+| Every hero at Ascension 10 (completion) | **42.3** |
 
-Runs to completion: 95.7 on average. Profiles: 48.9 h / 104 runs, 46.5 h / 93 runs, 47.1 h / 90 runs.
+Runs to completion: 81.7 on average. Profiles: 33.1 h / 61 runs, 36.4 h / 69 runs, 57.5 h / 115 runs.
 Target 40+ h: met.

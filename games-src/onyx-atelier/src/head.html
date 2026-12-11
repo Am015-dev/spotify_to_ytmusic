@@ -217,7 +217,7 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto 
 #app:not(.wide)>#rival .race>span:nth-child(odd),#app:not(.wide) #me .race>span:nth-child(odd){display:none}
 #app:not(.wide) .top .resb{height:32px;min-height:32px;min-width:0;padding:0 4px}
 #app:not(.wide) #me .top #resbtn{min-height:44px}
-#app:not(.wide) .top .pbtn{min-width:52px}#app:not(.wide) .top .av{width:52px}
+#app:not(.wide) .top .pbtn{min-width:52px}#app:not(.wide) .top .av{width:52px}#app:not(.wide) .av .sc{top:-3px;right:-5px}
 #app:not(.wide)>#rival .cols{display:none}.of,.kw{font-size:inherit;color:inherit}
 #app:not(.wide) .top .of,#app:not(.wide) .top .kw{display:none}
 #app:not(.wide) .top .resb:not(.gh)::before{content:"";width:9px;height:12px;border:1.5px solid currentColor;border-radius:2px;margin-right:3px}
@@ -234,6 +234,7 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>
 #app:not(.wide) #takebtn .pv{display:inline-flex;vertical-align:middle;margin:0 0 0 6px}
 #app:not(.wide) #dock{grid-area:dock;display:flex;gap:6px;padding-bottom:2px}
 #dock button{flex:1 1 0;min-width:0;min-height:50px;border:1px solid var(--gold3);border-radius:12px;background:linear-gradient(180deg,#2a2416,#15120c);color:var(--gold2);font-weight:700;font-size:15px;letter-spacing:.03em}
+#app:not(.wide) #win{bottom:var(--dockh,0px);border-radius:16px;border-bottom:2px solid var(--gold);padding-bottom:12px;max-height:calc(100dvh - var(--sat,0px) - var(--dockh,0px) - 60px)}
 #dock button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1a1408;border-color:var(--gold2)}
 #win{position:fixed;left:0;right:0;bottom:0;z-index:36;max-width:560px;margin:0 auto;max-height:calc(100dvh - var(--sat,0px) - 100px);display:flex;flex-direction:column;background:linear-gradient(180deg,#1c1913,#0c0b0d);border-top:2px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.75);padding:0 14px calc(12px + var(--sab,env(safe-area-inset-bottom)));animation:up .2s ease-out}
 #whead{display:flex;align-items:center;min-height:50px;flex:0 0 auto}
@@ -281,6 +282,20 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>
 #app.wide .card.back .left{font-size:16px}
 #app.wide #takebtn .pv{display:inline-flex;vertical-align:middle;margin-left:6px}
 #app.wide .btn small,#app.wide #sfav small,#app.wide .resb{font-size:16px}#app.wide .av .sc{font-size:16px;min-width:26px;height:26px;line-height:22px}#app.wide~#obj{font-size:16px}#dock{display:none!important}
+}
+/* PC seating: rival strip along the top edge, yours along the bottom, market and board fill the height between; patrons sit by the rival row, favours by yours */
+@media (min-width:1000px) and (min-height:560px){
+#app.wide{grid-template-columns:minmax(0,1fr) calc(var(--cell) * 5 + 30px);grid-template-rows:44px auto minmax(0,1fr) auto auto;row-gap:10px;
+ grid-template-areas:"bar bar" "rival pat" "pyr board" "pyr act" "me fav"}
+#app.wide #rival,#app.wide #me{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;align-self:stretch;padding:6px 12px}
+#app.wide #rival .top,#app.wide #me .top{flex:0 1 auto;flex-wrap:nowrap;padding-top:0}
+#app.wide #rival .cols,#app.wide #me .cols{flex:0 0 auto;display:flex;gap:4px}
+#app.wide #rival .col,#app.wide #me .col{width:52px}
+#app.wide #spat,#app.wide #sfav{align-self:stretch;display:flex;min-width:0}
+#app.wide #spat .sbox,#app.wide #sfav .sbox{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px}
+#app.wide #spat .row{gap:6px;margin:0}#app.wide #spat .pat,#app.wide #spat .pat svg{width:48px;height:48px}#app.wide .pex{font-size:15px;line-height:1.25;margin:0;flex:1 1 200px;text-align:left}
+#app.wide #sfav .row{margin:0}
+#app.wide #pyr{align-self:center}
 }
 </style>
 </head>

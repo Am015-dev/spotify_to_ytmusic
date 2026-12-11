@@ -30,8 +30,20 @@
     heart: '<svg class="ico" viewBox="0 0 24 24" fill="#e2574a" stroke="#000" stroke-width="1"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>',
     coin: '<svg class="ico" viewBox="0 0 24 24" fill="#e8b64c" stroke="#6b4a10" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="none"/></svg>'
   };
-  var STC = { might: '#ff8a7a', grit: '#7fb3e8', venom: '#7bd35a', burn: '#ff9d3a', dazed: '#c9b26b', exposed: '#ff6a6a', frail: '#9aa6b8' };
-  function stIcon(s) { var c = STC[s] || (D.STATUS[s] && D.STATUS[s].k === 'd' ? '#ffb0a0' : '#c9f0bb'); return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="' + c + '" stroke="#000"/></svg>'; }
+  var STC = { might: '#c0392b', grit: '#2f6fae', guard: '#2f6fae', armor: '#4b6a8a', spikes: '#7a5a2a', fury: '#c0392b', regen: '#2f8a4a', shell: '#5a6b7a', enrage: '#a3271c',
+    venom: '#3f8f2a', burn: '#d0641a', dazed: '#8a7a2a', exposed: '#b0303a', frail: '#5d6a7c' };
+  // one glyph per status, white on its colour disc, so a token reads without its name (tap explains it)
+  var STG = {
+    might: '<path d="M6 18l9-9M13 5l6 6M15 3l6 6-2 2-6-6z" />', fury: '<path d="M12 3c3 4 4 6 2 9 2 0 3-2 3-3 2 3 1 8-5 8s-7-4-5-7c0 2 1 3 2 3-1-3 1-6 3-10z"/><path d="M12 13v5M10 15l2-2 2 2"/>',
+    grit: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v7M8.5 11.5h7"/>', guard: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><rect x="9" y="10" width="6" height="5"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
+    armor: '<path d="M6 5h12v6c0 5-3 8-6 10-3-2-6-5-6-10z"/><path d="M6 10h12M12 5v16"/>', spikes: '<path d="M3 20l3-8 3 8 3-12 3 12 3-8 3 8z"/>',
+    regen: '<path d="M12 20s-7-4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6-7 10-7 10z"/><path d="M12 9v6M9 12h6"/>', shell: '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M12 8v8M8 10l2 6M16 10l-2 6"/>',
+    enrage: '<path d="M5 8l5 3M19 8l-5 3"/><circle cx="12" cy="13" r="8"/><path d="M8 17h8"/>',
+    venom: '<path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"/><path d="M10 15a2 2 0 0 0 2 2"/>', burn: '<path d="M12 3c3 4 5 6 3 10 2 0 3-2 3-3 2 3 1 10-6 10S5 16 7 12c0 2 1 3 2 3-1-4 1-8 3-12z"/>',
+    dazed: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a3 3 0 1 0-6 0a5 5 0 1 0 10 0a7 7 0 1 0-14 0"/>', exposed: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M13 5l-3 6 4 2-3 7"/>',
+    frail: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M5 14l14-6"/>'
+  };
+  function stIcon(s) { var d = D.STATUS[s], c = STC[s] || (d && d.k === 'd' ? '#9a3a4a' : '#3a7a5a'); return '<svg viewBox="0 0 24 24" class="sti"><circle cx="12" cy="12" r="11.5" fill="' + c + '" stroke="rgba(0,0,0,.6)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3.6 3.6) scale(.7)">' + (STG[s] || '<path d="M12 4l2.4 5 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8z"/>') + '</g></svg>'; }
 
   // ---------- sound (synth) + music slots
   var AC = null;
@@ -135,7 +147,7 @@
     win('Progress', '<div class="li"><div><b>Level ' + M.level + '</b>. Embers ' + M.embers + ' of ' + next + ' for the next level.</div></div>' +
       '<div class="emb"><i style="width:' + Math.round(100 * (M.embers - cur) / Math.max(1, next - cur)) + '%"></i></div>' +
       (nu ? '<div class="li"><div>Next unlock at level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') +
-      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '. Acts open ' + M.actsOpen + ' of 3.</div></div>' +
+      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '.</div></div>' +
       '<div class="li"><div>Foes beaten ' + M.stats.kills + '. Elites ' + M.stats.elites + '. Bosses ' + M.stats.bosses + '. Cards played ' + M.stats.cards + '.</div></div>' +
       ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], v = M.vault[h]; return '<div class="li"><div class="relic" style="background-image:' + img(H.art) + '"></div><div><b>' + H.name + '</b>. Ascension ' + (M.asc[h] || 0) + '. Eternal cards: ' + (v.length ? v.map(function (c) { return D.CARDS[c.id].name + (c.up ? '+' : ''); }).join(', ') : 'none yet') + '</div></div>'; }).join(''));
   }
@@ -257,13 +269,13 @@
     $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
     // phone: fit the whole act in the box (rooms 44-56px); only a very short screen scrolls
-    var fitGap = (bh - 220) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? 60 : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;
-    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : 220 + (n - 2) * 52;
+    var TOP = 250, fitGap = (bh - TOP) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? Math.max(40, Math.min(60, Math.floor((bw - 240) / (n - 2) - 8))) : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;   // rooms never wider than their spacing; the boss and its name get their own band on top
+    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : TOP + (n - 2) * 52;
     sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
     var pos = function (r, i) {
       var lat = 0.2 + 0.6 * rows[r][i].x;
-      if (horiz) return { x: r === n - 1 ? SW - 82 : 100 + (SW - 310) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
-      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - 220) * r / (n - 2) };
+      if (horiz) return { x: r === n - 1 ? SW - 82 : 70 + (SW - 240) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
+      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - TOP) * r / (n - 2) };
     };
     var svg = '';
     rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = (R.pos && R.pos.r === r && R.pos.i === i) || (!R.pos && r === -1); svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#b8741a' : '#5a3e22') + '" stroke-width="' + (lit ? 5 : 3) + '" stroke-linecap="round" stroke-dasharray="' + (lit ? '' : '2 9') + '" opacity="' + (nd.done || lit ? .95 : .55) + '"/>'; }); }); });
@@ -321,9 +333,9 @@
     topBar();
     var wide = innerWidth >= 1000, narrow = innerWidth < 700;   // phone: the Gone pile folds into Discard so the prompt keeps its width
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
+      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
       '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
-      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
+      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy" aria-label="Energy ' + C.energy + '">' + C.energy + pipsHTML(C) + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
       (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
       '<div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
@@ -344,13 +356,15 @@
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
+  // Energy tokens ringed round the gem: full ones are what you can still spend this turn
+  function pipsHTML(C) { var mx = Math.max(C.energyMax || 3, C.energy), h = ''; for (var i = 0; i < mx; i++) { var a = (-90 + (i - (mx - 1) / 2) * 34) * Math.PI / 180; h += '<i class="pip' + (i < C.energy ? ' on' : '') + '" style="left:calc(50% + ' + (Math.cos(a) * 50).toFixed(1) + '% - 6px);top:calc(50% + ' + (Math.sin(a) * 50).toFixed(1) + '% - 6px)"></i>'; } return h; }
   function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
     var ih = '';
     if (it) { var k = it.kinds; ih = '<div class="intent' + (it.a ? ' atk' : '') + '" title="' + esc(it.n) + '">' + (it.a ? IC.atk + '<span>' + it.a + (it.x > 1 ? 'x' + it.x : '') + '</span>' : '') + (k.indexOf('blk') >= 0 ? IC.blk + (it.a ? '' : '<span>' + it.b + '</span>') : '') + (k.indexOf('buf') >= 0 ? IC.buf : '') + (k.indexOf('dbf') >= 0 ? IC.dbf : '') + '</div>'; }
     else ih = '<div class="intent" style="visibility:hidden"></div>';
-    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + (Object.keys(e.st || {}).filter(function (k) { return e.st[k]; }).length > 2 ? ' many' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
+    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + (Object.keys(e.st || {}).filter(function (k) { return e.st[k]; }).length > 2 ? ' many' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk" title="Block" aria-label="Block ' + e.blk + '">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
   }
   function needsT() { var R = U.R; return U.sel != null && R.c.hand[U.sel] && ED.needsTarget(R.c.hand[U.sel]); }
   // place hand cards in a fan; mark playable/selected; targets glow; preview numbers
@@ -364,7 +378,8 @@
     var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
     var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
-    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
+    var fanRoom = portrait ? 8 : Math.round(Math.pow((per - 1) / 2, 2) * 3 + cw / 2 * Math.sin(2 * Math.PI / 180)) + 6;   // the arc dips the outer cards
+    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + fanRoom + 'px';
     var anyPlay = false, pend = C.pend;
     hand.innerHTML = C.hand.map(function (c, i) {
       if (pend) { var okc = ED.canChoose(R, i); return cardHTML(c, okc ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }
@@ -374,8 +389,10 @@
     $$('.card', hand).forEach(function (e, i) {
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
       var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
-      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) - (sel ? 8 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
-      e.style.transform = '';
+      // a held hand: cards fan along an arc (PC one arc, phone a gentle arc per row); the picked card stands straight and lifts
+      var off = col - (inRow - 1) / 2, arc = portrait ? 2.5 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel ? 0 : Math.round(off * off * (portrait ? 2 : 3));
+      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) + dy - (sel ? 12 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
+      e.style.transform = rot ? 'rotate(' + rot.toFixed(1) + 'deg)' : ''; e.style.transformOrigin = '50% 100%';
       bindCard(e, i);
     });
     void rows;
@@ -740,6 +757,7 @@
   // ---------- boot
   function boot() {
     U.M = lsGet('ed-meta') || ED.newMeta();
+    U.M.actsOpen = 3;   // older saves: every run is three acts now
     var o = lsGet('ed-opts'); if (o) { U.fast = !!o.fast; U.sound = o.sound !== false; U.music = o.music !== false; }
     document.body.innerHTML = '<div id="app"><div id="top"></div><div id="main"></div></div><div id="win"></div>';
     initCampaign();

@@ -55,6 +55,7 @@ var WHR = (function () {
     e.appendChild(top);
     var art = el('div', 'wh-cart'), u = WHART.card(id);
     if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false; art.appendChild(im); }
+    else if (WHART.emoji && WHART.emoji(id)) { art.classList.add('wh-emoart'); art.appendChild(el('span', 'wh-emo', WHART.emoji(id))); }
     e.appendChild(art);
     var row = el('div', 'wh-icons');
     if (type === 'animal') {
@@ -194,7 +195,7 @@ var WHR = (function () {
     var bod = sv('g', { class: 'wh-abody' }), u = WHART.card(aid);
     bod.appendChild(sv('circle', { cx: cx, cy: cy - 1, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.4 }));
     if (u) bod.appendChild(sv('image', { href: u, x: cx - R + 1.5, y: cy - 1 - R + 1.5, width: 2 * R - 3, height: 2 * R - 3, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
-    else { var ti = sv('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
+    else { var emo = WHART.emoji && WHART.emoji(aid), ti = sv('text', emo ? { x: cx, y: cy - 1, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': (R * 1.15).toFixed(1), class: 'wh-aemo' } : { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = emo || nm(aid).slice(0, 1); bod.appendChild(ti); }
     a.appendChild(bod); cg.appendChild(a); return cg;
   }
   function fenceD(I, cells) {   // the outline of the union of the cells (edges not shared with another cell of the same pen)
