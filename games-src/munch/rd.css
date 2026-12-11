@@ -372,3 +372,4 @@ html.rd:not(.ph) #prompt>.acts{align-self:flex-end!important;margin-bottom:8px!i
 html.rd:not(.ph) #prompt.bfq>.acts{margin:0 0 6px!important;align-self:flex-end!important}html.rd:not(.ph):not(:has(.arena>.vs)) #prompt.bfq>.acts .btn{min-height:52px!important}  /* questions (Help/Refuse, picks) use the same button line too; in a fight the bar holds only questions and keeps them slim so the monster card keeps its size */
 html.rd:not(.ph):has(.arena>.vs) #prompt:not(.bfq)>.acts .btn{min-height:40px!important}  /* in a fight every bar button is the slim kind, on one line (Let it be = Help/Refuse) */
 html.rd.ph #prompt .acts.main .btn.pickchip{min-height:48px!important}  /* phone choosers: chips as tall as the main buttons, so a one-option pick sits on the same line */
+html.rd.ph #prompt>.acts.main:not(:has(.btn,button)){display:none!important}  /* an empty helper row (its hint text is hidden on phone) must not push Run/Help down */
