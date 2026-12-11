@@ -1,771 +1,472 @@
-/* Eternal Decks page: screens, hand, tap/drag play with preview numbers, enemy intents, animations, synth sound, tutorial, run end.
-   State lives in the engine (ED); this file only draws it and turns taps into ED calls. Test hooks: window.EDUI, UI.turbo (no fx). */
+// Eternal Decks page: the table is the interface. Absolute layout on a fixed logical table (portrait 400x860, landscape 1280x720) scaled to fit,
+// cards fly between places (FLIP), AI teammates play one move at a time, coach bubbles once per phase (gx-help.js), synth table sounds.
 (function () {
-  'use strict';
-  var D = ED.D, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var Q = new URLSearchParams(location.search);
-  var U = window.EDUI = { M: null, R: null, sel: null, busy: false, hero: 'K', asc: 0, tutStep: 0, log: [],
-    turbo: Q.has('turbo') || !!window.__fakeClock || (window.GXS && GXS.on), coachOn: Q.has('coach'), fast: false, sound: true, music: true };
-  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-  function save() { lsSet('ed-meta', U.M); lsSet('ed-run', U.R && U.R.screen !== 'over' && U.R.screen !== 'victory' ? U.R : null); lsSet('ed-opts', { fast: U.fast, sound: U.sound, music: U.music }); }
-  U.save = save;
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function img(k) { return 'url(media/' + k + '.webp)'; }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, (U.turbo || U.fast) ? Math.min(ms, 20) : ms); }); }
-  U.wait = wait;
-  // ---------- icons (inline svg, no emoji)
-  var IC = {
-    deck: '<svg viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>',
-    relic: '<svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>',
-    rules: '<svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></svg>',
-    menu: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    map: '<svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
-    atk: '<svg viewBox="0 0 24 24" fill="#ff8a7a" stroke="#000" stroke-width="1"><path d="M14 3l7 0 0 7-10 10-3-3-2 2-3-3 2-2-3-3z"/></svg>',
-    blk: '<svg viewBox="0 0 24 24" fill="#7fb3e8" stroke="#000" stroke-width="1"><path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z"/></svg>',
-    buf: '<svg viewBox="0 0 24 24" fill="#9be37f" stroke="#000" stroke-width="1"><path d="M12 3l7 8h-4v9H9v-9H5z"/></svg>',
-    dbf: '<svg viewBox="0 0 24 24" fill="#c38be0" stroke="#000" stroke-width="1"><circle cx="12" cy="10" r="7"/><circle cx="9.5" cy="10" r="1.6" fill="#000"/><circle cx="14.5" cy="10" r="1.6" fill="#000"/><path d="M9 17v4h6v-4" /></svg>',
-    star: '<svg viewBox="0 0 24 24" fill="#ffd36b" stroke="#7a4a10" stroke-width="1"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>',
-    staroff: '<svg viewBox="0 0 24 24" fill="#3a2a1c" stroke="#7a5a30" stroke-width="1"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z"/></svg>',
-    heart: '<svg class="ico" viewBox="0 0 24 24" fill="#e2574a" stroke="#000" stroke-width="1"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>',
-    coin: '<svg class="ico" viewBox="0 0 24 24" fill="#e8b64c" stroke="#6b4a10" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="none"/></svg>'
+  var ED = window.ED, BOT = window.EDBOT, D = document;
+  var U = window.EDUI = { G: null, sel: [], flip: {}, pend: null, busy: false, speed: 1, sound: true, players: 4, anim: true };
+  var NAMES = ['You', 'Wren', 'Tamsin', 'Ilse'];
+  var COL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#c99316', purple: '#7a4aa3' };
+  // owner art slots (ASSET-SLOTS.md): add a file name here to use it instead of the drawn emblem, e.g. ash: 'media/eternal-ash.webp'
+  var ART = {};
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  var SUIT = {
+    red: '<path d="M10 1C12 6 16 8 16 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 1 4 2 4 0-3 0-6 1-9z"/>',
+    blue: '<path d="M10 1C13 6 16 9 16 13a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',
+    green: '<path d="M3 17C3 8 9 3 18 2c-1 9-6 15-15 15z"/>',
+    yellow: '<circle cx="10" cy="10" r="4.5"/><path d="M10 0v3M10 17v3M0 10h3M17 10h3M3 3l2 2M15 15l2 2M17 3l-2 2M3 17l2-2" stroke="currentColor" stroke-width="2"/>',
+    purple: '<path d="M13 2a8 8 0 1 0 5 14A7 7 0 0 1 13 2z"/>'
   };
-  var STC = { might: '#c0392b', grit: '#2f6fae', guard: '#2f6fae', armor: '#4b6a8a', spikes: '#7a5a2a', fury: '#c0392b', regen: '#2f8a4a', shell: '#5a6b7a', enrage: '#a3271c',
-    venom: '#3f8f2a', burn: '#d0641a', dazed: '#8a7a2a', exposed: '#b0303a', frail: '#5d6a7c' };
-  // one glyph per status, white on its colour disc, so a token reads without its name (tap explains it)
-  var STG = {
-    might: '<path d="M6 18l9-9M13 5l6 6M15 3l6 6-2 2-6-6z" />', fury: '<path d="M12 3c3 4 4 6 2 9 2 0 3-2 3-3 2 3 1 8-5 8s-7-4-5-7c0 2 1 3 2 3-1-3 1-6 3-10z"/><path d="M12 13v5M10 15l2-2 2 2"/>',
-    grit: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v7M8.5 11.5h7"/>', guard: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><rect x="9" y="10" width="6" height="5"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
-    armor: '<path d="M6 5h12v6c0 5-3 8-6 10-3-2-6-5-6-10z"/><path d="M6 10h12M12 5v16"/>', spikes: '<path d="M3 20l3-8 3 8 3-12 3 12 3-8 3 8z"/>',
-    regen: '<path d="M12 20s-7-4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6-7 10-7 10z"/><path d="M12 9v6M9 12h6"/>', shell: '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M12 8v8M8 10l2 6M16 10l-2 6"/>',
-    enrage: '<path d="M5 8l5 3M19 8l-5 3"/><circle cx="12" cy="13" r="8"/><path d="M8 17h8"/>',
-    venom: '<path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"/><path d="M10 15a2 2 0 0 0 2 2"/>', burn: '<path d="M12 3c3 4 5 6 3 10 2 0 3-2 3-3 2 3 1 10-6 10S5 16 7 12c0 2 1 3 2 3-1-4 1-8 3-12z"/>',
-    dazed: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a3 3 0 1 0-6 0a5 5 0 1 0 10 0a7 7 0 1 0-14 0"/>', exposed: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M13 5l-3 6 4 2-3 7"/>',
-    frail: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M5 14l14-6"/>'
+  var PRISM = '<path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>';
+  var EMB = {
+    ash: '<path d="M4 30C10 14 22 8 36 6c-4 4-6 8-6 12 2-1 4-1 6 0-4 2-7 5-8 9 2 0 3 1 4 2-8 1-18 2-28 1z"/>',
+    salt: '<path d="M20 4C10 4 4 14 4 24c0 6 4 10 16 12 12-2 16-6 16-12C36 14 30 4 20 4zM20 8v26M12 12l3 22M28 12l-3 22" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+    crown: '<path d="M5 30L3 10l9 8 8-13 8 13 9-8-2 20z"/><rect x="5" y="32" width="30" height="4"/>',
+    lantern: '<path d="M14 4h12v4H14zM11 8h18l-2 24H13zM15 32h10v4H15z"/><circle cx="20" cy="20" r="5" fill="#fff4c2"/>',
+    bones: '<path d="M8 6a3 3 0 1 1 4 4l20 20a3 3 0 1 1-4 4L8 14a3 3 0 1 1 0-8zM32 6a3 3 0 1 0-4 4L8 30a3 3 0 1 0 4 4l20-20a3 3 0 1 0 0-8z"/>',
+    brew: '<path d="M6 14h28c0 10-5 18-14 18S6 24 6 14zM10 32l-3 5M30 32l3 5"/><circle cx="15" cy="9" r="3"/><circle cx="23" cy="6" r="2"/><circle cx="26" cy="11" r="2.5"/>',
+    mirror: '<ellipse cx="20" cy="15" rx="11" ry="12"/><ellipse cx="20" cy="15" rx="7" ry="8" fill="#dfe9f2"/><path d="M17 26h6l-1 12h-4z"/>',
+    maze: '<path d="M6 34C8 20 16 10 32 4c-6 6-9 13-9 20 0 5-3 10-9 12z"/><path d="M12 30c2-6 6-10 12-14" fill="none" stroke="#f3ead7" stroke-width="1.5"/>',
+    coil: '<path d="M20 20m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0a15 15 0 1 1-30 0" fill="none" stroke="currentColor" stroke-width="3.5"/>'
   };
-  function stIcon(s) { var d = D.STATUS[s], c = STC[s] || (d && d.k === 'd' ? '#9a3a4a' : '#3a7a5a'); return '<svg viewBox="0 0 24 24" class="sti"><circle cx="12" cy="12" r="11.5" fill="' + c + '" stroke="rgba(0,0,0,.6)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3.6 3.6) scale(.7)">' + (STG[s] || '<path d="M12 4l2.4 5 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8z"/>') + '</g></svg>'; }
-
-  // ---------- sound (synth) + music slots
-  var AC = null;
-  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } return AC; }
-  function tone(f, d, type, vol, slide) {
-    if (!U.sound || U.turbo) return; var a = ac(); if (!a) return;
-    try { var o = a.createOscillator(), g = a.createGain(); o.type = type || 'square'; o.frequency.value = f; if (slide) o.frequency.exponentialRampToValueAtTime(slide, a.currentTime + d);
-      g.gain.value = vol || 0.06; g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + d); } catch (e) { }
+  var REC_LABEL = { any1: 'Any 1', any2: 'Any 2', any3: 'Any 3', col3: '1 colour', dif3: '3 colours', n19: '1 or 9', pair: 'Pair', trip: 'Triple', r159: '1·5·9' };
+  var REC_HELP = { any1: 'Any one card.', any2: 'Any two cards.', any3: 'Any three cards.', col3: 'Three cards of one colour.', dif3: 'Three cards, all different colours.',
+    n19: 'One card showing 1 or 9.', pair: 'Two cards with the same number.', trip: 'Three cards with the same number.', r159: 'A 1, a 5 and a 9. Also lights a Star.' };
+  var RULE_NAME = { up: 'Summit row', down: 'Hollow row', free: 'Hearth row' };
+  var RULE_HELP = { up: 'Each card must be higher than the one before.', down: 'Each card must be lower than the one before.', free: 'Any order.' };
+  function svg(inner, vb, cls) { return '<svg class="' + (cls || '') + '" viewBox="' + (vb || '0 0 20 20') + '" aria-hidden="true">' + inner + '</svg>'; }
+  function emblem(id) { return ART[id] ? '<img class="art" alt="" src="' + ART[id] + '">' : svg(EMB[id], '0 0 40 40', 'emb'); }
+  function curseHTML(id) {
+    var cu = ED.ETERNALS[id].curse, x = '<i class="slash"></i>';
+    if (cu.n) return '<span class="curse">' + cu.n.map(function (n) { return '<b>' + n + '</b>'; }).join('') + '</span>';
+    if (cu.prism) return '<span class="curse">' + svg(PRISM, 0, 'cs') + x + '</span>';
+    return '<span class="curse" style="color:' + COL[cu.c[0]] + '">' + svg(SUIT[cu.c[0]], 0, 'cs') + x + '</span>';
   }
-  var SFX = { card: function () { tone(520, .08, 'triangle', .05, 760); }, hit: function () { tone(160, .14, 'sawtooth', .07, 60); }, blk: function () { tone(330, .12, 'triangle', .06, 440); },
-    heal: function () { tone(600, .2, 'sine', .05, 900); }, win: function () { [523, 659, 784].forEach(function (f, i) { setTimeout(function () { tone(f, .22, 'triangle', .06); }, i * 110); }); },
-    lose: function () { tone(300, .5, 'sawtooth', .06, 90); }, buy: function () { tone(880, .1, 'square', .04, 1320); }, turn: function () { tone(240, .1, 'triangle', .04, 300); } };
-  U.sfx = SFX;
-  var MUS = null;
-  function music(which) {
-    if (U.turbo) return;
-    try {
-      if (!U.music) { if (MUS) MUS.pause(); return; }
-      var src = 'music/' + which + '.mp3';
-      if (MUS && MUS.dataset.src === src) { if (MUS.paused) MUS.play().catch(function () { }); return; }
-      if (MUS) MUS.pause();
-      MUS = new Audio(src); MUS.dataset.src = src; MUS.loop = true; MUS.volume = 0.25; MUS.play().catch(function () { });
-    } catch (e) { }
+  function curseText(id) {
+    var cu = ED.ETERNALS[id].curse;
+    if (cu.n) return 'No ' + cu.n.join('s or ') + 's on the Field.';
+    if (cu.prism) return 'No Prism cards on the Field.';
+    var c = cu.c[0]; return 'No ' + c + ' cards on the Field (two-colour cards with ' + c + ' too).';
   }
 
-  // ---------- card face
-  var TYPE = { atk: 'Attack', skl: 'Skill', pow: 'Power', sts: 'Status', cur: 'Curse' };
-  function cardHTML(c, extra) {
-    var d = D.CARDS[c.id], cost = ED.costOf(c), unp = ED.unplayable(c);
-    var lines = ED.cardLines(c).filter(function (l) { return l !== 'Unplayable' || true; });
-    return '<div class="card t-' + d.type + (c.up ? ' up' : '') + (c.et ? ' et' : '') + (extra || '') + '" data-u="' + c.u + '">' +
-      '<div class="cost' + (unp ? ' x' : '') + '">' + cost + '</div><div class="nm">' + esc(d.name) + (c.up ? '+' : '') + '</div>' +
-      '<div class="art" style="background-image:' + img(d.art) + '"></div><div class="band">' + TYPE[d.type] + '</div>' +
-      '<div class="tx">' + lines.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div></div>';
+  // ---------------------------------------------------------------- layout (logical px)
+  function layout(port, W, H) {
+    var L = { port: port, W: W, H: H };
+    if (port) {
+      L.btn = [[8, 4], [54, 4], [W - 48, 4]];
+      L.seats = [0, 1, 2].map(function (i) { return { x: 4 + i * 131, y: 50, w: 127, h: 80 }; });
+      L.wake = { x: 6, y: 136, sw: 33, sh: 48, step: 35 }; L.stars = { x: 328, y: 136, w: 68, h: 60 };
+      L.rows = [0, 1, 2].map(function (r) { return { y: 202 + r * 76, h: 72 }; }); L.plaq = { x: 6, w: 46 }; L.cx = 58; L.cstep = 56; L.cw = 50; L.ch = 70;
+      L.river = { y: 434, h: 72 }; L.rstep = 50; L.rw = 46; L.bonus = { x: 310, y: 434 }; L.disc = { x: 356, y: 434 }; L.pw = 40; L.ph = 64;
+      L.gems = { x: 4, y: 514, w: 94, h: 40, step: 98, perRow: 4, rowStep: 44 };
+      L.fav = { x: 8, y: 606, s: 34 }; L.crown = { x: 150, y: 604, s: 38 };
+      L.line = { x: 0, y: 648, w: W, h: 26 };
+      L.hand = { x: 78, y: 690, w: W - 140, cw: 84, ch: 118 }; L.deck = { x: 6, y: 712, w: 62, h: 86 }; L.stones = { x: W - 54, y: 706 };
+    } else {
+      L.btn = [[12, 8], [60, 8], [W - 52, 8]];
+      L.seats = [0, 1, 2].map(function (i) { return { x: 16, y: 60 + i * 134, w: 250, h: 124 }; });
+      L.wake = { x: 300, y: 54, sw: 50, sh: 72, step: 56 }; L.stars = { x: 820, y: 52, w: 150, h: 76 };
+      L.rows = [0, 1, 2].map(function (r) { return { y: 134 + r * 106, h: 100 }; }); L.plaq = { x: 300, w: 70 }; L.cx = 382; L.cstep = 80; L.cw = 72; L.ch = 100;
+      L.river = { y: 456, h: 100 }; L.rstep = 80; L.rw = 72; L.bonus = { x: 790, y: 456 }; L.disc = { x: 880, y: 456 }; L.pw = 72; L.ph = 100;
+      L.gems = { x: 1000, y: 54, w: 128, h: 50, step: 134, perRow: 2, rowStep: 56 };
+      L.fav = { x: 1004, y: 300, s: 44 }; L.crown = { x: 1004, y: 370, s: 52 };
+      L.line = { x: 300, y: 562, w: 680, h: 28 };
+      L.hand = { x: 330, y: 596, w: 620, cw: 84, ch: 118 }; L.deck = { x: 40, y: 590, w: 72, h: 100 }; L.stones = { x: 140, y: 620 };
+    }
+    return L;
   }
-  U.cardHTML = cardHTML;
+  var tb, bd, L, scale = 1;
+  function fit() {
+    var vw = innerWidth, vh = innerHeight, port = vh / vw > 1.15;
+    var bw = port ? 400 : 1280, bh = port ? 860 : 720;
+    scale = Math.min(vw / bw, vh / bh); var W = vw / scale, H = vh / scale;
+    var ox = port ? (W - bw) / 2 : (W - bw) / 2, oy = port ? Math.max(0, (H - bh) / 2) : (H - bh) / 2;
+    L = layout(port, bw, bh);
+    tb.style.width = bw + 'px'; tb.style.height = bh + 'px';
+    tb.style.transform = 'translate(' + ox * scale + 'px,' + oy * scale + 'px) scale(' + scale + ')';
+    tb.className = port ? 'port' : 'land';
+    ['b-menu', 'b-rules', 'b-bulb'].forEach(function (id, i) { var e = D.getElementById(id); if (e) { e.style.left = L.btn[i][0] + 'px'; e.style.top = L.btn[i][1] + 'px'; } });
+    bd.style.width = bw + 'px'; bd.style.height = bh + 'px';
+  }
 
-  // ---------- windows (X >= 44px, tap outside closes)
-  function win(title, html, onClose) {
-    var w = $('#win'); w.innerHTML = '<div class="w" role="dialog" aria-modal="true"><div class="wh"><div class="h1">' + esc(title) + '</div><button class="x" aria-label="Close">X</button></div><div class="wb">' + html + '</div></div>';
-    w.classList.add('on'); U.winClose = onClose || null;
-    $('.x', w).onclick = closeWin;
-    w.onclick = function (e) { if (e.target === w) closeWin(); };
-    return $('.wb', w);
-  }
-  function closeWin() { var w = $('#win'); w.classList.remove('on'); w.innerHTML = ''; var f = U.winClose; U.winClose = null; if (f) f(); }
-  U.win = win; U.closeWin = closeWin;
-  function deckWin(list, title, onPick, filter) {
-    var b = win(title, '<div class="grid">' + list.map(function (c, i) { var ok = !filter || filter(c); return cardHTML(c, ok ? (onPick ? ' pickable' : '') : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }).join('') + '</div>' + (list.length ? '' : '<p>Empty.</p>'));
-    if (onPick) $$('.card', b).forEach(function (e) { e.onclick = function () { var i = +e.dataset.i; if (filter && !filter(list[i])) return; onPick(i); }; });
-  }
-  U.deckWin = deckWin;
-
-  // ---------- top bar
-  function topBar() {
-    var R = U.R, t = $('#top');
-    if (!R) { t.innerHTML = '<div class="stat h1" style="font-family:var(--fh)">Eternal Decks</div><div class="sp"></div><button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>'; }
-    else t.innerHTML = '<div class="stat hpb">' + IC.heart + '<span id="t-hp" data-engine="EDUI.R.hp">' + R.hp + '</span>/' + R.maxhp + '</div><div class="stat gold">' + IC.coin + '<span id="t-gold">' + R.gold + '</span></div>' +
-      '<div class="stat floor">Act ' + R.act + ' &middot; ' + R.floor + '/' + (ED.FLOORS + 1) + '</div><div class="sp"></div>' +
-      '<button class="ib" id="b-deck" aria-label="Deck">' + IC.deck + '</button>' + (R.feats.relics && innerWidth >= 500 ? '<button class="ib" id="b-relics" aria-label="Relics">' + IC.relic + '</button>' : '') +
-      '<button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>';
-    var on = function (id, f) { var e = $('#' + id); if (e) e.onclick = f; };
-    on('b-deck', function () {   // phone: relics live in the deck window (keeps the top bar to 3 icons)
-      var R = U.R; deckWin(R.deck, 'Your deck (' + R.deck.length + ')');
-      if (R.feats.relics && innerWidth < 500) $('#win .wb').insertAdjacentHTML('afterbegin', '<h3 class="h1" style="margin:0 0 4px">Relics</h3>' + (R.relics.map(function (id) { var r = D.RELICS[id]; return '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</div></div>'; }).join('') || '<p>No relics yet.</p>') + '<h3 class="h1" style="margin:14px 0 4px">Cards</h3>');
+  // ---------------------------------------------------------------- legal targets for the current selection
+  function myTurn() { var G = U.G; return G && !G.over && G.cur === 0 && !U.busy; }
+  function moves() { return myTurn() ? ED.legalMoves(U.G) : []; }
+  function hcard(id) { var S = U.G.seats[0]; for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
+  function sameSet(a, b) { return a.length === b.length && a.slice().sort().join() === b.slice().sort().join(); }
+  function targets() {
+    var T = { rows: {}, river: false, seats: {}, recs: {}, use: false, crown: false, fieldCards: {}, riverCards: false, eternals: {}, plaques: {}, riverStone: false };
+    if (U.pend && U.pend.k === 'stone') { [0, 1, 2].forEach(function (r) { T.plaques[r] = 1; }); T.riverStone = true; return T; }
+    var M = moves(); if (!M.length) return T;
+    if (U.pend) {
+      if (U.pend.k === 'wake') U.pend.opts.forEach(function (m) { T.eternals[m.wake] = 1; });
+      if (U.pend.k === 'bonus') U.pend.opts.forEach(function (m) { T.plaques[m.bonusRow] = 1; });
+      if (U.pend.k === 'gemTo') U.pend.opts.forEach(function (m) { T.eternals['w' + m.to] = 1; });
+      return T;
+    }
+    if (!U.sel.length) return T;
+    var c = hcard(U.sel[0]);
+    M.forEach(function (m) {
+      if (m.t === 'gem' && sameSet(m.cards, U.sel)) T.recs[m.rec] = 1;
+      if (U.sel.length > 1) return;
+      if (m.card !== c.id) return;
+      if (m.t === 'field' && !!m.flip === !!U.flip[c.id]) T.rows[m.row] = 1;
+      if (m.t === 'river') T.river = true;
+      if (m.t === 'give') T.seats[m.to] = 1;
+      if (m.t === 'ab') {
+        if (c.ab === 'crown') T.crown = true;
+        else if (c.ab === 'brew') T.recs[m.rec] = 1;
+        else if (c.ab === 'maze') T.fieldCards[m.row + ':' + m.idx] = 1;
+        else if (c.ab === 'coil') T.riverCards = true;
+        else T.use = true;
+      }
     });
-    on('b-relics', relicsWin); on('b-rules', rulesWin); on('b-menu', menuWin);
+    return T;
   }
-  function relicsWin() {
-    var R = U.R; win('Relics', R.relics.map(function (id) { var r = D.RELICS[id]; return '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</div></div>'; }).join('') || '<p>No relics yet.</p>');
+
+  // ---------------------------------------------------------------- drawing
+  function pos(x, y, w, h) { return 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; }
+  function cardHTML(c, x, y, w, h, o) {
+    o = o || {}; var cls = 'card', inner = '', st = pos(x, y, w, h), big = h >= 100;
+    if (o.back) return '<div class="card back' + (o.cls ? ' ' + o.cls : '') + '" style="' + st + '"' + (o.attr || '') + '>' + svg(PRISM, 0, 'bk') + '</div>';
+    if (c.k === 'n') {
+      var cols = ED.cardCols(c, o.flip), bg = cols.length > 1 ? 'linear-gradient(90deg,' + COL[cols[0]] + ' 0 50%,' + COL[cols[1]] + ' 50% 100%)' : COL[cols[0]];
+      st += ';background:' + bg;
+      inner = '<b class="num">' + c.n + '</b><span class="suits">' + cols.map(function (k) { return svg(SUIT[k], 0, 'suit'); }).join('') + '</span>';
+    } else if (c.k === 'p') { cls += ' prism'; inner = svg(PRISM, 0, 'pz') + (big && !o.nocap ? '<span class="cap">Prism</span>' : ''); }
+    else { cls += ' ab'; inner = '<span class="abe">' + emblem(c.of || c.ab) + '</span>' + (big ? '<span class="cap">' + (c.ab === 'crown' ? 'Crown' : 'Power') + '</span>' : ''); }
+    if (o.cls) cls += ' ' + o.cls;
+    return '<div class="' + cls + '" style="' + st + '" data-cid="' + c.id + '"' + (o.attr || '') + '>' + inner + '</div>';
   }
-  function rulesWin() {
-    var st = Object.keys(D.STATUS).map(function (k) { var x = D.STATUS[k]; return '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div><b>' + x.n + '</b>: ' + esc(x.d) + '</div></div>'; }).join('');
-    var seen = U.M.seen || {};
-    win('How to play', '<div class="li"><div><b>Goal.</b> Climb each act\'s map and beat its boss. Win the last act you have open to break the loop.</div></div>' +
-      '<div class="li"><div><b>A turn.</b> You get 3 Energy and draw 5 cards. Play cards, then End turn. Foes then do what their intent showed.</div></div>' +
-      '<h3 class="h1" style="margin:14px 0 4px">Every rule</h3>' +
-      D.RULES.map(function (r) { return '<div class="li"><div style="width:22px">' + (seen['co_' + r[0]] ? IC.star : IC.staroff) + '</div><div><b>' + esc(r[1]) + '.</b> ' + esc(r[2]) + '</div></div>'; }).join('') +
-      '<h3 class="h1" style="margin:14px 0 4px">Card words</h3>' +
-      '<div class="li"><div><b>Exhaust</b>: gone until the fight ends. <b>Innate</b>: always in your first hand. <b>Retain</b>: not discarded at turn end. <b>Ethereal</b>: exhausted if still in hand at turn end. <b>Unplayable</b>: cannot be played.</div></div>' +
-      '<h3 class="h1" style="margin:14px 0 4px">Statuses</h3>' + st +
-      '<p style="font-size:14px;color:var(--ink2)">A star marks a rule the game has already shown you.</p>');
+  function eternalHTML(id, x, y, w, h, o) {
+    o = o || {};
+    return '<div class="eternal' + (o.cls ? ' ' + o.cls : '') + '" style="' + pos(x, y, w, h) + '" data-eid="' + id + '"' + (o.attr || '') + '>' + emblem(id) + (o.noCurse ? '' : curseHTML(id)) + (o.gem ? '<i class="gem"></i>' : '') + '</div>';
+  }
+  function starIcon(lit, cls) { return '<i class="star' + (lit ? ' lit' : '') + (cls ? ' ' + cls : '') + '">' + svg('<path d="M10 1l2.6 6 6.4.5-5 4.2 1.6 6.3L10 14.6 4.4 18l1.6-6.3-5-4.2 6.4-.5z"/>') + '</i>'; }
+  function render() {
+    var G = U.G, T = targets(), h = [], S0 = G.seats[0], ord = [];
+    for (var s = 1; s < G.np; s++) ord.push(s);
+    // teammates
+    ord.forEach(function (s, i) {
+      var S = G.seats[s], z = L.seats[i], cls = 'seat' + (G.cur === s && !G.over ? ' active' : '') + (T.seats[s] ? ' tgt' : ''), reveal = G.reveal >= 0 && G.turn - G.reveal <= 1;
+      h.push('<div class="' + cls + '" style="' + pos(z.x, z.y, z.w, z.h) + ';--sc:' + COL[S.color] + '" data-seat="' + s + '"><span class="sname">' + NAMES[s] + '</span>');
+      var cw = L.port ? 24 : 44, ch = L.port ? 34 : 62, hx = L.port ? 4 : 10, hy = L.port ? 38 : 44;
+      S.hand.forEach(function (c, k) { h.push(cardHTML(c, hx + k * (L.port ? 13 : 26), hy, cw, ch, { back: !reveal, cls: 'mini' })); });
+      var dx = z.w - (L.port ? 58 : 76);
+      h.push('<div class="pile" style="' + pos(dx, L.port ? 30 : 40, L.port ? 32 : 46, L.port ? 44 : 66) + ';--n:' + Math.min(8, S.deck.length) + '" data-pile="' + s + '"><span class="pn">' + S.deck.length + '</span></div>');
+      S.discs.forEach(function (d, k) { if (d == null) h.push('<i class="stone" style="left:' + (z.w - (L.port ? 22 : 26)) + 'px;top:' + (L.port ? 32 + k * 22 : 44 + k * 30) + 'px;--sc:' + COL[S.color] + '"></i>'); });
+      h.push('</div>');
+    });
+    // waking line + star sources
+    var wk = L.wake;
+    for (var k = 0; k < 9; k++) {
+      var w = G.woke[k], x = wk.x + k * wk.step, tk = w && T.eternals['w' + k];
+      if (w) h.push(eternalHTML(w.id, x, wk.y, wk.sw, wk.sh, { gem: !!w.gem, noCurse: !!w.gem, cls: 'woke' + (tk ? ' tgt' : '') + (w.gem ? '' : ' cursed'), attr: ' data-woke="' + k + '"' }));
+      else h.push('<div class="slot" style="' + pos(x, wk.y, wk.sw, wk.sh) + '"></div>');
+    }
+    h.push('<div class="src" style="left:' + (wk.x + wk.step - 8) + 'px;top:' + (wk.y + wk.sh - 2) + 'px">' + starIcon(G.stars.g13) + '</div>');
+    h.push('<div class="src" style="left:' + (wk.x + 4 * wk.step - 8) + 'px;top:' + (wk.y + wk.sh - 2) + 'px">' + starIcon(G.stars.g46) + '</div>');
+    h.push('<div class="src" style="left:' + (wk.x + 8 * wk.step + wk.sw / 2 - 8) + 'px;top:' + (wk.y + wk.sh - 2) + 'px">' + starIcon(G.stars.e9) + '</div>');
+    var nS = ED.nStars(G), sz = L.stars;
+    h.push('<div class="starboard" style="' + pos(sz.x, sz.y, sz.w, sz.h) + '" data-what="stars">');
+    for (k = 0; k < 4; k++) h.push(starIcon(k < nS, 'goal'));
+    h.push('</div>');
+    // Field rows
+    G.rows.forEach(function (row, r) {
+      var y = L.rows[r].y, pl = T.plaques[r];
+      h.push('<div class="plaque ' + row.rule + (pl ? ' tgt' : '') + (row.closed ? ' closed' : '') + '" style="' + pos(L.plaq.x, y, L.plaq.w, L.ch) + '" data-plaque="' + r + '">' +
+        svg(row.rule === 'up' ? '<path d="M10 3l7 9h-4v5H7v-5H3z"/>' : row.rule === 'down' ? '<path d="M10 17l7-9h-4V3H7v5H3z"/>' : '<path d="M2 17L10 4l8 13zM8 17l2-4 2 4z"/>') +
+        (r === 2 ? starIcon(G.stars.lap4, 'mini') : '') + '</div>');
+      var stones = []; G.seats.forEach(function (S, s) { S.discs.forEach(function (d) { if (d === r) stones.push(S.color); }); });
+      stones.forEach(function (c, j) { h.push('<i class="stone placed" style="left:' + (L.plaq.x + L.plaq.w - 12 - j * 8) + 'px;top:' + (y - 6) + 'px;--sc:' + COL[c] + '"></i>'); });
+      for (var col = 0; col < 6; col++) {
+        var x = L.cx + col * L.cstep, ei = col - (6 - row.et.length);
+        if (col < row.cards.length) { var X = row.cards[col]; h.push(cardHTML(X.card, x, y, L.cw, L.ch, { flip: X.flip, cls: T.fieldCards[r + ':' + col] ? 'tgt' : '', attr: ' data-fc="' + r + ':' + col + '"' })); }
+        else if (ei >= 0) h.push(eternalHTML(row.et[ei], x, y, L.cw, L.ch, { cls: 'sleep' + (U.pend && U.pend.k === 'wake' && T.eternals[row.et[ei]] && U.pend.row === r ? ' tgt' : '') }));
+        else h.push('<div class="slot' + (col === row.cards.length && T.rows[r] ? ' tgt' : '') + '" style="' + pos(x, y, L.cw, L.ch) + '" data-row="' + r + '"></div>');
+      }
+    });
+    // River, bonus pile, discard
+    var ry = L.river.y;
+    h.push('<div class="plaque river' + (T.riverStone ? ' tgt' : '') + '" style="' + pos(L.plaq.x, ry, L.plaq.w, L.ph) + '" data-plaque="3">' + svg('<path d="M1 7c3-3 6 3 9 0s6 3 9 0M1 12c3-3 6 3 9 0s6 3 9 0M1 17c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2"/>') + '</div>');
+    G.seats.forEach(function (S) { S.discs.forEach(function (d) { if (d === 3) h.push('<i class="stone placed" style="left:' + (L.plaq.x + L.plaq.w - 12) + 'px;top:' + (ry - 6) + 'px;--sc:' + COL[S.color] + '"></i>'); }); });
+    h.push('<div class="riverbed' + (T.river ? ' on' : '') + '" style="' + pos(L.cx - 4, ry - 4, 5 * L.rstep + 4, L.ph + 8) + '" data-river="1"></div>');
+    for (k = 0; k < 5; k++) {
+      var rc = G.river[k], x2 = L.cx + k * L.rstep;
+      if (rc) h.push(cardHTML(rc, x2, ry, L.rw, L.ph, { cls: T.riverCards ? 'tgt' : '', attr: T.riverCards ? ' data-coil="1"' : ' data-river="1"' }));
+      else h.push('<div class="slot rs' + (T.river && k === G.river.length ? ' tgt' : '') + '" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1"></div>');
+    }
+    h.push('<div class="lastlight" style="' + pos(L.bonus.x, ry, L.pw, L.ph) + '" data-what="bonus">' + svg('<circle cx="10" cy="10" r="6"/>') + '</div>');
+    G.bonus.forEach(function (c, j) { h.push(cardHTML(c, L.bonus.x + j * 3, ry - j * 4, L.pw, L.ph, { nocap: j < G.bonus.length - 1, attr: ' data-what="bonus"' })); });
+    var top = G.discard[G.discard.length - 1];
+    h.push('<div class="slot dpile' + (T.use ? ' tgt' : '') + '" style="' + pos(L.disc.x, ry, L.pw, L.ph) + '" data-use="1"></div>');
+    if (top) h.push(cardHTML(top, L.disc.x, ry, L.pw, L.ph, { cls: 'discard' + (T.use ? ' tgt' : ''), attr: ' data-use="1"' }));
+    // Gem recipes
+    G.recipes.forEach(function (rec, i) {
+      var g = L.gems, x = g.x + (i % g.perRow) * g.step, y = g.y + Math.floor(i / g.perRow) * g.rowStep, used = G.used[rec];
+      h.push('<div class="rec' + (used ? ' used' : '') + (T.recs[rec] ? ' tgt' : '') + '" style="' + pos(x, y, g.w, g.h) + '" data-rec="' + rec + '"><span>' + REC_LABEL[rec] + '</span>' + (used ? '' : '<i class="gem"></i>') + (rec === 'r159' ? starIcon(G.stars.r159, 'mini') : '') + '</div>');
+    });
+    for (k = 0; k < 3; k++) h.push('<i class="favor' + (k < G.favors ? '' : ' spent') + '" style="left:' + (L.fav.x + k * (L.fav.s + 6)) + 'px;top:' + L.fav.y + 'px;width:' + L.fav.s + 'px;height:' + L.fav.s + 'px" data-what="favor">' + svg('<path d="M10 17S2 12 2 7a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z"/>') + '</i>');
+    for (k = 0; k < 3; k++) {
+      var cc = G.crown[k], cx = L.crown.x + k * (L.crown.s + 6);
+      if (cc) h.push(cardHTML(cc, cx, L.crown.y, L.crown.s, L.crown.s * 1.3, { attr: ' data-what="crown"' }));
+      else h.push('<div class="slot cs' + (T.crown ? ' tgt' : '') + '" style="' + pos(cx, L.crown.y, L.crown.s, L.crown.s * 1.3) + '" data-crown="1">' + svg(EMB.crown, '0 0 40 40', 'ghost') + '</div>');
+    }
+    h.push('<div class="src" style="left:' + (L.crown.x + 3 * (L.crown.s + 6)) + 'px;top:' + (L.crown.y + 8) + 'px">' + starIcon(G.stars.crown3) + '</div>');
+    // the one line
+    h.push('<div class="line" style="' + pos(L.line.x, L.line.y, L.line.w, L.line.h) + '">' + prompt() + '</div>');
+    // my seat: deck, stones, hand
+    h.push('<div class="pile mine' + (G.cur === 0 && !G.over ? ' active' : '') + '" style="' + pos(L.deck.x, L.deck.y, L.deck.w, L.deck.h) + ';--n:' + Math.min(8, S0.deck.length) + ';--sc:' + COL[S0.color] + '" data-pile="0"><span class="pn">' + S0.deck.length + '</span></div>');
+    S0.discs.forEach(function (d, k) { if (d == null) h.push('<i class="stone mine' + (U.pend && U.pend.k === 'stone' && U.pend.i === k ? ' lift' : '') + '" style="left:' + L.stones.x + 'px;top:' + (L.stones.y + k * 50) + 'px;--sc:' + COL[S0.color] + '" data-stone="' + k + '"></i>'); });
+    var n = S0.hand.length, hz = L.hand, step = n > 1 ? Math.min(hz.cw + 8, (hz.w - hz.cw) / (n - 1)) : 0, x0 = hz.x + (hz.w - (hz.cw + step * (n - 1))) / 2;
+    var playable = {}; moves().forEach(function (m) { if (m.card) playable[m.card] = 1; else if (m.cards) m.cards.forEach(function (id) { playable[id] = 1; }); });
+    S0.hand.forEach(function (c, i) {
+      var on = U.sel.indexOf(c.id) >= 0;
+      h.push(cardHTML(c, x0 + i * step, hz.y - (on ? (L.port ? 22 : 10) : 0), hz.cw, hz.ch, { flip: U.flip[c.id], cls: 'hand' + (on ? ' on' : '') + (myTurn() && !U.sel.length && !U.pend ? ' lit' : ''), attr: ' data-hand="' + c.id + '"' }));
+    });
+    var before = snap();
+    bd.innerHTML = h.join('');
+    flip(before);
+    if (window.GXH) GXH.phase(phaseId());
+  }
+  function prompt() {
+    var G = U.G; if (G.over || !myTurn()) return '';
+    if (U.pend) return { wake: 'Choose the Eternal to wake', bonus: 'Pick the row that turns Hearth', gemTo: 'Give the Gem to an Eternal', stone: 'Put your stone on a row' }[U.pend.k];
+    if (U.sel.length > 1) return 'Tap a glowing Gem recipe';
+    if (U.sel.length) return 'Tap a glowing spot';
+    return 'Your turn: tap a card';
+  }
+  // FLIP: cards fly from where they were
+  function snap() { var o = {}; tb.querySelectorAll('[data-cid]').forEach(function (e) { o[e.dataset.cid] = e.getBoundingClientRect(); }); return o; }
+  function flip(before) {
+    if (!U.anim) return; var from = U.from; U.from = null;
+    tb.querySelectorAll('[data-cid]').forEach(function (e) {
+      var a = before[e.dataset.cid] || from; if (!a) return; var b = e.getBoundingClientRect();
+      var dx = (a.left - b.left) / scale, dy = (a.top - b.top) / scale; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      e.style.transition = 'none'; e.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transition = 'transform ' + (0.42 / U.speed) + 's cubic-bezier(.2,.8,.2,1)'; e.style.transform = ''; }); });
+    });
+  }
+
+  // ---------------------------------------------------------------- input
+  function act(m, src) {
+    var G = U.G, before = ED.nStars(G), wk = G.woke.length;
+    if (!ED.play(G, m)) return false;
+    sfx(m.t === 'gem' ? 'gem' : m.t === 'give' ? 'clack' : 'card');
+    if (ED.nStars(G) > before) setTimeout(function () { sfx('star'); }, 250);
+    if (G.woke.length > wk) setTimeout(function () { sfx('wake'); }, 200);
+    U.from = src || null; U.sel = []; U.pend = null; save();
+    render(); if (G.over) return setTimeout(endWin, 900 / U.speed), true;
+    runAI(); return true;
+  }
+  function onTap(e) {
+    var t = e.target.closest('[data-hand],[data-row],[data-river],[data-coil],[data-seat],[data-rec],[data-use],[data-crown],[data-fc],[data-eid],[data-plaque],[data-stone],[data-what],[data-pile],#b-menu,#b-rules');
+    if (!t) { if (U.sel.length || U.pend) { U.sel = []; if (U.pend && U.pend.k !== 'wake' && U.pend.k !== 'bonus') U.pend = null; render(); } return; }
+    if (t.id === 'b-menu') return menuWin();
+    if (t.id === 'b-rules') return rulesWin();
+    var G = U.G, d = t.dataset, M = moves(), sel = U.sel;
+    if (d.stone != null) { if (G.over) return; U.pend = U.pend && U.pend.k === 'stone' && U.pend.i === +d.stone ? null : { k: 'stone', i: +d.stone }; U.sel = []; sfx('clack'); return render(); }
+    if (U.pend && U.pend.k === 'stone') {
+      var at = d.plaque != null ? +d.plaque : d.river || d.coil ? 3 : null;
+      if (at != null) { ED.setDisc(G, 0, U.pend.i, at); U.pend = null; sfx('clack'); save(); return render(); }
+    }
+    if (t.classList.contains('stone') && t.classList.contains('placed')) return;
+    if (U.pend && U.pend.k === 'wake' && d.eid && U.pend.opts.some(function (m) { return m.wake === d.eid; })) return act(U.pend.opts.filter(function (m) { return m.wake === d.eid; })[0], U.pend.src);
+    if (U.pend && U.pend.k === 'bonus' && d.plaque != null) { var bm = U.pend.opts.filter(function (m) { return m.bonusRow === +d.plaque; })[0]; if (bm) return act(bm, U.pend.src); }
+    if (U.pend && U.pend.k === 'gemTo' && d.woke != null) { var gm = U.pend.opts.filter(function (m) { return m.to === +d.woke; })[0]; if (gm) return act(gm); }
+    if (d.hand) {
+      if (!myTurn()) return inspectCard(hcard(d.hand));
+      if (U.pend && (U.pend.k === 'wake' || U.pend.k === 'bonus')) return;
+      U.pend = null;
+      var c = hcard(d.hand), i = sel.indexOf(c.id);
+      if (i >= 0) {
+        if (sel.length === 1 && c.k === 'n' && c.c.length > 1) { U.flip[c.id] = !U.flip[c.id]; sfx('card'); }
+        else sel.splice(i, 1);
+      } else {
+        var grown = sel.concat([c.id]);
+        if (sel.length && M.some(function (m) { return m.t === 'gem' && grown.every(function (id) { return m.cards.indexOf(id) >= 0; }); })) U.sel = grown;
+        else {
+          U.sel = [c.id];
+          if (c.k === 'n' && c.c.length > 1) { var f = !!U.flip[c.id]; if (!M.some(function (m) { return m.t === 'field' && m.card === c.id && !!m.flip === f; }) && M.some(function (m) { return m.t === 'field' && m.card === c.id; })) U.flip[c.id] = !f; }
+        }
+        sfx('tick');
+      }
+      return render();
+    }
+    if (!myTurn() || !sel.length) return inspect(t);
+    var c0 = hcard(sel[0]), src = tb.querySelector('[data-hand="' + c0.id + '"]'), sr = src && src.getBoundingClientRect();
+    var pick = function (f) { return M.filter(function (m) { return m.card === c0.id && f(m); }); };
+    if (d.row != null && sel.length === 1) {
+      var fm = pick(function (m) { return m.t === 'field' && m.row === +d.row && !!m.flip === !!U.flip[c0.id]; });
+      if (fm.length === 1) return act(fm[0], sr);
+      if (fm.length > 1) { U.pend = fm[0].wake ? { k: 'wake', opts: fm, row: +d.row, src: sr } : { k: 'bonus', opts: fm, src: sr }; U.sel = []; tb.querySelector('[data-hand="' + c0.id + '"]'); sfx('tick'); return render(); }
+    }
+    if (d.coil && c0.ab === 'coil') { var cm = pick(function (m) { return m.t === 'ab'; })[0]; if (cm) return act(cm); }
+    if ((d.river || d.coil) && sel.length === 1) { var rm = pick(function (m) { return m.t === 'river'; })[0]; if (rm) return act(rm, sr); }
+    if (d.seat != null && sel.length === 1) { var gv = pick(function (m) { return m.t === 'give' && m.to === +d.seat; })[0]; if (gv) return act(gv, sr); }
+    if (d.use && sel.length === 1) { var um = pick(function (m) { return m.t === 'ab'; })[0]; if (um && ['lantern', 'bones', 'mirror'].indexOf(c0.ab) >= 0) return act(um, sr); }
+    if (d.crown && c0.ab === 'crown') { var crm = pick(function (m) { return m.t === 'ab'; })[0]; if (crm) return act(crm, sr); }
+    if (d.fc && c0.ab === 'maze') { var p = d.fc.split(':'), mm = pick(function (m) { return m.t === 'ab' && m.row === +p[0] && m.idx === +p[1]; })[0]; if (mm) return act(mm, sr); }
+    if (d.rec) {
+      var opts = c0.ab === 'brew' && sel.length === 1 ? pick(function (m) { return m.t === 'ab' && m.rec === d.rec; }) : M.filter(function (m) { return m.t === 'gem' && m.rec === d.rec && sameSet(m.cards, sel); });
+      if (opts.length === 1) return act(opts[0]);
+      if (opts.length > 1) { U.pend = { k: 'gemTo', opts: opts }; U.sel = []; sfx('tick'); return render(); }
+    }
+    inspect(t);
+  }
+
+  // ---------------------------------------------------------------- inspect (tap to read) and windows
+  function win(html, cls) {
+    closeWin(); if (window.GXH) GXH.hide(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
+    w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x')) closeWin(); });
+    D.body.appendChild(w); return w;
+  }
+  function closeWin() { var w = D.querySelector('.win-bg'); if (w) { w.remove(); if (window.GXH && U.G) GXH.phase(phaseId()); } }
+  function zoomCard(c, flip) { return '<div class="zoom">' + cardHTML(c, 0, 0, 150, 210, { flip: flip }).replace('data-cid', 'data-z') + '</div>'; }
+  function inspectCard(c, flip) {
+    if (!c) return; var t;
+    if (c.k === 'n') t = c.c.length > 1 ? 'Two-colour ' + c.n + '. Turn it before you place it: the touching edges count.' : 'A ' + c.c[0] + ' ' + c.n + '.';
+    else if (c.k === 'p') t = 'Prism card. On the Field it fits anywhere. In a Gem it is any colour and number.';
+    else { var E = ED.ETERNALS[c.of]; t = E.name + ': ' + (c.ab === 'crown' ? 'put it on the Crown stand. The third one lights a Star.' : E.pow + '. Or drop it in the River with no power.'); }
+    win(zoomCard(c, flip) + '<p>' + t + '</p>', 'small');
+  }
+  function inspect(t) {
+    var G = U.G, d = t.dataset;
+    if (d.cid) { var all = [].concat(G.river, G.discard, G.crown, G.bonus); G.rows.forEach(function (r) { r.cards.forEach(function (x) { all.push(x.card); }); }); G.seats.forEach(function (S) { all = all.concat(S.hand); });
+      var c = all.filter(function (x) { return x.id === d.cid; })[0]; if (c && !t.classList.contains('back')) return inspectCard(c); }
+    if (d.eid) { var E = ED.ETERNALS[d.eid], w = G.woke.filter(function (x) { return x.id === d.eid; })[0];
+      return win('<div class="zoom">' + eternalHTML(d.eid, 0, 0, 150, 210, { gem: w && w.gem }) + '</div><h3>' + E.name + '</h3><p>' + (w ? (w.gem ? 'Awake. A Gem covers its curse.' : 'Awake. Curse: ' + curseText(d.eid)) : 'Asleep. Fill this row to wake it. Its curse then: ' + curseText(d.eid)) + '</p><p>Its 8 cards go to whoever wakes it.</p>', 'small'); }
+    if (d.rec) return win('<h3>Gem recipe: ' + REC_LABEL[d.rec] + '</h3><p>' + REC_HELP[d.rec] + '</p><p>' + (G.used[d.rec] ? 'Already used.' : 'Pick the cards in your hand, then tap this.') + '</p>', 'small');
+    if (d.plaque != null) { if (+d.plaque === 3) return win('<h3>River</h3><p>Any card can go here. The fifth card brings a River Prism to your hand. When none are left, the Last Light goes out and you all lose.</p>', 'small');
+      var row = G.rows[+d.plaque]; return win('<h3>' + RULE_NAME[row.rule] + '</h3><p>' + RULE_HELP[row.rule] + ' Neighbours never share a colour or a number.</p><p>' + (row.closed ? 'Closed after four laps.' : 'Lap ' + (row.lap + 1) + ' of 4.') + (+d.plaque === 2 ? ' Filling its fourth lap lights a Star.' : '') + '</p>', 'small'); }
+    if (d.seat != null) { var S = G.seats[+d.seat]; return win('<h3>' + NAMES[+d.seat] + '</h3><p>' + S.hand.length + ' cards in hand, ' + S.deck.length + ' in the deck.</p>', 'small'); }
+    if (d.pile != null) { var P = G.seats[+d.pile]; return win('<h3>' + (+d.pile ? NAMES[+d.pile] + '’s deck' : 'Your deck') + '</h3><p>' + P.deck.length + ' cards left. You draw back to 3 after each turn. No card on your turn and the game is lost.</p>', 'small'); }
+    if (d.what === 'stars') return win('<h3>Stars: ' + ED.nStars(G) + ' of 4</h3><p>' + Object.keys(ED.STARS).map(function (k) { return (G.stars[k] ? 'Lit: ' : '') + ED.STARS[k]; }).join('<br>') + '</p>', 'small');
+    if (d.what === 'bonus') return win('<h3>River Prisms: ' + G.bonus.length + '</h3><p>Each full River gives one. Under them waits the Last Light: taking it ends the game.</p>', 'small');
+    if (d.what === 'favor') return win('<h3>Favors: ' + G.favors + '</h3><p>Spend one to give a card to a teammate.</p>', 'small');
+    if (d.crown || d.what === 'crown') return win('<h3>Crown stand</h3><p>Summit Eternal cards go here. The third one lights a Star.</p>', 'small');
+    if (d.use) return win('<h3>Discard pile</h3><p>' + G.discard.length + ' cards.</p>', 'small');
   }
   function menuWin() {
-    var M = U.M;
-    var b = win('Menu', '<div class="toggle">Sound <span class="seg"><button data-o="sound" class="' + (U.sound ? 'on' : '') + '">On</button><button data-o="sound" data-off="1" class="' + (!U.sound ? 'on' : '') + '">Off</button></span></div>' +
-      '<div class="toggle">Music <span class="seg"><button data-o="music" class="' + (U.music ? 'on' : '') + '">On</button><button data-o="music" data-off="1" class="' + (!U.music ? 'on' : '') + '">Off</button></span></div>' +
-      '<div class="toggle">Fast animations <span class="seg"><button data-o="fast" class="' + (U.fast ? 'on' : '') + '">On</button><button data-o="fast" data-off="1" class="' + (!U.fast ? 'on' : '') + '">Off</button></span></div>' +
-      '<div class="row" style="margin-top:12px"><button class="btn" id="m-prog">Progress</button><button class="btn" id="m-ach">Achievements</button><button class="btn" id="m-log">Battle log</button>' +
-      (window.GXC ? '<button class="btn" id="m-story">Story chapters</button>' : '') + (U.R ? '<button class="btn" id="m-quit">Abandon run</button>' : '') + '</div>');
-    $$('.seg button', b).forEach(function (e) { e.onclick = function () { U[e.dataset.o] = !e.dataset.off; document.body.classList.toggle('fast', U.fast); save(); if (e.dataset.o === 'music') music(U.R && U.R.screen === 'combat' ? 'fight' : 'main'); menuWin(); }; });
-    var on = function (id, f) { var e = $('#' + id, b); if (e) e.onclick = f; };
-    on('m-prog', progressWin); on('m-ach', achWin);
-    on('m-log', function () { win('Battle log', '<div class="loglines">' + (U.log.slice(-40).reverse().map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') || 'Nothing yet.') + '</div>'); });
-    on('m-story', function () { closeWin(); GXC.open(); });
-    on('m-quit', function () { closeWin(); U.R.result = 'lost'; U.R.screen = 'over'; render(); });
-  }
-  function progressWin() {
-    var M = U.M, next = D.LEVEL_EMBERS(M.level + 1), cur = D.LEVEL_EMBERS(M.level);
-    var nu = D.UNLOCKS.filter(function (u) { return u.lvl > M.level; })[0];
-    win('Progress', '<div class="li"><div><b>Level ' + M.level + '</b>. Embers ' + M.embers + ' of ' + next + ' for the next level.</div></div>' +
-      '<div class="emb"><i style="width:' + Math.round(100 * (M.embers - cur) / Math.max(1, next - cur)) + '%"></i></div>' +
-      (nu ? '<div class="li"><div>Next unlock at level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') +
-      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '.</div></div>' +
-      '<div class="li"><div>Foes beaten ' + M.stats.kills + '. Elites ' + M.stats.elites + '. Bosses ' + M.stats.bosses + '. Cards played ' + M.stats.cards + '.</div></div>' +
-      ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], v = M.vault[h]; return '<div class="li"><div class="relic" style="background-image:' + img(H.art) + '"></div><div><b>' + H.name + '</b>. Ascension ' + (M.asc[h] || 0) + '. Eternal cards: ' + (v.length ? v.map(function (c) { return D.CARDS[c.id].name + (c.up ? '+' : ''); }).join(', ') : 'none yet') + '</div></div>'; }).join(''));
-  }
-  function achWin() { var M = U.M; win('Achievements', D.ACH.map(function (a) { return '<div class="li" style="opacity:' + (M.ach[a.id] ? 1 : .55) + '"><div style="width:28px">' + (M.ach[a.id] ? IC.star : IC.staroff) + '</div><div><b>' + a.n + '</b>: ' + esc(a.d) + '</div></div>'; }).join('')); }
-
-  // ---------- render dispatch
-  function render() {
-    var R = U.R;
-    document.body.classList.toggle('fast', U.fast);
-    topBar();
-    if (!R) { title(); coach(); return; }
-    var s = R.screen;
-    if (s === 'map') mapScr(); else if (s === 'combat') combat(); else if (s === 'reward') reward(); else if (s === 'rest') rest();
-    else if (s === 'shop') shop(); else if (s === 'event') eventScr(); else if (s === 'pick') pickScr(); else if (s === 'bless') blessScr(); else if (s === 'over' || s === 'victory') stageEnd();
-    save(); coach();
-  }
-  U.render = render;
-
-  // ---------- title
-  // title: full-bleed scene, one hero at a time (arrows), its starting deck and Eternal cards, one lit button
-  function title() {
-    var M = U.M, hs = ED.heroes(M), saved = lsGet('ed-run'), all = ['K', 'R', 'M', 'T'];
-    if (hs.indexOf(U.hero) < 0) U.hero = hs[0];
-    var showH = U.showH && all.indexOf(U.showH) >= 0 ? U.showH : U.hero, H = D.HEROES[showH], ok = hs.indexOf(showH) >= 0;
-    var ascMax = M.asc[U.hero] || 0; if (U.asc > ascMax) U.asc = ascMax;
-    var cnt = {}; H.deck.forEach(function (id) { cnt[id] = (cnt[id] || 0) + 1; });
-    var deckTxt = Object.keys(cnt).map(function (id) { return cnt[id] + ' ' + D.CARDS[id].name; }).join(', ');
-    var v = (M.vault[showH] || []).slice(-ED.slots(M)), un = D.UNLOCKS.filter(function (u) { return u.f === 'hero_' + showH; })[0];
-    var et = v.length ? '<div class="etrow">' + v.slice(-2).map(function (c) { return cardHTML({ id: c.id, up: c.up, et: 1, u: 0 }, ' inline mini'); }).join('') + '</div>'
-      : '<div class="etnone">None yet. Finish a run to keep one.</div>';
-    var nav = '<button class="ib arr" id="h-prev" aria-label="Previous hero"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
-    var navR = '<button class="ib arr" id="h-next" aria-label="Next hero"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
-    $('#main').innerHTML = '<div class="scr" id="title"><div class="tbg"></div><div class="center"><div class="logo">ETERNAL<br>DECKS</div><div class="tag">Every run keeps one card forever.</div>' + '<div class="tag" id="lvl">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div>' +
-      '<div class="hpanel' + (ok ? '' : ' lock') + '"><div class="hrow">' + nav + '<div class="hpic" style="background-image:' + img(H.art) + '"></div>' + navR + '</div>' +
-      '<div class="hname">' + esc(H.name) + '</div><div class="htitle">' + esc(H.title) + (ok ? (H.blurb ? ' &middot; ' + esc(H.blurb) : '') : ' &middot; unlocks at level ' + (un ? un.lvl : '?')) + '</div>' +
-      '<div class="hdeck"><b>Starts with</b> ' + esc(deckTxt) + '</div><div class="h1 eth">Eternal cards</div>' + et + '</div>' +
-      (ascMax > 0 && ok ? '<div class="row"><span>Ascension</span><span class="seg">' + Array.apply(null, Array(ascMax + 1)).map(function (_, i) { return '<button data-a="' + i + '" class="' + (U.asc === i ? 'on' : '') + '">' + i + '</button>'; }).join('') + '</span></div>' : '') +
-      '<button class="btn pri glow" id="b-start"' + (ok || saved ? '' : ' disabled') + '>' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') + '</div></div>';
-    var step = function (d) { var i = all.indexOf(showH); U.showH = all[(i + d + all.length) % all.length]; if (hs.indexOf(U.showH) >= 0) U.hero = U.showH; title(); };
-    $('#h-prev').onclick = function () { step(-1); }; $('#h-next').onclick = function () { step(1); };
-    $$('[data-a]').forEach(function (e) { e.onclick = function () { U.asc = +e.dataset.a; title(); }; });
-    $('#b-start').onclick = function () { ac(); if (saved) { U.R = saved; render(); } else if (ok) newRun(); };
-    if (saved) $('#b-new').onclick = function () { lsSet('ed-run', null); if (ok) newRun(); else { U.showH = U.hero; title(); } };
-  }
-  function newRun(opt) {
-    opt = opt || {};
-    var M = U.M, tut = !M.tut;
-    U.R = ED.newRun(M, opt.hero || U.hero, opt.asc != null ? opt.asc : U.asc, opt.seed || (Date.now() >>> 0), { tut: tut, acts: opt.acts });
-    U.tutStep = 0; U.log = [];
-    var first = !M.seen.intro;
-    M.seen.intro = 1;
-    var go = function () { render(); music('main'); };
-    if (first && !U.turbo) scene([['morwen', 'The Archivist tore the Eternal Deck apart.'], ['morwen', 'Its pages hide in the loop below. Fetch them.'], ['archivist', 'Every run you fall, I write you out again.'], ['morwen', 'But each run, one page stays with you. Forever.']], go);
-    else go();
-  }
-  U.newRun = newRun;
-  // story scene: portrait + one line, tap anywhere to continue, Skip button
-  function scene(lines, done) {
-    var i = 0, ov = document.createElement('div'); ov.className = 'center'; ov.style.cssText = 'position:fixed;z-index:72;background:rgba(6,4,3,.9)';
-    document.body.appendChild(ov); var mn = $('#main'), tp = $('#top'); mn.inert = tp.inert = true; $$('.glow', mn).forEach(function (e) { e.classList.remove('glow'); });   // the page behind a story card is not tappable and nothing there glows
-    function show() {
-      if (i >= lines.length) { ov.remove(); mn.inert = tp.inert = false; if (done) done(); return; }
-      var c = D.CAST[lines[i][0]];
-      ov.innerHTML = '<div class="who panel"><div class="pic" style="background-image:' + img(c.art) + '"></div><div><div class="h1" style="color:#ffe2a0">' + esc(c.name) + '</div><div class="say">' + esc(lines[i][1]) + '</div></div></div><div class="row"><button class="btn pri glow" id="sc-next">Continue</button><button class="btn" id="sc-skip">Skip</button></div>';
-      $('#sc-next', ov).onclick = function () { i++; show(); }; $('#sc-skip', ov).onclick = function () { i = lines.length; show(); };
-    }
-    show();
-  }
-  U.scene = scene;
-
-  // ---------- opening blessing (Old Morwen)
-  function blessScr() {
-    var R = U.R;
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="who panel"><div class="pic" style="background-image:' + img('dk-camp-morwen') + '"></div><div><div class="h1" style="color:#ffe2a0">Old Morwen</div><div class="say">Before you climb, take a gift.</div></div></div>' +
-      '<div class="row" style="flex-direction:column">' + R.bless.map(function (b, i) { return '<button class="btn opt bless-opt glow" data-b="' + i + '">' + esc(D.BLESS[b][1]) + '</button>'; }).join('') + '</div></div></div>';
-    $$('[data-b]').forEach(function (e) { e.onclick = function () { ED.bless(R, +e.dataset.b); drain(); render(); }; });
-  }
-  // potion belt: 3 slots; tap one for Drink / Throw / Discard
-  function beltHTML() {
-    var R = U.R; if (!R || !R.feats.relics) return '';
-    return '<div id="belt">' + R.potions.map(function (id, i) { var P = id && D.POTIONS[id]; return '<button class="pot' + (P ? ' full' : '') + '" data-pot="' + i + '" aria-label="' + (P ? esc(P.name) : 'Empty potion slot') + '" style="' + (P ? 'background-image:' + img(P.art) : '') + '"></button>'; }).join('') + '</div>';
-  }
-  function bindBelt() { $$('[data-pot]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); potionWin(+e.dataset.pot); }; }); }
-  function potionWin(slot) {
-    var R = U.R, id = R.potions[slot]; if (!id) { win('Potion slot', '<p>Empty. Fights, chests and shops give potions. You can hold 3.</p>'); return; }
-    var P = D.POTIONS[id], can = ED.canUsePotion(R, slot), fight = R.screen === 'combat';
-    var btns = '';
-    if (can && P.tgt && fight) btns = R.c.en.map(function (e, j) { return e.hp > 0 ? '<button class="btn pri" data-use="' + j + '">Throw at ' + esc(D.ENEMIES[e.id].name) + '</button>' : ''; }).join('');
-    else if (can) btns = '<button class="btn pri" data-use="-1">Drink</button>';
-    var b = win(P.name, '<div class="li"><div class="relic" style="background-image:' + img(P.art) + '"></div><div>' + esc(P.d) + '</div></div>' + (can ? '' : '<p>' + (fight ? 'Finish your pick first.' : 'Only works in a fight.') + '</p>') + '<div class="row" style="margin-top:12px">' + btns + '<button class="btn" data-drop="1">Discard</button></div>');
-    $$('[data-use]', b).forEach(function (e) { e.onclick = function () { var j = +e.dataset.use; closeWin(); ED.usePotion(R, slot, j < 0 ? null : j); SFX.heal(); var ev = R.ev; R.ev = []; if (R.screen === 'combat' || ev.some(function (x) { return x.k === 'win'; })) after(ev, false); else render(); }; });
-    $('[data-drop]', b).onclick = function () { ED.dropPotion(R, slot); closeWin(); render(); };
-  }
-  function statusWin(k, n) { var x = D.STATUS[k] || { n: k, d: '' }; win(x.n + ' ' + n, '<div class="li"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px">' + stIcon(k).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg><div>' + esc(x.d) + '</div></div>'); }
-
-  // ---------- map
-  var NODE_NAME = { fight: 'Fight', elite: 'Elite', rest: 'Rest', shop: 'Shop', event: 'Event', treasure: 'Chest', boss: 'Boss' };
-  // room icons: white glyph on a coloured disc, one shape per room type (no emoji)
-  var NODE_SVG = {
-    fight: '<path d="M4 4l11 11M20 4L9 15" stroke-width="2.6"/><path d="M12 18l6-6M6 12l6 6" stroke-width="2.2"/><path d="M16.5 16.5l3.5 3.5M7.5 16.5L4 20" stroke-width="3"/>',
-    elite: '<path d="M4 4l3 5M20 4l-3 5"/><path d="M6 13a6 6 0 0 1 12 0v3l-2 3H8l-2-3z"/><circle cx="9.5" cy="13.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="13.5" r="1.4" fill="#fff"/><path d="M10 19v-2M14 19v-2"/>',
-    rest: '<path d="M12 3c3 4 4 6 2 9 2 0 3-2 3-3 2 3 1 7-5 7s-7-4-5-7c0 2 1 3 2 3-1-3 1-6 3-9z"/><path d="M4 21l16-3M4 18l16 3"/>',
-    shop: '<path d="M8 7h8l3 4v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7z"/><path d="M9 7l-1-3h8l-1 3"/><path d="M12 11v7M10 13h3a1.5 1.5 0 0 1 0 3h-2"/>',
-    event: '<path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v1"/><circle cx="12" cy="19" r="1.2" fill="#fff"/>',
-    treasure: '<path d="M3 10h18v9H3z"/><path d="M3 10a9 5 0 0 1 18 0"/><path d="M10 10v4h4v-4"/>'
-  };
-  var NODE_COL = { fight: '#9c3b2b', elite: '#6a2457', rest: '#2f7040', shop: '#9a7417', event: '#2d5788', treasure: '#a8651c' };
-  function nodeIco(t, sz) { return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + NODE_SVG[t] + '</svg>'; }
-  function mapScr() {
-    var R = U.R, rows = R.map.rows, ch = ED.choices(R), can = {}; ch.forEach(function (c) { can[c.r + ',' + c.i] = 1; });
-    var boss = D.ENEMIES[R.map.boss];
-    var H = D.HEROES[R.hero], M = U.M, nu = D.UNLOCKS.filter(function (u) { return u.lvl > M.level; })[0];
-    var side = '<div id="lpanel"><div class="lp-hero" style="background-image:' + img(H.art) + '"></div><div class="h1">' + esc(H.name) + '</div><div class="loglines"><div>HP ' + R.hp + ' of ' + R.maxhp + '</div><div>' + R.deck.length + ' cards in your deck</div></div>' +
-      (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<span class="relic" title="' + esc(D.RELICS[id].name + ': ' + D.RELICS[id].d) + '" style="background-image:' + img(D.RELICS[id].art) + '"></span>'; }).join('') + '</div>' : '') + '</div>';
-    var types = Object.keys(NODE_SVG).filter(function (t) { return t === 'fight' || t === 'rest' || R.feats[{ elite: 'relics', treasure: 'relics', shop: 'shop', event: 'events' }[t]]; });
-    var legend = '<div id="rpanel"><div class="h1">Rooms</div><div class="loglines">' + types.map(function (t) { return '<div class="li" style="padding:4px 0"><span class="mleg" style="background:' + NODE_COL[t] + '">' + nodeIco(t, 26) + '</span>' + NODE_NAME[t] + '</div>'; }).join('') + '</div>' +
-      (nu ? '<div class="h1">Next unlock</div><div class="loglines"><div>Level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') + '</div>';
-    var actName = ['', 'The Cellar Loop', 'The Drowned Stacks', 'The Archive'][R.act];
-    $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
-    var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
-    // phone: fit the whole act in the box (rooms 44-56px); only a very short screen scrolls
-    var TOP = 250, fitGap = (bh - TOP) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? Math.max(40, Math.min(60, Math.floor((bw - 240) / (n - 2) - 8))) : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;   // rooms never wider than their spacing; the boss and its name get their own band on top
-    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : TOP + (n - 2) * 52;
-    sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
-    var pos = function (r, i) {
-      var lat = 0.2 + 0.6 * rows[r][i].x;
-      if (horiz) return { x: r === n - 1 ? SW - 82 : 70 + (SW - 240) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
-      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - TOP) * r / (n - 2) };
-    };
-    var svg = '';
-    rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = (R.pos && R.pos.r === r && R.pos.i === i) || (!R.pos && r === -1); svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#b8741a' : '#5a3e22') + '" stroke-width="' + (lit ? 5 : 3) + '" stroke-linecap="round" stroke-dasharray="' + (lit ? '' : '2 9') + '" opacity="' + (nd.done || lit ? .95 : .55) + '"/>'; }); }); });
-    $('svg', sheet).innerHTML = svg;
-    var html = '';
-    rows.forEach(function (row, r) {
-      row.forEach(function (nd, i) {
-        var p = pos(r, i), k = r + ',' + i, here = R.pos && R.pos.r === r && R.pos.i === i, isB = nd.t === 'boss';
-        var sz = isB ? BS : NS, inner = isB ? '' : nodeIco(nd.t, Math.round(sz * .58));
-        var lb = isB ? esc(boss.name) : can[k] ? NODE_NAME[nd.t] : '';
-        html += '<button data-t="' + nd.t + '" class="node' + (isB ? ' boss' : '') + (nd.done && !here ? ' done' : '') + (here ? ' here' : '') + (can[k] ? ' can tgt' : ' far') + '" data-r="' + r + '" data-i="' + i + '" aria-label="' + NODE_NAME[nd.t] + '" style="left:' + p.x + 'px;top:' + p.y + 'px;width:' + sz + 'px;height:' + sz + 'px;margin:' + (-sz / 2) + 'px 0 0 ' + (-sz / 2) + 'px;' + (isB ? 'background-image:' + img(boss.art) : 'background-color:' + NODE_COL[nd.t]) + '">' + inner + (lb ? '<span class="lb' + (can[k] ? ' go' : '') + '">' + lb + '</span>' : '') + '</button>';
-      });
-    });
-    sheet.insertAdjacentHTML('beforeend', html);
-    // scroll the reachable rooms into view (phone)
-    var first = $('.node.can', sheet) || $('.node.here', sheet);
-    if (first && !horiz) box.scrollTop = Math.max(0, parseFloat(first.style.top) - bh * 0.6);
-    // short screen: the boss room stays pinned at the top of the view while the map scrolls
-    var bn = $('.node.boss', sheet); if (bn && SH > bh) { var bx0 = bn.style.left, pin = function () { var t = box.scrollTop + BS / 2 + 6, on = t > 84; bn.style.top = (on ? t : 84) + 'px'; bn.style.left = on ? (SW - BS / 2 - 4) + 'px' : bx0; bn.classList.toggle('pinned', on); }; box.addEventListener('scroll', pin); pin(); }
-    bindBelt();
-    $$('.node', sheet).forEach(function (e) { e.onclick = function () { if (!e.classList.contains('can')) { flashPrompt(NODE_NAME[rows[+e.dataset.r][+e.dataset.i].t] + ': not reachable yet'); return; } go(+e.dataset.r, +e.dataset.i); }; });
-    function go(r, i) {
-      ED.goNode(R, r, i); drain();
-      if (R.screen === 'combat') { music('fight'); var bossN = R.c.kind === 'b'; if (bossN && !U.turbo && !U.M.seen['boss' + R.map.boss]) { U.M.seen['boss' + R.map.boss] = 1; var e = D.ENEMIES[R.map.boss]; return bossIntro(e, render); } }
-      render();
-    }
-  }
-  function bossIntro(e, done) {
-    var ov = document.createElement('div'); ov.className = 'center'; ov.style.cssText = 'position:fixed;z-index:72;background:rgba(6,4,3,.92)';
-    ov.innerHTML = '<div class="h1" style="font-size:16px;color:#ff9b8f">BOSS</div><div class="evart" style="background-image:' + img(e.art) + ';aspect-ratio:1;width:min(60vw,240px)"></div><div class="h1" style="font-size:26px;color:#ffe2a0">' + esc(e.name) + '</div><div class="tag">' + e.hp[0] + ' HP. Watch its intents.</div><button class="btn pri glow" id="bi-go">Fight</button>';
-    document.body.appendChild(ov); var mn = $('#main'); mn.inert = true; $('#bi-go', ov).onclick = function () { ov.remove(); mn.inert = false; done(); };
-  }
-  function flashPrompt(t) { var p = $('#prompt'); if (p) { p.textContent = t; } }
-
-  // ---------- combat
-  var TUT = [   // first fight: one lit action per step; each tap teaches one rule
-    { card: 'bash', say: 'Shield Bash: 8 damage. Exposes the foe.' },
-    { foe: 1, say: 'Tap the foe. Exposed foes take 50% more.' },
-    { card: 'strike', say: 'Strike deals 6. Exposed makes it 9.' },
-    { foe: 1, say: 'Hit it while it is Exposed.' },
-    { end: 1, say: 'Out of energy. Foes now do their intent.' },
-    { card: 'guard', say: 'The sword shows its attack. Guard blocks 5.' },
-    { free: 1, say: 'Spend your Energy. Then end the turn.' }
-  ];
-  function tutOn() { return U.R && U.R.tut && U.R.screen === 'combat' && U.tutStep < TUT.length - 1; }
-  function tutCardOk(c) {
-    if (!tutOn()) return true; var st = TUT[U.tutStep], d = D.CARDS[c.id];
-    if (st.card === 'bash') return /_bash$|_dart$|_kindle$|_sand$/.test(c.id);
-    if (st.card === 'strike') return d.rar === 's' && d.type === 'atk' && !/_bash|_dart|_kindle/.test(c.id);
-    if (st.card === 'guard') return d.type === 'skl' && d.rar === 's' && !/_sand/.test(c.id);
-    return false;
-  }
-  function combat() {
-    var R = U.R, C = R.c, H = D.HEROES[R.hero];
-    topBar();
-    var wide = innerWidth >= 1000, narrow = innerWidth < 700;   // phone: the Gone pile folds into Discard so the prompt keeps its width
-    $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
-      '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
-      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy" aria-label="Energy ' + C.energy + '">' + C.energy + pipsHTML(C) + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
-      '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
-      (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
-      '<div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
-    if (wide) $('#loglines').innerHTML = U.log.slice(-8).reverse().map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('');
-    $$('[data-rel]').forEach(function (e) { e.onclick = function () { var r = D.RELICS[e.dataset.rel]; win(r.name, '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div>' + esc(r.d) + '</div></div>'); }; });
-    $('#p-draw').onclick = function () { deckWin(C.draw.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), 'Draw pile (' + C.draw.length + ')'); };
-    $('#p-disc').onclick = function () {
-      if (!(narrow && C.exh.length)) return deckWin(C.disc, 'Discard pile (' + C.disc.length + ')');
-      var grid = function (l) { return '<div class="grid">' + l.map(function (c) { return cardHTML(c, ''); }).join('') + '</div>' + (l.length ? '' : '<p>Empty.</p>'); };
-      win('Discard ' + C.disc.length + ' \u00b7 Gone ' + C.exh.length, grid(C.disc) + '<h3 class="h1" style="margin:14px 0 4px">Gone until this fight ends</h3>' + grid(C.exh));
-    };
-    var pe = $('#p-exh'); if (pe) pe.onclick = function () { deckWin(C.exh, 'Exhausted this fight (' + C.exh.length + ')'); };
-    bindBelt();
-    $$('.st[data-st]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); statusWin(e.dataset.st, e.dataset.n); }; });
-    $('#b-end').onclick = endTurn;
-    $$('.foe').forEach(function (e) { e.onclick = function () { tapFoe(+e.dataset.j); }; });
-    $('#hero').onclick = tapHero;
-    $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
-    layout();
-  }
-  // Energy tokens ringed round the gem: full ones are what you can still spend this turn
-  function pipsHTML(C) { var mx = Math.max(C.energyMax || 3, C.energy), h = ''; for (var i = 0; i < mx; i++) { var a = (-90 + (i - (mx - 1) / 2) * 34) * Math.PI / 180; h += '<i class="pip' + (i < C.energy ? ' on' : '') + '" style="left:calc(50% + ' + (Math.cos(a) * 50).toFixed(1) + '% - 6px);top:calc(50% + ' + (Math.sin(a) * 50).toFixed(1) + '% - 6px)"></i>'; } return h; }
-  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
-  function foeHTML(e, j) {
-    var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
-    var ih = '';
-    if (it) { var k = it.kinds; ih = '<div class="intent' + (it.a ? ' atk' : '') + '" title="' + esc(it.n) + '">' + (it.a ? IC.atk + '<span>' + it.a + (it.x > 1 ? 'x' + it.x : '') + '</span>' : '') + (k.indexOf('blk') >= 0 ? IC.blk + (it.a ? '' : '<span>' + it.b + '</span>') : '') + (k.indexOf('buf') >= 0 ? IC.buf : '') + (k.indexOf('dbf') >= 0 ? IC.dbf : '') + '</div>'; }
-    else ih = '<div class="intent" style="visibility:hidden"></div>';
-    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + (Object.keys(e.st || {}).filter(function (k) { return e.st[k]; }).length > 2 ? ' many' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk" title="Block" aria-label="Block ' + e.blk + '">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
-  }
-  function needsT() { var R = U.R; return U.sel != null && R.c.hand[U.sel] && ED.needsTarget(R.c.hand[U.sel]); }
-  // place hand cards in a fan; mark playable/selected; targets glow; preview numbers
-  function layout() {
-    var R = U.R; if (!R || R.screen !== 'combat') return;
-    var C = R.c, hand = $('#hand'); if (!hand) return;
-    var W = hand.clientWidth, n = C.hand.length, gap = 8;
-    var portrait = innerHeight > innerWidth && innerWidth < 700, wide = innerWidth >= 1000;
-    var per = portrait ? (n <= 6 ? 3 : Math.ceil(n / 2)) : Math.max(n, 1), rows = portrait && n > 3 ? 2 : 1;
-    var big = wide && innerWidth >= 1600 && innerHeight >= 900, maxW = big ? 200 : wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
-    var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
-    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
-    hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
-    var fanRoom = portrait ? 8 : Math.round(Math.pow((per - 1) / 2, 2) * 3 + cw / 2 * Math.sin(2 * Math.PI / 180)) + 6;   // the arc dips the outer cards
-    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + fanRoom + 'px';
-    var anyPlay = false, pend = C.pend;
-    hand.innerHTML = C.hand.map(function (c, i) {
-      if (pend) { var okc = ED.canChoose(R, i); return cardHTML(c, okc ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }
-      var ok = ED.canPlay(R, i) && tutCardOk(c) && !U.busy; if (ok) anyPlay = true;
-      return cardHTML(c, (ok ? ' playable' : ' no') + (U.sel === i ? ' sel' : '') + (/Innate|Retain|Fades/.test(ED.cardLines(c).join(' ')) ? ' kw' : '')).replace('data-u=', 'data-i="' + i + '" data-u=');
-    }).join('');
-    $$('.card', hand).forEach(function (e, i) {
-      var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
-      var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
-      // a held hand: cards fan along an arc (PC one arc, phone a gentle arc per row); the picked card stands straight and lifts
-      var off = col - (inRow - 1) / 2, arc = portrait ? 2.5 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel ? 0 : Math.round(off * off * (portrait ? 2 : 3));
-      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) + dy - (sel ? 12 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
-      e.style.transform = rot ? 'rotate(' + rot.toFixed(1) + 'deg)' : ''; e.style.transformOrigin = '50% 100%';
-      bindCard(e, i);
-    });
-    void rows;
-    // targets and previews
-    $$('.foe').forEach(function (e) { e.classList.remove('tgt'); var pv = $('.pv', e); if (pv) pv.remove(); });
-    $('#hero').classList.remove('tgt'); var hp = $('#hero .pv'); if (hp) hp.remove();
-    var st = tutOn() ? TUT[U.tutStep] : null;
-    if (U.sel != null) {
-      var c = C.hand[U.sel];
-      if (ED.needsTarget(c)) $$('.foe').forEach(function (e) { var j = +e.dataset.j; if (C.en[j].hp > 0) e.classList.add('tgt'); });
-      else $('#hero').classList.add('tgt');
-      showPreview();
-    }
-    var end = $('#b-end'); end.classList.toggle('glow', !pend && !!((!anyPlay && U.sel == null && !U.busy) || (st && st.end))); end.disabled = !!(U.busy || pend || (st && !st.end));
-    var p = $('#prompt');
-    if (U.busy) p.textContent = 'Foes are acting';
-    else if (st && (st.card || st.end || st.free) && U.sel == null) p.textContent = st.free ? 'Spend Energy, then end turn' : st.end ? 'End your turn' : 'Play the lit card';
-    else if (pend) p.textContent = { disc: 'Pick a card to discard', exh: 'Pick a card to exhaust', up: 'Pick a card to upgrade' }[pend.op];
-    else if (U.sel != null) p.textContent = needsT() ? (dragOn ? 'Drop it on a foe' : 'Tap a foe to play it') : 'Tap your hero to play it';
-    else p.textContent = anyPlay ? 'Tap or drag a lit card' : 'No Energy left. End turn';
-    tutBubble(); coach();
-  }
-  U.layout = layout;
-  function showPreview() {
-    var R = U.R, C = R.c, c = C.hand[U.sel]; if (!c) return;
-    var targets = ED.needsTarget(c) ? C.en.map(function (e, j) { return e.hp > 0 ? j : -1; }).filter(function (j) { return j >= 0; }) : [null];
-    if (ED.needsTarget(c)) targets.forEach(function (j) { var pr = ED.preview(R, U.sel, j), en = pr.en[j]; if (en.dmg > 0 || en.dead) $('.foe[data-j="' + j + '"]').insertAdjacentHTML('beforeend', '<div class="pv' + (en.dead ? ' kill' : '') + '">' + (en.dead ? 'KO' : '-' + en.dmg) + '</div>'); });
-    else {
-      var pr = ED.preview(R, U.sel, null);
-      pr.en.forEach(function (en, j) { if (C.en[j].hp > 0 && (en.dmg > 0 || en.dead)) $('.foe[data-j="' + j + '"]').insertAdjacentHTML('beforeend', '<div class="pv' + (en.dead ? ' kill' : '') + '">' + (en.dead ? 'KO' : '-' + en.dmg) + '</div>'); });
-      if (pr.blk > C.pl.blk) $('#hero').insertAdjacentHTML('beforeend', '<div class="pv blkp">+' + (pr.blk - C.pl.blk) + ' Block</div>');
-      else if (pr.hp > R.hp) $('#hero').insertAdjacentHTML('beforeend', '<div class="pv blkp">+' + (pr.hp - R.hp) + ' HP</div>');
-    }
-  }
-  // tap / drag
-  var dragOn = false;
-  function bindCard(e, i) {
-    var sx = 0, sy = 0, down = false, moved = false;
-    e.onpointerdown = function (ev) { if (U.busy) return; down = true; moved = false; sx = ev.clientX; sy = ev.clientY; try { e.setPointerCapture(ev.pointerId); } catch (x) { } };
-    e.onpointermove = function (ev) {
-      if (!down) return; var dx = ev.clientX - sx, dy = ev.clientY - sy;
-      if (!moved && Math.hypot(dx, dy) > 14) { if (!canSel(i)) { down = false; return; } moved = true; dragOn = true; if (U.sel !== i) { U.sel = i; layout(); e = $('#hand .card[data-i="' + i + '"]'); } e.classList.add('drag'); bindCard(e, i); }
-      if (moved) { var el = $('#hand .card[data-i="' + i + '"]'); if (el) { el.classList.add('drag'); el.style.transform = 'translate(' + dx + 'px,' + (dy + 34) + 'px) scale(1.05)'; } hoverAt(ev.clientX, ev.clientY); }
-    };
-    e.onpointerup = function (ev) {
-      if (!down) return; down = false;
-      if (moved) { dragOn = false; var t = dropTarget(ev.clientX, ev.clientY); if (t !== undefined) { playSel(t); return; } U.sel = null; layout(); return; }
-      tapCard(i);
-    };
-    e.onpointercancel = function () { down = false; if (moved) { dragOn = false; U.sel = null; layout(); } };
-  }
-  function canSel(i) { var R = U.R, c = R.c.hand[i]; if (R.c.pend) return false; return c && ED.canPlay(R, i) && tutCardOk(c) && !U.busy; }
-  function hoverAt() { }
-  function dropTarget(x, y) {
-    var el = document.elementFromPoint(x, y), f = el && el.closest && el.closest('.foe');
-    if (needsT()) return f && !f.classList.contains('dead') ? +f.dataset.j : (U.R.c.en.filter(function (e) { return e.hp > 0; }).length === 1 && y < $('#dock').getBoundingClientRect().top ? U.R.c.en.findIndex(function (e) { return e.hp > 0; }) : undefined);
-    return y < $('#dock').getBoundingClientRect().top ? null : undefined;
-  }
-  function tapCard(i) {
-    if (U.busy) return;
-    var R = U.R, c = R.c.hand[i];
-    if (R.c.pend) { if (ED.choose(R, i)) { SFX.card(); var ev = R.ev; R.ev = []; after(ev, false); } return; }
-    if (!canSel(i)) { var p = $('#prompt'); if (p && c) p.textContent = ED.unplayable(c) ? 'This card cannot be played' : (ED.costOf(c) > R.c.energy ? 'Not enough Energy' : 'Play the lit card first'); return; }
-    if (U.sel === i) {
-      var alive = R.c.en.filter(function (e) { return e.hp > 0; });
-      if (!ED.needsTarget(c)) return playSel(null);
-      if (alive.length === 1 && !tutOn()) return playSel(R.c.en.indexOf(alive[0]));
-      U.sel = null; layout(); return;
-    }
-    U.sel = i; SFX.card(); if (tutOn() && TUT[U.tutStep].card) U.tutStep++;
-    layout();
-  }
-  function tapFoe(j) { if (U.busy) return; if (U.sel != null && needsT() && U.R.c.en[j].hp > 0) playSel(j); else if (U.sel != null && !needsT()) playSel(null); else { var e = U.R.c.en[j], it = ED.intent(U.R, j); if (it) flashPrompt(D.ENEMIES[e.id].name + ': ' + it.n + (it.a ? ' for ' + it.a + (it.x > 1 ? ' x' + it.x : '') : '')); } }
-  function tapHero() { if (U.busy) return; if (U.sel != null && !needsT()) playSel(null); }
-  function playSel(j) {
-    var R = U.R, i = U.sel; if (i == null) return;
-    var c = R.c.hand[i], from = $('#hand .card[data-i="' + i + '"]'), fr = from ? from.getBoundingClientRect() : null;
-    var to = j != null ? $('.foe[data-j="' + j + '"] .pic') : $('#hero .pic'), tr = to ? to.getBoundingClientRect() : null;
-    if (!ED.playCard(R, i, j)) { U.sel = null; layout(); return; }
-    U.sel = null; SFX.card();
-    U.log.push('You play ' + D.CARDS[c.id].name + '.');
-    if (tutOn() && TUT[U.tutStep].foe) U.tutStep++;
-    if (tutOn() && TUT[U.tutStep].card === 'strike' && R.c && R.c.energy < 1) U.tutStep = 4;
-    if (fr && tr && !U.turbo && !U.fast) { var g = from.cloneNode(true); g.className += ' fly'; g.style.left = fr.left + 'px'; g.style.top = fr.top + 'px'; g.style.transform = ''; document.body.appendChild(g); requestAnimationFrame(function () { g.style.transform = 'translate(' + (tr.left + tr.width / 2 - fr.left - fr.width / 2) + 'px,' + (tr.top + tr.height / 2 - fr.top - fr.height / 2) + 'px) scale(.4)'; g.style.opacity = '0.2'; }); setTimeout(function () { g.remove(); }, 240); }
-    var evs = R.ev; R.ev = [];
-    after(evs, false);
-  }
-  // after any engine step: redraw, then float numbers and flashes over the new frame
-  function after(evs, enemyPhase) {
-    var R = U.R;
-    if (R.screen !== 'combat') {
-      var won = R.screen === 'reward' || R.screen === 'victory' || (R.screen === 'map' && R.c == null);
-      if (R.c && R.c.kind) logEvents(evs);
-      floats(evs);
-      if (R.tut && won) { U.M.tut = 1; R.tut = false; ['energy', 'play', 'intent', 'block', 'endturn', 'status'].forEach(function (k) { U.M.seen['co_' + k] = 1; }); }
-      setTimeout(function () { if (R.screen === 'reward' || R.screen === 'victory') SFX.win(); if (R.screen === 'over') SFX.lose(); render(); }, U.turbo ? 0 : 420);
-      return;
-    }
-    combat(); floats(evs); logEvents(evs);
-  }
-  function logEvents(evs) { evs.forEach(function (e) { if (e.k === 'enemy') { var en = U.R.c && U.R.c.en[e.j]; if (en) U.log.push(D.ENEMIES[en.id].name + ' uses ' + e.n + '.'); } if (e.k === 'die') { var x = U.R.c && U.R.c.en[+e.who.slice(1)]; if (x) U.log.push(D.ENEMIES[x.id].name + ' is beaten.'); } }); }
-  function whoEl(w) { return w === 'p' ? $('#hero') : $('.foe[data-j="' + w.slice(1) + '"]'); }
-  function floats(evs, el0) {
-    if (U.turbo) return;
-    var off = {};
-    evs.forEach(function (e) {
-      var el = e.who ? whoEl(e.who) : null; if (!el) return;
-      var r = el.getBoundingClientRect(), k = e.who, o = off[k] = (off[k] || 0) + 1;
-      var t = null, cls = '';
-      if (e.k === 'dmg') { if (e.n > 0) { t = '-' + e.n; cls = 'dmg'; SFX.hit(); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); if (e.n >= 15 || e.who === 'p') { $('#main').classList.remove('shake'); void $('#main').offsetWidth; $('#main').classList.add('shake'); } } else if (e.b) { t = 'Blocked'; cls = 'blk'; SFX.blk(); } }
-      else if (e.k === 'blk') { t = '+' + e.n; cls = 'blk'; SFX.blk(); }
-      else if (e.k === 'heal') { t = '+' + e.n; cls = 'heal'; SFX.heal(); }
-      else if (e.k === 'st') { var s = D.STATUS[e.s]; t = (e.n > 0 ? '+' : '') + e.n + ' ' + (s ? s.n : e.s); cls = 'st'; }
-      if (!t) return;
-      var f = document.createElement('div'); f.className = 'float ' + cls; f.textContent = t;
-      f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = (r.top + r.height * 0.3 + (o - 1) * 22) + 'px'; f.style.animationDelay = ((o - 1) * 0.07) + 's';
-      document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1000);
+    var w = win('<h3>Menu</h3><div class="mrow"><span>New game, players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
+      '<div class="mrow"><span>Teammates</span><span><button class="btn" data-speed="1" aria-pressed="' + (U.speed === 1) + '">Normal</button><button class="btn" data-speed="2.5" aria-pressed="' + (U.speed > 1) + '">Fast</button></span></div>' +
+      '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
+      (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : ''));
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.new) { closeWin(); newGame(+b.dataset.new); }
+      if (b.dataset.speed) { U.speed = +b.dataset.speed; lsSet('ed2-speed', U.speed); closeWin(); }
+      if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); closeWin(); }
     });
   }
-  async function endTurn() {
-    var R = U.R; if (U.busy || R.screen !== 'combat') return;
-    if (tutOn() && !TUT[U.tutStep].end && !TUT[U.tutStep].free) return;
-    U.sel = null; U.busy = true; layout();
-    var hp0 = R.hp; ED.endTurn(R);
-    var evs = R.ev; R.ev = [];
-    // play the enemy phase one foe at a time
-    var chunks = [], cur = [];
-    evs.forEach(function (e) { if (e.k === 'enemy' && cur.length) { chunks.push(cur); cur = []; } cur.push(e); if (e.k === 'turn') { chunks.push(cur); cur = []; } });
-    if (cur.length) chunks.push(cur);
-    for (var q = 0; q < chunks.length; q++) {
-      var ch = chunks[q], en = ch.filter(function (e) { return e.k === 'enemy'; })[0];
-      if (en && !U.turbo) { var fe = $('.foe[data-j="' + en.j + '"]'); if (fe) { fe.classList.remove('lunge'); void fe.offsetWidth; fe.classList.add('lunge'); } await wait(160); }
-      if (R.screen !== 'combat') break;
-      floats(ch); logEvents(ch);
-      if (!U.turbo) await wait(en ? 240 : 80);
+  function rulesWin() {
+    win('<h3>How to play</h3><div class="rules">' +
+      '<p><b>Goal.</b> Work together. Light 4 Stars before anyone runs out of cards.</p>' +
+      '<p><b>Your turn.</b> Use one card: put it on the Field, drop it in the River, use a power card, make a Gem, or give it away. You can never pass. Then draw back to 3 from your own deck.</p>' +
+      '<p><b>The Field.</b> Cards go in the leftmost free space. Neighbours never share a colour or a number. Summit row: each card higher. Hollow row: each card lower. Hearth row: any order. Two-colour cards: tap again to turn them; the touching edges count. Prism cards fit anywhere.</p>' +
+      '<p><b>Waking.</b> Fill a row up to the Eternals and you wake one of them. Its 8 cards go under your deck. Its curse now blocks some cards from the Field, until a Gem covers it. The row empties and grows one space longer.</p>' +
+      '<p><b>Gems.</b> Pick hand cards that fit an unused recipe, tap the recipe, then the Eternal. The cards go to the River.</p>' +
+      '<p><b>The River.</b> The fifth card brings you a River Prism. When none are left, the Last Light goes out and you lose.</p>' +
+      '<p><b>Favors.</b> Spend one to give a card to a teammate.</p>' +
+      '<p><b>Stars.</b> Gem on Eternal 1-3. Gem on Eternal 4-6. Ninth Eternal wakes. The 1-5-9 Gem. Hearth row filled four times. Third crown on the Crown stand.</p>' +
+      '<p><b>Signal stones.</b> You may not say your cards. Put a stone on a row to show where you want to play next. Teammates do the same.</p>' +
+      '<p><b>Lose</b> when a player has no card on their turn, or the Last Light goes out.</p></div>', 'tall');
+  }
+  function endWin() {
+    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + G.why + '</p><p>Stars: ' + ED.nStars(G) + ' of 4. Eternals awake: ' + G.woke.length + ' of 9.</p><button class="btn big" data-again="1">Play again</button>', 'small end');
+    sfx(G.over === 'win' ? 'star' : 'low');
+    w.querySelector('[data-again]').addEventListener('click', function () { closeWin(); newGame(U.players); });
+  }
+
+  // ---------------------------------------------------------------- AI turns
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function runAI() {
+    if (U.busy || U.noAI) return; U.busy = true; render();
+    while (U.G && !U.G.over && U.G.cur !== 0) {
+      await wait(950 / U.speed); var G = U.G, s = G.cur;
+      var m = BOT.teamMove(G) || BOT.best(G), seatEl = tb.querySelector('[data-seat="' + s + '"]');
+      var before = ED.nStars(G), wk = G.woke.length;
+      ED.play(G, m); BOT.signal(G, s);
+      sfx(m.t === 'gem' ? 'gem' : 'card'); if (ED.nStars(G) > before) setTimeout(function () { sfx('star'); }, 250); if (G.woke.length > wk) setTimeout(function () { sfx('wake'); }, 200);
+      U.from = seatEl && seatEl.getBoundingClientRect(); render();
     }
-    U.busy = false; SFX.turn();
-    if (R.tut && U.tutStep === 4) U.tutStep = 5;
-    if (R.screen !== 'combat') { after([], true); return; }
-    combat();
-    void hp0;
-  }
-  U.endTurn = endTurn;
-  function drain() { U.R.ev = []; }
-  // tutorial bubble beside the lit target (never covering it)
-  function tutBubble() {
-    var old = $('.bub'); if (old) old.remove();
-    if (!tutOn() || U.busy) return;
-    var st = TUT[U.tutStep], target = null;
-    if (st.card) target = $$('#hand .card.playable')[0];
-    else if (st.foe) target = $$('.foe.tgt')[0] || $$('.foe')[0];
-    else if (st.end) target = $('#b-end');
-    else if (st.free) return;
-    if (!target) return;
-    placeBubble(target, '', st.say, '');
+    U.busy = false; save(); render();
+    if (U.G.over) setTimeout(endWin, 900 / U.speed);
   }
 
-  // ---------- coach: every rule in D.RULES, shown once beside its target the first time it matters (no extra taps: your next real tap marks it learned)
-  var COACH = [
-    ['energy', 'combat', '#energy'], ['play', 'combat', '#hand .card.playable'], ['intent', 'combat', '.foe .intent'],
-    ['block', 'combat', '#hand .card.t-skl.playable', function (R) { return R.c.en.some(function (e, j) { var it = ED.intent(R, j); return it && it.a; }); }],
-    ['endturn', 'combat', '#b-end.glow'], ['draw', 'combat', '#p-draw', function (R) { return R.c.turn >= 2; }],
-    ['shuffle', 'combat', '#p-draw', function (R) { return R.c.draw.length <= 2 && R.c.disc.length > 0; }],
-    ['types', 'combat', '#hand .card.t-pow, #hand .card.t-skl', function (R) { return R.c.turn >= 2; }], ['exhaust', 'combat', '#p-exh, #p-disc .gone'], ['power', 'combat', '#hand .card.t-pow'],
-    ['status', 'combat', '.st[data-st]'], ['choose', 'combat', '#hand .card.pickable', function (R) { return !!R.c.pend; }], ['keywords', 'combat', '#hand .card.kw'],
-    ['hand', 'combat', '#hand', function (R) { return R.c.hand.length >= 9; }],
-    ['reward', 'reward', '.cards .card'], ['gold', 'reward', '#r-gold'], ['bless', 'bless', '.bless-opt'],
-    ['map', 'map', '.node.can'], ['rooms', 'map', '.node[data-t="rest"], .node[data-t="shop"], .node[data-t="event"], .node[data-t="treasure"]'], ['elite', 'map', '.node[data-t="elite"]'],
-    ['boss', 'map', '.node.boss', function () { return !!U.M.seen.co_map; }], ['hp', 'map', '#t-hp', function (R) { return R.hp < R.maxhp; }],
-    ['potion', 'any', '#belt .pot.full'], ['relic', 'map', '#b-relics, #b-deck', function (R) { return R.relics.length > 0; }],
-    ['rest', 'rest', '#rs-heal'], ['upgrade', 'any', '#rs-up, .card.up'], ['shop', 'shop', '[data-sc]'], ['event', 'event', '[data-o]'],
-    ['eternal', 'end', '#et-slot .card'], ['embers', 'title', '#lvl', function () { return U.M.runs > 0; }], ['ascension', 'title', '[data-a]']
-  ];
-  U.COACH = COACH;
-  function coachVis(e) { if (!e) return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; }
-  function coach() {
-    var old = $('.bub.coach'); if (old) old.remove(); U.coachId = null;
-    if ((U.turbo && !U.coachOn) || tutOn() || $('#win.on') || document.body.classList.contains('gxse-open')) return;
-    var R = U.R, scr = !R ? 'title' : (R.screen === 'over' || R.screen === 'victory') ? 'end' : R.screen, seen = U.M.seen;
-    var RULE = {}; D.RULES.forEach(function (r) { RULE[r[0]] = r; });
-    for (var i = 0; i < COACH.length; i++) {
-      var c = COACH[i]; if (seen['co_' + c[0]]) continue;
-      if (c[1] !== 'any' && c[1] !== scr) continue;
-      if (c[1] === 'any' && !R) continue;
-      try { if (c[3] && !c[3](R)) continue; } catch (e) { continue; }
-      var ts = $$(c[2]).filter(coachVis); if (!ts.length) continue;
-      U.coachId = c[0]; var bb = null, pl = $('#prompt');
-      for (var ti = 0; ti < ts.length; ti++) { if (bb) bb.remove(); bb = placeBubble(ts[ti], RULE[c[0]][1], RULE[c[0]][2], 'coach'); if (!bb.covers) break; }   // the first matching target with a free spot
-      if (bb.covers && ts.length > 1) { bb.remove(); bb = placeBubble(ts[0], RULE[c[0]][1], RULE[c[0]][2], 'coach'); }
-      if (bb.covers && pl && coachVis(pl) && !pl.closest('.drow') && pl.parentElement.clientWidth >= 250) { bb.remove(); pl.textContent = RULE[c[0]][1] + ': ' + RULE[c[0]][2]; pl.classList.add('coachline'); }   // no free spot: the rule goes on the one prompt line instead
-      else if (bb.covers) { bb.remove(); U.coachId = null; continue; }   // still no free spot: teach it later, when it fits
-      return;
-    }
-  }
-  U.coach = coach;
-  document.addEventListener('pointerup', function () { if (U.coachId) { U.M.seen['co_' + U.coachId] = 1; U.coachId = null; save(); setTimeout(function () { if (!$('.bub.coach')) coach(); }, 60); } }, true);
-  // a bubble beside its target, arrow touching it, never covering it
-  function placeBubble(target, head, text, cls) {
-    var r = target.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bub ' + (cls || ''); b.setAttribute('data-help', '1');
-    b.innerHTML = (head ? '<b>' + esc(head) + '</b>' : '') + esc(text); document.body.appendChild(b);
-    var bw = b.offsetWidth, bh = b.offsetHeight, W = innerWidth, H = innerHeight, cx = Math.max(8, Math.min(W - bw - 8, r.left + r.width / 2 - bw / 2)), cy = Math.max(8, Math.min(H - bh - 8, r.top + r.height / 2 - bh / 2));
-    // candidates: above, below, right, left; keep the one that fits and covers the fewest other tappable things (the choices stay visible)
-    var cand = [{ k: 'up', x: cx, y: r.top - bh - 12, ok: r.top > bh + 20 }, { k: 'down', x: cx, y: r.bottom + 12, ok: H - r.bottom > bh + 20 }];
-    // beside the target: a narrower bubble is fine when the side has at least 170px
-    [['right', W - r.right - 20], ['left', r.left - 20]].forEach(function (sd) {
-      var w = Math.min(bw, sd[1]); if (w < 170) return;
-      b.style.maxWidth = w + 'px'; var w2 = b.offsetWidth, h2 = b.offsetHeight; b.style.maxWidth = '';
-      if (w2 > sd[1]) return;
-      cand.push({ k: sd[0], x: sd[0] === 'right' ? r.right + 12 : r.left - w2 - 12, y: Math.max(8, Math.min(H - h2 - 8, r.top + r.height / 2 - h2 / 2)), ok: h2 < H - 16, mw: w, bw: w2, bh: h2 });
-    });
-    var CHOICE = '.card.playable, .card.pickable, .node.can, .foe.tgt, #hero.tgt, .chip.glow, .glow, .btn.pri, [data-o], [data-b], #r-skip, #pk-skip';
-    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && (!e.contains(target) || e.matches(CHOICE)) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
-    var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw) - Math.max(t.l, c.x) > 4 && Math.min(t.b, c.y + chh) - Math.max(t.t, c.y) > 4) n += t.w; }); return n; };
-    var best = null; cand.forEach(function (c, i) { if (!c.ok) return; c.cv = cover(c); c.n = c.cv * 10 + i; if (!best || c.n < best.n) best = c; });
-    if (!best) best = { k: r.right + bw + 16 < W ? 'right' : 'left', x: r.right + bw + 16 < W ? r.right + 12 : Math.max(8, r.left - bw - 12), y: cy, cv: 100 };
-    if (best.mw) b.style.maxWidth = best.mw + 'px';
-    b.classList.add(best.k); b.style.left = best.x + 'px'; b.style.top = best.y + 'px';
-    if (best.k === 'up' || best.k === 'down') b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, r.left + r.width / 2 - best.x)) + 'px');
-    b.covers = (best.cv || 0) >= 100;   // every spot hides a choice
-    return b;
-  }
-
-
-  // ---------- reward
-  function reward() {
-    var R = U.R, rw = R.reward, k = rw.kind;
-    if (rw.boss) {
-      $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:26px;color:#ffe2a0">Boss beaten!</div><div id="prompt" style="font-size:16px">Take one boss relic</div>' +
-        rw.boss.map(function (id, i) { var r = D.RELICS[id]; return '<button class="chip glow opt" data-br="' + i + '"><span class="pic" style="background-image:' + img(r.art) + '"></span><span><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</span></button>'; }).join('') + '<button class="btn" id="br-skip">Take none</button></div></div>';
-      $$('[data-br]').forEach(function (e) { e.onclick = function () { ED.takeBossRelic(R, +e.dataset.br); SFX.buy(); drain(); render(); }; });
-      $('#br-skip').onclick = function () { rw.boss = null; render(); };
-      return;
-    }
-    var head = k === 'treasure' ? 'A chest!' : k === 'b' ? 'Boss beaten!' : k === 'e' ? 'Elite beaten!' : 'Fight won!';
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:26px;color:#ffe2a0">' + head + '</div>' +
-      '<div class="row">' + (rw.gold ? '<button class="chip glow" id="r-gold"><span class="pic" style="background-image:' + img('sa-icon-coin') + '"></span>+' + rw.gold + ' gold</button>' : '') +
-      (rw.potion ? '<button class="chip glow" id="r-pot"><span class="pic" style="background-image:' + img(D.POTIONS[rw.potion].art) + '"></span>' + esc(D.POTIONS[rw.potion].name) + (R.potions.indexOf(null) < 0 ? ' (belt full)' : '') + '</button>' : '') +
-      (rw.relic ? '<button class="chip glow" id="r-relic"><span class="pic" style="background-image:' + img(D.RELICS[rw.relic].art) + '"></span>' + esc(D.RELICS[rw.relic].name) + ': ' + esc(D.RELICS[rw.relic].d) + '</button>' : '') + '</div>' +
-      (rw.cards ? '<div id="prompt" style="font-size:16px">Take one card for your deck</div><div class="cards">' + rw.cards.map(function (c, i) { return cardHTML({ id: c.id, up: c.up, u: 'r' + i }, ' pickable').replace('data-u=', 'data-i="' + i + '" data-u='); }).join('') + '</div><button class="btn" id="r-skip">Skip card</button>' : '<button class="btn pri glow" id="r-skip">Continue</button>') + '</div></div>';
-    var g = $('#r-gold'); if (g) g.onclick = function () { ED.takeGold(R); SFX.buy(); drain(); reward(); topBar(); };
-    var rp = $('#r-pot'); if (rp) rp.onclick = function () { if (ED.takePotion(R)) { SFX.buy(); drain(); reward(); } else win('Potion belt full', '<p>Drink or discard a potion first (tap it in the belt).</p>' + beltHTML()); bindBelt(); };
-    var rl = $('#r-relic'); if (rl) rl.onclick = function () { ED.takeRelic(R); SFX.buy(); drain(); reward(); topBar(); };
-    $$('.cards .card').forEach(function (e) { e.onclick = function () { ED.pickCard(R, +e.dataset.i); SFX.card(); drain(); afterNodeUI(); }; });
-    $('#r-skip').onclick = function () { ED.pickCard(R, -1); drain(); afterNodeUI(); };
-  }
-  function afterNodeUI() {
-    var R = U.R;
-    if (R.screen === 'map' && R.floor === 0 && R.act > 1 && !U.M.seen['act' + R.act]) {
-      U.M.seen['act' + R.act] = 1;
-      var lines = R.act === 2 ? [['morwen', 'Below the cellar lie the Drowned Stacks.'], ['archivist', 'You tore one page from me. I have thousands.']] : [['morwen', 'The Archive. The Archivist waits at the top.'], ['archivist', 'Come, then. I will write your ending.']];
-      return scene(lines, render);
-    }
-    render();
-  }
-
-  // ---------- rest
-  function rest() {
-    var R = U.R, heal = ED.restHeal(R), canUp = R.feats.upgrades && R.deck.some(ED.canUpgrade);
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="who panel"><div class="pic" style="background-image:' + img('dk-camp-wrenna') + '"></div><div><div class="h1" style="color:#ffe2a0">Wrenna\'s camp</div><div class="say">Sit by the fire, or sharpen a card.</div></div></div>' +
-      '<div class="row">' + (ED.relicPassive(R, 'norest') ? '<button class="btn" id="rs-heal" disabled>Sand Glass: no healing</button>' : '<button class="btn pri glow" id="rs-heal">Rest: heal ' + heal + '</button>') + (canUp ? '<button class="btn pri" id="rs-up">Upgrade a card</button>' : '') + '</div></div></div>';
-    $('#rs-heal').onclick = function () { ED.rest(R, 'heal'); SFX.heal(); drain(); render(); };
-    var u = $('#rs-up'); if (u) u.onclick = function () { deckWin(R.deck.map(function (c) { return ED.canUpgrade(c) ? { u: c.u, id: c.id, up: 1, et: c.et } : c; }), 'Upgrade which card? (shown upgraded)', function (i) { closeWin(); ED.rest(R, 'up', i); drain(); render(); }, function (c) { return ED.canUpgrade(R.deck.filter(function (x) { return x.u === c.u; })[0]); }); };
-  }
-  // ---------- shop
-  function shop() {
-    var R = U.R, S = R.shop;
-    $('#main').innerHTML = '<div class="scr"><div class="center" style="justify-content:flex-start"><div class="who"><div class="pic" style="background-image:' + img('dk-camp-pip') + '"></div><div><div class="h1" style="color:#ffe2a0">Pip\'s shop</div><div class="say">Tap to buy. Gold: ' + R.gold + '</div></div></div>' +
-      '<div class="cards">' + S.cards.map(function (c, i) { return '<div class="' + (c.sold ? 'sold' : '') + '">' + cardHTML({ id: c.id, up: 0, u: 's' + i }, !c.sold && R.gold >= c.cost ? ' pickable' : ' no').replace('data-u=', 'data-sc="' + i + '" data-u=') + '<div class="price' + (R.gold >= c.cost ? '' : ' no') + '">' + c.cost + ' gold</div></div>'; }).join('') + '</div>' +
-      '<div class="row">' + S.relics.map(function (r, i) { var d = D.RELICS[r.id]; return '<button class="chip' + (r.sold ? ' sold' : R.gold >= r.cost ? ' glow' : '') + '" data-sr="' + i + '"><span class="pic" style="background-image:' + img(d.art) + '"></span>' + esc(d.name) + ' &middot; ' + r.cost + 'g</button>'; }).join('') +
-      (S.potions || []).map(function (q, i) { var P = D.POTIONS[q.id]; return '<button class="chip' + (q.sold ? ' sold' : R.gold >= q.cost ? ' glow' : '') + '" data-sp="' + i + '"><span class="pic" style="background-image:' + img(P.art) + '"></span>' + esc(P.name) + ' &middot; ' + q.cost + 'g</button>'; }).join('') +
-      '<button class="chip' + (S.removed ? ' sold' : '') + '" id="s-rem"><span class="pic" style="background-image:' + img('dk-shinhammer') + '"></span>Remove a card &middot; ' + S.remove + 'g</button></div>' +
-      '<button class="btn pri glow" id="s-leave">Leave shop</button></div></div>';
-    $$('[data-sc]').forEach(function (e) { e.onclick = function () { if (ED.buy(R, 'card', +e.dataset.sc)) { SFX.buy(); drain(); topBar(); shop(); } }; });
-    $$('[data-sr]').forEach(function (e) { e.onclick = function () { if (ED.buy(R, 'relic', +e.dataset.sr)) { SFX.buy(); drain(); topBar(); shop(); } else win(D.RELICS[S.relics[+e.dataset.sr].id].name, esc(D.RELICS[S.relics[+e.dataset.sr].id].d) + '<p>Not enough gold.</p>'); }; });
-    $$('[data-sp]').forEach(function (e) { e.onclick = function () { var q = S.potions[+e.dataset.sp]; if (ED.buy(R, 'potion', +e.dataset.sp)) { SFX.buy(); drain(); topBar(); shop(); } else win(D.POTIONS[q.id].name, esc(D.POTIONS[q.id].d) + '<p>' + (R.potions.indexOf(null) < 0 ? 'Your potion belt is full.' : 'Not enough gold.') + '</p>'); }; });
-    $('#s-rem').onclick = function () { if (S.removed || R.gold < S.remove) return; deckWin(R.deck, 'Remove which card?', function (i) { closeWin(); ED.buy(R, 'remove', 0, i); SFX.buy(); drain(); topBar(); shop(); }); };
-    $('#s-leave').onclick = function () { ED.leaveShop(R); drain(); render(); };
-  }
-  // ---------- event
-  // one line of consequences per event option, from the same ops the engine runs (good in green, bad in red)
-  function evConseq(ops) {
-    var out = [], up = 0;
-    String(ops || '').split(';').filter(Boolean).forEach(function (x) {
-      var p = x.trim().split(' '), k = p[0], a = p[1], n = +a;
-      if (k === 'gold') out.push(n > 0 ? ['g', '+' + n + ' gold'] : ['b', n + ' gold']);
-      else if (k === 'hp') out.push(n > 0 ? ['g', 'Heal ' + n] : ['b', 'Lose ' + (-n) + ' HP']);
-      else if (k === 'maxhp') out.push(['g', '+' + n + ' Max HP']);
-      else if (k === 'relic') out.push(['g', 'Gain a relic']);
-      else if (k === 'card') out.push(['g', a === 'rare' ? 'Gain a rare card' : 'Gain a random card']);
-      else if (k === 'curse') out.push(['b', 'Curse: ' + (D.CARDS[a] ? D.CARDS[a].name : a)]);
-      else if (k === 'uncurse') out.push(['g', 'Remove a curse']);
-      else if (k === 'potion') out.push(['g', 'Gain a potion']);
-      else if (k === 'gamble') out.push(['n', 'Coin flip: win or lose ' + n + ' gold']);
-      else if (k === 'remove') out.push(['g', 'Remove a card']);
-      else if (k === 'dupe') out.push(['g', 'Copy a card']);
-      else if (k === 'upgrade') up++;
-    });
-    if (up) out.unshift(['g', up > 1 ? 'Upgrade ' + up + ' cards' : 'Upgrade a card']);
-    if (!out.length) out.push(['n', 'Nothing happens']);
-    return out.map(function (o) { return '<span class="cq ' + o[0] + '">' + esc(o[1]) + '</span>'; }).join('<span class="cq n"> &middot; </span>');
-  }
-  function eventScr() {
-    var R = U.R, ev = D.EVENTS.filter(function (e) { return e.id === R.event; })[0], c = D.CAST[ev.who];
-    $('#main').innerHTML = '<div class="scr" id="event"><div class="center"><div class="evart big" style="background-image:' + img(ev.art) + '"><div class="evtitle h1">' + esc(ev.title) + '</div></div>' +
-      '<div class="who"><div class="pic" style="background-image:' + img(c.art) + ';width:64px;height:64px"></div><div class="say">' + esc(ev.text) + '</div></div>' +
-      ev.opts.map(function (o, i) { var ok = !o.need || R.gold >= o.need; return '<button class="btn opt evopt" data-o="' + i + '"' + (ok ? '' : ' disabled') + '><span class="ot">' + esc(o.t) + '</span><span class="oc">' + (ok ? evConseq(o.ops) : '<span class="cq b">Needs ' + o.need + ' gold</span>') + '</span></button>'; }).join('') + '</div></div>';
-    $$('[data-o]').forEach(function (e) { e.onclick = function () { ED.eventOpt(R, +e.dataset.o); drain(); render(); }; });
-  }
-  function pickScr() {
-    var R = U.R, op = R.pend.op, t = { remove: 'Remove which card?', upgrade: 'Upgrade which card?', dupe: 'Copy which card?' }[op];
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="h1" style="font-size:22px;color:#ffe2a0">' + t + '</div><div class="grid" id="pk">' + R.deck.map(function (c, i) { var ok = ED.pickable(R, c); return cardHTML(c, ok ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }).join('') + '</div><button class="btn" id="pk-skip">Skip</button></div></div>';
-    $$('#pk .card').forEach(function (e) { e.onclick = function () { if (ED.pickDeck(R, +e.dataset.i)) { drain(); render(); } }; });
-    $('#pk-skip').onclick = function () { ED.pickDeck(R, -1); drain(); render(); };
-  }
-
-  // ---------- run end: keep one card forever, then the shared stage card (shell/gx-stage-end.js)
-  function stageEnd() {
-    var R = U.R, won = R.screen === 'victory', stars = ED.stars(R);
-    if (U.etPick == null || U.etRun !== R.seed) { U.etRun = R.seed; U.etPick = EDBOT.eternalPick(R); }
-    var c = R.deck[U.etPick];
-    $('#main').innerHTML = '<div class="scr"><div class="center"><div class="stage panel" id="stage-end">' +
-      '<div class="h1" style="font-size:30px;color:' + (won ? '#ffe2a0' : '#ff9b8f') + '">' + (won ? 'The loop is broken!' : 'The loop resets') + '</div>' +
-      '<div class="stars">' + [0, 1, 2].map(function (i) { return i < stars ? IC.star : IC.staroff; }).join('') + '</div>' +
-      '<div style="font-size:16px">Act ' + R.act + ', floor ' + R.floor + '. ' + R.stats.kills + ' foes beaten.</div>' +
-      '<div class="tag">One card stays in your deck forever. Tap it to change.</div>' +
-      '<div id="et-slot">' + (c ? cardHTML(c, ' inline pickable') : '<i>No card to keep.</i>') + '</div>' +
-      '<button class="btn pri glow" id="b-keep">' + (c ? 'Keep it forever' : 'Continue') + '</button></div></div></div>';
-    var slot = $('#et-slot .card'); if (slot) slot.onclick = function () { var ch = ED.eternalChoices(R); deckWin(ch.map(function (i) { return R.deck[i]; }), 'Keep which card forever?', function (k) { U.etPick = ch[k]; closeWin(); stageEnd(); }); };
-    $('#b-keep').onclick = function () {
-      var res = ED.finishRun(U.M, R, U.etPick); U.etPick = null;
-      var chap = window.GXC && GXC.active && GXC.active();
-      U.R = null; lsSet('ed-run', null); save();
-      var unl = res.newUnlocks.map(function (u) { return u.t; }).concat(res.ach.map(function (x) { var y = D.ACH.filter(function (z) { return z.id === x; })[0]; return 'Achievement: ' + y.n; }));
-      var next = function () { if (chap) { try { GXC.finish({ R: R }); } catch (e) { } } newRun({ hero: R.hero, asc: R.asc }); };
-      var home = function () { if (chap) { try { GXC.finish({ R: R }); } catch (e) { } } render(); };
-      if (!window.GXSE) { home(); return; }
-      var M = U.M, kept = c ? D.CARDS[c.id].name + (c.up ? '+' : '') : '';
-      GXSE.result({ won: won, noun: 'Run', title: won ? 'The loop is broken!' : 'The loop resets', kicker: D.HEROES[R.hero].name, art: 'media/dk-table-vault-stone.webp', theme: { acc: '#e8b64c' },
-        stars: GXSE.rows([{ text: 'Finished a run', how: 'Finish a run' }, { text: 'Beat a boss', how: 'Beat an act boss' }, { text: 'Won with over half HP', how: 'Win the run with more than half your HP' }], [true, R.stats.bosses > 0, won && R.hp * 2 > R.maxhp]),
-        score: 'Act ' + R.act + ', floor ' + R.floor + '. ' + R.stats.kills + ' foes beaten.' + (kept ? ' Kept forever: ' + kept + '.' : ''),
-        reward: [{ n: res.embers, label: 'Embers' }], extra: unl.length ? 'New: ' + unl.join('. ') : '',
-        progress: { label: 'Acts', i: R.act - 1, nodes: [1, 2, 3].map(function (a) { return { label: String(a), state: a < R.act || (won && a === R.act) ? 'done' : a === R.act ? 'cur' : a <= M.actsOpen ? 'open' : 'lock' }; }) },
-        next: { id: 'run' }, nextLabel: 'Next run', onNext: next, onReplay: next, onRetry: next, mapLabel: 'Title screen', onMap: home,
-        hint: won ? '' : 'Rest when HP is low and skip weak cards: a thin deck draws its best cards.' });
-      if (!chap) render();
-    };
-  }
-
-  // ---------- campaign (story chapters: shared gx-campaign kit)
-  function initCampaign() {
-    if (!window.GXC || !window.CAMPAIGN) return;
+  // ---------------------------------------------------------------- sound (synth tabletop)
+  var AC = null;
+  function sfx(k) {
+    if (!U.sound || U.quiet) return;
     try {
-      GXC.init({ game: 'eternal-decks', data: window.CAMPAIGN,
-        startChapter: function (def) { var s = def.setup || {}; newRun({ acts: s.acts || 1, asc: s.asc || 0, hero: s.hero && ED.heroes(U.M).indexOf(s.hero) >= 0 ? s.hero : U.hero }); },
-        isWon: function (G) { return G && G.R && G.R.result === 'won'; },
-        metrics: function (G) { var R = G && G.R; return { won: !!(R && R.result === 'won'), score: R ? R.stats.kills : 0, margin: R ? R.hp : 0, rounds: R ? R.stats.turns : 0 }; },
-        portrait: function (who) { var c = D.CAST[who]; return c ? 'media/' + c.art + '.webp' : null; },
-        onExit: function () { render(); } });
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t = AC.currentTime;
+      var tone = function (f, d, type, v, at) { var o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.12, t + (at || 0) + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(AC.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.02); };
+      var noise = function (d, v, f) { var b = AC.createBuffer(1, AC.sampleRate * d, AC.sampleRate), x = b.getChannelData(0); for (var i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length); var s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); fl.type = 'bandpass'; fl.frequency.value = f || 2500; g.gain.value = v || 0.25; s.buffer = b; s.connect(fl); fl.connect(g); g.connect(AC.destination); s.start(t); };
+      if (k === 'card') noise(0.12, 0.3, 3000);
+      else if (k === 'tick') noise(0.04, 0.2, 5000);
+      else if (k === 'clack') { tone(900, 0.06, 'square', 0.05); noise(0.05, 0.2, 1800); }
+      else if (k === 'gem') { tone(1320, 0.3, 'sine', 0.08); tone(1760, 0.35, 'sine', 0.06, 0.08); }
+      else if (k === 'star') [660, 880, 1100, 1320].forEach(function (f, i) { tone(f, 0.45, 'triangle', 0.08, i * 0.09); });
+      else if (k === 'wake') { tone(220, 0.6, 'triangle', 0.1); tone(330, 0.6, 'sine', 0.06, 0.1); }
+      else if (k === 'low') { tone(196, 0.8, 'triangle', 0.1); tone(147, 0.9, 'sine', 0.08, 0.2); }
     } catch (e) { }
   }
 
-  // ---------- boot
-  function boot() {
-    U.M = lsGet('ed-meta') || ED.newMeta();
-    U.M.actsOpen = 3;   // older saves: every run is three acts now
-    var o = lsGet('ed-opts'); if (o) { U.fast = !!o.fast; U.sound = o.sound !== false; U.music = o.music !== false; }
-    document.body.innerHTML = '<div id="app"><div id="top"></div><div id="main"></div></div><div id="win"></div>';
-    initCampaign();
-    render();
-    addEventListener('resize', function () { if (U.R && U.R.screen === 'combat') combat(); else if (U.R && U.R.screen === 'map') mapScr(); });
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); if (e.key === 'e' && U.R && U.R.screen === 'combat') endTurn(); });
-    window.EDREADY = true;
+  // ---------------------------------------------------------------- coach bubbles (say once)
+  function phaseId() {
+    var G = U.G; if (!G || G.over || !myTurn() || D.querySelector('.win-bg')) return null;
+    if (U.pend) return U.pend.k === 'wake' ? 'wake' : U.pend.k === 'gemTo' ? 'gemto' : U.pend.k === 'stone' ? null : null;
+    if (U.sel.length > 1) return 'gem';
+    if (U.sel.length) return 'place';
+    if (G.woke.some(function (w) { return !w.gem; })) return 'curse';
+    if (G.river.length >= 3) return 'river';
+    return 'start';
   }
-  U.boot = boot;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  function initHelp() {
+    if (!window.GXH) return;
+    var q = function (s) { return function () { return tb.querySelector(s); }; };
+    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.riverbed',
+      steps: {
+        start: { target: q('.card.hand'), title: 'Light four Stars', text: 'Wake the Eternals together. Tap a card in your hand to see where it fits.' },
+        place: { target: function () { return tb.querySelector('.slot.tgt'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. Summit goes up, Hollow goes down.' },
+        wake: { target: q('.eternal.tgt'), title: 'Wake an Eternal', text: 'Its 8 cards go under your deck. Its curse starts now.' },
+        gem: { target: q('.rec.tgt'), title: 'Make a Gem', text: 'These cards fit a recipe. Tap it, then give the Gem to an Eternal.' },
+        gemto: { target: q('.eternal.tgt'), title: 'Cover a curse', text: 'The Gem stops that curse. Some Gems also light a Star.' },
+        curse: { target: q('.eternal.cursed'), title: 'A curse is active', text: 'Its cards cannot go on the Field. Tap the Eternal to read it.' },
+        river: { target: q('.riverbed'), title: 'Mind the River', text: 'Five cards bring a Prism. When Prisms run out, the game ends.' }
+      },
+      rules: [{ title: 'The goal', text: 'Light 4 Stars together before a player has no card on their turn.' },
+        { phase: 'place', title: 'Placing', text: 'Leftmost free space. No same colour or number side by side.' },
+        { phase: 'gem', title: 'Gems', text: 'Cards that fit a recipe go to the River; the Gem covers a curse.' }] });
+    GXH.bulb({ el: '#b-bulb', suggest: function () {
+      if (!myTurn() || U.sel.length || U.pend) return null; var m = BOT.best(U.G); if (!m) return null;
+      var id = m.card || (m.cards && m.cards[0]); return { target: function () { return tb.querySelector('[data-hand="' + id + '"]'); }, why: m.t === 'field' ? 'This card fits the ' + RULE_NAME[U.G.rows[m.row].rule] + '.' : m.t === 'gem' ? 'These cards can make a Gem.' : m.t === 'river' ? 'This card fits nowhere else today.' : 'This one helps the team most now.' };
+    }, rulesFor: phaseId });
+  }
+
+  // ---------------------------------------------------------------- game life
+  function save() { try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
+  function newGame(np) {
+    U.players = np || U.players; lsSet('ed2-np', U.players);
+    U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players }); U.sel = []; U.pend = null; U.flip = {}; save(); render();
+  }
+  function boot() {
+    D.body.insertAdjacentHTML('afterbegin', '<div id="felt"></div><div id="tb"></div>');
+    tb = D.getElementById('tb');
+    tb.innerHTML = '<button class="ib" id="b-menu" aria-label="Menu" data-help>' + svg('<path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.2"/>') + '</button>' +
+      '<button class="ib" id="b-rules" aria-label="Rules" data-help>' + svg('<path d="M3 3h6a2 2 0 0 1 1 1v13a2 2 0 0 0-1-1H3zM17 3h-6a2 2 0 0 0-1 1v13a2 2 0 0 1 1-1h6z"/>') + '</button>' +
+      '<button class="ib" id="b-bulb" aria-label="Hint" data-help></button><div id="bd"></div>';
+    bd = D.getElementById('bd'); var app = D.getElementById('app'); if (app) app.remove();
+    U.speed = +lsGet('ed2-speed') || 1; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 4;
+    fit();
+    var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
+    if (old && old.v === 1 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players });
+    tb.addEventListener('click', onTap); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
+    var relay = function () { fit(); var a = U.anim; U.anim = false; render(); U.anim = a; };
+    if (window.GXV) GXV.watch(relay); else addEventListener('resize', relay);
+    initHelp(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
+    window.EDREADY = 1;
+  }
+  U.render = function () { render(); }; U.fit = fit; U.newGame = newGame; U.runAI = runAI; U.act = act; U.targets = targets;
+  U.closeWin = closeWin; U.set = function (G) { closeWin(); U.G = G; U.sel = []; U.pend = null; U.flip = {}; render(); };
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
 })();

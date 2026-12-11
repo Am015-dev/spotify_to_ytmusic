@@ -90,6 +90,7 @@ body.t2 #t2bt .t2p.hit { transform: rotate(3deg); }
 body.t2 #t2bt .bloss { border-radius: 50% / 60% !important; background-image: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .28), rgba(0, 0, 0, .25)) !important; box-shadow: 0 3px 3px rgba(0, 0, 0, .6), inset 0 0 0 1.5px rgba(242, 210, 122, .6) !important; }
 #t2zoom { background: radial-gradient(ellipse at 50% 50%, rgba(10, 5, 2, .15), rgba(10, 5, 2, .45)) !important; }
 #t2zoom .zc { transform: rotate(-2.6deg); }
+#t2zoom .zc:has(.scard) { transform: none; }   /* a text card sits straight: a tilted full-width block made its lines read as overlapping */
 #t2zoom .card.face .cband, #t2zoom .card.face.g .cband { background-image: none !important; }
 #t2zoom .zx { background: radial-gradient(circle at 38% 32%, #c8433a, #8e1b1b 55%, #4a0a0c) !important; color: #f6dfa0 !important; border-radius: 47% 53% 50% 48% / 52% 46% 54% 48% !important; box-shadow: 0 3px 5px rgba(0, 0, 0, .6), inset 0 0 0 4px rgba(0, 0, 0, .18), inset 0 2px 2px rgba(255, 200, 180, .35) !important; font-family: 'Cinzel', serif !important; }
 /* round 3: the whole figure layer casts one shadow; corner pieces in grained wood; the lifted card at real card size with a printed title, no header band */

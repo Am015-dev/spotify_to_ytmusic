@@ -55,6 +55,9 @@
     var tr = $('tray'), hb = $('herobar'), pr = $('promptrow'), empty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info') && !(pr && pr.querySelector('button:not([hidden])'));   // by content, never by height (a slim dock squeezes its content to 0 px)
     dock.classList.toggle('slim', !!empty);
     if (empty && hb && dock.contains(hb)) dh = Math.round(hb.offsetHeight + 16 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // turns playing out: nothing to tap in the dock, the board gets the room
+    var trEmpty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info, .itm, .mcardv');
+    dock.classList.toggle('thin', !empty && !!trEmpty && !q('#tray.hand3'));
+    if (!empty && trEmpty && pr && hb && dock.contains(hb)) dh = Math.min(dh, Math.round(Math.max(pr.scrollHeight, 44) + hb.scrollHeight + 22 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0)));   // only a button (Skip, Attack): a slim bar, the board gets the room
     if (q('#tray.hand3 .fan.grid')) dock.classList.remove('slim');
     if (Math.abs(dock.offsetHeight - dh) < 4) return;
     sizing = true; dock.style.height = dock.style.maxHeight = dh + 'px';
@@ -101,7 +104,8 @@
   function goInPlan() {
     var go = $('readybtn'), row = q('#tray.hand3 .planrow'); if (!go || !row) return;
     if (go.parentNode !== row) row.appendChild(go);
-    var rb = $('lrbtn'); if (rb && rb.parentNode !== row) row.insertBefore(rb, go);   // the long rest is a choice of card selection: keep it next to Go on every screen
+    var rb = $('lrbtn'); if (rb && rb.parentNode !== row) row.insertBefore(rb, go);
+    var hn = $('hintbtn'); if (hn && hn.parentNode !== row) row.insertBefore(hn, rb && rb.parentNode === row ? rb : go);   // quiet guide: Hint sits with Go while picking cards   // the long rest is a choice of card selection: keep it next to Go on every screen
     go.textContent = 'Go'; go.classList.toggle('ready', !go.disabled);
     go.setAttribute('aria-label', go.disabled ? 'Go (pick 2 cards first)' : 'Go: play these 2 cards');
   }

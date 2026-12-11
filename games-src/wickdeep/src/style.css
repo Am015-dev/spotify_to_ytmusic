@@ -360,7 +360,7 @@ html.gx-play #order{top:42px}html.gx-play #goalchip{top:42px}
 body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)):not(.cdbig .cd),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){filter:brightness(.78) saturate(.5)}
 body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){filter:brightness(.78) saturate(.5)}   /* dim by darkening, not see-through: text keeps >= 4.5:1 */
 body.nx-dim #tray .cd:has(.nx-t){opacity:1}
-#coach,#legend,#hintbtn{display:none!important}
+#coach,#legend{display:none!important}body:not(.nx-quiet) #hintbtn{display:none!important}
 #prompt{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
 #promptrow{justify-content:flex-end!important;min-height:0}
 #pbtns:empty{display:none}
@@ -919,3 +919,17 @@ body.zfig #zin,body.zfig #zout{visibility:hidden}
 
 /* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
 .cd.wc{background-color:#efe0bf}
+#modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
+@media (max-width:700px){.gx-dock.thin .gx-dock-body{min-height:0!important}.gx-dock.thin #tray{display:none!important}}   /* nothing in the hand row (a move or target step): prompt buttons + heroes only */
+.ord b{font-family:var(--tx)!important;font-weight:800;letter-spacing:0}   /* turn-order numbers in the readable UI font */
+/* PC: the board keeps one size in every phase (a dock row sized by its content made the board jump between picking a half and clicking a hex) */
+html.desk .gx-main{grid-template-rows:minmax(0,1fr) 280px!important}
+html.desk .gx-dock{height:280px;overflow-y:auto;overflow-x:hidden}
+body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next step is not shown unless Hint is tapped */
+/* review fixes: the title hero row fits and is centred; menu pills grow with their word */
+#start .heroes{width:auto!important;max-width:calc(100vw - 24px);display:flex;justify-content:center;gap:8px;margin-left:auto;margin-right:auto}
+#start .heroes .hpick{flex:0 1 76px;min-width:0}
+#setd .gx-set-nav{flex-wrap:wrap}#setd .gx-chip{width:auto!important;min-width:44px;padding:0 12px!important;border-radius:22px!important;white-space:nowrap}
+html.desk h3.dh{display:inline-block;background:rgba(14,9,6,.88);border:1px solid #6b4a24;border-radius:6px;padding:3px 8px;position:relative;z-index:2}   /* desk column headings stay readable over the table art */
+html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%,#1d130b 55%,#0c0806 100%)}   /* a lit table from the first frame: never a black void while the art decodes */
+#board > #hintbtn{position:absolute;left:6px;bottom:6px;z-index:5;min-height:44px}   /* phone: Hint sits in the board corner and never takes a row from the cards */

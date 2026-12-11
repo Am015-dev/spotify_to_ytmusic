@@ -25,7 +25,10 @@ function tbFit(){const ar=document.querySelector('.arena');if(ar){ar.style.remov
 (function(){
   const _snap=bfSnap;bfSnap=function(){const r=_snap();if(r){r.hc=G.pl.map(p=>p.hand.length);r.trn=G.tr.length;r.drn=G.door.length;r.lvlMe=r.me>=0&&G.pl[r.me]?G.pl[r.me].lvl:0}return r};
   const _diff=bfDiff;bfDiff=function(S,N){_diff(S,N);try{tbDiff(S,N)}catch(e){UI.lastErr='tb '+e}};
-  const _r=render;render=function(){const x=_r.apply(this,arguments);try{tbFan();tbFit();rdHand();rdStage();rdBtns();rdLift()}catch(e){UI.lastErr='tbfan '+e}clearTimeout(RD.g);RD.g=setTimeout(()=>{try{rdGrow()}catch(e){}},260);return x}})();
+  const _r=render;render=function(){const x=_r.apply(this,arguments);try{tbFan();tbFit();rdHand();rdStage();rdBtns();rdLift()}catch(e){UI.lastErr='tbfan '+e}clearTimeout(RD.g);RD.g=setTimeout(()=>{try{rdGrow()}catch(e){}},260);try{rdWatch()}catch(e){}return x}})();
+// the table shrinks when the hand takes another row: squeeze the centre cards again so nothing hangs off the table
+function rdShort(){const f=document.querySelector('.felt');if(f)f.classList.toggle('rd-short',f.getBoundingClientRect().height<350)}
+function rdWatch(){try{rdShort()}catch(e){}if(!window.ResizeObserver||!document.documentElement.classList.contains('ph'))return;const f=document.querySelector('.felt');if(!f||f===RD.wf)return;RD.wf=f;if(!RD.ro)RD.ro=new ResizeObserver(()=>{clearTimeout(RD.rg);RD.rg=setTimeout(()=>{try{rdShort();rdGrow()}catch(e){}},80)});RD.ro.disconnect();RD.ro.observe(f)}
 function tbDiff(S,N){if(!S||!N||S.gid!==N.gid||!S.hc||!N.hc||!BF.motion())return;const me=viewSeat();
   const seat=s=>s===me?document.querySelector('.mine .hand .card:last-child')||document.querySelector('.mine .hand'):document.querySelector(`#app .opps [data-opp="${s}"]`);
   const deck=(S.trn>N.trn)?'.pile.pr .stack':(S.drn>N.drn)?'.pile.pl .stack':'';
@@ -71,7 +74,9 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
   if(typeof IS_JSDOM!=='undefined'&&IS_JSDOM)return;
   const R=document.documentElement;
   // seat and fight avatars: the hero's painted portrait (class art stays for unnamed heroes)
-  const _av=bfAv;bfAv=function(p,cls){return dkPortrait(p.nm,cls)||dkPortrait([...DK_PORT][p.i%DK_PORT.size],cls)||_av(p,cls)};
+  const _av=bfAv;bfAv=function(p,cls){return dkPortrait(p.nm,cls)||dkPortrait(spareFace(p),cls)||_av(p,cls)};
+// a seat with no portrait of its own (the story's 'Rookie') gets a face nobody else at the table has, never the narrator's (review r2 #5)
+function spareFace(p){const used=new Set((G&&G.pl||[]).map(q=>String(q.nm||'').split(/[ ,]/)[0].toLowerCase()));const free=[...DK_PORT].filter(k=>k!=='hobb'&&!used.has(k));return free.length?free[p.i%free.length]:''}
   function unl(t){try{const u=GXC.unlocked().filter(x=>x.type===t);return u.length?u[u.length-1].id:null}catch(e){return null}}
   // card backs: painted door/treasure backs; a campaign card-back unlock replaces the door back
   const _cb=cardBack;
@@ -108,7 +113,7 @@ function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bf
 // the stage card takes the table's free height (a bigger picture), never more than a real card's shape
 function rdGrow(){const ar=document.querySelector('.arena');if(!ar)return;const cs=[...ar.querySelectorAll('.card.stg')];if(!cs.length)return;cs.forEach(e=>e.style.removeProperty('height'));const A=ar.getBoundingClientRect();let lo=1e9,hi=-1e9;
   ar.querySelectorAll(':scope>*,:scope>.bfstage>*,:scope>.vs>*').forEach(x=>{if(x.classList.contains('vs')||x.classList.contains('bfstage'))return;const r=x.getBoundingClientRect();if(!r.height)return;lo=Math.min(lo,r.top);hi=Math.max(hi,r.bottom)});
-  const slack=Math.floor(A.height-(hi-lo)-6);
+  const F=document.documentElement.classList.contains('ph')?ar.closest('.felt'):null;const FR=F?F.getBoundingClientRect():A;const avail=Math.min(A.bottom,FR.bottom)-Math.max(A.top,FR.top);const slack=Math.floor(avail-(hi-lo)-6);   // measured against the visible table, not an arena that runs past it
   if(slack<-2){cs.forEach(e=>{const tg=e.querySelector('.aw .tag');const am=Math.max(36,tg?Math.ceil(tg.getBoundingClientRect().height)+6:36);e.style.setProperty('--awmin',am+'px');const r=e.getBoundingClientRect();let h=Math.max(120,r.height+slack);e.style.height=h.toFixed(0)+'px';if(e.scrollHeight>h+1)e.style.height=e.scrollHeight+'px'});return}   // the picture shrinks but never below its level badge, and the words never cover it   // too tall for the table: the picture gives way, the words never do
   cs.forEach(e=>e.style.removeProperty('--awmin'));if(slack<4)return;cs.forEach(e=>{const r=e.getBoundingClientRect();const h=Math.min(r.height+slack,r.width*1.5);if(h>r.height+2)e.style.height=h.toFixed(0)+'px'})}
 // the picked hand card grows to a readable size but never over the stage: it slides down/sideways (and only shrinks if there is no room)

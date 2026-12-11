@@ -18,7 +18,7 @@
       var r = el('section', 'wreg'); r.style.cssText = 'top:' + ai * RH + 'px;height:' + RH + 'px;--tint:' + TINT[a];
       r.innerHTML = '<h3 class="wact">' + esc(ACTN[a]) + '</h3>' + (S.acts[a] && S.acts[a].l ? '<p class="wline">' + esc(S.acts[a].l) + '</p>' : '');
       wrap.appendChild(r);
-      list.filter(function (s) { return s.act === a; }).forEach(function (s, i) { var p = SPOT[i % SPOT.length]; pos[s.id] = { x: p[0], y: (ai * RH + 70 + p[1] * (RH - 110)) / H }; });
+      list.filter(function (s) { return s.act === a; }).forEach(function (s, i) { var p = SPOT[i % SPOT.length]; pos[s.id] = { x: p[0], y: (ai * RH + 118 + p[1] * (RH - 158)) / H }; });
     });
     // roads: every unlock edge, solid once the start is cleared
     var svg = '<svg class="wroads" viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
