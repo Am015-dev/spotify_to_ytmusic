@@ -333,7 +333,7 @@
     topBar();
     var wide = innerWidth >= 1000, narrow = innerWidth < 700;   // phone: the Gone pile folds into Discard so the prompt keeps its width
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
+      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"' + (Object.keys(C.pl.st).filter(function (k) { return C.pl.st[k]; }).length > 2 ? ' class="many"' : '') + '><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
       '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
       '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy" aria-label="Energy ' + C.energy + '">' + C.energy + pipsHTML(C) + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
@@ -390,7 +390,7 @@
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
       var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
       // a held hand: cards fan along an arc (PC one arc, phone a gentle arc per row); the picked card stands straight and lifts
-      var off = col - (inRow - 1) / 2, arc = portrait ? 2.5 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel ? 0 : Math.round(off * off * (portrait ? 2 : 3));
+      var off = col - (inRow - 1) / 2, arc = portrait ? 0 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel || portrait ? 0 : Math.round(off * off * 3);   // phone rows stay level so they never touch
       e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) + dy - (sel ? 12 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
       e.style.transform = rot ? 'rotate(' + rot.toFixed(1) + 'deg)' : ''; e.style.transformOrigin = '50% 100%';
       bindCard(e, i);
@@ -605,7 +605,7 @@
     });
     var CHOICE = '.card.playable, .card.pickable, .node.can, .foe.tgt, #hero.tgt, .chip.glow, .glow, .btn.pri, [data-o], [data-b], #r-skip, #pk-skip';
     var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && (!e.contains(target) || e.matches(CHOICE)) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
-    var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw) - Math.max(t.l, c.x) > 4 && Math.min(t.b, c.y + chh) - Math.max(t.t, c.y) > 4) n += t.w; }); return n; };
+    var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw + 6) - Math.max(t.l, c.x - 6) > 0 && Math.min(t.b, c.y + chh + 6) - Math.max(t.t, c.y - 6) > 0) n += t.w; }); return n; };
     var best = null; cand.forEach(function (c, i) { if (!c.ok) return; c.cv = cover(c); c.n = c.cv * 10 + i; if (!best || c.n < best.n) best = c; });
     if (!best) best = { k: r.right + bw + 16 < W ? 'right' : 'left', x: r.right + bw + 16 < W ? r.right + 12 : Math.max(8, r.left - bw - 12), y: cy, cv: 100 };
     if (best.mw) b.style.maxWidth = best.mw + 'px';
