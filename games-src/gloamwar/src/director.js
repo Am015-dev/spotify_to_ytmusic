@@ -218,6 +218,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
       DIR.push({ kind: 'wide', side: sideToAct(G) === T2.me() ? other(T2.me()) : sideToAct(G), cap: cap, rids: rr.slice(0, 6), moves: mv, replay: false, wide: true, dur: 700, hold: 800, to: rr[rr.length - 1] }); return;
     }
     DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
+    if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) { later(step, 20); }   // the rival is done but the table still holds: let the turn come to you (an empty tray with 'Pick up a die' was a stall)
     if (DIR.on() && !DIR.dec) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
     DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.openDecide();
   }, DIR.ms(140));
