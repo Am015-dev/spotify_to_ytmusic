@@ -447,7 +447,7 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wh-title.wh-start.wh-tclean {
   background:
     radial-gradient(90% 60% at 50% 35%, rgba(255, 236, 170, .18), transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48.50' height='84' viewBox='0 0 48.50 84'%3E%3Cpath d='M24.25 0.00L48.50 14.00L48.50 42.00L24.25 56.00L0.00 42.00L0.00 14.00z M0.00 42.00L24.25 56.00L24.25 84.00L0.00 98.00L-24.25 84.00L-24.25 56.00z M48.50 42.00L72.75 56.00L72.75 84.00L48.50 98.00L24.25 84.00L24.25 56.00z M0.00 -42.00L24.25 -28.00L24.25 0.00L0.00 14.00L-24.25 0.00L-24.25 -28.00z M48.50 -42.00L72.75 -28.00L72.75 0.00L48.50 14.00L24.25 0.00L24.25 -28.00z' fill='%2386b862' stroke='%23dccaa0' stroke-width='4'/%3E%3C/svg%3E") center / 48.50px 84px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='97' height='168' viewBox='0 0 97 168'%3E%3Cpath d='M-24.25 0L0 14L0 42L-24.25 56L-48.5 42L-48.5 14z M-24.25 84L0 98L0 126L-24.25 140L-48.5 126L-48.5 98z M-24.25 168L0 182L0 210L-24.25 224L-48.5 210L-48.5 182z M0 -42L24.25 -28L24.25 0L0 14L-24.25 0L-24.25 -28z M24.25 0L48.5 14L48.5 42L24.25 56L0 42L0 14z M0 42L24.25 56L24.25 84L0 98L-24.25 84L-24.25 56z M24.25 84L48.5 98L48.5 126L24.25 140L0 126L0 98z M0 126L24.25 140L24.25 168L0 182L-24.25 168L-24.25 140z M24.25 168L48.5 182L48.5 210L24.25 224L0 210L0 182z M48.5 -42L72.75 -28L72.75 0L48.5 14L24.25 0L24.25 -28z M72.75 0L97 14L97 42L72.75 56L48.5 42L48.5 14z M48.5 42L72.75 56L72.75 84L48.5 98L24.25 84L24.25 56z M72.75 84L97 98L97 126L72.75 140L48.5 126L48.5 98z M48.5 126L72.75 140L72.75 168L48.5 182L24.25 168L24.25 140z M72.75 168L97 182L97 210L72.75 224L48.5 210L48.5 182z M97 -42L121.25 -28L121.25 0L97 14L72.75 0L72.75 -28z M121.25 0L145.5 14L145.5 42L121.25 56L97 42L97 14z M97 42L121.25 56L121.25 84L97 98L72.75 84L72.75 56z M121.25 84L145.5 98L145.5 126L121.25 140L97 126L97 98z M97 126L121.25 140L121.25 168L97 182L72.75 168L72.75 140z M121.25 168L145.5 182L145.5 210L121.25 224L97 210L97 182z' fill='%2386b862' stroke='%23dccaa0' stroke-width='4'/%3E%3C/svg%3E") center / 97px 168px,
     #55803e;
 }
 #wh-title.wh-tclean .shade { background: linear-gradient(to bottom, rgba(30, 50, 25, .15), rgba(26, 42, 20, .82) 72%); }
@@ -507,7 +507,10 @@ body .gxc-act small { font-size: 13px !important; display: -webkit-box; -webkit-
 #wht.wht-ph.wht-wait.wht-v-rival .wht-dock > .wht-acts { visibility: hidden; }
 /* stage card progress strip: 10 lesson stops never spill past the card (scrolls, centred when it fits) */
 body #gxse .gxse-strip ol { justify-content: safe center; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-body #gxse .gxse-strip li { flex: 0 0 auto; min-width: 30px; }
+body #gxse .gxse-strip li { flex: 1 1 0; min-width: 28px; max-width: 48px; }   /* 10 lesson stops fit a phone row (it was cut after stop 8) */
+body #gxse .gxse-strip ol { gap: 2px; }
+body #gxse .gxse-strip li span { width: 28px; height: 28px; font-size: 13px; }
+body #gxse .gxse-strip li + li::before { top: 13px; right: calc(50% + 14px); width: calc(100% - 28px + 2px); }
 /* lit spaces on the plan read at a glance on a phone: warm fill + a pulsing gold edge (was a pale wash) */
 #wht .wh-hex.wh-legal .wh-hit { fill: rgba(255, 222, 110, .42); }
 #wht .wh-hex.wh-legal polygon:first-child { stroke: #ffd447 !important; stroke-width: 3 !important; }
@@ -574,3 +577,19 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 .wh-aemo, .wht-walker { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .wht-walker { display: grid; place-items: center; line-height: 1; }
 .wh-brkemo { display: grid; place-items: center; font-size: 40px; line-height: 1; aspect-ratio: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+/* cost coin, sponsor level and appeal on every small card face, top-left of the picture (continent/kind icons stay top-right) */
+.wht-card .wht-cfv { position: absolute; top: 3px; left: 3px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; z-index: 1; }
+.wht-card .wht-cfv b { min-width: 20px; height: 20px; padding: 0 3px; box-sizing: border-box; border-radius: 10px; display: grid; place-items: center; font-size: 12px; font-weight: 900; line-height: 1; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.wht-card .wht-ccost { background: radial-gradient(circle at 35% 30%, #ffe58a, #e0a92a 70%, #a8741a); color: #3a2406; border: 1.5px solid #7a5512; }
+.wht-card .wht-clvl { background: #f3e3ee; color: #5a2347; border: 1.5px solid #8a3d6e; }
+.wht-card .wht-cap { background: #fbf4e2; color: #8a5a00; border: 1.5px solid #c99a2e; }
+.wht-pc .wht-card .wht-cfv b { min-width: 24px; height: 24px; border-radius: 12px; font-size: 14px; }
+/* the act plate fits the 42 px the journey map leaves above the first node (it covered the top of L1): one subtitle line */
+body .gxc-act { padding: 1px 0 2px !important; border-width: 1.5px !important; margin-top: 7px !important; }
+body .gxc-act b { font-size: 13px !important; line-height: 15px; }
+body .gxc-act small { font-size: 12px !important; -webkit-line-clamp: 1 !important; overflow: hidden !important; padding: 0 10px !important; letter-spacing: -.1px; line-height: 15px !important; }
+body #gxse .gxse-strip ol { padding: 6px 4px; }   /* room for the next stop's glow inside the scroll box */
+body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color: #fbefd6; }   /* light numbers on the dark stops */
+/* story portraits (old-master paintings) read as keepsake cameos on the cartoon table: warm tone, gold ring like the board's medallions */
+.wh-jpt-img, img[data-slot^="pt-"] { filter: sepia(.35) saturate(.85) contrast(1.04) brightness(1.08); }
+.wh-jpt:has(.wh-jpt-img) { border: 2.5px solid #d9a93a !important; box-shadow: 0 0 0 1.5px #5e3f1a, 0 2px 6px rgba(0, 0, 0, .35) !important; }
