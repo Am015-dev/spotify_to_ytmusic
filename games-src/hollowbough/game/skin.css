@@ -121,3 +121,5 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
 #start .btn.learn{background:linear-gradient(180deg,#fff8e6,#ecdcba)!important;color:#2f2418!important;border:2px solid #3b2d22!important}
 #start .seg .lbl{flex:0 0 100%}
 .gx-bar [data-gx="rulesd"]{display:none!important}
+.gx-bar .gxst-q,.gxst-q{display:none!important}
+@media (min-width:1024px){#zoom,#zoom *,.gxh-bubble,.gxh-bubble *,.gxh-rules,.gxh-rules *,.gxh-panel,.gxh-panel *,.gxc-scene,.gxc-scene *,.gxc-btn,.gxc-chap,.gxc-chap *{font-size:max(16px,1em)!important}}
