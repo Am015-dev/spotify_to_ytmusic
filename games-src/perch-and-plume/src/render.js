@@ -118,7 +118,7 @@ function renderSide() {
     var res = G.gres[r], cur = r === G.round && G.phase !== 'over';
     var d = res ? res.pts.map(function (v, i) { return G.pl[i].name + ' ' + v; }).join(', ') : G.pl.map(function (q, i) { return (i === me ? 'You' : q.name) + ' ' + PP.goalCount(G, i, gid); }).join(', ');
     return '<div class="sg' + (cur ? ' now' : '') + '"><b>R' + (r + 1) + ' ' + esc(PP.GOL[gid].n) + '</b><span>' + esc(d) + '</span></div>';
-  }).join('') + (G.pl[me].bonus.length ? '<h3>Your bonus card</h3>' + G.pl[me].bonus.map(function (id) { return '<div class="sg"><b>' + esc(PP.BON[id].n) + '</b><span>' + esc(bonusLine(G.pl[me], id)) + '</span></div>'; }).join('') : ''));
+  }).join(''));   // the bonus card is in the dock chip: said once
 }
 function renderMid() {
   var f = '';
