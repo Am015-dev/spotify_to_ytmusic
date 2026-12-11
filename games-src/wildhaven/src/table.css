@@ -613,3 +613,40 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-pc .wht-evcard .wh-evopts .wh-evopt { min-height: 48px; padding: 8px 10px; font-size: 14px; white-space: normal; box-sizing: border-box; }
 #wht.wht-pc .wht-evcard .wh-evopts .wh-evopt b { font-size: 15px; }
 #wht.wht-pc .wht-evcard .wh-evopts .wh-evopt span { font-size: 14px; }
+
+/* ---------------------------------------------------------------- seats: every player's zoo as a small board at the table edge (owner 11 Dec: "the opponent table is not possible to see") */
+#wht.wht-diet .wht-left > .wht-boardwrap { display: none !important; }
+.wht-seats { flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: auto; }
+.wht-seats[hidden] { display: none !important; }
+.wht-seat { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm tk" "map map"; gap: 4px 6px; padding: 8px 10px 10px;
+  border-radius: 12px; background: linear-gradient(160deg, #ecd7b8, #d6b685); color: #2b2418; box-shadow: 0 2px 0 #b89c62, 0 5px 0 #8f7444, 0 10px 18px rgba(0, 0, 0, .5); transition: transform .2s; }
+.wht-seat:focus-visible { outline: 3px solid #ffd75a; outline-offset: 2px; }
+.wht-seat.wht-on { transform: translateY(-3px); box-shadow: 0 0 0 3px #ffd75a, 0 5px 0 #8f7444, 0 12px 22px rgba(0, 0, 0, .55); }
+.wht-seatnm { grid-area: nm; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 16px; font-weight: 900; }
+.wht-seatnm b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wht-seat .wht-seatmk { width: 16px; height: 16px; }
+.wht-seat.wht-turnnow .wht-seatmk { box-shadow: 0 0 0 3px #fff3c4, 0 0 10px 3px #ffd75a; }
+.wht-seatmap { grid-area: map; display: block; height: 118px; pointer-events: none; }
+.wht-seatmap .wh-mapsvg { width: 100%; height: 100%; display: block; }
+.wht-seattk { grid-area: tk; display: flex; gap: 5px; }
+.wht-seattk i { font-style: normal; min-width: 28px; height: 28px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 900; color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .6); border: 2px solid #fff8e6; box-shadow: 0 2px 2px rgba(0, 0, 0, .45); }
+.wht-tka { background: #d99a1e; } .wht-tkc { background: #3f8f52; }
+.wht-ph .wht-center { flex-direction: column; gap: 5px; }
+.wht-ph .wht-seats { flex-direction: row; margin: 0; gap: 6px; }
+.wht-ph .wht-seat { flex: 1 1 0; min-width: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm nm" "map tk"; padding: 4px 6px; gap: 2px 6px; box-shadow: 0 2px 0 #8f7444, 0 5px 10px rgba(0, 0, 0, .45); }
+.wht-ph .wht-seat.wht-on { transform: none; box-shadow: 0 0 0 3px #ffd75a, 0 2px 0 #8f7444; }
+.wht-ph .wht-seatmap { height: 30px; }
+.wht-ph .wht-seatnm { font-size: 14px; }
+.wht-ph .wht-seat .wht-seatmk { display: none; }
+.wht-ph .wht-seat { border-top: 4px solid var(--sc, #888); }
+.wht-ph .wht-seatnm b { white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+.wht-ph .wht-seattk i { min-width: 24px; height: 24px; font-size: 13px; }
+/* the rival's played sponsors lie beside its board */
+.wht-played { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.wht-played .wht-card { --cw: 64px; --ch: 88px; cursor: zoom-in; }
+
+/* a lifted card: its one play button */
+.wht-liftgo { display: block; width: 100%; min-height: 50px; margin: 0 0 14px; padding: 10px 18px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 18px; font-weight: 900;
+  color: #2b1a08; background: linear-gradient(#ffe08a, #f0b93a); box-shadow: 0 3px 0 #a8741c, 0 6px 14px rgba(0, 0, 0, .35); }
+.wht-liftgo:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8741c; }

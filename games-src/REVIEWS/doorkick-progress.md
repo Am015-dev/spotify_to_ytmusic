@@ -102,6 +102,20 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 - Batch 2 (19:18, current build, fixed driver that also gears up like a sensible player): sensible 3/3 and losing 3/3 on WebKit iPhone 15 and on Chromium PC, all to a winner, zero stalls, zero small text, zero errors. Random 1/1 per engine to a winner (random player lost both). Phone-check clean (errors 0); scenarios 63/63.
 - The remaining "dead tap" counts (hand cards, ×) were rechecked by hand on both engines: each tap lifts the card with its targets or opens its card view; the driver counted the second tap that puts a lifted card back.
 
+
+## Round 2 (11 Dec, reviewer findings in doorkick-dungeon-latest.md)
+- #1 phone hand: no inner scroll; every card visible above the bar (10 cards = 3 rows, 13 = 4); the table shrinks and the centre cards re-fit.
+- #2 buttons: phone bar buttons sit at one height in every state (813 at 402x874, fight buttons matched); PC main prompts and questions share one line, fight-time bar buttons share another.
+- #3 reveal: the seat area's grid ("mine" class) leaked onto the kick reveal; it is now one centred card, one caption; the phone reveal fits a short table.
+- #4 glow: gear the hero can never wear no longer glows; the note says why in full ("Elves only").
+- #5 hero: a story hero without a portrait gets a free face, never the narrator's.
+- #6 bulb: names its card and pulses it.  #7 a tap right after "Got it" is swallowed for 350 ms.
+- #8 "+1 Lv" is placed one frame later, over the hero who levelled.  #9 no 3D door over the phone hand.
+- #10 item details drop "+0. 0 gold"; chapter briefs name every rival; discard prompt says "Keep 5: give 3 to …".
+- #11 phone status line wraps to two lines; every worn item shows.
+- Resize: PC 1280/1366/1920 text stays inside its boxes (GXS.audit after each resize: 0 failures).
+- Left: phone landscape (874x402) fight is cramped (pre-existing; fewer clipped texts than before); #12 challenge is a design call (random seat already wins 0/100 on Normal).
+
 ## Remaining (worst first)
 - Rules text vs engine: "Loot the Leftovers" says "only right after a fight (anyone's)", but the engine allows it only right after your own fight (its help line says so). Rules are frozen; flagged for the rules owner.
 - A random-tap game played all the way to a winner has not been seen yet within 25 minutes (random play is slow, not stuck).

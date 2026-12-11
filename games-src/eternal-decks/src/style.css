@@ -22,11 +22,11 @@ button { font: inherit; }
 .card.ab { background: linear-gradient(160deg, #3b2a4f, #1b1428); color: var(--gold); }
 .card .abe { width: 70%; height: 58%; display: grid; place-items: center; }
 .card .abe .emb { width: 100%; height: 100%; fill: var(--gold); color: var(--gold); }
-.card .cap { font-size: 18px; margin-top: 4px; }
+.card .cap { font-size: calc(18px * var(--tz, 1)); margin-top: 4px; }
 .card.back { background: repeating-linear-gradient(45deg, #5b2d2a 0 6px, #6e3833 6px 12px); border-color: #e9d9b8; }
 .card .bk { width: 60%; height: 60%; fill: rgba(242,200,75,.6); }
 .card.mini { border-width: 1px; border-radius: 4px; }
-.card.mini .num { font-size: 18px; }
+.card.mini .num { font-size: calc(18px * var(--tz, 1)); }
 .card.mini .suits { display: none; }
 .card.hand .num { font-size: 50px; }
 .card.hand .suit { width: 22px; height: 22px; }
@@ -55,7 +55,7 @@ button { font: inherit; }
 .eternal.woke { background: radial-gradient(circle at 50% 35%, #6b5a2e, #231a10); border-color: var(--gold); }
 .eternal.woke .emb { fill: var(--gold); color: var(--gold); }
 .eternal .curse { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); background: #2a0f12; border: 1.5px solid #e06b5a; border-radius: 9px; padding: 0 4px; display: flex; align-items: center; gap: 1px; color: #ffd8cf; white-space: nowrap; }
-.eternal .curse b { text-decoration: line-through; text-decoration-color: #ff8a78; text-decoration-thickness: 2px; font-size: 18px; line-height: 20px; font-weight: 700; }
+.eternal .curse b { text-decoration: line-through; text-decoration-color: #ff8a78; text-decoration-thickness: 2px; font-size: calc(18px * var(--tz, 1)); line-height: 20px; font-weight: 700; }
 .eternal .curse .cs { width: 16px; height: 18px; fill: currentColor; }
 .eternal .curse .slash { position: absolute; left: 2px; right: 2px; top: 50%; height: 2px; background: #e06b5a; transform: rotate(-20deg); }
 .eternal.woke:not(.cursed) .curse { display: none; }
@@ -66,9 +66,9 @@ button { font: inherit; }
 .seat { border-radius: 14px; background: rgba(0,0,0,.2); border: 2px solid transparent; cursor: pointer; }
 .seat.active { border-color: var(--sc); box-shadow: 0 0 12px var(--sc); }
 .seat > * { position: absolute; }
-.seat .sname { left: 8px; top: 4px; font-size: 18px; font-weight: 700; color: #fff; padding: 0 8px; border-radius: 9px; background: var(--sc); line-height: 26px; }
+.seat .sname { left: 8px; top: 4px; font-size: calc(18px * var(--tz, 1)); font-weight: 700; color: #fff; padding: 0 8px; border-radius: 9px; background: var(--sc); line-height: 26px; }
 .pile { border-radius: 7px; background: repeating-linear-gradient(45deg, #5b2d2a 0 6px, #6e3833 6px 12px); border: 2px solid #e9d9b8; box-shadow: 0 1px 0 #cdbb98, 0 2px 0 #b8a57f, calc(var(--n) * 0px) calc(var(--n) * 1px) 0 #8b7957, 0 4px 6px rgba(0,0,0,.4); display: grid; place-items: center; cursor: pointer; }
-.pile .pn { font-size: 18px; font-weight: 700; background: rgba(0,0,0,.55); border-radius: 9px; padding: 0 6px; color: #fff; }
+.pile .pn { font-size: calc(18px * var(--tz, 1)); font-weight: 700; background: rgba(0,0,0,.55); border-radius: 9px; padding: 0 6px; color: #fff; }
 .pile.mine.active { box-shadow: 0 0 0 3px var(--sc), 0 4px 6px rgba(0,0,0,.4); }
 .stone { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff8 0 20%, var(--sc) 45%, #0008 100%); box-shadow: 0 2px 3px rgba(0,0,0,.6); }
 .stone.mine { width: 44px; height: 44px; cursor: pointer; }
@@ -87,7 +87,7 @@ button { font: inherit; }
 .land .star.goal { width: 30px; height: 30px; }
 .rec { border-radius: 10px; background: linear-gradient(160deg, #3b3346, #241d2c); border: 2px solid #6d5f80; display: flex; align-items: center; justify-content: center; padding-right: 22px; cursor: pointer; }
 .rec .gem { width: 14px; height: 14px; margin-top: -7px !important; right: 7px; }
-.rec span { font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rec span { font-size: calc(18px * var(--tz, 1)); font-weight: 700; color: var(--ink); white-space: nowrap; }
 .rec .gem { right: 6px; top: 50%; margin-top: -9px; }
 .rec.used { opacity: .45; }
 .rec .star.mini { position: absolute; left: -6px; top: -8px; }
@@ -99,7 +99,7 @@ button { font: inherit; }
 .slot.cs .ghost { width: 70%; fill: rgba(243,234,215,.18); }
 .lastlight { border-radius: 7px; background: radial-gradient(circle, #2a2a2a, #0d0d0d); border: 2px solid #555; display: grid; place-items: center; cursor: pointer; }
 .lastlight svg { width: 50%; fill: #ffcf6e; filter: drop-shadow(0 0 6px #ffcf6e); }
-.line { text-align: center; font-size: 20px; line-height: 26px; color: #fff3d6; font-weight: 700; pointer-events: none; text-shadow: 0 1px 2px #000; }
+.line { text-align: center; font-size: calc(20px * var(--tz, 1)); line-height: 26px; color: #fff3d6; font-weight: 700; pointer-events: none; text-shadow: 0 1px 2px #000; }
 
 /* windows */
 .win-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
