@@ -52,13 +52,19 @@ var WHT = (function () {
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
     var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
-    var im = stem && art(stem); if (im) pic.appendChild(im); else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
+    var im = stem && art(stem), emo = ty === 'animal' && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); pic.appendChild(el('span', 'wht-cemo', emo)); } else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
     var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
       var ks = [].concat(c.cont || [], c.cat || []).filter(function (k, i, a) { return a.indexOf(k) === i && WHART.icon(k); }).slice(0, 3);
       if (ks.length) { var ci = el('span', 'wht-cicons'); ks.forEach(function (k) { var im2 = el('img', 'wht-cic'); im2.src = WHART.icon(k); im2.alt = (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; ci.appendChild(im2); }); e.appendChild(ci); }
     }
+    // what a choice costs and gives, on the face (review 10 Dec: a decision should not need a detail sheet per card)
+    var fv = el('span', 'wht-cfv');
+    if (ty === 'animal' && c.cost != null) { var co = el('b', 'wht-ccost', String(c.cost)); co.setAttribute('aria-label', 'costs ' + c.cost); fv.appendChild(co); }
+    if (ty === 'sponsor' && c.lvl != null) { var lv = el('b', 'wht-clvl', String(c.lvl)); lv.setAttribute('aria-label', 'needs Sponsors strength ' + c.lvl); fv.appendChild(lv); }
+    if (ty === 'animal' && c.ap) { var ap = el('b', 'wht-cap', '+' + c.ap); ap.setAttribute('aria-label', 'appeal plus ' + c.ap); fv.appendChild(ap); }
+    if (fv.childNodes.length) e.appendChild(fv);
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');
     if (o.sel) e.classList.add('wht-sel');
@@ -769,7 +775,7 @@ var WHT = (function () {
       var cl = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
       var sx = cl(gate.x, Math.max(cb0.l, hb.left) + T.width / 2, Math.min(cb0.r, hb.right) - T.width / 2), sy = cl(gate.y, Math.max(cb0.t, hb.top) + T.height / 2, Math.min(cb0.b, hb.bottom) - T.height / 2);
       var tx = T.left + T.width / 2, ty = T.top + T.height / 2, my = ty + (sy - ty) * 0.4;
-      var w = el('div', 'wht-walker'), u = window.WHART && WHART.card(id); if (u) w.style.backgroundImage = 'url("' + u + '")';
+      var w = el('div', 'wht-walker'), u = window.WHART && WHART.card(id); if (u) w.style.backgroundImage = 'url("' + u + '")'; else if (window.WHART && WHART.emoji(id)) { w.textContent = WHART.emoji(id); w.style.fontSize = Math.round(T.height * 0.58) + 'px'; }
       w.style.width = T.width + 'px'; w.style.height = T.height + 'px'; w.style.left = (-T.width / 2) + 'px'; w.style.top = (-T.height / 2) + 'px'; w.setAttribute('data-walk', id);
       root.appendChild(w); sfx('step'); walkEnd = Math.max(walkEnd, Date.now() + 800 * slow);
       var tr = function (x, y, s) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (s || 1) + ')'; };
