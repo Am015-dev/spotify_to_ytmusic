@@ -4,7 +4,7 @@
   var ED = window.ED, BOT = window.EDBOT, D = document;
   var U = window.EDUI = { G: null, sel: [], flip: {}, pend: null, busy: false, speed: 1, sound: true, players: 4, anim: true };
   var NAMES = ['You', 'Wren', 'Tamsin', 'Ilse'];
-  var COL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#c99316', purple: '#7a4aa3' };
+  var COL = { red: '#b8372b', blue: '#2b65a8', green: '#2c8048', yellow: '#946700', purple: '#7a4aa3' };
   // owner art slots (ASSET-SLOTS.md): add a file name here to use it instead of the drawn emblem, e.g. ash: 'media/eternal-ash.webp'
   var ART = {};
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -84,6 +84,7 @@
     tb.style.width = bw + 'px'; tb.style.height = bh + 'px';
     tb.style.transform = 'translate(' + ox * scale + 'px,' + oy * scale + 'px) scale(' + scale + ')';
     tb.className = port ? 'port' : 'land';
+    tb.style.setProperty('--tz', port ? 1 : Math.max(1, 13.5 / (18 * scale)).toFixed(2));  // landscape phones: keep text >= 13px on screen
     ['b-menu', 'b-rules', 'b-bulb'].forEach(function (id, i) { var e = D.getElementById(id); if (e) { e.style.left = L.btn[i][0] + 'px'; e.style.top = L.btn[i][1] + 'px'; } });
     bd.style.width = bw + 'px'; bd.style.height = bh + 'px';
   }
