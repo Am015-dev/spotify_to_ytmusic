@@ -91,6 +91,28 @@
     if (P && row.rule === 'down' && !(card.n < P.n)) return false;
     return true;
   }
+  // why fieldOk said no (for the table to show): {code, w|i|n} or null when the placement is legal
+  function fieldWhy(G, card, r, flip) {
+    var row = G.rows[r]; if (!row) return null;
+    if (row.closed) return { code: 'closed' };
+    if (card.k === 'ab') return { code: 'ab' };
+    for (var wi = 0; wi < G.woke.length; wi++) if (!G.woke[wi].gem && cursedBy(G.woke[wi], card)) return { code: 'curse', w: wi };
+    if (card.k === 'p') return null;
+    var n = row.cards.length, L = row.cards[n - 1];
+    if (L && !isPrism(L.card)) {
+      var lc = cardCols(L.card, L.flip), mc = cardCols(card, flip);
+      if (lc[lc.length - 1] === mc[0]) return { code: 'edge', i: n - 1 };
+      if (L.card.n === card.n) return { code: 'same', i: n - 1 };
+    }
+    for (var i = n - 1; i >= 0; i--) if (!isPrism(row.cards[i].card)) {
+      var P = row.cards[i].card;
+      if (row.rule === 'up' && !(card.n > P.n)) return { code: 'up', i: i, n: P.n };
+      if (row.rule === 'down' && !(card.n < P.n)) return { code: 'down', i: i, n: P.n };
+      break;
+    }
+    return null;
+  }
+  function cursedBy(w, card) { var cu = ETERNALS[w.id].curse; if (cu.prism) return card.k === 'p'; if (card.k !== 'n') return false; return (cu.n && cu.n.indexOf(card.n) >= 0) || (cu.c && card.c.some(function (c) { return cu.c.indexOf(c) >= 0; })); }
   // R31: can these cards make this recipe?
   function recipeOk(rec, cards) {
     var R = RECIPES[rec]; if (!R || cards.length !== R.n) return false;
@@ -248,7 +270,7 @@
     return bad;
   }
   var API = { COLS: COLS, ETERNALS: ETERNALS, ROWS: ROWS, RECIPES: RECIPES, STARS: STARS, newGame: newGame, legalMoves: legalMoves, isLegal: isLegal, play: play,
-    fieldOk: fieldOk, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
+    fieldOk: fieldOk, fieldWhy: fieldWhy, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
     setWidth: function (w) { W = w; }, checkInvariants: checkInvariants, clone: clone, rng: rng, eternalDeck: eternalDeck, isPrism: isPrism, cardCols: cardCols };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ED = API;
 })(this);
