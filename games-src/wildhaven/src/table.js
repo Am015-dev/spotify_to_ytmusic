@@ -377,7 +377,7 @@ var WHT = (function () {
       h.appendChild(c);
     });
     h.classList.toggle('wht-many', n >= 7 && narrow());   // a long phone hand (the opening 8) uses narrower cards, so every strip shows its name
-    var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - (narrow() ? 12 : 44);   // phone: the hand pile lives in the bottom row now, the fan gets the full width
+    var cw = (h.firstElementChild && h.firstElementChild.offsetWidth) || parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - (narrow() ? 12 : 44);   // phone: the hand pile lives in the bottom row now, the fan gets the full width
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
     h.classList.toggle('wht-fanned', !narrow() && ov < -cw * 0.08);   // names of covered cards would show cut: hide them (picture strip only)
@@ -916,9 +916,11 @@ var WHT = (function () {
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
     if (big.parentNode !== R.center) R.center.appendChild(big);
     if (small.parentNode !== R.left) R.left.appendChild(small);
+    if (ph || innerHeight < 520) { if (R.hand.parentNode !== R.dock) R.dock.insertBefore(R.hand, R.tray); }
     if (ph) { if (R.acts.parentNode !== R.dock) R.dock.insertBefore(R.acts, R.dock.firstChild); if (R.mat.parentNode !== root) root.insertBefore(R.mat, R.right); }
     else { var sl = innerHeight < 520;   // a phone on its side: the action cards stand in the right column, the zoo map takes the height
-      if (sl) { if (R.acts.parentNode !== R.right || R.right.firstChild !== R.acts) R.right.insertBefore(R.acts, R.right.firstChild); } else if (R.acts.parentNode !== R.boardwrap) R.boardwrap.appendChild(R.acts);
+      if (R.acts.parentNode !== R.right || R.right.firstChild !== R.acts) R.right.insertBefore(R.acts, R.right.firstChild);   // PC: the action cards stand in the right column, the zoo map takes the middle
+      if (!sl && R.hand.parentNode !== R.center) R.center.appendChild(R.hand);   // PC: the hand is a tray of readable cards under the board, centred
       if (R.mat.parentNode !== R.left) R.left.insertBefore(R.mat, R.left.firstChild); }
     // (the mat moves first: phone -> PC put the scenario card 'after the mat' while the mat was still outside the left column, which threw and left the PC table half laid out)
     if (ph) { if (R.scn.parentNode !== R.ledge) R.ledge.appendChild(R.scn); } else if (R.scn.parentNode !== R.left) R.left.insertBefore(R.scn, R.mat.nextSibling);
