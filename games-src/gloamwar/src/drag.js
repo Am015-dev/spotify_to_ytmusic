@@ -143,6 +143,7 @@
     tray.querySelectorAll('.t2hd').forEach(function (d) {
       d.addEventListener('pointerdown', function (ev) { DR.start(ev, d, { hunt: 1, html: d.outerHTML }); });
       d.onclick = function (e) { if (d._t && Date.now() - d._t < 450) return; e.stopPropagation(); T2.huntAdd(1); };
+      d.addEventListener('pointerdown', function (ev) { d._pd = [ev.clientX, ev.clientY]; }); d.addEventListener('pointerup', function (ev) { var p = d._pd; d._pd = null; if (p && Math.abs(ev.clientX - p[0]) + Math.abs(ev.clientY - p[1]) < 10 && !(d._t && Date.now() - d._t < 450)) { d._t = Date.now(); T2.huntAdd(1); } });   // a touch tap: the drag start can swallow the click
     });
     var wb = document.getElementById('t2wbox'); if (wb && T2.huntNow()) wb.onclick = function (e) { e.stopPropagation(); T2.huntAdd(T2.huntN() > T2.huntRange()[0] ? -1 : 1); };   /* tap the box: one die back out (an empty box takes one in) */
   };
