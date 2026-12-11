@@ -6,6 +6,7 @@
   var q = function (s, r) { return (r || document).querySelector(s); };
   var PH = function () { return matchMedia('(max-width:700px)').matches; };
   var BAR = function () { return q('.gx-bar'); };
+  var LSP = function () { return matchMedia('(orientation:landscape) and (max-height:500px) and (hover:none)').matches; };   // a phone held sideways (the hand sits in a side column)
   // goal chip into the top bar (all sizes); initiative order too on wide screens
   function toBar() {
     var bar = BAR(), sp = q('.gx-bar .gx-sp'); if (!bar || !sp) return;
@@ -28,7 +29,7 @@
   fitCam = function (force) {
     if (!G || (!CAM.fit && !force)) return;
     var r = roomBox(); if (!r) return;
-    var top = topRes() + 4, bot = dockOver() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
+    var top = topRes() + 4, bot = underDock() + M(), aw = BW - 2 * M(), ah = BH - top - bot;
     var fitZ = Math.min(BW >= 800 ? 96 : 72, aw / r.w, ah / r.h), minZ = BW < 700 ? 22 : 12;   // phones: figures never shrink below a readable size
     CAM.z = Math.max(minZ, fitZ);
     CAM.x = (r.x0 + r.x1) / 2;
@@ -39,7 +40,33 @@
       var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }); if (hs.length) { var cx = 0, cy = 0; hs.forEach(function (f) { var w = hexWorld(f.pos); cx += w.x; cy += w.y; }); CAM.x = cx / hs.length; CAM.y += cy / hs.length - (r.y0 + r.y1) / 2; }
       if (typeof clampCam === 'function') clampCam();
     }
+    frameFigs(top, bot);
   };
+  // every live figure (heroes and foes, with their badges and HP bars) sits in the free board, never under the hand, the top row or a screen edge:
+  // pan only as far as needed, zoom out only when they cannot fit
+  function underDock() {   // board px hidden under the hand panel, however it is laid out (overlay on PC, a prompt or played card that grows over the board on phones)
+    var d = $('dock'), b = $('board'); if (!d || !b || !d.offsetParent) return dockOver(); var dr = d.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (dr.left >= br.right - 1 || dr.right <= br.left + 1) return dockOver(); return Math.max(dockOver(), Math.min(BH, br.bottom - dr.top));
+  }
+  function figKeys() { return G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); }
+  function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
+  function frameFigs(top, bot) {
+    var ks = figKeys(); if (!ks.length) return;
+    var m = M(), lo = top, hi = BH - bot, aw = BW - 2 * m, ah = hi - lo; if (ah < 40) return;
+    var b = figScreenBox(ks), z = Math.min(CAM.z, CAM.z * aw / (b.r - b.l), CAM.z * ah / (b.b - b.t));
+    if (z < CAM.z - 0.5) { CAM.z = Math.max(14, z); b = figScreenBox(ks); }
+    var dx = b.r - b.l > aw ? (b.l + b.r) / 2 - BW / 2 : b.l < m ? b.l - m : b.r > BW - m ? b.r - (BW - m) : 0;
+    var dy = b.b - b.t > ah ? (b.t + b.b) / 2 - (lo + hi) / 2 : b.t < lo ? b.t - lo : b.b > hi ? b.b - hi : 0;
+    CAM.x += dx / CAM.z; CAM.y += dy / CAM.z;
+  }
+  function figsOff() { if (!G || G.done || !BH) return false; var ks = figKeys(); if (!ks.length) return false; var b = figScreenBox(ks), top = topRes() + 2, hi = BH - underDock() - 2; return b.l < 0 || b.r > BW || b.t < top || b.b > hi; }
+  var userAt = 0, pd = null, bd0 = $('board');   // a real pan, pinch or zoom (not a tap to speed turns up): leave the player's view alone for a while
+  if (bd0) { bd0.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
+    bd0.addEventListener('pointermove', function (e) { if (pd && Math.abs(e.clientX - pd.x) + Math.abs(e.clientY - pd.y) > 10) userAt = Date.now(); }, { passive: true, capture: true });
+    addEventListener('pointerup', function () { pd = null; }, { passive: true });
+    bd0.addEventListener('wheel', function () { userAt = Date.now(); }, { passive: true, capture: true });
+    ['zin', 'zout'].forEach(function (id) { var z = $(id); if (z) z.addEventListener('click', function () { userAt = Date.now(); }); }); }
+  function keepFigs() { if (Date.now() - userAt > 5000 && figsOff()) { CAM.fit = true; fitCam(true); draw(); } }   // the hand grew, a new room, the coach panned: bring every figure back on screen
   // phone: size the dock so the board is just tall enough for the room at full width
   var sizing = false;
   function sizeDock() {
@@ -67,7 +94,7 @@
   function fitHand() {
     var fan = q('#tray.hand3 .fan'); if (!fan) return;
     var n = fan.querySelectorAll('.cd').length || 1, gap = 6;
-    if (PH()) {   // phone: every card whole on screen in 2 rows (compact faces; long-press for every word), no sideways scroll
+    if (PH() || LSP()) {   // phone (either way up): every card whole on screen in 2 rows (compact faces; long-press for every word), no sideways scroll
       fan.style.removeProperty('--fw'); fan.classList.add('grid'); fan.style.setProperty('--cols', Math.max(4, Math.ceil(n / 2))); fan.scrollLeft = 0;
       swipeHint(fan); return;
     }
@@ -119,15 +146,17 @@
   }
   setInterval(zoomAside, 300);
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
-  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !PH()) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the board's middle: never on the hand, Go or the zoom buttons
+  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
     _rd(); toBar(); goInPlan(); fitHand();
     $('dock').classList.toggle('sel', !!q('#tray.hand3'));
     sizeDock();
   };
   addEventListener('resize', function () { toBar(); fitHand(); setTimeout(sizeDock, 60); });
-  var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); };
-  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } }, 700);
+  var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); keepFigs(); };
+  var _rf2 = refresh; refresh = function () { _rf2(); keepFigs(); };
+  if (window.ResizeObserver && $('board')) { var rzq = 0; new ResizeObserver(function () { if (rzq) return; rzq = requestAnimationFrame(function () { rzq = 0; var b = $('board'); if (G && b && (Math.abs(b.clientHeight - BH) > 2 || Math.abs(b.clientWidth - BW) > 2)) resize(); }); }).observe($('board')); }   // the hand grew or shrank (a played card shown, a slim bar): the board re-measures at once, so the room never sits under the hand
+  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } if (G && !G.done) keepFigs(); }, 700);
   // the dock is sized when the tray's content changes (cards can arrive after renderDock's own sizing; a slim dock must never hold cards)
   var sdq = 0; if (window.MutationObserver && $('tray')) new MutationObserver(function () { if (sdq) return; sdq = requestAnimationFrame(function () { sdq = 0; if (G && UI.mode === 'play') { fitHand(); sizeDock(); } }); }).observe($('tray'), { childList: true });
   // story banner never sits over an open window

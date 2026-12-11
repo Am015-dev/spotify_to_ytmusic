@@ -3,7 +3,7 @@
 // Modifier decks (deck/discard, last drawn, what is left), Element board (strong/waning/inert + which cards in hand make or use each),
 // Items. Presentation only: reads G / CAMP / D.
 (function () {
-  var TABS = [['sc', 'Scenario'], ['heroes', 'Heroes'], ['decks', 'Decks'], ['els', 'Elements'], ['items', 'Items']];
+  var TABS = [['sc', 'Scenario'], ['mons', 'Monsters'], ['heroes', 'Heroes'], ['decks', 'Decks'], ['els', 'Elements'], ['items', 'Items']];
   var ST = { 2: 'strong', 1: 'waning', 0: 'inert' };
   function por(tile) { var k = (tile || '').replace('dk:', ''); return window.WD_DK && WD_DK[k] ? '<img class="tpor" alt="" src="' + WD_DK[k] + '">' : ''; }
   function bar(v, max, col) { return '<span class="tbar"><span style="width:' + Math.round(100 * Math.max(0, Math.min(1, max ? v / max : 0))) + '%;background:' + col + '"></span></span>'; }
@@ -65,7 +65,7 @@
   }
   function bodyHTML() {
     if (!G) return '<p>Start a scenario to see the table.</p>';
-    var t = UI.ttab || 'sc', f = { sc: scHTML, heroes: heroesHTML, decks: decksHTML, els: elsHTML, items: itemsHTML }[t];
+    var t = UI.ttab || 'sc', f = { sc: scHTML, mons: function () { return window.monHTML ? monHTML() : ''; }, heroes: heroesHTML, decks: decksHTML, els: elsHTML, items: itemsHTML }[t];
     return '<div class="ttabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" role="tab" class="ttab' + (x[0] === t ? ' on' : '') + '" aria-selected="' + (x[0] === t) + '"' + (x[0] === t ? ' disabled' : '') + ' data-tt="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="tbody">' + f() + '</div>';
   }
   function paint() { var d = $('tabled'); if (d) d.querySelector('.gx-drawer-body').innerHTML = bodyHTML(); }

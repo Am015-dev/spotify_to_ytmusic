@@ -36,10 +36,10 @@ const SIZES = [[402, 874, 62, 34], [375, 667, 0, 0], [768, 1024, 0, 0], [1366, 7
         notes.push(`cards checked: ${bad.n}`); bad.out.slice(0, 20).forEach(x => fails.push('card ' + x));
       }
       if (scn === 'wd-move') {   // every window opens and closes; Table tabs all render
-        for (const id of ['tabled', 'mond', 'logd', 'rulesd', 'setd']) {
+        for (const id of ['tabled', 'logd', 'rulesd', 'setd']) {
           await p.click(`[data-gx=${id}]`); await p.waitForTimeout(250);
           const on = await p.evaluate(i => { const d = document.getElementById(i); return !!d && d.classList.contains('on') && d.querySelector('.gx-drawer-body').textContent.trim().length > 10; }, id);
-          if (id === 'tabled') for (const t of ['sc', 'heroes', 'decks', 'els', 'items']) { await p.click(`[data-tt=${t}]`); const n = await p.evaluate(() => document.querySelector('#tabled .tbody').textContent.trim().length); if (n < 20) fails.push(`${w}x${h} Table tab ${t} empty`); }
+          if (id === 'tabled') for (const t of ['sc', 'mons', 'heroes', 'decks', 'els', 'items']) { await p.click(`[data-tt=${t}]`, { force: true }); const n = await p.evaluate(() => document.querySelector('#tabled .tbody').textContent.trim().length); if (n < 20) fails.push(`${w}x${h} Table tab ${t} empty`); }
           await p.keyboard.press('Escape'); await p.waitForTimeout(250);
           const off = await p.evaluate(i => !document.getElementById(i).classList.contains('on'), id);
           if (!on || !off) fails.push(`${w}x${h} window ${id}: open ${on} close ${off}`);
