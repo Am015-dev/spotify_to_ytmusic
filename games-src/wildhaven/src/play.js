@@ -741,7 +741,7 @@ var WHP = (function () {
   // ------------------------------------------------------------------ title, games, save
   function save() { if (opts.noSave || !G) return; try { localStorage.setItem('wh-save', WH.serialize(G)); } catch (e) { } }
   function hasSave() { try { return !!localStorage.getItem('wh-save'); } catch (e) { return false; } }
-  var quick = { n: 1, lvl: 'normal', len: 18 };
+  var quick = { n: 1, lvl: 'normal', len: 0 };   // real rules by default: the game ends when the tracks meet (REAL-GAME-DIFF.md); 18 rounds is a labelled variant
   var SOLO = 'Solo: no rivals. 6 rounds of 7, 6, 5, 4, 3 and 2 turns with a break after each of the first five. You start with some appeal (less on Hard). You win with a score of 0 or more.';
   /* start screen: full-bleed scene (bg-title / bg-title-tall slots, the zoo map until they exist), big title, ONE lit Play
      (Continue when a save exists), three large tiles (Journey, Quick game, Lessons), settings in a window */
@@ -790,7 +790,7 @@ var WHP = (function () {
     var sl = el('p', 'wh-solo', SOLO); sl.hidden = quick.n !== 0;
     w.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; sl.hidden = v !== 0; }));
     w.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    w.appendChild(seg('Length', [[18, 'Short: 18 rounds'], [0, 'Full: until the tracks meet']], quick.len, function (v) { quick.len = v; }));
+    w.appendChild(seg('Length', [[0, 'Full game: until the tracks meet'], [18, 'Short variant: 18 rounds']], quick.len, function (v) { quick.len = v; }));
     w.appendChild(sl);
     var qb = el('button', 'wh-primary', 'Start quick game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); newGame({ rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0 }); };
