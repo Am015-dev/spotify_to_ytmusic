@@ -113,7 +113,7 @@ function coachNow(me){const s=sideToAct();const p=P(me);const r={};if(s!==me)ret
         else{r.rec={act:'opt',opt:'no'};r.why=ahead>=3?`Refuse: you’d win, but ${esc(f.nm)} is ${ahead} levels ahead. They would gain ${g} more.`:`Refuse: you’d win, but there’s no pay. ${esc(f.nm)} gains ${g} level${plural(g)}.`}}}
     else if(q.kind==='ward')r.why=m&&m.opt==='yes'?'Cancel it: this curse would really hurt.':'Let it happen: it’s mild. Keep your ring for something worse.';
     else if(q.kind==='rescue'){const c=mdef(runMon(cb.runs[q.run]));const ops=c.bad||[];const heavy=ops.some(o=>['death','orcs','dread','race','cls','clsOr','clsOr1','swap','hippo','troll','pixie','lowest','gold','handOr','slugs'].includes(o[0])||(o[0]==='lvl'&&(o[1]==='all'||o[1]>=2))||(o[0]==='item'&&o[2]==='all'));const use=vm0(me).filter(x=>x.act==='use').sort((a,b)=>cardValue(p,a.card)-cardValue(p,b.card));
-      if(heavy&&use.length){r.rec=use[0];r.why=`Use ${esc(cname(use[0].card))}: losing the card beats the Bad Stuff.`}else{r.rec={act:'opt',opt:'no'};r.why=`Take it: this Bad Stuff is mild. Keep your escape card.`}}
+      if(heavy&&use.length){r.rec=use[0];r.why=`Use ${esc(cname(use[0].card))}: losing the card beats the Mishap.`}else{r.rec={act:'opt',opt:'no'};r.why=`Take it: this Mishap is mild. Keep your escape card.`}}
     else if(q.kind==='pick'&&m){const v=q.opts[m.opt];r.why=typeof v==='number'?`Pick ${esc(cname(v))}.`:''}
     return r}
   const ph=G.phase;
@@ -148,7 +148,7 @@ function scanLog(){if(!G)return;if(UI.gid!==G.gid){UI.gid=G.gid;UI.ln=G.ln||0;UI
       if(k){const B=BARKS[P(l.s).nm]||BARKS.Pip;const line=pickLine(B[k],l.n);UI.bark[l.s]={t:line,until:now+8000};UI.barkLog.unshift({s:l.s,t:line,n:l.n});UI.barkLog.length=Math.min(UI.barkLog.length,6)}}
     if(human){const e=nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp(`curses ${e}:|from ${e}'s hand|from ${e}\\.|^${e} loses|^💀 ${e} dies|^${e} discards \\d|backstabs ${e}|: ${e} now has to fight|steals a level from ${e}|^${e} drops to|^${e} is hit by a curse|^${e} is now|^${e} can no longer`);
       if(re.test(t)&&!/charity|charms|a bribe|thrown for the hound|snack|to make room|takes off/.test(t))hits.push(youify(t,nm));
-      if(l.s===me&&/^Bad Stuff from /.test(t))hits.push(t)}}
+      if(l.s===me&&/^Mishap from /.test(t))hits.push(t)}}
   if(hits.length){UI.toast={t:hits.slice(0,4).join(" "),until:now+15000};if(ANIM&&AIDELAY>0)UI.hold=now+1800}}
 function toastHTML(){const t=UI.toast;if(!t||t.until<Date.now())return '';const fresh=UI.toastSeen!==t;UI.toastSeen=t;return `<div class="toast${fresh?' fresh':''}" role="alert"><b>💥 Ouch!</b> ${esc(t.t)}</div>`}
 function barkOf(i){const b=UI.bark&&UI.bark[i];return b&&b.until>Date.now()?b.t:''}
@@ -163,7 +163,7 @@ function outcomeHead(o){const you=isMe(o.who);const f=P(o.who);const lost=(o.los
   if(o.won)return {cls:'win',h:you?'🎉 Victory!':`⚔ ${esc(f.nm)} wins the fight`,sub:`+${o.lv} level${plural(o.lv)} · ${o.tr} treasure${plural(o.tr)}${o.help>=0?` (${esc(P(o.help).nm)} helped)`:''}`};
   if(o.dead&&o.dead.includes(o.who))return {cls:'bad',h:'💀 Killed!',sub:`${you?'You lose':esc(f.nm)+' loses'} all items and cards`};
   const mine=o.runs.filter(r=>r.w===o.who);if(mine.length){const caught=mine.some(r=>!r.ok);const d=lost&&lost.d<0?`−${-lost.d} level${plural(-lost.d)}`:'';
-    return caught?{cls:'bad',h:'💥 Caught: Bad Stuff!',sub:d||'the Bad Stuff hits'}:{cls:'run',h:'🏃 Ran away',sub:d?d+' just for fleeing':'no harm done'}}
+    return caught?{cls:'bad',h:'💥 Caught: Mishap!',sub:d||'the mishap hits'}:{cls:'run',h:'🏃 Ran away',sub:d?d+' just for fleeing':'no harm done'}}
   return {cls:'run',h:'The fight is over',sub:'the monsters left: no treasure'}}
 // ---- end of game recap ----
 function recapHTML(){const W=G.winner?P(+G.winner.slice(1)-1):null;const me=viewSeat();const human=me>=0&&P(me).human&&G.mode==='F';const L=[];
@@ -190,7 +190,7 @@ function sinceDiff(me,sn){const p=P(me),nm=p.nm,out=[];const lines=G.log.filter(
   const yo=t=>youify(t,nm);const skip=/^— |kicks open the door and finds|kicks the door and finds|goes looking for trouble|won't chase|agrees to help|refuses to help|asks /;
   const why=(test,max)=>lines.filter(l=>!skip.test(l.t)&&test(l.t)).slice(-max).map(l=>yo(l.t));
   G.pl.forEach(x=>{const a=sn.lv[x.i],b=x.lvl;if(a==null||a===b)return;const who=x.i===me?'You':esc(x.nm);const n=x.nm;
-    const r=why(t=>t.includes(n)&&/defeats|level|dies|sells|steals|curse|Bad Stuff/.test(t),1);
+    const r=why(t=>t.includes(n)&&/defeats|level|dies|sells|steals|curse|Mishap/.test(t),1);
     out.push(`<b>${who}: level ${a} → ${b}</b>${r.length?` <span class="muted">(${r.map(esc).join(' ')})</span>`:''}`)});
   const lost=sn.eq.filter(id=>!p.eq.some(e=>e.id===id));
   if(lost.length){const r=why(t=>lost.some(id=>t.includes(cname(id)))||/^💀/.test(t)&&t.includes(nm),2);out.push(`<b>You lost ${lost.map(id=>esc(cname(id))).join(', ')}</b>${r.length?` <span class="muted">(${r.map(esc).join(' ')})</span>`:''}`)}

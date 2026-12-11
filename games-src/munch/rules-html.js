@@ -17,7 +17,7 @@ const RULES_HTML=`
 <li>Anyone can join in: <b style="white-space:nowrap">one-shot</b> items (potions and so on) add to either side, and <b style="white-space:nowrap">monster boosts</b> make a monster tougher or weaker. <b style="white-space:nowrap">Wandering monsters</b> add another monster to the fight.</li>
 <li>You may <b>ask one player for help</b> and promise them some of the treasure. Their strength adds to yours. You gain the levels; they get what you promised.</li>
 <li><b>Winning:</b> gain a level per monster (some big monsters give 2) and draw the treasures shown.</li>
-<li><b>Running away:</b> roll a die for each monster. On 5 or 6 you get away. Otherwise that monster's <b>Bad Stuff</b> happens to you. A helper has to run too.</li>
+<li><b>Running away:</b> roll a die for each monster. On 5 or 6 you get away. Otherwise that monster's <b>Mishap</b> happens to you. A helper has to run too.</li>
 <li><b>Death:</b> you keep your level, race and class, but lose everything else. Starting with the highest level, the other players each take one card from your body. On your next turn you come back with 4 new cards from each deck.</li>
 </ul>
 <h3>Items</h3>

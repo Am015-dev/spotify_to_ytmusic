@@ -12,7 +12,7 @@ Shots in /tmp/claude-0/-home-user-spotify-to-ytmusic/61aa2836-4f6e-5746-8b8d-f8a
 | 7 | 015-195_572.png | Kicked door: Family Tree Hex curse, lost Dwarf. Offered "Fight Sock Slurper from hand" | fight from hand | 3 | Why can I fight from hand? | 3 |
 | 8 | 017-195_653.png | A computer added Barfabunny to my fight: 3 vs 7 | play Tiny -5 on it | 4 | Fight panel is tiny, "strength 1/6" labels under monsters ambiguous | 4 |
 | 9 | 020-195_572.png | Computer played Genius +5 on Sock Slurper, I lose, 11% run | run | 4 | Loss felt unfair but readable | 3 |
-| 10 | 021-195_572.png | Caught: lost a level, hand discarded (Bad Stuff x2) | end turn | 4 | Banner covers board | 2 |
+| 10 | 021-195_572.png | Caught: lost a level, hand discarded (Mishap x2) | end turn | 4 | Banner covers board | 2 |
 | 11 | 028-wait.png | Morwen fighting 9 vs 8, I hold Furious +5 | boosted Morwen's monster (spite) | 4 | Hint says "Morwen is ahead of you: boost monster" - good hint | 4 |
 | 12 | 041-wait.png | Grub fighting, tie 4 vs 4 "Grub wins" | let it be | 3 | Ties go to hero, not said | 3 |
 | 13 | 050.png | Kicked Rotten Luck curse, lost level -> Lv1 | end turn | 4 | none | 2 |

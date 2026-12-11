@@ -17,7 +17,7 @@ Run the tests: `python3 build.py`, then with jsdom on NODE_PATH: `node logic-tes
 | Helping: one helper, adds level + items, bargains for treasure, may refuse; Elf helper levels up | yes | R 53-63, 126 |
 | Level up: 1 per monster killed (2 for big ones); go-up-a-level cards; Level Heist | yes | R 29-32, 42, 113-117, 124-125 |
 | Running away: 5+ on a die; Elf +1; item and monster modifiers; one roll per monster; won't-pursue levels | yes | R 64-78, 188 |
-| Bad Stuff and death: keep level, race, class; others loot the body highest level first; new hero next turn | yes | R 66-69, 79-85 |
+| Mishap and death: keep level, race, class; others loot the body highest level first; new hero next turn | yes | R 66-69, 79-85 |
 | Curses: when kicked or played from hand by anyone; every base curse effect; ward and blocking cards | yes | R 9, 128-152 |
 | Selling: 1,000 gold per level, no change, never to level 10, not in a fight, own turn; Halfling double price once per turn | yes | R 99-110 |
 | Items: slots (1 head, 1 armor, 1 foot, 2 hands), one Big (Dwarf any, Porter +1), race/class/sex limits, Loophole | yes | R 86-98, 112 |

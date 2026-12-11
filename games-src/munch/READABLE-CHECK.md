@@ -3,7 +3,7 @@
 Code: `rd.css` (loaded last) + the rd* functions in `tbl.js` (tbFan/tbFit/rdHand/rdStage/rdGrow/rdLift/rdBtns; `rd.js` folded in so guard.py passes) + one line in `bf.js` bfMark; presentation only, rules/AI untouched). Test: `readable-test.js` (12 states x phone 402x874 / PC 1366x768, plus 375x667, 430x932, 1920x1080 layout). Scenarios `dk-rd-*` in `scn.js`.
 
 ## Done
-- Centre stage card: PC 248 px (330 px on 1920), name 21 px, badge 32 px, full effect + Bad Stuff text 17 px; phone 214-236 px, name 18, text 14. Door, fights, curse, found card, beaten monster, run all big. Card grows into free table height (`rdGrow`), shrinks only its picture when the table is short.
+- Centre stage card: PC 248 px (330 px on 1920), name 21 px, badge 32 px, full effect + Mishap text 17 px; phone 214-236 px, name 18, text 14. Door, fights, curse, found card, beaten monster, run all big. Card grows into free table height (`rdGrow`), shrinks only its picture when the table is short.
 - Decks: stacks with 16/14 px counts; face-up discard 132 px PC / 80 px phone, name readable, tap = zoom.
 - Hand: whole cards, PC one row 120-132 px (name 16), phone two rows 82-110 px (name 12.5), never sideways scroll; picked card grows to >=200/160 px and keeps off the stage.
 - PC rivals (up to 3) in the top bar; phone Run/Help in the bottom bar; PC questions one row; zoom 250 px on a plate; low-contrast plates.

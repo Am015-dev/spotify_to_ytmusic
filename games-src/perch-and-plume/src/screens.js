@@ -175,6 +175,9 @@ function bootDrawers() {
         var b2 = document.createElement('button'); b2.className = 'btn'; b2.type = 'button'; b2.textContent = 'New quick game'; b2.onclick = function () { GX.close(); showConfig(); };
         var b3 = document.createElement('button'); b3.className = 'btn'; b3.type = 'button'; b3.textContent = 'Story map'; b3.onclick = function () { GX.close(); openStory(); };
         var b4 = document.createElement('button'); b4.className = 'btn'; b4.type = 'button'; b4.textContent = 'Restart'; b4.onclick = function () { GX.close(); restartGame(); };
+        var b5 = document.createElement('button'); b5.className = 'btn'; b5.type = 'button'; b5.textContent = 'Goals and bonus card'; b5.onclick = function () { GX.show('goalsd'); };
+        var b6 = document.createElement('button'); b6.className = 'btn'; b6.type = 'button'; b6.textContent = 'Screen map'; b6.onclick = function () { GX.close(); $('#mapbtn').click(); };
+        S.appendChild(GX.row('Look', [b5, b6]));
         S.appendChild(GX.row('This game', [b4, b1, b2, b3]));
         if (UI.skipKinds == null) loadAsk();
         S.appendChild(GX.row('Ask me about optional powers', GX.onoff(UI.askOpt, function (v) { setAsk(v); if (v) { UI.skipKinds = {}; try { localStorage.removeItem('pp-skipk'); } catch (e) { } } }), 'Off: tuck, spend-an-egg and pay-for-extra steps are skipped for you. On also clears every "Always skip".')); },
