@@ -360,5 +360,10 @@ html.rd.ph .bfrev .bfd3{display:none!important}
 @keyframes hlpPulse{0%,100%{box-shadow:0 0 0 3px #ffd36a,0 0 14px 4px rgba(255,200,80,.7)}50%{box-shadow:0 0 0 5px #fff1b8,0 0 26px 10px rgba(255,210,90,.95)}}
 html.rd .card.hlp-pulse{animation:hlpPulse 1s ease-in-out infinite!important;z-index:6;position:relative}
 @media (prefers-reduced-motion:reduce){html.rd .card.hlp-pulse{animation:none!important;box-shadow:0 0 0 4px #ffd36a!important}}
-html.rd.ph .gx-bar .ph-chip{white-space:normal!important;line-height:1.15!important;max-height:2.4em;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;word-break:normal;align-self:center}  /* long status ("Bartholomew’s fight: meddle?") wraps to two lines instead of being cut (review r2 #11) */
+html.rd.ph.ph-p .gx-bar .ph-chip{white-space:normal!important;line-height:1.15!important;max-height:2.4em;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;word-break:normal;align-self:center}  /* long status ("Bartholomew’s fight: meddle?") wraps to two lines instead of being cut (review r2 #11) */
 @media (min-height:700px){html.rd.ph .mine .gear{max-height:none!important;overflow-y:visible!important;align-content:flex-start!important}}  /* every worn item fully visible; the table gives up the room (review r2 #11) */
+html.rd:not(.ph) .mine .top .str .warn,html.rd:not(.ph) .mine .top .str .muted{white-space:nowrap}  /* the limit note never splits over two lines */
+html.rd:not(.ph) #dkCard .aw .tag{font-size:22px!important;line-height:1!important}  /* the zoomed card's level badge fits its box */
+/* phone landscape fight: the short table keeps names, levels and treasure; rules text is one tap away (card view) and the deck labels step aside */
+html.rd.ph-l .felt:has(.arena>.vs) .pile :is(.dn,.lbl){display:none!important}
+html.rd.ph-l .arena:has(>.vs) .card.stg .cx{display:none!important}
