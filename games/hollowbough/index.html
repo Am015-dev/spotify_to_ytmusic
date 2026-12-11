@@ -670,6 +670,14 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
 @media (max-width:640px){html body .gx-bar .gx-ibtn.gxst-q{font-size:0!important;padding:0;width:44px;min-width:44px;overflow:hidden;position:relative}
  html body .gx-bar .gx-ibtn.gxst-q::before{content:'';position:absolute;inset:10px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat}}
 @media (max-width:640px){html body .gxst-q.gxst-qfix{display:none!important}}   /* phone: Lessons lives in the bar (qParent + recheck bring it home); the floating fallback pill would cover the prompt or an open window */
+/* round3: title screen + top bar (max 4 icons; Rules lives in Menu > Read) */
+#start .sbtn.big{align-items:center;justify-content:center;text-align:center}
+#start .sbtn.big b{font-size:20px}
+#start .btn.learn{background:linear-gradient(180deg,#fff8e6,#ecdcba)!important;color:#2f2418!important;border:2px solid #3b2d22!important}
+#start .seg .lbl{flex:0 0 100%}
+.gx-bar [data-gx="rulesd"]{display:none!important}
+.gx-bar .gxst-q,.gxst-q{display:none!important}
+@media (min-width:1024px){#zoom,#zoom *,.gxh-bubble,.gxh-bubble *,.gxh-rules,.gxh-rules *,.gxh-panel,.gxh-panel *,.gxc-scene,.gxc-scene *,.gxc-btn,.gxc-chap,.gxc-chap *{font-size:max(16px,1em)!important}}
 
 /* ===== W457 Play view (src/ui2.js pvRender; hooks in ui3.js / ui5.js): one focus at a time. Scoped to #bd.pv so ?board=old keeps the old board. ===== */
 #bd.pv{--pv-paper:#f8edd2;--pv-paper2:#efdcb2;--pv-ink:#3b2a1c;--pv-wood:#5a3c22;--pv-gold:#ffd25a;--pv-ok:#1f6a2b;--pv-no:#a2382a;
@@ -1965,7 +1973,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   function scrim(t) { for (var x = t; x && x !== document.body; x = x.parentElement) { var r = x.getBoundingClientRect(); if (r.width * r.height >= .6 * innerWidth * innerHeight && (x === t || getComputedStyle(x).position === 'fixed')) return true; } return false; }   // a modal / story layer on top legitimately covers what is below
   function coveredBy(e) { var b = box(e), r = b.r; if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return ''; if (getComputedStyle(e).pointerEvents === 'none') return '';
     var t = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, b.x)), Math.max(1, Math.min(innerHeight - 1, b.y)));
-    if (t && t.closest('.gx-drawer-head') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head')) return '';   // scrolled under the drawer's sticky head: clipped by the scroll, not covered
+    if (t && t.closest('.gx-drawer-head, .gx-set-nav') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head, .gx-set-nav')) return '';   // scrolled under the drawer's sticky head or the Menu's sticky section nav: clipped by the scroll, not covered
     if (!t || related(t, e) || t.closest(SKIPSEL) || scrim(t) || getComputedStyle(t).pointerEvents === 'none') return ''; return t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className && t.className.baseVal === undefined ? t.className : '').split(' ')[0]; }
   function who(e) { var c = e.className && e.className.baseVal === undefined ? String(e.className).trim().split(/\s+/).slice(0, 2).join('.') : ''; return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + c : ''); }
   function engineBad() {   // every element marked data-engine="<js expression>" must show that engine number
@@ -3819,6 +3827,7 @@ window.GXGLBQ = window.GXGLBQ || [];
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -3968,7 +3977,7 @@ window.GXGLBQ = window.GXGLBQ || [];
     var t = el('div', 'gxc-sh-t');
     t.appendChild(el('small', null, 'Act ' + c.act + ' · Chapter ' + (chapters().indexOf(c) + 1) + (c.boss ? ' · Boss' : '')));
     t.appendChild(el('h3', null, c.title));
-    t.appendChild(el('div', 'gxc-dim', (c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name));
+    t.appendChild(el('div', 'gxc-dim', c.opponent.label || ((c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name)));   // label: optional, e.g. 'Rivals: Pip and Tansy'
     top.appendChild(t); sh.appendChild(top);
     var g = el('div', 'gxc-goal'); g.appendChild(el('b', null, 'Goal')); g.appendChild(el('span', null, c.goal.text)); sh.appendChild(g);
     if (c.twist) { var tw = el('div', 'gxc-twist'); tw.appendChild(el('b', null, c.boss ? 'Boss rule' : 'Special rule')); tw.appendChild(el('span', null, ruleText(c.twist.text))); sh.appendChild(tw); }
@@ -4057,8 +4066,8 @@ window.GXGLBQ = window.GXGLBQ || [];
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -4108,7 +4117,7 @@ window.GXGLBQ = window.GXGLBQ || [];
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -4121,6 +4130,7 @@ window.GXGLBQ = window.GXGLBQ || [];
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -4153,6 +4163,39 @@ window.GXGLBQ = window.GXGLBQ || [];
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + '. ' + (def.opponent.personality || '')];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {
@@ -8947,6 +8990,7 @@ document.addEventListener('click', ev => {
     case 'guided': if (tutOffer(() => newGame('guided'))) break; newGame('guided'); break;
     case 'opt': { UI.opt = UI.opt || Object.assign({}, DEF); UI.opt[d.k] = isNaN(+d.v) ? d.v : +d.v; renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
+    case 'lessons': try { GX.close(); } catch (e) { } if (typeof GXST !== 'undefined') GXST.picker(); break;
     case 'save': save(); toast('Game saved.'); break;
     case 'loadsave': if (!loadSave()) toast('No saved game.'); break;
     case 'speed': AIDELAY = +d.v; break;
@@ -9042,6 +9086,7 @@ function kitSettings() {
       S.appendChild(GX.row('Music', h('button.gx-sb', { 'data-a': 'musicopen', type: 'button' }, 'Pick the songs\u2026'))); },
     help: S => {
       S.appendChild(GX.row('Read', [h('button.gx-sb', { 'data-a': 'rules', type: 'button' }, 'How to play'), h('button.gx-sb', { 'data-a': 'refopen', type: 'button' }, 'Cards & places')]));
+      if (typeof GXST !== 'undefined' && GXST.picker) S.appendChild(GX.row('Lessons', h('button.gx-sb', { 'data-a': 'lessons', type: 'button' }, 'Learn by playing')));
       if (typeof GXT !== 'undefined') { const tb = tutNode('gx-sb'); if (tb) { tb.querySelector('span') && tb.querySelector('span').remove(); S.appendChild(GX.row('Tutorial', tb)); } }
       if (typeof hlpInit === 'function') { hlpInit(); if (typeof GXH !== 'undefined') S.appendChild(GXH.settingsRow({ rowClass: 'gx-row', btnClass: 'gx-sb' })); }
       S.appendChild(GX.row('Hints', GX.onoff(!!UI.hints, v => { UI.hints = !!v; try { localStorage.setItem('hb_hints', v ? '1' : '0'); } catch (x) { } UI.gtop = null; UI.recKey = ''; render(); }, 'Hints'), 'Finger on the best move, previews and ratings'));
