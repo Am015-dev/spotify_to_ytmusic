@@ -135,7 +135,7 @@
     win('Progress', '<div class="li"><div><b>Level ' + M.level + '</b>. Embers ' + M.embers + ' of ' + next + ' for the next level.</div></div>' +
       '<div class="emb"><i style="width:' + Math.round(100 * (M.embers - cur) / Math.max(1, next - cur)) + '%"></i></div>' +
       (nu ? '<div class="li"><div>Next unlock at level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') +
-      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '. Acts open ' + M.actsOpen + ' of 3.</div></div>' +
+      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '.</div></div>' +
       '<div class="li"><div>Foes beaten ' + M.stats.kills + '. Elites ' + M.stats.elites + '. Bosses ' + M.stats.bosses + '. Cards played ' + M.stats.cards + '.</div></div>' +
       ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], v = M.vault[h]; return '<div class="li"><div class="relic" style="background-image:' + img(H.art) + '"></div><div><b>' + H.name + '</b>. Ascension ' + (M.asc[h] || 0) + '. Eternal cards: ' + (v.length ? v.map(function (c) { return D.CARDS[c.id].name + (c.up ? '+' : ''); }).join(', ') : 'none yet') + '</div></div>'; }).join(''));
   }
@@ -740,6 +740,7 @@
   // ---------- boot
   function boot() {
     U.M = lsGet('ed-meta') || ED.newMeta();
+    U.M.actsOpen = 3;   // older saves: every run is three acts now
     var o = lsGet('ed-opts'); if (o) { U.fast = !!o.fast; U.sound = o.sound !== false; U.music = o.music !== false; }
     document.body.innerHTML = '<div id="app"><div id="top"></div><div id="main"></div></div><div id="win"></div>';
     initCampaign();
