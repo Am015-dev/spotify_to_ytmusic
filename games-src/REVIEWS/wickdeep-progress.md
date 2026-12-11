@@ -119,3 +119,6 @@ Fixed:
 - Fixed: coach ringed a fallback hex when the helper's hex/target was off screen (exit walk went astray); off-edge lit hex now recentred; stale animations after a fast Continue (md.fam / k.indexOf errors); scenario start clears UI.busy.
 - Test tools: random taps no longer skip the Sound Wall card; sensible bot waits for a covered highlight; lessons test waits for the target to settle.
 - Result: 3 consecutive WebKit iPhone 15 runs, scenarios 1-5 win + loss, 0 stuck, 0 errors. See wickdeep-final.md.
+
+## 11 Dec: round 2 (axe + strict review 4.8/10)
+- Axe colour contrast clean; all 12 reviewer findings fixed with WebKit evidence; see wickdeep-round2-final.md.
