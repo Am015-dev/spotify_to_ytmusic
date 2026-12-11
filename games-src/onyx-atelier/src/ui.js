@@ -64,7 +64,7 @@ var UI = (function () {
   // ---------- render ----------
   function render() {
     var g = G(); if (!g) return; window.G = g;
-    strip(1); strip(0); pyr(); board(); side(); status(); layout(); winSync();
+    strip(1); strip(0); pyr(); board(); side(); status(); layout(); winSync(); requestAnimationFrame(layout);
     if (U.tut && U.tut.onRender) U.tut.onRender();
     if (window.OST) { OST.render(); if ($('#obj')) layout(); }
   }
@@ -185,12 +185,14 @@ var UI = (function () {
       var chh = Math.floor(Math.min((MH - 24) / 3, 260)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
       st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
       var bw = $('#boardwrap').getBoundingClientRect(), sa = $('#sact').getBoundingClientRect(), ov = bw.bottom + 8 - sa.top;   // the patron box or a wrapped seat row can make the middle shorter than estimated
-      if (ov > 0 && cl > 56) st.setProperty('--cell', Math.max(56, cl - Math.ceil(ov / 5)) + 'px');
+      if (ov > 0 && cl > 40) st.setProperty('--cell', Math.max(40, cl - Math.ceil(ov / 5)) + 'px');
+      var py = $('#pyr'); // the pyramid must sit inside its own area (the rival's gem row wraps in during a steal and takes height)
+      for (var k = 0; k < 10; k++) { var pr = py.getBoundingClientRect(), kids = [].slice.call(py.children), lo = Math.min.apply(0, kids.map(function (c) { return c.getBoundingClientRect().top; })), hi = Math.max.apply(0, kids.map(function (c) { return c.getBoundingClientRect().bottom; })); if (hi <= Math.min(pr.bottom, $('#me').getBoundingClientRect().top - 4) + 1 && lo >= Math.max(pr.top, $('#rival').getBoundingClientRect().bottom) - 1) break; chh = Math.floor(chh * .94); cww = Math.floor(cww * .94); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); }
       var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
     }
     // phone: the board takes what the bar, the status strip, the gem tray and the dock leave; the market lives in a window
     var ob1 = $('#obj'), oh = ob1 && ob1.offsetParent ? ob1.offsetHeight + 6 : 0; $('#mid').style.paddingTop = oh ? oh + 4 + 'px' : '';   // story goal card gets its own row, never over the chips or the board
-    var rs = document.documentElement.style, W = app.clientWidth - 12, mh = $('#mid').clientHeight - 8 - oh, ah = $('#sact').offsetHeight + 6;
+    var rs = document.documentElement.style, ls = innerWidth > innerHeight && innerHeight < 560, W = (ls ? app.clientWidth * .45 : app.clientWidth) - 12, mh = $('#mid').clientHeight - 8 - oh, ah = $('#sact').offsetHeight + 6;
     rs.setProperty('--cell', Math.max(30, Math.floor(Math.min((W - 10) / 5, (mh - ah - 10) / 5, 120))) + 'px');
     var cw = Math.floor(Math.min((Math.min(app.clientWidth, 560) - 28 - 5 * 6) / 6, 84)); rs.setProperty('--cw', cw + 'px'); rs.setProperty('--ch', Math.round(cw * 1.3) + 'px'); rs.setProperty('--rg', '8px');
     var dk = $('#dock').getBoundingClientRect(); rs.setProperty('--dockh', dk.height ? Math.round(innerHeight - dk.top + 4) + 'px' : '0px');   // windows open above the dock, so its buttons stay reachable
@@ -207,7 +209,7 @@ var UI = (function () {
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.style.transform = 'translate(' + (to.left + to.width / 2 - fromR.left - fromR.width / 2) + 'px,' + (to.top + to.height / 2 - fromR.top - fromR.height / 2) + 'px) scale(.8)'; }); });
     setTimeout(function () { d.style.opacity = '0'; }, 420); setTimeout(function () { d.remove(); }, 560);
   }
-  function pop(el, txt) { var r = rectOf(el); if (!r) return; var d = document.createElement('div'); d.className = 'pop'; d.textContent = txt; d.style.left = (r.left + r.width / 2 - 14) + 'px'; d.style.top = (r.top - 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1050); }
+  function pop(el, txt) { var r = rectOf(el); if (!r || r.width < 2) return; var d = document.createElement('div'); d.className = 'pop'; d.textContent = txt; d.style.left = Math.max(6, Math.min(innerWidth - 100, r.left + r.width / 2 - 14)) + 'px'; d.style.top = Math.max(30, r.top - 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1050); }
   function toast(t) { var el = $('#toast'), r = $('#boardwrap').getBoundingClientRect(); if (r.width) { el.style.left = Math.round(r.left + r.width / 2) + 'px'; el.style.top = Math.round(r.top + r.height / 2) + 'px'; } el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
   function colEl(p, c) { return document.querySelector((p ? '#rival' : '#me') + ' .col[data-c="' + c + '"]'); }
 
@@ -297,9 +299,9 @@ var UI = (function () {
   }
 
   // ---------- sheets / modals ----------
-  function closeSheet() { ['#sheet', '#scrim', '.modal'].forEach(function (s) { var e = document.querySelectorAll(s); [].forEach.call(e, function (x) { x.remove(); }); }); }
+  function closeSheet() { document.documentElement.classList.remove('sheet'); ['#sheet', '#scrim', '.modal'].forEach(function (s) { var e = document.querySelectorAll(s); [].forEach.call(e, function (x) { x.remove(); }); }); }
   function sheet(html, modal) {
-    closeSheet(); var s = document.createElement('div'); s.id = 'scrim'; document.body.appendChild(s);
+    closeSheet(); document.documentElement.classList.add('sheet'); var s = document.createElement('div'); s.id = 'scrim'; document.body.appendChild(s);
     var d = document.createElement('div'); if (modal) d.className = 'modal'; else d.id = 'sheet';
     d.setAttribute('role', 'dialog'); d.innerHTML = '<button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' + html;
     document.body.appendChild(d);
@@ -492,7 +494,7 @@ var UI = (function () {
     document.addEventListener('pointerdown', function (e) { if (WIN.open && WIN.open !== winNeed() && !e.target.closest('#win,#dock,#sheet,#scrim,.modal,#coach,#title,#obj')) { WIN.man = null; LS('oa_win', null); winSync(); WIN.eat = Date.now(); } }, true);   // tap outside closes the window and does nothing else
     document.addEventListener('click', function (e) { if (WIN.eat && Date.now() - WIN.eat < 600) { WIN.eat = 0; e.stopPropagation(); e.preventDefault(); } }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var m = document.querySelector('.modal[data-lock]'); if (!m) closeSheet(); } });
-    window.addEventListener('resize', function () { if (U.G) layout(); });
+    window.addEventListener('resize', function () { if (U.G) { layout(); requestAnimationFrame(layout); setTimeout(layout, 120); } });   // seats reflow after the board width changes: refit until stable
     if (window.GXS && GXS.on) return;   // a test scenario builds its own state
     showTitle();
   }

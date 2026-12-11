@@ -217,11 +217,11 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto 
 #app:not(.wide)>#rival .race>span:nth-child(odd),#app:not(.wide) #me .race>span:nth-child(odd){display:none}
 #app:not(.wide) .top .resb{height:32px;min-height:32px;min-width:0;padding:0 4px}
 #app:not(.wide) #me .top #resbtn{min-height:44px}
-#app:not(.wide) .top .pbtn{min-width:52px}#app:not(.wide) .top .av{width:52px}#app:not(.wide) .av .sc{top:-3px;right:-5px}
+#app:not(.wide) .top .pbtn{min-width:52px}#app:not(.wide) .top .av{min-width:52px}#app:not(.wide) .av .sc{top:-3px;right:-5px}
 #app:not(.wide)>#rival .cols{display:none}.of,.kw{font-size:inherit;color:inherit}
 #app:not(.wide) .top .of,#app:not(.wide) .top .kw{display:none}
 #app:not(.wide) .top .resb:not(.gh)::before{content:"";width:9px;height:12px;border:1.5px solid currentColor;border-radius:2px;margin-right:3px}
-#app:not(.wide) .top{gap:3px}#app:not(.wide) .top .pbtn{min-width:48px}#app:not(.wide) .top .av{width:48px}
+#app:not(.wide) .top{gap:3px}#app:not(.wide) .top .pbtn{min-width:48px}#app:not(.wide) .top .av{min-width:48px}
 #app:not(.wide) #me .top:has(.favb) .gh{display:none}#app:not(.wide)>#rival .favs{display:none}#app:not(.wide) #mid{justify-content:space-evenly}
 html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>#rival .col{min-height:40px}
 #app:not(.wide) #me>.cols{grid-area:tray}
@@ -298,5 +298,16 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>
 #app.wide #pyr{align-self:center}
 }
 @media (min-width:1000px) and (min-height:560px){.modal{width:min(92vw,640px);font-size:17px}.patc{width:136px;font-size:15px;padding:8px 6px}.patc b{font-size:16px}.patc svg{width:64px;height:64px}.modal h2{font-size:30px}}
+/* phone landscape: board left, seats + tray + dock stacked right (the portrait column left the board 30px cells over the seats) */
+@media (orientation:landscape) and (max-height:559px){
+#app:not(.wide){max-width:none;grid-template-columns:auto minmax(0,1fr);grid-template-rows:44px auto auto auto minmax(0,1fr);grid-template-areas:"bar bar" "mid riv" "mid me" "mid tray" "mid dock";row-gap:4px}
+html.steal #app:not(.wide){grid-template-rows:44px auto auto auto minmax(0,1fr);grid-template-areas:"bar bar" "mid riv" "mid me" "mid tray" "mid dock"}
+#app:not(.wide) .top .av{width:auto;min-width:52px;padding:0 8px}
+#app:not(.wide) #dock{align-self:end}
+}
+.av{width:auto;min-width:56px;padding:0 9px;box-sizing:border-box}
+html.sheet #app{visibility:hidden}#scrim{background:rgba(6,5,8,.78)}
+#app.wide .av .sc{top:0;right:-2px}#app.wide .pex{display:none}
+.av{padding:0 15px 0 9px}
 </style>
 </head>

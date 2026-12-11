@@ -80,7 +80,9 @@ T2.targets = function () {
   if (G.phase !== 'act') return tg;
   if (T2.lamp && T2.lampI < 0) return tg;   // the lamp is lifted: the dice are the targets (drawn by the tray)
   if (T2.lamp && T2.lampI >= 0) return tg;
-  if (T2.sel < 0) { var pm = ms.filter(function (m) { return m.t === 'pass'; })[0]; if (pm) tg.seat = { m: pm }; return tg; }
+  if (T2.sel < 0) { var pm = ms.filter(function (m) { return m.t === 'pass'; })[0]; if (pm) tg.seat = { m: pm };
+    else if (!ms.some(function (m) { return m.t === 'die' && m.a !== 'skip' && T2.inPlayMove(m) && T2.faceInPlay(G.dice[me][m.i]); })) { var sk = ms.filter(function (m) { return m.t === 'die' && m.a === 'skip'; })[0]; if (sk) tg.die = { m: sk }; }   // only dice this chapter hides are left: Done spends one (an empty tray was a dead end)
+    return tg; }
   var f = G.dice[me][T2.sel], idx = [];
   G.dice[me].forEach(function (x, i) { if (x === f && !G.used[me][i]) idx.push(i); });
   var dm = ms.filter(function (m) { return m.t === 'die' && idx.indexOf(m.i) >= 0 && T2.inPlayMove(m); });
