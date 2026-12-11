@@ -5,6 +5,12 @@
 (function () {
   var q = function (s) { return document.querySelector(s); };
   var NX = { sel: {}, ask: null, mv: null, said: {} };
+  // guide mode: 'auto' = the glowing guide in the tutorial rooms and the first 2 campaign scenarios, then quiet (no ring, no dimming,
+  // the banner states the step without giving the answer; Hint shows the answer once). 'on' / 'off' force it. Menu > Help > Guide.
+  var GKEY = 'wickdeep-coach';
+  function guideMode() { try { return localStorage.getItem(GKEY) || 'auto'; } catch (e) { return 'auto'; } }
+  function guideOn() { var m = guideMode(); if (m === 'on') return true; if (m === 'off') return !!NX.hint; return !!UI.room || !CAMP || Object.keys(CAMP.done || {}).length < 2 || !!NX.hint; }
+  window.WDGuide = { mode: guideMode, set: function (m) { try { localStorage.setItem(GKEY, m); } catch (e) { } nxUpdate(); }, on: guideOn };
   var RKEY = 'wickdeep-rooms-v1';
   // ---------- tutorial rooms (presentation only: ordinary scenarios with tiny maps) ----------
   var M = function (m) { return { m: m, n: ['n', 'n', 'n'] }; };
@@ -96,7 +102,8 @@
 
   // ---------- buttons: Ready -> Go, no Hint (the ring is always the hint) ----------
   var _sp = setPrompt; setPrompt = function (text, btns) {
-    btns = (btns || []).filter(function (b) { return b.id !== 'hintbtn'; }).map(function (b) {
+    btns = (btns || []).filter(function (b) { return b.id !== 'hintbtn' || !guideOn(); }).map(function (b) {
+      if (b.id === 'hintbtn') b = Object.assign({}, b, { fn: function () { NX.hint = JSON.stringify(G && G.ask) + '|' + (G && G.round); nxUpdate(); } });
       var o = Object.assign({}, b); if (o.t === 'Ready') o.t = 'Go'; if (!o.id) o.id = 'pb-' + String(o.t).toLowerCase().replace(/[^a-z0-9]+/g, '');
       return o;
     });
@@ -191,7 +198,11 @@
     if (el && el.dataset && el.dataset.k && el.classList.contains('hot')) { var hr = el.getBoundingClientRect(), ht = document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2); if (!ht || (ht !== el && !el.contains(ht) && !(ht.closest && ht.closest('.kwtip')))) {   /* !ht: the hex centre is off the screen edge */ if (nxCam !== el.dataset.k + ':' + CAM.z) { nxCam = el.dataset.k + ':' + CAM.z; var hw = hexWorld(el.dataset.k); CAM.x = hw.x; CAM.y = hw.y; clampCam(); draw(); } else if (ht && (/^z(in|out)$/.test(ht.id || '') || (ht.closest && ht.closest('#zin,#zout')))) { document.body.classList.add('nxzh'); nxZK = el.dataset.k; } else if (!CAM.fit && nxFit !== el.dataset.k) { nxFit = el.dataset.k; CAM.fit = true; fitCam(true); draw(); } } else if (nxZK !== el.dataset.k) { document.body.classList.remove('nxzh'); nxZK = ''; } } else if (nxZK) { document.body.classList.remove('nxzh'); nxZK = ''; }   // a lit hex under a button (zoom, menu): bring it to the middle   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
-    document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play');
+    if (NX.hint && NX.hint !== JSON.stringify(G && G.ask) + '|' + (G && G.round)) NX.hint = null;   // a hint lasts one step
+    var quiet = UI.mode === 'play' && !guideOn();
+    document.body.classList.toggle('nx-quiet', quiet);
+    document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play' && !quiet);
+    if (quiet && n.say) { var pt = ($('prompt') && $('prompt').textContent.trim()) || ''; n = Object.assign({}, n, { say: pt || n.say.replace(/:.*$/, ': your move') }); }
     strip.textContent = n.say || ''; strip.hidden = !n.say || UI.mode !== 'play' || !!(window.GXST && GXST.active && GXST.active());
     if (!el) { ring.style.display = 'none'; return; }
     var r = el.getBoundingClientRect(), p = el.closest && el.closest('.fan.grid') ? -2 : 5;   // grid cards sit 5 px apart: the ring hugs the card instead of covering its neighbours
