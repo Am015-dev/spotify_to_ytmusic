@@ -98,3 +98,12 @@ Map layouts and bonus spaces, building tile shapes (sizes are right: 1/1/1-5/3/5
 breaks, the 2-player donation column, the hidden numbers on some cards (rules-notes.md HOUSE list). These are printed art, not rules text.
 
 Core rules with status "missing" or "wrong": **0**.
+
+## UI impact (for Lane B: re-check these screens at every resize size)
+- Quick game window (title > Quick game): the Length row now lists "Full game: until the tracks meet" first (selected by default) and
+  "Short variant: 18 rounds" second; both labels are longer than before (was "Full: ..." / "Short: 18 rounds").
+- Full game is now the default quick game, so the result card shows the full-game score line ("N points - 114 finish line") instead of the
+  short-game "appeal + conservation points" line, and the game runs until the tracks meet (longer games, more cards in hand/zoo by the end).
+- Rules book window: "Game end and score" has one more paragraph (Short variant) and a longer first line; "Final scoring cards" and the
+  kiosk line in "Break" are reworded (similar length, about one line longer each).
+- No engine change adds or removes on-screen state: no new pieces, tokens or counters on the table.
