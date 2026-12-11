@@ -400,3 +400,9 @@ html.rd.ph .mine .hand.rdfan2>.card{margin-bottom:var(--rdvov,-36px)!important}
 html.rd.ph .mine .hand.rdfan{flex-wrap:nowrap!important;gap:0!important;max-height:none!important;overflow:visible!important}
 html.rd.ph .mine .hand.rdfan>.card+.card{margin-left:var(--rdhov,-20px)!important}
 html.rd.ph .mine .hand.rdfan>.card:not(:last-child) :is(.gold,.aw){display:none!important}
+
+/* 9-12 cards, short portrait phone: two rows that also overlap sideways; the first card of row 2 starts flush */
+html.rd.ph .mine .hand.rdfan2x{column-gap:0!important}
+html.rd.ph .mine .hand.rdfan2x>.card+.card{margin-left:var(--rdhov,-10px)!important}
+html.rd.ph .mine .hand.rdfan2x>.card.rdr2{margin-left:0!important}
+html.rd.ph .mine .hand.rdfan2x>.card .cn{font-size:13px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;max-height:2.2em!important}
