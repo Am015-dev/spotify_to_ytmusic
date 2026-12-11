@@ -40,7 +40,7 @@
   GXS.add({ id: 'gw-army', name: 'An army lifted', ask: 'Gold = march, red = attack: can you tell where it may go?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); if (liftUse('amove') >= 0 || liftUse('attack') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
     checks: [{ kind: 'fn', name: 'home + destinations glow', fn: function () { return document.querySelectorAll('#t2L .t2g.home').length === 1 && document.querySelectorAll('#t2L .t2g.go, #t2L .t2g.atk').length >= 1 || 'glows ' + document.querySelectorAll('#t2L .t2g').length; } }, budgetC,
-      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], idle: function () { return true; }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
+      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], assist: function () { return document.querySelector('[data-sp="0"]'); }, idle: function () { return !document.querySelector('[data-sp]'); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,
     setup: function () {
       chapterAct('c09', 3); G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
