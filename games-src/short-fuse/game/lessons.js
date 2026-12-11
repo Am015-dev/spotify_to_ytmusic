@@ -157,7 +157,7 @@
     var sn = saveNow; saveNow = function () { if (!(window.GXST && GXST.active() && L.on)) return sn.apply(this, arguments); };
     var settle = function () { if (!G) return false; if (G.logN !== L.ln) { L.ln = G.logN; L.t = Date.now(); } return Date.now() - L.t > 900 && !UI.aiT && (G.over || decider() === 0 || (G.q && G.q.who === 0)); };
     window.addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if (t === 'start' || t === 'retry') L.on = 1; if (t === 'close' && L.on) leave(); });
-    GXST.init({ game: 'short-fuse', scenarios: lessons, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#tray'], settled: settle });
+    GXST.init({ game: 'short-fuse', scenarios: lessons, noBtn: true, keepClear: ['.gx-bar', '#strip', '#say', '#tb .eqk', '#tb .tile', '#tb .plate', '#tray'], settled: settle });
   };
   setTimeout(go, 300);
 })();
