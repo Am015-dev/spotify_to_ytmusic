@@ -64,7 +64,7 @@ html:not(.ph) .tbtns{flex-direction:column;align-items:center}html:not(.ph) .tbt
 /* ---- part 13: turn layer (banner, instruction line, rival feed, tutorial portrait) ---- */
 #instr{position:fixed;left:8px;right:8px;bottom:210px;z-index:40;display:flex;gap:8px;align-items:center;min-height:44px;max-height:56px;padding:6px 10px;border-radius:12px;background:#2b1a12;color:#fff6df;border:2px solid #f2b83a;box-shadow:0 3px 10px rgba(0,0,0,.45);font:600 15px/1.2 system-ui,sans-serif;pointer-events:none;overflow:hidden}
 #instr[hidden]{display:none}
-#instr b{flex:none;font-size:12px;letter-spacing:.06em;background:#f2b83a;color:#2b1a12;border-radius:8px;padding:4px 7px}
+#instr b{flex:none;font-size:13px;letter-spacing:.06em;background:#f2b83a;color:#2b1a12;border-radius:8px;padding:4px 7px}
 #instr.rv b{background:#9bd3ff}
 #instr.rv{border-color:#9bd3ff}
 #instr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -282,3 +282,22 @@ html.sk-stall .stalls.tight .stall{border-width:22px 7px 6px;border-image-width:
 @media (min-width:1024px){html body .stall .sth b{font-size:19px}html body .stall .sdo .sl{font-size:16px}html body .stall .tok .pc{font-size:16px}html body .sthead .dsc b{font-size:16px}html body .gxh-card figcaption{font-size:16px!important}}
 /* W760: "Back to your cauldron" had a cream-on-cream solid fill under its skin (1.1:1); give it a dark base */
 html body .btn.go.backb{background-color:#2f6b3c;color:#fff6df}
+
+/* round3: the floating Lessons button duplicated Menu > Lessons and sat on the board; hidden everywhere */
+.gxst-q.gxst-qfix{display:none!important}
+/* round3: phone landscape: the one-line instruction is the first line of the side rail (it sat over the top bar), full text, no clamp */
+html.ph-l #instr.indock{max-height:none;min-height:0;flex-wrap:wrap}html.ph-l #instr.indock span{-webkit-line-clamp:unset;display:block;overflow:visible}
+/* round3: short landscape day tally: pots on the left, points race on the right (they were stacked and overprinted each other) */
+@media (orientation:landscape) and (max-height:520px){
+  .stg-tally .rsbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px;align-items:stretch;overflow:hidden}
+  .stg-tally .dtable{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden;width:auto;max-width:none;margin:0}
+  .stg-tally .ds{flex:1 1 0;min-height:0;max-height:none;overflow:hidden}
+  .stg-tally .drace{flex:none;min-height:0;align-self:stretch;margin:0;max-width:none;padding:8px 10px;overflow:hidden;justify-content:center}
+}
+/* round3: desktop text is >= 16px everywhere (market notes, ruby stall, day locks, final table); the Log button lives in Menu so the top bar has 4 icons */
+@media (min-width:1024px){.slock,.rsvoice,.rbar,.rbar .rbh,.rbar .rbh *,.rbt,.rbt span,.rbt b,.rgems,.rgems *,.mkt .sinfo,.mkt .sinfo *,.fin-tab th,.fin-tab td,.fin-tab{font-size:16px!important}}
+.gx-bar [data-gx=logd]{display:none!important}
+@media (min-width:1024px){.dpl,.rbt .dpl,.rsbox .btn,.rsbox .sm,.rsbox .btn.alt{font-size:16px!important}}
+/* round3: drawers fit their content (the log was 900px tall for 3 lines); the rival-fortune chip never sits on the ring on small phones */
+.gx-drawer{height:fit-content}
+@media (max-width:1023px) and (orientation:portrait){#caul{padding-bottom:40px;box-sizing:border-box}}
