@@ -1,0 +1,87 @@
+// Eternal Decks AI teammate: scores every legal move from its own hand + public table (never other hands), places Signal stones (R48).
+(function (root) {
+  var ED = root.ED || (typeof require !== 'undefined' ? require('./engine.js') : null);
+  var HARM = { ash: 3, salt: 4, crown: 4, lantern: 7, bones: 7, brew: 5, mirror: 8, maze: 8, coil: 8 };   // how much a curse usually hurts
+  var GOOD = { ash: 6, salt: 6, crown: 6, lantern: 0, bones: 4, brew: 6, mirror: 3, maze: 3, coil: 5 };   // how useful its cards/ability are
+  function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
+  function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
+  function curseOf(id) { return ED.ETERNALS[id].curse; }
+  function blockedBy(cu, c) { if (cu.prism) return c.k === 'p'; if (c.k !== 'n') return false; return (cu.n && cu.n.indexOf(c.n) >= 0) || (cu.c && c.c.some(function (x) { return cu.c.indexOf(x) >= 0; })); }
+  function fieldable(G, c) { for (var r = 0; r < 3; r++) if (ED.fieldOk(G, c, r, false) || (c.c && c.c.length > 1 && ED.fieldOk(G, c, r, true))) return true; return false; }
+  function starNew(G, rec, to) { var v = 0; if (to <= 2 && !G.stars.g13) v++; else if (to > 2 && to <= 5 && !G.stars.g46) v++; if (rec === 'r159' && !G.stars.r159) v++; return v; }
+  function score(G, m) {
+    var S = G.seats[G.cur], me = ED.cardsLeft(S), c = m.card && byId(S, m.card), v = 0;
+    var keep = 0;
+    if (!G.used.r159 && c && G.recipes.indexOf('r159') >= 0 && m.t !== 'gem') {
+      var have = {}; S.hand.forEach(function (h) { if (h.k === 'p') have.p = (have.p || 0) + 1; else if (h.k === 'n' && [1, 5, 9].indexOf(h.n) >= 0) have[h.n] = 1; });
+      var parts = Object.keys(have).length + (have.p > 1 ? have.p - 1 : 0);
+      if (parts >= 2 && (c.k === 'p' || (c.k === 'n' && have[c.n]))) keep = 10;
+    }
+    var riverRisk = function (n) { if (G.river.length + n < 5) return 0; return G.bonus.length ? 4 : -1000; };
+    if (m.t === 'field') {
+      var row = G.rows[m.row], P = lastNum(row), open = ED.openSpaces(row), rem = open - 1;
+      v = 10 - 3 * (3 - row.et.length);
+      if (c.k === 'p') v -= open === 1 ? 2 : 14;
+      else if (row.rule !== 'free') {
+        var up = row.rule === 'up', base = P == null ? (up ? 0 : 10) : P, gap = up ? c.n - base - 1 : base - c.n - 1, avail = up ? 9 - c.n : c.n - 1;
+        v -= 2 * gap; if (rem > avail) v -= 7 * (rem - avail);
+      }
+      var others = G.seats.filter(function (T, s) { return s !== G.cur; }).map(ED.cardsLeft), low = Math.min.apply(null, others);
+      var nxt = ED.cardsLeft(G.seats[(G.cur + 1) % G.np]);
+      var wk0 = function (s) { return !G.woke.some(function (w) { return w.by === s; }); }, ns = (G.cur + 1) % G.np;
+      if (open === 2 && row.et.length) v += (wk0(ns) && ED.cardsLeft(G.seats[ns]) <= 5 ? 12 : 0) + (nxt <= low && nxt < me ? 6 : (me < nxt ? -4 : 0)) - (wk0(G.cur) && !wk0(ns) ? 8 : 0);
+      if (open === 1 && row.et.length) {
+        var wk = function (s) { return G.woke.filter(function (w) { return w.by === s; }).length; }, starving = G.seats.some(function (T, s) { return s !== G.cur && !wk(s) && ED.cardsLeft(T) <= 4; });
+        v += 22 - HARM[m.wake] + GOOD[m.wake] + (me <= low ? 20 : me <= 3 ? 15 : (low <= 3 ? -20 : 0)) + (!wk(G.cur) ? 15 : starving ? -15 : 0);
+        var cu = curseOf(m.wake); S.hand.forEach(function (h) { if (h !== c && blockedBy(cu, h)) v -= 3; });
+      } else if (open === 1) v += m.row === 2 ? 60 : 25;
+      G.seats.forEach(function (T, s) { if (s !== G.cur && T.discs.indexOf(m.row) >= 0 && open > 1) v -= 5; });
+    } else if (m.t === 'river') {
+      v = c.k === 'ab' ? -16 : c.k === 'p' ? -20 : (fieldable(G, c) ? -12 : -5); if (me >= 8 && c.k === 'n') v += 6;
+      v += riverRisk(1);
+    } else if (m.t === 'gem') {
+      var w = G.woke[m.to], cards = m.cards.map(function (id) { return byId(S, id); }), cu2 = curseOf(w.id);
+      v = 14 + 40 * starNew(G, m.rec, m.to) + HARM[w.id] * 2 - 7 * cards.length;
+      cards.forEach(function (k) { if (k.k === 'p') v -= 8; if (k.k === 'n' && !fieldable(G, k)) v += 3; });
+      S.hand.forEach(function (h) { if (m.cards.indexOf(h.id) < 0 && blockedBy(cu2, h)) v += 4; });
+      if (me - cards.length < 2) v -= 10;
+      v += riverRisk(cards.length);
+    } else if (m.t === 'give') {
+      var T = G.seats[m.to], tl = ED.cardsLeft(T);
+      v = (tl <= 1 && me >= 4) ? 35 + (c.k === 'p' ? 10 : 0) : -40;
+      if (c.k === 'ab') v -= 5;
+    } else if (m.t === 'ab') {
+      var ab = c.ab;
+      if (ab === 'crown') v = 45;
+      else if (ab === 'lantern') v = 2;
+      else if (ab === 'bones') v = G.favors < 3 ? 14 : 1;
+      else if (ab === 'brew') { var w2 = G.woke[m.to]; v = 18 + 40 * starNew(G, m.rec, m.to) + HARM[w2.id] * 2 - (m.rec === 'n19' || m.rec === 'trip' ? 4 : 0); }
+      else if (ab === 'mirror') v = 12 + (G.bonus.length ? 0 : 10);
+      else if (ab === 'maze') { var x = G.rows[m.row].cards[m.idx]; v = 6 + (x.card.k === 'p' ? 12 : 0) - (m.idx === G.rows[m.row].cards.length - 1 ? 0 : 1); }
+      else if (ab === 'coil') v = 6 + 8 * m.take.length;
+    }
+    return v - keep;
+  }
+  function best(G, rnd) {
+    var M = ED.legalMoves(G), b = null, bv = -1e9;
+    M.forEach(function (m) { var v = score(G, m) + (rnd ? rnd() * 0.5 : 0); if (v > bv) { bv = v; b = m; } });
+    return b;
+  }
+  // after a move: put stone 0 on the row this seat most wants next (from its own hand), stone 1 stays home
+  function signal(G, seat) {
+    var S = G.seats[seat]; if (!S || G.over) return;
+    var bestR = null, bv = -1e9;
+    S.hand.forEach(function (c) { if (c.k === 'ab') return; for (var r = 0; r < 3; r++) if (ED.fieldOk(G, c, r, false) || (c.c && c.c.length > 1 && ED.fieldOk(G, c, r, true))) {
+      var v = ED.openSpaces(G.rows[r]) === 1 ? 5 : 1; if (v > bv) { bv = v; bestR = r; } } });
+    ED.setDisc(G, seat, 0, bestR);
+  }
+  function randomMove(G, rnd) { var M = ED.legalMoves(G); return M[Math.floor((rnd || Math.random)() * M.length)]; }
+  // play one whole game headless: policy 'bot' | 'random'
+  function playGame(o) {
+    var G = ED.newGame(o), t = 0, r = o.rseed || 1, rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    while (!G.over && t < 3000) { var s = G.cur, m = o.policy === 'random' ? randomMove(G, rnd) : best(G, rnd); ED.play(G, m); if (o.policy !== 'random') signal(G, s); t++; }
+    return G;
+  }
+  var B = { score: score, best: best, signal: signal, randomMove: randomMove, playGame: playGame };
+  if (typeof module !== 'undefined' && module.exports) module.exports = B; else root.EDBOT = B;
+})(this);
