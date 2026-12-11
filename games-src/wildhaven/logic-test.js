@@ -123,6 +123,9 @@ rule('RB', 'Break: all helpers come back.', () => { const G = game(); P(G).wTota
 rule('RB', 'Break: display folders 1 and 2 are discarded and the rest slide down.', () => { const G = game(); const third = G.disp[2]; breakNow(G); eq(third, G.disp[0]); });
 rule('RB', 'Kiosk income: 1 money per adjacent building except empty standard enclosures and kiosks.', () => { const G = game(); const p = P(G); const a = WH.kioskIncome(G, 0); p.bld[1].occ = true; eq([0, 1], [a, WH.kioskIncome(G, 0)]); });
 rule('RB', 'Break: Double, Sting and Squeeze tokens return to the supply.', () => { const G = game(); P(G).mult.cards = 1; P(G).venom.build = 1; P(G).constr.assoc = 1; breakNow(G); eq([{}, {}, {}], [P(G).mult, P(G).venom, P(G).constr]); });
+rule('RB', 'Kiosk income: an empty special enclosure next to a kiosk still pays 1 money (only empty standard enclosures do not).', () => { const G = game(); const p = P(G); const e = p.bld.find(b => b.type === 'enc3' && !b.occ); const a = WH.kioskIncome(G, 0); e.type = 'petting'; eq([0, 1], [a, WH.kioskIncome(G, 0)]); });
+rule('RB', '2 players: the left level of the first base project, the middle of the second and the right of the third are blocked.', () => { const G = game({ n: 2 }); eq([[-1, null, null], [null, -1, null], [null, null, -1]], G.base.slice(0, 3).map(id => G.slots[id])); });
+rule('RB', 'Side I Association: one task and no donation (the donation is on the upgraded side).', () => { const G = game({ n: 3 }); P(G).money = 50; act(G, 'assoc', 2); eq(0, WH.legal(G).filter(m => m.t === 'donate').length); });
 rule('RB', 'Break income: appeal income plus kiosk income.', () => { const G = game(); P(G).appeal = 7; const m = P(G).money; breakNow(G); eq(m + 11, P(G).money); });
 
 sec('Tokens');
@@ -132,7 +135,7 @@ rule('UNVERIFIED', 'Squeeze token: -1 strength and no X-tokens on that card.', (
 rule('FAQ', 'Using a card with a Sting token for the X-token action discards the token.', () => { const G = game(); P(G).venom.build = 1; mv(G, { t: 'xtok', a: 'build' }); eq(undefined, P(G).venom.build); });
 
 sec('Game end and scoring');
-rule('WIKI', 'Score = appeal + 2 per conservation up to 10 + 3 per conservation above 10 - 114.', () => { const G = game(); P(G).appeal = 72; P(G).cons = 16; const a = WH.vp(G, 0); P(G).appeal = 79; P(G).cons = 18; eq([-4, 9], [a, WH.vp(G, 0)]); });
+rule('RB', 'Score = appeal + 2 per conservation up to 10 + 3 per conservation above 10 - 114.', () => { const G = game(); P(G).appeal = 72; P(G).cons = 16; const a = WH.vp(G, 0); P(G).appeal = 79; P(G).cons = 18; eq([-4, 9], [a, WH.vp(G, 0)]); });
 rule('RB', 'Game end at the end of your own turn when your counters meet: every other player takes one more turn.', () => { const G = game(); P(G).appeal = 100; P(G).cons = 10; mv(G, { t: 'xtok', a: 'build' }); settle(G); eq([1, false], [G.endLeft, G.over]); });
 rule('RB', 'After the last turns the game is scored and over.', () => { const G = game(); P(G).appeal = 100; P(G).cons = 10; mv(G, { t: 'xtok', a: 'build' }); settle(G); mv(G, { t: 'xtok', a: 'build' }); settle(G); eq(true, G.over); });
 rule('RB', 'Game end triggered in a break: everyone, the triggering player too, takes one more turn.', () => { const G = game(); P(G, 1).appeal = 100; P(G, 1).cons = 10; G.breakBy = 0; P(G).appeal = 0; mv(G, { t: 'xtok', a: 'build' }); settle(G); eq(2, G.endLeft); });

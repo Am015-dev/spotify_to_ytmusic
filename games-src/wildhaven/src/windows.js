@@ -86,17 +86,18 @@ var WHW = (function () {
     { h: 'Break', p: [
       'The break marker moves on the break track: 9, 12 or 15 spaces for 2, 3 or 4 players. The player who moves it gains 1 X-token.',
       'When it reaches the end, in order: hand limit is 3 cards (5 with the university); Double, Sting and Squeeze tokens are removed; helpers return and the board refills; display folders 1 and 2 are discarded; income is paid (appeal, kiosks, sponsors, and uncovered left-edge income spaces); the marker resets.',
-      'A kiosk earns 1 money for each neighbouring occupied building, except empty enclosures and other kiosks.'
+      'A kiosk earns 1 money for each neighbouring building: occupied enclosures, special houses (even empty), pavilions and unique buildings; not empty standard enclosures or other kiosks.'
     ] },
     { h: 'Game end and score', p: [
-      'Your score = appeal + 2 per conservation up to 10 + 3 per conservation above 10, minus the finish line (114 in a full game, shorter in a quick game).',
+      'Your score = appeal + 2 per conservation up to 10 + 3 per conservation above 10, minus the finish line (114; on the printed tracks it is the lowest appeal space beside your conservation marker).',
       'Think of appeal and conservation as two tracks meeting. Appeal counts up, conservation points count up, and the finish line is the meeting point (114 in a full game). When the total reaches the finish line your score is 0 or more.',
       'The first player whose score reaches 0 at the end of their turn ends the game: every other player takes one more turn. If it happens in a break, everyone takes one more turn.',
-      'Ties are broken by the most project supports.'
+      'Ties are broken by the most project supports; if still tied, the win is shared.',
+      'Short variant (Quick game option, not the printed rules): the game stops after 18 rounds and the most points (appeal + conservation points) wins.'
     ] },
     { h: 'Final scoring cards', p: [
-      'Each final scoring card gives up to 4 conservation at the end. Each player scores their best final card.',
-      'Sponsors with end-of-game effects then score. The first player to reach 10 conservation makes everyone discard one final card.'
+      'You start with 2 final scoring cards. The first time any player reaches 10 conservation, everyone discards one of theirs. If nobody reached 10, at the end everyone keeps the better one.',
+      'You score the final card you kept (up to 4 conservation), then sponsors with end-of-game effects score.'
     ] },
     { h: 'Solo mode', p: [
       'You play alone against the clock. The game has six rounds of 7, 6, 5, 4, 3 and 2 turns (27 turns in all).',

@@ -1,0 +1,6 @@
+# Wildhaven fidelity vs the real published game: final (11 Dec 2026)
+- Compared rule by rule with the publisher's English rulebook (full text): wildhaven/REAL-GAME-DIFF.md. Setup, all five action cards, X-tokens, building, animals, association, sponsors, break, both tracks, end trigger, victory points (both rulebook examples) and solo match the engine.
+- Fixed: Quick game defaulted to an invented 18-round "most points wins" game; it now defaults to the full game (ends when the tracks meet) and 18 rounds is an opt-in "Short variant". Rules book: the false "shorter finish line in a quick game" line, the final-card rule (keep 2, first to 10 makes everyone drop one) and the kiosk line (empty special houses do pay) now match the rulebook; the tie rule says a still-tied game is shared.
+- Tests: logic-test 351/351 (+3 rulebook rules: empty special enclosure kiosk income, 2-player blocked project levels, no donation on side I; score rule now tagged RB), rules-text 27/27, oracle 500 states, diet-audit, challenge-test, build PASS.
+- Remaining (printed art, not in the rulebook text, marked approx): map layouts and bonus spaces, tile shapes, 2 of the 8 advanced maps, the 2-player donation column; Journey and Lessons are labelled variants.
+- Evidence: REAL-GAME-DIFF.md (0 core rows missing or wrong), RULES-CHECKLIST.md.
