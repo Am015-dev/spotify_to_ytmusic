@@ -121,6 +121,7 @@ function scoresEl() {
   const d = document.createElement('div'); if (!G) { d.textContent = 'No game yet.'; return d; }
   let t = `<table class="sct"><tr><th></th>${G.p.map(p => `<th>${esc(p.name.split(' ')[0])}</th>`).join('')}</tr>`;
   const cols = G.p.map((p, i) => rows(i)); rows(0).forEach((row, k) => { t += `<tr><td>${row[0]}</td>${cols.map(c => `<td>${c[k][1]}</td>`).join('')}</tr>`; });
+  t += `<tr><td>Explorers</td>${G.p.map(p => `<td>${p.ex}</td>`).join('')}</tr><tr><td>Coins</td>${G.p.map(p => `<td>${p.res.coin}</td>`).join('')}</tr><tr><td>Compasses</td>${G.p.map(p => `<td>${p.res.compass}</td>`).join('')}</tr>`;
   t += `<tr><td>Cards owned</td>${G.p.map(p => `<td>${p.deck.length + p.hand.length + p.play.length + p.disc.length}</td>`).join('')}</tr></table>`;
   if (G.rival) t += `<p>${esc(G.rival.name)}: <b>${VG.rivalScore(G)}</b> points (research row ${G.rival.rows}). It plays one card after each of your actions.</p>`;
   d.innerHTML = t; return d;
@@ -175,7 +176,7 @@ function menu() {
   GX.settings({ id: 'setd', title: 'Menu',
     game: S => { S.appendChild(GX.row('This game', [b('Restart', restartGame), b('Title', showTitle), b('Story map', storyOpen)])); },
     sound: S => { S.appendChild(GX.row('Sound effects', GX.onoff(UI.prefs.sound !== false, v => { UI.prefs.sound = v; savePrefs(); }))); S.appendChild(GX.row('Music', [GX.onoff(UI.prefs.music !== false, v => { UI.prefs.music = v; savePrefs(); musicSync(); }), b('Pick songs', () => { try { GXMUS.open(); } catch (e) { } })])); },
-    help: S => { S.appendChild(GX.row('Hints', GX.onoff(!!UI.prefs.hints, v => { UI.prefs.hints = v; savePrefs(); try { GXH.setEnabled(hintsOn()); if (!hintsOn()) GXH.hide(); } catch (e) { } render(); }))); S.appendChild(GX.row('Learn', [b('Rules', () => setTimeout(() => GX.show('rulesd'), 50)), b('Tutorial', () => tutStart()), b('All cards', () => setTimeout(() => cardsOpen(), 50))])); if (window.GXH) { const w = document.createElement('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'gx-row', btnClass: 'btn' }); S.appendChild(w); } },
+    help: S => { S.appendChild(GX.row('Hints', GX.onoff(!!UI.prefs.hints, v => { UI.prefs.hints = v; savePrefs(); try { GXH.setEnabled(hintsOn()); if (!hintsOn()) GXH.hide(); } catch (e) { } render(); }))); S.appendChild(GX.row('Learn', [b('Rules', () => setTimeout(() => GX.show('rulesd'), 50)), b('Tutorial', () => tutStart()), b('Lessons', () => setTimeout(() => { try { VGLessons.open(); } catch (e) { } }, 50)), b('All cards', () => setTimeout(() => cardsOpen(), 50))])); if (window.GXH) { const w = document.createElement('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'gx-row', btnClass: 'btn' }); S.appendChild(w); } },
     about: { name: 'Vinegrave', version: '1.0', text: 'An original jungle-expedition game for the Game Night Shelf. Temporary icons made by Lorc, Delapouite and Caro Asercion, game-icons.net, CC BY 3.0.' } });
 }
 // Restart: the same kind of game again (a Story stage restarts that stage)

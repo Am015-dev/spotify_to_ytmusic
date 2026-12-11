@@ -1,6 +1,70 @@
 [
  {
   "date": "2026-12-11",
+  "game": "doorkick-dungeon",
+  "title": "Doorkick Dungeon: big hands",
+  "items": [
+   "Hand and buttons stay put on phone",
+   "Layout re-fits when the window changes",
+   "Hands of 9 to 12 cards all fit and can be tapped on phone"
+  ],
+  "check": "Collect many cards on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "cauldron-fair",
+  "title": "Cauldron Fair: round 3 fixes",
+  "items": [
+   "Layout and readability fixes"
+  ],
+  "check": "Play a round on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "crown-city-smash",
+  "title": "Crown City Smash: round 3 fixes",
+  "items": [
+   "Layout and scenario fixes"
+  ],
+  "check": "Play a round on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "stitchwise",
+  "title": "Stitchwise: layout fixes",
+  "items": [
+   "Phone and landscape layout defects fixed"
+  ],
+  "check": "Play a round in landscape"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "hollowbough",
+  "title": "Hollowbough: cleaner top bar",
+  "items": [
+   "Four top icons, readable title and PC text"
+  ],
+  "check": "Start a game and open each top icon"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "wildhaven",
+  "title": "Wildhaven: PC table redesigned",
+  "items": [
+   "Text stays inside its boxes when the window is resized or maximised",
+   "Every small card shows its cost, sponsor level and appeal",
+   "60 animals that showed another creature's picture now show their own",
+   "Rows slide as one group instead of everything moving at once",
+   "Story card no longer breaks one word per line or spills over the border on PC",
+   "Table re-lays out after resizing the window",
+   "Tap a card to look at it first; opponents' tables can be opened",
+   "Story card fits its box; fewer distractions on the table",
+   "Opponents' boards are readable mats on the left; actions in a column on the right; your hand at the bottom"
+  ],
+  "check": "Open Wildhaven on a PC and tap an opponent's board"
+ },
+ {
+  "date": "2026-12-11",
   "game": "sunglaze",
   "title": "Sunglaze: clearer start",
   "items": [
@@ -37,32 +101,6 @@
    "Monsters and cards no longer hidden under the hand"
   ],
   "check": "Start the first lesson on your phone"
- },
- {
-  "date": "2026-12-11",
-  "game": "doorkick-dungeon",
-  "title": "Doorkick Dungeon: phone and PC fixes",
-  "items": [
-   "Hand and buttons stay put on phone",
-   "Layout re-fits when the window changes"
-  ],
-  "check": "Play a round on your phone"
- },
- {
-  "date": "2026-12-11",
-  "game": "wildhaven",
-  "title": "Wildhaven: board redesign",
-  "items": [
-   "Text stays inside its boxes when the window is resized or maximised",
-   "Every small card shows its cost, sponsor level and appeal",
-   "60 animals that showed another creature's picture now show their own",
-   "Rows slide as one group instead of everything moving at once",
-   "Story card no longer breaks one word per line or spills over the border on PC",
-   "Table re-lays out after resizing the window",
-   "Tap a card to look at it first; opponents' tables can be opened",
-   "Story card fits its box; fewer distractions on the table"
-  ],
-  "check": "Open Wildhaven, tap a hand card, then tap an opponent's seat"
  },
  {
   "date": "2026-12-11",

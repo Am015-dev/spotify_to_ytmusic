@@ -67,6 +67,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   switch(a){
   case 'take':UI.holder=+b.dataset.seat;UI.sel=null;sfx('click');refresh();return;
   case 'pause':togglePause();return;
+  case 'lessons':GX.close();if(window.GXST)GXST.picker();return;
   case 'xray':UI.xray=!UI.xray;refresh();return;
   case 'briefok':UI.brief=null;sfx('click');refresh();return;
   case 'next':startJob(Object.assign({},UI.lastSetup,{job:G.mission+1,captain:(G.captain+1)%G.np}));return;

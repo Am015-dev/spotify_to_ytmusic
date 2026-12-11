@@ -1,0 +1,6 @@
+# Final Approach round 3 final (real-tap playthroughs, 11 Dec 2026)
+- Fixed: landscape-phone title (Play was a squeezed 1-word column, now two even buttons over the Quick game row); top bar 5 -> 4 icons (Flight briefing moved into Menu and the goal strip); reason chips no longer cut at the panel edge and stay >=13px/16px on scaled PC boards; advice button label no longer ellipsised; portrait prompt line wraps instead of being cut; goal strip no longer jumps size when the painted skin loads (PC scenarios fa-board/zoom/buttons/ui); tutorial button title/subtitle no longer overlap.
+- Evidence: full games with real taps on WebKit iPhone 15 portrait and landscape and Chromium 1912x936 and 1280x720, resized mid-game at rounds 3 and 6; every turn audited for text under 13px, clipped/off-screen text, JS errors (none); title, mid-game, resize and result screenshots read by eye; all 12 scenarios pass at 390x763 and 1366x768.
+- Remaining: the short "- plane" pop effect over the plane can float above the panel top for a moment on phones; dock on PC has empty dark space below the actions; Pixi-drawn board labels are not covered by the DOM text audit (checked by eye, ~13-16px).
+- Not done by design: no deploy, no --approve-visual, no owner message.
+- Files: final-approach/game/head.html, body.html, src/ui4.js, src/ui11.js.

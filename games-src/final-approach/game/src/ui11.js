@@ -119,6 +119,8 @@ function showChip(k, text) { UI.chip = { k, text, until: Date.now() + 5000 }; cl
 function chipEl(r) {
   const c = UI.chip; if (!c || c.until < Date.now() || !r[c.k]) return null; const q = r[c.k], txt = clamp8(c.text);
   const e = h('div.rchip', { 'aria-hidden': 'true', style: 'left:' + Math.round(q.x + q.w / 2) + 'px;top:' + Math.round(Math.max(2, q.y - 6)) + 'px' }, txt);
+  const fit = () => { const p = e.parentElement; if (!p) return; const bd = document.getElementById('bd') || p, pr = bd.getBoundingClientRect(), sc = p.getBoundingClientRect().width / (p.offsetWidth || 1) || 1; e.style.fontSize = Math.ceil((innerWidth >= 1024 ? 16.5 : 14) / sc) + 'px'; const b = e.getBoundingClientRect(); let d = 0; if (b.left < pr.left + 4) d = pr.left + 4 - b.left; else if (b.right > pr.right - 4) d = pr.right - 4 - b.right; if (d) e.style.left = (parseFloat(e.style.left) + d / sc) + 'px'; if (b.top < pr.top + 2) e.style.transform = 'translate(-50%,0)'; };
+  requestAnimationFrame(fit); e.addEventListener("animationend", fit); setTimeout(fit, 320);   // keep the whole chip inside the panel (it was cut at the screen edge)
   return e;
 }
 

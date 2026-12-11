@@ -31,6 +31,7 @@
   // ------------------------------------------------------------ Lessons button (reopens the picker)
   function qBtn() {
     if (Q && D.body.contains(Q)) return;
+    if (C.noBtn) return;   // opt-in: the game offers the picker elsewhere (its Menu), no top-bar button
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
