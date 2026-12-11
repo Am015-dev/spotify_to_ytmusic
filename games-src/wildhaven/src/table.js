@@ -52,7 +52,7 @@ var WHT = (function () {
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
     var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
-    var im = stem && art(stem), emo = ty === 'animal' && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); pic.appendChild(el('span', 'wht-cemo', emo)); } else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
+    var im = stem && art(stem), emo = ty === 'animal' && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
     e.appendChild(pic);
     var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
@@ -61,9 +61,9 @@ var WHT = (function () {
     }
     // what a choice costs and gives, on the face (review 10 Dec: a decision should not need a detail sheet per card)
     var fv = el('span', 'wht-cfv');
-    if (ty === 'animal' && c.cost != null) { var co = el('b', 'wht-ccost', String(c.cost)); co.setAttribute('aria-label', 'costs ' + c.cost); fv.appendChild(co); }
-    if (ty === 'sponsor' && c.lvl != null) { var lv = el('b', 'wht-clvl', String(c.lvl)); lv.setAttribute('aria-label', 'needs Sponsors strength ' + c.lvl); fv.appendChild(lv); }
-    if (ty === 'animal' && c.ap) { var ap = el('b', 'wht-cap', '+' + c.ap); ap.setAttribute('aria-label', 'appeal plus ' + c.ap); fv.appendChild(ap); }
+    if (ty === 'animal' && c.cost != null) { var co = el('b', 'wht-ccost'); co.setAttribute('data-v', c.cost); co.setAttribute('role', 'img'); co.setAttribute('aria-label', 'costs ' + c.cost); fv.appendChild(co); }
+    if (ty === 'sponsor' && c.lvl != null) { var lv = el('b', 'wht-clvl'); lv.setAttribute('data-v', c.lvl); lv.setAttribute('role', 'img'); lv.setAttribute('aria-label', 'needs Sponsors strength ' + c.lvl); fv.appendChild(lv); }
+    if (ty === 'animal' && c.ap) { var ap = el('b', 'wht-cap'); ap.setAttribute('data-v', '+' + c.ap); ap.setAttribute('role', 'img'); ap.setAttribute('aria-label', 'appeal plus ' + c.ap); fv.appendChild(ap); }
     if (fv.childNodes.length) e.appendChild(fv);
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');

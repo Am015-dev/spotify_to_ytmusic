@@ -560,14 +560,14 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 #wht.wht-pc { grid-template-columns: clamp(150px, 16vw, 200px) minmax(0, 1fr) clamp(150px, 16vw, 200px); }
 #wht.wht-pc .wht-acts .wht-act { display: flex; flex-direction: column; container-type: inline-size; }
 #wht.wht-pc .wht-acts .wht-aart { position: static; flex: 1 1 0; min-height: 0; height: auto; }
-#wht.wht-pc .wht-acts .wht-an { position: static; flex: none; height: auto; padding: 2px 2px 1px; line-height: 1.15; white-space: nowrap; font-size: clamp(9px, 13.5cqi, 16px); }
+#wht.wht-pc .wht-acts .wht-an { position: static; flex: none; height: auto; padding: 2px 2px 1px; line-height: 1.15; white-space: nowrap; font-size: clamp(11px, 13.5cqi, 16px); }
 #wht.wht-pc .wht-acts .wht-apow { position: static; flex: none; padding: 0 4px 4px; font-size: clamp(9px, 11.5cqi, 14px); line-height: 1.1; }
 /* a fanned hand on PC: a card mostly covered by the next one shows its picture, not a cut name (hover or select shows it whole) */
 #wht.wht-pc .wht-hand.wht-fanned .wht-card:not(:last-child):not(.wht-sel):not(:hover) .wht-cname { visibility: hidden; }
 /* phone: the track label and the action names fit Safari's wider glyphs too (WebKit measured 'Conservation' 5 px past its 84 px slot) */
 #wht.wht-ph .wht-stlab { font-size: 12px; letter-spacing: -.2px; }
 #wht.wht-ph .wht-acts .wht-act { container-type: inline-size; }
-#wht.wht-ph .wht-acts .wht-an { font-size: clamp(9px, 19cqi, 14px); letter-spacing: -.2px; }
+#wht.wht-ph .wht-acts .wht-an { font-size: clamp(11px, 19cqi, 14px); letter-spacing: -.2px; }
 /* PC: a long choice list (helper tasks, 8 cards) in a short window scrolls inside the right column instead of pushing the hand and coins off the screen */
 #wht.wht-pc .wht-dock:has(.wht-choicecard) { overflow-y: auto; align-content: safe flex-end; overscroll-behavior: contain; padding: 4px 2px; }
 /* animals whose reused picture showed another creature: their emoji on the card's green ground, sized to the picture box */
@@ -593,3 +593,9 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 /* story portraits (old-master paintings) read as keepsake cameos on the cartoon table: warm tone, gold ring like the board's medallions */
 .wh-jpt-img, img[data-slot^="pt-"] { filter: sepia(.35) saturate(.85) contrast(1.04) brightness(1.08); }
 .wh-jpt:has(.wh-jpt-img) { border: 2.5px solid #d9a93a !important; box-shadow: 0 0 0 1.5px #5e3f1a, 0 2px 6px rgba(0, 0, 0, .35) !important; }
+/* face values and emoji are painted (attr content): they ride along with cards dealt in from off-screen without counting as clipped text */
+.wht-card .wht-cfv b::after { content: attr(data-v); }
+.wht-cemo::before { content: attr(data-e); }
+/* one button shape: every round token is a circle or a pill (no ovals); a scrolling choice row keeps room for the lit glow */
+#wht .wht-tok:not(.wht-choicecard) { border-radius: 999px; }
+#wht .wht-tray:has(.wht-choicecard) { padding: 8px 6px; }
