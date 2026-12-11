@@ -1,0 +1,5 @@
+1. Fixed: 9-12 card hands on short portrait phones are now two rows that also overlap sideways (munch/tbl.js rdHand, rd.css .rdfan2x); every card is visible and its centre is tappable above the action bar, names 13px with a 2-line clamp. Landscape band is sized to the tallest card, so no card bottom is cut at 852x393.
+2. New scenario dk-hand-10 (munch/scn.js): 10-card hand; checks every card is on screen, uncovered at its centre, and name text size; its mutation (a card pushed off screen) is caught.
+3. Evidence: iPhone 15 emulated on Chromium (WebKit not installable here) at 393x659, 852x393, 659x393, 390x763, 375x553; Chromium 1912x936 and 1024x700 resized back and forth: 0 page errors, 0 off-screen or covered cards; images viewed.
+4. Scenarios: 98 jobs; the failure set equals the pre-change baseline (menu font check, boss-reveal, 375x553 deck-label clipping, rd-fight/rd-four bad-line clipping); dk-hand-10 and dk-hand-names pass at all sizes.
+5. Remaining: real WebKit unverified; landscape cards are still small (50px wide, long names clip); the 375x553 deck-label clipping predates this change. Not deployed.

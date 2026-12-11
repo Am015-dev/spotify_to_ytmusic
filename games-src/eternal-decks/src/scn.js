@@ -31,6 +31,11 @@
     checks: [{ kind: 'play', name: 'card lands in the row', snap: function () { return G().rows[2].cards.length; },
       steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === a + 1 || 'row ' + a + ' -> ' + b; } }] });
 
+  GXS.add({ id: 'ed-refuse', name: 'Illegal card refused', ask: 'Does the table say why a card cannot go there?', when: ready,
+    setup: function () { base({ hand: [N(3, 'red')], rows: [[N(5, 'blue')], [], []] }); },
+    checks: [{ kind: 'play', name: 'row unchanged, reason shown', snap: function () { return { n: G().rows[0].cards.length, warn: !!document.querySelector('.line.warn'), bad: document.querySelectorAll('.bad').length }; },
+      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="0"]' }], idle: idle, verify: function (a, b) { return (b.n === a.n && b.warn && b.bad > 0) || JSON.stringify([a, b]); } }] });
+
   GXS.add({ id: 'ed-wake', name: 'Wake an Eternal', ask: 'Fill the row, then pick who wakes.', when: ready,
     setup: function () { base({ hand: [N(6, 'green'), N(1, 'yellow')], rows: [[], [], [N(2, 'red'), N(4, 'blue')]] }); },
     checks: [{ kind: 'play', name: 'Eternal wakes, 8 cards come', snap: function () { return { w: G().woke.length, d: G().seats[0].deck.length + G().seats[0].hand.length }; },

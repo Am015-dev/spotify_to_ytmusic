@@ -740,3 +740,66 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
   .gx-drawer:has(.wh-zoom) { top: calc(6px + var(--sat, env(safe-area-inset-top, 0px))); bottom: 6px; }   /* modal: it may take the bar's height too */
   .gx-drawer:has(.wh-zoom) .gx-drawer-head { padding-top: 2px; padding-bottom: 2px; }
 }
+
+/* ---------------------------------------------------------------- PC (>= 520 px tall): rival mats large on the left, the zoo board in the middle,
+   action cards stacked in the right column, your hand a big tray under the board (owner 11 Dec: tiny mats, hand in a corner, wasted space) */
+#wht.wht-pc:not(.wht-sl) { --hch: clamp(128px, 19vh, 196px); grid-template-columns: clamp(220px, 19vw, 380px) minmax(0, 1fr) clamp(196px, 15.5vw, 280px) !important; column-gap: 14px; padding: 8px 12px calc(8px + var(--sab, env(safe-area-inset-bottom, 0px))); }
+#wht.wht-pc:not(.wht-sl) .wht-center { flex-direction: column; gap: 6px; }
+#wht.wht-pc:not(.wht-sl) .wht-center > .wht-boardwrap, #wht.wht-pc:not(.wht-sl) .wht-center > .wht-rival { flex: 1 1 auto; min-height: 0; }
+#wht.wht-pc:not(.wht-sl) .wht-hand { order: 2; flex: 0 0 auto; box-sizing: border-box; height: calc(var(--hch) + 22px); padding: 18px 8px 4px; align-items: flex-end;
+  --ch: var(--hch); --cw: calc(var(--hch) * .72); border-radius: 14px; background: rgba(30, 16, 6, .28); box-shadow: inset 0 0 0 1px rgba(255, 230, 190, .1); }
+#wht.wht-pc:not(.wht-sl) .wht-hand:empty { visibility: hidden; }
+#wht.wht-pc:not(.wht-sl) .wht-hand .wht-cname { font-size: 16px; }
+#wht.wht-pc:not(.wht-sl) .wht-hand .wht-cname.wht-lw { font-size: 15px !important; }
+/* right column: the five action cards, one per row (picture left, name and power right), then coins + X-token */
+#wht.wht-pc:not(.wht-sl) .wht-right { gap: 10px; overflow: hidden; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 8px 8px 14px; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-slot { flex: 1 1 0; min-height: 0; max-height: 128px; width: 100%; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act, #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-actback { height: 100%; width: 100%; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act { display: grid !important; grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; column-gap: 8px; container-type: normal; text-align: left; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-aart { position: static !important; grid-row: 1 / span 2; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-an { position: static !important; align-self: end; height: auto; padding: 0 6px 0 0; font-size: 17px !important; line-height: 1.1; white-space: normal; text-align: left; background: none; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-apow { position: static !important; align-self: start; padding: 2px 6px 0 0; font-size: 14px !important; line-height: 1.15; text-align: left; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-sn { left: -12px; top: 50%; margin-top: -13px; z-index: 2; }
+#wht.wht-pc:not(.wht-sl) .wht-dock { flex: 0 0 auto; }
+#wht.wht-pc.wht-evon:not(.wht-sl) .wht-right > .wht-acts { display: none; }
+#wht.wht-pc.wht-evon:not(.wht-sl) .wht-dock { flex: 1 1 auto; }
+/* left column: every seat is a real zoo board you can read; they share the column's height */
+#wht.wht-pc:not(.wht-sl) .wht-seats { flex: 1 1 auto; min-height: 0; margin-bottom: 0; gap: 12px; }
+#wht.wht-pc:not(.wht-sl) .wht-seat { flex: 1 1 0; min-height: 0; max-height: 300px; grid-template-rows: auto minmax(0, 1fr); padding: 10px 12px 12px; gap: 6px 8px; }
+#wht.wht-pc:not(.wht-sl) .wht-seatmap { height: auto; min-height: 0; }
+#wht.wht-pc:not(.wht-sl) .wht-seatnm { font-size: 18px; }
+#wht.wht-pc:not(.wht-sl) .wht-seat .wht-seatmk { width: 20px; height: 20px; }
+#wht.wht-pc:not(.wht-sl) .wht-seattk i { min-width: 30px; height: 30px; font-size: 16px; }
+/* PC text floor 16 px on the board (UI bar 1) */
+#wht.wht-pc:not(.wht-sl) .wht-stlab { font-size: 16px; }
+#wht.wht-pc:not(.wht-sl) .wht-stmk { font-size: 16px; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act { background: #fbf5e6; border-color: var(--ac); border-width: 4px; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-an { color: #2b2418; }
+#wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-apow { font-size: 16px !important; color: #4a3b22; }
+#wht.wht-pc:not(.wht-sl) .wht-hand .wht-cname, #wht.wht-pc:not(.wht-sl) .wht-hand .wht-cname.wht-lw { font-size: 16px !important; letter-spacing: -.3px; }
+#wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray { flex: 1 1 0; }
+#wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-xtok, #wht.wht-pc:not(.wht-sl) .wht-tok.wht-xtok small { font-size: 16px; }
+/* PC, while the right column also holds building tiles or choices: the action cards become one-line rows, the tray gets the room */
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts { flex: 0 0 auto; gap: 4px; padding: 6px 6px 6px 14px; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-slot { flex: 0 0 40px; height: 40px; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-act { grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: 1fr; border-width: 3px; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-aart { grid-row: 1; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-an { align-self: center; font-size: 16px !important; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-apow { display: none !important; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-acts .wht-sn { margin-top: -11px; width: 22px; height: 22px; }
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-dock { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray:has(.wht-tile) { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#wht.wht-pc:not(.wht-sl) .wht-tile, #wht.wht-pc:not(.wht-sl) .wht-tile * { font-size: 16px; }
+#wht.wht-pc:not(.wht-sl) .wht-upmark { font-size: 16px; }
+@media (max-width: 1499px), (max-height: 899px) {   /* small PC: each action row shows its picture and name only (the power line did not fit) */
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-apow { display: none !important; }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-an { align-self: center; grid-row: 1 / span 2; font-size: 18px !important; overflow-wrap: anywhere; }
+}
+@media (max-width: 1499px), (max-height: 899px) {
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-act { grid-template-columns: 34% minmax(0, 1fr); }
+  #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-an { font-size: 16px !important; letter-spacing: -.3px; overflow-wrap: normal; }
+}
+#wht.wht-pc:not(.wht-sl) .wht-right:has(.wht-tray .wht-tile, .wht-tray .wht-choicecard) > .wht-dock { align-content: flex-start; padding-top: 4px; }
+#wht.wht-pc.wht-evon:not(.wht-sl) { grid-template-columns: clamp(220px, 19vw, 380px) minmax(0, 1fr) clamp(264px, 24vw, 320px) !important; }   /* a story card needs its width */
+#wht.wht-pc:not(.wht-sl) .wht-boardwrap > .wht-hand { background: rgba(120, 90, 40, .16); box-shadow: none; margin: 4px -4px 0; }   /* your hand lies on your board's front ledge */
