@@ -126,7 +126,7 @@ function resize() {
   BW = b.clientWidth; BH = b.clientHeight; DPR = Math.min(2, window.devicePixelRatio || 1);
   CV.width = Math.round(BW * DPR); CV.height = Math.round(BH * DPR);
   FX.resize();
-  fitCam(); draw();
+  fitCam(); if (RAF) { cancelAnimationFrame(RAF); RAF = 0; } drawNow();   // a canvas resize clears it: paint in the same frame (WebKit showed a black board for a frame or more)
 }
 
 // ---------- drawing ----------

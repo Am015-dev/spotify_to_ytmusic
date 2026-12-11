@@ -914,7 +914,7 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
   .cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}
   .cd.wc .ord1{height:20px;line-height:18px}
 }
-body.zfig #zin,body.zfig #zout{visibility:hidden}
+body.zfig #zin,body.zfig #zout,body.zfig #zoombox{visibility:hidden;pointer-events:none}
 @media (min-width:701px){.pile em,.cd.wc .art.pa .gem,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:14px!important}.cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}}
 
 /* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
@@ -945,3 +945,19 @@ html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%
   #herobar{padding:2px 0 0;gap:4px}#herobar .hcard{min-height:32px;padding:2px 6px}
   .gx-dock.sel #herobar{display:none}   /* picking cards: the plan row already shows both heroes; the hand gets the height */
 }
+/* round 4: a phone held sideways shows the whole result at once: story line left, hero rewards right, Continue under both (no scroll, nothing under the button) */
+@media (orientation:landscape) and (max-height:500px){
+  #rs.win,#rs.lose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:16px;align-content:center;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  #rs.win>*,#rs.lose>*{grid-column:1;max-width:none;width:auto;margin-left:0;margin-right:0}
+  #rs.win .rshead,#rs.lose .rshead{margin-top:4px;text-align:center}
+  #rs.win>.panel,#rs.lose>.panel{grid-column:2;grid-row:1/span 3;align-self:center;margin-top:0;margin-bottom:0}
+  #rs.win>.entermenu,#rs.lose>.entermenu{grid-column:1/-1}
+}
+/* round 4: "lose a card to ignore the damage": the explanation is one full-width line above the cards, the cards wrap (no 60 px text column, no card off the edge) */
+@media (min-width:701px){
+  #tray:has(>.info):has(>.cd){flex-wrap:wrap!important;align-content:flex-start;align-items:flex-start;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  #tray:has(>.info):has(>.cd)>.info{flex:1 0 100%;align-self:auto;max-width:none;margin-top:6px}
+  #promptrow{flex-wrap:wrap;row-gap:6px}
+}
+/* round 4: phone portrait, a card being played: no picture strip, so the board keeps 56% of the screen */
+@media (max-width:700px){.gx-dock.tight #tray .cd.play .art{display:none}.gx-dock.tight #tray:not(.hand2) .cd.play{min-height:0}}
