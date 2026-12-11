@@ -1,0 +1,6 @@
+# Onyx Atelier round 2: final (WebKit 402x874 + iPhone 15, Chromium PC 1280-2560)
+- Fixed: PC empty bands closed. The rival's seat runs along the top edge and yours along the bottom, with patrons and favours in those rows, so the market and board fill the height. At 1440x900 jewel cards grew from 73 to about 127 px wide. Toasts are centred on the board. The patron-choice and result windows are larger on PC. On phone, windows now open above the dock, so Market, Patrons, Favours and Rival stay one tap away.
+- Fixed (resize): the board no longer overlaps Refill at 1280x720 (layout measures the real middle height and shrinks to fit); the status line re-fits after a resize instead of clipping; the score badge sits inside its panel on phone.
+- Rules: all 29 rows of proof/RULES-DIFF.md re-checked against the published rules: all MATCH. The one rule we added (pass when the bag is empty and nothing is possible) is not covered by the rulebook. rules-test 351/351 passes.
+- Evidence: test/run.sh all passed (200 s), smoke test 0 errors; test/ui-resize.js shows 0 text-outside-box, overlap or offscreen issues across 12 sizes in Chromium and WebKit. The final 3 full tap-driven games (WebKit 402x874 AI, WebKit 402x874 random, PC 1440 AI) found 0 defects; random taps lose 2-21.
+- Remaining: none open. The live-build ui-audit.spec.js still needs the orchestrator's deploy.
