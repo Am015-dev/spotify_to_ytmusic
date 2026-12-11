@@ -517,7 +517,7 @@ var WHP = (function () {
     var ids = []; res.forEach(function (x) { x.an.forEach(function (id) { ids.push(id); }); });
     ids.slice(0, 6).forEach(function (id, i) {
       var a = WH.CARD[id] || {}, f = el('figure', 'wh-brka'); f.style.animationDelay = (0.45 + i * 0.35) + 's';
-      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); }
+      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); } else if (WHART.emoji(id)) f.appendChild(el('span', 'wh-brkemo', WHART.emoji(id)));
       f.appendChild(el('figcaption', '', WHR.nm(id)));
       if (a.ap) f.appendChild(el('em', '', '+' + a.ap));
       row.appendChild(f);

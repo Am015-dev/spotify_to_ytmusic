@@ -34,6 +34,7 @@ function battleMoves(G) {
   var B = G.pend.d, s = G.pend.side, out = [];
   if (B.stage === 'choose') { out.push({ t: 'field' }); out.push({ t: 'walls' }); }
   else if (B.stage === 'acard' || B.stage === 'dcard') { out.push({ t: 'bcard', c: null }); G.hand[s].forEach(function (c) { if (combatOK(G, B, s, c)) out.push({ t: 'bcard', c: c }); }); }
+  else if (B.stage === 'cas') casOpts(G, B, B.casr).forEach(function (o) { out.push(o); });
   else if (B.stage === 'cont') { out.push({ t: 'cont' }); out.push({ t: 'cease' }); }
   else if (B.stage === 'retreat') { out.push({ t: 'stand' }); retreatTargets(G, B).forEach(function (r) { out.push({ t: 'retreat', to: r }); }); if (REG[B.to].set === 'strong' && controller(G, B.to) === B.ds && !inAt(G, B.to) && !B.sortie) out.push({ t: 'walls' }); }
   else if (B.stage === 'extend') { out.push({ t: 'stop' }); if (bElites(bArmies(G, B).att)) out.push({ t: 'extend' }); }
@@ -52,6 +53,7 @@ function battleMove(G, mv) {
       if (B.stage === 'acard') { B.stage = 'dcard'; G.pend.side = B.ds; if (!G.hand[B.ds].some(function (c) { return combatOK(G, B, B.ds, c); })) resolveRound(G, B); }
       else resolveRound(G, B);
       return;
+    case 'cas': casOne(G, B, B.casr, mv.k); casualties(G, B); return;
     case 'cont': B.stage = 'retreat'; G.pend.side = B.ds; return;
     case 'cease': endBattle(G, B, 'cease'); return;
     case 'stand': newRound(G, B); return;
@@ -124,16 +126,44 @@ function resolveRound(G, B) {
   var hA = ra.hits + m.att.hit, hD = rd.hits + m.def.hit;   // hits scored BY each side
   var takenA = Math.max(0, hD - m.att.shield - (B.round === 1 && cs.att.indexOf('brokk') >= 0 ? 1 : 0) - (cs.att.indexOf('vael') >= 0 && B.as === 'G' ? 1 : 0));
   var takenD = Math.max(0, hA - m.def.shield - (B.round === 1 && cs.def.indexOf('brokk') >= 0 ? 1 : 0) - (cs.def.indexOf('vael') >= 0 && B.ds === 'G' ? 1 : 0));
-  takeHits(G, ar.att, takenA, B.as === 'G', B.as === 'D' ? null : null, B, true); takeHits(G, ar.def, takenD, B.ds === 'G', null, B, false);
+  B.hits = { att: takenA, def: takenD }; B.mstop = !!(m.def.stop || m.att.stop);   // casualties are chosen after the round is shown (casualties: attacker first)
   B.last = { round: B.round, ra: ra, rd: rd, hA: hA, hD: hD, takenA: takenA, takenD: takenD, cards: { att: B.cards.att || null, def: B.cards.def || null }, A: A, D: D };
   ['att', 'def'].forEach(function (r) { if (B.cards[r]) G.disc.push(B.cards[r]); }); var usedCards = B.cards; B.cards = {};
   if (B.round === 1 && (usedCards.att || usedCards.def)) { var ms = G.C.marshal; if (ms && (ms === B.to || ms === B.from) && usedCards[B.as === 'G' ? 'att' : 'def']) { drawCard(G, 'G', G.deck.GC.length ? 'GC' : 'GS'); } }
   log(G, null, 'Round ' + B.round + ': ' + (B.as === 'D' ? 'Empire' : 'Night Court') + ' ' + hA + ' hit' + (hA === 1 ? '' : 's') + ', ' + (B.ds === 'D' ? 'Empire' : 'Night Court') + ' ' + hD, 'round');
   ev(G, { k: 'round', B: JSON.parse(JSON.stringify(B.last)), to: B.to, from: B.from, as: B.as });
-  ar = bArmies(G, B); var ua = units(ar.att), ud = units(ar.def);
+  casualties(G, B);
+}
+function casNats(G, B, role) { var a = bArmies(G, B)[role]; return a ? Object.keys(a).filter(function (n) { return !(role === 'att' && !atWar(G, n) && !B.evt); }) : []; }
+function casOpts(G, B, role) {   // the owner chooses each casualty: lose a skutatos, step a cataphract down, or (2 hits) lose a cataphract
+  var a = bArmies(G, B)[role], ns = casNats(G, B, role), h = B.hits[role], r = 0, e = 0; ns.forEach(function (n) { r += a[n][0]; e += a[n][1]; });
+  if (h <= 0 || !r || !e) return [];   // only one kind of unit left: nothing to choose
+  var o = [{ t: 'cas', k: 'r' }, { t: 'cas', k: 'e' }]; if (h >= 2) o.push({ t: 'cas', k: 'E' }); return o;
+}
+function casOne(G, B, role, k) {   // one casualty of kind k ('r' | 'e' | 'E'), from the nation with most of that kind
+  var a = bArmies(G, B)[role], ns = casNats(G, B, role), ki = k === 'r' ? 0 : 1;
+  var n = ns.filter(function (x) { return a[x][ki] > 0; }).sort(function (x, y) { return a[y][ki] - a[x][ki]; })[0];
+  if (!n) return false;
+  a[n][ki]--; loseUnit(G, n, ki);
+  if (k === 'E') B.hits[role] -= 2;
+  else { if (k === 'e' && G.R[n][0] > 0) { G.R[n][0]--; a[n][0]++; } B.hits[role]--; }
+  B.hits[role] = Math.max(0, B.hits[role]); return true;
+}
+function casAuto(G, B, role) {   // regulars first, then cataphracts step down (two hits on a lone cataphract remove it)
+  var guard = 40;
+  while (B.hits[role] > 0 && guard-- > 0) { var a = bArmies(G, B)[role], ns = casNats(G, B, role), r = 0, e = 0; ns.forEach(function (n) { r += a[n][0]; e += a[n][1]; });
+    if (r) casOne(G, B, role, 'r'); else if (e) casOne(G, B, role, B.hits[role] >= 2 ? 'E' : 'e'); else B.hits[role] = 0; }
+}
+function casualties(G, B) {
+  var roles = ['att', 'def'];
+  for (var i = 0; i < 2; i++) { var role = roles[i]; if (B.hits[role] > 0 && casOpts(G, B, role).length) { B.stage = 'cas'; B.casr = role; G.pend.side = role === 'att' ? B.as : B.ds; return; } casAuto(G, B, role); }
+  afterCas(G, B);
+}
+function afterCas(G, B) {
+  B.casr = null; var ar = bArmies(G, B), ua = units(ar.att), ud = units(ar.def);
   if (ud === 0) { wipe(G, B, false); if (ua > 0 && !B.siege && !B.sortie) { B.stage = 'advance'; G.pend.side = B.as; B.won = true; return; } if (B.siege) captureSiege(G, B); endBattle(G, B, 'won'); return; }
   if (ua === 0) { wipe(G, B, true); endBattle(G, B, 'lost'); return; }
-  if (m.def.stop || m.att.stop) { endBattle(G, B, 'stopped'); return; }
+  if (B.mstop) { endBattle(G, B, 'stopped'); return; }
   if (B.siege) { B.stage = 'extend'; G.pend.side = B.as; return; }
   B.stage = 'cont'; G.pend.side = B.as;
 }
