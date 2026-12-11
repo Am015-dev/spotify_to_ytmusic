@@ -218,13 +218,13 @@
     cs.forEach(function (c, i) {
       var d = CC[c] || ['#fff', '?'], x = s.x - R * 0.72 + i * (br * 2 + 1), y = s.y - R * 0.86 * big;
       CX.fillStyle = '#000'; CX.beginPath(); CX.arc(x, y, br + 1.5, 0, 7); CX.fill(); CX.fillStyle = d[0]; CX.beginPath(); CX.arc(x, y, br, 0, 7); CX.fill();
-      CX.fillStyle = '#000'; CX.font = '700 ' + fs + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(d[1], x, y + 1);
+      CX.fillStyle = '#000'; CX.font = '700 ' + fs + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(d[1], x, y + 1);
     });
     if (f.team === 'm' && G.order && (G.phase === 'turns' || G.phase === 'endround')) {
       var o = G.order.filter(function (x) { return x.mt === f.type; })[0];
       if (o) { var ix = s.x, iy = s.y - R * 0.98 * big, w = Math.max(20, R * 0.6); CX.fillStyle = 'rgba(10,8,12,.92)'; CX.strokeStyle = '#ffd98a'; CX.lineWidth = 1.5;
         CX.beginPath(); CX.roundRect ? CX.roundRect(ix - w / 2, iy - w * 0.34, w, w * 0.68, 4) : CX.rect(ix - w / 2, iy - w * 0.34, w, w * 0.68); CX.fill(); CX.stroke();
-        CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + Math.max(11, Math.round(w * 0.42)) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(o.init, ix, iy + 1); }
+        CX.fillStyle = '#ffe7b0'; CX.font = '700 ' + Math.max(11, Math.round(w * 0.42)) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(o.init, ix, iy + 1); }
     }
     if (f.elite) { var ex = s.x + R * 0.62, ey = s.y + R * 0.18, er = Math.max(7, R * 0.2); CX.fillStyle = '#f2c94c'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath();
       for (var j = 0; j < 10; j++) { var ang = -Math.PI / 2 + j * Math.PI / 5, rr = j % 2 ? er * 0.5 : er; CX[j ? 'lineTo' : 'moveTo'](ex + rr * Math.cos(ang), ey + rr * Math.sin(ang)); } CX.closePath(); CX.fill(); CX.stroke(); }

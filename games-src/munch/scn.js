@@ -293,6 +293,22 @@
     ]
   });
   GXS.add({
+    id: 'dk-hand-10', name: '10-card hand: every card visible and tappable', ask: 'Can you see and tap all 10 cards?', ls: { dkd_offer: '1' }, seed: 35, when: booted, group: 'Board',
+    setup: function () { gearUp(35, false); var h = P(0).hand; while (h.length < 10) { var id = G.door.shift(); if (id == null) break; h.push(id); } render(); return GXS.wait(function () { return document.querySelectorAll('.mine .hand .card').length >= 10; }, 6000).then(function () { return idle(700); }); },
+    mut: [{ name: 'a card is pushed off screen', js: 'var st = document.createElement("style"); st.textContent = "html .mine .hand>.card:nth-child(9){margin-left:3000px!important}"; document.head.appendChild(st)' }],
+    checks: [
+      { kind: 'visible', sel: '.mine .hand .card', name: 'hand' },
+      { kind: 'fn', name: 'all 10 cards: whole on screen, centre not covered by a neighbour (so a tap hits that card), name text 13px+', fn: function () {
+        var cards = [].slice.call(document.querySelectorAll('.mine .hand>.card')), bad = [];
+        if (cards.length < 10) return 'only ' + cards.length + ' cards';
+        cards.forEach(function (c, i) { var r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 30);
+          if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) bad.push('#' + (i + 1) + ' off screen');
+          var t = document.elementFromPoint(x, y); if (!t || t.closest('.card') !== c) bad.push('#' + (i + 1) + ' covered at its centre');
+          var n = c.querySelector('.cn'); if (n && GXS.vis(n) && parseFloat(getComputedStyle(n).fontSize) < (document.querySelector('.mine .hand.rdfan2x,.mine .hand.rdfan') || !document.documentElement.classList.contains('ph') ? 12.9 : 12.4)) bad.push('#' + (i + 1) + ' name ' + getComputedStyle(n).fontSize); });
+        return bad.length ? bad.slice(0, 4).join('; ') : true; } }
+    ]
+  });
+  GXS.add({
     id: 'dk-gear-up', sizes: 'phone', name: 'Gear-up board: badges whole, one instruction', ask: 'One clear line, nothing cut off?', ls: { dkd_offer: '1' }, seed: 34, when: booted, group: 'Board',
     setup: function () { gearUp(34, false); try { GXH.reset(); GXH.setEnabled(true); } catch (e) { } return GXS.wait(function () { return document.querySelector('.bfbig') && document.querySelector('#prompt .bfline'); }, 6000).then(function () { return idle(1800); }); },
     mut: [

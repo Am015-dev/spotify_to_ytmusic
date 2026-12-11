@@ -87,6 +87,7 @@ function capture(G, rid, side) {
 function checkRingWin(G) {
   if (G.win) return true;
   if (G.F.taint > TAINT_MAX) G.F.taint = TAINT_MAX;
+  if (G.F.taint >= TAINT_MAX && G.scn && G.scn.goal && G.scn.goal.own && typeof CAMPX !== 'undefined' && !CAMPX.met(G, G.scn.goal, G.scn.side)) G.F.taint = TAINT_MAX - 1;   // a hunting chapter (goal.own): only the player's own hunts can finish the Relic
   if (G.F.taint >= TAINT_MAX) { G.win = { side: 'G', why: 'taint' }; G.phase = 'over'; log(G, 'G', 'Corruption claims the Relic', 'win'); return true; }
   if (G.F.road >= ROAD_STEPS) { G.win = { side: 'D', why: 'kiln' }; G.phase = 'over'; log(G, 'D', 'The Relic is unmade in the Furnace', 'win'); return true; }
   return false;
@@ -181,9 +182,12 @@ function rerollReasons(G) {
   if (tableHas(G, 'net')) n.push('net');
   return n;
 }
+var OWN_CAP = 2;   // hunting chapters: one own hunt counts at most this much corruption toward the goal (goal.cap overrides)
+function sentNear(G) { var rr = riderRegions(G), lc = G.F.loc; return Object.keys(G.F.sent || {}).some(function (r) { return rr.indexOf(r) >= 0 && (r === lc || (G.F.road < 0 && DIST[r][lc] <= 1)); }); }
+function ownHunt(G) { G.F.hown = (G.hb.own || 0) > 0 && sentNear(G) ? 1 : 0; }   // bookkeeping for hunting chapters: the Night Court's own dice in the Watch + riders it sent (this chapter) to where the Relic was last seen or next to it (on the Furnace Road: at its gate)
 function companyMove(G, byCard) {   // one step: hunt roll (or road tile)
   G.F.tried = true;
-  if (G.F.road >= 0) { if (!byCard) G.hb.d++; var t = drawTile(G); resolveTile(G, t, 'road'); return; }
+  if (G.F.road >= 0) { if (!byCard) G.hb.d++; ownHunt(G); var t = drawTile(G); resolveTile(G, t, 'road'); return; }
   G.F.prog++; G.F.moved++; log(G, 'D', 'The Relic moves on (step ' + G.F.prog + ')', 'company');
   var n = Math.min(5, G.hb.g), need = 6 - G.hb.d, hits = 0, rolls = [];
   if (n > 0) {
@@ -194,7 +198,7 @@ function companyMove(G, byCard) {   // one step: hunt roll (or road tile)
   if (!byCard) G.hb.d++;
   ev(G, { k: 'hunt', rolls: rolls, need: need, hits: hits });
   if (hits > 0 && tableHas(G, 'vigil') && guideOf(G) === 'orrin') { tableDrop(G, 'vigil'); log(G, 'D', 'Lamplight Vigil: the Watch finds nothing', 'hunt'); }
-  else if (hits > 0) { var t2 = drawTile(G); log(G, 'G', 'The Watch finds them (' + hits + ' hit' + (hits > 1 ? 's' : '') + ')', 'hunt'); resolveTile(G, t2, 'hunt', hits); }
+  else if (hits > 0) { ownHunt(G); var t2 = drawTile(G); log(G, 'G', 'The Watch finds them (' + hits + ' hit' + (hits > 1 ? 's' : '') + ')', 'hunt'); resolveTile(G, t2, 'hunt', hits); }
   else if (n > 0) log(G, 'D', 'The Watch misses', 'hunt');
 }
 function tileDamage(G, t, why, hits) {
@@ -213,7 +217,7 @@ function resolveTile(G, t, why, hits) {
   log(G, 'G', 'Watch tile: ' + tileName(t) + (dmg !== 0 ? ' (' + (dmg > 0 ? dmg + ' corruption' : 'heal ' + (-dmg)) + ')' : ''), 'tile');
   var step = why === 'road' && !t.stop;
   if (dmg < 0) { G.F.taint = Math.max(0, G.F.taint + dmg); dmg = 0; }
-  G.pend = { h: 'damage', side: 'D', d: { dmg: dmg, reveal: reveal, step: step, why: why, back: G.pend } };
+  G.pend = { h: 'damage', side: 'D', d: { dmg: dmg, reveal: reveal, step: step, why: why, own: (why === 'hunt' || why === 'road') && G.F.hown ? 1 : 0, back: G.pend } };   // own: a hunt the Night Court's own dice and riders/army made (hunting chapters count only these)
   if (dmg === 0) finishDamage(G);
 }
 function tileName(t) { if (t.sp) return HUNT_SPECIAL[t.sp].n; return (t.v === 'eye' ? 'the Watch' : t.v === 'die' ? 'a die' : String(t.v)) + (t.r ? ' + reveal' : ''); }
@@ -222,14 +226,15 @@ function killChar(G, c, why) {
   if (was === 'F') fixGuide(G);
 }
 function absorb(G, c) {
-  var p = G.pend.d; var lv = CHARS[c].lv; killChar(G, c, 'hunt'); p.dmg = Math.max(0, p.dmg - lv); finishDamage(G);
+  var p = G.pend.d; var lv = CHARS[c].lv; killChar(G, c, 'hunt'); if (p.own) G.F.ok = (G.F.ok || 0) + 1; p.dmg = Math.max(0, p.dmg - lv); finishDamage(G);
 }
 function finishDamage(G) {
   var p = G.pend.d; G.pend = p.back || null;
-  if (p.dmg > 0) { G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' corruption (' + G.F.taint + '/12)', 'taint'); }
+  if (p.dmg > 0) { if (p.own) G.F.oc = (G.F.oc || 0) + Math.min(p.dmg, (G.scn && G.scn.goal && G.scn.goal.cap) || OWN_CAP); G.F.taint = Math.min(TAINT_MAX, G.F.taint + p.dmg); log(G, 'D', '+' + p.dmg + ' corruption (' + G.F.taint + '/12)', 'taint'); }
   if (checkRingWin(G)) return;
   if (p.step) { G.F.road++; log(G, 'D', 'Furnace Road step ' + G.F.road + ' of ' + ROAD_STEPS, 'company'); if (checkRingWin(G)) return; }
-  if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Relic is revealed', 'reveal'); }
+  if (p.reveal && p.why === 'strong') { }   // a stronghold's tile comes with a reveal that already happened
+  else if (p.reveal && G.F.road < 0) revealCompany(G); else if (p.reveal) { G.F.hid = false; log(G, 'D', 'The Relic is revealed', 'reveal'); }
   if (G.pend && G.pend.h === 'damage' && G.pend.d.dmg === 0) finishDamage(G);
 }
 function revealTargets(G) {
@@ -242,11 +247,16 @@ function revealCompany(G) {
   if (t.length === 1 || G.F.prog === 0) { placeRevealed(G, t[0]); return; }
   G.pend = { h: 'reveal', side: 'D', d: { back: G.pend } };
 }
-function placeRevealed(G, rid) {
-  var from = G.F.loc; G.F.loc = rid; G.F.prog = 0; ev(G, { k: 'company', rid: rid });
-  [from, rid].filter(function (x, i, a) { return a.indexOf(x) === i; }).forEach(function (x) {
-    if (REG[x].set === 'strong' && controller(G, x) === 'G' && !G.win) { var t = drawTile(G); log(G, 'G', 'The stronghold of ' + REG[x].n + ' sees them', 'hunt'); resolveTile(G, t, 'strong', 0); }
-  });
+function courtStrong(G, x) { return REG[x].set === 'strong' && controller(G, x) === 'G' ? 1 : 0; }
+function strongPath(G, from, steps) {   // fewest Night Court strongholds on a path of at most `steps` regions (the start, every region passed and the end count): {rid: n}
+  var best = {}, cur = {}; cur[from] = courtStrong(G, from); best[from] = cur[from];
+  for (var k = 0; k < steps; k++) { var nx = {}; for (var r in cur) adj(r).forEach(function (a) { var v = cur[r] + courtStrong(G, a); if (nx[a] === undefined || v < nx[a]) nx[a] = v; }); for (var b in nx) if (best[b] === undefined || nx[b] < best[b]) best[b] = nx[b]; cur = nx; }
+  return best;
+}
+function placeRevealed(G, rid) {   // the revealed Embassy moves; one Watch tile for each Court stronghold it leaves, passes or enters (the Empire takes the path with the fewest)
+  var from = G.F.loc, n = strongPath(G, from, Math.max(0, G.F.prog - (guideOf(G) === 'hobb' ? 1 : 0)))[rid] || 0;
+  G.F.loc = rid; G.F.prog = 0; ev(G, { k: 'company', rid: rid });
+  for (var i = 0; i < n && !G.win; i++) { var t = drawTile(G); log(G, 'G', 'A stronghold of the Court sees them', 'hunt'); resolveTile(G, t, 'strong', 0); }
 }
 function separate(G, cs, to) {
   cs.forEach(function (c) { G.C[c] = to; activateByChar(G, c, to); }); fixGuide(G);
@@ -384,7 +394,7 @@ function validMoves(G) {
   if (G.phase === 'hunt') { var hr = huntRange(G); for (var n = hr[0]; n <= hr[1]; n++) out.push({ t: 'hunt', n: n }); return out; }
   if (G.phase === 'act') {
     G.dice[s].forEach(function (f, i) { if (!G.used[s][i]) dieActions(G, s, i).forEach(function (o) { out.push(o); }); });
-    if (G.lamps[s] > 0 && !G.lampUsed[s]) G.dice[s].forEach(function (f, i) { if (!G.used[s][i]) (s === 'D' ? ['C', 'A', 'M', 'X', 'E'] : ['C', 'A', 'M', 'X', 'E']).forEach(function (to) { if (to !== f) out.push({ t: 'lamp', i: i, f: to }); }); });
+    if (G.lamps[s] > 0 && !G.lampUsed[s]) G.dice[s].forEach(function (f, i) { if (!G.used[s][i]) (s === 'D' ? ['C', 'M', 'X', 'E'] : ['C', 'A', 'M', 'X', 'E', 'Y']).forEach(function (to) { if (to !== f) out.push({ t: 'lamp', i: i, f: to }); }); });
     if (left(G, s) < left(G, other(s))) out.push({ t: 'pass' });
     return out;
   }
@@ -407,17 +417,21 @@ function pendMoves(G) {
   }
   return out;
 }
-function splits(a, lead) {   // representative ways to move an army: everything, or leave a rearguard of one regular
-  var all = {}, keep = null, n; for (n in a) all[n] = a[n].slice();
-  var out = [all];
-  var u = units(a); if (u >= 2) { for (n in a) if (a[n][0] > 0) { keep = {}; for (var m in a) keep[m] = a[m].slice(); keep[n][0]--; if (keep[n][0] + keep[n][1] + keep[n][2] === 0) delete keep[n]; break; } if (keep) out.push(keep); }
-  return out;
+function splits(a, lead) {   // how much of an army marches: all of it, all but one unit (a rearguard), or half; strategoi and leaders go with the marchers
+  var n = units(a), ks = [n]; if (n >= 2) ks.push(n - 1); if (n >= 4) ks.push(Math.ceil(n / 2));
+  return ks.filter(function (k, i) { return ks.indexOf(k) === i; }).map(function (k) {
+    var u = {}, m; for (m in a) u[m] = a[m].slice(); var stay = n - k;
+    [0, 1].forEach(function (ki) { for (m in u) while (stay > 0 && u[m][ki] > 0) { u[m][ki]--; stay--; } });   // skutatoi stay behind first
+    for (m in u) if (u[m][0] + u[m][1] + u[m][2] === 0) delete u[m];
+    return u;
+  });
 }
 function recruitOpts(G, s, d) {   // muster: 1 elite | 2 regulars | 2 leaders | 1 regular + 1 leader, each in a different settlement
   var out = [], got = d.got, kinds = got.length === 0 ? ['e', 'r', 'l'] : got[0].k === 'e' ? [] : got.length >= 2 ? [] : got[0].k === 'r' ? ['r', 'l'] : ['r', 'l'];
   kinds.forEach(function (k) { recruitSpots(G, s, k, d.evt).forEach(function (rid) { if (got.some(function (x) { return x.rid === rid; }) && !d.same) return; out.push({ t: 'rec', rid: rid, k: k }); }); });
   return out;
 }
+function sentTo(G, rid) { (G.F.sent = G.F.sent || {})[rid] = G.turn; }
 function nzOpts(G, d) {
   var out = [], dests = REGIONS.map(function (r) { return r.id; }).filter(function (r) { return riderOK(G, r); });
   Object.keys(G.A).forEach(function (x) { var a = G.A[x]; if (a.pt && a.pt[2] > 0 && (d.moved[x] || 0) < a.pt[2] - (d.arrived[x] || 0)) dests.forEach(function (to) { if (to !== x) out.push({ t: 'nz', from: x, to: to }); }); });
@@ -435,11 +449,11 @@ function performMove(G, mv) {
     case 'declare': declare(G, mv.to); break;
     case 'road': enterRoad(G); break;
     case 'guide': G.F.guide = mv.c; log(G, 'D', CHARS[mv.c].short + ' now guides the Relic', 'comp'); break;
-    case 'hunt': G.hb.g = mv.n; log(G, 'G', mv.n + ' ' + (mv.n === 1 ? 'die' : 'dice') + ' to the Watch', 'hunt'); rollDice(G); break;
+    case 'hunt': G.hb.g = mv.n; G.hb.own = mv.n; log(G, 'G', mv.n + ' ' + (mv.n === 1 ? 'die' : 'dice') + ' to the Watch', 'hunt'); rollDice(G); break;
     case 'pass': log(G, s, (s === 'D' ? 'Empire' : 'Night Court') + ' passes', 'pass'); nextActor(G); break;
     case 'lamp': G.dice[s][mv.i] = mv.f; G.lampUsed[s] = 1; G.lamps[s]--; if (s === 'D') G.lamps.G++;
       log(G, s, (s === 'D' ? 'A Imperial Lamp' : 'A Dark Lamp') + ' turns a die to ' + FACE_NAME[mv.f], 'lamp');
-      if (mv.f === 'Y') { G.dice.G.splice(mv.i, 1); G.used.G.splice(mv.i, 1); G.hb.g++; if (left(G, 'G') === 0) nextActor(G); } break;
+      if (mv.f === 'Y') { G.dice.G.splice(mv.i, 1); G.used.G.splice(mv.i, 1); G.hb.g++; G.hb.own = (G.hb.own || 0) + 1; if (left(G, 'G') === 0) nextActor(G); } break;
     case 'die': doDie(G, s, mv); break;
   }
   return G;
@@ -485,9 +499,9 @@ function performPend(G, mv) {
     case 'rec': recruit(G, mv.rid, mv.k); d.got.push({ rid: mv.rid, k: mv.k }); if (mv.k === 'e' || d.got.length >= 2 || !recruitOpts(G, s, d).length) endPend(G); break;
     case 'recdone': endPend(G); break;
     case 'sep': G.pend = null; separate(G, mv.cs, mv.to); break;
-    case 'cm': moveChar(G, mv.c, mv.to); d.done.push(mv.c); if (p.h === 'charmove' && !pendMoves(G).some(function (o) { return o.t === 'cm'; })) endPend(G); break;
+    case 'cm': moveChar(G, mv.c, mv.to); if (mv.c === 'marshal') sentTo(G, mv.to); d.done.push(mv.c); if (p.h === 'charmove' && !pendMoves(G).some(function (o) { return o.t === 'cm'; })) endPend(G); break;
     case 'cmdone': case 'nzdone': endPend(G); break;
-    case 'nz': moveRider(G, mv.from, mv.to); d.moved[mv.from] = (d.moved[mv.from] || 0) + 1; d.arrived[mv.to] = (d.arrived[mv.to] || 0) + 1; break;
+    case 'nz': moveRider(G, mv.from, mv.to); sentTo(G, mv.to); d.moved[mv.from] = (d.moved[mv.from] || 0) + 1; d.arrived[mv.to] = (d.arrived[mv.to] || 0) + 1; break;
     default:
       if (p.h === 'battle') { battleMove(G, mv); return G; }
       if (p.h === 'effect') { effectMove(G, mv); if (!G.pend && !G.win) afterAction(G); return G; }

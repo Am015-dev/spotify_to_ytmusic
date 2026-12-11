@@ -278,3 +278,6 @@
   }
   if (typeof render === 'function') { const _r = render; render = function () { _r.apply(this, arguments); try { go() } catch (e) { } } }
 })();
+
+/* R3: Menu > Lessons (the floating pill is hidden during play) */
+document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; try { if (window.GX && GX.close) GX.close() } catch (x) { } GXST.picker() });

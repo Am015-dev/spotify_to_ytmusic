@@ -149,6 +149,7 @@ function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
   G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
 }
@@ -337,7 +338,8 @@ function initDrawers() {
   try {
     GX.settings({ id: 'setd', title: 'Menu',
       game: function (S) { S.appendChild(GX.row('This game', [btn('Campaign map', '', function () { GX.close(); save(); if (UI.tut) showTitle(); else showCamp(); }), btn('Restart', '', function () { GX.close(); if (G) { var id = G.sc; if (UI.tut) startTutorial(); else startScenario(id); } }), btn('Title', '', function () { GX.close(); save(); showTitle(); }), btn('New campaign', '', function () { GX.close(); save(); showParty(); })])); },
-      help: function (S) { S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
+      help: function (S) { if (window.WDGuide) { var gm = WDGuide.mode(), gb = function (m, t) { var b = btn(t, '', function () { WDGuide.set(m); [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); b.setAttribute('aria-pressed', gm === m ? 'true' : 'false'); return b; }; S.appendChild(GX.row('Guide', [gb('auto', 'Auto'), gb('on', 'Always'), gb('off', 'Off')], 'Auto: the glowing next step for the lessons and your first two scenarios, then only when you tap Hint.')); }
+        S.appendChild(GX.row('Read', [btn('Rules', '', function () { GX.show('rulesd'); }), btn('Monsters & items', '', function () { GX.show('refd'); }), btn('Learn to play', '', function () { GX.close(); startTutorial(); })].concat(window.GXST ? [btn('Lessons', '', function () { GX.close(); GXST.picker(); })] : []))); },
       sound: function (S) { if (window.WDSfx) S.appendChild(WDSfx.row(GX)); },
       about: { name: 'Wickdeep', version: '1.0', text: 'Art: Tiny Dungeon by Kenney (CC0). Effects: Sprite Fusion pixel VFX (MIT). Font: Silkscreen (OFL).' } });
   } catch (e) { }

@@ -27,7 +27,7 @@
       verify: function (b) { return VT.nGoods(G.pl[0]) > b.n || 'no goods'; } }],
     mut: [{ name: 'no bonus', js: 'G.prov && Object.keys(G.prov).forEach(function(k){ G.prov[k].g = null; })' }] });
   GXS.add({ id: 'vt-market', name: 'Market: buy a card', ask: 'Can you buy a card with goods?', seed: 7, when: booted,
-    setup: function () { return go(7).then(function () { var p = G.pl[0]; p.goods = { brick: 2, food: 3, tool: 2, wine: 2, cloth: 1 }; VTUI.move({ t: 'play', i: 6 }); }); },
+    setup: function () { return go(7).then(function () { var p = G.pl[0]; p.goods = { brick: 2, food: 3, tool: 2, wine: 2, cloth: 1 }; VTUI.move({ t: 'play', i: p.hand.findIndex(function (id) { return D.CARDS[id].act === 'sen'; }) }); }); },
     checks: [{ kind: 'play', name: 'buy', snap: function () { return { h: G.pl[0].hand.length }; }, steps: [{ sel: '#sheet .mc.can .cd' }], idle: function () { return !VTUI.UI.busy; },
       verify: function (b) { return G.pl[0].hand.length === b.h + 1 || 'no card bought'; } }],
     mut: [{ name: 'cannot buy', js: 'VT.canBuyCard = function(){ return false; }' }] });

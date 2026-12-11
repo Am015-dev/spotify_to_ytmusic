@@ -5,7 +5,7 @@
   if (!window.GXS) return;
   GXS.glowSel = '#wht .wht-lit:not(.wht-sel), #wht [data-legal]:not(.wh-ghost)';
   var fp0 = GXS.fp;
-  GXS.fp = function () { var u = ''; try { u = JSON.stringify(WHP.ui()) + '|' + (window.WHT && WHT.view()); } catch (e) { } return fp0.apply(this, arguments) + '|' + u; };
+  GXS.fp = function () { var u = ''; try { u = JSON.stringify(WHP.ui()) + '|' + (window.WHT && WHT.view()) + '|' + ((document.querySelector('.gx-drawer.on h2') || {}).textContent || ''); } catch (e) { } return fp0.apply(this, arguments) + '|' + u; };
   var top = function (G) { G = G || window.G; return G.pend[G.pend.length - 1]; };
   var P0 = function () { return window.G && G.pl[0]; };
   function strip(G, id) { [G.deck, G.disc].forEach(function (a) { var k; while ((k = a.indexOf(id)) >= 0) a.splice(k, 1); }); G.disp = G.disp.map(function (c) { return c === id ? null : c; }); G.pl.forEach(function (p) { p.hand = p.hand.filter(function (c) { return c !== id; }); }); }
@@ -22,6 +22,8 @@
   function endState(G) { var s0 = G.seats[0].ai; G.seats.forEach(function (x) { x.ai = x.ai || 'normal'; }); for (var i = 0; i < 6000 && !G.over; i++) WH.apply(G, WHAI.choose(G, G.seats[WH.toMove(G)].ai)); G.seats[0].ai = s0 || null; return G; }
   var idle = function () { return window.WHP && WHP.idle(); };
   var q = function (s) { return function () { return document.querySelector(s); }; };
+  var lastLit = function () { var l = document.querySelectorAll('#wht .wht-hand .wht-card.wht-lit'); return l[l.length - 1] || null; };
+  var GO = q('.gx-drawer.on .wht-liftgo'), noGo = function () { return !document.querySelector('.gx-drawer.on .wht-liftgo'); };
   var LS = { 'wh-speed': 'fast', 'wh-mute': '1', 'wh-words-seen': '{"all":1}' };
   var when = function () { return window.WHP && window.WH && window.WHAI && window.WHT && WHT.on(); };
   var pre = function (n) { return 'wh-' + n; };
@@ -55,7 +57,7 @@
     checks: [{ kind: 'fn', name: 'one sentence names the step: Your turn, 4-10 words', fn: function () { var c = (document.querySelector('#wht .wht-line') || {}).textContent || '', w = c.trim().split(/\s+/).length; return (/Your turn/.test(c) && w >= 4 && w <= 10) || c; } },
       { kind: 'play', name: 'after your action the mat shows the rival step, then your Pick step again', snap: function () { return { seen: 0 }; },
         steps: [{ sel: q('#wht [data-act="cards"]'), after: 250 }, { sel: q('#wht [data-deck].wht-lit'), skip: function () { return !document.querySelector('#wht [data-deck].wht-lit'); }, after: 250 },
-          { sel: q('#wht .wht-hand .wht-card.wht-lit'), skip: function () { return !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, until: function () { return top().k !== 'drop'; }, max: 3, after: 250 }],
+          { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 250 }, { sel: GO, skip: noGo, after: 250 }],
         idle: function () { if (WHT.step() === 'rival') window.__whRivalStep = 1; var t = top(); return idle() && t.seat === 0 && t.k === 'turn' && G.turn >= 2; },
         verify: function () { return (window.__whRivalStep && WHT.step() === 'pick' && /Your turn|took|added|built|played/.test((document.querySelector('#wht .wht-line') || {}).textContent)) || 'rival step seen ' + !!window.__whRivalStep + ', now ' + WHT.step(); } }] });
   GXS.add({ id: pre('penzoom'), name: 'Tap an enclosure: its animal card', ask: 'Tap the animal in your zoo', ls: LS, when: when,
@@ -95,7 +97,7 @@
   GXS.add({ id: pre('animal'), name: 'Animals: card into an enclosure', ask: 'Tap the lit animal, then its lit enclosure', ls: LS, when: when,
     setup: function () { var G = base(10); var id = small()[0]; give(G, id); G.pl[0].money = 30; setSlot(G, 'animals', 2); WH.apply(G, { t: 'act', a: 'animals', x: 0 }); go(G); },
     checks: [{ kind: 'play', name: 'animal moves in: zoo +1, cost paid', snap: function () { return { z: P0().zoo.length, m: P0().money, id: P0().hand[0] }; },
-      steps: [{ sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 200 }, { sel: q('#wht .wh-hex.wh-legal .wh-hit'), after: 400 }],
+      steps: [{ sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 200 }, { sel: GO, after: 250 }, { sel: q('#wht .wh-hex.wh-legal .wh-hit'), after: 400 }],
       idle: function () { return idle() && P0().zoo.length > 0; },
       verify: function (b) { var c = WH.CARD[b.id]; return (P0().zoo.length === b.z + 1 && P0().money === b.m - c.cost) || 'zoo ' + P0().zoo.length + ' money ' + P0().money; } },
       { kind: 'fn', name: 'each animal stands in its own fenced cell', fn: function () { var a = document.querySelectorAll('#wht .wht-board .wh-acell[data-cell] .wh-animal'); return (a.length > 0 && !!document.querySelector('#wht .wht-board .wh-fence')) || 'no animal in a fenced cell'; } }],
@@ -108,15 +110,38 @@
       verify: function (b) { return (G.deck.length < b.d) || 'deck ' + G.deck.length; } }] });
   GXS.add({ id: pre('snap'), name: 'Cards: take a display card', ask: 'Tap a lit display card', ls: LS, when: when,
     setup: function () { var G = base(12); setSlot(G, 'cards', 5); G.pl[0].up.cards = true; WH.apply(G, { t: 'act', a: 'cards', x: 0 }); go(G); },
-    checks: [{ kind: 'play', name: 'one tap takes it into your hand', snap: function () { var e = document.querySelector('#wht [data-disp].wht-lit'); return { id: e ? G.disp[+e.getAttribute('data-disp')] : null }; },
-      steps: [{ sel: q('#wht [data-disp].wht-lit'), after: 400 }],
+    checks: [{ kind: 'play', name: 'tap lifts it, its button takes it into your hand', snap: function () { var e = document.querySelector('#wht [data-disp].wht-lit'); return { id: e ? G.disp[+e.getAttribute('data-disp')] : null }; },
+      steps: [{ sel: q('#wht [data-disp].wht-lit'), after: 300 }, { sel: GO, after: 400 }],
       idle: function () { return idle() && top().k !== 'cards'; },
       verify: function (b) { return (b.id && P0().hand.indexOf(b.id) >= 0) || 'not in hand: ' + b.id; } }] });
+  GXS.add({ id: pre('lift'), name: 'Tap a card: it lifts to read, nothing is played', ask: 'Tap a hand card, read it, close it', ls: LS, when: when,
+    setup: function () { var G = base(10); var id = small()[0]; give(G, id); G.pl[0].money = 30; setSlot(G, 'animals', 2); WH.apply(G, { t: 'act', a: 'animals', x: 0 }); go(G); },
+    checks: [{ kind: 'play', name: 'tap a playable hand card -> card zoom with a Play button, the card is still in hand and not picked', snap: function () { return { h: P0().hand.length, z: P0().zoo.length }; },
+      steps: [{ sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 300 }],
+      idle: function () { return !!document.querySelector('.gx-drawer.on .wh-zoom .wht-liftgo'); },
+      verify: function (b) { return (P0().hand.length === b.h && P0().zoo.length === b.z && !WHP.ui().card && top().k === 'animals') || 'consumed: hand ' + P0().hand.length + ' ui ' + JSON.stringify(WHP.ui()); } },
+      { kind: 'play', name: 'close the zoom -> still nothing played; tap again + Play this animal -> picked', snap: function () { return { z: P0().zoo.length }; },
+      steps: [{ sel: '.gx-drawer.on .gx-x, .gx-drawer.on [aria-label="Close"]', after: 300 }, { sel: q('#wht .wht-hand .wht-card.wht-lit'), after: 300 }, { sel: GO, after: 300 }],
+      idle: function () { return idle() && !!WHP.ui().card; },
+      verify: function (b) { return (P0().zoo.length === b.z && !!WHP.ui().card && !!document.querySelector('#wht .wh-hex.wh-legal')) || 'not picked ' + JSON.stringify(WHP.ui()); } }] });
+  GXS.add({ id: pre('seats'), name: 'Seats: look at every rival zoo and come back', ask: 'Tap a rival seat, then yours', ls: LS, when: when,
+    setup: function () { var G = WH.newGame({ players: 3, seats: [{ ai: null, name: 'You' }, { ai: 'easy', name: 'Rowan' }, { ai: 'easy', name: 'Juno' }], seed: 21, map: 'A' }); while (G.pend.length && top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]);
+      G.seats[0].ai = 'easy'; for (var i = 0; i < 3000 && !G.over && !(G.turn >= 9 && top(G).seat === 0 && top(G).k === 'turn'); i++) WH.apply(G, WHAI.choose(G, G.seats[WH.toMove(G)].ai)); G.seats[0].ai = null; go(G); },
+    checks: [{ kind: 'fn', name: 'one seat board per player, each with its zoo map', fn: function () { var s = document.querySelectorAll('#wht .wht-seat'), m = document.querySelectorAll('#wht .wht-seat .wh-mapsvg'); return (s.length === 3 && m.length === 3 && [].every.call(s, function (e) { var r = e.getBoundingClientRect(); return r.width >= 60 && r.height >= 40 && r.top >= 0 && r.bottom <= innerHeight; })) || s.length + ' seats ' + m.length + ' maps'; } },
+      { kind: 'play', name: "tap Juno's seat -> Juno's board fills the middle of the table", snap: function () { return {}; },
+      steps: [{ sel: '#wht .wht-seat[data-seat="2"]', after: 400 }],
+      idle: function () { return WHT.view() === 'rival'; },
+      verify: function () { var r = document.querySelector('#wht .wht-center > .wht-rival.wht-big'), m = r && r.querySelector('.wht-rmap .wh-mapsvg'); if (!m) return 'no rival board in the middle'; var b = m.getBoundingClientRect();
+        return (r.getAttribute('data-shown') === '2' && b.width * b.height > innerWidth * innerHeight * 0.12) || 'seat ' + r.getAttribute('data-shown') + ' map ' + Math.round(b.width) + 'x' + Math.round(b.height); } },
+      { kind: 'play', name: 'tap your own seat -> your board is back in the middle, your turn untouched', snap: function () { return { t: G.turn }; },
+      steps: [{ sel: '#wht .wht-seat[data-seat="0"]', after: 400 }],
+      idle: function () { return WHT.view() === 'zoo'; },
+      verify: function (b) { return (G.turn === b.t && top().seat === 0 && !!document.querySelector('#wht .wht-center > .wht-boardwrap.wht-big') && !!document.querySelector('#wht [data-act].wht-lit')) || 'not back'; } }] });
   GXS.add({ id: pre('rival'), name: 'Rival turn: its pieces move, no text', ask: 'Can you see what the rival did?', ls: LS, when: when,
     setup: function () { var G = base(13, true); setSlot(G, 'cards', 1); go(G); },
     checks: [{ kind: 'play', name: 'after your Cards action the rival plays on its own board and hands back the turn', snap: function () { return { n: G.log.filter(function (e) { return e.seat === 1; }).length }; },
       steps: [{ sel: q('#wht [data-act="cards"]'), after: 300 }, { sel: q('#wht [data-deck].wht-lit'), skip: function () { return !document.querySelector('#wht [data-deck].wht-lit'); }, after: 300 },
-        { sel: q('#wht .wht-hand .wht-card.wht-lit'), skip: function () { return !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, until: function () { return top().k !== 'drop'; }, max: 3, after: 300 }],
+        { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 300 }, { sel: GO, skip: noGo, after: 300 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 300 }, { sel: GO, skip: noGo, after: 300 }, { sel: lastLit, skip: function () { return top().k !== 'drop' || !document.querySelector('#wht .wht-hand .wht-card.wht-lit'); }, after: 300 }, { sel: GO, skip: noGo, after: 300 }],
       idle: function () { var t = top(); return idle() && t.seat === 0 && t.k === 'turn' && G.turn >= 2; },
       verify: function (b) { return G.log.filter(function (e) { return e.seat === 1; }).length > b.n || 'rival did nothing'; } },
       { kind: 'fn', name: 'no banner or toast', fn: screen }] });
@@ -144,6 +169,10 @@
   GXS.add({ id: pre('event'), name: 'Story event: a card on the table', ask: 'Pick one of the two options', ls: LS, when: function () { return when() && window.WH_SCEN && window.WHJ && WHJ.eventCard; },
     setup: function () { var G = WH_SCEN.start('s01', {}, {}, { seed: 7 }); while (top(G).k === 'keep') WH.apply(G, WH.legal(G)[0]); G.turn = 3 * G.n; go(G, { journey: true }); setTimeout(function () { WHJ.eventCard(G); WHP.render(); }, 60); },
     checks: [{ kind: 'fn', name: 'lies in the table tray, 2 options', fn: function () { var e = document.querySelector('#wht .wht-tray #wh-event'); return (e && e.querySelectorAll('.wh-evopt').length === 2) || 'event card not on the table'; } },
+      { kind: 'fn', name: 'story card text sits inside the card box, card >=200px wide, not clipped at top/right', fn: function () { var c = document.querySelector('#wh-event .wh-evcard'); if (!c) return 'no card'; var b = c.getBoundingClientRect(), bad = [];
+        if (b.width < 200) bad.push('card ' + Math.round(b.width) + 'px wide'); if (b.top < 0 || b.right > innerWidth + 1) bad.push('card cut at top or right');
+        c.querySelectorAll('.wh-evk,h2,.wh-evt,.wh-evopt,.wh-evopt b,.wh-evopt span').forEach(function (e) { var x = e.getBoundingClientRect(); if (x.left < b.left - 1 || x.right > b.right + 1 || x.top < b.top - 1 || x.bottom > b.bottom + 1 || e.scrollWidth > e.clientWidth + 1) bad.push(e.className || e.tagName); });
+        return bad.length ? bad.join(', ') : true; } },
       { kind: 'play', name: 'tap an option -> applied', snap: function () { return {}; }, steps: [{ sel: q('#wht #wh-event .wh-evopt'), after: 300 }],
         idle: function () { return !document.querySelector('#wh-event'); }, verify: function () { return G.scn.ev === 0 || 'ev ' + G.scn.ev; } }] });
   GXS.add({ id: pre('view'), name: 'Table view: one status window (rival, display, log)', ask: 'Tap the Table view icon', ls: LS, when: when,

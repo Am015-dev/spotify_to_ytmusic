@@ -223,10 +223,10 @@ html.bf-wide #bf .rv-say{grid-column:1;grid-row:3;font-size:14px;min-height:56px
 html.bf-wide #bf .rv-pen{font-size:15px}
 /* wall planning: what a tile will score at round end */
 #bf .bf-c.tgt2{box-shadow:inset 0 0 0 2px rgba(47,138,74,.7)}
-#bf .bf-c em.soon{opacity:.8;font-size:max(12px,calc(var(--cs)*.36))!important}
+#bf .bf-c em.soon{opacity:.8;font-size:max(13px,calc(var(--cs)*.36))!important}
 #bf .bf-c em.soon.on{opacity:1;color:#145c28}
 #bf .bf-lvup{text-align:center;font:800 15px var(--ff);color:#7a4a10;margin:6px 0 2px}
-html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 50px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
+html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 61px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
 #bf .bf-chip .rv-bd.rv-mini{padding:1px;gap:1px;border-radius:3px;margin:0 2px;flex:none;box-shadow:none}#bf .bf-chip .rv-mini .rv-row{gap:2px}
 #bf .rv-rk .rv-c{background:#c9ad7c}#bf .rv-rk .rv-c.no{background:none;box-shadow:none}
 #bf .rv-row.could{box-shadow:0 0 0 2px rgba(232,162,0,.85)}
@@ -261,3 +261,12 @@ html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd{padding-right:56px}
 .gxst-card.gxst-play .gxst-hd{grid-area:hd}.gxst-card.gxst-play .gxst-goal{grid-area:goal;margin:2px 4px 2px 12px;font-size:14px;line-height:1.25}
 .gxst-card.gxst-play .gxst-ft{grid-area:ft;padding:2px 6px 2px 0;gap:4px}.gxst-card.gxst-play .gxst-ft .gxst-sp{display:none}
 .gxst-card.gxst-play .gxst-btn{padding:0 9px;font-size:14px}.gxst-card.gxst-play .gxst-hint{grid-area:hint;margin:2px 8px 6px}
+html.bf-land .bf-sunlbl{position:absolute;right:auto;height:auto;line-height:1.25;transform:translateX(-50%);white-space:normal;text-align:center;font:700 14px var(--ff);color:#fff4d8;background:rgba(27,18,8,.82);border-radius:8px;padding:2px 8px;pointer-events:none;z-index:2}
+/* short landscape phones: the result card is two columns (table | why + buttons) so the buttons are never below the screen */
+html.bf-short.bf-land .bf-card.bf-res{display:grid;grid-template-columns:1.25fr 1fr;column-gap:14px;max-width:min(720px,100%);align-items:start;padding:8px 14px}
+html.bf-short.bf-land .bf-res .bf-rt{grid-column:1/3;margin:0 0 2px;font-size:24px}
+html.bf-short.bf-land .bf-res .bf-rs{grid-column:1;grid-row:2/6}
+html.bf-short.bf-land .bf-res .bf-rs-h,html.bf-short.bf-land .bf-res .bf-rs-r{padding:3px 4px}
+html.bf-short.bf-land .bf-res>:not(.bf-rt):not(.bf-rs){grid-column:2}
+html.bf-short.bf-land .bf-res .bf-rs-why{margin-top:0}
+html.bf-short.bf-land .bf-res .bf-btns{margin-top:8px;flex-direction:column}

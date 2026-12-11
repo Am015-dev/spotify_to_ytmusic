@@ -103,9 +103,17 @@ function buzz(p) { try { if (GX.buzz) GX.buzz(p); } catch (e) { } }
 window.addEventListener('resize', function () { if (G) render(); });
 function render() {
   if (!G) return;
-  renderBar(); renderCentral(); renderEnd(); renderMap(); renderRail(); renderScorep(); renderDock(); renderLine();
+  renderBar(); renderCentral(); renderEnd(); renderMap(); renderRail(); renderScorep(); renderDock(); renderLine(); placeRail();
   if (window.tutRender) tutRender();
 }
+// phones: the three panel buttons sit in a column beside the valley (not in the top row); wide screens keep the right-hand rail
+function placeRail() {
+  var r = $('#rail'), m = $('#mapw'); if (!r || !m) return;
+  var ph = window.matchMedia('(max-width:759px), (orientation:landscape) and (max-height:520px)').matches;
+  if (!ph) { r.style.top = r.style.left = ''; return; }
+  r.style.left = (m.offsetLeft + 6) + 'px'; r.style.top = (m.offsetTop + 8) + 'px';
+}
+window.addEventListener('resize', function () { if (G) placeRail(); }); window.addEventListener('orientationchange', function () { setTimeout(function () { if (G) { render(); } }, 250); });
 function myTurn() { return G && !G.over && !E.seat().ai && UI.view === G.cur && !UI.busy; }
 var SEATC = ['#e8907e', '#3f7fb0', '#5d9c58', '#e3b23c'];
 function renderBar() {
@@ -211,10 +219,11 @@ function renderMap() {
   });
   var v = valleySVG(s, { glow: glow, gain: gain, ghost: ghost, tok: mine && sel && sel.kind === 'tok' ? G.turn.hand[sel.h] : null, hint: UI.hintMove, plan: plan, marks: G.seats[UI.view].ai || UI.view !== firstHuman() ? UI.rivalMark : null, flash: UI.flash, f: 'm' });
   svg.setAttribute('viewBox', v.vb); svg.innerHTML = v.html; UI.flash = null;
+  $$('[data-k]', svg).forEach(function (g) { g.onclick = function () { }; });   // iOS Safari sends no click for plain SVG shapes: a handler makes hex taps work
   svg.setAttribute('aria-label', (UI.view === firstHuman() && !s.ai ? 'Your' : s.name + '\'s') + ' valley');
   var vb = $('#vbanner'), other = UI.view !== firstHuman() && humans() === 1;
   vb.hidden = !other || G.over;
-  if (other) vb.innerHTML = '<b>' + esc(s.name) + '\'s valley</b><span>' + E.score(s).total + ' pts</span>' + (UI.busy || s === E.seat() && s.ai ? '<em>playing now</em>' : '<button type="button" class="btn" id="backB">Back to mine</button>');
+  if (other) vb.innerHTML = '<b>' + esc(s.name) + '\'s valley</b>' + (UI.busy || s === E.seat() && s.ai ? '' : '<button type="button" class="btn" id="backB">Back to mine</button>');
 }
 // the small boards beside yours on a PC: every rival, live, with its score chips and cards
 function renderRivals() {
@@ -645,6 +654,7 @@ function boot() {
   } catch (e) { }
   try { UI.prefs = Object.assign(UI.prefs, JSON.parse(localStorage.getItem('mf_prefs') || '{}')); } catch (e) { }
   document.addEventListener('click', onTap); dragInit();
+  (function lessonsIcon() { var q = $('.gx-bar .gxst-q'); if (q && !q.querySelector('svg')) { q.textContent = ''; q.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.5 9 2.5 12 0v-4.5"/></svg>'; } else if (!q) setTimeout(lessonsIcon, 400); })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && UI.pp && !(window.GX && GX.open)) closePanel(); });
   $('#hintB').onclick = hint;
   GX.onResize(function () { });

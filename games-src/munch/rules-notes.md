@@ -45,7 +45,7 @@ A browser version of the rules of the original game (original publisher, 2001). 
 - **Running away:** roll a d6 for each monster; 5+ gets away.
   - Elf +1, Halfling −1 (base printing), item and monster modifiers apply.
   - Wizard flight gives +1 per discarded card, up to 3.
-  - A monster that "won't pursue" level X or below lets such heroes walk away. Bad Stuff applies monster by monster.
+  - A monster that "won't pursue" level X or below lets such heroes walk away. Mishap applies monster by monster.
   - Removing one monster and fleeing the rest gives no reward.
 - **Death:** you keep your level, races, classes, the two-race/two-class cards and curses. The other players loot one card each, highest level first (ties roll). You come back at the next player's turn and draw 4 + 4 cards at the start of your own.
 - **Items:**
@@ -77,7 +77,7 @@ Monsters' special texts are all live. Some examples:
 - **Tentaclopolis:** chases Elves of any level.
 - **Plus-One:** an identical date with the same boosts, −1 to run away.
 
-The Bad Stuff includes:
+The Mishap includes:
 - the Horde's roll;
 - losing classes (or 3 levels) and losing all Big items;
 - dropping to the lowest level at the table;

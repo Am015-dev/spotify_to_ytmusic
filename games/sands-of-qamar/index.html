@@ -518,7 +518,7 @@ html.land .gx-board{grid-template-rows:auto auto auto auto auto minmax(0,1fr) au
 .asgal h4{margin:10px 0 4px}.asrow{display:flex;flex-wrap:wrap;gap:8px}.asrow figure{margin:0;text-align:center;font:700 13px/1.2 var(--ff-b,system-ui);width:64px}.asrow img{width:56px;height:70px;object-fit:contain;display:block;margin:0 auto 2px}.asrow.show3 figure{width:96px}.asrow canvas.t3d{width:96px;height:96px;display:block}
 .hero3d{position:relative;height:0}.hero3d canvas.t3d{position:absolute;right:4px;top:-8px;width:88px;height:88px;z-index:2;pointer-events:none}
 .chk-ic{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin:0 4px}
-.plpop.up::before{content:'';display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:middle;background:url(media/fx-sparkle.webp) center/contain no-repeat}
+.plpop.up::before{content:'';display:inline-block;flex:none;width:20px;height:20px;margin-right:4px;vertical-align:middle;border-radius:50%;background:#140c06 url(media/fx-sparkle.webp) 42.857% 50%/800% 100% no-repeat}   /* fx-sparkle is an 8-frame strip on black: show the big-star frame as a round badge */
 html.g3d .tok.palm{--sp:var(--g3-palm)}html.g3d .tok.pal{--sp:var(--g3-palace)}
 html.g3d .own.cam{background:var(--pc) var(--g3-camel) center 55%/34px no-repeat}
 html:not(.land) .mcard:not(.empty) .mi{height:26px!important}html:not(.land) .mcard:not(.empty),html:not(.land):not(.short) .mcard:not(.empty){height:46px}
@@ -604,7 +604,7 @@ html body .trk-p i.done{opacity:1;color:#5a3a1e}
 @media (min-width:1024px){html body section.gx-drawer .gx-drawer-body :is(small,p,li,h4 small,.muted){font-size:16px!important}}
 html body .gxc-path .gxc-act small{background:#fff7e4!important;color:#2f1809!important;border-radius:6px}
 @media (min-width:1024px){html body .gxc-path .gxc-act small{font-size:16px!important}}
-html.sk .ab.ghost{background-color:#f6e7c4!important}
+html.sk .ab.ghost{background-color:#f6e7c4!important;background-clip:padding-box!important}   /* the colour stays inside the painted pill (it showed as a square box behind Undo) */
 
 /* W480 polish: bigger tile names and badges on a solid plate; the PC side panel lists the last moves */
 @media (max-width:700px){html body #bd .tile .tn{font-size:15px!important;font-weight:800;background:#fff4d6;border-radius:6px;letter-spacing:-.3px;line-height:19px;color:#2b1306}
@@ -737,7 +737,7 @@ html .tile.owned .tv{top:23px!important;right:3px!important}
 .orow{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .orow .dcard{flex:1 1 90px;min-height:44px}
 .orow .omy{flex:0 0 auto;justify-content:center;background:#2a1a40;min-height:44px;padding:0 10px}
-.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}
+.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}@media (min-width:1024px){.orow .odj em{font-size:14px}}
 .orow .odj.used{filter:saturate(.45) brightness(.8)}
 html.land .orow{flex-direction:column}html.land .orow .dcard{flex:0 0 auto}
 #dinspect{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;padding:14px 56px 12px 16px;background:#fff6dc;color:#2e1a0a;border:3px solid #8a5a1e;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(30,15,5,.5);font:600 15px/1.35 var(--ff-b,system-ui)}
@@ -947,6 +947,8 @@ html.sk-tk:not(.sp3) .tok small{display:none}html.sk-tk:not(.sp3) .tok.palm{--tp
 html.sk-ic2 .e2{font-size:0;display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:1px;background:center/contain no-repeat}
 html.sk-ic2 .e2[data-i=coin]{background-image:url(media/icon-coin.webp)}html.sk-ic2 .e2[data-i=camel]{background-image:url(media/icon-camel.webp)}
 html.sk-ic2 .e2[data-i=basket]{background-image:url(media/icon-basket.webp)}html.sk-ic2 .e2[data-i=djinn]{background-image:url(media/icon-djinn.webp)}
+/* an .e2 holding a real <img class=pic> (seat chips): size to the picture, no second background icon, so the number never slides under it */
+html.sk-ic2 .e2:has(>.pic){width:auto;height:auto;background:none;vertical-align:middle;margin-right:2px}html.sk-ic2 .e2>.pic{display:block}
 /* turn-order slots: greyscale peg slot tinted with the bidder's colour */
 html.sk-spot .spot{background:url(media/ui-spot.webp) center/contain no-repeat,rgba(255,248,230,.75);border-color:transparent;border-radius:6px}
 html.sk-spot .spot.taken{background:url(media/ui-spot.webp) center/contain no-repeat var(--pc);background-blend-mode:multiply}
@@ -971,6 +973,8 @@ html.sk-pl .tile .tv::before{content:'';position:absolute;inset:0;z-index:-1;bor
 html.sk-pl .dcard .dv{background:#8a4a2a;isolation:isolate;position:relative;color:#fff8e8;font-weight:800;line-height:12px;box-shadow:none}
 html.sk-pl .sti{font-style:normal;color:transparent;background:url(media/icon-star.webp) center/contain no-repeat}
 html.sk-pl .mcard:not(.empty){background:url(media/ui-goods-card.webp) center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
+/* a goods card with its name beside the picture is a wide row: the portrait card frame goes behind the picture at the left (centred it sat as a stray white box mid-row) */
+html.sk-pl .mcard:not(.empty):has(>.mn){background:url(media/ui-goods-card.webp) 4px center/auto 100% no-repeat,linear-gradient(#fffdf6,#f1e0bc)}
 html.sk-pl .stat .nm{background:url(media/ui-nameplate.webp) center/100% 100% no-repeat;padding:0 4px;color:#3a2410}
 html.sk-pl .card.dj h4,html.sk-pl .dcard.th{background:url(media/ui-djinn-bar.webp) center/cover no-repeat,#2a1250;color:#ffe9a8;text-indent:10px}
 html.sk-pl #summon b{background:url(media/ui-ribbon.webp) center/100% 100% no-repeat;padding:.3em 1.1em;text-shadow:0 2px 0 #3a1004}
@@ -1182,6 +1186,7 @@ html body #acts .ab.f3x{flex:0 0 48px;min-width:48px;min-height:44px}
    the turn-order track is a row of coin tokens; the grid gets the space; bigger tile names; pc grid never touches the edge. */
 html body #cleg{display:none!important}
 html body #bd .bidt{grid-auto-flow:row!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important}
+@media (max-width:1000px){html.land body #bd .bidt{grid-template-columns:repeat(5,minmax(0,1fr))!important}}   /* phone landscape: 9 chips in the side column read "T..", "f.."; two rows of 5 keep every label whole */
 html body #bd .bidt:has(> .spot:nth-child(10)){grid-template-columns:repeat(6,minmax(0,1fr))!important}
 html body #bd .bidt .spot{min-width:0!important;min-height:52px!important;border-radius:50%/42%!important;border:2px solid #8a5a1e!important;background:radial-gradient(circle at 35% 30%,#fff7d6,#f0cf7a 55%,#c9932f)!important;box-shadow:inset 0 -3px 0 rgba(90,50,10,.35),0 2px 3px rgba(0,0,0,.35)!important;overflow:hidden}
 html body #bd .bidt .spot.taken{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 55%,#fff),var(--pc) 70%)!important;border-color:#fff6dc!important}
@@ -1228,7 +1233,9 @@ html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html
 /* slim status strip: name, score, coins, camels; full cards are in the Players window */
 html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
 html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(min-content,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+/* phone chips: the name never shrinks to "Y…"; the djinn end-points chip lives in the Players drawer instead (no room for four counters) */
+html:not(.land) body #bd .sch .sn{min-width:min-content;overflow:visible;text-overflow:clip}html:not(.land) body #bd .sch .dje{display:none!important}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
 html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 .dtx{display:none}
@@ -1312,6 +1319,10 @@ html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filt
 html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
 html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
 html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
+html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}html body #bd #grid .tile.pt-t5 .ms .mp{--ms:calc(var(--pms) * .44)!important}html body #bd #grid .tile.pt-t5 .ms .mg b{margin-left:-6px}
+/* crowded tiles: the ×N badge takes its own room beside its stack (in flow), so it never covers the next tribe's pawn */
+html body #bd #grid .tile[class*=pt-t] .ms .mg b{position:relative!important;right:auto!important;bottom:auto!important;margin-left:calc(var(--pms) * -.1);align-self:flex-end}
+html body #bd #grid .tile[class*=pt-t] .ms{column-gap:3px!important;flex-wrap:nowrap!important;align-content:flex-end!important}   /* one row (its width is measured by ptFit); small pawns sit down on the name plate, clear of the value disc */
 html body #bd #grid .tile .ms .mg b{position:absolute!important;right:-10px!important;bottom:-1px!important;top:auto!important;left:auto!important;min-width:calc(var(--pbf) + 7px);height:calc(var(--pbf) + 6px);box-sizing:border-box;padding:0 3px!important;border-radius:99px;
   background:#2a1608!important;border:1.5px solid #fff3d0!important;color:#fff!important;font:900 var(--pbf)/calc(var(--pbf) + 3px) var(--ff-b,system-ui)!important;font-size:var(--pbf)!important;letter-spacing:0!important;text-align:center;z-index:3;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 html body #bd #grid .tile .ms>.mp.h{margin:0 1px;transform:translateY(-3px)}
@@ -1405,7 +1416,8 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
-@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
+html body .gx-bar .gxst-q,html body .gxst-q.gxst-qfix{display:none!important}   /* UI-BAR 4: at most 5 bar buttons on every size; Lessons stays in Menu > Learn to play and on the start screen */
+@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}html.skipon body #bd #line{min-height:44px;box-sizing:border-box;align-items:center}}   /* the 44 px Skip sits inside the line, not over the track below */
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
 html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
@@ -1413,7 +1425,7 @@ html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important
 @keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
 @media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
 /* the claim note: short, fades fast; the first one carries the ring legend on a second line */
-#cnote.two{white-space:pre;font-size:13px}
+#cnote.two{white-space:pre;font-size:13px}@media (min-width:1024px){#cnote,#cnote.two{font-size:16px}}   /* UI-BAR 1: 16 px on wide screens */
 /* turn-order sheet after your bid: one row of small chips */
 html.bidmin:not(.land) body #bd #whead{min-height:0}
 html.bidmin:not(.land) body #bd #acts{padding:4px!important}
@@ -1422,6 +1434,16 @@ html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bid
 html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
 .gxh-card .gxh-rx{white-space:pre-line}
 @media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
+html body #bd #grid .tile .mp,html body #bd #grid .tile .mg,html body #bd #grid .tile .mg b{pointer-events:none}   /* a pawn that pokes past its tile (lifted hand, crowded stack) never takes the tap meant for the tile under the finger */
+html body #bd #grid .tile.owned .ms{transform:none!important}   /* the old 6 px nudge pushed a claimed tile's people into its name plate */
+html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}html body #bd #grid .tile.pt-t4 .ms,html body #bd #grid .tile.pt-t5 .ms{column-gap:1px!important}   /* crowded: start at the left edge so any spill is measurable (centred, it spilled out both sides) */
+/* 5 tribes on one tile cannot fit one row: two rows over the tile's whole height, real stacked pawns (as on a board) and no count chips (long-press lists the counts) */
+html body #bd #grid .tile.pt-t6 .ms{flex-wrap:wrap!important;top:2px!important;align-content:flex-end!important;row-gap:1px!important;column-gap:4px!important;justify-content:center!important}
+html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:inline-block!important;margin-left:calc(var(--pms) * -.3)!important}html body #bd #grid .tile.pt-t6 .ms .mg b{display:none!important}
+/* micro board (a sheet took most of the phone): value discs and camels shrink to the cell, pawns wait until the sheet closes */
+html body #bd #grid.ptmicro .tile .ms,html body #bd #grid.ptmicro .tile .tn,html body #bd #grid.ptmicro .tile .tk{display:none!important}
+html body #bd #grid.ptmicro .tile .tv{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}html body #bd #grid.ptmicro .tile .ob{left:1px!important;top:1px!important}
+html body #bd #grid .tile.pt-t7 .ms .mp{--ms:calc(var(--pms) * .5)!important}html body #bd #grid .tile.pt-t7 .ms>.mp.h{margin:0 -1px!important;transform:none!important}html body #bd #grid .tile.pt-t7 .ms{column-gap:2px!important;row-gap:0!important}   /* 10+ people plus your lifted hand */
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -3564,7 +3586,7 @@ const GX={key:'gx',open:null,
     var t = el('div', 'gxc-sh-t');
     t.appendChild(el('small', null, 'Act ' + c.act + ' · Chapter ' + (chapters().indexOf(c) + 1) + (c.boss ? ' · Boss' : '')));
     t.appendChild(el('h3', null, c.title));
-    t.appendChild(el('div', 'gxc-dim', (c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name));
+    t.appendChild(el('div', 'gxc-dim', c.opponent.label || ((c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name)));   // label: optional, e.g. 'Rivals: Pip and Tansy'
     top.appendChild(t); sh.appendChild(top);
     var g = el('div', 'gxc-goal'); g.appendChild(el('b', null, 'Goal')); g.appendChild(el('span', null, c.goal.text)); sh.appendChild(g);
     if (c.twist) { var tw = el('div', 'gxc-twist'); tw.appendChild(el('b', null, c.boss ? 'Boss rule' : 'Special rule')); tw.appendChild(el('span', null, ruleText(c.twist.text))); sh.appendChild(tw); }
@@ -6804,6 +6826,8 @@ function go(m){if(m&&m.act==='f3plan'){UI.chz=null;return f3Plan(m.o)}UI.chz=nul
   const r=performMove(m,s);if(G&&!G.move)UI.moveSnap=G.step==='move'?UI.moveSnap:null;
   if(!r.success&&mine){toast('You cannot do that now.');console.error(r.error)}}
 function toast(t){const el=$('#line');if(!el)return;el.textContent=t;clearTimeout(UI.tt);UI.tt=setTimeout(()=>{if(G)renderLine()},1800)}
+// iOS WebKit fires no click on plain divs (tiles, seats) unless an ancestor below document has a click listener: without this, every tile tap is dead on iPhone.
+document.documentElement.addEventListener('click',()=>{});
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-tile],[data-seat],input[type=checkbox]');if(!b)return;const d=b.dataset;
   if(d.chz!=null){const c=UI.chz;if(c&&c.opts[+d.chz])go(c.opts[+d.chz].m);return}
   if(UI.chz&&!b.closest('#chz')){UI.chz=null;render();return}   // R25: while a chooser is open everything else is dimmed; a tap there just closes the chooser
@@ -7222,7 +7246,7 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   GXH.bulb({el:'#whatbtn',suggest:hlpSuggest,rulesFor:hlpPhase});try{GXH.setEnabled(false)}catch(e){}   // bubbles live only in Learn to play; the bulb is the Hints button "What should I do?"
   const hm=document.getElementById('gxhmenu');if(hm)hm.innerHTML=GXH.settingsHTML({rowClass:'',btnClass:'btn sm'});
   // a tap that lands on a bubble only dismisses it (the board under it must not act)
-  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sw=Date.now()},true);
+  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const cs=getComputedStyle(b);if(b.contains(e.target)&&cs.visibility!=='hidden'&&+cs.opacity>0.05)sw=Date.now()},true);   // only a tap really ON a visible bubble is eaten (an invisible 'on' bubble over a tile ate every tap: iPhone game stuck)
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
   document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
@@ -7900,7 +7924,7 @@ function feedRender(){const e=feedEl();if(!e)return;if(!G||G.over||G.phase==='bi
   const key=G.logN+':'+rows.length+':'+G.pl.length;e.hidden=!rows.length;if(e.dataset.k!==key||!e.firstChild){e.dataset.k=key}feedHtml(e,rows);feedPlace(e)}
 function feedPlace(e){if((typeof PLQB!=='undefined'&&PLQB)||document.querySelector('.plpop')){e.style.visibility='hidden';return}   // a score pop is up: keep clear of it
     // between the status rows above and the buttons below, never over either
-  let top=0;for(const id of ['seats','line','trk','trk2','whatbtn']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.bottom>top&&r.left>innerWidth*.6)top=r.bottom}}
+  let top=0;for(const id of ['seats','line','trk','trk2','whatbtn','mkt']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.bottom>top&&r.left>innerWidth*.6)top=r.bottom}}
   let bot=innerHeight;for(const id of ['acts','mine']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.top<bot&&r.height>4&&r.left>innerWidth*.6)bot=r.top}}
   for(const x of document.querySelectorAll('#acts button,#acts .arow,#mine button,#skipai')){if(x.hidden||!x.getClientRects().length)continue;const r=x.getBoundingClientRect();if(r.height>4&&r.right>innerWidth*.6&&r.top<bot)bot=r.top}   // F3: every button row counts (the path confirm row sits above the box)
   const h=bot-top-24;if(h<130){e.style.visibility='hidden';return}e.style.visibility='';e.style.top=(top+10)+'px';e.style.bottom='auto';e.style.maxHeight=h+'px';while(e.scrollHeight>e.clientHeight+1&&e.querySelectorAll('.fd-row').length>1)e.lastElementChild.remove()}
@@ -7959,6 +7983,7 @@ function claimNote(f){if(!G||UI.sim||G.over||f.p==null||f.x==null)return;const t
   UI.cflash={i:t.i,until:Date.now()+800};
   let el=document.getElementById('cnote');if(!el){el=document.createElement('div');el.id='cnote';el.setAttribute('role','status');el.setAttribute('data-help','');document.body.appendChild(el)}
   let seen=0;try{seen=localStorage.getItem('soq_legend')}catch(e){}if(!seen){try{localStorage.setItem('soq_legend','1')}catch(e){}line+='\nRing = owner · palm +3 · palace +5'}   // the first time, the legend rides on the same note: one place, never over the tray
+  if(seen){setTimeout(()=>{try{renderGrid()}catch(e){}},0);return}   // say it once: after the first (legend) note the status line + tile flash tell each claim
   el.style.setProperty('--pc',PCOL[p.i]);el.textContent=line;el.classList.toggle('two',!seen);cnotePlace(el);
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(UI.cnT);UI.cnT=setTimeout(()=>el.classList.remove('on'),seen?2600:4200);
   setTimeout(()=>{try{renderGrid()}catch(e){}},0)}
@@ -8046,8 +8071,8 @@ function f3Opts(list){const ok=list.filter(o=>{if(o.steps===undefined)o.steps=f3
 function f3Plan(o,opts){const steps=o.steps||f3Try(o,false)||f3Try(o,true);if(!steps){toast('That path does not work. Try another tile.');return}
   F3.opts=opts&&opts.length>1?opts:null;F3.plan={key:f3Key(),e:o.e,c:o.c,n:o.n,steps,path:steps.map(m=>m.tile),o};render()}
 function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
-function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;const q=pl.steps.slice();
-  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}go(m);setTimeout(tick,ANIM?150:0)};tick()}
+function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;F3.t0=Date.now();const q=pl.steps.slice();
+  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}try{go(m)}catch(e){F3.playing=false;console.error(e);return}F3.t0=Date.now();setTimeout(tick,ANIM?150:0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
 function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
   if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
@@ -8085,7 +8110,8 @@ document.addEventListener('click',e=>{try{const st=typeof gdStep==='function'?gd
   if(hl){hl.classList.remove('f3pulse');void hl.offsetWidth;hl.classList.add('f3pulse')}setTimeout(()=>{try{toast('Not that one. Tap '+f3Label(st)+'.')}catch(x){}},30)}catch(x){}},true);
 
 // called from ui.js
-function f3TileTap(i){if(F3.playing)return true;try{if(f3Mine()&&!UI.chz){const ends=f3Ends()[i];const vm=validMoves(G.cur);const stepHere=vm.some(m=>m.act==='step'&&m.tile===i);
+function f3TileTap(i){if(F3.playing&&Date.now()-(F3.t0||0)<3000)return true;F3.playing=false;   // a walk that stopped without clearing the flag must not swallow every later tap (iPhone game got stuck)
+  try{if(f3Mine()&&!UI.chz){const ends=f3Ends()[i];const vm=validMoves(G.cur);const stepHere=vm.some(m=>m.act==='step'&&m.tile===i);
     if(ends&&ends.length&&!stepHere){const os=f3Opts(ends);if(os.length){f3Plan(os[0],os);return true}}
     if(stepHere){F3.plan=null;F3.opts=null}}}catch(e){console.error(e)}return false}
 function f3ActsHtml(){try{const pl=f3Live();if(pl){const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];let h='';
@@ -8097,7 +8123,9 @@ function f3Line(){try{if(F3.playing&&G&&G.move)return 'Dropping along the path�
 // the 'who stays on this tile' chooser sits in the action row at the bottom, never over the goods row or the board
 function f3DockChz(){const el=document.getElementById('chz');if(!el||el.hidden||!UI.chz||!G||G.step!=='move'||!G.move||!UI.chz.opts.every(o=>!o.m||o.m.act==='step'))return;
   const ac=document.getElementById('acts');if(!ac)return;const r=ac.getBoundingClientRect();if(!r.width)return;const h=52;const S=(k,v)=>el.style.setProperty(k,v,'important');
-  S('left','6px');S('right','6px');S('width','auto');S('top',Math.min(innerHeight-h-2,r.top)+'px');S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a')}
+  S('left','6px');S('right','6px');S('width','auto');const gb=(document.getElementById('grid')||ac).getBoundingClientRect().bottom;S('top',Math.min(innerHeight-h-2,Math.max(r.top,gb+4))+'px');   // never over the bottom row of tiles when there is room under the grid
+  S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a');
+  if(innerWidth>=700){S('width','max-content');S('right','auto');const w=el.offsetWidth;S('left',Math.round(Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2)))+'px')}}   // wide screens: as wide as its buttons, centred on the action row (full width it was an empty bar)
 {const pc=placeChz;placeChz=function(){pc.apply(this,arguments);try{f3DockChz()}catch(e){}}}
 function f3After(){try{f3Draw();f3Warn();f3Sold();f3Shadow()}catch(e){console.error(e)}}
 
@@ -8930,8 +8958,14 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
+  const micro=ch<34;g.classList.toggle('ptmicro',micro);if(micro){const v=Math.max(14,Math.round(Math.min(ch,cw)*.8));g.style.setProperty('--tvs',v+'px');g.style.setProperty('--tvf','12px');g.style.setProperty('--cam',v+'px')}   // a sheet squeezed the board: a small map of values and owners, nothing piled on top
   // a crowded tile draws its pawns smaller rather than spilling out of the box
-  for(const e of g.querySelectorAll('.tile .ms')){e.parentNode.classList.remove('pt-t1','pt-t2');if(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2){e.parentNode.classList.add('pt-t1');if(e.scrollHeight>e.clientHeight+2)e.parentNode.classList.add('pt-t2')}}}
+  // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
+  ptCrowd(g)}
+// a crowded tile draws its pawns smaller, one size at a time, until they fit (also after a bare renderGrid, e.g. the claim flash)
+function ptCrowd(g){g=g||$('#grid');if(!g)return;const LV=['pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6','pt-t7'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();if([...e.children].some(c=>{const q=c.getBoundingClientRect();return q.width&&q.top<r.top-1}))return true;return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
+  for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
+(function(){if(typeof renderGrid!=='function')return;const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);try{ptCrowd()}catch(e){}return r}})();
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
 // ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
 function ptPawn(c,big){return `<i class="mp${big?' lg':''}" data-c="${c}"></i>`}

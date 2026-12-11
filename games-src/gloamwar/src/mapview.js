@@ -1,7 +1,7 @@
 /* Gloamwar map view: a woodcut-and-ink map on aged parchment (SVG). Static layer drawn once; tokens and highlights redrawn on render.
    Pan with one finger, pinch or wheel to zoom, tap a region or a token. MV.render(G, hl) ; MV.focus(rid) ; MV.onTap = fn(kind, rid). */
 var MV = { k: 0.4, tx: 0, ty: 0, minK: 0.3, maxK: 2.6, onTap: null, hl: null, keep: {}, target: null };
-var OWN = { D: '#2f5fb8', G: '#a51d1d', N: '#a59d84' }, OWNS = { D: '#2a0d38', G: '#140608' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
+var OWN = { D: '#4f6f9e', G: '#9a4034', N: '#b3a47c' }, OWNS = { D: '#22304e', G: '#3a120c' };   // side colours: Empire lapis edged purple, Night Court deep red edged black, neutral muted
 var SVGNS = 'http://www.w3.org/2000/svg';
 var KILN = [872, 958];
 var ROAD_PTS = null;
@@ -30,16 +30,19 @@ function mapStatic() {
   h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#tex)" pointer-events="none"/>');
   if (window.GWIMG) h.push('<rect class="terr" width="' + MAPW + '" height="' + MAPH + '" fill="url(#terr)" pointer-events="none" style="mix-blend-mode:multiply" opacity=".78"/>');
   h.push('</g>');
+  var LKP = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .011' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .17 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23p)'/%3E%3C/svg%3E";   // painted-paper grain (look.css), one cached tile
+  h.push('<pattern id="lkpaper" width="600" height="600" patternUnits="userSpaceOnUse"><image href="' + LKP + '" width="600" height="600"/></pattern>');
+  h.push('<rect class="lkpaper" width="' + MAPW + '" height="' + MAPH + '" fill="url(#lkpaper)" pointer-events="none" style="mix-blend-mode:multiply" opacity=".6"/>');
   LAKES.forEach(function (l) { h.push('<path d="' + polyD(l) + '" fill="' + SEA + '" stroke="#0d0a07" stroke-width="3"/><path d="' + polyD(l) + '" fill="url(#waves)"/>'); });
   // nation borders: thick dark line where the nation changes
   var seen = {};
   REGIONS.forEach(function (r) {
     for (var i = 0; i < r.poly.length; i++) {
-      var a = r.poly[i], b = r.poly[(i + 1) % r.poly.length], key = [a, b].map(String).sort().join('|'); if (seen[key]) { var o = seen[key]; if (o.nat !== r.nat) h.push('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#0d0a07" stroke-width="5" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); continue; }
+      var a = r.poly[i], b = r.poly[(i + 1) % r.poly.length], key = [a, b].map(String).sort().join('|'); if (seen[key]) { var o = seen[key]; if (o.nat !== r.nat) h.push('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#2a1a0c" stroke-width="3.4" stroke-opacity=".85" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); continue; }
       seen[key] = r;
     }
   });
-  h.push('<path d="' + polyD(COAST) + '" fill="none" stroke="#0d0a07" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>');
+  h.push('<path d="' + polyD(COAST) + '" fill="none" stroke="#2a1a0c" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>');
   h.push('<rect width="' + MAPW + '" height="' + MAPH + '" fill="url(#vig)" pointer-events="none"/>');
   RIVERS.forEach(function (rv) { var d = smoothPath(rv.pts); h.push('<path class="ico-river" d="' + d + '" fill="none" stroke="#0d0a07" stroke-width="8" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/><path d="' + d + '" fill="none" stroke="#6fb0dc" stroke-width="4.4" stroke-linecap="round" clip-path="url(#land)" pointer-events="none"/>'); });
   // mountain walls: impassable
@@ -210,7 +213,7 @@ MV.spread = function () {
         }
         if (!noPl) fixed.forEach(function (f) { var cx = a.x + a.cx * s, cy = a.y + a.cy * s, px = a.hx * s + f.h - Math.abs(cx - f.x), py = a.hy * s + f.h - Math.abs(cy - f.y); if (px > 0 && py > 0) { if (px < py) a.x += (cx >= f.x ? 1 : -1) * px; else a.y += (cy >= f.y ? 1 : -1) * py; moved = true; } });
         if (zb) { var cx2 = a.x + a.cx * s, cy2 = a.y + a.cy * s, w = a.hx * s, h = a.hy * s; if (cx2 + w > zb.l && cx2 - w < zb.r && cy2 + h > zb.t && cy2 - h < zb.b) { var up = cy2 + h - zb.t, rt = zb.r - (cx2 - w); if (up < rt) a.y -= up; else a.x += rt; moved = true; } }
-        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
+        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = a.g.id === 'company' ? 30 : 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
         var ex = a.hx * s + 3, ey = a.hy * s + 3; a.x = Math.min(MAPW - ex - a.cx * s, Math.max(ex - a.cx * s, a.x)); a.y = Math.min(MAPH - ey - a.cy * s, Math.max(ey - a.cy * s, a.y));
       }
       if (!moved) break;
@@ -221,7 +224,8 @@ MV.spread = function () {
   var s = 1; while (!run(s) && s > 0.89) s -= 0.04;
   if (!run(s)) { s = 1; while (!run(s, true) && s > 0.89) s -= 0.04; }   // too crowded to also dodge the settlement plates: tokens may cover a plate before they cover each other
   MV.shr = s; MV.vars(s);
-  it.forEach(function (a) { a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
+  it.forEach(function (a) { if (a.g.id === 'company') { var far = Math.hypot(a.x - a.x0, a.y - a.y0); if (far > 30) { a.x = a.x0 + (a.x - a.x0) * 30 / far; a.y = a.y0 + (a.y - a.y0) * 30 / far; } }   // the relic stays on its region, whatever else is pushed
+    a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
 };
 MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || !REG[rid]) return; f.setAttribute('d', polyD(REG[rid].poly)); f.style.opacity = '1'; clearTimeout(MV.ft); MV.ft = setTimeout(function () { f.style.opacity = '0'; }, 700); };
 // ---------------------------------------------------------------- camera

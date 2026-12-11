@@ -78,18 +78,18 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 60. The helper cannot be promised more treasure than the monsters give.
 61. Nobody can help against Menacing Pergola.
 62. If hero and helper still lose, both must run away, each rolling separately.
-63. A helper's Bad Stuff applies to the helper only; a helper caught gets it too.
+63. A helper's Mishap applies to the helper only; a helper caught gets it too.
 
 ## Running away
 
 64. A roll of 5 or 6 escapes.
 65. A roll of 4 or less is caught.
-66. A caught hero suffers the monster's Bad Stuff (Limping Imp: lose a level).
+66. A caught hero suffers the monster's Mishap (Limping Imp: lose a level).
 67. An escaped hero suffers nothing.
-68. Bad Stuff that kills (Horned Inferno): the hero dies.
+68. Mishap that kills (Horned Inferno): the hero dies.
 69. A level can never drop below 1.
 70. With two monsters, roll once for EACH monster.
-71. Escaping one monster but not the other: Bad Stuff only from the one that caught you.
+71. Escaping one monster but not the other: Mishap only from the one that caught you.
 72. Elves get +1 to run away.
 73. Items that help running away add to the roll (Sprint Sneakers +2).
 74. A monster's own run-away modifier applies (Kamikaze Toads -1; Limping Imp +1).
@@ -198,13 +198,13 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 
 ## Monsters
 
-153. Bad Stuff: Pinch Mites take armor and everything worn below the waist.
+153. Mishap: Pinch Mites take armor and everything worn below the waist.
 154. You cannot run away from Pinch Mites.
 155. Hairy Hat-Muncher takes your headgear if you are caught.
 156. Kamikaze Toads: lose 2 levels.
 157. The Endless Goblin Horde: roll 1-2 and you die, otherwise lose that many levels.
 158. Gnawers: no items or bonuses count against them, level only.
-159. Gnawers Bad Stuff: your level drops to the lowest at the table.
+159. Gnawers Mishap: your level drops to the lowest at the table.
 160. Timeshare Pitchman: your level does not count.
 161. Hovering Sniffer: an item worth 200+ gold bribes it away.
 162. Garlic Gargle kills a Hovering Sniffer outright.
@@ -253,3 +253,7 @@ Open interpretations ([H]): Halfling keeps the printed -1 to run away (the 2010 
 199. Uninvited Guest can only be played during a fight, with a monster from your hand.
 200. Sticky Paste: a hero who gets away must roll again.
 201. Porter can be played at any time, even in a fight.
+
+## Turn
+
+202. Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer.

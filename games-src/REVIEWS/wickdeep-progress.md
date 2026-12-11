@@ -109,3 +109,16 @@ Fixed:
 - Fixed (stuck loop): a push target tile at the board's bottom edge sat under the hand panel and could not be tapped; when centring the camera does not free a lit tile, the board zooms out.
 - Replay seed 84: scenario 4 won, map, scenario 5 won; 0 dead, 0 stuck, 0 errors.
 - Replay seed 85: scenario 4 won, scenario 5 won; 0 dead, 0 stuck, 0 errors (1 one-step highlight on a hand arrow as it hides).
+
+## 10 Dec 18:xx UTC (seed 101 full replay)
+- Replay seed 101 (tutorial, scenarios 1-2): 0 dead, 0 stuck, 0 errors.
+- Fixed: in round 1 the foe to hit could be outside the phone's board view, so no target glowed and the player could only Skip; the camera now moves halfway between the hero and that foe. (A first try that centred on the foe shared state with the covered-tile logic and looped; not pushed.)
+- Checked: after a road event the "Back to the map" button appears on phones.
+
+## 11 Dec: final series green
+- Fixed: coach ringed a fallback hex when the helper's hex/target was off screen (exit walk went astray); off-edge lit hex now recentred; stale animations after a fast Continue (md.fam / k.indexOf errors); scenario start clears UI.busy.
+- Test tools: random taps no longer skip the Sound Wall card; sensible bot waits for a covered highlight; lessons test waits for the target to settle.
+- Result: 3 consecutive WebKit iPhone 15 runs, scenarios 1-5 win + loss, 0 stuck, 0 errors. See wickdeep-final.md.
+
+## 11 Dec: round 2 (axe + strict review 4.8/10)
+- Axe colour contrast clean; all 12 reviewer findings fixed with WebKit evidence; see wickdeep-round2-final.md.

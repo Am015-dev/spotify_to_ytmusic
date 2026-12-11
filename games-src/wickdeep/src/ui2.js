@@ -202,6 +202,7 @@ function renderDock0() {
       }
       setPrompt(H.n + ': ' + A.n + ' damage ' + (A.n >= f.hp ? 'knocks you out' : '(HP ' + f.hp + ' → ' + (f.hp - A.n) + ')') + ', or lose cards to ignore it', [{ t: 'Take it', cls: 'warn', fn: function () { doMove({ t: 'take' }); } }].concat(f.disc.length >= 2 ? [{ t: 'Lose 2 played', fn: function () { UI.b2 = []; renderDock(); } }] : []));
       E.validMoves(G).filter(function (m) { return m.t === 'block'; }).forEach(function (m) { var el = cardEl(m.c); el.addEventListener('click', function () { doMove(m); }); tray.appendChild(el); });
+      itemsCol(f);   // armour can be used as the hit lands
       tray.insertBefore(infoP('Ignore all ' + A.n + ' damage by losing cards for the rest of this scenario: tap 1 card from your hand below, or Lose 2 played. Fewer cards = fewer turns before you tire out.'), tray.firstChild); return;
     }
   }
@@ -365,12 +366,26 @@ function doMove(mv) {
 async function play(evs) {
   UI.busy = true; UI.fast = false; refresh();
   // every animation step is capped at 3 s: a missing animationend/transitionend (WebKit) can never keep input locked
-  for (var i = 0; i < evs.length; i++) { try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) { console.error(e); } }
+  var g0 = G;   // a new game started while these events play (Continue tapped fast): drop the old game's leftovers, they belong to a board that is gone
+  for (var i = 0; i < evs.length; i++) { if (G !== g0) return; try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) { console.error(e); } }
+  if (G !== g0) return;
   UI.busy = false; UI.view = null; UI.actId = null; $('modc').hidden = true;
   if (CAM.fit) fitCam();
   refresh();
   if (G.done) { var bn = WDFeel.banner(G.done.won ? 'VICTORY!' : 'DEFEAT', !G.done.won); setTimeout(showResult, speed(bn ? 1700 : 700)); }
   else if (G.ask && G.ask.h === 'sel' && evs.some(function (e) { return e.e === 'round'; })) toast('Round ' + G.round + ': pick cards');
+  else autoOne();
+}
+// a step with only one possible answer plays itself (a half with nothing in reach, a stun, a short rest with a full hand); the toast says why
+function autoOne() {
+  if (!G || G.done || !G.ask || UI.busy || UI.tut || UI.lesson || (window.GXST && GXST.active && GXST.active())) return;
+  var A = G.ask, vm = E.validMoves(G), f = E.fig(G, A.id) || curFig(), mv = null, why = '';
+  if (vm.length === 1 && vm[0].t === 'skip') { mv = vm[0]; why = A.h === 'target' ? 'Nothing in reach to hit' : A.h === 'heal' ? 'Nobody to heal' : 'Nothing to do'; }
+  else if (vm.length === 1 && vm[0].t === 'ok') { mv = vm[0]; why = 'Stunned: this turn is lost'; }
+  else if (A.h === 'srest' && !A.must && f && f.hand.length >= 4 && vm.some(function (m) { return m.t === 'nosrest'; })) { mv = { t: 'nosrest' }; why = (f ? D.HERO[f.cls].n + ' has ' + f.hand.length + ' cards: no short rest' : 'No short rest'); }
+  if (!mv) return;
+  toast(why);
+  setTimeout(function () { if (G && G.ask === A && !UI.busy) doMove(mv); }, speed(650));
 }
 function vf(id) { return UI.view && UI.view.m[id]; }
 function float(id, text, cls) {
@@ -378,7 +393,7 @@ function float(id, text, cls) {
   var s = toScreen(pos), d = document.createElement('div'); d.className = 'fl ' + (cls || 'info'); d.textContent = text; d.style.left = s.x + 'px'; d.style.top = (s.y - CAM.z * 0.6) + 'px';
   $('floats').appendChild(d); setTimeout(function () { d.remove(); }, 950);
 }
-function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v > 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
+function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v >= 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
 function logLine(t) { UI.log = UI.log || []; UI.log.push(t); if (UI.log.length > 300) UI.log.shift(); }
 async function playEv(e) {
   var v, f;
@@ -407,13 +422,13 @@ async function playEv(e) {
       draw(); return;
     }
     case 'door': sfx('door'); toast('A door opens'); if (CAM.fit) fitCam(); draw(); logLine('A door opens.'); return sleep(speed(350));
-    case 'reveal': return;
+    case 'reveal': CAM.fit = true; fitCam(true); draw(); return sleep(speed(250));   // a new room: frame it with the heroes so its foes are never under the hand panel
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); return sleep(speed(e.e === 'summon' ? 300 : 60));
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; clearTimeout(mc._t); mc._t = setTimeout(function () { mc.hidden = true; }, 2500);
       var cards = [e.mod].concat(e.other ? [e.other] : []);
-      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'best' : e.dis ? 'worst' : '') : 'other') + '</small>'; mc.appendChild(d); }); });
+      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? 'kept: worse' : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
       lab.textContent = e.nul ? 'Miss!' : (e.x2 ? 'Hit ' + e.base + ' ×2' : 'Hit ' + e.base + ' ' + mv0) + (e.sh ? ' − shield ' + e.sh : '') + ' = ' + e.dmg; mc.appendChild(lab);
       sfx(e.x2 ? 'crit' : e.nul ? 'miss' : 'hit');

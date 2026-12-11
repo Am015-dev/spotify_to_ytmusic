@@ -81,17 +81,17 @@ R('Helping','The helper takes the number of treasures bargained for, the hero th
 R('Helping','The helper cannot be promised more treasure than the monsters give.','P(0).lvl=1;fightNow(0,"toads");const m=validMoves(0).filter(x=>x.act==="ask");return E(1,Math.max(...m.map(x=>x.opt)))');
 R('Helping','Nobody can help against Menacing Pergola.','P(0).lvl=1;fightNow(0,"pergola");return E(false,validMoves(0).some(m=>m.act==="ask"))');
 R('Helping','If hero and helper still lose, both must run away, each rolling separately.','P(0).lvl=1;P(1).lvl=1;fightNow(0,"hatmuncher");act({act:"ask",tgt:1,opt:0},0);act({act:"opt",opt:"yes"},1);rig(6,6);act({act:"run"},0);return E([0,1],G.out.runs.map(r=>r.w).sort())');
-R('Helping','A helper\'s Bad Stuff applies to the helper only; a helper caught gets it too.','P(0).lvl=1;P(1).lvl=4;fightNow(0,"toads");G.cb.mb=20;act({act:"ask",tgt:1,opt:0},0);act({act:"opt",opt:"yes"},1);rig(6,1);act({act:"run"},0);return ALL(E(1,P(0).lvl),E(2,P(1).lvl))');
+R('Helping','A helper\'s Mishap applies to the helper only; a helper caught gets it too.','P(0).lvl=1;P(1).lvl=4;fightNow(0,"toads");G.cb.mb=20;act({act:"ask",tgt:1,opt:0},0);act({act:"opt",opt:"yes"},1);rig(6,1);act({act:"run"},0);return ALL(E(1,P(0).lvl),E(2,P(1).lvl))');
 
 // ============================ RUNNING AWAY ============================
 R('Running away','A roll of 5 or 6 escapes.','P(0).lvl=1;fightNow(0,"hatmuncher");rig(5);act({act:"run"},0);return E(true,G.out.runs[0].ok)');
 R('Running away','A roll of 4 or less is caught.','P(0).lvl=3;fightNow(0,"hatmuncher");rig(4);act({act:"run"},0);return E(false,G.out.runs[0].ok)');
-R('Running away','A caught hero suffers the monster\'s Bad Stuff (Limping Imp: lose a level).','P(0).lvl=5;fightNow(0,"imp");G.cb.mb=20;rig(1);act({act:"run"},0);return E(4,P(0).lvl)');
+R('Running away','A caught hero suffers the monster\'s Mishap (Limping Imp: lose a level).','P(0).lvl=5;fightNow(0,"imp");G.cb.mb=20;rig(1);act({act:"run"},0);return E(4,P(0).lvl)');
 R('Running away','An escaped hero suffers nothing.','P(0).lvl=5;fightNow(0,"imp");G.cb.mb=20;rig(5);act({act:"run"},0);return E(5,P(0).lvl)');
-R('Running away','Bad Stuff that kills (Horned Inferno): the hero dies.','P(0).lvl=5;fightNow(0,"inferno");rig(1);act({act:"run"},0);return E(true,P(0).dead)');
+R('Running away','Mishap that kills (Horned Inferno): the hero dies.','P(0).lvl=5;fightNow(0,"inferno");rig(1);act({act:"run"},0);return E(true,P(0).dead)');
 R('Running away','A level can never drop below 1.','P(0).lvl=1;fightNow(0,"toads");rig(1);act({act:"run"},0);return E(1,P(0).lvl)');
 R('Running away','With two monsters, roll once for EACH monster.','P(0).lvl=1;fightNow(0,"imp");const g=give(1,"uninvited"),t=give(1,"toads");G.cb.stage="others";G.cb.ord=[1,2,3];G.cb.oi=0;act({act:"play",card:g,tgt:t},1);G.cb.stage="act";G.cb.mb=20;act({act:"run"},0);return E(2,G.cb?G.cb.runs.length:G.out.runs.length)');
-R('Running away','Escaping one monster but not the other: Bad Stuff only from the one that caught you.','P(0).lvl=6;fightNow(0,"imp");const g=give(1,"uninvited"),t=give(1,"toads");G.cb.stage="others";G.cb.ord=[1,2,3];G.cb.oi=0;act({act:"play",card:g,tgt:t},1);G.cb.stage="act";G.cb.mb=20;const first=G.cb.mons[0];rig(6,1);act({act:"run"},0);return E(4,P(0).lvl)');
+R('Running away','Escaping one monster but not the other: Mishap only from the one that caught you.','P(0).lvl=6;fightNow(0,"imp");const g=give(1,"uninvited"),t=give(1,"toads");G.cb.stage="others";G.cb.ord=[1,2,3];G.cb.oi=0;act({act:"play",card:g,tgt:t},1);G.cb.stage="act";G.cb.mb=20;const first=G.cb.mons[0];rig(6,1);act({act:"run"},0);return E(4,P(0).lvl)');
 R('Running away','Elves get +1 to run away.','P(0).race.push(inst("elf"));fightNow(0,"hatmuncher");return E(1,runMod(P(0),G.cb,G.cb.mons[0]))');
 R('Running away','Items that help running away add to the roll (Sprint Sneakers +2).','wear(0,"sneakers");fightNow(0,"hatmuncher");return E(2,runMod(P(0),G.cb,G.cb.mons[0]))');
 R('Running away','A monster\'s own run-away modifier applies (Kamikaze Toads -1; Limping Imp +1).','fightNow(0,"toads");const a=runMod(P(0),G.cb,G.cb.mons[0]);endCombat();G.phase="main";fightNow(0,"imp");return E([-1,1],[a,runMod(P(0),G.cb,G.cb.mons[0])])');
@@ -184,13 +184,13 @@ R('Curses','Ring of Undoing cancels a curse (the victim is asked).','P(0).lvl=3;
 R('Curses','Lucky Flip-Flops block curses you kick open, but not curses other players play.','P(0).lvl=3;wear(0,"flipflops");G.door.push(inst("hexlvl"));act({act:"kick"},0);const a=P(0).lvl;const c=give(1,"hexlvl");G.active=1;act({act:"play",card:c,tgt:0},1);return E([3,2],[a,P(0).lvl])');
 
 // ============================ MONSTER CARDS ============================
-R('Monsters','Bad Stuff: Pinch Mites take armor and everything worn below the waist.','wear(0,"jerkin");wear(0,"stompy");wear(0,"swash");P(0).lvl=1;fightNow(0,"mites");G.cb.mb=9;act({act:"run"},0);return E(["swash"],P(0).eq.map(e=>cd(e.id).k))');
+R('Monsters','Mishap: Pinch Mites take armor and everything worn below the waist.','wear(0,"jerkin");wear(0,"stompy");wear(0,"swash");P(0).lvl=1;fightNow(0,"mites");G.cb.mb=9;act({act:"run"},0);return E(["swash"],P(0).eq.map(e=>cd(e.id).k))');
 R('Monsters','You cannot run away from Pinch Mites.','P(0).lvl=1;fightNow(0,"mites");G.cb.mb=9;rig(6);act({act:"run"},0);return E(false,G.out.runs[0].ok)');
 R('Monsters','Hairy Hat-Muncher takes your headgear if you are caught.','P(0).lvl=1;wear(0,"bucket");fightNow(0,"hatmuncher");rig(1);act({act:"run"},0);return E(0,P(0).eq.length)');
 R('Monsters','Kamikaze Toads: lose 2 levels.','P(0).lvl=5;fightNow(0,"toads");G.cb.mb=9;rig(1);act({act:"run"},0);return E(3,P(0).lvl)');
 R('Monsters','The Endless Goblin Horde: roll 1-2 and you die, otherwise lose that many levels.','P(0).lvl=6;fightNow(0,"horde");rig(1,4);act({act:"run"},0);return E(2,P(0).lvl)');
 R('Monsters','Gnawers: no items or bonuses count against them, level only.','P(0).lvl=3;wear(0,"stompy");wear(0,"swash");fightNow(0,"gnawers");return E(3,sideStr(G.cb))');
-R('Monsters','Gnawers Bad Stuff: your level drops to the lowest at the table.','P(0).lvl=6;P(1).lvl=2;P(2).lvl=3;P(3).lvl=4;fightNow(0,"gnawers");rig(1);act({act:"run"},0);return E(2,P(0).lvl)');
+R('Monsters','Gnawers Mishap: your level drops to the lowest at the table.','P(0).lvl=6;P(1).lvl=2;P(2).lvl=3;P(3).lvl=4;fightNow(0,"gnawers");rig(1);act({act:"run"},0);return E(2,P(0).lvl)');
 R('Monsters','Timeshare Pitchman: your level does not count.','P(0).lvl=5;wear(0,"stompy");fightNow(0,"pitchman");return E(2,sideStr(G.cb))');
 R('Monsters','Hovering Sniffer: an item worth 200+ gold bribes it away.','P(0).lvl=1;const b=wear(0,"bucket");fightNow(0,"sniffer");return E(true,validMoves(0).some(m=>m.act==="bribe"&&m.card===b))');
 R('Monsters','Garlic Gargle kills a Hovering Sniffer outright.','P(0).lvl=1;fightNow(0,"sniffer");const g=give(0,"garlic");act({act:"play",card:g,tgt:0},0);return E("post",G.phase)');
@@ -237,6 +237,7 @@ R('Special','Rummaging Rod: take any card from the discard piles.','const a=inst
 R('Special','Uninvited Guest can only be played during a fight, with a monster from your hand.','const g=give(0,"uninvited");give(0,"toads");return E(false,validMoves(0).some(m=>m.card===g))');
 R('Special','Sticky Paste: a hero who gets away must roll again.','P(0).lvl=1;fightNow(0,"hatmuncher");give(1,"paste");rig(6);act({act:"run"},0);return E("glue",G.q&&G.q.kind)');
 R('Special','Porter can be played at any time, even in a fight.','fightNow(0,"imp");const p=give(0,"porter");act({act:"play",card:p},0);return E(p,P(0).hire)');
+R('Turn','Charity to tied lowest players is split as evenly as possible: the next card goes to whoever has had fewer.','P(0).lvl=5;P(1).lvl=2;P(2).lvl=2;P(3).lvl=4;for(let i=0;i<8;i++)give(0,["toads","imp","stompy","swash","l1","l2","l3","l4"][i]);G.phase="post";act({act:"end"},0);act({act:"give",card:P(0).hand[0],tgt:1},0);const t=[...new Set(validMoves(0).map(m=>m.tgt))];act({act:"give",card:P(0).hand[0],tgt:2},0);const t2=[...new Set(validMoves(0).map(m=>m.tgt))].sort();return ALL(E([2],t),E([1,2],t2))');
 
 // ============================ harness ============================
 function run(){

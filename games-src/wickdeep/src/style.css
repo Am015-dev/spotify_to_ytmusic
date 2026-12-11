@@ -357,10 +357,10 @@ html.gx-play #order{top:42px}html.gx-play #goalchip{top:42px}
 #nring.round{border-radius:50%}
 @keyframes nring{0%{box-shadow:0 0 0 2px #1d1408,0 0 0 0 rgba(255,217,138,.8)}100%{box-shadow:0 0 0 2px #1d1408,0 0 0 16px rgba(255,217,138,0)}}
 @media (prefers-reduced-motion:reduce){#nring{animation:none}}
-body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){opacity:.5}
-body.nx-dim #tray .cd .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){opacity:.55}
+body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)):not(.cdbig .cd),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){filter:brightness(.78) saturate(.5)}
+body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){filter:brightness(.78) saturate(.5)}   /* dim by darkening, not see-through: text keeps >= 4.5:1 */
 body.nx-dim #tray .cd:has(.nx-t){opacity:1}
-#coach,#legend,#hintbtn{display:none!important}
+#coach,#legend{display:none!important}body:not(.nx-quiet) #hintbtn{display:none!important}
 #prompt{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
 #promptrow{justify-content:flex-end!important;min-height:0}
 #pbtns:empty{display:none}
@@ -429,7 +429,7 @@ html.gx-play .gx-bar h1{display:none}
 .cd.wc .tg.tmk i{width:10px;height:10px;border-radius:50%;background:var(--ec);border:1px solid #000}.cd.wc .tg.lost{color:#8a1a1a}.cd.wc .tg.xp{color:#6a4a00}
 .cd.wc .ord1{position:absolute;right:5px;top:30px;bottom:auto;width:auto;height:20px;padding:0 6px;border-radius:10px;background:var(--wax);color:#000;font:700 11px/20px var(--px);border:1.5px solid #000;z-index:3}
 .cd.wc.sel{transform:translateY(-6px);box-shadow:inset 0 0 0 3px var(--hc),inset 0 0 0 5px #efe0bf,0 0 0 3px var(--wax),0 0 16px rgba(232,163,60,.7)}
-.cd.wc.play .half.can{background:rgba(232,163,60,.2);box-shadow:inset 0 0 0 2px var(--wax);cursor:pointer}
+.cd.wc.play .half.can{background:#eed4a5;box-shadow:inset 0 0 0 2px var(--wax);cursor:pointer}
 .cd.wc.play .half.can.pick{background:rgba(232,163,60,.45)}
 .cd.wc.play .half.no{opacity:.45;background:#cbbfa6}
 .cd.wc .basic{display:flex;gap:4px;padding:3px 5px 5px}
@@ -865,3 +865,99 @@ img.art{object-fit:contain;object-position:center;border-radius:4px;flex:none;ve
 body.nxzh #zin,body.nxzh #zout{visibility:hidden}
 @media (max-width:700px){body #toast{top:auto;bottom:calc(var(--gx-sheet-h,40vh) + 12px)}}
 #rs .entermenu{position:sticky;bottom:0;z-index:3;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg,#0d0b10) 35%)}
+/* phone hand grid (ui11 fitHand): all cards whole in 2 rows; compact card face = initiative, name, top and bottom actions as icon + number */
+@media (max-width:700px),(orientation:landscape) and (max-height:500px) and (hover:none){
+  #tray.hand3 .fan.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:minmax(88px,1fr) minmax(88px,1fr);gap:5px;overflow:hidden;flex:0 0 auto;min-height:190px;padding:6px 6px 4px;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none}
+  #tray.hand3 .fan.grid .cd.wc,#tray.hand3 .fan.grid .cd.wc.sel{--cw:auto;width:auto;min-width:0;height:auto!important;min-height:0!important;flex:none!important;scroll-snap-align:none}
+  #tray.hand3 .fan.grid .cd.wc.sel{transform:none;z-index:2}
+  #tray.hand3 .fan.grid .cd.wc .hd{flex-direction:column;align-items:stretch;gap:0;margin:2px 2px 0;padding:1px 3px 2px;min-height:0}
+  #tray.hand3 .fan.grid .cd.wc .in{width:auto;height:auto;align-self:flex-start;padding:0 4px;font:700 13px/15px var(--px)}
+  #tray.hand3 .fan.grid .cd.wc .nm{font:700 13px/1.02 var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;word-break:normal;text-overflow:ellipsis;letter-spacing:-.2px}
+  #tray.hand3 .fan.grid .cd.wc .art,#tray.hand3 .fan.grid .cd.wc .mid .lv,#tray.hand3 .fan.grid .cd.wc .aw,#tray.hand3 .fan.grid .cd.wc .am,#tray.hand3 .fan.grid .cd.wc .ar>svg,#tray.hand3 .fan.grid .cd.wc .tg{display:none}
+  #tray.hand3 .fan.grid .cd.wc .tg.tmk,#tray.hand3 .fan.grid .cd.wc .tg.lost{display:inline-flex;font-size:0!important;gap:0}
+  #tray.hand3 .fan.grid .cd.wc .tg.lost svg{width:14px;height:14px}#tray.hand3 .fan.grid .cd.wc .tg.tmk i{width:12px;height:12px}
+  #tray.hand3 .fan.grid .cd.wc .half{flex:1 1 0;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:0 5px;padding:0 4px!important;min-height:0!important;overflow:hidden}
+  #tray.hand3 .fan.grid .cd.wc .ar{display:inline-flex;align-items:center;gap:1px}
+  #tray.hand3 .fan.grid .cd.wc .ar .ai,#tray.hand3 .fan.grid .cd.wc .ar .ai svg{width:15px;height:15px}
+  #tray.hand3 .fan.grid .cd.wc .av{font:800 15px/1 var(--tx)}
+  #tray.hand3 .fan.grid .cd.wc .tgs{display:inline-flex;gap:3px}
+  #tray.hand3 .fan.grid .cd.wc .mid{margin:0 4px;height:1px;flex:0 0 1px}
+  #tray.hand3 .fan.grid .cd.wc .ord1{top:auto;bottom:2px;right:2px;height:17px;padding:0 4px;font:700 11px/17px var(--px)}
+  #tray.hand3 .swipe{display:none!important}
+  .chip.rnum,#goalchip,#tray.hand3 .plan .sn,#tray.hand3 .plan .sc,.hinfo b{font-size:13px!important}
+}
+@media (max-width:400px){#herobar .hpb{display:none}}   /* narrow phones: the heart number shows HP, the bar would push the card count off its chip */
+
+@media (min-width:701px){   /* ui11 fitHand: a PC hand too wide for one row becomes 2 rows of compact cards (all whole on screen) */
+  #tray.hand3 .fan.grid2{display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:6px;overflow:visible!important;padding:8px 6px 4px!important}
+  #tray.hand3 .fan.grid2 .cd.wc,#tray.hand3 .fan.grid2 .cd.wc.sel{--cw:auto;width:auto;min-width:0;flex:none!important;min-height:104px!important}
+  #tray.hand3 .fan.grid2 .cd.wc .half{flex-basis:auto!important}
+  #tray.hand3 .fan.grid2 .cd.wc.sel,#tray.hand3 .fan.grid2 .cd.wc.sel:hover{transform:translateY(-3px)!important;z-index:2}
+  #tray.hand3 .fan.grid2 .cd.wc:hover{transform:translateY(-2px)}
+  #tray.hand3 .fan.grid2 .cd.wc .art,#tray.hand3 .fan.grid2 .cd.wc .mid .lv,#tray.hand3 .fan.grid2 .cd.wc .ar>svg{display:none}
+  #tray.hand3 .fan.grid2 .cd.wc .hd{margin:3px 3px 0;min-height:0;padding:1px 4px}
+  #tray.hand3 .fan.grid2 .cd.wc .nm{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tray.hand3 .fan.grid2 .cd.wc .half{flex:1 1 0;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:center;gap:0 8px;padding:1px 6px!important;min-height:0!important;overflow:hidden}
+  #tray.hand3 .fan.grid2 .cd.wc .ar{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+  #tray.hand3 .fan.grid2 .cd.wc .half{justify-content:flex-start}#tray.hand3 .fan.grid2 .cd.wc .aw{white-space:nowrap}#tray.hand3 .fan.grid2 .cd.wc .am{white-space:normal;line-height:1.1}
+  #tray.hand3 .fan.grid2 .cd.wc .av{font-size:16px}
+  #tray.hand3 .fan.grid2 .cd.wc .aw,#tray.hand3 .fan.grid2 .cd.wc .am{font-size:14px!important}
+  #tray.hand3 .fan.grid2 .cd.wc .am{margin-left:3px}
+  #tray.hand3 .fan.grid2 .cd.wc .tgs{display:inline-flex;gap:4px}
+  #tray.hand3 .fan.grid2 .cd.wc .tg{font-size:0!important;gap:0}#tray.hand3 .fan.grid2 .cd.wc .tg svg{width:15px;height:15px}#tray.hand3 .fan.grid2 .cd.wc .tg.tmk i{width:13px;height:13px}
+  #tray.hand3 .fan.grid2~.harr{display:none!important}
+}
+@media (max-width:700px){.gx-dock.slim .gx-dock-body{min-height:0!important}}
+/* phone readability floor (13px) for labels the sweep found at 11-12px */
+@media (max-width:700px){
+  #prompt,.pile em,.cd.wc .nm,.cd.wc .aw,.cd.wc .art.pa .gem,.cd.wc .ord1,.pname,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:13px!important}
+  .cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}
+  .cd.wc .ord1{height:20px;line-height:18px}
+}
+body.zfig #zin,body.zfig #zout,body.zfig #zoombox{visibility:hidden;pointer-events:none}
+@media (min-width:701px){.pile em,.cd.wc .art.pa .gem,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:14px!important}.cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}}
+
+/* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
+.cd.wc{background-color:#efe0bf}
+#modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
+@media (max-width:700px){.gx-dock.thin .gx-dock-body{min-height:0!important}.gx-dock.thin #tray{display:none!important}}   /* nothing in the hand row (a move or target step): prompt buttons + heroes only */
+.ord b{font-family:var(--tx)!important;font-weight:800;letter-spacing:0}   /* turn-order numbers in the readable UI font */
+/* PC: the board keeps one size in every phase (a dock row sized by its content made the board jump between picking a half and clicking a hex) */
+html.desk .gx-main{grid-template-rows:minmax(0,1fr) 280px!important}
+html.desk .gx-dock{height:280px;overflow-y:auto;overflow-x:hidden}
+body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next step is not shown unless Hint is tapped */
+/* review fixes: the title hero row fits and is centred; menu pills grow with their word */
+#start .heroes{width:auto!important;max-width:calc(100vw - 24px);display:flex;justify-content:center;gap:8px;margin-left:auto;margin-right:auto}
+#start .heroes .hpick{flex:0 1 76px;min-width:0}
+#setd .gx-set-nav{flex-wrap:wrap}#setd .gx-chip{width:auto!important;min-width:44px;padding:0 12px!important;border-radius:22px!important;white-space:nowrap}
+html.desk h3.dh{display:inline-block;background:rgba(14,9,6,.88);border:1px solid #6b4a24;border-radius:6px;padding:3px 8px;position:relative;z-index:2}   /* desk column headings stay readable over the table art */
+html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%,#1d130b 55%,#0c0806 100%)}   /* a lit table from the first frame: never a black void while the art decodes */
+#board > #hintbtn{position:absolute;left:6px;bottom:6px;z-index:5;min-height:44px}   /* phone: Hint sits in the board corner and never takes a row from the cards */
+/* a phone held sideways (852x393): board left, a wider hand column right, icons only in the top bar, windows inside the screen */
+@media (orientation:landscape) and (max-height:500px) and (hover:none){
+  :root{--gx-dock-w:min(50vw,440px)}
+  .gx-ibtn span{display:none}
+  .gx-drawer,.gx-drawer.wide{left:auto!important;right:8px!important;width:min(560px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important}
+  #herobar{position:static!important;width:auto!important;flex-direction:row!important}
+  #tray.hand3 .fan.grid{grid-template-rows:minmax(72px,1fr) minmax(72px,1fr)}
+  #sbanner{left:calc((100vw - var(--gx-dock-w)) / 2);max-width:calc(100vw - var(--gx-dock-w) - 24px)}
+  #tray.hand3 .planrow .piles,#herobar .hpb{display:none}
+  #herobar{padding:2px 0 0;gap:4px}#herobar .hcard{min-height:32px;padding:2px 6px}
+  .gx-dock.sel #herobar{display:none}   /* picking cards: the plan row already shows both heroes; the hand gets the height */
+}
+/* round 4: a phone held sideways shows the whole result at once: story line left, hero rewards right, Continue under both (no scroll, nothing under the button) */
+@media (orientation:landscape) and (max-height:500px){
+  #rs.win,#rs.lose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:16px;align-content:center;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  #rs.win>*,#rs.lose>*{grid-column:1;max-width:none;width:auto;margin-left:0;margin-right:0}
+  #rs.win .rshead,#rs.lose .rshead{margin-top:4px;text-align:center}
+  #rs.win>.panel,#rs.lose>.panel{grid-column:2;grid-row:1/span 3;align-self:center;margin-top:0;margin-bottom:0}
+  #rs.win>.entermenu,#rs.lose>.entermenu{grid-column:1/-1}
+}
+/* round 4: "lose a card to ignore the damage": the explanation is one full-width line above the cards, the cards wrap (no 60 px text column, no card off the edge) */
+@media (min-width:701px){
+  #tray:has(>.info):has(>.cd){flex-wrap:wrap!important;align-content:flex-start;align-items:flex-start;overflow-x:visible;-webkit-mask-image:none;mask-image:none}
+  #tray:has(>.info):has(>.cd)>.info{flex:1 0 100%;align-self:auto;max-width:none;margin-top:6px}
+  #promptrow{flex-wrap:wrap;row-gap:6px}
+}
+/* round 4: phone portrait, a card being played: no picture strip, so the board keeps 56% of the screen */
+@media (max-width:700px){.gx-dock.tight #tray .cd.play .art{display:none}.gx-dock.tight #tray:not(.hand2) .cd.play{min-height:0}}

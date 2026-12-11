@@ -5,12 +5,14 @@
   if (!window.WD_MAP) return;
   // pin spots inside an act region (x, y as fractions), in scenario order: a winding road
   var SPOT = [[0.2, 0.14], [0.56, 0.2], [0.84, 0.36], [0.52, 0.5], [0.18, 0.64], [0.48, 0.8], [0.82, 0.88], [0.18, 0.92]];
+  var LSPOT = [[0.14, 0.2], [0.26, 0.8], [0.4, 0.2], [0.52, 0.8], [0.64, 0.2], [0.76, 0.8], [0.86, 0.2], [0.86, 0.8]];   // short landscape: a road zig-zagging left to right in two rows
+  var SHORT = function () { return matchMedia('(orientation:landscape) and (max-height:500px)').matches; };
   var TINT = { 1: 'rgba(120,70,20,.18)', 2: 'rgba(40,80,140,.20)', 3: 'rgba(40,110,60,.20)', 4: 'rgba(30,10,40,.38)' };
   var ACTN = ['', 'Act I · The Cellars', 'Act II · The Drowned Abbey', 'Act III · The Saltmarsh', 'Act IV · The Unlit'];
   if (window.WDS) WDS.ACTS.forEach(function (A) { ACTN[A.a] = 'Act ' + ['I', 'II', 'III', 'IV'][A.a - 1] + ' · ' + A.title; });
   var ST = function (s) { return window.WDS ? WDS.state(CAMP, s) : CAMP.done[s.id] ? 'done' : CAMP.unlocked.indexOf(s.id) >= 0 ? 'open' : 'hidden'; };
   function build() {
-    var S = window.WD_STORY || { acts: {} }, list = D.SCEN_LIST, pos = {}, RH = 560, wrap = el('div', 'wmap');
+    var LS = SHORT(), S = window.WD_STORY || { acts: {} }, list = D.SCEN_LIST, pos = {}, RH = LS ? Math.max(300, innerHeight - 12) : 560, HO = LS ? 80 : 118, wrap = el('div', 'wmap' + (LS ? ' short' : ''));   // a phone held sideways: one act fills the screen (no act cut at the edges)
     var nx = CAMP.story && CAMP.story.next, open = function (id) { return CAMP.unlocked.indexOf(id) >= 0; };
     var cur = nx && open(nx) && !CAMP.done[nx] ? nx : (list.filter(function (s) { return open(s.id) && !CAMP.done[s.id]; })[0] || {}).id;
     var acts = [1, 2, 3, 4], H = acts.length * RH;
@@ -18,7 +20,7 @@
       var r = el('section', 'wreg'); r.style.cssText = 'top:' + ai * RH + 'px;height:' + RH + 'px;--tint:' + TINT[a];
       r.innerHTML = '<h3 class="wact">' + esc(ACTN[a]) + '</h3>' + (S.acts[a] && S.acts[a].l ? '<p class="wline">' + esc(S.acts[a].l) + '</p>' : '');
       wrap.appendChild(r);
-      list.filter(function (s) { return s.act === a; }).forEach(function (s, i) { var p = SPOT[i % SPOT.length]; pos[s.id] = { x: p[0], y: (ai * RH + 70 + p[1] * (RH - 110)) / H }; });
+      list.filter(function (s) { return s.act === a; }).forEach(function (s, i) { var p = (LS ? LSPOT : SPOT)[i % SPOT.length]; pos[s.id] = { x: p[0], y: (ai * RH + HO + p[1] * (RH - HO - 44)) / H }; });
     });
     // roads: every unlock edge, solid once the start is cleared
     var svg = '<svg class="wroads" viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
@@ -50,7 +52,8 @@
     var s = $('camp'); if (!s || !CAMP) return;
     var old = s.querySelectorAll('.chap, .sact, .nodes'); if (!old.length) return;
     var m = build(); s.insertBefore(m, old[0]); old.forEach(function (e) { e.remove(); });
-    var c = m.querySelector('.pin.cur.open') || m.querySelector('.pin.open') || m.querySelector('.pin.cur'); if (c) setTimeout(function () { s.scrollTop = Math.max(0, c.offsetTop + m.offsetTop - s.clientHeight / 2); }, 30);
+    var c = m.querySelector('.pin.cur.open') || m.querySelector('.pin.open') || m.querySelector('.pin.cur'); if (c) setTimeout(function () { var rh = m.classList.contains('short') ? m.offsetHeight / 4 : 0; s.scrollTop = Math.max(0, rh ? m.offsetTop + Math.floor(c.offsetTop / rh) * rh - 6 : c.offsetTop + m.offsetTop - s.clientHeight / 2); }, 30);   // sideways: the whole act of the next location
   };
-  if (window.WDUI) WDUI.showCamp = function () { showCamp(); };   // ui3 exported the first version
+  if (window.WDUI) WDUI.showCamp = function () { showCamp(); };
+  var wasShort = SHORT(); addEventListener('resize', function () { var n = SHORT(), cp = $('camp'); if (n !== wasShort && cp && !cp.hidden && cp.querySelector('.wmap') && !cp.querySelector('#enterbtn')) { wasShort = n; showCamp(); } else wasShort = n; });   // turned the phone: redraw the map for the new shape   // ui3 exported the first version
 })();

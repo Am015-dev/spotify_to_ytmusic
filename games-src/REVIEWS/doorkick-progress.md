@@ -50,6 +50,8 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - Fight score line now names the helper ("YOU + MORWEN") instead of a bare "+1"; fits on iPhone even with a long name.
 
+- PC: a rival's waiting door was taller than the table (poked over the top, its "Grub's door" caption fell off the bottom). It now fits with its caption at 1024, 1280, 1366 and 1920 wide.
+
 ## Results
 - ALL SIX RUN TYPES HAVE NOW FINISHED A FULL GAME with no stuck state: WebKit random (14:48, computer wins turn 33, human
   level 1), WebKit sensible (turns 46, 97, 101), WebKit losing (turns 21, 36, 60, 78, 81), PC random (turns 29, 47), PC sensible
@@ -92,7 +94,31 @@ run before each push. WebKit runs speed up game timers only (no CSS or animation
 
 - 17:10 round: 4 of 6 finished (WebKit sensible turn 49, WebKit losing turn 78, PC sensible turn 82, PC losing turn 70). Random runs on both engines (driver now presses the main button after 12 idle taps): about 9 minutes each, no win, rivals ahead; no stuck state that a visible button could not clear.
 
+- 18:10 round (25-minute runs): 4 of 6 finished (WebKit sensible turn 125, WebKit losing turn 134, PC sensible turn 45, PC losing turn 88). PC random ran 25 min (2064 taps) without a winner; a rerun reached turn 44 with everyone at level 2-3, so the game keeps moving, just slowly with random play. The "Empty room: loot" stall on WebKit random was checked: Loot is on screen and tappable. No small text, no script errors in any run.
+- Tried hiding the "You found…" note during the end-of-turn discard: the base screen shows the same note, so it was reverted (it blocks nothing).
+
+- Long mission, batch 1 (18:50): losing 6/6 finished, sensible 4/6 (both misses were the test driver re-using stale buttons after Escape; fixed), random PC finished (Tansy won turn 56, random player lost at level 6); random WebKit stopped on the same driver bug.
+
+- Batch 2 (19:18, current build, fixed driver that also gears up like a sensible player): sensible 3/3 and losing 3/3 on WebKit iPhone 15 and on Chromium PC, all to a winner, zero stalls, zero small text, zero errors. Random 1/1 per engine to a winner (random player lost both). Phone-check clean (errors 0); scenarios 63/63.
+- The remaining "dead tap" counts (hand cards, ×) were rechecked by hand on both engines: each tap lifts the card with its targets or opens its card view; the driver counted the second tap that puts a lifted card back.
+
+
+## Round 2 (11 Dec, reviewer findings in doorkick-dungeon-latest.md)
+- #1 phone hand: no inner scroll; every card visible above the bar (10 cards = 3 rows, 13 = 4); the table shrinks and the centre cards re-fit.
+- #2 buttons: phone bar buttons sit at one height in every state (813 at 402x874, fight buttons matched); PC main prompts and questions share one line, fight-time bar buttons share another.
+- #3 reveal: the seat area's grid ("mine" class) leaked onto the kick reveal; it is now one centred card, one caption; the phone reveal fits a short table.
+- #4 glow: gear the hero can never wear no longer glows; the note says why in full ("Elves only").
+- #5 hero: a story hero without a portrait gets a free face, never the narrator's.
+- #6 bulb: names its card and pulses it.  #7 a tap right after "Got it" is swallowed for 350 ms.
+- #8 "+1 Lv" is placed one frame later, over the hero who levelled.  #9 no 3D door over the phone hand.
+- #10 item details drop "+0. 0 gold"; chapter briefs name every rival; discard prompt says "Keep 5: give 3 to …".
+- #11 phone status line wraps to two lines; every worn item shows.
+- Resize: PC 1280/1366/1920 text stays inside its boxes (GXS.audit after each resize: 0 failures).
+- Left: phone landscape (874x402) fight is cramped (pre-existing; fewer clipped texts than before); #12 challenge is a design call (random seat already wins 0/100 on Normal).
+
 ## Remaining (worst first)
+- Rules text vs engine: "Loot the Leftovers" says "only right after a fight (anyone's)", but the engine allows it only right after your own fight (its help line says so). Rules are frozen; flagged for the rules owner.
+- A random-tap game played all the way to a winner has not been seen yet within 25 minutes (random play is slow, not stuck).
 - Checked: the boss clip plays and closes after ~7 s on WebKit with Run/Help tappable throughout, so the 'nothing tappable'
   stop seen once is not the clip; not seen again in 4 WebKit runs since.
 - Some runs still stop on driver loops (card panels, picks) before the end; every such stop checked by hand works.

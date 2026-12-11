@@ -53,7 +53,9 @@ function reqOK(p,c,e){if(e&&e.cheat!=null)return true;const q=c.req;if(!q)return
     if(!neg&&!ok)return false}
   return true}
 // why p can't wear item id now (null = it can); ignore = an item to leave out of the check
-function equipWhy(p,id,ignore){const c=cd(id);if(c.t!=='item')return 'not an item';const e=p.eq.find(x=>x.id===id);if(!reqOK(p,c,e))return 'your race, class or sex can’t use it';
+// the card's own restriction in words: 'Elves only', 'not for Clerics', 'Men only'
+function reqWhy(c){const PL={elf:'Elves',dwarf:'Dwarves',halfling:'Halflings',human:'Humans',cleric:'Clerics',thief:'Thieves',warrior:'Warriors',wizard:'Wizards',male:'Men',female:'Women'};return [].concat(c.req||[]).map(r=>r[0]==='!'?'not for '+(PL[r.slice(1)]||r.slice(1)):(PL[r]||r)+' only').join(', ')||'your race, class or sex can’t use it'}
+function equipWhy(p,id,ignore){const c=cd(id);if(c.t!=='item')return 'not an item';const e=p.eq.find(x=>x.id===id);if(!reqOK(p,c,e))return reqWhy(c);
   if(e&&e.cheat!=null)return null;
   const on=p.eq.filter(x=>x.on&&x.id!==id&&x.id!==ignore&&x.cheat==null).map(x=>cd(x.id));
   if(c.slot&&on.some(o=>o.slot===c.slot))return `you already wear ${c.slot==='head'?'headgear':c.slot==='foot'?'footgear':'armor'}`;
@@ -88,7 +90,7 @@ function choose(who,why,opts,cont,text){if(!opts.length){resume(cont,null);retur
   if(!P(who).human){resume(cont,aiPick(P(who),why,opts,cont));return}
   G.q={who,kind:'pick',why,opts,cont,text:text||''}}
 function resume(cont,v){const h=CONT[cont.k];if(!h){console.error('no continuation '+cont.k);return}h(cont,v);if(!G.q)runOps()}
-// the op queue: Bad Stuff and curses are lists of ops applied in order; a choice pauses the queue
+// the op queue: Mishap and curses are lists of ops applied in order; a choice pauses the queue
 function queue(p,ops,src,front){const it=ops.map(op=>({p:p.i,op,src}));if(front)G.ops.unshift(...it);else G.ops.push(...it)}
 function runOps(){while(G.ops.length&&!G.q&&!G.winner){const o=G.ops.shift();applyOp(P(o.p),o.op,o.src)}
   if(!G.q&&!G.ops.length&&G.then){const t=G.then;G.then=null;THEN[t]()}}
@@ -264,7 +266,7 @@ function rescueOpts(p,r){const c=mdef(runMon(r));const o=[];for(const id of p.ha
 // after a successful escape, a holder of Sticky Paste may force a reroll
 function finishRun(r){const cb=G.cb;
   if(r.ok&&!r.glued){const holders=alive().filter(o=>o.i!==r.w&&o.hand.some(id=>cd(id).sp==='glue'));for(const o of holders){if(o.human){G.q={who:o.i,kind:'glue',run:cb.runs.indexOf(r)};return}if(aiGlue(o,r)){useGlue(o,r);return}}}
-  r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Bad Stuff from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
+  r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Mishap from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
   nextRun()}
 function useGlue(o,r){const id=o.hand.find(x=>cd(x).sp==='glue');o.hand.splice(o.hand.indexOf(id),1);discard(id);r.glued=true;r.auto=false;lg(o.i,`${o.nm} throws ${cd(id).n}. ${P(r.w).nm} is stuck and must roll again!`);roll(r)}
 // ---- turn flow [R §4] ----
@@ -283,10 +285,10 @@ function takeKicked(p,id,res){const kv=res?'reaches into the discards':'kicks op
   if(c.sp==='divine'){lg(p.i,`${p.nm} ${kv}…`);G.phase='after';gain(p,id);G.kicked=null;return}
   lg(p.i,`${p.nm} ${res?'takes back':'kicks the door and finds'} ${c.n}. It goes to hand.`);p.hand.push(id);G.phase='after'}
 function lootRoom(){const p=curPl();const id=drawOne('door');if(id!=null){gain(p,id);lg(p.i,`${p.nm} loots the room and draws a face-down door card.`)}G.phase='post'}
-function endTurn(){const p=curPl();if(p.hand.length>handLimit(p)&&!p.dead){G.phase='charity';return}afterEnd()}
+function endTurn(){const p=curPl();if(p.hand.length>handLimit(p)&&!p.dead){G.phase='charity';G.charGot={};return}afterEnd()}
 function afterEnd(){if(G.winner)return;nextTurn()}
 // charity: extras go to the lowest-level player(s); if you are the lowest (or tied), discard them [R §4]
-function charityTargets(p){const others=alive().filter(o=>o!==p&&!o.dead);if(!others.length)return[];const low=Math.min(...others.map(o=>o.lvl));if(p.lvl<=low)return[];return others.filter(o=>o.lvl===low).map(o=>o.i)}
+function charityTargets(p){const others=alive().filter(o=>o!==p&&!o.dead);if(!others.length)return[];const low=Math.min(...others.map(o=>o.lvl));if(p.lvl<=low)return[];const tied=others.filter(o=>o.lvl===low),got=o=>(G.charGot||{})[o.i]||0,few=Math.min(...tied.map(got));return tied.filter(o=>got(o)===few).map(o=>o.i)}  // a tie for lowest splits the extras as evenly as possible [R]
 // a start-of-turn window: before the active player acts, others may curse or level up [H2]
 function openWindow(){if(G.winner)return;const ord=[];for(let j=1;j<G.pl.length;j++){const o=P((G.active+j)%G.pl.length);if(o.gone)continue;if(o.human?humanWindow(o):aiWantsWindow(o))ord.push(o.i)}
   if(!ord.length)return;G.win={ord,i:0,back:G.phase};G.phase='window'}
@@ -410,7 +412,7 @@ function apply(m,s){const p=P(s);const cb=G.cb;
   case 'drop':if(p.hire===m.card){discard(p.hire);p.hire=null;lg(s,`${p.nm} lets the Porter go.`);fixBig(p)}else dropTrait(p,m.card);break;
   case 'play':playCard(p,m.card,m.tgt,m.opt);break;
   case 'join':p.hand.splice(p.hand.indexOf(m.card),1);lg(s,`${p.nm} adds undead ${cname(m.card)} to the fight.`);enterMonster(m.card,s,false);reopen();break;
-  case 'give':{p.hand.splice(p.hand.indexOf(m.card),1);P(m.tgt).hand.push(m.card);lg(s,`${p.nm} gives a card to ${P(m.tgt).nm} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
+  case 'give':{p.hand.splice(p.hand.indexOf(m.card),1);P(m.tgt).hand.push(m.card);G.charGot=G.charGot||{};G.charGot[m.tgt]=(G.charGot[m.tgt]||0)+1;lg(s,`${p.nm} gives a card to ${P(m.tgt).nm} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
   case 'toss':{p.hand.splice(p.hand.indexOf(m.card),1);discard(m.card);lg(s,`${p.nm} discards ${cname(m.card)} (charity).`);if(p.hand.length<=handLimit(p))afterEnd();break}
   case 'ask':{cb.asked.push(m.tgt);const allure=eqItems(p).some(x=>cd(x).sp==='allure');lg(s,`${p.nm} asks ${P(m.tgt).nm} for help${allure?' (Charming Kneepads: no choice)':`, offering ${m.opt} treasure${m.opt===1?'':'s'}`}.`);
     if(allure){cb.help=m.tgt;cb.offer=0;reopen();break}G.q={who:m.tgt,kind:'help',from:s,n:m.opt};break}

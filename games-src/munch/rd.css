@@ -13,7 +13,7 @@ html.rd .card.stg .gold{font-size:var(--stx,16px)!important;padding:3px 9px 3px 
 html.rd .card.stg .kind{display:block!important;font-size:var(--stk,16px)!important;letter-spacing:.04em!important;padding:2px 10px!important;max-width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin-top:-10px!important}
 html.rd .card.stg .cx{display:block!important;font-size:var(--stx,16px)!important;line-height:1.22!important;padding:6px 9px!important;margin-top:6px!important;color:#1e1208!important;overflow:visible!important;max-height:none!important;-webkit-line-clamp:unset!important}
 html.rd .card.stg .cx .bad{display:block;margin-top:4px;font-weight:800;color:#6a0f06}
-html.rd .card.stg .cx .bad::before{content:"Bad Stuff: ";text-transform:none}
+html.rd .card.stg .cx .bad::before{content:"Mishap: ";text-transform:none}
 html.rd .card.stg .aw{min-height:var(--awmin,80px)!important}
 /* the stage card flips in once, then stays */
 @keyframes rdIn{0%{transform:perspective(900px) rotateY(80deg) scale(.7);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
@@ -237,8 +237,8 @@ html.rd.ph .mine .gear{flex-wrap:wrap!important;overflow-x:hidden!important;over
 html.rd.ph .mine .gear .gchip{font-size:13px!important;flex:0 1 auto;min-width:0}
 /* the kick reveal: words on a dark plate; a rival's card smaller so everything fits */
 html.rd .bfrev :is(.bfban,.bfsub,.bfwho){background:rgba(18,8,3,.9);padding:4px 14px;border-radius:12px;max-width:min(90vw,520px);box-sizing:border-box}
-html.rd .bfrev:not(.mine) .bfrc .card{--w:190px!important;width:190px!important}
-html.rd.ph .bfrev:not(.mine) .bfrc .card{--w:160px!important;width:160px!important;--stn:15px;--stx:13px;--stb:20px}
+html.rd .bfrev:not(.own) .bfrc .card{--w:190px!important;width:190px!important}
+html.rd.ph .bfrev:not(.own) .bfrc .card{--w:160px!important;width:160px!important;--stn:15px;--stx:13px;--stb:20px}
 html.rd.ph .bfrev .bfban{font-size:34px!important}
 /* PC: a question in the bottom bar is ONE row (the words, then the answers), so the table keeps its height */
 html.rd:not(.ph) #prompt.bfq{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:14px!important;padding:4px 16px!important}
@@ -261,7 +261,12 @@ html.rd.ph .mine .gear .gchip .bfx{font-size:12px!important}
 html.rd .card.stg[style*="--awmin"] .tag{font-size:20px!important}
 /* PC: worn gear stays on one line next to the hero strip (no "In play" label once there is gear) */
 html.rd:not(.ph) .mine .gear:has(.gchip) .gl{display:none!important}
-html.rd:not(.ph) .mine .gear{flex-wrap:nowrap!important}
+html.rd:not(.ph) .mine .gear{flex-wrap:wrap!important;row-gap:4px!important;align-content:center!important;justify-content:flex-end!important;max-width:min(680px,58vw)}
+/* PC: the gear strip takes the room it needs (one line up to 3-4 chips); the hero line beside it wraps instead of pushing gear off screen */
+html.rd:not(.ph) .mine{grid-template-columns:minmax(0,1fr) auto!important}
+html.rd:not(.ph) .mine>.top{min-width:0}html.rd:not(.ph) .mine>.top .str{white-space:normal;min-width:0;flex:0 1 auto}html.rd:not(.ph) .mine>.top .who{flex:none}
+html.rd:not(.ph) .mine .hand{flex-wrap:nowrap!important}
+html.rd:not(.ph) .mine .hand>.card+.card{margin-left:var(--rdhov,0px)!important}html.rd:not(.ph) .mine .hand>.card:hover{z-index:5}  /* a 13+ card hand overlaps a little: the hovered card comes to the front */
 html.rd:not(.ph) .mine .gear .gchip{padding:3px 8px!important;white-space:nowrap}
 /* PC: the YOU vs MONSTERS chip and its "-4: need help" line on ONE row (more height for the card) */
 html.rd:not(.ph) .arena .sline{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important}
@@ -340,3 +345,64 @@ html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip)>.mon{flex:0 0 150px!impo
 html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg{--w:150px!important;width:150px!important;margin:0!important;height:auto!important;min-height:0!important}
 html.rd.ph .arena .row.mons[style*="--n:2"]:has(.gchip) .card.stg .cx{display:none!important}
 html.rd.ph .arena .row.mons:has(.gchip) .gchip{max-width:100%;white-space:normal}
+html.rd:not(.ph) .arena .bfstage .bfdoor.small{width:auto!important;height:clamp(140px,calc(100cqh - 64px),420px)!important;aspect-ratio:250/345!important}  /* rival door + its caption fit on the table */
+/* PC: the medallion frame overhangs the hero avatar by 14%: keep the "Pip (you)" label clear of it at every size */
+html.rd:not(.ph) .arena:has(>.vs) .score.hero .sl{margin-top:calc(var(--hav,104px)*.14 - 6px)!important;position:relative;z-index:2}
+/* phone (tall): the whole hand is always visible above the bar, never an inner scroll; the table gives up the room (review r2 #1) */
+@media (min-height:700px){html.rd.ph .mine .hand{max-height:none!important;overflow:visible!important}}  /* rows wrap, so nothing needs clipping; any hidden axis would turn the other back into a scroll box */
+html.rd.ph .arena .bfstage>.bfcap:first-child:has(+.row){display:none!important}  /* phone reveal: one caption only (where the card went), so the card fits a short table (review r2 #3) */
+html.rd.ph .felt.rd-short>.pile>.card{display:none!important}  /* short phone table (big hand): discard face cards step aside, the DISCARD count stays */
+/* kick reveal (review r2 #3, #9): one caption at a time, and no low-poly 3D door over the phone hand */
+html.rd .bfrev.open .bfwho{display:none!important}
+html.rd .bfrev.k-other .bfsub{display:none!important}
+html.rd.ph .bfrev .bfd3{display:none!important}
+/* the bulb's card pulses so "play X" points at one card (review r2 #6) */
+@keyframes hlpPulse{0%,100%{box-shadow:0 0 0 3px #ffd36a,0 0 14px 4px rgba(255,200,80,.7)}50%{box-shadow:0 0 0 5px #fff1b8,0 0 26px 10px rgba(255,210,90,.95)}}
+html.rd .card.hlp-pulse{animation:hlpPulse 1s ease-in-out infinite!important;z-index:6;position:relative}
+@media (prefers-reduced-motion:reduce){html.rd .card.hlp-pulse{animation:none!important;box-shadow:0 0 0 4px #ffd36a!important}}
+html.rd.ph.ph-p .gx-bar .ph-chip{white-space:normal!important;line-height:1.15!important;max-height:2.4em;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;word-break:normal;align-self:center}  /* long status ("Bartholomew’s fight: meddle?") wraps to two lines instead of being cut (review r2 #11) */
+@media (min-height:700px){html.rd.ph .mine .gear{max-height:none!important;overflow-y:visible!important;align-content:flex-start!important}}  /* every worn item fully visible; the table gives up the room (review r2 #11) */
+html.rd:not(.ph) .mine .top .str .warn,html.rd:not(.ph) .mine .top .str .muted{white-space:nowrap}  /* the limit note never splits over two lines */
+html.rd:not(.ph) #dkCard .aw .tag{font-size:22px!important;line-height:1!important}  /* the zoomed card's level badge fits its box */
+/* phone landscape fight: the short table keeps names, levels and treasure; rules text is one tap away (card view) and the deck labels step aside */
+html.rd.ph-l .felt:has(.arena>.vs) .pile :is(.dn,.lbl){display:none!important}
+html.rd.ph-l .arena:has(>.vs) .card.stg .cx{display:none!important}
+html.rd.ph #prompt .fbtns{margin:2px 0 4px!important}html.rd.ph #prompt .fbtns .btn{min-height:48px!important;height:48px}  /* fight buttons sit exactly where Kick, Loot and End turn sit (review r2 #2) */
+html.rd:not(.ph) #prompt>.acts{align-self:flex-end!important;margin-bottom:8px!important}html.rd:not(.ph) #prompt>.acts .btn{min-height:52px!important}  /* PC: every question puts its buttons on the same line as Kick and End turn (review r2 #2) */
+html.rd:not(.ph) #prompt.bfq>.acts{margin:0 0 6px!important;align-self:flex-end!important}html.rd:not(.ph):not(:has(.arena>.vs)) #prompt.bfq>.acts .btn{min-height:52px!important}  /* questions (Help/Refuse, picks) use the same button line too; in a fight the bar holds only questions and keeps them slim so the monster card keeps its size */
+html.rd:not(.ph):has(.arena>.vs) #prompt:not(.bfq)>.acts .btn{min-height:40px!important}  /* in a fight every bar button is the slim kind, on one line (Let it be = Help/Refuse) */
+html.rd.ph #prompt .acts.main .btn.pickchip{min-height:48px!important}  /* phone choosers: chips as tall as the main buttons, so a one-option pick sits on the same line */
+html.rd.ph #prompt>.acts.main:not(:has(.btn,button)){display:none!important}  /* an empty helper row (its hint text is hidden on phone) must not push Run/Help down */
+
+/* sheets (Menu, card, rivals) and their scrim sit above the kick/reveal/flying layers */
+.gx-scrim{z-index:150!important}.gx-drawer{z-index:151!important}
+
+/* phone landscape: the top-bar icons own the narrow rail; the status line lives in the prompt below (no clipped chip) */
+html.rd.ph-l .gx-bar .ph-chip{display:none!important}
+html.rd.ph-l .gx-bar{justify-content:flex-end}
+
+/* Lessons lives in Menu once a game is on the table (UI-BAR 4); the title screen keeps its own entry */
+html:has(.mine) .gx-bar .gxst-q{display:none!important}
+/* PC card / rival sheets hug their content instead of a tall empty parchment */
+html:not(.ph) #dkCard,html:not(.ph) #dkOpp{bottom:auto!important;height:auto!important;max-height:calc(100dvh - var(--gx-bar-h,56px) - 24px)}
+html:not(.ph) #dkCard .gx-drawer-body,html:not(.ph) #dkOpp .gx-drawer-body{flex:0 1 auto;overflow-y:auto}
+/* portrait phone card sheet: a smaller card so art, badge and the first rule line fit above the fold with no frame cut */
+html.ph-p #dkCard .zoom .card,html.ph-p #dkCard .card{--w:96px!important}
+html.ph-p #dkCard .gx-drawer-head{margin-bottom:4px}
+/* phone landscape: names stay on two lines so no card grows past the bottom edge */
+html.rd.ph-l .mine .hand>.card .cn{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;max-height:2.2em!important;font-size:13px!important}
+
+/* 2-row overlap fan (short phones, 5-8 cards): row 2 covers the lower 40% of row 1, so both rows sit above the bar */
+html.rd.ph .mine .hand.rdfan2{max-height:none!important;overflow:visible!important;row-gap:0!important}
+html.rd.ph .mine .hand.rdfan2>.card{margin-bottom:var(--rdvov,-36px)!important}
+
+/* phone landscape, hand wider than one row: one fanned row above the bottom edge; tap lifts the whole card */
+html.rd.ph .mine .hand.rdfan{flex-wrap:nowrap!important;gap:0!important;max-height:none!important;overflow:visible!important}
+html.rd.ph .mine .hand.rdfan>.card+.card{margin-left:var(--rdhov,-20px)!important}
+html.rd.ph .mine .hand.rdfan>.card:not(:last-child) :is(.gold,.aw){display:none!important}
+
+/* 9-12 cards, short portrait phone: two rows that also overlap sideways; the first card of row 2 starts flush */
+html.rd.ph .mine .hand.rdfan2x{column-gap:0!important}
+html.rd.ph .mine .hand.rdfan2x>.card+.card{margin-left:var(--rdhov,-10px)!important}
+html.rd.ph .mine .hand.rdfan2x>.card.rdr2{margin-left:0!important}
+html.rd.ph .mine .hand.rdfan2x>.card .cn{font-size:13px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important;max-height:2.2em!important}

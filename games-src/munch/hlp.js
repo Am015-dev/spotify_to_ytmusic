@@ -39,7 +39,7 @@ const HLP_STEPS={
  meddle:{target:hfirst('.arena .vs','#prompt .acts button'),title:'A rival fights',text:'Play a glowing card to change their fight. Or tap Let it be.',pic:()=>HP.monster()},
  qHelp:{target:hfirst('#prompt .acts button'),title:'Asked for help',text:'A rival offers treasure to team up. Tap Help to join, or Refuse.',pic:()=>HP.help()},
  qWard:{target:hfirst('#prompt .acts button'),title:'A curse is coming',text:'Your ring can cancel it. Tap Cancel the curse, or let it happen.',pic:()=>HP.ward()},
- qRescue:{target:hfirst('#prompt .acts button'),title:'Caught!',text:'Use an escape card to dodge the Bad Stuff, or take it.',pic:()=>HP.run()},
+ qRescue:{target:hfirst('#prompt .acts button'),title:'Caught!',text:'Use an escape card to dodge the Mishap, or take it.',pic:()=>HP.run()},
  qPick:{target:hfirst('#prompt .acts button','#prompt .opt'),title:'Make a choice',text:'Tap one of the options to choose it.',pic:()=>HP.tap()},
  qOffer:{target:hfirst('#prompt .acts button'),title:'A special power',text:'Read the buttons: one uses the power, the other skips it.',pic:()=>HP.tap()},
  drop:{target:hfirst('[data-bfz]'),title:'Pick a spot',text:'Tap a glowing spot to play it there.',pic:()=>HP.glow()},
@@ -66,15 +66,15 @@ const HLP_RULES=[
  {phase:'fight',title:'The bigger number wins',text:'Your strength against the monster. If you are higher, or tie as a Warrior, you win.',pic:()=>hpics([['hero','You',7],['swords','vs'],['monster','Monster',5]])},
  {phase:'fight',title:'Win the fight',text:'You gain levels and draw the monster’s treasure. Rivals get one last chance to boost it.',pic:()=>hpics([['monster','Beaten'],'>',['level','Level'],['chest','Treasure']])},
  {phase:'fight',title:'Losing? Three ways out',text:'Play a one-shot card, ask a rival for help, or run away.',pic:()=>hpics([['card','Card'],['help','Help'],['run','Run']])},
- {phase:'fight',title:'Running away',text:'Roll a die for each monster: 5 or more escapes. Fail and the Bad Stuff happens.',pic:()=>hpics([['run','Run'],'>',['die','5+',5]])},
+ {phase:'fight',title:'Running away',text:'Roll a die for each monster: 5 or more escapes. Fail and the Mishap happens.',pic:()=>hpics([['run','Run'],'>',['die','5+',5]])},
  {phase:'meddle',title:'Meddle in a fight',text:'During a fight, any hero may add a boost, one-shot or curse.',pic:()=>hpics([['card','Card'],'>',['monster','Monster']])},
  {phase:'meddle',title:'Stop a winner',text:'If this fight would win the game, spend anything to stop it. Otherwise let it be.',pic:()=>hpics([['hero','Winning'],'>',['pass','Stop it']])},
  {phase:'qHelp',title:'Help a rival?',text:'Join the fight and your strengths add up. If you win together, you share the treasure.',pic:()=>hpics([['hero','Rival'],['help','+'],['hero','You']])},
  {phase:'qHelp',title:'Careful',text:'Only the fighter gains levels. Never help a rival who is one level from winning.',pic:()=>hpics([['level','Level 9'],'>',['pass','Refuse']])},
  {phase:'qWard',title:'Cancel the curse',text:'Your ring is used up when it cancels a curse. Save it for a nasty one.',pic:()=>hpics([['curse','Curse'],'>',['ward','Cancelled']])},
  {phase:'qWard',title:'Or take it',text:'A mild curse may be cheaper than losing your ring. The choice is yours.',pic:()=>hpics([['curse','Mild curse'],'>',['ward','Keep ring']])},
- {phase:'qRescue',title:'Caught by the monster',text:'You failed to run. Its Bad Stuff happens, such as losing a level or gear.',pic:()=>hpics([['monster','Caught'],'>',['curse','Bad Stuff']])},
- {phase:'qRescue',title:'An escape card',text:'Some cards let you slip away. Use one if the Bad Stuff is worse than losing the card.',pic:()=>hpics([['card','Escape'],'>',['run','Free']])},
+ {phase:'qRescue',title:'Caught by the monster',text:'You failed to run. Its Mishap happens, such as losing a level or gear.',pic:()=>hpics([['monster','Caught'],'>',['curse','Mishap']])},
+ {phase:'qRescue',title:'An escape card',text:'Some cards let you slip away. Use one if the Mishap is worse than losing the card.',pic:()=>hpics([['card','Escape'],'>',['run','Free']])},
  {phase:'qPick',title:'Choose one',text:'The effect needs a choice. Tap the card or button you want.',pic:()=>hpics([['card','A'],['card','B'],'>',['tap','Tap']])},
  {phase:'qPick',title:'You decide',text:'No other player or hint decides this for you. Read each option before you tap.',pic:()=>hpics([['hero','You'],'>',['tap','Choose']])},
  {phase:'qOffer',title:'A special power',text:'Some cards trigger a power at a set moment. Read the question, then pick a button.',pic:()=>hpics([['card','Power'],'>',['tap','Choose']])},
@@ -143,7 +143,7 @@ function hlpWhy(m,co,me){const cb=G.cb;let c=[];const tail=(co.why?sentences(co.
       else if(cc&&(cc.t==='race'||cc.t==='class'))c.push(`Playing ${cname(m.card)} gives your hero its powers.`);
       else if(cc&&(cc.t==='item'||m.act==='equip')&&/^\+\d+ strength$/.test(w))c.push(`${cname(m.card)}: ${w} for your hero.`);
       else if(cc&&cc.t==='item'&&/^carried/.test(w))c.push('No free slot: carry it now and sell it later.');
-      else if(cc&&cc.t==='level'&&m.tgt===me)c.push('A free level for you: play it.');
+      else if(cc&&cc.t==='level'&&m.tgt===me)c.push(`A free level for you: play ${cname(m.card)}.`);
       else if(cc&&cc.t==='curse'&&/^hurts/.test(w))c.push(`Curse ${nm(m.tgt)}, who leads: it slows them down.`);
       else if(mine)c.push(capW(strip(x.label)+(w?': '+w:''),15));
       else c.push(capW(tail[1],15),capW(tail[0],15));
@@ -156,13 +156,13 @@ function hlpSuggest(){try{
   if(G.q&&['pick','glue','lawyer','fetch'].includes(G.q.kind))return null;   // no reason that is surely right: show the rules instead
   const co=coach(me);const m=co&&co.rec;if(!m||!validMoves(me).some(x=>mvKey(x)===mvKey(m)))return null;
   const p0=hlpPlan(m,me);if(!p0)return null;const why=hlpWhy(m,co,me);if(!why)return null;
-  return {why,key:mvKey(m),target:()=>{const q=hlpPlan(m,me);return (q&&q.toR)||p0.toR},from:p0.fromR?()=>{const q=hlpPlan(m,me);const e=q&&q.fromE;if(e){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>{if(x!==e)x.removeAttribute('data-gxh-avoid')});e.setAttribute('data-gxh-avoid','')}return (q&&q.fromR)||p0.fromR}:null}}catch(e){console.warn('hlpSuggest '+e);return null}}
+  return {why,key:mvKey(m),target:()=>{const q=hlpPlan(m,me);return (q&&q.toR)||p0.toR},from:p0.fromR?()=>{const q=hlpPlan(m,me);const e=q&&q.fromE;if(e){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>{if(x!==e)x.removeAttribute('data-gxh-avoid')});e.setAttribute('data-gxh-avoid','');document.querySelectorAll('.hlp-pulse').forEach(x=>{if(x!==e)x.classList.remove('hlp-pulse')});e.classList.add('hlp-pulse')}return (q&&q.fromR)||p0.fromR}:null}}catch(e){console.warn('hlpSuggest '+e);return null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   GXH.init({game:'doorkick-dungeon',defaultOn:false,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.opps .opp,.mine .hand .card.play,[data-bfz],.bfdoor,.fbtns button,#prompt .acts button,.rec,.pulse,.bf-tgt'});
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase});if(typeof syncMenu==='function')syncMenu()}
-function hlpClean(){try{const c=GXH.state().cur;if(!(c&&c.kind==='bulb'))document.querySelectorAll('[data-gxh-avoid]').forEach(x=>x.removeAttribute('data-gxh-avoid'))}catch(e){}}
+function hlpClean(){try{const c=GXH.state().cur;if(!(c&&c.kind==='bulb')){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>x.removeAttribute('data-gxh-avoid'));document.querySelectorAll('.hlp-pulse').forEach(x=>x.classList.remove('hlp-pulse'))}}catch(e){}}
 function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;hlpClean();
   // a guided game ("Teach me as I play", or a story chapter with hints): every bubble shows again
   if(G&&G.learn&&UI.hlpLearn!==G.gid){UI.hlpLearn=G.gid;GXH.reset();GXH.setEnabled(true)}

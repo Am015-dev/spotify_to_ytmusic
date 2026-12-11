@@ -24,7 +24,7 @@ Old text is verbatim from source (`\n` and `\'` are literal). Where the old cell
 | 16 | hlp.js:67 | You gain levels and draw the monster’s treasure. Rivals get one last chance to boost it. | Rivals get one last chance to boost the monster. Then you gain levels and draw treasure. |
 | 17 | tutor.js:91 | Your Elf runs better. Classes add powers too: Warriors win ties, Wizards flee, Thieves stab, Clerics fight undead. | Elves run away better. Classes add powers too. Warriors win ties. Wizards flee. Thieves stab. Clerics fight undead. |
 | 18 | tutor.js:93 | Items go on by themselves and add to your strength. Tap the Bucket, then your hero. | Items add to your strength. Tap the Bucket, then your hero. |
-| 19 | tutor.js:110 | A failed run means the monster’s Bad Stuff: it ate your hat. Some even kill you. | You failed to run, so Bad Stuff happens: it ate your hat. Some Bad Stuff kills you. |
+| 19 | tutor.js:110 | A failed run means the monster’s Mishap: it ate your hat. Some even kill you. | You failed to run, so Mishap happens: it ate your hat. Some Mishap kills you. |
 | 20 | tutor.js:117 | Morwen fights alone. Anyone may interfere! Tap Gargantuan, then her monster: +10 for it. | Morwen fights alone, but anyone may join in. Tap Gargantuan, then her monster. It gets +10. |
 | 21 | tutor.js:124 | No monster. You may loot a free card, or fight one from your hand: tap Lizards, then the door. | No monster. Loot a free card, or fight one from your hand. Tap Lizards, then the door. |
 | 22 | tutor.js:133 | You beat it: +1 level, and you drew the treasure. A Treasure Pile gave 3 more cards. Tap End turn. | You won! +1 level, and you drew the treasure. A Treasure Pile gave 3 more cards. Tap End turn. |

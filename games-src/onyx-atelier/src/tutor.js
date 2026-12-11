@@ -253,6 +253,7 @@ var OTUT = (function () {
 
   function go(i) {
     step = i; var s = STEPS[i]; if (!s) return end();
+    T.card = s.card;   // the UI opens the market and lights only this jewel
     s.ticks = s.checks.map(function () { return false; });
     if (s.stage) { try { var g2 = E.clone(U.G); s.stage(g2); E.checkInvariants(g2); U.G = g2; } catch (e) { /* the position cannot be staged: the lesson still teaches by text */ } U.sel = []; U.mode = null; }
     if (s.map !== T.mapOn) showMap(!!s.map);

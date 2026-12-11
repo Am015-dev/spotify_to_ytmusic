@@ -68,7 +68,7 @@ Screenshots are in `audit-shots/`.
 
 **P1-3. On a small phone, the monster is hidden in a fight.**
 - **What I saw:** At 375x553 the monster card sits under the player strip. You see "1 vs 6" and only the monster's top edge (10).
-- **Fix:** In the fight phase on short screens, collapse the player strip, or show the monster as a compact row with its name, level and Bad Stuff.
+- **Fix:** In the fight phase on short screens, collapse the player strip, or show the monster as a compact row with its name, level and Mishap.
 - **Effort:** M.
 
 **P1-4. The phone hand is cramped.**

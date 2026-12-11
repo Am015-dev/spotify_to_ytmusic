@@ -1,50 +1,7 @@
 {
 "phone": {
 "look": [],
-"axe": [
-[
-"wd-board-phone.json",
-"color-contrast",
-"div[aria-label=\"Play bottom: Move 3\"] > .move.ar > .aw",
-"Move"
-],
-[
-"wd-board-phone.json",
-"color-contrast",
-"div[data-c=\"br01\"] > .top.half[data-h=\"top\"] > .atk.ar > .am",
-"range 3 \u00b7 push 1"
-],
-[
-"wd-board-phone.json",
-"color-contrast",
-"div[data-c=\"br01\"] > .top.half[data-h=\"top\"] > .atk.ar > .aw",
-"Attack"
-],
-[
-"wd-board-phone.json",
-"color-contrast",
-"div[data-c=\"br02\"] > .top.half[data-h=\"top\"] > .atk.ar > .am",
-"range 3 \u00b7 uses Wind: +1"
-],
-[
-"wd-board-phone.json",
-"color-contrast",
-"div[data-c=\"br02\"] > .top.half[data-h=\"top\"] > .atk.ar > .aw",
-"Attack"
-],
-[
-"wd-card-phone.json",
-"color-contrast",
-".atk > .aw",
-"Attack"
-],
-[
-"wd-card-phone.json",
-"color-contrast",
-".move > .aw",
-"Move"
-]
-],
+"axe": [],
 "axe_pages": [
 "menu-phone.json",
 "wd-attack-phone.json",

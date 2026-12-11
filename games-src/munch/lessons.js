@@ -8,7 +8,7 @@
 //   strength: higher wins, ties go to the monster; one-shots add ........ kick
 //   look for trouble (a monster from your hand) or loot the room ........ trouble
 //   ask one player for help, who adds strength .......................... help
-//   run away: roll 5 or 6, else Bad Stuff (even death) .................. run
+//   run away: roll 5 or 6, else Mishap (even death) .................. run
 //   curses can be played on anyone ...................................... curse
 //   charity: hand limit 5, extras go to the lowest level ................ charity
 //   classes: the Warrior wins ties ...................................... warrior
@@ -81,11 +81,11 @@
       fail: function () { return lost() && G.out.who === 0 ? 'You tied the monster and ties go to the monster, so you had to run. Play the potion first.' : false; },
       hints: ['You and the monster are equal. A tie is a loss.', { say: 'Tap the potion, then your side of the fight, then Fight.', target: cardEl('cizzy') }],
       debrief: 'Strength above the monster: you win a level and its treasure.' },
-    { id: 'run', title: 'Run away', rule: 'When you cannot win, run: roll a die for each monster, 5 or 6 escapes. Fail and its Bad Stuff hits you.', par: 1,
+    { id: 'run', title: 'Run away', rule: 'When you cannot win, run: roll a die for each monster, 5 or 6 escapes. Fail and its Mishap hits you.', par: 1,
       goal: 'The monster is too strong. Get away.',
       setup: function () { return stage({ run: 1, go: function () { lvl(0, 3); P(0).race.push(inst('elf')); wear(0, 'stompy'); give(0, 'antler'); G.active = 0; startCombat(0, inst('troll'), 'kick'); rollTo(1); } }); },
       success: function () { return !G.cb && !!G.out && !G.out.won && !me().dead && !!G.lastRoll && G.lastRoll.v >= 4; },
-      fail: function () { return !G.cb && lost() && (me().dead || !G.lastRoll || G.lastRoll.v < 4 || did()) && did() ? 'The monster caught you and its Bad Stuff hit. Run when you cannot win.' : false; },
+      fail: function () { return !G.cb && lost() && (me().dead || !G.lastRoll || G.lastRoll.v < 4 || did()) && did() ? 'The monster caught you and its Mishap hit. Run when you cannot win.' : false; },
       hints: ['Your strength is far below the monster.', { say: 'Tap Run. An Elf gets +1 on the roll.', target: q1('.fbtns .runb') }],
       debrief: 'You rolled well and got away. Better a lost turn than a lost level.' },
     { id: 'help', title: 'Ask for help', rule: 'You may ask one player to help. Their strength adds to yours; you gain the level, they take the treasure you promised.', par: 3,

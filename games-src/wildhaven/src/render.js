@@ -55,6 +55,7 @@ var WHR = (function () {
     e.appendChild(top);
     var art = el('div', 'wh-cart'), u = WHART.card(id);
     if (u) { var im = el('img'); im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false; art.appendChild(im); }
+    else if (WHART.emoji && WHART.emoji(id)) { art.classList.add('wh-emoart'); art.appendChild(el('span', 'wh-emo', WHART.emoji(id))); }
     e.appendChild(art);
     var row = el('div', 'wh-icons');
     if (type === 'animal') {
@@ -194,7 +195,7 @@ var WHR = (function () {
     var bod = sv('g', { class: 'wh-abody' }), u = WHART.card(aid);
     bod.appendChild(sv('circle', { cx: cx, cy: cy - 1, r: R, fill: '#fff8e6', stroke: '#2b2418', 'stroke-width': 1.4 }));
     if (u) bod.appendChild(sv('image', { href: u, x: cx - R + 1.5, y: cy - 1 - R + 1.5, width: 2 * R - 3, height: 2 * R - 3, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' }));
-    else { var ti = sv('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = nm(aid).slice(0, 1); bod.appendChild(ti); }
+    else { var emo = WHART.emoji && WHART.emoji(aid), ti = sv('text', emo ? { x: cx, y: cy - 1, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': (R * 1.15).toFixed(1), class: 'wh-aemo' } : { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#2b2418' }); ti.textContent = emo || nm(aid).slice(0, 1); bod.appendChild(ti); }
     a.appendChild(bod); cg.appendChild(a); return cg;
   }
   function fenceD(I, cells) {   // the outline of the union of the cells (edges not shared with another cell of the same pen)
@@ -209,31 +210,33 @@ var WHR = (function () {
     });
     return d;
   }
+  var mapN = 0;   // each drawn map gets its own svg ids: the big board and its seat thumbnail share a seat, and a hidden copy must not blank the other
   function map(G, seat, P) {
+    var sid = seat + '_' + (++mapN);
     P = P || {};
     var p = G.pl[seat], I = WH.MAP.info(p.map), rows = I.m.rows, cols = 0;
     rows.forEach(function (r) { cols = Math.max(cols, r.length); });
     var W = cols * HW + HW / 2 + 4, H = rows.length * HH * 0.75 + HH / 4 + 4;
     var s = sv('svg', { viewBox: '-2 -2 ' + W + ' ' + H, class: 'wh-mapsvg', role: 'img', 'aria-label': 'Zoo map' });
     s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + seat, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
-    groundDefs(defs, seat);
-    Object.keys(PENG).forEach(function (k) { var pt = sv('pattern', { id: 'whpg' + seat + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 }); pt.appendChild(sv('rect', { width: 30, height: 30, fill: PENG[k][0] })); var gg = sv('g', {}); gg.innerHTML = PENG[k][1]; pt.appendChild(gg); defs.appendChild(pt); });
+    var defs = sv('defs', {}); var cp = sv('clipPath', { id: 'whcirc' + sid, clipPathUnits: 'objectBoundingBox' }); cp.appendChild(sv('circle', { cx: .5, cy: .5, r: .5 })); defs.appendChild(cp);
+    groundDefs(defs, sid);
+    Object.keys(PENG).forEach(function (k) { var pt = sv('pattern', { id: 'whpg' + sid + k, patternUnits: 'userSpaceOnUse', width: 30, height: 30 }); pt.appendChild(sv('rect', { width: 30, height: 30, fill: PENG[k][0] })); var gg = sv('g', {}); gg.innerHTML = PENG[k][1]; pt.appendChild(gg); defs.appendChild(pt); });
     s.appendChild(defs);
-    var cellClip = function (k) { var id = 'whcc' + seat + '-' + k.replace(',', '-'); if (!defs.querySelector('#' + id)) { var c = I.cells[k], xy = center(c.r, c.c), q = sv('clipPath', { id: id }); q.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1) })); defs.appendChild(q); } return id; };
+    var cellClip = function (k) { var id = 'whcc' + sid + '-' + k.replace(',', '-'); if (!defs.querySelector('#' + id)) { var c = I.cells[k], xy = center(c.r, c.c), q = sv('clipPath', { id: id }); q.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1) })); defs.appendChild(q); } return id; };
     var owner = {}; p.bld.forEach(function (b, bi) { b.cells.forEach(function (k) { owner[k] = bi; }); });
     var lit = P.hex || {}, ghost = {}; (P.ghost || []).forEach(function (k) { ghost[k] = 1; });
     var changed = {}; (P.changed || []).forEach(function (k) { changed[k] = 1; });
     var grounds = p.bld.map(function (b) { return b.blocked ? 'gravel' : penGround(I, b); });
     // paving under the whole board: the paths between the plots
     var pave = sv('g', { class: 'wh-paving' });
-    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + seat + 'p)', 'data-pave': c.c })); });
+    I.keys.forEach(function (k) { var c = I.cells[k], xy = center(c.r, c.c); pave.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], 1.04), fill: 'url(#whg' + sid + 'p)', 'data-pave': c.c })); });
     s.appendChild(pave);
     I.keys.forEach(function (k) {
       var cell = I.cells[k], xy = center(cell.r, cell.c), bi = owner[k], terr = cell.t === 'R' ? 'r' : cell.t === 'W' ? 'w' : 'g';
       var g = sv('g', { class: 'wh-hex wh-t' + terr, 'data-cell': k });
-      var full = bi != null || terr !== 'g', fill = 'url(#whg' + seat + terr + ')';
-      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : 'url(#whpg' + seat + grounds[bi] + ')';
+      var full = bi != null || terr !== 'g', fill = 'url(#whg' + sid + terr + ')';
+      if (bi != null) fill = p.bld[bi].blocked ? '#6f665c' : 'url(#whpg' + sid + grounds[bi] + ')';
       g.appendChild(sv('polygon', { points: hexK(xy[0], xy[1], full ? 1.02 : 0.9), fill: fill, stroke: full ? 'none' : 'rgba(60,80,30,.35)', 'stroke-width': 0.8, class: 'wh-ground' }));
       if (bi == null && terr === 'r') boulders(g, xy[0], xy[1], 1);
       if (bi == null && terr === 'w') pond(g, xy[0], xy[1]);
@@ -266,7 +269,7 @@ var WHR = (function () {
           var u2 = stem && WHART.url(stem), S = 30, pic = upright(sv('g', { class: 'wh-bpic', 'clip-path': 'url(#' + cellClip(picCell.k) + ')' }), picCell.x, picCell.y);
           pic.appendChild(sv('ellipse', { cx: picCell.x, cy: picCell.y + 13, rx: 12, ry: 3, fill: 'rgba(0,0,0,.28)' }));
           if (u2) { {   // one medallion style for every picture on the plan (animals and buildings): a round cream frame, the picture clipped inside
-            pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: picCell.x - 13.5, y: picCell.y - 14.5, width: 27, height: 27, 'clip-path': 'url(#whcirc' + seat + ')', preserveAspectRatio: 'xMidYMid slice' })); } }
+            pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: '#f6efdc', stroke: '#3a2a14', 'stroke-width': 1.4 })); pic.appendChild(sv('image', { href: u2, x: picCell.x - 13.5, y: picCell.y - 14.5, width: 27, height: 27, 'clip-path': 'url(#whcirc' + sid + ')', preserveAspectRatio: 'xMidYMid slice' })); } }
           else { pic.appendChild(sv('circle', { cx: picCell.x, cy: picCell.y - 1, r: 15, fill: BCOL[b.type] || '#b98a54', stroke: '#3a2a14', 'stroke-width': 1.4 })); var X = picCell.x, Y = picCell.y - 1; pic.appendChild(sv('path', { d: 'M' + (X - 8) + ' ' + (Y + 7) + 'v-7l8-6 8 6v7z M' + (X - 2.5) + ' ' + (Y + 7) + 'v-5h5v5', fill: '#fff8e6', stroke: '#3a2a14', 'stroke-width': 1.1, 'stroke-linejoin': 'round' })); var bt = sv('title', {}); bt.textContent = bldName(b.type); pic.appendChild(bt); }
           g.appendChild(pic);
         }
@@ -274,7 +277,7 @@ var WHR = (function () {
         var per = Math.max(1, Math.ceil(an.length / Math.max(1, slots.length)));
         an.forEach(function (aid, j) {
           var sc = slots[Math.floor(j / per) % Math.max(1, slots.length)] || cc[0], sub = j % per, R = per === 1 ? 16 : 9.5, ox = per === 1 ? 0 : (sub - (per - 1) / 2) * 19;
-          g.appendChild(animalTok(seat, aid, sc.x + ox, sc.y, R, ((bi * 3 + j) % 7) * 0.37, cellClip(sc.k), sc.k));
+          g.appendChild(animalTok(sid, aid, sc.x + ox, sc.y, R, ((bi * 3 + j) % 7) * 0.37, cellClip(sc.k), sc.k));
         });
         if (enc && an.length) {   // the pen's other cells are lived in: a bush, a log, a water trough (small, centred, inside the cell)
           var used = Math.ceil(an.length / per);

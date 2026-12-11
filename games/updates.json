@@ -1,5 +1,102 @@
 [
  {
+  "date": "2026-12-11",
+  "game": "sunglaze",
+  "title": "Sunglaze: clearer start",
+  "items": [
+   "Round and turn banners are opaque so the table text does not read through",
+   "The Sun token note is a readable plate",
+   "Bigger Begin button and readable hints"
+  ],
+  "check": "Start a game on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "onyx-atelier",
+  "title": "Onyx Atelier: phone landscape",
+  "items": [
+   "Pyramid refits when you turn the phone or resize"
+  ],
+  "check": "Rotate your phone mid-game"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "perch-and-plume",
+  "title": "Perch & Plume: phone fixes",
+  "items": [
+   "Board slots tap correctly on iPhone",
+   "Four top buttons, larger text on PC"
+  ],
+  "check": "Play a bird card on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "wickdeep",
+  "title": "Wickdeep: phone layout",
+  "items": [
+   "Monsters and cards no longer hidden under the hand"
+  ],
+  "check": "Start the first lesson on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "doorkick-dungeon",
+  "title": "Doorkick Dungeon: phone and PC fixes",
+  "items": [
+   "Hand and buttons stay put on phone",
+   "Layout re-fits when the window changes"
+  ],
+  "check": "Play a round on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "wildhaven",
+  "title": "Wildhaven: board redesign",
+  "items": [
+   "Text stays inside its boxes when the window is resized or maximised",
+   "Every small card shows its cost, sponsor level and appeal",
+   "60 animals that showed another creature's picture now show their own",
+   "Rows slide as one group instead of everything moving at once",
+   "Story card no longer breaks one word per line or spills over the border on PC",
+   "Table re-lays out after resizing the window",
+   "Tap a card to look at it first; opponents' tables can be opened",
+   "Story card fits its box; fewer distractions on the table"
+  ],
+  "check": "Open Wildhaven, tap a hand card, then tap an opponent's seat"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "sands",
+  "title": "Sands of Qamar: phone landscape and taps fixed",
+  "items": [
+   "The bid track wraps on phone landscape so every turn-order label stays whole",
+   "iPhone taps and overlaps fixed"
+  ],
+  "check": "Open Sands of Qamar on your phone in landscape and bid"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "onyx",
+  "title": "Onyx Atelier: bigger table on PC, windows above the board on phone",
+  "items": [
+   "On PC the seats sit on the top and bottom edges so the market and board fill the screen",
+   "Patron choice and result windows are larger",
+   "Gems you can tap glow when returning, stealing or matching"
+  ],
+  "check": "Open Onyx Atelier on PC: no empty bands, the market fills the screen"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "doorkick",
+  "title": "Doorkick Dungeon: your whole hand always visible",
+  "items": [
+   "On phone the whole hand is visible with no inner scroll",
+   "The revealed card fits a short table with one caption",
+   "PC hand, gear and name labels no longer overflow"
+  ],
+  "check": "Open Doorkick on your phone and kick a door: the hand and reveal card fit the screen"
+ },
+ {
   "date": "2026-12-06",
   "game": "gloamwar",
   "title": "Gloamwar is now Basileia",

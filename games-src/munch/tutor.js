@@ -14,7 +14,7 @@
 //   monster boosts, anyone may meddle in a fight .................... meddle
 //   ask a rival for help, the helper's strength adds, Elf helper levels  help, who, fight
 //   win: levels + treasure (Treasure Pile draws 3) ................. win
-//   run away: roll 5 or 6, Elf +1, fail = Bad Stuff (even death) ... run, bad
+//   run away: roll 5 or 6, Elf +1, fail = Mishap (even death) ... run, bad
 //   curses can be played on anyone, before their door .............. curse
 //   no monster behind the door: loot a card or look for trouble ..... trouble (do), text names loot
 //   charity: hand limit 5, extras go to the lowest level ............ charity
@@ -110,7 +110,7 @@ function tutSteps(){
    ready:()=>!!G.cb&&G.cb.stage==='act'&&G.cb.who===0&&tmine()&&BF.pick==null&&!!tcard('fizz')&&!!document.querySelector('.arena .score.hero')},
  {id:'run',title:'Too strong: run!',say:()=>{const [a,b]=nowStr();return 'Still '+a+' against '+b+'. You lose. Run away: roll 5 or 6 to escape (Elves get +1).'},target:tq('.fbtns .runb'),
    wait:{type:'tap',match:a=>a.what==='move'&&a.m.act==='run'},ready:()=>!!G.cb&&G.cb.stage==='act'&&G.cb.who===0&&tmine()&&G.cb.os.length>0&&!!document.querySelector('.fbtns .runb')},
- {id:'bad',title:'Caught! Bad Stuff',say:()=>'You rolled '+(G.lastRoll?G.lastRoll.v:1)+'. A failed run means the monster’s Bad Stuff: it ate your hat. Some even kill you.',target:tq('.mine .gear','.mine .top'),wait:null,
+ {id:'bad',title:'Caught! Mishap',say:()=>'You rolled '+(G.lastRoll?G.lastRoll.v:1)+'. A failed run means the monster’s Mishap: it ate your hat. Some even kill you.',target:tq('.mine .gear','.mine .top'),wait:null,
    ready:()=>G.phase==='post'&&!G.cb&&!!G.out&&!G.out.won&&tclear()},
  {id:'end1',title:'End your turn',say:'You may wear or sell more now. Then tap End turn.',target:tq(mv('end')),wait:{type:'tap',match:a=>a.what==='move'&&a.m.act==='end'},
    ready:()=>G.phase==='post'&&tmine()},
