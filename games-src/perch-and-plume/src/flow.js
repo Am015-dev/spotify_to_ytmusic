@@ -1,6 +1,8 @@
 // ===================== part 2: input, moves, the animated power chain, computer turns, hot-seat, save =====================
 var SAVE_KEY = 'pp-save';
 function tutGate(a) { return typeof tutAct === 'function' ? tutAct(a) : true; }
+document.addEventListener('click', function (e) { var f = e.target.closest && e.target.closest('#foodrow'); if (f && G && !e.target.closest('[data-a]')) toast('Food pays for birds: each bird card shows what it costs.', 0, 1); });   // the food readout answers a tap too
+try { document.body.onclick = function () { }; } catch (e) { }   // iOS Safari sends no click to a plain div (board slot, die) when the only handler is delegated on document: a glowing slot was a dead tap on iPhone
 document.addEventListener('click', function (e) {   // a tap while the rival plays skips the rest of its steps (x25) until your next turn
   if (G && G.phase === 'play' && !isHuman(PP.sideToAct(G)) && humans().length) UI.speed = 25;
 }, true);

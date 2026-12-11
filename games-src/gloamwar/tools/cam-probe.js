@@ -46,7 +46,7 @@ const url = process.env.URL || 'file://' + path.join(__dirname, '..', 'gloamwar.
       return r;
     };
     if (w === 'quick') startGame({ side: 'D', seed: seed, simple: true, level: 'normal' });
-    else { const ch = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: seed, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, ch, {}, null, feats); } }); }
+    else { const ch = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: ch.setup.side || 'D', seed: seed, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, ch, {}, null, feats); } }); }
   }, [which, SEED]);
   const shotDir = OUT ? fs.mkdtempSync('/tmp/claude-0/camp-') : null; let fi = 0;
   const tEnd = Date.now() + (+process.env.MAXMS || 300000);

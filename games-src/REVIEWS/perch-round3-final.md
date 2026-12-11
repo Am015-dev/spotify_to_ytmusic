@@ -1,0 +1,6 @@
+# Perch & Plume round 3 final (real taps: WebKit iPhone 15 portrait+landscape, Chromium 1912x936, 1280x720, 375x553; full games title to result)
+1. Fixed (blocking, iPhone only): a glowing board slot gave no click in Safari (plain div, delegated handler); body now has a click handler, so every glowing target answers its first tap.
+2. Fixed layout: top bar is 4 buttons (Hints, Log, Rules, Menu; Goals and Screen map moved into Menu); round/actions line said once; "Grassland" no longer overflows its label; bonus chip wraps instead of being cut.
+3. Fixed sizes: PC text all >= 16px (rival board, goals, slot labels, panels 66vw), phone >= 13px; landscape phone (734x343) has a two-column title, one-row feeder+tray+deck, thin score row, result with buttons on screen; 375x553 shows the hand without scrolling; food readout now answers a tap.
+4. Evidence: scenarios 40/40 (phone-s, phone, tablet, pc, wide; the 3 menu/board failures were present before this change), rules-test 40/40; five full games finished with no stuck turn or page error.
+5. Remaining: not deployed (orchestrator); tiny portrait phones (<=600 px tall) show action titles only (no sub-line); real bird art in the board slots is still small on a phone.

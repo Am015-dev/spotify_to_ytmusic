@@ -13,7 +13,7 @@ var HUD = [
   ['#goalsbtn', 'Goals', 'The four round goals, everyone’s count, and your secret bonus card.'],
   ['[data-gx="logd"]', 'Log', 'Everything that happened, turn by turn.'],
   ['#rulesbtn', 'Rules', 'All the rules on one page.'],
-  ['#menubtn', 'Menu', 'Restart, sound, all cards and the tutorial.'],
+  ['#menubtn', 'Menu', 'Goals, the screen map, restart, sound, all cards and the tutorial.'],
   ['#opps', 'Scores', 'Everyone’s points right now; tap a rival to see their birds.'],
   ['#feeder', 'Birdfeeder', 'Five food dice: the forest action takes food from here.'],
   ['#tray', 'Bird tray', 'Three face-up birds the wetland action can draw.'],
@@ -48,7 +48,7 @@ var LESSONS = [
   { id: 'pink', h: 'Pink powers', s: 'A pink power fires on someone else’s turn when they do what it names, once between your turns.', w: 'It earns you something even when it is not your turn.', t: '#opps' },
   { id: 'store', h: 'Stored food and tucked cards', s: 'Some powers store food on a bird or tuck a card under it; each is 1 point at the end.', w: 'Small gains every turn add up to many points.', t: '.row[data-h="0"]' },
   { id: 'roundend', h: 'End of a round', s: 'When everyone’s actions are used, the round goal is scored, the tray is cleared and the next player starts.', w: 'Watch the goal before the round ends, not after.', t: '#trk' },
-  { id: 'goals', h: 'Round goals', s: 'Leaders on the round goal score 4/1/0 in round 1 up to 7/4/3 in round 4; ties share, zero items scores nothing.', w: 'Goals are worth more each round, so plan for the late ones.', t: '#goalsbtn' },
+  { id: 'goals', h: 'Round goals', s: 'Leaders on the round goal score 4/1/0 in round 1 up to 7/4/3 in round 4; ties share, zero items scores nothing.', w: 'Goals are worth more each round, so plan for the late ones.', t: '#menubtn' },
   { id: 'bonus', h: 'Secret bonus card', s: 'Your bonus card scores at the end for birds that match it; gold-edged birds count.', w: 'Picking birds that fit it is free extra points.', t: '#foodrow .bon' },
   { id: 'final', h: 'Final score', s: 'Score = bird points + bonus + round goals + 1 per egg, stored food and tucked card; a tie goes to most food left.', w: 'Now you know every way to score.', t: null },
   { id: 'practice', h: 'Practice round', s: 'Play one short round on your own against Pip; the Hints bulb shows a good move if you get stuck.', w: 'Trying it once is the fastest way to remember it.', t: null }

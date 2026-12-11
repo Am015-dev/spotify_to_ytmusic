@@ -11,7 +11,7 @@ fs.mkdirSync(OUT, { recursive: true });
   p.on('crash', () => console.error('PAGE CRASH')); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 160)); });
   await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&seed=' + (process.env.SEED || 7) + '&x=' + Date.now()); await p.waitForTimeout(2500);
   await shot(p, { path: path.join(OUT, '000-title.png') });
-  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: +(new URLSearchParams(location.search).get('seed') || 7), simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
+  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: c.setup.side || 'D', seed: +(new URLSearchParams(location.search).get('seed') || 7), simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
   const res = { chapter: CH, taps: 0, dead: [], stuck: 0, shots: 0, turns: 0, result: null, errors: errs, shotsTaken: 0 };
   let lastShot = 0, idleSince = Date.now(), n = 0;
   const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending + ':' + JSON.stringify(G.pend || '').length, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
@@ -43,7 +43,7 @@ fs.mkdirSync(OUT, { recursive: true });
     idleSince = Date.now();
     const before = await sig();
     await p.waitForTimeout(700);   // a person looks before tapping
-    { const st2 = await look(); if (st2.tap && st2.what === st.what) st = st2; }   // the camera may have slid while the person looked: tap where the thing is now
+    { const st2 = await look(); if (st2.tap && st2.what === st.what) st = st2; else if (st2.what !== st.what) continue; }   // the highlight moved on while the person looked: follow the new one   // the camera may have slid while the person looked: tap where the thing is now
     if (st.book) { res.book = (res.book || 0) + 1; (res.bookAfter = res.bookAfter || []).push(res.lastTap || ''); }   // a window a person would close; note what opened it
     else res.lastTap = st.what + ' @' + st.tap.x + ',' + st.tap.y;
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
