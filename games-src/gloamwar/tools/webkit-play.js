@@ -14,7 +14,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: +(new URLSearchParams(location.search).get('seed') || 7), simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
   const res = { chapter: CH, taps: 0, dead: [], stuck: 0, shots: 0, turns: 0, result: null, errors: errs, shotsTaken: 0 };
   let lastShot = 0, idleSince = Date.now(), n = 0;
-  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
+  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending + ':' + JSON.stringify(G.pend || '').length, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
   try { for (let g = 0; g < 2500; g++) {
     if (Date.now() - lastShot > +(process.env.SHOTMS || 8000)) { lastShot = Date.now(); await shot(p, { path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
     const look = () => p.evaluate(() => {

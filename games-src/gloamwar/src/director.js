@@ -65,7 +65,7 @@ DIR.glide = function (cam, ms, why, done) {
   var d = Math.round(DIR.ms(ms)), e = DIR.L({ ev: 'cam', why: why, ms: Math.round(ms * DIR.mul()), from: [+MV.k.toFixed(3), Math.round(MV.tx), Math.round(MV.ty)], to: [+cam.k.toFixed(3), Math.round(cam.tx), Math.round(cam.ty)] });
   m.style.transition = 'transform ' + d + 'ms cubic-bezier(.33,0,.2,1)'; DIR.moving = true;
   MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; DIR.raw(cam.k, cam.tx, cam.ty);
-  clearTimeout(DIR.gt); DIR.gt = setTimeout(function () { m.style.transition = ''; DIR.moving = false; e.t1 = DIR.vt(); DIR.inCam = true; try { MV.apply(); MV.labels(); MV.edge(); } catch (x) { } finally { DIR.inCam = false; } DIR.pin(); if (done) done(); }, d + 30);
+  clearTimeout(DIR.gt); DIR.gt = setTimeout(function () { try { m.getAnimations().forEach(function (an) { if (an.transitionProperty === 'transform') an.finish(); }); } catch (x) { } m.style.transition = ''; void m.offsetWidth; DIR.moving = false;   /* a transition that did not run (throttled rendering) lands now */ e.t1 = DIR.vt(); DIR.inCam = true; try { MV.apply(); MV.labels(); MV.edge(); } catch (x) { } finally { DIR.inCam = false; } DIR.pin(); if (done) done(); }, d + 30);
 };
 DIR.pin = function () { DIR.saved = { k: MV.k, tx: MV.tx, ty: MV.ty, w: innerWidth, h: (document.getElementById('board') || {}).clientHeight, g: G && G.seed, turn: G && G.turn }; DIR.pin0(); };
 DIR.pin0 = function () {   // remember which region sits mid-view and where: a board resize (the tray grows) keeps it there instead of jumping
