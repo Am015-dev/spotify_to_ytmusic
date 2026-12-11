@@ -374,6 +374,18 @@ async function play(evs) {
   refresh();
   if (G.done) { var bn = WDFeel.banner(G.done.won ? 'VICTORY!' : 'DEFEAT', !G.done.won); setTimeout(showResult, speed(bn ? 1700 : 700)); }
   else if (G.ask && G.ask.h === 'sel' && evs.some(function (e) { return e.e === 'round'; })) toast('Round ' + G.round + ': pick cards');
+  else autoOne();
+}
+// a step with only one possible answer plays itself (a half with nothing in reach, a stun, a short rest with a full hand); the toast says why
+function autoOne() {
+  if (!G || G.done || !G.ask || UI.busy || UI.tut || UI.lesson || (window.GXST && GXST.active && GXST.active())) return;
+  var A = G.ask, vm = E.validMoves(G), f = E.fig(G, A.id) || curFig(), mv = null, why = '';
+  if (vm.length === 1 && vm[0].t === 'skip') { mv = vm[0]; why = A.h === 'target' ? 'Nothing in reach to hit' : A.h === 'heal' ? 'Nobody to heal' : 'Nothing to do'; }
+  else if (vm.length === 1 && vm[0].t === 'ok') { mv = vm[0]; why = 'Stunned: this turn is lost'; }
+  else if (A.h === 'srest' && !A.must && f && f.hand.length >= 4 && vm.some(function (m) { return m.t === 'nosrest'; })) { mv = { t: 'nosrest' }; why = (f ? D.HERO[f.cls].n + ' has ' + f.hand.length + ' cards: no short rest' : 'No short rest'); }
+  if (!mv) return;
+  toast(why);
+  setTimeout(function () { if (G && G.ask === A && !UI.busy) doMove(mv); }, speed(650));
 }
 function vf(id) { return UI.view && UI.view.m[id]; }
 function float(id, text, cls) {
@@ -410,7 +422,7 @@ async function playEv(e) {
       draw(); return;
     }
     case 'door': sfx('door'); toast('A door opens'); if (CAM.fit) fitCam(); draw(); logLine('A door opens.'); return sleep(speed(350));
-    case 'reveal': return;
+    case 'reveal': CAM.fit = true; fitCam(true); draw(); return sleep(speed(250));   // a new room: frame it with the heroes so its foes are never under the hand panel
     case 'spawn': case 'summon': if (UI.view && e.f) { UI.view.m[e.id] = Object.assign({}, e.f, { cond: {}, rnd: {} }); } draw(); return sleep(speed(e.e === 'summon' ? 300 : 60));
     case 'atk': {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
