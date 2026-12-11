@@ -142,3 +142,19 @@ More fixes from what the WebKit taps found:
   Repro: `/tmp`-free script idea = lift a die, wait 0.8 s, `DIR.where(T2.bestTarget)` in WebKit (`webkit-play` now logs `diag` per dead tap).
 - WebKit page crashes: 3 of ~20 long runs; the page process sits at 1.0-1.25 GB from the first minute (no growth, no DOM leak). Page
   weight (embedded art) is a crash risk on real iPhones; outside the camera area.
+
+## Round 4 (UI round 2, 11 Dec): PC layout, road bead, WebKit lit places, tapped iPhone runs
+- PC: the overview (home) camera clamps to the land's edges (centres the land when it fits; a tilt margin on the east), so no bare table shows beside the map at 1280x720, 1920x1080 or after a resize.
+- Road bead: it was `position:absolute` against the rim (hung over "Relic road"); now anchored to its own track; phone track labels 11 px without icons.
+- Lit places in WebKit: the map's CSS transition could stall (headless/throttled rendering), leaving the screen on the old camera while the camera state had moved: every glide now finishes its transition when its time is up. The nudge measures the target from map data on the flat board, re-checks after any camera move, does not need an open decision window, ignores a tap's finger jitter, and never slides past the map's edge. WebKit c01 lit-place states off view: 7/15 -> 0/17.
+- Stalls found by tapped WebKit runs and fixed: turn banner kept pending (watchdog), hold left on / empty tray not repainted when the move is yours (watchdog), only hidden-face dice left and no Done (Done now spends one), lit fate card that could not open (lit only when it opens), Watch die tap swallowed by the drag start, tap beside the relic on its own region.
+- Tools: webkit-play VP=WxH, plays each chapter's own side (c04 is the Night Court's; earlier runs played it as the Empire), re-reads the target after the pause and follows a moved highlight, closes the rulebook, stall/dead-tap diagnostics; cam-probe plays each chapter's own side.
+
+| Tapped WebKit run, 402x874 (final builds) | Result |
+|---|---|
+| c01 seeds 7 / 21 / 33 | won turn 3 / 4 / 3, **0 dead taps** each |
+| c02 seeds 7 / 21 / 33 | WebKit crash after 6 taps (re-run: crash after 22) / lost turn 3, 1 dead (highlight race, tool fixed) / lost turn 5, **0 dead** |
+| c03 seeds 7 / 21 / 33 | lost turn 3, 1 dead (race) / lost turn 2, **0 dead** / lost turn 2, **0 dead, 0 stuck** |
+| c04 seeds 7 / 21 / 33 (own side) | crash after 4 taps / stall: only a hidden March die left, no Done (fixed after) / crash after 30 taps |
+| c05 seeds 7 / 21 / 33 | crash at turn 4 (0 dead in 96 taps) / see final review / lost turn 6 (victory points), 2 dead (race, tool fixed) |
+"Stuck" flags in these runs are rival turns that kept the board busy > 20 s in headless WebKit (slower than Chromium here), not freezes.
