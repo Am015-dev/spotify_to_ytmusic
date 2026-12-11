@@ -550,3 +550,18 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 #wht .wht-tok.wht-xtok { border-radius: 999px; }
 #wht .wht-tray:not(:has(.wht-choicecard)) { overflow: visible; }   /* the scroll box clipped the lit glow into a rectangle */
 #wht .wht-gold { animation: whtGoldSvg 2s ease-out; }   /* every 'just changed' glow follows the piece's shape: no square boxes */
+
+/* RESIZE pass (owner 11 Dec: "on PC text spills out of its boxes; resizing does not re-adjust"). Sizes follow the room, not fixed px:
+   the side columns give way on small windows, an action card lays out as a column (art takes what the words leave) and its words
+   scale with the card's own width (container units), so nothing is measured once and nothing clips. */
+#wht.wht-pc { grid-template-columns: clamp(150px, 16vw, 200px) minmax(0, 1fr) clamp(150px, 16vw, 200px); }
+#wht.wht-pc .wht-acts .wht-act { display: flex; flex-direction: column; container-type: inline-size; }
+#wht.wht-pc .wht-acts .wht-aart { position: static; flex: 1 1 0; min-height: 0; height: auto; }
+#wht.wht-pc .wht-acts .wht-an { position: static; flex: none; height: auto; padding: 2px 2px 1px; line-height: 1.15; white-space: nowrap; font-size: clamp(9px, 13.5cqi, 16px); }
+#wht.wht-pc .wht-acts .wht-apow { position: static; flex: none; padding: 0 4px 4px; font-size: clamp(9px, 11.5cqi, 14px); line-height: 1.1; }
+/* a fanned hand on PC: a card mostly covered by the next one shows its picture, not a cut name (hover or select shows it whole) */
+#wht.wht-pc .wht-hand.wht-fanned .wht-card:not(:last-child):not(.wht-sel):not(:hover) .wht-cname { visibility: hidden; }
+/* phone: the track label and the action names fit Safari's wider glyphs too (WebKit measured 'Conservation' 5 px past its 84 px slot) */
+#wht.wht-ph .wht-stlab { font-size: 12px; letter-spacing: -.2px; }
+#wht.wht-ph .wht-acts .wht-act { container-type: inline-size; }
+#wht.wht-ph .wht-acts .wht-an { font-size: clamp(9px, 19cqi, 14px); letter-spacing: -.2px; }

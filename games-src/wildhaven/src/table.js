@@ -360,6 +360,7 @@ var WHT = (function () {
     var cw = parseFloat(getComputedStyle(h).getPropertyValue('--cw')) || 80, avail = h.clientWidth - (narrow() ? 12 : 44);   // phone: the hand pile lives in the bottom row now, the fan gets the full width
     var ov = n > 1 ? Math.min(6, (avail - n * cw) / (n - 1)) : 0; ov = Math.max(-cw * (narrow() ? 0.7 : 0.84), ov);   // PC side column: a long fan overlaps more, never past the table edge
     [].forEach.call(h.children, function (c, i) { c.style.marginLeft = i ? ov.toFixed(1) + 'px' : '0px'; });
+    h.classList.toggle('wht-fanned', !narrow() && ov < -cw * 0.08);   // names of covered cards would show cut: hide them (picture strip only)
     h.setAttribute('aria-label', 'Your hand, ' + n + ' cards');
   }
   function drawDisp(G, P, mine) {
@@ -880,9 +881,10 @@ var WHT = (function () {
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
     if (big.parentNode !== R.center) R.center.appendChild(big);
     if (small.parentNode !== R.left) R.left.appendChild(small);
-    if (ph) { if (R.scn.parentNode !== R.ledge) R.ledge.appendChild(R.scn); } else if (R.scn.parentNode !== R.left) R.left.insertBefore(R.scn, R.mat.nextSibling);
     if (ph) { if (R.acts.parentNode !== R.dock) R.dock.insertBefore(R.acts, R.dock.firstChild); if (R.mat.parentNode !== root) root.insertBefore(R.mat, R.right); }
     else { if (R.acts.parentNode !== R.boardwrap) R.boardwrap.appendChild(R.acts); if (R.mat.parentNode !== R.left) R.left.insertBefore(R.mat, R.left.firstChild); }
+    // (the mat moves first: phone -> PC put the scenario card 'after the mat' while the mat was still outside the left column, which threw and left the PC table half laid out)
+    if (ph) { if (R.scn.parentNode !== R.ledge) R.ledge.appendChild(R.scn); } else if (R.scn.parentNode !== R.left) R.left.insertBefore(R.scn, R.mat.nextSibling);
     var swapped = !R.boardwrap.classList.contains('wht-big') !== (big !== R.boardwrap); if (swapped) old = {};
     R.boardwrap.classList.toggle('wht-big', big === R.boardwrap); R.rival.classList.toggle('wht-big', big === R.rival);
     trayFill(G, P, mine);
@@ -932,7 +934,7 @@ var WHT = (function () {
     var rz = null; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (WHP.game()) WHP.render(); }, 140); });
     // the map box is sized from the room the table leaves: re-measure whenever that room changes (first layout, fonts, dock height)
     var lastSz = '';
-    if (window.ResizeObserver) new ResizeObserver(function () { var r = R.center.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === lastSz || !r.width) return; lastSz = k; if (WHP.game() && !replaying) WHP.render(); }).observe(R.center);
+    if (window.ResizeObserver) new ResizeObserver(function () { var r = R.center.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === lastSz || !r.width) return; lastSz = k; requestAnimationFrame(function () { if (WHP.game() && !replaying) WHP.render(); }); }).observe(R.center);   // next frame: a render inside the observer looped it (Safari reports that as an error)
     // never an empty table: no game, no title, no journey map open (e.g. the map closed from code) -> back to the title
     var stall = 0;
     setInterval(function () { var G = WHP.game(), t = G && G.pend[G.pend.length - 1], st = WHP.state(); if (!G || G.over || !t || st.ai || st.aiPre || !(G.seats[t.seat] && G.seats[t.seat].ai) || (WHP.hold && WHP.hold()) || replaying) { stall = 0; return; } if (++stall >= 6) { stall = 0; try { WHP.runAI(); } catch (e) { } } }, 1000);   // the rival's turn never stalls
