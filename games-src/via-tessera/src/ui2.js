@@ -75,7 +75,11 @@ function onMapTap(e) {
   var colK = t.getAttribute && t.getAttribute('data-k'), slot = t.closest && t.closest('[data-r]'), city = t.closest && t.closest('[data-c]'), prov = t.closest && t.closest('[data-p]');
   if (pd && pd.h === 'arch-move') {
     if (slot && UI.selCol != null) { var rid = slot.getAttribute('data-r'), k = UI.selCol; move({ t: 'mv', k: k, r: rid }); return; }
-    if (colK != null) { UI.selCol = +colK === UI.selCol ? null : +colK; render(); if (UI.selCol != null) frameTargets(); return; }
+    if (colK != null) { var kk = +colK;
+      if (kk === UI.selCol) { var me0 = G.pl[pi].cols, at0 = JSON.stringify(me0[kk].at), nx = -1;   // stacked pieces: a second tap cycles to the next one underneath
+        for (var q = 1; q < me0.length; q++) { var j = (kk + q) % me0.length; if (JSON.stringify(me0[j].at) === at0 && document.querySelector('.colhit[data-k="' + j + '"]')) { nx = j; break; } }
+        UI.selCol = nx < 0 ? null : nx; } else UI.selCol = kk;
+      render(); if (UI.selCol != null) frameTargets(); return; }
     banner(UI.selCol != null ? 'Tap a glowing stop on a line' : 'Tap your glowing cart or ship', UI.selCol != null ? '#map .slothit' : '#map .col.glow .colhit'); return;
   }
   if (pd && pd.h === 'arch-build' && city) { var cid = city.getAttribute('data-c'); if (VT.canBuild(G, pi, cid)) move({ t: 'build', c: cid }); else bump(city); return; }

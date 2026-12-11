@@ -34,11 +34,11 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .rt.sea { stroke: #e9f1f6; stroke-width: 2.6; stroke-dasharray: 2 5; opacity: .9; }
 .slot { fill: rgba(241,233,218,.0); }
 .slot.glow { fill: rgba(226,180,79,.95); stroke: var(--grout); stroke-width: 2; }
-.slotn { font: 700 13px var(--sans); fill: var(--grout); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.slotn { font: 700 calc(13px * var(--k, 1)) var(--sans); fill: var(--grout); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .slothit { fill: transparent; }
 .city .disc { stroke: var(--grout); stroke-width: 3; }
-.city .lab { font: 700 calc(12px * var(--k, 1)) var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(241,233,218,.92); stroke-width: calc(4px * var(--k, 1)); text-anchor: middle; pointer-events: none; }
-.city .cap { font: 700 calc(15px * var(--k, 1)) var(--serif); }
+.city .lab { font: 700 calc(13px * var(--k, 1)) var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(241,233,218,.92); stroke-width: calc(4px * var(--k, 1)); text-anchor: middle; pointer-events: none; }
+.city .cap { font: 700 calc(16px * var(--k, 1)) var(--serif); }
 .city.glow .ring { stroke: var(--gold); stroke-width: 5; fill: none; }
 .city.sel .ring { stroke: #fff; stroke-width: 5; fill: none; }
 .city .hit { fill: transparent; }
@@ -47,7 +47,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .cost text { font: 700 13px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .house { stroke: var(--grout); stroke-width: 1.5; }
 .house.hslot { stroke-width: 2; stroke-dasharray: 3 2; }
-.prov .pl { font: 700 calc(12px * var(--k, 1)) var(--serif); fill: rgba(43,32,24,.78); text-anchor: middle; letter-spacing: .05em; pointer-events: none; paint-order: stroke; stroke: rgba(241,233,218,.55); stroke-width: 3px; }
+.prov .pl { font: 700 calc(13px * var(--k, 1)) var(--serif); fill: rgba(43,32,24,.78); text-anchor: middle; letter-spacing: .05em; pointer-events: none; paint-order: stroke; stroke: rgba(241,233,218,.55); stroke-width: 3px; }
 .prov .mk { stroke: var(--grout); stroke-width: 2.5; }
 .prov .mkring { fill: none; }
 .prov.glow .mkring { stroke: var(--gold); stroke-width: 5; fill: none; }
@@ -60,7 +60,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .col.glow .halo { fill: rgba(226,180,79,.9); }
 .col.sel .halo { fill: #fff; }
 .colhit { fill: transparent; }
-.prodpop { font: 700 14px var(--sans); fill: #fff; paint-order: stroke; stroke: var(--grout); stroke-width: 4px; text-anchor: middle; pointer-events: none; }
+.prodpop { font: 700 calc(14px * var(--k, 1)) var(--sans); fill: #fff; paint-order: stroke; stroke: var(--grout); stroke-width: 4px; text-anchor: middle; pointer-events: none; }
 
 /* dock */
 .btn { min-height: 44px; min-width: 64px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--grout); background: var(--terra); color: #fff8ec; font-size: 15px; font-weight: 700; box-shadow: 0 3px 0 var(--terra2), 0 4px 8px rgba(0,0,0,.2); }
@@ -94,7 +94,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .cd.hint::after { content: ''; position: absolute; inset: -4px; border-radius: 10px; border: 3px dashed var(--gold); pointer-events: none; }
 .cd.spec .art { color: var(--ink2); }
 .hand-sep { flex: none; width: 2px; margin: 8px 2px; background: var(--vein); border-radius: 1px; }
-.pile { flex: none; width: 46px; height: 88px; border-radius: 8px; border: 2px dashed var(--vein); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink2); font-size: 12px; text-align: center; line-height: 1.1; }
+.pile { flex: none; width: 46px; height: 88px; border-radius: 8px; border: 2px dashed var(--vein); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink2); font-size: 13px; text-align: center; line-height: 1.1; }
 .pile b { font-size: 18px; color: var(--ink); }
 
 /* bottom sheet (market, trade, choices) */
@@ -112,7 +112,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .g .ic { width: 15px; height: 15px; }
 .g.brick { background: var(--brick); } .g.food { background: var(--food); color: var(--ink); } .g.tool { background: var(--tool); } .g.wine { background: var(--wine); } .g.cloth { background: var(--cloth); } .g.any { background: #fff; color: var(--ink); font-weight: 700; font-size: 13px; }
 .g.sur { border-style: dashed; }
-.mc .note { font-size: 12px; color: var(--ink2); text-align: center; min-height: 15px; }
+.mc .note { font-size: 13px; color: var(--ink2); text-align: center; min-height: 15px; }
 .mc.can .cd { border-color: var(--terra); box-shadow: 0 0 0 3px var(--gold); }
 .mc.no .cd { opacity: .5; }
 .deckn { font-size: 13px; color: var(--ink2); margin: 2px 0 0; }
@@ -308,3 +308,37 @@ body:has(.gxst-card:not(.gxst-min)) .gxst-q.gxst-qfix { display: none !important
 @media (min-width: 900px) { .zoom { right: auto; left: calc(6px + env(safe-area-inset-left)); top: 132px; flex-direction: row; } html body .gxst-q.gxst-qfix { top: 76px !important; } }
 button[hidden] { display: none !important; }
 @media (min-width: 900px) { .zoom { left: calc(6px + env(safe-area-inset-left)); top: auto; bottom: 20px; flex-direction: column; } }
+
+/* the title screen stands alone: nothing of the game shows behind it */
+body:has(#start:not([hidden])) .hud-r, body:has(#start:not([hidden])) .zoom, body:has(#start:not([hidden])) .strips, body:has(#start:not([hidden])) .dock, body:has(#start:not([hidden])) .ptop { visibility: hidden; }
+#hand.fan .cd:not(.sel) .nm { visibility: hidden; } #hand.fan .cd:not(.sel) .art { margin-top: 12px; width: 42px; height: 42px; }
+/* phone held sideways: strips left, buttons right, the map in the middle, a one-row dock below */
+@media (max-height: 520px) and (orientation: landscape) {
+  .dock { left: 0; right: 0; transform: none; width: auto; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 8px; padding: 0 calc(6px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom, 0px)) calc(6px + env(safe-area-inset-left)); }
+  .prow { grid-column: 2; grid-row: 1 / span 2; flex-direction: column-reverse; align-items: flex-end; min-height: 0; justify-content: flex-start; }
+  #acts { flex-direction: column; align-items: flex-end; } #acts .btn { min-height: 44px; font-size: 16px; padding: 0 16px; } .round { width: 44px; height: 44px; }
+  #hand { grid-column: 1; height: 74px; margin: 0; padding: 12px 6px 0; } #hand .cd { width: 50px; height: 62px; margin-left: -6px; } #hand .cd .nm { display: none; } #hand .cd.sel .nm { display: block; font-size: 13px; }
+  #hand .cd .art { width: 30px; height: 30px; margin-top: 6px; } #hand .cd .god { width: 16px; height: 16px; bottom: 2px; } #hand .cd.sel { transform: translateY(-14px) scale(1.1); } #hand .pile { height: 62px; }
+  #store { grid-column: 1; grid-row: 2; height: 34px; padding: 1px 6px; border-radius: 12px; } .slots { height: 26px; } .sl .ic { width: 14px; height: 14px; }
+  .strips { width: 210px; gap: 4px; } .strip { min-height: 38px; padding: 3px 8px 3px 6px; } .strip .rc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #hand { height: 88px; padding-bottom: 12px; } .board { left: 212px; right: 66px; top: 54px; }
+  .ptop { top: calc(var(--sh, 120px) + 8px); right: auto; width: 210px; padding: 0; justify-content: flex-start; } #prompt { font-size: 15px; padding: 6px 12px; } .hud-r { gap: 4px; } .hud-r .ib { width: 44px; height: 44px; }
+  .zoom { top: 56px; flex-direction: column; } .zoom button { width: 40px; height: 40px; }
+}
+/* the market shows every card at once: rows wrap instead of scrolling sideways */
+.mrow { flex-wrap: wrap; justify-content: center; overflow: visible; } .mc { width: 84px; }
+@media (max-height: 520px) and (orientation: landscape) { .sheet { max-height: 96%; } .mc { width: 92px; } .mc .cd { width: 64px; height: 84px; } .mc .cd .art { width: 32px; height: 32px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  #result .panel { width: min(640px, 100%); display: grid; grid-template-columns: 1fr 190px; gap: 0 16px; align-items: start; } #result .panel h2 { grid-column: 1 / 3; margin: 0 0 4px; }
+  #result .panel .sc-table { grid-column: 1; grid-row: 2 / 6; } #result .panel .sc-table td, #result .panel .sc-table th { padding: 3px 6px; } #result .panel > p { grid-column: 2; grid-row: 2; } #result .panel .btn { grid-column: 2; margin-top: 6px; }
+}
+.sc-table td + td, .sc-table th + th { white-space: nowrap; width: 22%; }
+@media (max-height: 520px) and (orientation: landscape) {
+  #drawer .panel:has(#mnew) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; width: min(640px, 100%); } #drawer .panel:has(#mnew) .sh-head, #drawer .panel:has(#mnew) .seg { grid-column: 1 / 3; } #drawer .panel:has(#mnew) .btn { margin-top: 0; }
+  #hand .cd.sel .god { display: none; } #hand .cd.sel { height: 74px; } #hand .cd.sel .nm { margin-top: 0; }
+}
+body:not(.ingame) .hud-r, body:not(.ingame) .zoom, body:not(.ingame) .strips, body:not(.ingame) .dock, body:not(.ingame) .ptop { visibility: hidden; }
+.gxst-q, .gxst-q.gxst-qfix { font-family: var(--sans); font-weight: 700; }
+.slot, .slotn { pointer-events: none; }
+#undob { margin-right: auto; }   /* undo sits at the far left, off the middle of the map where the glowing stops are */
+@media (max-height: 520px) and (orientation: landscape) { #hand .cd { transform: rotate(var(--rot, 0deg)); } #hand .cd.sel { transform: translateY(-14px) scale(1.1); } }

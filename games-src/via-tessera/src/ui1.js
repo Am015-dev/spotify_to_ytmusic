@@ -55,7 +55,7 @@ function buildMap() {
   var img = UI.mosaic || (UI.mosaic = VTART.mosaic(D, 2));
   if (img) el('image', { href: img, x: 0, y: 0, width: VTART.W, height: VTART.H, preserveAspectRatio: 'none' }, svg);
   else el('rect', { x: 0, y: 0, width: VTART.W, height: VTART.H, fill: '#1f4e8c' }, svg);
-  ['routes', 'cities', 'provs', 'slots', 'cols', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
+  ['routes', 'cities', 'provs', 'cols', 'slots', 'over'].forEach(function (k) { L[k] = el('g', { 'class': 'ly-' + k }, svg); });
   D.ROUTES.forEach(function (r) { var g = GEO[r.id]; el('path', { 'class': 'rt ' + r.t, d: 'M' + g.A.x + ' ' + g.A.y + 'Q' + g.cx + ' ' + g.cy + ' ' + g.B.x + ' ' + g.B.y }, L.routes); });
   renderMap();
 }
@@ -157,16 +157,24 @@ function canBuildFrom(G, pi, rid) {
 }
 // ---------- camera ----------
 function boardBox() { var b = $('#board'); return { w: b.clientWidth || 375, h: b.clientHeight || 400 }; }
+// stops that sit close together share the room: each disc stops at half the gap to its nearest neighbour (never under 16px)
+function slotR(e, k) {
+  var x = +e.getAttribute('cx'), y = +e.getAttribute('cy'), m = 1e9;
+  document.querySelectorAll('#map .slothit').forEach(function (o) { if (o !== e) m = Math.min(m, Math.hypot(+o.getAttribute('cx') - x, +o.getAttribute('cy') - y)); });
+  return Math.max(16 * k, Math.min(Math.max(26, 23 * k), m / 2 - 0.5 * k));
+}
 // keep every tap area at least 46 screen px (k = map units per screen px)
 function growHits(k) {
+  document.querySelectorAll('#map .slot').forEach(function (e) { e.setAttribute('r', Math.max(e.classList.contains('canb') ? 13 : 11, 13 * k).toFixed(1)); });
   document.querySelectorAll('#map .hit, #map .slothit, #map .colhit').forEach(function (e) {
-    if (e.tagName === 'circle') e.setAttribute('r', Math.max(26, 23 * k).toFixed(1));
+    if (e.tagName === 'circle') e.setAttribute('r', (e.classList.contains('slothit') ? slotR(e, k) : Math.max(26, 23 * k)).toFixed(1));
     else { var w = Math.max(96, 62 * k), h = Math.max(64, 50 * k); e.setAttribute('x', (-w / 2).toFixed(1)); e.setAttribute('y', (-38 - (h - 64) / 2).toFixed(1)); e.setAttribute('width', w.toFixed(1)); e.setAttribute('height', h.toFixed(1)); }
   });
 }
 // labels keep a constant size on screen (>= 12px) at every zoom; one that would sit on another label is hidden until you zoom in
 function labelScale(k) {
   $('#map').style.setProperty('--k', k.toFixed(3));
+  document.querySelectorAll('#map .cost').forEach(function (b) { b.setAttribute('transform', 'translate(0 ' + (-44 * k).toFixed(1) + ') scale(' + k.toFixed(3) + ')'); });   // price chips stay 13px on screen
   var labs = Array.prototype.slice.call(document.querySelectorAll('#map .city .lab')), box = [];
   var ms = Math.max(1, Math.min(2.2, k * 0.75)); $('#map').style.setProperty('--ms', ms.toFixed(2));   // city markers grow when the whole map is in view
   labs.forEach(function (t) { var cap = t.classList.contains('cap'); t.setAttribute('y', ((cap ? 24 : 20) * ms + 3 + (cap ? 15 : 12) * k * 0.85).toFixed(1)); t.style.visibility = ''; });
@@ -181,20 +189,22 @@ function labelScale(k) {
 }
 function setView(v, anim) {
   var bb = boardBox(), asp = bb.h / bb.w;
-  v.w = Math.max(260, Math.min(coverW(), v.w)); v.h = v.w * asp;   // never zoom out past the point where the map fills the screen
+  v.w = Math.max(260, Math.min(containW(), v.w)); v.h = v.w * asp;   // never zoom out past the point where the map fills the screen
   // keep some of the map in view
   v.x = v.w >= VTART.W ? (VTART.W - v.w) / 2 : Math.max(0, Math.min(VTART.W - v.w, v.x)); var fb = freeBox(), kk = v.w / bb.w; v.y = v.h >= VTART.H + (fb.top + fb.bot) * kk ? (VTART.H - v.h) / 2 - (fb.top - fb.bot) * kk / 2 : Math.max(-fb.top * kk, Math.min(VTART.H - v.h + fb.bot * kk, v.y));   // the mosaic always fills the board
   UI.view = v;
-  growHits(v.w / bb.w); labelScale(v.w / bb.w);
   $('#map').setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
+  growHits(v.w / bb.w); labelScale(v.w / bb.w);   // labels are measured on the new view
 }
 // the part of the board not covered by the buttons on top and the dock below
 function freeBox() {
   var bb = boardBox(), r = $('#board').getBoundingClientRect(), top = 8, bot = 8;
   var pr = $('#prompt').getBoundingClientRect(), rs = $('#race').getBoundingClientRect(), pw = $('.prow').getBoundingClientRect();
-  if (pr.height) top = Math.max(top, pr.bottom - r.top + 8);
-  if (rs.height && bb.w < 900) top = Math.max(top, rs.bottom - r.top + 8);
+  var side = bb.h < 520 && bb.w > bb.h;   // phone sideways: the prompt sits in the left column, not over the map
+  if (pr.height && !side) top = Math.max(top, pr.bottom - r.top + 8);
+  if (rs.height && bb.w < 900 && !side) top = Math.max(top, rs.bottom - r.top + 8);
   if (pw.height) bot = Math.max(bot, r.bottom - pw.top + 8);
+  var hd = $('#hand').getBoundingClientRect(); if (hd.height) bot = Math.max(bot, r.bottom - hd.top - 12 + 8);
   return { w: bb.w, h: bb.h, top: top, bot: bot };
 }
 function fitPoints(pts, pad, minW) {
@@ -209,7 +219,7 @@ function fitPoints(pts, pad, minW) {
 var camAnim = null;
 function animView(to) {
   var from = UI.view || { x: 0, y: 0, w: VTART.W };
-  if (UI.fast || matchMedia('(prefers-reduced-motion: reduce)').matches) { setView(to); return; }
+  if (UI.fast || (window.GXS && GXS.on) || matchMedia('(prefers-reduced-motion: reduce)').matches) { setView(to); return; }
   var t0 = performance.now(); cancelAnimationFrame(camAnim);
   (function step(t) { var k = Math.min(1, (t - t0) / 420), e = 1 - Math.pow(1 - k, 3);
     setView({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e });
@@ -217,14 +227,16 @@ function animView(to) {
 }
 function zoomBy(f, cx, cy) {
   var v = UI.view; if (!v) return; cx = cx == null ? v.x + v.w / 2 : cx; cy = cy == null ? v.y + v.h / 2 : cy;
-  var w = Math.max(260, Math.min(coverW(), v.w * f)), k = w / v.w;
+  var w = Math.max(260, Math.min(containW(), v.w * f)), k = w / v.w;
   setView({ x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k, w: w });
 }
 // widest view that still fills the whole board with map (no empty sea bands)
 function coverW() { var bb = boardBox(); return Math.min(VTART.W, VTART.H * bb.w / Math.max(1, bb.h)); }
 // first view: the map fills the screen; on a phone, centred on the capital (drag to look around)
+// widest view: the whole map sits inside the free area (between the top bar and the dock), the table shows around it
+function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
 function fitMap() {
-  var w = coverW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
+  var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
   animView({ x: cap.x - w / 2, y: cap.y - w * bb.h / bb.w / 2, w: w });
 }
 function homeView() {
@@ -312,14 +324,22 @@ function renderHand() {
   var hintI = UI.hint && UI.hint.t === 'play' ? UI.hint.i : -1;
   var n = p.hand.length; p.hand.forEach(function (id, i) { var o = i - (n - 1) / 2; h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '" style="--rot:' + (o * 2.2).toFixed(1) + 'deg;--dy:' + (o * o * 0.9).toFixed(1) + 'px"'); });
   if (p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
-  $('#hand').innerHTML = h;
+  $('#hand').innerHTML = h; fanHand();
+}
+// every card stays on screen: overlap them more when the hand is wider than the dock
+function fanHand() {
+  var hd = $('#hand'), cs = hd.querySelectorAll('.cd'), n = cs.length, pile = hd.querySelector('.pile'); if (n < 2) return;
+  var cw = cs[0].offsetWidth || 70, gap = parseFloat(getComputedStyle(hd).columnGap) || 0, avail = hd.clientWidth - 26 - (pile ? pile.offsetWidth + 6 + gap : 0), step = Math.min(cw, (avail - cw) / (n - 1) - gap);
+  hd.classList.toggle('fan', step < cw - 2);
+  for (var i = 1; i < n; i++) cs[i].style.marginLeft = (step - cw).toFixed(1) + 'px';
 }
 function renderRival() {
   var o = G.pl[1], top = o.disc[o.disc.length - 1];
   $('#rivalcard').innerHTML = top != null && UI.mode !== 'hot' ? '<div class="mini">' + cardHTML(top, '', 'tabindex="-1" disabled').replace('<button', '<span').replace('</button>', '</span>') + '</div>' : '';
 }
 function render() {
-  setTimeout(function () { if (UI.view) growHits(UI.view.w / boardBox().w); }, 0);
+  document.body.classList.toggle('ingame', !!G);
+  setTimeout(function () { if (UI.view) { var k = UI.view.w / boardBox().w; growHits(k); labelScale(k); } }, 0);   // rebuilt labels get hidden when they collide
   if (!G) return;
   renderRace(); renderStore(); renderHand(); renderRival(); renderMap(); renderPrompt(); syncHud();
 }
