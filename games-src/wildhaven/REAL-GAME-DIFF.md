@@ -99,6 +99,11 @@ breaks, the 2-player donation column, the hidden numbers on some cards (rules-no
 
 Core rules with status "missing" or "wrong": **0**.
 
+Re-check 11 Dec 2026 (engine lane): every row above re-read against rules-notes.md and the engine; no core rule left wrong or missing,
+so no engine change was needed. Evidence: `node logic-test.js` 351/351; random legal moves vs easy 0/40 and vs normal 0/20 wins (2 players,
+maps A-D, none stuck); `node sim.js 12`: hard vs normal 7-5 (58%), normal vs easy 12-0; ?scn= phone run 32/33 pass, the one fail (menu) is
+the shared font/text-size invariant only (UI lane).
+
 ## UI impact (for Lane B: re-check these screens at every resize size)
 - Quick game window (title > Quick game): the Length row now lists "Full game: until the tracks meet" first (selected by default) and
   "Short variant: 18 rounds" second; both labels are longer than before (was "Full: ..." / "Short: 18 rounds").
