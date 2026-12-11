@@ -139,7 +139,7 @@ html body .gxc-node .gxc-disc{color:#fff!important;background:#2e1c0c!important}
 .tray .eng{gap:6px}.tray em{font-style:normal;color:#d5deee}
 .pips{display:inline-flex;gap:3px}.pip{width:12px;height:12px;border-radius:50%;border:2px solid #ff9b5a;background:transparent}.pip.on{background:#ff7a3a}
 .turn5{margin:4px 0 10px 20px;padding:0}.turn5 li{margin:4px 0;font-size:16px}
-.podium .rl{margin:6px 8px 0;font-size:16px;line-height:1.35;color:#f1f4fa}
+.podium .rl{margin:14px 8px 0;font-size:16px;line-height:1.35;color:#f1f4fa}
 @media (prefers-reduced-motion:reduce){.cd.glow,#acts .go.glow{animation:none}.cd.glow{box-shadow:0 0 0 2px #ffc23a}}
 .gxt-n{display:none}.gxt-dots i{width:5px;height:5px}
 @media (max-width:600px){#panel{min-height:0}}
@@ -238,5 +238,9 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 @media (max-width:600px){.podium h2{margin-top:44px}}
 /* R19: the 375x667 result card fits without scrolling, so Race again never sits over a row */
 @media (max-width:600px) and (max-height:760px){.podium{padding:10px 10px 10px}.podium h2{margin-top:8px;font-size:20px}.podium .ic{display:none!important}.pod3{margin:4px auto 2px}.pod3 .p1 .blk{height:34px}.pod3 .p2 .blk{height:26px}.pod3 .p3 .blk{height:20px}.pod3 .blk{font-size:16px;padding-top:1px}.podium .rl{font-size:15px;margin-top:4px}.stand{margin:3px 0;padding:3px 6px}.stand .pt{width:30px;height:30px}#modal .sheet{padding:12px 12px 8px}}
+#game .gx-bar #hintT,#game .gx-bar #sndB,.gxst-q{display:none!important}
+@media (max-height:520px){#game .gx-bar h1,#tTrk{display:none}}
+@media (max-height:520px) and (max-width:999px){html #game{--cw:48px}html #game #trk,html #game .gx-dock-head{display:none}html #game .cd .t,html #game .cd .k{font-size:13px}html #game #msg{min-height:28px;padding:2px 8px}html #game #tray{display:none}html #game #hand{row-gap:0}html #game #acts{position:sticky;bottom:0;z-index:3;background:var(--panel);padding-top:4px}}
+@media (min-width:900px){#game .gx-ibtn,#game .gx-ibtn span,.stand small,#banner.rate,.gxc-sh-t small,.gxc-tag,.gxc-small,.gxc-act b,.gxc-act small,.gxc-lab,.gxc-node .gxc-st{font-size:16px}}
 </style>
 </head>
