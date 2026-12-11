@@ -350,6 +350,7 @@ step = function () {
   setInterval(function () {   // watchdog: the move is yours, nothing is moving, but the table still holds -> let the turn come to you (an empty tray under 'Pick up a die' was a stall)
     var stuck = !!(G && !G.win && DIR.on() && UI.hold && human(sideToAct(G)) && !SIMPLE.pending && !DIR.busy() && !document.body.classList.contains('scr-on'));
     if (stuck && DIR.holdSeen) { DIR.holdSeen = false; DIR.L({ ev: 'unhold' }); step(); } else DIR.holdSeen = stuck;
+    var tr = document.getElementById('t2tray'); if (G && !G.win && DIR.on() && T2.myTurn() && !DIR.busy() && tr && !tr.innerHTML) { DIR.L({ ev: 'repaint' }); try { render(); } catch (e) { } }   // the turn came back without a repaint: the tray was left empty
   }, 1500);
   var _paint = T2.paint; T2.paint = function () { var r = _paint.apply(this, arguments); if (SIMPLE.pending === 'check' && G && DIR.chkTurn !== G.turn) { DIR.chkTurn = G.turn; var tc = G.turn; setTimeout(function () { if (SIMPLE.pending === 'check' && G && G.turn === tc) SIMPLE.act('next'); }, 2500); }   /* the turn banner always moves on (it once stayed with nothing lit) */ DIR.catcher(); if (DIR.cap && DIR.on()) { var e = document.getElementById('t2say'); if (e && e.textContent !== DIR.cap) e.textContent = DIR.cap; } if (!DIR.busy() && DIR.on()) { DIR.openDecide(); DIR.nudge(); } return r; };
   if (window.DR && DR.start) { var _ds = DR.start; DR.start = function () { if (DIR.busy()) return; return _ds.apply(this, arguments); }; }
