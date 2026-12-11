@@ -42,6 +42,7 @@
   var _sc = showCamp; showCamp = function () { UI.room = 0; _sc(); };
   var _ss = startScenario; startScenario = function (id, o) { UI.room = 0; _ss(id, o); };
   var _gl = goalLine; goalLine = function () {
+    if (G && G.goalMet && !G.done) return 'Goal met! You win when this round ends';
     if (UI.room === 1) return 'Goal: reach the exit';
     var g = D.SCEN[G.sc].goal; return g.t === 'kill' ? 'Goal: beat all foes' : g.t === 'reach' ? 'Goal: reach the exit' : g.t === 'escape' ? 'Goal: all to the exit' : 'Goal: ' + _gl();
   };

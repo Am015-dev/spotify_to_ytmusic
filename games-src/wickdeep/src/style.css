@@ -921,3 +921,7 @@ body.zfig #zin,body.zfig #zout{visibility:hidden}
 .cd.wc{background-color:#efe0bf}
 #modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
 @media (max-width:700px){.gx-dock.thin .gx-dock-body{min-height:0!important}.gx-dock.thin #tray{display:none!important}}   /* nothing in the hand row (a move or target step): prompt buttons + heroes only */
+.ord b{font-family:var(--tx)!important;font-weight:800;letter-spacing:0}   /* turn-order numbers in the readable UI font */
+/* PC: the board keeps one size in every phase (a dock row sized by its content made the board jump between picking a half and clicking a hex) */
+html.desk .gx-main{grid-template-rows:minmax(0,1fr) 280px!important}
+html.desk .gx-dock{height:280px;overflow-y:auto;overflow-x:hidden}
