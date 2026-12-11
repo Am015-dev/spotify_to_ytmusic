@@ -956,7 +956,7 @@ html.ph-p header.gx-bar .pchip span em::first-letter{font-size:11px;letter-spaci
 
 /* W467 round 2: phone text floor 14px (drawers, choices, monster cards); the crown icon hides its emoji text instead of a 0px font */
 :is(html.ph .small,html.ph small,html.ph .st2,html.ph .mc,html.ph .muted,html.ph #choice p,html.ph .pchip i,html.ph .pcard small):not(.menu *):not(#title *){font-size:max(14px,1em)!important}
-html.sk-crown .crn,html.sk-crown .pchip .crn{font-size:14px!important;line-height:15px;overflow:hidden;text-indent:40px;white-space:nowrap;color:transparent}
+html.sk-crown .crn,html.sk-crown .pchip .crn{font-size:0!important;line-height:15px;overflow:hidden;white-space:nowrap;color:transparent}
 /* Play with Hints off is clean on desktop too: the side panel's tips show only with Hints on */
 html:not(.pp-hints) #pmsg,html.cc-tut #pmsg{display:none}
 
@@ -1845,6 +1845,34 @@ html.pp-hints header.gx-bar #bulbbtn{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px r
 #ppcoach ul.ppaim li{position:relative;padding-left:18px;font:700 14px/1.3 Nunito,sans-serif;color:#1a1320}
 #ppcoach ul.ppaim li::before{content:'';position:absolute;left:3px;top:.42em;width:8px;height:8px;border-radius:50%;background:#e8762b;box-shadow:0 0 0 2px #1a1320}
 
+/* R3: top bar keeps 4 icons (hint, log, rules, menu); Monsters, Cards, panel pin and Lessons live in the Menu. Lessons pill only on the title card. */
+header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dr-market"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
+html .gxst-q.gxst-qfix{display:none!important}
+html.ph .ccs-pcrow,html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mine"],html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mons"]{display:none!important}
+/* R3: 16px floor on wide screens (UI-BAR 1) */
+@media (min-width:1024px){
+  #tags .tag em,#tags .tag i,#tags .tag b,#tags .tag span,#hud,#hud b,.ptile.bcard b,.ptile.bcard small,#pppop li,#pppop p,#pppop .chip,
+  #choice .btn,#choice p,#choice li,#choice small,.dlg .btn,.dlg p,.dlg li,.obtoast,.chip.cD,.cl,#bpcln,.gx-dock .small,.pchip,.pchip *{font-size:max(16px,1em)!important}
+  #tags .tag{padding:2px 8px}
+}
+@media (min-width:1024px){#pppop li,#pppop p{font-size:17px!important}}
+@media (min-width:1024px){#obtoast,#obcard .chip,#obcard .ex,#obcard p,#obcard small{font-size:17px!important}}
+/* R3: while a question is open the tray's dice and the empty preview pill are hidden (they sat half off the screen, clipped) */
+.gx-dock.choosing #dicewrap:not(:has(.die[data-die].k)),#preview:empty{visibility:hidden!important}
+html:not(.ph) .gx-dock.choosing #dicewrap,html:not(.ph) .gx-dock.choosing #preview{visibility:hidden!important}
+@media (min-width:1024px){.gxst-card .gxst-t,.gxst-card .gxst-say,.gxst-card .gxst-st,.gxst-card .gxst-n,.gxst-card .gxst-hd b,.gxst-card p{font-size:17px!important}}
+/* R3: the SMASH! label padding is the same with the skin on or off (skin keeps size); 2D fallback: dice tray no wider than the board */
+#pacts .btn .bl{padding:0 8px}
+html:not(.ph) body:not(.three) #ob #dicewrap{width:auto}
+/* R3: 2D board on desktop: the map stops above the shop row, so the monster cards are never under the shop cards */
+@media (min-width:900px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 190px)}}
+@media (min-width:1024px){.gx-drawer .small,.gx-drawer .muted,.gx-drawer small,.gx-drawer p,.gx-drawer li,.gx-drawer .mc,.gx-drawer .st2{font-size:max(16px,1em)!important}}
+@media (min-width:1600px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 270px)}}
+header.gx-bar #bulbbtn svg{width:22px;height:22px}
+@media (min-width:700px){header.gx-bar .gx-ibtn svg,header.gx-bar #bulbbtn svg{width:16px;height:16px}}
+@media (min-width:700px){html header.gx-bar .gx-ibtn svg.ico{width:16px!important;height:16px!important}}
+@media (min-width:1024px){html:not(.ph) body:not(.three) #ob #preview{font-size:17px!important}}
+
 </style>
 <script>
 // ===== phone mode switch (runs in <head>, before the first paint) =====
@@ -1942,6 +1970,8 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   <div id="monswrap"><div id="score" class="score"></div></div>
   <div id="logwrap"><ol id="log"></ol></div>
   <div id="menuwrap"><div class="menu">
+    <button class="btn mrow ccs-pcrow" data-gx="dr-market">🃏 Cards for sale<small>Every card in the shop, with its full text</small></button>
+    <button class="btn mrow" data-lessons="1">🎓 Lessons<small>Ten short practice games</small></button>
     <button class="btn mrow" data-gx="dr-mine" id="minebtn">🃏 Your cards<small>Cards, evolutions and tokens you hold</small></button>
     <button class="btn mrow" data-gx="dr-mons"> Monsters<small>Every monster's cards and stats</small></button>
     <button class="btn mrow" data-a="pause" id="pausebtn"><span>⏸ Pause the computer</span></button>
@@ -2336,7 +2366,7 @@ const MONS=[
   function scrim(t) { for (var x = t; x && x !== document.body; x = x.parentElement) { var r = x.getBoundingClientRect(); if (r.width * r.height >= .6 * innerWidth * innerHeight && (x === t || getComputedStyle(x).position === 'fixed')) return true; } return false; }   // a modal / story layer on top legitimately covers what is below
   function coveredBy(e) { var b = box(e), r = b.r; if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return ''; if (getComputedStyle(e).pointerEvents === 'none') return '';
     var t = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, b.x)), Math.max(1, Math.min(innerHeight - 1, b.y)));
-    if (t && t.closest('.gx-drawer-head') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head')) return '';   // scrolled under the drawer's sticky head: clipped by the scroll, not covered
+    if (t && t.closest('.gx-drawer-head, .gx-set-nav') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head, .gx-set-nav')) return '';   // scrolled under the drawer's sticky head or the Menu's sticky section nav: clipped by the scroll, not covered
     if (!t || related(t, e) || t.closest(SKIPSEL) || scrim(t) || getComputedStyle(t).pointerEvents === 'none') return ''; return t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className && t.className.baseVal === undefined ? t.className : '').split(' ')[0]; }
   function who(e) { var c = e.className && e.className.baseVal === undefined ? String(e.className).trim().split(/\s+/).slice(0, 2).join('.') : ''; return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + c : ''); }
   function engineBad() {   // every element marked data-engine="<js expression>" must show that engine number
@@ -3447,7 +3477,7 @@ const GX={key:'gx',open:null,
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
-    setTimeout(qCheck, 50);
+    setTimeout(qCheck, 50); if (C.recheck) setInterval(qCheck, 700);   // opt-in: the bar is laid out later (game start, rotate, safe area): re-check so the button never stays clipped
   }
   // a Lessons button that renders smaller than a thumb, or off screen (hidden bar, 0x0 slot), moves to a fixed pill; the pill picks the screen corner
   // that covers the fewest buttons, so it never hides the game's own controls
@@ -3461,6 +3491,10 @@ const GX={key:'gx',open:null,
       var r = Q.getBoundingClientRect(); if (r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1 && !qOver(r)) return;
       Q.className = 'gxst-q gxst-qfix'; D.body.appendChild(Q);
     }
+    var qp = C.qParent && $(C.qParent);   // floated while the game was covered (e.g. start screen): go home to qParent as soon as its spot is free
+    if (qp && !W && !Q._home) { Q._home = 1; var qc = Q.className; Q.className = 'gx-ibtn gxst-q'; Q.style.left = Q.style.top = Q.style.bottom = ''; qp.appendChild(Q); var qr = Q.getBoundingClientRect(); Q._home = 0;
+      if (qr.width >= 44 && qr.height >= 44 && qr.left >= 0 && qr.right <= innerWidth + 1 && qr.top >= 0 && qr.bottom <= innerHeight + 1 && !qOver(qr)) { Q.removeAttribute('data-pos'); return; }
+      Q.className = qc; D.body.appendChild(Q); if (Q.getAttribute('data-pos')) { var pc = JSON.parse(Q.getAttribute('data-pos')); Q.style.left = pc[0] + 'px'; Q.style.top = pc[1] + 'px'; Q.style.bottom = 'auto'; } }
     var vw = innerWidth, vh = innerHeight, w = Q.offsetWidth || 72, h = Q.offsetHeight || 44, bs = D.querySelectorAll(QSEL), rs = [], i;
     for (i = 0; i < bs.length; i++) { if (bs[i] === Q || (W && W.contains(bs[i]))) continue; var q = vis(bs[i]); if (q) rs.push(q); }
     var wr = W && vis(W); if (wr) rs.push(wr);
@@ -3851,6 +3885,7 @@ const GX={key:'gx',open:null,
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -4000,7 +4035,7 @@ const GX={key:'gx',open:null,
     var t = el('div', 'gxc-sh-t');
     t.appendChild(el('small', null, 'Act ' + c.act + ' · Chapter ' + (chapters().indexOf(c) + 1) + (c.boss ? ' · Boss' : '')));
     t.appendChild(el('h3', null, c.title));
-    t.appendChild(el('div', 'gxc-dim', (c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name));
+    t.appendChild(el('div', 'gxc-dim', c.opponent.label || ((c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name)));   // label: optional, e.g. 'Rivals: Pip and Tansy'
     top.appendChild(t); sh.appendChild(top);
     var g = el('div', 'gxc-goal'); g.appendChild(el('b', null, 'Goal')); g.appendChild(el('span', null, c.goal.text)); sh.appendChild(g);
     if (c.twist) { var tw = el('div', 'gxc-twist'); tw.appendChild(el('b', null, c.boss ? 'Boss rule' : 'Special rule')); tw.appendChild(el('span', null, ruleText(c.twist.text))); sh.appendChild(tw); }
@@ -4089,8 +4124,8 @@ const GX={key:'gx',open:null,
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -4140,7 +4175,7 @@ const GX={key:'gx',open:null,
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -4153,6 +4188,7 @@ const GX={key:'gx',open:null,
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -4185,6 +4221,39 @@ const GX={key:'gx',open:null,
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + '. ' + (def.opponent.personality || '')];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {
@@ -8150,7 +8219,7 @@ function bfRace(){const dk=document.querySelector('.gx-dock');if(!dk)return;let 
      // a long name is condensed (same font size), and only trimmed if it would have to shrink below 70 %
      const old=b.querySelector('.nmfit');const t=old?old.textContent:[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('');if(old)old.remove();[...b.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});
      const nm=document.createElement('var');nm.className='nmfit';nm.textContent=t;b.appendChild(nm);const cs=getComputedStyle(b),r=(b.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0))/nm.offsetWidth;
-     if(r>=.7){nm.style.transform=`scaleX(${Math.min(1,r-.06).toFixed(3)})`;b.classList.add('fit');return}
+     if(r>=.88){nm.style.transform=`scaleX(${Math.min(1,r-.06).toFixed(3)})`;b.classList.add('fit');return}
      nm.remove();b.appendChild(document.createTextNode(t));const full=t;let n=full.length;while(n>2&&b.scrollWidth>b.clientWidth+1){n--;b.lastChild.textContent=full.slice(0,n)+'…'}});
    if(!BF.snap)return;
    document.querySelectorAll('#pchips .pchip').forEach(c=>{const k=+c.dataset.pm,s=BF.snap[k];if(!s)return;[['h','♥'],['v','★'],['e','⚡']].forEach(([f,sym])=>{if(BF.rel[k+f])return;const em=c.querySelector('em.'+f);if(em)em.textContent=sym+s[f]})})};
@@ -9234,6 +9303,9 @@ tutMenus();
   }
   if (typeof render === 'function') { const _r = render; render = function () { _r.apply(this, arguments); try { go() } catch (e) { } } }
 })();
+
+/* R3: Menu > Lessons (the floating pill is hidden during play) */
+document.addEventListener('click', function (e) { const t = e.target.closest && e.target.closest('[data-lessons]'); if (!t || typeof GXST === 'undefined') return; try { if (window.GX && GX.close) GX.close() } catch (x) { } GXST.picker() });
 
 </script>
 <script>

@@ -17,8 +17,8 @@
   // ---------- layout mode: one layout for every size; "wide" only changes sizes ----------
   window.removeEventListener('resize', setPC);
   setPC = function () {
-    var w = window.innerWidth >= 900 && window.innerHeight >= 600;
-    UI.pc = false; document.body.classList.add('gl'); document.body.classList.toggle('wide', w); document.body.classList.remove('pc');
+    var ls = window.innerWidth > window.innerHeight && window.innerHeight < 600, w = ls || window.innerWidth >= 900 && window.innerHeight >= 600;
+    UI.pc = false; document.body.classList.add('gl'); document.body.classList.toggle('wide', w); document.body.classList.toggle('ls', ls); document.body.classList.remove('pc');
     setTimeout(applyView, 30);
   };
   openSheet = function (kind, tab) {
@@ -33,7 +33,7 @@
   function markTabs() {
     var k = UI.sheet, tb = UI.tab;
     ['tMile', 'bProj', 'tAward'].forEach(function (id) {
-      var want = $(id).getAttribute('data-pn'), on = k === 'proj' && ((tb === want) || (want === 'std' && tb !== 'mile' && tb !== 'award'));
+      var want = $(id).getAttribute('data-pn'), on = k === 'proj' && ((tb === want) || (want === 'mile' && tb === 'award') || (want === 'std' && tb !== 'mile' && tb !== 'award'));
       $(id).classList.toggle('on', !!on); $(id).setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
@@ -95,7 +95,7 @@
     var h = '';
     for (var v = max; v >= min; v -= step) {
       var c = v === cur ? ' cur' : v < cur ? ' past' : '';
-      var lb = ((max - v) / step) % 2 === 0 || bon[v] !== undefined;
+      var lb = ((max - v) / step) % (kind === 'temp' ? 4 : 2) === 0;   // a label only where the tick is tall enough to hold 13 px text
       h += '<i class="st' + c + (bon[v] ? ' bon' : '') + (lb ? ' lb' : '') + '" title="' + v + unit + (bon[v] ? ': bonus ' + bon[v] : '') + '"><em>' + v + '</em></i>';
     }
     return '<div class="gh"><span class="gi">' + A.icon(kind, 18, kind === 'temp' ? '#ff9a5a' : '#9fe6ef') + '</span><b class="gv">' + cur + unit + '</b><small>' + label + '</small></div><div class="scale ' + kind + '">' + h + '</div>';
@@ -105,7 +105,7 @@
     $('gen').innerHTML = '<small>Gen<span class="lgw">eration</span></small><b>' + G.gen + '</b>';
     var s0 = OH.score(0), s1 = OH.score(1), t = OH.sideToAct(), P = G.pl[0], R = G.pl[1];
     $('trYou').textContent = s0.total; $('trRiv').textContent = s1.total;
-    $('trYou').setAttribute('data-engine', 'score0'); $('trRiv').setAttribute('data-engine', 'score1');
+    $('trYou').setAttribute('data-engine', 'OH.score(0).total'); $('trRiv').setAttribute('data-engine', 'OH.score(1).total');
     $('nmYou').textContent = 'You'; $('nmRiv').textContent = 'Rival' + (R.passed ? ' · passed' : '');
     $('vpYou').textContent = P.corp ? OH.card(P.corp).name : 'Rating ' + P.tr;
     $('vpRiv').textContent = R.corp ? OH.card(R.corp).name : 'Rating ' + R.tr;
@@ -129,7 +129,7 @@
       var R = A.RES[r], go = (r === 'plant' && canG) || (r === 'heat' && canH), pr = P.prod[r];
       h += '<button class="rc' + (go ? ' go glow' : '') + '" data-r="' + r + '" style="--rc:' + R.col + ';--rf:' + R.fg + '" aria-label="' + R.name + ': ' + P[r] + ', production ' + pr +
         (go ? (r === 'plant' ? '. Tap to turn ' + OH.greenCost(0) + ' plants into a greenery' : '. Tap to turn 8 heat into +1 temperature') : '') + '">' +
-        '<span class="p">' + (pr >= 0 ? '+' : '') + pr + '</span><span class="n">' + A.icon(r, 16) + '<span data-engine="' + r + '">' + P[r] + '</span></span>' +
+        '<span class="p">' + (pr >= 0 ? '+' : '') + pr + '</span><span class="n">' + A.icon(r, 16) + '<span data-engine="OH.G.pl[0].' + r + '">' + P[r] + '</span></span>' +
         (go ? '<span class="w cv">' + (r === 'plant' ? 'Plant!' : 'Warm!') + '</span>' : '<span class="w">' + R.name + '</span>') + '</button>';
     });
     $('res').innerHTML = h;

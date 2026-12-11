@@ -51,7 +51,7 @@
     var d = $('dock'), b = $('board'); if (!d || !b || !d.offsetParent) return dockOver(); var dr = d.getBoundingClientRect(), br = b.getBoundingClientRect();
     if (dr.left >= br.right - 1 || dr.right <= br.left + 1) return dockOver(); return Math.max(dockOver(), Math.min(BH, br.bottom - dr.top));
   }
-  function figKeys() { return G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); }
+  function figKeys() { var ks = G.figs.filter(function (f) { return f.pos && f.hp > 0 && E.seen(G, f.pos); }).map(function (f) { return f.pos; }); Object.keys(UI.glow || {}).forEach(function (k) { if (ks.indexOf(k) < 0 && G.hex[k] && E.seen(G, k)) ks.push(k); }); return ks; }   // gate fix: lit hexes (move / target) must be tappable too, so they are framed with the figures
   function figScreenBox(ks) { var b = { l: 1e9, r: -1e9, t: 1e9, b: -1e9 }, R = CAM.z; ks.forEach(function (k) { var s = toScreen(k); b.l = Math.min(b.l, s.x - R * 0.95); b.r = Math.max(b.r, s.x + R * 0.95); b.t = Math.min(b.t, s.y - R * 1.15); b.b = Math.max(b.b, s.y + R * 1.05); }); return b; }
   function frameFigs(top, bot) {
     var ks = figKeys(); if (!ks.length) return;
