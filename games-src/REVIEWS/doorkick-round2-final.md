@@ -14,7 +14,10 @@ Source: REVIEWS/doorkick-dungeon-latest.md (5.6/10, 12 findings). Rules unchange
 11. Phone status line wraps to two lines; every worn item shows. Resize: PC 1280 -> 1920 -> 1280 and 1366 keep text inside boxes (GXS.audit 0 failures).
 
 ## Proof
-- Full games (driver with per-finding detectors, WebKit iPhone 402x874, Chromium 1280x720 and 1920x1080): last two batches, 18 games, random/sensible/losing x 3 sizes, every game to a winner, 0 stuck, 0 errors, 0 small text, 0 hidden hand cards, 0 clipped reveals, 0 glow on unusable gear, 0 cut status/gear rows; random seat lost all 6.
+- Full games (driver with per-finding detectors, WebKit iPhone 402x874, Chromium 1280x720 and 1920x1080), last two batches = 18 games, random/sensible/losing x 3 sizes: every game to a winner, 0 stuck, 0 errors, 0 small text, 0 hidden hand cards, 0 clipped reveals, 0 glow on unusable gear, 0 cut status/gear rows; random seat lost all 6.
+  - Batch 1 also showed Run/Help 4 px lower on iPhone when an empty helper row was present: fixed before batch 2 (batch 2: one bar height per screen type on iPhone).
+  - Batch 2 logged one "+1 Lv" 94 px from a hero box at 1920 (limit 90): it is a rival's float placed just under that rival's top-bar chip, checked by hand.
+  - The PC resize re-layout (1280 -> 1920 -> 1280) landed after batch 2; it is covered by the resize audit, scenarios and readable-test, not by a full game.
 - Gates: scenarios 63/63 (phone + pc), readable-test all pass, phone-check errors 0.
 
 ## Left
