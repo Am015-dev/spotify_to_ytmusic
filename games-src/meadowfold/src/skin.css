@@ -615,3 +615,6 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
   #tray #line{font-size:18px!important}
 }
 #tray .hn,.anyo{color:#4a3b2e}
+@media (min-width:760px) and (min-height:521px){#vbanner:not([hidden]) + #mapw{padding-top:44px}}
+@media (min-width:1100px){#strip{scrollbar-width:thin;scrollbar-color:#7d6a58 transparent}}
+@media (min-width:1100px) and (max-height:800px){#tray #line{font-size:16px!important;padding:2px 6px}.pocket{min-height:56px}#central{height:60px;min-height:60px}}
