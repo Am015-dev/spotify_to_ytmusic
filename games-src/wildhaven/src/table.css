@@ -600,3 +600,16 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht .wht-tok:not(.wht-choicecard) { border-radius: 999px; }
 #wht .wht-tray:has(.wht-choicecard) { padding: 8px 6px; }
 .wht-sponsor .wht-cpic.wht-emopic, .wh-sponsor .wh-cart.wh-emoart { background: linear-gradient(160deg, #e8c8dc, #c897b4); }
+/* story card on PC / landscape: the right column widens to a readable card (>=240px of card), the card fills the tray, and the action cards, coins and hand step aside (the card is the one decision; nothing is clipped at the top). Re-applies on every render and resize. */
+#wht.wht-pc.wht-evon { grid-template-columns: clamp(150px, 16vw, 200px) minmax(0, 1fr) clamp(264px, 24vw, 320px); }
+#wht.wht-pc.wht-evon .wht-dock > .wht-acts, #wht.wht-pc.wht-evon .wht-dock > .wht-purse, #wht.wht-pc.wht-evon .wht-dock > .wht-hpile, #wht.wht-pc.wht-evon .wht-dock > .wht-hand { display: none !important; }
+#wht.wht-pc.wht-evon .wht-dock { overflow-y: auto; align-content: safe center; padding: 4px; box-sizing: border-box; min-width: 0; }
+#wht.wht-pc .wht-dock > .wht-tray:has(.wht-evcard) { flex: 0 0 100%; max-width: 100%; min-width: 0; padding: 0; box-sizing: border-box; }
+#wht.wht-pc .wht-evcard { width: 100%; min-width: 0; }
+#wht.wht-pc .wht-evcard .wh-evcard { max-width: none; width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 14px; overflow-wrap: anywhere; }
+#wht.wht-pc .wht-evcard .wh-evk { font-size: 13px; }
+#wht.wht-pc .wht-evcard .wh-evcard h2 { font-size: 18px; line-height: 1.2; }
+#wht.wht-pc .wht-evcard .wh-evt { font-size: 14px; margin: 2px 0 8px; }
+#wht.wht-pc .wht-evcard .wh-evopts .wh-evopt { min-height: 48px; padding: 8px 10px; font-size: 14px; white-space: normal; box-sizing: border-box; }
+#wht.wht-pc .wht-evcard .wh-evopts .wh-evopt b { font-size: 15px; }
+#wht.wht-pc .wht-evcard .wh-evopts .wh-evopt span { font-size: 14px; }
