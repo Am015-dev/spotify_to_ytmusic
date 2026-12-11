@@ -381,8 +381,8 @@ html.sk .gxc-sc-text::before{content:'';position:absolute;inset:-6px 0;z-index:-
 /* ===== Sunglaze skin (facelift): painted kit over the shell (gx-skin.css does bar, drawers, icon buttons); this file holds the game's own buttons and dialogs ===== */
 html.sk{--sk-ink:#3a1a0a;--sk-cream:#3a1a0a}
 html.sk .btn:not(.sm):not(.ghost):not(.on){border-width:14px 22px;padding:0;border-style:solid;border-color:transparent;border-image:url(media/ui-button-cream-c.webp) 30 42 fill/14px 22px stretch;border-radius:0;background:none;box-shadow:none;color:#3a1a0a;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));text-shadow:none}
-html.sk .btn.go:not(.sm){border-image-source:url(media/ui-button-go-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
-html.sk .btn.cob:not(.sm){border-image-source:url(media/ui-button-power-c.webp);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+html.sk .btn.go:not(.sm):not(.ghost):not(.on){border-image-source:url(media/ui-button-go-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
+html.sk .btn.cob:not(.sm):not(.ghost):not(.on){border-image-source:url(media/ui-button-power-c.webp);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 html.sk .btn:not(.sm):active{transform:translateY(2px)}
 html.sk .btn:disabled{opacity:.55}
 html.sk .mbox,html.sk.ph .mbox{background:none;border-width:34px;padding:0;border-style:solid;border-color:transparent;border-image:url(media/ui-panel-c.webp) 100 fill/34px stretch;border-radius:0;box-shadow:none;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));color:#3a1a0a}
@@ -443,6 +443,10 @@ html.sk .gx-drawer-head{background:#f3e3c4}
 /* QA W659: story Next label was white on orange */
 html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-weight:800}
 html.sg-ingame .gxst-q.gxst-qfix{display:none}
+/* the start card already has "Learn by playing": no second Lessons pill over its frame */
+html:has(.mbox.start) .gxst-q.gxst-qfix{display:none}
+/* short landscape phones: slimmer button art so the start card needs less scrolling */
+@media (max-height:500px){html.sk .mbox.start .btn:not(.sm):not(.ghost):not(.on){border-width:9px 16px}.mbox.start .lede{display:none}}
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -978,7 +982,7 @@ html.bf-wide #bf .rv-say{grid-column:1;grid-row:3;font-size:14px;min-height:56px
 html.bf-wide #bf .rv-pen{font-size:15px}
 /* wall planning: what a tile will score at round end */
 #bf .bf-c.tgt2{box-shadow:inset 0 0 0 2px rgba(47,138,74,.7)}
-#bf .bf-c em.soon{opacity:.8;font-size:max(12px,calc(var(--cs)*.36))!important}
+#bf .bf-c em.soon{opacity:.8;font-size:max(13px,calc(var(--cs)*.36))!important}
 #bf .bf-c em.soon.on{opacity:1;color:#145c28}
 #bf .bf-lvup{text-align:center;font:800 15px var(--ff);color:#7a4a10;margin:6px 0 2px}
 html:not(.bf-land) #bf.hasrv .bf-sack{top:calc(var(--sat,0px) + 61px);right:12px;padding:1px 6px 1px 3px;font-size:13px}html:not(.bf-land) #bf.hasrv .bf-sack .sg-back{width:18px;height:18px}
@@ -1016,7 +1020,15 @@ html:not(.bf-wide) #bf .bf-riv:not(.open) .rv-hd{padding-right:56px}
 .gxst-card.gxst-play .gxst-hd{grid-area:hd}.gxst-card.gxst-play .gxst-goal{grid-area:goal;margin:2px 4px 2px 12px;font-size:14px;line-height:1.25}
 .gxst-card.gxst-play .gxst-ft{grid-area:ft;padding:2px 6px 2px 0;gap:4px}.gxst-card.gxst-play .gxst-ft .gxst-sp{display:none}
 .gxst-card.gxst-play .gxst-btn{padding:0 9px;font-size:14px}.gxst-card.gxst-play .gxst-hint{grid-area:hint;margin:2px 8px 6px}
-html.bf-land .bf-sunlbl{position:absolute;transform:translateX(-50%);white-space:nowrap;font:700 14px var(--ff);color:#fff4d8;background:rgba(27,18,8,.82);border-radius:8px;padding:2px 8px;pointer-events:none;z-index:2}
+html.bf-land .bf-sunlbl{position:absolute;right:auto;height:auto;line-height:1.25;transform:translateX(-50%);white-space:normal;text-align:center;font:700 14px var(--ff);color:#fff4d8;background:rgba(27,18,8,.82);border-radius:8px;padding:2px 8px;pointer-events:none;z-index:2}
+/* short landscape phones: the result card is two columns (table | why + buttons) so the buttons are never below the screen */
+html.bf-short.bf-land .bf-card.bf-res{display:grid;grid-template-columns:1.25fr 1fr;column-gap:14px;max-width:min(720px,100%);align-items:start;padding:8px 14px}
+html.bf-short.bf-land .bf-res .bf-rt{grid-column:1/3;margin:0 0 2px;font-size:24px}
+html.bf-short.bf-land .bf-res .bf-rs{grid-column:1;grid-row:2/6}
+html.bf-short.bf-land .bf-res .bf-rs-h,html.bf-short.bf-land .bf-res .bf-rs-r{padding:3px 4px}
+html.bf-short.bf-land .bf-res>:not(.bf-rt):not(.bf-rs){grid-column:2}
+html.bf-short.bf-land .bf-res .bf-rs-why{margin-top:0}
+html.bf-short.bf-land .bf-res .bf-btns{margin-top:8px;flex-direction:column}
 #qx{position:fixed;inset:0;z-index:90;background:rgba(10,8,20,.62);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px)}
 #qx[hidden]{display:none}
 .qwin{background:#fbf3e2;color:#2a2233;border-radius:16px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden;font-size:14px}
@@ -5950,7 +5962,7 @@ function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const t
   if(N){let b=null;for(let c=1;c<=N;c++){const rr=Math.ceil(N/c);const s=Math.min(ts*1.05,R.pw*.96/c,PHH*.9/rr);if(!b||s>b.s)b={c,rr,s}}const p=b.s,gx=R.cx-b.c*p/2,gy=CY-b.rr*p/2;const tz=p*.96,hz=Math.max(tz,44);   // 44px hit box; the drawn tile stays --v (bfClick takes the nearest)
     items.forEach((it,j)=>{const x=gx+(j%b.c)*p,y=gy+Math.floor(j/b.c)*p;const key=it.k==='sun'?'sun':'c_'+it.k;const up=sel&&sel.src<0&&(it.t===SUN||it.t===sel.c||(it.t===PRISM&&sel.j));
       h+=`<i class="bf-t${up?' up':''}${it.t===SUN?' sun':nf(it.t)+(isAdv(-1,it.t)?' adv':'')}${BF.hide.has(key)?' hid':''}" data-k="${key}"${it.t===SUN?' title="Sun token"':` role="button" aria-label="${TNAME[it.t]}"`} style="left:${x+p/2-hz/2}px;top:${y+p/2-hz/2}px;width:${hz}px;height:${hz}px;--v:${p*.9}px">${bfUse(it.t)}</i>`});
-    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;top:${BF.th-26}px">☀ First to take from the middle: −1, starts next round</div>`}
+    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;bottom:4px;max-width:${Math.max(120,BF.tw-16)}px">☀ First to take from the middle: −1, starts next round</div>`}
   return h}
 function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i===pi&&G.phase==='offer'?UI.sel:null;const ok={};
   if(sel)for(const m of movesFor(sel)){try{ok[m.line]={m,X:phNow(m,pi)}}catch(e){ok[m.line]={m,X:null}}}
