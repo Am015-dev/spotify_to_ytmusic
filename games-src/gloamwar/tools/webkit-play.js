@@ -7,7 +7,7 @@ const shot = (p, o) => p.screenshot({ ...o, timeout: 8000 }).catch(() => null); 
 const URL0 = process.argv[2], CH = process.argv[3] || 'c01', ROUNDS = +(process.argv[4] || 2), OUT = process.argv[5] || '/tmp/wkplay';
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
-  const b = await webkit.launch(); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage();
+  const b = await webkit.launch(); const vp = (process.env.VP || '').split('x').map(Number), ctx = await b.newContext({ ...devices['iPhone 15'], ...(vp[1] ? { viewport: { width: vp[0], height: vp[1] } } : {}) });   // VP=402x874: another iPhone size const p = await ctx.newPage();
   p.on('crash', () => console.error('PAGE CRASH')); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 160)); });
   await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&seed=' + (process.env.SEED || 7) + '&x=' + Date.now()); await p.waitForTimeout(2500);
   await shot(p, { path: path.join(OUT, '000-title.png') });
