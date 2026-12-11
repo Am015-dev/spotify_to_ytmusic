@@ -919,3 +919,5 @@ body.zfig #zin,body.zfig #zout{visibility:hidden}
 
 /* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
 .cd.wc{background-color:#efe0bf}
+#modc[hidden]{display:none!important}   /* the luck card goes away after the attack (an id display rule beat [hidden]) */
+@media (max-width:700px){.gx-dock.thin .gx-dock-body{min-height:0!important}.gx-dock.thin #tray{display:none!important}}   /* nothing in the hand row (a move or target step): prompt buttons + heroes only */

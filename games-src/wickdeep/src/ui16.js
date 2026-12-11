@@ -46,7 +46,17 @@
   }
   setInterval(function () { if (window.G && document.querySelector('#modc:not([hidden])')) scan(); }, 700);   // the modifier card shows mid-animation
   var _rd = renderDock; renderDock = function () { _rd(); if (G && G.ask && /^(block|srest|srest2|push|consume|aoe)$/.test(G.ask.h)) { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
-  document.addEventListener('pointerdown', function (e) { if (tip && !tip.contains(e.target)) close(); }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (!tip || tip.contains(e.target)) return;
+    var r = tip.getBoundingClientRect(), inTip = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    close();
+    if (inTip) {   // a tap on the (click-through) tip only closes it: it must not also press what lies under it
+      e.preventDefault(); e.stopPropagation();
+      var eat = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+      document.addEventListener('click', eat, { capture: true, once: true });
+      setTimeout(function () { document.removeEventListener('click', eat, true); }, 600);
+    }
+  }, true);
   // Glossary at the top of the Rules window (the drawer is built at boot, before this file runs)
   var rb = document.querySelector('#rulesd .gx-drawer-body') || $('rulesd');
   if (rb) { var g = document.createElement('div'); g.innerHTML = '<h4 id="wdgloss">Glossary</h4><dl class="wdgl">' + KW.map(function (k) { return '<dt>' + esc(k[0]) + '</dt><dd>' + esc(k[2]) + '</dd>'; }).join('') +

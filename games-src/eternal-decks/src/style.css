@@ -312,7 +312,9 @@ body.fast .card, body.fast .bar i { transition: none; }
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 600px) { #hero .pic, .foe .pic, #field.hasst #hero .pic, #field.hasst .foe .pic { max-height: 11vh; } #field { padding-top: 4px; } }   /* 375x553: the fighters shrink so intents stay under the top bar */
 #field > #belt { flex-direction: column; left: 2px; top: 4px; } #field > #belt .pot:not(.full) { display: none; }   /* phone fight: potions stack on the left edge, the hero portrait stays tappable */
 @media (max-width: 699px) {   /* phone, 2+ foes: statuses become icon+number tokens (tap one to read it), long names wrap instead of colliding */
-  #foes.multi .sn, .foe.many .sn { display: none; }
+  #foes.multi .sn, .foe.many .sn, #hero.many .sn { display: none; }
+  #hero.many .st { padding: 1px 3px; gap: 1px; } #hero.many .sts { gap: 2px; }
+  #field #hero.many .pic { max-height: 12vh; }
   #foes.multi .st { padding: 1px 3px; gap: 1px; } #foes.multi .sts { gap: 1px; } #foes.multi .foe { padding: 2px 1px; } #foes.multi .st svg { width: 15px; height: 15px; } #foes.multi .intent { padding: 0 4px; gap: 1px; max-width: 100%; } #foes.multi .intent svg { width: 16px; height: 16px; }
   #foes.multi .foe .nm { overflow-wrap: anywhere; line-height: 1.1; }
 }
@@ -326,6 +328,5 @@ body.fast .card, body.fast .bar i { transition: none; }
 .gem { position: relative; }
 .gem .pip { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #3a2a1c; border: 1.5px solid #8a6a3c; box-shadow: inset 0 1px 2px #000; }
 .gem .pip.on { background: radial-gradient(circle at 35% 30%, #fff3b0, #f0a21e 60%, #8a4a08); border-color: #ffe2a0; box-shadow: 0 0 6px rgba(255, 190, 60, .8); }
-#hand .card { transition: transform .15s, top .15s; }
-@media (min-width: 1000px) { .cards, .grid, #et-slot { --cw: 150px; --ch: 214px; --fs: 15px; } .cards .card .nm, .grid .card .nm { font-size: 15px; } }
+@media (min-width: 1000px) { .cards, .grid, #et-slot { --cw: 156px; --ch: 226px; --fs: 16px; } .cards .card .nm, .grid .card .nm, #et-slot .card .nm { font-size: 16px; } }
 @media (min-width: 1600px) and (min-height: 900px) { .scr:not(#title) > .center { zoom: 1.3; } }   /* big table: reward, shop, event, rest and picks grow as one piece */

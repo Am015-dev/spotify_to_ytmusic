@@ -237,8 +237,8 @@ html.rd.ph .mine .gear{flex-wrap:wrap!important;overflow-x:hidden!important;over
 html.rd.ph .mine .gear .gchip{font-size:13px!important;flex:0 1 auto;min-width:0}
 /* the kick reveal: words on a dark plate; a rival's card smaller so everything fits */
 html.rd .bfrev :is(.bfban,.bfsub,.bfwho){background:rgba(18,8,3,.9);padding:4px 14px;border-radius:12px;max-width:min(90vw,520px);box-sizing:border-box}
-html.rd .bfrev:not(.mine) .bfrc .card{--w:190px!important;width:190px!important}
-html.rd.ph .bfrev:not(.mine) .bfrc .card{--w:160px!important;width:160px!important;--stn:15px;--stx:13px;--stb:20px}
+html.rd .bfrev:not(.own) .bfrc .card{--w:190px!important;width:190px!important}
+html.rd.ph .bfrev:not(.own) .bfrc .card{--w:160px!important;width:160px!important;--stn:15px;--stx:13px;--stb:20px}
 html.rd.ph .bfrev .bfban{font-size:34px!important}
 /* PC: a question in the bottom bar is ONE row (the words, then the answers), so the table keeps its height */
 html.rd:not(.ph) #prompt.bfq{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:14px!important;padding:4px 16px!important}
@@ -348,3 +348,11 @@ html.rd.ph .arena .row.mons:has(.gchip) .gchip{max-width:100%;white-space:normal
 html.rd:not(.ph) .arena .bfstage .bfdoor.small{width:auto!important;height:clamp(140px,calc(100cqh - 64px),420px)!important;aspect-ratio:250/345!important}  /* rival door + its caption fit on the table */
 /* PC: the medallion frame overhangs the hero avatar by 14%: keep the "Pip (you)" label clear of it at every size */
 html.rd:not(.ph) .arena:has(>.vs) .score.hero .sl{margin-top:calc(var(--hav,104px)*.14 - 6px)!important;position:relative;z-index:2}
+/* phone (tall): the whole hand is always visible above the bar, never an inner scroll; the table gives up the room (review r2 #1) */
+@media (min-height:700px){html.rd.ph .mine .hand{max-height:none!important;overflow-y:visible!important}}
+html.rd.ph .arena .bfstage>.bfcap:first-child:has(+.row){display:none!important}  /* phone reveal: one caption only (where the card went), so the card fits a short table (review r2 #3) */
+html.rd.ph .felt.rd-short>.pile>.card{display:none!important}  /* short phone table (big hand): discard face cards step aside, the DISCARD count stays */
+/* kick reveal (review r2 #3, #9): one caption at a time, and no low-poly 3D door over the phone hand */
+html.rd .bfrev.open .bfwho{display:none!important}
+html.rd .bfrev.k-other .bfsub{display:none!important}
+html.rd.ph .bfrev .bfd3{display:none!important}
