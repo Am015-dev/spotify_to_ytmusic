@@ -154,6 +154,7 @@ T2.best = function () {
   if (!T2.myTurn() || SIMPLE.pending) return null; var m = null;
   if (G.turn > 2 && !(UI.mode === 'tut' || UI.mode === 'lesson')) return null;   // challenge pass: the pulse is the 2-turn demo only; after that every legal target glows the same and nothing marks the best
   try { var c = SIMPLE.cur; if (G.phase === 'act' && !G.pend && c && c.opts) { var a = SIMPLE.actOpts(validMoves(G)); m = a && a[0] && a[0].m; SIMPLE.dieF = null; } else m = AI.move(G, 'hard'); } catch (e) { m = null; }
+  try { var hg = G.scn && G.scn.goal && G.scn.goal.k === 'hold' ? G.scn.goal.rids || [] : []; if (m && m.t === 'mv' && hg.indexOf(m.from) >= 0) { var alt = validMoves(G).filter(function (x) { return !(x.t === 'mv' && hg.indexOf(x.from) >= 0); }); m = alt.filter(function (x) { return x.t === 'mvdone'; })[0] || alt[0] || m; } } catch (e) { }   // casual pass: the demo glow never marches the garrison out of a town the chapter says to hold (c02 was lost on turn 1 by following it)
   return m;
 };
 // ---------------------------------------------------------------- acting
@@ -306,9 +307,9 @@ T2.rimHtml = function () {   // INDICATOR-DIET: the three tracks are printed on 
   var t = SIMPLE.track(), F = G.F, gn = T2.goalNum(), tg = T2.tg || {}, bt = T2.bestTarget || '', max = window.TAINT_MAX || 12;
   var sq = function (n, v, mark) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="' + (i < v ? 'on' : '') + (mark ? mark(i) : '') + '"></i>'; return h; };
   var pw = Math.min(Math.max(0, t.w), t.n - 1);
-  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<em><u>Relic </u>road</em><span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span></span>'
-    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<em>Corrupt<u>ion</u></em><span class="sq">' + sq(max, F.taint) + '</span></span>'
-    + '<span class="t2tr goal" id="t2goal" role="button" tabindex="0" aria-label="Goal track">' + ico(gn.ico, '#1d4fb8', 14) + '<em>Goal</em><span class="sq">' + sq(Math.min(gn.need, 12), Math.min(gn.have, 12)) + '</span></span>';
+  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<em><u>Relic</u> road</em><span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span><b class="tn">' + Math.max(0, t.w) + '/' + t.n + '</b></span>'
+    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<em>Corrupt<u>ion</u></em><span class="sq">' + sq(max, F.taint) + '</span><b class="tn">' + F.taint + '/' + max + '</b></span>'
+    + '<span class="t2tr goal" id="t2goal" role="button" tabindex="0" aria-label="Goal track">' + ico(gn.ico, '#1d4fb8', 14) + '<em>Goal</em><span class="sq">' + sq(Math.min(gn.need, 12), Math.min(gn.have, 12)) + '</span><b class="tn">' + gn.have + '/' + gn.need + '</b></span>';
 };
 T2.statusZoom = function () {   // the ONE status window (Table view icon): every number the table used to show, read-only
   var me = T2.me(), rs = me === 'D' ? 'G' : 'D', t = SIMPLE.track(), gn = T2.goalNum(), max = window.TAINT_MAX || 12, ph = T2.phase(), st = T2.STEPS[ph.i];
@@ -365,7 +366,8 @@ T2.turnHtml = function () {   // the turn mat (CAMERA mission 10 Dec): the six s
   if (!G) return '';
   var ph = T2.phase(), me = T2.me(), sd = ph.s === me ? 'me' : ph.s === 'G' ? 'g' : 'd';
   return '<div class="t2turn" id="t2turn" role="button" tabindex="0" data-side="' + sd + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '" aria-label="Turn step ' + (ph.i + 1) + ' of 6: ' + T2.STEPS[ph.i][3] + '. Tap for the rules" onclick="T2.turnTap(this)">' + T2.STEPS.map(function (st, i) {
-    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>';
+    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>'
+    + '<p class="t2tcap" data-art="track" role="button" tabindex="0" onclick="T2.turnTap(document.getElementById(\'t2turn\'))" aria-label="Turn step: tap for the rules">' + (ph.s === me ? 'You' : T2.esc(T2.rival())) + ' &middot; ' + T2.esc(T2.STEPS[ph.i][2]) + ' <i>' + (ph.i + 1) + '/6</i></p>';   // the mat's printed caption (wide screens): whose step and which of the six
 };
 T2.turnTap = function (e) { if (window.BOOK) BOOK.open(e.getAttribute('data-pg') || 'turn'); else T2.guideZoom(); };
 T2.matHtml = function () {   // INDICATOR-DIET: the turn mat is gone; ONE sentence names the phase in the player's words (tap = its rulebook page)
@@ -378,7 +380,7 @@ T2.USE = { cmove: 'walk the relic', chide: 'hide the relic', csep: 'send a hero 
   attack: 'attack the enemy', lattack: 'attack the enemy', sortie: 'break the siege', dip: 'stir a nation', recruit: 'raise new troops', hero: 'bring a hero', minion: 'bring a strategos', draw: 'draw a card', card: 'play a card' };
 T2.usesOf = function (tg) {   // what the lifted die can do, from its glowing targets
   var u = [], add = function (s) { if (u.indexOf(s) < 0) u.push(s); };
-  if (tg.relic) add('walk the relic');
+  if (tg.relic) add(T2.USE[tg.relic.m && tg.relic.m.a] || 'walk the relic');
   Object.keys(tg.r).forEach(function (r) { tg.r[r].forEach(function (x) { var a = x.m && x.m.a; if (x.kind === 'rec') add('raise troops'); else if (x.kind === 'from') add('move troops'); else if (x.kind === 'hero') add(a === 'nzmove' ? 'fly a Wraith' : 'move a hero'); else if (x.kind === 'nat') add('stir a nation'); else if (x.kind === 'atk') add('attack'); else add(T2.USE[a] || 'act there'); }); });
   if (Object.keys(tg.nat).length) add('stir a nation'); if (Object.keys(tg.deck).length) add('draw a card'); if (Object.keys(tg.card).length) add('play a card');
   return u.slice(0, 2).join(' or ');
@@ -415,7 +417,7 @@ T2.line = function () {
       if (/extend/.test(ks)) return 'Press the attack, or stop here';
       if (/adv|stay/.test(ks)) return 'Advance into the region, or stay put';
       return 'Choose a token beside the battle'; }
-    if (h === 'damage') return tg.taint && !Object.keys(tg.r).length ? 'Found! Tap the Corruption track to take it' : 'Found! Tap Corruption, or a glowing hero';
+    if (h === 'damage') { var dm = (G.pend.d && G.pend.d.dmg) || 0; return tg.taint && !Object.keys(tg.r).length ? 'Found! +' + dm + ' Corruption: tap the track' : 'Found! +' + dm + ': tap Corruption, or a hero'; }
     if (h === 'reveal') return 'The Watch saw the relic: place it on a glow';
     if (h === 'discard') return 'Too many cards: discard one glowing card';
     if ((h === 'amove' || h === 'lmove') && T2.split) return 'How many march? Tap a token';
@@ -516,7 +518,7 @@ T2.glide = function (mv) {
 // ---------------------------------------------------------------- the table edge (#t2tray): your cards (card chapters), your dice tray
 T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Big dice (no captions), the Watch box in the Watch phase, cards only when one can be played, ONE gold Done button when finishing is legal
   var me = T2.me(), tg = T2.tg || { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [] }, dice = G.dice[me] || [], used = G.used[me] || [], bestT = T2.bestTarget || '', P = SIMPLE.pending;
-  if (G.win || !(T2.myTurn() || P === 'roll')) return '';   // the rival's turn: nothing at the table edge
+  if (G.win) return ''; if (!(T2.myTurn() || P === 'roll')) { var rv0 = T2.rivalHtml(true); return rv0 ? '<div class="t2rvrow big">' + rv0 + '</div>' : ''; }   // the rival's turn: its dice at the table edge, the one it spends dims
   var actNow = T2.myTurn() && G.phase === 'act' && !G.pend && !P, ms = actNow ? validMoves(G) : [], roll = P === 'roll';
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
@@ -534,7 +536,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
     : doneOk ? '<button type="button" class="t2done' + (/^(dish|die|seat)$/.test(bestT) ? ' pulse' : '') + '" id="t2dish">Done</button>' : '';
   var hr0 = T2.huntNow && T2.huntNow() ? T2.huntRange() : null, wt = '';
   if (hr0) wt = '<span class="t2hds">' + Array.apply(null, Array(Math.min(6, Math.max(0, hr0[1] - T2.huntN())))).map(function (x, k) { return '<span class="t2hd' + (bestT === 'hd' && k === 0 ? ' pulse' : '') + '" role="button" tabindex="0" aria-label="Watch die: drag it into the Watch box">' + ico('eye', '#f6ead0', 30) + '</span>'; }).join('') + '</span>' + T2.wboxHtml();
-  else if (T2.split && T2.split.length) wt = '<span class="t2toks">' + T2.split.map(function (m, k) { var n = units(m.u); return '<span class="t2tok ws' + (k === 0 && T2.bestTarget === 'split' ? ' pulse' : '') + '" data-sp="' + k + '" role="button" tabindex="0" aria-label="' + n + ' march">' + T2.pips(Math.min(6, n), 'd') + (n > 6 ? T2.pips(n - 6, 'd') : '') + '</span>'; }).join('') + '</span>';
+  else if (T2.split && T2.split.length) wt = '<span class="t2toks">' + T2.split.map(function (m, k) { var n = units(m.u); return '<span class="t2tok ws' + (k === 0 && T2.bestTarget === 'split' ? ' pulse' : '') + '" data-sp="' + k + '" role="button" tabindex="0" aria-label="' + n + ' march">' + ico('regular', '#2a1a05', 18) + T2.pips(Math.min(6, n), 'd') + (n > 6 ? T2.pips(n - 6, 'd') : '') + '</span>'; }).join('') + '</span>';
   else if (Object.keys(tg.watch || {}).length) wt = '<span class="t2toks">' + Object.keys(tg.watch).map(function (n) { return '<span class="t2tok ws' + (bestT === 'watch' + n ? ' pulse' : '') + '" data-wn="' + n + '" role="button" tabindex="0" aria-label="Send ' + n + ' dice to the Watch">' + (+n ? T2.pips(Math.min(6, +n), 'g') + (+n > 6 ? T2.pips(+n - 6, 'g') : '') : ico('broken', '#2a1a05', 18)) + '</span>'; }).join('') + '</span>';
   var fate = T2.fateOk() ? '<span class="t2fate' + (bestT === 'fate' ? ' pulse' : '') + '" id="t2fate" role="button" tabindex="0" aria-label="A fate card was dealt: tap to read it"><b>' + ico('event', '#f6ead0', 26) + '</b></span>' : '';
   var cards = '', cids = Object.keys(tg.card || {}), decks = '';
@@ -544,9 +546,16 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   }).join('') + '</span>';
   ['C', 'S'].forEach(function (d) { if (tg.deck && tg.deck[d]) decks += '<span class="t2deck d' + d + ' tgt' + (bestT === 'deck' + d ? ' pulse' : '') + '" data-d="' + d + '" role="button" tabindex="0" aria-label="' + (d === 'C' ? 'Character' : 'Strategy') + ' deck: draw">' + '<i></i><i></i><b>' + ico(d === 'C' ? 'char' : 'raven', '#f6ead0', 24) + '</b></span>'; });
   var top = cards || decks ? '<div class="t2cards">' + cards + (decks ? '<span class="t2decks">' + decks + '</span>' : '') + '</div>' : '';
-  var body = fate + lamp + (dh ? '<span class="t2dd">' + dh + '</span>' : '') + wt + done;
+  var body = fate + lamp + (dh ? '<span class="t2dd">' + dh + '</span>' : '') + wt + done, rvh = hr0 || roll ? '' : T2.rivalHtml(false);
   if (!body && !top) return '';
-  return top + '<div class="t2dice' + (actNow ? ' now' : '') + (roll ? ' tgt pulse' : '') + '"' + (roll ? ' id="t2roll" role="button" tabindex="0" aria-label="Your dice tray: tap to roll"' : '') + '>' + body + '</div>';
+  return top + '<div class="t2dice' + (actNow ? ' now' : '') + (roll ? ' tgt pulse' : '') + '"' + (roll ? ' id="t2roll" role="button" tabindex="0" aria-label="Your dice tray: tap to roll"' : '') + '>' + body + '</div>' + (rvh ? '<div class="t2rvrow">' + rvh + '</div>' : '');
+};
+setInterval(function () { try { var tr = document.getElementById('t2tray'); if (G && !G.win && T2.myTurn() && !(window.DIR && DIR.busy()) && tr && tr.querySelector('.t2rvrow.big')) render(); } catch (e) { } }, 700);   // the turn came back while the tray still shows the rival's dice: repaint (the director's own check looks for an empty tray)
+T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones tipped over) and the Watch box with the dice the Night Court put in it: read-only parts of the table
+  var rs = T2.me() === 'D' ? 'G' : 'D', d = G.dice[rs] || [], u = G.used[rs] || [], left = d.filter(function (f, k) { return !u[k]; }).length, w = (G.hb && G.hb.g) || 0, h = '';
+  if (d.length) h += '<span class="t2rv' + (big ? ' big' : '') + '" role="button" tabindex="0" onclick="event.stopPropagation();T2.seatZoom()" aria-label="' + T2.esc(T2.rival()) + ' dice: ' + left + ' of ' + d.length + ' left">' + d.map(function (f, k) { return T2.dieHtml(f, 'r' + (u[k] ? ' used' : ''), '', big ? 24 : 16); }).join('') + '</span>';
+  if (w) h += '<span class="t2wbx" role="button" tabindex="0" onclick="event.stopPropagation();if(window.BOOK)BOOK.open(\'watch\');else T2.seatZoom()" aria-label="Watch box: ' + w + ' dice hunt the relic">' + ico('eye', '#f6ead0', big ? 20 : 16) + new Array(Math.min(w, 8) + 1).join('<i class="wd"></i>') + '</span>';
+  return h;
 };
 // ---------------------------------------------------------------- inspect cards for the tracks, the rival's seat, the turn guide (Rules icon)
 T2.trackZoom = function (k) {

@@ -475,3 +475,21 @@ body.t2 #t2bt.on.thru .t2tok { pointer-events: auto; }
 }
 body.t2 #t2rim .t2tr .sq { position: relative; }   /* the road bead is placed on its own track (it hung off the rim's top edge) */
 body.t2 #t2rim .t2tr .sq i.pawn { top: 50% !important; margin-top: 0 !important; transform: translateY(-50%); }
+/* casual pass 11 Dec: the tracks print their count; the rival's dice and the Watch box sit at the table edge on both turns */
+body.t2 #t2rim .t2tr .tn { flex: 0 0 auto; font: 700 13px/1 'Alegreya Sans', sans-serif; color: #f6ead0; text-shadow: 0 1px 0 #1a0d05; margin-left: 2px; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim .t2tr .tn { font-size: 16px; } }
+body.t2 .t2tr em { text-transform: uppercase; } body.t2 .t2tr em u { text-decoration: none; font: inherit; }
+body.t2 #t2tray .t2rvrow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+body.t2 #t2tray .t2rv { display: inline-flex; gap: 3px; align-items: center; padding: 3px 6px; border-radius: 8px; background: rgba(20, 8, 4, .55); box-shadow: inset 0 0 0 1px rgba(201, 162, 74, .45); }
+body.t2 #t2tray .t2rv .t2d { width: 22px !important; height: 22px !important; min-width: 0 !important; flex: 0 0 auto !important; border-radius: 5px !important; display: grid; place-items: center; background: linear-gradient(150deg, #8a2a20, #4a0c08) !important; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .5) !important; animation: none !important; transform: none !important; }
+body.t2 #t2tray .t2rv .t2d svg { width: 15px !important; height: 15px !important; } body.t2 #t2tray .t2rv .t2d svg path { fill: #f3c9b5 !important; }
+body.t2 #t2tray .t2rv .t2d.used { opacity: .3; transform: rotate(14deg) !important; }
+body.t2 #t2tray .t2rvrow.big .t2rv .t2d { width: 38px !important; height: 38px !important; } body.t2 #t2tray .t2rvrow.big .t2rv .t2d svg { width: 26px !important; height: 26px !important; }
+body.t2 #t2tray .t2wbx { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; background: #2a1414; border: 2px solid #c9a24a; color: #f6ead0; font: 700 15px/1 'Alegreya Sans', sans-serif; }
+body.t2 #t2tray .t2rvrow.big { min-height: 52px; }
+body.gws:not(.gws-all) #dyn .tok:not(.fx) .ico-progress text { display: inline; }   /* the relic's '+N steps since last seen' number (the token text diet hid it: a blank gold disc) */
+body.t2 .t2tcap { display: none; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2turnw { flex-wrap: wrap; justify-content: center; } body.t2 .t2tcap { display: block; flex: 1 0 100%; margin: 4px 0 0; text-align: center; font: 700 16px/1.2 'Alegreya Sans', sans-serif; color: #f2d27a; text-shadow: 0 1px 0 #1a0d05; } body.t2 .t2tcap i { font-style: normal; color: #d8c49a; font-weight: 400; } }
+body.t2 #t2tray .t2wbx .wd { width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(150deg, #8a2a20, #4a0c08); box-shadow: inset 0 0 0 1px #c9a45a; }
+body.t2 #t2tray .t2rvrow.big .t2wbx .wd { width: 15px; height: 15px; }
+@media (max-width: 899px) { body.t2 #t2tray:has(.t2cards) .t2rvrow:not(.big) { display: none; } }   /* phone: cards up = the board keeps its 65% (the rival's dice come back with the next paint) */
