@@ -36,6 +36,9 @@
     var yc = top + ah / 2;   // screen y of the room centre
     CAM.y = (r.y0 + r.y1) / 2 + 0.15 - (yc - BH / 2) / CAM.z;
     var sb = WD_ROOMBOX(); CAM.y += ((sb.t + sb.b) / 2 - yc) / CAM.z;   // toScreen has its own offsets: centre on the measured box
+    var fk = BW < 700 && fitZ < 44 ? figKeys() : [];   // round 4, phones: several open rooms would shrink to a small picture in a dark board: frame the fight (every live figure) instead, cleared rooms may slide out
+    if (fk.length) { var fx0 = 1e9, fx1 = -1e9, fy0 = 1e9, fy1 = -1e9; fk.forEach(function (k) { var w = hexWorld(k); fx0 = Math.min(fx0, w.x); fx1 = Math.max(fx1, w.x); fy0 = Math.min(fy0, w.y); fy1 = Math.max(fy1, w.y); });
+      var z2 = Math.min(72, aw / (fx1 - fx0 + SQ3 + 1.8), ah / (fy1 - fy0 + 3.4)); if (z2 > fitZ * 1.15) { CAM.z = Math.max(minZ, z2); CAM.x = (fx0 + fx1) / 2; CAM.y = (fy0 + fy1) / 2 - (yc - BH / 2) / CAM.z + 18 / CAM.z; frameFigs(top, bot); return; } }
     if (fitZ < minZ) {   // the open rooms do not fit at that size: centre on the heroes (pan or zoom out to see the rest)
       var hs = E.liveHeroes(G).filter(function (f) { return f.pos; }); if (hs.length) { var cx = 0, cy = 0; hs.forEach(function (f) { var w = hexWorld(f.pos); cx += w.x; cy += w.y; }); CAM.x = cx / hs.length; CAM.y += cy / hs.length - (r.y0 + r.y1) / 2; }
       if (typeof clampCam === 'function') clampCam();
@@ -66,7 +69,11 @@
     addEventListener('pointerup', function () { pd = null; }, { passive: true });
     bd0.addEventListener('wheel', function () { userAt = Date.now(); }, { passive: true, capture: true });
     ['zin', 'zout'].forEach(function (id) { var z = $(id); if (z) z.addEventListener('click', function () { userAt = Date.now(); }); }); }
-  function keepFigs() { if (Date.now() - userAt > 5000 && figsOff()) { CAM.fit = true; fitCam(true); draw(); } }   // the hand grew, a new room, the coach panned: bring every figure back on screen
+  function keepFigs() { if (Date.now() - userAt > 5000 && figsOff()) { CAM.fit = true; fitCam(true); draw(); } }
+  function keepBig() {   // the board grew back (hand shrank) after a coach pan or a squeeze: zoom back in so the room fills the board, unless the player zoomed or panned in the last minute
+    if (!G || G.done || !BH || Date.now() - userAt < 60000) return; var c0 = { x: CAM.x, y: CAM.y, z: CAM.z, fit: CAM.fit }; fitCam(true);
+    if (CAM.z > c0.z * 1.2 && !figsOff()) { CAM.fit = true; draw(); } else { CAM.x = c0.x; CAM.y = c0.y; CAM.z = c0.z; CAM.fit = c0.fit; }
+  }   // the hand grew, a new room, the coach panned: bring every figure back on screen
   // phone: size the dock so the board is just tall enough for the room at full width
   var sizing = false;
   function sizeDock() {
@@ -79,6 +86,7 @@
       : Math.min(avail * 0.62, 318 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
+    var tight = !q('#tray.hand3') && !!q('#tray .cd.play'); dock.classList.toggle('tight', tight); if (tight) dh = Math.min(dh, Math.round(avail * 0.44));   // round 4: playing a card: a compact card (no picture), the board gets the room for the whole fight
     var tr = $('tray'), hb = $('herobar'), pr = $('promptrow'), empty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info') && !(pr && pr.querySelector('button:not([hidden])'));   // by content, never by height (a slim dock squeezes its content to 0 px)
     dock.classList.toggle('slim', !!empty);
     if (empty && hb && dock.contains(hb)) dh = Math.round(hb.offsetHeight + 16 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // turns playing out: nothing to tap in the dock, the board gets the room
@@ -142,11 +150,12 @@
     var z = zb.getBoundingClientRect(), b = bd.getBoundingClientRect(), rr = CAM.z * 0.9, hit = false;
     if (z.width) G.figs.forEach(function (f) { if (hit || !f.pos || f.hp <= 0 || !E.seen(G, f.pos)) return; var p = toScreen(f.pos), x = b.left + p.x, y = b.top + p.y;
       if (x + rr > z.left && x - rr < z.right && y + rr > z.top && y - rr < z.bottom) hit = true; });
+    if (!hit && z.width) hit = [].some.call(document.querySelectorAll('#hot .hot'), function (h) { var r = h.getBoundingClientRect(); return r.right > z.left && r.left < z.right && r.bottom > z.top && r.top < z.bottom; });   // a lit hex under the zoom buttons: step them aside too
     document.body.classList.toggle('zfig', hit);
   }
   setInterval(zoomAside, 300);
   // phone toast sits over the board (the dock height changes with the phase; a fixed offset landed on Continue and the cards)
-  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
+  var _to = toast; toast = function (t) { _to(t); var el = $('toast'), dk = $('dock'); if (!el || !dk || !(PH() || LSP())) return; var bd = $('board'), br = bd && bd.getBoundingClientRect(); var ns = $('nstrip'), nr = ns && ns.offsetParent && ns.getBoundingClientRect(); if (nr && nr.height) { el.style.setProperty('top', Math.round(nr.top) + 'px', 'important'); el.style.setProperty('left', Math.round(nr.left) + 'px', 'important'); el.style.setProperty('transform', 'none', 'important'); el.style.setProperty('min-height', Math.round(nr.height) + 'px', 'important'); el.style.setProperty('width', Math.round(nr.width) + 'px', 'important'); el.style.setProperty('max-width', 'none', 'important'); el.style.setProperty('display', 'flex', 'important'); el.style.alignItems = el.style.justifyContent = 'center'; el.style.boxSizing = 'border-box'; el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; el.style.setProperty('height', 'auto', 'important'); el.style.setProperty('min-height', Math.round(Math.max(nr.height, ns.scrollHeight)) + 'px', 'important'); ns.style.visibility = 'hidden'; clearTimeout(ns._tt); ns._tt = setTimeout(function () { ns.style.visibility = ''; }, 1700); } else if (br && br.height) { el.style.setProperty('top', Math.round(br.top + br.height * 0.3) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.pointerEvents = 'none'; } };   // over the instruction strip for its 1.6 s (never over a figure, the hand, Go or the zoom buttons); no strip: the board's middle
   var _rd = renderDock; renderDock = function () {
     _rd(); toBar(); goInPlan(); fitHand();
     $('dock').classList.toggle('sel', !!q('#tray.hand3'));
@@ -156,9 +165,19 @@
   var _rs = window.resize; if (typeof _rs === 'function') resize = function () { _rs(); fitHand(); keepFigs(); };
   var _rf2 = refresh; refresh = function () { _rf2(); keepFigs(); };
   if (window.ResizeObserver && $('board')) { var rzq = 0; new ResizeObserver(function () { if (rzq) return; rzq = requestAnimationFrame(function () { rzq = 0; var b = $('board'); if (G && b && (Math.abs(b.clientHeight - BH) > 2 || Math.abs(b.clientWidth - BW) > 2)) resize(); }); }).observe($('board')); }   // the hand grew or shrank (a played card shown, a slim bar): the board re-measures at once, so the room never sits under the hand
-  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } if (G && !G.done) keepFigs(); }, 700);
+  setInterval(function () { if (G && UI.mode === 'play') { toBar(); sizeDock(); } if (G && !G.done) { keepFigs(); keepBig(); } }, 700);
   // the dock is sized when the tray's content changes (cards can arrive after renderDock's own sizing; a slim dock must never hold cards)
   var sdq = 0; if (window.MutationObserver && $('tray')) new MutationObserver(function () { if (sdq) return; sdq = requestAnimationFrame(function () { sdq = 0; if (G && UI.mode === 'play') { fitHand(); sizeDock(); } }); }).observe($('tray'), { childList: true });
+  // event plates (the played card, the luck card) sit in a free band of the board, never over a figure, the top row or the hand
+  function placePlate(el) {
+    if (!el || !G || !BH) return; var h = el.offsetHeight, w = el.offsetWidth; if (!h) return;
+    var R = CAM.z, l = BW / 2 - w / 2 - 4, r = BW / 2 + w / 2 + 4, boxes = figKeys().map(function (k) { var p = toScreen(k); return [p.x - R, p.x + R, p.y - R * 1.2, p.y + R * 1.1]; });
+    var lo = topRes() + 6, hi = BH - underDock() - h - 8, free = function (y) { return !boxes.some(function (b) { return b[1] > l && b[0] < r && b[3] > y && b[2] < y + h; }); };
+    var y = lo; if (!free(lo)) { y = hi; for (var t = lo; t <= hi; t += 8) if (free(t)) { y = t; break; } }
+    el.style.top = Math.max(0, Math.round(y)) + 'px';
+  }
+  if (window.WDFeel && WDFeel.card) { var _wc = WDFeel.card; WDFeel.card = function () { _wc.apply(this, arguments); var cs = document.querySelectorAll('#board .wdcard'); placePlate(cs[cs.length - 1]); }; }
+  if ($('modc')) new MutationObserver(function () { var mc = $('modc'); if (!mc.hidden) placePlate(mc); }).observe($('modc'), { childList: true });
   // story banner never sits over an open window
   var mo = new MutationObserver(function () { document.body.classList.toggle('wd-win', !!q('.gx-drawer.on, .gx-drawer.open, #insp:not([hidden])')); });
   mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
