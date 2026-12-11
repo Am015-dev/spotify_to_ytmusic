@@ -565,3 +565,5 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 #wht.wht-ph .wht-stlab { font-size: 12px; letter-spacing: -.2px; }
 #wht.wht-ph .wht-acts .wht-act { container-type: inline-size; }
 #wht.wht-ph .wht-acts .wht-an { font-size: clamp(9px, 19cqi, 14px); letter-spacing: -.2px; }
+/* PC: a long choice list (helper tasks, 8 cards) in a short window scrolls inside the right column instead of pushing the hand and coins off the screen */
+#wht.wht-pc .wht-dock:has(.wht-choicecard) { overflow-y: auto; align-content: safe flex-end; overscroll-behavior: contain; padding: 4px 2px; }

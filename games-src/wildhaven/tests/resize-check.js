@@ -2,7 +2,7 @@
 // not re-adjust"). Loads the game, plays to a busy board, then resizes LIVE (no reload) through
 //   1280x720 -> 800x600 -> 1920x1080 -> 390x844 -> 1280x720, plus a maximise/restore (1366x768 <-> 1920x1080) and a
 //   devicePixelRatio change (Chromium: CDP), firing resize / visualViewport resize / orientationchange as a browser does.
-// After EACH step:
+// in three states (--states turn,choice,title): your turn, a decision tray open, the title screen. After EACH step:
 //   text    : every visible text in the game lies inside its box: element scrollWidth/Height <= client size (+1) where it clips,
 //             no ellipsis cut, and every text node's line boxes lie inside the nearest visible box that holds it
 //   overlap : no two text boxes in the game overlap (leaf elements with their own text)
@@ -12,16 +12,16 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
-const WK = a.includes('--webkit'), SHOTS = arg('--shots', '');
+const WK = a.includes('--webkit'), SHOTS = arg('--shots', ''), STATES = arg('--states', 'turn,choice,title').split(',');
 const file = path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
 let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
 const STEPS = [[1280, 720], [800, 600], [1920, 1080], [390, 844], [1280, 720], ['max', 1366, 768], ['dpr', 1366, 768], [1366, 768]];
 
 // page side: text inside its box, no overlapping text boxes
-const AUDIT = () => {
+const AUDIT = (sel) => {
   const out = [], vis = e => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0.05; };
-  const root = document.querySelector('#wht') || document.body;
-  const scope = [root, ...document.querySelectorAll('.gx-sheet, .gxc, #gxse, .wht-pop, [role=dialog]')].filter(e => e && e.getBoundingClientRect().width > 0);
+  const root = document.querySelector(sel || '#wht') || document.body;
+  const scope = [root, ...(sel ? [] : document.querySelectorAll('.gx-sheet, .gxc, #gxse, .wht-pop, [role=dialog]'))].filter(e => e && e.getBoundingClientRect().width > 0);
   const seen = new Set(), leaves = [];
   const clipBox = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e); if (/(hidden|clip|auto|scroll)/.test(s.overflowX + s.overflowY)) return e; } return null; };
   const name = e => (e.className && String(e.className.baseVal != null ? e.className.baseVal : e.className).split(' ')[0]) || e.tagName.toLowerCase();
@@ -56,47 +56,53 @@ const AUDIT = () => {
   }
   return [...new Set(out)];
 };
-const GEOM = () => { const g = {}; [['board', '#wht .wht-board'], ['line', '#wht .wht-line'], ['acts', '#wht .wht-acts']].forEach(([k, s]) => { const e = document.querySelector(s); if (e) { const r = e.getBoundingClientRect(); g[k] = [r.left, r.top, r.width, r.height].map(v => Math.round(v)); } }); return g; };
+const GEOM = (sel) => { const g = {}; (sel ? [['title', sel]] : [['board', '#wht .wht-board'], ['line', '#wht .wht-line'], ['acts', '#wht .wht-acts']]).forEach(([k, s]) => { const e = document.querySelector(s); if (e) { const r = e.getBoundingClientRect(); g[k] = [r.left, r.top, r.width, r.height].map(v => Math.round(v)); } }); return g; };
 
 (async () => {
   const b = WK ? await webkit.launch() : await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-  const mk = async (w, h) => {
+  const mk = async (w, h, state) => {
     const ctx = await b.newContext(WK ? { ...devices['iPhone 15'], viewport: { width: w, height: h } } : { viewport: { width: w, height: h } });
     const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message));
     await pg.route('http://wh.test/**', r => { const u = new URL(r.request().url()); const f = u.pathname === '/' ? file : path.join(ROOT, 'games', 'wildhaven', u.pathname);
       if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: f.endsWith('.webp') ? 'image/webp' : 'text/html' }); });
     await pg.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('wh-speed', 'instant'); localStorage.setItem('wh-mute', '1'); localStorage.setItem('wh-words-seen', '{"all":1}'); } catch (e) { } });
     await pg.goto('http://wh.test/'); await pg.waitForTimeout(700);
+    if (state === 'title') { await pg.waitForTimeout(400); return { ctx, pg, errs }; }
     // the same busy board every time: a seeded game, both sides play 14 moves each
     await pg.evaluate(() => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true;
       const G = WH.newGame({ players: 2, seed: 77, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] });
       let n = 0; while (!G.over && n < 60 && !(G.pend[G.pend.length - 1].k === 'turn' && G.pend[G.pend.length - 1].seat === 0 && n > 40)) { WH.apply(G, WHAI.choose(G, 'normal')); n++; }
       WHP.load(G, {}); });
     await pg.waitForTimeout(900);
+    if (state === 'choice') await pg.evaluate(() => { const G = WHP.game(), L = WH.legal(G), m = L.find(x => x.t === 'act' && x.a === 'assoc') || L.find(x => x.t === 'act' && x.a === 'cards') || L[0]; WHP.act(m); });
+    await pg.waitForTimeout(500);
     return { ctx, pg, errs };
   };
-  const { ctx, pg, errs } = await mk(1280, 720);
-  const cdp = WK ? null : await ctx.newCDPSession(pg);
-  const fresh = {}; let over = false;
-  for (const st of STEPS) {
-    let W, H, label, dpr = 1;
-    if (st[0] === 'max') { [, W, H] = st; label = 'maximise/restore';
-      await pg.setViewportSize({ width: 1920, height: 1080 }); await pg.waitForTimeout(60); await pg.setViewportSize({ width: W, height: H }); }
-    else if (st[0] === 'dpr') { [, W, H] = st; label = 'devicePixelRatio 1 -> 2'; dpr = 2;
-      if (cdp) { await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 2, mobile: false }); over = true; } else await pg.setViewportSize({ width: W, height: H }); }
-    else { [W, H] = st; label = W + 'x' + H; if (over) { await cdp.send('Emulation.clearDeviceMetricsOverride'); over = false; await pg.setViewportSize({ width: W + 1, height: H }); } await pg.setViewportSize({ width: W, height: H }); }
-    await pg.evaluate(() => { try { window.dispatchEvent(new Event('resize')); window.visualViewport && visualViewport.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('orientationchange')); } catch (e) { } });
-    await pg.waitForTimeout(700);
-    const v = await pg.evaluate(`(${AUDIT})()`), g = await pg.evaluate(`(${GEOM})()`);
-    if (v.length) { bad(`${label}: ${v.length} text issues`); v.slice(0, 6).forEach(x => console.log('   ' + x)); }
-    // live = fresh: the same size loaded from scratch lays out the same
-    const key = W + 'x' + H; if (!fresh[key]) { const f = await mk(W, H); fresh[key] = await f.pg.evaluate(`(${GEOM})()`); await f.ctx.close(); }
-    const diff = Object.keys(fresh[key]).filter(k => !g[k] || g[k].some((x, i) => Math.abs(x - fresh[key][k][i]) > 3));
-    if (diff.length) bad(`${label}: not re-measured live: ${diff.map(k => k + ' live ' + (g[k] || '-') + ' fresh ' + fresh[key][k]).join('; ')}`);
-    if (!v.length && !diff.length) console.log(`ok ${label}: text inside its boxes, layout = fresh load`);
-    if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: path.join(SHOTS, `${WK ? 'wk' : 'pc'}-${label.replace(/[^\w]+/g, '_')}.png`) }); }
+  for (const state of STATES) {
+    const { ctx, pg, errs } = await mk(1280, 720, state);
+    const cdp = WK ? null : await ctx.newCDPSession(pg);
+    const fresh = {}; let over = false;
+    for (const st of STEPS) {
+      let W, H, label, dpr = 1;
+      if (st[0] === 'max') { [, W, H] = st; label = state + ' maximise/restore';
+        await pg.setViewportSize({ width: 1920, height: 1080 }); await pg.waitForTimeout(60); await pg.setViewportSize({ width: W, height: H }); }
+      else if (st[0] === 'dpr') { [, W, H] = st; label = state + ' devicePixelRatio 1 -> 2'; dpr = 2;
+        if (cdp) { await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 2, mobile: false }); over = true; } else await pg.setViewportSize({ width: W, height: H }); }
+      else { [W, H] = st; label = state + ' ' + W + 'x' + H; if (over) { await cdp.send('Emulation.clearDeviceMetricsOverride'); over = false; await pg.setViewportSize({ width: W + 1, height: H }); } await pg.setViewportSize({ width: W, height: H }); }
+      await pg.evaluate(() => { try { window.dispatchEvent(new Event('resize')); window.visualViewport && visualViewport.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('orientationchange')); } catch (e) { } });
+      await pg.waitForTimeout(700);
+      const sel = state === 'title' ? JSON.stringify('#wh-title') : '', v = await pg.evaluate(`(${AUDIT})(${sel})`), g = await pg.evaluate(`(${GEOM})(${sel})`);
+      if (v.length) { bad(`${label}: ${v.length} text issues`); v.slice(0, 6).forEach(x => console.log('   ' + x)); }
+      // live = fresh: the same size loaded from scratch lays out the same
+      const key = state + W + 'x' + H; if (!fresh[key]) { const f = await mk(W, H, state); fresh[key] = await f.pg.evaluate(`(${GEOM})(${sel})`); await f.ctx.close(); }
+      const diff = Object.keys(fresh[key]).filter(k => !g[k] || g[k].some((x, i) => Math.abs(x - fresh[key][k][i]) > 3));
+      if (diff.length) bad(`${label}: not re-measured live: ${diff.map(k => k + ' live ' + (g[k] || '-') + ' fresh ' + fresh[key][k]).join('; ')}`);
+      if (!v.length && !diff.length) console.log(`ok ${label}: text inside its boxes, layout = fresh load`);
+      if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await pg.screenshot({ path: path.join(SHOTS, `${WK ? 'wk' : 'pc'}-${label.replace(/[^\w]+/g, '_')}.png`) }); }
+    }
+    if (errs.length) bad(state + ': page errors: ' + [...new Set(errs)].slice(0, 3).join(' | '));
+    await ctx.close();
   }
-  if (errs.length) bad('page errors: ' + [...new Set(errs)].slice(0, 3).join(' | '));
   console.log((WK ? 'webkit' : 'chromium') + ' ' + (fails ? `RESIZE-CHECK FAIL (${fails})` : 'RESIZE-CHECK PASS'));
   await b.close(); process.exit(fails ? 1 : 0);
 })();
