@@ -2,4 +2,4 @@
 - Fix (table.css, end of file): when a story card is up on PC the right column widens (264-320px), the card fills the tray with wrapping text and padding, and actions, coins and hand step aside; it re-renders on resize via the existing resize handler. Text >=13px, still a table element.
 - Sizes: Chromium 1912x936, 1280x720, 1024x700, resized 1912 to 1000x640 and back; WebKit iPhone 15 portrait, landscape and rotate. Before: text out of its box at all PC sizes; after: card 206-280px wide at all sizes, nothing outside the box or cut at top/right.
 - Tests: wh-event scenario gets a bounds check (text inside card, >=200px, not cut at top/right); new games-src/wildhaven/tests/storycard-fit.js checks 1912x936 and 1024x700 plus resize (6/6 ok); build-all --quick scenarios 32/35, the 3 failures are missing visual baselines (not from this change).
-- Commit: see git log for "Wildhaven: story card fits its panel" (sha in the final report).
+- Commit: 8883c58d5 (pushed to alex/brave-carson-rbpmlk).
