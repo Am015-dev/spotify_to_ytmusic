@@ -349,7 +349,7 @@ html.rd:not(.ph) .arena .bfstage .bfdoor.small{width:auto!important;height:clamp
 /* PC: the medallion frame overhangs the hero avatar by 14%: keep the "Pip (you)" label clear of it at every size */
 html.rd:not(.ph) .arena:has(>.vs) .score.hero .sl{margin-top:calc(var(--hav,104px)*.14 - 6px)!important;position:relative;z-index:2}
 /* phone (tall): the whole hand is always visible above the bar, never an inner scroll; the table gives up the room (review r2 #1) */
-@media (min-height:700px){html.rd.ph .mine .hand{max-height:none!important;overflow-y:visible!important}}
+@media (min-height:700px){html.rd.ph .mine .hand{max-height:none!important;overflow-x:clip!important;overflow-y:visible!important}}  /* clip, not hidden: hidden would turn the visible axis back into a scroll box */
 html.rd.ph .arena .bfstage>.bfcap:first-child:has(+.row){display:none!important}  /* phone reveal: one caption only (where the card went), so the card fits a short table (review r2 #3) */
 html.rd.ph .felt.rd-short>.pile>.card{display:none!important}  /* short phone table (big hand): discard face cards step aside, the DISCARD count stays */
 /* kick reveal (review r2 #3, #9): one caption at a time, and no low-poly 3D door over the phone hand */
@@ -367,3 +367,4 @@ html.rd:not(.ph) #dkCard .aw .tag{font-size:22px!important;line-height:1!importa
 /* phone landscape fight: the short table keeps names, levels and treasure; rules text is one tap away (card view) and the deck labels step aside */
 html.rd.ph-l .felt:has(.arena>.vs) .pile :is(.dn,.lbl){display:none!important}
 html.rd.ph-l .arena:has(>.vs) .card.stg .cx{display:none!important}
+html.rd.ph #prompt .fbtns{margin:2px 0 4px!important}html.rd.ph #prompt .fbtns .btn{min-height:48px!important;height:48px}  /* fight buttons sit exactly where Kick, Loot and End turn sit (review r2 #2) */
