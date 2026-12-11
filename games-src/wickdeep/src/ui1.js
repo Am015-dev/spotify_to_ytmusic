@@ -222,7 +222,7 @@ function drawNow() {
   Object.keys(UI.tglow).forEach(function (id) {
     var t = UI.tglow[id], f = E.fig(G, id); if (!f || !f.pos) return;
     var s = toScreen(f.pos); var txt = t.txt;
-    CX.font = '700 ' + Math.max(11, Math.round(R * 0.42)) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle';
+    CX.font = '700 ' + Math.max(11, Math.round(R * 0.42)) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle';
     var w = CX.measureText(txt).width + 8, y = s.y - R * 1.05;
     CX.fillStyle = 'rgba(0,0,0,.85)'; CX.fillRect(s.x - w / 2, y - 9, w, 18); CX.fillStyle = t.kill ? '#ffd34a' : '#ffb4a4'; CX.fillText(txt, s.x, y);
   });
@@ -231,11 +231,11 @@ function drawCoin(x, y, r, n) {
   CX.fillStyle = '#3a2408'; CX.beginPath(); CX.arc(x, y + 1, r, 0, 7); CX.fill();
   CX.fillStyle = '#e8b93a'; CX.beginPath(); CX.arc(x, y, r, 0, 7); CX.fill();
   CX.fillStyle = '#fff1a8'; CX.fillRect(x - r * 0.4, y - r * 0.5, r * 0.3, r * 0.3);
-  if (n > 1) { CX.fillStyle = '#000'; CX.font = '700 ' + Math.round(r * 1.3) + 'px Silkscreen'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(n, x, y + 1); }
+  if (n > 1) { CX.fillStyle = '#000'; CX.font = '700 ' + Math.round(r * 1.3) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(n, x, y + 1); }
 }
 function drawFig(f) {
   var R = CAM.z, pos = f.dpos || f.pos; if (!pos) return;
-  var s = f.dxy || toScreen(pos), big = f.kind === 'boss' ? 1.45 : 1, sz = R * 1.35 * big, now = G.cur === f.id || (UI.actId && UI.actId === f.id);
+  var s = f.dxy || toScreen(pos), big = f.kind === 'boss' ? 1.45 : 1, sz = R * 1.22 * big, now = G.cur === f.id || (UI.actId && UI.actId === f.id);
   // base ring
   var ring = f.kind === 'hero' ? D.HERO[f.cls].col : f.kind === 'sum' ? '#9bc46a' : f.kind === 'boss' ? '#ff5a3a' : f.elite ? '#f2c94c' : f.kind === 'obj' ? '#b58cff' : '#e9dfc8';
   CX.fillStyle = 'rgba(0,0,0,.55)'; CX.beginPath(); CX.ellipse(s.x, s.y + R * 0.5 * big, R * 0.62 * big, R * 0.24 * big, 0, 0, 7); CX.fill();
@@ -248,9 +248,9 @@ function drawFig(f) {
   var by = s.y + R * 0.66 * big;
   CX.fillStyle = '#000'; CX.fillRect(s.x - w / 2 - 1, by - 1, w + 2, Math.max(4, R * 0.16) + 2);
   CX.fillStyle = f.team === 'h' ? '#7fc46a' : '#d0533c'; CX.fillRect(s.x - w / 2, by, w * hpw, Math.max(4, R * 0.16));
-  if (true) { var br = Math.max(9, R * 0.3), bx = s.x - R * 0.62, bby = s.y + R * 0.2; CX.fillStyle = f.team === 'h' ? '#2f6b2a' : '#8a2418'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath(); CX.arc(bx, bby, br, 0, 7); CX.fill(); CX.stroke(); CX.font = '700 ' + Math.round(Math.max(12, br * 1.1)) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#fff'; CX.fillText(Math.max(0, f.hp), bx, bby + 1); }
+  if (true) { var br = Math.max(9, R * 0.3), bx = s.x - R * 0.62, bby = s.y + R * 0.2; CX.fillStyle = f.team === 'h' ? '#2f6b2a' : '#8a2418'; CX.strokeStyle = '#000'; CX.lineWidth = 2; CX.beginPath(); CX.arc(bx, bby, br, 0, 7); CX.fill(); CX.stroke(); CX.font = '700 ' + Math.round(Math.max(13, br * 1.25)) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillStyle = '#fff'; CX.fillText(Math.max(0, f.hp), bx, bby + 1); }
   // monster number
-  if (f.kind === 'mon') { var nx = s.x + R * 0.55, ny = s.y - R * 0.55; CX.fillStyle = f.elite ? '#f2c94c' : '#e9dfc8'; CX.fillRect(nx - 9, ny - 9, 18, 18); CX.fillStyle = '#000'; CX.font = '700 ' + (innerWidth >= 800 ? 14 : 13) + 'px Silkscreen,monospace'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(f.num, nx, ny + 1); }
+  if (f.kind === 'mon') { var nx = s.x + R * 0.55, ny = s.y - R * 0.55; CX.fillStyle = f.elite ? '#f2c94c' : '#e9dfc8'; CX.fillRect(nx - 9, ny - 9, 18, 18); CX.fillStyle = '#000'; CX.font = '700 ' + (innerWidth >= 800 ? 14 : 13) + 'px "Alegreya Sans",system-ui,sans-serif'; CX.textAlign = 'center'; CX.textBaseline = 'middle'; CX.fillText(f.num, nx, ny + 1); }
   // conditions
   var cs = Object.keys(f.cond || {}); if (f.rnd && f.rnd.shd) cs.push('shd'); if (f.rnd && f.rnd.ret) cs.push('ret');
   cs.forEach(function (c, i) {
