@@ -6,9 +6,8 @@ var TW = { on: false, mode: '', min: false, pos: null, info: '', seen: {} };
 var HUD = [
   ['bmenu', 'Menu', 'Menu: new game, rules, all cards, sound, this guide. Close it with the X.'],
   ['blog', 'Log', 'Log: every move so far, yours and the rival’s. Close it with the X.'],
-  ['tMile', 'Milestones', 'Milestones: reach a goal, pay 8 credits, get 5 points. Only 3 can be claimed per game.'],
+  ['tMile', 'Goals', 'Goals: milestones (reach one, pay 8 credits, get 5 points, only 3 per game) and awards (fund for 8, 14, then 20 credits; the leader at the end gets 5 points).'],
   ['bProj', 'Projects', 'Standard projects: always available. Pay credits to raise a gauge or put a tile on the map.'],
-  ['tAward', 'Awards', 'Awards: fund one for 8, 14, then 20 credits; whoever leads it at the end gets 5 points.'],
   ['sriv', 'Rival', 'The rival: its name, rating (big number) and points. Tap it to see its cards and resources.'],
   ['syou', 'You', 'You: your rating is the big number. Rating counts as points AND pays you credits every round.'],
   ['actL', 'Action 1 of 2', 'Each turn you take 1 or 2 actions. This shows which one you are on.'],
@@ -60,7 +59,7 @@ function hudLayout() {
       if (d < bds) { bds = d; bestSoft = R; }
       if (d < bd && !tgts.some(function (g) { return rectHit(R, g, 1); })) { bd = d; best = R; }
     }
-    var R = best && bd < bds * 6 + 9000 ? best : bestSoft; if (!R) return;
+    var R = best || bestSoft; if (!R) return;   // a free spot, however far (the leader line reaches it), before any spot on a control
     placed.push(R); it.box = R;
   });
   probe.remove();
@@ -239,10 +238,8 @@ function feelBanner(html, cls) {
 }
 function genSummary(o) {   // closable, never blocks, hides itself
   var P = G.pl[0], el = $('gsum');
-  var parts = OH.RES.map(function (r) { var d = P[r] - o[r]; return d ? '<span><b>' + (d > 0 ? '+' : '') + d + '</b> ' + A.RES[r].name + '</span>' : ''; }).join('');
-  el.innerHTML = '<button id="gsX" aria-label="Close summary">×</button><b>Round ' + (G.gen - 1) + ' income</b><div>' + (parts || 'Nothing this time.') + '</div><small>Credits = credit production ' + P.prod.mc + ' + rating ' + P.tr + '</small>';
-  el.classList.add('on'); clearTimeout(FEEL.gsT); FEEL.gsT = setTimeout(function () { el.classList.remove('on'); }, 3500);
-  $('gsX').onclick = function () { el.classList.remove('on'); };
+  var parts = OH.RES.map(function (r) { var d = P[r] - o[r]; return d ? (d > 0 ? '+' : '') + d + ' ' + A.RES[r].name : ''; }).filter(Boolean).join(' · ');
+  toast('<b>Round ' + (G.gen - 1) + ' income</b>' + (parts || 'Nothing this time.') + '<small>Credits = credit production ' + P.prod.mc + ' + rating ' + P.tr + '</small>', true, 3500, { key: 'inc' });
 }
 var feelPlay0 = playEvents;
 playEvents = function () {
