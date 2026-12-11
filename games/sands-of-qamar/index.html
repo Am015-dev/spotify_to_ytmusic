@@ -737,7 +737,7 @@ html .tile.owned .tv{top:23px!important;right:3px!important}
 .orow{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .orow .dcard{flex:1 1 90px;min-height:44px}
 .orow .omy{flex:0 0 auto;justify-content:center;background:#2a1a40;min-height:44px;padding:0 10px}
-.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}
+.orow .odj em{font:700 13px/1 var(--ff-b,system-ui);font-style:normal;background:#ffe9b0;color:#3f2766;border-radius:9px;padding:2px 6px}@media (min-width:1024px){.orow .odj em{font-size:14px}}
 .orow .odj.used{filter:saturate(.45) brightness(.8)}
 html.land .orow{flex-direction:column}html.land .orow .dcard{flex:0 0 auto}
 #dinspect{position:fixed;z-index:70;box-sizing:border-box;overflow:auto;padding:14px 56px 12px 16px;background:#fff6dc;color:#2e1a0a;border:3px solid #8a5a1e;border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(30,15,5,.5);font:600 15px/1.35 var(--ff-b,system-ui)}
@@ -1232,7 +1232,9 @@ html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html
 /* slim status strip: name, score, coins, camels; full cards are in the Players window */
 html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
 html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-html:not(.land) body #bd .sch{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(min-content,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+/* phone chips: the name never shrinks to "Y…"; the djinn end-points chip lives in the Players drawer instead (no room for four counters) */
+html:not(.land) body #bd .sch .sn{min-width:min-content;overflow:visible;text-overflow:clip}html:not(.land) body #bd .sch .dje{display:none!important}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}
 html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 .dtx{display:none}
@@ -1316,7 +1318,7 @@ html body #bd #grid .tile .ms .mp{--ms:var(--pms)!important;--k:1!important;filt
 html body #bd #grid .tile .ms .mg .mp+.mp{margin-left:calc(var(--pms) * -.62)}
 html body #bd #grid .tile.pt-t1 .ms .mp{--ms:calc(var(--pms) * .9)!important}
 html body #bd #grid .tile.pt-t2 .ms .mp{--ms:calc(var(--pms) * .76)!important}
-html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}
+html body #bd #grid .tile.pt-t3 .ms .mp{--ms:calc(var(--pms) * .64)!important}html body #bd #grid .tile.pt-t4 .ms .mp{--ms:calc(var(--pms) * .54)!important}html body #bd #grid .tile.pt-t5 .ms .mp{--ms:calc(var(--pms) * .44)!important}html body #bd #grid .tile.pt-t5 .ms .mg b{margin-left:-6px}
 /* crowded tiles: the ×N badge takes its own room beside its stack (in flow), so it never covers the next tribe's pawn */
 html body #bd #grid .tile[class*=pt-t] .ms .mg b{position:relative!important;right:auto!important;bottom:auto!important;margin-left:calc(var(--pms) * -.1);align-self:flex-end}
 html body #bd #grid .tile[class*=pt-t] .ms{column-gap:3px!important;flex-wrap:nowrap!important;align-content:flex-end!important}   /* one row (its width is measured by ptFit); small pawns sit down on the name plate, clear of the value disc */
@@ -1413,7 +1415,8 @@ html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
  html body .gx-bar .gx-ibtn:hover{background:#4a2a10}
  html.sk-icons #hintsbtn i[data-ic=hint]{background:url(media/icon-hint.webp) center/contain no-repeat}html.sk-icons #hintsbtn i[data-ic=hint] svg{display:none}}
 @media (min-width:1024px){html.land body .gx-bar .gx-ibtn>span{font-size:16px!important}html body .gxst-q{font-size:16px!important}}   /* PC: bar labels and Lessons >= 16 px */
-@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}}
+html body .gx-bar .gxst-q,html body .gxst-q.gxst-qfix{display:none!important}   /* UI-BAR 4: at most 5 bar buttons on every size; Lessons stays in Menu > Learn to play and on the start screen */
+@media (max-width:700px){html body .gx-bar .gx-ibtn{min-width:44px}html body #skipai{min-height:44px!important}html.skipon body #bd #line{min-height:44px;box-sizing:border-box;align-items:center}}   /* the 44 px Skip sits inside the line, not over the track below */
 /* ---------- clarity (player review, 1 Dec) ---------- */
 /* picking who stays: the tile being resolved is the one lit, ringed and pulsing thing on the grey board */
 html.chzon body #bd #grid .tile:not(.chzanc):not(.blk){filter:saturate(.35) brightness(.55)!important}
@@ -1421,7 +1424,7 @@ html.chzon body #bd #grid .tile.chzanc{filter:none!important;opacity:1!important
 @keyframes chzring{to{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(255,211,77,.25),0 0 32px 12px rgba(255,190,40,.6)}}
 @media (prefers-reduced-motion:reduce){html.chzon body #bd #grid .tile.chzanc{animation:none}}
 /* the claim note: short, fades fast; the first one carries the ring legend on a second line */
-#cnote.two{white-space:pre;font-size:13px}
+#cnote.two{white-space:pre;font-size:13px}@media (min-width:1024px){#cnote,#cnote.two{font-size:16px}}   /* UI-BAR 1: 16 px on wide screens */
 /* turn-order sheet after your bid: one row of small chips */
 html.bidmin:not(.land) body #bd #whead{min-height:0}
 html.bidmin:not(.land) body #bd #acts{padding:4px!important}
@@ -1430,6 +1433,16 @@ html.bidmin:not(.land) body #bd .bidt .spot,html.bidmin:not(.land) body #bd .bid
 html.bidmin:not(.land) body #bd .bidt .spot .sp-c,html.bidmin:not(.land) body #bd .bidt .sp-b .spc{font-size:14px!important}
 .gxh-card .gxh-rx{white-space:pre-line}
 @media (min-width:1024px){html body .gxc-sc-text{font-size:21px!important;line-height:1.35!important}html body .gxc-sc-name{font-size:20px!important}}   /* PC story bubble reads at arm's length */
+html body #bd #grid .tile .mp,html body #bd #grid .tile .mg,html body #bd #grid .tile .mg b{pointer-events:none}   /* a pawn that pokes past its tile (lifted hand, crowded stack) never takes the tap meant for the tile under the finger */
+html body #bd #grid .tile.owned .ms{transform:none!important}   /* the old 6 px nudge pushed a claimed tile's people into its name plate */
+html body #bd #grid .tile[class*=pt-t] .ms{justify-content:flex-start!important}html body #bd #grid .tile.pt-t4 .ms,html body #bd #grid .tile.pt-t5 .ms{column-gap:1px!important}   /* crowded: start at the left edge so any spill is measurable (centred, it spilled out both sides) */
+/* 5 tribes on one tile cannot fit one row: two rows over the tile's whole height, real stacked pawns (as on a board) and no count chips (long-press lists the counts) */
+html body #bd #grid .tile.pt-t6 .ms{flex-wrap:wrap!important;top:2px!important;align-content:flex-end!important;row-gap:1px!important;column-gap:4px!important;justify-content:center!important}
+html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}html body #bd #grid .tile.pt-t6 .ms .mg .mp+.mp{display:inline-block!important;margin-left:calc(var(--pms) * -.3)!important}html body #bd #grid .tile.pt-t6 .ms .mg b{display:none!important}
+/* micro board (a sheet took most of the phone): value discs and camels shrink to the cell, pawns wait until the sheet closes */
+html body #bd #grid.ptmicro .tile .ms,html body #bd #grid.ptmicro .tile .tn,html body #bd #grid.ptmicro .tile .tk{display:none!important}
+html body #bd #grid.ptmicro .tile .tv{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}html body #bd #grid.ptmicro .tile .ob{left:1px!important;top:1px!important}
+html body #bd #grid .tile.pt-t7 .ms .mp{--ms:calc(var(--pms) * .5)!important}html body #bd #grid .tile.pt-t7 .ms>.mp.h{margin:0 -1px!important;transform:none!important}html body #bd #grid .tile.pt-t7 .ms{column-gap:2px!important;row-gap:0!important}   /* 10+ people plus your lifted hand */
 /* ===== GX campaign styles: chapter map, story scenes, boss card, result. Theme with the --gxc-* variables. ===== */
 :root{--gxc-bg:#1b1410;--gxc-paper:#efe0bd;--gxc-paper2:#e2cc9b;--gxc-ink:#2a1d10;--gxc-dim:rgba(42,29,16,.68);--gxc-line:rgba(60,38,14,.28);
   --gxc-go:#c9662a;--gxc-go-ink:#fff8ec;--gxc-gold:#f2b93b;--gxc-a1:#4f8a4b;--gxc-a2:#c07a2c;--gxc-a3:#8e3b46;--gxc-road:#b98a52;--gxc-radius:16px;
@@ -7232,7 +7245,7 @@ function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   GXH.bulb({el:'#whatbtn',suggest:hlpSuggest,rulesFor:hlpPhase});try{GXH.setEnabled(false)}catch(e){}   // bubbles live only in Learn to play; the bulb is the Hints button "What should I do?"
   const hm=document.getElementById('gxhmenu');if(hm)hm.innerHTML=GXH.settingsHTML({rowClass:'',btnClass:'btn sm'});
   // a tap that lands on a bubble only dismisses it (the board under it must not act)
-  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const r=b.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)sw=Date.now()},true);
+  let sw=0;document.addEventListener('pointerdown',e=>{sw=0;const b=document.querySelector('.gxh-bub.on:not(.gxt-bub)');if(!b||(e.target.closest&&e.target.closest('.gxh-link')))return;const cs=getComputedStyle(b);if(b.contains(e.target)&&cs.visibility!=='hidden'&&+cs.opacity>0.05)sw=Date.now()},true);   // only a tap really ON a visible bubble is eaten (an invisible 'on' bubble over a tile ate every tap: iPhone game stuck)
   document.addEventListener('click',e=>{if(sw&&Date.now()-sw<800){sw=0;e.stopImmediatePropagation();e.preventDefault()}},true);
   // the ghost finger comes back after a bubble or the bulb is dismissed
   document.addEventListener('pointerup',()=>setTimeout(()=>{if(!document.querySelector('.gxh-bulbb.on'))hlpMark(null);if(HPV&&!document.querySelector('.gxh-bulbb.on')){HPV=null;if(typeof f3Draw==='function')f3Draw()}if(typeof placeFinger==='function'&&G)placeFinger()},80),true)}
@@ -7969,6 +7982,7 @@ function claimNote(f){if(!G||UI.sim||G.over||f.p==null||f.x==null)return;const t
   UI.cflash={i:t.i,until:Date.now()+800};
   let el=document.getElementById('cnote');if(!el){el=document.createElement('div');el.id='cnote';el.setAttribute('role','status');el.setAttribute('data-help','');document.body.appendChild(el)}
   let seen=0;try{seen=localStorage.getItem('soq_legend')}catch(e){}if(!seen){try{localStorage.setItem('soq_legend','1')}catch(e){}line+='\nRing = owner · palm +3 · palace +5'}   // the first time, the legend rides on the same note: one place, never over the tray
+  if(seen){setTimeout(()=>{try{renderGrid()}catch(e){}},0);return}   // say it once: after the first (legend) note the status line + tile flash tell each claim
   el.style.setProperty('--pc',PCOL[p.i]);el.textContent=line;el.classList.toggle('two',!seen);cnotePlace(el);
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(UI.cnT);UI.cnT=setTimeout(()=>el.classList.remove('on'),seen?2600:4200);
   setTimeout(()=>{try{renderGrid()}catch(e){}},0)}
@@ -8056,8 +8070,8 @@ function f3Opts(list){const ok=list.filter(o=>{if(o.steps===undefined)o.steps=f3
 function f3Plan(o,opts){const steps=o.steps||f3Try(o,false)||f3Try(o,true);if(!steps){toast('That path does not work. Try another tile.');return}
   F3.opts=opts&&opts.length>1?opts:null;F3.plan={key:f3Key(),e:o.e,c:o.c,n:o.n,steps,path:steps.map(m=>m.tile),o};render()}
 function f3Live(){return F3.plan&&F3.plan.key===f3Key()&&f3Mine()?F3.plan:null}
-function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;const q=pl.steps.slice();
-  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}go(m);setTimeout(tick,ANIM?150:0)};tick()}
+function f3Go(){const pl=f3Live();if(!pl||F3.playing)return;F3.plan=null;F3.playing=true;F3.t0=Date.now();const q=pl.steps.slice();
+  const tick=()=>{if(!q.length||!G||!G.move){F3.playing=false;return}const m=q.shift();if(!validMoves(G.cur).some(x=>same(x,m))){F3.playing=false;render();return}try{go(m)}catch(e){F3.playing=false;console.error(e);return}F3.t0=Date.now();setTimeout(tick,ANIM?150:0)};tick()}
 // draw: numbered drops on the planned path, a soft ring on every tile where the walk can end
 function f3Route(s,path,e){const els=[s].concat(path).map(tileEl);path.forEach((t,k)=>{const el=els[k+1];if(!el)return;const b=document.createElement('i');b.className='f3num';b.textContent=String(k+1);b.setAttribute('aria-hidden','true');b.setAttribute('data-help','');el.appendChild(b)});
   if(els[0])els[0].classList.add('f3start');const le=tileEl(e);if(le)le.classList.add('f3last');
@@ -8095,7 +8109,8 @@ document.addEventListener('click',e=>{try{const st=typeof gdStep==='function'?gd
   if(hl){hl.classList.remove('f3pulse');void hl.offsetWidth;hl.classList.add('f3pulse')}setTimeout(()=>{try{toast('Not that one. Tap '+f3Label(st)+'.')}catch(x){}},30)}catch(x){}},true);
 
 // called from ui.js
-function f3TileTap(i){if(F3.playing)return true;try{if(f3Mine()&&!UI.chz){const ends=f3Ends()[i];const vm=validMoves(G.cur);const stepHere=vm.some(m=>m.act==='step'&&m.tile===i);
+function f3TileTap(i){if(F3.playing&&Date.now()-(F3.t0||0)<3000)return true;F3.playing=false;   // a walk that stopped without clearing the flag must not swallow every later tap (iPhone game got stuck)
+  try{if(f3Mine()&&!UI.chz){const ends=f3Ends()[i];const vm=validMoves(G.cur);const stepHere=vm.some(m=>m.act==='step'&&m.tile===i);
     if(ends&&ends.length&&!stepHere){const os=f3Opts(ends);if(os.length){f3Plan(os[0],os);return true}}
     if(stepHere){F3.plan=null;F3.opts=null}}}catch(e){console.error(e)}return false}
 function f3ActsHtml(){try{const pl=f3Live();if(pl){const nm=pl.n>1?MPLUR[pl.c]:MNAME[pl.c];let h='';
@@ -8107,7 +8122,9 @@ function f3Line(){try{if(F3.playing&&G&&G.move)return 'Dropping along the path�
 // the 'who stays on this tile' chooser sits in the action row at the bottom, never over the goods row or the board
 function f3DockChz(){const el=document.getElementById('chz');if(!el||el.hidden||!UI.chz||!G||G.step!=='move'||!G.move||!UI.chz.opts.every(o=>!o.m||o.m.act==='step'))return;
   const ac=document.getElementById('acts');if(!ac)return;const r=ac.getBoundingClientRect();if(!r.width)return;const h=52;const S=(k,v)=>el.style.setProperty(k,v,'important');
-  S('left','6px');S('right','6px');S('width','auto');S('top',Math.min(innerHeight-h-2,r.top)+'px');S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a')}
+  S('left','6px');S('right','6px');S('width','auto');const gb=(document.getElementById('grid')||ac).getBoundingClientRect().bottom;S('top',Math.min(innerHeight-h-2,Math.max(r.top,gb+4))+'px');   // never over the bottom row of tiles when there is room under the grid
+  S('padding','2px 6px');S('height',h+'px');S('justify-content','center');S('align-items','center');S('box-sizing','border-box');S('bottom','auto');S('box-shadow','0 0 0 3px #ffd75a');
+  if(innerWidth>=700){S('width','max-content');S('right','auto');const w=el.offsetWidth;S('left',Math.round(Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2)))+'px')}}   // wide screens: as wide as its buttons, centred on the action row (full width it was an empty bar)
 {const pc=placeChz;placeChz=function(){pc.apply(this,arguments);try{f3DockChz()}catch(e){}}}
 function f3After(){try{f3Draw();f3Warn();f3Sold();f3Shadow()}catch(e){console.error(e)}}
 
@@ -8940,10 +8957,14 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   for(const k in S)g.style.setProperty(k,S[k]);const mini=ch<58;g.classList.toggle('ptmini',mini);if(mini){g.style.setProperty('--pms',(Math.max(9,Math.min(cw*.22,ch*.45))/1.18).toFixed(1)+'px');g.style.setProperty('--tvs','20px');g.style.setProperty('--tvf','14px')}
+  const micro=ch<34;g.classList.toggle('ptmicro',micro);if(micro){const v=Math.max(14,Math.round(Math.min(ch,cw)*.8));g.style.setProperty('--tvs',v+'px');g.style.setProperty('--tvf','12px');g.style.setProperty('--cam',v+'px')}   // a sheet squeezed the board: a small map of values and owners, nothing piled on top
   // a crowded tile draws its pawns smaller rather than spilling out of the box
   // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
-  const LV=['pt-t1','pt-t2','pt-t3','pt-t4'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
+  ptCrowd(g)}
+// a crowded tile draws its pawns smaller, one size at a time, until they fit (also after a bare renderGrid, e.g. the claim flash)
+function ptCrowd(g){g=g||$('#grid');if(!g)return;const LV=['pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6','pt-t7'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();if([...e.children].some(c=>{const q=c.getBoundingClientRect();return q.width&&q.top<r.top-1}))return true;return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
   for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
+(function(){if(typeof renderGrid!=='function')return;const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);try{ptCrowd()}catch(e){}return r}})();
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();
 // ---------- info card: hold a tile (touch) or right-click it (mouse) ----------
 function ptPawn(c,big){return `<i class="mp${big?' lg':''}" data-c="${c}"></i>`}
