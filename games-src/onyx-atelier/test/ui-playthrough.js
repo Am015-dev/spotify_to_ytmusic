@@ -8,7 +8,7 @@ const URL = process.env.URL || 'file:///home/user/spotify_to_ytmusic/games-src/o
 (async () => {
   let b, ctx;
   if (BR === 'webkit') { b = await pw.webkit.launch(); ctx = await b.newContext(process.env.VP ? { viewport: { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { ...pw.devices['iPhone 15'] }); }
-  else { b = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); }
+  else { b = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); const v = (process.env.VP || '1440x900').split('x'); ctx = await b.newContext({ viewport: { width: +v[0], height: +v[1] } }); }
   const p = await ctx.newPage(); const errs = []; const defects = new Set();
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   await p.goto(URL); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('oa_seen', '1'); window.AIDELAY = 0; });

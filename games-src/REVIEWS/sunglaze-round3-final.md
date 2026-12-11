@@ -1,0 +1,6 @@
+# Sunglaze round 3 final (real-tap playthroughs, 11 Dec 2026)
+- Fixed: Begin button was cream like the secondary buttons (CSS specificity), now the one terracotta primary; wall hint "+N" labels 12px -> 13px; duplicate floating Lessons pill no longer sits over the start card frame; the "first to take" note no longer runs under the board on landscape phones (wraps inside the table); result card on short landscape phones is two columns so Play again / See boards stay on screen; start card slimmer on short screens.
+- Evidence: full games with real taps on WebKit iPhone 15 portrait and landscape and Chromium 1912x936 and 1280x720, resized mid-game both ways (393x852 <-> 852x393 / 667x375, 1912x936 <-> 1280x720); every turn audited for text under 13px, clipped or off-screen text, covered targets, JS errors (none); menu, picks, placements, resize and end-card screenshots read by eye; player chips, rival board popup and bag counter tap with effect.
+- Remaining: --quick shows 17/20 scenarios (3 snapshot baselines missing on this machine, same as round 2, not a game failure); on a landscape phone the start card needs a scroll to reach Computer/Story/Journey; the row-5 wooden tray art is a little wider than the other rows.
+- Not done by design: no deploy, no --approve-visual, no owner message.
+- Files: azul/game/src/skin.css, extra.css, ui9.js.

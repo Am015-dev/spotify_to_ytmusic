@@ -451,7 +451,7 @@ var WHT = (function () {
       if (s1 > s0 * 1.08) rot = true;
     }
     if (narrow()) {   // phone: decided from the screen alone (width, usable height, the fixed dock), never from a measured box: same in WebKit and Chromium, same on every step
-      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 210 : 252) - 60;
+      var ew = innerWidth - 32, eh = usableH() - 49 - (short() ? 180 : 252) - (R.seats && R.seats.classList.contains('wht-inbar') ? 0 : 60);   // 180/252 = --dockR in table.css; 60 = the seat row unless it rides in the top bar
       var e0 = Math.min(ew / (vb[2] + fw), eh / (vb[3] + fh)), e1 = Math.min(ew / (vb[3] + fw), eh / (vb[2] + fh));
       rot = vb[2] > vb[3] * 1.05 && e1 > e0 * 1.08;
     }
@@ -929,6 +929,10 @@ var WHT = (function () {
     drawBoard(G, P, H, true, R.boardwrap, { top: R.ptop, bot: R.pbot }, view !== 'rival');
     drawActs(G, P, H, mine, R.acts); drawDisp(G, P, mine); drawBreak(G); drawScn(G);
     var rivalMap = drawRival(G, P); drawSeats(G);
+    // phone, 2 players: the two seat boards sit in the empty left of the top bar, so the zoo map gets their row
+    var sp = ph && G.n === 2 && document.querySelector('.gx-bar .gx-sp'), spr = sp && sp.getBoundingClientRect(), bar = sp && sp.parentNode.getBoundingClientRect(), inBar = !!(spr && spr.width >= 150 && bar.height >= 44);
+    R.seats.classList.toggle('wht-inbar', inBar); root.style.overflow = inBar ? 'visible' : '';   // the seats sit above the table box: it must not clip them (body still clips the screen edge)
+    R.seats.style.cssText = inBar ? 'left:' + Math.round(spr.left) + 'px;top:' + Math.round(bar.bottom - 46) + 'px;width:' + Math.round(spr.width) + 'px' : '';
     R.tray.hidden = !R.tray.childNodes.length;
     var handNeeded = !!(Object.keys(P.hand).length || (t && t.k === 'keep') || P.selCard || (t && /^(drop|handLimit)$/.test(t.k) && mine));
     var stepNow = stepOf(G);
@@ -969,7 +973,12 @@ var WHT = (function () {
     patchCSS(); skeleton(); headerIcons();
     var om = document.querySelector('.gx-main #wh-map'); if (om) om.id = 'wh-map0';
     WHP.hooks.render.push(function (G, P) { render(G, P); });
-    var rz = null; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (WHP.game()) WHP.render(); }, 140); });
+    // PC: an open window stands beside the table, never over its action cards and coins (the ResizeObserver below re-lays the map)
+    function side() { var d = document.querySelector('.gx-drawer.on'); if (!root) return; var r = d && d.getBoundingClientRect(), w = r && !narrow() && innerHeight >= 520 && innerWidth - r.width >= 700 ? Math.round(r.width) + 16 : 0, lft = w && r.left < innerWidth / 2;
+      root.style.paddingRight = w && !lft ? w + 'px' : ''; root.style.paddingLeft = lft ? w + 'px' : ''; root.style.gridTemplateColumns = w ? '0 minmax(0, 1fr) 190px' : ''; if (R.left) R.left.style.display = w ? 'none' : ''; }   // a window is modal: the seats wait (not visibility:hidden: the big map shares its pattern ids with the seat boards), the map and your cards keep the room
+    var scr = document.querySelector('.gx-scrim'); if (scr && window.MutationObserver) new MutationObserver(side).observe(scr, { attributes: true, attributeFilter: ['class'] });
+    var rz = null, relay = function () { side(); clearTimeout(rz); rz = setTimeout(function () { if (WHP.game()) WHP.render(); }, 140); };
+    addEventListener('resize', relay); addEventListener('orientationchange', relay);   // iOS: a turn can report the new size before (or without) a resize
     // the map box is sized from the room the table leaves: re-measure whenever that room changes (first layout, fonts, dock height)
     var lastSz = '';
     if (window.ResizeObserver) new ResizeObserver(function () { var r = R.center.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height); if (k === lastSz || !r.width) return; lastSz = k; requestAnimationFrame(function () { if (WHP.game() && !replaying) WHP.render(); }); }).observe(R.center);   // next frame: a render inside the observer looped it (Safari reports that as an error)
