@@ -322,3 +322,10 @@ body.fast .card, body.fast .bar i { transition: none; }
 .st .sti { flex: none; }
 .pile { position: relative; background: linear-gradient(160deg, #4a3320, #24180f); border: 1.5px solid #8a6a3c; box-shadow: 2px 2px 0 #1b130d, 3px 3px 0 #6b5233, 5px 5px 0 #1b130d, 6px 6px 0 #5a4228; }
 .pile b { font-family: var(--fh); }
+/* look: energy tokens, a held hand, bigger cards on a big table */
+.gem { position: relative; }
+.gem .pip { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #3a2a1c; border: 1.5px solid #8a6a3c; box-shadow: inset 0 1px 2px #000; }
+.gem .pip.on { background: radial-gradient(circle at 35% 30%, #fff3b0, #f0a21e 60%, #8a4a08); border-color: #ffe2a0; box-shadow: 0 0 6px rgba(255, 190, 60, .8); }
+#hand .card { transition: transform .15s, top .15s; }
+@media (min-width: 1000px) { .cards, .grid, #et-slot { --cw: 150px; --ch: 214px; --fs: 15px; } .cards .card .nm, .grid .card .nm { font-size: 15px; } }
+@media (min-width: 1600px) and (min-height: 900px) { .cards, .grid, #et-slot { --cw: 190px; --ch: 272px; --fs: 17px; } .cards .card .nm, .grid .card .nm { font-size: 17px; } .cards .card .cost, .grid .card .cost { width: 34px; height: 34px; font-size: 20px; } }

@@ -339,7 +339,7 @@ var ED = (function () {
     if (!stv(P, 'guard')) P.blk = 0;
     if (stv(P, 'venom')) { hitPlayerRaw(R, stv(P, 'venom')); P.st.venom--; if (!P.st.venom) delete P.st.venom; if (R.screen !== 'combat') return; }
     if (stv(P, 'regen')) healP(R, stv(P, 'regen'));
-    C.energy = 3 + relicPassive(R, 'energy') + stv(P, 'surge');
+    C.energy = 3 + relicPassive(R, 'energy') + stv(P, 'surge'); C.energyMax = C.energy;
     if (stv(P, 'fury')) addSt(R, 'p', P, 'might', stv(P, 'fury'));
     if (stv(P, 'miasma')) C.en.forEach(function (e, j) { if (e.hp > 0) addSt(R, 'e' + j, e, 'venom', stv(P, 'miasma') + stv(P, 'venomup')); });
     if (stv(P, 'kindle')) C.en.forEach(function (e, j) { if (e.hp > 0) addSt(R, 'e' + j, e, 'burn', stv(P, 'kindle') + stv(P, 'pyre')); });

@@ -335,7 +335,7 @@
     $('#main').innerHTML = '<div id="stage" data-board>' +
       '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
       '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
-      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
+      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy" aria-label="Energy ' + C.energy + '">' + C.energy + pipsHTML(C) + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
       (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
       '<div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
@@ -356,6 +356,8 @@
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
+  // Energy tokens ringed round the gem: full ones are what you can still spend this turn
+  function pipsHTML(C) { var mx = Math.max(C.energyMax || 3, C.energy), h = ''; for (var i = 0; i < mx; i++) { var a = (-90 + (i - (mx - 1) / 2) * 34) * Math.PI / 180; h += '<i class="pip' + (i < C.energy ? ' on' : '') + '" style="left:calc(50% + ' + (Math.cos(a) * 50).toFixed(1) + '% - 6px);top:calc(50% + ' + (Math.sin(a) * 50).toFixed(1) + '% - 6px)"></i>'; } return h; }
   function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
@@ -376,7 +378,8 @@
     var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
     var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
-    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
+    var fanRoom = portrait ? 8 : Math.round(Math.pow((per - 1) / 2, 2) * 3 + cw / 2 * Math.sin(2 * Math.PI / 180)) + 6;   // the arc dips the outer cards
+    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + fanRoom + 'px';
     var anyPlay = false, pend = C.pend;
     hand.innerHTML = C.hand.map(function (c, i) {
       if (pend) { var okc = ED.canChoose(R, i); return cardHTML(c, okc ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }
@@ -386,8 +389,10 @@
     $$('.card', hand).forEach(function (e, i) {
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
       var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
-      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) - (sel ? 8 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
-      e.style.transform = '';
+      // a held hand: cards fan along an arc (PC one arc, phone a gentle arc per row); the picked card stands straight and lifts
+      var off = col - (inRow - 1) / 2, arc = portrait ? 2.5 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel ? 0 : Math.round(off * off * (portrait ? 2 : 3));
+      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) + dy - (sel ? 12 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
+      e.style.transform = rot ? 'rotate(' + rot.toFixed(1) + 'deg)' : ''; e.style.transformOrigin = '50% 100%';
       bindCard(e, i);
     });
     void rows;
