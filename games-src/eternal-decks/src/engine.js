@@ -18,7 +18,7 @@ var ED = (function () {
   X.clone = clone;
 
   // ---------- meta profile
-  X.newMeta = function () { return { v: 1, embers: 0, level: 0, runs: 0, wins: 0, actsOpen: 1, vault: { K: [], R: [], M: [], T: [] }, asc: { K: 0, R: 0, M: 0, T: 0 }, ach: {}, stats: { kills: 0, elites: 0, bosses: 0, cards: 0, bestFloor: 0, turns: 0, gold: 0 }, tut: 0, seen: {} }; };
+  X.newMeta = function () { return { v: 1, embers: 0, level: 0, runs: 0, wins: 0, actsOpen: 3, vault: { K: [], R: [], M: [], T: [] }, asc: { K: 0, R: 0, M: 0, T: 0 }, ach: {}, stats: { kills: 0, elites: 0, bosses: 0, cards: 0, bestFloor: 0, turns: 0, gold: 0 }, tut: 0, seen: {} }; };
   X.levelOf = function (embers) { var l = 0; while (D.LEVEL_EMBERS(l + 1) <= embers) l++; return l; };
   X.feats = function (M) { var o = {}; D.UNLOCKS.forEach(function (u) { if (M.level >= u.lvl) o[u.f] = 1; }); o.hero_K = 1; return o; };
   X.heroes = function (M) { var f = X.feats(M); return ['K', 'R', 'M', 'T'].filter(function (h) { return f['hero_' + h]; }); };
@@ -93,7 +93,7 @@ var ED = (function () {
   X.newRun = function (M, hero, asc, seed, opt) {
     opt = opt || {};
     var H = D.HEROES[hero];
-    var R = { v: 1, rs: (seed >>> 0) || 1, seed: seed, hero: hero, asc: asc || 0, acts: opt.acts || Math.min(3, M.actsOpen || 1), act: 1, floor: 0,
+    var R = { v: 1, rs: (seed >>> 0) || 1, seed: seed, hero: hero, asc: asc || 0, acts: opt.acts || 3, act: 1, floor: 0,
       maxhp: H.hp, hp: H.hp, gold: 99, deck: [], relics: [], potions: [null, null, null], potionP: 40, uid: 0, ev: [], screen: 'map', map: null, pos: null, feats: X.feats(M), tut: !!opt.tut,
       stats: { kills: 0, elites: 0, bosses: 0, dmg: 0, taken: 0, floors: 0, turns: 0, cards: 0, maxHit: 0, maxCombo: 0, maxVen: 0, maxBurn: 0, noharm: 0 } };
     if (R.asc >= 6) { R.maxhp = Math.round(R.maxhp * 0.9); R.hp = R.maxhp; }
@@ -436,16 +436,17 @@ var ED = (function () {
   };
   X.dropPotion = function (R, slot) { if (!R.potions[slot]) return false; R.potions[slot] = null; return true; };
 
-  function tickDown(R, who, o) { ['dazed', 'exposed', 'frail'].forEach(function (s) { if (o.st[s]) { o.st[s]--; if (!o.st[s]) delete o.st[s]; } }); }
+  // dazed/frail fade at the end of their owner's turn; Exposed on you fades after the foes have hit you (RULES-SPEC C1)
+  function tickDown(R, who, o, list) { (list || (who === 'p' ? ['dazed', 'frail'] : ['dazed', 'exposed', 'frail'])).forEach(function (s) { if (o.st[s]) { o.st[s]--; if (!o.st[s]) delete o.st[s]; } }); }
 
   X.endTurn = function (R) {
     if (R.screen !== 'combat' || R.c.over || R.c.pend) return false;
     var C = R.c, P = C.pl;
     // hand effects, discard
-    var keep = [];
+    var keep = [], doubts = 0;
     C.hand.forEach(function (c) {
       var ops = parse(opsOf(c));
-      ops.forEach(function (o) { if (o[0] === 'scald') hitPlayerRaw(R, +o[1]); if (o[0] === 'doubt') addSt(R, 'p', P, 'dazed', 1); });
+      ops.forEach(function (o) { if (o[0] === 'scald') hitPlayerRaw(R, +o[1]); if (o[0] === 'doubt') doubts++; });
       if (ops.some(function (o) { return o[0] === 'ret'; })) keep.push(c);
       else if (ops.some(function (o) { return o[0] === 'ether'; })) C.exh.push(c);
       else C.disc.push(c);
@@ -456,8 +457,10 @@ var ED = (function () {
     relicHook(R, 'endturn');
     if (stv(P, 'burn')) { hitPlayerRaw(R, stv(P, 'burn')); P.st.burn = Math.floor(P.st.burn * 2 / 3); if (!P.st.burn) delete P.st.burn; }
     tickDown(R, 'p', P);
+    if (doubts) addSt(R, 'p', P, 'dazed', doubts);   // Doubt: Dazed for your next turn
     if (R.screen !== 'combat') return true;
-    // enemies act
+    // enemies act; Exposed you had before they act fades by 1 after it (a fresh one from this phase stays for their next turn)
+    var expPre = stv(P, 'exposed');
     R.ev.push({ k: 'enemyphase' });
     for (var j = 0; j < C.en.length; j++) {
       var e = C.en[j]; if (e.hp <= 0) continue;
@@ -487,6 +490,7 @@ var ED = (function () {
       e.intent = e.mi;
     }
     if (R.screen !== 'combat' || C.over) return true;
+    if (expPre) { P.st.exposed = (P.st.exposed || 0) - 1; if (P.st.exposed <= 0) delete P.st.exposed; }
     playerTurn(R);
     return true;
   };

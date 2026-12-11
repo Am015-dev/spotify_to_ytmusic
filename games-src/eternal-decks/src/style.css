@@ -34,7 +34,7 @@ button { font-family: var(--fb); color: var(--ink); cursor: pointer; }
 .sts { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 4px; min-height: 22px; }
 .st { display: flex; align-items: center; gap: 2px; padding: 1px 5px 1px 3px; border-radius: 10px; font-size: 13px; font-weight: 700; background: rgba(0,0,0,.55); border: 1px solid #555; }
 .st.b { border-color: #6fbf5a; color: #c9f0bb; } .st.d { border-color: #c0573f; color: #ffc6b8; }
-.st svg { width: 14px; height: 14px; }
+.st svg { width: 18px; height: 18px; }
 .intent { display: flex; align-items: center; gap: 3px; height: 28px; padding: 0 8px; margin-bottom: 4px; border-radius: 14px; background: rgba(0,0,0,.7); border: 1.5px solid #8a6a3c; font-weight: 800; font-size: 15px; }
 .intent svg { width: 20px; height: 20px; }
 .intent.atk { border-color: #e0604f; color: #ffd0c8; }
@@ -313,7 +313,12 @@ body.fast .card, body.fast .bar i { transition: none; }
 #field > #belt { flex-direction: column; left: 2px; top: 4px; } #field > #belt .pot:not(.full) { display: none; }   /* phone fight: potions stack on the left edge, the hero portrait stays tappable */
 @media (max-width: 699px) {   /* phone, 2+ foes: statuses become icon+number tokens (tap one to read it), long names wrap instead of colliding */
   #foes.multi .sn, .foe.many .sn { display: none; }
-  #foes.multi .st { padding: 1px 3px; gap: 1px; } #foes.multi .sts { gap: 1px; } #foes.multi .foe { padding: 2px 1px; } #foes.multi .st svg { width: 11px; height: 11px; } #foes.multi .intent { padding: 0 4px; gap: 1px; max-width: 100%; } #foes.multi .intent svg { width: 16px; height: 16px; }
+  #foes.multi .st { padding: 1px 3px; gap: 1px; } #foes.multi .sts { gap: 1px; } #foes.multi .foe { padding: 2px 1px; } #foes.multi .st svg { width: 15px; height: 15px; } #foes.multi .intent { padding: 0 4px; gap: 1px; max-width: 100%; } #foes.multi .intent svg { width: 16px; height: 16px; }
   #foes.multi .foe .nm { overflow-wrap: anywhere; line-height: 1.1; }
 }
 @media (max-width: 359px) { .gem { width: 50px; height: 50px; } .pile { width: 48px; } .endb { width: 54px; } .drow #prompt { font-size: 13px; padding: 2px 4px; } }
+/* table objects (RULES-SPEC E): Block is a shield token, statuses are glyph tokens, piles are card stacks */
+.blk { border-radius: 6px 6px 50% 50% / 6px 6px 62% 62%; min-width: 30px; height: 34px; padding: 0 5px 4px; display: grid; place-items: center; }
+.st .sti { flex: none; }
+.pile { position: relative; background: linear-gradient(160deg, #4a3320, #24180f); border: 1.5px solid #8a6a3c; box-shadow: 2px 2px 0 #1b130d, 3px 3px 0 #6b5233, 5px 5px 0 #1b130d, 6px 6px 0 #5a4228; }
+.pile b { font-family: var(--fh); }
