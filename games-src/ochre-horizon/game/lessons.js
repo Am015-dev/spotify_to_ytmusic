@@ -42,7 +42,7 @@
   });
   var go = function () {
     if (!(window.UI && UI.ready !== false && window.OH && typeof scStart === 'function' && typeof startGame === 'function')) { setTimeout(go, 150); return; }
-    GXST.init({ game: 'ochre', qParent: '#bw', scenarios: lessons, keepClear: ['#res', '#bPass', '#bCards', '#bProj', '.hex.tgt'],
+    GXST.init({ game: 'ochre', qParent: '#bw', recheck: true, scenarios: lessons, keepClear: ['#res', '#bPass', '#bCards', '#bProj', '.hex.tgt'],
       settled: function () { return !UI.busy; } });
     // Learn to play and the ? button open the lessons (the first visit starts lesson 1)
     var old = window.learnStart;

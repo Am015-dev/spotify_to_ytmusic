@@ -50,9 +50,10 @@ function helperEnd(noNext) {
   clearTimeout(HCUR.tm); if (HCUR.el) HCUR.el.remove(); HCUR = null;
   if (!noNext) helperNext();
 }
+var FLN = 0;   // live floating numbers: each new one starts 20 px higher so two never overprint
 function floatAt(x, y, txt, col) {
-  var d = document.createElement('div'); d.className = 'float'; d.textContent = txt; d.style.left = (x - 30) + 'px'; d.style.top = (y - 14) + 'px'; if (col) d.style.color = col;
-  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1300);
+  var d = document.createElement('div'); d.className = 'float'; d.textContent = txt; d.style.left = (x - 30) + 'px'; d.style.top = (y - 14 - 20 * FLN) + 'px'; if (col) d.style.color = col;
+  FLN++; document.body.appendChild(d); setTimeout(function () { d.remove(); FLN--; }, 1300);
 }
 function elCenter(id) { var e = $(id); if (!e) return [innerWidth / 2, innerHeight / 2]; var r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
 // play out the engine's new events (tiles pop, gauges pulse, numbers float)
