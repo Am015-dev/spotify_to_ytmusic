@@ -615,7 +615,7 @@ T2.seeBattle = function () {   // a battle wholly off the board view glides into
   if (m && T2.fx()) { m.style.transition = 'transform .7s ease'; setTimeout(function () { m.style.transition = ''; }, 750); }
   MV.tx += dx; MV.ty += dy; MV.clamp(); MV.apply(); setTimeout(function () { if (T2.active()) { var el = document.getElementById('t2bt'); if (el && el.className) T2.place(el, to); try { MV.labels(); } catch (e) { } } }, 760);
 };
-T2.fateOk = function () { try { return !!(T2.fate && window.ARC && ARC.due(G) && !ARC.showing && T2.myTurn() && !G.pend && !SIMPLE.pending && (G.phase === 'act' || G.phase === 'company')); } catch (e) { return false; } };
+T2.fateOk = function () { try { return !!(T2.fate && window.ARC && ARC.due(G) && !ARC.showing && T2.myTurn() && !G.pend && !SIMPLE.pending && !SIMPLE.round && !SIMPLE.qb && !document.querySelector('#sscene.on') && (G.phase === 'act' || G.phase === 'company')); } catch (e) { return false; } };
 T2.okBest = function (k) {
   if (k === 'fate') return T2.fateOk();   // the pulse must sit on something that is a target right now
   var tg = T2.tg; if (!k) return false; if (k === 'cup') return !!tg.cup; if (k === 'hd') return !!(T2.huntNow() && T2.huntN() < T2.huntRange()[1]); if (k === 'wb2') return !!(T2.huntNow() && T2.huntN() > T2.huntRange()[0]); if (k === 'bdice') return !!tg.bdice; if (k === 'wbox') return !!tg.wbox;

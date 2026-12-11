@@ -54,6 +54,7 @@ DIR.landX = function () {   // the outermost region edges in map units: the over
 };
 DIR.clampHome = function (cam) {
   var V = DIR.view(), b = document.getElementById('board'); if (!cam || !V || !b) return cam; var bl = b.getBoundingClientRect().left, L = DIR.landX();
+  if (!(window.TB && TB.on && TB.on())) { var bt = b.getBoundingClientRect().top, mh = MAPH * cam.k; if (mh > V.h) cam.ty = Math.min(V.t - bt, Math.max(V.b - bt - mh, cam.ty)); }   // flat board: no band of bare table above or below the map
   var m = window.TB && TB.on && TB.on() && !(TB.flat && TB.flat()) ? V.w * .1 : 0;   // a tilted table narrows toward the top: keep a margin so no wedge of bare table shows
   if ((L[1] - L[0]) * cam.k + m < V.w) { cam.tx = V.cx - bl - (L[0] + L[1]) / 2 * cam.k; return cam; }   // the whole land fits: centre it
   var hi = V.l - bl - L[0] * cam.k, lo = V.r + m - bl - L[1] * cam.k; cam.tx = Math.max(lo, Math.min(hi, cam.tx)); return cam;   // west of the land is painted sea (fine); east of it the map ends at once
@@ -109,7 +110,10 @@ DIR.nudge = function () {   // your tap lit a place at the edge or off the view:
   } else { var el = document.getElementById(rid === 'company' ? 'company' : 'rg-' + rid), o = el && el.getBoundingClientRect(); if (!o || !o.width) return; p = { x: o.left + o.width / 2, y: o.top + o.height / 2, s: Math.sqrt(o.width * o.height) }; } if (p.x >= V.l + V.w * .15 && p.x <= V.r - V.w * .15 && p.y >= V.t + V.h * .15 && p.y <= V.b - V.h * .15) return;
   var mx = V.w * .15 + p.s / 2, my = V.h * .15 + p.s / 2, cl = function (v, lo, hi) { return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)); };
   var dx = cl(p.x, V.l + mx, V.r - mx) - p.x, dy = cl(p.y, V.t + my, V.b - my) - p.y; if (Math.abs(dx) + Math.abs(dy) < 4) return;
-  DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: MV.tx + dx, ty: MV.ty + dy }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
+  var bq2 = bd.getBoundingClientRect(), tx1 = MV.tx + dx, ty1 = MV.ty + dy, mw = MAPW * MV.k, mh = MAPH * MV.k;   // never slide past the map's edge (no band of bare table)
+  if (mw > V.w) tx1 = Math.min(V.l - bq2.left, Math.max(V.r - bq2.left - mw, tx1)); if (mh > V.h) ty1 = Math.min(V.t - bq2.top, Math.max(V.b - bq2.top - mh, ty1));
+  if (Math.abs(tx1 - MV.tx) + Math.abs(ty1 - MV.ty) < 4) return;
+  DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: tx1, ty: ty1 }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
 };
 DIR.closeDecide = function () { if (DIR.dec) { var a = DIR.dec.at, p = a && DIR.ctr(a.rid); DIR.dec.at1 = p ? { x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; DIR.dec.t1 = DIR.vt(); DIR.dec.k1 = MV.k; DIR.dec.tx1 = Math.round(MV.tx); DIR.dec.ty1 = Math.round(MV.ty); DIR.dec.user = !!DIR.userPanned; DIR.dec = null; } DIR.userPanned = false; };
 // ---------------------------------------------------------------- reading a move before it happens (the engine on a copy: same dice, same result)
@@ -214,6 +218,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
       DIR.push({ kind: 'wide', side: sideToAct(G) === T2.me() ? other(T2.me()) : sideToAct(G), cap: cap, rids: rr.slice(0, 6), moves: mv, replay: false, wide: true, dur: 700, hold: 800, to: rr[rr.length - 1] }); return;
     }
     DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
+    if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) { later(step, 20); }   // the rival is done but the table still holds: let the turn come to you (an empty tray with 'Pick up a die' was a stall)
     if (DIR.on() && !DIR.dec) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
     DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.openDecide();
   }, DIR.ms(140));

@@ -5,10 +5,7 @@ const fs = require('fs'), path = require('path');
 const A = {}; process.argv.slice(2).forEach(a => { const [k, v] = a.split('='); A[k] = v == null ? true : v; });
 const FILE = path.join(__dirname, 'campaign.json');
 const BOTS = ['competent', 'lit', 'random'];
-function target(c, idx) {
-  if (idx < 3) return { random: 0.15, lit: 0.6, lo: 0.5, hi: 0.95 };
-  return c.act === 1 ? { random: 0.10, lit: 0.40, lo: 0.55, hi: 0.85 } : c.act === 2 ? { random: 0.03, lit: 0.20, lo: 0.40, hi: 0.70 } : { random: 0.0, lit: 0.05, lo: 0.25, hi: 0.50 };
-}
+function target(c, idx) { return { random: 0.05, lit: 0.15, lo: 0.40, hi: 0.70 }; }   // retune 11 Dec: random <= 5%, lit < 15%, competent 40-70% (aim 50-60)
 function rateAt(hold, rs, L) { return rs.filter(r => hold ? !(r.lt != null && r.lt <= L) && (r.lt != null || r.wt != null || true) : (r.wt != null && r.wt <= L)).length / rs.length; }
 function pickL(c, idx, res, X) {
   const hold = X.isHold(c.goal) && !(c.arc && c.arc.paths), t = target(c, idx), lim = c.setup.lim, cap = res.cap;   // three-path chapters are won only when a path completes
@@ -16,7 +13,7 @@ function pickL(c, idx, res, X) {
   for (let L = Math.max(2, lim - cap); L <= lim + cap; L++) {
     const r = {}; BOTS.forEach(b => { r[b] = rateAt(hold, res[b], L); });
     const pen = Math.max(0, r.random - t.random) * 3 + Math.max(0, r.lit - t.lit) * 2 + Math.max(0, t.lo - r.competent) + Math.max(0, r.competent - t.hi);
-    const mid = Math.abs(r.competent - (t.lo + t.hi) / 2) * 0.1 + Math.abs(L - lim) * 0.005;
+    const mid = Math.abs(r.competent - 0.55) * 0.3 + Math.abs(L - lim) * 0.005;
     if (!best || pen + mid < best.s) best = { L, s: pen + mid, pen, r };
   }
   return best;

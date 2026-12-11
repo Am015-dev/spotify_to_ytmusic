@@ -17,7 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
   try { for (let g = 0; g < 2500; g++) {
     if (Date.now() - lastShot > +(process.env.SHOTMS || 8000)) { lastShot = Date.now(); await shot(p, { path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
-    const st = await p.evaluate(() => {
+    const look = () => p.evaluate(() => {
       if (!window.G) return { none: 1 };
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
       const ctr = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; };
@@ -28,12 +28,13 @@ fs.mkdirSync(OUT, { recursive: true });
       if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn, why: [DIR.cur ? 'shot:' + DIR.cur.cap : '', 'q' + DIR.q.length, DIR.homing ? 'homing' : '', DIR.settling ? 'settling' : '', 'pend:' + SIMPLE.pending, 'act:' + sideToAct(G), document.body.classList.contains('scr-on') ? 'covered' : '', T2.fitted ? '' : 'unfitted'].filter(Boolean).join(' ') };
       const pulse = [...document.querySelectorAll('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse, #t2L path.pulse')].filter(e => e.tagName === 'path' || vis(e));
       const board = document.getElementById('board').getBoundingClientRect();
-      const e = pulse[0]; if (!e) return { idle: 1, turn: G.turn, say: (document.querySelector('.t2say') || {}).textContent };
+      const e = pulse[0]; if (!e) return { idle: 1, turn: G.turn, say: (document.querySelector('.t2say') || {}).textContent, why: [document.body.className, 'tray:' + (document.getElementById('t2tray') || {}).innerHTML.length, 'dice:' + document.querySelectorAll('#t2tray .t2d').length + '/' + document.querySelectorAll('#t2tray .t2d.can').length, 'used:' + JSON.stringify((G.used || {})[UI.side] || ''), 'dice:' + JSON.stringify((G.dice || {})[UI.side] || ''), 'phase:' + G.phase, 'pend:' + (G.pend ? G.pend.h : '') + '/' + SIMPLE.pending, 'bt:' + T2.bestTarget, 'sel:' + T2.sel, 'dir:' + (window.DIR ? [DIR.busy(), !!DIR.dec, DIR.homing, DIR.moving].join(',') : '')].join(' ') };
       let q = e.getBoundingClientRect(); if (e.tagName === 'path') { const rid = Object.keys(T2.tg.r).filter(r => T2.bestTarget === 'r:' + r)[0]; const gg = document.getElementById('rg-' + rid); if (gg) { q = gg.getBoundingClientRect(); try { const pt = gg.ownerSVGElement.createSVGPoint(); pt.x = REG[rid].x; pt.y = REG[rid].y; const sp = pt.matrixTransform(gg.getScreenCTM()); q = { left: sp.x - 1, top: sp.y - 1, width: 2, height: 2 }; } catch (e) { } } }   // tap the region's own anchor (inside the shape), not its box centre
       const x = Math.max(board.left + 6, Math.min(board.right - 6, q.left + q.width / 2)), y = Math.max(board.top + 6, Math.min(innerHeight - 6, q.top + q.height / 2));
       const top = document.elementFromPoint(x, y); const covered = top && !e.contains(top) && !(top.closest && (top.closest('#map') || top === e)) ? (top.id || top.className || top.tagName) : '';
       return { tap: { x: Math.round(x), y: Math.round(y) }, what: (e.id || String(e.className.baseVal != null ? e.className.baseVal : e.className)).slice(0, 30) + (T2.bestTarget ? ' ' + T2.bestTarget : ''), covered: String(covered).slice(0, 40), turn: G.turn };
     });
+    let st = await look();
     if (st.none) { await p.waitForTimeout(200); continue; }
     if (st.win) { res.result = st.win; break; }
     if (st.turn) res.turns = st.turn; if (st.turn > ROUNDS) { res.result = 'played ' + ROUNDS + ' rounds'; break; }
@@ -42,6 +43,7 @@ fs.mkdirSync(OUT, { recursive: true });
     idleSince = Date.now();
     const before = await sig();
     await p.waitForTimeout(700);   // a person looks before tapping
+    { const st2 = await look(); if (st2.tap && st2.what === st.what) st = st2; }   // the camera may have slid while the person looked: tap where the thing is now
     if (st.book) { res.book = (res.book || 0) + 1; (res.bookAfter = res.bookAfter || []).push(res.lastTap || ''); }   // a window a person would close; note what opened it
     else res.lastTap = st.what + ' @' + st.tap.x + ',' + st.tap.y;
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
