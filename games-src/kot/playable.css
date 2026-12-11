@@ -135,3 +135,31 @@ html.pp-hints header.gx-bar #bulbbtn{box-shadow:0 0 0 3px #ffd23f,0 0 16px 4px r
 #ppcoach ul.ppaim{margin:6px 0 2px;padding:0;list-style:none;display:grid;gap:3px}
 #ppcoach ul.ppaim li{position:relative;padding-left:18px;font:700 14px/1.3 Nunito,sans-serif;color:#1a1320}
 #ppcoach ul.ppaim li::before{content:'';position:absolute;left:3px;top:.42em;width:8px;height:8px;border-radius:50%;background:#e8762b;box-shadow:0 0 0 2px #1a1320}
+
+/* R3: top bar keeps 4 icons (hint, log, rules, menu); Monsters, Cards, panel pin and Lessons live in the Menu. Lessons pill only on the title card. */
+header.gx-bar [data-gx="dr-mons"],header.gx-bar [data-gx="dr-market"],header.gx-bar [data-gx="dock"],header.gx-bar .gxst-q{display:none!important}
+html .gxst-q.gxst-qfix{display:none!important}
+html.ph .ccs-pcrow,html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mine"],html.ph #menuwrap .mrow:not([data-bfm])[data-gx="dr-mons"]{display:none!important}
+/* R3: 16px floor on wide screens (UI-BAR 1) */
+@media (min-width:1024px){
+  #tags .tag em,#tags .tag i,#tags .tag b,#tags .tag span,#hud,#hud b,.ptile.bcard b,.ptile.bcard small,#pppop li,#pppop p,#pppop .chip,
+  #choice .btn,#choice p,#choice li,#choice small,.dlg .btn,.dlg p,.dlg li,.obtoast,.chip.cD,.cl,#bpcln,.gx-dock .small,.pchip,.pchip *{font-size:max(16px,1em)!important}
+  #tags .tag{padding:2px 8px}
+}
+@media (min-width:1024px){#pppop li,#pppop p{font-size:17px!important}}
+@media (min-width:1024px){#obtoast,#obcard .chip,#obcard .ex,#obcard p,#obcard small{font-size:17px!important}}
+/* R3: while a question is open the tray's dice and the empty preview pill are hidden (they sat half off the screen, clipped) */
+.gx-dock.choosing #dicewrap:not(:has(.die[data-die].k)),#preview:empty{visibility:hidden!important}
+html:not(.ph) .gx-dock.choosing #dicewrap,html:not(.ph) .gx-dock.choosing #preview{visibility:hidden!important}
+@media (min-width:1024px){.gxst-card .gxst-t,.gxst-card .gxst-say,.gxst-card .gxst-st,.gxst-card .gxst-n,.gxst-card .gxst-hd b,.gxst-card p{font-size:17px!important}}
+/* R3: the SMASH! label padding is the same with the skin on or off (skin keeps size); 2D fallback: dice tray no wider than the board */
+#pacts .btn .bl{padding:0 8px}
+html:not(.ph) body:not(.three) #ob #dicewrap{width:auto}
+/* R3: 2D board on desktop: the map stops above the shop row, so the monster cards are never under the shop cards */
+@media (min-width:900px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 190px)}}
+@media (min-width:1024px){.gx-drawer .small,.gx-drawer .muted,.gx-drawer small,.gx-drawer p,.gx-drawer li,.gx-drawer .mc,.gx-drawer .st2{font-size:max(16px,1em)!important}}
+@media (min-width:1600px){html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - 270px)}}
+header.gx-bar #bulbbtn svg{width:22px;height:22px}
+@media (min-width:700px){header.gx-bar .gx-ibtn svg,header.gx-bar #bulbbtn svg{width:16px;height:16px}}
+@media (min-width:700px){html header.gx-bar .gx-ibtn svg.ico{width:16px!important;height:16px!important}}
+@media (min-width:1024px){html:not(.ph) body:not(.three) #ob #preview{font-size:17px!important}}
