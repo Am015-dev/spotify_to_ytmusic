@@ -56,8 +56,9 @@ function raceHud(now, W, H) {
   RACE.spd += (RACE.spdT - RACE.spd) * ((UI.fast || window.ANIM === false) ? 1 : 0.08);
   /* leaderboard, top-left */
   var rk = rankList(G), fs = W < 500 ? 13 : 15, showLb = hintsOn() && W >= 500;   /* phones: standings live in the Place chip (tap it), nothing over the track */
+  RACE.hit = RACE.hit || {}; RACE.hit.lb = null; RACE.hit.dash = null;
   if (showLb) { rh = fs + 7, bw = W < 500 ? 104 : 150, n = rk.length;
-  var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
+  var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; RACE.hit.lb = [lx, ly, bw, rh * n + 10]; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
   cx.font = '800 ' + fs + 'px sans-serif'; cx.textBaseline = 'middle';
   rk.forEach(function (ci, k) {
     var o = G.cars[ci], y = ly + 5 + rh * k + rh / 2; cx.fillStyle = COLS[o.col].hex; cx.fillRect(lx + 4, y - rh / 2 + 3, 5, rh - 6);
@@ -68,6 +69,7 @@ function raceHud(now, W, H) {
   /* dashboard, bottom-left: speedometer, gear lever, heat gauge */
   var R = dashR(W, H), bx = 8, by = H - R * 2 - 18, dw = R * 2 + R * 1.3 + R * 0.9 + 34;
   if (H > 240 && !dashOff(W, H)) {
+    RACE.hit.dash = [bx, by, dw, R * 2 + 12];
     cx.fillStyle = 'rgba(8,12,20,.8)'; rr(bx, by, dw, R * 2 + 12, 12); cx.fill();
     var ox = bx + 6 + R, oy = by + 6 + R, a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, max = 20, f = Math.min(1, RACE.spd / max);
     cx.lineWidth = R * 0.18; cx.lineCap = 'butt'; cx.strokeStyle = '#2a3140'; cx.beginPath(); cx.arc(ox, oy, R * 0.86, a0, a1); cx.stroke();
@@ -136,7 +138,8 @@ function tracker() {
     h += '<li class="dm">Gear <b>' + gr + '</b></li><li class="dm' + (me.eng <= 1 ? ' hot' : '') + '">Heat <b>' + me.eng + '</b></li>' + (nc ? '<li class="dm">Corner <b class="sgn">' + nc.limit + '</b> in ' + nc.d + '</li>' : '') + (mine && ph ? '<li class="on">' + ph[1] + '</li>' : '');
   } else PHASES.forEach(function (p) { h += '<li class="' + (mine && RACE.ph === p[0] ? 'on' : '') + '">' + p[1] + '</li>'; });
   h += '</ol>';
-  d.innerHTML = h; var sb = document.getElementById('scoreL'); if (sb) sb.onclick = scoreWhy;
+  d.innerHTML = h; d.onclick = function (e) { if (e.target.closest && e.target.closest('button,#scoreL')) return; var rb = document.querySelector('[data-gx=rulesd]'); if (rb) rb.click(); };   /* HUD strip is never dead: tap opens the rules */
+  var sb = document.getElementById('scoreL'); if (sb) sb.onclick = scoreWhy;
 }
 /* the computer's best plan for this hand, as a yardstick for the round rating */
 function rateStart(c) {
