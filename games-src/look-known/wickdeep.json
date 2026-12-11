@@ -1,20 +1,7 @@
 {
 "phone": {
 "look": [],
-"axe": [
-[
-"wd-card-phone.json",
-"color-contrast",
-".atk > .aw",
-"Attack"
-],
-[
-"wd-card-phone.json",
-"color-contrast",
-".move > .aw",
-"Move"
-]
-],
+"axe": [],
 "axe_pages": [
 "menu-phone.json",
 "wd-attack-phone.json",
