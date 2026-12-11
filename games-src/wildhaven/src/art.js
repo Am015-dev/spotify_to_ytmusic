@@ -19,7 +19,13 @@ var WHART = (function () {
     487: '🐍', 489: '🐊', 491: '🦎', 492: '🐍', 493: '🦎', 497: '🦩', 501: '🦚', 511: '🦩', 525: '🐹', 526: '🦙', 527: '🦜', 528: '🦘' };
   for (var pr = 451; pr <= 468; pr++) EMO[pr] = '🐒';
   Object.keys(EMO).forEach(function (n) { delete have['a-' + n]; });
-  function emoji(id) { var m = /^a?(\d+)$/.exec(String(id)); return m ? EMO[+m[1]] || null : null; }
+  /* sponsors that are places or things but showed a person or a fantasy hero (elf, wizard, thief...): a fitting emoji; people keep portraits */
+  var SEMO = { 201: '🔬', 204: '🏛️', 205: '🦍', 206: '💊', 208: '📚', 215: '🤝', 218: '🧬', 219: '🗺️', 221: '⛏️', 222: '📜', 223: '🏫',
+    224: '🪶', 225: '🧼', 226: '🌍', 227: '🌐', 228: '🐞', 243: '🕳️', 244: '🧊', 245: '🐠', 246: '🚡', 247: '🐒', 248: '🌴', 249: '🦉',
+    250: '🐢', 251: '🧊', 252: '🐾', 253: '🐴', 254: '🏫', 255: '🪢', 256: '💦', 257: '🚪', 258: '🐦', 259: '🦎', 260: '🚜', 261: '🚌', 262: '🧭',
+    263: '🐘', 264: '🌾' };
+  Object.keys(SEMO).forEach(function (n) { delete have['s-' + n]; });
+  function emoji(id) { id = String(id); var m = /^s(\d+)$/.exec(id); if (m) return SEMO[+m[1]] || null; m = /^a?(\d+)$/.exec(id); return m ? EMO[+m[1]] || null : null; }
   function url(stem) { return stem && have[stem] ? 'media/' + stem + '.webp' : null; }
   /* Every slot (window.WH_SLOTS, from slots.py) is a stable file name. A present file is checked once with new Image(); if it fails
      (onerror) the stem is dropped from `have` and every <img> of it is hidden, so the drawn fallback under it shows. Any <img> that

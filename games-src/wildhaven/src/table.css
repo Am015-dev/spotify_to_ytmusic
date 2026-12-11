@@ -599,3 +599,4 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 /* one button shape: every round token is a circle or a pill (no ovals); a scrolling choice row keeps room for the lit glow */
 #wht .wht-tok:not(.wht-choicecard) { border-radius: 999px; }
 #wht .wht-tray:has(.wht-choicecard) { padding: 8px 6px; }
+.wht-sponsor .wht-cpic.wht-emopic, .wh-sponsor .wh-cart.wh-emoart { background: linear-gradient(160deg, #e8c8dc, #c897b4); }
