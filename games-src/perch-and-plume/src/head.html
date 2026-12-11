@@ -127,6 +127,8 @@ body:has(#title:not([hidden])) #barstat{display:none}
 .bc.on-board .hband{height:4px}
 /* glowing legal targets */
 .glow{outline:3px solid #ffd76a;outline-offset:1px;box-shadow:0 0 14px 3px rgba(255,215,106,.85);animation:gl 1.2s ease-in-out 3}   /* the ONE suggested target (hints on): 3 pulses, then a still outline */
+#goalsbtn,#mapbtn{display:none!important}   /* top bar keeps 4: Hints, Log, Rules, Menu (Goals and Screen map live in Menu) */
+[data-a],.die,.slot,.bc,.a4{cursor:pointer;-webkit-tap-highlight-color:transparent}   /* iOS Safari sends no click to a plain div unless it looks clickable: glowing slots were dead taps on iPhone */
 .slot[data-legal]{outline:2px dashed rgba(255,215,106,.9);outline-offset:-3px}   /* where a chosen bird can go: a still dashed edge, no glow */
 @keyframes gl{50%{box-shadow:0 0 4px 1px rgba(255,215,106,.5)}}
 .sel{transform:translateY(-6px);outline:3px solid #fff;box-shadow:0 0 16px #fff}
@@ -667,5 +669,57 @@ body.tutlite .coachb .saytx .tres:empty{display:none}
 .hm-l{position:absolute;pointer-events:auto;appearance:none;border:2px solid #ffd76a;background:#1f3324;color:#fff8e6;border-radius:8px;font:700 13px/1 inherit;font-family:inherit;padding:0 6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .hm-l.on{background:#ffd76a;color:#1f3324}
 @media (min-width:1000px){.hm-l{font-size:15px}}
+/* round-3 review fixes */
+#opps .scnow{display:none!important}   /* round + actions left are in the dock header: said once */
+@media (max-width:999px){.row{--rh:74px}.ract .rn{font-size:13.5px;letter-spacing:-.4px;white-space:nowrap}}
+@media (min-width:1000px){
+#side,#side h3,#fernbd .fb,#sidegoals .sg,#fernbd .fbn,#fernbd .fbc,#fernbd .fbe,#sidegoals .sg b,#sidegoals .sg span{font-size:16px}
+#fernbd .fb{min-height:32px;padding:3px 6px}
+#fernbd .fbn{min-width:78px}
+html body .gx-app .ract .rn,html body .gx-app .ract span,html body .gx-app .ract b,html body .gx-app .slot .ec,html body .gx-app .slot .yl,html body .gx-app .slot .yl *,html body #trk .tr-g,html body #trk .tr-g b,html body .fd.bon,html body .bcn,html body .bcp,html body .sr2 small,html body #opps small,html body small{font-size:16px!important}
+}
+@media (min-width:1000px) and (max-width:1500px){.slot .yl u{display:none}}
+/* landscape phone title: two columns so every button is on screen without scrolling */
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){
+#title:not([hidden]){display:grid;grid-template-columns:1fr minmax(250px,44%);grid-template-rows:1fr auto auto 1fr;column-gap:20px;align-items:center;justify-items:center;padding:8px 20px}
+#title .ttl{grid-column:1;grid-row:2;margin:0;font-size:32px}
+#title .sub{grid-column:1;grid-row:3;margin:6px 0 0;font-size:16px}
+#title .tbirds{display:none}
+#title .tmenu{grid-column:2;grid-row:1/5;margin:0;gap:8px;align-self:center}
+#title .tmenu .btn,#title .tmenu button[data-gxt-open]{min-height:46px}
+#title .tmenu .btn.big{min-height:52px}
+}
+/* landscape phone board (734x343): one thin score row, feeder + tray + deck in ONE row, three real habitat rows */
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){
+.gx-main{grid-template-columns:minmax(0,1fr) 300px}
+#opps,#opps .scb{min-height:0;height:34px}#opps .scb{padding:0 10px;gap:8px}
+.sr2{min-height:0;height:32px}.sr2 b{font-size:20px}
+#mid{flex-wrap:nowrap;gap:6px;height:66px;min-height:0;align-items:stretch}
+html body #feeder{flex:0 0 auto;width:178px!important;grid-template-columns:repeat(5,30px)!important;gap:2px!important;padding:3px!important}
+#feeder .die small{display:none}#feeder .die{width:30px!important}
+#tray{flex:1 1 0;height:100%}.tcard{min-height:0;height:100%}.tcard .bc .pic{flex:0 0 16px!important}
+.deck{height:100%;min-height:0;width:48px}
+#mat{flex:1 1 0;min-height:0}
+.row{min-height:48px}
+}
+@media (min-width:1000px){html body #result p,html body #result .voice{font-size:16px}}
+html body #foodrow .fd.bon{white-space:normal;overflow:visible;text-overflow:clip;max-width:100%;min-height:44px;height:auto;padding:4px 10px;line-height:1.25;flex-wrap:wrap}
+@media (max-width:999px) and (min-height:701px),(max-width:999px) and (orientation:landscape) and (max-height:520px){html body .a4 .a4t span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}}
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){html body #tray .tcard .nm{font-size:13px;letter-spacing:-.3px;overflow:visible}#opps,#opps .scb{height:34px}}
+@media (max-width:999px) and (orientation:portrait){#opps .scb{min-height:0}.sr2{min-height:44px}}
+html body .a4 .bestb{top:-13px;right:6px;line-height:18px}
+/* small portrait phones (375x553): thinner score row, feeder and tray, so the hand is on screen without scrolling the dock */
+@media (max-width:999px) and (orientation:portrait) and (max-height:600px){
+html body #opps,html body #opps .scb{height:34px;min-height:0}.sr2{min-height:34px}.sr2 b{font-size:20px}
+html body #feeder{padding:2px!important;gap:2px!important}#feeder .die{min-height:36px!important;max-height:38px!important}
+html body #mid{gap:3px;min-height:0}
+html body .tcard{min-height:0;height:44px}html body .tcard .bc .pic{flex:0 0 22px!important}html body .deck{min-height:44px;height:44px}
+.row{min-height:38px}
+html body #act4{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}html body .a4{min-height:44px;padding:2px 3px;justify-content:center;text-align:center}html body .a4 .a4i,html body .a4 .a4t span{display:none}html body .a4 .a4t b{font-size:14px;line-height:1.05}
+html body #trk .tr-g,html body #trk .tr-why,html body #trk .tr-w,html body #trk .cubes{display:none}html body #trk .trk{min-height:0;padding:3px 10px;flex-wrap:wrap;gap:0 10px}
+html body .ract{min-height:0;padding:1px;line-height:1.05}html body #foodrow{min-height:0}html body #dockbody{gap:2px}html body #hand .bc{height:40px!important}html body #hand{padding-top:2px;padding-bottom:2px}html body #foodrow .fd.bon{min-height:34px;padding:2px 10px}html body #foodrow .fd{min-height:0}html body .a4{min-height:40px}html body #opps,html body #opps .scb{height:30px}html body .sr2{min-height:30px}
+}
+@media (min-width:1000px){html body .gx-drawer,html body .gx-drawer.wide{width:max(520px,66vw)}html body .gx-drawer .gx-drawer-body{font-size:16px}}   /* a panel covers most of the screen like a card on the table, so nothing half-hidden shows around it */
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){html body #result .hport{display:none}html body #result h2{font-size:28px;margin:2px 12px}html body #result .hbig{font-size:26px}html body #result .hero{gap:2px;margin:2px 0}html body #result .hl{margin:2px 0}html body #result details.det summary{min-height:36px;line-height:36px}html body #result .tmenu{margin-top:6px;flex-direction:row;width:min(560px,100%)}html body #result .tmenu .btn{min-height:46px}}
 </style>
 </head>
