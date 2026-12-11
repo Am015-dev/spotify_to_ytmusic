@@ -22,7 +22,7 @@ Teaching proof: `node teach-walk.js` plays fresh-profile runs in the real page a
 | 15 | Rewards | Take one card or skip. A thin deck draws its best cards. | winCombat, pickCard | reward: 3 cards + gold; ?scn=ed-reward | coach on the reward cards |
 | 16 | Gold | Gold buys cards, relics, potions and removals in shops. | takeGold, buy | reward gold; shop buys | coach on the gold chip |
 | 17 | The map | Climb one room per floor along the paths. The boss waits on top. | genMap, choices, goNode | every room leads on / is reachable; ?scn=ed-map | coach on a reachable room; ?scn=ed-coach |
-| 18 | Rooms | Fight, Elite, Rest, Shop, Event, Chest. Plan your path. | genMap node types | first runs: fights, rests, boss | coach on a special room |
+| 18 | Rooms | Fight, Elite, Rest, Shop, Event, Chest. Plan your path. | genMap node types | first run: all room types (rules-spec-test A3) | coach on a special room |
 | 19 | Rest | Heal 30% of your HP, or upgrade one card. | rest | Sand Glass: rest cannot heal | coach on Rest button |
 | 20 | Upgrades | An upgraded card is stronger. Its name turns green. | canUpgrade, rest up | Armaments upgrade; upgrade preview in the rest picker | coach on Upgrade button or a green card |
 | 21 | Shop | Buy cards, relics, potions. Removing a card costs more each time. | openShop, buy | shop sells potions; ?scn=ed-shop | coach on a shop card |
@@ -33,7 +33,7 @@ Teaching proof: `node teach-walk.js` plays fresh-profile runs in the real page a
 | 26 | Bosses | Beat the boss to finish the act and pick a boss relic. | winCombat boss, takeBossRelic | act boss: choose 1 of 3 boss relics; ?scn=ed-bossrelic | coach on the boss room |
 | 27 | HP | HP carries between fights. At 0 the run ends. | hitPlayer, loseRun | HP 0 ends the run | coach on HP in the top bar when hurt |
 | 28 | The Eternal card | When a run ends, one card stays in your deck forever. | finishRun vault | Eternal card saved and starts the next run; ?scn=ed-end | coach on the kept card |
-| 29 | Embers | Runs earn Embers. Levels unlock new rooms, heroes and more. | embersFor, levelOf, feats | embers earned; level unlocks | coach on the level line on the title |
+| 29 | Embers | Runs earn Embers. Levels unlock heroes and Eternal slots. | embersFor, levelOf, feats | embers earned; level unlocks | coach on the level line on the title |
 | 30 | Ascension | Win all 3 acts to unlock a harder level with one new rule. | asc rules in startCombat, newRun | Ascension 6/8 test | coach on the Ascension picker |
 | 31 | Blessing | Each run starts with a gift. Pick one. | newRun bless, X.bless | run starts with 3 blessings; ?scn=ed-bless | coach on a blessing |
 

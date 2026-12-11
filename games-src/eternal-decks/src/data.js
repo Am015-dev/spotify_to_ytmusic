@@ -384,7 +384,7 @@ var ED_DATA = (function () {
     archivist: { name: 'The Archivist', art: 'dk-dread', role: 'Villain' }
   };
 
-  // ---- meta unlocks (Embers): features arrive one by one so the first runs stay simple
+  // ---- meta unlocks (Embers): every core rule is on from run 1; levels add heroes and Eternal slots
   var UNLOCKS = [
     { lvl: 0, f: 'base', t: 'Three acts: fights, elites, rests, shops, events, chests.' },
     { lvl: 0, f: 'relics', t: 'Relics and potions: elites, chests and shops give them.' },
@@ -447,7 +447,7 @@ var ED_DATA = (function () {
    ['b_idol', 'Stone Heart', 'sa-icon-star', 'pickup', 'maxhp 25', '+25 max HP.'],
    ['b_bell', 'Cursed Bell', 'sa-icon-sound', 'pickup', 'curse regret', '+1 Energy each turn. Gain a Regret curse.', 'energy 1']
   ].forEach(function (b) { RELICS[b[0]] = { id: b[0], name: b[1], art: b[2], rar: 'b', when: b[3], ops: b[4], d: b[5], pas: b[6] || '' }; });
-  // ---- opening blessing (Old Morwen, run start once relics are unlocked): 3 of these
+  // ---- opening blessing (Old Morwen, at each run start after the tutorial run): 3 of these
   var BLESS = [['maxhp 10', '+10 max HP'], ['card rare', 'A random rare card'], ['remove', 'Remove a card from your deck'], ['gold 100', '100 gold'],
     ['relic', 'A random relic'], ['upgrade', 'Upgrade a card'], ['potion 2', '2 random potions'], ['upgrade;upgrade;hp -8', 'Upgrade 2 cards, lose 8 HP']];
   // ---- the rules of the game (RULES-CHECKLIST.md): each has a coach line taught the first time it matters, beside its target
@@ -480,7 +480,7 @@ var ED_DATA = (function () {
     ['boss', 'Bosses', 'Beat the boss to finish the act and pick a boss relic.'],
     ['hp', 'HP', 'HP carries between fights. At 0 the run ends.'],
     ['eternal', 'The Eternal card', 'When a run ends, one card stays in your deck forever.'],
-    ['embers', 'Embers', 'Runs earn Embers. Levels unlock new rooms, heroes and more.'],
+    ['embers', 'Embers', 'Runs earn Embers. Levels unlock heroes and Eternal slots.'],
     ['ascension', 'Ascension', 'Win all 3 acts to unlock a harder level with one new rule.'],
     ['bless', 'Blessing', 'Each run starts with a gift. Pick one.']
   ];
