@@ -99,4 +99,11 @@ Status before this pass: 8 wrong/missing (6 core). After: 0 wrong, 0 missing cor
 - New tray tokens: loss tokens beside the battle (up to 3, only when the army has both Skutatoi and Cataphracts) and split tokens (pips = figures that march, up to 3) after a march target is tapped. One prompt line each ("Hits! Choose which of your troops fall", "How many march? Tap a token").
 
 ## Chapters to re-tune (for the retune worker)
-See the section added at the end of the run (camp-test / chapters-test numbers).
+No limit in campaign.json was changed in this pass. Both gates stay green after the rule changes: camp-test OK 60 chapters, chapters-test OK 60.
+One chapters-test sample each (same seeds), before -> after: 27 -> 33 chapters won of 60. The Watch is a little weaker for the Court on average
+(two 0 tiles now reveal, one 2+reveal became a plain 2) and a revealed Embassy now pays for every stronghold on its path, so:
+- Hunting chapters (Court hunts the relic): **c13** won 8 -> 7 turns, 2 stars both; **c25** won both (turn 2); **c31** lost both (0 stars,
+  turn 7); **c41** lost (turn 5) -> won (turn 3, 3 stars). Check c41's Corruption goal / turn limit first (it got easier), then c31 (still 0 stars).
+- Chapters that flipped lose -> win in the sample: c03 c05 c06 c24 c27 c30 c35 c36 c37 c38 c39 c49 c57 c59 c60 (check for too easy).
+- Chapters that flipped win -> lose: c08 c16 c19 c32 c33 c43 c44 c50 c54 (check for too hard; c19 now ends on turn 1).
+- One sample is noisy: re-run camp-sim per chapter before changing a band.

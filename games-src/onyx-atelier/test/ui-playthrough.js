@@ -1,4 +1,4 @@
-// Tap-driven full-game check (WebKit iPhone 15 / Chromium PC). Usage: [PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk] NODE_PATH=$(npm root -g) node test/ui-playthrough.js webkit|chromium ai|rand <seed> <outdir>
+// Tap-driven full-game check (WebKit iPhone / Chromium PC). Usage: [VP=402x874] [PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk] NODE_PATH=$(npm root -g) node test/ui-playthrough.js webkit|chromium ai|rand <seed> <outdir>
 // Full-game UI playthrough: seat 0 plays by TAPS (move chosen by AI 'normal' or random), rival is the game's AI.
 // Per human turn: checks overlaps of visible interactive/text boxes, tiny text, offscreen buttons; shots every N turns.
 // node play.js <browser webkit|chromium> <policy ai|rand> <seed> <outdir>
@@ -7,7 +7,7 @@ const [BR, POL, SEED, OUT] = process.argv.slice(2); fs.mkdirSync(OUT, { recursiv
 const URL = process.env.URL || 'file:///home/user/spotify_to_ytmusic/games-src/onyx-atelier/onyx-atelier.html';
 (async () => {
   let b, ctx;
-  if (BR === 'webkit') { b = await pw.webkit.launch(); ctx = await b.newContext({ ...pw.devices['iPhone 15'] }); }
+  if (BR === 'webkit') { b = await pw.webkit.launch(); ctx = await b.newContext(process.env.VP ? { viewport: { width: +process.env.VP.split('x')[0], height: +process.env.VP.split('x')[1] }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { ...pw.devices['iPhone 15'] }); }
   else { b = await pw.chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); }
   const p = await ctx.newPage(); const errs = []; const defects = new Set();
   p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
@@ -36,7 +36,7 @@ const URL = process.env.URL || 'file:///home/user/spotify_to_ytmusic/games-src/o
   const shotT = {};
   let turn = 0, stuck = 0, lastN = -1;
   while (turn < 300) {
-    const st = await p.evaluate(() => { const U = OA_TEST.U, G = U.G; return { over: !!G.over, me: G.turn === 0 && !U.busy && !G.over, n: JSON.stringify([G.log.length, G.pend, G.pl[0].t, G.pl[0].att, G.q]), pend: G.pend && G.pend.h, sheet: !!document.querySelector('#sheet:not([hidden]) [data-pick]') }; });
+    const st = await p.evaluate(() => { const U = OA_TEST.U, G = U.G; return { over: !!G.over, me: G.turn === 0 && !U.busy && !G.over, n: JSON.stringify([G.n, G.board, G.pend, G.pl[0], G.q]), pend: G.pend && G.pend.h, sheet: !!document.querySelector('#sheet:not([hidden]) [data-pick]') }; });
     if (st.over) break;
     if (!st.me) { await p.waitForTimeout(150); if (st.n === lastN) { if (++stuck > 200) { defects.add('STUCK waiting for rival at n=' + st.n); break; } } else { stuck = 0; lastN = st.n; } continue; }
     stuck = 0; lastN = st.n; turn++;
@@ -59,8 +59,8 @@ const URL = process.env.URL || 'file:///home/user/spotify_to_ytmusic/games-src/o
       else if (m.t === 'pass') { defects.add('pass needed'); break; }
     } catch (e) { defects.add('TAP FAIL ' + m.t + ' ' + JSON.stringify(m) + ' ' + String(e.message).split('\n')[0].slice(0, 120)); await p.screenshot({ path: OUT + '/fail-' + turn + '.png' }); await p.evaluate(mm => { OA_TEST.act(mm); }, m); }
     await p.waitForTimeout(100);
-    const n2 = await p.evaluate(() => (G => JSON.stringify([G.log.length, G.pend, G.pl[0].t, G.pl[0].att, G.q]))(OA_TEST.U.G));
-    if (n2 === st.n) { defects.add('MOVE IGNORED ' + JSON.stringify(m)); await p.evaluate(mm => OA_TEST.act(mm), m); }
+    const n2 = await p.evaluate(() => (G => JSON.stringify([G.n, G.board, G.pend, G.pl[0], G.q]))(OA_TEST.U.G));
+    if (n2 === st.n) { await p.screenshot({ path: OUT + '/ign-' + turn + '.png' }); const dbg = await p.evaluate(() => { const b = document.querySelector('#refillbtn'); const r = b.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { dis: b.disabled, top: h && (h.id || h.className), refilled: OA_TEST.U.G.refilled, bag: OA_TEST.U.G.bag.length, busy: OA_TEST.U.busy, turn: OA_TEST.U.G.turn, tut: !!OA_TEST.U.tut, mode: OA_TEST.U.mode }; }); defects.add('MOVE IGNORED ' + JSON.stringify(m) + ' ' + JSON.stringify(dbg)); await p.evaluate(mm => OA_TEST.act(mm), m); }
   }
   await p.waitForTimeout(1500);
   await audit('end');
