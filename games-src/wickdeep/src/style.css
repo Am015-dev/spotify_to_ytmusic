@@ -866,7 +866,7 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
 @media (max-width:700px){body #toast{top:auto;bottom:calc(var(--gx-sheet-h,40vh) + 12px)}}
 #rs .entermenu{position:sticky;bottom:0;z-index:3;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),var(--bg,#0d0b10) 35%)}
 /* phone hand grid (ui11 fitHand): all cards whole in 2 rows; compact card face = initiative, name, top and bottom actions as icon + number */
-@media (max-width:700px){
+@media (max-width:700px),(orientation:landscape) and (max-height:500px) and (hover:none){
   #tray.hand3 .fan.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:minmax(88px,1fr) minmax(88px,1fr);gap:5px;overflow:hidden;flex:0 0 auto;min-height:190px;padding:6px 6px 4px;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none}
   #tray.hand3 .fan.grid .cd.wc,#tray.hand3 .fan.grid .cd.wc.sel{--cw:auto;width:auto;min-width:0;height:auto!important;min-height:0!important;flex:none!important;scroll-snap-align:none}
   #tray.hand3 .fan.grid .cd.wc.sel{transform:none;z-index:2}
@@ -933,3 +933,15 @@ body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next ste
 html.desk h3.dh{display:inline-block;background:rgba(14,9,6,.88);border:1px solid #6b4a24;border-radius:6px;padding:3px 8px;position:relative;z-index:2}   /* desk column headings stay readable over the table art */
 html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%,#1d130b 55%,#0c0806 100%)}   /* a lit table from the first frame: never a black void while the art decodes */
 #board > #hintbtn{position:absolute;left:6px;bottom:6px;z-index:5;min-height:44px}   /* phone: Hint sits in the board corner and never takes a row from the cards */
+/* a phone held sideways (852x393): board left, a wider hand column right, icons only in the top bar, windows inside the screen */
+@media (orientation:landscape) and (max-height:500px) and (hover:none){
+  :root{--gx-dock-w:min(50vw,440px)}
+  .gx-ibtn span{display:none}
+  .gx-drawer,.gx-drawer.wide{left:auto!important;right:8px!important;width:min(560px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important}
+  #herobar{position:static!important;width:auto!important;flex-direction:row!important}
+  #tray.hand3 .fan.grid{grid-template-rows:minmax(72px,1fr) minmax(72px,1fr)}
+  #sbanner{left:calc((100vw - var(--gx-dock-w)) / 2);max-width:calc(100vw - var(--gx-dock-w) - 24px)}
+  #tray.hand3 .planrow .piles,#herobar .hpb{display:none}
+  #herobar{padding:2px 0 0;gap:4px}#herobar .hcard{min-height:32px;padding:2px 6px}
+  .gx-dock.sel #herobar{display:none}   /* picking cards: the plan row already shows both heroes; the hand gets the height */
+}
