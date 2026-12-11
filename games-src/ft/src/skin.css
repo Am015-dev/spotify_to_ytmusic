@@ -329,6 +329,7 @@ html body #acts .ab.f3x{flex:0 0 48px;min-width:48px;min-height:44px}
    the turn-order track is a row of coin tokens; the grid gets the space; bigger tile names; pc grid never touches the edge. */
 html body #cleg{display:none!important}
 html body #bd .bidt{grid-auto-flow:row!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important}
+@media (max-width:1000px){html.land body #bd .bidt{grid-template-columns:repeat(5,minmax(0,1fr))!important}}   /* phone landscape: 9 chips in the side column read "T..", "f.."; two rows of 5 keep every label whole */
 html body #bd .bidt:has(> .spot:nth-child(10)){grid-template-columns:repeat(6,minmax(0,1fr))!important}
 html body #bd .bidt .spot{min-width:0!important;min-height:52px!important;border-radius:50%/42%!important;border:2px solid #8a5a1e!important;background:radial-gradient(circle at 35% 30%,#fff7d6,#f0cf7a 55%,#c9932f)!important;box-shadow:inset 0 -3px 0 rgba(90,50,10,.35),0 2px 3px rgba(0,0,0,.35)!important;overflow:hidden}
 html body #bd .bidt .spot.taken{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 55%,#fff),var(--pc) 70%)!important;border-color:#fff6dc!important}
