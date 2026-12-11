@@ -59,6 +59,12 @@ var WHT = (function () {
       var ks = [].concat(c.cont || [], c.cat || []).filter(function (k, i, a) { return a.indexOf(k) === i && WHART.icon(k); }).slice(0, 3);
       if (ks.length) { var ci = el('span', 'wht-cicons'); ks.forEach(function (k) { var im2 = el('img', 'wht-cic'); im2.src = WHART.icon(k); im2.alt = (window.WH_NAMES && WH_NAMES.icons && WH_NAMES.icons[k]) || k; ci.appendChild(im2); }); e.appendChild(ci); }
     }
+    // what a choice costs and gives, on the face (review 10 Dec: a decision should not need a detail sheet per card)
+    var fv = el('span', 'wht-cfv');
+    if (ty === 'animal' && c.cost != null) { var co = el('b', 'wht-ccost', String(c.cost)); co.setAttribute('aria-label', 'costs ' + c.cost); fv.appendChild(co); }
+    if (ty === 'sponsor' && c.lvl != null) { var lv = el('b', 'wht-clvl', String(c.lvl)); lv.setAttribute('aria-label', 'needs Sponsors strength ' + c.lvl); fv.appendChild(lv); }
+    if (ty === 'animal' && c.ap) { var ap = el('b', 'wht-cap', '+' + c.ap); ap.setAttribute('aria-label', 'appeal plus ' + c.ap); fv.appendChild(ap); }
+    if (fv.childNodes.length) e.appendChild(fv);
     if (ty === 'animal') { var sz = el('span', 'wht-csize'); for (var i = 0; i < Math.min(5, c.size || 1); i++) sz.appendChild(el('i')); e.appendChild(sz); }
     if (o.lit) e.classList.add('wht-lit');
     if (o.sel) e.classList.add('wht-sel');
