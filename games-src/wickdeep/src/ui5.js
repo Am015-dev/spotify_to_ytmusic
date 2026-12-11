@@ -150,9 +150,10 @@
       }
       case 'hex': {
         var h = G.hex[m.k], dt = UI.doorK === m.k || (h && (h.t === 'door' || h.ex));
+        if (!hot(m.k) && nxHex !== m.k) { nxHex = m.k; var hw = hexWorld(m.k), fw2 = fig && fig.pos ? hexWorld(fig.pos) : hw; CAM.fit = false; CAM.x = (hw.x + fw2.x) / 2; CAM.y = (hw.y + fw2.y) / 2; clampCam(); drawNow(); }   // the helper's hex is off the screen: bring it on, never ring a different hex
         return { el: hot(m.k) || q('#hot .hot.mv') || q('#hot .hot'), say: pre + (A.h === 'start' ? 'tap a glowing start hex to place your hero.' : A.h === 'push' ? 'tap a glowing tile to shove the foe there.' : A.h === 'summon' ? 'tap a glowing tile to place it.' : dt ? 'walk to the glowing exit.' : foeSeen() ? 'tap the glowing tile to step closer.' : 'tap the glowing tile to walk.') };
       }
-      case 'tgt': { var t = E.fig(G, m.id); if (t && t.pos && !hot(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); draw(); }   // the foe to hit is off the board view: bring it (and the hero) in
+      case 'tgt': { var t = E.fig(G, m.id); if (t && t.pos && !hot(t.pos) && nxTgt !== t.pos) { nxTgt = t.pos; var tw = hexWorld(t.pos), fw = fig && fig.pos ? hexWorld(fig.pos) : tw; CAM.fit = false; CAM.x = (tw.x + fw.x) / 2; CAM.y = (tw.y + fw.y) / 2; clampCam(); drawNow(); }   // the foe to hit is off the board view: bring it (and the hero) in
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
@@ -174,7 +175,7 @@
   var strip = document.createElement('div'); strip.id = 'nstrip'; strip.setAttribute('aria-live', 'polite'); $('board').appendChild(strip);
   var ring = document.createElement('div'); ring.id = 'nring'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
   var raf = 0; function nxUpdate() { if (raf) return; raf = requestAnimationFrame(function () { raf = requestAnimationFrame(function () { raf = 0; nxNow(); }); }); }   // fixall: two frames, so the ring reads its target's rect after layout
-  var nxCam = '', nxZK = '', nxFit = '', nxTgt = '';
+  var nxCam = '', nxZK = '', nxFit = '', nxTgt = '', nxHex = '';
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
     var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
@@ -186,7 +187,7 @@
     var el = n.el && n.el.getClientRects().length ? n.el : null;   // offsetParent is null for fixed elements (drawer close buttons) in every engine
     if (el) { var rr = el.getBoundingClientRect(), tp = document.elementFromPoint(rr.left + rr.width / 2, rr.top + rr.height / 2); if (tp && tp !== ring && !el.contains(tp) && !tp.contains(el) && tp.closest && tp.closest('.tev,#camp')) el = null; }
     if (el) { var kr = el.getBoundingClientRect(), kt = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2); kt = kt && kt.closest && kt.closest('.kwtip'); if (kt) kt.style.top = (kr.top > innerHeight / 2 ? 64 : Math.round(innerHeight * 0.6)) + 'px'; }   // a keyword tip never sits on the highlighted control
-    if (el && el.dataset && el.dataset.k && el.classList.contains('hot')) { var hr = el.getBoundingClientRect(), ht = document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2); if (ht && ht !== el && !el.contains(ht) && !(ht.closest && ht.closest('.kwtip')) ) { if (nxCam !== el.dataset.k + ':' + CAM.z) { nxCam = el.dataset.k + ':' + CAM.z; var hw = hexWorld(el.dataset.k); CAM.x = hw.x; CAM.y = hw.y; clampCam(); draw(); } else if (/^z(in|out)$/.test(ht.id || '') || (ht.closest && ht.closest('#zin,#zout'))) { document.body.classList.add('nxzh'); nxZK = el.dataset.k; } else if (!CAM.fit && nxFit !== el.dataset.k) { nxFit = el.dataset.k; CAM.fit = true; fitCam(true); draw(); } } else if (nxZK !== el.dataset.k) { document.body.classList.remove('nxzh'); nxZK = ''; } } else if (nxZK) { document.body.classList.remove('nxzh'); nxZK = ''; }   // a lit hex under a button (zoom, menu): bring it to the middle   // never ring something hidden under a window
+    if (el && el.dataset && el.dataset.k && el.classList.contains('hot')) { var hr = el.getBoundingClientRect(), ht = document.elementFromPoint(hr.left + hr.width / 2, hr.top + hr.height / 2); if (!ht || (ht !== el && !el.contains(ht) && !(ht.closest && ht.closest('.kwtip')))) {   /* !ht: the hex centre is off the screen edge */ if (nxCam !== el.dataset.k + ':' + CAM.z) { nxCam = el.dataset.k + ':' + CAM.z; var hw = hexWorld(el.dataset.k); CAM.x = hw.x; CAM.y = hw.y; clampCam(); draw(); } else if (ht && (/^z(in|out)$/.test(ht.id || '') || (ht.closest && ht.closest('#zin,#zout')))) { document.body.classList.add('nxzh'); nxZK = el.dataset.k; } else if (!CAM.fit && nxFit !== el.dataset.k) { nxFit = el.dataset.k; CAM.fit = true; fitCam(true); draw(); } } else if (nxZK !== el.dataset.k) { document.body.classList.remove('nxzh'); nxZK = ''; } } else if (nxZK) { document.body.classList.remove('nxzh'); nxZK = ''; }   // a lit hex under a button (zoom, menu): bring it to the middle   // never ring something hidden under a window
     document.querySelectorAll('.nx-t').forEach(function (x) { if (x !== el) x.classList.remove('nx-t'); });
     if (el) el.classList.add('nx-t');
     document.body.classList.toggle('nx-dim', !!el && UI.mode === 'play');

@@ -3,19 +3,20 @@
 // stuck states (nothing lit and nothing changing for 20 s). Setup once: PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk node $(npm root -g)/playwright/cli.js install webkit
 //   PLAYWRIGHT_BROWSERS_PATH=/tmp/pwwk NODE_PATH=$(npm root -g) node tools/webkit-play.js <url> [chapter=c01] [rounds=2] [outdir]
 const { webkit, devices } = require('playwright'), fs = require('fs'), path = require('path');
+const shot = (p, o) => p.screenshot({ ...o, timeout: 8000 }).catch(() => null);   // a slow WebKit screenshot must not end the playthrough
 const URL0 = process.argv[2], CH = process.argv[3] || 'c01', ROUNDS = +(process.argv[4] || 2), OUT = process.argv[5] || '/tmp/wkplay';
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await webkit.launch(); const ctx = await b.newContext({ ...devices['iPhone 15'] }); const p = await ctx.newPage();
-  const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 160)); });
-  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&x=' + Date.now()); await p.waitForTimeout(2500);
-  await p.screenshot({ path: path.join(OUT, '000-title.png') });
-  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: 7, simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
+  p.on('crash', () => console.error('PAGE CRASH')); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 160))); p.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text().slice(0, 160)); });
+  await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'fx=1&seed=' + (process.env.SEED || 7) + '&x=' + Date.now()); await p.waitForTimeout(2500);
+  await shot(p, { path: path.join(OUT, '000-title.png') });
+  await p.evaluate(w => { try { localStorage.setItem('gw-played', '1'); } catch (e) { } const c = JSON.parse(JSON.stringify(CAMPAIGN.chapters.filter(x => x.id === w)[0])), feats = CAMPX.featsUpTo(CAMPAIGN, w); startGame({ side: 'D', seed: +(new URLSearchParams(location.search).get('seed') || 7), simple: true, mode: 'camp', deal: function (G) { CAMPX.deal(G, c, {}, null, feats); } }); }, CH);
   const res = { chapter: CH, taps: 0, dead: [], stuck: 0, shots: 0, turns: 0, result: null, errors: errs, shotsTaken: 0 };
   let lastShot = 0, idleSince = Date.now(), n = 0;
-  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
-  for (let g = 0; g < 2500; g++) {
-    if (Date.now() - lastShot > 2000) { lastShot = Date.now(); await p.screenshot({ path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
+  const sig = () => p.evaluate(() => { if (!window.G) return ''; const s = (document.querySelector('.t2say') || {}).textContent || ''; return [G.log.length, G.turn, G.phase, SIMPLE.pending, T2.sel, T2.from, !!document.getElementById('t2zoom'), !!document.getElementById('arcev'), s, window.DIR && DIR.cur ? DIR.cur.id : 0].join('|'); });
+  try { for (let g = 0; g < 2500; g++) {
+    if (Date.now() - lastShot > +(process.env.SHOTMS || 8000)) { lastShot = Date.now(); await shot(p, { path: path.join(OUT, String(++n).padStart(3, '0') + '.png') }); res.shotsTaken = n; }
     const st = await p.evaluate(() => {
       if (!window.G) return { none: 1 };
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
@@ -23,7 +24,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const dlg = document.querySelector('#arcev [data-primary], .gxc-btn.go'); if (dlg && vis(dlg)) return { tap: ctr(dlg), what: 'dialog' };
       const z = document.getElementById('t2zoom'); if (z) { const pl = z.querySelector('.zc.play'); if (pl && vis(pl)) return { tap: ctr(pl), what: 'zoom-play' }; return { close: 1 }; }
       if (G.win) return { win: { winner: G.win.side, why: G.win.why, turn: G.turn } };
-      if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn };
+      if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn, why: [DIR.cur ? 'shot:' + DIR.cur.cap : '', 'q' + DIR.q.length, DIR.homing ? 'homing' : '', DIR.settling ? 'settling' : '', 'pend:' + SIMPLE.pending, 'act:' + sideToAct(G), document.body.classList.contains('scr-on') ? 'covered' : '', T2.fitted ? '' : 'unfitted'].filter(Boolean).join(' ') };
       const pulse = [...document.querySelectorAll('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse, #t2L path.pulse')].filter(e => e.tagName === 'path' || vis(e));
       const board = document.getElementById('board').getBoundingClientRect();
       const e = pulse[0]; if (!e) return { idle: 1, turn: G.turn, say: (document.querySelector('.t2say') || {}).textContent };
@@ -36,14 +37,15 @@ fs.mkdirSync(OUT, { recursive: true });
     if (st.win) { res.result = st.win; break; }
     if (st.turn) res.turns = st.turn; if (st.turn > ROUNDS) { res.result = 'played ' + ROUNDS + ' rounds'; break; }
     if (st.close) { await p.evaluate(() => T2.zoomClose()); await p.waitForTimeout(300); continue; }
-    if (st.busy || st.idle) { if (Date.now() - idleSince > 20000) { res.stuck++; res.stuckAt = st; await p.screenshot({ path: path.join(OUT, 'stuck-' + res.stuck + '.png') }); idleSince = Date.now(); if (res.stuck > 3) break; } await p.waitForTimeout(250); continue; }
+    if (st.busy || st.idle) { if (Date.now() - idleSince > 20000) { res.stuck++; res.stuckAt = st; await shot(p, { path: path.join(OUT, 'stuck-' + res.stuck + '.png') }); idleSince = Date.now(); if (res.stuck > 3) break; } await p.waitForTimeout(250); continue; }
     idleSince = Date.now();
     const before = await sig();
     await p.waitForTimeout(700);   // a person looks before tapping
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
     let changed = false; for (let k = 0; k < 10 && !changed; k++) { await p.waitForTimeout(200); changed = (await sig()) !== before; }
-    if (!changed) { res.dead.push({ what: st.what, at: st.tap, covered: st.covered, turn: st.turn }); await p.screenshot({ path: path.join(OUT, 'dead-' + res.dead.length + '.png') }); }
+    if (!changed) { res.dead.push({ what: st.what, at: st.tap, covered: st.covered, turn: st.turn, say: (before.split('|')[8] || '').slice(0, 60), diag: await p.evaluate(t => { const e = document.elementFromPoint(t.x, t.y); return { top: e ? e.tagName + '#' + e.id + '.' + String(e.getAttribute('class') || '').slice(0, 40) : 'null', bt: T2.bestTarget, from: T2.from, sel: T2.sel, pend: G.pend ? G.pend.h : '', tg: Object.keys((T2.tg || {}).r || {}).slice(0, 6), busy: !!(window.DIR && DIR.busy()) }; }, st.tap).catch(() => null) }); if (res.dead.length >= 5 && res.dead.slice(-5).every(d => d.turn === st.turn && d.what === st.what)) { res.result = 'stopped: 5 dead taps in a row'; fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); break; } fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); await shot(p, { path: path.join(OUT, 'dead-' + res.dead.length + '.png') }); }
   }
-  await p.screenshot({ path: path.join(OUT, 'zz-end.png') });
-  console.log(JSON.stringify(res)); await b.close();
+  } catch (e) { res.crash = String(e.message).slice(0, 120); }   // a page crash ends the run but keeps its record
+  await shot(p, { path: path.join(OUT, 'zz-end.png') });
+  fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); console.log(JSON.stringify(res)); await b.close();
 })();

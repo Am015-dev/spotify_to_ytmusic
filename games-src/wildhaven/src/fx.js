@@ -28,6 +28,8 @@ var WHFX = (function () {
     a.onfinish = a.oncancel = function () { g.remove(); };
     setTimeout(function () { g.remove(); }, 900);
   }
+  // one thing at a time: what lands on the plan waits until the table's slides (table.js flip) have landed
+  function later(fn) { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(fn, Math.max(0, (window.__whFlipEnd || 0) - Date.now())); }); }); }
   function svgPop(e, from, ms, ease) { if (!e) return; e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; e.animate(from, { duration: ms, easing: ease || 'ease-out' }); }
   function onRender(G) {
     var nohand = !!q('#wh-hand .wh-emptyhand');
@@ -41,7 +43,7 @@ var WHFX = (function () {
         for (var i = p0.nb; i < G.pl[0].bld.length; i++) svgPop(q('#wh-map [data-bld="' + i + '"]'), [{ transform: 'translateY(-26px) scale(1.25)', opacity: 0 }, { transform: 'translateY(3px) scale(.96)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], 520);
         document.querySelectorAll('#wh-map .wh-changed').forEach(function (h) { svgPop(h, [{ transform: 'scale(.82)' }, { transform: 'scale(1.06)', offset: .6 }, { transform: 'none' }], 460); });
       }
-      if (p0 && p0.mv.t === 'animal') document.querySelectorAll('#wh-map [data-bld="' + p0.mv.home + '"] circle, #wh-map [data-bld="' + p0.mv.home + '"] image').forEach(function (c) { svgPop(c, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)', offset: .65 }, { transform: 'none' }], 480); });
+      // (a new animal: the table walks it in from the gate and settles it; no second pop here)
       // the used action card slides back to slot 1, the others shift right
       document.querySelectorAll('#wh [data-act]').forEach(function (b) {
         var o = acts[b.getAttribute('data-act')], n = rect(b); if (!o || !n) return;
@@ -50,10 +52,10 @@ var WHFX = (function () {
       });
       // appeal / conservation markers glide to their new value
       ['.wh-bar-a', '.wh-bar-c'].forEach(function (s) { var e = q(s), w0 = bars[s]; if (e && w0 && w0 !== e.style.width) e.animate([{ width: w0 }, { width: e.style.width }], { duration: 650, easing: 'ease-out' }); });
-      // a break: a light sweep passes over the zoo
-      if (brk != null && G.brk < brk) { var m = q('#wh-map'); if (m) { var sw = document.createElement('div'); sw.className = 'wh-sweep'; m.appendChild(sw);
-        sw.animate([{ transform: 'translateX(-100%)', opacity: 0 }, { opacity: .9, offset: .3 }, { transform: 'translateX(100%)', opacity: 0 }], { duration: 850, easing: 'ease-in-out' }).onfinish = function () { sw.remove(); };
-        setTimeout(function () { sw.remove(); }, 1200); sfx('break'); } }
+      // a break: a soft light washes over the zoo (fades in and out; nothing moves)
+      if (brk != null && G.brk < brk) later(function () { var m = q('#wh-map'); if (m) { var sw = document.createElement('div'); sw.className = 'wh-sweep'; m.appendChild(sw);
+        sw.animate([{ opacity: 0 }, { opacity: .7, offset: .4 }, { opacity: 0 }], { duration: 850, easing: 'ease-in-out' }).onfinish = function () { sw.remove(); };
+        setTimeout(function () { sw.remove(); }, 1200); sfx('break'); } });
     }
     brk = G.brk; snapActs(); snapBars();
   }

@@ -30,8 +30,20 @@
     heart: '<svg class="ico" viewBox="0 0 24 24" fill="#e2574a" stroke="#000" stroke-width="1"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>',
     coin: '<svg class="ico" viewBox="0 0 24 24" fill="#e8b64c" stroke="#6b4a10" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="none"/></svg>'
   };
-  var STC = { might: '#ff8a7a', grit: '#7fb3e8', venom: '#7bd35a', burn: '#ff9d3a', dazed: '#c9b26b', exposed: '#ff6a6a', frail: '#9aa6b8' };
-  function stIcon(s) { var c = STC[s] || (D.STATUS[s] && D.STATUS[s].k === 'd' ? '#ffb0a0' : '#c9f0bb'); return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="' + c + '" stroke="#000"/></svg>'; }
+  var STC = { might: '#c0392b', grit: '#2f6fae', guard: '#2f6fae', armor: '#4b6a8a', spikes: '#7a5a2a', fury: '#c0392b', regen: '#2f8a4a', shell: '#5a6b7a', enrage: '#a3271c',
+    venom: '#3f8f2a', burn: '#d0641a', dazed: '#8a7a2a', exposed: '#b0303a', frail: '#5d6a7c' };
+  // one glyph per status, white on its colour disc, so a token reads without its name (tap explains it)
+  var STG = {
+    might: '<path d="M6 18l9-9M13 5l6 6M15 3l6 6-2 2-6-6z" />', fury: '<path d="M12 3c3 4 4 6 2 9 2 0 3-2 3-3 2 3 1 8-5 8s-7-4-5-7c0 2 1 3 2 3-1-3 1-6 3-10z"/><path d="M12 13v5M10 15l2-2 2 2"/>',
+    grit: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 8v7M8.5 11.5h7"/>', guard: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><rect x="9" y="10" width="6" height="5"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/>',
+    armor: '<path d="M6 5h12v6c0 5-3 8-6 10-3-2-6-5-6-10z"/><path d="M6 10h12M12 5v16"/>', spikes: '<path d="M3 20l3-8 3 8 3-12 3 12 3-8 3 8z"/>',
+    regen: '<path d="M12 20s-7-4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6-7 10-7 10z"/><path d="M12 9v6M9 12h6"/>', shell: '<path d="M4 16a8 8 0 0 1 16 0z"/><path d="M12 8v8M8 10l2 6M16 10l-2 6"/>',
+    enrage: '<path d="M5 8l5 3M19 8l-5 3"/><circle cx="12" cy="13" r="8"/><path d="M8 17h8"/>',
+    venom: '<path d="M12 3c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z"/><path d="M10 15a2 2 0 0 0 2 2"/>', burn: '<path d="M12 3c3 4 5 6 3 10 2 0 3-2 3-3 2 3 1 10-6 10S5 16 7 12c0 2 1 3 2 3-1-4 1-8 3-12z"/>',
+    dazed: '<path d="M12 12m-1 0a1 1 0 1 0 2 0a3 3 0 1 0-6 0a5 5 0 1 0 10 0a7 7 0 1 0-14 0"/>', exposed: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M13 5l-3 6 4 2-3 7"/>',
+    frail: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M5 14l14-6"/>'
+  };
+  function stIcon(s) { var d = D.STATUS[s], c = STC[s] || (d && d.k === 'd' ? '#9a3a4a' : '#3a7a5a'); return '<svg viewBox="0 0 24 24" class="sti"><circle cx="12" cy="12" r="11.5" fill="' + c + '" stroke="rgba(0,0,0,.6)"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(3.6 3.6) scale(.7)">' + (STG[s] || '<path d="M12 4l2.4 5 5.6.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.6-.8z"/>') + '</g></svg>'; }
 
   // ---------- sound (synth) + music slots
   var AC = null;
@@ -91,10 +103,13 @@
     if (!R) { t.innerHTML = '<div class="stat h1" style="font-family:var(--fh)">Eternal Decks</div><div class="sp"></div><button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>'; }
     else t.innerHTML = '<div class="stat hpb">' + IC.heart + '<span id="t-hp" data-engine="EDUI.R.hp">' + R.hp + '</span>/' + R.maxhp + '</div><div class="stat gold">' + IC.coin + '<span id="t-gold">' + R.gold + '</span></div>' +
       '<div class="stat floor">Act ' + R.act + ' &middot; ' + R.floor + '/' + (ED.FLOORS + 1) + '</div><div class="sp"></div>' +
-      '<button class="ib" id="b-deck" aria-label="Deck">' + IC.deck + '</button>' + (R.feats.relics ? '<button class="ib" id="b-relics" aria-label="Relics">' + IC.relic + '</button>' : '') +
+      '<button class="ib" id="b-deck" aria-label="Deck">' + IC.deck + '</button>' + (R.feats.relics && innerWidth >= 500 ? '<button class="ib" id="b-relics" aria-label="Relics">' + IC.relic + '</button>' : '') +
       '<button class="ib" id="b-rules" aria-label="Rules">' + IC.rules + '</button><button class="ib" id="b-menu" aria-label="Menu">' + IC.menu + '</button>';
     var on = function (id, f) { var e = $('#' + id); if (e) e.onclick = f; };
-    on('b-deck', function () { deckWin(U.R.deck, 'Your deck (' + U.R.deck.length + ')'); });
+    on('b-deck', function () {   // phone: relics live in the deck window (keeps the top bar to 3 icons)
+      var R = U.R; deckWin(R.deck, 'Your deck (' + R.deck.length + ')');
+      if (R.feats.relics && innerWidth < 500) $('#win .wb').insertAdjacentHTML('afterbegin', '<h3 class="h1" style="margin:0 0 4px">Relics</h3>' + (R.relics.map(function (id) { var r = D.RELICS[id]; return '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div><b>' + esc(r.name) + '</b><br>' + esc(r.d) + '</div></div>'; }).join('') || '<p>No relics yet.</p>') + '<h3 class="h1" style="margin:14px 0 4px">Cards</h3>');
+    });
     on('b-relics', relicsWin); on('b-rules', rulesWin); on('b-menu', menuWin);
   }
   function relicsWin() {
@@ -132,7 +147,7 @@
     win('Progress', '<div class="li"><div><b>Level ' + M.level + '</b>. Embers ' + M.embers + ' of ' + next + ' for the next level.</div></div>' +
       '<div class="emb"><i style="width:' + Math.round(100 * (M.embers - cur) / Math.max(1, next - cur)) + '%"></i></div>' +
       (nu ? '<div class="li"><div>Next unlock at level ' + nu.lvl + ': ' + esc(nu.t) + '</div></div>' : '') +
-      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '. Acts open ' + M.actsOpen + ' of 3.</div></div>' +
+      '<div class="li"><div>Runs ' + M.runs + '. Wins ' + M.wins + '.</div></div>' +
       '<div class="li"><div>Foes beaten ' + M.stats.kills + '. Elites ' + M.stats.elites + '. Bosses ' + M.stats.bosses + '. Cards played ' + M.stats.cards + '.</div></div>' +
       ['K', 'R', 'M', 'T'].map(function (h) { var H = D.HEROES[h], v = M.vault[h]; return '<div class="li"><div class="relic" style="background-image:' + img(H.art) + '"></div><div><b>' + H.name + '</b>. Ascension ' + (M.asc[h] || 0) + '. Eternal cards: ' + (v.length ? v.map(function (c) { return D.CARDS[c.id].name + (c.up ? '+' : ''); }).join(', ') : 'none yet') + '</div></div>'; }).join(''));
   }
@@ -162,16 +177,15 @@
     var deckTxt = Object.keys(cnt).map(function (id) { return cnt[id] + ' ' + D.CARDS[id].name; }).join(', ');
     var v = (M.vault[showH] || []).slice(-ED.slots(M)), un = D.UNLOCKS.filter(function (u) { return u.f === 'hero_' + showH; })[0];
     var et = v.length ? '<div class="etrow">' + v.slice(-2).map(function (c) { return cardHTML({ id: c.id, up: c.up, et: 1, u: 0 }, ' inline mini'); }).join('') + '</div>'
-      : '<div class="etnone">None yet. Finish a run and one card from your deck stays with this hero forever.</div>';
+      : '<div class="etnone">None yet. Finish a run to keep one.</div>';
     var nav = '<button class="ib arr" id="h-prev" aria-label="Previous hero"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
     var navR = '<button class="ib arr" id="h-next" aria-label="Next hero"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
-    $('#main').innerHTML = '<div class="scr" id="title"><div class="tbg"></div><div class="center"><div class="logo">ETERNAL<br>DECKS</div><div class="tag">Every run keeps one card forever.</div>' +
+    $('#main').innerHTML = '<div class="scr" id="title"><div class="tbg"></div><div class="center"><div class="logo">ETERNAL<br>DECKS</div><div class="tag">Every run keeps one card forever.</div>' + '<div class="tag" id="lvl">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div>' +
       '<div class="hpanel' + (ok ? '' : ' lock') + '"><div class="hrow">' + nav + '<div class="hpic" style="background-image:' + img(H.art) + '"></div>' + navR + '</div>' +
       '<div class="hname">' + esc(H.name) + '</div><div class="htitle">' + esc(H.title) + (ok ? (H.blurb ? ' &middot; ' + esc(H.blurb) : '') : ' &middot; unlocks at level ' + (un ? un.lvl : '?')) + '</div>' +
       '<div class="hdeck"><b>Starts with</b> ' + esc(deckTxt) + '</div><div class="h1 eth">Eternal cards</div>' + et + '</div>' +
       (ascMax > 0 && ok ? '<div class="row"><span>Ascension</span><span class="seg">' + Array.apply(null, Array(ascMax + 1)).map(function (_, i) { return '<button data-a="' + i + '" class="' + (U.asc === i ? 'on' : '') + '">' + i + '</button>'; }).join('') + '</span></div>' : '') +
-      '<button class="btn pri glow" id="b-start"' + (ok || saved ? '' : ' disabled') + '>' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') +
-      '<div class="tag" id="lvl">Level ' + M.level + ' &middot; ' + M.embers + ' Embers</div></div></div>';
+      '<button class="btn pri glow" id="b-start"' + (ok || saved ? '' : ' disabled') + '>' + (saved ? 'Continue run' : 'Start run') + '</button>' + (saved ? '<button class="btn" id="b-new">New run</button>' : '') + '</div></div>';
     var step = function (d) { var i = all.indexOf(showH); U.showH = all[(i + d + all.length) % all.length]; if (hs.indexOf(U.showH) >= 0) U.hero = U.showH; title(); };
     $('#h-prev').onclick = function () { step(-1); }; $('#h-next').onclick = function () { step(1); };
     $$('[data-a]').forEach(function (e) { e.onclick = function () { U.asc = +e.dataset.a; title(); }; });
@@ -193,11 +207,11 @@
   // story scene: portrait + one line, tap anywhere to continue, Skip button
   function scene(lines, done) {
     var i = 0, ov = document.createElement('div'); ov.className = 'center'; ov.style.cssText = 'position:fixed;z-index:72;background:rgba(6,4,3,.9)';
-    document.body.appendChild(ov);
+    document.body.appendChild(ov); var mn = $('#main'), tp = $('#top'); mn.inert = tp.inert = true; $$('.glow', mn).forEach(function (e) { e.classList.remove('glow'); });   // the page behind a story card is not tappable and nothing there glows
     function show() {
-      if (i >= lines.length) { ov.remove(); if (done) done(); return; }
+      if (i >= lines.length) { ov.remove(); mn.inert = tp.inert = false; if (done) done(); return; }
       var c = D.CAST[lines[i][0]];
-      ov.innerHTML = '<div class="who panel"><div class="pic" style="background-image:' + img(c.art) + '"></div><div><div class="h1" style="color:#ffe2a0">' + esc(c.name) + '</div><div class="say">' + esc(lines[i][1]) + '</div></div></div><div class="row"><button class="btn pri" id="sc-next">Continue</button><button class="btn" id="sc-skip">Skip</button></div>';
+      ov.innerHTML = '<div class="who panel"><div class="pic" style="background-image:' + img(c.art) + '"></div><div><div class="h1" style="color:#ffe2a0">' + esc(c.name) + '</div><div class="say">' + esc(lines[i][1]) + '</div></div></div><div class="row"><button class="btn pri glow" id="sc-next">Continue</button><button class="btn" id="sc-skip">Skip</button></div>';
       $('#sc-next', ov).onclick = function () { i++; show(); }; $('#sc-skip', ov).onclick = function () { i = lines.length; show(); };
     }
     show();
@@ -255,13 +269,13 @@
     $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
     // phone: fit the whole act in the box (rooms 44-56px); only a very short screen scrolls
-    var fitGap = (bh - 220) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? 60 : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;
-    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : 220 + (n - 2) * 52;
+    var TOP = 250, fitGap = (bh - TOP) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? Math.max(40, Math.min(60, Math.floor((bw - 240) / (n - 2) - 8))) : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;   // rooms never wider than their spacing; the boss and its name get their own band on top
+    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : TOP + (n - 2) * 52;
     sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
     var pos = function (r, i) {
       var lat = 0.2 + 0.6 * rows[r][i].x;
-      if (horiz) return { x: r === n - 1 ? SW - 82 : 100 + (SW - 310) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
-      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - 220) * r / (n - 2) };
+      if (horiz) return { x: r === n - 1 ? SW - 82 : 70 + (SW - 240) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
+      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - TOP) * r / (n - 2) };
     };
     var svg = '';
     rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = (R.pos && R.pos.r === r && R.pos.i === i) || (!R.pos && r === -1); svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#b8741a' : '#5a3e22') + '" stroke-width="' + (lit ? 5 : 3) + '" stroke-linecap="round" stroke-dasharray="' + (lit ? '' : '2 9') + '" opacity="' + (nd.done || lit ? .95 : .55) + '"/>'; }); }); });
@@ -292,7 +306,7 @@
   function bossIntro(e, done) {
     var ov = document.createElement('div'); ov.className = 'center'; ov.style.cssText = 'position:fixed;z-index:72;background:rgba(6,4,3,.92)';
     ov.innerHTML = '<div class="h1" style="font-size:16px;color:#ff9b8f">BOSS</div><div class="evart" style="background-image:' + img(e.art) + ';aspect-ratio:1;width:min(60vw,240px)"></div><div class="h1" style="font-size:26px;color:#ffe2a0">' + esc(e.name) + '</div><div class="tag">' + e.hp[0] + ' HP. Watch its intents.</div><button class="btn pri glow" id="bi-go">Fight</button>';
-    document.body.appendChild(ov); $('#bi-go', ov).onclick = function () { ov.remove(); done(); };
+    document.body.appendChild(ov); var mn = $('#main'); mn.inert = true; $('#bi-go', ov).onclick = function () { ov.remove(); mn.inert = false; done(); };
   }
   function flashPrompt(t) { var p = $('#prompt'); if (p) { p.textContent = t; } }
 
@@ -317,18 +331,22 @@
   function combat() {
     var R = U.R, C = R.c, H = D.HEROES[R.hero];
     topBar();
-    var wide = innerWidth >= 1000;
+    var wide = innerWidth >= 1000, narrow = innerWidth < 700;   // phone: the Gone pile folds into Discard so the prompt keeps its width
     $('#main').innerHTML = '<div id="stage" data-board>' +
-      '<div id="center"><div id="field"><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
-      '<div id="foes">' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
-      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy">' + C.energy + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b></button>' + (C.exh.length ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
+      '<div id="center"><div id="field"' + ((C.en.concat([C.pl]).some(function (x) { return x.st && Object.keys(x.st).some(function (k) { return x.st[k]; }); })) ? ' class="hasst"' : '') + '><div id="hero"><div class="pic" style="background-image:' + img(H.art) + '"></div><div class="nm">' + esc(H.name.split(' ')[0]) + '</div><div class="bar"><i style="width:' + (100 * R.hp / R.maxhp) + '%"></i><b>' + R.hp + '/' + R.maxhp + '</b></div>' + (C.pl.blk ? '<div class="blk" title="Block" aria-label="Block ' + C.pl.blk + '" data-engine="EDUI.R.c.pl.blk">' + C.pl.blk + '</div>' : '') + '<div class="sts">' + stsHTML(C.pl.st) + '</div></div>' +
+      '<div id="foes"' + (C.en.length > 1 ? ' class="multi"' : '') + '>' + C.en.map(function (e, j) { return foeHTML(e, j); }).join('') + '</div>' + (wide ? '' : beltHTML()) + '</div>' +
+      '<div id="dock"><div class="drow"><div class="gem' + (C.energy ? '' : ' zero') + '" id="energy" data-engine="EDUI.R.c.energy" aria-label="Energy ' + C.energy + '">' + C.energy + pipsHTML(C) + '</div><button class="pile" id="p-draw">Draw<b>' + C.draw.length + '</b></button><div id="prompt"></div><button class="pile" id="p-disc">Discard<b>' + C.disc.length + '</b>' + (C.exh.length && narrow ? '<i class="gone">+' + C.exh.length + ' gone</i>' : '') + '</button>' + (C.exh.length && !narrow ? '<button class="pile" id="p-exh">Gone<b>' + C.exh.length + '</b></button>' : '') + '<button class="endb" id="b-end">End turn</button></div><div id="hand"></div></div></div>' +
       '<div id="rpanel">' + (wide && beltHTML() ? '<div class="h1">Potions</div>' + beltHTML() : '') + (R.feats.relics ? '<div class="h1">Relics</div><div class="relgrid">' + R.relics.map(function (id) { return '<button class="relic" data-rel="' + id + '" aria-label="' + esc(D.RELICS[id].name) + '" style="background-image:' + img(D.RELICS[id].art) + '"></button>'; }).join('') + '</div>' : '') +
       (R.deck.some(function (c) { return c.et; }) ? '<div class="h1">Eternal cards</div><div class="etl">' + R.deck.filter(function (c) { return c.et; }).map(function (c) { return esc(D.CARDS[c.id].name) + (c.up ? '+' : ''); }).join('<br>') + '</div>' : '') +
       '<div class="h1">Deck</div><div class="loglines"><div>' + R.deck.length + ' cards. Exhausted ' + C.exh.length + '.</div></div><div class="h1">Last events</div><div class="loglines" id="loglines"></div></div></div>';
     if (wide) $('#loglines').innerHTML = U.log.slice(-8).reverse().map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('');
     $$('[data-rel]').forEach(function (e) { e.onclick = function () { var r = D.RELICS[e.dataset.rel]; win(r.name, '<div class="li"><div class="relic" style="background-image:' + img(r.art) + '"></div><div>' + esc(r.d) + '</div></div>'); }; });
     $('#p-draw').onclick = function () { deckWin(C.draw.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), 'Draw pile (' + C.draw.length + ')'); };
-    $('#p-disc').onclick = function () { deckWin(C.disc, 'Discard pile (' + C.disc.length + ')'); };
+    $('#p-disc').onclick = function () {
+      if (!(narrow && C.exh.length)) return deckWin(C.disc, 'Discard pile (' + C.disc.length + ')');
+      var grid = function (l) { return '<div class="grid">' + l.map(function (c) { return cardHTML(c, ''); }).join('') + '</div>' + (l.length ? '' : '<p>Empty.</p>'); };
+      win('Discard ' + C.disc.length + ' \u00b7 Gone ' + C.exh.length, grid(C.disc) + '<h3 class="h1" style="margin:14px 0 4px">Gone until this fight ends</h3>' + grid(C.exh));
+    };
     var pe = $('#p-exh'); if (pe) pe.onclick = function () { deckWin(C.exh, 'Exhausted this fight (' + C.exh.length + ')'); };
     bindBelt();
     $$('.st[data-st]').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); statusWin(e.dataset.st, e.dataset.n); }; });
@@ -338,13 +356,15 @@
     $('#field').addEventListener('click', function (ev) { if (ev.target.id === 'field' || ev.target.id === 'foes') { if (U.sel != null && !needsT()) playSel(null); else { U.sel = null; layout(); } } });
     layout();
   }
-  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '">' + stIcon(k) + esc(s.n) + ' ' + st[k] + '</span>'; }).join(''); }
+  // Energy tokens ringed round the gem: full ones are what you can still spend this turn
+  function pipsHTML(C) { var mx = Math.max(C.energyMax || 3, C.energy), h = ''; for (var i = 0; i < mx; i++) { var a = (-90 + (i - (mx - 1) / 2) * 34) * Math.PI / 180; h += '<i class="pip' + (i < C.energy ? ' on' : '') + '" style="left:calc(50% + ' + (Math.cos(a) * 50).toFixed(1) + '% - 6px);top:calc(50% + ' + (Math.sin(a) * 50).toFixed(1) + '% - 6px)"></i>'; } return h; }
+  function stsHTML(st) { return Object.keys(st).filter(function (k) { return st[k]; }).map(function (k) { var s = D.STATUS[k] || { n: k, k: 'b' }; return '<span class="st ' + s.k + '" data-st="' + k + '" data-n="' + st[k] + '" title="' + esc(s.n + ': ' + s.d) + '" aria-label="' + esc(s.n + ' ' + st[k]) + '">' + stIcon(k) + '<span class="sn">' + esc(s.n) + ' </span>' + st[k] + '</span>'; }).join(''); }
   function foeHTML(e, j) {
     var E = D.ENEMIES[e.id], it = ED.intent(U.R, j);
     var ih = '';
     if (it) { var k = it.kinds; ih = '<div class="intent' + (it.a ? ' atk' : '') + '" title="' + esc(it.n) + '">' + (it.a ? IC.atk + '<span>' + it.a + (it.x > 1 ? 'x' + it.x : '') + '</span>' : '') + (k.indexOf('blk') >= 0 ? IC.blk + (it.a ? '' : '<span>' + it.b + '</span>') : '') + (k.indexOf('buf') >= 0 ? IC.buf : '') + (k.indexOf('dbf') >= 0 ? IC.dbf : '') + '</div>'; }
     else ih = '<div class="intent" style="visibility:hidden"></div>';
-    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
+    return '<div class="foe' + (e.hp <= 0 ? ' dead' : '') + (Object.keys(e.st || {}).filter(function (k) { return e.st[k]; }).length > 2 ? ' many' : '') + '" data-j="' + j + '">' + ih + '<div class="pic" style="background-image:' + img(E.art) + '"></div><div class="nm">' + esc(E.name) + '</div><div class="bar"><i style="width:' + (100 * e.hp / e.max) + '%"></i><b data-engine="EDUI.R.c.en[' + j + '].hp">' + e.hp + '</b></div>' + (e.blk ? '<div class="blk" title="Block" aria-label="Block ' + e.blk + '">' + e.blk + '</div>' : '') + '<div class="sts">' + stsHTML(e.st) + '</div></div>';
   }
   function needsT() { var R = U.R; return U.sel != null && R.c.hand[U.sel] && ED.needsTarget(R.c.hand[U.sel]); }
   // place hand cards in a fan; mark playable/selected; targets glow; preview numbers
@@ -356,9 +376,10 @@
     var per = portrait ? (n <= 6 ? 3 : Math.ceil(n / 2)) : Math.max(n, 1), rows = portrait && n > 3 ? 2 : 1;
     var big = wide && innerWidth >= 1600 && innerHeight >= 900, maxW = big ? 200 : wide ? 168 : portrait ? 140 : 96, cw = Math.min(maxW, Math.floor((W - gap * (per - 1)) / per));
     var step = cw + gap; if (wide && cw < 150) { cw = 150; step = n > 1 ? (W - cw) / (n - 1) : cw; }  // PC: cards stay >= 150px, overlap a little in a big hand
-    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(138, Math.min(162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
+    var ch = wide ? Math.round(Math.min(cw * 1.42, big ? 284 : 236)) : portrait ? Math.max(innerHeight < 620 ? 116 : 138, Math.min(innerHeight < 620 ? 124 : 162, Math.round(cw * 1.2))) : Math.round(cw * 1.42);
     hand.style.setProperty('--cw', cw + 'px'); hand.style.setProperty('--ch', ch + 'px');
-    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + 'px';
+    var fanRoom = portrait ? 8 : Math.round(Math.pow((per - 1) / 2, 2) * 3 + cw / 2 * Math.sin(2 * Math.PI / 180)) + 6;   // the arc dips the outer cards
+    hand.style.height = (portrait ? 2 * ch + gap : ch) + 12 + fanRoom + 'px';
     var anyPlay = false, pend = C.pend;
     hand.innerHTML = C.hand.map(function (c, i) {
       if (pend) { var okc = ED.canChoose(R, i); return cardHTML(c, okc ? ' pickable' : ' no').replace('data-u=', 'data-i="' + i + '" data-u='); }
@@ -368,8 +389,10 @@
     $$('.card', hand).forEach(function (e, i) {
       var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per);
       var x0 = Math.max(0, (W - ((inRow - 1) * step + cw)) / 2), sel = U.sel === i;
-      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) - (sel ? 8 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
-      e.style.transform = '';
+      // a held hand: cards fan along an arc (PC one arc, phone a gentle arc per row); the picked card stands straight and lifts
+      var off = col - (inRow - 1) / 2, arc = portrait ? 2.5 : Math.min(1, 2 / Math.max(1, (inRow - 1) / 2)), rot = sel ? 0 : off * arc, dy = sel ? 0 : Math.round(off * off * (portrait ? 2 : 3));
+      e.style.left = (x0 + col * step) + 'px'; e.style.top = (8 + row * (ch + gap) + dy - (sel ? 12 : 0)) + 'px'; e.style.zIndex = sel ? 30 : 10 + i;
+      e.style.transform = rot ? 'rotate(' + rot.toFixed(1) + 'deg)' : ''; e.style.transformOrigin = '50% 100%';
       bindCard(e, i);
     });
     void rows;
@@ -524,13 +547,7 @@
     else if (st.end) target = $('#b-end');
     else if (st.free) return;
     if (!target) return;
-    var r = target.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bub'; b.setAttribute('data-help', '1'); b.textContent = st.say;
-    document.body.appendChild(b);
-    var bw = b.offsetWidth, bh = b.offsetHeight, x, y, cls;
-    if (target.closest('#hand')) { y = Math.max(8, r.top + 8); if (r.right + bw + 16 < innerWidth) { x = r.right + 12; cls = 'right'; } else { x = r.left - bw - 12; cls = 'left'; } b.classList.add(cls); b.style.left = x + 'px'; b.style.top = y + 'px'; return; }
-    if (r.top > bh + 20) { y = r.top - bh - 12; x = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)); cls = 'up'; b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, r.left + r.width / 2 - x)) + 'px'); }
-    else { y = r.bottom + 12; x = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)); cls = 'down'; }
-    b.classList.add(cls); b.style.left = x + 'px'; b.style.top = y + 'px';
+    placeBubble(target, '', st.say, '');
   }
 
   // ---------- coach: every rule in D.RULES, shown once beside its target the first time it matters (no extra taps: your next real tap marks it learned)
@@ -539,13 +556,13 @@
     ['block', 'combat', '#hand .card.t-skl.playable', function (R) { return R.c.en.some(function (e, j) { var it = ED.intent(R, j); return it && it.a; }); }],
     ['endturn', 'combat', '#b-end.glow'], ['draw', 'combat', '#p-draw', function (R) { return R.c.turn >= 2; }],
     ['shuffle', 'combat', '#p-draw', function (R) { return R.c.draw.length <= 2 && R.c.disc.length > 0; }],
-    ['types', 'combat', '#hand .card.t-pow, #hand .card.t-skl', function (R) { return R.c.turn >= 2; }], ['exhaust', 'combat', '#p-exh'], ['power', 'combat', '#hand .card.t-pow'],
+    ['types', 'combat', '#hand .card.t-pow, #hand .card.t-skl', function (R) { return R.c.turn >= 2; }], ['exhaust', 'combat', '#p-exh, #p-disc .gone'], ['power', 'combat', '#hand .card.t-pow'],
     ['status', 'combat', '.st[data-st]'], ['choose', 'combat', '#hand .card.pickable', function (R) { return !!R.c.pend; }], ['keywords', 'combat', '#hand .card.kw'],
     ['hand', 'combat', '#hand', function (R) { return R.c.hand.length >= 9; }],
     ['reward', 'reward', '.cards .card'], ['gold', 'reward', '#r-gold'], ['bless', 'bless', '.bless-opt'],
     ['map', 'map', '.node.can'], ['rooms', 'map', '.node[data-t="rest"], .node[data-t="shop"], .node[data-t="event"], .node[data-t="treasure"]'], ['elite', 'map', '.node[data-t="elite"]'],
     ['boss', 'map', '.node.boss', function () { return !!U.M.seen.co_map; }], ['hp', 'map', '#t-hp', function (R) { return R.hp < R.maxhp; }],
-    ['potion', 'any', '#belt .pot.full'], ['relic', 'map', '#b-relics', function (R) { return R.relics.length > 0; }],
+    ['potion', 'any', '#belt .pot.full'], ['relic', 'map', '#b-relics, #b-deck', function (R) { return R.relics.length > 0; }],
     ['rest', 'rest', '#rs-heal'], ['upgrade', 'any', '#rs-up, .card.up'], ['shop', 'shop', '[data-sc]'], ['event', 'event', '[data-o]'],
     ['eternal', 'end', '#et-slot .card'], ['embers', 'title', '#lvl', function () { return U.M.runs > 0; }], ['ascension', 'title', '[data-a]']
   ];
@@ -561,8 +578,13 @@
       if (c[1] !== 'any' && c[1] !== scr) continue;
       if (c[1] === 'any' && !R) continue;
       try { if (c[3] && !c[3](R)) continue; } catch (e) { continue; }
-      var t = $$(c[2]).filter(coachVis)[0]; if (!t) continue;
-      U.coachId = c[0]; placeBubble(t, RULE[c[0]][1], RULE[c[0]][2], 'coach'); return;
+      var ts = $$(c[2]).filter(coachVis); if (!ts.length) continue;
+      U.coachId = c[0]; var bb = null, pl = $('#prompt');
+      for (var ti = 0; ti < ts.length; ti++) { if (bb) bb.remove(); bb = placeBubble(ts[ti], RULE[c[0]][1], RULE[c[0]][2], 'coach'); if (!bb.covers) break; }   // the first matching target with a free spot
+      if (bb.covers && ts.length > 1) { bb.remove(); bb = placeBubble(ts[0], RULE[c[0]][1], RULE[c[0]][2], 'coach'); }
+      if (bb.covers && pl && coachVis(pl) && !pl.closest('.drow') && pl.parentElement.clientWidth >= 250) { bb.remove(); pl.textContent = RULE[c[0]][1] + ': ' + RULE[c[0]][2]; pl.classList.add('coachline'); }   // no free spot: the rule goes on the one prompt line instead
+      else if (bb.covers) { bb.remove(); U.coachId = null; continue; }   // still no free spot: teach it later, when it fits
+      return;
     }
   }
   U.coach = coach;
@@ -571,12 +593,28 @@
   function placeBubble(target, head, text, cls) {
     var r = target.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bub ' + (cls || ''); b.setAttribute('data-help', '1');
     b.innerHTML = (head ? '<b>' + esc(head) + '</b>' : '') + esc(text); document.body.appendChild(b);
-    var bw = b.offsetWidth, bh = b.offsetHeight, x, y, k;
-    if (r.top > bh + 20) { y = r.top - bh - 12; k = 'up'; } else if (innerHeight - r.bottom > bh + 20) { y = r.bottom + 12; k = 'down'; }
-    else { y = Math.max(8, Math.min(innerHeight - bh - 8, r.top + r.height / 2 - bh / 2)); if (r.right + bw + 16 < innerWidth) { b.classList.add('right'); b.style.left = (r.right + 12) + 'px'; } else { b.classList.add('left'); b.style.left = Math.max(8, r.left - bw - 12) + 'px'; } b.style.top = y + 'px'; return b; }
-    x = Math.max(8, Math.min(innerWidth - bw - 8, r.left + r.width / 2 - bw / 2)); b.classList.add(k); b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, r.left + r.width / 2 - x)) + 'px');
-    b.style.left = x + 'px'; b.style.top = y + 'px'; return b;
+    var bw = b.offsetWidth, bh = b.offsetHeight, W = innerWidth, H = innerHeight, cx = Math.max(8, Math.min(W - bw - 8, r.left + r.width / 2 - bw / 2)), cy = Math.max(8, Math.min(H - bh - 8, r.top + r.height / 2 - bh / 2));
+    // candidates: above, below, right, left; keep the one that fits and covers the fewest other tappable things (the choices stay visible)
+    var cand = [{ k: 'up', x: cx, y: r.top - bh - 12, ok: r.top > bh + 20 }, { k: 'down', x: cx, y: r.bottom + 12, ok: H - r.bottom > bh + 20 }];
+    // beside the target: a narrower bubble is fine when the side has at least 170px
+    [['right', W - r.right - 20], ['left', r.left - 20]].forEach(function (sd) {
+      var w = Math.min(bw, sd[1]); if (w < 170) return;
+      b.style.maxWidth = w + 'px'; var w2 = b.offsetWidth, h2 = b.offsetHeight; b.style.maxWidth = '';
+      if (w2 > sd[1]) return;
+      cand.push({ k: sd[0], x: sd[0] === 'right' ? r.right + 12 : r.left - w2 - 12, y: Math.max(8, Math.min(H - h2 - 8, r.top + r.height / 2 - h2 / 2)), ok: h2 < H - 16, mw: w, bw: w2, bh: h2 });
+    });
+    var CHOICE = '.card.playable, .card.pickable, .node.can, .foe.tgt, #hero.tgt, .chip.glow, .glow, .btn.pri, [data-o], [data-b], #r-skip, #pk-skip';
+    var taps = $$('button, .card, .chip, .node.can, .foe, #hero, #prompt').filter(function (e) { return e !== target && !target.contains(e) && (!e.contains(target) || e.matches(CHOICE)) && coachVis(e) && !e.closest('#win'); }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left, r: q.right, t: q.top, b: q.bottom, w: e.matches(CHOICE) ? 100 : 1 }; });
+    var cover = function (c) { var cw = c.bw || bw, chh = c.bh || bh, n = 0; taps.forEach(function (t) { if (Math.min(t.r, c.x + cw) - Math.max(t.l, c.x) > 4 && Math.min(t.b, c.y + chh) - Math.max(t.t, c.y) > 4) n += t.w; }); return n; };
+    var best = null; cand.forEach(function (c, i) { if (!c.ok) return; c.cv = cover(c); c.n = c.cv * 10 + i; if (!best || c.n < best.n) best = c; });
+    if (!best) best = { k: r.right + bw + 16 < W ? 'right' : 'left', x: r.right + bw + 16 < W ? r.right + 12 : Math.max(8, r.left - bw - 12), y: cy, cv: 100 };
+    if (best.mw) b.style.maxWidth = best.mw + 'px';
+    b.classList.add(best.k); b.style.left = best.x + 'px'; b.style.top = best.y + 'px';
+    if (best.k === 'up' || best.k === 'down') b.style.setProperty('--ax', Math.max(14, Math.min(bw - 14, r.left + r.width / 2 - best.x)) + 'px');
+    b.covers = (best.cv || 0) >= 100;   // every spot hides a choice
+    return b;
   }
+
 
   // ---------- reward
   function reward() {
@@ -622,9 +660,9 @@
   function shop() {
     var R = U.R, S = R.shop;
     $('#main').innerHTML = '<div class="scr"><div class="center" style="justify-content:flex-start"><div class="who"><div class="pic" style="background-image:' + img('dk-camp-pip') + '"></div><div><div class="h1" style="color:#ffe2a0">Pip\'s shop</div><div class="say">Tap to buy. Gold: ' + R.gold + '</div></div></div>' +
-      '<div class="cards">' + S.cards.map(function (c, i) { return '<div class="' + (c.sold ? 'sold' : '') + '">' + cardHTML({ id: c.id, up: 0, u: 's' + i }, R.gold >= c.cost ? ' pickable' : ' no').replace('data-u=', 'data-sc="' + i + '" data-u=') + '<div class="price' + (R.gold >= c.cost ? '' : ' no') + '">' + c.cost + ' gold</div></div>'; }).join('') + '</div>' +
-      '<div class="row">' + S.relics.map(function (r, i) { var d = D.RELICS[r.id]; return '<button class="chip' + (r.sold ? ' sold' : '') + (R.gold >= r.cost ? ' glow' : '') + '" data-sr="' + i + '"><span class="pic" style="background-image:' + img(d.art) + '"></span>' + esc(d.name) + ' &middot; ' + r.cost + 'g</button>'; }).join('') +
-      (S.potions || []).map(function (q, i) { var P = D.POTIONS[q.id]; return '<button class="chip' + (q.sold ? ' sold' : '') + (R.gold >= q.cost ? ' glow' : '') + '" data-sp="' + i + '"><span class="pic" style="background-image:' + img(P.art) + '"></span>' + esc(P.name) + ' &middot; ' + q.cost + 'g</button>'; }).join('') +
+      '<div class="cards">' + S.cards.map(function (c, i) { return '<div class="' + (c.sold ? 'sold' : '') + '">' + cardHTML({ id: c.id, up: 0, u: 's' + i }, !c.sold && R.gold >= c.cost ? ' pickable' : ' no').replace('data-u=', 'data-sc="' + i + '" data-u=') + '<div class="price' + (R.gold >= c.cost ? '' : ' no') + '">' + c.cost + ' gold</div></div>'; }).join('') + '</div>' +
+      '<div class="row">' + S.relics.map(function (r, i) { var d = D.RELICS[r.id]; return '<button class="chip' + (r.sold ? ' sold' : R.gold >= r.cost ? ' glow' : '') + '" data-sr="' + i + '"><span class="pic" style="background-image:' + img(d.art) + '"></span>' + esc(d.name) + ' &middot; ' + r.cost + 'g</button>'; }).join('') +
+      (S.potions || []).map(function (q, i) { var P = D.POTIONS[q.id]; return '<button class="chip' + (q.sold ? ' sold' : R.gold >= q.cost ? ' glow' : '') + '" data-sp="' + i + '"><span class="pic" style="background-image:' + img(P.art) + '"></span>' + esc(P.name) + ' &middot; ' + q.cost + 'g</button>'; }).join('') +
       '<button class="chip' + (S.removed ? ' sold' : '') + '" id="s-rem"><span class="pic" style="background-image:' + img('dk-shinhammer') + '"></span>Remove a card &middot; ' + S.remove + 'g</button></div>' +
       '<button class="btn pri glow" id="s-leave">Leave shop</button></div></div>';
     $$('[data-sc]').forEach(function (e) { e.onclick = function () { if (ED.buy(R, 'card', +e.dataset.sc)) { SFX.buy(); drain(); topBar(); shop(); } }; });
@@ -696,7 +734,7 @@
         stars: GXSE.rows([{ text: 'Finished a run', how: 'Finish a run' }, { text: 'Beat a boss', how: 'Beat an act boss' }, { text: 'Won with over half HP', how: 'Win the run with more than half your HP' }], [true, R.stats.bosses > 0, won && R.hp * 2 > R.maxhp]),
         score: 'Act ' + R.act + ', floor ' + R.floor + '. ' + R.stats.kills + ' foes beaten.' + (kept ? ' Kept forever: ' + kept + '.' : ''),
         reward: [{ n: res.embers, label: 'Embers' }], extra: unl.length ? 'New: ' + unl.join('. ') : '',
-        progress: { label: 'Acts', i: R.act - 1, nodes: [1, 2, 3].map(function (a) { return { label: 'Act ' + a, state: a < R.act || (won && a === R.act) ? 'done' : a === R.act ? 'cur' : a <= M.actsOpen ? 'open' : 'lock' }; }) },
+        progress: { label: 'Acts', i: R.act - 1, nodes: [1, 2, 3].map(function (a) { return { label: String(a), state: a < R.act || (won && a === R.act) ? 'done' : a === R.act ? 'cur' : a <= M.actsOpen ? 'open' : 'lock' }; }) },
         next: { id: 'run' }, nextLabel: 'Next run', onNext: next, onReplay: next, onRetry: next, mapLabel: 'Title screen', onMap: home,
         hint: won ? '' : 'Rest when HP is low and skip weak cards: a thin deck draws its best cards.' });
       if (!chap) render();
@@ -719,6 +757,7 @@
   // ---------- boot
   function boot() {
     U.M = lsGet('ed-meta') || ED.newMeta();
+    U.M.actsOpen = 3;   // older saves: every run is three acts now
     var o = lsGet('ed-opts'); if (o) { U.fast = !!o.fast; U.sound = o.sound !== false; U.music = o.music !== false; }
     document.body.innerHTML = '<div id="app"><div id="top"></div><div id="main"></div></div><div id="win"></div>';
     initCampaign();

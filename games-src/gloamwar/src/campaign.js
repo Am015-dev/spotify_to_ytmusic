@@ -34,7 +34,7 @@ var CAMPX = (function () {
     var by = ' by the end of turn ' + lim + '.', until = ' until the end of turn ' + lim + '.';
     switch (g.k) {
       case 'road': return g.n <= 0 ? 'Bring the Relic onto the Furnace Road' + by : 'Climb the Furnace Road to step ' + g.n + by;
-      case 'taint': return 'Push the Relic\'s corruption to ' + g.n + by;
+      case 'taint': return g.own ? 'Corrupt the Relic by ' + g.n + ' with your own hunts' + by + ' Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.' : 'Push the Relic\'s corruption to ' + g.n + by;
       case 'vp': return 'Win ' + g.n + ' points of enemy cities and strongholds' + by;
       case 'take': return (g.n && g.n < g.rids.length ? 'Take ' + g.n + ' of ' + list(g.rids) : 'Take ' + list(g.rids)) + by;
       case 'clear': return 'Destroy the army at ' + rn(g.rid) + (g.occ ? ' and stand there' : '') + by;
@@ -42,23 +42,28 @@ var CAMPX = (function () {
         if (g.env) return 'Bring ' + nn.join(', then ') + ' to war with ' + g.env + ' envoy steps of your own' + by;   // envoy rule: in that order
         return 'Bring ' + list(nn) + ' to war' + by;
       case 'walk': return 'Walk the Relic ' + g.n + ' steps' + (g.t ? ' with corruption at most ' + g.t : '') + by;
-      case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + by;
+      case 'kill': return 'Strike down ' + g.n + ' companion' + (g.n > 1 ? 's' : '') + (g.own ? ' with your own hunts' : '') + by + (g.own ? ' Only hunts with your dice in the Watch and riders you sent to where the Relic was last seen count.' : '');
+      case 'catch': return 'End ' + g.n + ' turns with a Rider on the Relic\'s region' + by;
       case 'hold': return 'Hold ' + list(g.rids) + (g.gar ? ' and keep ' + g.gar + ' soldier' + (g.gar > 1 ? 's' : '') + (g.rids.length > 1 ? ' in each' : ' there') : '') + until;
       case 'safe': return 'Keep the corruption below ' + g.n + (g.w ? ' and walk the Relic ' + g.w + ' steps' : '') + until;
     }
     return 'Win' + by;
   };
   X.isHold = function (g) { return !!HOLD[g.k]; };
+  // hunting goals (g.own, optional chapter rule): only corruption / kills from the player's own hunts count (engine: G.F.oc, G.F.ok)
+  X.tv = function (G, g) { return g.own ? (G.F.oc || 0) : G.F.taint; };
+  X.kv = function (G, g) { return g.own ? (G.F.ok || 0) : COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; };
   function deadComps(G) { return COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; }
   X.met = function (G, g, side) {
     switch (g.k) {
       case 'road': return G.F.road >= g.n;
-      case 'taint': return G.F.taint >= g.n;
+      case 'taint': return X.tv(G, g) >= g.n;
       case 'vp': return vpOf(G, side) >= g.n;
       case 'take': return g.rids.filter(function (r) { return controller(G, r) === side; }).length >= (g.n || g.rids.length);
       case 'clear': return !armyAt(G, g.rid, other(side)) && (!g.occ || !!armyAt(G, g.rid, side));   // g.occ (optional chapter rule): your army must stand there
       case 'war': return (g.nats || [g.nat]).every(function (n) { return G.pol[n].s === 0; }) && (!g.env || ((G.scn && G.scn.env) || 0) >= g.env);   // g.env (optional chapter rule): that many steps must be your own envoys / cards
-      case 'kill': return deadComps(G) >= g.n;
+      case 'kill': return X.kv(G, g) >= g.n;
+      case 'catch': return ((G.scn && G.scn.cg) || 0) >= g.n;   // hunting chapters: turns that ended with a Rider on the Relic's region
       case 'walk': return X.walked(G) >= g.n && (!g.t || G.F.taint <= g.t);   // g.t (optional chapter rule): a safe walk, corruption at most t
       case 'hold': return g.rids.every(function (r) { return controller(G, r) === side && (!g.gar || !G.scn || G.turn < G.scn.lim || X.gar(G, r, side) >= g.gar); });   // g.gar (optional chapter rule): that many of your soldiers in each place at the limit
       case 'safe': return G.F.taint < g.n && (!g.w || !G.scn || G.turn < G.scn.lim || X.walked(G) >= g.w);   // g.w (optional): the Relic must also walk w steps by the limit
@@ -73,6 +78,7 @@ var CAMPX = (function () {
   // called at the end of every turn (engine.js endActions) when G.scn is set
   X.check = function (G) {
     var s = G.scn; if (!s || G.win) return false;
+    if (s.goal.k === 'catch' && s.ct !== G.turn) { s.ct = G.turn; if (G.F.road < 0 && riderRegions(G).indexOf(G.F.loc) >= 0) s.cg = (s.cg || 0) + 1; }
     if (s.wt !== G.turn) { s.walk = (s.walk || 0) + (G.F.moved || 0); s.wmax = Math.max(s.wmax || 0, G.F.moved || 0); s.wt = G.turn; if (typeof ARC !== 'undefined') s.paid = ARC.endTurn(G); }
     if (s.surge && G.turn % s.surge === 0) X.surge(G);   // optional chapter rule (off in the base game): the rival's reinforcements keep coming
     if (s.noend) return false;   // the arc sim records trajectories past the goal
@@ -374,6 +380,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     clear: 'Attack that army with bigger armies until none of it is left.',
     war: 'Use Levy dice on those nations until they reach At War.',
     kill: 'Chase the Relic. Each time the hunt finds it, a companion may fall.',
+    own: 'Use a Character die to send riders where the Relic was last seen (next to it counts; on the Furnace Road, its gate), and keep at least one of your dice in the Watch. Only those hunts count, at most 2 each.',
     hold: 'Keep an army in each of those places and strike enemy armies that march next to them.',
     safe: 'Walk the Relic only when the hunt is weak. Banking the steps in an Empire city heals 1 corruption.'
   };
@@ -386,7 +393,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = CAMPX;
     if (s.arc && s.arc.fronts && s.arc.fronts.length) ex += '\nFronts: ' + s.arc.fronts.map(function (f) { return f.n + ' (Empire holds it: ' + ARC.FRONT[f.k].D + '; Night Court holds it: ' + ARC.FRONT[f.k].G + ')'; }).join('; ') + '. The war table offers to strike, seize or reinforce them.';
     if (s.arc && s.arc.ev) ex += '\nTurn ' + s.arc.ev.t + ': an event card asks you to choose. Each choice changes the rest of the chapter.';
     if (s.side === 'D') ex += '\nPower at a price: at corruption 2 or more you may burn the trail once a turn (the Watch rolls 1 die fewer, corruption +1).';
-    return 'Goal: ' + s.goal.text + '\nHow: ' + (HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
+    return 'Goal: ' + s.goal.text + '\nHow: ' + (s.goal.own ? HOW.own : HOW[k] || '') + '\nHow to lose: ' + lose + ex + '\nDanger: the hunt adds corruption each time it finds the Relic. At 12 the Relic is lost.';
   }
   if (typeof RULES !== 'undefined' && RULES.unshift) {
     var CH = {}; RULES.unshift(CH);

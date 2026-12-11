@@ -49,6 +49,7 @@ async function run(b, W, H) {
   // find the visible element for a step, check the point is really it, then touch it with a real tap
   const tapStep = async s => {
     await busy();
+    { let last = '', since = Date.now(); for (let n = 0; n < 40; n++) { const k = await p.evaluate(sel => { const e = document.querySelector(sel), r = e && e.getBoundingClientRect(); return r ? [r.left, r.top, r.width, r.height].map(Math.round).join() : ''; }, s.sel || 'body').catch(() => ''); if (k !== last) { last = k; since = Date.now(); } else if (Date.now() - since >= 250) break; await new Promise(r => setTimeout(r, 40)); } }   // wait until the target has held still for 250 ms (the phone hand settles after a pick), as a finger would
     const pt = await p.evaluate(a => {
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && !e.closest('[hidden]'); };
       const re = a.re ? new RegExp(a.re) : null;
@@ -62,14 +63,16 @@ async function run(b, W, H) {
       }
       const e = list.find(x => vis(x) && (!a.name || (x.closest('.cd') || x).textContent.includes(a.name)) && (!re || re.test(x.textContent) || re.test(x.getAttribute("aria-label") || "")));
       if (!e) return null;
-      try { e.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (x) { }
+      { const r0 = e.getBoundingClientRect(); if (r0.top < 0 || r0.bottom > innerHeight || r0.left < 0 || r0.right > innerWidth) try { e.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (x) { } }   // only scroll what is off the screen (a needless scroll of the dock snaps back and moves the target)
       const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, u = document.elementFromPoint(x, y);
       return { x, y, ok: !!u && (u === e || e.contains(u)), by: u && (u.id || String(u.className).slice(0, 40)) };
     }, { ...s, re: s.re ? s.re.source : null });
     if (!pt && s.opt) return true;
     if (!pt) { note('nothing to tap: ' + JSON.stringify(s)); return false; }
     if (!pt.ok) note('something covers ' + JSON.stringify(s) + ' (' + pt.by + ')');
-    await p.touchscreen.tap(pt.x, pt.y); await sleep(160); return true;
+    if (process.env.DBG) console.log('    tap', JSON.stringify(s.sel), JSON.stringify(pt));
+    if (process.env.DBG) { await p.evaluate(([x, y]) => { window.__ev = []; ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchend'].forEach(t => document.addEventListener(t, e => { const r = document.getElementById('readybtn'), q = r && r.getBoundingClientRect(); window.__ev.push(t + ':' + (e.target.id || String(e.target.className).slice(0, 20)) + ':go@' + (q ? Math.round(q.top) : '-') + ':sel' + JSON.stringify(UI.sel)); }, { capture: true, once: true })); }, [pt.x, pt.y]); }
+    await p.touchscreen.tap(pt.x, pt.y); await sleep(160); if (process.env.DBG) console.log('    ev', JSON.stringify(await p.evaluate(() => window.__ev))); return true;
   };
   // engine moves for the finish lesson (the real taps are proven in the other lessons)
   const engineFinish = async () => {

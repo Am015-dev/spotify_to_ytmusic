@@ -38,7 +38,7 @@ T2.build = function () {
     var top = T2.el('t2top', 'div', app); top.setAttribute('data-tbl-chrome', '1');
     var ic = function (id, label, svg) { return '<button type="button" class="t2i" id="' + id + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + svg + '</svg></button>'; };
     top.innerHTML = ic('t2menu', 'Menu', '<path d="M4 6h16M4 12h16M4 18h16"/>') + ic('t2rules', 'Rules', '<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>')
-      + ic('t2view', 'Table view', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
+      + '<span id="t2turnw"></span>' + ic('t2view', 'Table view', '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 15l5-4 4 3 3-2 6 4"/>') + ic('t2undo', 'Undo', '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>');
     document.getElementById('t2menu').onclick = function () { var b = document.getElementById('menuB'); if (b) b.click(); };
     document.getElementById('t2rules').onclick = function () { if (window.BOOK) BOOK.open(T2.PAGE[T2.STEPS[T2.phase().i][0]] || 'turn'); else T2.guideZoom(); };
     document.getElementById('t2view').onclick = function () { T2.sfx('card'); T2.statusZoom(); };
@@ -283,10 +283,11 @@ T2.goalNum = function () {   // the chapter goal as a have/need count with its i
       case 'war': var ns = g.nats || [g.nat]; o.ico = 'bell'; o.w = 'At war'; o.need = ns.length; o.have = ns.filter(function (n) { return G.pol[n].s === 0; }).length; break;
       case 'walk': o.ico = 'boot'; o.w = 'Relic steps'; o.need = g.n; o.have = Math.min(g.n, window.CAMPX ? CAMPX.walked(G) : (G.scn.walk || 0) + (G.F.moved || 0)); break;
       case 'road': o.ico = 'fire'; o.w = 'Road steps'; o.need = g.n || ROAD_STEPS; o.have = Math.max(0, G.F.road); break;
-      case 'taint': o.ico = 'skull'; o.w = 'Corruption'; o.need = g.n; o.have = G.F.taint; break;
+      case 'taint': o.ico = 'skull'; o.w = g.own ? 'Your hunts' : 'Corruption'; o.need = g.n; o.have = CAMPX.tv(G, g); break;
       case 'safe': o.ico = 'shield'; o.w = 'Survive turns'; o.need = G.scn.lim || 0; o.have = Math.min(G.turn, o.need); break;
       case 'vp': o.ico = 'laurel'; o.w = 'Points'; o.need = g.n; o.have = vpOf(G, me); break;
-      case 'kill': o.ico = 'skull'; o.w = 'Struck down'; o.need = g.n; o.have = COMPANIONS.filter(function (c) { return G.C[c] === 'dead'; }).length; break;
+      case 'kill': o.ico = 'skull'; o.w = g.own ? 'Your hunts struck' : 'Struck down'; o.need = g.n; o.have = CAMPX.kv(G, g); break;
+      case 'catch': o.ico = 'skull'; o.w = 'Caught'; o.need = g.n; o.have = (G.scn && G.scn.cg) || 0; break;   // hunting chapters (challenge pass 2)
       case 'clear': o.ico = 'swords'; o.w = 'Army driven out'; o.need = 1; o.have = armyAt(G, g.rid, other(me)) ? 0 : 1; break;
     }
   } catch (e) { }
@@ -357,6 +358,13 @@ T2.stIco = function (k) {
   if (k === 'hand') return '<svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M22 60c-4-6-12-16-12-22 0-3 3-4 5-2l5 5V12c0-3 2-5 4-5s4 2 4 5v16c0-3 2-4 4-4s4 1 4 4v2c0-3 2-4 4-4s4 1 4 4v2c0-2 2-3 3.5-3S50 31 50 33v12c0 7-3 11-6 15z" fill="#fff8e6" stroke="#3a2410" stroke-width="3.5"/></svg>';
   return ico(k, '#3a2410', 22);
 };
+T2.turnHtml = function () {   // the turn mat (CAMERA mission 10 Dec): the six steps of a turn as icons (INDICATOR-DIET: no extra words), the current one on a disc in the acting side's colour, the next one outlined; ONE button = the current step's rule page
+  if (!G) return '';
+  var ph = T2.phase(), me = T2.me(), sd = ph.s === me ? 'me' : ph.s === 'G' ? 'g' : 'd';
+  return '<div class="t2turn" id="t2turn" role="button" tabindex="0" data-side="' + sd + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '" aria-label="Turn step ' + (ph.i + 1) + ' of 6: ' + T2.STEPS[ph.i][3] + '. Tap for the rules" onclick="T2.turnTap(this)">' + T2.STEPS.map(function (st, i) {
+    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>';
+};
+T2.turnTap = function (e) { if (window.BOOK) BOOK.open(e.getAttribute('data-pg') || 'turn'); else T2.guideZoom(); };
 T2.matHtml = function () {   // INDICATOR-DIET: the turn mat is gone; ONE sentence names the phase in the player's words (tap = its rulebook page)
   var ph = T2.phase();
   return '<p class="t2say" id="t2say" role="button" tabindex="0" aria-live="polite" data-ph="' + T2.STEPS[ph.i][0] + '" data-side="' + ph.s + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '">' + T2.esc(T2.say) + '</p>';
@@ -508,7 +516,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
-    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (T2.lampI === i ? ' up' : '') + (bestT === 'die' + i ? ' pulse' : '') + (T2.lamp && T2.lampI < 0 ? ' tgt' : '');
+    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (T2.lampI === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (T2.lamp && T2.lampI < 0 ? ' tgt' : '');
     return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? '' : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
   }).join('') : '';
   if (T2.lamp && T2.lampI >= 0) {   // the faces this die can become
@@ -558,11 +566,11 @@ T2.paint = function () {
   if (!T2.build()) return;
   T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ T2.track(); T2.say = T2.caption();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
-  document.getElementById('t2tray').innerHTML = T2.trayHtml();
+  document.getElementById('t2tray').innerHTML = T2.trayHtml(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
   T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
-  if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); }, 1300); }
+  if (T2.rolling) { clearTimeout(T2.rto); T2.rto = setTimeout(function () { T2.rolling = false; document.querySelectorAll('#t2tray .t2d.roll').forEach(function (d) { d.classList.remove('roll'); }); var bd = T2.bestTarget && T2.bestTarget.indexOf('die') === 0 && document.querySelector('#t2tray .t2d[data-i="' + T2.bestTarget.slice(3) + '"]'); if (bd) bd.classList.add('pulse'); }, 1300); }
 };
 T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
 T2.camGuard = function () {   // review 11: other layers (story camera, focus on a rival move) may move the map; unless the player moved it, the board snaps back to the table view

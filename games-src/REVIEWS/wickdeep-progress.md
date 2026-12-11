@@ -114,3 +114,8 @@ Fixed:
 - Replay seed 101 (tutorial, scenarios 1-2): 0 dead, 0 stuck, 0 errors.
 - Fixed: in round 1 the foe to hit could be outside the phone's board view, so no target glowed and the player could only Skip; the camera now moves halfway between the hero and that foe. (A first try that centred on the foe shared state with the covered-tile logic and looped; not pushed.)
 - Checked: after a road event the "Back to the map" button appears on phones.
+
+## 11 Dec: final series green
+- Fixed: coach ringed a fallback hex when the helper's hex/target was off screen (exit walk went astray); off-edge lit hex now recentred; stale animations after a fast Continue (md.fam / k.indexOf errors); scenario start clears UI.busy.
+- Test tools: random taps no longer skip the Sound Wall card; sensible bot waits for a covered highlight; lessons test waits for the target to settle.
+- Result: 3 consecutive WebKit iPhone 15 runs, scenarios 1-5 win + loss, 0 stuck, 0 errors. See wickdeep-final.md.

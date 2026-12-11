@@ -92,3 +92,53 @@ it finished on its own). Layout, flat board, framing, sentences and beats render
 die crossing the sentence) is fixed.
 
 Deploy: `build-all.py --deploy gloamwar` was refused again by a permission check in this session; everything is committed and pushed, not live.
+
+## Round 3 (10 Dec, camera worker): open gates closed, turn mat, WebKit iPhone runs
+Fixes:
+- **(b) "rival move outside a shot" was the test, not the game**: `cam-probe` cleared the Watch result scene by playing a move
+  itself (for the rival). It now taps the scene away like a person (`SIMPLE.act('cont')`) and re-checks the turn before playing.
+- **(c) camera moved in a decision**: when the tray grew, the board snapped back to an anchor saved before the last shot.
+  Now the anchor is re-taken when your decision opens, and it is kept in screen position (not relative to the view's top edge).
+- **Turn mat** (owner's mission: every step obvious on an iPhone): the six steps of a turn as icons in the top bar between Rules and
+  Table view (no board space). The current step sits on a disc in the acting side's colour, the next one is outlined, and one tap opens
+  that step's rule page. Icons only, so the indicator diet holds (one sentence, <= 8 touchables at the table edge).
+- **A lit place at the edge or off view** (seen in WebKit: the target of the lifted die half off the left edge): after your tap the
+  board slides (same zoom) just enough to bring it into the central 70%, once per place; the decision window starts again after it.
+- Wording: "You lose none, Night Court loses one" (was "You lose no").
+- Tools: `cam-probe` WK=1 runs the real iPhone engine (WebKit, iPhone 15 profile), samples frames in the page, reports the result and
+  any rival turn that only says "X is acting"; `webkit-play` takes SEED, counts a window opening as a change, keeps its record after a
+  page crash or a slow screenshot.
+
+| Check | Result |
+|---|---|
+| `camera-check.js 20 4` (Chromium, 654 shots, 498 decision windows) | **PASS (a)-(f)**: 0 off frame, 0 overlap, 0 rival moves outside shots, 0 camera moves in decisions, sentences OK, rival turn avg 3.5-4.8 s / worst 13.9 s, <= 6 shots |
+| after the nudge, `camera-check.js 10 2` | (a)-(d) PASS; one c06 PC real-speed turn 18.7 s while a WebKit run shared the CPU (re-run below) |
+| `diet-audit` / `onegame-test` | **24/24 PASS** / **ALL PASS** |
+| WebKit iPhone 15, `cam-probe` WK=1, chapters c01-c05 x seeds 7/21/33, real speed, to the end | 15/15 runs: **(a) 0 off frame, (b) 0 overlap / 0 rival moves outside shots, (c) 0 camera moves in decisions, (d) 0 bad / hidden sentences, <= 6 shots per rival turn**, 0 page errors. 2 runs ended by a WebKit page crash; one passed on re-run, c05/21 crashed once more, then played to a win in a third run |
+| WebKit timing | not a fair measure here: headless WebKit on this machine samples at ~450 ms while other runs share the CPU; the timing gates (e)(f) stay measured in Chromium |
+
+### Round 3, later (10-11 Dec): tapped WebKit iPhone playthroughs (`webkit-play`, real touch taps on the lit thing)
+More fixes from what the WebKit taps found:
+- **Repeat battle rounds**: a rival siege replayed every round as two full shots (one rival turn > 1 minute, "You lose none, Night Court
+  loses none" again and again). The same battle again in one rival turn is now ONE quick shot (dice beats 0.38 s).
+- **A tumbling die was lit**: the gold pulse sat on a die still tumbling, so the tap missed it. It now lights up once the die lands.
+- **The relic left its region**: the token-spreading pass could push the relic up to 200 map units away (seen in WebKit: lit relic
+  drawn off screen, hidden by culling). The relic now moves at most 30 units; others make room. WebKit check, c01 seeds 7/21: lit-relic
+  states off view 12/23 -> 0/22 and 2/15.
+- **Nudge** also covers the relic and runs when a decision opens.
+
+| Tapped run (WebKit, iPhone 15, real speed, screenshots every 8 s) | Result |
+|---|---|
+| c01 seed 7 | won turn 3, 31 taps, **0 dead, 0 stuck, 0 errors** |
+| c02 seed 7 | lost turn 2 (a result, not a fault), 29 taps, **0 dead, 0 stuck, 0 errors** |
+| c03 seed 7 | lost turn 3, 63 taps, **5 dead taps**: the lit region (army to march, or a place to go) lay at the board edge or under the tray / goal plaque; the nudge fires but does not bring it into view (see open) |
+| c04, c05, seeds 21/33 | **not run**: the container was killed twice (out of memory) while WebKit and Chromium ran together, so the batch was stopped |
+
+**Open (not met): the finish condition (3 full WebKit playthroughs of c01-c05 with zero unfollowable moments) is NOT met.**
+- In WebKit, a lit region can sit outside the usable view (the phone view keeps 170 px clear for the tray's tallest size; regions at the
+  map's foot or edge stay under it). The nudge slides but the target stays off (c01 seed 7: 7 of 15 lit-region states after a die lift).
+  A clamp change (let the map's foot pan above the tray band) did not change the numbers and was reverted. One measured region centre
+  (y = -350 with the map's top on screen) suggests WebKit returns odd SVG rects inside the transformed map: check `DIR.ctr` there first.
+  Repro: `/tmp`-free script idea = lift a die, wait 0.8 s, `DIR.where(T2.bestTarget)` in WebKit (`webkit-play` now logs `diag` per dead tap).
+- WebKit page crashes: 3 of ~20 long runs; the page process sits at 1.0-1.25 GB from the first minute (no growth, no DOM leak). Page
+  weight (embedded art) is a crash risk on real iPhones; outside the camera area.

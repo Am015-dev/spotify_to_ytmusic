@@ -1,0 +1,5 @@
+# Wildhaven final (10 Dec 2026): 3 consecutive clean rounds (6, 7, 8; seeds 1613/1717, 1823/1931, 2039/2143), each one full WebKit iPhone 15 game + one full Chromium PC game, frames every 5 turns checked by eye.
+Fixed in this mission (rounds 1-5): coin stack sliding over the X-token, card rows sliding from bunched/other-view/re-laid-out positions (one card left the mat), Safari X-token glow clipped to a rectangle, square gold boxes round coins and hand (now shape-following glows).
+Gates on the final head: run-play 0 alignment / 0 containment every game; video-check WebKit + PC 0 contain/jump/wander/overlap; shot-check (<=6 shots, <=10 s, tap skips) and comp-check pass on both engines.
+Scenarios 32/35: the 3 failures are the title/menu/board visual snapshots with no approved local baseline (owner approves those), not behaviour. Random taps lose (random policy 1/150 quick games vs Easy; 3/3 losses here).
+Still open: the teaching hand alone wins scenario 1 about 1 in 2-3 walks; small phones (375x667, Safari 393x659) get ~35 px cells; card icon meanings live only in the Rules book.

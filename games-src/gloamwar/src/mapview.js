@@ -213,7 +213,7 @@ MV.spread = function () {
         }
         if (!noPl) fixed.forEach(function (f) { var cx = a.x + a.cx * s, cy = a.y + a.cy * s, px = a.hx * s + f.h - Math.abs(cx - f.x), py = a.hy * s + f.h - Math.abs(cy - f.y); if (px > 0 && py > 0) { if (px < py) a.x += (cx >= f.x ? 1 : -1) * px; else a.y += (cy >= f.y ? 1 : -1) * py; moved = true; } });
         if (zb) { var cx2 = a.x + a.cx * s, cy2 = a.y + a.cy * s, w = a.hx * s, h = a.hy * s; if (cx2 + w > zb.l && cx2 - w < zb.r && cy2 + h > zb.t && cy2 - h < zb.b) { var up = cy2 + h - zb.t, rt = zb.r - (cx2 - w); if (up < rt) a.y -= up; else a.x += rt; moved = true; } }
-        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
+        var far = Math.hypot(a.x - a.x0, a.y - a.y0), lim = a.g.id === 'company' ? 30 : 200 * ts1; if (far > lim) { a.x = a.x0 + (a.x - a.x0) * lim / far; a.y = a.y0 + (a.y - a.y0) * lim / far; }
         var ex = a.hx * s + 3, ey = a.hy * s + 3; a.x = Math.min(MAPW - ex - a.cx * s, Math.max(ex - a.cx * s, a.x)); a.y = Math.min(MAPH - ey - a.cy * s, Math.max(ey - a.cy * s, a.y));
       }
       if (!moved) break;
@@ -224,7 +224,8 @@ MV.spread = function () {
   var s = 1; while (!run(s) && s > 0.89) s -= 0.04;
   if (!run(s)) { s = 1; while (!run(s, true) && s > 0.89) s -= 0.04; }   // too crowded to also dodge the settlement plates: tokens may cover a plate before they cover each other
   MV.shr = s; MV.vars(s);
-  it.forEach(function (a) { a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
+  it.forEach(function (a) { if (a.g.id === 'company') { var far = Math.hypot(a.x - a.x0, a.y - a.y0); if (far > 30) { a.x = a.x0 + (a.x - a.x0) * 30 / far; a.y = a.y0 + (a.y - a.y0) * 30 / far; } }   // the relic stays on its region, whatever else is pushed
+    a.g.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ')'); });
 };
 MV.flash = function (rid) { var f = document.getElementById('flash'); if (!f || !REG[rid]) return; f.setAttribute('d', polyD(REG[rid].poly)); f.style.opacity = '1'; clearTimeout(MV.ft); MV.ft = setTimeout(function () { f.style.opacity = '0'; }, 700); };
 // ---------------------------------------------------------------- camera
