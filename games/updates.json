@@ -1,6 +1,36 @@
 [
  {
   "date": "2026-12-11",
+  "game": "sunglaze",
+  "title": "Sunglaze: clearer start",
+  "items": [
+   "Round and turn banners are opaque so the table text does not read through",
+   "The Sun token note is a readable plate",
+   "Bigger Begin button and readable hints"
+  ],
+  "check": "Start a game on your phone"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "onyx-atelier",
+  "title": "Onyx Atelier: phone landscape",
+  "items": [
+   "Pyramid refits when you turn the phone or resize"
+  ],
+  "check": "Rotate your phone mid-game"
+ },
+ {
+  "date": "2026-12-11",
+  "game": "perch-and-plume",
+  "title": "Perch & Plume: phone fixes",
+  "items": [
+   "Board slots tap correctly on iPhone",
+   "Four top buttons, larger text on PC"
+  ],
+  "check": "Play a bird card on your phone"
+ },
+ {
+  "date": "2026-12-11",
   "game": "wickdeep",
   "title": "Wickdeep: phone layout",
   "items": [
@@ -43,16 +73,6 @@
    "iPhone taps and overlaps fixed"
   ],
   "check": "Open Sands of Qamar on your phone in landscape and bid"
- },
- {
-  "date": "2026-12-11",
-  "game": "sunglaze",
-  "title": "Sunglaze: readable banners and Sun token note",
-  "items": [
-   "Round and turn banners are opaque so the table text does not read through",
-   "The Sun token note is a readable plate"
-  ],
-  "check": "Open Sunglaze on PC and start a round"
  },
  {
   "date": "2026-12-11",
