@@ -219,7 +219,7 @@ var WHW = (function () {
         tt.onclick = function () { closeAll(); try { WHP.title(); } catch (e) { } };
         var ls = el('button', 'gx-sb', 'Lessons'); ls.type = 'button';
         ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
-        S.appendChild(GX.row('Game', [nw, ls, tt]));
+        S.appendChild(GX.row('Play', [nw, ls, tt]));   // not 'Game' again under the Game section heading
         tableRows(S);
       },
       sound: function (S) {
