@@ -249,6 +249,7 @@ function battleChoice(G, s, ms, L) {
       cards.sort(function (a, b) { return b._v - a._v; }); return cards[0]._v > 0.5 || units(foe) >= 4 ? cards[0] : { t: 'bcard', c: null };
     case 'cont': return { t: units(me) > 0 && (B.round || 0) < 12 && (r >= 0.9 || units(foe) <= 1) ? 'cont' : 'cease' };   // leaders only, or 12 rounds without a result: stop, or the battle can go on for ever
     case 'retreat': var rt = ms.filter(function (m) { return m.t === 'retreat'; }); var w = ms.filter(function (m) { return m.t === 'walls'; })[0]; if (r < 0.6 && w) return w; if (r < 0.5 && rt.length && settleVal(B.to) < 1) return rt[0]; return { t: 'stand' };
+    case 'cas': return { t: 'cas', k: 'r' };   // keep the cataphracts: skutatoi fall first
     case 'extend': return { t: units(me) >= units(foe) + 2 && bElites(me) > 0 ? 'extend' : 'stop' };
     case 'advance': if (inAt(G, B.to) && armySide(G.IN[B.to]) !== s && units(me) >= units(G.IN[B.to]) + 1) return { t: 'adv' }; return evalMoves(G, s, ms, 'hard');
   }

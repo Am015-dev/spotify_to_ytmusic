@@ -462,3 +462,16 @@ body.dirshot .t2fly { display: none; }   /* the shot already frames the rival's 
 .t2turn[data-side=g] .tt.now i svg *, .t2turn[data-side=d] .tt.now i svg * { stroke: #fff8e6; }
 .t2turn .tt.nx i { box-shadow: 0 0 0 2px #8a6326; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2top { flex-wrap: wrap !important; } #t2turnw { order: 9; flex: 1 1 100%; margin-top: 6px; } .t2turn .tt { width: 34px; height: 36px; } .t2turn .tt i { width: 28px; height: 28px; } .t2turn .tt.now i { width: 34px; height: 34px; } .t2turn .tt i svg { width: 20px; height: 20px; } .t2turn .ta { width: 8px; } }
+
+/* retreat choice: the battle tray goes see-through so the glowing regions under it can be tapped (fidelity pass) */
+body.t2 #t2bt.on.thru { pointer-events: none; opacity: .55; }
+body.t2 #t2bt.on.thru .t2tok { pointer-events: auto; }
+/* phone tracks (UI round 2): the label shrinks and loses its icon so the sockets keep their width; the road bead sits on the track, not over the label */
+@media (max-width: 699px) {
+  body.t2 #t2rim .t2tr { padding: 0 4px; gap: 4px; } body.t2 #t2rim .t2tr svg { display: none; }
+  body.t2 #t2rim .t2tr em { font-size: 11px !important; letter-spacing: 0 !important; }
+  body.t2 #t2rim .t2tr .sq { min-width: 0; }
+  body.t2 #t2rim .t2tr .sq i.pawn { width: 10px !important; height: 10px !important; flex: 0 0 10px; }
+}
+body.t2 #t2rim .t2tr .sq { position: relative; }   /* the road bead is placed on its own track (it hung off the rim's top edge) */
+body.t2 #t2rim .t2tr .sq i.pawn { top: 50% !important; margin-top: 0 !important; transform: translateY(-50%); }

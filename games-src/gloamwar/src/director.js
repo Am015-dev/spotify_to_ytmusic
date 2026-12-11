@@ -49,6 +49,15 @@ DIR.fit = function (rids, FR, kMin, kMax) {
 DIR.kRead = function () { var px = DIR.regPx(), want = innerWidth < 700 ? 64 : 72; return MV.k * want / Math.max(10, px); };   // the zoom where a region reads (>= 64 px phone, 72 px PC)
 DIR.kMax = function () { return Math.min(MV.maxK || 3, DIR.kWhole() * (innerWidth < 700 ? 3.4 : 2.6)); };
 // glide the camera there (CSS transform transition on the map, one label pass at the end)
+DIR.landX = function () {   // the outermost region edges in map units: the overview never shows painted frame or bare table beside the land
+  if (!DIR._land) { var x0 = 1e9, x1 = -1e9; REGIONS.forEach(function (r) { (r.poly || []).forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); }); }); DIR._land = [x0, x1]; } return DIR._land;
+};
+DIR.clampHome = function (cam) {
+  var V = DIR.view(), b = document.getElementById('board'); if (!cam || !V || !b) return cam; var bl = b.getBoundingClientRect().left, L = DIR.landX();
+  var m = window.TB && TB.on && TB.on() && !(TB.flat && TB.flat()) ? V.w * .1 : 0;   // a tilted table narrows toward the top: keep a margin so no wedge of bare table shows
+  if ((L[1] - L[0]) * cam.k + m < V.w) { cam.tx = V.cx - bl - (L[0] + L[1]) / 2 * cam.k; return cam; }   // the whole land fits: centre it
+  var hi = V.l - bl - L[0] * cam.k, lo = V.r + m - bl - L[1] * cam.k; cam.tx = Math.max(lo, Math.min(hi, cam.tx)); return cam;   // west of the land is painted sea (fine); east of it the map ends at once
+};
 DIR.glide = function (cam, ms, why, done) {
   var m = document.getElementById('map'); if (!cam || !m) { if (done) done(); return; }
   var same = Math.abs(cam.k - MV.k) < .002 && Math.abs(cam.tx - MV.tx) < 2 && Math.abs(cam.ty - MV.ty) < 2; if (same) { if (done) done(); return; }
@@ -81,7 +90,7 @@ DIR.homeRids = function () {
   var bt = T2.bestTarget || ''; if (bt.indexOf('r:') === 0) add(bt.slice(2)); if (bt === 'relic' && G.F) add(G.F.loc);
   var ks2 = Object.keys(on); return ks2.length ? ks2 : (G.F && REG[G.F.loc] ? [G.F.loc] : []);
 };
-DIR.homeCam = function () { var r = DIR.homeRids(); if (!r.length) return null; var kMin = Math.max(DIR.kWhole(), Math.min(DIR.kRead() * .82, DIR.kMax())); return DIR.fit(r, r.length > 1 ? .86 : .5, kMin, DIR.kWhole() * (innerWidth < 700 ? 2.6 : 2.2)); };
+DIR.homeCam = function () { var r = DIR.homeRids(); if (!r.length) return null; var kMin = Math.max(DIR.kWhole(), Math.min(DIR.kRead() * .82, DIR.kMax())); return DIR.clampHome(DIR.fit(r, r.length > 1 ? .86 : .5, kMin, DIR.kWhole() * (innerWidth < 700 ? 2.6 : 2.2))); };
 DIR.home = function (instant, why) {
   if (!DIR.on() && !instant) return; var cam = DIR.homeCam(); if (!cam) return;
   if (instant) { var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.inCam = true; MV.k = cam.k; MV.tx = cam.tx; MV.ty = cam.ty; try { MV.apply(); MV.labels(); MV.edge(); } finally { DIR.inCam = false; } DIR.homeK = cam.k; DIR.pin(); return; }

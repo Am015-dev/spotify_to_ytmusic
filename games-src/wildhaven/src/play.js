@@ -517,7 +517,7 @@ var WHP = (function () {
     var ids = []; res.forEach(function (x) { x.an.forEach(function (id) { ids.push(id); }); });
     ids.slice(0, 6).forEach(function (id, i) {
       var a = WH.CARD[id] || {}, f = el('figure', 'wh-brka'); f.style.animationDelay = (0.45 + i * 0.35) + 's';
-      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); }
+      var u = WHART.url('a-' + id.slice(1)); if (u) { var im = el('img'); im.src = u; im.alt = ''; f.appendChild(im); } else if (WHART.emoji(id)) f.appendChild(el('span', 'wh-brkemo', WHART.emoji(id)));
       f.appendChild(el('figcaption', '', WHR.nm(id)));
       if (a.ap) f.appendChild(el('em', '', '+' + a.ap));
       row.appendChild(f);
@@ -790,7 +790,8 @@ var WHP = (function () {
     var sl = el('p', 'wh-solo', SOLO); sl.hidden = quick.n !== 0;
     w.appendChild(seg('Rivals', [[0, 'Solo'], [1, '1'], [2, '2'], [3, '3']], quick.n, function (v) { quick.n = v; sl.hidden = v !== 0; }));
     w.appendChild(seg('Level', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], quick.lvl, function (v) { quick.lvl = v; }));
-    w.appendChild(seg('Length', [[0, 'Full game: until the tracks meet'], [18, 'Short variant: 18 rounds']], quick.len, function (v) { quick.len = v; }));
+    w.appendChild(seg('Length', [[0, 'Full'], [18, '18 rounds']], quick.len, function (v) { quick.len = v; }));   // short labels: the row stays one line like Rivals and Level
+    w.appendChild(el('p', 'wh-solo', 'Full: the game ends when the appeal and conservation tracks meet.'));
     w.appendChild(sl);
     var qb = el('button', 'wh-primary', 'Start quick game'); qb.id = 'wh-qstart'; qb.type = 'button';
     qb.onclick = function () { try { GX.close(); } catch (e) { } T.hidden = true; document.body.classList.remove('wh-titleon'); newGame({ rivals: quick.n, level: quick.lvl, roundLim: quick.n ? quick.len : 0 }); };
