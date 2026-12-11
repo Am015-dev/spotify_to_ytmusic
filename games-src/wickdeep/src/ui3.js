@@ -149,6 +149,7 @@ function startScenario(id, o) {
   o = o || {};
   var party = o.party || C.partyFor(CAMP, UI.goals);
   G = E.newScenario(id, party, { seed: o.seed || ((Date.now() / 1000) | 0), diff: o.tut ? 0 : CAMP.diff, tut: !!o.tut, pickStart: !o.tut && !o.noStart && !/[?&]scn=/.test(location.search) });
+  UI.busy = false; UI.view = null; UI.actId = null;   // a fresh board: nothing of the last game is still playing out
   UI.sel = {}; UI.tab = 0; UI.log = []; UI.pick = null; UI.view = null;
   enterBoard();
 }

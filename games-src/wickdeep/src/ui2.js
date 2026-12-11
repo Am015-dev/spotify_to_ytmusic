@@ -366,7 +366,9 @@ function doMove(mv) {
 async function play(evs) {
   UI.busy = true; UI.fast = false; refresh();
   // every animation step is capped at 3 s: a missing animationend/transitionend (WebKit) can never keep input locked
-  for (var i = 0; i < evs.length; i++) { try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) { console.error(e); } }
+  var g0 = G;   // a new game started while these events play (Continue tapped fast): drop the old game's leftovers, they belong to a board that is gone
+  for (var i = 0; i < evs.length; i++) { if (G !== g0) return; try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 3000); })]); } catch (e) { console.error(e); } }
+  if (G !== g0) return;
   UI.busy = false; UI.view = null; UI.actId = null; $('modc').hidden = true;
   if (CAM.fit) fitCam();
   refresh();
