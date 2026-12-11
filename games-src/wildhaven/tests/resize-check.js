@@ -2,7 +2,8 @@
 // not re-adjust"). Loads the game, plays to a busy board, then resizes LIVE (no reload) through
 //   1280x720 -> 800x600 -> 1920x1080 -> 390x844 -> 1280x720, plus a maximise/restore (1366x768 <-> 1920x1080) and a
 //   devicePixelRatio change (Chromium: CDP), firing resize / visualViewport resize / orientationchange as a browser does.
-// in three states (--states turn,choice,title): your turn, a decision tray open, the title screen. After EACH step:
+// in six states (--states turn,choice,title,quick,rules,result): your turn, a decision tray open, the title, the Quick game window,
+// the Rules book at 'Game end and score', the end-of-game result card. After EACH step:
 //   text    : every visible text in the game lies inside its box: element scrollWidth/Height <= client size (+1) where it clips,
 //             no ellipsis cut, and every text node's line boxes lie inside the nearest visible box that holds it
 //   overlap : no two text boxes in the game overlap (leaf elements with their own text)
@@ -12,7 +13,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const { chromium, webkit, devices } = require(path.join(ROOT, 'games-src', 'node_modules', 'playwright'));
 const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i > -1 ? a[i + 1] : d; };
-const WK = a.includes('--webkit'), SHOTS = arg('--shots', ''), STATES = arg('--states', 'turn,choice,title').split(',');
+const WK = a.includes('--webkit'), SHOTS = arg('--shots', ''), STATES = arg('--states', 'turn,choice,title,quick,rules,result').split(',');
 const file = path.join(ROOT, 'games-src', 'wildhaven', 'wildhaven.html');
 let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m); };
 const STEPS = [[1280, 720], [800, 600], [1920, 1080], [390, 844], [1280, 720], ['max', 1366, 768], ['dpr', 1366, 768], [1366, 768]];
@@ -31,6 +32,7 @@ const AUDIT = (sel) => {
       const t = n.nodeValue.trim(); if (!t) continue;
       const el = n.parentElement; if (!el || seen.has(n) || el.closest('svg, script, style, [aria-hidden=true] .sr, .sr-only')) continue; seen.add(n);
       let ok = true; for (let e = el; e && e !== document.body; e = e.parentElement) if (!vis(e)) { ok = false; break; } if (!ok) continue;
+      const dt = el.closest('details'); if (dt && !dt.open && !el.closest('summary')) continue;   // a closed <details> hides its content
       const r = document.createRange(); r.selectNodeContents(n); const rs = [...r.getClientRects()].filter(q => q.width > 0.5 && q.height > 0.5); if (!rs.length) continue;
       const E = el.getBoundingClientRect(); if (E.width < 1 || E.height < 1) continue;
       // 1. the element that shows the text: its own content box must not overflow where it clips / ellipsizes
@@ -45,7 +47,9 @@ const AUDIT = (sel) => {
         if (CR && C !== holder && (C.scrollWidth <= C.clientWidth + 1 && C.scrollHeight <= C.clientHeight + 1) && (q.left < CR.left - tol || q.right > CR.right + tol || q.top < CR.top - tol || q.bottom > CR.bottom + tol)) { out.push(`cut by ${name(C)}: "${t.slice(0, 30)}"`); break; }
         if (q.right < 0 || q.left > innerWidth || q.bottom < 0 || q.top > innerHeight) { if (!(CR && /(auto|scroll)/.test(getComputedStyle(C).overflowX + getComputedStyle(C).overflowY))) { out.push(`off screen: "${t.slice(0, 30)}"`); break; } }
       }
-      leaves.push([name(holder) + ' "' + t.slice(0, 20) + '"', rs, holder]);
+      // overlap is judged on what can be seen: a line covered by another layer (a sticky header over scrolled text, a dialog) is hidden, not overlapping
+      const seenRs = rs.filter(q => { const hit = document.elementFromPoint((q.left + q.right) / 2, (q.top + q.bottom) / 2); return hit && (hit === holder || holder.contains(hit) || hit.contains(holder)); });
+      if (seenRs.length) leaves.push([name(holder) + ' "' + t.slice(0, 20) + '"', seenRs, holder]);
     }
   });
   // 3. no two pieces of text overlap (different holders, neither inside the other)
@@ -58,6 +62,7 @@ const AUDIT = (sel) => {
 };
 const GEOM = (sel) => { const g = {}; (sel ? [['title', sel]] : [['board', '#wht .wht-board'], ['line', '#wht .wht-line'], ['acts', '#wht .wht-acts']]).forEach(([k, s]) => { const e = document.querySelector(s); if (e) { const r = e.getBoundingClientRect(); g[k] = [r.left, r.top, r.width, r.height].map(v => Math.round(v)); } }); return g; };
 
+const settled = async (pg, sel) => { let prev = '', g; for (let i = 0; i < 20; i++) { g = await pg.evaluate(`(${GEOM})(${sel})`); const busy = await pg.evaluate(() => document.getAnimations().some(an => an.playState === 'running' && an.effect && an.effect.getTiming().iterations !== Infinity)); const k = JSON.stringify(g); if (k === prev && !busy && i > 1) return g; prev = k; await pg.waitForTimeout(200); } return g; };   // windows slide/scale in: measure once still
 (async () => {
   const b = WK ? await webkit.launch() : await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const mk = async (w, h, state) => {
@@ -68,6 +73,12 @@ const GEOM = (sel) => { const g = {}; (sel ? [['title', sel]] : [['board', '#wht
     await pg.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('wh-speed', 'instant'); localStorage.setItem('wh-mute', '1'); localStorage.setItem('wh-words-seen', '{"all":1}'); } catch (e) { } });
     await pg.goto('http://wh.test/'); await pg.waitForTimeout(700);
     if (state === 'title') { await pg.waitForTimeout(400); return { ctx, pg, errs }; }
+    if (state === 'quick') { await pg.click('#wh-quick'); await pg.waitForTimeout(600); return { ctx, pg, errs }; }
+    if (state === 'rules') { await pg.evaluate(() => WHW.page('Game end')); await pg.waitForTimeout(600); return { ctx, pg, errs }; }
+    if (state === 'result') { await pg.evaluate(() => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true;
+      const G = WH.newGame({ players: 2, seed: 77, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] });
+      let n = 0; while (!G.over && n < 5000) { WH.apply(G, WHAI.choose(G, 'normal')); n++; } WHP.load(G, {}); }); await pg.waitForTimeout(1500);
+      await pg.evaluate(() => document.querySelectorAll('.wh-result details').forEach(d => { d.open = true; })); await pg.waitForTimeout(300); return { ctx, pg, errs }; }   // the score table too
     // the same busy board every time: a seeded game, both sides play 14 moves each
     await pg.evaluate(() => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true;
       const G = WH.newGame({ players: 2, seed: 77, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] });
@@ -91,10 +102,10 @@ const GEOM = (sel) => { const g = {}; (sel ? [['title', sel]] : [['board', '#wht
       else { [W, H] = st; label = state + ' ' + W + 'x' + H; if (over) { await cdp.send('Emulation.clearDeviceMetricsOverride'); over = false; await pg.setViewportSize({ width: W + 1, height: H }); } await pg.setViewportSize({ width: W, height: H }); }
       await pg.evaluate(() => { try { window.dispatchEvent(new Event('resize')); window.visualViewport && visualViewport.dispatchEvent(new Event('resize')); window.dispatchEvent(new Event('orientationchange')); } catch (e) { } });
       await pg.waitForTimeout(700);
-      const sel = state === 'title' ? JSON.stringify('#wh-title') : '', v = await pg.evaluate(`(${AUDIT})(${sel})`), g = await pg.evaluate(`(${GEOM})(${sel})`);
+      const sel = { title: '#wh-title', quick: '.gx-drawer.on', rules: '.gx-drawer.on', result: '.wh-result' }[state] ? JSON.stringify({ title: '#wh-title', quick: '.gx-drawer.on', rules: '.gx-drawer.on', result: '.wh-result' }[state]) : '', g = await settled(pg, sel), v = await pg.evaluate(`(${AUDIT})(${sel})`);
       if (v.length) { bad(`${label}: ${v.length} text issues`); v.slice(0, 6).forEach(x => console.log('   ' + x)); }
       // live = fresh: the same size loaded from scratch lays out the same
-      const key = state + W + 'x' + H; if (!fresh[key]) { const f = await mk(W, H, state); fresh[key] = await f.pg.evaluate(`(${GEOM})(${sel})`); await f.ctx.close(); }
+      const key = state + W + 'x' + H; if (!fresh[key]) { const f = await mk(W, H, state); fresh[key] = await settled(f.pg, sel); await f.ctx.close(); }
       const diff = Object.keys(fresh[key]).filter(k => !g[k] || g[k].some((x, i) => Math.abs(x - fresh[key][k][i]) > 3));
       if (diff.length) bad(`${label}: not re-measured live: ${diff.map(k => k + ' live ' + (g[k] || '-') + ' fresh ' + fresh[key][k]).join('; ')}`);
       if (!v.length && !diff.length) console.log(`ok ${label}: text inside its boxes, layout = fresh load`);
