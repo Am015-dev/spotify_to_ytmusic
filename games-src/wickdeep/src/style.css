@@ -926,3 +926,9 @@ body.zfig #zin,body.zfig #zout{visibility:hidden}
 html.desk .gx-main{grid-template-rows:minmax(0,1fr) 280px!important}
 html.desk .gx-dock{height:280px;overflow-y:auto;overflow-x:hidden}
 body.nx-quiet #nring{visibility:hidden!important}   /* quiet guide: the next step is not shown unless Hint is tapped */
+/* review fixes: the title hero row fits and is centred; menu pills grow with their word */
+#start .heroes{width:auto!important;max-width:calc(100vw - 24px);display:flex;justify-content:center;gap:8px;margin-left:auto;margin-right:auto}
+#start .heroes .hpick{flex:0 1 76px;min-width:0}
+#setd .gx-set-nav{flex-wrap:wrap}#setd .gx-chip{width:auto!important;min-width:44px;padding:0 12px!important;border-radius:22px!important;white-space:nowrap}
+html.desk h3.dh{display:inline-block;background:rgba(14,9,6,.88);border:1px solid #6b4a24;border-radius:6px;padding:3px 8px;position:relative;z-index:2}   /* desk column headings stay readable over the table art */
+html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%,#1d130b 55%,#0c0806 100%)}   /* a lit table from the first frame: never a black void while the art decodes */
