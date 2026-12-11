@@ -50,7 +50,7 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
     return `<div class="toast${fresh?' fresh':''}" role="alert" title="${esc(t.t)}"><b>💥 Ouch!</b> ${esc(bfCap(first,6))}</div>`};
   const _p=promptHTML;promptHTML=function(me){let h=_p(me);if(!tbPh()||!G||!G.q||me<0||sideToAct()!==me||!P(me).human)return h;const q=G.q;let s='';
     if(q.kind==='help')s=`${P(q.from).nm.split(/[ ,]/)[0]} offers ${q.n} treasure${q.n===1?'':'s'}. Help?`;
-    else if(q.kind==='rescue')s='Caught! Escape, or take Bad Stuff?';
+    else if(q.kind==='rescue')s='Caught! Escape, or take Mishap?';
     else if(q.kind==='pick')s=bfCap(String(q.text||'Choose one.').replace(/<[^>]+>/g,''),8);
     else if(q.kind==='ward')s='A curse is coming! Cancel it?';
     else if(q.kind==='glue')s='Make them roll again?';
@@ -100,11 +100,19 @@ function spareFace(p){const used=new Set((G&&G.pl||[]).map(q=>String(q.nm||'').s
 // ---- readable table (rd.css): the centre card is the stage, the hand is whole cards, the picked card grows off the stage ----
 function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;const ph=document.documentElement.classList.contains('ph');const n=hd.querySelectorAll(':scope>.card').length;if(!n)return;
   const gap=ph?6:12,room=hd.clientWidth-(ph?8:16);let w;if(ph){const per=Math.max(1,Math.min(n,Math.floor((room+gap)/(82+gap))));w=Math.min(110,Math.floor((room-gap*(per-1))/per))}else{let g=gap;if(n*120+(n-1)*g>room)g=6;w=Math.floor((room-g*(n-1))/n);w=Math.min(innerWidth>=1700&&innerHeight>=1000?164:132,w);let ov=0;if(w<100){w=100;g=Math.floor((room-n*w)/Math.max(1,n-1));if(g<0){ov=g;g=0}}hd.style.setProperty('--rdhgap',g+'px');hd.style.setProperty('--rdhov',ov+'px')}  // PC: always one row (overlap a little past 100px)
+  if(ph&&innerWidth<=innerHeight&&innerHeight<600)w=Math.min(w,82);  // small portrait phone: a smaller hand so the table keeps its room
+  if(ph&&innerWidth>innerHeight)w=Math.min(w,Math.max(50,Math.floor((innerHeight-250)*.34)));  // phone landscape: cards sized to the free band under the board
   hd.style.setProperty('--rdhw',w+'px');
+  // short phones: a hand wider than one row never hides row 2 under the bar: 2 rows overlap vertically (names stay on top, every card's centre stays tappable);
+  // 9+ cards (3 rows) fan sideways instead
+  hd.classList.remove('rdfan','rdfan2');hd.style.removeProperty('--rdvov');
+  const shortPh=ph&&matchMedia('(max-height:700px)').matches,per0=Math.max(1,Math.floor((room+gap)/(w+gap)));
+  if(shortPh&&n>per0&&n<=per0*2&&innerHeight>innerWidth)hd.classList.add('rdfan2');
+  else if(shortPh&&n>per0&&innerWidth>innerHeight){const ov=Math.min(-4,Math.floor((room-n*w)/(n-1)));hd.classList.add('rdfan');hd.style.setProperty('--rdhov',ov+'px')}  // landscape: one fanned row, slices overlap sideways  // 9+ cards keep the one-row-plus-peek scroll
   // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
-  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),show=Math.min(rows,ph&&!matchMedia('(max-height:700px)').matches?2:1);
-    const cs=getComputedStyle(hd);const peek=rows>show?26:0;hd.style.minHeight=(show*c0.offsetHeight+(show-1)*gap+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
-// the stage card: the full text (and a monster's Bad Stuff), not the 7-word teaser
+  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph&&!hd.classList.contains('rdfan')?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),f2=hd.classList.contains('rdfan2'),show=Math.min(rows,ph&&(f2||!matchMedia('(max-height:700px)').matches)?2:1);if(f2)hd.style.setProperty('--rdvov',(-Math.round(c0.offsetHeight*.2))+'px');
+    const cs=getComputedStyle(hd);const peek=rows>show?26:0;const vo=f2?Math.round(c0.offsetHeight*.2):0;hd.style.minHeight=(show*c0.offsetHeight+(show-1)*gap-vo+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
+// the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
   cx.innerHTML=esc(c.x||'')+(c.t==='monster'&&c.badt?`<b class="bad">${esc(c.badt)}</b>`:'');

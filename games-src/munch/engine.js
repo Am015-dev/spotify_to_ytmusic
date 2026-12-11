@@ -90,7 +90,7 @@ function choose(who,why,opts,cont,text){if(!opts.length){resume(cont,null);retur
   if(!P(who).human){resume(cont,aiPick(P(who),why,opts,cont));return}
   G.q={who,kind:'pick',why,opts,cont,text:text||''}}
 function resume(cont,v){const h=CONT[cont.k];if(!h){console.error('no continuation '+cont.k);return}h(cont,v);if(!G.q)runOps()}
-// the op queue: Bad Stuff and curses are lists of ops applied in order; a choice pauses the queue
+// the op queue: Mishap and curses are lists of ops applied in order; a choice pauses the queue
 function queue(p,ops,src,front){const it=ops.map(op=>({p:p.i,op,src}));if(front)G.ops.unshift(...it);else G.ops.push(...it)}
 function runOps(){while(G.ops.length&&!G.q&&!G.winner){const o=G.ops.shift();applyOp(P(o.p),o.op,o.src)}
   if(!G.q&&!G.ops.length&&G.then){const t=G.then;G.then=null;THEN[t]()}}
@@ -266,7 +266,7 @@ function rescueOpts(p,r){const c=mdef(runMon(r));const o=[];for(const id of p.ha
 // after a successful escape, a holder of Sticky Paste may force a reroll
 function finishRun(r){const cb=G.cb;
   if(r.ok&&!r.glued){const holders=alive().filter(o=>o.i!==r.w&&o.hand.some(id=>cd(id).sp==='glue'));for(const o of holders){if(o.human){G.q={who:o.i,kind:'glue',run:cb.runs.indexOf(r)};return}if(aiGlue(o,r)){useGlue(o,r);return}}}
-  r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Bad Stuff from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
+  r.done=true;if(!r.ok){const p=P(r.w),c=mdef(runMon(r));lg(p.i,`Mishap from ${c.n}. ${c.badt}`);fx('bad',p.i);queue(p,c.bad||[],runMon(r).id);G.then='run';runOps();return}
   nextRun()}
 function useGlue(o,r){const id=o.hand.find(x=>cd(x).sp==='glue');o.hand.splice(o.hand.indexOf(id),1);discard(id);r.glued=true;r.auto=false;lg(o.i,`${o.nm} throws ${cd(id).n}. ${P(r.w).nm} is stuck and must roll again!`);roll(r)}
 // ---- turn flow [R §4] ----

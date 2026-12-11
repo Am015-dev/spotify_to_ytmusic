@@ -22,7 +22,7 @@ Dir: /tmp/claude-0/-home-user-spotify-to-ytmusic/61aa2836-4f6e-5746-8b8d-f8a3978
 Stopped at ~125 actions, game unfinished: me Lv9 (needs a monster kill), Grub Lv9, Tansy 6, Morwen 1.
 
 ## 1. Goal / turn
-First to level 10 wins; level 10 must come from killing a monster. A turn: play cards from hand (races, classes, items), kick open the door; monster = fight it (strength = level + items vs monster), win = level + treasure, lose = run away roll or Bad Stuff; no monster = loot or fight a monster from hand; then tidy up (sell items worth 1000 for a level), hand limit 5, end turn. Rivals interrupt with curses, buff monsters, ask for help.
+First to level 10 wins; level 10 must come from killing a monster. A turn: play cards from hand (races, classes, items), kick open the door; monster = fight it (strength = level + items vs monster), win = level + treasure, lose = run away roll or Mishap; no monster = loot or fight a monster from hand; then tidy up (sell items worth 1000 for a level), hand limit 5, end turn. Rivals interrupt with curses, buff monsters, ask for help.
 
 ## 2. Fights
 - Pinch Mites 1: won, weak monster, I was strong (said you'd win).
