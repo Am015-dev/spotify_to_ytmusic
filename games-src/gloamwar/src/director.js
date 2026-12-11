@@ -54,6 +54,7 @@ DIR.landX = function () {   // the outermost region edges in map units: the over
 };
 DIR.clampHome = function (cam) {
   var V = DIR.view(), b = document.getElementById('board'); if (!cam || !V || !b) return cam; var bl = b.getBoundingClientRect().left, L = DIR.landX();
+  if (!(window.TB && TB.on && TB.on())) { var bt = b.getBoundingClientRect().top, mh = MAPH * cam.k; if (mh > V.h) cam.ty = Math.min(V.t - bt, Math.max(V.b - bt - mh, cam.ty)); }   // flat board: no band of bare table above or below the map
   var m = window.TB && TB.on && TB.on() && !(TB.flat && TB.flat()) ? V.w * .1 : 0;   // a tilted table narrows toward the top: keep a margin so no wedge of bare table shows
   if ((L[1] - L[0]) * cam.k + m < V.w) { cam.tx = V.cx - bl - (L[0] + L[1]) / 2 * cam.k; return cam; }   // the whole land fits: centre it
   var hi = V.l - bl - L[0] * cam.k, lo = V.r + m - bl - L[1] * cam.k; cam.tx = Math.max(lo, Math.min(hi, cam.tx)); return cam;   // west of the land is painted sea (fine); east of it the map ends at once
@@ -99,13 +100,20 @@ DIR.home = function (instant, why) {
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
 DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); DIR.nudge(); };
 DIR.nudge = function () {   // your tap lit a place at the edge or off the view: slide (same zoom) just enough to bring it into the central 70%, once per lit place
-  var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : bt === 'relic' ? 'company' : null; if (!rid || (rid !== 'company' && !REG[rid]) || !DIR.dec || DIR.moving || DIR.userPanned || !T2.myTurn()) return;
-  var key = G.log.length + ':' + T2.sel + ':' + rid; if (DIR.nudged === key) return; DIR.nudged = key;
-  var V = DIR.view(), el = document.getElementById(rid === 'company' ? 'company' : 'rg-' + rid), o = el && el.getBoundingClientRect(); if (!V || !o || !o.width) return;
-  var p = { x: o.left + o.width / 2, y: o.top + o.height / 2, s: Math.sqrt(o.width * o.height) }; if (p.x >= V.l + V.w * .15 && p.x <= V.r - V.w * .15 && p.y >= V.t + V.h * .15 && p.y <= V.b - V.h * .15) return;
+  var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : bt === 'relic' ? 'company' : null; if (!rid || (rid !== 'company' && !REG[rid]) || DIR.busy() || DIR.moving || DIR.userPanned || !T2.myTurn() || SIMPLE.pending) return;
+  var key = G.log.length + ':' + T2.sel + ':' + rid + ':' + MV.k.toFixed(3) + ':' + Math.round(MV.tx) + ':' + Math.round(MV.ty);   // any camera move since: look again if (DIR.nudged === key) return; DIR.nudged = key;
+  var V = DIR.view(), p = null, bd = document.getElementById('board'); if (!V || !bd) return;
+  if (!(window.TB && TB.on && TB.on())) {   // flat board: from the map data and the camera (WebKit can report a region's box from before a camera move)
+    var bq = bd.getBoundingClientRect(), mx0, my0, sz;
+    if (rid === 'company') { var cp = TB.coPos(G); mx0 = cp[0]; my0 = cp[1] - 14; sz = 60; } else { var pl = REG[rid].poly || [[REG[rid].x, REG[rid].y]], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; pl.forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }); mx0 = (x0 + x1) / 2; my0 = (y0 + y1) / 2; sz = Math.sqrt((x1 - x0) * (y1 - y0)); }
+    p = { x: bq.left + MV.tx + mx0 * MV.k, y: bq.top + MV.ty + my0 * MV.k, s: sz * MV.k };
+  } else { var el = document.getElementById(rid === 'company' ? 'company' : 'rg-' + rid), o = el && el.getBoundingClientRect(); if (!o || !o.width) return; p = { x: o.left + o.width / 2, y: o.top + o.height / 2, s: Math.sqrt(o.width * o.height) }; } if (p.x >= V.l + V.w * .15 && p.x <= V.r - V.w * .15 && p.y >= V.t + V.h * .15 && p.y <= V.b - V.h * .15) return;
   var mx = V.w * .15 + p.s / 2, my = V.h * .15 + p.s / 2, cl = function (v, lo, hi) { return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)); };
   var dx = cl(p.x, V.l + mx, V.r - mx) - p.x, dy = cl(p.y, V.t + my, V.b - my) - p.y; if (Math.abs(dx) + Math.abs(dy) < 4) return;
-  DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: MV.tx + dx, ty: MV.ty + dy }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
+  var bq2 = bd.getBoundingClientRect(), tx1 = MV.tx + dx, ty1 = MV.ty + dy, mw = MAPW * MV.k, mh = MAPH * MV.k;   // never slide past the map's edge (no band of bare table)
+  if (mw > V.w) tx1 = Math.min(V.l - bq2.left, Math.max(V.r - bq2.left - mw, tx1)); if (mh > V.h) ty1 = Math.min(V.t - bq2.top, Math.max(V.b - bq2.top - mh, ty1));
+  if (Math.abs(tx1 - MV.tx) + Math.abs(ty1 - MV.ty) < 4) return;
+  DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: tx1, ty: ty1 }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
 };
 DIR.closeDecide = function () { if (DIR.dec) { var a = DIR.dec.at, p = a && DIR.ctr(a.rid); DIR.dec.at1 = p ? { x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; DIR.dec.t1 = DIR.vt(); DIR.dec.k1 = MV.k; DIR.dec.tx1 = Math.round(MV.tx); DIR.dec.ty1 = Math.round(MV.ty); DIR.dec.user = !!DIR.userPanned; DIR.dec = null; } DIR.userPanned = false; };
 // ---------------------------------------------------------------- reading a move before it happens (the engine on a copy: same dice, same result)
@@ -210,6 +218,7 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
       DIR.push({ kind: 'wide', side: sideToAct(G) === T2.me() ? other(T2.me()) : sideToAct(G), cap: cap, rids: rr.slice(0, 6), moves: mv, replay: false, wide: true, dur: 700, hold: 800, to: rr[rr.length - 1] }); return;
     }
     DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
+    if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) { later(step, 20); }   // the rival is done but the table still holds: let the turn come to you (an empty tray with 'Pick up a die' was a stall)
     if (DIR.on() && !DIR.dec) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
     DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.openDecide();
   }, DIR.ms(140));
@@ -286,7 +295,7 @@ DIR.catcher = function () {
   var up = function (e) { if (!st) return; var s = st; st = null; if (s.drag) return; e.stopPropagation(); e.preventDefault(); DIR.swallow = Date.now(); DIR.skip(); };
   document.addEventListener('pointerup', up, true);
   ['click', 'touchend', 'mouseup'].forEach(function (k) { document.addEventListener(k, function (e) { if ((DIR.busy() && !inUI(e) && !(st && st.drag)) || (DIR.swallow && Date.now() - DIR.swallow < 450)) { if (k !== 'touchend' || DIR.busy()) { e.stopPropagation(); if (k === 'click') e.preventDefault(); } } }, true); });
-  var b = document.getElementById('board'); if (b) { b.addEventListener('wheel', function () { if (DIR.busy()) DIR.userCam = true; if (DIR.dec) DIR.userPanned = true; }, { passive: true }); b.addEventListener('pointermove', function (e) { if (e.buttons && DIR.dec) DIR.userPanned = true; }, { passive: true }); ['pointerup', 'touchend', 'wheel'].forEach(function (k) { b.addEventListener(k, function () { setTimeout(function () { if (!DIR.moving) DIR.pin(); }, 90); }, { passive: true }); }); }
+  var b = document.getElementById('board'); if (b) { b.addEventListener('wheel', function () { if (DIR.busy()) DIR.userCam = true; if (DIR.dec) DIR.userPanned = true; }, { passive: true }); var pd = null; b.addEventListener('pointerdown', function (e) { pd = { x: e.clientX, y: e.clientY }; }, { passive: true }); b.addEventListener('pointermove', function (e) { if (e.buttons && DIR.dec && pd && Math.abs(e.clientX - pd.x) + Math.abs(e.clientY - pd.y) > 10) DIR.userPanned = true; }, { passive: true });   /* a tap's tiny finger movement is not a pan */ ['pointerup', 'touchend', 'wheel'].forEach(function (k) { b.addEventListener(k, function () { setTimeout(function () { if (!DIR.moving) DIR.pin(); }, 90); }, { passive: true }); }); }
 };
 DIR.replay = function () {   // long-press Undo: the rival's last turn again, the same shots (camera, sentence, the moves as ghost trails)
   var L = DIR.lastTurn; if (!L || !L.length || DIR.busy()) return false;
