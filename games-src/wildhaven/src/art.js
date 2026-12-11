@@ -10,6 +10,16 @@ var WHART = (function () {
     eur: 'ui-cont-europe', water: 'ui-req-water', rock: 'ui-req-rock' };
   var BLD = { kiosk: 'ui-kiosk', pavilion: 'ui-pavilion', enc1: 'ui-enclosure', enc2: 'ui-enclosure', enc3: 'ui-big-enclosure',
     enc4: 'ui-big-enclosure', enc5: 'ui-big-enclosure', petting: 'ui-petting-zoo', reptile: 'ui-reptile-house', aviary: 'ui-large-aviary' };
+  /* Reused art whose subject is a different animal (or a person) than the card's name (review 10 Dec: "the picture can't be trusted").
+     Those cards show the animal's emoji in a medallion instead; a correct painting stays. Subjects: ART-MAP.md. */
+  var EMO = { 402: '🦁', 410: '🦦', 414: '🦝', 415: '🦝', 418: '🐈', 419: '🦡', 420: '🦦', 421: '🦭', 422: '🦭', 423: '🦭', 425: '🦇',
+    426: '🐘', 427: '🦏', 428: '🦒', 429: '🦓', 430: '🦛', 431: '🐘', 432: '🦏', 433: '🐼', 434: '🐾', 435: '🐾', 436: '🦬', 437: '🐂',
+    439: '🦙', 440: '🐾', 441: '🦬', 445: '🦔', 446: '🐾', 447: '🦘', 448: '🐨', 450: '🐾',
+    470: '🐍', 471: '🐢', 474: '🐍', 475: '🐍', 476: '🦎', 477: '🦎', 478: '🦎', 480: '🐊', 481: '🐢', 484: '🐢', 485: '🐍', 486: '🦎',
+    487: '🐍', 489: '🐊', 491: '🦎', 492: '🐍', 493: '🦎', 497: '🦩', 501: '🦚', 511: '🦩', 525: '🐹', 526: '🦙', 527: '🦜', 528: '🦘' };
+  for (var pr = 451; pr <= 468; pr++) EMO[pr] = '🐒';
+  Object.keys(EMO).forEach(function (n) { delete have['a-' + n]; });
+  function emoji(id) { var m = /^a?(\d+)$/.exec(String(id)); return m ? EMO[+m[1]] || null : null; }
   function url(stem) { return stem && have[stem] ? 'media/' + stem + '.webp' : null; }
   /* Every slot (window.WH_SLOTS, from slots.py) is a stable file name. A present file is checked once with new Image(); if it fails
      (onerror) the stem is dropped from `have` and every <img> of it is hidden, so the drawn fallback under it shows. Any <img> that
@@ -45,6 +55,7 @@ var WHART = (function () {
     motion: function () { try { if (window.WH_TURBO) return false; if (/[?&]fx=1/.test(location.search) || localStorage.getItem('wh-fx') === '1') return true; return !navigator.webdriver && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Element.prototype.animate === 'function'; } catch (e) { return false; } },
     url: url, img: img, slot: slot, has: function (s) { return !!have[s]; },
     card: function (id) { return url(cardStem(String(id))); },
+    emoji: emoji,   /* the stand-in for a card whose picture would show the wrong animal */
     icon: function (key) { return ICON[key] ? url(ICON[key]) : null; },   /* sci (research) has no picture */
     bld: function (type) { return BLD[type] ? url(BLD[type]) : null; }
   };

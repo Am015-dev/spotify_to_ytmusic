@@ -150,8 +150,9 @@ var UI = (function () {
     else if (U.sel.length) s = U.sel.length < 3 ? 'Add gems in line, or Take' : 'Tap Take';
     else if (onlyRefill()) s = 'No moves: refill the board';
     else s = 'Take gems, or buy a jewel';
-    el.textContent = s; el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long');   // a long recap gets a third, smaller line instead of an ellipsis
+    el.textContent = s; fitStatus();
   }
+  function fitStatus() { var el = $('#status'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }   // a long recap gets a third, smaller line instead of an ellipsis
   // iOS can place the page below the status bar and still report the inset (a 62 px empty band): keep only the part the viewport reaches (orch/IPHONE-BAND.md)
   function fixInsets() {
     var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
@@ -173,12 +174,18 @@ var UI = (function () {
   function winSync() { var g = G(), ph = !$('#app').classList.contains('wide'), n = winNeed(), st = g && g.pend && g.pend.h === 'steal' && g.turn === 0; document.documentElement.classList.toggle('steal', !!st); winSet(ph && g && !g.over ? n || WIN.man : null); }
   function winTap(w) { if (WIN.open === w) { WIN.man = null; if (winNeed() === 'mkt' && U.mode === 'res') { U.mode = null; U.resGold = null; } } else WIN.man = w; LS('oa_win', WIN.man || null); render(); }
   function layout() {
+    layoutGrid(); fitStatus();
+  }
+  function layoutGrid() {
     fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
-    if (wide) { // PC: market left, board centre (Take / Refill under it), players, patrons and favours docked right
-      var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, RW = Math.round(Math.min(440, Math.max(390, W * .27))), ah = $('#sact').offsetHeight || 56;
-      var cl = Math.floor(Math.max(56, Math.min(112, (HH - 44 - ah - 36) / 5, (W - RW - 98) / 12.4))), PW = W - RW - (5 * cl + 10) - 48;
-      var chh = Math.floor(Math.min((HH - 44 - 48) / 3, 210)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
-      st.setProperty('--rw', RW + 'px'); st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
+    if (wide) { // PC: rival seat on top, yours at the bottom, market left and board centre between, patrons and favours right
+      var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, ah = $('#sact').offsetHeight || 56;
+      var MH = HH - 44 - $('#rival').offsetHeight - $('#me').offsetHeight - 40;   // the height between the two seats
+      var cl = Math.floor(Math.max(56, Math.min(112, (MH - ah - 14) / 5, (W - 98) / 12.5))), PW = W - (5 * cl + 10) - 24;
+      var chh = Math.floor(Math.min((MH - 24) / 3, 260)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
+      st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
+      var bw = $('#boardwrap').getBoundingClientRect(), sa = $('#sact').getBoundingClientRect(), ov = bw.bottom + 8 - sa.top;   // the patron box or a wrapped seat row can make the middle shorter than estimated
+      if (ov > 0 && cl > 56) st.setProperty('--cell', Math.max(56, cl - Math.ceil(ov / 5)) + 'px');
       var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
     }
     // phone: the board takes what the bar, the status strip, the gem tray and the dock leave; the market lives in a window
@@ -186,6 +193,7 @@ var UI = (function () {
     var rs = document.documentElement.style, W = app.clientWidth - 12, mh = $('#mid').clientHeight - 8 - oh, ah = $('#sact').offsetHeight + 6;
     rs.setProperty('--cell', Math.max(30, Math.floor(Math.min((W - 10) / 5, (mh - ah - 10) / 5, 120))) + 'px');
     var cw = Math.floor(Math.min((Math.min(app.clientWidth, 560) - 28 - 5 * 6) / 6, 84)); rs.setProperty('--cw', cw + 'px'); rs.setProperty('--ch', Math.round(cw * 1.3) + 'px'); rs.setProperty('--rg', '8px');
+    var dk = $('#dock').getBoundingClientRect(); rs.setProperty('--dockh', dk.height ? Math.round(innerHeight - dk.top + 4) + 'px' : '0px');   // windows open above the dock, so its buttons stay reachable
     var bar = $('#bar'), ob = $('#obj'); if (bar && ob) { ob.style.top = Math.round($('#mid').getBoundingClientRect().top + 2) + 'px'; ob.style.left = ''; ob.style.transform = ''; }   // the goal card sits in the bar's lower strip, below the title and the safe area
   }
 
@@ -200,7 +208,7 @@ var UI = (function () {
     setTimeout(function () { d.style.opacity = '0'; }, 420); setTimeout(function () { d.remove(); }, 560);
   }
   function pop(el, txt) { var r = rectOf(el); if (!r) return; var d = document.createElement('div'); d.className = 'pop'; d.textContent = txt; d.style.left = (r.left + r.width / 2 - 14) + 'px'; d.style.top = (r.top - 6) + 'px'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1050); }
-  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+  function toast(t) { var el = $('#toast'), r = $('#boardwrap').getBoundingClientRect(); if (r.width) { el.style.left = Math.round(r.left + r.width / 2) + 'px'; el.style.top = Math.round(r.top + r.height / 2) + 'px'; } el.textContent = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
   function colEl(p, c) { return document.querySelector((p ? '#rival' : '#me') + ' .col[data-c="' + c + '"]'); }
 
   // ---------- doing a move (both sides) with its animation ----------
