@@ -269,13 +269,13 @@
     $('#main').innerHTML = '<div id="stage" style="position:absolute;inset:0">' + side + '<div id="center" style="position:relative"><div id="map"><div class="mhead"><div class="banner"><span class="h1">Act ' + R.act + ': ' + esc(actName) + '</span></div><div class="sub" id="prompt">Pick your next room</div>' + beltHTML() + '</div><div id="mapbox"><div id="sheet"><svg class="lines"></svg></div></div></div></div>' + legend + '</div>';
     var box = $('#mapbox'), sheet = $('#sheet'), n = rows.length, bw = box.clientWidth, bh = box.clientHeight;
     // phone: fit the whole act in the box (rooms 44-56px); only a very short screen scrolls
-    var fitGap = (bh - 220) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? 60 : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;
-    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : 220 + (n - 2) * 52;
+    var TOP = 250, fitGap = (bh - TOP) / (n - 2), horiz = bw > bh * 1.15, NS = horiz ? Math.max(40, Math.min(60, Math.floor((bw - 240) / (n - 2) - 8))) : Math.max(44, Math.min(56, Math.floor(fitGap - 6))), BS = NS + 36;   // rooms never wider than their spacing; the boss and its name get their own band on top
+    var SW = bw, SH = horiz || fitGap - 6 >= 44 ? bh : TOP + (n - 2) * 52;
     sheet.style.width = SW + 'px'; sheet.style.height = SH + 'px';
     var pos = function (r, i) {
       var lat = 0.2 + 0.6 * rows[r][i].x;
-      if (horiz) return { x: r === n - 1 ? SW - 82 : 100 + (SW - 310) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
-      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - 220) * r / (n - 2) };
+      if (horiz) return { x: r === n - 1 ? SW - 82 : 70 + (SW - 240) * r / (n - 2), y: r === n - 1 ? SH / 2 : lat * SH };
+      return { x: r === n - 1 ? SW / 2 : lat * SW, y: r === n - 1 ? 84 : SH - 70 - (SH - TOP) * r / (n - 2) };
     };
     var svg = '';
     rows.forEach(function (row, r) { row.forEach(function (nd, i) { nd.nx.forEach(function (j) { var a = pos(r, i), b = pos(r + 1, j); var lit = (R.pos && R.pos.r === r && R.pos.i === i) || (!R.pos && r === -1); svg += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (lit ? '#b8741a' : '#5a3e22') + '" stroke-width="' + (lit ? 5 : 3) + '" stroke-linecap="round" stroke-dasharray="' + (lit ? '' : '2 9') + '" opacity="' + (nd.done || lit ? .95 : .55) + '"/>'; }); }); });
