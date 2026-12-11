@@ -43,7 +43,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.waitForTimeout(700);   // a person looks before tapping
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
     let changed = false; for (let k = 0; k < 10 && !changed; k++) { await p.waitForTimeout(200); changed = (await sig()) !== before; }
-    if (!changed) { res.dead.push({ what: st.what, at: st.tap, covered: st.covered, turn: st.turn, say: (before.split('|')[8] || '').slice(0, 60) }); fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); await shot(p, { path: path.join(OUT, 'dead-' + res.dead.length + '.png') }); }
+    if (!changed) { res.dead.push({ what: st.what, at: st.tap, covered: st.covered, turn: st.turn, say: (before.split('|')[8] || '').slice(0, 60), diag: await p.evaluate(t => { const e = document.elementFromPoint(t.x, t.y); return { top: e ? e.tagName + '#' + e.id + '.' + String(e.getAttribute('class') || '').slice(0, 40) : 'null', bt: T2.bestTarget, from: T2.from, sel: T2.sel, pend: G.pend ? G.pend.h : '', tg: Object.keys((T2.tg || {}).r || {}).slice(0, 6), busy: !!(window.DIR && DIR.busy()) }; }, st.tap).catch(() => null) }); if (res.dead.length >= 5 && res.dead.slice(-5).every(d => d.turn === st.turn && d.what === st.what)) { res.result = 'stopped: 5 dead taps in a row'; fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); break; } fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); await shot(p, { path: path.join(OUT, 'dead-' + res.dead.length + '.png') }); }
   }
   } catch (e) { res.crash = String(e.message).slice(0, 120); }   // a page crash ends the run but keeps its record
   await shot(p, { path: path.join(OUT, 'zz-end.png') });
