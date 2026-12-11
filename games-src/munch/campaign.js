@@ -40,6 +40,8 @@ function campWatch(){if(!UI.cmp||!G)return;if(!G.winner){CMP_OVER=0;return}
   clearInterval(CMP_FIN);const g=G;UI.cmp=null;if(UI.hintsUser!=null){UI.hints=UI.hintsUser;UI.hintsUser=null}
   if(GXC.active())GXC.finish(g)}
 function campInit(){if(typeof GXC==='undefined'||!window.CAMPAIGN)return;
+  // the brief names every rival at the table, not just the chapter's lead (review r2 #10)
+  try{(window.CAMPAIGN.chapters||[]).forEach(def=>{const s=def.setup||{};const n=Math.max(3,Math.min(6,s.n||(s.names&&s.names.length)||3));const nm=(s.names||[null].concat(HERO_NAMES.filter(h=>h!==def.opponent.name).slice(0,n-1))).slice(1,n).filter(Boolean);if(!nm.includes(def.opponent.name))nm[0]=def.opponent.name;if(nm.length>1)def.opponent.label=(def.boss?'Boss: '+def.opponent.name+' · with ':'Rivals: ')+(a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join(''))(def.boss?nm.filter(x=>x!==def.opponent.name):nm)})}catch(e){}
   GXC.init({game:'doorkick',artBase:'media/',data:window.CAMPAIGN,headButtons:()=>{const b=document.createElement('button');b.type='button';b.className='gxc-ib';b.textContent='Lessons';b.setAttribute('aria-label','Open the lessons');b.addEventListener('click',()=>{GXC.close();if(window.GXST)GXST.picker()});return [b]},startChapter:campStart,isWon:campIsWon,metrics:campMetrics,
     onExit(){clearInterval(CMP_FIN);UI.cmp=null;if(UI.hintsUser!=null){UI.hints=UI.hintsUser;UI.hintsUser=null}G=null;UI.info=true;render()},
     scores:g=>g.pl.map(p=>p.lvl),seats:g=>g.pl.map((p,i)=>({name:p.nm,me:i===0,ai:i?p.lv:undefined}))})}
