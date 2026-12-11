@@ -381,7 +381,7 @@ function float(id, text, cls) {
   var s = toScreen(pos), d = document.createElement('div'); d.className = 'fl ' + (cls || 'info'); d.textContent = text; d.style.left = s.x + 'px'; d.style.top = (s.y - CAM.z * 0.6) + 'px';
   $('floats').appendChild(d); setTimeout(function () { d.remove(); }, 950);
 }
-function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v > 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
+function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v >= 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
 function logLine(t) { UI.log = UI.log || []; UI.log.push(t); if (UI.log.length > 300) UI.log.shift(); }
 async function playEv(e) {
   var v, f;
@@ -416,7 +416,7 @@ async function playEv(e) {
       var at = vf(e.a) || E.fig(G, e.a), tg = vf(e.t) || E.fig(G, e.t); if (!at || !tg) return;
       var mc = $('modc'); mc.innerHTML = ''; mc.hidden = false; clearTimeout(mc._t); mc._t = setTimeout(function () { mc.hidden = true; }, 2500);
       var cards = [e.mod].concat(e.other ? [e.other] : []);
-      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'best' : e.dis ? 'worst' : '') : 'other') + '</small>'; mc.appendChild(d); }); });
+      cards.forEach(function (set, si) { set.forEach(function (x) { var mm = modHTML(x), d = document.createElement('div'); d.className = 'mod ' + mm.cls + (si === 1 ? ' off' : ''); d.innerHTML = mm.t + '<small>' + (si === 0 ? (e.adv ? 'kept: better' : e.dis ? 'kept: worse' : '') : 'not used') + '</small>'; mc.appendChild(d); }); });
       var lab = document.createElement('div'); lab.className = 'modlab'; var mv0 = cards[0].map(function (x) { return modHTML(x).t; }).join(' ');
       lab.textContent = e.nul ? 'Miss!' : (e.x2 ? 'Hit ' + e.base + ' ×2' : 'Hit ' + e.base + ' ' + mv0) + (e.sh ? ' − shield ' + e.sh : '') + ' = ' + e.dmg; mc.appendChild(lab);
       sfx(e.x2 ? 'crit' : e.nul ? 'miss' : 'hit');
