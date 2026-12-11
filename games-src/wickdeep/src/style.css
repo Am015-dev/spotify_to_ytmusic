@@ -357,8 +357,8 @@ html.gx-play #order{top:42px}html.gx-play #goalchip{top:42px}
 #nring.round{border-radius:50%}
 @keyframes nring{0%{box-shadow:0 0 0 2px #1d1408,0 0 0 0 rgba(255,217,138,.8)}100%{box-shadow:0 0 0 2px #1d1408,0 0 0 16px rgba(255,217,138,0)}}
 @media (prefers-reduced-motion:reduce){#nring{animation:none}}
-body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){opacity:.5}
-body.nx-dim #tray .cd .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){opacity:.55}
+body.nx-dim #tray .cd:not(.nx-t):not(:has(.nx-t)):not(.cdbig .cd),body.nx-dim #pbtns .btn:not(.nx-t),body.nx-dim #zoombox,body.nx-dim #tray .itm:not(.nx-t){filter:brightness(.78) saturate(.5)}
+body.nx-dim #tray .cd:not(.cdbig .cd) .half:not(.nx-t),body.nx-dim #tray .cd .basic button:not(.nx-t){filter:brightness(.78) saturate(.5)}   /* dim by darkening, not see-through: text keeps >= 4.5:1 */
 body.nx-dim #tray .cd:has(.nx-t){opacity:1}
 #coach,#legend,#hintbtn{display:none!important}
 #prompt{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
@@ -429,7 +429,7 @@ html.gx-play .gx-bar h1{display:none}
 .cd.wc .tg.tmk i{width:10px;height:10px;border-radius:50%;background:var(--ec);border:1px solid #000}.cd.wc .tg.lost{color:#8a1a1a}.cd.wc .tg.xp{color:#6a4a00}
 .cd.wc .ord1{position:absolute;right:5px;top:30px;bottom:auto;width:auto;height:20px;padding:0 6px;border-radius:10px;background:var(--wax);color:#000;font:700 11px/20px var(--px);border:1.5px solid #000;z-index:3}
 .cd.wc.sel{transform:translateY(-6px);box-shadow:inset 0 0 0 3px var(--hc),inset 0 0 0 5px #efe0bf,0 0 0 3px var(--wax),0 0 16px rgba(232,163,60,.7)}
-.cd.wc.play .half.can{background:rgba(232,163,60,.2);box-shadow:inset 0 0 0 2px var(--wax);cursor:pointer}
+.cd.wc.play .half.can{background:#eed4a5;box-shadow:inset 0 0 0 2px var(--wax);cursor:pointer}
 .cd.wc.play .half.can.pick{background:rgba(232,163,60,.45)}
 .cd.wc.play .half.no{opacity:.45;background:#cbbfa6}
 .cd.wc .basic{display:flex;gap:4px;padding:3px 5px 5px}
@@ -916,3 +916,6 @@ body.nxzh #zin,body.nxzh #zout{visibility:hidden}
 }
 body.zfig #zin,body.zfig #zout{visibility:hidden}
 @media (min-width:701px){.pile em,.cd.wc .art.pa .gem,.pname em,.tevk,.townp h4,.tact h4,.tactr small{font-size:14px!important}.cd.wc .art.pa .gem{min-width:20px;height:20px;line-height:17px}}
+
+/* contrast: a solid parchment base under the painted card art, so card text is measured (and seen) on cream, never on the table */
+.cd.wc{background-color:#efe0bf}
