@@ -22,6 +22,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; };
       const ctr = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; };
       const dlg = document.querySelector('#arcev [data-primary], .gxc-btn.go'); if (dlg && vis(dlg)) return { tap: ctr(dlg), what: 'dialog' };
+      const bk = document.getElementById('bk'); if (bk && !bk.hidden && bk.querySelector('.bk-x')) return { tap: ctr(bk.querySelector('.bk-x')), what: 'book-close', book: 1 };
       const z = document.getElementById('t2zoom'); if (z) { const pl = z.querySelector('.zc.play'); if (pl && vis(pl)) return { tap: ctr(pl), what: 'zoom-play' }; return { close: 1 }; }
       if (G.win) return { win: { winner: G.win.side, why: G.win.why, turn: G.turn } };
       if (window.DIR && DIR.busy()) return { busy: 1, turn: G.turn, why: [DIR.cur ? 'shot:' + DIR.cur.cap : '', 'q' + DIR.q.length, DIR.homing ? 'homing' : '', DIR.settling ? 'settling' : '', 'pend:' + SIMPLE.pending, 'act:' + sideToAct(G), document.body.classList.contains('scr-on') ? 'covered' : '', T2.fitted ? '' : 'unfitted'].filter(Boolean).join(' ') };
@@ -41,6 +42,8 @@ fs.mkdirSync(OUT, { recursive: true });
     idleSince = Date.now();
     const before = await sig();
     await p.waitForTimeout(700);   // a person looks before tapping
+    if (st.book) { res.book = (res.book || 0) + 1; (res.bookAfter = res.bookAfter || []).push(res.lastTap || ''); }   // a window a person would close; note what opened it
+    else res.lastTap = st.what + ' @' + st.tap.x + ',' + st.tap.y;
     await p.touchscreen.tap(st.tap.x, st.tap.y); res.taps++;
     let changed = false; for (let k = 0; k < 10 && !changed; k++) { await p.waitForTimeout(200); changed = (await sig()) !== before; }
     if (!changed) { res.dead.push({ what: st.what, at: st.tap, covered: st.covered, turn: st.turn, say: (before.split('|')[8] || '').slice(0, 60), diag: await p.evaluate(t => { const e = document.elementFromPoint(t.x, t.y); return { top: e ? e.tagName + '#' + e.id + '.' + String(e.getAttribute('class') || '').slice(0, 40) : 'null', bt: T2.bestTarget, from: T2.from, sel: T2.sel, pend: G.pend ? G.pend.h : '', tg: Object.keys((T2.tg || {}).r || {}).slice(0, 6), busy: !!(window.DIR && DIR.busy()) }; }, st.tap).catch(() => null) }); if (res.dead.length >= 5 && res.dead.slice(-5).every(d => d.turn === st.turn && d.what === st.what)) { res.result = 'stopped: 5 dead taps in a row'; fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); break; } fs.writeFileSync(path.join(OUT, 'res.json'), JSON.stringify(res)); await shot(p, { path: path.join(OUT, 'dead-' + res.dead.length + '.png') }); }
