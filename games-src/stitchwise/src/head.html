@@ -543,5 +543,25 @@ html body .gx-sec .gx-row-l,html body .gx-sec .gx-row-l small{background:#f4ecd8
 #offers .upchip .shape{display:grid!important;opacity:.9}
 #trhead,#trhead *,#track .tkn,#barchips .pstrip b,#barchips .pstrip span,.offer .hand b,.menu .btn small,.big p.sub,.gxc-sc-title,.rvtally,.rvtally *,.rvname{font-size:16px!important}.rvt3{font-size:18px!important}
 }
+
+/* R3 final: phone pills fit their numbers, title without roster, short landscape fits, track labels clear */
+html.ph .gx-bar .gx-ibtn{flex:0 0 40px!important;box-sizing:border-box!important;min-width:40px!important;width:40px!important;padding-left:0!important;padding-right:0!important}
+html.ph #barchips{flex:1 1 auto;min-width:0}
+html.ph #barchips #pills{min-width:0}
+html.ph #barchips .pstrip{padding:2px 6px 2px 5px!important;gap:3px!important;flex:0 0 auto!important;min-width:min-content}
+html.ph #barchips .pstrip .dot{display:none!important}html.ph #barchips .pstrip[data-seat="0"]{border-left:6px solid var(--me)!important}html.ph #barchips .pstrip[data-seat="1"]{border-left:6px solid var(--opp)!important}html.ph #barchips .pstrip .ic{width:16px!important;height:16px!important}html.ph #barchips .pstrip .st .bt{font-size:15px!important}html.ph #barchips .pstrip .nb{font-size:15px!important}
+html.ph #barchips .pstrip .st{gap:4px!important;margin-left:0!important}
+#start .cast{display:none!important}
+@media (max-height:520px) and (min-width:560px){
+#start{align-items:flex-start!important;overflow-y:auto!important}
+#start .card{padding:8px 16px 6px!important;max-height:none!important;margin:4px auto!important}#start .card .sub{display:none!important}#start .card h2{margin:0 0 4px!important;font-size:1.1rem}#start .menu .btn{min-height:36px!important}#start .menu{gap:4px!important}
+#start .card h1{font-size:1.7rem!important;margin:0!important}
+#start .qlogo{display:none!important}
+#start .menu .btn{padding-top:6px!important;padding-bottom:6px!important}
+#start .menu .btn small,#start .menu .btn span{display:none}
+#trhead{display:none!important}
+#bd{position:relative;min-height:0!important;height:100%!important;max-height:100%!important}#phase{position:absolute;left:8px;top:6px;z-index:3;font-size:14px!important;padding:3px 10px!important}
+}
+html.ph.swcomp #prompt:not(.t2hide){font-size:14px!important;line-height:1.15!important}
 </style>
 </head>

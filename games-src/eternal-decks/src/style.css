@@ -120,3 +120,15 @@ button { font: inherit; }
 .mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d8c9a8; flex-wrap: wrap; }
 .rules p { font-size: 18px; }
 .btn.sq { width: 48px; padding: 0; }
+
+/* refusals: the table shows why */
+.line.warn { color: #ffd0c8; }
+.bad { box-shadow: 0 0 0 3px #ff6b5a, 0 0 14px 3px rgba(255,107,90,.7) !important; animation: nope .45s; z-index: 6; }
+@keyframes nope { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.hrow { display: flex; gap: 8px; justify-content: center; margin: 6px 0; }
+.hrow .card.seen { position: relative; }
+.src { pointer-events: auto; cursor: pointer; }
+/* bubbles on big screens: 16px floor */
+@media (min-width: 1024px) { .gxh-bub .gxh-tt { font-size: 17px; } .gxh-bub .gxh-tx, .gxh-bub.gxh-compact .gxh-tx { font-size: 16px; } .gxh-bub .gxh-ok { font-size: 16px; } }
+.src::after { content: ''; position: absolute; inset: -9px; }
+.card.mini.idx { align-items: flex-start; justify-content: flex-start; padding: 2px 0 0 2px; box-sizing: border-box; }

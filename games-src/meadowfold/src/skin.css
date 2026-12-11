@@ -53,7 +53,7 @@ button{font:inherit;color:inherit}
 .htok.sel{background:#fde9c8;box-shadow:0 0 0 3px #e8907e,var(--sh);transform:translateY(-3px)}
 .btn{min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid #fff;background:#f6efe2;box-shadow:var(--sh);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
 .btn.primary{background:#b5503c;color:#fff;text-shadow:0 1px 0 rgba(120,50,40,.35)}
-.btn.primary:disabled,.btn.primary[aria-disabled=true]{background:#e9ddd0;color:#9c8b7a;text-shadow:none;cursor:default}
+.btn.primary:disabled,.btn.primary[aria-disabled=true]{background:#e9ddd0;color:#5f5042;text-shadow:none;cursor:default}
 .btn.go{animation:mfgo 1s ease-in-out 2}
 @keyframes mfgo{50%{transform:scale(1.06)}}
 .btn.big{min-height:52px;font-size:17px;width:100%}
@@ -569,3 +569,52 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
   #strip .acard .pat{width:120px;height:58px}
   #mapw{padding:8px 0}
 }
+
+/* ===== R3: phone top row = 4 icons max, rail beside the valley, banner in flow, landscape phone layout ===== */
+.gx-bar .gxst-q{width:46px;height:46px;min-width:46px;padding:0;border-radius:50%;background:#fffaf0}
+.gx-bar .gxst-q svg{width:24px;height:24px;fill:none;stroke:#3d3026;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media (max-width:759px){
+  #rail{position:absolute;flex-direction:column;top:auto;gap:8px}
+  #vbanner{position:static;transform:none;align-self:center;margin:2px 0 0;padding-right:14px;flex:0 0 auto;max-width:calc(100% - 12px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .gx-bar{top:4px;padding:0 6px 0 0}
+  #board{display:grid;grid-template-columns:minmax(290px,40vw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top map" "strip map" "tray map"}
+  #topbar{min-height:0;padding:4px 6px 0;flex-wrap:wrap;align-content:flex-start}
+  #barstat{flex-direction:row;gap:6px}
+  #endw{flex:1 1 auto;margin:0;padding:2px 8px;font-size:13px}
+  #strip{padding:2px 6px 4px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden}
+  #strip .acard{width:112px}#strip .acard .pat{width:100px;height:50px}#strip .srow{min-height:0}
+  #tray{max-width:none;width:auto;border-radius:0 18px 0 0;padding:0 6px calc(4px + env(safe-area-inset-bottom,0px))}
+  #tray #line{font-size:14px;padding:2px 4px;min-height:0}
+  #mapw{padding:52px 6px 6px 56px}
+  #rail{position:absolute;flex-direction:column;gap:8px;padding:0;grid-area:auto;z-index:31}
+  .rb{width:44px;min-height:44px;height:44px;border-radius:50%;padding:0}
+  .rb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #vbanner{position:absolute;top:6px;left:60px;transform:none;margin:0}
+}
+
+@media (min-width:1024px){
+  .anyo,.htok span,.rdy,.ahead .nm,.slot,.slot i,.tab em,.donec,.hn,.acard .track.sp,#map .gain text,#endw,.pouch,.pouch b{font-size:16px!important}
+  #map .gain rect{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+}
+@media (min-width:1100px){
+  #strip .srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;width:100%}
+  #strip .sgrp{width:100%}
+  #strip .acard{width:auto;min-width:0;min-height:0;padding:4px 5px 6px}
+  #strip .acard .pat{width:100%;height:48px}
+  #strip{gap:4px}
+}
+@media (min-width:1100px) and (min-height:860px){
+  #strip .srow{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  #strip .acard{min-height:200px;padding:6px 6px 8px}
+  #strip .acard .pat{height:84px}
+  #strip .ahead .nm,#strip .slot,#strip .slot i{font-size:17px!important}
+  #strip .slot,#strip .slot i{min-width:26px;height:26px;line-height:26px}
+  .pocket{max-width:100px;min-height:84px}
+  #tray #line{font-size:18px!important}
+}
+#tray .hn,.anyo{color:#4a3b2e}
+@media (min-width:760px) and (min-height:521px){#vbanner:not([hidden]) + #mapw{padding-top:44px}}
+@media (min-width:1100px){#strip{scrollbar-width:thin;scrollbar-color:#7d6a58 transparent}}
+@media (min-width:1100px) and (max-height:800px){#tray #line{font-size:16px!important;padding:2px 6px}.pocket{min-height:56px}#central{height:60px;min-height:60px}}
