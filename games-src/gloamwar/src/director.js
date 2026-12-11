@@ -88,11 +88,12 @@ DIR.home = function (instant, why) {
   DIR.homing = true; DIR.glide(cam, 420, why || 'home', function () { DIR.homing = false; DIR.homeK = cam.k; DIR.openDecide(); });
 };
 DIR.spot = function () { var V = DIR.view(); if (!DIR.anchor || DIR.where(DIR.anchor.rid, V) === 'off') DIR.pin(); var a = DIR.anchor; if (!a) return null; var p = DIR.ctr(a.rid); return p ? { rid: a.rid, x: Math.round(p.x), y: Math.round(p.y), s: Math.round(p.s) } : null; };
-DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); };
+DIR.openDecide = function () { var mp = document.getElementById('map'); if (mp && mp.getAnimations && mp.getAnimations().length) { clearTimeout(DIR.odT); DIR.odT = setTimeout(DIR.openDecide, 60); return; } if (DIR.dec || DIR.busy() || !DIR.ready || !T2.myTurn() || SIMPLE.pending) return; DIR.pin0(); DIR.dec = DIR.L({ ev: 'decide', k: MV.k, tx: Math.round(MV.tx), ty: Math.round(MV.ty), at: DIR.spot() }); DIR.nudge(); };
 DIR.nudge = function () {   // your tap lit a place at the edge or off the view: slide (same zoom) just enough to bring it into the central 70%, once per lit place
-  var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : null; if (!rid || !REG[rid] || !DIR.dec || DIR.moving || DIR.userPanned || !T2.myTurn()) return;
+  var bt = T2.bestTarget || '', rid = bt.indexOf('r:') === 0 ? bt.slice(2) : bt === 'relic' ? 'company' : null; if (!rid || (rid !== 'company' && !REG[rid]) || !DIR.dec || DIR.moving || DIR.userPanned || !T2.myTurn()) return;
   var key = G.log.length + ':' + T2.sel + ':' + rid; if (DIR.nudged === key) return; DIR.nudged = key;
-  var V = DIR.view(), p = DIR.ctr(rid); if (!V || !p || DIR.where(rid, V) === 'c70') return;
+  var V = DIR.view(), el = document.getElementById(rid === 'company' ? 'company' : 'rg-' + rid), o = el && el.getBoundingClientRect(); if (!V || !o || !o.width) return;
+  var p = { x: o.left + o.width / 2, y: o.top + o.height / 2, s: Math.sqrt(o.width * o.height) }; if (p.x >= V.l + V.w * .15 && p.x <= V.r - V.w * .15 && p.y >= V.t + V.h * .15 && p.y <= V.b - V.h * .15) return;
   var mx = V.w * .15 + p.s / 2, my = V.h * .15 + p.s / 2, cl = function (v, lo, hi) { return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)); };
   var dx = cl(p.x, V.l + mx, V.r - mx) - p.x, dy = cl(p.y, V.t + my, V.b - my) - p.y; if (Math.abs(dx) + Math.abs(dy) < 4) return;
   DIR.closeDecide(); DIR.homing = true; DIR.glide({ k: MV.k, tx: MV.tx + dx, ty: MV.ty + dy }, 320, 'nudge', function () { DIR.homing = false; DIR.openDecide(); });   // a camera move caused by your tap: the decision window starts again after it
