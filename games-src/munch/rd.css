@@ -356,3 +356,7 @@ html.rd.ph .felt.rd-short>.pile>.card{display:none!important}  /* short phone ta
 html.rd .bfrev.open .bfwho{display:none!important}
 html.rd .bfrev.k-other .bfsub{display:none!important}
 html.rd.ph .bfrev .bfd3{display:none!important}
+/* the bulb's card pulses so "play X" points at one card (review r2 #6) */
+@keyframes hlpPulse{0%,100%{box-shadow:0 0 0 3px #ffd36a,0 0 14px 4px rgba(255,200,80,.7)}50%{box-shadow:0 0 0 5px #fff1b8,0 0 26px 10px rgba(255,210,90,.95)}}
+html.rd .card.hlp-pulse{animation:hlpPulse 1s ease-in-out infinite!important;z-index:6;position:relative}
+@media (prefers-reduced-motion:reduce){html.rd .card.hlp-pulse{animation:none!important;box-shadow:0 0 0 4px #ffd36a!important}}

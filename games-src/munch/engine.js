@@ -53,7 +53,9 @@ function reqOK(p,c,e){if(e&&e.cheat!=null)return true;const q=c.req;if(!q)return
     if(!neg&&!ok)return false}
   return true}
 // why p can't wear item id now (null = it can); ignore = an item to leave out of the check
-function equipWhy(p,id,ignore){const c=cd(id);if(c.t!=='item')return 'not an item';const e=p.eq.find(x=>x.id===id);if(!reqOK(p,c,e))return 'your race, class or sex can’t use it';
+// the card's own restriction in words: 'Elves only', 'not for Clerics', 'Men only'
+function reqWhy(c){const PL={elf:'Elves',dwarf:'Dwarves',halfling:'Halflings',human:'Humans',cleric:'Clerics',thief:'Thieves',warrior:'Warriors',wizard:'Wizards',male:'Men',female:'Women'};return [].concat(c.req||[]).map(r=>r[0]==='!'?'not for '+(PL[r.slice(1)]||r.slice(1)):(PL[r]||r)+' only').join(', ')||'your race, class or sex can’t use it'}
+function equipWhy(p,id,ignore){const c=cd(id);if(c.t!=='item')return 'not an item';const e=p.eq.find(x=>x.id===id);if(!reqOK(p,c,e))return reqWhy(c);
   if(e&&e.cheat!=null)return null;
   const on=p.eq.filter(x=>x.on&&x.id!==id&&x.id!==ignore&&x.cheat==null).map(x=>cd(x.id));
   if(c.slot&&on.some(o=>o.slot===c.slot))return `you already wear ${c.slot==='head'?'headgear':c.slot==='foot'?'footgear':'armor'}`;

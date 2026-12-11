@@ -143,7 +143,7 @@ function hlpWhy(m,co,me){const cb=G.cb;let c=[];const tail=(co.why?sentences(co.
       else if(cc&&(cc.t==='race'||cc.t==='class'))c.push(`Playing ${cname(m.card)} gives your hero its powers.`);
       else if(cc&&(cc.t==='item'||m.act==='equip')&&/^\+\d+ strength$/.test(w))c.push(`${cname(m.card)}: ${w} for your hero.`);
       else if(cc&&cc.t==='item'&&/^carried/.test(w))c.push('No free slot: carry it now and sell it later.');
-      else if(cc&&cc.t==='level'&&m.tgt===me)c.push('A free level for you: play it.');
+      else if(cc&&cc.t==='level'&&m.tgt===me)c.push(`A free level for you: play ${cname(m.card)}.`);
       else if(cc&&cc.t==='curse'&&/^hurts/.test(w))c.push(`Curse ${nm(m.tgt)}, who leads: it slows them down.`);
       else if(mine)c.push(capW(strip(x.label)+(w?': '+w:''),15));
       else c.push(capW(tail[1],15),capW(tail[0],15));
@@ -156,13 +156,13 @@ function hlpSuggest(){try{
   if(G.q&&['pick','glue','lawyer','fetch'].includes(G.q.kind))return null;   // no reason that is surely right: show the rules instead
   const co=coach(me);const m=co&&co.rec;if(!m||!validMoves(me).some(x=>mvKey(x)===mvKey(m)))return null;
   const p0=hlpPlan(m,me);if(!p0)return null;const why=hlpWhy(m,co,me);if(!why)return null;
-  return {why,key:mvKey(m),target:()=>{const q=hlpPlan(m,me);return (q&&q.toR)||p0.toR},from:p0.fromR?()=>{const q=hlpPlan(m,me);const e=q&&q.fromE;if(e){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>{if(x!==e)x.removeAttribute('data-gxh-avoid')});e.setAttribute('data-gxh-avoid','')}return (q&&q.fromR)||p0.fromR}:null}}catch(e){console.warn('hlpSuggest '+e);return null}}
+  return {why,key:mvKey(m),target:()=>{const q=hlpPlan(m,me);return (q&&q.toR)||p0.toR},from:p0.fromR?()=>{const q=hlpPlan(m,me);const e=q&&q.fromE;if(e){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>{if(x!==e)x.removeAttribute('data-gxh-avoid')});e.setAttribute('data-gxh-avoid','');document.querySelectorAll('.hlp-pulse').forEach(x=>{if(x!==e)x.classList.remove('hlp-pulse')});e.classList.add('hlp-pulse')}return (q&&q.fromR)||p0.fromR}:null}}catch(e){console.warn('hlpSuggest '+e);return null}}
 // ---------------------------------------------------------------- wiring
 let _hlpInit=false;
 function hlpInit(){if(_hlpInit||typeof GXH==='undefined')return;_hlpInit=true;
   GXH.init({game:'doorkick-dungeon',defaultOn:false,steps:HLP_STEPS,rules:HLP_RULES,avoid:'.opps .opp,.mine .hand .card.play,[data-bfz],.bfdoor,.fbtns button,#prompt .acts button,.rec,.pulse,.bf-tgt'});
   GXH.bulb({el:'#bulbbtn',suggest:hlpSuggest,rulesFor:hlpPhase});if(typeof syncMenu==='function')syncMenu()}
-function hlpClean(){try{const c=GXH.state().cur;if(!(c&&c.kind==='bulb'))document.querySelectorAll('[data-gxh-avoid]').forEach(x=>x.removeAttribute('data-gxh-avoid'))}catch(e){}}
+function hlpClean(){try{const c=GXH.state().cur;if(!(c&&c.kind==='bulb')){document.querySelectorAll('[data-gxh-avoid]').forEach(x=>x.removeAttribute('data-gxh-avoid'));document.querySelectorAll('.hlp-pulse').forEach(x=>x.classList.remove('hlp-pulse'))}}catch(e){}}
 function hlpAfter(){hlpInit();if(typeof GXH==='undefined')return;hlpClean();
   // a guided game ("Teach me as I play", or a story chapter with hints): every bubble shows again
   if(G&&G.learn&&UI.hlpLearn!==G.gid){UI.hlpLearn=G.gid;GXH.reset();GXH.setEnabled(true)}
