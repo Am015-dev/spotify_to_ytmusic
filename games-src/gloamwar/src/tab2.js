@@ -305,8 +305,8 @@ T2.rimHtml = function () {   // INDICATOR-DIET: the three tracks are printed on 
   var t = SIMPLE.track(), F = G.F, gn = T2.goalNum(), tg = T2.tg || {}, bt = T2.bestTarget || '', max = window.TAINT_MAX || 12;
   var sq = function (n, v, mark) { var h = ''; for (var i = 0; i < n; i++) h += '<i class="' + (i < v ? 'on' : '') + (mark ? mark(i) : '') + '"></i>'; return h; };
   var pw = Math.min(Math.max(0, t.w), t.n - 1);
-  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<em>Relic road</em><span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span></span>'
-    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<em>Corruption</em><span class="sq">' + sq(max, F.taint) + '</span></span>'
+  return '<span class="t2tr road' + (tg.road ? ' tgt' + (bt === 'road' ? ' pulse' : '') : '') + '" id="t2road" role="button" tabindex="0" aria-label="Furnace Road track">' + ico('lantern', '#5a3a14', 14) + '<em><u>Relic </u>road</em><span class="sq">' + sq(t.n, t.w, function (i) { return (i === pw ? ' pawn' : '') + (i === t.gate ? ' gate' : ''); }) + '</span></span>'
+    + '<span class="t2tr corr' + (tg.taint ? ' tgt' + (bt === 'taint' ? ' pulse' : '') : '') + '" id="t2corr" role="button" tabindex="0" aria-label="Corruption track">' + ico('skull', '#6f1d1a', 14) + '<em>Corrupt<u>ion</u></em><span class="sq">' + sq(max, F.taint) + '</span></span>'
     + '<span class="t2tr goal" id="t2goal" role="button" tabindex="0" aria-label="Goal track">' + ico(gn.ico, '#1d4fb8', 14) + '<em>Goal</em><span class="sq">' + sq(Math.min(gn.need, 12), Math.min(gn.have, 12)) + '</span></span>';
 };
 T2.statusZoom = function () {   // the ONE status window (Table view icon): every number the table used to show, read-only
