@@ -37,7 +37,7 @@
   function emblem(id) { return ART[id] ? '<img class="art" alt="" src="' + ART[id] + '">' : svg(EMB[id], '0 0 40 40', 'emb'); }
   function curseHTML(id) {
     var cu = ED.ETERNALS[id].curse, x = '<i class="slash"></i>';
-    if (cu.n) return '<span class="curse">' + cu.n.map(function (n) { return '<b>' + n + '</b>'; }).join('') + x + '</span>';
+    if (cu.n) return '<span class="curse">' + cu.n.map(function (n) { return '<b>' + n + '</b>'; }).join('') + '</span>';
     if (cu.prism) return '<span class="curse">' + svg(PRISM, 0, 'cs') + x + '</span>';
     return '<span class="curse" style="color:' + COL[cu.c[0]] + '">' + svg(SUIT[cu.c[0]], 0, 'cs') + x + '</span>';
   }
@@ -189,11 +189,11 @@
     var ry = L.river.y;
     h.push('<div class="plaque river' + (T.riverStone ? ' tgt' : '') + '" style="' + pos(L.plaq.x, ry, L.plaq.w, L.ph) + '" data-plaque="3">' + svg('<path d="M1 7c3-3 6 3 9 0s6 3 9 0M1 12c3-3 6 3 9 0s6 3 9 0M1 17c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2"/>') + '</div>');
     G.seats.forEach(function (S) { S.discs.forEach(function (d) { if (d === 3) h.push('<i class="stone placed" style="left:' + (L.plaq.x + L.plaq.w - 12) + 'px;top:' + (ry - 6) + 'px;--sc:' + COL[S.color] + '"></i>'); }); });
-    h.push('<div class="riverbed' + (T.river ? ' tgt' : '') + '" style="' + pos(L.cx - 4, ry - 4, 5 * L.rstep + 4, L.ph + 8) + '" data-river="1"></div>');
+    h.push('<div class="riverbed' + (T.river ? ' on' : '') + '" style="' + pos(L.cx - 4, ry - 4, 5 * L.rstep + 4, L.ph + 8) + '" data-river="1"></div>');
     for (k = 0; k < 5; k++) {
       var rc = G.river[k], x2 = L.cx + k * L.rstep;
       if (rc) h.push(cardHTML(rc, x2, ry, L.rw, L.ph, { cls: T.riverCards ? 'tgt' : '', attr: T.riverCards ? ' data-coil="1"' : ' data-river="1"' }));
-      else h.push('<div class="slot rs" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1"></div>');
+      else h.push('<div class="slot rs' + (T.river && k === G.river.length ? ' tgt' : '') + '" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1"></div>');
     }
     h.push('<div class="lastlight" style="' + pos(L.bonus.x, ry, L.pw, L.ph) + '" data-what="bonus">' + svg('<circle cx="10" cy="10" r="6"/>') + '</div>');
     G.bonus.forEach(function (c, j) { h.push(cardHTML(c, L.bonus.x + j * 3, ry - j * 4, L.pw, L.ph, { attr: ' data-what="bonus"' })); });
@@ -316,11 +316,11 @@
 
   // ---------------------------------------------------------------- inspect (tap to read) and windows
   function win(html, cls) {
-    closeWin(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close">' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
+    closeWin(); if (window.GXH) GXH.hide(); var w = D.createElement('div'); w.className = 'win-bg'; w.innerHTML = '<div class="win ' + (cls || '') + '" role="dialog"><button class="x" aria-label="Close" data-gx-close>' + svg('<path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.4"/>') + '</button>' + html + '</div>';
     w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.x')) closeWin(); });
     D.body.appendChild(w); return w;
   }
-  function closeWin() { var w = D.querySelector('.win-bg'); if (w) w.remove(); }
+  function closeWin() { var w = D.querySelector('.win-bg'); if (w) { w.remove(); if (window.GXH && U.G) GXH.phase(phaseId()); } }
   function zoomCard(c, flip) { return '<div class="zoom">' + cardHTML(c, 0, 0, 150, 210, { flip: flip }).replace('data-cid', 'data-z') + '</div>'; }
   function inspectCard(c, flip) {
     if (!c) return; var t;
@@ -347,7 +347,7 @@
     if (d.use) return win('<h3>Discard pile</h3><p>' + G.discard.length + ' cards.</p>', 'small');
   }
   function menuWin() {
-    var w = win('<h3>Menu</h3><div class="mrow"><span>New game</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn" data-new="' + n + '">' + n + ' players</button>'; }).join('') + '</span></div>' +
+    var w = win('<h3>Menu</h3><div class="mrow"><span>New game, players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
       '<div class="mrow"><span>Teammates</span><span><button class="btn" data-speed="1" aria-pressed="' + (U.speed === 1) + '">Normal</button><button class="btn" data-speed="2.5" aria-pressed="' + (U.speed > 1) + '">Fast</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
       (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : ''));
@@ -380,7 +380,7 @@
   // ---------------------------------------------------------------- AI turns
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function runAI() {
-    if (U.busy) return; U.busy = true; render();
+    if (U.busy || U.noAI) return; U.busy = true; render();
     while (U.G && !U.G.over && U.G.cur !== 0) {
       await wait(950 / U.speed); var G = U.G, s = G.cur;
       var m = BOT.think(G, { k: 4, r: 4, cap: 30 }) || BOT.best(G), seatEl = tb.querySelector('[data-seat="' + s + '"]');
@@ -413,7 +413,7 @@
 
   // ---------------------------------------------------------------- coach bubbles (say once)
   function phaseId() {
-    var G = U.G; if (!G || G.over || !myTurn()) return null;
+    var G = U.G; if (!G || G.over || !myTurn() || D.querySelector('.win-bg')) return null;
     if (U.pend) return U.pend.k === 'wake' ? 'wake' : U.pend.k === 'gemTo' ? 'gemto' : U.pend.k === 'stone' ? null : null;
     if (U.sel.length > 1) return 'gem';
     if (U.sel.length) return 'place';
@@ -424,10 +424,10 @@
   function initHelp() {
     if (!window.GXH) return;
     var q = function (s) { return function () { return tb.querySelector(s); }; };
-    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand',
+    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.riverbed',
       steps: {
         start: { target: q('.card.hand'), title: 'Light four Stars', text: 'Wake the Eternals together. Tap a card in your hand to see where it fits.' },
-        place: { target: function () { return tb.querySelector('.slot.tgt') || tb.querySelector('.riverbed'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. Summit goes up, Hollow goes down.' },
+        place: { target: function () { return tb.querySelector('.slot.tgt'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. Summit goes up, Hollow goes down.' },
         wake: { target: q('.eternal.tgt'), title: 'Wake an Eternal', text: 'Its 8 cards go under your deck. Its curse starts now.' },
         gem: { target: q('.rec.tgt'), title: 'Make a Gem', text: 'These cards fit a recipe. Tap it, then give the Gem to an Eternal.' },
         gemto: { target: q('.eternal.tgt'), title: 'Cover a curse', text: 'The Gem stops that curse. Some Gems also light a Star.' },
@@ -460,12 +460,12 @@
     fit();
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
     if (old && old.v === 1 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players });
-    tb.addEventListener('click', onTap);
+    tb.addEventListener('click', onTap); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
     if (window.GXV) GXV.watch(function () { fit(); render(); }); else addEventListener('resize', function () { fit(); render(); });
     initHelp(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
     window.EDREADY = 1;
   }
   U.render = function () { render(); }; U.fit = fit; U.newGame = newGame; U.runAI = runAI; U.act = act; U.targets = targets;
-  U.set = function (G) { U.G = G; U.sel = []; U.pend = null; U.flip = {}; render(); };
+  U.closeWin = closeWin; U.set = function (G) { closeWin(); U.G = G; U.sel = []; U.pend = null; U.flip = {}; render(); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
 })();

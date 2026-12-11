@@ -42,7 +42,7 @@ button { font: inherit; }
 .slot.tgt { border-color: var(--gold); background: rgba(242,200,75,.16); }
 @keyframes glow { 50% { box-shadow: 0 0 0 3px var(--gold), 0 0 6px 1px rgba(242,200,75,.3) !important; } }
 .riverbed { border-radius: 12px; background: linear-gradient(180deg, rgba(40,90,120,.45), rgba(20,60,90,.35)); }
-.riverbed.tgt { background: rgba(60,130,170,.55); }
+.riverbed.on { background: rgba(60,130,170,.55); }
 .plaque { border-radius: 10px; background: linear-gradient(160deg, #7a5532, var(--wood)); border: 2px solid #8d6a43; display: grid; place-items: center; color: #f6e7c8; cursor: pointer; }
 .plaque > svg { width: 60%; height: 60%; fill: currentColor; color: #bfe3f2; }
 .plaque.river { background: linear-gradient(160deg, #2c5f7c, #1d4258); border-color: #3f7b9c; }
@@ -55,7 +55,7 @@ button { font: inherit; }
 .eternal.woke { background: radial-gradient(circle at 50% 35%, #6b5a2e, #231a10); border-color: var(--gold); }
 .eternal.woke .emb { fill: var(--gold); color: var(--gold); }
 .eternal .curse { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); background: #2a0f12; border: 1.5px solid #e06b5a; border-radius: 9px; padding: 0 4px; display: flex; align-items: center; gap: 1px; color: #ffd8cf; white-space: nowrap; }
-.eternal .curse b { font-size: 18px; line-height: 20px; font-weight: 700; }
+.eternal .curse b { text-decoration: line-through; text-decoration-color: #ff8a78; text-decoration-thickness: 2px; font-size: 18px; line-height: 20px; font-weight: 700; }
 .eternal .curse .cs { width: 16px; height: 18px; fill: currentColor; }
 .eternal .curse .slash { position: absolute; left: 2px; right: 2px; top: 50%; height: 2px; background: #e06b5a; transform: rotate(-20deg); }
 .eternal.woke:not(.cursed) .curse { display: none; }
@@ -119,3 +119,4 @@ button { font: inherit; }
 .btn.big { display: block; margin: 14px auto 0; font-size: 20px; padding: 0 26px; background: #2c8048; color: #fff; border-color: #1d5a32; }
 .mrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #d8c9a8; flex-wrap: wrap; }
 .rules p { font-size: 18px; }
+.btn.sq { width: 48px; padding: 0; }

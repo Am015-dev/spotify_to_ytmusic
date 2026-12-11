@@ -1,1 +1,70 @@
-// Eternal Decks scenarios (shell/gx-scenario.js). Filled in with the table UI.
+// Eternal Decks scenarios (shell/gx-scenario.js): ?scn=<id> builds ONE moment of Stage A directly. Each differs visibly from the plain board (MISTAKES #28).
+(function () {
+  if (!window.GXS) return;
+  var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
+  var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
+  function base(o) {
+    o = o || {}; var G = ED.newGame({ seed: o.seed || 11, players: o.players || 4 }); G.cur = 0;
+    if (o.hand) G.seats[0].hand = o.hand;
+    if (o.rows) o.rows.forEach(function (cs, r) { G.rows[r].cards = cs.map(function (c) { return { card: c, flip: false, by: 1 }; }); });
+    if (o.f) o.f(G);
+    EDUI.anim = false; EDUI.quiet = true; EDUI.noAI = !o.ai; EDUI.set(G); return G;
+  }
+  var G = function () { return EDUI.G; }, idle = function () { return !EDUI.busy; };
+  var SEEN = { 'gxh-eternal-decks': JSON.stringify({ on: true, seen: { start: 1, place: 1, wake: 1, gem: 1, gemto: 1, curse: 1, river: 1 } }) };
+  var add = GXS.add; GXS.add = function (o) { if (!o.ls && o.id !== 'ed-teach') o.ls = SEEN; return add.call(GXS, o); };
+  GXS.boardOpen = function () { if (ready()) base(); };
+
+  GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
+    setup: function () { base({ hand: [N(2, 'red'), N(5, 'red'), N(4, 'red')] }); },
+    checks: [{ kind: 'visible', sel: '.plaque.up', name: 'Summit row' }, { kind: 'visible', sel: '.plaque.river', name: 'River' }, { kind: 'visible', sel: '.starboard', name: 'Star board' },
+      { kind: 'visible', sel: '.eternal.sleep', name: 'a sleeping Eternal' }, { kind: 'text', sel: '.line', re: /tap a card/i, name: 'one line' },
+      { kind: 'tap', sel: '[data-hand]', name: 'lift a card', state: function () { return document.querySelectorAll('.tgt').length; }, expect: function (a, b) { return b > a || 'no glow'; } }] });
+
+  GXS.add({ id: 'ed-teach', name: 'First turn tip', ask: 'Does one short tip show once?', when: ready,
+    setup: function () { base(); return new Promise(function (r) { setTimeout(r, 1200); }); },
+    checks: [{ kind: 'fn', name: 'tip shows', fn: function () { return !!document.querySelector('.gxh-bub') || 'no tip'; } },
+      { kind: 'tap', sel: '.gxh-ok', name: 'Got it', state: function () { return !!document.querySelector('.gxh-bub'); }, expect: function (a, b) { return a && !b || 'still there'; } }] });
+
+  GXS.add({ id: 'ed-place', name: 'Play a card to the Hearth row', ask: 'Tap a card, then the glowing Hearth space.', when: ready,
+    setup: function () { base({ hand: [N(3, 'blue')], rows: [[], [], [N(4, 'red')]] }); },
+    checks: [{ kind: 'play', name: 'card lands in the row', snap: function () { return G().rows[2].cards.length; },
+      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }], idle: idle, verify: function (a, b) { return b === a + 1 || 'row ' + a + ' -> ' + b; } }] });
+
+  GXS.add({ id: 'ed-wake', name: 'Wake an Eternal', ask: 'Fill the row, then pick who wakes.', when: ready,
+    setup: function () { base({ hand: [N(6, 'green'), N(1, 'yellow')], rows: [[], [], [N(2, 'red'), N(4, 'blue')]] }); },
+    checks: [{ kind: 'play', name: 'Eternal wakes, 8 cards come', snap: function () { return { w: G().woke.length, d: G().seats[0].deck.length + G().seats[0].hand.length }; },
+      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }, { sel: '.eternal.sleep.tgt' }], idle: idle,
+      verify: function (a, b) { return (b.w === 1 && b.d >= a.d + 7) || JSON.stringify([a, b]); } }] });
+
+  GXS.add({ id: 'ed-gem', name: 'Make a Gem', ask: 'Pick the pair, tap Pair, then the Eternal.', when: ready,
+    setup: function () { base({ hand: [N(7, 'blue'), N(7, 'yellow'), N(2, 'green')], f: function (g) { g.woke = [{ id: 'mirror', gem: null, by: 1 }, { id: 'coil', gem: null, by: 2 }]; g.rows[2].et = ['maze']; } }); },
+    checks: [{ kind: 'visible', sel: '.eternal.woke.cursed', name: 'cursed Eternal' },
+      { kind: 'play', name: 'Gem covers a curse', snap: function () { return G().woke.filter(function (w) { return w.gem; }).length; },
+      steps: [{ sel: '[data-hand]' }, { sel: function () { return document.querySelectorAll('[data-hand]')[1]; } }, { sel: '[data-rec="pair"].tgt' }, { sel: '.eternal.woke.tgt' }], idle: idle,
+      verify: function (a, b) { return b === a + 1 || 'gems ' + a + ' -> ' + b; } }] });
+
+  GXS.add({ id: 'ed-river', name: 'Fifth River card', ask: 'Drop a card: does a Prism come?', when: ready,
+    setup: function () { base({ hand: [N(9, 'purple'), N(3, 'red')], f: function (g) { g.river = [N(1, 'red'), N(2, 'blue'), N(3, 'green'), N(4, 'yellow')]; } }); },
+    checks: [{ kind: 'play', name: 'River bonus', snap: function () { return G().bonus.length; },
+      steps: [{ sel: '[data-hand]' }, { sel: '.slot.rs.tgt' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'bonus ' + a + ' -> ' + b; } }] });
+
+  GXS.add({ id: 'ed-give', name: 'Give a card', ask: 'Give your 6 to Wren.', when: ready,
+    setup: function () { base({ hand: [N(6, 'red'), N(2, 'red')] }); },
+    checks: [{ kind: 'play', name: 'Favor spent, card given', snap: function () { return G().favors; },
+      steps: [{ sel: '[data-hand]' }, { sel: '.seat.tgt' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'favors ' + a + ' -> ' + b; } }] });
+
+  GXS.add({ id: 'ed-ai', name: 'Teammates play', ask: 'Do teammates move one card at a time?', when: ready,
+    setup: function () { base({ ai: 1, f: function (g) { g.cur = 1; } }); EDUI.speed = 4; EDUI.runAI(); return new Promise(function (r) { setTimeout(r, 6000); }); },
+    checks: [{ kind: 'fn', name: 'back to you', fn: function () { return (G().cur === 0 && G().turn >= 3) || G().over || 'turn ' + G().turn; } }] });
+
+  GXS.add({ id: 'ed-win', name: 'Fourth Star', ask: 'Does the win show?', when: ready,
+    setup: function () { base({ hand: [N(1, 'red')], f: function (g) { g.stars = { crown3: 1, g46: 1, lap4: 1 }; g.woke = [{ id: 'mirror', gem: 'x', by: 1 }, { id: 'coil', gem: 'y', by: 1 }]; g.used = { x: 1, y: 1 }; g.woke.push({ id: 'ash', gem: null, by: 2 }); } });
+      var c = G().seats[0].hand[0]; EDUI.act({ t: 'gem', rec: 'n19', cards: [c.id], to: 2 }); return new Promise(function (r) { setTimeout(r, 1500); }); },
+    checks: [{ kind: 'text', sel: '.win h3', re: /won/i, name: 'win window' }, { kind: 'visible', sel: '[data-again]', name: 'Play again' }] });
+
+  GXS.add({ id: 'ed-lose', name: 'Out of cards', ask: 'Is the loss clear?', when: ready,
+    setup: function () { base({ hand: [N(5, 'red')], f: function (g) { g.seats[0].deck = []; g.seats[1].hand = []; g.seats[1].deck = []; } });
+      EDUI.act({ t: 'river', card: G().seats[0].hand[0].id }); return new Promise(function (r) { setTimeout(r, 1500); }); },
+    checks: [{ kind: 'text', sel: '.win h3', re: /dark/i, name: 'lose window' }] });
+})();
