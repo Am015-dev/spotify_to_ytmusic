@@ -115,3 +115,11 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
 @media (max-width:640px){html body .gx-bar .gx-ibtn.gxst-q{font-size:0!important;padding:0;width:44px;min-width:44px;overflow:hidden;position:relative}
  html body .gx-bar .gx-ibtn.gxst-q::before{content:'';position:absolute;inset:10px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13'/%3E%3C/svg%3E") center/contain no-repeat}}
 @media (max-width:640px){html body .gxst-q.gxst-qfix{display:none!important}}   /* phone: Lessons lives in the bar (qParent + recheck bring it home); the floating fallback pill would cover the prompt or an open window */
+/* round3: title screen + top bar (max 4 icons; Rules lives in Menu > Read) */
+#start .sbtn.big{align-items:center;justify-content:center;text-align:center}
+#start .sbtn.big b{font-size:20px}
+#start .btn.learn{background:linear-gradient(180deg,#fff8e6,#ecdcba)!important;color:#2f2418!important;border:2px solid #3b2d22!important}
+#start .seg .lbl{flex:0 0 100%}
+.gx-bar [data-gx="rulesd"]{display:none!important}
+.gx-bar .gxst-q,.gxst-q{display:none!important}
+@media (min-width:1024px){#zoom,#zoom *,.gxh-bubble,.gxh-bubble *,.gxh-rules,.gxh-rules *,.gxh-panel,.gxh-panel *,.gxc-scene,.gxc-scene *,.gxc-btn,.gxc-chap,.gxc-chap *{font-size:max(16px,1em)!important}}

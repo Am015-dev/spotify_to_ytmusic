@@ -78,7 +78,7 @@
       try { GXH.setEnabled(false); } catch (e) { }
       window.AIDELAY = 120; newGame('vs', {});
       return GXS.wait(function () { prepFix(); return q('.bagb:not(.off)') || q('.stopb:not(.off)'); }, 40000).then(function () {
-        quiet(); var b = document.createElement('div'); b.className = 'gxh-bub on gxh-a-bottom'; b.id = 'arttail'; b.style.cssText = 'left:16px;top:70px';
+        quiet(); var b = document.createElement('div'); b.className = 'gxh-bub on gxh-a-bottom'; b.id = 'arttail'; b.style.cssText = 'left:16px;top:45%';
         b.innerHTML = '<i class="gxh-arr"></i><div class="gxh-tx">Tap the bag</div>'; document.body.appendChild(b); var m = document.createElement('div'); m.className = 'meter lo'; m.id = 'artmeter'; m.style.cssText = 'position:fixed;left:8px;top:120px;width:240px;z-index:99'; m.innerHTML = '<span class="mcells"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><b class="mboom"></b></span>'; document.body.appendChild(m); return new Promise(function (r) { setTimeout(r, 400); });
       });
     },

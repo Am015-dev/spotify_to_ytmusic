@@ -189,7 +189,9 @@
   var nxCam = '', nxZK = '', nxFit = '', nxTgt = '', nxHex = '';
   function nxNow() {
     var n = { el: null, say: '' }; try { n = next(); } catch (e) { console.error(e); }
-    var od = q('.gx-drawer.on .gx-x'); if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
+    var od = q('.gx-drawer.on .gx-x'), odw = od && od.closest('.gx-drawer');
+    if (odw && odw.getAnimations && odw.getAnimations().some(function (a) { return a.playState === 'running'; })) { document.querySelectorAll('.nx-t').forEach(function (x) { x.classList.remove('nx-t'); }); ring.style.display = 'none'; setTimeout(nxUpdate, 200); return; }   // still sliding in: wait until it has landed, never point at a window the player cannot see yet
+    if (od && od.getClientRects().length) n = { el: od, say: 'Close this window to keep playing.' };   // an open window first, on every coach path
     // the glowing hand card scrolled out of the hand: point at the arrow on its side (or scroll there when no arrow is shown)
     var fanEl = n.el && n.el.closest && n.el.closest('.fan');
     if (fanEl) { var fr = fanEl.getBoundingClientRect(), cr = n.el.getBoundingClientRect(), cx = (cr.left + cr.right) / 2, side = cx < Math.max(fr.left, 0) ? 'l' : cx > Math.min(fr.right, innerWidth) ? 'r' : null;

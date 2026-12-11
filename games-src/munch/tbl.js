@@ -105,13 +105,16 @@ function rdHand(){const hd=document.querySelector('.mine .hand');if(!hd)return;c
   hd.style.setProperty('--rdhw',w+'px');
   // short phones: a hand wider than one row never hides row 2 under the bar: 2 rows overlap vertically (names stay on top, every card's centre stays tappable);
   // 9+ cards (3 rows) fan sideways instead
-  hd.classList.remove('rdfan','rdfan2');hd.style.removeProperty('--rdvov');
+  hd.classList.remove('rdfan','rdfan2','rdfan2x');hd.querySelectorAll('.rdr2').forEach(c=>c.classList.remove('rdr2'));hd.style.removeProperty('--rdvov');
   const shortPh=ph&&matchMedia('(max-height:700px)').matches,per0=Math.max(1,Math.floor((room+gap)/(w+gap)));
   if(shortPh&&n>per0&&n<=per0*2&&innerHeight>innerWidth)hd.classList.add('rdfan2');
+  else if(shortPh&&n>per0*2&&innerHeight>innerWidth){// 9-12 cards on a short portrait phone: still 2 rows, each row overlaps sideways (a card's left ~70% stays visible and tappable)
+    const p2=Math.ceil(n/2);w=Math.min(w,innerHeight<600?64:72);const st=Math.floor((room-w)/Math.max(1,p2-1));hd.style.setProperty('--rdhw',w+'px');hd.style.setProperty('--rdhov',Math.min(6,st-w)+'px');hd.classList.add('rdfan2','rdfan2x');
+    hd.querySelectorAll(':scope>.card').forEach((c,i)=>c.classList.toggle('rdr2',i===p2))}
   else if(shortPh&&n>per0&&innerWidth>innerHeight){const ov=Math.min(-4,Math.floor((room-n*w)/(n-1)));hd.classList.add('rdfan');hd.style.setProperty('--rdhov',ov+'px')}  // landscape: one fanned row, slices overlap sideways  // 9+ cards keep the one-row-plus-peek scroll
   // WebKit (iPhone Safari) shrinks a scrolling flex child: pin the hand's height to the rows it shows (2 on phones, 1 on short phones / PC)
-  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const per=ph&&!hd.classList.contains('rdfan')?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),f2=hd.classList.contains('rdfan2'),show=Math.min(rows,ph&&(f2||!matchMedia('(max-height:700px)').matches)?2:1);if(f2)hd.style.setProperty('--rdvov',(-Math.round(c0.offsetHeight*.2))+'px');
-    const cs=getComputedStyle(hd);const peek=rows>show?26:0;const vo=f2?Math.round(c0.offsetHeight*.2):0;hd.style.minHeight=(show*c0.offsetHeight+(show-1)*gap-vo+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
+  const c0=hd.querySelector(':scope>.card');hd.style.removeProperty('min-height');if(c0){const ch=(ph&&innerWidth>innerHeight)?Math.max(...[...hd.querySelectorAll(':scope>.card')].map(x=>x.offsetHeight)):c0.offsetHeight,per=hd.classList.contains('rdfan2x')?Math.ceil(n/2):ph&&!hd.classList.contains('rdfan')?Math.max(1,Math.floor((room+gap)/(w+gap))):n,rows=Math.ceil(n/per),f2=hd.classList.contains('rdfan2'),show=Math.min(rows,ph&&(f2||!matchMedia('(max-height:700px)').matches)?2:1);if(f2)hd.style.setProperty('--rdvov',(-Math.round(ch*.2))+'px');
+    const cs=getComputedStyle(hd);const peek=rows>show?26:0;const vo=f2?Math.round(ch*.2):0;hd.style.minHeight=(show*ch+(show-1)*gap-vo+peek+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)).toFixed(0)+'px';hd.style.setProperty('--rdpeek',peek+'px')}}   // a 26 px peek of the next row says 'scroll for more'
 // the stage card: the full text (and a monster's Mishap), not the 7-word teaser
 function rdStage(){document.querySelectorAll('.arena .card[data-card],#bfrev .bfrc .card[data-card]').forEach(e=>{const id=+e.dataset.card,c=cd(id);if(!c)return;e.classList.add('stg');
   let cx=e.querySelector('.cx');if(!cx){cx=document.createElement('span');cx.className='cx';e.appendChild(cx)}
