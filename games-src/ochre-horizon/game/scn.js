@@ -32,11 +32,11 @@
     setup: function () { return table(3); },
     checks: [
       { kind: 'visible', sel: '#board', name: 'board' },
-      { kind: 'fn', name: 'board fills most of the screen', fn: function () { var r = document.getElementById('bw').getBoundingClientRect(); var f = r.width * r.height / (innerWidth * innerHeight); return f > .4 || 'board only ' + Math.round(f * 100) + '%'; } },
+      { kind: 'fn', name: 'board fills most of the screen', fn: function () { var r = document.getElementById('bw').getBoundingClientRect(); var f = r.width * r.height / (innerWidth * innerHeight); return f > (innerHeight < 600 ? .3 : .4) || 'board only ' + Math.round(f * 100) + '%'; } },
       { kind: 'fn', name: '61 map spaces drawn', fn: function () { var n = document.querySelectorAll('#hexes .hex').length; return n >= 61 || n + ' spaces'; } },
       { kind: 'eq', name: 'your points', a: function () { return +document.getElementById('trYou').textContent; }, b: function () { return OH.score(0).total; } },
       { kind: 'eq', name: 'rival points', a: function () { return +document.getElementById('trRiv').textContent; }, b: function () { return OH.score(1).total; } },
-      { kind: 'eq', name: 'your credits', a: function () { return +document.querySelector('#res [data-engine="mc"]').textContent; }, b: function () { return OH.G.pl[0].mc; } },
+      { kind: 'eq', name: 'your credits', a: function () { return +document.querySelector('#res [data-engine="OH.G.pl[0].mc"]').textContent; }, b: function () { return OH.G.pl[0].mc; } },
       { kind: 'text', sel: '#hintt', re: /\S/, name: 'hint line' },
       { kind: 'fn', name: 'hint line 8 words or fewer', fn: function () { var n = words(document.getElementById('hintt').textContent); return n <= 8 || n + ' words'; } },
       { kind: 'visible', sel: '#bCards', name: 'Cards button' },

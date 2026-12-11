@@ -104,7 +104,7 @@ function renderTop() {
   $('gen').innerHTML = 'Gen<b>' + G.gen + '</b>';
   var s0 = OH.score(0), s1 = OH.score(1), t = OH.sideToAct();
   $('trYou').textContent = s0.total; $('trRiv').textContent = s1.total;
-  $('trYou').setAttribute('data-engine', 'score0'); $('trRiv').setAttribute('data-engine', 'score1');
+  $('trYou').setAttribute('data-engine', 'OH.score(0).total'); $('trRiv').setAttribute('data-engine', 'OH.score(1).total');
   $('nmYou').textContent = 'You · points'; $('nmRiv').textContent = 'Rival · points';
   $('vpYou').textContent = G.pl[0].tr + ' from rating'; $('vpRiv').textContent = G.pl[1].tr + ' from rating';
   $('syou').classList.toggle('turn', t === 0 && G.phase === 'action'); $('sriv').classList.toggle('turn', t === 1 && G.phase === 'action');
@@ -125,7 +125,7 @@ function renderRes() {
     canH = G.phase === 'action' && OH.sideToAct() === 0 && !G.pending && P.heat >= 8 && G.temp < 8;
   OH.RES.forEach(function (r) {
     var R = A.RES[r], go = (r === 'plant' && canG) || (r === 'heat' && canH);
-    h += '<button class="rc' + (go ? ' go glow' : '') + '" data-r="' + r + '" style="background:' + R.col + ';color:' + R.fg + '" aria-label="' + R.name + (go ? (r === 'plant' ? ': tap to turn ' + OH.greenCost(0) + ' plants into a greenery tile' : ': tap to turn 8 heat into +1 temperature') : '') + '"><span class="n">' + A.icon(r, 15) + '<span data-engine="' + r + '">' + P[r] + '</span></span><span class="p">' + (P.prod[r] >= 0 ? '+' : '') + P.prod[r] + '</span><span class="w' + (go ? ' cv' : '') + '">' + (go ? (r === 'plant' ? OH.greenCost(0) + '→greenery' : '8→+1°C') : R.name) + '</span></button>';
+    h += '<button class="rc' + (go ? ' go glow' : '') + '" data-r="' + r + '" style="background:' + R.col + ';color:' + R.fg + '" aria-label="' + R.name + (go ? (r === 'plant' ? ': tap to turn ' + OH.greenCost(0) + ' plants into a greenery tile' : ': tap to turn 8 heat into +1 temperature') : '') + '"><span class="n">' + A.icon(r, 15) + '<span data-engine="OH.G.pl[0].' + r + '">' + P[r] + '</span></span><span class="p">' + (P.prod[r] >= 0 ? '+' : '') + P.prod[r] + '</span><span class="w' + (go ? ' cv' : '') + '">' + (go ? (r === 'plant' ? OH.greenCost(0) + '→greenery' : '8→+1°C') : R.name) + '</span></button>';
   });
   $('res').innerHTML = h;
 }

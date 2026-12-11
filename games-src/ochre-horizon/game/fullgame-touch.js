@@ -4,20 +4,21 @@
 // Checks at every tap: target >= 44 px, not covered (elementFromPoint), on screen. Unplayable cards must say why.
 // Usage: node fullgame-touch.js [outDir] [video=1] [WxH] [shots=0]
 // shots=1: also saves the main screen and every panel to outDir as screen-<panel>-<WxH>.png and checks text overlaps / sizes.
-const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
+const { chromium, webkit } = require('playwright'); const BR = process.env.ENGINE === 'webkit' ? webkit : chromium; const path = require('path'), fs = require('fs');
 const out = process.argv[2] || path.resolve(__dirname, '../proof'), VIDEO = process.argv[3] !== '0';
 (async () => {
   const WH = (process.argv[4] || '402x874').split('x').map(Number), SHOTS = process.argv[5] === '1', TAG = WH.join('x');
-  const b = await chromium.launch(); const vp = { width: WH[0], height: WH[1] };
+  const b = await BR.launch(); const vp = { width: WH[0], height: WH[1] };
   const phone = vp.width < 900;
   const ctx = await b.newContext(Object.assign({ viewport: vp, hasTouch: true, isMobile: phone, deviceScaleFactor: 1 }, VIDEO ? { recordVideo: { dir: out + '/vid', size: vp } } : {}));
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
-  await pg.goto('file://' + path.resolve(__dirname, 'ochre-horizon.html') + '?fast=1&seed=4242'); await pg.waitForTimeout(600);
+  await pg.goto('file://' + (process.env.FILE || path.resolve(__dirname, 'ochre-horizon.html')) + '?fast=1&seed=4242'); await pg.waitForTimeout(600);
   const issues = new Set(), log = []; let taps = 0, idle = 0, whySeen = 0;
   // find the first visible element matching sel (optionally filtered), return its centre and checks
   const find = (sel, filt) => pg.evaluate(([sel, filt]) => {
     const els = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && !e.disabled; });
-    const e = els.find(x => !filt || (filt === 'playable' ? !x.querySelector('.card.no') : filt === 'nodis' ? !x.disabled : true));
+    const ok = x => !filt || (filt === 'playable' ? !x.querySelector('.card.no') : filt === 'nodis' ? !x.disabled : true), inView = x => { const r = x.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && !!t && (t === x || x.contains(t) || t.contains(x)); };
+    const e = els.filter(ok).find(inView) || els.find(ok);   // a target the finger can reach right now, else the first one
     if (!e) return null; e.scrollIntoView({ block: 'nearest' });
     const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: Math.round(r.width), h: Math.round(r.height), hit: !!h && (h === e || e.contains(h) || h.contains(e)), label: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 50), on: r.top >= 0 && r.bottom <= innerHeight };
