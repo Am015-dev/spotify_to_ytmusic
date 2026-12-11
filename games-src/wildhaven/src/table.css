@@ -650,3 +650,74 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 .wht-liftgo { display: block; width: 100%; min-height: 50px; margin: 0 0 14px; padding: 10px 18px; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 18px; font-weight: 900;
   color: #2b1a08; background: linear-gradient(#ffe08a, #f0b93a); box-shadow: 0 3px 0 #a8741c, 0 6px 14px rgba(0, 0, 0, .35); }
 .wht-liftgo:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8741c; }
+
+/* ---------------------------------------------------------------- a phone on its side (wide, < 520 px tall): seats + line left, map centre, action cards + hand right */
+#wht.wht-pc.wht-sl { grid-template-columns: 150px minmax(0, 1fr) 176px; column-gap: 8px; padding: 4px 8px calc(4px + var(--sab, env(safe-area-inset-bottom, 0px))); --g: 4px; }
+#wht.wht-sl .wht-left { overflow-y: auto; justify-content: safe flex-start !important; gap: 6px; scrollbar-width: none; }
+#wht.wht-sl .wht-seats { gap: 6px; margin-bottom: 0; }
+#wht.wht-sl .wht-seat { padding: 4px 6px 6px; gap: 2px 4px; border-radius: 10px; box-shadow: 0 2px 0 #8f7444, 0 4px 8px rgba(0, 0, 0, .45); }
+#wht.wht-sl .wht-seat.wht-on { transform: none; box-shadow: 0 0 0 3px #ffd75a, 0 2px 0 #8f7444; }
+#wht.wht-sl .wht-seatmap { height: 44px; }
+#wht.wht-sl .wht-seatnm { font-size: 14px; }
+#wht.wht-sl .wht-seattk i { min-width: 24px; height: 24px; font-size: 13px; }
+#wht.wht-diet.wht-sl .wht-line { font-size: 14px !important; padding: 6px 4px !important; min-height: 0; line-height: 1.2; }
+#wht.wht-sl .wht-boardwrap.wht-big, #wht.wht-sl .wht-rival.wht-big { padding: 4px 8px; gap: 2px; }
+#wht.wht-sl .wht-stlab { flex-basis: 96px; width: 96px; font-size: 13px; }
+#wht.wht-sl .wht-stcells { height: 14px; }
+#wht.wht-sl .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
+#wht.wht-sl .wht-right { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; }
+#wht.wht-sl .wht-right > .wht-acts { display: flex; flex-direction: column; gap: 3px; padding: 0; background: none; flex: 0 0 auto; }
+#wht.wht-sl .wht-right > .wht-acts .wht-slot { position: relative; height: 36px; width: 100%; }
+#wht.wht-sl .wht-right > .wht-acts .wht-act { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); align-items: center; width: 100%; height: 36px; padding: 0 0 0 22px; box-sizing: border-box; border-radius: 8px; container-type: normal; }
+#wht.wht-sl .wht-right > .wht-acts .wht-aart { position: static !important; width: 40px; height: 32px; flex: none; border-radius: 5px; object-fit: cover; }
+#wht.wht-sl .wht-right > .wht-acts .wht-an { position: static !important; height: auto; font-size: 14px !important; text-align: left; padding: 0 0 0 6px; background: none; }
+#wht.wht-sl .wht-right > .wht-acts .wht-apow { display: none !important; }
+#wht.wht-sl .wht-right > .wht-acts .wht-sn { width: 20px; height: 20px; font-size: 13px; left: 1px; top: 8px; z-index: 2; }
+#wht.wht-sl .wht-dock { flex: 1 1 auto; min-height: 0; }
+#wht.wht-sl .wht-hand { --cw: 54px; --ch: 76px; padding-top: 4px; }
+#wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-xtok { font-size: 13px; padding: 4px 6px; }
+#wht.wht-sl .wht-purse { transform: scale(.8); }
+#wht.wht-sl .wht-right > .wht-acts { height: auto !important; min-height: 0; justify-content: flex-start !important; align-content: flex-start; flex-wrap: nowrap; }
+#wht.wht-sl .wht-right > .wht-acts .wht-slot { flex: none !important; max-height: 36px; }
+#wht.wht-sl .wht-seatmap { height: 36px; }
+#wht.wht-sl .wht-seat { padding: 3px 6px 4px; }
+#wht.wht-sl .wht-seattk i { min-width: 22px; height: 22px; }
+#wht.wht-sl .wht-right > .wht-acts .wht-slot, #wht.wht-sl .wht-right > .wht-acts .wht-act { height: 31px; max-height: 31px; }
+#wht.wht-sl .wht-right > .wht-acts .wht-aart { height: 27px; }
+#wht.wht-sl .wht-right > .wht-acts .wht-sn { top: 5px; }
+#wht.wht-sl .wht-dock { overflow: hidden; align-content: flex-end; row-gap: 2px; }
+#wht.wht-sl .wht-hand { --cw: 46px; --ch: 64px; padding-top: 2px; }
+#wht.wht-sl .wht-hand .wht-cname { font-size: 0; }
+#wht.wht-sl .wht-dock > .wht-purse { transform: none; width: 40px; height: 40px; }
+#wht.wht-sl .wht-dock > .wht-tray { flex: 1 1 0; }
+#wht.wht-sl .wht-dock > .wht-tray .wht-tok.wht-xtok small { display: none; }
+#wht.wht-sl .wht-dock > .wht-tray .wht-tok { min-height: 40px; max-height: 44px; padding: 2px 8px; font-size: 13px; line-height: 1.1; }
+#wht.wht-sl .wht-dock { overflow: visible; }
+.wh-zoom .wh-card.wh-big { --cardw: min(340px, 100%); max-width: 100%; box-sizing: border-box; }   /* the lifted card never wider than its window (the right edge was cut on a phone) */
+/* wide PC: the hand is a real fan of readable cards, not thumbnails in a corner */
+@media (min-width: 1500px) and (min-height: 800px) {
+  #wht.wht-pc:not(.wht-evon) { grid-template-columns: clamp(180px, 13vw, 240px) minmax(0, 1fr) clamp(220px, 17vw, 320px); }
+  #wht.wht-pc .wht-hand { --cw: 104px; --ch: 146px; }
+}
+.wht-ph .wht-seatmap { height: 24px; }
+.wht-ph .wht-seat { padding: 3px 6px; }
+.wht-ph .wht-seattk i { min-width: 22px; height: 22px; }
+/* phone, looking at a rival's zoo: the table shows that zoo only (your cards wait; tap your seat to come back) */
+#wht.wht-ph.wht-v-rival .wht-dock, #wht.wht-ph.wht-v-rival > .wht-mat { display: none !important; }
+/* phone: each seat is a tiny zoo board with the name and its two score tokens beside it */
+#wht.wht-ph .wht-seat { grid-template-columns: 50px minmax(0, 1fr); grid-template-areas: "map nm" "map tk"; align-items: center; }
+#wht.wht-ph .wht-seatmap { height: 40px; }
+#wht.wht-ph.wht-v-rival .wht-center > .wht-rival.wht-big { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#wht.wht-ph.wht-v-rival .wht-center > .wht-rival.wht-big > .wht-mapbox { flex: 1 1 auto; min-height: 0; }
+#wht.wht-ph.wht-v-rival { grid-template-rows: minmax(0, 1fr) !important; }
+#wht.wht-ph.wht-v-rival .wht-center { align-self: stretch; height: auto; max-height: none; flex: 1 1 auto; }
+/* text floor (UI bar 1): nothing on the table under 13 px; the score tokens dark enough to read white figures */
+#wht.wht-ph .wht-acts .wht-an { font-size: 13px; letter-spacing: -.3px; }
+#wht.wht-ph .wht-acts .wht-apow { font-size: 13px; letter-spacing: -.2px; }
+#wht.wht-ph .wht-stlab { font-size: 13px; }
+#wht.wht-pc .wht-acts .wht-an { font-size: clamp(13px, 13.5cqi, 16px); }
+#wht.wht-pc .wht-acts .wht-apow { font-size: clamp(13px, 11.5cqi, 14px); }
+#wht .wht-tok.wht-xtok small { font-size: 13px; }
+.wht-tka { background: #9a5f06; } .wht-tkc { background: #2b6b3a; }
+#wht.wht-ph .wht-hand .wht-cname, #wht.wht-ph .wht-hand.wht-many .wht-cname { font-size: 13px !important; letter-spacing: -.3px; line-height: 1.05; }
+#wht .wht-card .wht-cname.wht-lw { font-size: 13px !important; letter-spacing: -.6px; }
