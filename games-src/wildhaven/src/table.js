@@ -11,7 +11,7 @@ var WHT = (function () {
   'use strict';
   var ON = (function () { try { if (/[?&]table=0/.test(location.search)) return false; return localStorage.getItem('wh-table') !== '0'; } catch (e) { return true; } })();
   var lingered = false, lingerT = null, root = null, R = {}, view = 'zoo', viewKey = '', manual = false, last = null, slow = 1;
-  var rivalSaid = '', lastSeatShown = null, peek = false, news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
+  var rseat = 1, rivalSaid = '', lastSeatShown = null, peek = false, news = { t: '', until: 0 }, newsT = null, rings = [], prevClone = null, curClone = null, curSig = '', replaying = false;
   var $ = function (s) { return document.querySelector(s); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -178,6 +178,7 @@ var WHT = (function () {
     R.seatmk = el('div', 'wht-seatmark'); R.mat.appendChild(R.seatmk);
     R.steps = el('div', 'wht-steps'); R.mat.appendChild(R.steps);
     R.line = el('div', 'wht-line'); R.line.setAttribute('aria-live', 'polite'); R.mat.appendChild(R.line);
+    mk('seats', 'seats', R.left);   // every player's seat: a small board per zoo, tap one to lay it in the middle
     mk('scn', 'scn', R.left);
     mk('mini', 'mini', R.left);
     // your player board: appeal track, zoo map, conservation track + coins + reputation, action slots
@@ -248,11 +249,23 @@ var WHT = (function () {
     var w = el('div', 'wht-penwin'); b.an.forEach(function (id) { var c = cardFace(id); c.onclick = function () { WHP.zoom(id); }; w.appendChild(c); });
     WHP.openWin(nm(b.type) + ': ' + b.an.length + ' animals', w); return true;
   }
+  // owner 11 Dec: a tap only LIFTS a card to read it; the one button under the lifted card plays it (the second, deliberate tap)
+  var LIFT = { keep: 'Keep this card', animals: 'Play this animal', sponsors: 'Play this sponsor', okapi: 'Play this sponsor', drop: 'Discard this card', handLimit: 'Discard this card', sell: 'Sell this card', pouch: 'Tuck this card', cards: 'Take this card', take: 'Take this card', snap: 'Take this card', dig: 'Take this card', smallSnap: 'Take this card' };
+  function lift(id, fn, picked) {
+    WHP.zoom(id);
+    var z = document.querySelector('.gx-drawer.on .wh-zoom'); if (!z || !fn) return;
+    var k = (top(WHP.game()) || {}).k, b = el('button', 'wht-liftgo wht-pulse', picked && k === 'keep' ? 'Put it back' : (LIFT[k] || 'Play this card'));
+    b.type = 'button'; b.setAttribute('data-gx-primary', '1');
+    b.onclick = function (e) { e.stopPropagation(); try { GX.close(); } catch (x) { } fn(); };
+    z.insertBefore(b, z.firstChild);
+  }
   function onTap(ev) {
     var t = ev.target; if (!t.closest) return;
     var G = WHP.game(), P = WHP.plan(); if (!G || !P) return;
     var stop = function () { ev.stopPropagation(); ev.preventDefault(); };
     var x;
+    if ((x = t.closest('[data-seat]'))) { stop(); var s0 = +x.getAttribute('data-seat'); if (s0 === WHP.seat()) view = 'zoo'; else { view = 'rival'; rseat = s0; } manual = true; sfx('slide'); WHP.render(); return; }
+    if ((x = t.closest('[data-zoom]'))) { stop(); WHP.zoom(x.getAttribute('data-zoom')); return; }
     if (WHP.state().ai && P.alt && P.alt[0] && /^Skip/.test(P.alt[0].label) && !t.closest('[data-tok],[data-hpile],[data-trk],.wht-line,.wh-evopt,[data-hand],[data-disp],[data-deck],[data-xd]')) { stop(); sfx('slide'); P.alt[0].fn(); return; }   // the rival's turn: one tap skips to yours
     if ((x = t.closest('[data-trk]'))) { stop(); sfx('slide'); statusWin(); return; }
     if ((x = t.closest('.wht-line'))) { stop(); try { WHW.page(PAGE[(top(G) || {}).k] || (WHP.state().ai ? 'Your turn' : 'Your turn')); } catch (e) { } return; }
@@ -282,15 +295,16 @@ var WHT = (function () {
     }
     if ((x = t.closest('[data-disp]'))) {
       var i = +x.getAttribute('data-disp');
-      if (!P.disp[i]) { if (G.disp[i]) { stop(); WHP.zoom(G.disp[i]); } return; }
-      stop(); P.disp[i](); sfx('slide');
-      var P3 = WHP.plan(), U3 = WHP.ui(); if (P3.primary && U3.mv && U3.mv.t === 'snap') P3.primary.fn();   // a snap is one tap
+      stop(); if (!G.disp[i]) return;
+      lift(G.disp[i], P.disp[i] && function () { var f = WHP.plan().disp[i]; if (!f) return; f(); sfx('slide');
+        var P3 = WHP.plan(), U3 = WHP.ui(); if (P3.primary && U3.mv && U3.mv.t === 'snap') P3.primary.fn(); });   // the button takes it (a snap needs no confirm)
       return;
     }
     if ((x = t.closest('[data-hand]'))) {
-      var hid = x.getAttribute('data-hand');
-      if (!P.hand[hid]) { stop(); WHP.zoom(hid); return; }
-      sfx('select'); return;   // play.js handles the pick
+      var hid = x.getAttribute('data-hand'); stop();
+      lift(hid, P.hand[hid] && function () { var f = WHP.plan().hand[hid]; if (!f) return; f(); sfx('select');
+        var P4 = WHP.plan(); if (P4.sub2 === 'tap it again' && P4.selCard === hid && P4.hand[hid]) P4.hand[hid](); }, x.classList.contains('wht-sel'));   // a discard picks and confirms in one press
+      return;
     }
     if ((x = t.closest('.wht-rival')) && !t.closest('button')) { stop(); if (!narrow()) { view = view === 'rival' ? 'zoo' : 'rival'; manual = true; sfx('slide'); WHP.render(); } return; }
   }
@@ -448,6 +462,18 @@ var WHT = (function () {
     host.classList.toggle('wht-rot', rot);
     return svg;
   }
+  function drawSeats(G) {   // one small board per player (marker, name, zoo, appeal and conservation tokens); the one in the middle is raised
+    var S = R.seats; S.innerHTML = ''; S.hidden = G.n < 2; if (S.hidden) return;
+    var H = WHP.seat(), t = top(G), shown = view === 'rival' ? rseat : H;
+    for (var s = 0; s < G.n; s++) {
+      var p = G.pl[s], b = el('button', 'wht-seat' + (s === shown ? ' wht-on' : '') + (t && t.seat === s && !G.over ? ' wht-turnnow' : '')); b.type = 'button'; b.setAttribute('data-seat', s); b.style.setProperty('--sc', ['#3b78c4', '#cf4a36', '#e0b730', '#5aa04a'][s]);
+      b.setAttribute('aria-label', (s === H ? 'Your zoo' : who(G, s) + "'s zoo") + ': appeal ' + p.appeal + ', conservation ' + p.cons + (s === shown ? ' (in the middle of the table)' : ' (tap to look)'));
+      var nb = el('span', 'wht-seatnm'); nb.appendChild(el('i', 'wht-seatmk wht-mk' + s)); nb.appendChild(el('b', '', s === H ? 'You' : who(G, s))); b.appendChild(nb);
+      var mm = el('span', 'wht-seatmap'); try { mm.appendChild(WHR.map(G, s, {})); } catch (e) { } b.appendChild(mm);
+      var tk = el('span', 'wht-seattk'); tk.appendChild(el('i', 'wht-tka', String(p.appeal))); tk.appendChild(el('i', 'wht-tkc', String(p.cons))); b.appendChild(tk);
+      S.appendChild(b);
+    }
+  }
   function drawScn(G) {
     var s = R.scn; s.innerHTML = '';
     var lesson = window.WHL && WHL.cur && WHL.cur();
@@ -484,14 +510,16 @@ var WHT = (function () {
     var r = R.rival; r.innerHTML = '';
     if (G.n < 2) { r.hidden = true; return; }
     r.hidden = false;
-    var s = 1, H = WHP.seat(); if (s === H) s = 0;
+    var H = WHP.seat(), s = rseat; if (s === H || !(s < G.n)) s = H === 0 ? 1 : 0; rseat = s;
     var st = WHP.state(), ai = st.ai;
     var pt = el('div', 'wht-ptop'), mb = el('div', 'wht-mapbox'), map = el('div', 'wht-rmap'), pb = el('div', 'wht-pbot'), acts = el('div', 'wht-racts');
     mb.appendChild(map); r.appendChild(pt); r.appendChild(mb); r.appendChild(el('div', 'wht-ledge')); r.appendChild(pb); r.appendChild(acts);
     rivalParts = { top: pt, bot: pb };
     drawBoard(G, P, s, false, r, rivalParts, view === 'rival');
     drawActs(G, P, s, false, acts);
-    r.classList.toggle('wht-acting', !!ai);
+    var pl = G.pl[s], played = (pl.spons || []).slice();   // sponsors lie beside the board (animals stand in their pens)
+    if (view === 'rival' && played.length) { var row = el('div', 'wht-played'); played.forEach(function (id) { var c = cardFace(id); c.setAttribute('data-zoom', id); row.appendChild(c); }); r.appendChild(row); }
+    r.classList.toggle('wht-acting', !!ai); r.setAttribute('data-shown', s);
     return function () { mapInto(map, G, s, { changed: ai ? P.changed : [] }); };
   }
 
@@ -799,6 +827,7 @@ var WHT = (function () {
   // ------------------------------------------------------------------ teaching: a ghost hand on the ONE thing to touch
   function starter(G) { return !!(G.scn && (G.scn.id === 's01' || (/^s0[2-5]$/.test(G.scn.id) && G.turn < 2 * G.n + 1))) || !!(window.WHL && WHL.cur && WHL.cur()); }
   function hintEl(G, P) {
+    var lg = document.querySelector('.gx-drawer.on .wht-liftgo'); if (lg) return lg;   // a lifted card: its play button is the next touch
     var tk0 = top(G), prim0 = root.querySelector('.wht-tok.wht-prim'), pH = G.pl[WHP.seat()];
     var multi = tk0 && /^(drop|handLimit)$/.test(tk0.k) && (tk0.k === 'drop' ? (tk0.n || 1) : pH.hand.length - pH.handLimit) > 1;
     if (multi && prim0 && prim0.offsetParent !== null) return prim0;   // the picks are made: the token finishes
@@ -876,27 +905,30 @@ var WHT = (function () {
     var mkt = mine && t && t.k !== 'turn' && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
     var want = st.ai && G.n > 1 ? 'rival' : 'zoo';
     if (dk !== viewKey && !isReplay) { viewKey = dk; peek = false; if (!manual || st.ai || mine) {
-      var nv = want;
+      var nv = want; if (st.ai && t && t.seat !== H) rseat = t.seat;
       view = nv;
       manual = false; } }
     if (!ph && view === 'disp') view = 'zoo';
     if (G.n < 2 && view === 'rival') view = 'zoo';
     if (document.querySelector('#wh-event') && view !== 'zoo') { view = 'zoo'; clearTimeout(lingerT); lingerT = null; }
-    root.className = (DIET ? 'wht-diet ' : '') + (ph ? 'wht-ph' + (short() ? ' wht-short' : '') : 'wht-pc') + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
+    root.className = (DIET ? 'wht-diet ' : '') + (ph ? 'wht-ph' + (short() ? ' wht-short' : '') : 'wht-pc' + (innerHeight < 520 ? ' wht-sl' : '')) + ' wht-v-' + view + (mine ? ' wht-mine' : ' wht-wait') + (G.n < 2 ? ' wht-solo' : '') + (isReplay ? ' wht-replay' : '');
     // place the boards: the acting one in the middle, the other across the table (PC: left column)
     var big = view === 'rival' ? R.rival : R.boardwrap, small = view === 'rival' ? R.boardwrap : R.rival;
     if (big.parentNode !== R.center) R.center.appendChild(big);
     if (small.parentNode !== R.left) R.left.appendChild(small);
     if (ph) { if (R.acts.parentNode !== R.dock) R.dock.insertBefore(R.acts, R.dock.firstChild); if (R.mat.parentNode !== root) root.insertBefore(R.mat, R.right); }
-    else { if (R.acts.parentNode !== R.boardwrap) R.boardwrap.appendChild(R.acts); if (R.mat.parentNode !== R.left) R.left.insertBefore(R.mat, R.left.firstChild); }
+    else { var sl = innerHeight < 520;   // a phone on its side: the action cards stand in the right column, the zoo map takes the height
+      if (sl) { if (R.acts.parentNode !== R.right || R.right.firstChild !== R.acts) R.right.insertBefore(R.acts, R.right.firstChild); } else if (R.acts.parentNode !== R.boardwrap) R.boardwrap.appendChild(R.acts);
+      if (R.mat.parentNode !== R.left) R.left.insertBefore(R.mat, R.left.firstChild); }
     // (the mat moves first: phone -> PC put the scenario card 'after the mat' while the mat was still outside the left column, which threw and left the PC table half laid out)
     if (ph) { if (R.scn.parentNode !== R.ledge) R.ledge.appendChild(R.scn); } else if (R.scn.parentNode !== R.left) R.left.insertBefore(R.scn, R.mat.nextSibling);
+    if (ph) { if (R.seats.parentNode !== R.center || R.center.firstChild !== R.seats) R.center.insertBefore(R.seats, R.center.firstChild); } else if (R.seats.parentNode !== R.left || R.left.firstChild !== R.seats) R.left.insertBefore(R.seats, R.left.firstChild);
     var swapped = !R.boardwrap.classList.contains('wht-big') !== (big !== R.boardwrap); if (swapped) old = {};
     R.boardwrap.classList.toggle('wht-big', big === R.boardwrap); R.rival.classList.toggle('wht-big', big === R.rival);
     trayFill(G, P, mine);
     drawBoard(G, P, H, true, R.boardwrap, { top: R.ptop, bot: R.pbot }, view !== 'rival');
     drawActs(G, P, H, mine, R.acts); drawDisp(G, P, mine); drawBreak(G); drawScn(G);
-    var rivalMap = drawRival(G, P);
+    var rivalMap = drawRival(G, P); drawSeats(G);
     R.tray.hidden = !R.tray.childNodes.length;
     var handNeeded = !!(Object.keys(P.hand).length || (t && t.k === 'keep') || P.selCard || (t && /^(drop|handLimit)$/.test(t.k) && mine));
     var stepNow = stepOf(G);
