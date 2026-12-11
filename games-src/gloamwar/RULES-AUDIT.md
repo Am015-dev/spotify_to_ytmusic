@@ -21,7 +21,7 @@ Tests: `node rules-test.js` (rules-test), `node cards-test.js` (cards-test), `no
 | 13 | Gloam Gaze results go to the hunt box | engine `rollDice` | fuzz invariant "huntbox" bounds; cards-test gc05 | PASS |
 | 14 | Actions alternate, Dawn first; side with fewer dice may pass; other side finishes | engine `nextActor`, `validMoves` pass | rules-test "a side with fewer dice left may pass", "no pass with as many dice" | PASS |
 | 15 | Lamp: once per turn per side; Dawn not to Will, passes to the Gloam | engine `validMoves` lamp, `performMove` lamp | rules-test "a used Lamp...", "one Lamp per turn", "Dawn Lamp: never to Will" | PASS |
-| 16 | Gloam Lamp: any face except the Gaze; log said "to the Gaze" for every face | engine lamp list + log | rules-test "Gloam Lamp: any face but the Gaze" | **FIXED** |
+| 16 | Night Court Lamp: any face, the Watch included (corrected in row 69); log said "to the Gaze" for every face | engine lamp list + log | rules-test "Night Court Lamp: any face, the Watch included" | **FIXED** |
 | 17 | Character die: Company move/hide/separate/companions; riders and minions; army with a leader; character card | engine `dieActions` C | rules-test "Character die moves only an army with a leader" | PASS |
 | 18 | Army die: move up to two armies one region, or attack, or army card | engine `dieActions` A, pend `amove` max 2 | rules-test "Army die moves up to two armies" | PASS |
 | 19 | Muster die: stir a nation (sleeping stops one short), recruit, minion, muster card | engine `dieActions` M, `polStep`, `recruitSpots` | rules-test "sleeping nation cannot reach war", "awake nation goes to war" | PASS |
@@ -52,7 +52,7 @@ Tests: `node rules-test.js` (rules-test), `node cards-test.js` (cards-test), `no
 | 44 | Sortie: the garrison attacks the besiegers as a field battle | combat `startBattle` sortie | rules-test "sortie is a field battle" | PASS |
 | 45 | A garrison comes out when its besieger leaves or is destroyed | engine `releaseSiege` (moveArmy, card hits), combat `endBattle` | rules-test "the garrison comes out when the besieger leaves"; fuzz invariant "siege>5" | **FIXED** |
 | 46 | A garrison destroyed by a card: the besieger takes the settlement | effects `effectMove` ehit | rules-test "a garrison destroyed by a card: the besieger takes the settlement" | **FIXED** |
-| 47 | Casualties: one hit regular / elite to regular; two hits remove an elite | combat `takeHits` | rules-test "one hit turns an elite into a regular", "two hits remove an elite" | PASS |
+| 47 | Casualties: one hit regular / elite to regular; two hits remove an elite (the owner chooses: row 70) | combat `casOne`, `casAuto` | rules-test "one hit turns an elite into a regular", "two hits remove an elite" | PASS |
 | 48 | Dawn losses gone for good, Gloam losses back to reserve | engine `loseUnit` | rules-test "Dawn losses are gone, Gloam losses return to reserve"; fuzz unit conservation | PASS |
 | 49 | Leaders and characters fall with their last unit; Dawn leaders alone fall | combat `wipe`, engine `clean` | rules-test "Dawn leaders without units fall" | PASS |
 | 50 | After each round: attacker may stop; else defender may retreat to a free neighbour (never into the enemy) | combat `battleMoves` cont/retreat, `retreatTargets` | rules-test "retreat never into the enemy" | PASS |
@@ -72,4 +72,11 @@ Tests: `node rules-test.js` (rules-test), `node cards-test.js` (cards-test), `no
 | 64 | Undo returns the exact state; save/load round-trips exactly (all state in one JSON-safe G) | engine design (no hidden state) | fuzz: snapshot, restore, replay = identical JSON every move | PASS |
 | 65 | Hints/coach come from the same rules code (AI.move on a copy, always a legal move, state untouched) | ai.js `AI.move`, ui coach | rules-test "hint move is always a legal move", "hint leaves the game state untouched" | PASS |
 
-**Total: 65 / 65 PASS (9 rows fixed in this audit).** Simplifications kept on purpose are listed in rules-notes.md ("Simplified on purpose").
+| 66 | Standard Watch tiles: Watch x4, 3 x3, 2 x2, 2+reveal, 1 x2, 1+reveal x2, 0+reveal x2 (was 0 x2 without reveal, one 2, two 2+reveal) | data.js `HUNT_STD` | rules-test "standard watch tiles: Watch x4, ..." | **FIXED** (fidelity pass 11 Dec) |
+| 67 | Drawn tiles stay out of the cup; Watch tiles and special tiles go back only when the Embassy enters the Furnace Road; an empty cup refills with standard tiles | engine `enterRoad`, `drawTile` | rules-test "drawn Watch tiles stay out at the end of the turn", "Watch tiles come back to the pool on the Furnace Road" | PASS |
+| 68 | A revealed Embassy draws one tile for each Court stronghold it leaves, passes through or enters (fewest-stronghold path); was start and end region only | engine `strongPath`, `placeRevealed` | rules-test "revealed path: leaving a Court stronghold counts", "a revealed Embassy leaving a Court stronghold draws one Watch tile" | **FIXED** |
+| 69 | Night Court Lamp may turn a die into the Watch (the die goes to the Watch box); the Empire Lamp never makes a plain March face (Empire dice have none) | engine `validMoves` lamp, `performMove` lamp | rules-test "Night Court Lamp: any face, the Watch included", "a Lamp turned to the Watch puts that die in the Watch box", "Empire Lamp: no plain March face" | **FIXED** |
+| 70 | Each side chooses its own casualties, attacker first (skutatos, cataphract steps down, or a cataphract for 2 hits); was automatic | combat `casualties`, `casOpts`, tab2 loss tokens | rules-test "casualties: the owner chooses ...", "two hits remove one cataphract when chosen", "one hit steps a cataphract down" | **FIXED** |
+| 71 | An army may split when it marches (all, all but one, or half; skutatoi stay behind first); was all or minus one, and the table always moved all | engine `splits`, tab2 split tokens | rules-test "army split: all, all but one, or half march", "skutatoi stay behind first" | **FIXED** |
+
+**Total: 71 / 71 PASS (9 rows fixed in the 1 Dec audit, 5 more in the fidelity pass of 11 Dec, see REAL-GAME-DIFF.md).** Simplifications kept on purpose are listed in rules-notes.md ("Simplified on purpose").

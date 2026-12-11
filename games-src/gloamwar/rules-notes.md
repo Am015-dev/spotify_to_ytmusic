@@ -12,12 +12,12 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 2. Company phase (Dawn): declare the Company (move it up to its unseen steps; in a Dawn-held city or stronghold heal 1 taint and wake that nation), change the guide, or enter the Ashen Road from Blackgate or Wraithpass.
 3. Hunt allocation (Gloam): 0 to (companions in the Company) dice into the hunt box; at least 1 if the Dawn took dice back this turn; always may put 1.
 4. Roll: Dawn rolls all its dice; Gloam rolls the rest; every Gaze result goes to the hunt box.
-5. Actions: Dawn first, then alternate one die each. A side with fewer dice left may pass. When one side is out, the other uses the rest. Lamps: once per turn change a die to another face (Dawn: not to Will; the used Lamp passes to the Gloam, who may change one die to any face except the Gaze, once per turn).
+5. Actions: Dawn first, then alternate one die each. A side with fewer dice left may pass. When one side is out, the other uses the rest. Lamps: once per turn change a die to another face (Dawn: not to Will and not to a plain Army face; the used Lamp passes to the Gloam, who may change one die to any face, the Gaze included (that die goes to the hunt box), once per turn, then discards it).
 6. On the Ashen Road, if the Company neither moved nor hid this turn: +1 taint. Then the military victory check.
 
 ## Dice
 - Dawn faces: Character ×2, Muster, Muster/Army, Event, Will of the Dawn. Starts with 4 dice, +1 for Kestrel Crowned, +1 for Orrin the Kindled (max 6).
-- Gloam faces: Character, Army, Muster, Muster/Army, Event, the Gaze **[unverified: the rulebook text only confirms the Dawn die; the Gloam split is one of each]**. Starts with 7, +1 per minion in play (max 10).
+- Gloam faces: Character, Army, Muster, Muster/Army, Event, the Gaze, one of each (verified 11 Dec: only the Dawn die repeats a face, Character, and has Army only on the Muster/Army face). Starts with 7, +1 per minion in play (max 10).
 - Character: move the Company (+1 step, hunt, die into hunt box), hide it, separate companions, move companions (Dawn); fly all Gloamriders and move minions (Gloam); move or attack with one army that has a leader or character; play a character card.
 - Army: move up to two armies one region each, or attack with one army (siege and sortie included), or play an army card.
 - Muster: stir one friendly nation one step (sleeping Dawn nations stop one short of war), or raise troops in free settlements of nations at war (1 elite, or 2 regulars, or 2 leaders, or 1 regular + 1 leader, each in a different settlement; Gloamriders only in Pale Throne strongholds), or bring a minion in (Gloam), or play a muster card.
@@ -32,13 +32,13 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 - Stack limit 10 units; behind stronghold walls 5. Dawn losses are gone for good; Gloam losses return to reserves.
 - Battle dice: one per unit up to 5, hit on 5+ (natural 1 misses, natural 6 hits). Leaders and character leadership re-roll misses up to 5. Each round both sides may play one card for its combat half (initiative order, defender first on ties).
 - Cities and fortifications: attacker needs 6s in round 1. A stronghold's defenders may fall back behind the walls before a round (the attack ends; the attacker may move in and lay siege). Storming the walls: attacker hits on 6, one round only unless the attacker turns an elite into a regular to press on. Sortie: the garrison attacks the besiegers as a field battle.
-- One hit removes a regular or turns an elite into a regular; two hits remove an elite. Leaders and characters die with their last unit. After each round the attacker may stop; if not, the defender may retreat to a free neighbour. A winner may advance; entering an enemy settlement captures it.
+- Each side chooses its casualties, attacker first: one hit removes a regular or turns an elite into a regular; two hits may remove an elite (loss tokens beside the battle; offered only when the army has both regulars and elites). Leaders and characters die with their last unit. After each round the attacker may stop; if not, the defender may retreat to a free neighbour. A winner may advance; entering an enemy settlement captures it.
 
 ## The Company and the Hunt
 - Starts at Lanternvale, hidden, progress 0, taint 0, guide Orrin, seven companions.
 - Moving: +1 step, then the Gloam rolls its hunt dice (max 5): each 6 succeeds, with +1 per Dawn die already in the box this turn. One re-roll each for a Gloam-held stronghold, a Gloam army, Gloamriders in the Company's region. Success draws a hunt tile.
-- Tiles: number = taint; the Gaze = number of successes (on the Ashen Road: every die in the hunt box). Reveal marks reveal the Company: it moves up to its steps (not into a Dawn city/stronghold) and must hide before moving again. Damage may be cut by letting the guide or a random companion fall (cut = level).
-- Hunt pool: 16 standard tiles **[unverified split: Gaze ×4, 0 ×2, 1 ×2, 1+reveal ×2, 2, 2+reveal ×2, 3 ×3]** plus 8 special tiles (4 Dawn, 4 Gloam; every Gloam special tile stops a road step) added by cards and entering the pool on the Ashen Road.
+- Tiles: number = taint; the Gaze = number of successes (on the Ashen Road: every die in the hunt box). Reveal marks reveal the Company: it moves up to its steps (not into a Dawn city/stronghold) and must hide before moving again; one extra tile for each Gloam-held stronghold it leaves, passes or enters (the engine takes the path with the fewest). Damage may be cut by letting the guide or a random companion fall (cut = level).
+- Hunt pool: 16 standard tiles (Gaze ×4, 3 ×3, 2 ×2, 2+reveal, 1 ×2, 1+reveal ×2, 0+reveal ×2; verified 11 Dec, was 0 ×2 without reveal and 2+reveal ×2). Drawn tiles stay out; Gaze and special tiles return when the Company enters the Ashen Road; an empty pool refills with standard tiles. plus 8 special tiles (4 Dawn, 4 Gloam; every Gloam special tile stops a road step) added by cards and entering the pool on the Ashen Road.
 - Ashen Road: no hunt roll, every move draws a tile, a stop tile blocks the step, 5 steps to the Kiln. Companions cannot leave there.
 - When no companions remain the Hollow Wretch joins as guide.
 
@@ -46,9 +46,9 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 - Orrin (3/1), Kestrel (3/1), Darian (2/1), Sylwen (2/1), Brokk (2/1), Pell (1/1), Hobb (1/1); Kestrel Crowned (3/2), Orrin the Kindled (3/1), the Hollow Wretch (0/0).
 - Minions: Vael the Brass Magus (never leaves Corvel Tower), the Wraith-Marshal (flies like a Gloamrider), the Voice of the Throne (moves 3). Each adds a Gloam die. Entry conditions are ours, in the spirit of the original.
 
-## Simplified on purpose
-- Casualties are taken automatically (regulars first, then elites stepped down), not chosen hit by hit. The choice almost never matters and it saves several taps per battle.
-- An attacking army attacks with all its units of nations at war; there is no separate rearguard split before a battle. Army moves offer "all" or "leave one regular behind".
-- A revealed Company draws extra tiles for Gloam strongholds only at its start and end regions, not along the whole path (the Dawn always chooses a path around them).
+## Simplified on purpose (each one checked against the original in REAL-GAME-DIFF.md, 11 Dec)
+- Casualty choice is per kind (regular / elite steps down / elite for two hits); the nation that loses the figure is the one with most of that kind. The kind is the real decision; the nation rarely matters and asking would add a token per nation.
+- Army splits offer three sizes (all, all but one, half; regulars stay behind first, leaders march). The original allows any split; three tokens keep the table to one row of choices.
+- An attacking army attacks with all its units of nations at war (no rearguard split at the moment of attack); march part of the army away first to keep a garrison. A winner advances with the whole army.
 - Event decks never reshuffle (as in the original); played cards are discarded face up.
 - Online and hot-seat play are not built; you play either side against the computer.
