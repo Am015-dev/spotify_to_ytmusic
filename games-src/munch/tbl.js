@@ -74,7 +74,9 @@ const tbPh=()=>document.documentElement.classList.contains('ph');
   if(typeof IS_JSDOM!=='undefined'&&IS_JSDOM)return;
   const R=document.documentElement;
   // seat and fight avatars: the hero's painted portrait (class art stays for unnamed heroes)
-  const _av=bfAv;bfAv=function(p,cls){return dkPortrait(p.nm,cls)||dkPortrait([...DK_PORT][p.i%DK_PORT.size],cls)||_av(p,cls)};
+  const _av=bfAv;bfAv=function(p,cls){return dkPortrait(p.nm,cls)||dkPortrait(spareFace(p),cls)||_av(p,cls)};
+// a seat with no portrait of its own (the story's 'Rookie') gets a face nobody else at the table has, never the narrator's (review r2 #5)
+function spareFace(p){const used=new Set((G&&G.pl||[]).map(q=>String(q.nm||'').split(/[ ,]/)[0].toLowerCase()));const free=[...DK_PORT].filter(k=>k!=='hobb'&&!used.has(k));return free.length?free[p.i%free.length]:''}
   function unl(t){try{const u=GXC.unlocked().filter(x=>x.type===t);return u.length?u[u.length-1].id:null}catch(e){return null}}
   // card backs: painted door/treasure backs; a campaign card-back unlock replaces the door back
   const _cb=cardBack;
