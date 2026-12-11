@@ -51,6 +51,27 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
       }
       const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
       while ((n = tw.nextNode())) { const t = n.textContent.trim(); if (!t) continue; const el = n.parentElement; if (!vis(el) || layer(el) !== top) continue; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < minF - 0.5) bad.push(['tiny', scr + ': ' + Math.round(fs * 10) / 10 + 'px "' + t.slice(0, 24) + '" in ' + name(el)]); }
+      // ---- the table shows the engine (RULES-SPEC E1-E6): checked whenever a fight is idle
+      if (R && R.screen === 'combat' && R.c && !U.busy && !winOn && !document.querySelector('.fly') && document.querySelector('#hero') && document.querySelector('#energy')) {
+        const C = R.c, txt = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : null, num = s => s == null ? null : +((/-?\d+/.exec(s) || [])[0]);
+        const tb = (k, want, got) => { if (want !== got) bad.push(['table', scr + ': ' + k + ' shows ' + got + ', engine ' + want]); };
+        tb('energy', C.energy, num(txt(document.querySelector('#energy'))));
+        tb('draw pile', C.draw.length, num(txt(document.querySelector('#p-draw b'))));
+        tb('discard pile', C.disc.length, num(txt(document.querySelector('#p-disc b'))));
+        const ex = document.querySelector('#p-exh b') || document.querySelector('#p-disc .gone'); tb('exhaust pile', C.exh.length, ex ? num(txt(ex)) : 0);
+        tb('hand', C.hand.length, document.querySelectorAll('#hand .card').length);
+        tb('your block', C.pl.blk, num(txt(document.querySelector('#hero .blk'))) || 0);
+        tb('your hp', R.hp, num(txt(document.querySelector('#hero .bar b'))));
+        const sts = (el, st) => { const want = Object.keys(st).filter(k => st[k]).sort().map(k => k + st[k]).join(','); const got = [...el.querySelectorAll('.st')].map(x => x.dataset.st + x.dataset.n).sort().join(','); return [want, got]; };
+        { const [w, g] = sts(document.querySelector('#hero'), C.pl.st); tb('your statuses', w, g); }
+        C.en.forEach((e, j) => { const f = document.querySelector('.foe[data-j="' + j + '"]'); if (!f) return; if (e.hp <= 0) return;
+          tb('foe ' + j + ' hp', e.hp, num(txt(f.querySelector('.bar b')))); tb('foe ' + j + ' block', e.blk, num(txt(f.querySelector('.blk'))) || 0);
+          const [w, g] = sts(f, e.st); tb('foe ' + j + ' statuses', w, g);
+          const it = ED.intent(R, j), si = f.querySelector('.intent span'); if (it && it.a) tb('foe ' + j + ' intent', it.a + (it.x > 1 ? 'x' + it.x : ''), txt(si)); });
+        // rule coverage seen on the table this run
+        const cv = (window.__cov = window.__cov || {}); if (C.pl.blk) cv.block = 1; if (C.exh.length) cv.exhaust = 1; if (C.turn > 1) cv.turns = 1;
+        Object.keys(C.pl.st).concat(...C.en.map(e => Object.keys(e.st))).forEach(k => cv['st:' + k] = 1); C.en.forEach((e, j) => { const it = ED.intent(R, j); if (it) it.kinds.forEach(k => cv['intent:' + k] = 1); if (e.blk) cv.foeblock = 1; });
+      }
       // ---- state signature
       const sig = !R ? 'title' : [R.screen, R.act, R.floor, R.hp, R.gold, R.deck.length, R.c ? [R.c.turn, R.c.energy, R.c.hand.length, R.c.en.map(e => e.hp).join('/'), U.sel, U.busy] : '', winOn, seOpen].join('|');
       const info = { sig, scr, bad, turn: R && R.c ? R.c.turn + ':' + R.c.en.map(e => e.hp).join('/') : '', winOn, seOpen, act: R && R.act, floor: R && R.floor, hp: R && R.hp, maxhp: R && R.maxhp };
@@ -122,6 +143,7 @@ const mode = process.argv[2] || 'webkit', RUNS = +(process.argv[3] || 1), OUT = 
     await p.waitForTimeout(process.env.SLOW ? 500 : 140);
   }
   errs.forEach(e => add('error ' + e, { k: 'error', v: e }));
+  const cov = await p.evaluate(() => Object.keys(window.__cov || {}).sort()).catch(() => []); console.log(mode + ' rules seen on the table: ' + cov.join(' '));
   for (const d of defects.values()) console.log(`DEFECT ${mode} [${d.k}] ${d.v}`);
   console.log(`${mode}: ${runsDone} runs, ${steps} steps, results ${JSON.stringify(results)}, ${defects.size} defects`);
   await b.close(); process.exit(defects.size ? 1 : 0);
