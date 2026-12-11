@@ -132,7 +132,7 @@
       var cols = ED.cardCols(c, o.flip), bg = cols.length > 1 ? 'linear-gradient(90deg,' + COL[cols[0]] + ' 0 50%,' + COL[cols[1]] + ' 50% 100%)' : COL[cols[0]];
       st += ';background:' + bg;
       inner = '<b class="num">' + c.n + '</b><span class="suits">' + cols.map(function (k) { return svg(SUIT[k], 0, 'suit'); }).join('') + '</span>';
-    } else if (c.k === 'p') { cls += ' prism'; inner = svg(PRISM, 0, 'pz') + (big ? '<span class="cap">Prism</span>' : ''); }
+    } else if (c.k === 'p') { cls += ' prism'; inner = svg(PRISM, 0, 'pz') + (big && !o.nocap ? '<span class="cap">Prism</span>' : ''); }
     else { cls += ' ab'; inner = '<span class="abe">' + emblem(c.of || c.ab) + '</span>' + (big ? '<span class="cap">' + (c.ab === 'crown' ? 'Crown' : 'Power') + '</span>' : ''); }
     if (o.cls) cls += ' ' + o.cls;
     return '<div class="' + cls + '" style="' + st + '" data-cid="' + c.id + '"' + (o.attr || '') + '>' + inner + '</div>';
@@ -196,7 +196,7 @@
       else h.push('<div class="slot rs' + (T.river && k === G.river.length ? ' tgt' : '') + '" style="' + pos(x2, ry, L.rw, L.ph) + '" data-river="1"></div>');
     }
     h.push('<div class="lastlight" style="' + pos(L.bonus.x, ry, L.pw, L.ph) + '" data-what="bonus">' + svg('<circle cx="10" cy="10" r="6"/>') + '</div>');
-    G.bonus.forEach(function (c, j) { h.push(cardHTML(c, L.bonus.x + j * 3, ry - j * 4, L.pw, L.ph, { attr: ' data-what="bonus"' })); });
+    G.bonus.forEach(function (c, j) { h.push(cardHTML(c, L.bonus.x + j * 3, ry - j * 4, L.pw, L.ph, { nocap: j < G.bonus.length - 1, attr: ' data-what="bonus"' })); });
     var top = G.discard[G.discard.length - 1];
     h.push('<div class="slot dpile' + (T.use ? ' tgt' : '') + '" style="' + pos(L.disc.x, ry, L.pw, L.ph) + '" data-use="1"></div>');
     if (top) h.push(cardHTML(top, L.disc.x, ry, L.pw, L.ph, { cls: 'discard' + (T.use ? ' tgt' : ''), attr: ' data-use="1"' }));
@@ -383,7 +383,7 @@
     if (U.busy || U.noAI) return; U.busy = true; render();
     while (U.G && !U.G.over && U.G.cur !== 0) {
       await wait(950 / U.speed); var G = U.G, s = G.cur;
-      var m = BOT.think(G, { k: 4, r: 4, cap: 30 }) || BOT.best(G), seatEl = tb.querySelector('[data-seat="' + s + '"]');
+      var m = BOT.teamMove(G) || BOT.best(G), seatEl = tb.querySelector('[data-seat="' + s + '"]');
       var before = ED.nStars(G), wk = G.woke.length;
       ED.play(G, m); BOT.signal(G, s);
       sfx(m.t === 'gem' ? 'gem' : 'card'); if (ED.nStars(G) > before) setTimeout(function () { sfx('star'); }, 250); if (G.woke.length > wk) setTimeout(function () { sfx('wake'); }, 200);
@@ -461,7 +461,8 @@
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
     if (old && old.v === 1 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players });
     tb.addEventListener('click', onTap); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
-    if (window.GXV) GXV.watch(function () { fit(); render(); }); else addEventListener('resize', function () { fit(); render(); });
+    var relay = function () { fit(); var a = U.anim; U.anim = false; render(); U.anim = a; };
+    if (window.GXV) GXV.watch(relay); else addEventListener('resize', relay);
     initHelp(); render(); if (U.G.cur !== 0 && !U.G.over) runAI();
     window.EDREADY = 1;
   }
