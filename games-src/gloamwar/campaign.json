@@ -266,14 +266,14 @@
    },
    "setup": {
     "side": "D",
-    "lim": 5,
+    "lim": 3,
     "seed": null,
     "huntMax": 3,
     "calm": true
    },
    "goal": {
     "type": "custom",
-    "text": "Walk the Relic 8 steps by the end of turn 5.",
+    "text": "Walk the Relic 8 steps by the end of turn 3.",
     "k": "walk",
     "n": 8
    },
@@ -327,10 +327,10 @@
     "games": 40,
     "moves": 39,
     "ch": {
-     "L": 5,
-     "n": 30,
-     "comp": 0.2,
-     "lit": 0.77,
+     "L": 3,
+     "n": 20,
+     "comp": 0,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -532,10 +532,10 @@
     "moves": 75,
     "ch": {
      "L": 6,
-     "n": 30,
-     "comp": 0.13,
-     "lit": 0.03,
-     "rnd": 0.07
+     "n": 20,
+     "comp": 0.1,
+     "lit": 0.05,
+     "rnd": 0.05
     }
    },
    "brief": "Varkas's men camp at Spilia, close enough to see Pontika's bridge and the hall at Dendropolis. If either falls, the Relic's road west is shut before it opens. Abbess Theodora has archers. Stavros has opinions. Nobody has enough of either. Hold Pontika and Dendropolis.",
@@ -763,8 +763,8 @@
     "moves": 54,
     "ch": {
      "L": 2,
-     "n": 30,
-     "comp": 0.43,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
      "rnd": 0
     }
@@ -882,12 +882,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 8,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Pontika by the end of turn 11.",
+    "text": "Take Pontika by the end of turn 8.",
     "k": "take",
     "rids": [
      "ferrystone"
@@ -966,10 +966,10 @@
     "games": 20,
     "moves": 107,
     "ch": {
-     "L": 11,
-     "n": 30,
-     "comp": 0.6,
-     "lit": 0.4,
+     "L": 8,
+     "n": 20,
+     "comp": 0.4,
+     "lit": 0.3,
      "rnd": 0
     }
    },
@@ -1185,9 +1185,9 @@
     "moves": 89,
     "ch": {
      "L": 8,
-     "n": 30,
-     "comp": 0.27,
-     "lit": 0.2,
+     "n": 20,
+     "comp": 0.4,
+     "lit": 0.3,
      "rnd": 0
     }
    },
@@ -1302,12 +1302,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 15,
+    "lim": 17,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 15: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 4 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 17: rush the relic (Walk the Relic 13 steps with corruption at most 9); hold the walls (Hold Akanthi and Lebetos and keep 4 soldiers in each); raise the nations (Bring Chaldon Smiths, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "thistledown",
@@ -1426,8 +1426,8 @@
      "rally": 0.75
     },
     "ch": {
-     "L": 15,
-     "n": 30,
+     "L": 17,
+     "n": 20,
      "comp": 0.4,
      "lit": 0,
      "rnd": 0
@@ -1588,12 +1588,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 10,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Boreon and Lebetos by the end of turn 10.",
+    "text": "Take Boreon and Lebetos by the end of turn 9.",
     "k": "take",
     "rids": [
      "northmarch",
@@ -1689,10 +1689,10 @@
     "games": 20,
     "moves": 170,
     "ch": {
-     "L": 10,
-     "n": 30,
-     "comp": 0.27,
-     "lit": 0.13,
+     "L": 9,
+     "n": 20,
+     "comp": 0.25,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -1888,10 +1888,10 @@
     },
     "ch": {
      "L": 5,
-     "n": 30,
-     "comp": 0.23,
-     "lit": 0.17,
-     "rnd": 0.03
+     "n": 20,
+     "comp": 0.35,
+     "lit": 0.2,
+     "rnd": 0
     }
    },
    "brief": "Stavros's people in the Chaldon hills have warm forges and cold feet. Ostrak's Salt Corsairs are riding up over the frontier for their iron. Stavros swears his clans will march if somebody makes them angry enough. Bring the Chaldon Smiths to war before Ostrak reaches the forges.",
@@ -2039,12 +2039,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 10 steps with corruption at most 9); hold the walls (Hold Sideros and Hydrea and keep 2 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 10 steps with corruption at most 9); hold the walls (Hold Sideros and Hydrea and keep 2 soldiers in each); raise the nations (Bring Golden City, then Mountain Monks, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "hammerdeep",
@@ -2175,11 +2175,11 @@
      "rally": 1
     },
     "ch": {
-     "L": 9,
-     "n": 30,
-     "comp": 0.4,
-     "lit": 0.17,
-     "rnd": 0.03
+     "L": 10,
+     "n": 20,
+     "comp": 0.5,
+     "lit": 0.15,
+     "rnd": 0.05
     }
    },
    "brief": "Sideros's great forge burns on embers from the Great Furnace, a clay pot of them carried home forty winters ago and fed a shovel at a time. Ostrak wants the forge and the market at Hydrea below it. Stavros wants Ostrak's horses for glue. Hold Sideros and Hydrea.",
@@ -2329,12 +2329,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 7,
+    "lim": 6,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take Hydrea by the end of turn 7.",
+    "text": "Take Hydrea by the end of turn 6.",
     "k": "take",
     "rids": [
      "brightwater"
@@ -2405,10 +2405,10 @@
     "games": 20,
     "moves": 42,
     "ch": {
-     "L": 7,
-     "n": 30,
-     "comp": 0.6,
-     "lit": 0.07,
+     "L": 6,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -2524,12 +2524,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 20,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Keep the corruption below 5 and walk the Relic 4 steps until the end of turn 16.",
+    "text": "Keep the corruption below 5 and walk the Relic 4 steps until the end of turn 20.",
     "k": "safe",
     "n": 5,
     "w": 4
@@ -2596,11 +2596,11 @@
     "games": 20,
     "moves": 40,
     "ch": {
-     "L": 16,
-     "n": 30,
-     "comp": 0.1,
+     "L": 20,
+     "n": 20,
+     "comp": 0.15,
      "lit": 0,
-     "rnd": 0.23
+     "rnd": 0.3
     }
    },
    "brief": "Ashwife Nyssa can smell cold the way a cook smells burning. The Relic is hidden in the woods of Argyra, and every time it moves it leaves frost on the ferns. Theodora knows every hermit's cave; Zoe knows how far Nyssa walks in a day. Keep the frost off the bearers.",
@@ -2801,8 +2801,8 @@
     "moves": 56,
     "ch": {
      "L": 10,
-     "n": 30,
-     "comp": 0.63,
+     "n": 20,
+     "comp": 0.6,
      "lit": 0,
      "rnd": 0
     }
@@ -2999,10 +2999,10 @@
     "moves": 52,
     "ch": {
      "L": 8,
-     "n": 30,
-     "comp": 0.53,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0
     }
    },
    "brief": "Playing the Night Court. Nyssa has found the Embassy's trail at Chionia: frost on the fence posts, a child's mitten in a ditch. The Wraith-Marshal wants the bearers frozen solid. Nyssa wants the Relic, not dead children. She hunts anyway. Wear the bearers down.",
@@ -3131,12 +3131,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 6,
+    "lim": 5,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 6: rush the relic (Walk the Relic 10 steps with corruption at most 9); hold the walls (Take Spilia); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
+    "text": "Win one way by the end of turn 5: rush the relic (Walk the Relic 10 steps with corruption at most 9); hold the walls (Take Spilia); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 4 envoy steps of your own).",
     "k": "take",
     "rids": [
      "cragmaw"
@@ -3262,11 +3262,11 @@
      "rally": 0.9
     },
     "ch": {
-     "L": 6,
-     "n": 30,
-     "comp": 0.63,
+     "L": 5,
+     "n": 20,
+     "comp": 0.5,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0.05
     }
    },
    "brief": "Varkas retook Spilia while the Anatol argued about granaries. From its walls he taxes every cart on the west road, and he has started taxing the Embassy's food. The council at Dendropolis wants him gone for good. Send two armies at one target. Take Spilia.",
@@ -3539,10 +3539,10 @@
     },
     "ch": {
      "L": 10,
-     "n": 30,
-     "comp": 0.5,
+     "n": 20,
+     "comp": 0.45,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0.05
     }
    },
    "brief": "Limanos ships timber west and silver comes back. Varkas has hired every leaky boat in Hespera to cut the trade, and the Chaldon mine at Dytika sends its silver through the same harbour. Five days of storm will end the raid either way. Hold Limanos and Dytika.",
@@ -3780,9 +3780,9 @@
     },
     "ch": {
      "L": 18,
-     "n": 30,
+     "n": 20,
      "comp": 0.4,
-     "lit": 0.03,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -4022,9 +4022,9 @@
     },
     "ch": {
      "L": 16,
-     "n": 30,
-     "comp": 0.47,
-     "lit": 0.07,
+     "n": 20,
+     "comp": 0.5,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -4166,12 +4166,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 11,
+    "lim": 7,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Take 1 of Lebetos and Akanthi by the end of turn 11.",
+    "text": "Take 1 of Lebetos and Akanthi by the end of turn 7.",
     "k": "take",
     "rids": [
      "kettlecross",
@@ -4252,11 +4252,11 @@
     "games": 20,
     "moves": 104,
     "ch": {
-     "L": 11,
-     "n": 30,
-     "comp": 0.4,
-     "lit": 0.1,
-     "rnd": 0.23
+     "L": 7,
+     "n": 20,
+     "comp": 0.15,
+     "lit": 0,
+     "rnd": 0.2
     }
    },
    "brief": "Playing the Night Court. Varkas has noticed the Empire's armies are all in the hills and the woods. The Anatol road through Kriokastro has nobody on it but farmers. Nyssa's grain carts need a granary on the way home to Kapnikon. Take Lebetos or Akanthi.",
@@ -4382,12 +4382,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 17,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 17: rush the relic (Walk the Relic 14 steps with corruption at most 9); hold the walls (Hold Hydrea and Dendropolis and keep 2 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 14 steps with corruption at most 9); hold the walls (Hold Hydrea and Dendropolis and keep 2 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brightwater",
@@ -4477,10 +4477,10 @@
      "rally": 0.95
     },
     "ch": {
-     "L": 17,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0.07,
+     "L": 16,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -4791,9 +4791,9 @@
     },
     "ch": {
      "L": 12,
-     "n": 30,
-     "comp": 0.6,
-     "lit": 0.03,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0,
      "rnd": 0
     }
    },
@@ -4936,12 +4936,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 13,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Chrysopolis and Porthmos and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "citadel",
@@ -5054,11 +5054,11 @@
      "rally": 0.9
     },
     "ch": {
-     "L": 16,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0.13,
-     "rnd": 0.07
+     "L": 13,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.1,
+     "rnd": 0.1
     }
    },
    "brief": "Chrysopolis has never fallen. Leon's grandfather held it with the Relic round his neck, and the story is set in gold mosaic over the main gate. Now the Night Court come down from Phasma Pass and Latomia, and Leon wants the Relic opened. Kosmas says no. Hold Chrysopolis and Porthmos.",
@@ -5291,9 +5291,9 @@
     },
     "ch": {
      "L": 7,
-     "n": 30,
+     "n": 20,
      "comp": 0.4,
-     "lit": 0.13,
+     "lit": 0.15,
      "rnd": 0
     }
    },
@@ -5455,12 +5455,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 12,
+    "lim": 16,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Phasma Pass and keep 5 soldiers there until the end of turn 12.",
+    "text": "Hold Phasma Pass and keep 5 soldiers there until the end of turn 16.",
     "k": "hold",
     "rids": [
      "wraithpass"
@@ -5538,10 +5538,10 @@
     "games": 20,
     "moves": 110,
     "ch": {
-     "L": 12,
-     "n": 30,
-     "comp": 0.57,
-     "lit": 0.8,
+     "L": 16,
+     "n": 20,
+     "comp": 0.4,
+     "lit": 0.7,
      "rnd": 0
     }
    },
@@ -5725,10 +5725,10 @@
     "moves": 35,
     "ch": {
      "L": 2,
-     "n": 30,
-     "comp": 0.3,
-     "lit": 0.27,
-     "rnd": 0.07
+     "n": 20,
+     "comp": 0.35,
+     "lit": 0.25,
+     "rnd": 0.05
     }
    },
    "brief": "The Thrakan horsemen graze the plains between the Golden City and Pyrgion. Hierax has offered them bronze ploughs that never tire. Leon has offered them glory, which they already have plenty of. Nikon has offered them a stew. Bring the Thrakans to war.",
@@ -5949,8 +5949,8 @@
     },
     "ch": {
      "L": 16,
-     "n": 30,
-     "comp": 0.47,
+     "n": 20,
+     "comp": 0.5,
      "lit": 0,
      "rnd": 0
     }
@@ -6200,9 +6200,9 @@
     "moves": 138,
     "ch": {
      "L": 7,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0.03,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -6436,9 +6436,9 @@
     },
     "ch": {
      "L": 7,
-     "n": 30,
-     "comp": 0.43,
-     "lit": 0.07,
+     "n": 20,
+     "comp": 0.45,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -6684,8 +6684,8 @@
     "moves": 57,
     "ch": {
      "L": 6,
-     "n": 30,
-     "comp": 0.53,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
      "rnd": 0
     }
@@ -6890,8 +6890,8 @@
     "moves": 21,
     "ch": {
      "L": 6,
-     "n": 30,
-     "comp": 0.47,
+     "n": 20,
+     "comp": 0.5,
      "lit": 0,
      "rnd": 0
     }
@@ -7027,12 +7027,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 14,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Halmyra and Kerostasi and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 14: rush the relic (Walk the Relic 11 steps with corruption at most 8); hold the walls (Hold Halmyra and Kerostasi and keep 3 soldiers in each); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains, then Thrakan Horse to war with 7 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -7128,10 +7128,10 @@
      "rally": 0.95
     },
     "ch": {
-     "L": 16,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0.07,
+     "L": 14,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0,
      "rnd": 0
     }
    },
@@ -7391,9 +7391,9 @@
     },
     "ch": {
      "L": 11,
-     "n": 30,
-     "comp": 0.57,
-     "lit": 0.1,
+     "n": 20,
+     "comp": 0.6,
+     "lit": 0.15,
      "rnd": 0
     }
    },
@@ -7615,10 +7615,10 @@
     "moves": 67,
     "ch": {
      "L": 2,
-     "n": 30,
-     "comp": 0.87,
-     "lit": 0.03,
-     "rnd": 0.03
+     "n": 20,
+     "comp": 0.85,
+     "lit": 0,
+     "rnd": 0.05
     }
    },
    "brief": "Playing the Night Court's ally. Hierax has worked out that the Empire is busy at Chrysopolis. Agrinia holds its saint's-day feast every year whatever happens, and its cellars are full of copper. Hierax wants both, the copper more. Take Agrinia.",
@@ -7827,9 +7827,9 @@
     },
     "ch": {
      "L": 8,
-     "n": 30,
+     "n": 20,
      "comp": 0.5,
-     "lit": 0.07,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -8121,9 +8121,9 @@
     },
     "ch": {
      "L": 14,
-     "n": 30,
+     "n": 20,
      "comp": 0.4,
-     "lit": 0.03,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -8346,8 +8346,8 @@
     "moves": 39,
     "ch": {
      "L": 8,
-     "n": 30,
-     "comp": 0.53,
+     "n": 20,
+     "comp": 0.45,
      "lit": 0,
      "rnd": 0
     }
@@ -8562,10 +8562,10 @@
     },
     "ch": {
      "L": 10,
-     "n": 30,
-     "comp": 0.57,
+     "n": 20,
+     "comp": 0.6,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0.05
     }
    },
    "brief": "The Night Court know Kerostasi now: the place where the old lamplighter confessed. Two hosts march on it, one from Latomia, one up the coast from Knesia. Kosmas has asked for one thing in this war. He asked for his lamp-house. Hold Kerostasi and Chrysopolis.",
@@ -8822,10 +8822,10 @@
     },
     "ch": {
      "L": 7,
-     "n": 30,
-     "comp": 0.5,
-     "lit": 0.03,
-     "rnd": 0.13
+     "n": 20,
+     "comp": 0.45,
+     "lit": 0.05,
+     "rnd": 0.2
     }
    },
    "brief": "Skotia is the last foundry town still ringing. The Thrakans have lost horses to bronze spears all season and want to pay it back. Without Skotia, Hierax has only the soldiers he already poured. Stavros has asked for the moulds. Take Skotia.",
@@ -9073,9 +9073,9 @@
     "moves": 88,
     "ch": {
      "L": 15,
-     "n": 30,
-     "comp": 0.1,
-     "lit": 0.03,
+     "n": 20,
+     "comp": 0.15,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -9284,8 +9284,8 @@
     },
     "ch": {
      "L": 13,
-     "n": 30,
-     "comp": 0.27,
+     "n": 20,
+     "comp": 0.25,
      "lit": 0,
      "rnd": 0
     }
@@ -9444,12 +9444,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Take Pyrgion); raise the nations (Bring Mountain Monks, then Chaldon Smiths, then Anatol Plains to war with 6 envoy steps of your own).",
     "k": "take",
     "rids": [
      "corvel"
@@ -9616,10 +9616,10 @@
      "rally": 0.9
     },
     "ch": {
-     "L": 10,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0.1,
+     "L": 9,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -9771,12 +9771,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 13,
+    "lim": 12,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 13: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Halmyra and Pharion and keep 3 soldiers in each); raise the nations (Bring Anatol Plains, then Mountain Monks to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 12: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Hold Halmyra and Pharion and keep 3 soldiers in each); raise the nations (Bring Anatol Plains, then Mountain Monks to war with 5 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "brinemouth",
@@ -9875,11 +9875,11 @@
      "rally": 1
     },
     "ch": {
-     "L": 13,
-     "n": 30,
-     "comp": 0.53,
+     "L": 12,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0
     }
    },
    "brief": "Past Phasma Pass the sea is grey and the harbours freeze at the edges. Ostrak's corsairs sail out of Halikarna for Halmyra and Pharion, where the refugee boats are moored. Zoe has finally told the others where her mother was born. Hold Halmyra and Pharion.",
@@ -10113,10 +10113,10 @@
     "moves": 59,
     "ch": {
      "L": 13,
-     "n": 30,
-     "comp": 0.47,
+     "n": 20,
+     "comp": 0.45,
      "lit": 0,
-     "rnd": 0.07
+     "rnd": 0.1
     }
    },
    "brief": "Vatoussa is a fishing camp turned corsair base, the last dry beach on the grey coast. Everything the raiders burn comes out of it, and so does everything they eat. Leon wants it gone. Zoe wants the families out first. Break the army camped at Vatoussa.",
@@ -10358,10 +10358,10 @@
     "moves": 88,
     "ch": {
      "L": 15,
-     "n": 30,
-     "comp": 0.37,
-     "lit": 0.13,
-     "rnd": 0.07
+     "n": 20,
+     "comp": 0.35,
+     "lit": 0.05,
+     "rnd": 0.05
     }
    },
    "brief": "Playing the Night Court. Ostrak of the Salt Corsairs needs open water to ship grain home across the grey sea before the herds die. Halmyra's harbour has never frozen, even in forty winters. The Empire holds it. Varkas has already worked out the mooring fees. Take Halmyra.",
@@ -10480,12 +10480,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 11,
+    "lim": 9,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 10 steps with corruption at most 8); hold the walls (Take Kampania); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 10 steps with corruption at most 8); hold the walls (Take Kampania); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
     "k": "take",
     "rids": [
      "steppegate"
@@ -10582,11 +10582,11 @@
      "rally": 0.9
     },
     "ch": {
-     "L": 11,
-     "n": 30,
-     "comp": 0.5,
-     "lit": 0.07,
-     "rnd": 0.03
+     "L": 9,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0,
+     "rnd": 0.05
     }
    },
    "brief": "Kampania is a walled town at the top of the salt road, where the grey country meets the green. Every Corsair band of the year rode through it. Shut it, and the Embassy's flank is safe while it climbs the Furnace Road. Take Kampania.",
@@ -10737,12 +10737,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 16,
+    "lim": 17,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 16: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
+    "text": "Win one way by the end of turn 17: rush the relic (Walk the Relic 9 steps with corruption at most 8); hold the walls (Hold Dendropolis and Hydrea and keep 3 soldiers in each); raise the nations (Bring Golden City, then Chaldon Smiths, then Thrakan Horse to war with 6 envoy steps of your own).",
     "k": "hold",
     "rids": [
      "oakthrone",
@@ -10843,10 +10843,10 @@
      "rally": 0.95
     },
     "ch": {
-     "L": 16,
-     "n": 30,
-     "comp": 0.5,
-     "lit": 0.07,
+     "L": 17,
+     "n": 20,
+     "comp": 0.6,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -10998,12 +10998,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 9,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win 3 points of enemy cities and strongholds by the end of turn 9.",
+    "text": "Win 3 points of enemy cities and strongholds by the end of turn 10.",
     "k": "vp",
     "n": 3
    },
@@ -11087,9 +11087,9 @@
     "games": 20,
     "moves": 128,
     "ch": {
-     "L": 9,
-     "n": 30,
-     "comp": 0.53,
+     "L": 10,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
      "rnd": 0
     }
@@ -11327,8 +11327,8 @@
     },
     "ch": {
      "L": 8,
-     "n": 30,
-     "comp": 0.53,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
      "rnd": 0
     }
@@ -11571,8 +11571,8 @@
     },
     "ch": {
      "L": 6,
-     "n": 30,
-     "comp": 0.57,
+     "n": 20,
+     "comp": 0.6,
      "lit": 0,
      "rnd": 0
     }
@@ -11788,10 +11788,10 @@
     "moves": 62,
     "ch": {
      "L": 9,
-     "n": 30,
-     "comp": 0.43,
+     "n": 20,
+     "comp": 0.35,
      "lit": 0,
-     "rnd": 0.03
+     "rnd": 0.05
     }
    },
    "brief": "Playing the Night Court. Nyssa has hunted the Embassy across the whole map, and now they are in the Unlit King's own city. The Voice wants the Relic round the King's neck. Nyssa has started to wonder if an unmade Relic would light Kapnikon just as well. Wear the bearers down.",
@@ -11909,12 +11909,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 10,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 17 steps with corruption at most 8); hold the walls (Take Phasma Pass); raise the nations (Bring Chaldon Smiths, then Anatol Plains, then Mountain Monks to war with 7 envoy steps of your own).",
+    "text": "Win one way by the end of turn 11: rush the relic (Walk the Relic 17 steps with corruption at most 8); hold the walls (Take Phasma Pass); raise the nations (Bring Chaldon Smiths, then Anatol Plains, then Mountain Monks to war with 7 envoy steps of your own).",
     "k": "take",
     "rids": [
      "wraithpass"
@@ -12014,10 +12014,10 @@
      "rally": 1
     },
     "ch": {
-     "L": 10,
-     "n": 30,
-     "comp": 0.53,
-     "lit": 0,
+     "L": 11,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.05,
      "rnd": 0
     }
    },
@@ -12272,9 +12272,9 @@
     },
     "ch": {
      "L": 8,
-     "n": 30,
+     "n": 20,
      "comp": 0.6,
-     "lit": 0.07,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -12440,12 +12440,12 @@
    },
    "setup": {
     "side": "G",
-    "lim": 12,
+    "lim": 11,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Hold Mavropyle and Phasma Pass and keep 3 soldiers in each until the end of turn 12.",
+    "text": "Hold Mavropyle and Phasma Pass and keep 3 soldiers in each until the end of turn 11.",
     "k": "hold",
     "rids": [
      "blackgate",
@@ -12544,10 +12544,10 @@
     "games": 20,
     "moves": 93,
     "ch": {
-     "L": 12,
-     "n": 30,
-     "comp": 0.43,
-     "lit": 0.33,
+     "L": 11,
+     "n": 20,
+     "comp": 0.55,
+     "lit": 0.45,
      "rnd": 0
     }
    },
@@ -12779,9 +12779,9 @@
     },
     "ch": {
      "L": 10,
-     "n": 30,
-     "comp": 0.43,
-     "lit": 0.2,
+     "n": 20,
+     "comp": 0.35,
+     "lit": 0.25,
      "rnd": 0
     }
    },
@@ -13014,8 +13014,8 @@
     },
     "ch": {
      "L": 12,
-     "n": 30,
-     "comp": 0.67,
+     "n": 20,
+     "comp": 0.7,
      "lit": 0,
      "rnd": 0
     }
@@ -13267,9 +13267,9 @@
     },
     "ch": {
      "L": 7,
-     "n": 30,
-     "comp": 0.43,
-     "lit": 0.13,
+     "n": 20,
+     "comp": 0.35,
+     "lit": 0.1,
      "rnd": 0
     }
    },
@@ -13519,7 +13519,7 @@
     },
     "ch": {
      "L": 16,
-     "n": 30,
+     "n": 20,
      "comp": 0.4,
      "lit": 0,
      "rnd": 0
@@ -13684,12 +13684,12 @@
    },
    "setup": {
     "side": "D",
-    "lim": 9,
+    "lim": 10,
     "seed": null
    },
    "goal": {
     "type": "custom",
-    "text": "Win one way by the end of turn 9: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
+    "text": "Win one way by the end of turn 10: rush the relic (Walk the Relic 14 steps with corruption at most 8); hold the walls (Take Tephra); raise the nations (Bring Mountain Monks, then Chaldon Smiths to war with 5 envoy steps of your own).",
     "k": "take",
     "rids": [
      "ashfields"
@@ -13786,9 +13786,9 @@
      "rally": 1
     },
     "ch": {
-     "L": 9,
-     "n": 30,
-     "comp": 0.53,
+     "L": 10,
+     "n": 20,
+     "comp": 0.55,
      "lit": 0,
      "rnd": 0
     }
@@ -14033,10 +14033,10 @@
     "moves": 118,
     "ch": {
      "L": 16,
-     "n": 30,
-     "comp": 0.43,
-     "lit": 0.57,
-     "rnd": 0.03
+     "n": 20,
+     "comp": 0.45,
+     "lit": 0.65,
+     "rnd": 0
     }
    },
    "brief": "Playing the Night Court. Theodora's Mountain Monks march on Thanatra and the black gate behind it, to keep the Night Throne's eyes off the Furnace. The Marshal knows exactly what they are doing. He holds anyway, because holding is all he has ever done. Hold Thanatra and Mavropyle.",
@@ -14244,8 +14244,8 @@
     },
     "ch": {
      "L": 15,
-     "n": 30,
-     "comp": 0.5,
+     "n": 20,
+     "comp": 0.45,
      "lit": 0,
      "rnd": 0
     }
@@ -14529,9 +14529,9 @@
     },
     "ch": {
      "L": 6,
-     "n": 30,
-     "comp": 0.33,
-     "lit": 0.03,
+     "n": 20,
+     "comp": 0.25,
+     "lit": 0.05,
      "rnd": 0
     }
    },
