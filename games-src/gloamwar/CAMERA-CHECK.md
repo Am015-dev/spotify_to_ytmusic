@@ -156,5 +156,5 @@ More fixes from what the WebKit taps found:
 | c02 seeds 7 / 21 / 33 | WebKit crash after 6 taps (re-run: crash after 22) / lost turn 3, 1 dead (highlight race, tool fixed) / lost turn 5, **0 dead** |
 | c03 seeds 7 / 21 / 33 | lost turn 3, 1 dead (race) / lost turn 2, **0 dead** / lost turn 2, **0 dead, 0 stuck** |
 | c04 seeds 7 / 21 / 33 (own side) | crash after 4 taps / stall: only a hidden March die left, no Done (fixed after) / crash after 30 taps |
-| c05 seeds 7 / 21 / 33 | crash at turn 4 (0 dead in 96 taps) / see final review / lost turn 6 (victory points), 2 dead (race, tool fixed) |
+| c05 seeds 7 / 21 / 33 | crash at turn 4 (0 dead in 96 taps) / 8 turns, **0 dead in 234 taps**, stopped by the tool after four rival turns busy > 20 s / lost turn 6 (victory points), 2 dead (race, tool fixed) |
 "Stuck" flags in these runs are rival turns that kept the board busy > 20 s in headless WebKit (slower than Chromium here), not freezes.
