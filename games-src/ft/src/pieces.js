@@ -22,7 +22,7 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   // step down one size at a time, re-measuring each time (a ×N badge past the tile edge counts too), until the people fit their band
   ptCrowd(g)}
 // a crowded tile draws its pawns smaller, one size at a time, until they fit (also after a bare renderGrid, e.g. the claim flash)
-function ptCrowd(g){g=g||$('#grid');if(!g)return;const LV=['pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
+function ptCrowd(g){g=g||$('#grid');if(!g)return;const LV=['pt-t1','pt-t2','pt-t3','pt-t4','pt-t5','pt-t6','pt-t7'],over=e=>{if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;const r=e.parentNode.getBoundingClientRect();if([...e.children].some(c=>{const q=c.getBoundingClientRect();return q.width&&q.top<r.top-1}))return true;return [...e.querySelectorAll('.mg b')].some(b=>b.getBoundingClientRect().right>r.right-1)};
   for(const e of g.querySelectorAll('.tile .ms')){const t=e.parentNode;t.classList.remove(...LV);for(let k=0;k<LV.length&&over(e);k++)t.classList.add(LV[k])}}
 (function(){if(typeof renderGrid!=='function')return;const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);try{ptCrowd()}catch(e){}return r}})();
 (function(){const o=fit;fit=function(){const r=o.apply(this,arguments);ptFit();try{if(document.body.classList.contains('lesson')&&typeof GXST!=='undefined')GXST.place()}catch(e){}return r}})();

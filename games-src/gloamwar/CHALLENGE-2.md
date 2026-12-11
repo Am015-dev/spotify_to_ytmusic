@@ -414,3 +414,85 @@ to 0/30), lighter safe-walk weight (c11 unchanged), c11 walk 5-6 at limits 11-14
 | c59 | 3 | hold | 11 | 0/30 | 13/30 | on target |
 | c60 | 3 | hold+paths | 13 | 0/30 | 12/30 | on target |
 | c48 | 3 | road+paths | 6 | 0/30 | 12/30 | on target |
+
+## Round 21 (10 Dec): hunt-cap bug fixed, recount 46/60
+- Bug (mine, round 3-4): two mid-line // comments in ai.js's hunt line switched off the turn-1 hunt cap, c01's hunt cap and the old +2
+  hunting-chapter bonus (found by the hunting-goals worker). Fixed: caps restored, the +2 dropped (the own-hunt goals replace it).
+- The hunting-goals worker redesigned c13 c25 c31 c41 as own-hunt chapters (only hunts with your own Watch dice and riders you sent count):
+  competent 49-66%, random 0-0.6% over 180 games (REVIEWS/gloamwar-hunt-goals-final.md). Their goals replace my catch goals there.
+- Recount after the fix (30 games, seeds 0-29): 42/60 strict + c01 on its starter band (27/30, random 0) = 43; then limits c17 17,
+  c23 6, c30 14 (checked on seeds 100-129) -> **about 46/60**. Random 2.4%, lit-follower 12.5% (45/360).
+- Gates: camp, rules 110/110, challenge PASS, chapters-test 60/60 x2, monkey 3 x 1000 taps 0 errors, scenarios 26/26 (one universal
+  text-overlap warning on chapter 49's card, not from this pass).
+
+| chapter | act | goal | limit | random | lit | competent | result |
+|---|---|---|---|---|---|---|---|
+| c01 | 1 | walk | 10 | 0/30 | 6/6 | 27/30 | off |
+| c02 | 1 | hold | 6 | 0/30 | 1/6 | 0/30 | off |
+| c03 | 1 | take | 4 | 0/30 | 0/6 | 21/30 | on target |
+| c04 | 1 | take | 16 | 8/30 | 3/6 | 16/30 | off |
+| c05 | 1 | war | 9 | 1/30 | 1/6 | 13/30 | on target |
+| c06 | 1 | hold+paths | 14 | 0/30 | 0/6 | 16/30 | on target |
+| c07 | 1 | take | 10 | 0/30 | 2/6 | 13/30 | on target |
+| c08 | 1 | war+paths | 6 | 1/30 | 2/6 | 11/30 | off |
+| c09 | 1 | hold+paths | 12 | 1/30 | 1/6 | 17/30 | on target |
+| c10 | 1 | take | 7 | 0/30 | 0/6 | 18/30 | on target |
+| c11 | 1 | safe | 11 | 1/30 | 0/6 | 8/30 | off |
+| c12 | 1 | walk | 8 | 0/30 | 0/6 | 14/30 | on target |
+| c13 | 1 | taint(own) | 8 | 0/30 | 0/6 | 15/30 | on target |
+| c14 | 1 | take+paths | 8 | 1/30 | 0/6 | 17/30 | on target |
+| c15 | 1 | hold+paths | 10 | 0/30 | 0/6 | 17/30 | on target |
+| c49 | 1 | hold+paths | 18 | 0/30 | 0/6 | 14/30 | on target |
+| c50 | 1 | hold+paths | 16 | 0/30 | 0/6 | 16/30 | on target |
+| c51 | 1 | take | 8 | 6/30 | 0/6 | 2/30 | off |
+| c52 | 1 | hold+paths | 14 | 0/30 | 0/6 | 15/30 | on target |
+| c16 | 1 | take+paths | 14 | 0/30 | 0/6 | 20/30 | on target |
+| c17 | 2 | hold+paths | 18 | 0/30 | 2/6 | 22/30 | off |
+| c18 | 2 | take+paths | 12 | 0/30 | 0/6 | 15/30 | on target |
+| c19 | 2 | hold | 9 | 0/30 | 5/6 | 16/30 | on target |
+| c20 | 2 | war | 2 | 0/30 | 1/6 | 6/30 | off |
+| c21 | 2 | hold+paths | 15 | 0/30 | 0/6 | 15/30 | on target |
+| c22 | 2 | take | 6 | 1/30 | 2/6 | 14/30 | on target |
+| c23 | 2 | take+paths | 5 | 0/30 | 0/6 | 9/30 | off |
+| c24 | 2 | road | 6 | 1/30 | 0/6 | 19/30 | on target |
+| c25 | 2 | taint(own) | 6 | 0/30 | 0/6 | 18/30 | on target |
+| c26 | 2 | hold+paths | 16 | 0/30 | 0/6 | 17/30 | on target |
+| c27 | 2 | hold+paths | 11 | 1/30 | 1/6 | 18/30 | on target |
+| c28 | 2 | take | 2 | 2/30 | 1/6 | 26/30 | off |
+| c29 | 2 | safe+paths | 7 | 0/30 | 0/6 | 12/30 | on target |
+| c30 | 2 | hold+paths | 16 | 4/30 | 0/6 | 13/30 | off |
+| c31 | 2 | kill(own) | 8 | 0/30 | 0/6 | 22/30 | off |
+| c53 | 2 | hold+paths | 15 | 0/30 | 0/6 | 15/30 | on target |
+| c54 | 2 | take+paths | 7 | 4/30 | 0/6 | 16/30 | off |
+| c55 | 2 | hold | 15 | 0/30 | 0/6 | 2/30 | off |
+| c56 | 2 | hold+paths | 12 | 0/30 | 0/6 | 12/30 | on target |
+| c32 | 2 | take+paths | 12 | 0/30 | 1/6 | 18/30 | on target |
+| c33 | 3 | hold+paths | 11 | 0/30 | 0/6 | 19/30 | on target |
+| c34 | 3 | clear | 13 | 2/30 | 0/6 | 17/30 | off |
+| c35 | 3 | take | 14 | 0/30 | 1/6 | 16/30 | on target |
+| c36 | 3 | take+paths | 13 | 3/30 | 2/6 | 17/30 | off |
+| c37 | 3 | hold+paths | 16 | 0/30 | 1/6 | 18/30 | on target |
+| c38 | 3 | vp | 8 | 0/30 | 2/6 | 17/30 | on target |
+| c39 | 3 | take+paths | 9 | 0/30 | 0/6 | 19/30 | on target |
+| c40 | 3 | road+paths | 6 | 0/30 | 0/6 | 13/30 | on target |
+| c41 | 3 | taint(own) | 9 | 1/30 | 0/6 | 13/30 | on target |
+| c42 | 3 | take+paths | 12 | 1/30 | 0/6 | 20/30 | on target |
+| c43 | 3 | safe+paths | 7 | 0/30 | 0/6 | 17/30 | on target |
+| c44 | 3 | hold | 9 | 0/30 | 1/6 | 12/30 | on target |
+| c45 | 3 | clear+paths | 10 | 1/30 | 0/6 | 15/30 | on target |
+| c46 | 3 | road+paths | 12 | 2/30 | 6/6 | 19/30 | off |
+| c47 | 3 | road+paths | 12 | 0/30 | 1/6 | 17/30 | on target |
+| c57 | 3 | take+paths | 11 | 0/30 | 0/6 | 15/30 | on target |
+| c58 | 3 | take+paths | 11 | 2/30 | 0/6 | 18/30 | off |
+| c59 | 3 | hold | 11 | 0/30 | 2/6 | 18/30 | on target |
+| c60 | 3 | hold+paths | 13 | 0/30 | 0/6 | 14/30 | on target |
+| c48 | 3 | road+paths | 6 | 0/30 | 0/6 | 13/30 | on target |
+
+(table: before the c17/c23/c30 limits)
+
+## Round 22 (10 Dec): about 47/60
+- 90 random games each at current limits: c58 3/90 (3.3%) -> on target (competent 18/30); c34 7/90, c36 6/90, c46 6/90 -> still off.
+  After the turn-1 hunt cap came back, random play gets free Relic steps on turn 1 in D-side chapters, so these leak at 6-8%.
+- Tried, not kept: c34 more defenders at Vatoussa (random 5/60, competent 21/60), c36 limit 11-12 (random 4/60 and 3/30),
+  c36 limit 9 (competent 20/60), c28 one more defender (18/60), c46/c58 limit 11 (random 2/30 each).
+**About 47/60 on target** (46 + c58). Random 2.4%, lit-follower 12.5%.
