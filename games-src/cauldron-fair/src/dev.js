@@ -10,3 +10,20 @@
         lastLog: (g.log || []).slice(-5).map(function (l) { return l.t; }) }, G: full };
   };
 })();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  function legal() {
+    if (typeof G === 'undefined' || !G || G.phase === 'over') return [];
+    var me = viewSeat(); if (me < 0) return [];
+    return CF.moves(G, me).map(function (m, i) { return { i: i, move: m }; });
+  }
+  window.GXDEV_ACT = function (name, args) {
+    args = args || {};
+    if (name === 'list') return { actions: { legal: 'legal moves of the human seat: [{i, move}] (CF.moves)', move: '{index} or {move}: apply through act() (the UI click path)', newGame: '{players?, seed?}: start a real game vs the computer (like the title Play button)' } };
+    if (name === 'legal') return legal();
+    if (name === 'move') { var L = legal(), m = args.move || (L[args.index] && L[args.index].move); if (!m) throw new Error('no such legal move'); if (!act(m)) throw new Error('move refused'); return { applied: m }; }
+    if (name === 'newGame') { if (args.seed !== undefined) UI.seed = args.seed; newGame('vs', args.players ? { np: args.players } : {}); return { ok: true }; }
+    throw new Error('unknown action ' + name + ' (try list)');
+  };
+})();
