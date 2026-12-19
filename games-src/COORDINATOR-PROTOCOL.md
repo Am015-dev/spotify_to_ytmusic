@@ -43,3 +43,11 @@
 - Status to the owner: max 3 lines (shipped, running, next). A blocked deploy: one line at the top, "Deploy ready: <cmd>", once; then keep working.
 - HANDOFF.md: newest section first, <= 30 lines of facts: running session ids and tasks, pushed shas, open tasks in priority order, deploy state, known-bad checks. Update after every deploy.
 - A standing Bash allow rule for the deploy command in .claude/settings.json is a change only the owner can make; mention it once in HANDOFF, nothing more.
+
+## Evidence rule (advisor, 19 Dec 17:30; owner found obvious bugs the gates never looked at)
+- Gates must run the REAL flow (title -> Play -> tutorial steps -> 10 act() moves) at 375x553, 390x844, 1280x800 and 2048x1146, not only ?scn= at phone size. Script: games-src/scripts/gate-wide.js (built by the audit-gate worker). Fails on: content <60% of viewport, elementFromPoint covering a control/die, text contrast <4.5, tutorial pointer missing/offscreen, cut-off by overflow, getLogs errors, rule asserts (getState before/after act).
+- A fixer's report without the gate output for its game at all 4 viewports is rejected ("not verified" = not done; send back, never accept).
+- Add an owner-persona reviewer (Sonnet): open game at 2048x1146 and phone, play 60 s from the title, list the first 5 things that look broken, no scoring. Opus scores only games that pass the script.
+- Fix bugs shared across games ONCE in games-src/shell, not per game. Don't score before the script passes.
+- Worker count: owner ordered 10 (24 Nov/19 Dec); advisor says 4 verified ones beat 10 unverified. Keep up to 10 but every worker must deliver evidence; never start a new worker for a game whose last report lacked it.
+- Owner notes: copy games-src/.reports/<ts>/ to games-src/OWNER-NOTES/<ts>/ and push (cloud workers cannot see .reports); local test server: devserve.py --builds (see HANDOFF).
