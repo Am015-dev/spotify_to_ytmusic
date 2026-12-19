@@ -210,16 +210,23 @@ function banner(txt, col, kind) {
   b.className = 'on ' + (kind || ''); b.style.setProperty('--bc', col != null && COLS[col] ? COLS[col].hex : '#ffc23a'); b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = txt;
 }
 async function runResolve() {
-  var g0 = G; hud(); UI.lastCar = -1; UI.skipStep = false;
+  var g0 = G, tok = UI.rtok = (UI.rtok || 0) + 1; hud(); UI.lastCar = -1; UI.skipStep = false;
   banner('Everyone has chosen', null, 'round'); setMsg('One car at a time. Tap: faster.'); await wait(550);
+  return driveResolve(null, g0, tok);
+}
+/* the resolve loop; ev0 = events of a question already answered elsewhere (dev hook). A newer driver (UI.rtok) retires this one. */
+async function driveResolve(ev0, g0, tok) {
+  g0 = g0 || G; if (tok == null) tok = UI.rtok = (UI.rtok || 0) + 1;
+  var gone = function () { return G !== g0 || UI.rtok !== tok; };
+  if (ev0) { await playEvents(ev0); if (gone()) return; }
   while (G.phase === 'resolve') {
-    var ev = resolveNext(G); await playEvents(ev); if (G !== g0) return;
+    if (!G.pend) { var ev = resolveNext(G); await playEvents(ev); if (gone()) return; }
     while (G.pend) {   /* the human's questions in rulebook order: boost (react, after the reveal), slipstream, discard (after moving) */
       var pt = G.pend.t;
-      if (pt === 'boost') { var ub = await askBoost(); if (G !== g0) return; ev = boostChoice(G, ub); }
-      else if (pt === 'disc') { var dc = await askDiscard(); if (G !== g0) return; ev = discardChoice(G, G.pend.car, dc); if (typeof ev === 'string') ev = discardChoice(G, G.pend.car, []); }
-      else { var use = await askSlip(); if (G !== g0) return; ev = slipChoice(G, use); }
-      await playEvents(ev); if (G !== g0) return;
+      if (pt === 'boost') { var ub = await askBoost(); if (gone()) return; ev = boostChoice(G, ub); }
+      else if (pt === 'disc') { var dc = await askDiscard(); if (gone()) return; ev = discardChoice(G, G.pend.car, dc); if (typeof ev === 'string') ev = discardChoice(G, G.pend.car, []); }
+      else { var use = await askSlip(); if (gone()) return; ev = slipChoice(G, use); }
+      await playEvents(ev); if (gone()) return;
     }
   }
   UI.busy = false; banner(''); RACE.spdT = 0; rateRound();
