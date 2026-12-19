@@ -834,3 +834,9 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-sl.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 43px; --ch: 60px; }
 #wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { max-width: 100%; box-sizing: border-box; }   /* the X-token pill stays inside the right column (its right end was cut by the screen edge at 1912 wide) */
 @media (min-width: 1024px) { html body #wht .wht-tok.wht-xtok small { font-size: 16px !important; } #wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { border-radius: 18px; padding: 8px 14px; } }   /* PC: 16px floor beats the shell small-text rule; a rounded box gives the 3-line text its inset */
+/* review r6 "mixed art" (photo, 3D cartoon, oil, engraving in one hand): every card and action picture prints in the same sepia ink as
+   the stand-in plates, on the same paper, so the whole deck reads as one engraved set */
+.wht-cpic img, .wh-cart img, .wht-aart, .wh-cart image, .wh-abody image { filter: grayscale(1) sepia(.9) saturate(.8) contrast(1.22) brightness(.93); }
+.wht-cpic, .wh-cart { background-color: #eadbb8; }
+/* review r6 lesson guide: in a lesson the coach bubble stands next to its target on the table too (it was hidden; a line under the board pointed at blank slots) */
+body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-index: 70; }
