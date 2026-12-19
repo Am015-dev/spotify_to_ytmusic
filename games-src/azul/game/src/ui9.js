@@ -156,6 +156,7 @@ html.gray .bf-wall .bf-c{background:#bdb5a8}
 .bf-go.ghost{background:#fff;color:#3a2410;box-shadow:inset 0 0 0 2px #c99a3e}
 .bf-more{margin:10px 0}.bf-more summary{font-weight:800;cursor:pointer;padding:8px 0}
 .bf-story .q{font-size:1.35rem;text-align:center}
+@media (max-height:620px){#gxse .gxse-ban.art{min-height:64px}#gxse .gxse-ban{padding:10px 16px 8px}#gxse .gxse-ban h2{font-size:24px}#gxse .gxse-st svg{width:30px;height:30px}#gxse .gxse-stars li{padding:4px;gap:2px}#gxse .gxse-strip{margin-top:6px;padding:6px 8px 4px}#gxse .gxse-strip p{margin-bottom:4px}#gxse .gxse-lock,#gxse .gxse-hint{margin-top:6px;padding:6px 10px}#gxse .gxse-acts{padding-top:6px;padding-bottom:6px}}
 `;document.head.appendChild(s)})();
 // ===================== part 9: board-first phone table (play on the board, not in menus) =====================
 // On phones the whole screen is the table: kilns around the courtyard on top, your racks + mosaic + breakage at the bottom.
@@ -366,7 +367,7 @@ function bfTableHTML(S,hp,o){const R=bfRing(BF.tw,BF.th-24,S.fac.length);const t
   if(N){let b=null;for(let c=1;c<=N;c++){const rr=Math.ceil(N/c);const s=Math.min(ts*1.05,R.pw*.96/c,PHH*.9/rr);if(!b||s>b.s)b={c,rr,s}}const p=b.s,gx=R.cx-b.c*p/2,gy=CY-b.rr*p/2;const tz=p*.96,hz=Math.max(tz,44);   // 44px hit box; the drawn tile stays --v (bfClick takes the nearest)
     items.forEach((it,j)=>{const x=gx+(j%b.c)*p,y=gy+Math.floor(j/b.c)*p;const key=it.k==='sun'?'sun':'c_'+it.k;const up=sel&&sel.src<0&&(it.t===SUN||it.t===sel.c||(it.t===PRISM&&sel.j));
       h+=`<i class="bf-t${up?' up':''}${it.t===SUN?' sun':nf(it.t)+(isAdv(-1,it.t)?' adv':'')}${BF.hide.has(key)?' hid':''}" data-k="${key}"${it.t===SUN?' title="Sun token"':` role="button" aria-label="${TNAME[it.t]}"`} style="left:${x+p/2-hz/2}px;top:${y+p/2-hz/2}px;width:${hz}px;height:${hz}px;--v:${p*.9}px">${bfUse(it.t)}</i>`});
-    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;bottom:4px;max-width:${Math.max(120,BF.tw-16)}px">☀ First to take from the middle: −1, starts next round</div>`}
+    if(S.markerIn==='ctr'&&!G.over)h+=`<div class="bf-sunlbl" style="left:${R.cx}px;bottom:4px;max-width:${Math.max(120,BF.tw-16)}px">☀ First taker: −1, leads next round</div>`}
   return h}
 function bfBoardHTML(S,p,hp){const pi=p.i,live=!BF.busy;const sel=live&&hp&&hp.i===pi&&G.phase==='offer'?UI.sel:null;const ok={};
   if(sel)for(const m of movesFor(sel)){try{ok[m.line]={m,X:phNow(m,pi)}}catch(e){ok[m.line]={m,X:null}}}
