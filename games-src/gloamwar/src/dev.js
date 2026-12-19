@@ -18,7 +18,7 @@
     if (name === 'newGame') { startGame({ side: args.side, level: args.level }); return { ok: true }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     if (name === 'legal') return validMoves(G).map(function (m, i) { return { i: i, move: m }; });
-    if (name === 'move') { var L = validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var di = window.DIR && DIR.inAct; if (window.DIR) DIR.inAct = true; try { apply(m); } finally { if (window.DIR) DIR.inAct = di; } return { applied: m }; }   // dev bots skip the director's staged animation
+    if (name === 'move') { var L = validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var di = window.DIR && DIR.inAct, r0 = render, p0 = playEvents; if (window.DIR) DIR.inAct = true; render = function () { }; playEvents = function () { return 0; }; try { apply(m); } finally { render = r0; playEvents = p0; if (window.DIR) DIR.inAct = di; } return { applied: m }; }   // dev bots skip the director's staged animation; the board redraws on the driver's next step (apply schedules it), so a bot's lookahead costs no DOM work
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();
