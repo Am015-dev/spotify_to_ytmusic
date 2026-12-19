@@ -86,9 +86,9 @@ function showResult() {
   clearInterval(UI.clk);
   const rs = $('#rs'); rs.hidden = false; rs.innerHTML = ''; UI.rsOpen = true;
   const R = G.result, ok = R.ok, m = G.mission, p = Prog.load();
-  const box = h('div.rsbox', { role: 'dialog', 'aria-modal': 'true', 'aria-label': ok ? 'Dive complete' : 'Dive failed' });
+  const box = h('div.rsbox.gx-endsheet', { role: 'dialog', 'aria-modal': 'true', 'aria-label': ok ? 'Dive complete' : 'Dive failed' });
   box.append(ok ? h('div.win', h('span', { html: KIT.iconSVG('star', 34) }), h('span', 'Dive complete!')) : h('div.lose', h('span', { html: KIT.iconSVG('cross', 30) }), h('span', 'The dive failed.')));
-  if (!ok && R.why) { const wp = String(R.why).split(/:\s+/); wp.forEach((x, i) => box.append(h('p', i < wp.length - 1 ? x + '.' : x))); }   // short lines: the cause, then the job
+  if (!ok && R.why) { const ws = String(R.why), jb = /^A job cannot be done any more: /.test(ws), wp = ws.split(/:\s+/); wp.forEach((x, i) => { if (jb && i > 0) return; box.append(h('p', i < wp.length - 1 || jb ? x + '.' : x)); }); }   // short lines: the cause, then the job (a broken job is the red row below: not said twice)
   if (ok && G.tricks.length < G.ntr && G.mission.id !== 27) box.append(h('p.sm', 'Every job was done after trick ' + G.tricks.length + '. The dive ended at once. Cards in hand do not matter.'));
   box.append(h('p.sm', diveLabel() + (UI.mode === 'descent' ? '' : ' · attempt ' + G.att) + (G.distress ? ' · distress flare lit (+1)' : '')));
   // done = tick; broken = cross + which trick, card and diver broke it; never broken (the dive stopped for another reason) = "not finished"

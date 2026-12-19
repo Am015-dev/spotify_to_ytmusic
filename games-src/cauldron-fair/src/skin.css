@@ -301,3 +301,7 @@ html.ph-l #instr.indock{max-height:none;min-height:0;flex-wrap:wrap}html.ph-l #i
 /* round3: drawers fit their content (the log was 900px tall for 3 lines); the rival-fortune chip never sits on the ring on small phones */
 .gx-drawer{height:fit-content}
 @media (max-width:1023px) and (orientation:portrait){#caul{padding-bottom:40px;box-sizing:border-box}}
+/* layout round: the top bar never runs past the screen edge, even with 3-digit points (Menu was cut at 375) */
+html.ph .gx-bar .gx-ibtn{flex-shrink:0}
+html.ph #barstat{flex-shrink:1;overflow:hidden}
+@media (max-width:400px){html.ph .gx-bar{gap:4px;padding-left:6px;padding-right:6px}html.ph .gx-bar .gx-ibtn{min-width:42px}}

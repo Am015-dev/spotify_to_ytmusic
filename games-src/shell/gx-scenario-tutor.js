@@ -2,7 +2,8 @@
 // small, stacked position with ONE objective; the player makes real moves and learns the rule from the consequence. A floating
 // objective card never dims and never blocks taps. Needs gx-scenario-tutor.css. ES5, no dependencies. Docs: shell/GXST.md.
 // (Global is GXST because GXS is already the ?scn= test registry in gx-scenario.js.)
-//   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}|fn()->rect|selector, keepPlace?:bool, goalAlways?:bool})   GXST.picker() GXST.start(id) GXST.retry()
+//   GXST.init({game, scenarios:[...], storageKey?, settled?:()=>bool, keepClear?:[selectors], qParent?, phoneSlot?:{after,before,avoid:[selectors]}|fn()->rect|selector, keepPlace?:bool, goalAlways?:bool,
+//              dock?:'top'|'bottom' (opt-in: card docks to that edge and the game area moves aside, see LAYOUT-API.md), dockMax?:px})   GXST.picker() GXST.start(id) GXST.retry()
 //   GXST.next() GXST.hint() GXST.close() GXST.state()      events: window 'gxst' CustomEvent, detail.type =
 //   picker | start | hint | win | fail | retry | close
 //   scenario: {id, title, rule, goal, setup(), success()->bool, fail()->false|'message', par?, moves?()->n, hints:[nudge, {say, target}],
@@ -66,7 +67,7 @@
   }
   // ------------------------------------------------------------ the card: picker | play | win | fail
   function render() {
-    if (!S.open) { if (W) { W.remove(); W = null; } ring(); return; }
+    if (!S.open) { if (W) { W.remove(); W = null; } if (C.dock) reserve(null); ring(); return; }
     if (!W) { W = mk('div', 'gxst-card'); W.setAttribute('role', 'dialog'); W.setAttribute('aria-label', 'Lesson'); D.body.appendChild(W); wireDrag(); }
     W.innerHTML = ''; W.className = 'gxst-card gxst-' + S.phase + (S.min ? ' gxst-min' : '');
     var s = cur();
@@ -113,8 +114,30 @@
   }
   function hintTarget() { var s = cur(); if (!s || S.phase !== 'play' || S.hint < 2) return null; var h = s.hints[S.hint - 1]; return h && typeof h === 'object' ? vis(find(h.target)) : null; }
   // keep the card off the hinted target and the keepClear areas; a dragged position is kept unless it covers the hinted target
+  // opt-in dock (GXST.init({dock:'top'|'bottom'})): the card is a full-width band under the top bar (or above the bottom edge), never
+  // over the board: <html> gets gxst-dock-top|bottom and --gxst-dock-h, and shell.css moves .gx-main out of the way. Minimise keeps a
+  // chip in the same band; the arrow on the card's edge points at the hinted target. Off by default: no game changes until it opts in.
+  var dockKey = '';
+  function reserve(side, h) {
+    var k = side ? side + h : '', de = D.documentElement; if (k === dockKey) return; dockKey = k;
+    de.classList.remove('gxst-dock-top', 'gxst-dock-bottom');
+    if (side) { de.classList.add('gxst-dock-' + side); de.style.setProperty('--gxst-dock-h', h + 'px'); } else de.style.removeProperty('--gxst-dock-h');
+    if (window.GXV && GXV.poke) setTimeout(function () { GXV.poke(); }, 0); else { try { window.dispatchEvent(new Event('resize')); } catch (e) { } }
+  }
+  function dock() {
+    var vw = innerWidth, vh = innerHeight, side = C.dock === 'bottom' ? 'bottom' : 'top', top = 0, bar = $('.gx-bar');
+    if (bar) { var br = bar.getBoundingClientRect(); if (br.top < 4 && br.height < 120) top = br.bottom; }
+    var sab = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--sab')) || 0, w = Math.min(vw - 12, C.dockMax || 600);
+    W.classList.add('gxst-docked', 'gxst-dock-' + side); W.classList.remove('gxst-inslot'); W.style.maxHeight = '';
+    W.style.width = S.min ? '' : Math.round(w) + 'px';
+    var bw = W.offsetWidth, bh = W.offsetHeight, x = S.min ? 6 : Math.round((vw - bw) / 2), y = side === 'top' ? top + 4 : vh - bh - 4 - sab;
+    put([x, y]); reserve(side, bh + 8);
+    var t = hintTarget(); W.classList.toggle('gxst-arrow', !!t && !S.min);
+    if (t) W.style.setProperty('--gxst-ax', Math.round(Math.max(18, Math.min(bw - 18, t.left + t.width / 2 - x))) + 'px');
+  }
   function place() {
     if (!W) return;
+    if (C.dock) return dock();
     // phoneSlot as a function (any width; return null to opt out) or selector string (narrow screens < 700px only): it gives the rect the game keeps free; the card lives inside it, compact, body scrolls; never over the game
     var ps0 = C.phoneSlot, slot = typeof ps0 === 'function' ? call(ps0, null) : typeof ps0 === 'string' && innerWidth < 700 ? vis(find(ps0)) : null;
     if (slot && slot.width == null) { slot.width = slot.right - slot.left; slot.height = slot.bottom - slot.top; }
@@ -144,7 +167,7 @@
   }
   function put(p) { W.style.left = Math.round(p[0]) + 'px'; W.style.top = Math.round(p[1]) + 'px'; }
   function wireDrag() {
-    W.addEventListener('pointerdown', function (e) { if (!e.target.closest('.gxst-hd') || e.target.closest('button')) return; var r = W.getBoundingClientRect(); drag = [e.clientX - r.left, e.clientY - r.top, false]; try { W.setPointerCapture(e.pointerId); } catch (x) { } });
+    W.addEventListener('pointerdown', function (e) { if (C.dock || !e.target.closest('.gxst-hd') || e.target.closest('button')) return; var r = W.getBoundingClientRect(); drag = [e.clientX - r.left, e.clientY - r.top, false]; try { W.setPointerCapture(e.pointerId); } catch (x) { } });
     W.addEventListener('pointermove', function (e) { if (!drag) return; drag[2] = true; S.pos = [e.clientX - drag[0], e.clientY - drag[1]]; put(S.pos); });
     W.addEventListener('pointerup', function () { if (drag && drag[2]) { save(); place(); } drag = null; });
   }

@@ -65,6 +65,28 @@
       { kind: 'tap', sel: '.gxh-x', name: 'tap Close', state: function () { return !!document.querySelector('.gxh-card'); }, expect: function (a, b) { return (a === true && b === false) || 'close the card'; } }
     ]
   });
+  // shared layout proof (shell/LAYOUT-API.md): lesson card docked off the board, end sheet scrolls inside the screen
+  var onScreen = function (sel) { var e = $(sel); if (!e) return 'no ' + sel; var r = e.getBoundingClientRect(); return (r.top >= -1 && r.bottom <= innerHeight + 1) || sel + ' runs ' + Math.round(r.bottom - innerHeight) + 'px off the bottom'; };
+  var hit = function (a, b) { return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; };
+  GXS.add({
+    id: 'ld-lesson', name: 'Lesson card on the board', ask: 'Does the lesson card stay off the cards?', seed: 5, when: function () { return booted() && window.GXST; },
+    setup: function () { return table(5).then(function () { GXST.start('lead'); return GXS.wait(function () { var s = GXST.state(); return s && s.live; }, 8000); }).then(function () { return idle(900); }); },
+    checks: [
+      { kind: 'visible', sel: '.gxst-card', name: 'lesson card' },
+      { kind: 'fn', name: 'lesson card covers no hand card', fn: function () { var w = $('.gxst-card').getBoundingClientRect(), bad = [].slice.call(document.querySelectorAll('#hand > *')).filter(function (e) { return GXS.vis(e) && hit(w, e.getBoundingClientRect()); }); return !bad.length || bad.length + ' hand cards under the lesson card'; } },
+      { kind: 'fn', name: 'lesson card on screen', fn: function () { return onScreen('.gxst-card'); } },
+      { kind: 'fn', name: 'lesson card is off the board (docked)', fn: function () { var w = $('.gxst-card').getBoundingClientRect(), b = $('.gx-board').getBoundingClientRect(), y = Math.min(w.bottom, b.bottom) - Math.max(w.top, b.top); return y <= 1 || 'card covers ' + Math.round(y) + 'px of the board'; } }
+    ]
+  });
+  GXS.add({
+    id: 'ld-end', name: 'End of dive sheet', ask: 'Is the whole result sheet reachable?', seed: 5, when: booted,
+    setup: function () { return table(5).then(function () { LD._.finish(G, false, 'Win exactly two tricks.'); render(); UI.overShown = false; showResult(); return GXS.wait(function () { return $('#rs .rsbox'); }, 5000); }).then(function () { return idle(900); }); },
+    checks: [
+      { kind: 'visible', sel: '#rs .rsbox', name: 'result sheet' },
+      { kind: 'fn', name: 'result sheet inside the screen', fn: function () { return onScreen('#rs .rsbox'); } },
+      { kind: 'fn', name: 'its buttons are on screen', fn: function () { var b = [].slice.call(document.querySelectorAll('#rs .rsbox button')).filter(GXS.vis); if (!b.length) return 'no buttons'; var r = b[b.length - 1].getBoundingClientRect(); return r.bottom <= innerHeight + 1 || 'last button ' + Math.round(r.bottom - innerHeight) + 'px off screen'; } }
+    ]
+  });
   // painted art: card frames, tick/cross, seat plates and the portrait Descent table
   GXS.add({
     id: 'ld-art', name: 'Painted cards, seats, tick and cross', ask: 'Do cards and seats look painted?', seed: 5, when: booted,
