@@ -334,7 +334,7 @@ function renderHand(v) {
   const pitch = per > 1 ? Math.min(maxP * sc, (W - cw) / (per - 1)) : 0;
   const rowStep = tight ? Math.round(ch * .78) : Math.round(ch * sc) + 6, padTop = document.documentElement.classList.contains('ph-short') ? 14 : 20;
   box.classList.toggle('two', rows === 2); box.style.setProperty('--rs', (tight ? rowStep : Math.round(ch) + 2) + 'px');
-  box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + 4) + 'px'; box.style.minHeight = box.style.height;
+  box.style.height = Math.round(padTop + ch * sc + (rows === 2 ? rowStep : 0) + (isPh() ? 4 : 16)) + 'px';   // PC: cards end 16 px above the screen edge box.style.minHeight = box.style.height;
   btns.forEach((b, i) => {
     const r = rows === 2 && i >= per ? 1 : 0, k = r ? i - per : i, m = r ? n - per : per;
     const rowW = cw + (m - 1) * pitch, x = Math.round((box.clientWidth - rowW) / 2 + k * pitch), y = padTop + r * rowStep;
@@ -387,7 +387,7 @@ function actModel(v) {
     }
     case 'predict': {
       if (!must || !mv.length) { M.p = who + ' is predicting…'; return M; }
-      M.cls = 'mine'; const o = G.tasks[mv[0].i]; M.p = G.players[o.owner].helper ? 'How many tricks for the drone?' : 'How many tricks will you win?';
+      M.cls = 'mine'; const o = G.tasks[mv[0].i]; M.p = G.players[o.owner].helper ? 'Drone wins exactly how many?' : 'Win exactly how many tricks?';
       mv.forEach(m => btn(String(m.n), 'predict', { n: m.n, i: m.i, cls: UI.predN === m.n ? 'go' : 'alt' })); return M;
     }
     case 'signal': {
