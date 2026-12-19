@@ -19,6 +19,9 @@ for f,p in SRC.items():
     tag='<script src="%s"></script>'%f;assert tag in body,f
     src=rd(p).replace('</script','<\\/script') if p else (art_js() if f=='art-data.js' else 'window.CAMPAIGN = '+__import__('json').dumps(__import__('json').load(open(SP+'/thornbound/campaign.json',encoding='utf-8')),ensure_ascii=False).replace('</','<\\/')+';' if f=='campaign.js' else '/* ai.js not present yet */')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
-out=h+body;open(D+'/thornbound.html','w',encoding='utf-8').write(out)
+body=body.replace('</body>','<script>\n'+rd(S+'/dev.js')+'\n</script>\n<script>\n'+rd(SP+'/shell/gx-devreport.js')+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
+out=h+body
+out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
+open(D+'/thornbound.html','w',encoding='utf-8').write(out)
 open(D+'/x.js','w',encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S)))
 print('thornbound.html',len(out.encode()),'bytes',('(with ai.js)' if p else ''))
