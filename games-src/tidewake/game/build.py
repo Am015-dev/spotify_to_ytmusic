@@ -115,7 +115,9 @@ for f in ORDER:
     if f=='fx.js' and os.environ.get('TW_FX_ON')=='1':src=src.replace("on: q === '1'","on: q !== '0'")   # gate/test builds only: effects on without ?fx=1
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
+body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'src','dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
+out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D,'tidewake.html'),'w',encoding='utf-8').write(out)
 js='\n'.join(x for x in re.findall(r'<script>(.*?)</script>',out,re.S) if not x.startswith('\n!'))
 open(os.path.join(D,'x.js'),'w',encoding='utf-8').write(js)
