@@ -520,6 +520,7 @@ T2.glide = function (mv) {
 // ---------------------------------------------------------------- the table edge (#t2tray): your cards (card chapters), your dice tray
 T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Big dice (no captions), the Watch box in the Watch phase, cards only when one can be played, ONE gold Done button when finishing is legal
   var me = T2.me(), tg = T2.tg || { r: {}, deck: {}, card: {}, nat: {}, watch: {}, btok: [] }, dice = G.dice[me] || [], used = G.used[me] || [], bestT = T2.bestTarget || '', P = SIMPLE.pending;
+  if (P === 'roll' && !dice.length) dice = Array.apply(null, Array(diceCount(G, me))).map(function () { return 'C'; });   // before the first roll of a full game the dice are not set yet: blank dice to tap (was an empty tray, a stall)
   if (G.win) return ''; if (!(T2.myTurn() || P === 'roll')) { var rv0 = T2.rivalHtml(true); return rv0 ? '<div class="t2rvrow big">' + rv0 + '</div>' : ''; }   // the rival's turn: its dice at the table edge, the one it spends dims
   var actNow = T2.myTurn() && G.phase === 'act' && !G.pend && !P, ms = actNow ? validMoves(G) : [], roll = P === 'roll';
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
