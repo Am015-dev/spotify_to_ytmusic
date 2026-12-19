@@ -195,7 +195,9 @@ async function nextCandidate(page, used) {
     if (!c.length) c = await page.evaluate('window.__pc.canvasPts()').catch(() => []);
   }
   if (!c.length) return null;
-  c.sort((a, b) => (used.has(Math.round(a.x / 4) + ',' + Math.round(a.y / 4)) ? 1 : 0) - (used.has(Math.round(b.x / 4) + ',' + Math.round(b.y / 4)) ? 1 : 0));
+  // already-tapped = same spot OR same label (after a rotation the same button sits elsewhere; re-tapping an already-open toggle/panel is a no-op, not a dead tap)
+  const seen = x => used.has(Math.round(x.x / 4) + ',' + Math.round(x.y / 4)) || (!!x.t && x.t !== 'canvas' && used.has('t:' + x.t));
+  c.sort((a, b) => (seen(a) ? 1 : 0) - (seen(b) ? 1 : 0));
   return c[0];
   function innerArea() { return 1e9; }
 }
@@ -204,7 +206,7 @@ async function doMoves(page, n, st, used) {
   for (let i = 0; i < n; i++) {
     const c = await nextCandidate(page, used);
     if (!c) { st.noCandidate = true; break; }
-    used.add(Math.round(c.x / 4) + ',' + Math.round(c.y / 4));
+    used.add(Math.round(c.x / 4) + ',' + Math.round(c.y / 4)); if (c.t) used.add('t:' + c.t);
     const before = await page.evaluate('window.__pc.snap()').catch(() => '');
     await tap(page, c.x, c.y); st.moves++;
     const lat = await waitChange(page, before, 1000);
