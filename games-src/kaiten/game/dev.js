@@ -9,3 +9,18 @@
         lastLog: G.log ? G.log.slice(-5) : [] }, G: full };
   };
 })();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  // picks are simultaneous: the seat is the viewer (or {seat}); else the first seat still to pick
+  function seatOf(args) { if (args && typeof args.seat === 'number') return args.seat; var v = viewSeat(); if (v >= 0) return v; var p = KK.pending(G); return p.length ? p[0] : 0; }
+  window.GXDEV_ACT = function (name, args) {
+    args = args || {};
+    if (name === 'list') return { actions: { legal: 'list legal picks of the viewing seat (or {seat}): [{i, move}] (move.pick = hand indexes)', move: '{index} or {move} (+ optional seat): serve a pick through the UI path (commit)', newGame: '{mode?: vs|hot|ai, np?, level?, seed?}: start a game (newGame)' } };
+    if (name === 'newGame') { if (args.seed != null) UI.seed = +args.seed; var o = {}; ['np', 'level'].forEach(function (k) { if (args[k] != null) o[k] = args[k]; }); newGame(args.mode || 'vs', o); return { ok: true }; }
+    if (typeof G === 'undefined' || !G) throw new Error('no game running');
+    if (name === 'legal') return KK.moves(G, seatOf(args)).map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var s = seatOf(args), L = KK.moves(G, s), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!commit(s, m)) throw new Error('move refused'); return { applied: m, seat: s }; }
+    throw new Error('unknown action ' + name + ' (try list)');
+  };
+})();
