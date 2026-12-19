@@ -369,3 +369,65 @@ body:not(.ingame) .hud-r, body:not(.ingame) .zoom, body:not(.ingame) .strips, bo
   [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring) { font-size: 16px !important; }
 }
 @media (min-width: 900px) { .gxst-hd b, #result p.small, p.small, .panel p.small { font-size: 16px !important; } }
+/* ===== table feel (ui5.js): tabbed info drawer, card detail, market zone, player mats ===== */
+#drawer.tabbed .panel { width: min(760px, 100%); height: min(640px, 92%); display: flex; flex-direction: column; padding: 14px 16px; }
+.tabs { display: flex; gap: 4px; border-bottom: 3px solid var(--terra2); margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; flex: none; }
+.tabs [role=tab] { flex: 1 0 auto; min-height: 44px; padding: 8px 14px; border: 2px solid var(--grout); border-bottom: 0; border-radius: 10px 10px 0 0; background: #e3d6bd; color: var(--ink); font: 700 16px var(--sans); }
+.tabs [role=tab][aria-selected=true] { background: var(--terra2); color: #fff; }
+.tabs [role=tab]:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.tabbody { flex: 1; overflow-y: auto; min-height: 0; padding: 0 8px; font-size: 16px; }
+.tabbody .ph { font: 700 17px var(--serif); color: var(--terra2); margin: 12px 0 4px; }
+.tabrow { flex-wrap: wrap; overflow: visible; }
+.tabrow .cd, .mz .cd, .cdet .big .cd { width: 76px; height: 108px; }
+.tabrow .cd .nm, .mz .cd .nm { font-size: 14px; } .tabrow .cd .art, .mz .cd .art { width: 40px; height: 40px; }
+.tabbody .mc .pile, .mz .mc .pile { width: 76px; height: 108px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px dashed var(--grout); font-size: 14px; color: var(--ink2); }
+.logl { margin: 0; padding-left: 22px; } .logl li { padding: 6px 0; border-bottom: 1px solid var(--vein); line-height: 1.35; }
+.cdet { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.cdet .big .cd { width: 120px; height: 170px; } .cdet .big .cd .art { width: 64px; height: 64px; margin-top: 12px; } .cdet .big .cd .nm { font-size: 17px; } .cdet .big .cd .god { width: 30px; height: 30px; }
+.cdet dl { flex: 1 1 220px; margin: 0; font-size: 16px; line-height: 1.4; } .cdet dt { font-weight: 700; color: var(--terra2); margin-top: 8px; } .cdet dd { margin: 2px 0 0; }
+.cdet .gi .ic, .cdet .g .ic { width: 20px; height: 20px; vertical-align: -4px; }
+#cdtip { position: fixed; z-index: 60; max-width: 280px; padding: 10px 14px; border-radius: 10px; background: #2b2018; color: #fbf6ec; font-size: 16px; line-height: 1.3; box-shadow: 0 6px 18px rgba(0,0,0,.5); pointer-events: none; opacity: 0; transition: opacity .12s; display: flex; flex-direction: column; gap: 3px; }
+#cdtip.on { opacity: 1; } #cdtip b { color: #f3c969; font-size: 17px; } #cdtip i { color: #d8ccb6; font-size: 14px; } #cdtip .ic { width: 16px; height: 16px; vertical-align: -3px; }
+/* player mat: every held good as a piece */
+.strip .held { grid-column: 1 / 4; display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 2px; }
+.strip .hg { display: inline-flex; align-items: center; gap: 2px; } .strip .hg.none .g { filter: grayscale(1) brightness(.8); } .strip .hg.none b { color: #c9bba2; }
+.strip .hg .g { width: 22px; height: 22px; } .strip .hg .g .ic, .strip .hg > .ic { width: 16px; height: 16px; } .strip .hg b { font-size: 14px; color: #fbf6ec; min-width: 9px; }
+@media (min-width: 900px) { .strip .hg .g { width: 26px; height: 26px; } .strip .hg b { font-size: 16px; } }
+/* market zone on the table (wide screens with room beside the map) */
+#mktzone { display: none; }
+body.ingame.mzon #mktzone { display: block; position: fixed; z-index: 11; right: 10px; top: 140px; width: 186px; padding: 10px; border-radius: 14px; background: rgba(43,32,24,.92); border: 2px solid var(--grout); box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+#mktzone h2 { margin: 0 0 8px; font: 700 18px var(--serif); color: #f3c969; } #mktzone h2 b { font-family: var(--sans); color: #fbf6ec; }
+.mz { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; } .mz .mc { width: auto; gap: 2px; }
+.mz .price { min-height: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.mz .price .g { width: 22px; height: 22px; } .mz .price .small { color: #e6dac4; font-size: 14px !important; }
+body:has(#drawer:not([hidden]), #sheet:not([hidden])) #mktzone { visibility: hidden; }
+/* labelled top-bar tabs on wide screens */
+.ib .tl { display: none; }
+@media (min-width: 1200px) {
+  .hud-r { gap: 10px; } .hud-r .ib { flex-direction: column; width: 72px; height: 64px; border-radius: 14px; gap: 1px; }
+  .hud-r .ib .tl { display: block; font: 700 16px var(--sans); color: var(--ink); line-height: 1; }
+  .hud-r .ib .ic { width: 24px; height: 24px; }
+  html body .gxst-q.gxst-qfix { top: 84px !important; }
+}
+/* an open sheet hides the dock it would cover (it is shown again on close) */
+body:has(#sheet:not([hidden])) #hand, body:has(#sheet:not([hidden])) #store { visibility: hidden; }
+.strip .cnt, .strip .rc { font-size: 14px; } .strip .cnt .ic { width: 16px; height: 16px; }
+.ib b { font-size: 14px; min-width: 22px; height: 22px; line-height: 22px; }
+#lbl .pl { fill: #2b2018; stroke: rgba(251,246,236,.95); stroke-width: 5px; }
+html body .gxst-q.gxst-qfix { font-size: 14px !important; }
+@media (max-width: 899px) {
+  #logb { display: none; }
+  .strip[data-pl="0"] .held, .strip .held .hg:last-child { display: none; }
+  .strip .held { flex-wrap: nowrap; gap: 2px; } .strip .hg { gap: 1px; } .strip .hg .g { width: 17px; height: 17px; } .strip .hg .g .ic { width: 13px; height: 13px; }
+  .ptop { top: calc(var(--sh, 106px) + 6px); }
+}
+/* title on wide screens: the mosaic table fills the screen, the menu sits beside it (no empty bands) */
+@media (min-width: 1024px) and (min-height: 600px) {
+  #start .panel { width: min(1500px, 94vw); height: min(88vh, 960px); max-height: none; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 16px 32px; padding: 20px; overflow: hidden; }
+  #start .title-art { grid-row: 1 / 5; height: auto; margin: 0; }
+  #start .title-art h1 { font-size: 64px; bottom: 28px; }
+  #start .panel > p { grid-column: 2; grid-row: 2; font-size: 22px !important; margin: 0; }
+  #start .tgrid { grid-column: 2; grid-row: 3; display: grid; gap: 10px; }
+  #start .tgrid .btn { min-height: 56px; font-size: 19px !important; margin: 0; }
+}
+.title-art h1 { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; padding: 6px 24px; border-radius: 12px; background: rgba(27,20,14,.86); }

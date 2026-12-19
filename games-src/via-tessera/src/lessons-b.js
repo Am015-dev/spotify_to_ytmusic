@@ -83,7 +83,7 @@
     moves: function () { return counted; },
     hints: [
       'The cart is already next to a city. A house needs that city and coins plus goods.',
-      { say: 'Tap the lit city next to your cart to build there.', target: '.city.glow' }
+      { say: 'Play the Builder, then tap the lit city next to your cart to build there.', target: function () { return document.querySelector('#map .city.glow') || document.querySelector('#hand .cd.glow'); } }
     ],
     debrief: 'A Builder turn is only worth it if you build: the cart is already in place.'
   });
@@ -136,7 +136,7 @@
     moves: function () { return counted; },
     hints: [
       'Count the houses in each province. Only the bonus is added once per province.',
-      { say: 'Play the Governor, then rule the province with 3 houses.', target: '.prov.glow' }
+      { say: 'Play the Governor, then rule the province with 3 houses.', target: function () { return document.querySelector('#map .prov.glow') || document.querySelector('#hand .cd.glow'); } }
     ],
     debrief: 'Houses in a ruled province each make a good; the bonus good adds one more.'
   });
