@@ -157,7 +157,7 @@ function tutSteps(){
   return S}
 // ---------------------------------------------------------------- start, leave, hooks
 function tutRelease(){TUT.hold=false;try{schedule()}catch(e){}}
-function tutStart(o){if(window.GXST){try{GXH.hide()}catch(e){}try{GXT.markDone(TUT_GAME)}catch(e){}GXST.picker();return}tutStartScripted(o)}   // the dimming guided game is retired: the tutorial is the scenario lessons (lessons.js)   // the guided first game: one sentence and one highlighted tap per step, then a real game
+function tutStart(o){if(window.GXST){try{GXH.hide()}catch(e){}let fresh=false;try{fresh=!GXT.status(TUT_GAME).done;GXT.markDone(TUT_GAME)}catch(e){}if(fresh)GXST.start(0);else GXST.picker();return}tutStartScripted(o)}   // the dimming guided game is retired: the tutorial is the scenario lessons (lessons.js)   // the guided first game: one sentence and one highlighted tap per step, then a real game
 function tutStartScripted(o){if(typeof GXT==='undefined')return;const pro=!!(o&&o.prologue),first=window.CAMPAIGN&&window.CAMPAIGN.chapters&&window.CAMPAIGN.chapters[0];
   GXT.start({game:TUT_GAME,steps:tutSteps(),story:!!(window.CAMPAIGN&&typeof GXC!=='undefined'),
     endTitle:'You know the rules',endText:pro?'Now the Story begins.':'Now a real game.',

@@ -1,7 +1,7 @@
 /* ===== Board-first layer (board.js). Portrait phone: score strip on top, the city fills the screen, the tray at the bottom ===== */
 #bfx{position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
 #bline,#bmarks,#btip{display:none}
-html.ph #bline{display:block;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 14px;border-radius:999px;background:rgba(26,19,32,.86);border:2px solid #ffd23f;color:#fff;font:900 15px/1.2 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .2s;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+html.ph #bline{display:block;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:4;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 14px;border-radius:999px;background:rgba(11,20,33,.86);border:2px solid #ffd23f;color:#fff;font:900 15px/1.2 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .2s;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 html.ph #bline.hid{opacity:0}
 html.ph #bline.flash{background:#ffd23f;color:#1a1320;border-color:#1a1320}
 html.ph #bmarks{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -69,7 +69,7 @@ html.ph-p header.gx-bar .pchip.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pk)}
 html.ph-p header.gx-bar .pchip.me.on{box-shadow:inset 0 0 0 2px #ffd23f,0 0 0 2px #fff,0 0 0 4px var(--pk)}
 html.ph-p header.gx-bar #pchips[style*="--cc: 5"] .pchip b,html.ph-p header.gx-bar #pchips[style*="--cc: 6"] .pchip b{display:none}
 /* ---- portrait: the tray (dice + Roll / Done, or the shop + Done) ---- */
-html.ph-p .gx-dock[data-bf]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;align-content:center;gap:10px 6px;padding:8px 8px 10px;background:linear-gradient(#3b1c52,#24112f);border-top:4px solid var(--pk)}
+html.ph-p .gx-dock[data-bf]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;align-content:center;gap:10px 6px;padding:8px 8px 10px;background:linear-gradient(#1c2c46,#101a2b);border-top:4px solid var(--pk)}
 html.ph-p .gx-dock[data-bf] .gx-dock-head,html.ph-p .gx-dock[data-bf] #banner,html.ph-p .gx-dock[data-bf] #preview,html.ph-p .gx-dock[data-bf] #pfeed{display:none!important}
 html.ph-p .gx-dock[data-bf] #dicewrap{grid-row:1}
 html.ph-p .gx-dock[data-bf] #pshop{grid-row:1}
@@ -221,7 +221,7 @@ html:not(.ph) #choice .intro .goal .how li{position:relative;padding-left:22px;f
 html:not(.ph) #choice .intro .goal .how li::before{content:'';position:absolute;left:4px;top:.45em;width:10px;height:10px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 2px #1a1320}
 html:not(.ph) #choice .intro .you span{font-size:18px}
 html:not(.ph) #ob #preview{font-size:16px}
-html:not(.ph) .gx-dock-head .gx-dt{background:rgba(26,19,32,.88);color:#fff7dd;border-radius:8px;padding:3px 8px}
+html:not(.ph) .gx-dock-head .gx-dt{background:rgba(11,20,33,.88);color:#fff7dd;border-radius:8px;padding:3px 8px}
 
 /* W467 R6: result card over the board; dice, buttons and flying dice step aside */
 #ccres{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(18,8,28,.55)}
@@ -264,6 +264,11 @@ html.ph #bcity.on{display:block}
 /* W500: under the board line on a computer's turn: a one-line recap of the last computer turn + "Tap to skip" */
 #bsub{position:fixed;left:50%;transform:translateX(-50%);z-index:2147481999;max-width:calc(100vw - 24px);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
 #bsub[hidden],#bsub [hidden]{display:none!important}
-#brecap{max-width:100%;box-sizing:border-box;padding:3px 10px;border-radius:999px;background:rgba(26,19,32,.82);color:#ffe9a8;font:800 14px/1.2 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#brecap{max-width:100%;box-sizing:border-box;padding:3px 10px;border-radius:999px;background:rgba(11,20,33,.82);color:#ffe9a8;font:800 14px/1.2 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bskip{padding:2px 10px;border-radius:999px;background:rgba(255,210,63,.92);color:#1a1320;font:900 14px/1.2 Nunito,sans-serif}
 html:not(.ph) #bsub,html.gxt-on #bsub,html.cc-over #bsub,html.cc-tut #bsub{display:none!important}
+/* 19 Dec pass: the opening card is a bottom sheet in the tray's place (the city above stays clear; the camera frames above it) */
+html.ph #ob #obmid:has(.intro){top:auto;bottom:calc(10px + var(--sab,0px));transform:none}
+html.ph #ob #obmid:has(.intro) #choice{max-height:none;width:100%}
+html.ph #ob:has(#obmid .intro) #dicewrap,html.ph #ob:has(#obmid .intro) #obact{visibility:hidden}
+@media (max-height:700px){html.ph #choice .bfintro .goal .how{display:none}html.ph #choice .bfintro .goal{margin:4px 0 0}}

@@ -49,7 +49,7 @@ body.three #map{display:none}
 .tag.ko{opacity:.55;filter:grayscale(1)}
 .tag.city{border-color:#e63946;border-top-color:var(--mc)}
 @media (max-width:700px){.tag{font-size:.62rem;padding:0 .25rem}.tag b{font-size:.78rem}}
-#hud{position:absolute;left:10px;bottom:10px;background:rgba(26,19,32,.82);color:#fff;border:2px solid #ffd23f;border-radius:10px;padding:.25rem .6rem;font-size:.85rem;font-weight:800;pointer-events:none;max-width:75%}
+#hud{position:absolute;left:10px;bottom:10px;background:rgba(11,20,33,.82);color:#fff;border:2px solid #ffd23f;border-radius:10px;padding:.25rem .6rem;font-size:.85rem;font-weight:800;pointer-events:none;max-width:75%}
 #hud b{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.05em;color:#ffd23f;font-size:1rem}
 .pop{position:absolute;transform:translate(-50%,-50%);font:1.7rem/1 Bangers,Impact,sans-serif;letter-spacing:.04em;-webkit-text-stroke:2px #1a1320;paint-order:stroke fill;pointer-events:none;animation:popup 1.5s ease-out forwards;text-shadow:3px 3px 0 #1a1320}
 .pop.hurt{color:#ff4d5a;font-size:2.1rem}.pop.heal{color:#4be08a}.pop.star{color:#ffd23f}.pop.energy{color:#5cf0a0}
@@ -86,7 +86,7 @@ table.stats tr.win{background:var(--yellow);color:#1a1320}
 .pop.emote{font-size:3rem;-webkit-text-stroke:0;text-shadow:none}
 
 /* v7: phones */
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(26,19,32,.18);padding:.4rem 12px calc(.45rem + var(--sab,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:.35rem}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);color:var(--ink);border-top:4px solid #1a1320;box-shadow:0 -4px 0 rgba(11,20,33,.18);padding:.4rem 12px calc(.45rem + var(--sab,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:.35rem}
 #dock .dk-t{font:1.05rem/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:var(--red)}
 #dock .dk-t span{font:800 .8rem Nunito,sans-serif;color:var(--muted,#7b6c80)}
 #dock .dk-d{display:flex;gap:.5rem;overflow-x:auto;padding:4px 4px 6px}
