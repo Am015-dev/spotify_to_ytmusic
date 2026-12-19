@@ -121,6 +121,7 @@ html body #bd #grid .tile .ms>.mp.h{animation:ptLift .22s ease-out 1 both!import
 /* tiny tiles (the board behind the bid window on a short phone): value and people only */
 html body #bd #grid.ptmini .tile .tn{display:none!important}
 html body #bd #grid.ptmini .tile .ms{top:2px!important;bottom:2px!important;left:1px!important;right:calc(var(--tvs) - 2px)!important;gap:1px 6px!important}
+html body #bd #grid.ptmini .tile.tv2 .ms{right:calc(var(--tvs) + 10px)!important}   /* a 2-digit value badge is wider than --tvs: keep the pawns clear of it */
 html body #bd #grid.ptmini .tile .ms .mg b{display:none!important}
 /* polish1 (PC): top-right buttons are light-on-solid plates with a text label, not dark icons on the ornament */
 @media (min-width:701px){html body .gx-bar .gx-ibtn{border-image:none!important;border:2px solid #e8c27a;border-radius:10px;background:#2a1608;color:#fff6dc;flex-direction:row;gap:6px;min-height:40px;padding:2px 10px}
