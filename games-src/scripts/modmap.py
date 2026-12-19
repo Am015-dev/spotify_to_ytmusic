@@ -51,6 +51,8 @@ GAMES = {
     "eternal-decks":    ("Eternal Decks",    "eternal-decks",       "eternal-decks"),
     "onyx-atelier":     ("Onyx Atelier",     "onyx-atelier",        "onyx-atelier"),
     "wickdeep":         ("Wickdeep",         "wickdeep",            "wickdeep"),
+    "meadowfold":       ("Meadowfold",       "meadowfold",      "meadowfold"),
+    "via-tessera":      ("Via Tessera",      "via-tessera",     "via-tessera"),
     "mainhattan-nightrun": ("Mainhattan Nightrun", "nightrun/parts", "nightrun"),
 }
 MAP_DIR = {"mainhattan-nightrun": "nightrun"}   # where MODULES.md goes when not the build dir

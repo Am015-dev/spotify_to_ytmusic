@@ -139,7 +139,7 @@ html body .gxc-node .gxc-disc{color:#fff!important;background:#2e1c0c!important}
 .tray .eng{gap:6px}.tray em{font-style:normal;color:#d5deee}
 .pips{display:inline-flex;gap:3px}.pip{width:12px;height:12px;border-radius:50%;border:2px solid #ff9b5a;background:transparent}.pip.on{background:#ff7a3a}
 .turn5{margin:4px 0 10px 20px;padding:0}.turn5 li{margin:4px 0;font-size:16px}
-.podium .rl{margin:6px 8px 0;font-size:16px;line-height:1.35;color:#f1f4fa}
+.podium .rl{margin:14px 8px 0;font-size:16px;line-height:1.35;color:#f1f4fa}
 @media (prefers-reduced-motion:reduce){.cd.glow,#acts .go.glow{animation:none}.cd.glow{box-shadow:0 0 0 2px #ffc23a}}
 .gxt-n{display:none}.gxt-dots i{width:5px;height:5px}
 @media (max-width:600px){#panel{min-height:0}}
@@ -238,6 +238,13 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 @media (max-width:600px){.podium h2{margin-top:44px}}
 /* R19: the 375x667 result card fits without scrolling, so Race again never sits over a row */
 @media (max-width:600px) and (max-height:760px){.podium{padding:10px 10px 10px}.podium h2{margin-top:8px;font-size:20px}.podium .ic{display:none!important}.pod3{margin:4px auto 2px}.pod3 .p1 .blk{height:34px}.pod3 .p2 .blk{height:26px}.pod3 .p3 .blk{height:20px}.pod3 .blk{font-size:16px;padding-top:1px}.podium .rl{font-size:15px;margin-top:4px}.stand{margin:3px 0;padding:3px 6px}.stand .pt{width:30px;height:30px}#modal .sheet{padding:12px 12px 8px}}
+#game .gx-bar #hintT,#game .gx-bar #sndB,.gxst-q{display:none!important}
+@media (max-height:520px){#game .gx-bar h1,#tTrk{display:none}}
+@media (max-height:520px) and (max-width:999px){html #game{--cw:48px}html #game #trk,html #game .gx-dock-head{display:none}html #game .cd .t,html #game .cd .k{font-size:13px}html #game #msg{min-height:28px;padding:2px 8px}html #game #tray{display:none}html #game #hand{row-gap:0}html #game #acts{position:sticky;bottom:0;z-index:3;background:var(--panel);padding-top:4px}}
+@media (min-width:900px){html body #game .gx-ibtn,html body #game .gx-ibtn span,html body .stand small,html body .gxse-ban small,html body .gx-goal-k,html body #banner.rate,html body [class^=gxc-] small,html body .gxc-tag,html body .gxc-small,html body .gxc-act b,html body .gxc-act small,html body .gxc-lab,html body .gxc-node .gxc-st{font-size:16px!important}html body #modal .stand small,html body #modal .stand div small,html body .gxse-ban small,html body div.gxc-scene .gxc-sc-title{font-size:18px!important}}
+#tray,#trk{cursor:pointer}
+body:has(.gx-drawer.on) #game .gx-dock{visibility:hidden}   /* a Rules/Menu drawer covers part of the dock: hide it while open so nothing sits half-covered */
+@media (max-height:520px) and (min-width:560px){#title .tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:6px;align-items:center;width:min(780px,96vw);padding:12px 18px;max-height:none}#title .tbox>.logo{grid-column:1;grid-row:1/4;align-self:end;margin:0;font-size:32px;line-height:1.1}#title .tbox>.logo small{font-size:16px;letter-spacing:.18em}#title .tbox>.lede{grid-column:1;grid-row:4/6;align-self:start;margin:0}#title .tbox>:not(.logo):not(.lede){grid-column:2}}
 /* ===== Board-first shell (shared by every game on the shelf) =====
    The page never scrolls. The board fills what the bar and the dock leave; the dock is in flow (never over the board);
    everything else opens in a closable popup (drawer). Games theme it with the --gx-* variables. */
@@ -1052,7 +1059,7 @@ html body :is(.gxh-ring,.gxt-ring){animation-duration:1.6s}
   function scrim(t) { for (var x = t; x && x !== document.body; x = x.parentElement) { var r = x.getBoundingClientRect(); if (r.width * r.height >= .6 * innerWidth * innerHeight && (x === t || getComputedStyle(x).position === 'fixed')) return true; } return false; }   // a modal / story layer on top legitimately covers what is below
   function coveredBy(e) { var b = box(e), r = b.r; if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return ''; if (getComputedStyle(e).pointerEvents === 'none') return '';
     var t = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, b.x)), Math.max(1, Math.min(innerHeight - 1, b.y)));
-    if (t && t.closest('.gx-drawer-head') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head')) return '';   // scrolled under the drawer's sticky head: clipped by the scroll, not covered
+    if (t && t.closest('.gx-drawer-head, .gx-set-nav') && e.closest('.gx-drawer') && !e.closest('.gx-drawer-head, .gx-set-nav')) return '';   // scrolled under the drawer's sticky head or the Menu's sticky section nav: clipped by the scroll, not covered
     if (!t || related(t, e) || t.closest(SKIPSEL) || scrim(t) || getComputedStyle(t).pointerEvents === 'none') return ''; return t.id ? '#' + t.id : t.tagName.toLowerCase() + '.' + String(t.className && t.className.baseVal === undefined ? t.className : '').split(' ')[0]; }
   function who(e) { var c = e.className && e.className.baseVal === undefined ? String(e.className).trim().split(/\s+/).slice(0, 2).join('.') : ''; return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + c : ''); }
   function engineBad() {   // every element marked data-engine="<js expression>" must show that engine number
@@ -1917,6 +1924,7 @@ const GX={key:'gx',open:null,
   // ------------------------------------------------------------ Lessons button (reopens the picker)
   function qBtn() {
     if (Q && D.body.contains(Q)) return;
+    if (C.noBtn) return;   // opt-in: the game offers the picker elsewhere (its Menu), no top-bar button
     Q = btn('gxst-q', 'Lessons', 'Lessons: learn by playing', function () { GXST.picker(); });
     var p = (C.qParent && $(C.qParent)) || $('.gx-bar');
     if (p) { Q.className = 'gx-ibtn gxst-q'; p.appendChild(Q); } else { Q.className += ' gxst-qfix'; D.body.appendChild(Q); }
@@ -2580,6 +2588,7 @@ const GX={key:'gx',open:null,
   };
   GXC.reset = function () { LS.del(key()); P = load(); if (OV) GXC.open(); };
   GXC.active = function () { return CUR; };
+  GXC.load = function () { P = load(); return GXC.progress(); };   // re-read the save (tests, a second tab)
 
   // effective chapter: the "make it a bit easier" offer drops one AI level and the twist, at most 2 stars
   function resolve(c, easy) {
@@ -2729,7 +2738,7 @@ const GX={key:'gx',open:null,
     var t = el('div', 'gxc-sh-t');
     t.appendChild(el('small', null, 'Act ' + c.act + ' · Chapter ' + (chapters().indexOf(c) + 1) + (c.boss ? ' · Boss' : '')));
     t.appendChild(el('h3', null, c.title));
-    t.appendChild(el('div', 'gxc-dim', (c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name));
+    t.appendChild(el('div', 'gxc-dim', c.opponent.label || ((c.boss ? 'Boss: ' : 'Opponent: ') + c.opponent.name)));   // label: optional, e.g. 'Rivals: Pip and Tansy'
     top.appendChild(t); sh.appendChild(top);
     var g = el('div', 'gxc-goal'); g.appendChild(el('b', null, 'Goal')); g.appendChild(el('span', null, c.goal.text)); sh.appendChild(g);
     if (c.twist) { var tw = el('div', 'gxc-twist'); tw.appendChild(el('b', null, c.boss ? 'Boss rule' : 'Special rule')); tw.appendChild(el('span', null, ruleText(c.twist.text))); sh.appendChild(tw); }
@@ -2818,8 +2827,8 @@ const GX={key:'gx',open:null,
     }).then(function (go) {
       BUSY = false;
       if (!go) { GXC.open(); return; }
-      CUR = def; GXC.close();
-      try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; }
+      var go2 = function () { CUR = def; GXC.close(); try { O.startChapter(def); } catch (e) { CUR = null; GXC.open(); throw e; } };
+      if (O.stageCard && root.GXSE) { GXC.close(); stageStart(def, go2); } else go2();
     }, function () { BUSY = false; });
   };
 
@@ -2869,7 +2878,7 @@ const GX={key:'gx',open:null,
       } catch (e) { }
     }
     CUR = null;
-    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first };
+    var res = { won: won, stars: won ? stars : 0, def: def, unlocks: unl, losses: st.losses, best: st.stars, first: first, got: starFlags(G, def, won, stars) };
     return GXC.result(res).then(function (pick) {
       if (pick === 'retry') { GXC.play(def.id); return res; }
       if (pick === 'easier') { GXC.play(def.id, { easy: true }); return res; }
@@ -2882,6 +2891,7 @@ const GX={key:'gx',open:null,
   GXC.result = function (r) {
     return new Promise(function (done) {
       if (!doc) return done('map');
+      if (O && O.stageCard && root.GXSE) return stageEnd(r, done);
       var def = r.def, s = screen('gxc-res-on ' + (r.won ? 'won' : 'lost')), box = el('div', 'gxc-res');
       if (O && O.endArt) { var ea = r.won ? O.endArt.win : O.endArt.lose; if (ea) { s.parentNode.classList.add('has-art'); s.parentNode.style.setProperty('--gxc-art', 'url(' + ea + ')'); } }
       box.appendChild(el('div', 'gxc-res-k', def.title));
@@ -2914,6 +2924,39 @@ const GX={key:'gx',open:null,
       var f = row.querySelector('.go') || m; f.focus();
     });
   };
+
+
+  // ------------------------------------------------------------------ the shared stage card (opt-in: GXC.init({stageCard:true}) + shell/gx-stage-end.js)
+  function starFlags(G, def, won, stars) {
+    var m = {}; try { m = O.metrics ? O.metrics(G) || {} : {}; } catch (e) { }
+    var f = def.stars.map(function (st, i) { return won && (i === 0 || (O.starsEarned ? i < stars : testOne(st.test, m))); }), n = 0;
+    return f.map(function (x) { if (x && n < stars) { n++; return true; } return false; });
+  }
+  function chapterStrip(def, nextId) {
+    var list = chapters(), c = byId(def.id), i = list.indexOf(c), a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0];
+    return { label: (a ? 'Act ' + c.act + ': ' + a.title + ' · ' : '') + 'chapter ' + (i + 1) + ' of ' + list.length, i: i, nodes: list.map(function (x, k) {
+      var r = P.ch[x.id]; return { label: x.boss ? 'B' : k + 1, stars: (r && r.stars) || 0, state: x.id === def.id ? 'cur' : x.id === nextId ? 'next' : r && r.beaten ? 'done' : isOpen(x) ? 'open' : 'lock' }; }) };
+  }
+  function stageStart(def, go) {
+    var c = byId(def.id), i = chapters().indexOf(c), notes = ['Rival: ' + def.opponent.name + '. ' + (def.opponent.personality || '')];
+    if (def.twist && def.twist.text) notes.push(def.twist.text); if (def.easy) notes.push('Easier mode: up to ' + def.maxStars + ' stars.');
+    root.GXSE.start({ kicker: 'Chapter ' + (i + 1) + (c.boss ? ' · Boss' : ''), title: c.title, goal: def.goal.text, notes: notes, art: O.startArt || (O.endArt && O.endArt.win), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text }; })), progress: chapterStrip(def, null), playLabel: 'Play chapter ' + (i + 1), onPlay: go, onBack: function () { GXC.open(); }, backLabel: 'Chapter map' });
+  }
+  function stageEnd(r, done) {
+    var def = r.def, list = chapters(), c = byId(def.id), i = list.indexOf(c), op = def.opponent;
+    var nx = root.GXSE.next(list.map(function (x) { return x.id; }), i, function (id) { return isOpen(byId(id)); }, function (id) {
+      var x = byId(id); return x.requires && x.requires.length ? 'beat ' + x.requires.map(function (q) { return (byId(q) || {}).title || q; }).join(' and ') + ' first.' : 'win this chapter first.'; });
+    var line = r.won ? (op.praise || (c.outro && c.outro[0] && lineText(c.outro[0]))) : op.taunt;
+    var more = !r.won && r.losses >= 2 ? [{ label: 'Make it a bit easier', on: function () { done('easier'); } }] : [];
+    root.GXSE.result({ won: r.won, noun: 'Chapter', kicker: 'Chapter ' + (i + 1) + ' · ' + c.title, title: r.won && def.boss ? 'Boss defeated!' : null,
+      sub: line ? (r.won && !op.praise ? '' : op.name + ': ') + '“' + line + '”' : '', art: O.endArt && (r.won ? O.endArt.win : O.endArt.lose), theme: O.cardTheme,
+      stars: root.GXSE.rows(def.stars.map(function (st) { return { text: st.text, how: st.how || st.text }; }), r.got || def.stars.map(function (x, k) { return k < r.stars; })),
+      extra: [r.won && def.easy ? 'Easier mode: up to ' + def.maxStars + ' stars' : '', (r.unlocks || []).map(function (u) { return 'Unlocked: ' + u.text; }).join(' · ')].filter(Boolean).join(' · '),
+      progress: chapterStrip(def, r.won && !nx.last && !nx.locked ? nx.id : null), next: nx, nextLabel: nx.id && byId(nx.id).boss ? 'Face the boss' : 'Next chapter', mapLabel: 'Chapter map',
+      lastText: 'Last chapter done: the story is complete.', hint: r.won ? '' : (c.lose || def.hint || (r.losses >= 2 ? 'Easier: ' + easierText(def) + ' (up to 2 stars).' : 'Read the goal again: ' + def.goal.text)), more: more,
+      onNext: function () { done('next'); }, onReplay: function () { done('retry'); }, onRetry: function () { done('retry'); }, onMap: function () { done('map'); } });
+  }
 
   // ------------------------------------------------------------------ init
   GXC.init = function (opts) {
@@ -3803,7 +3846,7 @@ function drawPlan() {
   UI.boost = false;   /* boost is never planned: it is offered after the reveal (React step) */
   h += '</div><div id="acts">' + (hintsOn() ? '<button id="sugB">Suggest</button>' : '') + '<button class="go" id="goB">Go!</button></div>';
   var hh = c.hand.filter(function (x) { return x === 'H'; }).length, pips = ''; for (var q = 0; q < ENGINE0; q++) pips += '<i class="pip' + (q < c.eng ? ' on' : '') + '"></i>';
-  if (hintsOn()) h += '<div class="chips tray" id="tray"><span class="eng" title="Engine heat: your fuel. Corners burn it."><em>Engine heat</em><span class="pips">' + pips + '</span><b data-engine="G.cars[' + c.i + '].eng">' + c.eng + '</b></span><span title="Heat cards stuck in your hand. Gear 1 or 2 cools them back."><em>Dead heat in hand</em> <b>' + hh + '</b></span>' + '</div>';
+  if (hintsOn()) h += '<div class="chips tray" id="tray" onclick="posChip.click()"><span class="eng" title="Engine heat: your fuel. Corners burn it."><em>Engine heat</em><span class="pips">' + pips + '</span><b data-engine="G.cars[' + c.i + '].eng">' + c.eng + '</b></span><span title="Heat cards stuck in your hand. Gear 1 or 2 cools them back."><em>Dead heat in hand</em> <b>' + hh + '</b></span>' + '</div>';
   p.innerHTML = h; artApply(p);
   p.querySelectorAll('.gb').forEach(function (b) { b.onclick = function () { if (tutOn() && !GXT.act({ type: 'tap', what: 'gear', g: +b.getAttribute('data-g') })) return; sfx('gear'); UI.touchedGear = 1; UI.gear = +b.getAttribute('data-g'); UI.sel = UI.sel.slice(0, needCards(c, UI.gear)); if (c.eng - (Math.abs(UI.gear - c.gear) === 2 ? 1 : 0) < 1) UI.boost = false; drawPlan(); }; });
   p.querySelectorAll('.cd').forEach(function (b) { b.onclick = function () { var j = +b.getAttribute('data-i'); if (c.hand[j] === 'H') { setMsg('Heat cards cannot be played.', 'warn'); return; } var k = UI.sel.indexOf(j);
@@ -4031,7 +4074,7 @@ function showResult() {
   UI.lockModal = true; var rows = '', me = G.cars.filter(function (c) { return c.human; });
   G.rank.forEach(function (ci, k) {
     var c = G.cars[ci], col = COLS[c.col].hex;
-    rows += '<div class="stand' + (c.human ? ' you' : '') + '"><span class="n">' + (k + 1) + '</span><span class="pt" style="border-color:' + col + '" data-art="portrait-' + c.drv + '">' + (c.drv ? c.name[0] : '') + '</span><div style="flex:1"><b>' + esc(c.name) + '</b><small>Heat burned ' + c.stats.heat + ' · spin-outs ' + c.stats.spins + ' · slipstreams ' + c.stats.slips + '</small></div></div>';
+    rows += '<div class="stand' + (c.human ? ' you' : '') + '"><span class="n">' + (k + 1) + '</span><span class="pt" style="border-color:' + col + '" data-art="portrait-' + c.drv + '">' + (c.drv ? c.name[0] : 'Y') + '</span><div style="flex:1"><b>' + esc(c.name) + '</b><small>Heat burned ' + c.stats.heat + ' · spin-outs ' + c.stats.spins + ' · slipstreams ' + c.stats.slips + '</small></div></div>';
   });
   var w = G.cars[G.rank[0]]; sfx(w.human ? 'win' : 'lose');
   var line = UI.mode === 'tutorial' ? (w.human ? 'You beat Kit to the line. Coach Mara is grinning: the Sunline seat is yours.' : 'Kit took the flag, but you learned every trick. Coach Mara: "Again. You are close."') : w.human ? STORY.resultWin + ' ' + pickLine(STORY.quickWin) : STORY.resultLose(w.name.split(' ')[0]) + ' ' + loseLine();
@@ -4142,7 +4185,7 @@ function frame(now) {
   var popT = cx.getTransform();   /* pops are drawn after the minimap, in screen space, kept inside the board (W496: no clipped pop) */
   cx.restore();
   /* minimap */
-  var mw = Math.min(110, W * 0.3), mh = mw * 0.6, mx = W - mw - 6, my = 6, sc = mw / 2000;
+  var mw = Math.min(110, W * 0.3), mh = mw * 0.6, mx = W - mw - 6, my = 6, sc = mw / 2000;  RACE.hit = RACE.hit || {}; RACE.hit.mini = [mx - 3, my - 3, mw + 6, mh + 6];
   cx.fillStyle = 'rgba(8,12,20,.93)'; rr(mx - 3, my - 3, mw + 6, mh + 6, 8); cx.fill();   /* opaque: scenery no longer shows through the minimap */
   cx.beginPath(); tk.dense.forEach(function (p, i) { if (i) cx.lineTo(mx + p[0] * sc, my + p[1] * sc); else cx.moveTo(mx + p[0] * sc, my + p[1] * sc); }); cx.closePath(); cx.strokeStyle = '#8b97ad'; cx.lineWidth = 3; cx.stroke();
   G.cars.forEach(function (c) { var q = tk.space(UI.vis[c.i].p, 0); cx.fillStyle = COLS[c.col].hex; cx.beginPath(); cx.arc(mx + q.x * sc, my + q.y * sc, c.human ? 3.6 : 2.6, 0, 7); cx.fill(); if (c.human) { cx.strokeStyle = '#fff'; cx.lineWidth = 1.2; cx.stroke(); } });
@@ -4170,9 +4213,11 @@ function boot() {
   GX.onShow = function (id) { if (id === 'rulesd') rulesFill(); }; rulesFill();
   GX.onResize(function () { if (G && !$('#game').hidden) sizeCanvas(); });
   $('#playB').onclick = function () { startGame(); }; $('#howB').onclick = howTo; $('#storyB').onclick = function () { campOpen(); }; $('#champB').onclick = function () { champStart(false); }; $('#hintT').onclick = function () { sfx('tap'); setHints(!UI.hints); }; setHints(UI.hints); soundBoot(); if (typeof helpBoot === 'function') helpBoot();
+  $('#cv').addEventListener('click', function (e) { var r = this.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, h = RACE.hit || {};   /* HUD tiles (standings, dashboard, minimap) open the standings sheet */
+    for (var k in h) if (h[k] && x >= h[k][0] && x <= h[k][0] + h[k][2] && y >= h[k][1] && y <= h[k][1] + h[k][3]) { $('#posChip').click(); return; } });
   $('#posChip').onclick = function () { if (!G) return; sfx('tap'); var rk = rankList(G), N = T(G).N;   /* standings (phones have no leaderboard over the track) */
-    modal('<h2>Standings</h2><ol class="stl">' + rk.map(function (ci) { var o = G.cars[ci]; return '<li' + (o.human ? ' class="me"' : '') + '><i style="background:' + COLS[o.col].hex + '"></i>' + esc(o.human && !G.hot ? 'You' : o.name) + '<span>' + (o.fin ? 'Finished' : 'Lap ' + Math.min(G.laps, Math.floor(o.pos / N) + 1)) + '</span></li>'; }).join('') + '</ol><button class="big" id="stOk" style="width:100%">Keep racing</button>'); $('#stOk').onclick = closeModal; };
-  $('#menuB').onclick = function () { modal('<h2>Menu</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="ghostb" id="m1">How to play</button><button class="ghostb" id="m4">Guide: learn by doing</button><button class="ghostb" data-snd id="m5"></button><button class="ghostb" id="m2">Quit to title</button><button class="big" id="m3">Keep racing</button></div>'); $('#m1').onclick = howTo; $('#m4').onclick = function () { closeModal(); chapterMenu(); }; $('#m2').onclick = function () { showTitle(); }; $('#m3').onclick = closeModal; $('#m5').textContent = sndLabel(); $('#m5').onclick = function () { setSound(!SND.on); }; };
+    modal('<h2>Standings</h2><ol class="stl">' + rk.map(function (ci) { var o = G.cars[ci]; return '<li' + (o.human ? ' class="me"' : '') + '><i style="background:' + COLS[o.col].hex + '"></i>' + esc(o.human && !G.hot ? 'You' : o.name) + '<span>' + (o.fin ? 'Finished' : 'Lap ' + Math.min(G.laps, Math.floor(o.pos / N) + 1)) + ' · Heat ' + o.eng + ' · Deck ' + o.deck.length + '</span></li>'; }).join('') + '</ol><button class="big" id="stOk" style="width:100%">Keep racing</button>'); $('#stOk').onclick = closeModal; };
+  $('#menuB').onclick = function () { modal('<h2>Menu</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="ghostb" id="m1">How to play</button><button class="ghostb" id="m4">Guide: learn by doing</button><button class="ghostb" id="m6">Lessons</button><button class="ghostb" id="m7"></button><button class="ghostb" data-snd id="m5"></button><button class="ghostb" id="m2">Quit to title</button><button class="big" id="m3">Keep racing</button></div>'); $('#m1').onclick = howTo; $('#m4').onclick = function () { closeModal(); chapterMenu(); }; $('#m6').onclick = function () { closeModal(); GXST.picker(); }; $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); $('#m7').onclick = function () { sfx('tap'); setHints(!UI.hints); $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); }; $('#m2').onclick = function () { showTitle(); }; $('#m3').onclick = closeModal; $('#m5').textContent = sndLabel(); $('#m5').onclick = function () { setSound(!SND.on); }; };
   var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
   artLoad(); showTitle();
   document.addEventListener('pointerdown', function () { if (UI.busy) UI.skipStep = true; }, true);
@@ -4269,8 +4314,9 @@ function raceHud(now, W, H) {
   RACE.spd += (RACE.spdT - RACE.spd) * ((UI.fast || window.ANIM === false) ? 1 : 0.08);
   /* leaderboard, top-left */
   var rk = rankList(G), fs = W < 500 ? 13 : 15, showLb = hintsOn() && W >= 500;   /* phones: standings live in the Place chip (tap it), nothing over the track */
+  RACE.hit = RACE.hit || {}; RACE.hit.lb = null; RACE.hit.dash = null;
   if (showLb) { rh = fs + 7, bw = W < 500 ? 104 : 150, n = rk.length;
-  var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
+  var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; RACE.hit.lb = [lx, ly, bw, rh * n + 10]; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
   cx.font = '800 ' + fs + 'px sans-serif'; cx.textBaseline = 'middle';
   rk.forEach(function (ci, k) {
     var o = G.cars[ci], y = ly + 5 + rh * k + rh / 2; cx.fillStyle = COLS[o.col].hex; cx.fillRect(lx + 4, y - rh / 2 + 3, 5, rh - 6);
@@ -4281,6 +4327,7 @@ function raceHud(now, W, H) {
   /* dashboard, bottom-left: speedometer, gear lever, heat gauge */
   var R = dashR(W, H), bx = 8, by = H - R * 2 - 18, dw = R * 2 + R * 1.3 + R * 0.9 + 34;
   if (H > 240 && !dashOff(W, H)) {
+    RACE.hit.dash = [bx, by, dw, R * 2 + 12];
     cx.fillStyle = 'rgba(8,12,20,.8)'; rr(bx, by, dw, R * 2 + 12, 12); cx.fill();
     var ox = bx + 6 + R, oy = by + 6 + R, a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, max = 20, f = Math.min(1, RACE.spd / max);
     cx.lineWidth = R * 0.18; cx.lineCap = 'butt'; cx.strokeStyle = '#2a3140'; cx.beginPath(); cx.arc(ox, oy, R * 0.86, a0, a1); cx.stroke();
@@ -4349,7 +4396,8 @@ function tracker() {
     h += '<li class="dm">Gear <b>' + gr + '</b></li><li class="dm' + (me.eng <= 1 ? ' hot' : '') + '">Heat <b>' + me.eng + '</b></li>' + (nc ? '<li class="dm">Corner <b class="sgn">' + nc.limit + '</b> in ' + nc.d + '</li>' : '') + (mine && ph ? '<li class="on">' + ph[1] + '</li>' : '');
   } else PHASES.forEach(function (p) { h += '<li class="' + (mine && RACE.ph === p[0] ? 'on' : '') + '">' + p[1] + '</li>'; });
   h += '</ol>';
-  d.innerHTML = h; var sb = document.getElementById('scoreL'); if (sb) sb.onclick = scoreWhy;
+  d.innerHTML = h; d.onclick = function (e) { if (e.target.closest && e.target.closest('button,#scoreL')) return; var rb = document.querySelector('[data-gx=rulesd]'); if (rb) rb.click(); };   /* HUD strip is never dead: tap opens the rules */
+  var sb = document.getElementById('scoreL'); if (sb) sb.onclick = scoreWhy;
 }
 /* the computer's best plan for this hand, as a yardstick for the round rating */
 function rateStart(c) {
