@@ -28,6 +28,7 @@
 
 ## Deploy
 - `cd games-src && bash scripts/baselines.sh pull && python3 scripts/build-all.py --deploy <slugs>` (own gates; never VIS_SLUGS=","). Then `git checkout -- games/mainhattan-overdrive/offline.json games/status.json`, add-update.py entries, explicit git add, fetch+merge+push, verify the live md5 after the Pages run (~10 min). At most every 30 min, one build-all call.
+- After EVERY deploy also run `python3 games-src/scripts/game-status.py` and COMMIT games/status.json (the shelf's "v<N> · date" chips read it; earlier coordinators reverted it with git checkout, so the shelf stayed at "v1 · 5 Dec" until 19 Dec 16:00). Only revert games/mainhattan-overdrive/offline.json.
 - Auto mode blocks the deploy command for the coordinator. Do not work around it (no scripts, no manual copies into games/). Write it once in HANDOFF.md ("deploy needs the owner's Allow click or him running the command") and keep working.
 
 ## Context and handoff
