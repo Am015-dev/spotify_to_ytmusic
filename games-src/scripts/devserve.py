@@ -79,7 +79,9 @@ class H(SimpleHTTPRequestHandler):
         pp = [x for x in u.path.split('/') if x]
         if pp and len(pp) <= 2 and (len(pp) == 1 or pp[1] == 'index.html') and 'dev' not in qs and 'scn' not in qs and pp[0] != 'dev' \
                 and os.path.isfile(os.path.join(self.directory, pp[0], 'index.html')):   # every game page opens with the bug tool on
-            self.send_response(302); self.send_header('Location', '/' + pp[0] + '/?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
+            # RELATIVE Location: an absolute '/slug/' loses a preview proxy's path prefix (/p/8780/) and 404s
+            base = '' if u.path.endswith('/') else ('./' if len(pp) == 2 else pp[0] + '/')
+            self.send_response(302); self.send_header('Location', base + '?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
         if u.path.rstrip('/').endswith('/dev') or u.path.rstrip('/') == '/dev':   # /dev: every game with the bug tool on
             slugs = sorted(d for d in os.listdir(self.directory) if os.path.isdir(os.path.join(self.directory, d)) and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
             h = ('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dev shelf</title>'
@@ -89,6 +91,9 @@ class H(SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(h))); self.end_headers(); self.wfile.write(h); return
         if u.path.endswith('/__report/chunk'):   # GET-chunk upload (bug tool fallback when POST is blocked)
             q = urllib.parse.parse_qs(u.query)
+            if 'ping' in q:   # bug tool self-test on page load: proves this path reaches us
+                b = b'{"ok":true,"ping":true}'
+                self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
             try:
                 cid, i, n, d = q['id'][0], int(q['i'][0]), int(q['n'][0]), q['d'][0]
                 out = {'ok': True, 'partial': True}
@@ -115,7 +120,7 @@ class H(SimpleHTTPRequestHandler):
             if g: f = g[0]
         if f and os.path.isfile(f) and len(parts) <= 2 and (len(parts) == 1 or parts[1] == 'index.html'):
             if not u.path.endswith('/') and len(parts) == 1:   # /slug -> /slug/ so media/ resolves
-                self.send_response(301); self.send_header('Location', u.path + '/' + ('?' + u.query if u.query else '')); self.end_headers(); return
+                self.send_response(301); self.send_header('Location', parts[0] + '/' + ('?' + u.query if u.query else '')); self.end_headers(); return
             b = open(f, 'rb').read()
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         super().do_GET()
