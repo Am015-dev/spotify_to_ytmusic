@@ -554,7 +554,7 @@ html.ph #feat .ft{max-width:none}
 @media (max-height:600px){html.ph #feat .fb{min-height:0;padding:10px 12px 8px}html.ph #feat .fn{font-size:1.15rem}}
 /* What's new */
 .upd{position:absolute;left:3%;top:3%;padding:.28em .55em;border-radius:.4em;background:var(--brass);color:#2a1a0c;font:800 .62em/1 var(--body);letter-spacing:.02em;box-shadow:0 .1em .3em rgba(0,0,0,.5);transform:rotate(-6deg);z-index:2;pointer-events:none}
-.vchip{display:inline-block;font:700 .7rem var(--mono);letter-spacing:.04em;color:var(--brass);border:1px solid #6b5238;border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap;text-transform:none}.vchip:empty{display:none}.pl-t .vchip{margin:4px 0 0;display:inline-block}#tver{margin-left:4px;font-size:.68rem;flex:none}
+.vchip{display:inline-block;font:700 13px var(--mono);letter-spacing:.04em;color:var(--brass);border:1px solid #6b5238;border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle;white-space:nowrap;text-transform:none}.vchip:empty{display:none}.pl-t .vchip{margin:4px 0 0;display:inline-block}#tver{margin-left:4px;font-size:.68rem;flex:none}
 .pl-t .upd-d{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:var(--brass);vertical-align:middle}
 .wnbadge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e23b2e;color:#fff6c8;font:800 .7rem/18px var(--body);text-align:center;box-shadow:0 0 0 2px var(--hdr)}
 #wnback{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55)}
@@ -634,6 +634,20 @@ html.ph #feat .ft{max-width:none}
 #wnpanel .wnh .wnx{margin-left:0}
 @media (prefers-reduced-motion:no-preference){#ck{animation:ckin .18s ease-out}@keyframes ckin{from{opacity:0}to{opacity:1}}}
 #wnbody .wnempty{font:500 .9rem var(--body);color:#bca78c;padding:14px 2px}
+
+/* shelf clean-up (owner 19 Dec): no furniture in front of the bookcase on desktop, stickers small in a corner, readable titles */
+html:not(.ph) .rimg.front,html:not(.ph) .coffee{display:none}
+@media (max-width:1700px){html:not(.ph) .roomwrap{padding-top:48px}}
+html:not(.ph) .stage{background:linear-gradient(rgba(40,22,10,.55),rgba(40,22,10,.55)) 0 calc(var(--u)*89.9)/100% 100% no-repeat,url(room/wood.webp) 0 calc(var(--u)*89.9)/calc(var(--u)*40) auto;background-clip:border-box}
+html:not(.ph) .band{font-size:max(16px,1.3em);padding:1.4em .5em .5em}
+.b3 .upd,.b3 .new,.b3 .note{left:auto;right:.35em;top:.35em;width:auto;height:auto;max-width:none;transform:none;clip-path:none;border-radius:99px;padding:.18em .5em;font:800 max(11px,.6em)/1.2 var(--body);letter-spacing:.02em;font-style:normal;box-shadow:0 .1em .25em rgba(0,0,0,.5);z-index:2}
+.b3 .note::before,.b3 .note::after{display:none}
+.b3 .note{background:#fbf3d6;color:#3a2a14}
+.b3 .new{background:#e23b2e;color:#fff}
+.b3 .new~.upd,.b3 .note~.upd{display:none}
+.b3 .note~.new{top:calc(.35em + max(11px,.6em)*1.2 + .5em)}
+html.ph .band{font-size:16px}
+html.ph .b3 .upd,html.ph .b3 .new,html.ph .b3 .note{font-size:11px;width:auto;height:auto;max-width:none}
 </style>
 </head>
 <body>
@@ -1148,26 +1162,32 @@ function renderRoom(ph){
   if(ph){const ids=BOARD().map(g=>g.id),per=phPer(ids.length);for(let i=0;i<ids.length;i+=per)rows.push(ids.slice(i,i+per))}
   const cw=root.clientWidth-24-12;const per=ph?phPer(BOARD().length):0;
   const gap=10,bw=ph?Math.floor((cw-gap*(per-1))/per):0;
-  (ph?rows:BAYS).forEach((row,i)=>{
+  /* desktop: every board game faces out, same box size, rows sized so each box is >= 150 px wide; the bookcase (and the page) grows to fit every row */
+  let dW=0,dH=0,bayH=18;
+  if(!ph){const u=parseFloat(getComputedStyle($('#stage')).fontSize)||10,ids=BAYS.flat().map(x=>typeof x==='string'?x:x[0]).filter(id=>byId(id));
+    for(const g of BOARD())if(!ids.includes(g.id))ids.push(g.id);
+    let pr=Math.max(4,Math.min(7,Math.floor((75.6*u+1.4*u)/(150+1.4*u))));const nr=Math.ceil(ids.length/pr);pr=Math.ceil(ids.length/nr);
+    dW=(75.6-1.4*(pr-1))/pr;dH=dW*.86;bayH=dH+5.4;for(let i=0;i<ids.length;i+=pr)rows.push(ids.slice(i,i+pr));
+    const bcH=2.6+rows.length*bayH+2.2;bc.style.height=bcH+'em';$('#stage').style.height=`calc(var(--u)*${Math.max(90,9+bcH+3).toFixed(2)})`}
+  else{bc.style.height='';$('#stage').style.height=''}
+  rows.forEach((row,i)=>{
     const bay=document.createElement('div');bay.className='bay';bay.style.setProperty('--i',i);
     if(ph){bay.style.fontSize=(bw/10)+'px';bay.style.setProperty('--bh',(bw*.8+56)+'px')}
+    else{bay.style.top=(2.6+i*bayH)+'em';bay.style.height=bayH+'em'}
     for(const it of row){
       const cell=document.createElement('div');cell.className='cell';
-      if(Array.isArray(it)&&Array.isArray(it[0]===undefined?0:0)){}
-      if(typeof it==='string'){const g=byId(it);cell.append(boxBtn(g,'out',ph?[10,8,2]:null));if(cat===it)cell.append(catEl())}
+      if(typeof it==='string'){const g=byId(it);cell.append(boxBtn(g,'out',ph?[10,8,2]:[dW,dH,2.6]));if(cat===it)cell.append(catEl())}
       else if(it[1]==='spine'){const g=byId(it[0]);cell.append(boxBtn(g,'spine',null));if(cat===it[0])cell.append(catEl())}
       else{ // flat stack
         cell.classList.add('stack');const Ls=it.map(id=>LOOK[id]);cell.style.width=Math.max(...Ls.map(l=>l.W))+'em';cell.style.height=Ls.reduce((a,l)=>a+l.D,0)+'em';
         let lift=0;it.forEach((id,k)=>{const g=byId(id),l=LOOK[id];const bt=boxBtn(g,'flat',null,[-2,1.8][k%2]);bt.classList.add('st');bt.style.setProperty('--lift',lift);bt.style.left=((Math.max(...Ls.map(x=>x.W))-l.W)/2+(k?.5:-.3))+'em';lift+=l.D;cell.append(bt)});
         if(it.includes(cat))cell.append(catEl())}
       bay.append(cell)}
-    if(!ph){if(i===0){const d=document.createElement('div');d.className='deco';d.style.cssText='width:6.7em;height:8.6em';d.innerHTML='<img src="room/plant.webp" alt="" width="238" height="306" style="width:100%;height:100%;display:block" decoding="async" draggable="false">';bay.append(d)}
-      if(i===1){const d=document.createElement('div');d.className='deco';d.style.cssText='width:3.6em;height:6.4em;margin-right:5em';d.innerHTML=ART.glass;bay.append(d)}
-      if(i===2){const d=document.createElement('div');d.className='dbooks';d.style.cssText='margin-left:auto;margin-right:-3.2em;font-size:1em';[['#a4423a',8.4],['#2f5f8a',9.6],['#6b7f3a',7.6],['#c08a2a',9],['#5a3a6a',8]].forEach(([c,h])=>{const k=document.createElement('i');k.style.cssText=`--bc:${c};height:${h}em`;d.append(k)});bay.append(d)}}
+    /* no decor inside the bookcase: nothing may sit on or next to a box */
     bc.append(bay)});
   // objects
   const ob=$('#objects');ob.innerHTML='';
-  ob.append(obj('ref',ph?'':'left:101.5em;top:55em;width:8em;height:9em'));
+  ob.append(obj('ref',ph?'':'left:124em;top:72em;width:8em;height:9em'));
   ob.append(obj('sugg',ph?'':'left:20.5em;top:36em;width:10em;height:8em'));
   ob.append(obj('inv',ph?'':'left:133em;top:32.6em;width:7.2em;height:9em'));
   ob.append(obj('case',ph?'':'left:7.7em;top:74.4em;width:22.1em;height:9.9em'));
