@@ -71,6 +71,7 @@ class H(SimpleHTTPRequestHandler):
         super().end_headers()
 
     chunks = {}
+    lock = __import__('threading').Lock()
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
@@ -78,10 +79,12 @@ class H(SimpleHTTPRequestHandler):
             q = urllib.parse.parse_qs(u.query)
             try:
                 cid, i, n, d = q['id'][0], int(q['i'][0]), int(q['n'][0]), q['d'][0]
-                H.chunks.setdefault(cid, {})[i] = d
                 out = {'ok': True, 'partial': True}
-                if len(H.chunks[cid]) == n:
-                    parts = H.chunks.pop(cid); enc = ''.join(parts[k] for k in range(n)); enc += '=' * (-len(enc) % 4)
+                with H.lock:
+                    H.chunks.setdefault(cid, {})[i] = d
+                    parts = H.chunks.pop(cid) if len(H.chunks[cid]) == n else None
+                if parts:
+                    enc = ''.join(parts[k] for k in range(n)); enc += '=' * (-len(enc) % 4)
                     batch = json.loads(base64.urlsafe_b64decode(enc))
                     dd = save(batch, None); rel = os.path.relpath(dd, REPO)
                     print('REPORT ' + os.path.join(rel, 'report.md') + ' (%d notes, chunked)' % len(batch.get('items') or []), flush=True)
