@@ -156,7 +156,7 @@
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     hook();
-    GXST.init({ game: 'crown-city-smash', scenarios: lessons, keepClear: ['#dice', '#pacts', '#pshop', '#buymini', '#choice'], settled: settled });
+    GXST.init({ game: 'crown-city-smash', dock: 'top', scenarios: lessons, keepClear: ['#dice', '#pacts', '#pshop', '#buymini', '#choice'], settled: settled });
     window.addEventListener('gxst', function (e) { if (e.detail.type === 'close') { L.on = 0; try { setSeed(null); } catch (x) { } } });
   };
   setTimeout(go, 300);
