@@ -10,6 +10,8 @@ const tutOn=()=>false;   // the spotlight tutorial is gone; the coached game (be
 // Learn to play is a gentler island (same rules, kinder deal): the mountains for Fire come second, the mildest event cards, weak beasts first,
 // a little more food and wood, and no weather dice (Chill Rain still brings a cloud on day 2 to teach the roof). A player who follows  Suggest wins.
 // "Easy island" (the default first real game, and Easy afterwards): the same kind deal, without the coach. Normal keeps the full rules.
+// the difficulty ladder: the kind start of Easy island, but the real event deck, and weather from day wxFrom (0 = none)
+function kindDeal(wxFrom){if(G.scen!=='marooned'||G.cmp)return;const wx=JSON.stringify(wxTab()),ev=G.ev.deck.slice(),t=G.tut;tutDeal();if(!t)delete G.tut;G.ev.deck=ev;G.wxT={};if(wxFrom){const w=JSON.parse(wx);for(const r in w)if(+r>=wxFrom)G.wxT[r]=w[r]}G.wxFrom=wxFrom||0}
 function easyDeal(){if(G.scen!=='marooned'||G.cmp)return;const t=G.tut;tutDeal();if(!t)delete G.tut}
 function tutDeal(){G.tut=1;G.learn=1;G.res.food=Math.max(3,G.res.food);G.res.wood=Math.max(3,G.res.wood);if(G.scen==='marooned')G.tileDeck=[4,5,10,6,3,1,2,7,9,11];G.ev.threat=[null,null];G.wxT={};
   const harm=k=>{try{return opsValue(CARD[k].ev||[])+opsValue(CARD[k].te||[])}catch(e){return 0}};const mild=[...new Set(EVENTS.map(e=>e.k))].filter(k=>k!=='chillrain').sort((a,b)=>harm(b)-harm(a)).slice(0,14);
@@ -124,9 +126,10 @@ function tutOffer(){if(!tutFirst()||document.querySelector('.tutoffer'))return f
   const d=document.createElement('div');d.className='gxt-end tutoffer';d.setAttribute('data-help','');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','New here?');
   d.innerHTML='<div class="gxt-endc"><div class="gxt-et">New here?</div><div class="gxt-ex"><b>You win if everyone is alive when the rescue ship comes.</b></div><div class="gxt-ex">Learn by playing: 5 minutes, one tap at a time.</div><div class="gxt-eb"><button type="button" class="gxt-b pri" data-tutoffer="learn">Learn in 5 minutes</button><button type="button" class="gxt-b" data-tutoffer="play">Play anyway</button></div></div>';
   document.body.appendChild(d);
-  d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tutoffer]');if(!b)return;e.stopPropagation();d.remove();
+  // a tap outside the card (e.g. on Play again) means "just play": the player is never stuck behind the offer
+  d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tutoffer]');if(!b&&e.target!==d)return;e.stopPropagation();d.remove();
     try{localStorage.setItem('swi_tutoffer','1')}catch(err){}
-    if(b.dataset.tutoffer==='learn')tutStart();else{UI.guide.on=false;UI.cmpDef=null;beginGame()}});
+    if(b&&b.dataset.tutoffer==='learn')tutStart();else{UI.guide.on=false;UI.cmpDef=null;beginGame()}});
   return true}
 // Learn to play here is a coached real game (not a gx-tutor step list): GXT.running() also reports it, so shared tools
 // (feel-audit, qa-bot) can tell that Learn to play started. GXT.state() stays null for it, so they play it like a normal game.

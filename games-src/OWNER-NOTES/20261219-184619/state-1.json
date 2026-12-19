@@ -1,0 +1,323 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/meadowfold/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-19T18:45:54.053Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": {
+    "took": 0,
+    "hand": [],
+    "tookCard": true,
+    "swapped": false,
+    "placed": [
+     "3,0",
+     "2,0",
+     "4,1"
+    ]
+   },
+   "active": 0,
+   "round": 7,
+   "over": false,
+   "last": false,
+   "seed": null,
+   "players": [
+    {
+     "seat": 0,
+     "name": "You",
+     "ai": null,
+     "turns": 6
+    },
+    {
+     "seat": 1,
+     "name": "Rival",
+     "ai": "easy",
+     "turns": 6
+    }
+   ],
+   "lastLog": [
+    "Rival takes pocket 1.",
+    "You take pocket 2.",
+    "Rival takes pocket 4.",
+    "You take Grove Monkey.",
+    "You take pocket 1."
+   ]
+  },
+  "G": {
+   "v": 1,
+   "np": 2,
+   "solo": false,
+   "side": "A",
+   "spirits": false,
+   "bag": {
+    "water": 7,
+    "mount": 12,
+    "trunk": 12,
+    "leaf": 14,
+    "field": 15,
+    "build": 9
+   },
+   "central": [
+    [],
+    [
+     "water",
+     "trunk",
+     "build"
+    ],
+    [
+     "water",
+     "water",
+     "leaf"
+    ],
+    [
+     "water",
+     "trunk",
+     "mount"
+    ],
+    [
+     "leaf",
+     "leaf",
+     "mount"
+    ]
+   ],
+   "deck": [
+    11,
+    29,
+    16,
+    10,
+    32,
+    5,
+    17,
+    28,
+    3,
+    27,
+    14,
+    25,
+    23,
+    24,
+    21,
+    2,
+    31,
+    4,
+    13,
+    19,
+    18
+   ],
+   "row": [
+    7,
+    1,
+    15,
+    26
+   ],
+   "box": 0,
+   "seats": [
+    {
+     "name": "You",
+     "ai": null,
+     "board": {
+      "1,1": [
+       "field"
+      ],
+      "1,2": [
+       "water"
+      ],
+      "1,3": [
+       "water"
+      ],
+      "2,2": [
+       "mount",
+       "build"
+      ],
+      "0,2": [
+       "water"
+      ],
+      "0,1": [
+       "water"
+      ],
+      "0,3": [
+       "field"
+      ],
+      "2,3": [
+       "mount",
+       "build"
+      ],
+      "2,1": [
+       "trunk",
+       "leaf"
+      ],
+      "3,2": [
+       "mount",
+       "build"
+      ],
+      "0,0": [
+       "water"
+      ],
+      "3,1": [
+       "field"
+      ],
+      "1,0": [
+       "water"
+      ],
+      "3,3": [
+       "trunk"
+      ],
+      "3,0": [
+       "mount"
+      ],
+      "2,0": [
+       "water"
+      ],
+      "4,1": [
+       "water"
+      ]
+     },
+     "cubes": {
+      "1,1": 30,
+      "0,3": 30,
+      "2,2": 9
+     },
+     "cards": [
+      {
+       "id": 9,
+       "left": 2
+      },
+      {
+       "id": 20,
+       "left": 3
+      }
+     ],
+     "done": [
+      30
+     ],
+     "spirit": null,
+     "offer": null,
+     "turns": 6
+    },
+    {
+     "name": "Rival",
+     "ai": "easy",
+     "board": {
+      "0,1": [
+       "trunk",
+       "trunk",
+       "leaf"
+      ],
+      "0,2": [
+       "trunk",
+       "build"
+      ],
+      "0,0": [
+       "trunk",
+       "trunk"
+      ],
+      "1,0": [
+       "mount"
+      ],
+      "1,1": [
+       "mount"
+      ],
+      "1,2": [
+       "mount",
+       "build"
+      ],
+      "0,3": [
+       "field"
+      ],
+      "1,3": [
+       "water"
+      ],
+      "2,3": [
+       "water"
+      ],
+      "2,2": [
+       "water"
+      ],
+      "2,0": [
+       "mount",
+       "mount"
+      ],
+      "2,1": [
+       "water"
+      ]
+     },
+     "cubes": {
+      "1,0": 22,
+      "1,1": 22,
+      "1,3": 6,
+      "2,3": 6,
+      "2,2": 6
+     },
+     "cards": [
+      {
+       "id": 22,
+       "left": 2
+      },
+      {
+       "id": 6,
+       "left": 1
+      },
+      {
+       "id": 12,
+       "left": 2
+      },
+      {
+       "id": 8,
+       "left": 3
+      }
+     ],
+     "done": [],
+     "spirit": null,
+     "offer": null,
+     "turns": 6
+    }
+   ],
+   "cur": 0,
+   "first": 0,
+   "turn": {
+    "took": 0,
+    "hand": [],
+    "tookCard": true,
+    "swapped": false,
+    "placed": [
+     "3,0",
+     "2,0",
+     "4,1"
+    ]
+   },
+   "last": false,
+   "over": false,
+   "log": [
+    "You take pocket 3.",
+    "Rival takes Pine Fox.",
+    "Rival takes pocket 4.",
+    "You take pocket 1.",
+    "You take Delta Bee.",
+    "Rival takes Mill Turtle.",
+    "Rival takes pocket 2.",
+    "You take pocket 4.",
+    "You completes Delta Bee.",
+    "Rival takes Hedge Hedgehog.",
+    "Rival takes pocket 4.",
+    "You take Hay Pig.",
+    "You take pocket 2.",
+    "Rival takes Barn Rooster.",
+    "Rival takes pocket 1.",
+    "You take pocket 1.",
+    "Rival takes pocket 1.",
+    "You take pocket 2.",
+    "Rival takes pocket 4.",
+    "You take Grove Monkey.",
+    "You take pocket 1."
+   ],
+   "round": 7,
+   "result": null
+  }
+ }
+}

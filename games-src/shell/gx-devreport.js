@@ -194,6 +194,10 @@
     var canShare = navigator.canShare && navigator.share && navigator.canShare({ files: fs });
     msg.textContent = 'Send failed: ' + (err && err.message ? err.message : err) + '. ' + (canShare ? 'Share the notes instead.' : 'Download the shots; the notes go to the clipboard.');
     send.textContent = canShare ? 'Share' : 'Download';
+    var inb = el('button', '', 'Open inbox'); inb.type = 'button';   // permanent fallback: copy the notes, open the bug inbox page, paste there
+    inb.onclick = function () { var done = function () { window.open('https://claude.ai/artifact/ELrVRcqWunX4DMFGFbMDq5', '_blank'); msg.textContent = 'Notes copied. Paste them into the inbox page that just opened.'; };
+      (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, done); };
+    row.appendChild(inb);
     send.onclick = function () {
       if (canShare) { navigator.share({ files: fs, title: 'Bug notes', text: txt }).then(function () { queue.length = 0; count(); closeAll(); toast('Shared'); }).catch(function (e) { msg.textContent = 'Share cancelled: ' + (e && e.name); }); return; }
       fs.forEach(function (f, i) { setTimeout(function () { var a = D.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; D.body.appendChild(a); a.click(); a.remove(); }, i * 250); });

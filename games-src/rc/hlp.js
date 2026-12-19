@@ -49,7 +49,7 @@ function hlpJobTarget(){try{const cur=curPawn();const rt=cur&&BF.recTile(cur);if
   return hfirst('#bfglow .bfgl','#bf .bfpw.on')()}
 function hlpPostTarget(){try{const o=BF.posQ();if(o){const r=hpt(BF.tilePt(o[0].pos));if(r)return r}}catch(e){}return hfirst('#bfglow .bfgl')()}
 const HLP_STEPS={
- job:{target:hlpJobTarget,title:'Give a job',text:'Tap a glowing place on the island to send this castaway to work there.',pic:()=>HP.tap()},
+ job:{target:()=>{const c=document.querySelector('#bf .tmat .jc.rec:not(.no)');return c&&c.getBoundingClientRect().height?c:hlpJobTarget()},title:'Give a job',text:'Tap the ★ job card or a glowing place. Red dice can fail or hurt; green is sure.',pic:()=>HP.tap()},
  ready:{target:hfirst('#bf .btn.go'),title:'Start the day',text:'Every pawn has a job. Check the chips on the island, then tap Start day.',pic:()=>HP.btn('Start')},
  confirm:{target:hfirst('#bf .btn.go','#bf .btn'),title:'Start anyway?',text:'Something is not covered today. Go back to fix it, or start anyway.',pic:()=>HP.cross()},
  place:{target:hlpPostTarget,title:'Choose a place',text:'The fog has to settle somewhere. Tap a glowing place on the island.',pic:()=>HP.fog()},
