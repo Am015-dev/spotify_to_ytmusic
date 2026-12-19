@@ -116,7 +116,7 @@ var UI = (function () {
     var g = G(), el = $('#board'), h = '';
     g.board.forEach(function (t, i) {
       var gl = cellGlow(i), sel = U.sel.indexOf(i) >= 0 || U.resGold === i;
-      h += '<button class="cell' + (gl ? ' glow' : '') + (sel ? ' sel' : '') + '" data-cell="' + i + '" aria-label="' + (t ? NAME[t] : 'empty') + '"' + (t ? '' : ' tabindex="-1"') + '>' + (t ? OART.gm(t) : '') + '</button>';
+      h += '<button class="cell' + (gl ? ' glow' : '') + (sel ? ' sel' : '') + '" data-cell="' + i + '" aria-label="' + (t ? NAME[t] : 'Empty space') + ', row ' + (Math.floor(i / 5) + 1) + ', column ' + (i % 5 + 1) + '"' + (t ? '' : ' tabindex="-1"') + '>' + (t ? OART.gm(t) : '') + '</button>';
     });
     el.innerHTML = h;
   }
@@ -179,10 +179,10 @@ var UI = (function () {
   function layoutGrid() {
     fixInsets(); var app = $('#app'), wide = innerWidth >= 1000 && innerHeight >= 560; app.classList.toggle('wide', wide);
     if (wide) { // PC: rival seat on top, yours at the bottom, market left and board centre between, patrons and favours right
-      var st = document.documentElement.style, HH = app.clientHeight - 16, W = app.clientWidth - 40, ah = $('#sact').offsetHeight || 56;
+      var st = document.documentElement.style, HH = app.clientHeight - 16, tw = document.documentElement.classList.contains('tutcol') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tutw')) || 0 : 0, W = Math.min(app.clientWidth, innerWidth - tw) - 40, ah = $('#sact').offsetHeight || 56;
       var MH = HH - 44 - $('#rival').offsetHeight - $('#me').offsetHeight - 40;   // the height between the two seats
-      var cl = Math.floor(Math.max(56, Math.min(112, (MH - ah - 14) / 5, (W - 98) / 12.5))), PW = W - (5 * cl + 10) - 24;
-      var chh = Math.floor(Math.min((MH - 24) / 3, 260)), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
+      var cl = Math.floor(Math.max(56, Math.min(Math.max(112, innerHeight * .1), (MH - ah - 14) / 5, (W - 98) / 12.5))), PW = W - (5 * cl + 10) - 24;
+      var chh = Math.floor(Math.min((MH - 24) / 3, Math.max(260, innerHeight * .23))), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
       st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
       var bw = $('#boardwrap').getBoundingClientRect(), sa = $('#sact').getBoundingClientRect(), ov = bw.bottom + 8 - sa.top;   // the patron box or a wrapped seat row can make the middle shorter than estimated
       if (ov > 0 && cl > 40) st.setProperty('--cell', Math.max(40, cl - Math.ceil(ov / 5)) + 'px');
@@ -394,7 +394,7 @@ var UI = (function () {
       '<h3>Crowns and patrons</h3><p>' + X.crowns + '</p>' +
       '<h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
     [1, 2, 3].forEach(function (l) { h += '<h3>' + TIER[l - 1] + 's (' + OD.CARDS.filter(function (c) { return c.lvl === l; }).length + ')</h3><div class="ref">'; OD.CARDS.forEach(function (c) { if (c.lvl === l) h += '<div class="card t' + l + '" role="img" aria-label="' + esc(cardLabel(c.id)) + '">' + cardHtml(c.id) + '</div>'; }); h += '</div>'; });
-    h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Limelight and Josefin Sans (SIL Open Font License). All art drawn in code.</p>';
+    h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art drawn in code.</p>';
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
   }
   function menu() {
@@ -483,11 +483,11 @@ var UI = (function () {
     aiRun++; U.busy = false; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null;
     if (U.camp) { U.camp = null; U.level = LS('oa_level') || U.level; if (window.OST) OST.render(); }
     var t = $('#title'), sv = LS('oa_save'), seen = LS('oa_seen');
-    t.innerHTML = '<svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><use href="#fan"/></svg><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel</div><div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div>' +
+    t.innerHTML = '<div class="hero"><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><use href="#fan"/></svg><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel</div><div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div></div><div class="menu">' +
       (sv ? '<button class="btn pri" data-t="cont">Continue</button>' : '') +
-      '<button class="btn' + (sv ? '' : ' pri') + '" data-t="play">' + (seen ? 'Play' : 'Play: first game teaches you') + '</button>' +
+      '<button class="btn' + (sv ? '' : ' pri') + '" data-t="play">' + (seen ? 'Play' : 'Play<small>First game teaches you</small>') + '</button>' +
       '<div class="seg" role="group" aria-label="Rival strength">' + ['easy', 'normal', 'hard'].map(function (l) { return '<button class="btn" data-lv="' + l + '" aria-pressed="' + (U.level === l) + '">' + l[0].toUpperCase() + l.slice(1) + '</button>'; }).join('') + '</div>' +
-      (window.OST ? '<button class="btn" data-t="story">Story</button>' : '') + '<button class="btn" data-t="learn">Learn to play</button><button class="btn" data-t="rules">How to play</button>';
+      (window.OST ? '<button class="btn" data-t="story">Story</button>' : '') + '<button class="btn" data-t="learn">Learn to play</button><button class="btn" data-t="rules">How to play</button></div>';
     t.hidden = false;
     t.onclick = function (e) { var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.lv) { U.level = b.dataset.lv; LS('oa_level', U.level); [].forEach.call(t.querySelectorAll('[data-lv]'), function (x) { x.setAttribute('aria-pressed', x === b); }); return; }

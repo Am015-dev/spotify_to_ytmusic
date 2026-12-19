@@ -8,7 +8,7 @@
 /*FONTS*/
 :root{--lac:#0b0a0c;--lac2:#141216;--lac3:#1d1a1f;--gold:#d8b45a;--gold2:#f1d68c;--gold3:#8f7231;--ink:#f3ead6;--mute:#bfb294;
 --w:#e3ecf5;--u:#2f63d6;--g:#17a468;--r:#d4243f;--k:#3a3a44;--p:#efe2d6;--o:#e0b13e;
---deco:'Limelight',Georgia,serif;--body:'Josefin Sans',system-ui,sans-serif;--cell:52px}
+--deco:'Cinzel',Georgia,serif;--body:'Alegreya Sans','Segoe UI',system-ui,sans-serif;--cell:52px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--lac);color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -55,8 +55,8 @@ body{background-color:var(--lac);background-image:
 #rival .top{min-height:22px}
 .col .gm{width:22px;height:22px}
 #rival .col .gm{width:15px;height:15px;flex:0 0 auto}
-.col .tn{font-size:15px;font-weight:700;line-height:1}
-.col .tn.z{opacity:.4}
+.col .tn{font-size:15px;font-weight:700;line-height:1;padding-top:3px}
+.col .tn.z{color:#a39675}
 .col .bn{position:absolute;top:1px;right:2px;font-size:13px;font-weight:700;color:var(--gold2);line-height:1}
 .col .bn.z{display:none}
 .col .cp{font-size:13px;color:var(--mute);line-height:1.1}
@@ -90,7 +90,7 @@ body{background-color:var(--lac);background-image:
 .pat.glow{filter:drop-shadow(0 0 6px var(--gold2))}
 .btn{border:1px solid var(--gold);background:linear-gradient(180deg,#2a2416,#15120c);color:var(--gold2);border-radius:8px;min-height:44px;padding:4px 8px;font-weight:700;font-size:14px;letter-spacing:.03em}
 .btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#1a1408;border-color:var(--gold2)}
-.btn[disabled]{opacity:.45;cursor:default}
+.btn[disabled]{cursor:default;background:#141210;border-color:#5a4a28;color:#b3a585}.btn[disabled] small{color:#a8997a}
 .btn small{display:block;font-weight:400;font-size:13px;letter-spacing:0}
 #takebtn .pv{display:flex;justify-content:center;gap:1px;margin-top:1px}
 #takebtn .pv svg{width:15px;height:15px}
@@ -102,12 +102,12 @@ body{background-color:var(--lac);background-image:
 .card.t2{background:radial-gradient(120% 90% at 50% 0%,#33171d,#0d0909 72%)}
 .card.t3{background:radial-gradient(120% 90% at 50% 0%,#0f2b2a,#070c0c 72%)}
 .card .fan{position:absolute;left:50%;top:52%;width:150%;height:150%;transform:translate(-50%,-50%);opacity:.16;pointer-events:none}
-.card .pt{position:absolute;left:5px;top:4px;z-index:1;font-family:var(--deco);font-size:calc(min(var(--ch),var(--cw)*1.3)*.36);line-height:1;color:#ffe08a;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 6px rgba(0,0,0,.8)}
-.card .crs{position:absolute;left:3px;top:calc(min(var(--ch),var(--cw)*1.3)*.33);display:flex;gap:0}
+.card .pt{position:absolute;left:5px;top:calc(.18em + 3px);z-index:1;font-family:var(--deco);font-size:calc(min(var(--ch),var(--cw)*1.3)*.36);line-height:1;color:#ffe08a;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 6px rgba(0,0,0,.8)}
+.card .crs{position:absolute;right:3px;top:calc(min(var(--ch),var(--cw)*1.3)*.39);display:flex;gap:0}
 .card .crs svg{width:calc(min(var(--ch),var(--cw)*1.3)*.17);height:calc(min(var(--ch),var(--cw)*1.3)*.17)}
 .card .bg{position:absolute;right:3px;top:3px;width:calc(min(var(--ch),var(--cw)*1.3)*.34);height:calc(min(var(--ch),var(--cw)*1.3)*.34)}
 .card .bg2{position:absolute;right:calc(min(var(--ch),var(--cw)*1.3)*.22);top:3px;width:calc(min(var(--ch),var(--cw)*1.3)*.34);height:calc(min(var(--ch),var(--cw)*1.3)*.34)}
-.card .ab{position:absolute;left:50%;top:3px;transform:translateX(-50%);width:calc(min(var(--ch),var(--cw)*1.3)*.24);height:calc(min(var(--ch),var(--cw)*1.3)*.24);color:var(--gold2)}
+.card .ab{position:absolute;left:4px;top:calc(min(var(--ch),var(--cw)*1.3)*.5);width:calc(min(var(--ch),var(--cw)*1.3)*.24);height:calc(min(var(--ch),var(--cw)*1.3)*.24);color:var(--gold2)}
 .card .cost{position:absolute;left:2px;right:2px;bottom:2px;display:flex;flex-wrap:wrap-reverse;gap:1px;justify-content:flex-start}
 .chip{font-style:normal;min-width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1;padding:0 2px;border:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .c-w{background:var(--w);color:#14202c}.c-u{background:var(--u);color:#fff}.c-g{background:var(--g);color:#fff}.c-r{background:var(--r);color:#fff}.c-k{background:#55555f;color:#fff;border-color:#c9c9d4}.c-p{background:var(--p);color:#3a2a20}.c-o{background:var(--o);color:#2a1d00}
@@ -154,6 +154,16 @@ body:has(#title:not([hidden])) #app{visibility:hidden}body:has(.modal) #dock,bod
 #title .gems{position:relative;display:flex;gap:6px;margin:4px 0 10px}
 #title .gems svg{width:34px;height:34px}
 #title .btn{position:relative;width:min(80vw,300px);font-size:17px;min-height:50px}
+#title .hero,#title .menu{display:flex;flex-direction:column;align-items:center;gap:12px}#title .hero{gap:8px}
+@media (min-width:1024px) and (orientation:landscape){#title{flex-direction:row;align-items:stretch;padding:0;gap:0;background:radial-gradient(70% 90% at 30% 55%,#2a2214,#0b0a0c 75%)}
+#title .hero{position:relative;flex:1.3 1 0;justify-content:center;gap:2.2vh;overflow:hidden}
+#title .sun{left:0;top:0;width:100%;height:100%;transform:none;opacity:.24}
+#title h1{font-size:clamp(72px,12vh,168px);letter-spacing:.08em}#title .hero .sub{font-size:clamp(18px,2.3vh,28px);margin:0}
+#title .gems{gap:1.2vh;margin:1vh 0 0}#title .gems svg{width:clamp(44px,6.5vh,84px);height:clamp(44px,6.5vh,84px)}
+#title .menu{position:relative;flex:1 1 0;justify-content:center;gap:1.8vh;padding:6vh 4vw;background:linear-gradient(90deg,rgba(11,10,12,.2),rgba(11,10,12,.75));border-left:1px solid rgba(216,180,90,.3)}
+#title .menu>.btn,#title .seg{width:min(100%,560px)}#title .menu>.btn{font-size:clamp(18px,2.4vh,26px);min-height:clamp(52px,7vh,84px)}
+#title .menu>.btn.pri{font-size:clamp(26px,4vh,44px);min-height:clamp(76px,12vh,150px);letter-spacing:.06em}#title .btn.pri small{font-size:clamp(18px,2vh,24px)!important;letter-spacing:.02em;margin-top:2px}
+#title .menu .seg .btn{font-size:clamp(18px,2.2vh,24px);min-height:clamp(48px,6vh,72px)}}
 .seg{position:relative;display:flex;gap:6px}#title .seg .btn{width:auto;flex:1 1 0;min-height:44px;font-size:14px;padding:4px 12px}
 .seg .btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408}
 /* fx */
@@ -169,6 +179,7 @@ body:has(#title:not([hidden])) #app{visibility:hidden}body:has(.modal) #dock,bod
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
 /* guide: floating window, never dims, never blocks (W645) */
 #coach{position:fixed;left:0;top:0;width:0;height:0;z-index:45}
+:root{--tutw:400px}html.tutband #app:not(.wide){padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + var(--tutb,0px))}html.tutband #coach .twin{width:calc(100vw - 16px);max-width:none}html.tutcol #app.wide{right:var(--tutw)}html.tutcol #coach .twin{width:calc(var(--tutw) - 16px);max-height:calc(100vh - 16px);overflow:auto}html.tutcol #coach .twin .thead{cursor:default}
 #coach .tmap{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;overflow:visible}
 #coach .tmap line{stroke:#f1d68c;stroke-width:1.5;stroke-dasharray:3 2}#coach .tmap circle{fill:#f1d68c}
 #coach .tleg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#coach .tleg:empty{display:none}
@@ -183,7 +194,7 @@ body:has(#title:not([hidden])) #app{visibility:hidden}body:has(.modal) #dock,bod
 #coach .tno{flex:1 1 auto;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6b5420}
 #coach .tb{min-width:44px;min-height:44px;border:0;border-radius:8px;background:#1d160a;color:#f1d68c;font-weight:700;font-size:17px;line-height:1;font-family:inherit;padding:0}
 #coach .ttl{display:block;font-size:16px}
-#coach .tsay{margin:4px 0;font-weight:600}#coach .twhy{margin:0 0 4px;font-size:13px;color:#4a3a14}#coach .twhy:empty{display:none}
+#coach .tsay{margin:4px 0;font-weight:700}#coach .twhy{margin:0 0 4px;font-size:13px;color:#4a3a14}#coach .twhy:empty{display:none}
 #coach .tchk{list-style:none;margin:4px 0;padding:0;font-size:13px}#coach .tchk li{padding-left:22px;position:relative;margin:2px 0}
 #coach .tchk li::before{content:'';position:absolute;left:2px;top:1px;width:12px;height:12px;border:2px solid #6b5420;border-radius:3px}
 #coach .tchk li.ok{color:#4f6b1f}#coach .tchk li.ok::before{background:#6b8f2a;border-color:#6b8f2a}
@@ -218,7 +229,7 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto minmax(0,1fr) auto 
 #app:not(.wide) #me>.top,#app:not(.wide)>#rival>.top{min-width:0;min-height:48px;gap:4px;padding:2px 3px;border:1px solid rgba(216,180,90,.3);border-radius:12px;background:rgba(20,18,22,.85)}
 #app:not(.wide) #me>.top{grid-area:me}
 #app:not(.wide) #me.turn>.top,#app:not(.wide)>#rival.turn>.top{border-color:var(--gold2);background:linear-gradient(180deg,rgba(216,180,90,.22),rgba(216,180,90,.06))}
-#app:not(.wide) .race{flex:0 1 auto}
+#app:not(.wide) .race{flex:0 0 auto}
 #app:not(.wide)>#rival .race>span:nth-child(odd),#app:not(.wide) #me .race>span:nth-child(odd){display:none}
 #app:not(.wide) .top .resb{height:32px;min-height:32px;min-width:0;padding:0 4px}
 #app:not(.wide) #me .top #resbtn{min-height:44px}
@@ -263,11 +274,11 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>
 #app.wide .ps .top{font-size:17px;min-height:34px;padding-top:6px}#app.wide .ps .nm{font-size:19px}#app.wide .race span,#app.wide .resb{font-size:16px}
 #app.wide .race b{font-size:18px}#app.wide .race svg{width:20px;height:20px}
 #app.wide .col{min-height:64px}#app.wide .col .gm{width:32px;height:32px}#app.wide .col .tn{font-size:18px}#app.wide .col .bn{font-size:15px}
-#app.wide #rival .col{min-height:34px}#app.wide #rival .col .gm{width:22px;height:22px}#app.wide #rival .col .tn{font-size:16px}
+#app.wide #rival .col{min-height:34px;gap:4px}#app.wide #rival .col .gm{width:22px;height:22px}#app.wide #rival .col .tn{font-size:16px}
 #app.wide #status{font-size:20px}#app.wide .av{width:84px}
 #app.wide #me{border-radius:14px}}
 @media (max-width:400px){.pbtn{min-width:48px}.race{gap:3px}.race span{font-size:12px;gap:1px}.race svg{width:13px;height:13px}.favb{width:44px}.resb{padding:0 4px}}
-@media (max-width:400px) and (max-height:700px){.card .cost{gap:0}.card .chip{min-width:14px;height:14px;font-size:12px;padding:0}.card .pt{top:1px;font-size:12px}}
+@media (max-width:400px) and (max-height:700px){.card .cost{gap:0}.card .chip{min-width:14px;height:14px;font-size:12px;padding:0}.card .pt{top:calc(.18em + 1px);font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-height:760px){.ps .top{font-size:14px}.col{min-height:50px}.col .gm{width:26px;height:26px}}
 /* PC (W: owner HUD rule): market left, board centre, players / patrons / favours docked right; no windows */
@@ -283,7 +294,7 @@ html.steal #app:not(.wide)>#rival .cols{display:grid}html.steal #app:not(.wide)>
 #app.wide #pyr{grid-area:pyr;align-self:center;justify-content:center;gap:var(--rg)}
 #app.wide .ps .top{flex-wrap:wrap;row-gap:4px}#app.wide .race{flex:1 1 auto}
 #app.wide #me{border-radius:14px}
-#app.wide .chip{min-width:22px;height:22px;font-size:16px}#app.wide .card .chip{min-width:clamp(20px,calc(var(--cw)*.235),30px);height:clamp(20px,calc(var(--cw)*.235),30px);font-size:clamp(15px,calc(var(--cw)*.17),21px)}
+#app.wide .chip{min-width:22px;height:22px;font-size:16px}#app.wide .card .chip{min-width:clamp(21px,calc(var(--cw)*.235),30px);height:clamp(21px,calc(var(--cw)*.235),30px);font-size:clamp(16px,calc(var(--cw)*.17),21px)}
 #app.wide .card.back .left{font-size:16px}
 #app.wide #takebtn .pv{display:inline-flex;vertical-align:middle;margin-left:6px}
 #app.wide .btn small,#app.wide #sfav small,#app.wide .resb{font-size:16px}#app.wide .av .sc{font-size:16px;min-width:26px;height:26px;line-height:22px}#app.wide~#obj{font-size:16px}#dock{display:none!important}
@@ -316,5 +327,7 @@ html.sheet #app{filter:brightness(.55) saturate(.8);pointer-events:none}html.she
 #app.wide .av .sc{top:0;right:-2px}#app.wide .pex{display:none}
 .av{padding:0 15px 0 9px}
 @media (min-width:1024px) and (min-height:560px){#status,.ps .top,.ps .nm,.race span,.race b,.resb,.sbox,.sbox small,#wbody .sbox small,#app.wide #sfav small,#app.wide .pex,.btn,.btn small,#title .sub,#title .seg .btn,.zoom .info,.zoom .chip,.modal,.rtab,.ib,.infob,.goals div,.pc span,.log,.av .nm,.patc,.patc b,#obj,#coach .twin,#coach .twhy,#coach .tchk,#coach .tno,#coach .tfoot .btn,#app.wide .col .bn,.col .tn,.col .cp{font-size:16px}#status.rv,#status.long{font-size:16px}#app small,.gxc-act b,.gxc-act small,.gxse-ban small,.gxc-node b,.gxc-node small{font-size:16px}html body :is(#app small,#sheet small,.modal small,.gxc-sc-title,.gx-ibtn span,.gxc-act small,.gxse-ban small,.gxc-small,.lbl,.small,.muted,.box){font-size:max(16px,1em)!important}}
+html,body,button{font-variant-numeric:lining-nums tabular-nums}   /* Alegreya's old-style 0 reads as a letter o */
+#app .av{padding-right:calc(var(--scw,26px) + 6px)}#app:not(.wide) .av{--scw:9px}#app:not(.wide) .card .pt{font-size:calc(min(var(--ch),var(--cw)*1.3)*.31);top:calc(.16em + 1px)}@media (max-width:400px){#app:not(.wide) .ps .top{gap:2px}}.card.back .left{margin-top:calc(min(var(--ch),var(--cw)*1.3)*.1)}
 </style>
 </head>

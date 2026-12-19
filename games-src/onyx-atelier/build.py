@@ -3,7 +3,8 @@ import os, re, base64, json
 D = os.path.dirname(os.path.abspath(__file__)); SP = os.path.abspath(os.path.join(D, '..')); S = os.path.join(D, 'src')
 def rd(p): return open(p, encoding='utf-8').read()
 def face(fam, w, f): return "@font-face{font-family:'%s';font-weight:%s;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, w, base64.b64encode(open(os.path.join(D, 'fonts', f), 'rb').read()).decode())
-fonts = '/* Limelight and Josefin Sans: SIL Open Font License 1.1 (fonts/OFL-*.txt) */\n' + face('Limelight', 400, 'limelight-400.woff2') + face('Josefin Sans', '100 700', 'josefin-sans-var.woff2')
+SH = os.path.join('..', '..', 'shell', 'fonts')   # shared OFL fonts: games-src/shell/fonts/OFL-*.txt
+fonts = '/* Cinzel and Alegreya Sans: SIL Open Font License 1.1 (shell/fonts/OFL-*.txt) */\n' + face('Cinzel', 700, os.path.join(SH, 'cinzel-700.woff2')) + face('Alegreya Sans', 400, os.path.join(SH, 'alegreya-sans-400.woff2')) + face('Alegreya Sans', 700, os.path.join(SH, 'alegreya-sans-700.woff2'))
 SRC = {'gx-scenario.js': os.path.join(SP, 'shell', 'gx-scenario.js')}
 for f in ('scn.js', 'data.js', 'engine.js', 'ai.js', 'art.js', 'ui.js', 'tutor.js', 'story.js'): SRC[f] = os.path.join(S, f)
 SRC['gx-campaign.js'] = os.path.join(SP, 'shell', 'gx-campaign.js'); SRC['gx-stage-end.js'] = os.path.join(SP, 'shell', 'gx-stage-end.js'); SRC['campaign-data.js'] = None   # story mode: shared kit + campaign.json

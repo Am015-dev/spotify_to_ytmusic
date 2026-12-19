@@ -168,7 +168,7 @@ var OTUT = (function () {
   }
   function drag(handle, w) {
     var sx, sy, ox, oy, on = false;
-    handle.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; on = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; try { handle.setPointerCapture(e.pointerId); } catch (x) {} });
+    handle.addEventListener('pointerdown', function (e) { if (e.target.closest('button') || document.documentElement.classList.contains('tutcol')) return; on = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; try { handle.setPointerCapture(e.pointerId); } catch (x) {} });
     handle.addEventListener('pointermove', function (e) { if (!on) return; pos = { left: clampX(ox + e.clientX - sx, w.offsetWidth), top: clampY(oy + e.clientY - sy, w.offsetHeight) }; w.style.left = pos.left + 'px'; w.style.top = pos.top + 'px'; });
     handle.addEventListener('pointerup', function () { on = false; });
   }
@@ -188,6 +188,25 @@ var OTUT = (function () {
     for (var y = 48; y <= H - bh - 6; y += 24) ys.push(y); ys.push(H - bh - 6);
     xs.forEach(function (x) { ys.forEach(function (y) { var b = { left: x, top: y, right: x + bw, bottom: y + bh }; var sc = score(b) + Math.abs(y - (H - bh) / 2) * 0.01 + (near ? Math.hypot(x + bw / 2 - near.x, y + bh / 2 - near.y) * 0.05 : 0); if (!best || sc < best.sc) best = { sc: sc, b: b }; }); });
     w.style.left = Math.round(best.b.left) + 'px'; w.style.top = Math.round(best.b.top) + 'px'; return best.sc;
+  }
+  // PC: while the guide is open the game reflows into the width left of a reserved guide column (html.tutcol), and the card sits in it level with its target
+  // portrait phone: the same idea as a band above the top bar (html.tutband, --tutb = the card's height): the board shrinks, nothing is covered
+  function colOn(set) {
+    var on = !!U.tut && !mini && innerWidth >= 1000 && innerHeight >= 560, h = document.documentElement;
+    if (set && h.classList.contains('tutcol') !== on) { h.classList.toggle('tutcol', on); UI.layout(); }
+    return on;
+  }
+  function bandOn(w) {
+    var on = !!U.tut && !mini && innerWidth < 1000 && innerHeight > innerWidth && !$('.modal') && !$('#sheet:not(:empty)'), h = document.documentElement, st = h.style;
+    var bh = on ? w.offsetHeight + 8 : 0, was = h.classList.contains('tutband'), old = parseFloat(st.getPropertyValue('--tutb')) || 0;
+    if (was !== on || Math.abs(old - bh) > 1) { h.classList.toggle('tutband', on); st.setProperty('--tutb', bh + 'px'); UI.layout(); }
+    if (on) { var sat = parseFloat(getComputedStyle($('#app')).getPropertyValue('--sat')) || 0; w.style.left = '8px'; w.style.top = Math.round(sat + 4) + 'px'; }
+    return on;
+  }
+  function colPlace(w, sel) {
+    var cw = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tutw')) || 400), bh = w.offsetHeight, t = sel && R(sel), H = innerHeight;
+    var y = t ? (t.top + t.bottom) / 2 - bh / 2 : 60; y = Math.max(8, Math.min(H - bh - 8, y));
+    w.style.left = (innerWidth - cw + 8) + 'px'; w.style.top = Math.round(y) + 'px'; return 0;
   }
   function onCells(w) { var wr = R(w); return !!wr && [].some.call(document.querySelectorAll('#board .cell'), function (c) { var r = R(c); if (!r) return false; var x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return x > wr.left && x < wr.right && y > wr.top && y < wr.bottom; }); }
   function paintRing(sel) {
@@ -239,13 +258,13 @@ var OTUT = (function () {
     var nb = c.querySelector('[data-tnext]'); nb.textContent = s.next || 'Skip this step';
     chip.textContent = 'Guide ' + (step + 1) + '/' + STEPS.length;
     var ov = $('.modal') || $('#sheet');
-    w.style.display = mini ? 'none' : ''; chip.style.display = mini ? '' : 'none';
+    w.style.display = mini ? 'none' : ''; chip.style.display = mini ? '' : 'none'; colOn(true);
     w.classList.toggle('tmapstep', !!T.mapOn); w.classList.toggle('tpick', mapPick !== null);
     ringSel = suggest();
     if (ringSel && !R(ringSel) && /\.card/.test(ringSel) && R('#dock [data-w="mkt"]')) ringSel = '#dock [data-w="mkt"]';   // phone: the jewel sits in the closed Market window
     if (ov) { var tg = ringSel && $(ringSel); if (!(tg && ov.contains(tg))) ringSel = null; }
     var ring = paintRing(ringSel), avoid = [], soft = [];
-    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; layoutMap(); return; }
+    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; bandOn(w); layoutMap(); return; }
     if (ringSel) document.querySelectorAll(ringSel).forEach(function (e) { var r = R(e); if (r) avoid.push(r); });   // every ringed cell, not only the first
     var ex = s.at && R(s.at); if (ex) avoid.push(ex);
     var sh = R('#sheet') || R('.modal'); if (sh) avoid.push(sh);
@@ -256,8 +275,8 @@ var OTUT = (function () {
     if (T.mapOn) { if (mapPick !== null) { var pr = R(MAP[mapPick].sel); if (pr) avoid.push(pr); } ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); }); }
     else ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); });
     w.classList.remove('tslim');
-    var sc = mini ? 0 : placeWin(w, avoid, soft);
-    if (!mini && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
+    var col = colOn(), band = !col && bandOn(w), sc = mini || band ? 0 : col ? colPlace(w, ringSel) : placeWin(w, avoid, soft);   // PC: the guide lives in its own column beside the board, so it covers nothing
+    if (!mini && !band && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
     if (sc >= 1e6) { w.style.display = 'none'; chip.style.display = ''; }   // no clear spot: shrink to the chip rather than cover the target
     layoutMap();
   }
@@ -278,7 +297,7 @@ var OTUT = (function () {
     go(step + 1);
   }
   function end() {
-    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; UI.LS('oa_seen', '1'); UI.render();
+    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; document.documentElement.classList.remove('tutcol', 'tutband'); UI.LS('oa_seen', '1'); UI.render();
     if (U.G && U.G.turn === 1 && !U.G.over) UI.aiTurn();
   }
   function start() {
