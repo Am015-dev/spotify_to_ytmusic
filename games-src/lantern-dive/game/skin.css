@@ -271,3 +271,4 @@ html:not(.dk) .gx-bar .gxst-q{display:none}   /* top bar keeps 5 buttons max (UI
 html.dk .gx-bar h1 .tt{display:none}
 body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
 html.sk .btn.small{border-image-width:14px 20px}   /* cream plate corners scale evenly (30/42 slice): no squeezed button art */
+html.ph-p:not(.dk) .gx-bar #hintstog{display:none}   /* short portrait phone (no dock): Hints toggle is a Menu row, so the one-line prompt is not clipped (UI-BAR 9) */

@@ -141,7 +141,7 @@ const RULE_STEPS = [
   { id: 'vote', when: () => G.phase === 'assign' && G.as.mode === 'vote', say: 'Crew vote: tap the diver who should take every job.', target: '#opp .seat, #me' },
   { id: 'handover', when: () => G.phase === 'assign' && G.as.mode === 'cmd', say: 'Captain keeps every job, or hands them all to a volunteer.', target: '#pool' },
   { id: 'volunteer', when: () => G.phase === 'assign' && (G.as.mode === 'vol' || G.as.mode === 'split'), say: 'Volunteers take every job. Say yes or no when asked.', target: '#pool' },
-  { id: 'predict', when: () => G.phase === 'predict', say: 'Predict exactly how many tricks this job\'s owner will win.', target: '#acts' },
+  // no 'predict' step: the number picker's own line says the rule ("Win exactly how many tricks?"); an OK-only card taught nothing (UI-BAR 11)
   { id: 'murky', when: () => G.phase === 'play' && G.comm === 'murky', say: 'Murky water: a signal shows the card, but no token.', target: '#hand' },
   { id: 'narc', when: () => G.phase === 'play' && G.comm === 'narc', say: 'Deep narcosis: shared tokens. Anyone may grab one between tricks.', target: '#hand' },
   { id: 'clock', when: () => G.phase === 'play' && !!G.clock, say: 'The clock is running. Finish every job before time runs out.', target: '#clk' },
