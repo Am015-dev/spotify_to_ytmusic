@@ -230,7 +230,7 @@ async function driveResolve(ev0, g0, tok) {
     }
   }
   UI.busy = false; banner(''); RACE.spdT = 0; rateRound();
-  if (G.over) { banner('Chequered flag!', null, 'round'); setMsg('Chequered flag!', 'good'); await wait(1100); banner(''); return showResult(); }
+  if (G.over) { banner('Chequered flag!', null, 'round'); setMsg('Chequered flag!', 'good'); await wait(1100); if (gone()) return; banner(''); return showResult(); }
   if (window.__noPlan) return;
   UI.sel = []; UI.touchedGear = 0; RACE.ph = 'shift'; if (UI.mode === 'tutorial') tutStageRound(G.round); var nx = needPlans(G)[0]; setMsg('Round ' + G.round); if (nx != null) planFor(nx); else startRound();
 }
