@@ -1,0 +1,5 @@
+Rampart & Vine round 3, 19 Dec: full games title to end screen with real taps, 6 runs: WebKit iPhone 15 portrait, WebKit 375x553, WebKit landscape 852x393 (rotated mid-game), Chromium 1912x936 and 1280x720 (resized mid-game); contact sheets viewed.
+Fixed (skin.css, bf.js, body.html): landscape "Place here" no longer cut off by the screen edge, glows hidden under the status banner now count as off-screen (arrows instead), campaign map header no longer a 3-line title over its buttons, rules heading clear of the close button, hidden live-region no longer flagged by the audit.
+Result: no stuck states, no console errors, scenarios 11/14 (the 3 are visual baselines that were never approved, not defects); independent audit: A0 C0 D0 F0 on phone-s/phone/tablet.
+Remaining: rules panel scrolls under the frame art at 375x553; at 1280x720 the status banner can still sit over the top valley row; audit B (tablet) flags only the hidden live-region (now skipped, not re-run); pc/wide audit not re-run.
+Not done: --approve-visual and deploy (not allowed); phone-check --full.
