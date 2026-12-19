@@ -485,8 +485,11 @@ function doDie(G, s, mv) {
   afterAction(G);
 }
 function polText(G, n) { var p = G.pol[n]; return p.s === 0 ? 'at war' : p.s + ' from war' + (p.a ? '' : ', asleep'); }
+// a decision only takes the answers that belong to it; a stale answer (a staged march landing after the step moved on) is ignored, not thrown
+var PEND_OF = { mv: ['amove'], mvdone: ['amove'], rec: ['recruit'], recdone: ['recruit'], cm: ['charmove', 'nzmove'], cmdone: ['charmove', 'nzmove'], nz: ['nzmove'], nzdone: ['nzmove'], atk: ['attack'], sep: ['sep'], discard: ['discard'] };
 function performPend(G, mv) {
   var p = G.pend, s = p.side, d = p.d;
+  if (PEND_OF[mv.t] && PEND_OF[mv.t].indexOf(p.h) < 0) return G;
   switch (mv.t) {
     case 'discard': G.hand[s].splice(G.hand[s].indexOf(mv.c), 1); G.disc.push(mv.c); log(G, s, 'A card is discarded', 'discard'); if (G.hand[s].length <= 6) { G.pend = d.back || null; if (!G.pend && G.phase === 'company') { handLimit(G, 'G'); return G; } if (G.pend && G.pend.h === 'effect') runEffects(G); if (!G.pend && G.phase === 'act') afterAction(G); } return G;
     case 'taint': finishDamage(G); break;

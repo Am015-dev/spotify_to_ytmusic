@@ -152,5 +152,9 @@ G = fresh(); G.drawn = G.pool.filter(t => t.v === 'eye'); G.pool = G.pool.filter
 // hints: the highlighted next action is AI.move on a copy of G; it must be one of validMoves and leave the real state untouched
 { let H = fresh(77), bad = 0, n = 0, same = 0; W.AI.s = 9; for (let i = 0; i < 600 && !H.win; i++) { if (i % 7 === 0) { const before = JSON.stringify(H), hm = W.AI.move(JSON.parse(before), 'normal'), vm = W.validMoves(H).map(m => JSON.stringify(m)); n++; if (vm.indexOf(JSON.stringify(hm)) < 0) bad++; if (JSON.stringify(H) === before) same++; } W.performMove(H, W.AI.move(H, 'normal')); }
   eq(bad, 0, 'hint move is always a legal move (' + n + ' states)'); eq(same, n, 'hint leaves the game state untouched'); }
+// a stale army move (a staged march landing after the step moved on) is ignored by a different pending decision, never thrown
+{ const H = W.newGame({ seed: 5 }); H.pend = { h: 'recruit', side: 'D', d: { got: [] } }; const b = JSON.stringify([H.A, H.pend]); let thrown = false;
+  try { W.performMove(H, { t: 'mv', from: 'citadel', to: 'nettlemoor', u: { au: [1, 0, 0] } }); } catch (e) { thrown = true; }
+  ok(!thrown, 'stale army move does not throw in a recruit decision'); ok(JSON.stringify([H.A, H.pend]) === b, 'stale army move leaves the game unchanged'); }
 console.log(`rules-test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

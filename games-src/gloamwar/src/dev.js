@@ -18,7 +18,7 @@
     if (name === 'newGame') { startGame({ side: args.side, level: args.level }); return { ok: true }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     if (name === 'legal') return validMoves(G).map(function (m, i) { return { i: i, move: m }; });
-    if (name === 'move') { var L = validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); apply(m); return { applied: m }; }
+    if (name === 'move') { var L = validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var di = window.DIR && DIR.inAct; if (window.DIR) DIR.inAct = true; try { apply(m); } finally { if (window.DIR) DIR.inAct = di; } return { applied: m }; }   // dev bots skip the director's staged animation
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();
