@@ -1,0 +1,44 @@
+# Coordinator protocol (written 19 Dec 2026 after 4 hours of mistakes; read before anything else)
+
+## Never ask the owner
+- Decide, act, report results in a few lines. No questions, no option lists, no "your go-ahead". He is angry about being asked.
+- The ONE thing only he can do is allow a command that auto mode blocks (the deploy). State it once, in one line, in the handoff; never end a report with it.
+
+## Start of session (10 minutes, no more)
+1. Read CLAUDE.md, this file, games-src/HANDOFF.md (newest section first), games-src/WORKER-COMMON.md.
+2. `git pull`, `git log --since="1 hour ago"`, tail of games-src/REVIEWS/SCORES.csv.
+3. `list_sessions(children:true)` only to see names; use `get_session(id)` for the real state (the list view lags and made me kill live workers).
+4. Schedule the autonomous cycle: `send_later` every 5-8 min with a self-contained prompt (what to check, what to spawn, never ask the owner).
+
+## Workers
+- Up to 10 at once, one deliverable each (~25 min), brief = objective, files/dirs, how to verify, output file, rules. Model: Haiku mechanical, Sonnet well-specified code and fixes, Opus only for open design, cross-system/shell work and independent reviews. After a failed attempt, one tier up.
+- Every brief says: one simple command per Bash call, no heredocs, no && ; | chains, Grep/Read/Glob for search, Write/Edit for files, commit and push after each fix (explicit `git add`, fetch, merge, push), NO AI attribution, never deploy, never --approve-visual, print DONE.
+- Liveness: first `get_session` 2 minutes after spawn: a task_summary means alive (30-60 s start-up is normal, do not kill). No summary and no connection after 3 minutes = respawn once. Blocked on a permission prompt or finished = `archive_session` at once. Never leave idle sessions.
+- Batch by defect TYPE, not by game (one worker for all PC text-size flags, one for contrast, etc.).
+
+## Measure first, look last (tokens)
+- Numbers before pictures: contact-sheet flags files (text size, contrast, clipped, offscreen, plus layout: overlap, smallboard, covered, cut), scenario results, DOM measurements via page.evaluate or the game-dev MCP (getState, evalJS, act, getLogs; node games-src/scripts/gx-mcp.js).
+- Read a sheet or screenshot only once per mode at the end, to judge looks and art; max 3 images per game per task. Never paste flag files or logs longer than ~30 lines: grep or count.
+- Never change a checker to make a game pass unless the check is provably wrong (hidden element, SVG defs); say so in the commit.
+
+## Review gate and "done"
+- Done = independent Opus reviewer, one per game, scores every column of REVIEWS/SCORES.csv >= 7, plus clean sheets and green scenarios. A worker's report is never "done".
+- Reviewers play the game, change no code, append a row to SCORES.csv and write REVIEWS/<game>-review.md with the top 5 defects and where.
+- Layout 4-5 on small phones was the defect in EVERY review on 19 Dec: fix shared causes once in games-src/shell as opt-in features (see shell/LAYOUT-API.md), prove on one game, then roll out by cluster.
+
+## Deploy
+- `cd games-src && bash scripts/baselines.sh pull && python3 scripts/build-all.py --deploy <slugs>` (own gates; never VIS_SLUGS=","). Then `git checkout -- games/mainhattan-overdrive/offline.json games/status.json`, add-update.py entries, explicit git add, fetch+merge+push, verify the live md5 after the Pages run (~10 min). At most every 30 min, one build-all call.
+- Auto mode blocks the deploy command for the coordinator. Do not work around it (no scripts, no manual copies into games/). Write it once in HANDOFF.md ("deploy needs the owner's Allow click or him running the command") and keep working.
+
+## Context and handoff
+- Stay under 100k tokens of context; at ~80k write the newest section of games-src/HANDOFF.md (state, running worker ids, scores, blockers, next steps) and push. Do not read built html, x.js, or whole review files: grep for what you need.
+- Keep the autonomous cycle scheduled; before the session ends make sure a send_later exists for the next check.
+
+## Advisor additions (read-only Opus advisor, 19 Dec)
+- Order per game: measurements -> ONE batched fix worker -> one Sonnet review (cheap first pass) -> one Opus review (final, fun/art only). No per-flag fix workers before the measurement pass.
+- A task that fails twice: do it yourself or drop it; never spawn a third time. A worker with get_session showing no task_summary and context 0 at +2-3 min is dead: respawn once.
+- Fill briefs from templates, not by hand: keep one brief per defect type in games-src/briefs/<type>.md (layout, text-size, contrast, balance, review) and pass the game list; create a file the first time you write that brief a second time.
+- If one defect shows up in 2+ games, fix it once in games-src/shell (opt-in) and re-measure all games.
+- Status to the owner: max 3 lines (shipped, running, next). A blocked deploy: one line at the top, "Deploy ready: <cmd>", once; then keep working.
+- HANDOFF.md: newest section first, <= 30 lines of facts: running session ids and tasks, pushed shas, open tasks in priority order, deploy state, known-bad checks. Update after every deploy.
+- A standing Bash allow rule for the deploy command in .claude/settings.json is a change only the owner can make; mention it once in HANDOFF, nothing more.
