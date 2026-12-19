@@ -637,4 +637,7 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
   #strip .srow{min-height:0}
   #strip .spg{margin-top:19px}
   #tray #line{min-height:20px;padding:2px 6px}
+  html.mfls #strip{min-height:150px}
 }
+/* fix2 D3: during a lesson the card strip is hidden (its band holds the lesson card, see lessons.js) */
+@media (max-width:699px){html.mfls #strip>*{visibility:hidden}html.mfls #strip{min-height:150px}}
