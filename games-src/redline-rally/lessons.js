@@ -115,7 +115,7 @@
     window.RRL = L;   // ui.js commit() counts moves into RRL.n and race.js goalCard() skips itself while a lesson runs
     var hb = document.getElementById('howB'); if (hb && !document.getElementById('lessonsB')) { var lb = document.createElement('button'); lb.className = 'ghostb'; lb.id = 'lessonsB'; lb.textContent = 'Lessons'; lb.onclick = function () { GXST.picker(); }; hb.parentNode.insertBefore(lb, hb.nextSibling); }   // title screen entry
     document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lessons-open]'); if (b) { try { GX.close(); } catch (x) { } GXST.picker(); } });
-    GXST.init({ game: 'redline-rally', scenarios: lessons, qParent: '.gx-bar',
+    GXST.init({ game: 'redline-rally', dock: (window.innerHeight >= 700 ? 'top' : undefined), scenarios: lessons, qParent: '.gx-bar',
       keepClear: ['.gx-bar', '#panel', '#hand', '#acts', '#gears', '#goB', '#bq', '.slipq'], settled: settled });
     window.RRLessons = { open: function () { GXST.picker(); } };
   };
