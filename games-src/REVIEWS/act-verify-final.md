@@ -1,0 +1,4 @@
+# GXDEV_ACT verify (built html in Chromium, ?dev=1, real GXDEV_ACT sequences, G compared before/after)
+- crown-city-smash: fixed (works) - AI seats go first, so legal is empty until the human's turn; then move applies and G and summary change. Die toggles/rerolls did not show in the summary, so rolls, dice and market were added to it.
+- shipwreck-isle: fixed - move places the pawn (G changed every time) but the summary missed it; added `placed` (pawn ids). suggest and press also work (Continue pressed).
+- sands-of-qamar: fixed - AI never played because the "Goal" intro modal (UI.modal='goal') stopped the AI scheduler, so every move said "AI to move (wait)". newGame and any later action now dismiss it. After that bid, start, step and tribe moves all apply and the AI replies (human move accepted again after a short wait). Summary also gets side, step and modal.
