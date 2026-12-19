@@ -1,7 +1,7 @@
 # Game Night Shelf: read this first (keep this file under 3 KB)
 
 Browser board games, live from `games/` at https://am015-dev.github.io/spotify_to_ytmusic/. Branch `alex/brave-carson-rbpmlk`,
-never main. Next steps: `games-src/HANDOFF.md`. How-to: `games-src/PLAYBOOK.md`. UI standard: `games-src/UI-BAR.md`.
+never main. COORDINATOR: read `games-src/COORDINATOR-PROTOCOL.md` first. Next steps: `games-src/HANDOFF.md`. How-to: `games-src/PLAYBOOK.md`. UI standard: `games-src/UI-BAR.md`.
 
 ## Hard rules
 - Never write an original game's, publisher's or designer's name in the repo or on the site. No model names, no Co-Authored-By,
