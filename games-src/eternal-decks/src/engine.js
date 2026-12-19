@@ -84,7 +84,8 @@
       G.purple = []; for (var cn = 1; cn <= 9; cn++) G.purple.push({ id: 'ps' + cn, k: 'n', n: cn, c: ['purple'] });
     }
     if (o.stage === 'D') { G.stage = 'D'; G.hpMax = G.hp = o.hp || HP_D[np] || 14; }   // D1: the Gatekeeper's HP
-    for (var i = 0; i < 3; i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8
+    for (var i = 0; i < (o.prisms != null ? o.prisms : 3); i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8 (journey chapters may set fewer)
+    if (o.favors != null) G.favors = o.favors;                                          // R9 (journey chapters may start with fewer)
     G.recipes = np === 3 ? ['any1', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30
     for (var s = 0; s < np; s++) {
       var deck = shuffle(G, starter(SEATC[s], 's'));                                    // R2
@@ -237,7 +238,7 @@
       case 'lantern': case 'bones': m({}); break;
       case 'brew': gemTargets(G).forEach(function (w) { G.recipes.forEach(function (rec) { if (!G.used[rec] && rec !== 'r159') m({ rec: rec, to: w }); }); }); break;
       case 'mirror': if (G.discard.some(function (c) { return c.k === 'p'; })) m({}); break;
-      case 'maze': G.rows.forEach(function (row, r) { if (!row.closed) row.cards.forEach(function (x, i) { m({ row: r, idx: i }); }); }); break;
+      case 'maze': if (cursed(G, { k: 'p' })) break; G.rows.forEach(function (row, r) { if (!row.closed) row.cards.forEach(function (x, i) { m({ row: r, idx: i }); }); }); break;
       case 'coil': if (G.river.length) { m({ take: G.river.slice(-2).map(function (c) { return c.id; }) }); if (G.river.length > 1) m({ take: [G.river[G.river.length - 1].id] }); } break;
     }
     return out;
@@ -320,7 +321,7 @@
       var aBonus = G.stage === 'B' && !ETERNALS[c.of || ''].b && c.k === 'ab';            // B9: Stage A power cards give a Star Bonus in Stage B
       if (c.ab === 'crown' && G.stage === 'B') G.discard.push(c);
       else if (c.ab === 'crown') { G.crown.push(c); if (G.crown.length >= 3) star(G, 'crown3'); }   // R35, R47
-      else if (c.ab === 'maze') { var rw = G.rows[x.row], old = rw.cards[x.idx]; rw.cards[x.idx] = { card: c, flip: false, by: G.cur }; S.hand.push(old.card); }   // R40
+      else if (c.ab === 'maze') { var rw = G.rows[x.row], old = rw.cards[x.idx]; rw.cards[x.idx] = { card: c, flip: false, by: G.cur }; S.hand.push(old.card); }   // R40 (R21: an active no-Prism curse blocks the swap, abilityMoves)
       else {
         G.discard.push(c);                                                                  // R34
         if (c.ab === 'lantern') G.reveal = G.turn;                                          // R36

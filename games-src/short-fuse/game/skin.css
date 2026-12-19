@@ -257,7 +257,7 @@ details.more[open]>summary span{display:inline-block;transform:rotate(180deg)}
  .mw{min-width:22px}
 }
 @media (min-width:1024px){#midc span{font-size:16px!important}}
-@media (min-width:1024px){html body .gxh-card figcaption,html body .gxh-card .gxh-nav button,html body .gxh-bub .gxh-tx,html body .gxc-scene .gxc-sc-title,html body .gxc-scene .gxc-btn{font-size:16px}}
+@media (min-width:1024px){html body .gxh-card figcaption,html body .gxh-card .gxh-nav button,html body .gxh-bub .gxh-tx,html:root body .gxc-scene .gxc-sc-title,html:root body .gxc-scene .gxc-btn{font-size:16px}}
 @media (min-width:1024px){html body .gxh-card .gxh-pics figcaption{font-size:17px}}
 /* owner: result sheet text was dark on dark blue. Everything except buttons is cream. */
 .gxc-res-on .gxc-res,.gxc-res-on .gxc-res *:not(.gxc-btn):not(.gxc-btn *):not(.gxc-st){color:#f6efdc!important;text-shadow:0 1px 2px rgba(0,0,0,.7)}
@@ -294,3 +294,17 @@ html #start .jobcur span{font-weight:800;color:#2a1a08}
 @media (max-width:1023px){#start .st-pair .btn.wide small{font-size:14px}}
 #start .st-main>.more:not([open]){align-self:center;background:rgba(22,14,6,.84);border:2px solid rgba(247,236,208,.5);border-radius:999px;padding:0 18px}
 #start .st-main>.more:not([open])>summary{color:#f7ecd0;min-height:44px}
+/* review 6.3 fixes: title top bar tappable, result buttons readable, PC text >=16px, locked chapter names legible */
+#start{top:var(--gx-bar-h)}
+.gxc-res-on .gxc-res .gxc-btn:not(.go){color:#fff4d8;background:rgba(246,239,220,.16);border-color:rgba(246,239,220,.7);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.gxc-node.locked .gxc-lab{opacity:1;color:#d8ccb0}
+@media (min-width:1024px){
+ html:root body .gxc-act small,html:root body .gxc-res-k,html:root body .gxc-res h2+*,html:root body .gxc-slist,html:root body .gxc-slist li,html:root body .gxc-quote b,html:root body .gxc-quote p,html:root body .gxc-unl>b,html:root body .gxc-unl-i,html:root body .gxc-tag,html:root body .gxc-small,html:root body .gxc-lab,html:root body .gxc-res .gxc-btn{font-size:16px!important}
+ .gxc-res h2{font-size:32px}
+ .gxc-res-on .gxc-screen{max-width:min(720px,80vw)}
+ .gxc-map-on .gxc-screen{max-width:min(960px,80vw)}
+}
+@media (min-width:1500px){.gxc-path{max-width:min(980px,60vw)}.gxc-res-on .gxc-screen{max-width:760px}}
+#start .st-head>svg{display:none}   /* compact title strip under the top bar: saves ~30px so the title still fits */
+#start .st-head{padding:2px 16px;border-bottom-width:3px}
+#start .st-head h1{font-size:1.5rem}

@@ -106,6 +106,8 @@ function lineD(p){return 'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(
 function tileSVG(t,opt){opt=opt||{};const g=buildGeo(t),d=TT[t];let s='';
   s+=`<rect width="100" height="100" fill="${TX('field',PAL.field)}"/>`;
   if(!TEXSET.field)s+=`<path d="M0 22H100M0 46H100M0 70H100M0 94H100" stroke="${PAL.field2}" stroke-width="6" opacity=".45"/>`;
+  {let h=[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);for(let i=0;i<3;i++){h=(h*1664525+1013904223)>>>0;const x=9+h%82,y=9+(h>>>8)%82,r=3+(h>>>16)%3;   // a few trees on the grass (drawn first: roads, rivers and towns paint over them), so the field tiles are not one flat texture
+    s+=`<ellipse cx="${x+1.5}" cy="${y+r*.9}" rx="${r+1}" ry="${r*.5}" fill="#1c2a0e" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3f6b22"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#5c8f33"/>`}}
   for(const V of g.rivers)s+=`<path d="${lineD(V)}" stroke="${PAL.riverEdge}" stroke-width="19" fill="none" stroke-linecap="butt"/><path d="${lineD(V)}" stroke="${TX('river',PAL.river)}" stroke-width="14" fill="none"/>`;
   for(const p of g.ponds)s+=`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${TX('lake',PAL.river)}" stroke="${PAL.riverEdge}" stroke-width="2.5"/>`;
   for(const T of g.towns){s+=`<path d="${polyD(T.poly)}" fill="${d.C[T.seg].cat?TX('town-basilica','#ead7b5'):TX('town',PAL.town)}"/>`;for(const w of T.walls)s+=`<path d="${lineD(w)}" stroke="${TX('wall',PAL.townEdge)}" stroke-width="${TEXSET.wall?5:3.2}" fill="none"/>`}

@@ -22,8 +22,14 @@ var WHL = (function () {
     return all[0] || null;
   }
   var vis = function (e) { return e && e.offsetParent !== null; };
-  function choice(re) { return [].filter.call(document.querySelectorAll('.wh-choice, [data-alt]'), function (b) { return vis(b) && re.test(b.textContent); })[0] || null; }
-  function litDisp() { return [].filter.call(document.querySelectorAll('[data-disp].wh-ok'), vis)[0] || null; }
+  // a pointer target must be really on screen: laid out, not display:none (the old dashboard is hidden under the table view)
+  function shown(e) { if (!e || !e.getBoundingClientRect) return false; var q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2 && (e instanceof SVGElement || e.offsetParent !== null || getComputedStyle(e).position === 'fixed'); }
+  function first(sel) { return [].filter.call(document.querySelectorAll(sel), shown)[0] || null; }
+  function big(sel) { var b = null, ba = 0; [].forEach.call(document.querySelectorAll(sel), function (e) { if (!shown(e)) return; var q = e.getBoundingClientRect(); if (q.width * q.height > ba) { ba = q.width * q.height; b = e; } }); return b; }
+  function choices(re) { return [].filter.call(document.querySelectorAll('.wh-choice, [data-alt], .wht-tok.wht-lit'), function (b) { return shown(b) && re.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')); }); }
+  function choice(re) { return choices(re)[0] || null; }
+  function litDisp() { return first('[data-disp].wh-ok, [data-disp].wht-lit'); }
+  function tableHint() { try { var e = window.WHT && WHT.on && WHT.on() && WHT.hint && WHT.hint(); return shown(e) ? e : null; } catch (x) { return null; } }
   function strip(G, id) { [G.deck, G.disc].forEach(function (a) { var k; while ((k = a.indexOf(id)) >= 0) a.splice(k, 1); }); G.disp = G.disp.map(function (c) { return c === id ? null : c; }); }
   function ameZoo(G) { WH.DATA.animals.filter(function (a) { return a.cont.indexOf('ame') >= 0; }).slice(0, 3).forEach(function (a) { strip(G, a.id); G.pl[0].zoo.push(a.id); G.pl[0].appeal += a.ap; }); }
   var startHand = 0, startSp = 0, startBrk = 0, startCons = 0, startRep = 0;
@@ -34,17 +40,17 @@ var WHL = (function () {
       setup: function () { var G = base(22); var p = G.pl[0]; p.bld[1].occ = false; G.pl[0].bld.splice(1, 1); setSlot(G, 0, 'build', 3); setSlot(G, 0, 'animals', 2); p.money = 14; give(G, 'a450'); return G; },
       stars: [{ text: 'Enclosure built', want: 'Build an enclosure', how: 'Build any enclosure' }, { text: 'Animal moved in', want: 'Welcome an animal', how: 'Place the wombat' }, { text: 'Under 90 seconds', want: 'Finish in 90 seconds', how: 'Follow the glow without stopping' }],
       got: function (G) { var p = G.pl[0]; return [p.bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }), p.zoo.length > startZoo, Date.now() - t0 <= 90000]; },
-      done: function (G) { return G.pl[0].zoo.length > startZoo; },
-      steps: [
-        { t: '[data-act="build"]', say: 'Tap Build: slot 3 means strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength. A used card goes back to slot 1.' },
-        { t: '[data-bld="enc2"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'The wombat needs 2 spaces and 9 money. Pick a pen.'; },
-          ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a fence at least their size.' },
-        { t: function () { return legalHex(); }, say: 'Tap a glowing hex beside your zoo.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
-        { t: '#wh-go', auto: true, say: 'The fence is going up now.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Your fence stands. Your turn ends and the rival plays.' },
-        { t: '[data-act="animals"]', say: 'Now the fun part: Animals!', ok: function (G) { return ui().act === 'animals' || top(G).k === 'animals' || G.pl[0].zoo.length > startZoo; }, learn: 'Animals brings residents in.' },
-        { t: '[data-hand="a450"]', say: 'Pick the wombat: size 2, costs 9.', ok: function (G) { return !!ui().card || G.pl[0].zoo.length > startZoo; }, learn: 'Pay the cost, fit the size.' },
-        { t: function () { return legalHex(); }, say: 'Tap your new fence.', ok: function (G) { return !!ui().mv || G.pl[0].zoo.length > startZoo; }, learn: 'One animal fills one enclosure.' },
-        { t: '#wh-go', auto: true, say: 'Welcome it in: +4 appeal!', ok: function (G) { return G.pl[0].zoo.length > startZoo; }, learn: 'Appeal brings visitors and money.' }
+      done: function (G) { return G.pl[0].zoo.length > startZoo && si >= cur.steps.length; },
+      steps: [   // the turn loop (play one card, strength = slot, it drops to slot 1) and the score (appeal + conservation) in 8 steps
+        { t: '[data-act="build"]', say: 'Each turn you play one action card; slot 3 means strength 3, so tap Build.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength.' },
+        { t: '[data-bld="enc2"]', alt: function () { return [first('[data-bld="enc1"]'), first('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs the size 2 pen.' : 'The wombat needs 2 spaces, so tap the size 2 pen.'; },
+          ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a pen at least their size.' },
+        { t: function () { return legalHex(); }, say: 'Tap a lit space touching your zoo to build the pen there.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
+        { t: '[data-act="build"]', read: true, say: 'Build dropped to slot 1 and the cards you skipped moved up: they are stronger now.', learn: 'Played cards reset to slot 1.' },
+        { t: '[data-act="animals"]', say: 'Animals moved up a slot: tap it to bring an animal in.', ok: function (G) { return ui().act === 'animals' || top(G).k === 'animals' || G.pl[0].zoo.length > startZoo; }, learn: 'Animals brings residents in.' },
+        { t: '[data-hand="a450"]', say: 'Tap the wombat card (size 2, costs 9 money).', ok: function (G) { return !!ui().card || G.pl[0].zoo.length > startZoo; }, learn: 'Pay the cost, fit the size.' },
+        { t: function () { return legalHex(); }, say: 'Tap your new pen to move the wombat in.', ok: function (G) { return G.pl[0].zoo.length > startZoo; }, learn: 'One animal fills one pen.' },
+        { t: function () { return big('.wht-st-appeal') || first('#barstat'); }, read: true, say: 'Animals raise appeal (this track) and projects raise conservation: when the two markers meet the game ends, and the most points win.', learn: 'Appeal + conservation = your score.' }
       ] },
     { id: 'l2', title: 'Bonus Hunter', short: 'Cover a bonus badge', goal: 'Cover a bonus badge with a big enclosure!', voice: 'See the round badges? Build on one and it pays you once.', finale: 'Bonus grabbed!',
       reward: { stem: 'ui-big-enclosure', name: 'Big enclosures', line: 'Room for big animals' },
@@ -54,8 +60,8 @@ var WHL = (function () {
       done: function (G) { return G.pl[0].bld.slice(startBld).some(function (x) { return /^enc/.test(x.type); }); },
       steps: [
         { t: '[data-act="build"]', say: 'Tap Build: slot 3 gives strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build'; }, learn: 'Strength 3 builds up to size 3.' },
-        { t: '[data-bld="enc3"]', alt: function () { return [$('[data-bld="enc2"]')]; }, say: 'Pick a pen: size 3 costs 6, size 2 costs 4.', ok: function (G) { return /^enc[2-5]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Each space costs 2 money.' },
-        { t: function () { return legalHex(bonusCell); }, alt: function () { return [].filter.call(document.querySelectorAll('#wh-map .wh-hex.wh-legal'), function (e) { return bonusCell(e); }); }, say: 'Two badges pay different things. Pick the one you want!', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'Badges pay out once.' },
+        { t: '[data-bld="enc3"]', alt: function () { return [first('[data-bld="enc2"]')]; }, say: 'Pick a pen: size 3 costs 6, size 2 costs 4.', ok: function (G) { return /^enc[2-5]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Each space costs 2 money.' },
+        { t: function () { return legalHex(bonusCell); }, alt: function () { return [].filter.call(document.querySelectorAll('#wh-map .wh-hex.wh-legal'), function (e) { return shown(e) && bonusCell(e); }); }, say: 'The two round badges pay different bonuses, so build over the one you want.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'Badges pay out once.' },
         { t: '#wh-go', auto: true, say: 'The green line shows what you get.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Previews show the gain first.' }
       ] },
     { id: 'l3', title: 'Opening Week', short: '2 animals in 8 turns', goal: 'Get 2 animals in within 8 turns!', voice: 'Opening week! Build big enough, then fill it.', finale: 'Opening week: a hit!', count: 2,
@@ -76,7 +82,7 @@ var WHL = (function () {
       fail: function (G) { return G.pl[0].hand.length > startHand && !G.pl[0].hand.some(function (c) { return lesDisp && lesDisp.indexOf(c) >= 0; }) && (top(G).seat !== 0 || top(G).k === 'turn'); }, failHint: 'Drawing blind gives a random card. Snap one from the display instead.',
       steps: [
         { t: '[data-act="cards"]', say: 'Cards in slot 5 can take a display card.', ok: function (G) { return ui().act === 'cards' || top(G).k === 'cards'; }, learn: 'Strength 5 Cards snaps from the display.' },
-        { t: function () { return litDisp(); }, alt: function () { return [].filter.call(document.querySelectorAll('[data-disp].wh-ok'), vis); }, say: 'Pick one of the three cards on offer.', ok: function (G) { return (ui().mv && ui().mv.t === 'snap') || G.pl[0].hand.length > startHand; }, learn: 'You chose instead of drawing blind.' },
+        { t: function () { return litDisp(); }, alt: function () { return [].filter.call(document.querySelectorAll('[data-disp].wh-ok, [data-disp].wht-lit'), shown); }, say: 'Pick one of the three cards on offer.', ok: function (G) { return (ui().mv && ui().mv.t === 'snap') || G.pl[0].hand.length > startHand; }, learn: 'You chose instead of drawing blind.' },
         { t: '#wh-go', auto: true, say: 'The card goes into your hand.', ok: function (G) { return G.pl[0].hand.length > startHand; }, learn: 'Reputation decides how far you can reach.' }
       ] },
     { id: 'l5', title: 'Friends Abroad', short: 'Sign a partner zoo', goal: 'Sign your first partner zoo!', voice: 'A friend overseas makes their animals cheaper for us.', finale: 'Partner zoo signed!',
@@ -87,7 +93,7 @@ var WHL = (function () {
       done: function (G) { return G.pl[0].partners.length > 0; },
       steps: [
         { t: '[data-act="assoc"]', say: 'Association sends a helper: strength 5 affords any task.', ok: function (G) { return ui().act === 'assoc' || top(G).k === 'assoc'; }, learn: 'Strength pays for the task.' },
-        { t: function () { return choice(/partner zoo/i); }, alt: function () { return [].filter.call(document.querySelectorAll('.wh-choice'), function (b) { return vis(b) && /partner zoo/i.test(b.textContent); }); }, say: 'Pick a partner zoo: it makes matching animals cheaper.', ok: function (G) { return G.pl[0].partners.length > 0; }, learn: 'Partner zoos make matching animals cheaper.' }
+        { t: function () { return choice(/partner zoo/i); }, alt: function () { return choices(/partner zoo/i); }, say: 'Pick a partner zoo: it makes matching animals cheaper.', ok: function (G) { return G.pl[0].partners.length > 0; }, learn: 'Partner zoos make matching animals cheaper.' }
       ] },
     { id: 'l6', title: 'Patrons', goal: 'Play a sponsor',
       setup: function () { var G = base(26); setSlot(G, 0, 'sponsors', 4); G.pl[0].money = 20; give(G, 's223'); give(G, 's205'); return G; },
@@ -124,9 +130,7 @@ var WHL = (function () {
       got: function (G) { var p = G.pl[0]; return [Object.keys(p.up || {}).length > 0, p.x < 1, p.rep >= 6]; },
       done: function (G) { return Object.keys(G.pl[0].up || {}).length > 0; },
       steps: [
-        { t: '[data-act="assoc"]', say: 'Association is strength 1; reputation needs strength 2.', ok: function (G) { return ui().act === 'assoc' || top(G).k === 'assoc'; }, learn: 'Low slots are weak.' },
-        { t: '.wh-xb[aria-label="One X-token more"]', say: 'Spend an X-token: +1 strength for this action.', ok: function (G) { return (ui().x || 0) >= 1 || top(G).k !== 'turn'; }, learn: 'Each X-token adds 1 strength (hold up to 5).' },
-        { t: '#wh-go', say: 'Strength 2 now. Use Association.', ok: function (G) { return top(G).k !== 'turn'; }, learn: 'X-tokens make a weak slot useful.' },
+        { t: '[data-act="assoc"]', say: 'Association sits in slot 1, but reputation needs strength 2: tapping it spends your X-token for +1.', ok: function (G) { return top(G).k !== 'turn'; }, learn: 'Each X-token adds 1 strength (hold up to 5).' },
         { t: function () { return choice(/reputation/i); }, say: 'Reputation 4 to 6 passes the upgrade space at 5.', ok: function (G) { return G.pl[0].rep > startRep; }, learn: 'Reputation spaces give bonuses.' },
         { t: function () { return choice(/Animals/); }, say: 'Upgrade Animals: its stronger side places more animals.', ok: function (G) { return Object.keys(G.pl[0].up || {}).length > 0; }, learn: 'Upgrades make an action card stronger for the rest of the game.' }
       ] },
@@ -203,20 +207,26 @@ var WHL = (function () {
   // ---------------------------------------------------------------- coach bubble next to its target
   function target() {
     var s = cur && cur.steps[si];
-    if (s) { var t = typeof s.t === 'function' ? s.t() : $(s.t); return { el: t, say: typeof s.say === 'function' ? s.say(WHP.game()) : s.say, alt: s.alt }; }
+    var lg = first('.gx-drawer.on .wht-liftgo');   // a tapped card is lifted: its play button is the one next touch
+    if (lg && cur && !(s && s.read)) return { el: lg, say: 'Tap ' + lg.textContent + ' to confirm it.' };
+    if (s) {
+      var t = typeof s.t === 'function' ? s.t() : first(s.t);
+      if (!shown(t) && !s.read) t = (s.t === '#wh-go' && first('.wht-tok.wht-prim')) || tableHint();   // the old dashboard target is hidden under the table: point at the table's one next touch
+      return { el: shown(t) ? t : null, say: typeof s.say === 'function' ? s.say(WHP.game()) : s.say, alt: s.alt, read: !!s.read };
+    }
     if (!cur) return null;
     var P = WHP.plan(), e = null;
     if (cur.id === 'l3') e = l3Pick(WHP.game(), P);
-    if (!e && P.primary && !$('#wh-go').disabled) e = $('#wh-go');
-    if (!e) e = $('#wh-map .wh-hex.wh-legal') || $('.wh-act.wh-ok') || $('.wh-card.wh-ok') || $('.wh-chip.wh-ok') || $('.wh-choice');
+    if (!e && P.primary && shown($('#wh-go')) && !$('#wh-go').disabled) e = $('#wh-go');
+    if (!e) e = tableHint() || first('#wh-map .wh-hex.wh-legal') || first('.wh-act.wh-ok') || first('.wh-card.wh-ok') || first('.wh-chip.wh-ok') || first('.wh-choice');
     var G = WHP.game(), say = P.prompt || '', alt = null;
     if (cur.id === 'l3') {
-      var left = Math.max(0, 8 - turns), stake = ' ' + left + (left === 1 ? ' turn' : ' turns') + ' left.';
-      if (top(G).k === 'pouch') say = 'Pouch: tuck a card under the wombat. It leaves your hand and pays +2 appeal.' + stake;
+      var left = Math.max(0, 8 - turns), stake = ' (' + left + (left === 1 ? ' turn' : ' turns') + ' left).';   // one sentence per bubble
+      if (top(G).k === 'pouch') say = 'Pouch: tuck a card from your hand under the wombat for +2 appeal' + stake;
       else if (top(G).k === 'turn' && !ui().act) {
-        alt = function () { return [].filter.call(document.querySelectorAll('.wh-act.wh-ok'), function (x) { return x !== e; }); };
-        say = (e && e.getAttribute('data-act') === 'animals' ? 'A fence is ready: Animals fills it. ' : 'Nothing to house yet: Build a fence. ') + 'Your call, any card works.' + stake;
-      } else say += stake;
+        alt = function () { return [].filter.call(document.querySelectorAll('.wh-act.wh-ok, [data-act].wht-lit'), function (x) { return x !== e && shown(x); }); };
+        say = (e && e.getAttribute('data-act') === 'animals' ? 'A pen is ready, so Animals can fill it' : 'Nothing to house yet, so Build a pen first') + stake;
+      } else say = say.replace(/[.!]\s*$/, '') + stake;
     }
     return { el: e, say: say, alt: alt };
   }
@@ -225,9 +235,9 @@ var WHL = (function () {
     var t = top(G), u = ui();
     if (t.k === 'turn' && !u.act) {
       var can = false; try { var g = WH.clone(G); WH.apply(g, { t: 'act', a: 'animals', x: 0 }); can = WH.legal(g).some(function (m) { return m.t === 'animal'; }); } catch (e) { }
-      return $('.wh-act.wh-ok[data-act="' + (can ? 'animals' : 'build') + '"]');
+      var k = can ? 'animals' : 'build'; return first('.wh-act.wh-ok[data-act="' + k + '"], [data-act="' + k + '"].wht-lit');
     }
-    if (t.k === 'build' && !u.bld && !u.mv) { var ch = ['enc5', 'enc4', 'enc3', 'enc2'].map(function (b) { return $('.wh-ok[data-bld="' + b + '"]'); }).filter(Boolean)[0]; if (ch) return ch; }
+    if (t.k === 'build' && !u.bld && !u.mv) { var ch = ['enc5', 'enc4', 'enc3', 'enc2'].map(function (b) { return first('.wh-ok[data-bld="' + b + '"], .wht-lit[data-bld="' + b + '"]'); }).filter(Boolean)[0]; if (ch) return ch; }
     return null;
   }
   function hide() { var c = $('#wh-coach'); if (c) c.hidden = true; document.body.classList.remove('wh-coached'); }
@@ -292,6 +302,7 @@ var WHL = (function () {
     var cheering = !!$('#wh-cheer.wh-cheer-on') && !window.WH_TURBO; if (cheering) { clearTimeout(place.t); place.t = setTimeout(place, 400); }
     c.innerHTML = '';
     var p = document.createElement('div'); p.className = 'wh-say'; p.textContent = tg.say; c.appendChild(p);
+    if (tg.read) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'wh-cnext'; nb.textContent = 'Next'; nb.onclick = next; c.appendChild(nb); }   // read-only step: Next is its one action
     c.hidden = cheering; document.body.classList.toggle('wh-coached', !cheering);
     var alts = (typeof tg.alt === 'function' ? tg.alt() : []).filter(Boolean);
     document.querySelectorAll('.wh-coach-t').forEach(function (e) { e.classList.remove('wh-coach-t'); });
@@ -301,7 +312,8 @@ var WHL = (function () {
       if (e === tg.el || e.contains(tg.el) || tg.el.contains(e) || alts.indexOf(e) >= 0) return;
       e.classList.remove('wh-ok', 'wh-legal'); e.removeAttribute('data-legal'); e.classList.add('wh-lmute');
     });
-    if (tg.el.closest && tg.el.closest('.wh-chips,#wh-hand,.wh-choices,#wh-alt')) try { tg.el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { }
+    var r0 = tg.el.getBoundingClientRect();
+    if (clipped(tg.el, r0)) try { tg.el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { }
     var r = tg.el.getBoundingClientRect(), W = innerWidth, H = innerHeight, bw = Math.min(250, W - 24); lastRect = r;
     c.style.width = bw + 'px';
     var bh = c.offsetHeight, x, y, side;
@@ -327,19 +339,27 @@ var WHL = (function () {
     if (cur.id === 'l1' && !restart && G.pl[0].zoo.length === startZoo && G.pl[0].bld.slice(startBld).some(function (x) { return x.type === 'enc3'; }) && G.pl[0].money < 9) {
       restart = true; WHP.toast('Size 3 left ' + G.pl[0].money + ' money, and the wombat costs 9. Try size 2!'); setTimeout(function () { play('l1', curO); }, window.WH_TURBO ? 50 : 1800); return;
     }
-    while (s && s.ok(G)) { learned = s.learn; si++; s = cur.steps[si]; adv = true; }
+    while (s && s.ok && s.ok(G)) { learned = s.learn; si++; s = cur.steps[si]; adv = true; }
     if (s && s.auto) { var s0 = s; setTimeout(function () { var g = $('#wh-go'); if (cur && cur.steps[si] === s0 && g && !g.disabled && vis(g)) g.click(); }, window.WH_TURBO || (window.GXS && GXS.on) ? 60 : 900); }
     if (cur.prog) { var pn = cur.prog(G); if (pn > progN) { progN = pn; learned = pn >= (cur.count || 1) ? 'Goal reached!' : pn + ' of ' + cur.count + ' animals in!'; adv = true; } }
     if (adv) cheer(learned, lastRect);
     if (cur.done(G)) { if (!doneT) doneT = setTimeout(function () { doneT = 0; finish(false); }, window.WH_TURBO || (window.GXS && GXS.on) ? 350 : 1500); return; }
     if (cur.fail && cur.fail(G)) { setTimeout(function () { finish(true); }, 350); return; }
   }
+  // cut by the window or by a scrolling box around it (a long tile column, the hand fan)
+  function clipped(e, r) {
+    if (r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return true;
+    for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) { var o = getComputedStyle(a); if (/auto|scroll|hidden/.test(o.overflowX + o.overflowY)) { var q = a.getBoundingClientRect(); if (r.top < q.top - 1 || r.bottom > q.bottom + 1 || r.left < q.left - 1 || r.right > q.right + 1) return true; } }
+    return false;
+  }
+  function next() { var s = cur && cur.steps[si]; if (!s || !s.read) return; learned = s.learn; si++; cheer(learned, lastRect); check(); setTimeout(place, 30); }
   function boot() {
     WHP.hooks.render.push(function () { if (!cur) { hide(); document.querySelectorAll('.wh-coach-t').forEach(function (e) { e.classList.remove('wh-coach-t'); }); return; } check(); setTimeout(place, 30); });
     WHP.hooks.act.push(function (G, mv, s) { if (cur && s === 0 && (mv.t === 'act' || mv.t === 'xtok')) turns++; });
     addEventListener('resize', function () { setTimeout(place, 160); });
+    document.addEventListener('click', function () { if (cur) { setTimeout(place, 80); setTimeout(place, 450); } }, true);   // again once a sliding sheet has settled   // a tap that opens no render (a lifted card's sheet) still moves the pointer
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   function quit() { clearTimeout(doneT); doneT = 0; cur = null; ended = true; WHP.onEnd = null; WHP.hold = null; hide(); banner(); }
-  return { say: function () { var t = cur && target(); return t && t.say || ''; }, quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
+  return { say: function () { var t = cur && target(); return t && t.say || ''; }, el: function () { var t = cur && !ended && target(); return t && t.el || null; }, next: next, quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
 })();

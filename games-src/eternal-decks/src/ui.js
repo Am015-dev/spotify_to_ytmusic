@@ -78,15 +78,16 @@
   }
   var tb, bd, L, scale = 1;
   function fit() {
-    var vw = innerWidth, vh = innerHeight, port = vh / vw > 1.15;
+    var de = D.documentElement, dk = de.classList.contains('gxst-dock-top') ? parseFloat(getComputedStyle(de).getPropertyValue('--gxst-dock-h')) || 0 : 0;   // a docked lesson band (shell GXST) takes the top
+    var vw = innerWidth, vh = innerHeight - dk, port = vh / vw > 1.15;
     var bw = port ? 400 : 1280, bh = port ? 860 : 720;
     scale = Math.min(vw / bw, vh / bh); var W = vw / scale, H = vh / scale;
     var ox = port ? (W - bw) / 2 : (W - bw) / 2, oy = port ? Math.max(0, (H - bh) / 2) : (H - bh) / 2;
     L = layout(port, bw, bh);
     tb.style.width = bw + 'px'; tb.style.height = bh + 'px';
-    tb.style.transform = 'translate(' + ox * scale + 'px,' + oy * scale + 'px) scale(' + scale + ')';
+    tb.style.transform = 'translate(' + ox * scale + 'px,' + (oy * scale + dk) + 'px) scale(' + scale + ')';
     tb.className = port ? 'port' : 'land';
-    tb.style.setProperty('--tz', port ? 1 : Math.max(1, 13.5 / (18 * scale)).toFixed(2));  // landscape phones: keep text >= 13px on screen
+    tb.style.setProperty('--tz', Math.max(1, (vw >= 1024 ? 16.2 : 14.2) / (18 * scale)).toFixed(2));  // text >= 14px on screen on phones, >= 16px on PC (UI-BAR 1)
     ['b-menu', 'b-rules', 'b-bulb'].forEach(function (id, i) { var e = D.getElementById(id); if (e) { e.style.left = L.btn[i][0] + 'px'; e.style.top = L.btn[i][1] + 'px'; } });
     bd.style.width = bw + 'px'; bd.style.height = bh + 'px';
   }
@@ -215,7 +216,7 @@
     G.rows.forEach(function (row, r) {
       var y = L.rows[r].y, pl = T.plaques[r];
       h.push('<div class="plaque ' + row.rule + (pl ? ' tgt' : '') + (row.closed ? ' closed' : '') + '" style="' + pos(L.plaq.x, y, L.plaq.w, L.ch) + '" data-plaque="' + r + '">' +
-        svg(row.rule === 'up' ? '<path d="M10 3l7 9h-4v5H7v-5H3z"/>' : row.rule === 'down' ? '<path d="M10 17l7-9h-4V3H7v5H3z"/>' : '<path d="M2 17L10 4l8 13zM8 17l2-4 2 4z"/>') +
+        svg(row.rule === 'up' ? '<path d="M10 3l7 9h-4v5H7v-5H3z"/>' : row.rule === 'down' ? '<path d="M10 17l7-9h-4V3H7v5H3z"/>' : '<path d="M2 17L10 4l8 13zM8 17l2-4 2 4z"/>') + '<span class="plbl">' + (row.rule === 'up' ? 'Up' : row.rule === 'down' ? 'Down' : 'Any') + '</span>' +
         (r === 2 ? starIcon(G.stars.lap4, 'mini') : '') + '</div>');
       var stones = []; G.seats.forEach(function (S, s) { S.discs.forEach(function (d) { if (d === r) stones.push(S.color); }); });
       stones.forEach(function (c, j) { h.push('<i class="stone placed" style="left:' + (L.plaq.x + 3 + j * 9) + 'px;top:' + (y + L.ch - 24) + 'px;--sc:' + COL[c] + '"></i>'); });
@@ -228,7 +229,7 @@
     });
     // River, bonus pile, discard
     var ry = L.river.y;
-    h.push('<div class="plaque river' + (T.riverStone ? ' tgt' : '') + '" style="' + pos(L.plaq.x, ry, L.plaq.w, L.ph) + '" data-plaque="3">' + svg('<path d="M1 7c3-3 6 3 9 0s6 3 9 0M1 12c3-3 6 3 9 0s6 3 9 0M1 17c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2"/>') + '</div>');
+    h.push('<div class="plaque river' + (T.riverStone ? ' tgt' : '') + '" style="' + pos(L.plaq.x, ry, L.plaq.w, L.ph) + '" data-plaque="3">' + svg('<path d="M1 7c3-3 6 3 9 0s6 3 9 0M1 12c3-3 6 3 9 0s6 3 9 0M1 17c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2"/>') + '<span class="plbl">River</span></div>');
     G.seats.forEach(function (S) { S.discs.forEach(function (d) { if (d === 3) h.push('<i class="stone placed" style="left:' + (L.plaq.x + L.plaq.w - 24) + 'px;top:' + (ry + L.ph - 24) + 'px;--sc:' + COL[S.color] + '"></i>'); }); });
     h.push('<div class="riverbed' + (T.river ? ' on' : '') + '" style="' + pos(L.cx - 4, ry - 4, 5 * L.rstep + 4, L.ph + 8) + '" data-river="1"></div>');
     for (k = 0; k < 5; k++) {
@@ -475,10 +476,12 @@
       '<div class="mrow"><span>Game (next new game)</span><span><button class="btn" data-stage="A" aria-pressed="' + (U.stage !== 'C') + '">Stars</button><button class="btn" data-stage="C" aria-pressed="' + (U.stage === 'C') + '">Riddles</button></span></div>' +
       '<div class="mrow"><span>Teammates</span><span><button class="btn" data-speed="1" aria-pressed="' + (U.speed === 1) + '">Normal</button><button class="btn" data-speed="2.5" aria-pressed="' + (U.speed > 1) + '">Fast</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
-      (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : ''));
+      (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : '') +
+      (window.EDJ ? '<div class="mrow"><span>Lessons, Journey</span><span><button class="btn" data-home="1">Title screen</button></span></div>' : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.stage) { U.stage = b.dataset.stage; lsSet('ed2-stage', U.stage); menuWin(); }
+      if (b.dataset.home) { closeWin(); EDJ.home(); return; }
       if (b.dataset.new) { closeWin(); newGame(+b.dataset.new); }
       if (b.dataset.speed) { U.speed = +b.dataset.speed; lsSet('ed2-speed', U.speed); closeWin(); }
       if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); closeWin(); }
@@ -501,6 +504,7 @@
       '<p><b>Lose</b> when a player has no card on their turn, or the Last Light goes out.</p></div>', 'tall');
   }
   function endWin() {
+    if (window.EDJ && EDJ.onEnd && EDJ.onEnd(U.G)) return;   // lessons and Journey chapters (journey.js)
     var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + (isC() && G.over === 'win' ? 'Four Keys turn. You solved the Riddles together.' : G.why) + '</p><p>' + (isC() ? 'Keys: ' + (G.keys || 0) + ' of 4. Stars lit: ' + ED.nStars(G) + '. ' : 'Stars: ' + ED.nStars(G) + ' of 4. ') + 'Eternals awake: ' + G.woke.length + ' of 9.</p><button class="btn big" data-again="1">Play again</button>', 'small end');
     sfx(G.over === 'win' ? 'star' : 'low');
     w.querySelector('[data-again]').addEventListener('click', function () { closeWin(); newGame(U.players); });
@@ -578,7 +582,7 @@
   }
 
   // ---------------------------------------------------------------- game life
-  function save() { try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
+  function save() { if (U.nosave) return; try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
   function newGame(np) {
     U.players = np || U.players; lsSet('ed2-np', U.players);
     U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, stage: U.stage === 'C' ? 'C' : undefined }); U.sel = []; U.pend = null; U.flip = {}; U.why = null; U.note = null; U.pickN = 0; save(); render();

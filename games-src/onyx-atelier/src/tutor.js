@@ -130,7 +130,7 @@ var OTUT = (function () {
     if ($('#sheet [data-buy]:not([disabled])')) return '#sheet [data-buy]';
     if (s.cells) { var nx = s.cells.filter(function (x) { return U.sel.indexOf(x) < 0; }); if (U.sel.length >= 3 || !nx.length) return '#takebtn'; return '.cell[data-cell="' + nx[0] + '"]'; }
     if (s.gold) { if (U.mode === 'res') return '#pyr .card.glow'; var gi = g.board.indexOf('o'); return gi >= 0 ? '.cell[data-cell="' + gi + '"]' : null; }
-    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0] && !g.refilled && g.bag.length) return '#refillbtn'; return g.pl[0].fav ? '#me .favb' : null; }
+    if (s.key === 'fav') { if (U.mode === 'fav') return '#board .cell.glow'; if (s.ticks[0] && !g.refilled && g.bag.length) return '#refillbtn'; return g.pl[0].fav ? '#me .favb' : s.ticks[0] ? hintSel(hint()) : null; }   // last check: ring a real move
     if (s.card !== undefined) return $(cardSel(s.card)) ? cardSel(s.card) : null;
     return s.at || null;
   }
@@ -149,7 +149,7 @@ var OTUT = (function () {
     var c = $('#coach'); if (c) return c;
     c = document.createElement('div'); c.id = 'coach';
     c.innerHTML = '<svg class="tmap" aria-hidden="true"></svg><div class="tlabels"></div><div class="tring" aria-hidden="true"></div>' +
-      '<div class="twin" role="dialog" aria-label="Guide"><div class="thead"><span class="tno"></span><button class="tb" data-tq aria-label="Show the screen map">?</button>' +
+      '<div class="twin" role="dialog" aria-label="Guide" data-help><div class="thead"><span class="tno"></span><button class="tb" data-tq aria-label="Show the screen map">?</button>' +
       '<button class="tb" data-tmin aria-label="Minimise the guide">&#8211;</button><button class="tb" data-tx aria-label="Close the guide">&#215;</button></div>' +
       '<b class="ttl"></b><p class="tsay"></p><p class="twhy"></p><div class="tleg"></div><ul class="tchk"></ul><div class="tfoot"><button class="btn" data-tnext></button></div></div>' +
       '<button class="tchip" data-tchip aria-label="Open the guide"></button>';
@@ -182,12 +182,14 @@ var OTUT = (function () {
   function placeWin(w, avoid, soft) {
     var W = innerWidth, H = innerHeight, bw = w.offsetWidth, bh = w.offsetHeight;
     function score(b) { var sc = 0; avoid.forEach(function (r) { sc += area(b, r) ? 1e6 + area(b, r) : 0; }); soft.forEach(function (r) { sc += area(b, r) / Math.max(400, (r.right - r.left) * (r.bottom - r.top)) * 1000; }); return sc; }
-    if (pos) { var pb = { left: pos.left, top: pos.top, right: pos.left + bw, bottom: pos.top + bh }; if (score(pb) < 1e6) { w.style.left = pos.left + 'px'; w.style.top = pos.top + 'px'; return; } }
-    var best = null, xs = [6, (W - bw) / 2, W - bw - 6], ys = [];
+    if (pos) { var pb = { left: pos.left, top: pos.top, right: pos.left + bw, bottom: pos.top + bh }; if (score(pb) < 1e6) { w.style.left = pos.left + 'px'; w.style.top = pos.top + 'px'; return 0; } }
+    var best = null, xs = [6, (W - bw) / 2, W - bw - 6], ys = [], bd = W >= 1000 && R('#board'), near = bd ? { x: (bd.left + bd.right) / 2, y: (bd.top + bd.bottom) / 2 } : null;
+    if (bd) [bd.left - bw - 12, bd.right + 12].forEach(function (x) { if (x >= 6 && x + bw <= W - 6) xs.push(x); });   // PC: right beside the gem board
     for (var y = 48; y <= H - bh - 6; y += 24) ys.push(y); ys.push(H - bh - 6);
-    xs.forEach(function (x) { ys.forEach(function (y) { var b = { left: x, top: y, right: x + bw, bottom: y + bh }; var sc = score(b) + Math.abs(y - (H - bh) / 2) * 0.01; if (!best || sc < best.sc) best = { sc: sc, b: b }; }); });
-    w.style.left = Math.round(best.b.left) + 'px'; w.style.top = Math.round(best.b.top) + 'px';
+    xs.forEach(function (x) { ys.forEach(function (y) { var b = { left: x, top: y, right: x + bw, bottom: y + bh }; var sc = score(b) + Math.abs(y - (H - bh) / 2) * 0.01 + (near ? Math.hypot(x + bw / 2 - near.x, y + bh / 2 - near.y) * 0.05 : 0); if (!best || sc < best.sc) best = { sc: sc, b: b }; }); });
+    w.style.left = Math.round(best.b.left) + 'px'; w.style.top = Math.round(best.b.top) + 'px'; return best.sc;
   }
+  function onCells(w) { var wr = R(w); return !!wr && [].some.call(document.querySelectorAll('#board .cell'), function (c) { var r = R(c); if (!r) return false; var x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return x > wr.left && x < wr.right && y > wr.top && y < wr.bottom; }); }
   function paintRing(sel) {
     var r = $('#coach .tring'), t = sel && R(sel);
     if (!t) { r.style.display = 'none'; return null; }
@@ -226,7 +228,7 @@ var OTUT = (function () {
     if (!U.tut) return;
     var c = root(), s = STEPS[step], w = c.querySelector('.twin'), chip = c.querySelector('.tchip'); if (!s) return;
     tickFromState();
-    c.querySelector('.tno').textContent = 'Lesson ' + s.no + ' of 9';
+    c.querySelector('.tno').textContent = 'Lesson ' + (step + 1) + ' of ' + STEPS.length;
     c.querySelector('.ttl').textContent = s.title;
     var say = typeof s.say === 'function' ? s.say() : s.say;
     if (T.mapOn && mapPick !== null) say = MAP[mapPick].name + ': ' + MAP[mapPick].say;
@@ -235,20 +237,28 @@ var OTUT = (function () {
     var ul = c.querySelector('.tchk'), lis = s.checks.map(function (t, i) { return '<li' + (s.ticks[i] ? ' class="ok"' : '') + '>' + t + '</li>'; }).join('');
     if (ul.innerHTML !== lis) ul.innerHTML = lis;
     var nb = c.querySelector('[data-tnext]'); nb.textContent = s.next || 'Skip this step';
-    chip.textContent = 'Guide ' + s.no + '/9';
+    chip.textContent = 'Guide ' + (step + 1) + '/' + STEPS.length;
+    var ov = $('.modal') || $('#sheet');
     w.style.display = mini ? 'none' : ''; chip.style.display = mini ? '' : 'none';
+    w.classList.toggle('tmapstep', !!T.mapOn); w.classList.toggle('tpick', mapPick !== null);
     ringSel = suggest();
+    if (ringSel && !R(ringSel) && /\.card/.test(ringSel) && R('#dock [data-w="mkt"]')) ringSel = '#dock [data-w="mkt"]';   // phone: the jewel sits in the closed Market window
+    if (ov) { var tg = ringSel && $(ringSel); if (!(tg && ov.contains(tg))) ringSel = null; }
     var ring = paintRing(ringSel), avoid = [], soft = [];
-    if (ring) avoid.push(ring);
+    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; layoutMap(); return; }
+    if (ringSel) document.querySelectorAll(ringSel).forEach(function (e) { var r = R(e); if (r) avoid.push(r); });   // every ringed cell, not only the first
     var ex = s.at && R(s.at); if (ex) avoid.push(ex);
     var sh = R('#sheet') || R('.modal'); if (sh) avoid.push(sh);
     if (s.cells) s.cells.forEach(function (k) { var r = R('.cell[data-cell="' + k + '"]'); if (r) avoid.push(r); });
     var tb = R('#takebtn'); if (tb) avoid.push(tb);
-    if (innerWidth < 600) ['#refillbtn', '#dock', '#sact', '#whead', '.favb', '.resbtn', '.pbtn'].forEach(function (q) { document.querySelectorAll(q).forEach(function (e) { var r = e.offsetParent && R(e); if (r) avoid.push(r); }); });   // phone: never over Take/Refill or the dock
+    if (innerWidth < 600) ['#refillbtn', '#dock', '#sact', '#whead', '.resbtn'].forEach(function (q) { document.querySelectorAll(q).forEach(function (e) { var r = e.offsetParent && !e.closest('#rival') && R(e); if (r) avoid.push(r); }); });   // phone: never over Take/Refill or the dock (the Favour button is kept clear when a lesson rings it)
     if (innerWidth >= 1000) { var bd = R('#board'); if (bd && !T.mapOn) avoid.push(bd); ['#rival', '#pyr'].forEach(function (q) { var rv = R(q); if (rv && T.mapOn) avoid.push(rv); }); }   // PC: the guide never sits on the gem board
     if (T.mapOn) { if (mapPick !== null) { var pr = R(MAP[mapPick].sel); if (pr) avoid.push(pr); } ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); }); }
     else ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); });
-    if (!mini) placeWin(w, avoid, soft);
+    w.classList.remove('tslim');
+    var sc = mini ? 0 : placeWin(w, avoid, soft);
+    if (!mini && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
+    if (sc >= 1e6) { w.style.display = 'none'; chip.style.display = ''; }   // no clear spot: shrink to the chip rather than cover the target
     layoutMap();
   }
 
@@ -263,6 +273,7 @@ var OTUT = (function () {
   function next() {
     var s = STEPS[step]; if (!s) return end();
     if (s.practice) return end();
+    if (U.G.turn === 0 && !U.busy && U.G.pend) { var pm = E.validMoves(U.G)[0]; T.waitNext = step + 1; if (pm) UI.act(pm); return; }   // a pick is pending: make it, then move on
     if (U.G.turn !== 0 || U.busy || U.G.pend) { T.waitNext = step + 1; return; }
     go(step + 1);
   }

@@ -149,7 +149,7 @@ var UI = (function () {
     else if (U.mode === 'res') s = 'Gold: now tap a jewel to keep';
     else if (U.sel.length) s = U.sel.length < 3 ? 'Add gems in line, or Take' : 'Tap Take';
     else if (onlyRefill()) s = 'No moves: refill the board';
-    else s = 'Take gems, or buy a jewel';
+    else s = 'Take gems or buy';
     el.textContent = s; fitStatus();
   }
   function fitStatus() { var el = $('#status'); el.classList.remove('long'); if (el.scrollHeight > el.clientHeight + 1) el.classList.add('long'); }   // a long recap gets a third, smaller line instead of an ellipsis
