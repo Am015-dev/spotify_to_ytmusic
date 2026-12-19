@@ -721,5 +721,13 @@ html body .ract{min-height:0;padding:1px;line-height:1.05}html body #foodrow{min
 }
 @media (min-width:1000px){html body .gx-drawer,html body .gx-drawer.wide{width:max(520px,66vw)}html body .gx-drawer .gx-drawer-body{font-size:16px}}   /* a panel covers most of the screen like a card on the table, so nothing half-hidden shows around it */
 @media (max-width:999px) and (orientation:landscape) and (max-height:520px){html body #result .hport{display:none}html body #result h2{font-size:28px;margin:2px 12px}html body #result .hbig{font-size:26px}html body #result .hero{gap:2px;margin:2px 0}html body #result .hl{margin:2px 0}html body #result details.det summary{min-height:36px;line-height:36px}html body #result .tmenu{margin-top:6px;flex-direction:row;width:min(560px,100%)}html body #result .tmenu .btn{min-height:46px}}
+/* R5: played birds carry their name; score row divider instead of a dot; PC small text 16px; result rows say whose number; setup footer never covers a row */
+.bc.on-board .bnm{position:absolute;left:0;right:0;bottom:0;padding:1px 2px;background:rgba(27,37,25,.86);color:#fff8e6;font-size:13px;font-weight:700;line-height:1.05;text-align:center;overflow-wrap:anywhere;hyphens:auto;pointer-events:none}
+.bc.on-board .meta{bottom:auto;top:0;left:0;right:auto;border-radius:0 0 8px 0}
+#opps .sr2.opp{border-left:1px solid rgba(255,255,255,.3);border-radius:0;padding-left:12px}
+@media (min-width:1000px){html body div.gx-app small,html body div.gx-app .sr2 small,html body #result small{font-size:16px!important}.bc.on-board .bnm{font-size:16px}}
+#result .hl{flex-direction:column;align-items:stretch;width:min(440px,100%);margin:6px auto}#result .hl li{display:flex;gap:12px;align-items:baseline;border-radius:12px}#result .hl li em{font-style:normal;flex:1 1 auto;text-align:left}#result .hl li span{opacity:.85;white-space:nowrap}#result .hl li span.w{opacity:1;color:#ffe2a0}
+#setup .tmenu:last-child{box-shadow:0 -8px 12px -6px rgba(0,0,0,.5)}
+@media (min-width:1000px){html body div.gx-app .die small{font-size:17px!important}#result .hl li{font-size:18px}}   /* dice tilt a few degrees: 17px keeps the label >= 16px after the turn */
 </style>
 </head>
