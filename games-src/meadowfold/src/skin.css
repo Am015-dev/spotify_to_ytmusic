@@ -647,3 +647,15 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 #rcap[hidden]{display:none}
 #rcap b{font-size:16px}#rcap .rcp{font-weight:800;color:#fde9a8}
 @media (min-width:1024px){#rcap,#rcap b{font-size:16px}}
+html:not(.mf-play) #rail{visibility:hidden}   /* nothing to open before a game starts (it sat under the title card) */
+/* fix2 D5: the lessons button hides while a sheet (rules, menu, totals, card) is open, so it never cuts the sheet header */
+html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
+@media (min-width:760px){html:has(.gx-drawer.on) #rail{visibility:hidden}}   /* the sheet covers the right rail on wide screens: hide it instead of leaving covered buttons */
+/* fix2 D5: menu tab chips wrap instead of squeezing/overflowing ("Accessibility") */
+#setd .gx-set-nav,#rulesd .gx-set-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
+#setd .gx-chip,#rulesd .gx-chip{flex:0 0 auto;white-space:nowrap}
+/* fix2 D5: PC text floor 16px in the side panels (scoring ladders, tabs, notes) and the small notes in the menu / totals */
+@media (min-width:1024px){
+  .pp :is(.tab,.tab em,h3,p,em,b,.sl,.sd,.lad,.lad b,th,td,.endbox,.small){font-size:16px!important}
+  .small,.gx-drawer small{font-size:16px!important}
+}
