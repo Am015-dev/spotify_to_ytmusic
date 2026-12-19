@@ -235,7 +235,7 @@ BF.post=function(st){init();const tray=q('#bf');if(!tray)return;try{msgCheck()}c
   { // the glow under each place the pawn in hand can work
     const gl=q('#bfglow');if(gl){const ids=UI.pick||[];const sig=ids.join(',');if(gl.dataset.s!==sig){gl.dataset.s=sig;gl.innerHTML=ids.map(i=>`<i class="bfgl" data-t="${i}"></i>`).join('');BF.place()}}}
   // the tray
-  const h=trayHtml(st);if(tray.dataset.h!==h){tray.dataset.h=h;tray.innerHTML=h}
+  const h=trayHtml(st)+(PHO.land&&typeof matHtml==='function'?matHtml():'');if(tray.dataset.h!==h){tray.dataset.h=h;tray.innerHTML=h}
   tray.dataset.st=st;
   // the status line
   BF.paint();
