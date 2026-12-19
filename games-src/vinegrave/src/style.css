@@ -402,3 +402,5 @@ html.gx-reduce .site .gd,html.gx-reduce .pawn.glow,html.gx-reduce #map.pawnsel .
 @media (max-width:999px) and (orientation:landscape) and (max-height:520px){#dockbody{flex:0 0 auto}#dockbody>*{flex-shrink:0}}
 /* 1280x720 and similar: the 3-row market fits the board column */
 @media (min-width:1000px) and (max-height:800px){:root{--mpic:min(100px,7.4vh)}#row{padding:6px;gap:5px}#row .cards{gap:6px}}
+/* PC text floor 16 px: bar buttons, map/market labels, start box, result cards */
+@media (min-width:1000px){html body .gx-bar .gx-ibtn span,html body .tbox .tsb small,html body .tbox .tset,html body .ter .tl,html body #track .tl,html body #row .tl,html body #row .tl .lx,html body .rplayers .rpt,html body .rcats .rcat small{font-size:16px!important}}
