@@ -86,4 +86,21 @@
     setup: function () { base({ hand: [N(5, 'red')], f: function (g) { g.seats[0].deck = []; g.seats[1].hand = []; g.seats[1].deck = []; } });
       EDUI.act({ t: 'river', card: G().seats[0].hand[0].id }); return new Promise(function (r) { setTimeout(r, 1500); }); },
     checks: [{ kind: 'text', sel: '.win h3', re: /dark/i, name: 'lose window' }] });
+
+  // Lessons (journey.js, shell GXST): the pointer ring sits on the exact target; tapping it through finishes the lesson; off-target taps are held
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var lsOk = function () { return ready() && window.EDJ && window.GXST; };
+  GXS.add({ id: 'ed-lesson', name: 'Lesson 1: play a card', ask: 'Follow the bubble: does the lesson end with a card on the Summit?', when: lsOk,
+    setup: function () { EDJ.lessons(0); return wait(600); },
+    checks: [{ kind: 'fn', name: 'pointer on a hand card, beside it', fn: function () { var r = document.querySelector('.edt-ring'), t = document.querySelector('.edt-tip'); if (!r || !r.dataset.hand) return 'no ring on a hand card'; var a = r.getBoundingClientRect(), b = t.getBoundingClientRect(); return (b.bottom <= a.top + 1 || b.top >= a.bottom - 1 || b.right <= a.left + 1 || b.left >= a.right - 1) || 'bubble covers the card'; } },
+      { kind: 'play', name: 'river tap is held back', snap: function () { return G().river.length; }, steps: [{ sel: '.plaque.river' }], idle: idle, verify: function (a, b) { return b === a || 'river changed'; } },
+      { kind: 'play', name: 'two pointed taps win the lesson', snap: function () { return GXST.state().phase; }, steps: [{ sel: '.edt-ring' }, { sel: '.edt-ring' }], idle: idle, verify: function (a, b) { return (b === 'win' && G().rows[0].cards.length === 2 && G().seats[0].hand.length === 3) || 'phase ' + b; } }] });
+  GXS.add({ id: 'ed-lesson-win', name: 'Lesson 5: light the fourth Star', ask: 'Tap both 6s, Pair: do the lessons end in a win?', when: lsOk,
+    setup: function () { EDJ.lessons(4); return wait(600); },
+    checks: [{ kind: 'play', name: 'pointed taps win the game', snap: function () { return G().over; }, steps: [{ sel: '.edt-ring' }, { sel: '.edt-ring' }, { sel: '.edt-ring' }], idle: idle, verify: function (a, b) { return (b === 'win' && ED.nStars(G()) === 4) || 'over ' + b; } }] });
+  GXS.add({ id: 'ed-journey', name: 'Journey chapter 1', ask: 'Does the Journey open a 2-player table with the chapter setup?', when: function () { return ready() && window.GXC && window.EDJ; },
+    setup: function () { try { localStorage.removeItem('gns-campaign-eternal-decks'); } catch (e) { } GXC.open(); return wait(500).then(function () { var b = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /First Lanterns/.test(x.textContent); })[0]; b && b.click(); return wait(500); })
+      .then(function go(n) { n = n || 0; if (EDJ.mode === 'journey' || n > 6) return wait(300); var p = [].filter.call(document.querySelectorAll('.gxc button'), function (x) { return /^(Play|Start|Skip|Next|Begin)/.test(x.textContent.trim()); })[0]; p && p.click(); return wait(500).then(function () { return go(n + 1); }); }); },
+    checks: [{ kind: 'fn', name: 'chapter table set up', fn: function () { var g = G(); return (EDJ.mode === 'journey' && !!GXC.active() && g.np === 2 && g.bonus.length === 3 && g.favors === 3 && !g.over) || JSON.stringify({ m: EDJ.mode, np: g.np, b: g.bonus.length }); } },
+      { kind: 'fn', name: 'nine chapters, harder setups later', fn: function () { var c = window.CAMPAIGN.chapters; return (c.length === 9 && c[8].setup.prisms < c[0].setup.prisms && c[8].setup.players > c[0].setup.players) || 'curve'; } }] });
 })();
