@@ -25,6 +25,15 @@ let browser = null, ctx = null, page = null, cur = { slug: process.env.GX_SLUG |
 const LOGS = []; let logSeq = 0;
 function addLog(kind, text) { LOGS.push({ seq: ++logSeq, t: Date.now(), kind, text: String(text).slice(0, 1000) }); if (LOGS.length > 2000) LOGS.shift(); }
 
+// Browser: GX_CHROMIUM, else the stock Playwright build, else the container's /opt/pw-browsers/chromium (build mismatch fallback).
+async function launchBrowser() {
+  if (process.env.GX_CHROMIUM) return chromium.launch({ executablePath: process.env.GX_CHROMIUM });
+  try { return await chromium.launch(); } catch (e) {
+    for (const p of ['/opt/pw-browsers/chromium', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome']) if (fs.existsSync(p)) return chromium.launch({ executablePath: p });
+    throw e;
+  }
+}
+
 function startServe() {
   return new Promise((res, rej) => {
     serveProc = spawn('python3', [path.join(__dirname, 'devserve.py'), '--src'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -45,7 +54,7 @@ async function open(o) {
   o = Object.assign({}, cur, o || {});
   if (!PROFILES[o.profile]) throw new Error('profile must be one of ' + Object.keys(PROFILES).join(', '));
   await ensureBase();
-  if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
+  if (!browser) browser = await launchBrowser();
   if (!ctx || o.profile !== cur.profile) {
     if (ctx) await ctx.close();
     ctx = await browser.newContext(Object.assign({ serviceWorkers: 'block' }, PROFILES[o.profile]));
@@ -104,7 +113,7 @@ const TOOLS = [
       const info = await page.evaluate(() => window.GXSCN ? { id: GXSCN.id, error: GXSCN.error || null, checks: (GXSCN.checks || []).length } : null);
       return text({ url, scenario: info, pageErrors: errs.splice(0) }); } },
   { name: 'listScenarios', description: 'Scenario ids of a game (?scn=list).', inputSchema: S({ slug: { type: 'string' } }),
-    run: async a => { const { listScn } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
+    run: async a => { const { listScn } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await launchBrowser();
       const r = await listScn(browser, base, a.slug || cur.slug); return text({ slug: a.slug || cur.slug, scenarios: r.list.map(s => ({ id: s.id, title: s.title || s.name || '' })), errors: r.errs }); } },
   { name: 'tap', description: 'Real tap (touch profiles) or click on a CSS selector (first match) or {x,y}; returns after idle.',
     inputSchema: S({ selector: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' } }),
@@ -140,7 +149,7 @@ const TOOLS = [
       if (!r.ok) throw new Error(r.err); return settled({ act: n, result: r.v }, 'act'); } },
   { name: 'runChecks', description: 'Run one ?scn= scenario with the same checks CI uses (scn-run.js checkScenario) at 390x763, 375x553 or 1366x768.',
     inputSchema: S({ id: { type: 'string' }, slug: { type: 'string' }, size: { type: 'string', enum: ['390x763', '375x553', '1366x768'] } }, ['id']),
-    run: async a => { const { runOne, SIZES } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
+    run: async a => { const { runOne, SIZES } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await launchBrowser();
       const sz = SIZES.find(s => s.id === (a.size || '390x763')); const r = await runOne(browser, base, a.slug || cur.slug, { id: a.id }, sz);
       return text({ id: r.id, slug: a.slug || cur.slug, size: r.size, ok: r.ok, fails: r.fails, sec: r.sec }); } },
   { name: 'pendingReports', description: 'Bug-tool batches the owner sent (games-src/.reports/*/report.md), newest first. dir = return that report in full.',
