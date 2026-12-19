@@ -12,6 +12,6 @@ if [ -z "${total:-}" ] || [ "$total" != "0" ]; then echo "GATE FAIL $slug total=
 # optional: playbot rules/strategy check (reports; blocks only with PLAYBOT_STRICT=1), only for games that carry a RULES-CHECKLIST.json (source dir from build-all.py)
 dir=$(grep -oE "\"$slug\": *\(\"[^\"]+" scripts/build-all.py | sed 's/.*("//' | head -1)
 if [ -f "$dir/RULES-CHECKLIST.json" ] || [ -f "$slug/RULES-CHECKLIST.json" ]; then
-  node scripts/playbot.js "$slug" --stage "$out" --out "$out/playbot.md" || { echo "PLAYBOT FAIL $slug (see $out/playbot.md)"; [ "${PLAYBOT_STRICT:-0}" = 1 ] && exit 1; }
+  node scripts/playbot.js "$slug" --stage .staging --no-build --out "$out/playbot.md" || { echo "PLAYBOT FAIL $slug (see $out/playbot.md)"; [ "${PLAYBOT_STRICT:-0}" = 1 ] && exit 1; }
 fi
 echo "GATE PASS $slug"
