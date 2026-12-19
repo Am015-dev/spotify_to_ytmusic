@@ -33,7 +33,9 @@ for f in ORDER:
     assert tag in body,f
     src=(('window.CAMPAIGN = '+json.dumps(json.load(open(os.path.join(HB,'campaign.json'),encoding='utf-8')),separators=(',',':'),ensure_ascii=False)+';') if f=='campaign-data.js' else art_js() if f=='art-data.js' else rd(SRC[f])).replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
+body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
+out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D,'hollowbough.html'),'w',encoding='utf-8').write(out)
 js='\n'.join(re.findall(r'<script>(.*?)</script>',out,re.S))
 open(os.path.join(D,'x.js'),'w',encoding='utf-8').write(js)

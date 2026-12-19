@@ -9,7 +9,8 @@ parts = sorted((f for f in os.listdir(S) if re.match(r'ui\d+\.js$', f)), key=lam
 open(os.path.join(D, 'ui.js'), 'w', encoding='utf-8').write(''.join(rd(os.path.join(S, f)) for f in parts))
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'icons.js': os.path.join(S, 'icons.js'), 'data.js': os.path.join(S, 'data.js'),
        'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'art.js': os.path.join(S, 'art.js'), 'ui.js': os.path.join(D, 'ui.js'),
-       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js')}
+       'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
+       'dev.js': os.path.join(S, 'dev.js'), 'gx-devreport.js': SH('gx-devreport.js')}   # dev bug notes: inert unless ?dev=1
 import base64
 face = lambda fam, w, f: "@font-face{font-family:'%s';font-weight:%d;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (fam, w, base64.b64encode(open(SH(os.path.join('fonts', f)), 'rb').read()).decode())
 FONTS = face('Cinzel', 700, 'cinzel-700.woff2') + face('Alegreya Sans', 400, 'alegreya-sans-400.woff2') + face('Alegreya Sans', 700, 'alegreya-sans-700.woff2')   # shared shell faces, inlined so the page stays one file
