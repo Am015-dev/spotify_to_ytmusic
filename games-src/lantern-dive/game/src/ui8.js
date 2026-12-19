@@ -49,8 +49,8 @@ const CURSE = {
 };
 // ---------- the Descent: 4 zones x (3 dives + a boss), 3 oxygen tanks per zone ----------
 const DESC = [   // difficulty tuned with desc-gauntlet.js (all-computer crew, first-try wins: about 70% / 55% / 35% / 25% per zone)
-  { id: 'reef', name: 'Sunlit Reef', depth: '10 m', dives: [{ d: 2 }, { d: 3 }, { d: 4 }], boss: { id: 'eel', d: 4, pool: ['low'], every: 2 } },
-  { id: 'kelp', name: 'Kelp Forest', depth: '40 m', dives: [{ d: 4 }, { d: 5, cmt: 'murky' }, { d: 5 }], boss: { id: 'witch', d: 6, pool: ['sleep', 'low'], every: 2 } },
+  { id: 'reef', name: 'Sunlit Reef', depth: '10 m', dives: [{ d: 3 }, { d: 4 }, { d: 5 }], boss: { id: 'eel', d: 5, pool: ['low'], every: 2 } },
+  { id: 'kelp', name: 'Kelp Forest', depth: '40 m', dives: [{ d: 5 }, { d: 5, cmt: 'murky' }, { d: 6 }], boss: { id: 'witch', d: 6, pool: ['sleep', 'low'], every: 2 } },
   { id: 'twi', name: 'Twilight Trench', depth: '200 m', dives: [{ d: 6 }, { d: 7 }, { d: 7, cmt: 'murky' }], boss: { id: 'angler', d: 7, pool: ['any', 'sleep', 'low'], every: 2 } },
   { id: 'abyss', name: 'The Abyss', depth: '4000 m', dives: [{ d: 8 }, { d: 8, cmt: 'murky' }, { d: 9 }], boss: { id: 'leviathan', d: 8, pool: ['low', 'sleep', 'any'], every: 1 } }
 ];

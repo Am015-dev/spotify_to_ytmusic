@@ -254,7 +254,7 @@ button{font:inherit;color:inherit}
 .plab{pointer-events:none}
 .bigrow{display:flex;align-items:center;gap:6px}
 .bigc .bigrow .pat{width:48%;height:auto;max-height:150px;margin:0}
-.pvmap{width:52%;height:auto;max-height:200px;display:block}
+.pvmap{width:52%;height:auto;max-height:200px;display:block;overflow:visible}
 .fit.ok{color:#2f6f3a}.fit.no{color:#b8604f}
 @media (max-height:600px) and (max-width:999px) and (orientation:portrait){
   .chip{min-height:30px}.chip svg{width:16px;height:16px}.chip b{font-size:13px}

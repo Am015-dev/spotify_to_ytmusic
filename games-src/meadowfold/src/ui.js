@@ -192,7 +192,8 @@ function wide() { return false; }   // one layout everywhere: the board is the s
 // one valley drawing for the big board and the small rival boards. o: glow{k:1|2}, gain{k:n}, ghost, hint, plan{k:label}, marks{k:1}, f (filter id prefix)
 function valleySVG(s, o) {
   o = o || {}; var r = 40, wh = boardWH(r), pad = 12, f = o.f || 'm', glow = o.glow || {}, gain = o.gain || {}, plan = o.plan || {}, hp = o.hint;
-  var W = wh[0] + pad * 2, H = wh[1] + pad * 2 + 4, C = E.cells(G.side);
+  var top = r * .9, bot = r * .9;   // room for stacked pieces above the top row and for hex shadows and plan labels below the last row
+  var W = wh[0] + pad * 2, H = wh[1] + pad * 2 + 4 + top + bot, C = E.cells(G.side);
   var h = ART.defs(f);
   h += '<g filter="url(#' + f + 'sh2)">' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1] + 4, r + 9) + '" fill="#bfe0b1"/>'; }).join('') + '</g>';
   h += '<g>' + C.list.map(function (k) { var xy = hexXY(k, r); return '<polygon points="' + ART.hexPts(xy[0], xy[1], r + 5) + '" fill="#d7ecc9"/>'; }).join('') + '</g>';
@@ -210,7 +211,7 @@ function valleySVG(s, o) {
     if (g === 2 && o.ghost) h += '<g class="ghost">' + ART.animal(o.ghost, xy[0], ART.topY(st, xy[1], r) - r * .05, r * .62, '#6b4e3a', f) + '</g>';
     h += '</g>';
   });
-  return { vb: (-pad) + ' ' + (-pad) + ' ' + W + ' ' + H, html: h };
+  return { vb: (-pad) + ' ' + (-pad - top) + ' ' + W + ' ' + H, html: h };
 }
 function renderMap() {
   var s = G.seats[UI.view], svg = $('#map');
@@ -426,8 +427,7 @@ function renderLine() {
   renderRcap();
   var t = '', T = G.turn, s = E.seat();
   if (G.over) t = 'The valley is finished.';
-  else if (UI.busy && UI.recap) t = UI.recap;
-  else if (UI.busy || s.ai) t = s.name + '\'s turn: ' + (wide() && UI.view !== G.cur ? 'watch its valley on the left.' : 'blue rings show its moves.') + ' Tap to speed up.';
+  else if (UI.busy || s.ai) t = wide() && UI.view !== G.cur ? 'Watch its valley on the left.' : s.name + '\'s turn. Tap to speed up.';   // the rival card already shows the points: no repeat here   // the rival card already shows the points: no repeat here
   else if (UI.view !== G.cur) t = 'Your turn. Tap Back to mine.';
   else if (s.offer) t = 'Keep one spirit card.';
   else if (UI.sel && UI.sel.kind === 'card') t = $$('#map .glow').length ? 'Tap a glowing hex: the animal moves in.' : $$('#map .plan').length ? 'Not yet. Build the dashed hexes first.' : 'This habitat no longer fits your valley.';
@@ -598,6 +598,7 @@ function whyWin() {   // one line: where the game was won or lost
 }
 function showResults() {
   if (!G || !G.over || !G.result) return;
+  var endEl = $('#endw'), rcEl = $('#rcap'); if (endEl) endEl.hidden = true; if (rcEl) rcEl.hidden = true;   // no stale countdown pill or rival card behind the result panel
   var R = G.result, win = R.winners, me = firstHuman(), t;
   if (G.solo) t = R.suns.total + ' sun' + (R.suns.total === 1 ? '' : 's') + '!';
   else if (win.length > 1) t = 'A shared win!';

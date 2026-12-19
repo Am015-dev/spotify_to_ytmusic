@@ -20,6 +20,7 @@ MAX = 200 * 1024 * 1024
 def free_port(want):
     for p in ([want] if want else []) + list(range(8810, 8900)):
         with socket.socket() as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             try:
                 s.bind(('127.0.0.1', p)); return p
             except OSError:
@@ -60,6 +61,7 @@ def save(batch, page_md5):
 
 class H(SimpleHTTPRequestHandler):
     src = False
+    builds = ''
 
     def log_message(self, f, *a):
         pass
@@ -68,10 +70,37 @@ class H(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    chunks = {}
+    lock = __import__('threading').Lock()
+
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
+        if u.path.endswith('/__report/chunk'):   # GET-chunk upload (bug tool fallback when POST is blocked)
+            q = urllib.parse.parse_qs(u.query)
+            try:
+                cid, i, n, d = q['id'][0], int(q['i'][0]), int(q['n'][0]), q['d'][0]
+                out = {'ok': True, 'partial': True}
+                with H.lock:
+                    H.chunks.setdefault(cid, {})[i] = d
+                    parts = H.chunks.pop(cid) if len(H.chunks[cid]) == n else None
+                if parts:
+                    enc = ''.join(parts[k] for k in range(n)); enc += '=' * (-len(enc) % 4)
+                    batch = json.loads(base64.urlsafe_b64decode(enc))
+                    dd = save(batch, None); rel = os.path.relpath(dd, REPO)
+                    print('REPORT ' + os.path.join(rel, 'report.md') + ' (%d notes, chunked)' % len(batch.get('items') or []), flush=True)
+                    out = {'ok': True, 'dir': rel, 'n': len(batch.get('items') or [])}
+                b = json.dumps(out).encode()
+                self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            except Exception as e:
+                import traceback; traceback.print_exc()
+                self.send_error(400, str(e)[:100])
+            return
         parts = [p for p in u.path.split('/') if p]
         f = os.path.join(SP, parts[0], parts[0] + '.html') if self.src and parts else ''
+        if self.builds and parts:   # build-all --out DIR output wins: /<slug>/ -> DIR/<slug>/*.html
+            import glob
+            g = sorted(glob.glob(os.path.join(self.builds, parts[0], '*.html')))
+            if g: f = g[0]
         if f and os.path.isfile(f) and len(parts) <= 2 and (len(parts) == 1 or parts[1] == 'index.html'):
             if not u.path.endswith('/') and len(parts) == 1:   # /slug -> /slug/ so media/ resolves
                 self.send_response(301); self.send_header('Location', u.path + '/' + ('?' + u.query if u.query else '')); self.end_headers(); return
@@ -92,7 +121,7 @@ class H(SimpleHTTPRequestHandler):
         return None
 
     def do_POST(self):
-        if urllib.parse.urlparse(self.path).path != '/__report':
+        if not urllib.parse.urlparse(self.path).path.endswith('/__report'):
             self.send_error(404); return
         n = int(self.headers.get('Content-Length') or 0)
         if n <= 0 or n > MAX:
@@ -113,9 +142,11 @@ def main():
     a.add_argument('--port', type=int, default=0)
     a.add_argument('--root', default=os.path.join(REPO, 'games'))
     a.add_argument('--src', action='store_true', help='serve games-src/<slug>/<slug>.html for /<slug>/')
+    a.add_argument('--builds', default='', help='dir from build-all.py --out: its <slug>/*.html is served for /<slug>/, media from games/')
     o = a.parse_args()
     port = free_port(o.port)
     H.src = o.src
+    H.builds = os.path.abspath(o.builds) if o.builds else ''
     root = os.path.abspath(o.root)
     srv = ThreadingHTTPServer(('127.0.0.1', port), lambda *x, **k: H(*x, directory=root, **k))
     print('DEV_URL http://localhost:%d/  (root %s%s; reports -> %s)' % (port, root, ', local builds' if o.src else '', os.path.relpath(OUT, REPO)), flush=True)
