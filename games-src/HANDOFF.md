@@ -1,3 +1,10 @@
+# COORDINATOR HANDOFF #3 — UPDATE 16:55 UTC (newest first)
+- DEPLOY-READY (>=7 every column, independent Opus): meadowfold (7.2, REVIEWS/meadowfold-review3.md). Deploy still blocked by auto mode; owner must allow or run `cd games-src && bash scripts/baselines.sh pull && python3 scripts/build-all.py --deploy meadowfold` (then game-status.py + commit games/status.json).
+- Owner live-tests http://localhost:8780/<slug>/?dev=1 (devserve.py --builds stg-all). F1 / Bug -> Add + Send; notes land in games-src/.reports/<ts>/ (report.md + shot-N.png). Read newest, route each to a fixer. Restart: pgrep -f '^python3 scripts/devserve.py --port' | xargs kill -9; build-all --no-check --out $S/stg-all; setsid nohup python3 scripts/devserve.py --port 8780 --builds $S/stg-all &
+- Owner notes so far: crown-city-smash PC (layout rebuild worker + journey worker running), doorkick/short-fuse campaign map (shell fix pushed), short-fuse title (pushed), sands of qamar board look (worker running).
+- Pending fixers: sunglaze (layout 5), perch (6.6), tidewake (6.7), wickdeep (running), onyx (re-review running); re-reviews pending: redline, cauldron, rampart, shipwreck, wildhaven.
+- Rules: max 10 workers, never ask owner, git rule in briefs (fetch, merge --no-edit, push HEAD:branch).
+
 # Handoff: start a new session from this file
 
 ## COORDINATOR HANDOFF #3 (19 Dec 2026 ~14:25 UTC, 3rd coordinator; read this first, it overrides the sections below)
