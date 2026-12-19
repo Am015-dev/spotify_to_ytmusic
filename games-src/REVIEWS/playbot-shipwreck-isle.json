@@ -1,0 +1,225 @@
+[
+ {
+  "slug": "shipwreck-isle",
+  "budget": 900,
+  "ui": {
+   "Start day ▶": 86
+  },
+  "uiN": 86,
+  "errors": [],
+  "stalls": [],
+  "pageErrors": [],
+  "turns": {
+   "n": 200,
+   "forced": 34,
+   "zero": 0
+  },
+  "deadline": 1797723060333,
+  "rules": [
+   {
+    "id": "placement-free",
+    "text": "Placing a pawn costs no resources (actions resolve later)",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "placement-same-round",
+    "text": "Placing a pawn does not advance the round",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "plan-phase-only",
+    "text": "Pawns are placed only in the planning phase",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "pawn-once",
+    "text": "A pawn is placed on one action per round",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "pawn-lands",
+    "text": "The placed pawn is on the chosen action afterwards",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "living-pawn",
+    "text": "Only a living character's pawns are placed",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "morale-range",
+    "text": "Morale stays between -3 and +3",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "no-negative-wounds",
+    "text": "Wounds are never negative",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "no-negative-resources",
+    "text": "Food and wood are never negative",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "rounds-fixed",
+    "text": "The scenario length never changes",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "weapon-nonnegative",
+    "text": "Weapon level is never negative",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "roof-pal-range",
+    "text": "Roof and palisade are never negative (no upper limit: checklist I5)",
+    "cerr": null,
+    "app": 200,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "explore-unexplored",
+    "text": "Explore only targets an unexplored island place",
+    "cerr": null,
+    "app": 33,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "shelter-once",
+    "text": "A shelter is built once",
+    "cerr": null,
+    "app": 4,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "invention-not-owned",
+    "text": "An invention already built cannot be built again",
+    "cerr": null,
+    "app": 22,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "hunt-needs-beast",
+    "text": "Hunting needs a beast card in the hunting deck",
+    "cerr": null,
+    "app": 0,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "camp-stays",
+    "text": "Placing a pawn never moves the camp",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "tiles-not-drawn",
+    "text": "Placing a pawn draws no island tiles",
+    "cerr": null,
+    "app": 109,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "death-ends-game",
+    "text": "A dead character ends the game",
+    "cerr": null,
+    "app": 2,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   },
+   {
+    "id": "over-no-moves",
+    "text": "No pawn is placed after the game is over",
+    "cerr": null,
+    "app": 0,
+    "fail": 0,
+    "err": 0,
+    "ex": ""
+   }
+  ],
+  "notes": [],
+  "onMove": null,
+  "played": 200,
+  "finished": 2,
+  "strat": {
+   "pairs": 3,
+   "gBetter": 2,
+   "rBetter": 1,
+   "ties": 0,
+   "gWins": 1,
+   "rWins": 0,
+   "winners": [
+    "island-lost",
+    "island-won"
+   ],
+   "leaderChanges": 0,
+   "games": 6,
+   "unfinished": 2
+  },
+  "forcedPct": 17,
+  "zeroPct": 0,
+  "gPct": 67,
+  "noStrategy": false,
+  "fails": []
+ }
+]
