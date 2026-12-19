@@ -48,7 +48,9 @@ px = rd(os.path.join(KT, 'vendor', 'pixi.min.js')).replace('//# sourceMappingURL
 ptag = '<script type="text/plain" id="pixi-src" src="pixi.min.js"></script>'
 assert ptag in body
 body = body.replace(ptag, '<script type="text/plain" id="pixi-src">\n' + px + '\n</script>')
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(D, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SP, 'shell', 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 out = h + body
+out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D, 'lantern-dive.html'), 'w', encoding='utf-8').write(out)
 js = '\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S))
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write(js)
