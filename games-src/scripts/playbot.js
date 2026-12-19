@@ -143,7 +143,7 @@ async function runGame(browser, base, slug, dirs) {
   const cl = checklist(slug, dirs), cfg = (cl && cl.playbot) || {};
   const rec = { slug, budget: cfg.budget, ui: {}, uiN: 0, errors: [], stalls: [], pageErrors: [], turns: { n: 0, forced: 0, zero: 0 }, deadline: Date.now() + (cfg.budget ? cfg.budget * 1000 : BUDGET), rules: compileRules(cl && cl.rules), notes: [] };
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  page.on('pageerror', e => rec.pageErrors.push(String(e.message).slice(0, 160)));
+  page.on('pageerror', e => rec.pageErrors.push((String(e.message).slice(0, 160) + ' @ ' + String(e.stack || '').split('\n').slice(1, 4).map(l => l.trim()).join(' < ')).slice(0, 400)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|favicon|net::/.test(m.text())) rec.pageErrors.push(m.text().slice(0, 160)); });
   await page.addInitScript(SEED);
   await page.clock.install();
