@@ -15,7 +15,13 @@
       game: 'via-tessera',
       scenarios: window.VTSCN || [],
       keepClear: ['.strips', '.hud-r', '.zoom', '.ptop', '#hand', '#acts', '.prow', '#store', '#rivalcard', '.gxst-q'],
+      phoneSlot: { after: '.ptop', before: '#hand', avoid: ['.zoom', '.strips', '#sheet', '#acts', '#undob', '#store'] },
       settled: function () { return !VTUI.UI.busy; }
+    });
+    // phones: the lesson starts as a one-line chip (goal + tap to open) so the card never covers the map, the trade sheet or Undo/Trade
+    addEventListener('gxst', function (e) {
+      var t = e.detail && e.detail.type;
+      if (innerWidth < 600 && (t === 'start' || t === 'retry')) setTimeout(function () { var b = document.querySelector('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b) b.click(); }, 0);
     });
     // ?lesson=<id>: start that lesson directly (after the page has loaded, so the title screen does not cover it)
     var m = /[?&]lesson=([^&#]+)/.exec(location.search);
