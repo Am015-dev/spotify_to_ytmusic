@@ -54,7 +54,7 @@ function cardHTML(id, size, st, attrs) {
   var h = '<div class="bc ' + (size === 'slot' ? 'on-board' : 'mini') + '" ' + (attrs || '') + ' aria-label="' + esc(b.n + ', ' + b.p + ' points') + '">';
   h += '<div class="pic">' + artHTML('bird-' + id) + '<span class="hband">' + b.h.split('').map(function (x) { return '<i class="h' + x + '"></i>'; }).join('') + '</span><span class="vp">' + b.p + '</span></div>';
   if (size === 'tray') h += '<div class="nm">' + esc(b.n) + '</div>';
-  if (size === 'slot') h += '<div class="bnm">' + esc(b.n) + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
+  if (size === 'slot') h += '<div class="bnm">' + esc(b.n).replace(/(wood|tree|meadow|king|nut|sand|moon|black|hum)(?=[a-z]{3,})/gi, '$1&shy;') + '</div>';   // R5: a played bird says its name on the board   // R19: a tray bird shows its name before you take it
   if (size === 'slot' && st && (st.eggs || st.cache || st.tuck)) {
     h += '<div class="meta">';
     if (st.eggs) h += '<span class="mt">' + eggIcon() + '<b>' + st.eggs + '</b></span>';
