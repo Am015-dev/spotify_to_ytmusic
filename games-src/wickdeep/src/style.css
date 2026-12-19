@@ -961,3 +961,17 @@ html:not(.desk) #board{background:radial-gradient(120% 80% at 50% 45%,#3a2616 0%
 }
 /* round 4: phone portrait, a card being played: no picture strip, so the board keeps 56% of the screen */
 @media (max-width:700px){.gx-dock.tight #tray .cd.play .art{display:none}.gx-dock.tight #tray:not(.hand2) .cd.play{min-height:0}}
+/* small phones (portrait, <= 700 px tall) picking cards: the plan row already shows both heroes, so the hero bar hides and the 2-row hand
+   is shorter (dock ~240 px instead of 318), so the board keeps the whole room. Long-press a card for every word. ui11 sizeDock matches. */
+@media (max-width:700px) and (max-height:700px) and (orientation:portrait){
+  .gx-dock.sel #herobar{display:none}
+  #zoombox{flex-direction:column!important}   /* + over - at the right edge: the bigger, closer room keeps its figures clear of them */
+  .gx-dock.sel #tray.hand3 .fan.grid{grid-template-rows:minmax(78px,1fr) minmax(78px,1fr);min-height:0;flex:1 1 auto;gap:4px;padding:4px 6px 2px}
+  .gx-dock.sel #tray.hand3 .fan.grid .cd.wc .hd{margin:1px 2px 0;padding:0 3px 1px}
+  .gx-dock.sel #tray.hand3 .fan.grid .cd.wc .in{font-size:12px;line-height:13px}
+  .gx-dock.sel #tray.hand3 .fan.grid .cd.wc .nm{font-size:12px;line-height:1}
+  .gx-dock.sel #tray.hand3 .fan.grid .cd.wc .av{font-size:13px}
+  .gx-dock.sel #tray.hand3 .fan.grid .cd.wc .ar .ai,.gx-dock.sel #tray.hand3 .fan.grid .cd.wc .ar .ai svg{width:13px;height:13px}
+  .gx-dock.sel #tray.hand3 .planrow{min-height:48px}
+  .gx-dock.sel #tray.hand3 .planrow .slot,.gx-dock.sel #tray.hand3 .planrow #readybtn{min-height:48px;height:48px}
+}

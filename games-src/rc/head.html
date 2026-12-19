@@ -79,7 +79,7 @@ header .sp{flex:1}
 .view{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.03);background:#0e2230}
 #c3{display:block;width:100%;touch-action:none}
 body:not(.three) #c3{display:none}
-#map2d{padding:12px}#map2d svg{width:100%;height:auto;display:block}#map2d text{font:11px var(--sans);fill:#10202c;pointer-events:none}#map2d .hx{cursor:pointer}#map2d .hx.sel polygon{stroke:var(--amber);stroke-width:4}
+#map2d{padding:12px}#map2d svg{width:100%;height:auto;display:block}#map2d text{font:12px var(--sans);fill:#10202c;pointer-events:none}@media (min-width:1024px){#map2d text{font-size:16px}}#map2d .hx{cursor:pointer}#map2d .hx.sel polygon{stroke:var(--amber);stroke-width:4}
 #hud{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;padding:10px;gap:8px}
 #hud>*{pointer-events:auto}
 .hud-l,.hud-r,.goal{background:rgba(8,17,26,.72);border:1px solid rgba(98,184,180,.25);border-radius:10px;padding:6px 10px;backdrop-filter:blur(4px);height:max-content}
@@ -721,6 +721,7 @@ html.bf .gx-ibtn.bf-s{font:700 14px/1.1 var(--sans);width:64px;min-width:64px;fl
 @media (min-width:1024px){#hud .hk em,#hud .rleg{font-size:16px}}
 .life i{font-size:13px;width:20px;height:20px}
 .tl em{font-size:14px}
+@media (min-width:1024px){.gxc-scene .gxc-sc-title,html.bf .gx-ibtn.bf-s{font-size:16px}}
 body:has(.gx-drawer.on) #modal{visibility:hidden}
 /* round 2 */
 @media (min-width:1024px){.wz-t,.wz-t *,#step *,.mbox:not(.start) *{font-size:max(1em,16px)!important}}
