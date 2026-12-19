@@ -1,0 +1,111 @@
+{
+ "source": "Derived from redline-rally/RULES-CHECKLIST.md, src/engine.js (planError, submitPlan) and the published rule mechanics. B/m/A/seat as in scripts/playbot.js; null = not applicable.",
+ "playbot": {
+  "newGame": {
+   "players": 1
+  },
+  "seat": "RR.sideToAct(G)",
+  "over": "!!G.over",
+  "winner": "G.rank && G.rank[0]",
+  "won": "!!G.rank && G.rank[0] === seat",
+  "scores": "G.cars.map(c => c.pos + (c.fin ? 1000 - c.fin * 10 : 0))",
+  "budget": 420
+ },
+ "rules": [
+  {
+   "id": "gear-range",
+   "text": "Gear is 1 to 4",
+   "predicate": "m.gear >= 1 && m.gear <= 4"
+  },
+  {
+   "id": "shift-max-2",
+   "text": "A car shifts at most 2 gears per round",
+   "predicate": "Math.abs(m.gear - B.cars[seat].gear) <= 2"
+  },
+  {
+   "id": "double-shift-heat",
+   "text": "Shifting 2 gears costs 1 heat, so it needs a heat card in the engine",
+   "predicate": "Math.abs(m.gear - B.cars[seat].gear) < 2 || B.cars[seat].eng >= 1"
+  },
+  {
+   "id": "cards-equal-gear",
+   "text": "Play as many cards as the gear (fewer only if the hand has no other playable cards)",
+   "predicate": "m.n === Math.min(m.gear, B.cars[seat].hand.filter(x => x !== 'H').length)"
+  },
+  {
+   "id": "heat-not-playable",
+   "text": "Heat cards cannot be played as speed cards",
+   "predicate": "A.cars[seat].plan ? A.cars[seat].plan.cards.every(x => x !== 'H') : null"
+  },
+  {
+   "id": "boost-costs-heat",
+   "text": "Boost and a double shift are paid from the engine; the plan never costs more heat than the engine holds",
+   "predicate": "(Math.abs(m.gear - B.cars[seat].gear) === 2 ? 1 : 0) + (m.boost ? 1 : 0) <= B.cars[seat].eng"
+  },
+  {
+   "id": "hand-size",
+   "text": "The hand holds at most 7 cards when planning",
+   "predicate": "B.cars[seat].hand.length <= 7"
+  },
+  {
+   "id": "plan-phase-only",
+   "text": "Plans are made only in the planning phase",
+   "predicate": "B.phase === 'plan'"
+  },
+  {
+   "id": "plan-once",
+   "text": "A car plans once per round",
+   "predicate": "!B.cars[seat].plan"
+  },
+  {
+   "id": "finished-no-plan",
+   "text": "A finished car does not plan",
+   "predicate": "!B.cars[seat].fin"
+  },
+  {
+   "id": "engine-nonnegative",
+   "text": "Engine heat is never negative",
+   "predicate": "A.cars.every(k => k.eng >= 0)"
+  },
+  {
+   "id": "no-reversing",
+   "text": "Cars never move backwards",
+   "predicate": "A.cars.every((k, i) => k.pos >= B.cars[i].pos)"
+  },
+  {
+   "id": "two-per-space",
+   "text": "At most 2 racing cars share a space",
+   "predicate": "A.cars.filter(k => !k.fin).every(k => A.cars.filter(o => !o.fin && o.pos === k.pos).length <= 2)"
+  },
+  {
+   "id": "played-from-hand",
+   "text": "Played cards come from the hand",
+   "predicate": "A.cars[seat].plan ? (() => { const h = B.cars[seat].hand.slice(); return A.cars[seat].plan.cards.every(x => { const j = h.indexOf(x); if (j < 0) return false; h.splice(j, 1); return true; }); })() : null"
+  },
+  {
+   "id": "card-conservation",
+   "text": "Planning neither creates nor destroys the car's cards",
+   "predicate": "(X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(A) === (X => { const k=X.cars[seat]; return k.hand.length + k.deck.length + (k.disc||[]).length + (k.plan ? k.plan.cards.length : 0); })(B)"
+  },
+  {
+   "id": "round-monotonic",
+   "text": "The round counter never goes back",
+   "predicate": "A.round >= B.round"
+  },
+  {
+   "id": "laps-fixed",
+   "text": "The number of laps never changes during a race",
+   "predicate": "A.laps === B.laps"
+  },
+  {
+   "id": "over-is-final",
+   "text": "Once the race is over it stays over",
+   "predicate": "B.over ? !!A.over : null"
+  },
+  {
+   "id": "rank-complete",
+   "text": "A finished race ranks every car",
+   "predicate": "A.over ? A.rank.length === A.cars.length : null"
+  }
+ ]
+}
