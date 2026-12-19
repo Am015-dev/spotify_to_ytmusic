@@ -14,6 +14,9 @@ window.phFit=function(asp){if(!phOn()||typeof V3==="undefined"||!V3.cam)return f
   for(let k=0;k<12;k++){const a=k/12*Math.PI*2;pts.push(new T.Vector3(Math.cos(a)*4.6,.2,Math.sin(a)*4.6),new T.Vector3(Math.cos(a)*3.2,6.2,Math.sin(a)*3.2))}
   if(n>=5)for(const [x,z] of [[16.4,-10.6],[16.4,-2.2],[8.2,-10.6],[8.2,-2.2]])pts.push(new T.Vector3(x,.3,z));
   let mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;for(const p of pts){mnx=Math.min(mnx,p.x);mxx=Math.max(mxx,p.x);mnz=Math.min(mnz,p.z);mxz=Math.max(mxz,p.z)}
+  // 19 Dec: frame the arena in the part of the canvas the bottom stack (dice tray, actions, opening card) leaves clear
+  const cv=V3.r&&V3.r.domElement,H=cv?cv.clientHeight:0,vh=H?Math.max(H*.4,Math.min(H,phOcc()-cv.getBoundingClientRect().top-6)):0;V3.phOcc=H?phOcc():0;
+  cam.clearViewOffset();if(vh&&vh<H-2)asp=asp*H/vh;
   cam.fov=asp<1?34:30;cam.aspect=asp;cam.updateProjectionMatrix();
   const el=Math.max(0,Math.min(1,(1.25-asp)/.45));/* portrait looks down more */
   const off=V3.camOff=new T.Vector3(0,17+el*3,10.5-el*2.5);V3.look.set((mnx+mxx)/2,1.2,(mnz+mxz)/2+.4);
@@ -21,7 +24,11 @@ window.phFit=function(asp){if(!phOn()||typeof V3==="undefined"||!V3.cam)return f
   const ok=()=>{cam.lookAt(V3.look);cam.updateMatrixWorld();for(const p of pts){v.copy(p).project(cam);if(Math.abs(v.x)>mx||Math.abs(v.y)>my||v.z>1)return false}return true};
   const fits=k=>{for(const sw of [.9,-.9]){cam.position.copy(V3.look).addScaledVector(off,k);cam.position.x+=sw;if(!ok())return false}return true};
   let lo=.3,hi=5;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(fits(m))hi=m;else lo=m}V3.camK=hi;
-  const d=off.length()*hi;V3.scene.fog.near=Math.max(34,d+4);V3.scene.fog.far=Math.max(105,d+72);return true};
+  const d=off.length()*hi;V3.scene.fog.near=Math.max(34,d+4);V3.scene.fog.far=Math.max(105,d+72);
+  if(vh&&vh<H-2){const W=cv.clientWidth;cam.setViewOffset(W,vh,0,0,W,H)}return true};
+// top of the bottom stack inside the board (layout boxes, so a die hidden mid-resolve does not move the camera)
+function phOcc(){const cv=V3.r.domElement,r=cv.getBoundingClientRect();let t=r.bottom;for(const id of ['choice','dicewrap','obact']){const e=$ph(id);if(!e||!e.closest('#ob'))continue;const b=e.getBoundingClientRect();if(b.height<8||getComputedStyle(e).display==='none')continue;if(b.top>r.top+r.height*.3)t=Math.min(t,b.top)}return t}
+setInterval(()=>{try{if(phOn()&&typeof V3!=='undefined'&&V3.cam&&V3.r&&Math.abs(phOcc()-(V3.phOcc||0))>12&&typeof resize3D==='function')resize3D()}catch(e){}},400);
 // the tap finder for monsters: nearest monster within 44 px of the finger when the ray misses every mesh
 window.phNearMon=function(ev){if(!V3.cam||!V3.mons)return -1;const r=ev.target.getBoundingClientRect();let best=-1,bd=44;
   V3.mons.forEach((o,k)=>{const v=o.g.position.clone().add(new THREE.Vector3(0,2.2,0)).project(V3.cam);const x=r.left+(v.x+1)/2*r.width,y=r.top+(1-v.y)/2*r.height;const d=Math.hypot(ev.clientX-x,ev.clientY-y);if(d<bd){bd=d;best=k}});return best};

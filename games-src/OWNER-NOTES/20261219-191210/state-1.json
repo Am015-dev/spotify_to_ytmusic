@@ -1,0 +1,361 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/via-tessera/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-19T19:11:27.378Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "play",
+   "active": 0,
+   "turn": 2,
+   "players": 2,
+   "seed": 21,
+   "over": false,
+   "mode": "vs",
+   "level": "easy",
+   "busy": false,
+   "lastLog": [
+    "You plays Trader.",
+    "Rival plays Builder.",
+    "Rival moves a ship.",
+    "Rival builds in Saltara.",
+    "Rival builds in Byrsa."
+   ]
+  },
+  "G": {
+   "v": 1,
+   "rs": 2711589992,
+   "np": 2,
+   "cur": 0,
+   "turn": 2,
+   "phase": "play",
+   "pend": null,
+   "log": [
+    "A new game begins.",
+    "You plays Trader.",
+    "Rival plays Builder.",
+    "Rival moves a ship.",
+    "Rival builds in Saltara.",
+    "Rival builds in Byrsa."
+   ],
+   "ender": -1,
+   "left": -1,
+   "lastPlayed": 1,
+   "seed": 21,
+   "pl": [
+    {
+     "name": "You",
+     "ai": null,
+     "coins": 8,
+     "goods": {
+      "brick": 1,
+      "food": 2,
+      "tool": 1,
+      "wine": 1,
+      "cloth": 1
+     },
+     "hand": [
+      0,
+      2
+     ],
+     "disc": [
+      3
+     ],
+     "houses": [],
+     "cols": [
+      {
+       "t": "L",
+       "at": {
+        "c": "caput"
+       }
+      },
+      {
+       "t": "S",
+       "at": {
+        "c": "caput"
+       }
+      },
+      {
+       "t": "L",
+       "at": null
+      },
+      {
+       "t": "L",
+       "at": null
+      },
+      {
+       "t": "S",
+       "at": null
+      },
+      {
+       "t": "S",
+       "at": null
+      }
+     ],
+     "laurel": false
+    },
+    {
+     "name": "Rival",
+     "ai": "easy",
+     "coins": 3,
+     "goods": {
+      "brick": 0,
+      "food": 0,
+      "tool": 1,
+      "wine": 1,
+      "cloth": 1
+     },
+     "hand": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      21
+     ],
+     "disc": [
+      1
+     ],
+     "houses": [
+      "saltara",
+      "byrsa"
+     ],
+     "cols": [
+      {
+       "t": "L",
+       "at": {
+        "c": "caput"
+       }
+      },
+      {
+       "t": "S",
+       "at": {
+        "r": "s62"
+       }
+      },
+      {
+       "t": "L",
+       "at": null
+      },
+      {
+       "t": "L",
+       "at": null
+      },
+      {
+       "t": "S",
+       "at": null
+      },
+      {
+       "t": "S",
+       "at": null
+      }
+     ],
+     "laurel": false
+    }
+   ],
+   "city": {
+    "iscadun": {
+     "g": "brick",
+     "h": []
+    },
+    "thamesa": {
+     "g": "wine",
+     "h": []
+    },
+    "rhenum": {
+     "g": "cloth",
+     "h": []
+    },
+    "danuvia": {
+     "g": "tool",
+     "h": []
+    },
+    "somesa": {
+     "g": "brick",
+     "h": []
+    },
+    "savana": {
+     "g": "food",
+     "h": []
+    },
+    "pontica": {
+     "g": "food",
+     "h": []
+    },
+    "sequana": {
+     "g": "tool",
+     "h": []
+    },
+    "garumna": {
+     "g": "tool",
+     "h": []
+    },
+    "saltara": {
+     "g": "brick",
+     "h": [
+      1
+     ]
+    },
+    "brigo": {
+     "g": "brick",
+     "h": []
+    },
+    "tagora": {
+     "g": "food",
+     "h": []
+    },
+    "turia": {
+     "g": "cloth",
+     "h": []
+    },
+    "byrsa": {
+     "g": "food",
+     "h": [
+      1
+     ]
+    },
+    "rusica": {
+     "g": "wine",
+     "h": []
+    },
+    "alpina": {
+     "g": "cloth",
+     "h": []
+    },
+    "aquila": {
+     "g": "wine",
+     "h": []
+    },
+    "trinacra": {
+     "g": "tool",
+     "h": []
+    },
+    "illyra": {
+     "g": "brick",
+     "h": []
+    },
+    "glaucis": {
+     "g": "food",
+     "h": []
+    },
+    "leptara": {
+     "g": "food",
+     "h": []
+    },
+    "silphia": {
+     "g": "tool",
+     "h": []
+    },
+    "halysa": {
+     "g": "wine",
+     "h": []
+    },
+    "pamphyla": {
+     "g": "cloth",
+     "h": []
+    },
+    "bosphora": {
+     "g": "brick",
+     "h": []
+    },
+    "orontes": {
+     "g": "brick",
+     "h": []
+    },
+    "murex": {
+     "g": "food",
+     "h": []
+    },
+    "pharia": {
+     "g": "brick",
+     "h": []
+    },
+    "nilopolis": {
+     "g": "wine",
+     "h": []
+    },
+    "rosaria": {
+     "g": "tool",
+     "h": []
+    }
+   },
+   "prov": {
+    "caledra": {
+     "g": "wine",
+     "up": true
+    },
+    "aurenia": {
+     "g": "tool",
+     "up": true
+    },
+    "iberra": {
+     "g": "cloth",
+     "up": true
+    },
+    "silvana": {
+     "g": "cloth",
+     "up": true
+    },
+    "latria": {
+     "g": "cloth",
+     "up": true
+    },
+    "numara": {
+     "g": "wine",
+     "up": true
+    },
+    "carpia": {
+     "g": "food",
+     "up": true
+    },
+    "thessia": {
+     "g": "food",
+     "up": true
+    },
+    "syrtica": {
+     "g": "tool",
+     "up": true
+    },
+    "anatra": {
+     "g": "cloth",
+     "up": true
+    },
+    "levantia": {
+     "g": "food",
+     "up": true
+    },
+    "nilora": {
+     "g": "wine",
+     "up": true
+    }
+   },
+   "deck": [
+    12,
+    14,
+    19,
+    18,
+    15,
+    20,
+    17,
+    16
+   ],
+   "disp": [
+    7,
+    10,
+    11,
+    6,
+    8,
+    9,
+    13
+   ],
+   "pm": 1
+  }
+ }
+}
