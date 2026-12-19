@@ -20,7 +20,7 @@
     st = { on: o && typeof o.on === 'boolean' ? o.on : cfg.defaultOn !== false, seen: (o && o.seen && typeof o.seen === 'object') ? o.seen : {} };
   }
   function save() { var s = JSON.stringify(st); mem = s; try { localStorage.setItem(key(), s); } catch (e) {} }
-  function vp() { if (window.GXV) { try { var m = GXV.now(); if (m && m.w) return { w: m.w, h: m.h }; } catch (e) {} } return { w: innerWidth, h: innerHeight }; }
+  function vp() { if (window.GXV) { try { var m = GXV.now(), k = window.GXW ? GXW.z : 1; if (m && m.w) return { w: m.w * k, h: m.h * k }; } catch (e) {} } return { w: innerWidth, h: innerHeight }; }
   function norm(r) { var o = { left: r.left, top: r.top, width: r.width, height: r.height }; o.right = o.left + o.width; o.bottom = o.top + o.height; o.cx = o.left + o.width / 2; o.cy = o.top + o.height / 2; return o; }
   function toRect(t) {
     try {

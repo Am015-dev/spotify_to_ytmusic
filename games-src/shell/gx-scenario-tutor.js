@@ -119,6 +119,7 @@
   // chip in the same band; the arrow on the card's edge points at the hinted target. Off by default: no game changes until it opts in.
   var dockKey = '';
   function reserve(side, h) {
+    if (window.GXW && GXW.z !== 1) h = Math.round(h / GXW.z);   // the card is measured in window px, .gx-main's margin is zoomed
     var k = side ? side + h : '', de = D.documentElement; if (k === dockKey) return; dockKey = k;
     de.classList.remove('gxst-dock-top', 'gxst-dock-bottom');
     if (side) { de.classList.add('gxst-dock-' + side); de.style.setProperty('--gxst-dock-h', h + 'px'); } else de.style.removeProperty('--gxst-dock-h');

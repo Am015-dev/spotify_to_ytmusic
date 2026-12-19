@@ -114,6 +114,23 @@ def inject_menu(html_path):
     t = t[:i] + blk + t[i:] if i >= 0 else blk + t
     pathlib.Path(html_path).write_text(t, encoding="utf-8")
 
+# gx-wide.js (shell): big-PC scale-up of narrow-card layouts. On for every game; list a slug here to opt it out (and say why).
+WIDE_OFF = {
+    "emberclimb",     # its Goal modal grows over the reward buttons under the zoom (gate-wide covered 1 -> 4)
+    "gloamwar",       # its own lesson card is placed from rects in px: under the zoom it lands on the Start button
+    "twin-thrones",   # its own coach bubble and card peek are placed from rects in px: under the zoom they cover the cards
+}
+
+def inject_wide(html_path, slug):
+    """shell/gx-wide.js last in <head>: landscape >= 1280 px only, zooms the root when the game's content fills < 45% of the window."""
+    if slug in WIDE_OFF: return
+    t = pathlib.Path(html_path).read_text(encoding="utf-8")
+    if 'id="gx-wide"' in t: return
+    blk = '<script id="gx-wide">' + (SRC / "shell" / "gx-wide.js").read_text(encoding="utf-8").replace("</", "<\\/") + '</script>\n'
+    i = t.find("</head>")
+    t = t[:i] + blk + t[i:] if i >= 0 else blk + t
+    pathlib.Path(html_path).write_text(t, encoding="utf-8")
+
 def timed(slug, name, fn):
     t = time.time(); r = fn(); dt = time.time() - t
     TIMES.append((slug, name, round(dt, 1)))
@@ -196,6 +213,7 @@ def main():
             shutil.copyfile(built, out / s / "index.html")
             inject_lab(out / s / "index.html")
             inject_menu(out / s / "index.html")
+            inject_wide(out / s / "index.html", s)
             status[s], why[s] = "BUILT", ""
         print(f"[build] {s:18} {status[s]} {why[s]}", flush=True)
 
