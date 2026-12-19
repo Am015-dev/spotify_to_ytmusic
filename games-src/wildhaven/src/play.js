@@ -725,7 +725,7 @@ var WHP = (function () {
     // full screen, story first: who keeps the land, then the numbers; no close button (Play again or Title)
     var old = $('#wh-final'); if (old) old.remove();
     var ov = el('div'); ov.id = 'wh-final'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Result');
-    var cd = el('div', 'wh-fcard' + (won ? ' wh-fwon' : ''));
+    var cd = el('div', 'wh-fcard gx-endsheet' + (won ? ' wh-fwon' : ''));
     var riv = G.n > 1 ? seatName(order.filter(function (q) { return q !== H; })[0]) : '';
     cd.appendChild(el('div', 'wh-fk', G.solo ? 'Solo game' : 'Ribbon Day'));
     var rt0 = w.querySelector('.wh-rtitle'); cd.appendChild(el('h2', 'wh-rtitle', G.solo ? (rt0 ? rt0.textContent : '') : won ? 'Wildhaven wins the ribbon!' : riv + ' takes the ribbon'));

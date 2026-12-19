@@ -103,20 +103,23 @@
   function modal(node) { ['keydown', 'keyup', 'keypress', 'pointerdown', 'touchstart', 'click', 'wheel'].forEach(function (k) { node.addEventListener(k, stopKeys); }); D.body.appendChild(node); }
   function closeAll() { if (box) { box.remove(); box = null; } if (list) { list.remove(); list = null; } }
 
+  var NOSHOT = { svg: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>'), err: 'screenshot failed or timed out' };
+  function safe(p) { return new Promise(function (res) { var t = setTimeout(function () { res(NOSHOT); }, 12000); p.then(function (v) { clearTimeout(t); res(v); }, function () { clearTimeout(t); res(NOSHOT); }); }); }
   var pending = null;   // the frame frozen at F1 / Bug tap, rendering in the background
   function startNote() {
     if (box) return;
     closeAll();
-    var f = freeze(); f.shot = render(f);   // frozen before the box exists
+    var f = freeze(); f.shot = safe(render(f));   // frozen before the box exists
     box = el('div', 'gxdev-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bug note');
-    var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', 'gxdev-pri', 'Add'), cancel = el('button', '', 'Cancel');
+    var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', '', 'Add'), sendNow = el('button', 'gxdev-pri', 'Add + Send'), cancel = el('button', '', 'Cancel');
     ta.placeholder = 'What is wrong here?'; ta.setAttribute('aria-label', 'Note');
-    row.appendChild(cancel); row.appendChild(add); box.appendChild(h); box.appendChild(ta); box.appendChild(row); modal(box);
+    row.appendChild(cancel); row.appendChild(add); row.appendChild(sendNow); box.appendChild(h); box.appendChild(ta); box.appendChild(row); modal(box);
     setTimeout(function () { ta.focus(); }, 30);
     cancel.onclick = closeAll;
     add.onclick = function () { var it = { note: ta.value.trim() || '(no text)', state: f.state, shot: null }; queue.push(it); count(); closeAll();
       f.shot.then(function (s) { it.shot = s; }); toast('Note ' + queue.length + ' queued'); };
-    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAll(); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); add.onclick(); } });
+    sendNow.onclick = function () { add.onclick(); setTimeout(function () { openList(); var b = list && list.querySelector('.gxdev-pri'); if (b) b.click(); }, 0); };
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAll(); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendNow.onclick(); } });
   }
   function openList() {
     closeAll();
@@ -141,9 +144,23 @@
       return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, state: it.state }; }) };
     });
   }
-  function post(b) {
-    return fetch('/__report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  function shrink(u) {   // png data URL -> small jpeg, so a GET-chunk upload stays short
+    return new Promise(function (res) { if (!u || !/^data:image\/png/.test(u)) return res(u);
+      var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
+  }
+  function postChunks(b) {   // fallback when POST never arrives (some preview proxies drop POST bodies): small GETs, same origin path
+    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: j ? null : null }); }); })).then(function (items) {
+      var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+        id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), base = new URL('../__report/chunk', location.href).href, i = 0, last = null;
+      function one(k) { return fetch(base + '?id=' + id + '&i=' + k + '&n=' + n + '&d=' + enc.slice(k * N, (k + 1) * N)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+      function next() { if (i >= n) return Promise.resolve(last);   // 6 requests in flight; the reply to the last one carries the saved dir
+        var ks = []; while (ks.length < 6 && i < n) ks.push(i++);
+        return Promise.all(ks.map(one)).then(function (rs) { rs.forEach(function (j) { if (j && j.dir) last = j; }); return next(); }); }
+      return next(); });
+  }
+  function post(b) {   // always the small-GET path: big POST bodies are dropped by some preview proxies and then hang
+    return postChunks(b).then(function (r) { if (!r || !r.dir) throw new Error('not saved'); return r; });
   }
   function textBundle(b) {
     return b.items.map(function (it) { var s = it.state, g = s.game || {};

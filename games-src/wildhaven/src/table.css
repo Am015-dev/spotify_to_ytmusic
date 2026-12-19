@@ -857,3 +857,7 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 .wht-cpic, .wh-cart { background-color: #eadbb8; }
 /* review r6 lesson guide: in a lesson the coach bubble stands next to its target on the table too (it was hidden; a line under the board pointed at blank slots) */
 body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-index: 70; }
+/* shell opt-in: result card is a .gx-endsheet; keep the 16 px frame of #wh-final (the shell rule alone would let it touch the edges) */
+#wh-final .wh-fcard.gx-endsheet.gx-endsheet { max-height: calc(100dvh - 32px - var(--sat, 0px) - var(--sab, 0px)); }
+/* title screen: the settings gear sits under the header icons, not on the Undo button */
+.wh-start .wh-gear { top: 60px; }

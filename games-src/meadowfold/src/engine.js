@@ -112,9 +112,10 @@ var E = (function () {
     if (!legal(m)) return false;
     var s = seat(), T = G.turn;
     if (m.t === 'spirit') { var id = s.offer[m.i]; s.spirit = { id: id, placed: false }; s.offer = null; log(s.name + ' keeps ' + card(id).name + '.'); return true; }
-    if (m.t === 'take') { T.took = m.i; T.hand = G.central[m.i]; G.central[m.i] = []; log(s.name + ' takes pocket ' + (m.i + 1) + '.'); return true; }
+    var verb = s.name === 'You' ? 'take' : 'takes';
+    if (m.t === 'take') { T.took = m.i; T.hand = G.central[m.i]; G.central[m.i] = []; log(s.name + ' ' + verb + ' pocket ' + (m.i + 1) + '.'); return true; }
     if (m.t === 'place') { var c = T.hand.splice(m.h, 1)[0]; (s.board[m.k] = s.board[m.k] || []).push(c); T.placed.push(m.k); return true; }
-    if (m.t === 'card') { var cid = G.row.splice(m.i, 1)[0]; s.cards.push({ id: cid, left: card(cid).pts.length }); T.tookCard = true; log(s.name + ' takes ' + card(cid).name + '.'); return true; }
+    if (m.t === 'card') { var cid = G.row.splice(m.i, 1)[0]; s.cards.push({ id: cid, left: card(cid).pts.length }); T.tookCard = true; log(s.name + ' ' + verb + ' ' + card(cid).name + '.'); return true; }
     if (m.t === 'swap') { G.row.splice(m.i, 1); G.row.splice(m.i, 0, G.deck.shift()); T.swapped = true; return true; }
     if (m.t === 'cube') {
       if (m.ci === 'S') { s.cubes[m.k] = 'S' + s.spirit.id; s.spirit.placed = true; log(s.name + ' settles ' + card(s.spirit.id).name + '.'); return true; }

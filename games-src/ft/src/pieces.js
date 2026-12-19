@@ -66,3 +66,14 @@ function ptLegBtn(){const l=$('#line');if(!l||!G)return;let b=$('#plegb');if(!b)
 // ---------- feel: the people hop onto each tile they are dropped on ----------
 (function(){if(typeof animate!=='function')return;const o=animate;let last=0;animate=function(){const r=o.apply(this,arguments);try{const mv=G&&G.move,n=mv?mv.drops.length:0;
   if(mv&&n>last&&typeof juOk==='function'&&juOk()){const te=tileEl(mv.at),ms=te&&te.querySelector('.ms');if(ms)juCls(ms,'pthop',260)}last=n}catch(e){}return r}})();
+// ---------- the mats remember for you (owner, 19 Dec): a token that arrives on a mat pops; each player's last tile keeps their flag ----------
+const TRAY={was:{},last:{}};
+(function(){const o=renderSeats;renderSeats=function(){const r=o.apply(this,arguments);if(!G)return r;
+  for(const e of document.querySelectorAll('#seats .sch')){const s=e.dataset.seat;for(const t of e.querySelectorAll('.tk[data-k]')){const k=s+':'+t.dataset.k,n=+t.textContent;if(TRAY.was[k]!=null&&n>TRAY.was[k])t.classList.add('up');TRAY.was[k]=n}
+    for(const k in TRAY.was)if(k.startsWith(s+':')&&!e.querySelector(`.tk[data-k="${k.slice(s.length+1)}"]`))TRAY.was[k]=0}
+  return r}})();
+(function(){const o=renderGrid;renderGrid=function(){const r=o.apply(this,arguments);if(!G)return r;
+  if(G.seed!==TRAY.seed){TRAY.seed=G.seed;TRAY.last={};TRAY.was={}}if(G.act&&G.act.tile!=null)TRAY.last[G.cur]=G.act.tile;
+  for(const s in TRAY.last){const e=document.querySelector(`#grid .tile[data-tile="${TRAY.last[s]}"]`);if(!e||!G.pl[s])continue;
+    e.insertAdjacentHTML('beforeend',`<i class="lastmk" style="--pc:${PCOL[s]};--o:${s}" title="${esc(seatName(G.pl[s]))}'s last move" aria-hidden="true"></i>`)}
+  return r}})();
