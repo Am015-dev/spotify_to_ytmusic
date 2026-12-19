@@ -254,7 +254,7 @@ var WHT = (function () {
   function lift(id, fn, picked) {
     WHP.zoom(id);
     var z = document.querySelector('.gx-drawer.on .wh-zoom'); if (!z || !fn) return;
-    var k = (top(WHP.game()) || {}).k, b = el('button', 'wht-liftgo wht-pulse', picked && k === 'keep' ? 'Put it back' : (LIFT[k] || 'Play this card'));
+    var k = (top(WHP.game()) || {}).k, b = el('button', 'wht-liftgo wht-pulse', picked && (k === 'keep' || WHP.plan().pickDrop) ? 'Put it back' : (LIFT[k] || 'Play this card'));
     b.type = 'button'; b.setAttribute('data-gx-primary', '1');
     b.onclick = function (e) { e.stopPropagation(); try { GX.close(); } catch (x) { } fn(); };
     z.insertBefore(b, z.firstChild);
@@ -318,7 +318,7 @@ var WHT = (function () {
     var tr = R.tray, ev0 = $('#wh-event'); if (ev0 && ev0.parentNode === tr) tr.removeChild(ev0);   // keep the story card alive across re-renders
     tr.innerHTML = '';
     var t = top(G), k = t && t.k;
-    var addTok = function (label, fn, cls) { var b = el('button', 'wht-tok wht-lit' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('data-tok', TOK.length); b.setAttribute('data-k', 'tok-' + label); b.appendChild(el('span', '', shortLab(label))); TOK.push(fn); tr.appendChild(b); return b; };
+    var addTok = function (label, fn, cls) { var b = el('button', 'wht-tok wht-lit' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('data-tok', TOK.length); b.setAttribute('data-k', 'tok-' + label); b.appendChild(el('span', '', shortLab(label).replace(/X-token/g, 'X\u2011token'))); TOK.push(fn); tr.appendChild(b); return b; };
     var ev = ev0 || $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }   // a story card waits for you even if the rival is next
     if (!mine) return;
     var prim = P.primary;
@@ -737,7 +737,7 @@ var WHT = (function () {
           if (!said && newC.length && s.hand[seat].length > b.hand[seat].length) said = who(G, seat) + (seat === H ? ' took ' : ' took ') + (newC.length === 1 ? 'a new card' : numw(newC.length) + ' new cards'); }
         if (s.slots[seat] !== b.slots[seat]) { mark('slots'); fresh = true; s.actSeat = seat; s.act = p.slots[0]; var ac = q('act-' + seat + '-' + p.slots[0]); ringOn(ac, 'slots'); }
         if (s.spons[seat] !== b.spons[seat]) mark('sponsor');
-        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + (WHP.state().ai && seat === H ? ' got ' : ' took ') + numw(s.m[seat] - b.m[seat]) + ' coins';   // money that arrives on the rival's turn (income) is 'got', not 'took'
+        if (!said && s.m[seat] > b.m[seat] && !newA.length) said = who(G, seat) + (WHP.state().ai && seat === H ? ' got ' : ' took ') + numw(s.m[seat] - b.m[seat]) + (s.m[seat] - b.m[seat] === 1 ? ' coin' : ' coins');   // money that arrives on the rival's turn (income) is 'got', not 'took'
         if (!said && s.cons[seat] > b.cons[seat]) said = who(G, seat) + ' gained conservation points';
         if (!said && s.rep[seat] > b.rep[seat]) said = who(G, seat) + ' gained some reputation';
       });

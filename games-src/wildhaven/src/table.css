@@ -819,3 +819,5 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 66px; }   /* a journey start deals 10: still two rows (5 a row) */
 #wht.wht-ph .wht-hand.wht-many:has(> .wht-card:nth-child(11)) { --cw: 54px; }
 #wht.wht-sl.wht-handon .wht-hand.wht-many:has(> .wht-card:nth-child(9)) { --cw: 43px; --ch: 60px; }
+#wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { max-width: 100%; box-sizing: border-box; }   /* the X-token pill stays inside the right column (its right end was cut by the screen edge at 1912 wide) */
+@media (min-width: 1024px) { html body #wht .wht-tok.wht-xtok small { font-size: 16px !important; } #wht.wht-pc .wht-dock > .wht-tray .wht-tok.wht-xtok { border-radius: 18px; padding: 8px 14px; } }   /* PC: 16px floor beats the shell small-text rule; a rounded box gives the 3-line text its inset */
