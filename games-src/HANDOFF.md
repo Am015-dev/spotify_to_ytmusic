@@ -1,5 +1,24 @@
 # Handoff: start a new session from this file
 
+## ORCHESTRATOR HANDOFF (written 19 Dec 2026, previous orchestrator stopped at owner's order)
+
+### Owner's standing orders (latest, override older notes)
+- You are the COORDINATOR: assign workers, deploy, verify, report. Inform the owner only when asked, when something is broken, or when he must approve.
+- Workers are SEPARATE sessions (mcp create_session, title prefixed with the date, permission_mode auto), never background Agent tasks. Max 10 running at once; the owner wants 10 always running while work exists. Blocked-on-approval sessions do not count as running.
+- Look at contact sheets (games-src/scripts/contact-sheet.js, phone + pc) BEFORE every deploy. Done = independent audit, not a worker's report.
+- Real game names only in chat, never in repo/site. No AI attribution in commits. Never edit Mainhattan Overdrive. Never run --approve-visual without the owner saying "approve <game> screens".
+- Cost rules (owner's guide, COST-RULES.md): short conversations, one task per session, Opus only for open design/cross-system/review, Sonnet for well-specified code, Haiku for mechanical; never switch model mid-task; effort low/medium by default; no bulk pasted output; delegate wide searches; fresh session between tasks.
+
+### State (19 Dec, branch alex/brave-carson-rbpmlk, last deploy 11 Dec 17:50 UTC)
+- LIVE (deployed 11 Dec): Wildhaven (PC redesign, story card fit), Doorkick Dungeon, Hollowbough, Stitchwise, Crown City Smash, Cauldron Fair, Perch & Plume, Onyx Atelier, Sunglaze, Sands of Qamar (older build).
+- PUSHED, NOT DEPLOYED (deploy after looking at sheets, one build-all call): Wickdeep (gate fix wd-move, 27/27), Final Approach, Meadowfold, Vinegrave, Redline Rally, Short Fuse, Via Tessera (not a build-all slug; check how it deploys), Wildhaven phone/PC final2, Doorkick 9+ card hand.
+- NEEDS OWNER APPROVAL (visual baselines, classifier denies me): Basileia (3 baselines), Eternal Decks (real co-op Stage A rebuild; shelf blurb in games/index.html still says Roguelike deckbuilder; update at deploy), Sands of Qamar (3 phone baselines).
+- Work stuck in blocked worker sessions (needed Bash approval, unpushed): Rampart & Vine, Twin Thrones, Kaiten Kitchen, Sands round 3, first Hollowbough. Re-run those playthroughs as fresh sessions (permission_mode auto).
+- Open items: Wildhaven (review round4: none of Wildhaven/Onyx/Sunglaze/Perch reach 7 on every row; see REVIEWS/round4-review.md), Wickdeep small phone board (REVIEWS/wickdeep-round4-final.md), Basileia 26/60 chapters failing balance + chapter 2 (REVIEWS/basileia-retune-final.md), Crown City Smash tiny text (REVIEWS/crowncity-final2.md), Eternal Decks stages B-F not started, shelf What's new has entries up to 11 Dec.
+- Deploy: cd games-src && npm ci --ignore-scripts && bash scripts/baselines.sh pull && VIS_SLUGS="," python3 scripts/build-all.py --deploy <slugs>; then git checkout -- games/mainhattan-overdrive/offline.json games/status.json; add-update.py entries; explicit git add; fetch+merge+push; verify live md5 after the Pages run (~10 min).
+- Scratch files from workers are untracked (retune-verify.js etc.); do not commit them blindly.
+
+
 Older notes (everything from "Nightrun TIMING" down, and all shelf-wide history) moved to games-src/HANDOFF-ARCHIVE.md on 21 Oct 2026. Nothing was deleted.
 
 
