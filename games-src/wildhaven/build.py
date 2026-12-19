@@ -25,7 +25,7 @@ SHELL_JS = [('gx-scenario.js', os.path.join(SH, 'gx-scenario.js')), ('scn-table.
             ('gx-tutor.js', os.path.join(SH, 'gx-tutor.js')), ('gx-campaign.js', os.path.join(SH, 'gx-campaign.js')), ('gx-stage-end.js', os.path.join(SH, 'gx-stage-end.js')),
             ('gameaudio.js', os.path.join(SP, 'audio', 'gameaudio.js')), ('gx-music.js', os.path.join(SH, 'gx-music.js'))]
 ENGINE_JS = ['data.js', 'names.js', 'map.js', 'effects.js', 'engine.js', 'ai.js', 'scenarios.js']
-UI_JS = ['art.js', 'sfx.js', 'render.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js', 'zoo.js', 'table.js']
+UI_JS = ['art.js', 'sfx.js', 'render.js', 'design.js', 'play.js', 'windows.js', 'lessons.js', 'journey.js', 'fx.js', 'zoo.js', 'table.js', 'dev.js']
 OPTIONAL = {'scn-table.js', 'scn-journey.js'} | set(UI_JS)
 
 SRC = [(n, p, n in OPTIONAL) for n, p in SHELL_JS] + [(f, os.path.join(S, f), False) for f in ENGINE_JS] + [(f, os.path.join(S, f), True) for f in UI_JS]
@@ -43,8 +43,10 @@ for f, p, optional in SRC:
     src = rd(p)
     if f == 'data.js': src = pre + src
     js.append('<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
+js.append('<script>\n' + rd(os.path.join(SH, 'gx-devreport.js')) + '\n</script>')   # dev bug notes: inert unless ?dev=1
 body = body.replace('<!--SCRIPTS-->', '\n'.join(js))
 out = h + body
+out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())   # md5 of the build (with the placeholder), shown in dev bug notes
 open(os.path.join(D, 'wildhaven.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
 print('wildhaven.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present;',
