@@ -170,13 +170,13 @@
     var map = el('div', 'gxc-map'), path = el('div', 'gxc-path');
     map.appendChild(path); s.appendChild(map);
     // nodes zigzag down a winding road; each act gets a banner and its own tint
-    var X = [50, 78, 50, 22], rows = [], y = 0, ROW = 74, BAN = 46, nextOpen = null;
+    var LY = O.layout || {}, X = LY.xs || [50, 78, 50, 22], rows = [], y = 0, ROW = LY.row || 74, BAN = LY.ban || 46, nextOpen = null;   // O.layout {row, ban, xs, gap}: a game may space the map out; gap: the road breaks under each act banner
     list.forEach(function (c, i) {
       if (!i || c.act !== list[i - 1].act) {
         var a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0] || { title: 'Act ' + c.act };
         rows.push({ banner: a, y: y }); y += BAN;
       }
-      rows.push({ c: c, y: y, x: X[i % 4] }); y += ROW;
+      rows.push({ c: c, y: y, x: X[i % X.length] }); y += ROW;
       if (!nextOpen && isOpen(c) && !(P.ch[c.id] && P.ch[c.id].beaten)) nextOpen = c;
     });
     var H = y + 20; path.style.height = H + 'px';
@@ -188,7 +188,7 @@
     var d = '';
     pts.forEach(function (p, i) {
       var cy = p.y + 30;
-      if (!i) d = 'M' + p.x + ' ' + cy; else { var q = pts[i - 1], qy = q.y + 30, my = (qy + cy) / 2; d += ' C' + q.x + ' ' + my + ' ' + p.x + ' ' + my + ' ' + p.x + ' ' + cy; }
+      if (!i || (LY.gap && p.c.act !== pts[i - 1].c.act)) d += (d ? ' ' : '') + 'M' + p.x + ' ' + cy; else { var q = pts[i - 1], qy = q.y + 30, my = (qy + cy) / 2; d += ' C' + q.x + ' ' + my + ' ' + p.x + ' ' + my + ' ' + p.x + ' ' + cy; }
     });
     ['gxc-road-edge', 'gxc-road-fill', 'gxc-road-dash'].forEach(function (k) { var pa = doc.createElementNS(svgNS, 'path'); pa.setAttribute('d', d); pa.setAttribute('class', k); pa.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(pa); });
     path.appendChild(svg);
