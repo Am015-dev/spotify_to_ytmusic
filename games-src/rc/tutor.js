@@ -41,7 +41,7 @@ const cwx=()=>{try{return (viewState()||G).lastWx||{}}catch(e){return {}}};
 // kind: 'rule' (first time it matters), 'move' (a good or poor choice, one line why), 'rival' (what the island just did to us)
 const COACH_RULES=[
  {id:'goal',when:()=>!!G&&G.round===1,say:"Our ship is gone. Build a fire and stack 15 wood by day 12. A ship will see it."},
- {id:'pick',when:()=>cplan()&&G.round===1&&!!COACH.done.goal,say:"Pick a pawn, then a glowing place.  shows a good plan."},
+ {id:'pick',when:()=>cplan()&&G.round===1&&!!COACH.done.goal,say:"Pick a pawn, then a glowing place. The lightbulb shows a good plan."},
  {id:'pawns',when:()=>cplan()&&G.round===1&&G.plan.acts.some(a=>a.pw.length),say:"Each pawn does one job. I cook and heal, the Carpenter builds, Friday helps."},
  {id:'dice',when:()=>cplan()&&!!G.plan.acts.find(a=>a.pw.length===1&&actNeed(a).roll),say:"One pawn alone rolls dice and can fail or get hurt. A second pawn makes it sure."},
  {id:'sure',kind:'move',when:()=>cplan()&&!!G.plan.acts.find(a=>a.pw.length>=2),say:"Good move: two pawns, no dice. A sure thing."},

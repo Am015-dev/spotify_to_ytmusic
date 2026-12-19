@@ -75,6 +75,11 @@ class H(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(u.query)
+        pp = [x for x in u.path.split('/') if x]
+        if pp and len(pp) <= 2 and (len(pp) == 1 or pp[1] == 'index.html') and 'dev' not in qs and 'scn' not in qs and pp[0] != 'dev' \
+                and os.path.isfile(os.path.join(self.directory, pp[0], 'index.html')):   # every game page opens with the bug tool on
+            self.send_response(302); self.send_header('Location', '/' + pp[0] + '/?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
         if u.path.rstrip('/').endswith('/dev') or u.path.rstrip('/') == '/dev':   # /dev: every game with the bug tool on
             slugs = sorted(d for d in os.listdir(self.directory) if os.path.isdir(os.path.join(self.directory, d)) and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
             h = ('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dev shelf</title>'

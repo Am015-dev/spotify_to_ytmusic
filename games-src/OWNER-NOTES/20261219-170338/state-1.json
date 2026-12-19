@@ -1,0 +1,969 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/eternal-decks/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-19T17:02:54.664Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "turn": 24,
+   "cur": 0,
+   "over": false,
+   "seats": 4,
+   "lastLog": [
+    {
+     "ev": "move",
+     "seat": 3,
+     "mv": {
+      "t": "field",
+      "card": "mirror-0",
+      "row": 2,
+      "flip": false
+     }
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "seed": 4217924608,
+   "np": 4,
+   "turn": 24,
+   "cur": 0,
+   "seats": [
+    {
+     "color": "red",
+     "hand": [
+      {
+       "id": "sr5",
+       "k": "n",
+       "n": 5,
+       "c": [
+        "red"
+       ]
+      },
+      {
+       "id": "salt-0",
+       "k": "n",
+       "n": 8,
+       "c": [
+        "green"
+       ]
+      }
+     ],
+     "deck": [],
+     "discs": [
+      null,
+      null
+     ],
+     "ai": false
+    },
+    {
+     "color": "blue",
+     "hand": [
+      {
+       "id": "sb3",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "blue"
+       ]
+      },
+      {
+       "id": "ash-0",
+       "k": "n",
+       "n": 6,
+       "c": [
+        "red"
+       ]
+      },
+      {
+       "id": "ash-1",
+       "k": "n",
+       "n": 7,
+       "c": [
+        "yellow"
+       ]
+      }
+     ],
+     "deck": [
+      {
+       "id": "ash-2",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "blue",
+        "yellow"
+       ]
+      },
+      {
+       "id": "ash-3",
+       "k": "n",
+       "n": 6,
+       "c": [
+        "purple"
+       ]
+      },
+      {
+       "id": "ash-4",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "green"
+       ]
+      },
+      {
+       "id": "ash-5",
+       "k": "n",
+       "n": 9,
+       "c": [
+        "red",
+        "green"
+       ]
+      },
+      {
+       "id": "ash-6",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "yellow"
+       ]
+      }
+     ],
+     "discs": [
+      0,
+      null
+     ],
+     "ai": true
+    },
+    {
+     "color": "green",
+     "hand": [
+      {
+       "id": "salt-ab",
+       "k": "ab",
+       "ab": "crown",
+       "of": "salt"
+      },
+      {
+       "id": "salt-1",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "red"
+       ]
+      },
+      {
+       "id": "salt-2",
+       "k": "n",
+       "n": 7,
+       "c": [
+        "red",
+        "green"
+       ]
+      }
+     ],
+     "deck": [
+      {
+       "id": "salt-3",
+       "k": "n",
+       "n": 3,
+       "c": [
+        "blue"
+       ]
+      },
+      {
+       "id": "salt-4",
+       "k": "n",
+       "n": 6,
+       "c": [
+        "purple"
+       ]
+      },
+      {
+       "id": "salt-5",
+       "k": "n",
+       "n": 7,
+       "c": [
+        "blue",
+        "yellow"
+       ]
+      },
+      {
+       "id": "salt-6",
+       "k": "n",
+       "n": 5,
+       "c": [
+        "red"
+       ]
+      }
+     ],
+     "discs": [
+      0,
+      null
+     ],
+     "ai": true
+    },
+    {
+     "color": "yellow",
+     "hand": [
+      {
+       "id": "mirror-ab",
+       "k": "ab",
+       "ab": "mirror",
+       "of": "mirror"
+      },
+      {
+       "id": "mirror-2",
+       "k": "n",
+       "n": 6,
+       "c": [
+        "blue",
+        "yellow"
+       ]
+      },
+      {
+       "id": "mirror-3",
+       "k": "n",
+       "n": 5,
+       "c": [
+        "blue"
+       ]
+      }
+     ],
+     "deck": [
+      {
+       "id": "mirror-4",
+       "k": "n",
+       "n": 9,
+       "c": [
+        "purple"
+       ]
+      },
+      {
+       "id": "mirror-5",
+       "k": "n",
+       "n": 5,
+       "c": [
+        "red",
+        "green"
+       ]
+      },
+      {
+       "id": "mirror-6",
+       "k": "n",
+       "n": 8,
+       "c": [
+        "red"
+       ]
+      }
+     ],
+     "discs": [
+      2,
+      null
+     ],
+     "ai": true
+    }
+   ],
+   "rows": [
+    {
+     "rule": "up",
+     "cards": [],
+     "et": [
+      "crown"
+     ],
+     "lap": 2,
+     "closed": false,
+     "hearthBonus": false
+    },
+    {
+     "rule": "down",
+     "cards": [
+      {
+       "card": {
+        "id": "sr4",
+        "k": "n",
+        "n": 4,
+        "c": [
+         "red"
+        ]
+       },
+       "flip": false,
+       "by": 0
+      }
+     ],
+     "et": [
+      "lantern",
+      "bones",
+      "brew"
+     ],
+     "lap": 0,
+     "closed": false,
+     "hearthBonus": false
+    },
+    {
+     "rule": "free",
+     "cards": [
+      {
+       "card": {
+        "id": "sg4",
+        "k": "n",
+        "n": 4,
+        "c": [
+         "green"
+        ]
+       },
+       "flip": false,
+       "by": 2
+      },
+      {
+       "card": {
+        "id": "mirror-1",
+        "k": "n",
+        "n": 5,
+        "c": [
+         "red"
+        ]
+       },
+       "flip": false,
+       "by": 3
+      },
+      {
+       "card": {
+        "id": "mirror-0",
+        "k": "n",
+        "n": 7,
+        "c": [
+         "green"
+        ]
+       },
+       "flip": false,
+       "by": 3
+      }
+     ],
+     "et": [
+      "maze",
+      "coil"
+     ],
+     "lap": 1,
+     "closed": false,
+     "hearthBonus": false
+    }
+   ],
+   "woke": [
+    {
+     "id": "salt",
+     "gem": "any2",
+     "by": 2
+    },
+    {
+     "id": "mirror",
+     "gem": "n19",
+     "by": 3
+    },
+    {
+     "id": "ash",
+     "gem": null,
+     "by": 1
+    }
+   ],
+   "river": [
+    {
+     "id": "sg2",
+     "k": "n",
+     "n": 2,
+     "c": [
+      "green"
+     ]
+    },
+    {
+     "id": "sg1",
+     "k": "n",
+     "n": 1,
+     "c": [
+      "green"
+     ]
+    }
+   ],
+   "bonus": [
+    {
+     "id": "rp0",
+     "k": "p",
+     "river": 1
+    },
+    {
+     "id": "rp1",
+     "k": "p",
+     "river": 1
+    }
+   ],
+   "lastLight": true,
+   "discard": [
+    {
+     "id": "sr2",
+     "k": "n",
+     "n": 2,
+     "c": [
+      "red"
+     ]
+    },
+    {
+     "id": "sb4",
+     "k": "n",
+     "n": 4,
+     "c": [
+      "blue"
+     ]
+    },
+    {
+     "id": "sg5",
+     "k": "n",
+     "n": 5,
+     "c": [
+      "green"
+     ]
+    },
+    {
+     "id": "sb5",
+     "k": "n",
+     "n": 5,
+     "c": [
+      "blue"
+     ]
+    },
+    {
+     "id": "sg3",
+     "k": "n",
+     "n": 3,
+     "c": [
+      "green"
+     ]
+    },
+    {
+     "id": "sy2",
+     "k": "n",
+     "n": 2,
+     "c": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "sy3",
+     "k": "n",
+     "n": 3,
+     "c": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "sy5",
+     "k": "n",
+     "n": 5,
+     "c": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "sr1",
+     "k": "n",
+     "n": 1,
+     "c": [
+      "red"
+     ]
+    },
+    {
+     "id": "sr3",
+     "k": "n",
+     "n": 3,
+     "c": [
+      "red"
+     ]
+    },
+    {
+     "id": "sb1",
+     "k": "n",
+     "n": 1,
+     "c": [
+      "blue"
+     ]
+    },
+    {
+     "id": "sy1",
+     "k": "n",
+     "n": 1,
+     "c": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "sb2",
+     "k": "n",
+     "n": 2,
+     "c": [
+      "blue"
+     ]
+    },
+    {
+     "id": "sy4",
+     "k": "n",
+     "n": 4,
+     "c": [
+      "yellow"
+     ]
+    },
+    {
+     "id": "rp2",
+     "k": "p",
+     "river": 1
+    }
+   ],
+   "crown": [
+    {
+     "id": "ash-ab",
+     "k": "ab",
+     "ab": "crown",
+     "of": "ash"
+    }
+   ],
+   "stars": {
+    "g13": 4
+   },
+   "used": {
+    "any2": 1,
+    "n19": 1
+   },
+   "favors": 0,
+   "over": null,
+   "why": "",
+   "log": [
+    {
+     "ev": "move",
+     "seat": 3,
+     "mv": {
+      "t": "field",
+      "card": "mirror-0",
+      "row": 2,
+      "flip": false
+     }
+    }
+   ],
+   "reveal": -1,
+   "decks": {
+    "ash": [],
+    "salt": [],
+    "crown": [
+     {
+      "id": "crown-ab",
+      "k": "ab",
+      "ab": "crown",
+      "of": "crown"
+     },
+     {
+      "id": "crown-0",
+      "k": "n",
+      "n": 6,
+      "c": [
+       "purple"
+      ]
+     },
+     {
+      "id": "crown-1",
+      "k": "n",
+      "n": 2,
+      "c": [
+       "green"
+      ]
+     },
+     {
+      "id": "crown-2",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "crown-3",
+      "k": "n",
+      "n": 2,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "crown-4",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "blue"
+      ]
+     },
+     {
+      "id": "crown-5",
+      "k": "n",
+      "n": 2,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "crown-6",
+      "k": "n",
+      "n": 7,
+      "c": [
+       "green"
+      ]
+     }
+    ],
+    "lantern": [
+     {
+      "id": "lantern-ab",
+      "k": "ab",
+      "ab": "lantern",
+      "of": "lantern"
+     },
+     {
+      "id": "lantern-0",
+      "k": "n",
+      "n": 2,
+      "c": [
+       "blue"
+      ]
+     },
+     {
+      "id": "lantern-1",
+      "k": "n",
+      "n": 6,
+      "c": [
+       "purple"
+      ]
+     },
+     {
+      "id": "lantern-2",
+      "k": "n",
+      "n": 2,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "lantern-3",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "red"
+      ]
+     },
+     {
+      "id": "lantern-4",
+      "k": "n",
+      "n": 6,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "lantern-5",
+      "k": "n",
+      "n": 3,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "lantern-6",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "purple"
+      ]
+     }
+    ],
+    "bones": [
+     {
+      "id": "bones-ab",
+      "k": "ab",
+      "ab": "bones",
+      "of": "bones"
+     },
+     {
+      "id": "bones-0",
+      "k": "n",
+      "n": 1,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "bones-1",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "blue"
+      ]
+     },
+     {
+      "id": "bones-2",
+      "k": "n",
+      "n": 1,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "bones-3",
+      "k": "n",
+      "n": 7,
+      "c": [
+       "green"
+      ]
+     },
+     {
+      "id": "bones-4",
+      "k": "n",
+      "n": 1,
+      "c": [
+       "red"
+      ]
+     },
+     {
+      "id": "bones-5",
+      "k": "n",
+      "n": 6,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "bones-6",
+      "k": "n",
+      "n": 1,
+      "c": [
+       "blue"
+      ]
+     }
+    ],
+    "brew": [
+     {
+      "id": "brew-ab",
+      "k": "ab",
+      "ab": "brew",
+      "of": "brew"
+     },
+     {
+      "id": "brew-0",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "red"
+      ]
+     },
+     {
+      "id": "brew-1",
+      "k": "n",
+      "n": 1,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "brew-2",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "brew-3",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "purple"
+      ]
+     },
+     {
+      "id": "brew-4",
+      "k": "n",
+      "n": 5,
+      "c": [
+       "green"
+      ]
+     },
+     {
+      "id": "brew-5",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "brew-6",
+      "k": "n",
+      "n": 5,
+      "c": [
+       "yellow"
+      ]
+     }
+    ],
+    "mirror": [],
+    "maze": [
+     {
+      "id": "maze-ab",
+      "k": "ab",
+      "ab": "maze",
+      "of": "maze"
+     },
+     {
+      "id": "maze-0",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "purple"
+      ]
+     },
+     {
+      "id": "maze-1",
+      "k": "n",
+      "n": 7,
+      "c": [
+       "green"
+      ]
+     },
+     {
+      "id": "maze-2",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "maze-3",
+      "k": "n",
+      "n": 4,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "maze-4",
+      "k": "n",
+      "n": 7,
+      "c": [
+       "blue"
+      ]
+     },
+     {
+      "id": "maze-5",
+      "k": "n",
+      "n": 4,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "maze-6",
+      "k": "n",
+      "n": 6,
+      "c": [
+       "green"
+      ]
+     }
+    ],
+    "coil": [
+     {
+      "id": "coil-ab",
+      "k": "ab",
+      "ab": "coil",
+      "of": "coil"
+     },
+     {
+      "id": "coil-0",
+      "k": "n",
+      "n": 4,
+      "c": [
+       "blue"
+      ]
+     },
+     {
+      "id": "coil-1",
+      "k": "n",
+      "n": 9,
+      "c": [
+       "purple"
+      ]
+     },
+     {
+      "id": "coil-2",
+      "k": "n",
+      "n": 4,
+      "c": [
+       "blue",
+       "yellow"
+      ]
+     },
+     {
+      "id": "coil-3",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "red"
+      ]
+     },
+     {
+      "id": "coil-4",
+      "k": "n",
+      "n": 4,
+      "c": [
+       "yellow"
+      ]
+     },
+     {
+      "id": "coil-5",
+      "k": "n",
+      "n": 7,
+      "c": [
+       "red",
+       "green"
+      ]
+     },
+     {
+      "id": "coil-6",
+      "k": "n",
+      "n": 8,
+      "c": [
+       "purple"
+      ]
+     }
+    ]
+   },
+   "recipes": [
+    "any2",
+    "any3",
+    "col3",
+    "dif3",
+    "n19",
+    "pair",
+    "trip",
+    "r159"
+   ]
+  }
+ }
+}
