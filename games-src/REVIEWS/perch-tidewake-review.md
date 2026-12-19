@@ -35,6 +35,35 @@ gameplay 7.0, visual 6.2, overall 6.6.
 4. "Best" tag on the action buttons hands the answer; challenge falls to following the tag (turn dock).
 5. Title: four stacked buttons with three type sizes (15, 20.25, 16.5px) and no single primary (title).
 
-## Tidewake
+## Tidewake (build md5 1ccb3452f1b8ebb428738d872b1fdddb)
 
-(see below)
+Build note: `python3 build.py` needs `games-src/node_modules/three/build/three.min.js`; node_modules was missing in this
+container, so three@0.158.0 was installed in the scratchpad and symlinked (untracked, nothing committed).
+
+### Verdict: FAIL (layout 5, pc 6, consistency 6; bar is 7)
+
+Played: title at 4 sizes, Quick game, start pick, two own turns plus both AI turns at 390x763, the rules panel, and three
+full games to the Game over screen (375x553, 360x640, 1366x768; 9 to 11 actions each, 22-30 s). No JS errors anywhere.
+
+| Row | Score | Evidence |
+|---|---|---|
+| understand | 7 | Bubbles sit next to the target ("Your start / Tap a gold mark", "Lay a current: pick a tile, turn it, then tap Place"). Each tile shows a star or check with a risk line ("Safest: 1% risk, keeps 7 moves open"). |
+| decisions | 7 | Three tiles, turn each way, choose by risk and room left; leviathans wake on a roll of 6-8. |
+| challenge | 7 | Pressing Place on the first tile every turn ended in a sinking in 9-11 actions in all 3 runs, so random play loses; the star gives a safe line but not a win. |
+| rules | 7 | How to play is short (6 steps, idea, hazards) and there are lessons. Three "Got it" bubbles (start, lay a current, sail) teach nothing by the tap (UI-BAR 11). |
+| stability | 8 | 3 complete games, AI turns narrated and skippable, 0 errors, no stuck state. |
+| looks | 7 | Painted sea chart, glowing currents and leviathans read clearly at 390 (turn screenshot). Sunk panel and tile art are good. |
+| layout | 5 | 375x553 and 360x640 on your turn: the "Goal" strip (y 498-540 region) overlaps Crews, Log and Rules buttons (3 overlaps measured). 375x553 start screen: 24 gold start marks are 33x44 or 44x33. Sunk panel: "Continue" covers the last line of text ("The red mark on the board shows ..."). Board is 293px wide on 375x553. |
+| motion | 7 | "Cobalt's turn", "Jade rolls 4+1=5", dice and Skip to my turn; the sink marker pulses on the board. |
+| pc | 6 | 1366x768: board is a 768x768 square pinned left; bar buttons 40px high; all text >= 16px. Title rules text is a 932x129 button. No side panel use seen. |
+| consistency | 6 | Title has seven controls (Hint, Menu, rules card, New here, Story, Quick game, Custom, Lessons); Hint is clipped 1px at the top edge (y -1); the floating "Lessons" pill sits on the board at 390x763 while Lessons is also in the bottom bar. |
+
+gameplay 7.2, visual 6.2, overall 6.7.
+
+### Top 5 defects
+
+1. Goal strip overlaps the Crews/Log/Rules bottom buttons on your turn at 375x553 and 360x640 (bottom dock).
+2. 375x553 start marks are 33x44 / 44x33 (24 of them) and the board is only 293px wide (setup screen).
+3. Sunk panel: the Continue button covers the last text line at 375x553 (game-over panel).
+4. Three "Got it" tap-only bubbles in the first turns (start, lay a current, sail), against UI-BAR 11.
+5. Title carries 8 controls; Hint button is 1px off the top edge; a "Lessons" pill floats over the board while Lessons is also in the dock (title and play screens).

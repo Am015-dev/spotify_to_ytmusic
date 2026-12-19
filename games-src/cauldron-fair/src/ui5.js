@@ -15,14 +15,13 @@ function buildRules() {
   const root = h('div.rules');
   const sec = (t, ...k) => { root.appendChild(h('h3', t)); k.forEach(x => root.appendChild(x)); };
   const li = a => a.map(t => h('li', t));
-  sec('How a turn works', h('ol', ...li([
+  sec('How a turn works', h('ul', ...li([
     'Draw chips from your bag one by one. Each moves that many spaces.',
     'White chips must add up to 7 or less. Over 7 and the pot explodes.',
     'Stop whenever you like. Your last chip picks your space. Big number: coins. Brown badge: points.',
     'Then the day is counted. Buy new chips with coins. Spend rubies. Next day.',
-    'After day 9 the most victory points wins.'])), h('p.sm', 'The full rules follow.'));
-  sec('The goal', h('p', h('b', 'Have the most points after 9 days.')), h('ul', [h('li', 'Draw chips from your bag to fill your pot.'), h('li', 'Stop before the white chips add up past 7.'), h('li', 'Your last space pays coins and points.')]));
-  sec('How a day goes', h('ol', ...li([
+    'After day 9 the most victory points wins.'])));
+  sec('How a day goes', h('ul', ...li([
     'A fortune card is drawn. Purple is instant. Blue lasts all day.',
     'From day 2, players behind get a rat stone. Count rat tails between you and the leader. Your first chip starts that many spaces further.',
     'Everybody brews at the same time. Each chip moves as many spaces as its number. Then draw again, or stop.',
@@ -33,7 +32,7 @@ function buildRules() {
     h('p', 'Once a day, your flask puts your last white chip back. It cannot undo an explosion. Refill it with 2 rubies.'),
     h('p', 'On the last day, everyone picks Draw or Stop in secret. Then all picks are shown at once. On other days the computers draw while you think.'));
   sec('The spiral', h('p', 'You score the space right after your last chip. Big number: coins to shop. Brown number: points. Some spaces hold a ruby. The last space is the spoon: 15 points and 35 coins.'));
-  sec('Counting the day', h('ol', ...li([
+  sec('Counting the day', h('ul', ...li([
     'Bonus die: the safe cauldron with the most coins rolls it. On a tie, the one further along rolls. Still tied? They all roll. It gives 1 or 2 points, a ruby, a droplet step, or a Marrow chip.',
     'Chip powers: black, green and purple chips work now.',
     'Rubies: a ruby on your scoring space gives you 1 ruby, even if you exploded.',
