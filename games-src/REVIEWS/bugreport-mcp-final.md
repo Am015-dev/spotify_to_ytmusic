@@ -1,0 +1,6 @@
+# bugreport-mcp final (phase 2 MCP server)
+- Done: `scripts/gx-mcp.js` stdio MCP server `game-dev` (getState, screenshot, loadScenario, listScenarios, tap, key, type, runChecks, pendingReports), generic over slug and profile (pc / iphone15 / iphone15l), starts devserve.py --src on 127.0.0.1; `/.mcp.json` registers it; usage in `games-src/BUGREPORT-MCP.md`.
+- Evidence: `node games-src/scripts/gx-mcp-test.js` ALL PASS (19 checks) on wildhaven wh-board over real stdio: loadScenario ready, getState summary + full G, tap selector/xy, type, Bug note queued and "Send all" saved, pendingReports reads that batch, screenshot PNG, runChecks wh-board 390x763 ok, error path with screenshot, stdout pure JSON-RPC. iphone15 profile loadScenario + touch tap checked by hand.
+- Design deltas: no MCP SDK (hand-rolled JSON-RPC, nothing to install); `act(move)` not built (optional in design); screenshot is a Playwright capture, not the frozen-frame path; idle = optional `window.GXDEV_IDLE()` else stable state fingerprint.
+- Remaining: rollout games need `GXDEV_GAME` (and optionally `GXDEV_IDLE`) before the server is useful on them; WebKit profile not offered (only Chromium is installed here); `.mcp.json` loads in a new session after the owner approves the server.
+- Not deployed (dev-only tooling, nothing under games/ changed).

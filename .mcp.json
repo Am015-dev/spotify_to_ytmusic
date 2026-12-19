@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "game-dev": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["games-src/scripts/gx-mcp.js"],
+      "env": { "GX_SLUG": "wildhaven", "GX_PROFILE": "pc" }
+    }
+  }
+}
