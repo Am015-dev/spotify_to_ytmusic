@@ -30,7 +30,7 @@ function boardWH(r) { var cols = MF.BOARDS[G.side]; var maxH = 0; cols.forEach(f
 
 // ---------- new game / flow ----------
 function newGame(o) {
-  clearTimeout(UI.aiT); o = Object.assign({ np: 2, humans: 1, ai: 'normal', side: 'A', spirits: false }, o || {});
+  clearTimeout(UI.aiT); UI.hold = null; UI.rc = null; o = Object.assign({ np: 2, humans: 1, ai: 'normal', side: 'A', spirits: false }, o || {});
   if (o.seed != null && window.GXS && GXS.seed) GXS.seed(o.seed);
   UI.cfg = o; UI.sel = null; UI.undo = []; UI.busy = false; UI.tab = 'row'; UI.hintMove = null;
   E.newGame(o); UI.view = firstHuman(); hideOverlays(); document.documentElement.classList.add('mf-play');
@@ -73,12 +73,16 @@ function act(m, how) {   // a human move
 function undo() { if (!UI.undo.length || UI.busy) return; G = JSON.parse(UI.undo.pop()); UI.sel = G.turn.hand.length ? { kind: 'tok', h: 0 } : null; render(); }
 function runAI() {
   if (!G || G.over) return; var s = E.seat(); if (!s.ai) return nextActor();
-  UI.busy = true; UI.skip = false; UI.rivalMark = {}; UI.lastAI = G.cur; var si = G.cur, ssel = UI.view === si ? '#map' : '#mini' + si; var plan = AI.plan(s.ai), i = 0, start = E.score(s).total, got = [], sc0all = E.score(s);
+  UI.busy = true; UI.skip = false; UI.rivalMark = {}; UI.rc = { who: s.name, took: [], placed: [], card: null, settled: [], done: false }; UI.lastAI = G.cur; var si = G.cur, ssel = UI.view === si ? '#map' : '#mini' + si; var plan = AI.plan(s.ai), i = 0, start = E.score(s).total, got = [], sc0all = E.score(s);
   (function stepAI() {
     if (!G || G.over) { UI.busy = false; return nextActor(); }
     if (i >= plan.length) { UI.busy = false; return nextActor(); }
     var m = plan[i++];
     if (!E.legal(m)) { m = { t: 'end' }; if (!E.legal(m)) { var ms = E.moves(); m = ms.find(function (x) { return x.t === 'place'; }) || ms[0]; } }
+    if (m.t === 'take' && G.central[m.i]) UI.rc.took = G.central[m.i].slice();   // what the rival did, for the recap card
+    if (m.t === 'place' && G.turn.hand[m.h]) UI.rc.placed.push(G.turn.hand[m.h]);
+    if (m.t === 'card' && G.row[m.i] != null) UI.rc.card = E.card(G.row[m.i]).name;
+    if (m.t === 'cube') { var cid = m.ci === 'S' ? (s.spirit && s.spirit.id) : (s.cards[m.ci] && s.cards[m.ci].id); if (cid != null) UI.rc.settled.push(E.card(cid).name); }
     var b0 = E.score(s), sc0 = b0.total, fx = m.t === 'cube' ? cubeInfo(s, m) : null; if (m.t === 'end') { UI.busy = true; } E.apply(m);
     if (m.k) UI.rivalMark[m.k] = 1; if (fx) UI.justCard = fx.id;
     if (m.t === 'cube') got.push(E.card(typeof s.cubes[m.k] === 'number' ? s.cubes[m.k] : +String(s.cubes[m.k]).slice(1)).name.split(' ').pop());
@@ -87,7 +91,9 @@ function runAI() {
       UI.recap = s.name + ' +' + d + (why.length ? ': ' + why.map(function (q) { return q[0] + ' +' + q[1]; }).join(', ') : '') + (got.length ? ' (' + got.slice(0, 2).join(', ') + ')' : '') + '.';
       save(); if (!UI.fast) SND.card();
       if (UI.fast || G.over) { UI.busy = false; UI.view = G.over ? UI.view : G.cur; return nextActor(); }
-      render(); UI.aiT = setTimeout(function () { UI.busy = false; UI.rivalMark = null; UI.view = G.cur; nextActor(); }, UI.skip ? 1200 : Math.max(2000, AIDELAY * 3.4)); return;
+      UI.rc.done = true; UI.rc.d = d; UI.rc.why = why; render();
+      var fin = function () { if (!UI.hold) return; UI.hold = null; clearTimeout(UI.aiT); UI.busy = false; UI.rivalMark = null; UI.rc = null; UI.view = G.cur; nextActor(); };   // the recap stays up ~3.6 s; a tap closes it
+      UI.hold = fin; UI.aiT = setTimeout(fin, UI.skip ? 1200 : Math.max(3600, AIDELAY * 5.5)); return;
     }
     if (m.t === 'place') { UI.flash = m.k; UI.miniFlash = si; UI.flashK = m.k; SND.place(); }
     if (m.t === 'take') { UI.lastPocket = m.i; SND.take(); }
@@ -109,6 +115,7 @@ function render() {
 // phones: the three panel buttons sit in a column beside the valley (not in the top row); wide screens keep the right-hand rail
 function placeRail() {
   var r = $('#rail'), m = $('#mapw'); if (!r || !m) return;
+  if (window.matchMedia('(max-width:759px) and (orientation:portrait)').matches) { r.style.top = r.style.left = ''; return; }   // portrait phones: the rail is a grid column
   var ph = window.matchMedia('(max-width:759px), (orientation:landscape) and (max-height:520px)').matches;
   if (!ph) { r.style.top = r.style.left = ''; return; }
   r.style.left = (m.offsetLeft + 6) + 'px'; r.style.top = (m.offsetTop + 8) + 'px';
@@ -402,7 +409,21 @@ function renderDock() {
   UI.justCard = null;
 }
 var TOKEN_TIP = { water: 'Water: a longer river scores more.', mount: 'Mountain: stack up to 3, beside another.', trunk: 'Trunk: put leaves on it later.', leaf: 'Leaves: a tree. Taller trees score more.', field: 'Fields: each group of 2+ scores 5.', build: 'Building: 5 if 3 colours touch it.' };
+// the rival's turn as a card over the tray: what it took, what it placed, which animal it invited or settled, the points
+function renderRcap() {
+  var el = $('#rcap'), tr = $('#tray'), R = UI.rc; if (!tr) return;
+  if (!el) { el = document.createElement('div'); el.id = 'rcap'; el.setAttribute('aria-live', 'polite'); tr.appendChild(el); }
+  if (!R || !UI.busy || !G || G.over) { el.hidden = true; return; }
+  var cnt = function (a) { var m = {}, o = []; a.forEach(function (x) { m[x] = (m[x] || 0) + 1; }); Object.keys(m).forEach(function (k) { o.push((m[k] > 1 ? m[k] + ' ' : '') + ART.NAME[k]); }); return o.join(', '); };
+  var l1 = R.took.length ? esc(R.who) + ' took ' + esc(cnt(R.took)) : esc(R.who) + ' is choosing a pocket...', l2 = '';
+  if (R.took.length) l2 = 'Placed ' + R.placed.length + ' of ' + R.took.length + ' (blue rings)';
+  if (R.card) l2 += (l2 ? ' · ' : '') + 'Invited ' + esc(R.card);
+  if (R.settled.length) l2 += (l2 ? ' · ' : '') + 'Settled ' + esc(R.settled.join(', '));
+  var l3 = R.done ? '<span class="rcp">' + (R.d > 0 ? '+' + R.d + ' points' : 'No new points') + (R.why && R.why.length ? ': ' + R.why.map(function (q) { return q[0] + ' +' + q[1]; }).join(', ') : '') + '</span> · tap to go on' : '';
+  el.innerHTML = '<b>' + l1 + '</b>' + (l2 ? '<span>' + l2 + '</span>' : '') + (l3 ? '<span>' + l3 + '</span>' : ''); el.hidden = false;
+}
 function renderLine() {
+  renderRcap();
   var t = '', T = G.turn, s = E.seat();
   if (G.over) t = 'The valley is finished.';
   else if (UI.busy && UI.recap) t = UI.recap;
@@ -446,6 +467,7 @@ function onTap(e) {
   if (rb) { if (!G) return; var w = rb.dataset.pp, id = w === 'score' ? 'scorep' : 'dock', same = UI.pp === id && (id === 'scorep' || UI.tab === w); if (same) closePanel(); else openPanel(id, id === 'dock' ? w : null); return; }
   if (UI.pp && !t.closest('.pp') && !t.closest('.gx-drawer') && !t.closest('#tbub') && !t.closest('[data-k],.pocket,.htok,#endB,#undoB,.pill')) { closePanel(); return; }
   if (UI.dragged && Date.now() - UI.dragged < 400) return;
+  if (UI.hold && !t.closest('.gx-drawer,.gx-bar')) { UI.hold(); return; }
   if (UI.busy && G && !G.over && E.seat().ai && !UI.skip && !t.closest('.gx-drawer,.gx-bar')) { UI.skip = true; toast('Speeding up the rival.'); return; }
   if (t.closest('#backB')) { UI.view = firstHuman(); UI.sel = null; render(); return; }
   var rc = t.closest('[data-rc]'); if (rc) { var pr = rc.dataset.rc.split(':'), so = G.seats[+pr[0]], rid = pr[1] === 'S' ? so.spirit.id : (so.cards[+pr[1]] || {}).id; if (rid) bigCard(null, rid, +pr[0]); return; }
@@ -601,7 +623,7 @@ function fillRules() { var b = $('#rulesb'); if (!b) return; if (!b.dataset.f) {
 
 // ---------- title ----------
 function showTitle() {
-  clearTimeout(UI.aiT); UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
+  clearTimeout(UI.aiT); UI.hold = null; UI.rc = null; UI.busy = false; hideOverlays(); document.documentElement.classList.remove('mf-play');
   var st = $('#start'); st.hidden = false; var hasSave = false; try { hasSave = !!localStorage.getItem('mf_save'); } catch (e) { }
   var c = UI.setup || (UI.setup = { mode: 'quick', ai: 'easy', side: 'A', spirits: false, np: 2 });
   var deco = '<svg class="tdeco" viewBox="0 0 360 170" aria-hidden="true">' + ART.defs('t') +

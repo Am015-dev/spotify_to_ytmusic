@@ -109,7 +109,7 @@ html.rd:not(.ph) .bfstage:has(>.row)>.bfcap.sm{grid-column:3;justify-self:start}
 html.rd .bfstage .row .card.stg{--w:248px!important;width:248px!important}
 
 /* =================== PHONE (portrait) =================== */
-html.rd.ph{--rdhn:12.5px;--rdhb:16px;--rdhg:13px}
+html.rd.ph{--rdhn:13px;--rdhb:16px;--rdhg:13px}
 html.rd.ph .table{flex:1 1 auto!important;min-height:0}
 /* side columns: the decks and their face-up discards; the stage takes the middle */
 html.rd.ph .felt{grid-template-columns:80px minmax(0,1fr) 80px!important;gap:2px!important;padding:6px 0 4px!important;align-items:stretch!important}
@@ -119,7 +119,7 @@ html.rd.ph .pile .stack .dn{font-size:14px!important;bottom:-22px!important;back
 html.rd.ph .pile .stack .n{font-size:15px!important;min-width:28px!important;height:28px!important;top:-6px!important;right:-10px!important}
 html.rd.ph .pile .lbl{display:block!important;margin-top:20px;font:700 13px/1 var(--title)!important;color:#f3e3c0!important;background:rgba(18,8,3,.86);padding:2px 6px;border-radius:7px;white-space:nowrap}
 html.rd.ph .pile>.card{--w:80px!important;width:80px!important;display:grid!important}
-html.rd.ph .pile>.card .cn{display:block!important;font-size:12.5px!important}
+html.rd.ph .pile>.card .cn{display:block!important;font-size:13px!important}
 /* the stage card on the phone */
 html.rd.ph .arena :is(.row.mons,.mon,.row),html.rd.ph .bfstage>.row{width:100%!important;display:flex!important;justify-content:center!important;margin:0!important}
 html.rd.ph .arena .row.mons .mon{flex:1 1 0;min-width:0}
@@ -285,7 +285,7 @@ html.rd .mine .hand>.card .tag{font-size:min(var(--rdhb),18px)!important}
 /* phone: the door leaves room for its caption; pile labels stay inside their 80 px column */
 html.rd.ph .arena .bfdoor{width:auto!important;height:min(326px,calc(100% - 30px))!important;aspect-ratio:236/326!important;max-width:100%!important}
 html.rd.ph .arena:has(.bfdoor)>.bfstage{height:100%!important;justify-content:center}
-html.rd.ph .pile .lbl{font-size:12.5px!important;padding:2px 4px!important;max-width:80px;box-sizing:border-box;letter-spacing:-.01em}
+html.rd.ph .pile .lbl{font-size:13px!important;padding:2px 4px!important;max-width:80px;box-sizing:border-box;letter-spacing:-.01em}
 html.rd:not(.ph) .pile .stack .n{top:2px!important;right:-6px!important}
 @media (max-height:700px){html.rd.ph .arena .bfstage:has(.bfdoor) .bfcap{display:none!important}html.rd.ph .arena .bfdoor{height:min(326px,calc(100% - 4px))!important}}
 /* PC top bar: 5 buttons (the rival chips already open the Rivals panel), Lessons fits its frame, rival chip text 16px */

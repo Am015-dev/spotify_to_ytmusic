@@ -224,5 +224,5 @@ var _tutResult = showResult; showResult = function () { var r = _tutResult.apply
 var _tutTitle = showTitle; showTitle = function () { var r = _tutTitle.apply(this, arguments); tutDraw(); return r; };
 var _tutTip = tip; tip = function () { if (TUT.on) return; return _tutTip.apply(this, arguments); };   // the window replaces the old one-line tips
 var _tutRender = render; render = function () { var r = _tutRender.apply(this, arguments); if (TUT.on) setTimeout(function () { tutPlace(false); }, 0); return r; };
-window.addEventListener('load', function () { var hb = $('#helpb'); if (hb) { hb.setAttribute('aria-label', 'Help: lessons and the labelled screen'); hb.onclick = function () { if (window.GXST && GXST.state()) GXST.picker(); else showRules(); }; } });
+window.addEventListener('load', function () { var hb = $('#helpb'); if (hb) { hb.setAttribute('aria-label', 'Rules: how to play'); hb.onclick = function () { showRules(); }; } });
 VTUI.startGame = startGame; VTUI.move = move; VTUI.render = render; VTUI.TUT = TUT; VTUI.LESSONS = LESSONS; VTUI.tutNext = tutNext; VTUI.tutOpen = tutOpen;

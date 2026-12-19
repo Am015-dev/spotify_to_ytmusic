@@ -324,7 +324,7 @@ var WHT = (function () {
     var prim = P.primary;
     if (prim && /deck|Draw|Take cards/.test(prim.label)) { DECK = prim.fn; prim = null; }
     (P.chips || []).forEach(function (c) {   // building tiles from the supply: the tile shows its real shape
-      var b = el('button', 'wht-tile wht-lit' + (c.sel ? ' wht-sel' : '')); b.type = 'button'; b.setAttribute('data-chip', c.b); b.setAttribute('data-k', 'tile-' + c.b); b.setAttribute('aria-label', c.label + ', size ' + c.size + ', costs ' + c.cost);
+      var b = el('button', 'wht-tile wht-lit' + (c.sel ? ' wht-sel' : '')); b.type = 'button'; b.setAttribute('data-chip', c.b); b.setAttribute('data-bld', c.b); b.setAttribute('data-k', 'tile-' + c.b);   /* data-bld: the lesson coach finds its pen chip */ b.setAttribute('aria-label', c.label + ', size ' + c.size + ', costs ' + c.cost);
       b.appendChild(hexCluster(c.size, 'wht-hexpic'));
       b.appendChild(el('b', '', /^Enclosure \d$/.test(c.label) ? 'Pen' : c.label.replace(/\s*\d+/g, '')));
       if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); b.appendChild(cc); }
@@ -611,6 +611,7 @@ var WHT = (function () {
     if (!mine || !t) return 'Wait a moment for the next turn';
     var k = t.k;
     if ($('#wh-event')) return 'Story card: pick one of the two options';
+    var L = window.WHL && WHL.cur && WHL.cur(); if (L && WHL.say && WHL.say()) return 'Lesson: ' + L.short;   // the coach bubble on the target says the step (review r6: the generic line pointed at blank slots)
     if (k === 'keep') return P.kept && P.kept.length ? 'Tap Keep to start with these cards' : 'Pick your starting cards, then tap Keep';
     if (k === 'turn' && !U.act) {
       if (DIET) { if (peek) return 'Your hand: tap the pile to put it away'; if (P.xpick) return 'X-token: tap the card to move to slot 1'; return p.money < 4 && P.acts.sponsors ? 'Low on money: Sponsors can take money' : 'Your turn: pick a card, slot 5 is strongest'; }
