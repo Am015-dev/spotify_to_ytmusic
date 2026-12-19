@@ -58,3 +58,5 @@ html:root body.ph .gx-bar,html.ph:root body .gx-bar{gap:1px;padding:0 2px}html.p
 .dlg.start .acts{display:flex;justify-content:center;gap:10px}
 /* the floating Lessons pill never sits on a reading window (rules, story map, open drawers) */
 html:has(#modal .dlg.rules) .gxst-qfix,html:has(.gxc-map) .gxst-qfix,html:has(.gxc-head) .gxst-qfix,html:has(.gx-drawer.on) .gxst-qfix{display:none!important}
+/* PC text floor: 16px (contact-sheet pc flags) */
+@media (min-width:1024px){html body :is(.ph-chip i.you,.gx-dock-head .na-guide .icw,#ppop .pp-more p.small,#live.sr,.gxst-q.gxst-qfix,.gxh-rules .gxh-x,.gxh-rules .gxh-nav button,.gxh-pics figcaption,.gxh-pics .gxh-ar,.gxc-scene .gxc-sc-title,.gxc-scene .gxc-btn,#roster .pcard,#roster .pcard :is(b,i,span,p,div),#roster .fac>p.small){font-size:16px!important}}

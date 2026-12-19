@@ -163,6 +163,21 @@ const finish = (G, r, cards, last) => { G.rows[r].et = G.rows[r].et.slice(0, 1);
 { let badC = 0; for (let g = 0; g < 30; g++) { const G = GC({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badC += ED.checkInvariants(G).length; } }
   T('C-invariants', badC === 0, badC + ' broken'); }
 
+// --- Stage D (REAL-GAME-SPEC.md D1-D8; engine option stage:'D', off by default)
+const GD = o => ED.newGame(Object.assign({ seed: 5, stage: 'D' }, o));
+{ const G = GD(); T('D1', G.hp === 22 && G.hpMax === 22 && !G0().stage && G.rows.map(r => r.rule).join() === 'up,down,free' && G.rows[0].et.length === 3); }
+{ const G = GD(); G.stars = { g13: 1, lap4: 1, e9: 1 }; G.seats[0].hand = [N(2), N(3), N(4)]; ED.play(G, { t: 'river', card: G.seats[0].hand[0].id }); T('D2', !G.over && G.hp === 22); }
+{ const G = GD(); row(G, 2, [N(1, 'blue'), N(2, 'red')]); hand(G, [N(3, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2, wake: 'maze' }); T('D3', G.hp === 21); }
+{ const G = GD(); G.woke = [{ id: 'coil', gem: null }]; hand(G, [N(9)]); ED.play(G, { t: 'gem', rec: 'n19', cards: [G.seats[0].hand[0].id], to: 0 }); T('D4', G.hp === 21); }
+{ const G = GD(); G.rows[2].et = []; G.rows[2].lap = 3; row(G, 2, [N(1, 'blue'), N(2), N(3, 'blue'), N(4), N(5, 'blue')]); hand(G, [N(9)]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 }); T('D5', G.hp === 20); }
+{ const G = GD(); G.hp = 10; G.river = [N(1), N(2), N(3), N(4)]; hand(G, [N(5), N(6)]); ED.play(G, { t: 'river', card: G.seats[0].hand[0].id }); const a = G.hp === 11;
+  const H = GD(); H.river = [N(1), N(2), N(3), N(4)]; hand(H, [N(5), N(6)]); ED.play(H, { t: 'river', card: H.seats[0].hand[0].id }); T('D6', a && H.hp === 22, 'heal'); }
+{ const G = GD(); const S = hand(G, [N(4), N(4, 'blue'), N(7)]); const ms = ED.legalMoves(G).filter(m => m.t === 'strike'); T('D7', ms.length === 1 && ms[0].cards.length === 2 && !ED.legalMoves(GB()).some(m => m.t === 'strike') && !ED.legalMoves(G0()).some(m => m.t === 'strike'));
+  ED.play(G, ms[0]); T('D7b', G.hp === 20 && G.river.length === 2 && ED.checkInvariants(G).length === 0 && !ED.isLegal(G, { t: 'strike', cards: ['x', 'y'], card: 'x' })); }
+{ const G = GD(); G.hp = 2; G.seats[1].hand = []; G.seats[1].deck = []; hand(G, [N(4), N(4, 'blue'), N(7)]); ED.play(G, ED.legalMoves(G).find(m => m.t === 'strike')); T('D8', G.over === 'win' && G.hp === 0, G.over + ' ' + G.hp); }
+{ let badD = 0; for (let g = 0; g < 30; g++) { const G = GD({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badD += ED.checkInvariants(G).length; } }
+  T('D-invariants', badD === 0, badD + ' broken'); }
+
 // --- invariants over whole games + sweeps
 const QUICK = !!process.env.QUICK, NG = QUICK ? 30 : 200, NS = QUICK ? 6 : 30;
 let bad = 0; for (let g = 0; g < 40; g++) { const G = ED.newGame({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); bad += ED.checkInvariants(G).length; } }
@@ -182,6 +197,10 @@ for (const np of [2, 3, 4]) {   // Stage B: random must lose; the AI rates are r
 for (const np of [2, 3, 4]) {   // Stage C: random must lose; the AI team must land in the band (Stage C is off in the UI until it has screens)
   const r = rate(np, 'random', NG, { stage: 'C' }), s = rate(np, 'team', np === 4 ? NS : NG, { stage: 'C' });
   out.push('Stage C ' + np + 'p random ' + r + '%, AI team ' + s + '% (' + (np === 4 ? NS : NG) + ' games)'); T('C-random-' + np, r <= 5, 'random wins ' + r + '%'); T('C-ai-' + np, s >= 40 && s <= 70, 'Stage C AI team wins ' + s + '% (band 40-70)');
+}
+for (const np of [2, 3, 4]) {   // Stage D: random must lose; the AI team must land in the band
+  const r = rate(np, 'random', NG, { stage: 'D' }), s = rate(np, 'team', np === 4 ? NS : NG, { stage: 'D' });
+  out.push('Stage D ' + np + 'p random ' + r + '%, AI team ' + s + '% (' + (np === 4 ? NS : NG) + ' games)'); T('D-random-' + np, r <= 5, 'random wins ' + r + '%'); T('D-ai-' + np, s >= 40 && s <= 70, 'Stage D AI team wins ' + s + '% (band 40-70)');
 }
 console.log(out.join('\n'));
 console.log((fail ? 'FAILED ' + fail : 'rules-test OK') + ' (' + n + ' checks)'); process.exit(fail ? 1 : 0);
