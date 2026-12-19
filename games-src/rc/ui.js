@@ -110,7 +110,7 @@ function tileFocusHtml(pos){const t=tileAt(pos);const m=G.map[pos];let body='';
   else if(m.down)body=`<div class="tf-h">A cut-off tile</div>`;else{body=`<div class="tf-h">Unexplored place ${pos+1}${m.fog?' ·  fog':''}</div>`;body+=row('explore',pos,'Explore this space','')}
   return `<div class="tfocus">${body}<button class="btn xs" data-a="untile">close</button></div>`}
 // ---------- camp tab ----------
-function campHtml(){let h='';
+function campHtml(){let h=typeof matHtml==='function'&&!(typeof PHO!=='undefined'&&PHO.land)?matHtml():'';
   for(const c of G.chars){const C=CHARS[c.k];const hearts=Array.from({length:C.die},(_,i)=>`<i class="${i<c.w?'hurt':''} ${C.arrows.includes(i+1)&&!c.cov.includes(i+1)?'arrow':''}" title="${i+1===C.die?'death':C.arrows.includes(i+1)?'morale drops when this fills':''}">${i+1===C.die?'':''}</i>`).join('');
     const sp=Object.entries(c.sp).filter(([k,v])=>v).map(([k,v])=>`${k}×${v}`).join(', ');
     h+=`<div class="ch" style="--pc:${PCOL[c.i%6]}"><div class="ch-h"><img class="chp" src="media/camp-${esc(c.k)}.webp" alt="" onerror="this.remove()"><b>${esc(c.nm)}</b> ${c.dead?'':''}${c.i===G.first?' <span class="fp" title="First player: pays for low morale each morning and faces event cards first. The role passes on every day.">★ first player</span>':''} <span class="det" title="Determination: earned by arranging the camp and failed rolls, spent on skills"> ${c.det} determination</span>${typeof netOn==='function'&&netOn()?netTagLong(c):c.human?'':' <small>(computer)</small>'}${c.out?' <small>(out for the night)</small>':''}</div>
@@ -161,7 +161,7 @@ function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getI
    <div class="quick"><h3>Quick game</h3>
    ${seg('Scenario',SCEN_ORDER.map(k=>['scen',k,SCENARIOS[k].n,o.scen===k]))}
    ${seg('Players',[1,2,3,4].map(n=>['np',n,String(n),o.chars.length===n]))}
-   ${seg('Difficulty',[['easy','Easy island'],['standard','Normal'],['hard','Hard']].map(([k,n])=>['diff',k,n,o.diff===k]))}</div>
+   ${seg('Difficulty',[['easy','Easy'],['standard','Normal'],['hard','Hard'],['real','Full rules']].map(([k,n])=>['diff',k,n,o.diff===k]))}</div>
    <details class="morep" open><summary>More ways to play</summary>${typeof tutBlock==='function'?tutBlock('top'):''}<div class="mb"><button class="btn" data-a="story"> Story chapters</button></div>${typeof tutBlock==='function'?tutBlock('after'):''}${typeof onlineBlock==='function'?onlineBlock():''}</details></div>`}
 function cardsHtml(){const t=UI.ctab||'events';const q=(UI.cq||'').toLowerCase();const tabs=[['events','Events'],['adv','Adventures'],['mys','Mysteries'],['beasts','Beasts'],['inv','Inventions'],['items','Items'],['tokens','Discovery tokens'],['tiles','Island tiles'],['scen','Scenarios']];
   let list=[];
@@ -230,7 +230,7 @@ document.addEventListener('click',e=>{const pr=e.target.closest&&e.target.closes
   if(d.char){const s=UI.setup;const i=s.chars.indexOf(d.char);if(i>=0)s.chars.splice(i,1);else if(s.chars.length<4)s.chars.push(d.char);s.friday=s.chars.length<=2;s.dog=s.chars.length===1||s.diff==='easy';render();return}
   if(d.ctl){UI.setup.ai[d.ctl]=d.v?d.v==='ai':!UI.setup.ai[d.ctl];render();return}
   if(d.ctab){UI.ctab=d.ctab;renderCards();return}
-  if(d.diff){const s=UI.setup;s.diff=d.diff;s.items={easy:4,standard:2,hard:1}[d.diff];if(d.diff==='easy'){s.dog=true;s.friday=true}render();return}
+  if(d.diff){const s=UI.setup;s.diff=d.diff;s.items={easy:4,standard:2,hard:1,real:2}[d.diff];if(d.diff==='easy'){s.dog=true;s.friday=true}render();return}
   if(d.opt&&b.type==='checkbox'){UI.setup[d.opt]=b.checked;return}
   switch(d.a){
   case 'go':tryStart(!!d.force);return;
@@ -272,8 +272,11 @@ UI.setup={scen:'marooned',chars:['carpenter','cook'],ai:{},friday:true,dog:false
 // the first real game is on the Easy island (owner 8 Nov: following  lost on day 5-7 on the full deal); Normal afterwards
 try{if(!localStorage.getItem('swi_real1'))Object.assign(UI.setup,{diff:'easy',items:4,dog:true})}catch(e){}
 function openStart(){UI.modal='start';UI.overSeen=false;render();const m=$('#modal');m.hidden=false;m.innerHTML=startHtml();m.dataset.h=''}
+// difficulty ladder on Marooned (19 Dec; sims: gauntlet.js): the same real rules and the same kind start (4 items, Friday, the dog,
+// weak beasts first); only the weather comes sooner. Smart AI / random bot win rates: easy 78/28, normal 60/8, hard 20/0. 'Full rules' = the original deal.
+const TIERS={easy:{wx:0},standard:{wx:10},hard:{wx:8}};
 function beginGame(){const s=UI.setup;resetPlanSteps();UI.modal=null;UI.report=null;UI.overSeen=false;UI.sel=null;UI.tileSel=null;UI.fx.length=0;UI.fxSeen=0;
-  const all=s.chars.every(k=>s.ai[k]);UI.cmpDone=false;newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:s.friday,dog:s.dog,items:s.items,diff:s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist}:null,noIntro:!!UI.cmpDef});if(s.diff==='easy'&&!UI.cmpDef&&typeof easyDeal==='function')easyDeal();try{localStorage.setItem('swi_real1','1')}catch(e){}UI.reportMark=G.logN;V3.layout=null;
+  const all=s.chars.every(k=>s.ai[k]);UI.cmpDone=false;const tier=!UI.cmpDef&&s.scen==='marooned'&&TIERS[s.diff];newGame({scen:s.scen,chars:s.chars.slice(),humans:s.chars.map(k=>!s.ai[k]),mode:all?'ai':'solo',friday:tier?true:s.friday,dog:tier?true:s.dog,items:tier?4:s.items,diff:tier?'easy':s.diff==='real'?'standard':s.diff,cmp:UI.cmpDef?{id:UI.cmpDef.id,goal:UI.cmpDef.goal,twist:UI.cmpDef.twist}:null,noIntro:!!UI.cmpDef});if(tier&&typeof kindDeal==='function')kindDeal(tier.wx);else if(s.diff==='easy'&&!UI.cmpDef&&typeof easyDeal==='function')easyDeal();try{localStorage.setItem('swi_real1','1')}catch(e){}UI.reportMark=G.logN;V3.layout=null;
   for(const k in V3.tiles){V3.scene&&V3.scene.remove(V3.tiles[k].g)}V3.tiles={};refresh()}
 function loadSaved(){try{const g=JSON.parse(localStorage.getItem(SAVE));if(!g||!g.v)throw 0;G=g;resetPlanSteps();UI.beats.length=0;UI.shown=-1;beat('dawn',{round:G.round});UI.modal=null;UI.reportMark=G.logN;V3.layout=null;for(const k in V3.tiles){V3.scene&&V3.scene.remove(V3.tiles[k].g)}V3.tiles={};if(G.scen==='stranded'&&!CHARS.ada)CHARS.ada={n:'Ada',die:11,arrows:[],skills:[],npc:1};refresh()}catch(e){toast('No saved game found.');openStart()}}
 function boot(){GX.init({key:'swi'});try{GXSK.init({sets:{'sk-acts':['build','camp','explore','gather','hunt','rest','threat'].map(k=>'icon-act-'+k),'sk-res':['food','pfood','wood','fur','shelter','roof','palisade','weapon'].map(k=>'icon-res-'+k)}})}catch(e){}if(typeof PHO!=='undefined')PHO.boot();GX.onClose=id=>{if(id==='rulesd'&&UI.backToStart){UI.backToStart=false;openStart()}};GX.onShow=id=>{if(!G&&id!=='rulesd'&&id!=='cardsd'){GX.close();return}if(id==='cardsd')renderCards();if(id==='rulesd')$('#rulesbody').innerHTML=RULES_HTML;if(G)render()};paintIcons();try{init3D()}catch(e){console.error(e)}gfxBtn();soundBtns&&soundBtns();openStart()}

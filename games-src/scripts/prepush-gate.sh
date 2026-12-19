@@ -4,9 +4,10 @@
 set -u
 slug="${1:?slug}"; cd "$(dirname "$0")/.."
 out=$(mktemp -d)
-python3 scripts/build-all.py "$slug" --no-check --out "$out" >/dev/null 2>&1 || { echo "BUILD FAILED $slug"; exit 1; }
+# build into .staging: that is the page gate-wide serves (it never read $out)
+python3 scripts/build-all.py "$slug" --no-check >/dev/null 2>&1 || { echo "BUILD FAILED $slug"; exit 1; }
 node scripts/gate-wide.js "$slug" --out "$out/gate" | tee "$out/gate.txt"
-total=$(grep -E "^\| *[0-9]+ \| *$slug " "$out/gate.txt" | awk -F'|' '{gsub(/[* ]/,"",$(NF-2)); print $(NF-2)}' | head -1)
+total=$(awk -v s="$slug" '$1==s{print $NF}' "$out/gate.txt" | head -1)
 if [ -z "${total:-}" ] || [ "$total" != "0" ]; then echo "GATE FAIL $slug total=${total:-?} (must be 0)"; exit 1; fi
 # optional: playbot rules/strategy check (reports; blocks only with PLAYBOT_STRICT=1), only for games that carry a RULES-CHECKLIST.json (source dir from build-all.py)
 dir=$(grep -oE "\"$slug\": *\(\"[^\"]+" scripts/build-all.py | sed 's/.*("//' | head -1)

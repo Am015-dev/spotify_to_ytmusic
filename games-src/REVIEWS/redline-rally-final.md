@@ -1,0 +1,5 @@
+# Redline Rally final (19 Dec 2026, owner note 20261219-180901)
+- Fixed rules: Easy rivals held gear 1 all race (ai.js lift 0.97 -> 0.25, logic-test R76 fails on old code); Championship and Weather now tested (R64, R65); starting upgrades tested (R77). src 77/77, built page 77/77 (logic-test --built), live taps 8/8 (rules-live.js). Table: redline-rally/RULES-AUDIT.md.
+- Board look: printed two-lane spaces with cars standing in them, whole-board table view at >= 1000 px wide (minimap hidden there), rival mats (gear box + engine heat tokens) in the standings, board-first phone panel.
+- Evidence (built output, board+hand / viewport): 375x553 0.57, 390x844 0.61, 1280x800 0.76, 2048x1146 0.86; covered controls 0; min font 14 phone, 16 PC. Scenarios 27/27 (base 27/27), phone-check 6/6 (base 6/6), tutorial 40 steps 20/20 rules on both phones.
+- Remaining: on phones the board alone is 43-51% (the hand makes up the rest); cars are ~37 px long at 1280x800 table view; lessons-test drag failures at 1366x768 were already there before this change.

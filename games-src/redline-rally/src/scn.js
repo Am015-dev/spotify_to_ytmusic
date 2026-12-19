@@ -40,14 +40,14 @@
     id: 'rr-play', name: 'Play: clean screen', ask: 'Only board, hand, tracker, one score line and the top bar?', seed: 5, when: booted,
     setup: function () { UI.hints = false; begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal', seed: 5 }); return new Promise(function (r) { setTimeout(r, 400); }); },
     checks: [
-      { kind: 'visible', sel: '#scoreL', name: 'score line' },
+      { kind: 'fn', name: 'score line (short phones: the Place chip says it once)', fn: function () { var e = document.querySelector(innerHeight <= 600 && innerWidth <= 600 ? '#posChip' : '#scoreL'); return (e && e.getBoundingClientRect().height > 0) || 'no score'; } },
       { kind: 'fn', name: 'no hint clutter', fn: function () { return (!document.querySelector('#sugB') && !document.querySelector('#tray') && !document.querySelector('#coach') && document.getElementById('bulbbtn').hidden) || 'hint UI visible in Play'; } }
     ]
   });
   GXS.add({
     id: 'rr-lights', name: 'Start lights', ask: 'Do the start lights show?', seed: 5, when: booted,
     setup: function () { begin({ track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'normal', seed: 5 }); RACE.lights = { t0: 0, freeze: 1600 }; return new Promise(function (r) { setTimeout(r, 300); }); },
-    checks: [{ kind: 'fn', name: 'lights on', fn: function () { return !!RACE.lights || 'no lights'; } }, { kind: 'visible', sel: '#trk', name: 'turn tracker' }]
+    checks: [{ kind: 'fn', name: 'lights on', fn: function () { return !!RACE.lights || 'no lights'; } }, { kind: 'fn', name: 'turn tracker (short phones: the one instruction line, board first)', fn: function () { var e = document.querySelector(innerHeight <= 600 && innerWidth <= 600 ? '#msg' : '#trk'); return (e && e.getBoundingClientRect().height > 0) || 'no tracker'; } }]
   });
   GXS.add({
     id: 'rr-preview', name: 'Preview before Go', ask: 'Do you see where you land and what the corner costs?', seed: 9, when: booted,
