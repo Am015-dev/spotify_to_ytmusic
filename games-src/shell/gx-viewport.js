@@ -34,5 +34,19 @@
     if (window.visualViewport) visualViewport.addEventListener('resize', kick);
     if (window.ResizeObserver) new ResizeObserver(kick).observe(document.documentElement);
   }
-  window.GXV = { watch: function (fn) { fns.push(fn); wire(); run(true); return fn; }, now: measure, poke: function () { run(true); } };
+  // GXV.fit(o): opt-in board fit. o = {board: el|selector, ratio: w/h of the board art, above?: [selectors] (default ['.gx-bar']),
+  // below?: [selectors] (the hand/dock), minW?: .6 (share of the viewport width the board never goes under on phones < 600 px), pad?: 8}.
+  // Sizes the board to the largest ratio-true box in the free band between the lowest 'above' and the highest 'below' element: adds class
+  // gx-fit and sets --gx-fit-w/--gx-fit-h/--gx-fit-top on it (shell.css .gx-fit uses w/h). Re-runs on every resize. Returns the box.
+  function px(sel, edge) { var out = null; (sel || []).forEach(function (s) { var a = document.querySelectorAll(s); for (var i = 0; i < a.length; i++) { var r = a[i].getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; var v = r[edge]; out = out == null ? v : edge === 'bottom' ? Math.max(out, v) : Math.min(out, v); } }); return out; }
+  function fit(o) {
+    var b = typeof o.board === 'string' ? document.querySelector(o.board) : o.board; if (!b) return null;
+    var m = measure(), pad = o.pad == null ? 8 : o.pad, top = px(o.above || ['.gx-bar'], 'bottom') || 0, bot = px(o.below || [], 'top'); if (bot == null) bot = m.h;
+    var bw = m.w - 2 * pad, bh = Math.max(0, bot - top - 2 * pad), k = o.ratio || 1, w = Math.min(bw, bh * k);
+    if (m.w < 600) w = Math.max(w, Math.min(bw, m.w * (o.minW == null ? .6 : o.minW)));
+    var h = w / k; b.classList.add('gx-fit'); b.style.setProperty('--gx-fit-w', Math.floor(w) + 'px'); b.style.setProperty('--gx-fit-h', Math.floor(h) + 'px'); b.style.setProperty('--gx-fit-top', Math.round(top + pad) + 'px');
+    return { w: Math.floor(w), h: Math.floor(h), top: Math.round(top + pad), band: bh };
+  }
+  window.GXV = { watch: function (fn) { fns.push(fn); wire(); run(true); return fn; }, now: measure, poke: function () { run(true); },
+    fit: function (o) { var last = null; fns.push(function () { last = fit(o); }); wire(); last = fit(o); return last; } };
 })();
