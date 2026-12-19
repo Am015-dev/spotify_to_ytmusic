@@ -109,14 +109,15 @@
     closeAll();
     var f = freeze(); f.shot = render(f);   // frozen before the box exists
     box = el('div', 'gxdev-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Bug note');
-    var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', 'gxdev-pri', 'Add'), cancel = el('button', '', 'Cancel');
+    var h = el('h3', '', 'Bug note #' + (queue.length + 1)), ta = el('textarea'), row = el('div', 'gxdev-row'), add = el('button', '', 'Add'), sendNow = el('button', 'gxdev-pri', 'Add + Send'), cancel = el('button', '', 'Cancel');
     ta.placeholder = 'What is wrong here?'; ta.setAttribute('aria-label', 'Note');
-    row.appendChild(cancel); row.appendChild(add); box.appendChild(h); box.appendChild(ta); box.appendChild(row); modal(box);
+    row.appendChild(cancel); row.appendChild(add); row.appendChild(sendNow); box.appendChild(h); box.appendChild(ta); box.appendChild(row); modal(box);
     setTimeout(function () { ta.focus(); }, 30);
     cancel.onclick = closeAll;
     add.onclick = function () { var it = { note: ta.value.trim() || '(no text)', state: f.state, shot: null }; queue.push(it); count(); closeAll();
       f.shot.then(function (s) { it.shot = s; }); toast('Note ' + queue.length + ' queued'); };
-    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAll(); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); add.onclick(); } });
+    sendNow.onclick = function () { add.onclick(); setTimeout(function () { openList(); var b = list && list.querySelector('.gxdev-pri'); if (b) b.click(); }, 0); };
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAll(); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendNow.onclick(); } });
   }
   function openList() {
     closeAll();

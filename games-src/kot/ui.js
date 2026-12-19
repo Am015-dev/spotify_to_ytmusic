@@ -187,6 +187,7 @@ document.addEventListener('click',e=>{
     if(ds.a==='new'){UI.info=true;UI.choice=null;UI.intro=false;UI.coach=-1;UI.adv=false;if(GX.open)GX.close();render()}else if(ds.a==='rules'){GX.show('dr-rules')}else if(ds.a==='speed')setSpeed((UI.speed+1)%3);else if(ds.a==='order'){UI.order=UI.order==='ask'?'auto':'ask';const ob=document.getElementById('orderbtn');if(ob)ob.innerHTML=ORDERHTML()}else if(ds.a==='snd')toggleSound();else if(ds.a==='pause'){UI.paused=!UI.paused;const b=document.getElementById('pausebtn');if(b)b.innerHTML=UI.paused?'<span>▶ Resume</span>':PAUSEHTML;render();schedule()}else if(ds.a==='closestats'){UI.stats=false;render()}else if(ds.a==='hints'){UI.hints=!UI.hints;const b=document.getElementById('hintbtn');if(b)b.innerHTML='Dice outlines: '+(UI.hints?'on':'off')+'<small>Blue dashed outlines on the dice worth keeping</small>';render()}else if(ds.a==='mus')toggleMusic();else if(ds.a==='gfx'&&typeof cycleGfx==='function')cycleGfx();return}
   if(t.classList.contains('seat')&&G){seatInfo(+ds.seat);return}
   if(ds.act==='again'&&NET.on){t.dataset.a='new';document.querySelector('[data-a="new"]')&&0;UI.stats=false;if(isHost()){G=null;NET.inLobby=true;netPush(true)}else NET.inLobby=true;render();return}
+  if(UI.intro&&ds.act&&!NET.on)UI.intro=false;
   uiAct({act:ds.act,die:ds.die,card:ds.card,opt:ds.opt,cid:ds.opt!==undefined&&UI.choice&&UI.choice.cid!==undefined?UI.choice.cid:undefined});});
 function c0Remote(){const c=UI.choice;return c&&!c.net&&c.who!==undefined&&c.who!==NET.mySeat}
 function gameAct(ds,seat){
