@@ -206,3 +206,4 @@ games-src/*/proof/art-wiring/*.json
 
 # dev bug-note reports (scripts/devserve.py)
 games-src/.reports/
+.claude/settings.local.json

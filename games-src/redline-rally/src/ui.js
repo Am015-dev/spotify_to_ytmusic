@@ -368,6 +368,7 @@ function sizeCanvas() {
   cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr)); UI.W = r.width; UI.H = r.height;
   UI.cam.s = Math.max(UI.H < 330 ? 0.62 : 0.75, Math.min(1.3, Math.min(UI.W, UI.H * 1.3) / 420));   /* close camera: cars ~90-100 px (R9) */
   UI.cam.s = Math.max(UI.cam.s, UI.W / 2000, UI.H / 1200);   /* never show beyond the 2000x1200 board */
+  if (tableView()) UI.cam.s = Math.min(UI.W / 2000, (UI.H - 50) / 1200);   /* table view: the whole board fits (grass margin around it) */
   UI.camBase = UI.cam.s;
   if (UI.camPlan && G) { var pf = planFrame(); if (pf) { UI.cam.x = pf.x; UI.cam.y = pf.y; UI.cam.s = pf.s; camClamp(UI.cam, UI.W, UI.H); } }   /* R24: a resize while you plan keeps your car framed */
 }
@@ -413,6 +414,19 @@ function trackLayer(id) {
   tk.list.forEach(function (k) { var q = tk.at(k.idx * tk.seg); g.strokeStyle = '#ffd24a'; g.lineWidth = 8; g.beginPath(); g.moveTo(q.x + Math.sin(q.a) * 62, q.y - Math.cos(q.a) * 62); g.lineTo(q.x - Math.sin(q.a) * 62, q.y + Math.cos(q.a) * 62); g.stroke(); });
   trackCache[id] = c; return c;
 }
+var spaceCache = {};
+function spaceLayer(id) {   /* the printed board: every space is two lane boxes (cars stand in them), corner lines in yellow, start line chequered */
+  if (spaceCache[id]) return spaceCache[id]; var tk = TK[id], c = document.createElement('canvas'); c.width = 2000; c.height = 1200; var g = c.getContext('2d');
+  for (var i = 0; i < tk.N; i++) for (var ln = 0; ln < 2; ln++) {
+    var q = tk.space(i, ln), L = tk.seg - 8, Wd = 44; g.save(); g.translate(q.x, q.y); g.rotate(q.a);
+    g.beginPath(); g.moveTo(-L / 2 + 6, -Wd / 2); g.arcTo(L / 2, -Wd / 2, L / 2, Wd / 2, 6); g.arcTo(L / 2, Wd / 2, -L / 2, Wd / 2, 6); g.arcTo(-L / 2, Wd / 2, -L / 2, -Wd / 2, 6); g.arcTo(-L / 2, -Wd / 2, L / 2, -Wd / 2, 6); g.closePath();
+    g.fillStyle = i === 0 ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.06)'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = 'rgba(255,255,255,.62)'; g.stroke(); g.restore();
+  }
+  tk.list.forEach(function (k) { var q = tk.at(k.idx * tk.seg); g.strokeStyle = '#ffd24a'; g.lineWidth = 7; g.beginPath(); g.moveTo(q.x + Math.sin(q.a) * 58, q.y - Math.cos(q.a) * 58); g.lineTo(q.x - Math.sin(q.a) * 58, q.y + Math.cos(q.a) * 58); g.stroke(); });
+  var s0 = tk.at(0); for (var r = 0; r < 6; r++) for (var cc = 0; cc < 2; cc++) { g.fillStyle = (r + cc) % 2 ? '#fff' : '#111'; g.save(); g.translate(s0.x, s0.y); g.rotate(s0.a); g.fillRect(-8 + cc * 8, -58 + r * 19.33, 8, 19.33); g.restore(); }
+  spaceCache[id] = c; return c;
+}
+function tableView() { return UI.W >= 1000 && Math.min(UI.W / 2000, (UI.H - H0dash()) / 1200) >= 0.42; }   /* wide screens: the whole board on the table, like the real game */
 function drawCar(c, p, ang, rot, hi) {
   var col = COLS[c.col], W = 78, H = 38;
   cx.save(); cx.translate(p.x, p.y); cx.rotate(ang + rot * Math.PI * 2 * (UI.spinT || 0));
@@ -439,6 +453,7 @@ function frame(now) {
   var shk = camShake(now), dOff = H < 420 ? dashH(W, H) / 2 : 0;   /* 0 when the dashboard lives in the dock (dashOff) */ cx.save(); cx.translate(W / 2 + shk, H / 2 - dOff + shk * 0.5);   /* short boards: your car sits in the middle of the part above the dashboard */ cx.scale(cam.s, cam.s); cx.translate(-cam.x, -cam.y);
   if (!artDraw(cx, 'track-' + G.track, 0, 0, 2000, 1200, 'cover')) cx.drawImage(trackLayer(G.track), 0, 0, 2000, 1200);
   cx.drawImage(sceneryLayer(G.track), 0, 0, 2000, 1200);
+  cx.drawImage(spaceLayer(G.track), 0, 0, 2000, 1200);
   /* corner signs */
   tk.list.forEach(function (kk) {
     var q = tk.at(kk.idx * tk.seg), sx = q.x + Math.sin(q.a) * 98, sy = q.y - Math.cos(q.a) * 98, nx = kk.idx === UI.planCorner, z = nx ? Math.max(1, 0.62 / cam.s) : 1, r = 36 * z;   /* the next corner keeps a readable size while the camera is zoomed out */
@@ -457,17 +472,17 @@ function frame(now) {
   /* name tags: a dark pill just ahead of the car, inside its lane (never on the kerb), drawn after all cars so none covers it */
   ord.forEach(function (i) {
     var c = G.cars[i]; if (!(c.human || i === UI.focus)) return; var p = carXY(i, UI.vis[i].p), lb = c.name.split(' ')[0];
-    var tx = p.x + Math.cos(p.a) * 74, ty = p.y + Math.sin(p.a) * 74; cx.font = '800 22px sans-serif'; var tw = cx.measureText(lb).width + 18;
-    cx.fillStyle = 'rgba(10,14,22,.86)'; rr(tx - tw / 2, ty - 15, tw, 30, 15); cx.fill(); cx.lineWidth = 3; cx.strokeStyle = COLS[c.col].hex; cx.stroke();
+    var tz = Math.max(1, 15 / (22 * UI.cam.s)), tx = p.x + Math.cos(p.a) * 74 * tz, ty = p.y + Math.sin(p.a) * 74 * tz; cx.font = '800 ' + Math.round(22 * tz) + 'px sans-serif'; var tw = cx.measureText(lb).width + 18 * tz;
+    cx.fillStyle = 'rgba(10,14,22,.86)'; rr(tx - tw / 2, ty - 15 * tz, tw, 30 * tz, 15 * tz); cx.fill(); cx.lineWidth = 3; cx.strokeStyle = COLS[c.col].hex; cx.stroke();
     cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(lb, tx, ty + 1);
   });
   var popT = cx.getTransform();   /* pops are drawn after the minimap, in screen space, kept inside the board (W496: no clipped pop) */
   cx.restore();
   /* minimap */
-  var mw = Math.min(110, W * 0.3), mh = mw * 0.6, mx = W - mw - 6, my = 6, sc = mw / 2000;  RACE.hit = RACE.hit || {}; RACE.hit.mini = [mx - 3, my - 3, mw + 6, mh + 6];
-  cx.fillStyle = 'rgba(8,12,20,.93)'; rr(mx - 3, my - 3, mw + 6, mh + 6, 8); cx.fill();   /* opaque: scenery no longer shows through the minimap */
-  cx.beginPath(); tk.dense.forEach(function (p, i) { if (i) cx.lineTo(mx + p[0] * sc, my + p[1] * sc); else cx.moveTo(mx + p[0] * sc, my + p[1] * sc); }); cx.closePath(); cx.strokeStyle = '#8b97ad'; cx.lineWidth = 3; cx.stroke();
-  G.cars.forEach(function (c) { var q = tk.space(UI.vis[c.i].p, 0); cx.fillStyle = COLS[c.col].hex; cx.beginPath(); cx.arc(mx + q.x * sc, my + q.y * sc, c.human ? 3.6 : 2.6, 0, 7); cx.fill(); if (c.human) { cx.strokeStyle = '#fff'; cx.lineWidth = 1.2; cx.stroke(); } });
+  var tvw = tableView();   var mw = Math.min(110, W * 0.3), mh = mw * 0.6, mx = W - mw - 6, my = 6, sc = mw / 2000;  RACE.hit = RACE.hit || {}; RACE.hit.mini = tvw ? null : [mx - 3, my - 3, mw + 6, mh + 6];
+  if (!tvw) { cx.fillStyle = 'rgba(8,12,20,.93)'; rr(mx - 3, my - 3, mw + 6, mh + 6, 8); cx.fill();   /* opaque: scenery no longer shows through the minimap */ }
+  if (!tvw) { cx.beginPath(); tk.dense.forEach(function (p, i) { if (i) cx.lineTo(mx + p[0] * sc, my + p[1] * sc); else cx.moveTo(mx + p[0] * sc, my + p[1] * sc); }); cx.closePath(); cx.strokeStyle = '#8b97ad'; cx.lineWidth = 3; cx.stroke(); }
+  if (!tvw) { G.cars.forEach(function (c) { var q = tk.space(UI.vis[c.i].p, 0); cx.fillStyle = COLS[c.col].hex; cx.beginPath(); cx.arc(mx + q.x * sc, my + q.y * sc, c.human ? 3.6 : 2.6, 0, 7); cx.fill(); if (c.human) { cx.strokeStyle = '#fff'; cx.lineWidth = 1.2; cx.stroke(); } }); }
   var base = cx.getTransform(), inv = base.inverse(), zoom = popT.a / (base.a || 1);
   UI.pops.forEach(function (o) {
     var ms = o.hold ? 300 : now - o.t, age = ms / POPMS; if (age > 1 || age < 0) return; var q = tk.space(o.p, 0), wy = q.y - 50 - Math.min(1, ms / 400) * 30;

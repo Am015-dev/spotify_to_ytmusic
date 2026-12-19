@@ -55,15 +55,20 @@ function raceHud(now, W, H) {
   if (!G) return; var c = G.cars[UI.focus] || G.cars[0];
   RACE.spd += (RACE.spdT - RACE.spd) * ((UI.fast || window.ANIM === false) ? 1 : 0.08);
   /* leaderboard, top-left */
-  var rk = rankList(G), fs = W < 500 ? 13 : 15, showLb = hintsOn() && W >= 500;   /* phones: standings live in the Place chip (tap it), nothing over the track */
+  var rk = rankList(G), fs = W < 500 ? 13 : 15, showLb = W >= 900 || (hintsOn() && W >= 500), mat = W >= 900;   /* wide: every driver's mat (gear, engine heat) is on the table */   /* phones: standings live in the Place chip (tap it), nothing over the track */
   RACE.hit = RACE.hit || {}; RACE.hit.lb = null; RACE.hit.dash = null;
-  if (showLb) { rh = fs + 7, bw = W < 500 ? 104 : 150, n = rk.length;
+  if (showLb) { rh = fs + 7, bw = W < 500 ? 104 : mat ? 250 : 150, n = rk.length; if (mat) rh = fs + 13;
   var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; RACE.hit.lb = [lx, ly, bw, rh * n + 10]; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
   cx.font = '800 ' + fs + 'px sans-serif'; cx.textBaseline = 'middle';
   rk.forEach(function (ci, k) {
     var o = G.cars[ci], y = ly + 5 + rh * k + rh / 2; cx.fillStyle = COLS[o.col].hex; cx.fillRect(lx + 4, y - rh / 2 + 3, 5, rh - 6);
     cx.textAlign = 'left'; cx.fillStyle = o.human ? '#ffd24a' : '#fff'; var nm = (k + 1) + ' ' + (o.human && !G.hot ? 'You' : o.name.split(' ')[0]); cx.fillText(nm, lx + 14, y);
     cx.textAlign = 'right'; cx.fillStyle = '#c9d2e3'; cx.fillText(o.fin ? 'FIN' : 'L' + Math.min(G.laps, Math.floor(o.pos / T(G).N) + 1), lx + bw - 5, y);
+    if (mat && !o.fin && !o.legend) {   /* the driver's mat: gear in a box, engine heat as orange tokens */
+      var gx = lx + 104; cx.fillStyle = '#e8e4d8'; rr(gx, y - 10, 30, 20, 4); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 14px sans-serif'; cx.fillText('G' + o.gear, gx + 15, y + 1);
+      for (var hk = 0; hk < Math.max(o.eng, 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(gx + 44 + hk * 9.5, y, 3.8, 0, 7); cx.fill(); }
+      cx.font = '800 ' + fs + 'px sans-serif';
+    }
   });
   }
   /* dashboard, bottom-left: speedometer, gear lever, heat gauge */
