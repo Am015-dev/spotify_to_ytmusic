@@ -222,3 +222,6 @@ html:not(.land) body #bd #mkt .dcard{background:linear-gradient(90deg,rgba(63,39
 html.w-bid #lastmv,html.w-mkt #lastmv,html.w-dj #lastmv{display:none}
 html.w-mkt:not(.land) #mkt .mcap.cdrow,html.w-dj:not(.land) #mkt .mcap.cmrow{display:none}
 html.w-mkt:not(.land) body #bd #mkt,html.w-dj:not(.land) body #bd #mkt{border:2px solid #c99a4a!important;border-top:0!important}
+
+/* opaque tile base under the art (also the fallback while the image loads) */
+html body #bd #grid .tile{background-color:#e9d6ad}
