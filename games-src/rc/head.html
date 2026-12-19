@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipwreck Isle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 /* ===== Board-first shell (shared by every game on the shelf) =====
    The page never scrolls. The board fills what the bar and the dock leave; the dock is in flow (never over the board);
@@ -61,7 +61,7 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 /* A storm-lit diorama: the island floats in a dark sea; the planning table is a lantern-lit sheet of ship's paper beside it. One deliberate dark look. */
 :root{--sea:#0c1822;--deep:#08111a;--slate:#15273a;--slate2:#1c3349;--line:#2c4761;--ink:#e9e2cf;--muted:#9fb0bf;--paper:#f1e6c8;--paper2:#e4d4ab;--pink:#2a2014;
   --amber:#f2b35a;--amber2:#ffcf7a;--teal:#62b8b4;--red:#e0625c;--moss:#86b86b;--violet:#a57ce0;--warn:#f0a04b;
-  --title:"IM Fell English SC","IM Fell English",Georgia,"Times New Roman",serif;--serif:"IM Fell English",Georgia,serif;--sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+  --title:"Cinzel",Georgia,"Times New Roman",serif;--serif:"Alegreya Sans",Georgia,serif;--sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 30% -10%,#1b3550 0,var(--sea) 55%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.4 var(--sans)}
@@ -554,7 +554,7 @@ html.ph #modal:not(.phcard){padding:calc(var(--sat,0px) + 6px) calc(var(--sar,0p
 html.ph #modal:not(.phcard) .mbox{max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 12px);padding:14px 12px}
 html.ph #modal .btn,html.ph #modal button.scen,html.ph #modal .cp,html.ph #modal .dpick,html.ph #modal .ctl2 button{min-height:44px}
 html.ph .gx-drawer{height:min(88dvh,calc(100dvh - var(--sat,0px) - 8px));max-height:none;padding-bottom:var(--sab,0px)}
-html.ph.ph-l .gx-drawer{left:auto;right:0;top:calc(var(--sat,0px));bottom:0;height:auto;width:min(560px,calc(100vw - var(--sal,0px) - 60px));transform:translateX(105%);border-radius:var(--gx-radius) 0 0 var(--gx-radius)}
+html.ph.ph-l .gx-drawer{left:auto;right:0;top:calc(var(--sat,0px) + 52px);bottom:0;height:auto;width:min(560px,calc(100vw - var(--sal,0px) - 60px));transform:translateX(105%);border-radius:var(--gx-radius) 0 0 var(--gx-radius)}
 html.ph.ph-l .gx-drawer.on{transform:none}
 html.ph .gx-drawer .gx-x{width:44px;height:44px}
 html.ph .gx-drawer .btn,html.ph .gx-drawer .ctabs button,html.ph .gx-drawer summary{min-height:44px}
