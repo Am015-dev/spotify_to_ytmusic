@@ -33,3 +33,12 @@
 ## Context and handoff
 - Stay under 100k tokens of context; at ~80k write the newest section of games-src/HANDOFF.md (state, running worker ids, scores, blockers, next steps) and push. Do not read built html, x.js, or whole review files: grep for what you need.
 - Keep the autonomous cycle scheduled; before the session ends make sure a send_later exists for the next check.
+
+## Advisor additions (read-only Opus advisor, 19 Dec)
+- Order per game: measurements -> ONE batched fix worker -> one Sonnet review (cheap first pass) -> one Opus review (final, fun/art only). No per-flag fix workers before the measurement pass.
+- A task that fails twice: do it yourself or drop it; never spawn a third time. A worker with get_session showing no task_summary and context 0 at +2-3 min is dead: respawn once.
+- Fill briefs from templates, not by hand: keep one brief per defect type in games-src/briefs/<type>.md (layout, text-size, contrast, balance, review) and pass the game list; create a file the first time you write that brief a second time.
+- If one defect shows up in 2+ games, fix it once in games-src/shell (opt-in) and re-measure all games.
+- Status to the owner: max 3 lines (shipped, running, next). A blocked deploy: one line at the top, "Deploy ready: <cmd>", once; then keep working.
+- HANDOFF.md: newest section first, <= 30 lines of facts: running session ids and tasks, pushed shas, open tasks in priority order, deploy state, known-bad checks. Update after every deploy.
+- A standing Bash allow rule for the deploy command in .claude/settings.json is a change only the owner can make; mention it once in HANDOFF, nothing more.
