@@ -1,0 +1,6 @@
+# Tidewake round 3 final
+1. Stall: could NOT reproduce a dice-roll stall in real-tap runs (WebKit iPhone 15 portrait+landscape, Chromium 1912x936 and 1280x720, resize every 12 taps, Quick + Story, 3D on): all reach OVER. Root-cause hardening shipped: playEvents had no .catch, so any throw in a beat left UI.busy set forever ("Your turn: the dice roll first"); ui4.js now logs it and still finishes the turn.
+2. Fixed: PC roll toast 15px -> 16px; danger chip had no gap after "current." (margin). Contact sheets phone+PC: no text <13px/<16px left, 4 top icons, no clipping; board reads as a physical board.
+3. Tools: ui-play-test.js gets BROWSER=webkit, DEVICE, QUERY, RESIZE and a no-progress-for-12s stall watchdog; lessons-test.js gets BROWSER=webkit. tutor-test.js is stale (title button now opens the Lessons picker) - not fixed.
+4. Remaining: lesson "mark" is flaky in landscape phone (852x393) and at real speed: board tap does not always raise the confirm button / lesson card can sit over it (shared gx-scenario-tutor, not touched); "chip did not restore" once in portrait turbo.
+5. Evidence: lessons-test PASS 402x874+1366x768 (Chromium); ui-play-test PASS quick/story WebKit; not deployed, no --approve-visual.

@@ -90,7 +90,7 @@ p{margin:4px 0 6px}
 .res.bad{background:#7a2416}
 .res.big{background:#8a56c4}
 .res small{display:block;font-weight:600;opacity:.85;font-size:.85rem}
-.warn-l{color:#a3281a;font-weight:700}
+.warn-l{color:#a3281a;font-weight:700}.warn-l[data-danger]{margin-left:.4em}
 .good-l{color:#1d6b43;font-weight:700}
 .coach{background:#e4f2ee;border:2px solid var(--teal);border-radius:12px;padding:7px 9px}
 .coach h4{margin:0 0 2px;font:1.05rem var(--fd);display:flex;gap:6px;align-items:center}
@@ -192,7 +192,7 @@ details.online:not([open])>#netblock{display:none}
 #ov .arg .out{stroke:#000;stroke-width:9;opacity:.6}#ov .arg .ln{stroke:#ff9ad0;stroke-width:5}#ov .arg .head{fill:#ff9ad0;stroke:#000;stroke-width:1.5}
 @keyframes dashf{to{stroke-dashoffset:-23}}
 html.ph .ps-line .sdet{min-width:44px;min-height:44px;margin-left:6px;padding:0 8px;border-radius:50%;font-style:italic;font-weight:800}.sdetx{margin-top:4px;font-size:14px;line-height:1.3;white-space:normal}
-#rtoast{position:fixed;left:50%;top:52px;translate:-50% -8px;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s,translate .25s;background:#fff8e1;color:#10262d;border:2px solid #8a6a2a;border-radius:999px;padding:6px 14px;font:700 15px/1.2 var(--fb);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45)}#rtoast.on{opacity:1;translate:-50% 0}#rtoast.wake{background:#ffe1d6;border-color:#b0381e}
+#rtoast{position:fixed;left:50%;top:52px;translate:-50% -8px;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s,translate .25s;background:#fff8e1;color:#10262d;border:2px solid #8a6a2a;border-radius:999px;padding:6px 14px;font:700 15px/1.2 var(--fb);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45)}@media(min-width:1024px){#rtoast{font-size:16px}}#rtoast.on{opacity:1;translate:-50% 0}#rtoast.wake{background:#ffe1d6;border-color:#b0381e}
 #ov>div{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
 #ov .opip.pickable{pointer-events:auto;cursor:pointer;touch-action:manipulation}#ov .opip.pickable::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:48px;margin:-24px 0 0 -9px}#ov .opip.pickable.pv::after{width:48px;height:18px;margin:-9px 0 0 -24px}
 /* the tap zone reaches inward only, so it never sits on the edge numbers outside the marks (gate: text not topmost) */
