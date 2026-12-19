@@ -33,7 +33,7 @@ function openGfx(){const p=$('#gfxpop'),b=$('#gfxbtn');renderGfx();p.hidden=fals
   const w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';p.style.top=Math.round(r.bottom+6)+'px'}
 function closeGfx(){const p=$('#gfxpop');if(p&&!p.hidden){p.hidden=true;const b=$('#gfxbtn');if(b)b.setAttribute('aria-expanded','false')}}
 // ---------- top-level render ----------
-function render(){if(typeof netPill==='function')netPill();if(!G){renderModal();renderStory();renderRoadmap();return}msgCheck();wizSync();renderRoadmap();withView(()=>{renderHud();renderMap2D()});renderStep();renderPanel();renderStory();renderModal();
+function render(){if(typeof netPill==='function')netPill();if(!G){renderModal();renderStory();renderRoadmap();return}msgCheck();wizSync();renderRoadmap();withView(()=>{renderHud();renderMap2D()});renderStep();renderPanel();renderRecent();renderStory();renderModal();
   const pb=$('#pausebtn');if(pb){pb.hidden=!allAI()||(typeof NET!=='undefined'&&NET.on);pb.textContent=UI.pause?'▶ Resume':'⏸ Pause'}setBtn($('#speedbtn'),'fast',({0.5:'slow',1:'normal',3:'fast'}[UI.speed]||'normal'));gfxBtn()}
 {const r0=render;render=function(){r0();if(typeof PHO!=='undefined')PHO.sync()}}
 const RLAB={food:'food',pfood:'dry food',wood:'wood',fur:'fur'};
@@ -69,6 +69,9 @@ function renderStep(){const el=$('#step');if(!el)return;const st=storyActive();e
   el.innerHTML=cf?`<div class="st-t confirm" id="steptext" role="alert">${esc(UI.confirm)} Start anyway?</div><div class="st-b"><button class="btn ghost" data-a="suggest" title="Fill the priorities for me"> Plan it for me</button><button class="btn ghost" data-a="goback">Go back</button><button class="btn go" data-a="go" data-force="1">Start anyway ▶</button></div>`:
   planOpen()&&!allAI()?stepFoot():`<div class="st-t" id="steptext">${esc(stepText())}</div>${G.over?`<div class="st-b"><button class="btn go" data-a="new">New game</button></div>`:''}`}
 // ---------- side panel ----------
+function renderRecent(){const b=document.querySelector('.gx-dock-body');if(!b)return;let el=$('#recent');if(!el){el=document.createElement('div');el.id='recent';el.setAttribute('aria-label','Latest events');b.appendChild(el)}
+  const L=G&&innerWidth>=1024&&!storyActive()?(G.log||[]).slice(0,3):[];el.hidden=!L.length;   // PC dock: the last three events fill the space under the plan (it was empty parchment)
+  el.innerHTML=L.length?'<h4>Latest</h4>'+L.map(l=>`<p><b>Day ${l.r}</b> ${esc(String(l.t).replace(/<[^>]+>/g,''))}</p>`).join(''):''}
 function renderPanel(){const el=$('#panel');if(!el)return;el.innerHTML=`<div class="pbody">${planHtml()}</div>`;if(UI.toTop&&!storyActive()){UI.toTop=0;const bd=document.querySelector('.gx-dock-body');if(bd)bd.scrollTop=0}
   // popups render only while open
   if(GX.open==='campd')keepScroll('#campbody',()=>campHtml());if(GX.open==='logd')keepScroll('#logbody',()=>logHtml());
