@@ -596,7 +596,7 @@ function pvSpot(kind, i) {
   if (kind === 'journey') return { main: 'Journey', sub: 'Autumn only · 2-5\u00a0pts', ico: 'road' };
   if (kind === 'bev') { const dd = D.basicEvents[G.bev[i].k], t = Object.keys(dd.need || {})[0]; return { main: dd.name, sub: t ? 'Needs ' + dd.need[t] + ' ' + (PV_TCOL[t] || t) + ' · ' + dd.pts + '\u00a0pts' : dd.pts + '\u00a0pts', ico: 'flag' }; }
   if (kind === 'sev') { const dd = D.specialEvents[G.sev[i].k], nm = (dd.req || []).map(k => { const c = D.cards.find(x => x.key === k); return c ? c.name.split(' ').pop() : k; });   // last word of each name keeps the plate under 8 words; the full names show when the goal is held
-    return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join(' + ') + ' · ' : '') + sevPts(dd), ico: 'star' }; }
+    return { main: dd.name, sub: (nm.length ? 'Needs ' + nm.join('+') + ': ' : '') + sevPts(dd), ico: 'star' }; }
   return { main: '', sub: '', ico: 'any' };
 }
 // ---- card faces: name, painted art, cost as big icons with numbers, points

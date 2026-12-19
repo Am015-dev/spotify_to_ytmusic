@@ -443,7 +443,7 @@ html #prompt,html.ph #prompt,html .gx-bar #prompt,html.sk .gx-bar #prompt,html.p
 #bd.pv.tiny .pv-col{gap:5px;padding-top:5px}
 #bd.pv.tiny .chips .chip{min-height:44px;padding-top:2px;padding-bottom:2px}
 #bd.pv.tiny .resrow{min-height:44px;padding-top:1px;padding-bottom:1px}
-#bd.pv.tiny .resrow .rs svg,#bd.pv.tiny .resrow .rs img{max-height:20px}
+#bd.pv.tiny .resrow .rs svg,#bd.pv.tiny .resrow .rs img{max-height:20px;max-width:20px}
 #bd.pv.tiny .pv-tab{min-height:44px}
 #bd.pv.tiny .strip.hand.mini{padding-top:4px;overflow-y:hidden}
 #bd.pv.tiny .strip.hand.mini .hc{top:4px;bottom:auto;transform:none!important}

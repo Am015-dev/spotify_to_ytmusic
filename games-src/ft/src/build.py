@@ -25,7 +25,9 @@ for f in ORDER:
     if f == 'three.min.js': src = '!' + src[src.index('),') + 2:]   # same cut the other 3D games use
     b = b.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
 assert '<script src=' not in b
+b = b.replace('</body>', '<script>\n' + rd(os.path.join(D, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SP, 'shell', 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 out = h + b
+out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D, '..', 'sands.html'), 'w', encoding='utf-8').write(out)
 big = ('gx-skin.js', 'trystero.min.js', 'gameaudio.js', 'audio-data.js', 'netroom.js', 'shell.js', 'gx-viewport.js', 'gx-help.js', 'gx-tutor.js', 'gx-campaign.js', 'campaign-data.js')
 js = '\n'.join(rd(SRC.get(f, os.path.join(D, f))) if f not in ('campaign-data.js',) else CAMP for f in ORDER if f not in ('trystero.min.js', 'audio-data.js', 'three.min.js', 'gx-glb.js'))
