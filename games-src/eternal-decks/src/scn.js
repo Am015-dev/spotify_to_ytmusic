@@ -4,15 +4,15 @@
   var ready = function () { return !!window.EDREADY && window.EDUI && EDUI.G; };
   var uid = 0, N = function (n, c, c2) { return { id: 'z' + (uid++), k: 'n', n: n, c: c2 ? [c, c2] : [c || 'red'] }; };
   function base(o) {
-    o = o || {}; var G = ED.newGame({ seed: o.seed || 11, players: o.players || 4 }); G.cur = 0;
+    o = o || {}; var G = ED.newGame({ seed: o.seed || 11, players: o.players || 4, stage: o.stage }); G.cur = 0;
     if (o.hand) G.seats[0].hand = o.hand;
     if (o.rows) o.rows.forEach(function (cs, r) { G.rows[r].cards = cs.map(function (c) { return { card: c, flip: false, by: 1 }; }); });
     if (o.f) o.f(G);
     EDUI.anim = false; EDUI.quiet = true; EDUI.noAI = !o.ai; EDUI.set(G); return G;
   }
   var G = function () { return EDUI.G; }, idle = function () { return !EDUI.busy; };
-  var SEEN = { 'gxh-eternal-decks': JSON.stringify({ on: true, seen: { start: 1, place: 1, wake: 1, gem: 1, gemto: 1, curse: 1, river: 1 } }) };
-  var add = GXS.add; GXS.add = function (o) { if (!o.ls && o.id !== 'ed-teach') o.ls = SEEN; return add.call(GXS, o); };
+  var SEEN = { 'gxh-eternal-decks': JSON.stringify({ on: true, seen: { start: 1, place: 1, wake: 1, gem: 1, gemto: 1, curse: 1, river: 1, riddle: 1, solve: 1 } }) };
+  var add = GXS.add; GXS.add = function (o) { if (!o.ls && o.id !== 'ed-teach' && o.id !== 'ed-teach-c') o.ls = SEEN; return add.call(GXS, o); };
   GXS.boardOpen = function () { if (ready()) base(); };
 
   GXS.add({ id: 'ed-board', name: 'Stage A table', ask: 'Can you see where a card can go?', when: ready,
@@ -53,6 +53,20 @@
     setup: function () { base({ hand: [N(9, 'purple'), N(3, 'red')], f: function (g) { g.river = [N(1, 'red'), N(2, 'blue'), N(3, 'green'), N(4, 'yellow')]; } }); },
     checks: [{ kind: 'play', name: 'River bonus', snap: function () { return G().bonus.length; },
       steps: [{ sel: '[data-hand]' }, { sel: '.slot.rs.tgt' }], idle: idle, verify: function (a, b) { return b === a - 1 || 'bonus ' + a + ' -> ' + b; } }] });
+
+  // Stage C: Riddles. Each row has 3 card spaces before its Eternals; 5 green, 6 blue then a red 7 makes a Ladder (Hearth row).
+  GXS.add({ id: 'ed-riddle', name: 'Stage C Riddles', ask: 'Can you see the four Riddles and which one this card solves?', when: ready,
+    setup: function () { base({ stage: 'C', hand: [N(7, 'red'), N(2, 'blue')], rows: [[], [], [N(5, 'green'), N(6, 'blue')]], f: function (g) { g.puz.twins = 3; g.keys = 1; } }); EDUI.sel = [G().seats[0].hand[0].id]; EDUI.render(); },
+    checks: [{ kind: 'visible', sel: '.rid', name: 'Riddles' }, { kind: 'visible', sel: '.rid.solved', name: 'a solved Riddle' }, { kind: 'visible', sel: '.rid.would', name: 'the Riddle this row solves' }, { kind: 'text', sel: '.line', re: /solves Ladder/i, name: 'hint on the line' }] });
+
+  GXS.add({ id: 'ed-teach-c', name: 'Stage C first tip', ask: 'Does the Riddle tip show once and point at the Riddles?', when: ready,
+    setup: function () { base({ stage: 'C' }); return new Promise(function (r) { setTimeout(r, 1200); }); },
+    checks: [{ kind: 'text', sel: '.gxh-bub', re: /Keys/i, name: 'Riddle tip' }] });
+
+  GXS.add({ id: 'ed-solve', name: 'Solve a Riddle', ask: 'Finish the row: do you win a Key?', when: ready,
+    setup: function () { base({ stage: 'C', hand: [N(7, 'red')], rows: [[], [], [N(5, 'green'), N(6, 'blue')]] }); },
+    checks: [{ kind: 'play', name: 'row finishes, a Key is won', snap: function () { return G().keys; },
+      steps: [{ sel: '[data-hand]' }, { sel: '[data-row="2"].tgt' }, { sel: '.eternal.sleep.tgt' }], idle: idle, verify: function (a, b) { return b >= a + 1 || 'keys ' + a + ' -> ' + b; } }] });
 
   GXS.add({ id: 'ed-give', name: 'Give a card', ask: 'Give your 6 to Wren.', when: ready,
     setup: function () { base({ hand: [N(6, 'red'), N(2, 'red')] }); },

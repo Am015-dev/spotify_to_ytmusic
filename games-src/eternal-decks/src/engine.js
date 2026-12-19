@@ -46,6 +46,10 @@
   };
   function puzzleHits(G, row, extra) { if (G.stage !== 'C') return []; var cs = row.cards.concat(extra ? [extra] : []); return Object.keys(PUZZLES).filter(function (id) { return !G.puz[id] && PUZZLES[id].test(cs); }); }
 
+  // Stage D (REAL-GAME-SPEC.md D1-D8): the Gatekeeper. Win by taking its HP to 0. Every D rule is DESIGNED (RB only says "lower a Gatekeeper's HP to 0").
+  var HP_D = { 2: 23, 3: 19, 4: 22 };
+  function hit(G, n, why) { if (G.stage !== 'D' || G.hp <= 0) return; G.hp = Math.max(0, G.hp - n); G.log.push({ ev: 'hit', n: n, why: why }); }
+
   function rng(G) { G.seed = (G.seed * 1103515245 + 12345) >>> 0; return ((G.seed >>> 8) & 0xffff) / 65536; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -79,6 +83,7 @@
       G.stage = 'C'; G.keys = 0; G.puz = {};
       G.purple = []; for (var cn = 1; cn <= 9; cn++) G.purple.push({ id: 'ps' + cn, k: 'n', n: cn, c: ['purple'] });
     }
+    if (o.stage === 'D') { G.stage = 'D'; G.hpMax = G.hp = o.hp || HP_D[np] || 14; }   // D1: the Gatekeeper's HP
     for (var i = 0; i < 3; i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8
     G.recipes = np === 3 ? ['any1', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30
     for (var s = 0; s < np; s++) {
@@ -198,6 +203,12 @@
       } else abilityMoves(G, card).forEach(function (m) { out.push(m); });
       if (G.favors > 0) for (var s = 0; s < G.np; s++) if (s !== G.cur) out.push({ t: 'give', card: card.id, to: s });   // R33
     });
+    if (G.stage === 'D' && G.hp > 0) {   // D7: Strike = a pair into the River hits the Gatekeeper for 2, as often as you like
+      var Hd = S.hand, sk = {};
+      for (var p = 0; p < Hd.length; p++) for (var q = p + 1; q < Hd.length; q++) if (recipeOk('pair', [Hd[p], Hd[q]])) {
+        var ids = [Hd[p].id, Hd[q].id].sort(), kk = ids.join(); if (!sk[kk]) { sk[kk] = 1; out.push({ t: 'strike', cards: ids, card: ids[0] }); }
+      }
+    }
     var tg = gemTargets(G), bOpen = G.bStage && !G.bGem;
     if (tg.length || bOpen) {                                                              // R29, B7
       var H = S.hand, combos = [];
@@ -259,13 +270,14 @@
       var S = G.seats[G.cur];
       if (G.bonus.length) { var p = G.bonus.pop(); S.hand.push(p); G.log.push({ ev: 'prism', seat: G.cur }); }
       else { G.lastLight = false; lose(G, 'The River ran dry: the Last Light was taken.'); }
+      if (G.stage === 'D' && G.hp > 0 && G.hp < G.hpMax) { G.hp++; G.log.push({ ev: 'heal', n: 1 }); }   // D6: a full River feeds the Gatekeeper
       G.discard = G.discard.concat(G.river); G.river = [];
     }
   }
   function lose(G, why) { if (!G.lost) { G.lost = why; } }
   function giveGem(G, rec, to) {
     if (to === 'B') { G.bGem = rec; G.log.push({ ev: 'gem', rec: rec, to: to }); return; }   // B7: the Stage card recipes are reusable
-    G.used[rec] = 1; G.woke[to].gem = rec; G.log.push({ ev: 'gem', rec: rec, to: to });
+    G.used[rec] = 1; G.woke[to].gem = rec; G.log.push({ ev: 'gem', rec: rec, to: to }); hit(G, 1, 'gem');   // D4
     if (to <= 2) star(G, 'g13'); else if (to <= 5) star(G, 'g46'); else if (G.stage === 'B' && to <= 8) star(G, 'g79');   // R42, R43, B10
     if (rec === 'r159') star(G, 'r159');                                                   // R45
   }
@@ -281,11 +293,11 @@
       } else G.woke.push({ id: id, gem: null, by: G.cur });
       S.deck = S.deck.concat(G.decks[id]); G.decks[id] = [];
       G.discard = G.discard.concat(row.cards.map(function (x) { return x.card; })); row.cards = []; row.lap++;
-      G.log.push({ ev: 'wake', id: id, seat: G.cur, row: r });
+      G.log.push({ ev: 'wake', id: id, seat: G.cur, row: r }); hit(G, 1, 'wake');   // D3
       if (row.ghost) row.ghost = G.ghost[row.lap] || row.ghost;                              // B3: next Ghost Quarter card turns up
       if (G.woke.length === 9 && G.stage !== 'B') star(G, 'e9');                           // R44
     } else {                                                                                // R26
-      row.lap = 4; row.closed = true; G.log.push({ ev: 'closed', row: r });
+      row.lap = 4; row.closed = true; G.log.push({ ev: 'closed', row: r }); hit(G, 2, 'closed');   // D5
       if (r === 2 && G.stage !== 'B') star(G, 'lap4');                                      // R46 (B12: not in Stage B)
       if (r === 1) G.favors = 3;
       if (r === 0) { var b = mv.bonusRow != null && !G.rows[mv.bonusRow].closed ? mv.bonusRow : (!G.rows[1].closed ? 1 : 2); if (!G.rows[b].closed) { G.rows[b].rule = 'free'; G.rows[b].hearthBonus = true; } }
@@ -301,6 +313,7 @@
       row.cards.push({ card: card, flip: !!x.flip, by: G.cur });
       if (openSpaces(row) === 0) finishRow(G, x.row, x);
     } else if (x.t === 'give') { G.favors--; G.seats[x.to].hand.push(take(S, x.card)); G.log.push({ ev: 'give', to: x.to }); }
+    else if (x.t === 'strike') { var sc = x.cards.map(function (id) { return take(S, id); }); hit(G, 2, 'strike'); toRiver(G, sc); }   // D7
     else if (x.t === 'gem') { var cs = x.cards.map(function (id) { return take(S, id); }); giveGem(G, x.rec, x.to); toRiver(G, cs); }
     else if (x.t === 'ab') {
       var c = take(S, x.card);
@@ -320,7 +333,8 @@
     }
     G.log.unshift({ ev: 'move', seat: G.cur, mv: x });
     while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
-    if (G.stage === 'B' || G.stage === 'C') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
+    if (G.stage === 'D') { if (G.hp <= 0) { G.over = 'win'; G.why = 'The Gatekeeper falls. The way is open.'; return true; } }   // D1, D8 (win beats loss, R15)
+    else if (G.stage === 'B' || G.stage === 'C') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
     else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Eternals together.'; return true; }   // R15
     if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
     G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
