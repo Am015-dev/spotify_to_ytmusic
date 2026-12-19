@@ -49,6 +49,8 @@ GAMES = {
     "eternal-decks":    ("eternal-decks",        "python3 build.py", "eternal-decks.html"),
     "onyx-atelier":     ("onyx-atelier",         "python3 build.py", "onyx-atelier.html"),
     "wickdeep":         ("wickdeep",             "python3 build.py", "wickdeep.html"),
+    "meadowfold":       ("meadowfold",           "python3 build.py", "meadowfold.html"),
+    "via-tessera":      ("via-tessera",          "python3 build.py", "via-tessera.html"),
 }
 
 # slug -> (dir relative to games-src with the game's own sweeps, [scripts]). Full run = the script's own default size (the gate); QUICK=1 makes it 4 games.
