@@ -137,7 +137,16 @@ function endActions(G) {
   tableEndOfTurn(G);
   if (typeof campCheck === 'function' && G.scn && campCheck(G)) return;
   if (checkMilitary(G)) return;
+  if (checkLimit(G)) return;
   startTurn(G);
+}
+function gateDist(rid) { return Math.min(DIST[rid].wraithpass, DIST[rid].blackgate); }
+function journey(G) { var d0 = gateDist(ELF_START); if (G.F.road >= 0) return (d0 + G.F.road) / (d0 + ROAD_STEPS); return Math.max(0, d0 - Math.max(0, gateDist(G.F.loc) - G.F.prog)) / (d0 + ROAD_STEPS); }   // share of the Relic's walk done: to a gate, then the Furnace Road
+function goalPct(G, s) { return s === 'D' ? vpOf(G, 'D') / VPWIN.D + journey(G) : vpOf(G, 'G') / VPWIN.G + G.F.taint / TAINT_MAX; }   // share of both win routes done (1 = a win)
+function checkLimit(G) {   // quick games end after TURN_LIMIT turns; the side further along its goals wins, a tie goes to the Night Court
+  if (G.win || G.scn || G.turn < TURN_LIMIT) return false;
+  var s = goalPct(G, 'D') > goalPct(G, 'G') ? 'D' : 'G';
+  G.win = { side: s, why: 'dawn' }; G.phase = 'over'; log(G, s, 'Dawn breaks: ' + (s === 'D' ? 'the Empire' : 'the Night Court') + ' is further along its goals', 'win'); return true;
 }
 
 // ---------------------------------------------------------------- the Lantern

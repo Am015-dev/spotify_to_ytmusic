@@ -6,8 +6,8 @@
   "over": "!!G.win",
   "winner": "G.win && G.win.side",
   "won": "!!G.win && G.win.side === seat",
-  "scores": "[vpOf(G,'D') / VPWIN.D * 10 + Math.max(0, G.F.road) * 3, vpOf(G,'G') / VPWIN.G * 10 + G.F.taint]",
-  "score": "(seat === 'D' ? 1 : -1) * ((vpOf(G,'D') / VPWIN.D * 10 + Math.max(0, G.F.road) * 3) - (vpOf(G,'G') / VPWIN.G * 10 + G.F.taint))",
+  "scores": "[goalPct(G,'D'), goalPct(G,'G')]",
+  "score": "(seat === 'D' ? 1 : -1) * (goalPct(G,'D') - goalPct(G,'G'))",
   "vs": [
    "D",
    "G"
@@ -28,7 +28,7 @@
   {
    "id": "unit-conservation",
    "text": "Every nation's units per type (regular, elite, leader) are conserved across map + reserve + casualties",
-   "predicate": "Object.keys(B.R).every(n => [0,1,2].every(k => { const s=X=>Object.keys(X.A).reduce((t,r)=>t+(X.A[r][n]?X.A[r][n][k]:0),0)+X.R[n][k]+X.dead[n][k]; return s(B)===s(A); }))"
+   "predicate": "Object.keys(B.R).every(n => [0,1,2].every(k => { const s=X=>[X.A,X.IN||{}].reduce((u,M)=>u+Object.keys(M).reduce((t,r)=>t+(M[r][n]?M[r][n][k]:0),0),0)+X.R[n][k]+X.dead[n][k]; return s(B)===s(A); }))"
   },
   {
    "id": "taint-range",
@@ -48,7 +48,7 @@
   {
    "id": "card-conservation",
    "text": "Cards are neither created nor lost: the set of card ids in decks, hands, table and discard is constant",
-   "predicate": "B.win ? null : (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(A) === (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(B)"
+   "predicate": "B.win ? null : (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc,pend:X.pend}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(A) === (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc,pend:X.pend}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(B)"
   },
   {
    "id": "one-die-per-action",

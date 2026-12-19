@@ -338,7 +338,7 @@ SIMPLE.hero = function () {
   for (var i = 0; i < t.n; i++) pips += '<i class="sp' + (i < t.w ? ' on' : '') + (i === t.gate ? ' gate' : '') + (i >= t.gate ? ' road' : '') + '"></i>';
   var lan = '<b class="slan" style="left:calc(12px + (100% - 32px) * ' + (t.w / t.n).toFixed(3) + ')">' + ico('lantern', '#2a1a05', 18) + '</b>';
   var tn = G.F.taint, tm = ''; for (var j = 0; j < TAINT_MAX; j++) tm += '<i class="' + (j < tn ? 'on' : '') + '"></i>';
-  var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : '';
+  var lim = G.scn && G.scn.lim ? ' of ' + G.scn.lim : !G.scn && window.TURN_LIMIT ? ' of ' + TURN_LIMIT : '';
   return '<div class="shr"><div class="strk" aria-label="Relic ' + t.w + ' of ' + t.n + ' steps to the Furnace"><span class="stl">' + NAMES.tracks.road + '</span><div class="spath">' + pips + lan + '<em class="skiln">' + ico('volcano', '#7a1c10', 16) + '</em></div></div>'
     + '<div class="stnt" aria-label="Corruption ' + tn + ' of 12"><span class="stl">Corruption ' + tn + '/12</span><div class="smet">' + tm + '</div></div></div>'
     + '<p class="sgoal"><b>Turn ' + G.turn + lim + '</b> · ' + SIMPLE.goal() + '</p>';

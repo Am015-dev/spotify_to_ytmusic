@@ -53,7 +53,7 @@ var HUNT_SPECIAL = {   // added by event cards, enter the pool when the Lantern 
   dlantern: { v: -2, side: 'D', n: 'Veiled reliquary' }, dcloak: { v: -1, side: 'D', n: 'Pilgrim cloaks' }, drope: { v: 0, side: 'D', n: 'Prayer rope', r: 0 }, dmoss: { v: -1, side: 'D', n: 'Bitter herbs' },
   gcoil: { v: 'die', side: 'G', n: 'The black coil', stop: 1 }, gcrown: { v: 'die', side: 'G', n: 'The lamp calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cistern maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Court spies', stop: 1, r: 1 } };
 var ROAD_STEPS = 5;           // steps on the Ashen Road to the Kiln of Kaldur
-var VP = { city: 1, strong: 2 }, VPWIN = { G: 10, D: 4 }, TAINT_MAX = 12;
+var VP = { city: 1, strong: 2 }, VPWIN = { G: 10, D: 4 }, TAINT_MAX = 12, TURN_LIMIT = 10;   // after turn 10 the night ends: the side further along its goals wins
 REGIONS.forEach(function (r) { if (NAMES.regions[r.id]) r.n = NAMES.regions[r.id]; });
 var REG = {}; REGIONS.forEach(function (r) { REG[r.id] = r; });
 var ELF_START = 'lanternvale';
