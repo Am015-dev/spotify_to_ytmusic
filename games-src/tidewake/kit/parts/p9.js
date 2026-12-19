@@ -1,5 +1,5 @@
 
-/* ------------------------------------------------------------------ 2D fallback: painted-chart SVG, fully clickable */
+/* 2D fallback: painted-chart SVG */
 var NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent, html) { var e = document.createElementNS(NS, tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
 function f2(v) { return Math.round(v * 1000) / 1000; }
@@ -13,7 +13,7 @@ var R2 = {
   svg: null,
   build: function () {
     var host = K.fallback; if (!host) return; host.innerHTML = ''; host.setAttribute('data-tw2d', '1');
-    var V = HALF + .15, svg = el('svg', { viewBox: -V + ' ' + -V + ' ' + V * 2 + ' ' + V * 2, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': 'Tidewake sea chart, 6 by 6 squares', style: 'width:100%;height:100%;display:block;touch-action:manipulation;user-select:none' }, host); R2.svg = svg;
+    var V = HALF + .15, svg = el('svg', { viewBox: -V + ' ' + -V + ' ' + V * 2 + ' ' + V * 2, preserveAspectRatio: 'xMidYMid meet', role: 'img', 'data-gx-skip': '1', 'aria-label': 'Tidewake sea chart, 6 by 6 squares', style: 'width:100%;height:100%;display:block;touch-action:manipulation;user-select:none' }, host); R2.svg = svg;
     var style = el('style', null, svg, '.tw2-spin{animation:tw2spin 6s linear infinite;transform-box:fill-box;transform-origin:center}.tw2-spin2{animation:tw2spin 3.4s linear infinite reverse;transform-box:fill-box;transform-origin:center}@keyframes tw2spin{to{transform:rotate(360deg)}}.tw2-sq{cursor:pointer}.tw2-pulse{animation:tw2pl 1.2s ease-in-out infinite}@keyframes tw2pl{50%{opacity:.35}}');
     var defs = el('defs', null, svg, '<radialGradient id="tw2sea" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#2a8e93"/><stop offset=".6" stop-color="#1b6f78"/><stop offset="1" stop-color="#0f4a56"/></radialGradient>' +
       '<radialGradient id="tw2tile" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#4cb4ae"/><stop offset=".55" stop-color="#2a8c92"/><stop offset="1" stop-color="#17606c"/></radialGradient><radialGradient id="tw2lev" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#1a4a58"/><stop offset="1" stop-color="#061821"/></radialGradient>' +

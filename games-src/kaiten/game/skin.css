@@ -44,8 +44,8 @@ html.sk .gxh-a-right .gxh-arr{right:-17px;transform:rotate(0deg)}
 @media (min-width:1024px){.chip,.chip .ct b,.chip .ct i,#barstat,html.sk .gx-bar #barstat,.ctr .none{font-size:16px}}
 @media (min-width:600px) and (max-width:1100px){html.sk .gx-bar .gx-ibtn>span{display:none}html.sk .gx-bar #barstat{flex:1 1 auto;min-width:0}}
 /* an open panel covers the title menu and the dock: hide them so nothing sits half-covered underneath */
-@media (min-width:1024px){body:has(.gx-drawer.on) #start .ttl-in,body:has(.gx-drawer.on) .gx-dock{visibility:hidden}}
-html.sk .gx-drawer{background-color:#f4ecd8}
+@media (min-width:1024px){body:has(.gx-drawer.on) #start .ttl-in,body:has(.gx-drawer.on) .gx-dock,body:has(.gx-drawer.on) #belt .hc{visibility:hidden}}
+html.sk .gx-drawer{background-color:#f4ecd8;border-width:0;border-image-width:31px}
 html.sk .gxh-set button.btn[aria-pressed=true],html.sk .btn.on{background-color:#3b2a7a}
 @media (max-height:620px){.gxh-bub .gxh-tx{padding-right:100px;position:relative;z-index:0}.gxh-bub .gxh-ok{position:relative;z-index:1}}
 /* UI-BAR 6: side panels fit their content; 16px text on wide screens */
@@ -212,3 +212,5 @@ body:has(.gx-drawer.on) .gxh-bub:not(#art-bub){visibility:hidden!important}
 /* W758 story screens: pc text >= 16 px; phone map title wraps between words, not inside "Golden" */
 @media (min-width:1024px){ body .gxc-sc-title, body .gxc-node .gxc-st, body .gxc-lab{font-size:16px} html body .gxc-btn{font-size:16px!important} }
 @media (max-width:480px){ body .gxc-htitle{font-size:16px;overflow-wrap:normal;word-break:normal} }
+/* small-text pass: 16px minimum on PC */
+@media (min-width:1024px){ html #peek,html #peek *{font-size:16px} html .gxh-card .gxh-x,html .gxh-card .gxh-prev,html .gxh-card .gxh-next{font-size:16px!important} html #setbody .mrow .lbl{font-size:16px!important} html .gxh-bub .gxh-tx{font-size:16px!important} }

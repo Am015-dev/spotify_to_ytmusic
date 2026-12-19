@@ -105,6 +105,7 @@ button { font: inherit; }
 .win-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 50; }
 .win { position: relative; width: min(92vw, 520px); max-height: 88vh; overflow: auto; background: #f3ead7; color: #2a1d12; border-radius: 16px; padding: 18px 20px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.6); font-size: 18px; box-sizing: border-box; }
 .win.small { width: min(88vw, 400px); }
+html body .win.small { font-size: 18px !important; }
 .win h3 { font-family: 'Cinzel', serif; margin: 4px 52px 10px 0; font-size: 22px; }
 .win p { margin: 8px 0; line-height: 1.35; }
 .win .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; background: transparent; color: #2a1d12; cursor: pointer; }
