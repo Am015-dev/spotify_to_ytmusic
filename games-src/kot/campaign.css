@@ -25,3 +25,40 @@ html.ph .pchip.ko .pav{filter:grayscale(1)}
 /* menu pictures of the monsters */
 .intro .you img.mface{width:54px;height:54px;flex:0 0 54px;object-fit:contain}
 html.ph .bfintro .you img.mface{width:64px;height:64px;flex:none;object-fit:contain}
+/* ===== Story map: Crown City at night (theme on top of the shared kit; 4 acts, reward badges, chapter rewards) ===== */
+.gxc{--gxc-a1:#3f9a5c;--gxc-a2:#d0782c;--gxc-a3:#a8365a;--gxc-a4:#6a4bd8;--gxc-gold:#ffd23f;--gxc-road:#2c2350;background:radial-gradient(120% 70% at 50% 0%,#3b1d5e 0%,#140b26 70%)}
+.gxc-map{background:
+  radial-gradient(40% 18% at 18% 8%,rgba(63,154,92,.32),transparent 70%),
+  radial-gradient(45% 18% at 85% 32%,rgba(208,120,44,.28),transparent 70%),
+  radial-gradient(45% 18% at 15% 58%,rgba(168,54,90,.3),transparent 70%),
+  radial-gradient(50% 18% at 80% 86%,rgba(106,75,216,.36),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 38px),
+  linear-gradient(#21143d,#120a22);box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
+.gxc-road-edge{stroke:rgba(255,79,160,.35);stroke-width:28px}
+.gxc-road-fill{stroke:#2c2350;stroke-width:20px}
+.gxc-road-dash{stroke:#ffd23f;stroke-width:3px;stroke-dasharray:6 10;opacity:.8}
+.gxc-act{background:linear-gradient(90deg,transparent,rgba(12,6,26,.9) 12%,rgba(12,6,26,.9) 88%,transparent);color:#fff;border-top:2px solid rgba(255,210,63,.55);border-bottom:2px solid rgba(255,210,63,.55)}
+.gxc-act b{font:400 19px/1.1 Bangers,Impact,sans-serif;letter-spacing:.06em;color:#ffd23f;text-shadow:0 2px 0 #000}
+.gxc-act small{color:#e9ddff}
+.gxc-node.a4 .gxc-disc{background-color:var(--gxc-a4);background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.4),transparent 55%)}
+.gxc-disc{border-color:#fff3d6}
+.gxc-lab{background:rgba(20,11,38,.9);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.gxc-node.won .gxc-lab{border-color:rgba(255,210,63,.6)}
+.gxc-node .gxc-stars{background:rgba(12,6,26,.85)}
+/* a reward still to win: a small gold coin on the chapter */
+.cc-gift{position:absolute;left:-8px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1;
+  background:radial-gradient(circle at 35% 30%,#fff6c4,#ffd23f 55%,#b8860b);color:#3a2300;box-shadow:0 0 0 2px #140b26,0 0 10px rgba(255,210,63,.7);z-index:4;pointer-events:none}
+.cc-gift::before{content:attr(data-i)}
+.cc-gift.got{filter:grayscale(1);opacity:.45;box-shadow:0 0 0 2px #140b26}
+/* the chapter sheet: what you win */
+.cc-rw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:rgba(255,210,63,.16);border:1px solid rgba(184,134,11,.45)}
+.cc-rw>b{flex:0 0 100%;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.cc-rwi{display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:1.25}
+.cc-rwi i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffd23f;color:#3a2300;font-size:12px;flex:none}
+.cc-rwi em{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.12)}
+.cc-rwi.got{opacity:.6}
+.cc-perks{flex:0 0 100%;font-size:13px;opacity:.85}
+.cc-as{flex:0 0 100%;min-height:44px;margin-top:4px}
+/* the map header: title on its own line on phones, so the buttons never squeeze it into a column */
+@media (max-width:700px){.gxc-head{flex-wrap:wrap;row-gap:4px}.gxc-head .gxc-htitle{flex:1 0 100%;order:-1;font-size:18px}}

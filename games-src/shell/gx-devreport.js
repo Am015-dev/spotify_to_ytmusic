@@ -136,7 +136,7 @@
     close.onclick = closeAll; more.onclick = function () { closeAll(); startNote(); };
     send.onclick = function () { send.disabled = true; msg.textContent = 'Sending...';
       batch().then(function (b) { return post(b).then(function (r) { queue.length = 0; count(); closeAll(); toast('Sent ' + b.items.length + ' notes to the session' + (r && r.dir ? ': ' + r.dir : '')); })
-        .catch(function () { send.disabled = false; offerFallback(b, row, msg, send); }); }); };
+        .catch(function (e) { send.disabled = false; offerFallback(b, row, msg, send, e); }); }); };
     list.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeAll(); } });
   }
   function batch() {
@@ -149,18 +149,35 @@
       var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
         cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
   }
-  function postChunks(b) {   // fallback when POST never arrives (some preview proxies drop POST bodies): small GETs, same origin path
-    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: j ? null : null }); }); })).then(function (items) {
-      var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
-        id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), base = new URL('../__report/chunk', location.href).href, i = 0, last = null;
-      function one(k) { return fetch(base + '?id=' + id + '&i=' + k + '&n=' + n + '&d=' + enc.slice(k * N, (k + 1) * N)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
-      function next() { if (i >= n) return Promise.resolve(last);   // 6 requests in flight; the reply to the last one carries the saved dir
-        var ks = []; while (ks.length < 6 && i < n) ks.push(i++);
-        return Promise.all(ks.map(one)).then(function (rs) { rs.forEach(function (j) { if (j && j.dir) last = j; }); return next(); }); }
-      return next(); });
+  /* Endpoint candidates, tried in order (first that answers wins): works top-level, in the shelf iframe and behind a path-prefix proxy.
+     All are resolved against the page URL, so a prefix like /p/8780/ is kept. */
+  var EPS = ['../__report/chunk', './__report/chunk', '__report/chunk'];
+  function why(e, url) { var m = e && e.message ? e.message : String(e); return (/^HTTP/.test(m) ? m : (e && e.name || 'Error') + ': ' + m) + ' ' + new URL(url, location.href).pathname; }
+  function get(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  var epBase = null;   // the endpoint that answered
+  function findBase() {   // resolves the working endpoint (ping), else rejects with every failure's text
+    if (epBase) return Promise.resolve(epBase);
+    var errs = [];
+    return EPS.reduce(function (p, ep) { return p.catch(function () { var u = new URL(ep, location.href).href;
+      return get(u + '?ping=1').then(function () { return (epBase = u); }, function (e) { errs.push(why(e, u)); throw 0; }); }); }, Promise.reject()).catch(function () { throw new Error(errs.join(' ; ')); });
   }
-  function post(b) {   // always the small-GET path: big POST bodies are dropped by some preview proxies and then hang
-    return postChunks(b).then(function (r) { if (!r || !r.dir) throw new Error('not saved'); return r; });
+  function postChunks(b) {   // small GETs: some preview proxies drop POST bodies
+    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: null }); }); })).then(function (items) {
+      var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+        id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), i = 0, last = null;
+      return findBase().then(function (base) {
+        function one(k) { var u = base + '?id=' + id + '&i=' + k + '&n=' + n + '&d=' + enc.slice(k * N, (k + 1) * N); return get(u).catch(function (e) { throw new Error(why(e, base)); }); }
+        function next() { if (i >= n) return Promise.resolve(last);   // 6 requests in flight; the reply to the last one carries the saved dir
+          var ks = []; while (ks.length < 6 && i < n) ks.push(i++);
+          return Promise.all(ks.map(one)).then(function (rs) { rs.forEach(function (j) { if (j && j.dir) last = j; }); return next(); }); }
+        return next(); }); });
+  }
+  function post(b) {
+    return postChunks(b).then(function (r) { if (!r || !r.dir) throw new Error('server replied but saved nothing (' + JSON.stringify(r) + ')'); return r; });
+  }
+  function selfTest() {   // dev-mode ping on load: the Bug button turns red with the reason if the report endpoint is unreachable
+    findBase().then(function () { btn.title = 'Bug note (F1). Report endpoint OK: ' + new URL(epBase).pathname; },
+      function (e) { btn.style.background = '#c0151b'; btn.style.opacity = '1'; btn.title = 'Report endpoint unreachable: ' + e.message; btn.setAttribute('data-gxdev-bad', e.message); });
   }
   function textBundle(b) {
     return b.items.map(function (it) { var s = it.state, g = s.game || {};
@@ -172,10 +189,10 @@
       var a = new Uint8Array(raw.length); if (isPng) for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i); else a = raw;
       return new File([a], 'bug-' + it.n + (isPng ? '.png' : '.svg'), { type: isPng ? 'image/png' : 'image/svg+xml' }); });
   }
-  function offerFallback(b, row, msg, send) {
+  function offerFallback(b, row, msg, send, err) {
     var txt = textBundle(b), fs = files(b).concat([new File([txt + '\n\n' + JSON.stringify(b.items.map(function (i) { return i.state; }))], 'bug-notes.txt', { type: 'text/plain' })]);
     var canShare = navigator.canShare && navigator.share && navigator.canShare({ files: fs });
-    msg.textContent = 'No session reachable. ' + (canShare ? 'Share the notes instead.' : 'Download the shots; the notes go to the clipboard.');
+    msg.textContent = 'Send failed: ' + (err && err.message ? err.message : err) + '. ' + (canShare ? 'Share the notes instead.' : 'Download the shots; the notes go to the clipboard.');
     send.textContent = canShare ? 'Share' : 'Download';
     send.onclick = function () {
       if (canShare) { navigator.share({ files: fs, title: 'Bug notes', text: txt }).then(function () { queue.length = 0; count(); closeAll(); toast('Shared'); }).catch(function (e) { msg.textContent = 'Share cancelled: ' + (e && e.name); }); return; }
@@ -194,6 +211,7 @@
     [btn, cnt].forEach(function (b) { b.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); });
     D.body.appendChild(btn); D.body.appendChild(cnt);
     window.addEventListener('keydown', function (e) { if (e.key === 'F1') { e.preventDefault(); e.stopPropagation(); if (!box) startNote(); } }, true);
+    selfTest();
     window.GXDEV = { queue: queue, note: startNote, list: openList, freeze: freeze, render: render };
   }
   if (D.body) boot(); else D.addEventListener('DOMContentLoaded', boot);

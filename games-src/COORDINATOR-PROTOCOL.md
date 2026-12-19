@@ -51,3 +51,10 @@
 - Fix bugs shared across games ONCE in games-src/shell, not per game. Don't score before the script passes.
 - Worker count: owner ordered 10 (24 Nov/19 Dec); advisor says 4 verified ones beat 10 unverified. Keep up to 10 but every worker must deliver evidence; never start a new worker for a game whose last report lacked it.
 - Owner notes: copy games-src/.reports/<ts>/ to games-src/OWNER-NOTES/<ts>/ and push (cloud workers cannot see .reports); local test server: devserve.py --builds (see HANDOFF).
+
+## Four gates before the owner sees a game (advisor, 19 Dec 18:20; owner: "you keep making the same mistakes")
+- G1 layout: `scripts/prepush-gate.sh <slug>` must print GATE PASS (gate-wide row all zero, pre-existing failures NOT excused). Report without the pasted row is rejected.
+- G2 rules+strategy: `scripts/playbot.js <slug>`: >=2 legal choices per turn, RULES-CHECKLIST.json predicates, no stalls, greedy beats random >=65%.
+- G3 vision critic: one Sonnet per game, parallel, 4 screenshots (title + mid-game at 2048x1146 and phone); must list >=5 defects or say none; defects go back to the fixer.
+- G4 owner channel: bug tool must work end to end (`scripts/bugtool-e2e.js`: top-level, shelf iframe, path-prefix proxy).
+- Focus set until gates pass: crown-city-smash, gloamwar, redline-rally, shipwreck-isle, sands-of-qamar. Do not start polish workers outside it (eternal/shelf/short-fuse leftovers etc.) until these 5 pass G1-G3. Tell the owner only what passed.

@@ -1,0 +1,838 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/gloamwar/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-19T18:04:26.667Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1085,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "act",
+   "turn": 1,
+   "seed": -1899224379,
+   "win": null,
+   "over": false,
+   "lastLog": [
+    {
+     "t": 1,
+     "s": "G",
+     "x": "1 die to the Watch",
+     "k": "hunt"
+    },
+    {
+     "t": 1,
+     "s": null,
+     "x": "Dice: Empire WXWX · Night Court CEAAXA · hunt 1",
+     "k": "dice"
+    },
+    {
+     "t": 1,
+     "s": "D",
+     "x": "A die is set aside",
+     "k": "skip"
+    },
+    {
+     "t": 1,
+     "s": "G",
+     "x": "Night Court army moves Mavropyle → Latomia",
+     "k": "move"
+    },
+    {
+     "t": 1,
+     "s": "G",
+     "x": "Night Court army moves Vrysoula → Koilada",
+     "k": "move"
+    }
+   ]
+  },
+  "G": {
+   "v": 1,
+   "rs": -1899224379,
+   "turn": 1,
+   "phase": "act",
+   "act": "D",
+   "A": {
+    "hammerdeep": {
+     "df": [
+      1,
+      2,
+      1
+     ]
+    },
+    "westdelve": {
+     "df": [
+      1,
+      0,
+      0
+     ]
+    },
+    "ironreach": {
+     "df": [
+      1,
+      0,
+      0
+     ]
+    },
+    "sailhaven": {
+     "gr": [
+      1,
+      1,
+      1
+     ]
+    },
+    "lanternvale": {
+     "gr": [
+      0,
+      2,
+      1
+     ]
+    },
+    "oakthrone": {
+     "gr": [
+      1,
+      1,
+      1
+     ]
+    },
+    "silverbough": {
+     "gr": [
+      1,
+      2,
+      1
+     ]
+    },
+    "citadel": {
+     "au": [
+      3,
+      1,
+      1
+     ]
+    },
+    "seawatch": {
+     "au": [
+      3,
+      0,
+      0
+     ]
+    },
+    "crossing": {
+     "au": [
+      2,
+      0,
+      0
+     ]
+    },
+    "brinemouth": {
+     "au": [
+      1,
+      0,
+      0
+     ]
+    },
+    "kettlecross": {
+     "hl": [
+      1,
+      0,
+      0
+     ]
+    },
+    "ferrystone": {
+     "hl": [
+      1,
+      0,
+      0
+     ]
+    },
+    "brightwater": {
+     "hl": [
+      1,
+      0,
+      1
+     ]
+    },
+    "northmarch": {
+     "hl": [
+      0,
+      1,
+      0
+     ]
+    },
+    "thistledown": {
+     "hl": [
+      1,
+      0,
+      0
+     ]
+    },
+    "hallowmead": {
+     "va": [
+      1,
+      1,
+      0
+     ]
+    },
+    "fords": {
+     "va": [
+      2,
+      0,
+      1
+     ]
+    },
+    "shieldkeep": {
+     "va": [
+      1,
+      0,
+      0
+     ]
+    },
+    "corvel": {
+     "cv": [
+      4,
+      1,
+      0
+     ]
+    },
+    "nbrass": {
+     "cv": [
+      1,
+      0,
+      0
+     ]
+    },
+    "sbrass": {
+     "cv": [
+      1,
+      0,
+      0
+     ]
+    },
+    "spire": {
+     "pt": [
+      4,
+      1,
+      1
+     ]
+    },
+    "gallowmere": {
+     "pt": [
+      5,
+      1,
+      1
+     ]
+    },
+    "cinderplain": {
+     "pt": [
+      3,
+      0,
+      0
+     ]
+    },
+    "wraithpass": {
+     "pt": [
+      5,
+      0,
+      1
+     ]
+    },
+    "hollowdeep": {
+     "pt": [
+      4,
+      0,
+      0
+     ]
+    },
+    "cragmaw": {
+     "pt": [
+      1,
+      0,
+      0
+     ]
+    },
+    "ashfields": {
+     "pt": [
+      2,
+      0,
+      0
+     ]
+    },
+    "dunesreach": {
+     "sh": [
+      3,
+      1,
+      0
+     ]
+    },
+    "saltfang": {
+     "sh": [
+      3,
+      0,
+      0
+     ]
+    },
+    "steppegate": {
+     "sh": [
+      2,
+      0,
+      0
+     ]
+    },
+    "khazmar": {
+     "sh": [
+      3,
+      1,
+      0
+     ]
+    },
+    "redsand": {
+     "sh": [
+      3,
+      1,
+      0
+     ]
+    },
+    "quarryglen": {
+     "pt": [
+      5,
+      0,
+      1
+     ]
+    }
+   },
+   "IN": {},
+   "R": {
+    "gr": [
+     2,
+     4,
+     0
+    ],
+    "df": [
+     2,
+     3,
+     3
+    ],
+    "au": [
+     6,
+     4,
+     3
+    ],
+    "hl": [
+     6,
+     4,
+     3
+    ],
+    "va": [
+     6,
+     4,
+     3
+    ],
+    "pt": [
+     7,
+     4,
+     4
+    ],
+    "cv": [
+     6,
+     5,
+     0
+    ],
+    "sh": [
+     10,
+     3,
+     0
+    ]
+   },
+   "dead": {
+    "gr": [
+     0,
+     0,
+     0
+    ],
+    "df": [
+     0,
+     0,
+     0
+    ],
+    "au": [
+     0,
+     0,
+     0
+    ],
+    "hl": [
+     0,
+     0,
+     0
+    ],
+    "va": [
+     0,
+     0,
+     0
+    ],
+    "pt": [
+     0,
+     0,
+     0
+    ],
+    "cv": [
+     0,
+     0,
+     0
+    ],
+    "sh": [
+     0,
+     0,
+     0
+    ]
+   },
+   "ctl": {},
+   "C": {
+    "orrin": "F",
+    "kestrel": "F",
+    "darian": "F",
+    "sylwen": "F",
+    "brokk": "F",
+    "pell": "F",
+    "hobb": "F",
+    "queen": "out",
+    "kindled": "out",
+    "wretch": "out",
+    "vael": "out",
+    "marshal": "out",
+    "voice": "out"
+   },
+   "pol": {
+    "gr": {
+     "s": 3,
+     "a": true
+    },
+    "df": {
+     "s": 3,
+     "a": false
+    },
+    "au": {
+     "s": 2,
+     "a": false
+    },
+    "hl": {
+     "s": 3,
+     "a": false
+    },
+    "va": {
+     "s": 3,
+     "a": false
+    },
+    "pt": {
+     "s": 1,
+     "a": true
+    },
+    "cv": {
+     "s": 1,
+     "a": true
+    },
+    "sh": {
+     "s": 2,
+     "a": true
+    }
+   },
+   "log": [
+    {
+     "t": 1,
+     "s": null,
+     "x": "Turn 1",
+     "k": "turn"
+    },
+    {
+     "t": 1,
+     "s": "G",
+     "x": "1 die to the Watch",
+     "k": "hunt"
+    },
+    {
+     "t": 1,
+     "s": null,
+     "x": "Dice: Empire WXWX · Night Court CEAAXA · hunt 1",
+     "k": "dice"
+    },
+    {
+     "t": 1,
+     "s": "D",
+     "x": "A die is set aside",
+     "k": "skip"
+    },
+    {
+     "t": 1,
+     "s": "G",
+     "x": "Night Court army moves Mavropyle → Latomia",
+     "k": "move"
+    },
+    {
+     "t": 1,
+     "s": "G",
+     "x": "Night Court army moves Vrysoula → Koilada",
+     "k": "move"
+    }
+   ],
+   "ev": [],
+   "win": null,
+   "pend": null,
+   "F": {
+    "loc": "hobstead",
+    "prog": 0,
+    "hid": true,
+    "taint": 0,
+    "road": -1,
+    "guide": "orrin",
+    "tried": false,
+    "moved": 0,
+    "declared": false
+   },
+   "pool": [
+    {
+     "i": 0,
+     "v": "eye",
+     "r": 0
+    },
+    {
+     "i": 1,
+     "v": "eye",
+     "r": 0
+    },
+    {
+     "i": 2,
+     "v": "eye",
+     "r": 0
+    },
+    {
+     "i": 3,
+     "v": "eye",
+     "r": 0
+    },
+    {
+     "i": 4,
+     "v": 0,
+     "r": 1
+    },
+    {
+     "i": 5,
+     "v": 0,
+     "r": 1
+    },
+    {
+     "i": 6,
+     "v": 1,
+     "r": 0
+    },
+    {
+     "i": 7,
+     "v": 1,
+     "r": 0
+    },
+    {
+     "i": 8,
+     "v": 1,
+     "r": 1
+    },
+    {
+     "i": 9,
+     "v": 1,
+     "r": 1
+    },
+    {
+     "i": 10,
+     "v": 2,
+     "r": 0
+    },
+    {
+     "i": 11,
+     "v": 2,
+     "r": 0
+    },
+    {
+     "i": 12,
+     "v": 2,
+     "r": 1
+    },
+    {
+     "i": 13,
+     "v": 3,
+     "r": 0
+    },
+    {
+     "i": 14,
+     "v": 3,
+     "r": 0
+    },
+    {
+     "i": 15,
+     "v": 3,
+     "r": 0
+    }
+   ],
+   "drawn": [],
+   "spec": {
+    "D": [],
+    "G": []
+   },
+   "specIn": [],
+   "hb": {
+    "g": 1,
+    "d": 0,
+    "own": 1
+   },
+   "retrieved": 0,
+   "dice": {
+    "D": [
+     "W",
+     "X",
+     "W",
+     "X"
+    ],
+    "G": [
+     "C",
+     "E",
+     "A",
+     "A",
+     "X",
+     "A"
+    ]
+   },
+   "used": {
+    "D": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "G": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "lamps": {
+    "D": 3,
+    "G": 0
+   },
+   "lampUsed": {
+    "D": 0,
+    "G": 0
+   },
+   "deck": {
+    "DC": [
+     "dc14",
+     "dc20",
+     "dc24",
+     "dc23",
+     "dc06",
+     "dc17",
+     "dc02",
+     "dc12",
+     "dc11",
+     "dc01",
+     "dc08",
+     "dc16",
+     "dc13",
+     "dc15",
+     "dc22",
+     "dc21",
+     "dc04",
+     "dc07",
+     "dc19",
+     "dc03",
+     "dc10",
+     "dc05",
+     "dc18"
+    ],
+    "DS": [
+     "ds09",
+     "ds14",
+     "ds18",
+     "ds21",
+     "ds01",
+     "ds20",
+     "ds17",
+     "ds19",
+     "ds12",
+     "ds08",
+     "ds22",
+     "ds03",
+     "ds10",
+     "ds05",
+     "ds13",
+     "ds06",
+     "ds16",
+     "ds15",
+     "ds24",
+     "ds11",
+     "ds23",
+     "ds04",
+     "ds07"
+    ],
+    "GC": [
+     "gc23",
+     "gc12",
+     "gc24",
+     "gc08",
+     "gc10",
+     "gc22",
+     "gc16",
+     "gc13",
+     "gc11",
+     "gc07",
+     "gc18",
+     "gc06",
+     "gc19",
+     "gc04",
+     "gc15",
+     "gc09",
+     "gc17",
+     "gc02",
+     "gc05",
+     "gc21",
+     "gc20",
+     "gc14",
+     "gc01"
+    ],
+    "GS": [
+     "gs10",
+     "gs17",
+     "gs18",
+     "gs02",
+     "gs05",
+     "gs22",
+     "gs13",
+     "gs07",
+     "gs11",
+     "gs09",
+     "gs20",
+     "gs16",
+     "gs04",
+     "gs15",
+     "gs12",
+     "gs06",
+     "gs23",
+     "gs21",
+     "gs08",
+     "gs24",
+     "gs03",
+     "gs01",
+     "gs14"
+    ]
+   },
+   "hand": {
+    "D": [
+     "dc09",
+     "ds02"
+    ],
+    "G": [
+     "gc03",
+     "gs19"
+    ]
+   },
+   "table": {
+    "D": [],
+    "G": []
+   },
+   "disc": [],
+   "minionSeen": 0,
+   "flags": {
+    "turn": {}
+   },
+   "stats": {
+    "battles": 0,
+    "hunts": 0,
+    "tiles": 0
+   },
+   "scn": {
+    "id": "c01",
+    "side": "D",
+    "goal": {
+     "type": "custom",
+     "text": "Walk the Relic 8 steps by the end of turn 3.",
+     "k": "walk",
+     "n": 8
+    },
+    "lim": 3,
+    "huntMax": 3,
+    "surge": 0,
+    "calm": true,
+    "feat": [
+     "company"
+    ],
+    "u0": 34,
+    "cam": "hobstead",
+    "marks": [
+     {
+      "region": "hobstead",
+      "kind": "cart",
+      "label": "Oil carts"
+     }
+    ],
+    "arc": {
+     "fronts": [
+      {
+       "rid": "silverbough",
+       "k": "supply",
+       "n": "Supply road of Argyra"
+      }
+     ],
+     "ev": {
+      "title": "The smugglers’ boat",
+      "who": "pell",
+      "text": "Nikon has found a boatman below Artopoli who asks no questions and takes gold. The river runs east, toward the Furnace, past every watchfire.",
+      "a": [
+       "Take the boat",
+       "+2 steps now, but +2 corruption",
+       [
+        [
+         "steps",
+         2
+        ],
+        [
+         "dt",
+         2
+        ]
+       ]
+      ],
+      "b": [
+       "Keep to the hills",
+       "the Watch rolls 1 die fewer from now on, but you get 1 action die fewer for 2 turns",
+       [
+        [
+         "hm",
+         -1
+        ],
+        [
+         "xd",
+         "D",
+         -1,
+         2
+        ]
+       ]
+      ],
+      "t": 3
+     }
+    },
+    "hm0": 0,
+    "xd0": {
+     "D": 0,
+     "G": 0
+    },
+    "xt": [],
+    "hmod": 0,
+    "xd": {
+     "D": 0,
+     "G": 0
+    },
+    "echoed": 1
+   }
+  }
+ }
+}

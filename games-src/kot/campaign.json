@@ -1,300 +1,2582 @@
 {
-  "game": "crown",
-  "title": "The Crown of Crown City",
-  "version": 1,
-  "cast": {
-    "dot": { "name": "Dot Inkwell", "portrait": "camp-dot.webp", "emoji": "", "color": "#e8c547" },
-    "shroomhulk": { "name": "Shroomhulk", "portrait": "camp-shroomhulk.webp", "emoji": "", "color": "#6ad16a" },
-    "squidrik": { "name": "Squidrik", "portrait": "camp-squidrik.webp", "emoji": "", "color": "#b57bff" },
-    "boltbox": { "name": "Boltbox", "portrait": "camp-boltbox.webp", "emoji": "", "color": "#4fa3ff" },
-    "magmaw": { "name": "Baron Magmaw", "portrait": "camp-magmaw.webp", "emoji": "", "color": "#ff6b4a" },
-    "voltusk": { "name": "Voltusk", "portrait": "camp-voltusk.webp", "emoji": "", "color": "#ffd23f" },
-    "glacyx": { "name": "Glacyx, the Harbor Frost", "portrait": "camp-glacyx.webp", "emoji": "", "color": "#8fe9f2" },
-    "bramblebat": { "name": "Bramblebat", "portrait": "camp-bramblebat.webp", "emoji": "", "color": "#9ad35a" },
-    "cortexa": { "name": "Cortexa, Mind of the Portal", "portrait": "camp-cortexa.webp", "emoji": "", "color": "#ff8fc7" }
+ "game": "crown",
+ "title": "The Crown of Crown City",
+ "version": 2,
+ "cast": {
+  "dot": {
+   "name": "Dot Inkwell",
+   "portrait": "camp-dot.webp",
+   "emoji": "",
+   "color": "#e8c547"
   },
-  "acts": [
-    { "act": 1, "title": "Portal Night", "blurb": "You crawl out of the portal. Learn to roll, smash, shop and hold Downtown." },
-    { "act": 2, "title": "The Harbor Wars", "blurb": "Bigger brawls, evolutions and a second city space on the water." },
-    { "act": 3, "title": "Spire of the Crown", "blurb": "Stolen rolls, curses and the schemer who opened the portal." }
-  ],
-  "twists": [
-    { "id": "boss-energy", "where": "setup", "how": "After newGame builds G.pl and before the first startTurn, set the boss seat's en to param (energy for its first buy)." },
-    { "id": "boss-stars", "where": "setup", "how": "After newGame builds G.pl and before the first startTurn, set the boss seat's vp to param (a head start on the 20-star race)." },
-    { "id": "boss-card", "where": "setup", "how": "After refill() in newGame, remove the first deck card whose base() equals param (a Keep card id such as 'plated') and push it onto the boss seat's cards." },
-    { "id": "boss-in-city", "where": "setup", "how": "After newGame builds G.pl and before the first startTurn, set G.city to the boss seat's index so it begins in Downtown, with no +1 star for entering." },
-    { "id": "stubborn", "where": "ai", "how": "In ai.js aiYield, return false for the boss seat while its hp is at least param, so it never gives up the city while healthy." },
-    { "id": "extra-brainjack", "where": "setup", "how": "After newGame builds G.pl (Brainjack Taster or Full Set only), add param to the boss seat's mb Brainjack tokens." }
-  ],
-  "chapters": [
+  "shroomhulk": {
+   "name": "Shroomhulk",
+   "portrait": "camp-shroomhulk.webp",
+   "emoji": "",
+   "color": "#6ad16a"
+  },
+  "squidrik": {
+   "name": "Squidrik",
+   "portrait": "camp-squidrik.webp",
+   "emoji": "",
+   "color": "#b57bff"
+  },
+  "boltbox": {
+   "name": "Boltbox",
+   "portrait": "camp-boltbox.webp",
+   "emoji": "",
+   "color": "#4fa3ff"
+  },
+  "magmaw": {
+   "name": "Baron Magmaw",
+   "portrait": "camp-magmaw.webp",
+   "emoji": "",
+   "color": "#ff6b4a"
+  },
+  "voltusk": {
+   "name": "Voltusk",
+   "portrait": "camp-voltusk.webp",
+   "emoji": "",
+   "color": "#ffd23f"
+  },
+  "glacyx": {
+   "name": "Glacyx, the Harbor Frost",
+   "portrait": "camp-glacyx.webp",
+   "emoji": "",
+   "color": "#8fe9f2"
+  },
+  "bramblebat": {
+   "name": "Bramblebat",
+   "portrait": "camp-bramblebat.webp",
+   "emoji": "",
+   "color": "#9ad35a"
+  },
+  "cortexa": {
+   "name": "Cortexa, Mind of the Portal",
+   "portrait": "camp-cortexa.webp",
+   "emoji": "",
+   "color": "#ff8fc7"
+  },
+  "clampede": {
+   "name": "Clampede, the Portal Engine",
+   "portrait": "camp-clampede.webp",
+   "emoji": "",
+   "color": "#3cc9b0"
+  },
+  "magmaw2": {
+   "name": "Baron Magmaw",
+   "portrait": "camp-magmaw.webp",
+   "emoji": "",
+   "color": "#ff6b4a"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "Portal Night",
+   "blurb": "Easy rivals and hints on. Learn to roll, heal, shop and hold Downtown."
+  },
+  {
+   "act": 2,
+   "title": "The Harbor Wars",
+   "blurb": "Smarter rivals, bigger brawls, evolutions and wild city weather."
+  },
+  {
+   "act": 3,
+   "title": "Spire of the Crown",
+   "blurb": "Rivals who think ahead. Stolen rolls, curses, riots and meteors."
+  },
+  {
+   "act": 4,
+   "title": "Beyond the Portal",
+   "blurb": "The other side. Crowded tables, harsh odds and the engine behind it all."
+  }
+ ],
+ "twists": [
+  {
+   "id": "boss-energy",
+   "where": "setup",
+   "how": "After newGame builds G.pl and before the first startTurn, set the boss seat's en to param (energy for its first buy)."
+  },
+  {
+   "id": "boss-stars",
+   "where": "setup",
+   "how": "After newGame builds G.pl and before the first startTurn, set the boss seat's vp to param (a head start on the 20-star race)."
+  },
+  {
+   "id": "boss-card",
+   "where": "setup",
+   "how": "After refill() in newGame, remove the first deck card whose base() equals param (a Keep card id such as 'plated') and push it onto the boss seat's cards."
+  },
+  {
+   "id": "boss-in-city",
+   "where": "setup",
+   "how": "After newGame builds G.pl and before the first startTurn, set G.city to the boss seat's index so it begins in Downtown, with no +1 star for entering."
+  },
+  {
+   "id": "stubborn",
+   "where": "ai",
+   "how": "In ai.js aiYield, return false for the boss seat while its hp is at least param, so it never gives up the city while healthy."
+  },
+  {
+   "id": "extra-brainjack",
+   "where": "setup",
+   "how": "After newGame builds G.pl (Brainjack Taster or Full Set only), add param to the boss seat's mb Brainjack tokens."
+  },
+  {
+   "id": "boss-hp",
+   "where": "setup",
+   "how": "The boss seat starts with param hearts instead of 10."
+  },
+  {
+   "id": "glass",
+   "where": "setup",
+   "how": "The player's seat starts with param hearts instead of 10."
+  },
+  {
+   "id": "rivals-rich",
+   "where": "setup",
+   "how": "Every computer seat starts with param energy."
+  },
+  {
+   "id": "quake",
+   "where": "round",
+   "how": "Every `every` rounds, each living monster loses param heart(s), never its last one."
+  },
+  {
+   "id": "surge",
+   "where": "round",
+   "how": "Every round, each living monster gains param energy."
+  },
+  {
+   "id": "meteor",
+   "where": "round",
+   "how": "Every `every` rounds, the monster in Downtown loses param hearts, never its last one."
+  },
+  {
+   "id": "parade",
+   "where": "round",
+   "how": "Every `every` rounds, the monsters with the fewest stars gain 1 star."
+  },
+  {
+   "id": "riot",
+   "where": "round",
+   "how": "Every `every` rounds, the monsters with the most stars lose 1 star."
+  },
+  {
+   "id": "blackout",
+   "where": "round",
+   "how": "Every `every` rounds, the shop is cleared and restocked."
+  },
+  {
+   "id": "tax",
+   "where": "round",
+   "how": "Every round, each monster holding 6+ energy pays 2."
+  },
+  {
+   "id": "crowd-boss",
+   "where": "round",
+   "how": "Every `every` rounds, the boss seat gains 1 star."
+  },
+  {
+   "id": "boss-regen",
+   "where": "boss-turn",
+   "how": "At the start of each of the boss seat's own turns it heals param heart(s) (up to its maximum)."
+  },
+  {
+   "id": "boss-income",
+   "where": "boss-turn",
+   "how": "At the start of each of the boss seat's own turns it gains param energy."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "Out of the Portal",
+   "boss": false,
+   "intro": [
     {
-      "id": "c1", "act": 1, "title": "Out of the Portal",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "Hold the front page! A new monster just climbed out of the portal. That's you." },
-        { "who": "dot", "text": "Roll your dice, tap the ones you like to keep them, and reroll the rest. Twice." },
-        { "who": "shroomhulk", "text": "Hrrm. Shroomhulk is sleepy. Shroomhulk will smash you slowly." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "Tomorrow's headline: NEWCOMER FLATTENS SPORE BRUTE. Keep that up and I'll need more ink." }
-      ],
-      "opponent": { "name": "Shroomhulk", "portrait": "camp-shroomhulk.webp", "emoji": "", "cast": "shroomhulk",
-        "personality": "Slow and sleepy; keeps the wrong dice and rarely buys anything.",
-        "aiLevel": "easy", "aiStyle": "mistakes" },
-      "setup": { "mode": "solo", "n": 2, "xp": "base", "evo": false, "ex": {}, "rival": 3 },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win the game: reach 20 stars or be the last monster standing." },
-      "hints": true,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Finish with 10 or more stars", "test": { "k": "score", "op": ">=", "v": 10 } },
-        { "text": "Finish with 4 or more hearts", "test": { "k": "hearts", "op": ">=", "v": 4 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Shroomhulk dozes off even more; the hints stay on." },
-      "unlock": [ { "type": "portrait", "id": "shroomhulk", "text": "Shroomhulk's portrait" } ]
+     "who": "dot",
+     "text": "Hold the front page! A new monster just climbed out of the portal. That's you."
     },
     {
-      "id": "c2", "act": 1, "title": "Take Downtown",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "The crown sits in Downtown. Whoever starts a turn there gains 2 stars." },
-        { "who": "dot", "text": "But everyone outside hits the monster inside. Yield when you're hurt, take it back later." },
-        { "who": "squidrik", "text": "The storm drains are mine, and so is Downtown. Come and drag me out, slimy rookie." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "You held the city and kept your head. That's the whole trick of Crown City." }
-      ],
-      "opponent": { "name": "Squidrik", "portrait": "camp-squidrik.webp", "emoji": "", "cast": "squidrik",
-        "personality": "Loves Downtown and stays too long; yields at random.",
-        "aiLevel": "easy", "aiStyle": "mistakes" },
-      "setup": { "mode": "solo", "n": 2, "xp": "base", "evo": false, "ex": {}, "rival": 1 },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win the game after starting at least 2 turns in Downtown." },
-      "hints": true,
-      "stars": [
-        { "text": "Win after starting 2+ turns in Downtown", "test": { "k": "cityWin", "op": ">=", "v": 2 } },
-        { "text": "Start 4 or more turns in Downtown", "test": { "k": "city", "op": ">=", "v": 4 } },
-        { "text": "Finish with 15 or more stars", "test": { "k": "score", "op": ">=", "v": 15 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": {}, "maxStars": 2, "text": "Squidrik forgets to fight back as often." },
-      "unlock": [ { "type": "portrait", "id": "squidrik", "text": "Squidrik's portrait" } ]
+     "who": "dot",
+     "text": "Roll your dice, tap the ones you like to keep them, and reroll the rest. Twice."
     },
     {
-      "id": "c3", "act": 1, "title": "Market Day",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "Energy is money here. Spend it on power cards before the others snap them up." },
-        { "who": "dot", "text": "Don't like what's for sale? Pay 2 energy to sweep the cards and deal fresh ones." },
-        { "who": "boltbox", "text": "DEMOLITION ROUTINE LOADED. SHOPPING ROUTINE: ALSO LOADED." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "Three monsters, one winner, and a fistful of power cards. Nice shopping." }
-      ],
-      "opponent": { "name": "Boltbox", "portrait": "camp-boltbox.webp", "emoji": "", "cast": "boltbox",
-        "personality": "Hoards energy, then buys whatever it sees first.",
-        "aiLevel": "easy", "aiStyle": "mistakes" },
-      "setup": { "mode": "solo", "n": 3, "xp": "base", "evo": false, "ex": {}, "rival": 4 },
-      "twist": null,
-      "goal": { "type": "custom", "value": 2, "text": "Win a 3-monster game after buying at least 2 power cards." },
-      "hints": true,
-      "stars": [
-        { "text": "Win after buying 2+ power cards", "test": { "k": "cardsWin", "op": ">=", "v": 2 } },
-        { "text": "Buy 4 or more power cards", "test": { "k": "cards", "op": ">=", "v": 4 } },
-        { "text": "Finish with 6 or more hearts", "test": { "k": "hearts", "op": ">=", "v": 6 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "n": 2 }, "maxStars": 2, "text": "Only Boltbox shows up; the third monster stays home." },
-      "unlock": [ { "type": "portrait", "id": "boltbox", "text": "Boltbox's portrait" }, { "type": "cardback", "id": "bulletin", "text": "Bulletin newsprint card back" } ]
-    },
-    {
-      "id": "c4", "act": 1, "title": "The Lava Baron",
-      "boss": true,
-      "intro": [
-        { "who": "dot", "text": "Baron Magmaw has ruled Downtown for a week. The fire brigade has given up." },
-        { "who": "dot", "text": "You can win two ways: 20 stars, or be the last one standing. Pick your moment." },
-        { "who": "magmaw", "text": "Little portal-pup. My pincers are molten and my wallet is full. Bow." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "MAGMAW COOLS INTO ROCK! Front page, all editions." },
-        { "who": "dot", "text": "But my harbor stringer says something cold is moving in off the water..." }
-      ],
-      "opponent": { "name": "Baron Magmaw", "portrait": "camp-magmaw.webp", "emoji": "", "cast": "magmaw",
-        "personality": "Proud and greedy; buys big cards and sits in Downtown until it is nearly cooked.",
-        "aiLevel": "easy", "aiStyle": "mistakes",
-        "taunt": "Ha! Downtown stays hot, and it stays mine.",
-        "praise": "You... cooled me. Fine. The Baron yields the city to you." },
-      "setup": { "mode": "solo", "n": 3, "xp": "base", "evo": false, "ex": {}, "rival": 2 },
-      "twist": { "id": "boss-energy", "param": 3, "text": "Boss rule: Baron Magmaw starts with 3 energy for his first shopping trip." },
-      "goal": { "type": "win", "value": null, "text": "Beat Baron Magmaw: win a 3-monster game." },
-      "hints": true,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Knock out at least 1 monster", "test": { "k": "kos", "op": ">=", "v": 1 } },
-        { "text": "Finish with 15 or more stars", "test": { "k": "score", "op": ">=", "v": 15 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "n": 2 }, "maxStars": 2, "text": "Magmaw comes alone and without his head-start energy." },
-      "unlock": [ { "type": "portrait", "id": "magmaw", "text": "Baron Magmaw's portrait" }, { "type": "title", "id": "baron-breaker", "text": "Title: Baron Breaker" }, { "type": "act", "id": "2", "text": "Act 2: The Harbor Wars" } ]
-    },
-    {
-      "id": "c5", "act": 2, "title": "Evolution Season",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "Something in the portal glow is changing the monsters. They call it evolving." },
-        { "who": "dot", "text": "Resolve three hearts and you pick an evolution card. Play it when its text allows." },
-        { "who": "voltusk", "text": "SNORT. Voltusk chewed a substation and grew new tusks. Want to see?" }
-      ],
-      "outro": [
-        { "who": "dot", "text": "Four monsters, all evolving, and you came out on top. The city is paying attention." }
-      ],
-      "opponent": { "name": "Voltusk", "portrait": "camp-voltusk.webp", "emoji": "", "cast": "voltusk",
-        "personality": "Charges into Downtown and plays its evolutions as soon as it can.",
-        "aiLevel": "normal", "aiStyle": "rules" },
-      "setup": { "mode": "solo", "n": 4, "xp": "base", "evo": true, "ex": {}, "rival": 0 },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win a 4-monster game with evolutions on." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Finish with 15 or more stars", "test": { "k": "score", "op": ">=", "v": 15 } },
-        { "text": "Win by 5 or more stars over the next monster", "test": { "k": "margin", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "n": 3 }, "maxStars": 2, "text": "Three monsters instead of four, and they play loosely." },
-      "unlock": [ { "type": "portrait", "id": "voltusk", "text": "Voltusk's portrait" } ]
-    },
-    {
-      "id": "c6", "act": 2, "title": "Harbor Lights",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "Five monsters in town, so the Harbor opens as a second city space." },
-        { "who": "dot", "text": "Squidrik slithered back up the drains and already sits in Downtown. Pry it loose." },
-        { "who": "squidrik", "text": "Remember me? This time I brought the whole storm drain with me." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "Twenty stars the honest way. My readers love a points race." }
-      ],
-      "opponent": { "name": "Squidrik", "portrait": "camp-squidrik.webp", "emoji": "", "cast": "squidrik",
-        "personality": "Back for revenge; squats in the city and slithers out the moment it is badly hurt.",
-        "aiLevel": "normal", "aiStyle": "rules" },
-      "setup": { "mode": "solo", "n": 5, "xp": "base", "evo": false, "ex": {}, "rival": 1 },
-      "twist": { "id": "boss-in-city", "param": null, "text": "Rival rule: Squidrik starts the game in Downtown." },
-      "goal": { "type": "score", "value": 20, "text": "Win by reaching 20 stars (a knockout win does not count)." },
-      "hints": false,
-      "stars": [
-        { "text": "Win with 20 or more stars", "test": { "k": "score", "op": ">=", "v": 20 } },
-        { "text": "Start 3 or more turns in the city", "test": { "k": "city", "op": ">=", "v": 3 } },
-        { "text": "Finish before round 14", "test": { "k": "rounds", "op": "<", "v": 14 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "n": 4 }, "maxStars": 2, "text": "Four monsters, a gentler table, and Squidrik starts outside." },
-      "unlock": [ { "type": "table", "id": "harbor-night", "text": "Harbor at Night table skin" } ]
-    },
-    {
-      "id": "c7", "act": 2, "title": "The Harbor Frost",
-      "boss": true,
-      "intro": [
-        { "who": "dot", "text": "The bay froze overnight. Glacyx walked out of it and straight into Downtown." },
-        { "who": "dot", "text": "It will not yield while it's healthy. Wear it down from outside, together or alone." },
-        { "who": "glacyx", "text": "I am patient as winter. Your claws will tire long before my ice cracks." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "GLACYX MELTS AWAY. The harbor thaws and the boats come home." },
-        { "who": "dot", "text": "One odd thing: the ice had thoughts frozen in it. Someone was steering Glacyx." }
-      ],
-      "opponent": { "name": "Glacyx, the Harbor Frost", "portrait": "camp-glacyx.webp", "emoji": "", "cast": "glacyx",
-        "personality": "Cold and stubborn; grabs Downtown and refuses to leave while it has hearts to spare.",
-        "aiLevel": "normal", "aiStyle": "rules",
-        "taunt": "Winter always wins. Go home and thaw out, little one.",
-        "praise": "Cracked... The ice gives way. The city is yours, for now." },
-      "setup": { "mode": "solo", "n": 4, "xp": "base", "evo": true, "ex": {}, "rival": 5 },
-      "twist": { "id": "stubborn", "param": 4, "text": "Boss rule: Glacyx never yields the city while it has 4 or more hearts." },
-      "goal": { "type": "win", "value": null, "text": "Beat Glacyx: win a 4-monster game with evolutions on." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Knock out at least 1 monster", "test": { "k": "kos", "op": ">=", "v": 1 } },
-        { "text": "Finish with 5 or more hearts", "test": { "k": "hearts", "op": ">=", "v": 5 } }
-      ],
-      "easier": { "aiLevel": "easy", "twist": null, "setup": { "n": 3 }, "maxStars": 2, "text": "Glacyx thaws: it yields like anyone else and the table is smaller." },
-      "unlock": [ { "type": "portrait", "id": "glacyx", "text": "Glacyx's portrait" }, { "type": "title", "id": "icebreaker", "text": "Title: Icebreaker" }, { "type": "act", "id": "3", "text": "Act 3: Spire of the Crown" } ]
-    },
-    {
-      "id": "c8", "act": 3, "title": "Stolen Rolls",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "New monsters, new trick: each starts with a Brainjack token." },
-        { "who": "dot", "text": "Spend it after a rival's last roll to resolve their dice as your own. Use it once, wisely." },
-        { "who": "bramblebat", "text": "Skree! Your roll looks tasty. Mind if I drink it?" }
-      ],
-      "outro": [
-        { "who": "dot", "text": "You stole the right roll at the right time. That's how the smart ones play." }
-      ],
-      "opponent": { "name": "Bramblebat", "portrait": "camp-bramblebat.webp", "emoji": "", "cast": "bramblebat",
-        "personality": "Sharp and sneaky; saves its Brainjack token for your best roll.",
-        "aiLevel": "hard", "aiStyle": "lookahead" },
-      "setup": { "mode": "solo", "n": 3, "xp": "trial", "evo": false, "ex": {}, "rival": 8 },
-      "twist": null,
-      "goal": { "type": "win", "value": null, "text": "Win a 3-monster Brainjack Taster game." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Finish with 15 or more stars", "test": { "k": "score", "op": ">=", "v": 15 } },
-        { "text": "Finish before round 12", "test": { "k": "rounds", "op": "<", "v": 12 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "n": 2 }, "maxStars": 2, "text": "Only Bramblebat, and it thinks one step ahead instead of every step." },
-      "unlock": [ { "type": "portrait", "id": "bramblebat", "text": "Bramblebat's portrait" } ]
-    },
-    {
-      "id": "c9", "act": 3, "title": "The Brass Beetle",
-      "boss": false,
-      "intro": [
-        { "who": "dot", "text": "A curse hangs over the city now, and the Omen Die can swap it any turn." },
-        { "who": "dot", "text": "Boltbox rebuilt itself with armour plates. Read the curse before you charge." },
-        { "who": "boltbox", "text": "UPGRADE COMPLETE. PLATED HIDE INSTALLED. RESUMING DEMOLITION." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "Curse, armour and all, you came through. Only the Crown Spire is left." }
-      ],
-      "opponent": { "name": "Boltbox Mk II", "portrait": "camp-boltbox.webp", "emoji": "", "cast": "boltbox",
-        "personality": "Methodical; tests every reroll and shrugs off small hits.",
-        "aiLevel": "hard", "aiStyle": "lookahead" },
-      "setup": { "mode": "solo", "n": 4, "xp": "trial", "evo": false, "ex": { "curse": true }, "rival": 4 },
-      "twist": { "id": "boss-card", "param": "plated", "text": "Rival rule: Boltbox starts with Plated Hide already bolted on." },
-      "goal": { "type": "win", "value": null, "text": "Win a 4-monster game with Curses on." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Buy 3 or more power cards", "test": { "k": "cards", "op": ">=", "v": 3 } },
-        { "text": "Win by 4 or more stars over the next monster", "test": { "k": "margin", "op": ">=", "v": 4 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "n": 3 }, "maxStars": 2, "text": "No armour for Boltbox, one fewer monster, and steadier play." },
-      "unlock": [ { "type": "cardback", "id": "brass-beetle", "text": "Brass Beetle card back" } ]
-    },
-    {
-      "id": "c10", "act": 3, "title": "Mind of the Portal",
-      "boss": true,
-      "intro": [
-        { "who": "dot", "text": "Found it. Cortexa opened the portal and has been steering monsters ever since." },
-        { "who": "dot", "text": "The Crown Spire is up: hold the city and roll four 1s to climb. The top level wins outright." },
-        { "who": "cortexa", "text": "Every roll you make, I have already read. Every roll you make, I may take." }
-      ],
-      "outro": [
-        { "who": "dot", "text": "CORTEXA LOSES ITS MIND! The portal flickers shut." },
-        { "who": "dot", "text": "And the crown? It's yours. Long live the monarch of Crown City." }
-      ],
-      "opponent": { "name": "Cortexa, Mind of the Portal", "portrait": "camp-cortexa.webp", "emoji": "", "cast": "cortexa",
-        "personality": "A cold schemer; hoards Brainjack tokens and steals the roll that would win you the game.",
-        "aiLevel": "hard", "aiStyle": "lookahead",
-        "taunt": "I saw that coming three rolls ago. The crown was always mine.",
-        "praise": "Impossible... you thought of something I didn't. Take the crown." },
-      "setup": { "mode": "solo", "n": 4, "xp": "trial", "evo": false, "ex": { "tower": true }, "rival": 6 },
-      "twist": { "id": "extra-brainjack", "param": 2, "text": "Boss rule: Cortexa starts with 2 extra Brainjack tokens (3 in all)." },
-      "goal": { "type": "win", "value": null, "text": "Beat Cortexa: win a 4-monster game with the Crown Spire on." },
-      "hints": false,
-      "stars": [
-        { "text": "Win the game", "test": { "k": "won" } },
-        { "text": "Finish with 18 or more stars", "test": { "k": "score", "op": ">=", "v": 18 } },
-        { "text": "Finish before round 13", "test": { "k": "rounds", "op": "<", "v": 13 } }
-      ],
-      "easier": { "aiLevel": "normal", "twist": null, "setup": { "n": 3 }, "maxStars": 2, "text": "Cortexa keeps only its single token, thinks less deeply, and one rival stays home." },
-      "unlock": [ { "type": "portrait", "id": "cortexa", "text": "Cortexa's portrait" }, { "type": "title", "id": "monarch", "text": "Title: Monarch of Crown City" }, { "type": "table", "id": "spire-gold", "text": "Golden Spire table skin" } ]
+     "who": "shroomhulk",
+     "text": "Hrrm. Shroomhulk is sleepy. Shroomhulk will smash you slowly."
     }
-  ]
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Tomorrow's headline: NEWCOMER FLATTENS SPORE BRUTE. Keep that up and I'll need more ink."
+    }
+   ],
+   "opponent": {
+    "name": "Shroomhulk",
+    "portrait": "camp-shroomhulk.webp",
+    "emoji": "",
+    "cast": "shroomhulk",
+    "personality": "Slow and sleepy; keeps the wrong dice and rarely buys anything.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 2,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 3,
+    "rivalHp": 8
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the game: reach 20 stars or be the last monster standing."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 10 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 10
+     }
+    },
+    {
+     "text": "Finish with 4 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "Shroomhulk dozes off even more; the hints stay on."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "shroomhulk",
+     "text": "Shroomhulk's portrait"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Take Downtown",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The crown sits in Downtown. Whoever starts a turn there gains 2 stars."
+    },
+    {
+     "who": "dot",
+     "text": "But everyone outside hits the monster inside. Yield when you're hurt, take it back later."
+    },
+    {
+     "who": "squidrik",
+     "text": "The storm drains are mine, and so is Downtown. Come and drag me out, slimy rookie."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "You held the city and kept your head. That's the whole trick of Crown City."
+    }
+   ],
+   "opponent": {
+    "name": "Squidrik",
+    "portrait": "camp-squidrik.webp",
+    "emoji": "",
+    "cast": "squidrik",
+    "personality": "Loves Downtown and stays too long; yields at random.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 2,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win the game after starting at least 2 turns in Downtown.",
+    "test": {
+     "k": "city",
+     "op": ">=",
+     "v": 2
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win after starting 2+ turns in Downtown",
+     "test": {
+      "k": "cityWin",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Start 4 or more turns in Downtown",
+     "test": {
+      "k": "city",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Finish with 15 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 15
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "Squidrik forgets to fight back as often."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "squidrik",
+     "text": "Squidrik's portrait"
+    }
+   ]
+  },
+  {
+   "id": "a1r",
+   "act": 1,
+   "title": "Rooftop Brawl",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Squidrik swiped my notebook and fled to the rooftops. Get it back in one piece."
+    },
+    {
+     "who": "dot",
+     "text": "Hearts heal you, but never while you hold Downtown. Step out to patch up."
+    },
+    {
+     "who": "squidrik",
+     "text": "Glub! The rooftops are mine. Come up here and get wet."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Notebook recovered, barely a scratch on you. HEALTHY NEWCOMER RULES ROOFTOPS."
+    }
+   ],
+   "opponent": {
+    "name": "Squidrik",
+    "portrait": "camp-squidrik.webp",
+    "emoji": "",
+    "cast": "squidrik",
+    "personality": "Slippery; loves to hit back from Downtown but forgets to heal.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 2,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 1,
+    "youHp": 9
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win the game with 4 or more hearts left. You start with only 9 hearts.",
+    "test": {
+     "k": "hearts",
+     "op": ">=",
+     "v": 4
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win with 4 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Finish with 7 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 7
+     }
+    },
+    {
+     "text": "Win before round 10",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 10
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "youHp": 10
+    },
+    "maxStars": 2,
+    "text": "You start with all 10 hearts."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "rooftop",
+     "text": "Title: Rooftop Brawler"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Market Day",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Energy is money here. Spend it on power cards before the others snap them up."
+    },
+    {
+     "who": "dot",
+     "text": "Don't like what's for sale? Pay 2 energy to sweep the cards and deal fresh ones."
+    },
+    {
+     "who": "boltbox",
+     "text": "DEMOLITION ROUTINE LOADED. SHOPPING ROUTINE: ALSO LOADED."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Three monsters, one winner, and a fistful of power cards. Nice shopping."
+    }
+   ],
+   "opponent": {
+    "name": "Boltbox",
+    "portrait": "camp-boltbox.webp",
+    "emoji": "",
+    "cast": "boltbox",
+    "personality": "Hoards energy, then buys whatever it sees first.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 4,
+    "youEn": 4
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win a 3-monster game after buying at least 2 power cards.",
+    "test": {
+     "k": "cards",
+     "op": ">=",
+     "v": 2
+    }
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win after buying 2+ power cards",
+     "test": {
+      "k": "cardsWin",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Buy 4 or more power cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Finish with 6 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "n": 2
+    },
+    "maxStars": 2,
+    "text": "Only Boltbox shows up; the third monster stays home."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "boltbox",
+     "text": "Boltbox's portrait"
+    },
+    {
+     "type": "cardback",
+     "id": "bulletin",
+     "text": "Bulletin newsprint card back"
+    }
+   ]
+  },
+  {
+   "id": "a1n",
+   "act": 1,
+   "title": "Night Shift",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The presses roll at dawn. I need a winner before round 10, not a long siege."
+    },
+    {
+     "who": "dot",
+     "text": "Claws and stars both count. Keep the pressure on every single turn."
+    },
+    {
+     "who": "shroomhulk",
+     "text": "Shroomhulk works nights too. Shroomhulk is grumpy at night."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Made the dawn edition with minutes to spare. FAST FISTS BEAT THE CLOCK."
+    }
+   ],
+   "opponent": {
+    "name": "Shroomhulk",
+    "portrait": "camp-shroomhulk.webp",
+    "emoji": "",
+    "cast": "shroomhulk",
+    "personality": "Grumpy at night; keeps hitting whoever is in Downtown.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 2,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 3,
+    "rivalHp": 10
+   },
+   "twist": null,
+   "goal": {
+    "type": "before-round",
+    "value": 10,
+    "text": "Win the game before round 10 starts."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win before round 10",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 10
+     }
+    },
+    {
+     "text": "Win before round 8",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 8
+     }
+    },
+    {
+     "text": "Finish with 12 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "rivalHp": 6
+    },
+    "maxStars": 2,
+    "text": "Shroomhulk starts with 6 hearts."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "shroomhulk-night",
+     "text": "Night-shift Shroomhulk pin"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "act": 1,
+   "title": "The Lava Baron",
+   "boss": true,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Baron Magmaw has ruled Downtown for a week. The fire brigade has given up."
+    },
+    {
+     "who": "dot",
+     "text": "You can win two ways: 20 stars, or be the last one standing. Pick your moment."
+    },
+    {
+     "who": "magmaw",
+     "text": "Little portal-pup. My pincers are molten and my wallet is full. Bow."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "MAGMAW COOLS INTO ROCK! Front page, all editions."
+    },
+    {
+     "who": "dot",
+     "text": "But my harbor stringer says something cold is moving in off the water..."
+    }
+   ],
+   "opponent": {
+    "name": "Baron Magmaw",
+    "portrait": "camp-magmaw.webp",
+    "emoji": "",
+    "cast": "magmaw",
+    "personality": "Proud and greedy; buys big cards and sits in Downtown until it is nearly cooked.",
+    "aiLevel": "easy",
+    "aiStyle": "mistakes",
+    "taunt": "Ha! Downtown stays hot, and it stays mine.",
+    "praise": "You... cooled me. Fine. The Baron yields the city to you."
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 2
+   },
+   "twist": {
+    "id": "boss-energy",
+    "param": 3,
+    "text": "Boss rule: Baron Magmaw starts with 3 energy for his first shopping trip."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat Baron Magmaw: win a 3-monster game."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Knock out at least 1 monster",
+     "test": {
+      "k": "kos",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Finish with 15 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 15
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "n": 2
+    },
+    "maxStars": 2,
+    "text": "Magmaw comes alone and without his head-start energy."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "spark",
+     "text": "Perk: Portal Spark, start every chapter with +2 energy"
+    },
+    {
+     "type": "portrait",
+     "id": "magmaw",
+     "text": "Baron Magmaw's portrait"
+    },
+    {
+     "type": "title",
+     "id": "baron-breaker",
+     "text": "Title: Baron Breaker"
+    },
+    {
+     "type": "act",
+     "id": "2",
+     "text": "Act 2: The Harbor Wars"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Evolution Season",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Something in the portal glow is changing the monsters. They call it evolving."
+    },
+    {
+     "who": "dot",
+     "text": "Resolve three hearts and you pick an evolution card. Play it when its text allows."
+    },
+    {
+     "who": "voltusk",
+     "text": "SNORT. Voltusk chewed a substation and grew new tusks. Want to see?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Four monsters, all evolving, and you came out on top. The city is paying attention."
+    }
+   ],
+   "opponent": {
+    "name": "Voltusk",
+    "portrait": "camp-voltusk.webp",
+    "emoji": "",
+    "cast": "voltusk",
+    "personality": "Charges into Downtown and plays its evolutions as soon as it can.",
+    "aiLevel": "normal",
+    "aiStyle": "rules"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": true,
+    "ex": {},
+    "rival": 0,
+    "youVp": 4,
+    "rivalsHp": 7,
+    "youEn": 3
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 4-monster game with evolutions on."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 15 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 15
+     }
+    },
+    {
+     "text": "Win by 5 or more stars over the next monster",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Three monsters instead of four, and they play loosely."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "voltusk",
+     "text": "Voltusk's portrait"
+    }
+   ]
+  },
+  {
+   "id": "a2s",
+   "act": 2,
+   "title": "Power Surge",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "A storm knocked out the power plant, and the energy is pouring into the streets."
+    },
+    {
+     "who": "dot",
+     "text": "Everyone gains 1 energy each round. Shop hard: buy 3 cards and win."
+    },
+    {
+     "who": "voltusk",
+     "text": "The grid sings to me! Every spark in this city is MINE."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "STORM SHOPPER CLEANS OUT THE MARKET. Voltusk is still buzzing about it."
+    }
+   ],
+   "opponent": {
+    "name": "Voltusk",
+    "portrait": "camp-voltusk.webp",
+    "emoji": "",
+    "cast": "voltusk",
+    "personality": "Charges at every spark and spends it the moment it can.",
+    "aiLevel": "normal",
+    "aiStyle": "rules"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 0,
+    "youVp": 4,
+    "rivalsHp": 7
+   },
+   "twist": {
+    "id": "surge",
+    "param": 1,
+    "text": "Special rule: power surge, every monster gains 1 energy each round."
+   },
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win a 3-monster game after buying at least 2 power cards.",
+    "test": {
+     "k": "cards",
+     "op": ">=",
+     "v": 2
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win after buying 2 cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Buy 4 or more cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 4 or more stars",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play loosely; you still need 3 cards."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "storm",
+     "text": "Title: Storm Shopper"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "Harbor Lights",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Five monsters in town, so the Harbor opens as a second city space."
+    },
+    {
+     "who": "dot",
+     "text": "Squidrik slithered back up the drains and already sits in Downtown. Pry it loose."
+    },
+    {
+     "who": "squidrik",
+     "text": "Remember me? This time I brought the whole storm drain with me."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Twenty stars the honest way. My readers love a points race."
+    }
+   ],
+   "opponent": {
+    "name": "Squidrik",
+    "portrait": "camp-squidrik.webp",
+    "emoji": "",
+    "cast": "squidrik",
+    "personality": "Back for revenge; squats in the city and slithers out the moment it is badly hurt.",
+    "aiLevel": "normal",
+    "aiStyle": "rules"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 5,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 1,
+    "youVp": 4,
+    "rivalsHp": 8
+   },
+   "twist": {
+    "id": "boss-in-city",
+    "param": null,
+    "text": "Rival rule: Squidrik starts the game in Downtown."
+   },
+   "goal": {
+    "type": "score",
+    "value": 20,
+    "text": "Win by reaching 20 stars (a knockout win does not count)."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win with 20 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Start 3 or more turns in the city",
+     "test": {
+      "k": "city",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish before round 14",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 14
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "n": 4
+    },
+    "maxStars": 2,
+    "text": "Four monsters, a gentler table, and Squidrik starts outside."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "harbor-night",
+     "text": "Harbor at Night table skin"
+    }
+   ]
+  },
+  {
+   "id": "a2f",
+   "act": 2,
+   "title": "Fog Horn",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Fog rolls in off the harbor. Ships are stuck, and so is the morning edition."
+    },
+    {
+     "who": "dot",
+     "text": "Win before round 12. Hiding at the back of the pack will not do it."
+    },
+    {
+     "who": "squidrik",
+     "text": "In the fog nobody sees me coming. Glub glub."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "FOG LIFTS, NEWCOMER WINS. The harbor ferries are running again."
+    }
+   ],
+   "opponent": {
+    "name": "Squidrik",
+    "portrait": "camp-squidrik.webp",
+    "emoji": "",
+    "cast": "squidrik",
+    "personality": "Lurks in the fog and takes Downtown whenever it is empty.",
+    "aiLevel": "normal",
+    "aiStyle": "rules"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 1,
+    "youEn": 2,
+    "youVp": 1,
+    "rivalsHp": 8
+   },
+   "twist": null,
+   "goal": {
+    "type": "before-round",
+    "value": 12,
+    "text": "Win a 3-monster game before round 12 starts."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win before round 12",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 12
+     }
+    },
+    {
+     "text": "Win before round 9",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 9
+     }
+    },
+    {
+     "text": "Knock out a rival",
+     "test": {
+      "k": "kos",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play loosely; you still race the clock."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "fans",
+     "text": "Perk: Fan Club, start every chapter with +1 star"
+    }
+   ]
+  },
+  {
+   "id": "a2q",
+   "act": 2,
+   "title": "Tremor Town",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The harbor floor is cracking. Every other round the whole city shakes."
+    },
+    {
+     "who": "dot",
+     "text": "A tremor takes a heart from everyone, but never the last one. Heal between shakes."
+    },
+    {
+     "who": "magmaw2",
+     "text": "Baron Magmaw is back, and the ground itself agrees with me."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "QUAKE-PROOF MONSTER STANDS TALL. Magmaw has gone back to sulk in his volcano."
+    }
+   ],
+   "opponent": {
+    "name": "Baron Magmaw",
+    "portrait": "camp-magmaw.webp",
+    "emoji": "",
+    "cast": "magmaw2",
+    "personality": "Back for revenge; buys big and stays in Downtown through the shaking.",
+    "aiLevel": "normal",
+    "aiStyle": "rules"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "base",
+    "evo": false,
+    "ex": {},
+    "rival": 2,
+    "youVp": 3,
+    "rivalsHp": 8
+   },
+   "twist": {
+    "id": "quake",
+    "param": 1,
+    "text": "Special rule: tremors, every 2nd round each monster loses 1 heart (never its last).",
+    "every": 2
+   },
+   "goal": {
+    "type": "custom",
+    "value": null,
+    "text": "Win a 3-monster game with 3 or more hearts left.",
+    "test": {
+     "k": "hearts",
+     "op": ">=",
+     "v": 3
+    }
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win with 3 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win with 6 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 6
+     }
+    },
+    {
+     "text": "Knock out Baron Magmaw",
+     "test": {
+      "k": "bossKo",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play loosely and the ground stays still."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "quakeproof",
+     "text": "Title: Quake-proof"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "The Harbor Frost",
+   "boss": true,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The bay froze overnight. Glacyx walked out of it and straight into Downtown."
+    },
+    {
+     "who": "dot",
+     "text": "It will not yield while it's healthy. Wear it down from outside, together or alone."
+    },
+    {
+     "who": "glacyx",
+     "text": "I am patient as winter. Your claws will tire long before my ice cracks."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "GLACYX MELTS AWAY. The harbor thaws and the boats come home."
+    },
+    {
+     "who": "dot",
+     "text": "One odd thing: the ice had thoughts frozen in it. Someone was steering Glacyx."
+    }
+   ],
+   "opponent": {
+    "name": "Glacyx, the Harbor Frost",
+    "portrait": "camp-glacyx.webp",
+    "emoji": "",
+    "cast": "glacyx",
+    "personality": "Cold and stubborn; grabs Downtown and refuses to leave while it has hearts to spare.",
+    "aiLevel": "normal",
+    "aiStyle": "rules",
+    "taunt": "Winter always wins. Go home and thaw out, little one.",
+    "praise": "Cracked... The ice gives way. The city is yours, for now."
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "base",
+    "evo": true,
+    "ex": {},
+    "rival": 5,
+    "youVp": 3,
+    "youEn": 2,
+    "rivalsHp": 8
+   },
+   "twist": {
+    "id": "stubborn",
+    "param": 4,
+    "text": "Boss rule: Glacyx never yields the city while it has 4 or more hearts."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat Glacyx: win a 4-monster game with evolutions on."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Knock out at least 1 monster",
+     "test": {
+      "k": "kos",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Finish with 5 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Glacyx thaws: it yields like anyone else and the table is smaller."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "hide",
+     "text": "Perk: Iron Hide, start every chapter with +2 hearts"
+    },
+    {
+     "type": "portrait",
+     "id": "glacyx",
+     "text": "Glacyx's portrait"
+    },
+    {
+     "type": "title",
+     "id": "icebreaker",
+     "text": "Title: Icebreaker"
+    },
+    {
+     "type": "act",
+     "id": "3",
+     "text": "Act 3: Spire of the Crown"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "Stolen Rolls",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "New monsters, new trick: each starts with a Brainjack token."
+    },
+    {
+     "who": "dot",
+     "text": "Spend it after a rival's last roll to resolve their dice as your own. Use it once, wisely."
+    },
+    {
+     "who": "bramblebat",
+     "text": "Skree! Your roll looks tasty. Mind if I drink it?"
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "You stole the right roll at the right time. That's how the smart ones play."
+    }
+   ],
+   "opponent": {
+    "name": "Bramblebat",
+    "portrait": "camp-bramblebat.webp",
+    "emoji": "",
+    "cast": "bramblebat",
+    "personality": "Sharp and sneaky; saves its Brainjack token for your best roll.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 8,
+    "youVp": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 3-monster Brainjack Taster game."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 15 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 15
+     }
+    },
+    {
+     "text": "Finish before round 12",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 2
+    },
+    "maxStars": 2,
+    "text": "Only Bramblebat, and it thinks one step ahead instead of every step."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "bramblebat",
+     "text": "Bramblebat's portrait"
+    },
+    {
+     "type": "portrait",
+     "id": "mon-8",
+     "text": "New monster: play as Bramblebat in Story"
+    }
+   ]
+  },
+  {
+   "id": "a3b",
+   "act": 3,
+   "title": "Blackout",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Cortexa cut the lights. Every round the shop goes dark and restocks with new stock."
+    },
+    {
+     "who": "dot",
+     "text": "The card you want may vanish. If you like it, buy it now."
+    },
+    {
+     "who": "boltbox",
+     "text": "DARKNESS MODE. NIGHT VISION ONLINE. TARGET ACQUIRED."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "LIGHTS BACK ON, AND THE NEWCOMER OWNS HALF THE SHOP."
+    }
+   ],
+   "opponent": {
+    "name": "Boltbox",
+    "portrait": "camp-boltbox.webp",
+    "emoji": "",
+    "cast": "boltbox",
+    "personality": "Night vision on; hoards energy and snaps up the best card of each restock.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 4,
+    "youVp": 2
+   },
+   "twist": {
+    "id": "blackout",
+    "param": 1,
+    "text": "Special rule: blackout, the shop is cleared and restocked every round."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 3-monster game while the shop restocks every round."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 3 or more cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish with 6 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals think one step ahead and the lights stay on."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "nightowl",
+     "text": "Title: Night Owl"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Brass Beetle",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "A curse hangs over the city now, and the Omen Die can swap it any turn."
+    },
+    {
+     "who": "dot",
+     "text": "Boltbox rebuilt itself with armour plates. Read the curse before you charge."
+    },
+    {
+     "who": "boltbox",
+     "text": "UPGRADE COMPLETE. PLATED HIDE INSTALLED. RESUMING DEMOLITION."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "Curse, armour and all, you came through. Only the Crown Spire is left."
+    }
+   ],
+   "opponent": {
+    "name": "Boltbox Mk II",
+    "portrait": "camp-boltbox.webp",
+    "emoji": "",
+    "cast": "boltbox",
+    "personality": "Methodical; tests every reroll and shrugs off small hits.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": false,
+    "ex": {
+     "curse": true
+    },
+    "rival": 4,
+    "youVp": 2,
+    "youEn": 2
+   },
+   "twist": {
+    "id": "boss-card",
+    "param": "plated",
+    "text": "Rival rule: Boltbox starts with Plated Hide already bolted on."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 4-monster game with Curses on."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 3 or more power cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Win by 4 or more stars over the next monster",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "No armour for Boltbox, one fewer monster, and steadier play."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "brass-beetle",
+     "text": "Brass Beetle card back"
+    }
+   ]
+  },
+  {
+   "id": "a3r",
+   "act": 3,
+   "title": "Riot Squad",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The crowds have turned on whoever is winning. Every 2nd round the leader loses a star."
+    },
+    {
+     "who": "dot",
+     "text": "Stay close, not ahead, then sprint at the end. Or just knock them all out."
+    },
+    {
+     "who": "voltusk",
+     "text": "A riot! My favourite kind of thunder."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "RIOTS CALM AS CLEVER MONSTER TIMES ITS SPRINT."
+    }
+   ],
+   "opponent": {
+    "name": "Voltusk",
+    "portrait": "camp-voltusk.webp",
+    "emoji": "",
+    "cast": "voltusk",
+    "personality": "Loves chaos; charges into Downtown and plays evolutions early.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": true,
+    "ex": {},
+    "rival": 0
+   },
+   "twist": {
+    "id": "riot",
+    "param": 1,
+    "text": "Special rule: riot, every 2nd round the monsters with the most stars lose 1.",
+    "every": 2
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 3-monster game with evolutions on while the crowd riots."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 3 or more stars",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Knock out a rival",
+     "test": {
+      "k": "kos",
+      "op": ">=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals think one step ahead and the crowd stays calm."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "ringleader",
+     "text": "Title: Ringleader"
+    }
+   ]
+  },
+  {
+   "id": "a3m",
+   "act": 3,
+   "title": "Meteor Night",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Rocks are falling out of the portal, and they all seem to land on Downtown."
+    },
+    {
+     "who": "dot",
+     "text": "Every 2nd round a meteor hits Downtown for 2 hearts. Time your visits."
+    },
+    {
+     "who": "glacyx",
+     "text": "Ice does not fear fire from the sky. Glacyx will hold the city."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "METEOR SHOWER ENDS, NEWCOMER STILL STANDING. Glacyx melted a little."
+    }
+   ],
+   "opponent": {
+    "name": "Glacyx, the Harbor Frost",
+    "portrait": "camp-glacyx.webp",
+    "emoji": "",
+    "cast": "glacyx",
+    "personality": "Stubborn; holds Downtown through the meteor storm.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 5,
+    "youEn": 2,
+    "youVp": 3
+   },
+   "twist": {
+    "id": "meteor",
+    "param": 2,
+    "text": "Special rule: meteors, every 2nd round Downtown is hit for 2 hearts (never the last).",
+    "every": 2
+   },
+   "goal": {
+    "type": "score",
+    "value": 16,
+    "text": "Win a 3-monster game with at least 16 stars."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win with 16 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 16
+     }
+    },
+    {
+     "text": "Win with 20 stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 20
+     }
+    },
+    {
+     "text": "Start 3 or more turns in Downtown",
+     "test": {
+      "k": "city",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals think one step ahead and the sky stays clear."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "meteor",
+     "text": "Title: Meteor Rider"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "act": 3,
+   "title": "Mind of the Portal",
+   "boss": true,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Found it. Cortexa opened the portal and has been steering monsters ever since."
+    },
+    {
+     "who": "dot",
+     "text": "The Crown Spire is up: hold the city and roll four 1s to climb. The top level wins outright."
+    },
+    {
+     "who": "cortexa",
+     "text": "Every roll you make, I have already read. Every roll you make, I may take."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "CORTEXA DEFEATED! But her last words were a warning: something still powers the portal."
+    },
+    {
+     "who": "dot",
+     "text": "Pack a bag, monarch. Tomorrow we go through."
+    }
+   ],
+   "opponent": {
+    "name": "Cortexa, Mind of the Portal",
+    "portrait": "camp-cortexa.webp",
+    "emoji": "",
+    "cast": "cortexa",
+    "personality": "A cold schemer; hoards Brainjack tokens and steals the roll that would win you the game.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead",
+    "taunt": "I saw that coming three rolls ago. The crown was always mine.",
+    "praise": "Impossible... you thought of something I didn't. Take the crown."
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": false,
+    "ex": {
+     "tower": true
+    },
+    "rival": 6,
+    "youVp": 2,
+    "youEn": 2
+   },
+   "twist": {
+    "id": "extra-brainjack",
+    "param": 2,
+    "text": "Boss rule: Cortexa starts with 2 extra Brainjack tokens (3 in all)."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat Cortexa: win a 4-monster game with the Crown Spire on."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 18 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    },
+    {
+     "text": "Finish before round 13",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 13
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Cortexa keeps only its single token, thinks less deeply, and one rival stays home."
+   },
+   "unlock": [
+    {
+     "type": "relic",
+     "id": "claw",
+     "text": "Perk: Crown Claw, start every chapter with a free power card"
+    },
+    {
+     "type": "portrait",
+     "id": "cortexa",
+     "text": "Cortexa's portrait"
+    },
+    {
+     "type": "portrait",
+     "id": "mon-6",
+     "text": "New monster: play as Cortexa in Story"
+    },
+    {
+     "type": "title",
+     "id": "monarch",
+     "text": "Title: Monarch of Crown City"
+    },
+    {
+     "type": "table",
+     "id": "spire-gold",
+     "text": "Golden Spire table skin"
+    },
+    {
+     "type": "act",
+     "id": "4",
+     "text": "Act 4: Beyond the Portal"
+    }
+   ]
+  },
+  {
+   "id": "a4t",
+   "act": 4,
+   "title": "Through the Portal",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "So this is the other side. Purple sky, upside-down rivers, and a lot of monsters."
+    },
+    {
+     "who": "dot",
+     "text": "Your perks come with you. Use that head start before the locals wake up."
+    },
+    {
+     "who": "bramblebat",
+     "text": "Ooh, a visitor! Bramblebat will show you around. Then eat you."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "OUR REPORTER SURVIVES DAY ONE BEYOND THE PORTAL. The locals are impressed."
+    }
+   ],
+   "opponent": {
+    "name": "Bramblebat",
+    "portrait": "camp-bramblebat.webp",
+    "emoji": "",
+    "cast": "bramblebat",
+    "personality": "A cheerful local guide who saves its Brainjack for your best roll.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 8,
+    "rivalsHp": 9,
+    "youVp": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 3-monster Brainjack game on the far side of the portal."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 6 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 6
+     }
+    },
+    {
+     "text": "Win before round 11",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 11
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The locals think one step ahead instead of every step."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "traveller",
+     "text": "Title: Portal Traveller"
+    }
+   ]
+  },
+  {
+   "id": "a4g",
+   "act": 4,
+   "title": "Glass Jaw",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The air here is thin. You start with just 7 hearts. Every hit counts."
+    },
+    {
+     "who": "dot",
+     "text": "Healing works as usual, so step out of Downtown before it is too late."
+    },
+    {
+     "who": "squidrik",
+     "text": "Squidrik came through too! Squidrik smells a fragile monster."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "GLASS JAW, IRON WILL. You did not crack."
+    }
+   ],
+   "opponent": {
+    "name": "Squidrik",
+    "portrait": "camp-squidrik.webp",
+    "emoji": "",
+    "cast": "squidrik",
+    "personality": "Smells weakness; attacks the most hurt monster first.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 3,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 1,
+    "youEn": 2
+   },
+   "twist": {
+    "id": "glass",
+    "param": 7,
+    "text": "Special rule: thin air, you start with only 7 hearts."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 3-monster game starting with only 7 hearts."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Finish with 5 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Win with 18 or more stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 18
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "You start with 10 hearts and the rivals think less deeply."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "glassjaw",
+     "text": "Title: Glass Jaw"
+    }
+   ]
+  },
+  {
+   "id": "a4x",
+   "act": 4,
+   "title": "Tax Season",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Even beyond the portal there are tax collectors. Hold 6+ energy and you pay 2 each round."
+    },
+    {
+     "who": "dot",
+     "text": "Spend it or lose it. Four monsters at this table, so pick your fights."
+    },
+    {
+     "who": "boltbox",
+     "text": "AUDIT MODE ENGAGED. YOUR ENERGY IS NOW MY ENERGY."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "TAXMAN DEFEATED. Our readers are sending you thank-you notes."
+    }
+   ],
+   "opponent": {
+    "name": "Boltbox Mk II",
+    "portrait": "camp-boltbox.webp",
+    "emoji": "",
+    "cast": "boltbox",
+    "personality": "Audits everyone; spends every spark on armour and claws.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 4,
+    "youEn": 1,
+    "youVp": 2
+   },
+   "twist": {
+    "id": "tax",
+    "param": 2,
+    "text": "Special rule: tax, each round every monster holding 6+ energy pays 2."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 4-monster game while the tax collectors circle."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 4 or more cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 4
+     }
+    },
+    {
+     "text": "Win by 4 or more stars",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 4
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Three monsters instead of four, the rivals think less deeply, and no tax."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "taxman",
+     "text": "Title: Taxman Tamer"
+    }
+   ]
+  },
+  {
+   "id": "a4p",
+   "act": 4,
+   "title": "Crowd Favourite",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "The locals adore Voltusk. Every 2nd round its fans hand it a free star."
+    },
+    {
+     "who": "dot",
+     "text": "You cannot win a slow race here. Knock Voltusk out, or sprint."
+    },
+    {
+     "who": "voltusk",
+     "text": "Hear them chant my name! Twenty stars before you blink."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "THE CROWD SWITCHES SIDES. They are chanting your name now."
+    }
+   ],
+   "opponent": {
+    "name": "Voltusk",
+    "portrait": "camp-voltusk.webp",
+    "emoji": "",
+    "cast": "voltusk",
+    "personality": "The local star; its fans hand it a star every other round.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": true,
+    "ex": {},
+    "rival": 0,
+    "youEn": 4,
+    "youVp": 1
+   },
+   "twist": {
+    "id": "crowd-boss",
+    "param": 1,
+    "text": "Special rule: fans, every 2nd round Voltusk gains 1 star.",
+    "every": 2
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 4-monster game with evolutions on against the crowd's favourite."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Knock out Voltusk",
+     "test": {
+      "k": "bossKo",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win before round 11",
+     "test": {
+      "k": "rounds",
+      "op": "<",
+      "v": 11
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Three monsters, the rivals think less deeply, and no fan stars."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "favourite",
+     "text": "Title: Crowd Favourite"
+    }
+   ]
+  },
+  {
+   "id": "a4m",
+   "act": 4,
+   "title": "The Magmaw Gambit",
+   "boss": false,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "Baron Magmaw followed us through. He brought his wallet: every rival starts with 4 energy."
+    },
+    {
+     "who": "dot",
+     "text": "Four rich monsters. Watch the shop and deny the big cards."
+    },
+    {
+     "who": "magmaw2",
+     "text": "Money opens every door, pup. Even this one."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "BARON BANKRUPT AGAIN. Some monsters never learn."
+    }
+   ],
+   "opponent": {
+    "name": "Baron Magmaw",
+    "portrait": "camp-magmaw.webp",
+    "emoji": "",
+    "cast": "magmaw2",
+    "personality": "Rich and reckless; buys the most expensive card he can reach.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead"
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": false,
+    "ex": {},
+    "rival": 2,
+    "youEn": 2,
+    "youVp": 3
+   },
+   "twist": {
+    "id": "rivals-rich",
+    "param": 4,
+    "text": "Special rule: deep pockets, every rival starts with 4 energy."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win a 4-monster game against rivals who start rich."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 3 or more cards",
+     "test": {
+      "k": "cards",
+      "op": ">=",
+      "v": 3
+     }
+    },
+    {
+     "text": "Finish with 6 or more hearts",
+     "test": {
+      "k": "hearts",
+      "op": ">=",
+      "v": 6
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Three monsters, the rivals think less deeply and start poor."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "gambit",
+     "text": "Title: Gambit Breaker"
+    }
+   ]
+  },
+  {
+   "id": "a4b",
+   "act": 4,
+   "title": "The Portal Engine",
+   "boss": true,
+   "intro": [
+    {
+     "who": "dot",
+     "text": "There it is: the engine that drives the portal. And it is alive."
+    },
+    {
+     "who": "dot",
+     "text": "Clampede heals 1 heart at the start of each of its turns. Hit hard or race it."
+    },
+    {
+     "who": "clampede",
+     "text": "Click. Clack. A hundred legs, one purpose: keep the portal open."
+    }
+   ],
+   "outro": [
+    {
+     "who": "dot",
+     "text": "THE PORTAL CLOSES. CROWN CITY IS SAFE. Our hero comes home."
+    },
+    {
+     "who": "dot",
+     "text": "Clampede is tame now, and it seems to like you. It wants to come along."
+    }
+   ],
+   "opponent": {
+    "name": "Clampede, the Portal Engine",
+    "portrait": "camp-clampede.webp",
+    "emoji": "",
+    "cast": "clampede",
+    "personality": "Relentless; heals every turn and grinds out stars while others tire.",
+    "aiLevel": "hard",
+    "aiStyle": "lookahead",
+    "taunt": "Click-clack. The portal stays open. Try again, little monster.",
+    "praise": "The engine stops... Crown City is yours. Take me with you."
+   },
+   "setup": {
+    "mode": "solo",
+    "n": 4,
+    "xp": "trial",
+    "evo": true,
+    "ex": {},
+    "rival": 7,
+    "youEn": 3,
+    "youVp": 1
+   },
+   "twist": {
+    "id": "boss-regen",
+    "param": 1,
+    "text": "Boss rule: Clampede heals 1 heart at the start of each of its turns."
+   },
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Beat Clampede: win a 4-monster game with evolutions on."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win the game",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Knock out Clampede",
+     "test": {
+      "k": "bossKo",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win with 20 stars",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 20
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "normal",
+    "twist": null,
+    "setup": {
+     "n": 3
+    },
+    "maxStars": 2,
+    "text": "Three monsters, the engine thinks less deeply and does not heal."
+   },
+   "unlock": [
+    {
+     "type": "portrait",
+     "id": "clampede",
+     "text": "Clampede's portrait"
+    },
+    {
+     "type": "portrait",
+     "id": "mon-7",
+     "text": "New monster: play as Clampede in Story"
+    },
+    {
+     "type": "title",
+     "id": "portalbreaker",
+     "text": "Title: Portal Breaker"
+    }
+   ]
+  }
+ ]
 }
