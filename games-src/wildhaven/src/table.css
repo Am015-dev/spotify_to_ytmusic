@@ -861,3 +861,14 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wh-final .wh-fcard.gx-endsheet.gx-endsheet { max-height: calc(100dvh - 32px - var(--sat, 0px) - var(--sab, 0px)); }
 /* title screen: the settings gear sits under the header icons, not on the Undo button */
 .wh-start .wh-gear { top: 60px; }
+/* owner 19 Dec: counters carry a word, build tiles print their size, the rival's turn is always named in the tray */
+#wht .wht-hplab { display: block !important; font-size: 13px; }
+#wht .wht-purse { position: relative; grid-template-rows: auto auto; gap: 0; }
+#wht .wht-purse .wht-hplab { position: static; }
+.wht-tsize { font-size: 13px; font-weight: 800; line-height: 1; }
+.wht-turnpill { display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: min(100%, 420px); padding: 10px 16px; border-radius: 14px; background: #fff4dc; color: #2a1d0c; border: 3px solid #cf4a36; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); text-align: center; }
+.wht-turnpill b { font-size: 18px; }
+.wht-turnpill span { font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 1024px) { .wht-turnpill b { font-size: 20px; } .wht-turnpill span { font-size: 16px; } }
+@media (max-height: 640px) { .wht-turnpill { padding: 4px 12px; } .wht-turnpill b { font-size: 16px; } .wht-turnpill span { display: none; } }
+@media (min-width: 1024px) { #wht:not(.wht-sl) .wht-tok small, #wht:not(.wht-sl) .wht-card .wht-cname, #wht:not(.wht-sl) .wht-card .wht-cname.wht-lw { font-size: 16px !important; line-height: 1.05; } }

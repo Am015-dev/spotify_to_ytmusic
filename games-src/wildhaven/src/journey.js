@@ -145,7 +145,7 @@ var WHJ = (function () {
       if (STASH && /^(Scenario|Lesson|Chapter)\b/.test(c.kicker || '') && c.onPlay) { c.notes = STASH.concat(c.notes || []); STASH = null; }
       return c; };
     var st0 = G.start, rs0 = G.result;
-    G.start = function (o) { return st0.call(G, rw(o)); };
+    G.start = function (o) { var c = rw(o); if (/^Chapter\b/.test(o.kicker || '') && /^Lesson\b/.test(c.kicker || '') && typeof c.onPlay === 'function') return c.onPlay(); return st0.call(G, c); };   // owner 19 Dec: a lesson node's card already had Play; no second 'Play lesson N' sheet
     G.result = function (o) { return rs0.call(G, rw(o)); };
   }
   // ---------------------------------------------------------------- start / goal / finish

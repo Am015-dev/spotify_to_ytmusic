@@ -111,7 +111,7 @@
     setup: function () { seed('s08', 2); GXC.open(); GXC.play(document.querySelector('.gxc-node.next') ? WHJ.data().chapters.filter(function (x) { return GXC.progress().ch[x.id] == null; })[0].id : 's09'); },
     checks: [{ kind: 'play', name: 'choose Refuse, the scenario goes on', snap: function () { return {}; },
       steps: [{ sel: '.wh-jopt[data-opt="b"]', after: 200 }],
-      idle: function () { return !document.querySelector('.wh-jov') && (!!document.querySelector('.gxc-scene') || !!document.querySelector('#gxse:not([hidden]) .gxse-go')); },
+      idle: function () { return !document.querySelector('.wh-jov') && (!!document.querySelector('.gxc-scene') || !!document.querySelector('#gxse:not([hidden]) .gxse-go') || !!(window.WHL && WHL.cur())); },   // a lesson chapter now starts straight away (no second Play card)
       verify: function () { var f = JSON.parse(localStorage.getItem('wh-journey')).flags, P = WH_SCEN.setup('s09', {}, f).params, P0 = WH_SCEN.setup('s09', {}, {}).params;
         return (f.loan === 'b' && (P.rep || 0) === (P0.rep || 0) + 1) || 'flags ' + JSON.stringify(f) + ' rep ' + P.rep; } }],
     mut: [{ name: 'choice not saved', js: 'localStorage.setItem=function(){}' }] });

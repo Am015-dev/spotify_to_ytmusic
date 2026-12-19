@@ -320,6 +320,9 @@ var WHT = (function () {
     var t = top(G), k = t && t.k;
     var addTok = function (label, fn, cls) { var b = el('button', 'wht-tok wht-lit' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('data-tok', TOK.length); b.setAttribute('data-k', 'tok-' + label); b.appendChild(el('span', '', shortLab(label).replace(/X-token/g, 'X\u2011token'))); TOK.push(fn); tr.appendChild(b); return b; };
     var ev = ev0 || $('#wh-event'); if (ev) { ev.classList.add('wht-evcard'); tr.appendChild(ev); return; }   // a story card waits for you even if the rival is next
+    var stt = WHP.state();   // the rival's turn is ALWAYS named in the tray (owner 19 Dec: the board changed with no 'Juniper's turn' label)
+    if (!mine && (stt.ai || stt.aiPre) && G.n > 1 && !G.over) { var tw = t && t.seat !== WHP.seat() ? t.seat : (WHP.seat() + 1) % G.n, pill = el('div', 'wht-turnpill'); pill.id = 'wht-turnpill'; pill.setAttribute('role', 'status');
+      pill.appendChild(el('b', '', who(G, tw) + "'s turn")); pill.appendChild(el('span', '', stt.ai && stt.aiText ? stt.aiText : 'Playing one action card')); tr.appendChild(pill); return; }
     if (!mine) return;
     var prim = P.primary;
     if (prim && /deck|Draw|Take cards/.test(prim.label)) { DECK = prim.fn; prim = null; }
@@ -327,7 +330,8 @@ var WHT = (function () {
       var b = el('button', 'wht-tile wht-lit' + (c.sel ? ' wht-sel' : '')); b.type = 'button'; b.setAttribute('data-chip', c.b); b.setAttribute('data-bld', c.b); b.setAttribute('data-k', 'tile-' + c.b);   /* data-bld: the lesson coach finds its pen chip */ b.setAttribute('aria-label', c.label + ', size ' + c.size + ', costs ' + c.cost);
       b.appendChild(hexCluster(c.size, 'wht-hexpic'));
       b.appendChild(el('b', '', /^Enclosure \d$/.test(c.label) ? 'Pen' : c.label.replace(/\s*\d+/g, '')));
-      if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); b.appendChild(cc); }
+      b.appendChild(el('small', 'wht-tsize', 'size ' + c.size));   // owner 19 Dec: 'tap the size 2 pen' must match a printed size, not the cost badge
+      if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); cc.setAttribute('title', 'Costs ' + c.cost + ' money'); b.appendChild(cc); }
       tr.appendChild(b);
     });
     P.choices.slice().sort(function (a, b) { return (/^Support/.test(b.label) ? 1 : 0) - (/^Support/.test(a.label) ? 1 : 0); }).slice(0, 8).forEach(function (c) {   // project support (the points) first: it was the 10th choice and fell off the 8 shown   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
@@ -905,7 +909,7 @@ var WHT = (function () {
     var dk = (st.ai ? 'ai' : '') + '|' + G.pend.length + '|' + (t && t.k) + '|' + G.turn;
     var deckNow = mine && P.primary && /deck|Draw|Take cards/.test(P.primary.label);
     var mkt = mine && t && t.k !== 'turn' && (deckNow || (Object.keys(P.disp).length && !Object.keys(P.hex).length && !(P.chips || []).length) || (t && /^(take|snap)$/.test(t.k)));
-    var want = st.ai && G.n > 1 ? 'rival' : 'zoo';
+    var want = st.ai && G.n > 1 && !(window.WHL && WHL.cur && WHL.cur()) ? 'rival' : 'zoo';   // lessons: your zoo stays in the middle (the board never jumps); the tray names the rival's turn
     if (dk !== viewKey && !isReplay) { viewKey = dk; peek = false; if (!manual || st.ai || mine) {
       var nv = want; if (st.ai && t && t.seat !== H) rseat = t.seat;
       view = nv;
@@ -942,13 +946,13 @@ var WHT = (function () {
     var stepNow = stepOf(G);
     var nh = G.pl[H].hand.length, showPile = ph && !handNeeded && (R.tray.hidden || (t && t.k === 'turn')) && !mkt && nh > 0 && stepNow !== 'do';
     if (!showPile || (P && P.xpick)) peek = false;
-    var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && ((handNeeded && !showPile) || R.tray.querySelector('.wht-tile, .wht-choicecard')));   // never alone on a row above a tile or choice row
+    var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.appendChild(el('span', 'wht-hplab', 'Money')); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && ((handNeeded && !showPile) || R.tray.querySelector('.wht-tile, .wht-choicecard')));   // never alone on a row above a tile or choice row
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
     var glance = showPile && !peek && stepNow === 'pick';   // review r5: choosing an action card blind. The pile lies face up: each hand card's picture and cost
     R.hpile.classList.toggle('wht-glance', glance);
     if (glance) { G.pl[H].hand.slice(0, 4).forEach(function (hid, hi) { var gf = cardFace(hid); gf.style.setProperty('--d', hi); R.hpile.appendChild(gf); }); if (nh > 4) R.hpile.appendChild(el('span', 'wht-gmore', '+' + (nh - 4))); }
-    else if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
+    else if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }   // owner 19 Dec: unlabeled counters
     if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
     root.classList.toggle('wht-trayon', !R.tray.hidden && !handNeeded);
