@@ -133,8 +133,12 @@ function renderChips(st){const host=q('#bfchips');if(!host)return;const cs=chips
     return c.rm?`<button class="${cls}" style="--d:${j*(st==='story'?420:90)}ms" data-rm="${c.rm}" aria-label="${lab}">${inner}</button>`:`<div class="${cls}" style="--d:${j*(st==='story'?420:90)}ms" title="${lab}">${inner}</div>`}).join('')}</div>`).join('');
   BF.place()}
 BF.place=function(){const gl=q('#bfglow');if(gl)for(const g of gl.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const tr=Math.round(p.x-26)+','+Math.round(p.y-26);if(g._tr!==tr){g._tr=tr;g.style.left=Math.round(p.x-26)+'px';g.style.top=Math.round(p.y-26)+'px'}}
-  const host=q('#bfchips');if(!host)return;const rs=q('#bfres'),topPad=(rs&&rs.offsetHeight?rs.offsetHeight:0)+2;for(const g of host.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const w=g.offsetWidth,h=g.offsetHeight;
-    const below=+g.dataset.t===(G&&G.camp?G.camp.pos:-1)&&g.children.length>0&&g.dataset.below==='1';let x=Math.max(2,Math.min(p.w-w-2,p.x-w/2)),y=below?Math.min(p.h-h-2,p.y+16):Math.max(topPad,Math.min(p.h-h-2,p.y-h-4));const tr=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(g._tr!==tr){g._tr=tr;g.style.transform=tr}}
+  const host=q('#bfchips');if(!host)return;const rs=q('#bfres'),topPad=(rs&&rs.offsetHeight?rs.offsetHeight:0)+2;const zr=(q('#bfzoom')&&q('#bfzoom').offsetWidth?q('#bfzoom').offsetWidth+10:0);const L=[];
+  for(const g of host.children){const p=tilePt(+g.dataset.t);if(!p){g.style.visibility='hidden';continue}g.style.visibility='';const w=g.offsetWidth,h=g.offsetHeight;
+    const below=+g.dataset.t===(G&&G.camp?G.camp.pos:-1)&&g.children.length>0&&g.dataset.below==='1';let x=Math.max(2,Math.min(p.w-w-2-zr,p.x-w/2)),y=below?Math.min(p.h-h-2,p.y+16):Math.max(topPad,Math.min(p.h-h-2,p.y-h-4));L.push({g,x,y,w,h,H:p.h})}
+  L.sort((a,b)=>a.y-b.y);const done=[];  // no two bubble groups may overlap: push the lower one down (or up when it hits the bottom)
+  for(const r of L){for(let n=0;n<8;n++){const o=done.find(d=>r.x<d.x+d.w+4&&d.x<r.x+r.w+4&&r.y<d.y+d.h+4&&d.y<r.y+r.h+4);if(!o)break;r.y=o.y+o.h+4}r.y=Math.min(r.y,r.H-r.h-2);done.push(r)}
+  for(const r of L){const tr=`translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;if(r.g._tr!==tr){r.g._tr=tr;r.g.style.transform=tr}}
   BF.ghostPlace()};
 // ---------- floating scores, dice, results ----------
 BF.pop=function(id,html,cls,delay,k){const ov=q('#bfov');if(!ov||!BF.on)return;const p=tilePt(id);if(!p)return;const el=document.createElement('div');el.className='bfpop '+(cls||'');el.style.setProperty('--d',(delay||0)+'ms');
