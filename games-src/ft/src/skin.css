@@ -373,10 +373,10 @@ html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt 
 html.w-bid:not(.land) body #bd #whead,html.w-mkt:not(.land) body #bd #whead,html.w-dj:not(.land) body #bd #whead{display:flex;align-items:center;gap:6px;flex:0 0 auto;background:#3d2010;color:#ffe8c0;border-radius:12px 12px 0 0;padding:0 0 0 12px;font:800 15px/1.2 var(--ff-b,system-ui)}
 #wtitle{flex:1 1 auto;min-width:0}
 #wx{flex:0 0 auto;width:48px;height:44px;border:0;background:transparent;color:#ffe8c0;font:700 28px/1 system-ui;cursor:pointer}
-/* slim status strip: name, score, coins, camels; full cards are in the Players window */
-html:not(.land) body #bd .sch .s3,html:not(.land) body #bd .sch .s4{display:none!important}
+/* slim status strip: name, score, coins, camels, and under it the mat with every held token (owner, 19 Dec: nothing to remember) */
+html:not(.land) body #bd .sch .s4{display:none!important}
 html:not(.land) body #bd .sch .w{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-html:not(.land) body #bd .sch{grid-template-columns:minmax(min-content,1fr) auto auto;grid-template-areas:"sn s2 ss";padding:2px 6px}
+html:not(.land) body #bd .sch{grid-template-columns:minmax(min-content,1fr) auto auto;grid-template-areas:"sn s2 ss" "s3 s3 s3";padding:2px 6px}
 /* phone chips: the name never shrinks to "Y…"; the djinn end-points chip lives in the Players drawer instead (no room for four counters) */
 html:not(.land) body #bd .sch .sn{min-width:min-content;overflow:visible;text-overflow:clip}html:not(.land) body #bd .sch .dje{display:none!important}
 html:not(.land) body #bd .sch .st .pic{margin-right:3px;vertical-align:middle}

@@ -408,7 +408,7 @@ async function playEv(e) {
       box.appendChild(tileCanvas(D.MON[e.type] ? D.MON[e.type].tile : D.BOSS[e.type].tile, D.BOSS[e.type] ? 'rgba(160,30,20,.25)' : ''));
       var tx = document.createElement('div'); tx.innerHTML = '<div class="t">' + esc(name) + ' · ' + mc.i + '</div><div class="a">' + esc(monCardText(e.type, mc)) + '</div>'; box.appendChild(tx); tray.appendChild(box);
       logLine(name + ': ' + monCardText(e.type, mc));
-      sfx('card'); return sleep(speed(850));
+      sfx('card'); return sleep(speed(520));
     }
     case 'half': { f = E.fig(G, e.id); var hc = !e.basic && D.CARD[e.c]; if (WDFeel.on()) { WDFeel.card(hc ? hc.n : (e.h === 'top' ? 'Hit 2' : 'Move 2'), e.h === 'top' ? 'top half' : 'bottom half'); sfx('card'); } logLine(figName(f) + ' plays ' + (e.basic ? (e.h === 'top' ? 'Hit 2' : 'Move 2') : D.CARD[e.c].n + ' (' + (e.h === 'top' ? 'top' : 'bottom') + ')')); return WDFeel.on() ? sleep(speed(380)) : undefined; }
     case 'move': {
@@ -439,7 +439,7 @@ async function playEv(e) {
       FX.play(ranged ? 'impact' : 'slash', ts.x, ts.y, ranged ? { angle: Math.atan2(ts.y - as.y, ts.x - as.x) } : { facing: ts.x >= as.x ? 1 : -1 });
       WDFeel.hit(ts.x, ts.y, { crit: !!e.x2, miss: !!e.nul, img: sprite(figTile(tg), figTint(tg)), big: tg.kind === 'boss' ? 1.45 : 1 });
       logLine(figName(at) + ' hits ' + figName(tg) + ': ' + e.base + ' ' + cards[0].map(function (x) { return modHTML(x).t; }).join(' ') + ' → ' + (e.nul ? 'miss' : e.dmg));
-      await sleep(speed(e.x2 || e.nul ? 900 : 700));
+      await sleep(speed(e.x2 || e.nul ? 600 : 450));
       mc.hidden = true;
       return;
     }
