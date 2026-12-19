@@ -56,7 +56,14 @@ function seatHtml(p){const a=sideToAct()===p.i&&!G.over;const kill=UI.pickSeat.i
   return `<div class="sch ${a?'actnow':''} ${kill?'glow':''}" data-seat="${p.i}" style="--pc:${PCOL[p.i]}" aria-label="${esc(nm)}, score ${shownTotal(p)}">
    <b class="sn">${esc(nm)}${!p.human?'<small>cpu</small>':''}</b><b class="ss"><i class="sti">★</i>${shownTotal(p)}</b>
    <span class="s2"><span class="st">${E2('<img class="pic" src="media/icon-coin.webp" alt="">','coin')}${p.coins}<em class="w"> coins</em></span><span class="st">${E2('<img class="pic" src="media/icon-camel.webp" alt="">','camel')}${p.camels}<em class="w"> camel${p.camels===1?'':'s'} left</em></span>${p.tent?'<span class="st"><img class="pic" src="media/token-tent-0.webp" alt=""></span>':''}${(()=>{const dj=scoreOf(p).djinns;return dj?`<span class="st dje" title="Djinn points, counted at the end">${'<img class="pic" src="media/icon-djinn.webp" alt="">'}+${dj}<em class="w"> at end</em></span>`:''})()}</span>
-   <span class="s3">${pip('vizier',p.vz)}${pip('elder',p.el)}${G.ex.artisans?pip('artisan',p.art):''}${p.fk?`<span class="pp">${p.fk}</span>`:''}${p.res.length?`<span class="pp">${E2('<img class="pic" src="media/icon-basket.webp" alt="">','basket')}${p.res.length}</span>`:''}${p.dj.length?`<span class="pp">${E2('<img class="pic" src="media/icon-djinn.webp" alt="">','djinn')}${p.dj.length}</span>`:''}</span></div>`}
+   <span class="s3 tray">${trayHtml(p)}</span></div>`}
+// the player's mat (owner, 19 Dec: "the gamer needs to remember the tokens"): every token a player holds, as its piece + a count
+function trayTk(k,img,n,t){return n?`<span class="tk" data-k="${k}" title="${esc(t)}"><img class="pic" src="media/${img}.webp" alt=""><b>${n}</b></span>`:''}
+function trayHtml(p){const g={};for(const r of p.res)g[r]=(g[r]||0)+1;
+  let h=trayTk('vizier','meeple-vizier',p.vz,MPLUR.vizier)+trayTk('elder','meeple-elder',p.el,MPLUR.elder)+(G.ex.artisans?trayTk('artisan','meeple-artisan',p.art,MPLUR.artisan):'')+trayTk('fakir','good-fakir',p.fk,'Mystics');
+  h+=Object.keys(g).sort().map(r=>trayTk('g-'+r,'good-'+r,g[r],RNAME[r])).join('');
+  h+=trayTk('item','icon-cards',(p.items||[]).length,'Treasures');h+=trayTk('djinn','icon-djinn',p.dj.length,p.dj.map(k=>DJ[k]?DJ[k].n:k).join(', ')||'Djinns');
+  return h||'<span class="tk none">no goods yet</span>'}
 function renderSeats(){const el=$('#seats');if(!el)return;const h=G.pl.map(seatHtml).join('');el.dataset.n=G.pl.length;el.innerHTML=h}
 // ---------- the bazaar ----------
 const PT_TRIBES=['vizier','elder','merchant','builder','assassin','artisan'];
