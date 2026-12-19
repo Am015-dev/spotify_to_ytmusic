@@ -1,6 +1,31 @@
 # Handoff: start a new session from this file
 
-## ORCHESTRATOR HANDOFF (written 19 Dec 2026, previous orchestrator stopped at owner's order)
+## COORDINATOR HANDOFF #2 (19 Dec 2026 ~13:10 UTC, written by the 2nd coordinator; read this first, it overrides the section below)
+
+### Owner rules learned today (he is angry about these, obey)
+- Never leave worker sessions hanging: every finished or blocked worker gets archived (archive_session) the moment you see it. Blocked-on-Bash sessions notify the owner; do not leave them.
+- Never ask the owner to approve a worker's Bash prompt; you (coordinator) decide. You cannot approve other sessions' prompts and extra_allowed_tools pre-approval is refused by the classifier (only the owner's exact-call grant works).
+- Same git blocks hit the previous coordinator's workers on 11 Dec and 19 Dec (restart sessions): it is a platform behaviour, not a regression. Mitigation: worker prompts say one command per step, no heredocs/chains, Write tool for files, commit+push after each fix.
+- Deploy at most every 30 min; look at contact sheets first; I used /tmp/stage + a local http.server and scripts/contact-sheet.js --base.
+
+### Done today
+- Deployed 11:23 UTC (live md5 verified): Wickdeep, Final Approach, Vinegrave, Redline Rally, Short Fuse, Doorkick Dungeon. 12:2x: Crown City Smash (text fix; md5 not yet checked).
+- build-all.py + modmap.py now register meadowfold and via-tessera.
+- games-src/TEST-STATUS.md = completed / not completed list for the owner.
+- Bug report MCP: scripts/gx-mcp.js, .mcp.json (game-dev), BUGREPORT-MCP.md, pushed. Rollout of the dev bug tool (BRIEF-bugreport-rollout.md): games rampart, sands, shipwreck, short-fuse pushed; 7 rollout workers (1,2,3,5,6,7,8) were blocked on git add/commit/push, their builds unpushed. Check `git log` for "Bug notes"/devreport commits; redo missing games yourself (see brief) one at a time.
+
+### Open (priority order)
+1. Bug rollout games not yet on the branch (all except wildhaven, rampart, sands, shipwreck, short-fuse).
+2. Held back, NOT deployed: Meadowfold (mf-board scenario fails, '#dockbody .acard' not visible), Via Tessera (worker says menu+contrast fixed 17769af9; re-run sheets then deploy), Rampart & Vine (camera fix bf.js pushed; sheets showed clipped cells: re-check), Shipwreck, Tidewake (tiny text/contrast), Wildhaven (independent review: Looks/Resize/Fun 6, fails bar), Onyx/Sunglaze/Perch (round-5 fixes pushed, rows not re-scored), Hollowbough (2 fixes pushed; phone-check fails on live build too), Kaiten (6 scn failures: help-card label, PC drawer border, PC art button overlap), Eternal Decks (stage B AI 48/57/50% pushed; stages C-F not started; blurb in games/index.html still says Roguelike deckbuilder), Basileia (46/60 chapters pass gate; sweep 25/78).
+3. Lost (unpushed in archived sessions): Twin Thrones playthrough fixes, Wickdeep small phone board, Meadowfold fix. Re-run each as a fresh worker.
+4. Owner approvals needed (do not run): Basileia, Eternal Decks, Sands visual baselines ("approve <game> screens").
+5. Basileia slug is unknown to build-all (find it).
+
+### How to coordinate without hanging sessions
+- Max 10 running; prefer fewer, short, single-deliverable workers (Sonnet), archive on completion, poll with list_sessions (children:true) every ~20 min via send_later.
+- Keep your own context under 100k; this session's context is large, so the owner should /clear and start a fresh coordinator that reads this file.
+
+## ORCHESTRATOR HANDOFF #1 (written 19 Dec 2026, previous orchestrator stopped at owner's order)
 
 ### Owner's standing orders (latest, override older notes)
 - You are the COORDINATOR: assign workers, deploy, verify, report. Inform the owner only when asked, when something is broken, or when he must approve.
