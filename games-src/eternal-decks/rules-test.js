@@ -142,6 +142,27 @@ const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
 { let badB = 0; for (let g = 0; g < 30; g++) { const G = GB({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badB += ED.checkInvariants(G).length; } }
   T('B-invariants', badB === 0, badB + ' broken'); }
 
+// --- Stage C (REAL-GAME-SPEC.md C1-C8; engine option stage:'C', off by default)
+const GC = o => ED.newGame(Object.assign({ seed: 5, stage: 'C' }, o));
+const finish = (G, r, cards, last) => { G.rows[r].et = G.rows[r].et.slice(0, 1); G.rows[r].lap = 2; row(G, r, cards); hand(G, [last]); ED.play(G, { t: 'field', card: last.id, row: r }); };
+{ const G = GC(); T('C1', G.keys === 0 && !G0().stage && Object.keys(G.puz).length === 0 && Object.keys(ED.PUZZLES).length === 4 && G.rows.map(r => r.rule).join() === 'up,down,free'); }
+{ const G = GC(); T('C2', G.rows[0].et.join() === 'ash,salt,crown' && G.rows[2].et.join() === 'mirror,maze,coil' && G.rows.every(r => !r.ghost)); }
+{ const H = GC(); H.woke.push({ id: 'ash', gem: null }); hand(H, [N(2), N(3, 'blue')]); ED.play(H, ED.legalMoves(H).find(m => m.t === 'gem' && m.rec === 'any2'));
+  T('C3', H.purple.length === 8 && H.seats[0].hand.some(c => c.n === 9 && c.c[0] === 'purple') && ED.checkInvariants(H).length === 0 && H.over !== 'win'); }
+{ const G = GC(); finish(G, 2, [N(2, 'red'), N(3, 'blue'), N(7, 'red'), N(8, 'blue')], N(1, 'red'));   // no riddle fits
+  const a = G.keys === 0; const H = GC(); finish(H, 2, [N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue')], N(9, 'green'));
+  T('C4', a && H.keys === 1 && !!H.puz.ladder && !H.puz.twins && H.rows[2].cards.length === 0, 'keys ' + H.keys); }
+{ const G = GC(); G.rows[2].lap = 2; G.rows[2].et = ['coil']; row(G, 2, [N(4, 'red'), N(5, 'blue'), N(2, 'green'), N(7, 'red'), N(9, 'blue')]); const t = ED.PUZZLES.ladder.test;
+  const W = a => a.map(card => ({ card }));
+  T('C5', t(W([N(4), N(5, 'blue'), N(6)])) && t(W([N(2), N(9), N(6), N(5, 'blue'), N(4)])) && !t(W([N(4), N(5, 'blue')])) && !t(W([N(4), N(6, 'blue'), N(8), N(9)])) && !t(W([N(4), N(5, 'blue'), P(), N(6), N(7)])) && G.rows[2].cards.length === 5); }
+{ const t = ED.PUZZLES.rainbow.test, W = a => a.map(card => ({ card })); T('C6', t(W([N(1, 'red'), N(2, 'blue'), N(3, 'green'), N(4, 'yellow'), N(5, 'purple')])) && t(W([N(1, 'red', 'green'), N(2, 'blue', 'yellow'), N(3, 'purple')])) && !t(W([N(1, 'red'), N(2, 'blue'), N(3, 'green'), N(4, 'yellow')])) && !t(W([N(1, 'red'), N(2, 'red'), N(3, 'blue'), N(4, 'green'), N(5, 'yellow'), P()]))); }
+{ const t = ED.PUZZLES.twins.test, W = a => a.map(card => ({ card })); T('C7', t(W([N(4, 'red'), N(6, 'blue'), N(4, 'green')])) && !t(W([N(4, 'red'), N(6, 'blue'), N(5, 'green')])) && !t(W([P(), P()]))); }
+{ const t = ED.PUZZLES.tide.test, W = a => a.map(card => ({ card })); T('C8', t(W([N(6), N(9, 'blue'), N(7, 'green'), N(8)])) && !t(W([N(6), N(4, 'blue'), N(7, 'green'), N(8)])) && !t(W([N(6), N(9, 'blue'), N(7, 'green')])) && !t(W([N(6), N(9, 'blue'), N(7, 'green'), P()])) && ED.puzzleHits(GB(), { cards: [] }).length === 0); }
+{ const G = GC(); G.keys = 3; G.puz = { ladder: 1, rainbow: 1, twins: 1 }; finish(G, 2, [N(6, 'red'), N(7, 'blue'), N(8, 'green'), N(7, 'yellow')], N(9, 'red', 'green'));
+  T('C9', G.keys === 4 && G.over === 'win', G.over + ' ' + G.keys); }
+{ let badC = 0; for (let g = 0; g < 30; g++) { const G = GC({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badC += ED.checkInvariants(G).length; } }
+  T('C-invariants', badC === 0, badC + ' broken'); }
+
 // --- invariants over whole games + sweeps
 const QUICK = !!process.env.QUICK, NG = QUICK ? 30 : 200, NS = QUICK ? 6 : 30;
 let bad = 0; for (let g = 0; g < 40; g++) { const G = ED.newGame({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); bad += ED.checkInvariants(G).length; } }
@@ -157,6 +178,10 @@ for (const np of [2, 3, 4]) {
 for (const np of [2, 3, 4]) {   // Stage B: random must lose; the AI rates are reported (Stage B is off in the UI until it is tuned)
   const r = rate(np, 'random', NG, { stage: 'B' }), h = rate(np, 'bot', NG, { stage: 'B' });
   out.push('Stage B ' + np + 'p random ' + r + '%, habits ' + h + '% (' + NG + ' games)'); T('B-random-' + np, r <= 5, 'random wins ' + r + '%');
+}
+for (const np of [2, 3, 4]) {   // Stage C: random must lose; the AI team must land in the band (Stage C is off in the UI until it has screens)
+  const r = rate(np, 'random', NG, { stage: 'C' }), s = rate(np, 'team', np === 4 ? NS : NG, { stage: 'C' });
+  out.push('Stage C ' + np + 'p random ' + r + '%, AI team ' + s + '% (' + (np === 4 ? NS : NG) + ' games)'); T('C-random-' + np, r <= 5, 'random wins ' + r + '%'); T('C-ai-' + np, s >= 40 && s <= 70, 'Stage C AI team wins ' + s + '% (band 40-70)');
 }
 console.log(out.join('\n'));
 console.log((fail ? 'FAILED ' + fail : 'rules-test OK') + ' (' + n + ' checks)'); process.exit(fail ? 1 : 0);

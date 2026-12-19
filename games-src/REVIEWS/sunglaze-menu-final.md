@@ -1,0 +1,5 @@
+Cause: not a game bug. The sheet runs under turbo (Date.now 100x), so menu's 20 s GXS.wait for phase 'offer' + !BF.busy expired in ~0.2 s real; the deal animation needs a few real seconds. scn.js is correct (menu passes in the runner on all 3 sizes).
+Cause 2: the 1.1:1 "1" is the first-player marker glyph in the hidden <symbol id="gzsun"> inside the svg defs (dark brown on the page background, never drawn there); the audit walked into defs. Rendered on the sun tile it reads fine.
+Fix (scripts/contact-sheet.js only, no game change): audit skips defs/symbol text; the 'menu' cell runs without turbo with a 60 s ready wait. Sheets rerun: phone 0 flags; pc: only 15 px menu/help/chapter labels (tiny < 16 px), not part of this task.
+Scenarios (staged build, Playwright, own checks + invariants): 390x763 16 pass / 0 fail / 2 skip; 375x553 12 pass / 4 fail / 2 skip; 1366x768 16 pass / 1 fail / 1 skip. menu passes at all three.
+Remaining (pre-existing, untouched): 375x553 ui-start "start card scrolls", sg-jend-lose/locked/last "covered by gxse-*"; 1366x768 sg-board "First to take from the middle..." line is 11 words (> 8).

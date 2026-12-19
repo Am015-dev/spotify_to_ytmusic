@@ -48,7 +48,7 @@ const PAGE_LIB = `(() => {
   const label = e => (e.innerText || e.value || e.getAttribute('aria-label') || e.title || '').replace(/\\s+/g, ' ').trim().slice(0, 50);
   const scrollAnc = e => { for (let p = e.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
     const s = getComputedStyle(p); if (/(auto|scroll)/.test(s.overflowX + s.overflowY) && (p.scrollWidth > p.clientWidth + 1 || p.scrollHeight > p.clientHeight + 1)) return true; } return false; };
-  const hidden = e => { for (let p = e; p; p = p.parentElement) { if (p.hasAttribute && (p.hasAttribute('hidden') || p.getAttribute('aria-hidden') === 'true')) return true; } return false; };
+  const hidden = e => { for (let p = e; p; p = p.parentElement) { if (p.hasAttribute && (p.hasAttribute('hidden') || p.getAttribute('aria-hidden') === 'true')) return true; if (p.tagName === 'DETAILS' && !p.open && !(e.closest && e.closest('summary'))) return true; } return false; };   // closed <details> body is not rendered (boxes still have rects)
   const modalCover = t => { for (let p = t; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p);
     if (s.position === 'fixed' || s.position === 'absolute') { const r = p.getBoundingClientRect(); if (r.width * r.height >= 0.5 * innerWidth * innerHeight) return true; } } return false; };
   const ghost = t => { const sv = t.closest && t.closest('svg'); if (!sv) return false; const r = sv.getBoundingClientRect(); return r.width < 120 && r.height < 120; };

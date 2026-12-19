@@ -1,0 +1,6 @@
+# Eternal Decks Stage C: final worker report, 19 Dec
+- Done: Stage C (four Riddles) is in the engine as `ED.newGame({stage:'C'})`: Ladder, Rainbow, Twins, High Tide, each solved once by a finished row and giving a Key; 4 Keys win; Stars give purple Star cards. The spec only said "four puzzles for Keys", so rules C1-C9 in REAL-GAME-SPEC.md are all DESIGNED. Stage A stays the default and the live game does not change.
+- AI: the bot scores a row-finishing card by the Riddles it solves and nudges toward each Riddle; the team policy uses habits at 2p and a light lookahead at 3p/4p; legal moves are unchanged (Riddles are passive). Stage C AI team wins 57/45/53% at 2/3/4p (200/200/30 games), random play 0%.
+- Remaining (UI, not started): stage picker, Riddle cards with solved/unsolved state, Key track, a "this row would solve X" hint on placement, purple Star card choice (shared with Stage B), Riddle names in the shelf blurb. Also the 4p rate is from 30 games (about +/-9 points).
+- Evidence: `node rules-test.js` gives rules-test OK (91 checks: 75 Stage A/B + C1-C9, C-invariants, C-random and C-ai sweeps); `build.py` builds; `node --check x.js` is clean.
+- Not done on purpose: no --approve-visual, no deploy, no edit of games/index.html.
