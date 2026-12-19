@@ -10,9 +10,11 @@
     probe.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100%;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;z-index:-1';
     document.body.appendChild(probe); return probe;
   }
+  // gx-wide.js root zoom (big PCs only; 1 everywhere else): measure() and fit() answer in layout px, rects come in zoomed px
+  function zk() { return parseFloat(document.documentElement.style.zoom) || 1; }
   function measure() {
-    var p = mk(), w = innerWidth, h = innerHeight, s = '';
-    if (p) { w = p.offsetWidth || w; h = p.offsetHeight || h; var cs = getComputedStyle(p); s = cs.paddingTop + cs.paddingRight + cs.paddingBottom + cs.paddingLeft; }
+    var k = zk(), p = mk(), w = innerWidth / k, h = innerHeight / k, s = '';
+    if (p) { w = p.offsetWidth / k || w; h = p.offsetHeight || h; var cs = getComputedStyle(p); s = cs.paddingTop + cs.paddingRight + cs.paddingBottom + cs.paddingLeft; }
     return { w: w, h: h, safe: s, key: w + 'x' + h + '|' + s };
   }
   // Keep only the part of each safe-area inset the viewport really reaches (page may sit below the status bar): sets --sat/--sab on <html>.
@@ -41,7 +43,7 @@
   function px(sel, edge) { var out = null; (sel || []).forEach(function (s) { var a = document.querySelectorAll(s); for (var i = 0; i < a.length; i++) { var r = a[i].getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue; var v = r[edge]; out = out == null ? v : edge === 'bottom' ? Math.max(out, v) : Math.min(out, v); } }); return out; }
   function fit(o) {
     var b = typeof o.board === 'string' ? document.querySelector(o.board) : o.board; if (!b) return null;
-    var m = measure(), pad = o.pad == null ? 8 : o.pad, top = px(o.above || ['.gx-bar'], 'bottom') || 0, bot = px(o.below || [], 'top'); if (bot == null) bot = m.h;
+    var k = zk(), m = measure(), pad = o.pad == null ? 8 : o.pad, top = (px(o.above || ['.gx-bar'], 'bottom') || 0) / k, bot = px(o.below || [], 'top'); if (bot == null) bot = m.h; else bot /= k;
     var bw = m.w - 2 * pad, bh = Math.max(0, bot - top - 2 * pad), k = o.ratio || 1, w = Math.min(bw, bh * k);
     if (m.w < 600) w = Math.max(w, Math.min(bw, m.w * (o.minW == null ? .6 : o.minW)));
     var h = w / k; b.classList.add('gx-fit'); b.style.setProperty('--gx-fit-w', Math.floor(w) + 'px'); b.style.setProperty('--gx-fit-h', Math.floor(h) + 'px'); b.style.setProperty('--gx-fit-top', Math.round(top + pad) + 'px');
