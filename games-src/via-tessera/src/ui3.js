@@ -159,6 +159,7 @@ function boot() {
   var rl = function () { if (G) fanHand(); if (UI.view && UI.view.w >= VTART.W - 1) homeView(); else if (UI.view) setView(UI.view); placeFinger(); };
   window.addEventListener('resize', function () { clearTimeout(UI._rz); UI._rz = setTimeout(rl, 120); });
   window.addEventListener('orientationchange', function () { setTimeout(rl, 250); });
+  try { buildMap(); setView({ x: 0, y: 0, w: VTART.W }); homeView(); } catch (e) { }   // the mosaic backs every menu, even before a game starts
   if (GXS.on) return;   // a ?scn= test builds its own state
   showTitle();
 }
