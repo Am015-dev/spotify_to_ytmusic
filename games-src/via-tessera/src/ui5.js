@@ -2,13 +2,13 @@
 // Owns: openTab, cardDetail, renderMktZone, the hover tip and long-press. Wraps drawer() and renderRace() (ui1/ui3) without changing them.
 var TABS = [['market', 'Market'], ['cards', 'Cards'], ['goals', 'Goals'], ['log', 'Log'], ['rules', 'Rules']];
 function marketTabHTML() {
-  var h = '<p class="lead">' + word(G.deck.length + G.disp.filter(function (x) { return x != null; }).length, 'card', 'cards') + ' left: the game ends when the market is empty. Price grows to the right.</p><div class="mrow tabrow">';
+  var h = '<p class="lead">' + word(G.deck.length + G.disp.filter(function (x) { return x != null; }).length, 'card', 'cards') + ' left. Empty market ends the game.</p><div class="mrow tabrow">';
   G.disp.forEach(function (id, s) {
     if (id == null) { h += '<div class="mc"><div class="pile">bought</div></div>'; return; }
     h += '<div class="mc">' + cardHTML(id, '', 'data-s="' + s + '"') + '<div class="price">' + priceHTML(s, false) + '</div></div>';
   });
   var buying = G.pend && G.pend.h === 'buy' && isHuman(VT.sideToAct(G));
-  return h + '</div>' + (buying ? '<button type="button" class="btn" id="tbuy">Buy a card now</button>' : '<p class="small">Play a Patron or Censor card to buy. Tap a card for its details.</p>');
+  return h + '</div>' + (buying ? '<button type="button" class="btn" id="tbuy">Buy a card now</button>' : '<p class="small">Patron or Censor cards buy these.</p>');
 }
 function pileHTML(ids, none) { return ids.length ? '<div class="mrow tabrow">' + ids.map(function (id) { return cardHTML(id, ''); }).join('') + '</div>' : '<p class="small">' + none + '</p>'; }
 function cardsTabHTML() {
@@ -50,7 +50,7 @@ function cardDetail(id) {
   var c = D.CARDS[id], gd = D.GODS.filter(function (x) { return x.id === c.god; })[0], cost = '';
   for (var g in c.cost) for (var i = 0; i < c.cost[g]; i++) cost += gIcon(g);
   var act = c.act === 'spec' ? 'Maker' : D.ACTS[c.act].n;
-  drawer(c.n, '<div class="cdet"><div class="big">' + cardHTML(id, '', 'tabindex="-1" disabled') + '</div><dl>' +
+  drawer(c.n, '<div class="cdet"><div class="big">' + cardHTML(id, '', 'tabindex="-1" disabled aria-hidden="true"').replace('<button', '<span').replace('</button>', '</span>') + '</div><dl>' +
     '<dt>Role</dt><dd>' + esc(act) + ': ' + esc(cardWhat(c)) + '</dd>' +
     '<dt>Scores for</dt><dd><span class="gi">' + icon(gd.icon) + '</span> <b>' + esc(gd.n) + '</b>: ' + esc(gd.rule) + '</dd>' +
     '<dt>Price</dt><dd>' + (cost || 'Starting card, not sold') + (c.deck ? ' <span class="small">(market slots add extra goods)</span>' : '') + '</dd></dl></div>');
