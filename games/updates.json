@@ -1,6 +1,15 @@
 [
  {
   "date": "2026-12-19",
+  "game": "crown",
+  "title": "Crown City Smash: readable text",
+  "items": [
+   "All small text now meets the readable size on phone and PC"
+  ],
+  "check": "Open the board on a phone"
+ },
+ {
+  "date": "2026-12-19",
   "game": "doorkick",
   "title": "Doorkick Dungeon: big hands",
   "items": [
