@@ -618,3 +618,23 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 @media (min-width:760px) and (min-height:521px){#vbanner:not([hidden]) + #mapw{padding-top:44px}}
 @media (min-width:1100px){#strip{scrollbar-width:thin;scrollbar-color:#7d6a58 transparent}}
 @media (min-width:1100px) and (max-height:800px){#tray #line{font-size:16px!important;padding:2px 6px}.pocket{min-height:56px}#central{height:60px;min-height:60px}}
+
+/* ===== fix2 D1+D2: portrait phones: rail in its own grid column (never over the valley); short phones get a compact card strip so the valley is >= 60% of the width ===== */
+@media (max-width:759px) and (orientation:portrait){
+  #board{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "strip strip" "ban ban" "rail map" "tray tray"}
+  #topbar{grid-area:top}
+  #strip{grid-area:strip}
+  #vbanner{grid-area:ban;justify-self:center}
+  #rail{position:static;grid-area:rail;align-self:center;padding:0 0 0 6px;gap:8px}
+  #mapw{grid-area:map;min-width:0}
+  #tray{grid-area:tray}
+}
+@media (max-width:759px) and (max-height:600px) and (orientation:portrait){
+  #topbar{min-height:96px}
+  .gx-bar{top:50px}
+  #strip .acard{min-height:0;width:150px;padding:4px 6px}
+  #strip .acard .pat,#strip .acard .track:not(.sp){display:none}
+  #strip .srow{min-height:0}
+  #strip .spg{margin-top:19px}
+  #tray #line{min-height:20px;padding:2px 6px}
+}

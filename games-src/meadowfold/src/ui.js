@@ -109,6 +109,7 @@ function render() {
 // phones: the three panel buttons sit in a column beside the valley (not in the top row); wide screens keep the right-hand rail
 function placeRail() {
   var r = $('#rail'), m = $('#mapw'); if (!r || !m) return;
+  if (window.matchMedia('(max-width:759px) and (orientation:portrait)').matches) { r.style.top = r.style.left = ''; return; }   // portrait phones: the rail is a grid column
   var ph = window.matchMedia('(max-width:759px), (orientation:landscape) and (max-height:520px)').matches;
   if (!ph) { r.style.top = r.style.left = ''; return; }
   r.style.left = (m.offsetLeft + 6) + 'px'; r.style.top = (m.offsetTop + 8) + 'px';
