@@ -487,7 +487,24 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
   .wh-fcard .wh-rtitle { font-size: 24px !important; line-height: 1.1 !important; margin: 2px 0 !important; }
   .wh-fcard > .wh-primary, .wh-fcard > .wh-sec { min-height: 44px !important; padding-top: 6px !important; padding-bottom: 6px !important; margin-top: 2px !important; }
   .wh-fcard p { margin: 2px 0 !important; font-size: 14px !important; line-height: 1.25 !important; }
+  /* review r6: at 375x553 "Title" sat below the fold (the buttons live inside .wh-result): side by side, tighter rows */
+  .wh-fcard .wh-result > .wh-primary, .wh-fcard .wh-result > .wh-sec { width: 100% !important; min-height: 46px !important; margin-top: 8px !important; }
+  .wh-fcard .wh-rdet summary { min-height: 40px; justify-content: center; }
+  .wh-fcard .wh-rdet { margin: 4px 0 0; }
 }
+/* review r6 Quick game sheet: on a phone it hugs its content (220 px of empty cream sat under Start); on a phone on its side the rows
+   tighten so Start is on screen without scrolling */
+@media (max-width: 899px) and (min-height: 501px) { .gx-drawer.wh-drawer:has(.wh-quick) { top: auto !important; height: auto !important; max-height: calc(100dvh - 40px) !important; } }
+@media (max-height: 500px) {
+  .gx-drawer.wh-drawer:has(.wh-quick) .gx-drawer-head { padding-top: 4px !important; padding-bottom: 4px !important; }
+  .gx-drawer .wh-quick { gap: 6px !important; }
+  .gx-drawer .wh-quick .wh-seg button { min-height: 40px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+  .gx-drawer .wh-quick > p.wh-solo:not([hidden]) { font-size: 14px; margin: 0; }
+  .gx-drawer .wh-quick > p.wh-solo:nth-of-type(1) { display: none; }
+  .gx-drawer .wh-quick > .wh-primary { min-height: 44px !important; margin-top: 0 !important; }
+}
+#wht.wht-ph .wht-tile.wht-sel { transform: none !important; }   /* review r6: a picked pen chip lifted over the instruction line at 390; the glow ring marks it */
+@media (max-height: 620px) { .wh-fcard .wh-rhl { display: none !important; } .wh-fcard h2 { font-size: 22px !important; } }
 #wht.wht-ph.wht-evon .wht-dock > .wht-acts, #wht.wht-ph.wht-evon .wht-dock > .wht-purse, #wht.wht-ph.wht-evon .wht-dock > .wht-hpile, #wht.wht-ph.wht-evon .wht-dock > .wht-hand { display: none !important; }
 #wht .wht-tok.wht-xtok small { font-size: 12px; font-weight: 600; }
 .wh-abody image, .wh-bpic image { filter: brightness(1.18) saturate(1.12) contrast(1.04); }
