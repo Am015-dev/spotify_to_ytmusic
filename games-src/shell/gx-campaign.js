@@ -171,7 +171,7 @@
     map.appendChild(path); s.appendChild(map);
     // nodes zigzag down a winding road; each act gets a banner and its own tint
     // banners get their own row: measured height + room for crowns/stars, and the road breaks under them
-    var X = [50, 78, 50, 22], rows = [], y = 0, ROW = 74, nextOpen = null;
+    var LY = O.layout || {}, X = LY.xs || [50, 78, 50, 22], rows = [], y = 0, ROW = LY.row || 74, BAN = LY.ban || 46, nextOpen = null;   // O.layout {row, ban, xs, gap}: a game may space the map out; gap: the road breaks under each act banner
     list.forEach(function (c, i) {
       if (!i || c.act !== list[i - 1].act) {
         var a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0] || { title: 'Act ' + c.act };
@@ -180,10 +180,10 @@
         if (a.blurb) b.appendChild(el('small', null, a.blurb));
         path.appendChild(b);
         var bh = Math.max(40, b.offsetHeight || 46), top = i ? y + 6 : y;
-        b.style.top = top + 'px'; y = top + bh + 22;
+        b.style.top = top + 'px'; y = top + Math.max(bh + 22, BAN);
         rows.push({ banner: a, y: top, newAct: true });
       }
-      rows.push({ c: c, y: y, x: X[i % 4] }); y += ROW;
+      rows.push({ c: c, y: y, x: X[i % X.length] }); y += ROW;
       if (!nextOpen && isOpen(c) && !(P.ch[c.id] && P.ch[c.id].beaten)) nextOpen = c;
     });
     var H = y + 20; path.style.height = H + 'px';
