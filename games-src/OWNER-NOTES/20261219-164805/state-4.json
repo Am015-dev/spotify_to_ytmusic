@@ -1,0 +1,338 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/crown-city-smash/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-19T16:46:06.068Z",
+ "viewport": {
+  "w": 2048,
+  "h": 1146,
+  "dpr": 1.25,
+  "orient": "landscape"
+ },
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "game": {
+  "summary": {
+   "phase": "roll",
+   "step": 1,
+   "active": 0,
+   "human": true,
+   "over": false,
+   "rolls": 2,
+   "dice": [
+    "3",
+    "2",
+    "C",
+    "H",
+    "H",
+    "1"
+   ],
+   "market": [
+    "thick",
+    "healray",
+    "militia"
+   ],
+   "players": [
+    {
+     "seat": 0,
+     "monster": 0,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "alive": true,
+     "human": true
+    },
+    {
+     "seat": 1,
+     "monster": 3,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "alive": true,
+     "human": false
+    }
+   ],
+   "lastLog": [
+    "Voltusk rolls 6 dice.",
+    "Story: Out of the Portal. Shroomhulk is the rival.",
+    "A new rampage begins with 2 monsters: Voltusk, Magmaw."
+   ]
+  },
+  "G": {
+   "gid": 0.5430065831083384,
+   "ex": {
+    "evo": false
+   },
+   "mode": "solo",
+   "n": 2,
+   "xp": "base",
+   "evoOn": false,
+   "pl": [
+    {
+     "i": 0,
+     "m": 0,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "mb": 0,
+     "cards": [],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      33,
+      38,
+      37,
+      35,
+      36,
+      31,
+      34,
+      32
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": true,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 0,
+      "stars": 0,
+      "cards": 0,
+      "city": 0,
+      "kos": 0
+     }
+    },
+    {
+     "i": 1,
+     "m": 3,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "mb": 0,
+     "cards": [],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      41,
+      45,
+      47,
+      44,
+      43,
+      46,
+      42,
+      48
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": false,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 0,
+      "stars": 0,
+      "cards": 0,
+      "city": 0,
+      "kos": 0
+     }
+    }
+   ],
+   "city": -1,
+   "bay": -1,
+   "bayOn": false,
+   "deck": [
+    "skydive",
+    "underdog",
+    "pack",
+    "sirens",
+    "mend",
+    "barbed",
+    "vjets",
+    "tower",
+    "omni",
+    "cell",
+    "mimic",
+    "sirens#2",
+    "needle",
+    "cyclone",
+    "meta",
+    "quills",
+    "pspit",
+    "growth",
+    "lab",
+    "skull#2",
+    "carpet",
+    "street",
+    "reactor",
+    "twist",
+    "regrow",
+    "cosmic",
+    "rubber",
+    "carrion",
+    "surge",
+    "news",
+    "refinery",
+    "plated",
+    "skull",
+    "alpha",
+    "battery",
+    "kiosk",
+    "opp",
+    "hiccup",
+    "train",
+    "grazer",
+    "tunnel",
+    "jetsq",
+    "acid",
+    "rush",
+    "kidfan",
+    "gourmand",
+    "spree",
+    "smoke",
+    "tanks",
+    "probe",
+    "sun",
+    "patch",
+    "nova",
+    "lurker",
+    "shrink",
+    "egg",
+    "flame",
+    "scorch",
+    "mind",
+    "chameleon",
+    "brain",
+    "wings",
+    "para"
+   ],
+   "disc": [],
+   "market": [
+    "thick",
+    "healray",
+    "militia"
+   ],
+   "dice": [
+    {
+     "f": "3",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "C",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "H",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "H",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "1",
+     "k": false,
+     "x": false
+    }
+   ],
+   "rolls": 2,
+   "phase": "roll",
+   "active": 0,
+   "home": 0,
+   "turn": 1,
+   "tid": 1,
+   "log": [
+    {
+     "s": 0,
+     "t": "Voltusk rolls 6 dice.",
+     "n": 3
+    },
+    {
+     "s": -1,
+     "t": "Story: Out of the Portal. Shroomhulk is the rival.",
+     "n": 2
+    },
+    {
+     "s": -1,
+     "t": "A new rampage begins with 2 monsters: Voltusk, Magmaw.",
+     "n": 1
+    }
+   ],
+   "winner": null,
+   "winText": "",
+   "tf": {
+    "dealt": 0,
+    "lost": {},
+    "wound": {},
+    "safe": {},
+    "left": [],
+    "hunt": null,
+    "sneaky": [],
+    "cheer": 0,
+    "nofate": false,
+    "frenzyTurn": null,
+    "extra": false,
+    "startIn": [
+     -1,
+     -1
+    ],
+    "uses": {}
+   },
+   "less": 0,
+   "rollId": 1,
+   "step": 1,
+   "cold": -1,
+   "bliz": -1,
+   "frz": null,
+   "tgt": {},
+   "xq": [],
+   "xturn": null,
+   "bug": null,
+   "revealed": [],
+   "scarab": -1,
+   "curse": null,
+   "curseDeck": [],
+   "curseDisc": [],
+   "lseq": 3,
+   "bossSeat": 1,
+   "camp": "c1",
+   "twist": null,
+   "tower": [
+    -1,
+    -1,
+    -1
+   ],
+   "wtiles": {
+    "3": [
+     "w_dev",
+     "w_eter",
+     "w_skul",
+     "w_tire"
+    ],
+    "6": [
+     "w_cyb",
+     "w_lair",
+     "w_regen",
+     "w_panic"
+    ],
+    "10": [
+     "w_anti",
+     "w_sky"
+    ]
+   },
+   "ncards": 66,
+   "aiMarked": false
+  }
+ }
+}
