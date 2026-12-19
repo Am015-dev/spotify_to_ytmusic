@@ -50,3 +50,16 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 /* big screens: popups grow with the screen instead of staying a phone-width column */
 @media (min-width:1280px) and (orientation:landscape){.gx-drawer{width:min(640px,36vw)}.gx-drawer.wide{width:min(1180px,calc(100vw - 16px))}}
 @media (prefers-reduced-motion:reduce){.gx-drawer,.gx-scrim{transition:none}}
+/* ===== opt-in layout features (LAYOUT-API.md). Nothing here applies until a game adds the class. ===== */
+/* status-pill row: pills wrap onto new lines, never overlap or cut their text; the row is in the flow so it reserves its own height */
+.gx-pills.gx-pills.gx-pills{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:4px;min-width:0;max-width:100%;overflow:visible}
+.gx-pills.gx-pills.gx-pills>*{flex:0 1 auto;width:auto;max-width:100%;min-width:0;height:auto;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.gx-pills.gx-pills.gx-pills>* *{white-space:normal;text-overflow:clip;overflow:visible}
+/* result / end sheet: always inside the visible screen, scrolls inside, its .gx-endsheet-btns row stays on screen */
+.gx-endsheet.gx-endsheet{box-sizing:border-box;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 16px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gx-endsheet.gx-endsheet .gx-endsheet-btns{position:sticky;bottom:0;z-index:2}
+/* board fit (GXV.fit): the board takes the size GXV.fit computed for the free band between the HUD and the hand */
+.gx-fit.gx-fit{width:var(--gx-fit-w,auto);height:var(--gx-fit-h,auto);flex:none;margin-left:auto;margin-right:auto}
+/* docked lesson card (GXST.init({dock})): the game area moves out of its way */
+html.gxst-dock-top .gx-main{margin-top:var(--gxst-dock-h,0px)}
+html.gxst-dock-bottom .gx-main{margin-bottom:var(--gxst-dock-h,0px)}

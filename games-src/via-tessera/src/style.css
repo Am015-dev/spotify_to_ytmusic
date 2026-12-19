@@ -349,6 +349,18 @@ body:not(.ingame) .hud-r, body:not(.ingame) .zoom, body:not(.ingame) .strips, bo
   .panel > p, .btn, .cnt span, .mktb b, #mktn, #hand .cd .nm, .cd .nm, .pile, .lead, .note, .cd .nm, .g.any, .deckn, .sc-table th, .sc-table td, .sc-table .gi, .small, .gxst-q, .strip .cnt, .strip .rc, .ref .nm, .trow .nm small { font-size: 16px !important; }
   .gxst-st { font-size: 16px !important; }
 }
+/* end screen: score columns line up (points, then a fixed-width "(cards×each)"); short phones fit it all without scrolling */
+.sc-table td .small { display: inline-block; min-width: 4.4em; text-align: right; }
+.sc-table td .small.pad { visibility: hidden; }
+@media (max-width: 899px) and (max-height: 640px) {
+  #result .panel { padding: 10px 12px; }
+  #result .panel h2 { margin: 0 0 2px; font-size: 18px; }
+  #result .sc-table { margin: 0; } #result .sc-table th, #result .sc-table td { padding: 3px 4px; }
+  #result .panel > p { margin: 4px 0; padding-top: 0; padding-bottom: 0; }
+  #result .panel .btn { margin-top: 6px; min-height: 44px; }
+  #result .panel .btn.alt { width: calc(50% - 4px); display: inline-block; }
+  #result .panel .btn.alt + .btn.alt { margin-left: 8px; }
+}
 /* stars on the cream lesson list: dark gold so they read */
 .gxst-st { color: #8a5a00 !important; }
 @media (min-width: 900px) {
