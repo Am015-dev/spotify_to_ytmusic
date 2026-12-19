@@ -549,6 +549,7 @@ html body.ec-stagemap #dockact{flex-wrap:wrap!important;gap:6px 12px}
 /* G3: short phones (375x667): figures shrink so the enemy intent badge always sits below the potion / relic bar */
 @media (max-height:760px){html body.ec-stage #stage .en .art,html body.ec-stage #stage .w485fig .art{max-width:max(110px,calc(100dvh - 500px))!important;margin-left:auto!important;margin-right:auto!important}}
 html body.ec-stage #stage .en .art,html body.ec-stage #stage .w485fig .art{max-width:192px!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:480px){html body.ec-stage #stage .enemies:not(.w24many):not(.w24six):has(.en+.en) .en>.art{width:112%!important;margin-left:0!important;margin-right:0!important}}   /* phone, 2-3 foes: portrait stays centred in its slot and inside the screen (was 136% left-anchored: right foe ran 32px off-screen) */
 html body .gx-dock,html body .gx-dock-head,html body .gx-dock-body{background-color:#14100e;background-image:none}html body #dockt,html body #dockmsg{color:#f5e9d8;opacity:1}html body .gx-set .gx-row-l{background:#f4ecd8;color:#1a1208;opacity:1}
 /* card names wrap only between words (no "Sweepin g"), shrinking instead */
 html body .card .ct{overflow-wrap:normal!important;word-break:normal!important;hyphens:manual}

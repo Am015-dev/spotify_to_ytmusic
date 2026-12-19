@@ -244,6 +244,7 @@ function coverW() { var bb = boardBox(); return Math.min(VTART.W, VTART.H * bb.w
 function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
 function fitMap() {
   var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
+  if (bb.w < 600 && bb.h > bb.w) { var fb = freeBox(), d = (bb.h - fb.top - fb.bot) / bb.w; if (d > 0.05) w = Math.max(260, Math.min(w, VTART.H / d)); }   // phone upright: fill the free height, drag sideways for the rest
   animView({ x: cap.x - w / 2, y: cap.y - w * bb.h / bb.w / 2, w: w });
 }
 function homeView() {

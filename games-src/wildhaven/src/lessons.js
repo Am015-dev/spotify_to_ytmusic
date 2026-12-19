@@ -37,7 +37,7 @@ var WHL = (function () {
       done: function (G) { return G.pl[0].zoo.length > startZoo; },
       steps: [
         { t: '[data-act="build"]', say: 'Tap Build: slot 3 means strength 3.', ok: function (G) { return ui().act === 'build' || top(G).k === 'build' || G.pl[0].bld.length > startBld; }, learn: 'Slot number = strength. A used card goes back to slot 1.' },
-        { t: '[data-bld="enc2"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'You have 14 money and the wombat costs 9. Size 2 costs 4, size 3 costs 6: which fence still leaves enough?'; },
+        { t: '[data-bld="enc2"]', alt: function () { return [$('[data-bld="enc1"]'), $('[data-bld="enc3"]')]; }, say: function () { return ui().bld === 'enc1' ? 'Size 1 is too small: the wombat needs size 2.' : 'The wombat needs 2 spaces and 9 money. Pick a pen.'; },
           ok: function (G) { return /^enc[2-9]/.test(ui().bld || '') || G.pl[0].bld.length > startBld; }, learn: 'Animals need a fence at least their size.' },
         { t: function () { return legalHex(); }, say: 'Tap a glowing hex beside your zoo.', ok: function (G) { return !!ui().mv || G.pl[0].bld.length > startBld; }, learn: 'New buildings touch your zoo.' },
         { t: '#wh-go', auto: true, say: 'The fence is going up now.', ok: function (G) { return G.pl[0].bld.length > startBld; }, learn: 'Your fence stands. Your turn ends and the rival plays.' },
@@ -341,5 +341,5 @@ var WHL = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   function quit() { clearTimeout(doneT); doneT = 0; cur = null; ended = true; WHP.onEnd = null; WHP.hold = null; hide(); banner(); }
-  return { quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
+  return { say: function () { var t = cur && target(); return t && t.say || ''; }, quit: quit, start: start, play: play, onDone: null, locked: locked, list: list, listWin: listWin, lessons: L, cur: function () { return cur; }, step: function () { return si; }, finish: finish, best: best, turns: function () { return turns; }, cheers: function () { return cheers; }, finales: function () { return finales; } };
 })();
