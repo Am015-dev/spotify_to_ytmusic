@@ -1,0 +1,6 @@
+# Kaiten Kitchen playthrough, final
+- Played by touch (Chromium phone 390x763 / 375x667 / 390x844): Quick game, Story stage 1, coached first game (27 rules), real game: all PASS, 0 page errors. rules-test 90/90. phone-check: 6/6 ok. WebKit is not installed in this container, so no WebKit run.
+- Fixed and pushed: start-screen step numerals now 16px on PC (rule 1); kk-story-c11..c15 check compared CSS-uppercased text with mixed-case titles (test bug); kk-art test bubble no longer covers the buttons it points at.
+- Scenarios: 14 x 3 sizes now 6 fails (were 24): all remaining are `menu` x3 (help card "Seaweed Roll" label clipped/overlapping at 13px in the SVG card, plus Nunito not a shelf face; font likely this sandbox only), `kk-board`/`kk-zoom` PC (drawers gain a 3px border when the skin loads, height 153>158), `kk-art` PC (help button under the settings drawer).
+- Not fixed (needs shell/skin or art knowledge, not small): the four items above. `tutorial-end.js` is stale (tests the removed 26-step tutorial); `tut-walk.js` is the live one.
+- Evidence: play-ui.js, tut-walk.js, rules-test.js, scripts/phone-check.js kaiten-kitchen-next, scn run via scripts/scn-run.js over all 14 scenarios.
