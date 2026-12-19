@@ -170,11 +170,18 @@
     var map = el('div', 'gxc-map'), path = el('div', 'gxc-path');
     map.appendChild(path); s.appendChild(map);
     // nodes zigzag down a winding road; each act gets a banner and its own tint
-    var X = [50, 78, 50, 22], rows = [], y = 0, ROW = 74, BAN = 46, nextOpen = null;
+    // banners get their own row: measured height + room for crowns/stars, and the road breaks under them
+    var X = [50, 78, 50, 22], rows = [], y = 0, ROW = 74, nextOpen = null;
     list.forEach(function (c, i) {
       if (!i || c.act !== list[i - 1].act) {
         var a = (D.acts || []).filter(function (x) { return x.act === c.act; })[0] || { title: 'Act ' + c.act };
-        rows.push({ banner: a, y: y }); y += BAN;
+        var b = el('div', 'gxc-act');
+        b.appendChild(el('b', null, 'Act ' + (a.act || '') + ' · ' + (a.title || '')));
+        if (a.blurb) b.appendChild(el('small', null, a.blurb));
+        path.appendChild(b);
+        var bh = Math.max(40, b.offsetHeight || 46), top = i ? y + 6 : y;
+        b.style.top = top + 'px'; y = top + bh + 22;
+        rows.push({ banner: a, y: top, newAct: true });
       }
       rows.push({ c: c, y: y, x: X[i % 4] }); y += ROW;
       if (!nextOpen && isOpen(c) && !(P.ch[c.id] && P.ch[c.id].beaten)) nextOpen = c;
@@ -188,17 +195,12 @@
     var d = '';
     pts.forEach(function (p, i) {
       var cy = p.y + 30;
-      if (!i) d = 'M' + p.x + ' ' + cy; else { var q = pts[i - 1], qy = q.y + 30, my = (qy + cy) / 2; d += ' C' + q.x + ' ' + my + ' ' + p.x + ' ' + my + ' ' + p.x + ' ' + cy; }
+      if (!i || p.c.act !== pts[i - 1].c.act) d += (i ? ' ' : '') + 'M' + p.x + ' ' + cy; else { var q = pts[i - 1], qy = q.y + 30, my = (qy + cy) / 2; d += ' C' + q.x + ' ' + my + ' ' + p.x + ' ' + my + ' ' + p.x + ' ' + cy; }
     });
     ['gxc-road-edge', 'gxc-road-fill', 'gxc-road-dash'].forEach(function (k) { var pa = doc.createElementNS(svgNS, 'path'); pa.setAttribute('d', d); pa.setAttribute('class', k); pa.setAttribute('vector-effect', 'non-scaling-stroke'); svg.appendChild(pa); });
     path.appendChild(svg);
     rows.forEach(function (r) {
-      if (r.banner) {
-        var b = el('div', 'gxc-act'); b.style.top = r.y + 'px';
-        b.appendChild(el('b', null, 'Act ' + (r.banner.act || '') + ' · ' + (r.banner.title || '')));
-        if (r.banner.blurb) b.appendChild(el('small', null, r.banner.blurb));
-        path.appendChild(b); return;
-      }
+      if (r.banner) return;
       var c = r.c, st = P.ch[c.id] || {}, open = isOpen(c), beaten = !!st.beaten;
       var n = btn('gxc-node a' + c.act + (c.boss ? ' boss' : '') + (beaten ? ' won' : open ? ' open' : ' locked') + (c === nextOpen ? ' next' : ''), null, function () { sheet(c); });
       n.style.top = r.y + 'px'; n.style.left = r.x + '%';
@@ -216,9 +218,18 @@
     if (nextOpen) setTimeout(function () { var t = rows.filter(function (r) { return r.c === nextOpen; })[0]; if (t) map.scrollTop = Math.max(0, t.y - map.clientHeight / 2 + 40); }, 0);
   };
 
+  // centred dialog over a dimmed map; a tap on the dim closes it
+  function modal(sh) {
+    var o = overlay(), old = o.querySelector('.gxc-scrim'); if (old) old.parentNode.removeChild(old);
+    var sc = el('div', 'gxc-scrim');
+    var close = function () { if (sc.parentNode) sc.parentNode.removeChild(sc); };
+    sc.addEventListener('click', function (e) { if (e.target === sc) close(); });
+    sc.appendChild(sh); o.appendChild(sc);
+    return close;
+  }
   function rewards() {
-    var o = overlay(), sh = el('div', 'gxc-sheet'), u = GXC.unlocked();
-    var close = function () { if (sh.parentNode) sh.parentNode.removeChild(sh); };
+    var sh = el('div', 'gxc-sheet'), u = GXC.unlocked();
+    var close = modal(sh);
     sh.appendChild(el('h3', null, 'Rewards'));
     if (!u.length) sh.appendChild(el('p', 'gxc-dim', 'Beat chapters to unlock portraits, card backs, titles and new acts.'));
     var ul = el('ul', 'gxc-rw');
@@ -230,10 +241,10 @@
 
   // the chapter's detail sheet: goal, opponent, stars, Play (and the easier offer after 2 losses)
   function sheet(c) {
-    var o = overlay(), old = o.querySelector('.gxc-sheet'); if (old) old.parentNode.removeChild(old);
     if (!isOpen(c)) { var i = chapters().indexOf(c); toast('Beat chapter ' + i + ' first.'); return; }
     var st = rec(c.id), sh = el('div', 'gxc-sheet a' + c.act);
-    var close = function () { if (sh.parentNode) sh.parentNode.removeChild(sh); };
+    sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-label', c.title);
+    var close = modal(sh);
     var top = el('div', 'gxc-sh-top');
     top.appendChild(portrait(c.opponent.cast || 'opponent', 64, c));
     var t = el('div', 'gxc-sh-t');
@@ -252,7 +263,7 @@
     var go = btn('gxc-btn go', st.beaten ? 'Play again' : 'Play', function () { GXC.play(c.id); }); row.appendChild(go);
     sh.appendChild(row);
     if (st.losses >= 2 && !st.beaten) sh.appendChild(el('p', 'gxc-dim gxc-small', 'Easier: ' + easierText(c) + ' (up to 2 stars).'));
-    o.appendChild(sh); go.focus();
+    go.focus();
   }
 
   // ------------------------------------------------------------------ story scene (2-4 lines, always skippable)
