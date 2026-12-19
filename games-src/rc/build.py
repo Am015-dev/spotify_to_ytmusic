@@ -16,7 +16,7 @@ for f in ['gx-scenario.js','scn.js','shell.js','gx-viewport.js','gx-skin.js','gx
     tag=f'<script src="{f}"></script>';assert tag in b,f
     src=(lambda t:'!'+t[t.index('),')+2:])(open(T).read()) if f=='three.min.js' else ('window.CAMPAIGN='+open('campaign.json').read().strip()+';') if f=='campaign-data.js' else audio_js() if f=='audio-data.js' else art_have()+open('extras.js').read() if f=='extras.js' else open(SRC.get(f,f)).read()
     b=b.replace(tag,'<script>\n'+src+'\n</script>')
-h=h.replace('</head>','<style>\n'+open('../shell/gx-skin.css').read()+open('skin.css').read()+open('../shell/gx-campaign.css').read()+open('../shell/gx-help.css').read()+open('../shell/gx-tutor.css').read()+'\n</style>\n</head>',1)  # the shared story-campaign screens
+h=h.replace('</head>','<style>\n'+open('../shell/gx-skin.css').read()+open('skin.css').read()+open('../shell/gx-campaign.css').read()+open('../shell/gx-help.css').read()+open('../shell/gx-tutor.css').read()+open('mat.css').read()+'\n</style>\n</head>',1)  # the shared story-campaign screens
 b=b.replace('</body>','<script>\n'+open('dev.js').read()+'\n</script>\n<script>\n'+open('../shell/gx-devreport.js').read()+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+b
 out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())

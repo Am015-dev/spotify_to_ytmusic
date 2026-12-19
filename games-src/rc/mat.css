@@ -1,0 +1,79 @@
+/* ===== the table mat (mat.js): action board, supply, tracks, threat cards, castaway mats ===== */
+.tmat{--ink:#2a2014;--wood1:#a7774a;--wood2:#7d5430;--card:#fbf4e2;--edge:#b99f67;display:flex;flex-direction:column;gap:10px;color:var(--ink);font-size:14px;line-height:1.25;margin-top:4px}
+.tmat small{font-size:13px}
+.tmat b{font-weight:700}
+/* round track: a row of printed squares with the day marker and weather clouds */
+.mtrack{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:6px;border-radius:8px;background:linear-gradient(#e9d7ab,#dcc38c);box-shadow:inset 0 1px 0 #fff8,inset 0 -2px 0 #0002}
+.mtrack .rt{position:relative;display:grid;place-items:center;height:30px;border-radius:4px;background:#f6ecd2;border:1px solid #c4a66b;font-size:13px}
+.mtrack .rt.past{background:#d9c69a;color:#6b5634}
+.mtrack .rt.now{background:#fff;border-color:#7a4b1d;box-shadow:0 0 0 2px #e0a030}
+.mtrack .wx{position:absolute;right:1px;top:1px;width:9px;height:6px;border-radius:5px;background:#5d7fa3}
+.mtrack .wx.snow{background:#9fc4e6}
+.mtrack .mk-r{position:absolute;inset:auto auto -6px 50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,#000 0),#2f5d8a;background:radial-gradient(circle at 35% 30%,#7fb0e0,#24507d);box-shadow:0 2px 2px #0005}
+/* goal: fire + signal pile gauge */
+.mgoal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--edge);box-shadow:0 2px 4px #0002}
+.mgoal .gf{font-weight:700;color:#8a2f1a}.mgoal .gf.ok{color:#2c6b2c}
+.mgoal .gp{flex:1 1 60px;height:12px;border-radius:6px;background:#e4d3ad;overflow:hidden;box-shadow:inset 0 1px 2px #0003}
+.mgoal .gp i{display:block;height:100%;background:linear-gradient(90deg,#8b5a2b,#c07a3a)}
+.mgoal small{flex-basis:100%;color:#4d3c22}
+/* supply: physical token stacks + camp levels */
+.msup{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-radius:10px;background:linear-gradient(#c99a62,#a7774a);box-shadow:inset 0 2px 0 #ffffff40,inset 0 -3px 0 #0003,0 2px 4px #0003}
+.msup .toks{display:flex;gap:6px;justify-content:space-between}
+.tok{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px;color:#fff;text-shadow:0 1px 2px #000a;background:#3b2a17d9;border-radius:8px;padding:2px 4px}
+.tok .pile{position:relative;width:40px;height:34px}
+.tok .pile i{position:absolute;left:4px;bottom:calc(var(--i)*4px);width:32px;height:12px;border-radius:50%;box-shadow:0 2px 0 #0006,inset 0 2px 0 #ffffff55}
+.tok.food .pile i{background:#c4452f}.tok.pfood .pile i{background:#d98d3a}.tok.fur .pile i{background:#8c6a4f}
+.tok.wood .pile i{border-radius:5px;height:9px;background:repeating-linear-gradient(90deg,#9c6a35 0 6px,#865a2b 6px 8px)}
+.tok.zero .pile{opacity:.25}
+.tok b{font-size:17px}.tok small{font-size:13px;color:#fff6e0}
+.campl{display:flex;gap:6px;justify-content:space-between}
+.cl{display:flex;flex-direction:column;align-items:center;color:#fff6e0;text-shadow:0 1px 2px #000a;background:#3b2a17d9;border-radius:6px;padding:2px 5px}
+.cl .pips{display:flex;gap:2px;margin-top:2px}.cl .pips i{width:9px;height:12px;border-radius:2px;background:#0003;box-shadow:inset 0 1px 1px #0004}.cl .pips i.on{background:#ffe1a0;box-shadow:0 1px 1px #0005}
+/* threat slots: two event cards, the left one strikes next */
+.mthr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcard{min-height:54px;padding:8px;border-radius:8px;background:linear-gradient(#fbf0dc,#efe0bd);border:1px solid #a27c4a;box-shadow:0 3px 5px #0003;cursor:pointer}
+.tcard.hot{border-color:#9a2d1d;box-shadow:0 0 0 2px #c4452f66,0 3px 5px #0003}
+.tcard.empty{background:none;border:1px dashed #a88d5c;box-shadow:none;cursor:default}
+.tcard b{display:block}.tcard small{color:#5c3a1d}
+/* the action board: wooden spaces, one open */
+.mboard{padding:8px;border-radius:12px;background:linear-gradient(#8b5f36,#6a4524);box-shadow:inset 0 2px 0 #ffffff30,inset 0 -3px 0 #0004,0 3px 6px #0004}
+.msps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.msp{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:6px 4px;border-radius:8px;border:0;background:linear-gradient(#f3e2bb,#dcc28c);color:var(--ink);font:inherit;box-shadow:0 3px 0 #4b2f15,0 4px 6px #0004;cursor:pointer;transition:transform .12s}
+.msp b{font-size:14px}.msp .spw{display:flex;gap:2px;min-height:16px;align-items:center}.msp .spw small{color:#5c4526}
+.msp.on{transform:translateY(2px);background:linear-gradient(#fff6dc,#f0d9a5);box-shadow:0 1px 0 #4b2f15,0 0 0 3px #f2b84b}
+.msp.dim{background:linear-gradient(#e6d8b8,#d2bf95);box-shadow:0 1px 0 #4b2f15}.msp.dim .ai{opacity:.55}.msp.dim .spw small{color:#3f2d14}
+.msp.rec::after{content:'★';position:absolute;margin:-10px 0 0 46px;color:#c27a00;font-size:15px}
+.msp{position:relative}
+.mjobs{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.jc{position:relative;display:grid;grid-template-columns:1fr auto;gap:3px 8px;text-align:left;padding:9px 10px;border-radius:9px;border:1px solid #b99f67;background:var(--card);color:var(--ink);font:inherit;box-shadow:0 3px 0 #c9b382,0 5px 8px #0003;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.jc:hover:not(.no){transform:translateY(-2px);box-shadow:0 5px 0 #c9b382,0 8px 12px #0003}
+.jc .jart{grid-row:1/4;grid-column:2;width:46px;height:46px;object-fit:cover;border-radius:6px}
+.jc .jt{grid-column:1;font-size:15px}.jc .star{color:#c27a00;font-style:normal;margin-right:4px}
+.jc .jg{grid-column:1;font-weight:600;color:#2c5a1f}
+.jc .jx{grid-column:1/3;color:#4d3c22;font-size:13px}
+.jc .jr{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap}
+.mk{padding:2px 7px;border-radius:10px;font-size:13px;font-weight:600}
+.mk.roll{background:#f6d8c8;color:#7a2a12}.mk.sure{background:#d6ead0;color:#1f4d17}
+.jc .jon{position:absolute;right:8px;bottom:8px;display:flex;gap:2px}
+.jc.rec{border-color:#c27a00;box-shadow:0 3px 0 #d9a440,0 0 0 2px #f2b84b,0 5px 8px #0003}
+.jc.has{background:#fff7e3}
+.jc.no{opacity:.55;cursor:not-allowed}
+.mnone,.mlater{margin:2px 4px;color:#f6e7c4;font-size:13px}
+.mdisc{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pc);box-shadow:inset 0 -2px 0 #0004,0 1px 1px #0006;border:1px solid #0005}
+/* castaway mats */
+.mcast{display:flex;flex-direction:column;gap:8px}
+.cmat{display:flex;gap:9px;align-items:center;padding:7px 9px;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 28%,#f7ecd2),#f7ecd2 60%);border:1px solid #b99f67;box-shadow:0 2px 4px #0002}
+.cmat.dead{filter:grayscale(1);opacity:.6}
+.cmat img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--pc)}
+.cmat .cm{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.cmat .fp{color:#c27a00;font-style:normal}
+.cmat .life{display:flex;flex-wrap:wrap;gap:2px}
+.cmat .life i{width:11px;height:11px;border-radius:2px;background:#fff;border:1px solid #a9895a}
+.cmat .life i.arw{border-color:#c4452f;border-width:2px}
+.cmat .life i.skull{background:#3b2a1a}
+.cmat .life i.hurt{background:#c4452f}
+.cmat .det{display:flex;align-items:center;gap:2px}
+.cmat .det u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#c79a2c);box-shadow:0 1px 1px #0005}
+.cmat .det small{margin-left:4px;color:#4d3c22}
+@media (min-width:1024px){.tmat,.tmat small,.jc .jg,.mtrack .rt b,.mk,.jc .jx,.mtrack .rt,.msp b,.mnone,.mlater,.tok small,.mgoal small,.cmat .det small,.msp .spw small{font-size:16px}.jc .jt{font-size:17px}.mtrack .rt{height:34px}}
+@media (prefers-reduced-motion:reduce){.msp,.jc{transition:none}}

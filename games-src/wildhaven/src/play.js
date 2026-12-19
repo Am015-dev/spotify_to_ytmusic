@@ -753,10 +753,13 @@ var WHP = (function () {
     document.body.classList.add('wh-titleon'); try { WHSFX.ambient(false); } catch (e) { }
     T.appendChild(el('div', 'shade'));
     var gear = el('button', 'wh-gear'); gear.type = 'button'; gear.id = 'wh-gear'; gear.setAttribute('aria-label', 'Settings');
-    gear.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+    gear.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span>';   // owner 19 Dec: an unlabeled sun
     gear.onclick = function () { T.style.zIndex = '40'; var m = $('#menubtn'); if (m) m.click(); };
     T.appendChild(gear);
     var box = el('div', 'wh-tbox');
+    var hero = pick ? null : (tall ? ['bg-start', 'bg-scene'] : ['bg-scene', 'bg-start']).map(WHART.url).filter(Boolean)[0];   // no owner title art: the zoo picture as a framed hero (owner 19 Dec: plain hex wall, top 60% empty)
+    T.classList.toggle('wh-hashero', !!hero);
+    if (hero) { var hi = document.createElement('img'); hi.className = 'wh-thero'; hi.src = hero; hi.alt = ''; box.appendChild(hi); }
     box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
     box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
     var hasJ = !!(window.WHJ && WHJ.hasProgress && WHJ.hasProgress()), cont = hasSave() || hasJ;
@@ -878,7 +881,7 @@ var WHP = (function () {
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
     rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
-    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
+    plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '' }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };
 })();
