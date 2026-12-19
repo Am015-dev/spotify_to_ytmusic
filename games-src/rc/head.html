@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipwreck Isle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
 /* ===== Board-first shell (shared by every game on the shelf) =====
    The page never scrolls. The board fills what the bar and the dock leave; the dock is in flow (never over the board);
@@ -61,7 +61,7 @@ html.gx,html.gx body{height:100%;margin:0;overflow:hidden;overscroll-behavior:no
 /* A storm-lit diorama: the island floats in a dark sea; the planning table is a lantern-lit sheet of ship's paper beside it. One deliberate dark look. */
 :root{--sea:#0c1822;--deep:#08111a;--slate:#15273a;--slate2:#1c3349;--line:#2c4761;--ink:#e9e2cf;--muted:#9fb0bf;--paper:#f1e6c8;--paper2:#e4d4ab;--pink:#2a2014;
   --amber:#f2b35a;--amber2:#ffcf7a;--teal:#62b8b4;--red:#e0625c;--moss:#86b86b;--violet:#a57ce0;--warn:#f0a04b;
-  --title:"IM Fell English SC","IM Fell English",Georgia,"Times New Roman",serif;--serif:"IM Fell English",Georgia,serif;--sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+  --title:"Cinzel",Georgia,"Times New Roman",serif;--serif:"Alegreya Sans",Georgia,serif;--sans:"Alegreya Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 30% -10%,#1b3550 0,var(--sea) 55%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.4 var(--sans)}
@@ -554,7 +554,7 @@ html.ph #modal:not(.phcard){padding:calc(var(--sat,0px) + 6px) calc(var(--sar,0p
 html.ph #modal:not(.phcard) .mbox{max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 12px);padding:14px 12px}
 html.ph #modal .btn,html.ph #modal button.scen,html.ph #modal .cp,html.ph #modal .dpick,html.ph #modal .ctl2 button{min-height:44px}
 html.ph .gx-drawer{height:min(88dvh,calc(100dvh - var(--sat,0px) - 8px));max-height:none;padding-bottom:var(--sab,0px)}
-html.ph.ph-l .gx-drawer{left:auto;right:0;top:calc(var(--sat,0px));bottom:0;height:auto;width:min(560px,calc(100vw - var(--sal,0px) - 60px));transform:translateX(105%);border-radius:var(--gx-radius) 0 0 var(--gx-radius)}
+html.ph.ph-l .gx-drawer{left:auto;right:0;top:calc(var(--sat,0px) + 52px);bottom:0;height:auto;width:min(560px,calc(100vw - var(--sal,0px) - 60px));transform:translateX(105%);border-radius:var(--gx-radius) 0 0 var(--gx-radius)}
 html.ph.ph-l .gx-drawer.on{transform:none}
 html.ph .gx-drawer .gx-x{width:44px;height:44px}
 html.ph .gx-drawer .btn,html.ph .gx-drawer .ctabs button,html.ph .gx-drawer summary{min-height:44px}
@@ -600,7 +600,7 @@ html.ph.bf.ph-l #phview #phlabel{display:flex}
 html.bf #phview .bf-i{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-color:var(--line);background:var(--slate);color:var(--ink);flex:0 0 auto}
 html.bf #phview .bf-i svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
 html.bf #bfzoom:not([hidden]){display:flex;flex-direction:column;gap:6px;position:absolute;right:6px;bottom:6px;z-index:5}
-html.bf #bfzoom .gx-ibtn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(8,17,26,.72);color:var(--ink);backdrop-filter:blur(3px)}
+html.bf #bfzoom .gx-ibtn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,235,190,.7);background:rgba(8,17,26,.82);color:#fff4d8;backdrop-filter:blur(3px)}
 html.bf #bfzoom .gx-ibtn svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
 html.bf #bfzoom .gx-ibtn[aria-pressed="true"]{background:var(--amber);color:#2b1a05}
 html.bf .gx-board{position:relative}
@@ -706,6 +706,10 @@ html.ph .gx-bar .gxh-bulb,.gx-bar .gxh-bulb{min-width:40px}
 .mchips{display:flex;flex-wrap:wrap;gap:8px}
 .mchip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid #8a6a43;background:#fbf4e2;color:#2a1a0a;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left;touch-action:manipulation}
 .mchip.on{background:#d9a53a;border-color:#7a5413;font-weight:700}.mchip.prev{border-style:dashed}
+
+/* round3: light icons on dark glass; labelled Auto/Skip buttons */
+html.bf #bfzoom .gx-ibtn svg.ic,html.bf #bfzoom .gx-ibtn svg.ic *,html.bf #phview .bf-i svg.ic,html.bf #phview .bf-i svg.ic *{stroke:#fff4d8!important;color:#fff4d8}
+html.bf .gx-ibtn.bf-s{font:700 14px/1.1 var(--sans);width:64px;min-width:64px;flex-direction:column;gap:2px}html.bf .gx-ibtn.bf-s .bf-sl{font:700 13px/1 var(--sans)}
 </style>
 <style>/* UI bar: readable text at every size, panel opened over the start screen hides it */
 .rm-p span{font-size:13px;letter-spacing:0}
@@ -816,9 +820,10 @@ html.bf #bfres>span.bad{border-color:#ff9a88;background:#4a1d17}html.bf #bfres>s
 .gx-bar .gx-ibtn{border-radius:50%}
 html.bf .bfpc{max-width:none;min-width:0}html.ph.bf .bfpc .bfpn{max-width:100%;font-size:13px!important;letter-spacing:-.2px;overflow-wrap:break-word;word-break:normal;white-space:normal;overflow:visible;text-overflow:clip}
 .card .tag{font-size:13px}
-html.ph .gx-bar>[data-gx="cardsd"]{display:none}#moremenu .mcards{display:none}html.ph #moremenu .mcards{display:flex}
+html.ph .gx-bar>[data-gx="cardsd"],html.ph .gx-bar>[data-gx="logd"]{display:none}#moremenu .mcards,#moremenu .mlog{display:none}html.ph #moremenu .mcards,html.ph #moremenu .mlog{display:flex}
 @media (min-width:1024px){html.bf #bfres>span{height:42px;padding:0 14px 0 10px;gap:7px;font-size:16px}html.bf #bfres>span b{font-size:21px}html.bf #bfres>span small{font-size:16px}html.bf #bfres>span .rci{width:24px;height:24px;flex-basis:24px}}
 @media (min-width:1024px){html.bf #phview #phlabel .bfb,.mb>button.btn>span,.gxc-path .gxc-act small,.gxh-bd .gxh-tt,.gxh-bd .gxh-tx{font-size:16px!important}}
+@media (min-width:1024px){html.ph #labels .tl .pn,html.ph #labels .tl .pt,html.bf .bfa .bfw,html.bf .bfa em,html.bf body .bfpn,html.ph.bf .bfpc .bfpn,html.ph.bf .bfpc .bfpn i,html.bf .bfpw sub,html.bf .gx-ibtn.bf-s .bf-sl,html.bf #bfres small,html.bf #bfres span{font-size:16px!important}html.bf .bfpn{max-width:110px}html.bf #bf .pawnrow.bf-pw{flex-wrap:wrap;justify-content:center;gap:10px 8px}html.bf .bfpc{flex:0 0 88px;min-width:88px;max-width:88px}html.bf #bf{justify-content:flex-start;gap:14px;padding-top:16px}html.bf .bfpc .bfpw{width:64px;height:64px;min-width:64px}html.bf .bfpc{flex-basis:96px;min-width:96px;max-width:96px}html.bf #bfzoom .gx-ibtn{width:48px;min-width:48px;height:48px;min-height:48px}}
 </style>
 </head>
 
