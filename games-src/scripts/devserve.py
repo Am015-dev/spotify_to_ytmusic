@@ -97,7 +97,7 @@ class H(SimpleHTTPRequestHandler):
         return None
 
     def do_POST(self):
-        if urllib.parse.urlparse(self.path).path != '/__report':
+        if not urllib.parse.urlparse(self.path).path.endswith('/__report'):
             self.send_error(404); return
         n = int(self.headers.get('Content-Length') or 0)
         if n <= 0 or n > MAX:
