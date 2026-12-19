@@ -237,4 +237,38 @@
       { kind: 'text', sel: '#arttail .gxh-tx', re: /dice/i, name: 'bubble text readable' }
     ]
   });
+  /* Story journey: the 24-chapter map with Act 1 beaten (perk earned), a reward chapter's sheet, and a twist chapter in play */
+  var campReady = function () { return booted() && typeof GXC !== 'undefined' && !!window.CAMPAIGN; };
+  var campSave = function (n) { var ch = {}; window.CAMPAIGN.chapters.slice(0, n).forEach(function (c, i) { ch[c.id] = { beaten: true, stars: 1 + i % 3, best: null, tries: 1, losses: 0, easy: false }; }); var un = []; window.CAMPAIGN.chapters.slice(0, n).forEach(function (c) { (c.unlock || []).forEach(function (u) { un.push(u.type + ':' + (u.id || u.text)); }); }); try { localStorage.setItem('gns-campaign-crown', JSON.stringify({ v: 1, ch: ch, unlocked: un, last: null })); } catch (e) { } GXC.load(); };
+  GXS.add({
+    id: 'cc-camp-map', name: 'Story map: 24 chapters, 4 acts, rewards', ask: 'Is the journey map readable, with rewards on the chapters?', seed: 61, when: campReady, group: 'Story',
+    setup: function () { campSave(7); GXC.open(); },
+    checks: [
+      { kind: 'fn', name: '24 chapters on the map', fn: function () { var n = document.querySelectorAll('.gxc-node').length; return n >= 24 || n + ' nodes'; } },
+      { kind: 'fn', name: '4 act banners', fn: function () { var n = document.querySelectorAll('.gxc-act').length; return n === 4 || n + ' banners'; } },
+      { kind: 'fn', name: 'reward coins on chapters', fn: function () { var n = document.querySelectorAll('.cc-gift').length; return n >= 8 || n + ' coins'; } },
+      { kind: 'fn', name: 'Act 1 perk earned', fn: function () { return campRelics().indexOf('spark') >= 0 || 'no spark perk'; } },
+      { kind: 'visible', sel: '.gxc-node.next', name: 'next chapter' }
+    ]
+  });
+  GXS.add({
+    id: 'cc-camp-sheet', name: 'Story chapter sheet: twist, stars and reward', ask: 'Does the sheet show the rule, 3 stars and the reward?', seed: 62, when: campReady, group: 'Story',
+    setup: function () { campSave(10); GXC.open(); var n = document.querySelectorAll('.gxc-node')[10]; if (n) n.click(); },
+    checks: [
+      { kind: 'visible', sel: '.gxc-sheet .gxc-twist', name: 'special rule' },
+      { kind: 'fn', name: '3 stars listed', fn: function () { return document.querySelectorAll('.gxc-sheet .gxc-slist li').length === 3 || 'not 3 stars'; } },
+      { kind: 'visible', sel: '.gxc-sheet .cc-rw', name: 'reward block' },
+      { kind: 'text', sel: '.gxc-sheet .cc-perks', re: /Portal Spark/, name: 'perks listed' },
+      { kind: 'fn', name: 'sheet fits the screen', fn: function () { var r = document.querySelector('.gxc-sheet').getBoundingClientRect(); return (r.top >= 0 && r.bottom <= innerHeight + 1) || 'sheet ' + Math.round(r.top) + '..' + Math.round(r.bottom); } }
+    ]
+  });
+  GXS.add({
+    id: 'cc-camp-twist', name: 'Story twist chapter in play (Tremor Town)', ask: 'Is the tremor chapter running with its rule and perks?', seed: 63, ls: LS, when: campReady, group: 'Story',
+    setup: function () { campSave(10); var c = window.CAMPAIGN.chapters.filter(function (x) { return x.id === 'a2q'; })[0]; GXC.close(); campStart(GXC.resolve(c, false)); UI.intro = false; render(); },
+    checks: [
+      { kind: 'fn', name: 'tremor twist active', fn: function () { return (G && G.twist && G.twist.id === 'quake' && G.twist.every === 2) || 'twist ' + JSON.stringify(G && G.twist); } },
+      { kind: 'fn', name: 'perks applied (+2 energy, +1 star)', fn: function () { var me = G.pl.filter(function (p) { return p.human; })[0]; return (me.en >= 2 && me.vp >= 4) || 'en ' + me.en + ' vp ' + me.vp; } },
+      { kind: 'fn', name: 'rivals start with 8 hearts', fn: function () { return G.pl.filter(function (p) { return !p.human; }).every(function (p) { return p.hp === 8; }) || 'rival hp ' + G.pl.map(function (p) { return p.hp; }); } }
+    ]
+  });
 })();
