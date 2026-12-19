@@ -14,6 +14,8 @@ for f, p in SRC.items():
     assert tag in body, f
     src = 'window.CAMPAIGN = ' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':'), ensure_ascii=False) + ';' if p is None else rd(p)
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
+for _f in (os.path.join(S, 'dev.js'), os.path.join(os.path.join(SP, 'shell'), 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
+    body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
 out = h + body
 open(os.path.join(D, 'onyx-atelier.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

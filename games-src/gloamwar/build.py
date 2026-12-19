@@ -40,6 +40,8 @@ for f, p in SRC.items():
     js = rd(p)
     if f == 'campaign.js': js = 'window.CAMPAIGN=' + json.dumps(json.load(open(os.path.join(D, 'campaign.json'), encoding='utf-8')), separators=(',', ':')) + ';\n' + js
     body = body.replace(tag, '<script>\n' + js.replace('</script', '<\\/script') + '\n</script>')
+for _f in (os.path.join(S, 'dev.js'), os.path.join(SH, 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
+    body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
 out = h + body
 open(os.path.join(D, 'gloamwar.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
