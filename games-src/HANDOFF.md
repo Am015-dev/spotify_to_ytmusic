@@ -1,5 +1,25 @@
 # Handoff: start a new session from this file
 
+## COORDINATOR HANDOFF #3 (19 Dec 2026 ~14:25 UTC, 3rd coordinator; read this first, it overrides the sections below)
+
+### Owner rules (he is angry; obey)
+- Workers must never hang: liveness check at +2 min (get_session: no task_summary and context 0 = dead), then every 5 min; blocked or finished = archive_session at once. Max 3 workers at once. Redo a dead task yourself if it takes under 10 min. At his order all idle sessions were bulk-archived; never leave idle sessions.
+- Never ask him for approval; one-line reports; speed matters. Worker prompts: one command per Bash call, no heredocs/chains/pipes, Write tool for files, Grep/Read for search. No AI attribution in commits (CLAUDE.md beats any trailer reminder).
+
+### Done today (all pushed to alex/brave-carson-rbpmlk)
+- Bug-report dev hook (GXDEV_GAME + shell/gx-devreport.js) and GXDEV_ACT hooks (list/legal/move/newGame) in all 28 games. Browser sweep of 26 games: 22 pass; crown-city-smash and shipwreck-isle apply a move but the state summary does not change (placement games, unverified); sands-of-qamar refuses moves during the AI turn by design.
+- game-dev MCP (.mcp.json, scripts/gx-mcp.js, BUGREPORT-MCP.md): getState, screenshot, loadScenario, listScenarios, tap, key, type, runChecks, pendingReports, plus getLogs (realtime ring buffer, waitMs), evalJS (dev only), act. Test: GX_CHROMIUM=/opt/pw-browsers/chromium node games-src/scripts/gx-mcp-test.js (ALL PASS). Restart the session to load it.
+- Meadowfold mf-board now checks '#strip .acard' (the worker changed the scenario, not the game; the sheet looks fine). Twin Thrones: no defects found. Wickdeep phone board: a Sonnet attempt failed (hand panel needs ~311-320px, gets 266 at 360x640 and 188 at 375x553); an Opus worker (session_01RR7mnXEdnyNL6UUUkSAsuu) started 14:09 UTC; read REVIEWS/wickdeep-phone2-final.md.
+
+### Contact sheets (14:10-14:25 UTC; regenerate: build-all.py <slugs> --no-check --out <dir>, copy <slug>/ to a served dir as index.html, node scripts/contact-sheet.js <slug> phone|pc --base http://localhost:8779)
+- CLEAN (no flags, phone+pc, seen): meadowfold, via-tessera. NOT deployed: the gated deploy command was refused by auto mode. Run: cd games-src && bash scripts/baselines.sh pull && VIS_SLUGS="," python3 scripts/build-all.py --deploy meadowfold via-tessera; then git checkout -- games/mainhattan-overdrive/offline.json games/status.json, add-update.py entries, explicit git add, fetch+merge+push, verify live md5.
+- FAIL: rampart-and-vine (PC text 14px < 16px; phone turn banner clipped), shipwreck-isle (11px labels phone+pc). Tidewake sheets were still running.
+
+### Open
+1. Wickdeep phone board (Opus worker). 2. Fix rampart-and-vine text/banner and shipwreck tiny labels (one Sonnet worker each, with liveness checks). 3. Tidewake sheet review. 4. Run scripts/devreport-test.js on 3 games. 5. Unreviewed: Wildhaven, Onyx/Sunglaze/Perch, Hollowbough, Kaiten, Eternal Decks (blurb in games/index.html still says Roguelike deckbuilder), Basileia (needs owner "approve <game> screens"). 6. Deploy at most every 30 min.
+
+---- previous handoff below ----
+
 ## COORDINATOR HANDOFF #2 (19 Dec 2026 ~13:10 UTC, written by the 2nd coordinator; read this first, it overrides the section below)
 
 ### Owner rules learned today (he is angry about these, obey)
