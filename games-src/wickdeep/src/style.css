@@ -985,3 +985,18 @@ html.desk #tray .cd .nm{line-height:1.15}
 html.desk .mst th,html.desk .mst td,html.desk .mst,html.desk #dkscen,html.desk #dkscen *,html.desk .mc-n,html.desk .mc-n *,html.desk .itc *,html.desk .mc-sp,html.desk .mc-ab{font-size:16px!important}
 html.desk #tray#tray .cd.wc .basic button,html.desk #tray#tray .cd.wc .basic button b,html.desk .mc-std,html.desk .mc-std *,html.desk .mc-i,html.desk #sbanner{font-size:16px!important}
 html.desk #tray#tray .cd.wc .nm,html.desk #tray#tray .cd.wc .aw,html.desk #tray#tray .cd.wc .am,html.desk #tray#tray .cd.wc .av,html.desk #tray#tray .cd.wc .in,html.desk #tray#tray .cd.wc .ord1,html.desk #tray#tray .cd.wc .art.pa .gem,html.desk #tray#tray .cd.wc .mid .lv,html.desk #tray#tray .cd.wc .tg:not(.tmk):not(.lost){font-size:16px!important}
+/* r6: top bar stays tappable over title/intro overlays (review defect 1) */
+.gx-bar{z-index:45}
+.ov{top:calc(var(--gx-bar-h,52px) + var(--sat,env(safe-area-inset-top,0px)));}
+/* r6: PC 2-row hand grows to its text so no card half is cut by the card or the screen edge (review defect 2) */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+html.desk #tray.hand3 .fan.grid{grid-template-rows:none;grid-auto-rows:auto;min-height:0;padding-bottom:2px}
+html.desk .gx-dock-body{padding-bottom:6px}
+html.desk #tray.hand3 .fan.grid .cd.wc .half{overflow:visible;padding-top:1px!important;padding-bottom:1px!important}
+}
+/* r6: UI-BAR rule 1 floors: 13px phones, 16px desktop, in the drawers and hand chips */
+#tray .cd .in,#rulesd small,.kwtip .kwx{font-size:13px!important}
+@media (min-width:1024px){
+#rulesd small,#rulesd h4,#rulesd p,#wdgloss h4,#wdrbk h4,.kwtip .kwx,.kwtip,#setd .gx-chip,#setd .btn,#setd small,#setd .gx-small,#setd-about a,#setd-about p,#setd-game .btn,#setd-help .btn,#setd-accessibility small,#setd-sound small{font-size:16px!important}
+}
+@media (max-width:700px){.kwtip .kwx{display:none!important}.kwtip{max-width:calc(100vw - 110px)}}
