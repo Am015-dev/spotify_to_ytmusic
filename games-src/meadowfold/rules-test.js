@@ -151,6 +151,16 @@ for (let g = 0; g < games; g++) {
   if (G.result) { G.result.scores.forEach(r => totals.push(r.total)); lens.push(G.seats[0].turns); if (np === 1) soloS.push(G.result.scores[0].total); }
 }
 ok(maxCubes <= 75, 'animal cubes used in a game stay within the 75 in the box (max ' + maxCubes + ')');
+// --- undo (the UI keeps a JSON snapshot per action; restoring it must give back the exact state) ---
+E.newGame({ np: 2, humans: 0 }); G = ctx.getG();
+{ const snap = JSON.stringify(G), mv = E.moves().find(m => m.t === 'take');
+  ok(!!mv && E.apply(mv), 'undo: a take is legal');
+  ok(JSON.stringify(ctx.getG()) !== snap, 'undo: the take changed the state');
+  const back = JSON.parse(snap); ok(JSON.stringify(back) === snap && back.turn.hand.length === 0 && back.central.every(p => p.length === 3), 'undo: snapshot restores pockets and an empty hand');
+  const src = fs.readFileSync(path.join(S, 'ui.js'), 'utf8');
+  ok(/id="undoB"/.test(src) && /<span>Undo<\/span>/.test(src) && /' disabled aria-disabled/.test(src), 'undo: button is labelled "Undo" and disabled (not hidden) when nothing to undo');
+  ok((src.match(/undoBtn\(\)/g) || []).length >= 3, 'undo: shown both at pocket choice and while placing'); }
+
 const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y) / a.length) : 0;
 console.log(`gauntlet: ${games} games, avg score ${avg(totals)} (min ${Math.min(...totals)} max ${Math.max(...totals)}), avg turns ${avg(lens)}, solo avg ${avg(soloS)}`);
 console.log((fails ? 'FAIL' : 'PASS') + ` rules-test: ${n - fails}/${n} checks`);

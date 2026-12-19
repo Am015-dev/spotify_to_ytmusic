@@ -185,6 +185,7 @@ function renderCentral() {
     h += '<button type="button" class="pocket' + (can1 && sp.length ? ' glow' : '') + (taken ? ' taken' : '') + (hint ? ' hint' : '') + '" data-pocket="' + i + '"' + (can1 && sp.length ? '' : ' disabled') + ' aria-label="Pocket ' + (i + 1) + ': ' + sp.map(function (c) { return ART.NAME[c]; }).join(', ') + '">' +
       '<svg viewBox="0 0 46 42" aria-hidden="true">' + ART.defs('c' + i) + sp.map(function (c, j) { var xy = [[12, 29], [34, 29], [23, 12]][j]; return ART.token(c, xy[0], xy[1], 10.5, 'c' + i); }).join('') + '</svg></button>';
   });
+  if (myTurn()) h += undoBtn();
   h += '<span class="pouch" title="Tokens left in the pouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1.5 3h-3zM7.5 8.5C4 11 3.5 20 12 20s8-9 4.5-11.5z"/></svg><b>' + E.bagCount() + '</b> left</span>';
   $('#central').innerHTML = h;
 }
@@ -215,7 +216,9 @@ function valleySVG(s, o) {
 }
 function renderMap() {
   var s = G.seats[UI.view], svg = $('#map');
-  var mine = myTurn() && UI.view === G.cur, sel = UI.sel, glow = {}, ghost = null, plan = null;
+  var mine = myTurn() && UI.view === G.cur, glow = {}, ghost = null, plan = null;
+  if (mine && window.GXST && GXST.active && GXST.active() && !UI.sel && G.turn.hand.length) UI.sel = { kind: 'tok', h: 0 };   // lessons start with the first token picked, so the glowing hexes show
+  var sel = UI.sel;
   if (mine && sel && sel.kind === 'tok' && G.turn.hand[sel.h]) E.spots(s, G.turn.hand[sel.h]).forEach(function (k) { if (UI.mode !== 'tut' || !window.tutAllow || tutAllow({ t: 'place', h: sel.h, k: k })) glow[k] = 1; });
   if (mine && sel && sel.kind === 'card') { var id = sel.ci === 'S' ? s.spirit.id : (s.cards[sel.ci] || {}).id; if (id) { ghost = E.card(id).an; Object.keys(E.cubeSpots(s, id)).forEach(function (k) { glow[k] = 2; }); if (!Object.keys(glow).length) { var pl = planFor(s, id); if (pl) plan = pl.labels; } } }
   var gain = {}, base = (mine && sel) ? E.score(s).total : 0;
@@ -365,17 +368,18 @@ function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsA
 function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room left</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits now</span>'; return '<span class="rdy farb">Needs ' + pl.cost + ' token' + (pl.cost > 1 ? 's' : '') + '</span>'; }
 function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
-  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (o.ready ? ', home ready' : '') + '">' +
+  return '<button type="button" class="acard' + (c.pts ? '' : ' spirit') + (o.sel ? ' sel' : '') + (o.ready ? ' ready' : '') + (o.hint ? ' hint' : '') + (o.dim ? ' dim' : '') + (o.can || o.ready ? ' playable' : '') + '" ' + (o.attr || '') + ' aria-label="' + esc(c.name) + (c.pts ? ', animal card' : ', spirit card') + (o.ready ? ', home ready' : '') + '">' +
     '<span class="ahead"><svg viewBox="0 0 30 30" aria-hidden="true">' + ART.defs('a' + id) + ART.animal(c.an, 15, 15, 24, c.pts ? '#7a5a44' : '#7b5aa8', 'a' + id) + '</svg><span class="nm">' + esc(c.name.replace(/^Spirit of the /, '')) + '</span></span>' +
     cardSVG(id) + trackHTML(id, o.left) + (o.ready ? '<span class="rdy">Home ready</span>' : o.fit ? '<span class="rdy fitb">Fits now</span>' : o.showPlan ? planBadge(o.plan) : '') + '</button>';
 }
+function undoBtn() { var can = UI.undo.length > 0 && !UI.busy; return '<button type="button" class="btn ghostb" id="undoB" aria-label="Undo last action" title="Undo last action"' + (can ? '' : ' disabled aria-disabled="true"') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>'; }
 function renderHand() {
   var T = G.turn, h = '<div class="handrow">' + (T.hand.length > 1 ? '<span class="anyo">Any<br>order</span>' : '');
-  T.hand.forEach(function (c, i) { var hint = UI.hintMove && UI.hintMove.t === 'place' && UI.hintMove.h === i; h += '<button type="button" class="htok' + (UI.fresh ? ' fresh' : '') + (UI.sel && UI.sel.kind === 'tok' && UI.sel.h === i ? ' sel' : '') + (hint ? ' hint' : '') + '" data-h="' + i + '" aria-label="Place ' + ART.NAME[c] + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + ART.defs('h' + i) + ART.token(c, 20, 20, 15, 'h' + i) + '</svg><span>' + ART.NAME[c] + '</span></button>'; });
+  T.hand.forEach(function (c, i) { var hint = UI.hintMove && UI.hintMove.t === 'place' && UI.hintMove.h === i; h += '<button type="button" class="htok' + (UI.fresh ? ' fresh' : '') + (UI.sel && UI.sel.kind === 'tok' && UI.sel.h === i ? ' sel' : '') + (hint ? ' hint' : '') + '" data-h="' + i + '" aria-label="Place ' + ART.NAME[c] + ', token ' + (i + 1) + ' of ' + T.hand.length + '"><svg viewBox="0 0 40 40" aria-hidden="true">' + ART.defs('h' + i) + ART.token(c, 20, 20, 15, 'h' + i) + '</svg><span>' + ART.NAME[c] + '</span></button>'; });
   if (!T.hand.length) h += '<span class="hn">' + (E.moves().some(function (m) { return m.t === 'cube'; }) ? 'All placed. An animal can move in!' : 'All placed.') + '</span>';
   h += '<span class="sp"></span>';
   UI.fresh = false;
-  if (UI.undo.length) h += '<button type="button" class="btn ghostb" id="undoB" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10h-3"/></svg></button>';
+  h += undoBtn();
   var canEnd = E.legal({ t: 'end' }); h += '<button type="button" class="btn primary' + (canEnd ? ' go' : '') + '" id="endB"' + (canEnd ? '' : ' aria-disabled="true"') + '>End turn</button>';
   $('#central').innerHTML = h + '</div>';
 }
