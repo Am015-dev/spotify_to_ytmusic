@@ -607,3 +607,6 @@ html body .gxc-lock{font-size:13px!important;text-indent:-99px;overflow:visible;
 @media (min-width:1000px){html body:not(.x) #seats{top:66px!important}}
 /* the floating Lessons pill steps aside while a menu drawer is open (it sat on the drawer titles) */
 html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
+/* PC text floor 16 px: later base rules had put these back under 16 */
+@media (min-width:1000px){html body .trow .ab small,html body .cc i,html body #line .coach,html body #terr .tl,html body #terr .tl small,html body #terr .tl b,html body #terr .sep,html body .gain,html body .gain.best,html body .gxc-sc-title{font-size:16px!important}html body .gxc-lock{font-size:16px!important}}
+@media (min-width:1000px){html body #rs p.why,html body #rs table.st.why th,html body #rs table.st.why td,html body #rs td.src span,html body #rs p.note{font-size:16px!important}}
