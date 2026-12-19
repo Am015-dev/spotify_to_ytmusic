@@ -19,7 +19,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 /* top bar: a strip of marble with the race */
 
 /* board: the mosaic map */
-.board { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; background: var(--grout); touch-action: none; }
+.board { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; overflow: hidden; background: var(--grout) linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0));   /* labels sit on the mosaic image, not on this flat colour */ touch-action: none; }
 #map { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
 .zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; gap: 6px; }
 .zoom button { width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--grout); background: var(--marble); color: var(--ink); font-size: 24px; font-weight: 700; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
@@ -37,17 +37,19 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 .slotn { font: 700 calc(13px * var(--k, 1)) var(--sans); fill: var(--grout); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .slothit { fill: transparent; }
 .city .disc { stroke: var(--grout); stroke-width: 3; }
-.city .lab { font: 700 calc(13px * var(--k, 1)) var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(241,233,218,.92); stroke-width: calc(4px * var(--k, 1)); text-anchor: middle; pointer-events: none; }
-.city .cap { font: 700 calc(16px * var(--k, 1)) var(--serif); }
+#lbl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+#lbl .lab { font: 700 14.5px var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(241,233,218,.92); stroke-width: 4px; text-anchor: middle; pointer-events: none; }
+#lbl .cap { font: 700 16.5px var(--serif); }
+@media (min-width: 900px) { #lbl .lab { font-size: 16.5px; } #lbl .cap { font-size: 18px; } #lbl .pl { font-size: 16.5px !important; } #lbl .cost text { font-size: 16px !important; } }
 .city.glow .ring { stroke: var(--gold); stroke-width: 5; fill: none; }
 .city.sel .ring { stroke: #fff; stroke-width: 5; fill: none; }
 .city .hit { fill: transparent; }
-.cost { pointer-events: none; }
-.cost rect { fill: var(--marble); stroke: var(--grout); stroke-width: 2; }
-.cost text { font: 700 13px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+#lbl .cost { pointer-events: none; }
+#lbl .cost rect { fill: var(--marble); stroke: var(--grout); stroke-width: 2; }
+#lbl .cost text { font: 700 14.5px var(--sans); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .house { stroke: var(--grout); stroke-width: 1.5; }
 .house.hslot { stroke-width: 2; stroke-dasharray: 3 2; }
-.prov .pl { font: 700 calc(13px * var(--k, 1)) var(--serif); fill: rgba(43,32,24,.78); text-anchor: middle; letter-spacing: .05em; pointer-events: none; paint-order: stroke; stroke: rgba(241,233,218,.55); stroke-width: 3px; }
+#lbl .pl { font: 700 14.5px var(--serif); fill: rgba(43,32,24,.78); text-anchor: middle; letter-spacing: .05em; pointer-events: none; paint-order: stroke; stroke: rgba(241,233,218,.55); stroke-width: 3px; }
 .prov .mk { stroke: var(--grout); stroke-width: 2.5; }
 .prov .mkring { fill: none; }
 .prov.glow .mkring { stroke: var(--gold); stroke-width: 5; fill: none; }
@@ -193,7 +195,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold);
 @media (min-width: 1024px) { .bub { max-width: 320px; font-size: 17px; } }
 .city .ring, .city .disc, .city > use, .city .house { transform: scale(var(--ms, 1)); }
 .bub .sub { font-weight: 400; font-size: 14px; margin-top: 3px; opacity: .85; }
-#map.far .prov .pl { display: none; }
+#map.far ~ #lbl .pl { display: none; }
 
 /* ===== screen v2: the map is the screen; everything else floats on it ===== */
 #app { display: block; padding: 0; }
@@ -342,3 +344,16 @@ body:not(.ingame) .hud-r, body:not(.ingame) .zoom, body:not(.ingame) .strips, bo
 .slot, .slotn { pointer-events: none; }
 #undob { margin-right: auto; }   /* undo sits at the far left, off the middle of the map where the glowing stops are */
 @media (max-height: 520px) and (orientation: landscape) { #hand .cd { transform: rotate(var(--rot, 0deg)); } #hand .cd.sel { transform: translateY(-14px) scale(1.1); } }
+/* PC: no text under 16px */
+@media (min-width: 900px) {
+  .panel > p, .btn, .cnt span, .mktb b, #mktn, #hand .cd .nm, .cd .nm, .pile, .lead, .note, .cd .nm, .g.any, .deckn, .sc-table th, .sc-table td, .sc-table .gi, .small, .gxst-q, .strip .cnt, .strip .rc, .ref .nm, .trow .nm small { font-size: 16px !important; }
+  .gxst-st { font-size: 16px !important; }
+}
+/* stars on the cream lesson list: dark gold so they read */
+.gxst-st { color: #8a5a00 !important; }
+@media (min-width: 900px) {
+  #hand .cd .nm, #hand.fan .cd .nm { font-size: 18px !important; }
+  .sc-table .small, .sc-table td .small { font-size: 16px !important; }
+  [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring) { font-size: 16px !important; }
+}
+@media (min-width: 900px) { .gxst-hd b, #result p.small, p.small, .panel p.small { font-size: 16px !important; } }
