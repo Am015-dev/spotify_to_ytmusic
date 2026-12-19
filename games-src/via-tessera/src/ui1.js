@@ -35,6 +35,7 @@ function cardWhat(c) {
 }
 
 // ---------- the map ----------
+var LB = [];   // map labels (screen-px overlay)
 var L = {};   // svg layers
 var GEO = {}; // route geometry: rid -> {a, b, c, m}
 function routeGeo() {
@@ -69,11 +70,12 @@ function provPos(pv) {
 function renderMap() {
   if (!G || !L.cities) return;
   var tg = targets();
+  LB = []; $('#lbl').innerHTML = '';   // labels live in an unscaled overlay so their size is real screen px
   // regions: numeral + name + bonus marker
   L.provs.innerHTML = '';
   D.PROVS.forEach(function (pv) {
     var p = provPos(pv), st = G.prov[pv.id], g = el('g', { 'class': 'prov' + (tg.prov[pv.id] ? ' glow' : '') + (UI.selProv === pv.id ? ' sel' : ''), 'data-p': pv.id, transform: 'translate(' + p.x + ' ' + p.y + ')' }, L.provs);
-    el('text', { 'class': 'pl', x: 0, y: -22 }, g).textContent = pv.num + ' ' + pv.n.toUpperCase();
+    var pt = el('text', { 'class': 'pl' }, $('#lbl')); pt.textContent = pv.num + ' ' + pv.n.toUpperCase(); LB.push({ e: pt, t: 'p', x: p.x, y: p.y, g: g });
     el('rect', { 'class': 'mk', x: -15, y: -15, width: 30, height: 30, rx: 5, fill: st.up ? GOOD_COL[st.g] : '#e2b44f' }, g);
     var u = el('use', { href: '#i-' + (st.up ? st.g : 'coins'), x: -11, y: -11, width: 22, height: 22, fill: st.up ? '#fff' : '#3b2416' }, g);
     if (!st.up) { el('text', { x: 13, y: 15, 'class': 'slotn', style: 'fill:#fff;paint-order:stroke;stroke:#2b2018;stroke-width:3px' }, g).textContent = D.BONUS_COIN[st.g]; }
@@ -97,13 +99,13 @@ function renderMap() {
     el('circle', { 'class': 'ring', r: cap ? 24 : 20 }, g);
     el('circle', { 'class': 'disc', r: cap ? 19 : 15, fill: cap ? '#f1e9da' : GOOD_COL[st.g] }, g);
     el('use', { href: '#i-' + (cap ? 'gate' : st.g), x: cap ? -13 : -10, y: cap ? -13 : -10, width: cap ? 26 : 20, height: cap ? 26 : 20, fill: cap ? '#3b2416' : '#fff' }, g);
-    var lab = el('text', { 'class': 'lab' + (cap ? ' cap' : ''), x: 0, y: cap ? 36 : 30 }, g); lab.textContent = c.n;
+    var lab = el('text', { 'class': 'lab' + (cap ? ' cap' : '') }, $('#lbl')); lab.textContent = c.n; lab._g = g; LB.push({ e: lab, t: 'c', x: c.x, y: c.y, cap: cap, g: g });
     // one house slot per player above every badge: outline while empty, filled once that player builds there
     if (st) G.pl.forEach(function (pl, pi) {
       var hx = (pi === 0 ? -1 : 1) * 15 - 7, hy = -30, built = st.h.indexOf(pi) >= 0;
       el('path', { 'class': built ? 'house popin' : 'house hslot', d: 'M' + hx + ' ' + (hy + 7) + 'l7 -7 7 7v8h-14z', fill: built ? PCOL[pi] : 'rgba(241,233,218,.55)', stroke: built ? null : PCOL[pi] }, g);
     });
-    if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost);
+    if (tg.city[c.id] && tg.city[c.id].cost) costBadge(g, tg.city[c.id].cost, c);
     el('circle', { 'class': 'hit', r: 26 }, g);
   });
   // carts and ships
@@ -123,11 +125,10 @@ function renderMap() {
     });
   });
 }
-function costBadge(g, cost) {
-  var parts = [cost.coins + '¢'], w = 44;
-  var b = el('g', { 'class': 'cost', transform: 'translate(0 -44)' }, g);
-  el('rect', { x: -w / 2, y: -11, width: w, height: 22, rx: 6 }, b);
-  el('text', { x: 0, y: 0 }, b).textContent = parts.join(' ');
+function costBadge(g, cost, c) {
+  var b = el('g', { 'class': 'cost' }, $('#lbl'));
+  el('rect', { x: -26, y: -13, width: 52, height: 26, rx: 7 }, b);
+  el('text', { x: 0, y: 0 }, b).textContent = cost.coins + '¢'; LB.push({ e: b, t: 'k', x: c.x, y: c.y, g: g });
 }
 
 // legal targets for the human seat right now (what glows)
@@ -174,16 +175,22 @@ function growHits(k) {
 // labels keep a constant size on screen (>= 12px) at every zoom; one that would sit on another label is hidden until you zoom in
 function labelScale(k) {
   $('#map').style.setProperty('--k', k.toFixed(3));
-  document.querySelectorAll('#map .cost').forEach(function (b) { b.setAttribute('transform', 'translate(0 ' + (-44 * k).toFixed(1) + ') scale(' + k.toFixed(3) + ')'); });   // price chips stay 13px on screen
-  var labs = Array.prototype.slice.call(document.querySelectorAll('#map .city .lab')), box = [];
   var ms = Math.max(1, Math.min(2.2, k * 0.75)); $('#map').style.setProperty('--ms', ms.toFixed(2));   // city markers grow when the whole map is in view
-  labs.forEach(function (t) { var cap = t.classList.contains('cap'); t.setAttribute('y', ((cap ? 24 : 20) * ms + 3 + (cap ? 15 : 12) * k * 0.85).toFixed(1)); t.style.visibility = ''; });
-  labs.sort(function (a, b) { var ga = a.parentNode.classList.contains('glow') ? 0 : a.classList.contains('cap') ? 1 : 2, gb = b.parentNode.classList.contains('glow') ? 0 : b.classList.contains('cap') ? 1 : 2; return ga - gb; });
+  var v = UI.view || { x: 0, y: 0 }, labs = [], box = [];
+  LB.forEach(function (o) {   // map units -> screen px; each label keeps its real size at every zoom
+    var sx = (o.x - v.x) / k, sy = (o.y - v.y) / k;
+    if (o.t === 'c') sy += ((o.cap ? 24 : 20) * ms + 3) / k + (o.cap ? 15 : 12) * 0.85;
+    else if (o.t === 'p') sy -= 22 / k; else sy -= 44;
+    o.e.setAttribute(o.t === 'k' ? 'transform' : 'x', o.t === 'k' ? 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')' : sx.toFixed(1));
+    if (o.t !== 'k') o.e.setAttribute('y', sy.toFixed(1));
+    o.e.style.visibility = ''; if (o.t === 'c') labs.push(o.e);
+  });
+  labs.sort(function (a, b) { var ga = a._g.classList.contains('glow') ? 0 : a.classList.contains('cap') ? 1 : 2, gb = b._g.classList.contains('glow') ? 0 : b.classList.contains('cap') ? 1 : 2; return ga - gb; });
   var discs = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring')).map(function (d) { return { g: d.parentNode, r: d.getBoundingClientRect() }; });
   $('#map').classList.toggle('far', k > 1.7);   // region names only once zoomed in
   labs.forEach(function (t) {
     var r = t.getBoundingClientRect(), hit = box.some(function (q) { return r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom && r.bottom > q.top; }) ||
-      discs.some(function (d) { return d.g !== t.parentNode && r.left < d.r.right && r.right > d.r.left && r.top < d.r.bottom && r.bottom > d.r.top; });
+      discs.some(function (d) { return d.g !== t._g && r.left < d.r.right && r.right > d.r.left && r.top < d.r.bottom && r.bottom > d.r.top; });
     if (hit) t.style.visibility = 'hidden'; else box.push(r);
   });
 }

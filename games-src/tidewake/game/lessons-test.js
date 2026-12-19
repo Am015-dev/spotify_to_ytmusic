@@ -22,7 +22,7 @@ const WRONG = {
 };
 async function run(b, W, H) {
   const tag = W + 'x' + H, phone = W < 600, note = m => probs.push(tag + ': ' + m), shots = [];
-  const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: true }); await turbo(ctx, +(process.env.TURBO || 50));
+  const ctx = await b.newContext(process.env.BROWSER === 'webkit' ? { ...PW.devices[W < H ? 'iPhone 15' : 'iPhone 15 landscape'], viewport: { width: W, height: H } } : { viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: true }); await turbo(ctx, +(process.env.TURBO || 50));
   await ctx.route('**/*', r => new URL(r.request().url()).host === 'gns.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', e => note('PAGE ERROR ' + e.message));
@@ -127,7 +127,7 @@ async function run(b, W, H) {
   await ctx.close();
 }
 (async () => {
-  const b = await PW.chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--no-sandbox'] });
+  const b = process.env.BROWSER === 'webkit' ? await PW.webkit.launch() : await PW.chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--no-sandbox'] });
   for (const [W, H] of SIZES) { const n = probs.length, t0 = Date.now(); await run(b, W, H).catch(e => probs.push(W + 'x' + H + ': CRASH ' + e.message.split('\n')[0])); console.log((probs.length === n ? 'PASS ' : 'FAIL ') + W + 'x' + H + ' ' + ((Date.now() - t0) / 1000).toFixed(1) + 's'); }
   await b.close(); probs.forEach(x => console.log('  ' + x)); process.exit(probs.length ? 1 : 0);
 })();
