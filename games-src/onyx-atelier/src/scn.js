@@ -65,4 +65,52 @@
       { kind: 'text', sel: '.modal h2', re: /win/i, name: 'headline' }
     ]
   });
+  // ---- review 2 defects: the guide (Learn) never blocks a panel, never covers its ring, rings only what you can see
+  function rr(e) { e = typeof e === 'string' ? document.querySelector(e) : e; if (!e) return null; var r = e.getBoundingClientRect(); return r.width ? r : null; }
+  function twin() { var e = document.querySelector('#coach .twin'); return e && getComputedStyle(e).display !== 'none' ? rr(e) : null; }
+  function ovl(a, b) { return a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
+  function learnTo(key) { window.AIDELAY = 0; var t = document.getElementById('title'); if (t) t.hidden = true; OTUT.start();
+    var c = document.getElementById('coach'); if (c) c.setAttribute('data-gx-skip', '');   // the floating guide window is judged by the checks below, not the generic cover check
+    var i = 0; return (function step() { if (OTUT.steps[OTUT.stepNo()].key === key || i++ > 12) return wait(300); OTUT.next(); return wait(250).then(step); })(); }
+  GXS.add({
+    id: 'oa-guide-panels', name: 'Guide steps aside for Rules, Menu and Log', ask: 'With the guide up, can you read and close every panel?', seed: 1, when: booted,
+    setup: function () { return learnTo('take'); },
+    checks: ['#rulesbtn', '#menubtn', '#logbtn'].map(function (b) { return { kind: 'fn', name: b + ': panel clear of the guide, close button takes the tap', fn: function () {
+      document.querySelector(b).click(); var m = rr('.modal'), x = rr('.modal .x'); if (!m) return 'no panel';
+      var w = twin(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2), ok = !ovl(m, w) && !!(e && e.closest('.modal .x')); T().closeSheet(); return ok || 'guide over the panel'; } }; })
+  });
+  GXS.add({
+    id: 'oa-guide-power', name: 'Powers lesson: ringed gem clear, Skip always moves on', ask: 'After buying the power jewel, can you tap the ringed gem?', seed: 1, when: booted,
+    setup: function () { var P = window.__pw = {}; return learnTo('power').then(function () { T().act({ t: 'buy', l: OA_TEST.E.card(13).lvl - 1, i: 2 }); return wait(300); }).then(function () {
+      P.ring = G().pend && G().pend.h === 'tok' && !!rr(OTUT.target()); var w = twin();
+      P.cover = [].some.call(document.querySelectorAll('#board .cell.glow'), function (c) { return ovl(rr(c), w); });
+      P.tno = document.querySelector('#coach .tno').textContent; OTUT.next(); return wait(600); }).then(function () { P.after = OTUT.steps[OTUT.stepNo()].key; }); },
+    checks: [
+      { kind: 'fn', name: 'a gem pick is pending and ringed', fn: function () { return __pw.ring || 'no pending gem ring'; } },
+      { kind: 'fn', name: 'the guide covers no glowing gem', fn: function () { return !__pw.cover || 'guide over a ringed gem'; } },
+      { kind: 'fn', name: 'Skip leaves the Powers lesson while a gem pick is pending', fn: function () { return __pw.after !== 'power' || 'still on Powers'; } },
+      { kind: 'fn', name: 'no two lessons share a number', fn: function () { return /Lesson 7 of 10/.test(__pw.tno) || 'lesson numbering: ' + __pw.tno; } }
+    ]
+  });
+  GXS.add({
+    id: 'oa-guide-practice', name: 'Practice lesson rings something you can see', ask: 'In Practice, does the ring point at a real button?', seed: 1, when: booted,
+    setup: function () { return learnTo('practice'); },
+    checks: [
+      { kind: 'fn', name: 'ring target is visible (phone: Market button for a jewel)', fn: function () { var t = OTUT.target(); return !t || !!rr(t) || 'rings hidden ' + t; } },
+      { kind: 'fn', name: 'the guide does not cover the ring', fn: function () { var t = OTUT.target(); return !t || !ovl(rr(t), twin()) || 'guide over ' + t; } }
+    ]
+  });
+  GXS.add({
+    id: 'oa-guide-fit', name: 'Favour button 44 px, one-line status, PC guide beside the board', ask: 'Are the small controls big enough and the top line short?', seed: 5, when: booted,
+    setup: function () { return learnTo('take'); },
+    checks: [
+      { kind: 'fn', name: 'Favour button at least 44x44', fn: function () { var f = rr('#me .favb'); return !f || f.width >= 44 && f.height >= 44 || 'favour ' + f.width + 'x' + f.height; } },
+      { kind: 'fn', name: 'PC: guide beside the gem board, not on it', fn: function () { if (innerWidth < 1000) return true; var b = rr('#board'), w = twin(); if (!w) return true; if (ovl(b, w)) return 'guide on the board'; var d = Math.max(b.left - w.right, w.left - b.right, b.top - w.bottom, w.top - b.bottom); return d < 80 || 'guide ' + Math.round(d) + 'px from the board'; } }
+    ]
+  });
+  GXS.add({
+    id: 'oa-status-line', name: 'Top-bar instruction on one line', ask: 'Is the top line one short line?', seed: 5, when: booted,
+    setup: function () { begin(5); return wait(400); },
+    checks: [{ kind: 'fn', name: 'status line on one line', fn: function () { var e = document.getElementById('status'), lh = parseFloat(getComputedStyle(e).lineHeight) || 18; return e.scrollHeight < lh * 1.6 || 'status wraps: ' + e.textContent; } }]
+  });
 })();
