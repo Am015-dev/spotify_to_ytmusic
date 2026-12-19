@@ -1,0 +1,6 @@
+1. Phone map thumbnail: FIXED. Default phone view now fills the free height and full width (375x553: ~375x195, was 210x150); empty action row no longer reserves space; edge-cut labels are hidden until you pan (ui1.js fitMap/freeBox/labelScale).
+2. Lesson panel hides its target: FIXED on phones. Lessons start as a one-line goal chip (tap to open) placed between the top pills and the hand, never over the sheet, Undo/Trade bar or zoom (lessons.js phoneSlot + auto-minimise).
+3. End screen cut at 375x553: FIXED. Result panel fits without scrolling (compact rows, Again full width, Map + Title side by side); Owl and Laurel values now line up in the same column (style.css, ui3.js).
+4. Overlapping pills/buttons: FIXED. Rival note ("Rival: Builder") avoids the prompt pill, Lessons pill and zoom buttons; the map starts below the Lessons pill; hand fan keeps 26 px more inset so it is not cut at the screen edges (ui2.js showNote, ui1.js fanHand/freeBox).
+5. Two "?" buttons: FIXED for the top bar: "?" now opens How to play in game (ui4.js). The orange Lessons pill stays as the single lesson entry.
+Evidence: vt-board/zoom/build/govern/market/result green at 390x763, 375x553, 1366x768 (staged build, INV_OUT set). Open, pre-existing: shared menu scenario still reports "Nilopolis"/"Tagora" label under svg#map at 375x553 and 1366x768; nothing deployed, no visual approval.
