@@ -557,7 +557,7 @@
     GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.rid,.ridboard,.riverbed,.slot.cs,.lastlight,.dpile,.discard,.rec,.favor,.starboard,.pile.mine',
       steps: {
         riddle: { target: function () { return tb.querySelector('.ridboard') || tb.querySelector('.rid.tile'); }, title: 'Win four Keys', text: 'Finish a row with the right cards to solve a Riddle and win a Key. Tap the Riddles to read them.' },
-        solve: { target: function () { return tb.querySelector('.rid.would'); }, title: 'This row solves a Riddle', text: 'Place this card to finish the row. The glowing Riddle is solved and you win a Key.' },
+        solve: { target: function () { return tb.querySelector('.ridboard') || tb.querySelector('.rid.would'); }, title: 'This row solves a Riddle', text: 'Place this card to finish the row. The glowing Riddle is solved and you win a Key.' },
         start: { target: q('.card.hand'), title: 'Light four Stars', text: 'Wake the Eternals together. Tap a card in your hand to see where it fits.' },
         place: { target: function () { return tb.querySelector('.slot.tgt'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. Summit goes up, Hollow goes down.' },
         wake: { target: q('.eternal.tgt'), title: 'Wake an Eternal', text: 'Its 8 cards go under your deck. Its curse starts now.' },
