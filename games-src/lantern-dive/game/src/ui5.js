@@ -118,7 +118,6 @@ function titleEl() {
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Lantern Dive')),
     h('p.tag', 'Dive together. Do not talk about your cards.'),
-    heroEl(),
     h('div.tbtns',
       firstTime() ? h('div.tutw', { html: tutBtn('tbtn go') }) : (window.CAMPAIGN
         ? h('button.tbtn.go.story', { 'data-a': 'story', type: 'button' }, h('b', 'Play Story'), ' ', h('span', campLine()))
@@ -152,7 +151,7 @@ function diveCfg(o) {
     out.push(g);
     if (m32done(p)) out.push(h('p.sm', 'All 32 dives logged. Deep Dive starts at difficulty 18.'));
   } else if (kind === 'free') {
-    out.push(seg('Difficulty', 'd', [3, 5, 7, 9, 12, 15, 18], null), seg('Signalling', 'cmt', ['normal', 'murky', 'narc', 'unknown', 'none'], { normal: 'normal', murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'none' }));
+    out.push(seg('Difficulty', 'd', [5, 7, 9, 12, 15, 18], null), seg('Signalling', 'cmt', ['normal', 'murky', 'narc', 'unknown', 'none'], { normal: 'normal', murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'none' }));
   } else if (kind === 'job') {
     const j = Math.max(1, Math.min(96, o.job | 0 || 1)), t = TASKS[j - 1];
     out.push(h('div.seg', h('span.lbl', 'Job card'), h('button.chipb', { 'data-a': 'jobstep', 'data-v': -10, type: 'button', 'aria-label': 'Back ten' }, '−10'), h('button.chipb', { 'data-a': 'jobstep', 'data-v': -1, type: 'button', 'aria-label': 'Previous job' }, '‹'), h('b', { style: 'min-width:38px;text-align:center' }, j), h('button.chipb', { 'data-a': 'jobstep', 'data-v': 1, type: 'button', 'aria-label': 'Next job' }, '›'), h('button.chipb', { 'data-a': 'jobstep', 'data-v': 10, type: 'button', 'aria-label': 'Forward ten' }, '+10')), h('p.ssub', t.s + ': ' + t.t));
@@ -175,12 +174,13 @@ function setupEl() {
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   // first visit (nothing in the logbook yet): the guided dive is the big button, so a player who taps the big button learns first
   const fresh = (() => { try { return !Object.keys(Prog.load().done || {}).length; } catch (e) { return false; } })();
-  const bStart = (big) => h('button.sbtn' + (big ? '.big' : ''), { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the dive'), ' ', h('span', missionLine(o)));
+  const bStart = (big) => h('button.sbtn' + (big ? '.big' : ''), { 'data-start': 'vs', 'data-a': 'start', 'data-m': 'vs', type: 'button' }, h('b', 'Start the dive'), ph ? null : ' ', ph ? null : h('span', missionLine(o)));   // phone: the summary card above already says it
   const bGuided = (big) => h('div.tutw', { html: tutBtn('sbtn' + (big ? ' big' : '')) });
+  // the primary here is always "Start the dive" (this screen is about the dive you just configured); Lessons stays one tap away beside it
   const go = h('div.sgo',
-    fresh ? bGuided(true) : bStart(true),
+    bStart(true),
     h('div.sgrid3',
-      fresh ? bStart(false) : bGuided(false),
+      bGuided(false),
       h('button.sbtn', { 'data-start': 'hot', 'data-a': 'start', 'data-m': 'hot', type: 'button' }, h('b', 'Hot-seat'), ' ', h('span', o.np + ' people, one device')),
       h('button.sbtn', { 'data-start': 'ai', 'data-a': 'start', 'data-m': 'ai', type: 'button' }, h('b', 'Watch'), ' ', h('span', 'computers play'))));
   return h('div.setup.scard', head, ph ? sum : h('p.ssub', 'Choose a dive and your crew. You can change each computer diver\'s level.'), cfg, go);

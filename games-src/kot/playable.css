@@ -117,6 +117,10 @@ html.ph-p #bline,html.ph-p:has(.gxh-bub.on) #bline{display:block;position:fixed;
 html.ph-p .gxh-bub:not(.gxt-bub){margin-top:30px}
 html.ph-p #bline,html.ph-p:has(.gxh-bub.on) #bline{font:900 14px/1.15 Nunito,sans-serif;padding:4px 10px}
 html.ph-p .gxh-bub:not(.gxt-bub){margin-top:36px}
+/* gx-pills on the top-bar chips: keep the fixed one-row chip (stats never break inside a chip) */
+html.ph-p header.gx-bar #pchips.gx-pills .pchip b,html.ph-p header.gx-bar #pchips.gx-pills .pchip em,html.ph-p header.gx-bar #pchips.gx-pills .pchip span{white-space:nowrap;overflow-wrap:normal}
+/* review top-2: the event toast never sits over an open Rules / Menu drawer title */
+html.ph:has(.gx-drawer.on) #bline,html.ph-p:has(.gx-drawer.on) #bline{display:none!important}
 html.pp-mine-roll #ob #preview,html.pp-mine-roll #preview{display:none}
 html.ph-p.pp-nobub .gxh-bub:not(.gxt-bub){display:none}   /* the turn tracker at the top and the preview line already say what to do; one instruction at a time */
 html:not(.ph-l) #ob #pacts:has([data-act="resolve"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;box-sizing:border-box}

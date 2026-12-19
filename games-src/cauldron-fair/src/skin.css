@@ -301,3 +301,18 @@ html.ph-l #instr.indock{max-height:none;min-height:0;flex-wrap:wrap}html.ph-l #i
 /* round3: drawers fit their content (the log was 900px tall for 3 lines); the rival-fortune chip never sits on the ring on small phones */
 .gx-drawer{height:fit-content}
 @media (max-width:1023px) and (orientation:portrait){#caul{padding-bottom:40px;box-sizing:border-box}}
+/* layout round: while a lesson card is docked under the bar, the day report starts below it (it used to cover the card and the card the results) */
+html.gxst-dock-top #rs{top:calc(var(--gx-bar-h,48px) + var(--gxst-dock-h,0px))}
+@media (min-width:1024px){html:not(.ph) .rtg i,html:not(.ph) .rhelp,html:not(.ph) .rlb{font-size:16px}}
+/* layout round: the board's Draw / Stop buttons under an open day report are not there for the player (they sat under the report's "On to day N" button) */
+body:has(#rs:not([hidden])) #acts{visibility:hidden}
+/* layout round: a story scene covers the title completely; its buttons are not there for the player (Lessons sat under Skip / Next) */
+body:has(.gxc-scene-on) .tbtn,body:has(.gxc-scene-on) .chipb,body:has(.gxc-scene-on) .tsb{visibility:hidden}
+/* layout round: Rules / Scores / Menu opened from the bar draw above the day report (they opened BEHIND it, so the player never saw them and Esc looked like a stall) */
+#rs{z-index:39}
+/* layout round: PC shop: three stalls a row, centred, chips big enough to read with their prices inside the plank (stalls were 670 wide with chips falling out of the bottom) */
+@media (min-width:1024px){html:not(.ph) .mkt .stalls{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;align-content:start;max-width:1180px;margin-inline:auto;width:100%}html:not(.ph) .stall{min-height:130px}html:not(.ph) .stall .tok svg.chip{width:60px;height:60px}}
+/* layout round: the top bar never runs past the screen edge, even with 3-digit points (Menu was cut at 375) */
+html.ph .gx-bar .gx-ibtn{flex-shrink:0}
+html.ph #barstat{flex-shrink:1;overflow:hidden}
+@media (max-width:400px){html.ph .gx-bar{gap:4px;padding-left:6px;padding-right:6px}html.ph .gx-bar .gx-ibtn{min-width:42px}}

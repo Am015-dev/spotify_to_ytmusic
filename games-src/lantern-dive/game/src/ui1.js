@@ -17,7 +17,7 @@ const suitOf = D.suitOf, valOf = D.valOf;
 const $ = s => /^#[\w-]+$/.test(s) ? document.getElementById(s.slice(1)) : document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 6, cmt: 'normal', deep: 18, job: 1, timer: false };
+const DEF = { np: 4, level: 'normal', lv: ['hard', 'normal', 'normal', 'easy'], seats: [0, 1, 2], mission: 1, kind: 'log', d: 5, cmt: 'normal', deep: 18, job: 1, timer: false };
 const YOU = 4;     // diver portrait index of "you"
 // tiny element builder: h('div.cls#id', {attr:..}, ...kids)
 function h(sel, at) {
