@@ -26,6 +26,16 @@
         var up = row.rule !== 'down', base = P == null ? (up ? 0 : 10) : P, gap = up ? c.n - base - 1 : base - c.n - 1, avail = up ? 9 - c.n : c.n - 1;
         v -= 2 * gap; if (rem > avail) v -= 7 * (rem - avail);
       }
+      if (G.stage === 'C' && c.k !== 'ab') {   // Stage C Riddles: a finishing card that solves one is worth a Key; small nudges toward each
+        if (open === 1) v += 40 * ED.puzzleHits(G, row, { card: c, flip: !!m.flip }).length;
+        else {
+          var Pz = G.puz, rn = row.cards.filter(function (x) { return x.card.k === 'n'; });
+          if (!Pz.ladder && P != null && Math.abs(P - c.n) === 1) v += 3;
+          if (!Pz.twins && rn.some(function (x) { return x.card.n === c.n; })) v += 3;
+          if (!Pz.rainbow && c.c && rn.every(function (x) { return x.card.c.indexOf(c.c[0]) < 0; })) v += 2;
+          if (!Pz.tide && c.n) v += c.n >= 5 ? 2 : -3;
+        }
+      }
       var others = G.seats.filter(function (T, s) { return s !== G.cur; }).map(ED.cardsLeft), low = Math.min.apply(null, others);
       var nxt = ED.cardsLeft(G.seats[(G.cur + 1) % G.np]);
       var wk0 = function (s) { return !G.woke.some(function (w) { return w.by === s; }); }, ns = (G.cur + 1) % G.np;
@@ -94,7 +104,8 @@
         H.seed = (rnd() * 4294967295) >>> 0;
         ED.play(H, c.m); var n = 0;
         while (!H.over && n < cap) { var s0 = H.cur; ED.play(H, best(H, rnd)); signal(H, s0); n++; }
-        tot += H.over === 'win' ? 3 : H.over === 'lose' ? ED.nStars(H) * 0.3 + n * 0.005 : ED.nStars(H) * 0.4 + 0.5;
+        var pr = H.stage === 'C' ? H.keys * 0.75 + ED.nStars(H) * 0.1 : ED.nStars(H);   // Stage C progress is Keys, not Stars
+        tot += H.over === 'win' ? 3 : H.over === 'lose' ? pr * 0.3 + n * 0.005 : pr * 0.4 + 0.5;
       }
       var v = tot / R + c.v * 0.002; if (v > bv) { bv = v; b = c.m; }
     });
@@ -102,7 +113,7 @@
   }
   // the in-game teammate: plain habits at 2-3 players, lookahead at 4 (the hardest count), so every count lands near the 40-70% band
   var NOISE = { 2: 8 };   // 2 players: the pair has no spare hands, so the teammate plays a little looser (score jitter) to land inside the 40-70% band
-  function teamMove(G) { var x = (G.seed ^ (G.turn * 40503)) >>> 0; return G.np >= 4 || (G.stage === 'B' && G.np >= 3) ? think(G, G.stage === 'B' && G.np >= 4 ? { k: 5, r: 8, cap: 30 } : { k: 4, r: 4, cap: 30 }) : best(G, function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }, NOISE[G.np]); }
+  function teamMove(G) { var x = (G.seed ^ (G.turn * 40503)) >>> 0; if (G.stage === 'C' && G.np >= 3) return think(G, G.np >= 4 ? { k: 3, r: 2, cap: 30 } : { k: 2, r: 1, cap: 30 }); return G.np >= 4 || (G.stage === 'B' && G.np >= 3) ? think(G, G.stage === 'B' && G.np >= 4 ? { k: 5, r: 8, cap: 30 } : { k: 4, r: 4, cap: 30 }) : best(G, function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }, NOISE[G.np]); }
   function randomMove(G, rnd) { var M = ED.legalMoves(G); return M[Math.floor((rnd || Math.random)() * M.length)]; }
   // play one whole game headless: policy 'bot' | 'random'
   function playGame(o) {

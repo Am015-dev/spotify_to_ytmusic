@@ -117,5 +117,19 @@ Hex Mother [no Prism cards; make a Gem for free], Night Count [no purple; no pow
 
 Stage B balance (node rules-test.js, 200 games each): random 0/0/0%; habits bot 49% (2p), 20% (3p), 12% (4p). The 3-4p rates are under the 40-70% band, so Stage B stays off in the UI.
 
-## Stages C-F
-Not built yet. RB: C four puzzles for Keys; D lower a Gatekeeper's HP to 0; E each player's own tasks with talk limits; F mixed objectives.
+## Stage C: the four Riddles (engine option `stage: 'C'`; off in the UI until it has screens)
+Each rule id (C1...) has a unit test with the same id in `rules-test.js`. Stage A rules apply unless a C rule changes them. The public summary only says "four puzzles for Keys", so every C rule below is DESIGNED.
+- C1 Win by 4 Keys; each Key comes from solving one Riddle. Stars no longer win. DESIGNED (RB: C four puzzles for Keys)
+- C2 Same rows and nine Eternals as Stage A (Summit, Hollow, Hearth); no Ghost Quarter, no Stage card. DESIGNED
+- C3 Stars still count (all six Stage A sources) and each gives the Star Bonus: the active player takes one purple Star card (1-9). DESIGNED (reuses B11)
+- C4 A Riddle is solved by the cards of a row at the moment it is filled (before the cards are discarded), including the card just placed and including a closing 4th-lap fill. One finished row can solve several Riddles. Each Riddle is solved once. DESIGNED
+- C5 Ladder: three neighbours in the row step by one, up or down; a Prism or ability card breaks the run. DESIGNED
+- C6 Rainbow: the number cards of the row show all five colours (a two-colour card shows both). DESIGNED
+- C7 Twins: two number cards of the row share a number (not possible on the Summit and Hollow rows, which never repeat). DESIGNED
+- C8 High Tide: the row holds four or more number cards, all 5 or higher. DESIGNED
+- C9 The 4th Key wins at once (R15 order applies). DESIGNED
+
+Stage C balance (node rules-test.js, AI team policy): 2p 57% (200 games), 3p 45% (200), 4p 53% (30); random play 0%. The team uses habits at 2p, a light lookahead at 3p (k2, r1) and 4p (k3, r2). First tries with easier Riddles gave 80%/97% (2p/4p), and with harder ones 10%/5%/37%.
+
+## Stages D-F
+Not built yet. RB: D lower a Gatekeeper's HP to 0; E each player's own tasks with talk limits; F mixed objectives.

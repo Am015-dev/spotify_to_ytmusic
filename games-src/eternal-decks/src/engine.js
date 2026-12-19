@@ -35,6 +35,17 @@
   var STARS_B = { g13: 'Gem on Eternal 1-3', g46: 'Gem on Eternal 4-6', g79: 'Gem on Eternal 7-9', r159: 'The 1-5-9 Gem' };   // B10
   var STARS = { g13: 'Gem on Eternal 1-3', g46: 'Gem on Eternal 4-6', e9: 'Ninth Eternal wakes', r159: 'The 1-5-9 Gem', lap4: 'Hearth row 4th lap', crown3: 'Third crown piece' };
 
+  // Stage C (REAL-GAME-SPEC.md C1-C8): four Riddles, each solved once by the six (or fewer) cards of a finished row; each gives a Key. test(cards) gets [{card, flip}].
+  function nrow(cs) { return cs.filter(function (x) { return x.card.k === 'n'; }); }
+  var PUZZLES = {
+    ladder:  { name: 'Ladder',   how: 'Three neighbours that step by one, up or down', test: function (cs) { for (var i = 0; i + 2 < cs.length; i++) { var a = cs[i].card, b = cs[i + 1].card, c = cs[i + 2].card;
+      if (a.k === 'n' && b.k === 'n' && c.k === 'n' && ((b.n - a.n === 1 && c.n - b.n === 1) || (a.n - b.n === 1 && b.n - c.n === 1))) return true; } return false; } },
+    rainbow: { name: 'Rainbow',  how: 'All five colours in one row', test: function (cs) { var seen = {}; nrow(cs).forEach(function (x) { x.card.c.forEach(function (c) { seen[c] = 1; }); }); return Object.keys(seen).length >= 5; } },
+    twins:   { name: 'Twins',    how: 'Two cards with the same number in one row', test: function (cs) { var n = nrow(cs); for (var i = 0; i < n.length; i++) for (var j = i + 1; j < n.length; j++) if (n[i].card.n === n[j].card.n) return true; return false; } },
+    tide:    { name: 'High Tide', how: 'A row of four or more number cards, all 5 or higher', test: function (cs) { var n = nrow(cs); return n.length >= 4 && n.every(function (x) { return x.card.n >= 5; }); } }
+  };
+  function puzzleHits(G, row, extra) { if (G.stage !== 'C') return []; var cs = row.cards.concat(extra ? [extra] : []); return Object.keys(PUZZLES).filter(function (id) { return !G.puz[id] && PUZZLES[id].test(cs); }); }
+
   function rng(G) { G.seed = (G.seed * 1103515245 + 12345) >>> 0; return ((G.seed >>> 8) & 0xffff) / 65536; }
   function shuffle(G, a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng(G) * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -63,6 +74,10 @@
     if (o.stage === 'B') {   // B1, B3, B8
       G.stage = 'B'; G.keys = 0; G.bStage = null; G.bGem = null; G.ghost = shuffle(G, Object.keys(GHOST)); G.rows[0].ghost = G.ghost[0];
       G.purple = []; for (var pn = 1; pn <= 9; pn++) G.purple.push({ id: 'ps' + pn, k: 'n', n: pn, c: ['purple'] });
+    }
+    if (o.stage === 'C') {   // C1-C3: Stage A rows, Keys from Riddles, Star Bonus purple cards
+      G.stage = 'C'; G.keys = 0; G.puz = {};
+      G.purple = []; for (var cn = 1; cn <= 9; cn++) G.purple.push({ id: 'ps' + cn, k: 'n', n: cn, c: ['purple'] });
     }
     for (var i = 0; i < 3; i++) G.bonus.push({ id: 'rp' + i, k: 'p', river: 1 });     // R8
     G.recipes = np === 3 ? ['any1', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'] : ['any2', 'any3', 'col3', 'dif3', 'n19', 'pair', 'trip', 'r159'];  // R5, R30
@@ -229,7 +244,7 @@
     return null;
   }
 
-  function star(G, k) { if (!G.stars[k]) { G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.stage === 'B') starBonus(G); } }
+  function star(G, k) { if (!G.stars[k]) { G.stars[k] = G.turn + 1; G.log.push({ ev: 'star', k: k }); if (G.stage === 'B' || G.stage === 'C') starBonus(G); } }
   // B11: a Star Bonus adds one purple Star card of the player's choice (mv.pick = its number; default the highest left) to the active hand
   function starBonus(G) {
     if (!G.purple || !G.purple.length) return;
@@ -256,7 +271,8 @@
   }
   function finishRow(G, r, mv) {
     var row = G.rows[r], S = G.seats[G.cur];
-    if (row.et.length) {                                                                    // R22-R25
+    puzzleHits(G, row).forEach(function (id) { G.puz[id] = G.turn + 1; G.keys++; G.log.push({ ev: 'puzzle', id: id }); });   // C4: a finished row solves every Riddle it fits
+    if (row.et.length) {                                                                  // R22-R25
       var id = mv.wake && row.et.indexOf(mv.wake) >= 0 ? mv.wake : row.et[0];
       row.et.splice(row.et.indexOf(id), 1);
       if (ETERNALS[id].b) {                                                                  // B5, B8: Key; the old Stage card Eternal moves to the Waking line, curse back on
@@ -304,7 +320,7 @@
     }
     G.log.unshift({ ev: 'move', seat: G.cur, mv: x });
     while (S.hand.length < 3 && S.deck.length) S.hand.push(S.deck.shift());                // R13
-    if (G.stage === 'B') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
+    if (G.stage === 'B' || G.stage === 'C') { if (G.keys >= 4) { G.over = 'win'; G.why = 'Four Keys turn. The Ghost Quarter is awake.'; return true; } }   // B1, B13
     else if (nStars(G) >= 4) { G.over = 'win'; G.why = 'Four Stars shine. You woke the Eternals together.'; return true; }   // R15
     if (G.lost) { G.over = 'lose'; G.why = G.lost; return true; }
     G.turn++; G.cur = (G.cur + 1) % G.np;                                                   // R11
@@ -325,7 +341,7 @@
     return bad;
   }
   var API = { COLS: COLS, ETERNALS: ETERNALS, ROWS: ROWS, ROWS_B: ROWS_B, GHOST: GHOST, BRECIPES: BRECIPES, STARS_B: STARS_B, ghostWhy: ghostWhy, RECIPES: RECIPES, STARS: STARS, newGame: newGame, legalMoves: legalMoves, isLegal: isLegal, play: play,
-    fieldOk: fieldOk, fieldWhy: fieldWhy, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
+    PUZZLES: PUZZLES, puzzleHits: puzzleHits, fieldOk: fieldOk, fieldWhy: fieldWhy, recipeOk: recipeOk, cursed: cursed, openSpaces: openSpaces, gemTargets: gemTargets, nStars: nStars, setDisc: setDisc, cardsLeft: cardsLeft,
     setWidth: function (w) { W = w; }, checkInvariants: checkInvariants, clone: clone, rng: rng, eternalDeck: eternalDeck, isPrism: isPrism, cardCols: cardCols };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.ED = API;
 })(this);
