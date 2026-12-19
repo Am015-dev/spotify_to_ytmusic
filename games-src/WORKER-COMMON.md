@@ -8,3 +8,6 @@ Read games-src/BOARD-FEEL.md before changing any game main view.
 
 ## PRE-PUSH GATE (hard, 19 Dec 18:30): `bash games-src/scripts/prepush-gate.sh <slug>` must print GATE PASS before you push.
 Pre-existing failures are not excused. Paste the printed gate-wide row into your final report; a report without it is rejected and the work goes back. A game with owner notes (games-src/OWNER-NOTES) also needs the play-bot check (scripts/playbot.js, once it exists) with rules + >=2 legal choices per turn + greedy beats random >=65%.
+
+## Before every commit (one bad file blocks everyone's build)
+Run `git diff --cached --name-only | xargs -r du -k | awk '$1>400'`: any line printed is a file over 400 KB. Do not commit it: generated files go in games-src/.gitignore.
