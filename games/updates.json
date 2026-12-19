@@ -1,5 +1,87 @@
 [
  {
+  "date": "2026-12-19",
+  "game": "doorkick",
+  "title": "Doorkick Dungeon: big hands",
+  "items": [
+   "Hands of 9 or more cards now fit the screen"
+  ],
+  "check": "Gear up with a full hand"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "shortfuse",
+  "title": "Short Fuse: polish",
+  "items": [
+   "Cleaner menus and help"
+  ],
+  "check": "Open the help card"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "redline",
+  "title": "Redline Rally: polish",
+  "items": [
+   "Clearer corner warnings and results"
+  ],
+  "check": "Take a corner at speed"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "vinegrave",
+  "title": "Vinegrave: polish",
+  "items": [
+   "Market, guardian and result screens tidied"
+  ],
+  "check": "Play a round and open the market"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "approach",
+  "title": "Final Approach: polish",
+  "items": [
+   "Cleaner phone layout and readable briefing"
+  ],
+  "check": "Open the flight briefing"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "wickdeep",
+  "title": "Wickdeep: gate fix",
+  "items": [
+   "Walking onto a door tile now works every time"
+  ],
+  "check": "Pick two cards and walk to the door"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "sands-of-qamar",
+  "title": "Sands of Qamar: round 3 fixes",
+  "items": [
+   "Clearer bid chips and layout"
+  ],
+  "check": "Play a round on your phone"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "eternal-decks",
+  "title": "Eternal Decks is now a co-op card game",
+  "items": [
+   "Play cards to three rows and a river, give cards, wake the Eternals together",
+   "Light four Stars to win Stage A"
+  ],
+  "check": "Start Stage A and place a card"
+ },
+ {
+  "date": "2026-12-19",
+  "game": "gloamwar",
+  "title": "Basileia: real-game rules and clearer table",
+  "items": [
+   "Teaching chapters, rules closer to the war game, rival dice and Watch box at the table edge"
+  ],
+  "check": "Play chapter 1 on your phone"
+ },
+ {
   "date": "2026-12-11",
   "game": "doorkick-dungeon",
   "title": "Doorkick Dungeon: big hands",
