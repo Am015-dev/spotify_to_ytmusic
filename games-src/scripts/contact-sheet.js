@@ -21,7 +21,7 @@ const AUDIT = function (MINPX) {
   const rgba = s => { const m = String(s).match(/[\d.]+/g); return m && m.length >= 3 ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null; };
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode());) {
-    const t = n.textContent.trim(); const e = n.parentElement; if (!t || !e || e.closest('canvas,script,style,noscript,#gxscn-tag,#gxlab-bar,[data-gx-skip]')) continue;
+    const t = n.textContent.trim(); const e = n.parentElement; if (!t || !e || e.closest('canvas,script,style,noscript,defs,symbol,#gxscn-tag,#gxlab-bar,[data-gx-skip]')) continue;
     const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') continue;
     const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width < 2 || b.height < 2) continue;
     let op = 1, sc = 1, bg = null, img = false;
@@ -47,9 +47,9 @@ const AUDIT = function (MINPX) {
     for (const i of reg) if (shots.length < 12 && !shots.some(x => x[0] === i)) shots.push([i, `?scn=${i}`]);
   }
   for (const [id, q] of shots) {
-    const c = await b.newContext({ viewport: VP, hasTouch: mob, isMobile: mob, serviceWorkers: 'block' }); await turbo(c);
+    const c = await b.newContext({ viewport: VP, hasTouch: mob, isMobile: mob, serviceWorkers: 'block' }); if (id !== 'menu') await turbo(c);   // 'menu' walks every surface with GXS.wait budgets in Date.now(): turbo's 100x clock would time them out in ~0.2 s
     const p = await c.newPage(); if (SAT || SAB) { const cdp = await c.newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: SAT, bottom: SAB, left: 0, right: 0 } }).catch(() => { }); } const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 80)));
-    await p.goto(`${BASE}/${slug}/${q}`); await p.waitForTimeout(450); if (q) { await p.waitForFunction(() => window.GXSCN && window.GXSCN.ready, null, { timeout: 15000 }).catch(() => { }); await p.waitForTimeout(250); }   // scenario setup done (drawers open, art painted) before the shot
+    await p.goto(`${BASE}/${slug}/${q}`); await p.waitForTimeout(450); if (q) { await p.waitForFunction(() => window.GXSCN && window.GXSCN.ready, null, { timeout: id === 'menu' ? 60000 : 15000 }).catch(() => { }); await p.waitForTimeout(250); }   // scenario setup done (drawers open, art painted) before the shot
     const au = await p.evaluate(`(${AUDIT})(${MINPX})`), f = au.lines; T += au.tiny; L += au.low; H += au.hard;
     await p.screenshot({ path: path.join(dir, `${id}.png`) });
     if (f.length || errs.length) flags.push(`${id}: ${errs.join(' | ')} ${f.join(' | ')}`);
