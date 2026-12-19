@@ -40,3 +40,22 @@
 .gxst-inslot .gxst-stars{margin:4px 10px 0;font-size:20px}
 .gxst-inslot .gxst-ft{padding:4px 8px 6px}
 .gxst-inslot .gxst-btn{min-height:38px;padding:0 12px}
+
+/* dock (opt-in, GXST.init({dock})): a compact full-width band; goal on the left, buttons on the right; arrow on the edge points at the hinted target */
+.gxst-card.gxst-docked{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;touch-action:auto}
+.gxst-docked>*{grid-column:1}
+.gxst-docked>.gxst-hd{grid-column:1/-1}
+.gxst-docked .gxst-hd{cursor:default}
+.gxst-docked .gxst-ib{width:44px;height:40px}
+.gxst-docked .gxst-btn{padding:0 10px}
+.gxst-docked>.gxst-ft{grid-column:2;grid-row:2/span 6;flex-direction:row;align-self:center;gap:6px;padding:6px 8px}
+.gxst-docked>.gxst-ft>.gxst-sp{display:none}
+.gxst-docked .gxst-say,.gxst-docked .gxst-goal{margin:6px 10px}
+.gxst-docked .gxst-hint,.gxst-docked .gxst-msg,.gxst-docked .gxst-rule{margin:2px 10px 6px}
+.gxst-docked .gxst-stars{margin:6px 10px 0;font-size:22px}
+.gxst-docked .gxst-list{max-height:min(40vh,320px)}
+.gxst-docked.gxst-picker>.gxst-list{grid-column:1/-1}
+.gxst-card.gxst-docked.gxst-min{display:block}
+.gxst-docked.gxst-arrow::after{content:"";position:absolute;left:var(--gxst-ax,50%);width:0;height:0;border:10px solid transparent;transform:translateX(-50%);pointer-events:none}
+.gxst-dock-top.gxst-arrow::after{top:100%;border-top-color:var(--gxst-head)}
+.gxst-dock-bottom.gxst-arrow::after{bottom:100%;border-bottom-color:var(--gxst-head)}

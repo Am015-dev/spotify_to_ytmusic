@@ -82,7 +82,7 @@ function seatEl(s, act, mk) {
   const t = !p.pingUsed && G.comm !== 'none' ? pingTok(s, 18) : null; if (t) { t.classList.add('pk'); av.append(t); }   // seats show only a ready token (green, as on your own 'Signal ready' pill); a spent one disappears
   b.append(h('span.top', av, h('span.nm', p.name)), h('span.bdgs', h('span.bdg.n', { html: CARD_ICO + '<b>' + p.hand.length + '</b><span class="bl">' + (p.hand.length === 1 ? 'card' : 'cards') + '</span>', title: p.hand.length + ' cards left' }), h('span.bdg.t', { html: TRICK_ICO + '<b>' + won + '</b><span class="bl">' + (won === 1 ? 'trick' : 'tricks') + '</span>', title: won + ' tricks won' })));
   const sh = shownEl(s); if (sh) b.append(h('span.pg', sh));
-  const js = jobs(s), jb = h('span.jobs'); js.slice(0, 2).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 2) jb.append(h('span.jc.more', '+' + (js.length - 2)));
+  const js = jobs(s), jb = h('span.jobs.gx-pills'); js.slice(0, 2).forEach(i => jb.append(jobChip(i, { opp: 1 }))); if (js.length > 2) jb.append(h('span.jc.more', '+' + (js.length - 2)));
   b.append(jb);
   if (act === s && G.phase === 'play' && p.ai && !UI.busy && !UI.fz) b.append(h('span.thk', 'Thinking…'));
   return b;
