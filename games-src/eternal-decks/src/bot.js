@@ -102,7 +102,7 @@
   }
   // the in-game teammate: plain habits at 2-3 players, lookahead at 4 (the hardest count), so every count lands near the 40-70% band
   var NOISE = { 2: 8 };   // 2 players: the pair has no spare hands, so the teammate plays a little looser (score jitter) to land inside the 40-70% band
-  function teamMove(G) { var x = (G.seed ^ (G.turn * 40503)) >>> 0; return G.np >= 4 ? think(G, { k: 4, r: 4, cap: 30 }) : best(G, function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }, NOISE[G.np]); }
+  function teamMove(G) { var x = (G.seed ^ (G.turn * 40503)) >>> 0; return G.np >= 4 || (G.stage === 'B' && G.np >= 3) ? think(G, G.stage === 'B' && G.np >= 4 ? { k: 5, r: 8, cap: 30 } : { k: 4, r: 4, cap: 30 }) : best(G, function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }, NOISE[G.np]); }
   function randomMove(G, rnd) { var M = ED.legalMoves(G); return M[Math.floor((rnd || Math.random)() * M.length)]; }
   // play one whole game headless: policy 'bot' | 'random'
   function playGame(o) {
