@@ -25,7 +25,9 @@ for f, p in SRC.items():
     else: src = rd(p)
     if f == 'data.js': src = pre + src
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
-out = h + body
+for _f in (os.path.join(S, 'dev.js'), os.path.join(SP, 'shell', 'gx-devreport.js')):   # dev bug notes: inert unless ?dev=1
+    body = body.replace('</body>', '<script>\n' + rd(_f).replace('</script', '<\\/script') + '\n</script>\n</body>', 1)
+out = (h + body).replace('__GX_BUILD_MD5__', __import__('hashlib').md5((h + body).encode('utf-8')).hexdigest())
 open(os.path.join(D, 'wildmark.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
 print('wildmark.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present;', len(music), 'music files')
