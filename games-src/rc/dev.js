@@ -6,7 +6,7 @@
     if (typeof G === 'undefined' || !G) return { summary: { screen: 'no game (title or menu)' } };
     var full; try { full = JSON.parse(JSON.stringify(G)); } catch (e) { full = null; }
     var last = G.log ? G.log.slice(-5) : [];
-    return { summary: { phase: G.phase, round: G.round, rounds: G.rounds, first: G.first, seed: G.seed, over: !!G.over, scen: G.scen || null, pending: G.q ? (G.q.kind || G.q.k || true) : null,
+    return { summary: { phase: G.phase, round: G.round, rounds: G.rounds, first: G.first, seed: G.seed, over: !!G.over, scen: G.scen || null, placed: (function () { try { return Array.from(placedIds()).sort(); } catch (e) { return null; } })(), pending: G.q ? (G.q.kind || G.q.k || true) : null,
         lastLog: last }, G: full };
   };
 })();

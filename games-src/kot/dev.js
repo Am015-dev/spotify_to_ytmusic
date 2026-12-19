@@ -5,7 +5,7 @@
   window.GXDEV_GAME = function () {
     var g = (typeof G !== 'undefined') ? G : null; if (!g || !g.pl) return { summary: { screen: 'no game (title or menu)' } };
     var full; try { full = JSON.parse(JSON.stringify(g)); } catch (e) { full = null; }
-    return { summary: { phase: g.phase, step: g.step, active: g.active, human: !!(g.pl[g.active] && g.pl[g.active].human), seed: g.seed, over: !!g.over,
+    return { summary: { phase: g.phase, step: g.step, active: g.active, human: !!(g.pl[g.active] && g.pl[g.active].human), seed: g.seed, over: !!g.over, rolls: g.rolls, dice: (g.dice || []).map(function (d) { return d.f + (d.t ? '*' : '') + (d.fz ? '#' : ''); }), market: g.market,
         players: g.pl.map(function (p) { return { seat: p.i, monster: p.m, hp: p.hp, vp: p.vp, en: p.en, alive: p.alive, human: !!p.human }; }),
         lastLog: (g.log || []).slice(0, 5).map(function (l) { return l.t; }) }, G: full };
   };
