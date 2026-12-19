@@ -50,6 +50,12 @@
     } else if (m.t === 'river') {
       v = c.k === 'ab' ? -16 : c.k === 'p' ? -20 : (fieldable(G, c) ? -12 : -5); if (me >= 8 && c.k === 'n') v += 6;
       v += riverRisk(1);
+    } else if (m.t === 'strike') {   // Stage D: a pair hits the Gatekeeper for 2; cheap when the hand is full of pairs, bad when the River is nearly full
+      var sc = m.cards.map(function (id) { return byId(S, id); });
+      v = 12 + (G.hp <= 2 ? 80 : 0) + 3 * (G.hpMax - G.hp > 0 ? 1 : 0) - 7 * sc.length + 14;
+      sc.forEach(function (k) { if (k.k === 'p') v -= 10; if (k.k === 'n' && !fieldable(G, k)) v += 4; });
+      if (me - 2 < 2) v -= 10;
+      v += riverRisk(2);
     } else if (m.t === 'gem') {
       var w = m.to === 'B' ? { id: G.bStage } : G.woke[m.to], cards = m.cards.map(function (id) { return byId(S, id); }), cu2 = curseOf(w.id);
       v = 14 + 40 * starNew(G, m.rec, m.to) + HARM[w.id] * 2 - 7 * cards.length;
@@ -104,7 +110,7 @@
         H.seed = (rnd() * 4294967295) >>> 0;
         ED.play(H, c.m); var n = 0;
         while (!H.over && n < cap) { var s0 = H.cur; ED.play(H, best(H, rnd)); signal(H, s0); n++; }
-        var pr = H.stage === 'C' ? H.keys * 0.75 + ED.nStars(H) * 0.1 : ED.nStars(H);   // Stage C progress is Keys, not Stars
+        var pr = H.stage === 'D' ? (H.hpMax - H.hp) / H.hpMax * 3 : H.stage === 'C' ? H.keys * 0.75 + ED.nStars(H) * 0.1 : ED.nStars(H);   // Stage C progress is Keys, not Stars
         tot += H.over === 'win' ? 3 : H.over === 'lose' ? pr * 0.3 + n * 0.005 : pr * 0.4 + 0.5;
       }
       var v = tot / R + c.v * 0.002; if (v > bv) { bv = v; b = c.m; }
