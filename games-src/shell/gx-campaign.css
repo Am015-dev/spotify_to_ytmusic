@@ -45,7 +45,7 @@
 .gxc-road-edge{stroke:rgba(90,58,24,.45);stroke-width:26px}
 .gxc-road-fill{stroke:var(--gxc-road);stroke-width:20px}
 .gxc-road-dash{stroke:#f6e6c2;stroke-width:3px;stroke-dasharray:2 10;opacity:.85}
-.gxc-act{position:absolute;left:12px;right:12px;height:38px;margin-top:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.gxc-act{position:absolute;left:12px;right:12px;min-height:38px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(90deg,transparent,rgba(60,38,14,.82) 15%,rgba(60,38,14,.82) 85%,transparent);color:#fbefd6;z-index:2;text-align:center;line-height:1.1}
 .gxc-act b{font-size:14px;letter-spacing:.04em}
 .gxc-act small{font-size:14px;line-height:1.25;opacity:.85;white-space:normal;max-width:100%;padding:0 18px}
@@ -78,9 +78,11 @@
 .gxc-stars.big .gxc-st.on:nth-child(2){animation-delay:.25s}.gxc-stars.big .gxc-st.on:nth-child(3){animation-delay:.5s}
 @keyframes gxc-pop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
 /* sheets and toasts sit over the map */
-.gxc-sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:88%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;z-index:5;padding:16px 16px calc(16px + var(--sab,env(safe-area-inset-bottom,0px)));
-  background:linear-gradient(#f6e9cb,var(--gxc-paper));border-radius:var(--gxc-radius) var(--gxc-radius) 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5);animation:gxc-up .22s ease-out}
-@keyframes gxc-up{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.gxc-scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,5,3,.66);animation:gxc-fade .18s ease-out}
+.gxc-sheet{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;box-sizing:border-box;padding:16px;
+  background:linear-gradient(#f6e9cb,var(--gxc-paper));border-radius:var(--gxc-radius);box-shadow:0 14px 48px rgba(0,0,0,.6);animation:gxc-up .22s ease-out}
+@keyframes gxc-fade{from{opacity:0}to{opacity:1}}
+@keyframes gxc-up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .gxc-sheet h3{margin:0 0 4px;font-family:var(--gxc-head);font-size:21px;line-height:1.15}
 .gxc-sh-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .gxc-sh-t{min-width:0}.gxc-sh-t small{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--gxc-dim);font-weight:700}
@@ -94,6 +96,14 @@
 .gxc-slist li{display:flex;gap:8px;align-items:center;padding:4px 0}
 .gxc-slist i{font-style:normal;font-size:18px;color:rgba(60,38,14,.25)}
 .gxc-slist li.on i{color:var(--gxc-gold);text-shadow:0 1px 0 #9c6a12}
+.gxc-sheet .gxc-sh-t,.gxc-sheet .gxc-slist,.gxc-sheet>.gxc-small,.gxc-sheet>p,.gxc-sheet .gxc-rw{background:#fbf1dc;color:#2a1d10;border-radius:10px;padding:6px 10px;text-shadow:none}
+.gxc-sheet .gxc-sh-t small,.gxc-sheet .gxc-sh-t .gxc-dim,.gxc-sheet>.gxc-dim{color:#5a4630;opacity:1}
+.gxc-sheet .gxc-sh-t h3{color:#2a1d10}
+.gxc-sheet .gxc-goal{background:#e4efd9;color:#1f2a14;border-color:#7fa877;text-shadow:none}
+.gxc-sheet .gxc-twist{background:#f7e3e5;color:#3a1218;text-shadow:none}
+.gxc-sheet .gxc-twist b{color:#7a2a35}
+.gxc-sheet .gxc-slist{font-size:15px}.gxc-sheet .gxc-slist i{color:#6b5638;text-shadow:none}.gxc-sheet .gxc-slist li.on i{color:#8a5a00}
+.gxc-sheet .gxc-tag{color:#2a1d10}
 .gxc-rw{list-style:none;padding:0;margin:8px 0}.gxc-rw li{padding:6px 0;border-bottom:1px solid var(--gxc-line)}
 .gxc-toast{position:absolute;left:50%;bottom:calc(24px + var(--sab,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);z-index:9;background:rgba(30,20,10,.92);color:#fbefd6;padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px);text-align:center}
 /* ---- story scene ---- */
@@ -145,4 +155,10 @@ html.gx-reduce .gxc *,html.gx-noanim .gxc *{animation:none!important;transition:
   .gxc-path{max-width:min(860px,66vw)}
   .gxc-sheet{max-width:min(760px,60vw)}
   .gxc-lab{max-width:220px}
+}
+/* PC (any orientation): dialog text 16px+ */
+@media (min-width:1024px){
+  .gxc-sheet,.gxc-sheet .gxc-slist,.gxc-sheet .gxc-goal,.gxc-sheet .gxc-twist,.gxc-sheet .gxc-goal b,.gxc-sheet .gxc-twist b,.gxc-sheet .gxc-sh-t small,.gxc-sheet .gxc-dim,.gxc-sheet .gxc-tag,.gxc-sheet .gxc-small{font-size:16px}
+  .gxc-sheet h3{font-size:24px}
+  html body .gxc .gxc-sheet small{font-size:16px!important}   /* beats game-wide small{max(14px,.9em)!important} */
 }
