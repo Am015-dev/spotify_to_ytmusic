@@ -1,5 +1,5 @@
 /* Meadowfold look: PAPER-CUT DIORAMA. Pastel cut paper, white paper rims, soft drop shadows, warm ink. Text >= 12 px on phones. */
-:root{--gx-bg:#f3e9da;--gx-bar:#fffaf0;--gx-panel:#fffaf0;--gx-ink:#4a3b2e;--gx-accent:#e8907e;--gx-dock-w:360px;--gx-bar-h:52px;--ink:#4a3b2e;--soft:#7d6a58;--paper:#fffaf0;--mint:#cfe5c4;--peach:#f6c2b6;--sky:#d9ecf5;--gold:#f2d675;
+:root{--gx-bg:#f3e9da;--gx-bar:#fffaf0;--gx-panel:#fffaf0;--gx-ink:#4a3b2e;--gx-accent:#e8907e;--gx-dock-w:360px;--gx-bar-h:52px;--ink:#4a3b2e;--soft:#5e4c3c;--paper:#fffaf0;--mint:#cfe5c4;--peach:#f6c2b6;--sky:#d9ecf5;--gold:#f2d675;
   --sh:0 2px 0 rgba(255,255,255,.9) inset,0 3px 8px rgba(90,70,50,.18),0 1px 2px rgba(90,70,50,.2)}
 html,body{background:var(--gx-bg);color:var(--ink);font-family:'Alegreya Sans','Trebuchet MS',system-ui,sans-serif;font-size:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{background:linear-gradient(180deg,var(--sky) 0%,#f7eedf 55%,#efe2cc 100%)}
@@ -468,8 +468,9 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 .htok.fresh:nth-of-type(2){animation-delay:.08s}.htok.fresh:nth-of-type(3){animation-delay:.16s}
 @keyframes mfin{0%{transform:translateY(-40px) scale(.3);opacity:0}100%{opacity:1}}
 #endB{min-height:56px;padding:8px 22px;font-size:18px;border-radius:28px}
-#undoB{flex:0 0 auto;width:56px;height:56px;padding:0;border-radius:50%;background:#fffaf0;border:2px solid #e6d6bd;display:flex;align-items:center;justify-content:center}
-#undoB svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#undoB{flex:0 0 auto;min-width:56px;height:56px;padding:0 16px 0 12px;gap:6px;border-radius:28px;background:#fffaf0;border:2px solid #e6d6bd;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--ink)}
+#undoB svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#undoB:disabled{cursor:default;background:#f1e8d8;border-style:dashed;color:var(--soft)}#undoB:disabled svg{stroke:var(--soft)}
 @media (max-width:759px){
   #topbar{padding-right:4px}
   #barstat{flex-direction:row;flex-wrap:wrap}
@@ -659,3 +660,6 @@ html:has(.gx-drawer.on) .gxst-q{visibility:hidden}
   .pp :is(.tab,.tab em,h3,p,em,b,.sl,.sd,.lad,.lad b,th,td,.endbox,.small){font-size:16px!important}
   .small,.gx-drawer small{font-size:16px!important}
 }
+.gxst-card{transition:none!important}
+#undoB span{pointer-events:none}
+@media (max-width:480px){#undoB{min-width:0;height:48px;padding:0 8px 0 6px;font-size:14px;gap:4px}#undoB svg{width:20px;height:20px}#endB{padding:8px 12px;font-size:16px}}
