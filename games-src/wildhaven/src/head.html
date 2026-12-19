@@ -424,6 +424,20 @@ body.wh-motion .wh-visitor{transition:none}
 .gx-drawer .wh-solo{color:var(--ink);text-align:left}
 @media (min-width:1000px){.wh-start .wh-tbox{margin-bottom:4vh}.wh-tile{min-height:132px}.wh-tile b{font-size:21px}.wh-tile small{font-size:16px}}
 @media (min-width:1024px){html body .wh-tiles .wh-tile small{font-size:16px!important}}/* the shell's small-text rule shrank these to 14.4px on PC */
+/* owner 19 Dec: title = a framed zoo picture beside (PC) or above (phone) the logo; labelled Settings pill */
+#wh-title .wh-gear{width:auto;min-width:52px;border-radius:26px;padding:0 16px 0 12px;gap:8px;font-weight:700;font-size:16px}
+#wh-title.wh-start.wh-hashero{justify-content:flex-end;align-items:center;padding-top:120px}
+.wh-start.wh-hashero .wh-tbox{flex:1 1 auto;min-height:0;justify-content:flex-end;margin-bottom:0}
+.wh-start .wh-thero{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:cover;border-radius:18px;border:2px solid rgba(243,223,166,.55);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (orientation:portrait) and (max-height:640px){.wh-start.wh-hashero .wh-tbox{gap:10px}.wh-start.wh-hashero .wh-tile{min-height:96px;padding:8px 4px}.wh-start.wh-hashero .wh-big{min-height:56px}.wh-start.wh-hashero .ttl{font-size:44px!important}}
+@media (orientation:landscape) and (min-width:900px){
+#wh-title.wh-start.wh-hashero{justify-content:flex-start;padding:124px 3vw 36px}
+.wh-start.wh-hashero .wh-tbox{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(380px,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:clamp(24px,3vw,56px);row-gap:18px;align-items:center;justify-items:center;width:min(94vw,1900px);max-width:none;height:100%;background:rgba(16,32,22,.86);border:2px solid rgba(243,223,166,.35);border-radius:24px;padding:clamp(18px,2vw,40px)}
+.wh-start.wh-hashero .wh-thero{grid-column:1;grid-row:1/-1;height:100%;align-self:stretch}
+.wh-start.wh-hashero .wh-tbox>:not(.wh-thero){grid-column:2}
+.wh-start.wh-hashero .ttl{grid-row:2}.wh-start.wh-hashero .tag{grid-row:3}.wh-start.wh-hashero .wh-big{grid-row:4}.wh-start.wh-hashero .wh-tiles{grid-row:5}
+.wh-start.wh-hashero .ttl{font-size:clamp(48px,5.4vw,104px)!important}
+}
 
 /* lessons: one glowing target; the rest goes quiet */
 .wh-lmute{opacity:.5;filter:saturate(.6)}
