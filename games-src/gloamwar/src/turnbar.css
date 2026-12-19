@@ -38,3 +38,10 @@
 #twPtr[hidden] { display: none; }
 @keyframes twpulse { 50% { transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { #twPtr { animation: none; } }
+@media (max-width: 899px) and (max-height: 640px) {   /* short phones: playable cards shrink to title cards so the board keeps >= 55% of the screen */
+  body.t2 #t2tray .t2card { height: 62px !important; }
+  body.t2 #t2tray .t2card .art { display: none; }
+}
+@media (max-width: 899px) and (orientation: portrait) {   /* board-first: whatever the tray holds (hand, Watch dice, split tokens), the board keeps >= 55% of a portrait screen; the tray scrolls */
+  body.t2 #t2tray { max-height: calc(45vh - 92px); overflow-y: auto; flex-shrink: 0; }
+}
