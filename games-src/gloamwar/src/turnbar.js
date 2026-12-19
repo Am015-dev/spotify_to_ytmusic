@@ -156,12 +156,16 @@ TW.guide.tick = function () {
 };
 TW.place = function (r, cw, ch) {   // the coach card goes where it hides neither the named thing nor anything that glows or can be tapped now
   var W = innerWidth, H = innerHeight, cl = function (v, a, b) { return Math.round(Math.max(a, Math.min(b, v))); }, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  var avoid = [r].concat([].map.call(document.querySelectorAll('.pulse, .tgt, .t2pulse, #twActs .twr, #t2top button, #t2tray .t2d, #t2tray .t2card'), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width > 0; }));
-  var cand = [[cx - cw / 2, r.bottom + 12], [cx - cw / 2, r.top - ch - 12], [r.left - cw - 16, cy - ch / 2], [r.right + 16, cy - ch / 2], [8, 8], [W - cw - 8, 8], [8, H - ch - 8], [W - cw - 8, H - ch - 8]];
+  var R = function (sel) { return [].map.call(document.querySelectorAll(sel), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width > 0; }); };
+  var hard = R('#t2top button, #t2rim > *, .t2say, #twActs .twr, #t2tray .t2d, #t2tray .t2card, #t2tray .tgt, #t2tray button, #company'), soft = R('.pulse, .tgt, .t2pulse');
+  var avoid = [r].concat(hard, soft), wt = function (k) { return k === 0 ? 400 : k <= hard.length ? 40 : 1; };   // the named thing, then buttons and tracks, then glowing map regions
+  var bd = (document.getElementById('board') || document.body).getBoundingClientRect();
+  var cand = [[cx - cw / 2, r.bottom + 12], [cx - cw / 2, r.top - ch - 12], [r.left - cw - 16, cy - ch / 2], [r.right + 16, cy - ch / 2],
+    [bd.left + (bd.width - cw) / 2, bd.top + 36], [bd.left + (bd.width - cw) / 2, bd.top + bd.height / 2 - ch / 2], [bd.left + (bd.width - cw) / 2, bd.bottom - ch - 12], [bd.left + 12, bd.top + 36], [bd.right - cw - 12, bd.bottom - ch - 12]];
   var best = null, bo = 1e12;
   cand.forEach(function (p) {
     var x = cl(p[0], 8, W - cw - 8), y = cl(p[1], 8, H - ch - 8), o = 0;
-    avoid.forEach(function (q, k) { var a = Math.max(0, Math.min(x + cw, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + ch, q.bottom) - Math.max(y, q.top)); o += a * (k === 0 ? 50 : 1); });
+    avoid.forEach(function (q, k) { var a = Math.max(0, Math.min(x + cw, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + ch, q.bottom) - Math.max(y, q.top)); o += a * wt(k); });
     if (o < bo) { bo = o; best = [x, y]; }
   });
   return best;

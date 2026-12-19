@@ -45,3 +45,4 @@
 @media (max-width: 899px) and (orientation: portrait) {   /* board-first: whatever the tray holds (hand, Watch dice, split tokens), the board keeps >= 55% of a portrait screen; the tray scrolls */
   body.t2 #t2tray { max-height: calc(45vh - 92px); overflow-y: auto; flex-shrink: 0; }
 }
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim .t2tr em { font-size: 16px !important; } }   /* UI-BAR 1: >= 16px at >= 1024 wide */
