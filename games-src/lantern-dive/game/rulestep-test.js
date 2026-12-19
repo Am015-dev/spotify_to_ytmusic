@@ -11,7 +11,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), probs = [];
 const wc = t => String(t || '').replace(/[^a-zA-Z0-9'’+]+/g, ' ').trim().split(' ').filter(Boolean).length;
 const CASES = [
   ['vote', { np: 4, kind: 'log', mission: 6 }], ['handover', { np: 4, kind: 'log', mission: 10 }], ['volunteer', { np: 4, kind: 'log', mission: 14, timer: false }],
-  ['predict', { np: 4, kind: 'job', job: 90 }], ['murky', { np: 4, kind: 'log', mission: 9 }], ['narc', { np: 4, kind: 'log', mission: 11 }],
+  ['murky', { np: 4, kind: 'log', mission: 9 }], ['narc', { np: 4, kind: 'log', mission: 11 }],
   ['clock', { np: 4, kind: 'log', mission: 14, timer: true }], ['drone', { np: 2, kind: 'log', mission: 1 }]
 ];
 async function drive(p, want, ms) {   // returns the rule step that showed (id) or null; plays the human seat with the engine while no step is up

@@ -308,6 +308,14 @@ def main():
             for l in lines: print("[feel] " + l, flush=True)
             if r.returncode != 0: status[s], why[s] = "FAIL", "feel-audit: " + "; ".join(l.split(" ", 2)[2][:40] for l in lines if l.startswith("FAIL"))[:160] if lines else "feel-audit crashed"
 
+    if a.deploy and srv and not a.no_check and os.environ.get("GATE_WIDE", "1") == "1":  # 3e. gate-wide: large PC (2048x1146 @1 and @1.25, 1920, 2560) + real title->play->12 actions + lessons. WARNING only for now (owner bug notes 19 Dec); GATE_WIDE=0 skips
+        gw = [x for x in ok if status[x] == "PASS"]
+        if gw:
+            code, tail = timed("all" if len(gw) > 1 else gw[0], "gate-wide", lambda: run_check(["node", str(SCRIPTS / "gate-wide.js"), ",".join(gw), "--base", base, "--out", str(out / ".gate-wide"), "--report", str(out / ".gate-wide" / "gate-wide.md")], str(SRC), env, out / ".check" / "gate-wide.log", 3600))
+            for l in (out / ".check" / "gate-wide.log").read_text().splitlines():
+                p_ = l.split()
+                if len(p_) == 11 and p_[0] in gw and p_[-1].isdigit() and p_[-1] != "0": print(f"[gate-wide] {p_[0]:18} WARN {p_[-1]} failures (fill dead distort contrast covered overlap btnside flow tut = {' '.join(p_[1:10])}); see {out / '.gate-wide' / 'gate-wide.md'}", flush=True)
+
     if a.deploy and not a.no_look:  # 3b. look check + axe: only NEW severe findings block. "New" = not in look-known/<slug>.json (committed, rewritten on every successful deploy; no live re-measurement)
         env = dict(os.environ); env.setdefault("NODE_PATH", "/opt/node-tools/node_modules")
         mode = "all" if a.full else "phone"

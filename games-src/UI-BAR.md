@@ -24,3 +24,5 @@ campaign map, chapter/boss intros, board, hand, end/win/lose screen. At 5 sizes:
 Proof: `?scn=menu` passes at all 5 projects (`SCN_SLUGS=<slug> node_modules/.bin/playwright test --project=phone-s --project=phone
 --project=tablet --project=pc --project=wide -g menu`). Where the test cannot see a rule (5, 6, 7), check it in the DOM with a small
 ?scn= check of your own. No screenshots.
+
+Large PC + real flow (owner, 19 Dec 2026): `node games-src/scripts/gate-wide.js <slug|all>` (2048x1146 at DPR 1 and 1.25, 1920x1080, 2560x1440; fill >= 55%, dead bands, distortion > 8%, pixel contrast + axe, covered/overlap, button side, title -> Play -> 12 actions, lesson targets). Ranked results: REVIEWS/gate-wide.md. build-all --deploy runs it as a warning.

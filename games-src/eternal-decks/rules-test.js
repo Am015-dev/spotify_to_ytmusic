@@ -92,6 +92,10 @@ function row(G, r, cards) { G.rows[r].cards = cards.map(c => ({ card: c, flip: f
 { const G = G0(); G.bonus = []; G.discard = [N(3), P()]; hand(G, [AB('mirror')]); ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id }); T('R39', G.bonus.length === 1 && G.bonus[0].k === 'p'); }
 { const G = G0(); const x = N(5, 'blue'); row(G, 0, [N(2), x]); hand(G, [AB('maze')]); ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, row: 0, idx: 1 });
   T('R40', G.rows[0].cards[1].card.ab === 'maze' && G.seats[0].hand.some(c => c.id === x.id) && fld(G, N(3, 'blue'), 0)); }
+// owner note 20261219-170402 "rules do not apply": a Mazehorn counts as a Prism on the Field (R40), so an uncovered Brewmother curse (no Prisms, R21) blocks the swap; a Gem lifts it
+{ const G = G0(); row(G, 0, [N(2), N(5, 'blue')]); G.woke = [{ id: 'brew', gem: null, by: 0 }]; hand(G, [AB('maze')]);
+  const a = !has(G, m => m.t === 'ab') && !ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, row: 0, idx: 1 }) && G.rows[0].cards[1].card.k === 'n';
+  G.woke[0].gem = 'any2'; T('R40b', a && has(G, m => m.t === 'ab' && m.row === 0), 'Mazehorn swap under the no-Prism curse'); }
 { const G = G0(); G.river = [N(1), N(2), N(3)]; const ids = G.river.slice(1).map(c => c.id); hand(G, [AB('coil')]); ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, take: ids });
   T('R41', G.river.length === 1 && ids.every(id => G.seats[0].hand.some(c => c.id === id))); }
 // --- stars

@@ -77,3 +77,28 @@ const TRAY={was:{},last:{}};
   for(const s in TRAY.last){const e=document.querySelector(`#grid .tile[data-tile="${TRAY.last[s]}"]`);if(!e||!G.pl[s])continue;
     e.insertAdjacentHTML('beforeend',`<i class="lastmk" style="--pc:${PCOL[s]};--o:${s}" title="${esc(seatName(G.pl[s]))}'s last move" aria-hidden="true"></i>`)}
   return r}})();
+// ---------- the shared supply is a tray on the table (owner, 19 Dec part 2): goods and djinn slots, decks and the palm/palace supply as piles with counts ----------
+function supHtml(){const s=SUP(),pile=(img,n,lbl,k)=>`<div class="spile" data-k="${k}" data-help aria-label="${lbl}: ${n} left"><span class="sst" style="--n:${Math.max(1,Math.min(4,Math.ceil(n/3)))}"><img class="pic" src="media/${img}.webp" alt=""></span><b>${n}</b><small>${lbl}</small></div>`;
+  return pile('token-palm',s.palm,'Palms','palm')+pile('token-palace',s.pal,'Palaces','pal')}
+function trayRender(){const m=$('#mkt');if(!m||!G||!G.market)return;
+  const cap=(sel,t)=>{const r=m.querySelector(sel);if(r&&!(r.previousElementSibling&&r.previousElementSibling.classList.contains('mcap')))r.insertAdjacentHTML('beforebegin',`<h5 class="mcap c${sel.slice(1)}">${t}</h5>`)};
+  let su=m.querySelector('.msup');if(!su){m.insertAdjacentHTML('beforeend','<h5 class="mcap">Supply</h5><div class="msup" aria-label="Supply"></div>');su=m.querySelector('.msup')}
+  const h=supHtml();if(su.dataset.h!==h){su.innerHTML=h;su.dataset.h=h}
+  cap('.mrow','Market');cap('.drow','Djinns');
+  const dk=[G.rdeck.length,G.djDeck.length];m.querySelectorAll('.deckback b').forEach((b,i)=>{if(dk[i]!=null&&b.textContent!==String(dk[i]))b.textContent=dk[i]})}
+(function(){const o=renderMarket;renderMarket=function(){const r=o.apply(this,arguments);try{if(typeof asDecks==='function')asDecks();trayRender()}catch(e){console.error(e)}return r}})();   // the tray is whole before the side dock measures it
+(function(){const o=render;render=function(){const r=o.apply(this,arguments);try{trayRender();lastMv()}catch(e){console.error(e)}return r}})();
+// one line under the bar on a phone: who just took what (the side dock's "Last moves" does it on a wide screen)
+function lastMv(){const t=$('#table');if(!t||!G)return;let e=$('#lastmv');if(!e){e=document.createElement('div');e.id='lastmv';e.setAttribute('role','status');t.insertBefore(e,t.firstChild)}
+  let l=null;for(const x of G.log||[]){if(x.c==='turn'||x.c==='round'||/opens for|coached/.test(x.t))continue;l=x;break}
+  e.hidden=!l||!!G.over;if(e.hidden)return;const p=G.pl.find(q=>l.t.indexOf(q.nm)>=0);const txt=plShort(l.t).split(/\s+/).slice(0,12).join(' ');
+  if(e.dataset.k===l.i+txt)return;e.dataset.k=l.i+txt;e.innerHTML=`<i style="background:${p?PCOL[p.i]:'#b0702a'}"></i><span>${esc(txt)}</span>`;e.classList.remove('new');void e.offsetWidth;e.classList.add('new')}
+// flights: off under reduced motion, a tap lands them at once; coins fly between the mat and the supply when a player pays or earns
+(function(){const o=flyEl;flyEl=function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return null;return o.apply(this,arguments)}})();
+document.addEventListener('pointerdown',()=>{const fx=$('#fx');if(!fx)return;for(const el of fx.querySelectorAll('.fl'))for(const a of (el.getAnimations?el.getAnimations():[]))try{a.finish()}catch(e){}},true);
+const COINFLY={c:null,seed:null};
+(function(){const o=animate;animate=function(){const r=o.apply(this,arguments);try{if(G&&!G.over){const now=G.pl.map(p=>p.coins);
+  if(COINFLY.c&&COINFLY.seed===G.seed&&COINFLY.c.length===now.length)now.forEach((c,i)=>{const d=c-COINFLY.c[i];const s=seatEl(i);if(!d||!s)return;
+    const sp=ctr(s.getBoundingClientRect()),bank=$('#mkt .msup'),bk=bank&&bank.getClientRects().length?ctr(bank.getBoundingClientRect()):ctr($('#grid').getBoundingClientRect());
+    for(let k=0;k<Math.min(3,Math.ceil(Math.abs(d)/4));k++)flyEl('<img class="pic" src="media/icon-coin.webp" alt="">','coin',d<0?sp:bk,d<0?bk:sp,{delay:k*90,dur:400,fade:true,end2:.6})});
+  COINFLY.c=now;COINFLY.seed=G.seed}}catch(e){}return r}})();
