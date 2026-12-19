@@ -264,6 +264,7 @@ html:not(.ph) .setup .sgo{position:static;margin:0;padding:0;background:none}
 .crew{gap:1px;flex-wrap:wrap}.cpic{width:56px}.crew.foes{gap:4px}.crew.foes .cpic{width:86px}.cpic figcaption{white-space:nowrap}
 html.dk #dock{gap:3px;padding-left:4px;padding-right:4px}html.dk #dock>button,html.dk #dock #hintstog,html.dk #dock .gxst-q{padding:10px;gap:1px}html.dk #dock .gxst-q{flex-grow:1.35}html.dk #dock #hintstog{flex-grow:.85}  /* painted frame is 10px: content stays inside it */
 .sgo .sbtn.big{justify-content:center}
+html:not(.dk) .gx-bar .gxst-q{display:none}   /* top bar keeps 5 buttons max (UI-BAR 4): Lessons is a row in Menu; the phone dock keeps its own */
 .gxst-q.gxst-qfix{display:none}   /* Lessons lives in the bar or dock slot; covered (title, story map) it hides: those screens have their own Lessons button */
 html.dk .gx-bar h1 .tt{display:none}
 body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
