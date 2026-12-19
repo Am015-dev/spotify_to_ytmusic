@@ -3,9 +3,23 @@
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
   window.GXDEV_GAME = function () {
-    var g = window.G || (window.U && window.U.G) || null; if (!g || typeof g !== 'object') return { summary: { screen: 'no game (title or menu)' } };
+    var g = window.EDUI && window.EDUI.G || null; if (!g || typeof g !== 'object') return { summary: { screen: 'no game (title or menu)' } };
     var full; try { full = JSON.parse(JSON.stringify(g)); } catch (e) { full = null; }
     return { summary: { turn: g.turn, cur: g.cur, over: !!g.over, seats: (g.seats || []).length,
         lastLog: (g.log || []).slice(-5) }, G: full };
+  };
+})();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  window.GXDEV_ACT = function (name, args) {
+    args = args || {};
+    if (name === 'list') return { actions: { legal: 'list legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path', newGame: '{players?}: start a game' } };
+    var U = window.EDUI; if (!U) throw new Error('game not ready');
+    if (name === 'newGame') { U.newGame(args.players); return { ok: true }; }
+    if (!U.G) throw new Error('no game running');
+    if (name === 'legal') return ED.legalMoves(U.G).map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var L = ED.legalMoves(U.G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!U.act(m)) throw new Error('move refused'); return { applied: m }; }
+    throw new Error('unknown action ' + name + ' (try list)');
   };
 })();

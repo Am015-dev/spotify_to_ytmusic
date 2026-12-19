@@ -10,3 +10,15 @@
         figs: (g.figs || []).length, lastLog: (g.log || []).slice(-5) }, G: full };
   };
 })();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  window.GXDEV_ACT = function (name, args) {
+    args = args || {};
+    if (name === 'list') return { actions: { legal: 'list legal moves for the pending question: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (doMove)' } };
+    if (typeof G === 'undefined' || !G) throw new Error('no game running');
+    if (name === 'legal') return E.validMoves(G).map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var L = E.validMoves(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); doMove(m); return { applied: m }; }
+    throw new Error('unknown action ' + name + ' (try list)');
+  };
+})();
