@@ -244,6 +244,7 @@ var OTUT = (function () {
     var sh = R('#sheet') || R('.modal'); if (sh) avoid.push(sh);
     if (s.cells) s.cells.forEach(function (k) { var r = R('.cell[data-cell="' + k + '"]'); if (r) avoid.push(r); });
     var tb = R('#takebtn'); if (tb) avoid.push(tb);
+    if (innerWidth < 600) ['#refillbtn', '#dock', '#sact', '#whead', '.favb', '.resbtn', '.pbtn'].forEach(function (q) { document.querySelectorAll(q).forEach(function (e) { var r = e.offsetParent && R(e); if (r) avoid.push(r); }); });   // phone: never over Take/Refill or the dock
     if (innerWidth >= 1000) { var bd = R('#board'); if (bd && !T.mapOn) avoid.push(bd); ['#rival', '#pyr'].forEach(function (q) { var rv = R(q); if (rv && T.mapOn) avoid.push(rv); }); }   // PC: the guide never sits on the gem board
     if (T.mapOn) { if (mapPick !== null) { var pr = R(MAP[mapPick].sel); if (pr) avoid.push(pr); } ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); }); }
     else ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); });

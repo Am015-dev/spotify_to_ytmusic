@@ -60,6 +60,7 @@ def save(batch, page_md5):
 
 class H(SimpleHTTPRequestHandler):
     src = False
+    builds = ''
 
     def log_message(self, f, *a):
         pass
@@ -72,6 +73,10 @@ class H(SimpleHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         parts = [p for p in u.path.split('/') if p]
         f = os.path.join(SP, parts[0], parts[0] + '.html') if self.src and parts else ''
+        if self.builds and parts:   # build-all --out DIR output wins: /<slug>/ -> DIR/<slug>/*.html
+            import glob
+            g = sorted(glob.glob(os.path.join(self.builds, parts[0], '*.html')))
+            if g: f = g[0]
         if f and os.path.isfile(f) and len(parts) <= 2 and (len(parts) == 1 or parts[1] == 'index.html'):
             if not u.path.endswith('/') and len(parts) == 1:   # /slug -> /slug/ so media/ resolves
                 self.send_response(301); self.send_header('Location', u.path + '/' + ('?' + u.query if u.query else '')); self.end_headers(); return
@@ -92,7 +97,7 @@ class H(SimpleHTTPRequestHandler):
         return None
 
     def do_POST(self):
-        if urllib.parse.urlparse(self.path).path != '/__report':
+        if not urllib.parse.urlparse(self.path).path.endswith('/__report'):
             self.send_error(404); return
         n = int(self.headers.get('Content-Length') or 0)
         if n <= 0 or n > MAX:
@@ -113,9 +118,11 @@ def main():
     a.add_argument('--port', type=int, default=0)
     a.add_argument('--root', default=os.path.join(REPO, 'games'))
     a.add_argument('--src', action='store_true', help='serve games-src/<slug>/<slug>.html for /<slug>/')
+    a.add_argument('--builds', default='', help='dir from build-all.py --out: its <slug>/*.html is served for /<slug>/, media from games/')
     o = a.parse_args()
     port = free_port(o.port)
     H.src = o.src
+    H.builds = os.path.abspath(o.builds) if o.builds else ''
     root = os.path.abspath(o.root)
     srv = ThreadingHTTPServer(('127.0.0.1', port), lambda *x, **k: H(*x, directory=root, **k))
     print('DEV_URL http://localhost:%d/  (root %s%s; reports -> %s)' % (port, root, ', local builds' if o.src else '', os.path.relpath(OUT, REPO)), flush=True)
