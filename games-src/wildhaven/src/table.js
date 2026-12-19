@@ -352,7 +352,7 @@ var WHT = (function () {
       c.setAttribute('data-k', 'act-' + seat + '-' + a);
       if (seat === H) c.setAttribute('data-act', a); c.setAttribute('aria-label', ACT[a] + ' card in slot ' + (i + 1) + ': ' + POWER[a]);
       var im = art(ACTIMG[a], 'wht-aart'); if (im) c.appendChild(im);
-      if (seat === H) { c.appendChild(el('b', 'wht-an', ph && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', ph ? POWERPH[a] : POWER[a])); }
+      if (seat === H) { c.appendChild(el('b', 'wht-an', (ph || (p.up[a] && innerHeight < 520)) && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', ph ? POWERPH[a] : POWER[a])); }
       else if (view === 'rival') c.appendChild(el('b', 'wht-an wht-ran', ph && a === 'assoc' ? 'Assoc.' : ACT[a]));
       if (p.up[a]) c.appendChild(el('span', 'wht-upmark', 'II'));
       if (mine && seat === H && P.acts[a]) c.classList.add('wht-lit');
@@ -943,7 +943,10 @@ var WHT = (function () {
     var Hm = G.pl[H].money; R.purse.innerHTML = ''; R.purse.appendChild(coins(Hm, 'coins-' + H)); R.purse.setAttribute('aria-label', 'Your money: ' + Hm + ' coins (tap: Table view)'); R.purse.hidden = !!(ph && ((handNeeded && !showPile) || R.tray.querySelector('.wht-tile, .wht-choicecard')));   // never alone on a row above a tile or choice row
     R.hpile.hidden = !showPile; R.hpile.innerHTML = ''; R.hpile.classList.toggle('wht-peek', peek);
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
-    if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
+    var glance = showPile && !peek && stepNow === 'pick';   // review r5: choosing an action card blind. The pile lies face up: each hand card's picture and cost
+    R.hpile.classList.toggle('wht-glance', glance);
+    if (glance) { G.pl[H].hand.slice(0, 4).forEach(function (hid, hi) { var gf = cardFace(hid); gf.style.setProperty('--d', hi); R.hpile.appendChild(gf); }); if (nh > 4) R.hpile.appendChild(el('span', 'wht-gmore', '+' + (nh - 4))); }
+    else if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } if (!DIET) R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }
     if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
     root.classList.toggle('wht-trayon', !R.tray.hidden && !handNeeded);

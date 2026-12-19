@@ -434,6 +434,15 @@ body.wh-motion .wh-animal { animation: whBreathe 3.2s ease-in-out infinite; anim
 #wht.wht-short.wht-ph .wht-acts .wht-apow { display: none; }
 #wht.wht-short.wht-ph .wht-hpile:not([hidden]) { width: 48px; height: 44px; --cw: 28px; --ch: 40px; }
 #wht.wht-short.wht-ph .wht-tok { min-height: 40px; padding: 2px 12px; }
+/* pick step on a phone: the hand lies face up beside the action cards (picture + cost coin), so the choice is not made blind; tap = full hand */
+#wht.wht-ph .wht-hpile.wht-glance:not([hidden]) { width: calc(var(--cw) + 3 * var(--gs) + 8px); --gs: 24px; overflow: visible; }
+#wht.wht-ph .wht-hpile.wht-glance .wht-card { left: calc(4px + var(--d) * var(--gs)); top: 2px; width: var(--cw); height: var(--ch); transform: rotate(calc(var(--d) * 3deg - 4deg)); box-shadow: -2px 1px 3px rgba(0, 0, 0, .35); }
+#wht.wht-ph .wht-hpile.wht-glance .wht-card .wht-cpic { position: absolute; inset: 0; height: auto; }
+#wht.wht-ph .wht-hpile.wht-glance .wht-cname, #wht.wht-ph .wht-hpile.wht-glance .wht-cicons, #wht.wht-ph .wht-hpile.wht-glance .wht-cfv b:not(.wht-ccost):not(.wht-clvl) { display: none; }
+#wht.wht-ph .wht-hpile.wht-glance .wht-cfv { top: auto; bottom: 2px; left: 2px; }
+#wht.wht-ph .wht-hpile.wht-glance .wht-cfv b { min-width: 18px; height: 18px; font-size: 12px; }
+#wht.wht-ph .wht-hpile .wht-gmore { position: absolute; right: -4px; top: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: #2b2418; color: #fbf4e2; font: 800 12px/22px system-ui, sans-serif; text-align: center; z-index: 5; }
+#wht.wht-short.wht-ph .wht-hpile.wht-glance:not([hidden]) { --gs: 20px; }
 #wht.wht-short.wht-ph .wht-boardwrap, #wht.wht-short.wht-ph .wht-rival { padding: 4px var(--g); gap: 4px; }
 #wht.wht-short.wht-ph .wht-stmk { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
 #wht.wht-short.wht-ph .wht-stcells { height: 14px; }
@@ -572,8 +581,11 @@ body #gxse .gxse-goal b, #wh-dock .gxse-goal b, .gxse-goal b { color: #5c3a05 !i
 #wht.wht-pc .wht-dock:has(.wht-choicecard) { overflow-y: auto; align-content: safe flex-end; overscroll-behavior: contain; padding: 4px 2px; }
 /* animals whose reused picture showed another creature: their emoji on the card's green ground, sized to the picture box */
 #wht .wht-cpic.wht-emopic, .wh-cart.wh-emoart { container-type: size; display: grid; place-items: center; }
-.wht-cemo, .wh-emo { font-size: min(72cqh, 60cqw, 112px); line-height: 1; filter: drop-shadow(0 2px 1px rgba(43, 36, 24, .35)); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.wh-cart.wh-emoart { background: linear-gradient(160deg, #cfe3b6, #9fc285); }
+/* review r5 "mixed art": no colour cartoon emoji next to the paintings. The stand-in is an engraved sepia plate, the same ink and paper
+   as the engraving cards (Hooded Cobra, Woodland Bison): toned paper, a fine double frame, the animal in one warm brown ink. */
+.wht-cemo, .wh-emo { font-size: min(64cqh, 54cqw, 104px); line-height: 1; filter: grayscale(1) sepia(1) saturate(.75) contrast(1.35) brightness(.78) drop-shadow(0 1px 0 rgba(255, 248, 228, .6)); font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+#wht .wht-cpic.wht-emopic, .wh-cart.wh-emoart { background: radial-gradient(ellipse at 50% 42%, #f6ecd2 0 38%, #e6d3a8 78%, #cdb684); box-shadow: inset 0 0 0 3px #f6ecd2, inset 0 0 0 4px #8a6a3c, inset 0 0 0 6px #f6ecd2, inset 0 0 0 6.8px rgba(138, 106, 60, .55); }
+.wh-aemo, .wht-walker, .wh-brkemo { filter: grayscale(1) sepia(1) saturate(.75) contrast(1.3) brightness(.8); }
 .wh-aemo, .wht-walker { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .wht-walker { display: grid; place-items: center; line-height: 1; }
 .wh-brkemo { display: grid; place-items: center; font-size: 40px; line-height: 1; aspect-ratio: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
@@ -599,7 +611,7 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 /* one button shape: every round token is a circle or a pill (no ovals); a scrolling choice row keeps room for the lit glow */
 #wht .wht-tok:not(.wht-choicecard) { border-radius: 999px; }
 #wht .wht-tray:has(.wht-choicecard) { padding: 8px 6px; }
-.wht-sponsor .wht-cpic.wht-emopic, .wh-sponsor .wh-cart.wh-emoart { background: linear-gradient(160deg, #e8c8dc, #c897b4); }
+.wht-sponsor .wht-cpic.wht-emopic, .wh-sponsor .wh-cart.wh-emoart { background: radial-gradient(ellipse at 50% 42%, #f6ead6 0 38%, #e4cdb2 78%, #c9a98a); }
 /* story card on PC / landscape: the right column widens to a readable card (>=240px of card), the card fills the tray, and the action cards, coins and hand step aside (the card is the one decision; nothing is clipped at the top). Re-applies on every render and resize. */
 #wht.wht-pc.wht-evon { grid-template-columns: clamp(150px, 16vw, 200px) minmax(0, 1fr) clamp(264px, 24vw, 320px); }
 #wht.wht-pc.wht-evon .wht-dock > .wht-acts, #wht.wht-pc.wht-evon .wht-dock > .wht-purse, #wht.wht-pc.wht-evon .wht-dock > .wht-hpile, #wht.wht-pc.wht-evon .wht-dock > .wht-hand { display: none !important; }
@@ -792,6 +804,7 @@ body #gxse .gxse-strip li.done span, body #gxse .gxse-strip li.next span { color
 #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray:has(.wht-tile) { flex: 0 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 #wht.wht-pc:not(.wht-sl) .wht-tile, #wht.wht-pc:not(.wht-sl) .wht-tile * { font-size: 16px; }
 #wht.wht-pc:not(.wht-sl) .wht-upmark { font-size: 16px; }
+#wht.wht-sl .wht-act.wht-up .wht-an { padding-right: 22px; }   /* the name never runs under the II badge */
 @media (max-width: 1499px), (max-height: 899px) {   /* small PC: each action row shows its picture and name only (the power line did not fit) */
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-apow { display: none !important; }
   #wht.wht-pc:not(.wht-sl) .wht-right > .wht-acts .wht-an { align-self: center; grid-row: 1 / span 2; font-size: 18px !important; overflow-wrap: anywhere; }
