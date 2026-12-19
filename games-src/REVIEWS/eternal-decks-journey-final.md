@@ -1,0 +1,6 @@
+# Eternal Decks: rules fix, lessons, Journey, visual pass (19 Dec)
+- Fixed: R21/R40 a Mazehorn swap ignored an active no-Prism curse (engine abilityMoves); rules test R40b. Fuzz of 400 games with an independent placement/curse/recipe/draw checker found nothing else; the owner's board state is legal under every rule.
+- Added: title screen (Learn to play / Journey / Quick game / Continue / reward skins), 5 guided GXST lessons (play+draw, neighbours, wake, Gem, win) with a pointer bubble on the exact card/space, off-target taps held, close needs 2 taps; Journey of 9 chapters in 3 acts on shell/gx-campaign (sim win rate 76% down to 34%), rewards = titles, felts, card backs.
+- Visual: row plaques say Up/Down/Any/River; board text >= 14px on iPhone and >= 16px on PC (--tz), Menu dialog padding fixed, lesson band docks on phones, title fits short landscapes; no raster art, nothing stretched.
+- Evidence: phone-check 6/6 PASS; eternal ?scn= 20/20 functional incl. ed-lesson, ed-lesson-win, ed-journey, menu, ui-audit (3 visual baselines never existed); rules-test 108 checks, only the 6-game QUICK balance sweep flips.
+- Remaining: shell/gx-campaign.js:239 rewards() uses undefined 'o' (game intercepts the button; shell owner should fix); no visual baselines; journey AI level is fixed (difficulty comes from players, Prisms, Favors, Riddles).

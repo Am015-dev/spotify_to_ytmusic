@@ -1,0 +1,828 @@
+{
+ "game": "eternal-decks",
+ "title": "The Long Night",
+ "version": 1,
+ "cast": {
+  "wren": {
+   "name": "Wren",
+   "emoji": "🕯️",
+   "color": "#2f6db3"
+  },
+  "dark": {
+   "name": "The Long Dark",
+   "emoji": "🌑",
+   "color": "#2a2440"
+  },
+  "tide": {
+   "name": "The Ebb",
+   "emoji": "🌊",
+   "color": "#245a73"
+  },
+  "riddler": {
+   "name": "The Keeper of Riddles",
+   "emoji": "🗝️",
+   "color": "#6b4a1f"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "First Lanterns",
+   "blurb": "Two players. Learn to wake the sleepers."
+  },
+  {
+   "act": 2,
+   "title": "The Long Night",
+   "blurb": "More hands, fewer Prisms and Favors."
+  },
+  {
+   "act": 3,
+   "title": "Riddles and the Dark",
+   "blurb": "Riddles for Keys, then the hardest table."
+  }
+ ],
+ "twists": [
+  {
+   "id": "thin-river",
+   "where": "setup",
+   "how": "param River Prisms instead of 3"
+  },
+  {
+   "id": "no-favors",
+   "where": "setup",
+   "how": "start with param Favors"
+  },
+  {
+   "id": "last-light",
+   "where": "setup",
+   "how": "param River Prisms, 3 players"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "First Lanterns",
+   "boss": false,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "Two of us, nine sleepers. We wake them together, one card at a time."
+    },
+    {
+     "who": "wren",
+     "text": "New here? The five lessons on the title screen teach every move."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "Four Stars. The table remembers our names now."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "easy",
+    "aiStyle": "slow"
+   },
+   "setup": {
+    "players": 2,
+    "prisms": 3,
+    "favors": 3
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 River Prisms left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win in 40 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "prisms": 3,
+     "favors": 3
+    },
+    "text": "Same table, nothing changes: just try again."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "lamplighter",
+     "text": "Title: Lamplighter"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Fewer Favors",
+   "boss": false,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "We start with two Favors tonight. Give cards only when it wakes someone."
+    },
+    {
+     "who": "wren",
+     "text": "A Favor gives one card to a teammate. You can never say what is in your hand."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "You spent your Favors well."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "easy",
+    "aiStyle": "slow"
+   },
+   "setup": {
+    "players": 2,
+    "prisms": 3,
+    "favors": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 River Prisms left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win in 38 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 38
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "favors": 3
+    },
+    "text": "You start with all 3 Favors."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "moss",
+     "text": "Table: Moss felt"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "The Thin River",
+   "boss": true,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "The River holds only two Prisms tonight."
+    },
+    {
+     "who": "tide",
+     "text": "Every card you drown feeds me."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "The River held. On to the long night."
+    }
+   ],
+   "opponent": {
+    "name": "The Ebb",
+    "emoji": "🌊",
+    "cast": "tide",
+    "personality": "Drinks every card that falls in the River.",
+    "aiLevel": "normal",
+    "aiStyle": "drain",
+    "taunt": "Dry. As I promised.",
+    "praise": "You kept your cards out of my water."
+   },
+   "setup": {
+    "players": 2,
+    "prisms": 2,
+    "favors": 3
+   },
+   "twist": {
+    "id": "thin-river",
+    "param": 2,
+    "text": "Boss rule: only 2 River Prisms. The third full River ends the game."
+   },
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 1 River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 40 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "prisms": 3
+    },
+    "twist": null,
+    "text": "The River gets its third Prism back."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "tide",
+     "text": "Card back: Tide"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "A Third Hand",
+   "boss": false,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "Tamsin joins us. Three hands, three times the plans to read."
+    },
+    {
+     "who": "wren",
+     "text": "Watch the signal stones: they show where a teammate will play."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "Three of us, one table. Well read."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "normal",
+    "aiStyle": "slow"
+   },
+   "setup": {
+    "players": 3,
+    "prisms": 3,
+    "favors": 3
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 River Prisms left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win in 45 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "players": 2
+    },
+    "text": "Back to two players."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "signal",
+     "text": "Title: Stone Reader"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Lean Night",
+   "boss": false,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "One Favor, two Prisms. Every card must earn its place."
+    },
+    {
+     "who": "dark",
+     "text": "Fewer Prisms, fewer gifts. I can wait."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "Lean, but enough."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "normal",
+    "aiStyle": "slow"
+   },
+   "setup": {
+    "players": 2,
+    "prisms": 2,
+    "favors": 1
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 1 River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 40 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "prisms": 3,
+     "favors": 3
+    },
+    "text": "Full Prisms and Favors."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "ember",
+     "text": "Table: Ember felt"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Ebb Returns",
+   "boss": true,
+   "intro": [
+    {
+     "who": "tide",
+     "text": "Three of you now. Three hands to empty into my River."
+    },
+    {
+     "who": "wren",
+     "text": "Keep the River short. Make Gems only when they light a Star."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "It never learns. Neither does the dark."
+    }
+   ],
+   "opponent": {
+    "name": "The Ebb",
+    "emoji": "🌊",
+    "cast": "tide",
+    "personality": "Drinks every card that falls in the River.",
+    "aiLevel": "hard",
+    "aiStyle": "drain",
+    "taunt": "Your hands ran dry before mine.",
+    "praise": "Again you kept the River short."
+   },
+   "setup": {
+    "players": 3,
+    "prisms": 2,
+    "favors": 3
+   },
+   "twist": {
+    "id": "thin-river",
+    "param": 2,
+    "text": "Boss rule: three players and only 2 River Prisms."
+   },
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 1 River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 45 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "players": 2,
+     "prisms": 3
+    },
+    "twist": null,
+    "text": "Two players and 3 Prisms."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "night",
+     "text": "Card back: Night"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "Hall of Riddles",
+   "boss": false,
+   "intro": [
+    {
+     "who": "riddler",
+     "text": "Stars will not save you here. Solve my four Riddles."
+    },
+    {
+     "who": "wren",
+     "text": "Each finished row can solve a Riddle. Read them before you build."
+    }
+   ],
+   "outro": [
+    {
+     "who": "riddler",
+     "text": "Four Keys. The doors open, for now."
+    }
+   ],
+   "opponent": {
+    "name": "The Keeper of Riddles",
+    "emoji": "🗝️",
+    "cast": "riddler",
+    "personality": "Asks four questions with rows of cards.",
+    "aiLevel": "normal",
+    "aiStyle": "riddle"
+   },
+   "setup": {
+    "players": 2,
+    "stage": "C",
+    "prisms": 3,
+    "favors": 3
+   },
+   "twist": null,
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Win 4 Keys together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 2 River Prisms left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Win in 50 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 50
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "stage": null
+    },
+    "text": "Play the Stars table instead of Riddles."
+   },
+   "unlock": [
+    {
+     "type": "title",
+     "id": "riddle",
+     "text": "Title: Riddle Solver"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "No Favors Left",
+   "boss": false,
+   "intro": [
+    {
+     "who": "wren",
+     "text": "No Favors, one Prism. No gifts, no second chances."
+    },
+    {
+     "who": "wren",
+     "text": "Make every Gem count: a Gem is the only way to lift a curse."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "That was the hardest night yet."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "hard",
+    "aiStyle": "slow"
+   },
+   "setup": {
+    "players": 2,
+    "prisms": 1,
+    "favors": 0
+   },
+   "twist": {
+    "id": "no-favors",
+    "param": 0,
+    "text": "Rule: no Favor tokens and a single River Prism."
+   },
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 1 River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 40 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 40
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "prisms": 2,
+     "favors": 2
+    },
+    "twist": null,
+    "text": "Two Prisms and two Favors."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "dusk",
+     "text": "Table: Dusk felt"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "act": 3,
+   "title": "The Last Light",
+   "boss": true,
+   "intro": [
+    {
+     "who": "dark",
+     "text": "One Prism. Three hands. I only need you to run dry once."
+    },
+    {
+     "who": "wren",
+     "text": "Then we will not run dry."
+    }
+   ],
+   "outro": [
+    {
+     "who": "wren",
+     "text": "Nine sleepers, one table, and the Last Light still burns. Thank you."
+    }
+   ],
+   "opponent": {
+    "name": "The Long Dark",
+    "emoji": "🌑",
+    "cast": "dark",
+    "personality": "Patient. It waits for the River to run dry.",
+    "aiLevel": "hard",
+    "aiStyle": "slow",
+    "taunt": "The Last Light is mine.",
+    "praise": "Then keep your light. I will wait."
+   },
+   "setup": {
+    "players": 3,
+    "prisms": 1,
+    "favors": 3
+   },
+   "twist": {
+    "id": "last-light",
+    "param": 1,
+    "text": "Boss rule: three players and only 1 River Prism."
+   },
+   "goal": {
+    "type": "survive",
+    "value": null,
+    "text": "Light 4 Stars together."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win together",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win with 1 River Prism left",
+     "test": {
+      "k": "prisms",
+      "op": ">=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win in 45 turns or fewer",
+     "test": {
+      "k": "turns",
+      "op": "<=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "maxStars": 2,
+    "setup": {
+     "prisms": 2
+    },
+    "twist": null,
+    "text": "Two River Prisms."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "gold",
+     "text": "Card back: Gold"
+    },
+    {
+     "type": "title",
+     "id": "keeper",
+     "text": "Title: Keeper of the Last Light"
+    }
+   ]
+  }
+ ]
+}

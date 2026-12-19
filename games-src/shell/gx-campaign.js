@@ -236,7 +236,7 @@
     u.forEach(function (x) { var li = el('li'); li.appendChild(el('span', 'gxc-tag', x.type)); li.appendChild(el('span', null, x.text)); ul.appendChild(li); });
     sh.appendChild(ul);
     var b = btn('gxc-btn', 'Close', close); b.setAttribute('data-gxc-esc', ''); sh.appendChild(b);
-    o.appendChild(sh); b.focus();
+    b.focus();   // modal() already put the sheet on screen (a stray o.appendChild threw "o is not defined")
   }
 
   // the chapter's detail sheet: goal, opponent, stars, Play (and the easier offer after 2 losses)

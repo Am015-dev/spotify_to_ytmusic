@@ -1,0 +1,79 @@
+/* ===== PC layout (owner 19 Dec: title unreadable on flat purple, stretched art, dice covered by a navy box, Roll/SMASH misplaced).
+   Desktop only (html without .ph, >= 900 px wide); the phone layout is untouched. Loaded last by build.py. ===== */
+#ppstand .pt{display:none}#ppstand em{font-style:normal}
+@media (min-width:900px){
+/* ---- title screen: the key art full-bleed (cover = never stretched), a solid menu card on the left, big readable buttons ---- */
+html:not(.ph) #modal:has(.dlg.start){background:linear-gradient(90deg,rgba(13,6,30,.92) 0,rgba(13,6,30,.66) 34%,rgba(13,6,30,0) 62%),var(--cc-title,none) center 45%/max(112vw,calc(112vh * 1.8)) auto no-repeat,#160a2e;
+  backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-start;align-items:center;padding:72px max(40px,5vw) 32px}
+html:not(.ph) #modal .dlg.start{width:clamp(520px,34vw,700px);max-width:none;max-height:calc(100vh - 104px);overflow:auto;box-sizing:border-box;padding:34px 40px 26px;
+  background:rgba(20,9,44,.95)!important;border:3px solid #ffd23f!important;border-image:none!important;border-radius:22px!important;filter:none!important;box-shadow:0 24px 60px rgba(0,0,0,.6)!important;color:#f6efff;font-size:19px}
+html:not(.ph) .dlg.start .cc-hero{display:none}
+html:not(.ph) #modal .dlg.start>h2{font-size:clamp(46px,3.5vw,72px);line-height:1;margin:0 0 14px;padding:0;color:#ffe36a}
+html:not(.ph) .dlg.start>p.lede{font-size:21px;line-height:1.4;color:#f6efff;padding:0;margin:0 0 18px}
+html:not(.ph) .dlg.start>.acts{display:flex;flex-direction:column;gap:12px;margin:0}
+html:not(.ph) .dlg.start>.acts .btn{margin:0!important;width:100%;min-height:70px;box-sizing:border-box;padding:10px 22px;font-size:21px;line-height:1.25;text-align:left;
+  border:3px solid #1a1320!important;border-image:none!important;border-radius:16px!important;background:#fbefd6!important;color:#24104a!important;text-shadow:none!important;filter:none!important;box-shadow:0 4px 0 #0c0618!important;animation:none!important}
+html:not(.ph) .dlg.start>.acts .btn:hover{background:#fff6e2!important}
+html:not(.ph) .dlg.start>.acts .btn.primary{background:#b33816!important;color:#fff!important;font-size:26px;min-height:86px;box-shadow:0 0 0 3px #ffd23f,0 5px 0 #0c0618!important}
+html:not(.ph) .dlg.start>.acts .btn.primary:hover{background:#c8401a!important}
+html:not(.ph) .dlg.start>.acts .btn small,html:not(.ph) .dlg.start>.acts .btn span{font-size:18px!important;color:inherit;opacity:1}
+html:not(.ph) .dlg.start>.acts .btn.primary small{background:none;color:#fff3d6}
+html:not(.ph) .dlg.start>details.custom{margin:16px 0 8px;padding:6px 14px}
+html:not(.ph) #modal .dlg.start details.custom summary,html:not(.ph) #modal .dlg.start details.custom summary span.small{font-size:19px!important;color:#f6efff;opacity:1}
+html:not(.ph) #modal .dlg.start>p.small{font-size:18px!important;color:#d9cdea;padding:0;margin:10px 0 0}
+
+/* ---- every other painted dialog / story scene: frame art kept, the purple fill no longer stretched; bigger text ---- */
+html.sk:not(.ph) #modal .dlg:not(.paper):not(.start),html.sk:not(.ph) .gxc-scene,html.sk:not(.ph) .gxc-boss,html.sk:not(.ph) .gxc-res{border-image:url(media/ui-panel-c.webp) 100/34px round;background:#1f0e3f padding-box;font-size:18px}
+html:not(.ph) .gxc-scene{width:min(820px,calc(100vw - 64px));max-width:none;padding:28px 36px}
+html:not(.ph) .gxc-scene .gxc-sc-title{font-size:18px}
+html:not(.ph) .gxc-scene .gxc-sc-name{font-size:26px}
+html:not(.ph) .gxc-scene .gxc-sc-text{font-size:24px;max-width:28em}
+html:not(.ph) .gxc-scene .gxc-pt{--gxc-pt:120px}
+html:not(.ph) .gxc-scene .gxc-btn{font-size:20px;min-height:54px;min-width:140px}
+/* the first-turn card on the board */
+html:not(.ph) #ob #choice.box{width:min(580px,calc(100vw - 64px));font-size:18px}
+html:not(.ph) #ob #choice h2{font-size:32px}
+html:not(.ph) #ob #choice .btn{font-size:20px;min-height:58px}
+
+/* ---- dice tray: centred under the board, dice at natural size in one row, Roll + SMASH on a plate right beside it ---- */
+html:not(.ph) #ob{--dw:clamp(64px,4vw,84px);flex-flow:row wrap;align-content:flex-end;justify-content:center;align-items:stretch;column-gap:14px;row-gap:10px;padding-bottom:calc(14px + var(--sab,0px))}
+html:not(.ph) #ob>#obmkt,html:not(.ph) #ob>#btip{order:-1;flex:0 0 100%}
+html:not(.ph) #ob>#dicewrap{order:1}
+html:not(.ph) #ob>#obact{order:2}
+html:not(.ph) #ob #dicewrap,html:not(.ph) body:not(.three) #ob #dicewrap{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:0!important;
+  padding:20px 26px!important;display:flex;align-items:center;pointer-events:none;z-index:5;isolation:isolate;box-sizing:border-box}
+html.sk-tray:not(.ph) #dicewrap::before{inset:0;border-width:28px;border-image:url(media/ui-dice-tray-c.webp) 70 fill/28px round}
+html:not(.ph) #ob #dice,html:not(.ph) body:not(.three) #ob #dice{display:flex!important;flex-wrap:nowrap;gap:10px!important;width:auto!important;padding:0!important;margin:0!important;justify-content:center;pointer-events:auto;background:none;border:0}
+html:not(.ph) #ob #dice .die{width:var(--dw);height:var(--dw);flex:none}
+/* the dice preview line: a readable chip just above the tray, never over a die */
+html:not(.ph) #ob #preview,html:not(.ph) body:not(.three) #ob #preview{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(100% + 8px)!important;transform:translateX(-50%);
+  width:max-content!important;max-width:min(760px,calc(100vw - 48px))!important;margin:0!important;padding:6px 16px!important;font-size:17px!important;line-height:1.3;text-align:center;
+  background:rgba(20,9,44,.92)!important;color:#f6efff!important;border:2px solid #4a3a6c;border-radius:12px;pointer-events:none}
+html:not(.ph) #ob #preview:empty{display:none}
+html:not(.ph) #ob #preview .pairnote{display:inline;margin-left:8px}
+html:not(.ph) #ob #obact{width:auto!important;position:relative!important;display:flex;align-items:center;padding:20px 22px;box-sizing:border-box;isolation:isolate}
+html.sk-tray:not(.ph) #ob #obact::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border:28px solid transparent;border-image:url(media/ui-dice-tray-c.webp) 70 fill/28px round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+html:not(.ph) #ob #obact:not(:has(#pacts>.btn)){display:none}
+html:not(.ph) #ob #pacts{flex-wrap:nowrap!important;width:auto!important;gap:10px!important}
+html:not(.ph) #ob #pacts>.btn{min-height:var(--dw);font-size:20px}
+html:not(.ph) #ob #pacts>.btn small{font-size:16px}
+html:not(.ph) #ob #pacts [data-act="reroll"]{min-width:160px}
+html:not(.ph) #ob #pacts [data-act="resolve"],html:not(.ph) #ob #pacts [data-act="resolve"].pulse{position:static!important;transform:none!important;width:150px;height:var(--dw);min-height:var(--dw);border-radius:18px;border-width:3px}
+html:not(.ph) #ob #pacts [data-act="resolve"]:active{transform:scale(.95)!important}
+html:not(.ph) #ob #pacts [data-act="resolve"] .bl{font-size:30px;max-width:none}
+/* the empty choosing dock was a navy box over the dice: hidden when it holds nothing, lifted above the tray when it does */
+html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing:not(:has(#choice)){display:none!important}
+html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing{bottom:calc(var(--dw,64px) + 110px)}
+
+/* ---- player mats beside the board: portrait, name, stars, hearts ---- */
+html:not(.ph) #ppstand{left:16px;top:72px;gap:8px}
+html:not(.ph) #ppstand>span{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-width:220px;padding:6px 14px 6px 6px;border-radius:14px;border-width:3px;font-size:18px;line-height:1.2;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+html:not(.ph) #ppstand>span>.pt{grid-row:1/3;width:52px;height:52px;border-radius:10px;background:#2c1a52 center/contain no-repeat;display:block}
+html:not(.ph) #ppstand>span>b{font-size:19px}
+html:not(.ph) #ppstand>span>em{font-style:normal;font-weight:800}
+/* flat board: reserve only the tray + preview line under the map (was 190-270 px of dead band) */
+html:not(.ph) body:not(.three) .gx-board #map{height:calc(100% - clamp(64px,4vw,84px) - 118px)!important}
+html:not(.ph) .dlg.start>.acts .btn.primary span{background:none!important;padding:0}
+/* board labels readable on PC */
+html:not(.ph) #tags .tag{font-size:16px}
+}

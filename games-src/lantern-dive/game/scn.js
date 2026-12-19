@@ -37,6 +37,23 @@
       { kind: 'fn', name: 'every visible text >= 16 px at >= 1024 px wide (13 on phones)', fn: function () { var min = innerWidth >= 1024 ? 16 : 13, bad = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) { var t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest('script,style,#stash,#gxscn-tag') || !GXS.vis(e)) continue; var px = parseFloat(getComputedStyle(e).fontSize); if (e.closest('svg') && e.getScreenCTM) px *= e.getScreenCTM().a; if (px < min - .1) bad.push(Math.round(px) + 'px "' + t.slice(0, 20) + '"'); } return !bad.length || bad.slice(0, 4).join(', '); } },
       { kind: 'fn', name: 'table background: not stretched, <= 1.5x upscale', fn: function () { var bd = $('#bd'), m = /url\(["']?([^"')]+)/.exec(getComputedStyle(bd).backgroundImage); if (!m) return true; var im = new Image(); im.src = m[1]; if (!im.naturalWidth) return true; var cs = getComputedStyle(bd); if (cs.backgroundSize !== 'cover') return 'background-size ' + cs.backgroundSize; var k = Math.max(bd.clientWidth / im.naturalWidth, bd.clientHeight / im.naturalHeight); return k <= 1.5 + .02 || 'background upscaled ' + k.toFixed(2) + 'x'; } },
       { kind: 'fn', name: 'cards >= 20% of board height on wide screens', fn: function () { if (innerWidth < 1100) return true; var c = $('#hand .hc, #hand .card'), b = $('#bd').getBoundingClientRect(), r = c && c.getBoundingClientRect(); if (!r) return 'no hand card'; if (r.bottom > innerHeight + 1) return 'hand card cut at the bottom'; return r.height >= b.height * .17 || 'hand card ' + Math.round(r.height) + 'px of ' + Math.round(b.height); } },
+      { kind: 'fn', name: 'review2 #1: top bar has at most 5 buttons', fn: function () { var n = [].filter.call(document.querySelectorAll('.gx-bar button.gx-ibtn'), GXS.vis).length; return n <= 5 || n + ' buttons in the top bar'; } },
+      { kind: 'fn', name: 'review2 #2: top line not clipped', fn: function () { var e = $('#prompt'); return (e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth + 1) || 'prompt clipped: "' + e.textContent.trim() + '" ' + e.scrollHeight + '>' + e.clientHeight; } },
+      { kind: 'fn', name: 'review2 #3: phone hand cards >= 50x70', fn: function () { if (innerWidth >= 700) return true; var c = [].filter.call(document.querySelectorAll('#hand > *'), GXS.vis)[0]; if (!c) return 'no hand card'; var r = c.getBoundingClientRect(); return (r.width >= 49.5 && r.height >= 69.5) || 'card ' + Math.round(r.width) + 'x' + Math.round(r.height); } },
+      { kind: 'fn', name: 'review2 #5: crew leaves you a job, free dives start at difficulty 7', fn: function () { return (G.share === 1 && DEF.d >= 7) || 'share ' + G.share + ', default d ' + DEF.d; } },
+      { kind: 'fn', name: 'review2 pc: hand ends >= 12 px above the screen edge', fn: function () { if (innerWidth < 1100) return true; var b = Math.max.apply(null, [].map.call(document.querySelectorAll('#hand > *'), function (e) { return e.getBoundingClientRect().bottom; })); return b <= innerHeight - 12 || 'hand bottom ' + Math.round(innerHeight - b) + ' px from the edge'; } },
+      skin
+    ]
+  });
+
+  GXS.add({
+    id: 'ld-predict', name: 'Predict step', ask: 'Can you pick your number straight away?', seed: 5, when: booted,
+    setup: function () { try { localStorage.removeItem('ld-rulesteps'); } catch (e) { } return table(5).then(function () { return GXS.wait(function () { return $('#pool .jcard.glow') && LD.moves(G, 0).some(function (m) { return m.t === 'take'; }); }, 8000); }).then(function () { $('#pool .jcard.glow').click(); return GXS.wait(function () { return G.phase === 'predict' && $('#acts button') && !UI.busy; }, 8000); }).then(function () { return idle(900); }); },
+    checks: [
+      { kind: 'visible', sel: '#acts button', name: 'number buttons' },
+      { kind: 'fn', name: 'review2 #4: no OK-only New rule card', fn: function () { return !document.getElementById('rstep') || 'New rule card shown'; } },
+      { kind: 'text', sel: '#prompt', re: /exactly/i, name: 'top line says the rule' },
+      { kind: 'fn', name: 'review2 #2: top line not clipped', fn: function () { var e = $('#prompt'); return (e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth + 1) || 'prompt clipped: "' + e.textContent.trim() + '" ' + e.scrollHeight + '>' + e.clientHeight; } },
       skin
     ]
   });
