@@ -39,6 +39,6 @@ var OART = (function () {
   function use(id, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function gm(c, cls) { return use('gm-' + c, 'gm ' + (cls || '')); }
   function icon(id, cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
-  function mount() { if (document.getElementById('oa-sprite')) return; var d = document.createElement('div'); d.id = 'oa-sprite'; d.innerHTML = S; document.body.insertBefore(d, document.body.firstChild); }
+  function mount() { if (document.getElementById('oa-sprite')) return; var d = document.createElement('div'); d.id = 'oa-sprite'; d.setAttribute('data-gx-skip', ''); d.innerHTML = S; document.body.insertBefore(d, document.body.firstChild); }
   return { mount: mount, gm: gm, icon: icon, use: use };
 })();

@@ -179,7 +179,7 @@ body{background-color:var(--lac);background-image:
 #coach .twin{position:fixed;left:8px;top:60px;width:min(360px,calc(100vw - 16px));box-sizing:border-box;background:#f1e3bf;color:#1d160a;border-radius:12px;padding:6px 12px 10px;font-size:15px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.6)}
 #coach .thead{display:flex;align-items:center;gap:4px;margin:0 -6px 2px 0;cursor:move;touch-action:none;user-select:none}
 #coach .tno{flex:1 1 auto;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b5420}
-#coach .tb{min-width:36px;min-height:36px;border:0;border-radius:8px;background:#1d160a;color:#f1d68c;font:700 17px/1 inherit;font-family:inherit;padding:0}
+#coach .tb{min-width:36px;min-height:36px;border:0;border-radius:8px;background:#1d160a;color:#f1d68c;font-weight:700;font-size:17px;line-height:1;font-family:inherit;padding:0}
 #coach .ttl{display:block;font-size:16px}
 #coach .tsay{margin:4px 0;font-weight:600}#coach .twhy{margin:0 0 4px;font-size:13px;color:#4a3a14}#coach .twhy:empty{display:none}
 #coach .tchk{list-style:none;margin:4px 0;padding:0;font-size:13px}#coach .tchk li{padding-left:22px;position:relative;margin:2px 0}
@@ -306,8 +306,10 @@ html.steal #app:not(.wide){grid-template-rows:44px auto auto auto minmax(0,1fr);
 #app:not(.wide) #dock{align-self:end}
 }
 .av{width:auto;min-width:56px;padding:0 9px;box-sizing:border-box}
-html.sheet #app{visibility:hidden}#scrim{background:rgba(6,5,8,.78)}
+html.sheet #app{filter:brightness(.55) saturate(.8);pointer-events:none}html.sheet #app *{pointer-events:none!important}#scrim{background:rgba(6,5,8,.45)}
+.rtab{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:15px}.rtab th,.rtab td{padding:6px 10px;border-bottom:1px solid rgba(212,175,95,.25)}.rtab th{text-align:left;font-weight:400;color:var(--gold)}.rtab td{text-align:center;color:#f3ead6}.rtab tr:first-child td{font-family:var(--deco);color:var(--gold2)}
 #app.wide .av .sc{top:0;right:-2px}#app.wide .pex{display:none}
 .av{padding:0 15px 0 9px}
+@media (min-width:1024px) and (min-height:560px){#status,.ps .top,.ps .nm,.race span,.race b,.resb,.sbox,.sbox small,#wbody .sbox small,#app.wide #sfav small,#app.wide .pex,.btn,.btn small,#title .sub,#title .seg .btn,.zoom .info,.zoom .chip,.modal,.rtab,.ib,.infob,.goals div,.pc span,.log,.av .nm,.patc,.patc b,#obj,#coach .twin,#coach .twhy,#coach .tchk,#coach .tno,#coach .tfoot .btn,#app.wide .col .bn,.col .tn,.col .cp{font-size:16px}#status.rv,#status.long{font-size:16px}#app small,.gxc-act b,.gxc-act small,.gxse-ban small,.gxc-node b,.gxc-node small{font-size:16px}html body :is(#app small,#sheet small,.modal small,.gxc-sc-title,.gx-ibtn span,.gxc-act small,.gxse-ban small,.gxc-small,.lbl,.small,.muted,.box){font-size:max(16px,1em)!important}}
 </style>
 </head>
