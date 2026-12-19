@@ -1,0 +1,119 @@
+{
+ "source": "Derived from gloamwar/RULES-CHECKLIST.md, src/engine.js and the published rule mechanics. Predicates see B (state before), m (move), A (state right after the move), seat (side to move); null = not applicable.",
+ "playbot": {
+  "newGame": {},
+  "seat": "sideToAct(G)",
+  "over": "!!G.win",
+  "winner": "G.win && G.win.side",
+  "won": "!!G.win && G.win.side === seat",
+  "scores": "[vpOf(G,'D') / VPWIN.D * 10 + Math.max(0, G.F.road) * 3, vpOf(G,'G') / VPWIN.G * 10 + G.F.taint]",
+  "score": "(seat === 'D' ? 1 : -1) * ((vpOf(G,'D') / VPWIN.D * 10 + Math.max(0, G.F.road) * 3) - (vpOf(G,'G') / VPWIN.G * 10 + G.F.taint))",
+  "vs": [
+   "D",
+   "G"
+  ],
+  "budget": 420
+ },
+ "rules": [
+  {
+   "id": "stack-limit-dawn",
+   "text": "A region holds at most 10 Dawn army units (regulars + elites; leaders do not count)",
+   "predicate": "Object.keys(A.A).every(r => ['gr','df','au','hl','va'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
+  },
+  {
+   "id": "stack-limit-gloam",
+   "text": "A region holds at most 10 Gloam army units (regulars + elites; leaders do not count)",
+   "predicate": "Object.keys(A.A).every(r => ['pt','cv','sh'].reduce((t,n)=>t+(A.A[r][n]?A.A[r][n][0]+A.A[r][n][1]:0),0) <= 10)"
+  },
+  {
+   "id": "unit-conservation",
+   "text": "Every nation's units per type (regular, elite, leader) are conserved across map + reserve + casualties",
+   "predicate": "Object.keys(B.R).every(n => [0,1,2].every(k => { const s=X=>Object.keys(X.A).reduce((t,r)=>t+(X.A[r][n]?X.A[r][n][k]:0),0)+X.R[n][k]+X.dead[n][k]; return s(B)===s(A); }))"
+  },
+  {
+   "id": "taint-range",
+   "text": "Taint stays between 0 and 12",
+   "predicate": "A.F.taint >= 0 && A.F.taint <= 12"
+  },
+  {
+   "id": "road-range",
+   "text": "The Ashen Road counter stays between -1 (not entered) and 5",
+   "predicate": "A.F.road >= -1 && A.F.road <= 5"
+  },
+  {
+   "id": "hand-limit",
+   "text": "No hand exceeds 6 cards unless a discard question is pending",
+   "predicate": "(A.hand.D.length <= 6 && A.hand.G.length <= 6) || A.pend != null"
+  },
+  {
+   "id": "card-conservation",
+   "text": "Cards are neither created nor lost: the set of card ids in decks, hands, table and discard is constant",
+   "predicate": "B.win ? null : (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(A) === (X => { const o={deck:X.deck,hand:X.hand,table:X.table,disc:X.disc}; return new Set((JSON.stringify(o).match(/\\b[dg][cs]\\d\\d\\b/g)||[])).size; })(B)"
+  },
+  {
+   "id": "one-die-per-action",
+   "text": "One move uses at most one action die (same turn)",
+   "predicate": "A.turn !== B.turn ? null : (X => ['D','G'].reduce((t,s)=>t+X.used[s].filter(Boolean).length,0))(A) - (X => ['D','G'].reduce((t,s)=>t+X.used[s].filter(Boolean).length,0))(B) <= 1"
+  },
+  {
+   "id": "lamp-once-per-turn",
+   "text": "A side uses at most one Lamp per turn",
+   "predicate": "A.lampUsed.D <= 1 && A.lampUsed.G <= 1"
+  },
+  {
+   "id": "lamps-not-created",
+   "text": "Lamps are never created: the total Lamp count never rises",
+   "predicate": "A.lamps.D + A.lamps.G <= B.lamps.D + B.lamps.G"
+  },
+  {
+   "id": "sleeping-not-at-war",
+   "text": "A sleeping nation cannot reach At War (step 0)",
+   "predicate": "Object.keys(A.pol).every(n => A.pol[n].a || A.pol[n].s > 0)"
+  },
+  {
+   "id": "politics-one-way",
+   "text": "Political steps only move toward war, never back",
+   "predicate": "Object.keys(B.pol).every(n => A.pol[n].s <= B.pol[n].s)"
+  },
+  {
+   "id": "awake-stays-awake",
+   "text": "An awake nation never falls asleep again",
+   "predicate": "Object.keys(B.pol).every(n => !B.pol[n].a || A.pol[n].a)"
+  },
+  {
+   "id": "hunt-allocation",
+   "text": "Hunt allocation is between 0 and the number of companions in the company",
+   "predicate": "m && m.t === 'hunt' ? (m.n >= 0 && m.n <= Object.values(B.C).filter(v => v === 'F').length) : null"
+  },
+  {
+   "id": "no-negative-units",
+   "text": "No negative unit counts on the map or in reserve",
+   "predicate": "Object.values(A.R).every(a => a.every(x => x >= 0)) && Object.values(A.A).every(r => Object.values(r).every(a => a.every(x => x >= 0)))"
+  },
+  {
+   "id": "casualties-permanent",
+   "text": "Casualties never come back from the dead pile",
+   "predicate": "Object.keys(B.dead).every(n => [0,1,2].every(k => A.dead[n][k] >= B.dead[n][k]))"
+  },
+  {
+   "id": "turn-monotonic",
+   "text": "The turn counter never goes back",
+   "predicate": "A.turn >= B.turn"
+  },
+  {
+   "id": "win-is-final",
+   "text": "Once a side has won, the result never changes",
+   "predicate": "B.win ? JSON.stringify(A.win) === JSON.stringify(B.win) : null"
+  },
+  {
+   "id": "win-ends-play",
+   "text": "No move is accepted after the game is won",
+   "predicate": "B.win ? false : null"
+  },
+  {
+   "id": "hunt-box-nonnegative",
+   "text": "Hunt-box dice counts are never negative",
+   "predicate": "A.hb.g >= 0 && A.hb.d >= 0"
+  }
+ ]
+}
