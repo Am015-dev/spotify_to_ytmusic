@@ -58,6 +58,7 @@
       L.rows = [0, 1, 2].map(function (r) { return { y: 202 + r * 76, h: 72 }; }); L.plaq = { x: 6, w: 46 }; L.cx = 58; L.cstep = 56; L.cw = 50; L.ch = 70;
       L.river = { y: 434, h: 72 }; L.rstep = 50; L.rw = 46; L.bonus = { x: 310, y: 434 }; L.disc = { x: 356, y: 434 }; L.pw = 40; L.ph = 64;
       L.gems = { x: 4, y: 514, w: 94, h: 40, step: 98, perRow: 4, rowStep: 44 };
+      L.rid = { x: 328, y: 136, w: 68, h: 60 };   // Stage C: Riddle board (2x2) takes the Star board's place
       L.fav = { x: 8, y: 602, s: 34 }; L.crown = { x: 150, y: 600, s: 34 };
       L.line = { x: 0, y: 644, w: W, h: 24 };
       L.hand = { x: 78, y: 690, w: W - 140, cw: 84, ch: 118 }; L.deck = { x: 6, y: 712, w: 62, h: 86 }; L.stones = { x: W - 54, y: 706 };
@@ -68,6 +69,7 @@
       L.rows = [0, 1, 2].map(function (r) { return { y: 134 + r * 106, h: 100 }; }); L.plaq = { x: 300, w: 70 }; L.cx = 382; L.cstep = 80; L.cw = 72; L.ch = 100;
       L.river = { y: 456, h: 100 }; L.rstep = 80; L.rw = 72; L.bonus = { x: 790, y: 456 }; L.disc = { x: 880, y: 456 }; L.pw = 72; L.ph = 100;
       L.gems = { x: 1000, y: 54, w: 128, h: 50, step: 134, perRow: 2, rowStep: 56 };
+      L.rid = { x: 872, y: 140, w: 124, h: 52, step: 58 };   // Stage C: four Riddle tiles in a column
       L.fav = { x: 1004, y: 300, s: 44 }; L.crown = { x: 1004, y: 370, s: 52 };
       L.line = { x: 300, y: 558, w: 680, h: 28 };
       L.hand = { x: 330, y: 596, w: 620, cw: 84, ch: 118 }; L.deck = { x: 40, y: 590, w: 72, h: 100 }; L.stones = { x: 140, y: 620 };
@@ -143,8 +145,43 @@
     return '<div class="eternal' + (o.cls ? ' ' + o.cls : '') + '" style="' + pos(x, y, w, h) + '" data-eid="' + id + '"' + (o.attr || '') + '>' + emblem(id) + (o.noCurse ? '' : curseHTML(id)) + (o.gem ? '<i class="gem"></i>' : '') + '</div>';
   }
   function starIcon(lit, cls) { return '<i class="star' + (lit ? ' lit' : '') + (cls ? ' ' + cls : '') + '">' + svg('<path d="M10 1l2.6 6 6.4.5-5 4.2 1.6 6.3L10 14.6 4.4 18l1.6-6.3-5-4.2 6.4-.5z"/>') + '</i>'; }
+  // Stage C: Riddles (C4-C8). Glyphs, which Riddles the selected card would solve, the board / tiles
+  var RID_ORDER = ['ladder', 'rainbow', 'twins', 'tide'];
+  var RID_GLYPH = {
+    ladder: '<path d="M3 17h5v-4h4V9h5V3" fill="none" stroke="currentColor" stroke-width="2.6"/>',
+    rainbow: '<path d="M2 16a8 8 0 0 1 16 0M6 16a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.6"/>',
+    twins: '<circle cx="6" cy="10" r="4.5"/><circle cx="14" cy="10" r="4.5"/>',
+    tide: '<path d="M1 8c3-3 6 3 9 0s6 3 9 0M1 14c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+  };
+  var KEY_ICON = '<circle cx="6" cy="7" r="4"/><path d="M9 9l8 8M14 14l2-2M16 16l2-2" fill="none" stroke="currentColor" stroke-width="2.4"/>';
+  function isC() { return U.G && U.G.stage === 'C'; }
+  // {ids: {riddleId: 1}, rows: {r: [names]}} for the selected card going to a row that it would finish (C4: tested before the row is cleared)
+  function wouldSolve(G, T) {
+    var W = { ids: {}, rows: {} };
+    if (!isC() || U.sel.length !== 1) return W;
+    var c = hcard(U.sel[0]); if (!c) return W;
+    Object.keys(T.rows).forEach(function (r) {
+      var row = G.rows[+r]; if (ED.openSpaces(row) !== 1) return;
+      var hits = ED.puzzleHits(G, row, { card: c, flip: !!U.flip[c.id] }); if (!hits.length) return;
+      W.rows[r] = hits.map(function (id) { return ED.PUZZLES[id].name; }); hits.forEach(function (id) { W.ids[id] = 1; });
+    });
+    return W;
+  }
+  function ridHTML(G, W) {
+    var z = L.rid, h = [], keys = G.keys || 0;
+    if (L.port) {
+      h.push('<div class="ridboard" style="' + pos(z.x, z.y, z.w, z.h) + '" data-what="riddles" aria-label="Riddles: ' + keys + ' of 4 Keys">');
+      RID_ORDER.forEach(function (id) { h.push('<i class="rid mini' + (G.puz[id] ? ' solved' : '') + (W.ids[id] ? ' would' : '') + '">' + svg(RID_GLYPH[id]) + '</i>'); });
+      h.push('</div>'); return h;
+    }
+    RID_ORDER.forEach(function (id, i) {
+      h.push('<div class="rid tile' + (G.puz[id] ? ' solved' : '') + (W.ids[id] ? ' would' : '') + '" style="' + pos(z.x, z.y + i * z.step, z.w, z.h) + '" data-what="riddles" data-rid="' + id + '">' +
+        svg(RID_GLYPH[id]) + '<span>' + ED.PUZZLES[id].name + '</span>' + (G.puz[id] ? svg(KEY_ICON, 0, 'key') : '') + '</div>');
+    });
+    return h;
+  }
   function render() {
-    var G = U.G, T = targets(), h = [], S0 = G.seats[0], ord = [];
+    var G = U.G, T = targets(), h = [], S0 = G.seats[0], ord = [], W = wouldSolve(G, T); U.W = W;
     for (var s = 1; s < G.np; s++) ord.push(s);
     // teammates
     ord.forEach(function (s, i) {
@@ -168,9 +205,12 @@
     h.push('<div class="src" data-what="src" data-src="g46" style="left:' + (wk.x + 4 * wk.step - 8) + 'px;top:' + (wk.y + wk.sh - 2) + 'px">' + starIcon(G.stars.g46) + '</div>');
     h.push('<div class="src" data-what="src" data-src="e9" style="left:' + (wk.x + 8 * wk.step + wk.sw / 2 - 8) + 'px;top:' + (wk.y + wk.sh - 2) + 'px">' + starIcon(G.stars.e9) + '</div>');
     var nS = ED.nStars(G), sz = L.stars;
-    h.push('<div class="starboard" style="' + pos(sz.x, sz.y, sz.w, sz.h) + '" data-what="stars">');
-    for (k = 0; k < 4; k++) h.push(starIcon(k < nS, 'goal'));
-    h.push('</div>');
+    if (isC()) h = h.concat(ridHTML(G, W));
+    if (!(isC() && L.port)) {
+      h.push('<div class="starboard" style="' + pos(sz.x, sz.y, sz.w, sz.h) + '" data-what="stars">');
+      for (k = 0; k < 4; k++) h.push(starIcon(k < nS, 'goal'));
+      h.push('</div>');
+    }
     // Field rows
     G.rows.forEach(function (row, r) {
       var y = L.rows[r].y, pl = T.plaques[r];
@@ -231,11 +271,17 @@
     if (window.GXH) GXH.phase(phaseId());
   }
   function prompt() {
-    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (!myTurn()) return G.cur ? NAMES[G.cur] + ' is playing' : '';
+    var G = U.G; if (G.over) return ''; if (U.why) return U.why.txt; if (U.note) return U.note; if (!myTurn()) return G.cur ? NAMES[G.cur] + ' is playing' : '';
     if (U.pend) return { wake: 'Choose the Eternal to wake', bonus: 'Pick the row that turns Hearth', gemTo: 'Give the Gem to an Eternal', stone: 'Put your stone on a row' }[U.pend.k];
     if (U.sel.length > 1) return 'Tap a glowing Gem recipe';
-    if (U.sel.length) return 'Tap a glowing spot';
-    return 'Your turn: tap a card';
+    if (U.sel.length) { var wn = []; Object.keys(U.W.rows).forEach(function (r) { U.W.rows[r].forEach(function (n) { if (wn.indexOf(n) < 0) wn.push(n); }); }); return wn.length ? 'This row solves ' + wn.join(' and ') + ': a Key!' : 'Tap a glowing spot'; }
+    return isC() ? 'Your turn: ' + (G.keys || 0) + ' of 4 Keys' : 'Your turn: tap a card';
+  }
+  // Stage C: say it on the line when a Riddle was solved (by anyone), then clear
+  function noteLog(G) {
+    var ps = (G.log || []).filter(function (e) { return e.ev === 'puzzle'; }); if (!ps.length) return;
+    U.note = ps.map(function (e) { return ED.PUZZLES[e.id].name; }).join(' and ') + (ps.length > 1 ? ' solved: ' + ps.length + ' Keys!' : ' solved: a Key!');
+    sfx('star'); clearTimeout(U.noteT); U.noteT = setTimeout(function () { U.note = null; render(); }, 3500);
   }
   // FLIP: cards fly from where they were
   function snap() { var o = {}; tb.querySelectorAll('[data-cid]').forEach(function (e) { o[e.dataset.cid] = e.getBoundingClientRect(); }); return o; }
@@ -252,7 +298,9 @@
   // ---------------------------------------------------------------- input
   function act(m, src) {
     var G = U.G, before = ED.nStars(G), wk = G.woke.length;
+    if (isC() && U.pickN) m = Object.assign({}, m, { pick: U.pickN });   // C3: the Star card number the player chose
     if (!ED.play(G, m)) return false;
+    noteLog(G);
     sfx(m.t === 'gem' ? 'gem' : m.t === 'give' ? 'clack' : 'card');
     if (ED.nStars(G) > before) setTimeout(function () { sfx('star'); }, 250);
     if (G.woke.length > wk) setTimeout(function () { sfx('wake'); }, 200);
@@ -396,6 +444,7 @@
       var hc = S.hand.map(function (c) { return cardHTML(c, 0, 0, 56, 80, { back: !rev, nocap: 1, cls: 'seen' }).replace('data-cid', 'data-z'); }).join('');
       var out = S.discs.filter(function (x) { return x != null; }).map(function (x) { return ws[x]; }), st = out.length ? out.join(' and ') + (out.length < 2 ? ', one in hand' : '') : 'both in hand';
       return win('<h3>' + NAMES[+d.seat] + '</h3><div class="hrow">' + hc + '</div><p>' + (rev ? 'Cards shown by Pale Lantern.' : 'Hand hidden: you may not say your cards.') + '</p><p>' + S.deck.length + ' cards in the deck. Signal stones: ' + st + '.</p>', 'small'); }
+    if (d.what === 'riddles') return riddlesWin();
     if (d.what === 'src') return win('<h3>Star' + (G.stars[d.src] ? ' lit' : '') + '</h3><p>' + ED.STARS[d.src] + '</p>', 'small');
     if (d.what === 'wake') return win('<h3>Waking line</h3><p>' + G.woke.length + ' of 9 Eternals awake. Each one you wake lands here. A Gem on it covers its curse.</p>', 'small');
     if (d.pile != null) { var P = G.seats[+d.pile]; return win('<h3>' + (+d.pile ? NAMES[+d.pile] + '’s deck' : 'Your deck') + '</h3><p>' + P.deck.length + ' cards left. You draw back to 3 after each turn. No card on your turn and the game is lost.</p>', 'small'); }
@@ -405,21 +454,42 @@
     if (d.crown || d.what === 'crown') return win('<h3>Crown stand</h3><p>Summit Eternal cards go here. The third one lights a Star.</p>', 'small');
     if (d.use) return win('<h3>Discard pile</h3><p>' + G.discard.length + ' cards.</p>', 'small');
   }
+  // Stage C: the four Riddle cards in full, and the Star card choice (C3)
+  function riddlesWin() {
+    var G = U.G, left = (G.purple || []).map(function (c) { return c.n; });
+    if (U.pickN && left.indexOf(U.pickN) < 0) U.pickN = 0;
+    var cards = RID_ORDER.map(function (id) {
+      var P = ED.PUZZLES[id];
+      return '<div class="ridcard' + (G.puz[id] ? ' solved' : '') + '">' + svg(RID_GLYPH[id], 0, 'rg') + '<div><b>' + P.name + '</b><br>' + P.how + '<br><em>' + (G.puz[id] ? 'Solved: you hold its Key.' : 'Not solved yet.') + '</em></div></div>';
+    }).join('');
+    var picks = left.map(function (n) { return '<button class="btn sq" data-pick="' + n + '" aria-pressed="' + (U.pickN === n) + '" aria-label="Star card ' + n + '">' + n + '</button>'; }).join('');
+    var w = win('<h3>Riddles: ' + (G.keys || 0) + ' of 4 Keys</h3><p>Finish a row with the right cards and its Riddle is solved: you win a Key. Four Keys win the game. Each Riddle is solved once.</p>' + cards +
+      '<h3>Star cards</h3><p>Each lit Star gives the player a purple card. Pick the number you want next' + (U.pickN ? ' (now ' + U.pickN + ')' : ' (now the highest left)') + ':</p><div class="picks">' + (picks || 'None left.') + '</div>', 'tall');
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]'); if (!b) return;
+      U.pickN = U.pickN === +b.dataset.pick ? 0 : +b.dataset.pick; lsSet('ed2-pick', U.pickN); riddlesWin();
+    });
+  }
   function menuWin() {
     var w = win('<h3>Menu</h3><div class="mrow"><span>New game, players</span><span>' + [2, 3, 4].map(function (n) { return '<button class="btn sq" data-new="' + n + '" aria-label="New game, ' + n + ' players">' + n + '</button>'; }).join('') + '</span></div>' +
+      '<div class="mrow"><span>Game (next new game)</span><span><button class="btn" data-stage="A" aria-pressed="' + (U.stage !== 'C') + '">Stars</button><button class="btn" data-stage="C" aria-pressed="' + (U.stage === 'C') + '">Riddles</button></span></div>' +
       '<div class="mrow"><span>Teammates</span><span><button class="btn" data-speed="1" aria-pressed="' + (U.speed === 1) + '">Normal</button><button class="btn" data-speed="2.5" aria-pressed="' + (U.speed > 1) + '">Fast</button></span></div>' +
       '<div class="mrow"><span>Sound</span><span><button class="btn" data-snd="1" aria-pressed="' + U.sound + '">On</button><button class="btn" data-snd="0" aria-pressed="' + !U.sound + '">Off</button></span></div>' +
       (window.GXH ? GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn' }) : ''));
     w.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.stage) { U.stage = b.dataset.stage; lsSet('ed2-stage', U.stage); menuWin(); }
       if (b.dataset.new) { closeWin(); newGame(+b.dataset.new); }
       if (b.dataset.speed) { U.speed = +b.dataset.speed; lsSet('ed2-speed', U.speed); closeWin(); }
       if (b.dataset.snd) { U.sound = b.dataset.snd === '1'; lsSet('ed2-snd', U.sound ? 1 : 0); closeWin(); }
     });
   }
   function rulesWin() {
+    var C = isC();
     win('<h3>How to play</h3><div class="rules">' +
-      '<p><b>Goal.</b> Work together. Light 4 Stars before anyone runs out of cards.</p>' +
+      (C ? '<p><b>Goal.</b> Work together. Win 4 Keys before anyone runs out of cards. Each Key comes from solving a Riddle by finishing a row.</p>' +
+        '<p><b>Riddles.</b> Ladder: three neighbours that step by one, up or down. Rainbow: all five colours in the row. Twins: two cards with the same number (Hearth row only). High Tide: four or more number cards, all 5 or higher. One row can solve several. Each Riddle is solved once. Tap the Riddle board to read them.</p>' +
+        '<p><b>Stars.</b> Stars no longer win. Each lit Star gives a purple card: choose its number on the Riddle board.</p>' : '<p><b>Goal.</b> Work together. Light 4 Stars before anyone runs out of cards.</p>') +
       '<p><b>Your turn.</b> Use one card: put it on the Field, drop it in the River, use a power card, make a Gem, or give it away. You can never pass. Then draw back to 3 from your own deck.</p>' +
       '<p><b>The Field.</b> Cards go in the leftmost free space. Neighbours never share a colour or a number. Summit row: each card higher. Hollow row: each card lower. Hearth row: any order. Two-colour cards: tap again to turn them; the touching edges count. Prism cards fit anywhere.</p>' +
       '<p><b>Waking.</b> Fill a row up to the Eternals and you wake one of them. Its 8 cards go under your deck. Its curse now blocks some cards from the Field, until a Gem covers it. The row empties and grows one space longer.</p>' +
@@ -431,7 +501,7 @@
       '<p><b>Lose</b> when a player has no card on their turn, or the Last Light goes out.</p></div>', 'tall');
   }
   function endWin() {
-    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + G.why + '</p><p>Stars: ' + ED.nStars(G) + ' of 4. Eternals awake: ' + G.woke.length + ' of 9.</p><button class="btn big" data-again="1">Play again</button>', 'small end');
+    var G = U.G, w = win('<h3>' + (G.over === 'win' ? 'You won together' : 'The table goes dark') + '</h3><p>' + (isC() && G.over === 'win' ? 'Four Keys turn. You solved the Riddles together.' : G.why) + '</p><p>' + (isC() ? 'Keys: ' + (G.keys || 0) + ' of 4. Stars lit: ' + ED.nStars(G) + '. ' : 'Stars: ' + ED.nStars(G) + ' of 4. ') + 'Eternals awake: ' + G.woke.length + ' of 9.</p><button class="btn big" data-again="1">Play again</button>', 'small end');
     sfx(G.over === 'win' ? 'star' : 'low');
     w.querySelector('[data-again]').addEventListener('click', function () { closeWin(); newGame(U.players); });
   }
@@ -444,7 +514,7 @@
       await wait(950 / U.speed); var G = U.G, s = G.cur;
       var m = BOT.teamMove(G) || BOT.best(G), seatEl = tb.querySelector('[data-seat="' + s + '"]');
       var before = ED.nStars(G), wk = G.woke.length;
-      ED.play(G, m); BOT.signal(G, s);
+      ED.play(G, m); BOT.signal(G, s); noteLog(G);
       sfx(m.t === 'gem' ? 'gem' : 'card'); if (ED.nStars(G) > before) setTimeout(function () { sfx('star'); }, 250); if (G.woke.length > wk) setTimeout(function () { sfx('wake'); }, 200);
       U.from = seatEl && seatEl.getBoundingClientRect(); render();
     }
@@ -475,7 +545,8 @@
     var G = U.G; if (!G || G.over || !myTurn() || D.querySelector('.win-bg')) return null;
     if (U.pend) return U.pend.k === 'wake' ? 'wake' : U.pend.k === 'gemTo' ? 'gemto' : U.pend.k === 'stone' ? null : null;
     if (U.sel.length > 1) return 'gem';
-    if (U.sel.length) return 'place';
+    if (U.sel.length) return isC() && Object.keys(U.W ? U.W.rows : {}).length ? 'solve' : 'place';
+    if (isC() && !G.keys && !G.puz.ladder && G.turn < 8) return 'riddle';
     if (G.woke.some(function (w) { return !w.gem; })) return 'curse';
     if (G.river.length >= 3) return 'river';
     return 'start';
@@ -483,8 +554,10 @@
   function initHelp() {
     if (!window.GXH) return;
     var q = function (s) { return function () { return tb.querySelector(s); }; };
-    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.riverbed,.slot.cs,.lastlight,.dpile,.discard,.rec,.favor,.starboard,.pile.mine',
+    GXH.init({ game: 'eternal-decks', defaultOn: true, avoid: '.tgt,.hand,.rid,.ridboard,.riverbed,.slot.cs,.lastlight,.dpile,.discard,.rec,.favor,.starboard,.pile.mine',
       steps: {
+        riddle: { target: function () { return tb.querySelector('.ridboard') || tb.querySelector('.rid.tile'); }, title: 'Win four Keys', text: 'Finish a row with the right cards to solve a Riddle and win a Key. Tap the Riddles to read them.' },
+        solve: { target: function () { return tb.querySelector('.rid.would'); }, title: 'This row solves a Riddle', text: 'Place this card to finish the row. The glowing Riddle is solved and you win a Key.' },
         start: { target: q('.card.hand'), title: 'Light four Stars', text: 'Wake the Eternals together. Tap a card in your hand to see where it fits.' },
         place: { target: function () { return tb.querySelector('.slot.tgt'); }, title: 'Glowing spots', text: 'Neighbours never share a colour or number. Summit goes up, Hollow goes down.' },
         wake: { target: q('.eternal.tgt'), title: 'Wake an Eternal', text: 'Its 8 cards go under your deck. Its curse starts now.' },
@@ -493,7 +566,9 @@
         curse: { target: q('.eternal.cursed'), title: 'A curse is active', text: 'Its cards cannot go on the Field. Tap the Eternal to read it.' },
         river: { target: q('.riverbed'), title: 'Mind the River', text: 'Five cards bring a Prism. When Prisms run out, the game ends.' }
       },
-      rules: [{ title: 'The goal', text: 'Light 4 Stars together before a player has no card on their turn.' },
+      rules: [{ phase: 'riddle', title: 'Riddles', text: 'Four Riddles, one Key each. A finished row solves every Riddle it fits.' },
+        { phase: 'solve', title: 'Keys', text: 'Four Keys win. Stars still give purple cards.' },
+        { title: 'The goal', text: 'Light 4 Stars together before a player has no card on their turn.' },
         { phase: 'place', title: 'Placing', text: 'Leftmost free space. No same colour or number side by side.' },
         { phase: 'gem', title: 'Gems', text: 'Cards that fit a recipe go to the River; the Gem covers a curse.' }] });
     GXH.bulb({ el: '#b-bulb', suggest: function () {
@@ -506,7 +581,7 @@
   function save() { try { lsSet('ed2-game', JSON.stringify(U.G)); } catch (e) { } }
   function newGame(np) {
     U.players = np || U.players; lsSet('ed2-np', U.players);
-    U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players }); U.sel = []; U.pend = null; U.flip = {}; U.why = null; save(); render();
+    U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, stage: U.stage === 'C' ? 'C' : undefined }); U.sel = []; U.pend = null; U.flip = {}; U.why = null; U.note = null; U.pickN = 0; save(); render();
   }
   function boot() {
     D.body.insertAdjacentHTML('afterbegin', '<div id="felt"></div><div id="tb"></div>');
@@ -515,10 +590,10 @@
       '<button class="ib" id="b-rules" aria-label="Rules" data-help>' + svg('<path d="M3 3h6a2 2 0 0 1 1 1v13a2 2 0 0 0-1-1H3zM17 3h-6a2 2 0 0 0-1 1v13a2 2 0 0 1 1-1h6z"/>') + '</button>' +
       '<button class="ib" id="b-bulb" aria-label="Hint" data-help></button><div id="bd"></div>';
     bd = D.getElementById('bd'); var app = D.getElementById('app'); if (app) app.remove();
-    U.speed = +lsGet('ed2-speed') || 1; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 4;
+    U.speed = +lsGet('ed2-speed') || 1; U.sound = lsGet('ed2-snd') !== '0'; U.players = +lsGet('ed2-np') || 4; U.stage = lsGet('ed2-stage') === 'C' ? 'C' : 'A';
     fit();
     var old = null; try { old = JSON.parse(lsGet('ed2-game')); } catch (e) { }
-    if (old && old.v === 1 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players });
+    if (old && old.v === 1 && !old.over && old.seats) U.G = old; else U.G = ED.newGame({ seed: (Date.now() % 100000) + 1, players: U.players, stage: U.stage === 'C' ? 'C' : undefined });
     tb.addEventListener('click', onTap); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWin(); });
     var relay = function () { fit(); var a = U.anim; U.anim = false; render(); U.anim = a; };
     if (window.GXV) GXV.watch(relay); else addEventListener('resize', relay);
