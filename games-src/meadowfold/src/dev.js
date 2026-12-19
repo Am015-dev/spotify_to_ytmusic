@@ -10,3 +10,16 @@
         lastLog: (G.log || []).slice(-5) }, G: full };
   };
 })();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  window.GXDEV_ACT = function (name, args) {
+    args = args || {};
+    if (name === 'list') return { actions: { legal: 'legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (act)', newGame: '{np?, humans?, ai?, side?, spirits?, seed?}: start a game (newGame)' } };
+    if (name === 'newGame') { newGame(args); return { ok: true }; }
+    if (typeof G === 'undefined' || !G) throw new Error('no game running');
+    if (name === 'legal') return E.moves().map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var L = E.moves(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (!act(m)) throw new Error('move refused (AI turn or busy)'); return { applied: m }; }
+    throw new Error('unknown action ' + name + ' (try list)');
+  };
+})();
