@@ -330,8 +330,8 @@ var WHT = (function () {
       if (c.cost) { var cc = el('span', 'wht-tcost'); cc.textContent = String(c.cost); b.appendChild(cc); }
       tr.appendChild(b);
     });
-    P.choices.slice(0, 8).forEach(function (c) {   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
-      var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = c.sub || (m ? m[2] : '');
+    P.choices.slice().sort(function (a, b) { return (/^Support/.test(b.label) ? 1 : 0) - (/^Support/.test(a.label) ? 1 : 0); }).slice(0, 8).forEach(function (c) {   // project support (the points) first: it was the 10th choice and fell off the 8 shown   // review 8: a short title on the card, the explanation small underneath (never a rulebook sentence as the title)
+      var m = /^([^:]{2,40}):\s+(.+)$/.exec(c.label || '') || /^(Support)\s+(.+)$/.exec(c.label || ''), ttl = m ? m[1] : c.label, sub = c.sub || (m ? m[2] : '');
       var b = addTok(ttl, c.fn, 'wht-choicecard'); b.firstChild.textContent = ttl; b.setAttribute('aria-label', c.label); if (sub) b.appendChild(el('small', '', sub)); });
     if (prim && !(P.ghost && P.ghost.length && P.step === 2) && !(k === 'turn' && WHP.ui().act) && !(k === 'cards' && WHP.ui().mv) && !(k === 'animals' && /^Place /.test(prim.label))) {
       addTok(k === 'keep' ? 'Keep' : /^Finish|^Done/.test(prim.label) ? 'Done' : prim.label, prim.fn, 'wht-prim');
@@ -876,6 +876,7 @@ var WHT = (function () {
     var g = root.querySelector('.wht-hand-ghost'); if (g) g.remove();
     root.querySelectorAll('.wht-pulse').forEach(function (e) { e.classList.remove('wht-pulse'); });
     if (!mine) return;
+    if (window.WHL && WHL.cur && WHL.cur()) return;   // a lesson: the coach ring + bubble is the one pointer (a second glove pointed elsewhere)
     var tg = hintEl(G, P); if (!tg) return;
     tg.classList.add('wht-pulse');
     if (!starter(G)) return;

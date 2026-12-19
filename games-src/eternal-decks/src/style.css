@@ -153,3 +153,71 @@ html body .win.small { font-size: 18px !important; }
 .ridcard .rg { width: 34px; height: 34px; flex: none; fill: #2a1d12; }
 .ridcard em { font-style: normal; font-weight: 700; }
 .picks { display: flex; flex-wrap: wrap; gap: 2px; }
+/* Menu rows: on phones a wrapped button group is indented so labels never sit flush with the buttons' edge (UI-BAR 2) */
+.mrow > span:last-child { margin-left: auto; }
+@media (max-width: 600px) { .mrow > span:last-child { padding-left: 28px; } }
+
+/* Title screen (journey.js): one style, one primary button, quick game row, rewards (UI-BAR 7) */
+.edj { position: fixed; inset: 0; z-index: 40; display: none; place-items: center; overflow: auto; padding: 16px; box-sizing: border-box;
+  background: radial-gradient(ellipse at 50% 30%, rgba(43,86,64,.92), rgba(12,26,19,.97) 70%); }
+.edj-in { width: min(100%, 520px); text-align: center; color: #f6ecd6; }
+.edj h1 { font-family: 'Cinzel', serif; font-size: clamp(34px, 7vw, 56px); margin: 6px 0 6px; letter-spacing: .04em; color: #f2c84b; text-shadow: 0 3px 0 #2a1d12, 0 0 24px rgba(242,200,75,.35); }
+.edj-tag { font-size: 18px; line-height: 1.4; margin: 0 auto 22px; max-width: 30em; color: #e9dfc6; }
+.edj-fan { position: relative; height: 112px; margin: 0 auto 6px; width: 200px; }
+.edj-fan i { position: absolute; left: 50%; bottom: 0; width: 66px; height: 96px; margin-left: -33px; border-radius: 9px; border: 2px solid #f3ead7; font: 700 38px/96px 'Alegreya Sans', sans-serif; font-style: normal; color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,.45); transform-origin: 50% 140%; }
+.edj-fan .c1 { background: #2f6db3; transform: rotate(-16deg); } .edj-fan .c2 { background: #c0392b; } .edj-fan .c3 { background: #2e8b57; transform: rotate(16deg); }
+.edj-b { display: block; width: 100%; margin: 0 0 12px; padding: 14px 18px; border-radius: 12px; border: 2px solid #f2c84b; font: 700 22px 'Alegreya Sans', sans-serif; cursor: pointer; }
+.edj-b small { display: block; font-weight: 400; font-size: 16px; opacity: .9; margin-top: 2px; }
+.edj-b.pri { background: linear-gradient(#f5d36a, #d9a92e); color: #2a1d12; box-shadow: 0 4px 0 #8a6a1c; }
+.edj-b.sec { background: rgba(0,0,0,.28); color: #f6ecd6; border-color: rgba(242,200,75,.6); }
+.edj-b.small { display: inline-block; width: auto; margin: 0; padding: 8px 18px; font-size: 18px; }
+.edj-b.wide { width: 100%; }
+.edj-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 0; font-size: 18px; }
+.edj-seg { display: inline-flex; border: 2px solid rgba(242,200,75,.6); border-radius: 10px; overflow: hidden; }
+.edj-seg button { min-width: 48px; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #f6ecd6; font: 700 18px 'Alegreya Sans', sans-serif; cursor: pointer; }
+.edj-seg button[aria-pressed=true] { background: #f2c84b; color: #2a1d12; }
+@media (max-width: 600px) { .edj-tag { font-size: 16px; } .edj-b { font-size: 20px; } .edj-b small { font-size: 15px; } .edj-row, .edj-seg button { font-size: 16px; } }
+
+/* Lesson pointer (journey.js): a bubble whose arrow touches the target, and a ring on the target (UI-BAR 10) */
+.edt-tip { position: fixed; z-index: 70; display: none; max-width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: #fff7e0; color: #2a1d12;
+  border: 2px solid #f2c84b; box-shadow: 0 8px 24px rgba(0,0,0,.5); font: 400 17px/1.35 'Alegreya Sans', sans-serif; pointer-events: none; }
+.edt-tip p { margin: 0; }
+.edt-tip i { position: absolute; width: 16px; height: 16px; background: #fff7e0; border: 2px solid #f2c84b; transform: rotate(45deg); }
+.edt-tip[data-side=top] i { bottom: -10px; margin-left: -9px; border-top: 0; border-left: 0; }
+.edt-tip[data-side=bottom] i { top: -10px; margin-left: -9px; border-bottom: 0; border-right: 0; }
+.edt-tip[data-side=right] i { left: -10px; margin-top: -9px; border-top: 0; border-right: 0; }
+.edt-tip[data-side=left] i { right: -10px; margin-top: -9px; border-bottom: 0; border-left: 0; }
+.edt-tip.nudge { animation: edtNudge .3s ease-in-out 2; }
+@keyframes edtNudge { 50% { transform: translateX(6px); } }
+.edt-ring { outline: 4px solid #fff7e0 !important; outline-offset: 3px; z-index: 5; }
+body.edt .gxh-bub, body.edt .gxh-dot, body.edj-on .gxh-bub, body.edj-on .gxh-dot { display: none !important; }
+@media (max-width: 600px) { .edt-tip { font-size: 15px; padding: 10px 14px; } }
+
+/* Journey rewards: table felts and card backs (cosmetic only) */
+body[data-felt=moss] #felt { background: radial-gradient(ellipse at 50% 40%, #4b6b2e 0%, #2d4319 55%, #1b2a10 100%); }
+body[data-felt=ember] #felt { background: radial-gradient(ellipse at 50% 40%, #6b3a22 0%, #42220f 55%, #2a1408 100%); }
+body[data-felt=dusk] #felt { background: radial-gradient(ellipse at 50% 40%, #3e3a6b 0%, #24214a 55%, #141230 100%); }
+body[data-back=tide] .card.back { background: repeating-linear-gradient(45deg, #1f4f66 0 6px, #2a6380 6px 12px); }
+body[data-back=night] .card.back { background: repeating-linear-gradient(45deg, #22203f 0 6px, #2f2c56 6px 12px); }
+body[data-back=gold] .card.back { background: repeating-linear-gradient(45deg, #8a6a1c 0 6px, #b38a2a 6px 12px); }
+/* Row plaques say their rule in a word, not only an icon (owner 19 Dec: "nobody can understand") */
+.plaque { grid-template-rows: 1fr auto; padding: 6px 0; box-sizing: border-box; }
+.plaque > svg { width: 52%; height: 100%; align-self: center; }
+.plaque .plbl { font: 700 17px/1 'Alegreya Sans', sans-serif; color: #fff6e2; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+#tb.port .plaque .plbl { font-size: 19px; letter-spacing: -.02em; }
+#tb.port .plaque > svg { width: 46%; }
+/* while a lesson band is docked on a phone the board is smaller: card captions give way to their icons (no clipped words) */
+.gxst-dock-top .card .cap { display: none; }
+.edj-rw .edj-b.sec { color: #2a1d12; border-color: #8a6a1c; background: #f6ecd6; }
+.edj-rw ul { margin: 8px 0; padding-left: 22px; }
+/* short landscape phones: the whole title fits without scrolling */
+@media (max-height: 520px) {
+  .edj { padding: 8px 16px; }
+  .edj-fan { display: none; }
+  .edj h1 { font-size: 30px; margin: 0 0 2px; }
+  .edj-tag { margin-bottom: 10px; font-size: 16px; }
+  .edj-b { padding: 8px 14px; margin-bottom: 8px; font-size: 19px; }
+  .edj-b small { display: inline; margin-left: 8px; font-size: 15px; }
+  .edj-row { margin-top: 6px; }
+}
