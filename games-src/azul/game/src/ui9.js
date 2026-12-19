@@ -122,6 +122,7 @@ html.gray .bf-wall .bf-c{background:#bdb5a8}
 .bf-rvw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;width:min(62%,220px);padding:8px;border-radius:14px;background:linear-gradient(#fcf6e8,#f1e3c4);color:#3a2410;box-shadow:0 0 0 2px #c99a3e,0 12px 30px rgba(0,0,0,.55)}
 .bf-rvs{font-style:normal;margin-left:6px;color:#1d7a3a;font-weight:800}
 .bf-rvw svg{width:100%;height:auto;display:block}.bf-rvw .bf-ph{font-size:15px;margin-bottom:4px}
+.bf-table:has(>.bf-ban) .bf-pl{visibility:hidden}.bf-ban>*{pointer-events:auto}#bf:has(>.bf-ov:not([hidden])) .bf-ban{display:none}/* R5: the banner pills sit on top for taps too; a tap closes it (pointerdown) */
 .bf-ban{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:20;text-align:center;pointer-events:none}
 .bf-ban b{display:inline-block;padding:6px 22px;border-radius:14px;background:rgba(10,20,50,.95);font:700 34px var(--ff-h);color:#ffe3a0;box-shadow:0 0 0 2px #c99a3e,0 8px 24px rgba(0,0,0,.5)}
 .bf-ban small{display:table;margin:6px auto 0;padding:2px 10px;border-radius:8px;background:rgba(10,20,50,.88);font:800 16px var(--ff);color:#fff;text-shadow:0 1px 3px #000}
@@ -346,7 +347,7 @@ function bfSizes(){const I=phInsets();const V=vpDims(),W=V.w-I.l-I.r,H=V.h-I.t-I
   const rv=typeof bfRivHTML==='function'&&G&&G.np>=2;let cs=land?Math.min((H-44-44-24)/6.5,(W*(rv&&W>=900?.4:.52)-60)/10.45,Math.max(46,Math.min(62,H/14))):Math.min((W-52)/10.45,(H-44-44-(rv&&H>=640?34:0))*(rv&&H>=640?.4:.43)/6.5,48);cs=Math.max(18,Math.floor(cs));BF.cs=cs;BF.root.style.setProperty('--cs',cs+'px');BF.root.style.setProperty('--rc',(land?(W>=900?Math.max(16,Math.floor(cs*.6)):6):(H<640?6:W<400?10:12))+'px');document.documentElement.classList.toggle('bf-short',H<640);document.documentElement.classList.toggle('bf-wide',land&&W>=900);
   const tb=BF.tbl;BF.tw=tb.clientWidth||(land?W*.5:W);BF.th=tb.clientHeight||(land?H-44:H-44-38-6.5*cs-40)}
 function bfRing(W,H,n){const cx=W/2,cy=H/2;let ks=Math.min(W,H)*(n<=5?.32:n<=7?.26:.22);ks=Math.max(44,Math.min(ks,W*(n<=5?.3:n<=7?.25:.21),H*(n<=5?.34:.28),Math.max(130,Math.min(W,H)*.3)));   // W466: big kilns on big screens
-  const ax=Math.max(10,W/2-ks/2-12),ay=Math.max(10,H/2-ks/2-6);/* F1: 12px side margin keeps side kilns and their hit boxes inside the frame */const K=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;K.push({x:cx+Math.cos(a)*ax,y:cy+Math.sin(a)*ay})}
+  const ax=Math.max(10,W/2-ks/2-12),ay=Math.max(10,Math.min(H/2-ks/2-6,ax*1.4));/* R5: a tall table keeps the ring round, so the middle stays a tray, not a strip *//* F1: 12px side margin keeps side kilns and their hit boxes inside the frame */const K=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;K.push({x:cx+Math.cos(a)*ax,y:cy+Math.sin(a)*ay})}
   let pw=Math.max(70,2*(ax-ks*.6)),ph=Math.max(54,2*(ay-ks*.6));   // the middle tray must not run under a kiln: shrink the side that touches one
   for(let it=0;it<60;it++){let hit=null;for(const k of K){const ex=Math.abs(k.x-cx)-pw/2,ey=Math.abs(k.y-cy)-ph/2;if(Math.hypot(Math.max(ex,0),Math.max(ey,0))<ks/2+5){hit={ex,ey};break}}if(!hit)break;
     if(hit.ey>=hit.ex&&ph>54)ph=Math.max(54,ph-4);else if(pw>70)pw=Math.max(70,pw-4);else break}
@@ -438,7 +439,7 @@ function bfOvHTML(){if(!G)return '';
   return ''}
 function bfDraw(o){o=o||{};if(!BF.on)return;bfEnsure();if(!G||!BF.disp){BF.root.classList.add('empty');BF.top.innerHTML='';BF.tbl.innerHTML='';BF.me.innerHTML='';BF.hint.innerHTML='';BF.ov.hidden=true;bfFinger(null);return}
   BF.root.classList.remove('empty');if(!BF.busy)BF.root.classList.remove('tapfx');bfSizes();const S=BF.disp,live=!BF.busy,hp=live?me():null;const f=bfFocus();const fp=S.pl[f]||S.pl[0];
-  BF.top.innerHTML=bfTopHTML(S);BF.tbl.innerHTML=bfTableHTML(S,hp,o);if(BF.rv&&BF.busy)bfRival();BF.hint.innerHTML=bfHintHTML(S,hp);BF.me.innerHTML=bfBoardHTML(S,fp,hp);try{bfRivDraw()}catch(e){}
+  BF.top.innerHTML=bfTopHTML(S);BF.tbl.innerHTML=bfTableHTML(S,hp,o);if(BF.banOn)BF.tbl.appendChild(BF.banOn);/* R5: a redraw keeps the round banner on top */if(BF.rv&&BF.busy)bfRival();BF.hint.innerHTML=bfHintHTML(S,hp);BF.me.innerHTML=bfBoardHTML(S,fp,hp);try{bfRivDraw()}catch(e){}
   BF.me.style.setProperty('--pc',PCOL[fp.i]);BF.me.classList.toggle('turn',!!hp);
   const ov=bfOvHTML();BF.ov.innerHTML=ov;BF.ov.hidden=!ov;
   if(live)bfGuide(hp);if(typeof hlpAfter==='function')hlpAfter();
