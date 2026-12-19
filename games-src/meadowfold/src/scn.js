@@ -12,7 +12,7 @@
     checks: [
       { kind: 'visible', sel: '#central .pocket[data-pocket="0"]', name: 'pocket 1' },
       { kind: 'visible', sel: '#map .hx', name: 'valley hexes' },
-      { kind: 'visible', sel: '#dockbody .acard', name: 'an animal card' },
+      { kind: 'visible', sel: '#strip .acard', name: 'an animal card' },
       { kind: 'text', sel: '#line', re: /pocket/i, name: 'instruction line' },
       { kind: 'eq', name: 'your score', a: function () { return +document.querySelector('.pill[data-seat="0"] b').textContent; }, b: function () { return E.score(me()).total; } },
       { kind: 'tap', sel: '#central .pocket[data-pocket="1"]', name: 'take pocket 2', state: function () { return G.turn.hand.length; }, expect: function (b, a) { return b === 0 && a === 3 || 'hand ' + b + '->' + a; } }
