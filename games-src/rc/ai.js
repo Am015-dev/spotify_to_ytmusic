@@ -152,6 +152,14 @@ function stateScore(g){if(g.over)return g.over.win?5000:-5000+g.round*60;let s=0
   if(g.scen==='stranded')s+=(g.sc.rescued?70:0)+(g.inv.built.jraft?20:0)+(g.inv.built.lifeboat?40:0)+(g.inv.built.rope?5:0)+(g.inv.built.knife?4:0)-(g.sc.rescued?0:g.sc.ada*2);
   if(g.scen==='settlers')s+=g.sc.goals.filter(k=>g.inv.built[k]).length*8-(g.sc.kids||0)*2;
   return s}
+// what today's plan is worth so far (the planner's own job values, scaled by the odds of a dice job): a half-staffed job is wasted pawns
+function planValue(){if(!G||G.over||G.phase!=='plan'||!G.plan)return 0;let t=0;const st={food:food(),wood:G.res.wood};
+  for(const a of G.plan.acts.slice()){const n=actNeed(a),k=a.pw.length;if(k<n.need){t-=1.5*k;continue}
+    const i=G.plan.acts.indexOf(a);G.plan.acts.splice(i,1);let v=0;
+    try{const key=JSON.stringify(a.tgt);const c=aiCandidates(st).find(c=>c.type===a.type&&JSON.stringify(c.tgt)===key&&(c.alt||0)===(a.alt||0));v=c?c.v:(a.type==='rest'||a.type==='camp'?.5:.2)}catch(e){v=0}finally{G.plan.acts.splice(i,0,a)}
+    const dt=dtype(a);if(n.roll&&k<n.max&&PSUCC[dt])v=v*PSUCC[dt]-PWOUND[dt]*AIW.wp-PADV[dt]*AIW.ap+(1-PSUCC[dt])*.8;
+    t+=v-(k-n.max>0?k-n.max:0)}
+  return t}
 function simOnce(json,seed){const keep=G;G=JSON.parse(json);G.rng=seed>>>0;for(const c of G.chars){c.human=false;if(c.hh!==undefined)c.hh=false}
   // hidden order is unknown to the planner: reshuffle every face-down pile
   shuffle(G.ev.deck);shuffle(G.tileDeck);shuffle(G.mys.deck);shuffle(G.hunt);shuffle(G.beast);shuffle(G.discs);for(const d in G.adv)shuffle(G.adv[d]);

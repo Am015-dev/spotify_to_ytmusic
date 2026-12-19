@@ -21,18 +21,31 @@
     });
     return out;
   }
+  // the move itself is synchronous; the screen redraw is queued (one per tick), so a bot trying moves on a copy of G pays no redraw
+  var rdT = 0; function redraw() { if (!rdT) rdT = setTimeout(function () { rdT = 0; refresh(); }, 0); }
+  // the other planning decisions a player makes with a tap: wood onto the signal pile, a skill, an item, a discovery token
+  function boosts() { var o = [], n, k;
+    if (G.scen === 'marooned' && !pileWhy(1)) { var room = SCEN.marooned.pileRoom(), free = G.res.wood - committed().wood; for (n = 1; n <= Math.min(room, free); n++) o.push({ pile: n, title: 'Signal pile +' + n }); }
+    living().filter(function (c) { return c.human && !c.npc; }).forEach(function (c) { CHARS[c.k].skills.forEach(function (s) { if (!skillWhy(c.i, s.k)) o.push({ skill: s.k, who: c.i, title: c.nm + ': ' + s.n }); }); });
+    G.items.forEach(function (it) { if (!itemWhy(it.k)) o.push({ item: it.k, title: 'Use ' + ITEMS[it.k].n }); });
+    for (k = 0; k < G.own.length; k++) if (!discWhy(k)) o.push({ disc: k, title: 'Token ' + (DISCS[G.own[k].k] || {}).n });
+    return o; }
+  function boost(m) { var e = m.pile ? pileAdd(m.pile) : m.skill ? useSkill(m.who, m.skill) : m.item ? useItem(m.item) : discUse(m.disc); if (e) throw new Error(e); return { boosted: m.title }; }
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
-    if (name === 'list') return { actions: { legal: 'while planning: place-a-pawn moves [{i, move:{pawn, tile, type, tgt, alt, title}}]', move: '{index} or {move}: place that pawn on that job (place(), then refresh)', suggest: 'plan it for me (suggestPlan)', press: 'press the main button (Start day / Continue) if shown', newGame: '{scen?, diff?}: start a game from the current setup (beginGame)' } };
+    if (name === 'list') return { actions: { legal: 'while planning: place-a-pawn moves [{i, move:{pawn, tile, type, tgt, alt, title}}]', move: '{index} or {move}: place that pawn on that job (place(), then refresh)', suggest: 'plan it for me (suggestPlan)', press: 'play the story on to the next decision (Start day / Continue / Next day)', newGame: '{scen?, diff?}: start a game from the current setup (beginGame)' } };
     if (name === 'newGame') { if (args.scen) UI.setup.scen = args.scen; if (args.diff) UI.setup.diff = args.diff; if (args.seed != null) DEFSEED = args.seed; beginGame(); return { ok: true }; }
     if (typeof G === 'undefined' || !G || G.over) throw new Error('no game running');
     // when no pawn can be placed but the game waits on its main button (Go, Next day...), that tap is the legal move
     var goBtn = function () { return [].slice.call(document.querySelectorAll('#bf .btn.go, #story .sctl .btn.go')).filter(function (b) { return b.getClientRects().length && !b.disabled; })[0] || null; };
-    var legal = function () { var L = planOpen() ? rows() : []; if (!L.length && goBtn()) L = [{ press: goBtn().textContent.trim() }]; return L; };
+    // a decision is a pawn placement while planning, or an answer to a question put to your castaway; "Continue" is not a decision (see press)
+    var legal = function () { if (G.q && humanQ() && G.q.opts && G.q.opts.length) return G.q.opts.map(function (o, i) { return { answer: i, label: String(o.l || o.t || o.label || i).slice(0, 40) }; }); return planOpen() ? rows().concat(boosts()) : []; };
     if (name === 'legal') return legal().map(function (m, i) { return { i: i, move: m }; });
-    if (name === 'move') { var L = legal(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (m.press) { var g = goBtn(); if (!g) throw new Error('no main button shown'); g.click(); return { pressed: m.press }; } if (!planOpen()) throw new Error('not planning now'); var e = place(m.pawn, m.type, m.tgt, m.alt); if (e) throw new Error(e); refresh(); return { applied: m }; }
+    if (name === 'move') { var L = legal(), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (m.answer != null) { var q = G.q; if (!q || !q.opts[m.answer]) throw new Error('no such answer'); G.q = null; pickOpt(q.opts[m.answer]); run(); redraw(); return { answered: m.answer }; } if (!planOpen()) throw new Error('not planning now'); if (!m.pawn) { var r = boost(m); redraw(); return r; } var e = place(m.pawn, m.type, m.tgt, m.alt); if (e) throw new Error(e); redraw(); return { applied: m }; }
     if (name === 'suggest') { var t = suggestPlan(); refresh(); return { plan: t }; }
-    if (name === 'press') { var b = document.querySelector('#bf .btn.go, #story .sctl .btn.go'); if (!b) throw new Error('no main button shown'); b.click(); return { pressed: b.textContent.trim() }; }
+    // press: skip the day's story to its end (or to your question), then, with no decision open, start the day as planned (Start anyway: the warnings are advice) or tap the main button (Next day)
+    if (name === 'press') { var n = 0, b; if (storyActive()) { UI.shown = humanQ() ? UI.beats.length - 2 : UI.beats.length - 1; UI.seenBeat = null; refresh(); n++; }
+      if (!G.over && !legal().length) { if (planOpen()) { var pb = planProblems(); if (pb.length) throw new Error(pb[0]); tryStart(true); n++; } else if ((b = goBtn())) { b.click(); n++; } } if (!n) throw new Error('no main button shown'); return { pressed: n }; }
     throw new Error('unknown action ' + name + ' (try list)');
   };
 })();

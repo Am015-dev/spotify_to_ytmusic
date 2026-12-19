@@ -7,7 +7,15 @@ function findAct(type,tgt){const key=JSON.stringify(tgt);const l=G.plan.acts.fil
 function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';const a=findAct(type,tgt)||{id:-1,type,tgt,alt:alt||0,pw:[]};
   const p=pawnInfo(pid);if(!p)return 'no such pawn';const lead=a.pw.map(pawnInfo).find(q=>q&&q.c!=null);
   const w=targetWhy(type,tgt,a.alt,p.c!=null?P(p.c):lead?P(lead.c):null);if(w&&!(w==='already planned'&&a.id>=0))return w;
-  return pawnWhy(pid,a)}
+  // a new job the camp can't pay for is refused here, so every job offered can really be placed
+  if(a.id<0){const t={id:-1,type,tgt,alt:alt||0,pw:[pid]};let ok=afford(t);if(!ok&&type==='build'&&tgt&&['shelter','roof','pal'].includes(tgt.k))ok=['fur','wood'].some(pay=>{t.pay=pay;return afford(t)});if(!ok)return 'not enough resources'}
+  const pw=pawnWhy(pid,a);if(pw)return pw;return staffWhy(pid,a)}
+// never leave a plan that can't start: after this pawn, the free pawns must still be able to finish every half-staffed job (and lead it)
+function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):null;return c?!!c.human:null},side=hu(p);const placed=placedIds();
+  const free=allPawns().filter(q=>q.id!==pid&&!placed.has(q.id)&&!q.x&&(q.f||(q.c!=null&&!P(q.c).npc&&(side==null||hu(q)===side)))).length;
+  let need=0;const acts=G.plan.acts.filter(b=>b!==a).concat([a]);
+  for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);need+=Math.max(Math.max(0,n.need-ps.length),lead?0:1)}
+  return need>free?'not enough free pawns left to finish this job':null}
 function place(pid,type,tgt,alt,pay){const why=placeWhy(pid,type,tgt,alt);if(why)return why;let a=findAct(type,tgt);
   if(!a){a=addAct(type,tgt,alt,pay);if(type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!pay){if(!afford(a)){a.pay='fur';if(!afford(a))a.pay='wood'}}}
   // never plan something the camp can't pay for (the plan would only be refused at Start the day)

@@ -6,39 +6,39 @@
   "winner": "G.over ? (G.over.win ? 'island-won' : 'island-lost') : null",
   "won": "!!(G.over && G.over.win)",
   "scores": "null",
-  "score": "G.round * 10 + G.morale * 2 + G.res.food + G.res.wood + G.weapon + (G.camp.shelter ? 5 : 0) + (G.camp.roof + G.camp.pal) * 2 - G.chars.reduce((t, c) => t + c.w, 0) * 3 + (G.over && G.over.win ? 1000 : 0)",
-  "budget": 420
+  "score": "stateScore(G) + planValue()",
+  "budget": 900
  },
  "rules": [
   {
    "id": "placement-free",
    "text": "Placing a pawn costs no resources (actions resolve later)",
-   "predicate": "JSON.stringify(A.res) === JSON.stringify(B.res)"
+   "predicate": "!m.pawn ? null : (JSON.stringify(A.res) === JSON.stringify(B.res))"
   },
   {
    "id": "placement-same-round",
    "text": "Placing a pawn does not advance the round",
-   "predicate": "A.round === B.round"
+   "predicate": "!m.pawn ? null : (A.round === B.round)"
   },
   {
    "id": "plan-phase-only",
    "text": "Pawns are placed only in the planning phase",
-   "predicate": "B.phase === 'plan'"
+   "predicate": "!m.pawn ? null : (B.phase === 'plan')"
   },
   {
    "id": "pawn-once",
    "text": "A pawn is placed on one action per round",
-   "predicate": "!(X => X.plan.acts.some(a => (a.pw||[]).includes(m.pawn)))(B)"
+   "predicate": "!m.pawn ? null : (!(X => X.plan.acts.some(a => (a.pw||[]).includes(m.pawn)))(B))"
   },
   {
    "id": "pawn-lands",
    "text": "The placed pawn is on the chosen action afterwards",
-   "predicate": "A.plan.acts.some(a => (a.pw||[]).includes(m.pawn) && a.type === m.type)"
+   "predicate": "!m.pawn ? null : (A.plan.acts.some(a => (a.pw||[]).includes(m.pawn) && a.type === m.type))"
   },
   {
    "id": "living-pawn",
    "text": "Only a living character's pawns are placed",
-   "predicate": "String(m.pawn)[0] !== 'c' || !B.chars[(+String(m.pawn).split('_')[0].slice(1))] || !B.chars[(+String(m.pawn).split('_')[0].slice(1))].dead"
+   "predicate": "!m.pawn ? null : (String(m.pawn)[0] !== 'c' || !B.chars[(+String(m.pawn).split('_')[0].slice(1))] || !B.chars[(+String(m.pawn).split('_')[0].slice(1))].dead)"
   },
   {
    "id": "morale-range",
@@ -66,9 +66,9 @@
    "predicate": "A.weapon >= 0"
   },
   {
-   "id": "roof-pal-max",
-   "text": "Roof and palisade are at most 4",
-   "predicate": "A.camp.roof <= 4 && A.camp.pal <= 4"
+   "id": "roof-pal-range",
+   "text": "Roof and palisade are never negative (no upper limit: checklist I5)",
+   "predicate": "A.camp.roof >= 0 && A.camp.pal >= 0"
   },
   {
    "id": "explore-unexplored",
@@ -93,12 +93,12 @@
   {
    "id": "camp-stays",
    "text": "Placing a pawn never moves the camp",
-   "predicate": "A.camp.pos === B.camp.pos"
+   "predicate": "!m.pawn ? null : (A.camp.pos === B.camp.pos)"
   },
   {
    "id": "tiles-not-drawn",
    "text": "Placing a pawn draws no island tiles",
-   "predicate": "A.tileDeck.length === B.tileDeck.length"
+   "predicate": "!m.pawn ? null : (A.tileDeck.length === B.tileDeck.length)"
   },
   {
    "id": "death-ends-game",
