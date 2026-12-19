@@ -42,4 +42,4 @@ MODULES.md
 .baselines/
 orch/raw-sessions.jsonl
 gloamwar/gloamwar.html
-games-src/REVIEWS/status.html
+REVIEWS/status.html
