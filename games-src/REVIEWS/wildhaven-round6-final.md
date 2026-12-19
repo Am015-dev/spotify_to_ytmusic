@@ -1,0 +1,6 @@
+# Wildhaven round 6 (2026-12-19 UTC)
+1. Changed (56bfacbe): stand-in card art is now one sepia engraved plate (toned paper, fine frame, single-ink animal) matching the engraving cards, not a colour emoji; paw/ice-cube placeholders replaced with fitting animals. Phone pick step: the hand lies face up beside the action cards (picture + cost coin, "+N" if over 4), so the action is no longer chosen blind. Landscape 852x393: an upgraded (II) Association reads "Assoc." with room for the badge.
+2. Checks: wh-* scenarios 99/99 green at 390x763, 375x553 and 1366x768. `menu` fails only on staging fonts and 12px campaign subtitles (not wh-*, and these files were not touched). Contact sheets: 0 flags at 390x763, 375x553 and PC. PC 14.4px start subtitles were already fixed by the small-text worker (head.html).
+3. Rows expected: Looks 7 (one art language on cards), Fun 7 (the main choice is made seeing your hand), Resize 6-7 (the clipping is fixed; the landscape hand is still a picture-only fan).
+4. Left: owner art that shows the wrong subject (Golden Mane Tamarin is a clothed rabbit) should be added to the EMO list in art.js. The card detail sheet's tall empty body is still there. Landscape hand names and the glance cards are small (28x40 px; tap for the full hand).
+5. Not proven on WebKit/iPhone. No deploy, no --approve-visual.
