@@ -12,6 +12,7 @@ Tags: [CORE] must match the original. [EXT] house extension, not in the original
 5. [CORE] Every car starts in gear 1.
 6. [CORE] 2 to 6 cars; a space holds at most 2 cars (grid included).
 7. [CORE] Grid: the pole car is in front; at most 2 cars per row.
+7b. [CORE] (logic-test R77) Starting upgrades On (the default, option `sup`): each deck also holds the 3 basic upgrade cards Speed 0, Speed 5 and 1 Heat card (18 cards), as in the printed basic setup. Rule 3's "no heat card in the deck" holds with Starting upgrades Off.
 
 ## Turn 1: shift gear
 8. [CORE] You may stay in your gear or move one gear up or down for free.
@@ -93,10 +94,11 @@ Tags: [CORE] must match the original. [EXT] house extension, not in the original
 63. [CORE] Equal distance: the car that arrived first on that space ranks higher (the original uses the lane; this game has no lane tie-break) [EXT tie rule].
 
 ## Modules of the original
-64. [NB] Championship (several races, points per place).
-65. [NB] Weather and road-condition event cards.
+64. [EXT] Championship (3 tracks, points 9-6-4-3-2-1 per place; ties: more wins, then the better last race). House values (logic-test R64).
+65. [EXT] Weather (option): Rain = corner limits -1, never below 2; Heatwave = 1 engine heat starts in the discard; Tailwind = slipstream 3. House values, not the original's weather cards (logic-test R65).
 66. [EXT] Legends (option `legends:k`, up to 3): automated cars with no hand or heat; each turn a Legend plays the next card of its pace deck, brakes to take every corner on its path without penalty, and takes a free slipstream boost when safe; it never gets the last-place boost. This game's own rules for the module, tested for self-consistency only.
 67. [EXT] Garage upgrades (option `garage:true`): a face-up market of 6 from a pile of 2 copies of each of the 6 upgrade types; the back of the grid chooses first, snake order, 2 picks each, market refilled after every pick; the picks are shuffled into the deck. Different from the 3-pick draft (`upg`). Own design, tested for self-consistency only.
 68. [CORE] Finishers leave the track at the end of the round they cross: they no longer fill a space or offer slipstream.
 69. [CORE] Simultaneous planning: every car shifts and commits its cards face down at the same time, before any car moves; computer cars commit from the same start-of-round board the player sees (logic-test R70, R71).
 70. [CORE] Boost is a react choice after a car's own cards are revealed, for computer cars too (logic-test R72).
+76. [CORE] Computer cars shift gears like players (one free, two for 1 heat); an Easy rival may hold its gear some rounds but never sits in gear 1 for a whole race (logic-test R76; was broken: Easy held its gear 97% of rounds).
