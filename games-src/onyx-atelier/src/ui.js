@@ -375,7 +375,12 @@ var UI = (function () {
     var g = G(); if (!g.over) return; if (U.camp && window.OST) return OST.over(g); var me = g.over.winner === 0, P = g.pl[g.over.winner];
     var how = g.over.how === 'colour' ? '10 points in ' + NAME[E.bestColour(P).c] : HOW[g.over.how];
     if (me) SND.win();
-    var d = sheet('<h2>' + (me ? 'You win!' : 'Rival wins') + '</h2><p style="text-align:center">' + (me ? 'You' : 'Rival') + ' reached ' + how + '.</p><p style="text-align:center">You ' + E.points(g.pl[0]) + ' pts · Rival ' + E.points(g.pl[1]) + ' pts</p><div class="acts"><button class="btn pri" data-again>Play again</button><button class="btn" data-menu>Menu</button></div>', true);
+    [].forEach.call(document.querySelectorAll('#app .glow'), function (e) { e.classList.remove('glow'); });   // game over: nothing left to tap behind the result
+    var d = sheet('<h2>' + (me ? 'You win!' : 'Rival wins') + '</h2><p style="text-align:center">' + (me ? 'You' : 'Rival') + ' reached ' + how + '.</p>' + (function () {
+      var row = function (k, f) { return '<tr><th>' + k + '</th><td>' + f(g.pl[0]) + '</td><td>' + f(g.pl[1]) + '</td></tr>'; };
+      return '<table class="rtab"><tr><th></th><td>You</td><td>Rival</td></tr>' + row('Points', E.points) + row('Crowns', E.crowns) + row('Jewels', function (p) { return p.cards.length; }) + row('Patrons', function (p) { return p.roy.length; }) +
+        row('Best colour', function (p) { var b = E.bestColour(p); return b.v > 0 ? b.v + ' ' + NAME[b.c] : '0'; }) + '</table>';
+    })() + '<div class="acts"><button class="btn pri" data-again>Play again</button><button class="btn" data-menu>Menu</button></div>', true);
     d.querySelector('[data-again]').onclick = function () { closeSheet(); newGame(U.level); };
     d.querySelector('[data-menu]').onclick = function () { closeSheet(); showTitle(); };
   }

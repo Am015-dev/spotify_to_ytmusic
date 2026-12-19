@@ -68,7 +68,7 @@ html.sk .menu .opt{min-height:38px;font:700 14px/1 var(--ff);padding:0}
 #status .ins{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
 .pop small{display:block;font:800 12px/1 var(--ff);text-align:center;background:rgba(40,27,18,.85);color:#fff3dc;border-radius:6px;padding:2px 5px;margin-top:2px;text-shadow:none}
 @media(max-width:1023px){html.sk .seat .nm,html.sk .seat .fl{font-size:14px}html.sk .seat b{font-size:1.15rem}}
-@media(min-width:1024px){html.sk #status .tn{font-size:18px}html.sk #status .ins{font-size:16px}}
+@media(min-width:1024px){html.sk #status{font-size:16px}html.sk #status .tn{font-size:18px}html.sk #status .ins{font-size:16px}}
 .turn5{margin:6px 0 0;padding-left:1.4em;text-align:left;font-size:15px;line-height:1.35;color:#3a2410}.turn5 li{margin:3px 0}
 /* story tutorial: guide / rival portrait + chapter label on every bubble */
 .gxt-bub .gxh-bd{display:flex;align-items:flex-start;gap:10px}
@@ -373,3 +373,5 @@ html.sk #status .ins{display:block;-webkit-line-clamp:unset}
 /*W753 story map title: wrap on word boundaries, two clean lines*/
 html.sk .gxc-htitle{overflow-wrap:normal;word-break:normal;font-size:16px}
 html.sk .gxc-htitle b{display:inline;padding:2px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.5}
+/* short phones (375x553): the start card must fit without scrolling, so the tagline goes */
+@media(max-height:600px){#modal .card>.sub:first-of-type{display:none}#modal .card h1{padding:1px 14px;font-size:24px;white-space:nowrap}#modal .card .gxt-menu span{display:none}}

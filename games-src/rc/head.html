@@ -600,7 +600,7 @@ html.ph.bf.ph-l #phview #phlabel{display:flex}
 html.bf #phview .bf-i{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-color:var(--line);background:var(--slate);color:var(--ink);flex:0 0 auto}
 html.bf #phview .bf-i svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
 html.bf #bfzoom:not([hidden]){display:flex;flex-direction:column;gap:6px;position:absolute;right:6px;bottom:6px;z-index:5}
-html.bf #bfzoom .gx-ibtn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(8,17,26,.72);color:var(--ink);backdrop-filter:blur(3px)}
+html.bf #bfzoom .gx-ibtn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,235,190,.7);background:rgba(8,17,26,.82);color:#fff4d8;backdrop-filter:blur(3px)}
 html.bf #bfzoom .gx-ibtn svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
 html.bf #bfzoom .gx-ibtn[aria-pressed="true"]{background:var(--amber);color:#2b1a05}
 html.bf .gx-board{position:relative}
@@ -706,6 +706,10 @@ html.ph .gx-bar .gxh-bulb,.gx-bar .gxh-bulb{min-width:40px}
 .mchips{display:flex;flex-wrap:wrap;gap:8px}
 .mchip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid #8a6a43;background:#fbf4e2;color:#2a1a0a;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left;touch-action:manipulation}
 .mchip.on{background:#d9a53a;border-color:#7a5413;font-weight:700}.mchip.prev{border-style:dashed}
+
+/* round3: light icons on dark glass; labelled Auto/Skip buttons */
+html.bf #bfzoom .gx-ibtn svg.ic,html.bf #bfzoom .gx-ibtn svg.ic *,html.bf #phview .bf-i svg.ic,html.bf #phview .bf-i svg.ic *{stroke:#fff4d8!important;color:#fff4d8}
+html.bf .gx-ibtn.bf-s{font:700 14px/1.1 var(--sans);width:64px;min-width:64px}
 </style>
 <style>/* UI bar: readable text at every size, panel opened over the start screen hides it */
 .rm-p span{font-size:13px;letter-spacing:0}
@@ -816,7 +820,7 @@ html.bf #bfres>span.bad{border-color:#ff9a88;background:#4a1d17}html.bf #bfres>s
 .gx-bar .gx-ibtn{border-radius:50%}
 html.bf .bfpc{max-width:none;min-width:0}html.ph.bf .bfpc .bfpn{max-width:100%;font-size:13px!important;letter-spacing:-.2px;overflow-wrap:break-word;word-break:normal;white-space:normal;overflow:visible;text-overflow:clip}
 .card .tag{font-size:13px}
-html.ph .gx-bar>[data-gx="cardsd"]{display:none}#moremenu .mcards{display:none}html.ph #moremenu .mcards{display:flex}
+html.ph .gx-bar>[data-gx="cardsd"],html.ph .gx-bar>[data-gx="logd"]{display:none}#moremenu .mcards,#moremenu .mlog{display:none}html.ph #moremenu .mcards,html.ph #moremenu .mlog{display:flex}
 @media (min-width:1024px){html.bf #bfres>span{height:42px;padding:0 14px 0 10px;gap:7px;font-size:16px}html.bf #bfres>span b{font-size:21px}html.bf #bfres>span small{font-size:16px}html.bf #bfres>span .rci{width:24px;height:24px;flex-basis:24px}}
 @media (min-width:1024px){html.bf #phview #phlabel .bfb,.mb>button.btn>span,.gxc-path .gxc-act small,.gxh-bd .gxh-tt,.gxh-bd .gxh-tx{font-size:16px!important}}
 </style>

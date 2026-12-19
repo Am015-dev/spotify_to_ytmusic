@@ -203,3 +203,6 @@ games-src/*/benchmark/
 # art-wiring-check.py full-size shots and json (a curated webp set lives in proof/art-wiring/sel/)
 games-src/*/proof/art-wiring/*.png
 games-src/*/proof/art-wiring/*.json
+
+# dev bug-note reports (scripts/devserve.py)
+games-src/.reports/

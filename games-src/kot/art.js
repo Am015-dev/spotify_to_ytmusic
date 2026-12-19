@@ -130,8 +130,8 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
    <text x="152" y="132" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="28" fill="#e63946" stroke="${INK}" stroke-width="1.2" letter-spacing="1">ROUND ${G.turn}</text>
    <g transform="translate(78,190) scale(.62)">${monArt(act.m)}</g>
    <text x="118" y="176" font-family="Bangers,Impact,sans-serif" font-size="22" fill="${INK}">${esc(mname(act))}</text>
-   <text x="118" y="198" font-family="Nunito,sans-serif" font-weight="800" font-size="14" fill="${INK}">${G.winner?esc((()=>{const q=G.winner==='draw'?null:G.pl[+String(G.winner).slice(1)-1];return q?mname(q)+' wins!':'Nobody wins'})()):['','is rolling…','is resolving…','is resolving…','is shopping…','ends its turn'][G.step]||'…'}</text>
-   <text x="118" y="218" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="${INK}" opacity=".7">${G.phase==='roll'?G.rolls+' reroll'+(G.rolls===1?'':'s')+' left':''}</text>`;
+   <text x="118" y="198" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="${INK}">${G.winner?esc((()=>{const q=G.winner==='draw'?null:G.pl[+String(G.winner).slice(1)-1];return q?mname(q)+' wins!':'Nobody wins'})()):['','is rolling…','is resolving…','is resolving…','is shopping…','ends its turn'][G.step]||'…'}</text>
+   <text x="118" y="218" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="${INK}" opacity=".85">${G.phase==='roll'?G.rolls+' reroll'+(G.rolls===1?'':'s')+' left':''}</text>`;
   const nd=G.dice.length,cols=nd>6?4:3,sz=nd>6?46:54;
   G.dice.forEach((d,k)=>{const x=48+(k%cols)*(sz+(nd>6?8:18)),y=236+Math.floor(k/cols)*(sz+6);s+=`<g transform="translate(${x},${y})"><rect x="3" y="3" width="${sz}" height="${sz}" rx="9" fill="${INK}"/><rect width="${sz}" height="${sz}" rx="9" fill="${d.k?'#ffd23f':'#fff'}" stroke="${d.x?'#2ec27e':INK}" stroke-width="3.5"/><g transform="translate(4,4) scale(${(sz-8)/60})">${faceSVG(d.f).replace('<svg viewBox="0 0 60 60">','').replace('</svg>','')}</g></g>`});
   s+=`</g>`;
@@ -150,8 +150,8 @@ function renderMap(){const svg=document.getElementById('map');if(!G){svg.innerHT
     if(p.alive){const bw=w/3.1;s+=statBadge(cx-bw,y+146,'hp',p.hp)+statBadge(cx,y+146,'vp',p.vp)+statBadge(cx+bw,y+146,'en',p.en);
       const pw=w-20;s+=`<rect x="${x+10}" y="${y+168}" width="${pw}" height="10" rx="5" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="${x+10}" y="${y+168}" width="${pw*Math.min(1,p.vp/GOAL())}" height="10" rx="5" fill="#f4a300" stroke="${INK}" stroke-width="2.5"/>`;
       const extra=[p.cards.length+' card'+(p.cards.length===1?'':'s')];if(G.evoOn)extra.push(p.hand.length+p.evo.length+' evo');if(p.tok.shield)extra.push('wings');if(p.tok.tough)extra.push('tough');
-      s+=`<text x="${cx}" y="${y+198}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="${INK}">${extra.join(' · ')}</text>`;
-      s+=`<text x="${cx}" y="${y+216}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="11.5" fill="${INK}" opacity=".7">${[...p.cards.map(c=>CARDS[base(c)].n),...p.evo.map(evoName)].slice(0,2).map(esc).join(', ')}${p.cards.length+p.evo.length>2?'…':''}</text>`}
+      s+=`<text x="${cx}" y="${y+198}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="${INK}">${extra.join(' · ')}</text>`;
+      s+=`<text x="${cx}" y="${y+216}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="14" fill="${INK}" opacity=".85">${[...p.cards.map(c=>CARDS[base(c)].n),...p.evo.map(evoName)].slice(0,2).map(esc).join(', ')}${p.cards.length+p.evo.length>2?'…':''}</text>`}
     else s+=`<text x="${cx}" y="${y+170}" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="#e63946" stroke="${INK}" stroke-width="2" letter-spacing="2">K.O.</text>`;
     const f=UI.fx[k]||[];f.slice(-2).forEach((e,j)=>{const col={hurt:'#e63946',heal:'#2ec27e',star:'#f4a300',energy:'#2ec27e'}[e.c]||'#fff';
       s+=`<g transform="translate(${x+w-8},${y+86+j*24}) rotate(${j%2?6:-6})"><text text-anchor="end" font-family="Bangers,Impact,sans-serif" font-size="22" fill="${col}" stroke="${INK}" stroke-width="4" paint-order="stroke">${esc(e.t)}</text></g>`});

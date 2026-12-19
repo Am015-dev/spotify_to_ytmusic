@@ -191,4 +191,17 @@
   GXS.add({ id: pre('menu'), name: 'Menu: windows, speed, sound', ask: 'Is everything else one tap away?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#menubtn'); if (b) b.click(); }, 80); },
     checks: [{ kind: 'fn', name: 'Scores, log, speed in the Menu', fn: function () { var t = (document.querySelector('.gx-drawer.on') || {}).textContent || ''; return (/Scores/.test(t) && /Game log/.test(t) && /Speed/.test(t)) || 'menu: ' + t.slice(0, 80); } }] });
+  /* dev bug notes (shell/gx-devreport.js): ids ending in -devreport switch the dev tool on, like ?dev=1 */
+  var dq = function () { return (window.GXDEV && GXDEV.queue) || []; };
+  GXS.add({ id: pre('devreport'), name: 'Dev: bug note with frozen shot', ask: 'Press F1 or Bug, type a note, Add', ls: LS, when: when, sizes: 'all',
+    setup: function () { go(base(5, true)); },
+    checks: [{ kind: 'visible', sel: '.gxdev-btn', name: 'Bug button' },
+      { kind: 'play', name: 'Bug tap opens the note box', snap: function () { return {}; }, steps: [{ sel: '.gxdev-btn:not(.gxdev-cnt)', after: 200 }],
+        idle: function () { return !!document.querySelector('.gxdev-box textarea'); }, verify: function () { return !!document.querySelector('.gxdev-box textarea') || 'no note box'; } },
+      { kind: 'fn', name: 'Add queues the note, box closes, counter shows 1', fn: function () { var t = document.querySelector('.gxdev-box textarea'); if (!t) return 'no box'; t.value = 'this text overflows';
+        document.querySelector('.gxdev-box .gxdev-pri').click(); var c = document.querySelector('.gxdev-cnt'); return (!document.querySelector('.gxdev-box') && dq().length === 1 && c && !c.hidden && c.textContent === '1') || 'queue ' + dq().length; } },
+      { kind: 'play', name: 'shot is a PNG of the board without the tool', snap: function () { return {}; }, steps: [],
+        idle: function () { return dq()[0] && dq()[0].shot; },
+        verify: function () { var s = dq()[0].shot, st = dq()[0].state; return (s.png && /^data:image\/png/.test(s.png) && s.png.length > 20000 && st.game && st.game.summary && st.game.summary.phase && st.build && st.viewport.w === innerWidth) || 'shot ' + Object.keys(s) + ' phase ' + (st.game && st.game.summary && st.game.summary.phase); } },
+      { kind: 'fn', name: 'state snapshot behind window.__devState', fn: function () { var s = window.__devState(); return (s.game.summary.players.length === 2 && s.scn === 'wh-devreport' && /^[0-9a-f]{32}$/.test(s.build)) || JSON.stringify(s).slice(0, 80); } }] });
 })();
