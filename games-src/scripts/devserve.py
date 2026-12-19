@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Local dev server for playtests with bug notes (shell/gx-devreport.js).
+
+  python3 games-src/scripts/devserve.py [--port N] [--root DIR] [--src]
+
+Serves games/ (or --root) on a free port (prints DEV_URL ...). --src serves the fresh local build games-src/<slug>/<slug>.html
+for /<slug>/ while media still comes from games/<slug>/. Accepts POST /__report with the batch JSON the page sends and saves
+games-src/.reports/<UTC timestamp>/report.md + shot-N.png (or .svg) + state-N.json, then prints REPORT <path>.
+Localhost tool only: no auth, so never expose it beyond the session that serves the preview.
+"""
+import argparse, base64, hashlib, json, os, socket, sys, time, urllib.parse
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+
+SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # games-src
+REPO = os.path.dirname(SP)
+OUT = os.path.join(SP, '.reports')
+MAX = 200 * 1024 * 1024
+
+
+def free_port(want):
+    for p in ([want] if want else []) + list(range(8810, 8900)):
+        with socket.socket() as s:
+            try:
+                s.bind(('127.0.0.1', p)); return p
+            except OSError:
+                pass
+    raise SystemExit('no free port')
+
+
+def save(batch, page_md5):
+    stamp = time.strftime('%Y%m%d-%H%M%S', time.gmtime())
+    d = os.path.join(OUT, stamp); k = 1
+    while os.path.exists(d):
+        d = os.path.join(OUT, stamp + '-' + str(k)); k += 1
+    os.makedirs(d)
+    items = batch.get('items') or []
+    md = ['# Bug notes ' + stamp + ' UTC', '', '- page: ' + str(batch.get('page')), '- build id (md5 baked in by build.py): ' + str(batch.get('build')),
+          '- md5 of the served file: ' + str(page_md5), '- notes: ' + str(len(items)), '']
+    for i, it in enumerate(items, 1):
+        st = it.get('state') or {}
+        vp = st.get('viewport') or {}
+        shot = ''
+        if it.get('png'):
+            shot = 'shot-%d.png' % i
+            open(os.path.join(d, shot), 'wb').write(base64.b64decode(it['png'].split(',', 1)[1]))
+        elif it.get('svg'):
+            shot = 'shot-%d.svg' % i
+            open(os.path.join(d, shot), 'w', encoding='utf-8').write(urllib.parse.unquote(it['svg'].split(',', 1)[1]))
+        json.dump(st, open(os.path.join(d, 'state-%d.json' % i), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        summ = (st.get('game') or {}).get('summary') or {}
+        md += ['## %d. %s' % (i, (it.get('note') or '').strip()), '',
+               ('![shot %d](%s)' % (i, shot)) if shot else '(no shot)', '',
+               '- url: ' + str(st.get('url')), '- scn: ' + str(st.get('scn')),
+               '- viewport: %sx%s dpr %s %s' % (vp.get('w'), vp.get('h'), vp.get('dpr'), vp.get('orient')),
+               '- build: ' + str(st.get('build')), '- time: ' + str(st.get('t')),
+               '- state: state-%d.json; summary: `%s`' % (i, json.dumps({k: v for k, v in summ.items() if k not in ('players', 'lastLog', 'selected')}, ensure_ascii=False)[:500]), '']
+    open(os.path.join(d, 'report.md'), 'w', encoding='utf-8').write('\n'.join(md))
+    return d
+
+
+class H(SimpleHTTPRequestHandler):
+    src = False
+
+    def log_message(self, f, *a):
+        pass
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+    def do_GET(self):
+        u = urllib.parse.urlparse(self.path)
+        parts = [p for p in u.path.split('/') if p]
+        f = os.path.join(SP, parts[0], parts[0] + '.html') if self.src and parts else ''
+        if f and os.path.isfile(f) and len(parts) <= 2 and (len(parts) == 1 or parts[1] == 'index.html'):
+            if not u.path.endswith('/') and len(parts) == 1:   # /slug -> /slug/ so media/ resolves
+                self.send_response(301); self.send_header('Location', u.path + '/' + ('?' + u.query if u.query else '')); self.end_headers(); return
+            b = open(f, 'rb').read()
+            self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+        super().do_GET()
+
+    def page_md5(self):
+        ref = urllib.parse.urlparse(self.headers.get('Referer') or '').path
+        parts = [p for p in ref.split('/') if p]
+        if not parts:
+            return None
+        cands = [os.path.join(SP, parts[0], parts[0] + '.html')] if self.src else []
+        cands.append(os.path.join(self.directory, *parts) if ref.endswith('.html') else os.path.join(self.directory, *parts, 'index.html'))
+        for c in cands:
+            if os.path.isfile(c):
+                return hashlib.md5(open(c, 'rb').read()).hexdigest()
+        return None
+
+    def do_POST(self):
+        if urllib.parse.urlparse(self.path).path != '/__report':
+            self.send_error(404); return
+        n = int(self.headers.get('Content-Length') or 0)
+        if n <= 0 or n > MAX:
+            self.send_error(413); return
+        try:
+            batch = json.loads(self.rfile.read(n))
+            d = save(batch, self.page_md5())
+        except Exception as e:
+            self.send_error(400, str(e)[:100]); return
+        rel = os.path.relpath(d, REPO)
+        print('REPORT ' + os.path.join(rel, 'report.md') + ' (%d notes)' % len(batch.get('items') or []), flush=True)
+        b = json.dumps({'ok': True, 'dir': rel, 'n': len(batch.get('items') or [])}).encode()
+        self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument('--port', type=int, default=0)
+    a.add_argument('--root', default=os.path.join(REPO, 'games'))
+    a.add_argument('--src', action='store_true', help='serve games-src/<slug>/<slug>.html for /<slug>/')
+    o = a.parse_args()
+    port = free_port(o.port)
+    H.src = o.src
+    root = os.path.abspath(o.root)
+    srv = ThreadingHTTPServer(('127.0.0.1', port), lambda *x, **k: H(*x, directory=root, **k))
+    print('DEV_URL http://localhost:%d/  (root %s%s; reports -> %s)' % (port, root, ', local builds' if o.src else '', os.path.relpath(OUT, REPO)), flush=True)
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == '__main__':
+    main()
