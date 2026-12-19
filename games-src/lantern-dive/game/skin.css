@@ -272,3 +272,61 @@ html.dk .gx-bar h1 .tt{display:none}
 body:has(.gxh-bub.on) #mine .sgt{visibility:hidden}   /* on a cramped phone the hint bubble may sit on the signal status line: hide that line while it shows */
 html.sk .btn.small{border-image-width:14px 20px}   /* cream plate corners scale evenly (30/42 slice): no squeezed button art */
 html.ph-p:not(.dk) .gx-bar #hintstog{display:none}   /* short portrait phone (no dock): Hints toggle is a Menu row, so the one-line prompt is not clipped (UI-BAR 9) */
+/* owner 19 Dec: phone with two rivals: the trick is one row of big cards (ui2 tableGeo row1). Short phone (row1s): seats on two lines,
+   the action button sits between the seats, the Last button is an icon in the corner, names sit on the cards' foot */
+html #table.row1s .seat .bl{display:none}
+html #table.row1s .seat .bdgs{flex-direction:row;align-items:center;gap:6px}
+#table.row1s #acts{top:4px;bottom:auto;left:calc(24% + 52px);right:calc(24% + 52px);gap:4px}
+#table.row1s #acts .btn{min-height:44px;padding:0 8px}
+#table.row1s #pile .pbtn span:last-child{display:none}
+#table.row1s .tslot .pln{top:auto;bottom:2px;margin:0;font-size:13px!important;padding:0 6px}
+#table.row1 .tslot{border-color:rgba(255,255,255,.4)}
+html.ph-short #bd:not(.side) #mine{flex-wrap:nowrap}
+html.ph-short #bd:not(.side) #mine .mjobs{flex:1 1 0;flex-wrap:nowrap;min-width:0}
+html.ph-short #mine .sigst .sgt{display:none}
+#table.row1s .tslot .wtag{top:auto;bottom:24px;transform:translateX(-50%)}
+/* owner 19 Dec, PC: empty trick places show faintly with the player's name; the hand keeps a margin from the screen edge; the lesson band is wide and readable */
+.tslot:not(.turn):not(:has(.tc)){border-color:rgba(255,255,255,.22)}
+.tslot .pln.empty{opacity:.85;background:rgba(6,20,40,.8);color:#e8f4ff;border-color:rgba(255,255,255,.3)}
+@media (min-width:1024px){
+  #bd.side #handz{padding-right:24px}
+  html .gxst-card.gxst-docked .gxst-goal,html .gxst-card.gxst-docked .gxst-say{font-size:20px;line-height:1.3;margin:10px 16px}
+  html .gxst-card.gxst-docked .gxst-hd b{font-size:18px}
+  html .gxst-card.gxst-docked .gxst-btn{min-height:48px;font-size:17px;padding:0 16px}
+}
+/* owner 19 Dec: lesson list. Every size: a shadow at the list's bottom edge while more lessons are below (scroll hint).
+   PC: all nine lessons at once in a three-column grid with big rows */
+html .gxst-list{background:linear-gradient(var(--gxst-bg) 30%,rgba(255,250,240,0)) center top,linear-gradient(rgba(255,250,240,0),var(--gxst-bg) 70%) center bottom,radial-gradient(farthest-side at 50% 0,rgba(0,0,0,.28),transparent) center top,radial-gradient(farthest-side at 50% 100%,rgba(0,0,0,.28),transparent) center bottom;background-repeat:no-repeat;background-size:100% 40px,100% 40px,100% 16px,100% 16px;background-attachment:local,local,scroll,scroll}
+@media (min-width:1024px){
+  html .gxst-docked.gxst-picker>.gxst-list{max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 16px 16px;background:none}
+  html .gxst-docked.gxst-picker .gxst-list li{margin:0}
+  html .gxst-docked.gxst-picker .gxst-pick{width:100%;min-height:64px;font-size:18px;padding:0 14px}
+  html .gxst-docked.gxst-picker .gxst-pick .gxst-n{font-size:20px}
+}
+/* owner 19 Dec: PC title is a real two-part layout: the painting on the left, a solid panel on the right with a big logo,
+   the tagline, ONE big primary button and the Quick game row (no small pill, no empty right half, no tiny buttons at the edge) */
+@media (min-width:1024px) and (min-aspect-ratio:5/4){
+  #start[data-v=title] .ttl-bg{left:0;right:auto;width:58vw;object-position:22% 50%}
+  #start[data-v=title] .ttl::after{display:none}
+  #start[data-v=title] .ttl-in{position:fixed;left:58vw;right:0;top:0;bottom:0;width:auto;justify-content:center;gap:clamp(18px,3.5vh,44px);padding:48px clamp(28px,4vw,80px);background:linear-gradient(180deg,#0b2347,#06142b);border-left:3px solid rgba(255,216,115,.5);box-shadow:-12px 0 32px rgba(0,0,0,.45)}
+  #start[data-v=title] .ttl-in .logo{background:none;padding:0;font-size:clamp(44px,4.4vw,88px)!important;line-height:1.05;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  #start[data-v=title] .ttl-in .logo .ic{width:clamp(72px,7vw,140px);height:clamp(72px,7vw,140px)}
+  #start[data-v=title] .ttl-in .logo .ic svg{width:100%;height:100%}
+  #start[data-v=title] .ttl-in .logo span{font-size:inherit!important}
+  #start[data-v=title] .ttl-in .tag{background:none;padding:0;font-size:clamp(18px,1.6vw,30px)!important;text-align:center;color:#d6ecff}
+  #start[data-v=title] .tbtns{width:100%;max-width:640px;margin-top:0}
+  #start[data-v=title] .tbtns .tbtn.go{min-height:clamp(72px,9vh,112px);font-size:clamp(22px,1.8vw,34px)!important}
+  #start[data-v=title] .tbtns .tbtn.go *{font-size:inherit!important}
+  #start[data-v=title] .qgl{font-size:clamp(18px,1.3vw,24px)!important}
+  #start[data-v=title] .qrow .qseg{min-height:clamp(56px,7vh,84px);font-size:clamp(18px,1.3vw,26px)!important}
+}
+/* owner 19 Dec, portrait phone title: the painting is a framed picture on top, a solid panel below holds the logo, tagline and buttons */
+@media (max-width:1023px) and (orientation:portrait){
+  #start[data-v=title] .ttl-bg{bottom:auto;height:46vh;height:46dvh;object-position:30% 55%}
+  #start[data-v=title] .ttl::after{display:none}
+  #start[data-v=title] .ttl-in{position:fixed;top:46vh;top:46dvh;bottom:0;left:0;right:0;width:auto;justify-content:center;gap:10px;padding:12px 16px max(12px,var(--sab,env(safe-area-inset-bottom,0px)));background:linear-gradient(180deg,#0b2347,#06142b);border-top:3px solid rgba(255,216,115,.5)}
+  #start[data-v=title] .ttl-in .logo,#start[data-v=title] .ttl-in .tag{background:none;padding:0;text-align:center}
+  #start[data-v=title] .ttl-in .logo{font-size:30px!important}#start[data-v=title] .ttl-in .logo span{font-size:inherit!important}
+  #start[data-v=title] .tbtns{margin-top:0}
+}
+@media (max-width:1023px){#barprompt{margin-right:6px}}

@@ -123,8 +123,12 @@ function tableGeo() {
   // R5: a short phone table with 3-4 rivals: every rival in one top row and the trick in two rows under them (each card below its player, yours
   // centred beneath), so no seat ever sits on the trick and the cards stay big enough to read
   const line = !side && small && drone < 0 && (k === 3 || k === 4);
-  const wideT = side && W >= 1100, seatW = side ? (wideT ? (W >= 1300 ? 240 : 190) : 132) : (line ? Math.floor((W - 12 - 6 * (k - 1)) / k) : row3 ? Math.min(300, Math.floor((W - 16 - 12) / 3)) : Math.round(Math.min(100, W * .26))), seatH = side ? (wideT ? (W >= 1300 ? 132 : 112) : 76) : (line ? Math.max(84, UI.lineSeatH || 0) : row3 ? (ph ? 150 : 118) : (small ? 100 : 116));
-  const y0 = 4 + (boss ? (small || side ? 34 : 40) : 0), bottom = side ? 52 : (line ? 30 : 54);
+  let wideT = side && W >= 1100, seatW = side ? (wideT ? (W >= 1300 ? 240 : 190) : 132) : (line ? Math.floor((W - 12 - 6 * (k - 1)) / k) : row3 ? Math.min(300, Math.floor((W - 16 - 12) / 3)) : Math.round(Math.min(100, W * .26))), seatH = side ? (wideT ? (W >= 1300 ? 132 : 112) : 76) : (line ? Math.max(84, UI.lineSeatH || 0) : row3 ? (ph ? 150 : 118) : (small ? 100 : 116));
+  // owner 19 Dec: a phone with two rivals plays the trick as one row of big cards (rivals' cards under their seats, yours in the middle);
+  // on a short phone the seats shrink to two lines and the action button moves up between the seats, so the cards get the height
+  const short = ph && document.documentElement.classList.contains('ph-short'), row1 = ph && !side && !line && k === 2 && drone < 0;
+  if (row1) seatH = UI.rowSeatH || (short ? 66 : 100);
+  const y0 = 4 + (boss ? (small || side ? 34 : 40) : 0), bottom = side ? 52 : (line ? 30 : (row1 && short ? 6 : 54));
   const geo = { W, H, k, side, small, compact, seatW, seatH, av, jr, boss, row3, line, seats: [], slots: [] };
   const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((side ? Math.min(W * .4, 340) : W - 16) / 7) - 4)), droneW = side ? Math.min(W * .42, 340) : W - 8;
   geo.dw = dw; geo.droneW = droneW; geo.dh = 44 + Math.round(dw * 1.4) + 14;
@@ -154,6 +158,14 @@ function tableGeo() {
     geo.cy = Math.round((y1 + y2) / 2); geo.ry = Math.round((y2 - y1) / 2); geo.rx = Math.round((k - 1) / 2 * (seatW + 6));
   } else
   for (let rel = 0; rel < n; rel++) { const th = rel * 2 * Math.PI / n; geo.slots.push([Math.round(cx - Math.sin(th) * rx), Math.round(cy + Math.cos(th) * ry - oy)]); }
+  if (row1) {   // one row: left rival, you, right rival; names sit under the cards (on the card's foot on a short phone)
+    const gap = 8, lab = short ? 8 : 28, pileW = short ? 54 : 0;
+    let rcw = Math.min(104, Math.floor((W - 12 - 2 * gap) / 3), Math.floor((zoneH - lab - 4) / 1.4));
+    if (short) rcw = Math.min(rcw, Math.floor((W / 2 - pileW - gap) / 1.5));
+    rcw = Math.max(30, rcw); const rch = Math.round(rcw * 1.4), y = Math.round(top + (zoneH - lab) / 2);
+    geo.cw = rcw; geo.ch = rch; geo.cy = y; geo.rx = rcw + gap; geo.ry = Math.round(rch / 2); geo.row1 = true; geo.short = short;
+    geo.slots = [[Math.round(W / 2), y], [Math.round(W / 2 - rcw - gap), y], [Math.round(W / 2 + rcw + gap), y]];
+  }
   // seats: i = 1..k clockwise from you (left side first, then the top, then the right side)
   const L = seatW / 2 + 5, R = W - seatW / 2 - 5, mid = cy - seatH / 2 + 8;
   geo.L = L; geo.R = R; geo.mid = mid; geo.y0 = y0;
@@ -170,6 +182,10 @@ function seatSpots(geo, list) {
     const put = (col, x, w, up) => { const m = col.length, order = up ? col.slice().reverse() : col; order.forEach((s, j) => { const h0 = G.players[s].helper ? geo.dh : seatH, gap = 6; const tot = m * h0 + (m - 1) * gap, y = cy - tot / 2 + j * (h0 + gap); out[list.indexOf(s)] = sp(x, Math.max(2, Math.min(geo.H - h0 - 2, y)), w); }); };
     put(colL, seatW / 2 + 3, seatW, true);   // bottom to top: the seat next to you (clockwise) is the lowest
     put(colR, geo.W - (droneIdx >= 0 ? dW / 2 + 4 : seatW / 2 + 3), droneIdx >= 0 ? dW : seatW, false);
+    // owner 19 Dec: on a PC table with two rivals each rival sits right beside the card they play, not in the far corner
+    if (droneIdx < 0 && list.length === 2 && geo.W >= 1000 && geo.slots.length === 3) {
+      [[0, geo.slots[1], -1], [1, geo.slots[2], 1]].forEach(([i, sl, d]) => { const x = sl[0] + d * (geo.cw / 2 + 28 + seatW / 2); out[i] = sp(Math.max(seatW / 2 + 16, Math.min(geo.W - seatW / 2 - 16, x)), Math.max(2, sl[1] - seatH / 2 + 10), seatW); });
+    }
     return out;
   }
   const kk = list.length;
@@ -237,6 +253,7 @@ function renderFelt(v) {
     const s = (from + rel) % n, [x, y] = geo.slots[rel];
     const slot = h('div.tslot' + (act === s ? '.turn' : '') + (winS === s ? '.winner' : ''), { 'data-seat': s, style: 'left:' + x + 'px;top:' + y + 'px;width:' + geo.cw + 'px;height:' + geo.ch + 'px' });
     const pl = shown.find(p => p.s === s);
+    if (!pl && !isPh()) slot.append(h('span.pln.empty', pname(s)));   // PC: every place at the table is visible and named before anyone plays
     if (pl) { const tc = h('div.tc', { 'data-px': 'card', 'data-id': pl.c, 'data-pk': 't:' + pl.c, 'data-seat': s, role: 'img', 'aria-label': pname(s) + ' played ' + cname(pl.c) }); tc.append(cardN(pl.c, 80)); slot.append(tc, h('span.pln', pname(s))); }
     if (winS === s) { const lan = UI.fz.plays.some(p => p.s === s && suitOf(p.c) === 4); slot.append(h('span.wtag', pname(s) === 'You' ? 'You win!' : pname(s) + ' wins', lan ? h('i', '★') : null)); }
     slots.append(slot);
@@ -246,6 +263,7 @@ function renderFelt(v) {
 function renderLead(lead, pile, v) {
   const geo = UI.geo;
   lead.style.left = (geo ? geo.cx : 0) + 'px'; lead.style.top = (geo ? geo.cy : 0) + 'px';
+  if (geo && geo.row1) { lead.style.left = geo.cx + 'px'; lead.style.top = Math.max(14, geo.cy - geo.ch / 2 - 16) + 'px'; }
   if (geo && geo.line) { lead.style.left = Math.round(Math.max(48, geo.slots[0][0] - geo.cw * 1.25)) + 'px'; lead.style.top = geo.slots[0][1] + 'px'; }   // R5 line layout: beside your slot
   if (geo && geo.tight) { const tp = $('#tpad'), r = tp && tp.style.width ? { w: parseFloat(tp.style.width), h: parseFloat(tp.style.height) } : null;   // G4: no room in the middle: the colour led sits in the pad's top-left corner
     if (r) { lead.style.left = Math.round((geo.cx - r.w / 2 + 22 + geo.cx - geo.cw / 2) / 2) + 'px'; lead.style.top = Math.round(geo.cy + 10 - r.h / 2 + 34) + 'px'; } }
@@ -350,7 +368,10 @@ function actModel(v) {
   const act = actorSeat(), who = act >= 0 ? pname(act) : '';
   const btn = (label, a, o) => M.acts.push(Object.assign({ label, a }, o || {}));
   if (!G) return M;
-  if (ph === 'over') { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial') btn('Result', 'result'); return M; }
+  const les = window.GXST && GXST.state ? GXST.state() : null, lesOn = !!(les && les.open && les.id);
+  if (lesOn && (les.phase === 'win' || les.phase === 'fail')) { M.p = les.phase === 'win' ? 'Lesson won!' : 'Not quite. Try again.'; return M; }
+  if (lesOn && ph === 'over') return M;   // the lesson card is about to say how it went; no stale 'Dive complete!' above it
+  if (ph === 'over') { M.p = G.result && G.result.ok ? 'Dive complete!' : 'The dive failed.'; if (UI.mode !== 'tutorial' && !lesOn) btn('Result', 'result'); return M; }
   if (hotSeat() && UI.holder < 0 && ph !== 'distress') { M.p = 'Pass the device on.'; return M; }
   switch (ph) {
     case 'assign': {
@@ -436,10 +457,15 @@ function render() {
   renderBar(); renderMine(v); renderHand(v);
   UI.geo = tableGeo(); if (UI.geo) { const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--dw', UI.geo.dw + 'px'); r.setProperty('--av', UI.geo.av + 'px'); r.setProperty('--seatw', UI.geo.seatW + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); }
   renderOpp(v);
+  if (UI.geo && UI.geo.row1) {   // row layout: reserve the seats' real height
+    const hs = Array.from(document.querySelectorAll('#opp .seat')).map(e => e.offsetHeight), mh = hs.length ? Math.max(...hs) : 0;
+    if (mh && Math.abs(mh - UI.geo.seatH) > 2) { UI.rowSeatH = mh; UI.geo = tableGeo(); const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); renderOpp(v); }
+  }
   if (UI.geo && UI.geo.line) {   // the line layout needs the real seat height (names, job chips and signal chips can wrap): measure and lay out again once
     const hs = Array.from(document.querySelectorAll('#opp .seat')).map(e => e.offsetHeight), mh = hs.length ? Math.max(...hs) : 0;
     if (mh > UI.geo.seatH + 1 || (mh && mh < UI.geo.seatH - 8 && mh >= 84)) { UI.lineSeatH = mh; UI.geo = tableGeo(); const r = document.documentElement.style; r.setProperty('--cw', UI.geo.cw + 'px'); r.setProperty('--ch', UI.geo.ch + 'px'); r.setProperty('--seatw', UI.geo.seatW + 'px'); renderOpp(v); }
   }
+  { const tb = $('#table'); if (tb) { tb.classList.toggle('row1', !!(UI.geo && UI.geo.row1)); tb.classList.toggle('row1s', !!(UI.geo && UI.geo.row1 && UI.geo.short)); } }
   renderFelt(v); try { bossBar(); } catch (e) { console.error(e); }
   renderActs(v);
   try { placeFinger(); } catch (e) { console.error(e); }
@@ -447,3 +473,5 @@ function render() {
   try { netRenderHook(); } catch (e) { }
   try { pxDirty(); } catch (e) { }
 }
+// a lesson's won / not-quite card and the top bar must agree (owner 19 Dec): redraw the bar line when the lesson changes phase
+addEventListener('gxst', () => { try { if (G && UI.started) renderActs(viewSeat()); } catch (e) { } });
