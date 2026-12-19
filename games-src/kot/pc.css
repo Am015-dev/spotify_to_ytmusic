@@ -36,7 +36,7 @@ html:not(.ph) #ob #choice h2{font-size:32px}
 html:not(.ph) #ob #choice .btn{font-size:20px;min-height:58px}
 
 /* ---- dice tray: centred under the board, dice at natural size in one row, Roll + SMASH on a plate right beside it ---- */
-html:not(.ph) #ob{--dw:clamp(64px,4vw,84px);flex-flow:row wrap;align-content:flex-end;justify-content:center;align-items:stretch;column-gap:14px;row-gap:10px;padding-bottom:calc(14px + var(--sab,0px))}
+html:not(.ph) #ob{--dw:clamp(88px,5.4vw,104px);flex-flow:row wrap;align-content:flex-end;justify-content:center;align-items:stretch;column-gap:14px;row-gap:10px;padding-bottom:calc(14px + var(--sab,0px))}
 html:not(.ph) #ob>#obmkt,html:not(.ph) #ob>#btip{order:-1;flex:0 0 100%}
 html:not(.ph) #ob>#dicewrap{order:1}
 html:not(.ph) #ob>#obact{order:2}
@@ -68,7 +68,7 @@ html:not(.ph) .gx-app.gx-dock-min .gx-dock.choosing{bottom:calc(var(--dw,64px) +
 /* ---- player mats beside the board: portrait, name, stars, hearts ---- */
 html:not(.ph) #ppstand{left:16px;top:72px;gap:8px}
 html:not(.ph) #ppstand>span{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-width:220px;padding:6px 14px 6px 6px;border-radius:14px;border-width:3px;font-size:18px;line-height:1.2;box-shadow:0 4px 10px rgba(0,0,0,.45)}
-html:not(.ph) #ppstand>span>.pt{grid-row:1/3;width:52px;height:52px;border-radius:10px;background:#2c1a52 center/contain no-repeat;display:block}
+html:not(.ph) #ppstand>span>.pt{grid-row:1/3;width:52px;height:52px;border-radius:10px;background:#18263c center/contain no-repeat;display:block}
 html:not(.ph) #ppstand>span>b{font-size:19px}
 html:not(.ph) #ppstand>span>em{font-style:normal;font-weight:800}
 /* flat board: reserve only the tray + preview line under the map (was 190-270 px of dead band) */
@@ -77,3 +77,15 @@ html:not(.ph) .dlg.start>.acts .btn.primary span{background:none!important;paddi
 /* board labels readable on PC */
 html:not(.ph) #tags .tag{font-size:16px}
 }
+/* ---- 19 Dec pass: the opening card is a top sheet over the skyline, never over the arena; caption readable from a chair ---- */
+html:not(.ph) #ob #obmid:has(.intro){top:calc(var(--pc-sheet-top,54px));left:250px;right:16px;transform:none}
+html:not(.ph) #ob #obmid #choice.box:has(.intro){width:min(1080px,100%);max-height:none;padding:14px 20px}
+html:not(.ph) #ob #obmid #choice .intro{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) 220px;column-gap:22px;row-gap:6px;align-items:center}
+html:not(.ph) #ob #obmid #choice .intro>h2{grid-column:1;grid-row:1;font-size:28px;margin:0}
+html:not(.ph) #ob #obmid #choice .intro>.you{grid-column:1;grid-row:2;margin:0}
+html:not(.ph) #ob #obmid #choice .intro>.goal{grid-column:2;grid-row:1/3;margin:0}
+html:not(.ph) #ob #obmid #choice .intro>.goal .aim{margin:0 0 4px}
+html:not(.ph) #ob #obmid #choice .intro>.goal .how{gap:2px}
+html:not(.ph) #ob #obmid #choice .intro>.acts{grid-column:3;grid-row:1/3;margin:0;min-width:220px}
+html:not(.ph) #ob:has(#obmid .intro) #preview{visibility:hidden}
+html:not(.ph) body #ob #dicewrap #preview{font-size:20px!important;line-height:1.3}

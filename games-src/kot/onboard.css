@@ -35,7 +35,7 @@
 #ob .die.bfroll svg{animation:bfFace var(--land,.6s) steps(1,end) both;animation-delay:inherit}
 html.ph #ob .die.sugg{outline:none}
 #ob #rolls{display:none}
-#ob #preview{display:block;text-align:center;font-size:13px;line-height:1.25;max-width:560px;margin:6px auto 0;padding:4px 10px;border-radius:10px;background:rgba(26,19,32,.78);color:#fff;border:0}
+#ob #preview{display:block;text-align:center;font-size:13px;line-height:1.25;max-width:560px;margin:6px auto 0;padding:4px 10px;border-radius:10px;background:rgba(11,20,33,.78);color:#fff;border:0}
 #ob #preview:empty{display:none}
 html.ph #ob #preview{display:none}
 #ob[data-bf="resolving"] #pshop,#ob[data-bf="resolving"] #pacts>*,#ob[data-bf="resolving"] #dicewrap{visibility:hidden}
