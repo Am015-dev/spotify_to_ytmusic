@@ -150,7 +150,7 @@
     var KC = [];   // areas the card keeps off: the board's turn strip and buttons while brewing, the day report's buttons while it is open (the report fills the screen)
     var kc = function () { var rs = $('#rs'), open = rs && !rs.hidden && rs.getBoundingClientRect().height > 50; var want = open ? ['.gx-bar', '#rs .dpick', '#rs [data-a=shopbuy]'] : ['.gx-bar', '#fort', '.gx-dock-head', '#acts', '#qbox', '#cwrap']; if (want.join() !== KC.join()) { KC.length = 0; want.forEach(function (x) { KC.push(x); }); } };
     kc(); setInterval(kc, 150);
-    GXST.init({ game: 'cauldron-fair', scenarios: lessons, qParent: '#gxst-slot', keepClear: KC, settled: settled });
+    GXST.init({ game: 'cauldron-fair', dock: 'top', scenarios: lessons, qParent: '#gxst-slot', keepClear: KC, settled: settled });
     window.CFLessons = { open: function () { GXST.picker(); } };
   };
   setTimeout(go, 300);
