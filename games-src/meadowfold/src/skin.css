@@ -641,3 +641,9 @@ body,.gx-app{background:#9cc7a4 radial-gradient(ellipse 70% 55% at 50% 48%,#cfe8
 }
 /* fix2 D3: during a lesson the card strip is hidden (its band holds the lesson card, see lessons.js) */
 @media (max-width:699px){html.mfls #strip>*{visibility:hidden}html.mfls #strip{min-height:150px}}
+/* fix2 D4: the rival's turn recap card over the tray (what it took, placed, invited, scored); a tap closes it */
+#tray{position:relative}
+#rcap{position:absolute;z-index:6;inset:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:2px;box-sizing:border-box;padding:6px 14px;border-radius:14px;background:#2f5f86;color:#fff;border:2px solid #fff;box-shadow:0 4px 12px rgba(40,60,90,.3);font-size:15px;line-height:1.25;text-align:left;pointer-events:none}
+#rcap[hidden]{display:none}
+#rcap b{font-size:16px}#rcap .rcp{font-weight:800;color:#fde9a8}
+@media (min-width:1024px){#rcap,#rcap b{font-size:16px}}
