@@ -188,6 +188,7 @@ body:has(.gxh-bub.on) #line{visibility:hidden}
 @media (min-width:1024px){.tile .tn{max-width:calc(100% - 30px)}}
 .tile .tn{margin-top:16px;max-width:100%}
 @media (min-width:1024px){.tile .tn{margin-top:24px;max-width:100%}}
+@media (min-width:1024px){html body .gxh-bub .gxh-tx,html body .gxh-bub .gxh-tt,html body .gxh-bub .gxh-ok{font-size:16px}}
 @media (max-height:600px) and (max-width:420px){.tile .tn{display:none!important}}
 /* ---- readable turn layer (playable.js): banner, score pops, the guide's reactions; none of it takes a tap ---- */
 .plban{position:fixed;left:50%;top:132px;z-index:60;transform:translate(-50%,-14px) scale(.9);opacity:0;pointer-events:none;background:#fff6dc;color:#4d2616;border:2px solid #b0702a;border-radius:14px;padding:8px 20px;text-align:center;box-shadow:0 6px 18px rgba(60,20,5,.35);max-width:88vw}
