@@ -26,6 +26,13 @@
     // never on top of the highlighted control: try the other side, then the top of the screen
     var ringEl = document.querySelector('.nx-t'), hits = function (yy) { if (!ringEl) return false; var q = ringEl.getBoundingClientRect(); return !(x + w < q.left || x > q.right || yy + h < q.top || yy > q.bottom); };
     if (hits(y)) { var alt = y < r.top ? r.bottom + 10 : r.top - h - 10; y = !hits(alt) && alt > 56 && alt + h < innerHeight ? alt : Math.round(innerHeight * 0.36); }
+    // r6: never cover the hand cards or the Go row: sit in the free band just above them
+    var cds = document.querySelectorAll('#tray .cd, #tray .planrow'), ct = 1e9, cb = 0; for (var ci = 0; ci < cds.length; ci++) { var cr = cds[ci].getBoundingClientRect(); if (cr.width) { ct = Math.min(ct, cr.top); cb = Math.max(cb, cr.bottom); } }
+    if (ct < 1e9 && y + h > ct && y < cb) { var ay = ct - h - 6; y = ay >= 56 ? ay : Math.max(56, ct - h - 6); }
+    ['#zoombox', '#goalchip'].forEach(function (sel) {   // and never over the +/- zoom buttons or the goal chip
+      var zb = document.querySelector(sel), zr = zb && zb.getBoundingClientRect();
+      if (zr && zr.width && !(x + w < zr.left || x > zr.right || y + h < zr.top || y > zr.bottom)) { if (zr.left - w - 6 >= 8) x = zr.left - w - 6; else if (zr.top - h - 6 >= 56) y = zr.top - h - 6; else y = zr.bottom + 6; }
+    });
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
     tip.addEventListener('click', close);
     clearTimeout(tq); tq = setTimeout(close, 6000);

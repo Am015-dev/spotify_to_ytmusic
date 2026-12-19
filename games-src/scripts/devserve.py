@@ -71,17 +71,32 @@ class H(SimpleHTTPRequestHandler):
         super().end_headers()
 
     chunks = {}
+    lock = __import__('threading').Lock()
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(u.query)
+        pp = [x for x in u.path.split('/') if x]
+        if pp and len(pp) <= 2 and (len(pp) == 1 or pp[1] == 'index.html') and 'dev' not in qs and 'scn' not in qs and pp[0] != 'dev' \
+                and os.path.isfile(os.path.join(self.directory, pp[0], 'index.html')):   # every game page opens with the bug tool on
+            self.send_response(302); self.send_header('Location', '/' + pp[0] + '/?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
+        if u.path.rstrip('/').endswith('/dev') or u.path.rstrip('/') == '/dev':   # /dev: every game with the bug tool on
+            slugs = sorted(d for d in os.listdir(self.directory) if os.path.isdir(os.path.join(self.directory, d)) and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
+            h = ('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dev shelf</title>'
+                 '<style>body{font:18px system-ui;background:#1b1410;color:#fbefd6;margin:0;padding:16px}h1{margin:.2em 0}a{display:block;padding:14px 16px;margin:8px 0;background:#3a2a1c;color:#fff;border-radius:10px;text-decoration:none;font-weight:700}p{opacity:.8}</style>'
+                 '<h1>Game shelf (dev)</h1><p>F1 or Bug, then Add + Send. Notes reach the coordinator.</p>' +
+                 ''.join('<a href="%s/?dev=1">%s</a>' % (x, x.replace('-', ' ').title()) for x in slugs)).encode()
+            self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(h))); self.end_headers(); self.wfile.write(h); return
         if u.path.endswith('/__report/chunk'):   # GET-chunk upload (bug tool fallback when POST is blocked)
             q = urllib.parse.parse_qs(u.query)
             try:
                 cid, i, n, d = q['id'][0], int(q['i'][0]), int(q['n'][0]), q['d'][0]
-                H.chunks.setdefault(cid, {})[i] = d
                 out = {'ok': True, 'partial': True}
-                if len(H.chunks[cid]) == n:
-                    parts = H.chunks.pop(cid); enc = ''.join(parts[k] for k in range(n)); enc += '=' * (-len(enc) % 4)
+                with H.lock:
+                    H.chunks.setdefault(cid, {})[i] = d
+                    parts = H.chunks.pop(cid) if len(H.chunks[cid]) == n else None
+                if parts:
+                    enc = ''.join(parts[k] for k in range(n)); enc += '=' * (-len(enc) % 4)
                     batch = json.loads(base64.urlsafe_b64decode(enc))
                     dd = save(batch, None); rel = os.path.relpath(dd, REPO)
                     print('REPORT ' + os.path.join(rel, 'report.md') + ' (%d notes, chunked)' % len(batch.get('items') or []), flush=True)

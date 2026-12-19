@@ -138,6 +138,10 @@
   function boot() {
     if (booted) return window.__RVL; booted = true;
     GXST.init({ game: 'rampart-and-vine', scenarios: lessons, keepClear: ['#hand', '#seats', '#top', '#status'],
+      phoneSlot: function () {   // phones: the card sits in a fixed band just above the hand; the camera (bf.js botSafe) frames the tile and the follower spots above it, so it never covers them
+        if (innerWidth >= 700) return null; var h = document.querySelector('#hand'); if (!h) return null; var r = h.getBoundingClientRect(), H = LESSON_BAND - 8;
+        return { left: 8, right: innerWidth - 8, top: r.top - LESSON_BAND + 2, bottom: r.top - 6, width: innerWidth - 16, height: H };
+      },
       settled: function () {
         if (!UI.cap) capT = 0; else if (!capT) capT = Date.now();
         return !!G && !UI.aiFly && !UI.tw && (!UI.cap || Date.now() - capT > 2200) && (!!G.over || myTurn() || done1());   // the score caption shows for 2 s, then the card judges

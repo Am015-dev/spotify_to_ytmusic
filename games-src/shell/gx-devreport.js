@@ -153,15 +153,14 @@
     return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: j ? null : null }); }); })).then(function (items) {
       var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
         id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), base = new URL('../__report/chunk', location.href).href, i = 0, last = null;
-      function next() { if (i >= n) return Promise.resolve(last);
-        return fetch(base + '?id=' + id + '&i=' + i + '&n=' + n + '&d=' + enc.slice(i * N, (i + 1) * N)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) { last = j; i++; return next(); }); }
+      function one(k) { return fetch(base + '?id=' + id + '&i=' + k + '&n=' + n + '&d=' + enc.slice(k * N, (k + 1) * N)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+      function next() { if (i >= n) return Promise.resolve(last);   // 6 requests in flight; the reply to the last one carries the saved dir
+        var ks = []; while (ks.length < 6 && i < n) ks.push(i++);
+        return Promise.all(ks.map(one)).then(function (rs) { rs.forEach(function (j) { if (j && j.dir) last = j; }); return next(); }); }
       return next(); });
   }
-  function post(b) {
-    var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ac && ac.abort(); }, 15000);
-    return fetch(new URL('../__report', location.href).href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: ac ? ac.signal : undefined })
-      .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .catch(function () { clearTimeout(to); return postChunks(b); });
+  function post(b) {   // always the small-GET path: big POST bodies are dropped by some preview proxies and then hang
+    return postChunks(b).then(function (r) { if (!r || !r.dir) throw new Error('not saved'); return r; });
   }
   function textBundle(b) {
     return b.items.map(function (it) { var s = it.state, g = s.game || {};
