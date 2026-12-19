@@ -230,3 +230,10 @@ html.ph #ov .opip:not(.pickable):not(.osq){width:12px;height:12px;margin:-6px 0 
 /* a pop-up (start marks, tiles) is part of the move: the dock and its Lessons button step aside until it closes; message cards end above the dock */
 html.ph-p.tw-dock body:has(#ppop:not([hidden])) #twdock,html.ph-p.tw-dock body:has(#ppop:not([hidden])) .gxst-q{visibility:hidden}
 html.ph-p.tw-dock .pcard{bottom:calc(64px + var(--sab,0px))}
+/* small-text pass: PC/phone minimum text sizes */
+html.ph .pb.small,html.ph .pb.small *,html.ph .sdet{font-size:16px!important}
+.mph{color:#14232b}
+#live.sr{color:#fff2c4}
+.otag,html.ph .otag,html.ph .otag.ship,html.ph .otag.ship.me{font-size:16px!important}
+html.ph .ppop .ph-body,html.ph .ppop .ph-body *{font-size:max(16px,1em)!important}
+.gxc-sc-title{font-size:16px!important}
