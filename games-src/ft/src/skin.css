@@ -385,3 +385,11 @@ html:not(.land) .gx-bar [data-gx="djd"]{display:none}
 html.w-dj:not(.land) body #bd #mkt .dcard{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 40px 6px 10px!important}
 html.w-dj:not(.land) body #bd #mkt .dcard .dtx{display:block;font:600 13px/1.25 var(--ff-b,system-ui);color:#fff;text-shadow:0 1px 2px #000;white-space:normal;margin-top:2px}
 @media (max-height:700px){html.w-bid:not(.land) body #bd .bidt .spot,html.w-bid:not(.land) body #bd .bidt .sp-b{min-height:46px!important}html.w-bid:not(.land) body #bd #acts{padding:4px}html.w-bid:not(.land) body #bd .bidt{gap:4px!important}}
+
+/* wide screens: the start card is a real panel, not a small card in the middle of the sky */
+@media (min-width:1100px) and (min-height:700px){
+  html body #modal[data-k=start] .mbox.start{width:min(1000px,56vw);min-height:58vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  html body #modal[data-k=start] .mbox.start h2{font-size:54px!important}
+  html body #modal[data-k=start] .mbox.start p{font-size:22px}
+  html body #modal[data-k=start] .mbox.start .btn{min-height:76px;font-size:24px}
+}

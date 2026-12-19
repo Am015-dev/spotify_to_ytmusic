@@ -19,6 +19,8 @@
     if (name === 'newGame') { var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? UI.set.opp : 0, seed: args.seed })); return { ok: true, humans: n }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     var s = RR.sideToAct(G);
+    var qb = G.pend && ($('#boostN') || $('#slipN') || $('#discN'));   /* an open question (boost / slipstream / discard): the legal move is to answer it */
+    if (qb) { if (name === 'legal') return [{ i: 0, move: { answer: 'decline' } }]; if (name === 'move') { qb.click(); return { applied: { answered: qb.id } }; } }
     if (name === 'legal') return G.phase !== 'plan' || s < 0 ? [] : RR.validMoves(G, s).map(function (m, i) { return { i: i, move: m }; });
     if (name === 'move') {
       if (G.phase !== 'plan' || s < 0 || UI.busy) throw new Error('not a planning phase (busy or resolving)');
