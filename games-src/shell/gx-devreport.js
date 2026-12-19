@@ -144,10 +144,24 @@
       return { build: BUILD, sent: new Date().toISOString(), page: location.pathname, items: queue.map(function (it, i) { return { n: i + 1, note: it.note, png: it.shot.png || null, svg: it.shot.png ? null : it.shot.svg, state: it.state }; }) };
     });
   }
+  function shrink(u) {   // png data URL -> small jpeg, so a GET-chunk upload stays short
+    return new Promise(function (res) { if (!u || !/^data:image\/png/.test(u)) return res(u);
+      var im = new Image(); im.onload = function () { var k = Math.min(1, 720 / im.width), cv = D.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.5)); }; im.onerror = function () { res(null); }; im.src = u; });
+  }
+  function postChunks(b) {   // fallback when POST never arrives (some preview proxies drop POST bodies): small GETs, same origin path
+    return Promise.all(b.items.map(function (it) { return shrink(it.png).then(function (j) { return Object.assign({}, it, { png: j, svg: j ? null : null }); }); })).then(function (items) {
+      var txt = JSON.stringify(Object.assign({}, b, { items: items })), enc = btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+        id = Date.now().toString(36), N = 1800, n = Math.ceil(enc.length / N), base = new URL('../__report/chunk', location.href).href, i = 0, last = null;
+      function next() { if (i >= n) return Promise.resolve(last);
+        return fetch(base + '?id=' + id + '&i=' + i + '&n=' + n + '&d=' + enc.slice(i * N, (i + 1) * N)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) { last = j; i++; return next(); }); }
+      return next(); });
+  }
   function post(b) {
-    var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ac && ac.abort(); }, 20000);
+    var ac = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ac && ac.abort(); }, 15000);
     return fetch(new URL('../__report', location.href).href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: ac ? ac.signal : undefined })
-      .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      .then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function () { clearTimeout(to); return postChunks(b); });
   }
   function textBundle(b) {
     return b.items.map(function (it) { var s = it.state, g = s.game || {};
