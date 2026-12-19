@@ -157,3 +157,18 @@ html body #bd #grid .tile.pt-t6 .ms .mp{--ms:calc(var(--pms) * .62)!important}ht
 html body #bd #grid.ptmicro .tile .ms,html body #bd #grid.ptmicro .tile .tn,html body #bd #grid.ptmicro .tile .tk{display:none!important}
 html body #bd #grid.ptmicro .tile .tv{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}html body #bd #grid.ptmicro .tile .ob{left:1px!important;top:1px!important}
 html body #bd #grid .tile.pt-t7 .ms .mp{--ms:calc(var(--pms) * .5)!important}html body #bd #grid .tile.pt-t7 .ms>.mp.h{margin:0 -1px!important;transform:none!important}html body #bd #grid .tile.pt-t7 .ms{column-gap:2px!important;row-gap:0!important}   /* 10+ people plus your lifted hand */
+/* player mats (owner, 19 Dec: "the gamer needs to remember the tokens"): every held token as its piece + count, on every screen size */
+#seats .sch .s3.tray{display:flex!important;flex-wrap:wrap;gap:3px 4px;min-height:24px;margin-top:2px;padding:2px 3px;border-radius:7px;background:linear-gradient(#e9d6ad,#dcc293);box-shadow:inset 0 1px 3px rgba(70,40,10,.45);white-space:normal;align-items:center}
+.tray .tk{display:inline-flex;align-items:center;gap:1px;height:22px;padding:0 4px 0 1px;border-radius:6px;background:#fffaf0;box-shadow:0 1px 0 #b8955a,0 2px 3px rgba(60,30,10,.35);font:800 13px/1 var(--ff-b,system-ui);color:#2b1a10}
+.tray .tk .pic{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(40,20,5,.5))}
+.tray .tk[data-k^="g-"]{background:#fff3d6}.tray .tk[data-k="djinn"]{background:#efe4ff}
+.tray .tk.none{background:none;box-shadow:none;font-weight:600;color:#5a3a1a;padding:0 4px}
+.tray .tk.up{animation:tkup .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tkup{0%{transform:translateY(-14px) scale(1.5);box-shadow:0 0 0 3px #ffcf5a}100%{transform:none}}
+@media (min-width:1024px){.tray .tk{height:28px;font-size:16px}.tray .tk .pic{width:26px;height:26px}}
+#seats[data-n="4"] .tray .tk,#seats[data-n="5"] .tray .tk{padding:0 2px 0 0;gap:0}
+#seats[data-n="4"] .tray .tk .pic,#seats[data-n="5"] .tray .tk .pic{width:16px;height:16px}
+/* each player's flag stays on the tile they last played, so nobody has to remember the rival's move */
+.tile .lastmk{position:absolute;left:calc(3px + var(--o,0)*13px);bottom:3px;width:12px;height:16px;z-index:3;pointer-events:none;background:var(--pc);clip-path:polygon(0 0,100% 20%,22% 42%,22% 100%,0 100%);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+@media (prefers-reduced-motion:reduce){.tray .tk.up{animation:none}}
+@media (max-width:700px){.tray .tk{height:21px;padding:0 3px 0 0;gap:0}.tray .tk .pic{width:19px;height:19px}#seats .sch .s3.tray{gap:2px 3px;min-height:23px}.tile .lastmk{width:14px;height:19px;left:calc(2px + var(--o,0)*15px)}}
