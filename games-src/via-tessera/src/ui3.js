@@ -46,7 +46,7 @@ function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
   var rows = D.GODS.map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
-  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
+  rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts + ' <span class="small pad">(0×0)</span>' : '–') + '</td>'; }).join('') + '</tr>';
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
   var youWin = UI.mode !== 'hot' && w === 0;
   r.innerHTML = '<div class="panel"><h2>' + (UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : 'The rival wins') + '</h2>' +
@@ -113,7 +113,7 @@ function showRules() {
     '<h3>5. Moving and building</h3><ol><li>Carts use roads, ships use sea lanes. You get 1 step per cart or ship on the map.</li><li>First step goes onto a line. Each next step goes through a city onto the next line.</li><li>You may pass a busy line, but never end on one.</li><li>Then build in cities at either end of a line you stand on.</li></ol>' +
     '<p>A house costs 1 ' + gi('brick') + ' + 1 of the city’s good (brick cities: just 1 ' + gi('food') + '), plus coins: brick 1, grain 2, tools 3, wine 4, cloth 5, times the houses there after yours. One house per city each. Never in the capital (Caput).</p>' +
     '<h3>6. The market</h3><p>A card costs the goods printed on it plus an extra for its slot: slot 1 none, 2–3 any 1 good, 4–5 1 ' + gi('cloth') + ', 6 any 1 good + 1 ' + gi('cloth') + ', 7 two ' + gi('cloth') + '. Gaps close and the market refills at the end of your turn.</p>' +
-    '<h3>7. The end</h3><ol><li>The game ends when someone <b>buys the last market card</b> or <b>builds their 15th house</b>.</li><li>That player takes the <b>Laurel: 7 points</b>.</li><li>The other player gets one last turn. Then count points.</li></ol>' +
+    '<h3>7. The end</h3><ol><li>The game ends when someone <b style="white-space:nowrap">buys the last market card</b> or <b style="white-space:nowrap">builds their 15th house</b>.</li><li>That player takes the <b>Laurel: 7 points</b>.</li><li>The other player gets one last turn. Then count points.</li></ol>' +
     '<h3>8. Points, per symbol</h3><p class="small">Work out the value once, then multiply by your cards that show the symbol.</p><ul class="rls">' +
     god('hearth', '1 point per 10 coins. Your goods count at their price.') +
     god('eagle', '1 point per house outside brick cities (up to 15).') +

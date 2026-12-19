@@ -131,5 +131,15 @@ Each rule id (C1...) has a unit test with the same id in `rules-test.js`. Stage 
 
 Stage C balance (node rules-test.js, AI team policy): 2p 57% (200 games), 3p 45% (200), 4p 53% (30); random play 0%. The team uses habits at 2p, a light lookahead at 3p (k2, r1) and 4p (k3, r2). First tries with easier Riddles gave 80%/97% (2p/4p), and with harder ones 10%/5%/37%.
 
-## Stages D-F
-Not built yet. RB: D lower a Gatekeeper's HP to 0; E each player's own tasks with talk limits; F mixed objectives.
+## Stage D: the Gatekeeper (engine option `stage: 'D'`; off in the UI until it has screens)
+Stage A rows and Eternals. The public summary only says "lower a Gatekeeper's HP to 0", so every D rule below is DESIGNED. Each id (D1...) has a unit test in `rules-test.js`.
+- D1 One Gatekeeper with HP 23 (2 players), 19 (3) or 22 (4). HP 0 wins at once (R15 order); Stars still count but no longer win.
+- D2 Stars give no Star Bonus cards (Stage D has no purple cards).
+- D3 Waking an Eternal: 1 damage. D4 A Gem on a woken Eternal: 1 damage. D5 Closing a row on its 4th lap: 2 damage.
+- D6 A River that fills (5 cards) heals the Gatekeeper 1 (never above its start HP).
+- D7 Strike: one action, put a pair (R30 pair, Prisms allowed) into the River; 2 damage; unlimited. The cards enter the River so R28 applies.
+- D8 Gatekeeper at 0 HP wins before a loss on the same turn.
+Stage D balance (node rules-test.js): random 0%; AI team 57% (2p, 200 games), 55% (3p, 200), 43% (4p, 30 games, about +/-9 points).
+
+## Stages E-F
+Not built yet. RB: E each player's own tasks with talk limits; F mixed objectives.

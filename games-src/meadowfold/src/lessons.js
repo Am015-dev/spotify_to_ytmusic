@@ -101,7 +101,14 @@
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     hook();
-    GXST.init({ game: 'meadowfold', scenarios: lessons, keepClear: ['#central', '#map', '#endB', '#strip', '#dockbody'], settled: function () { return typeof G !== 'undefined' && G && !UI.busy && G.cur === 0 && !G.over; } });
+    // phones: the lesson card lives in the band where the animal cards sit (those cards are hidden meanwhile, except in the animal lesson), so it never covers the score bar, the valley or the tokens
+    var slot = function () {
+      var s = GXST.active(), st = document.getElementById('strip'), de = document.documentElement;
+      var on = !!(s && innerWidth < 700 && st && s.id !== 'animal'); de.classList.toggle('mfls', on);
+      if (!on) return null; var r = st.getBoundingClientRect(); if (r.height < 20) return null;
+      return { left: 8, top: r.top, right: innerWidth - 8, bottom: r.bottom, width: innerWidth - 16, height: r.height };
+    };
+    GXST.init({ game: 'meadowfold', scenarios: lessons, phoneSlot: slot, keepClear: ['#central', '#map', '#endB', '#strip', '#dockbody'], settled: function () { return typeof G !== 'undefined' && G && !UI.busy && G.cur === 0 && !G.over; } });
     var q = /[?&]lesson=([^&#]*)/.exec(location.search);
     if (q) {
       var st = document.getElementById('start'); if (st) st.hidden = true;

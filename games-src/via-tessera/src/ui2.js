@@ -414,7 +414,9 @@ function showNote(t, anchor) {
   var n = $('#note'), a = anchor && (typeof anchor === 'string' ? document.querySelector(anchor) : anchor);
   if (!a || !a.getBoundingClientRect().width) return false;
   n.textContent = t; n.classList.remove('on'); var g = $('#gbub');
-  placeBubble(n, a, g.classList.contains('on') ? [g.getBoundingClientRect()] : []); n.classList.add('on');
+  var av = g.classList.contains('on') ? [g.getBoundingClientRect()] : [];
+  ['#prompt', '.gxst-q', '.zoom'].forEach(function (s) { var e = document.querySelector(s); if (e && e !== a) { var q = e.getBoundingClientRect(); if (q.width > 2 && q.height > 2) av.push(q); } });   // never over the prompt pill, the Lessons pill or the zoom buttons
+  placeBubble(n, a, av); n.classList.add('on');
   clearTimeout(noteT); noteT = setTimeout(function () { n.classList.remove('on'); }, UI.fast ? 400 : 3200);
   UI.lastNote = t; return true;
 }
