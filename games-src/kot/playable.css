@@ -164,3 +164,21 @@ header.gx-bar #bulbbtn svg{width:22px;height:22px}
 @media (min-width:700px){header.gx-bar .gx-ibtn svg,header.gx-bar #bulbbtn svg{width:16px;height:16px}}
 @media (min-width:700px){html header.gx-bar .gx-ibtn svg.ico{width:16px!important;height:16px!important}}
 @media (min-width:1024px){html:not(.ph) body:not(.three) #ob #preview{font-size:17px!important}}
+/* Reroll + SMASH + End turn: one action group, same order in every phase (hint, Roll, SMASH, End), bottom-right on phones, right beside the dice tray on PC */
+html:not(.ph-l) #ob #pacts{display:flex!important;flex-wrap:nowrap;justify-content:flex-end;width:100%;gap:10px;box-sizing:border-box}
+html:not(.ph-l) #ob #pacts>[data-act="hint"]{order:0;margin-right:auto}
+html:not(.ph-l) #ob #pacts>[data-act="sweep"]{order:1}
+html:not(.ph-l) #ob #pacts>[data-act="reroll"]{order:2}
+html:not(.ph-l) #ob #pacts>[data-act="resolve"]{order:3}
+html:not(.ph-l) #ob #pacts>[data-act="end"]{order:4}
+html:not(.ph):not(.ph-p) #ob #pacts{justify-content:flex-start;padding-left:calc(50% - 476px)}
+html:not(.ph):not(.ph-p) #ob #pacts>[data-act="hint"]{margin-right:0}
+html:not(.ph):not(.ph-p) #ob #pacts>[data-act="reroll"],html:not(.ph):not(.ph-p) #ob #pacts>[data-act="resolve"]{flex:0 0 auto;min-width:180px}
+html.ph-p #ob #pacts:has([data-act="resolve"])>[data-act="reroll"]{flex:0 0 100px;width:100px;min-width:0;box-sizing:border-box}
+html.ph-p #ob #pacts:has([data-act="resolve"])>[data-act="resolve"]{flex:0 0 130px;width:130px;min-width:0;box-sizing:border-box}
+/* landscape phone: SMASH joins Roll in the right-hand column (Roll above SMASH above End), no longer a floating disc */
+html.ph-l #ob #pacts{justify-content:flex-end}
+html.ph-l #ob #pacts>[data-act="reroll"]{order:2}
+html.ph-l #ob #pacts>[data-act="resolve"],html.ph-l #ob #pacts>[data-act="resolve"].pulse{order:3;position:static;transform:none;width:auto;height:auto;min-height:56px;border-radius:14px;border-width:3px;animation:none;box-shadow:0 0 0 3px #ffd23f,3px 4px 0 rgba(0,0,0,.5)}
+html.ph-l #ob #pacts>[data-act="resolve"] .bl{font-size:22px;max-width:none}
+html.ph-l #ob #pacts>[data-act="end"]{order:4}
