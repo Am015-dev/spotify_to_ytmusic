@@ -133,3 +133,23 @@ html body .win.small { font-size: 18px !important; }
 @media (min-width: 1024px) { .gxh-bub .gxh-tt { font-size: 17px; } .gxh-bub .gxh-tx, .gxh-bub.gxh-compact .gxh-tx { font-size: 16px; } .gxh-bub .gxh-ok { font-size: 16px; } }
 .src::after { content: ''; position: absolute; inset: -9px; }
 .card.mini.idx { align-items: flex-start; justify-content: flex-start; padding: 2px 0 0 2px; box-sizing: border-box; }
+
+/* Stage C: Riddles and Keys */
+.ridboard { border-radius: 12px; background: rgba(0,0,0,.25); border: 2px solid rgba(242,200,75,.35); display: grid; grid-template-columns: 1fr 1fr; place-items: center; cursor: pointer; }
+.rid { color: rgba(243,234,215,.55); }
+.rid svg { fill: currentColor; }
+.rid.mini { width: 100%; height: 100%; display: grid; place-items: center; }
+.rid.mini svg { width: 26px; height: 26px; }
+.rid.solved { color: var(--gold); }
+.rid.solved svg { filter: drop-shadow(0 0 4px rgba(242,200,75,.8)); }
+.rid.tile { border-radius: 10px; background: linear-gradient(160deg, #3b3346, #241d2c); border: 2px solid #6d5f80; display: flex; align-items: center; gap: 6px; padding: 0 8px; cursor: pointer; }
+.rid.tile > svg { width: 26px; height: 26px; flex: none; }
+.rid.tile span { font-size: calc(18px * var(--tz, 1)); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rid.tile.solved { border-color: var(--gold); }
+.rid.tile .key { width: 22px; height: 22px; margin-left: auto; color: var(--gold); }
+.rid.would { color: #fff3c4; animation: glow 1.3s ease-in-out infinite; box-shadow: 0 0 0 3px var(--gold), 0 0 14px 3px rgba(242,200,75,.6); border-radius: 10px; }
+.ridcard { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: #e6dbc2; color: #2a1d12; min-height: 44px; }
+.ridcard.solved { background: #f2d98a; }
+.ridcard .rg { width: 34px; height: 34px; flex: none; fill: #2a1d12; }
+.ridcard em { font-style: normal; font-weight: 700; }
+.picks { display: flex; flex-wrap: wrap; gap: 2px; }
