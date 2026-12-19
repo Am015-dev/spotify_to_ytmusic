@@ -8,7 +8,7 @@ for /<slug>/ while media still comes from games/<slug>/. Accepts POST /__report 
 games-src/.reports/<UTC timestamp>/report.md + shot-N.png (or .svg) + state-N.json, then prints REPORT <path>.
 Localhost tool only: no auth, so never expose it beyond the session that serves the preview.
 """
-import argparse, base64, hashlib, json, os, socket, sys, time, urllib.parse
+import subprocess, argparse, base64, hashlib, json, os, socket, sys, time, urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # games-src
@@ -82,6 +82,13 @@ class H(SimpleHTTPRequestHandler):
             # RELATIVE Location: an absolute '/slug/' loses a preview proxy's path prefix (/p/8780/) and 404s
             base = '' if u.path.endswith('/') else ('./' if len(pp) == 2 else pp[0] + '/')
             self.send_response(302); self.send_header('Location', base + '?' + (u.query + '&' if u.query else '') + 'dev=1'); self.end_headers(); return
+        if u.path.rstrip('/') == '/status':   # /status: REVIEWS/status.html, regenerated (fast mode, no shots) when older than 10 minutes
+            f = os.path.join(SP, 'REVIEWS', 'status.html')
+            if not os.path.isfile(f) or time.time() - os.path.getmtime(f) > 600:
+                try: subprocess.run(['node', os.path.join(SP, 'scripts', 'status-page.js'), '--no-shots'], cwd=REPO, timeout=120, capture_output=True)
+                except Exception: pass
+            b = open(f, 'rb').read() if os.path.isfile(f) else b'status.html missing: run node games-src/scripts/status-page.js'
+            self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         if u.path.rstrip('/').endswith('/dev') or u.path.rstrip('/') == '/dev':   # /dev: every game with the bug tool on
             slugs = sorted(d for d in os.listdir(self.directory) if os.path.isdir(os.path.join(self.directory, d)) and os.path.isfile(os.path.join(self.directory, d, 'index.html')))
             h = ('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dev shelf</title>'
