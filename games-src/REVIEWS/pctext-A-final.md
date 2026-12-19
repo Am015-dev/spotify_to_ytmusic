@@ -1,0 +1,4 @@
+deep-signal: PC help bubble (Following, The colour that was led, Your lead, Glow means legal) and story title (Chapter 1) now 16px in src/head.html; PC sheet no flags, phone sheet no flags.
+final-approach: PC help card (x, Both crew, arrows, Land, Back, Next), settings labels (Game, Computer speed, Learn, Sound, Info...) and story scene (Chapter 1, Skip, Next) now 16px in game/head.html; PC no flags, phone unchanged (min-width:1024px only; its 4 lowcontrast notes were already there).
+nebula-aces: PC Guide:, Lessons, you chip, ship cards, rules help, pilot popup, story scene now 16px in xw/skin.css; PC tiny 68 -> 0, phone tiny 0; only the old "small 0px" icon-only labels (Squads, Rules, hand icon) remain, hidden on purpose.
+sands-of-qamar: PC coach bubble (Tap a glowing spot..., Got it) now 16px in ft/src/board.css; PC and phone no flags.
