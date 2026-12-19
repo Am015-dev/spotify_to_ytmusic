@@ -23,6 +23,7 @@ for f, p in SRC.items():
     tag = '<script src="%s"></script>' % f; assert tag in body, f
     src = (pre if p is None else rd(p)).replace('</script', '<\\/script')
     body = body.replace(tag, '<script>\n' + src + '\n</script>')
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(os.path.join(SH, 'gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 out = h + body
 open(os.path.join(D, 'deep-signal.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))

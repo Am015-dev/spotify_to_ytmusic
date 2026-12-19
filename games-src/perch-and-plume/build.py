@@ -26,6 +26,8 @@ for f, p in SRC:
     src = rd(p)
     if f == 'data.js': src = pre + camp + src
     js.append('<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
+js.append('<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>')
+js.append('<script>\n' + rd(os.path.join(SH, 'gx-devreport.js')) + '\n</script>')   # dev bug notes: inert unless ?dev=1
 body = body.replace('<!--SCRIPTS-->', '\n'.join(js))
 out = h + body
 open(os.path.join(D, 'perch-and-plume.html'), 'w', encoding='utf-8').write(out)
