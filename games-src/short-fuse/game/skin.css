@@ -257,3 +257,5 @@ details.more[open]>summary span{display:inline-block;transform:rotate(180deg)}
  .mw{min-width:22px}
 }
 @media (min-width:1024px){#midc span{font-size:16px!important}}
+@media (min-width:1024px){html body .gxh-card figcaption,html body .gxh-card .gxh-nav button,html body .gxh-bub .gxh-tx,html body .gxc-scene .gxc-sc-title,html body .gxc-scene .gxc-btn{font-size:16px}}
+@media (min-width:1024px){html body .gxh-card .gxh-pics figcaption{font-size:17px}}
