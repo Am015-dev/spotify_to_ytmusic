@@ -378,3 +378,9 @@ html.sk .gxc-htitle b{display:inline;padding:2px 8px;-webkit-box-decoration-brea
 /* short phones (375x553): the start card must fit without scrolling, so the tagline goes */
 @media(max-height:600px){#modal .card>.sub:first-of-type{display:none}#modal .card h1{padding:1px 14px;font-size:24px;white-space:nowrap}#modal .card .gxt-menu span{display:none}}
 @media(max-width:480px){.gxc-htitle{display:none}.gxc-head .gxc-ib{flex:1 1 0}}
+/*W760 PC text floor 16px (rem-based sizes follow the root)*/
+@media(min-width:1024px){html{font-size:16px}
+html.sk .seat .nm,html.sk .seat .fl,html.sk .seat .fl small,html .seat .nm,html .seat .fl,html .seat .fl small,html.sk .seat .dot,html .seat .dot,html.sk #left small,html #left small,html.sk #left .lt small,html.sk #top #left small,html.sk #top #left,html.sk #top #left b,#left small,html.sk #status,#status,html.sk #status .ins,#status .ins,#status .rc,.menu .opt,.opt,.mchip,#musicm .mchip,#musicm .mrow2 h5,#musicm small,#modal .gxt-menu span,.menu .gxt-menu span,[data-gxt-open] span,.gxt-top .gxt-n,.gxt-top .gxt-skip,.fglow .flab,.pop small,.pvb,#sheet,#sheet .sc,#sheet .schip,#sheet .srate,#hintsbtn,#recentre,.gedge,.gedge b,#coach .ctxt b,#coach .ctxt span,#coach .cok,#coach .cleave,.cstep,#goal .gsub,.hname b,.hname span,.hname em,#left b,html.sk #left b,.card .sub,p.sub,.gxc-btn,.gxc-sc-title,.gxh-prev,.gxh-next,li,.gxh-set{font-size:16px!important}
+html.sk .seat .nm,html .seat .nm{max-width:9ch}}
+/*W760 sr-only live region: truly hidden without an overflow clip (was flagged clipped)*/
+html body #srlive{overflow:visible!important;clip:auto!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;border:0!important}
