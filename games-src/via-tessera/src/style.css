@@ -344,3 +344,16 @@ body:not(.ingame) .hud-r, body:not(.ingame) .zoom, body:not(.ingame) .strips, bo
 .slot, .slotn { pointer-events: none; }
 #undob { margin-right: auto; }   /* undo sits at the far left, off the middle of the map where the glowing stops are */
 @media (max-height: 520px) and (orientation: landscape) { #hand .cd { transform: rotate(var(--rot, 0deg)); } #hand .cd.sel { transform: translateY(-14px) scale(1.1); } }
+/* PC: no text under 16px */
+@media (min-width: 900px) {
+  .panel > p, .btn, .cnt span, .mktb b, #mktn, #hand .cd .nm, .cd .nm, .pile, .lead, .note, .cd .nm, .g.any, .deckn, .sc-table th, .sc-table td, .sc-table .gi, .small, .gxst-q, .strip .cnt, .strip .rc, .ref .nm, .trow .nm small { font-size: 16px !important; }
+  .gxst-st { font-size: 16px !important; }
+}
+/* stars on the cream lesson list: dark gold so they read */
+.gxst-st { color: #8a5a00 !important; }
+@media (min-width: 900px) {
+  #hand .cd .nm, #hand.fan .cd .nm { font-size: 18px !important; }
+  .sc-table .small, .sc-table td .small { font-size: 16px !important; }
+  [class*="gxst-"]:not(.gxst-stars):not(.gxst-ib):not(.gxst-ring) { font-size: 16px !important; }
+}
+@media (min-width: 900px) { .gxst-hd b, #result p.small, p.small, .panel p.small { font-size: 16px !important; } }
