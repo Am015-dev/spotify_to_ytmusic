@@ -13,3 +13,15 @@
         lastLog: G.log.slice(-5) }, G: full };
   };
 })();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  window.GXDEV_ACT = function (name, args) {
+    if (name === 'list') return { actions: { legal: 'list legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (WHP.act)', newGame: '{players, seed?}: start a game (WHP.newGame)' } };
+    var G = window.WHP && WHP.game(); if (name !== 'newGame' && !G) throw new Error('no game running');
+    if (name === 'legal') return WH.legal(G).map(function (m, i) { return { i: i, move: m }; });
+    if (name === 'move') { var L = WH.legal(G), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); WHP.act(m); return { applied: m }; }
+    if (name === 'newGame') { WHP.newGame(args); return { ok: true }; }
+    throw new Error('unknown action ' + name + ' (try list)');
+  };
+})();

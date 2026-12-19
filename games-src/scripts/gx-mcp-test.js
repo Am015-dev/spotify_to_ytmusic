@@ -20,7 +20,7 @@ const call = async (name, args, ms) => { const m = await rpc('tools/call', { nam
   ok(init.result && init.result.serverInfo.name === 'game-dev' && init.result.capabilities.tools, 'initialize: server game-dev with tools');
   srv.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
   const names = (await rpc('tools/list', {})).result.tools.map(t => t.name);
-  const want = ['getState', 'screenshot', 'loadScenario', 'listScenarios', 'tap', 'key', 'type', 'runChecks', 'pendingReports'];
+  const want = ['getState', 'screenshot', 'loadScenario', 'listScenarios', 'tap', 'key', 'type', 'runChecks', 'pendingReports', 'getLogs', 'evalJS', 'act'];
   ok(want.every(n => names.includes(n)), 'tools/list: ' + names.join(', '));
 
   const ls = await call('listScenarios', {});
@@ -69,5 +69,23 @@ const call = async (name, args, ms) => { const m = await rpc('tools/call', { nam
 
   const er = await call('tap', { selector: '#no-such-element-here' });
   ok(er.r.isError && er.j.error, 'error path: isError with message' + (er.img ? ' + screenshot' : ''));
+  // getLogs / evalJS / act
+  const ev = await call('evalJS', { expr: '1 + 2' });
+  ok(ev.j.result === 3, 'evalJS: 1 + 2 = 3');
+  const ev2 = await call('evalJS', { expr: 'console.log("gx-mcp-probe"); WHP.game().n' });
+  ok(typeof ev2.j.result === 'number', 'evalJS reads engine state (players ' + ev2.j.result + ')');
+  const evErr = await call('evalJS', { expr: 'nope.nope' });
+  ok(evErr.r.isError && /nope/.test(evErr.j.error), 'evalJS: error path');
+  const lg = await call('getLogs', {});
+  ok(lg.j.entries.some(e => e.kind === 'console.log' && /gx-mcp-probe/.test(e.text)) && lg.j.entries.some(e => e.kind === 'action'), 'getLogs: console + action entries');
+  const lg2 = await call('getLogs', { since: lg.j.lastSeq });
+  ok(lg2.j.entries.length === 0, 'getLogs since=lastSeq: nothing new');
+  const wl = call('getLogs', { since: lg.j.lastSeq, kind: 'console', waitMs: 5000 });
+  await call('evalJS', { expr: 'console.warn("later")' });
+  ok((await wl).j.entries.some(e => /later/.test(e.text)), 'getLogs waitMs: returns when a new entry arrives');
+  const al = await call('act', {});
+  ok(al.j.result && al.j.result.actions && al.j.result.actions.move, 'act list: ' + Object.keys((al.j.result || {}).actions || {}).join(', '));
+  const lm = await call('act', { name: 'legal' });
+  ok(Array.isArray(lm.j.result), `act legal: ${lm.j.result && lm.j.result.length} moves`);
   ok(junk === 0, 'stdout carries only JSON-RPC lines');
 })().catch(e => ok(false, 'harness: ' + e.message)).finally(() => { srv.stdin.end(); setTimeout(() => { srv.kill(); console.log(bad ? `${bad} FAIL` : 'ALL PASS'); process.exit(bad ? 1 : 0); }, 1500); });

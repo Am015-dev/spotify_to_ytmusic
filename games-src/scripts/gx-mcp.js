@@ -2,7 +2,7 @@
 // game-dev MCP server (dev only): an agent reads a live game's state and drives it with real input, instead of the owner
 // describing bugs in words. Local stdio JSON-RPC (MCP 2025-06-18), no deps beyond Playwright. Registered in /.mcp.json.
 //   node games-src/scripts/gx-mcp.js            starts devserve.py --src on 127.0.0.1 (or attaches to GX_DEV_URL)
-// Env: GX_DEV_URL=http://localhost:8810 (attach), GX_SLUG=wildhaven (default game), GX_PROFILE=pc|iphone15|iphone15l.
+// Env: GX_CHROMIUM=/path/to/chrome (when the Playwright build does not match the installed browser), GX_DEV_URL=http://localhost:8810 (attach), GX_SLUG=wildhaven (default game), GX_PROFILE=pc|iphone15|iphone15l.
 // Works for any game whose build includes shell/gx-devreport.js (window.__devState) and defines window.GXDEV_GAME.
 // Optional per-game idle hook: window.GXDEV_IDLE() -> true when input is accepted again (else: state stable for 300 ms).
 // Never expose it: the page and devserve bind to 127.0.0.1 only; no auth.
@@ -19,6 +19,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let base = process.env.GX_DEV_URL ? process.env.GX_DEV_URL.replace(/\/$/, '') : null, serveProc = null;
 let browser = null, ctx = null, page = null, cur = { slug: process.env.GX_SLUG || 'wildhaven', scn: null, profile: process.env.GX_PROFILE || 'pc' }, errs = [];
+
+// Realtime log: one ring buffer (cap 2000) with a growing seq, kept across reloads. Filled from the page (console, uncaught
+// errors, failed requests, navigations) and from this server's own tool calls (kind 'action'). Read with getLogs{since}.
+const LOGS = []; let logSeq = 0;
+function addLog(kind, text) { LOGS.push({ seq: ++logSeq, t: Date.now(), kind, text: String(text).slice(0, 1000) }); if (LOGS.length > 2000) LOGS.shift(); }
 
 function startServe() {
   return new Promise((res, rej) => {
@@ -40,13 +45,16 @@ async function open(o) {
   o = Object.assign({}, cur, o || {});
   if (!PROFILES[o.profile]) throw new Error('profile must be one of ' + Object.keys(PROFILES).join(', '));
   await ensureBase();
-  if (!browser) browser = await chromium.launch();
+  if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
   if (!ctx || o.profile !== cur.profile) {
     if (ctx) await ctx.close();
     ctx = await browser.newContext(Object.assign({ serviceWorkers: 'block' }, PROFILES[o.profile]));
     page = null;
   }
-  if (!page) { page = await ctx.newPage(); page.on('pageerror', e => errs.push(String(e.message).slice(0, 200))); }
+  if (!page) { page = await ctx.newPage(); page.on('pageerror', e => { errs.push(String(e.message).slice(0, 200)); addLog('pageerror', String(e.stack || e.message)); });
+    page.on('console', m => addLog('console.' + m.type(), m.text()));
+    page.on('requestfailed', r => addLog('requestfailed', r.method() + ' ' + r.url() + ' ' + ((r.failure() || {}).errorText || '')));
+    page.on('framenavigated', f => { if (f === page.mainFrame()) addLog('navigate', f.url()); }); }
   errs = [];
   const url = `${base}/${o.slug}/?dev=1` + (o.scn ? '&scn=' + encodeURIComponent(o.scn) : '');
   await page.goto(url, { waitUntil: 'load', timeout: 45000 });
@@ -96,7 +104,7 @@ const TOOLS = [
       const info = await page.evaluate(() => window.GXSCN ? { id: GXSCN.id, error: GXSCN.error || null, checks: (GXSCN.checks || []).length } : null);
       return text({ url, scenario: info, pageErrors: errs.splice(0) }); } },
   { name: 'listScenarios', description: 'Scenario ids of a game (?scn=list).', inputSchema: S({ slug: { type: 'string' } }),
-    run: async a => { const { listScn } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch();
+    run: async a => { const { listScn } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
       const r = await listScn(browser, base, a.slug || cur.slug); return text({ slug: a.slug || cur.slug, scenarios: r.list.map(s => ({ id: s.id, title: s.title || s.name || '' })), errors: r.errs }); } },
   { name: 'tap', description: 'Real tap (touch profiles) or click on a CSS selector (first match) or {x,y}; returns after idle.',
     inputSchema: S({ selector: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' } }),
@@ -109,9 +117,30 @@ const TOOLS = [
     run: async a => { await ensurePage(); await page.keyboard.press(a.name); return settled({ key: a.name }, 'key'); } },
   { name: 'type', description: 'Type text into the focused element; returns after idle.', inputSchema: S({ text: { type: 'string' } }, ['text']),
     run: async a => { await ensurePage(); await page.keyboard.type(a.text); return settled({ typed: a.text.length }, 'type'); } },
+  { name: 'getLogs', description: 'Realtime page log: console output, uncaught errors, failed requests, navigations and this server\'s own actions, each with a seq. Pass since=<last seq> to read only new entries; waitMs blocks (max 30000) until something newer than since arrives. kind = prefix filter (console, pageerror, action...). Also returns the game\'s own log tail (GXDEV_GAME().summary.lastLog) and the last seq.',
+    inputSchema: S({ since: { type: 'number' }, kind: { type: 'string' }, limit: { type: 'number' }, waitMs: { type: 'number' } }),
+    run: async a => { await ensurePage(); const since = a.since || 0, t0 = Date.now(), lim = Math.min(a.waitMs || 0, 30000);
+      const pick = () => LOGS.filter(l => l.seq > since && (!a.kind || l.kind.indexOf(a.kind) === 0));
+      while (!pick().length && Date.now() - t0 < lim) await sleep(100);
+      const es = pick().slice(-(a.limit || 200));
+      const game = await page.evaluate(() => { try { return window.GXDEV_GAME ? (window.GXDEV_GAME().summary || {}).lastLog || null : null; } catch (e) { return null; } }).catch(() => null);
+      return text({ lastSeq: logSeq, entries: es, gameLog: game }); } },
+  { name: 'evalJS', description: 'DEV ONLY, arbitrary code in the page: evaluate a JavaScript expression (awaits promises) and return the JSON result (cut at 20 kB). Use it to read internals (e.g. WHP.game().pl[0]) or call engine functions. No sandbox: 127.0.0.1 only. Returns after idle.',
+    inputSchema: S({ expr: { type: 'string' } }, ['expr']),
+    run: async a => { await ensurePage(); addLog('action', 'evalJS ' + a.expr);
+      const r = await page.evaluate(async e => { try { const v = await (0, eval)(e); return { ok: true, v: v === undefined ? null : JSON.parse(JSON.stringify(v, (k, x) => typeof x === 'function' ? '[fn]' : x)) }; } catch (err) { return { ok: false, err: String(err && err.stack || err) }; } }, a.expr);
+      if (!r.ok) throw new Error(r.err.slice(0, 800));
+      const out = JSON.stringify(r.v);
+      return settled({ result: out && out.length > 20000 ? out.slice(0, 20000) + '…(cut)' : r.v }, 'eval'); } },
+  { name: 'act', description: 'Direct game control through the game\'s own hook window.GXDEV_ACT(name, args) (no taps). act with no name lists the actions the game offers (GXDEV_ACT("list")). Games without the hook return an error. Returns after idle.',
+    inputSchema: S({ name: { type: 'string' }, args: { type: 'object' } }),
+    run: async a => { await ensurePage(); const n = a.name || 'list'; addLog('action', 'act ' + n + ' ' + JSON.stringify(a.args || {}));
+      const r = await page.evaluate(async x => { if (!window.GXDEV_ACT) return { ok: false, err: 'this game defines no window.GXDEV_ACT (see wildhaven/src/dev.js)' };
+        try { const v = await window.GXDEV_ACT(x.n, x.args || {}); return { ok: true, v: v === undefined ? null : JSON.parse(JSON.stringify(v)) }; } catch (e) { return { ok: false, err: String(e && e.message || e) }; } }, { n, args: a.args });
+      if (!r.ok) throw new Error(r.err); return settled({ act: n, result: r.v }, 'act'); } },
   { name: 'runChecks', description: 'Run one ?scn= scenario with the same checks CI uses (scn-run.js checkScenario) at 390x763, 375x553 or 1366x768.',
     inputSchema: S({ id: { type: 'string' }, slug: { type: 'string' }, size: { type: 'string', enum: ['390x763', '375x553', '1366x768'] } }, ['id']),
-    run: async a => { const { runOne, SIZES } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch();
+    run: async a => { const { runOne, SIZES } = require('./scn-run.js'); await ensureBase(); if (!browser) browser = await chromium.launch(process.env.GX_CHROMIUM ? { executablePath: process.env.GX_CHROMIUM } : {});
       const sz = SIZES.find(s => s.id === (a.size || '390x763')); const r = await runOne(browser, base, a.slug || cur.slug, { id: a.id }, sz);
       return text({ id: r.id, slug: a.slug || cur.slug, size: r.size, ok: r.ok, fails: r.fails, sec: r.sec }); } },
   { name: 'pendingReports', description: 'Bug-tool batches the owner sent (games-src/.reports/*/report.md), newest first. dir = return that report in full.',
@@ -145,8 +174,10 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
   if (!line.trim()) return;
   let m; try { m = JSON.parse(line); } catch (e) { return send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'parse error' } }); }
   if (m.id === undefined || m.id === null) return;   // notifications (initialized, cancelled)
-  chain = chain.then(() => handle(m)).then(result => send({ jsonrpc: '2.0', id: m.id, result }),
-    e => send({ jsonrpc: '2.0', id: m.id, error: { code: e.code || -32603, message: String(e.message).slice(0, 400) } }));
+  const ok = result => send({ jsonrpc: '2.0', id: m.id, result }), bad = e => send({ jsonrpc: '2.0', id: m.id, error: { code: e.code || -32603, message: String(e.message).slice(0, 400) } });
+  // getLogs is read-only and may block (waitMs): it runs beside the action queue so an action can unblock it
+  if (m.method === 'tools/call' && m.params && m.params.name === 'getLogs') handle(m).then(ok, bad);
+  else chain = chain.then(() => handle(m)).then(ok, bad);
 }).on('close', shutdown);
 
 async function shutdown() { try { if (browser) await browser.close(); } catch (e) { } if (serveProc) serveProc.kill(); process.exit(0); }
