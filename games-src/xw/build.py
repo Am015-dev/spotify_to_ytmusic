@@ -12,6 +12,7 @@ for f in ['gx-scenario.js','scn.js','gx-skin.js','perfhud.js','gameaudio.js','au
     if f=='camp.js':b=b.replace('<script src="camp.js"></script>','<script>\nwindow.CAMPAIGN = '+json.dumps(json.load(open('campaign.json',encoding='utf-8')),separators=(',',':'),ensure_ascii=False).replace('</','<\\/')+';\n</script>\n<script src="camp.js"></script>')
     src=(lambda t:'!'+t[t.index('),')+2:])(open(THREE_PATH).read()) if f=='three.min.js' else open(SRC.get(f,f)).read()
     b=b.replace(tag,'<script>\n'+src+'\n</script>')
+b=b.replace('</body>','<script>\n'+open('dev.js').read()+'\n</script>\n<script>\n'+open('../shell/gx-devreport.js').read()+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+b
 open('nebula.html','w').write(out)
 js='\n'.join(x for x in re.findall(r'<script>(.*?)</script>',out,re.S) if not x.lstrip().startswith('!function'))
