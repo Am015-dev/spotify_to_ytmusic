@@ -25,7 +25,9 @@ for f in re.findall(r'<script src="([^"]+)"></script>', body):
     src = camp if f == 'campaign-data.js' else rd(SRC[f])
     if f == 'data.js': src = pre + src
     body = body.replace(tag, '<script>\n' + src.replace('</script', '<\\/script') + '\n</script>')
+body = body.replace('</body>', '<script>\n' + rd(os.path.join(S, 'dev.js')) + '\n</script>\n<script>\n' + rd(sh('gx-devreport.js')) + '\n</script>\n</body>', 1)   # dev bug notes: inert unless ?dev=1
 out = h + body
+out = out.replace('__GX_BUILD_MD5__', __import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D, 'stitchwise.html'), 'w', encoding='utf-8').write(out)
 open(os.path.join(D, 'x.js'), 'w', encoding='utf-8').write('\n'.join(re.findall(r'<script>(.*?)</script>', out, re.S)))
 print('stitchwise.html', len(out.encode('utf-8')), 'bytes;', len(have), 'pictures present')
