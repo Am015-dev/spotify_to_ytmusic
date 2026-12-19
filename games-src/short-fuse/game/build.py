@@ -40,7 +40,9 @@ for f in ORDER:
     else:src=rd(SRC.get(f,os.path.join(D,f)))
     src=src.replace('</script','<\\/script')
     body=body.replace(tag,'<script>\n'+src+'\n</script>')
+body=body.replace('</body>','<script>\n'+rd(os.path.join(D,'dev.js'))+'\n</script>\n<script>\n'+rd(os.path.join(SP,'shell','gx-devreport.js'))+'\n</script>\n</body>',1)   # dev bug notes: inert unless ?dev=1
 out=h+body
+out=out.replace('__GX_BUILD_MD5__',__import__('hashlib').md5(out.encode('utf-8')).hexdigest())
 open(os.path.join(D,'shortfuse.html'),'w',encoding='utf-8').write(out)
 js='\n'.join(x for x in re.findall(r'<script>(.*?)</script>',out,re.S))
 open(os.path.join(D,'x.js'),'w',encoding='utf-8').write(js)
