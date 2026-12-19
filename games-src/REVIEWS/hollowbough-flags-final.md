@@ -1,0 +1,6 @@
+# Hollowbough flags final
+1. Contact sheet "offscreen" (phone 402x874, 10 cells): FALSE POSITIVE. The flagged names/costs ("Hoard Cellar", "Bramble Allotment", "Goodman Vole", ...) are cards in horizontal scrollers (.hscroll hand, .pv-board); every one has a scrolling ancestor (24 of 39 off-edge text nodes in hb-hand-chips / hb-board, 12 of 27 in menu). The rest are "x2/x3" count badges of off-edge cards in the same strip (class .bd in .it/.its). No game change needed.
+2. phone-check "off-screen input#netname, button": REAL harness bug, not a game bug. Those sit inside the closed `<details id=onl>` online block; Chromium keeps boxes (and rects) for the body of a closed details but does not render it. Fixed in games-src/scripts/phone-check.js `hidden()`: contents of a closed details (outside its summary) are skipped.
+3. Result on a staged build: 390x763, 375x553, 844x390 and L>P now PASS (was FAIL x5); only P>L and stale still FAIL.
+4. Remaining: "2 dead taps (2 | New here? Learn in 5 minutes)" in P>L and stale only. A manual tap on Learn after rotating to 844x390 works (page changes), so the harness likely re-taps Learn after its panel opened; not diagnosed.
+5. Evidence: contact-sheet flags in scratchpad (hollowbough-phone-flags.txt); phone-check run with GAMES_DIR=<staged>; nothing deployed, no visual approval, Mainhattan Overdrive untouched.
