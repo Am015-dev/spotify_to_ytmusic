@@ -149,6 +149,16 @@ html.ph-p #ob #obcard .obbig .ty{display:none}
 /* phone top chips: stat numbers 15px, icon 13px */
 html.ph-p header.gx-bar #pchips .pchip span em{font-size:15px}
 html.ph-p header.gx-bar #pchips .pchip span em::first-letter{font-size:13px}
+/* phone buy cards: a short effect under the name, 13px+, no tap needed */
+html.ph-p #ob .obc .oart{aspect-ratio:360/110}
+html.ph-p #ob .obc b{min-height:0;-webkit-line-clamp:1}
+html.ph-p #ob .obc .fx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 13px/1.12 Nunito,sans-serif;color:#1a1320;text-align:center;padding:0 1px;overflow-wrap:anywhere}
+/* phone top chips: digits 15px, icon 12px, looser spacing so the digits do not squash */
+html.ph-p header.gx-bar #pchips .pchip span{letter-spacing:-.5px}
+html.ph-p header.gx-bar #pchips .pchip span em::first-letter{font-size:12px}
+html.ph-p header.gx-bar [data-gx="dr-menu"],html.ph-p header.gx-bar #bulbbtn{width:34px;min-width:34px}
+html.ph-p header.gx-bar{gap:3px}
+html.ph-p header.gx-bar .pchip.hasn b{padding-right:13px}
 /* desktop: the centre pill already says round + turn; the top-right chip repeated it */
 html.ob:not(.ph) #hud{display:none}
 /* phone title: two-line title, footnote inside the card */
