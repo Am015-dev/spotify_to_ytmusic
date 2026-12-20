@@ -62,3 +62,25 @@ body:has(.gxc-scene-on) #modal{visibility:hidden}
 #recent p{margin:0 0 6px;font-size:16px;line-height:1.3}
 /* QA W659: story Next button label was white on pale art */
 html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-weight:800}
+/* G3 critic: title screen. Start card hides the board behind it; PC = centred hero card; one style for the secondary rows */
+#modal:has(.mbox.start){background:radial-gradient(120% 90% at 50% 40%,#33464a,#16222a)}
+#modal .mbox.start .gxt-menu small,#modal .mbox.start .gxt-menu span{font-size:13px}
+@media (min-width:1024px){
+ #modal .mbox.start{max-width:960px;width:min(960px,92vw);padding:40px 56px 44px;text-align:center}
+ #modal .mbox.start h2{font-size:64px;line-height:1.05;margin:0 0 12px}
+ #modal .mbox.start .lede{font-size:20px;margin:0 auto 20px;max-width:none;text-align:center}
+ #modal .mbox.start>.mb{justify-content:center}
+ #modal .mbox.start [data-a=start]{min-width:min(100%,520px);min-height:76px;font-size:1.7rem}
+ #modal .mbox.start .quick{max-width:720px;margin:24px auto}
+ #modal .mbox.start .qrow{justify-content:center}.start .ql{text-align:right}
+ #modal .mbox.start .seg{min-width:420px;justify-content:flex-start}
+ #modal .mbox.start .sg{min-width:56px}
+ #modal .mbox.start .morep::details-content{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+ #modal .mbox.start .morep summary{justify-content:center;margin-bottom:12px}
+ #modal .mbox.start .morep>.mb{margin:0;display:block}
+ #modal .mbox.start .morep .btn,#modal .mbox.start .morep .online>summary{width:100%;min-height:72px;justify-content:center;text-align:center;border-radius:12px}
+}
+/* G3 critic: phone pawn tray: names break on spaces only (no 'Carpent / er'); the row and sheet height stay as they were */
+@media (max-width:600px){
+ html.ph.bf #bf .bfpc .bfpn{overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.6px;font-size:13px!important}
+}
