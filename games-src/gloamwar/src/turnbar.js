@@ -141,6 +141,8 @@ TW.guide.target = function () {
 TW.guide.tick = function () {
   var g = TW.guide; clearTimeout(g.to); if (!g.on) return;
   if (!G || G.win || !T2.active()) { g.to = setTimeout(g.tick, 400); return; }
+  if (G.pend && G.pend.h === 'discard') { ['twCoach', 'twPtr'].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; }); g.to = setTimeout(g.tick, 300); return; }   // one instruction at a time: the mat says "discard one glowing card"
+  var cEl = document.getElementById('twCoach'); if (cEl) cEl.hidden = false;
   if (g.t0 == null) g.t0 = G.turn;
   if (g.i > 0 && g.steps[g.i].next && !g.steps[g.i].free && !TW.mine()) { g.to = setTimeout(g.tick, 300); return; }   // look steps wait for your free die (the rival may still be rolling)
   var st = g.steps[g.i];

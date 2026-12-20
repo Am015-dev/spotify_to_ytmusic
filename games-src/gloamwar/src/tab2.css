@@ -519,7 +519,7 @@ body.t2 #t2roll.t2dice.tgt { animation: t2rollglow 1.3s ease-in-out infinite; }
   body.t2 .t2turn { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; padding: 6px 8px !important; height: auto !important; }
   body.t2 .t2turn .ta { display: none !important; }
   body.t2 .t2turn .tt { width: auto !important; height: 36px !important; display: flex !important; align-items: center; justify-content: flex-start; gap: 4px; padding: 0 4px; }
-  body.t2 .t2turn .tt .tl { font: 700 14px/1 'Alegreya Sans', sans-serif; color: #3a2410; white-space: nowrap; }
+  body.t2 .t2turn .tt .tl { font: 700 16px/1 'Alegreya Sans', sans-serif; color: #3a2410; white-space: nowrap; }
   body.t2 .t2turn .tt.past { opacity: 1; } body.t2 .t2turn .tt.past i { opacity: .4; } body.t2 .t2turn .tt.past .tl { color: #5a4028; }   /* done steps: faded icon, label stays readable (AA) */
   body.t2 .t2turn .tt.now .tl { color: #1a0d05; text-decoration: underline 2px #c9952e; text-underline-offset: 3px; }
   body.t2 #board #t2rim { padding: 16px 16px 6px !important; }
