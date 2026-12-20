@@ -9,7 +9,7 @@ function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(la
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
   // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each
-  if(!last&&!(G&&G.tut)&&(['weather','finds','night'].includes(b.kind)||b.kind==='act'&&!(b.data&&b.data.dice))&&!beatLines(i).some(l=>l.c==='bad'))return true;
+  if(!last&&!(G&&G.tut)&&(['weather','finds','night','adventure','mystery'].includes(b.kind)||b.kind==='act'&&!(b.data&&b.data.dice))&&!beatLines(i).some(l=>l.c==='bad'))return true;
   // automatic scenes teach nothing new by tapping: skipped always, and the new-day banner from day 2 (the tutorial keeps them)
   if(!(G&&G.tut)&&(['morning','prod','go'].includes(b.kind)||b.kind==='dawn'&&b.round>=2))return true;
   return false}

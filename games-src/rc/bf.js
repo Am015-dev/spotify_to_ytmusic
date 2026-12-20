@@ -17,10 +17,13 @@ const pcol=pid=>{const m=/^c(\d+)_/.exec(pid||'');return m?PCOL[(+m[1])%6]:pid==
 // (owner 8 Nov: no brackets, at most 12 words a line)
 const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const w12=s=>{const w=String(s).split(' ');return w.length<=12?s:w.slice(0,12).join(' ')+'…'};
+function bareSub(t){let m;t=t.toLowerCase();if(/^lose an item$/.test(t))return 'Give up one item.';if(m=/^everyone (\d+) wounds?$/.exec(t))return 'Every castaway takes '+m[1]+' wound'+(m[1]>1?'s':'')+'.';
+  if(m=/^(.+?) ([+-])(\d+)$/.exec(t))return m[2]==='-'?'Your '+m[1]+' loses '+m[3]+'.':'Your '+m[1]+' gains '+m[3]+'.';return ''}
 function optHtml(l){l=String(l==null?'':l).replace(/\s+/g,' ').trim();let main=l,sub='';const m=/^(.*?)\s*\(([^()]*)\)(.*)$/.exec(l);
   if(m){main=(m[1]+m[3]).replace(/\s+:/,':').trim();sub=m[2]}
   const c=/^([^:]{2,40}):\s+(.+)$/.exec(main);if(c&&!sub){main=c[1];sub=c[2]}else if(c&&sub){main=c[1];sub=c[2]+'. '+sub}
   sub=sub.split(/;\s*|,\s+(?=[a-z])|\.\s+/).map(x=>cap1(x.trim())).filter(Boolean).join('. ');if(sub&&!/[.!?]$/.test(sub))sub+='.';
+  if(!sub)sub=bareSub(main);
   return `<b class="ol">${E(w12(main))}</b>${sub?`<small class="os">${E(w12(sub))}</small>`:''}`}
 const FINGER='<u class="rg"></u><span class="fg"></span>';
 // ---------- one-time DOM: tray, overlay, zoom buttons, ghost finger ----------
@@ -105,7 +108,7 @@ BF.paint=function(){if(G&&R.dataset.scen!==G.scen)R.dataset.scen=G.scen;const rs
   lb.innerHTML=(bn[1]?`<small class="bfb ${bn[0]}">${E(bn[1])}</small>`:'')+`<span class="bft">${E(s)}</span>`};
 // ---------- the tray: your pawns and one big button ----------
 function badActs(){const o=new Set();try{const pb=planProblems();for(const a of G.plan.acts){const l=actLabel(a);if(pb.some(m=>m.indexOf(l)===0))o.add(a.id)}}catch(e){}return o}
-function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm=pawnLabel(p);
+function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm0=pawnLabel(p),nm=nm0+(p.id.endsWith('_1')&&!/\d$/.test(nm0)?' 2':'');
   return `<span class="bfpc">`+`<button class="bfpw ${cur&&cur.id===p.id?'on':''} ${a?'set':''} ${a&&bad&&bad.has(a.id)?'bad':''}" style="--pc:${pcol(p.id)}" data-pawn="${p.id}" title="${E(pawnNice(p))}" aria-label="${E(pawnNice(p))}${a?': '+E(actLabel(a))+' (tap to change)':', no job yet'}"">${(()=>{const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;return k?`<img class="bfpic" src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:''})()}<b class="ico">${pawnIcon(p)}</b>${p.id.endsWith('_1')?'<sub>2</sub>':''}${a?`<u>${AI(a.type)}</u>`:''}</button><em class="bfpn">${E(nm)}${a?`<br><i>${E((TNAME[a.type]||a.type).replace('Arrange the camp','Camp').replace('Face a threat','Threat'))}</i>`:''}</em></span>`}
 function unplacedN(){const pl=placedIds();return allPawns().filter(p=>p.c!=null&&!pl.has(p.id)).length}
 window.unplacedN=unplacedN;
@@ -336,7 +339,7 @@ function board(){const cur=planOpen()&&!allAI()?curPawn():null;const rec=recFor(
 // ---------- castaway mats ----------
 function mats(){return `<div class="mcast">${G.chars.filter(c=>!c.npc||!c.dead).map(c=>{const C=CHARS[c.k];if(!C)return '';let life='';for(let i=1;i<=C.die;i++)life+=`<i class="${i<=c.w?'hurt':''} ${C.arrows&&C.arrows.includes(i)?'arw':''} ${i===C.die?'skull':''}"></i>`;
     return `<div class="cmat ${c.dead?'dead':''}" style="--pc:${PCOL[c.i%6]}"><img src="media/camp-${E(c.k)}.webp" alt="" onerror="this.remove()"><div class="cm"><b>${E(c.nm)}${c.i===G.first?' <i class="fp">★</i>':''}</b><span class="life" aria-label="${C.die-c.w} life left">${life}</span><span class="det" aria-label="${c.det} determination">${'<u></u>'.repeat(Math.min(c.det,8))}${c.det?`<small>${c.det}</small>`:'<small>0 resolve</small>'}</span></div></div>`}).join('')}</div>`}
-function matHtml(){if(!G||G.over)return '';try{return `<section class="tmat" aria-label="The table">${planOpen()&&!allAI()?board():''}${threats()}<details class="mmore" ${UI.mmore?'open':''} ontoggle="UI.mmore=this.open"><summary>Camp status: supplies, days, castaways</summary>${supply()}${roundTrack()}${goalLine()}${mats()}</details></section>`}catch(e){console.error(e);return ''}}
+function matHtml(){if(!G||G.over)return '';const wide=innerWidth>=1024;try{return `<section class="tmat" aria-label="The table">${planOpen()&&!allAI()?board():''}${threats()}${wide?`<div class="tlatest"><h3>Latest</h3><ol>${(G.log||[]).slice(0,5).map(l=>`<li class="${l.c}">${E(l.t)}</li>`).join('')}</ol></div>`:''}<details class="mmore" ${(UI.mmore==null?wide:UI.mmore)?'open':''} ontoggle="UI.mmore=this.open"><summary>Camp status: supplies, days, castaways</summary>${supply()}${roundTrack()}${goalLine()}${mats()}</details></section>`}catch(e){console.error(e);return ''}}
 window.matHtml=matHtml;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mspace]');if(b){MAT.open=b.dataset.mspace;try{sfx('click')}catch(x){}refresh();return}
   const j=e.target.closest&&e.target.closest('.tmat [data-place]');if(j){if(j.getAttribute('aria-disabled')==='true'){e.stopPropagation();try{BF.say(j.title||'Not with this pawn')}catch(x){}return}try{const c=curPawn();if(c)UI.sel=c.id}catch(x){}}},true);
