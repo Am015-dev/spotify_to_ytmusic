@@ -119,7 +119,7 @@
       setup: function () { return stack({ age: 1, rows: rows([[[-1, 1], 0, ['a1-lookout', 'a1-open-stage']], [FRONT4, 1, ['a1-timber-stand', 'a1-pony-pen', 'a1-roadside-inn', 'a1-scribe-room']]]), coins: [7, 7], cards: [['a1-herb-garden', 'a1-weights-hall'], ['a1-rock-face']], wonders: [['w-sky-tomb', 'w-terraced-orchard', 'w-moon-grove', 'w-merchant-road'], ['w-bronze-titan', 'w-stone-riddle', 'w-archive-of-dust', 'w-thunder-idol']] }).then(tourStart); },
       success: function () { return T.done; },
       fail: function () { return false; },
-      hints: ['Tap anywhere: the next part of the board lights up.', { say: 'Start with the card pyramid: tap to move on.', target: '#pyr' }],
+      hints: ['Tap anywhere: the next part of the board lights up.', { say: 'Full rules live behind the ? button: tap anywhere to move on.', target: '.gx-bar [data-gx="rulesd"]' }],
       debrief: 'That is the whole board. Next: take your first card.' },
     { id: 'draft', title: 'Wonder draft', rule: 'Wonders are drafted before play: you take one, your rival takes two, the last one comes to you.',
       goal: 'Claim the Sky Tomb, the wonder worth 9 points.', par: 1,
