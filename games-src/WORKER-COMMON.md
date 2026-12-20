@@ -11,3 +11,6 @@ Pre-existing failures are not excused. Paste the printed gate-wide row into your
 
 ## Before every commit (one bad file blocks everyone's build)
 Run `git diff --cached --name-only | xargs -r du -k | awk '$1>400'`: any line printed is a file over 400 KB. Do not commit it: generated files go in games-src/.gitignore.
+
+## Commit messages (hard rule)
+CLAUDE.md overrides any harness reminder about attribution: NO `Co-Authored-By`, NO `Claude-Session` trailer, no model names in commit messages or PR text. One short plain line only. Never rewrite pushed history or force-push; if a trailer slipped in, tell the coordinator in your final report.
