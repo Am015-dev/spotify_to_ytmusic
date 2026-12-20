@@ -182,12 +182,13 @@ var UI = (function () {
       var st = document.documentElement.style, HH = app.clientHeight - 16, tw = document.documentElement.classList.contains('tutcol') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tutw')) || 0 : 0, W = Math.min(app.clientWidth, innerWidth - tw) - 40, ah = $('#sact').offsetHeight || 56;
       var MH = HH - 44 - $('#rival').offsetHeight - $('#me').offsetHeight - 40;   // the height between the two seats
       var cl = Math.floor(Math.max(56, Math.min(Math.max(112, innerHeight * .1), (MH - ah - 14) / 5, (W - 98) / 12.5))), PW = W - (5 * cl + 10) - 24;
-      var chh = Math.floor(Math.min((MH - 24) / 3, Math.max(260, innerHeight * .23))), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77)); chh = Math.min(chh, Math.round(cww * 1.35));
+      var chh = Math.floor(Math.min((MH - 24) / 3, Math.max(300, innerHeight * .28))), cww = Math.floor(Math.min((PW - 5 * 8) / 6, chh * .77, 230)); chh = Math.min(chh, Math.round(cww * 1.35));
       st.setProperty('--cell', cl + 'px'); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); st.setProperty('--rg', '12px');
       var bw = $('#boardwrap').getBoundingClientRect(), sa = $('#sact').getBoundingClientRect(), ov = bw.bottom + 8 - sa.top;   // the patron box or a wrapped seat row can make the middle shorter than estimated
       if (ov > 0 && cl > 40) st.setProperty('--cell', Math.max(40, cl - Math.ceil(ov / 5)) + 'px');
       var py = $('#pyr'); // the pyramid must sit inside its own area (the rival's gem row wraps in during a steal and takes height)
       for (var k = 0; k < 10; k++) { var pr = py.getBoundingClientRect(), kids = [].slice.call(py.children), lo = Math.min.apply(0, kids.map(function (c) { return c.getBoundingClientRect().top; })), hi = Math.max.apply(0, kids.map(function (c) { return c.getBoundingClientRect().bottom; })); if (hi <= Math.min(pr.bottom, $('#me').getBoundingClientRect().top - 4) + 1 && lo >= Math.max(pr.top, $('#rival').getBoundingClientRect().bottom) - 1) break; chh = Math.floor(chh * .94); cww = Math.floor(cww * .94); st.setProperty('--ch', chh + 'px'); st.setProperty('--cw', cww + 'px'); }
+      var kd = [].slice.call(py.children), fr = $('#me').getBoundingClientRect().top - $('#rival').getBoundingClientRect().bottom - 20 - kd.length * chh; if (kd.length > 1) st.setProperty('--rg', Math.max(12, Math.min(48, Math.floor(fr / (kd.length - 1)))) + 'px');   // spread the rows over the height between the two seats
       var b0 = $('#bar'), o0 = $('#obj'); if (b0 && o0) { o0.style.top = Math.round(b0.getBoundingClientRect().top + 3) + 'px'; o0.style.left = '64px'; o0.style.transform = 'none'; } return;
     }
     // phone: the board takes what the bar, the status strip, the gem tray and the dock leave; the market lives in a window
