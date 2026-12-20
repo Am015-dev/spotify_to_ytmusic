@@ -394,7 +394,7 @@ function camToPlan() {   /* R24: called the moment the planning panel is drawn, 
   cvFit(); var pf = planFrame(); if (!pf) return; var cam = UI.cam; cam.x = pf.x; cam.y = pf.y; cam.s = pf.s; camClamp(cam, UI.W, UI.H);
   UI.camCut = performance.now(); UI.camPlan = true; UI.camVK = UI.W + 'x' + UI.H;
 }
-function H0dash() { return UI.H < 420 ? dashH(UI.W, UI.H) : 0; }
+function H0dash() { return dashH(UI.W, UI.H); }   /* the strip under the board (dashboard + standings): the track is framed above it */
 function cvFit() { if (G && $('#cvw')) { var r = $('#cvw').getBoundingClientRect(); if (Math.abs(r.width - (UI.W || 0)) > .5 || Math.abs(r.height - (UI.H || 0)) > .5 || dpr !== Math.min(2, window.devicePixelRatio || 1)) sizeCanvas(); } }
 window.addEventListener('resize', cvFit); window.addEventListener('orientationchange', function () { setTimeout(cvFit, 120); });
 if (window.ResizeObserver) { var cvRO = new ResizeObserver(cvFit); document.addEventListener('DOMContentLoaded', function () { var w = $('#cvw'); if (w) cvRO.observe(w); }); if (document.readyState !== 'loading') { var w0 = $('#cvw'); if (w0) cvRO.observe(w0); } }
@@ -457,7 +457,7 @@ function frame(now) {
   cam.x += (tgt.x - cam.x) * k; cam.y += (tgt.y - cam.y) * k;
   var sT = pf ? pf.s : (UI.camBase || cam.s); cam.s += (sT - cam.s) * k; UI.planCorner = pf ? pf.corner : -1; camClamp(cam, W, H);   /* zoomed out past the board (planning frame): centred, grass around */
   cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = '#245c37'; cx.fillRect(0, 0, W, H);
-  var shk = camShake(now), dOff = H < 420 ? dashH(W, H) / 2 : 0;   /* 0 when the dashboard lives in the dock (dashOff) */ cx.save(); cx.translate(W / 2 + shk, H / 2 - dOff + shk * 0.5);   /* short boards: your car sits in the middle of the part above the dashboard */ cx.scale(cam.s, cam.s); cx.translate(-cam.x, -cam.y);
+  var shk = camShake(now), dOff = dashH(W, H) / 2;   /* 0 when the dashboard lives in the dock (dashOff) */ cx.save(); cx.beginPath(); cx.rect(0, 0, W, H - dashH(W, H)); cx.clip(); cx.translate(W / 2 + shk, H / 2 - dOff + shk * 0.5);   /* short boards: your car sits in the middle of the part above the dashboard */ cx.scale(cam.s, cam.s); cx.translate(-cam.x, -cam.y);
   if (!artDraw(cx, 'track-' + G.track, 0, 0, 2000, 1200, 'cover')) cx.drawImage(trackLayer(G.track), 0, 0, 2000, 1200);
   cx.drawImage(sceneryLayer(G.track), 0, 0, 2000, 1200);
   cx.drawImage(spaceLayer(G.track), 0, 0, 2000, 1200);
@@ -485,6 +485,7 @@ function frame(now) {
   });
   var popT = cx.getTransform();   /* pops are drawn after the minimap, in screen space, kept inside the board (W496: no clipped pop) */
   cx.restore();
+  if (dashH(W, H)) { cx.fillStyle = '#0c111b'; cx.fillRect(0, H - dashH(W, H), W, dashH(W, H)); }
   /* minimap */
   var tvw = tableView();   var mw = Math.min(110, W * 0.3), mh = mw * 0.6, mx = W - mw - 6, my = 6, sc = mw / 2000;  RACE.hit = RACE.hit || {}; RACE.hit.mini = tvw ? null : [mx - 3, my - 3, mw + 6, mh + 6];
   if (!tvw) { cx.fillStyle = 'rgba(8,12,20,.93)'; rr(mx - 3, my - 3, mw + 6, mh + 6, 8); cx.fill();   /* opaque: scenery no longer shows through the minimap */ }

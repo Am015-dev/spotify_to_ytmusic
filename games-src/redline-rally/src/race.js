@@ -57,7 +57,23 @@ function raceHud(now, W, H) {
   /* leaderboard, top-left */
   var rk = rankList(G), fs = W < 500 ? 13 : 15, showLb = W >= 900 || (hintsOn() && W >= 500), mat = W >= 900;   /* wide: every driver's mat (gear, engine heat) is on the table */   /* phones: standings live in the Place chip (tap it), nothing over the track */
   RACE.hit = RACE.hit || {}; RACE.hit.lb = null; RACE.hit.dash = null;
-  if (showLb) { rh = fs + 7, bw = W < 500 ? 104 : mat ? 250 : 150, n = rk.length; if (mat) rh = fs + 13;
+  var sh = dashH(W, H), R0 = dashR(W, H), fm = W >= 900 ? 16 : 0;   /* sh: the strip under the board that holds the dashboard and (wide) the standings: nothing sits on the track */
+  if (showLb && sh) {
+    var lx0 = 8 + R0 * 3.6 + 58 + 2 * Math.max(R0 * 1.5, 48) + 12, nn = rk.length, cwid = Math.min(250, (W - lx0 - 8) / nn), mat2 = cwid >= 236, ly0 = H - sh, lh = sh - 6;
+    RACE.hit.lb = [lx0, ly0, cwid * nn, lh]; cx.fillStyle = 'rgba(8,12,20,.8)'; rr(lx0, ly0, cwid * nn, lh, 12); cx.fill();
+    cx.font = '800 16px sans-serif'; cx.textBaseline = 'middle';
+    rk.forEach(function (ci, k) {
+      var o = G.cars[ci], x = lx0 + k * cwid, hasMat = mat2 && !o.fin && !o.legend, y1 = ly0 + (hasMat ? lh * 0.3 : lh / 2);
+      cx.fillStyle = COLS[o.col].hex; cx.fillRect(x + 6, y1 - 11, 5, 22);
+      cx.textAlign = 'left'; cx.fillStyle = o.human ? '#ffd24a' : '#fff'; cx.fillText((k + 1) + ' ' + (o.human && !G.hot ? 'You' : o.name.split(' ')[0]), x + 16, y1);
+      cx.textAlign = 'right'; cx.fillStyle = '#c9d2e3'; cx.fillText(o.fin ? 'FIN' : 'L' + Math.min(G.laps, Math.floor(o.pos / T(G).N) + 1), x + cwid - 8, y1);
+      if (hasMat) {
+        var y2 = ly0 + lh * 0.72; cx.fillStyle = '#e8e4d8'; rr(x + 14, y2 - 13, 38, 26, 5); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 16px sans-serif'; cx.fillText('G' + o.gear, x + 33, y2 + 1); cx.font = '800 16px sans-serif';
+        for (var hk = 0; hk < Math.max(o.eng, 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(x + 66 + hk * 12, y2, 4.6, 0, 7); cx.fill(); }
+      }
+    });
+  }
+  if (showLb && !sh) { rh = fs + 7, bw = W < 500 ? 104 : mat ? 250 : 150, n = rk.length; if (mat) rh = fs + 13;
   var lx = W - bw - 6, ly = H - (rh * n + 10) - 6; if (H < 260) ly = 6; RACE.hit.lb = [lx, ly, bw, rh * n + 10]; cx.fillStyle = 'rgba(8,12,20,.78)'; rr(lx, ly, bw, rh * n + 10, 8); cx.fill();
   cx.font = '800 ' + fs + 'px sans-serif'; cx.textBaseline = 'middle';
   rk.forEach(function (ci, k) {
@@ -81,7 +97,7 @@ function raceHud(now, W, H) {
     cx.strokeStyle = f > 0.7 ? '#ff4d3a' : f > 0.45 ? '#ffb347' : '#3ddc84'; cx.beginPath(); cx.arc(ox, oy, R * 0.86, a0, a0 + (a1 - a0) * f); cx.stroke();
     var na = a0 + (a1 - a0) * f; cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(ox + Math.cos(na) * R * 0.7, oy + Math.sin(na) * R * 0.7); cx.stroke();
     cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '900 ' + Math.round(R * 0.5) + 'px sans-serif'; cx.fillText(String(Math.round(RACE.spd)), ox, oy + R * 0.42);
-    cx.font = '700 ' + Math.max(10, Math.round(R * 0.28)) + 'px sans-serif'; cx.fillStyle = '#9aa6bb'; cx.fillText('SPEED', ox, oy - R * 0.28);
+    cx.font = '700 ' + Math.max(fm || 10, Math.round(R * 0.28)) + 'px sans-serif'; cx.fillStyle = '#9aa6bb'; cx.fillText('SPEED', ox, oy - R * 0.28);
     /* gear lever: H-gate 1-2 / 3-4, the knob sits in the current gear */
     var gx = bx + R * 2 + 18, gw = R * 1.1, gy = by + 8 + R * 0.26, gh = R * 2 - 4 - R * 0.52, gear = (G.phase === 'plan' && c.i === UI.seat && !c.plan && !UI.busy) ? UI.gear : c.gear;   /* lever follows the gear you pick */
     RACE.gk = RACE.gk == null || UI.fast || window.ANIM === false ? gear : RACE.gk + (gear - RACE.gk) * 0.25; if (Math.abs(RACE.gk - gear) < 0.02) RACE.gk = gear;
@@ -94,7 +110,7 @@ function raceHud(now, W, H) {
     var cap = ENGINE0 + (c.xh || 0), used = cap - c.eng, hx = gx + gw + 18, hw = R * 0.5, hy = by + 8, hh = R * 2 - 4, hf = Math.max(0, Math.min(1, used / cap));
     cx.fillStyle = '#2a3140'; rr(hx, hy, hw, hh, 5); cx.fill();
     cx.fillStyle = c.eng <= 1 ? '#ff3b30' : c.eng <= 3 ? '#ff9a2e' : '#ffcf4a'; rr(hx, hy + hh * (1 - hf), hw, hh * hf, 5); cx.fill();
-    cx.fillStyle = '#fff'; cx.font = '900 ' + Math.max(11, Math.round(R * 0.3)) + 'px sans-serif'; cx.fillText(String(c.eng), hx + hw / 2, hy + hh / 2);
+    cx.fillStyle = '#fff'; cx.font = '900 ' + Math.max(fm || 11, Math.round(R * 0.3)) + 'px sans-serif'; cx.fillText(String(c.eng), hx + hw / 2, hy + hh / 2);
     /* next corners: road-sign speed limits that are always on screen (the close camera hides the track's own signs) */
     var nks = [], np0 = c.pos, tkN = T(G).N;
     for (var dd = 1; dd <= tkN && nks.length < 2; dd++) { var lm = T(G).corners[(np0 + dd) % tkN]; if (lm) nks.push({ d: dd, limit: climit(G, lm) }); }
@@ -106,7 +122,7 @@ function raceHud(now, W, H) {
         cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(scx, scy, sr, 0, Math.PI * 2); cx.fill();
         cx.lineWidth = sr * 0.22; cx.strokeStyle = over ? '#ff3b30' : '#d62020'; cx.beginPath(); cx.arc(scx, scy, sr * 0.88, 0, Math.PI * 2); cx.stroke();
         cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '900 ' + Math.round(sr * 0.95) + 'px sans-serif'; cx.fillText(String(k.limit), scx, scy + 1);
-        cx.font = '700 ' + Math.max(14, Math.round(R * 0.36)) + 'px sans-serif'; cx.fillStyle = over ? '#ff8a7a' : '#c9d2e3';
+        cx.font = '700 ' + Math.max(fm || 14, Math.round(R * 0.36)) + 'px sans-serif'; cx.fillStyle = over ? '#ff8a7a' : '#c9d2e3';
         cx.fillText(over ? '+' + (pv.sp - k.limit - (pv.ul || 0)) + ' heat' : 'in ' + k.d, scx, by + R * 2 + 1);
       });
     }
