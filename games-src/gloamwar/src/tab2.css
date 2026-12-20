@@ -493,3 +493,20 @@ body.t2 .t2tcap { display: none; }
 body.t2 #t2tray .t2wbx .wd { width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(150deg, #8a2a20, #4a0c08); box-shadow: inset 0 0 0 1px #c9a45a; }
 body.t2 #t2tray .t2rvrow.big .t2wbx .wd { width: 15px; height: 15px; }
 @media (max-width: 899px) { body.t2 #t2tray:has(.t2cards) .t2rvrow:not(.big) { display: none; } }   /* phone: cards up = the board keeps its 65% (the rival's dice come back with the next paint) */
+/* G3 dock (wide): the last 3 events fill the dock under the dice tray */
+#t2evs { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: rgba(26, 13, 5, .45); box-shadow: inset 0 0 0 1px #8a6326; color: #f2e3bf; text-align: left; }
+#t2evs b { display: block; font: 700 16px/1.2 'IM Fell English SC', serif; color: #f2d27a; margin-bottom: 8px; }
+#t2evs p { margin: 0 0 8px; font: 400 16px/1.3 'Alegreya Sans', sans-serif; padding-left: 10px; border-left: 3px solid #c9a24a; } #t2evs p.none { opacity: .75; border-left-color: #8a6326; }
+#t2evs p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #twActs .twh:has(+ .twl), body.t2 #twActs .twl { display: none; } }   /* said once: the dock's Last events block */
+/* G3: "which one is mine": the Lantern-bearer is the biggest figure on the map, in a pulsing gold ring */
+#map #company > .ts { transform: scale(2.6); transform-origin: 0 0; }
+#map #company .tokring { opacity: 1 !important; stroke-width: 5; fill: rgba(255, 217, 90, .3); animation: t2hring 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes t2hring { 50% { transform: scale(1.18); } }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { #map #company > .ts { transform: scale(3.9); } }
+@media (prefers-reduced-motion: reduce) { #map #company .tokring { animation: none; } }
+/* G3: top meters inset 16px and 44px tall at wide; the tray glows while it is the player's roll */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #board #t2rim { padding: 6px 16px !important; height: auto !important; box-sizing: border-box; } body.t2 #t2rim .t2tr { min-height: 44px; font-size: 16px; } body.t2 #t2rim .t2tr b, body.t2 #t2rim .t2tr em { font-size: 16px; } body.t2 .t2turn { padding: 4px 8px; } body.t2 .t2turn .tt { width: 38px; height: 40px; } body.t2 .t2turn .tt i svg { width: 22px; height: 22px; } }
+body.t2 #t2roll.t2dice.tgt { animation: t2rollglow 1.3s ease-in-out infinite; }
+@keyframes t2rollglow { 50% { box-shadow: 0 0 0 4px #fff0a8, 0 0 32px 6px rgba(255, 215, 106, .95) !important; } }
+@media (prefers-reduced-motion: reduce) { body.t2 #t2roll.t2dice.tgt { animation: none; } }

@@ -217,14 +217,14 @@ T2.corners = function () {   // the map's 4 corners on screen (the tilt makes th
 };
 T2.fitAll = function () {   // the board fills its place on the table edge to edge (a little tilt); Table view shows the whole map. Pinch or drag to look around
   var b = document.getElementById('board'), svg = document.querySelector('#map svg'); if (!b || !b.clientWidth || !svg) return; try { if (window.TB && TB.setTilt && document.getElementById('tilt')) TB.setTilt(); } catch (e) { }
-  var whole = !T2.small(); MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
+  var whole = !T2.small(), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : 60; /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
-    var f = whole ? Math.min((bb.width - 10) / (c.r - c.l), (bb.height - 40) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
+    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 84) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
     MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; } MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
-    q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + bb.height / 2) - (q.top + q.height / 2); MV.apply();
+    q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + (bb.height - th) / 2) - (q.top + q.height / 2); MV.apply();
   }
-  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += 14; MV.apply(); }   // the printed tracks run along the board's top edge
+  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 30; MV.apply(); }   // the printed tracks run along the board's top edge
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
@@ -580,11 +580,16 @@ T2.guideZoom = function () {
   if (sm) sm.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); T2.showMe = Date.now() + 7000; render(); T2.later(7100); };
   if (fr) fr.onclick = function (e) { e.stopPropagation(); T2.zoomClose(); try { GXH.rules(phaseId() || undefined); } catch (x) { try { helpMenu(); } catch (y) { } } };
 };
+T2.evsHtml = function () {   // wide dock (UI-BAR 6): the last 3 events under the dice tray; phones have no dock, so nothing there
+  if (!window.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches || !G || G.win) return '';
+  var l = G.log.filter(function (e) { return e && e.x; }).slice(-3).reverse();
+  return '<div id="t2evs" aria-label="Last events"><b>Last events</b>' + (l.length ? l.map(function (e) { return '<p>' + T2.esc(String(e.x).replace(/<[^>]*>/g, '')) + '</p>'; }).join('') : '<p class="none">Nothing yet: your turn starts the story.</p>') + '</div>';
+};
 T2.paint = function () {
   if (!T2.build()) return;
   T2.tg = T2.targets(); T2.bestM = T2.best(); T2.bestTarget = T2.mapBest(T2.bestM); if (T2.fateOk() && T2.sel < 0 && !T2.from) T2.bestTarget = 'fate'; else if (!T2.okBest(T2.bestTarget)) T2.bestTarget = T2.anyTarget(); if (T2.sel >= 0 && T2.bestTarget === 'dish') { var at = T2.anyTarget(); if (at && at !== 'dish') T2.bestTarget = at; }   /* a lifted die points at a real use before the dish */ if (T2.split && T2.split.length) T2.bestTarget = 'split'; T2.track(); T2.say = T2.caption();
   document.getElementById('t2rim').innerHTML = T2.rimHtml(); document.getElementById('t2mat').innerHTML = T2.matHtml();
-  document.getElementById('t2tray').innerHTML = T2.trayHtml(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
+  document.getElementById('t2tray').innerHTML = T2.trayHtml() + T2.evsHtml(); var tw = document.getElementById('t2turnw'); if (tw) tw.innerHTML = T2.turnHtml();
   var phI = T2.phase().i; if (phI === 0 && T2.recovTurn !== G.turn) { T2.recovTurn = G.turn; var dd = document.querySelector('#t2tray .t2dice'); if (dd) dd.classList.add('recov'); document.querySelectorAll('#t2tray .t2hand .t2card').forEach(function (c, k, all) { if (k >= all.length - 2) c.classList.add('drawn'); }); T2.sfx('rattle'); }   // recover: the dice fly back to the tray
   T2.board(); T2.battle(); T2.wireDom(); T2.camGuard(); T2.seeTarget(); T2.ghost(); T2.autoClear(); T2.seeBattle(); T2.edges();
   var u = document.getElementById('t2undo'); if (u) u.classList.toggle('off', !(T2.snap && T2.myTurn() && T2.snap.t === G.turn));
