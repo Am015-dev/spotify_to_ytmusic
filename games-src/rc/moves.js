@@ -12,10 +12,14 @@ function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';con
   const pw=pawnWhy(pid,a);if(pw)return pw;return staffWhy(pid,a)}
 // never leave a plan that can't start: after this pawn, the free pawns must still be able to finish every half-staffed job (and lead it)
 function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):null;return c?!!c.human:null},side=hu(p);const placed=placedIds();
-  const free=allPawns().filter(q=>q.id!==pid&&!placed.has(q.id)&&!q.x&&(q.f||(q.c!=null&&!P(q.c).npc&&(side==null||hu(q)===side)))).length;
-  let need=0;const acts=G.plan.acts.filter(b=>b!==a).concat([a]);
-  for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);need+=Math.max(Math.max(0,n.need-ps.length),lead?0:1)}
+  const freeP=allPawns().filter(q=>q.id!==pid&&!placed.has(q.id)&&!q.x&&(q.f||(q.c!=null&&!P(q.c).npc&&(side==null||hu(q)===side)))),free=freeP.length;
+  let need=0;const slots=[];const acts=G.plan.acts.filter(b=>b!==a).concat([a]);
+  for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);if(b===a&&!lead&&ps.length>=n.max)return 'this job needs a character (or Friday) to lead it: keep a place free';const k=Math.max(Math.max(0,n.need-ps.length),lead?0:1);need+=k;const cs=ps.filter(q=>q.c!=null).map(q=>q.c);for(let j=0;j<k;j++)slots.push({t:b.type,cs})}
   if(need>free)return 'not enough free pawns left to finish this job';
+  // and each open place must have its own free pawn that may do that job (a character told 'can only build, rest' can't fill a gather; no mixing characters on a 'no mixing' round)
+  const can=(q,sl)=>q.c==null||((!P(q.c).only||P(q.c).only.includes(sl.t))&&!(G.noMix&&sl.cs.some(c=>c!==q.c))),mt=freeP.map(()=>-1);
+  const aug=(si,seen)=>{for(let j=0;j<freeP.length;j++)if(!seen[j]&&can(freeP[j],slots[si])){seen[j]=1;if(mt[j]<0||aug(mt[j],seen)){mt[j]=si;return true}}return false};
+  for(let si=0;si<slots.length;si++)if(!aug(si,[]))return 'not enough free pawns left that can finish this job';
   // a personal invention can only be led by its owner: an unled one needs the owner's free pawn kept for it
   for(const b of acts){const k=b.type==='build'&&b.tgt&&b.tgt.k,inv=k&&INVENTIONS[k];if(!inv||inv.kind!=='personal')continue;
     const pws=b===a?b.pw.concat([pid]):b.pw;if(pws.map(pawnInfo).some(q=>q&&(q.c!=null||q.f)))continue;
@@ -42,7 +46,7 @@ function skillWhy(ci,k){const c=P(ci);if(!c||c.dead)return 'not here';const s=CH
   if(!PLANSKILLS.includes(k))return s.reroll?'offered when you roll the dice':k==='rage'?'offered when you fight':k==='moonshine'?'offered in the weather phase':'not now';
   if(G.phase!=='plan'||G.q||G.over)return 'use it while planning';
   switch(k){case 'thrifty':return thriftyTarget()?null:'plan a build that costs wood first';case 'idea':return G.inv.deck.length?null:'no inventions left in the deck';case 'hands':return G.plan.hands?'already active':null;
-  case 'remedy':return food()<1?'needs 1 food':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
+  case 'remedy':return food()-(planOpen()?committed().food:0)<1?'needs 1 spare food (the plan uses the rest)':living().some(x=>x.w>0)?null:'nobody is wounded';case 'keeneye':return G.discs.length?null:'no tokens left';case 'recon':return G.tileDeck.length>1?null:'no tiles left';
   case 'track':return G.hunt.length?null:'no beasts in the hunting deck';case 'drive':return G.beast.length?null:'the beast deck is empty';case 'fortify':return null}return null}
 function thriftyTarget(){let best=null,bw=0;for(const a of G.plan.acts){if(a.type!=='build')continue;const w=actCost(a).wood;if(w>bw){bw=w;best=a}}return best}
 function useSkill(ci,k){const why=skillWhy(ci,k);if(why)return why;const c=P(ci);const s=CHARS[c.k].skills.find(x=>x.k===k);c.det-=s.c;c.used[k]=1;lg(`${c.nm} uses ${s.n}.`,'step');fx('skill',ci);
