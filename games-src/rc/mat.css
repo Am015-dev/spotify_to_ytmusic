@@ -77,3 +77,8 @@
 .cmat .det small{margin-left:4px;color:#4d3c22}
 @media (min-width:1024px){.tmat,.tmat small,.jc .jg,.mtrack .rt b,.mk,.jc .jx,.mtrack .rt,.msp b,.mnone,.mlater,.tok small,.mgoal small,.cmat .det small,.msp .spw small{font-size:16px}.jc .jt{font-size:17px}.mtrack .rt{height:34px}}
 @media (prefers-reduced-motion:reduce){.msp,.jc{transition:none}}
+/* G3 critic: dock shows turn, one line, main action, plan, last 3 events; secondary sections sit in one closed accordion */
+.mmore{border-radius:10px;background:rgba(255,246,222,.6);border:1px solid #b99f67}
+.mmore>summary{min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:16px;color:#2a2014;cursor:pointer}
+.mmore[open]>summary{border-bottom:1px solid #b99f67}.mmore[open]{padding-bottom:8px}.mmore>:not(summary){margin:8px 8px 0}
+.mmore:not([open])>:not(summary){display:none}.tmat>*{flex-shrink:0}

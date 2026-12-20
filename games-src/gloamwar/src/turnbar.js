@@ -62,6 +62,8 @@ TW.go = function (k) {
   try { T2.play(o.m, o.atk ? { from: o.m.from, to: o.atk.to } : o.mv ? { from: o.mv.from, to: o.mv.to } : null); } finally { SIMPLE.choose = c0; }
 };
 TW.wide = function () { return innerWidth >= 900 && innerWidth >= innerHeight; };
+TW.facesHtml = function () { var me = TW.me(), fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });
+  return '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; };
 TW.paint = function () {
   var app = document.getElementById('app'); if (!app) return;
   var el = T2.el('twActs', 'div', app); el.setAttribute('data-tbl-chrome', '1');
@@ -78,8 +80,7 @@ TW.paint = function () {
   } else if (!SIMPLE.pending && G.phase === 'act' && !human(sideToAct(G))) h += '<p class="twh">' + T2.rival() + ' is moving</p>';
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
-  if (h && TW.wide()) { var fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });   // G3: what each of your die faces does fills the column's free bottom
-    h += '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; }
+  if (h && TW.wide() && !T2.wide3()) h += TW.facesHtml();   // G3: what each of your die faces does fills the column's free bottom (wide PC: the left column, T2.side)
   el.innerHTML = h; el.hidden = !h;
   if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = ''; }
   else {   // PC: the free part of the side column, under the tray's own contents (rival dice, hand, your dice)
