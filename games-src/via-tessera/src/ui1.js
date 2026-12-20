@@ -254,7 +254,7 @@ function zoomBy(f, cx, cy) {
 function coverW() { var bb = boardBox(); return Math.min(VTART.W, VTART.H * bb.w / Math.max(1, bb.h)); }
 // first view: the map fills the screen; on a phone, centred on the capital (drag to look around)
 // widest view: the whole map sits inside the free area (between the top bar and the dock), the table shows around it
-function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
+function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return (bb.w >= 1200 ? 0.93 : 1) * Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
 function fitMap() {
   var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
   if (bb.w < 600 && bb.h > bb.w) w = Math.min(w, VTART.W * bb.w / (bb.w - 12));   // phone upright: the whole map width is in view on first look (zoom and drag go in from there)
@@ -344,7 +344,7 @@ function renderHand() {
   var pi = UI.mode === 'hot' ? Math.max(0, VT.sideToAct(G)) : 0, p = G.pl[pi], t = targets(), h = '';
   var hintI = UI.hint && UI.hint.t === 'play' ? UI.hint.i : -1;
   var n = p.hand.length; p.hand.forEach(function (id, i) { var o = i - (n - 1) / 2; h += cardHTML(id, (t.cards[i] ? 'glow ' : '') + (UI.sel === i ? 'sel ' : '') + (hintI === i ? 'hint' : ''), 'data-i="' + i + '" style="--rot:' + (o * 2.2).toFixed(1) + 'deg;--dy:' + (o * o * 0.9).toFixed(1) + 'px"'); });
-  if (p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards"><b>' + p.disc.length + '</b>played</button>';
+  if (p.disc.length) h += '<button type="button" class="pile" id="pileb" aria-label="Played cards">Discard<b>' + p.disc.length + '</b></button>';
   $('#hand').innerHTML = h; fanHand();
 }
 // every card stays on screen: overlap them more when the hand is wider than the dock
