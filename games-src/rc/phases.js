@@ -73,7 +73,7 @@ function actCost(a){const c={food:0,wood:0,fur:0};
   if(G.plan.thrifty===a.id&&c.wood)c.wood--;
   return c}
 const SRP_COST={2:{wood:2,fur:1},3:{wood:3,fur:2},4:{wood:4,fur:3}};
-function firstWoodBuild(a){for(const b of G.plan.acts){if(b.type!=='build')continue;const t=b.tgt.k;const w=['shelter','roof','pal'].includes(t)?b.pay!=='fur':t==='weapon'||!!((invReq(t)||{}).r||{}).wood;if(w)return b.id===a.id}return false}
+function firstWoodBuild(a){for(const b of G.plan.acts){if(b.type!=='build')continue;const t=b.tgt.k;const w=['shelter','roof','pal'].includes(t)?b.pay!=='fur':t==='weapon'||!!((invReq(t)||{}).r||{}).wood;if(w)return b.id===a.id}return a.id<0}  // a job not yet in the plan would be the first wood build
 function committed(ex){const c={food:0,wood:0,fur:0};for(const a of G.plan.acts){if(a.id===ex)continue;const k=actCost(a);for(const r in k)c[r]+=k[r]}return c}
 function afford(a){const k=actCost(a),m=committed(a.id);return (G.res.wood-m.wood>=k.wood)&&(G.res.fur-m.fur>=k.fur)&&(G.res.food+G.res.pfood-m.food>=k.food)}
 // why an action target can't be planned now (null = fine)
