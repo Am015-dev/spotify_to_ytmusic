@@ -98,7 +98,13 @@
     var vw = innerWidth, vh = innerHeight, bw = Math.min(340, vw - 24);
     b.style.width = bw + 'px';
     var bh = b.offsetHeight, x = Math.max(12, Math.min(vw - bw - 12, r.left + r.width / 2 - bw / 2)), y, up;
-    if (r.bottom + 16 + bh <= vh - 8) { y = r.bottom + 14; up = '1'; }          // below, arrow up
+    if (T.i <= 1) {   // critic fix: pyramid steps never sit on the city strip or the bottom cards: in the empty top of the frame, else above it, arrow down
+      var cs = document.querySelectorAll('#pyr .card'), ct = 1e9, k, pr = document.getElementById('pyr').getBoundingClientRect(); for (k = 0; k < cs.length; k++) ct = Math.min(ct, cs[k].getBoundingClientRect().top);
+      if (ct - pr.top >= bh + 24) { y = pr.top + 12; up = 'in'; }
+      else if (pr.top - bh - 14 >= 8) { y = pr.top - bh - 14; up = '0'; if (T.i === 0) r = pr; }
+      else { y = Math.max(8, pr.top + 12); up = 'in'; }
+    }
+    else if (r.bottom + 16 + bh <= vh - 8) { y = r.bottom + 14; up = '1'; }          // below, arrow up
     else if (r.top - 16 - bh >= 8) { y = r.top - bh - 14; up = '0'; }           // above, arrow down
     else { y = Math.max(8, Math.min(vh - bh - 8, r.top + 16)); up = 'in'; }     // a big region (the pyramid): inside its top edge
     b.style.left = x + 'px'; b.style.top = y + 'px'; b.dataset.up = up;
