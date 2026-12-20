@@ -8,7 +8,7 @@ function cardHtml(cid, extra, cls) {   // a real card face: deck band, art panel
   var c = CARD[cid], g = c.deck[0] === 'G', ink = g ? '#f6e3d3' : '#1f1812';
   var pic = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]], art = pic ? ' style="background-image:url(' + pic + ')"' : '';
   return '<div class="card face' + (g ? ' g' : '') + (c.tab ? ' cstay' : '') + (cls ? ' ' + cls : '') + '" data-cid="' + cid + '"><div class="cband"><span class="ctype">' + TYPE_NAME[c.type] + ' card</span>' + (c.tab ? '<span class="cdeck">stays</span>' : '') + '</div>' +
-    '<div class="ct">' + c.n + '</div><div class="cart"' + art + ' aria-hidden="true"><span class="cglyph">' + ico(TYPE_ICON[c.type], g ? '#f6e3d3' : '#1f1812', 16) + '</span></div><div class="eff">' + c.text + '</div>' +
+    '<div class="ct">' + c.n + '</div><div class="cart' + (pic ? '' : ' noart') + '"' + art + ' aria-hidden="true"><span class="cglyph">' + ico(TYPE_ICON[c.type], g ? '#f6e3d3' : '#1f1812', pic ? 16 : 72) + '</span></div><div class="eff">' + c.text + '</div>' +
     '<div class="cb"><span class="ini" title="Initiative: lower goes first">' + c.cb.i + '</span><span><b>' + c.cb.t + '</b> ' + c.cb.text + '</span></div>' + (extra || '') + '</div>';
 }
 function ordinal(n) { return n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'); }

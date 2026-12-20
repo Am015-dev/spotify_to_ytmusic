@@ -121,7 +121,7 @@ function rollDice(G) {
   for (var i = 0; i < nd; i++) G.dice.D.push(fd ? fd.D[i % fd.D.length] : FACES.D[d6(G) - 1]);
   var gz = 0; for (var j = 0; j < ng; j++) { var f = fd ? fd.G[j % fd.G.length] : FACES.G[d6(G) - 1]; if (f === 'Y') { G.hb.g++; gz++; } else G.dice.G.push(f); }
   G.dice.D.forEach(function () { G.used.D.push(false); }); G.dice.G.forEach(function () { G.used.G.push(false); });
-  log(G, null, 'Dice: Empire ' + G.dice.D.join('') + ' · Night Court ' + G.dice.G.join('') + ' · hunt ' + G.hb.g, 'dice');
+  log(G, null, 'Dice: Empire rolls ' + G.dice.D.length + ', Night Court rolls ' + G.dice.G.length, 'dice');   // critic 7: words, not face letters
   ev(G, { k: 'roll', D: G.dice.D.slice(), G: G.dice.G.slice(), gz: gz }); G.act = 'D'; nextActor(G, true);
 }
 function left(G, s) { return G.used[s].filter(function (u) { return !u; }).length; }

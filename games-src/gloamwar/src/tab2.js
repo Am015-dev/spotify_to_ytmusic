@@ -24,6 +24,7 @@ T2.has = function (k) {   // which components are on the table this chapter
   if (k === 'heroes') return !!c.heroes; return true;
 };
 T2.small = function () { return T2.chap() <= 5; };   // chapters 1-5: a smaller table (out-of-play regions folded away)
+T2.closeCam = function () { return T2.small() && !matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches; };   // critic 7: the PC shows the whole map in every chapter (the walk area is always in it); only phones zoom to the chapter corner
 T2.inPlayMove = function (m) {   // chapters 1-5 use only the Envoy and Legion uses (and Levy when the goal is war)
   if (!T2.small() || !m || m.t !== 'die') return true; var c = sCat(m), ok = SIMPLE.cats();
   if (G.scn && G.scn.calm && G.scn.side === T2.me() && (c === 'attack' || c === 'march' || c === 'rally')) return false;
@@ -218,7 +219,7 @@ T2.corners = function () {   // the map's 4 corners on screen (the tilt makes th
 T2.fitAll = function () {
   T2.topExtra = 0;   // the board fills its place on the table edge to edge (a little tilt); Table view shows the whole map. Pinch or drag to look around
   var b = document.getElementById('board'), svg = document.querySelector('#map svg'); if (!b || !b.clientWidth || !svg) return; try { if (window.TB && TB.setTilt && document.getElementById('tilt')) TB.setTilt(); } catch (e) { }
-  var whole = !T2.small(), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : 60; /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
+  var whole = !T2.closeCam(), twa = document.getElementById('twActs'), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : Math.max(60, twa && !twa.hidden ? twa.offsetHeight : 0); /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
     var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 104) - th) / (c.b - c.t)) : Math.min(Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01, 1.5 * k1 / MV.k);   /* N1: small chapters never zoom past ~1.5x the whole map */
@@ -228,7 +229,7 @@ T2.fitAll = function () {
   if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 22; MV.apply(); }
   T2.wholeCam = whole ? { k: MV.k, tx: MV.tx, ty: MV.ty, w: b.clientWidth, h: b.clientHeight } : null;   // G3: the tilted clamp re-centres by the flat formula and pushed the map's foot under the screen edge   // the printed tracks run along the board's top edge
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
-    if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
+    if (T2.closeCam()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
       var co = document.getElementById('company'), cq = co && co.getBoundingClientRect(); if (u && cq && cq.width) { u.l = Math.min(u.l, cq.left); u.r = Math.max(u.r, cq.right); u.t = Math.min(u.t, cq.top); u.b = Math.max(u.b, cq.bottom); }   /* N1: the hero, its ? marker and every lit region stay in frame */
       if (u) { var bz = b.getBoundingClientRect(), fz = Math.max(1, Math.min(1.6, 1.5 * k1 / MV.k, Math.min(bz.width / (u.r - u.l), bz.height / (u.b - u.t)) * .96));   /* never more than ~1.5x the whole-map view */ if (fz > 1.02) { var cx = (u.l + u.r) / 2 - bz.left, cy = (u.t + u.b) / 2 - bz.top; MV.tx = cx - (cx - MV.tx) * fz; MV.ty = cy - (cy - MV.ty) * fz; MV.k *= fz; MV.apply(); MV.tx += bz.width / 2 - cx; MV.ty += bz.height / 2 - cy; MV.apply(); T2.keepIn(); MV.apply(); T2.headroom(); T2.allK = MV.k; try { MV.labels(); } catch (e) { } return; } }
@@ -565,8 +566,8 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
 setInterval(function () { try { var tr = document.getElementById('t2tray'); if (G && !G.win && T2.myTurn() && !(window.DIR && DIR.busy()) && tr && tr.querySelector('.t2rvrow.big')) render(); } catch (e) { } }, 700);   // the turn came back while the tray still shows the rival's dice: repaint (the director's own check looks for an empty tray)
 T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones tipped over) and the Watch box with the dice the Night Court put in it: read-only parts of the table
   var rs = T2.me() === 'D' ? 'G' : 'D', d = G.dice[rs] || [], u = G.used[rs] || [], left = d.filter(function (f, k) { return !u[k]; }).length, w = (G.hb && G.hb.g) || 0, h = '';
-  if (d.length) h += '<span class="t2rv' + (big ? ' big' : '') + '" role="button" tabindex="0" onclick="event.stopPropagation();T2.seatZoom()" aria-label="' + T2.esc(T2.rival()) + ' dice: ' + left + ' of ' + d.length + ' left">' + d.map(function (f, k) { return T2.dieHtml(f, 'r' + (u[k] ? ' used' : ''), '', big ? 24 : 16); }).join('') + '</span>';
-  if (w) h += '<span class="t2wbx" role="button" tabindex="0" onclick="event.stopPropagation();if(window.BOOK)BOOK.open(\'watch\');else T2.seatZoom()" aria-label="Watch box: ' + w + ' dice hunt the relic">' + ico('eye', '#f6ead0', big ? 20 : 16) + new Array(Math.min(w, 8) + 1).join('<i class="wd"></i>') + '</span>';
+  if (d.length) h += '<span class="t2rv' + (big ? ' big' : '') + '" role="button" tabindex="0" onclick="event.stopPropagation();T2.seatZoom()" aria-label="' + T2.esc(T2.rival()) + ' dice: ' + left + ' of ' + d.length + ' left"><b class="t2rvl">' + T2.esc(T2.rival()) + '</b>' + d.map(function (f, k) { return T2.dieHtml(f, 'r' + (u[k] ? ' used' : ''), '', big ? 24 : 16); }).join('') + '</span>';
+  if (w) h += '<span class="t2wbx" role="button" tabindex="0" onclick="event.stopPropagation();if(window.BOOK)BOOK.open(\'watch\');else T2.seatZoom()" aria-label="Watch box: ' + w + ' dice hunt the relic">' + ico('eye', '#f6ead0', big ? 20 : 16) + '<b class="t2rvl">Watch</b>' + new Array(Math.min(w, 8) + 1).join('<i class="wd"></i>') + '</span>';
   return h;
 };
 // ---------------------------------------------------------------- inspect cards for the tracks, the rival's seat, the turn guide (Rules icon)
@@ -615,12 +616,12 @@ T2.paint = function () {
 T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
 T2.camGuard = function () {   // review 11: other layers (story camera, focus on a rival move) may move the map; unless the player moved it, the board snaps back to the table view
   var b = document.getElementById('board'); if (!b) return; if (!b._cg) { b._cg = 1; ['wheel', 'touchmove', 'pointermove'].forEach(function (k) { b.addEventListener(k, function (e) { if (k !== 'pointermove' || e.buttons) T2.userCam = Date.now(); }, { passive: true }); }); }
-  if (T2.userCam && Date.now() - T2.userCam < 20000) return; if (T2.small()) { T2.keepIn(); T2.headroom(); MV.apply(); return; }
+  if (T2.userCam && Date.now() - T2.userCam < 20000) return; if (T2.closeCam()) { T2.keepIn(); T2.headroom(); MV.apply(); return; }
   var c = T2.corners(), bq = b.getBoundingClientRect(); if (!c) return;
   if (c.l < bq.left - 4 || c.r > bq.right + 4 || c.t < bq.top - 4 || c.b > bq.bottom + 4 || Math.abs(MV.k - (T2.allK || MV.k)) > .01) T2.fitAll();
 };
 T2.seeTarget = function () {   // the ONE lit thing is always on the visible board: if it sits outside the view, the camera glides to it (no edge arrows)
-  var bt = T2.bestTarget || ''; if (!T2.myTurn() || !bt || !T2.small()) return;
+  var bt = T2.bestTarget || ''; if (!T2.myTurn() || !bt || !T2.closeCam()) return;
   var el = bt === 'relic' ? document.getElementById('company') : bt.indexOf('r:') === 0 ? document.getElementById('rg-' + bt.slice(2)) : null, b = document.getElementById('board'); if (!el || !b) return;
   var q = el.getBoundingClientRect(), bb = b.getBoundingClientRect(); if (!q.width) return;
   var cx = q.left + q.width / 2, cy = q.top + q.height / 2, m = 30; if (cx > bb.left + m && cx < bb.right - m && cy > bb.top + m + 20 && cy < bb.bottom - m) return;
