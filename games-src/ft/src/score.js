@@ -130,6 +130,11 @@ function scWhy(){try{if(!hintsOn()||(G&&G.move)||!G||G.over||   /* F3: only with
 (function(){const o=lineText;lineText=function(){const t=o.apply(this,arguments);const w=scWhy();return w?'Tap ★ for '+w.txt:t}})();
 (function(){const o=renderGrid;renderGrid=function(){o.apply(this,arguments);const w=scWhy();if(!w)return;const e=document.querySelector('#grid .tile[data-tile="'+w.tile+'"]');
   if(e&&!e.querySelector('.why'))e.insertAdjacentHTML('beforeend','<b class="why" aria-hidden="true">★+'+w.total+'</b>')}})();
+// desktop: of the many tiles you may start from, only the best one by the planner's points keeps the strong ring (class .best); the rest get a quiet ring + hover
+(function(){const o=renderGrid;renderGrid=function(){o.apply(this,arguments);try{if(!document.documentElement.classList.contains('land'))return;const hp=me();
+  if(!G||G.over||G.move||G.tut||G.q||online()||G.phase!=='turn'||G.step!=='move'||!hp||G.cur!==hp.i||UI.pick.length<4)return;scCompute();let bt=null,bv=-1e9;
+  for(const t of UI.pick){const x=SC.starts[t];if(x&&x.best&&x.best.total>bv){bv=x.best.total;bt=t}}
+  const e=bt!=null&&document.querySelector('#grid .tile[data-tile="'+bt+'"]');if(e)e.classList.add('best')}catch(e){}}})();
 // Owner 01:00 (phone): a game, not a spreadsheet. Board + one dock; Bid / Market / Djinns are windows. A window the rules need opens by itself.
 const WIN={open:null,man:null,shut:''};try{WIN.man=localStorage.getItem('soq_win')||null}catch(e){}
 function winNeed(){if(!G||G.over)return null;const hp=me();
