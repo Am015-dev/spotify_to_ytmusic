@@ -52,7 +52,7 @@ var WHT = (function () {
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
     var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
-    var im = stem && art(stem), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(el('span', 'wht-cini', (c.name || '?').slice(0, 1)));
+    var im = stem && art(stem), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(typeIcon(ty));
     e.appendChild(pic);
     var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
@@ -70,6 +70,8 @@ var WHT = (function () {
     if (o.sel) e.classList.add('wht-sel');
     return e;
   }
+  var ICONS = { animal: '<path d="M12 21c-3 0-6-2-6-5 0-2 2-3 3-5 1-1.5 1.5-2 3-2s2 .5 3 2c1 2 3 3 3 5 0 3-3 5-6 5z"/><circle cx="5" cy="9" r="2"/><circle cx="9" cy="4.5" r="2"/><circle cx="15" cy="4.5" r="2"/><circle cx="19" cy="9" r="2"/>', sponsor: '<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/>', project: '<path d="M12 2l8.5 5v10L12 22l-8.5-5V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M7.5 9.5L16.5 14.5" stroke="currentColor" stroke-width="2"/>', other: '<rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2"/>' };
+  function typeIcon(ty) { var w = el('span', 'wht-cico'); w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor">' + (ICONS[ty] || ICONS.other) + '</svg>'; return w; }
   function cardBack(k) { var e = el('div', 'wht-card wht-back'); if (k) e.setAttribute('data-k', k); e.appendChild(el('span', 'wht-backmark')); return e; }
   function coins(money, key, small) {   // ONE big coin stack with its number printed on the top coin
     var w = el('div', 'wht-coins'); w.setAttribute('data-k', key); w.setAttribute('data-money', money); w.setAttribute('aria-label', money + ' coins');
@@ -476,6 +478,12 @@ var WHT = (function () {
       var mm = el('span', 'wht-seatmap'); try { mm.appendChild(WHR.map(G, s, {})); } catch (e) { } b.appendChild(mm);
       var tk = el('span', 'wht-seattk'); tk.appendChild(el('i', 'wht-tka', String(p.appeal))); tk.appendChild(el('i', 'wht-tkc', String(p.cons))); b.appendChild(tk);
       S.appendChild(b);
+    }
+    if (!narrow()) {   // PC: the empty column under the seat maps shows the last three moves
+      var lg = el('div', 'wht-evlog'); lg.appendChild(el('b', '', 'Last moves')); var lu = el('ul');
+      (G.log || []).slice(-3).reverse().forEach(function (e) { var t = ''; try { t = WHR.logLine(G, e); } catch (x) { t = e.what || ''; } if (t) lu.appendChild(el('li', '', t)); });
+      if (!lu.childNodes.length) lu.appendChild(el('li', '', 'Nothing played yet.'));
+      lg.appendChild(lu); S.appendChild(lg);
     }
   }
   function drawScn(G) {
@@ -951,13 +959,13 @@ var WHT = (function () {
     R.hpile.setAttribute('aria-label', peek ? 'Put your hand down (show the action cards)' : 'Your hand: ' + nh + ' cards (tap to look)');
     var glance = showPile && !peek && stepNow === 'pick';   // review r5: choosing an action card blind. The pile lies face up: each hand card's picture and cost
     R.hpile.classList.toggle('wht-glance', glance);
-    if (glance) { G.pl[H].hand.slice(0, 4).forEach(function (hid, hi) { var gf = cardFace(hid); gf.style.setProperty('--d', hi); R.hpile.appendChild(gf); }); if (nh > 4) R.hpile.appendChild(el('span', 'wht-gmore', '+' + (nh - 4))); }
+    if (glance) { G.pl[H].hand.slice(0, 4).forEach(function (hid, hi) { var gf = cardFace(hid); gf.style.setProperty('--d', hi); R.hpile.appendChild(gf); }); if (nh > 4) R.hpile.appendChild(el('span', 'wht-gmore', '+' + (nh - 4))); R.hpile.appendChild(el('span', 'wht-ghint', 'Tap: open hand')); }
     else if (showPile) { for (var hb = 0; hb < Math.min(3, nh); hb++) { var cb0 = peek ? el('div', 'wht-card wht-mini') : cardBack(); cb0.style.setProperty('--d', hb); R.hpile.appendChild(cb0); } R.hpile.appendChild(el('span', 'wht-hplab', peek ? 'Cards' : 'Hand')); }   // owner 19 Dec: unlabeled counters
     if (peek) handNeeded = true;
     // phone dock: action cards on the pick step; the hand, the supply or the choices while you do it
     root.classList.toggle('wht-trayon', !R.tray.hidden && !handNeeded);
     root.classList.toggle('wht-trayhand', !R.tray.hidden && handNeeded);
-    root.classList.toggle('wht-handon', handNeeded);
+    root.classList.toggle('wht-handon', handNeeded); root.classList.toggle('wht-peekon', !!peek);
     root.classList.toggle('wht-actson', !(ph && ((mine && (handNeeded || !R.tray.hidden || mkt) && stepNow !== 'pick' && !(t && t.k === 'turn')) || peek)));
     root.classList.toggle('wht-mkton', !!mkt); root.classList.toggle('wht-displive', !!(mine && (Object.keys(P.disp).length || deckNow || (t && /^(take|snap|cards)$/.test(t.k))))); root.classList.toggle('wht-turnk', !!(t && t.k === 'turn'));
     root.classList.toggle('wht-evon', !!$('#wh-event'));   // a story card takes the dock: action cards, coins and hand step aside
