@@ -42,7 +42,7 @@ body.wh-tableon .gx-app {
 .wht-plate { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: rgba(255, 252, 240, .7); font-size: 15px; font-weight: 900; }
 .wht-plate.wht-cur { box-shadow: 0 0 0 3px #ffd75a, 0 0 14px rgba(255, 215, 90, .8); }
 .wht-seatmk { width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 2px 2px rgba(0, 0, 0, .5), inset 0 -3px 0 rgba(0, 0, 0, .2); }
-.wht-mk0 { background: #3b78c4; } .wht-mk1 { background: #cf4a36; } .wht-mk2 { background: #e0b730; } .wht-mk3 { background: #5aa04a; }
+.wht-mk0 { background: #2f66ab; } .wht-mk1 { background: #b83e2c; } .wht-mk2 { background: #e0b730; color: #2b2418; text-shadow: none; } .wht-mk3 { background: #3f7a33; }
 
 /* big printed straight tracks with one marker carrying the number */
 .wht-strack { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
@@ -191,7 +191,7 @@ svg .wht-gold, .wh-bld.wht-gold, .wh-animal.wht-gold { animation: whtGoldSvg 2s 
 /* action-card row: printed slots 1-5 along the bottom of your player board */
 .wht-acts { display: flex; gap: 8px; justify-content: center; padding: 8px 6px 4px; border-radius: 10px; background: rgba(120, 90, 40, .16); --aw: 118px; --ah: 118px; }
 .wht-slot { position: relative; display: flex; flex-direction: column; align-items: center; flex: 0 1 var(--aw); min-width: 0; }
-.wht-sn { position: absolute; left: -6px; top: -8px; z-index: 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 900; color: #fff;
+.wht-sn { position: absolute; left: -6px; top: -8px; z-index: 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 900; color: #fff; background: #2b2418;
   background: #3a2a14; border: 2px solid #f6ecd0; box-sizing: border-box; box-shadow: 0 2px 3px rgba(0, 0, 0, .5); }
 .wht-act { position: relative; width: 100%; height: var(--ah); padding: 0; border-radius: 9px; border: 3px solid #fffdf6; background: var(--ac); overflow: hidden; cursor: pointer;
   box-shadow: 0 3px 7px rgba(0, 0, 0, .45); transition: transform .22s, box-shadow .22s; font: inherit; color: var(--ink); display: block; }

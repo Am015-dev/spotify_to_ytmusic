@@ -30,7 +30,7 @@ function renderReport() {
   const hotShared = hotSeat() && G.phase === 'eval' && UI.hotShared !== R.round, hotPriv = hotSeat() && !!myq && !hotShared;   // hot-seat: the table is shown once to everybody, then each maker decides in private
   const play = !!UI.stgPlay && !hotPriv && bfAnim() && G.players.some(p => dayRow(p, R)); UI.stgPlay = false;
   const bar = document.querySelector('.gx-bar'), top = bar ? Math.round(bar.getBoundingClientRect().bottom) : 46;
-  rs.hidden = false; rs.classList.add('stg'); rs.style.top = Math.max(0, top) + 'px';
+  rs.hidden = false; rs.classList.add('stg'); rs.style.top = document.documentElement.classList.contains('gxst-dock-top') ? 'calc(' + Math.max(0, top) + 'px + var(--gxst-dock-h,0px))' : Math.max(0, top) + 'px';   // a docked lesson card keeps its band
   const sc = stgScreen(R, v, me, myq, hotShared, hotPriv, play);
   rs.innerHTML = ''; rs.appendChild(sc.box);
   if (keepTop) { const nb = rs.querySelector('.rsbody'); if (nb) nb.scrollTop = keepTop; }
