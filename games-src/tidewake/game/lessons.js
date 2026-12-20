@@ -116,7 +116,7 @@
       setup: function () { return stack({ first: 1, ships: [{ x: 1, y: 6, e: 5 }, { x: 5, y: 0, e: 1 }], mons: [{ id: 0, x: 2, y: 2 }, { id: 4, x: 4, y: 4 }, { id: 8, x: 5, y: 2 }, { id: 9, x: 0, y: 3 }], hands: [[1, 4, 8], [2, 3, 9]], turn: 1 }); },
       success: function () { return !!G.over && G.over.win.indexOf(0) >= 0; },
       fail: function () { return G.over && G.over.win.indexOf(0) < 0 ? 'Cobalt is the last junk afloat. ' + why() : false; },
-      hints: ['Keep your junk away from the leviathans and the edge.', 'Use your tiles to push Cobalt toward the edge or a leviathan.'],
+      hints: ['Keep your junk away from the leviathans and the edge.', { say: 'Pick a tile that pushes Cobalt toward the edge or a leviathan.', target: function () { return T(0); } }],
       debrief: 'Last junk afloat: you won the lantern.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });

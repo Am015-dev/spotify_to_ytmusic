@@ -44,8 +44,8 @@ function lsnLeave(){if(!window.__lessons)return;window.__lessons=0;clearTimeout(
   // a small deal from named tiles; every tile is still counted once (the rest stay in the sack), so the engine's invariants hold
   // sp: {fac:[5 kilns], ctr, me:{lines,wall:[[r,c]],floor,score}, rv:{...}, opp:[scripted rival picks {c,src?,line?}], round}
   function stack(sp){
-    lsnEnter();clearTimeout(aiTimer);aiTimer=null;
-    return until(()=>!BF.busy,5000).then(()=>{
+    lsnEnter();clearTimeout(aiTimer);aiTimer=null;if(BF.busy)try{bfSpeedUp()}catch(e){}   // an old game's round-end animation must not outlive the new deal
+    return until(()=>!BF.busy,12000).then(()=>{
       const m=document.getElementById('modal');if(m){m.hidden=true;m.innerHTML='';m.dataset.h=''}
       try{GX.close()}catch(e){}try{GXH.hide()}catch(e){}
       UI.sel=null;UI.tgt=null;UI.adv=null;UI.hover=null;UI.fx.length=0;UI.fxSeen=0;UI.recap=[];UI.modal=null;UI.lastHuman=null;UI.guideNote='';UI.pause=false;UI.cmp=null;
