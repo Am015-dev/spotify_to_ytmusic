@@ -8,6 +8,10 @@ function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(la
   if(b.kind==='plan')return true;
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
+  // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each
+  if(!last&&!(G&&G.tut)&&(['weather','finds','night'].includes(b.kind)||b.kind==='act'&&!(b.data&&b.data.dice))&&!beatLines(i).some(l=>l.c==='bad'))return true;
+  // automatic scenes teach nothing new by tapping: skipped always, and the new-day banner from day 2 (the tutorial keeps them)
+  if(!(G&&G.tut)&&(['morning','prod','go'].includes(b.kind)||b.kind==='dawn'&&b.round>=2))return true;
   return false}
 function humanQ(){return !!(G&&G.q&&P(G.q.who)&&P(G.q.who).human)}
 // index of the beat on screen, or -1 when the story has caught up
@@ -28,7 +32,7 @@ const AI=t=>`<i class="ai" data-a="${t}">${ACT_ICON[t]||'•'}</i>`;   // painte
 function beatHtml(i){const b=UI.beats[i];const d=b.data;const F=FL();const lines=beatLines(i).filter(MEANINGFUL);const S=SCENARIOS[G.scen];const fs=(F.scen||{})[G.scen]||{};
   let kicker='',title='',story='',card='',extra='',icon=KIND_ICON[b.kind]||'';
   switch(b.kind){
-  case 'intro':kicker=`Chapter ${SCEN_ORDER.indexOf(G.scen)+1} · ${esc(S.n)}`;title=esc(fs.title||S.n);story=esc(fillCrew(d.text,d.page));if(d.page===d.of-1)extra=`<div class="goalbox"><b>Your goal</b> ${esc(S.x)}</div>`;break;
+  case 'intro':kicker=`Chapter ${SCEN_ORDER.indexOf(G.scen)+1} · ${esc(S.n)}`;title=esc(fs.title||S.n);story=esc(fillCrew(d.text,d.page)).replace(/\n\n/g,'</p><p class="story">');if(d.page===d.of-1)extra=`<div class="goalbox"><b>Your goal</b> ${esc(S.x)}</div>`;break;
   case 'dawn':kicker=`Day ${d.round} of ${G.rounds}`;title=esc((fs.days&&fs.days[d.round])||pickL((F.phase||{}).dawn,b.id)||'A new day');{const wx=wxTab()[d.round]||[];extra=`<div class="fore">Weather dice tonight: ${wx.length?wx.map(x=>({rain:' rain die',snow:'❄️ winter die',animals:' hungry-animals die'}[x])).join(' · '):'none, calm unless a card adds clouds'}</div>`+threadHtml(d.round)}break;
   case 'event':case 'threat':{const c=CARD[d.card];const fe=(F.ev||{})[d.card]||(F.adv||{})[d.card]||(F.mys||{})[d.card]||{};
     if(b.kind==='threat'){kicker='Too late';title=esc(c.th?c.th.n:c.n)+' — we never got to it';story=esc(fe.x||'')}

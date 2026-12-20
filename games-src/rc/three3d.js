@@ -317,7 +317,7 @@ function paintTile(F,S){const c=cvs(S),x=c.getContext('2d'),id=x.createImageData
   const G1=S+1,H=new Float32Array(G1*G1);for(let j=0;j<G1;j++)for(let i=0;i<G1;i++){H[j*G1+i]=F.h((i/S*2-1)*HR0,(j/S*2-1)*HR0)}F.H=H;F.S=S;
   const T=F.terr,cell=2*HR0/S;const A=F.artK?hexArtPx(F.artK,S):null;const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];const hx=h=>[(h>>16&255),(h>>8&255),(h&255)];
   const C={sand:hx(0xe2cc98),sand2:hx(0xd2b57c),wet:hx(0x9c845a),foam:hx(0xf2efe4),g1:hx(0x86ad4e),g2:hx(0xb1b45c),g3:hx(0x5f8f3a),dry:hx(0xc4ae6a),j1:hx(0x2c5e2a),j2:hx(0x3f7a33),j3:hx(0x1f4a24),mud:hx(0x6b5a3a),bed:hx(0x3d4e48),
-    r1:hx(0x857d70),r2:hx(0x9d9587),r3:hx(0x5f5a52),snow:hx(0xeef2f5),u1:hx(0x2f4038),u2:hx(0x1f2b27),u3:hx(0x3a3048),dirt:hx(0x8a7450)};
+    r1:hx(0x857d70),r2:hx(0x9d9587),r3:hx(0x5f5a52),snow:hx(0xeef2f5),u1:hx(0x75908a),u2:hx(0x5d7770),u3:hx(0x7f789a),dirt:hx(0x8a7450)};
   for(let j=0;j<S;j++)for(let i=0;i<S;i++){const k=j*G1+i;const h=H[k];const gx=(H[k+1]-h)/cell,gz=(H[k+G1]-h)/cell;const slope=Math.hypot(gx,gz);
     const X=(i/S*2-1)*HR0,Z=(j/S*2-1)*HR0;const e=Math.max(0,1-hexd(X,Z)/HAP);const n=fbm(X*1.7+F.ox,Z*1.7+F.oz),n2=vnoise(X*9+F.oz,Z*9+F.ox);let col,ro=.9;
     if(T==='beach'){col=mix(C.sand,C.sand2,n);col=mix(col,C.sand2,.35*sst(.3,.9,Math.sin(X*7+Z*2.5+n*6)*.5+.5));const wet=Math.max(sst(.2,.03,e+(n-.5)*.08),sst(-.03,-.1,h-.02));col=mix(col,C.wet,wet*.85);ro=.9-wet*.55;

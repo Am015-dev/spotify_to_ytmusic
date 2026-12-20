@@ -82,5 +82,5 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
 }
 /* G3 critic: phone pawn tray: names break on spaces only (no 'Carpent / er'); the row and sheet height stay as they were */
 @media (max-width:600px){
- html.ph.bf #bf .bfpc .bfpn{overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.6px;font-size:13px!important}
+ html.ph.bf #bf .bfpc .bfpn{overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.6px;font-size:14px!important}
 }
