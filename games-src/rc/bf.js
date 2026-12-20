@@ -19,13 +19,13 @@ const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const w12=s=>{const w=String(s).split(' ');return w.length<=12?s:w.slice(0,12).join(' ')+'…'};
 function bareSub(t){let m;t=t.toLowerCase();if(/^lose an item$/.test(t))return 'Give up one item.';if(m=/^everyone (\d+) wounds?$/.exec(t))return 'Every castaway takes '+m[1]+' wound'+(m[1]>1?'s':'')+'.';
   if(m=/^(.+?) ([+-])(\d+)$/.exec(t))return m[2]==='-'?'Your '+m[1]+' loses '+m[3]+'.':'Your '+m[1]+' gains '+m[3]+'.';return ''}
-function optHtml(l){l=String(l==null?'':l).replace(/\s+/g,' ').trim();let main=l,sub='';const m=/^(.*?)\s*\(([^()]*)\)(.*)$/.exec(l);
+function optHtml(l,d){l=String(l==null?'':l).replace(/\s+/g,' ').trim();let main=l,sub='';const m=/^(.*?)\s*\(([^()]*)\)(.*)$/.exec(l);
   if(m){main=(m[1]+m[3]).replace(/\s+:/,':').trim();sub=m[2]}
   const c=/^([^:]{2,40}):\s+(.+)$/.exec(main);if(c&&!sub){main=c[1];sub=c[2]}else if(c&&sub){main=c[1];sub=c[2]+'. '+sub}
   sub=sub.split(/;\s*|,\s+(?=[a-z])|\.\s+/).map(x=>cap1(x.trim())).filter(Boolean).join('. ');if(sub&&!/[.!?]$/.test(sub))sub+='.';
   if(/^\d+\.?$/.test(sub)){const n=parseInt(sub,10);sub=n?'Costs '+n+' now.':'Costs nothing now.'}
-  if(!sub)sub=bareSub(main);
-  return `<b class="ol">${E(w12(main))}</b>${sub?`<small class="os">${E(w12(sub))}</small>`:''}`}
+  if(d)sub=d;else if(!sub)sub=bareSub(main);
+  return `<b class="ol">${E(w12(main))}</b>${sub?`<small class="os">${E(d?sub:w12(sub))}</small>`:''}`}
 const FINGER='<u class="rg"></u><span class="fg"></span>';
 // ---------- one-time DOM: tray, overlay, zoom buttons, ghost finger ----------
 function init(){if(BF.ready)return;BF.ready=true;const app=q('.gx-app'),board=q('.gx-board'),view=q('.gx-board .view');if(!app||!board)return;
@@ -92,7 +92,7 @@ const readMs=(t,ms)=>Math.max(ms||0,4000+1000*Math.ceil(String(t||'').split(/\s+
 BF.say=function(t,ms){t=w8(t);ms=readMs(t,ms);BF.msg={t,until:Date.now()+ms};BF.paint();clearTimeout(BF.msgT);BF.msgT=setTimeout(()=>{BF.msg=null;BF.paint()},ms+30)};
 // whose turn it is: a small banner above the one instruction line (owner 7 Nov: "if I cannot understand it in a minute it is unplayable")
 function turnBanner(){const st=PHO.st;if(st==='plan'||st==='plan2')return ['you','Your turn: plan the day'];if(st==='over')return ['end','Game over'];
-  if(st==='story'){const i=storyIdx();if(i<0)return ['isl',''];const last=i>=UI.beats.length-1;if(last&&humanQ())return ['you','Your choice'];const k=UI.beats[i].kind;
+  if(st==='story'){const i=storyIdx();if(i<0)return ['isl',''];const last=i>=UI.beats.length-1;if(last&&humanQ())return ['you',qEvName()||'Your choice'];const k=UI.beats[i].kind;
     if(['go','act','finds','adventure','mystery','fight'].includes(k))return ['you','Your castaways at work'];
     if(['event','threat','morning','weather','night','daysum'].includes(k))return ['isl','The island’s turn: '+({event:'event card',threat:'threat',morning:'morale',weather:'weather',night:'night',daysum:'day summary'})[k]];
     return ['isl','A new day']}
@@ -101,7 +101,7 @@ function resStrip(){let o=null;try{withView(()=>{o={f:food(),need:eatersNeed(),w
   const sv=d=>`<svg class="rci" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const c=(bad,ic,t,lab)=>`<span class="${bad?'bad':''}" title="${lab}" aria-label="${lab}">${sv(ic)}${t}</span>`;
   return c(false,'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',`<i class="rcl">Day</i><b>${o.d}</b><small>/${o.r}</small>`,`Day ${o.d} of ${o.r}`)
-   +c(o.f<o.need,'<path d="M7 9c0-3 2.4-4.6 5-4.6S17 6 17 9c0 3.2-1.2 5.2-2.3 6.3-.5.5-.7 1.1-.7 1.9v1.8h-4v-1.8c0-.8-.2-1.4-.7-1.9C8.2 14.2 7 12.2 7 9z"/><path d="M12 4.400V2.5"/>',`<i class="rcl">Food</i><b>${o.f}</b><small>eat ${o.need}</small>`,`Food ${o.f}, the camp eats ${o.need} a night`)
+   +c(o.f<o.need,'<path d="M7 9c0-3 2.4-4.6 5-4.6S17 6 17 9c0 3.2-1.2 5.2-2.3 6.3-.5.5-.7 1.1-.7 1.9v1.8h-4v-1.8c0-.8-.2-1.4-.7-1.9C8.2 14.2 7 12.2 7 9z"/><path d="M12 4.400V2.5"/>',`<i class="rcl">Food</i><b>${o.f}</b><small>eat ${o.need}</small>${o.f<o.need?'<small class="starve">starve tonight</small>':''}`,`Food ${o.f}, the camp eats ${o.need} a night`)
    +c(false,'<path d="M4 8c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/><path d="M4 16c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/>',`<i class="rcl">Wood</i><b>${o.w}</b>`,`Wood ${o.w}`)
    +c(o.low<=3,'<path d="M12 20.500s-8-4.7-8-10.500C4 7 6.2 5 8.7 5c1.5 0 2.6.7 3.3 1.800C12.7 5.7 13.8 5 15.3 5 17.8 5 20 7 20 10c0 5.8-8 10.5-8 10.500z"/>',`<i class="rcl">Life</i><b>${o.low}</b>`,`Life of the weakest castaway: ${o.low}`)
    +c(!o.sh,'<path d="M3 20h18M12 4 4.5 20M12 4l7.5 16M9.5 20l2.5-6 2.5 6"/>',`<i class="rcl">${o.sh?'Shelter':'No shelter'}</i>`,o.sh?'Shelter built':'No shelter: everyone is hurt each night')}
@@ -115,7 +115,7 @@ function unplacedN(){const pl=placedIds();return allPawns().filter(p=>p.c!=null&
 window.unplacedN=unplacedN;
 function trayHtml(st){
   if(st==='story'){const i=storyIdx();if(i<0)return '';const b=UI.beats[i];const last=i>=UI.beats.length-1;const qq=last&&humanQ()?G.q:null;
-    if(qq&&posQ())return '';if(qq){const n=qq.opts.length;return `<div class="bf-opts n${n}">${qq.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}">${optHtml(o.l)}</button>`).join('')}</div>`}
+    if(qq&&posQ())return '';if(qq){const n=qq.opts.length,sf=qSafe(qq),sw=qStarve();return `${sw?`<p class="qwarn">${E(sw)}</p>`:''}<div class="bf-opts n${n}">${qq.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}">${optHtml(o.l,o.d)}${j===sf?'<small class="osafe">Safer pick</small>':''}</button>`).join('')}</div>`}
     const nextL=b.kind==='daysum'&&!last?`Start day ${b.data.round+1} ▶`:last?(G.over?'See how it ended ▶':'Plan the day ▶'):'Continue ▶';
     return `<div class="bf-main"><button class="gx-ibtn bf-s ${UI.auto?'on':''}" data-a="auto" aria-pressed="${!!UI.auto}" aria-label="Play by itself">Auto</button><button class="btn go" data-a="next">${nextL}</button>${i<UI.beats.length-2?'<button class="gx-ibtn bf-s" data-a="skip" aria-label="Skip ahead">Skip</button>':''}</div>`}
   if(st==='plan'||st==='plan2'){const cur=curPawn();const pb=planProblems();const un=unplacedN();

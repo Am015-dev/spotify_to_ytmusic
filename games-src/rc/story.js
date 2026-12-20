@@ -67,6 +67,9 @@ function beatHtml(i){const b=UI.beats[i];const d=b.data;const F=FL();const lines
   return {icon,kicker,title,story,card,extra,chips}}
 function diceHtml(d,seed){const f=[['wound',d.w,d.w?'':'·','wound','no wound'],['success',d.s,d.s?'✔':'✖','success','failure'],['adventure',d.q,d.q?'❓':'·','adventure','no adventure']];
   return `<div class="dice3">${f.map(([k,v,g,a,n],j)=>`<div class="d3 ${k} ${k==='success'?(v?'good':'bad'):(v?'bad':'good')}" style="animation-delay:${j*.12}s"><span>${g}</span><small>${v?a:n}</small></div>`).join('')}</div>`}
+function qEvName(){const b=UI.beats[UI.beats.length-1];if(!b||!G.q||(b.kind!=='event'&&b.kind!=='threat'))return '';const c=CARD[b.data&&b.data.card];return c?(b.data.late&&c.ev&&c.ev.n)||c.n||'':''}
+function qStarve(){try{const f=food(),n=eatersNeed();return f<n?`Food ${f}, the camp eats ${n}: someone starves tonight.`:''}catch(e){return ''}}
+function qSafe(q){try{return q.kind==='roofpal'?aiChoose(q.title,q.opts,P(q.who),q):-1}catch(e){return -1}}
 function renderStory(){const el=$('#story');if(!el)return;if(!G||UI.modal==='start'){el.hidden=true;document.body.classList.remove('storying');return}const i=storyIdx();document.body.classList.toggle('storying',i>=0);if(i<0){el.hidden=true;el.dataset.id='';if(V3.on)V3.focus=null;return}
   const b=UI.beats[i];const h=beatHtml(i);const q=i===UI.beats.length-1&&humanQ()?G.q:null;
   // sound and camera, once per new scene
@@ -78,7 +81,7 @@ function renderStory(){const el=$('#story');if(!el)return;if(!G||UI.modal==='sta
   const last=i>=UI.beats.length-1;const nextL=b.kind==='daysum'&&!last?`Start day ${b.data.round+1} ▶`:last?(G.over?'See how it ended ▶':'Plan the day ▶'):'Continue ▶';const jn=b.kind==='act'?jobNo(i):null;
   const qk=b.kind==='daysum'?`<label class="chk qk"><input type="checkbox" data-a="quick" ${UI.quick?'checked':''}> Quick days: from day 2, skip the automatic steps (Morale, Production, Weather)</label>`:'';
   // a choice comes first, right under the title: the card text and results that explain it follow below
-  const qb=q?`<div class="qbox first">${who}<div class="qk">Your choice</div><h3>${esc(q.title)}</h3>${qd}<div class="opts">${q.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}">${esc(o.l)}</button>`).join('')}</div>${h.card||h.extra||outs?'<p class="qmore">The card and what happened so far are below.</p>':''}</div>`:'';
+  const qb=q?`<div class="qbox first">${who}<div class="qk">${esc(qEvName()||'Your choice')}</div><h3>${esc(q.title)}</h3>${qStarve()?`<p class="qwarn">${esc(qStarve())}</p>`:''}${qd}<div class="opts">${q.opts.map((o,j)=>`<button class="btn opt" data-ans="${j}"><b class="ol">${esc(o.l)}</b>${o.d?`<small class="os">${esc(o.d)}</small>`:''}${j===qSafe(q)?'<small class="osafe">Safer pick</small>':''}</button>`).join('')}</div>${h.card||h.extra||outs?'<p class="qmore">The card and what happened so far are below.</p>':''}</div>`:'';
   const gk=q?'choice':b.kind==='act'?(b.data.dice?'dice':'act'):b.kind;const gt=typeof guideTip==='function'?guideTip(gk==='dice'&&UI.guide.seen.dice?'act':gk):'';
   const body=`${gt}${phaseHeadHtml(i)}<div class="sk">${h.icon} ${h.kicker}</div><h2>${h.title}</h2>${h.story?`<p class="story">${h.story}</p>`:''}${qb}${h.card}${h.extra}${outs}${qk}
     ${q?'':
