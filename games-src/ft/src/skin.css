@@ -393,3 +393,43 @@ html.w-dj:not(.land) body #bd #mkt .dcard .dtx{display:block;font:600 13px/1.25 
   html body #modal[data-k=start] .mbox.start p{font-size:22px}
   html body #modal[data-k=start] .mbox.start .btn{min-height:76px;font-size:24px}
 }
+
+/* desktop 2nd fix round: the start/setup card fits the screen, one-line centred title, Play vs computer is the biggest button */
+@media (min-width:1100px) and (min-height:700px){
+  html body #modal[data-k=start] .mbox.start{width:min(820px,46vw);min-height:0!important;height:auto!important;max-height:none!important;gap:12px;justify-content:flex-start;align-items:stretch;text-align:center;padding-top:0;padding-bottom:0}
+  html body #modal[data-k=start] .mbox.start .hero3d canvas.t3d{top:-62px!important;right:2px!important;width:56px!important;height:56px!important}
+  html body #modal[data-k=start] .mbox.start h2{font-size:44px!important;white-space:nowrap;text-align:center;padding:0!important;margin:0;line-height:1.05}
+  html body #modal[data-k=start] .mbox.start p.lede{text-align:center;font-size:22px;margin:0 0 6px}
+  html body #modal[data-k=start] .mbox.start .btn{min-height:60px;font-size:20px}
+  html body #modal[data-k=start] .mbox.start .btn.go.big,html body #modal[data-k=start] .mbox.start .jhome .btn.go{min-height:76px;font-size:30px}
+  html body #modal[data-k=start] .mbox.start .jclassic{display:flex;flex-direction:column;gap:10px}
+  html body #modal[data-k=start] .mbox.start .jclassic>.btn.sm{align-self:flex-start;min-height:40px;font-size:16px;padding:0 16px}
+  html body #modal[data-k=start] .mbox.start .qrow{justify-content:center}
+  html body #modal[data-k=start] .mbox.start .acts.big{gap:10px}
+  html body #modal[data-k=start] .mbox.start .acts.big .btn.go.big{order:-1;width:100%}
+  html body #modal[data-k=start] .mbox.start .acts.big .btn:not(.go){min-height:56px;font-size:18px}
+  html body #modal[data-k=start] .mbox.start .exsum{font-size:16px}
+}
+
+/* desktop: quiet ring on every legal tile, strong ring only on the best start (.best) and on hover */
+@media (min-width:1100px){
+  html.land body #bd #grid .tile.glow{animation:none!important;box-shadow:0 0 0 2px rgba(255,211,77,.8)!important}
+  html.land body #bd #grid .tile.glow:hover{box-shadow:0 0 0 4px #ffd34d,0 0 16px 6px rgba(255,200,60,.9)!important}
+  html.land body #bd #grid .tile.glow.best{animation:ptGlow 1.3s ease-in-out infinite!important;box-shadow:0 0 0 4px #ffd34d,0 0 0 6px #5a2a08,0 0 14px 5px rgba(255,200,60,.9)!important}
+  /* right market column: no tall empty "My djinns" box, no dead gap */
+  html body #bd #mkt .orow{margin-top:6px;gap:6px}
+  html.land body #bd #mkt .orow .dcard{aspect-ratio:auto!important}
+  html.land body #bd #mkt .orow .dcard.omy{flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;height:44px!important;min-height:0!important;padding:0 12px;font-size:16px!important}
+  html.land body #bd #mkt .orow .dcard.omy .pic{position:static!important;width:28px;height:28px;flex:none}
+  html.land body #bd #mkt .orow .dcard.odj{height:60px!important;min-height:0!important;font-size:16px!important;flex-direction:row!important;align-items:center;justify-content:space-between;padding:0 14px!important}
+  html body #bd #mkt .mcap{font-size:16px!important}
+  html body #bd #mkt .spile small,html body #bd #mkt .spile b{font-size:16px!important}
+}
+/* desktop (wide): bigger status text, and the Last moves card lives in the left dock under the phase strip */
+@media (min-width:1500px){
+  html.land body #bd #seats .sch,html.land body #bd #seats .sch *,html.land body #pchip,html.land body #bd .trk,html.land body #bd .trk *{font-size:17px!important}
+  html.land body #bd #seats .sch .sn small{font-size:16px!important}
+  html.land #feed:not([hidden]){left:12px!important;right:auto!important;width:403px!important;padding:16px 18px!important;gap:8px}
+  html.land #feed h4{font-size:19px}
+  html.land #feed .fd-row{font-size:17px}
+}
