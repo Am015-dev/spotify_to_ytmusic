@@ -431,3 +431,14 @@ html body .gxst-q.gxst-qfix { font-size: 14px !important; }
   #start .tgrid .btn { min-height: 56px; font-size: 19px !important; margin: 0; }
 }
 .title-art h1 { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; padding: 6px 24px; border-radius: 12px; background: rgba(27,20,14,.86); }
+/* phone upright: seven fanned cards leave ~44px each, so the name (13px) runs up the visible left edge of every card */
+@media (max-width: 599px) and (min-height: 521px) {
+  #hand.fan .cd:not(.sel) .nm { visibility: visible; position: absolute; left: 3px; top: 14px; bottom: 4px; margin: 0; font-size: 13px; letter-spacing: 0; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; white-space: nowrap; overflow: hidden; }
+  #hand.fan .cd:not(.sel) .art { margin: 14px 0 0 12px; width: 34px; height: 34px; }
+}
+/* phone upright: the sheet leaves 45% of the screen to the map; its buttons stay reachable while the cards scroll */
+@media (max-width: 599px) and (min-height: 521px) {
+  .sheet { max-height: 55%; }
+  .sheet .tsum { position: sticky; bottom: -10px; background: var(--marble); padding-top: 6px; z-index: 2; }
+  .sheet .lead b { color: var(--terra2); }
+}

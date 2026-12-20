@@ -228,11 +228,17 @@ function runAI() {
 function openSheet(title, html, closable) {
   var s = $('#sheet'); UI.sheet = title; UI.sheetX = closable !== false;
   s.innerHTML = '<div class="sh-head"><h2>' + esc(title) + '</h2>' + (closable !== false ? '<button type="button" class="x" data-x aria-label="Close">×</button>' : '') + '</div>' + html;
-  s.hidden = false;
+  s.hidden = false; liftProw();
   var x = s.querySelector('[data-x]'); if (x) x.onclick = closeSheet;
   if (UI.learn && UI.hints) setTimeout(placeFinger, 60);
 }
-function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; } UI.sheet = null; UI.mktSel = null; }
+// wide screens: the sheet is centred over the dock, so Undo and Done ride above its top edge
+function liftProw() {
+  var pr = document.querySelector('.prow'), s = $('#sheet'); if (!pr) return; pr.style.transform = '';
+  if (innerWidth < 900 || innerHeight < 521 || s.hidden) return;
+  var d = pr.getBoundingClientRect().bottom - (innerHeight - s.offsetHeight - 10); if (d > 0) pr.style.transform = 'translateY(-' + d.toFixed(0) + 'px)';
+}
+function closeSheet() { var s = $('#sheet'); if (!s.hidden) { s.hidden = true; liftProw(); } UI.sheet = null; UI.mktSel = null; }
 function priceHTML(slot, consul) {
   var c = D.CARDS[G.disp[slot]], h = '';
   for (var g in c.cost) for (var i = 0; i < c.cost[g]; i++) h += gIcon(g);
@@ -240,7 +246,7 @@ function priceHTML(slot, consul) {
   return h || '<span class="small">free</span>';
 }
 function openMarket(buying) {
-  var pi = Math.max(0, VT.sideToAct(G)), pd = G.pend, consul = buying && pd && pd.consul, h = '<p class="lead">' + (buying ? (consul ? 'Printed price only' : 'Price grows to the right') : 'Cards you can buy later') + '</p><div class="mrow">';
+  var pi = Math.max(0, VT.sideToAct(G)), pd = G.pend, consul = buying && pd && pd.consul, h = '<p class="lead">' + (buying ? '<b>' + word(pd ? pd.left : 0, 'card', 'cards') + ', ' + G.pl[pi].coins + ' coins left</b>. ' + (consul ? 'Printed price only' : 'Price grows to the right') : 'Cards you can buy later') + '</p><div class="mrow">';
   var hs = UI.hint && UI.hint.t === 'buy' ? UI.hint.s : -1;
   G.disp.forEach(function (id, s) {
     if (id == null) { h += '<div class="mc"><div class="pile" style="width:76px;height:100px">bought</div></div>'; return; }
