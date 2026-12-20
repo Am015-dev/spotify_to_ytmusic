@@ -19,7 +19,7 @@ function storyIdx(){if(!G)return -1;let i=UI.shown+1;while(i<UI.beats.length&&sk
   if(i<UI.beats.length)return i;if(humanQ())return UI.beats.length-1;return -1}
 function storyActive(){return storyIdx()>=0}
 // the state the island and HUD should show right now
-function viewState(){const i=storyIdx();if(i<0||i>=UI.beats.length-1)return null;const b=UI.beats[i];if(!b.snap)return null;if(!b.obj)b.obj=JSON.parse(b.snap);return b.obj}
+function viewState(){const i=storyIdx();if(i<0||i>=UI.beats.length-1)return null;const b=UI.beats[i];if(!b.snap)return null;if(!b.obj)b.obj=JSON.parse(b.snap);if(b.kind==='intro'){for(const k of ['res','fut','morale'])b.obj[k]=JSON.parse(JSON.stringify(G[k]))}return b.obj}
 function withView(fn){const s=viewState();if(!s)return fn();const b=UI.beats[storyIdx()];const real=G;G=Object.assign({},s,{log:real.log,stk:[],phase:b.phase==='start'?'event':b.phase,round:b.round});try{return fn()}finally{G=real}}
 function storyNext(){const i=storyIdx();if(i<0)return;if(i===UI.beats.length-1&&humanQ())return;UI.shown=i;UI.seenBeat=null;sfx('click');refresh()}
 // skip ahead, but stop at the next scene that costs you something (a wound, lost food...) or the day's summary, so nothing hurts you unseen

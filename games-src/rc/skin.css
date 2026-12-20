@@ -84,3 +84,13 @@ html.sk .gxc-btn.go{color:#3a1604;text-shadow:0 1px 0 rgba(255,255,255,.6);font-
 @media (max-width:600px){
  html.ph.bf #bf .bfpc .bfpn{overflow-wrap:normal;word-break:normal;hyphens:none;letter-spacing:-.6px;font-size:14px!important}
 }
+/* G3 critic 4: lining figures everywhere (old-style 0 read as the letter o) */
+html,body,button,input,select,summary,*{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+/* phone title: Learn / Story / Online as three visible buttons, scenario chips in a clean 2-column grid */
+@media (max-width:600px){
+ #modal .mbox.start .seg:has([data-scen]){display:grid;grid-template-columns:1fr 1fr}
+ #modal .mbox.start .morep>summary{display:none}
+ #modal .mbox.start .morep::details-content{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
+ #modal .mbox.start .morep .btn,#modal .mbox.start .morep .online>summary{width:100%;min-height:56px;padding:4px 6px;font-size:14px;justify-content:center;text-align:center;border-radius:12px}
+ #modal .mbox.start .morep .online[open]{grid-column:1/-1}
+}
