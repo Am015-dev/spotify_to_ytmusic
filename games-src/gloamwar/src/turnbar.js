@@ -80,29 +80,45 @@ TW.paint = function () {
   if (hand.length && !document.querySelector('#t2tray .t2hand .t2card')) h += '<div class="twhand"><span class="twhl">Hand: ' + hand.length + (hand.length === 1 ? ' card' : ' cards') + '</span>' + hand.map(function (cid) { return '<button type="button" class="twhc' + (CARD[cid].deck[0] === 'G' ? ' g' : '') + '" data-c="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('') + '</div>';
   if (mine) {
     h += '<p class="twh">' + (T2.sel >= 0 ? DICE.word(G.dice[me][T2.sel]) + ' die: its actions' : 'Choose an action') + (TW.rows.length > 1 ? '<i class="twsw"> · swipe ›</i>' : '') + '</p>';
-    h += TW.rows.map(function (o, k) {
+    h += '<div class="twgrid">' + TW.rows.map(function (o, k) {
       return '<button type="button" class="twr" data-k="' + k + '"' + (o.rid ? ' data-rid="' + o.rid + '"' : '') + '>' + T2.dieHtml(o.f, 'twd', '', 26) +
         '<span class="twt"><b>' + T2.esc(o.t) + '</b><em>' + T2.esc(o.s) + '</em></span></button>';
-    }).join('');
+    }).join('') + '</div>';
     if (!TW.rows.length) h += '<p class="twn">No useful action: set a die aside or pass</p>';
+  } else if (TW.wide() && G.phase === 'company' && !G.pend && !SIMPLE.pending && T2.myTurn()) {   // critic 7: the relic step fills the column with its real choices (same rows as the action list)
+    var dc = null; try { dc = SIMPLE.decide(); } catch (e) { }
+    var nd = 0; TW.crows = (dc && dc.opts || []).map(function (o) { var L = SIMPLE.label(o); return { o: o, t: L[0], s: L[1], rid: L[2], x: / and /.test(L[1]) ? 0 : 1 }; })
+      .sort(function (a, b) { return (a.o.m.t === 'declare') - (b.o.m.t === 'declare') || a.x - b.x; }).filter(function (c) { return c.o.m.t !== 'declare' || nd++ < 3; });   // the best three cities (one that heals or wakes first); the rest glow on the map
+    if (TW.crows.length) h += '<p class="twh">Your relic</p>' + TW.crows.map(function (c, k) {
+      return '<button type="button" class="twr twc" data-ck="' + k + '"' + (c.rid ? ' data-rid="' + c.rid + '"' : '') + '><span class="twt"><b>' + T2.esc(c.t) + '</b><em>' + T2.esc(c.s) + '</em></span></button>'; }).join('');
   } else if (!SIMPLE.pending && G.phase === 'act' && !human(sideToAct(G))) h += '<p class="twh">' + T2.rival() + ' is moving</p>';
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
-  if (TW.wide()) h += TW.howHtml(!TW.rows.length);
+  if (TW.wide()) h += TW.howHtml(false);   // critic 7: collapsed in every state
   if (h && TW.wide() && !T2.wide3()) h += TW.facesHtml();   // G3: what each of your die faces does fills the column's free bottom (wide PC: the left column, T2.side)
   el.innerHTML = h; el.hidden = !h;
-  if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = ''; }
+  if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = '';
+    var eh = el.hidden ? 0 : el.offsetHeight; if (Math.abs(eh - (TW.lastH || 0)) > 8) { TW.lastH = eh; try { if (!T2.userCam || Date.now() - T2.userCam > 20000) T2.fitAll(); } catch (e) { } } }   // critic 7: the taller two-row strip never covers the map's foot
   else {   // PC: the free part of the side column, under the tray's own contents (rival dice, hand, your dice)
     var lo = 0; [].forEach.call(document.querySelectorAll('#t2tray > *, #t2mat'), function (c) { var q = c.getBoundingClientRect(); if (q.height) lo = Math.max(lo, q.bottom); });
     el.style.bottom = ''; el.style.top = lo ? Math.round(lo + 6) + 'px' : '';
     var fsb = el.querySelector('.twfs'); if (fsb && el.scrollHeight > el.clientHeight + 1) fsb.remove();   var hw = el.querySelector('.twhow'); if (hw && el.scrollHeight > el.clientHeight + 1) hw.remove();   // no room: the actions come first
   }
   [].forEach.call(el.querySelectorAll('.twhc'), function (b) { b.onclick = function () { T2.cardZoom(b.getAttribute('data-c')); }; });
+  TW.cue();
   [].forEach.call(el.querySelectorAll('.twr'), function (b) {
-    b.onclick = function () { TW.go(+b.getAttribute('data-k')); };
+    b.onclick = b.hasAttribute('data-ck') ? function () { var c = TW.crows[+b.getAttribute('data-ck')]; if (c && G.phase === 'company') SIMPLE.choose(c.o); } : function () { TW.go(+b.getAttribute('data-k')); };
     b.onmouseenter = b.onfocus = function () { TW.peek(b.getAttribute('data-rid')); };
     b.onmouseleave = b.onblur = function () { TW.peek(null); };
   });
+};
+TW.cue = function () {   // critic 7 (UI-BAR 10): on PC the relic step's one line sits beside the hero, not 1000px away in the column
+  var on = TW.wide() && !TW.guide.on && G && !G.win && G.phase === 'company' && !G.pend && !SIMPLE.pending && T2.myTurn(), co = document.getElementById('company'), q = co && co.getBoundingClientRect();
+  var c = document.getElementById('twCue'); document.body.classList.toggle('twcue', !!(on && q && q.width));
+  if (!on || !q || !q.width) { if (c) c.remove(); return; }
+  if (!c) { c = document.createElement('div'); c.id = 'twCue'; c.setAttribute('role', 'status'); c.setAttribute('data-tbl-chrome', '1'); document.getElementById('app').appendChild(c); }
+  var t = T2.say || ''; if (c._t !== t) { c._t = t; c.innerHTML = '<p>' + T2.esc(t) + '</p>'; }
+  var p = TW.place(q, c.offsetWidth, c.offsetHeight); if (p) { c.style.left = p[0] + 'px'; c.style.top = p[1] + 'px'; }
 };
 TW.peek = function (rid) {   // preview: the row's region rings on the map before you commit
   document.querySelectorAll('.twpeek').forEach(function (e) { e.classList.remove('twpeek'); });
