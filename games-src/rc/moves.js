@@ -9,6 +9,7 @@ function placeWhy(pid,type,tgt,alt){if(!planOpen())return 'not planning now';con
   const w=targetWhy(type,tgt,a.alt,p.c!=null?P(p.c):lead?P(lead.c):null);if(w&&!(w==='already planned'&&a.id>=0))return w;
   // a new job the camp can't pay for is refused here, so every job offered can really be placed
   if(a.id<0){const t={id:-1,type,tgt,alt:alt||0,pw:[pid]};let ok=afford(t);if(!ok&&type==='build'&&tgt&&['shelter','roof','pal'].includes(tgt.k))ok=['fur','wood'].some(pay=>{t.pay=pay;return afford(t)});if(!ok)return 'not enough resources'}
+  else if(!a.pw.length&&!afford(a))return 'not enough resources'; // an emptied job is checked again by place(), so check it here too
   const pw=pawnWhy(pid,a);if(pw)return pw;return staffWhy(pid,a)}
 // never leave a plan that can't start: after this pawn, the free pawns must still be able to finish every half-staffed job (and lead it)
 function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):null;return c?!!c.human:null},side=hu(p);const placed=placedIds();
