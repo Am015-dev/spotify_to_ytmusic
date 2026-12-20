@@ -510,3 +510,25 @@ body.t2 #t2tray .t2rvrow.big .t2wbx .wd { width: 15px; height: 15px; }
 body.t2 #t2roll.t2dice.tgt { animation: t2rollglow 1.3s ease-in-out infinite; }
 @keyframes t2rollglow { 50% { box-shadow: 0 0 0 4px #fff0a8, 0 0 32px 6px rgba(255, 215, 106, .95) !important; } }
 @media (prefers-reduced-motion: reduce) { body.t2 #t2roll.t2dice.tgt { animation: none; } }
+/* G3 round 2 (PC): hand cards stay inside the dock (2 columns, title cards when the hand is big); roll tray says what to do; labelled step strip */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body.t2 #t2tray .t2cards { margin-top: 12px !important; } body.t2 #t2tray .t2hand { flex-wrap: wrap; gap: 8px; justify-content: center; align-content: flex-start; width: 100%; flex-shrink: 0; } body.t2 #t2tray .t2cards { justify-content: flex-start; padding-top: 12px; }
+  body.t2 #t2tray .t2card { --r: 0deg !important; margin: 0 !important; box-sizing: border-box; width: calc(50% - 4px) !important; height: 176px !important; }
+  body.t2 #t2tray .t2hand:has(.t2card:nth-child(5)) .t2card { height: 84px !important; } body.t2 #t2tray .t2hand:has(.t2card:nth-child(5)) .t2card .art { display: none; }
+  body.t2 #t2tray .t2hand:has(.t2card:nth-child(5)) .t2card em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px !important; }
+  body.t2 .t2turn { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 4px 6px; padding: 6px 8px !important; height: auto !important; }
+  body.t2 .t2turn .ta { display: none !important; }
+  body.t2 .t2turn .tt { width: auto !important; height: 36px !important; display: flex !important; align-items: center; justify-content: flex-start; gap: 4px; padding: 0 4px; }
+  body.t2 .t2turn .tt .tl { font: 700 14px/1 'Alegreya Sans', sans-serif; color: #3a2410; white-space: nowrap; }
+  body.t2 .t2turn .tt.past { opacity: 1; } body.t2 .t2turn .tt.past i { opacity: .4; } body.t2 .t2turn .tt.past .tl { color: #5a4028; }   /* done steps: faded icon, label stays readable (AA) */
+  body.t2 .t2turn .tt.now .tl { color: #1a0d05; text-decoration: underline 2px #c9952e; text-underline-offset: 3px; }
+  body.t2 #board #t2rim { padding: 16px 16px 6px !important; }
+}
+body.t2 .t2turn .tt .tl { display: none; } @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 .t2turn .tt .tl { display: inline; } }
+body.t2 #t2roll .t2d.blank .t2p, body.t2 #t2roll > .t2dd > .t2p { width: 70%; height: 70%; box-shadow: none; background: none; }
+body.t2 #t2roll > .t2dd > .t2p { width: 52px; height: 52px; background: linear-gradient(150deg, #fffaf0, #e8d8b4); border-radius: 10px; box-shadow: 0 3px 6px rgba(0, 0, 0, .5); }
+body.t2 #t2roll .t2rlab { flex: 1 1 100%; text-align: center; font: 700 18px/1.2 'Alegreya Sans', sans-serif; color: #ffe9a8; text-shadow: 0 1px 2px #000; }
+/* G3 round 2: the dock is one opaque wood panel top to bottom, a little wider on big screens (the whole portrait board leaves the table's sides bare) */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2top, body.t2 #t2mat { background-color: #4a2c15 !important; } }
+@media (min-width: 1600px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 380px !important; } }
+@media (min-width: 2400px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 460px !important; } }

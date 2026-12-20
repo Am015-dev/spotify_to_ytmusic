@@ -46,3 +46,17 @@
   body.t2 #t2tray { max-height: calc(45vh - 92px); overflow-y: auto; flex-shrink: 0; }
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 1/1) { body.t2 #t2rim .t2tr em { font-size: 16px !important; } }   /* UI-BAR 1: >= 16px at >= 1024 wide */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {   /* G3: the panel sits beside the board, never on it; your dice faces fill its free bottom */
+  #twActs { box-sizing: border-box; background: #4a2c15; border-left: 0; }   /* same wood as the tray above: no dark block under short lists */
+  #twActs .twfs { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 214, 140, .3); }
+  #twActs .twfs p { margin: 0 0 6px; font-weight: 700; color: #ffd98a; }
+  #twActs .twfs li { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 16px; line-height: 1.2; } #twActs .twfs ul { list-style: none; margin: 0; padding: 0; }
+  #twActs .twfs .twd { width: 28px; height: 28px; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {   /* G3 phone: whose turn, always visible at the board's top-left corner */
+  body.t2 .t2tcap { display: block !important; position: fixed; z-index: 7; top: calc(84px + var(--sat, env(safe-area-inset-top, 0px))); left: 8px; margin: 0; padding: 4px 10px; border-radius: 12px;
+    background: rgba(26, 13, 5, .85); box-shadow: inset 0 0 0 1px #c9a24a; color: #ffe9a8; font: 700 13px/1.2 'Alegreya Sans', sans-serif; pointer-events: auto; }
+  body.t2 .t2tcap i { font-style: normal; opacity: .8; }
+}
+@media (min-width: 1600px) and (min-aspect-ratio: 1/1) { #twActs { width: 380px; } }
+@media (min-width: 2400px) and (min-aspect-ratio: 1/1) { #twActs { width: 460px; } }
