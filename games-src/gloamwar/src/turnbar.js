@@ -64,10 +64,11 @@ TW.go = function (k) {
 TW.wide = function () { return innerWidth >= 900 && innerWidth >= innerHeight; };
 TW.facesHtml = function () { var me = TW.me(), fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });
   return '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; };
-TW.howHtml = function () {   // wide PC: the turn's six steps in one cheat-sheet, so the right column is never mostly empty
-  if (!window.T2 || !T2.STEPS || !G || G.turn > 1) return '';   // UI-BAR 5/6: the cheat-sheet is for the first turn only; later it lives in Rules
+TW.howHtml = function (open) {   // wide PC: the turn's six steps in one cheat-sheet, so the right column is never mostly empty
+  if (!window.T2 || !T2.STEPS || !G) return '';
   var cur = -1; try { cur = T2.phase().i; } catch (e) { }
-  return '<div class="twhow"><p>How a turn goes</p><ol>' + T2.STEPS.map(function (st, k) { return '<li' + (k === cur ? ' class="now"' : '') + '><b>' + T2.esc(st[3]) + '</b>: ' + T2.esc(T2.STEXT[st[0]] || '') + '</li>'; }).join('') + '</ol></div>';
+  /* M1/N1: same on every state: collapsed to one line while the action list fills the column (and always after turn 1); open only where it is the one thing that fills an otherwise empty column */
+  return '<details class="twhow"' + (open ? ' open' : '') + '><summary>How a turn goes</summary><ol>' + T2.STEPS.map(function (st, k) { return '<li' + (k === cur ? ' class="now"' : '') + '><b>' + T2.esc(st[3]) + '</b>: ' + T2.esc(T2.STEXT[st[0]] || '') + '</li>'; }).join('') + '</ol></details>';
 };
 TW.paint = function () {
   var app = document.getElementById('app'); if (!app) return;
@@ -75,8 +76,10 @@ TW.paint = function () {
   if (!T2.active() || !G || G.win) { el.hidden = true; return; }
   var mine = TW.mine(), me = TW.me(), h = '';
   TW.rows = mine ? TW.opts() : [];
+  var hand = T2.has('cards') && G.hand && G.hand[me] || [];   // N2: the player's hand is always a visible row of cards (tap one to read it)
+  if (hand.length && !document.querySelector('#t2tray .t2hand .t2card')) h += '<div class="twhand"><span class="twhl">Hand: ' + hand.length + (hand.length === 1 ? ' card' : ' cards') + '</span>' + hand.map(function (cid) { return '<button type="button" class="twhc' + (CARD[cid].deck[0] === 'G' ? ' g' : '') + '" data-c="' + cid + '">' + T2.esc(CARD[cid].n) + '</button>'; }).join('') + '</div>';
   if (mine) {
-    h += '<p class="twh">' + (T2.sel >= 0 ? DICE.word(G.dice[me][T2.sel]) + ' die: its actions' : 'Choose an action') + '</p>';
+    h += '<p class="twh">' + (T2.sel >= 0 ? DICE.word(G.dice[me][T2.sel]) + ' die: its actions' : 'Choose an action') + (TW.rows.length > 1 ? '<i class="twsw"> · swipe ›</i>' : '') + '</p>';
     h += TW.rows.map(function (o, k) {
       return '<button type="button" class="twr" data-k="' + k + '"' + (o.rid ? ' data-rid="' + o.rid + '"' : '') + '>' + T2.dieHtml(o.f, 'twd', '', 26) +
         '<span class="twt"><b>' + T2.esc(o.t) + '</b><em>' + T2.esc(o.s) + '</em></span></button>';
@@ -85,15 +88,16 @@ TW.paint = function () {
   } else if (!SIMPLE.pending && G.phase === 'act' && !human(sideToAct(G))) h += '<p class="twh">' + T2.rival() + ' is moving</p>';
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
-  if (TW.wide()) h += TW.howHtml();
+  if (TW.wide()) h += TW.howHtml(!TW.rows.length);
   if (h && TW.wide() && !T2.wide3()) h += TW.facesHtml();   // G3: what each of your die faces does fills the column's free bottom (wide PC: the left column, T2.side)
   el.innerHTML = h; el.hidden = !h;
   if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = ''; }
   else {   // PC: the free part of the side column, under the tray's own contents (rival dice, hand, your dice)
-    var lo = 0; [].forEach.call(document.querySelectorAll('#t2tray > *'), function (c) { var q = c.getBoundingClientRect(); if (q.height) lo = Math.max(lo, q.bottom); });
+    var lo = 0; [].forEach.call(document.querySelectorAll('#t2tray > *, #t2mat'), function (c) { var q = c.getBoundingClientRect(); if (q.height) lo = Math.max(lo, q.bottom); });
     el.style.bottom = ''; el.style.top = lo ? Math.round(lo + 6) + 'px' : '';
     var fsb = el.querySelector('.twfs'); if (fsb && el.scrollHeight > el.clientHeight + 1) fsb.remove();   var hw = el.querySelector('.twhow'); if (hw && el.scrollHeight > el.clientHeight + 1) hw.remove();   // no room: the actions come first
   }
+  [].forEach.call(el.querySelectorAll('.twhc'), function (b) { b.onclick = function () { T2.cardZoom(b.getAttribute('data-c')); }; });
   [].forEach.call(el.querySelectorAll('.twr'), function (b) {
     b.onclick = function () { TW.go(+b.getAttribute('data-k')); };
     b.onmouseenter = b.onfocus = function () { TW.peek(b.getAttribute('data-rid')); };

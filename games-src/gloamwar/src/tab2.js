@@ -215,12 +215,13 @@ T2.corners = function () {   // the map's 4 corners on screen (the tilt makes th
   var q = [].map.call(L.children, function (r) { var o = r.getBoundingClientRect(); return { x: o.left, y: o.top }; });
   return { tl: q[0], tr: q[1], bl: q[2], br: q[3], l: Math.max(q[0].x, q[2].x), r: Math.min(q[1].x, q[3].x), t: Math.max(q[0].y, q[1].y), b: Math.min(q[2].y, q[3].y) };
 };
-T2.fitAll = function () {   // the board fills its place on the table edge to edge (a little tilt); Table view shows the whole map. Pinch or drag to look around
+T2.fitAll = function () {
+  T2.topExtra = 0;   // the board fills its place on the table edge to edge (a little tilt); Table view shows the whole map. Pinch or drag to look around
   var b = document.getElementById('board'), svg = document.querySelector('#map svg'); if (!b || !b.clientWidth || !svg) return; try { if (window.TB && TB.setTilt && document.getElementById('tilt')) TB.setTilt(); } catch (e) { }
   var whole = !T2.small(), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : 60; /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
-    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 104) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
+    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 104) - th) / (c.b - c.t)) : Math.min(Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01, 1.5 * k1 / MV.k);   /* N1: small chapters never zoom past ~1.5x the whole map */
     MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; } MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
     q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + (bb.height - th) / 2) - (q.top + q.height / 2); MV.apply();
   }
@@ -229,19 +230,25 @@ T2.fitAll = function () {   // the board fills its place on the table edge to ed
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
-      if (u) { var bz = b.getBoundingClientRect(), fz = Math.max(1, Math.min(1.6, Math.min(bz.width / (u.r - u.l), bz.height / (u.b - u.t)) * .96)); if (fz > 1.02) { var cx = (u.l + u.r) / 2 - bz.left, cy = (u.t + u.b) / 2 - bz.top; MV.tx = cx - (cx - MV.tx) * fz; MV.ty = cy - (cy - MV.ty) * fz; MV.k *= fz; MV.apply(); MV.tx += bz.width / 2 - cx; MV.ty += bz.height / 2 - cy; MV.apply(); T2.keepIn(); MV.apply(); T2.allK = MV.k; try { MV.labels(); } catch (e) { } return; } }
+      var co = document.getElementById('company'), cq = co && co.getBoundingClientRect(); if (u && cq && cq.width) { u.l = Math.min(u.l, cq.left); u.r = Math.max(u.r, cq.right); u.t = Math.min(u.t, cq.top); u.b = Math.max(u.b, cq.bottom); }   /* N1: the hero, its ? marker and every lit region stay in frame */
+      if (u) { var bz = b.getBoundingClientRect(), fz = Math.max(1, Math.min(1.6, 1.5 * k1 / MV.k, Math.min(bz.width / (u.r - u.l), bz.height / (u.b - u.t)) * .96));   /* never more than ~1.5x the whole-map view */ if (fz > 1.02) { var cx = (u.l + u.r) / 2 - bz.left, cy = (u.t + u.b) / 2 - bz.top; MV.tx = cx - (cx - MV.tx) * fz; MV.ty = cy - (cy - MV.ty) * fz; MV.k *= fz; MV.apply(); MV.tx += bz.width / 2 - cx; MV.ty += bz.height / 2 - cy; MV.apply(); T2.keepIn(); MV.apply(); T2.headroom(); T2.allK = MV.k; try { MV.labels(); } catch (e) { } return; } }
     }
     var fr = T2.focusRid(), g = fr && document.getElementById('rg-' + fr);
     if (g) { var gq = g.getBoundingClientRect(), bb2 = b.getBoundingClientRect(); MV.tx += (bb2.left + bb2.width / 2) - (gq.left + gq.width / 2); MV.ty += (bb2.top + bb2.height / 2) - (gq.top + gq.height / 2); }
-    T2.keepIn(); MV.apply();
+    T2.keepIn(); MV.apply(); T2.headroom();
   }
   T2.allK = MV.k; try { MV.labels(); } catch (e) { }
+};
+T2.headroom = function () {   // N1: the relic's ? marker (60px above the hero) is never cut by the board's top edge; a strip of table wood is better than a cropped marker
+  var b = document.getElementById('board'), co = document.getElementById('company'), q = co && co.getBoundingClientRect(); if (!b || !q || !q.width) return;
+  var rim = document.getElementById('t2rim'), rq = rim && rim.getBoundingClientRect(), top = Math.max(b.getBoundingClientRect().top, rq && rq.height ? rq.bottom : 0) + 6;   // below the printed tracks
+  var need = top - q.top; if (need > 0) { T2.topExtra = (T2.topExtra || 0) + need; MV.ty += need; MV.apply(); }
 };
 T2.keepIn = function () {   // no wood inside the board: the map's projected corners stay outside the board's edges
   var b = document.getElementById('board'); if (!b) return;
   for (var it = 0; it < 2; it++) { MV.apply(); var bb = b.getBoundingClientRect(), c = T2.corners(); if (!c) return;
     if (c.r - c.l >= bb.width - 1) { if (c.l > bb.left) MV.tx -= c.l - bb.left; else if (c.r < bb.right) MV.tx += bb.right - c.r; }
-    if (c.b - c.t >= bb.height - 1) { if (c.t > bb.top) MV.ty -= c.t - bb.top; else if (c.b < bb.bottom) MV.ty += bb.bottom - c.b; } }
+    if (c.b - c.t >= bb.height - 1) { var ex = T2.topExtra || 0; if (c.t > bb.top + ex) MV.ty -= c.t - bb.top - ex; else if (c.b < bb.bottom) MV.ty += bb.bottom - c.b; } }
 };
 T2.core = function () {   // the heart of a small chapter: its camera place, goals, marks and the relic, one step out
   var on = {}, src = [];
@@ -608,7 +615,7 @@ T2.paint = function () {
 T2.edges = function () { var E = document.getElementById('t2edge'); if (E) E.remove(); };
 T2.camGuard = function () {   // review 11: other layers (story camera, focus on a rival move) may move the map; unless the player moved it, the board snaps back to the table view
   var b = document.getElementById('board'); if (!b) return; if (!b._cg) { b._cg = 1; ['wheel', 'touchmove', 'pointermove'].forEach(function (k) { b.addEventListener(k, function (e) { if (k !== 'pointermove' || e.buttons) T2.userCam = Date.now(); }, { passive: true }); }); }
-  if (T2.userCam && Date.now() - T2.userCam < 20000) return; if (T2.small()) { T2.keepIn(); MV.apply(); return; }
+  if (T2.userCam && Date.now() - T2.userCam < 20000) return; if (T2.small()) { T2.keepIn(); T2.headroom(); MV.apply(); return; }
   var c = T2.corners(), bq = b.getBoundingClientRect(); if (!c) return;
   if (c.l < bq.left - 4 || c.r > bq.right + 4 || c.t < bq.top - 4 || c.b > bq.bottom + 4 || Math.abs(MV.k - (T2.allK || MV.k)) > .01) T2.fitAll();
 };
@@ -937,7 +944,7 @@ T2.wire = function () {
   if (window.ARC && ARC.evCard) { var _ev = ARC.evCard; ARC.evCard = function () { if (!T2.active() || T2.fateTap) { T2.fateTap = false; return _ev.apply(this, arguments); } if (!T2.fate) { T2.fate = true; T2.sfx('card'); setTimeout(render, 0); } return false; }; }
   var _mf = MV.focus; MV.focus = function () { if (T2.active() && !T2.camOK) return; return _mf.apply(this, arguments); };   // no camera jumps on the table: only the player moves it
   var _ms = MV.setTarget; MV.setTarget = function (rid, rids, pan) { if (T2.active() && !T2.camOK) return _ms.call(this, null, []); return _ms.apply(this, arguments); };
-  var _mc = MV.clamp; MV.clamp = function () { _mc.apply(this, arguments); var wc = T2.wholeCam, bd = document.getElementById('board'); if (wc && bd && MV.k < wc.k * 1.1 && bd.clientWidth === wc.w && bd.clientHeight === wc.h) { MV.k = wc.k; MV.tx = wc.tx; MV.ty = wc.ty; } if (T2.active() && T2.view === 'all' && T2.fitted && !T2.inKeep) { T2.inKeep = true; try { T2.keepIn(); } finally { T2.inKeep = false; } } };
+  var _mc = MV.clamp; MV.clamp = function () { var want = MV.ty; _mc.apply(this, arguments); if (T2.topExtra && want > MV.ty) MV.ty = Math.min(want, MV.ty + T2.topExtra);   /* N1: room above the map for the relic's ? marker */ var wc = T2.wholeCam, bd = document.getElementById('board'); if (wc && bd && MV.k < wc.k * 1.1 && bd.clientWidth === wc.w && bd.clientHeight === wc.h) { MV.k = wc.k; MV.tx = wc.tx; MV.ty = wc.ty; } if (T2.active() && T2.view === 'all' && T2.fitted && !T2.inKeep) { T2.inKeep = true; try { T2.keepIn(); } finally { T2.inKeep = false; } } };
   if (window.TB && TB.ANG) { var _ang = TB.ANG; TB.ANG = function () { return T2.active() ? (innerWidth < 900 ? 14 : 18) : _ang(); }; }
   var _start = startGame; startGame = function (o) { T2.lastSig = null; T2.rings = {}; T2.res = null; T2.last = null; T2.flash = null; T2.showMe = 0; T2.sel = -1; T2.from = null; T2.split = null; T2.lamp = false; T2.snap = null; T2.rc = []; T2.fate = false; T2.bkey = ''; T2.fitted = false; T2.view = 'all'; return _start.apply(this, arguments); };
 })();
