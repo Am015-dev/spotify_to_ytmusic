@@ -239,3 +239,14 @@ html.ph .ppop .ph-body,html.ph .ppop .ph-body *{font-size:max(16px,1em)!importan
 .gxc-sc-title{font-size:16px!important}
 /* a message card covers the whole dock: the strip under it is not a live control, so hide it (nothing sits hidden under the card) */
 html.ph .gx-dock:has(#pc:not([hidden])) #ps{visibility:hidden}
+/* lesson mode on a phone: the card has its own Close; the floating Lessons pill must not cover the Crews dock button */
+html.ph-p.twl .gxst-q.gxst-qfix{display:none!important}
+/* phone result card: no art banner, the reason first, standings compact, the body scrolls above the pinned button row */
+html.ph .tw-endart{display:none}
+html.ph #pc .prompt[data-over]{display:flex;flex-direction:column;padding-bottom:4px}
+html.ph #pc .prompt[data-over] h4{margin:0 0 4px;font-size:1.15rem}
+html.ph #pc .prompt[data-over] .warn-l{order:-1;margin:0 0 6px;font-size:15px;line-height:1.25}
+html.ph #pc .prompt[data-over] [data-stats]{display:none}
+html.ph #pc .prompt[data-over] p{margin:2px 0;font-size:14px}
+html.ph #pc .prompt[data-over] .crews{margin:4px 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:13px;line-height:1.2}
+html.ph #pc .prompt[data-over] .row{order:99;margin-top:auto}
