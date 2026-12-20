@@ -46,13 +46,13 @@ var WHT = (function () {
   var numw = function (n) { return NUMW[n] || String(n); };
 
   // ------------------------------------------------------------------ pieces
-  function art(stem, cls) { var u = window.WHART && WHART.url(stem); if (!u) return null; var i = el('img', cls || 'wht-art'); i.src = u; i.alt = ''; i.draggable = false; i.onerror = function () { i.remove(); }; return i; }
+  function art(stem, cls, fb) { var u = window.WHART && WHART.url(stem); if (!u) return null; var i = el('img', cls || 'wht-art'); i.alt = ''; i.draggable = false; i.onerror = function () { if (fb && i.parentNode) i.replaceWith(fb()); else i.remove(); }; i.src = u; return i; }   // fb: drawn fallback when the file fails
   function cardFace(id, o) {   // a small card on the table: picture, name, size pictogram (numbers live on the card zoom)
     o = o || {};
     var c = (window.WH && WH.CARD[id]) || {}, ty = c.type || 'other';
     var e = el('div', 'wht-card wht-' + ty + ((c.name || '').length > 13 ? ' wht-long' : '')); e.setAttribute('data-k', 'c-' + id);
     var pic = el('div', 'wht-cpic'); var stem = ty === 'animal' ? 'a-' + id.slice(1) : ty === 'sponsor' ? 's-' + id.slice(1) : ty === 'project' ? 'p-' + id.slice(1) : null;
-    var im = stem && art(stem), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(typeIcon(ty));
+    var im = stem && art(stem, null, function () { return typeIcon(ty); }), emo = (ty === 'animal' || ty === 'sponsor') && window.WHART && WHART.emoji && WHART.emoji(id); if (im) pic.appendChild(im); else if (emo) { pic.classList.add('wht-emopic'); var es = el('span', 'wht-cemo'); es.setAttribute('data-e', emo); es.setAttribute('role', 'img'); es.setAttribute('aria-label', c.name || ''); pic.appendChild(es); } else pic.appendChild(typeIcon(ty));
     e.appendChild(pic);
     var cn = c.name || nm(id); e.appendChild(el('div', 'wht-cname' + (/\S{7,}/.test(cn) ? ' wht-lw' : ''), cn));   // a long word gets a tighter face instead of splitting mid-word
     if (ty === 'animal' && window.WHART && WHART.icon) {   // its continent and kind as small round icons on the picture (the goals talk about them)
@@ -357,7 +357,7 @@ var WHT = (function () {
       var c = el('button', 'wht-act' + (p.up[a] ? ' wht-up' : '')); c.type = 'button'; c.style.setProperty('--ac', ACTCOL[a]);
       c.setAttribute('data-k', 'act-' + seat + '-' + a);
       if (seat === H) c.setAttribute('data-act', a); c.setAttribute('aria-label', ACT[a] + ' card in slot ' + (i + 1) + ': ' + POWER[a]);
-      var im = art(ACTIMG[a], 'wht-aart'); if (im) c.appendChild(im);
+      var noArt = function () { return el('span', 'wht-aart wht-anone'); }; c.appendChild(art(ACTIMG[a], 'wht-aart', noArt) || noArt());   // empty slot keeps the picture column, so the label never slides under the slot badge
       if (seat === H) { c.appendChild(el('b', 'wht-an', (ph || (p.up[a] && innerHeight < 520)) && a === 'assoc' ? 'Assoc.' : ACT[a])); c.appendChild(el('span', 'wht-apow', ph ? POWERPH[a] : POWER[a])); }
       else if (view === 'rival') c.appendChild(el('b', 'wht-an wht-ran', ph && a === 'assoc' ? 'Assoc.' : ACT[a]));
       if (p.up[a]) c.appendChild(el('span', 'wht-upmark', 'II'));

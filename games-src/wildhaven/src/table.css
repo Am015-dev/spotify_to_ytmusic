@@ -887,8 +887,8 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc .wht-acts .wht-an { padding-left: 8px; }
 .wht-cico { display: grid; place-items: center; height: 100%; color: rgba(43, 36, 24, .55); }
 .wht-cico svg { width: 46%; max-width: 44px; height: auto; max-height: 70%; }
-.wht-evlog { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: rgba(251, 244, 226, .9); color: #2b2418; font-size: 15px; line-height: 1.3; box-sizing: border-box; }
-.wht-evlog b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.wht-evlog { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: #fbf4e2 !important; color: #2b2418 !important; opacity: 1 !important; filter: none !important; font-size: 15px; line-height: 1.3; box-sizing: border-box; }
+.wht-evlog b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #4a3f2a; margin-bottom: 4px; }
 .wht-evlog ul { margin: 0; padding-left: 18px; } .wht-evlog li { margin: 3px 0; }
 #wht.wht-ph.wht-peekon .wht-hand { --cw: 92px; --ch: 124px; }
 #wht.wht-ph.wht-peekon .wht-hand .wht-cname { font-size: 13px !important; }
@@ -896,3 +896,11 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #gxse .gxse-b { border: 2px solid rgba(255, 255, 255, .5); }
 .wh-rdet > summary { justify-content: center; min-height: 44px; border: 2px solid #8a7a52; border-radius: 12px; background: #fffaf0; color: var(--ink); list-style: none; }
 .wh-rdet > summary::-webkit-details-marker { display: none; }
+/* critic r3: an action card with no picture keeps an empty picture slot (label stays clear of the slot badge) */
+.wht-anone { display: block; background: rgba(43, 36, 24, .1); border-radius: 6px; }
+/* critic r3: a hand card whose art is missing shows its type icon, ~48px at 40% */
+.wht-cico { color: rgba(43, 36, 24, .4); }
+.wht-cico svg { width: 48px; max-width: 60%; max-height: 70%; }
+/* critic r3: the phone hand pile says it opens: 13px hint with an up chevron */
+.wht-ph .wht-ghint { font-size: 13px; line-height: 15px; top: -16px; left: -34px; }
+.wht-ph .wht-ghint::after { content: ' \25B2'; font-size: 10px; vertical-align: 1px; }
