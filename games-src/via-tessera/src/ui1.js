@@ -192,7 +192,7 @@ function labelScale(k) {
   labs.sort(function (a, b) { return rank(a) - rank(b); });
   $('#map').classList.toggle('far', k > 1.7);   // region names only once zoomed in
   // pieces no label may cover: city discs and house slots, region markers, carts and ships (a label never hides another place's piece)
-  var obst = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring, #map .city .house, #map .prov .mk, #map .col')).map(function (e) { var cc = e.getAttribute('data-cc'); return { g: e.closest('.city, .prov') || (cc && document.querySelector('#map .city[data-c="' + cc + '"]')) || null, r: e.getBoundingClientRect() }; });
+  var obst = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring, #map .city .house, #map .prov .mk, #map .col, #hand .cd, #race, #mktzone')).map(function (e) { var cc = e.getAttribute('data-cc'); return { g: e.closest('.city, .prov') || (cc && document.querySelector('#map .city[data-c="' + cc + '"]')) || null, r: e.getBoundingClientRect() }; }).filter(function (d) { return d.r.width > 0; });   // the hand, player panel and market sit over the map too
   var discs = obst.filter(function (d) { return d.g && d.g.classList.contains('city'); });
   var bx = $('#board').getBoundingClientRect();   // a label cut by the screen edge is hidden until you pan to it
   LB.forEach(function (o) { if (o.t !== 'k') return; var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; else if (q.width) box.push(q); });   // cost badges that stay are obstacles for labels
@@ -224,7 +224,8 @@ function setView(v, anim) {
   var bb = boardBox(), asp = bb.h / bb.w;
   v.w = Math.max(260, Math.min(containW(), v.w)); v.h = v.w * asp;   // never zoom out past the point where the map fills the screen
   // keep some of the map in view
-  v.x = v.w >= VTART.W ? (VTART.W - v.w) / 2 : Math.max(0, Math.min(VTART.W - v.w, v.x)); var fb = freeBox(), kk = v.w / bb.w; v.y = v.h >= VTART.H + (fb.top + fb.bot) * kk ? (VTART.H - v.h) / 2 - (fb.top - fb.bot) * kk / 2 : Math.max(-fb.top * kk, Math.min(VTART.H - v.h + fb.bot * kk, v.y));   // the mosaic always fills the board
+  var sd = sideBands(bb);   // wide screens: the whole map centres between the player panel and the market column
+  v.x = v.w >= VTART.W ? (VTART.W - v.w) / 2 - (sd.l - sd.r) / 2 * (v.w / bb.w) : Math.max(0, Math.min(VTART.W - v.w, v.x)); var fb = freeBox(), kk = v.w / bb.w; v.y = v.h >= VTART.H + (fb.top + fb.bot) * kk ? (VTART.H - v.h) / 2 - (fb.top - fb.bot) * kk / 2 : Math.max(-fb.top * kk, Math.min(VTART.H - v.h + fb.bot * kk, v.y));   // the mosaic always fills the board
   UI.view = v;
   $('#map').setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + v.w.toFixed(1) + ' ' + v.h.toFixed(1));
   growHits(v.w / bb.w); labelScale(v.w / bb.w);   // labels are measured on the new view
@@ -272,9 +273,17 @@ function coverW() { var bb = boardBox(); return Math.min(VTART.W, VTART.H * bb.w
 // first view: the map fills the screen; on a phone, centred on the capital (drag to look around)
 // widest view: the whole map sits inside the free area (between the top bar and the dock), the table shows around it
 function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return (bb.w >= 1200 ? 0.93 : 1) * Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
+// screen px taken by the player panel (left) and the market column (right) on wide screens; 0 elsewhere
+function sideBands(bb) {
+  if (bb.w < 1200 || bb.h < 600) return { l: 0, r: 0 };
+  var rr = $('#race').getBoundingClientRect(), mz = $('#mktzone'), mq = mz ? mz.getBoundingClientRect() : { width: 0 };
+  return { l: rr.width ? rr.right : 0, r: mq.width ? bb.w - mq.left : innerHeight >= 700 ? 206 : 0 };   // before the market column is drawn, reserve its footprint
+}
 function fitMap() {
   var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
   if (bb.w < 600 && bb.h > bb.w) w = Math.min(w, VTART.W * bb.w / (bb.w - 12));   // phone upright: the whole map width is in view on first look (zoom and drag go in from there)
+  var sd = sideBands(bb), fb = freeBox();
+  if (sd.l || sd.r) { var mw = Math.min(bb.w - sd.l - sd.r - 24, (bb.h - fb.top - 8) * VTART.W / VTART.H); if (mw > 0) w = Math.min(w, VTART.W * bb.w / mw); }   // wide screens: the map fills the gap between panel and market (it may run under the centred hand)
   animView({ x: cap.x - w / 2, y: cap.y - w * bb.h / bb.w / 2, w: w });
 }
 function homeView() {

@@ -429,7 +429,10 @@ html body .gxst-q.gxst-qfix { font-size: 14px !important; }
   #start .panel > p { grid-column: 2; grid-row: 2; font-size: 22px !important; margin: 0; }
   #start .tgrid { grid-column: 2; grid-row: 3; display: grid; gap: 10px; }
   #start .tgrid .btn { min-height: 56px; font-size: 19px !important; margin: 0; }
+  #start .title-art h1 { display: none; }   /* the name heads the menu column; the art shows the map alone */
+  #start .tname { display: block; grid-column: 2; grid-row: 1; align-self: end; margin: 0; font: 700 60px/1 var(--serif); letter-spacing: .05em; color: var(--ink); }
 }
+.tname { display: none; }
 .title-art h1 { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; padding: 6px 24px; border-radius: 12px; background: rgba(27,20,14,.86); }
 /* phone upright: seven fanned cards leave ~44px each, so the name (13px) runs up the visible left edge of every card */
 @media (max-width: 599px) and (min-height: 521px) {

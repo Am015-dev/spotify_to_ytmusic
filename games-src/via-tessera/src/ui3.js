@@ -24,7 +24,7 @@ function showTitle() {
   var s = $('#start'), sv = LS.get('save'), has = false;
   try { var o = JSON.parse(sv); has = o && o.G && o.G.phase === 'play'; } catch (e) { }
   var art = UI.mosaic || (UI.mosaic = VTART.mosaic(D, 2));
-  s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div>' +
+  s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div><h2 class="tname">Via Tessera</h2>' +
     '<p>Spread carts and ships. Build, trade, win patrons.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
