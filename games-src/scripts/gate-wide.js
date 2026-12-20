@@ -182,7 +182,13 @@ async function layoutAt(page) {
   const GX = 64, GY = 36, px = await page.evaluate(PIXELS, { b64: await shotB64(page), texts: null, GX, GY });
   return page.evaluate(LAYOUT, { GX, GY, px });
 }
+// Settle: button art (border-image) and card fades paint a frame late, so a finding must survive a second sample 1.5 s later
+// (a defect that is still there is reported; only a one-frame paint race is dropped).
 async function contrast(page) {
+  const a = await contrastOnce(page); if (!a.px.length && !a.axe.some(x => !x.err)) return a;
+  await sleep(1500); await page.evaluate(LIB).catch(() => { }); return contrastOnce(page);
+}
+async function contrastOnce(page) {
   const texts = await page.evaluate(TEXTS); if (!texts.length) return { px: [], axe: [] };
   const h = await page.addStyleTag({ content: HIDE_CSS }); await sleep(120); const b64 = await shotB64(page); await h.evaluate(e => e.remove());
   const px = await page.evaluate(PIXELS, { b64, texts, GX: 0, GY: 0 });
@@ -235,7 +241,9 @@ async function gateGame(browser, base, slug) {
       let stuck = 0;
       while (R.flow.actions < NACT && stuck < 16) {
         const r = await page.evaluate(async () => { try { const L = await GXDEV_ACT('legal', {}); if (!Array.isArray(L) || !L.length) return { wait: 1 }; await GXDEV_ACT('move', { index: 0 }); return { ok: 1 }; } catch (e) { return { err: String(e && e.message || e).slice(0, 120) }; } }).catch(e => ({ err: String(e.message).slice(0, 120) }));
-        if (r.ok) { R.flow.actions++; stuck = 0; await sleep(500); await page.evaluate(LIB).catch(() => { }); snaps.push({ ph: await phaseKey(page), b: await page.evaluate(BUTTONS).catch(() => []) }); (await page.evaluate(COACH).catch(() => [])).forEach(m => coach.add(m));
+        if (r.ok) { R.flow.actions++; stuck = 0; await sleep(500); await page.evaluate(LIB).catch(() => { }); { // settle: snapshot only once the buttons stop moving (two samples 350 ms apart agree), so a mid-animation frame is not read as a side/order change
+            let b0 = await page.evaluate(BUTTONS).catch(() => []), b1 = b0; for (let t = 0; t < 8; t++) { await sleep(350); b1 = await page.evaluate(BUTTONS).catch(() => []); if (JSON.stringify(b0.map(x => [x.l, Math.round(x.x / 8), Math.round(x.y / 8)])) === JSON.stringify(b1.map(x => [x.l, Math.round(x.x / 8), Math.round(x.y / 8)]))) break; b0 = b1; }
+            snaps.push({ ph: await phaseKey(page), b: b1 }); } (await page.evaluate(COACH).catch(() => [])).forEach(m => coach.add(m));
           if (R.flow.actions % 6 === 0) { const L = await layoutAt(page); L.covered.forEach(m => F('covered', 'after ' + R.flow.actions + ' actions: ' + m)); } }
         else if (r.err && !/rival|wait|\bai\b|not your|not a human|thinking|busy|animat/i.test(r.err)) { if (/game over/i.test(r.err)) break; F('flow', 'action ' + (R.flow.actions + 1) + ': ' + r.err); break; }
         else { stuck++; await sleep(700); }
@@ -263,6 +271,8 @@ async function gateGame(browser, base, slug) {
         if (!ptr.length) out.push('lesson ' + id + ': no pointer target at all (bubble points at nothing)');
         for (let k = 0; k < hs.length; k++) {
           try { GXST.hint(); } catch (e) { } await wait(400); const h = hs[k]; if (!(h && typeof h === 'object' && h.target)) continue;
+          // settle: a target such as a rival-triggered choice may open a few seconds after the hint; wait up to 6 s for it (never visible = still a failure)
+          for (let w = 0; w < 24 && !(GXST.state() && GXST.state().target); w++) await wait(250);
           const st = GXST.state(), tg = typeof h.target === 'string' ? h.target : 'fn';
           if (!st.target) { out.push('lesson ' + id + ' hint ' + (k + 1) + ': target ' + tg + ' not visible'); continue; }
           if (!inVp(st.target)) out.push('lesson ' + id + ' hint ' + (k + 1) + ': target ' + tg + ' outside the viewport');

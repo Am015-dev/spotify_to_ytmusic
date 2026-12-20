@@ -272,3 +272,4 @@ html.ph #ob #obmid:has(.intro){top:auto;bottom:calc(10px + var(--sab,0px));trans
 html.ph #ob #obmid:has(.intro) #choice{max-height:none;width:100%}
 html.ph #ob:has(#obmid .intro) #dicewrap,html.ph #ob:has(#obmid .intro) #obact{visibility:hidden}
 @media (max-height:700px){html.ph #choice .bfintro .goal .how{display:none}html.ph #choice .bfintro .goal{margin:4px 0 0}}
+html.sk #choice .intro .acts .btn.primary{color:#1a1320!important;text-shadow:0 1px 0 rgba(255,255,255,.35)!important}   /* gate contrast: light text on the orange go-button art was 2.98:1; dark text is 5+:1 on every part of the art */
