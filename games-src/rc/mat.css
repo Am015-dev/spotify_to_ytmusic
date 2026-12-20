@@ -106,3 +106,20 @@ html.bf #phview #phlabel{max-height:none!important;height:auto!important}
 .morep .online>summary::-webkit-details-marker{display:none}.morep .online>summary::marker{content:''}
 .morep .gxt-menu{width:100%;max-width:none}
 @media (max-width:700px){.morep{margin:8px 0}.morep>.mb,.morep .mb{margin:6px 0}.morep .btn,.morep .online>summary,.morep .gxt-menu{width:100%}#modal .mbox.start{padding-bottom:24px}}
+/* critic 6: phone choice sheet scrolls from the top and cards are compact so both are visible and tappable */
+@media (max-width:600px){
+ html.bf #bf{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ html.bf .bf-opts{gap:8px}
+ html.bf .bf-opts .btn{min-height:52px;padding:6px 12px;flex:0 0 auto}
+ html.bf .bf-opts .opt .ol{font-size:17px}
+ html.bf .bf-opts .opt .os{font-size:14px}
+ html.bf #bf .qwarn{font-size:14px;line-height:1.25;margin:0 0 4px}
+}
+/* critic 6: phone title cards in one row share one height */
+@media (max-width:600px){
+ #modal .mbox.start .morep::details-content{align-items:stretch}
+ #modal .mbox.start .morep>.mb,#modal .mbox.start .morep .gxt-menu,#modal .mbox.start .morep .online{height:100%}
+ #modal .mbox.start .morep .btn,#modal .mbox.start .morep .online>summary,#modal .mbox.start .morep .gxt-menu .tutb{height:100%;min-height:72px;font-size:13px}
+}
+/* critic 6: camp job stands out in the dock */
+.gx-dock .jc[data-place*="camp"]{border-color:#c99a35;box-shadow:inset 4px 0 0 #c99a35}
