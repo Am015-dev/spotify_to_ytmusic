@@ -408,3 +408,11 @@ html.short #sc .tr span:nth-child(2){display:none}
 #crew.zm .sg.cmp .plate.glow,#crew.zm.tight .sg.cmp .plate.glow{height:44px}
 #crew.zm .sg.zx .plate.glow,html.sk-plate #crew.zm .sg.zx .plate.glow{width:44px;min-height:44px;max-height:none}
 #crew.zm .sg.cmp .tile{min-width:22px}
+/* very large screens: every seat sits on its own workbench panel that fills the felt, with the wires as big as the room allows */
+@media (min-width:1500px) and (min-height:850px){
+ #crew{padding:8px 14px;column-gap:14px}
+ #crew .sg{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:34px 12px 12px;justify-content:center}
+ #crew.two{align-content:stretch}#crew.two .sg{height:100%;box-sizing:border-box}
+ #mine .sg.me{background:rgba(8,18,30,.72);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 14px 14px;width:min(1180px,96%);box-sizing:border-box;margin:0 auto}
+ #mine{padding-top:6px}
+}

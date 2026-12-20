@@ -881,3 +881,18 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-ph .wht-evcard .wh-evopts .wh-evopt { min-height: 40px; margin-top: 0; padding: 3px 10px; gap: 0; }
 #wht.wht-ph .wht-evcard .wh-evopts .wh-evopt b { font-size: 14px; }
 #wht.wht-ph .wht-evcard .wh-evopts .wh-evopt span { font-size: 12px; }
+
+/* critic r2 (20 Dec): label room beside the number badge; type icon in an empty art slot; event log under the seat maps; phone hand peek at >= 90 px */
+.wht-an { padding-left: 6px; box-sizing: border-box; }
+#wht.wht-pc .wht-acts .wht-an { padding-left: 8px; }
+.wht-cico { display: grid; place-items: center; height: 100%; color: rgba(43, 36, 24, .55); }
+.wht-cico svg { width: 46%; max-width: 44px; height: auto; max-height: 70%; }
+.wht-evlog { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: rgba(251, 244, 226, .9); color: #2b2418; font-size: 15px; line-height: 1.3; box-sizing: border-box; }
+.wht-evlog b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.wht-evlog ul { margin: 0; padding-left: 18px; } .wht-evlog li { margin: 3px 0; }
+#wht.wht-ph.wht-peekon .wht-hand { --cw: 92px; --ch: 124px; }
+#wht.wht-ph.wht-peekon .wht-hand .wht-cname { font-size: 13px !important; }
+.wht-ph .wht-ghint { position: absolute; left: -26px; right: -4px; top: -15px; z-index: 6; text-align: center; font: 800 11px/14px system-ui, sans-serif; color: #fbf4e2; background: #2b2418; border-radius: 8px; padding: 0 4px; white-space: nowrap; pointer-events: none; }
+#gxse .gxse-b { border: 2px solid rgba(255, 255, 255, .5); }
+.wh-rdet > summary { justify-content: center; min-height: 44px; border: 2px solid #8a7a52; border-radius: 12px; background: #fffaf0; color: var(--ink); list-style: none; }
+.wh-rdet > summary::-webkit-details-marker { display: none; }
