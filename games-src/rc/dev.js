@@ -32,6 +32,7 @@
     return o; }
   function boost(m) { var e = m.pile ? pileAdd(m.pile) : m.skill ? useSkill(m.who, m.skill) : m.item ? useItem(m.item) : discUse(m.disc); if (e) throw new Error(e); return { boosted: m.title }; }
   window.GXDEV_ACT = function (name, args) {
+    window.GXDEV_FAST = 1; // bot/dev driving: three3d.js skips its 3D frames (software GL in headless costs ~0.8 s per frame)
     args = args || {};
     if (name === 'list') return { actions: { legal: 'while planning: place-a-pawn moves [{i, move:{pawn, tile, type, tgt, alt, title}}]', move: '{index} or {move}: place that pawn on that job (place(), then refresh)', suggest: 'plan it for me (suggestPlan)', press: 'play the story on to the next decision (Start day / Continue / Next day)', newGame: '{scen?, diff?}: start a game from the current setup (beginGame)' } };
     if (name === 'newGame') { if (args.scen) UI.setup.scen = args.scen; if (args.diff) UI.setup.diff = args.diff; if (args.seed != null) DEFSEED = args.seed; beginGame(); return { ok: true }; }

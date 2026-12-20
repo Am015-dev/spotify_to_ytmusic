@@ -571,7 +571,7 @@ function bolt(){const R=Math.random;const c=V3.center||V3.look;const a=R()*6.28,
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(6,6.5,9),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:THREE.DoubleSide}));
   m.position.set(x,-.55,z);m.lookAt(V3.cam.position.x,-.55,V3.cam.position.z);m.frustumCulled=false;V3.scene.add(m);if(V3.boltM){V3.scene.remove(V3.boltM);V3.boltM.geometry.dispose()}V3.boltM=m;V3.boltT=0;
   V3.skyM.uniforms.uFD.value.set(x-V3.cam.position.x,18,z-V3.cam.position.z).normalize();V3.boltL.position.set(x,30,z);V3.boltL.target.position.copy(c)}
-function loop3D(){(PH?PH.raf:requestAnimationFrame)(loop3D);
+function loop3D(){(PH?PH.raf:requestAnimationFrame)(loop3D);if(window.GXDEV_FAST)return;
   // the frame-time watch and step-down now live in PerfHUD (p95 over 2 s; see perfhud.js); PerfHUD.raf also throttles this loop to 10 fps when idle
   const covered=UI.modal==='start';const moving=V3.tweens.length||V3.fx.length||V3.flash>0||V3.drag||PH&&PH.testing;
   // ~30 fps of idle life, full rate while things move, a slow trickle behind the start screen
