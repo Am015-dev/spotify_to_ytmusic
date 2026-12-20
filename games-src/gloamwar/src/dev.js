@@ -12,6 +12,10 @@
 (function () {
   var q = new URLSearchParams(location.search);
   if (q.get('dev') !== '1' && !/-devreport$/.test(q.get('scn') || '')) return;
+  setInterval(function () {   // phone: the dev Bug tabs sit side by side on the mat strip's left end, off the board and the coach card
+    var bs = document.querySelectorAll('.gxdev-btn'), mat = document.getElementById('t2mat'), ph = innerWidth < 900 || innerWidth < innerHeight, r = mat && mat.getBoundingClientRect();
+    [].forEach.call(bs, function (b, k) { if (ph && r && r.height) { b.style.top = Math.round(r.top) + 'px'; b.style.height = Math.round(r.height) + 'px'; b.style.left = (k * 42) + 'px'; } else { b.style.top = b.style.height = b.style.left = ''; } });
+  }, 500);
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
     if (name === 'list') return { actions: { legal: 'list legal moves of the side to move: [{i, move}]', move: '{index} or {move}: apply a legal move through the UI path (apply)', newGame: '{side?, level?}: startGame' } };
