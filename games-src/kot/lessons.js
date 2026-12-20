@@ -132,7 +132,7 @@
       setup: function () { return stack({ goal: 8, dice: null }); },
       success: function () { return G.winner === 'P' + (M().i + 1); },
       fail: function () { return G.winner && G.winner !== 'P' + (M().i + 1) ? (G.winText || 'A rival won.') : false; },
-      hints: ['Keep matching numbers. Move into Downtown when it is empty.', 'Heal when you are low, and yield rather than be knocked out.'],
+      hints: ['Keep matching numbers. Move into Downtown when it is empty.', 'Heal when you are low, and yield rather than be knocked out.', { say: 'Keep matching dice, tap Roll, then SMASH!', target: ROLL }],
       debrief: 'You reached 8 stars and finished your turn: the city is yours.' }
   ];
   lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
