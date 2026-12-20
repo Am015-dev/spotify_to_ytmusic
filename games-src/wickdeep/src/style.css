@@ -1000,3 +1000,6 @@ html.desk #tray.hand3 .fan.grid .cd.wc .half{overflow:visible;padding-top:1px!im
 #rulesd small,#rulesd h4,#rulesd p,#wdgloss h4,#wdrbk h4,.kwtip .kwx,.kwtip,#setd .gx-chip,#setd .btn,#setd small,#setd .gx-small,#setd-about a,#setd-about p,#setd-game .btn,#setd-help .btn,#setd-accessibility small,#setd-sound small{font-size:16px!important}
 }
 @media (max-width:700px){.kwtip .kwx{display:none!important}.kwtip{max-width:calc(100vw - 110px)}}
+
+/* scenario test tag is for tools only, never over the hero chip */
+#gxscn-tag{opacity:0!important;pointer-events:none!important}
