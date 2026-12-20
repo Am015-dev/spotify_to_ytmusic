@@ -532,3 +532,22 @@ body.t2 #t2roll .t2rlab { flex: 1 1 100%; text-align: center; font: 700 18px/1.2
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) { body.t2 #t2top, body.t2 #t2mat { background-color: #4a2c15 !important; } }
 @media (min-width: 1600px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 380px !important; } }
 @media (min-width: 2400px) and (min-aspect-ratio: 1/1) { body.t2 .gx-app { grid-template-columns: minmax(0, 1fr) 460px !important; } }
+/* G3 round 3 (wide PC, 3:2 and wider): three columns, no dead wood. Left: the story so far + your dice faces (#gwSide, T2.side); centre: the board sized to the portrait map; right: steps, roll tray, hand, action list */
+@media (min-width: 1400px) and (min-aspect-ratio: 3/2) {
+  html body.t2 .gx-app { --gwB: min(calc((100vh - 66px) * .8 + 40px), 52vw); --gwL: calc((100vw - var(--gwB)) * .44); grid-template-columns: var(--gwL) var(--gwB) minmax(0, 1fr) !important; }
+  html body.t2 #board { grid-column: 2 !important; grid-row: 1 / 4 !important; }
+  html body.t2 #t2top, html body.t2 #t2mat, html body.t2 #t2tray { grid-column: 3 !important; }
+  html body.t2 #t2rim .t2row.r1, html body.t2 #t2rim .t2row.r2 { flex: 1 1 0; }
+  html body.t2 #twActs { width: calc(100vw - var(--gwL) - var(--gwB)) !important; }
+  #gwSide { position: absolute; left: 0; top: 0; bottom: 0; width: var(--gwL); box-sizing: border-box; z-index: 6; display: flex; flex-direction: column; gap: 18px; padding: 20px 20px 18px;
+    background: #4a2c15; box-shadow: inset -3px 0 0 #8a6326; color: #f2e3bf; overflow: hidden; }
+  #gwSide[hidden] { display: none; }
+  #gwSide .gwev { padding: 16px 18px; border-radius: 12px; background: rgba(26, 13, 5, .45); box-shadow: inset 0 0 0 1px #8a6326; flex: 0 1 auto; min-height: 0; overflow: hidden; }
+  #gwSide .gwev b { display: block; font: 700 22px/1.2 'IM Fell English SC', serif; color: #f2d27a; margin-bottom: 12px; }
+  #gwSide .gwev p { margin: 0 0 10px; font: 400 17px/1.35 'Alegreya Sans', sans-serif; padding-left: 12px; border-left: 3px solid #c9a24a; }
+  #gwSide .gwev p:first-of-type { font-weight: 700; color: #fff3d2; } #gwSide .gwev p.none { opacity: .8; border-left-color: #8a6326; }
+  #gwSide .twfs { margin-top: auto; padding: 16px 18px; border-radius: 12px; background: rgba(26, 13, 5, .3); box-shadow: inset 0 0 0 1px rgba(138, 99, 38, .7); }
+  #gwSide .twfs p { margin: 0 0 10px; font: 700 22px/1.2 'IM Fell English SC', serif; color: #f2d27a; }
+  #gwSide .twfs ul { list-style: none; margin: 0; padding: 0; } #gwSide .twfs li { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font: 17px/1.25 'Alegreya Sans', sans-serif; }
+  #gwSide .twfs .twd { width: 40px; height: 40px; flex: 0 0 auto; }
+}
