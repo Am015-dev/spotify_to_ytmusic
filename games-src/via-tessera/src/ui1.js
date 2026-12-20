@@ -179,21 +179,30 @@ function labelScale(k) {
   var v = UI.view || { x: 0, y: 0 }, labs = [], box = [];
   LB.forEach(function (o) {   // map units -> screen px; each label keeps its real size at every zoom
     var sx = (o.x - v.x) / k, sy = (o.y - v.y) / k;
-    if (o.t === 'c') sy += ((o.cap ? 24 : 20) * ms + 3) / k + (o.cap ? 15 : 12) * 0.85;
+    if (o.t === 'c') { o.cx = sx; o.cy = sy; o.rp = ((o.cap ? 24 : 20) * ms + 3) / k; sy += o.rp + (o.cap ? 15 : 12) * 0.85; }
     else if (o.t === 'p') sy -= 22 / k; else sy -= 44;
     o.e.setAttribute(o.t === 'k' ? 'transform' : 'x', o.t === 'k' ? 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')' : sx.toFixed(1));
     if (o.t !== 'k') o.e.setAttribute('y', sy.toFixed(1));
-    o.e.style.visibility = ''; if (o.t === 'c') labs.push(o.e);
+    o.e.style.visibility = ''; if (o.t === 'c') labs.push(o);
   });
-  labs.sort(function (a, b) { var ga = a._g.classList.contains('glow') ? 0 : a.classList.contains('cap') ? 1 : 2, gb = b._g.classList.contains('glow') ? 0 : b.classList.contains('cap') ? 1 : 2; return ga - gb; });
+  labs.sort(function (a, b) { var ga = a.e._g.classList.contains('glow') ? 0 : a.e.classList.contains('cap') ? 1 : 2, gb = b.e._g.classList.contains('glow') ? 0 : b.e.classList.contains('cap') ? 1 : 2; return ga - gb; });
   var discs = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring')).map(function (d) { return { g: d.parentNode, r: d.getBoundingClientRect() }; });
   $('#map').classList.toggle('far', k > 1.7);   // region names only once zoomed in
   var bx = $('#board').getBoundingClientRect();   // a label cut by the screen edge is hidden until you pan to it
-  LB.forEach(function (o) { var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; });
-  labs.forEach(function (t) {
-    var r = t.getBoundingClientRect(), hit = t.style.visibility === 'hidden' ||box.some(function (q) { return r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom && r.bottom > q.top; }) ||
-      discs.some(function (d) { return d.g !== t._g && r.left < d.r.right && r.right > d.r.left && r.top < d.r.bottom && r.bottom > d.r.top; });
-    if (hit) t.style.visibility = 'hidden'; else box.push(r);
+  LB.forEach(function (o) { if (o.t === 'c') return; var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; else if (q.width) box.push(q); });   // region names and cost badges that stay are obstacles for city labels
+  // each city label tries below, above, right, left of its disc; the first spot clear of other labels, discs and the screen edge wins, else it is hidden (tap the city to read it)
+  labs.forEach(function (o) {
+    var t = o.e, base = +t.getAttribute('y'), w = t.getBoundingClientRect().width || 60, fs = o.cap ? 15 : 12;
+    var cands = [[o.cx, base], [o.cx, o.cy - o.rp - 4], [o.cx + o.rp + 4 + w / 2, o.cy + fs * 0.35], [o.cx - o.rp - 4 - w / 2, o.cy + fs * 0.35]], done = false;
+    for (var i = 0; i < cands.length && !done; i++) {
+      t.setAttribute('x', cands[i][0].toFixed(1)); t.setAttribute('y', cands[i][1].toFixed(1));
+      var r = t.getBoundingClientRect();
+      var bad = r.left < bx.left + 1 || r.right > bx.right - 1 || r.top < bx.top + 1 || r.bottom > bx.bottom - 1 ||
+        box.some(function (q) { return r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom && r.bottom > q.top; }) ||
+        discs.some(function (d) { return d.g !== o.e._g && r.left < d.r.right && r.right > d.r.left && r.top < d.r.bottom && r.bottom > d.r.top; });
+      if (!bad) { box.push(r); done = true; }
+    }
+    if (!done) { t.setAttribute('x', o.cx.toFixed(1)); t.setAttribute('y', base.toFixed(1)); t.style.visibility = 'hidden'; }
   });
 }
 function setView(v, anim) {
@@ -248,7 +257,7 @@ function coverW() { var bb = boardBox(); return Math.min(VTART.W, VTART.H * bb.w
 function containW() { var bb = boardBox(), fb = freeBox(), d = bb.h / bb.w - (fb.top + fb.bot) / bb.w; return Math.max(VTART.W * bb.w / Math.max(bb.w - 84, bb.w * 0.7), d > 0.05 ? VTART.H / d : 0); }   // 42px of table each side so edge labels stay on screen
 function fitMap() {
   var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
-  if (bb.w < 600 && bb.h > bb.w) { var fb = freeBox(), d = (bb.h - fb.top - fb.bot) / bb.w; if (d > 0.05) w = Math.max(260, Math.min(w, VTART.H / d)); }   // phone upright: fill the free height, drag sideways for the rest
+  if (bb.w < 600 && bb.h > bb.w) w = Math.min(w, VTART.W * bb.w / (bb.w - 12));   // phone upright: the whole map width is in view on first look (zoom and drag go in from there)
   animView({ x: cap.x - w / 2, y: cap.y - w * bb.h / bb.w / 2, w: w });
 }
 function homeView() {
