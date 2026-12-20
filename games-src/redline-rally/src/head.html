@@ -260,5 +260,7 @@ body:has(.gx-drawer.on) #game .gx-dock{visibility:hidden}   /* a Rules/Menu draw
 #trk .score{min-height:44px}
 @media (min-width:1500px){html #game{--cw:min(clamp(70px,calc((var(--gx-dock-w) - 70px)/7.2),104px),max(56px,6.6vh))}html #game #hand,html #game #hand:has(.cd:nth-child(6)){gap:10px}html #game #hand:has(.cd:nth-child(6)) .cd+.cd{margin-left:0}html #game #gears{grid-template-columns:auto 120px 120px}html #game .gx-dock-body{grid-template-columns:minmax(380px,460px) minmax(0,1fr)}html #game #panel{grid-template-columns:auto minmax(0,1fr) 300px}html #game .cd .t{font-size:17px;left:6px;right:6px;letter-spacing:0}html #game .cd .k{font-size:17px;left:6px;right:6px}html #game #acts .go{min-height:72px;font-size:26px}}
 @media (max-width:600px) and (orientation:portrait){#banner:not(.rate){display:none!important}html #game #cvw{min-height:0}}
+/* G3 N2: phone portrait: the dock is the hand only (<=40% of the screen); place and lap live in the top chips */
+@media (max-width:600px) and (orientation:portrait){html #game .gx-dock-head,html #game #trk{display:none}}
 </style>
 </head>

@@ -591,7 +591,7 @@ T2.evsHtml = function (n) {   // wide dock (UI-BAR 6): the last 3 events under t
 T2.side = function () {   // wide PC: the left column holds the story so far and what your dice faces do
   var app = document.getElementById('app'); if (!app) return; var el = T2.el('gwSide', 'div', app); el.setAttribute('data-tbl-chrome', '1');
   if (!T2.wide3() || !T2.active() || !G || G.win) { el.hidden = true; return; }
-  el.innerHTML = T2.evsHtml(9).replace('id="t2evs"', 'class="gwev"') + (window.TW && TW.facesHtml ? TW.facesHtml() : ''); el.hidden = false;
+  el.innerHTML = T2.evsHtml(14).replace('id="t2evs"', 'class="gwev"') + (window.TW && TW.facesHtml ? TW.facesHtml() : ''); el.hidden = false;
 };
 T2.paint = function () {
   if (!T2.build()) return;
