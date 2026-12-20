@@ -60,3 +60,25 @@
 }
 @media (min-width: 1600px) and (min-aspect-ratio: 1/1) { #twActs { width: 380px; } }
 @media (min-width: 2400px) and (min-aspect-ratio: 1/1) { #twActs { width: 460px; } }
+/* G3 round 5: a real dice tray, the right column filled, the left log taller, a phone hand that scrolls */
+.twhow { margin-top: 12px; padding: 16px 18px; border-radius: 10px; background: rgba(26, 13, 5, .35); box-shadow: inset 0 0 0 1px rgba(138, 99, 38, .7); color: #f2e3bf; }
+.twhow p { margin: 0 0 8px; font: 700 20px/1.2 'IM Fell English SC', serif; color: #f2d27a; }
+.twhow ol { margin: 0; padding: 0; list-style: none; } .twhow li { margin: 0 0 14px; padding: 4px 0 4px 12px; border-left: 3px solid #8a6326; font: 18px/1.35 'Alegreya Sans', sans-serif; }
+.twhow li.now { border-left-color: #ffd76a; background: rgba(255, 215, 106, .12); } .twhow li b { color: #ffd98a; }
+@keyframes gwRollGlow { 50% { box-shadow: 0 0 0 3px #ffd76a, 0 0 28px rgba(255, 215, 106, .8), inset 0 3px 8px rgba(0, 0, 0, .6); } }
+body.t2 #t2roll { animation: gwRollGlow 1.6s ease-in-out infinite; }
+html.nofx body.t2 #t2roll { animation: none; }
+body.t2 #t2roll .t2rlab { font-size: 16px; color: #fff3c4; text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, .8); }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  body.t2 #t2roll { min-height: 250px; padding: 22px 14px 18px; align-content: center; justify-content: center; gap: 14px 16px; box-sizing: border-box; }
+  body.t2 #t2roll > .t2dd { gap: 16px; justify-content: center; }
+  body.t2 #t2roll > .t2dd > .t2p, body.t2 #t2roll .t2d { width: 88px !important; height: 88px !important; border-radius: 14px; }
+  body.t2 #t2roll .t2d svg, body.t2 #t2roll .t2d .t2p { width: 66px !important; height: 66px !important; }
+  body.t2 #t2roll .t2rlab { font-size: 28px; font-weight: 800; letter-spacing: .02em; }
+  #gwSide .gwev { flex: 1 1 auto; } #gwSide .gwev p { font-size: 19px; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  body.t2 #t2tray .t2hand { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 14px 8px; width: 100%; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+  body.t2 #t2tray .t2card { flex: 0 0 auto; scroll-snap-align: center; margin: 0 4px !important; }
+  body.t2 #t2tray .t2hand::after { content: ''; flex: 0 0 10px; }
+}
