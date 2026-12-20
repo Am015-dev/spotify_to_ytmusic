@@ -442,3 +442,6 @@ html body .gxst-q.gxst-qfix { font-size: 14px !important; }
   .sheet .tsum { position: sticky; bottom: -10px; background: var(--marble); padding-top: 6px; z-index: 2; }
   .sheet .lead b { color: var(--terra2); }
 }
+/* discard chip reads "Discard N" in full; the hand clears the store bar below it */
+#hand .pile { width: auto; min-width: 62px; padding: 0 6px; }
+@media (min-width: 900px) { #hand { height: 176px; padding-bottom: 28px; } }
