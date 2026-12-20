@@ -40,8 +40,8 @@ function bfLineText0(){if(!G)return '';if(G.winner)return '';const p=cur();if(UI
   if(!humanTurn()){if(NET.on&&G.pl[G.active].human)return `${mname(p)}’s turn`;return `${mname(p)}’s turn`}
   if(G.phase==='roll'){const nk=G.dice.filter(d=>!d.k).length;
     if(G.rolls<=0||!nk)return 'No rolls left: tap SMASH';
-    if(!G.dice.some(d=>d.k))return 'Keep dice, then Roll';
-    return `Roll ${nk} more, or SMASH`}
+    if(!G.dice.some(d=>d.k))return phOn()?'Keep dice, then Roll':'Keep dice, then Reroll';
+    return `${phOn()?'Roll':'Reroll'} ${nk} more, or SMASH`}
   if(G.phase==='buy'&&!G.bug&&p.vp>=GOAL())return GOAL()+'★ reached: End turn to win';
   if(G.phase==='buy'){if(BF.sel>=0&&G.market[BF.sel]!==undefined&&!canBuy(p,BF.sel))return whyNot(p,G.market[BF.sel])||'Can’t buy this one';
     const fk=typeof OB!=='undefined'&&OB.pinK>=0?OB.pinK:-1;return fk>=0&&canBuy(p,fk)?'Tap Buy, or Not now':G.market.some((_,k)=>canBuy(p,k))?'Tap a card to read it':'Not enough ⚡: End turn'}

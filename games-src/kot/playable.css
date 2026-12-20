@@ -186,3 +186,11 @@ html.ph-l #ob #pacts>[data-act="reroll"]{order:2}
 html.ph-l #ob #pacts>[data-act="resolve"],html.ph-l #ob #pacts>[data-act="resolve"].pulse{order:3;position:static;transform:none;width:auto;height:auto;min-height:56px;border-radius:14px;border-width:3px;animation:none;box-shadow:0 0 0 3px #ffd23f,3px 4px 0 rgba(0,0,0,.5)}
 html.ph-l #ob #pacts>[data-act="resolve"] .bl{font-size:22px;max-width:none}
 html.ph-l #ob #pacts>[data-act="end"]{order:4}
+/* G3 round 2: phone buy phase: the card text is a compact sheet just above the shop row, so the board and your monster stay visible */
+html.ph-p #ob #obcard.on{background:none;align-items:end;justify-items:center;grid-template-rows:auto}
+html.ph-p #ob #obcard .obbig{width:calc(100% - 16px);max-height:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;text-align:left;padding:8px 12px}
+html.ph-p #ob #obcard .obbig>.bart{display:none}
+html.ph-p #ob #obcard .obbig>:not(.obbtns){grid-column:1}
+html.ph-p #ob #obcard .obbig .obbtns{grid-column:2;grid-row:1/6;flex-direction:column;margin:0;align-self:center}
+html.ph-p #ob #obcard .obbig .obbtns .btn{min-width:96px;min-height:44px}
+html.ph-p #ob #obcard .obbig .cost{display:none}
