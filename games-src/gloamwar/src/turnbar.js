@@ -78,11 +78,14 @@ TW.paint = function () {
   } else if (!SIMPLE.pending && G.phase === 'act' && !human(sideToAct(G))) h += '<p class="twh">' + T2.rival() + ' is moving</p>';
   var lg = TW.wide() ? TW.log() : [];
   if (lg.length) h += '<p class="twh">' + T2.rival() + ' last did</p><ol class="twl">' + lg.map(function (t) { return '<li>' + T2.esc(t) + '</li>'; }).join('') + '</ol>';
+  if (h && TW.wide()) { var fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });   // G3: what each of your die faces does fills the column's free bottom
+    h += '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; }
   el.innerHTML = h; el.hidden = !h;
   if (!TW.wide()) { var bd = document.getElementById('board'), r = bd && bd.getBoundingClientRect(); el.style.bottom = r ? Math.max(0, innerHeight - r.bottom) + 'px' : ''; el.style.top = ''; }
   else {   // PC: the free part of the side column, under the tray's own contents (rival dice, hand, your dice)
     var lo = 0; [].forEach.call(document.querySelectorAll('#t2tray > *'), function (c) { var q = c.getBoundingClientRect(); if (q.height) lo = Math.max(lo, q.bottom); });
     el.style.bottom = ''; el.style.top = lo ? Math.round(lo + 6) + 'px' : '';
+    var fsb = el.querySelector('.twfs'); if (fsb && el.scrollHeight > el.clientHeight + 1) fsb.remove();   // no room: the actions come first
   }
   [].forEach.call(el.querySelectorAll('.twr'), function (b) {
     b.onclick = function () { TW.go(+b.getAttribute('data-k')); };
@@ -157,15 +160,18 @@ TW.guide.tick = function () {
 TW.place = function (r, cw, ch) {   // the coach card goes where it hides neither the named thing nor anything that glows or can be tapped now
   var W = innerWidth, H = innerHeight, cl = function (v, a, b) { return Math.round(Math.max(a, Math.min(b, v))); }, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   var R = function (sel) { return [].map.call(document.querySelectorAll(sel), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width > 0; }); };
-  var hard = R('#t2top button, #t2rim > *, .t2say, #twActs .twr, #t2tray .t2d, #t2tray .t2card, #t2tray .tgt, #t2tray button, #company'), soft = R('.pulse, .tgt, .t2pulse');
-  var avoid = [r].concat(hard, soft), wt = function (k) { return k === 0 ? 400 : k <= hard.length ? 40 : 1; };   // the named thing, then buttons and tracks, then glowing map regions
+  var hard = R('#t2top button, .t2turn, #t2rim > *, .t2say, #twActs .twr, #t2tray .t2d, #t2tray .t2card, #t2tray .tgt, #t2tray button, #company'), soft = R('.pulse, .tgt, .t2pulse');
+  var hero = R('#company'), avoid = [r].concat(hero, hard, soft), wt = function (k) { return k <= hero.length ? 400 : k <= hero.length + hard.length ? 40 : 1; };   // G3: the hero is never covered either   // the named thing, then buttons and tracks, then glowing map regions
   var bd = (document.getElementById('board') || document.body).getBoundingClientRect();
   var cand = [[cx - cw / 2, r.bottom + 12], [cx - cw / 2, r.top - ch - 12], [r.left - cw - 16, cy - ch / 2], [r.right + 16, cy - ch / 2],
     [bd.left + (bd.width - cw) / 2, bd.top + 36], [bd.left + (bd.width - cw) / 2, bd.top + bd.height / 2 - ch / 2], [bd.left + (bd.width - cw) / 2, bd.bottom - ch - 12], [bd.left + 12, bd.top + 36], [bd.right - cw - 12, bd.bottom - ch - 12]];
+  var tw = document.getElementById('twActs'), twr = tw && !tw.hidden && tw.getBoundingClientRect(); if (twr && twr.height && twr.top > cy - 200) cand.push([cx - cw / 2, twr.top - ch - 10]);   // phone: just above the action strip, next to a target at the table edge
   var best = null, bo = 1e12;
   cand.forEach(function (p) {
-    var x = cl(p[0], 8, W - cw - 8), y = cl(p[1], 8, H - ch - 8), o = 0;
+    var x = cl(p[0], TW.wide() ? Math.round(W * .5) : 8, W - cw - 8),   // PC: the card stays on the right half (Next / Skip never jump sides)
+        y = cl(p[1], 8, H - ch - 8), o = 0;
     avoid.forEach(function (q, k) { var a = Math.max(0, Math.min(x + cw, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + ch, q.bottom) - Math.max(y, q.top)); o += a * wt(k); });
+    o += Math.hypot(x + cw / 2 - cx, y + ch / 2 - cy) * 150;   // G3 (UI-BAR 10): the card stays next to what it names
     if (o < bo) { bo = o; best = [x, y]; }
   });
   return best;
