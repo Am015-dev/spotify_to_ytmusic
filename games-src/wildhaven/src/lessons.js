@@ -325,6 +325,12 @@ var WHL = (function () {
     else { side = 'right'; x = r.right + 12; y = r.top + r.height / 2 - bh / 2; }
     var hitAlt = function () { return alts.some(function (e) { var q = e.getBoundingClientRect(); return q.width && x < q.right && x + bw > q.left && y < q.bottom && y + bh > q.top; }); };
     if (hitAlt() && r.left - bw - 14 > 0) { side = 'left'; x = r.left - bw - 12; y = r.top + r.height / 2 - bh / 2; }   // never cover the other choices (UI-BAR 10)
+    var obst = alts.concat([].filter.call(document.querySelectorAll('#wht .wht-acts .wht-card, #wht .wht-acts .wht-slot'), function (e) { var q = e.getBoundingClientRect(); return q.width > 8 && !e.contains(tg.el) && !tg.el.contains(e) && alts.indexOf(e) < 0; }));
+    var hits = function (xx, yy) { return obst.some(function (e) { var q = e.getBoundingClientRect(); return q.width && xx < q.right && xx + bw > q.left && yy < q.bottom && yy + bh > q.top; }); };
+    if (hits(x, y)) {   // never cover any other card or slot either: try every side, keep the first clear one
+      var cs = [['up', r.left + r.width / 2 - bw / 2, r.top - bh - 12], ['down', r.left + r.width / 2 - bw / 2, r.bottom + 12], ['left', r.left - bw - 12, r.top + r.height / 2 - bh / 2], ['right', r.right + 12, r.top + r.height / 2 - bh / 2]];
+      for (var ci = 0; ci < cs.length; ci++) { var cx = Math.max(8, Math.min(W - bw - 8, cs[ci][1])), cy = Math.max(50, Math.min(H - bh - 8, cs[ci][2])); if (!hits(cx, cy) && !(cx < r.right && cx + bw > r.left && cy < r.bottom && cy + bh > r.top)) { side = cs[ci][0]; x = cx; y = cy; break; } }
+    }
     x = Math.max(8, Math.min(W - bw - 8, x)); y = Math.max(50, Math.min(H - bh - 8, y));
     c.className = 'wh-coach-' + side;
     c.style.left = x + 'px'; c.style.top = y + 'px';
