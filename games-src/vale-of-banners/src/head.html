@@ -98,6 +98,7 @@ button{font:inherit;font-size:var(--fs)}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(10,14,10,.72);padding:12px;box-sizing:border-box}
 .ov[hidden]{display:none}
+body:has(#tv:not([hidden])) .gx-app{pointer-events:none}   /* tile/goal card is modal: the board behind it is inert, not live controls under the card */
 .card{background:var(--parch);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:16px 18px;box-sizing:border-box}
 .card h2{margin:0 0 6px;font-size:calc(var(--fs2) * 1.2)}
 .card p{margin:6px 0;line-height:1.35}
@@ -156,7 +157,7 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 @media (max-width:400px){.gx-bar{gap:2px;padding-left:6px;padding-right:6px}}
 @media (max-width:640px){.gx-bar h1 .tt{display:none}.gx-bar .gx-ibtn span{display:none}.gx-bar .gx-ibtn{padding:4px;min-width:44px}.gx-bar .gx-sp{flex:1 1 0;min-width:0}.gx-bar{gap:3px}}
 .tilebtn{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
-.cell{width:calc(var(--hex) + 2px);height:max(44px,calc(var(--hex) * 1.1547))}
+.cell{width:calc(var(--hex) + 2px);height:max(44px,calc(var(--hex) * .866))}   /* hit box = one row step, so row neighbours tile without overlap; the hex art (.hx) still draws full size */
 .cell .hx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media (max-width:999px){
   #store{--hex:38px}.gx-dock-head{padding:3px 8px 0;min-height:24px}.gx-dock-head [data-gx="dock"]{display:none}
