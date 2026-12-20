@@ -759,7 +759,7 @@ var WHP = (function () {
     var box = el('div', 'wh-tbox');
     var hero = pick ? null : (tall ? ['bg-start', 'bg-scene'] : ['bg-scene', 'bg-start']).map(WHART.url).filter(Boolean)[0];   // no owner title art: the zoo picture as a framed hero (owner 19 Dec: plain hex wall, top 60% empty)
     T.classList.toggle('wh-hashero', !!hero);
-    if (hero) { var hi = document.createElement('img'); hi.className = 'wh-thero'; hi.src = hero; hi.alt = ''; box.appendChild(hi); }
+    if (hero) { var hi = document.createElement('img'); hi.className = 'wh-thero'; hi.alt = ''; hi.onerror = function () { hi.remove(); T.classList.remove('wh-hashero'); }; hi.src = hero; box.appendChild(hi); }   // art missing: drop the hero, the block centres
     box.appendChild(el('h1', 'ttl', (window.WH_NAMES && WH_NAMES.game) || 'Wildhaven'));
     box.appendChild(el('p', 'tag', 'Build a zoo. Save the wild.'));
     var hasJ = !!(window.WHJ && WHJ.hasProgress && WHJ.hasProgress()), cont = hasSave() || hasJ;

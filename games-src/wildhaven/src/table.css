@@ -896,3 +896,11 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #gxse .gxse-b { border: 2px solid rgba(255, 255, 255, .5); }
 .wh-rdet > summary { justify-content: center; min-height: 44px; border: 2px solid #8a7a52; border-radius: 12px; background: #fffaf0; color: var(--ink); list-style: none; }
 .wh-rdet > summary::-webkit-details-marker { display: none; }
+/* critic r3: an action card with no picture keeps an empty picture slot (label stays clear of the slot badge) */
+.wht-anone { display: block; background: rgba(43, 36, 24, .1); border-radius: 6px; }
+/* critic r3: a hand card whose art is missing shows its type icon, ~48px at 40% */
+.wht-cico { color: rgba(43, 36, 24, .4); }
+.wht-cico svg { width: 48px; max-width: 60%; max-height: 70%; }
+/* critic r3: the phone hand pile says it opens: 13px hint with an up chevron */
+.wht-ph .wht-ghint { font-size: 13px; line-height: 15px; top: -16px; left: -34px; }
+.wht-ph .wht-ghint::after { content: ' \25B2'; font-size: 10px; vertical-align: 1px; }
