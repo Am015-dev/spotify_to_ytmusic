@@ -105,16 +105,16 @@ async function playOne(page, cfg, policy, seed, rec, cap) {
           if (!bs.length) return null; const b = pol === 'greedy' ? bs[0] : bs[Math.floor(Math.random() * bs.length)]; b.click(); return b.textContent.trim().slice(0, 24); }, [cfg.ui || DEFAULT_UI, typeof policy === 'string' ? policy : 'random']);
         if (t) { ok = true; rec.ui[t] = (rec.ui[t] || 0) + 1; rec.uiN++; }
       }
-      if (ok) { presses++; r = await settle(page); if (presses > CAP * 4) { rec.stalls.push(`seed ${seed}: press loop`); break; } continue; }
-      rec.stalls.push(`seed ${seed}: no legal move and no progress after ${moves} moves`); break;
+      if (ok) { presses++; r = await settle(page); if (presses > CAP * 4) { rec.stalls.push(`seed ${seed}: press loop` + await stallInfo(page)); break; } continue; }
+      rec.stalls.push(`seed ${seed}: no legal move and no progress after ${moves} moves` + await stallInfo(page)); break;
     }
     const s = await page.evaluate('__pb.seatNow()'); if (seat == null) seat = s;
     if (cfg.mine && !(await page.evaluate('__pb.mine()'))) { const f0 = await page.evaluate('__pb.fp()'); await page.clock.runFor(1000).catch(() => {}); r = await settle(page);
-      if (cfg.kick && (await page.evaluate('__pb.fp()')) === f0) { await page.evaluate(k => { try { Function(k)(); } catch (e) {} }, cfg.kick); rec.kicks = (rec.kicks || 0) + 1; r = await settle(page); } if (++presses > cap * 8) { rec.stalls.push(`seed ${seed}: rival never finished its turn`); break; } continue; }
+      if (cfg.kick && (await page.evaluate('__pb.fp()')) === f0) { await page.evaluate(k => { try { Function(k)(); } catch (e) {} }, cfg.kick); rec.kicks = (rec.kicks || 0) + 1; r = await settle(page); } if (++presses > cap * 8) { rec.stalls.push(`seed ${seed}: rival never finished its turn` + await stallInfo(page)); break; } continue; }
     if (rec.turns) { rec.turns.n++; if (L.length <= 1) rec.turns.forced++; if (L.length === 0) rec.turns.zero++; }
     const fpB = await page.evaluate('__pb.fp()');
     const okIdx = L.map((_, j) => j).filter(j => !bad.has(fpB + ':' + j));
-    if (!okIdx.length) { rec.stalls.push(`seed ${seed} move ${moves}: every legal move failed (dead end)`); break; }
+    if (!okIdx.length) { rec.stalls.push(`seed ${seed} move ${moves}: every legal move failed (dead end)` + await stallInfo(page)); break; }
     const pol = typeof policy === 'object' ? (policy[s] || 'random') : policy;
     const i = pol === 'greedy' ? await page.evaluate(`__pb.greedy(${JSON.stringify(okIdx)}, ${JSON.stringify(s)})`) : okIdx[Math.floor(Math.random() * okIdx.length)];
     const res = await page.evaluate(`__pb.moveSync(${i}, ${JSON.stringify(L)})`);
@@ -139,6 +139,7 @@ function checkRules(rules, res) {
     catch (e) { r.err++; if (!r.ex) r.ex = 'ERR ' + e.message.slice(0, 100); } }
 }
 
+const stallInfo = async page => { try { return ' [' + JSON.stringify(await page.evaluate(() => { const g = window.GXDEV_GAME && GXDEV_GAME(); const x = g && g.summary || {}; let b = []; try { b = [...document.querySelectorAll('button, .btn')].filter(e => e.offsetParent && !e.disabled).map(e => e.textContent.trim().slice(0, 16)).slice(0, 8); } catch (e) {} let pp = null, sa = null; try { pp = planProblems(); sa = storyActive(); const pl = placedIds(); pp.push(...allPawns().filter(p => !pl.has(p.id)).map(p => p.id + (p.x ? 'x' : '') + ':' + G.plan.acts.map(a => a.type + '=' + placeWhy(p.id, a.type, a.tgt, a.alt) + '|pw=' + a.pw.join('+')).join(';') + ' legalTiles=' + (typeof BF !== 'undefined' ? BF.legal(p).join(',') : '?'))); } catch (e) { pp = (pp || []).concat('ERR ' + e.message); } return { pp, sa, ph: x.phase, rd: x.round, q: typeof G !== 'undefined' && G && G.q ? (G.q.title || '').slice(0, 50) + ' who=' + G.q.who : null, stk: typeof G !== 'undefined' && G ? G.stk.slice(-2).map(f => f.f) : null, btns: b }; })).slice(0, 2000) + ']'; } catch (e) { return ''; } };
 async function runGame(browser, base, slug, dirs) {
   const cl = checklist(slug, dirs), cfg = (cl && cl.playbot) || {};
   const rec = { slug, budget: cfg.budget, ui: {}, uiN: 0, errors: [], stalls: [], pageErrors: [], turns: { n: 0, forced: 0, zero: 0 }, deadline: Date.now() + (cfg.budget ? cfg.budget * 1000 : BUDGET), rules: compileRules(cl && cl.rules), notes: [] };

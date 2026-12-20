@@ -15,7 +15,12 @@ function staffWhy(pid,a){const p=pawnInfo(pid),hu=x=>{const c=x.c!=null?P(x.c):n
   const free=allPawns().filter(q=>q.id!==pid&&!placed.has(q.id)&&!q.x&&(q.f||(q.c!=null&&!P(q.c).npc&&(side==null||hu(q)===side)))).length;
   let need=0;const acts=G.plan.acts.filter(b=>b!==a).concat([a]);
   for(const b of acts){const pws=b===a?b.pw.concat([pid]):b.pw;const ps=pws.map(pawnInfo).filter(Boolean);if(b!==a&&side!=null&&ps.some(q=>q.c!=null&&hu(q)!==side))continue;const n=actNeed(b);const lead=ps.some(q=>q.c!=null||q.f);need+=Math.max(Math.max(0,n.need-ps.length),lead?0:1)}
-  return need>free?'not enough free pawns left to finish this job':null}
+  if(need>free)return 'not enough free pawns left to finish this job';
+  // a personal invention can only be led by its owner: an unled one needs the owner's free pawn kept for it
+  for(const b of acts){const k=b.type==='build'&&b.tgt&&b.tgt.k,inv=k&&INVENTIONS[k];if(!inv||inv.kind!=='personal')continue;
+    const pws=b===a?b.pw.concat([pid]):b.pw;if(pws.map(pawnInfo).some(q=>q&&(q.c!=null||q.f)))continue;
+    if(!allPawns().some(q=>q.id!==pid&&!placed.has(q.id)&&q.c!=null&&P(q.c).k===inv.owner&&!P(q.c).npc))return `only the ${CHARS[inv.owner].n} can lead ${inv.n}, and has no free pawn left`}
+  return null}
 function place(pid,type,tgt,alt,pay){const why=placeWhy(pid,type,tgt,alt);if(why)return why;let a=findAct(type,tgt);
   if(!a){a=addAct(type,tgt,alt,pay);if(type==='build'&&['shelter','roof','pal'].includes(tgt.k)&&!pay){if(!afford(a)){a.pay='fur';if(!afford(a))a.pay='wood'}}}
   // never plan something the camp can't pay for (the plan would only be refused at Start the day)
