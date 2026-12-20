@@ -23,6 +23,7 @@ function optHtml(l){l=String(l==null?'':l).replace(/\s+/g,' ').trim();let main=l
   if(m){main=(m[1]+m[3]).replace(/\s+:/,':').trim();sub=m[2]}
   const c=/^([^:]{2,40}):\s+(.+)$/.exec(main);if(c&&!sub){main=c[1];sub=c[2]}else if(c&&sub){main=c[1];sub=c[2]+'. '+sub}
   sub=sub.split(/;\s*|,\s+(?=[a-z])|\.\s+/).map(x=>cap1(x.trim())).filter(Boolean).join('. ');if(sub&&!/[.!?]$/.test(sub))sub+='.';
+  if(/^\d+\.?$/.test(sub)){const n=parseInt(sub,10);sub=n?'Costs '+n+' now.':'Costs nothing now.'}
   if(!sub)sub=bareSub(main);
   return `<b class="ol">${E(w12(main))}</b>${sub?`<small class="os">${E(w12(sub))}</small>`:''}`}
 const FINGER='<u class="rg"></u><span class="fg"></span>';
@@ -104,7 +105,7 @@ function resStrip(){let o=null;try{withView(()=>{o={f:food(),need:eatersNeed(),w
    +c(false,'<path d="M4 8c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/><path d="M4 16c0-1.7 1.3-3 3-3h10c1.7 0 3 1.3 3 3s-1.3 3-3 3H7c-1.7 0-3-1.3-3-3z"/>',`<i class="rcl">Wood</i><b>${o.w}</b>`,`Wood ${o.w}`)
    +c(o.low<=3,'<path d="M12 20.500s-8-4.7-8-10.500C4 7 6.2 5 8.7 5c1.5 0 2.6.7 3.3 1.800C12.7 5.7 13.8 5 15.3 5 17.8 5 20 7 20 10c0 5.8-8 10.5-8 10.500z"/>',`<i class="rcl">Life</i><b>${o.low}</b>`,`Life of the weakest castaway: ${o.low}`)
    +c(!o.sh,'<path d="M3 20h18M12 4 4.5 20M12 4l7.5 16M9.5 20l2.5-6 2.5 6"/>',`<i class="rcl">${o.sh?'Shelter':'No shelter'}</i>`,o.sh?'Shelter built':'No shelter: everyone is hurt each night')}
-BF.paint=function(){if(G&&R.dataset.scen!==G.scen)R.dataset.scen=G.scen;const rs=q('#bfres');if(rs&&G){const h=resStrip();if(rs.dataset.h!==h){rs.dataset.h=h;rs.innerHTML=h}}const lb=q('#phlabel');if(!lb||!BF.on)return;const s=BF.status();const bn=turnBanner();const key=bn[0]+'|'+bn[1]+'|'+s;if(lb.dataset.k===key)return;lb.dataset.k=key;
+BF.paint=function(){if(G&&R.dataset.scen!==G.scen)R.dataset.scen=G.scen;const rs=q('#bfres');if(rs&&G){const h=resStrip();if(rs.dataset.h!==h){rs.dataset.h=h;rs.innerHTML=h}}const lb=q('#phlabel');if(!lb||!BF.on)return;const s=BF.status();const bn=turnBanner();const key=bn[0]+'|'+bn[1]+'|'+s;if(lb.dataset.k===key)return;lb.dataset.k=key;{const ov=q('#bfov');if(ov){let h=ov.querySelector('#bfhint');if(!h){h=document.createElement('div');h.id='bfhint';ov.appendChild(h)}const on=/^(plan|plan2)$/.test(PHO.st)&&/tap a/i.test(s);h.textContent=on?s:'';h.hidden=!on}}
   lb.innerHTML=(bn[1]?`<small class="bfb ${bn[0]}">${E(bn[1])}</small>`:'')+`<span class="bft">${E(s)}</span>`};
 // ---------- the tray: your pawns and one big button ----------
 function badActs(){const o=new Set();try{const pb=planProblems();for(const a of G.plan.acts){const l=actLabel(a);if(pb.some(m=>m.indexOf(l)===0))o.add(a.id)}}catch(e){}return o}
@@ -186,6 +187,7 @@ BF.card=function(i){BF.cardClear();const b=UI.beats[i];const ov=q('#bfov');if(!b
   let ic=CARDICON[k]||'',cls=k,pos=G.camp.pos;
   try{if(k==='weather'){const w=(viewState()||G).lastWx;const r=w&&w.rain||0,s=w&&w.snow||0;ic=w&&w.storm?'⛈️':r?''.repeat(Math.min(3,r)):s?'❄️'.repeat(Math.min(3,s)):'☀️';BF.rain(pos,r,s,w&&w.storm);if(w&&w.storm)cls+=' storm'}
     else if(d.card!=null&&CARD[d.card]){const c=CARD[d.card];const ti=c.icon&&TYICON[c.icon];ic=(CARDICON[k]||'')+(ti?ti:'')}}catch(e){}
+  if(!['weather','fight'].includes(k))return; // the strip under the board already names the card (no box over the hexes)
   const el=document.createElement('div');el.id='bfcard';el.className='bfcard '+cls;el.setAttribute('role','button');el.setAttribute('aria-label',w8(capFor(i))+' (hold for the full text)');
   let scene='';try{if(k==='weather'){const w=(viewState()||G).lastWx||{};scene=w.storm?'gale':w.snow?'winter':w.rain?'rain':'horizon'}
     else if(k==='threat'||k==='fight')scene='prowlers';else if(k==='mystery')scene='altar';

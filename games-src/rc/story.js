@@ -6,6 +6,8 @@ function beatLines(i){const b=UI.beats[i];if(!b||!G)return[];const nx=UI.beats[i
 const MEANINGFUL=l=>l.c!=='step'&&!/^— Round|^Event:|^Adventure:|^Mystery:|^Plan the day|^The castaways set off|^Night falls/.test(l.t);
 function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(last&&humanQ())return false;
   if(b.kind==='plan')return true;
+  // day 1 of a plain game: the intro scene and the dawn banner come before the first plan and teach nothing (the plan screen names the first job)
+  if(!(G&&(G.tut||G.cmp))&&b.round===1&&(b.kind==='intro'||b.kind==='dawn'))return true;
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
   // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each
@@ -19,7 +21,7 @@ function storyIdx(){if(!G)return -1;let i=UI.shown+1;while(i<UI.beats.length&&sk
   if(i<UI.beats.length)return i;if(humanQ())return UI.beats.length-1;return -1}
 function storyActive(){return storyIdx()>=0}
 // the state the island and HUD should show right now
-function viewState(){const i=storyIdx();if(i<0||i>=UI.beats.length-1)return null;const b=UI.beats[i];if(!b.snap)return null;if(!b.obj)b.obj=JSON.parse(b.snap);return b.obj}
+function viewState(){const i=storyIdx();if(i<0||i>=UI.beats.length-1)return null;const b=UI.beats[i];if(!b.snap)return null;if(!b.obj)b.obj=JSON.parse(b.snap);if(b.kind==='intro'){for(const k of ['res','fut','morale'])b.obj[k]=JSON.parse(JSON.stringify(G[k]))}return b.obj}
 function withView(fn){const s=viewState();if(!s)return fn();const b=UI.beats[storyIdx()];const real=G;G=Object.assign({},s,{log:real.log,stk:[],phase:b.phase==='start'?'event':b.phase,round:b.round});try{return fn()}finally{G=real}}
 function storyNext(){const i=storyIdx();if(i<0)return;if(i===UI.beats.length-1&&humanQ())return;UI.shown=i;UI.seenBeat=null;sfx('click');refresh()}
 // skip ahead, but stop at the next scene that costs you something (a wound, lost food...) or the day's summary, so nothing hurts you unseen
