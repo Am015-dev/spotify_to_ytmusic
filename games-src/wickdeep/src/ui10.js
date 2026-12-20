@@ -29,7 +29,7 @@
       var bg = p.bg === '--wd-title' && innerWidth < 700 ? '--wd-title-phone' : p.bg; box.style.setProperty('--sbg', bg ? 'var(' + bg + ')' : 'none'); box.classList.toggle('sfull', !!p.bg);   // fixall: full-bleed backdrop, different per slide
       box.innerHTML = '<div class="spanel">' + (p.bg && /^(title|end-win)$/.test(p.art) ? '' : art(p.art)) + '<div class="stext">' + p.l.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
         '<div class="sdots">' + list.map(function (_, j) { return '<i class="' + (j === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
-        '<div class="sbtns"><button type="button" class="btn" id="storyskip">Skip</button><button type="button" class="btn go x" id="storynext">' + (i < list.length - 1 ? 'Next' : label) + '</button></div></div>';
+        '<div class="sbtns"><button type="button" class="btn" id="storyskip">Skip</button><button type="button" class="btn go x" id="storynext">' + (i < list.length - 1 ? (i === 0 && label === 'Begin' ? 'Begin story' : 'Next') : label) + '</button></div></div>';
       $('storynext').addEventListener('click', function () { if (++i < list.length) paint(); else end(); });
       $('storyskip').addEventListener('click', end);
     }
