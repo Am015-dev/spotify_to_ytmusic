@@ -315,11 +315,11 @@ function askDiscard() {   /* discard step, right after moving: throw away speed 
   /* rulebook: every round, after moving, you may discard any cards except Heat and Stress. Nothing is pre-selected; Keep all (or the countdown) skips */
   setPhase('discard');
   var paint = function () {
-    var h = '<div class="who">Discard step</div><div id="hand">';
+    var h = '<div id="hand">';
     c.hand.forEach(function (x, j) { h += cardHtml(x, sel.indexOf(j) >= 0, x === 'H' || x === 'X', j, ''); });
     h += '</div><div class="slipq">' + (sel.length ? '<button id="discN">Keep all</button><button class="y" id="discY">Discard ' + sel.length + '</button>' : '<button class="y" id="discN">Keep all</button>') + '</div>';
     $('#panel').innerHTML = h; artApply($('#panel'));
-    setMsg(sel.length ? 'Throw away ' + sel.length + ', then draw back to 7.' : 'Drop unwanted cards, or keep all.');
+    setMsg(sel.length ? 'Draw back to 7 after.' : 'Tap cards to throw away.');
     document.querySelectorAll('#panel .cd').forEach(function (b) { var j = +b.getAttribute('data-i'); b.onclick = function () {
       if (c.hand[j] === 'H' || c.hand[j] === 'X') { setMsg('Heat and Stress cards stay in your hand.', 'warn'); return; }
       var k = sel.indexOf(j); if (tutOn() && (k >= 0 || !GXT.act({ type: 'tap', what: 'dcard', i: j }))) return;
@@ -373,9 +373,9 @@ var cv, cx, dpr = 1, trackCache = {};
 function sizeCanvas() {
   cv = cv || $('#cv'); cx = cx || cv.getContext('2d'); var r = $('#cvw').getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.max(2, Math.round(r.width * dpr)); cv.height = Math.max(2, Math.round(r.height * dpr)); UI.W = r.width; UI.H = r.height;
-  UI.cam.s = Math.max(UI.H < 330 ? 0.62 : 0.75, Math.min(1.3, Math.min(UI.W, UI.H * 1.3) / 420));   /* close camera: cars ~90-100 px (R9) */
+  UI.cam.s = Math.max(UI.H < 330 || UI.W < 500 ? 0.6 : 0.75, Math.min(1.3, Math.min(UI.W, UI.H * 1.3) / (UI.W < 500 ? 640 : 420)));   /* close camera: cars ~90-100 px (R9) */
   UI.cam.s = Math.max(UI.cam.s, UI.W / 2000, UI.H / 1200);   /* never show beyond the 2000x1200 board */
-  if (tableView()) UI.cam.s = Math.min(UI.W / 2000, (UI.H - 50) / 1200);   /* table view: the whole board fits (grass margin around it) */
+  if (tableView()) UI.cam.s = Math.max(UI.W / 2000, Math.min(UI.W / 2000, (UI.H - 50) / 1200));   /* table view: the board fills the full width (no side bands); the camera follows your car up and down */
   UI.camBase = UI.cam.s;
   if (UI.camPlan && G) { var pf = planFrame(); if (pf) { UI.cam.x = pf.x; UI.cam.y = pf.y; UI.cam.s = pf.s; camClamp(UI.cam, UI.W, UI.H); } }   /* R24: a resize while you plan keeps your car framed */
 }
