@@ -300,7 +300,7 @@
     game: 'wickdeep',
     scenarios: lessons,
     settled: function () { markZone(); return !UI.busy && (!G.ask || G.ask.h !== 'anim'); },
-    keepClear: ['.gx-bar', '#tray .cd', '#pbtns', '#wdl-zone'],
+    keepClear: ['.gx-bar', '#tray .cd', '#pbtns', '#wdl-zone', '#lcol .hsheet', '#rcol > *', '.sc', '#readybtn'],   // #lcol: the PC party panel
     qParent: document.querySelector('.gx-bar header') || document.querySelector('.gx-bar')
   });
   window.WDL = { lessons: lessons };
