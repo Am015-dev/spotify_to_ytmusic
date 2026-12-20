@@ -40,21 +40,21 @@ function glowInfo(V){const g={u:new Map(),plates:new Set()};
   if(L.other.some(m=>m.a==='reveal'))for(const m of mineSlots)if(!m.x.cut)add(m.x.u,'rev');
   return g}
 // ---------- tiles ----------
-function tileHTML(x,si,k,mine,g){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':'b'):'';
+function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c==='r'?'r':x.c==='y'?'y':'b'):'';
   const gk=g.u.get(x.u);let cls='tile '+(mine?'mine':'crew')+(known?' known '+col:' back')+(x.cut?' cut':'')+(x.flip?' flip':'')+(x.x?' xw':'')+(gk&&gk!=='sel'?' glow g-'+gk:'')+(gk==='sel'?' sel':'');
   const face=known?(x.c==='r'?'R':x.c==='y'?'Y':String(x.v)):(mine&&!x.cut?'?':'');
   const small=known&&x.c!=='b'&&x.s!=null?`<small>${esc(String(x.s))}</small>`:'';
   const toks=(x.tok||[]).map(tokInfo).filter(Boolean).slice(0,2).map(t=>`<i class="coin c-${t.c}">${esc(t.s)}</i>`).join('');
   const not=(x.not||[]).length?`<em class="nt">≠${esc((x.not||[]).slice(0,3).map(VNm).map(s=>s==='yellow'?'Y':s).join(','))}</em>`:'';
-  const lab=(mine?'Your wire ':'Wire ')+LET(k)+(known&&x.v!=null&&(mine||x.cut)?', '+VNm(x.v):'')+(x.cut?', cut':'');
+  const lab=(mine?'Your wire ':(who?who+'\u2019s wire ':'Wire '))+LET(k)+(known&&x.v!=null&&(mine||x.cut)?', '+VNm(x.v):'')+(x.cut?', cut':'');
   const attrs=`data-s="${si}" data-k="${k}" data-u="${x.u}" aria-label="${esc(lab)}"`;
   const inner=`<span class="f">${esc(face)}</span>${small}${not}${toks}<span class="wr"></span>`;
   return gk&&gk!=='sel'?`<button class="${cls}" ${attrs}>${inner}</button>`:`<div class="${cls}" ${attrs}>${inner}</div>`}
 function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class="side">${st.side.map(t=>`<i class="coin c-${t.t==='y'||t.v==='Y'?'y':'b'}${t.mean==='none'?' no':''}">${t.v==='Y'?'Y':esc(t.v)}</i>`).join('')}</span>`}
 // review R1 (row 4): every stand is its own framed rack; a seat with two stands labels them "Stand 1" / "Stand 2"; a stand that wraps onto
 // more rows shows a return arrow from the end of row 1 to the start of row 2, so it reads as ONE stand, low to high like a line of text
-function standHTML(V,st,mine,g,lab){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
-function standsHTML(V,sts,mine,g){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'')).join('')}
+function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
+function standsHTML(V,sts,mine,g,who){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'',who)).join('')}
 function plateHTML(V,q,mine,g){const cur=!G.over&&decider()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
   const tool=q.ch&&ITEMS[CHARS[q.ch].item]?`<u class="tl${q.chUsed?' used':''}" style="--ai:var(--a-${CHARS[q.ch].item})" title="${esc(ITEMS[CHARS[q.ch].item].n)}"></u>`:'';
@@ -144,7 +144,7 @@ function renderTable(V){if(!G)return;const tb=document.getElementById('tb');if(!
   const order=crewOrder(V).filter(s=>V.stands.some(st=>st.owner===s));let crew='';const zm=!!TBL.zm&&order.length>0;if(zm)zoomPick(V,g,order);
   const flat={u:new Map(),plates:g.plates};   // a compact crewmate row: its wires are shown, never tappable (the row itself zooms)
   for(const s of order){const q=V.seats[s];const sts=V.stands.filter(st=>st.owner===s).sort((a,b)=>a.i-b.i);const cmp=zm&&s!==UI.zoom;
-    crew+=`<div class="sg${decider()===s&&!G.over?' cur':''}${q.nUncut?'':' out'}${zm?(cmp?' cmp':' zx'):''}" data-seat="${s}" style="--sc:${SEATC[posOf(s)%5]}"${cmp?` role="button" aria-label="Show ${esc(q.nm)}'s wires"`:''}>${plateHTML(V,q,false,cmp?flat:g)}${standsHTML(V,sts,false,cmp?flat:g)}</div>`}
+    crew+=`<div class="sg${decider()===s&&!G.over?' cur':''}${q.nUncut?'':' out'}${zm?(cmp?' cmp':' zx'):''}" data-seat="${s}" style="--sc:${SEATC[posOf(s)%5]}"${cmp?` role="button" aria-label="Show ${esc(q.nm)}'s wires"`:''}>${plateHTML(V,q,false,cmp?flat:g)}${standsHTML(V,sts,false,cmp?flat:g,q.nm)}</div>`}
   // mine
   let mine='';if(me>=0){const sts=V.stands.filter(st=>st.owner===me).sort((a,b)=>a.i-b.i);const q=V.seats[me];
     const T=V.legal?V.legal.tools:{};const toolBtns=[];
@@ -218,9 +218,9 @@ function layoutTable(){const tb=document.getElementById('tb');if(!tb||!G)return;
   const cs=[...crew.querySelectorAll('.sg')].map(s=>[...s.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length));
   const ms=[...mine.querySelectorAll('.stand')].map(st=>st.querySelectorAll('.tile').length);
   const used0=[...tb.children].filter(e=>e!==felt&&e!==mine&&getComputedStyle(e).position!=='absolute'&&!e.hidden).reduce((a,e)=>a+e.offsetHeight,0);
-  const gh=gear.offsetHeight,cw=W-12;const maxM=big?92:land?52:60;
-  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:big?88:54,plate:plateH,seatGap:6}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:big?88:54,plate:plateH,seatGap:6}))}
-    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:big?88:land?54:56,plate:plateH,seatGap:6})};
+  const gh=gear.offsetHeight,cw=W-12;const huge=W>=1500&&H>=850;const maxM=huge?150:big?92:land?52:60;
+  const CMIN=mineMinW();const crewFit=ch=>{if(land&&cs.length>1){const half=Math.ceil(cs.length/2);return Math.min(fitSize(cs.slice(0,half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:6}),fitSize(cs.slice(half),(cw-10)/2,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:54,plate:plateH,seatGap:6}))}
+    return fitSize(cs,cw,ch,{gap:3,ratio:1.3,min:CMIN,max:huge?132:big?88:land?54:56,plate:plateH,seatGap:6})};
   const setMine=tw=>{mine.style.setProperty('--tw',tw+'px');mine.style.setProperty('--th',tileH(tw,1.32)+'px');balance(mine,tw,4)};
   let tm=0,t1=0;crew.classList.toggle('two',land&&cs.length>1);
   if(ms.length){mine.style.maxHeight='';mine.style.overflow='';

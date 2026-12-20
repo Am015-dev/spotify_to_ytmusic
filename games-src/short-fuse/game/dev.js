@@ -17,8 +17,9 @@
     args = args || {};
     if (name === 'list') return { actions: { legal: 'legal moves of the side to move (or the seat asked in {seat}): [{seat, i, move}]; answers to an open question are {a:q,i}', move: '{index} or {move}: apply a legal move for a human seat through the UI path (act)', newGame: '{job?: 1-n, np?: 2-5, lv?, seed?}: start a job (startJob), briefing skipped' } };
     if (name === 'newGame') { UI.setup = UI.setup || defaultSetup(); var np = args.np || 3, seats = ['human', 'ai', 'ai', 'ai', 'ai']; startJob({ job: args.job || 1, np: np, seats: seats, lv: args.lv || 'normal', names: DEFNAMES.slice(), chars: [], captain: 0, seed: args.seed }); UI.brief = null; refresh(); return { ok: true }; }
-    if (typeof G === 'undefined' || !G || G.over) throw new Error('no game running');
+    if (typeof G === 'undefined' || !G || G.over) throw new Error('game over (no game running)');
     var seat = args.seat != null ? args.seat : sideToAct();
+    if (UI.brief) { UI.brief = null; refresh(); }   // a bot passes the job briefing like a player tapping Go
     if (name === 'legal') return validMoves(seat).map(function (m, i) { return { seat: seat, i: i, move: m }; });
     if (name === 'move') { var L = validMoves(seat), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); var r = act(m, seat); if (!r.success) throw new Error(r.error); return { seat: seat, applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');
