@@ -221,3 +221,15 @@ body[data-back=gold] .card.back { background: repeating-linear-gradient(45deg, #
   .edj-b small { display: inline; margin-left: 8px; font-size: 15px; }
   .edj-row { margin-top: 6px; }
 }
+
+/* journey map: darker node discs (white numerals AA), board hidden behind the map, wider map on large screens */
+:root { --gxc-a1: #2d6a35; --gxc-a2: #8a4e10; --gxc-a3: #8e3b46; }
+.gxc-disc { background-image: none !important; }
+body:has(.gxc:not([hidden])) #tb { visibility: hidden; }
+@media (min-width: 1000px) and (orientation: landscape) {
+  .gxc-map-on .gxc-screen { max-width: 94vw; }
+  .gxc-path { max-width: 90vw; }
+}
+.gxc-lab { color: #1a1008; background: rgba(247, 236, 208, .94); border-radius: 6px; padding: 1px 6px; }
+.gxc-map { display: flex; flex-direction: column; }
+.gxc-path { margin-top: auto; margin-bottom: auto; flex: none; }
