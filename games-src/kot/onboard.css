@@ -136,3 +136,30 @@ html:not(.ph) body:not(.three) #ob #pacts [data-act="resolve"]{justify-self:end}
 #ob .obbig{padding:8px 12px 10px}
 #ob .obbig h3{margin:4px 0 0;font-size:24px}
 #ob .obbig p{margin:2px 0 0;font-size:14px;line-height:1.25}
+/* G3 round 3: the effect under each card name (desktop, read without a tap); unaffordable cards stay readable */
+#ob .obc .fx{display:none}
+html:not(.ph) #ob .obc{--cw:min(250px,calc((var(--obw,720px) - 44px)/3))}
+html:not(.ph) #ob .obc .oart{aspect-ratio:360/120}
+html:not(.ph) #ob .obc b{font-size:20px;min-height:0}
+html:not(.ph) #ob .obc .fx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 16px/1.2 Nunito,sans-serif;color:#1a1320;padding:0 4px 6px}
+html:not(.ph) #ob .obc.no{opacity:1;filter:saturate(.8) brightness(.94);border-color:#6b5d78}
+html:not(.ph) #ob .obc.no .cost{background:#8a3a3a}
+/* phone buy bubble: drop the type chip so the sheet stays below the monster row */
+html.ph-p #ob #obcard .obbig .ty{display:none}
+/* phone top chips: stat numbers 15px, icon 13px */
+html.ph-p header.gx-bar #pchips .pchip span em{font-size:15px}
+html.ph-p header.gx-bar #pchips .pchip span em::first-letter{font-size:13px}
+/* desktop: the centre pill already says round + turn; the top-right chip repeated it */
+html.ob:not(.ph) #hud{display:none}
+/* phone title: two-line title, footnote inside the card */
+html.ph .dlg.start h2{font-size:2.1rem;line-height:1;margin:.3rem 0 .2rem}
+html.ph .dlg.start>p.small.muted:last-child,html.ph .dlg.start p.small.muted:last-of-type{font-size:13px!important;line-height:1.25;margin:.3rem 0 0}
+html:not(.ph) #ob .obc{--cw:min(300px,calc((var(--obw,720px) - 44px)/3))}
+html:not(.ph) #ob .obc .oart{aspect-ratio:360/58}
+html:not(.ph) #ob .obc b{font:400 21px/1.1 Bangers,Impact,sans-serif!important;letter-spacing:.03em}
+html:not(.ph) #ob .obc .fx{-webkit-line-clamp:2}
+html.ph-p #ob #obcard .obbig{padding:5px 10px}
+html.ph-p #ob #obcard .obbig h3{font-size:22px;margin:0;line-height:1.1}
+html.ph-p #ob #obcard .obbig p{font-size:15px!important;line-height:1.2;margin:2px 0}
+html.ph-p #ob #obcard .obbig .obbtns{gap:4px}
+html.ph-p #ob #obcard .obbig .obbtns .btn{min-height:40px}
