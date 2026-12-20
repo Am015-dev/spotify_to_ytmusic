@@ -598,9 +598,9 @@ html,body{background:#3a1f0e}
 #pyr .card.v4.rowm .pr .fr{color:#eafff0;font-size:13px}
 #pyr .card.v4.rowm .c1 .art{width:15px;height:15px}
 /* W607 wonder draft: cost chips wrap in rows with the icon BESIDE the words, art keeps its aspect, nothing is cut, 4-up on wide screens, 44px+ targets */
-#draft{overflow-y:auto;overflow-x:hidden;grid-auto-rows:minmax(0,auto);align-content:start;gap:8px;padding:6px;-webkit-overflow-scrolling:touch}
+#draft{overflow-y:auto;overflow-x:hidden;grid-auto-rows:max-content;align-content:start;gap:8px;padding:6px;-webkit-overflow-scrolling:touch}
 #draft .wcard{min-height:44px;height:auto;overflow:hidden}
-#draft .wcard>.art{flex:0 0 auto;height:74px;padding:0;position:relative;max-height:none;width:100%;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#20343a}
+#draft .wcard>.art{flex:0 0 auto;height:54px;padding:0;position:relative;max-height:none;width:100%;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#20343a}
 #draft .wcard>.art img{position:static;width:100%;height:100%;object-fit:contain}
 #draft .wcard small{overflow-wrap:anywhere}
 #draft .wcard .costs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px 6px;min-height:40px;--cw:60px}
@@ -662,5 +662,9 @@ body>#hintbtn{display:none}
 html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!important}
 @media (min-width:1000px){#tt-tour .bub{font-size:18px}#tt-tour .bub .n{font-size:16px}}
 /* wide-screen wonder draft: the board widens and the four wonders fill the height between the two thrones (gate fill/dead) */
-@media (min-width:1000px){#bd.drafting{max-width:min(1800px,96vw)}#bd.drafting #pyr{flex:1 1 auto;min-height:0;position:relative}#bd.drafting #draft{position:absolute;inset:0;align-content:stretch;grid-auto-rows:minmax(0,1fr)}#bd.drafting #draft .wcard>.art{flex:1 1 auto;height:auto;min-height:150px;max-height:none}#bd.drafting #draft .wcard b{font-size:22px}#bd.drafting #draft .wcard small{font-size:19px}#bd.drafting #draft .wcard .chip,#bd.drafting #draft .wcard .chip>b{font-size:19px}}
+@media (min-width:1000px){#bd.drafting{max-width:min(1800px,96vw)}#bd.drafting #pyr{flex:1 1 auto;min-height:0;position:relative}#bd.drafting #draft{position:absolute;inset:0;align-content:center;grid-auto-rows:max-content}#bd.drafting #draft .wcard>.art{flex:0 0 auto;height:clamp(200px,34vh,380px);min-height:150px;max-height:none;background-size:contain}#bd.drafting #draft .wcard>.art img{object-fit:contain}#bd.drafting #draft .wcard b{font-size:22px}#bd.drafting #draft .wcard small{font-size:19px}#bd.drafting #draft .wcard .chip,#bd.drafting #draft .wcard .chip>b{font-size:19px}}
+
+/* critic fix: the dock only repeats the top line during the wonder draft and the board tour: drop it and release its space */
+.gx-app:has(#bd.drafting) .gx-dock,.gx-app:has(#bd.drafting) .gx-reopen,.gx-app:has(#bd.tour) .gx-dock,.gx-app:has(#bd.tour) .gx-reopen{display:none!important}
+.gx-app:has(#bd.drafting) .gx-main,.gx-app:has(#bd.tour) .gx-main{grid-template-columns:minmax(0,1fr)!important}
 </style></head>
