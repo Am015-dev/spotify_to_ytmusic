@@ -4,9 +4,12 @@
 const FEED={n:0,key:''};
 function feedEl(){let e=document.getElementById('feed');if(!e){e=document.createElement('div');e.id='feed';e.setAttribute('data-help','');const bd=document.getElementById('bd');if(!bd)return null;bd.appendChild(e)}return e}
 function feedRender(){const e=feedEl();if(!e)return;if(!G||G.over||!document.documentElement.classList.contains('land')){e.hidden=true;FEED.key='';return}   // the bid chips sit in the left column on a wide screen, so the last moves stay up while bidding (owner, 19 Dec: who took what)
-  const rows=[];for(const l of G.log){if(l.c==='turn'||l.c==='round'||/opens for|coached/.test(l.t))continue;rows.push(l);if(rows.length>=6)break}
+  const rows=[];for(const l of G.log){if(l.c==='turn'||l.c==='round'||/opens for|coached/.test(l.t))continue;rows.push(l);if(rows.length>=3)break}
   const key=G.logN+':'+rows.length+':'+G.pl.length;e.hidden=!rows.length;if(e.dataset.k!==key||!e.firstChild){e.dataset.k=key}feedHtml(e,rows);feedPlace(e)}
 function feedPlace(e){if((typeof PLQB!=='undefined'&&PLQB)||document.querySelector('.plpop')){e.style.visibility='hidden';return}   // a score pop is up: keep clear of it
+  if(innerWidth>=1500){   // wide desktop: the card sits in the left dock, right under the score cards and phase strip
+    let t=0;for(const id of ['seats','line','trk','trk2','whatbtn']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.right<innerWidth*.3&&r.bottom>t)t=r.bottom}}
+    e.style.visibility='';e.style.top=(t+14)+'px';e.style.bottom='auto';e.style.maxHeight='';return}
     // between the status rows above and the buttons below, never over either
   let top=0;for(const id of ['seats','line','trk','trk2','whatbtn','mkt']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.bottom>top&&r.left>innerWidth*.6)top=r.bottom}}
   let bot=innerHeight;for(const id of ['acts','mine']){const x=document.getElementById(id);if(x&&!x.hidden&&x.getClientRects().length){const r=x.getBoundingClientRect();if(r.top<bot&&r.height>4&&r.left>innerWidth*.6)bot=r.top}}

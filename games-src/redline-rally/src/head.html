@@ -233,7 +233,7 @@ button.pill#posChip{font:inherit;color:inherit;border:0;min-height:44px;cursor:p
 /* R3: Suggest's answer to a boost / slipstream question */
 .slipq button.sug{outline:3px solid var(--gold);outline-offset:1px}.slipq .sgt{display:block;font-style:normal;font-size:14px;color:var(--gold);line-height:1}.slipq .sgw{display:block;font-size:13px;font-weight:700;line-height:1.15;color:#f3e6c0;margin:2px 0}
 /* R3: phones: with Hints on (bulb shown) Menu ran past the edge. Sound lives in Menu on phones; bar buttons stay 44px */
-@media (max-width:600px){#game .gx-bar .pill .pw{display:none}#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:42px}}
+@media (max-width:600px){#game .gx-bar #sndB{display:none}#game .gx-bar .gx-ibtn{min-height:44px;min-width:42px}}
 .podium h2{display:inline-block;position:relative;z-index:1;background:rgba(10,14,24,.78);padding:4px 14px;border-radius:10px;margin-top:64px}
 @media (max-width:600px){.podium h2{margin-top:44px}}
 /* R19: the 375x667 result card fits without scrolling, so Race again never sits over a row */
@@ -250,5 +250,15 @@ body:has(.gx-drawer.on) #game .gx-dock{visibility:hidden}   /* a Rules/Menu draw
 @media (min-width:1100px) and (min-height:640px){#title .tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;row-gap:12px;align-items:center;width:min(1320px,62vw);min-height:58vh;padding:48px 56px;align-content:center}#title .tbox>.logo{grid-column:1;grid-row:1/4;align-self:end;margin:0;font-size:64px;line-height:1.05}#title .tbox>.logo small{font-size:28px;letter-spacing:.18em}#title .tbox>.lede{grid-column:1;grid-row:4/8;align-self:start;margin:0;font-size:20px}#title .tbox>:not(.logo):not(.lede){grid-column:2}}
 /* board-first phones (19 Dec): the board gets >= 55% of a portrait phone; the step pips go (progress pips are not on the table), the score is one line */
 @media (max-width:600px) and (orientation:portrait){#trk .phs{display:none}#trk .score{min-height:0;padding-top:4px;padding-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gears .gb{min-height:42px}#acts button{min-height:46px}}
+/* G3 critic fixes (redline-rally) */
+#title .row>button{flex:1 1 0;min-width:0}
+#trk .phs{pointer-events:none;cursor:default;gap:0}
+#trk .phs li{background:transparent;border-radius:0;border-bottom:3px solid transparent;color:#aeb8cc}
+#trk .phs li.on{background:transparent;color:var(--gold);border-bottom-color:var(--gold)}
+#trk .phs li+li::before{content:"\203A";margin-right:6px;color:#6a7894}
+.cd .k,.cd .t{font-size:max(13px,var(--cs,13px))}
+#trk .score{min-height:44px}
+@media (min-width:1500px){html #game{--cw:104px}html #game #hand{gap:10px}html #game #gears{grid-template-columns:auto 120px 120px}html #game .gx-dock-body{grid-template-columns:minmax(380px,460px) minmax(0,1fr)}html #game #panel{grid-template-columns:auto minmax(0,1fr) 300px}html #game .cd .t{font-size:17px;left:6px;right:6px;letter-spacing:0}html #game .cd .k{font-size:17px;left:6px;right:6px}html #game #acts .go{min-height:72px;font-size:26px}}
+@media (max-width:600px) and (orientation:portrait){#banner:not(.rate){display:none!important}html #game #cvw{min-height:0}}
 </style>
 </head>

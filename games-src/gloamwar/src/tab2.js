@@ -220,11 +220,12 @@ T2.fitAll = function () {   // the board fills its place on the table edge to ed
   var whole = !T2.small(), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : 60; /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
-    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 84) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
+    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 150) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
     MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; } MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
     q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + (bb.height - th) / 2) - (q.top + q.height / 2); MV.apply();
   }
-  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 30; MV.apply(); }   // the printed tracks run along the board's top edge
+  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 30; MV.apply(); }
+  T2.wholeCam = whole ? { k: MV.k, tx: MV.tx, ty: MV.ty, w: b.clientWidth, h: b.clientHeight } : null;   // G3: the tilted clamp re-centres by the flat formula and pushed the map's foot under the screen edge   // the printed tracks run along the board's top edge
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
       var on = T2.core(), u = null; Object.keys(on).forEach(function (r) { var e = document.getElementById('rg-' + r); if (!e) return; var o = e.getBoundingClientRect(); u = u ? { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) } : { l: o.left, t: o.top, r: o.right, b: o.bottom }; });
@@ -368,7 +369,7 @@ T2.turnHtml = function () {   // the turn mat (CAMERA mission 10 Dec): the six s
   if (!G) return '';
   var ph = T2.phase(), me = T2.me(), sd = ph.s === me ? 'me' : ph.s === 'G' ? 'g' : 'd';
   return '<div class="t2turn" id="t2turn" role="button" tabindex="0" data-side="' + sd + '" data-pg="' + (T2.PAGE[T2.STEPS[ph.i][0]] || 'turn') + '" aria-label="Turn step ' + (ph.i + 1) + ' of 6: ' + T2.STEPS[ph.i][3] + '. Tap for the rules" onclick="T2.turnTap(this)">' + T2.STEPS.map(function (st, i) {
-    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>'
+    return '<span class="tt' + (i < ph.i ? ' past' : i === ph.i ? ' now' : i === (ph.i + 1) % 6 ? ' nx' : '') + '"><i>' + T2.stIco(st[1]) + '</i><small class="tl">' + st[2] + '</small></span>' + (i < 5 ? '<b class="ta"></b>' : ''); }).join('') + '</div>'
     + '<p class="t2tcap" data-art="track" role="button" tabindex="0" onclick="T2.turnTap(document.getElementById(\'t2turn\'))" aria-label="Turn step: tap for the rules">' + (ph.s === me ? 'You' : T2.esc(T2.rival())) + ' &middot; ' + T2.esc(T2.STEPS[ph.i][2]) + ' <i>' + (ph.i + 1) + '/6</i></p>';   // the mat's printed caption (wide screens): whose step and which of the six
 };
 T2.turnTap = function (e) { if (window.BOOK) BOOK.open(e.getAttribute('data-pg') || 'turn'); else T2.guideZoom(); };
@@ -527,8 +528,9 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
     var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (T2.lampI === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (T2.lamp && T2.lampI < 0 ? ' tgt' : '');
-    return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? '' : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
+    return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? T2.pips([5, 3, 6, 2, 4][i % 5], 'd') : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
   }).join('') : '';
+  if (roll) dh = (dh || T2.pips(5, 'd') + T2.pips(3, 'd')) + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)
   if (T2.lamp && T2.lampI >= 0) {   // the faces this die can become
     var lo = validMoves(G).filter(function (m) { return m.t === 'lamp' && m.i === T2.lampI; });
     dh += '<span class="t2faces">' + lo.map(function (m) { return T2.dieHtml(m.f, 'face tgt', 'data-lf="' + m.f + '" role="button" tabindex="0" aria-label="Turn it into ' + DICE.word(m.f) + '"', 30); }).join('') + '</span>';
@@ -551,7 +553,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   var top = cards || decks ? '<div class="t2cards">' + cards + (decks ? '<span class="t2decks">' + decks + '</span>' : '') + '</div>' : '';
   var body = fate + lamp + (dh ? '<span class="t2dd">' + dh + '</span>' : '') + wt + done, rvh = hr0 || roll ? '' : T2.rivalHtml(false);
   if (!body && !top) return '';
-  return top + '<div class="t2dice' + (actNow ? ' now' : '') + (roll ? ' tgt pulse' : '') + '"' + (roll ? ' id="t2roll" role="button" tabindex="0" aria-label="Your dice tray: tap to roll"' : '') + '>' + body + '</div>' + (rvh ? '<div class="t2rvrow">' + rvh + '</div>' : '');
+  return top + (!body && !roll ? '' : '<div class="t2dice' + (actNow ? ' now' : '') + (roll ? ' tgt pulse' : '') + '"' + (roll ? ' id="t2roll" role="button" tabindex="0" aria-label="Your dice tray: tap to roll"' : '') + '>' + body + '</div>') + (rvh ? '<div class="t2rvrow">' + rvh + '</div>' : '');
 };
 setInterval(function () { try { var tr = document.getElementById('t2tray'); if (G && !G.win && T2.myTurn() && !(window.DIR && DIR.busy()) && tr && tr.querySelector('.t2rvrow.big')) render(); } catch (e) { } }, 700);   // the turn came back while the tray still shows the rival's dice: repaint (the director's own check looks for an empty tray)
 T2.rivalHtml = function (big) {   // the rival's action dice (dark; spent ones tipped over) and the Watch box with the dice the Night Court put in it: read-only parts of the table
@@ -927,7 +929,7 @@ T2.wire = function () {
   if (window.ARC && ARC.evCard) { var _ev = ARC.evCard; ARC.evCard = function () { if (!T2.active() || T2.fateTap) { T2.fateTap = false; return _ev.apply(this, arguments); } if (!T2.fate) { T2.fate = true; T2.sfx('card'); setTimeout(render, 0); } return false; }; }
   var _mf = MV.focus; MV.focus = function () { if (T2.active() && !T2.camOK) return; return _mf.apply(this, arguments); };   // no camera jumps on the table: only the player moves it
   var _ms = MV.setTarget; MV.setTarget = function (rid, rids, pan) { if (T2.active() && !T2.camOK) return _ms.call(this, null, []); return _ms.apply(this, arguments); };
-  var _mc = MV.clamp; MV.clamp = function () { _mc.apply(this, arguments); if (T2.active() && T2.view === 'all' && T2.fitted && !T2.inKeep) { T2.inKeep = true; try { T2.keepIn(); } finally { T2.inKeep = false; } } };
+  var _mc = MV.clamp; MV.clamp = function () { _mc.apply(this, arguments); var wc = T2.wholeCam, bd = document.getElementById('board'); if (wc && bd && MV.k < wc.k * 1.1 && bd.clientWidth === wc.w && bd.clientHeight === wc.h) { MV.k = wc.k; MV.tx = wc.tx; MV.ty = wc.ty; } if (T2.active() && T2.view === 'all' && T2.fitted && !T2.inKeep) { T2.inKeep = true; try { T2.keepIn(); } finally { T2.inKeep = false; } } };
   if (window.TB && TB.ANG) { var _ang = TB.ANG; TB.ANG = function () { return T2.active() ? (innerWidth < 900 ? 14 : 18) : _ang(); }; }
   var _start = startGame; startGame = function (o) { T2.lastSig = null; T2.rings = {}; T2.res = null; T2.last = null; T2.flash = null; T2.showMe = 0; T2.sel = -1; T2.from = null; T2.split = null; T2.lamp = false; T2.snap = null; T2.rc = []; T2.fate = false; T2.bkey = ''; T2.fitted = false; T2.view = 'all'; return _start.apply(this, arguments); };
 })();
