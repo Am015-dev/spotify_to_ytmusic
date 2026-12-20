@@ -123,3 +123,18 @@ html.bf #phview #phlabel{max-height:none!important;height:auto!important}
 }
 /* critic 6: camp job stands out in the dock */
 .gx-dock .jc[data-place*="camp"]{border-color:#c99a35;box-shadow:inset 4px 0 0 #c99a35}
+/* critic 7: phone 3+ option sheet stacks in one column; three title cards share one fixed height */
+@media (max-width:600px){
+ html.bf .bf-opts.n3,html.bf .bf-opts.n4,html.bf .bf-opts.n5,html.bf .bf-opts.n6{grid-template-columns:minmax(0,1fr)}
+ #modal .mbox.start .morep::details-content{grid-auto-rows:84px}
+ #modal .mbox.start .morep>.mb,#modal .mbox.start .morep .gxt-menu,#modal .mbox.start .morep .online{height:84px;min-height:0}
+ #modal .mbox.start .morep .btn,#modal .mbox.start .morep .online>summary,#modal .mbox.start .morep .gxt-menu .tutb{height:84px;min-height:0;font-size:13px;line-height:1.15;overflow:hidden}
+}
+@media (max-width:600px){
+ #modal .mbox.start .morep>.mb,#modal .mbox.start .morep .gxt-menu,#modal .mbox.start .morep .online{margin:0!important;align-self:start}
+}
+@media (max-width:600px){
+ #modal .mbox.start .morep .gxt-menu>span{display:none}
+ #modal .mbox.start .morep .gxt-menu b{font-size:13px;line-height:1.15}
+ html.ph.bf.ph-p .gx-app:has(.bf-opts.n3),html.ph.bf.ph-p .gx-app:has(.bf-opts.n4),html.ph.bf.ph-p .gx-app:has(.bf-opts.n5),html.ph.bf.ph-p .gx-app:has(.bf-opts.n6){grid-template-rows:44px 120px 64px minmax(0,1fr)!important}
+}
