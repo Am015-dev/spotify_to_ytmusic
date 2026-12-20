@@ -173,7 +173,7 @@ TW.guide.tick = function () {
 TW.place = function (r, cw, ch) {   // the coach card goes where it hides neither the named thing nor anything that glows or can be tapped now
   var W = innerWidth, H = innerHeight, cl = function (v, a, b) { return Math.round(Math.max(a, Math.min(b, v))); }, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   var R = function (sel) { return [].map.call(document.querySelectorAll(sel), function (e) { return e.getBoundingClientRect(); }).filter(function (q) { return q.width > 0; }); };
-  var hard = R('#t2top button, .t2turn, #t2rim > *, .t2say, #twActs .twr, #t2tray .t2d, #t2tray .t2card, #t2tray .tgt, #t2tray button, #company'), soft = R('.pulse, .tgt, .t2pulse');
+  var hard = R('#t2top button, .t2turn, #t2rim > *, .t2say, #twActs .twr, #twActs .twhc, #t2tray .t2d, #t2tray .t2card, #t2tray .tgt, #t2tray button, #company'), soft = R('.pulse, .tgt, .t2pulse');
   var hero = R('#company'), avoid = [r].concat(hero, hard, soft), wt = function (k) { return k <= hero.length ? 400 : k <= hero.length + hard.length ? 40 : 1; };   // G3: the hero is never covered either   // the named thing, then buttons and tracks, then glowing map regions
   var bd = (document.getElementById('board') || document.body).getBoundingClientRect();
   var cand = [[cx - cw / 2, r.bottom + 12], [cx - cw / 2, r.top - ch - 12], [r.left - cw - 16, cy - ch / 2], [r.right + 16, cy - ch / 2],
