@@ -65,7 +65,8 @@ TW.wide = function () { return innerWidth >= 900 && innerWidth >= innerHeight; }
 TW.facesHtml = function () { var me = TW.me(), fs = (FACES[me] || []).filter(function (f, k, a) { return a.indexOf(f) === k; });
   return '<div class="twfs"><p>Your dice faces</p><ul>' + fs.map(function (f) { return '<li>' + T2.dieHtml(f, 'twd', '', 28) + '<span><b>' + T2.esc(DICE.word(f)) + '</b>: ' + T2.esc(DICE.short(me, f)) + '</span></li>'; }).join('') + '</ul></div>'; };
 TW.howHtml = function () {   // wide PC: the turn's six steps in one cheat-sheet, so the right column is never mostly empty
-  if (!window.T2 || !T2.STEPS) return ''; var cur = -1; try { cur = T2.phase().i; } catch (e) { }
+  if (!window.T2 || !T2.STEPS || !G || G.turn > 1) return '';   // UI-BAR 5/6: the cheat-sheet is for the first turn only; later it lives in Rules
+  var cur = -1; try { cur = T2.phase().i; } catch (e) { }
   return '<div class="twhow"><p>How a turn goes</p><ol>' + T2.STEPS.map(function (st, k) { return '<li' + (k === cur ? ' class="now"' : '') + '><b>' + T2.esc(st[3]) + '</b>: ' + T2.esc(T2.STEXT[st[0]] || '') + '</li>'; }).join('') + '</ol></div>';
 };
 TW.paint = function () {

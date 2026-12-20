@@ -220,11 +220,11 @@ T2.fitAll = function () {   // the board fills its place on the table edge to ed
   var whole = !T2.small(), th = matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches ? 0 : 60; /* phone: the action strip covers the board's bottom 60px */ MV.kf = 1; MV.fit(); var k1 = MV.minK;   /* INDICATOR-DIET: the whole board is always in view (no edge arrows needed); the small chapters zoom to their corner */ MV.k = MV.minK; MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
   for (var it = 0; it < 3; it++) {
     var bb = b.getBoundingClientRect(), q = svg.getBoundingClientRect(), c = T2.corners(); if (!q.width || !q.height || !c) break;
-    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 150) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
+    var f = whole ? Math.min((bb.width - 24) / (c.r - c.l), (bb.height - (th ? 60 : 104) - th) / (c.b - c.t)) : Math.max(bb.width / (c.r - c.l), bb.height / (c.b - c.t)) * 1.01;
     MV.k = Math.max(MV.minK * (whole ? .5 : .9), Math.min(MV.maxK || 3, MV.k * f)); if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; } MV.tx = (b.clientWidth - MAPW * MV.k) / 2; MV.ty = (b.clientHeight - MAPH * MV.k) / 2; MV.apply();
     q = svg.getBoundingClientRect(); MV.tx += (bb.left + bb.width / 2) - (q.left + q.width / 2); MV.ty += (bb.top + (bb.height - th) / 2) - (q.top + q.height / 2); MV.apply();
   }
-  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 30; MV.apply(); }
+  if (whole) { MV.kf = Math.min(1, MV.k / k1); MV.minK = MV.k; MV.ty += th ? 14 : 22; MV.apply(); }
   T2.wholeCam = whole ? { k: MV.k, tx: MV.tx, ty: MV.ty, w: b.clientWidth, h: b.clientHeight } : null;   // G3: the tilted clamp re-centres by the flat formula and pushed the map's foot under the screen edge   // the printed tracks run along the board's top edge
   if (!whole) {   // centre on where this chapter is played (its corner, the relic), then keep the map edge to edge
     if (T2.small()) {   // the smaller table: zoom to the chapter's corner (up to twice), so its pieces are big
@@ -591,7 +591,9 @@ T2.evsHtml = function (n) {   // wide dock (UI-BAR 6): the last 3 events under t
 T2.side = function () {   // wide PC: the left column holds the story so far and what your dice faces do
   var app = document.getElementById('app'); if (!app) return; var el = T2.el('gwSide', 'div', app); el.setAttribute('data-tbl-chrome', '1');
   if (!T2.wide3() || !T2.active() || !G || G.win) { el.hidden = true; return; }
-  el.innerHTML = T2.evsHtml(14).replace('id="t2evs"', 'class="gwev"') + (window.TW && TW.facesHtml ? TW.facesHtml() : ''); el.hidden = false;
+  var more = !!T2.logMore;   // UI-BAR 6: the last 3 events; 'more' opens the long log
+  el.innerHTML = T2.evsHtml(more ? 14 : 3).replace('id="t2evs"', 'class="gwev"').replace(/<\/div>$/, '<button type="button" class="gwmore">' + (more ? 'less' : 'more') + '</button></div>') + (window.TW && TW.facesHtml ? TW.facesHtml() : ''); el.hidden = false;
+  var mb = el.querySelector('.gwmore'); if (mb) mb.onclick = function () { T2.logMore = !T2.logMore; T2.side(); };
 };
 T2.paint = function () {
   if (!T2.build()) return;

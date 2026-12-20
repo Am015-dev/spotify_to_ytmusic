@@ -82,3 +82,28 @@ body.t2 #t2roll .t2rlab { font-size: 16px; color: #fff3c4; text-shadow: 0 1px 3p
   body.t2 #t2tray .t2card { flex: 0 0 auto; scroll-snap-align: center; margin: 0 4px !important; }
   body.t2 #t2tray .t2hand::after { content: ''; flex: 0 0 10px; }
 }
+/* G3 round 5: map first, say the step once, strip in a bar, 3 events + more, phone instruction under the top bar */
+body.t2 .t2tcap, body.t2 .t2tcap i { display: none !important; }   /* M3: the step is told once, by the strip / pill */
+body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo stays visible */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  html body.t2 .t2turn { display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px; width: 100%; box-sizing: border-box; padding: 8px 10px !important; border-radius: 10px;
+    background: #2a1a0e !important; box-shadow: inset 0 0 0 1px #8a6326 !important; }   /* N5: a bar across the column, not a popup */
+  html body.t2 .t2turn .tt { height: auto !important; flex-direction: column; justify-content: center !important; gap: 4px; padding: 2px 0; }
+  html body.t2 .t2turn .tt .tl, html body.t2 .t2turn .tt.past .tl { color: #f2e3bf; font-size: 16px; }
+  html body.t2 .t2turn .tt.now .tl { color: #ffd76a; }
+  html body.t2 .t2turn .tt:not(.now) i svg { filter: brightness(0) invert(.9); } html body.t2 .t2turn .tt.past i { opacity: .8; } html body.t2 .t2turn .tt.now i svg * { stroke: #1a0d05; }
+  #gwSide .gwev { flex: 0 0 auto !important; }
+  #gwSide .gwmore { margin-top: 4px; min-height: 44px; padding: 6px 16px; border-radius: 8px; border: 1px solid #c9a24a; background: #3a2414; color: #ffe9a8; font: 700 16px 'Alegreya Sans', sans-serif; cursor: pointer; }
+  #gwSide .twfs { margin-top: 0 !important; flex: 1 1 auto; display: flex; flex-direction: column; }
+  #gwSide .twfs ul { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
+  #gwSide .twfs li { margin: 0; font-size: 20px; } #gwSide .twfs .twd { width: 56px; height: 56px; }
+  #twActs .twr { flex: 1 1 auto; max-height: 110px; }
+}
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  body.t2 #t2mat { position: fixed !important; z-index: 7; top: calc(84px + var(--sat, env(safe-area-inset-top, 0px))); left: 8px; right: 8px; width: auto; padding: 4px 12px !important;
+    border-radius: 12px; background: rgba(26, 13, 5, .88) !important; box-shadow: inset 0 0 0 1px #c9a24a !important; text-align: center; }   /* N4: the one line sits under the top bar, next to the hero */
+  body.t2 #t2mat .t2say { color: #ffe9a8 !important; font-size: 16px; text-decoration: none; }
+  body.t2 #t2mat:empty, body.t2 #t2mat:has(.t2say:empty) { display: none !important; }
+  body.t2 #t2rim .t2tr em { font-size: 14px !important; }   /* M5 */
+  body.t2 #t2tray:not(:has(.t2dice))::before { color: #fff3c4 !important; font-size: 16px !important; }   /* tray hint: contrast */
+}
