@@ -88,6 +88,7 @@ function onMapTap(e) {
   if (pd && pd.h === 'trib' && city && city.getAttribute('data-c') === D.CAPITAL) return;
   if (pd && pd.h === 'arch-move' && !slot) { banner('Tap your glowing cart or ship', '#map .col.glow .colhit'); return; }
   if (city) showCityTip(city.getAttribute('data-c'));
+  else if (prov) { var pv = D.PROVS.filter(function (x) { return x.id === prov.getAttribute('data-p'); })[0]; if (pv) banner(pv.num + ' ' + pv.n, '#map .prov[data-p="' + pv.id + '"] .mk'); }   // a region name hidden to avoid a clash reads on tap
 }
 function bump(node) { node.classList.add('popin'); setTimeout(function () { node.classList.remove('popin'); }, 450); sfx('no'); }
 function showCityTip(cid) {

@@ -118,6 +118,7 @@ function renderMap() {
       if (col.at.r != null) { x = GEO[col.at.r].mx; y = GEO[col.at.r].my; }
       else { var cc = VT.CITY[col.at.c], n = inCity[col.at.c] = (inCity[col.at.c] || 0) + 1, a = -Math.PI / 2 + n * 1.25; x = cc.x + Math.cos(a) * 30; y = cc.y + Math.sin(a) * 30; }
       var isT = tg.col[pi + ':' + k], g = el('g', { 'data-pk': pi + ':' + k, 'class': 'col' + (isT ? ' glow' : '') + (UI.selCol === k && pi === VT.sideToAct(G) ? ' sel' : ''), transform: 'translate(' + x + ' ' + y + ')' }, L.cols);
+      if (col.at.c) g.setAttribute('data-cc', col.at.c);   // a piece standing in a city: its label may sit beside it
       el('circle', { 'class': 'halo', r: 15, fill: 'rgba(0,0,0,0)' }, g);
       el('circle', { r: 11.5, fill: PCOL[pi], stroke: '#f1e9da', 'stroke-width': 2.5 }, g);
       el('use', { href: '#i-' + (col.t === 'L' ? 'meeple' : 'ship'), x: -8, y: -8, width: 16, height: 16, fill: '#fff' }, g);
@@ -179,27 +180,41 @@ function labelScale(k) {
   var v = UI.view || { x: 0, y: 0 }, labs = [], box = [];
   LB.forEach(function (o) {   // map units -> screen px; each label keeps its real size at every zoom
     var sx = (o.x - v.x) / k, sy = (o.y - v.y) / k;
-    if (o.t === 'c') { o.cx = sx; o.cy = sy; o.rp = ((o.cap ? 24 : 20) * ms + 3) / k; sy += o.rp + (o.cap ? 15 : 12) * 0.85; }
-    else if (o.t === 'p') sy -= 22 / k; else sy -= 44;
+    o.cx = sx; o.cy = sy;
+    if (o.t === 'c') { o.rp = ((o.cap ? 24 : 20) * ms + 3) / k; o.top = Math.max(o.rp, 31 * ms / k); sy += o.rp + (o.cap ? 15 : 12) * 0.85; }   // o.top: above the house slots
+    else if (o.t === 'p') { o.rp = o.top = 21 / k; sy -= 22 / k; } else sy -= 44;
     o.e.setAttribute(o.t === 'k' ? 'transform' : 'x', o.t === 'k' ? 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')' : sx.toFixed(1));
     if (o.t !== 'k') o.e.setAttribute('y', sy.toFixed(1));
-    o.e.style.visibility = ''; if (o.t === 'c') labs.push(o);
+    o.e.style.visibility = ''; if (o.t !== 'k') labs.push(o);
   });
-  labs.sort(function (a, b) { var ga = a.e._g.classList.contains('glow') ? 0 : a.e.classList.contains('cap') ? 1 : 2, gb = b.e._g.classList.contains('glow') ? 0 : b.e.classList.contains('cap') ? 1 : 2; return ga - gb; });
-  var discs = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring')).map(function (d) { return { g: d.parentNode, r: d.getBoundingClientRect() }; });
+  // order: glowing cities, the capital, other cities, then region names (the lower one is hidden when two cannot both fit)
+  function rank(o) { return o.t === 'p' ? 3 : o.g.classList.contains('glow') ? 0 : o.cap ? 1 : 2; }
+  labs.sort(function (a, b) { return rank(a) - rank(b); });
   $('#map').classList.toggle('far', k > 1.7);   // region names only once zoomed in
+  // pieces no label may cover: city discs and house slots, region markers, carts and ships (a label never hides another place's piece)
+  var obst = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring, #map .city .house, #map .prov .mk, #map .col')).map(function (e) { var cc = e.getAttribute('data-cc'); return { g: e.closest('.city, .prov') || (cc && document.querySelector('#map .city[data-c="' + cc + '"]')) || null, r: e.getBoundingClientRect() }; });
+  var discs = obst.filter(function (d) { return d.g && d.g.classList.contains('city'); });
   var bx = $('#board').getBoundingClientRect();   // a label cut by the screen edge is hidden until you pan to it
-  LB.forEach(function (o) { if (o.t === 'c') return; var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; else if (q.width) box.push(q); });   // region names and cost badges that stay are obstacles for city labels
-  // each city label tries below, above, right, left of its disc; the first spot clear of other labels, discs and the screen edge wins, else it is hidden (tap the city to read it)
+  LB.forEach(function (o) { if (o.t !== 'k') return; var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; else if (q.width) box.push(q); });   // cost badges that stay are obstacles for labels
+  function hits(r, q, pad) { return r.left < q.right + pad && r.right > q.left - pad && r.top < q.bottom + pad && r.bottom > q.top - pad; }
+  // every label tries below, above, right, left of its piece (region names: the side away from the nearest city first); the first spot clear of
+  // every placed label, every other piece and the screen edge wins, else it is hidden (tap the city or region to read it)
   labs.forEach(function (o) {
-    var t = o.e, base = +t.getAttribute('y'), w = t.getBoundingClientRect().width || 60, fs = o.cap ? 15 : 12;
-    var cands = [[o.cx, base], [o.cx, o.cy - o.rp - 4], [o.cx + o.rp + 4 + w / 2, o.cy + fs * 0.35], [o.cx - o.rp - 4 - w / 2, o.cy + fs * 0.35]], done = false;
+    var t = o.e, base = +t.getAttribute('y'), q0 = t.getBoundingClientRect(); if (!q0.width) return;   // region names while zoomed out (display none)
+    var w = q0.width, fs = q0.height * 0.7, side = o.cy + fs * 0.35;
+    var dx = o.rp * 0.7 + w / 2, cands = [[o.cx, base], [o.cx, o.cy - o.top - 5], [o.cx + o.rp + 5 + w / 2, side], [o.cx - o.rp - 5 - w / 2, side],
+      [o.cx + dx, base - 2], [o.cx - dx, base - 2], [o.cx + dx, o.cy - o.top + 2], [o.cx - dx, o.cy - o.top + 2]], done = false;   // then the four corners
+    if (o.t === 'p') {
+      cands[0] = [o.cx, o.cy - o.rp - 5]; cands[1] = [o.cx, o.cy + o.rp + fs + 3];
+      var near = null, nd = 1e9; discs.forEach(function (d) { var dx = (d.r.left + d.r.right) / 2 - bx.left - o.cx, dy = (d.r.top + d.r.bottom) / 2 - bx.top - o.cy, dd = dx * dx + dy * dy; if (dd < nd) { nd = dd; near = [dx, dy]; } });
+      if (near) cands.sort(function (a, b) { return ((a[0] - o.cx) * near[0] + (a[1] - o.cy) * near[1]) - ((b[0] - o.cx) * near[0] + (b[1] - o.cy) * near[1]); });
+    }
     for (var i = 0; i < cands.length && !done; i++) {
       t.setAttribute('x', cands[i][0].toFixed(1)); t.setAttribute('y', cands[i][1].toFixed(1));
       var r = t.getBoundingClientRect();
       var bad = r.left < bx.left + 1 || r.right > bx.right - 1 || r.top < bx.top + 1 || r.bottom > bx.bottom - 1 ||
-        box.some(function (q) { return r.left < q.right + 2 && r.right > q.left - 2 && r.top < q.bottom && r.bottom > q.top; }) ||
-        discs.some(function (d) { return d.g !== o.e._g && r.left < d.r.right && r.right > d.r.left && r.top < d.r.bottom && r.bottom > d.r.top; });
+        box.some(function (q) { return hits(r, q, 2); }) ||
+        obst.some(function (d) { return d.g !== o.g && hits(r, d.r, 1); });
       if (!bad) { box.push(r); done = true; }
     }
     if (!done) { t.setAttribute('x', o.cx.toFixed(1)); t.setAttribute('y', base.toFixed(1)); t.style.visibility = 'hidden'; }
@@ -224,7 +239,9 @@ function freeBox() {
   if (rs.height && bb.w < 900 && !side) top = Math.max(top, rs.bottom - r.top + 8);
   var pwUsed = !$('#undob').hidden || $('#acts').children.length;   // an empty action row is not reserved: the map gets the room
   if (pw.height && pwUsed) bot = Math.max(bot, r.bottom - pw.top + 8);
-  var hd = $('#hand').getBoundingClientRect(); if (hd.height) bot = Math.max(bot, r.bottom - hd.top - 12 + 8);
+  var hd = $('#hand').getBoundingClientRect(), ht = hd.top + 12;   // the cards' real top edge (the hand box has empty padding above the fan)
+  document.querySelectorAll('#hand .cd:not(.sel)').forEach(function (c, i) { var q = c.getBoundingClientRect(); ht = i ? Math.min(ht, q.top) : q.top; });
+  if (hd.height) bot = Math.max(bot, r.bottom - ht + 8);
   return { w: bb.w, h: bb.h, top: top, bot: bot };
 }
 function fitPoints(pts, pad, minW) {
@@ -350,7 +367,7 @@ function renderHand() {
 // every card stays on screen: overlap them more when the hand is wider than the dock
 function fanHand() {
   var hd = $('#hand'), cs = hd.querySelectorAll('.cd'), n = cs.length, pile = hd.querySelector('.pile'); if (n < 2) return;
-  var cw = cs[0].offsetWidth || 70, gap = parseFloat(getComputedStyle(hd).columnGap) || 0, avail = hd.clientWidth - 52 - (pile ? pile.offsetWidth + 6 + gap : 0), step = Math.min(cw, (avail - cw) / (n - 1) - gap);
+  var cw = cs[0].offsetWidth || 70, gap = parseFloat(getComputedStyle(hd).columnGap) || 0, avail = hd.clientWidth - (innerWidth < 600 ? 40 : 52) - (pile ? pile.offsetWidth + 6 + gap : 0), step = Math.min(cw, (avail - cw) / (n - 1) - gap);
   hd.classList.toggle('fan', step < cw - 2);
   for (var i = 1; i < n; i++) cs[i].style.marginLeft = (step - cw).toFixed(1) + 'px';
 }
