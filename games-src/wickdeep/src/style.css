@@ -1002,4 +1002,10 @@ html.desk #tray.hand3 .fan.grid .cd.wc .half{overflow:visible;padding-top:1px!im
 @media (max-width:700px){.kwtip .kwx{display:none!important}.kwtip{max-width:calc(100vw - 110px)}}
 
 /* scenario test tag is for tools only, never over the hero chip */
-#gxscn-tag{opacity:0!important;pointer-events:none!important}
+#gxscn-tag{display:none!important}
+/* r7: phone, picking cards: the plan row already shows both heroes, so the hero bar hides and the board gets the room; card text 14px */
+@media (max-width:700px) and (orientation:portrait){
+  .gx-dock.sel #herobar{display:none}
+  #tray.hand3 .fan.grid .cd.wc .nm{font-size:14px}
+  #tray.hand3 .fan.grid .cd.wc .av{font-size:16px}
+}

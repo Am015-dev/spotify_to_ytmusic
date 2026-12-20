@@ -83,8 +83,9 @@
     var bar = BAR().getBoundingClientRect(), avail = innerHeight - bar.bottom;
     var need = topRes() + 4 + Math.min(72, (BW - 2 * M()) / r.w) * r.h + M() + 6;
     var minDock = innerHeight < 640 && q('#tray.hand3') && !q('#tray.hand3 .fan.grid') ? Math.min(avail * 0.55, 276 + (parseFloat(getComputedStyle(dock).paddingBottom) || 0))   // short phones while choosing cards: no card pictures, the board keeps room
-      : Math.min(avail * 0.62, (innerHeight <= 700 && innerWidth < innerHeight && q('#tray.hand3 .fan.grid') ? 244 : 318) + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // small phones picking cards: no hero bar, shorter hand rows (style.css), the board keeps the room
+      : Math.min(avail * 0.62, (innerWidth < innerHeight && q('#tray.hand3 .fan.grid') ? (innerHeight <= 700 ? 244 : 280) : 318) + (parseFloat(getComputedStyle(dock).paddingBottom) || 0));   // small phones picking cards: no hero bar, shorter hand rows (style.css), the board keeps the room
     var dh = Math.round(Math.max(minDock, Math.min(avail * 0.62, avail - need)));
+    if (innerWidth < innerHeight && q('#tray.hand3 .fan.grid')) dh = Math.round(minDock);   // r7: picking cards on a phone: the hand takes only what its 2 rows need, the board gets the rest
     if (!q('#tray.hand3')) dh = Math.min(dh, Math.round(avail * 0.5));   // fixall: after Go the board keeps >= half the screen
     var tight = !q('#tray.hand3') && !!q('#tray .cd.play'); dock.classList.toggle('tight', tight); if (tight) { var pc = q('#tray .cd.play'), fit = pc.scrollHeight + dock.offsetHeight - pc.offsetHeight + 2; dh = Math.min(dh, Math.max(Math.round(avail * 0.44), Math.round(fit))); }   // round 4: playing a card: a compact card (no picture), the board gets the room for the whole fight; small phones: never less than the whole card (its basic Attack/Move row was cut at 375x553)
     var tr = $('tray'), hb = $('herobar'), pr = $('promptrow'), empty = tr && !tr.querySelector('.cd, button, [role=button], .inspd, .cdet, .info') && !(pr && pr.querySelector('button:not([hidden])'));   // by content, never by height (a slim dock squeezes its content to 0 px)
