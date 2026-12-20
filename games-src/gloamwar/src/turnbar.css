@@ -107,3 +107,33 @@ body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo st
   body.t2 #t2rim .t2tr em { font-size: 14px !important; }   /* M5 */
   body.t2 #t2tray:not(:has(.t2dice))::before { color: #fff3c4 !important; font-size: 16px !important; }   /* tray hint: contrast */
 }
+/* G3 round 6 (critic 6): hand row, one cheat-sheet state, tight dice-faces card, 16px step labels, straight bigger card text, undo like its siblings */
+#twActs .twhand { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+#twActs .twhl { font-weight: 700; color: #ffd98a; }
+#twActs .twhc { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid #c9a24a; background: #f1e2bd; color: #24180e; font: 700 14px/1.15 'Alegreya Sans', sans-serif; cursor: pointer; max-width: 200px; }
+#twActs .twhc.g { background: #3a1613; color: #f3dcc4; border-color: #b8862a; }
+#twActs .twsw { display: none; font-style: normal; font-weight: 400; color: #f6ead0; }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  #twActs .twsw { display: inline; }
+  #twActs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent); }   /* N5: the strip fades at its edge: there is more to swipe to */
+  #twActs .twh { max-width: 120px; }
+}
+.twhow { padding: 0; }
+.twhow summary { list-style: none; cursor: pointer; padding: 14px 18px; min-height: 44px; box-sizing: border-box; font: 700 20px/1.2 'IM Fell English SC', serif; color: #f2d27a; }
+.twhow summary::-webkit-details-marker { display: none; }
+.twhow summary::after { content: ' \25BE'; } .twhow[open] summary::after { content: ' \25B4'; }
+.twhow ol { padding: 0 18px 8px; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  html body.t2 .t2turn .tt.now .tl { font-size: 16px; }   /* N7: every step label >= 16px */
+  #gwSide .twfs { flex: 0 0 auto !important; }   /* N4: a tight legend, not 140px gaps */
+  #gwSide .twfs ul { flex: 0 0 auto !important; justify-content: flex-start !important; display: block; }
+  #gwSide .twfs li { margin: 0 0 12px; } #gwSide .twfs li:last-child { margin-bottom: 0; }
+  body.t2 #t2tray .t2dice.now { width: fit-content; min-width: 300px; max-width: 100%; margin-inline: auto; box-sizing: border-box; }   /* N6: the dish hugs its dice */
+  body.t2 #t2tray .t2cards { justify-content: center; }
+}
+body.t2 #t2top .t2i.off { opacity: 1; filter: none; }   /* M4: undo reads like the other icons */
+#t2zoom .zc { transform: none !important; }   /* N3: the lifted card sits straight */
+#t2zoom .card.face .cart { aspect-ratio: 4 / 3; }
+#t2zoom .card.face .eff { display: flex; align-items: center; justify-content: center; font-size: 19px; line-height: 1.3; padding: 6px 18px; }
+#t2zoom .card.face .cb { font-size: 18px; line-height: 1.3; padding: 8px 6px; }
+#t2zoom .card.face .cb b { font-size: 18px; }
