@@ -887,8 +887,8 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-pc .wht-acts .wht-an { padding-left: 8px; }
 .wht-cico { display: grid; place-items: center; height: 100%; color: rgba(43, 36, 24, .55); }
 .wht-cico svg { width: 46%; max-width: 44px; height: auto; max-height: 70%; }
-.wht-evlog { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: rgba(251, 244, 226, .9); color: #2b2418; font-size: 15px; line-height: 1.3; box-sizing: border-box; }
-.wht-evlog b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.wht-evlog { margin: 10px 4px 0; padding: 10px 12px; border-radius: 12px; background: #fbf4e2 !important; color: #2b2418 !important; opacity: 1 !important; filter: none !important; font-size: 15px; line-height: 1.3; box-sizing: border-box; }
+.wht-evlog b { display: block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #4a3f2a; margin-bottom: 4px; }
 .wht-evlog ul { margin: 0; padding-left: 18px; } .wht-evlog li { margin: 3px 0; }
 #wht.wht-ph.wht-peekon .wht-hand { --cw: 92px; --ch: 124px; }
 #wht.wht-ph.wht-peekon .wht-hand .wht-cname { font-size: 13px !important; }
