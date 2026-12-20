@@ -59,7 +59,10 @@
   });
   GXS.add({
     id: 'oa-result', name: 'Result: who won and why', ask: 'Can you read who won and how?', seed: 3, when: booted,
-    setup: function () { begin(3); G().over = { winner: 0, how: 'crowns' }; T().result(); return wait(300); },
+    setup: function () { begin(3); var g = G(), E = OA_TEST.E, cr = 0; var all = []; for (var i = 0; i < 67; i++) all.push(Object.assign({ id: i }, E.card(i)));
+      all.filter(function (c) { return c.cr > 0 && c.pts > 0; }).some(function (c) { g.pl[0].cards.push(c.id); cr += c.cr; return cr >= 10; });   // real numbers: 10 crowns plus the points and jewels that come with them
+      all.filter(function (c) { return !c.cr && c.pts > 0; }).slice(0, 3).forEach(function (c) { g.pl[1].cards.push(c.id); });
+      g.over = { winner: 0, how: 'crowns' }; T().result(); return wait(300); },
     checks: [
       { kind: 'visible', sel: '[data-again]', name: 'Play again' },
       { kind: 'text', sel: '.modal h2', re: /win/i, name: 'headline' }
