@@ -6,6 +6,8 @@ function beatLines(i){const b=UI.beats[i];if(!b||!G)return[];const nx=UI.beats[i
 const MEANINGFUL=l=>l.c!=='step'&&!/^— Round|^Event:|^Adventure:|^Mystery:|^Plan the day|^The castaways set off|^Night falls/.test(l.t);
 function skippable(i){const b=UI.beats[i];const last=i===UI.beats.length-1;if(last&&humanQ())return false;
   if(b.kind==='plan')return true;
+  // day 1 of a plain game: the intro scene and the dawn banner come before the first plan and teach nothing (the plan screen names the first job)
+  if(!(G&&(G.tut||G.cmp))&&b.round===1&&(b.kind==='intro'||b.kind==='dawn'))return true;
   // "quick days": from day 2 the automatic steps and the actions opener are left out (their results show in the day summary)
   if(quickOn(b.round)&&['morning','prod','weather','go'].includes(b.kind))return true;
   // routine results (no dice, nothing lost) are shown in the day summary instead of one tap each
