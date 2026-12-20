@@ -601,7 +601,7 @@ function sync3D(){if(!V3.on)return;if(PH)PH.wake();
     while(o.cults.length<n){const c=mesh(new THREE.IcosahedronGeometry(.26,2),glowMat(0xc08bff,2.6),0,0,0,V3.scene,true);o.cults.push(c)}
     while(o.cults.length>n)V3.scene.remove(o.cults.pop())});
   const hud=document.getElementById('hud');const a=cur();
-  hud.innerHTML=G.winner?`<b> ${esc((()=>{const q=G.winner==='draw'?null:G.pl[+String(G.winner).slice(1)-1];return q?mname(q)+' wins!':'Nobody wins'})())}</b>`:`<b>ROUND ${G.turn}</b> · ${esc(mname(a))} ${['','is rolling','resolves','enters the city','is shopping','ends its turn'][G.step]||''}${G.phase==='roll'?` · ${G.rolls} reroll${G.rolls===1?'':'s'} left`:''}`;
+  hud.innerHTML=G.winner?`<b> ${esc((()=>{const q=G.winner==='draw'?null:G.pl[+String(G.winner).slice(1)-1];return q?mname(q)+' wins!':'Nobody wins'})())}</b>`:`<b>ROUND ${G.turn}</b> · ${(typeof humanTurn==='function'&&humanTurn())?'Your turn: '+['','rolling','resolving','entering the city','shopping','ending'][G.step]:esc(mname(a))+' '+['','is rolling','resolves','enters the city','is shopping','ends its turn'][G.step]}${G.phase==='roll'?` · ${G.rolls} reroll${G.rolls===1?'':'s'} left`:''}`;
   V3.hsign.visible=G.bayOn;if(V3.harbor.userData.open!==G.bayOn){V3.harbor.userData.open=G.bayOn;V3.hsign.material.map=G.bayOn?signTex('HARBOR','#43c8ff','#e9fbff'):signTex('CLOSED','#8aa6b5','#ffffff')}
   V3.water.material.color.set(G.bayOn?0x1d6f8a:0x4a5a66);
   if(G.winner&&!V3.won){V3.won=true;const w=G.winner==='draw'?null:+G.winner.slice(1)-1;if(w!==null){for(let i=0;i<40;i++)spawn(i%3?'star':'spark',V3.mons[w].g.position.clone().add(new THREE.Vector3(0,3,0)),1,1.8)}}

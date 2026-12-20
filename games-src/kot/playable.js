@@ -184,7 +184,7 @@
     let st = $('ppstand'); if (!st) { st = document.createElement('div'); st.id = 'ppstand'; st.setAttribute('aria-label', 'Standings'); document.body.appendChild(st) }
     if (chipsOn) st.style.display = 'none'; else {
       st.style.display = 'flex';
-      const html = G.pl.slice().sort((x, y) => y.vp - x.vp || y.hp - x.hp).map(q => `<span class="${q.human ? 'me' : ''} ${top > 0 && leaders.length === 1 && leaders[0] === q ? 'lead' : ''} ${q.alive ? '' : 'ko'}"><i class="pt" style="background-image:url(cut-${String(mname(q)).toLowerCase().replace(/[^a-z]/g, '')}.webp)"></i><b>${q.human ? 'You' : esc(mname(q))}</b><em>★${q.vp} ♥${Math.max(0, q.hp)}${top > 0 && leaders.length === 1 && leaders[0] === q ? ' ▲' : ''}</em></span>`).join('');
+      const html = G.pl.slice().sort((x, y) => y.vp - x.vp || y.hp - x.hp).map(q => `<span class="${q.human ? 'me' : ''} ${(() => { try { return cur() === q ? 'turn' : '' } catch (e) { return '' } })()} ${q.alive ? '' : 'ko'}"><i class="pt" style="background-image:url(cut-${String(mname(q)).toLowerCase().replace(/[^a-z]/g, '')}.webp)"></i><b>${q.human ? 'You' : esc(mname(q))}</b><em>★${q.vp} ♥${Math.max(0, q.hp)}${top > 0 && leaders.length === 1 && leaders[0] === q ? ' ▲' : ''}</em></span>`).join('');
       if (st.dataset.h !== html) { st.dataset.h = html; st.innerHTML = html }
     }
     document.querySelectorAll('#pchips .pchip').forEach(c => { const k = +c.dataset.pm; c.classList.toggle('lead', top > 0 && leaders.length === 1 && leaders[0].i === k) });

@@ -94,8 +94,8 @@ html.sk #pacts .btn .bl{background:rgba(70,20,0,.62);border-radius:8px;padding:0
 .pp-best::before{content:'BEST VALUE';position:absolute;left:50%;top:-10px;transform:translateX(-50%);padding:1px 8px;border-radius:8px;background:#1f8a4c;color:#fff;font:900 13px/16px Nunito,sans-serif;white-space:nowrap;z-index:6;pointer-events:none;box-shadow:0 0 0 2px #fff}
 #ppstand{display:none;position:fixed;left:12px;top:64px;z-index:20;flex-direction:column;gap:3px;pointer-events:none}
 #ppstand span{padding:3px 10px;border-radius:9px;background:rgba(11,20,33,.88);border:2px solid #3b5372;color:#fff;font:800 16px/1.2 Nunito,sans-serif;white-space:nowrap}
-#ppstand span.me{border-color:#ffd23f}
-#ppstand span.lead{background:#ffd23f;color:#1a1320;border-color:#fff}
+#ppstand span.me{border-color:#fff}
+#ppstand span.turn{background:#ffd23f;color:#1a1320;border-color:#fff}
 #ppstand span.ko{opacity:.5;text-decoration:line-through}
 
 /* W386e: portrait phone dice tray = 3 x 2 grid, dice >= 56px, upright, a word under each, kept dice lifted with a lock; the preview line sits above the tray */
