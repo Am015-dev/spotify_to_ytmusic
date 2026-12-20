@@ -3,6 +3,7 @@
 // ES5 only. Lessons 4-7 are added in a later step (see the marker in the array).
 (function () {
   if (!window.GXST) return;
+  var halfOrCard = function () { var q = function (x) { return [].slice.call(document.querySelectorAll(x)).filter(function (e) { var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; })[0] || null; }; return q('#tray .half.can') || q('#tray .cd'); };
   var calm = function () { return new Promise(function (r) { setTimeout(r, 500); }); };
   var until = function (f, ms) {
     var t0 = Date.now();
@@ -153,7 +154,7 @@
       par: 1,
       hints: [
         'Each card has two halves. Play the bottom half of one card and the top half of the other.',
-        { say: 'Play the bottom half of Lantern Swing to move, then the top half of Tallow Bash to attack.', target: '#tray .half.can' }
+        { say: 'Play the bottom half of Lantern Swing to move, then the top half of Tallow Bash to attack.', target: halfOrCard }
       ],
       debrief: 'Two halves of two cards gave you a move and an attack in one turn.'
     },
@@ -214,7 +215,7 @@
       par: 1,
       hints: [
         'The door is 4 hexes from you. Look for a move that reaches it.',
-        { say: 'Play the bottom half of Lantern Swing to move 4.', target: '#tray .half.can' }
+        { say: 'Play the bottom half of Lantern Swing to move 4.', target: halfOrCard }
       ],
       debrief: 'Stepping into a door opens it and reveals the room beyond.'
     },
@@ -233,7 +234,7 @@
       par: 1,
       hints: [
         'The coin is 3 hexes away. Finish your move on it.',
-        { say: 'Play the bottom half of Tallow Bash to move 3.', target: '#tray .half.can' }
+        { say: 'Play the bottom half of Tallow Bash to move 3.', target: halfOrCard }
       ],
       debrief: 'Coins are picked up when your turn ends on their hex.'
     },

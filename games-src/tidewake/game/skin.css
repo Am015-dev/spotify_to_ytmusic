@@ -237,3 +237,5 @@ html.ph .pb.small,html.ph .pb.small *,html.ph .sdet{font-size:16px!important}
 .otag,html.ph .otag,html.ph .otag.ship,html.ph .otag.ship.me{font-size:16px!important}
 html.ph .ppop .ph-body,html.ph .ppop .ph-body *{font-size:max(16px,1em)!important}
 .gxc-sc-title{font-size:16px!important}
+/* a message card covers the whole dock: the strip under it is not a live control, so hide it (nothing sits hidden under the card) */
+html.ph .gx-dock:has(#pc:not([hidden])) #ps{visibility:hidden}

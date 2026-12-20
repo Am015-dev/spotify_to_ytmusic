@@ -872,3 +872,12 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 @media (min-width: 1024px) { .wht-turnpill b { font-size: 20px; } .wht-turnpill span { font-size: 16px; } }
 @media (max-height: 640px) { .wht-turnpill { padding: 4px 12px; } .wht-turnpill b { font-size: 16px; } .wht-turnpill span { display: none; } }
 @media (min-width: 1024px) { #wht:not(.wht-sl) .wht-tok small, #wht:not(.wht-sl) .wht-card .wht-cname, #wht:not(.wht-sl) .wht-card .wht-cname.wht-lw { font-size: 16px !important; line-height: 1.05; } }
+/* critic wildhaven phone: a story card shows both options without scrolling (taller dock row, tighter card) */
+#wht.wht-ph.wht-evon, #wht.wht-ph.wht-short.wht-evon { --dockR: 262px; }
+#wht.wht-ph .wht-evcard .wh-evk { font-size: 12px; }
+#wht.wht-ph .wht-evcard .wh-evcard h2 { font-size: 16px; margin: 0; }
+#wht.wht-ph .wht-evcard .wh-evcard p { font-size: 13px; margin: 2px 0 4px; }
+#wht.wht-ph .wht-evcard .wh-evopts { gap: 6px; }
+#wht.wht-ph .wht-evcard .wh-evopts .wh-evopt { min-height: 40px; margin-top: 0; padding: 3px 10px; gap: 0; }
+#wht.wht-ph .wht-evcard .wh-evopts .wh-evopt b { font-size: 14px; }
+#wht.wht-ph .wht-evcard .wh-evopts .wh-evopt span { font-size: 12px; }
