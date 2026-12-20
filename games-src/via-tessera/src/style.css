@@ -462,3 +462,6 @@ html body .gxst-q.gxst-qfix { font-size: 14px !important; }
   .sheet .mc .note { font-size: 12px; line-height: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sheet .tsum { margin-top: 0; padding-bottom: 2px; min-height: 52px; } .sheet .tsum .deckn { font-size: 13px; line-height: 16px; }
 }
+
+/* phone upright: the Lessons pill sits in the top chip area (left of the zoom buttons), so the map runs from the prompt to the hand */
+@media (max-width: 599px) and (min-height: 600px) { html body .gxst-q.gxst-qfix { top: calc(62px + var(--sat, env(safe-area-inset-top, 0px))) !important; right: calc(56px + env(safe-area-inset-right)) !important; } }

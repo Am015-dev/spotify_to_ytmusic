@@ -61,7 +61,9 @@ function buildMap() {
   renderMap();
 }
 // region label + bonus marker position: centre of its cities, nudged off the cities
-function provPos(pv) {
+var PPOS = {};   // region marker spots chosen by placeMarks (map units)
+function provPos(pv) { return PPOS[pv.id] || provPos0(pv); }
+function provPos0(pv) {
   var cs = D.CITIES.filter(function (c) { return c.p === pv.id; }), x = 0, y = 0;
   cs.forEach(function (c) { x += c.x; y += c.y; }); x /= cs.length; y /= cs.length;
   var nudge = { caledra: [30, 32], aurenia: [-10, 20], iberra: [60, 0], silvana: [10, 30], latria: [-70, 44], numara: [10, 28], carpia: [0, -36], thessia: [-36, -20], syrtica: [0, 34], anatra: [0, -10], levantia: [-46, -4], nilora: [-30, -14] }[pv.id] || [0, 0];
@@ -75,7 +77,7 @@ function renderMap() {
   L.provs.innerHTML = '';
   D.PROVS.forEach(function (pv) {
     var p = provPos(pv), st = G.prov[pv.id], g = el('g', { 'class': 'prov' + (tg.prov[pv.id] ? ' glow' : '') + (UI.selProv === pv.id ? ' sel' : ''), 'data-p': pv.id, transform: 'translate(' + p.x + ' ' + p.y + ')' }, L.provs);
-    var pt = el('text', { 'class': 'pl' }, $('#lbl')); pt.textContent = pv.num + ' ' + pv.n.toUpperCase(); LB.push({ e: pt, t: 'p', x: p.x, y: p.y, g: g });
+    var pt = el('text', { 'class': 'pl' }, $('#lbl')); pt.textContent = (boardBox().w < 600 ? '' : pv.num + ' ') + pv.n.toUpperCase(); LB.push({ e: pt, t: 'p', x: p.x, y: p.y, g: g });
     el('rect', { 'class': 'mk', x: -15, y: -15, width: 30, height: 30, rx: 5, fill: st.up ? GOOD_COL[st.g] : '#e2b44f' }, g);
     var u = el('use', { href: '#i-' + (st.up ? st.g : 'coins'), x: -11, y: -11, width: 22, height: 22, fill: st.up ? '#fff' : '#3b2416' }, g);
     if (!st.up) { el('text', { x: 13, y: 15, 'class': 'slotn', style: 'fill:#fff;paint-order:stroke;stroke:#2b2018;stroke-width:3px' }, g).textContent = D.BONUS_COIN[st.g]; }
@@ -116,9 +118,9 @@ function renderMap() {
       if (!col.at) return;
       var x, y;
       if (col.at.r != null) { x = GEO[col.at.r].mx; y = GEO[col.at.r].my; }
-      else { var cc = VT.CITY[col.at.c], n = inCity[col.at.c] = (inCity[col.at.c] || 0) + 1, a = -Math.PI / 2 + n * 1.25; x = cc.x + Math.cos(a) * 30; y = cc.y + Math.sin(a) * 30; }
+      else { var cc = VT.CITY[col.at.c], n = inCity[col.at.c] = (inCity[col.at.c] || 0) + 1, a = [0, Math.PI, 0.5, Math.PI - 0.5, -0.5, 0.5 - Math.PI][(n - 1) % 6]; x = cc.x + Math.cos(a) * 38; y = cc.y + Math.sin(a) * 38; }   // pieces stand beside the city: houses above, name below stay clear
       var isT = tg.col[pi + ':' + k], g = el('g', { 'data-pk': pi + ':' + k, 'class': 'col' + (isT ? ' glow' : '') + (UI.selCol === k && pi === VT.sideToAct(G) ? ' sel' : ''), transform: 'translate(' + x + ' ' + y + ')' }, L.cols);
-      if (col.at.c) g.setAttribute('data-cc', col.at.c);   // a piece standing in a city: its label may sit beside it
+      if (col.at.c) g.setAttribute('data-cc', col.at.c);
       el('circle', { 'class': 'halo', r: 15, fill: 'rgba(0,0,0,0)' }, g);
       el('circle', { r: 11.5, fill: PCOL[pi], stroke: '#f1e9da', 'stroke-width': 2.5 }, g);
       el('use', { href: '#i-' + (col.t === 'L' ? 'meeple' : 'ship'), x: -8, y: -8, width: 16, height: 16, fill: '#fff' }, g);
@@ -173,10 +175,29 @@ function growHits(k) {
     else { var w = Math.max(96, 62 * k), h = Math.max(64, 50 * k); e.setAttribute('x', (-w / 2).toFixed(1)); e.setAttribute('y', (-38 - (h - 64) / 2).toFixed(1)); e.setAttribute('width', w.toFixed(1)); e.setAttribute('height', h.toFixed(1)); }
   });
 }
+// region markers: the spot nearest the region's centre that clears every city disc, house slot, cart, ship and earlier marker (map units)
+function placeMarks(ms, k) {
+  var obs = [], pad = 3 * k, h = 19;
+  D.CITIES.forEach(function (c) { var R = (c.id === D.CAPITAL ? 24 : 20) * ms; obs.push([c.x - R, c.y - R, c.x + R, c.y + R], [c.x - 22 * ms, c.y - 30 * ms, c.x + 22 * ms, c.y - 15 * ms]); });
+  document.querySelectorAll('#map .col').forEach(function (g) { var m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.getAttribute('transform') || ''); if (m) obs.push([+m[1] - 14, +m[2] - 14, +m[1] + 14, +m[2] + 14]); });
+  function cost(x, y) { var s = 0; obs.forEach(function (o) { var w = Math.min(x + h, o[2]) - Math.max(x - h, o[0]) + pad, t = Math.min(y + h, o[3]) - Math.max(y - h, o[1]) + pad; if (w > 0 && t > 0) s += w * t; }); return s; }
+  D.PROVS.forEach(function (pv) {
+    var b = provPos0(pv), best = b, bs = cost(b.x, b.y);
+    for (var rr = 6; rr <= 120 && bs > 0; rr += 6) for (var a = 0; a < 16 && bs > 0; a++) {
+      var x = b.x + rr * Math.cos(a * Math.PI / 8), y = b.y + rr * Math.sin(a * Math.PI / 8);
+      if (x < h + 6 || x > VTART.W - h - 6 || y < h + 6 || y > VTART.H - h - 6) continue;
+      var c = cost(x, y); if (c < bs) { bs = c; best = { x: x, y: y }; }
+    }
+    PPOS[pv.id] = best; obs.push([best.x - h, best.y - h, best.x + h, best.y + h]);
+    var g = document.querySelector('#map .prov[data-p="' + pv.id + '"]'); if (g) g.setAttribute('transform', 'translate(' + best.x.toFixed(1) + ' ' + best.y.toFixed(1) + ')');
+    LB.forEach(function (o) { if (o.t === 'p' && o.g === g) { o.x = best.x; o.y = best.y; } });
+  });
+}
 // labels keep a constant size on screen (>= 12px) at every zoom; one that would sit on another label is hidden until you zoom in
 function labelScale(k) {
   $('#map').style.setProperty('--k', k.toFixed(3));
-  var ms = Math.max(1, Math.min(2.2, k * 0.75)); $('#map').style.setProperty('--ms', ms.toFixed(2));   // city markers grow when the whole map is in view
+  var ms = Math.max(1, Math.min(1.2, k * 0.75)); $('#map').style.setProperty('--ms', ms.toFixed(2));   // city markers grow when the whole map is in view, capped so neighbouring cities never touch
+  placeMarks(ms, k);
   var v = UI.view || { x: 0, y: 0 }, labs = [], box = [];
   LB.forEach(function (o) {   // map units -> screen px; each label keeps its real size at every zoom
     var sx = (o.x - v.x) / k, sy = (o.y - v.y) / k;
@@ -192,7 +213,7 @@ function labelScale(k) {
   labs.sort(function (a, b) { return rank(a) - rank(b); });
   $('#map').classList.toggle('far', k > 1.7);   // region names only once zoomed in
   // pieces no label may cover: city discs and house slots, region markers, carts and ships (a label never hides another place's piece)
-  var obst = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring, #map .city .house, #map .prov .mk, #map .col, #hand .cd, #race, #mktzone')).map(function (e) { var cc = e.getAttribute('data-cc'); return { g: e.closest('.city, .prov') || (cc && document.querySelector('#map .city[data-c="' + cc + '"]')) || null, r: e.getBoundingClientRect() }; }).filter(function (d) { return d.r.width > 0; });   // the hand, player panel and market sit over the map too
+  var obst = Array.prototype.slice.call(document.querySelectorAll('#map .city .ring, #map .city .house, #map .prov .mk, #map .col, #hand .cd, #race, #mktzone')).map(function (e) { var cc = e.getAttribute('data-cc'); return { g: e.closest('.city, .prov') || null, r: e.getBoundingClientRect() }; }).filter(function (d) { return d.r.width > 0; });   // the hand, player panel and market sit over the map too
   var discs = obst.filter(function (d) { return d.g && d.g.classList.contains('city'); });
   var bx = $('#board').getBoundingClientRect();   // a label cut by the screen edge is hidden until you pan to it
   LB.forEach(function (o) { if (o.t !== 'k') return; var q = o.e.getBoundingClientRect(); if (q.width && (q.left < bx.left + 1 || q.right > bx.right - 1 || q.top < bx.top + 1 || q.bottom > bx.bottom - 1)) o.e.style.visibility = 'hidden'; else if (q.width) box.push(q); });   // cost badges that stay are obstacles for labels
@@ -281,7 +302,7 @@ function sideBands(bb) {
 }
 function fitMap() {
   var w = containW(), cap = VT.CITY[D.CAPITAL], bb = boardBox();
-  if (bb.w < 600 && bb.h > bb.w) w = Math.min(w, VTART.W * bb.w / (bb.w - 12));   // phone upright: the whole map width is in view on first look (zoom and drag go in from there)
+  if (bb.w < 600 && bb.h > bb.w) { var fb0 = freeBox(), hv = fb0.h - fb0.top - fb0.bot; w = Math.min(w, VTART.H * bb.w / Math.max(160, hv - 4)); }   // phone upright: the map fills the whole height between the top chips and the hand (drag sideways to see the rest)
   var sd = sideBands(bb), fb = freeBox();
   if (sd.l || sd.r) { var mw = Math.min(bb.w - sd.l - sd.r - 24, (bb.h - fb.top - 8) * VTART.W / VTART.H); if (mw > 0) w = Math.min(w, VTART.W * bb.w / mw); }   // wide screens: the map fills the gap between panel and market (it may run under the centred hand)
   animView({ x: cap.x - w / 2, y: cap.y - w * bb.h / bb.w / 2, w: w });
