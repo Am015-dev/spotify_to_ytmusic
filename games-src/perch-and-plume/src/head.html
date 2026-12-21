@@ -734,5 +734,46 @@ html body .ract{min-height:0;padding:1px;line-height:1.05}html body #foodrow{min
 #result .hl{flex-direction:column;align-items:stretch;width:min(440px,100%);margin:6px auto}#result .hl li{display:flex;gap:12px;align-items:baseline;border-radius:12px}#result .hl li em{font-style:normal;flex:1 1 auto;text-align:left}#result .hl li span{opacity:.85;white-space:nowrap}#result .hl li span.w{opacity:1;color:#ffe2a0}
 #setup .tmenu:last-child{box-shadow:0 -8px 12px -6px rgba(0,0,0,.5)}
 @media (min-width:1000px){html body div.gx-app .die small{font-size:17px!important}#result .hl li{font-size:18px}}   /* dice tilt a few degrees: 17px keeps the label >= 16px after the turn */
+/* wide title: menu left, three large birds right, the painted landscape instead of bare sky */
+#title .art.bgart,#title .art.bgart img{background-position:center bottom;object-position:center bottom}
+@media (min-width:1200px) and (min-height:640px){
+html body #title:not([hidden]){display:grid;grid-template-columns:minmax(0,560px) auto;grid-template-rows:auto auto auto;column-gap:56px;justify-content:center;align-content:center;justify-items:center}
+#title .ttl{grid-column:1;grid-row:1;margin:0;font-size:58px;white-space:nowrap}
+#title .sub{grid-column:1;grid-row:2;margin:8px 0 0;font-size:24px}
+#title .tmenu{grid-column:1;grid-row:3;width:100%;margin-top:28px;gap:14px}
+html body #title .tmenu .btn,html body #title .tmenu button[data-gxt-open]{min-height:76px;font-size:22px}
+html body #title .tmenu .btn.big{min-height:92px;font-size:27px}
+#title .tbirds{grid-column:2;grid-row:1/4;align-self:center;margin:0;gap:20px}
+#title .tbirds .bc{width:clamp(200px,15vw,320px);height:clamp(300px,23vw,480px)}
+html body #title .tbirds .bc .bnm,html body #title .tbirds .bc .nm{font-size:22px;padding:6px}}
+/* wide quick-game setup: panel and buttons share one centred width */
+@media (min-width:1000px){
+html body #setup:has(.cfg){justify-content:safe center}
+html body #setup:has(.cfg) h2{font-size:40px}
+html body #setup .cfg{width:min(760px,100%);padding:20px;gap:12px;font-size:20px}
+html body #setup .cfg .btn{min-height:58px;font-size:20px}
+html body #setup .cfg .lab,html body #setup .cfg .seatrow{font-size:20px}
+html body #setup:has(.cfg) .tmenu:last-child{width:min(760px,100%);box-shadow:none}
+html body .a4 .bestb{top:-8px}
+html body #act4{margin-top:10px}}
+/* art is full strength only on filled slots */
+.row .rowart{opacity:.6}
+.row .rowart::after{content:"";position:absolute;inset:0;background:rgba(12,20,14,.55)}
+/* phone: board text at 13px or more, one whole row of hand cards inside the sheet, third bird peeking */
+@media (max-width:999px) and (orientation:portrait){
+html body .bc.on-board .bnm{font-size:13px;letter-spacing:-.6px}
+html body .slot .ec,html body .slot .yl{font-size:14px;opacity:1}
+html body #trk .tr-g,html body #trk .tr-g *,html body #trk .gk{font-size:13px}}
+@media (max-width:999px) and (min-height:701px) and (orientation:portrait){
+:root{--gx-sheet-h:calc(57dvh - 132px)}
+html body #hand{padding-top:4px;padding-bottom:2px}
+html body #hand .bc.big:not(.sel){flex-basis:46%}}
+/* phone lesson card: compact, so it can sit right above the sheet */
+@media (max-width:999px) and (orientation:portrait){
+.lsn-h,.lsn-h .lsn-b{min-height:40px}
+.lsn-body{padding:4px 10px 6px}
+.lsn-body .lsn-w{display:none}
+.lsn-f{margin-top:2px}
+.lsn-f .btn{min-height:40px}}
 </style>
 </head>
