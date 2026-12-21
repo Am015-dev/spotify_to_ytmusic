@@ -322,7 +322,7 @@ var _tbApply = MV.apply;
 MV.apply = function () { _tbApply.apply(this, arguments); if (TB.on() && !TB._rq) TB._rq = requestAnimationFrame(function () { TB._rq = 0; TB.ribbons(); }); };
 addEventListener('resize', function () { if (document.getElementById('tilt')) TB.setTilt(); });
 // Menu > Sound & speed: Board = Tilted table | Flat (accessibility; saved)
-if (window.GX && GX.settings) { var _tbGS = GX.settings; GX.settings = function (o) { if (o && o.id === 'setd' && o.sound) { var s0 = o.sound; o.sound = function (S) { s0(S); S.appendChild(GX.row('Board', GX.seg([['3d', 'Tilted table'], ['flat', 'Flat']], TB.flat() ? 'flat' : '3d', function (v) { try { localStorage.setItem('gw-flat', v === 'flat' ? '1' : '0'); } catch (x) { } TB.setTilt(); }, 'Board view'))); }; } return _tbGS.apply(this, arguments); }; }
+if (window.GX && GX.settings) { var _tbGS = GX.settings; GX.settings = function (o) { if (o && o.id === 'setd' && o.sound && !(window.PH && PH.want())) { var s0 = o.sound; o.sound = function (S) { s0(S); S.appendChild(GX.row('Board', GX.seg([['3d', 'Tilted table'], ['flat', 'Flat']], TB.flat() ? 'flat' : '3d', function (v) { try { localStorage.setItem('gw-flat', v === 'flat' ? '1' : '0'); } catch (x) { } TB.setTilt(); }, 'Board view'))); }; } return _tbGS.apply(this, arguments); }; }
 // ---------------------------------------------------------------- the hero strip: the Danger track as a dark vial filling up
 if (window.SIMPLE && SIMPLE.hero) {
   var _tbHero = SIMPLE.hero;
