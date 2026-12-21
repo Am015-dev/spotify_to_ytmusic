@@ -736,3 +736,4 @@ html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
   html.wm-placing body #acts .held svg{height:80px!important}
 }
 html:has(.gx-drawer.on) #zoom{visibility:hidden}   /* no zoom buttons peeking out under an open panel */
+html.wm-goal #seats{visibility:hidden}   /* the score chips wait until the Goal card is read (dimmed, they were 2.7:1) */
