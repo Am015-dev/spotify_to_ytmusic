@@ -1,0 +1,339 @@
+{
+ "url": "https://session-session_01rr7mnxnautdgj8ty8cob3z-8780.livepreview.claude.app/crown-city-smash/?dev=1",
+ "scn": null,
+ "build": "__GX_BUILD_MD5__",
+ "t": "2026-12-21T22:07:59.831Z",
+ "viewport": {
+  "w": 402,
+  "h": 724,
+  "dpr": 3,
+  "orient": "portrait"
+ },
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+ "game": {
+  "summary": {
+   "phase": "roll",
+   "step": 1,
+   "active": 0,
+   "human": false,
+   "over": false,
+   "rolls": 2,
+   "dice": [
+    "H",
+    "2",
+    "1",
+    "3",
+    "3",
+    "3"
+   ],
+   "market": [
+    "nova",
+    "hiccup",
+    "tower"
+   ],
+   "players": [
+    {
+     "seat": 0,
+     "monster": 3,
+     "hp": 8,
+     "vp": 0,
+     "en": 0,
+     "alive": true,
+     "human": false
+    },
+    {
+     "seat": 1,
+     "monster": 0,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "alive": true,
+     "human": true
+    }
+   ],
+   "lastLog": [
+    "Shroomhulk rolls 6 dice.",
+    "Story: Out of the Portal. Shroomhulk is the rival.",
+    "A new rampage begins with 2 monsters: Shroomhulk, Voltusk."
+   ]
+  },
+  "G": {
+   "gid": 0.7686259259798915,
+   "ex": {
+    "evo": false
+   },
+   "mode": "solo",
+   "n": 2,
+   "xp": "base",
+   "evoOn": false,
+   "pl": [
+    {
+     "i": 0,
+     "m": 3,
+     "hp": 8,
+     "vp": 0,
+     "en": 0,
+     "mb": 0,
+     "cards": [],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      45,
+      47,
+      44,
+      41,
+      43,
+      42,
+      48,
+      46
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": false,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 0,
+      "stars": 0,
+      "cards": 0,
+      "city": 0,
+      "kos": 0
+     }
+    },
+    {
+     "i": 1,
+     "m": 0,
+     "hp": 10,
+     "vp": 0,
+     "en": 0,
+     "mb": 0,
+     "cards": [],
+     "evo": [],
+     "hand": [],
+     "edeck": [
+      35,
+      37,
+      36,
+      34,
+      38,
+      33,
+      31,
+      32
+     ],
+     "edisc": [],
+     "alive": true,
+     "human": true,
+     "tok": {},
+     "lvl": "easy",
+     "cult": 0,
+     "wk": 0,
+     "dmod": 0,
+     "stats": {
+      "dmg": 0,
+      "stars": 0,
+      "cards": 0,
+      "city": 0,
+      "kos": 0
+     }
+    }
+   ],
+   "city": -1,
+   "bay": -1,
+   "bayOn": false,
+   "deck": [
+    "jetsq",
+    "regrow",
+    "carrion",
+    "chameleon",
+    "cyclone",
+    "skydive",
+    "rubber",
+    "train",
+    "egg",
+    "wings",
+    "meta",
+    "mind",
+    "grazer",
+    "flame",
+    "barbed",
+    "rush",
+    "tanks",
+    "kiosk",
+    "reactor",
+    "shrink",
+    "skull",
+    "opp",
+    "underdog",
+    "vjets",
+    "probe",
+    "cosmic",
+    "alpha",
+    "surge",
+    "acid",
+    "gourmand",
+    "brain",
+    "battery",
+    "smoke",
+    "quills",
+    "para",
+    "lab",
+    "plated",
+    "sun",
+    "growth",
+    "twist",
+    "lurker",
+    "kidfan",
+    "sirens#2",
+    "mimic",
+    "omni",
+    "skull#2",
+    "cell",
+    "scorch",
+    "tunnel",
+    "carpet",
+    "needle",
+    "patch",
+    "thick",
+    "mend",
+    "street",
+    "pack",
+    "militia",
+    "refinery",
+    "healray",
+    "pspit",
+    "news",
+    "spree",
+    "sirens"
+   ],
+   "disc": [],
+   "market": [
+    "nova",
+    "hiccup",
+    "tower"
+   ],
+   "dice": [
+    {
+     "f": "H",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "2",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "1",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "3",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "3",
+     "k": false,
+     "x": false
+    },
+    {
+     "f": "3",
+     "k": false,
+     "x": false
+    }
+   ],
+   "rolls": 2,
+   "phase": "roll",
+   "active": 0,
+   "home": 0,
+   "turn": 1,
+   "tid": 1,
+   "log": [
+    {
+     "s": 0,
+     "t": "Shroomhulk rolls 6 dice.",
+     "n": 3
+    },
+    {
+     "s": -1,
+     "t": "Story: Out of the Portal. Shroomhulk is the rival.",
+     "n": 2
+    },
+    {
+     "s": -1,
+     "t": "A new rampage begins with 2 monsters: Shroomhulk, Voltusk.",
+     "n": 1
+    }
+   ],
+   "winner": null,
+   "winText": "",
+   "tf": {
+    "dealt": 0,
+    "lost": {},
+    "wound": {},
+    "safe": {},
+    "left": [],
+    "hunt": null,
+    "sneaky": [],
+    "cheer": 0,
+    "nofate": false,
+    "frenzyTurn": null,
+    "extra": false,
+    "startIn": [
+     -1,
+     -1
+    ],
+    "uses": {}
+   },
+   "less": 0,
+   "rollId": 1,
+   "step": 1,
+   "cold": -1,
+   "bliz": -1,
+   "frz": null,
+   "tgt": {},
+   "xq": [],
+   "xturn": null,
+   "bug": null,
+   "revealed": [],
+   "scarab": -1,
+   "curse": null,
+   "curseDeck": [],
+   "curseDisc": [],
+   "lseq": 3,
+   "bossSeat": 0,
+   "camp": "c1",
+   "campR": 1,
+   "twist": null,
+   "tower": [
+    -1,
+    -1,
+    -1
+   ],
+   "wtiles": {
+    "3": [
+     "w_dev",
+     "w_eter",
+     "w_skul",
+     "w_tire"
+    ],
+    "6": [
+     "w_cyb",
+     "w_lair",
+     "w_regen",
+     "w_panic"
+    ],
+    "10": [
+     "w_anti",
+     "w_sky"
+    ]
+   },
+   "ncards": 66,
+   "aiMarked": false
+  }
+ }
+}
