@@ -28,7 +28,7 @@ function rvSay(S,p){const nm=esc(p.nm);if(!G||G.over||G.phase!=='offer'||BF.busy
 function bfRivHTML(S){const i=rvSeat();if(i<0)return '';const p=S.pl[i];const c=rvColour();const nd=rvNeeds(S,p);const live=!BF.busy;
   const pc=typeof sgPicOf==='function'&&sgPicOf(p.nm);let rows='';
   for(let r=0;r<5;r++){const L=p.lines[r];let rk='';for(let col=0;col<5;col++){const k=4-col;if(k>=cap(r)){rk+='<b class="rv-c no"></b>';continue}const key=`l${i}_${r}_${k}`;const t=L[k];rk+=`<b class="rv-c" data-s="${key}">${t!=null?bfTile(t,key):''}</b>`}
-    let wl='';for(let col=0;col<5;col++){const key=`w${i}_${r}_${col}`;const v=p.wall[r][col];wl+=`<b class="rv-c w" data-s="${key}"${v<0&&!S.ex.gray?` style="--wc:${TCSS[WALLC(r,col)]}"`:''}>${v>=0?bfTile(v<5?v:PRISM,key):''}</b>`}
+    let wl='';for(let col=0;col<5;col++){const key=`w${i}_${r}_${col}`;const v=p.wall[r][col];wl+=`<b class="rv-c w" data-s="${key}"${v<0&&!S.ex.gray?` style="--wc:${TCSS[WALLC(r,col)]}"`:''}>${v>=0?bfTile(v<5?v:PRISM,key):S.ex.gray?'':`<i class="pr">${bfUse(WALLC(r,col))}</i>`}</b>`}
     const need=live&&c>=0&&nd.some(x=>x.r===r&&x.c===c),could=live&&c>=0&&!need&&!nd.some(x=>x.c===c)&&rvRoom(S,p,c).r===r;
     rows+=`<div class="rv-row${need?' need':could?' could':''}"><div class="rv-rk">${rk}</div><div class="rv-wl">${wl}</div></div>`}
   let fl='';for(let k=0;k<7;k++){const key=`x${i}_${k}`;const t=p.floor[k];fl+=`<b class="rv-c f" data-s="${key}">${t!=null?bfTile(t,key):''}</b>`}
@@ -43,7 +43,7 @@ function bfRivDraw(){if(!BF.rvp||!BF.disp)return;const h0=bfRivHTML(BF.disp);con
     if(old){if(old.innerHTML!==bd.innerHTML)old.replaceWith(bd)}else{const b=ch.querySelector('b');if(b)b.replaceWith(bd);else ch.appendChild(bd)}return}
   const h=h0;if(BF.rvp.__h!==h){BF.rvp.innerHTML=h;BF.rvp.__h=h}BF.rvp.hidden=!h;BF.root.classList.toggle('hasrv',!!h)}
 // mouse: pointing at a colour on the table shows what she needs of it (no click needed)
-function rvHover(e){if(e.pointerType==='touch')return;BF.mouse=1;const t=e.target.closest&&e.target.closest('.bf-table .bf-t[role=button]');let c=null;
+function rvHover(e){if(e.pointerType==='touch')return;BF.mouse=1;const t=e.target.closest&&e.target.closest('.bf-table .bf-t[data-k]');let c=null;
   if(t){const k=t.dataset.k;const s=k&&typeof slotSel==='function'?slotSel(k):null;c=s&&s.c<NC?s.c:null}
   if(c!==BF.hov){BF.hov=c;bfRivDraw()}}
 // tap help for the red ✗ marks: say why, in words
@@ -57,6 +57,6 @@ function rvPre(x){const S=BF.disp;if(!S||!G)return null;const pl=P(x.p);const q=
   if(!q.rv&&pl&&pl.human&&S.np===2){const o=S.pl[(x.p+1)%2];const w=rvNeeds(S,o).find(n=>n.c===x.c);if(w){const S2=cloneS(S);applyTake(S2,x.p,{act:'take',src:x.src,c:x.c,j:x.nj||x.c===PRISM?1:0,line:x.line});if(rvCount(S2,x.c)<w.n)q.deny={nm:o.nm,r:w.r}}}
   return q}
 function rvPost(x,q){const p=BF.disp.pl[x.p];const brk=p.floor.length-q.f0-(q.sunIn?1:0);
-  if(q.rv&&brk>=1&&(x.src<0||(BF.lastLeft||[]).includes(x.c))){const pen=floorPenalty(p.floor.length)-floorPenalty(q.f0);bfBanner(`You forced ${brk} tile${brk>1?'s':''} to ${q.pl.nm}'s floor: ${String(pen).replace('-','−')}`,'Denial pays off');sfx('wall',3)}
+  if(q.rv&&brk>=1&&(x.src<0||(BF.lastLeft||[]).includes(x.c))){const pen=floorPenalty(p.floor.length)-floorPenalty(q.f0);bfBanner(`${q.pl.nm}'s floor: ${String(pen).replace('-','−')}`,`You forced ${brk} tile${brk>1?'s':''} there`);sfx('wall',3)}
   if(q.pl&&q.pl.human){BF.lastLeft=q.left0;if(q.deny){bfBanner(`You blocked ${q.deny.nm}'s rack ${q.deny.r+1}!`,'She needed that colour');sfx('wall',2)}}}
 function rvTip(t){BF.tip=t;bfHintSet();clearTimeout(BF.tipT);BF.tipT=setTimeout(()=>{BF.tip=null;bfHintSet()},bfReadMs(t))}

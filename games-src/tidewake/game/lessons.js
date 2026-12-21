@@ -142,10 +142,19 @@
     addEventListener('gxst', function (e) { if (e.detail.type === 'close' || e.detail.type === 'picker') document.documentElement.classList.remove('twl'); if (e.detail.type === 'close' && L.qt != null) { UI.qTime = L.qt; L.qt = null; } });
     window.TWL = { L: L, build: build, stack: stack };
   }
+  // wide screens: the lesson card sits in the panel right above what you act on (tiles, question or result card), as wide as it; phones keep the top dock
+  function pcSlot() {
+    var c = document.querySelector('.gxst-card'); if (!c || !PH.on || !PH.land || innerWidth < 1024) return null;
+    var pp = document.querySelector('#ppop:not([hidden])'), pc = document.getElementById('pc'), a = pp ? pp : pc && !pc.hidden ? pc.querySelector('.pc-in') : document.querySelector('#ps > *'), d = document.querySelector('.gx-dock'); if (!a || !d) return null;
+    var r = a.getBoundingClientRect(), k = d.getBoundingClientRect(); if (r.width < 40) return null;
+    c.classList.add('gxst-inslot'); c.style.width = r.width + 'px'; c.style.maxHeight = ''; var h = c.offsetHeight;
+    document.documentElement.style.setProperty('--lh', h + 16 + 'px'); r = a.getBoundingClientRect();
+    var top = Math.max(k.top + 6, r.top - h - 12); return { left: r.left, top: top, right: r.right, bottom: Math.min(innerHeight - 6, top + h) };
+  }
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
     hook();
-    GXST.init({ game: 'tidewake', get dock() { return innerWidth < 700 ? 'top' : ''; }, scenarios: lessons, qParent: '#twdock', recheck: true, keepClear: ['.gx-bar', '#board', '[data-a=card]', '[data-ph=pcard]', '[data-a=rot]', '[data-a=place]', '[data-a=q]', '[data-a=startmark]', '#cards', '.prompt', '.opts'], settled: function () { return !!G && UI.started && !UI.busy && (G.q && G.q.who === 0 || !G.ag.length && (G.over || sideToAct() === 0)); } });
+    GXST.init({ game: 'tidewake', get dock() { return innerWidth < 700 ? 'top' : ''; }, scenarios: lessons, qParent: '#twdock', phoneSlot: pcSlot, recheck: true, keepClear: ['.gx-bar', '#board', '[data-a=card]', '[data-ph=pcard]', '[data-a=rot]', '[data-a=place]', '[data-a=q]', '[data-a=startmark]', '#cards', '.prompt', '.opts'], settled: function () { return !!G && UI.started && !UI.busy && (G.q && G.q.who === 0 || !G.ag.length && (G.over || sideToAct() === 0)); } });
   };
   setTimeout(go, 300);
 })();

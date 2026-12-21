@@ -130,7 +130,7 @@
         prefRows(sec, S);
         if (sec === 'About') aboutRows(S, o);
         if (sec === 'Developer') devRows(S);
-        if (S.childNodes.length > 1) { body.appendChild(S); var a = btn('gx-chip', sec, function () { S.scrollIntoView({ block: 'start', behavior: GX.reduced() ? 'auto' : 'smooth' }); }); nav.appendChild(a); }
+        if (S.childNodes.length > 1) { body.appendChild(S); var a = btn('gx-chip', sec, function () { S.style.scrollMarginTop = nav.offsetHeight + 'px'; S.scrollIntoView({ block: 'start', behavior: GX.reduced() ? 'auto' : 'smooth' }); }); nav.appendChild(a); }
       });
     };
     GX._setRender = render;
