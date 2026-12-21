@@ -32,6 +32,12 @@
       { kind: 'fn', name: 'board fills the screen', fn: function () { var r = $(pick('#bf', '#map2d')).getBoundingClientRect(), f = r.width * r.height / (innerWidth * innerHeight); return f > .5 || 'board only ' + Math.round(f * 100) + '% of the screen'; } },
       { kind: 'visible', get sel() { return pick('.bf-k .bf-t', '#dockbody .pk'); }, name: 'a tile to grab' },
       { kind: 'text', get sel() { return pick('.bf-say', '#dockt'); }, re: /\S/, name: 'top line' },
+      { kind: 'fn', name: 'line asks for a colour while a colour fits', fn: function () { if (!ph() || G.cur !== 0 || UI.sel) return true; var t = $('.bf-say').textContent; return /tap a colour/.test(t) || 'line says "' + t + '"'; } },
+      { kind: 'fn', name: 'line says nothing fits only when every rack is shut', fn: function () {
+        if (!ph() || G.cur !== 0 || UI.sel) return true; var p = G.pl[0], keep = p.lines, tip = BF.tip; BF.tip = '';
+        p.lines = [0, 1, 2, 3, 4].map(function (r) { return Array(r + 1).fill(r); }); var shut = bfHintHTML(BF.disp, p);
+        p.lines[4] = []; var one = bfHintHTML(BF.disp, p); p.lines = keep; BF.tip = tip;
+        return (/Nothing fits/.test(shut) && !/Nothing fits/.test(one)) || 'all shut: ' + /Nothing fits/.test(shut) + ', one open: ' + /Nothing fits/.test(one); } },
       { kind: 'visible', get sel() { return pick('.bf-me .bf-rack', '#dockbody'); }, name: 'your rack / the pick list' },
       { kind: 'fn', name: 'every workshop and your whole rack are on screen', fn: function () { if (!ph()) return true; var bad = ''; [].forEach.call(document.querySelectorAll('.bf-k, .bf-me'), function (e) { if (!bad && !inView(e)) bad = (e.className || 'item') + ' off screen'; }); return !bad || bad; } },
       { kind: 'eq', name: 'your score', a: function () { return scoreOf(0); }, b: function () { return G.pl[0].score; } },

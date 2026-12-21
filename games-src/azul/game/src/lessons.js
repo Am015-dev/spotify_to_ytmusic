@@ -14,6 +14,15 @@
 //   most points wins; a tie goes to the most full rows; kilns refill; short real game ..... game
 // Proved by shell/gxst-test.js style test: azul/game/lessons-test.js (every lesson solved by real taps, a wrong move fails, Retry works).
 const LSN={on:0,coach:false,gxh:false,ri:0,opp:null,n:0};
+// where the lesson card sits: big screens = right above your board, beside the kilns; phones = the shell's own spot (over the score bar),
+// but the result of a kiln lesson docks at the bottom so the middle tray it talks about stays in view
+function lsnSlot(){const st=GXST.state(),W=document.querySelector('.gxst-card');if(!W||!st||st.min)return null;const wide=document.documentElement.classList.contains('bf-wide');
+  if(st.phase==='picker'){if(innerWidth<1024||innerHeight<600)return null;W.classList.add('gxst-inslot');const w=Math.round(Math.max(480,innerWidth*.32));W.style.width=w+'px';W.style.maxHeight='';return {left:(innerWidth-w)/2,top:Math.max(8,(innerHeight-W.offsetHeight)/2),width:w,height:innerHeight-16}}
+  if(!G||!BF.me||!BF.disp)return null;const m=BF.me.getBoundingClientRect();if(!m.width)return null;
+  const fit=(w,h,bottom)=>{W.classList.add('gxst-inslot');W.style.width=w+'px';W.style.maxHeight=h+'px';return {left:wide?m.left:8,top:bottom-Math.min(h,W.offsetHeight),width:w,height:h}};
+  if(wide){const b=BF.hint.getBoundingClientRect().top-6,h=b-BF.top.getBoundingClientRect().bottom-6;return h<120?null:fit(Math.round(Math.min(Math.max(520,innerWidth*.32),m.width)),Math.round(h),b)}
+  if(st.phase==='win'&&(st.id==='take'||st.id==='sun')&&innerHeight>innerWidth)return fit(innerWidth-16,Math.round(innerHeight*.45),innerHeight-8);
+  return null}
 const lsnLive=()=>!!window.__lessons&&!!G&&!!window.GXST&&!!GXST.active();
 // ---- entry points the rest of the game calls (they replace the old guided-game button, story prologue and offer)
 function tutBtn(cls,sub){return `<button type="button" class="${cls} gxt-menu" data-lessons="1" data-help><b>Lessons</b>${sub===false?'':'<span>Learn by playing short games</span>'}</button>`}
@@ -140,7 +149,7 @@ function lsnLeave(){if(!window.__lessons)return;window.__lessons=0;clearTimeout(
     const odt=doTake;doTake=function(m,seat){if(lsnLive()&&seat===0)LSN.n++;return odt.apply(this,arguments)};
     lessons.forEach(s=>{s.moves=()=>LSN.n});
     addEventListener('gxst',e=>{if(e.detail&&e.detail.type==='close')lsnLeave()});
-    GXST.init({game:'sunglaze',scenarios:lessons,keepClear:['.bf-table','.bf-row','.bf-floor > *','[data-bf="menu"]','[data-gx="rulesd"]'],
+    GXST.init({game:'sunglaze',scenarios:lessons,phoneSlot:lsnSlot,keepClear:['.bf-table','.bf-row','.bf-floor > *','[data-bf="menu"]','[data-gx="rulesd"]'],
       settled:()=>{if(!G||BF.busy||BF.q.length)return false;if(G.over){if(!BF.resHide&&bfQ('.bf-ov')){BF.resHide=true;bfDraw()}return true}return sideToAct()===0}});
   };
   setTimeout(go,300);

@@ -68,8 +68,8 @@ function raceHud(now, W, H) {
       cx.textAlign = 'left'; cx.fillStyle = o.human ? '#ffd24a' : '#fff'; cx.fillText((k + 1) + ' ' + (o.human && !G.hot ? 'You' : o.name.split(' ')[0]), x + 16, y1);
       cx.textAlign = 'right'; cx.fillStyle = '#c9d2e3'; cx.fillText(o.fin ? 'FIN' : 'L' + Math.min(G.laps, Math.floor(o.pos / T(G).N) + 1), x + cwid - 8, y1);
       if (hasMat) {
-        var y2 = ly0 + lh * 0.72; cx.fillStyle = '#e8e4d8'; rr(x + 14, y2 - 13, 38, 26, 5); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 16px sans-serif'; cx.fillText('G' + o.gear, x + 33, y2 + 1); cx.font = '800 16px sans-serif';
-        for (var hk = 0; hk < Math.max(o.eng, 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(x + 66 + hk * 12, y2, 4.6, 0, 7); cx.fill(); }
+        var y2 = ly0 + lh * 0.72; cx.fillStyle = '#e8e4d8'; rr(x + 14, y2 - 13, 38, 26, 5); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 16px sans-serif'; cx.fillText('G' + shGear(o), x + 33, y2 + 1); cx.font = '800 16px sans-serif';
+        for (var hk = 0; hk < Math.max(shEng(o), 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(x + 66 + hk * 12, y2, 4.6, 0, 7); cx.fill(); }
       }
     });
   }
@@ -81,8 +81,8 @@ function raceHud(now, W, H) {
     cx.textAlign = 'left'; cx.fillStyle = o.human ? '#ffd24a' : '#fff'; var nm = (k + 1) + ' ' + (o.human && !G.hot ? 'You' : o.name.split(' ')[0]); cx.fillText(nm, lx + 14, y);
     cx.textAlign = 'right'; cx.fillStyle = '#c9d2e3'; cx.fillText(o.fin ? 'FIN' : 'L' + Math.min(G.laps, Math.floor(o.pos / T(G).N) + 1), lx + bw - 5, y);
     if (mat && !o.fin && !o.legend) {   /* the driver's mat: gear in a box, engine heat as orange tokens */
-      var gx = lx + 104; cx.fillStyle = '#e8e4d8'; rr(gx, y - 10, 30, 20, 4); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 14px sans-serif'; cx.fillText('G' + o.gear, gx + 15, y + 1);
-      for (var hk = 0; hk < Math.max(o.eng, 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(gx + 44 + hk * 9.5, y, 3.8, 0, 7); cx.fill(); }
+      var gx = lx + 104; cx.fillStyle = '#e8e4d8'; rr(gx, y - 10, 30, 20, 4); cx.fill(); cx.fillStyle = '#111'; cx.textAlign = 'center'; cx.font = '900 14px sans-serif'; cx.fillText('G' + shGear(o), gx + 15, y + 1);
+      for (var hk = 0; hk < Math.max(shEng(o), 0) && hk < 8; hk++) { cx.fillStyle = '#ff8a2a'; cx.beginPath(); cx.arc(gx + 44 + hk * 9.5, y, 3.8, 0, 7); cx.fill(); }
       cx.font = '800 ' + fs + 'px sans-serif';
     }
   });
@@ -99,7 +99,7 @@ function raceHud(now, W, H) {
     cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '900 ' + Math.round(R * 0.5) + 'px sans-serif'; cx.fillText(String(Math.round(RACE.spd)), ox, oy + R * 0.42);
     cx.font = '700 ' + Math.max(fm || 10, Math.round(R * 0.28)) + 'px sans-serif'; cx.fillStyle = '#9aa6bb'; cx.fillText('SPEED', ox, oy - R * 0.28);
     /* gear lever: H-gate 1-2 / 3-4, the knob sits in the current gear */
-    var gx = bx + R * 2 + 18, gw = R * 1.1, gy = by + 8 + R * 0.26, gh = R * 2 - 4 - R * 0.52, gear = (G.phase === 'plan' && c.i === UI.seat && !c.plan && !UI.busy) ? UI.gear : c.gear;   /* lever follows the gear you pick */
+    var gx = bx + R * 2 + 18, gw = R * 1.1, gy = by + 8 + R * 0.26, gh = R * 2 - 4 - R * 0.52, gear = (G.phase === 'plan' && c.i === UI.seat && !c.plan && !UI.busy) ? UI.gear : shGear(c);   /* lever follows the gear you pick */
     RACE.gk = RACE.gk == null || UI.fast || window.ANIM === false ? gear : RACE.gk + (gear - RACE.gk) * 0.25; if (Math.abs(RACE.gk - gear) < 0.02) RACE.gk = gear;
     cx.strokeStyle = '#59627a'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(gx, gy); cx.lineTo(gx, gy + gh); cx.moveTo(gx + gw, gy); cx.lineTo(gx + gw, gy + gh); cx.moveTo(gx, gy + gh / 2); cx.lineTo(gx + gw, gy + gh / 2); cx.stroke();
     var gpos = function (g) { return [gx + (g >= 3 ? gw : 0), gy + (g % 2 ? 0 : gh)]; }, gf = Math.floor(RACE.gk), gt = Math.min(4, gf + 1), gq = RACE.gk - gf, pa = gpos(gf), pb = gpos(gt), kx, ky;
@@ -107,10 +107,10 @@ function raceHud(now, W, H) {
     if (gq === 0) { kx = pa[0]; ky = pa[1]; } else { var mid = gy + gh / 2; if (gq < 0.33) { kx = pa[0]; ky = pa[1] + (mid - pa[1]) * gq / 0.33; } else if (gq < 0.66) { kx = pa[0] + (pb[0] - pa[0]) * (gq - 0.33) / 0.33; ky = mid; } else { kx = pb[0]; ky = mid + (pb[1] - mid) * (gq - 0.66) / 0.34; } } cx.fillStyle = '#ffd24a'; cx.beginPath(); cx.arc(kx, ky, R * 0.26, 0, 7); cx.fill();
     cx.fillStyle = '#111'; cx.font = '900 ' + Math.round(R * 0.32) + 'px sans-serif'; cx.fillText(String(gear), kx, ky + 1);
     /* heat gauge: fills as engine heat is burned; red = close to a spin */
-    var cap = ENGINE0 + (c.xh || 0), used = cap - c.eng, hx = gx + gw + 18, hw = R * 0.5, hy = by + 8, hh = R * 2 - 4, hf = Math.max(0, Math.min(1, used / cap));
+    var eN = shEng(c), cap = ENGINE0 + (c.xh || 0), used = cap - eN, hx = gx + gw + 18, hw = R * 0.5, hy = by + 8, hh = R * 2 - 4, hf = Math.max(0, Math.min(1, used / cap));
     cx.fillStyle = '#2a3140'; rr(hx, hy, hw, hh, 5); cx.fill();
-    cx.fillStyle = c.eng <= 1 ? '#ff3b30' : c.eng <= 3 ? '#ff9a2e' : '#ffcf4a'; rr(hx, hy + hh * (1 - hf), hw, hh * hf, 5); cx.fill();
-    cx.fillStyle = '#fff'; cx.font = '900 ' + Math.max(fm || 11, Math.round(R * 0.3)) + 'px sans-serif'; cx.fillText(String(c.eng), hx + hw / 2, hy + hh / 2);
+    cx.fillStyle = eN <= 1 ? '#ff3b30' : eN <= 3 ? '#ff9a2e' : '#ffcf4a'; rr(hx, hy + hh * (1 - hf), hw, hh * hf, 5); cx.fill();
+    cx.fillStyle = '#fff'; cx.font = '900 ' + Math.max(fm || 11, Math.round(R * 0.3)) + 'px sans-serif'; cx.fillText(String(eN), hx + hw / 2, hy + hh / 2);
     /* next corners: road-sign speed limits that are always on screen (the close camera hides the track's own signs) */
     var nks = [], np0 = c.pos, tkN = T(G).N;
     for (var dd = 1; dd <= tkN && nks.length < 2; dd++) { var lm = T(G).corners[(np0 + dd) % tkN]; if (lm) nks.push({ d: dd, limit: climit(G, lm) }); }
@@ -153,10 +153,11 @@ function tracker() {
   var dt = document.getElementById('dockt'); if (dt) dt.textContent = 'Lap ' + lap + '/' + G.laps + ' · Deck ' + me.deck.length + ' · Discard ' + me.disc.length + (G.wx && G.wx !== 'dry' ? ' · ' + WEATHER[G.wx].name : '');
   var rk = rankList(G), pl = rk.indexOf(me.i) + 1, ld = G.cars[rk[0]], gap = ld.pos - me.pos, nm = function (c) { return c.human && !G.hot ? 'You' : c.name.split(' ')[0]; };
   var lead2 = rk[1] != null ? me.pos - G.cars[rk[1]].pos : 0, sc = pl === 1 ? 'You lead' + (rk[1] != null ? (lead2 > 0 ? ' by ' + lead2 + ' over ' + nm(G.cars[rk[1]]) : ', level with ' + nm(G.cars[rk[1]])) : '') : 'You ' + ord(pl) + ' of ' + rk.length + ' · ' + (gap > 0 ? nm(ld) + ' leads by ' + gap : ld.fin ? nm(ld) + ' finished first' : 'level with ' + nm(ld));
+  if (UI.busy && RACE.sc && UI.vis[me.i] && UI.vis[me.i].deck !== me.deck.length) sc = RACE.sc; RACE.sc = sc;   /* the race order changes after your move is shown, not before */
   var h = '<button type="button" class="score" id="scoreL" title="Race order: tap for why">' + esc(sc) + '<i>why?</i></button><ol class="phs" aria-label="Your turn phases">';
   if (UI.W && dashOff(UI.W, UI.H)) {   /* short boards: the dashboard as one dock line, the board stays clear */
-    var ph = PHASES.filter(function (p) { return p[0] === RACE.ph; })[0], nc = nextCorner(me.pos), gr = G.phase === 'plan' && me.i === UI.seat && !me.plan ? UI.gear : me.gear;
-    h += '<li class="dm">Gear <b>' + gr + '</b></li><li class="dm' + (me.eng <= 1 ? ' hot' : '') + '">Heat <b>' + me.eng + '</b></li>' + (nc ? '<li class="dm">Corner <b class="sgn">' + nc.limit + '</b> in ' + nc.d + '</li>' : '') + (mine && ph ? '<li class="on">' + ph[1] + '</li>' : '');
+    var ph = PHASES.filter(function (p) { return p[0] === RACE.ph; })[0], nc = nextCorner(me.pos), gr = G.phase === 'plan' && me.i === UI.seat && !me.plan ? UI.gear : shGear(me);
+    h += '<li class="dm">Gear <b>' + gr + '</b></li><li class="dm' + (shEng(me) <= 1 ? ' hot' : '') + '">Heat <b>' + shEng(me) + '</b></li>' + (nc ? '<li class="dm">Corner <b class="sgn">' + nc.limit + '</b> in ' + nc.d + '</li>' : '') + (mine && ph ? '<li class="on">' + ph[1] + '</li>' : '');
   } else PHASES.forEach(function (p) { h += '<li class="' + (mine && RACE.ph === p[0] ? 'on' : '') + '">' + p[1] + '</li>'; });
   h += '</ol>';
   d.innerHTML = h; d.onclick = function (e) { if (e.target.closest && e.target.closest('button,#scoreL')) return; var rb = document.querySelector('[data-gx=rulesd]'); if (rb) rb.click(); };   /* HUD strip is never dead: tap opens the rules */

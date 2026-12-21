@@ -47,6 +47,7 @@
   }
   // every lesson: a fresh game, then the staged round, then the start values the judge compares against
   function setup(o) {
+    UI.fast = false;
     startGame({ track: 'practice', laps: 1, hum: 1, opp: 2, diff: 'easy', seed: 7, sup: false, tut: false });
     stage(o);
     L.n = 0; L.s = { pos: me().pos, eng: me().eng, spins: me().stats.spins, slips: me().stats.slips };
@@ -110,7 +111,7 @@
 
   var go = function () {
     if (!ready()) { setTimeout(go, 200); return; }
-    UI.fast = false; window.AIDELAY = 0.15;
+    /* no UI.fast / AIDELAY here: this runs on every page load, and once made the whole game play at 15% of its step times */
     // a lesson never shows the goal card: the race start runs at once, the saved game is not touched (the lesson game is not saved)
     window.RRL = L;   // ui.js commit() counts moves into RRL.n and race.js goalCard() skips itself while a lesson runs
     var hb = document.getElementById('howB'); if (hb && !document.getElementById('lessonsB')) { var lb = document.createElement('button'); lb.className = 'ghostb'; lb.id = 'lessonsB'; lb.textContent = 'Lessons'; lb.onclick = function () { GXST.picker(); }; hb.parentNode.insertBefore(lb, hb.nextSibling); }   // title screen entry
