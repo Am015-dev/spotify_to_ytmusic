@@ -67,6 +67,7 @@
     var v = vp(), pad = 6, w = b.offsetWidth, h = b.offsetHeight, top = topLimit(), bot = v.h - pad;
     var T = infl(tr, 8), best = null, bs = 1e9, soft = null, ss = 1e9;
     var xs = [Math.max(pad, Math.min(v.w - w - pad, tr.cx - w / 2)), pad, Math.max(pad, v.w - w - pad)];
+    if (cfg && cfg.beside && v.w >= 1024) xs.push(Math.min(v.w - w - pad, tr.right + 22), Math.max(pad, tr.left - w - 22));   // beside: opt-in, on a wide screen the bubble may sit right next to its target, not only at the screen edges
     var ks = [CORE, 32], txt = textRects();
     for (var ki = 0; ki < ks.length && !best; ki++) {
       var av = avoidRects(ks[ki]).concat(txt);
