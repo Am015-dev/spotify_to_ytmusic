@@ -51,7 +51,7 @@ async function run(b, W, H) {
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(() => true, () => false);
   // after a Go tap: answer boost / discard questions until the round settles (plan phase, UI idle). pick = the boost step the script names, default No boost
   const settle = async pick => {
-    for (let n = 0; n < 20; n++) {
+    for (let n = 0; n < 90; n++) {   // a round is shown one step at a time (about 20 s of game time)
       const q = await p.evaluate(() => ({ settled: G.phase === 'plan' && !UI.busy, over: G.phase === 'over' || G.over, boost: !!document.querySelector('#boostY, #boostN'), disc: !!document.querySelector('#discN') }));
       if ((q.settled || q.over) && !q.boost && !q.disc) return;   // a finished race (the winning move) is settled too
       if (q.boost) { const want = await p.evaluate(s => !!document.querySelector(s), pick); await tapStep({ c: want ? pick : '#boostN' }); }
