@@ -29,7 +29,7 @@ button{font:inherit;font-size:var(--fs)}
 .gx-dock .gx-ibtn{color:var(--ink)}
 /* market */
 #mk{position:absolute;display:grid;gap:4px}
-.stall{background:rgba(244,236,216,.12);border:1px solid rgba(244,236,216,.25);border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:3px 2px;gap:3px;min-width:0}
+.stall{background:rgba(20,14,8,.55);border:1px solid rgba(244,236,216,.25);border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:3px 2px;gap:3px;min-width:0}
 .stall.lane{background:rgba(20,14,10,.45);border-style:dashed}
 .sth{display:flex;align-items:center;gap:4px;font-size:var(--fs);font-weight:700;white-space:nowrap}
 .pip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#fbf6ea;color:#2a2014;font-weight:800;font-size:var(--fs);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
@@ -205,8 +205,7 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 .tilebtn.lab .hx .nn{display:none}
 #lane .tilebtn.lab .tlab{max-width:calc(100% + 4px)}
 .tilebtn.lab .cost{bottom:auto;top:-4px}
-.gx-myturn #mk .tilebtn:not(.glow),.gx-myturn #store .tilebtn:not(.glow){opacity:.6;filter:grayscale(.45)}
-.gx-selecting #mk{opacity:.45}
+.gx-myturn #mk .tilebtn:not(.glow) .hx,.gx-myturn #store .tilebtn:not(.glow) .hx{opacity:.6}   /* only the picture steps back: names and stall numbers stay readable for planning */
 .gx-selecting #es .cell:not(.glow):not(.built){opacity:.55}
 .tilebtn.aipick{outline:4px solid #fff;outline-offset:2px;border-radius:8px;animation:aip .5s ease-in-out infinite alternate;z-index:5}
 @keyframes aip{from{transform:scale(1)}to{transform:scale(1.12)}}
@@ -262,10 +261,9 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 .bestb{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:#ffd23a;color:#1d140a;border:1px solid #1d140a;border-radius:8px;padding:0 5px;font-weight:900;font-size:var(--fs);line-height:18px;white-space:nowrap;z-index:3;pointer-events:none}
 #beat{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:61;display:none;flex-direction:column;gap:6px;align-items:center;text-align:center;background:#1d140a;color:#fff;border:3px solid #c9a24a;border-left-width:12px;border-radius:14px;padding:16px 22px;width:max-content;max-width:min(88vw,520px);box-sizing:border-box;box-shadow:0 12px 34px rgba(0,0,0,.6);cursor:pointer}
 #beat.on{display:flex;animation:beatin .25s ease-out}
-/* a banner, not a card: it never takes a tap and sits above the board, so glowing spaces and the star stay tappable and visible */
-#beat{pointer-events:none;top:calc(var(--bartop,0px) + 74px);transform:translate(-50%,0);padding:8px 16px;gap:2px;opacity:.94;cursor:default}
+/* over the board centre, never the strip or tabs; a tap anywhere closes it and still reaches what is under it */
+#beat{pointer-events:none;top:40%;padding:10px 18px;gap:2px;cursor:default}
 #beat b{font-size:18px}
-@keyframes beatin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:.94;transform:translate(-50%,0)}}
 #beat b{font-size:22px;line-height:1.2}
 #beat span{font-size:var(--fs2);color:#f4ecd8;line-height:1.35}
 #gx-rulesd .rules li>b,.rules li>b{color:#1d140a}
@@ -280,7 +278,7 @@ html.gx-noanim .fly,html.gx-reduce .fly{transition:none}
 #dicerow.theirs .die.rv{background:#ddd3c0;color:#3a3024;border-style:dashed;cursor:default}
 #dicerow.theirs .die.rv.used{text-decoration:line-through;opacity:1;color:#6a5a44}
 #seatbody p.why{background:#fff6dc;border-left:4px solid #c9a24a;padding:6px 10px;border-radius:6px;color:#2a2014}
-.tilebtn.lab .tlab{border:1px solid #000;box-shadow:0 0 0 2px #1d140a;padding:1px 6px}
+.tilebtn.lab .tlab{background:#1b140c;color:#f4ecd8;border:1px solid #000;box-shadow:0 0 0 2px #1d140a;padding:1px 6px}
 .tilebtn .cost{top:-4px;bottom:auto}
 .cost::before{content:'';display:inline-block;width:11px;height:12px;margin-right:2px;vertical-align:-1px;background:#e8543f;clip-path:polygon(50% 0,70% 12%,70% 30%,100% 42%,100% 55%,80% 58%,95% 100%,62% 100%,50% 78%,38% 100%,5% 100%,20% 58%,0 55%,0 42%,30% 30%,30% 12%)}
 .bestb{left:-4px!important;transform:none!important}
@@ -406,7 +404,7 @@ html body .gx-bar #barchips{display:flex;gap:4px;flex:0 1 auto;min-width:0;width
 @media (min-width:1000px){.rules,.rules li,.rules p,.rules b,.gx-row small,.gxc-act small,#opp #tt,#opp #tt span,#barchips .och .oh>b,#barchips .och .lead,.starwhy,.res .rw,#goods .gw,#goods .gn,.note,#prompt .starwhy{font-size:16px!important}}
 @media (min-width:1000px){html body .gx-drawer .gx-row-l small,html body .gxc-path .gxc-act small,html body .gx-drawer small{font-size:16px!important}}
 #barchips .och,#barchips .och .oh>b,#barchips .och .pts{color:#fff4d8!important}
-html body .gx-bar #barchips .och,html body .gx-bar #barchips .oh{display:flex!important}html body .gx-bar #barchips .ban,html body .gx-bar #barchips .pts,html body .gx-bar #barchips .lead{display:inline-block!important}
+html body .gx-bar #barchips .och,html body .gx-bar #barchips .oh{display:flex!important}html body .gx-bar #barchips .ban,html body .gx-bar #barchips .pts,html body .gx-bar #barchips .oh .lead{display:inline-block!important}
 /* phone: Hints lives in Menu; two equal score chips with names; storage labels get their own width */
 #hintM{display:none}
 @media (max-width:600px){
@@ -425,6 +423,18 @@ html body .gx-bar #barchips .och,html body .gx-bar #barchips .oh{display:flex!im
 /* phone lesson chip sits right under the glowing stall tile, with an arrow on it */
 .gxst-card.gxst-inslot.gxst-min{overflow:visible}
 .gxst-card.gxst-inslot.gxst-min::before{content:'';position:absolute;top:-9px;left:var(--vb-ax,40px);margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#ffd23a}
+#peek .pkt{display:flex;justify-content:center;padding:6px 0 8px}#peek{max-width:calc(100vw - 24px);box-sizing:border-box}
+html body .gx-bar .gxst-q{width:auto;flex:0 0 auto;padding:0 16px;border-radius:22px}
+.rart{height:90px;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+#lastev{display:none}
+@media (min-width:1000px){
+  #lastev:not([hidden]){display:block;margin-top:14px;border-top:1px solid #c9b98f;padding-top:10px}#lastev h3{margin:0 0 6px;font-size:16px}
+  #lastev ul{list-style:none;margin:0;padding:0}#lastev li{font-size:16px;line-height:1.35;padding:5px 0;color:#2a2014}#lastev li:first-child{font-weight:700}
+  #store .slot{min-width:92px}#store .tilebtn.lab .tlab{max-width:92px;box-sizing:border-box}
+}
+/* wide lesson card: beside the stalls, its arrow on the glowing tile's row */
+@media (min-width:1000px){.gxst-card.gxst-inslot:not(.gxst-min){overflow:visible}.gxst-card.gxst-inslot.gxst-play:not(.gxst-min)::before{content:'';position:absolute;left:-12px;top:var(--vb-ay,40px);margin-top:-10px;border:10px solid transparent;border-left:0;border-right:12px solid #ffd23a}
+.gxst-card.vbunder.gxst-inslot.gxst-play:not(.gxst-min)::before{left:var(--vb-ax,60px);top:-12px;margin:0 0 0 -10px;border:10px solid transparent;border-top:0;border-bottom:12px solid #ffd23a}}
 :root{--gxst-z:45}   /* the lesson card floats under the game's own tile dialog, so the dialog's Take button is never covered */
 </style>
 </head>

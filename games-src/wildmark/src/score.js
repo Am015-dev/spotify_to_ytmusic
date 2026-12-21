@@ -120,7 +120,7 @@ function pvTurnEnd() {
   var pts = got > 0 ? '+' + got : got < 0 ? String(got) : 'No points';
   var verdict = tag === 'good' ? 'Good move' + (got > 0 ? ': the best this turn.' : ': nothing scored more.') : (tag === 'okay' ? 'Okay move.' : 'Poor move.') + alt + hint;
   var text = pts + ' this turn' + (p.length ? ': ' + why : '') + '. ' + verdict;
-  var short = pts + ' · ' + (tag === 'good' ? 'Good move' : tag === 'okay' ? 'Okay move' : 'Poor move') + (alt ? ': ' + T.names[T.bestI] + ' column was +' + T.best : '');
+  var short = pts + ' · ' + (tag === 'good' ? 'Good move' : tag === 'okay' ? 'Okay move' : 'Poor move') + (alt && T.best > got ? ': ' + T.names[T.bestI] + ' column was +' + T.best : '');
   var V = UI.verdict = { tag: tag, text: text, short: short, at: Date.now(), at0: Date.now() };   // a one-line toast that fades: the full sentence goes to the help log
   if (typeof helper === 'function') helper('verdict', function () { if (UI.verdict !== V) return; V.at = Date.now(); UI.vdOn = 1; pvStrip(null); }, VD_MS, function () { UI.vdOn = 0; if (G) pvStrip(myTurn() && (G.stage === 'tile' || G.stage === 'tok') ? pvNow() : null); }, 6000);   // F3: waits its turn in the one-helper queue
   if (window.GXH && GXH.log) try { GXH.log(text); } catch (e) { }
@@ -140,11 +140,11 @@ function pvNow() {
   return null;
 }
 // a "+N" badge on the map (SVG, fixed readable size); zero shows only on the ghost
-function pvBadge(x, y, d, c, spot, ghost) {
+function pvBadge(x, y, d, c, spot, ghost, best) {
   if (!ghost && d === 0 && spot) return '';
   var t = (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d), w = 14 + t.length * 9;
   var k = Math.min(1, 1.25 / (UI.pan && UI.pan.z || 1));   // same on-screen size at any zoom
-  return '<g class="pvb' + (d > 0 ? ' up' : d < 0 ? ' dn' : ' zero') + '" data-c="' + c + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')"><rect x="' + (-w / 2) + '" y="-12" width="' + w + '" height="24" rx="12"/><text y="6" text-anchor="middle">' + t + '</text></g>';
+  return '<g class="pvb' + (d > 0 ? ' up' : d < 0 ? ' dn' : ' zero') + (spot && !best ? ' quiet' : '') + '" data-c="' + c + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') scale(' + k.toFixed(3) + ')"><rect x="' + (-w / 2) + '" y="-12" width="' + w + '" height="24" rx="12"/><text y="6" text-anchor="middle">' + t + '</text></g>';
 }
 // F3: why a ringed tile shows a red number: "breaks your Salmon run" (the biggest loss)
 var PV_NEG = { bear: 'breaks your Bear pair', elk: 'breaks your Elk line', salmon: 'breaks your Salmon run', hawk: 'your Hawk is no longer alone', fox: 'your Fox loses a neighbour' };
@@ -179,10 +179,9 @@ function goalShow() {
   var e = $('#goal'); if (!e) { e = document.createElement('div'); e.id = 'goal'; $('#board').appendChild(e); }
   var riv = G.np > 1 ? G.seats.filter(function (s, i) { return i !== 0; }).map(function (s) { return s.name; }).join(' and ') : '';
   e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.') + '</p><ul>' +
-    '<li><b>Animals</b> score by their card: bears in pairs, elk in lines, salmon in runs, lone hawks, foxes next to different animals.</li>' +
-    '<li><b>Land</b>: each terrain scores 1 point per tile in your largest joined area' + (!riv ? ', +2 at 7 or more.' : G.np > 2 ? ', +3 if yours is the biggest, +1 for second.' : ', +2 if yours is the biggest (a tie: +1 each).') + '</li>' +
-    '<li><b>Acorns</b> from gold keystone tiles: 1 point each at the end.</li></ul>' +
-    '<p class="g2">Each turn: take a tile with its animal, add the tile, place the animal. Tap Scores any time to see why.</p><button type="button" class="big" id="goalGo">Start</button></div>';
+    '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
+    '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +
+    '<li>' + mkTok('acorn') + '<span><b>Acorns</b> are 1 point each.</span></li></ul><button type="button" class="big" id="goalGo">Start</button></div>';
   e.hidden = false; document.documentElement.classList.add('wm-goal'); var tt = $('#toast'); if (tt) tt.classList.remove('on');
 }
 document.addEventListener('pointerdown', function (ev) { var e = $('#goal'); if (!e || e.hidden) return; document.documentElement.classList.remove('wm-goal'); if (ev.target.closest && ev.target.closest('.gcard') && ev.target.id !== 'goalGo') return; e.hidden = true; if (ev.target.id === 'goalGo') goalShow.eat = Date.now() + 700; }, true);
