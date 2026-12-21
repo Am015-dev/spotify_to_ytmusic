@@ -204,10 +204,10 @@ var TT_TEST = {};
   function layoutDims() {
     var P = $('pyr'), W = P.clientWidth, H = P.clientHeight, rows = TT.LAYOUT[U.G.age] || TT.LAYOUT[1], n = rows.length, xm = 0;
     rows.forEach(function (r) { r.xs.forEach(function (x) { xm = Math.max(xm, Math.abs(x)); }); });
-    var span = 2 * xm + 1.9, w = Math.min(1.9 * W / span, 124), gap = 2, mode, h, step, nmh = 33;
+    var span = 2 * xm + 1.9, big = W >= 900 /* wide: few rows or a tall screen = bigger cards, never a small pyramid in an empty frame */, w = Math.min(1.9 * W / span, big ? Math.max(124, Math.min(190, 0.8 * H / n)) : 124), maxH = big ? 240 : 186, gap = 2, mode, h, step, nmh = 33;
     var flatStep = Math.floor(H / n);
-    var flatH = Math.min(flatStep - gap, 1.95 * w, 186), flatSt = (n > 1 && (flatH + gap) * n > H) ? (H - flatH) / (n - 1) : flatH + gap; /* FIX W611: an overlapped row must keep its name+effect+cost strip (33+22px) clear of the row below */
-    if (flatStep >= 76 && flatSt >= 58) { /* W597: every card fully visible: rows sit side by side, no card is covered by the row below */ mode = 'flat'; h = Math.min(flatStep - gap, 1.95 * w, 186); step = h + gap; if (n > 1 && step * n > H) step = (H - h) / (n - 1); }
+    var flatH = Math.min(flatStep - gap, 1.95 * w, maxH), flatSt = (n > 1 && (flatH + gap) * n > H) ? (H - flatH) / (n - 1) : flatH + gap; /* FIX W611: an overlapped row must keep its name+effect+cost strip (33+22px) clear of the row below */
+    if (flatStep >= 76 && flatSt >= 58) { /* W597: every card fully visible: rows sit side by side, no card is covered by the row below */ mode = 'flat'; h = Math.min(flatStep - gap, 1.95 * w, maxH); step = h + gap; if (n > 1 && step * n > H) step = (H - h) / (n - 1); }
     else { /* too many rows for that (Age III on a phone): rows overlap, but each card shows name + effect + cost in the strip that stays visible */ mode = 'rowm'; h = Math.max(76, Math.min(1.5 * w, 100)); step = Math.max(50, (H - h) / Math.max(1, n - 1)); if (h + (n - 1) * step > H) h = Math.max(50, H - (n - 1) * step); nmh = Math.max(14, Math.min(27, Math.floor(step - 24))); }
     var u = w / 1.9;
     return { u: u, w: w, h: h, step: step, W: W, H: H, n: n, mode: mode, nmh: nmh, ox: W / 2, oy: Math.max(0, (H - (h + (n - 1) * step)) / 2) };
@@ -293,7 +293,7 @@ var TT_TEST = {};
     if (U.camp && U.camp.hints && U.hintShow && human && !U.tut && G.phase === 'play' && !G.pend.length) { try { var hm = hintMove(G); if (hm && hm.i != null) hintCell = hm.i; } catch (e) { } }
     G.pyr.forEach(function (cell) {
       var c = BY[cell.id], e = document.createElement('div');
-      e.className = 'card v4 ' + d.mode + (d.w < 76 ? ' sm' : ''); e.style.setProperty('--nmh', d.nmh + 'px'); e.dataset.col = c.col; e.id = 'c' + cell.i; e.style.setProperty('--cw', d.w + 'px'); e.style.setProperty('--cc', 'var(--c-' + c.col + ')');
+      e.className = 'card v4 ' + d.mode + (d.w < 76 ? ' sm' : d.w >= 150 ? ' lg' : ''); e.style.setProperty('--nmh', d.nmh + 'px'); e.dataset.col = c.col; e.id = 'c' + cell.i; e.style.setProperty('--cw', d.w + 'px'); e.style.setProperty('--cc', 'var(--c-' + c.col + ')');
       e.style.width = d.w + 'px'; e.style.height = d.h + 'px'; e.style.left = (d.ox + cell.x * d.u - d.w / 2) + 'px'; e.style.top = (d.oy + cell.r * d.step) + 'px'; e.style.zIndex = cell.r + 1;
       if (cell.taken) e.classList.add('taken');
       else if (!cell.up) { e.classList.add('down', 'a' + G.age); e.innerHTML = slot('back-age' + G.age) + '<div class="dn">Age ' + AGE[G.age] + '</div>'; fillArt(e); }
@@ -550,7 +550,7 @@ var TT_TEST = {};
     $('start').hidden = true; $('res').hidden = true; buildBoard(); render();
     var fl = camp ? 'Goal: ' + camp.goal.text + (tw ? ' ' + tw.text : '') : FLAVOUR[Math.floor(Math.random() * FLAVOUR.length)];
     if (U.tut) { after(); return; }
-    if (!camp && delay() >= 300) { U.busy = true; peek(goalHtml() + '<button class="btn" data-goalgo="1">Got it</button>', true, true); return; }
+    if (!camp && delay() >= 300) { U.busy = true; setInstr('New game', 'info', 'Read the goal, then tap Got it.'); peek(goalHtml() + '<button class="btn" data-goalgo="1">Got it</button>', true, true); return; }
     U.busy = true; narrate([{ tag: 'The duel', kind: 'info', text: fl, extra: camp ? 1500 : 500 }], function () { U.busy = false; after(); });
   }
   // the climax: totals count up row by row (tap anywhere on the table to jump to the end)

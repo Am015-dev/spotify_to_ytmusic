@@ -15,6 +15,10 @@ Score of the last 24h: 12 games passed the critic, 6 stuck in fix rounds, 14 nev
    Check: gate-wide.js row covers 4 viewports; bugtool-e2e.js PASS before any game is shown to the owner.
 4. Critic and fixer were the same kind of pass. Rule: the critic never edits code; the fixer never scores. Check: critic commits touch only REVIEWS/.
 
+4b. The critic passed what the owner rejects (21 Dec: flat empty colour blocks and dark text; steps too fast to follow).
+   Rule: the critic also plays one full turn on a 402x724 phone and scores pacing (can each step be read?) and board-game feel;
+   any flat empty block over 20% of the screen or a step under 1 s with no caption is HIGH. Check: critic report has a pacing row.
+
 ## B. Speed and cost: "very slow", "coordinating is tours"
 5. Polling every 3-6 min for hours. Evidence: huge session listings, large token cost, little output per hour.
    Rule: no timed polling. Spawn a batch, then check once when a worker should be done (~30 min) with get_session per id,
@@ -44,7 +48,7 @@ Score of the last 24h: 12 games passed the critic, 6 stuck in fix rounds, 14 nev
 
 ## Per-game loop (one game, one lane, no polling)
 1. GATE (cheap tier, script only): `scripts/prepush-gate.sh <slug>` + playbot. Fail -> fixer with the failing rows. Pass -> 2.
-2. CRITIC (mid tier, no code): 4 screenshots (title + mid-game at phone 390x844 and wide 2048x1146), scores 5 rows, lists top 5
+2. CRITIC (mid tier, no code): 4 screenshots (title + mid-game at phone 402x724 (owner's phone) and wide 2048x1146), scores 5 rows, lists top 5
    defects with the PNG path for each. All rows >= 7 and no HIGH -> PASSED, add to deploy list. Else -> 3.
 3. FIXER (mid tier; top tier from round 2): brief below with the critic's defects. Reproduce, fix, re-shoot, push, re-run gate.
    Then back to 2 with a NEW critic. Round 3 fails -> coordinator decides: drop the defect or take it on itself.
@@ -56,7 +60,7 @@ You fix ONE game: GAME (games-src/<dir>, slug <slug>). Branch alex/brave-carson-
 Defects to fix (from the critic, with screenshot paths): DEFECTS
 Files that own them: FILES   (start from games-src/scripts/find.sh --maps; read only the lines you change)
 Loop for EACH defect:
- 1. Reproduce: shoot the view (phone 390x844 and wide 2048x1146) into the scratchpad and OPEN the PNG. Not visible -> say so.
+ 1. Reproduce: shoot the view (phone 402x724 (owner's phone) and wide 2048x1146) into the scratchpad and OPEN the PNG. Not visible -> say so.
  2. Fix in the file that owns the code. Smallest change.
  3. Re-shoot the same view and OPEN it. Not fixed on the picture = not fixed, whatever the numbers say.
  4. Commit and push at once (below), before any slow gate.

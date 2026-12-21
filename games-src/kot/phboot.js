@@ -5,7 +5,7 @@
   function safeq(){var m=/[?&]safe=([^&]+)/.exec(q);if(!m)return null;var a=m[1].split(',').map(Number);return a.length===4&&a.every(function(x){return x>=0})?a:null}
   function env(){var s=safeq();if(s)return s;try{var p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
       R.appendChild(p);var c=getComputedStyle(p);var r=[parseFloat(c.paddingTop)||0,parseFloat(c.paddingRight)||0,parseFloat(c.paddingBottom)||0,parseFloat(c.paddingLeft)||0];R.removeChild(p);return r}catch(e){return [0,0,0,0]}}
-  var PHONE=window.PHONE={on:false,land:false,bar:48,zone:64,
+  var PHONE=window.PHONE={on:false,land:false,bar:48,zone:46,
     want:function(){if(/[?&]phone=1/.test(q))return true;if(/[?&]phone=0/.test(q))return false;var s=Math.min(innerWidth,innerHeight);var co=false;try{co=matchMedia('(pointer:coarse)').matches}catch(e){}return s<=500||(co&&s<=600)},
     apply:function(){var W=innerWidth,H=innerHeight,on=PHONE.want(),land=W>H,st=R.style;PHONE.on=on;PHONE.land=land;
       R.classList.toggle('ph',on);R.classList.toggle('ph-l',on&&land);R.classList.toggle('ph-p',on&&!land);

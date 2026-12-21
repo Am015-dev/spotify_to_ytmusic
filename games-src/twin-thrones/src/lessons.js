@@ -96,13 +96,17 @@
     var tg = T.hl; if (!tg || !tg.isConnected) { tg = document.querySelector(st[0]); if (!tg) return; tg.classList.add('tt-hl'); T.hl = tg; }   // the region may have been re-rendered
     var r = tg.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     var vw = innerWidth, vh = innerHeight, bw = Math.min(340, vw - 24);
+    var pyr = T.i <= 1, pr, top = null, front = null, side = false;
+    if (pyr) {   // pyramid steps: the top row and the front row of cards
+      pr = $('pyr').getBoundingClientRect();
+      document.querySelectorAll('#pyr .card').forEach(function (c) { var q = c.getBoundingClientRect(); if (!top || q.top < top.top - 4) top = q; if (!front || q.top > front.top + 4) front = q; });
+      if (T.i === 1 && top && top.left - pr.left - 20 >= 240) { side = true; bw = Math.min(340, top.left - pr.left - 20); }   // wide: beside the top row, over empty board
+    }
     b.style.width = bw + 'px';
     var bh = b.offsetHeight, x = Math.max(12, Math.min(vw - bw - 12, r.left + r.width / 2 - bw / 2)), y, up;
-    if (T.i <= 1) {   // critic fix: pyramid steps never sit on the city strip or the bottom cards: in the empty top of the frame, else above it, arrow down
-      var cs = document.querySelectorAll('#pyr .card'), ct = 1e9, k, pr = document.getElementById('pyr').getBoundingClientRect(); for (k = 0; k < cs.length; k++) ct = Math.min(ct, cs[k].getBoundingClientRect().top);
-      if (ct - pr.top >= bh + 24) { y = pr.top + 12; up = 'in'; }
-      else if (pr.top - bh - 14 >= 8) { y = pr.top - bh - 14; up = '0'; if (T.i === 0) r = pr; }
-      else { y = Math.max(8, pr.top + 12); up = 'in'; }
+    if (pyr && top) {   // always inside the frame, arrow touching the cards it names; at worst it covers face-down cards, never the war track or the thrones
+      if (side) x = top.left - 10 - bw;
+      y = (T.i === 1 ? r.top : top.top - pr.top >= bh + 18 ? top.top : front.top) - bh - 14; up = '0';
     }
     else if (r.bottom + 16 + bh <= vh - 8) { y = r.bottom + 14; up = '1'; }          // below, arrow up
     else if (r.top - 16 - bh >= 8) { y = r.top - bh - 14; up = '0'; }           // above, arrow down
@@ -122,7 +126,7 @@
   var lessons = [
     { id: 'board', title: 'The board', rule: 'Meet the board first: the card pyramid, both thrones, the war track, science and points.',
       goal: 'Tap to see each part of the board.', par: 0,
-      setup: function () { return stack({ age: 1, rows: rows([[[-1, 1], 0, ['a1-lookout', 'a1-open-stage']], [FRONT4, 1, ['a1-timber-stand', 'a1-pony-pen', 'a1-roadside-inn', 'a1-scribe-room']]]), coins: [7, 7], cards: [['a1-herb-garden', 'a1-weights-hall'], ['a1-rock-face']], wonders: [['w-sky-tomb', 'w-terraced-orchard', 'w-moon-grove', 'w-merchant-road'], ['w-bronze-titan', 'w-stone-riddle', 'w-archive-of-dust', 'w-thunder-idol']] }).then(tourStart); },
+      setup: function () { return stack({ age: 1, rows: rows([[[-2, 0, 2], 0, ['a1-lookout', 'a1-stake-fence', 'a1-open-stage']], [FRONT4, 1, ['a1-timber-stand', 'a1-pony-pen', 'a1-roadside-inn', 'a1-scribe-room']]]), coins: [7, 7], cards: [['a1-herb-garden', 'a1-weights-hall'], ['a1-rock-face']], wonders: [['w-sky-tomb', 'w-terraced-orchard', 'w-moon-grove', 'w-merchant-road'], ['w-bronze-titan', 'w-stone-riddle', 'w-archive-of-dust', 'w-thunder-idol']] }).then(tourStart); },
       success: function () { return T.done; },
       fail: function () { return false; },
       hints: ['Tap anywhere: the next part of the board lights up.', { say: 'Full rules live behind the ? button: tap anywhere to move on.', target: '.gx-bar [data-gx="rulesd"]' }],
