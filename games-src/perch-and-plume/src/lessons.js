@@ -121,6 +121,7 @@ function lessonDock(w) {
   var r = w.getBoundingClientRect(), top = pc ? innerHeight - r.height - 12 : 60;
   if (LSN.map) top = innerHeight - r.height - 8;
   else if (t) { var tr = t.getBoundingClientRect(); if (tr.bottom > top && tr.top < top + r.height) top = tr.top > r.height + 64 ? 60 : innerHeight - r.height - 8; if (pc && tr.left > 400) top = innerHeight - r.height - 12; }
+  if (!pc && !LSN.map && t && t.closest('#dock')) top = $('#dock').getBoundingClientRect().top - w.getBoundingClientRect().height - 6;   // next to its target
   w.style.left = (pc ? 12 : 8) + 'px'; w.style.top = Math.max(56, top) + 'px'; w.style.bottom = 'auto';
 }
 function lessonTick() {
@@ -156,6 +157,7 @@ function lessonMapLayout() {
   var sig = W + 'x' + H + items.map(function (i) { return Math.round(i.ax) + ',' + Math.round(i.ay); }).join(';'); if (m.dataset.sig === sig) return; m.dataset.sig = sig;
   var bar = document.querySelector('.gx-bar'), top = (bar ? bar.getBoundingClientRect().bottom : 0) + 6, w = $('#lsn'), bot = H - 6;
   if (w && !w.hidden) { var wr = w.getBoundingClientRect(); if (wr.top > H / 2) bot = wr.top - 6; }
+  if (pc) { lessonMapNear(m, items, top, w && !w.hidden ? w.getBoundingClientRect() : null); return; }
   items.sort(function (a, b) { return a.ay - b.ay; });
   var cols = { L: [], R: [] };
   items.forEach(function (i) { var f = i.ax / W; cols[f < 0.4 ? 'L' : f > 0.6 ? 'R' : (cols.L.length <= cols.R.length ? 'L' : 'R')].push(i); });
@@ -173,6 +175,35 @@ function lessonMapLayout() {
       svg += '<line x1="' + lx + '" y1="' + ly + '" x2="' + i.ax + '" y2="' + i.ay + '"/><circle cx="' + i.ax + '" cy="' + i.ay + '" r="4"/>';
       labs += '<button type="button" class="hm-l" data-sel="' + esc(i.sel) + '" data-say="' + esc(i.say) + '" style="left:' + x + 'px;top:' + i.y + 'px;width:' + lw + 'px;height:' + lh + 'px">' + esc(i.name) + '</button>';
     });
+  });
+  $('.hm-svg', m).innerHTML = svg; $('.hm-labs', m).innerHTML = labs;
+}
+// PC: each label sits beside its own part, on the spot that covers the least of the other parts and labels
+function lessonMapNear(m, items, top, card) {
+  var W = innerWidth, H = innerHeight, lh = 30, placed = [], svg = '', labs = '';
+  var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+  var area = function (a, b) { return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); };
+  var holds = function (a, b) { return a.left <= b.left + 1 && a.top <= b.top + 1 && a.right >= b.right - 1 && a.bottom >= b.bottom - 1; };
+  var busy = $$('.die,.bc,.a4,.deck,.ract,.gx-ibtn,.yl,.ec').filter(lvis).map(function (e) { return e.getBoundingClientRect(); });
+  var tw = document.createTreeWalker($('.gx-app'), NodeFilter.SHOW_TEXT), rg = document.createRange();
+  for (var n; (n = tw.nextNode());) if (n.nodeValue.trim() && lvis(n.parentElement)) { rg.selectNodeContents(n); busy.push.apply(busy, [].slice.call(rg.getClientRects())); }
+  items.sort(function (a, b) { return a.r.width * a.r.height - b.r.width * b.r.height; }).forEach(function (i) {
+    var e = lq(i.sel), r = i.r; if (e && e.closest('.gx-bar') && e.textContent.indexOf(i.name) >= 0) return;   // the button already reads its own name
+    var lw = i.name.length * 8 + 24, cx = r.left + r.width / 2, cy = r.top + r.height / 2, best = null;
+    // every spot within 250px of the part: text, cards and buttons cost most, then distance
+    for (var y = 56; y <= H - lh - 4; y += 6) for (var x = 4; x <= W - lw - 4; x += 8) {
+      var d = Math.hypot(Math.max(r.left - x - lw, 0, x - r.right), Math.max(r.top - y - lh, 0, y - r.bottom)); if (d > 250) continue;
+      var b = { left: x, top: y, right: x + lw, bottom: y + lh }, cost = d * 8 + Math.hypot(x + lw / 2 - cx, y + lh / 2 - cy);
+      busy.forEach(function (o) { cost += area(b, o) * 4; });
+      items.forEach(function (o) { if (o === i || !holds(o.r, r)) cost += area(b, o.r) * (o === i ? 0.3 : 1); });
+      placed.forEach(function (o) { cost += area(b, o) * 20; }); if (card) cost += area(b, card) * 20;
+      if (!best || cost < best.cost) { b.cost = cost; best = b; }
+    }
+    placed.push(best);
+    var ax = clamp(best.left + lw / 2, r.left + 6, r.right - 6), ay = clamp(best.top + lh / 2, r.top + 6, r.bottom - 6);
+    var lx = clamp(ax, best.left, best.right), ly = clamp(ay, best.top, best.bottom);
+    if (Math.hypot(ax - lx, ay - ly) > 3) svg += '<line x1="' + lx + '" y1="' + ly + '" x2="' + ax + '" y2="' + ay + '"/><circle cx="' + ax + '" cy="' + ay + '" r="4"/>';
+    labs += '<button type="button" class="hm-l" data-sel="' + esc(i.sel) + '" data-say="' + esc(i.say) + '" style="left:' + best.left + 'px;top:' + best.top + 'px;width:' + lw + 'px;height:' + lh + 'px">' + esc(i.name) + '</button>';
   });
   $('.hm-svg', m).innerHTML = svg; $('.hm-labs', m).innerHTML = labs;
 }
