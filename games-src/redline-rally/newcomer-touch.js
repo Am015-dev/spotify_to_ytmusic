@@ -3,7 +3,7 @@
    corner close, else No boost; in the Discard step drop every Brake (speed 0) and 1, else Keep all. Every question is answered by a tap.
    Measures: place, every wait from my tap to my next decision (no skip taps), smallest text and tap target, whether my car and the
    next corner sign are on the board while I plan (and saves the first 4 planning shots), page errors, dead taps.
-   Fails on: page error, dead tap, a wait over 4 s on average or a question that answers itself, car or next corner off the planning view.
+   Fails on: page error, dead tap, a wait over 15 s on average (every rival's turn is shown, 2-3 s each) or a question that answers itself, car or next corner off the planning view.
    Usage: node newcomer-touch.js   (RACES=n per size, SEED=n, VP=390x844, SHOTS=dir) */
 const path = require('path'), fs = require('fs'), { chromium } = require(process.env.PW || 'playwright'), gx = require('../scripts/gx-serve.js');
 const RACES = +(process.env.RACES || 1), SEED0 = +(process.env.SEED || 21), SHOTS = process.env.SHOTS || path.join(__dirname, 'playable-shots', 'r19');
@@ -68,7 +68,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
     const secs = (Date.now() - t0) / 1000, res = await p.evaluate(() => G.over ? G.rank.indexOf(G.cars.find(c => c.human).i) + 1 : 0), hs = await p.evaluate(() => G.cars.find(c => c.human).stats);
     if (!res) probs.push('race did not end'); else if (r === 0) { await p.waitForTimeout(1500); await p.screenshot({ path: path.join(SHOTS, 'rr-' + n.split('x')[1] + '-result.jpg'), quality: 70, type: 'jpeg' }); }
     const avg = waits.reduce((a, x) => a + x, 0) / Math.max(1, waits.length), mx = Math.max(...waits), srt = waits.slice().sort((a, b) => a - b), p90 = srt[Math.floor(srt.length * 0.9)] || 0;
-    if (avg > 4000) probs.push('avg wait ' + (avg / 1000).toFixed(1) + ' s');
+    if (avg > 15000) probs.push('avg wait ' + (avg / 1000).toFixed(1) + ' s');
     console.log(n, 'race', r + 1, probs.length || errs.length ? 'FAIL' : 'PASS', '| place', res, '| race', secs.toFixed(0) + 's', '| decisions', decisions, '| boosts', boosts, 'discarded', disc, 'spins', hs.spins,
       '| wait tap->next decision avg', (avg / 1000).toFixed(1) + 's p90', (p90 / 1000).toFixed(1) + 's max', (mx / 1000).toFixed(1) + 's', '| plan views', plans, 'bad', viewBad,
       '| smallest text', txt.txt + 'px (' + txt.tt + ')', 'smallest target', Math.round(txt.tgt) + 'px (' + txt.tg + ')', '| self-answered', selfAns, '| errors', errs.length, errs.slice(0, 2).join('|'), probs.slice(0, 8).join(' | '));

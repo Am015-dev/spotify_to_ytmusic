@@ -1,0 +1,200 @@
+/* ===== Phone look (owner 21 Dec: "the purple with dark font is restrictive"). Loaded last by build.py, phones only (html.ph).
+   One system: ink on warm paper, yellow = the one main button, white on red = SMASH!, the city art always behind.
+   No text on purple, no flat empty block. .ph.ph.ph only lifts specificity over the painted-skin rules. ===== */
+html.ph.ph.ph{--paper:#fff6e0;--paper2:#ffe9b8;--card:#fffdf6;--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--line:#1f1730;--shadow:transparent;--claw:#1f1730;
+  --go:#ffd23f;--red:#c62f22;--sky:#bfe3f5;--gx-panel:#fff6e0;--sk-ink:#1f1730;color-scheme:light;
+  --lift:0 2px 0 rgba(31,23,48,.55),0 8px 18px rgba(31,23,48,.28)}
+
+/* ---- frame: the board takes every pixel the bar and the score strip leave (CSS, so a late viewport change can never open a gap) ---- */
+html.ph-p.ph .gx-main{grid-template-rows:minmax(0,1fr) auto}
+html.ph-p.ph .gx-board{background:#2b2350 var(--cc-title,none) center 30%/cover}
+html.ph-p.ph .gx-dock{height:calc(46px + var(--sab,0px));max-height:none;background:var(--paper);border-top:2px solid var(--line);overflow:hidden;padding:0}
+html.ph-p.ph .gx-dock[data-bf]{background:var(--paper);border-top:2px solid var(--line);padding:0}
+html.ph.ph-p .gx-dock #bfrace:not([hidden]){color:var(--ink);font-size:16px;font-weight:700;padding:0 16px;gap:10px}
+html.ph.ph-p #bfrace b{color:#7a4a00;font-size:19px;font-weight:700;letter-spacing:0}
+html.ph.ph-p #bfrace .l{color:var(--ink)}
+html.ph.ph-p #bfrace .y{padding:3px 12px;border-radius:99px;background:var(--go)}
+html.ph.ph-p #bfrace .y b{color:var(--ink)}
+
+/* ---- top bar: solid chips, full names, one icon-button style ---- */
+html.sk.ph.ph header.gx-bar{gap:4px;padding:3px 6px}
+html.sk.ph.ph header.gx-bar .gx-ibtn.btn,html.sk.ph.ph header.gx-bar #bulbbtn{width:38px;min-width:38px!important;height:44px;min-height:44px;border:2px solid var(--line);border-image:none;border-radius:10px;background:var(--paper);color:var(--ink);filter:none;box-shadow:none;padding:0;text-shadow:none}
+html.ph.ph.ph header.gx-bar .gx-ibtn[aria-expanded="true"],html.pp-hints.ph.ph header.gx-bar #bulbbtn{background:var(--go);box-shadow:none}
+html.sk.ph-p.ph header.gx-bar .pchip,html.sk-hudchip.ph-p.ph header.gx-bar .pchip:not(.on){background:var(--card);border:2px solid var(--line);border-top:5px solid var(--mc);border-radius:9px;padding:0 3px;overflow:visible}
+html.sk-hudchip.ph.ph.ph header.gx-bar .pchip:not(.on)::before{display:none}
+html.sk.ph-p.ph header.gx-bar .pchip.on{background:var(--go);box-shadow:0 0 0 2px #fff}
+html.sk.ph-p.ph header.gx-bar .pchip.me:not(.on){box-shadow:inset 0 0 0 2px var(--go)}
+html.ph-p.ph.ph header.gx-bar #pchips .pchip b{background:none;padding:0;font-size:14px;font-weight:700;letter-spacing:-.45px;overflow:visible;text-shadow:none;color:var(--ink);line-height:1.1}
+html.ph-p.ph.ph header.gx-bar #pchips .pchip span{gap:0;letter-spacing:-.7px;justify-content:space-between;text-shadow:none;width:100%}
+html.ph-p.ph.ph header.gx-bar #pchips .pchip span em{background:none!important;font-size:14px;font-weight:700}
+html.ph-p.ph.ph header.gx-bar #pchips .pchip span em::first-letter{font-size:11px}
+html.ph-p.ph.ph header.gx-bar #pchips{gap:4px}
+html.ph.ph.ph .pchip .h{color:#b3202c}html.ph.ph.ph .pchip .v{color:#6b4200}html.ph.ph.ph .pchip .e{color:#0b5c33}
+html.ph.ph.ph .pchip .pav{opacity:.16}
+html.ph.ph.ph header.gx-bar #pchips[style*="--cc: 2"] .pchip .pav,html.ph.ph.ph header.gx-bar #pchips[style*="--cc:2"] .pchip .pav{opacity:1;right:4px;bottom:0}
+html.ph-p.ph.ph header.gx-bar #pchips[style*="--cc: 2"] .pchip span,html.ph-p.ph.ph header.gx-bar #pchips[style*="--cc:2"] .pchip span{justify-content:flex-start;gap:10px;letter-spacing:0;width:auto}
+html.sk-crown.ph.ph.ph .pchip .crn{position:absolute;right:-5px;top:-9px;width:18px;height:18px}
+
+/* ---- buttons: paper = normal, yellow plate = the one main action, red = SMASH! ---- */
+html.sk.ph.ph .btn,html.sk.ph.ph .btn.cons,html.sk.ph.ph .btn.evo,html.sk.ph.ph .gxc-btn,html.sk.ph.ph .gxst-btn{animation:none;box-shadow:none;outline:0;color:var(--ink);text-shadow:none;text-align:center;font-weight:700}
+html.sk.ph.ph .btn small{color:var(--ink2);opacity:1;font-weight:700}
+html.sk.ph.ph .btn.primary,html.sk.ph.ph .gxc-btn.go,html.sk.ph.ph #choice .btn.primary{border-image-source:url(media/ui-button-yellow-c.webp);color:var(--ink)!important;text-shadow:none!important;box-shadow:none;animation:none}
+html.ph.ph.ph .dlg .btn.primary,html.ph.ph.ph .dlg [data-start="solo"]{background-color:transparent}
+html.sk.ph.ph .dlg .acts .btn.primary span,html.sk.ph.ph .dlg .acts .btn.primary small,html.sk.ph.ph #ob #pacts .btn .bl,html.sk.ph.ph #ob #pacts .btn small:not(.pips){background:none;color:inherit;text-shadow:none;padding:0;display:block}
+html.sk.ph.ph .btn.on{border-image-source:url(media/ui-button-yellow-c.webp);color:var(--ink);text-shadow:none;filter:none}
+html.sk.ph.ph .btn.danger{border-image-source:url(media/ui-button-cream-c.webp);color:#9c1c14;text-shadow:none}
+html.sk.ph.ph .btn[disabled]{opacity:1;color:#5b5070;filter:grayscale(.8)}
+html.sk.ph.ph .btn:focus-visible,html.sk.ph.ph .gxc-btn:focus-visible{outline:3px solid #1b63c9;outline-offset:2px;filter:none}
+
+/* ---- title: the painted city on top, one paper sheet below it ---- */
+html.ph-p.ph #modal:has(.dlg.start){background:#2b2350 var(--cc-title,none) center -84px/max(100%,56dvh) auto no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:flex-end;justify-content:center;padding:0;overflow:hidden}
+html.sk.ph-p.ph.ph.ph #modal .dlg.start{width:100%;max-width:none;max-height:calc(100% - 200px);margin:0;overflow:auto;box-sizing:border-box;border:0;border-image:none;border-radius:22px 22px 0 0;background:var(--paper);filter:none;box-shadow:0 -8px 24px rgba(31,23,48,.45);padding:16px 20px calc(14px + var(--sab,0px));color:var(--ink);scrollbar-width:none}
+html.ph-p.ph .dlg.start .cc-hero{display:none}
+html.sk.ph.ph #modal .dlg.start h2{color:var(--ink);text-shadow:none;-webkit-text-stroke:0;font-size:30px;line-height:1.05;margin:0 0 4px;text-align:center;white-space:nowrap;letter-spacing:-.01em}
+html.ph.ph.ph .dlg.start .lede{text-wrap:balance;margin:0 0 10px;text-align:center;font-size:17px;line-height:1.3;color:var(--ink2);font-weight:700}
+html.ph.ph.ph .dlg.start>.acts{display:flex;flex-direction:column;gap:9px;margin:0!important;background:none;padding:0}
+html.sk.ph.ph .dlg.start>.acts .btn{width:100%;margin:0;min-height:56px;font-size:18px;line-height:1.2;padding:2px 8px}
+html.sk.ph.ph .dlg.start>.acts .btn.primary{order:-1;min-height:70px}
+html.sk.ph.ph .dlg.start>.acts .btn.primary span{font-size:22px!important}
+html.sk.ph.ph .dlg.start>.acts .btn :is(span,small){background:none;font-size:15px!important}
+html.sk.ph.ph .dlg.start details.custom{border:0;border-top:1px solid rgba(31,23,48,.2);border-radius:0;background:none;margin:12px 0 0;padding:4px 0 0}
+html.ph.ph.ph .dlg.start>p.small{padding:0;margin:4px 0 0}
+html.ph.ph.ph .dlg.start details.custom summary{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--ink);font-weight:700}
+html.ph.ph.ph .dlg.start p.small.muted,html.ph.ph.ph .dlg .muted{color:var(--muted)!important}
+html.ph.ph.ph:has(.dlg.start) header.gx-bar{visibility:hidden}
+
+/* ---- every panel and drawer: paper inside the painted metal frame's place, ink text, a plain heading ---- */
+html.sk.ph.ph .gx-drawer,html.sk.ph.ph #modal .dlg:not(.paper),html.sk.ph.ph .gxc-sheet,html.sk.ph.ph .gxc-scene,html.sk.ph.ph .gxc-boss,html.sk.ph.ph .gxc-res{--ink:#1f1730;--ink2:#43385a;--muted:#5b5070;--card:#fffdf6;--paper:#fff6e0;--gxc-ink:#1f1730;--gxc-dim:#43385a;
+  border:2px solid #1f1730;border-image:none;border-radius:18px;background:#fff6e0;color:#1f1730;filter:none;box-shadow:0 14px 34px rgba(31,23,48,.5)}
+html.sk.ph.ph .gx-drawer{padding:0;overflow:hidden}
+html.ph-p.ph.ph .gx-drawer{border-radius:18px 18px 0 0;border-width:2px 0 0;padding-bottom:var(--sab,0px)}
+html.sk.ph.ph .gx-drawer-head{background:#fff6e0;border-bottom:2px solid rgba(31,23,48,.16);border-radius:16px 16px 0 0;box-shadow:none;color:#1f1730;padding:8px 12px 8px 16px}
+html.sk.ph.ph .gx-drawer-head h2,html.sk.ph.ph .gx-drawer h3,html.sk.ph.ph #modal .dlg h2,html.sk.ph.ph #modal .dlg h3{color:#1f1730;text-shadow:none;-webkit-text-stroke:0}
+html.sk.ph.ph .gx-drawer-head h2{font-size:22px}
+html.sk.ph.ph .gx-drawer-head .gx-x{color:#1f1730;background:none;filter:none;text-shadow:none}
+html.sk.ph.ph .gx-drawer-body{padding:12px 16px 20px}
+html.ph.ph.ph .gx-drawer .log,html.ph.ph.ph .gx-drawer :is(ol,ul) li *{color:#43385a}
+html.ph.ph.ph #gxhset .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.sk.ph.ph .btn.mrow{border-image-source:url(media/ui-button-cream-c.webp);border-image-slice:30 42 fill;border-width:8px 12px;border-image-width:8px 12px;color:var(--ink);text-shadow:none;text-align:left;font-size:17px}
+html.sk.ph.ph .menu .btn.mrow>span,html.sk.ph.ph .menu .btn.mrow>small,html.sk.ph.ph .menu .btn>small,html.sk.ph.ph .menu .btn>span,html.sk.ph.ph #gxhset .mrow>span{background:none;color:var(--ink2);padding:0;border-radius:0}
+html.sk.ph.ph #gxhset,html.sk.ph.ph #gxhset *{color:var(--ink)!important;text-shadow:none!important;background-color:transparent}
+html.sk.ph.ph #gxhset .btn{border:2px solid var(--line)!important;border-radius:10px;min-height:44px;background:var(--card)!important}
+html.sk.ph.ph #gxhset .btn[aria-pressed=true]{background:var(--go)!important}
+html.ph.ph.ph .gx-drawer :is(li,p,small,.small,.muted):not(.btn *):not(.chip):not(.mc *){color:inherit;opacity:1}
+html.ph.ph.ph .dlg .acts:has(>.btn.primary),html.sk.ph.ph .dlg .acts:has(>.btn.primary){background:none}
+/* the shop pop-up shares the same head */
+html.ph.ph.ph #pcx{background:var(--paper)}
+html.ph.ph.ph .pcx-h{background:var(--paper);border-bottom:2px solid rgba(31,23,48,.16);border-top:2px solid var(--line)}
+html.ph.ph.ph .pcx-h b{color:var(--ink);text-shadow:none;font-weight:700}
+html.ph.ph.ph .pcx-h .gx-x{border-width:2px;background:var(--card);color:var(--ink)}
+html.ph.ph.ph .pcard b,html.ph.ph.ph .mon>b{font-weight:700}
+
+/* ---- "You are X": the monster is the hero of the sheet ---- */
+html.ph.ph.ph #ob #obmid #choice{border:2px solid var(--line);border-radius:20px;background:#fff6e0;color:var(--ink);box-shadow:0 10px 30px rgba(31,23,48,.5);padding:14px 16px 16px;scrollbar-width:none}
+html.ph.ph.ph #ob #obmid #choice::-webkit-scrollbar{display:none}
+html.ph.ph.ph #ob #obmid #choice:has(.intro){overflow:visible;margin-top:30px}
+html.ph.ph.ph #choice .intro{padding:0;border:0;background:none}
+html.sk.ph.ph #choice .intro .you .gxt-menu.tutmini{grid-column:2;grid-row:2;justify-self:start;max-width:none;margin:0;padding:0;border:0;border-image:none;background:none;filter:none;font-size:16px;text-align:left;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;min-height:44px}
+html.ph.ph.ph #choice .intro .you{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:0 12px;min-height:84px;margin:0;padding:0;border:0;background:none;box-shadow:none}
+html.ph.ph.ph #choice .intro .you img.mface,html.ph.ph.ph #choice .intro .you>svg{width:116px;height:116px;margin:-34px 0 0 -6px;grid-row:1/3;align-self:end;filter:drop-shadow(0 6px 6px rgba(31,23,48,.35))}
+html.ph.ph.ph #choice .intro .you span{font-size:16px;font-weight:700;line-height:1.1;color:var(--ink2);align-self:center}
+html.ph.ph.ph #choice .intro .you span b{display:block;font-size:32px;font-weight:700;line-height:1.05;letter-spacing:0;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+html.ph.ph.ph #choice .bfintro .goal,html.ph.ph.ph #choice .intro .goal{margin:8px 0 14px}
+html.ph.ph.ph #choice .intro .goal .aim{font-size:18px;font-weight:700;margin:0 0 8px}
+html.ph.ph.ph #choice .intro .goal .how{gap:6px}
+html.ph.ph.ph #choice .intro .goal .how li{font-size:16px;font-weight:400;padding-left:18px}
+html.ph.ph.ph #choice .intro .goal .how li::before{box-shadow:none;background:#c62f22;left:2px;width:8px;height:8px}
+html.ph.ph.ph #choice .intro .acts{display:grid;gap:8px;padding:0}
+html.sk.ph.ph #choice .intro .acts .btn{width:100%;margin:0}
+html.sk.ph.ph #choice .intro .acts .btn.primary{min-height:58px;font-size:21px;justify-content:center;text-align:center}
+html.ph.ph.ph #choice .btn small{display:block;font-size:15px}
+html.ph.ph.ph #choice h2{color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+
+/* ---- turn screen ---- */
+html.ph.ph.ph #bline{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 10px rgba(31,23,48,.35);font-size:16px;font-weight:700;padding:6px 14px;width:max-content}
+html.ph.ph.ph #bcity{background:var(--paper);color:var(--ink);border-color:var(--line);font-weight:700}
+html.ph.ph.ph #bline.flash{background:var(--go);color:var(--ink)}
+html.ph.ph.ph #brecap{background:rgba(31,23,48,.92);color:#fff;font-weight:700}
+html.ph.ph.ph #bskip{background:var(--go);border:2px solid var(--line);font-weight:700}
+html.ph.ph.ph .die[data-lab]::after{font-weight:700}
+html.ph-p:not(.ph-l).ph.ph #ob #pacts:has([data-act="resolve"]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;justify-content:stretch}
+html.ph-p:not(.ph-l).ph.ph #ob #pacts:has([data-act="resolve"]):not(:has([data-act="reroll"]:not([disabled]))) [data-act="resolve"]{grid-column:1/-1}
+html.sk.ph-p.ph.ph #ob #pacts:has([data-act="resolve"])>[data-act="reroll"],html.sk.ph-p.ph.ph #ob #pacts:has([data-act="resolve"])>[data-act="resolve"]{width:100%;min-height:60px;margin:0;max-width:none}
+html.sk.ph.ph #ob #pacts [data-act="resolve"],html.sk.ph-p.ph.ph #ob #pacts [data-act="resolve"].pulse{background:#c62f22;border:3px solid var(--line);border-image:none;border-radius:16px;color:#fff!important;box-shadow:inset 0 -5px 0 rgba(31,23,48,.25),0 3px 8px rgba(31,23,48,.4);animation:none}
+html.sk.ph.ph #ob #pacts [data-act="resolve"] .bl{color:#fff;font-size:26px;font-weight:700;letter-spacing:.03em}
+html.sk.ph.ph #ob #pacts .btn .bl{font-weight:700}
+html.sk.ph.ph #ob #pacts .btn:not([data-act="resolve"]){color:var(--ink)}
+html.ph.ph.ph #pacts .btn{font-variant-emoji:text}
+html.sk.ph.ph #ob #pacts [data-act="reroll"] .bl{font-size:22px}
+html.ph.ph.ph #ob #pacts small.pips i{background:var(--ink)}
+html.sk.ph.ph #ob #pacts [data-act="end"] .bl{font-size:22px}
+html.sk.ph.ph #ob #pacts [data-act="end"] small,html.sk.ph.ph #ob #pacts [data-act="sweep"] small{font-size:15px!important;color:var(--ink)}
+html.ph.ph.ph #pppop{border-width:2px;box-shadow:0 8px 20px rgba(31,23,48,.4);background:var(--paper)}
+html.ph.ph.ph #pppop ul{list-style:none;margin:0;font-weight:700}
+
+/* ---- cards for sale: always solid and readable; what you cannot afford says so by its red price ---- */
+html.ph.ph.ph #ob .obc{border-width:2px;box-shadow:var(--lift);background:#fffdf6;padding:4px 4px 7px}
+html.ph.ph.ph #ob .obc.no{opacity:1;filter:none;background:#ece6da}
+html.ph.ph.ph #ob .obc.no .oart{filter:saturate(.45)}
+html.ph.ph.ph #ob .obc.no .cost{background:#a3281d}
+html.ph.ph.ph #ob .obc .cost{font-weight:700;border-width:2px;line-height:30px;background:#12693b}
+html.ph.ph.ph #ob .obc.ok{box-shadow:0 0 0 3px #12a150,var(--lift)}
+html.ph.ph.ph #ob .obc b{font-size:15px;font-weight:700;letter-spacing:-.1px}
+html.ph-p.ph.ph #ob .obc .fx{font-size:14px;font-weight:400;line-height:1.15;-webkit-line-clamp:3}
+html.ph.ph.ph #ob .obbig,html.ph.ph.ph #ob .obbig:is(.K,.D,.C){border-width:2px;background:var(--paper);box-shadow:0 10px 26px rgba(31,23,48,.5);padding:12px 14px}
+html.ph.ph.ph #ob .obbig .ex{border:0;background:none;box-shadow:none;padding:0;color:#a3281d;font-weight:700}
+html.ph.ph.ph #ob .obbig .obbtns .btn{border-image:none;filter:none;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+html.ph.ph.ph #ob .obbig .obbtns .obbuy{background:var(--go)}
+
+/* ---- lessons: same paper, same buttons ---- */
+html.ph.ph.ph .gxst-card{--gxst-bg:#fff6e0;--gxst-ink:#1f1730;--gxst-mute:#5b5070;--gxst-head:#1f1730;--gxst-star:#8a5a00;--gxst-acc:#c62f22;--gxst-ok:#23743d;--gxst-bad:#a3281d;box-shadow:0 10px 26px rgba(31,23,48,.45)}
+html.ph.ph.ph .gxst-card .gxst-hd{background:#fff6e0;color:#1f1730;border-bottom:1px solid rgba(31,23,48,.2)}
+html.ph.ph.ph .gxst-card .gxst-ib{color:#1f1730}
+html.ph.ph.ph .gxst-card.gxst-win .gxst-hd{background:#d9f0d6}html.ph.ph.ph .gxst-card.gxst-fail .gxst-hd{background:#fbdcd6}
+html.ph.ph.ph .gxst-btn.pri{background:var(--go);color:#1f1730}
+
+/* ---- result ---- */
+html.ph.ph.ph #ccres{background:linear-gradient(rgba(31,23,48,0) 0,rgba(31,23,48,.35) 60%);place-items:end center;padding:16px 12px}
+html.ph.ph.ph #ccres .ccres-card{border-width:2px;background:var(--paper);box-shadow:0 14px 34px rgba(31,23,48,.55);padding:16px}
+html.ph.ph.ph #ccres .acts .btn{margin:0;width:100%}
+html.ph.ph.ph #ccres .mine b{color:#7a4a00}
+
+/* ---- story map: the city by day ---- */
+html.ph.ph.ph .gxc{background:#fff6e0}
+html.sk.ph.ph .gxc-head{border-bottom:2px solid var(--line)}
+html.ph.ph.ph .gxc-htitle b{background:#fff6e0;color:#1f1730;text-shadow:none;border-radius:8px}
+html.sk.ph.ph .gxc-ib{border:2px solid var(--line);border-image:none;border-radius:12px;background:#fff6e0;color:#1f1730;text-shadow:none;filter:none;padding:4px 14px}
+html.ph.ph.ph .gxc-map{border-radius:0;box-shadow:none;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.8) 58px 68px),repeating-linear-gradient(0deg,transparent 0 72px,rgba(255,255,255,.8) 72px 82px),linear-gradient(#f6dfae,#cfe6c4 40%,#bfe3f5 75%,#f3d2b8)}
+html.ph.ph.ph .gxc-road-edge{stroke:#fffdf6;stroke-width:30px}html.ph.ph.ph .gxc-road-fill{stroke:#4a4458}
+html.ph.ph.ph .gxc-act{background:#fff6e0;border:0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);left:0;right:0}
+html.ph.ph.ph .gxc-act b,html.ph.ph.ph .gxc-act small{background:none;color:#1f1730;text-shadow:none}
+html.ph.ph.ph .gxc-act b{font-size:18px;font-weight:700}
+html.ph.ph.ph .gxc-lab{background:#fffdf6;color:#1f1730;border:1px solid rgba(31,23,48,.35)}
+html.ph.ph.ph .gxc-node.locked .gxc-lab{opacity:1;background:#efe8da;color:#4a4060}
+html.sk.ph.ph .gxc-node.next .gxc-disc{box-shadow:none}
+html.ph.ph.ph .gxc:not(.gxc-map-on){background:#2b2350 var(--cc-title,none) center/cover}
+html.sk.ph.ph .gxc-btn,html.sk.ph.ph .gxc-btn:is(.soft,.ghost,.go){border-width:8px 10px;border-image-width:8px 10px;padding:2px 10px;min-height:52px;font-size:18px}
+html.sk.ph.ph .gxc-node.locked .gxc-disc{color:#e9e3f5;text-shadow:none}
+html.ph.ph.ph .gxc-sheet .cc-rw{background:#ffedbf;color:#1f1730}
+html.sk.ph.ph .gxc-sheet :is(.gxc-sh-t,.gxc-slist){background:none;padding-left:0;padding-right:0}
+html.sk.ph.ph .gxc-sc-text{color:#1f1730;text-shadow:none;padding:12px 4px;margin:4px 0 10px}
+html.sk.ph.ph .gxc-sc-text::before{display:none}
+html.sk.ph.ph :is(.gxc-scene,.gxc-boss,.gxc-res) :is(.gxc-sc-title,.gxc-sc-name){color:#1f1730;text-shadow:none}
+
+/* bug button (dev builds) sits bottom left: the score strip starts right of it */
+html.ph-p.ph:has([data-gxdev]) .gx-dock #bfrace:not([hidden]){padding-left:52px}
+html.ph.ph.ph:has(.gx-drawer.on) #bfx{display:none}   /* flying dice never cross an open menu */
+/* the crown hangs on the chip, not on the name, so it never makes the name look too long */
+html.ph-p.ph.ph header.gx-bar #pchips .pchip b{position:static}
+@media (max-width:389px){
+  html.ph-p.ph.ph header.gx-bar{padding:3px 4px;gap:3px}
+  html.ph-p.ph.ph header.gx-bar #pchips{gap:3px}
+  html.ph-p.ph.ph header.gx-bar #pchips .pchip{padding:0 2px}
+  html.ph-p.ph.ph header.gx-bar #pchips .pchip b{font-size:13px;letter-spacing:-.6px}
+  html.sk.ph-p.ph.ph header.gx-bar .gx-ibtn.btn,html.sk.ph-p.ph.ph header.gx-bar #bulbbtn{width:36px;min-width:36px!important}
+}
+/* short phones: a tighter tray leaves the plaza in view */
+@media (max-height:640px){
+  html.ph-p.ph.ph #ob{--dw:52px;gap:6px}
+  html.ph-p.ph.ph #ob #dice{gap:14px 24px;padding:8px 0 12px}
+}
