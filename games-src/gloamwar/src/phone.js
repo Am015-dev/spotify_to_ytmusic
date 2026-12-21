@@ -100,6 +100,7 @@ PH.face = function (cid, sub) {
   var c = CARD[cid], img = window.CARDART && CARDART[cid] && CARDIMG[CARDART[cid]];
   return '<button type="button" class="phcard' + (c.deck[0] === 'G' ? ' g' : '') + '" data-c="' + cid + '"><i' + (img ? ' style="background-image:url(' + img + ')"' : '') + '></i><b>' + T2.esc(c.n) + '</b><em>' + sub + '</em></button>';
 };
+PH.left = function () { var me = T2.me(); return G.dice[me].filter(function (f, i) { return !G.used[me][i] && T2.faceInPlay(f); }).length; };   // early chapters set some faces aside
 PH.playable = function (cid) { return validMoves(G).filter(function (x) { return x.t === 'die' && x.a === 'card' && x.c === cid; })[0]; };
 PH.paint = function () {
   var el = document.getElementById('twActs'), tabs = document.getElementById('phTabs'), sh = document.getElementById('phSheet'), me = T2.me(), h = '', th = '', md = PH.mode(), list = [], old = el.querySelector('.phgrid, .phhand'), sc = old ? [old.scrollLeft, old.scrollTop] : null;
@@ -116,7 +117,7 @@ PH.paint = function () {
   PH.list = list; if (PH.pick) { var again = list.filter(function (o) { return o.id === PH.pick.id; })[0]; PH.pick = again ? { id: again.id, o: again } : null; }
   if (mine && !PH.pick && T2.sel < 0 && !T2.lamp) {
     var tb = function (k, t, n) { return '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (md === k) + '">' + t + (n == null ? '' : ' <i>' + n + '</i>') + '</button>'; };
-    th = tb('acts', 'Actions') + tb('dice', 'Dice', TW.left(me)) + (T2.has('cards') ? tb('cards', 'Cards', hand.length) : '');
+    th = tb('acts', 'Actions') + tb('dice', 'Dice', PH.left()) + (T2.has('cards') ? tb('cards', 'Cards', hand.length) : '');
   }
   if (PH.pick) {
     var o = PH.pick.o, art = o.card && window.CARDART && CARDIMG[CARDART[o.card]];
@@ -141,6 +142,7 @@ PH.paint = function () {
   var bk = el.querySelector('.phback'), go = el.querySelector('.phdo'); if (bk) bk.onclick = function () { PH.pick = null; T2.sfx('knock'); render(); }; if (go) go.onclick = function () { var x = PH.pick && PH.pick.o; PH.pick = null; if (x) x.go(); };
   document.querySelectorAll('#t2tray .t2d[data-i]').forEach(function (d) { d.setAttribute('data-w', DICE.word(G.dice[me][+d.getAttribute('data-i')])); });
   document.body.style.setProperty('--shh', Math.round(PH.wide() ? 0 : sh.offsetHeight) + 'px'); document.body.style.setProperty('--shw', Math.round(PH.wide() ? sh.offsetWidth : 0) + 'px');
+  var cup = document.getElementById('t2cup'); if (cup && T2.huntNow()) { var hn = T2.huntN(); cup.textContent = hn ? 'Hunt with ' + hn + (hn === 1 ? ' die' : ' dice') : 'Send no dice'; }
   var dish = document.getElementById('t2dish'); if (dish && T2.sel >= 0) { dish.textContent = 'Set this die aside'; dish.classList.add('phsec'); }
   var mk = PH.pick ? PH.pick.o : T2.split && T2.split.length ? { rids: [T2.split[0].to], from: [T2.split[0].from] } : null;
   document.body.classList.toggle('phpick', !!mk); PH.mark(mk);
@@ -237,7 +239,7 @@ PH.steps = [
     if (PH.pick) return G.phase === 'act' && !G.pend ? 'Do this? It uses one of your dice' : PH.pick.o.place ? 'Is this the place you want?' : 'Sure? Gold confirms, Back returns';
     if (G.pend && G.pend.h === 'damage') return 'Found! Who takes the ' + ((G.pend.d && G.pend.d.dmg) || 0) + ' corruption?';
     if (G.phase === 'company' && !G.pend) return Object.keys(T2.tg.r).length ? 'New turn: start, or rest the relic' : 'New turn: tap the gold button';
-    if (TW.mine() && T2.sel < 0 && !T2.lamp) { var n = TW.left(T2.me()), md = PH.mode(); return md === 'dice' ? 'Tap a die: its places glow' : md === 'cards' ? 'Your cards: tap one to read it' : 'Your turn: choose an action, ' + n + (n === 1 ? ' die left' : ' dice left'); }
+    if (TW.mine() && T2.sel < 0 && !T2.lamp) { var n = PH.left(), md = PH.mode(); return md === 'dice' ? 'Tap a die: its places glow' : md === 'cards' ? 'Your cards: tap one to read it' : 'Your turn: choose an action, ' + n + (n === 1 ? ' die left' : ' dice left'); }
     if (T2.split) return 'How many troops march?';
     return old.call(T2);
   });

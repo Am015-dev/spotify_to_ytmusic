@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
 const out = process.argv[2], seed = +process.argv[3], turns = +process.argv[4], W = +(process.argv[5] || 402), H = +(process.argv[6] || 724); fs.mkdirSync(out, { recursive: true });
 let R = seed * 7919; const rnd = n => { R = (R * 1103515245 + 12345) & 0x7fffffff; return R % n; };
 (async () => {
-  const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }); const p = await c.newPage();
+  const b = await chromium.launch({ executablePath: process.env.GX_CHROMIUM || '/opt/pw-browsers/chromium' }); const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }); const p = await c.newPage();
   const errs = [], bad = {}; p.on('pageerror', e => errs.push(e.message)); const note = (k, v) => { bad[k] = bad[k] || []; if (bad[k].length < 4) bad[k].push(v); };
   await p.addInitScript(s => { let r = s; Math.random = () => { r = (r * 16807) % 2147483647; return r / 2147483647; }; if (s % 2) localStorage.setItem('gw-guide1', '1'); }, seed);
   await p.goto('file://' + (process.env.PAGE || require('path').join(__dirname, '..', '..', '.staging', 'gloamwar', 'index.html'))); await p.waitForTimeout(700);

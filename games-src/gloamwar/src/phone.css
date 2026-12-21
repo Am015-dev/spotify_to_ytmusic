@@ -69,6 +69,7 @@ html body.gwp #twPtr { border: 0; box-shadow: none; } html body.gwp #twPtr::afte
 html body.gwp #twPtr:is([data-for=start], [data-for=roll], [data-for=rival], [data-for=goal]) { display: none; } html body.gwp:has(#twPtr[hidden]) #twCoach { display: none; }
 /* the chosen place on the map: everything else steps back */
 body.phpick #t2L .t2g { opacity: .12; animation: none !important; } body.phpick #map :is(.mlbl, .mlbp) { display: none; }
+html body.gwp #t2L .t2obj .base { fill-opacity: 0; stroke-opacity: 0; }   /* a goal flag's foot hid the town under it */
 /* the mark */
 #gwP rect { fill: rgba(20, 10, 4, .9); } #gwP text { fill: #fff3d2; text-anchor: middle; font-family: 'Alegreya Sans', sans-serif; font-weight: 700; }
 #gwP .spot { fill: rgba(255, 215, 106, .22); stroke: #ffd76a; stroke-linejoin: round; } #gwP .spot.atk { fill: rgba(224, 60, 45, .25); stroke: #ff6a52; }
