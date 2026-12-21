@@ -16,15 +16,15 @@ function urlGfx(){try{const m=/[?&]gfx=(high|medium|low)/.exec(location.search||
 function init3D(){
   if(!window.THREE||/jsdom/i.test(navigator.userAgent))return false;
   const cv=document.getElementById('c3');if(!cv)return false;
-  let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'});if(!r.getContext())return false}catch(e){return false}
+  let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:/[?&]dev=1/.test(location.search)});if(!r.getContext())return false}catch(e){return false}
   V3.r=r;try{const gl=r.getContext();const ext=gl.getExtension('WEBGL_debug_renderer_info');const name=String(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));V3.gpu=name;V3.soft=/swiftshader|llvmpipe|software|softpipe/i.test(name)}catch(e){}
-  r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.92;
+  r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=window.PHONE&&PHONE.on?1.4:.92;  // phones: a brighter city, small screens are read in daylight
   r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;V3.maxAniso=Math.min(8,r.capabilities.getMaxAnisotropy()||1);
   const sc=V3.scene=new THREE.Scene();sc.background=new THREE.Color(0x14223a);
   sc.fog=new THREE.Fog(0x1f2e48,38,90);
   const cam=V3.cam=new THREE.PerspectiveCamera(38,16/10,.1,400);cam.position.set(0,17,27.5);V3.look=new THREE.Vector3(0,2,2.4);cam.lookAt(V3.look);
   // lights: warm key with soft shadows, cool hemisphere fill, magenta and cyan rims from behind (neon spill)
-  V3.hemi=new THREE.HemisphereLight(0xa8c2ec,0x182026,.8);sc.add(V3.hemi);
+  V3.hemi=new THREE.HemisphereLight(0xa8c2ec,window.PHONE&&PHONE.on?0x4a4a58:0x182026,window.PHONE&&PHONE.on?2:.8);sc.add(V3.hemi);
   const sun=V3.sun=new THREE.DirectionalLight(0xffb888,2.5);sun.position.set(-12,22,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
   Object.assign(sun.shadow.camera,{left:-19,right:19,top:17,bottom:-15,near:4,far:62});sun.shadow.bias=-.00035;sun.shadow.normalBias=.025;sun.shadow.radius=3;sc.add(sun);sc.add(sun.target);
   const rim=new THREE.DirectionalLight(0xffa860,1.5);rim.position.set(10,8,-14);sc.add(rim);

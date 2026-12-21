@@ -265,3 +265,49 @@ html.ph #ps .warn-l,html.ph #ps .ps-goal .warn-l{color:#ff9a8a}
 html.ph .gx-bar{padding-top:calc(9px + var(--sat,env(safe-area-inset-top,0px)))}
 @media (min-width:1024px){html.ph .gx-dock-body{flex:0 1 auto}}
 @media (min-width:1024px){html.ph #ps{justify-content:center}html.ph .gx-bar .chip{min-height:0;padding:3px 12px}html.ph .gx-bar .chip .c2{flex-direction:row;align-items:baseline;gap:8px}}
+/* your tiles while others move (ui7 phIdleHand): same size as the live ones, dimmed */
+html.ph .ps-hand{display:flex;gap:6px;justify-content:center;order:9;flex:1 1 100%;opacity:.6}
+html.ph .ps-hand .pt{cursor:default}
+@media (orientation:portrait) and (max-height:740px){html.ph-p .ps-hand{display:none}}   /* short phones have no gap to fill: the strip would run into the dock */
+@media (orientation:landscape) and (max-width:1023px){html.ph-l .ps-hand{display:none}}
+html.ph .ps-hand img{width:100%;height:100%;display:block}
+/* PC panel: tiles and controls grow with the panel, recent events under them; cards sit mid-panel next to the board */
+@media (min-width:1024px){
+  html.ph-l{--pt:clamp(84px,min(22vh,calc((100vw - var(--bs) - 88px)/3)),280px);--fz:clamp(17px,min(1.15vw,2vh),24px)}
+  html.ph-l #ps{justify-content:flex-start;padding-top:13vh;max-width:none;width:min(100%,calc(var(--pt)*3 + 80px));margin:0 auto;box-sizing:border-box;gap:clamp(6px,1.4vh,16px)}
+  html.ph-l .ps-main{gap:clamp(10px,1.8vh,20px)}
+  html.ph-l .ps-tiles,html.ph-l .ps-hand{flex-direction:row;gap:14px;justify-content:center;order:0;flex:0 0 auto;align-self:center}
+  html.ph-l .pt{width:var(--pt);height:var(--pt)}
+  html.ph-l .ps-ctl{justify-content:center}
+  html.ph-l .ps-ctl .pb{min-height:clamp(46px,6vh,66px);padding:0 clamp(10px,1.2vw,22px);font-size:var(--fz)!important}
+  html.ph-l .ps-ctl .pb .lbl{font-size:var(--fz)!important}
+  html.ph-l .ps-ctl .pb.pri{min-width:clamp(140px,13vw,260px)}
+  html.ph-l .ps-turn,html.ph-l .ps-stat,html.ph-l #ps .ps-line,html.ph-l .ps-goal,html.ph-l .ps-intro,html.ph-l .ps-feed li,html.ph-l .ps-riv{font-size:var(--fz)!important}
+  html.ph-l .ps-stat{flex:0 0 auto;text-align:center;background:#0c3a44;border:1px solid #d9a21b;border-radius:10px;padding:6px 9px}
+  html.ph-l .ps-line{text-align:center}
+  html.ph-l .ps-goal{width:100%;margin:0}
+  html.ph-l .ps-intro{margin:0;padding:14px 22px}
+  html.ph-l .ps-feed,html.ph-l .ps-riv{display:block!important;margin:0}
+  html.ph-l .ps-feed .tiny,html.ph-l .ps-feed li:nth-last-child(n+4),html.ph-l .ps-riv li:nth-last-child(n+4){display:none}
+  html.ph-l .pcard:not([hidden]){display:flex;flex-direction:column}
+  html.ph-l .pc-in{width:min(100%,calc(var(--pt)*3 + 44px));max-width:none;margin:auto;flex:none;font-size:var(--fz)}
+  html.ph-l #pc .prompt,html.ph-l #pc .prompt p,html.ph-l #pc .btn,html.ph-l #pc .prompt[data-over] .crews{font-size:var(--fz)}
+  html.ph-l #pc .prompt h4{font-size:calc(var(--fz)*1.4)}
+  html.ph-l #pc .prompt{padding:clamp(10px,2vh,22px) clamp(12px,1.4vw,26px)}
+  html.ph-l #pc .prompt .tiny{font-size:max(16px,calc(var(--fz)*.85))}
+  html.ph-l .tw-endart{display:block}
+  html.ph-l #pc .prompt[data-over]{padding-bottom:16px}
+  html.ph-l #pc .prompt[data-over] h4{font-size:calc(var(--fz)*1.7)}
+  html.ph-l #pc .prompt[data-over] p,html.ph-l #pc .prompt[data-over] .warn-l{font-size:var(--fz)}
+  html.ph-l #pc .prompt[data-over] .crews{margin:10px 0;gap:6px 16px;line-height:1.3}
+  html.ph-l #pc .prompt[data-over] .row{position:static;margin:10px 0 0;padding:0;background:none;box-shadow:none;gap:10px}
+  html.ph-l #pc [data-a=sunkok]{margin-top:12px}
+  html.ph-l.twl #ps{padding-top:calc(var(--lh,0px) + 4vh)}
+  html.ph-l.twl #pc{padding-top:var(--lh,0px)}
+  html.ph-l.twl #ppop{top:calc(var(--lh,0px) + 12px)}
+  .gxst-inslot .gxst-hd{cursor:default}
+  .gxst-inslot .gxst-ib{width:44px;height:44px}
+  .gxst-inslot .gxst-goal,.gxst-inslot .gxst-say{font-size:18px;margin:10px 14px 4px}
+  .gxst-inslot .gxst-hint,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-rule{font-size:16px;margin:4px 14px}
+  .gxst-inslot .gxst-btn{min-height:44px;padding:0 16px}
+}

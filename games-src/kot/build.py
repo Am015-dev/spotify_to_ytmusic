@@ -1,7 +1,7 @@
 import re
 h=open('head.html').read()
 extra=open('extra.css').read()+'\n'+open('../shell/shell.css').read()+'\n'+open('layout.css').read()+'\n'+open('polish.css').read()
-extra+='\n'+open('phone.css').read()+'\n'+open('board.css').read()+'\n'+open('onboard.css').read()+'\n'+open('../shell/gx-skin.css').read()+'\n'+open('skin.css').read()+'\n'+open('../shell/gx-campaign.css').read()+'\n'+open('campaign.css').read()+'\n'+open('../shell/gx-help.css').read()+'\n'+open('../shell/gx-tutor.css').read()+'\n'+open('../shell/gx-scenario-tutor.css').read()+'\n'+open('playable.css').read()+'\n'+open('pc.css').read()
+extra+='\n'+open('phone.css').read()+'\n'+open('board.css').read()+'\n'+open('onboard.css').read()+'\n'+open('../shell/gx-skin.css').read()+'\n'+open('skin.css').read()+'\n'+open('../shell/gx-campaign.css').read()+'\n'+open('campaign.css').read()+'\n'+open('../shell/gx-help.css').read()+'\n'+open('../shell/gx-tutor.css').read()+'\n'+open('../shell/gx-scenario-tutor.css').read()+'\n'+open('playable.css').read()+'\n'+open('pc.css').read()+'\n'+open('phone-look.css').read()
 h=h.replace('</style>',extra+'\n</style>')
 h=h.replace('</head>','<script>\n'+open('phboot.js').read()+'\n</script>\n</head>',1)
 b=open('body2.html').read()

@@ -119,7 +119,6 @@ html body .bf-chip .bf-pj{font-size:14px}
 .sg-rv{width:44px;height:44px;padding:0!important;border-radius:50%!important;overflow:hidden;border:2px solid #c99a3e!important;background:#f3e3c4!important;min-width:0!important;border-image:none!important}
 .sg-rv img{width:100%;height:100%;object-fit:cover;display:block}
 .sg-rv.on{box-shadow:0 0 0 3px #1f4fa0;border-color:#1f4fa0!important}
-.sg-rvname{text-align:right;font:700 15px var(--ff);color:#5a3a1c;margin:-4px 2px 6px}
 #bf .bf-chip i.pic{width:28px;height:28px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 0 0 2px var(--pc);flex:none}
 @media (min-width:1024px){#bf .bf-chip i.pic{width:36px;height:36px}}
 #bf .bf-bowl{width:calc(var(--cs)*1.1);height:calc(var(--cs)*1.1);object-fit:contain;margin-left:2px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
@@ -127,7 +126,6 @@ html body .bf-chip .bf-pj{font-size:14px}
 span.tag{font-size:14px!important}
 @media (min-width:1024px){
   #bf .bf-fll,#bf .bf-chip .bf-pj,html body #bf .bf-chip .bf-pj{font-size:16px}
-  .sg-rvname{font-size:17px}
   .gxc-act small{font-size:16px!important}
   span.tag{font-size:16px!important}
 }
@@ -156,7 +154,7 @@ span.tag{font-size:14px!important}
 @media (min-width:1024px){#bf .bf-sack{top:calc(var(--sat,0px) + 66px)}}
 .cg-b .cg-pic{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;align-self:flex-start;margin-top:2px;box-shadow:0 0 0 2px #b98a3e}
 /* W466 polish: PC table painting fills the whole screen (no flat navy half) */
-html.bf-land #bf{background:linear-gradient(rgba(10,18,44,.28),rgba(10,18,44,.28)),var(--sg-table,#13234d) center/cover no-repeat}
+html.bf-land #bf{background:linear-gradient(rgba(10,18,44,.55),rgba(10,18,44,.55)),var(--sg-table,#13234d) center/cover no-repeat}
 html.bf-land #bf .bf-table::before{background:none;box-shadow:none}
 html.bf-land #bf .bf-line .bf-say{background:rgba(10,20,50,.72);padding:4px 14px;border-radius:14px}
 /* phone wall: bigger cells, clear guide motifs (placed tiles stay framed and shadowed) */
@@ -239,8 +237,6 @@ html body .gxt-bub .gxh-tx{font-size:13px;line-height:1.15}
 /* tutorial: look-only steps say how to go on (not part of the step's one sentence); a wrong tap swaps the whole line for a step-specific hint */
 html body .gxt-bub:is([data-step=goal],[data-step=slide],[data-step=keep],[data-step=floor],[data-step=tiling],[data-step=chain],[data-step=alone],[data-step=floorpen],[data-step=gameend],[data-step=bonus],[data-step=win]) .gxh-tx::after{content:' Tap the glow to go on.';font-weight:700;color:#8a4b00}
 html body .gxt-bub.gxt-shake .gxh-tx::after{content:none}
-/* the bubble has its own band between the kilns and the racks on phones, so it never sits on a tile */
-html.sg-tut.bf:not(.bf-land) #bf .bf-line{height:58px}
 html body .gxt-bub.gxt-nobtn .gxh-tx{padding-right:0}
 
 /* F5: phones keep the rival as one compact row (name, stars, start token); tap it to open the mini board */
@@ -276,6 +272,46 @@ html.bf-short.bf-land .bf-res .bf-btns{margin-top:8px;flex-direction:column}
 /* R5: PC text floor is 16px (UI-BAR): middle label, rival hint lines, floor penalties, banner sub-line */
 @media (min-width:1024px){html.bf-wide #bf .bf-pl,html.bf-land .bf-sunlbl{font-size:16px}html.bf-wide #bf .rv-say,html.bf-wide #bf .rv-say b{font-size:16px}html.bf-wide #bf .bf-floor .bf-c span{font-size:max(16px,calc(var(--cs)*.42))}html.bf .bf-ban small{font-size:20px!important}}
 /* short phones (375x553): start card fits without scrolling */
-@media (max-height:620px){.mbox.start{gap:3px;padding:8px 14px}.mbox.start h2{font-size:1.5rem;margin:0}.mbox.start .lede{display:none}.mbox.start .qrow{min-height:0}.sg-rvname{display:none}.mbox.start .more summary{padding:2px 0}}
+@media (max-height:620px){.mbox.start{gap:3px;padding:8px 14px}.mbox.start h2{font-size:1.5rem;margin:0}.mbox.start .lede{display:none}.mbox.start .qrow{min-height:0}.mbox.start .more summary{padding:2px 0}}
 /* wide screens: the kilns sit on a real table plate that fills its column (gate-wide fill) */
-@media (min-width:1400px){html.bf-wide #bf .bf-table{background-color:#16284f;background-image:radial-gradient(ellipse at 50% 45%,rgba(30,52,104,.94),rgba(16,30,66,.96));border-radius:28px;box-shadow:inset 0 0 0 3px rgba(224,176,92,.55),0 10px 30px rgba(0,0,0,.4)}}
+@media (min-width:1024px){html.bf-wide #bf .bf-table{background:linear-gradient(rgba(255,246,226,.3),rgba(255,246,226,.3)),var(--sg-table,none) center/cover no-repeat #d9c39a;/* the solid colour matters: the shell's big-screen zoom counts it as content, so the scale never jumps when a pop-up opens */border-radius:28px;box-shadow:inset 0 0 0 3px rgba(224,176,92,.55),0 10px 30px rgba(0,0,0,.4)}}
+/* critic 2 (21 Dec 2026) */
+/* the lesson card has its own Hint, minimise and close: no floating Lessons pill over the floor row, no second bulb */
+html.sg-tut .gxst-q.gxst-qfix,html.sg-tut #bf .bf-bw{display:none}
+/* lesson card in its slot (lsnSlot): big text beside the kilns on wide screens, a bottom sheet for kiln results on phones */
+.gxst-card.gxst-inslot{overflow:visible}
+.gxst-inslot .gxst-hd{cursor:default}.gxst-inslot .gxst-ib{width:44px;height:44px}.gxst-inslot .gxst-btn{min-height:44px}
+.gxst-inslot .gxst-rule,.gxst-inslot .gxst-msg,.gxst-inslot .gxst-hint{font-size:15px}
+.gxst-card.gxst-inslot.gxst-win{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"hd hd" "say say" "rule rule" "st ft";align-items:center}
+.gxst-inslot.gxst-win .gxst-hd{grid-area:hd}.gxst-inslot.gxst-win .gxst-say{grid-area:say}.gxst-inslot.gxst-win .gxst-rule{grid-area:rule}.gxst-inslot.gxst-win .gxst-stars{grid-area:st}.gxst-inslot.gxst-win .gxst-ft{grid-area:ft;justify-content:flex-end}.gxst-inslot.gxst-win .gxst-sp{display:none}
+.gxst-inslot.gxst-win .gxst-hd .gxst-sp{display:block}
+html.bf-wide .gxst-inslot{--lf:clamp(17px,1.1vw,23px)}   /* the card is outside the shell's big-screen zoom, so it scales by window width */
+html.bf-wide .gxst-inslot .gxst-hd b{font-size:calc(var(--lf)*1.1)}
+html.bf-wide .gxst-inslot :is(.gxst-goal,.gxst-say){font-size:calc(var(--lf)*1.05);margin:10px 16px 6px}
+html.bf-wide .gxst-inslot :is(.gxst-rule,.gxst-msg,.gxst-hint){font-size:var(--lf);margin:2px 16px 6px}
+html.bf-wide .gxst-inslot .gxst-btn{font-size:var(--lf);padding:0 16px}
+html.bf-wide .gxst-inslot.gxst-play .gxst-ft{padding:8px 12px 8px 0;gap:8px}
+html.sg-tut.bf-wide .bf-side{justify-content:flex-end;padding-bottom:14px}   /* room above the board for the card */
+@media (min-width:1024px){.gxst-inslot.gxst-picker{--lf:clamp(17px,1.1vw,23px);font-size:var(--lf)}.gxst-inslot.gxst-picker :is(.gxst-hd b,.gxst-say){font-size:var(--lf)}.gxst-inslot.gxst-picker .gxst-list{max-height:none}.gxst-inslot.gxst-picker .gxst-pick{font-size:var(--lf);min-height:min(56px,7vh)}.gxst-inslot.gxst-picker .gxst-n{font-size:16px}}
+/* the arrow: the first tap of every lesson is on the kiln table to the left */
+html.bf-wide .gxst-inslot.gxst-play::before{content:'';position:absolute;right:100%;top:50%;margin-top:-14px;border:14px solid transparent;border-left-width:0;border-right-color:var(--gxst-head)}
+/* the picker shows all nine lessons */
+@media (max-width:600px) and (min-height:640px){.gxst-list{max-height:min(70vh,480px)}.gxst-pick{margin:1px 0}}
+/* a message banner is small and sits by the rival, not over the kilns: on phones over the rival row, on wide screens above the rival's board */
+.bf-ban.msg{top:-50px}
+#bf .bf-ban.msg b{font-size:19px;padding:4px 14px;max-width:calc(100% - 16px);box-sizing:border-box}.bf-ban.msg small{margin-top:2px;font-size:14px!important}
+html:not(.bf-wide) #bf:not(.hasrv) .bf-ban.msg{top:4px}
+html.bf-wide .bf-ban.msg{left:auto;right:calc(100% + 10px);top:9%;width:calc(var(--rc)*10 + 62px)}
+html.bf-wide #bf .bf-ban.msg b{font-size:22px}
+/* rival wall: the same faded glyphs as yours, so colour slots are told apart by symbol too */
+#bf .rv-c .pr{position:absolute;inset:0;opacity:.55}#bf .rv-c .pr svg{width:100%;height:100%;display:block}#bf .rv-mini .pr{display:none}
+/* the bulb reads over the painted table */
+#bf .bf-bulb{background:#14234d;border-radius:50%;box-shadow:0 0 0 2px #e8c36a,0 2px 6px rgba(0,0,0,.45)}
+html:not(.bf-land) #bf .bf-line .bf-bw{top:-22px}
+/* title: one rival row; the ten portraits live under More options */
+.mbox.start .sg-rvone{display:flex;align-items:center;gap:10px;min-height:48px;padding:2px 14px 2px 4px;border:2px solid #c99a3e;border-radius:26px;background:#fff8e6;color:#3a1a0a;font:700 1rem var(--ff);cursor:pointer}
+.sg-rvone img{width:40px;height:40px;border-radius:50%;object-fit:cover}.sg-rvone span{color:#1f4fa0;text-decoration:underline;font-weight:700}
+/* wide end card */
+@media (min-width:1024px){html.bf-wide #bf .bf-res{max-width:min(560px,100%);padding:20px 24px;font-size:18px}html.bf-wide #bf .bf-res :is(.bf-rs,.bf-rs-h b,.bf-rs-why,.bf-rs-tip,.bf-go){font-size:18px}html.bf-wide #bf .bf-res .bf-rs-t .t{font-size:22px}html.bf-wide #bf .bf-res :is(.bf-rs-h,.bf-rs-r){grid-template-columns:1fr repeat(var(--n),92px)}}
+/* very wide screens: text grows with the board */
+@media (min-width:1600px){html.bf.bf-land .bf-say{font-size:27px}html.bf .bf-chip,html.bf .bf-chip .bf-sc{font-size:23px}html.bf-wide #bf .rv-hd{font-size:22px}html.bf-wide #bf .rv-say,html.bf-wide #bf .rv-say b,html.bf-wide #bf .bf-pl,html.bf-land .bf-sunlbl{font-size:19px}html.bf-wide #bf .bf-rn,html.bf-wide #bf .bf-fll{font-size:21px}}

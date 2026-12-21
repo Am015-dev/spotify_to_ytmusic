@@ -1,13 +1,12 @@
 /* Redline Rally UI: title, canvas track (follow camera, animated cars), hand/gear panel, hot-seat, result. */
 var G = null;
-var UI = { sel: [], gear: 1, boost: false, busy: false, seat: 0, cam: { x: 0, y: 0, s: 0.4 }, vis: [], pops: [], focus: 0, fast: /[?&]fast=1/.test(location.search), flash: null, tipShown: false, set: { track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'easy', upg: false, wx: 'dry', sup: true } };
+var UI = { sel: [], gear: 1, boost: false, busy: false, seat: 0, cam: { x: 0, y: 0, s: 0.4 }, vis: [], pops: [], focus: 0, fast: /[?&]fast=1/.test(location.search), flash: null, tipShown: false, set: { track: 'sunline', laps: 2, opp: 4, hum: 1, diff: 'easy', upg: false, wx: 'dry', sup: true, speed: 'relaxed' } };
 UI.hints = lsGet0('rr_hints') !== '0';   /* hints (Suggest, preview, leaderboard) are on until you turn them off: a new player sees Suggest */
 function lsGet0(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function hintsOn() { return !!UI.hints || UI.mode === 'tutorial'; }
 window.ANIM = true; window.AIDELAY = 1;
 var $ = function (s) { return document.querySelector(s); };
 function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-function wait(ms) { return new Promise(function (r) { setTimeout(r, (UI.fast || window.ANIM === false) ? Math.min(ms, 8) : ms * (window.AIDELAY || 1) * (UI.rival ? UI.rival : (UI.pace || 1)) * (UI.skipStep ? 0.12 : 1)); }); }
 function setSeed(n) { if (G) G.rs = n >>> 0; }
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
@@ -29,6 +28,7 @@ function drawSetup() {
   chooser('#s-wx', WX_IDS.concat(['random']).map(function (w) { return { v: w, h: w === 'random' ? 'Random' : esc(WEATHER[w].name) }; }), 'wx');
   chooser('#s-sup', [{ v: true, h: 'On' }, { v: false, h: 'Off' }], 'sup');
   chooser('#s-diff', ['easy', 'normal', 'hard'].map(function (d) { return { v: d, h: d[0].toUpperCase() + d.slice(1) }; }), 'diff');
+  chooser('#s-spd', Object.keys(SPEEDS).map(function (k) { return { v: k, h: SPEEDS[k].n }; }), 'speed');
   var qt = $('#quickT'); if (qt && !qt._set) { qt._set = 1; var op = false;   /* collapsed by default on every screen (R9) */ $('#quickBody').hidden = !op; qt.setAttribute('aria-expanded', op ? 'true' : 'false'); qt.onclick = function () { var h = !$('#quickBody').hidden; $('#quickBody').hidden = h; qt.setAttribute('aria-expanded', h ? 'false' : 'true'); }; } $('#tutSlot').innerHTML = tutBtn('ghostb'); $('#storyLine').innerHTML = typeof campLine === 'function' ? campLine() : ''; $('#title').setAttribute('data-art', 'bg-title'); artApply($('#title')); titleBg();
 }
 function showTitle() { try { GX.close(); } catch (e) { } $('#title').hidden = false; $('#game').hidden = true; closeModal(); drawSetup(); }
@@ -117,16 +117,13 @@ function nextCorner(pos) {
 function drawPlan() {
   var c = you(), p = $('#panel'), need = needCards(c, UI.gear), go = gearOpts(c);
   if (UI.sel.length > need) UI.sel = UI.sel.slice(0, need);
-  var h = '<div id="gears" data-art="ui-gear-dial"><span class="gl"><i class="ic hud f-gear" data-art="icon-gear"></i>Gear</span>';
-  for (var g = 1; g <= GEARS; g++) { var o = go.filter(function (x) { return x.g === g; })[0]; h += '<button class="gb' + (UI.gear === g ? ' on' : '') + (o ? '' : ' off') + '" data-g="' + g + '" ' + (o ? '' : 'disabled') + ' aria-label="Gear ' + g + ': play ' + g + ' card' + (g > 1 ? 's' : '') + (o && o.cost ? ', costs 1 heat' : '') + '"><b>' + g + '</b><small>' + (o && o.cost ? '-1 heat' : g + (g > 1 ? ' cards' : ' card')) + '</small></button>'; }
-  h += '</div><div id="hand">';
+  var gWas = $('#gears .gb.on') ? +$('#gears .gb.on').getAttribute('data-g') : UI.gear; visSync(c.i); capCar(null);
+  var h = gearsHtml(c, UI.gear, go) + '<div id="hand"' + (UI.deal ? ' class="deal"' : '') + '>'; UI.deal = false;
   var needNow = needCards(c, UI.gear), full = UI.sel.length >= needNow;
   c.hand.forEach(function (x, j) { var on = UI.sel.indexOf(j) >= 0; h += cardHtml(x, on, x === 'H' || (UI.swap && x === 'X'), j, x === 'H' ? '' : on ? '' : full ? 'dim' : tutOn() ? '' : 'glow'); });
   UI.boost = false;   /* boost is never planned: it is offered after the reveal (React step) */
-  h += '</div><div id="acts">' + (hintsOn() ? '<button id="sugB">Suggest</button>' : '') + '<button class="go" id="goB">Go!</button></div>';
-  var hh = c.hand.filter(function (x) { return x === 'H'; }).length, pips = ''; for (var q = 0; q < ENGINE0; q++) pips += '<i class="pip' + (q < c.eng ? ' on' : '') + '"></i>';
-  if (hintsOn()) h += '<div class="chips tray" id="tray" onclick="posChip.click()"><span class="eng" title="Engine heat: your fuel. Corners burn it."><em>Engine heat</em><span class="pips">' + pips + '</span><b data-engine="G.cars[' + c.i + '].eng">' + c.eng + '</b></span><span title="Heat cards stuck in your hand. Gear 1 or 2 cools them back."><em>Dead heat in hand</em> <b>' + hh + '</b></span>' + '</div>';
-  p.innerHTML = h; artApply(p);
+  h += '</div>' + actsHtml(c, (hintsOn() ? '<button id="sugB">Suggest</button>' : '') + '<button class="go" id="goB">Go!</button>') + engineHtml(c);
+  p.innerHTML = h; artApply(p); stickTo(UI.gear, gWas);
   p.querySelectorAll('.gb').forEach(function (b) { b.onclick = function () { if (tutOn() && !GXT.act({ type: 'tap', what: 'gear', g: +b.getAttribute('data-g') })) return; sfx('gear'); UI.touchedGear = 1; UI.gear = +b.getAttribute('data-g'); UI.sel = UI.sel.slice(0, needCards(c, UI.gear)); if (c.eng - (Math.abs(UI.gear - c.gear) === 2 ? 1 : 0) < 1) UI.boost = false; drawPlan(); }; });
   p.querySelectorAll('.cd').forEach(function (b) { b.onclick = function () { var j = +b.getAttribute('data-i'); if (c.hand[j] === 'H') { setMsg('Heat cards cannot be played.', 'warn'); return; } var k = UI.sel.indexOf(j);
     if (tutOn()) { if (k >= 0 || !GXT.act({ type: 'tap', what: 'card', i: j })) return; }
@@ -193,10 +190,12 @@ function commit() {
   if (tutOn() && !GXT.act({ type: 'tap', what: 'go' })) return; sfx('go');
   var c = you(); if (!G.hot) rateStart(c); var plan = { gear: UI.gear, idx: UI.sel.slice(), boost: UI.boost }, e = submitPlan(G, c.i, plan);
   if (e) { setMsg('Not allowed: ' + e, 'warn'); return; } RACE.prev = null; RACE.rateKeep = 0;
-  $('#panel').innerHTML = '<div class="reveal"><div class="cd back" data-art="card-back"></div><div class="cd back" data-art="card-back"></div></div>'; artApply($('#panel'));
+  var from = [].map.call(document.querySelectorAll('#hand .cd.sel'), function (b) { return b.getBoundingClientRect(); });
+  matShow(tableWho(c) + tableCards(from.length), 'Tap: faster');
+  document.querySelectorAll('#table .cd').forEach(function (e, k) { if (from[k]) fly(from[k], e, 'card-back', 520); });
   var nx = needPlans(G)[0]; if (nx != null) planFor(nx); else startRound();
 }
-function startRound() { UI.busy = true; UI.skipStep = false; UI.pace = UI.mode === 'tutorial' ? (G.round === 3 ? 0.12 : 0.4) : 0.38;   /* R27: the tutorial's spin-out round (3) runs fast so no 9 s wait */   /* your own turn plays in about 2 s (R3: it took 4-5 s) */ startResolve(G); runResolve(); }
+function startRound() { UI.busy = true; UI.skipStep = false; G.cars.forEach(function (c) { visSync(c.i); }); startResolve(G); runResolve(); }
 
 /* ================= resolving, with animation ================= */
 function setMsg(t, cls) { var m = $('#msg'); m.textContent = t; m.className = cls || ''; }
@@ -211,14 +210,14 @@ function banner(txt, col, kind) {
 }
 async function runResolve() {
   var g0 = G, tok = UI.rtok = (UI.rtok || 0) + 1; hud(); UI.lastCar = -1; UI.skipStep = false;
-  banner('Everyone has chosen', null, 'round'); setMsg('One car at a time. Tap: faster.'); await wait(550);
+  banner('Everyone has chosen', null, 'round'); setMsg('All cards are down. The leader goes first.'); await wait(1200);
   return driveResolve(null, g0, tok);
 }
 /* the resolve loop; ev0 = events of a question already answered elsewhere (dev hook). A newer driver (UI.rtok) retires this one. */
 async function driveResolve(ev0, g0, tok) {
   g0 = g0 || G; if (tok == null) tok = UI.rtok = (UI.rtok || 0) + 1;
   var gone = function () { return G !== g0 || UI.rtok !== tok; };
-  if (ev0) { await playEvents(ev0); if (gone()) return; }
+  if (ev0) { UI.skipStep = false; await playEvents(ev0); if (gone()) return; }
   while (G.phase === 'resolve') {
     if (!G.pend) { var ev = resolveNext(G); await playEvents(ev); if (gone()) return; }
     while (G.pend) {   /* the human's questions in rulebook order: boost (react, after the reveal), slipstream, discard (after moving) */
@@ -226,65 +225,28 @@ async function driveResolve(ev0, g0, tok) {
       if (pt === 'boost') { var ub = await askBoost(); if (gone()) return; ev = boostChoice(G, ub); }
       else if (pt === 'disc') { var dc = await askDiscard(); if (gone()) return; ev = discardChoice(G, G.pend.car, dc); if (typeof ev === 'string') ev = discardChoice(G, G.pend.car, []); }
       else { var use = await askSlip(); if (gone()) return; ev = slipChoice(G, use); }
-      await playEvents(ev); if (gone()) return;
+      UI.skipStep = false; await playEvents(ev); if (gone()) return;
     }
   }
-  UI.busy = false; banner(''); RACE.spdT = 0; rateRound();
-  if (G.over) { banner('Chequered flag!', null, 'round'); setMsg('Chequered flag!', 'good'); await wait(1100); if (gone()) return; banner(''); return showResult(); }
+  if (!G.over) { await roundEnd(G.round - 1); if (gone()) return; }
+  UI.busy = false; UI.path = null; UI.deal = !noAnim() && !calmMotion(); banner(''); RACE.spdT = 0; rateRound();
+  if (G.over) { banner('Chequered flag!', null, 'round'); setMsg('Chequered flag! The race is over.', 'good'); await wait(1800); if (gone()) return; banner(''); return showResult(); }
   if (window.__noPlan) return;
   UI.sel = []; UI.touchedGear = 0; RACE.ph = 'shift'; if (UI.mode === 'tutorial') tutStageRound(G.round); var nx = needPlans(G)[0]; setMsg('Round ' + G.round); if (nx != null) planFor(nx); else startRound();
 }
 function carName(i) { return G.cars[i].human ? G.cars[i].name.split(' ')[0] : G.cars[i].name.split(' ')[0]; }
-function tween(i, to, ms) {
-  var v = UI.vis[i], from = v.p; if (window.ANIM === false || UI.fast || ms <= 0 || from === to) { v.p = to; return Promise.resolve(); }
-  ms = ms * (window.AIDELAY || 1) * (UI.rival ? Math.max(UI.mode === 'tutorial' && G.round === 3 ? 0.1 : 0.24, UI.rival) : Math.max(UI.mode === 'tutorial' && G.round === 3 ? 0.1 : 0.5, UI.pace || 1)) * (UI.skipStep ? 0.12 : 1); var n = Math.max(1, Math.round(Math.abs(to - from))), dir = to > from ? 1 : -1, last = 0;
-  return new Promise(function (res) { var t0 = performance.now(); (function f(now) {   /* space by space: each space eases in and out, a tick on every space */
-    var k = Math.min(1, (now - t0) / ms), x = k * n, i = Math.floor(x), fr = x - i, e = fr < .5 ? 2 * fr * fr : 1 - Math.pow(-2 * fr + 2, 2) / 2; if (i >= n) { i = n; e = 0; }
-    if (i > last) { last = i; if (G.cars[UI.focus] && G.cars[UI.focus].human) sfx('tick'); }
-    v.p = from + dir * Math.min(Math.abs(to - from), i + e); if (k < 1) requestAnimationFrame(f); else { v.p = to; res(); } })(t0); });
+function tween(i, to, ms) {   /* space by space like a hand moving the piece: a small stop and a tick on every space; a tap mid-move hurries the rest */
+  var v = UI.vis[i], from = v.p, D = Math.abs(to - from); if (noAnim() || ms <= 0 || !D) { v.p = to; return Promise.resolve(); }
+  var n = Math.max(1, Math.round(D)), dir = to > from ? 1 : -1, last = 0, x = 0, t = performance.now(); v.go = true;
+  return new Promise(function (res) { (function f() {
+    var now = performance.now(); x = Math.min(n, x + (now - t) / (ms * paceK()) * n); t = now; var s = Math.floor(x), fr = x - s, e = fr * .4 + .6 * (fr * fr * (3 - 2 * fr));
+    if (s > last) { last = s; if (G.cars[i] && G.cars[i].human) sfx('tick'); }
+    v.p = from + dir * Math.min(D, (s + e) * D / n); if (x < n) requestAnimationFrame(f); else { v.p = to; v.go = false; res(); } })(); });
 }
 /* one pop at a time; it holds 3 s, then fades for 1 s (brief: text stays long enough to read) */
 function pop(txt, at, col, stem) { var o = { txt: txt, p: at, t: performance.now(), col: col || '#fff', stem: stem }; UI.pops = [o]; setTimeout(function () { var k = UI.pops.indexOf(o); if (k >= 0) UI.pops.splice(k, 1); }, POPMS); }
 var POPMS = 4000;
 function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'); }
-async function playEvents(ev) {
-  var gP = G;
-  for (var k = 0; k < ev.length; k++) {
-    if (G !== gP) return;
-    var e = ev[k], c = G.cars[e.car]; if (e.car != null && !c) return; var
-      _x = 0, nm = e.car != null ? carName(e.car) : '', you = e.car != null && c.human, who = you && !G.hot ? 'You' : nm;
-    if (e.car != null) UI.focus = e.car;
-    /* brisk rivals: a computer car's whole turn plays in about 1.2 s (tap anywhere: faster still); your own move keeps its full pace */
-    UI.rival = e.car != null && !you ? (UI.mode === 'tutorial' ? (G.round === 3 ? 0.12 : 0.4) : 0.16) : 0;   /* R19: about 0.7 s per rival car */
-    if (UI.rival && (e.t === 'shift' || e.t === 'cool' || e.t === 'done')) { hud(); continue; }   /* rival bookkeeping steps show in the HUD only */
-    if (UI.mode === 'tutorial') coachEvent(e, you);
-    if (e.car != null && e.car !== UI.lastCar && e.t !== 'done') { UI.lastCar = e.car; UI.skipStep = false; $('#panel').innerHTML = '<div class="who" style="color:' + COLS[c.col].hex + '">' + esc(nm) + ' ' + (you && !G.hot ? 'go' : 'drives') + '</div>'; var dt0 = $('#dockt'); if (dt0) dt0.textContent = 'Round ' + G.round + ' · ' + (you && !G.hot ? 'your car moves' : nm + ' moves'); banner(you && !G.hot ? 'Your move' : nm + "'s turn", c.col, 'turn'); setMsg(you && !G.hot ? 'Your car goes now.' : 'Watch ' + nm + ' play.'); await wait(550); }
-    if (you && !G.hot) { var ph = { shift: 'shift', play: 'play', move: 'move', cool: 'react', boost: 'react', slip: 'react', corner: 'react', spin: 'react', done: 'discard', stall: 'discard' }[e.t]; if (ph) RACE.ph = ph; } tracker();
-    if (e.t === 'play') RACE.spdT = e.speed; else if (e.t === 'boost') RACE.spdT = e.speed; else if (e.t === 'done') RACE.spdT = 0;
-    if (e.t === 'shift') { setMsg(who + (who === 'You' ? ' shift' : ' shifts') + ' to gear ' + e.to + (e.cost ? ' (-1 heat)' : '') + '.'); await wait(700); }
-    else if (e.t === 'cool') { setMsg(who + ' cool' + (who === 'You' ? '' : 's') + ' ' + e.n + ' heat back into the engine.'); pop('+' + e.n + ' engine', UI.vis[e.car].p, '#8ce6ff'); await wait(750); }
-    else if (e.t === 'play') { showPlayed(e); sfx('card'); setMsg(who + (who === 'You' ? ' play' : ' plays') + ': speed ' + e.speed + '.'); await wait(you ? 1000 : 950); }
-    else if (e.t === 'boost') { sfx('boost'); setMsg(who + ' boost' + (who === 'You' ? '' : 's') + ': +' + e.add + ' from a flipped card.'); pop('Boost +' + e.add, UI.vis[e.car].p, '#ffd24a', 'fx-boost-flare'); await wait(800); }
-    else if (e.t === 'adr') { setMsg(e.used === 0 ? 'Last place: +1 cool-down. +1 speed skipped, it would burn heat.' : who + ' get' + (who === 'You' ? '' : 's') + ' adrenaline for being last: +1 speed.'); pop(e.used === 0 ? 'Adrenaline: cool +1' : 'Adrenaline +1', UI.vis[e.car].p, '#ffd24a'); await wait(800); }
-    else if (e.t === 'move') { var d = Math.abs(e.to - e.from); setMsg(who + ' drive' + (who === 'You' ? '' : 's') + ' ' + d + ' space' + (d === 1 ? '' : 's') + '.'); if (d) sfx('engine'); await tween(e.car, e.to, Math.min(1500, 170 * d + 250)); if (d) { pop('+' + d + (d === 1 ? ' space' : ' spaces'),UI.vis[e.car].p, '#fff'); await wait(450); } }
-    else if (e.t === 'slip') { sfx('slip'); setMsg(who + ' slipstream' + (who === 'You' ? '' : 's') + ' +' + (e.to - e.from) + ': free spaces.'); pop('Slipstream +' + (e.to - e.from), UI.vis[e.car].p, '#8ce6ff', 'fx-slipstream-streaks'); await tween(e.car, e.to, 500); await wait(450); }
-    else if (e.t === 'corner') { if (e.cost) { if (you) sfx('burn'); setMsg(who + ' burn' + (who === 'You' ? '' : 's') + ' ' + e.cost + ' heat: over the limit.', 'warn'); pop('-' + e.cost + ' heat: ' + e.speed + ' in a ' + e.limit, UI.vis[e.car].p, '#ff6a3a', 'fx-heat-flame'); await wait(900); } else { if (you) sfx('clean'); setMsg(who + ' took the corner clean.', 'good'); pop('Clean: ' + e.speed + ' in a ' + e.limit, UI.vis[e.car].p, '#8cf0b4'); await wait(750); } }
-    else if (e.t === 'spin') { sfx('spin'); setMsg(nm + ' spins out: not enough heat.', 'warn'); pop('SPIN: ' + e.speed + ' in a ' + e.limit, e.to, '#ff4d3a', 'fx-spinout-smoke'); raceSpin(e); var v = UI.vis[e.car]; v.rot = 1; await tween(e.car, e.to, 500); await wait(700); v.rot = 0; }
-    else if (e.t === 'finish') { setMsg(nm + ' crosses the line!', 'good'); banner(nm + ' crosses the line!', c.col, 'turn'); await wait(800); }
-    else if (e.t === 'discard') { if (e.n) { setMsg(who + ' discard' + (who === 'You' ? '' : 's') + ' ' + e.n + ' card' + (e.n > 1 ? 's' : '') + ', then draw' + (who === 'You' ? '' : 's') + ' to 7.'); await wait(600); } }
-    else if (e.t === 'stall') { setMsg(nm + ' has only heat cards: no move, gear 1.', 'warn'); pop('No move', UI.vis[e.car].p, '#ff8f7a'); await wait(1000); }
-    else if (e.t === 'done') { var pl = rankList(G).indexOf(e.car) + 1; setMsg(nm + ' is now ' + ord(pl) + '.'); await wait(450); }
-    hud();
-  }
-  UI.rival = 0; UI.redraw();
-}
-function showPlayed(e) {
-  var h = '<div class="who" style="color:' + COLS[G.cars[e.car].col].hex + '">' + esc(carName(e.car) === 'You' ? 'You play' : carName(e.car) + ' plays') + '</div><div class="reveal">'; e.cards.forEach(function (x) {
-    var stem = x.upg ? 'card-upgrade-' + x.upg : x.card === 'X' ? 'card-stress' : 'card-speed-' + x.card, v = x.v;
-    h += '<div class="cd flip ' + (x.upg ? 'U' : x.card === 'X' ? 'X' : 's' + x.card) + '" data-art="' + stem + '"><span class="k">' + (x.upg ? esc(UPG[x.upg].sn) : x.card === 'X' ? 'Stress' : 'Speed') + '</span><span class="v">' + v + '</span><span class="t">' + (x.card === 'X' ? 'flipped' : 'move ' + v) + '</span></div>';
-  });
-  h += '</div><div class="chips"><span>Total speed <b>' + e.speed + '</b></span></div>'; $('#panel').innerHTML = h; artApply($('#panel'));
-}
 function qTimer() {}   /* R19: a player's choice is never answered on a timer; the question waits for a tap */
 function askBoost() {   /* React step (rulebook): after your cards are revealed you may pay 1 heat to boost, once per turn. Asked only when legal (1+ engine heat). */
   var p = G.pend, bc = G.cars[p.car], q2 = bc.pl2;
@@ -298,7 +260,7 @@ function askBoost() {   /* React step (rulebook): after your cards are revealed 
    /* R24: the plan line shows the spin-out risk before you choose, and the badge says why */
   setPhase('react'); setMsg(bo.line, bo.spin ? 'warn' : '');   /* <= 8 words (phone-check) */
   var old = $('#bq'); if (old) old.remove();
-  $('#panel').insertAdjacentHTML('beforeend', '<div class="slipq" id="bq"><button id="boostN">No boost</button><button class="y' + (risk ? ' risk' : '') + '" id="boostY">Boost -1 heat' + (spin1 ? ' (spins you)' : risk ? ' (risky)' : '') + '</button></div>');
+  $('#panel').insertAdjacentHTML('afterbegin', '<div class="slipq" id="bq"><button id="boostN">No boost</button><button class="y' + (risk ? ' risk' : '') + '" id="boostY">Boost -1 heat' + (spin1 ? ' (spins you)' : risk ? ' (risky)' : '') + '</button></div>');
   if (hintsOn() && UI.mode !== 'tutorial') sugMark(sug ? '#boostY' : '#boostN', sug ? bo.yes : bo.no);
   return new Promise(function (res) {
     var fin = function (v) { if (UI.qHalt) { UI.qHalt(); UI.qHalt = null; } var q = $('#bq'); if (q) q.remove(); res(v); };   /* an answered question leaves the screen at once */
@@ -315,11 +277,11 @@ function askDiscard() {   /* discard step, right after moving: throw away speed 
   /* rulebook: every round, after moving, you may discard any cards except Heat and Stress. Nothing is pre-selected; Keep all (or the countdown) skips */
   setPhase('discard');
   var paint = function () {
-    var h = '<div id="hand">';
+    var h = '';
     c.hand.forEach(function (x, j) { h += cardHtml(x, sel.indexOf(j) >= 0, x === 'H' || x === 'X', j, ''); });
-    h += '</div><div class="slipq">' + (sel.length ? '<button id="discN">Keep all</button><button class="y" id="discY">Discard ' + sel.length + '</button>' : '<button class="y" id="discN">Keep all</button>') + '</div>';
+    h = '<div class="slipq">' + (sel.length ? '<button id="discN">Keep all</button><button class="y" id="discY">Discard ' + sel.length + '</button>' : '<button class="y" id="discN">Keep all</button>') + '</div>' + gearsHtml(c, shGear(c), null) + '<div id="hand">' + h + '</div>' + actsHtml(c, '<span class="hurry"></span>') + engineHtml(c);
     $('#panel').innerHTML = h; artApply($('#panel'));
-    setMsg(sel.length ? 'Draw back to 7 after.' : 'Tap cards to throw away.');
+    setMsg(sel.length ? 'Then you draw back to 7 cards.' : 'Throw away cards you do not want?');
     document.querySelectorAll('#panel .cd').forEach(function (b) { var j = +b.getAttribute('data-i'); b.onclick = function () {
       if (c.hand[j] === 'H' || c.hand[j] === 'X') { setMsg('Heat and Stress cards stay in your hand.', 'warn'); return; }
       var k = sel.indexOf(j); if (tutOn() && (k >= 0 || !GXT.act({ type: 'tap', what: 'dcard', i: j }))) return;
@@ -335,13 +297,15 @@ function askDiscard() {   /* discard step, right after moving: throw away speed 
 }
 function askSlip() {
   if (UI.mode === 'tutorial') coachSay('slip');
-  if (tutOn() && GXT.current() && GXT.current().id !== 'slip') { setMsg('No slipstream now: keep your heat.'); return wait(700).then(function () { return false; }); }   /* no dead buttons */
+  if (tutOn() && GXT.current() && GXT.current().id !== 'slip') { setMsg('No slipstream now: keep your heat.'); return wait(900).then(function () { return false; }); }   /* no dead buttons */
   var p = G.pend, c = G.cars[p.car], cost = cornerCost(G, p.from, p.L1, p.speed, p.lim) - cornerCost(G, p.from, p.L0, p.speed, p.lim);
   var spin = cornerCost(G, p.from, p.L1, p.speed, p.lim) > c.eng;
   var sn = p.L1 - p.L0;
-  if (!tutOn() && (spin || !cost)) { setMsg(spin ? 'No slipstream: it would spin you out.' : 'Slipstream: ' + sn + ' free spaces.'); return wait(350).then(function () { return !spin; }); }   /* R3: free = taken, spin = skipped; asked only when it costs heat */
+  if (UI.turn && UI.turn.spun) return Promise.resolve(false);   /* already spinning at the corner: nothing to choose */
+  if (!tutOn() && (spin || !cost)) { setMsg(spin ? 'No slipstream: it would spin you out.' : 'Slipstream: ' + sn + ' free spaces.'); return wait(900).then(function () { return !spin; }); }   /* R3: free = taken, spin = skipped; asked only when it costs heat */
   setPhase('react'); setMsg(spin ? 'Slipstream +' + sn + ' would spin you out' : cost ? 'Slipstream +' + sn + ' costs ' + cost + ' more heat' : 'Slipstream: ' + sn + ' free spaces');
-  $('#panel').innerHTML = '<div class="slipq"><button id="slipN">Stay</button><button class="y" id="slipY">Slipstream +' + sn + (spin ? ' (spin!)' : '') + (cost ? ' (-' + cost + ' heat)' : '') + '</button></div>';
+  var sq0 = $('#panel .slipq'); if (sq0) sq0.remove();
+  $('#panel').insertAdjacentHTML('afterbegin', '<div class="slipq"><button id="slipN">Stay</button><button class="y" id="slipY">Slipstream +' + sn + (spin ? ' (spin!)' : '') + (cost ? ' (-' + cost + ' heat)' : '') + '</button></div>');
   if (hintsOn() && UI.mode !== 'tutorial') sugMark(suggestSlip(G, c) ? '#slipY' : '#slipN');
   return new Promise(function (r0) { var res = function (v) { var q = $('#panel .slipq'); if (q) q.remove(); r0(v); }; $('#slipY').onclick = function () { if (tutOn() && !GXT.act({ type: 'tap', what: 'slip' })) return; res(true); }; $('#slipN').onclick = function () { if (tutOn() && !GXT.act({ type: 'tap', what: 'slipno' })) return; res(false); }; if (UI.fast) setTimeout(function () { res(!spin && cost === 0); }, 10); if (tutOn() && GXT.current() && GXT.current().id !== 'slip') { setMsg('No slipstream now: keep your heat.'); setTimeout(function () { res(false); }, 1400 * (window.AIDELAY || 1)); } });
 }
@@ -391,7 +355,9 @@ function planFrame() {   /* R19: while you plan, the camera frames your car and 
 }
 function camClamp(cam, W, H) { cam.x = W / cam.s >= 2000 ? 1000 : Math.max(W / 2 / cam.s, Math.min(2000 - W / 2 / cam.s, cam.x)); cam.y = H / cam.s >= 1200 ? 600 : Math.max(H / 2 / cam.s, Math.min(1200 - H / 2 / cam.s, cam.y)); }
 function camToPlan() {   /* R24: called the moment the planning panel is drawn, so the very first frame you plan on already shows your car */
-  cvFit(); var pf = planFrame(); if (!pf) return; var cam = UI.cam; cam.x = pf.x; cam.y = pf.y; cam.s = pf.s; camClamp(cam, UI.W, UI.H);
+  cvFit(); var pf = planFrame(); if (!pf) return; var cam = UI.cam, me = carXY(UI.seat, UI.vis[UI.seat].p);
+  if (!noAnim() && G.round > 1 && Math.abs(me.x - cam.x) * cam.s < UI.W / 2 - 40 && Math.abs(me.y - cam.y) * cam.s < UI.H / 2 - 40) { UI.camCut = 0; UI.camPlan = true; UI.camVK = UI.W + 'x' + UI.H; return; }   /* your car is already in view (the round-end pause brought the camera home): glide, no cut */
+  cam.x = pf.x; cam.y = pf.y; cam.s = pf.s; camClamp(cam, UI.W, UI.H);
   UI.camCut = performance.now(); UI.camPlan = true; UI.camVK = UI.W + 'x' + UI.H;
 }
 function H0dash() { return dashH(UI.W, UI.H); }   /* the strip under the board (dashboard + standings): the track is framed above it */
@@ -400,10 +366,11 @@ window.addEventListener('resize', cvFit); window.addEventListener('orientationch
 if (window.ResizeObserver) { var cvRO = new ResizeObserver(cvFit); document.addEventListener('DOMContentLoaded', function () { var w = $('#cvw'); if (w) cvRO.observe(w); }); if (document.readyState !== 'loading') { var w0 = $('#cvw'); if (w0) cvRO.observe(w0); } }
 function carXY(i, p) {
   var tk = T(G), v = UI.vis[i]; var c = G.cars[i];
-  var lane = laneOf(i); var q = tk.space(p, lane); return q;
+  var L = laneOf(i); if (noAnim() || !v || v.ln == null) return tk.space(p, L);
+  if (v.ln < .01 || v.ln > .99) return tk.space(p, Math.round(v.ln)); var a = tk.space(p, 0), b = tk.space(p, 1); return { x: a.x + (b.x - a.x) * v.ln, y: a.y + (b.y - a.y) * v.ln, a: a.a };
 }
-function laneOf(i) {   /* lane = rank among cars sharing the same physical space */
-  var N = T(G).N, me = G.cars[i], k = 0; G.cars.forEach(function (o) { if (o.i < me.i && o.pos % N === me.pos % N) k++; }); return k % 2;
+function laneOf(i) {   /* lane = order of arrival on the space, so a car already there never hops aside */
+  var N = T(G).N, me = G.cars[i], k = 0; G.cars.forEach(function (o) { if (o !== me && o.pos % N === me.pos % N && (o.tie < me.tie || (o.tie === me.tie && o.i < me.i))) k++; }); return k % 2;
 }
 function snapCam() { var q = carXY(UI.focus, UI.vis[UI.focus].p); UI.cam.x = q.x; UI.cam.y = q.y; }
 function trackLayer(id) {
@@ -435,7 +402,7 @@ function spaceLayer(id) {   /* the printed board: every space is two lane boxes 
 }
 function tableView() { return UI.W >= 1000 && Math.min(UI.W / 2000, (UI.H - H0dash()) / 1200) >= 0.42; }   /* wide screens: the whole board on the table, like the real game */
 function drawCar(c, p, ang, rot, hi) {
-  var col = COLS[c.col], W = 78, H = 38;
+  var col = COLS[c.col], W = 78 * (hi || 1), H = 38 * (hi || 1);
   cx.save(); cx.translate(p.x, p.y); cx.rotate(ang + rot * Math.PI * 2 * (UI.spinT || 0));
   if (!artDraw(cx, 'car-' + col.id, -W / 2, -H / 2, W, H, 'contain')) {
     cx.fillStyle = 'rgba(0,0,0,.3)'; cx.fillRect(-W / 2 + 3, -H / 2 + 4, W, H);
@@ -450,7 +417,8 @@ function frame(now) {
   requestAnimationFrame(frame); if (!G || $('#game').hidden || !cx) return;
   cvFit(); var W = UI.W, H = UI.H, cam = UI.cam, tk = T(G); UI.spinT = (now % 600) / 600;
   var dt = Math.min(200, Math.max(0, now - (UI.camT || now))); UI.camT = now;
-  var pf = planFrame(), tgt = pf || (RACE.prev && G.phase === 'plan' ? T(G).space((G.cars[RACE.prev.car].pos + RACE.prev.L) / 2, 0) : carXY(UI.focus, UI.vis[UI.focus].p)), k = (UI.fast || window.ANIM === false) ? 1 : pf ? 1 - Math.exp(-dt / 70) : 0.12;
+  var pf = planFrame(), tgt = pf || (RACE.prev && G.phase === 'plan' ? T(G).space((G.cars[RACE.prev.car].pos + RACE.prev.L) / 2, 0) : carXY(UI.focus, UI.vis[UI.focus].p)), k = noAnim() ? 1 : 1 - Math.exp(-dt / (pf ? 110 : 130));
+  UI.vis.forEach(function (v, i) { var L = laneOf(i); v.ln = v.ln == null || noAnim() ? L : v.ln + (L - v.ln) * (1 - Math.exp(-dt / 110)); });
   /* R24: the planning view cuts straight to your car the moment you plan (the camera was still on the last rival, so a quick player saw trees); after that it eases by time, not per frame, so a slow phone never lags */
   var vk = W + 'x' + H; if (pf && (!UI.camPlan || UI.camVK !== vk)) UI.camCut = now; UI.camPlan = !!pf; UI.camVK = vk;   /* plan starts or the board is resized (the panel grows/shrinks): cut */
   if (pf && now - UI.camCut < 450) k = 1;   /* hold the cut while the planning panel settles */
@@ -463,18 +431,18 @@ function frame(now) {
   cx.drawImage(spaceLayer(G.track), 0, 0, 2000, 1200);
   /* corner signs */
   tk.list.forEach(function (kk) {
-    var q = tk.at(kk.idx * tk.seg), sx = q.x + Math.sin(q.a) * 98, sy = q.y - Math.cos(q.a) * 98, nx = kk.idx === UI.planCorner, z = nx ? Math.max(1, 0.62 / cam.s) : 1, r = 36 * z;   /* the next corner keeps a readable size while the camera is zoomed out */
+    var q = tk.at(kk.idx * tk.seg), sx = q.x + Math.sin(q.a) * 98, sy = q.y - Math.cos(q.a) * 98, nx = kk.idx === UI.planCorner || kk.idx === UI.hitCorner, z = nx ? Math.max(1, 0.62 / cam.s) : 1, r = 36 * z;   /* the next corner keeps a readable size while the camera is zoomed out */
     if (nx) { cx.save(); cx.globalAlpha = 0.55 + 0.35 * Math.sin(now / 260); cx.lineWidth = 7 * z; cx.strokeStyle = '#ffd24a'; cx.beginPath(); cx.arc(sx, sy, r + 9 * z, 0, 7); cx.stroke(); cx.restore(); }
     if (!artDraw(cx, 'ui-corner-sign', sx - r, sy - r, 2 * r, 2 * r, 'contain')) { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(sx, sy, 34 * z, 0, 7); cx.fill(); cx.lineWidth = 8 * z; cx.strokeStyle = '#d8281d'; cx.stroke(); }
     cx.fillStyle = '#111'; cx.font = '900 ' + Math.round(38 * z) + 'px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(climit(G, kk.limit), sx, sy + 2 * z);
   });
   artDraw(cx, 'ui-flag-checkered', tk.at(0).x - 40, tk.at(0).y - 150, 80, 60, 'contain');
-  raceWorld(now);
+  raceWorld(now); pathDraw(now);
   /* cars: back to front */
   var ord = G.cars.map(function (c) { return c.i; }).sort(function (a, b) { return UI.vis[a].p - UI.vis[b].p; });
   ord.forEach(function (i) {
     var c = G.cars[i], p = carXY(i, UI.vis[i].p);
-    drawCar(c, p, p.a, UI.vis[i].rot);
+    drawCar(c, p, p.a, UI.vis[i].rot, carBase(c, p));
   });
   /* name tags: a dark pill just ahead of the car, inside its lane (never on the kerb), drawn after all cars so none covers it */
   ord.forEach(function (i) {
@@ -519,10 +487,10 @@ function boot() {
     for (var k in h) if (h[k] && x >= h[k][0] && x <= h[k][0] + h[k][2] && y >= h[k][1] && y <= h[k][1] + h[k][3]) { $('#posChip').click(); return; } });
   $('#posChip').onclick = function () { if (!G) return; sfx('tap'); var rk = rankList(G), N = T(G).N;   /* standings (phones have no leaderboard over the track) */
     modal('<h2>Standings</h2><ol class="stl">' + rk.map(function (ci) { var o = G.cars[ci]; return '<li' + (o.human ? ' class="me"' : '') + '><i style="background:' + COLS[o.col].hex + '"></i>' + esc(o.human && !G.hot ? 'You' : o.name) + '<span>' + (o.fin ? 'Finished' : 'Lap ' + Math.min(G.laps, Math.floor(o.pos / N) + 1)) + ' · Heat ' + o.eng + ' · Deck ' + o.deck.length + '</span></li>'; }).join('') + '</ol><button class="big" id="stOk" style="width:100%">Keep racing</button>'); $('#stOk').onclick = closeModal; };
-  $('#menuB').onclick = function () { modal('<h2>Menu</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="ghostb" id="m1">How to play</button><button class="ghostb" id="m4">Guide: learn by doing</button><button class="ghostb" id="m6">Lessons</button><button class="ghostb" id="m7"></button><button class="ghostb" data-snd id="m5"></button><button class="ghostb" id="m2">Quit to title</button><button class="big" id="m3">Keep racing</button></div>'); $('#m1').onclick = howTo; $('#m4').onclick = function () { closeModal(); chapterMenu(); }; $('#m6').onclick = function () { closeModal(); GXST.picker(); }; $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); $('#m7').onclick = function () { sfx('tap'); setHints(!UI.hints); $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); }; $('#m2').onclick = function () { showTitle(); }; $('#m3').onclick = closeModal; $('#m5').textContent = sndLabel(); $('#m5').onclick = function () { setSound(!SND.on); }; };
+  $('#menuB').onclick = function () { modal('<h2>Menu</h2><div style="display:flex;flex-direction:column;gap:8px"><button class="ghostb" id="m1">How to play</button><button class="ghostb" id="m4">Guide: learn by doing</button><button class="ghostb" id="m6">Lessons</button><button class="ghostb" id="m7"></button><button class="ghostb" id="m8"></button><button class="ghostb" data-snd id="m5"></button><button class="ghostb" id="m2">Quit to title</button><button class="big" id="m3">Keep racing</button></div>'); $('#m1').onclick = howTo; $('#m4').onclick = function () { closeModal(); chapterMenu(); }; $('#m6').onclick = function () { closeModal(); GXST.picker(); }; $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); $('#m7').onclick = function () { sfx('tap'); setHints(!UI.hints); $('#m7').textContent = 'Hints: ' + (UI.hints ? 'on' : 'off'); }; $('#m8').textContent = speedLabel(); $('#m8').onclick = function () { sfx('tap'); setSpeed(UI.set.speed === 'fast' ? 'relaxed' : 'fast'); $('#m8').textContent = speedLabel(); }; $('#m2').onclick = function () { showTitle(); }; $('#m3').onclick = closeModal; $('#m5').textContent = sndLabel(); $('#m5').onclick = function () { setSound(!SND.on); }; };
   var q = new URLSearchParams(location.search); if (q.get('seed')) UI.seedArg = +q.get('seed');
   artLoad(); showTitle();
-  document.addEventListener('pointerdown', function () { if (UI.busy) UI.skipStep = true; }, true);
+  document.addEventListener('pointerdown', function (e) { if (UI.busy && !document.querySelector('.slipq') && !(e.target.closest && e.target.closest('button,#modal,.gx-drawer'))) UI.skipStep = true; }, true);   /* tap the board or mat: this car's turn hurries. Answering a question never skips your own move */
 }
 /* test hooks */
 UI.sim = function (n) { for (var i = 0; i < (n || 1); i++) { if (!G || G.over) return; if (G.phase === 'plan') { G.cars.forEach(function (c) { if (!c.plan) c.plan = aiPlan(G, c); }); startResolve(G); } while (G.phase === 'resolve') { if (G.pend) slipChoice(G, true); else resolveNext(G); } } };
