@@ -3,8 +3,8 @@
 /* text size: games opt in by using these classes, the kit's own panels always follow it */
 .gx-drawer-body,.gx-dock-body,.gx-recap,.gx-tx{font-size:calc(1em * var(--gx-text,1))}
 /* settings */
-.gx-set-nav{position:sticky;top:-10px;z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;margin:-10px 0 4px;background:var(--gx-panel)}
-.gx-set-nav::-webkit-scrollbar{display:none}
+.gx-set-nav{position:sticky;top:-10px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;margin:-10px 0 4px;background:var(--gx-panel)}
+.gx-set-nav .gx-chip{flex:none;padding:2px 14px}
 .gx-sec{padding:4px 0 12px;border-bottom:1px solid var(--gx-line);scroll-margin-top:56px}
 .gx-sec:last-child{border-bottom:0}
 .gx-sec h3{margin:8px 0 6px;font-size:1.02em;letter-spacing:.02em}

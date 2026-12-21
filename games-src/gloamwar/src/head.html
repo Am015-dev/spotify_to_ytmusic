@@ -203,7 +203,7 @@ body.tut #bulbbtn{visibility:hidden}
 #title .qrow{align-items:center;padding:8px 12px;border-radius:10px;background:rgba(23,19,47,.72);border:1px solid rgba(232,195,106,.5);max-width:calc(100vw - 32px);box-sizing:border-box}
 #title .ql{color:#f6e9c8;font-size:1.1rem;flex-basis:100%;text-align:center}
 #title .qrow .btn{min-height:44px}
-#title .tcorner{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px}
+#title .tcorner{position:absolute;top:calc(10px + var(--sat,env(safe-area-inset-top,0px)));right:12px;display:flex;gap:8px}
 #title .tcorner .rb{width:44px;height:44px;min-width:44px;font-size:1.2rem}
 #res{background:#17132f;padding:16px}
 .rcard{box-sizing:border-box;width:min(440px,100%);padding:26px 20px 22px;background:linear-gradient(#f3e6c2,#e2cf9f);border:3px solid #1f1812;border-radius:10px;box-shadow:0 0 0 3px #e8c36a,0 18px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -403,7 +403,7 @@ body:has(#sheet.on) #zoomb,body:has(#battle.on) #zoomb{visibility:hidden}
 }
 /* menu window: readable on PC (owner: text too small) - tabs 17px, rows 17px, notes 15px, section heads 21px */
 @media (min-width:900px){
- html body .gx-set .gx-chip{font-size:17px!important;padding:8px 16px;min-height:40px}
+ html body .gx-set .gx-chip{font-size:17px!important;padding:8px 16px;min-height:44px}
  html body .gx-set h3{font-size:21px!important}
  html body .gx-drawer-head h2{font-size:26px!important}
  html body .gx-drawer-head button{font-size:24px!important}

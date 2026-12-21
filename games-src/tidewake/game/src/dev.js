@@ -19,6 +19,7 @@
     if (name === 'list') return { actions: { legal: 'legal moves of the side to move (start marks in setup, plays, question answers): [{i, move}]', move: '{index} or {move}: apply through the UI path (act)', newGame: '{players (1-8), seed?}: start a game like Start on the setup card (you vs computer ships)' } };
     if (name === 'newGame') { var s = defaultSetup(); if (args.players) s.np = args.players; startGame(s, { seed: args.seed }); return { ok: true }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
+    if (name === 'legal' && G.over) throw new Error('game over');   // like 'move': a finished game is not a stuck one
     if (name === 'legal') { var w = sideToAct(); return (w < 0 ? [] : ordered(w)).map(function (m, i) { return { i: i, move: m }; }); }
     if (name === 'move') { var seat = sideToAct(), L = seat < 0 ? [] : ordered(seat), m = args.move || L[args.index]; if (!m) throw new Error('no such legal move'); if (G.over) throw new Error('game over'); if (UI.busy) throw new Error('busy: animation playing'); if (act(m, seat) === false) throw new Error('move rejected'); return { applied: m }; }
     throw new Error('unknown action ' + name + ' (try list)');
