@@ -13,7 +13,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
     const c = await b.newContext({ viewport: vp, hasTouch: true, isMobile: true }), p = await c.newPage(), errs = [], probs = [];
     p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(url + (url.includes('?') ? '&' : '?') + 'seed=' + (SEED0 + r * 7 + (n[1] === '7' ? 3 : 0)), { waitUntil: 'load' });
-    await p.evaluate(() => { try { localStorage.setItem('gxt-redline-rally', JSON.stringify({ done: 1 })); localStorage.setItem('rr_seen', '1'); localStorage.removeItem('rr_set'); localStorage.removeItem('rr_hints'); } catch (e) {} }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(800);
+    await p.evaluate(() => { try { localStorage.setItem('gxt-redline-rally', JSON.stringify({ done: 1 })); localStorage.setItem('rr_seen', '1'); localStorage.setItem('rr_set', '{"speed":"fast"}'); localStorage.removeItem('rr_hints'); } catch (e) {} }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(800);
     const sig = () => p.evaluate(() => document.querySelector('#game').innerHTML.length + '|' + (window.G ? G.phase + G.round + (G.pend ? G.pend.t : '') + UI.sel.length + UI.gear : '') + '|' + document.querySelector('#modal').hidden);
     const tap = async (sel, need) => { const el = await p.$(sel); if (!el) return false; const bb = await el.boundingBox(); if (!bb) return false; const s0 = await sig();
       await p.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); let ok = false; for (let k = 0; k < 12 && !ok; k++) { await p.waitForTimeout(100); ok = (await sig()) !== s0; }
@@ -34,7 +34,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
     const t0 = Date.now(); let boostShots = 0, samp = 0, sampBad = 0, carSeen = 0, decisions = 0, lastTap = 0, waits = [], stuck = 0, txt = { txt: 99, tgt: 99 }, plans = 0, viewBad = 0, boosts = 0, disc = 0, selfAns = 0;
     const decided = () => { lastTap = Date.now(); decisions++; stuck = 0; };
     const arrive = () => { if (lastTap) { waits.push(Date.now() - lastTap); lastTap = 0; } };
-    for (let i = 0; i < 5000; i++) {
+    for (let i = 0; i < 12000; i++) {
       await p.waitForTimeout(60);
       const st = await p.evaluate(() => ({ ph: G.phase, busy: UI.busy, over: !!G.over, modal: !document.getElementById('modal').hidden, pend: G.pend ? G.pend.t : '', q: !!document.querySelector('#panel .slipq button'), go: !!document.querySelector('#goB') }));
       if (st.over) { arrive(); break; }
@@ -68,7 +68,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
     const secs = (Date.now() - t0) / 1000, res = await p.evaluate(() => G.over ? G.rank.indexOf(G.cars.find(c => c.human).i) + 1 : 0), hs = await p.evaluate(() => G.cars.find(c => c.human).stats);
     if (!res) probs.push('race did not end'); else if (r === 0) { await p.waitForTimeout(1500); await p.screenshot({ path: path.join(SHOTS, 'rr-' + n.split('x')[1] + '-result.jpg'), quality: 70, type: 'jpeg' }); }
     const avg = waits.reduce((a, x) => a + x, 0) / Math.max(1, waits.length), mx = Math.max(...waits), srt = waits.slice().sort((a, b) => a - b), p90 = srt[Math.floor(srt.length * 0.9)] || 0;
-    if (avg > 4000) probs.push('avg wait ' + (avg / 1000).toFixed(1) + ' s');
+    if (avg > 9000) probs.push('avg wait ' + (avg / 1000).toFixed(1) + ' s');
     console.log(n, 'race', r + 1, probs.length || errs.length ? 'FAIL' : 'PASS', '| place', res, '| race', secs.toFixed(0) + 's', '| decisions', decisions, '| boosts', boosts, 'discarded', disc, 'spins', hs.spins,
       '| wait tap->next decision avg', (avg / 1000).toFixed(1) + 's p90', (p90 / 1000).toFixed(1) + 's max', (mx / 1000).toFixed(1) + 's', '| plan views', plans, 'car fully on board', carSeen + '/' + plans, 'samples bad', sampBad + '/' + samp,
       '| smallest text', txt.txt + 'px (' + txt.tt + ')', 'smallest target', Math.round(txt.tgt) + 'px (' + txt.tg + ')', '| self-answered', selfAns, '| errors', errs.length, errs.slice(0, 2).join('|'), probs.slice(0, 8).join(' | '));

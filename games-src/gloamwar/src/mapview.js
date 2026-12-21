@@ -261,7 +261,7 @@ MV.labels = function () {
   });
   list.sort(function (a, c) { return a.pr - c.pr || a.i - c.i; });
   list.forEach(function (o) {
-    var t = o.t, p = t._mp, r = REG[o.rid]; if (!p) { p = t._mp = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); p.setAttribute('fill', 'rgba(13,10,7,.72)'); p.setAttribute('pointer-events', 'none'); t.parentNode.insertBefore(p, t); }
+    var t = o.t, p = t._mp, r = REG[o.rid]; if (!p) { p = t._mp = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); p.setAttribute('fill', 'rgba(13,10,7,.72)'); p.setAttribute('pointer-events', 'none'); p.setAttribute('class', 'mlbp'); t.parentNode.insertBefore(p, t); }
     function off() { t.classList.add('hid'); p.style.display = 'none'; }
     if (o.pr > 3 || !r) return off();
     t.style.fontSize = fs + 'px'; t.style.fill = '#f3ead6'; t.style.stroke = 'none'; t.setAttribute('y', 0); t.classList.remove('hid'); var bb = t.getBBox(), asc = -bb.y;

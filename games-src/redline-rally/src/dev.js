@@ -46,8 +46,8 @@
   }
   window.GXDEV_ACT = function (name, args) {
     args = args || {};
-    if (name === 'list') return { actions: { legal: 'legal moves of the seat to act: plans [{i, move:{gear, boost, n, idx, cards}}] or, during a react / discard question, answers [{i, move:{answer}}]', move: '{index} or {move}: plan through the UI commit(), or answer the open question', newGame: '{players?: human seats (default 1; the rest are 4 rivals when 1), seed?}: start a race (startGame)' } };
-    if (name === 'newGame') { var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? UI.set.opp : 0, seed: args.seed })); return { ok: true, humans: n }; }
+    if (name === 'list') return { actions: { legal: 'legal moves of the seat to act: plans [{i, move:{gear, boost, n, idx, cards}}] or, during a react / discard question, answers [{i, move:{answer}}]', move: '{index} or {move}: plan through the UI commit(), or answer the open question', newGame: '{players?: human seats (default 1; the rest are 4 rivals when 1), seed?, pace?: step time factor for bots, 1 = as played}: start a race (startGame)' } };
+    if (name === 'newGame') { if (args.pace) window.AIDELAY = args.pace; var n = Math.max(1, Math.min(4, args.players || 1)); startGame(Object.assign({}, UI.set, { hum: n, opp: n === 1 ? UI.set.opp : 0, seed: args.seed })); return { ok: true, humans: n }; }
     if (typeof G === 'undefined' || !G) throw new Error('no game running');
     var s = RR.sideToAct(G), human = s != null && s >= 0 && G.cars[s] && G.cars[s].human;
     if (G.pend && G.phase === 'resolve') {

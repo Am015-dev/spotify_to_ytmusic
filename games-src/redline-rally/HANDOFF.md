@@ -91,3 +91,10 @@ Next: upgrade cards, weather and legends, sound, online, a second pass on AI (dr
 - Boost question: plan line "Boost +1 to +4: spin-out risk 25%." from the speed cards left in your deck; the Suggested badge says why
   ("+3 spaces, safe at limit 5" / "50% spin: corner in 3, limit 4").
 - Gate: plan-cam-touch.js (car box inside the board at t+0, +250, +600 ms of every planning decision).
+
+## Pacing and player mat (21 Dec, owner note 20261221-221518 "very fast, a human cannot track")
+- Cause: lessons.js set `window.AIDELAY = 0.15` on every page load, on top of UI.rival 0.16 / UI.pace 0.38. Never set AIDELAY or UI.fast at load.
+- src/mat.js owns pacing (paceK: Relaxed 1, Fast 0.5, a tap = x0.2 for the rest of that car's turn) and the mat, which keeps its height in every phase.
+- UI.vis[i] = what the table shows (eng, gear, deck, disc). The engine resolves a whole turn at once; read shEng/shGear while UI.busy, never c.eng.
+- drive() stops at each corner line and plays the check, the heat or the spin there. Rules untouched (logic-test 77/77).
+- Bots: GXDEV_ACT('newGame', {pace: 0.05}). Shots: playable-shots/pacing/.

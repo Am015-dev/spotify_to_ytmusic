@@ -101,3 +101,7 @@ if(window.ResizeObserver){try{new ResizeObserver(()=>{try{obPlace()}catch(e){}})
 // desktop: the 3D dice tray is replaced by the dice on the board (the real buttons), so the table stays clear for the monsters
 {const _fc=fitCamera;fitCamera=function(asp){const r=_fc.apply(this,arguments);try{if(V3.tray)V3.tray.visible=false}catch(e){}return r}}
 if(obBuild())obRender();
+// phone shop cards: text that does not fit ends on a whole word with "…" (the full text is one tap away and in the aria-label)
+{const _os=obShop;obShop=function(){_os.apply(this,arguments);if(!phOn()||PHONE.land)return;
+  document.querySelectorAll('#ob #pshop .fx').forEach(e=>{if(!e.clientHeight||e.scrollHeight<=e.clientHeight+1)return;const w=e.textContent.replace(/[\s.,;:]+$/,'').split(/\s+/);
+    while(w.length>2&&e.scrollHeight>e.clientHeight+1){w.pop();e.textContent=w.join(' ').replace(/[.,;:]+$/,'')+'…'}})};bfShop=obShop}

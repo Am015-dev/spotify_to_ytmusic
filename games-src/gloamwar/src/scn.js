@@ -20,16 +20,17 @@
   // the tabletop (tab2.js, TABLETOP2-CHECK.md): every id builds ONE table state; checks read the table objects, not text panels
   var shown = function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }); };
   var pulses = function () { return shown('#t2tray .pulse, #t2rim .pulse, #t2mat .pulse, #t2bt .pulse, #company.t2pulse').length + document.querySelectorAll('#t2L path.pulse').length; };
-  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return ic === 4 && w >= 4 && w <= 10 || 'icons ' + ic + ' words ' + w; };
+  var budget = function () { var ic = shown('#t2top button').length, say = (document.querySelector('.t2say') || {}).textContent || ''; var w = say.trim() ? say.trim().split(/\s+/).length : 0; return (window.PH && PH.on ? ic >= 2 && ic <= 4 : ic === 4) && w >= 4 && w <= 10 || 'icons ' + ic + ' words ' + w; };
   var onePulse = { kind: 'fn', name: 'one thing pulses', fn: function () { var n = pulses(); return n === 1 || 'pulses ' + n; } };
   var budgetC = { kind: 'fn', name: '4 icons + 1 sentence (4-10 words)', fn: budget };
   var sayPh = function (k) { return { kind: 'fn', name: 'the one sentence names the ' + k + ' phase', fn: function () { var s = document.querySelector('#t2mat .t2say'); return s && s.getAttribute('data-ph') === k && s.getAttribute('data-ph') === T2.STEPS[T2.phase().i][0] || 'sentence phase ' + (s && s.getAttribute('data-ph')); } }; };
   var noInd = { kind: 'fn', name: 'no counters, pills, phase strip or seat token', fn: function () { return !shown('.t2pl, .t2seat, .t2steps, .t2st, #t2edge .t2ed, .t2rcp, #t2tray .dw, .bhd, .bneed').length || 'indicator visible'; } };
+  function diceTab() { if (window.PH && PH.on) { PH.tab = 'dice'; render(); } }   // phone: the dice are one of the sheet's three tabs
   function actNow() { SIMPLE.pending = null; UI.hold = false; T2.sel = -1; T2.from = null; SIMPLE.cur = SIMPLE.decide(); render(); }
   function liftUse(a) { var me = UI.side, m = validMoves(G).filter(function (x) { return x.t === 'die' && x.a === a && !x.as; })[0]; if (m) { T2.sel = m.i; render(); return m.i; } return -1; }
   function liftFace(f) { var me = UI.side, i = G.dice[me].findIndex(function (x, k) { return x === f && !G.used[me][k]; }); if (i >= 0) { T2.sel = i; render(); } return i; }
   GXS.add({ id: 'gw-table', name: 'The table', ask: 'Does it look like a board game on a table: board, tracks, dice tray, cards?', seed: 6, when: booted,
-    setup: function () { chapterAct('c09', 6); actNow(); return wait(400); },
+    setup: function () { chapterAct('c09', 6); actNow(); diceTab(); return wait(400); },
     checks: [{ kind: 'visible', sel: '#t2road .pawn', name: 'relic on the Furnace Road' }, { kind: 'visible', sel: '#t2corr', name: 'corruption track' }, sayPh('act'), { kind: 'visible', sel: '#t2tray .t2d', name: 'a die in the tray' },
       noInd, { kind: 'visible', sel: '#t2goal', name: 'goal track printed on the border' }, budgetC, onePulse,
       { kind: 'fn', name: 'no turn rail, dock or banner', fn: function () { return !shown('#srail li, #sdock .sbtn, #pbeat.on, #toast.on').length || 'old chrome visible'; } },
@@ -40,7 +41,7 @@
   GXS.add({ id: 'gw-army', name: 'An army lifted', ask: 'Gold = march, red = attack: can you tell where it may go?', seed: 6, when: booted,
     setup: function () { chapterAct('c09', 6); actNow(); if (liftUse('amove') >= 0 || liftUse('attack') >= 0) { var tg = T2.targets(), r = Object.keys(tg.r).filter(function (x) { return tg.r[x].some(function (a) { return a.kind === 'from'; }); })[0]; if (r) { T2.from = r; render(); } } return wait(400); },
     checks: [{ kind: 'fn', name: 'home + destinations glow', fn: function () { return document.querySelectorAll('#t2L .t2g.home').length === 1 && document.querySelectorAll('#t2L .t2g.go, #t2L .t2g.atk').length >= 1 || 'glows ' + document.querySelectorAll('#t2L .t2g').length; } }, budgetC,
-      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], assist: function () { return document.querySelector('[data-sp="0"]'); }, idle: function () { return !document.querySelector('[data-sp]'); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
+      { kind: 'play', name: 'tapping a destination plays the march', snap: function () { return G.log.length; }, steps: [{ sel: '#t2L .t2g.go, #t2L .t2g.atk' }], assist: function () { return document.querySelector(window.PH && PH.on ? '#phSheet[data-mode=ask] .twr' : '[data-sp="0"]'); }, idle: function () { return !(T2.split && T2.split.length); }, verify: function (b, a) { return a > b || 'nothing played'; } }] });
   GXS.add({ id: 'gw-battle', name: 'Battle tray', ask: 'Do both armies roll dice beside the region, hits lit?', seed: 3, when: booted,
     setup: function () {
       chapterAct('c09', 3); G.A.ottercrag = { pt: [2, 0, 0] }; G.A.ferrystone = { hl: [3, 1, 1] }; G.pol.hl.s = 0; G.pol.hl.a = true;
@@ -108,7 +109,7 @@
     toAct('D'); SIMPLE.checkT = G.turn; SIMPLE.rollT = G.turn; SIMPLE.pending = null; SIMPLE.cur = SIMPLE.decide(); render();
   }
   GXS.add({ id: 'gw-event', name: 'Fate card', ask: 'Is a fate card dealt onto the table, and does tapping it show its two choices?', seed: 7, when: booted,
-    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; actNow(); ARC.evCard(); render(); return wait(500); },
+    setup: function () { chapterAct('c06', 7); G.scn.arc.ev.t = G.turn; actNow(); ARC.evCard(); render(); diceTab(); return wait(500); },
     checks: [{ kind: 'visible', sel: '#t2fate', name: 'fate card on the table' }, onePulse,
       { kind: 'tap', sel: '#t2fate', name: 'tap reads the card', state: function () { return !!document.querySelector('#arcev [data-primary]'); }, expect: function (b, a) { return b === false && a === true || 'no fate choices'; } }] });
   // director camera (director.js, CAMERA-CHECK.md): a rival shot frozen mid-hold, and a battle frozen on its dice beats
