@@ -610,3 +610,129 @@ html:has(.gx-drawer.on) .gxst-qfix{visibility:hidden}
 /* PC text floor 16 px: later base rules had put these back under 16 */
 @media (min-width:1000px){html body .trow .ab small,html body .cc i,html body #line .coach,html body #terr .tl,html body #terr .tl small,html body #terr .tl b,html body #terr .sep,html body .gain,html body .gain.best,html body .gxc-sc-title{font-size:16px!important}html body .gxc-lock{font-size:16px!important}}
 @media (min-width:1000px){html body #rs p.why,html body #rs table.st.why th,html body #rs table.st.why td,html body #rs td.src span,html body #rs p.note{font-size:16px!important}}
+#goal li{list-style:none;display:flex;align-items:center;gap:10px;margin:8px 0}#goal ul{padding-left:0}#goal li svg{width:36px;height:36px;flex:0 0 auto}#goal .big{width:100%}
+
+/* ==== PHONE LOOK (PHONE-LOOK.md; owner 21 Dec 2026 "unreadable, very tiring"): light, calm, one highlighted next step. Everything under 1000 px. ==== */
+@media (max-width:999px){
+  :root{--gx-bg:#dfe8dc;--gx-bar:#f7f8f3;--gx-panel:#f7f8f3;--gx-ink:#1f2e26;--wm-ln:#c5d0c4;--wm-mut:#4b5a51;--wm-go:#2c6b3f;--wm-hi:#e6a52e;--gxh-bg:#fff;--gxh-ink:#1f2e26;--gxh-accent:#e6a52e;--gxh-glow:#e6a52e;--gxh-btn:#2c6b3f;--gxh-btn-ink:#fff}
+  .gxst-card,.gxst-q{--gxst-bg:#f7f8f3;--gxst-ink:#1f2e26;--gxst-head:#2c6b3f;--gxst-on:#fff}
+  html.wm-coach body .gain.best,html.wm-cb body .gain.best{background:var(--wm-hi);color:#1f2e26;border:0}
+  html,html body{background:#dfe8dc;color:var(--gx-ink)}
+  /* top bar: turn, then Tip, Scores, Menu */
+  html body .gx-bar{background:#f7f8f3;color:var(--gx-ink);border-bottom:1px solid var(--wm-ln);padding:2px 8px;gap:6px}
+  html body #hintsB,html body #tutQ,html body .gx-bar [data-gx="rulesd"],html body .gxst-q{display:none!important}
+  html body .gx-bar .gx-ibtn{background:none;color:var(--gx-ink);border:0;box-shadow:none;min-width:48px}
+  html body .gx-bar .gx-ibtn svg{margin:0;filter:none}
+  html body #bulbbtn::after{content:none}
+  html body #bulbbtn svg{fill:#ffd766;stroke:#6b4a00}
+  .pill{background:none;color:var(--gx-ink);font-size:16px;padding:4px 6px}
+  /* board */
+  html body .gx-board,html body .gx-board.hasart{background:#dfe8dc!important}
+  #map .hx polygon:first-child{filter:none}
+  #map .tk.lbl{opacity:1}
+  #map .hx.pvlit,#map .hx.pvlit polygon:first-of-type,#map .hx.pvlit>polygon,#map .hx.pvbrk,.pvring{filter:none}
+  .pvring{stroke:#2c6b3f;stroke-width:3.5}.pvring.brk{stroke:#a8371f}
+  #map .spot{fill:rgba(255,255,255,.6);stroke:#6f9a7b;stroke-width:2;animation:none}
+  #map .spot.best{fill:#fbe6b8;stroke:#c98a14;stroke-width:3}
+  #map .gring{stroke:#e6a52e}
+  #map .ring{fill:none;stroke:#e6a52e;stroke-width:5;animation:none}
+  #map.dimtok .hx:not(.tgt){opacity:.55}
+  .pvb.up rect{fill:#2c6b3f;stroke:#fff}
+  .pvb.quiet rect{fill:none;stroke:none}.pvb.quiet text{fill:#2c5a3a}.pvb.quiet.dn text{fill:#a8371f}
+  /* score strip */
+  html body #seats{top:6px!important;left:8px;right:84px;gap:6px}
+  html body .seat,html body .acn{background:#f7f8f3;color:var(--gx-ink);border:1px solid var(--wm-ln);min-height:44px;font-size:16px!important;padding:4px 12px}
+  html body .seat.on{background:#fff}
+  html body .seat.cur{box-shadow:0 0 0 2px var(--wm-go)}
+  .seat .dot{display:none}
+  html body #acorn,html.wm-clean body #acorn{top:6px}
+  html body .acn{padding:4px 12px 4px 4px;border-radius:999px}
+  html body .anib{display:none}
+  html.wm-anio body #cards,html.wm-anio body #terr{background:#f7f8f3;border-color:var(--wm-ln)}
+  html body .cc,html.wm-anio body .cc{background:#fff;border-color:var(--wm-ln)}
+  html body .cc i,html body #terr .tl,html body #terr .sep{color:var(--gx-ink)}
+  html body .cc b,html body .tc b,html body #terr .tl .me{color:#2c6b3f}html body .cc .rv,html body .tc .rv,html body #terr .tl .riv{color:#a8371f}
+  /* re-centre only, and only after the valley was moved */
+  html body #zoom{display:none}html.wm-panned body #zoom{display:flex}#zoutB,#zinB{display:none}
+  html body .zb{background:#f7f8f3;color:var(--gx-ink);border-color:var(--wm-ln)}
+  /* the one instruction */
+  html body #line{left:8px;right:8px;bottom:8px;background:none;box-shadow:none;color:var(--gx-ink);justify-content:center;text-align:center;font-size:18px;font-weight:700;padding:4px 8px;min-height:36px}
+  html.wm-panned body #line{right:58px}
+  html body #line .stepn{display:none}
+  html body #line .stept{flex:0 1 auto;white-space:normal}
+  html body #line.banl{background:none;color:#2c6b3f}
+  html body #line.rivl{background:#fff;border:1px solid var(--wm-ln);box-shadow:none;font-size:16px;font-weight:600}
+  html body #pv{left:8px;right:8px}
+  html body .vd,html body .vd.good,html body .vd.okay,html body .vd.poor,html body .vd.riv{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:none;font-size:16px;font-weight:600}
+  html body .vd .rivl{color:var(--wm-mut)}
+  html body .pop,html body .pop.hab,html body .pop.neg,html body .pop.acorn{background:#2c6b3f;color:#fff;text-shadow:none;font-size:18px}html body .pop.neg{background:#a8371f}
+  html body #toast,html body #whyc{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:0 4px 14px rgba(31,46,38,.18)}
+  #edgea .ea{background:#fff;color:#2c5a3a;border-color:#6f9a7b;box-shadow:none;animation:none}
+  /* dock */
+  html body .gx-app .gx-dock{position:relative;background:#f7f8f3;color:var(--gx-ink);border-color:var(--wm-ln)}
+  html body .pair,html body .pair.live{background:#fff;box-shadow:inset 0 0 0 1px var(--wm-ln);padding:6px 2px 4px;gap:2px;border-radius:12px;justify-content:space-between}
+  html body .pair.top{box-shadow:inset 0 0 0 3px var(--wm-hi)}
+  html body .pair:not(.live) .mt:disabled,html body .pair:not(.live) .mk:disabled{opacity:.55}
+  html body .gain,html body .gain.nil{background:none;border:0;color:var(--wm-mut);font-size:15px!important;padding:2px 6px}
+  html body .gain.best{background:var(--wm-hi);color:#1f2e26}
+  html body .mk i{color:var(--gx-ink);font-size:15px!important}
+  html body .ab{background:#fff;color:var(--gx-ink);border:1px solid #93a596;font-size:16px}
+  html body .ab.pri{background:var(--wm-go);color:#fff;border-color:transparent}
+  .hint1{font-size:16px;opacity:1}
+  html body #rinset{left:6px!important;right:6px!important;top:6px!important;bottom:6px!important;width:auto;height:auto;padding:6px 6px 26px;background:#edf2ea;border:1px solid var(--wm-ln);box-shadow:none;z-index:6}
+  html body #rinset span{color:var(--gx-ink);font-size:15px;bottom:4px}
+  html body #rinset .nwr{stroke:#e6a52e;stroke-width:8}
+  /* sheets: goal, why, result, setup, pass */
+  #goal{background:rgba(31,46,38,.35)}
+  #goal .gcard,#whyp,html body .rbox,html body .tbox,html body .pbox{background:#f7f8f3!important;color:var(--gx-ink);border:1px solid var(--wm-ln);box-shadow:0 8px 28px rgba(31,46,38,.22)}
+  #goal li,#goal .g1{font-size:17px}
+  html body #start:not(.front),html body #rs,html body #pass{background:#dfe8dc!important}
+  html body #start:not(.front) .logo{color:inherit}html body .ttop .logo{color:#f7f8f3}
+  html body .big{background:var(--wm-go);color:#fff}
+  html body .big small{opacity:1}
+  html body .sg{background:#fff;border-color:#93a596}html body .sg.on{background:#2c6b3f;color:#fff}
+  .stand li,html body #rs .stand li{background:#fff;color:var(--gx-ink);border:1px solid var(--wm-ln)}html body #rs .stand li.w{background:#fbe6b8;border-color:#c98a14}
+  html body #rs .st,html body #rs .st td,html body #rs .st th,html body #rs .st td.src span,html body #rs .note{color:var(--gx-ink)!important}
+  html body #rs .st.why td.best b{color:#2c6b3f}
+  .cfinal{background:#fff}.qline{color:var(--wm-mut)}
+  /* title: the painting, then one light panel */
+  html body #start.front{padding-left:0;padding-right:0;padding-bottom:0}
+  #start.front::after{display:none}
+  html body .tbot{width:100%;box-sizing:border-box;margin:0;background:#f7f8f3;color:var(--gx-ink);border-radius:20px 20px 0 0;padding:16px 16px max(16px,var(--sab,env(safe-area-inset-bottom,0px)))}
+  html body .tbot .big{box-shadow:none;order:-1}
+  html body .tbot .tnew,html body .tbot .gxt-menu{background:#fff!important;color:#2c6b3f!important;border:2px solid #2c6b3f!important}
+  html body .tbot .ab{background:#fff;border-color:#93a596;backdrop-filter:none}
+  html body .tsize{text-shadow:none}
+  html body .tsz{background:#fff;border-color:#93a596}html body .tsz.on{background:#dcebdd;color:#1f4d2d;border-color:#2c6b3f}
+}
+@media (max-width:999px) and (orientation:portrait){
+  /* one dock height on every step, so the valley never jumps */
+  html body .gx-app .gx-dock{height:calc(228px + var(--sab,env(safe-area-inset-bottom,0px)));box-sizing:border-box}
+  html body .gx-dock-body{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:8px 8px calc(8px + var(--sab,env(safe-area-inset-bottom,0px)))!important}
+  html body #mk{flex:1 1 0;min-height:0;gap:6px;grid-template-rows:minmax(0,1fr)}
+  html body #mk .pair{min-height:0}
+  html body #mk .mt{flex:1 1 0;min-height:44px;height:auto}html body #mk .mt svg{height:100%;max-height:92px;width:100%}
+  html body #mk .mk{flex:0 0 auto}html body #mk .mk svg{width:54px!important;height:54px!important}
+  html body #acts{margin:0;height:auto;min-height:0;max-height:none}html body #acts:empty{display:none}
+  /* pick step: acorn / sweep sit on the instruction row, so the four cards keep their size; two or more buttons get their own row */
+  html:not(.wm-placing) body .gx-dock,html:not(.wm-placing) body .gx-dock-body{overflow:visible!important}
+  html:not(.wm-placing) body #acts{position:absolute;right:8px;bottom:calc(100% + 6px);z-index:4}
+  html:not(.wm-placing) body #board:has(+ .gx-dock #acts .ab) #line{right:116px;bottom:12px}
+  html:not(.wm-placing) body #board:has(+ .gx-dock #acts .ab + .ab) #line{right:8px;bottom:56px}
+  html.wm-placing body #mk{display:none}
+  html.wm-placing body #acts{flex:1 1 auto;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:10px}
+  html.wm-placing body #acts .held{flex:1 0 100%;justify-content:center;gap:16px;margin:0}
+  html.wm-placing body #acts .held svg{height:96px!important;width:auto}
+  html.wm-placing body #acts .ab{min-height:52px;font-size:17px;padding:6px 18px}
+  html.wm-placing body #acts .ab.rb{width:52px;padding:0;font-size:24px}
+  html.wm-placing body #acts .ab.pri{flex:1 1 auto}
+}
+/* very short phones: a lower dock, so the valley keeps over 55% of the screen */
+@media (max-width:999px) and (orientation:portrait) and (max-height:620px){
+  html body .gx-app .gx-dock{height:calc(196px + var(--sab,env(safe-area-inset-bottom,0px)))}
+  html body #mk .pair{display:flex}
+  html body #mk .mk svg{width:44px!important;height:44px!important}html body #mk .mk i{font-size:14px!important}
+  html.wm-placing body #pv{position:absolute!important;left:8px;right:8px;bottom:10px!important;z-index:4}
+  html.wm-placing body #acts .held svg{height:80px!important}
+}
+html:has(.gx-drawer.on) #zoom{visibility:hidden}   /* no zoom buttons peeking out under an open panel */
