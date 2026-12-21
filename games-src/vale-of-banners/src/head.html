@@ -407,6 +407,24 @@ html body .gx-bar #barchips{display:flex;gap:4px;flex:0 1 auto;min-width:0;width
 @media (min-width:1000px){html body .gx-drawer .gx-row-l small,html body .gxc-path .gxc-act small,html body .gx-drawer small{font-size:16px!important}}
 #barchips .och,#barchips .och .oh>b,#barchips .och .pts{color:#fff4d8!important}
 html body .gx-bar #barchips .och,html body .gx-bar #barchips .oh{display:flex!important}html body .gx-bar #barchips .ban,html body .gx-bar #barchips .pts,html body .gx-bar #barchips .lead{display:inline-block!important}
+/* phone: Hints lives in Menu; two equal score chips with names; storage labels get their own width */
+#hintM{display:none}
+@media (max-width:600px){
+  html body .gx-bar #hintT{display:none}#hintM{display:inline-flex}
+  html body .gx-bar #barchips{flex:1 1 0}html body .gx-bar .gx-sp{flex:0 0 0}
+  html body .gx-bar #barchips .och{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px}
+  html body .gx-bar #barchips .oh{min-width:0;gap:4px}
+  html body .gx-bar #barchips .oh>b{display:block!important;font-size:13px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  html body .gx-bar #barchips .pts{font-size:16px!important}
+  html body .gx-bar #barchips .ban,html body .gx-bar #barchips .oh .lead{display:none!important}
+}
+@media (max-width:640px) and (orientation:portrait){
+  #store{justify-self:stretch;min-width:0}#store .slot{flex:1 1 0;width:auto;min-width:44px;max-width:74px}
+  #store .tilebtn.lab .tlab{max-width:74px;padding:0 3px;box-sizing:border-box;box-shadow:none;overflow:hidden;text-overflow:ellipsis}
+}
+/* phone lesson chip sits right under the glowing stall tile, with an arrow on it */
+.gxst-card.gxst-inslot.gxst-min{overflow:visible}
+.gxst-card.gxst-inslot.gxst-min::before{content:'';position:absolute;top:-9px;left:var(--vb-ax,40px);margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#ffd23a}
 :root{--gxst-z:45}   /* the lesson card floats under the game's own tile dialog, so the dialog's Take button is never covered */
 </style>
 </head>
