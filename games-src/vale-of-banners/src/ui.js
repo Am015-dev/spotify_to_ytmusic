@@ -86,7 +86,13 @@ function toastPos() {
 }
 function toastOff() { clearTimeout(toast.t); $('#toast').classList.remove('on'); var dh = document.querySelector('.gx-dock-head'); dh && dh.classList.remove('toasting'); }
 /* one caption line = what is happening now (rival steps) */
-function setCap(msg) { UI.cap = msg; var pr = $('#prompt'); if (pr && G && !isHuman(VB.actor(G))) pr.textContent = msg; }
+try { UI.speed = localStorage.getItem('vob_speed') === 'fast' ? 'fast' : 'relaxed'; } catch (e) { UI.speed = 'relaxed'; }
+function rvMs(relaxed, fast) { return UI.fast ? 0 : UI.quick ? 150 : UI.speed === 'fast' ? fast : relaxed; }   /* a rival step's reading time; a tap (UI.quick) cuts it short */
+function hold(t0, relaxed, fast) { return new Promise(function (r) { (function f() { var left = t0 + rvMs(relaxed, fast) - Date.now(); if (left <= 0) return r(); setTimeout(f, Math.min(left, 50)); })(); }); }   /* re-reads rvMs, so a tap works at once */
+function capRest() { return UI.cap ? hold(UI.capT || 0, 1300, 600) : Promise.resolve(); }   /* the caption on show has been up long enough to read */
+function capNext(msg) { return capRest().then(function () { setCap(msg); }); }
+function noteOff() { if (!UI.note) return; UI.note = null; clearTimeout(lineSay.t); $('#prompt').classList.remove('note'); }
+function setCap(msg) { UI.cap = msg; UI.capT = Date.now(); noteOff(); var pr = $('#prompt'); if (pr && G && !isHuman(VB.actor(G))) pr.textContent = msg; }
 function say(text, who) {   /* a character speaks: code-drawn portrait + one line (story beats, reactions) */
   if (!text || UI.fast || QS.get('scn')) return; var c = who || VSTORY.guide, g = $('#guide');   /* test scenarios (?scn=) audit the still board */
   if (!g) { g = h('div', { id: 'guide', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(g); }
@@ -131,14 +137,14 @@ function coachCheck(m, s, evs) {   /* after a move (m by seat s, events evs) and
   }
   if (G.over) coach('season');
 }
-function stepMs() { return UI.fast ? 0 : UI.quick ? 90 : animMs(300); }   /* rival beats: brisk (~2 s a turn), a tap makes them near-instant */
 function turnBanner() {
   if (!G || G.over) return; var a = VB.actor(G), hu = G.seats.filter(function (s) { return s.human; }).length;
   var txt = isHuman(a) ? (hu > 1 ? G.seats[a].name + ', your turn' : 'Your turn') : G.seats[a].name + '\'s turn';
   var b = $('#tbanner'); if (!b) { b = h('div', { id: 'tbanner', 'aria-hidden': 'true' }); document.body.appendChild(b); }
   b.innerHTML = ''; b.appendChild(h('span', { text: txt })); b.appendChild(h('span.rds', {}, G.P[a].dice.map(function (v) { return h('span.rd', { text: v }); }))); b.style.setProperty('--sc', VB.SEATCOL[a] || '#2a2014');
   try { var orr = $('#opp').getBoundingClientRect(); if (orr.height) { b.style.top = Math.round(orr.top + orr.height / 2) + 'px'; b.classList.add('top'); } else if (L.tiny) { var brr = document.querySelector('.gx-bar').getBoundingClientRect(); b.style.top = Math.round(brr.top + brr.height / 2) + 'px'; b.classList.add('top'); } } catch (e) { }   /* very short phones (no strip): over the top bar; it lets taps through */   /* sit over the rival strip: never over a glowing target */
-  UI.hold = UI.fast ? 0 : Date.now() + animMs(isHuman(a) ? 900 : 500);
+  UI.hold = UI.fast ? 0 : Date.now() + animMs(1000);
+  if (L.tabs) { b.style.top = '40%'; b.classList.remove('top'); if (isHuman(a) && hu < 2) { b.classList.remove('on'); if (!UI.fast && !QS.get('scn')) sfx('dice'); return; } }   /* phones: over the board centre, never the strip or tabs; your own turn is already in the strip */
   if (UI.fast || QS.get('scn')) return; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); sfx('dice'); rollDice(b, G.P[a].dice);
 }
 function describe(m, s) {
@@ -155,11 +161,14 @@ function describe(m, s) {
   return n + ' is thinking...';
 }
 function aiPlay(m) {
-  var s = VB.actor(G); setCap(describe(m, s)); if (L.tabs && (m.k === 'take' || m.k === 'grab' || m.k === 'buy') && UI.tab !== 'market' && !UI.pinTab) { UI.tab = 'market'; render(); }
+  var s = VB.actor(G), g0 = G, quiet = m.k === 'end' || m.k === 'place';   /* a build is captioned with its card, the end of a turn needs no words */
   var id = (m.k === 'take' || m.k === 'grab') ? 'mt-' + m.v + '-' + m.slot : m.k === 'buy' ? 'bl-' + m.slot : null, el = id && document.getElementById(id);
-  if (el) el.classList.add('aipick');
   UI.busy = true;
-  setTimeout(function () { UI.busy = false; if (el) el.classList.remove('aipick'); if (!G || G.over || isHuman(VB.actor(G))) return; doMove(m); }, m.k === 'end' ? Math.round(stepMs() * .6) : stepMs());
+  capRest().then(function () {
+    if (G !== g0 || quiet) return; setCap(describe(m, s)); if (el) el.classList.add('aipick');
+    if (id && !rectOf(id)) takePeek(m, s);   /* phone, market tab closed: show the tile on a card, never switch the tab */
+    return hold(Date.now(), id && !rectOf(id) ? 1300 : 700, id && !rectOf(id) ? 600 : 300);
+  }).then(function () { if (el) el.classList.remove('aipick'); if (G !== g0) return; UI.busy = false; if (!G || G.over || isHuman(VB.actor(G))) return; doMove(m); });
 }
 /* ---------------- turn flow + scoring you can see (tracker, sources, previews, best badges, move rating, beats) ---------------- */
 var SRC_LBL = { region: 'regions', colour: 'colours', animals: 'animals', goods: 'goods sold', tower: 'tower', lore: 'lore', other: 'mines & lore', e_silver: 'silver left', e_goods: 'goods left', e_workers: 'workers', e_lore: 'end lore', end: 'end count' };
@@ -263,9 +272,9 @@ function beat(title, line, cls, ms) { UI.beats = UI.beats || []; UI.beats.push({
 function beatsRun(then) {   /* show queued beat cards one after another; the next turn waits for them */
   var q = UI.beats || []; UI.beats = []; if (q.length && !popupsOk() && !UI.fast && !QS.get('scn')) { var b0 = q[q.length - 1]; lineSay(b0.title + '. ' + (b0.line || '').split('\n').join(' ')); UI.lastBeat = b0; then && then(); return 0; }
   if (UI.fast || QS.get('scn') || !q.length) { q.forEach(function (b) { UI.lastBeat = b; }); then && then(); return 0; }
-  var total = 0; q.forEach(function (b) { b.ms = animMs(Math.max(b.ms || 0, readMs(b.title + ' ' + (b.line || '')))); total += b.ms; });
+  var total = 0; q.forEach(function (b) { b.ms = (/^turn/.test(b.cls) ? 2600 : Math.max(b.ms || 0, readMs(b.title + ' ' + (b.line || '')))) * (UI.speed === 'fast' ? .5 : 1); total += b.ms; });
   UI.hold = Date.now() + total + animMs(1000);
-  var el = $('#beat'); if (!el) { el = h('div', { id: 'beat', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(el); el.addEventListener('click', function () { UI.beatSkip && UI.beatSkip(); }); }
+  var el = $('#beat'); if (!el) { el = h('div', { id: 'beat', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(el); }
   var i = 0;
   (function next() {
     clearTimeout(UI.beatT); if (i >= q.length) { el.classList.remove('on'); UI.beatSkip = null; then && then(); return; }
@@ -287,8 +296,8 @@ function me() { return G.P[UI.view]; }
 function isHuman(s) { return G.seats[s] && G.seats[s].human; }
 function myTurn() { return G && !G.over && isHuman(VB.actor(G)) && !UI.busy && !tvOpen(); }
 function tvOpen() { return !$('#tv').hidden; }
-function animMs(x) { if (UI.fast) return 0; var k = rivalNow() ? (UI.quick ? 0.15 : 0.55) : 1; try { return Math.round(GX.animMs(x) * k); } catch (e) { return Math.round(x * k); } }
-function rivalNow() { try { return !!G && !G.over && !isHuman(VB.actor(G)) && !(UI.mode === 'tutorial' && !UI.tutAi); } catch (e) { return false; } }   /* rival animations run at about half length */
+function animMs(x) { if (UI.fast) return 0; var k = rivalNow() ? (UI.quick ? 0.15 : UI.speed === 'fast' ? 0.55 : 1) : 1; try { return Math.round(GX.animMs(x) * k); } catch (e) { return Math.round(x * k); } }
+function rivalNow() { try { return !!G && !G.over && !isHuman(VB.actor(G)) && !(UI.mode === 'tutorial' && !UI.tutAi); } catch (e) { return false; } }   /* rival steps: Relaxed = full length, Fast = about half, a tap = near-instant */
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function save() { try { if (G && !G.over && UI.mode === 'quick') localStorage.setItem('vob_save', JSON.stringify(G)); } catch (e) { } }
 function hasSave() { try { return !!localStorage.getItem('vob_save'); } catch (e) { return false; } }
@@ -316,10 +325,11 @@ function layout() {
   opp.style.cssText = (tiny ? 'display:none;' : '') + 'left:' + pad + 'px;top:' + pad + 'px;right:' + pad + 'px;height:' + (oppH - 6) + 'px';
   if (wide) {   /* market as a 2-column block on the left, estate on the right */
     var mw = Math.min(W * 0.4, 470), cols = 3, rows = 3;
-    var hexM = Math.max(30, Math.min(84, Math.floor((mw - 8 * cols) / cols - 10), Math.floor(((H - oppH - pad * 2) / rows - 60) / (n * 1.18))));
+    var hexM = Math.max(30, Math.min(120, Math.floor((mw - 8 * cols) / cols - 10), Math.floor(((H - oppH - pad * 2) / rows - 60) / (n * 1.18))));
     mk.style.cssText = 'left:' + pad + 'px;top:' + oppH + 'px;width:' + mw + 'px;grid-template-columns:repeat(' + cols + ',1fr);--hex:' + hexM + 'px';
-    var ew = W - mw - pad * 3, eh = H - oppH - pad;
-    L.ex = mw + pad * 2; L.ey = oppH; L.ew = ew; L.eh = eh;
+    var gut = 0; try { gut = W >= 1300 && GXST.active() ? 250 : 0; } catch (e) { }   /* room for the lesson card beside the stalls (lessons.js) */
+    L.gut = gut; var ew = W - mw - gut - pad * 3, eh = H - oppH - pad;
+    L.ex = mw + gut + pad * 2; L.ey = oppH; L.ew = ew; L.eh = eh;
   } else if (phoneTabs()) {   /* phone portrait: one big view at a time (estate / market / rival) behind tabs */
     var tabsY = oppH, top = oppH + 50, avail = H - top - pad; ensureTabs(tabsY, pad);
     mk.style.display = UI.tab === 'market' ? '' : 'none'; es.style.display = UI.tab === 'estate' ? '' : 'none'; var rv = ensureRival(); rv.style.display = UI.tab === 'rival' ? '' : 'none';
@@ -466,6 +476,7 @@ function renderMarket() {
     lt.appendChild(h('button.tilebtn' + (ok ? '.glow' : '') + (ok && hints() && takeValues().best === 'bl-' + k ? '.bestt' : ''), { type: 'button', id: 'bl-' + k, 'aria-label': VB.tileName(t) + ' in the back lane', onclick: function () { tapBlack(k); } }, [hexEl(t)]));
     labelled(lt.lastChild, t);
   });
+  var lh = parseInt(mk.style.getPropertyValue('--hex'), 10) || 0, ln = lt.children.length; if (!mk.classList.contains('ph') && ln) lane.style.setProperty('--hex', Math.max(30, Math.min(lh, 84, Math.floor((mk.clientWidth - 60) / ln - 8))) + 'px');
   lane.appendChild(lt); mk.appendChild(lane);
 }
 function startTab() {   /* a turn opens where the first move is: the Market when nothing in storage can be built yet */
@@ -549,6 +560,7 @@ function renderDock() {
   var wl = p.workers - (mt ? bumpUsed() : 0);
   rr.appendChild(h('span.res.meep' + (mt && wl > 0 ? '.can' : ''), { id: 'r-workers', title: 'Workers', 'data-drag': mt && wl > 0 ? 'meeple' : null, 'data-idx': 0, 'aria-label': RESTIP.workers + ' You have ' + wl + '.', onclick: resTap('workers') }, [h('i', { html: MEEPLE }), h('span.rw', { text: wl + (wl === 1 ? ' worker' : ' workers') })]));
   rr.appendChild(h('span.res.vpchip', { id: 'r-vp', title: 'Points', 'aria-label': RESTIP.vp, onclick: resTap('vp') }, [h('span.rw', { text: p.vp + ' pts' })]));
+  var le = $('#lastev'); le.innerHTML = ''; le.hidden = !(UI.evs || []).length; if (!le.hidden) { le.appendChild(h('h3', { text: 'Last moves' })); le.appendChild(h('ul', {}, UI.evs.slice().reverse().map(function (x) { return h('li', { text: x }); }))); }   /* wide dock only (css) */
   /* actions */
   var ac = $('#acts'); ac.innerHTML = '';
   if (G.over) { ac.appendChild(h('button.btn', { type: 'button', id: 'resB', text: 'See the result', onclick: showResult })); return; }
@@ -607,7 +619,7 @@ function showTile(t, acts, note) {
   var tv = $('#tv'); tv.innerHTML = '';
   var c = h('div.card', { role: 'dialog', 'aria-label': VB.tileName(t) });
   var big = hexEl(t, { size: 110 });
-  c.appendChild(h('div.tbig', {}, [big, h('div', {}, [h('h2', { text: VB.tileName(t) }), h('p', { text: VB.COLNAME[t.t] })])]));
+  c.appendChild(h('div.tbig', {}, [big, h('div', {}, [h('h2', { text: VB.tileName(t) }), VB.COLNAME[t.t].toLowerCase() === VB.tileName(t).toLowerCase() ? null : h('p', { text: VB.COLNAME[t.t] })])]));
   plainText(t).forEach(function (ln) { c.appendChild(h('p', { text: ln })); });
   if (note) c.appendChild(h('p.tip', { text: note }));
   var ac = h('div.acts');
@@ -731,9 +743,10 @@ function doMove(m) {
   var s = VB.actor(G), src = srcFor(m, s), prevCell = UI.lastCell; UI.wasBuild = isHuman(s) && VB.validMoves(G).some(function (x) { return x.k === 'place'; });
   try { if (isHuman(s) && GX.undo) { } } catch (e) { }
   try { if (hints()) rateBefore(m); } catch (e) { }
-  var r = VB.performMove(G, m); if (!r.ok) { sfx('bad'); toast('That move is not allowed.'); render(); return Promise.resolve(); }
+  var said = m.k === 'end' || m.k === 'skip' ? '' : describe(m, s).replace(/^You (\w+?)s\b/, 'You $1'), r = VB.performMove(G, m); if (!r.ok) { sfx('bad'); toast('That move is not allowed.'); render(); return Promise.resolve(); }
   r.ev.forEach(function (ev) { if (ev.e === 'score') { srcAdd(ev.p, ev.why, ev.n); srcLogAdd(ev); if (UI.tutAi && ev.p !== 0) { var rt = UI.rvTut = UI.rvTut || { pts: 0, region: 0, colour: 0 }; rt.pts += ev.n; if (ev.why === 'region') rt.region++; if (ev.why === 'colour') rt.colour++; } } });
   if (m.k === 'end' && isHuman(s)) { var rl = UI.mode === 'tutorial' ? { k: 'okay', t: '' } : rateLine(); UI.lastRate = rl; try { coach('turnover'); } catch (e) { } if (hints() && UI.mode !== 'tutorial') beat('Turn over', rl.t, 'turn ' + rl.k); }
+  if (said) { var pt = r.ev.reduce(function (n, ev) { return n + (ev.e === 'score' && ev.p === s ? ev.n : 0); }, 0); UI.evs = (UI.evs || []).concat(said + (pt ? ': +' + pt : '')).slice(-3); }
   if (UI.die != null && G.P[s].used[UI.die]) UI.die = null;
   if (UI.bump && typeof m.die === 'number' && G.P[s].used[m.die]) delete UI.bump[m.die]; if (m.k === 'end') UI.bump = {};
   UI.busy = true; UI.sel = null;
@@ -741,10 +754,11 @@ function doMove(m) {
   if (L.tabs && isHuman(s) && (m.k === 'take' || m.k === 'buy' || m.k === 'grab') && !(typeof GXT !== 'undefined' && GXT.running())) UI.tab = 'estate';
   try { if (UI.mode === 'tutorial' && typeof GXT !== 'undefined' && GXT.active() && isHuman(s)) { GXT.act({ type: 'event', what: m.k }); if (GXT.active()) GXT.act({ type: 'tap', what: 'do-' + m.k }); } } catch (e) { }
   render();
-  var chainNow = UI.chain;
+  var chainNow = UI.chain, g0 = G;
   var seq = Promise.resolve();
   r.ev.forEach(function (ev) {
-    seq = seq.then(function () {
+    seq = seq.then(function () { if (G === g0 && ev.p !== UI.view && rivalNow() && (ev.e === 'score' || ev.e === 'place')) return capRest(); }).then(function () {
+      if (G !== g0) return;   /* a new game started meanwhile */
       if (ev.e === 'take') { sfx('take'); return fly(src, ev.p === UI.view ? 'st-' + (G.P[ev.p].store.indexOf(ev.tile)) : (chipRect(ev.p) || 'opp'), ev.tile); }
       if (ev.e === 'place') {
         sfx(ev.chain ? 'chain' : 'place'); UI.lastCell = ev.cell;
@@ -752,17 +766,17 @@ function doMove(m) {
         var dst = 'ec-' + ev.cell, el = document.getElementById(dst); if (el) el.style.visibility = 'hidden';
         if (ev.chain && prevCell != null) ribbon(rectOf('ec-' + prevCell), rectOf(dst));
         var z0 = FEEL.cam.z; if (L.tabs && (UI.autoZ || z0 <= 1.02)) UI.autoZ = 'anim';   /* an animation zoom is not a hand zoom: autoZoom may undo it */
-        return (L.tabs ? camTo(ev.cell, Math.max(z0, 1.3)) : camTo(ev.cell)).then(function () { if (!src) src = rectOf('st-0'); return fly(src, rectOf(dst), ev.tile); }).then(function () { buzz(10); if (el) { el.style.visibility = ''; el.animate && el.animate([{ transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: animMs(260) || 1 }); } if (ev.chain && chainNow > 1) popAt(rectOf(dst), 'Chain of ' + chainNow); if (L.tabs && z0 <= 1.01) setTimeout(function () { if (!(FEEL.drag && FEEL.drag.on)) camReset(true); }, animMs(700)); });
+        return (L.tabs ? (L.s * 1.732 < 44 ? camTo(ev.cell, Math.max(z0, 1.3)) : Promise.resolve()) : camTo(ev.cell)).then(function () { if (!src) src = rectOf('st-0'); return fly(src, rectOf(dst), ev.tile); }).then(function () { buzz(10); if (el) { el.style.visibility = ''; el.animate && el.animate([{ transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: animMs(260) || 1 }); } if (ev.chain && chainNow > 1) popAt(rectOf(dst), 'Chain of ' + chainNow); if (L.tabs && z0 <= 1.01) setTimeout(function () { if (!(FEEL.drag && FEEL.drag.on)) camReset(true); }, animMs(700)); });
       }
-      if (ev.e === 'score') { sfx('score'); var rr = ev.cell != null && ev.p === UI.view ? rectOf('ec-' + ev.cell) : rectOf('r-vp'); if (ev.p !== UI.view) { var pc = UI.peekCell && ev.cell != null ? UI.peekCell.getBoundingClientRect() : null, oc = document.querySelector('.och[data-seat="' + ev.p + '"]'); rr = pc || (oc && oc.getBoundingClientRect()); } var why = '+' + ev.n + ' ' + (WHY[ev.why] || 'points'); if (ev.why === 'region' && ev.cell != null && hints()) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; why += ' (' + (ev.n - bz) + ' size + ' + bz + ' early)'; } if (ev.why === 'region' && ev.cell != null) flashRegion(ev.cell, ev.p); popAt(rr, why); if (ev.p !== UI.view) setCap(G.seats[ev.p].name + ': ' + why); return Promise.all([flyPts(rr, scoreEl(ev.p), '+' + ev.n), wait(UI.quick ? 80 : animMs(ev.why === 'region' ? 900 : 550))]).then(function () { renderOpp(); }); }
+      if (ev.e === 'score') { sfx('score'); var rr = ev.cell != null && ev.p === UI.view ? rectOf('ec-' + ev.cell) : rectOf('r-vp'); if (ev.p !== UI.view) { var pc = UI.peekCell && ev.cell != null ? UI.peekCell.getBoundingClientRect() : null, oc = document.querySelector('.och[data-seat="' + ev.p + '"]'); rr = pc || (oc && oc.getBoundingClientRect()); } var why = '+' + ev.n + ' ' + (WHY[ev.why] || 'points'); if (ev.why === 'region' && ev.cell != null && hints()) { var bz = VB.PHASE_BONUS[Math.min(4, G.phase)]; why += ' (' + (ev.n - bz) + ' size + ' + bz + ' early)'; } if (ev.why === 'region' && ev.cell != null) flashRegion(ev.cell, ev.p); if (ev.p === UI.view || UI.peekCell) popAt(rr, why); if (ev.p !== UI.view) setCap(G.seats[ev.p].name + ': ' + why); return Promise.all([flyPts(rr, scoreEl(ev.p), '+' + ev.n), wait(UI.quick ? 80 : animMs(ev.why === 'region' ? 900 : 550))]).then(function () { renderOpp(); }); }
       if (ev.e === 'sell') { sfx('sell'); return wait(animMs(200)); }
       if (ev.e === 'die') { return null; }
       if (ev.e === 'end') { sfx('end'); return null; }
       return null;
     });
   });
-  return seq.then(function () {
-    UI.busy = false; peekOff(); if (L.tabs && m.k === 'end') camReset(true);
+  return seq.then(function () { if (G === g0 && rivalNow() && $('#peek')) return capRest(); }).then(function () {
+    if (G !== g0) return; UI.busy = false; peekOff(); if (L.tabs && m.k === 'end') camReset(true);
     if (m.k === 'end') onTurnChange();
     save(); render(); schedule(); try { coachCheck(m, s, r.ev); } catch (e) { }
     if (G.over) setTimeout(gameOver, Math.max(animMs(500), UI.fast ? 0 : (say.until || 0) - Date.now() + 300));
@@ -779,8 +793,8 @@ function onTurnChange() {
   }
   var humans = G.seats.filter(function (s) { return s.human; }).length;
   if (humans > 1 && isHuman(a) && UI.lastHuman !== a) toast('Pass the device to ' + G.seats[a].name, 2000);
-  UI.bump = {}; if (isHuman(a)) { UI.lastHuman = a; UI.quick = false; UI.cap = ''; if (L.tabs && !UI.pinTab) UI.tab = startTab(); }
-  beatsRun(turnBanner);
+  UI.bump = {}; UI.quick = false; UI.cap = ''; if (!isHuman(a)) noteOff(); else { UI.lastHuman = a; if (L.tabs && !UI.pinTab) UI.tab = startTab(); }
+  beatsRun(function () { turnBanner(); schedule(); });
 }
 function schedule() {
   clearTimeout(UI.aiT); if (!G || G.over || UI.busy || tvOpen()) return;
@@ -800,7 +814,7 @@ function startGame(o) {
   UI.view = 0; UI.sel = null; UI.die = null; UI.chain = 0; UI.busy = false; UI.costTipDone = false; UI.autoZ = null; UI.mode = o.mode || 'quick'; UI.camp = UI.mode === 'story'; UI.lastHuman = -1; UI.moveN = 0; UI.starN = 0;
   $('#start').hidden = true; $('#rs').hidden = true; $('#tv').hidden = true;
 
-  UI.quick = false; UI.cap = ''; UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else { if (UI.mode !== 'quick') toast(VB.PHASES[0] + ' begins', 1600); turnBanner(); } schedule();
+  UI.quick = false; UI.cap = ''; UI.evs = []; UI.beats = []; if (UI.beatSkip) { clearTimeout(UI.beatT); UI.beatSkip = null; $('#beat').classList.remove('on'); } UI.pinTab = null; UI.tab = 'estate'; UI.bump = {}; FEEL.cam = { z: 1, x: 0, y: 0 }; save(); render(); musSync(); sfx('dice'); hintSync(); if (UI.mode === 'quick' && !UI.fast && !QS.get('scn')) showGoal(); else { if (UI.mode !== 'quick') toast(VB.PHASES[0] + ' begins', 1600); turnBanner(); } schedule();
 }
 function resume() { try { G = JSON.parse(localStorage.getItem('vob_save')); } catch (e) { G = null; } if (!G) return showTitle(); UI.mode = 'quick'; UI.camp = false; UI.busy = false; $('#start').hidden = true; render(); musSync(); schedule(); }
 function marginLine(won) {   /* the words match the gap: never 'close one' after a 50-point loss */
@@ -816,7 +830,7 @@ function gameOver() { try { localStorage.removeItem('vob_save'); } catch (e) { }
 function showResult() {
   var rs = $('#rs'); toastOff(); rs.innerHTML = ''; UI.cq = []; clearTimeout(UI.cT); UI.cBusy = false; var gd0 = $('#guide'); if (gd0) gd0.classList.remove('on'); var c = h('div.card', { role: 'dialog', 'aria-label': 'Result' });
   var w = G.winner, you = G.seats.filter(function (s) { return s.human; }).length === 1, won = G.teams ? w % 2 === 0 : w === 0; c.classList.add(won || !you ? 'rwin' : 'rlose'); setTimeout(function () { sfx(won ? 'score' : 'bad'); }, 150);
-  c.appendChild(h('div', { 'data-art': won && you ? 'ui-result-win' : 'ui-result-lose', style: 'height:8px' }));
+  var ra = won && you ? 'ui-result-win' : 'ui-result-lose'; if (ART.img[ra]) c.appendChild(h('div.rart', { 'data-art': ra }));
   c.appendChild(h('h2', { text: G.solo ? (won ? 'Every space built. You win.' : 'So close: ' + G.soloFilled + ' of 37 spaces') : G.teams ? (won ? 'Your team wins, ' + G.teamVP[0] + ' to ' + G.teamVP[1] : G.seats[1].name + ' and ' + G.seats[3].name + ' win, ' + G.teamVP[1] + ' to ' + G.teamVP[0]) : you ? (w === 0 ? 'You win!' : G.seats[w].name + ' wins this time') : G.seats[w].name + ' wins' }));
   var tb = h('table.rsrc'), SR = G.rank.map(function (s) { return srcOf(s); });
   var wn = G.teams ? (won ? 0 : 1) : w, vp = G.teams ? G.teamVP : G.P.map(function (x) { return x.vp; });   /* hero: emblem, the score, at most 3 highlights; the table goes behind Details */
@@ -936,7 +950,7 @@ function drawers() {
         S.appendChild(GX.row('This game', [
           h('button.btn.alt', { type: 'button', id: 'hintM', text: UI.hintsOn ? 'Hints: on' : 'Hints: off', onclick: hintToggle }),
           h('button.btn.alt', { type: 'button', text: 'Rules', onclick: function () { GX.show('rulesd'); } }),
-          h('button.btn.alt', { type: 'button', text: 'Tutorial', onclick: function (e) { var b = e.currentTarget; if (G && !G.over && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Leave this game? Tap again'; return; } GX.close(); tutStart(); } }),
+          h('button.btn.alt', { type: 'button', id: 'lessM', text: 'Lessons', onclick: function (e) { var b = e.currentTarget; if (G && !G.over && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Leave this game? Tap again'; return; } GX.close(); tutStart(); } }),
           h('button.btn.alt', { type: 'button', text: 'Restart', onclick: function () { GX.close(); if (UI.camp && GXC.active()) { var d = GXC.active(); startChapter(d); } else startGame(UI.lastOpts || {}); } }),
           h('button.btn.alt', { type: 'button', text: 'Title', onclick: function () { GX.close(); showTitle(); } })]));
       },
@@ -944,6 +958,7 @@ function drawers() {
         S.appendChild(GX.row('Sound', GX.onoff(!UI.mute, function (v) { UI.mute = !v; try { localStorage.setItem('vob_mute', UI.mute ? '1' : '0'); } catch (e) { } musSync(); })));
         S.appendChild(GX.row('Music', [GX.onoff(UI.music, function (v) { UI.music = v; try { localStorage.setItem('vob_music', v ? '1' : '0'); } catch (e) { } musSync(); }), h('button.btn.alt', { type: 'button', text: 'Songs', onclick: function () { try { GXMUS.open(); } catch (e) { } } })], (window.VB_MUSIC || []).length ? null : 'Songs come in a later update.'));
       },
+      speed: function (S) { S.appendChild(GX.row('Step speed', GX.seg([['relaxed', 'Relaxed'], ['fast', 'Fast']], UI.speed, function (v) { UI.speed = v; try { localStorage.setItem('vob_speed', v); } catch (e) { } }, 'Step speed'), 'How long each rival step stays on show.')); },
       help: function (S) { try { var w = h('div'); w.innerHTML = GXH.settingsHTML({ rowClass: 'mrow', btnClass: 'btn alt' }); while (w.firstChild) S.appendChild(w.firstChild); } catch (e) { } },
       about: { name: 'Vale of Banners', version: '1.0', text: 'A dice and tiles estate game. Temporary tile icons: game-icons.net (Delapouite, Lorc, Skoll, Willdabeast), CC BY 3.0.' }
     });
@@ -955,7 +970,6 @@ function helpPhase() { var t = pend(); if (t) return 'p-' + t.t; if (UI.sel != n
 function helpInit() {
   try {
     GXH.init({ game: 'vale-of-banners', defaultOn: true, avoid: '#acts button,.glow,.och', steps: {
-      end: { target: function () { return $('#endB'); }, title: 'Done', text: 'Both dice used. Tap End turn.' },
       'p-castle': { target: function () { return $('#mk'); }, title: 'Free action', text: 'Your keep gives a free action. Any number works.' },
       'p-hall': { target: function () { return $('#store'); }, title: 'Build again', text: 'Moot Hall: build another stored tile now.' },
       'p-ship': { target: function () { return $('#mk'); }, title: 'Barge', text: 'Load all goods from one stall.' }
@@ -1041,7 +1055,10 @@ function boot() {
     setTimeout(function () { toast(/lock/i.test(lab) || n.disabled || n.classList.contains('locked') ? 'Win the previous chapter to open this one' : lab.split(',')[0].trim()); }, 30);
   }, true);
   document.addEventListener('pointerdown', function () { try { GA.unlock(); } catch (e) { } musSync(); }, { once: true });
-  document.addEventListener('pointerdown', function () { if (typeof G !== 'undefined' && G && !G.over && !isHuman(VB.actor(G)) && !UI.quick) { UI.quick = true; } }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (UI.beatSkip) { UI.beatSkip(); return; }   /* any tap closes the card on show and still reaches what is under it */
+    if (typeof G !== 'undefined' && G && !G.over && !isHuman(VB.actor(G)) && !(e.target.closest && e.target.closest('.gx-bar,.gx-drawer,#tv'))) UI.quick = true;
+  }, true);
   if (window.GXS && GXS.on) return;   /* a scenario builds its own state */
   G = null; showTitle();
   if (!tutDone() && !hasSave()) { try { var st = GXT.status('vale-of-banners'); if (!st.seen) { $('#tutB') && $('#tutB').classList.add('glow'); } } catch (e) { } }

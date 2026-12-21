@@ -176,7 +176,7 @@ function scoreEl(seat) { var o = $('.och[data-seat="' + seat + '"] .pts'); if (o
   return seat === UI.view ? (o || $('#r-vp')) : (o || $('#opp')); }
 function rivalPeek(ev) {   /* a card with the rival's estate; the tile flies onto its space */
   if (UI.fast || QS.get('scn')) return Promise.resolve();
-  var old = $('#peek'); if (old) old.remove(); var s = ev.p, n = G.seats[s].name;
+  popsOff(); var old = $('#peek'); if (old) old.remove(); var s = ev.p, n = G.seats[s].name;
   var pk = h('div', { id: 'peek', 'aria-live': 'polite' }); pk.appendChild(h('div.pkh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: n + ' builds ' + aName(ev.tile) })]));
   var box = h('div.minies'); pk.appendChild(box); document.body.appendChild(pk);
   var w = Math.min(330, innerWidth - 40), S = w / (7 * 1.732 + 0.4); renderEstate(box, s, S);
@@ -186,11 +186,18 @@ function rivalPeek(ev) {   /* a card with the rival's estate; the tile flies ont
   return wait(animMs(260)).then(function () {
     var to = cell && cell.getBoundingClientRect(); if (!from || !to) return;
     return fly(from, to, ev.tile);
-  }).then(function () { if (cell) { cell.style.visibility = ''; cell.classList.add('landed'); } UI.peekCell = cell; return wait(animMs(UI.quick ? 250 : 650)); });
+  }).then(function () { if (cell) { cell.style.visibility = ''; cell.classList.add('landed'); } UI.peekCell = cell; return hold(Date.now(), 1100, 550); });
+}
+function popsOff() { [].forEach.call(document.querySelectorAll('.popn'), function (e) { e.remove(); }); }   /* the last step's score label never covers the next step */
+function takePeek(m, s) {   /* a rival takes a tile while the market is out of view: the tile on a card */
+  if (UI.fast || QS.get('scn')) return; popsOff(); var old = $('#peek'); if (old) old.remove();
+  var pk = h('div', { id: 'peek', 'aria-hidden': 'true' }), t = m.k === 'buy' ? G.black[m.slot] : G.depots[m.v][m.slot];
+  pk.appendChild(h('div.pkh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: describe(m, s) })])); pk.appendChild(h('div.pkt', {}, [hexEl(t, { size: 110 })]));
+  document.body.appendChild(pk); try { artApply(pk); } catch (e) { } void pk.offsetWidth; pk.classList.add('on');
 }
 function peekOff() { var pk = $('#peek'); if (pk) { pk.classList.remove('on'); setTimeout(function () { pk.remove(); }, 250); } UI.peekCell = null; }
 function chipRect(s) { var oc = document.querySelector('.och[data-seat="' + s + '"]'), r = oc && oc.getBoundingClientRect(); if (!r || !r.width) return null; return { left: r.left + 8, top: r.top + r.height / 2 - 23, width: 40, height: 46 }; }
-function aName(t) { var n = VB.tileName(t); return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
+function aName(t) { var n = VB.tileName(t); return /^\d/.test(n) ? n : (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
 function rollDice(el, vals) {   /* dice tumble, then land on the rolled numbers */
   if (!el || UI.fast) return; var ds = el.querySelectorAll('.rd'), t0 = Date.now(), ms = animMs(520);
   (function f() { var k = (Date.now() - t0) / (ms || 1); for (var i = 0; i < ds.length; i++) ds[i].textContent = k < 1 ? 1 + Math.floor(Math.random() * 6) : vals[i]; if (k < 1) setTimeout(f, 60); })();

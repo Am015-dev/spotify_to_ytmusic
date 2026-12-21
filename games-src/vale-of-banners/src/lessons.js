@@ -134,6 +134,16 @@
     chip.style.setProperty('--vb-ax', Math.round(r.left + r.width / 2 - 8) + 'px');
     return { left: 8, top: top, width: innerWidth - 16, height: hh };
   };
+  // wide board: the open card sits in the gutter between the stalls and the estate, level with the glowing stall tile
+  var besideGlow = function () {
+    var c = $('.gxst-card:not(.gxst-picker):not(.gxst-min)'), mk = $('#mk'); if (!c || !mk) return null;
+    try { if (JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos) return null; } catch (e) { }   // the player dragged the card: it stays there
+    var m = mk.getBoundingClientRect(), t = $('#mk .glow'), under = !window.L.gut; if (under && innerHeight - m.bottom < 170) return null; c.classList.toggle('vbunder', under);
+    if (under) { if (t) { var tr = t.getBoundingClientRect(); c.style.setProperty('--vb-ax', Math.round(tr.left + tr.width / 2 - m.left) + 'px'); } return { left: m.left, top: m.bottom + 14, width: Math.min(m.width, 360), height: innerHeight - m.bottom - 20 }; }   // no room for a gutter: right under the stalls
+    var r = (t || mk).getBoundingClientRect(), y = t ? r.top + r.height / 2 : m.top + 60, hh = 380, top = Math.max(m.top, Math.min(innerHeight - hh - 8, y - 60));
+    c.style.setProperty('--vb-ay', Math.round(y - top) + 'px');
+    return { left: m.right + 16, top: top, width: 230, height: hh };
+  };
   var go = function () {
     if (!ready() || typeof GXST.init !== 'function') { setTimeout(go, 200); return; }
     // lesson games are never saved over the player's real game, and show no result screen
@@ -142,9 +152,10 @@
     var op = promptText; promptText = function () { var t = op.apply(this, arguments); if (!L.on || !GXST.active() || G.over || pend() || (me().used[0] && me().used[1])) return t; return 'Your move. Reach the goal on the lesson card.'; };   /* the dock line never gives the answer away */
     var od = doMove; doMove = function (m) { try { if (L.on && GXST.active() && G && isHuman(VB.actor(G)) && m && m.k !== 'end') L.n++; } catch (e) { } return od.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
-    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#tabs', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, get phoneSlot() { return underGlow() ? underGlow : { after: '#tabs', before: '#dock', avoid: ['#tabs', '#opp', '#mk > *', '[id^="ec-"]'] }; } });
+    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#tabs', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, noBtn: innerWidth <= 600, get phoneSlot() { if (innerWidth >= 1000) return besideGlow; return underGlow() ? underGlow : { after: '#tabs', before: '#dock', avoid: ['#tabs', '#opp', '#mk > *', '[id^="ec-"]'] }; } });
     /* phone portrait: the dock and the estate fill the screen, so a lesson starts as the one-line goal chip (tap it for Hint and Restart) */
     addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if ((t === 'start' || t === 'retry') && innerWidth <= 600 && innerHeight > innerWidth) setTimeout(function () { var b = $('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b && GXST.state().phase === 'play') b.click(); }, 0); });
+    addEventListener('gxst', function () { setTimeout(function () { try { if (G && innerWidth >= 1000) { render(); GXST.place && GXST.place(); } } catch (e) { } }, 0); });   /* open or close the gutter */
     window.VBLESSONS = { open: function () { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } $('#start').hidden = true; GXST.picker(); } };
     if (/[?&]lessons=1/.test(location.search)) GXST.picker();
     var lq = /[?&]lesson=(\w+)/.exec(location.search); if (lq) { try { $('#start').hidden = true; } catch (e) { } GXST.start(lq[1]); }   // ?lesson=<id> opens that lesson directly (contact sheets, owner links)
