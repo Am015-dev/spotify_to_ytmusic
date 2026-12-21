@@ -261,7 +261,8 @@ function chromeVars() {
     var vv = window.visualViewport, r = document.documentElement.style, h = vv ? vv.height : innerHeight, t = vv ? vv.offsetTop : 0;
     var hidden = Math.max(0, innerHeight - h - t);   // browser toolbar already covering the bottom of the layout viewport
     r.setProperty('--vvh', h + 'px'); r.setProperty('--vvt', t + 'px');
-    r.setProperty('--sat', Math.max(0, envPx('top') - t) + 'px');
+    var out = Math.max(0, (innerWidth > innerHeight ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) - innerHeight);   // screen height the host app or browser already took: an inset inside it is not ours (owner 21 Dec: a black band of 116px on top)
+    r.setProperty('--sat', Math.min(62, Math.max(0, envPx('top') - t - out)) + 'px');
     r.setProperty('--sab', Math.min(40, Math.max(0, envPx('bottom') - hidden)) + 'px');
   } catch (e) { }
 }
