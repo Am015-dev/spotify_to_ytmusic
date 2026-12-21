@@ -95,6 +95,7 @@ async function turnStart(c, you, down) {   /* down = how many cards this car has
 }
 function capCar(c) { var m = $('#msg'); m.style.setProperty('--cc', c ? COLS[c.col].hex : 'transparent'); }
 async function showPlay(e, c, you, who) {
+  if (!$('#table')) matShow('', 'Tap: faster');   /* the planning panel is still up (a game swapped in mid-turn) */
   var T0 = $('#table'), sum = 0, f = e.cards.map(function (x) { return x.v; }).join(' + ');
   T0.innerHTML = tableWho(c) + tableCards(e.cards.length) + tableSum(0); artApply(T0);
   e.cards.forEach(function (x) { if (x.upg) UI.turn.lim += UPG[x.upg].lim; }); UI.turn.speed = e.speed;
