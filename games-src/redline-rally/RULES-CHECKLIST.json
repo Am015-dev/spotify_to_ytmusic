@@ -2,7 +2,8 @@
  "source": "Derived from redline-rally/RULES-CHECKLIST.md, src/engine.js (planError, submitPlan) and the published rule mechanics. B/m/A/seat as in scripts/playbot.js; null = not applicable. Plan rules skip react/discard answers (m.answer); those have their own rules.",
  "playbot": {
   "newGame": {
-   "players": 1
+   "players": 1,
+   "pace": 0.05
   },
   "seat": "RR.sideToAct(G)",
   "over": "!!G.over",
