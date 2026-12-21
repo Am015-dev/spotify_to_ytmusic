@@ -48,7 +48,7 @@
   /* 3D characters: models/<name>.glb (one mesh, one JPEG texture, feet on y=0, centred, longest side 1). Tiny built-in GLB reader:
      the bundled three.js has no glTF loader. A monster whose file is missing or broken keeps its built model. ?old3d=1 forces the built models. */
   const SIZE={voltusk:[2.1,3.1],squidrik:[3.0,2.8],magmaw:[2.0,3.1],shroomhulk:[3.0,2.8],boltbox:[3.2,2.6],glacyx:[2.2,3.1],cortexa:[2.8,2.6],clampede:[2.2,3.1],bramblebat:[2.2,3.1]}; // [height, widest footprint] in board units
-  const YAW={voltusk:Math.PI,glacyx:-Math.PI/2}; // the file's front is -Z (voltusk) or +X (glacyx); the board wants +Z
+  const YAW={voltusk:Math.PI+.75,glacyx:-Math.PI/2}; // the file's front is -Z (voltusk) or +X (glacyx); the board wants +Z
   function parseGLB(buf){
     const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('not a GLB');
     let off=12,json=null,bin=null;
