@@ -33,7 +33,7 @@ const [W, H] = (process.argv[2] || '375x667').split('x').map(Number), N = +(proc
       if (st.over) { await T('#resB', 600); await page.waitForTimeout(600); continue; }
       if (st.tv) { if (!(await T('#tv .acts .btn:not(.alt)', 400))) await T('#tv .acts .btn', 400); continue; }
       if (await T('.gxh-bubble button, .gxh-coach button, .gxh-x', 250)) continue;
-      if (!st.mine || st.busy) { await page.touchscreen.tap(100, 28); await page.waitForTimeout(200); continue; }
+      if (!st.mine || st.busy) { await T('#docktitle', 200) || await page.waitForTimeout(200); continue; }   // speed up like a player: the dock title says so (the bar opens Scores)
       await page.waitForTimeout(120); const bads = await audit(); audits++;
       if (bads.length) { fails.push('turn ' + st.k + ': ' + bads.slice(0, 3).join(', ')); await page.screenshot({ path: path.join(__dirname, `shots/phone-${W}-g${g}-bad.png`) }); break; }
       if (st.k === last) stuck++; else { stuck = 0; last = st.k; } if (stuck > 25) { fails.push('stuck at ' + st.k + ' "' + await page.evaluate(() => document.getElementById('prompt').textContent) + '"'); await page.screenshot({ path: path.join(__dirname, `shots/phone-${W}-g${g}-stuck.png`) }); break; }
