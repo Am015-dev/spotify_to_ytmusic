@@ -372,7 +372,7 @@ body.ttguided .tok,body.ttguided .wt,body.ttguided button[data-city],body.ttguid
 #peek .gl{font-size:17px;font-weight:800;color:#fff}#peek .gb{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}
 :root{--fmin:14px}@media (min-width:1000px){:root{--fmin:16px}}
 .gx-app.ttclean .gx-main{grid-template-columns:minmax(0,1fr)!important}
-@media (min-width:1000px){#bd{max-width:1100px;margin:0 auto}.strip{min-height:60px}.strip .wt{flex-basis:72px;width:72px;height:52px}.strip .pt{flex-basis:44px;width:44px;height:44px}.strip .who,.strip .coins{font-size:18px}.strip .pts b{font-size:20px}.strip .pts{height:38px;font-size:16px}#mil{height:40px}#mil .cells{top:10px;height:20px}.tokrow .tok{flex-basis:44px;width:44px;height:44px}}
+@media (min-width:1000px){#bd{max-width:clamp(1100px,60vw,1700px);margin:0 auto}.strip{min-height:60px}.strip .wt{flex-basis:72px;width:72px;height:52px}.strip .pt{flex-basis:44px;width:44px;height:44px}.strip .who,.strip .coins{font-size:18px}.strip .pts b{font-size:20px}.strip .pts{height:38px;font-size:16px}#mil{height:40px}#mil .cells{top:10px;height:20px}.tokrow .tok{flex-basis:44px;width:44px;height:44px}}
 @media (min-width:1000px){#peek .pk{max-width:460px}#peek p,#peek .gb,#peek .pkt{font-size:17px}#peek h3{font-size:22px}#peek .gl{font-size:19px}}
 .wcard b,.wcard small{background:rgba(8,14,16,.82);color:#fff;border-radius:6px;padding:2px 6px;display:inline-block;max-width:100%}.wcard small{font-size:max(14px,var(--fmin))}
 .card.v4 .e1.sh{padding:0 5px 0 3px;gap:2px}.card.v4 .e1.vp{padding:0 6px}
@@ -662,11 +662,27 @@ body>#hintbtn{display:none}
 html.tt-touring .gxst-card,html.tt-touring .gxst-chip{visibility:hidden!important}html.tt-touring{--gxst-dock-h:0px!important}
 @media (min-width:1000px){#tt-tour .bub{font-size:18px}#tt-tour .bub .n{font-size:16px}}
 /* wide-screen wonder draft: the board widens and the four wonders fill the height between the two thrones (gate fill/dead) */
-@media (min-width:1000px){#bd.drafting{max-width:min(1800px,96vw)}#bd.drafting #pyr{flex:1 1 auto;min-height:0;position:relative}#bd.drafting #draft{position:absolute;inset:0;align-content:center;grid-auto-rows:max-content}#bd.drafting #draft .wcard>.art{flex:0 0 auto;height:clamp(200px,34vh,380px);min-height:150px;max-height:none;background-size:contain}#bd.drafting #draft .wcard>.art img{object-fit:contain}#bd.drafting #draft .wcard b{font-size:22px}#bd.drafting #draft .wcard small{font-size:19px}#bd.drafting #draft .wcard .chip,#bd.drafting #draft .wcard .chip>b{font-size:19px}}
+@media (min-width:1000px){#bd.drafting{max-width:94vw}
+#bd.drafting #pyr{flex:1 1 0;min-height:0;position:relative;container-type:size}
+#bd.drafting #draft{position:absolute;inset:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:safe center;gap:14px}
+#bd.drafting #draft .wcard{flex:0 0 auto;width:min(calc(25% - 11px),48vh)}
+#bd.drafting #draft .wcard>.art{flex:0 0 auto;height:auto;aspect-ratio:7/5;min-height:0;max-height:max(80px,calc(100cqh - 176px))}
+#bd.drafting #draft .wcard>b{font-size:22px;padding:8px 12px 0}#bd.drafting #draft .wcard small{font-size:18px!important;font-weight:700;color:#fff;opacity:1;padding:2px 12px}#bd.drafting #draft .wcard .costs{padding:6px 12px 12px}
+#bd.drafting #draft .wcard .chip,#bd.drafting #draft .wcard .chip>b{font-size:19px}}
+@media (min-width:1600px){#bd.drafting #draft .wcard>b{font-size:26px}#bd.drafting #draft .wcard small{font-size:20px!important}}
+@media (min-width:2200px){#bd.drafting #draft .wcard>b{font-size:32px;padding-top:12px}#bd.drafting #draft .wcard small{font-size:24px!important;padding:6px 12px}#bd.drafting #draft .wcard .chip,#bd.drafting #draft .wcard .chip>b{font-size:23px}#bd.drafting #draft .wcard .costs{padding:10px 12px 16px}}
+/* phone draft: centred in its space; when a lesson card takes the bottom, the art shrinks so no cost chip is cut */
+@media (max-width:999px){#bd.drafting #pyr{container-type:size}#draft{align-content:safe center}@container (max-height:380px){#draft .wcard>.art{height:36px;min-height:0}#draft .wcard .costs{gap:3px;padding:3px 4px 5px;min-height:0}#draft .wcard .chip{gap:3px;padding:2px 4px 2px 2px}}}
+/* wide: big pyramid cards get bigger names and chips */
+@media (min-width:1000px){#pyr .card.v4.lg .nm{font-size:19px!important}#pyr .card.v4.lg .e1,#pyr .card.v4.lg .tx{height:28px;font-size:19px;border-radius:14px}#pyr .card.v4.lg .e1 .art{width:24px;height:24px;flex-basis:24px}#pyr .card.v4.lg .c1,#pyr .card.v4.lg .c1.pay,#pyr .card.v4.lg .fr{font-size:19px}#pyr .card.v4.lg .c1 .art{width:22px;height:22px}}
+/* wide title: the column grows with the screen */
+@media (min-width:1600px) and (min-height:850px){#start{gap:16px}#start .lid{width:min(640px,58vh)}#start .lid h1{font-size:3.6rem}#start p{max-width:none;font-size:20px}
+#start .seg,#start .btn.go.big,#start .tgrid{max-width:min(640px,58vh);width:100%}#start .btn.go.big{font-size:1.6rem;min-height:68px}#start .seg .btn,#start .tgrid .btn,#start .tgrid .gxt-menu{font-size:19px!important;min-height:56px}#start .tgrid .btn span,#start .tgrid .gxt-menu span{font-size:17px}#start .tgrid{gap:12px}}
 
 /* critic fix: the dock only repeats the top line during the wonder draft and the board tour: drop it and release its space */
 .gx-app:has(#bd.drafting) .gx-dock,.gx-app:has(#bd.drafting) .gx-reopen,.gx-app:has(#bd.tour) .gx-dock,.gx-app:has(#bd.tour) .gx-reopen{display:none!important}
 #res p,#res p.sm{color:#cfd8dc;opacity:1}#res p.sm{font-size:15px}
-@media (min-width:1000px){#res p,#res p.sm{font-size:16px}}
+@media (min-width:1000px){#res p,#res p.sm,html body #res p.sm,#res p.rwhy,#res .line{font-size:18px;color:#e0e6e8;max-width:44ch}#res .line{color:#ffe9a8}#res table,html body #res table td,html body #res table th{font-size:18px}}
+@media (min-width:1000px) and (min-height:800px){#res .rbx{max-width:560px;box-sizing:border-box;padding:20px}#res .btn{max-width:420px;min-height:52px;font-size:19px}#res h2{font-size:38px}#res .rpt{width:76px;height:76px}#res .rc{width:72px;height:94px}}
 .gx-app:has(#bd.drafting) .gx-main,.gx-app:has(#bd.tour) .gx-main{grid-template-columns:minmax(0,1fr)!important}
 </style></head>
