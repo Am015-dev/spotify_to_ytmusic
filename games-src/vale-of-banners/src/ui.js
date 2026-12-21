@@ -488,7 +488,7 @@ function renderEstate(box, seat, s) {
   var cb = !box && FEEL.combo, freeC = Object.keys(tg).some(function (k) { return !tg[k].w; });
   VB.CELLS.forEach(function (c) {
     var xy = cellXY(c, S, W, HH), t = p.estate[c.i], m = tg[c.i] || (cb && cb[c.i]);
-    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space ' + c.num) + (m ? ', build here' : '') });
+    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space, number ' + c.num) + (m ? ', build here' : '') });
     var hx = t ? hexEl(t) : hexEl(null, { col: c.col });
     if (!t && !m) hx.style.filter = 'saturate(.7) brightness(1.1)';
     b.appendChild(hx); b.appendChild(h('span.num' + (c.col === 'castle' || c.col === 'ship' || c.col === 'mine' ? '.lt' : ''), { text: c.num }));
