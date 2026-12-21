@@ -167,6 +167,7 @@ var SRC_ORDER = ['region', 'colour', 'animals', 'goods', 'tower', 'lore', 'other
 function hints() { return UI.mode === 'tutorial' || !!UI.hintsOn; }   /* PLAY is clean; HINTS (top-bar toggle, off by default) or LEARN TO PLAY show previews, badges, ratings */
 function hintSync() {
   var b = $('#hintT'); if (b) { b.setAttribute('aria-pressed', UI.hintsOn ? 'true' : 'false'); b.classList.toggle('on', !!UI.hintsOn); var sp = b.querySelector('span'); if (sp) sp.textContent = UI.hintsOn ? 'Hints on' : 'Hints'; }
+  var hm = $('#hintM'); if (hm) hm.textContent = UI.hintsOn ? 'Hints: on' : 'Hints: off';
   var bl = $('#bulbbtn'); if (bl) bl.style.display = hints() ? '' : 'none';
   try { GXH.setEnabled(popupsOk()); } catch (e) { }
 }
@@ -421,7 +422,7 @@ function renderOpp() {   /* phase banner (round, whose turn, dice left) in #opp;
     lab.push(G.seats[s].name + ' ' + p.vp + (lead ? ' leading' : ''));
     var parts = Object.keys(src).filter(function (k) { return src[k] > 0; }).sort(function (a, b) { return src[b] - src[a]; }).map(function (k) { return (SRC_LBL[k] || k) + ' ' + src[k]; });
     bc.appendChild(h('span.och' + (now ? '.now' : '') + (lead ? '.lead' : ''), { 'data-seat': s, title: scoreWhy(s) },
-      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: G.seats[s].name }), h('span.pts', { text: String(p.vp) }), lead ? h('span.lead', { text: '\u2605' }) : null])]));
+      [h('span.oh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: innerWidth <= 600 ? G.seats[s].name.split(' ')[0] : G.seats[s].name }), h('span.pts', { text: String(p.vp) }), lead ? h('span.lead', { text: '\u2605' }) : null])]));
   });
   bc.setAttribute('aria-label', 'Scores: ' + lab.join(', ') + '. Tap for details');
 }
@@ -487,7 +488,7 @@ function renderEstate(box, seat, s) {
   var cb = !box && FEEL.combo, freeC = Object.keys(tg).some(function (k) { return !tg[k].w; });
   VB.CELLS.forEach(function (c) {
     var xy = cellXY(c, S, W, HH), t = p.estate[c.i], m = tg[c.i] || (cb && cb[c.i]);
-    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space ' + c.num) + (m ? ', build here' : '') });
+    var b = h((box ? 'div.cell' : 'button.cell') + (t ? '.built' : '') + (m && (!freeC || !m.w || String(c.i) === String(bestC)) ? '.glow' : ''), { type: box ? null : 'button', id: box ? null : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': (t ? VB.tileName(t) : 'Empty ' + VB.COLNAME[c.col] + ' space, number ' + c.num) + (m ? ', build here' : '') });
     var hx = t ? hexEl(t) : hexEl(null, { col: c.col });
     if (!t && !m) hx.style.filter = 'saturate(.7) brightness(1.1)';
     b.appendChild(hx); b.appendChild(h('span.num' + (c.col === 'castle' || c.col === 'ship' || c.col === 'mine' ? '.lt' : ''), { text: c.num }));
@@ -572,7 +573,7 @@ function promptText() {
   var a = VB.actor(G); if (!isHuman(a)) return UI.cap || G.seats[a].name + ' is thinking...';
   var top = pend(), p = G.P[a];
   if (top) return { castle: 'Your keep gives a free action. Any number works.', hall: 'Moot Hall: build one more tile now, any number.', grab: 'Pick any glowing tile. It is free.', store: 'Granary: sell one kind of goods for free.', ship: 'Barge: tap a glowing stall to load its goods.', discard: 'Storage is full. Tap a tile to throw away.' }[top.t];
-  if (UI.sel != null) { try { coach('preview'); } catch (e) { } return hints() ? 'Glowing spaces: +N scores now, 2/5 is region progress.' : 'Put it on a glowing space. Tap it again to cancel.'; }
+  if (UI.sel != null) { try { coach('preview'); } catch (e) { } return 'Tap a glowing space to build.'; }
   if (p.used[0] && p.used[1]) return 'Both dice used. Tap End turn.';
   var sm = UI.die == null && hints() ? hardMove() : null;   /* with hints on, the line names the same move as the star (R21: never two instructions) */
   if (sm && (sm.k === 'take' || sm.k === 'grab') && !sm.w) return 'Drag your ' + sm.v + ' onto stall ' + sm.v + ' to take a tile.';
@@ -933,6 +934,7 @@ function drawers() {
       id: 'setd', title: 'Menu',
       game: function (S) {
         S.appendChild(GX.row('This game', [
+          h('button.btn.alt', { type: 'button', id: 'hintM', text: UI.hintsOn ? 'Hints: on' : 'Hints: off', onclick: hintToggle }),
           h('button.btn.alt', { type: 'button', text: 'Rules', onclick: function () { GX.show('rulesd'); } }),
           h('button.btn.alt', { type: 'button', text: 'Tutorial', onclick: function (e) { var b = e.currentTarget; if (G && !G.over && !b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Leave this game? Tap again'; return; } GX.close(); tutStart(); } }),
           h('button.btn.alt', { type: 'button', text: 'Restart', onclick: function () { GX.close(); if (UI.camp && GXC.active()) { var d = GXC.active(); startChapter(d); } else startGame(UI.lastOpts || {}); } }),

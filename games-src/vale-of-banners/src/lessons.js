@@ -122,9 +122,18 @@
       setup: function () { stage({ free: 1, seed: 5, phases: 1, rounds: 3 }); },
       success: function () { return G.over && G.P[0].vp >= 13; },
       fail: function () { return G.over && G.P[0].vp < 13 ? 'You finished on ' + G.P[0].vp + '. Full regions score at once and sold goods add up: fill small regions first and try again.' : false; },
-      hints: ['Fill small regions first: they score the moment they are full.', { say: 'Tap a glowing tile, or switch on Hints in the top bar for a starred best move.', target: function () { return $('#hintT'); } }],
+      hints: ['Fill small regions first: they score the moment they are full.', { say: 'Tap a glowing tile, or switch on Hints (Menu on phones) for a starred best move.', target: function () { return $('#hintT'); } }],
       debrief: 'Regions and sales made the points: season done.' }
   ];
+  // phone portrait: the closed goal chip goes right under the glowing stall tile, unless that would cover another tile
+  var underGlow = function () {
+    var chip = $('.gxst-card.gxst-min'), t = $('#mk .glow'); if (!chip || !t || !portraitPhone()) return null;
+    var r = t.getBoundingClientRect(), top = r.bottom + 12, hh = chip.offsetHeight || 48; if (!r.width) return null;
+    var hit = [].some.call(document.querySelectorAll('#mk .tilebtn.lab'), function (e) { var b = e.getBoundingClientRect(); return e !== t && b.top < top + hh && b.bottom > top; });
+    if (hit) return null;
+    chip.style.setProperty('--vb-ax', Math.round(r.left + r.width / 2 - 8) + 'px');
+    return { left: 8, top: top, width: innerWidth - 16, height: hh };
+  };
   var go = function () {
     if (!ready() || typeof GXST.init !== 'function') { setTimeout(go, 200); return; }
     // lesson games are never saved over the player's real game, and show no result screen
@@ -133,7 +142,7 @@
     var op = promptText; promptText = function () { var t = op.apply(this, arguments); if (!L.on || !GXST.active() || G.over || pend() || (me().used[0] && me().used[1])) return t; return 'Your move. Reach the goal on the lesson card.'; };   /* the dock line never gives the answer away */
     var od = doMove; doMove = function (m) { try { if (L.on && GXST.active() && G && isHuman(VB.actor(G)) && m && m.k !== 'end') L.n++; } catch (e) { } return od.apply(this, arguments); };
     lessons.forEach(function (s) { s.moves = function () { return L.n; }; });
-    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#tabs', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, phoneSlot: { after: '#tabs', before: '#dock', avoid: ['#tabs', '#opp', '#mk > *', '[id^="ec-"]'] } });
+    GXST.init({ game: 'vale-of-banners', scenarios: lessons, keepClear: ['.gx-bar', '#opp', '#tabs', '#mk', '#es', '#dicerow', '#store', '#goods', '#acts'].concat(innerWidth < 600 ? ['#dock'] : []), settled: function () { return !!G && !UI.busy; }, qParent: '.gx-bar', keepPlace: true, get phoneSlot() { return underGlow() ? underGlow : { after: '#tabs', before: '#dock', avoid: ['#tabs', '#opp', '#mk > *', '[id^="ec-"]'] }; } });
     /* phone portrait: the dock and the estate fill the screen, so a lesson starts as the one-line goal chip (tap it for Hint and Restart) */
     addEventListener('gxst', function (e) { var t = e.detail && e.detail.type; if ((t === 'start' || t === 'retry') && innerWidth <= 600 && innerHeight > innerWidth) setTimeout(function () { var b = $('.gxst-card .gxst-ib[aria-label="Minimise"]'); if (b && GXST.state().phase === 'play') b.click(); }, 0); });
     window.VBLESSONS = { open: function () { try { GX.close(); } catch (e) { } try { GXC.close(); } catch (e) { } $('#start').hidden = true; GXST.picker(); } };
