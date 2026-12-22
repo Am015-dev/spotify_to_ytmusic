@@ -462,8 +462,8 @@ PH.explain = function (k) {
   wrap(MV, 'fit', function () { MV.minK = PH.minK(); if (PH.wide() && !FG.on() && !PH.zoomed) MV.k = MV.minK; if (!(MV.k >= MV.minK && MV.k <= MV.maxK)) MV.k = Math.max(MV.minK, PH.read()); MV.clamp(); MV.apply(); MV.labels(); });
   document.addEventListener('wheel', function (e) { if (e.target.closest && e.target.closest('#board')) PH.zoomed = true; }, { passive: true, capture: true });   // the player's own zoom stays
   wrap(MV, 'minfix', function () { return false; });
-  wrap(MV, 'vars', function (_o, _t, s) {   // a piece never gets smaller than about 44 px wide with a 15 px number on it
-    var m = document.getElementById('map'), k = MV.k, ts = (PH.whole ? .6 / k : Math.max(1, .84 / k)) * (s > .95 ? 1 : s); if (!m) return;
+  wrap(MV, 'vars', function (_o, _t, s) {   // a piece is about 60 px wide with a 19 px number on it: figures to look at, not markers
+    var m = document.getElementById('map'), k = MV.k, ts = (PH.whole ? .6 / k : Math.max(1, .84 / k) * 1.24) * (s > .95 ? 1 : s); if (!m) return;
     [['--ik', (1 / k).toFixed(3)], ['--lf', (12.5 / k).toFixed(2)], ['--ts', ts.toFixed(3)], ['--tc', ts.toFixed(3)], ['--hr', (24 * ts).toFixed(1) + 'px'], ['--hro', (24 * ts).toFixed(1) + 'px'], ['--hrc', (20 * ts).toFixed(1) + 'px']].forEach(function (v) { m.style.setProperty(v[0], v[1]); });
   });
   wrap(MV, 'labels', function () { PH.names(); if (G && T2.tg && PH.good) PH.badges(); });
@@ -487,6 +487,7 @@ PH.explain = function (k) {
   wrap(DIR, 'homeRids', function (old) {
     if (SIMPLE.pending === 'round' && SIMPLE.roundNow && SIMPLE.roundNow()) return [SIMPLE.roundNow().to]; if (SIMPLE.pending === 'hunt' && REG[G.F.loc]) return [G.F.loc];
     if (T2.split && T2.split.length) return [T2.split[0].from, T2.split[0].to];
+    if ((G.phase === 'company' || SIMPLE.pending === 'roll') && !PH.wide() && REG[G.F.loc]) return [G.F.loc].concat(REG[G.F.loc].adj || []);   // a round begins where the relic stands
     var ks = T2.myTurn() && T2.tg && Object.keys(T2.tg.r || {}); return ks && ks.length && G.phase !== 'company' ? ks.concat(T2.from || []) : old();
   });
   wrap(DIR, 'homeCam', function () { return PH.cam(DIR.homeRids(), .8, Math.max(PH.minK(), PH.read() * (FG.on() ? .62 : .82)), PH.wide() ? PH.minK() : PH.read()); });

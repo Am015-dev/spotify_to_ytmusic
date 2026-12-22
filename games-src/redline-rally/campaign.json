@@ -53,7 +53,7 @@
   {
    "act": 3,
    "title": "The Championship",
-   "blurb": "Hard rivals, one final."
+   "blurb": "One hard rival a race, one final."
   }
  ],
  "twists": [
@@ -514,7 +514,7 @@
     "players": 1,
     "track": "canyon",
     "laps": 2,
-    "opp": 4,
+    "opp": 3,
     "diff": "normal",
     "upg": false,
     "seed": null,
@@ -527,13 +527,13 @@
    },
    "goal": {
     "type": "custom",
-    "value": 1,
-    "text": "Win the race."
+    "value": 2,
+    "text": "Finish in the top 2."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Win the race",
+     "text": "Finish in the top 2",
      "test": {
       "k": "won"
      }
@@ -547,11 +547,11 @@
      }
     },
     {
-     "text": "Burn 18 heat or less",
+     "text": "Win the race",
      "test": {
-      "k": "heat",
+      "k": "place",
       "op": "<=",
-      "v": 18
+      "v": 1
      }
     }
    ],
@@ -560,7 +560,7 @@
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "Pia drives gently and corners are normal."
+    "text": "The rivals drive gently and corners are normal."
    },
    "unlock": [
     {
@@ -578,7 +578,7 @@
    "intro": [
     {
      "who": "coach",
-     "text": "Hard rivals now. They will not wait for you."
+     "text": "Juno leads the championship and drives hard. A podium keeps you in it."
     },
     {
      "who": "coach",
@@ -607,18 +607,19 @@
     "diff": "hard",
     "upg": false,
     "seed": null,
-    "tutorial": false
+    "tutorial": false,
+    "field": "normal"
    },
    "twist": null,
    "goal": {
     "type": "custom",
-    "value": 2,
-    "text": "Finish in the top 2."
+    "value": 3,
+    "text": "Finish on the podium, in the top 3."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Finish in the top 2",
+     "text": "Finish in the top 3",
      "test": {
       "k": "won"
      }
@@ -643,7 +644,9 @@
    "easier": {
     "aiLevel": "easy",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "field": "easy"
+    },
     "maxStars": 2,
     "text": "The rivals drive gently."
    }
@@ -656,7 +659,7 @@
    "intro": [
     {
      "who": "coach",
-     "text": "Same rivals, tighter track, with upgrade parts."
+     "text": "Oto is the one to beat today. Tighter track, with upgrade parts."
     },
     {
      "who": "coach",
@@ -685,7 +688,8 @@
     "diff": "hard",
     "upg": true,
     "seed": null,
-    "tutorial": false
+    "tutorial": false,
+    "field": "normal"
    },
    "twist": {
     "id": "upgrades",
@@ -694,13 +698,13 @@
    },
    "goal": {
     "type": "custom",
-    "value": 2,
-    "text": "Finish in the top 2."
+    "value": 3,
+    "text": "Finish on the podium, in the top 3."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Finish in the top 2",
+     "text": "Finish in the top 3",
      "test": {
       "k": "won"
      }
@@ -726,10 +730,11 @@
     "aiLevel": "normal",
     "twist": null,
     "setup": {
-     "upg": false
+     "upg": false,
+     "field": "easy"
     },
     "maxStars": 2,
-    "text": "The rivals drive at normal skill."
+    "text": "Oto drives at normal skill, the others gently. No upgrade parts."
    }
   },
   {
@@ -744,7 +749,7 @@
     },
     {
      "who": "coach",
-     "text": "One race. Everything you learned."
+     "text": "A podium today makes you champion. Everything you learned, in one race."
     }
    ],
    "outro": [
@@ -767,11 +772,12 @@
     "players": 1,
     "track": "canyon",
     "laps": 2,
-    "opp": 5,
+    "opp": 4,
     "diff": "hard",
     "upg": false,
     "seed": null,
-    "tutorial": false
+    "tutorial": false,
+    "field": "normal"
    },
    "twist": {
     "id": "lowheat",
@@ -780,13 +786,13 @@
    },
    "goal": {
     "type": "custom",
-    "value": 1,
-    "text": "Win the race."
+    "value": 3,
+    "text": "Finish on the podium, in the top 3."
    },
    "hints": false,
    "stars": [
     {
-     "text": "Win the race",
+     "text": "Finish in the top 3",
      "test": {
       "k": "won"
      }
@@ -800,20 +806,22 @@
      }
     },
     {
-     "text": "Burn 16 heat or less",
+     "text": "Win the race",
      "test": {
-      "k": "heat",
+      "k": "place",
       "op": "<=",
-      "v": 16
+      "v": 1
      }
     }
    ],
    "easier": {
     "aiLevel": "normal",
     "twist": null,
-    "setup": {},
+    "setup": {
+     "field": "easy"
+    },
     "maxStars": 2,
-    "text": "Bex drives at normal skill and you keep all 6 heat."
+    "text": "Bex drives at normal skill, the others gently, and you keep all 6 heat."
    },
    "unlock": [
     {
