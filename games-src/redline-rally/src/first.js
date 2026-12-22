@@ -15,6 +15,7 @@ var FIRST = [
   { n: 4, hide: {}, opp: 4, track: 'sunline', sup: true,
     say: function (r) { return r === 1 ? 'One lap. New: 0 and 5 cards, and Stress cards.' : gapLine() + ' ' + (newRule(G.cars[0]) || 'Choose your gear.'); }, setup: function () { this.goal = 0; } }
 ];
+function noStress(c) { c.hand = c.hand.filter(function (x) { return x !== 'X'; }); c.deck = c.deck.filter(function (x) { return x !== 'X'; }); c.disc = c.disc.filter(function (x) { return x !== 'X'; }); draw(G, c, HAND); }
 function solo(G) { G.cars.length = 1; }
 function deal(G, c, hand, eng) {   /* only speed cards and heat; the given hand first */
   var d = []; ['1', '2', '3', '4'].forEach(function (x) { d.push(x, x, x); }); for (var k = eng; k < ENGINE0 && eng; k++) d.push('H');
@@ -22,7 +23,7 @@ function deal(G, c, hand, eng) {   /* only speed cards and heat; the given hand 
 }
 FIRST.forEach(function (s) {
   s.after = function (G) {   /* called at the end of a round; true = this part is over */
-    var c = G.cars[0]; if (s.hide.heat) { c.hand = c.hand.filter(function (x) { return x !== 'X'; }); c.deck = c.deck.filter(function (x) { return x !== 'X'; }); draw(G, c, HAND); visSync(0); }
+    var c = G.cars[0]; if (s.hide.heat) { noStress(c); visSync(0); }
     if (s.n === 4) { if (!G.over) return false; lsSet('rr_first', 'done'); UI.stage = null; $('#skipB').hidden = true; showResult(); return true; }
     if (!(s.goal ? c.pos >= s.goal : c.fin || G.over)) return false;
     var d = s.done(G); lsSet('rr_first', String(s.n + 1)); sfx('win'); say(d[0] + '!', 'good');

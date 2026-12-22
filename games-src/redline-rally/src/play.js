@@ -195,7 +195,7 @@ async function turnEnd(i, me, off) {   /* the played cards go to the discard, I 
   var v = UI.vis[i], c = G.cars[i], from = Math.round(v.t0); trail(i, from, Math.round(v.p));
   if (me && !c.fin) {
     var had = v.hand.length, played = v.cards, P = document.querySelectorAll('#table .cd'); if ($('#sum')) $('#sum').remove(); if (!noAnim()) { [].forEach.call(P, function (e) { e.style.visibility = 'hidden'; }); await Promise.all(played.map(function (x, k) { return P[k] ? fly(x.x, P[k], hideHeat() ? '#gears, #mat .gate' : '#mat .pile.disc .cd', 420) : 0; })); if (off()) return; }
-    visSync(i); var all = v.hand, now = had; drawMat({}); if (all.length > had) { say('You draw back to ' + all.length + ' cards.'); for (now = had; now < all.length; now++) { v.hand = all.slice(0, now + 1); drawHand(); var e = $('#hand .cd[data-i="' + now + '"]'); if (e && !noAnim()) { e.style.visibility = 'hidden'; sfx('card'); await fly(all[now], hideHeat() ? '#mat .gate' : '#mat .pile.deck .cd', e, 260); e.style.visibility = ''; } if (off()) return; } }
+    if (hideHeat()) noStress(c); visSync(i); var all = v.hand, now = had; drawMat({}); if (all.length > had) { say('You draw back to ' + all.length + ' cards.'); for (now = had; now < all.length; now++) { v.hand = all.slice(0, now + 1); drawHand(); var e = $('#hand .cd[data-i="' + now + '"]'); if (e && !noAnim()) { e.style.visibility = 'hidden'; sfx('card'); await fly(all[now], hideHeat() ? '#mat .gate' : '#mat .pile.deck .cd', e, 260); e.style.visibility = ''; } if (off()) return; } }
     v.hand = all; drawHand(); where(); await wait(500);
   } else { await wait(me ? 800 : 1500); if (off()) return; visSync(i); drawRivals(); where(); if (UI.set.speed === 'tap' && !me && !noAnim()) { say('Tap to go on.'); await new Promise(function (r) { UI.onTap = r; }); UI.onTap = null; } }
   setTags([]); UI.turn = -1;
@@ -204,7 +204,7 @@ async function turnEnd(i, me, off) {   /* the played cards go to the discard, I 
 /* ---------- my questions, one at a time, answered on the mat or on the track ---------- */
 function ask(o) {   /* o: {say, yes, no, yesSmall, ghost, tags, on (selector that also says yes)} */
   UI.asking = true; say(o.say); ghost(o.ghost || null); setTags(o.tags || []); if (o.ghost) lookAt(o.ghost.from, o.ghost.to, 500);
-  drawMat({ acts: '<button class="btn slipq" id="noB">' + o.no + '</button><button class="btn go" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
+  drawMat({ acts: '<button class="btn ' + (o.calm ? 'go' : 'slipq') + '" id="noB">' + o.no + '</button><button class="btn ' + (o.calm ? 'slipq' : 'go') + '" id="' + (o.id || 'yesB') + '">' + o.yes + (o.small ? '<small>' + o.small + '</small>' : '') + '</button>' }); drawHand();
   return new Promise(function (res) {
     var fin = function (x) { ghost(null); setTags([]); drawMat({ acts: '' }); res(x); }, y = $('#' + (o.id || 'yesB')); y.onclick = function () { fin(true); }; $('#noB').onclick = function () { fin(false); };
     if (o.on && $(o.on)) { $(o.on).classList.add('ask'); $(o.on).onclick = y.onclick; } if ($('#ghostCar')) $('#ghostCar').onclick = y.onclick; if (UI.fast) setTimeout(function () { fin(false); }, 10);
@@ -216,7 +216,9 @@ function askBoost() {
   var vals = c.deck.filter(isSpeed).map(Number); if (!vals.length) vals = c.disc.filter(isSpeed).map(Number); if (!vals.length) return Promise.resolve(false);
   var bad = vals.filter(function (v) { return cornerCost(G, q.from, landing(G, c, q.from + sp + v), sp + v, q.lim) > c.eng - 1; }).length; if (bad === vals.length) return Promise.resolve(false);   /* every card would spin me: no choice to make */
   var a = Math.round(avgSpeed(c)), L = landing(G, c, q.from + sp + a), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), o = outcome(c, q.from, L, sp + a, q.lim, c.eng - 1, 'about ');
-  return ask({ id: 'boostY', say: bad ? 'Boost? Your next card adds ' + lo + ' to ' + hi + '. ' + Math.round(bad / vals.length * 100) + '% spin.' : 'Boost? Your next speed card adds ' + lo + ' to ' + hi + '.', yes: 'Boost', small: '1 heat', no: 'Stay', on: '#mat .pile.deck', ghost: { i: c.i, from: Math.round(UI.vis[c.i].p), to: Math.max(o.rest, Math.round(UI.vis[c.i].p)), tap: 1 }, tags: o.ks.length ? o.tags : [] });
+  var pct = Math.round(bad / vals.length * 100), k = bad && (o.spin || o.ks[0]), tags = bad ? [] : o.ks.length ? o.tags : [];   /* risky: one tag with the odds, never a flat "you spin!" */
+  if (k) tags = [cornerTag(T(G).list.filter(function (z) { return z.idx === k.idx; })[0], 'Limit ' + (k.limit + q.lim) + ': boost, ' + pct + '% spin', 'bad')];
+  return ask({ id: 'boostY', calm: !!bad, say: 'Boost? Your next ' + (bad ? '' : 'speed ') + 'card adds ' + lo + ' to ' + hi + '.', yes: 'Boost', small: bad ? '1 heat, ' + pct + '% spin' : '1 heat', no: 'Stay', on: bad ? null : '#mat .pile.deck', ghost: { i: c.i, from: Math.round(UI.vis[c.i].p), to: Math.max(o.rest, Math.round(UI.vis[c.i].p)), tap: !bad }, tags: tags });
 }
 function askAdr() {
   var c = G.cars[G.pend.car], q = c.pl2, sp = G.pend.speed, L = landing(G, c, q.from + sp + 1), o = pay(q.from, L, sp + 1, q.lim, c); if (L <= UI.vis[c.i].p) return Promise.resolve(false);
