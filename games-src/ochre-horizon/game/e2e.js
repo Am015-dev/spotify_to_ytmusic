@@ -13,17 +13,17 @@ async function run(b, phone) {
   if (FIRST) await go(['[data-do="first"]']); else await go(['[data-do="quick"]', `[data-ng="players,${N}"]`, '[data-do="start"]']);
   let last = '', same = 0, gens = 0;
   for (let i = 0; i < 1500; i++) {
-    const s = await p.evaluate(() => { if (OH.G.over) return { over: 1 }; if (UI.busy || OH.sideToAct() !== 0) return { wait: 1 }; if (UI.win === 'stage') return { stage: 1 }; const m = OHAI.suggest(), G = OH.G; return { m, key: G.gen + G.phase + G.acts + JSON.stringify(G.pending) + G.pl[0].mc + G.pl[0].hand.length + G.pl[0].played.length + JSON.stringify(G.pl[0].used), gen: G.gen, off: m.t === 'place' && !!OH.MAP.OFFMAP[m.s] }; });
+    const s = await p.evaluate(() => { if (OH.G.over) return { over: 1 }; if (UI.busy || OH.sideToAct() !== 0) return { wait: 1 }; if (UI.win === 'stage') return { stage: 1 }; const m = OHAI.suggest(), G = OH.G; return { m, key: G.gen + G.phase + G.acts + JSON.stringify(G.pending) + G.pl[0].mc + G.pl[0].hand.length + G.pl[0].played.length + JSON.stringify(G.pl[0].used), gen: G.gen, off: 0 }; });
     if (s.over) break; if (s.wait) { await p.waitForTimeout(20); continue; } if (s.stage) { await tap('[data-do="stage"]'); continue; }
-    const m = s.m; gens = s.gen; same = s.key === last ? same + 1 : 0; last = s.key; if (same > 6) { bad.add('stuck ' + JSON.stringify(m)); break; }
+    const m = s.m; gens = s.gen; same = s.key === last ? same + 1 : 0; last = s.key; if (same > 6) { bad.add('stuck ' + JSON.stringify(m) + await p.evaluate(() => ' [window ' + UI.win + ': ' + document.getElementById('win').innerText.replace(/\s+/g, ' ').slice(0, 160) + ']')); break; }
     if (m.t === 'setup') { await go([`[data-corp="${m.corp}"]`, ...m.buy.map(x => `[data-keep="${x}"]`), '[data-do="found"]']); }
     else if (m.t === 'buy') { const sel = await p.evaluate(() => [...document.querySelectorAll('.dc.on')].length); if (!sel) await go([...m.ids.map(x => `[data-keep="${x}"]`), '[data-do="buy"]']); else await tap('[data-do="buy"]'); }
-    else if (m.t === 'draft') await tap(`[data-draft="${m.id}"]`); else if (m.t === 'play') await go([`#hand [data-card="${m.id}"]`, '[data-play]']); else if (m.t === 'place') { await go([`[data-s="${m.s}"]`, '[data-do="place"]']); }
+    else if (m.t === 'draft') await tap(`[data-draft="${m.id}"]`); else if (m.t === 'play') await go([...(await p.evaluate(() => UI.win === 'hold') ? [] : [`#hand [data-card="${m.id}"]`]), '[data-play]']); /* card already held up: only the button is left */ else if (m.t === 'place') { await go([`[data-s="${m.s}"]`, '[data-do="place"]']); }
     else if (m.t === 'std') await go(phone ? ['#sp', `#win [data-std="${m.k}"]`] : [`[data-std="${m.k}"]`]); else if (m.t === 'act') await go([...(phone ? ['#me'] : []), `${phone ? '#win' : '#mine'} [data-mine="${m.id}"]`, `[data-act="${m.id},${m.i}"]`]);
     else if (m.t === 'mile') await go([...(phone ? ['#sg'] : []), `${phone ? '#win ' : ''}[data-mile="${m.k}"]`, '[data-claim]']); else if (m.t === 'award') await go([...(phone ? ['#sg'] : []), `${phone ? '#win ' : ''}[data-award="${m.k}"]`, '[data-fund]']);
     else if (m.t === 'green') await tap(await p.evaluate(() => OH.G.phase) === 'final' ? '[data-do="green"]' : '.well.plant'); else if (m.t === 'heat') await tap('.well.heat'); else if (m.t === 'target') await tap(`[data-target="${m.p}"]`); else if (m.t === 'pickres') await tap(`#win [data-mine="${m.id}"]`);
-    else if (m.t === 'sell') await go([`[data-card="${m.ids[0]}"]`, '[data-sell1]']); else if (m.t === 'end') await tap('[data-do="end"]'); else if (m.t === 'done') await tap('[data-do="done"]');
-    else if (m.t === 'pass') { await tap('[data-do="pass"]'); if (await p.evaluate(() => UI.sure)) await tap('[data-do="pass"]'); }
+    else if (m.t === 'sell') await go([`[data-card="${m.ids[0]}"]`, '[data-sell1]']); else if (m.t === 'end' && await p.evaluate(() => !!document.querySelector('[data-do="end"]'))) await tap('[data-do="end"]'); else if (m.t === 'done') await tap('[data-do="done"]');
+    else if (m.t === 'pass' || m.t === 'end') { await tap('[data-do="pass"]'); if (await p.evaluate(() => UI.sure)) await tap('[data-do="pass"]'); }
   }
   const f = await p.evaluate(() => ({ over: OH.G.over, win: UI.win, pts: OH.G.final && OH.G.final.map(x => x.total), gen: OH.G.gen })); await c.close();
   const ok = f.over && f.win === 'end' && !errs.length && !bad.size;
