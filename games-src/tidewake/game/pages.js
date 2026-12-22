@@ -34,8 +34,8 @@ function waysHTML(){const s=UI.setup,solo=soloV(s.variant),n=solo?1:teamN(s),ppl
    <section><h2>Your sail</h2><div class="cols" role="radiogroup" aria-label="Your sail">${COL.map((c,k)=>`<button type="button" role="radio" aria-checked="${k===s.seats[0].col}" aria-label="${c.name}" data-a="mycol" data-v="${k}"><img alt="" src="${junkURL(k,{uid:'c'+k})}"></button>`).join('')}</div></section>`,'quick',bt('Done','data-pg="quick"',{go:1}))}
 function friendsHTML(){return sheet('Play with friends',`<section class="net"><div id="netblock">${onlineInner()}</div></section><section><p>Sitting together? Share this screen: Play, then Other ways to play.</p></section>`,'home',isHost()?bt('Choose the game','data-pg="quick"',{go:1}):'')}
 function renderStart(){const el=$('#start');UI.setup=UI.setup||defaultSetup();const p=UI.page;el.dataset.page=p;if(p!=='journey')el.classList.remove('jr');
-  el.innerHTML=p==='quick'?quickHTML():p==='ways'?waysHTML():p==='friends'?friendsHTML():p==='journey'?JR.html():homeHTML();if(p==='journey')JR.after()}
-function goPage(p){if(p==='lessons'){tutStart();return}UI.page=p;renderStart();const e=$('#start .pgb');if(e)e.scrollTop=0}
+  el.innerHTML=p==='quick'?quickHTML():p==='ways'?waysHTML():p==='friends'?friendsHTML():p==='journey'?JR.html():homeHTML()}
+function goPage(p){if(p==='lessons'){tutStart();return}if(p==='journey'&&!JR.cabinOn()){UI.page='home';renderStart();JR.open();return}UI.page=p;renderStart();const e=$('#start .pgb');if(e)e.scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pg]');if(!b)return;e.stopPropagation();sfx('click');GX.close();goPage(b.dataset.pg)},true);
 function showStart(){if(isClient()){hideStart();return}UI.started=false;clearTimeout(UI.tm);UI.gen++;UI.busy=false;if(UI.rollWait)UI.rollWait();try{sndLoop('sea_loop',false);musicStop(.4);TWKit.setLegal([]);TWKit.ghost(null)}catch(e){}$('#start').hidden=false;GX.close();UI.page='home';renderStart()}
 function hideStart(){$('#start').hidden=true}

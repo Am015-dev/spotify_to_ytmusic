@@ -3,7 +3,7 @@
  "ratio": "10:7",
  "flow_aspect": "4:3",
  "style": "Flat retro screen-print poster, bold silhouettes, a large pale sun or moon disc, layered dunes, fine halftone dots, palette of burnt orange, teal, deep plum, cream and mustard, settling a red planet. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x4-o01",

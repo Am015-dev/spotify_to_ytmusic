@@ -128,13 +128,13 @@ Things and rules: how many are in with the published number and function. A box 
 | lantern-dive | The base game | 31 of 32 | 54 of 58 | 1 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 2 of 2 | 9 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | The base game | 24 of 29 | 48 of 49 | 0 | 6 | 0 | 0 | incomplete |
-| meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
+| meadowfold | Launch gift set (promo) | 2 of 3 | 2 of 3 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
-| meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 4 of 5 | 0 | 2 | 1 | 0 | incomplete |
-| meadowfold | Refuge tiles (module) | 5 of 5 | 13 of 16 | 1 | 2 | 0 | 0 | incomplete |
-| meadowfold | New valleys, sides C and D (module) | 4 of 5 | 9 of 11 | 0 | 2 | 1 | 0 | incomplete |
+| meadowfold | Three-colour habitats (mini expansion) | 4 of 6 | 5 of 5 | 0 | 2 | 0 | 0 | incomplete |
+| meadowfold | Refuge tiles (module) | 5 of 5 | 14 of 16 | 0 | 2 | 0 | 0 | incomplete |
+| meadowfold | New valleys, sides C and D (module) | 4 of 5 | 10 of 11 | 0 | 2 | 0 | 0 | incomplete |
 | meadowfold | Echo cards (module) | 3 of 3 | 8 of 9 | 0 | 1 | 0 | 0 | incomplete |
-| meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| meadowfold | Second picture for one card (event promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | doorkick-dungeon | The base box | 15 of 15 | 214 of 218 | 4 | 0 | 0 | 0 | incomplete |
 | doorkick-dungeon | Orcs at the Door | 3 of 13 | 2 of 6 | 0 | 10 | 4 | 0 | incomplete |
 | doorkick-dungeon | Songs and Small Folk | 3 of 12 | 5 of 7 | 0 | 9 | 2 | 0 | incomplete |
