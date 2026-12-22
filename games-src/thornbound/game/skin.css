@@ -266,3 +266,5 @@ html:not(.desk) #rivals .rv{min-height:48px}   /* the row keeps its height with 
 html.desk .kcb .ks{font-size:16px}
 html.ph-p #act [data-a=powers]{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:44px;max-height:44px}   /* one line: a taller button would shrink the board in Spring */
 html.desk .kcb.gone{background:rgba(8,4,6,.35)!important;border:2px dashed rgba(240,223,178,.4)!important}
+/* what a rival gained since your last move, beside his score */
+#rivals .rv-d{flex:0 0 auto;margin-right:-2px;padding:2px 5px;border-radius:8px;background:var(--fc);color:#fff;font:700 15px/1.1 'Alegreya Sans',system-ui,sans-serif}

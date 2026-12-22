@@ -68,9 +68,11 @@ function mapTap(id,info){if(!G||!UI.started)return;
 const ownerOf=id=>id<0?-id-1:(id/100)|0;
 // while the 'cards flip' line is up the lane shows exactly the cards it names (the engine may already be a step ahead)
 const flipNow=r=>{const c=UI.card,x=c&&c.kind==='news'&&c.items&&c.items[0];return x&&x.flip&&x.m.r===r?x.vals:null};
-function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
+// the picture of the seat's strongest face-up card in this region (its art key), or undefined
+function strongestImg(R,s){let best=null,bs=-1;for(const id of R.up)if(ownerOf(id)===s){const v=TB.cardInfo(G,id).strength;if(v>bs){bs=v;best=id}}return best==null?undefined:cardSpec(best).img}
+function slotState(V,r,s){const R=V.reg[r],fv=flipNow(r);if(fv&&fv[s]&&fv[s].length)return {count:fv[s].length,value:fv[s].reduce((a,b)=>a+b,0),faceDown:false,img:strongestImg(R,s)};const up=R.up.filter(id=>ownerOf(id)===s),down=R.down.filter(id=>ownerOf(id)===s);
   const rs=UI.clashRes[r];
-  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false};
+  if(up.length){let tot=0;for(const id of up)tot+=TB.cardInfo(G,id).strength;const st={count:up.length,value:tot,faceDown:false,img:strongestImg(R,s)};
     if(rs&&rs.winner!=null){if(rs.winner===s)st.winner=true;else if(rs.winner>=0)st.loser=true}return st}
   if(down.length){const st={count:down.length,faceDown:true};const mine=down.find(id=>id>=0);if(mine!=null&&s===vs()){st.card=cardSpec(mine);st.mineId=mine}return st}
   return null}
@@ -116,6 +118,10 @@ function drawOverlay(){const ov=MAP.ov,m=MAP.m;if(!ov||!m)return;const V=UI.V,f=
     for(let s=0;s<G.np;s++){const sp=V.pl[s].supp,cnt=sp.r[r]+sp.x[r];if(!cnt)continue;
       f.push('<g class="tbx-sup" data-seat="'+s+'" transform="translate('+Math.round(seatX(s)+(G.np>2?48:80))+' '+(cardY(r)+66)+')"><path d="'+PAWN+'" fill="'+fcol(s)+'" stroke="#fff3c4" stroke-width="5"/><text y="32" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff" font-family="'+F+'">'+cnt+'</text></g>')}}
   regionChips(f);
+  // steady rings round what the rivals changed since my last move
+  {const K=rivalMarks(),ring=(x,y,w,h,s,rx)=>{for(const [c,k] of [[fcol(s),9],['#fff3c4',16]])f.unshift('<rect class="tb-mark" pointer-events="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="none" stroke="'+c+'" stroke-width="'+k+'"/>')};
+    for(const [l,s] of K.loc){const p=m.locPos(LOCID[l]);ring(p.x-52,p.y-52,104,104,s,52)}
+    for(const [r,s] of K.slot){const w=slotW()*CARDH/slotH();ring(Math.round(seatX(s)-w/2-9),cardY(r)-9,Math.round(w+18),CARDH+18,s,14)}}
   ov.innerHTML=f.join('');supFly();evMark()}
 // Supporters walk from their owner's mat to the region
 function supFly(){const now={},V=UI.V;for(let r=0;r<3;r++)for(let s=0;s<G.np;s++)now[r+'|'+s]=V.pl[s].supp.r[r]+V.pl[s].supp.x[r];const was=MAP.supPrev;MAP.supPrev=now;if(!was||!ANIM||UI.noAnim||typeof flyEl!=='function')return;
