@@ -8,8 +8,8 @@ const rng=seed=>{let s=seed>>>0;return n=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(
 const nStops=DATA.stops.length;
 
 test('init is required first',()=>{delete require.cache[require.resolve('../src/journey-core.js')];const M=require('../src/journey-core.js');assert.throws(()=>M.setup(0,'easy',null));M.init(DATA)});
-test('skill: strength curve',()=>{assert.deepEqual(S.skill(0),{lv:'normal',slip:0.95});assert.deepEqual(S.skill(69),{lv:'normal',slip:0.01});
-  assert.deepEqual(S.skill(70),{lv:'hard',slip:0,K:4,roll:1});assert.deepEqual(S.skill(85),{lv:'hard',slip:0,K:8,roll:2});assert.deepEqual(S.skill(100),{lv:'hard',slip:0,K:12,roll:2})});
+test('skill: one rising scale, no jump',()=>{assert.deepEqual(S.skill(0),{lv:'normal',slip:.95});assert.deepEqual(S.skill(60),{lv:'hard',slip:.6,K:8,roll:1});assert.deepEqual(S.skill(100),{lv:'hard',slip:0,K:8,roll:2});
+  for(let k=1;k<=100;k++){const x=S.skill(k-1),y=S.skill(k);assert.ok(x.lv!==y.lv||y.slip<=x.slip,'at '+k)}});
 test('setup: seats, names, styles, skill arrays',()=>{const a=S.setup(0,'easy',null);
   assert.equal(a.np,2);assert.deepEqual(a.seats,['human','ai']);assert.deepEqual(a.names,['You','Tamsin']);assert.deepEqual(a.rule,null);
   assert.deepEqual(a.tool,[null,null]);assert.deepEqual(a.style,[null,'greedy']);assert.deepEqual(a.lv,['normal','normal']);
@@ -20,7 +20,7 @@ test('setup: seats, names, styles, skill arrays',()=>{const a=S.setup(0,'easy',n
   assert.equal(S.setup(8,'easy','tongs').tool,null,'rule.tool: no tool array');
   assert.deepEqual(S.setup(16,'easy',null).names,['You','Umbra','Tamsin']);
   assert.deepEqual(S.setup(16,'easy',null).ex,{prism:true});
-  const h=S.setup(23,'hard',null);assert.equal(h.lv[1],'hard');assert.equal(h.K[1],4);assert.equal(h.roll[1],1);
+  const h=S.setup(23,'hard',null);assert.equal(h.lv[1],'hard');const sk=S.skill(DATA.stops[23].skill[2]);assert.equal(h.K[1],sk.K);assert.equal(h.roll[1],sk.roll);assert.equal(h.slip[1],sk.slip);
   assert.equal(S.setup(999,'easy',null),null)});
 test('fresh state shape and save/load',()=>{assert.deepEqual(S.fresh(),{v:2,lvl:0,done:{},coins:0,own:{},tool:null,look:{tile:null,board:null,table:null},end:null,rec:{best:0,margin:0,big:0,clean:null,riv:{}},told:0});
   const st=S.fresh();st.coins=42;S.buy(st,'tongs');S.wear(st,'tongs');assert.deepEqual(S.load(S.save(st)),st);
@@ -46,8 +46,8 @@ test('open: stops unlock in order, won or lost',()=>{const st=S.fresh();assert.e
 test('shards, whole sun, ending text',()=>{const st=S.fresh();for(let i=0;i<nStops;i++)S.finish(st,i,'easy',{won:true,broke:1});
   assert.equal(S.shards(st),nStops);assert.deepEqual(st.end,{won:true,whole:true,n:nStops});
   assert.equal(S.ending(st)[1],DATA.endings.whole.replace('{n}',String(nStops)));
-  const s2=S.fresh();for(let i=0;i<nStops;i++)S.finish(s2,i,'easy',{won:false,broke:2});
-  assert.equal(s2.end.whole,false);assert.equal(s2.end.n,48);assert.equal(S.ending(s2)[1],DATA.endings.mended.replace('{n}','48'));assert.equal(S.ending(S.fresh()),null)});
+  const s2=S.fresh();for(let i=0;i<nStops;i++)S.finish(s2,i,'easy',{won:false,broke:11});
+  assert.equal(s2.end.whole,false);assert.equal(s2.end.n,264);assert.equal(S.ending(s2)[1],DATA.endings.mended.replace('{n}','264'));assert.equal(S.ending(S.fresh()),null)});
 test('buy, refund returns every coin, wear toggles',()=>{const st=S.fresh();st.coins=100;
   assert.equal(S.buy(st,'tongs'),true);assert.equal(S.buy(st,'tongs'),false,'owned');assert.equal(S.buy(st,'nope'),false);
   assert.equal(S.buy(st,'masterwork'),false,'no coins');

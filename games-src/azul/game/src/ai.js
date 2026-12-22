@@ -12,7 +12,7 @@ function pull(p,r,c,col){let v=0;const at=(id,pay,all)=>{let k=-1,n=5;if(PAT[id]
   if(G.rule&&G.rule.pat)at(G.rule.pat,G.rule.patpay,1);if(p.order)at(p.order.id,p.order.pay);return v}
 function aRand(n){return Math.floor(Math.random()*n)}
 function endNear(S){// will the game end after this round? (someone has a row one tile short with that rack complete or nearly)
-  if(rl('rounds',0))return S.round>=rl('rounds',0);if(rl('endcol',0))return S.pl.some(p=>[0,1,2,3,4].some(c=>{const e=[0,1,2,3,4].filter(r=>p.wall[r][c]<0);return e.length===1&&p.lines[e[0]].length>=cap(e[0])-1}));
+  if(rl('rounds',0))return S.round>=rl('rounds',0);if(lateEnd()&&S.round>=LASTR)return true;if(rl('endcol',0))return S.pl.some(p=>[0,1,2,3,4].some(c=>{const e=[0,1,2,3,4].filter(r=>p.wall[r][c]<0);return e.length===1&&p.lines[e[0]].length>=cap(e[0])-1}));
   const nr=rl('endrows',1);return S.pl.some(p=>fullRows(p)>=nr-1&&p.wall.some((row,r)=>row.filter(v=>v>=0).length===4&&p.lines[r].length>=cap(r)-1))}
 // value of a tile landing on (r,c): chain points plus a little for the end bonuses it builds toward
 function cellValue(S,p,r,c,col){const pts=adjPts2(p.wall,r,c);let rowN=0,colN=0,glN=0;for(let x=0;x<5;x++){if(p.wall[r][x]>=0)rowN++;if(p.wall[x][c]>=0)colN++}

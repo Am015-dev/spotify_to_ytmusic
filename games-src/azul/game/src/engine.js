@@ -31,7 +31,9 @@ function orderState(p,id){if(PAT[id])return [Math.min(NEED[id],PAT[id].filter(([
 const orderDone=(p,id)=>{const [a,b]=orderState(p,id);return a>=b};
 const patDone=(p,id)=>PAT[id].every(([r,c])=>p.wall[r][c]>=0);
 function gain(p,pts,key,why,text){p.score+=pts;p.st[key]+=pts;lg(`${p.nm} ${text}: +${pts}.`,'good');fx(key==='order'?'order':'extra',{p:p.i,pts,why})}
-function gameEnds(S){const n=rl('rounds',0);if(n)return S.round>=n;if(rl('endcol',0))return S.pl.some(p=>fullCols(p)>0);return S.pl.some(p=>fullRows(p)>=rl('endrows',1))}
+const LASTR=9;   // a stop with a later ending is over after 9 rounds: on an unmarked wall a column can become impossible
+const lateEnd=()=>rl('endcol',0)||rl('endrows',1)>1;
+function gameEnds(S){const n=rl('rounds',0);if(n)return S.round>=n;if(lateEnd()&&S.round>=LASTR)return true;if(rl('endcol',0))return S.pl.some(p=>fullCols(p)>0);return S.pl.some(p=>fullRows(p)>=rl('endrows',1))}
 // tools used once a game, before a take: the turn goes on afterwards (the glove is a take with gl:1, see performMove)
 function toolMoves(seat){const p=P(seat);if(G.phase!=='offer'||G.over||p.tu)return [];
   if(p.tool==='sponge')return [0,1,2,3,4].filter(r=>p.lines[r].length).map(line=>({act:'tool',t:'sponge',line}));
@@ -116,7 +118,7 @@ function scoreFloors(){for(const p of G.pl){if(!p.floor.length){if(rl('clean',0)
     lg(`${p.nm} loses ${-pen} for floor${loss<-pen?` (only ${loss}: a score never drops below 0)`:''}.`,'bad');p.floor=[]}
   if(G.markerIn!=='ctr')G.markerIn='ctr'}
 function fullRows(p){return p.wall.filter(row=>row.every(v=>v>=0)).length}
-function endRound(){if(gameEnds(G)){lg(rl('rounds',0)?'The last bell rings: the game is over.':rl('endcol',0)?'A wall column is complete: the game is over.':'A wall row is complete: the atelier closes after this round.','big');return finish()}newRound()}
+function endRound(){if(gameEnds(G)){lg(rl('rounds',0)||(lateEnd()&&G.round>=LASTR)?'The last bell rings: the game is over.':rl('endcol',0)?'A wall column is complete: the game is over.':'A wall row is complete: the atelier closes after this round.','big');return finish()}newRound()}
 // ---------- end of game ----------
 function endBonus(p){let rows=0,cols=0,colours=0;for(let r=0;r<5;r++)if(p.wall[r].every(v=>v>=0))rows++;for(let c=0;c<5;c++)if(p.wall.every(row=>row[c]>=0))cols++;
   for(let k=0;k<NC;k++)if(p.wall.reduce((a,row)=>a+row.filter(v=>v===k).length,0)===5)colours++;return {rows,cols,colours}}

@@ -37,7 +37,7 @@ const sameState=(a,b)=>a.logN===b.logN&&a.cur===b.cur&&a.phase===b.phase&&a.roun
 async function turnChecks(p,ctx,o){
   const sw=await p.evaluate(()=>({h:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)>innerWidth+1}));
   await chk(!sw.h,'no horizontal scroll',ctx,'page scrolls sideways',p);
-  const sc=await p.evaluate(()=>G.pl.map(q=>{const e=document.querySelector(`[data-bfsc="${q.i}"]`);return {want:'★'+q.score,got:e&&e.textContent}}));
+  const sc=await p.evaluate(()=>G.pl.map(q=>{const e=document.querySelector(`[data-bfsc="${q.i}"]`);return {want:''+q.score,got:e&&e.textContent}}));
   await chk(sc.every(x=>x.want===x.got),'on-screen scores = engine',ctx,'scores '+JSON.stringify(sc),p);
   const covF=()=>p.evaluate(()=>{const bad=[];for(const e of document.querySelectorAll('.bf-t[role=button],[data-bf],#bulbbtn,.bf-chip,[data-bfcell],.bf-row[role=button],.bf-k.can')){const r=e.getBoundingClientRect();if(r.width<4||r.height<4)continue;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;
       const x=r.left+r.width/2,y=r.top+r.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight){bad.push('offscreen '+e.className);continue}const t=document.elementFromPoint(x,y);if(!t||!(t===e||e.contains(t)||t.contains(e))){const q=t&&t.getBoundingClientRect();bad.push((e.dataset.k||e.className)+' '+[r.left,r.top,r.width,r.height].map(Math.round)+' covered by '+(t?t.tagName+'.'+String(t.className).slice(0,24)+' '+t.dataset.k+' '+[q.left,q.top,q.width,q.height].map(Math.round):'none'))}}return bad});

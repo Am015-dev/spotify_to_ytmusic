@@ -1,6 +1,6 @@
 // ---------- Sunglaze Journey: pure progression core (no DOM, no clock, no Math.random). Browser: window.SGJ. Node: module.exports ----------
 (function(root){'use strict';
-const PAY=5,LEVELS=['easy','medium','hard'],WHOLE=40;
+const PAY=5,LEVELS=['easy','medium','hard'],WHOLE=230;
 const OLD_PRICE={steady:300,eye:400,purse:350,patience:450,distract:500,steady2:1600,sun:2000,cool:1800,purse2:2200,eye2:2400,slot4:2600,ward:4500,seal:5000,master:6000,purse3:6500,fog:7500,slot5:8000,grand:8000,iron:12500,oracle:14000,ward2:15000,slot6:18000,sunfire:24000,deepfog:30000,twinsun:32000,crown:34000,masterwork:40000};
 const COLOURS=['blue','yellow','red','black','snow'];
 const DECIDE=['rounds','endrows','endcol'];
@@ -16,9 +16,10 @@ function pick(rnd,len){let k=Math.floor(rnd(len));if(!(k>=0))k=0;if(k>=len)k=len
 function init(data){D=data;ITEM={};for(const it of data.tools.concat(data.looks))ITEM[it.id]=it;return SGJ}
 function itemOf(id){need();return Object.prototype.hasOwnProperty.call(ITEM,id)?ITEM[id]:null}
 function isTool(id){const it=itemOf(id);return !!it&&!it.kind}
-function skill(s){s=Number(s)||0;
-  if(s<70)return {lv:'normal',slip:r2(.95*(70-s)/70)};
-  return {lv:'hard',slip:0,K:Math.round(4+(s-70)/30*8),roll:s>=85?2:1}}
+// 0 to 60: the normal bot that slips less and less; 60 to 100: the bot that looks ahead, slipping less and less (one smooth scale, no jump)
+function skill(s){s=Math.max(0,Math.min(100,Number(s)||0));
+  if(s<60)return {lv:'normal',slip:r2(.95*(60-s)/60)};
+  return {lv:'hard',slip:r2(.6*(100-s)/40),K:8,roll:s>=80?2:1}}
 function firstName(n){const w=String(n).split(' ').filter(x=>x&&x!=='Master'&&x!=='The');return w[0]||n}
 function setup(i,level,myTool){const d=need();const stop=d.stops[i];if(!stop)return null;
   const L=Math.max(0,LEVELS.indexOf(level));const riv=stop.rivals||[];
