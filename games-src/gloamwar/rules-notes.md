@@ -52,19 +52,17 @@ No code repository was read.
 
 Not verified: no public list of the second edition itself with all card texts was found, so single words may differ from it. Where a card names a place, the region with the same role on our board stands in (table `AT` in src/cards.js).
 
-## Balance: 22 Dec 2026, `node tools/balance.js` (whole wars, computer against computer, every number from the final player)
-| Empire | Court | Wars | Empire wins | Ends |
+## Balance: 22 Dec 2026, `node tools/balance.js` (whole wars on the real board with the published cards, computer against computer)
+| Empire | Court | Wars | Empire wins | How the wars end |
 |---|---|---|---|---|
-| Normal | Normal | 200 | 56 % | Furnace 50 %, corruption 40 %, Empire points 6 %, Court points 4 % |
-| always the Hint | Normal | 180 | 58 % | Furnace, corruption, Empire points 13 %, Court points 2 % |
-| random | Normal | 70 | 0 % | Court points |
-| Normal | random | 24 | 96 % | Empire points |
-| Normal | Easy (= the first game) | 30 | 83 % | |
-| Short war: Golden City / west / last miles | Normal | 36 each | 56 / 50 / 39 % (the last start was then eased by one corruption) | all four endings; 8, 8 and 6 rounds |
+| Normal | Normal | 210 | 48 % | corruption 33 %, Empire points 26 %, Furnace 22 %, Court points 19 % |
+| always the Hint | Normal | 120 | 49 % | the same four |
+| random | Normal | 40 | 0 % | Court points |
+| Normal | random | 30 | 87 % | a random Court won 4 of 30, always by corruption |
+| Normal | Easy (= the first game) | 40 | 58 % | |
+| Short war: Golden City / the west burns / the last miles | Normal | 60 / 40 / 60 | 48 / 43 / 52 % | 9, 8 and 6 rounds |
 
-- Length: middle 13 rounds, eight of ten wars last 10 to 17. The statistics page gives about 10 rounds for games between people and 49 to 51 % for the Empire.
-- **Weak spot:** in the full war the Court seldom wins by points (4 % of all wars); between people that is the commonest ending. It stands at 5 of
-  10 points on average when the relic decides. In the short wars it wins by points in up to 28 %.
-- Random rows and the Easy row were played with nearly the same player (one weight changed by a tenth afterwards).
-- What was tuned: only the computer player (`WAR.W` in ai.js: a step of the relic is worth more, the Court presses one front, both press when they have
-  over half of their points, heroes die earlier to spare the relic). No rule and no number of the game was changed.
+- Length: middle 15 rounds, eight of ten wars last 10 to 21. The statistics page gives about 10 rounds for games between people and 49 to 51 % for the
+  Empire: **ours are about five rounds longer**, because the computer breaks sieges off earlier than people do.
+- What was tuned: only the computer player (`WAR.W` in ai.js) and the relic's corruption at the start of two short wars (our own extra). No rule and no
+  number of the game was changed.

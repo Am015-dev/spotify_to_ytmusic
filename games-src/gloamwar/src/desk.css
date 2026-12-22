@@ -128,6 +128,7 @@ html body.gwp #dkLast:not([hidden]) { display: flex; position: absolute; z-index
   html body.gwp.dkfull #t2rules { left: 78px; } html body.gwp #dkLast { left: 8px; right: 8px; top: calc(96px + var(--sat, 0px)); min-height: 44px; font-size: 14px; justify-content: space-between; }
   html body.gwp.dkfull:not(.dirshot) #phSheet[data-mode=dice]:is([data-n="1"], [data-n="2"]):has(#dkAim:not([hidden])) #t2tray :is(.t2d, .t2lamp) { margin: 0 !important; } html body.gwp.dkfull:not(.dirshot) #phSheet[data-mode=dice]:is([data-n="1"], [data-n="2"]):has(#dkAim:not([hidden])) #t2tray :is(.t2d, .t2lamp)::after { content: none; }
   .fan:has(.hc:nth-child(5)) .hc { margin-right: -15px; } .fan:has(.hc:nth-child(7)) .hc { margin-right: -19px; }
+  html body.gwp.dkfull:not(.dirshot) #phSheet[data-mode=dice]:is([data-n="3"], [data-n="4"]):has(#dkAim:not([hidden])) { gap: 2px; padding-top: 5px; padding-bottom: calc(4px + var(--sab, 0px)); }
 }
 body:has(#t2bt.on) :is(#phMini, #t2rules) { visibility: hidden; }
 body.dkwhole :is(#phSheet, #t2rules, #dkLast) { visibility: hidden; } body.dkwhole #phMini { width: auto !important; height: 48px !important; bottom: 12px !important; right: 8px; } body.dkwhole #phMini svg { display: none !important; } body.dkwhole #phMini::after { content: 'Tap a place to go there, or here to go back'; font: 700 16px/40px var(--ui); color: var(--f); }
@@ -227,6 +228,7 @@ body:has(#dkCard:not([hidden])) #phShot p { display: none; }
 @media (orientation: portrait) { html body.gwp.dkfull #t2tray .t2dice:has(.t2hds) { flex-wrap: wrap; gap: 8px; } html body.gwp.dkfull #t2tray .t2hds { gap: 6px; } html body.gwp.dkfull #t2tray .t2hd { width: 44px !important; height: 44px !important; } html body.gwp.dkfull #t2tray .t2wbox { min-height: 48px; max-height: 52px; } html body.gwp.dkfull #t2tray #t2cup { min-height: 44px; height: 44px; padding-top: 0; padding-bottom: 0; } html body.gwp.dkfull #phSheet:has(.t2hds) { gap: 4px; padding-top: 6px; } }
 body.gwp #t2mat.hl { cursor: pointer; } body.gwp #t2mat.hl .t2say::after { content: '\203a'; margin-left: 8px; color: #ffd76a; }   /* the headline opens the plan */
 @media (orientation: landscape) and (min-height: 561px) { html body.gwp.dkfull #phSheet { height: 196px; } #dkObj .ob.hand h4 { display: none; } }   /* one height for the whole war: the map never changes size */
+@media (orientation: landscape) and (min-height: 561px) and (max-height: 820px) { html body.gwp.dkfull #phSheet { height: 160px; } }   /* a small laptop shows the whole map */
 #dkCard .ev .who { width: 190px; height: 170px; padding: 6px; border-radius: 10px; background: radial-gradient(circle at 50% 55%, #f3c07a, #b2543a 60%, #5a1518); }   /* who comes is seen, not only read */
 
 /* who goes: a row of the army's own figures (troops.js) */
