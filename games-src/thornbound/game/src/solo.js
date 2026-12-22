@@ -346,6 +346,12 @@ function on(n,r){
   return (sim.main===n||sim.side.includes(n))&&sim.briar[r]!==0;
 }
 
+// The Location side for the open Will card's top wish: 2*Region + (arrow R ? 1 : 0).
+function side(){
+  const sim=TB.internal.G.sim;
+  return 2*wish().r+(S.WILL[sim.cw].a==='R'?1:0);
+}
+
 // Thorn traits and commands on a Bramble card in Region r (id is the card): Bare Spikes gives Deadly, Thick Bark gives Invulnerable.
 function mods(id,r,tr,addCm){
   if(on(1,r))addCm({n:'deadly'});
@@ -729,7 +735,7 @@ function view(sim,deck,downs){
 
 TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);
