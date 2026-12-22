@@ -864,6 +864,19 @@ var WHP = (function () {
     if (cost > p.money) return WHR.nm(id) + ' costs ' + cost + ' money (you have ' + p.money + ').';
     return '';
   }
+  function sponsorWhy(id) {   // the first reason this hand card cannot be played on the Sponsors step
+    var sp = WH.CARD[id], e = top(); if (!sp) return '';
+    if (sp.type !== 'sponsor') return 'This is not a sponsor card.';
+    var N = window.WH_NAMES || {}, p = G.pl[H], q = sp.req || {}, ic = WH.icons(G, H), miss = [];
+    if (e && e.left != null && sp.lvl > e.left) return WHR.nm(id) + ' needs strength ' + sp.lvl + ': this card gives ' + e.left + '.';
+    if (q.s2 && !p.up.sponsors) return WHR.nm(id) + ' needs your Sponsors card upgraded.';
+    Object.keys(q).forEach(function (k) { if (k === 's2') return; var have = k === 'pz' ? p.partners.length : k === 'rep' ? p.rep : k === 'appeal' ? p.appeal : (ic[k] || 0);
+      if (have < q[k]) miss.push(q[k] + ' ' + (k === 'pz' ? 'partner zoo' : k === 'rep' ? 'reputation' : k === 'appeal' ? 'appeal' : ((N.icons && N.icons[k]) || k) + ' icon') + ' (you have ' + have + ')'); });
+    if (miss.length) return WHR.nm(id) + ' needs ' + miss.join(' and ') + '.';
+    if (sp.bld && !WH.legalPlacements(G, H, sp.id, { sponsor: sp.id }).length) return WHR.nm(id) + ' needs room for its building on your map.';
+    if (!sp.bld && (sp.rock || sp.water) && !WH.sponsorOk(G, H, sp)) return WHR.nm(id) + ' needs your buildings next to more ' + (sp.rock && sp.water ? 'rock and water' : sp.rock ? 'rock' : 'water') + '.';
+    return '';
+  }
   function noUse(k) {
     if (k === 'animals') { var hs = G.pl[H].hand.filter(function (c) { return WH.CARD[c] && WH.CARD[c].type === 'animal'; }); if (!hs.length) return 'Animals: no animal card in your hand. Cards draws more.'; var w = hs.slice(0, 3).map(animalWhy).filter(Boolean).join(' '); if (w) return w; }
     var why = { animals: 'no animal fits an empty enclosure you can afford', build: 'no building fits or you lack money', sponsors: 'no sponsor fits', cards: 'nothing to draw', assoc: 'no task you can do at this strength' }[k] || 'nothing to do with it now';
@@ -882,7 +895,7 @@ var WHP = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
   return {
     tapAct: function (k) { tapAct(k); }, newGame: newGame, load: load, act: act, ceremony: function (b0) { ceremony(b0 || brkSnap()); },
-    rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
+    sponsorWhy: sponsorWhy, rivalLook: function (s) { var e = G.log.filter(function (x) { return x.seat === s; }).slice(-3); aiWait = { seat: s, who: seatName(s), text: WHD.narrate(G, seatName(s), e, []), plain: true, cells: [], go: function () { aiWait = null; render(); } }; render(); }, render: render, title: title, openWin: openWin, zoom: zoom, oppWin: oppWin, showEnd: showEnd, runAI: runAI, cardWords: cardWords, wordTip: wordTip, preview: preview, toast: toast, hooks: hooks,
     plan: function () { return P; }, state: function () { return { U: U, step: P.step, prompt: P.prompt, ai: !!aiWait, aiPre: aiPre, aiText: aiWait ? String(aiWait.text || '') : '', aiAct: aiWait ? aiAct : '' }; }, idle: function () { return !aiWait && !!G && (G.over || !isAI(top().seat)); },
     sheetWin: function () { sheetWin(); }, game: function () { return G; }, seat: function () { return H; }, ui: function () { return U; }, set: function (u) { U = u || {}; render(); }, onEnd: null, hold: null, opts: function () { return opts; }
   };

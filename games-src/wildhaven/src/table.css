@@ -1047,3 +1047,5 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
   #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard, #wht.wht-pc:not(.wht-sl) .wht-dock > .wht-tray .wht-tok.wht-choicecard small { font-size: 16px !important; letter-spacing: -.2px; }
   #wht.wht-pc:not(.wht-sl) .wht-dock .wht-tok.wht-second:not(.wht-choicecard) { font-size: 16px; }
 }
+/* why a sponsor cannot be played, on top of the lifted card */
+.wh-zoom .wht-nowhy { font: 700 16px/1.35 system-ui, sans-serif; margin: 0 0 8px; text-align: center; }
