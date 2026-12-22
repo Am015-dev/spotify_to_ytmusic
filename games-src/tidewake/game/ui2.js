@@ -24,7 +24,7 @@ async function playEvents(evs,gen){
   UI.skip=!!UI.skipAll;UI.mphLive=true;const base=UI.speed||1;let was=false;
   try{for(let i=0;i<evs.length;i++){const e=evs[i];if(UI.gen!==gen||!UI.started)break;
     if(e.t==='turn'&&!UI.skipAll)UI.skip=false;
-    if(e.t!=='arrive')UI.arrow=null;UI.focus=null;UI.next=evs[i+1]||null;
+    if(e.t!=='arrive')UI.arrow=null;UI.focus=null;UI.next=evs[i+1]||null;if(e.t==='turn'){const j=evs.findIndex((x,k)=>k>i&&(x.t==='turn'||x.t==='dice'));UI.willRoll=j>0&&evs[j].t==='dice'}
     let inst=UI.skip;if(inst&&e.t==='sink'&&G.seats[e.seat]&&G.seats[e.seat].human)inst=false;UI.hush=inst;   // your own junk sinking always plays
     // Skip: the rest is applied to the board at once; first let a half-played animation finish
     if(inst&&e.t!=='turn'){if(!was){was=true;setPace(1000);await new Promise(r=>setTimeout(r,50))}try{evNow(e)}catch(x){console.error(x)}continue}
@@ -58,7 +58,10 @@ async function playEv(e,gen){
   switch(e.t){
   case 'log':{if(e.skip||/^Turn \d+/.test(e.text)||/ rolls \d\+\d=/.test(e.text))break;   // the turn and the two dice have their own beats
     const nx=UI.next,lay=nx&&(nx.t==='place'||nx.t==='gate');if(nx&&nx.x!=null)UI.focus=[nx.x,nx.y];say(capText(e.text),e.c==='bad'?'bad':e.c==='big'?'big':'');ovUpdate();await sleep(lay?700:STEP);break}
-  case 'turn':{UI.curTurn=e.seat;UI.curTurnN=e.n;UI.tray=null;renderRoad();renderBar();const mine=e.seat===youSeat()&&!hotSeat();say(mine?'Your turn: roll for the leviathans.':nm(e.seat)+"'s turn.",'');ovUpdate();await sleep(STEP);break}
+  case 'turn':{UI.curTurn=e.seat;UI.curTurnN=e.n;UI.tray=null;renderRoad();renderBar();const mine=e.seat===youSeat()&&!hotSeat();ovUpdate();
+    // your dice are yours: they wait for your tap (Settings can roll them for you)
+    if(mine&&UI.willRoll&&!UI.autoRoll&&!UI.skipAll&&!(UI.speed>9)&&!lessonOn()&&!NET.on){await new Promise(r=>{UI.rollWait=r;phStrip()});UI.rollWait=null;break}
+    say(mine?'Your turn.':nm(e.seat)+"'s turn.",'');await sleep(STEP*(mine?.5:1));break}
   case 'start':{const id=sid(e.seat);UI.focus=[e.x,e.y];say(e.seat===youSeat()&&!hotSeat()?'You start here.':nm(e.seat)+' starts here.','');ovUpdate();sfx('splash');
     if(!KS.ships[id]){KS.ships[id]={c:e.x,r:e.y,port:e.e};const p=TWKit.addShip(id,{color:colOf(e.seat).id,c:e.x,r:e.y,port:e.e,splash:!calmMotion()});ovUpdate();await kitWait(p,1200)}await sleep(700);break}
   case 'dice':{const nx=UI.mphNext;if(nx&&nx.d[0]===e.d[0]&&nx.d[1]===e.d[1]){UI.mph=nx;UI.mphNext=null}if(!UI.mph||UI.mph.d!==e.d&&(UI.mph.d[0]!==e.d[0]||UI.mph.d[1]!==e.d[1]))UI.mph={d:e.d.slice(),total:e.d[0]+e.d[1],wake:e.d[0]+e.d[1]>=6&&e.d[0]+e.d[1]<=8,lines:[],seat:e.seat,shown:0};
@@ -67,7 +70,7 @@ async function playEv(e,gen){
     UI.mph.roll=false;UI.tray={dice:d};sfx(UI.mph.wake?'leviathan_roar':'click');say(`${w} rolled ${e.d[0]} + ${e.d[1]} = ${UI.mph.total}. ${UI.mph.wake?'The leviathans wake!':'The sea stays calm.'}`,UI.mph.wake?'bad':'');await sleep(1500);break}
   case 'monact':{UI.hiMon=e.id;const kk=Object.keys(KS.mons).find(k=>+KS.mons[k].split(':')[0]===e.id);if(kk)UI.focus=kk.split(',').map(Number);
     if(UI.mph&&e.ln!=null)UI.mph.shown=e.ln+1;const ln=UI.mph&&e.ln!=null&&UI.mph.lines[e.ln];UI.tray={dice:[[e.die,'r']]};say(capText(levName(e.id)+' '+(e.cap||ln&&ln.txt||'moves'))+'.','');ovUpdate();
-    const goes=UI.next&&UI.next.t==='arrive'&&UI.next.id===e.id;await sleep(goes?800:STEP);
+    const goes=UI.next&&UI.next.t==='arrive'&&UI.next.id===e.id;if(goes&&UI.next.from){UI.arrow={a:sqW(UI.next.from[0],UI.next.from[1]),b:sqW(UI.next.x,UI.next.y)};ovUpdate()}await sleep(goes?800:STEP);
     if(e.turned){const m=monById(e.id);if(m&&KS.mons[m.x+','+m.y]){TWKit.placeLeviathan(m.x,m.y,{arrows:levArrows(m.id),rot:m.r,animate:false});KS.mons[m.x+','+m.y]=m.id+':'+m.r;sfx('splash');await sleep(700)}}UI.trig.move=1;break}
   case 'place':{const k=e.x+','+e.y;sfx('tile_place');KS.tiles[k]=e.card[0]+':'+e.card[1];TWKit.ghost(null);UI.focus=[e.x,e.y];ovUpdate();await kitWait(TWKit.placeTile(e.x,e.y,{paths:pathsOf(e.card[0],e.card[1])}),1800);await sleep(500);break}
   case 'sail':{const id=sid(e.seat),k=KS.ships[id];if(!k||!e.steps.length)break;
