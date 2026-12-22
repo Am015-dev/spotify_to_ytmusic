@@ -17,12 +17,12 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   V.GOODS = ['', 'Wool', 'Cheese', 'Honey', 'Cider', 'Linen', 'Salt'];
   V.BLD = {
     hall:  { name: 'Moot Hall',      text: 'Place one more tile from your storage at once, on any free space of its colour next to your land (any number).' },
-    carp:  { name: "Joiner's Yard",  text: 'Take any Building tile from a market stall into your storage.' },
-    chapel:{ name: 'Bell Chapel',    text: 'Take a Keep, Mine or Lore tile from a market stall into your storage.' },
-    mkt:   { name: 'Fair Green',     text: 'Take a Barge or Pasture tile from a market stall into your storage.' },
-    inn:   { name: "Drovers' Inn",   text: 'Take 4 workers.' },
-    mint:  { name: 'Counting House', text: 'Take 2 silver.' },
-    tower: { name: 'Beacon Tower',   text: 'Score 4 points.' },
+    carp:  { name: 'Joiner',         text: 'Take any Building tile from a market stall into your storage.' },
+    chapel:{ name: 'Chapel',         text: 'Take a Keep, Mine or Lore tile from a market stall into your storage.' },
+    mkt:   { name: 'Fair',           text: 'Take a Barge or Pasture tile from a market stall into your storage.' },
+    inn:   { name: 'Inn',            text: 'Take 4 workers.' },
+    mint:  { name: 'Mint',           text: 'Take 2 silver.' },
+    tower: { name: 'Beacon',         text: 'Score 4 points.' },
     store: { name: 'Granary',        text: 'Sell one kind of your goods at once, whatever the dice show.' }
   };
   V.BLDKEYS = ['hall', 'carp', 'chapel', 'mkt', 'inn', 'mint', 'tower', 'store'];
@@ -45,12 +45,12 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
     { id: 'k15', name: 'Seam Map',          e: 'mineVP',   text: 'At the end of each season, score 1 point per Mine.' },
     { id: 'k16', name: 'Steady Hands',      e: 'wk2',      text: 'Each worker changes a die by up to 2.' },
     { id: 'k17', name: 'Roll of the Moot',      e: 'end:hall',   text: 'Game end: 3 points per Moot Hall.' },
-    { id: 'k18', name: 'Roll of the Joiners',   e: 'end:carp',   text: "Game end: 3 points per Joiner's Yard." },
-    { id: 'k19', name: 'Roll of the Bells',     e: 'end:chapel', text: 'Game end: 3 points per Bell Chapel.' },
-    { id: 'k20', name: 'Roll of the Fair',      e: 'end:mkt',    text: 'Game end: 3 points per Fair Green.' },
-    { id: 'k21', name: 'Roll of the Drovers',   e: 'end:inn',    text: "Game end: 3 points per Drovers' Inn." },
-    { id: 'k22', name: 'Roll of the Counters',  e: 'end:mint',   text: 'Game end: 3 points per Counting House.' },
-    { id: 'k23', name: 'Roll of the Beacons',   e: 'end:tower',  text: 'Game end: 3 points per Beacon Tower.' },
+    { id: 'k18', name: 'Roll of the Joiners',   e: 'end:carp',   text: 'Game end: 3 points per Joiner.' },
+    { id: 'k19', name: 'Roll of the Bells',     e: 'end:chapel', text: 'Game end: 3 points per Chapel.' },
+    { id: 'k20', name: 'Roll of the Fair',      e: 'end:mkt',    text: 'Game end: 3 points per Fair.' },
+    { id: 'k21', name: 'Roll of the Drovers',   e: 'end:inn',    text: 'Game end: 3 points per Inn.' },
+    { id: 'k22', name: 'Roll of the Counters',  e: 'end:mint',   text: 'Game end: 3 points per Mint.' },
+    { id: 'k23', name: 'Roll of the Beacons',   e: 'end:tower',  text: 'Game end: 3 points per Beacon.' },
     { id: 'k24', name: 'Roll of the Granaries', e: 'end:store',  text: 'Game end: 3 points per Granary.' },
     { id: 'k25', name: 'Tradebook',         e: 'end:sold', text: 'Game end: 1 point per goods tile you sold.' },
     { id: 'k26', name: 'Bestiary',          e: 'end:beast',text: 'Game end: 4 points per kind of animal on your land.' }
@@ -79,7 +79,7 @@ var VB = (typeof VB !== 'undefined') ? VB : {};
   V.tileName = function (x) {
     if (!x) return '';
     if (x.t === 'bld') return V.BLD[x.k].name;
-    if (x.t === 'know') return V.KNOWBY[x.k].name;
+    if (x.t === 'know') return 'Lore: ' + V.KNOWBY[x.k].name;
     if (x.t === 'pas') return x.n + ' ' + V.ANIMALS[x.k];
     return { castle: 'Keep', mine: 'Mine', ship: 'Barge' }[x.t];
   };

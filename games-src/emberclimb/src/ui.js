@@ -541,7 +541,7 @@
     on(en0, function () { UI.explain([{ k: 'burn', s: 'icon-energy', say: 'You get ' + emax + ' energy each turn. The gold coin on a card is its cost.' }], 'Energy'); }); tray.appendChild(en0);
     var pile = function (id, cls, n, lab, ov, txt) { var pb = on(h('button', 'w485pile ' + cls, null, [h('i', 'w485pc', null, [A('card-back', '', { noph: 1, kind: 'card' })]), h('b', '', String(n)), h('em', 'enl', txt)]), function () { if (Date.now() < (UI.dealT || 0) || b.ph !== 'p' || UI.busy) return; UI.ov = ov; render(); }); pb.id = id; pb.type = 'button'; pb.setAttribute('aria-label', lab + ': ' + n + ' cards'); return pb; };
     tray.appendChild(pile('drawpile', 'draw', cur.draw.length, 'Draw pile', 'draw', 'Draw')); tray.appendChild(pile('discpile', 'disc', cur.disc.length, 'Discard pile', 'disc', 'Discard'));
-    if (b.die) { var db = on(h('button', 'foedie', null, [dieEl(b.die), h('em', 'enl', 'Foe die')]), function () { UI.explain([{ k: 'unk', s: 'x', say: 'Rolled once each round. It shows ' + b.die + '. It picks the next move of ' + (b.en.some(function (e) { return !e.dead && e.intent && e.intent.die; }) ? 'the foes.' : 'some foes, but not of these.') }], 'Foe die'); }); db.id = 'foedie'; db.type = 'button'; db.setAttribute('aria-label', 'Foe die: ' + b.die); tray.appendChild(db); }
+    if (b.die && b.en.some(function (e) { return !e.dead && e.intent && e.intent.die; })) { var db = on(h('button', 'foedie', null, [dieEl(b.die), h('em', 'enl', 'Foe die')]), function () { UI.explain([{ k: 'unk', s: 'x', say: 'Rolled once each round. It shows ' + b.die + '. It picks the next move of the foes.' }], 'Foe die'); }); db.id = 'foedie'; db.type = 'button'; db.setAttribute('aria-label', 'Foe die: ' + b.die); tray.appendChild(db); }
     if (b.ph === 'p' && cur.mir > 0) { var mb = on(h('button', 'mirtok', null, [h('b', '', String(cur.mir)), h('em', 'enl', 'Miracle')]), function () { if (UI.busy) return; E.performMove({ t: 'mir' }); render(); }); mb.id = 'mir'; mb.type = 'button'; mb.setAttribute('aria-label', 'Spend 1 of ' + cur.mir + ' Miracle: +1 energy'); tray.appendChild(mb); }
     if (b.ph === 'p' && !UI.rolling) { var ebs = on(h('button', 'btn w485end' + (anyOk0 ? '' : ' pulse'), 'End turn'), endTurn); ebs.id = 'end'; ebs.type = 'button'; try { if (window.GXT && GXT.active() && !UI.tutFree() && !(GXT.current() || {}).endOk) ebs.disabled = true; } catch (e) { } tray.appendChild(ebs); }
     else tray.appendChild(h('div', 'w485end w485wait', UI.rolling ? 'Wait' : 'Enemy turn'));
@@ -829,8 +829,8 @@
     s.appendChild(h('h2', '', ev.name)); s.appendChild(host('cast-teller', ev.q)); s.appendChild(A(ev.img || 'event-' + g.evn.id, ev.name, { cls: 'evart', ph: '#4a3a5a', kind: 'card' }));
     if (g.evn.res) { s.appendChild(h('div', 'sub', g.evn.res)); var evl = on(h('button', 'btn', 'Continue'), function () { E.performMove({ t: 'leave' }); render(); }); evl.id = 'ev-leave'; s.appendChild(evl); }
     else {
-      var o = h('div', 'opts');
-      ev.o.forEach(function (x, i) { var b = on(h('button', 'btn alt', x.t), function () { E.performMove({ t: 'opt', i: i }); if (G().evn.pend) UI.ov = 'evpick'; render(); }); if (x.cost && g.gold < x.cost) b.disabled = true; o.appendChild(b); }); s.appendChild(o);
+      var st1 = ev.start && window.innerWidth < 700, o = h('div', 'opts' + (st1 ? ' gifts' : '')), GIFT = ['relic-oak-heart', 'node-treasure', 'card-back', 'relic-ember-brand']; if (st1) s.classList.add('giftroom');
+      ev.o.forEach(function (x, i) { var b = on(h('button', 'btn alt', x.t), function () { E.performMove({ t: 'opt', i: i }); if (G().evn.pend) UI.ov = 'evpick'; render(); }); if (st1) b.insertBefore(A(GIFT[i], '', { noph: 1, cls: 'giftic', kind: 'icon' }), b.firstChild); if (x.cost && g.gold < x.cost) b.disabled = true; o.appendChild(b); }); s.appendChild(o);
     }
     hud(); app.appendChild(s);
   }
