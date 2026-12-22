@@ -80,17 +80,18 @@
       ['line', 'Each greenery also raised the oxygen, so you gained 1 rating for each.']] },
     { id: 'setup', title: 'Setting up', blocks: [
       ['line', '1 to 5 players. You choose 1 of 2 companies and get 10 cards to buy at 3 each.'],
-      ['row', rbCube('mc'), 'Your company', 'It gives your first credits and one power. Nobody starts with production, but company cards may.'],
+      ['row', rbCube('mc'), 'Your company', 'It gives your first credits and one power. Only company cards may give production.'],
       ['row', rbSign('card'), 'Beginner company', '42 credits and 10 free cards.'],
+      ['row', rbSign('card'), 'Simple start', 'Chosen before the game: 137 cards and 10 companies, and everybody begins with 1 production of each kind.'],
       ['note', 'First game is staged in 4 stages. Play is the full game.']] },
     { id: 'alone', title: 'Playing alone', blocks: [
       ['row', rbSign('tr', 'tr'), 'Rating 14', 'You start lower.'],
-      ['row', rbHex('city'), 'Two neutral towns', 'Each with a greenery beside it.'],
+      ['row', rbHex('city'), 'Two neutral towns', 'Each with a greenery beside it. The prices of four cards pick their places.'],
       ['row', rbSign('temp', 'temp'), '14 generations', 'Finish the planet in time, or lose.'],
-      ['note', 'No goals and no prizes. Losses may hit a neutral company.']] },
+      ['note', 'No goals and no prizes. Losses may hit a neutral company. A greenery after the last harvest does not raise oxygen.']] },
     { id: 'special', title: 'Special cases', blocks: [
       ['heading', 'Lose production'], ['line', 'Whoever plays the card chooses who loses it, maybe themself. If nobody can lose it, the card cannot be played.'],
-      ['heading', 'Take cubes'], ['line', 'Up to the number on the card, from one other player.'],
+      ['heading', 'Take cubes'], ['line', 'Up to the number on the card, from one player. You may also leave it.'],
       ['heading', 'No room'], ['line', 'A card that cannot place its tile cannot be played.'],
       ['heading', 'Last greenery'], ['line', 'After the last harvest everybody may turn plants into greenery once more.']] },
     { id: 'symbols', title: 'Symbols', blocks: [
@@ -108,7 +109,7 @@
       ['line', 'Tags are the small round pictures on a card. Some cards, goals and prizes count them.']].concat(Object.keys(OHART.TAG).map(function (t) { return ['row', rbTag(t), OHART.TAG[t][1], '']; })) },
     { id: 'about', title: 'About this version', blocks: [
       ['line', 'The rules, prices and card functions follow the published base game. Names, words and pictures of cards, companies and places are our own.'],
-      ['line', 'Not in this game: expansions, other maps, and the simple start where everybody has one production of each kind.'],
+      ['line', 'Not in this game: expansions and other maps.'],
       ['line', 'The map layout is taken from a written description and was not checked space by space.'],
       ['note', 'Letters: Righteous (Astigmatic) and Space Grotesk (Florian Karsten), SIL Open Font License.']] }];
   GXR.init({ key: 'ochre-horizon', title: 'Rules and symbols', pages: rbPages, opens: '[data-do="rules"]',
