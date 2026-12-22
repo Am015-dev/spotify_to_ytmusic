@@ -77,6 +77,9 @@ body.three #banner{top:auto}
 @keyframes monflash{0%{outline:6px solid var(--blue)}100%{outline:6px solid transparent}}
 /* modal dialogs that stay (start screen, lobby, game over) fit the viewport */
 #modal{z-index:60}
+/* a drawer opened from the title (Rules) sits above the title modal; its scrim sits between them */
+.gx-scrim.on{z-index:60}
+.gx-drawer.on{z-index:61}
 .dlg{max-height:calc(100dvh - 32px)}
 /* the old phone bottom bar is replaced by the dock */
 #dock{display:none!important}
