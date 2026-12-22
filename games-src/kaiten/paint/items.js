@@ -2,7 +2,7 @@
 'use strict';
 const B = require('./brush.js');
 const { f, rng, mix, lit, drk, blob, circ, ell, rrect, pillow, taper, part, shadow, inkLine, sparkle, face, INK } = B;
-const C = { tempura: '#f08a2e', sashimi: '#c93a8a', dumpling: '#4aaee6', roll: '#22a699', salmon: '#e5472b', squid: '#6657c9', egg: '#f3c933', wasabi: '#94c83d', chop: '#9a5b3c', pudding: '#f4b6d2' };
+const C = { tempura: '#f08a2e', sashimi: '#c93a8a', dumpling: '#4aaee6', roll: '#22a699', salmon: '#e5472b', squid: '#6657c9', egg: '#f3c933', wasabi: '#94c83d', chop: '#9a5b3c', pudding: '#f4b6d2', soy: '#8a4a26' };
 const RICE = '#fbf6ea', NORI = '#2c3b2c';
 
 // ---------------- plate ----------------
@@ -214,5 +214,15 @@ function back(seed) {
   s += `<rect x="14" y="14" width="${W - 28}" height="${H - 28}" rx="26" fill="none" stroke="#e8c779" stroke-width="7" filter="url(#wob)"/><rect x="30" y="30" width="${W - 60}" height="${H - 60}" rx="18" fill="none" stroke="#e8c779" stroke-width="2.5" stroke-opacity=".7" filter="url(#wob)"/>`;
   return `<defs><radialGradient id="vig" cx=".5" cy=".5" r=".7"><stop offset=".55" stop-color="#0b1530" stop-opacity="0"/><stop offset="1" stop-color="#0b1530" stop-opacity=".55"/></radialGradient></defs>` + s;
 }
-const FOODS = { tempura, sashimi, dumpling, roll1: s => roll(1, s), roll2: s => roll(2, s), roll3: s => roll(3, s), salmon: s => nigiri('salmon', s), squid: s => nigiri('squid', s), egg: s => nigiri('egg', s), wasabi: s => wasabi(s, false), 'wasabi-nigiri': s => wasabi(s, true), chop, pudding };
+function soy(seed) {
+  let s = plate(C.soy, 'waves', seed);
+  const bowl = 'M112 250C128 340 184 384 256 386C328 384 384 340 400 250Z';
+  s += shadow(bowl, .35, 'soft', 8, 14) + part(bowl, '#fbf3e2', { box: [110, 246, 402, 388], st: { n: 8, w: 22, ang: 0, op: .25 }, seed: seed + 2 });
+  s += part(ell(256, 250, 144, 60), '#e9dcbc', { filter: 'paintS', box: [110, 188, 402, 312], noStrokes: true });
+  s += part(ell(256, 252, 122, 46), '#4a2008', { box: [132, 204, 380, 300], st: { n: 6, w: 14, ang: -8, op: .35 }, seed: seed + 3, inner: `<path d="${taper([[168, 240], [220, 220], [286, 220]], 4, 12, 3)}" fill="#c9804a" opacity=".75"/>` });
+  s += face(256, 332, 1.5, 'bliss', '#fbf3e2');
+  s += sparkle(130, 150, 16) + sparkle(392, 156, 12, '#fff6c8') + sparkle(256, 110, 10);
+  return s;
+}
+const FOODS = { soy, tempura, sashimi, dumpling, roll1: s => roll(1, s), roll2: s => roll(2, s), roll3: s => roll(3, s), salmon: s => nigiri('salmon', s), squid: s => nigiri('squid', s), egg: s => nigiri('egg', s), wasabi: s => wasabi(s, false), 'wasabi-nigiri': s => wasabi(s, true), chop, pudding };
 module.exports = { FOODS, back, plate, C, flame, steam, sun, riceBlock, topping, roll1piece, wasabiMound };

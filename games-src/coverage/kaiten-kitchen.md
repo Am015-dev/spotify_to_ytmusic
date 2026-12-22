@@ -50,24 +50,24 @@
 | Variant for two: three hands of 9, the third kept face down as a draw pile |  | in | game/variant-test.js (3 hands of 9) |
 | Variant for two: the controller draws the top card, then picks one card for their own table and one for the third |  | in | game/variant-test.js (the controller must serve the third table) |
 | Variant for two: after the reveal the two players swap hands; control alternates; three rounds, normal scoring |  | in | game/variant-test.js (control changes) |
-| Variant for two: no custard points are lost in a two-player game |  | part: MISMATCH TO CHECK: engine.js treats the third table as a third diner, so fewest cups lose 6; the sheet says no custard loss with two players and names no exception for this variant | game/variant-test.js |
+| Variant for two: no custard points are lost in a two-player game |  | in: rule sheet read again: with two players nobody loses points; no exception for the variant. Corrected. | rules-test.js third table: two diners |
 | Variant for two: Twin Sticks on the third table, and whether it can win |  | not public: sheet does not say; ours never uses them and never wins |  |
 
-### Dipping Bowl promo (2014, off by default): not started
+### Dipping Bowl promo (2014, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dipping Bowl cards | 4 | 0 | missing | LIST |
+| Dipping Bowl cards | 4 | 4 | in: test: rules-test.js x1 X1 | LIST |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| The deck has 108 cards | adds: four Dipping Bowl cards join it | missing |  |
-| Deal, passing, three rounds, player counts 2-5 | exception: no change found | missing |  |
-| Cards score by their own set | adds: at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too) | missing |  |
-| Card colour has no meaning | adds: the background colour of each card now counts; the bowl's own colour counts too | missing |  |
-| Custard Cups are kept to the end | exception: a Custard Cup counts as a colour only in the round it was played | missing |  |
-| Ties are split (rolls, custard) | exception: tie for most colours: sources disagree (each tied owner scores 4 / the 4 are split rounded down) | not public: searched publisher-style rules of the later standalone box, retailer pages and forum reports; the promo sheet itself was not found |  |
-| Each card scores | exception: several Dipping Bowls with one diner: sources disagree (each scores / only one) | not public: same search |  |
-| Deck composition by card | exception: how many bowls are shuffled in for each player count, and any set-up change | not public: only the number of cards in the promo (4) is public |  |
-| Card colours | adds: which base cards share a background colour (needed to score) | not public: no written source found; needs a photo of the cards |  |
-| Printed variants | combination: how the bowl counts for the third table in the two-player variant | not public: no source found |  |
+| The deck has 108 cards | adds: four Dipping Bowl cards join it | in | rules-test.js x1 X1 |
+| Deal, passing, three rounds, player counts 2-5 | exception: no change found | in | rules-test.js x1 X2 |
+| Cards score by their own set | adds: at round end a Dipping Bowl scores 4 if its owner has the most different card background colours on the table among all diners (diners without a bowl are compared too) | in | rules-test.js x1 X3 |
+| Card colour has no meaning | adds: the background colour of each card now counts; the bowl's own colour counts too | in | rules-test.js x1 X3 |
+| Custard Cups are kept to the end | exception: a Custard Cup counts as a colour only in the round it was played | in | rules-test.js x1 X6 |
+| Ties are split (rolls, custard) | exception: tie for most colours: every tied bowl scores 4 | ours: sources disagree and the promo sheet was not found; we follow the rules of the later stand-alone box | rules-test.js x1 X4 |
+| Each card scores | exception: each of several bowls with one diner scores 4 | ours: sources disagree; we follow the later stand-alone box | rules-test.js x1 X5 |
+| Deck composition by card | exception: all 4 bowls are shuffled in at every player count; no other set-up change | ours: only the number of cards in the promo is public | rules-test.js x1 X1 |
+| Card colours | adds: colours: nigiri and Fire Paste yellow, rolls red, prawn purple, fish green, bun blue, sticks teal, custard pink, the bowl its own brown | ours: base colours read from the card pictures on the published rule sheet (PHOTO); the bowl's own colour is our own (no picture read) | rules-test.js x1 X3 |
+| Printed variants | combination: with the third table, its counter is compared like a diner's | ours: no source found | rules-test.js x1 X7 |
