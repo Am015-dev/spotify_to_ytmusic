@@ -181,7 +181,7 @@
  "seren: And all eight wonders go up. I am tired of leaving one out. | seren!hips"],
  "won": ["seren: First, you are better. Second, that makes me one behind.", "you(sly): Careful. That is how it starts. | you!laugh"],
  "close": "seren(cross): First, by a hair. Second, I am going to build SO much.", "big": "seren(oh): First, goodness. Second, teach me that.", "lost": "seren(sly): First, I am better. Second, you are one behind. Come on!"},
-"c10": {"foe": "vael", "bg": "throne", "cast": "you@20 seren@42 vael@78", "before": [
+"c10": {"foe": "vael", "post": "end", "bg": "throne", "cast": "you@20 seren@42 vael@78", "before": [
  "vael: Visitors. I had visitors once. It was a Tuesday.",
  "you: You are the king who won.",
  "vael(sad): They told me at breakfast. There was cake. Nobody laid another stone.",
