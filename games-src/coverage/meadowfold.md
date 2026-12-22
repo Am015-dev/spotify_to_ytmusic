@@ -1,0 +1,213 @@
+# meadowfold: what is in, what is missing (made by scripts/coverage.py)
+
+### The base game (2024, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Draw pouch | 1 | 1 | in | BOOK |
+| Central board (2-4 players: 5 pockets; solo side: 3) | 1 | 1 | in | BOOK |
+| Valley boards, two sides (one per player) | 4 | 4 | in | BOOK |
+| Side A spaces | 23 | 23 | in | PHOTO |
+| Side B spaces (column shape 4,3,4,3,4,3,4 not checked on a flat picture) | 25 | 25 | in | PHOTO |
+| Scoring reminder cards | 4 | 1 | ours: an on-screen scoring panel instead of 4 cards | BOOK |
+| Blue water tokens | 23 | 23 | in | BOOK |
+| Grey mountain tokens | 23 | 23 | in | BOOK |
+| Brown trunk tokens | 21 | 21 | in | BOOK |
+| Green leaf tokens | 19 | 19 | in | BOOK |
+| Yellow field tokens | 19 | 19 | in | BOOK |
+| Red building tokens | 15 | 15 | in | BOOK |
+| Animal cubes | 75 | no limit | ours: supply not counted; a test shows games stay within 75. The publisher web list says 70, the rule book 75 | BOOK |
+| Spirit cubes | 4 | no limit | ours: one per kept spirit, drawn on screen | BOOK |
+| Animal cards (number) | 32 | 32 | in | BOOK |
+| Animal card faces (habitat and point track each) | 32 | 32 | part: from a fan transcription; 3 (cards 1, 13, 24) match publisher pictures; the other 29 not compared with print; no per-card test | LIST |
+| Spirit cards (number) | 10 | 10 | in | BOOK |
+| Spirit card 33: fields: 2 per group of 1-2, 10 per group of 3+ | 1 | 1 | in | BOOK |
+| Spirit card 34: 5 per field group, singles too | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 35: 4 per tree of height 2 or 3 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 36: trees by height 3/3/1 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 37: 4 per building group | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 38: 6 per group of 2+ buildings | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 39: 4 per mountain of height 2 or 3, isolated too | 1 | 1 | in | BOOK |
+| Spirit card 40: mountains by height 3/3/1 | 1 | 1 | in | LIST |
+| Spirit card 41: 7 per water group of 2+ | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 42: 2 per water token | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Scoresheet pad | 1 | 1 | ours: result screen instead | BOOK |
+| Rule book | 1 | 1 | ours: own-words rules pages (rules.js) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: all 120 tokens in the pouch; each of the 5 pockets gets 3 at random |  | in | rules-test.js: 5 pockets of 3 |
+| Set-up: animal cards shuffled, 5 face up, rest is the draw pile |  | in | rules-test.js: 5 face-up cards, 27 in the pile |
+| Set-up: all players use the same board side (A advised for first games) |  | part: no test |  |
+| First player: whoever last saw a fine landscape; then clockwise |  | ours: seat 1 (you) starts; table flavour only |  |
+| A turn: one mandatory token action, optional actions in any order and between two token placements |  | part: no test for optional actions between placements |  |
+| Take all 3 tokens of one pocket, exactly once, and place all of them |  | in | rules-test.js: take a pocket = 3 tokens; only one pocket per turn; cannot end with tokens in hand |
+| A token goes on any empty space |  | in | rules-test.js: anything on an empty hex |
+| Never under a placed token |  | part: no test |  |
+| Never on a space with an animal cube |  | in | rules-test.js: an animal blocks stacking |
+| Mountains: grey on grey, up to 3 |  | in | rules-test.js: mountains up to 3 |
+| Trees: leaves on 0, 1 or 2 trunks |  | in | rules-test.js: two trunks max; leaves on 0-2 trunks only |
+| Building: red on one grey, brown or red |  | in | rules-test.js: building on one grey/trunk/red |
+| No other stacking; water and field never stack |  | in | rules-test.js: water/field never stack; nothing on leaves or buildings |
+| Animal card: at most one per turn, any time in the turn |  | in | rules-test.js: one card per turn |
+| A taken card is filled at once with one cube per track space |  | part: no test |  |
+| At most 4 unfinished cards |  | in | rules-test.js: at most 4 cards with cubes left |
+| Cube placing: optional, any number per turn, habitat must be on your board |  | in | rules-test.js: card pattern matches |
+| Habitat in any orientation |  | in | rules-test.js: card pattern matches when rotated |
+| Tree and mountain heights must match exactly |  | in | rules-test.js: tree height must match exactly |
+| A building in a habitat may have any lower token |  | part: no test for all three lower colours |  |
+| Home space must be free of cubes; one cube per space |  | in | rules-test.js: one animal per hex |
+| One token may serve several habitats |  | in | rules-test.js: one token in several habitats |
+| The lowest cube of the card goes on the home space |  | part: no test |  |
+| A placed cube stays even if the habitat is later built over |  | part: no test |  |
+| A card with no cubes left is complete and leaves the 4-card limit |  | part: no test |  |
+| End of turn: refill the emptied pocket with 3 |  | part: no test |  |
+| End of turn: refill the card row to 5 |  | part: no test (only the empty-pile case is tested) |  |
+| End trigger: pouch empty when a pocket must be refilled |  | part: no test |  |
+| End trigger: a player ends a turn with 2 or fewer empty spaces |  | in | rules-test.js: two empty hexes: the round finishes first |
+| Finish the round so all had equal turns |  | in | rules-test.js: game ends after the last player of the round |
+| Most points wins; tie: most animal cubes placed; then shared |  | part: only the cube count is tested, not the winner choice |  |
+| Trees score 1/3/7 by height; bare trunks 0 |  | in | rules-test.js: trees 1/3/7, bare trunk 0 |
+| Mountains 1/3/7, only next to another mountain |  | in | rules-test.js: mountains score only next to a mountain |
+| Fields: 5 per connected group of 2+ (bigger groups still 5) |  | in | rules-test.js: fields: 5 per group of 2+ |
+| Building: 5 if the top tokens around it show 3+ colours (red counts), else 0 |  | in | rules-test.js: building with 3 colours around = 5; 1 colour = 0 |
+| Side A river length table 0/2/5/8/11/15, +4 per token past 6 |  | in | rules-test.js: river of 5 = 11; river table |
+| River length is the shortest path between its two far ends; only the best river scores |  | part: no test with a branch, a loop or two rivers |  |
+| Side B: 5 per island of spaces split off by water, at least 1 |  | in | rules-test.js: side B: a river splitting the board = 2 islands |
+| Each animal card scores the highest uncovered value, complete or not; none uncovered = 0 |  | in | rules-test.js: card score = highest revealed slot |
+| Spirit variant (advised after a few games): deal 2 each, keep 1 on the first turn, other to the box |  | part: no test |  |
+| The spirit card counts in the 4-card limit until its cube is placed |  | in | rules-test.js: gauntlet card-limit invariant |
+| Spirit cube follows the animal cube placing rules |  | part: no test |  |
+| A spirit scores at the end from the landscape, only if placed, no penalty otherwise |  | part: no test through the total score |  |
+| Solo: 3 pockets and 3 face-up cards |  | in | rules-test.js: solo: 3 pockets, 3 cards |
+| Solo: after each turn the other 6 tokens leave the game and all 3 pockets refill |  | part: no test |  |
+| Solo: if you took no card you may discard one for the top of the pile |  | part: no test |  |
+| Solo suns: 40/70/90/110/130/140/150/160 = 1 to 8 |  | in | rules-test.js: solo: 130 points = 5 suns; 160 = 8 |
+| Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type |  | in | rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun |
+| 1 to 4 players |  | in | rules-test.js: gauntlet 1-4 players |
+
+### Launch gift set (promo) (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra spirit card: +2 per animal cube next to the spirit cube | 1 | 0 | missing: effect from one shop event page; confirm on a photo of the card | FORUM |
+| Habitat of that card | not public | 0 | not public: searched publisher site, web shops, event pages; the fan database refused the page | FORUM |
+| Clear spirit pawns that replace the spirit cubes (looks only) | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 10 spirit cards in the deal | adds: an 11th spirit card joins the spirit deal (2 dealt, 1 kept) | missing |  |
+| Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | missing |  |
+| Solo suns: spirit adds +1 or +0 | adds: not stated | not public: which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews |  |
+
+### Second picture for one base card (promo) (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Same card with another picture (matches base card 13) | 1 | 0 | missing: art only | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Animal card 13 | replaces: same habitat and track, other picture; no rule change | missing |  |
+
+### Three-colour habitats (mini expansion) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New animal cards | 10 | 0 | missing | BOOK |
+| Card A: tree3, mount1, field home in a tight triangle; track 5/13 | 1 | 0 | missing | PHOTO |
+| Card B: tree1, mount1, building home in a tight triangle; track 4/10/17 | 1 | 0 | missing | PHOTO |
+| Other 8 card faces | 8 | 0 | not public: searched the leaflet, publisher and shop pages, reviews: pictures show no readable habitats | PHOTO |
+| Mirror reminder card | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 32 animal cards | adds: shuffle the 10 new cards into the animal deck (42) | missing |  |
+| A habitat may be turned in any direction, not mirrored | replaces: a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones | missing |  |
+| Habitats use one or two token colours | adds: new habitats can use three colours | missing |  |
+| Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | missing |  |
+| Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | missing |  |
+
+### Refuge tiles (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided tiles (in progress / complete), each with 2 token colours and one special stack | 10 | 0 | missing | BOOK |
+| Tile: grey, grey, blue, blue from the bottom; colours blue and grey | 1 | 0 | missing | BOOK |
+| Tile with red and yellow, four high; order looks like 2 yellow under 2 red | 1 | 0 | missing: low-resolution picture; confirm the order | PHOTO |
+| Other 8 tiles: colour pairs and stack order | 8 | 0 | not public: searched the rule book, publisher page, reviews and guides | BOOK |
+| Scoresheet line for this module | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: shuffle the tiles into a pile, in-progress side up, lay 2 beside it: 3 are visible (pile top plus 2) | missing |  |
+| Optional turn actions: take a card, place cubes | adds: also once per turn take 1 of the 3 visible tiles (on top of the card action) | missing |  |
+| At most 4 unfinished cards | replaces: at most 4 cards and tiles together | missing |  |
+| End of turn refill | adds: if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible | missing |  |
+| No other stacking is allowed | exception: while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed | missing |  |
+| A finished stack | adds: flip the tile and keep it beside your board; several tiles may be taken and completed | missing |  |
+| A cube goes on the home space of a habitat; one cube per space | exception: if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete | missing |  |
+| Crowded stack | adds: cubes may be kept on the tile but count as on the stack | missing |  |
+| Scoring | adds: each completed tile: 3 per neighbouring space whose top token has one of its 2 colours | missing |  |
+| Landscape scoring | exception: tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them | missing |  |
+| Building and tile neighbour counting | adds: a neighbouring tile stack counts with its top token, complete or not | missing |  |
+| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | missing |  |
+| Unfinished tile at the end | adds: no points, no penalty | missing |  |
+| Habitats on a tile stack | adds: not stated | not public: does a tile stack top count for a habitat? searched the rule book of this box, the publisher page and web reviews |  |
+| Pouch, end trigger, solo | adds: not stated | not public: not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews |  |
+| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | missing |  |
+
+### New valleys, sides C and D (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided valley boards | 4 | 0 | missing | BOOK |
+| Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column | 26 | 0 | missing | PHOTO |
+| Side D spaces: columns 2,3,3,4,3,4,4,2 | 25 | 0 | missing | PHOTO |
+| Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7) | 18 | 0 | missing: confirm positions on a flat photo | PHOTO |
+| Reminder cards for C and D | 4 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Board side A or B | replaces: players may pick side C or D; all use the same | missing |  |
+| Side C: a space in the middle | removes: no space in the centre; nothing can be placed there | missing |  |
+| Building: 5 points with 3+ colours around | replaces: side C: 8 points, and only with 4+ different colours around | missing |  |
+| Side C other landscapes | adds: all others score as on side A (river) | missing |  |
+| All spaces are alike | adds: side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring) | missing |  |
+| Trees 1/3/7 | replaces: side D: 2/4/9 on an ordinary space, 0 on a dry one | missing |  |
+| Fields 5 per group of 2+ | replaces: side D: 6 per group of 2+ with at least one token on an ordinary space, else 0 | missing |  |
+| Side D other landscapes | adds: all others score as on side A (river) | missing |  |
+| Solo suns on C and D | adds: not stated | not public: the book gives no side bonus for C or D; searched the rule book of this box, the publisher page and web reviews |  |
+| Placing on dry spaces | adds: assume placing and habitats work as usual | not public: the book limits no placing on dry spaces; only scoring is stated |  |
+| With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | missing |  |
+
+### Echo cards (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Echo cards (2 cube spaces each, one habitat) | 10 | 0 | missing | BOOK |
+| Echo card faces (habitat and track) | 10 | 0 | not public: searched the rule book (example picture too small), publisher page, reviews, guides | BOOK |
+| Echo cubes (own colour) | 20 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: animal deck | adds: shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion) | missing |  |
+| Take 1 animal card per turn | replaces: take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it | missing |  |
+| Place a cube on the home space | adds: echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there | missing |  |
+| One cube per space | exception: one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes | missing |  |
+| Completing a card | adds: both cubes placed: card complete, leaves the 4 limit | missing |  |
+| Scoring | adds: each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated | missing |  |
+| Unplaced echo cubes | adds: no penalty | missing |  |
+| Token on an echo cube, tie-break, solo | adds: not stated | not public: whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews |  |
+| With spirits and refuges | combination: a spirit cube also makes the 5-point pair; echo cubes never go on tiles | missing |  |
+
+### Second picture for one card (event promo) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| One card with another picture, usable instead of the original | 1 | 0 | missing: art only | LIST |
+| Which base card it replaces | not public | 0 | not public: searched shop listings and the web | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One base card | replaces: other picture only; no rule change | missing |  |

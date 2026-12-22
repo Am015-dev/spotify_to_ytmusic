@@ -82,6 +82,7 @@ function schedule() {
   if (!G || !UI.started) return;
   if (G.phase === 'over') { if (!UI.busy && !UI.overShown) showResult(); return; }
   if (UI.busy) return;
+  if (window.GXR && GXR.isOpen() && !NET.on) return;   // the crew waits while the rules book is open
   if (isClient()) { try { coachCheck(); } catch (e) { } return; }
   if (UI.cards.length) return;
   if (ruleStepCheck()) return;   // a special rule's first-time step is up (ui12.js)
