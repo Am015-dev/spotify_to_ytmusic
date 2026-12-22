@@ -85,6 +85,7 @@ var UI = (function () {
       '<span title="Points on jewels of one colour: 10 wins" aria-label="' + bc.v + ' of 10 points on ' + NAME[bc.c] + ' jewels">' + OART.gm(bc.c) + '<b>' + bc.v + '</b><small>/10</small></span></span>';
     if (me && P.fav) h += '<button class="favb' + (human() && !q && !g.refilled && !(U.tut && U.tut.noFav) ? ' glow' : '') + (U.mode === 'fav' ? ' on' : '') + '" data-fav="1" aria-label="Use a Favour (' + P.fav + ')">' + OART.icon('scroll') + P.fav + '</button>';
     else h += '<span class="favs" aria-label="Favours held: ' + P.fav + '">' + OART.icon(P.fav ? 'scroll' : 'scroll0') + P.fav + '</span>';
+    if (P.roy.length) h += patnHtml(P, P.roy.length);
     h += me ? '<button class="resb" id="resbtn"' + (P.res.length ? '' : ' disabled') + ' aria-label="Your kept jewels: ' + P.res.length + ' of 3">' : '<span class="resb" aria-label="Rival kept jewels: ' + P.res.length + ' of 3">';
     h += OART.icon('cardi') + P.res.length + '<small>/3</small>' + (me ? '</button>' : '</span>');
     h += '</div><div class="cols">';
@@ -100,7 +101,7 @@ var UI = (function () {
         '<b class="tn" data-engine="G.pl[' + p + '].t.' + c + '">' + P.t[c] + '</b><span class="bn' + (bn ? '' : ' z') + '">+' + bn + '</span></button>';
     });
     h += '<span class="tot' + (held >= 10 ? ' full' : '') + '" aria-label="' + held + ' of 10 tokens held"><b>' + held + '/10</b>held</span></div>';
-    el.innerHTML = h;
+    el.innerHTML = h; ringAll();
   }
   function pyr() {
     var g = G(), el = $('#pyr'), h = '';
@@ -140,7 +141,7 @@ var UI = (function () {
     if (E.tokens(P) + got.length > 10) sm = 'Over 10: return ' + (E.tokens(P) + got.length - 10);
     if (got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2) sm = 'Rival gets a Favour';
     h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : U.cont ? '<button class="btn pri" id="contbtn">Continue</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>';
-    $('#sact').innerHTML = h;
+    $('#sact').innerHTML = h; ringAll();
   }
   // two lines: what to do now (or what is happening), and under it the detail or the rival's last move
   function status() {
@@ -225,6 +226,30 @@ var UI = (function () {
   }
   function bump(el, n) { if (!el) return; if (n !== undefined) { var b = el.querySelector('.tn') || el; b.textContent = Math.max(0, +b.textContent + n); } el.classList.remove('none'); if (!calm() && el.animate && !instant()) el.animate([{ transform: 'none' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); }
   function toast(t) { U.recap = t; status(); }
+  // a changed count: set the number where the piece landed (or left) and ring it until the step is closed
+  function seatOf(p) { return p ? '#rival' : '#me'; }
+  function ring(sel, mine) { (U.rings = U.rings || []).push([sel, mine]); ringAll(); }
+  function ringAll() { (U.rings || []).forEach(function (r) { var e = document.querySelector(r[0]); if (e) e.classList.add('got', r[1] ? 'mine' : 'theirs'); }); }
+  function unring() { U.rings = []; [].forEach.call(document.querySelectorAll('.got'), function (e) { e.classList.remove('got', 'mine', 'theirs'); }); }
+  function favSel(p) { return seatOf(p) + ' :is(.favs,.favb)'; }
+  function setFav(p, n) { var e = document.querySelector(favSel(p)); if (e) e.innerHTML = OART.icon(n || e.tagName === 'BUTTON' ? 'scroll' : 'scroll0') + n; ring(favSel(p), !p); bump(e); }
+  function setKept(p, n) { var e = document.querySelector(seatOf(p) + ' .resb'); if (e) e.innerHTML = OART.icon('cardi') + n + '<small>/3</small>'; ring(seatOf(p) + ' .resb', !p); bump(e); }
+  function setPile(n) { var e = document.querySelector('#sfav .row'), h = ''; for (var i = 0; i < 3; i++) h += OART.icon(i < n ? 'scroll' : 'scroll0'); if (e) e.innerHTML = h; }
+  function patnHtml(P, n) { return '<span class="patn" aria-label="Patrons won: ' + n + '">' + OART.patron(P.roy[0]) + n + '</span>'; }
+  // one Favour travels between the pile and a mat (from / to: 0 you, 1 rival, -1 the pile); the counts change as it leaves and lands
+  async function scroll(from, to, favs, pile, dead) {
+    var a = from < 0 ? '#sfav .row' : favSel(from), b = to < 0 ? '#sfav .row' : favSel(to);
+    if (from >= 0) setFav(from, favs[from]); else { setPile(pile); ring('#sfav .sbox', !to); }
+    await fly(rectOf(document.querySelector(a)), OART.icon('scroll'), document.querySelector(b), 36, 800); if (dead()) return;
+    if (to >= 0) setFav(to, favs[to]); else { setPile(pile); ring('#sfav .sbox', !from); }
+    SND.clink(1);
+  }
+  // the player who goes second starts with a Favour: show it arrive
+  async function startFav(dead) {
+    var g = G(), s = 1 - g.first; if (instant() || U.tut || g.n || g.pl[s].fav !== 1) return false;
+    var f = [g.pl[0].fav, g.pl[1].fav]; f[s] = 0; setFav(s, 0); f[s] = 1; setPile(g.fav + 1);
+    await scroll(-1, s, f, g.fav, dead); return !dead();
+  }
   function bagEl() { return $('#refillbtn') || $('#clearbtn'); }
   function colEl(p, c) { return document.querySelector((p ? '#rival' : '#me') + ' .col[data-c="' + c + '"]'); }
 
@@ -246,41 +271,57 @@ var UI = (function () {
   function hideGem(cell) { var s = cell && cell.querySelector('.gm'); if (s) s.style.visibility = 'hidden'; }
   async function show(m, ev, p, x, dead) {
     var P = G().pl[p], seat = p ? '#rival' : '#me', beat = !p ? 800 : waits() ? 350 : 1200, gmH = OART.gm, jobs = [];
-    U.actor = p; caption(x.line, x.detail); if (!p) { board(); side(); $('#board').classList.remove('picking'); x.cells = x.cells.map(function (c) { return c && document.querySelector('.cell[data-cell="' + c.dataset.cell + '"]'); }); x.cells.forEach(function (c, i) { if (c) { var t = x.board[+c.dataset.cell]; if (t && !c.querySelector('.gm')) c.insertAdjacentHTML('beforeend', gmH(t)); } }); }
+    unring(); U.actor = p; caption(x.line, x.detail); if (!p) { board(); side(); $('#board').classList.remove('picking'); x.cells = x.cells.map(function (c) { return c && document.querySelector('.cell[data-cell="' + c.dataset.cell + '"]'); }); x.cells.forEach(function (c, i) { if (c) { var t = x.board[+c.dataset.cell]; if (t && !c.querySelector('.gm')) c.insertAdjacentHTML('beforeend', gmH(t)); } }); }
+    var F = [G().pl[0].fav, G().pl[1].fav];
+    if (m.t === 'fav') {   // the spent scroll goes back to the pile before the gem travels
+      setFav(p, x.favs[p]); setPile(G().fav - 1); await scroll(p, -1, F, G().fav, dead); if (dead()) return;
+      await hold(500); if (dead()) return;
+    }
     if (ev.got) {
       [].concat(ev.got).forEach(function (t, i) {
         var from = m.t === 'steal' ? rectOf(colEl(1 - p, t)) : x.cellR[i];
         if (m.t === 'steal') bump(colEl(1 - p, t), -1); else setTimeout(hideGem, i * 170, x.cells[i]);
-        jobs.push(fly(from, gmH(t), colEl(p, t), 38, 700, i * 170).then(function () { if (dead()) return; bump(colEl(p, t), 1); SND.clink(1); }));
+        if (m.t === 'steal') ring(seatOf(1 - p) + ' .col[data-c="' + t + '"]', !p);
+        jobs.push(fly(from, gmH(t), colEl(p, t), 38, 700, i * 170).then(function () { if (dead()) return; bump(colEl(p, t), 1); ring(seatOf(p) + ' .col[data-c="' + t + '"]', !p); SND.clink(1); }));
       });
       await Promise.all(jobs); if (dead()) return;
     }
     if (m.t === 'reserve') {
-      hideGem(x.cells[0]); await fly(x.cellR[0], gmH('o'), colEl(p, 'o'), 38, 700); if (dead()) return; bump(colEl(p, 'o'), 1); SND.clink(1);
+      hideGem(x.cells[0]); await fly(x.cellR[0], gmH('o'), colEl(p, 'o'), 38, 700); if (dead()) return; bump(colEl(p, 'o'), 1); ring(seatOf(p) + ' .col[data-c="o"]', !p); SND.clink(1);
       if (x.card && !m.deck) x.card.style.visibility = 'hidden';
       await fly(x.cardR, m.deck ? '<div class="card back k' + (m.l + 1) + '" style="--dw:100%;--ch:100%"></div>' : bigCard(ev.id), document.querySelector(seat + ' .resb'), x.cardR ? x.cardR.width : 60, 850); if (dead()) return;
+      setKept(p, P.res.length);
     }
     if (m.t === 'buy') {
       var pay = ev.pay.pay, n = 0, lst = []; Object.keys(pay).forEach(function (k) { for (var j = 0; j < pay[k]; j++) lst.push(k); }); for (var o = 0; o < ev.pay.gold; o++) lst.push('o');
-      jobs = lst.map(function (k) { var e = colEl(p, k); setTimeout(function () { if (!dead()) bump(e, -1); }, n * 110); return fly(rectOf(e), gmH(k), bagEl(), 32, 650, 110 * n++); });
+      jobs = lst.map(function (k) { var e = colEl(p, k); setTimeout(function () { if (dead()) return; bump(e, -1); if (k === 'o') ring(seatOf(p) + ' .col[data-c="o"]', !p); }, n * 110); return fly(rectOf(e), gmH(k), bagEl(), 32, 650, 110 * n++); });
       if (jobs.length) { SND.clink(2); await Promise.all(jobs); if (dead()) return; }
+      if (m.res !== undefined) setKept(p, P.res.length);
       var c = E.card(ev.id), to = colEl(p, c.b && c.b !== 'x' ? c.b : 'o'); if (m.res === undefined && x.card) x.card.style.visibility = 'hidden';
       await fly(x.cardR, bigCard(ev.id), c.b && c.b !== 'x' ? to : document.querySelector(seat + ' .race'), x.cardR ? Math.max(58, x.cardR.width) : 60, 900); if (dead()) return;
       SND.buy(); buzz(18);
     }
     if (m.t === 'disc') { await fly(rectOf(colEl(p, m.c)), gmH(m.c), bagEl(), 36, 650); if (dead()) return; }
-    if (m.t === 'royal') { SND.win(); await fly(rectOf(document.querySelector('.pat[data-pt="' + m.id + '"]')), OART.patron(m.id), document.querySelector(seat + ' .race'), 48, 900); if (dead()) return; }
+    if (m.t === 'royal') {
+      SND.win(); var had = document.querySelector(seat + ' .patn'); if (!had) document.querySelector(seat + ' .race').insertAdjacentHTML('afterend', patnHtml(P, 0));
+      var pn = document.querySelector(seat + ' .patn'); if (!had) pn.style.visibility = 'hidden';
+      await fly(rectOf(document.querySelector('.pat[data-pt="' + m.id + '"]')), OART.patron(m.id), pn, 48, 900); if (dead()) return;
+      pn.outerHTML = patnHtml(P, P.roy.length); ring(seat + ' .patn', !p); bump(document.querySelector(seat + ' .patn'));
+    }
     if (m.t === 'refill') {   // the bag drops its gems one after another, along the spiral
       board(); var br = rectOf(bagEl()), k = 0; SND.clink(3);
       await Promise.all(OD.SPIRAL.filter(function (s) { return !x.board[s] && G().board[s]; }).map(function (s) { var cell = document.querySelector('.cell[data-cell="' + s + '"]'), sv = cell.querySelector('.gm'), w = Math.min(40, rectOf(cell).width * .78); sv.style.visibility = 'hidden'; return fly(br, gmH(G().board[s]), cell, w, 480, 60 * k++).then(function () { sv.style.visibility = ''; }); })); if (dead()) return;
     }
     // a scroll changes hands: its own step, after the gems have landed
-    U.look = null; var F = [G().pl[0].fav, G().pl[1].fav];
+    U.look = null; var note = '';
     for (var s = 0; s < 2; s++) if (F[s] > x.favs[s]) {
-      caption(s ? 'Rival gets a Favour' : 'You get a Favour', m.t === 'refill' ? (p ? 'The rival refilled the tray' : 'You refilled the tray') : ev.fav ? (p ? 'The rival took a greedy set' : 'You took 3 alike or 2 pearls') : 'From the jewel\'s power');
-      await fly(rectOf(ev.fav === 'rival' || G().fav > 2 ? document.querySelector((s ? '#me' : '#rival') + ' :is(.favs,.favb)') : $('#sfav .row')), OART.icon('scroll'), document.querySelector((s ? '#rival' : '#me') + ' :is(.favs,.favb)'), 36, 800); if (dead()) return;
-      bump(document.querySelector((s ? '#rival' : '#me') + ' :is(.favs,.favb)')); await hold(1200); if (dead()) return;
-      caption(x.line, x.detail);
+      var who = p ? 'The rival' : 'You', why = m.t === 'refill' ? who + ' refilled the tray' : ev.fav ? who + (ev.got.length === 3 && ev.got[0] === ev.got[1] && ev.got[1] === ev.got[2] ? ' took 3 alike' : ' took 2 pearls') : m.t === 'royal' ? "From the patron's power" : "From the jewel's power";
+      var title = s ? 'Rival gets a Favour' : 'You get a Favour', from = F[1 - s] < x.favs[1 - s] ? 1 - s : -1;
+      caption(title, why); setFav(s, x.favs[s]); if (from >= 0) setFav(from, x.favs[from]); else setPile(G().fav + 1);
+      await scroll(from, s, F, G().fav, dead); if (dead()) return;
+      await hold(1200); if (dead()) return;
+      note = title + ': ' + why.charAt(0).toLowerCase() + why.slice(1);
+      caption(x.line, note);
     }
     render();
     if ((m.t === 'buy' || m.t === 'reserve') && m.res === undefined && !m.deck) dealt(m.l, m.i);
@@ -308,7 +349,7 @@ var UI = (function () {
     closeSheet(); logMove(m, 0); if (WIN.man) { WIN.man = null; LS('oa_win', null); }
     if (instant()) { doMove(m); after(); return; }
     var g = G(); U.busy = true; if ((m.t === 'buy' || m.t === 'reserve') && m.res === undefined) U.look = 1; winSync();
-    doMove(m); var id = playId, fin = function () { if (id !== playId || G() !== g) return; U.busy = false; U.look = null; U.say = U.sub = null; after(); };
+    doMove(m); var id = playId, fin = function () { if (id !== playId || G() !== g) return; U.busy = false; U.look = null; U.say = U.sub = null; unring(); after(); };
     U.anim.then(fin, fin);
   }
   function logMove(m, p) { try { (U.hist = U.hist || []).push(moveLine(m, G(), p, true)); if (U.hist.length > 60) U.hist.shift(); } catch (e) { } }
@@ -339,6 +380,7 @@ var UI = (function () {
     if (m.t === 'steal') return 'Pinch, the jewel\'s power';
     if (m.t === 'tok') return 'Polish, the jewel\'s power';
     if (m.t === 'royal') return 'A patron for the crowns';
+    if (m.t === 'fav') return 'The scroll goes back to the pile';
     if (m.t === 'take') { var n = E.tokens(g.pl[p]) + m.cells.length; return (p ? 'The rival now holds ' : 'You now hold ') + n; }
     return '';
   }
@@ -346,7 +388,8 @@ var UI = (function () {
   function rivalShow(m) {
     var g = G(), q = function (s) { return document.querySelector(s); }, jw = (m.t === 'buy' || m.t === 'reserve') && m.res === undefined;
     if (jw) { U.look = 1; winSync(); }
-    caption(moveLine(m, g, 1), detail(m, g, 1));
+    unring(); caption(moveLine(m, g, 1), detail(m, g, 1));
+    if (m.t === 'fav') ring(favSel(1), false);
     (m.cells || (m.cell !== undefined ? [m.cell] : m.gold !== undefined ? [m.gold] : [])).forEach(function (s) { var e = q('.cell[data-cell="' + s + '"]'); if (e) e.classList.add('rv'); });
     if (m.t === 'steal') { var s = colEl(0, m.c); if (s) s.classList.add('src'); }
     if (m.t === 'disc' || m.t === 'wild') { var d = colEl(1, m.c); if (d) d.classList.add('src'); }
@@ -356,6 +399,8 @@ var UI = (function () {
   function aiTurn() {
     var run = ++aiRun, lines = []; U.busy = true; U.recap = null; U.say = U.sub = null; render();
     (async function () {
+      var dead = function () { return run !== aiRun; };
+      if (!G().n && G().first === 1) { caption('You go second: you start with a Favour', ''); if (await startFav(dead)) await hold(1200); if (dead()) return; U.say = U.sub = null; status(); }
       await hold(600);
       while (run === aiRun && G() && G().turn === 1 && !G().over) {
         var seq = A.pick(G(), U.level);
@@ -372,7 +417,7 @@ var UI = (function () {
       }
       if (run !== aiRun) return;
       U.recap = lines.length ? lines[0] + (lines.length > 1 ? lines.slice(1).map(function (l) { return ', then ' + l.replace(/^Rival /, ''); }).join('') : '') : null;
-      U.busy = false; U.look = null; U.say = U.sub = null; render(); after();
+      U.busy = false; U.look = null; U.say = U.sub = null; unring(); render(); after();
     })();
   }
 
@@ -560,7 +605,11 @@ var UI = (function () {
     U.G = E.newGame(seed, first === undefined ? (Math.random() < .5 ? 0 : 1) : first);
     U.sel = []; U.mode = null; U.resGold = null; U.say = U.sub = null; U.recap = null;
     $('#title').hidden = true; render(); save();
-    if (U.G.turn === 1) aiTurn(); else toast('You go first. Up to 3 gems in a line');
+    U.rings = [];
+    if (U.G.turn === 1) aiTurn(); else {
+      toast('You go first. Up to 3 gems in a line'); var id = playId, gm = U.G, dead = function () { return id !== playId || U.G !== gm || gm.n > 0; };
+      setTimeout(function () { if (!dead() && !U.tut && !instant() && gm.pl[1].fav === 1) { toast('Rival goes second: starts with a Favour'); startFav(dead); } }, 700);
+    }
   }
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); after(); }
   function startTut() { if (window.OTUT) { $('#title').hidden = true; OTUT.start(); } else newGame('easy'); }
