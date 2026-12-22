@@ -954,5 +954,9 @@ html body #mat .slot[data-legal]{outline:5px solid #e08a12;outline-offset:-5px;b
 html body #mat .slot.pend{outline-color:#1f6b34;background:#d6f0c4}
 html body #mat .slot.pend::after{content:"Your bird goes here";font-size:18px;font-weight:800;color:#153d20;text-align:center}
 }
+/* a question with many answers (pick a food, a card, a power): own line, clear gaps */
+html body.q-many #dockbody>#acts:not(:empty){flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;margin-right:0}
+html body.q-many #acts .btn{margin:0;display:inline-flex;align-items:center;gap:6px}
+html body.q-many #acts .bonc{flex:1 1 calc(50% - 8px);width:auto;max-width:320px;margin:0;border:2px solid #b99a63}
 </style>
 </head>

@@ -42,6 +42,7 @@ function birdSVG(body, wing, belly, kind) {
 function placeholder(stem) {
   var p = stem.split('-'), kind = p[0];
   if (kind === 'bird') {
+    var own = birdKit(famOf(stem.slice(5)), (PP.B[stem.slice(5)] || { h: 'F' }).h[0]); if (own) return own;   // the later 50 birds: one drawing per species
     var b = PP.B[stem.slice(5)], hue = hashHue(stem), h0 = b ? b.h[0] : 'F', hb = PAL[h0], sky = { F: '#a9c98f', G: '#ecd58a', W: '#9cc8d6' }[h0], gr = { F: '#3c6a38', G: '#a98a2c', W: '#2f6f82' }[h0];
     return '<svg class="phbg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + sky + '"/><circle cx="80" cy="20" r="14" fill="rgba(255,255,255,.55)"/>' +
       (h0 === 'F' ? '<path d="M0 0 L0 60 Q12 40 22 0Z M78 0 Q90 30 100 24 L100 0Z" fill="' + gr + '" opacity=".55"/>' : h0 === 'W' ? '<path d="M4 70 q6-26 8 0 M16 70 q6-34 8 0" stroke="' + gr + '" stroke-width="2" fill="none"/>' : '<path d="M8 80 l3-14 3 14 M86 80 l3-12 3 12" stroke="' + gr + '" stroke-width="2" fill="none"/>') +
