@@ -158,8 +158,11 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     the bots' win rate; its 100+ green tests tested our own invention.)
 3.5b Every piece can be tapped for its explanation at any time, also in lessons and on the rival's turn.
 3.5c The Play button starts the real game (Redline, 22 Dec): the published board or map, length, set-up, number of rivals within the box, order of the turn, and
-    the choices in the form the book gives them. The first game uses the same board, shortened only the way the book itself allows. What we invented
+    the choices in the form the book gives them. The first game uses the same board. What we invented
     (short boards, house modes) is a named extra, never the default. An UNSURE in rules-notes blocks gate A until somebody has read the book.
+    Chapter 2 and this rule together: "First game" may be staged and shortened, it says so ("learn while you play", stage 2 of 4); "Play" beside it is
+    always the full real game, visible from the first visit, and the lit button once the first game is done. Journey, story and quick modes never sit behind the word Play.
+    Suite check of 22 Dec: REVIEWS/suite-22dec/PLAY-STARTS.md, 9 of 31 games failed. A game that fails it is not at gate A, whatever its row in chapter 7 says.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
 3.8 Owner yes = the pattern: meadowfold's rival turn, one wooden token family, calm table. Copy it.
@@ -317,29 +320,29 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
 | redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. Then its two expansions, FIRST of all expansions (owner, 22 Dec): spec in redline-rally/EXPANSIONS.md; build only after his yes to the base race. The earlier "gate F: yes" is withdrawn |
-| sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
+| sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work. owner YES to it as it is; Play asks for an extra goal of ours (3.5c): told the owner, not changed |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
 | kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
 | tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
-| wickdeep | **8 8 8 7 8 7** | **8 8 8 8 8 7** | real small fights; campaign start on the laptop fixed; rules audit first |
-| wildhaven | 6 6 7 7 6 7 | 5 6 7 7 6 7 | half the table shown, the break is not announced, lesson hangs; rules audit first |
+| wickdeep | **8 8 8 7 8 7** | **8 8 8 8 8 7** | real small fights; campaign start on the laptop fixed; rules audit first. Play starts rooms of ours with two heroes we picked (3.5c): after the running workers |
+| wildhaven | 6 6 7 7 6 7 | 5 6 7 7 6 7 | half the table shown, the break is not announced, lesson hangs; rules audit first. Play opened our journey, not the real game (3.5c): in work |
 | doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | gate A: all five sets at the published number, counted in a real game (632 cards + 20 dungeons); on by default; needs a new review |
 | emberclimb | 7 7 8 6 6 7 | 7 7 8 7 6 6 | a computer game, not a table; damage without a reason; rules audit first |
-| nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12 |
+| nebula-aces | **7 8 8 7 8 7** | **7 8 8 8 8 8** | ships visible, camera calm; rules audit first, then small faults of review 12. Play stays a 1 against 2 duel for good (3.5c): in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
 | gloamwar (Basileia) | - | - | short war played by the coordinator, half a round on the laptop: gate B yes (threat arrows, plans with gain and risk, the rival does what he threatens). To do: battle scene is a form (4.14); "99 in 100" at a stronghold reads as if the city falls (say: field battle, then siege); the headline of a plan opens the rulebook. All in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
-| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
-| shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
+| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work. 4 rounds instead of 5 (3.5c): in work; real cards wait unpushed in a blocked session |
+| shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work. default had no weather, a dog and 4 items too many (3.5c): in work |
 | vinegrave | - | - | gates A and B look good: coordinator played 1.5 rounds of the normal game on the laptop against the real rules, phone opened only; NOT yet gate F. To do: empty title, six white boxes, bare tray, wrong ring after a rival buys: in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
-| ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work |
+| ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work. 22 of 61 map spaces not the printed ones (3.5c): in work |
 | hoardbreakers | - | - | NEW, first adventure playable; coordinator played: stage 1 and 2 on the phone, 3 turns of the full game on the laptop (gate F: yes for the slice); owner's word next. To do: the Try Again card covers the monster it is about; cards at the phone's right edge are cut |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
