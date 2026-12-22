@@ -190,7 +190,7 @@
         return { el: (t && hot(t.pos)) || q('#hot .hot.atk') || q('#hot .hot'), say: pre + (A.h === 'heal' ? 'tap the glowing hero to heal.' : A.h === 'cmd' || A.h === 'cmdtgt' ? askWords(A) : 'tap the glowing foe to hit it.') }; }
       case 'skip': return { el: btnByText('Skip'), say: pre + 'nothing in reach: tap Skip.' };
       case 'ok': return { el: btnByText('OK'), say: pre + 'stunned this turn: tap OK.' };
-      case 'srest': return { el: btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
+      case 'srest': return { el: $('srb') || btnByText('Rest') || btnByText('OK'), say: pre + 'rest: lose 1 random played card, get the others back in your hand.' };
       case 'nosrest': return { el: btnByText('No'), say: pre + 'a short rest loses 1 random played card to get the others back. Not needed yet: tap No.' };
       case 'srest-redo': return { el: btnByText('Swap (−1 HP)'), say: pre + 'tap Swap.' };
       case 'take': return { el: btnByText('Take it'), say: pre + (A.n && fig ? 'take ' + A.n + ' damage (HP ' + fig.hp + ' to ' + (fig.hp - A.n) + ') and keep your cards: tap Take it.' : 'tap Take it.') };
@@ -199,7 +199,8 @@
       case 'aoe': return { el: btnByText('Attack'), say: pre + 'the red shape shows who gets hit: tap Attack.' };
       case 'block2': if (UI.b2) { var nx = m.cs.filter(function (c) { return UI.b2.indexOf(c) < 0; })[0]; return { el: cardBtn(nx), say: pre + 'tap the glowing played card to lose it.' }; } return { el: btnByText('Lose 2 played'), say: pre + 'lose 2 played cards to ignore the damage.' };
       case 'lrest': return { el: $('lrbtn'), say: pre + 'tap Rest.' };
-      case 'use': return { el: $('usechip') || q('#pbtns .btn'), say: pre + 'you may use the ' + D.OB_NAME[G.hex[m.k].ob.t].toLowerCase() + ' beside you, free.' };
+      case 'use': if (!G.hex[m.k].ob) return { el: null, say: '' };   // the thing is gone already: the next look finds the next step
+        return { el: $('usechip') || q('#pbtns .btn'), say: pre + 'you may use the ' + D.OB_NAME[G.hex[m.k].ob.t].toLowerCase() + ' beside you, free.' };
       case 'card': case 'lose': case 'block': return { el: cardBtn(m.c), say: pre + (m.t === 'card' ? 'take back the glowing card.' : 'lose the glowing card.') };
       case 'item': { var it = D.ITEM_BY[fig.items[m.i].id]; return { el: q('#tray .itm[aria-label^="Use ' + it.n + '"]'), say: pre + 'use your ' + it.n + '.' }; }
     }

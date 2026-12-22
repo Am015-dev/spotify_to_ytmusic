@@ -156,7 +156,7 @@ function stgRace(ds, v, play, R) {
   const fresh = !play && STG.raced !== R.round, first = lead(play || fresh ? 'start' : 'after');
   const por = h('img.drpor', { alt: '', width: 112, height: 112, draggable: 'false' }); por.onerror = () => por.remove();
   const hl = h('span', play || fresh ? 'Counting…' : first.line);
-  const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % 4]; por.src = campFace(campCast(L.a.p.seat) || c.id); por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
+  const show = L => { const c = D.CHARS[chefOf(L.a.p.seat) % D.CHARS.length]; por.src = campFace(campCast(L.a.p.seat) || c.id); por.style.setProperty('--rc', c.css); por.style.display = L.tie ? 'none' : ''; hl.textContent = L.line; hl.hidden = !L.line; };
   if (play) por.style.display = 'none'; else show(first);
   box.appendChild(h('div.drhero', por, h('div.drhl', h('b', 'Points after day ' + R.round), hl)));
   if (fresh) setTimeout(() => show(lead('after')), 800);
@@ -192,7 +192,7 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
   const body = h('div.rsbody'); box.appendChild(body);
   if (kind === 'market' || kind === 'ruby') body.appendChild(sd.body);
   else {
-    if (!hotPriv) { const tab = h('div.dtable'); ds.forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
+    if (!hotPriv) { const tab = h('div.dtable'); (kind === 'sheet' && isPh() ? ds.filter(d => d.p.seat === v) : ds).forEach(d => tab.appendChild(stgRow(d, v, play))); body.appendChild(tab); }
     if (!hotPriv && kind === 'tally' && ds.length) body.appendChild(stgRace(ds, v, play, R));
     if (kind === 'sheet') { const sh = h('div.dsheet'); sh.appendChild(sd.body); body.appendChild(sh); }
     if (hotShared) body.appendChild(h('div.dwait', 'Next: private choices'));
@@ -217,21 +217,22 @@ function stgScreen(R, v, me, myq, hotShared, hotPriv, play) {
 // what each stall's chip does, in plain words short enough for a 375px phone (tap a chip for the full text)
 const STALL_DO = { none: 'No power, cheapest', black: 'Most moths: drop moves', g1: 'Last two chips: ruby', g2: 'Last two: free chip', g3: 'Whites at 7: go on', g4: 'Last two: buy a drop',
   b1: 'Peek, then pick one', b2: 'Shields next chips', b3: 'On a ruby: +1 ruby', b4: 'On a ruby: points', r1: '+1 after an orange', r2: 'Set aside, add later', r3: 'After a white: jumps', r4: 'White 1s move 2',
-  y1: 'Removes a white', y2: 'Next chip moves ×2', y3: 'Whites may reach 8+', y4: 'Moves extra spaces', p1: 'Day-end bonus', p2: 'Trade in for prizes', p3: 'Far along: points', p4: 'Upgrades a chip' };
+  y1: 'Removes a white', y2: 'Next chip moves ×2', y3: 'Whites may reach 8+', y4: 'Moves extra spaces', p1: 'Day-end bonus', p2: 'Trade in for prizes', p3: 'Far along: points', p4: 'Upgrades a chip',
+  g5: 'Starts tomorrow\'s pot', g6: 'Last two: roll the die', b5: 'With oranges: points', b6: 'After white 1s: rubies', r5: 'As far as your best red', r6: 'One more chip, laid aside', y5: 'Adds the next chip\'s number', y6: 'Pay a ruby: 3 further', p5: 'A second shopping', p6: 'Scores the next chip', k5: 'Goes left, drop moves', k6: 'Furthest moth: drop moves', t1: 'Moves with your rat', t2: 'Copies the chip before' };
 const STALL_DO3 = { none: 'Cheapest', black: 'Moths: drop', g1: 'Late: ruby', g2: 'Late: chip', g3: 'Go on at 7', g4: 'Late: drop', b1: 'Peek, then pick', b2: 'Shields chips', b3: 'On ruby: +1', b4: 'On ruby: points', r1: '+1 after orange', r2: 'Set aside', r3: 'Jumps after white', r4: 'White 1s go 2', y1: 'Removes a white', y2: 'Next chip x2', y3: 'More whites ok', y4: 'Moves extra', p1: 'Day-end bonus', p2: 'Trade for prizes', p3: 'Far: points', p4: 'Upgrades a chip' };   // R28: the 3-column stalls say it in fewer words, never cut by an ellipsis
 function marketEl(p, q) {
   const wrap = h('div.mkt'); const coins = q.d.coins, sel = UI.shopSel = (UI.shopSel || []).filter(k => G.supply[k] > 0);
   const cost = sel.reduce((a, k) => a + CF.price(G, k[0], +k.slice(1)), 0);
   wrap.appendChild(h('div.awn', h('span.pur', { html: ico('coin', 30) }, h('b', coins - cost))));
   const stalls = h('div.stalls' + (matchMedia('(orientation:landscape)').matches ? '' : '.tight'));   // R37: portrait is always the tight layout: it never flips under a tap
-  for (const c of D.SHOP_COLORS) {
+  for (const c of CF.shopColors(G)) {
     const out = CF.bookOut(G, c), st = h('div.stall.c' + c + (out ? '' : '.locked'), { 'data-lp': 'chip:' + c + D.COLORS[c].vals[0] });
-    const bk = c === 'O' ? D.BOOKS.O[0] : c === 'K' ? D.BOOKS.K[0] : D.BOOKS[c][G.sets[c]];
+    const bk = CF.bookOf(G, c);
     st.appendChild(h('div.sth', h('b', D.COLORS[c].name), out ? null : h('span.slock', 'day ' + D.BOOK_ROUND[c])));
     st.appendChild(h('div.sdo', h('span.sl', bk ? (STALL_DO[bk.eff] || bk.title) : ''), h('span.ss', bk ? (STALL_DO3[bk.eff] || STALL_DO[bk.eff] || bk.title) : '')));   // what the chip does, in a few words (long-press or tap it for the full text)
     const row = h('div.toks');
-    D.COLORS[c].vals.forEach(val => {
-      if (c === 'W' || (c === 'O' && val !== 1)) return; const key = c + val, price = CF.price(G, c, val), left = G.supply[key];
+    CF.valsOf(G, c).forEach(val => {
+      const key = c + val, price = CF.price(G, c, val), left = G.supply[key];
       const on = sel.indexOf(key) >= 0; const others = sel.filter(k => k[0] !== c).reduce((a, k) => a + CF.price(G, k[0], +k.slice(1)), 0);
       const dis = !out || left < 1 || price + others > coins;
       row.appendChild(h('div.tokw', { 'data-lp': 'chip:' + key }, h('button.tok' + (on ? '.on' : '') + (dis && !on ? '.no' : '.tglow') + (UI.shopPick === key ? '.pick' : ''), { 'data-a': 'shopinfo', 'data-k': key, type: 'button', 'aria-pressed': on ? 'true' : 'false', 'aria-label': keyName(key) + ' for ' + price + ' coins' + (left < 1 ? ', sold out' : '') },
@@ -239,14 +240,14 @@ function marketEl(p, q) {
     });
     st.appendChild(row); stalls.appendChild(st);
   }
-  if (p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.appendChild(rubyBar(p)); UI.rubyShown = true; } else UI.rubyShown = false;
+  if (!q.d.extra && !(X2ON() && G.aunts.g === 4 && p.pen.g) && p.rubies >= D.rubySpend && G.round < LASTD()) { rubyPick(p); stalls.appendChild(rubyBar(p)); UI.rubyShown = true; } else UI.rubyShown = false;
   const more = h('button.smore', { type: 'button', hidden: true, 'aria-label': 'Scroll down to more stalls' });
   more.addEventListener('click', ev => { ev.stopPropagation(); stalls.scrollBy({ top: stalls.clientHeight * .8, behavior: 'smooth' }); });
   wrap.appendChild(h('div.stw', stalls, more)); stalls.addEventListener('scroll', () => smoreUpd(stalls, more), { passive: true });
   requestAnimationFrame(() => { smoreUpd(stalls, more); stFit(stalls); smoreUpd(stalls, more); });
   // a tap on a chip the scroll edge cuts still buys it, and the stall slides fully into view
   stalls.addEventListener('click', ev => { const b = ev.target.closest('.tok,.rbt'), sx = ev.target.closest('.stall,.rbar'); if ((b && b.classList.contains('tcut')) || (!b && sx && sx.querySelector('.tout'))) { const s = sx; if (s) setTimeout(() => { const ns = s.isConnected ? s : null; if (ns) ns.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 0); } });
-  { const k = UI.shopPick, bk = k ? (k[0] === 'O' ? D.BOOKS.O[0] : k[0] === 'K' ? D.BOOKS.K[0] : D.BOOKS[k[0]][G.sets[k[0]]]) : null;
+  { const k = UI.shopPick, bk = k ? CF.bookOf(G, k[0]) : null;
     const ri = UI.shopInfo && UI.rubyShown ? RUBY_INFO[UI.shopInfo] : null;
     let line = 'Tap a chip to see what it does. Buy up to 2, different colours.', buy = null;
     if (ri) line = h('span', h('b', ri.split(':')[0] + ':'), ri.slice(ri.indexOf(':') + 1));
@@ -291,11 +292,11 @@ function smoreUpd(st, btn) {
 }
 // ---------- rubies: tap the droplet's next space, tap the flask ----------
 function rubyState(p) {
-  const sel = rubyPick(p), mx = Math.floor(p.rubies / D.rubySpend), opts = rubyOpts(p), has = o => opts.some(x => rubyKey(x) === rubyKey(o));
+  const sel = rubyPick(p), mx = Math.floor(p.rubies / CF.rubyCost(p)), opts = rubyOpts(p), has = o => opts.some(x => rubyKey(x) === rubyKey(o));
   const keyFor = (drop, flask) => { let o = { drop, flask: !!flask }; if (!has(o)) o = { drop, flask: false }; return has(o) ? rubyKey(o) : null; };
   const nextDrop = () => { for (const d of [sel.drop + 1, 0]) { const o = { drop: d, flask: sel.flask }; if (has(o) && rubyKey(o) !== rubyKey(sel)) return rubyKey(o); } return null; };
   const flaskKey = () => { if (p.flask) return null; let o = { drop: sel.drop, flask: !sel.flask }; if (has(o)) return rubyKey(o); o = { drop: sel.drop - 1, flask: !sel.flask }; return o.drop >= 0 && has(o) ? rubyKey(o) : null; };
-  return { sel, mx, keyFor, nextDrop, flaskKey, cost: (sel.drop + (sel.flask ? 1 : 0)) * D.rubySpend };
+  return { sel, mx, keyFor, nextDrop, flaskKey, cost: (sel.drop + (sel.flask ? 1 : 0)) * CF.rubyCost(p) };
 }
 function rubyGems(p, cost, compact) {
   if (compact) return h('span.rgems.cmp', { 'aria-label': p.rubies + ' rubies' }, h('i', { html: ico('ruby', 22) }), h('b', '×' + p.rubies), cost ? h('b.rcs', '−' + cost) : null);
@@ -321,16 +322,16 @@ function rubyBoard(p) {   // the ruby-only screen: a zoomed cauldron, the drople
   const sz = Math.max(6, Math.max(x1 - x0, y1 - y0) + 3), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, vx = cx - sz / 2, vy = cy - sz / 2;
   const svg = KIT.potSVG({ pot: [], droplet: p.droplet + S.sel.drop, rat: 0, space: null, boom: false, mini: false, uid: 'rb', label: 'Your cauldron', size: 400 }).replace(/viewBox="[^"]*" width="\d+" height="\d+"/, 'viewBox="' + vx.toFixed(2) + ' ' + vy.toFixed(2) + ' ' + sz.toFixed(2) + ' ' + sz.toFixed(2) + '"');
   const wrap = h('div.rboard'); wrap.appendChild(h('div.rtop', rubyGems(p, S.cost), h('b.rcost', { html: S.cost ? ico('ruby', 20) : '' }, S.cost ? '−' + S.cost : '')));
-  wrap.appendChild(h('div.rhelp', 'Spend ' + D.rubySpend + ' rubies: tap a glowing drop to start one space further, or tap the flask to refill it. Or keep them.'));
+  wrap.appendChild(h('div.rhelp', 'Spend ' + plural(CF.rubyCost(p), 'ruby', 'rubies') + ': tap a glowing drop to start one space further, or tap the flask to refill it. Or keep them.'));
   const pot = h('div.rpot', { html: svg });
   for (let k = 0; k <= S.mx; k++) {
     const q = pts[p.droplet + k]; if (!q) break; const key = S.keyFor(k, S.sel.flask); if (!key) continue; const here = k === S.sel.drop;
     pot.appendChild(h('button.rtg.tglow' + (here ? '.here' : '') + (key === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': key, type: 'button', 'aria-pressed': here ? 'true' : 'false', 'aria-label': k ? 'Start ' + k + ' further on' : 'Keep the droplet here', style: 'left:' + ((q.x - vx) / sz * 100).toFixed(2) + '%;top:' + ((q.y - vy) / sz * 100).toFixed(2) + '%;width:' + (1.15 / sz * 100).toFixed(2) + '%;height:' + (1.15 / sz * 100).toFixed(2) + '%' },
-      here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * D.rubySpend) : null));
+      here ? null : h('span.rgh', { html: ico('drop', 26) }), k ? h('i', { html: ico('ruby', 12) }, k * CF.rubyCost(p)) : null));
   }
   wrap.appendChild(pot);
   const fk = S.flaskKey();
-  wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + D.rubySpend + ' rubies' }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
+  wrap.appendChild(h('div.rside', h('button.rbt.rflask.big' + (S.sel.flask ? '.on' : '') + (fk ? '.tglow' : '') + (fk && fk === UI.rubyBest ? '.sug' : ''), { 'data-a': 'rubysel', 'data-k': fk || '', type: 'button', disabled: fk ? null : true, 'aria-label': p.flask ? 'Flask is full' : 'Refill the flask for ' + plural(CF.rubyCost(p), 'ruby', 'rubies') }, h('span', { html: ico('flask', 54, p.flask || S.sel.flask) }), p.flask ? null : h('i', '−' + D.rubySpend), h('em.rlb', p.flask ? 'Flask full' : S.sel.flask ? 'Refilled' : 'Refill flask')),
     h('span.rdp', { html: ico('drop', 22) }, h('b', p.droplet + S.sel.drop), h('em.rlb', 'Start space'))));
   return wrap;
 }

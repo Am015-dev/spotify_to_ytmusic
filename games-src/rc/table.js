@@ -1,6 +1,6 @@
 // ---------- the table: story of the day, island, camp, pawns, and one place where things are explained ----------
 const phone=()=>innerWidth<=760||innerHeight>innerWidth&&innerWidth<1000;
-const artUrl=n=>artOk(n)?ART_DIR+n+'.webp':'media/icon-act-build.webp';
+const artUrl=n=>artOk(n)?ART_DIR+n+'.webp':/^beast/.test(n)?'media/icon-act-hunt.webp':'media/icon-act-build.webp';
 UI.hold=null;UI.open=null;UI.idea=null;
 // ---------- pawns: one wooden piece per castaway, own colour and own sign, the same in the tray, on the board and walking ----------
 const PC={carpenter:'#2f6ea3',cook:'#b8472f',explorer:'#3f7f4a',soldier:'#7b4f93',ada:'#b05a7c',friday:'#8c6a34',x:'#6b6258'};
@@ -73,7 +73,7 @@ function hexHtml(m){const g=G.map[m.id],B=isleBox();if(g.down==='sea')return '';
       return `<span class="srcw ${c}"><button class="src" data-id="${gid}" aria-label="${nm} at ${TERRW[t.terr]}"><i class="rx" data-r="${s.s}"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):w.act?esc(riskOf('gather',{pos:m.id,i:s.i},w.act.pw.length,w.act).short):nm}</small></button>${standing(gid)}</span>`}).join('');
     if(G.scen==='hexed'){const cid='c'+m.id,h=holdSays(cid),up=G.sc.crosses.includes(m.id);if(h&&h.ok)st+=' lit';lab=`<span class="lab land">${up?'<i class="rx" data-r="cross"></i> ':''}<b>${camp?'Our camp':TERRW[t.terr]}</b>${h&&h.ok&&!phone()?`<small>cross: ${esc(h.t)}</small>`:''}</span>`;if(h&&h.ok&&phone())lab=`<span class="lab land"><i class="rx" data-r="cross"></i><small>${esc(h.t)}</small></span>`;
       if(G.sc.temple===m.id&&!G.sc.templeDone){const h=holdSays('s_temple');inner+=`<span class="srcw ${h?h.ok?'lit':'dim':''} ${T.ring==='s_temple'?'ring':''}"><button class="src" data-id="s_temple"><i class="rx" data-r="ask"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):'Temple'}</small></button>${standing('s_temple')}</span>`}}
-    for(const k in SC().specials||{}){const s=SPEC(k),sid='s_'+k;if(!s.tile||s.pos()!==m.id||!s.shown())continue;const h=holdSays(sid),w=jobWords('special',k);
+    for(const k in SPECS()){const s=SPEC(k),sid='s_'+k;if(!s.tile||s.pos()!==m.id||!s.shown())continue;const h=holdSays(sid),w=jobWords('special',k);
       inner+=`<span class="srcw ${w.why?'no':'can'} ${h?h.ok?'lit':'dim':''} ${ghosts(sid)?'idea':''} ${T.ring===sid?'ring':''} ${UI.open===sid?'open':''}"><button class="src" data-id="${sid}" aria-label="${esc(s.n)}"><i class="rx" data-r="${s.icon||'ask'}"></i><small>${h&&h.ok?esc(h.t.replace(/^\d pawns?: /,'')):w.act?esc(riskOf('special',k,w.act.pw.length,w.act).short):s.short||'Shrine'}</small></button>${standing(sid)}</span>`}
     if(!near&&!camp)st+=' far'}
   if(G.scen==='volcano'&&!g.down){const d=lavaDay(m.id);const b=d<99?`<i class="ld ${d===G.round+1?'soon':''}" title="Lava comes here on day ${d}">${d}</i>`:'';lab=lab?lab.replace(/<\/b>|<\/small>/,x=>b+x):b}
@@ -97,7 +97,7 @@ function renderTray(){const el=$('#tray');if(!el)return;const on=placedIds(),bus
   const x=!G.fri&&xs.length?`<div class="who hp"><div class="pws">${hx}</div></div>`:'';
   const nb=G.items.length+G.own.length+Object.keys(G.kept).length+Object.keys(G.inv.built).length;
   const bag=`<button class="bagb" data-open="bag"><i class="rx" data-r="bag"></i><small><span>Our things</span> ${nb||''}</small></button>`;
-  el.className='n'+Math.min(4,G.chars.length+(G.fri||xs.length?1:0));el.innerHTML=cs+f+x+bag}
+  el.className='n'+Math.min(4,G.chars.length+(G.fri||xs.length?1:0))+(G.fri&&2*G.chars.length+1+xs.length>9?' full':'');el.innerHTML=cs+f+x+bag}
 function renderStores(){const el=$('#stores');if(!el)return;const c=T.busy?{}:committed();
   el.innerHTML=[['food','Food'],['pfood','Dry food'],['wood','Wood'],['fur','Fur']].map(([k,n])=>{const v=G.res[k]-(c[k]||0)*(k==='pfood'?0:1);return `<button class="store" data-k="${k}" data-open="store"><i class="rx" data-r="${k}"></i><b>${Math.max(0,v)}</b><span>${k==='pfood'&&phone()?'Dry':n}</span>${G.fut[k]?`<em>+${G.fut[k]}</em>`:''}</button>`}).join('')}
 // ---------- the one place where things are explained: a place, an idea, the scene that plays, or a question ----------

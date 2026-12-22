@@ -1203,8 +1203,8 @@
     },
     {
      "rule": "Advanced maps may also be laid out (players + 1) and picked in reverse turn order",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R773",
      "source": "BOOK"
     },
     {
@@ -1267,6 +1267,18 @@
      "state": "in",
      "test": "logic-test.js R732",
      "source": "LIST"
+    },
+    {
+     "rule": "Several rivals tie for the highest appeal (or conservation): the attacker chooses which one is hit",
+     "state": "in",
+     "test": "logic-test.js R770",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Double token: the second action may be declined, the token is spent either way",
+     "state": "in",
+     "test": "logic-test.js R769",
+     "source": "BOOK"
     }
    ]
   },

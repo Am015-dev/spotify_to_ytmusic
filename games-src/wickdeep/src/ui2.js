@@ -575,6 +575,7 @@ function float(id, text, cls) {
 }
 function modHTML(v) { var cls = v === 'x2' ? 'crit' : v === 'null' ? 'miss' : v > 0 ? 'good' : v < 0 ? 'bad' : ''; var t = v === 'x2' ? '×2' : v === 'null' ? 'MISS' : (v >= 0 ? '+' + v : '' + v); return { cls: cls, t: t }; }
 function logLine(t) { if (UI.replay) return; UI.log = UI.log || []; UI.log.push(t); if (UI.log.length > 300) UI.log.shift(); }
+function chestText(t) { return t.item ? D.ITEM_BY[t.item].n : t.xp ? '+' + t.xp + ' XP' : t.check ? '1 goal check' : t.coins ? t.coins + ' coins' : t.dmg ? 'a needle: ' + t.dmg + ' damage and Poison' : t.gold ? t.gold + ' gold' : 'what they stole'; }
 async function playEv(e) {
   var v, f; await TURN.show(e);
   switch (e.e) {
@@ -642,7 +643,7 @@ var sum = e.base + (e.x2 ? ' × 2' : cards[0].filter(function (x) { return x !==
     case 'retal-hit': await say(nm(e.a) + ' hits back', e.a); float(e.a, 'Hits back!', 'info'); return sleep(speed(200));
     case 'infuse': case 'consume': renderBar(); if (e.e === 'infuse') { var af = UI.actId && E.fig(G, UI.actId), ap = af && af.pos ? toScreen(af.pos) : null; WDFeel.infuse(e.el, ap && ap.x, ap && ap.y); sfx('infuse'); } await say(D.EL_NAME[e.el] + (e.e === 'consume' ? ' is used for the bonus' : ' is charged for the next cards')); return sleep(speed(120));
     case 'coin': await say(nm(e.id) + ' picks up ' + e.n + (e.n > 1 ? ' coins' : ' coin'), e.id); float(e.id, '+' + e.n + ' coin', 'info'); sfx('loot'); lootPop(e.id); return sleep(speed(150));
-    case 'treasure': await say(nm(e.id) + (e.t.xp ? ' reads the book: +' + e.t.xp + ' XP' : ' opens the chest: ' + (e.t.item ? D.ITEM_BY[e.t.item].n : (e.t.gold || 0) + ' gold')), e.id, null, { ms: 1800 }); float(e.id, e.t.item ? D.ITEM_BY[e.t.item].n : e.t.xp ? '+' + e.t.xp + ' XP' : '+' + (e.t.gold || 0) + ' gold', 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
+    case 'treasure': await say(nm(e.id) + (e.t.xp ? ' reads the book: +' + e.t.xp + ' XP' : ' opens the chest: ' + chestText(e.t)), e.id, null, { ms: 1800 }); float(e.id, chestText(e.t), 'info'); sfx('coin'); toast('Treasure!'); lootPop(e.id); return sleep(speed(500));
     case 'trap': case 'haz': await say(nm(e.id) + (e.e === 'trap' ? ' steps on a trap: ' : ' wades through brine: ') + e.v + ' damage', null, e.id); float(e.id, (e.e === 'trap' ? 'Trap ' : 'Brine ') + '−' + e.v, 'dmg'); sfx('hit'); return sleep(speed(200));
     case 'wound': await say(nm(e.id) + ' bleeds from a wound', null, e.id); float(e.id, 'Wound', 'dmg'); return sleep(speed(150));
     case 'block': await say(nm(e.id) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' and ') + ' to ignore ' + e.n + ' damage', e.id, null, { ms: 1500 }); float(e.id, 'Blocked', 'info'); logLine(figName(E.fig(G, e.id)) + ' loses ' + e.cards.map(function (c) { return D.CARD[c].n; }).join(' + ') + ' to ignore ' + e.n + '.'); return sleep(speed(300));
@@ -788,7 +789,7 @@ var TURN = (function () {
     var d = f.disc.length, h = f.hand.length, tr = $('tray'); tr.innerHTML = ''; tr.className = 'restt';
     setPrompt(hn(f) + ': how do you rest?', [{ t: 'Back', fn: function () { UI.restA = null; renderDock(); } }]); $('prompt').textContent = hn(f) + ': how do you rest?';
     [['srb', 'Short rest', ['Lose 1 of ' + d + ' played cards, at random', 'Take ' + (d - 1) + ' back and act this round', 'Cards last ' + rw(rounds(h + d - 1, 0))], { t: 'srest', id: f.id }],
-      ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].forEach(function (x) {
+      ['lrbtn', 'Long rest', ['Miss this turn, act last', 'Lose 1 played card that you choose', 'Heal 2, used items are ready again'], { t: 'lrest', id: f.id }]].filter(function (x) { return E.validMoves(G).some(function (m) { return m.t === x[3].t && m.id === f.id; }); }).forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'rtile'; b.id = x[0]; b.innerHTML = '<b>' + x[1] + '</b>' + x[2].map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
       b.addEventListener('click', function () { UI.sel[f.id] = []; doMove(x[3]); }); tr.appendChild(b);
     });

@@ -73,7 +73,7 @@ setInterval(plClip,300);
 function plCenter(){const tb=document.getElementById('tb');if(!tb)return;let c=document.getElementById('midc');
   const off=()=>{if(c)c.hidden=true};if(!G||!UI.started||G.over||UI.brief)return off();
   const b=tb.getBoundingClientRect();if(!b.height)return off();
-  const rows=[...tb.querySelectorAll('#crew .sg,#gear,#mine')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.top-y.top);
+  const rows=[...tb.querySelectorAll('#crew .sg,#gear,#mine'+(G.mission>66||G.ew?',#tray.on':''))].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.top-y.top);
   const say=document.getElementById('say');let top=say?say.getBoundingClientRect().bottom:b.top,best=null;
   let k=0;for(const r of rows){const g=r.top-top;const w=g+(k>0&&g>=120?1000:0);if(w>(best?best.w:0))best={y:top,h:g,w};top=Math.max(top,r.bottom);k++}
   let side=null;if(!best||best.h<120){best=null;const cr=[...tb.querySelectorAll('#crew .sg')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>4).sort((x,y)=>x.left-y.left);

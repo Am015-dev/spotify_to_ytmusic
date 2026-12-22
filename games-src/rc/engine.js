@@ -11,8 +11,8 @@ function snapG(){return JSON.stringify(G,(k,v)=>k==='log'||k==='stk'?undefined:v
 function beat(kind,data){if(UI.sim||typeof document==='undefined')return;const B=UI.beats;const last=B[B.length-1];if(last&&!last.snap)last.snap=snapG();B.push({kind,data:data||{},n0:G.logN||0,round:G.round,phase:G.phase,id:(UI.beatId=(UI.beatId||0)+1)});if(B.length>600){const cut=B.length-600;B.splice(0,cut);UI.shown=Math.max(-1,UI.shown-cut)}}
 function beatSet(o){if(UI.sim||typeof document==='undefined')return;const b=UI.beats[UI.beats.length-1];if(b)Object.assign(b.data,o)}
 function fx(t,x){UI.fx.push({t,x,at:Date.now()+Math.random()});if(UI.fx.length>40)UI.fx.shift()}
-const CARD={};for(const c of [...EVENTS,...WRECKS,...ADVENTURES,...MYSTERIES])CARD[c.k]=c;
-const BEAST={};for(const b of BEASTS){BEAST[b.k]=b}
+const CARD={};for(const c of [...EVENTS,...WRECKS,...ADVENTURES,...MYSTERIES,...XEVENTS,...XMYST,...HADV])CARD[c.k]=c;
+const BEAST={};for(const b of BEASTS.concat(XBEASTS)){BEAST[b.k]=b}
 const cname=k=>(CARD[k]||BEAST[k]||{}).n||k;
 const TYPES=['threat','hunt','build','gather','explore','camp','rest'];
 const TNAME={threat:'Face a threat',hunt:'Hunt',build:'Build',gather:'Gather',explore:'Explore',camp:'Tidy the camp',rest:'Rest',special:'Explore'};
@@ -27,6 +27,7 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
     ev:{deck:[],threat:[null,null],wait:null,disc:[]},adv:{build:[],gather:[],explore:[]},advDisc:[],mys:{deck:[],disc:[]},beast:[],hunt:[],discs:[],own:[],
     tok:{build:{},gather:{},explore:{},camp:{},hunt:{},special:{}},wx:{rain:0,snow:0,storm:0,animals:0},wxEarly:null,night:{food:0,wound:0,marks:{}},prod:{},beastStr:0,cost:{shelter:0,roof:0,pal:0,weapon:0},
     plan:{acts:[],nextId:1,disc:{}},round0:{},noMix:false,sc:{},stats:{explored:1,built:0,fights:0,wounds:0},mode:o.mode||'solo'};
+  if(o.x&&Object.keys(o.x).some(k=>o.x[k]))G.x=Object.fromEntries(Object.keys(o.x).filter(k=>o.x[k]&&XPARTS[k]).map(k=>[k,o.x[k]]));   // parts of the added boxes; a game without them has no G.x at all
   const np=keys.length;G.np=np;
   keys.forEach((k,i)=>G.chars.push({i,k,nm:CHARS[k].n,w:0,det:0,dead:false,used:{},sp:{},cov:[],human:o.humans?!!o.humans[i]:(o.mode==='ai'?false:true),lv:(LVMIX&&LVMIX[i])||'normal',pawnMinus:0,only:null,noSkills:false,out:null,rr:0,rrNext:0,pmNext:0}));
   if(o.friday!=null?o.friday:np<=2)G.fri={w:0,det:0,dead:false};
@@ -38,14 +39,14 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   const normals=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='normal');shuffle(normals);
   G.inv.board=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='start').concat(normals.slice(0,S.normals||5));G.inv.deck=normals.slice(S.normals||5);
   // decks
-  const book=shuffle(EVENTS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVENTS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
+  const EVS=xDeal(EVENTS,XEVENTS);const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
   const half=Math.ceil(S.rounds/2),bk=S.book==='none'?-2:2;   // fewer book cards is easier, but not where the book icon does nothing (scenario 1): there the other cards bite more
   const nb=o.diff==='easy'?Math.max(1,half-bk):o.diff==='hard'?half+bk:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
   G.ev.threat=[null,o.wreck?WRECKS[rnd(WRECKS.length)].k:'crates'];
   for(const d of ['build','gather','explore'])G.adv[d]=shuffle(ADVENTURES.filter(a=>a.deck===d).flatMap(a=>Array(a.cp||1).fill(a.k)));
-  G.mys.deck=shuffle(MYSTERIES.flatMap(m=>Array(m.cp||1).fill(m.k)));
-  G.beast=shuffle(BEASTS.map(b=>b.k));
-  G.discs=shuffle(Object.keys(DISCS).flatMap(k=>Array(DISCS[k].cp).fill(k)));
+  G.mys.deck=shuffle(xDeal(MYSTERIES,XMYST).flatMap(m=>Array(m.cp||1).fill(m.k)));
+  G.beast=shuffle(xDeal(xDeal(BEASTS,XBEASTS),HADV).map(b=>b.k));
+  G.discs=shuffle(Object.keys(DISCS).filter(k=>!DISCS[k].x3||X(DISCS[k].x3)).flatMap(k=>Array(DISCS[k].cp).fill(k)));
   const its=shuffle(Object.keys(ITEMS));G.items=its.slice(0,o.items!=null?o.items:2).map(k=>({k,uses:2}));
   if(o.tutorial&&typeof tutDeal==='function')tutDeal();   // the staged tutorial game (tutor.js): fixed decks
   G.first=0;SC().setup&&SC().setup();if(o.cmp)campSetup(o.cmp);UI.beats.length=0;UI.shown=-1;const fl=typeof FLAVOR!=='undefined'&&FLAVOR.scen&&FLAVOR.scen[sk];if(!o.noIntro){const ip=(fl&&fl.intro||[S.x]);beat('intro',{page:0,of:1,text:ip.join('\n\n')})};
@@ -178,10 +179,10 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'huntDiscard':for(let i=0;i<a;i++)if(G.hunt.length){const x=G.hunt.shift();lg(`${cname(x)} leaves the hunting grounds.`)}break;
   case 'huntTopBottom':if(G.hunt.length>1){G.hunt.push(G.hunt.shift());lg('The top beast of the hunting deck goes to the bottom.')}break;
   case 'huntPeek':if(G.hunt.length)lg(`You glimpse the next beast: ${cname(G.hunt[0])}.`);break;
-  case 'huntStrongest3':{const d=G.beast.splice(0,3);if(!d.length)break;d.sort((x,y)=>BEAST[y].str-BEAST[x].str);G.hunt.unshift(d[0]);G.beast.push(...d.slice(1));shuffle(G.beast);lg(`The strongest of three beasts, ${cname(d[0])}, comes to the hunting grounds.`,'bad');break}
-  case 'huntFightTop':if(G.hunt.length){const x=G.hunt.shift();push({f:'fn',k:'fight',beast:Object.assign({},BEAST[x]),who:G.first,ctx:{}})}break;
-  case 'huntLootTop':if(G.hunt.length){const x=G.hunt.shift();const bb=BEAST[x];lg(`You catch ${bb.n} off guard.`,'good');const pc=payers(ctx);if(bb.wl)weapon(-bb.wl,false,pc);gain('food',bb.food,ctx);gain('fur',bb.fur,ctx);if(bb.pal)roofPal('pal',-bb.pal,false,false,pc);beastExtra(x,ctx.actor,ctx)}break;
-  case 'beastWaits':if(G.beast.length){G.ev.wait=G.beast.shift();lg(`A beast (${cname(G.ev.wait)}) waits by the camp: you fight it at the start of next round.`,'bad')}break;
+  case 'huntStrongest3':{const d=[0,1,2].map(()=>takeBeast('beast')).filter(Boolean);if(!d.length)break;d.sort((x,y)=>BEAST[y].str-BEAST[x].str);G.hunt.unshift(d[0]);G.beast.push(...d.slice(1));shuffle(G.beast);lg(`The strongest of three beasts, ${cname(d[0])}, comes to the hunting grounds.`,'bad');break}
+  case 'huntFightTop':{const x=takeBeast('hunt');if(x)push({f:'fn',k:'fight',beast:Object.assign({},BEAST[x]),who:G.first,ctx:{}});break}
+  case 'huntLootTop':{const x=takeBeast('hunt');if(!x)break;const bb=BEAST[x];lg(`You catch ${bb.n} off guard.`,'good');const pc=payers(ctx);if(bb.wl)weapon(-bb.wl,false,pc);gain('food',bb.food,ctx);gain('fur',bb.fur,ctx);if(bb.pal)roofPal('pal',-bb.pal,false,false,pc);beastExtra(x,ctx.actor,ctx);break}
+  case 'beastWaits':{const x=takeBeast('beast');if(!x)break;G.ev.wait=x;lg(`A beast (${cname(G.ev.wait)}) waits by the camp: you fight it at the start of next round.`,'bad');break}
   case 'beastWaitToHunt':if(G.ev.wait){G.hunt.push(G.ev.wait);shuffle(G.hunt);G.ev.wait=null;lg('You lure the waiting beast off into the hunting grounds.','good')}break;
   case 'exhaustClosest':push({f:'fn',k:'exhaustClosest',kind:a});break;
   case 'unexhaust':{for(const m of G.map){const t=tileAt(m.id);if(!t)continue;if(a==='any'&&m.waste){delete m.waste;lg('Barren land becomes usable again.','good');return}for(const i in m.exh){const s=t.src[i]||'parrot';if((a==='any'||m.exh[i]===2)&&(a==='any'||(a==='foodsrc'?s!=='wood':s===a))){delete m.exh[i];lg('A used-up source recovers.','good');return}}}break}
@@ -227,8 +228,8 @@ function doOp(op,ctx){const [k,a,b,c2]=op;const who=w=>whoList(w,ctx);
   case 'reshuffleSelf':break;
   case 'pileWood':SC().pileWood&&SC().pileWood(a);break;
   case 'unfog':for(let i=0;i<a;i++)push({f:'fn',k:'unfogPick',left:a-i});break;
-  default:console.error('unknown op '+k)}}
-const ITEMLIKE={m_blankets:{uses:3},m_wine:{uses:1},m_herbal:{uses:1},m_rifle:{uses:1},m_amulet:{uses:1},m_tmap:{uses:1},e_surprise:{uses:1},m_web:{uses:1},m_backpack:{uses:1},m_barrel:{uses:1},m_boxes:{uses:1},m_helmet:{uses:1},m_clothes:{uses:1},m_saber:{uses:1},m_hammock:{uses:1},m_whip:{uses:1},ritualknife:{uses:1}};
+  default:if(XOP[k])XOP[k](op,ctx);else console.error('unknown op '+k)}}
+const ITEMLIKE={m_blankets:{uses:3},m_wine:{uses:1},m_herbal:{uses:1},m_rifle:{uses:1},m_amulet:{uses:1},m_tmap:{uses:1},e_surprise:{uses:1},m_web:{uses:1},m_backpack:{uses:1},m_barrel:{uses:1},m_boxes:{uses:1},m_helmet:{uses:1},m_clothes:{uses:1},m_saber:{uses:1},m_hammock:{uses:1},m_whip:{uses:1},ritualknife:{uses:1},h_viper:{uses:1}};
 function passFirst(){const n=G.chars.length;let i=G.first;for(let k=0;k<n;k++){i=(i+1)%n;if(!P(i).dead&&!P(i).npc)break}G.first=i;lg(`${firstC().nm} is now the first player.`)}
 function loseInv(x,deck){delete G.inv.built[x];lg(`${INVENTIONS[x].n} is lost.`,'bad');undoInv(x);if(deck&&INVENTIONS[x].kind!=='personal'){G.inv.board=G.inv.board.filter(y=>y!==x);G.inv.deck.push(x);shuffle(G.inv.deck)}}
 // give up ideas: cards that are not made yet leave the workshop and go back into the pile (we choose); too few = 1 wound for each one missing
@@ -288,7 +289,7 @@ FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.c
 // ---------- discovery tokens ----------
 function drawDisc(ctx){if(!G.discs.length)return;const k=G.discs.shift();const o={k,fut:!!(ctx&&ctx.fut)};if(ctx&&ctx.fut&&ctx.act!=null)o.act=ctx.act;G.own.push(o);lg(`Found: ${discName(k)}${ctx&&ctx.fut?' (usable after the actions)':''}.`,'good')}
 function discName(k){const d=DISCS[k];if(d.sc!=null)return SCENARIOS[G.scen].finds[d.sc].n;return d.n}
-function discValue(k){return {larvae:3,fallentree:2,goat:2,machete:3,poison:3,thorns:3,tobacco:3,treasure:2,veggies:2,herbs:2,healherbs:3,candles:2,leaves:2}[k]||3}
+function discValue(k){return {larvae:3,fallentree:2,goat:2,machete:3,poison:3,thorns:3,tobacco:3,treasure:2,veggies:2,herbs:2,healherbs:3,candles:2,leaves:2}[k]||XDISC[k]&&XDISC[k].v||3}
 // use a token: returns true if it had an effect
 // finds that wait for their moment (find.hold): the engine offers or uses them by itself, they are never "used" while planning
 const holdOf=k=>{const d=DISCS[k];return d&&d.sc!=null?SCENARIOS[G.scen].finds[d.sc].hold:null};
@@ -297,6 +298,7 @@ function useHeld(h){const i=heldAt(h);if(i<0)return false;lg(`Used: ${discName(G
 function useDisc(i,auto){const o=G.own[i];if(!o||o.fut)return false;const k=o.k,d=DISCS[k];const ctx={};
   if(d.pot&&!has('pot'))return false;
   const rm=()=>G.own.splice(G.own.indexOf(o),1);
+  if(XDISC[k]){if(XDISC[k].why())return false;rm();XDISC[k].use();lg(`Used: ${discName(k)}.`);return true}
   switch(k){
   case 'fallentree':rm();gain('wood',1,ctx);break;case 'larvae':rm();gain('food',2,ctx);break;
   case 'goat':if(G.weapon<1)return false;rm();gain('food',1,ctx);gain('fur',1,ctx);break;
@@ -337,18 +339,19 @@ function undoInv(k){switch(k){case 'dam':G.res.pfood=Math.max(0,G.res.pfood-2);b
 // ---------- mystery cards ----------
 FN.mystery=fr=>{const sp=fr.spec;if(fr.stop)return finishMys(fr);
   // a card counts as drawn only when it is of a wanted kind; the others are set aside and go back (rule book, Mystery cards)
-  const want=t=>(sp[t]||0)>(fr.res[t]||0)||(t==='trap'||t==='creature')&&(sp.monOrTrap||0)>(fr.res.monOrTrap||0);
+  const want=t=>(sp[t]||0)>(fr.res[t]||0)||!!sp.one&&sp.one.includes(t)&&!fr.drawn||(t==='trap'||t==='creature')&&(sp.monOrTrap||0)>(fr.res.monOrTrap||0);
   if(fr.drawn>=(sp.until?1:sp.draw||1)||!['treasure','trap','creature'].some(want))return finishMys(fr);
   if(fr.drawn&&!sp.all&&!fr.go&&(want('trap')||want('creature'))){const f2=JSON.parse(JSON.stringify(fr));ask(fr.ctx.actor>=0?fr.ctx.actor:'team','Go on searching here?',[{l:'Draw one more card',d:'It may be a treasure, or something bad.',frames:[Object.assign({},f2,{go:1})]},{l:'Stop here',d:'We keep what we have.',frames:[Object.assign({},f2,{stop:1})]}],{kind:'mysgo'});return}
   fr.go=0;
   if(!G.mys.deck.length){G.mys.deck=shuffle(G.mys.disc);G.mys.disc=[]}if(!G.mys.deck.length)return finishMys(fr);
   const k=G.mys.deck.shift();const m=CARD[k];
-  let ok=(sp[m.type]||0)>(fr.res[m.type]||0);if(!ok&&(m.type==='trap'||m.type==='creature')&&(sp.monOrTrap||0)>(fr.res.monOrTrap||0)){ok=true;fr.res.monOrTrap=(fr.res.monOrTrap||0)+1}else if(ok)fr.res[m.type]=(fr.res[m.type]||0)+1;
+  let ok=(sp[m.type]||0)>(fr.res[m.type]||0)||!!sp.one&&sp.one.includes(m.type);if(!ok&&(m.type==='trap'||m.type==='creature')&&(sp.monOrTrap||0)>(fr.res.monOrTrap||0)){ok=true;fr.res.monOrTrap=(fr.res.monOrTrap||0)+1}else if(ok)fr.res[m.type]=(fr.res[m.type]||0)+1;
   if(!ok){lg(`Mystery: ${m.n} (${m.type}) is put back.`);fr.back=(fr.back||[]).concat(k);fr.go=1;push(fr);return}
   fr.drawn++;
   beat('mystery',{card:k});lg(`Mystery: ${m.n} (${m.type}).`,m.type==='treasure'?'good':'bad');fx('mystery');
   if(m.type==='treasure')fr.got.push(k);
-  const wA=fr.ctx.actor!=null?fr.ctx.actor:G.first;if(m.type==='trap'&&G.kept.m_whip&&(G.whipBy==null||G.whipBy===wA)){push(fr);ask(wA>=0?wA:'team',`${m.n} (${m.type}): use the ${cname('m_whip')}?`,[{l:`Use the ${cname('m_whip')}`,d:'This trap then does nothing.',frames:[{f:'fn',k:'mysSkip',h:'whip',who:wA,card:k}]},{l:'Face it',d:cap(plain0(opsText(m.ops)))||'Nothing happens now.',frames:[{f:'fn',k:'mysDo',card:k}]}],{kind:'mysskip',card:k});return}
+  const wA=fr.ctx.actor!=null?fr.ctx.actor:G.first;const tools=m.type==='trap'?[G.kept.m_whip&&(G.whipBy==null||G.whipBy===wA)&&['whip','m_whip'],G.kept.x_lamp&&['lamp','x_lamp']].filter(Boolean):[];
+  if(tools.length){push(fr);ask(wA>=0?wA:'team',`${m.n} (${m.type}): use the ${tools.map(t=>cname(t[1])).join(' or the ')}?`,[...tools.map(t=>({l:`Use the ${cname(t[1])}`,d:'This trap then does nothing.',frames:[{f:'fn',k:'mysSkip',h:t[0],who:wA,card:k}]})),{l:'Face it',d:cap(plain0(opsText(m.ops)))||'Nothing happens now.',frames:[{f:'fn',k:'mysDo',card:k}]}],{kind:'mysskip',card:k});return}
   push(fr);const h={trap:'skipTrap',creature:'skipCreature'}[m.type],hi=h?heldAt(h):-1;
   if(hi>=0){const n=discName(G.own[hi].k);ask(fr.ctx.actor>=0?fr.ctx.actor:'team',`${m.n} (${m.type}): use the ${n}?`,[{l:`Use the ${n}`,d:'This card then does nothing.',frames:[{f:'fn',k:'mysSkip',h,card:k}]},{l:'Face it',d:cap(plain0(opsText(m.ops)))||'Nothing happens now.',frames:[{f:'fn',k:'mysDo',card:k}]}],{kind:'mysskip',card:k});return}
   FN.mysDo({card:k})};
@@ -357,7 +360,7 @@ FN.orderTiles=fr=>{if(fr.left.length<2)return;ask('team',fr.at?'And after that o
 FN.orderPut=fr=>{G.tileDeck.splice(G.tileDeck.indexOf(fr.n),1);G.tileDeck.splice(fr.at,0,fr.n);push({f:'fn',k:'orderTiles',left:fr.left,at:fr.at+1})};
 const landWords=n=>{const t=TILES.find(x=>x.no===n);return `${cap(t.terr)}${t.src.length?' with '+t.src.map(s=>s==='parrot'?'birds':s).join(' and '):''}${t.shelter?', a cave':''}${t.totem?', an old totem':''}`};
 const plain0=t=>typeof plain==='function'?plain(t):t;
-FN.mysSkip=f=>{if(f.h==='whip'){G.whipBy=f.who;lg(`The ${cname('m_whip')} springs the trap from afar.`,'good')}else useHeld(f.h);G.mys.disc.push(f.card)};
+FN.mysSkip=f=>{if(f.h==='lamp'){if(--G.kept.x_lamp<1)delete G.kept.x_lamp;lg('The oil lamp shows the trap in time.','good')}else if(f.h==='whip'){G.whipBy=f.who;lg(`The ${cname('m_whip')} springs the trap from afar.`,'good')}else useHeld(f.h);G.mys.disc.push(f.card)};
 // the drawn card does what it says; the search it belongs to is the frame on top of the stack
 FN.mysDo=f=>{const k=f.card,m=CARD[k],fr=G.stk[G.stk.length-1];if(m.stop)fr.stop=1;const ctx=Object.assign({},fr.ctx,{card:k});
   if(m.type==='treasure'&&ctx.fut&&G.phase==='act'){(G.futT=G.futT||[]).push({k,ctx:Object.assign({},ctx,{fut:false,act:undefined}),act:ctx.act});lg(`${m.n} comes to camp when the work is done.`);return}
@@ -367,23 +370,24 @@ function takeMys(k,ctx){const m=CARD[k];if(m.keep)G.kept[k]=m.uses||1;else if(m.
 function finishMys(fr){if(fr.back){G.mys.deck.push(...fr.back);shuffle(G.mys.deck)}}
 // ---------- beast fights ----------
 FN.fight=fr=>{const b=fr.beast;const c=fr.who>=0?P(fr.who):null;   // who: a castaway, -1 Friday, -2 the whole camp (hungry animals)
-  if(fr.str==null){beat('fight',{beast:b.k||null,name:b.n,str:b.str,who:fr.who,hunted:!!fr.hunted});fr.str=(b.str||0)+(fr.hunted?G.beastStr:0);if(fr.hunted)G.beastStr=0;G.stats.fights++;fr.boost=0}
+  if(fr.str==null){beat('fight',{beast:b.k||null,name:b.n,str:b.str,who:fr.who,hunted:!!fr.hunted});fr.str=(b.str||0)+(fr.hunted?G.beastStr+(G.huntCurse||0):0);if(fr.hunted)G.beastStr=0;G.stats.fights++;fr.boost=0}
   const base={hunted:fr.hunted,beast:b,who:fr.who,ctx:fr.ctx,str:fr.str,boost:fr.boost};
   // temporary weapon boosts the fighter may use once the beast is known
   base.did=fr.did;const boosts=boostOpts(c,fr.who,fr.did);const short=fr.str-(G.weapon+fr.boost);
   if(short>0&&boosts.length){ask(c?c.i:'team',`Fighting ${b.n} (strength ${fr.str}) with weapon ${G.weapon}${fr.boost?' +'+fr.boost:''}: use a boost?`,boosts.map(o=>({l:o.l,frames:[{f:'fn',k:'boost',o:o.k,fr:JSON.parse(JSON.stringify(base))}]})).concat([{l:'No boost, fight now',frames:[{f:'fn',k:'fight2',fr:base}]}]),{kind:'boost',force:1,art:b.k?'beast-'+b.k:null});return}
   push({f:'fn',k:'fight2',fr:base})};
-FN.boost=f=>{const fr=f.fr;const k=f.o;const c=fr.who>=0?P(fr.who):null;const plus=k==='dart'?2:3;fr.boost+=plus;if(k==='dart')useHeld('dart');
+FN.boost=f=>{const fr=f.fr;const k=f.o;const c=fr.who>=0?P(fr.who):null;const plus=k==='dart'?2:XBOOST[k]?XBOOST[k].plus:3;fr.boost+=plus;if(k==='dart')useHeld('dart');if(XBOOST[k])xBoostUse(k);
   if(k==='pistol'){const it=G.items.find(i=>i.k==='pistol');if(it)it.uses--}else if(k==='rage'&&c){c.used.rage=1;c.det-=3}else if(k==='saber'||k==='ritualknife'){const u=c||(fr.who===-1?'fri':G.toolBy&&G.toolBy[k]>=0?P(G.toolBy[k]):inCamp().sort((x,y)=>lifeN(y)-lifeN(x))[0]);(G.toolBy=G.toolBy||{})[k]=u==='fri'?-1:u.i;wound(u,1,k==='saber'?'the cutlass bites back':'the ritual knife')}else if(k==='m_rifle'||k==='e_surprise'||k==='sc_pistol'){delete G.kept[k]}
   lg(`+${plus} weapon for this fight.`,'good');push({f:'fn',k:'fight',hunted:fr.hunted,beast:fr.beast,who:fr.who,ctx:fr.ctx,str:fr.str,boost:fr.boost,did:(fr.did||[]).concat(k)})};
 function boostOpts(c,who,did){const o=[],free=k=>!(did||[]).includes(k)&&(!G.toolBy||G.toolBy[k]==null||who===-2||G.toolBy[k]===who);if(heldAt('dart')>=0)o.push({k:'dart',l:'Dart Pipe (+2, one use)'});const it=G.items.find(i=>i.k==='pistol'&&i.uses>0);if(it)o.push({k:'pistol',l:`Flintlock Pistol (+3, ${it.uses} use${it.uses>1?'s':''} left)`});
   if(c&&c.k==='soldier'&&!c.used.rage&&!c.noSkills&&c.det>=3&&G.phase==='act')o.push({k:'rage',l:'Battle Rage (+3, 3 determination)'});
-  if(G.kept.m_saber&&free('saber'))o.push({k:'saber',l:'Cutlass (+3, you take 1 wound)'});if(G.kept.m_rifle)o.push({k:'m_rifle',l:'Old Musket (+3, one use)'});if(G.kept.e_surprise)o.push({k:'e_surprise',l:'Hidden Blade (+3, one use)'});if(G.kept.ritualknife&&free('ritualknife'))o.push({k:'ritualknife',l:'Ritual Knife (+3, you take 1 wound)'});if(G.kept.sc_pistol)o.push({k:'sc_pistol',l:'Old Pistol (+3, one use)'});return o}
+  if(G.kept.m_saber&&free('saber'))o.push({k:'saber',l:'Cutlass (+3, you take 1 wound)'});if(G.kept.m_rifle)o.push({k:'m_rifle',l:'Old Musket (+3, one use)'});if(G.kept.e_surprise)o.push({k:'e_surprise',l:'Hidden Blade (+3, one use)'});if(G.kept.ritualknife&&free('ritualknife'))o.push({k:'ritualknife',l:'Ritual Knife (+3, you take 1 wound)'});if(G.kept.sc_pistol)o.push({k:'sc_pistol',l:'Old Pistol (+3, one use)'});return o.concat(xBoosts())}
 FN.fight2=f=>{const fr=f.fr;const b=fr.beast;const c=fr.who>=0?P(fr.who):null;const str=fr.str;const wpn=G.weapon+(fr.boost||0);let short=Math.max(0,str-wpn);
   lg(` ${c?c.nm:fr.who===-1?'Friday':'The castaways'} fight${c||fr.who===-1?'s':''} ${b.n}: strength ${str} vs weapon ${wpn}.`,'big');fx('fight',fr.who);
   const helm=G.kept.m_helmet&&short>0;
   if(fr.who===-2){const h=helm?(G.helmBy>=0?P(G.helmBy):inCamp().sort((x,y)=>lifeN(x)-lifeN(y))[0]):null;if(h)lg('The iron helmet takes a blow.','good');for(const x of inCamp())wound(x,short-(x===h?1:0),b.n);return}
   if(helm&&fr.hunted&&(G.helmBy==null||G.helmBy===fr.who)){G.helmBy=fr.who;short--;lg('The iron helmet takes a blow.','good')}
+  if(b.dbl)short*=2;
   const hit=c?[c]:['fri'];if(short)wound(hit[0],short,b.n);
   if(G.over)return;
   if(b.wl)weapon(-b.wl,false,hit);
@@ -391,4 +395,5 @@ FN.fight2=f=>{const fr=f.fr;const b=fr.beast;const c=fr.who>=0?P(fr.who):null;co
   if(b.pal)roofPal('pal',-b.pal,false,false,hit);
   if(b.k)beastExtra(b.k,fr.who,fr.ctx)};
 // the line under the numbers of an animal
-function beastExtra(k,who,ctx){const sp=BEAST_SP[k],c=who>=0?P(who):'fri';if(sp==='disc')drawDisc(ctx);if(sp==='wound1')wound(c,1,BEAST[k].n);if(sp==='nomed2'&&!has('medicine'))wound(c,2,'infected bite')}
+function beastExtra(k,who,ctx){const sp=BEAST_SP[k],c=who>=0?P(who):'fri';if(sp==='disc')drawDisc(ctx);if(sp==='wound1')wound(c,1,BEAST[k].n);if(sp==='nomed2'&&!has('medicine'))wound(c,2,'infected bite');
+  if(sp==='shellroof'&&hasShelter())roofPal('roof',1);if(sp==='candles2')doOp(['keepPawn','build',2],{card:'m_candles'});if(sp==='lasting1')gain('pfood',1,ctx);if(sp==='alldet1')for(const x of living())loseDet(x,1);if(sp==='nomedall1'&&!has('medicine'))for(const x of living())wound(x,1,BEAST[k].n);if(sp==='treasure1')ops([['mystery',{treasure:1,draw:1}]],ctx)}

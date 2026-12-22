@@ -189,7 +189,7 @@
   ];
   // 18 extras for the first on a stone; one waits in the temple for each player
   var TILES = [[g(1)], [g(1)], [g(1)], [g(0, 1)], [g(0, 1)], [g(0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [g(0, 0, 1)], [UPG], [UPG], [UPG], [{ x: 1 }], [{ x: 1 }], [{ x: 1 }], [{ d: 1 }], [{ d: 1 }], [{ d: 1 }]];   // six kinds, three of each
-  var DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
+  var FEAR_TILES = 10, DREAD_SUPPLY = 19;   // Dread cards in the box (2 start in each deck); when they run out, a fear tile worth -2 instead
   var GLASS_VP = [0, 1, 2, 4, 6, 9, 12, 16, 23], NOTE_VP = [0, 0, 1, 2, 4, 6, 8, 10, 10], TOP = 8;
   // temple tiles: three prices (a coin and 2 tablets | a jewel | a compass and an arrowhead); 2 points for one, 6 for two next to each other, 11 for all three
   var TP = [{ coin: 1, tablet: 2 }, { jewel: 1 }, { compass: 1, arrow: 1 }], sum = function () { return Object.assign.apply(null, [{}].concat([].slice.call(arguments))); };
@@ -214,7 +214,10 @@
   var GUARD_VP = 5, IDOL_VP = 3, IDOL_SLOT_VP = [1, 2, 3, 4], ROUNDS = 5, HAND = 5, ROW = 6, EXPL = 2;
   var START = [{ coin: 2, compass: 0 }, { coin: 1, compass: 1 }, { coin: 2, compass: 1 }, { coin: 1, compass: 2 }];   // by turn order
   // ---- the rival crew (alone): 10 tiles a round. Five block a place; five act, each in a calm and a bold version (level = how many are bold). ----
-  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout' }, { id: 'rv-study', name: 'Climb', a: 'study' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya' }]);
+  //      l / b = the arrow on the back of the calm / bold version: it decides the ties of the tile played before it. ----
+  var RIVAL = RES.map(function (k) { return { id: 'rv-' + k, name: 'Dig', a: 'dig', k: k, l: k === 'compass' || k === 'arrow' ? 'right' : 'left' }; }).concat([{ id: 'rv-scout', name: 'Discover', a: 'scout', l: 'left', b: 'left' }, { id: 'rv-study', name: 'Climb', a: 'study', l: 'left', b: 'right' }, { id: 'rv-hunt', name: 'Hunt', a: 'hunt', l: 'right', b: 'right' }, { id: 'rv-buyi', name: 'Buy an item', a: 'buyi', l: 'left', b: 'left' }, { id: 'rv-buya', name: 'Buy an artifact', a: 'buya', l: 'left', b: 'left' }]);
+  // the Discover tile, round 1 to 5: [level, does a guardian wake]; the calm one rests in the last round
+  var RIVAL_FIND = { calm: [[1, 1], [1, 0], [1, 1], [2, 0], null], bold: [[1, 0], [1, 1], [1, 0], [2, 1], [2, 0]] };
   var RIVAL_BOLD = { easy: 0, normal: 2, hard: 5 };
   // ---- rivals with a style: what they like, in words, and the weights the computer plays with (ai.js) ----
   var STYLES = { research: { name: 'scholar', say: 'climbs to the temple' }, explore: { name: 'explorer', say: 'finds ruins and beats guardians' }, cards: { name: 'collector', say: 'collects strong cards' }, mixed: { name: 'all-rounder', say: 'takes what is best' } };
@@ -336,6 +339,6 @@
   var VD = { STORY: STORY, RES: RES, RNAME: RNAME, TRAVEL: TRAVEL, TNAME: TNAME, CARDS: CARDS, START_DECK: START_DECK, ITEMS: I.map(function (r) { return r[0]; }), ARTS: A.map(function (r) { return r[0]; }),
     GUARD: GUARD, GUARDS: GU.map(function (r) { return r[0]; }), SITE: SITE, CAMP: CAMP, CAMP2: CAMP2, SLOT1: SLOT1, SLOT2: SLOT2, DISC: DISC, S1: S1.map(function (r) { return r[0]; }), S2: S2.map(function (r) { return r[0]; }),
     IDOL: IDOL, IDOLS: ID.map(function (r) { return r[0]; }), SHRINE: SHRINE, SLOTS: SLOTS, HELP: HELP, HELPERS: AS.map(function (r) { return r[0]; }), BOARDS: BOARDS, bd: bd, TRACK: TRACK, TILES: TILES, DREAD_SUPPLY: DREAD_SUPPLY, NOTE_VP: NOTE_VP, GLASS_VP: GLASS_VP, TOP: TOP, TEMPLE: TEMPLE, TEMPLE_ARRIVE: TEMPLE_ARRIVE,
-    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
+    GUARD_VP: GUARD_VP, IDOL_SLOT_VP: IDOL_SLOT_VP, IDOL_VP: IDOL_VP, ROUNDS: ROUNDS, HAND: HAND, ROW: ROW, EXPL: EXPL, START: START, RIVAL: RIVAL, RIVAL_BOLD: RIVAL_BOLD, RIVAL_FIND: RIVAL_FIND, FEAR_TILES: FEAR_TILES, STYLES: STYLES, siteOps: siteOps, siteText: function (S) { return opText(siteOps(S)); }, UPG: UPG, opText: opText, resText: resText };
   if (typeof module !== 'undefined' && module.exports) module.exports = VD; else root.VD = VD;
 })(typeof window !== 'undefined' ? window : this);

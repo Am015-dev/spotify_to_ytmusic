@@ -158,53 +158,53 @@
 | Level 0 never moves | exception: Level 2 after the first wood card or wood battle half | in | oak-test.js: asleep he does not walk; awake he walks 2; a battle half of the wood wakes him too |
 | The three wood cards | combination: With the hidden peoples: another card for him; the march of the wood or a call of the wood makes him level 2 | missing: His second card: only this sentence is public |  |
 
-### Keepers of the lamps (2012, off by default): not started
+### Keepers of the lamps (2012, off by default): incomplete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Dice of the keepers | 3 | 0 | missing | BOOK |
-| Dice of the lesser champions | 2 | 0 | missing | BOOK |
-| Figures | 8 | 0 | missing | BOOK |
-| New heroes: two keepers and the tamed wretch | 3 | 0 | missing | PHOTO |
-| Other forms of the seven heroes | 7 | 0 | missing | PHOTO |
-| New lesser champions | 2 | 0 | missing | PHOTO |
-| Other forms of two champions | 2 | 0 | missing | PHOTO |
-| Event cards of the Empire | 6 | 0 | missing | PHOTO |
-| Event cards of the Court | 7 | 0 | missing | PHOTO |
-| Special event card: it comes back | 1 | 0 | missing | PHOTO |
-| Watch tiles of the tamed wretch | 4 | 0 | missing | BOOK |
-| Lamps with their keepers | 3 | 0 | missing | BOOK |
-| Tokens: one free action of the Court | 2 | 0 | missing | BOOK |
-| Marker: the thing below awake or asleep | 1 | 0 | missing | BOOK |
+| Dice of the keepers | 3 | 3 | in | BOOK |
+| Dice of the lesser champions | 2 | 2 | in | BOOK |
+| Figures | 8 | 8 | in | BOOK |
+| New heroes: two keepers and the tamed wretch | 3 | 3 | in | PHOTO |
+| Other forms of the seven heroes | 7 | 7 | in | PHOTO |
+| New lesser champions | 2 | 2 | in | PHOTO |
+| Other forms of two champions | 2 | 2 | in | PHOTO |
+| Event cards of the Empire | 6 | 6 | in | PHOTO |
+| Event cards of the Court | 7 | 7 | in | PHOTO |
+| Special event card: it comes back | 1 | 1 | in | PHOTO |
+| Watch tiles of the tamed wretch | 4 | 4 | in | BOOK |
+| Lamps with their keepers | 3 | 3 | in | BOOK |
+| Tokens: one free action of the Court | 2 | 2 | in | BOOK |
+| Marker: the thing below awake or asleep | 1 | 1 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| Set-up | adds: Twelve cards more, one replaces hero card 17 of the Court; two wretch tiles into the cup; either hero of level 3 may guide from the start | missing |  |
-| Each die is used | adds: Special dice are rolled with the others; of several one result is chosen, the rest rest; a Watch face must be chosen | missing |  |
-| Both roll and act | adds: When both must choose: who rolled more dice chooses first, the Empire when equal | missing |  |
-| Only the Court has Watch faces | exception: A Watch face of a keeper's die goes into the watch box and is no action | missing |  |
-| Six faces | adds: New faces: draw a card; use the thing below; leave the game after use | missing |  |
-| Pass with fewer dice | adds: A chosen special die counts for passing and as "any die" | missing |  |
-| Lamps change any die | exception: A Lamp never changes a special die | missing |  |
-| A used die comes back | exception: A die with the leave sign is gone when the raised lamplighter (Empire) or the marshal (Court) is in play as the dice come back | missing |  |
-| A die in the box forces one watch die | exception: A keeper's Watch die in the box does not | missing |  |
-| Three equal Lamps | adds: Each Lamp has its keeper; when used for a die the player names which one | missing |  |
-| One Lamp a round | exception: A keeper's gift is used besides that limit; then the Lamp goes to the Court | missing |  |
-| Heroes of the monks | adds: First keeper: Levy die, Throne or Monks at war, Lychnia unconquered; level 0 and leadership 2; his die; elites there lead too; his Lamp keeps a die just used (not Any) | missing |  |
-| Heroes of the monks | adds: Second keeper in Argyra, same conditions; troops may rise there in a siege; her Lamp takes a drawn standard Watch tile out of the game and draws again | missing |  |
-| A hero of level 0 | exception: Both count as level 3 for battle cards; both fall when their stronghold is lost | missing |  |
-| The lamplighter | replaces: May be taken in another form: his die when he guides and an Empire die came back from the box (also in round 1); his Lamp and any die bring the nation where he stands to war | missing |  |
-| The last guide comes when the relic is alone | exception: A wretch tile brings him tame: he guides, level of the best hero, tile 0; gone when declared in an own city or stronghold or sent away: then the special card lies on the table | missing |  |
-| Watch dice by heroes | adds: The tame wretch counts and may fall like a hero | missing |  |
-| Champions | adds: The thing below: Levy die, in its hall; one Throne unit there; Monks and Smiths one step; leadership 3, +2 dice; asleep level 0, awake level 2 | missing |  |
-| Hall of the thing | adds: Relic declared or found into, out of or through its region: one more tile; a Watch tile kills it and the guide | missing |  |
-| Any die, hero die | adds: The Empire puts it to sleep with an Any die, or a hero die with the lamplighter there; outside its hall it dies | missing |  |
-| Champions | adds: The lieutenant: Throne at war, Phasma Pass unconquered, no black marshal; Levy die in his army: one foot or foot to elite; his die leaves when the black marshal comes | missing |  |
-| The voice comes late | replaces: His other form comes when the Empire has 1 point: one storm round more without an elite; once a round a Levy die counts as a hero die for his army | missing |  |
-| The marshal comes to an army | replaces: His other form comes to the relic unless it is in an own stronghold; draws after hero cards beside the relic; follows when it is declared; may become the other form once | missing |  |
-| A champion lets the lamplighter rise | exception: The two lesser ones, and the other marshal, do not count | missing |  |
-| Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | missing |  |
-| Two sides | combination: Three and four players: who holds the new figures and chooses the dice | missing |  |
+| Set-up | adds: Twelve cards more, one replaces hero card 17 of the Court; two wretch tiles into the cup; either hero of level 3 may guide from the start | in | keepers-test.js: set-up |
+| Each die is used | adds: Special dice are rolled with the others; of several one result is chosen, the rest rest; a Watch face must be chosen | in | keepers-test.js: special dice |
+| Both roll and act | adds: When both must choose: who rolled more dice chooses first, the Empire when equal | in | keepers-test.js: special dice |
+| Only the Court has Watch faces | exception: A Watch face of a keeper's die goes into the watch box and is no action | in | keepers-test.js: special dice |
+| Six faces | adds: New faces: draw a card; use the thing below; leave the game after use | in | keepers-test.js: special dice |
+| Pass with fewer dice | adds: A chosen special die counts for passing and as "any die" | in | keepers-test.js: special dice |
+| Lamps change any die | exception: A Lamp never changes a special die | in | keepers-test.js: the three Lamps |
+| A used die comes back | exception: A die with the leave sign is gone when the raised lamplighter (Empire) or the marshal (Court) is in play as the dice come back | in | keepers-test.js: special dice |
+| A die in the box forces one watch die | exception: A keeper's Watch die in the box does not | in | keepers-test.js: special dice |
+| Three equal Lamps | adds: Each Lamp has its keeper; when used for a die the player names which one | in | keepers-test.js: the three Lamps |
+| One Lamp a round | exception: A keeper's gift is used besides that limit; then the Lamp goes to the Court | in | keepers-test.js: the first keeper |
+| Heroes of the monks | adds: First keeper: Levy die, Throne or Monks at war, Lychnia unconquered; level 0 and leadership 2; his die; elites there lead too; his Lamp keeps a die just used (not Any) | in | keepers-test.js: the first keeper |
+| Heroes of the monks | adds: Second keeper in Argyra, same conditions; troops may rise there in a siege; her Lamp takes a drawn standard Watch tile out of the game and draws again | in: Asked only when the Watch tile would do something | keepers-test.js: the second keeper |
+| A hero of level 0 | exception: Both count as level 3 for battle cards; both fall when their stronghold is lost | in | keepers-test.js: the second keeper |
+| The lamplighter | replaces: May be taken in another form: his die when he guides and an Empire die came back from the box (also in round 1); his Lamp and any die bring the nation where he stands to war | in | keepers-test.js: the other lamplighter |
+| The last guide comes when the relic is alone | exception: A wretch tile brings him tame: he guides, level of the best hero, tile 0; gone when declared in an own city or stronghold or sent away: then the special card lies on the table | in | keepers-test.js: the tame wretch |
+| Watch dice by heroes | adds: The tame wretch counts and may fall like a hero | in | keepers-test.js: the tame wretch |
+| Champions | adds: The thing below: Levy die, in its hall; one Throne unit there; Monks and Smiths one step; leadership 3, +2 dice; asleep level 0, awake level 2 | in | keepers-test.js: the lesser champions |
+| Hall of the thing | adds: Relic declared or found into, out of or through its region: one more tile; a Watch tile kills it and the guide | in | keepers-test.js: the lesser champions |
+| Any die, hero die | adds: The Empire puts it to sleep with an Any die, or a hero die with the lamplighter there; outside its hall it dies | in | keepers-test.js: the lesser champions |
+| Champions | adds: The lieutenant: Throne at war, Phasma Pass unconquered, no black marshal; Levy die in his army: one foot or foot to elite; his die leaves when the black marshal comes | in | keepers-test.js: the lesser champions |
+| The voice comes late | replaces: His other form comes when the Empire has 1 point: one storm round more without an elite; once a round a Levy die counts as a hero die for his army | in | keepers-test.js: the other voice |
+| The marshal comes to an army | replaces: His other form comes to the relic unless it is in an own stronghold; draws after hero cards beside the relic; follows when it is declared; may become the other form once | in | keepers-test.js: the other marshal |
+| A champion lets the lamplighter rise | exception: The two lesser ones, and the other marshal, do not count | in | keepers-test.js: the lesser champions |
+| Seven heroes start beside the relic | adds: Council (choice): other forms, secret until seen; five of them may start at home; then the Court gets one or two tokens: move riders and champions, or one nation one step | part: A hill boy lost in a battle turns up next door: the game picks the region (beside friends first), the player does not. A free action needs a turn of the Court, so it cannot be used once all its dice are spent. | keepers-test.js: the council |
+| Two sides | combination: Three and four players: who holds the new figures and chooses the dice | in | keepers-test.js: three and four players |
 
 ### The hidden peoples (2016, off by default): not started
 

@@ -154,7 +154,7 @@ function missCost(K,extra){if(K.tfx.damper)return 0;const me=K.seats[K.seat];if(
   const f=fuseLeft(K)-(missSteps(K)+(extra||0));if(K.ms.robotFuse)return f<=0?BOOM:1.5+4/(f+.5);if(f<=0)return BOOM;return (1.2+4/(f+.5))*1.6}
 function redCost(K){return K.tfx.damper?0:BOOM}
 function heldCounts(K){const o={};for(const st of K.stands)if(st.mine)for(const x of st.slots)if(!x.cut&&x.v!=null&&!x.flip)o[x.v]=(o[x.v]||0)+1;return o}
-function bonusFor(K,v){let b=0;const ms=K.ms;
+function bonusFor(K,v,n){let b=typeof xBonus==='function'?xBonus(K,v,n):0;const ms=K.ms;
   if(ms.gate&&ms.gate.vals[ms.gate.at]===v)b+=.3;if(ms.line5&&ms.line5.head===v)b+=.3;
   if(ms.bus&&ms.bus.tg.includes(v))b+=1;if(ms.meteor&&ms.meteor.vals.includes(v))b+=.4;
   // 43: every robot wire must come out while its value can still be cut: take one whenever the robot stands on a value you can cut
@@ -230,7 +230,7 @@ function offTurn(K,rnd,L){for(const m of K.off)if(m.a==='tada')return m;
 function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const me=K.seats[K.seat];const ms=K.ms;
   let Z=null;const getZ=()=>Z||(Z=solve(K,L.S,rnd,L.forget,L.ch));
   // jobs where the order of cuts matters: certain cuts are scored with everything else instead of going first
-  const plan=L.think>=1&&!!(ms.math||ms.robotFuse||ms.robotPatrol||ms.bunker||(ms.oxygen&&ms.oxygen.v==='gift'));
+  const plan=L.think>=1&&!!(ms.math||ms.robotFuse||ms.robotPatrol||ms.bunker||(ms.oxygen&&ms.oxygen.v==='gift')||(typeof xPlan==='function'&&xPlan(K)));
   if(ms.oxygen&&ms.oxygen.v==='gift'){let to=null;if(L.think>=1)to=oxTarget(K,getZ());else{const sig=K.ann.filter(a=>a.k==='needOx'&&a.seat!==K.seat).pop();if(sig)to=sig.seat}
     if(to!=null)for(const m of lg2.plain.concat(lg2.solo,lg2.flip))if(m.oxTo!=null)m.oxTo=to}
   // free, certain progress first: solo cuts (not when a restriction or the cards say otherwise: the engine already filtered)
@@ -247,7 +247,7 @@ function mainDecision(K,rnd,L){const lg2=K.legal;const held=heldCounts(K);const 
   getZ();
   const cand=[];
   const F=fuseLeft(K);const mc=missCost(K);const rcst=redCost(K);const sc1=stepCost(K);const flipOthers=K.rules.includes('flip');
-  if(plan){for(const m of solos)cand.push({m,ev:1.05+bonusFor(K,m.v)+(m.n===4||(held[m.v]||0)>=4?.15:0),p:1,why:'a solo cut cannot fail'});for(const m of ex)cand.push({m,ev:1.1+bonusFor(K,m.v),p:1,why:'a solo cut cannot fail'})}
+  if(plan){for(const m of solos)cand.push({m,ev:1.05+bonusFor(K,m.v,held[m.v])+(m.n===4||(held[m.v]||0)>=4?.15:0),p:1,why:'a solo cut cannot fail'});for(const m of ex)cand.push({m,ev:1.1+bonusFor(K,m.v),p:1,why:'a solo cut cannot fail'})}
   for(const m of lg2.plain){const p=pAt(Z,m.st,m.ks[0],CODE(m.v)),pr=pAt(Z,m.st,m.ks[0],14);const extra=K.stands[m.st].slots[m.ks[0]].flip&&flipOthers?1:0;
     // a crewmate's flipped wire (56, 64) burns a step even when the cut is right
     let fx=extra?(L.think>=1?stepCost(K):.8):0;
@@ -334,7 +334,7 @@ function specialCand(K,Z,m,rnd){const n=m.tg.length;const want={red3:14,four:K.m
   let pany=0;if(!failBoom)pany=pJoint(Z,best.map(c=>[c[0],c[1]]),vs=>vs.some(c=>c===14));// y3 / lever: a red among the three still explodes
   const ev=bp*(n*.9+1)-(1-bp-pany)*(failBoom?BOOM:missCost(K))-pany*redCost(K)+(forced?BOOM/2:0);
   return {m:{a:'multi',kind:m.kind,tg:best.map(c=>({s:c[0],k:c[1]}))},ev,p:bp,why:`${Math.round(bp*100)}% that all ${n} are right`}}
-function otherCand(K,Z,m,mc,rnd,L){switch(m.a){
+function otherCand(K,Z,m,mc,rnd,L){if(m.a==='cup')return xCand(K,m);switch(m.a){
   case 'trip':{const p=pAt(Z,m.s,m.k,13),pr=pAt(Z,m.s,m.k,14);return {m,ev:p*2-(1-p-pr)*mc-pr*BOOM+noisy(L,rnd),p,why:`${Math.round(p*100)}% snare wire`}}
   case 'redcall':{const p=pAt(Z,m.s,m.k,14);return {m,ev:p*2-(1-p)*BOOM,p,why:`${Math.round(p*100)}% red`}}
   case 'pass':return {m,ev:-mc-.2,p:0,why:'passing costs a fuse step but risks nothing else'};
@@ -352,6 +352,7 @@ function moleGuess(K){const mine=K.seats[K.seat].con;const fits=[];for(const q o
 // ---------- questions ----------
 function aiAnswer(K,rnd,L){rnd=rnd||mkRng(kHash(K));L=L||AILV[K.seats[K.seat].lv]||AILV.normal;const q=K.q;const O=q.opts;const held=heldCounts(K);const pick=f=>{let bi=0,bv=-1e9;O.forEach((o,i)=>{const v=f(o.d,i);if(v>bv){bv=v;bi=i}});return bi};
   const slotOf=u=>{for(const st of K.stands){const k=st.slots.findIndex(x=>x.u===u);if(k>=0)return {st,k,x:st.slots[k]}}return null};
+  if(typeof xAnswer==='function'){const x=xAnswer(K,q,rnd,L,held,pick);if(x!=null)return x}
   switch(q.kind){
   case 'infoStd':case 'lackTag':if(L.think>=2){// a token is worth most where the table cannot already tell the value (public view) and crewmates hold that value
       const Zp=solve(publicK(K),40,rnd,0,2);return pick(d=>{const f=slotOf(d.u);const v=f.x.v;const left=(K.tot[v]||0)-(K.cut[v]||0)-(held[v]||0);const pp=pAt(Zp,f.st.i,f.k,CODE(v));return left*(1-pp)+.6*(1-pp)+rnd()*.05})}

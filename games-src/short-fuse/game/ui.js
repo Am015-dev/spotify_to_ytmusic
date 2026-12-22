@@ -215,10 +215,10 @@ function buildDual(sel){if(!sel||!sel.tg.length||sel.v==null)return null;const L
   if(sel.tool)m.tool=sel.tool;if(sel.two&&sel.v2!=null){m.two=sel.two;m.v2=sel.v2}if(sel.fu!=null){m.own='flip';m.fu=sel.fu}return m}
 function heldCount(V,v){let n=0;for(const st of V.stands)if(st.mine)for(const x of st.slots)if(!x.cut&&x.v===v&&!x.flip)n++;return n}
 // ---------- the generic chooser (equipment, tools, job actions with parameters) ----------
-const STEPS={eq1:[{board:['s','k']}],eq12:[{board:['s','k']}],eq2:[{board:['s','k']},{key:'to'}],eq4:[{board:['s','k']},{key:'fv'}],eq6:[],eq7:[{key:'who'}],eq8:[{key:'v'}],eq9:[],eq11:[{key:'next'}],eq22:[{board:['s','k']}],
+const STEPS={cup:[{key:'next'}],eq1:[{board:['s','k']}],eq12:[{board:['s','k']}],eq2:[{board:['s','k']},{key:'to'}],eq4:[{board:['s','k']},{key:'fv'}],eq6:[],eq7:[{key:'who'}],eq8:[{key:'v'}],eq9:[],eq11:[{key:'next'}],eq22:[{board:['s','k']}],
   eq1111:[{board:['ts','tk']},{key:'s'}],'item:sweep':[{key:'v'}],'item:handsets':[{board:['s','k2']},{key:'to'}],trip:[{board:['s','k']}],redcall:[{board:['s','k']}],accuse:[{key:'who'},{key:'con'}]};
 function moveKey(m){return m.a==='eq'?m.id:m.a==='item'?'item:'+m.k:m.a}
-function keyName(m){const k=moveKey(m);if(k.startsWith('item:'))return ITEMS[m.k].n;if(m.a==='eq')return EQUIP[m.id].n;return ({trip:'Point at a snare wire',redcall:'Call RED on a wire',accuse:'Accuse the mole',swapCon:'Swap your restriction',pass:'Pass',claim:'Claim the next turn',snip:'"Snip!" I will cut it',nosnip:'Nobody calls',snipReveal:'Reveal my reds',tada:'Shout "ta-da!"',signal:'Signal: I need oxygen',reveal:'Reveal my reds'})[k]||k}
+function keyName(m){const k=moveKey(m);if(k.startsWith('item:'))return ITEMS[m.k].n;if(m.a==='eq')return EQUIP[m.id].n;return ({cup:'Take a break cup',trip:'Point at a snare wire',redcall:'Call RED on a wire',accuse:'Accuse the mole',swapCon:'Swap your restriction',pass:'Pass',claim:'Claim the next turn',snip:'"Snip!" I will cut it',nosnip:'Nobody calls',snipReveal:'Reveal my reds',tada:'Shout "ta-da!"',signal:'Signal: I need oxygen',reveal:'Reveal my reds'})[k]||k}
 function stepsOf(key){return STEPS[key]||[]}
 function selRemaining(sel){return sel.opts.filter(m=>Object.keys(sel.fixed).every(k=>JSON.stringify(m[k])===JSON.stringify(sel.fixed[k])))}
 function nextStep(sel){for(const st of stepsOf(sel.key)){const rem=selRemaining(sel);if(!rem.length)return null;
@@ -284,6 +284,7 @@ function jobState(V){const ms=V.ms,o=[];const N=s=>nm(s);
   if(ms.meteor)o.push(`Meteor values: ${ms.meteor.vals.map(v=>v+(G.fin[v]?' ✓':'')).join(', ')}.`);
   if(ms.hotPotato)o.push('Cards: '+ms.hotPotato.cards.map((c,i)=>`${N(i)} ${c.map(x=>x.v).join('/')}`).join('; ')+'.');
   if(ms.bunker){const b=ms.bunker;o.push(`Bunker ${b.f?'basement':'ground floor'}, crew on row ${b.r+1} column ${b.c+1}. Goal: ${b.goal}. Sides: up ${b.sides.U}, right ${b.sides.R}, down ${b.sides.D}, left ${b.sides.L}.`)}
+  o.push(...xNow(V));
   if(V.robot)o.push(`The robot holds ${V.robot.n} wire${V.robot.n===1?'':'s'}.`);
   for(const st of V.stands)if(st.side.length)o.push(`Beside ${nm(st.owner)}'s stand: `+st.side.map(t=>(t.mean==='none'?'no ':'')+VNm(t.v)).join(', ')+'.');
   return o}

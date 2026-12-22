@@ -568,51 +568,58 @@
     {
      "what": "Project cards",
      "published": 49,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 49,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: the cards, group by group; data/compare-ext.js"
     },
     {
      "what": "Companies",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: companies: start and power"
     },
     {
      "what": "Sister board with track and 4 city spaces",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: four cities off the planet; looked at (view.js sisterNow)"
     },
     {
      "what": "Track marker",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: fourth track: 15 steps"
     },
     {
      "what": "Extra goal and prize tile",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: a sixth goal and prize"
     },
     {
      "what": "Extra standard project",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: fourth track (project air)"
     },
     {
      "what": "New resource (floater) and tag",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: actions with floaters; a18 Zohra tags"
     }
    ],
    "rules": [
@@ -620,57 +627,65 @@
      "rule": "Three planet tracks",
      "change": "a fourth track 0-30 % (2 % steps), +1 rating a step, bonus card at 8 %, rating at 16 %",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: fourth track: 15 steps of 2 %"
     },
     {
      "rule": "End of game",
      "change": "the fourth track does not end the game",
      "kind": "exception",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: it does not end the game with rivals"
     },
     {
      "rule": "Standard projects",
      "change": "15 mc raises the new track",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: fourth track (project air)"
     },
     {
      "rule": "5 goals, 5 prizes, 3 of each",
      "change": "a sixth goal (7 floaters) and prize (most new tags), still 3",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: a sixth goal and prize, still three of each"
     },
     {
      "rule": "Requirement changers",
      "change": "also change the new track's requirements",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: cards that shift requirements"
     },
     {
      "rule": "Turn order: production then next generation",
      "change": "solar phase: end check, then the first player raises one track or places a sea for nobody",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: government step"
     },
     {
      "rule": "Solo goal",
      "change": "all four tracks must be full",
      "kind": "replaces",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: alone it must be full too"
     },
     {
      "rule": "Variants",
      "change": "skip the government step; deal one new company each",
      "kind": "adds",
-     "state": "missing",
-     "source": "BOOK"
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js x3: the variant without the government step; one new company for each"
     }
    ]
   },
