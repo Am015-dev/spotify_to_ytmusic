@@ -55,7 +55,7 @@ const soft=(q,open)=>{const n=q.length,at=i=>open?q[Math.max(0,Math.min(n-1,i))]
 const P=(q,c,o)=>[Object.assign({d:poly(q),c},o)],B=(q,c,o)=>[Object.assign({d:soft(q),c},o)],D=(d,c,o)=>[Object.assign({d,c},o)];
 const E=(x,y,a,b,c,o)=>[Object.assign({d:`M${r1(x-a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x+a)} ${r1(y)}A${a} ${b} 0 0 1 ${r1(x-a)} ${r1(y)}z`,c},o)];
 const L=(d,c,w,o)=>[Object.assign({d:typeof d==='string'?d:soft(d,1),c,w},o)];
-const K=(x,y,r,k,...l)=>{const a=(r||0)*Math.PI/180,c=Math.cos(a)*k,s=Math.sin(a)*k;return [{m:[c,s,-s,c,x,y],l:l.flat(9)}]},G=(x,y,r,...l)=>K(x,y,r,1,...l);   /* K scales, G does not */
+const Zm=(x,y,r,k,...l)=>{const a=(r||0)*Math.PI/180,c=Math.cos(a)*k,s=Math.sin(a)*k;return [{m:[c,s,-s,c,x,y],l:l.flat(9)}]},G=(x,y,r,...l)=>Zm(x,y,r,1,...l);   /* Zm scales, G does not */
 const M=(x,l)=>[{m:[-1,0,0,1,2*x,0],l:l.flat(9),mir:1}],glow=(x,y,r,c,a)=>[{glow:[x,y,r,c,a===undefined?.8:a]}],shade=(x,y,a,b,o)=>[{sh:[x,y,a,b,o||.4]}];
 const star=(n,x,y,R,r,t)=>[...Array(2*n)].map((_,i)=>{const a=i*Math.PI/n+(t||0),q=i%2?r:R;return[x+Math.sin(a)*q,y-Math.cos(a)*q]});
 /* ---- gluing: list -> small steps on a canvas ---- */
@@ -78,11 +78,16 @@ async function run(ops,c){const g=c.getContext('2d');let t=performance.now(),ms=
 function def(k,f,s,mirror){art[k]={f,s,mirror}}
 function url(k){if(pics[k])return pics[k];if(!wait[k]){wait[k]=1;queue.push(k);pump()}return ''}
 function soon(l){l.forEach(url);const a=l.filter((k,i)=>queue.includes(k)&&l.indexOf(k)===i);queue.splice(0,queue.length,...a,...queue.filter(k=>!a.includes(k)))}   /* these first, in this order */
+/* a page turns a canvas into a file only when it has nothing else to do, so a helper does it; where there is no helper, the page */
+let help=null;const jobs={};let job=0;
+try{if(root.OffscreenCanvas&&root.createImageBitmap){help=new Worker(URL.createObjectURL(new Blob(['onmessage=async e=>{const d=e.data;try{const c=new OffscreenCanvas(d.b.width,d.b.height);c.getContext("2d").drawImage(d.b,0,0);postMessage({n:d.n,f:await c.convertToBlob({type:d.t,quality:.93})})}catch(x){postMessage({n:d.n})}}'])));help.onmessage=e=>jobs[e.data.n](e.data.f);help.onerror=()=>{help=null;Object.values(jobs).forEach(f=>f())}}}catch(e){help=null}
+const byPage=(c,t)=>new Promise(r=>c.toBlob(r,t,.93)),encode=(c,t)=>!help?byPage(c,t):createImageBitmap(c).then(b=>new Promise(r=>{const n=++job;jobs[n]=f=>{delete jobs[n];r(f||byPage(c,t))};help.postMessage({n,t,b},[b])}),()=>byPage(c,t));
 let fly=0;const show=k=>document.querySelectorAll('[data-pc="'+k+'"]').forEach(e=>e.tagName==='IMG'?e.src=pics[k]:e.setAttribute('href',pics[k]));
-async function pump(){if(busy)return;busy=1;await breath();while(queue.length){while(fly>3)await breath();const k=queue.shift(),q=art[k];if(!q){console.log('PC no art '+k);continue}try{const a=q.f(),v=plan(a,q.s,q.mirror);{const ms=await run(v.ops,v.c);stat.ms+=ms;(stat.by=stat.by||{})[k]=ms|0}stat.n++;fly++;v.c.toBlob(b=>{fly--;const u=URL.createObjectURL(b),i=new Image(),go=()=>{pics[k]=u;show(k)};i.src=u;(i.decode?i.decode():Promise.resolve()).then(go,go)},a.flat?'image/jpeg':'image/png',.93)}catch(e){console.log('PC '+k+' '+e.stack)}}busy=0}
-const img=(k,x,y,w,h,a)=>`<image data-pc="${k}" ${url(k)?`href="${url(k)}"`:''} x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"${a||''}/>`;
+async function pump(){if(busy)return;busy=1;await breath();while(queue.length){while(fly>3)await breath();const k=queue.shift(),q=art[k];if(!q){console.log('PC no art '+k);continue}try{const a=q.f(),v=plan(a,q.s,q.mirror);{const ms=await run(v.ops,v.c);stat.ms+=ms;(stat.by=stat.by||{})[k]=ms|0}stat.n++;fly++;encode(v.c,a.flat?'image/jpeg':'image/png').then(b=>{fly--;const u=URL.createObjectURL(b),i=new Image(),go=()=>{pics[k]=u;show(k)};i.src=u;(i.decode?i.decode():Promise.resolve()).then(go,go)})}catch(e){console.log('PC '+k+' '+e.stack)}}busy=0}
+const need=k=>{const u=url(k),i=u?0:queue.indexOf(k);if(i>0)queue.unshift(...queue.splice(i,1));return u};   /* asked for by the screen: before everything that is only cut ahead */
+const img=(k,x,y,w,h,a)=>`<image data-pc="${k}" ${need(k)?`href="${pics[k]}"`:''} x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"${a||''}/>`;
 /* the drawer of card */
 const C={ivory:'#f8eedb',cream:'#ecdcb8',sand:'#dcc08e',kraft:'#b98a58',wood:'#86603f',bark:'#57392f',red:'#c8432f',wine:'#8a2430',rose:'#e58f78',orange:'#e08236',gold:'#e8b33c',butter:'#f8dc8a',green:'#7ba257',pine:'#3f6e50',moss:'#adc06e',teal:'#2f8a8a',mint:'#8ccabb',lapis:'#2c59ab',navy:'#1e3569',sky:'#7fa9d8',purple:'#733588',plum:'#46294f',night:'#261a33',lilac:'#a78bc4',skin:'#efbd98',tan:'#cf9068',brown:'#8a5b44',grey:'#9a94a0',iron:'#625e70',steel:'#bfcad8',pale:'#dcdfd6',ink:'#2a1a38'};
-Object.assign(root.PC,{known:art,C,P,B,D,E,L,G,K,M,glow,shade,star,poly,soft,plan,run,cutNow,piece,trace,hand,rnd,seed:n=>{sd=n},grain,mix,hex,def,url,soon,img,stat,breath,idle:()=>!busy&&!queue.length&&!fly,ready:k=>!!pics[k]});
+Object.assign(root.PC,{known:art,C,P,B,D,E,L,G,Zm,M,glow,shade,star,poly,soft,plan,run,cutNow,piece,trace,hand,rnd,seed:n=>{sd=n},grain,mix,hex,def,url,soon,img,stat,breath,idle:()=>!busy&&!queue.length&&!fly,ready:k=>!!pics[k]});
 document.documentElement.classList.add('paper');grain().toBlob(b=>document.documentElement.style.setProperty('--grain','url('+URL.createObjectURL(b)+')'));
 })(typeof window!=='undefined'?window:globalThis);

@@ -3,7 +3,7 @@
    Then the wiring: the same functions as table.js, with cut card in them. */
 (function(root){'use strict';
 const X=root.PC;if(!X||!X.on)return;
-const {C,P,B,D,E,L,G,K,glow,shade,star,poly}=X,A=LANDART,S=X.SC,flat={h:0};
+const {C,P,B,D,E,L,G,Zm,glow,shade,star,poly}=X,A=LANDART,S=X.SC,flat={h:0};
 X.GROUND={gr:'#b9cc93',df:'#bdbcae',au:'#ead9a0',hl:'#d5d88e',va:'#dfc68a',pt:'#69506f',cv:'#a99274',sh:'#eec994',n:['#cfd3a6','#d6d7ae','#c9cf9f','#d9d5ab']};
 const GROW={gr:['pines','oaks'],df:['stones','pines2'],au:['cyps','wheat'],hl:['wheat','oaks2'],va:['tents','oaks2'],pt:['deads','deads'],cv:['stones','deads'],sh:['palms','dunes'],n:[['oaks','oaks2'],['pines','stones'],['pines2','pines'],['oaks2','wheat']]};
 const inside=A.inside,near=A.near,ring=q=>q.concat([q[0]]);
@@ -49,27 +49,25 @@ const boards={},sharp=()=>Math.min((PH.wide()?Math.max(innerWidth/MAPW,1):PH.rea
 /* a wide board only stretches along its length, so one cut for nearly the same length is laid down a little stretched and every place still lies right */
 const boardNow=X.boardNow=()=>{const o=Object.values(boards).find(b=>b.h===MAPH&&Math.abs(b.w-MAPW)<MAPW*.06);if(o){o.c.style.width=MAPW+'px';return o}
   const s=sharp(),q=X.plan(X.board(s),s),b=boards[MAPW+'x'+MAPH]={c:q.c,w:MAPW,h:MAPH,ok:0,at:null};q.c.id='land';q.c.style.width=MAPW+'px';q.c.style.height=MAPH+'px';X.run(q.ops,q.c).then(ms=>{b.ok=1;b.ms=ms;if(b.at)b.at()});return b};
-A.svg=()=>'<div id="land"></div>';
-A.flat=m=>{if(MV.laid==null&&PH.wide())return;const b=boardNow(),go=()=>{const e=m.querySelector('#land');if(e&&e!==b.c)e.replaceWith(b.c)};if(b.ok)go();b.at=go};
-/* ---- pieces: the drawings of table.js give way to cut card; where a piece stands stays table.js' business ---- */
+X.land=m=>{if(MV.laid==null&&PH.wide())return;const b=boardNow(),go=()=>{const e=m.querySelector('#land');if(e&&e!==b.c)e.replaceWith(b.c)};if(b.ok)go();b.at=go};
+/* ---- pieces: table.js, land.js and battle.js ask here when the look is on; where a piece stands stays their business ---- */
 const dp=Math.min(3,devicePixelRatio||1),SZ=innerWidth>899?1.5*dp:3.1*(dp/3);
 const small=(k,w,h,l,s)=>X.def(k,()=>({w,h,l}),s||SZ);
-Object.keys(X.FOLK).forEach(k=>{const f=X.FOLK[k];X.def('m-'+k,()=>X.fig(k),SZ*f.s*1.25);Object.defineProperty(FIGS,k,{get:()=>X.figImg(k,'m-'+k),configurable:true})});TB.slots={};Object.keys(X.FOLK).forEach(k=>SLOTBOX[k]=[0,0,0,0]);   /* no drawn blob under the feet */
+Object.keys(X.FOLK).forEach(k=>{const f=X.FOLK[k];X.def('m-'+k,()=>X.fig(k),SZ*f.s*1.25);});X.figure=k=>X.figImg(k,'m-'+k);
 const side={D:C.lapis,G:'#a62a26',R:C.gold,N:'#8f8878'};
 [['D',side.D],['G',side.G],['R',side.R]].forEach(q=>{const w=q[0]==='R'?47:25;
-  small('base-'+q[0],2*w+14,30,[shade(w+9,15,w+4,9,.42),P([[6,7],[2*w+2,7],[2*w+7,20],[1,20]],q[1],{f:[2*w+4,12,4,12],h:2})]);
-  const d=(TB.plq(q[0],'').match(/<path d="([^"]+)"/)||[])[1]||'';small('plq-'+q[0],72,42,[G(36,21,0,K(0,0,0,1.13,D(d,C.ivory,{h:1.8})),D(d,q[1],{h:.8}))])});
-TB.base=c=>{const k=c===SIDECOL.D?'D':c===SIDECOL.G?'G':'R',w=k==='R'?47:25;return X.img('base-'+k,-w-4,-9,2*w+14,30)};
-TB.plq=(k,inner)=>'<g class="plq p'+k+'" transform="translate(0,16)">'+X.img('plq-'+k,-36,-21,72,42)+inner+'</g>';
+  small('base-'+q[0],2*w+14,30,[shade(w+9,15,w+4,9,.42),P([[6,7],[2*w+2,7],[2*w+7,20],[1,20]],q[1],{f:[2*w+4,12,4,12],h:2})]);});
+X.stand=c=>{const k=c===SIDECOL.D?'D':c===SIDECOL.G?'G':'R',w=k==='R'?47:25;return X.img('base-'+k,-w-4,-9,2*w+14,30)};
+X.plaque=(k,d,inner)=>{if(!X.known['plq-'+k])small('plq-'+k,72,42,[G(36,21,0,Zm(0,0,0,1.13,D(d,C.ivory,{h:1.8})),D(d,side[k],{h:.8}))]);return'<g class="plq p'+k+'" transform="translate(0,16)">'+X.img('plq-'+k,-36,-21,72,42)+inner+'</g>'};
 ['D','G','N'].forEach(k=>small('flag-'+k,30,40,[P([[4,4],[6.4,4],[6.8,38],[3.8,38]],C.wood,{h:1}),P([[6,5],[27,7],[21,13],[27,20],[6,19]],side[k],{f:[16,5,16,20],h:1.4}),E(5,4,2.4,2.4,C.gold,{h:.8})]));
 const TS={strong:.38,city:.345,fort:.31,town:.29};
 REGIONS.forEach(q=>{if(q.set)X.def('t-'+q.set+(q.nat||'au'),()=>X.town(q.set,q.nat||'au'),SZ*TS[q.set]*(q.id==='citadel'?1.15:1))});
-plateSvg=function(set,x,y,col,r){const s=TS[set]*(r&&r.id==='citadel'?1.15:1),w=240*s,h=256*s,k=col===SIDECOL.D?'D':col===SIDECOL.G?'G':'N';
+X.city=(set,x,y,col,r)=>{const s=TS[set]*(r&&r.id==='citadel'?1.15:1),w=240*s,h=256*s,k=col===SIDECOL.D?'D':col===SIDECOL.G?'G':'N';
   return '<g class="bld b-'+set+'" transform="translate('+x+','+(y+10)+')">'+X.img('t-'+set+(r&&r.nat||'au'),-w/2,-h+6,w,h)+'<g class="flag">'+X.img('flag-'+k,-w*.5-5,-38,30,40)+'</g><g class="fire">'+X.img('fire',-16,-34,32,34)+'</g></g>'};
 small('fire',32,34,[glow(16,20,16,'#ff8a2c',.8),B([[4,32,1],[6,18],[4,8,1],[12,14],[16,2,1],[20,14],[28,8,1],[26,20],[28,32,1]],C.orange,{h:1.6}),B([[9,32,1],[12,20],[16,12,1],[21,22],[23,32,1]],C.gold,{h:1})]);
 /* everything the first turn needs is cut while the title stands there */
 X.pre=()=>{if(PH.wide()){const w0=MV.laid||0;layBoard(Math.round(Math.max(1300,Math.min(2500,BOARD_H*innerWidth/(innerHeight-258)))));try{boardNow()}finally{layBoard(w0);if(MV.laid===0&&w0===0)MV.laid=null}}else boardNow();   /* 258: the two table edges of desk.js */
-  X.soon(Object.keys(X.FOLK).map(k=>'m-'+k).concat(['base-D','base-G','base-R','plq-D','plq-G','plq-R','flag-D','flag-G','flag-N']));REGIONS.forEach(q=>q.set&&X.url('t-'+q.set+(q.nat||'au')))};
+  X.soon(Object.keys(X.FOLK).map(k=>'m-'+k).concat(['base-D','base-G','base-R','flag-D','flag-G','flag-N']));REGIONS.forEach(q=>q.set&&X.url('t-'+q.set+(q.nat||'au')))};
 addEventListener('load',()=>setTimeout(()=>X.pre(),60));
 X.boards=boards;
 })(typeof window!=='undefined'?window:globalThis);
