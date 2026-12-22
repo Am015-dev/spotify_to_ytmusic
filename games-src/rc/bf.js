@@ -37,6 +37,8 @@ function init(){if(BF.ready)return;BF.ready=true;const app=q('.gx-app'),board=q(
   const gh=document.createElement('div');gh.id='bfgh';gh.hidden=true;gh.setAttribute('aria-hidden','true');gh.innerHTML='<div class="f">'+FINGER+'</div>';document.body.appendChild(gh);
   board.addEventListener('pointerdown',e=>BF.autoTap(e),true);
   document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bf]');if(b&&b.dataset.bf==='info'){BF.info();e.stopPropagation()}},true);
+  // the tap that places a pawn also ends as a click on the piece that just landed there: that click must not take it back
+  document.addEventListener('click',e=>{if(Date.now()-BF.chipT<400&&e.target.closest&&e.target.closest('#bfchips .bfa')){e.stopPropagation();e.preventDefault()}},true);
   // the labels loop moves the chips and the finger with the camera
   if(typeof placeLabels==='function'){const pl0=placeLabels;placeLabels=function(){pl0.apply(this,arguments);if(BF.on)BF.place()}}
   // short messages go to the status line, never into the hidden dock
@@ -113,7 +115,7 @@ function badActs(){const o=new Set();try{const pb=planProblems();for(const a of 
 function pawnDisc(pid){const p=pawnInfo(pid)||{id:pid};const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;
   return `<i class="pd ${p.f?'fri':k?'':'dog'}" data-pid="${pid}" style="--pc:${pcol(pid)}">${k?`<img src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:pawnIcon(p)}${/_1$/.test(pid)?'<sub>2</sub>':''}</i>`}
 BF.disc=pawnDisc;
-function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm0=pawnLabel(p),nm=nm0+(p.id.endsWith('_1')&&!/\d$/.test(nm0)?' 2':'');
+function tokHtml(p,cur,bad){const a=G.plan.acts.find(x=>x.pw.includes(p.id));const nm=pawnLabel(p);
   return `<span class="bfpc">`+`<button class="bfpw ${p.f?'fri':p.c==null?'dog':''} ${cur&&cur.id===p.id?'on':''} ${a?'set':''} ${a&&bad&&bad.has(a.id)?'bad':''}" style="--pc:${pcol(p.id)}" data-pawn="${p.id}" title="${E(pawnNice(p))}" aria-label="${E(pawnNice(p))}${a?': '+E(actLabel(a))+' (tap to change)':', no job yet'}"">${(()=>{const k=p.c!=null&&P(p.c)?P(p.c).k:p.f?'friday':null;return k?`<img class="bfpic" src="media/camp-${k}.webp" alt="" onerror="this.remove()">`:''})()}<b class="ico">${pawnIcon(p)}</b>${p.id.endsWith('_1')?'<sub>2</sub>':''}</button><em class="bfpn">${E(nm)}${a?`<br><i>${E((TNAME[a.type]||a.type).replace('Arrange the camp','Camp').replace('Face a threat','Threat'))}</i>`:''}</em></span>`}
 function unplacedN(){const pl=placedIds();return allPawns().filter(p=>p.c!=null&&!pl.has(p.id)).length}
 window.unplacedN=unplacedN;
@@ -170,7 +172,7 @@ function chipsFor(st){const out=[];
     for(const a of s.plan.acts){if(!a.pw.length)continue;const here=b.kind==='act'&&b.data.id===a.id;out.push({pos:(()=>{let p=null;try{p=pawnSpot(a)}catch(e){}return p!=null&&MAP[p]?p:s.camp.pos})(),a,risk:'sure',badge:a.done&&!here?DSURE:'',rm:null,cur:here,done:!!a.done&&!here})}return out}
   return out}
 function renderChips(st){const host=q('#bfchips');if(!host)return;const cs=chipsFor(st);
-  const sig=JSON.stringify(cs.map(c=>[c.pos,c.a.id,c.a.type,c.a.pw,c.risk,c.cur,c.done]))+st;if(host.dataset.s===sig)return;host.dataset.s=sig;
+  const sig=JSON.stringify(cs.map(c=>[c.pos,c.a.id,c.a.type,c.a.pw,c.risk,c.cur,c.done]))+st;if(host.dataset.s===sig)return;host.dataset.s=sig;BF.chipT=Date.now();
   const from={};for(const e of document.querySelectorAll('#bf .bfpw[data-pawn],#bfchips .pd[data-pid]')){const r=e.getBoundingClientRect();if(r.width)from[e.dataset.pid||e.dataset.pawn]=r}
   const g={};cs.forEach((c,j)=>{(g[c.pos]=g[c.pos]||[]).push([c,j])});
   host.innerHTML=Object.keys(g).map(pos=>`<div class="bfg" data-t="${pos}">${g[pos].map(([c,j])=>{const discs=c.a.pw.map(pawnDisc).join('');const inner=c.home?discs:`${['explore','gather'].includes(c.a.type)?'':`<s>${AI(c.a.type)}</s>`}<span class="dots">${discs}</span>${c.badge?`<em>${c.badge}</em>`:''}`;
