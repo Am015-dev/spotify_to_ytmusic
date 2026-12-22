@@ -1,7 +1,7 @@
 # Emberclimb: art bible of the tavern look
 
 Owner, 22 Dec 2026: "something more to fit on table of a taverna, the tokens should be like items of a taverna table warriors would play with, stones, leafs etc."
-**The heroes sit in a tavern in the evening and play their own adventure on the table.** Behind the switch `?look=tavern` until the owner says yes; pictures: `proof/tavern/`.
+**The heroes sit in a tavern in the evening and play their own adventure on the table.** Behind the switch `?look=tavern` until the owner says yes; pictures: `proof/tavern/` (sheet = before and after, screens, figures, things).
 See it: `?look=tavern&scn=ec-tav-fight`, `?look=tavern&scn=ec-tav-map`, or `?look=tavern` and play.
 
 ## One thing for each meaning (published token, its number, our thing)

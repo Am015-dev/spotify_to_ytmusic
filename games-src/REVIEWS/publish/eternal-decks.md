@@ -8,3 +8,10 @@ Fair: random play 0 of 100 at 2, 3 and 4 players; always the hint 53 % / 38 % / 
 Left: journey nights 2 to 9, Standard, Expert and Gentle not played by hand; the journey map is still the old chapter map; tapping a stop's name does nothing, only its disc.
 Tests changed with the new rule: the scenarios that asserted hidden parts (ed-first-1 to 3) now assert the whole table in every stage; ed-first-4 checks "I know this".
 Scenario run (build-all --quick) after the change: 25 of 29; red are the three pictures the owner has not approved yet and "menu" (covered labels behind the menu window). The same four were red before.
+
+## Cards, 22 Dec (published sleeper decks)
+READY
+Changed: all 12 decks now hold the published cards (81 numbers, 4 Prisms, 11 power cards), read from the rulebook pictures on the publisher's product page (gamemarket.jp/game/184921, Dec 2024). Later printings changed some colours; not compared.
+Tests: rules 109 checks with a new count test; 200 old saves finish on the new code; build passes, not deployed. Bot team at Beginner 2p/3p/4p 75/44/25 % (before 56/56/19, 16 games each), random 0 %.
+Played: one Play game (2 players, Beginner) by taps on 402x724, won on turn 57, 7 Sleepers woken, the team bot choosing the moves; frames looked at: mid-game and end. A second, after merging the new first game, was lost on turn 34 (no errors).
+Missing: stages C to F; Standard, Expert, 3 and 4 players not played by hand. Standard 3p and 4p bot team wins 0 % (before 6 % and 0 %).

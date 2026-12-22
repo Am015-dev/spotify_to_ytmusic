@@ -59,6 +59,9 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 20:42 | emberclimb | "Tavern look, yes" | tavern table is the look of the game; ?look=old only until the old styles are deleted |
+| 22 Dec 20:35 | perch-and-plume (comic look) | "looks better but the gameplay and tutorials are bad, are very difficult to follow. It is not going like a real board game, it is very badly placed" | a new look is not a new table: order, turn flow and lesson are their own task, done and played BEFORE the look |
+| 22 Dec 20:30 | all games with the old story | "wherever story mode is the ugly zig zag update to journey with difficulty gradual levels like crash kings (nebula eg), also include a story telling like stitchwise stories" | BRIEF-JOURNEY.md, one worker per game: 21 games (nebula-aces first, with the shared stage gx-story.js); then scenes for the journeys that have none |
 | 22 Dec 19:50 | stitchwise story (old chapter map) | "This is very bad. It looks very ugly and irrelevant to a journey mentioned. No story telling at all" | the old dotted map is never shown again; a journey brief always asks for a STORY with acted scenes, not only stops and a market |
 | 22 Dec 19:43 | stitchwise | "Keep both looks" (fabric and the old one) | choice on the title and in Settings; fabric.js stays a layer |
 | 22 Dec 19:24 | gloamwar (Basileia) | "Basileia paper look, yes" (saw map and battle screens) | paper and comic look is the default; the real map and cards come into it |
@@ -256,6 +259,8 @@ Hide the text: it must still look like people at a table.
     teleports, nothing just appears in a list.
 4.4 One event at a time: point at it, move it, let it rest, say it in one line. That goes for EVERY gain or loss of the rival, also the small
     ones (a favour, a coin, a curse on me), with the reason.
+4.4b My own board never leaves its place and is never replaced by the rival's (perch-and-plume, 22 Dec: during his turn his mat lay where mine was). The hand keeps
+    the order I gave it. If the real game moves a marker over the board to show what I use, ours does too; four menu buttons are not a turn.
 4.5 The rival's turn is played on the table, one move after the other: point at it, move it, say it in one line, let it rest 1.5 s. A tap
     hurries it. What he changed stays ringed until I make my move, and a small "Show again" replays his turn.
     At most ONE stop per rival turn, never for housekeeping (refilling, shuffling) and never a "Continue" among MY action buttons.

@@ -346,7 +346,8 @@ aiStep = function () {
 apply = function (m, byAI, auto) {
   if (!DIR.on() || byAI || DIR.inAct || !G || !m) return _dApply.apply(this, arguments);
   if (DIR.busy()) { var a = arguments, me = this; clearTimeout(DIR.rt); DIR.rt = setTimeout(function () { if (G) apply.apply(me, a); }, DIR.ms(120)); return; }   // a forced step during a shot waits for the shot; only the newest one waits
-  if (auto && !validMoves(G).some(function (x) { return sEq(x, m); })) return;   // the table moved on while it waited: a stale step would roll a round twice
+  if (auto && !validMoves(G).some(function (x) { return sEq(x, m); }) && !(m.u && G.pend && (m.t === 'atk' ? G.pend.h === 'attack' && okAttack(G, G.pend.side, G.pend.d, m) : m.t === 'mv' && G.pend.h === 'amove' && okMarch(G, G.pend.side, m, G.pend.d)))) return;   // any part of an army is a legal answer, the list holds only the usual ones
+    // the table moved on while it waited: a stale step would roll a round twice
   DIR.closeDecide(); if (!G.pend) DIR.mine = null;
   if (DIR.stage(m, false, auto)) { DIR.mine = null; return; }
   return _dApply.apply(this, arguments);
