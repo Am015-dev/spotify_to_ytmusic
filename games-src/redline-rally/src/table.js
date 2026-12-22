@@ -189,7 +189,7 @@ function nextCorner(pos) { var tk = T(G), N = tk.N; for (var d = 1; d <= N; d++)
 function drawTags() {
   var c = MAP.cam, box = $('#tags'); if (!c || !G) return; var list = overview() ? nextOnly() : MAP.tags.slice(), h = '';
   list.forEach(function (t, k) { h += '<span class="tag ' + (t.cls || '') + '" data-k="' + k + '">' + esc(t.txt) + '</span>'; }); if (box._h !== h) { box.innerHTML = h; box._h = h; }
-  var put = [], low = MAP.pb, top = MAP.pt - 8, ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
+  var mb = $('#mapB'), put = mb.offsetWidth ? [{ x: mb.offsetLeft, y: mb.offsetTop, w: mb.offsetWidth, h: mb.offsetHeight }] : [], low = MAP.pb, top = MAP.pt - 8, ks = signK(c.s) * c.s, side = isWide() ? MAP.px : 5;
   list.forEach(function (t, k) {
     var e = box.children[k], w = e.offsetWidth, hh = e.offsetHeight, r = 38 * ks + 7, sx = 0, sy = t.dy || 0, up = t.side ? -62 * ks : 0; if (t.side) { if (Math.abs(t.side[0]) > Math.abs(t.side[1])) sx = (r + w / 2) * Math.sign(t.side[0]); else sy = (r + hh / 2) * Math.sign(t.side[1]); }
     var x = (t.x - c.x) * c.s + MAP.W / 2 + sx - w / 2, y = (t.y - c.y) * c.s + MAP.H / 2 + up + sy - hh / 2;

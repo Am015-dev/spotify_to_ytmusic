@@ -22,7 +22,7 @@ Know this
 - AUDIT-R2, COPY-FIX, DESIGN-FIX, HANDOFF-R2, LESSONS-SPEC, PLAYABLE, REVIEW-R2, TUTORIAL-COVERAGE, STORY and ASSETS (picture slots) describe older screens.
 - Title font: Limelight, SIL OFL 1.1, fonts/OFL-limelight.txt.
 
-Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-levels.js 60`.
+Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-race.js check` (win rates and gears on the real circuit).
 
 Open: the Journey still opens the shared chapter map, not a place of its own (3.9). Frame rate was measured without a graphics chip only; look at it on his phone.
 

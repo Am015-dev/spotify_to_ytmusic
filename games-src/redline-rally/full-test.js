@@ -46,7 +46,27 @@ t = turn({ cards: f(47), deck: Array(9).fill('1') }); X.fullDo(t.G, 'boost'); T(
 t = turn({ cards: f(34), deck: Array(9).fill('1'), hand: ['X'] }); X.fullDo(t.G, 'end'); T('come-back card asks', t.G.pend.t, 'back'); X.fullBack(t.G, t.G.pend.cards); T('and is in the next hand', t.c.hand.includes('u:g34'), true);
 t = turn({ cards: f(37, 36), pos: 28, deck: Array(9).fill('1'), eng: 6 }); X.fullDo(t.G, 'scrap'); X.fullDo(t.G, 'boost'); X.fullDo(t.G, 'end'); T('tyres: no line crossed yet', t.c.pos, 32);
 t = turn({ cards: f(46), pos: 31 }); X.fullDo(t.G, 'heat'); X.fullDo(t.G, 'end'); T('wings: limit 3 becomes 6', t.c.eng, 4);
-t = turn({ cards: ['1', '1'], adr: true, hand: ['H', 'H'] }); T('last car: +1 speed and +1 cooling, free order', [t.ids().includes('adr'), t.G.pend.opts.find(y => y.id === 'cool').n], [true, 2]); X.fullDo(t.G, 'adr'); X.fullDo(t.G, 'cool'); T('both used', [t.c.pos, t.c.eng], [3, 8]);
+t = turn({ cards: ['1', '1'], adr: true, hand: ['H', 'H'] }); T('last car: +1 speed and +1 cooling (own option), free order', [t.ids().includes('adr'), t.G.pend.opts.find(y => y.id === 'cool').n, t.ids().includes('adrcool')], [true, 1, true]); X.fullDo(t.G, 'adr'); X.fullDo(t.G, 'cool'); X.fullDo(t.G, 'adrcool'); T('both used', [t.c.pos, t.c.eng], [3, 8]);
+/* last car's own extra cool-down: a separate option (adrcool), not part of the gear's cool */
+t = turn({ cards: ['1'], adr: true, hand: ['H', 'H', 'H', 'H'], eng: 0 }); T('last car in gear 1 with 4 heat: cool 3 and adrcool 1 as separate options', [t.G.pend.opts.find(y => y.id === 'cool').n, t.G.pend.opts.find(y => y.id === 'adrcool').n], [3, 1]);
+t = turn({ cards: ['1'], adr: true, hand: ['H', 'H', 'H', 'H'], eng: 0 }); X.fullDo(t.G, 'cool'); T('cool alone: 3 back, adrcool still offered', [t.c.eng, t.ids().includes('adrcool')], [3, true]); T('then adrcool: engine +4', typeof X.fullDo(t.G, 'adrcool') === 'object' && t.c.eng, 4);
+t = turn({ cards: ['1'], adr: true, hand: ['H', 'H', 'H', 'H'], eng: 0 }); T('adrcool alone: engine +1, one heat left in hand', [typeof X.fullDo(t.G, 'adrcool'), t.c.eng, cnt(t.c.hand, 'H')], ['object', 1, 3]);
+t = turn({ cards: ['1'], adr: true, hand: ['H', 'H', 'H', 'H'], eng: 0 }); T('adrcool then cool: engine +4', [typeof X.fullDo(t.G, 'adrcool'), typeof X.fullDo(t.G, 'cool'), t.c.eng], ['object', 'object', 4]);
+t = turn({ cards: ['1'], adr: true, hand: ['H', 'H', 'H', 'H'], eng: 0 }); T('cool then adrcool: engine +4', [typeof X.fullDo(t.G, 'cool'), typeof X.fullDo(t.G, 'adrcool'), t.c.eng], ['object', 'object', 4]);
+t = turn({ cards: ['1', '1', '1'], adr: true, hand: ['H', 'H'], eng: 0 }); T('last car in gear 3 with heat: only adrcool among cooling', t.ids().filter(id => id === 'cool' || id === 'adrcool'), ['adrcool']);
+/* the inside spot: the car on the inside line is ahead on a shared space; C takes the spot that A left */
+{ const G = X.newGame({ track: 'canyon', n: 3, humans: 0, seed: 3, sup: false }), [A, B, C] = G.cars;
+  G.cars.forEach(k => { k.hand = []; k.deck = Array(12).fill('1'); k.disc = []; k.eng = 0; k.plan = null; });
+  A.pos = 20; A.spot = 0; A.gear = 1; A.plan = { gear: 1, cards: ['4'], boost: false }; B.pos = 20; B.spot = 1; B.gear = 1;
+  C.pos = 14; C.spot = undefined; C.gear = 2; C.human = true; C.plan = { gear: 2, cards: ['3', '3'], boost: false };
+  G.phase = 'resolve'; G.order = [0, 2]; G.ri = 0; G.adr = [];
+  X.resolveNext(G); X.resolveNext(G); const pend = G.pend && G.pend.t; X.fullSlip(G, 0); const rk = X.rankList(G);
+  T('A leaves, C arrives on the space: C takes the inside spot, B stays outside, C ahead of B', [pend, C.pos, C.spot, B.spot, rk.indexOf(2) < rk.indexOf(1)], ['slip', 20, 0, 1, true]); }
+/* boost and cooling in any order: after a boost the car has moved on, and the reaction goes on only while something is left */
+t = turn({ cards: ['1'], hand: ['H', 'H'], eng: 1 }); T('boost first is allowed, then cooling', [t.ids().includes('boost'), t.ids().includes('cool')], [true, true]); X.fullDo(t.G, 'boost');
+T('after the boost: moved on, still reacting, cooling offered', [t.c.pos, t.G.pend && t.G.pend.t, t.ids().includes('cool')], [2, 'react', true]); T('then cool: the turn goes on', [typeof X.fullDo(t.G, 'cool'), t.G.ri, t.G.pend], ['object', 1, null]);
+t = turn({ cards: ['1'], hand: ['H', 'H'], eng: 1 }); T('cooling first is allowed, then boost', [typeof X.fullDo(t.G, 'cool'), t.ids().includes('boost')], ['object', true]); X.fullDo(t.G, 'boost');
+T('after the boost: moved on, turn went on', [t.c.pos, t.G.ri, t.G.pend], [2, 1, null]);
 /* ---- slipstream ---- */
 t = turn({ cards: f(14), other: 1, deck: Array(9).fill('1') }); X.fullDo(t.G, 'end'); T('slipstream 2 or 4 with +2', t.G.pend.opts.map(y => y.n), [2, 4]); X.fullSlip(t.G, 4); T('moves 4', t.c.pos, 5);
 /* ---- weather and road ---- */
