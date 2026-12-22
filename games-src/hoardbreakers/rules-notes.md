@@ -109,8 +109,10 @@ kinds comes from a public card index (second hand).
 | Doors | 8 | 8 |
 | Adventures | 13 | 13 |
 
-Published only in number or name, so ours in the same kind and strength: 25 power cards (the second five of each hero, 4 at will / 3 once / 3 helping per hero is our split),
-7 encounters, 8 treasures, all numbers of the six villains besides the chief, the text of the 14 chamber cards, the mix of the 8 doors (3 open, 2 trapped, 3 locked), all tile drawings and
+`count.js` also compares by FUNCTION, card number by card number: 50 of 50 powers, 53 of 53 encounters, 4 of 4 adventure encounters, 33 of 33 treasures. The 36 cards of our own that used to sit in
+the decks are the extra pack "The Attic Box" (`D.EXTRA`: 6 encounters, 5 treasures, 25 hero cards), shut until it is opened in the camp. Every new or changed card: `node decks-test.js`, seen with `node see-cards.js`.
+
+Published only in number or name, so ours in the same kind and strength: all numbers of the six villains besides the chief, the text of the 14 chamber cards, the mix of the 8 doors (3 open, 2 trapped, 3 locked), all tile drawings and
 the share of black arrows (10 of 22). Two long halls among the 22: second hand (a rules site quoting players).
 
 ## The thirteen adventures of the road (published goal, set-up, special rule; story and names ours)
@@ -160,8 +162,10 @@ Five choices, ten answers, six of them the boon cards; each changes a later adve
 8. Long Night: the encounter comes every second turn without a tile, not every turn.
 9. Both tiles of a long hall get a monster.
 
+10. Decided where the card text leaves room: the carpet lies on a whole tile and takes its marker place; all monsters that flee go to one tile the player chooses; the game chooses the next lava tile; the discus can be thrown once a turn.
+11. Still chosen by the game, where the card lets the player choose: which card (ghost), which monster (hurry, mend, scream), which treasure (thief).
+
 ## Open points
 - Which printed tiles have which arrow and walls. What the thirteen adventures ask, beyond a few names.
 - "Closest hero" with a tie: the rules let the active player choose; ours takes fewer spaces, then fewer hit points.
-- Second-hand source: the card texts come from a public fan index, not from the printed cards.
-- "Reroll any die" (Rabbit's Foot) works on my missed attacks only, so far.
+- Second-hand source: the card texts and prices come from a public fan index, not from the printed cards.

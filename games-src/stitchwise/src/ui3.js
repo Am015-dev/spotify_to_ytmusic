@@ -12,11 +12,11 @@ function showStart(view) {
   var m = h('div.menu');
   if (hasSave()) m.appendChild(h('button.btn.go', { type: 'button', 'data-a': 'resume' }, 'Continue your game', h('small', 'Pick up where you stopped')));
   m.appendChild(h('button.btn' + (hasSave() ? '' : '.go'), { type: 'button', 'data-a': 'learn', 'data-tut': '1' }, 'Learn to play', h('small', 'Every rule in 5 minutes, then a real game'))); /* R16: Learn is the first, highlighted title button; Story second */
-  if (window.CAMPAIGN && typeof GXC !== 'undefined') m.appendChild(h('button.btn', { type: 'button', 'data-a': 'story' }, 'Story: The Quilter’s Year', h('small', camp || 'Three county fairs, ten stages, three champions')));
+  if (window.CAMPAIGN && typeof GXC !== 'undefined') m.appendChild(h('button.btn', { type: 'button', 'data-a': 'story' }, 'Story: The Quilter’s Year', h('small', 'Old version. A new journey is being sewn')));
   m.appendChild(h('button.btn', { type: 'button', 'data-a': 'start' }, 'Play', h('small', 'The full game, against the computer or a friend here')));
   m.appendChild(h('button.btn.alt', { type: 'button', 'data-a': 'rules' }, 'How to play'));
   var lr = lookRow(); lr.classList.add('lookrow'); card.appendChild(m); card.appendChild(lr); st.innerHTML = ''; st.appendChild(card);
-  try { GX.showDock && 0; } catch (e) { }
+  if (FAB) FAB.title(); try { GX.showDock && 0; } catch (e) { }
 }
 function renderSetup(st) {
   var card = h('div.card'); card.innerHTML = '<h2>Play</h2><p class="sub">Pick your opponent. 33 patches, 9\u00D79 quilts, 53 spaces of time.</p>';
@@ -47,7 +47,7 @@ function showPatch(pid) {
 function buildPatchList() {
   var live = G && !G.over && G.ring && G.ring.length > 3, L = live ? G.ring.length : 0, g = h('div.refgrid' + (live ? '.live' : '')); /* W767: during a game, the patches in sale order (the 3 for sale first) */
   (live ? G.ring.map(function (_, k) { return PATCHES[G.ring[(G.start + k) % L]]; }) : PATCHES).forEach(function (p) { var b = h('button', { type: 'button', 'aria-label': p.name }, patchShape(p.id, '', 9), h('div.meta', { style: 'display:flex;gap:6px;font-weight:700;font-size:14px', html: facts(p) })); b.onclick = function () { showPatch(p.id); }; g.appendChild(b); });
-  var w = h('div', h('p.sub', { style: 'font-size:.9rem' }, live ? 'Patches in sale order: the first 3 are for sale now, the rest come up as the spool moves. Tap one to see it large.' : 'All 33 patches, in every game. Tap one to see it large. Icons: cost in buttons, time, buttons it earns at each button spot.'), g); GX.drawer('patchd', 'All patches', w, true); var dr = $('#patchd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w);
+  var w = h('div', h('p.sub', { style: 'font-size:.9rem' }, live ? 'Patches in sale order: the first 3 are for sale now, the rest come up as the spool moves. Tap one to see it large.' : 'All 33 patches, in every game. Tap one to see it large. Icons: cost in buttons, time, buttons it earns at each button spot.'), g); GX.drawer('patchd', 'All patches', w, true); var dr = $('#patchd .gx-drawer-body'); dr.innerHTML = ''; dr.appendChild(w); if (FAB) FAB.circle();
 }
 function rulesHtml() {
   return '<div class="rules"><h3>How a turn works</h3><ol class="howturn"><li>The player further back on the track takes the turn.</li><li>Tap a glowing patch, drag it onto your quilt, tap Sew it on.</li><li>You pay its buttons and your token moves its time.</li><li>Or tap Advance: jump past your rival, +1 button per space.</li><li>At the end: buttons minus 2 per empty square. Most wins.</li></ol><h3>The goal</h3><p>Finish with the most points. Points are your buttons, plus 7 if you complete a 7×7 square on your quilt, minus 2 for every empty square.</p>' +
