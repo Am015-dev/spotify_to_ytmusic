@@ -1,7 +1,7 @@
 # Via Tessera: rules notes
 
-Via Tessera follows the original Roman-era economic card game one for one: every card, cost, patron value, count and rule below matches the
-original edition's rulebook and card overview. Only names, wording and art are ours. Sources were read by a research pass (official rules,
+Via Tessera follows the original Roman-era economic card game: every card, cost, patron value, count and rule below was compared with the
+original edition's rulebook, setup sheet and card overview (audit table below; what is uncertain is listed at the end). Only names, wording and art are ours. Sources were read by a research pass (official rules,
 official setup sheet, official card overview, two independent map datasets); research data with the real names stays outside the repo.
 Component counts and their mapping to our names: `COMPONENTS.md`. Each rule has a check in `rules-test.js` (see `RULES-CHECKLIST.md`).
 
@@ -14,13 +14,31 @@ Component counts and their mapping to our names: `COMPONENTS.md`. Each rule has 
 - Laurel = the 7-point game-end card. Grand Governor = the tile that doubles a Governor's bonus good and breaks ties.
 - Colonists: land colonist = cart, sea colonist = ship. Capital = Caput. Goods: brick, grain (food), tools, wine, cloth.
 
-## Setup (2 players)
-- Market: only decks I and II (15 cards: cards numbered above the player count are removed). Each deck shuffled, I on top of II.
-  7 face up in the display, 8 in the deck.
-- 30 city tokens by letter (A 7, B 8, C 10, D 5), one random token of its letter per city. Caput has none.
+## Audit table (22 Dec 2026)
+| rule or count | published | ours before | ours now | source kind |
+|---|---|---|---|---|
+| starting hand | Herald, Builder, 2 Governors, Trader, Envoy, Patron | 1 Governor + a free Settler | as published | publisher's overview sheet of all cards |
+| decks I and II | 8 + 7 cards, kinds and costs | the same | the same, now verified | same sheet |
+| tax coins | 1 or 2 per marker | 1 / 1 / 2 / 2 / 1 | 2 / 2 / 2 / 1 / 1 | review photos, rulebook example |
+| city tokens A, B, C | 25 tokens | our guess | the guess was right | review photo |
+| players | 2 to 5 | 2 | 2 to 5, computer or one device | rulebook, setup sheet |
+| market cards | 30: decks of 8 / 7 / 6 / 5 / 4; 15, 21, 26, 30 in play | 15 | 30, every kind, cost and patron | publisher's overview sheet; patron totals agree with the table printed on the board |
+| Envoys in decks III, IV, V | 1 grain + Sickle; 1 tool + Wing; 1 grain + Shield | missing | as published (deck IV costs a tool: the printed food is a known misprint) | same sheet with its correction |
+| small map | 11 regions, 25 cities, letters A7 B8 C10, for 2 to 4 | missing, large map for 2 | the normal table for 2, a choice for 3 and 4 | setup sheet, rulebook picture, review photos |
+| small map lines | the printed board | missing | 40 roads, 22 sea lanes | read from the rulebook picture and five photos; not checked against a real board |
+| large map | 3 to 5 players | used for 2 | 3 to 5 | setup sheet |
+| start coins | 5, 6, 7, 8, 9 in turn order | 5, 6 | 5 to 9 | setup sheet |
+| tie | holder of the tile, else the tied player it reaches next | other player | as published, for any number | rulebook |
+| early scoring at the first Herald | optional, first games only | missing | missing, said on the rules page | rulebook |
+| start without goods, more coins | optional variant | missing | missing | booklet |
+
+## Setup
+- Map: small for 2 players (3 and 4 may choose it), large for 3 to 5.
+- Market: the decks up to the number of players (15 / 21 / 26 / 30 cards). Each deck shuffled, I on top. 7 face up in the display.
+- 30 city tokens by letter (A 7, B 8, C 10, D 5; the small map has no D), one random token of its letter per city. Caput has none.
 - Each region gets a bonus marker of its most valuable good (cloth 7 > wine 6 > tools 5 > grain 4 > brick 3), good side up.
-- Each player: 7 starting cards (Herald, Builder, Governor, Trader, Envoy, Patron, Settler), 15 houses, 1 cart + 1 ship in Caput, 2 carts + 2 ships in the storehouse, goods 2 grain + 1 brick + 1 tool
-  + 1 wine + 1 cloth (10 of 12 spaces used). Start player 5 coins, second player 6. The Grand Governor starts with the second player.
+- Each player: 7 starting cards (Herald, Builder, two Governors, Trader, Envoy, Patron), 15 houses, 1 cart + 1 ship in Caput, 2 carts + 2 ships in the storehouse, goods 2 grain + 1 brick + 1 tool
+  + 1 wine + 1 cloth (10 of 12 spaces used). Start player 5 coins, the next 6, 7, 8, 9. The Grand Governor starts with the last player.
 
 ## A turn
 Play one card from your hand and do its action. Played cards stay in your face-up pile (the top one is public) until a Herald.
@@ -38,7 +56,7 @@ Play one card from your hand and do its action. Played cards stay in your face-u
   4-5 one cloth, slot 6 one good of your choice + one cloth, slot 7 two cloth. Cards go to your hand. Gaps close and the display refills to 7
   after your turn, while the deck lasts.
 - **Censor**: buy exactly 1 card paying only its printed goods.
-- **Envoy**: do the action of the top card of the rival's pile as if you played it. Not possible if the rival's pile is empty (after their
+- **Envoy**: do the action of the top card of any other player's pile as if you played it. Not possible if that pile is empty (after a
   Herald) or shows an Envoy.
 - **Settler**: either place new colonists (1 grain + 1 tool each) in Caput or in any city with your house, as many as you can pay for and
   have (6 total), or take 5 coins + 1 per colonist of yours on the map.
@@ -52,21 +70,20 @@ owner picks which incoming goods to take until the storehouse is full; the rest 
 
 ## End and scoring
 - The game ends when a player buys the last card of the display (deck empty), or builds their 15th house. That player takes the Laurel
-  (7 points). The other player has one last turn, then the game ends.
+  (7 points). Every other player has one last turn, then the game ends.
 - Each patron's value is worked out once and multiplied by the number of your cards (hand + pile) that show it:
   Hearth floor((coins + goods at roof prices) / 10); Eagle 1 per house in a non-brick city (max 15); Sickle 1 per region with your house;
   Wing 2 per kind of good your houses make; Shield 2 per colonist on the map; Owl: each maker card scores per your house in its good's
   cities: brick 3, grain 3, tools 3, wine 4, cloth 5.
-- Tie: the player holding the Grand Governor wins, else the one who would get it next (with 2 players, the other player).
+- Tie: the player holding the Grand Governor wins, else the tied player it would reach next (it goes round to the right).
 
 ## Deviations and unknowns (tell the orchestrator)
-- **Board**: the original rulebook lists its Mediterranean map for 3-5 players and a smaller Italian map for 2-4. The brief asks for the
-  Mediterranean map; we use it for 2 players (a common house choice). The Italian map's topology could not be found. [deviation]
-- **City token mix per letter** [unverified]: only the totals are known (30 tokens, letters A7 B8 C10 D5, and 6 tool / 5 wine / 4 cloth
-  markers implied). We use A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1; D = one of each (totals brick 8,
-  grain 7, tools 6, wine 5, cloth 4 over 30 cities).
-- **Coin side of the bonus markers** [unverified]: the rulebook picture shows 1 or 2 coins and a cloth marker with 1 coin; the full mapping
-  is not published. We use brick 1, grain 1, tools 2, wine 2, cloth 1.
+- **Small map lines**: read from a small rulebook picture and photos taken at an angle. Every line was seen, two of them (Lucena-Napora: left out;
+  Verana-Akeila road: in) are the least certain. Names and shapes are ours.
+- **City token mix per letter**: A, B and C read from a photo of a full game on the small map (all 25 tokens face up, bonus markers agree):
+  A = 2 brick, 2 grain, 1 tool, 1 wine, 1 cloth; B = 2/2/2/1/1; C = 3/2/2/2/1. D = one of each [unverified: no photo found].
+- **Coin side of the bonus markers**: grain 2, tools 2, cloth 1 read from photo pairs of the same region before and after it produced, and from
+  the rulebook example. Brick 2 and wine 1 follow the same pattern [inferred, not seen].
 - **Optional intermediate scoring** (first Herald scores, 2/1 coins) is an optional beginner rule in the original; it is not included.
 - **Goods supply**: unlimited, as in the rules. Coins unlimited.
 

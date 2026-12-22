@@ -30,6 +30,7 @@ html.desk #tbturn .tbt-again{width:auto;padding:0 12px;font-size:16px}
 #tbgoal ul{margin:0 0 18px;padding:0;list-style:none}#tbgoal li{position:relative;padding:0 0 10px 32px}
 #tbgoal li b{position:absolute;left:6px;top:8px;width:10px;height:10px;background:#f0c860;transform:rotate(45deg)}
 #tbgoal button{width:100%;min-height:52px;border-radius:10px;border:0;background:#f0c860;color:#2a1a05;font-weight:700;font-size:18px;cursor:pointer}
+#tbgoal button.alt{margin-top:8px;min-height:44px;background:none;color:#f0c860;font-size:16px;text-decoration:underline}
 #tbgoal button:focus-visible,#tbturn button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#tbgoal .gc{animation:tbgin .3s ease-out}@keyframes tbgin{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}
 #tbturn .tbt-face{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--c,#8e5bb5);border:2px solid #f0c860}
@@ -151,7 +152,7 @@ function resultLine(){const Q=ST().quick||{};const o=G&&G.over;if(!o)return '';c
 window.tbResultLine=resultLine;
 // ---- quick game: a one-line flavour intro; the result line in the game's voice on the result card
 (function(){const o=newGame;newGame=function(mode,opt){const r=o.apply(this,arguments);
-  try{clearVoice();if(mode!=='tutorial'&&!(UI.camp)&&!(UI.cfg&&UI.cfg.tutorial)&&UI.mode==='me'&&window.ANIM&&!NET.on)showGoal()}catch(e){}return r}})();
+  try{clearVoice();if(mode==='first')firstCard();else if(mode!=='tutorial'&&!(UI.camp)&&!(UI.cfg&&UI.cfg.tutorial)&&UI.mode==='me'&&window.ANIM&&!NET.on)showGoal()}catch(e){}return r}})();
 (function(){const o=renderCard;renderCard=function(){const r=o.apply(this,arguments);
   try{const c=UI.card,pc=document.getElementById('pc');if(c&&c.kind==='over'&&pc&&!pc.querySelector('.tbq')&&!(UI.camp)){const t=resultLine();const sc=pc.querySelector('.cd-sc');if(t&&sc){const p=document.createElement('p');p.className='tbq';p.style.cssText='font:700 16px/1.3 "EB Garamond",Georgia,serif;margin:6px 0 10px;color:inherit';p.textContent=t;sc.insertBefore(p,sc.firstChild)}}}catch(e){}
   return r}})();
@@ -208,6 +209,12 @@ function showGoal(first,asked){if(document.getElementById('tbgoal'))return;if(!a
   const kd=e=>{if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
   b.addEventListener('click',e=>{if(e.target===b||e.target.closest('button'))close()})}
 window.tbShowGoal=showGoal;
+// the same card with other words (the first game's window between two rounds): head, points, button, second button
+window.tbCard=function(head,li,ok,alt,onAlt){const old=document.getElementById('tbgoal');if(old)old.remove();const b=document.createElement('div');b.id='tbgoal';
+  b.innerHTML='<div class="gc" role="dialog" aria-modal="true" aria-label="'+esc2(head)+'"><h2 class="win">'+esc2(head)+'</h2><ul>'+li.map(x=>'<li><b aria-hidden="true"></b>'+esc2(x)+'</li>').join('')+'</ul><button type="button">'+esc2(ok)+'</button>'+(alt?'<button type="button" class="alt" data-alt>'+esc2(alt)+'</button>':'')+'</div>';
+  document.body.appendChild(b);try{b.querySelector('button').focus({preventScroll:true})}catch(e){}b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b.remove();if(t.hasAttribute('data-alt'))onAlt();try{renderAll();pump()}catch(x){}})};
+// a new round of the first game opens its window before anything else happens
+(function(){const o=pump;pump=function(){try{if(G&&UI.started&&!UI.card&&!UI.replay&&!UI.evq.some(e=>e.t==='event'))firstCard()}catch(e){}return o.apply(this,arguments)}})();
 (function(){const o=humanMove;humanMove=function(){const g=document.getElementById('tbgoal'),r=o.apply(this,arguments);if(r&&g)g.remove();return r}})();   // your first move puts the Goal card away
 // ---- every message rests for its read time, then the next one starts; a tap hurries it. Menu > Rival's moves > Wait for my tap holds a rival's step (holdRival)
 (function(){const o=showNews;showNews=function(first){const r=o.apply(this,arguments);const c=UI.card;

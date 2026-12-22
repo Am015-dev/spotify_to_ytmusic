@@ -2,8 +2,17 @@
 
 One line per rule or count; each is an `ok(...)` check in `rules-test.js` (run `node rules-test.js`). Source of truth: rules-notes.md.
 
-- [x] 7 starting cards: one of each role, incl. a Settler (setup sheet: 7 per player; fixed 24 Nov)
-- [x] decks I (8) and II (7) for 2 players
+- [x] 7 starting cards: Herald, Builder, TWO Governors, Trader, Envoy, Patron (publisher's card overview, read 22 Dec); no Settler
+- [x] every Settler is a market card for 1 grain
+- [x] tax coins on the region markers: brick 2, grain 2, tools 2, wine 1, cloth 1
+- [x] decks I (8) and II (7) for 2 players; 15 / 21 / 26 / 30 market cards for 2 / 3 / 4 / 5 players
+- [x] decks III (6), IV (5) and V (4) card by card: kind, patron, cost
+- [x] patron counts per number of players match the table printed on the board
+- [x] small map: 25 cities (A7 B8 C10), 11 regions of 2-3 cities, 40 roads, 22 sea lanes; every city can be reached on both maps
+- [x] 2 players use the small map, 3 to 5 the large one, 3 and 4 may choose the small one
+- [x] coins 5 to 9 in turn order; the Grand Governor starts with the last player and passes to the right
+- [x] Envoy: the top card of any other player, never an Envoy or an empty pile
+- [x] after the end is called every other player has exactly one turn; tie rule for more than 2
 - [x] 2 market Builders, cost 1 tool
 - [x] 2 market Governors, cost 1 wine
 - [x] 2 market Traders (5 coins), cost 1 wine
@@ -67,7 +76,7 @@ One line per rule or count; each is an `ok(...)` check in `rules-test.js` (run `
 - [x] Eagle: 1 per non-brick house x 2 cards
 - [x] Sickle: 1 per region x 2 cards
 - [x] Wing: 2 per kind of good (3 kinds) x 1 card
-- [x] Shield: 2 per colonist on the map (2) x 2 cards (Herald + Settler)
+- [x] Shield: 2 per colonist on the map (2) x 1 card (Herald)
 - [x] buying the last card takes the Laurel; the game goes on
 - [x] the other player gets exactly one more turn
 - [x] Laurel is worth 7

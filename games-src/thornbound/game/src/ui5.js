@@ -3,7 +3,7 @@ function renderAll(){if(!G||!UI.started)return;
   try{UI.V=isClient()?G:TB.stripView(G,isPassing()?-1:vs())}catch(e){console.error('view '+e.message);return}  // a client's G is already its own stripped copy
   if(isPassing()){if(GX.open)GX.close();const bb=$('#boardbody');if(bb)bb.innerHTML='';if(UI.pop)closePop(true)}
   if(!(UI.card&&UI.card.kind==='event'))renderMap();else if(!MAP.m)renderMap();
-  renderCouncils();renderMain();renderBar();renderHand();renderDeskRoad();renderRivals();try{const rv=$('#rivals');if(rv&&UI.desk)document.documentElement.style.setProperty('--rvh',rv.offsetHeight+'px');renderSideLog()}catch(e){}renderSpots();setHB();renderCard();renderPop();updateLive();
+  renderCouncils();renderMain();renderBar();renderMine();renderHand();renderDeskRoad();renderRivals();try{const rv=$('#rivals');if(rv&&UI.desk)document.documentElement.style.setProperty('--rvh',rv.offsetHeight+'px');renderSideLog()}catch(e){}renderSpots();setHB();renderCard();renderPop();updateLive();
   document.documentElement.dataset.step=String(roadIdx());
   if(typeof bfAfter==='function')bfAfter();
   netAfter();
@@ -57,6 +57,8 @@ document.addEventListener('click',e=>{
    case 'nowlog':GX.show('logd');break;
    case 'title':UI.sv='title';renderStart();break;
    case 'story':storyOpen();break;
+   case 'first':hideStart();newGame('first');break;
+   case 'ex':{const v=t.dataset.v,on=setupExtras();setExtras(on.includes(v)?on.filter(x=>x!==v):on.concat(v));renderStart();break}
    case 'play':UI.sv='setup';UI.cfgOpen=false;renderStart();break;
    case 'online':UI.sv='online';UI.onl=true;renderStart();break;
    case 'cfgopen':UI.cfgOpen=true;renderStart();break;

@@ -4,7 +4,16 @@
 // round 3 adds Tactics, the Favour, Councils (Govern) and Kingdom Card powers.
 // Govern and Journey (Autumn) are the table game's core loop, so they are taught from round 1 (the tutorial teaches Journey)
 const LAYER={1:{lore:1,autumn:1,govern:1},2:{lore:1,site:1,autumn:1,cmd:1,govern:1},3:{lore:1,site:1,autumn:1,cmd:1,tactic:1,favour:1,council:1,govern:1,kc:1}};
-function layer(){if(!isGuided()||!G)return null;return LAYER[Math.min(3,Math.max(1,G.round))]}
+// The extras: groups that come on one by one in the first game (round 2, 3, 4) and are switches in the set-up of a normal game. [id, name, kinds, what it brings]
+const EXTRAS=[['cmd','Card tricks',['cmd'],'Some cards can do more than fight. When the cards are face up, tap Powers to change region or to save a card.'],
+  ['autumn','Autumn',['lore','autumn','govern','council','site'],'After the Clashes a card left in your hand can earn Lore for stronger cards, or votes in a Council.'],
+  ['tactic','Tactics and Favour',['tactic','favour'],'Your faction has four strong powers, once per game each. The star at Market Cross is a fifth.']];
+const layerOf=on=>{const L={kc:1};for(const x of EXTRAS)if(on.includes(x[0]))for(const k of x[2])L[k]=1;return L};
+function extrasOn(){const c=UI.cfg;if(!c||NET.on)return null;if(c.first&&!c.known)return EXTRAS.slice(0,Math.max(0,G?G.round-1:0)).map(x=>x[0]);return c.extras||null}
+function layer(){if(!G)return null;const on=extrasOn();if(on)return layerOf(on);if(!isGuided())return null;return LAYER[Math.min(3,Math.max(1,G.round))]}
+// questions that belong to an extra that is not on the table answer themselves: nothing of it is shown
+const EXQ={castle:'govern',wilderness:'lore',siteBuy:'site',edict:'tactic'};
+function offAnswer(L){if(!G||!G.q||!EXQ[G.q.kind]||taught(EXQ[G.q.kind]))return null;return L.find(x=>x.skip||x.t==='seldone'||x.yes===0)||null}
 function taught(kind){const L=layer();return !L||kind==='supp'||!!L[kind]}
 function actKind(a){a=a||'';if(a==='supp')return 'supp';if(a==='journey')return 'lore';if(a==='govern')return 'govern';const p=a.split(':')[0];
   if(p==='t')return 'tactic';if(p==='fav')return 'favour';if(p==='council')return 'council';if(p==='cmd'||p==='card')return 'cmd';return 'kc'}
@@ -14,8 +23,8 @@ function uselessAct(m){if(!G||!G.clash)return false;const open=[0,1,2].filter(r=
   return false}
 function visibleActs(mv){return mv.filter(m=>m.t!=='act'||(taught(actKind(m.a))&&!uselessAct(m)))}
 // the guided Court plays the same layers: no Tactics, Favour or Kingdom Card powers (all optional) before round 3, so nothing appears that was not taught
-(function(){const o=aiChoose;aiChoose=function(seat,level){const m=o(seat,level);try{if(isGuided()&&G.pl[seat].ai&&G.q&&G.round<3){const k=G.q.kind,L=legal(seat);
-      if(k==='edict'){const n=L.find(x=>x.yes===0);if(n)return n}
+(function(){const o=aiChoose;aiChoose=function(seat,level){const m=o(seat,level);try{if(layer()&&G.pl[seat].ai&&G.q&&(!isGuided()||G.round<3)){const k=G.q.kind,L=legal(seat),off=offAnswer(L);if(off)return off;
+      if(k==='edict'&&!taught('tactic')){const n=L.find(x=>x.yes===0);if(n)return n}
       if(G.q.t==='menu'&&m&&m.t==='act'&&!taught(actKind(m.a))){const ok=L.filter(x=>x.t==='act'&&taught(actKind(x.a)));const d=L.find(x=>x.t==='done');return (m.a==='supp'?m:null)||ok.find(x=>x.a==='supp')||d||m}}}catch(e){}return m}})();
 // ---------------------------------------------------------------- news: every engine log line becomes a short narrated event (computer moves) or an
 // event card (anything that touches you: Influence, eliminations, steals, rivals' Tactics). The sentence is the log sentence, so the log matches.
@@ -189,3 +198,12 @@ function confirmHTML(k){const s=viewSeatForQ();if(s==null)return '';const m=lega
   return popShell('Before you do it','<div class="cf">'+body+'<div class="pp-act"><button class="btn pri" data-a="mv" data-k="'+esc(k)+'">'+esc(m.t==='steal'?'Steal it':'Do it')+'</button><button class="btn" data-a="pclose">Not now</button></div></div>','cf-b')}
 // hints On (the first game): every decision gets a suggestion and its finger, also the small choices (slot, order, discard) the advisor above skips
 (function(){const o=advise;advise=function(s,mv){const r=o(s,mv);if(r||!UI||UI.guide!=='full'||isGuided())return r;const m=suggest(s);return m?{m,why:'A strong choice right now.'}:null}})();
+
+// ---------------------------------------------------------------- the first game: a window between the rounds says where I stand, why, and what the next round adds
+function firstWhy(s){const L=G.infl&&G.infl[s]||{},k=Object.keys(L).filter(x=>L[x]>0).sort((a,b)=>L[b]-L[a])[0];return k?(k==='Herald Reward'?'its Herald':k.replace(/: taken from rivals$/,'')):''}
+function firstCard(){const c=UI.cfg;if(!c||!c.first||c.known||!G||G.over||NET.on||c.stage>=G.round||document.getElementById('tbgoal'))return;c.stage=G.round;const n=G.round,x=EXTRAS[n-2];saveGame();
+  const me=vs(),a=G.pl[me].inf,o=G.pl[1-me].inf,rv=sideName(1-me),w=a>=o?me:1-me,y=firstWhy(w).replace(/^its Herald$/,w===me?'your Herald':'its Herald'),hi=Math.max(a,o),lo=Math.min(a,o);
+  const head=n===1?'Have the most Influence after 4 rounds.':a===o?'It is level at '+a+'.':(w===me?'You lead ':rv+' leads ')+hi+' to '+lo+(y?', most of it from '+y:'')+'.';
+  const li=n===1?['You lead the Reedfolk. '+rv+' plays against you.','Win a Clash in a region: its place pays you Influence.','One thing more comes with every round. Quick game has switches for all of it.']:['New: '+x[1]+'. '+x[3],n===4?'This is the full game now, and the last round.':'Round '+n+' of 4. You choose freely.'];
+  tbCard(head,li,n===1?'Play':'Go on',n<4?'I know this: play with everything':'',()=>{c.known=1;saveGame();renderAll()})}
+function firstDone(){try{localStorage.setItem('tb_first','done')}catch(e){}}

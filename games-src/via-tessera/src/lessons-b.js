@@ -59,7 +59,7 @@
           var r = D.ROUTES[i];
           if (r.t === 'land' && (r.a === D.CAPITAL || r.b === D.CAPITAL)) route = r;   // beside Caput: in view
         }
-        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
+        p.hand = [cardId('arch'), cardId('pref'), cardId('merc'), cardId('sen'), VT.D.START_HAND[6], cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.houses = [];
         p.goods = { brick: 2, food: 2, tool: 1, wine: 1, cloth: 2 };
@@ -104,15 +104,17 @@
       return start(22).then(function () {
         var p = G.pl[0], D = VT.D, big = null, small = null, i, pv;
         function cities(id) { return D.CITIES.filter(function (c) { return c.p === id && G.city[c.id]; }); }
+        var cap = VT.CITY[D.CAPITAL], far = 1e9;   // the 3-city region nearest the capital: its sign is in the open middle of the map
         for (i = 0; i < D.PROVS.length; i++) {
-          pv = D.PROVS[i];
-          if (!big && cities(pv.id).length >= 3) big = pv;
+          pv = D.PROVS[i]; var cs = cities(pv.id), dd = 0;
+          cs.forEach(function (c) { dd += Math.hypot(c.x - cap.x, c.y - cap.y) / cs.length; });
+          if (cs.length >= 3 && dd < far) { far = dd; big = pv; }
         }
         for (i = 0; i < D.PROVS.length; i++) {
           pv = D.PROVS[i];
           if (pv !== big && !small && cities(pv.id).length >= 1) small = pv;
         }
-        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), cardId('cons'), cardId('colo'), cardId('dipl')].filter(function (x) { return x >= 0; });
+        p.hand = [cardId('pref'), cardId('arch'), cardId('merc'), cardId('sen'), VT.D.START_HAND[6], cardId('dipl')].filter(function (x) { return x >= 0; });
         p.disc = [];
         p.goods = { brick: 0, food: 0, tool: 0, wine: 0, cloth: 0 };
         p.coins = 0;

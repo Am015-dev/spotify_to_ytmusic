@@ -267,7 +267,7 @@ DIR.stage = function (m, byAI, auto) {
   }
   if (byAI && SIMPLE.skip) return false;   // Skip to my turn: the rest is applied at once
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
-    var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
+    var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = p.round.as || (G.pend && G.pend.d && G.pend.d.as) || side, from = p.round.from || G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
@@ -291,7 +291,10 @@ DIR.stage = function (m, byAI, auto) {
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy)
 DIR.beats = function (s) {
-  DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } DIR.beat(s, 1); T2.sfx('rattle');
+  if (!s.thrown && !(s.m && s.m.t === 'bcard' && !s.byAI) && !FG.on() && (s.as === T2.me() || REG[s.to] && (s.from ? !!s.as : true) && T2.sceneB(null, s) && T2.sceneB(null, s).ds === T2.me())) {   // a battle of mine: I throw, also when nobody has a card to play
+    s.thrown = 1; DIR.bprev = { to: s.to, from: s.from, B: null, as: s.as, hold: 1 }; try { T2.paint(); } catch (e) { } s.next = function () { DIR.beats(s); }; DIR.waiting = s; document.body.classList.add('dirwait'); if (PACE.mode() === 'fast') DIR.wait(4000, DIR.go); return;
+  }
+  DIR.bprev = { to: s.to, from: s.from, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } DIR.beat(s, 1); T2.sfx('rattle');
   DIR.wait(1200, function () { DIR.beat(s, 2); T2.sfx('rattle'); DIR.wait(1200, function () { DIR.hits(s); }); });
 };
 DIR.beat = function (s, k) { DIR.bstage = k; var e = document.getElementById('t2bt'); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
@@ -308,7 +311,7 @@ DIR.skip = function () {   // a tap: a rested move goes on; a moving one only co
   if (DIR.waiting) return DIR.go(); var s = DIR.cur; if (!s) return; DIR.L({ ev: 'skip', id: s.id }); clearTimeout(DIR.tm);
   if (DIR.moving) { clearTimeout(DIR.gt); DIR.moving = false; var m = document.getElementById('map'); if (m) m.style.transition = ''; DIR.inCam = true; try { MV.apply(); MV.labels(); MV.edge(); } catch (e) { } finally { DIR.inCam = false; } }
   if (s.log) s.log.skipped = true;
-  if (s.battle2 && !s.acted) { if (!DIR.bprev) { DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } } return DIR.hits(s); }
+  if (s.battle2 && !s.acted) { if (!DIR.bprev || DIR.bprev.hold) { DIR.bprev = { to: s.to, from: s.from, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } } return DIR.hits(s); }
   if (!s.acted) { s.acted = true; if (s.m) DIR.doMove(s); } DIR.rest(s);
 };
 DIR.catcher = function () {
