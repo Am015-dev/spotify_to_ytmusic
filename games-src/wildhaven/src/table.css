@@ -984,7 +984,7 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 #wht.wht-ph .wht-tray:has(.wht-choicecard) { flex: 0 0 100%; flex-wrap: wrap; gap: 8px; overflow: visible; padding: 4px 0; }
 #wht.wht-ph .wht-dock .wht-tok.wht-choicecard { flex: 0 1 calc((100% - 28px) / 3); min-width: 0; max-width: none; min-height: 52px; border-radius: 10px; padding: 5px 6px; font-size: 15px; line-height: 1.15; }
 #wht.wht-ph .wht-dock .wht-tok.wht-choicecard small { font-size: 14px !important; line-height: 1.15; color: #4a3a20; }
-#wht.wht-ph:has(.wht-choicecard:nth-child(7)) { --dockR: 276px !important; }
+#wht.wht-ph:has(.wht-choicecard:nth-child(7)) { --dockR: 290px !important; }
 /* your hand pile says what it is */
 #wht.wht-diet.wht-ph .wht-hpile:not([hidden]) { width: 96px; }
 #wht.wht-diet.wht-ph .wht-hpile .wht-hplab { display: block !important; left: 48px; right: 0; top: 50%; bottom: auto; transform: translateY(-50%); font-size: 15px; text-align: left; white-space: nowrap; }
@@ -1129,3 +1129,6 @@ body.wh-table.wh-coached #wh-coach:not([hidden]) { display: block !important; z-
 .wh-tcard img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; border-radius: 1.6cqmin; filter: sepia(.35) contrast(1.1); }
 .wh-tcard b { flex: 0 0 auto; padding-top: 1.4cqmin; text-align: center; color: #2b2418; font-size: clamp(14px, 3.4cqmin, 26px); line-height: 1.1; }
 .wh-tcard:nth-child(1) { rotate: -7deg; translate: 0 3%; } .wh-tcard:nth-child(2) { z-index: 1; scale: 1.05; } .wh-tcard:nth-child(2) img { object-position: 82% 50%; } .wh-tcard:nth-child(3) { rotate: 7deg; translate: 0 3%; }
+/* phone: a name of three lines gets its room from the picture, not from the row of points below */
+#wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cpic, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cpic { height: calc(var(--ch) - 65px) !important; }
+#wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname, #wht.wht-ph:not(.wht-glancehand) .wht-hand .wht-card.wht-n3 .wht-cname.wht-lw, #wht.wht-ph .wht-disp .wht-card.wht-n3 .wht-cname.wht-lw { top: calc(var(--ch) - 65px) !important; }
