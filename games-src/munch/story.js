@@ -32,7 +32,7 @@ function storyRec(act,seat){if(PB.rec||PB.sim||PB.skip||!p2Anim()||!G||G.mode===
       fr=p2Cut(fr,own);if(fr.length){fr[fr.length-1].fx=1e18;PB.gid=G.gid;PB.q.push(...fr);UI.busy=1}}}
   return r}
 // ---- a rival's turn: up to three key events play by themselves, the rest is only counted, then ONE summary waits (f.w) ----
-const P2KEY=/ finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀|^New dungeon: | tames | agrees: | says no and keeps /;
+const P2KEY=/ kicks open two doors: | finds .+\(level \d+\)\.$| goes looking for trouble | is hit by a curse| defeats | sees off | gets away| caught!$|^💀|^New dungeon: | tames | agrees: | says no and keeps /;
 const P2HURT=/ curses | backstabs | steals | borrows | now has to fight| tougher with | for the monsters\./,P2LOSS=/ loses | is left without | becomes | is now | drops to | trampled|^💀/;
 const p2Named=(t,i)=>i>=0&&new RegExp(`(^|[^\\w])${G.pl[i].nm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?!\\w)`).test(t);
 // did this line do something to the player? (a rival's card on them, or what they lost by it)
@@ -77,15 +77,16 @@ function p2Tick(){if(document.getElementById('bfrev')||BF.clip||BF.kicking||GX.o
 // taps while an event is on show: a card tells what it is, the bars and panels work, anything else shows the next event
 function p2Tap(e){if(!PB.cur||!G||!e.isTrusted)return;const t=e.target;
   if(document.getElementById('bfrev')){e.stopPropagation();e.preventDefault();if(e.type==='click'&&BF.revClose){BF.revClose();BF.revClose=null;p2Next()}return}   // the tap closes the door reveal first; what it told is not told again
-  if(!t.closest||t.closest('#gxr,.dung,.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
+  if(!t.closest||t.closest('#gxr,.dung,[data-a="trademode"],.gx-bar,.gx-drawer,.gx-scrim,#modal,.dlg,#dkgoal,#bfrev,#bfclip,.opps,.trk,.mine .top,[class*=gxst],[class*=gxh],[class*=gxdev],[id^=gxdev]'))return;
   e.stopPropagation();if(e.type!=='click')return;e.preventDefault();const c=t.closest('[data-card]');if(c){UI.zoom=+c.dataset.card;render();return}p2Next()}
 addEventListener('pointerdown',p2Tap,true);addEventListener('click',p2Tap,true);
 
 // ---- the level track: ten steps, one pawn per hero ----
-function trackHTML(me){const seats=G.pl.filter(p=>!p.gone);const at=n=>seats.filter(p=>Math.min(p.lvl,R.WIN)===n).sort((a,b)=>(a.i===me)-(b.i===me));
-  let h='';for(let n=1;n<=R.WIN;n++){const a=at(n);const who=a.map(p=>p.i===me?'you':p.nm).join(', ');
-    h+=`<button class="sp${n===R.WIN?' goal':''}" data-sp="${n}" aria-label="Level ${n}: ${who?esc(who):'nobody here'}"><span class="pw" style="--k:${a.length}">${a.map((p,k)=>`<span class="pawn" data-pawn="${p.i}" style="--c:${PCOL[p.i]};--i:${k}">${bfAv(p,'pwi')}</span>`).join('')}${a.length>1?`<b class="pn">${a.length}</b>`:''}</span><span class="sn">${n===R.WIN?ic('trophy'):''}${n}</span></button>`}
-  return `<div class="trk"${R.WIN!==10?` style="--n:${R.WIN}"`:''} aria-label="Level track: first to ${R.WIN} wins">${h}</div>`}
+// the epic game has 20 steps: the first ten until somebody stands on level 10, then level 10 (and below) to 20
+function trackHTML(me){const seats=G.pl.filter(p=>!p.gone),up=ep()&&seats.some(p=>p.lvl>=10),lo=up?10:1,hi=ep()&&!up?10:R.WIN;const at=n=>seats.filter(p=>Math.max(lo,Math.min(p.lvl,hi))===n).sort((a,b)=>(a.i===me)-(b.i===me));
+  let h='';for(let n=lo;n<=hi;n++){const a=at(n);const who=a.map(p=>p.i===me?'you':p.nm).join(', ');
+    h+=`<button class="sp${n===R.WIN?' goal':''}" data-sp="${n}" aria-label="Level ${n}${up&&n===lo?' and below':''}: ${who?esc(who):'nobody here'}"><span class="pw" style="--k:${a.length}">${a.map((p,k)=>`<span class="pawn" data-pawn="${p.i}" style="--c:${PCOL[p.i]};--i:${k}">${bfAv(p,'pwi')}</span>`).join('')}${a.length>1?`<b class="pn">${a.length}</b>`:''}</span><span class="sn">${n===R.WIN?ic('trophy'):''}${up&&n===lo?'≤':''}${n}</span></button>`}
+  return `<div class="trk"${hi-lo!==9?` style="--n:${hi-lo+1}"`:''} aria-label="Level track: first to ${R.WIN} wins">${h}</div>`}
 const p2Pawns=()=>{const m={};document.querySelectorAll('.trk [data-pawn]').forEach(e=>{const r=e.getBoundingClientRect();if(r.width)m[e.dataset.pawn]={x:r.left,y:r.top}});return m};
 // a pawn walks from its old step to the new one, never jumps there
 function p2Walk(was,w0){if(!BF.motion()||w0!==innerWidth)return;const now=p2Pawns();for(const k in now){const a=was[k];if(!a||Math.abs(a.x-now[k].x)<24)continue;const dx=a.x-now[k].x,n=Math.max(1,Math.round(Math.abs(dx)/(innerWidth/11)));const f=[];
@@ -97,14 +98,16 @@ function p2Stage(l){const s=p2Who(l);if(s<0||!G.pl[s])return '';const roll=/ rol
   return `<div class="p2st${c!=null&&t>=0?' three':''}">${p2Hero(s)}${c!=null?`<div class="row p2c">${cardHTML(c,{})}</div>`:''}${roll}${t>=0?p2Hero(t):''}</div>`}
 // the stage replaces the empty table while an event is on show, or while a rival is about to act
 function storyArena(){if(!G||G.cb&&(G.cb.mons.length||!PB.cur)||G.winner||G.mode==='net')return '';const me=viewSeat(),l=PB.cur||(me>=0&&sideToAct()!==me&&p2Anim()?PB.last:null);return l?p2Stage(l):''}
+// between two events the live game may allow a trade on a rival's turn (the page shows an older picture of it)
+let p2G=null;const liveTrade=()=>{const g=G;try{if(p2G)G=p2G;return canTrade(PB.me)&&!G.les&&!(window.GXST&&GXST.active())}finally{G=g}};
 // the caption takes the dock at the same moments
 function storyPrompt(me){if(!G||G.winner||G.mode==='net')return '';const l=PB.cur||(me>=0&&sideToAct()!==me&&p2Anim()?PB.last:null);if(!l)return '';
-  const s=p2Who(l),rm=/ rolls \d/.test(l.t);return `<div id="prompt" class="p2cap${rm?' roll':''}${l.w?' sum':''}${l.hurt?' hurt':''}">${s>=0?`<span class="p2av" style="--c:${PCOL[s]}">${bfAv(P(s),'pwi')}</span>`:''}<p class="p2t bfline">${l.w?`${l.hurt?`<b class="p2hurt">${esc(l.hurt)}</b> `:''}${esc(l.sum===undefined?p2Cap(l):l.sum)}`:esc(p2Cap(l))}</p>${l===PB.cur&&l.w&&p2Wait()?'<button class="btn primary p2next" data-a="p2next">Continue</button>':''}</div>`}
+  const s=p2Who(l),rm=/ rolls \d/.test(l.t);return `<div id="prompt" class="p2cap${rm?' roll':''}${l.w?' sum':''}${l.hurt?' hurt':''}">${s>=0?`<span class="p2av" style="--c:${PCOL[s]}">${bfAv(P(s),'pwi')}</span>`:''}<p class="p2t bfline">${l.w?`${l.hurt?`<b class="p2hurt">${esc(l.hurt)}</b> `:''}${esc(l.sum===undefined?p2Cap(l):l.sum)}`:esc(p2Cap(l))}</p>${l===PB.cur&&l.w&&p2Wait()?'<button class="btn primary p2next" data-a="p2next">Continue</button>'+(PB.me>=0&&liveTrade()?'<button class="btn" data-a="trademode">✋ Trade</button>':''):''}</div>`}
 // a snapshot taken in the middle of a move may name nobody to act: it then shows the fighter
 // draw the page: the event on show if there is one, else the live game (called by the last render wrapper, hlp.js)
 function storyRender(draw,args){if(PB.skip&&(!G||G.winner||P(sideToAct()).human))PB.skip=0;if(!G||PB.gid!==null&&PB.gid!==G.gid)p2Reset();if(!PB.cur&&PB.q.length){p2Next();return}
   const was=p2Pawns(),w0=innerWidth,l=PB.cur,live=G,ls=UI.lastSeat,ps=UI.pass;let x;
-  if(l){if(!l.o)l.o=JSON.parse(l.g);G=l.o;let s=sideToAct();if(s!==-1&&!G.pl[s]&&G.cb){G.cb.stage='act';s=sideToAct()}if(s>=0)UI.lastSeat=s;BF.pick=null;BF.ask=null}
+  p2G=live;if(l){if(!l.o)l.o=JSON.parse(l.g);G=l.o;let s=sideToAct();if(s!==-1&&!G.pl[s]&&G.cb){G.cb.stage='act';s=sideToAct()}if(s>=0)UI.lastSeat=s;BF.pick=null;BF.ask=null}
   try{x=draw.apply(this,args);p2After(l)}finally{if(l){G=live;UI.lastSeat=ls;UI.pass=ps}}
   p2Walk(was,w0);return x}
 function p2After(l){const H=document.documentElement;H.classList.toggle('p2-play',!!l);document.querySelectorAll('.p2-src,.p2-tgt').forEach(e=>e.classList.remove('p2-src','p2-tgt'));if(!G)return;
@@ -116,11 +119,11 @@ function p2After(l){const H=document.documentElement;H.classList.toggle('p2-play
   H.classList.remove('p2-notrk');if(G.cb){const t=document.querySelector('.table');if(t&&t.getBoundingClientRect().height<330)H.classList.add('p2-notrk')}}
 // ---- every piece answers a tap: the coin, the shield and the steps of the track ----
 document.addEventListener('click',e=>{if(!G||!e.target.closest)return;if(e.target.closest('[data-a="p2next"]')){p2Next();return}if(PB.cur&&e.target.closest('#phchip')){p2Skip();return}if(BF.pick!=null||BF.ask||typeof rdTip!=='function')return;const me=viewSeat();const sp=e.target.closest('.trk .sp');
-  if(sp){const n=+sp.dataset.sp;const who=G.pl.filter(p=>!p.gone&&p.lvl===n).map(p=>p.i===me?'You':p.nm);rdTip(sp,n===R.WIN?`Level ${R.WIN}: the first hero here wins.`:`Level ${n}: ${who.length?who.join(', ')+'.':'nobody here.'}`);return}
+  if(sp){const n=+sp.dataset.sp;const who=G.pl.filter(p=>!p.gone&&(p.lvl===n||ep()&&n===10&&p.lvl<10&&G.pl.some(q=>q.lvl>=10))).map(p=>p.i===me?'You':p.nm+(p.lvl<n?` (${p.lvl})`:''));rdTip(sp,n===R.WIN?`Level ${R.WIN}: the first hero here wins.`:`Level ${n}: ${who.length?who.join(', ')+'.':'nobody here.'}`);return}
   if(me<0||!P(me))return;const m=e.target.closest('.mine .lv,.mine .bfstr');if(m)rdTip(m,m.classList.contains('lv')?`Gold coin: you are level ${P(me).lvl} of ${R.WIN}.`:`Blue shield: strength ${pStr(P(me))} = level ${P(me).lvl} + items ${itemBonus(P(me))}.`)});
 // ---- the rivals' worn cards lie on the table in front of them (laptop only: on a phone the rivals' panels show them) ----
 function matHTML(p){const sid=steedId(p),rs=races(p),tr=rs.filter(r=>r!=='human'||rs.length>1).concat(classes(p)),T=[];const add=(id,on)=>{if(id!=null)T.push({id,on})};
-  p.race.forEach(id=>add(id,true));p.cls.forEach(id=>add(id,true));add(p.half,true);add(p.sup,true);add(sid,(p.eq.find(e=>e.id===sid)||{on:true}).on);add(p.hire,true);p.eq.filter(e=>e.id!==sid).forEach(e=>add(e.id,e.on));p.curse.forEach(id=>add(id,true));
+  p.race.forEach(id=>add(id,true));p.cls.forEach(id=>add(id,true));add(p.half,true);add(p.sup,true);add(sid,(p.eq.find(e=>e.id===sid)||{on:true}).on);add(p.hire,true);add(p.hire2,true);add(p.pet,true);p.eq.filter(e=>e.id!==sid).forEach(e=>add(e.id,e.on));p.curse.forEach(id=>add(id,true));
   const tile=({id,on})=>{const c=cd(id),b=(c.t==='monster'?c.tr:c.b)||0,off=on===false;return `<button class="rmt${c.x3?' x3 x-'+c.x3:''}${off?' off':''}" data-card="${id}" title="${esc(c.n)}: ${esc(c.x||'')}" aria-label="${esc(c.n)}${b>0?', strength +'+b:''}${off?', not worn':''}"><span class="gth">${svgArt(c,c.k)}</span>${b>0?`<b>+${b}</b>`:''}<i>${esc(c.n)}</i></button>`};
   return `<section class="rmat${T.length>4?' many':''}" data-opp="${p.i}" role="button" tabindex="0" style="--c:${PCOL[p.i]}" aria-label="${esc(p.nm)}, level ${p.lvl}, ${T.length} in play. Tap for their panel.">`+
     `<div class="rmh"><b>${esc(p.nm.split(/[ ,]/)[0])}</b> <span>Level ${p.lvl}${tr.map(r=>' · '+esc(TRAITNAME[r]||r)).join('')}</span></div>`+

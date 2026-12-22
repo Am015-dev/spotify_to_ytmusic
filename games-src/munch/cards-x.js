@@ -43,7 +43,7 @@ enh('moonsilver','silver','Silver-Plated',5,1);enh('sandwich','fed','Full of San
 cu('pile','gifts','Open Treasure Chest','Each rival takes one of your treasure cards, in play or in hand.',[['hippo']],{pub:1});
 cu('loophole','rules','New House Rules','Everyone loses a level.',[['alllvl']],{pub:2});
 cu('garlic','stink','Garlic Cloud','Nobody will help you in your next fight.',[['pers']],{pub:2,pers:{nohelp:1,once:1}});
-cu('tiny','boots','Tiny Boot Trouble','Lose the footgear you wear. With none, lose a level.',[['itemOr','footW',1]]);
+cu('tiny','boots','Tiny Boot Trouble','Your feet swell. Footgear does nothing for you. It lasts until you shake it off.',[['pers']],{pers:{noslot:'foot'}});
 i('halberd','cutlery','Cutlery on a Pole','2h',4,600,'Orcs only. A pole.',{req:'orc',tags:['pole']});
 i('cudgel','club','Bearded Club','1h',3,400,'Orcs only.',{req:'orc'});
 i('stompy','spikes','Iron-Toed Boots','foot',3,600,'Not for Elves.',{req:'!elf'});
@@ -107,12 +107,12 @@ s('toads','toad','Jumping Toad',1,400,'A steed. +2 to run away.',{run:2});
 s('hexgoose','goose','Battle Goose',3,500,'A steed.');
 h('wallshield','squire','Squire behind a Shield','A hireling. +1, and carries one extra Big item.',{b:1,bigx:1});
 h('favor','monk','Cheerful Monk','A hireling. +1, or +3 against undead.',{b:1,vu:2});
-h('dwarf','carrier','Dwarf with a Backpack','A hireling. Carries two extra Big items.',{b:0,bigx:2});
-h('amazon','guard','Shield-Maid for Hire','A hireling. +2 in every fight.',{b:2});
+h('dwarf','carrier','Dwarf with a Backpack','A hireling. Carries two extra Big items.',{b:0,bigx:2,hr:'dwarf'});
+h('amazon','guard','Shield-Maid for Hire','A hireling. +2 in every fight.',{b:2,hs:'f'});
 h('nerd','prof','Goblin Professor','A hireling. +1, and +1 to run away.',{b:1,run:1});
 h('twin','fencer','Red-Coated Fencer','A hireling. +2 in every fight.',{b:2});
 h('heist','burglar','Masked Helper','A hireling. Win a fight on your turn: 1 extra treasure.',{b:0,tr:1});
-h('porter','budget','Budget Goblin','A hireling. Carries nothing, but takes the fall for you.',{b:0,pub:2});
+h('porter','budget','Budget Goblin','A hireling. Carries nothing, but takes the fall for you.',{b:0,never:1,pub:2});
 m('hexrust','knight','Rusty Whirling Knight',8,2,'Undead. +3 against Warriors.','Your armor rusts away. Lose it and a level.',[['item','armorW'],['lvl',1]],{undead:true,vs:[{cls:'warrior',b:3}]});
 m('hexhen','hen','Man under a Hen',2,1,'','Pecked: lose a level.',[['lvl',1]]);
 m('hexsmall','sack','Goblin Sack-Thief',4,2,'+3 against Dwarves.','Lose a small item of your choice.',[['pick','small']],{vs:[{race:'dwarf',b:3}]});
@@ -127,9 +127,9 @@ enh('stubby','plated','In Dwarven Armor',5,1);enh('pergola','toothy','All Teeth'
 cu('hextax','payroll','Goblin Payroll','Your hireling quits. With none, lose a level.',[['hireOr',1]]);
 cu('hexsock','bolt','Bolting Goblin','He spooks your steed and it runs off. With none, lose a level.',[['steedOr',1]]);
 cu('paste','glue','Glue Underfoot','-2 the next time you run away.',[['pers']],{pers:{run:-2,once:1},pub:1});
-i('sneakers','hooves','Winged Horseshoes','-',2,300,'For your steed: counts only while you ride one. +1 to run away.',{req:'steed',run:1,gear:1,pub:1});
-i('hotsauce','pepper','Pepper for Your Steed','-',3,400,'For your steed: counts only while you ride one. Fire and flame.',{req:'steed',tags:['fire'],gear:1,pub:1});
-i('stepstool','steps','Mounting Steps','-',2,300,'For your steed: counts only while you ride one.',{req:'steed',gear:1});
+i('sneakers','hooves','Winged Horseshoes','-',2,300,'For the steed you ride. It stays on that steed for good. +1 to run away.',{req:'steed',run:1,gear:1,pub:1});
+i('hotsauce','pepper','Pepper for Your Steed','-',3,400,'For the steed you ride. It stays on that steed for good. Fire and flame.',{req:'steed',tags:['fire'],gear:1,pub:1});
+i('stepstool','steps','Mounting Steps','-',2,300,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1});
 i('pole','lance','Bent Lance','2h',3,400,'A pole.',{tags:['pole']});
 i('rascal','cutlass','Curvy Cutlass','1h',3,500,'Not for Clerics.',{req:'!cleric'});
 i('gooey','mail','Slimed Chainmail','armor',2,300,'');
@@ -146,7 +146,7 @@ s('leech','worm','Lovestruck Worm',2,400,'A steed.');
 s('duckbill','duck','Duck-Bear with a Saddle',4,700,'A steed.');
 s('sniffer','nose','Flying Purple Nose',1,300,'A steed. +2 to run away.',{run:2});
 h('hexsock','runner','Fast Goblin Runner','A hireling. +1, and +1 to run away.',{b:1,run:1});
-h('wizard','oldwiz','Old Wizard for Hire','A hireling. +2 in every fight.',{b:2});
+h('wizard','oldwiz','Old Wizard for Hire','A hireling. +1, and holds one item a Wizard may use.',{b:1,carry:'wizard',hc:'wizard'});
 m('twins','laugh','The Laughing Twins',16,4,'Undead. -2 against Wizards and Bards. -5 if you bring fire or flame.','Lose your headgear. With none, you die laughing.',[['headOrDie']],{lv:2,undead:true,vs:[{any:['wizard','bard'],b:-2},{tag:'fire',b:-5}],pub:2});
 m('hound','mutt','Stick-Crazed Mutt',1,1,'','A slobbery nip: lose a level.',[['lvl',1]]);
 m('hexgrab','hands','Too Many Hands',8,2,'+3 against Thieves.','The players beside you each take a random card from your hand.',[['grab']],{vs:[{cls:'thief',b:3}]});
@@ -169,7 +169,7 @@ i('dame','ribbon','Ribbon Sword','1h',2,300,'');
 i('swash','pirate','Pirate Door Shield','1h',3,500,'Not for Clerics.',{req:'!cleric'});
 i('flipflops','clover','Clover Sandals','foot',1,400,'+1 to run away.',{run:1});
 i('moonsilver','moon','Shiny Moon Armor','armor',4,800,'Not for Thieves.',{big:true,req:'!thief'});
-i('leggings','stripes','Striped Steed Trousers','-',2,300,'For your steed: counts only while you ride one.',{req:'steed',gear:1,cp:2,pub:1});
+i('leggings','stripes','Striped Steed Trousers','-',2,300,'For the steed you ride. It stays on that steed for good.',{req:'steed',gear:1,cp:2,pub:1});
 o('vanish','violet','Violet Bottle',3,200,'+3 to either side in any fight.');
 o('garlic','breath','Garlic Bottle',2,100,'+2 to either side in any fight.');
 o('hugjuice','love','Big Heart Bottle',4,300,'+4 to either side in any fight.');
@@ -179,12 +179,12 @@ X='e';// ---- Shifting Cellars: portals (door cards). The dungeons themselves ar
 const p=(pic,ref,pk,n,x,pub)=>reg(Object.assign({ref,pic,d:'door',t:'special',sp:'portal',pk,n,cp:2,x},pub?{pub}:{}));
 p('m:back-door','red','new','The Red Door','Everyone walks into a new dungeon.');
 p('rod','rubble','cave','Rubble Slide','Pick a rival to lose a level. Then a new dungeon.',2);
-p('twin','mirror','loot','The Mirror Door','You draw a treasure. Then a new dungeon.');
+p('twin','mirror','loot','The Mirror Door','You draw a treasure. A new dungeon opens beside the old one: both count.');
 p('pole','tunnel','low','The Long Tunnel','The lowest-level players go up a level. Then a new dungeon.',1);
 p('hexsock','shortcut','pick','Goblin Shortcut','Look at two dungeons and pick the next one.');
 p('fishing','sign','stay','Signpost to Nowhere','You walk in a circle. The dungeon stays. Draw a treasure.',1);
 p('favor','light','out','Ray of Daylight','You leave the dungeon. No dungeon rule until the next portal.',1);
-p('hexgust','wind','doors','Whirlwind Ride','Everyone draws a door card. Then a new dungeon.');
+p('hexgust','wind','doors','Whirlwind Ride','Everyone draws a door card. A new dungeon opens beside the old one: both count.');
 })();
 // ---- the dungeon deck (18). x = the rule in one sentence; tag = what the table shows where it matters. ----
 const DUNS=[
@@ -196,7 +196,8 @@ const DUNS=[
  {k:'tavern',n:'The Tavern Table',pic:'m:table-tavern',enter:'treat',tag:'',x:'Everyone draws a treasure on the way in. No other rule.',pub:2},
  {k:'pool',n:'The Flooded Cave',pic:'fishing',mon:2,tag:'monsters +2',x:'Every monster is 2 stronger.'},
  {k:'glue',n:'The Glue Corridor',pic:'paste',run:-1,tag:'-1 to run',x:'Everyone has -1 to run away.',pub:1},
- {k:'wind',n:'The Windy Passage',pic:'hexgust',run:1,tag:'+1 to run',x:'Everyone has +1 to run away.'},
+ // with the epic rules this one also gives everybody the epic powers [public: one dungeon does]
+ {k:'wind',n:'The Windy Passage',pic:'hexgust',run:1,epic:1,get tag(){return ep()?'epic powers, +1 to run':'+1 to run'},get x(){return ep()?'Everyone has the epic powers, at any level, and +1 to run away.':'Everyone has +1 to run away.'}},
  {k:'beetle',n:'The Beetle Floor',pic:'l2',kill:1,tag:'levels only from kills',x:'You only go up levels by killing monsters.',pub:2},
  {k:'mirror',n:'The Mirror Gallery',pic:'hexsex',enter:'sex',leave:'sex',tag:'sexes swapped',x:'Everyone changes sex, and back again on the way out.',pub:1},
  {k:'tree',n:'The Old Family Tree',pic:'hexrace',elf:1,tag:'all are Elves',x:'Everyone is also an Elf: +1 to run, +1 level for helping a kill.',pub:2},
