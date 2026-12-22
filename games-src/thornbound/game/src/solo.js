@@ -110,10 +110,19 @@ function seed(){
   return s*100+50+sim.seeds.shift();
 }
 
+// Open the Will card (and the Root card with graft 14a) when they are not open yet. Called at the start of the bidding (graft 13a) or by bid().
+function open(){
+  const sim=TB.internal.G.sim;
+  if(!sim)return;
+  if(sim.cw<0)sim.cw=sim.will.shift();
+  if(has(14,'a')&&sim.cr<0)sim.cr=sim.root.shift();
+}
+
 // The bid: take a Kingdom Card by steal (Will cards with st) or from the road, then place it or use the seed.
 function bid(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const W=S.WILL[sim.cw=sim.will.shift()];
+  if(sim.cw<0)open();
+  const W=S.WILL[sim.cw];
   const suits=W.r.map(r=>S.SUIT_OF_REGION[r]);
   const str=G.bstr[s];
   let kc=null;
@@ -222,7 +231,8 @@ function place(){
 // Spring: Briars grow in the Root card's Regions, then Supporters move to the board's Regions.
 function spring(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const R=S.ROOT[sim.cr=sim.root.shift()];
+  if(sim.cr<0)sim.cr=sim.root.shift();
+  const R=S.ROOT[sim.cr];
   let n=S.THORNS[sim.main-1].briars;
   if(has(2,'a'))n=Math.min(n,Math.max(1,n-1));
   else if(has(2,'b'))n=Math.min(3,n+1);
@@ -878,7 +888,7 @@ function view(sim,deck,downs){
   return J;
 }
 
-TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
+TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
   on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions

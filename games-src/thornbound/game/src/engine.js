@@ -234,7 +234,7 @@ AG.applause=d=>{if(d.left.length<=1){G.order=d.chosen.concat(d.left);if(G.sim)TB
 PICKH.applause=(seat,opt,d)=>{const left=d.left.filter(x=>x!==opt.who);now('applause',{seat:d.seat,left,chosen:d.chosen.concat([opt.who])})};
 // ---------------------------------------------------------------- spring: bids
 SIM.bid={ans(q,seat,opt){const P=G.pl[seat];detach(opt.id);P.bid=opt.id;return true},fin(){}};
-AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;if(G.sim)G.pl[G.sim.s].bid=TB.solo.seed();const seats=G.order.filter(s=>G.pl[s].hand.length);if(!seats.length)return;
+AG.bidPlace=()=>{G.phase='spring';G.step='bid';G.bidRev=false;G.taken=false;if(G.sim){G.pl[G.sim.s].bid=TB.solo.seed();if(TB.solo.has(13,'a'))TB.solo.open();}const seats=G.order.filter(s=>G.pl[s].hand.length);if(!seats.length)return;
   const q=mkq('bid','Choose a card from your hand to bid with. It stays secret until everyone has chosen.',seats,true);q.t='simul';q.h='bid';
   for(const s of seats)q.o[s]=G.pl[s].hand.map(id=>({t:'bid',k:'b:'+id,id,label:'Bid with '+cardLbl(id)}));G.q=q};
 function bidStrOf(seat){const P=G.pl[seat];if(P.bid==null)return -1;let s=strOf(P.bid);if(holds(seat,5))s+=5;return s}
@@ -512,7 +512,7 @@ function orderThen(seat,ids,where,draw){if(ids.length<=1||ids.length>4){placeOrd
   askSel(seat,'order','Put these cards '+(where==='top'?'on top of':'at the bottom of')+' your deck in the order you choose (first chosen goes '+(where==='top'?'on top)':'under first)')+'.',ids.map(id=>({v:id,label:cardLbl(id)})),'orderCards',{where,draw},{min:ids.length,max:ids.length})}
 SELH.orderCards=(seat,ch,d)=>placeOrdered(seat,ch,d.where,d.draw);
 // ---------------------------------------------------------------- SPRING actions
-act('supp','spring',seat=>{const b=G.pl[seat].supp.b;if(!b)return[];const o=[];for(let r=0;r<NREG;r++)for(let n=1;n<=b;n++)o.push({id:r+'n'+n,p:{r,n},label:'Place '+n+' Supporter'+(n>1?'s':'')+' on '+regionName(r)});return o},
+act('sol:stores','spring',seat=>{if(!G.sim||!TB.solo.has(16,'a')||isSim(seat)||usedK(seat,'sol:stores')||G.sim.cache<0)return[];const o=[];G.pl[seat].tac.forEach((t,i)=>{if(t.ex&&!t.burn)o.push({id:'tac'+i,p:{i},label:'Stores: ready '+D.TACTICS[G.pl[seat].fac][i].nm+' again (with its markers)'})});return o},(seat,p)=>{const t=G.pl[seat].tac[p.i],def=D.TACTICS[G.pl[seat].fac][p.i];t.ex=false;if(def.mk>0)t.mk=def.mk;useK(seat,'sol:stores');G.sim.cache+=2;lg(nm(seat)+' readies a Tactic (Stores).',seat)});act('supp','spring',seat=>{const b=G.pl[seat].supp.b;if(!b)return[];const o=[];for(let r=0;r<NREG;r++)for(let n=1;n<=b;n++)o.push({id:r+'n'+n,p:{r,n},label:'Place '+n+' Supporter'+(n>1?'s':'')+' on '+regionName(r)});return o},
   (seat,p)=>{const s=G.pl[seat].supp;s.b-=p.n;s.r[p.r]+=p.n;lg(nm(seat)+' places '+p.n+' Supporter'+(p.n>1?'s':'')+' in '+regionName(p.r)+'.',seat)});
 tactic('nob_t1','spring',()=>[{label:'Salt Levy: your Supporters give 2 Strength. They stay on the Map in Winter'}],seat=>{G.rm.masonry.push(seat)});
 tactic('nob_t2','spring',seat=>{const o=[];for(let r=0;r<NREG;r++)if(G.reg[r].up.some(id=>own(id)===seat&&eff(id).ar==='war_machine'))o.push({id:r,p:{r},label:'Closed Gates: lock '+regionName(r)+'. Rivals cannot add, move or swap cards into it'});return o},(seat,p)=>{G.rm.lock[p.r]=seat});
