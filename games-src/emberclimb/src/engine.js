@@ -98,7 +98,7 @@
     G.gentle = opt.gentle ? 1 : 0; if (G.gentle) { var GM = D.GENTLE; G.hs.forEach(function (h) { h.mhp *= GM.hp; h.hp = h.mhp; }); for (var i = 0; i < GM.pots && G.pots.length < G.pslots; i++) G.pots.push(GM.pot); }
     G.fl = opt.floors || 0; G.ehp = opt.hpPct || 100; G.fix = opt.hpPct ? 1 : 0; G.acts = opt.acts === 4 || opt.final ? 4 : Math.max(1, Math.min(3, opt.acts || 1)); G.act = 1; if (opt.startAct > 1) { G.act = Math.min(4, opt.startAct | 0); G.acts = Math.max(G.acts, G.act); }
     G.k4 = G.acts === 4 && !(opt.startAct > 1) ? 1 : 0;   // the finale needs the three keys
-    G.lastStand = opt.lastStand ? 1 : 0; if (opt.relic && !has(opt.relic)) gainRelic(opt.relic, 0);
+    G.lastStand = opt.lastStand ? 1 : 0; G.seq = opt.seq ? 1 : 0; if (opt.relic && !has(opt.relic)) gainRelic(opt.relic, 0);
     startAct(opt.boss);
     if (opt.bless) { var dk = shuffle(D.BLESS.map(function (b, i) { return i; }).filter(function (i) { return !noCl(D.BLESS[i]); })); G.evn = { bl: G.hs.map(function (h, i) { return dk[i]; }), who: 0, res: null, start: 1, out: [] }; G.scr = 'event'; bless(); }
     return G;
@@ -146,7 +146,7 @@
   function alive() { return G.b ? G.b.en.filter(function (e) { return !e.dead; }) : []; }
   function aliveHs() { return G.hs.filter(function (h) { return !h.dead; }); }
   function rowH(r) { return G.hs.filter(function (h) { return h.row === r; })[0]; }
-  function foeHero(e) { var n = G.hs.length, h = rowH(e.row % n); if (h && !h.dead) return h; for (var d = 1; d < n; d++) { h = rowH(e.row - d); if (h && !h.dead) return h; h = rowH(e.row + d); if (h && !h.dead) return h; } return aliveHs()[0]; }   // a fallen hero's foes turn to the next row
+  function foeHero(e) { var n = G.hs.length, h = rowH(e.row % n); if (h && !h.dead) return h; for (var d = 1; d < n; d++) { h = rowH(e.row % n + d); if (h && !h.dead) return h; } for (d = 1; d < n; d++) { h = rowH(e.row % n - d); if (h && !h.dead) return h; } return aliveHs()[0]; }   // a fallen hero's foes turn to the next row
   function rowOf(e) { return alive().filter(function (t) { return isBoss(t) || (e && !isBoss(e) ? t.row === e.row : t.row === bestRow()); }); }
   function bestRow() { var s = {}, b = 0, n = -1; alive().forEach(function (e) { if (!isBoss(e)) s[e.row] = (s[e.row] || 0) + 1; }); Object.keys(s).forEach(function (r) { if (s[r] > n) { n = s[r]; b = +r; } }); return b; }
   function st(o, k) { return o.st[k] || 0; }
@@ -234,10 +234,13 @@
   function lowest() { return alive().sort(function (a, b) { return a.hp + a.blk - b.hp - b.blk; })[0]; }
   function check() { if (G.scr === 'battle' && G.b && !alive().length) winBattle(); }
   // ---------- orbs: Lightning 1 at the end of the turn, 2 evoked; Frost 1 and 1 Block; Dark 3 evoked, +1 per Power in play
-  function slots(h) { return 3 + (h.pw.slots || 0); }
+  function slots(h) { return (h.k === 'a' ? 3 : own(h, 'prism-shard') ? 2 : 0) + (h.pw.slots || 0); }
+  // a card of the Automaton's orbs or the Monk's stances in another hero's deck brings the special relic
+  function borrows(h, c) { var d = D.CARDS[c.id]; return d.hero !== h.k && (d.hero === 'a' && /"(chan|chanX|chandie|storm)"/.test(JSON.stringify([d.ops, d.up])) || d.hero === 'm' && /"stance"/.test(JSON.stringify([d.ops, d.up]))); }
+  function shards() { G.hs.forEach(function (h) { if (!own(h, 'prism-shard') && h.deck.some(function (c) { return borrows(h, c); })) { h.rel.push('prism-shard'); fx('relic', hx(h), 0, 'prism-shard'); } }); }
   function chan(h, k) {
     var n = 0; G.hs.forEach(function (x) { x.orbs.forEach(function (o) { if (o.k === k) n++; }); });
-    if (h.orbs.length >= slots(h)) { run(h, [['evoke', 1], ['chan', k]]); return; } if (n >= CAP.orb[k]) return; h.orbs.push({ k: k, v: k === 'D' ? darkV(h) : 0 }); fx('orb', hx(h), 0, k);
+    if (slots(h) < 1) return; if (h.orbs.length >= slots(h)) { run(h, [['evoke', 1], ['chan', k]]); return; } if (n >= CAP.orb[k]) return; h.orbs.push({ k: k, v: k === 'D' ? darkV(h) : 0 }); fx('orb', hx(h), 0, k);
   }
   function darkV(h) { return 3 + Object.keys(h.pw).length + (h.pw.evokeup || 0) + (h.pw.darkup || 0); }
   function evokeOne(h, o) {
@@ -380,7 +383,7 @@
     G.b.en.slice().forEach(function (e) { var d = FD(e), k = 0; if (e.late) { rise(e); return; } if (!e.dead || !d.split || e.splitDone) return; e.splitDone = 1; aliveHs().forEach(function (h) { d.split.forEach(function (id) { var s = mkEnemy(id, h.row); if (!s) return; s.spawn = 1; k++; if (s.id === 'bile-blob' && (ascv(d) || {}).blobStr) addSt(s, 'str', 1); G.b.en.push(s); }); }); fx('split', ex(e), k, e.id); });
   }
   function startBattle(kind, o) {
-    o = o || {}; var en = [], n = G.hs.length, rw = [], a = Math.min(3, G.act), add = function (ids, r) { ids.forEach(function (id) { var m = mkEnemy(id, r); if (m) en.push(m); }); }; resetCombat(); G.sup = {}; G.b0first = 0;
+    shards(); o = o || {}; var en = [], n = G.hs.length, rw = [], a = Math.min(3, G.act), add = function (ids, r) { ids.forEach(function (id) { var m = mkEnemy(id, r); if (m) en.push(m); }); }; resetCombat(); G.sup = {}; G.b0first = 0;
     if (G.tutHp && G.tutHp[G.floor]) G.ehp = G.tutHp[G.floor];
     if (G.tutEnc && G.tutEnc[G.floor]) { add(G.tutEnc[G.floor], 0); rw = [{ g: 1, c: 1 }]; }
     else if (kind === 'm') {
@@ -396,11 +399,19 @@
   }
   function beginRound() {
     var b = G.b, ops = []; b.turn++; b.ph = 'p'; b.cur = -1; b.la = null; b.lc = null; if (pendingSplit()) doSplits(); if (alive().some(function (e) { return FD(e).regrow; })) b.en.forEach(function (e) { if (e.dead && FD(e).regrow) back(e, FD(e).regrow, 'grows back'); });
-    G.hs.forEach(function (h, i) { if (h.dead) return; h.done = 0; if (b.turn > 1 && !h.pw.barricade) { if (h.fl.bk === 1) h.fl.bk = 2; else h.blk = 0; } });
+    var seq = G.seq && G.hs.length > 1; b.on = {}; G.hs.forEach(function (h, i) { if (h.dead) return; h.done = 0; if (!seq) clearBlk(h); });
+    if (seq) { b.stk.push({ h: 0, ops: [['plans']].concat(turnOps(seatOrder()[0], 1), [['go']]), i: 0, sys: 1 }); return; }
     aliveHs().forEach(function (h) { ops.push(['as', G.hs.indexOf(h), [['reset']].concat(h.pw.foresight ? [['scry', h.pw.foresight]] : [], [['hand5']])]); }); ops.push(['plans'], ['die'], ['faces']); aliveHs().forEach(function (h) { ops.push(['as', G.hs.indexOf(h), [['sot'], ['dierel']]]); }); aliveHs().forEach(function (h) { h.face = 0; if (alive().some(function (e) { return FD(e).facing; })) ops.push(['as', G.hs.indexOf(h), [['facing']]]); }); ops.push(['go']);
     b.stk.push({ h: 0, ops: ops, i: 0, sys: 1 });
   }
-  var exec0 = exec; exec = function (h, o, f) { if (o[0] === 'as') { if (!G.hs[o[1]].dead) run(G.hs[o[1]], o[2]); } else if (o[0] === 'go') { nextTurn(); } else exec0(h, o, f); };
+  function clearBlk(h) { if (G.b.turn > 1 && !h.pw.barricade) { if (h.fl.bk === 1) h.fl.bk = 2; else h.blk = 0; } }
+  // optional rule, sequential turns: the bottom row starts, then the rows above; block, cards, energy and triggers happen on your own turn, the die is rolled in the first turn of the round only
+  function seatOrder() { return aliveHs().sort(function (a, b) { return b.row - a.row; }); }
+  function turnOps(h, first) {
+    var i = G.hs.indexOf(h); G.b.on[i] = 1; h.face = 0;
+    return [['as', i, [['unblk'], ['reset']].concat(h.pw.foresight ? [['scry', h.pw.foresight]] : [], [['hand5']])]].concat(first ? [['die'], ['faces']] : [], [['as', i, [['sot'], ['dierel']]]], alive().some(function (e) { return FD(e).facing; }) ? [['as', i, [['facing']]]] : []);
+  }
+  var exec0 = exec; exec = function (h, o, f) { if (o[0] === 'unblk') clearBlk(h); else if (o[0] === 'as') { if (!G.hs[o[1]].dead) run(G.hs[o[1]], o[2]); } else if (o[0] === 'go') { nextTurn(); } else exec0(h, o, f); };
   function resetTurn(h) {
     h.fl.zero = 0;
     var left = own(h, 'frozen-milk') && G.b.turn > 1 ? h.en : 0, boss = 0; h.rel.forEach(function (r) { boss += D.RELICS[r].en || 0; }); h.en = Math.min(CAP.en, 3 + boss + (h.pw.fusion || 0) + left); h.tn = tn0(); h.rl = 0; h.gh = 0; if (own(h, 'pain-mark') && h.hp > 6) h.hp = 6;
@@ -427,11 +438,14 @@
     if (o[0] === 'curno') { if (k === 'p') potBack(id); else G.rk.unshift(id); return; } if (k === 'p') { G.gold -= D.POTIONS[id].p; G.pots.push(id); } else { G.gold -= D.RELICS[id].p; gainRelic(id, hi); }
   }
   function topRelic() { var id = G.rk.pop(); if (id === 'lucky-coin') { G.rk.unshift(id); id = G.rk.pop(); } return id; }   // the coin is never for sale
-  function nextTurn() { var c = -1; G.hs.forEach(function (h, i) { if (c < 0 && !h.dead && !h.done) c = i; }); if (c >= 0) { G.b.cur = c; return; } poisonTick(); if (G.scr !== 'battle') return; alive().forEach(function (e) { if (e.beat) aliveHs().forEach(function (h) { if (G.scr !== 'battle') return; fx('hitme', hx(h), e.beat, 'beat'); hurtHero(h, e.beat); }); }); if (G.scr !== 'battle') return; G.b.ph = 'e'; G.b.cur = -1; order(); }
+  function nextTurn() {
+    var c = -1; G.hs.forEach(function (h, i) { if (c < 0 && !h.dead && !h.done) c = i; });
+    if (G.seq && G.hs.length > 1) { var w = seatOrder().filter(function (h) { return !h.done; })[0]; c = w ? G.hs.indexOf(w) : -1; if (c >= 0 && !G.b.on[c]) { G.b.cur = -1; G.b.stk.push({ h: 0, ops: turnOps(w).concat([['go']]), i: 0, sys: 1 }); return; } }
+    if (c >= 0) { G.b.cur = c; return; } poisonTick(); if (G.scr !== 'battle') return; alive().forEach(function (e) { if (e.beat) aliveHs().forEach(function (h) { if (G.scr !== 'battle') return; fx('hitme', hx(h), e.beat, 'beat'); hurtHero(h, e.beat); }); }); if (G.scr !== 'battle') return; G.b.ph = 'e'; G.b.cur = -1; order(); }
   function eot(h) {
-    var p = h.pw, o = [], k; h.orbs.slice().forEach(function (x) { orbEnd(h, x); }); if (p.loop && h.orbs.length) { var b = h.orbs.filter(function (x) { return x.k !== 'D'; })[0]; for (k = 0; b && k < p.loop; k++) orbEnd(h, b); }
+    var p = h.pw, o = [], k; if (own(h, 'dull-rock') && !h.blk) { rel(h, 'dull-rock'); gain(h, 1); } h.orbs.slice().forEach(function (x) { orbEnd(h, x); }); if (p.loop && h.orbs.length) { var b = h.orbs.filter(function (x) { return x.k !== 'D'; })[0]; for (k = 0; b && k < p.loop; k++) orbEnd(h, b); }
     if (G.scr !== 'battle') return; if (p.metal) gain(h, p.metal); if (p.water && h.stance === 'c') gain(h, p.water); powUses(h).forEach(function (k) { o = o.concat(powOps(h, k)); }); if (p.omega) o.push(aim(['rawrow', p.omega])); if (p.flair && !h.hand.length) o.push(aim(['rawrow', p.flair])); if (p.bomb && !--p.bombT) o.push(['bombs', p.bomb]);
-    if (G.scr !== 'battle') return; h.rel.forEach(function (r) { if (D.RELICS[r].eot) { rel(h, r); o = o.concat(D.RELICS[r].eot); } }); if (own(h, 'dull-rock') && !h.blk) { rel(h, 'dull-rock'); o.push(['blk', 1]); } run(h, o);
+    if (G.scr !== 'battle') return; h.rel.forEach(function (r) { if (D.RELICS[r].eot) { rel(h, r); o = o.concat(D.RELICS[r].eot); } }); run(h, o);
   }
   // Powers that work once a turn when their hero wants (the end of the turn does what is left), and end-of-turn damage: the player aims
   function aim(op) { return op[0] === 'rawrow' && rowsUp() < 2 ? op : ['foe', op]; }
@@ -647,7 +661,7 @@
       if (p) { src(p).forEach(function (x, i) { if (okPick(p, i)) m.push({ t: 'ch', i: i }); }); if (p.n >= p.min || !m.length) m.push({ t: 'ch', i: -1 }); return m; }
       if (G.b.cur < 0) return m; var h = G.hs[G.b.cur], hi = G.b.cur, al = []; G.b.en.forEach(function (e, i) { if (!e.dead) al.push(i); });
       h.hand.forEach(function (c, i) { if (!canPlay(h, c)) return; if (eff(c).tgt) al.forEach(function (t) { m.push({ t: 'play', h: hi, c: i, e: t }); }); else m.push({ t: 'play', h: hi, c: i }); }); if (h.shiv && !h.tn.nop) al.forEach(function (t) { m.push({ t: 'shiv', e: t }); });
-      G.pots.forEach(function (p, i) { var P = D.POTIONS[p]; if (P.auto || p === 'fortune-die') return; if (P.tgt) al.forEach(function (t) { m.push({ t: 'pot', p: i, e: t }); }); else m.push({ t: 'pot', p: i }); }); if (h.mir > 0) m.push({ t: 'mir' }); if (h.cub > 0) m.push({ t: 'cube' }); m = m.concat(useMoves(h, hi)); powUses(h).forEach(function (k) { m.push({ t: 'pw', k: k }); }); G.hs.forEach(function (x, i) { if (i !== hi && !x.dead && !x.done) m.push({ t: 'swap', h: i }); }); m.push({ t: 'end' });
+      G.pots.forEach(function (p, i) { var P = D.POTIONS[p]; if (P.auto || p === 'fortune-die') return; if (P.tgt) al.forEach(function (t) { m.push({ t: 'pot', p: i, e: t }); }); else m.push({ t: 'pot', p: i }); }); if (h.mir > 0) m.push({ t: 'mir' }); if (h.cub > 0) m.push({ t: 'cube' }); m = m.concat(useMoves(h, hi)); powUses(h).forEach(function (k) { m.push({ t: 'pw', k: k }); }); if (!(G.seq && G.hs.length > 1)) G.hs.forEach(function (x, i) { if (i !== hi && !x.dead && !x.done) m.push({ t: 'swap', h: i }); }); m.push({ t: 'end' });
     }
     else if (G.scr === 'reward') {
       var r = G.rw; r.pots.forEach(function (p, i) { if (!r.took['p' + i] && G.pots.length < G.pslots) m.push({ t: 'takepot', i: i }); }); (r.relics || []).forEach(function (id, i) { if (!r.took.relic && !r.took['r' + i]) m.push({ t: 'relic', i: i }); });
@@ -661,6 +675,7 @@
   }
   function performMove(mv) {
     if (!G || !mv) return false; if (mv.t === 'toss') { if (!G.pots[mv.p]) return false; potBack(G.pots.splice(mv.p, 1)[0]); return true; }   // discard a potion on any screen; not in validMoves, so bots never do
+    if (mv.t === 'rows') return switchRows(mv.h, mv.j);   // any screen of the map between two fights; not in validMoves, so bots never shuffle for nothing
     var js = JSON.stringify(mv); if (!validMoves().some(function (v) { return JSON.stringify(v) === js; })) return false; var h;
     switch (mv.t) {
       case 'go': enterNode(mv.n); break; case 'play': play(mv.h, mv.c, mv.e); break; case 'pot': usePot(mv.p, mv.e); break; case 'td': doTd(mv); break; case 'dm': dieMove(mv); pump(); break; case 'ch': choose(mv.i); check(); pump(); break;
@@ -677,6 +692,7 @@
     }
     return true;
   }
+  function switchRows(a, b) { var A = G.hs[a], B = G.hs[b]; if (G.scr !== 'map' || !A || !B || A === B || A.dead || B.dead) return false; var r = A.row; A.row = B.row; B.row = r; return true; }
   function restDone(hi) { G.rest.todo.splice(G.rest.todo.indexOf(hi), 1); if (!G.rest.todo.length) leaveNode(); }
   function restHeal(h) { return (G.gentle ? D.GENTLE.rest : 3) + (own(h, 'healing-moss') ? 3 : 0); }
   // ---------- for the screen

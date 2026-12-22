@@ -83,10 +83,12 @@ var PAGES = [
   ['table', [['Players', 'Map', 'Market cards'], ['2', 'Small', '15'], ['3', 'Large, or small', '21'], ['4', 'Large, or small', '26'], ['5', 'Large', '30']]],
   ['line', 'Small map: 11 regions, 25 cities. Large map: 12 regions, 30 cities.'],
   ['line', 'Each rival can be the computer, or share one device.']] },
+ { id: 'extra', title: 'Extra rules you may switch on', blocks: [
+  ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
+  ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],
+  ['line', 'Both are off until you switch them on: title, <b>Boxes and maps</b>.']] },
  { id: 'about', title: 'About this version', blocks: [
   ['line', 'Names, pictures and texts are ours.'],
-  ['line', 'Not certain: the tax coins of brick and wine, and the goods of the five D cities on the large map. They are our best reading.'],
-  ['line', 'Left out: the optional early scoring for a first game, and the published expansions with other maps.'],
   ['note', 'Icons by Delapouite, Lorc and Sbed from game-icons.net, CC BY 3.0. Fonts: Cinzel and Alegreya Sans, SIL Open Font License.']] }];
 GXR.init({ key: 'via-tessera', title: 'How to play', pages: PAGES,
   colors: { paper: '#f7f0e1', ink: '#2a1c12', soft: '#594332', line: '#ddceae', head: '#4a3020', headInk: '#fff8ec', go: '#f0c04e', goInk: '#2a1c12', tile: '#ebdfc8' } });
