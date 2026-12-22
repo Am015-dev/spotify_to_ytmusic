@@ -38,6 +38,7 @@ function aiPlan(k){const psOf=s=>hasUp(s,'u_lull')?0:globalPS(s);const lv=Object
     // wingmen that move after this ship are still at their start positions when it arrives
     const avoid=friends.concat(mine.filter(f=>f!==s&&f.dial==null&&psOf(f)>=psOf(s)).map(f=>({s:f,p:{x:f.x,y:f.y,h:f.h},now:true})));
     for(const o of opts){let v=scorePose(s,o.p,exColor(s,o.m),enemyPoses,avoid,lv);
+      if(s.stuck>=3&&v>-500){v+=rnd(1000)/1000*8;if(enemiesOf(s).some(e=>polyOverlap(corners(o.p,B(s)),corners(e,B(e)))))v-=8}// wedged against an enemy round after round: try something else
       if(lv.look&&v>-500){// hard: also look one round further ahead: can this pose still reach a shot next round?
         let nx=-1e9;for(const m2 of dialOf(s)){if(exColor(s,m2).c==='r'&&(s.stress||exColor(s,o.m).c==='r'))continue;const p2=finalPose(o.p,B(s),m2);if(offBoard(p2,B(s)))continue;let t=0;for(const [e,ps] of enemyPoses)t+=threatTo(s,p2,e,ps[0]);nx=Math.max(nx,t)}v+=Math.max(0,nx)*.7}
       if(v>bv){bv=v;best=o}}

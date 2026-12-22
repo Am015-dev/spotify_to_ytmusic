@@ -18,7 +18,7 @@ In the data every entry carries `pub`: 1 = published function and numbers, `'n'`
 |---|---|---|---|---|
 | Numbers | small whole numbers, a strike deals 1 | everything times 8 | 1, 2, 3 as printed | RB |
 | Health | 10 / 9 / 9 / 9 | 80 / 72 / 72 / 72 | 10 / 9 / 9 / 9, one cube on a track | RB |
-| Normal game | one set of rules | "Gentle", double health, by default | the real rules; "Easy: double HP" is a named choice | RB |
+| Normal game | one set of rules | "Gentle", double health, by default | the real rules; "Easy" is a named choice | RB |
 | Rest | heal 3 or upgrade | heal 12 (Gentle) | heal 3 or upgrade | RB |
 | Player cards | 381 | 110 | 381 (85 / 87 / 85 / 85, 17 Curses, 22 colourless) | RB |
 | Card effects | on the cards | converted by a formula | 285 different cards and the curse and status cards, all as published | RB CD MD |
@@ -61,28 +61,33 @@ In the data every entry carries `pub`: 1 = published function and numbers, `'n'`
 ## Old saves
 `E.migrate` changes names of cards, foes, relics and events that no longer exist. `old-saves.json` holds 34 games of the version before 22 Dec (map, reward, rest, merchant, events, fights in all acts); `rules-test.js` loads each and plays it to the end.
 
-## Difficulty, measured on the real rules
-Nothing in the rules was changed for balance; the only lever is the named Easy mode. Each cell: act 1 beaten / act 2 beaten / climb won.
-- quick: `node bot.js 100 16`, tries 16 ways to play each hand, takes cards by rarity (100 games per line, plus or minus 10 points).
-- plan: `PLAN=6 node bot.js 24 60`, tries every offered card in quick fights against the boss of the act (24 games, plus or minus 20).
-- Easy: `EASY=1 node bot.js 48 16` and `EASY=1 PLAN=4 node bot.js 12 50`.
+## Difficulty, measured on the real rules (22 Dec, second look)
+**Is it us or the game?** Compared step by step with a public copy of the rule book: act change (heal to full, nothing else is given), rewards per hero, one relic per hero from elites and treasure, rest 3 or one upgrade,
+merchant (3 cards a hero, 3 relics, 3 potions, first relic 1 cheaper, one removal per hero), potion limit, Block and energy at the start of the turn, heroes act in any order and hit any row, one die a round: all as ours. No number was changed.
+Two faults of ours found and fixed: (1) while a die changer was on offer, the foes' next moves were hidden, though they are printed on their cards (it cost me the warrior's boss fight); (2) a foe never showed its whole list of moves. Now both are open.
+One crash fixed: Block gained from a foe's lost HP that itself deals damage could end the fight inside its own sum (act 3).
+**Act 2 played by hand**, three climbs from decks the computer had built in act 1, one text table, no undo: warrior reached the Pit Champion with 10 HP and fell in round 8 with 22 of its 80 HP left; rogue reached the Soul Keeper with 7 HP and fell in round 7 with 19 of 57 left;
+automaton beat the Brass Titan in round 7 with 4 HP left. From the same three starts the computer reached the boss in 34 of 36 tries and won 8.
+So the rooms of act 2 are fair; its bosses ask for a deck with a plan, and the computer (and a beginner) does not build one. A stronger searching player did not do better either: the deck decides, not the turn.
+**Easy** is our own named mode: double HP, 3 Healing Draughts, Rest heals 6, foes have 90 / 75 / 65 % of their HP in act 1 / 2 / 3 (moves unchanged). "First game" uses it.
+Beginner = `node bot.js 80 4` (4 tries a turn, cards by rarity), 80 climbs a line, plus or minus 6 to 11 points. Good = `bot.js 40 16` on Easy, 40 climbs. Act 1 beaten / act 2 beaten / climb won.
 
-| Heroes | Real, quick | Real, plan | Easy, quick | Easy, plan |
-|---|---|---|---|---|
-| warrior | 52 / 4 / 2 % | 75 / 8 / 0 % | 94 / 46 / 4 % | 92 / 25 / 0 % |
-| rogue | 47 / 6 / 1 % | 46 / 4 / 0 % | 77 / 31 / 13 % | 92 / 58 / 17 % |
-| automaton | 58 / 9 / 1 % | 88 / 33 / 4 % | 98 / 46 / 27 % | 100 / 75 / 42 % |
-| monk | 31 / 1 / 0 % | 46 / 0 / 0 % | 50 / 6 / 0 % | 92 / 42 / 17 % |
-| warrior + rogue | 24 / 0 / 0 % | 29 / 0 / 0 % | 90 / 27 / 6 % | 100 / 33 / 8 % |
-| automaton + monk | 9 / 0 / 0 % | 25 / 0 / 0 % | 73 / 15 / 4 % | 92 / 0 / 0 % |
-| three heroes | 28 / 0 / 0 % | 50 / 0 / 0 % | 94 / 21 / 0 % | 100 / 50 / 25 % |
-| four heroes | 11 / 0 / 0 % | 17 / 0 / 0 % | 90 / 19 / 0 % | 83 / 0 / 0 % |
+| Heroes | Real, beginner | Easy, beginner | Easy, good |
+|---|---|---|---|
+| warrior | 38 / 1 / 0 % | 88 / 53 / 33 % | 95 / 70 / 45 % |
+| rogue | 30 / 1 / 0 % | 85 / 48 / 21 % | 85 / 68 / 40 % |
+| automaton | 54 / 4 / 0 % | 93 / 65 / 35 % | 100 / 83 / 68 % |
+| monk | 10 / 0 / 0 % | 73 / 24 / 3 % | 80 / 48 / 28 % |
+| warrior + rogue | | 83 / 48 / 26 % | 95 / 53 / 23 % |
+| automaton + monk | | 59 / 19 / 4 % | 90 / 50 / 20 % |
+| three heroes | | 93 / 36 / 20 % | 95 / 63 / 33 % |
+| four heroes | | 84 / 24 / 6 % | 83 / 40 / 23 % |
 
-First full climbs won on the real rules: warrior 2, rogue 1, automaton 1 (quick) and automaton 1 (plan). No computer player has won one on the real rules with two or more heroes; they do not plan as a team, so this is the floor.
-`node sim.js 80` (640 games) and `node sim.js 40 13` (320 games at ascension 13): no stuck game, no broken state.
+The choice screen says it in words. The monk stays the hardest hero, as the rule book says too. Planning player on the real rules (24 climbs each, earlier today): warrior 75 / 8 / 0, rogue 46 / 4 / 0, automaton 88 / 33 / 4, monk 46 / 0 / 0 %.
 
 ## Tests
-- `node rules-test.js`: 311 checks against the published rules, then 120 whole games.
+- `node rules-test.js`: 313 checks against the published rules, then 120 whole games.
 - `node force-test.js`: every card, relic, potion, event answer, blessing, encounter, elite and boss forced into at least 3 games (2,801 runs).
 - `node tools/lessons-test.js` (402x874, 1366x768), `node smoke.js` (390x763, 1440x860): real taps.
-- `node tools/act-taps.js` (`VW=402 VH=724`, or `PC=1 VW=2048 VH=1146`): the planning player chooses, real taps carry it out, act 1 to its end.
+- `node tools/act-taps.js` (`VW=402 VH=724`, or `PC=1 VW=2048 VH=1146`; `FIRST=1` = the big button, `HEROES=ws`, `EASY=1`, `ACT=2`): the planning player chooses, real taps carry it out, to the end of that act.
+- `node tools/tavern/look-test.js`: four sizes, nothing cut off, first draw under 150 ms.

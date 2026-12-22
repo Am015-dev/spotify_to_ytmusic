@@ -868,66 +868,88 @@
     {
      "what": "Repeat card, 1 per player (solo play)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Two-in-one market cards (solo play: decks I to IV)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Starting cards for team play, 6 each for 6 seats",
      "published": 36,
-     "ours": 0,
-     "state": "missing",
+     "ours": 36,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Market cards for team play",
      "published": 30,
-     "ours": 0,
-     "state": "not public",
-     "source": "PHOTO",
-     "note": "22 of 30 are known to be the solo cards; the exact swapped cards are in no public list (searched publisher sheets, rule books, reviews)"
+     "ours": 30,
+     "state": "in",
+     "source": "LIST",
+     "note": "no public list; pinned down by the printed totals: 42 sale cards are 30 solo, 4 for the plain game and 8 team cards, the 4 Wardens and the 4 two-in-one cards worth 1"
     },
     {
      "what": "Sixth colour",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
-     "what": "Archipelago map: cities (no D)",
+     "what": "Archipelago map: cities (A 7, B 8, C 10)",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Archipelago map: roads and sea lanes",
+     "published": 58,
+     "ours": 58,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Two Seas map: cities",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Two Seas map: roads and sea lanes, 1 crossing, 1 double lane",
+     "published": 77,
+     "ours": 77,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Copper Island map: cities",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
+     "source": "PHOTO"
+    },
+    {
+     "what": "Copper Island map: roads and sea lanes",
+     "published": 71,
+     "ours": 71,
+     "state": "in",
      "source": "PHOTO"
     },
     {
      "what": "Card display with other extra costs",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "not public",
+     "source": "BOOK",
+     "note": "the printed costs are in no rule book, sheet or review found (publisher pages, rule books in two languages, two reviews, two searches)"
     }
    ],
    "rules": [
@@ -935,128 +957,136 @@
      "rule": "Six patrons",
      "change": "A seventh, Rose: 2 points per region with 2 or more of your houses, 14 at most per card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Rose: 2 points per region with 2 own houses; 14 at most per card",
      "source": "BOOK"
     },
     {
      "rule": "Seven starting cards",
      "change": "Solo play: an eighth card repeats the card you played before, but never a Patron",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: the Scholar is an eighth starting card; the last played card once more; never a Patron",
      "source": "BOOK"
     },
     {
      "rule": "One card, one action",
      "change": "Two-in-one cards: choose one of the two",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: four two-in-one cards; only its own two roles",
      "source": "BOOK"
     },
     {
      "rule": "Market decks I and II",
      "change": "Potter moves from deck I to deck II; four cards of decks I to IV become two-in-one cards",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: 7 cards in deck I, 8 in deck II, the Potter has moved",
      "source": "BOOK"
     },
     {
      "rule": "Everybody for himself",
      "change": "Teams of 2: one plays a card, the partner does the same action; points are added",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: teams: the partner does the same action; partners add up their points",
      "source": "BOOK"
     },
     {
      "rule": "Own coins only",
      "change": "Teams: missing coins may be taken from the partner, nothing else",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: teams: missing coins come from the partner",
      "source": "BOOK"
     },
     {
      "rule": "Patron",
      "change": "Teams: each partner buys 1 card; refill after both",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Quaestor: one card each, the market refills after both",
      "source": "BOOK"
     },
     {
      "rule": "Censor",
      "change": "Teams: buy 1 card at its printed price, then the partner plays a card alone",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Warden: never another Warden; that card is for the partner alone",
      "source": "BOOK"
     },
     {
      "rule": "Envoy",
      "change": "Teams: not from the partner, and not the same card twice in a round",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Envoy in teams: never from the partner; the same card is not copied twice",
      "source": "BOOK"
     },
     {
      "rule": "Start in the capital",
      "change": "Teams: the second partner starts in any city not next to the capital",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: teams: the second partner starts in a town not next to the capital; two ships",
      "source": "BOOK"
     },
     {
      "rule": "Start coins 5 to 9",
      "change": "Teams: 5, 6 or 7 for both partners",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: teams: 5, 6, 7 coins for both partners",
      "source": "BOOK"
     },
     {
      "rule": "Patron Rose in teams",
      "change": "1 point per region where both partners have a house",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Rose in teams: 1 per region where both have a house",
      "source": "BOOK"
     },
     {
      "rule": "End: one last turn each",
      "change": "Teams: one last turn for every other team",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: teams: the other team has one more turn",
      "source": "BOOK"
     },
     {
      "rule": "Carts use roads only",
      "change": "Two Seas: one sea crossing for carts, 1 step, never stop on it",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: Two Seas: a cart never stops on the crossing; crossing costs 1 step",
      "source": "BOOK"
     },
     {
      "rule": "All cities in play",
      "change": "Two Seas with 2 or 3 players: the B cities may stay out",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: seaseast: 22 cities",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Card asking the partner",
+     "change": "Courier: look at the partner's hand, name a card, he plays any card for both and acts first; it scores for three patrons",
+     "kind": "adds",
+     "state": "in",
+     "test": "rules-test-x.js: Courier: the partner sees the wish; acts first; scores for Eagle, Sickle and Rose",
      "source": "BOOK"
     },
     {
      "rule": "Forum and teams",
      "change": "Tiles belong to one partner; a Herald gives both a tile from the shared number of cards",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test-x.js: forum in teams: the partners share the number of cards",
      "source": "BOOK"
     }
    ]

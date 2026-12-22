@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 
 const DIR = __dirname, SRC_DIR = path.join(DIR, 'game', 'src');
-const FILES = ['data.js', 'geo.js', 'engine.js', 'ai.js', 'camp.js'];
+const FILES = ['data.js', 'exp-data.js','geo.js', 'engine.js', 'ai.js', 'camp.js'];
 const LEVELS = ['easy', 'medium', 'hard'];
 const WORKERS = 4;
 const SET_NAMES = [['river', 'River'], ['ic', 'Taverns'], ['tb', 'Merchants'], ['abb', 'Abbots']];

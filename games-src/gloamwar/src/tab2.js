@@ -151,7 +151,7 @@ T2.pendTg = function (tg, ms, p) {
     if (t === 'mv' || t === 'nz' || t === 'pm') { if (T2.from) { if (m.from === T2.from && !(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); } else if (!froms[m.from]) { froms[m.from] = 1; T2.addR(tg, m.from, m, 'from'); } }
     else if (t === 'atk' || t === 'eatk') { if (!T2.from || m.from === T2.from || !m.from) { if (t === 'eatk' && !T2.from) { if (!froms[m.from]) { froms[m.from] = 1; T2.addR(tg, m.from, m, 'from'); } } else T2.addR(tg, m.to, m, 'atk'); } }
     else if (t === 'rec' || t === 'erec') { if (!(tg.r[m.rid] || []).length) T2.addR(tg, m.rid, m, 'rec'); }
-    else if (t === 'sep' || t === 'place' || t === 'declare') { if (!(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); }
+    else if (t === 'sep' || t === 'slip' || t === 'place' || t === 'declare') { if (!(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); }
     else if (t === 'cm') { if (!(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); }
     else if (t === 'ehit' || t === 'esortie') T2.addR(tg, keyRid(m.r), m, 'atk');
     else if (t === 'ekill') T2.addR(tg, G.C[m.c], m, 'atk');
@@ -212,7 +212,7 @@ T2.tapRegion = function (rid) {
     if (m.a === 'amove' || m.a === 'lmove' || m.a === 'attack' || m.a === 'lattack') { T2.from = rid; T2.sfx('lift'); render(); return true; }
   }
   if (G.pend) {
-    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, m.from, G.pend.d), m.to), charsAt(G, m.from, T2.me()))) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
+    if (m.t === 'mv') { var sp = validMoves(G).filter(function (x) { return x.t === 'mv' && x.from === m.from && x.to === m.to; }); if (sp.length > 1 || sp.length && window.TR && TR.on() && (TR.many(partFor(G, free4(G, m.from, G.pend.d), m.to), charsAt(G, m.from, T2.me())) || TR.ppl(m.from, m.to).length)) { T2.split = sp; T2.sfx('lift'); render(); return true; } T2.play(sp[0] || m); return true; }   // more than one way to split the army: tokens with the number that marches
     T2.play(m); return true;
   }
   if (m.t === 'die' && T2.from) {
@@ -804,7 +804,7 @@ T2.cardZoom = function (cid) {
   var tg = T2.tg, t = tg && tg.card[cid], me = T2.me();
   var act = null;
   if (t) act = function () { T2.play(t.m); };
-  else if (T2.myTurn() && G.phase === 'act' && !G.pend && (G.hand[me] || []).indexOf(cid) >= 0) {   // no die lifted: play it with a die that allows it
+  else if (T2.myTurn() && G.phase === 'act' && !G.pend && handOf(G, me).indexOf(cid) >= 0) {   // no die lifted: play it with a die that allows it
     var m = validMoves(G).filter(function (x) { return x.t === 'die' && x.a === 'card' && x.c === cid; })[0]; if (m) act = function () { T2.play(m); };
   }
   var h = ''; try { h = cardHtml(cid); } catch (e) { h = '<b>' + T2.esc(CARD[cid].n) + '</b><p>' + T2.esc(CARD[cid].text) + '</p>'; }
@@ -900,7 +900,7 @@ T2.wire = function () {
     var p = G.pend, it = T2.intent;
     if (p && it) {
       var sp = ms.filter(function (x) { return x.t === 'mv' && x.from === it.from && x.to === it.to; });
-      if ((sp.length > 1 || sp.length && window.TR && TR.on() && TR.many(partFor(G, free4(G, it.from, p.d), it.to), charsAt(G, it.from, T2.me()))) && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
+      if ((sp.length > 1 || sp.length && window.TR && TR.on() && (TR.many(partFor(G, free4(G, it.from, p.d), it.to), charsAt(G, it.from, T2.me())) || TR.ppl(it.from, it.to).length)) && !ms.some(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to; })) { T2.intent = null; T2.split = sp; return { opts: ms.map(function (x) { return { m: x }; }) }; }   // the player picks how many march
       var m = ms.filter(function (x) { return (x.t === 'atk' || x.t === 'eatk') && x.to === it.to && (!x.from || !it.from || x.from === it.from); })[0]
         || ms.filter(function (x) { return (x.t === 'mv' || x.t === 'nz') && x.from === it.from && x.to === it.to; })[0];
       T2.intent = null; if (m && it.u && (m.t === 'atk' || m.t === 'eatk')) m = Object.assign({}, m, { u: it.u, cs: it.cs || [] }); if (m) return { auto: m };

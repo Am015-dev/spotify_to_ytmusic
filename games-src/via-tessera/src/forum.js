@@ -1,5 +1,6 @@
 // forum: the forum tiles and salt on the table. Owns tileHTML, the Forum button and page, the Herald's tile choice, using a tile, turning salt into a good.
 function tileHTML(id, cls, extra) {
+  if (!id) return '<span class="ft gone">taken</span>';   // teams: the row closes after both partners
   var t = D.TILES[id], ic = t.role && D.ACTS[t.role] ? D.ACTS[t.role].icon : t.role === 'end' ? 'laurel' : 'scroll', s = !!G.salt;
   return '<button type="button" class="ft ' + (t.blue ? 'blue ' : 'green ') + (cls || '') + '" data-ft="' + id + '" ' + (extra || '') + ' aria-label="' + esc(t.n + ': ' + D.tileText(id, s)) + '"><b>' + esc(t.n) + '</b>' + icon(ic) + '<span>' + esc(D.tileK(id, s)) + '</span></button>';
 }
@@ -53,8 +54,8 @@ function openAuc() {
   $('#sheet').querySelectorAll('[data-au]').forEach(function (b) { b.onclick = function () { closeSheet(); move({ t: 'offer', k: +b.getAttribute('data-au'), b: 0 }); }; });
 }
 function openGrab() {
-  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : D.FORUM_NEED[i] + ' cards needed') + '</span></div>'; }).join('') + '</div>');
-  $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
+  openSheet('Take one tile', '<p class="lead">More cards taken back open more tiles</p><div class="fts">' + G.forum.open.map(function (id, i) { var on = id && i < G.pend.max; return '<div class="fo' + (on ? '' : ' no') + '">' + tileHTML(id, on ? 'glow' : '', 'data-gr="' + i + '"' + (on ? '' : ' aria-disabled="true"')) + '<span class="small">' + (on ? esc(D.tileText(id, !!G.salt)) : id ? D.FORUM_NEED[i] + ' cards needed' : '') + '</span></div>'; }).join('') + '</div>');
+  $('#sheet').querySelectorAll('[data-gr]').forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-gr'); if (i >= G.pend.max || !G.forum.open[i]) { banner('Needs ' + D.FORUM_NEED[i] + ' cards taken back', b); return; } closeSheet(); move({ t: 'grab', s: i }); }; });
 }
 // a list of moves, one button each
 function moveLabel(m) {

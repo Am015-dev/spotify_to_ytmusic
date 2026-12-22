@@ -266,7 +266,7 @@ function valleySVG(s, o) {
     var rf = E.refAt(s, k); if (rf) h += ART.refRing(xy[0], xy[1], r, rf.done);
     h += ART.terrain(st, xy[0], xy[1], r, f, false, o.z);
     if (rf && rf.cubes.length) h += '<g class="cub">' + rf.cubes.slice(-3).map(function (id, i, a) { var q = r * (a.length > 1 ? .62 : .9); return ART.cube(E.card(id).an, xy[0] + (i - (a.length - 1) / 2) * r * .6, ART.topY(st, xy[1], r), q, '#ffe3b3', f); }).join('') + '</g>';
-    if (s.cubes[k]) { var cv = s.cubes[k], an = typeof cv === 'number' ? E.card(cv).an : E.card(+String(cv).slice(1)).an; h += '<g class="cub">' + ART.cube(an, xy[0], ART.topY(st, xy[1], r), r * .9, typeof cv === 'number' ? '#ffe3b3' : '#e6d3fb', f) + '</g>'; }
+    if (s.cubes[k]) { var cv = s.cubes[k], an = typeof cv === 'number' ? E.card(cv).an : E.card(+String(cv).slice(1)).an; h += '<g class="cub">' + (typeof cv !== 'number' && E.on('gift') ? ART.pawn(an, xy[0], ART.topY(st, xy[1], r), r * .9, f) : ART.cube(an, xy[0], ART.topY(st, xy[1], r), r * .9, typeof cv === 'number' ? '#ffe3b3' : '#e6d3fb', f)) + '</g>'; }
     if (s.echo && s.echo[k]) h += '<g class="cub">' + ART.cube('echo', xy[0] + (s.cubes[k] ? r * .4 : 0), ART.topY(st, xy[1], r) + (s.cubes[k] ? r * .28 : 0), r * (s.cubes[k] ? .62 : .8), '#a5e3dc', f) + '</g>';
     if (plan[k]) h += '<polygon points="' + ART.hexPts(xy[0], xy[1], r - 4) + '" class="pring"/>';
     if (g === 2 && o.ghost) h += '<g class="ghost">' + ART.animal(o.ghost, xy[0], ART.topY(st, xy[1], r) - r * .05, r * .62, '#6b4e3a', f) + '</g>';
@@ -287,7 +287,7 @@ function renderMap() {
     var c = JSON.parse(JSON.stringify({ board: s.board, cubes: s.cubes, cards: s.cards, done: s.done, spirit: s.spirit, ref: s.ref, echo: s.echo }));
     if (glow[k] === 1) { var hc = G.turn.hand[sel.h], rr = E.refAt(c, k) || (!E.plain(c, k, hc) && E.refOpen(c, k, hc)); if (rr) { refs[k] = 1; rr.k = k; if ((c.board[k] || []).length === 3) rr.done = true; } }
     if (glow[k] === 1) (c.board[k] = c.board[k] || []).push(G.turn.hand[sel.h]);
-    else if (sel.ci === 'S') { c.cubes[k] = 'S'; c.spirit.placed = true; } else if (E.card(c.cards[sel.ci].id).echo) { c.echo[k] = 1; c.cards[sel.ci].left--; } else { if (!E.refAt(c, k)) c.cubes[k] = 1; c.cards[sel.ci].left--; }
+    else if (sel.ci === 'S') { c.cubes[k] = 'S' + c.spirit.id; c.spirit.placed = true; } else if (E.card(c.cards[sel.ci].id).echo) { c.echo[k] = 1; c.cards[sel.ci].left--; } else { if (!E.refAt(c, k)) c.cubes[k] = 1; c.cards[sel.ci].left--; }
     gain[k] = E.score(c).total - base;
   });
   var gv = Object.keys(gain).map(function (k) { return gain[k]; }), low = Math.min.apply(null, gv), all = Object.keys(gain).length;
@@ -429,7 +429,7 @@ function trackHTML(id, left) {
   c.pts.forEach(function (v, i) { h += '<span class="slot' + (i < n ? ' open' : '') + (i === n - 1 ? ' now' : '') + '">' + (i < n ? v : '<i>' + v + '</i>') + '</span>'; });
   return h + '</div>';
 }
-function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsAll: 'Every field group: 5', trees23: 'Trees 2-3 high: +4 each', trees331: 'Trees: 3 / 3 / 1 by height', buildGroups: 'Building groups: +4 each', buildGroups2: 'Groups of 2+ buildings: +6', mount23: 'Peaks 2-3 high: +4 each', mount331: 'Peaks: 3 / 3 / 1 by height', waterGroups: 'Water groups of 2+: +7', waterEach: 'Every water token: +2' }[k]; }
+function spiritText(k) { return { fieldsBig: 'Fields: 2 each, 10 if 3+', fieldsAll: 'Every field group: 5', trees23: 'Trees 2-3 high: +4 each', trees331: 'Trees: 3 / 3 / 1 by height', buildGroups: 'Building groups: +4 each', buildGroups2: 'Groups of 2+ buildings: +6', mount23: 'Peaks 2-3 high: +4 each', mount331: 'Peaks: 3 / 3 / 1 by height', waterGroups: 'Water groups of 2+: +7', waterEach: 'Every water token: +2', friends: 'Animals beside it: +2 each' }[k]; }
 function planBadge(pl) { if (!pl) return '<span class="rdy nob">No room</span>'; if (!pl.cost) return '<span class="rdy fitb">Fits now</span>'; return '<span class="rdy farb">Needs ' + pl.cost + '<i> token' + (pl.cost > 1 ? 's' : '') + '</i></span>'; }
 function cardHTML(id, o) {
   o = o || {}; var c = E.card(id);
@@ -730,7 +730,7 @@ function showTitle() {
     '<label>Spirit cards</label>' + seg('spirits', [['false', 'Off'], ['true', 'On']], c.spirits) +
     '<h3 class="xh">Extra boxes</h3>' + BOXES.map(function (b) { return '<label>' + b.name + '</label>' + seg(b.k, b.opts, c[b.k] || b.opts[0][0]); }).join('') +
     '</div></details></div>';
-  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'side') c.valley = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
+  $$('[data-set]', st).forEach(function (b) { b.onclick = function () { var k = b.dataset.set, v = b.dataset.v, same = b.classList.contains('on'); c[k] = k === 'np' ? +v : k === 'spirits' ? v === 'true' : v; if (k === 'side') c.valley = ''; if (k === 'gift' && v) c.spirits = true; if (k === 'spirits' && !c.spirits) c.gift = ''; boxesSave(c); if (k === 'mode') c.np = v === 'hot' ? Math.max(2, c.np) : c.np; UI.optOpen = true; showTitle(); if (same) bump('[data-set="' + k + '"][data-v="' + v + '"]'); }; });
   $('#goB').onclick = function () { startFromSetup(); };
   if (window.JY) $('#joB').onclick = function () { JY.map(); };
   $('#tutB').onclick = function () { if (window.GXST) GXST.picker(); };
@@ -741,9 +741,10 @@ function optSum(c) { var m = { quick: 'vs computer', solo: 'solo', hot: 'pass & 
 var BOXES = [{ k: 'valley', name: 'New valleys', opts: [['', 'Off'], ['C', 'C: city'], ['D', 'D: dry land']] },
   { k: 'three', name: 'Three-colour homes', short: 'three-colour homes', opts: [['', 'Off'], ['1', 'On: 10 animals']] },
   { k: 'refuge', name: 'Refuges', short: 'refuges', opts: [['', 'Off'], ['1', 'On: 10 tiles']] },
-  { k: 'echo', name: 'Echo cards', short: 'echoes', opts: [['', 'Off'], ['1', 'On: 10 cards']] }];
+  { k: 'echo', name: 'Echo cards', short: 'echoes', opts: [['', 'Off'], ['1', 'On: 10 cards']] },
+  { k: 'gift', name: 'Launch gift', short: 'launch gift', opts: [['', 'Off'], ['1', 'On: 1 more spirit']] }];
 function boxesOn(c) { var o = {}; BOXES.forEach(function (b) { if (b.k !== 'valley' && c[b.k]) o[b.k] = true; }); return o; }
-function boxesLoad() { try { var d = JSON.parse(localStorage.getItem('mf_boxes') || '{}'), o = {}; BOXES.forEach(function (b) { if (b.opts.some(function (x) { return x[0] && x[0] === d[b.k]; })) o[b.k] = d[b.k]; }); return o; } catch (e) { return {}; } }
+function boxesLoad() { try { var d = JSON.parse(localStorage.getItem('mf_boxes') || '{}'), o = {}; BOXES.forEach(function (b) { if (b.opts.some(function (x) { return x[0] && x[0] === d[b.k]; })) o[b.k] = d[b.k]; }); if (o.gift) o.spirits = true; return o; } catch (e) { return {}; } }
 function boxesSave(c) { var o = {}; BOXES.forEach(function (b) { if (c[b.k]) o[b.k] = c[b.k]; }); try { localStorage.setItem('mf_boxes', JSON.stringify(o)); } catch (e) { } }
 function startFromSetup() {
   var c = UI.setup, side = c.valley || c.side; UI.mode = c.mode;

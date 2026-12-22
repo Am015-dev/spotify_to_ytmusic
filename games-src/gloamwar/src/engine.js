@@ -163,7 +163,7 @@ function startTurn(G) {
   G.phase = 'company'; G.act = 'D';
   if (G.mp) mpGo(G); else handLimit(G, 'D') || handLimit(G, 'G');
 }
-function handLimit(G, side) { if (G.pp && G.phand[side].length > ppLimit(G, side)) { G.pend = { h: 'pdiscard', side: side, d: { back: G.pend } }; return true; } if (G.mp) { var ov = mpOver(G, side); if (ov) G.pend = { h: 'discard', side: side, d: { seat: ov, back: G.pend } }; return !!ov; } if (G.hand[side].length > 6) { G.pend = { h: 'discard', side: side, d: { back: G.pend } }; return true; } return false; }
+function handLimit(G, side) { if (G.pp && ppOver(G, side)) { G.pend = { h: 'pdiscard', side: side, d: { back: G.pend } }; if (G.mp) G.pend.d.seat = ppOver(G, side); return true; } if (G.mp) { var ov = mpOver(G, side); if (ov) G.pend = { h: 'discard', side: side, d: { seat: ov, back: G.pend } }; return !!ov; } if (G.hand[side].length > 6) { G.pend = { h: 'discard', side: side, d: { back: G.pend } }; return true; } return false; }
 function companions(G) { var o = COMPANIONS.filter(function (c) { return G.C[c] === 'F'; }); if (G.C.tame === 'F') o.push('tame'); return o; }
 function huntRange(G) { var mx = Math.max(1, companions(G).length); mx = Math.min(mx, diceCount(G, 'G')); var mn = G.retrieved > 0 ? 1 : 0; if (G.scn && G.scn.hmod) mx = Math.max(mn, Math.min(diceCount(G, 'G'), mx + G.scn.hmod)); return [mn, mx]; }   // a Story chapter's watchtower/event moves the Watch's cap (arc.js)
 function rollDice(G) {
@@ -452,7 +452,7 @@ function validMovesOf(G) {
   if (G.pend) return pendMoves(G);
   if (G.phase === 'company') {
     out.push({ t: 'cdone' });
-    if (G.sp) kpHomes(G).forEach(function (c) { out.push({ t: 'home', c: c }); });
+    if (G.sp) kpHomes(G).forEach(function (c) { homesOf(G, c).forEach(function (r) { out.push({ t: 'home', c: c, to: r }); }); });
     if (!G.F.declared) declareTargets(G).forEach(function (r) { out.push({ t: 'declare', to: r }); });
     if (G.F.road < 0 && (G.F.loc === 'wraithpass' || G.F.loc === 'blackgate')) out.push({ t: 'road' });
     if (G.C.tame !== 'F') companions(G).forEach(function (c) { if (c !== G.F.guide && CHARS[c].lv === Math.max.apply(null, companions(G).map(function (x) { return CHARS[x].lv; }))) out.push({ t: 'guide', c: c }); });
@@ -473,6 +473,7 @@ function pendMoves(G) {
   switch (p.h) {
     case 'discard': G.hand[s].forEach(function (c) { out.push({ t: 'discard', c: c }); }); break;
     case 'mpdraw': ['C', 'S'].forEach(function (k) { if (G.deck[s + k].length) out.push({ t: 'mpdraw', d: s + k }); }); break;
+    case 'mpgive': out.push({ t: 'mpgive', c: null }); G.phand[s].forEach(function (c) { out.push({ t: 'mpgive', c: c }); }); break;
     case 'mpswap': out.push({ t: 'swap', c: null }); G.hand[s].forEach(function (c) { out.push({ t: 'swap', c: c }); }); break;
     case 'damage': out = damageMoves(G); break;
     case 'tileq': out = tileqMoves(G); break;
@@ -534,7 +535,7 @@ function performMove(G, mv) {   // the move, and what it changed in the race (on
   return G;
 }
 function doMove(G, mv) {
-  var s = sideToAct(G); G.ev = [];
+  var s = sideToAct(G); G.ev = []; PPSEL = mv.pp || null;
   if (G.pend) { performPend(G, mv); if (!G.win) tableCheck(G); if (G.mp) mpClean(G); return G; }
   switch (mv.t) {
     case 'cdone': if (G.sp && kpGone(G)) break; G.phase = 'hunt'; G.act = 'G'; if (huntRange(G)[1] === 0) { G.phase = 'act'; rollDice(G); } break;
@@ -585,14 +586,14 @@ function doDie(G, s, mv) {
 }
 function polText(G, n) { var p = G.pol[n]; return p.s === 0 ? 'at war' : p.s + ' from war' + (p.a ? '' : ', asleep'); }
 // a decision only takes the answers that belong to it; a stale answer (a staged march landing after the step moved on) is ignored, not thrown
-var PEND_OF = { mv: ['amove'], mvdone: ['amove'], rec: ['recruit'], recdone: ['recruit'], cm: ['charmove', 'nzmove'], cmdone: ['charmove', 'nzmove'], nz: ['nzmove'], nzdone: ['nzmove'], atk: ['attack'], sep: ['sep'], discard: ['discard'], trim: ['trim'], pickguide: ['guide'], mpdraw: ['mpdraw'], swap: ['mpswap'] };
+var PEND_OF = { mv: ['amove'], mvdone: ['amove'], rec: ['recruit'], recdone: ['recruit'], cm: ['charmove', 'nzmove'], cmdone: ['charmove', 'nzmove'], nz: ['nzmove'], nzdone: ['nzmove'], atk: ['attack'], sep: ['sep'], discard: ['discard'], trim: ['trim'], pickguide: ['guide'], mpdraw: ['mpdraw'], mpgive: ['mpgive'], swap: ['mpswap'] };
 function performPend(G, mv) {
   var p = G.pend, s = p.side, d = p.d;
   if (p.h === 'effect') { effectMove(G, mv); if (!G.pend && !G.win && G.phase === 'act') afterAction(G); return G; }
   if (KPEND[p.h]) { kpAnswer(G, mv); return G; } if (p.h === 'pdiscard') { ppDiscard(G, mv); return G; }
   if (PEND_OF[mv.t] && PEND_OF[mv.t].indexOf(p.h) < 0) return G;
   switch (mv.t) {
-    case 'mpdraw': case 'swap': mpAnswer(G, mv); return G;
+    case 'mpdraw': case 'mpgive': case 'swap': mpAnswer(G, mv); return G;
     case 'discard': G.hand[s].splice(G.hand[s].indexOf(mv.c), 1); G.disc.push(mv.c); log(G, s, 'A card is discarded', 'discard');
       if (G.mp) { mpClean(G); if (mpOver(G, s) === d.seat) return G; G.pend = d.back || null; if (!G.pend && G.phase === 'company') { mpGo(G); return G; } if (handLimit(G, s)) return G; resume(G); if (!G.pend && !G.win && G.phase === 'act') afterAction(G); return G; }
       if (G.hand[s].length <= 6) { G.pend = d.back || null; if (!G.pend && G.phase === 'company') { handLimit(G, 'G'); return G; } resume(G); if (!G.pend && !G.win && G.phase === 'act') afterAction(G); } return G;
