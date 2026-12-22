@@ -83,8 +83,8 @@ function card(i){const s=J.stops[i],d=st.done[i],ok=C.open(st,i),sk=s.rivals.map
   over(`<header><h2>${i+1}. ${s.name}</h2>${X}</header><div class="jy-body">${says(s.who,s.say)}<div class="jy-neu"><b>${s.rule||s.ex||s.orders?'For everyone':'This game'}</b><p>${s.neu}</p></div><ul class="jy-ri">${sk}</ul>
    ${free&&own.length?`<div class="jy-my"><b>Your tool</b><div class="jy-chips">${jbtn('use:','None',st.tool?'':'on')}${own.map(t=>jbtn('use:'+t.id,t.name,st.tool===t.id?'on':'')).join('')}</div>${my?`<p>${my.good} ${my.cost}</p>`:''}</div>`:''}
    ${d?`<p class="jy-was">${d.old?'Done in your old journey.':(d.w>=0?'Won on '+LV[d.w]+'. ':'Played, not won yet. ')+`Fewest broken tiles: ${d.br}.`}</p>`:''}</div>
-   <footer>${ok?jbtn('play:'+i,`Play on ${LV[st.lvl]}`,'go'):`<p>Play stop ${i} first.</p>`}</footer>`)}
-function play(i){const s=J.stops[i];if(s.orders)return shut(true),orders(i);go2(i)}
+   <footer>${ok?jbtn('play:'+i,`Play on ${LV[st.lvl]}`,'go')+(d&&!d.old?jbtn('tale:'+i,'Story'):''):`<p>Play stop ${i} first.</p>`}</footer>`)}
+function play(i){SGTALE.before(i,()=>{const s=J.stops[i];if(s.orders)return shut(true),orders(i);go2(i)})}
 function go2(i,ord){const s=J.stops[i],o=C.setup(i,C.LEVELS[st.lvl],st.tool);if(ord)o.order=ord;const t=[];if(s.rule||s.ex||s.orders||s.rivals.length>1)t.push(s.neu);start(o,{jy:{i,lvl:st.lvl},riv:s.rivals,rtext:s.rule||s.ex?t:[]})}
 // ---- the Market: looks and tools with a trade-off
 const ICON={tongs:'<path d="M20 8c2 14 4 20 9 27l-7 19M44 8c-2 14-4 20-9 27l7 19" /><circle cx="32" cy="33" r="4"/>',glove:'<path d="M20 56V34l-8-9c-2-4 3-7 6-4l5 5V12c0-5 7-5 7 0v11M30 22V9c0-5 7-5 7 0v14M37 23V12c0-5 7-5 7 0v14c4-3 8 0 6 4l-4 9v17z"/><path d="M20 48h26"/>',sponge:'<path d="M12 26c0-8 8-10 20-10s20 2 20 10v16c0 7-8 8-20 8s-20-1-20-8z"/><circle cx="24" cy="29" r="3"/><circle cx="38" cy="27" r="4"/><circle cx="31" cy="40" r="3"/><circle cx="43" cy="39" r="2.4"/>',plumb:'<path d="M32 6v28"/><path d="M24 34h16l-3 13-5 9-5-9z"/><path d="M22 6h20"/>',wheel:'<circle cx="32" cy="32" r="23"/><path d="M32 9v46M12 21l40 22M12 43l40-22"/><circle cx="32" cy="32" r="6"/>',apron:'<path d="M23 10c0 8 18 8 18 0M23 10l-1 14c-2 4-8 4-8 4v26h36V28s-6 0-8-4l-1-14"/><path d="M24 38h16v9H24z"/>'};
@@ -115,12 +115,12 @@ function act(a){const [k,v]=a.split(':'),i=+v;if(k!=='tool')sfx('click');
   if(k==='kilns'||k==='glass'){kilnsOpen=true;const f=k==='kilns'?'kilns':'glass';if(v)UI.setup.ex[f]=v;else delete UI.setup.ex[f];localStorage.setItem('sgz_boxes',JSON.stringify({kilns:UI.setup.ex.kilns||'',glass:UI.setup.ex.glass||''}));return render()}if(k==='sur')return mixUp();if(k==='surgo')return surGo();
   if(k==='ord'){const o=UI.ord,L=[pay(o.mine[i])].concat(o.riv.map(pay));return o.stop!=null?go2(o.stop,L):begin(L)}
   if(k==='shut'){if($('#jy .jy-over')){shut();return $('#jy .jy-map')?map():null}return act('title')}
-  if(k==='card')return card(i);if(k==='play')return play(i);if(k==='market')return market();
+  if(k==='card')return card(i);if(k==='tale')return SGTALE.again(i,st.done[i],st.end);if(k==='play')return play(i);if(k==='market')return market();
   if(k==='lvl'){st.lvl=i;keep();$('#jy .jy-p2').innerHTML=panel();return}if(k==='told'){st.told=1;delete st.conv;keep();return map()}if(k==='told3'){st.told=3;keep();return map()}
   if(k==='buy'){if(C.buy(st,v)){C.wear(st,v);sfx('place')}else sfx('bad');keep();dress();return re(market)}if(k==='back'){C.refund(st,v);keep();dress();return re(market)}
   if(k==='use'){const c=$('#jy .jy-card.mk');if(!v)st.tool=null;else if(c||st.tool!==v)C.wear(st,v);keep();dress();if(c)return re(market);const m=$('#jy .jy-card footer [data-jy^="play"]');return re(()=>card(+m.dataset.jy.split(':')[1]))}
   if(k==='tool')return toolBtn();if(k==='same'){const g=G,p=g.pl[0];return start(g.cfg.o,g.cfg.meta,g.seed,{score:p.score,won:g.over.win.includes(0)})}
-  if(k==='again'){if(G.jy)return go2(G.jy.i,G.cfg.o.order);if(G.sur)return start(G.cfg.o,G.cfg.meta)}if(k==='on'){const j=G.jy.i;if(j===N-1&&st.told<3)return map(j);return map(j)}}
+  if(k==='again'){if(G.jy)return go2(G.jy.i,G.cfg.o.order);if(G.sur)return start(G.cfg.o,G.cfg.meta)}if(k==='on'){const j=G.jy.i;if(j===N-1&&st.told<3&&st.end)return SGTALE.end(st.end,()=>map(j));return map(j)}}
 function re(f){const b=$('#jy .jy-body'),y=b?b.scrollTop:0;f();const c=$('#jy .jy-body');if(c)c.scrollTop=y}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-jy]');if(b){e.stopPropagation();return act(b.dataset.jy)}
   const u=e.target.closest&&e.target.closest('[data-ui="journey"]');if(u){e.stopPropagation();sfx('click');return map()}
@@ -134,7 +134,7 @@ function chip(S,hp){let h='';const p=G.pl.find(q=>q.human);if(!p||UI.tut||NET.on
   return h}
 function rulesCard(){const li=(a,b)=>`<div class="jy-r"><b>${a}</b><p>${b}</p></div>`;let h='';if(G.rtext&&G.rtext.length)h+=li('For everyone',G.rtext.join(' '));
   for(const p of G.pl){const nm=p.human?'Your':esc(p.nm)+"'s";if(p.order){const o=order(p.order.id),[a,b]=orderState(p,p.order.id);h+=li(`${nm} order: ${o.name}, +${p.order.pay}`,o.text+(p.order.id==='big'?` Best so far: ${p.tr.big}.`:b>1?` Now ${a} of ${b}.`:''))}if(p.tool&&!(G.rule&&G.rule.tool)){const t=tool(p.tool);h+=li(`${nm} tool: ${t.name}`,(p.human?t.good+' '+t.cost:theirs(t.good+' '+t.cost))+(act1(p)||!TOOLS[p.tool].act?'':' Used.'))}}
-  if(G.last)h+=li('The same tiles again',`Last time you had ${G.last.score} points.`);return `<div class="bf-card bf-bosscard jy-rc" role="dialog" aria-label="Rules of this game">${h}<button class="bf-go" data-bf="close">Back to the game</button></div>`}
+  if(G.last)h+=li('The same tiles again',`Last time you had ${G.last.score} points.`);return `<div class="bf-card bf-bosscard jy-rc" role="dialog" aria-modal="true" aria-label="Rules of this game">${h}<button class="bf-go" data-bf="close">Close</button></div>`}
 const line=t=>{clearTimeout(BF.tipT);BF.tip=t;bfHintSet()};
 function toolBtn(){const p=me();if(!p||!act1(p))return;if(p.tool==='glove'){UI.glove=!UI.glove;sfx('select');return bfDraw()}if(UI.toolm){UI.toolm=null;line(null);return bfDraw()}UI.toolm={};sfx('select');line(p.tool==='tongs'?'Tap a tile on a kiln':'Tap the rack to empty')}
 function toolTap(t,p){const m=UI.toolm;if(!m)return false;const say=x=>{sfx('bad');line(x)};
@@ -146,7 +146,9 @@ function toolTap(t,p){const m=UI.toolm;if(!m)return false;const say=x=>{sfx('bad
 // ---- the end of a game: progress, records, what decided it, what to try
 {const _f=finish;finish=function(){const had=G.over;_f.apply(this,arguments);if(had||!G.over||UI.sim||G.out||NET.on||UI.tut||window.__lessons)return;const p=G.pl[0];if(!p.human||G.pl.filter(q=>q.human).length!==1)return;
   const won=G.over.win.includes(0),riv=Math.max(...G.pl.slice(1).map(q=>q.score)),r={won,score:p.score,margin:p.score-riv,broke:p.tr.broke,big:p.tr.big,rivals:G.riv||[]},old=Object.assign({},st.rec);G.out={rec:C.record(st,r),old};
-  if(G.jy){if(st.done[G.jy.i]&&st.done[G.jy.i].old)delete st.done[G.jy.i].old;Object.assign(G.out,C.finish(st,G.jy.i,C.LEVELS[G.jy.lvl],r));if(G.jy.i===N-1&&st.told<3)st.told=2}keep()}}
+  if(G.jy){if(st.done[G.jy.i]&&st.done[G.jy.i].old)delete st.done[G.jy.i].old;Object.assign(G.out,C.finish(st,G.jy.i,C.LEVELS[G.jy.lvl],r));if(G.jy.i===N-1&&st.told<3)st.told=2;if(!SGTALE.off())scene(G,won,r)}keep()}}
+// after the last move is played out the people speak, then the result card opens
+function scene(g,won,r){BF.resHide=true;const t=setInterval(()=>{if(G!==g)return clearInterval(t);if(BF.busy||BF.q.length)return;clearInterval(t);setTimeout(()=>{if(G===g)SGTALE.after(g.jy.i,won,won?r.margin<=3?'close':r.margin>=25?'big':'':'',()=>{if(G===g){BF.resHide=false;bfDraw()}})},700)},150)}
 const CAT={place:'wall tiles',rows:'full rows',cols:'full columns',colours:'whole colours',extra:'the rule of this game',order:'orders',floor:'the floor'};
 const TRY={floor:'Count the spaces on a rack before you take. Extra tiles go to the floor.',place:'Build next to tiles you have. Every neighbour adds a point.',rows:'Short racks 1 and 2 fill fast: use them every round.',cols:'Pick one column early and keep feeding it.',colours:'Four tiles of one colour? Then hunt the fifth.',extra:'Read the rule of this game once more: it is worth points.',order:'Start your order in the first rounds. Late is too late.'};
 function why(L,you){const mine=L.find(r=>isYou(r.p))||L[0],rv=L.filter(r=>r!==mine).sort((x,y)=>y.s.total-x.s.total)[0];if(!rv)return {why:'',tip:''};const rn=P(rv.p).nm,gap=Math.abs(mine.s.total-rv.s.total),d=k=>(mine.s[k]||0)-(rv.s[k]||0),ks=Object.keys(CAT);

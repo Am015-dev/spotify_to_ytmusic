@@ -29,7 +29,7 @@ for(const set of ['wy','kr','tw']){
   check(n===COUNT[set],`set ${set} has ${n} tiles, want ${COUNT[set]}`);
 }
 // hashes of the tiles that must not change (values taken from the code before the edit)
-const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67'};
+const WANT={base:'55376d067e1ae638b43ff094eb5fd63f',river:'645237979b6c4abc8df32caafdc0a09c',ic:'1132322e76f9b9aa2170601e93ef171f',tb:'27ac17d11e656072365b346c5d48ea67',wy:'f225c9bd3bad2ad6cabce31b281fd34f',kr:'96c010d240b469c527e7e73cffede156',tw:'3a2c6b6effb1e0702696440ea5570979'};
 for(const set of Object.keys(WANT)){
   const parts=[];X.TT.forEach((d,t)=>{if(d.set===set)parts.push(JSON.stringify(X.buildGeo(t).spots)+X.tileSVG(t))});
   const h=crypto.createHash('md5').update(parts.join('\n')).digest('hex');

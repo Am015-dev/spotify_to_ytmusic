@@ -1,7 +1,7 @@
 # Vinegrave: what each add-on changes (own words; read before coding)
 
 Made 22 Dec 2026 from public rule books (BOOK), publisher and database pages (LIST), board pictures in the books (PHOTO) and player pages (FORUM).
-Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Nothing here is built. Card-by-card functions of the new cards and tiles are mostly not public.
+Boxes are x1 to x7 in order of year. Counts and states are in `coverage.json`. Built so far: x4 (switches on the title under "More for the table"). Correction, 22 Dec: the functions of the x3, x4, x5 and x7 pieces ARE public, on scans of the pieces made for a virtual table; each function is transcribed from them.
 
 Build order (smallest first where the facts are complete): x3, x4 (leaders, then tracks), x5 (standard game, then story), x7. x1, x2 and x6 wait for card facts.
 
@@ -58,11 +58,11 @@ Pieces: 18 Item cards; 12 Artifact cards; 5 Ruin tiles level 1; 3 Deep ruin tile
 - [exception] Base: Patron: set-up. **Now:** coins on rounds II to V of the row; a delivery card starts in hand, then draw 4.
 - [adds] Base: Patron: income. **Now:** at the start of rounds II-V after drawing, take that round's coin.
 - [exception] Base: Patron: delivery card. **Now:** when you buy or gain an item it goes to your hand; never in the deck; back in hand at each round start even from exile.
-- [replaces] Base: Patron: cards. **Now:** coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ any of three (the third shown on the card: a discounted buy).
+- [replaces] Base: Patron: cards. **Now:** coin, and may exile the leftmost item of the row and refill; compass, or 2 coins to 1 jewel; resource card by items in play area: 0 coin, 1+ coin or compass, 3+ or wake a helper.
 - [adds] Base: Scholar: own artifact shelf. **Now:** 3 artifacts from the deck face up beside the board; any artifact buy may take from the row or the shelf.
 - [adds] Base: Scholar: shelf refill. **Now:** first time the shelf is empty: 1 compass to the case and 3 new artifacts; only once.
 - [adds] Base: Scholar: case. **Now:** case compasses only buy artifacts; case tablets only pay the use-from-hand price of an artifact; round II, IV give a compass, III, V a tablet to the case.
-- [replaces] Base: Scholar: cards. **Now:** coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ all three.
+- [replaces] Base: Scholar: cards. **Now:** coin; compass or case-resource/exile option; compass and may swap a shelf artifact with a row one; language card by artifacts in play area (not shelf): 0 coin, 1 coin or case compass, 2+ or both into the case.
 - [replaces] Base: Rambler: one figure. **Now:** only 1 figure and 3 snack tokens: 2 on the board, the third arrives in round III.
 - [exception] Base: Rambler: reuse. **Now:** spend a snack to send the placed figure to another ruin: pay the snack price (none, 1 coin or 1 compass) and the usual trip; the left site keeps the snack; you may never return there; others ignore it; leaving a guarded site this way gives no Dread; snacks come back at round end; not used for relocate effects.
 - [replaces] Base: Rambler: cards. **Now:** coin; compass or (snack on card) use a ruin; coin or (snack on card) tablet plus the gift of an idol on an undiscovered site; scouting: compass, and on discovery draw 2 ruin tiles keep 1, other to the bottom.
