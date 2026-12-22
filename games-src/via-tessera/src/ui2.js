@@ -6,7 +6,7 @@ function acts(list) {
   UI._acts = list;
 }
 function say(t, wait) { var p = $('#prompt'); p.textContent = t; p.classList.toggle('wait', !!wait); }
-function taxSum() { var s = 0; for (var k in G.prov) if (!G.prov[k].up && G.prov[k].g) s += D.BONUS_COIN[G.prov[k].g]; return s; }
+function taxSum() { var s = 0; for (var k in G.prov) if (!G.prov[k].up && G.prov[k].g) s += D.BONUS_COIN[G.prov[k].g]; return s + (D.M.tax || 0); }
 function renderPrompt() {
   var row = $('#ptrow'); if (row) row.remove();
   if (!G) return;
@@ -56,6 +56,8 @@ function renderPrompt() {
     var a2 = [];
     if (pd.placed || !VT.heraldSpots(G, pi).length) say('Use a tile, or go on');
     else VT.heraldSpots(G, pi).forEach(function (s) { a2.push({ t: (s.k === 'L' ? 'Cart' : 'Ship') + (D.START[s.k].length > 1 ? ' in ' + VT.CITY[s.c].n : ''), f: function () { move({ t: 'place', c: s.c, k: s.k }); } }); });
+    var forts = VT.validMoves(G).filter(function (m) { return m.t === 'fort'; });
+    if (forts.length) say('Tap a glowing fort to take its good');
     a2.push({ t: 'No', alt: true, f: function () { move({ t: 'done' }); } }); acts(a2);
   } else if (h === 'dipl') {
     var cp = VT.validMoves(G).filter(function (m) { return m.t === 'copy'; }), topOf = function (m) { return D.CARDS[copyId(m)].n; };
@@ -84,7 +86,7 @@ function buildWhy(pi) {
 function prodPreview(pid) {
   var pi = VT.sideToAct(G), gains = G.pl.map(function () { return 0; }), st = G.prov[pid];
   D.CITIES.forEach(function (c) { if (c.p === pid) G.city[c.id].h.forEach(function (o) { gains[o]++; }); });
-  gains[pi] += G.pm === pi ? 2 : 1;
+  gains[pi] += (G.pm === pi ? 2 : 1) + (D.M.flood && D.M.flood[G.flood] === pid ? 1 : 0);
   return 'You +' + gains[pi] + G.pl.map(function (q, o) { return o === pi || (G.np > 2 && !gains[o]) ? '' : ', ' + q.name + ' +' + gains[o]; }).join('') + ' goods';
 }
 
@@ -105,18 +107,20 @@ function onMapTap(e) {
   if (pd && pd.h === 'start' && city) { var cs = city.getAttribute('data-c'); if (VT.canStart(G, cs)) move({ t: 'begin', c: cs }); else bump(city); return; }
   if (pd && pd.h === 'pref' && prov) { var p = prov.getAttribute('data-p'); if (G.prov[p].up) { UI.selProv = UI.selProv === p ? null : p; render(); } else bump(prov); return; }
   if (pd && pd.h === 'colo' && city) { var c2 = city.getAttribute('data-c'); var kinds = ['L', 'S'].filter(function (k) { return VT.canPlaceCol(G, pi, c2, k); }); if (!kinds.length) { bump(city); return; } if (kinds.length === 1) move({ t: 'place', c: c2, k: kinds[0] }); else openPlace(c2); return; }
-  if (pd && pd.h === 'trib' && city && !G.city[city.getAttribute('data-c')]) return;
+  if (pd && pd.h === 'trib' && city && !G.city[city.getAttribute('data-c')]) { var fc = city.getAttribute('data-c'); if (VT.validMoves(G).some(function (m) { return m.t === 'fort' && m.c === fc; })) move({ t: 'fort', c: fc }); else if (VT.CITY[fc].fort) showCityTip(fc); return; }
   if (pd && pd.h === 'arch-move' && !slot) { banner('Tap your glowing cart or ship', '#map .col.glow .colhit'); return; }
   var pc = t.closest && t.closest('.col');
   if (pc) { var o = +pc.getAttribute('data-pk').charAt(0), nn = pc.getAttribute('data-ks').split(' ').length, kd = pc.getAttribute('data-t') === 'L' ? ['cart', 'carts', 'roads'] : ['ship', 'ships', 'sea lanes']; banner((G.pl[o].name === 'You' ? 'Your ' : G.pl[o].name + '’s ') + (nn > 1 ? nn + ' ' + kd[1] : kd[0]) + '. Moves along ' + kd[2], pc.querySelector('.colhit')); return; }
   if (city) showCityTip(city.getAttribute('data-c'));
-  else if (prov) { var pv = D.PROVS.filter(function (x) { return x.id === prov.getAttribute('data-p'); })[0]; var ps = pv && G.prov[pv.id]; if (pv) banner(ps.up ? pv.n + ' region: rule it for 1 extra ' + D.GOOD_NAME[ps.g] : pv.n + ' has produced. Taxes here: ' + word(D.BONUS_COIN[ps.g], 'coin', 'coins'), '#map .prov[data-p="' + pv.id + '"] .mk'); }   // a region name hidden to avoid a clash reads on tap
+  else if (prov) { var pv = D.PROVS.filter(function (x) { return x.id === prov.getAttribute('data-p'); })[0]; var ps = pv && G.prov[pv.id]; if (pv) banner(ps.up ? pv.n + ' region: rule it for 1 extra ' + (ps.g ? D.GOOD_NAME[ps.g] : 'good of your choice') + (D.M.flood && D.M.flood[G.flood] === pv.id ? ' and 1 grain from the flood' : '') + (D.M.INC && D.M.INC.indexOf(pv.id) >= 0 ? '. Ships on incense earn ' + D.INCENSE_COINS + ' coins' : '') : pv.n + ' has produced. Taxes here: ' + word(D.BONUS_COIN[ps.g], 'coin', 'coins'), '#map .prov[data-p="' + pv.id + '"] .mk'); }   // a region name hidden to avoid a clash reads on tap
 }
 function bump(node) { node.classList.add('popin'); setTimeout(function () { node.classList.remove('popin'); }, 450); sfx('no'); }
 function showCityTip(cid) {
   var c = VT.CITY[cid], st = G.city[cid];
   var an = '#map .city[data-c="' + cid + '"] .disc';
-  if (!st) { banner(c.n + ': carts and ships start here', an); return; }
+  if (c.fort) { banner(c.n + ': ' + (G.fort[cid] ? 'a Herald with a cart beside it takes the ' + D.GOOD_NAME[G.fort[cid]] : 'empty, nobody builds here'), '#map .city[data-c="' + cid + '"]'); return; }
+  if (c.sq) { banner(c.n + ': a ship beside it goes there after your Builder and stays. ' + D.SQUARE_VP + ' points' + (c.sq === 'incense' ? ', and 5 coins when a region by this sea produces' : ''), '#map .city[data-c="' + cid + '"]'); return; }
+  if (!st) { var sl = D.START.L.indexOf(cid) >= 0, ss = D.START.S.indexOf(cid) >= 0; banner(c.n + ': ' + (sl && ss ? 'carts and ships start' : sl ? 'new carts start' : 'new ships start') + ' here', an); return; }
   banner(c.n + ' makes ' + D.GOOD_NAME[st.g] + '. ' + (st.h.length ? 'Houses: ' + st.h.map(function (o) { return G.pl[o].name; }).join(', ') : 'No house yet'), an);
 }
 function onHandTap(e) {
@@ -148,6 +152,7 @@ function phrase(m, pi) {
   if (m.t === 'begin') return v('start') + ' in ' + VT.CITY[m.c].n;
   if (m.t === 'suggest') return v('ask') + ' for the ' + D.CARDS[G.pl[mateOf(pi)].hand[m.i]].n;
   if (m.t === 'take') return v('store') + ' 1 ' + gn(m.g, 1);
+  if (m.t === 'fort') return v('take') + ' the good from ' + VT.CITY[m.c].n;
   if (m.t === 'place') return v('add') + ' a ' + (m.k === 'L' ? 'cart' : 'ship') + ' in ' + VT.CITY[m.c].n;
   if (m.t === 'buy') return v('buy') + ' the ' + D.CARDS[G.disp[m.s]].n + ' card';
   if (m.t === 'offer' || m.t === 'bid') return v('bid') + ' ' + m.b + ' for ' + D.TILES[G.auc.tiles[m.t === 'offer' ? m.k : G.auc.k]].n;
@@ -173,7 +178,7 @@ function changes(before, pi, costs) {
 }
 function ptsOf(m, pi) {   // map points a move is about: [from, to]
   if (m.t === 'mv') return [colPos(G.pl[pi].cols[m.k], pi), { x: GEO[m.r].mx, y: GEO[m.r].my }];
-  if (m.t === 'build' || m.t === 'place' || m.t === 'begin') return [VT.CITY[m.c]];
+  if (m.t === 'build' || m.t === 'place' || m.t === 'begin' || m.t === 'fort') return [VT.CITY[m.c]];
   if (m.t === 'prov') return [provPos({ id: m.p })].concat(D.CITIES.filter(function (c) { return c.p === m.p && G.city[c.id].h.length; }));
   return [];
 }
@@ -276,7 +281,7 @@ function runAI() {
     grp = null; UI.cap = line + (res ? ': ' + res : ''); render(); mark(g.pts); afterRead(f, on);
   };
   var step = function () {
-    if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); } return; }
+    if (!G || G !== game || G.phase !== 'play') { if (G === game) { end(); render(); if (G.phase === 'end') setTimeout(showResult, UI.fast ? 50 : 1800); } return; }   // a rival's silent "done" can end the game too
     var p2 = VT.sideToAct(G);
     if (isHuman(p2) && grp) { tell(p2, step); return; }
     if (isHuman(p2)) { end(); lists.forEach(function (l, i) { if (l.length) recap(i, start, l); }); UI.lastRecap = UI.recaps[(p2 + G.np - 1) % G.np] || UI.lastRecap; render(); if (UI._warn) banner(UI._warn); UI._warn = ''; return; }
@@ -429,9 +434,9 @@ function hintTarget() {
   var m = UI.hint; if (!m) return null;
   if (m.t === 'play') return UI.sel === m.i ? $('#acts .btn') : $('#hand .cd[data-i="' + m.i + '"]');
   if (m.t === 'mv') return UI.selCol != null && document.querySelector('.col.sel[data-ks~="' + m.k + '"]') ? document.querySelector('.slothit[data-r="' + m.r + '"]') : document.querySelector('.col[data-pk^="' + VT.sideToAct(G) + ':"][data-ks~="' + m.k + '"] .colhit');
-  if (m.t === 'build') return document.querySelector('.city[data-c="' + m.c + '"] .hit');
+  if (m.t === 'build' || m.t === 'fort') return document.querySelector('.city[data-c="' + m.c + '"] .hit');
   if (m.t === 'place') {
-    if (G.pend && G.pend.h === 'trib') { var lb = m.k === 'L' ? 'Cart' : 'Ship', bb = document.querySelectorAll('#acts .btn'); for (var j = 0; j < bb.length; j++) if (bb[j].textContent === lb) return bb[j]; return null; }
+    if (G.pend && G.pend.h === 'trib') { var lb = m.k === 'L' ? 'Cart' : 'Ship', bb = document.querySelectorAll('#acts .btn'); for (var j = 0; j < bb.length; j++) if (bb[j].textContent.indexOf(lb) === 0 && (D.START[m.k].length < 2 || bb[j].textContent.indexOf(VT.CITY[m.c].n) > 0)) return bb[j]; return null; }
     if (UI.sheet && UI.sheet.indexOf('New in') === 0) return document.querySelector('#sheet [data-k="' + m.k + '"]');
     return document.querySelector('.city[data-c="' + m.c + '"] .hit');
   }

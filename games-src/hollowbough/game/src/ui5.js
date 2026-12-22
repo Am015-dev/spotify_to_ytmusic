@@ -37,7 +37,7 @@ function newGame(mode, o) {
   closePop(); fxClear(); try { GX.close(); } catch (e) { }
   kitNewGame();
   render(); schedule();
-  if (mode !== 'tutorial' && mode !== 'ai' && mode !== 'net' && !/[?&]scn=/.test(location.search) && !UI.noGoal) goalCard();   // Play: a one-card Goal before turn 1
+  if (mode !== 'tutorial' && mode !== 'ai' && mode !== 'net' && !/[?&]scn=/.test(location.search) && !UI.noGoal && !o.camp) goalCard();   // Play: a one-card Goal before turn 1
   return G;
 }
 function kitNewGame() { GX.undo.clear(); recapSeats(); UI.t0 = Date.now(); UI.resultDone = false; UI.earned = null; }
@@ -190,7 +190,7 @@ function rivalShow() {
   const m = H.m; if (m.type === 'worker' && m.k !== 'dest') { const k = m.k === 'event' ? (m.e === 'b' ? 'bev' : 'sev') : m.k; const t = $('#bd .tile[data-k="' + k + '"]' + (m.k === 'haven' || m.k === 'journey' ? '' : '[data-i="' + m.i + '"]')); if (t) t.classList.add('rival-used'); }
   if (document.getElementById('rivalhold')) return;
   const skip = h('button', { type: 'button' }, 'Skip to my turn');
-  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap to go on')), HB.actor(G) === H.a ? skip : null));
+  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap')), HB.actor(G) === H.a ? skip : null));
   o.addEventListener('click', e => { e.stopPropagation(); rivalGo(e.target === skip); });
   document.body.appendChild(o);
 }
@@ -235,23 +235,26 @@ function queueOver() {
   if (G.grim) UI.cards.push({ kind: 'over-score', title: 'Final score: ' + D.soloName, sub: 'Your solo rival', body: () => { const g = ov.grim, t = h('div.score'); [['Cards', g.cardPts], ['Events', g.basic + g.special], ['The Long Road', g.journey], ['Point tokens', g.tokens]].forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v)))); t.appendChild(h('div.kv.tot', h('span', 'Total'), h('b', g.total))); return t; } });
   const order = G.players.map((p, i) => i).sort((a, b) => ov.scores[b].total - ov.scores[a].total);
   UI.cards.push({
-    kind: 'over', title: G.grim ? (UI.cfg && UI.cfg.run ? 'Year ' + UI.cfg.run + ' of 3: ' : '') + (ov.win ? 'You beat ' + D.soloName + '!' : D.soloName + ' wins this time') : (ov.tie ? 'A tie at the top' : G.players[ov.winner].name + (G.players[ov.winner].name === 'You' ? ' win!' : ' wins!')), sub: (UI.cfg && UI.cfg.tutorial) || G.grim || ov.tie || campOn() ? 'The game is over' : (G.players[ov.winner].ai ? HBS.quick.lose : HBS.quick.win),
+    kind: 'over', title: G.grim && campOn() && campWon() !== !!ov.win ? (ov.win ? 'Ahead, but not far enough' : 'Close enough: goal reached!') : G.grim ? (UI.cfg && UI.cfg.run ? 'Year ' + UI.cfg.run + ' of 3: ' : '') + (ov.win ? 'You beat ' + D.soloName + '!' : D.soloName + ' wins this time') : (ov.tie ? 'A tie at the top' : G.players[ov.winner].name + (G.players[ov.winner].name === 'You' ? ' win!' : ' wins!')), sub: (UI.cfg && UI.cfg.tutorial) || G.grim || ov.tie || campOn() ? 'The game is over' : (G.players[ov.winner].ai ? HBS.quick.lose : HBS.quick.win),
     body: () => { const t = h('div.score'); if (!G.grim) t.appendChild(overTable(ov)); else order.forEach((s, k) => t.appendChild(h('div.kv' + (k === 0 && !G.grim ? '.tot' : ''), h('span', (k + 1) + '. ', pawn(s, 16), ' ' + G.players[s].name), h('b', ov.scores[s].total + ' pts')))); if (G.grim) t.appendChild(h('div.kv', h('span', D.soloName), h('b', ov.grim.total + ' pts'))); if (ov.tie) t.appendChild(h('p.sm', 'Still tied after events and leftover resources.')); if (UI.earned && UI.earned.length) t.insertBefore(h('p.achv', '★ New achievement' + (UI.earned.length > 1 ? 's' : '') + ': ' + UI.earned.join(', ')), t.firstChild); return t; },
-    buttons: NET.on ? netOverButtons() : campOn() ? [{ label: 'Continue the story', a: 'campfin' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }] : [{ label: UI.cfg && UI.cfg.run ? (!ov.win ? 'Start again at year 1' : UI.cfg.run < 3 ? 'On to year ' + (UI.cfg.run + 1) : 'A new run') : 'Play again', a: 'again' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }, { label: 'Main menu', a: 'menu', cls: 'alt' }]
+    buttons: NET.on ? netOverButtons() : campOn() ? [{ label: 'Go on', a: 'campfin' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }] : [{ label: UI.cfg && UI.cfg.run ? (!ov.win ? 'Start again at year 1' : UI.cfg.run < 3 ? 'On to year ' + (UI.cfg.run + 1) : 'A new run') : 'Play again', a: 'again' }, { label: 'Look at the board', a: 'cont', cls: 'alt' }, { label: 'Main menu', a: 'menu', cls: 'alt' }]
   });
   if (!(UI.cfg && UI.cfg.tutorial)) clearSave(); render();
 }
 // ---- save / load
-function save() { try { if (!G || G.phase === 'over' || NET.on || (UI.cfg && UI.cfg.tutorial)) return; localStorage.setItem(SAVEKEY, JSON.stringify({ G, mode: UI.mode, cfg: UI.cfg, coach: UI.coach, coachOn: UI.coachOn, holder: -1 })); if (!UI.savedFlag) { UI.savedFlag = 1; GNS.saved(GAME_ID, true); } } catch (e) { } }
+function save() { try { if (!G || G.phase === 'over' || NET.on || (UI.cfg && UI.cfg.tutorial)) return; localStorage.setItem(SAVEKEY, JSON.stringify({ G, mode: UI.mode, cfg: UI.cfg, coach: UI.coach, coachOn: UI.coachOn, holder: -1, camp: campOn() ? { id: UI.camp.id, easy: !!UI.camp.easy, level: UI.camp.level } : null })); if (!UI.savedFlag) { UI.savedFlag = 1; GNS.saved(GAME_ID, true); } } catch (e) { } }
 function clearSave() { try { localStorage.removeItem(SAVEKEY); UI.savedFlag = 0; GNS.saved(GAME_ID, false); } catch (e) { } }
 function hasSave() { try { return !!localStorage.getItem(SAVEKEY); } catch (e) { return false; } }
 function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(SAVEKEY)); if (!s || !s.G) return false;
+    if (s.camp && typeof GXC !== 'undefined' && GXC.active !== undefined) { UI.campResume = s; GXC.play(s.camp.id, { easy: s.camp.easy }); return true; }   // a stop of the journey goes on where it was left
+    loadState(s); render(); schedule(); return true;
+  } catch (e) { return false; }
+}
+function loadState(s) {
     G = s.G; UI.mode = s.mode; UI.cfg = s.cfg; UI.coach = s.coach || { level: 'full', seen: {} }; UI.coachOn = !!s.coachOn;
     UI.cards = []; UI.after = []; UI.rec = null; UI.recKey = ''; UI.pop = null; UI.overShown = false; UI.started = true; UI.holder = -1; UI.lastAi = ''; UI.focus = 0;
     const st = $('#start'); if (st) st.hidden = true; try { GX.close(); } catch (e) { }
     kitNewGame();
-    render(); schedule(); return true;
-  } catch (e) { return false; }
 }

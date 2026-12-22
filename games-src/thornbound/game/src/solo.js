@@ -4,7 +4,10 @@
 
 // Set up the Bramble for a seat. shuffle(array) shuffles in place and returns it.
 function setup(seat,shuffle,o){
-  const advCount=o.advCount,thorns=o.thorns;
+  const g={};
+  for(const t of (o.grafts||[])){const m=/^(\d+)([ab])$/.exec(t);if(m)g[+m[1]]=m[2];}
+  const advCount=g[29]==='a'?1:g[29]==='b'?5:(o.advCount??3),thorns=o.thorns??6;
+  const board=g[1]==='a'?1:g[1]==='b'?5:(o.board??3);
   const deck=[];
   for(let k=0;k<12;k++)deck.push(seat*100+k);
   shuffle(deck);
@@ -21,12 +24,12 @@ function setup(seat,shuffle,o){
   shuffle(nums);
   const sdeck=nums.slice(0,thorns);
   const seeds=shuffle(S.SEEDS.slice()),mark=seeds.shift();
-  const sim={s:seat,mode:'duel',g:{},x4:0,cache:0,sab:0,bite:0,preset:'',will,root,cw:-1,cr:-1,
+  const sim={s:seat,mode:'duel',g,x4:o.x4||0,cache:0,sab:o.sab||0,bite:0,preset:'',will,root,cw:-1,cr:-1,
     deck:sdeck,main:0,side:[],briar:[0,0,0],seeds,used:[],mark,
     co:{relics:0,secrets:0,oaths:0},gates:[],site:advCount};
   sim.main=sim.deck.shift();
   if(sim.main===22&&sim.deck.length)sim.side.push(sim.deck.shift());   // Double Growth
-  return {sim,deck,site,burned};
+  return {sim,deck,site,burned,board};
 }
 
 // New array, sorted by tier from 3 to 1; equal tiers keep their order.
@@ -90,6 +93,7 @@ function year(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
   reveal();
   if(G.fav.h===s)reveal();
+  if(has(8,'b'))reveal();
 }
 
 // A bid seed: refill from the used seeds when empty, then take the top one.
@@ -346,6 +350,12 @@ function on(n,r){
   return (sim.main===n||sim.side.includes(n))&&sim.briar[r]!==0;
 }
 
+// The Location side for the open Will card's top wish: 2*Region + (arrow R ? 1 : 0).
+function side(){
+  const sim=TB.internal.G.sim;
+  return 2*wish().r+(S.WILL[sim.cw].a==='R'?1:0);
+}
+
 // Thorn traits and commands on a Bramble card in Region r (id is the card): Bare Spikes gives Deadly, Thick Bark gives Invulnerable.
 function mods(id,r,tr,addCm){
   if(on(1,r))addCm({n:'deadly'});
@@ -597,6 +607,15 @@ function autumn(){
   I.now('solGovern',{});
 }
 
+// Clear the Bramble's Votes at Council c (a Council that a player governed or purged).
+function clear(c){
+  const I=TB.internal,sim=I.G.sim;
+  if(sim.co[c]>0){
+    sim.co[c]=0;
+    I.lg('The Bramble\'s tokens leave the '+I.councilName(c)+'.',sim.s);
+  }
+}
+
 // The top wish of the open Will card.
 function wish(){const r=S.WILL[TB.internal.G.sim.cw].r[0];return {r,suit:S.SUIT_OF_REGION[r]};}
 
@@ -680,7 +699,7 @@ function cleanup(){
   P.herald=-1;
   let onMap=0;
   for(let r=0;r<3;r++){onMap+=P.supp.r[r]+P.supp.x[r];P.supp.r[r]=0;P.supp.x[r]=0;}
-  const toB=Math.min(3,onMap);
+  const toB=Math.min(has(1,'a')?1:has(1,'b')?5:3,onMap);
   P.supp.b+=toB;
   P.supp.l+=onMap-toB;
   const group=[];
@@ -695,6 +714,51 @@ function cleanup(){
   sim.cw=-1;
   sim.root.push(sim.cr);
   sim.cr=-1;
+}
+
+// ---- Grafts (difficulty cards): sim.g[number] is 'a' or 'b'. Nothing changes without a Bramble.
+
+// Graft n is on side: false when there is no Bramble.
+function has(n,side){const G=TB.internal.G;return !!(G&&G.sim&&G.sim.g[n]===side);}
+
+// The Order Track with the Bramble first (graft 9a) or last (graft 9b).
+function sortOrder(){
+  const G=TB.internal.G,sim=G&&G.sim;
+  if(!sim)return;
+  const s=sim.s,rest=G.order.filter(q=>q!==s);
+  if(has(9,'a'))G.order=[s].concat(rest);
+  else if(has(9,'b'))G.order=rest.concat([s]);
+}
+
+// Start of the game (after the set-up): the grafts that change the players and the Bramble's cards.
+function start(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
+  const seats=G.order.filter(q=>q!==s);
+  for(const q of seats){
+    const Q=G.pl[q];
+    if(has(3,'a')){
+      Q.hs=7;
+      if(Q.deck.length)Q.hand.push(Q.deck.shift());
+    }else if(has(3,'b')){
+      Q.hs=5;
+      let j=Q.hand.length-1;
+      while(j>=0&&Q.hand[j]%100===13)j--;
+      if(j>=0)Q.deck.unshift(Q.hand.splice(j,1)[0]);
+    }
+  }
+  if(has(4,'a')&&sim.x4)for(const q of seats)I.gainInf(q,sim.x4,'Head Start');
+  if(has(4,'b')&&sim.x4)I.gainInf(s,2*sim.x4,'Head Start');
+  sortOrder();
+  if(has(10,'a')&&P.deck.length)P.site.unshift(P.deck.shift());
+  if(has(10,'b')&&P.site.length)P.deck.unshift(P.site.shift());
+  sim.site=P.site.length;
+  if(has(8,'b')){reveal();reveal();}
+  if(has(16,'b')){
+    for(const q of seats){
+      const T=G.pl[q].tac;
+      for(const i of I.shuffle(T.map((_,k)=>k)).slice(0,sim.sab))T[i].ex=true;
+    }
+  }
 }
 
 // Placeholder answers for the Bramble's questions until its rules are wired in: null means "use the default".
@@ -718,9 +782,9 @@ function view(sim,deck,downs){
   return J;
 }
 
-TB.solo={setup,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
+TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

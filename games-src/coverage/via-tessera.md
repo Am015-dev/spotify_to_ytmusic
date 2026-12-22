@@ -58,27 +58,27 @@
 | Option: early scoring at the first Herald, 2 coins and 1 coin |  | in | rules-test.js: early scoring |
 | Option: start without goods, 25 coins and up |  | in | rules-test.js: coins, no goods |
 
-### Two northern maps (2014, off by default): not started
+### Two northern maps (2014, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 0 | missing | PHOTO |
-| Misty Isle map: regions | 10 | 0 | missing | PHOTO |
-| River Forts map: cities, 2 to 5 players | 30 | 0 | missing | PHOTO |
-| River Forts map: regions | 12 | 0 | missing | PHOTO |
-| River Forts map: forts with a marker | 10 | 0 | missing | BOOK |
+| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 23 | in | PHOTO |
+| Misty Isle map: regions | 10 | 10 | in | PHOTO |
+| River Forts map: cities, 2 to 5 players | 30 | 30 | in | PHOTO |
+| River Forts map: regions | 12 | 12 | in | PHOTO |
+| River Forts map: forts with a marker | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | missing |  |
-| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | missing |  |
-| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | missing |  |
-| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | missing |  |
-| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | missing |  |
-| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | missing |  |
-| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | missing |  |
-| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | missing |  |
-| Houses in cities next to a piece | exception: River Forts: never on a fort | missing |  |
+| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | in | rules-test-x.js: misty: 23 cities, letters 0,8,10,5 |
+| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | in | rules-test-x.js: Misty Isle: cart and ship start in two towns |
+| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | in | rules-test-x.js: Misty Isle: a Herald puts carts in the first, ships in the second town; a Settler also in own cities |
+| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | in | rules-test-x.js: River Forts: 10 forts with the markers left over |
+| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | in | rules-test-x.js: River Forts: cart and ship start apart; new pieces of both kinds in either town |
+| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | in | rules-test-x.js: River Forts: a Herald beside two forts chooses one; one marker only; no room, no marker |
+| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | in | rules-test-x.js: River Forts: a ship gives 2 steps |
+| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | in | rules-test-x.js: River Forts: ships share a river line, carts never a road |
+| Houses in cities next to a piece | exception: River Forts: never on a fort | in | rules-test-x.js: River Forts: never a house on a fort |
 
 ### Salt and forum (2015, off by default): complete
 
@@ -114,23 +114,23 @@
 | Salt maps without salt | combination: Salt tokens become A tools, B wine, C cloth, D brick | in | rules-test-x.js: salt maps without salt |
 | Dealt blue tiles | adds: Option: auction of the blue tiles, bids in points | in | rules-test-x.js: auction |
 
-### Two western maps (2016, off by default): not started
+### Two western maps (2016, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Twin Coasts map: cities (A 7, B 8, C 10) | 25 | 0 | missing | PHOTO |
-| Twin Coasts map: regions | 10 | 0 | missing | PHOTO |
-| Twin Coasts map: harbour towns with an anchor | 6 | 0 | missing | BOOK |
-| Narrow Island map: cities (A 7, B 8, D 5) | 20 | 0 | missing | PHOTO |
-| Narrow Island map: regions | 8 | 0 | missing | PHOTO |
+| Twin Coasts map: cities (A 7, B 8, C 10) | 25 | 25 | in | PHOTO |
+| Twin Coasts map: regions | 10 | 10 | in | PHOTO |
+| Twin Coasts map: harbour towns with an anchor | 6 | 6 | in | BOOK |
+| Narrow Island map: cities (A 7, B 8, D 5) | 20 | 20 | in | PHOTO |
+| Narrow Island map: regions | 8 | 8 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 30 city tokens in play | replaces: Twin Coasts: no D tokens. Narrow Island: no C tokens | missing |  |
-| Cart and ship start in the capital | replaces: Twin Coasts: the ship waits; it comes into play in the first harbour town you build in | missing |  |
-| Carts use roads only | exception: Twin Coasts: a dashed crossing over the strait, 1 step, never stop on it | missing |  |
-| Governor: coins on all markers | replaces: Narrow Island: 2 more coins | missing |  |
-| Salt | combination: On both maps 1 token of each letter becomes the salt city of that letter | missing |  |
+| 30 city tokens in play | replaces: Twin Coasts: no D tokens. Narrow Island: no C tokens | in | rules-test-x.js: coasts: 25 cities, letters 7,8,10,0; narrow: 20 cities, letters 7,8,0,5 |
+| Cart and ship start in the capital | replaces: Twin Coasts: the ship waits; it comes into play in the first harbour town you build in | in | rules-test-x.js: Twin Coasts: the cart starts, the ship waits; the first harbour house brings the ship there |
+| Carts use roads only | exception: Twin Coasts: a dashed crossing over the strait, 1 step, never stop on it | in | rules-test-x.js: Twin Coasts: carts cross the strait for 1 step, never stop on it |
+| Governor: coins on all markers | replaces: Narrow Island: 2 more coins | in | rules-test-x.js: Narrow Island: taxes pay 2 coins more |
+| Salt | combination: On both maps 1 token of each letter becomes the salt city of that letter | in | rules-test-x.js: coasts / narrow with salt: 1 salt city per letter |
 
 ### Eight more forum tiles (2016, off by default): complete
 
@@ -143,23 +143,23 @@
 |---|---|---|---|
 | Forum: 27 tiles | adds: The 8 tiles are mixed in; they need no other box | in | rules-test-x.js: the small box is mixed in, or used alone |
 
-### Great river and bull island (2017, off by default): not started
+### Great river and bull island (2017, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Great River map: cities (A 7, C 10, D 5) | 22 | 0 | missing | PHOTO |
-| Great River map: special squares (incense, gold) | 2 | 0 | missing | BOOK |
-| Bull Island map: cities (A 7, B 8, D 5) | 20 | 0 | missing | PHOTO |
+| Great River map: cities (A 7, C 10, D 5) | 22 | 22 | in | PHOTO |
+| Great River map: special squares (incense, gold) | 2 | 2 | in | BOOK |
+| Bull Island map: cities (A 7, B 8, D 5) | 20 | 20 | in | PHOTO |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| One piece per line | exception: Great River: any number of ships share a sea lane | missing |  |
-| Governor: a region produces | adds: Great River: the region with the flood marker gives 1 grain more; the marker moves one region down the river, from the last back to the first | missing |  |
-| Ships move everywhere | exception: Great River: the eastern sea is not joined to the river; ships come there only with a Settler | missing |  |
-| Pieces stay on lines | adds: Great River: a ship next to the incense or gold square goes onto it at the end of your Builder turn, 1 per player and square, and stays; 7 points each | missing |  |
-| Governor | adds: Great River: a ship on incense brings its owner 5 coins whenever anybody makes one of the three eastern regions produce | missing |  |
-| Bonus good of a region | replaces: Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken | missing |  |
-| Governor: coins on all markers | replaces: Bull Island: 2 more coins | missing |  |
+| One piece per line | exception: Great River: any number of ships share a sea lane | in | rules-test-x.js: Great River: ships share a lane |
+| Governor: a region produces | adds: Great River: the region with the flood marker gives 1 grain more; the marker moves one region down the river, from the last back to the first | in | rules-test-x.js: Great River: the flood gives 1 grain and moves down the river; from the last region back to the first |
+| Ships move everywhere | exception: Great River: the eastern sea is not joined to the river; ships come there only with a Settler | in | rules-test-x.js: Great River: the eastern sea is not joined to the river |
+| Pieces stay on lines | adds: Great River: a ship next to the incense or gold square goes onto it at the end of your Builder turn, 1 per player and square, and stays; 7 points each | in | rules-test-x.js: Great River: one ship per player goes onto the incense square, 7 points; never moves again |
+| Governor | adds: Great River: a ship on incense brings its owner 5 coins whenever anybody makes one of the three eastern regions produce | in | rules-test-x.js: Great River: incense pays 5 coins when anybody rules a region of the eastern sea |
+| Bonus good of a region | replaces: Bull Island: the one-city region gives a bonus good of your choice; its marker lies coin side up until coins are taken | in | rules-test-x.js: Bull Island: a bonus good of your choice; its marker lies there coin side up; taxes take the marker away |
+| Governor: coins on all markers | replaces: Bull Island: 2 more coins | in | rules-test-x.js: Bull Island: taxes pay 2 coins more |
 
 ### Partners (2018, off by default): incomplete
 

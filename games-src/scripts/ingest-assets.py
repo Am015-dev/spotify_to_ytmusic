@@ -71,6 +71,13 @@ def expected():
                 if k in by['mainhattan-nightrun']: continue
                 by['mainhattan-nightrun'][k] = dict(id='mainhattan-nightrun:' + stem, slug='mainhattan-nightrun', kind='art', stem=stem, element=rec.get('screen', ''), save_as=stem + '.webp',
                     repo_target=f'games/mainhattan-nightrun/media/{stem}.webp', size=f"{sp['w']}x{sp['h']}", ratio='', transparent=bool(sp.get('alpha', True)), tag='')
+    for pf in sorted(__import__('glob').glob('games-src/next-wave/flow-2d/*/prompts-exp-*.json')):   # expansion pictures (flow-marks.py): the prompt card names them
+        slug = os.path.basename(os.path.dirname(pf)); j = json.load(open(pf, encoding='utf-8'))
+        a, b = (int(x) for x in j['ratio'].split(':'))
+        w, h = {(1, 1): (512, 512), (5, 7): (500, 700), (5, 3): (1000, 600), (7, 5): (700, 500), (10, 7): (1000, 700)}.get((a, b)) or ((1000, round(1000 * b / a)) if a >= b else (round(1000 * a / b), 1000))
+        for c in j['cards']:
+            by[slug].setdefault(norm(c[0]), dict(id=slug + ':' + c[0], slug=slug, kind='art', stem=c[0], element='expansion', save_as=c[0] + '.webp',
+                repo_target=f'games/{slug}/media/{c[0]}.webp', size=f'{w}x{h}', ratio=j['ratio'], transparent=bool(re.search(r'(white|green) background', c[1], re.I)), tag='', exp=True, wired=bool(j.get('wired'))))
     return by
 
 class Out:
@@ -208,7 +215,7 @@ def main():
                 move_done(fp); out.stat[slug]['ok'] += 1
                 if it['stem'] not in out.stat[slug]['names']: out.stat[slug]['names'].append(it['stem'])
             else: out.stat[slug]['fail'] += 1
-    summary(out, a)
+    summary(out, a, EXP)
     return 1 if any(l[0] == 'FAIL' for l in out.lines) else 0
 
 def move_done(fp):
@@ -275,7 +282,7 @@ def handle(slug, fp, f, ext, k, it, check, posesets):
     r['dest'] = dest; r['info'] = (r['info'] + ' ' if r['info'] else '') + f'{w}x{h} -> {size[0]}x{size[1]}' + (' alpha' if need_t else '')
     return r
 
-def summary(out, a):
+def summary(out, a, EXP):
     print('\n' + ('CHECK (nothing was written or moved)' if a.check else 'DONE'))
     names_all = defaultdict(list)
     if out.stat and not a.no_wiring:
@@ -287,6 +294,8 @@ def summary(out, a):
             it = next((x for x in ir.MAN if x['slug'] == slug and x['stem'] == n), None) if not a.no_wiring else None
             if it and it['kind'] == 'model3d': n3d += 1; continue
             c = ir.classify(it) if it else None
+            x = EXP[slug].get(norm(n), {})
+            if x.get('exp'): c = 'auto' if x['wired'] else 'wiring'   # prompt file says whether the game loads it
             if n in own: c = 'auto'      # listed in games-src/<slug>/assets.json: the game's art loader reads media/<stem>.webp for it
             if c is None and it is None and not a.no_wiring:    # nightrun-manifest-only names: its placeholder pipeline loads them
                 c = 'auto' if slug == 'mainhattan-nightrun' else 'wiring'
