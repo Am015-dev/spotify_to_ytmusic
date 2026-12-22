@@ -1,6 +1,12 @@
 // The extra boxes as the player meets them: the switches of a new game, their page in the rules, their first word at the table. Rules live in engine.js.
 // Every box is off until the player turns it on; the choice is remembered (oh3_ng) and the title says what is on.
 var BOX = [
+  { k: 'x2', name: 'Two more maps', line: 'Another side of the planet.', opts: [[false, 'Off'], ['a', 'Deep Basin'], ['b', 'High Peaks']],
+    rules: ['Another map lies on the table, with its own spaces, five goals and five prizes. Everything else stays as you know it.',
+      '<b>Deep Basin.</b> Some spaces give heat. A tile on the pole costs 6 credits and brings an ocean with its rating; without 6 credits you cannot build there. There are no volcanoes and no kept city site, so cards that need them may build on any land.',
+      '<b>Deep Basin goals:</b> 8 different tags; 5 cards that needed something; 3 tiles on the two bottom rows; 6 energy production; 3 jovian tags. <b>Prizes:</b> greeneries, one-time projects, space tags, things on cards, building tags.',
+      '<b>High Peaks.</b> Four volcanoes, one of them gives 3 cards. No kept city site.',
+      '<b>High Peaks goals:</b> every production raised (with the simple start: to 2); 10 production of one kind; 4 living tags; 15 cards in play without events; 5 events. <b>Prizes:</b> cards priced 20 or more, steel and energy, tiles below the middle row, tiles beside oceans, highest rating. The rating prize is judged first.'] },
   { k: 'x4', name: 'Head start', line: 'Two gifts before the first turn.', opts: [[false, 'Off'], [true, 'On'], ['cards', 'Cards only']],
     rules: ['Before the game you see four head starts and keep two, free. When everybody has a company, each player in turn plays both. They stay with you and their tags count.',
       'One you cannot carry out is dropped for 15 credits.', '7 new projects and 5 new companies join the piles. With "Cards only" there are no head starts.',
