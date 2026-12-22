@@ -1,0 +1,32 @@
+{
+ "box": "x1",
+ "ratio": "1:1",
+ "flow_aspect": "1:1",
+ "style": "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x1-tile-rift",
+   "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos. A square sea tile seen from above with a glowing violet whirling portal in dark water. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-tile-rogue",
+   "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos. A square sea tile seen from above with one giant curling wave crest. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-tile-maelstrom",
+   "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos. A square sea tile seen from above with a huge dark spiral whirlpool. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-tile-cannon",
+   "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos. A square sea tile seen from above with a bronze deck cannon on wooden planks. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x1-marker-rogue",
+   "Hand-painted gouache illustration for a sea-tile navigation game with giant sea leviathans, deep teal water, warm lantern light, foam and scales, matte paper texture, slightly wobbly dark navy outline, simple readable silhouette. No text, no letters, no numbers, no logos. A small wooden marker with a curling blue wave crest. One single thing centred on a flat plain white background, nothing else, no ground shadow."
+  ]
+ ],
+ "skipped": [
+  "arrows on wave and maelstrom tiles: not public, not built"
+ ]
+}

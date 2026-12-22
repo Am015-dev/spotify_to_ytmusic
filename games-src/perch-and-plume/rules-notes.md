@@ -153,7 +153,11 @@ printed fish, not an any-food space; "lay eggs" pinks lay on another bird of a n
 Bonus cards: 26 of 26 with the published condition and steps. Two of ours had no published twin ("stores food", "needs exactly 1 food") and became "at least 1 egg" and "hunting power".
 Name cards: colour 57 birds (published 58), plant 36 (body part 40), sky 21 (person 19), place 35 (geography 37); the word groups are ours. Goals: 16 on 8 tiles, same pairs.
 Ours: names, words, pictures, the solo rival's action cards. The published appendix text says "gain 2" for the "plays a bird in a habitat" food power, the card table says 1; we use 1.
-Not verified: the solo rival's real action cards. Known order difference: a row's trade is offered before the row's gain, the book has it after.
+Not verified: the solo rival's real action cards. The trade of a row comes after its gain, and every power is offered (logic-test R170-R178).
+
+## The add-on boxes
+
+What each box changes: EXPANSION-RULES.md; what is in: coverage.json; one test per rule: tests/box-rules.js. Ours, not read anywhere: which two goals share a tile, the solo goal counts after round 1 of box x1, and how much nectar the solo rival spends each round (3, 4 or 5 lie in each row from the start by level, one more where no goal cube lies).
 
 ## Gate A, 22 Dec 2026, first pass (replaced by the count above where they differ)
 Our cards are our own designs. We matched the published totals and kinds of effect; no published card list was copied, and we did not compare card by card.

@@ -37,9 +37,10 @@ function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.ran
   if(S.spaces)setIsle(S.start,S.startTile,S.out||[]);
   // inventions: 9 starting + 5 random (+ scenario ones); personal ones go to their owners
   const normals=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='normal'||INVENTIONS[k].kind==='glass'&&k!=='glass'&&X('glass'));shuffle(normals);
-  G.inv.board=Object.keys(INVENTIONS).filter(k=>INVENTIONS[k].kind==='start'||k==='glass'&&X('glass')).concat(normals.slice(0,S.normals||5));G.inv.deck=normals.slice(S.normals||5);
+  const nn=S.normals!=null?S.normals:5,off=S.noInv||[];if(off.length)for(let i=normals.length-1;i>=0;i--)if(off.includes(normals[i]))normals.splice(i,1);
+  G.inv.board=Object.keys(INVENTIONS).filter(k=>(INVENTIONS[k].kind==='start'||k==='glass'&&X('glass'))&&!off.includes(k)).concat(normals.slice(0,nn));G.inv.deck=normals.slice(nn);
   // decks
-  const EVS=xDeal(EVENTS,XEVENTS);const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
+  const EVS=xDeal(EVENTS,XEVENTS).filter(e=>!(S.noEv||[]).includes(e.k));const book=shuffle(EVS.filter(e=>e.icon==='book').flatMap(e=>Array(e.cp||1).fill(e.k))),advE=shuffle(EVS.filter(e=>e.icon!=='book').flatMap(e=>Array(e.cp||1).fill(e.k)));
   const half=Math.ceil(S.rounds/2),bk=S.book==='none'?-2:2;   // fewer book cards is easier, but not where the book icon does nothing (scenario 1): there the other cards bite more
   const nb=o.diff==='easy'?Math.max(1,half-bk):o.diff==='hard'?half+bk:half;G.diff=o.diff||'standard';G.ev.deck=shuffle(book.slice(0,nb).concat(advE.slice(0,2*half-nb)));
   G.ev.threat=[null,o.wreck?WRECKS[rnd(WRECKS.length)].k:'crates'];
@@ -279,9 +280,9 @@ function makeDown(p,why){const m=G.map[p];m.down=why;m.tok={};m.exh={};m.fog=0;d
 // can the camp stand on this place?
 const campCan=p=>!!tileAt(p)&&!(G.firstLand===p&&trOf('pirate'))&&!(SC().campBan&&SC().campBan(p));
 FN.moveCamp=fr=>{const o=MAP[G.camp.pos].adj.filter(campCan).map(p=>({l:`Move to place ${p+1} (${tileAt(p).terr}${tileAt(p).shelter?', natural shelter':''})`,frames:[{f:'fn',k:'doMove',p}]}));
-  const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
+  const must=!fr.forced&&SC().mustMove&&SC().mustMove();if(!fr.forced)o.push({l:'Stay where you are',d:must&&!SC().moveWhy?'The lava takes the camp at dawn and we lose.':undefined,frames:[]});
   if(!o.length){if(fr.forced){lg('There is nowhere to move the camp.','bad');for(const c of living())wound(c,1,'no place to move the camp')}return}
-  ask('team',fr.forced?'The camp must move. Where to?':must?'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
+  ask('team',fr.forced?'The camp must move. Where to?':must?SC().moveWhy||'Lava comes to our camp at dawn. Where do we move?':'Move the camp?',o,{kind:'move'})};
 FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.camp.pal};
   if(built){G.camp.roof=Math.ceil(G.camp.roof/2);G.camp.pal=Math.ceil(G.camp.pal/2)}else{G.camp.roof=0;G.camp.pal=0}
   // camp tokens (+1 wood/food from items) move with the camp
@@ -290,7 +291,7 @@ FN.doMove=fr=>{const built=G.camp.shelter;G.camp.moved={roof:G.camp.roof,pal:G.c
   if(G.home&&tileAt(fr.p).terr!==INVENTIONS[G.home].t){lg(`The ${INVENTIONS[G.home].n} stays behind.`,'bad');G.home=null}
   G.camp.pos=fr.p;lg(`The camp moves to place ${fr.p+1}. Roof ${G.camp.roof}, palisade ${G.camp.pal}.`,'big');fx('move')};
 // ---------- discovery tokens ----------
-function drawDisc(ctx){if(!G.discs.length)return;const k=G.discs.shift();const o={k,fut:!!(ctx&&ctx.fut)};if(ctx&&ctx.fut&&ctx.act!=null)o.act=ctx.act;G.own.push(o);lg(`Found: ${discName(k)}${ctx&&ctx.fut?' (usable after the actions)':''}.`,'good')}
+function drawDisc(ctx){if(!G.discs.length)return;const k0=G.discs.shift(),k=SC().find?SC().find(k0):k0;const o={k,fut:!!(ctx&&ctx.fut)};if(ctx&&ctx.fut&&ctx.act!=null)o.act=ctx.act;G.own.push(o);lg(`Found: ${discName(k)}${ctx&&ctx.fut?' (usable after the actions)':''}.`,'good')}
 function drawDiscs(n,ctx){for(let i=0;i<n;i++)drawDisc(ctx);if(n&&has('mirror'))drawDisc(ctx)}
 function discName(k){const d=DISCS[k];if(d.sc!=null)return SCENARIOS[G.scen].finds[d.sc].n;return d.n}
 function discValue(k){return {larvae:3,fallentree:2,goat:2,machete:3,poison:3,thorns:3,tobacco:3,treasure:2,veggies:2,herbs:2,healherbs:3,candles:2,leaves:2}[k]||XDISC[k]&&XDISC[k].v||3}
@@ -318,7 +319,9 @@ function useDisc(i,auto){const o=G.own[i];if(!o||o.fut)return false;const k=o.k,
   lg(`Used: ${discName(k)}.`);return true}
 // ---------- inventions ----------
 function invReq(k){const I=INVENTIONS[k]||SCENARIOS[G.scen].invs[k];return I}
-function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
+// a castaway's own invention: some islands give another one, or none
+const ownInv=k=>SCENARIOS[G.scen].noOwn?null:(SCENARIOS[G.scen].own||{})[k]||CHARS[k].inv;
+function invWhy(k,forC){const I=invReq(k);if(!I)return 'unknown';if(I.kind==='personal'&&ownInv(I.owner)!==k)return 'not on this island';if(I.kind==='home')return !X('homes')||!G.camp.shelter?'needs a shelter first':G.home?'already built':campTile().terr!==I.t?`needs ${I.t} under our camp`:null;if(G.inv.built[k]&&!I.multi)return 'already made';const ex=explored();
   if(I.t&&!ex.has(I.t))return `needs ${I.t} explored`;for(const it of I.it||[])if(!has(it))return `needs ${(INVENTIONS[it]||{}).n||it}`;
   if(I.kind==='personal'&&forC&&forC.k!==I.owner)return `only the ${CHARS[I.owner].n} can make it`;
   if(I.kind==='personal'&&!G.chars.some(c=>c.k===I.owner&&!c.dead))return 'nobody here can make it';

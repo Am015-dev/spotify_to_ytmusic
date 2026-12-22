@@ -1,6 +1,7 @@
 /* painted UI over the shared skin (gx-skin.css): html.sk and the sk-* switches are added by GXSK.init in ui12.js after the files loaded */
 html.sk{--sk-ink:#3a2438;--sk-cream:#f8eed8;--sk-num:#3a1d05;--sk-num-done:#fff4d6}
-html.sk .btn{padding:12px 20px;border-color:transparent;border-image:url(media/ui-button-cream-c.webp) 30 42 fill/14px 22px stretch;border-radius:0;background:none;box-shadow:none;color:var(--sk-ink);text-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+html:root .btn{padding:12px 20px}
+html.sk .btn{border-color:transparent;border-image:url(media/ui-button-cream-c.webp) 30 42 fill/14px 22px stretch;border-radius:0;background:none;box-shadow:none;color:var(--sk-ink);text-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 html.sk .btn.go{border-image-source:url(media/ui-button-go-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
 html.sk .btn.pri,html.sk .btn.on{border-image-source:url(media/ui-button-power-c.webp);color:#fff8ec;text-shadow:0 1px 2px rgba(0,0,0,.65)}
 html.sk .btn:disabled,html.sk .btn.off{opacity:.55}
@@ -332,7 +333,7 @@ html body .meter .mcells>.mboom{position:static!important;margin-left:2px}
 .meter.hi,.meter.over{border-color:#d6392f;background:#6b2a1c}
 .meter .mn{font-size:17px;color:#fff6df}.meter .mn b{font-size:22px}
 /* bag and Stop: the same bag at rest and while the hand is in it */
-html.sk #acts .btn.bagb,#acts .rbag{flex:1.2 1 0;min-height:88px;box-sizing:border-box;padding:4px 10px 4px 6px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#7a5236,#4a2e1c);color:#fff6dc;border:3px solid #f2b81e}
+html:root #acts .btn.bagb,#acts .rbag{flex:1.2 1 0;min-height:88px;box-sizing:border-box;padding:4px 10px 4px 6px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#7a5236,#4a2e1c);color:#fff6dc;border:3px solid #f2b81e}
 #acts .rbag{border-color:#7a5c3e}
 html body #acts .bagwrap{background:none!important;width:74px;height:74px;flex:none}
 html body #acts .bagwrap .bagimg{opacity:1!important;width:74px;height:74px;object-fit:contain}

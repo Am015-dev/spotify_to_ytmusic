@@ -189,10 +189,78 @@ co('cf3','Big One-Eye Mining','',50,'Think once. Dig twice.',start=[P('mc',5),G(
 co('cf4','Far Shore Company','',45,'Every new roof is good news.',first=[SET],effect=[EFF('onSettle',do=[P('mc',1)])],pic='space|dome@-16,.8|domes@22,.7')
 co('cf5','Thunder Farmers','j',48,'Bad weather is good business.',res=FL,effect=[EFF('heatFrom',n=2)],action=[ACT([],TO(1,FL))],pic='storm|darkcloud@0,1.2,8|bolt@0,.8')
 
+# ---------- x6: the council ----------
+# parties: S Settlers First, F Furnace, K Keepers, G Growers, U Unionists, R Researchers
+box('x6')
+def PQ(k): return dict(party=k)
+DEL=lambda n=1,same=0: {a:b for a,b in dict(op='delegate',n=n,same=same).items() if b}
+ca('auto','t01','Cloud Seeding by Cannon',2,'',[RR('plant',2),P('heat',2)],req=PQ('F'),vp=-1,pic='storm|gun@0,1.1|cloud@10,1,10')
+ca('event','t02','A Quiet Word',0,'',[O_('oust')],req=dict(chair=1),pic='room|phone@0,1.3|')
+ca('auto','t03','Capital of Friends',20,'bt',[P('energy',-1),P('mc',3),TILE('city'),DEL(2,1)],req=PQ('U'),pic='dusk|hall@-14,.9|flags@0,1.1,20;skyline@34,.6')
+ca('auto','t04','Hermit Moon Clause',7,'j',[GP('mc',1,'tagAll:jovian')],req=PQ('K'),vp=1,pic='space|ringed@0,1.1,24|lock@34,.6')
+ca('active','t05','Famous Professor',5,'c',req=PQ('R'),effect=[EFF('influence',n=1)],pic='room|people@-10,1|book@28,.9')
+ca('active','t06','Soup of the Commons',3,'mc',req=PQ('G'),effect=[ONTAG(['plant','microbe','animal'],G('mc',2),self=True)],pic='green|kettle@0,1.2|sprout@36,.7')
+ca('active','t07','Office Next to the Council',7,'b',[P('mc',2)],req=PQ('S'),action=[ACT([L('mc',3)],DEL())],pic='day|tower@-20,1|hall@22,.7')
+ca('auto','t08','Brick by Brick Decree',8,'b',[PP('mc',1,'tag:building',3)],req=PQ('S'),vp=1,pic='dusk|crates@-14,1|crane@26,.8')
+ca('auto','t09','Embassy Row at Home',7,'e',[TR(1),GP('mc',1,'tag:earth')],req=PQ('U'),pic='day|bank@0,1.1|flags@0,1,22')
+ca('event','t10','Speech of the Year',8,'',req=dict(chair=1),vp=2,pic='night|people@0,.9|fireworks@0,1')
+ca('event','t11','Empty Chair Trick',2,'',[O_('swapdel')],pic='room|table@0,1.1|')
+ca('event','t12','Stay Out, Pay Up',3,'e',[GP('mc',1,'bare')],req=PQ('K'),pic='dusk|net@0,1|coins@0,.8')
+ca('auto','t13','Heat Money Bill',5,'b',[P('heat',2)],req=PQ('F'),pic='dusk|kiln@-10,1.1|papers@30,.7')
+ca('auto','t14','Open Lab Week',3,'c',[DRAW(2)],req=PQ('R'),pic='room|tubes@-10,1.1|flask@30,.9')
+ca('auto','t15','Wild Park Act',15,'apb',[TILE('greenery')],req=PQ('G'),pic='green|trees@-6,1.1|goat@32,.6')
+ca('event','t16','Vote of No Trust',5,'',[O_('chair'),TR(1)],req=dict(coup=1),pic='room|hall@0,1|papers@0,.8,26')
+co('tf1','Wide Bay Hotels','b',54,'A room with a view of the new sea.',effect=[ONTILE('ocean',P('mc',1),any=True),EFF('seaBonus',n=3)],pic='sea|skyline@-10,.9|sail@32,.8')
+co('tf2','Leave No Trace Trust','',53,'The best step is the one not taken.',start=[TR(-2)],res='cube',effect=[EFF('calm',n=6)],vp=RES1,pic='dusk|cairn@-12,1.2|birds@14,.8')
+co('tf3','Cheap Seats Research','ce',14,'Everything is worth a look.',start=[TR(-1)],effect=[EFF('cardPrice',n=1)],pic='room|scope@-10,1.1|papers@28,.8')
+co('tf4','Trade It In Capital','b',40,'Everything has its price today.',start=[P('steel',1),P('ti',1)],action=[ACT([],O_('sellprod',n=4))],pic='night|bank@-8,1|cart@34,.6')
+co('tf5','Seven Voices','x',36,'A friend in every room.',action=[ACT([],GP('mc',2,'parties'))],pic='room|people@0,1.2|flags@0,1,20')
+
+# the events of the council. up: party that gets a neutral delegate when it is revealed, now: when it becomes current. need: other boxes
+EVENTS=[]
+def event_(i,name,up,now,text,need=()): EVENTS.append({k:v for k,v in dict(id=i,name=name,up=up,now=now,text=text,need=list(need)).items() if v})
+event_('v01','A Sea from the Council','S','G','The first player places an ocean: no bonus, no rating. +1 plant and +1 steel for each influence.')
+event_('v02','Moon Tin Boom','K','U','+1 titanium for each jovian tag (at most 5) and each influence.')
+event_('v03','Talk Pays','U','G','+2 credits for each event you played (at most 5) and each influence.')
+event_('v04','Balloon Season','U','K','+1 floater on each of your cards that takes them. +1 floater on one card for each influence.',['x3','x5'])
+event_('v05','Acid Storm','F','G','Lose 2 floaters from a card, or 10 credits. Draw a card for each influence.',['x3','x5'])
+event_('v06','A Bit of All','R','R','+10 credits if you have 9 or more different tags. Influence counts as tags.')
+event_('v07','Dry Season','K','U','The first player takes an ocean off the map. 1 cube of your choice for each influence.')
+event_('v08','Garden Thieves','G','K','Lose all plants except 3, and 1 more for each influence.')
+event_('v09','Builders Vote','G','S','Count influence, building tags and cities. Most: +2 rating. Second: +1. Alone: 10 give 2, 5 give 1.')
+event_('v10','Good Name Bonus','F','U','+2 credits for each full 5 rating over 15 (at most 5) and each influence.')
+event_('v11','Dust over Everything','F','G','Lose all heat. Lose 2 credits for each building tag (at most 5), less 1 for each influence.')
+event_('v12','Mail from Home','K','U','+2 credits for each earth tag (at most 5) and each influence.')
+event_('v13','Better Batteries','R','F','+1 energy production for every 2 power tags. Influence counts as power tags.')
+event_('v14','Orbit Parade','U','U','+2 credits for each space tag (at most 5) and each influence.')
+event_('v15','Outposts Say Thanks','R','U','+1 credit production for each outpost of yours. +1 titanium for each influence.',['x3','x5'])
+event_('v16','Outposts Want More','S','R','Lose 3 credits for each outpost of yours (at most 5), less 1 for each influence.',['x3','x5'])
+event_('v17','Stuck in the Belt','S','G','Lose 1 titanium for each jovian tag (at most 5), less 1 for each influence.')
+event_('v18','Sliding Shores','F','G','Lose 4 credits for each tile of yours beside an ocean (at most 5), less 1 for each influence.')
+event_('v19','Rust Inspectors','G','S','Lose 3 credits for each building tag (at most 5), less 1 for each influence.')
+event_('v20','Lost Papers','F','K','Drop 2 cards from your hand. +2 credits for each influence.')
+event_('v21','Full Furnaces','R','S','+1 steel for each steel production (at most 5) and each influence.')
+event_('v22','Fame Costs','F','K','Lose 3 credits for each full 5 rating over 10 (at most 5). +1 credit production for each influence.')
+event_('v23','Homesick Crowds','U','S','Count earth tags and influence. Most: -2 rating. Second: -1. Alone: 4 or more cost 2.')
+event_('v24','Angry Streets','S','K','Lose 4 credits for each city of yours (at most 5), less 1 for each influence.')
+event_('v25','Walkout','U','K','-1 steel and -1 energy production. +1 steel for each influence.')
+event_('v26','Think Tank Fair','K','R','+1 credit for each card in your hand and each influence.')
+event_('v27','Snow in Summer','F','F','The temperature falls 2 steps. Draw a card for each influence.')
+event_('v28','Sun Storm','U','F','Lose 3 credits for each space tag (at most 5), less 1 for each influence.')
+event_('v29','Lab Leak','R','S','Lose 3 credits for each lasting card of yours (at most 5), less 1 for each influence.')
+event_('v30','Inventor Prize','G','R','+2 credits for each science tag (at most 5) and each influence.')
+event_('v31','Busy Little Lives','R','G','+1 on each of your cards that holds something. Draw a card for each influence.')
+event_('v32','City Fair','K','S','+2 credits for each city of yours (at most 5) and each influence.')
+event_('v33','Big Harvest','S','R','+1 plant for each plant production (at most 5) and each influence.')
+event_('v34','Zohra Fund','S','U','+2 credits for each Zohra tag (at most 5) and each influence.',['x3','x5'])
+event_('v35','Hole in the Ground','R','F','The temperature rises 2 steps, for nobody. +1 heat production for each influence.')
+event_('v36','War on Earth','S','F','-4 rating. Each influence saves 1.')
+EXT['x6']['events']=EVENTS
+
 if __name__=='__main__':
     seen={c['id']:1 for c in list(CARDS.values())+CORPS}   # an id may exist only once, base box included
     for k,b in EXT.items():
-        for l in b.values():
+        for l in [b[q] for q in('cards','corps','openers')]:
             for c in l:
                 c['text']=sentence(c) or 'No effect of its own.'
                 assert c['id'] not in seen,c['id']; seen[c['id']]=1

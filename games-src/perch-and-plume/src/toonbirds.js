@@ -29,6 +29,7 @@
   function shag(x, y, r, col) { return p(tf('M-.5 -.8 L-.1 -1.6 L.3 -1.05 L.9 -1.7 L.9 -.9 L1.7 -1.1 L1.2 -.4 L1.8 0 L.8 .3Z', x, y, r), col); }
   function nape(x, y, r, col) { return p(tf('M.1 -.95 L1.3 -.95 L1.05 -.5 L1.55 -.2 L1.1 .1 L1.35 .5 L.6 .75Z', x, y, r), col); }
 
+  window.TPROP = { star: star, note: note, fish: fish, mouse: mouse, egg: egg, berry: berry, chick: chick, drops: drops, dash: dash, seedcone: seedcone, acorn: acorn, stump: stump, trunk: trunk, nest: nest, reeds: reeds, bars: bars, spots: spots, drip: drip, spike: spike, tuft: tuft, shag: shag, nape: nape };   // for toonbirds-box.js
   var T = window.TOON = {
     // ---- forest and garden
     Warbler: { bk: 'bawl', k: '#3d3448', g: '#7a5a48', mood: 'shut', br: 14, tl: 'long', arm: [44, 116], post: note(28, 40, 1.1) + note(150, 50, .9) + note(172, 84, .8), headx: function (x, y, r, d) { return n(seg(x, y, r, .3, 14), d.c2); } },   // the tiny opera star
