@@ -39,7 +39,7 @@ const VW = +(process.env.VW || 390), VH = +(process.env.VH || 844), RUNS = +(pro
         const mark = () => pg.evaluate(() => { document.querySelectorAll('[data-spot]').forEach(x => x.removeAttribute('data-spot')); const c = GXT.current(); const t = c && c.target && c.target(); if (t) t.setAttribute('data-spot', '1'); });
         await mark(); if (!(await T('[data-spot]'))) blocked++; if (s.tut.times > 1) { await sleep(300); await mark(); await T('[data-spot]'); } await sleep(600); continue;
       }
-      if (s.mode === 'title') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Quick game/); if (q) await T(q); } continue; }
+      if (s.mode === 'title') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Play$/); if (q) await T(q); } continue; }
       if (!s.scr) { const go = await byText('button', /^(Start climb|Climb)$/); if (go) await T(go); continue; }
       if (s.scr === 'map') { const ns = await pg.$$('.node.glow'); if (ns.length) await T(ns[Math.floor(r() * ns.length)]); continue; }
       if (s.scr === 'battle') {

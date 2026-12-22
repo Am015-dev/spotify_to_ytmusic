@@ -17,7 +17,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else log.pus
   const drag = async (x0, y0, x1, y1) => {
     if (!touch) { await pg.mouse.move(x0, y0); await pg.mouse.down(); for (let i = 1; i <= 6; i++) await pg.mouse.move(x0 + (x1 - x0) * i / 6, y0 + (y1 - y0) * i / 6); await pg.mouse.up(); return; }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y: y0 }] });
-    for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / 6, y: y0 + (y1 - y0) * i / 6 }] });
+    for (let i = 1; i <= 12; i++) { const f = Math.min(1, i / 8); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f + i % 2 }] }); await pg.waitForTimeout(25); }   // a hand slows down before it lets go; a flick would eat the next tap
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await pg.waitForTimeout(900);
   };
   const base = process.env.URL || 'file://' + path.join(__dirname, 'stitchwise.html');
@@ -29,8 +29,13 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } else log.pus
     const pick = await pg.evaluate(() => { const m = aiMove(G, 'hard', () => .5); return m.t === 'buy' ? m.k : -1; });
     if (pick >= 0) {
       await pg.waitForTimeout(400); await tapSel('#offers .offer[data-k="' + pick + '"]'); await pg.waitForSelector('#ghost', { timeout: 3000 });
-      const q = await (await pg.$('#quilt')).boundingBox(); await drag(q.x + q.width * .2, q.y + q.height * .8, q.x + q.width * .55, q.y + q.height * .5);
-      const valid = await pg.evaluate(() => ghostOk()); ok(valid, 'dropped patch snaps to a legal spot (' + tag + ')');
+      // the player finds the place: turn/flip to the wanted way round, then a real drag onto a square that fits
+      const want = await pg.evaluate(k => { const m = aiMove(G, 'hard', () => .5); return [m.o, m.x, m.y]; }, pick);
+      for (let i = 0; i < 9 && await pg.evaluate(() => UI.o) !== want[0]; i++) await tapSel(i === 4 ? '[data-a=flip]' : '[data-a=rot]');
+      const q = await (await pg.$('#quilt')).boundingBox(), g = await pg.evaluate(() => ({ b: bbox(curCells()), cs: UI.cs }));
+      await drag(q.x + q.width * .5, q.y + q.height * .5, q.x + (want[1] + Math.floor(g.b[0] / 2) + .5) * g.cs, q.y + (want[2] + Math.floor(g.b[1] / 2) + (touch ? 2 : 0) + .5) * g.cs);
+      ok(await pg.evaluate(w => UI.o === w[0] && UI.gx === w[1] && UI.gy === w[2], want), 'patch lies where it was dropped (' + tag + ')');
+      const valid = await pg.evaluate(() => ghostOk()); ok(valid, 'dropped patch lies on a legal spot (' + tag + ')');
       const before = await pg.evaluate(() => G.owned[0].length); await tapSel('[data-a=sew]'); await pg.waitForFunction(n => G.owned[0].length === n + 1, before, { timeout: 5000 }).catch(async e => { await pg.screenshot({ path: path.join(OUT, tag + '-buy-stuck.png') }); console.log('buy stuck', JSON.stringify(await pg.evaluate(() => ({ sel: UI.sel, ok: ghostOk(), busy: UI.busy, gx: UI.gx, gy: UI.gy, o: UI.o, dis: document.querySelector('[data-a=sew]') && document.querySelector('[data-a=sew]').disabled, pend: G.pend, tut: UI.tutorial })))); await pg.screenshot({ path: path.join(OUT, tag + '-stuck.png') }); throw e; }); return 'buy';
     }
     await tapSel('[data-a=adv]'); return 'adv';

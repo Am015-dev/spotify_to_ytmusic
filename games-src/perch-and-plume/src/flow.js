@@ -48,9 +48,11 @@ document.addEventListener('click', function (e) {
   if (a === 'always') { var ak = t.getAttribute('data-k'); skipKind(ak, true); toast('Okay: this kind is skipped from now on. Turn it back on in Menu: "Ask me about optional powers".', 3600, 1); var Qa = G.q; if (Qa && myTurn()) apply(Qa.h === 'bonus' ? { t: 'bonus', yes: false } : { t: 'skip' }, UI.view); return; }
   if (a === 'cancel') { if (!tutGate({ type: 'tap', what: 'cancel' })) return; UI.sel = null; UI.pend = null; UI.gsDie = null; UI.pickBird = false; render(); return; }
   if (a === 'mv') { var m = JSON.parse(t.dataset.m); if (!tutGate(Object.assign({ type: 'tap', what: 'mv' }, m))) return; UI.gsDie = null; human(m); return; }
-  if (a === 'playgo') { if (!tutGate({ type: 'tap', what: 'playgo' })) return; var inf = PP.playInfo(G, UI.view, p.hand[UI.pend.i], UI.pend.h, Q && Q.h === 'play2' ? Q.d.hab : null); var mv = { t: 'play', i: UI.pend.i, id: p.hand[UI.pend.i], h: UI.pend.h, pay: inf.pays[UI.pend.k % inf.pays.length] }; UI.pend = null; UI.sel = null; human(mv); return; }
-  if (a === 'paycycle') { UI.pend.k++; render(); return; }
+  if (a === 'playgo') { if (!tutGate({ type: 'tap', what: 'playgo' })) return; var inf = pendInf(); if (!inf) { UI.pend = null; render(); return; } var mv = { t: 'play', i: UI.pend.i, id: p.hand[UI.pend.i], h: UI.pend.h, pay: inf.pays[UI.pend.k % inf.pays.length] }; if (inf.eggs > 0) mv.eggs = UI.pend.eggs.map(function (x) { return x.slice(); }); UI.pend = null; UI.sel = null; human(mv); return; }
+  if (a === 'payset') { if (UI.pend && pendInf()) { UI.pend.k = +t.dataset.k; render(); } return; }
+  if (a === 'payegg') { if (UI.pend) { payEgg(t, h, c); render(); } return; }
   if (a === 'eggall') { if (!(Q && Q.h === 'egg')) return; if (!tutGate({ type: 'tap', what: 'eggall' })) return; UI.eggAll = true; var me1 = eggPick(); if (me1) human(me1); return; }
+  if (UI.pend && a === 'bird' && pendInf() && pendInf().eggs > 0) { payEgg(t, h, c); render(); return; }   // while the payment is chosen, your own birds are the egg sources
   if (!Q) {
     if (a === 'ract') { if (UI.sel != null) { UI.sel = null; } if (!tutGate({ type: 'tap', what: 'ract', h: h })) return; human({ t: 'act', a: ['food', 'eggs', 'cards'][h] }); return; }
     if (a === 'hand') {
@@ -59,7 +61,7 @@ document.addEventListener('click', function (e) {
       UI.sel = UI.sel === i ? null : i; render(); return;
     }
     if (a === 'slot' && UI.sel == null) { toast(slotTip(h, c), 5000, 1); return; }
-    if (a === 'slot' && UI.sel != null) { if (!PP.playInfo(G, UI.view, p.hand[UI.sel], h)) { nope(t, slotWhy(p.hand[UI.sel], h)); return; } if (!tutGate({ type: 'tap', what: 'slot', h: h })) return; UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
+    if (a === 'slot' && UI.sel != null) { if (!PP.playInfo(G, UI.view, p.hand[UI.sel], h)) { nope(t, slotWhy(p.hand[UI.sel], h)); return; } if (!tutGate({ type: 'tap', what: 'slot', h: h })) return; openPend(UI.sel, h); render(); return; }
     if (a === 'bird') { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(p.board[h][c].id, p.board[h][c]); return; }
     if (a === 'tray' && G.tray[i]) { if (UI.sel != null) nope(t, 'Tap a marked space'); else showCard(G.tray[i]); return; }
     return;
@@ -76,7 +78,7 @@ document.addEventListener('click', function (e) {
     case 'pwTrade': if (a === 'bird') m2 = pick(function (m) { return m.t === 'trade' && m.h === h && m.c === c; }); break;
     case 'play2':
       if (a === 'hand' && legal.some(function (m) { return m.t === 'play' && m.i === i; })) { UI.sel = UI.sel === i ? null : i; render(); return; }
-      if (a === 'slot' && UI.sel != null && legal.some(function (m) { return m.t === 'play' && m.i === UI.sel && m.h === h; })) { UI.pend = { i: UI.sel, h: h, k: 0 }; render(); return; }
+      if (a === 'slot' && UI.sel != null && legal.some(function (m) { return m.t === 'play' && m.i === UI.sel && m.h === h; })) { openPend(UI.sel, h); render(); return; }
       break;
   }
   if (!m2) { if (/^(bird|tray|hand|die|slot)$/.test(a)) nope(t, a === 'bird' && Q.h === 'egg' ? eggWhy(h, c) : qWhy(Q)); return; }
@@ -111,6 +113,12 @@ function slotWhy(id, h) {
 }
 // the reason a refused tap gives, by the question that is open now
 function qWhy(Q) { var w = { die: 'Take a food die first', egg: 'Lay the egg on a lit bird', draw: 'Take a bird first', pwTuck: 'Tap a hand card', toss: 'Tap a hand card', pwTrade: 'Tap a bird with an egg' }; return w[Q.h] || 'Answer the question first'; }
+// one egg from your bird (h,c) for the pending play: the list keeps inf.eggs choices, the oldest one drops
+function payEgg(t, h, c) {
+  var inf = pendInf(); if (!inf) return; var s = G.pl[UI.view].board[h] && G.pl[UI.view].board[h][c], n = UI.pend.eggs.filter(function (x) { return x[0] === h && x[1] === c; }).length;
+  if (!s || s.eggs <= n) { nope(t, 'No more eggs there'); return; }
+  UI.pend.eggs.push([h, c]); while (UI.pend.eggs.length > inf.eggs) UI.pend.eggs.shift();
+}
 function eggWhy(h, c) { var st = G.pl[UI.view].board[h] && G.pl[UI.view].board[h][c]; if (!st) return 'Lay the egg on a lit bird'; return st.eggs >= B[st.id].e ? 'Nest full' : 'Lay the egg on a lit bird'; }
 // "Lay all on best": the next egg goes where Best would put it (the hint; with hints off the same quick choice the computer makes)
 function eggPick() {

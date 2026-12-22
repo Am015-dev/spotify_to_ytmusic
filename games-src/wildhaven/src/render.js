@@ -7,6 +7,7 @@ var WHR = (function () {
   function nm(id) { return (N.cards && N.cards[id]) || (CARD[id] && CARD[id].name) || id; }
   function actName(a) { return (N.actions && N.actions[a]) || a; }
   function bldName(b) { return (N.buildings && N.buildings[b]) || (CARD[b] && CARD[b].name) || b; }
+  function homeName(c) { var b = !c.std && c.sp && c.sp[0] && { pz: 'petting', rh: 'reptile', av: 'aviary' }[c.sp[0].t]; return b ? bldName(b) : ''; }   // an animal that only lives in a special building
   function iconName(k) { return (N.icons && N.icons[k]) || k; }
   var ACTIMG = { animals: 'ui-act-animals', build: 'ui-act-build', cards: 'ui-act-cards', assoc: 'ui-act-association', sponsors: 'ui-act-sponsors' };
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -82,7 +83,7 @@ var WHR = (function () {
       var dk = function (k, n, w) { var x = el('span', 'wh-req wh-dk wh-' + k); x.appendChild(ic(k === 'size' ? 'hexz' : k)); x.appendChild(document.createTextNode(String(n))); x.setAttribute('aria-label', w); x.title = w; return x; };   /* phone dock cards: icon + number */
       if (o.dock) { row.appendChild(dk('size', c.size, 'Size ' + c.size)); if (c.rock) row.appendChild(dk('rock', c.rock, c.rock + ' rock')); if (c.water) row.appendChild(dk('water', c.water, c.water + ' water')); }
       else {
-      var sz = el('span', 'wh-size', 'Size ' + c.size); row.appendChild(sz);
+      var sz = el('span', 'wh-size', homeName(c) ? 'Lives in: ' + homeName(c) : 'Size ' + c.size); row.appendChild(sz);
       if (c.rock) row.appendChild(el('span', 'wh-req wh-rock', c.rock + ' rock'));
       if (c.water) row.appendChild(el('span', 'wh-req wh-water', c.water + ' water'));
       }
@@ -523,6 +524,6 @@ var WHR = (function () {
     if (who === 'You') what = what.replace(/^([a-z]+?)(e?s)\b/, function (m, a, b) { return /(ss|sh|ch|x)$/.test(a) && b === 'es' ? a : a + (b === 'es' ? 'e' : ''); });
     return who + ' ' + what + (e.why ? ' (' + e.why + ')' : '');
   }
-  return { el: el, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
+  return { el: el, homeName: homeName, reqChips: reqChips, card: card, map: map, tracks: tracks, hud: hud, opp: opp, acts: acts, hand: hand, disp: disp, rail: rail, describe: describe, logLine: logLine, mapInfo: mapInfo, mapPreview: mapPreview, lockWhy: lockWhy, bonusLegend: bonusLegend, nm: nm, actName: actName, bldName: bldName, ic: ic, IC: IC, stat: stat };
 })();
 if (typeof module !== 'undefined') module.exports = WHR;

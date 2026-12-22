@@ -14,7 +14,7 @@ js = ("var V=require('%s/src/data.js');var r=[];"
  "console.log(JSON.stringify(r))") % D
 req = json.loads(subprocess.check_output(['node', '-e', js]))
 req += [[a, b] for a, b in [
- ('Estate mat', 'board-estate'), ('Market board', 'board-market'), ('Title background', 'bg-title'), ('Table background', 'bg-table'), ('Story map', 'bg-map'),
+ ('Estate mat', 'board-estate'), ('Market board', 'board-market'), ('Title background', 'bg-title'), ('Table background', 'bg-table-v2'), ('Story map', 'bg-map'),
  ('Worker token', 'token-worker'), ('Silver token', 'token-silver'), ('Points token', 'token-points'), ('White die', 'die-white'),
  ('Icon: workers', 'icon-workers'), ('Icon: silver', 'icon-silver'), ('Icon: points', 'icon-points'), ('Icon: storage', 'icon-storage'),
  ('Icon: back lane', 'icon-backlane'), ('Icon: season', 'icon-season'), ('Icon: banner track', 'icon-track'),

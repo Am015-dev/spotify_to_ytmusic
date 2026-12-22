@@ -15,6 +15,7 @@ async function run(b, W, H) {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: phone, hasTouch: true });
   await ctx.route('**/*', r => new URL(r.request().url()).host === 'ec.test' ? r.fulfill({ status: 200, contentType: 'text/html', body: html }) : r.abort());
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
+  await p.addInitScript(() => { try { localStorage.setItem('gns-prefs', JSON.stringify({ anim: 'fast', ai: 'fast' })); } catch (e) { } });   // the foes' turn is played out now, also in lessons
   p.on('pageerror', e => note('PAGE ERROR ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load|favicon|404/.test(m.text())) note('console error ' + m.text().slice(0, 140)); });
   await p.goto('https://ec.test/?lessons=1');
@@ -32,10 +33,10 @@ async function run(b, W, H) {
   const phase = (want, ms) => p.waitForFunction(w => GXST.state().phase === w, want, { timeout: ms || 12000 }).then(() => true, () => false);
   // play a card by id: tap it (select), tap it again (play); a card that needs a foe gets the first foe tap
   const play = async id => {
-    await idle(); if ((await st()).phase !== 'play') return;
-    const i = await p.evaluate(id => EC.E.G().hs[0].hand.findIndex(c => c.id === id), id); if (i < 0) { note('card not in hand: ' + id); return; }
+    await idle(); if ((await st()).phase !== 'play' || await p.evaluate(() => EC.E.G().scr !== 'battle')) return;
+    const i = await p.evaluate(id => EC.E.G().hs[0].hand.findIndex(c => c.id === id), id); if (i < 0) { note('card not in hand: ' + id + ' (' + (await st()).id + ', hand ' + await p.evaluate(() => EC.E.G().hs[0].hand.map(c => c.id).join()) + ')'); return; }
     await tap('.hand .card[data-c="' + i + '"]'); await tap('.hand .card[data-c="' + i + '"]');
-    if (await p.evaluate(() => UI.sel >= 0)) await tap('.en:not(.dead)');
+    if (await p.evaluate(() => UI.sel >= 0 && !UI.busy)) await tap('.en:not(.dead)');
     await sleep(250);
   };
   const solve = async id => {
@@ -46,11 +47,11 @@ async function run(b, W, H) {
       else if (k === 'REST') { await tap('#rest-heal'); }
       else if (k === 'PLAY') {   // the real fight: block when the sign shows a hit, strike otherwise, until it is won
         for (let t = 0; t < 40 && (await st()).phase === 'play'; t++) {
-          await idle(); if ((await st()).phase !== 'play') break;
+          await idle(); if ((await st()).phase !== 'play') break; if (await p.evaluate(() => EC.E.G().scr !== 'battle')) { await sleep(300); continue; }
           const pick = await p.evaluate(() => { const h = EC.E.G().hs[0], c = h.hand.findIndex(c => EC.D.CARDS[c.id].type !== 'P' && EC.E.canPlay(h, c) && EC.E.cost(h, c) <= h.en && c.id !== 'dazed'); return c; });
           if (pick < 0) { await tap('#end'); await sleep(400); continue; }
           await tap('.hand .card[data-c="' + pick + '"]'); await tap('.hand .card[data-c="' + pick + '"]');
-          if (await p.evaluate(() => UI.sel >= 0)) await tap('.en:not(.dead)'); await sleep(250);
+          if (await p.evaluate(() => UI.sel >= 0 && !UI.busy)) await tap('.en:not(.dead)'); await sleep(250);
         }
       } else await play(k);
     }

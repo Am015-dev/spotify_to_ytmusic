@@ -38,4 +38,4 @@ Help appears after 8 seconds without a move: one fitting card gets a ring and th
 Short positions with the same line and the same free taps: neighbours, two colours, wake a Sleeper, Prism, Gems, River, give a card.
 
 ## Levels
-Quick game: 2, 3 or 4 players; Beginner, Standard, Expert; "Gentle: rows are one space shorter". Journey nights climb the same ladder.
+Play: 2 (default, hint wins about 53 %), 3 (38 %) or 4 (16 %) players; Beginner, Standard, Expert; "Gentle: rows are one space shorter". Journey nights climb the same ladder.

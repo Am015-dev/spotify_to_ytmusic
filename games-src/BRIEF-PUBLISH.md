@@ -5,6 +5,7 @@ Time: about 45 minutes a game. No new features, no redesign: find what would emb
 Per game
 1. Its row in playbook chapter 7, its lines in REVIEWS/suite-22dec/PLAY-STARTS.md and the audits, its REPORT.md: the open faults are your list.
 2. Press EVERY button on the title at 402x724 (dpr 3, touch) and 2048x1085 (dpr 1.25, mouse): First game, Play, Journey, options, rules. Play starts the full real game (3.5c).
+   NEW 17:38: the First game shows the whole real table from the first second, nothing hidden or locked, and says the aim first (playbook 2.3, 2.3b).
 3. Play by taps, not through the engine, with a public rule summary beside you: the first game to its end at one size, a normal game to its end at the other, one journey stage. Look
    before each tap. Anything stuck, covered, cut off, contradictory, too fast, or against the rules: fix it, or list it if it takes more than 20 minutes.
 4. Rival fair (3.13): random play under 10 %, the hint under 60 %. Tune computer players only.
