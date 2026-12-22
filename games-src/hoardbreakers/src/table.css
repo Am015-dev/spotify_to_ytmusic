@@ -37,7 +37,7 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 #top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;z-index:5;pointer-events:none}#top>*{pointer-events:auto}
 #goal{padding:6px 16px;display:flex;gap:10px;align-items:center}
 #menuB{margin-left:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}#menuB svg{width:24px;fill:none;stroke-width:2.8;stroke-linecap:round}
-#say{position:absolute;z-index:6;font-weight:700;text-align:center;text-wrap:balance}
+#say{position:absolute;z-index:6;pointer-events:none;font-weight:700;text-align:center;text-wrap:balance}
 .nm{font-weight:700}.pips{display:flex;flex-wrap:wrap;gap:1px}.pips i{width:20px;height:20px;background:var(--hollow) center/contain no-repeat}.pips i.on{background-image:var(--heart)}
 .cd{display:inline-flex;align-items:center;gap:5px;background:#1f5d58;padding:2px 9px;font-size:16px;font-weight:700;min-height:28px}.cd.bad{background:#7c1f2c}.cd .tok{width:20px}.cds{display:flex;flex-wrap:wrap;gap:5px}
 /* my hero, her shield, the bottles on her belt */
@@ -170,7 +170,7 @@ img{display:block;pointer-events:none}[hidden]{display:none!important}
 /* card: everything I touch is cut from it too */
 
 .aimsign,#goal,#say:not(:empty),.pl,.mix button,.seat button,.who b,.btn,.tag,.talk{border:0;text-shadow:none;border-radius:3px 5px 2px 4px;background:var(--grain),#b98a58;background-size:240px;color:#2e1f30;box-shadow:var(--rim),var(--up1)}
-.aimsign,#goal,#say:not(:empty),.pl{background:var(--grain),#f3e4c6;background-size:240px}.aimsign b{color:#8e2d38}#say.rule{color:#8e2d38}#say.talk{color:#1f5a60}
+.aimsign,#goal,#say:not(:empty),.pl{background:var(--grain),#f3e4c6;background-size:240px}.aimsign b{color:#8e2d38}#say.rule{color:#8e2d38}#say.voice{color:#1f5a60}
 .aimsign:before,.aimsign:after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;top:9px;background:radial-gradient(circle at 35% 30%,#f8da86,#b98a38);box-shadow:1px 2px 2px rgba(14,6,30,.5)}.aimsign:before{left:9px}.aimsign:after{right:9px}
 .btn,.seat button.on,.who.me b{background:linear-gradient(rgba(255,246,226,.2) 49%,rgba(60,10,30,.1) 50%),var(--grain),#ecb545;background-size:auto,240px}.btn{box-shadow:var(--rim),var(--up1);border-radius:4px 6px 3px 5px}.btn:active{transform:translate(2px,3px);box-shadow:var(--rim),0 1px 1px rgba(14,6,30,.5)}
 .btn.quiet,.menu .btn.quiet{background:linear-gradient(rgba(255,246,226,.12) 49%,rgba(30,10,60,.12) 50%),var(--grain),#46548a;background-size:auto,240px;color:#fbf4e4}.who.ai b{background:var(--grain),#37908a;background-size:240px;color:#fff}.who.home b{background:var(--grain),#948ca0;background-size:240px;color:#2e1f30}

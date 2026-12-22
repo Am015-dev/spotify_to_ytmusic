@@ -90,19 +90,7 @@ html.ph .pcx-h .gx-x{background:#fff8ea;color:var(--pk);border:2.5px solid #120a
 html.ph .pcx-h .sweep{min-height:44px;padding:0 8px;font-size:13px;white-space:nowrap;line-height:1.1}
 html.ph .pcx-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 10px 10px}
 html.ph .pcx-sub{margin:2px 0 6px;font-size:13px;line-height:1.25}
-html.ph .pcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;border:3px solid var(--pk);border-radius:12px;background:#fffdf5;color:var(--pk);padding:4px 6px;margin:0 0 6px;box-shadow:2px 2px 0 var(--shadow)}
-html.ph .pcard.sugg{outline:3px solid var(--yellow);outline-offset:1px}
-html.ph .pcard .pcc{position:relative;width:54px;height:54px;border-radius:8px;background:#e6d4ff;display:grid;place-items:center;overflow:hidden}
-html.ph .pcard.D .pcc{background:#ffe0cf}html.ph .pcard.C .pcc{background:#d8ecff}
-html.ph .pcard .art{width:42px;height:42px;display:block}html.ph .pcard .art svg{width:100%;height:100%}
-html.ph .pcard .cost{position:absolute;left:1px;top:1px;width:24px;height:24px;border-radius:50%;background:var(--energy,#1f9d5c);border:2px solid var(--pk);color:#fff;display:grid;place-items:center;font:15px/1 Bangers,Impact,sans-serif;z-index:1}
-html.ph .pcard .pct b{display:block;font:400 16.5px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em}
-html.ph .pcard .pct .rec{font:900 13px/1 Nunito,sans-serif;font-style:normal;background:var(--pk);color:#ffd23f;border-radius:4px;padding:1px 4px;vertical-align:2px}
-html.ph .pcard .pct p{margin:2px 0 0;font-size:13px;line-height:1.25}
-html.ph .pcard .pct .why{color:#5a2aa8}
-html.ph .pcard .btn{min-width:64px;min-height:48px;padding:2px 8px;font-size:15px;white-space:normal;max-width:96px;line-height:1.1}
-html.ph .pcard .btn[disabled]{font-size:13px}
-html.ph .monwrap .mon{margin:0}html.ph .monwrap .mon .mc{font-size:13px}
+
 html.ph .banwrap{font-size:14px;line-height:1.35}html.ph .banwrap .because{display:block;font-size:13px;margin-top:6px}
 html.ph #moment{position:fixed;left:8px;right:8px;top:calc(var(--sat,0px) + var(--ph-bar,48px) + 6px);z-index:30;pointer-events:none;padding:.25rem .5rem;margin:0}
 html.ph #moment b{font-size:1.1rem}
@@ -133,19 +121,17 @@ html.ph-l #pchips .pchip{min-height:44px}
 html.ph-l #preview{margin-top:4px;max-height:none}
 html.ph-l #dice{gap:8px 6px}
 /* draweres (Yours, Monsters, Log, Menu, Rules): bottom sheets, as before, but never taller than the screen */
-html.ph .gx-drawer{max-height:calc(100dvh - var(--ph-bar,48px));height:auto}
-html.ph-l .gx-drawer{height:auto;max-height:calc(100dvh - 12px)}
+
 html.ph .gx-x{min-width:44px;min-height:44px}
-html.ph .gx-drawer-head h2{font-size:1.35rem}
+
 html.ph .dlg{max-height:calc(100dvh - 20px);overflow:auto}
 html.ph .dlg .btn,html.ph .dlg button,html.ph .dlg summary{min-height:44px}
 html.ph .dlg .btn.mini{min-width:44px;padding:.2rem .6rem;font-size:13px}
 html.ph #choice .recchip{font-size:13px}
 html.ph .chip{font-size:13px;line-height:1.35}
-html.ph .mon>b i,html.ph .mon .mc i,html.ph .mc i{font-size:14px}
-html.ph .mon .st2,html.ph .mon .small{font-size:13px}
+
 html.ph-l #moment{right:auto;left:calc(var(--sal,0px) + 8px);width:calc(var(--ph-bw,50vw) - 16px);top:calc(var(--sat,0px) + 8px)}
-html.ph .pcard .pct .why b{display:inline;font:900 13px/1.25 Nunito,sans-serif;letter-spacing:0}
+
 html.ph .ptile b{overflow-wrap:anywhere}
 html.ph header.gx-bar .pzb.paused::before{content:"▶";font-size:20px;line-height:1}
 
@@ -206,8 +192,7 @@ html.ph #choice .acts:has(> .btn:nth-of-type(5)){position:static;margin-bottom:0
 @media (min-height:641px) and (max-height:700px){html.ph-p .gx-dock[data-xa] #preview{height:1.5em;max-height:1.5em}}
 @media (min-height:641px) and (max-height:700px){html.ph-p .gx-dock[data-xa] #dice{padding-top:0}html.ph-p .gx-dock[data-xa]{gap:3px}}
 @media (max-height:620px){html.ph .dlg.start .acts:has(>.btn.primary){position:static;margin:.4rem 0;padding:0;background:none}}
-html.ph-p #dr-menu{height:88dvh}
-html.ph-p #dr-mons{height:88dvh}
+
 /* G7: names get the full chip width: the crown and the card count sit on the chip's top edge, not in the name line */
 html.ph .pchip.hasn b{padding-right:0}
 html.ph header.gx-bar .pchip b{letter-spacing:0}

@@ -18,11 +18,9 @@ function tutPick() {
     f1: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'cacheS' && brief(b); }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'cacheS'; }),
     f2: f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'tuckDraw' && brief(b); }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'tuckDraw'; }) || f(function (b) { return b.h.indexOf('F') >= 0 && b.pw === 'draw1'; }),
     g1: f(function (b) { return b.h.indexOf('G') >= 0 && b.pw === 'laySelf' && b.e >= 3; }),
-    play: f(function (b) { return b.h === 'G' && b.c.length === 1 && PP.FOODS.indexOf(b.c[0]) >= 0 && b.pw && PP.power(b.id).col === 'white' && PP.power(b.id).k !== 'wPlay' && PP.power(b.id).k !== 'wBonus'; }) ||
-      f(function (b) { return b.h.indexOf('G') >= 0 && b.c.length === 1 && PP.FOODS.indexOf(b.c[0]) >= 0 && b.pw && PP.power(b.id).col === 'white' && PP.power(b.id).k !== 'wPlay' && PP.power(b.id).k !== 'wBonus'; }),
+    play: f(function (b) { return b.h.indexOf('G') >= 0 && b.c.length === 1 && b.c[0] !== '*' && PP.power(b.id).col === 'white' && ['wPlay', 'wBonus'].indexOf(b.pw) < 0; }),   // one food, one power that works at once
     h2: f(function (b) { return b.h === 'W' && b.c.length >= 2 && b.c.indexOf('fish') >= 0; }),
     h3: f(function (b) { return b.h.indexOf('F') >= 0 && b.c.length >= 2 && b.c.indexOf('rodent') >= 0; }),
-    w1: f(function (b) { return b.pw && PP.power(b.id).col === 'white' && PP.power(b.id).k === 'wFood' && b.c.length === 1; }),
     pk: f(function (b) { return b.pw && PP.power(b.id).k === 'pEgg' && b.e >= 1; })
   };
   return T;
@@ -40,7 +38,7 @@ function tutPrep(Gx) {
   me.board[0] = [{ id: T.f1, eggs: 0, cache: 0, tuck: 0 }, { id: T.f2, eggs: 0, cache: 0, tuck: 0 }];
   me.board[1] = [{ id: T.g1, eggs: 1, cache: 0, tuck: 0 }];
   if (T.pk) Gx.pl[1].board['FGW'.indexOf(PP.DATA.birds.find(function (b) { return b.id === T.pk; }).h[0])].push({ id: T.pk, eggs: 0, cache: 0, tuck: 0 });
-  var pc = PP.DATA.birds.find(function (b) { return b.id === T.play; }).c[0]; me.food[pc] = Math.max(1, me.food[pc] || 0);   // the first bird is always affordable
+  var pc = PP.DATA.birds.find(function (b) { return b.id === T.play; }).c[0].split('|')[0]; me.food[pc] = Math.max(1, me.food[pc] || 0);   // the first bird is always affordable
   Gx.feeder = ['seed', 'fish', 'berry', 'grub', 'rodent'];
   Gx.fx = [];
 }
@@ -52,7 +50,7 @@ function tutStart() {   // the coached first game: 1 round of 4 turns vs Pip, ev
   try { if (typeof GXT !== 'undefined' && GXT.active && GXT.active()) GXT.stop && GXT.stop(); } catch (e) { }
   var T = TUT.ids; RATE.last = null; RATE.k = null;
   startGame({ seats: [{ name: 'You', kind: 'human', face: 'you' }, { name: 'Pip', kind: 'ai', lvl: 'easy', face: 'pip' }], mode: 'tutfree', tutorial: true, seed: 42, rounds: 1, cubes: [4],
-    hands: { 0: [T.play, T.h2, T.h3, T.w1, null].filter(Boolean) }, first: 0, goals: ['birds-G'], prep: tutPrep });
+    hands: { 0: [T.play, T.h2, T.h3].filter(Boolean) }, first: 0, goals: ['birds-G'], prep: tutPrep });
   try { localStorage.setItem('pp-played', '1'); } catch (e) { }
   try { if (typeof GXT !== 'undefined' && GXT.markDone) GXT.markDone('perch-and-plume'); } catch (e) { }
   UI.pickBird = true; lessonsStart(); render();   // the hand is open: the very first tap is on a real bird

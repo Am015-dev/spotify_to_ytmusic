@@ -100,7 +100,8 @@ function eggSVG() { return '<svg viewBox="0 0 20 24" aria-hidden="true"><path d=
 function cubeSVG() { return '<svg class="cubei" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l13 7v14l-13 7-13-7V9z" fill="#c77a1c"/><path d="M16 2l13 7-13 7L3 9z" fill="#f0b355"/><path d="M16 16v14L3 23V9z" fill="#de9434"/><path d="M16 2l13 7v14l-13 7-13-7V9z" fill="none" stroke="#5f3706" stroke-width="1.5"/></svg>'; }
 function nestSVG(n) {
   var s = '<svg viewBox="0 0 40 40" aria-hidden="true">';
-  if (n === 'bowl') s += '<path d="M6 18 Q20 40 34 18Z" fill="#a8743f" stroke="#5a3a1c" stroke-width="2"/>';
+  if (n === 'none') s += '<circle cx="20" cy="20" r="13" fill="none" stroke="#8a7a66" stroke-width="3" stroke-dasharray="5 5"/>';
+  else if (n === 'bowl') s += '<path d="M6 18 Q20 40 34 18Z" fill="#a8743f" stroke="#5a3a1c" stroke-width="2"/>';
   else if (n === 'cavity') s += '<rect x="8" y="4" width="24" height="34" rx="6" fill="#8a6a44"/><circle cx="20" cy="18" r="7" fill="#2a1a0c"/>';
   else if (n === 'ground') s += '<path d="M3 28 Q20 16 37 28Z" fill="#c9a86a"/><circle cx="14" cy="28" r="3" fill="#8a7a66"/><circle cx="26" cy="29" r="3" fill="#8a7a66"/>';
   else if (n === 'platform') s += '<path d="M4 24 L36 24 M6 28 L34 20 M6 20 L34 28" stroke="#7a5a32" stroke-width="3"/>';

@@ -7,3 +7,4 @@ Fixed before: the full game is called Play (3.5c) and starts with 2 players; Dee
 Fair: random play 0 of 100 at 2, 3 and 4 players; always the hint 53 % / 38 % / 16 % (45 to 61 games each).
 Left: journey nights 2 to 9, Standard, Expert and Gentle not played by hand; the journey map is still the old chapter map; tapping a stop's name does nothing, only its disc.
 Tests changed with the new rule: the scenarios that asserted hidden parts (ed-first-1 to 3) now assert the whole table in every stage; ed-first-4 checks "I know this".
+Scenario run (build-all --quick) after the change: 25 of 29; red are the three pictures the owner has not approved yet and "menu" (covered labels behind the menu window). The same four were red before.
