@@ -234,10 +234,13 @@
   function lowest() { return alive().sort(function (a, b) { return a.hp + a.blk - b.hp - b.blk; })[0]; }
   function check() { if (G.scr === 'battle' && G.b && !alive().length) winBattle(); }
   // ---------- orbs: Lightning 1 at the end of the turn, 2 evoked; Frost 1 and 1 Block; Dark 3 evoked, +1 per Power in play
-  function slots(h) { return 3 + (h.pw.slots || 0); }
+  function slots(h) { return (h.k === 'a' ? 3 : own(h, 'prism-shard') ? 2 : 0) + (h.pw.slots || 0); }
+  // a card of the Automaton's orbs or the Monk's stances in another hero's deck brings the special relic
+  function borrows(h, c) { var d = D.CARDS[c.id]; return d.hero !== h.k && (d.hero === 'a' && /"(chan|chanX|chandie|storm)"/.test(JSON.stringify([d.ops, d.up])) || d.hero === 'm' && /"stance"/.test(JSON.stringify([d.ops, d.up]))); }
+  function shards() { G.hs.forEach(function (h) { if (!own(h, 'prism-shard') && h.deck.some(function (c) { return borrows(h, c); })) { h.rel.push('prism-shard'); fx('relic', hx(h), 0, 'prism-shard'); } }); }
   function chan(h, k) {
     var n = 0; G.hs.forEach(function (x) { x.orbs.forEach(function (o) { if (o.k === k) n++; }); });
-    if (h.orbs.length >= slots(h)) { run(h, [['evoke', 1], ['chan', k]]); return; } if (n >= CAP.orb[k]) return; h.orbs.push({ k: k, v: k === 'D' ? darkV(h) : 0 }); fx('orb', hx(h), 0, k);
+    if (slots(h) < 1) return; if (h.orbs.length >= slots(h)) { run(h, [['evoke', 1], ['chan', k]]); return; } if (n >= CAP.orb[k]) return; h.orbs.push({ k: k, v: k === 'D' ? darkV(h) : 0 }); fx('orb', hx(h), 0, k);
   }
   function darkV(h) { return 3 + Object.keys(h.pw).length + (h.pw.evokeup || 0) + (h.pw.darkup || 0); }
   function evokeOne(h, o) {
@@ -380,7 +383,7 @@
     G.b.en.slice().forEach(function (e) { var d = FD(e), k = 0; if (e.late) { rise(e); return; } if (!e.dead || !d.split || e.splitDone) return; e.splitDone = 1; aliveHs().forEach(function (h) { d.split.forEach(function (id) { var s = mkEnemy(id, h.row); if (!s) return; s.spawn = 1; k++; if (s.id === 'bile-blob' && (ascv(d) || {}).blobStr) addSt(s, 'str', 1); G.b.en.push(s); }); }); fx('split', ex(e), k, e.id); });
   }
   function startBattle(kind, o) {
-    o = o || {}; var en = [], n = G.hs.length, rw = [], a = Math.min(3, G.act), add = function (ids, r) { ids.forEach(function (id) { var m = mkEnemy(id, r); if (m) en.push(m); }); }; resetCombat(); G.sup = {}; G.b0first = 0;
+    shards(); o = o || {}; var en = [], n = G.hs.length, rw = [], a = Math.min(3, G.act), add = function (ids, r) { ids.forEach(function (id) { var m = mkEnemy(id, r); if (m) en.push(m); }); }; resetCombat(); G.sup = {}; G.b0first = 0;
     if (G.tutHp && G.tutHp[G.floor]) G.ehp = G.tutHp[G.floor];
     if (G.tutEnc && G.tutEnc[G.floor]) { add(G.tutEnc[G.floor], 0); rw = [{ g: 1, c: 1 }]; }
     else if (kind === 'm') {

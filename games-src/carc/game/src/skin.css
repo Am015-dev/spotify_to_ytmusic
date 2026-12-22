@@ -532,3 +532,5 @@ html.sk .menu:has(.gx-menu),html.sk .card.card[data-win]{background:#fbf3de padd
 html.sk .card.card[data-win]{width:min(94vw,680px);max-width:none;border:3px solid #7a5326;border-image:none;border-radius:14px;padding:20px 24px 30px;filter:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}.card.card[data-win] :is(h3,p){text-align:left}
 html.sk .menu button:not(.opt):not(.gx-mi){background:linear-gradient(rgba(251,243,222,.86),rgba(251,243,222,.86)) content-box,#f6ead2 url(media/ui-row-c.webp) center/cover no-repeat}
 html.sk .menu.mset .opt{color:#2a1608;background:#fbf3de;border:2px solid #b89a63;border-image:none}html.sk .menu.mset .opt[aria-pressed=true]{background:#e9b949;border-color:#2a1608}
+/* the rules book keeps its own reading size */
+#gxr#gxr article li{font-size:var(--t)!important}
