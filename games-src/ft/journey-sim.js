@@ -1,30 +1,30 @@
-// The Journey calibration + playtime MODEL (headless engine, seeded, parallel; no browser).
-//   node journey-sim.js [games=12] [levels=pnov,pmed,hard] [stages=1-112]   -> per-stage win rates, writes journey-sim.json
-//   node journey-sim.js model                                                -> hours from journey-sim.json (see JOURNEY.md)
+// The Journey measured: a sensible beginner (bot 'pbeg', test/jsim.js) plays every stage on the real engine, headless, seeded, on all cores.
+//   node journey-sim.js [games=100] [stops|extras|all]        win rate on Easy, Medium, Hard, points of the beginner and the best rival on Medium; writes journey-sim.json
+//   node journey-sim.js tune [games=100] [stops|extras|all]   finds how well the rivals must play for the wanted win rate and writes J_SKILL into src/journey.js
+//   node journey-sim.js perks [games=200]                     what each thing from the camp does to the win rate (nobody should start ahead)
 const {fork}=require('child_process'),os=require('os'),fs=require('fs'),J=require('./src/journey.js');
-// job: [stageId, botLevel, games, perks, stopOnFirstWin]
-function child(){const {play}=require('./test/jsim.js');process.on('message',job=>{const out=[];for(const [id,lv,N,perks,stop] of job){const st=J.J_STAGES[id-1];let w=0,s3=0,rd=0,dec=0,t=0,first=0;
-  for(let g=0;g<N;g++){const r=play(st,lv,1000+g,perks||[]);if(!r)continue;t++;if(r.stars){w++;if(!first)first=g+1}if(r.stars===3)s3++;rd+=r.round;dec+=r.mine;if(stop&&r.stars)break}
-  out.push({id,lv,n:t,win:t?w/t:0,s3:t?s3/t:0,rounds:t?rd/t:0,dec:t?dec/t:0,first})}process.send(out);process.exit(0)})}
-function runJobs(jobs){const W=Math.max(1,os.cpus().length),ch=Array.from({length:W},()=>[]);jobs.forEach((j,i)=>ch[i%W].push(j));
-  return Promise.all(ch.filter(c=>c.length).map(c=>new Promise((res,rej)=>{const p=fork(__filename,['--child']);p.on('message',res);p.on('error',rej);p.send(c)}))).then(r=>r.flat())}
-// ---------- the playtime model (human time per attempt is a model, not a measurement) ----------
-const SEC_DEC={med:4,skill:3},SEC_RIVAL=.8,SEC_SETUP=25;   // seconds per own decision, per rival decision (animation), per attempt (map, card, result)
-function model(d){const by={};for(const r of d.rows)(by[r.id]=by[r.id]||{})[r.lv]=r;let simSec=0;const res={};
-  for(const [who,lv] of [['med','pmed'],['skill','hard']]){let min=0,coins=0;const per=[];
-    for(const st of J.J_STAGES){const b=by[st.id]||{};let r=b[lv];if(who==='skill'&&b.pmed&&(!r||b.pmed.win>r.win))r=b.pmed;if(!r)continue;   // skilled = the better of the two strong bots
-     const p=Math.max(r.win,.08);const att=1/p;   // geometric retries until 1 star
-      const m=(r.dec*SEC_DEC[who]+r.dec*(st.np-1)*SEC_RIVAL+SEC_SETUP)/60;simSec+=m*60*r.n;
-      const star3=who==='med'?.15:.4;const extra=star3*Math.min(4,1/Math.max(r.s3,.1));   // share of stages replayed for 3 stars
-      min+=m*(att+extra);coins+=J.jReward(st,0,1)+(att-1)*2+(st.boss?60+40*st.region:0);per.push(m)}
-    const need=J.J_PERKS.reduce((a,p)=>a+p.cost,0)*(who==='med'?.6:1);const avgM=per.reduce((a,b)=>a+b,0)/per.length;const rep=J.J_STAGES.reduce((a,st)=>a+J.jReward(st,1,1),0)/J.J_STAGES.length;
-    const grind=Math.max(0,need-coins)/rep*avgM;res[who]={journeyH:min/60,grindH:grind/60,hours:(min+grind)/60,minPerAttempt:avgM,coins:Math.round(coins),perkCost:Math.round(need)}}
-  res.simSecPerWallSec=Math.round(simSec/d.wall);return res}
+const WANT=[83,81,80,78,76,73,73,72,70,69,67,63,64,62,61,59,58,54,54,53,51,49,46,40];   // Medium, stop 1 to 24, in percent
+const want=(st,lv)=>{const m=WANT[st.stop>=0?st.stop:J.jStopOf(st.id)]-(st.stop>=0?0:2);return lv==='easy'?Math.min(96,m+15):lv==='hard'?m-15:m};
+// job: {id, plv, n, from, o:{level, skill, easy}, perks} -> {win, s3, me, rival, rounds, dec, t}
+function child(){const {play}=require('./test/jsim.js');process.on('message',j=>{const st=J.J_STAGES[j.id-1],r={t:0,win:0,s3:0,me:0,rival:0,rounds:0,dec:0};
+  for(let g=0;g<j.n;g++){const x=play(st,j.plv||'pbeg',1000+(j.from||0)+g,j.perks||[],j.o||{});if(!x)continue;r.t++;if(x.stars)r.win++;if(x.stars===3)r.s3++;r.me+=x.score;r.rival+=x.rival;r.rounds+=x.round;r.dec+=x.mine}
+  for(const k in r)if(k!=='t'&&r.t)r[k]/=r.t;process.send(r)})}
+let pool=null,queue=[];
+function run(j){if(!pool)pool=Array.from({length:Math.max(1,os.cpus().length)},()=>{const p=fork(__filename,['--child']);p.on('message',r=>{const q=p.job;p.job=null;next(p);q(r)});return p});
+  return new Promise(ok=>{queue.push([j,ok]);for(const p of pool)if(!p.job)next(p)})}
+function next(p){const q=queue.shift();if(!q)return;p.job=q[1];p.send(q[0])}
+function stop(){for(const p of pool||[])p.kill();pool=null}
+const pick=w=>J.J_STAGES.filter(s=>w==='all'||!w&&s.stop>=0||w==='stops'&&s.stop>=0||w==='extras'&&s.stop<0),pc=v=>String(Math.round(v*100)).padStart(3)+'%';
+async function measure(N,which){const rows=await Promise.all(pick(which).map(async st=>{const R=await Promise.all(J.J_LEVELS.map(level=>run({id:st.id,n:N,o:{level}})));return {id:st.id,stop:st.stop+1,win:R.map(r=>+r.win.toFixed(3)),me:Math.round(R[1].me),rival:Math.round(R[1].rival),rounds:+R[1].rounds.toFixed(1),dec:Math.round(R[1].dec),s3:+R[1].s3.toFixed(2)}}));
+  for(const r of rows)console.log(`${r.stop?'stop '+String(r.stop).padStart(2):'      -'} #${String(r.id).padEnd(3)} ${J.J_STAGES[r.id-1].np}p  easy ${pc(r.win[0])}  medium ${pc(r.win[1])}  hard ${pc(r.win[2])}   points ${r.me}, rival ${r.rival}, rounds ${r.rounds}, 3 stars ${pc(r.s3)}   ${J.jGoalText(J.J_STAGES[r.id-1])}`);
+  fs.writeFileSync(__dirname+'/journey-sim.json',JSON.stringify({N,bot:'pbeg',rows})+'\n')}
+// a curve through a few measured points, made to fall steadily; the skill where it crosses the wanted rate
+async function tune(N,which){const S=pick(which),T=J.J_SKILL.map(r=>r.slice()),X=[0,12,25,40,60,80,100];await Promise.all(S.map(async st=>{
+    const y=(await Promise.all(X.map(skill=>run({id:st.id,n:N,from:5000,o:{skill}})))).map(r=>r.win*100);for(let k=0;k<3;k++)for(let i=0;i<y.length-1;i++)if(y[i]<y[i+1])y[i]=y[i+1]=(y[i]+y[i+1])/2;
+    J.J_LEVELS.forEach((lv,i)=>{const w=want(st,lv);let s=w>=y[0]?0:100;for(let k=0;k<X.length-1;k++)if(y[k]>=w&&w>y[k+1]){s=X[k]+(X[k+1]-X[k])*(y[k]-w)/(y[k]-y[k+1]);break}T[st.id-1][i]=Math.round(s)});
+    console.log(st.id,'stop',st.stop+1,'curve',y.map(v=>Math.round(v)).join(' '),'->',T[st.id-1].join(' '))}));
+  const f=__dirname+'/src/journey.js';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/^const J_SKILL=.*?\];(?= \/\/)/m,'const J_SKILL='+JSON.stringify(T)+';'))}
+async function perks(N){for(const id of [57,98]){const b=await run({id,n:N,o:{level:'medium'}});console.log('stage',id,'without',pc(b.win));for(const [k,r] of await Promise.all(J.J_PERKS.map(async p=>[p,await run({id,n:N,perks:[p.id],o:{level:'medium'}})])))console.log('  '+k.id.padEnd(9),pc(r.win),J.jPerkText(k))}}
 if(process.argv[2]==='--child')child();
-else if(require.main===module&&process.argv[2]==='model'){const d=JSON.parse(fs.readFileSync(__dirname+'/journey-sim.json','utf8'));console.log(JSON.stringify(model(d),null,1))}
-else if(require.main===module){const N=+process.argv[2]||12,levels=(process.argv[3]||'pnov,pmed,hard').split(','),[a,b]=(process.argv[4]||'1-112').split('-').map(Number);
-  const jobs=[];for(let id=a;id<=(b||a);id++)for(const lv of levels)jobs.push([id,lv,N,[],false]);const t0=Date.now();
-  runJobs(jobs).then(all=>{all.sort((x,y)=>x.id-y.id||levels.indexOf(x.lv)-levels.indexOf(y.lv));const wall=(Date.now()-t0)/1000;
-    for(const r of all)console.log(`${String(r.id).padStart(3)} ${J.J_STAGES[r.id-1].boss?'BOSS':'    '} ai${String(J.J_STAGES[r.id-1].ai).padEnd(2)} ${r.lv.padEnd(5)} win ${(100*r.win).toFixed(0).padStart(3)}%  3* ${(100*r.s3).toFixed(0).padStart(3)}%  rounds ${r.rounds.toFixed(1)}  dec ${r.dec.toFixed(0)}`);
-    const d={N,wall,games:all.reduce((a,r)=>a+r.n,0),rows:all};fs.writeFileSync(__dirname+'/journey-sim.json',JSON.stringify(d));console.log('wall',wall.toFixed(1),'s');console.log(JSON.stringify(model(d)))})}
-module.exports={runJobs,model};
+else if(require.main===module){const a=process.argv.slice(2),k=/^(tune|perks)$/.test(a[0])?a.shift():'',N=+a[0]||(k==='perks'?200:100),t0=Date.now();(k==='tune'?tune(N,a[1]):k==='perks'?perks(N):measure(N,a[1])).then(()=>{stop();console.log('seconds',Math.round((Date.now()-t0)/1000))})}
+module.exports={run,stop,want};
