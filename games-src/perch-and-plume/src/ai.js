@@ -127,6 +127,22 @@
     var bv = off.bonus.map(function (id) { return PP.bonusScore(fake, id).n; });
     return { t: 'keep', birds: keep, food: fk, bonus: bv[1] > bv[0] ? 1 : 0 };
   }
+  // skill 0..3 (a number): this one decision is played at one of the two neighbouring levels by chance, 1.6 = 60% normal, 40% easy
+  var SKILL = ['loose', 'easy', 'normal', 'hard'];
+  function skillLevel(s) {
+    s = Math.max(0, Math.min(3, s)); var lo = Math.floor(s), hi = Math.min(3, lo + 1);
+    return Math.random() < s - lo ? SKILL[hi] : SKILL[lo];
+  }
+  // taste: a bonus on each candidate after its look-ahead (points-like weights; see the table)
+  var TASTE = {
+    eggs: function (G, seat) { return .3 * PP.eggsOn(G.pl[seat]); },
+    goals: function (G, seat) { return G.phase === 'over' || !G.goals[G.round] ? 0 : .8 * PP.placeGoal(G, G.round).pts[seat]; },
+    big: function (G, seat) { return .15 * PP.birds(G.pl[seat]).reduce(function (a, x) { return a + x.b.p; }, 0); },
+    forest: function (G, seat) { return 7 * G.pl[seat].board[0].length; },
+    water: function (G, seat) { return .8 * G.pl[seat].board[2].length; },
+    bonus: function (G, seat) { var p = G.pl[seat]; return .4 * p.bonus.reduce(function (a, id) { return a + PP.bonusScore(p, id).pts; }, 0); }
+  };
+  function tasteOf(G, seat, taste) { return TASTE.hasOwnProperty(taste) ? TASTE[taste](G, seat) : 0; }
   // ---------------- main action by look-ahead
   function finishTurn(G, seat, lvl) {
     var turn = G.turn, guard = 0;
@@ -145,15 +161,18 @@
   // Measured by tests/best-duel.js (200 seeds) and ai-gate.js.
   var LV = {
     hint: { sims: 1, model: 'easy', noise: 0, alt: 0 },      // Best: points-now plan, one sample
+    loose: { sims: 1, model: 'easy', noise: 0, alt: .95, spread: 8 },
     easy: { sims: 1, model: 'easy', noise: 0, alt: .1, spread: 2 },
     normal: { sims: 1, model: 'normal', noise: 0, alt: 0 },
     hard: { sims: 4, model: 'hard', noise: 0, alt: 0 }
   };
   try { if (typeof process !== 'undefined' && process.env && process.env.PP_LV) Object.assign(LV, JSON.parse(process.env.PP_LV)); } catch (e) { }
   function choose(G, seat, lvl) {
-    lvl = lvl || G.pl[seat].lvl || 'normal';
-    var L = LV[lvl] || LV.normal, mdl = L.model;
-    if (G.q) return sub(G, seat, mdl === 'hard' ? 'hard' : lvl === 'easy' ? 'easy' : 'normal');
+    var me = G.pl[seat];
+    lvl = lvl || me.lvl || 'normal';
+    if (lvl !== 'hint' && typeof me.skill === 'number' && isFinite(me.skill)) lvl = skillLevel(me.skill);
+    var L = LV[lvl] || LV.normal, mdl = L.model, subLvl = mdl === 'hard' ? 'hard' : (lvl === 'easy' || lvl === 'loose') ? 'easy' : 'normal';
+    if (G.q) return sub(G, seat, subLvl);
     var mv = PP.validMoves(G, seat), seen = {}, cands = [];
     mv.forEach(function (m) {
       if (m.t === 'play') { var k = m.id + ':' + m.h; if (seen[k] && mdl !== 'hard') return; if (seen[k] >= 2) return; seen[k] = (seen[k] || 0) + 1; }
@@ -165,8 +184,8 @@
       for (var k = 0; k < sims; k++) {
         var G2 = PP.clone(G); scramble(G2);
         var r = PP.performMove(G2, m, seat); if (!r.ok) return { m: m, v: -1e9 };
-        finishTurn(G2, seat, mdl === 'hard' ? 'hard' : lvl === 'easy' ? 'easy' : 'normal');
-        tot += value(G2, seat, mdl, known);
+        finishTurn(G2, seat, subLvl);
+        tot += value(G2, seat, mdl, known) + (me.taste ? tasteOf(G2, seat, me.taste) : 0);
       }
       return { m: m, v: tot / sims + (L.noise ? (Math.random() - .5) * L.noise : 0) };
     }).sort(function (a, b) { return b.v - a.v; });
@@ -187,7 +206,7 @@
   }
   // the Best hint: the strongest player's choice (hard look-ahead: engines, round goal, bonus cards)
   function hint(G, seat) { return choose(G, seat, 'hint'); }
-  var AI = { LV: LV, W: AIW, choose: choose, hint: hint, sub: sub, value: value, setup: setup, why: why, turnsLeft: turnsLeft };
+  var AI = { LV: LV, W: AIW, choose: choose, hint: hint, sub: sub, value: value, setup: setup, why: why, turnsLeft: turnsLeft, skillLevel: skillLevel, taste: tasteOf };
   root.PPAI = AI;
   if (typeof module !== 'undefined') module.exports = AI;
 })(typeof window !== 'undefined' ? window : globalThis);

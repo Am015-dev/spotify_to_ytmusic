@@ -1,7 +1,7 @@
 {
  "game": "perch-and-plume",
- "title": "A Naturalist's Year",
- "version": 1,
+ "title": "The Lesser Smudge",
+ "version": 2,
  "journey": true,
  "cast": {
   "ottilie": {
@@ -70,79 +70,40 @@
    "blurb": "The best collectors, playing their best."
   }
  ],
- "twists": [
-  {
-   "id": "boss-eggs",
-   "where": "setup",
-   "how": "the boss starts param points ahead"
-  },
-  {
-   "id": "boss-bird",
-   "where": "setup",
-   "how": "the boss starts with a feeder bird in the forest"
-  },
-  {
-   "id": "boss-cards",
-   "where": "setup",
-   "how": "the boss starts with param extra birds in hand"
-  },
-  {
-   "id": "boss-food",
-   "where": "setup",
-   "how": "the boss starts with param extra food"
-  },
-  {
-   "id": "lean-start",
-   "where": "setup",
-   "how": "you start with param fewer food"
-  }
- ],
+ "twists": [],
  "chapters": [
   {
    "id": "c1",
    "act": 1,
    "title": "First Feathers",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Spring in the Larchwood! Your field notebook is empty. Let's fill it."
-    },
-    {
-     "who": "ottilie",
-     "text": "Use a row each turn, play birds, and let their powers work for you."
-    },
-    {
-     "who": "pip",
-     "text": "I'm Pip! I'll keep you company. I'm still learning too."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ottilie",
-     "text": "Thirty points in your first year. The larches approve."
-    }
-   ],
    "opponent": {
     "name": "Pip",
     "portrait": "portrait-pip.webp",
     "emoji": "🔭",
     "cast": "pip",
     "personality": "Cheerful. Plays whatever he holds.",
-    "aiLevel": "easy",
-    "aiStyle": "standard"
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "taste": null,
+    "skill": [
+     0.1,
+     0.5,
+     1
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "rounds": 2,
+    "n": 2,
+    "players": 2
    },
    "twist": null,
    "goal": {
-    "type": "score",
-    "value": 30,
-    "winNotNeeded": true,
-    "text": "Score 30 points or more (winning not needed)."
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
    },
+   "hints": true,
    "stars": [
     {
      "text": "Meet the goal",
@@ -151,23 +112,23 @@
      }
     },
     {
-     "text": "Score 45 or more",
+     "text": "Score 20 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 45
+      "v": 20
      }
     },
     {
-     "text": "Win the year",
+     "text": "Win by 5 or more",
      "test": {
-      "k": "won"
+      "k": "margin",
+      "op": ">=",
+      "v": 5
      }
     }
    ],
-   "hints": true,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -175,9 +136,9 @@
    },
    "unlock": [],
    "stop": {
-    "line": "Spring, and your notebook is empty. Pip next door wants to fill his first.",
-    "new": "The whole game: birds, food, eggs and cards.",
-    "after": "Your first pages are full. Pip asks to come along."
+    "line": "Your notebook is empty. Pip next door wants to fill his first.",
+    "new": "A short year: two rounds.",
+    "after": "Your first pages are full. Pip comes along."
    }
   },
   {
@@ -185,43 +146,37 @@
    "act": 1,
    "title": "A Busy Forest",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "A full forest feeds the whole notebook. More birds there means more food."
-    },
-    {
-     "who": "pip",
-     "text": "I'll race you to the birdfeeder!"
-    }
-   ],
-   "outro": [
-    {
-     "who": "ottilie",
-     "text": "Listen to that canopy chatter. Your engine is growing."
-    }
-   ],
    "opponent": {
     "name": "Pip",
     "portrait": "portrait-pip.webp",
     "emoji": "🔭",
     "cast": "pip",
     "personality": "Cheerful. Grabs the dice he likes.",
-    "aiLevel": "easy",
-    "aiStyle": "standard"
+    "aiLevel": "normal",
+    "aiStyle": "standard",
+    "taste": null,
+    "skill": [
+     0,
+     0.2,
+     0.8
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "rounds": 3,
+    "rule": {
+     "bird": "feeder"
+    },
+    "n": 2,
+    "players": 2
    },
    "twist": null,
    "goal": {
     "type": "custom",
     "k": "forest",
     "value": 3,
-    "winNotNeeded": true,
-    "text": "End with 3 or more birds in your forest."
+    "text": "Win with 3 or more birds in your forest."
    },
+   "hints": true,
    "stars": [
     {
      "text": "Meet the goal",
@@ -238,15 +193,15 @@
      }
     },
     {
-     "text": "Win the year",
+     "text": "Win by 5 or more",
      "test": {
-      "k": "won"
+      "k": "margin",
+      "op": ">=",
+      "v": 5
      }
     }
    ],
-   "hints": true,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -254,57 +209,44 @@
    },
    "unlock": [],
    "stop": {
-    "line": "A full forest feeds everything. Pip races you to the feeder.",
-    "new": "One long row: three birds in your forest.",
+    "line": "Pip waits for the Smudge at the birdfeeder.",
+    "new": "Everybody starts with one bird in the forest. Three rounds.",
     "after": "The woods are loud with your birds."
    }
   },
   {
-   "id": "c3",
+   "id": "n1",
    "act": 1,
-   "title": "Corvin's Egg Hoard",
-   "boss": true,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Corvin Ashdown collects eggs the way a magpie collects spoons."
-    },
-    {
-     "who": "corvin",
-     "text": "Four eggs in my basket before you even begin. Do try to keep up."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ottilie",
-     "text": "You beat Corvin at his own game. The marsh is calling us next."
-    }
-   ],
+   "title": "The Old Teapot",
+   "boss": false,
    "opponent": {
-    "name": "Corvin Ashdown",
-    "portrait": "portrait-corvin.webp",
-    "emoji": "🐦‍⬛",
-    "cast": "corvin",
-    "personality": "Sly and greedy. Lays eggs every chance he gets.",
-    "aiLevel": "easy",
+    "name": "Aunt Ottilie",
+    "portrait": "portrait-ottilie.webp",
+    "emoji": "🧓",
+    "cast": "ottilie",
+    "personality": "Kind. Eats biscuits while she thinks.",
+    "aiLevel": "normal",
     "aiStyle": "standard",
-    "taunt": "My basket overflows, as always.",
-    "praise": "Hmph. Your nests were fuller than mine."
+    "taste": null,
+    "skill": [
+     0.2,
+     0.5,
+     1.1
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "rounds": 3,
+    "goalSide": "blue",
+    "n": 2,
+    "players": 2
    },
-   "twist": {
-    "id": "boss-eggs",
-    "param": 4,
-    "text": "Boss rule: Corvin starts 4 points ahead."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the year."
    },
+   "hints": true,
    "stars": [
     {
      "text": "Meet the goal",
@@ -313,7 +255,154 @@
      }
     },
     {
-     "text": "Lay 12 or more eggs",
+     "text": "Score 40 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 40
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   },
+   "unlock": [],
+   "stop": {
+    "line": "Aunt Ottilie knows every bird. She does not want to talk about one.",
+    "new": "Friendly round goals: everybody counts for themselves.",
+    "after": "There was an eggshell in the teapot."
+   }
+  },
+  {
+   "id": "n2",
+   "act": 1,
+   "title": "The Heavy Fish",
+   "boss": false,
+   "opponent": {
+    "name": "Mags",
+    "portrait": "portrait-mags.webp",
+    "emoji": "👒",
+    "cast": "mags",
+    "personality": "Patient. Counts everything twice.",
+    "aiLevel": "normal",
+    "aiStyle": "goals",
+    "taste": "goals",
+    "skill": [
+     0.1,
+     0.35,
+     0.9
+    ]
+   },
+   "setup": {
+    "rule": {
+     "bonus": 1
+    },
+    "n": 2,
+    "players": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    },
+    {
+     "text": "Earn 8 or more bonus points",
+     "test": {
+      "k": "bonus",
+      "op": ">=",
+      "v": 8
+     }
+    }
+   ],
+   "easier": {
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   },
+   "unlock": [],
+   "stop": {
+    "line": "Mags brings the post. One letter is stuck at the bottom.",
+    "new": "Four rounds, and one more bonus card for everybody.",
+    "after": "The fish is still sitting on the letter."
+   }
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "Corvin's Egg Hoard",
+   "boss": true,
+   "opponent": {
+    "name": "Corvin Ashdown",
+    "portrait": "portrait-corvin.webp",
+    "emoji": "🐦‍⬛",
+    "cast": "corvin",
+    "personality": "Sly and short-sighted. Lays eggs every chance he gets.",
+    "aiLevel": "normal",
+    "aiStyle": "eggs",
+    "taste": "eggs",
+    "skill": [
+     0.25,
+     0.55,
+     1.1
+    ],
+    "taunt": "My basket overflows, as always.",
+    "praise": "Hmph. Your nests were fuller than mine."
+   },
+   "setup": {
+    "goals": [
+     "eggs-G",
+     "eggs-F",
+     "eggs-W",
+     "sets"
+    ],
+    "n": 2,
+    "players": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Have 12 or more eggs",
      "test": {
       "k": "eggs",
       "op": ">=",
@@ -329,13 +418,11 @@
      }
     }
    ],
-   "hints": true,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rivals play more gently and the boss rule is off."
+    "text": "The rivals play more gently."
    },
    "unlock": [
     {
@@ -346,12 +433,12 @@
     {
      "type": "act",
      "id": "2",
-     "text": "Act 2: Summer on the Saltmarsh"
+     "text": "Summer on the Saltmarsh"
     }
    ],
    "stop": {
-    "line": "Corvin Ashdown collects eggs and gives none back.",
-    "new": "Boss: Corvin starts 4 points ahead.",
+    "line": "Corvin Ashdown collects eggs. He takes you for a teapot.",
+    "new": "Boss: all four round goals count eggs.",
     "after": "Corvin opens the gate to the marsh."
    }
   },
@@ -360,34 +447,24 @@
    "act": 2,
    "title": "Reed Beds",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Summer on the Saltmarsh. Fish, reeds and long evenings."
-    },
-    {
-     "who": "mags",
-     "text": "Thirty years of sorting post taught me patience, dear. And counting."
-    }
-   ],
-   "outro": [
-    {
-     "who": "mags",
-     "text": "Well delivered! You'd have made a fine postmistress."
-    }
-   ],
    "opponent": {
     "name": "Mags",
     "portrait": "portrait-mags.webp",
     "emoji": "👒",
     "cast": "mags",
-    "personality": "Patient and tidy. Chases the round goals.",
+    "personality": "Patient. Chases the round goals.",
     "aiLevel": "normal",
-    "aiStyle": "standard"
+    "aiStyle": "goals",
+    "taste": "goals",
+    "skill": [
+     0.2,
+     0.3,
+     1
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "n": 2,
+    "players": 2
    },
    "twist": null,
    "goal": {
@@ -395,6 +472,7 @@
     "value": null,
     "text": "Win the year."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -411,7 +489,7 @@
      }
     },
     {
-     "text": "Earn 10+ goal points",
+     "text": "Earn 10 or more goal points",
      "test": {
       "k": "goals",
       "op": ">=",
@@ -419,9 +497,7 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -429,8 +505,8 @@
    },
    "unlock": [],
    "stop": {
-    "line": "Mags sorted post for thirty years. She counts everything twice.",
-    "new": "Mags chases the round goals. Keep an eye on them.",
+    "line": "Mags brings post to every nest. The Smudge never gets any.",
+    "new": "Mags goes for the round goals. Keep an eye on them.",
     "after": "Mags waves you on along the boardwalk."
    }
   },
@@ -439,22 +515,6 @@
    "act": 2,
    "title": "Three at the Shore",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "The shore is crowded today. Two rivals, one birdfeeder."
-    },
-    {
-     "who": "tobias",
-     "text": "Mind if I join? I only want photos. Mostly."
-    }
-   ],
-   "outro": [
-    {
-     "who": "tobias",
-     "text": "Got a great shot of you winning. Framing it."
-    }
-   ],
    "opponent": {
     "name": "Mags",
     "portrait": "portrait-mags.webp",
@@ -462,18 +522,30 @@
     "cast": "mags",
     "personality": "Patient and tidy.",
     "aiLevel": "normal",
-    "aiStyle": "standard"
+    "aiStyle": "goals",
+    "taste": "goals",
+    "skill": [
+     0.1,
+     0.22,
+     0.6
+    ]
    },
    "setup": {
+    "n": 3,
     "players": 3,
     "extra": [
      {
       "name": "Tobias",
       "face": "tobias",
-      "lvl": "normal"
+      "lvl": "normal",
+      "taste": "big",
+      "skill": [
+       0.1,
+       0.22,
+       0.6
+      ]
      }
-    ],
-    "n": 3
+    ]
    },
    "twist": null,
    "goal": {
@@ -481,6 +553,7 @@
     "value": null,
     "text": "Win against both rivals."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -505,9 +578,7 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -515,32 +586,16 @@
    },
    "unlock": [],
    "stop": {
-    "line": "Tobias only wants photographs, he says. Now two rivals share one feeder.",
-    "new": "Three players.",
-    "after": "Tobias has a picture of you winning."
+    "line": "Tobias has a photograph of the Smudge. He says.",
+    "new": "Three players at one feeder.",
+    "after": "Tobias has eighty pictures of his own wing."
    }
   },
   {
    "id": "c6",
    "act": 2,
-   "title": "A Lean Season",
+   "title": "Only Water",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "A storm spoiled our stores. You start with less food this time."
-    },
-    {
-     "who": "tobias",
-     "text": "Bad light, bad luck. Let's see what you can do."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ottilie",
-     "text": "Even a lean season can sing if you plan it well."
-    }
-   ],
    "opponent": {
     "name": "Tobias",
     "portrait": "portrait-tobias.webp",
@@ -548,22 +603,31 @@
     "cast": "tobias",
     "personality": "Calm. Collects big birds slowly.",
     "aiLevel": "normal",
-    "aiStyle": "standard"
+    "aiStyle": "big",
+    "taste": "big",
+    "skill": [
+     0.2,
+     0.6,
+     1.15
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "cubes": [
+     7,
+     6,
+     5,
+     4
+    ],
+    "n": 2,
+    "players": 2
    },
-   "twist": {
-    "id": "lean-start",
-    "param": 2,
-    "text": "Twist: you start with 2 fewer food."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the year."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -572,87 +636,69 @@
      }
     },
     {
-     "text": "Score 50 or more",
+     "text": "Score 45 or more",
      "test": {
       "k": "score",
       "op": ">=",
-      "v": 50
+      "v": 45
      }
     },
     {
-     "text": "Play 10 or more birds",
+     "text": "Have 9 or more birds",
      "test": {
       "k": "birds",
       "op": ">=",
-      "v": 10
+      "v": 9
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rivals play more gently and the boss rule is off."
+    "text": "The rivals play more gently."
    },
    "unlock": [],
    "stop": {
-    "line": "A storm took the stores. Tobias still has dry socks.",
-    "new": "You start with 2 fewer food.",
-    "after": "The sky clears, and the pantry fills again."
+    "line": "A storm took the umbrellas, the sandwiches and an hour of light.",
+    "new": "Everybody has one turn less in every round.",
+    "after": "The rain has stopped. Something blue is in the puddle."
    }
   },
   {
-   "id": "c7",
+   "id": "n3",
    "act": 2,
-   "title": "Delphine's Fish Run",
-   "boss": true,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Delphine Reedly runs the marsh like a fishing fleet."
-    },
-    {
-     "who": "delphine",
-     "text": "My baskets are full before you even wake. You'll need more than luck."
-    }
-   ],
-   "outro": [
-    {
-     "who": "delphine",
-     "text": "The tide turned. Fair winds, naturalist."
-    },
-    {
-     "who": "ottilie",
-     "text": "Autumn now. The high meadows, and Lord Quill's collection."
-    }
-   ],
+   "title": "A Sharp Picture",
+   "boss": false,
    "opponent": {
-    "name": "Delphine Reedly",
-    "portrait": "portrait-delphine.webp",
-    "emoji": "🎣",
-    "cast": "delphine",
-    "personality": "Efficient. Builds a food engine early.",
+    "name": "Tobias",
+    "portrait": "portrait-tobias.webp",
+    "emoji": "📷",
+    "cast": "tobias",
+    "personality": "Calm. Waits for the big ones.",
     "aiLevel": "normal",
-    "aiStyle": "standard",
-    "taunt": "The marsh rewards the prepared.",
-    "praise": "You out-fished me. Well done."
+    "aiStyle": "big",
+    "taste": "big",
+    "skill": [
+     0.35,
+     0.65,
+     1.35
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "rule": {
+     "big": 3
+    },
+    "n": 2,
+    "players": 2
    },
-   "twist": {
-    "id": "boss-food",
-    "param": 3,
-    "text": "Boss rule: Delphine starts with 3 more food."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the year."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -677,13 +723,87 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rivals play more gently and the boss rule is off."
+    "text": "The rivals play more gently."
+   },
+   "unlock": [],
+   "stop": {
+    "line": "You look different today. Tobias thinks it is a hat.",
+    "new": "Only birds worth 3 points or more are in the deck.",
+    "after": "Tobias has a sharp picture at last."
+   }
+  },
+  {
+   "id": "c7",
+   "act": 2,
+   "title": "Delphine's Fish Run",
+   "boss": true,
+   "opponent": {
+    "name": "Delphine Reedly",
+    "portrait": "portrait-delphine.webp",
+    "emoji": "🎣",
+    "cast": "delphine",
+    "personality": "Quick. Fills the water first.",
+    "aiLevel": "normal",
+    "aiStyle": "water",
+    "taste": "water",
+    "skill": [
+     0.3,
+     0.6,
+     1.5
+    ],
+    "taunt": "The marsh rewards the quick.",
+    "praise": "You out-fished me. Well done."
+   },
+   "setup": {
+    "rule": {
+     "bird": "water",
+     "food": {
+      "fish": 2
+     }
+    },
+    "n": 2,
+    "players": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 60 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 60
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
    },
    "unlock": [
     {
@@ -694,48 +814,42 @@
     {
      "type": "act",
      "id": "3",
-     "text": "Act 3: Autumn on the High Meadows"
+     "text": "Autumn on the High Meadows"
     }
    ],
    "stop": {
-    "line": "Delphine Reedly runs the marsh like a fishing fleet. The ferry is hers.",
-    "new": "Boss: Delphine starts with 3 more food.",
+    "line": "Delphine Reedly had the Smudge on the hook. THIS long.",
+    "new": "Boss: everybody starts with a water bird and 2 fish.",
     "after": "Delphine rows you across to the meadows."
    }
   },
   {
    "id": "c8",
    "act": 3,
-   "title": "Wind on the Heath",
+   "title": "Under the Blue",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Autumn on the High Meadows. The rivals play their best now."
-    },
-    {
-     "who": "corvin",
-     "text": "I've learned a few tricks since spring. Have you?"
-    }
-   ],
-   "outro": [
-    {
-     "who": "corvin",
-     "text": "Again? Fine. But Lord Quill won't be so kind."
-    }
-   ],
    "opponent": {
     "name": "Corvin Ashdown",
     "portrait": "portrait-corvin.webp",
     "emoji": "🐦‍⬛",
     "cast": "corvin",
     "personality": "Sly. Plans every egg.",
-    "aiLevel": "hard",
-    "aiStyle": "standard"
+    "aiLevel": "normal",
+    "aiStyle": "eggs",
+    "taste": "eggs",
+    "skill": [
+     0.3,
+     0.7,
+     1.4
+    ]
    },
    "setup": {
-    "players": 2,
-    "n": 2
+    "rule": {
+     "bird": "nest",
+     "eggs": 2
+    },
+    "n": 2,
+    "players": 2
    },
    "twist": null,
    "goal": {
@@ -743,6 +857,7 @@
     "value": null,
     "text": "Win the year."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -767,9 +882,7 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "normal",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -777,9 +890,9 @@
    },
    "unlock": [],
    "stop": {
-    "line": "Corvin is back, and he has learned from spring.",
-    "new": "A sharper Corvin who plans every egg.",
-    "after": "Corvin tips his hat and walks home."
+    "line": "Corvin says the blue teapot is chipped.",
+    "new": "Everybody starts with one nest and 2 eggs in it.",
+    "after": "Corvin sends you up to the Hall."
    }
   },
   {
@@ -787,35 +900,29 @@
    "act": 3,
    "title": "The Rival Flock",
    "boss": false,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "No people today: just the Rival Flock, wild birds that take dice and race you for goals."
-    },
-    {
-     "who": "ottilie",
-     "text": "Beat their count over the whole year."
-    }
-   ],
-   "outro": [
-    {
-     "who": "ottilie",
-     "text": "Even the wild flock bowed to your notebook."
-    }
-   ],
    "opponent": {
     "name": "Rival Flock",
     "portrait": "portrait-corvin.webp",
     "emoji": "🐦",
     "cast": "flock",
-    "personality": "The wild flock: steady, takes dice, lays eggs.",
+    "personality": "Steady. Takes dice, lays eggs, dances on roofs.",
     "aiLevel": "normal",
-    "aiStyle": "standard"
+    "aiStyle": "standard",
+    "taste": null,
+    "skill": null,
+    "levels": [
+     "easy",
+     "normal",
+     "hard"
+    ]
    },
    "setup": {
-    "players": 2,
     "solo": true,
-    "n": 2
+    "rule": {
+     "bird": "water"
+    },
+    "n": 2,
+    "players": 2
    },
    "twist": null,
    "goal": {
@@ -823,6 +930,7 @@
     "value": null,
     "text": "Beat the Rival Flock."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -847,9 +955,7 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "easy",
     "twist": null,
     "setup": {},
     "maxStars": 2,
@@ -857,72 +963,196 @@
    },
    "unlock": [],
    "stop": {
-    "line": "Nobody to talk to up here. A wild flock races you to the feeder.",
-    "new": "The Rival Flock plays by its own cards.",
-    "after": "The flock settles on your fence."
+    "line": "The wild flock has seen a lamp in the long grass.",
+    "new": "The Rival Flock plays by its own cards. You start with one water bird.",
+    "after": "A window of the Hall is open."
+   }
+  },
+  {
+   "id": "n4",
+   "act": 3,
+   "title": "Pip Keeps a Secret",
+   "boss": false,
+   "opponent": {
+    "name": "Pip",
+    "portrait": "portrait-pip.webp",
+    "emoji": "🔭",
+    "cast": "pip",
+    "personality": "Has practised with a sheep.",
+    "aiLevel": "normal",
+    "aiStyle": "forest",
+    "taste": "forest",
+    "skill": [
+     0.35,
+     0.6,
+     1.5
+    ]
+   },
+   "setup": {
+    "rule": {
+     "cards": 2
+    },
+    "n": 2,
+    "players": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 60 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 60
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   },
+   "unlock": [],
+   "stop": {
+    "line": "Pip has told nobody. Only the Flock, and Mags, and a sheep.",
+    "new": "Everybody starts with 2 more birds in hand.",
+    "after": "Pip is still your friend. He was not sure."
+   }
+  },
+  {
+   "id": "n5",
+   "act": 3,
+   "title": "No Biscuits Today",
+   "boss": false,
+   "opponent": {
+    "name": "Aunt Ottilie",
+    "portrait": "portrait-ottilie.webp",
+    "emoji": "🧓",
+    "cast": "ottilie",
+    "personality": "Forty years in the field, and it shows.",
+    "aiLevel": "normal",
+    "aiStyle": "bonus",
+    "taste": "bonus",
+    "skill": [
+     0.6,
+     1.15,
+     2
+    ]
+   },
+   "setup": {
+    "n": 2,
+    "players": 2
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the year."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Meet the goal",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 65 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 65
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play more gently."
+   },
+   "unlock": [],
+   "stop": {
+    "line": "Aunt Ottilie has something to say. After the game.",
+    "new": "Nothing new. Your aunt plays as well as she can.",
+    "after": "The paint stays at home."
    }
   },
   {
    "id": "c10",
    "act": 3,
-   "title": "The Quill Collection",
+   "title": "The County Notebook",
    "boss": true,
-   "intro": [
-    {
-     "who": "ottilie",
-     "text": "Lord Barnaby Quill has won the County Notebook nine years running."
-    },
-    {
-     "who": "barnaby",
-     "text": "Three extra birds in hand, a seat at my table, and Mags keeping score. Charming."
-    },
-    {
-     "who": "mags",
-     "text": "I'm only here for the cake, dear."
-    }
-   ],
-   "outro": [
-    {
-     "who": "barnaby",
-     "text": "Extraordinary. The County Notebook is yours."
-    },
-    {
-     "who": "ottilie",
-     "text": "A full year, three regions, one remarkable naturalist. I'm so proud."
-    }
-   ],
    "opponent": {
     "name": "Lord Barnaby Quill",
     "portrait": "portrait-barnaby.webp",
     "emoji": "🧐",
     "cast": "barnaby",
-    "personality": "Grand and exacting. Hunts bonus cards.",
-    "aiLevel": "hard",
-    "aiStyle": "standard",
-    "taunt": "Nine years and counting, young one.",
+    "personality": "Grand. Hunts bonus cards.",
+    "aiLevel": "normal",
+    "aiStyle": "bonus",
+    "taste": "bonus",
+    "skill": [
+     0.3,
+     0.65,
+     1.6
+    ],
+    "taunt": "Nine years and counting.",
     "praise": "Ten years was greedy. Well earned."
    },
    "setup": {
+    "n": 3,
     "players": 3,
     "extra": [
      {
       "name": "Mags",
       "face": "mags",
-      "lvl": "hard"
+      "lvl": "normal",
+      "taste": "goals",
+      "skill": [
+       0.3,
+       0.65,
+       1.6
+      ]
      }
-    ],
-    "n": 3
+    ]
    },
-   "twist": {
-    "id": "boss-cards",
-    "param": 3,
-    "text": "Boss rule: Lord Quill starts with 3 extra birds in hand."
-   },
+   "twist": null,
    "goal": {
     "type": "win",
     "value": null,
     "text": "Win the County Notebook."
    },
+   "hints": false,
    "stars": [
     {
      "text": "Meet the goal",
@@ -947,13 +1177,11 @@
      }
     }
    ],
-   "hints": false,
    "easier": {
-    "aiLevel": "normal",
     "twist": null,
     "setup": {},
     "maxStars": 2,
-    "text": "The rivals play more gently and the boss rule is off."
+    "text": "The rivals play more gently."
    },
    "unlock": [
     {
@@ -963,9 +1191,9 @@
     }
    ],
    "stop": {
-    "line": "Lord Quill has won the County Notebook nine years running. Mags plays too.",
-    "new": "Boss: Quill starts with 3 extra birds in hand.",
-    "after": "The County Notebook has your name in it."
+    "line": "Lord Quill has won the County Notebook nine years running.",
+    "new": "Boss: the plain game against the two best.",
+    "after": "Page one has a picture now."
    }
   }
  ]

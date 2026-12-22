@@ -13,7 +13,7 @@ function showTitle() {
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
     '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game</button>' +
-    '<button type="button" class="btn" data-t="story">Story: A Naturalist\'s Year</button>' +
+    '<button type="button" class="btn" data-t="story">Story: The Lesser Smudge</button>' +
     '<button type="button" class="btn" data-t="how">How to play</button>' + (first ? '' : tut) + '</div>';
   el.hidden = false;
   $$('#title [data-t]').forEach(function (b) { b.onclick = function () { var t = b.dataset.t; sfx('tap'); if (t === 'resume') resume(loadSave()); if (t === 'story') openStory(); if (t === 'quick') showConfig(); if (t === 'first') tutStart(); if (t === 'how') { GX.show('rulesd'); } }; });

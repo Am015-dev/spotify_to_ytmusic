@@ -30,8 +30,8 @@ var PP_PLACE = (function () {
 
   /* ================= laptop: 2048 x 1000 ================= */
   var wide = build({ w: 2048, h: 1000, free: 48, pave: 30, bleed: '#e3f0d3', start: [30, 890],
-    stops: [[190, 822], [402, 700], [548, 500], [742, 640], [905, 800], [1088, 690], [1246, 500], [1470, 650], [1650, 800], [1812, 560]],
-    signs: [[330, 975], [985, 975], [1690, 975]], boss: { 2: [660, 462, 150], 6: [1372, 462, 150], 9: [1936, 516, 170] },
+    stops: [[150, 838], [296, 784], [420, 690], [502, 580], [570, 462], [672, 590], [766, 712], [902, 800], [1052, 730], [1172, 566], [1338, 640], [1456, 756], [1598, 826], [1742, 752], [1830, 596]],
+    signs: [[330, 975], [985, 975], [1690, 975]], boss: { 4: [690, 436, 150], 9: [1296, 500, 150], 14: [1946, 536, 170] },
     keep: [[90, 420, 330, 610], [1540, 200, 1880, 470], [560, 150, 720, 260], [1170, 215, 1330, 400]],
     draw: function (o) {
       var out = [], s, i, r = S.rng(91), B = -700, Z = 2748;
@@ -47,7 +47,7 @@ var PP_PLACE = (function () {
       // the high meadows: ochre, russet, heather
       s += S.hill('M1326 300Q1500 236 1760 290T2748 268V1700H1290Q1240 1000 1290 900Q1240 800 1300 700Q1350 620 1300 520Q1270 400 1326 300Z', '#d9bd72') + S.hill('M1330 480Q1560 420 1800 474T2748 450V1700H1300Q1260 1000 1300 900Q1262 800 1316 700Q1366 600 1330 480Z', '#cda65a') + S.hill('M1322 720Q1560 650 1820 712T2748 690V1700H1320Q1280 1000 1312 900Q1282 800 1322 720Z', '#bf9150');
       s += S.wall(1420, 388, 150) + S.wall(1888, 420, 260) + S.wall(1380, 780, 130) + S.wall(1700, 700, 90) + S.wall(1870, 760, 300);
-      var bw = line(o, 3.2, 7.55), q = o.f.pts.slice(64, 152); for (i = 0; i < q.length; i += 5) s += L('M' + (q[i][0] - 22) + ' ' + q[i][1] + 'v46M' + (q[i][0] + 22) + ' ' + q[i][1] + 'v46', '#5f4128', 5);
+      var bw = line(o, 5.35, 10.6), q = o.f.pts.slice(107, 212); for (i = 0; i < q.length; i += 5) s += L('M' + (q[i][0] - 22) + ' ' + q[i][1] + 'v46M' + (q[i][0] + 22) + ' ' + q[i][1] + 'v46', '#5f4128', 5);
       s += '<path d="' + bw + '" fill="none" stroke="' + S.INK + '" stroke-width="72" stroke-linecap="butt"/><path d="' + bw + '" fill="none" stroke="#b08d5e" stroke-width="68" stroke-linecap="butt"/><path d="' + bw + '" fill="none" stroke="#6d4a2e" stroke-width="68" stroke-linecap="butt" stroke-dasharray="1.5 11"/>';
       // things that stand
       out.push([600, S.cabin(204, 598, 1.12)], [606, S.feeder(330, 606, 1.2)], [612, S.bird('Cardinal', 330, 548, 34)], [232, S.windmill(640, 252, .8)], [262, S.lighthouse(1240, 268, .92)], [560, S.hide(960, 508, .95)], [300, S.sail(930, 306, .8)], [340, S.sail(1100, 352, 1.05)], [452, S.punt(870, 470, 1)], [880, S.punt(700, 918, 1.1, '#5f7f78')], [445, S.hall(1716, 452, 1.02)]);
@@ -61,26 +61,27 @@ var PP_PLACE = (function () {
       return s + paint(out) + plate(112, 316, 118, -7, 'briar-woodpecker', '0 10 60 78') + plate(1128, 128, 108, 5, 'wisp-heron', '4 0 56 70') + S.rose(812, 312, .9) + plate(1930, 262, 112, 6, 'copper-hawk', '10 0 56 70');
     } });
 
-  /* ================= phone: 402 x 1640, bottom to top ================= */
-  var tall = build({ w: 402, h: 1640, free: 34, pave: 22, bleed: '#ecd08f', start: [210, 1625],
-    stops: [[112, 1500], [292, 1408], [136, 1258], [284, 1106], [108, 1004], [286, 884], [122, 742], [288, 590], [104, 482], [240, 316]],
-    signs: [[300, 1560], [86, 1168], [90, 655]], boss: { 2: [246, 1240, 96], 6: [236, 726, 96], 9: [342, 300, 112] }, keep: [[250, 1262, 402, 1352], [120, 120, 300, 262]],
+  /* ================= phone: 402 x 2140, bottom to top ================= */
+  var tall = build({ w: 402, h: 2140, free: 34, pave: 22, bleed: '#ecd08f', start: [214, 2122],
+    stops: [[112, 2010], [292, 1915], [128, 1812], [284, 1708], [116, 1604], [288, 1474], [112, 1356], [290, 1236], [118, 1112], [284, 986], [112, 852], [288, 742], [116, 630], [288, 518], [170, 404]],
+    signs: [[300, 2072], [84, 1534], [318, 912]], boss: { 4: [236, 1590, 96], 9: [166, 1012, 92], 14: [310, 392, 112] }, keep: [[240, 1732, 402, 1822], [120, 150, 300, 308]],
     draw: function (o) {
       var out = [], s, i, r = S.rng(47), B = -300, Z = 702;
-      s = '<g stroke="none"><rect x="-300" y="-600" width="1002" height="900" fill="#e9e6cd"/></g>' + S.cloud(80, 60, .9) + S.cloud(330, 110, .8) + S.flock(190, 60, 1) + S.balloon(52, 200, .62) + E(330, 44, 22, 22, '#fbf3d6');
-      s += S.hill('M-300 210Q-40 110 90 180T300 130T702 190V400H-300Z', '#c9b9b4') + S.hill('M-300 262Q40 200 210 246T702 236V900H-300Z', '#d9bd72') + S.hill('M-300 380Q60 330 240 376T702 360V900H-300Z', '#cda65a') + S.hill('M-300 540Q60 490 240 536T702 524V900H-300Z', '#bf9150');
-      s += '<g stroke="none"><rect x="-300" y="690" width="1002" height="520" fill="#a8cbc8"/></g>' + S.hill('M-300 640Q80 620 200 664T702 640V690Q460 720 300 700T-300 716Z', '#bf9150');
-      for (i = 0; i < 40; i++) s += S.ripple(-10 + r() * 400, 720 + r() * 450, .8 + r() * .4);
-      [[330, 780, 60, 14], [60, 860, 70, 15], [200, 960, 60, 12], [340, 1010, 70, 15], [60, 1100, 80, 16]].forEach(function (q) { s += E(q[0], q[1] + 5, q[2], q[3], '#8b7a52') + E(q[0], q[1], q[2], q[3], '#a9b56e'); });
-      s += S.hill('M-300 1196Q60 1160 220 1196T702 1184V2400H-300Z', '#b9c987') + S.hill('M-300 1330Q60 1290 230 1332T702 1316V2400H-300Z', '#aabe74') + S.hill('M-300 1470Q60 1430 240 1474T702 1460V2400H-300Z', '#9ab363');
-      var bw = line(o, 3.5, 6.75), q = o.f.pts.slice(70, 135); for (i = 0; i < q.length; i += 5) s += L('M' + (q[i][0] - 15) + ' ' + q[i][1] + 'v30M' + (q[i][0] + 15) + ' ' + q[i][1] + 'v30', '#5f4128', 4);
+      s = '<g stroke="none"><rect x="-300" y="-600" width="1002" height="1100" fill="#e9e6cd"/></g>' + S.cloud(80, 60, .9) + S.cloud(330, 110, .8) + S.flock(190, 60, 1) + S.balloon(52, 210, .62) + E(330, 44, 22, 22, '#fbf3d6');
+      s += S.hill('M-300 250Q-40 130 90 214T300 160T702 230V600H-300Z', '#c9b9b4') + S.hill('M-300 310Q40 240 210 292T702 280V1200H-300Z', '#d9bd72') + S.hill('M-300 490Q60 430 240 484T702 464V1200H-300Z', '#cda65a') + S.hill('M-300 700Q60 640 240 694T702 680V1200H-300Z', '#bf9150');
+      s += '<g stroke="none"><rect x="-300" y="900" width="1002" height="700" fill="#a8cbc8"/></g>' + S.hill('M-300 830Q80 806 200 862T702 834V900Q460 934 300 910T-300 930Z', '#bf9150');
+      for (i = 0; i < 54; i++) s += S.ripple(-10 + r() * 400, 940 + r() * 590, .8 + r() * .4);
+      [[340, 1050, 60, 14], [56, 1240, 70, 15], [190, 1176, 60, 12], [350, 1120, 60, 15], [350, 1366, 70, 16], [196, 1420, 60, 13]].forEach(function (q) { s += E(q[0], q[1] + 5, q[2], q[3], '#8b7a52') + E(q[0], q[1], q[2], q[3], '#a9b56e'); });
+      s += S.hill('M-300 1556Q60 1510 220 1556T702 1540V2900H-300Z', '#b9c987') + S.hill('M-300 1730Q60 1680 230 1732T702 1712V2900H-300Z', '#aabe74') + S.hill('M-300 1912Q60 1860 240 1916T702 1898V2900H-300Z', '#9ab363');
+      var bw = line(o, 5.45, 10.5), q = o.f.pts.slice(109, 210); for (i = 0; i < q.length; i += 5) s += L('M' + (q[i][0] - 15) + ' ' + q[i][1] + 'v30M' + (q[i][0] + 15) + ' ' + q[i][1] + 'v30', '#5f4128', 4);
       s += '<path d="' + bw + '" fill="none" stroke="' + S.INK + '" stroke-width="54" stroke-linecap="butt"/><path d="' + bw + '" fill="none" stroke="#b08d5e" stroke-width="50.5" stroke-linecap="butt"/><path d="' + bw + '" fill="none" stroke="#6d4a2e" stroke-width="50" stroke-linecap="butt" stroke-dasharray="1.5 9"/>';
-      out.push([1346, S.cabin(330, 1346, .62)], [262, S.hall(222, 256, .62)], [860, S.hide(58, 858, .7)], [778, S.lighthouse(346, 780, .6)], [1000, S.punt(212, 1010, .62)], [940, S.sail(348, 944, .55)], [1098, S.windmill(40, 1098, .62)]);
-      [['Stork', 346, 1008, 62, 0], ['Swan', 204, 822, 54, 0], ['Avocet', 206, 962, 38, 1], ['Pheasant', 196, 620, 54, 0], ['Woodcock', 40, 1384, 40, 1], ['Magpie', 214, 1330, 40, 0], ['Grouse', 330, 470, 42, 1], ['Falcon', 40, 330, 40, 0], ['Loon', 330, 836, 40, 0]].forEach(function (b) { if (o.f.clear(b[1] - b[3] * .45, b[2] - b[3] * .8, b[1] + b[3] * .45, b[2], 24)) out.push([b[2], S.bird(b[0], b[1], b[2], b[3], b[4])]); });
-      add(o, out, 200, 430, 90, 40, S.stones(200, 432, .62)); add(o, out, 352, 540, 50, 40, S.hut(352, 542, .66)); s += S.wall(280, 412, 130, .8) + S.wall(-10, 566, 90, .8);
-      scatter(o, out, [-20, 280, 420, 640], 46, 32, 83, autumn(.56)); scatter(o, out, [-20, 730, 420, 1180], 42, 30, 53, marsh(.7)); scatter(o, out, [-20, 1216, 420, 1680], 42, 32, 17, spring(.62));
+      out.push([1816, S.cabin(326, 1816, .62)], [304, S.hall(222, 304, .62)], [1238, S.hide(52, 1236, .7)], [1118, S.lighthouse(356, 1118, .6)], [1364, S.windmill(356, 1364, .62)]);
+      add(o, out, 200, 1296, 56, 20, S.punt(200, 1296, .62)); add(o, out, 48, 1010, 46, 50, S.sail(48, 1010, .55));
+      [['Stork', 196, 1172, 62, 0], ['Swan', 200, 1060, 54, 0], ['Avocet', 196, 1418, 38, 1], ['Pheasant', 200, 800, 54, 0], ['Woodcock', 40, 1908, 40, 1], ['Magpie', 214, 1740, 40, 0], ['Grouse', 348, 630, 42, 1], ['Falcon', 40, 372, 40, 0], ['Loon', 346, 1046, 40, 0], ['Partridge', 40, 742, 40, 1], ['Robin', 206, 1862, 34, 0], ['Puffin', 40, 1440, 40, 0], ['Turkey', 204, 574, 52, 0]].forEach(function (b) { if (o.f.clear(b[1] - b[3] * .45, b[2] - b[3] * .8, b[1] + b[3] * .45, b[2], 24)) out.push([b[2], S.bird(b[0], b[1], b[2], b[3], b[4])]); });
+      add(o, out, 206, 690, 90, 40, S.stones(206, 690, .62)); add(o, out, 352, 440, 50, 40, S.hut(352, 440, .66)); s += S.wall(290, 460, 130, .8) + S.wall(-10, 700, 80, .8);
+      scatter(o, out, [-20, 320, 420, 840], 46, 32, 83, autumn(.56)); scatter(o, out, [-20, 944, 420, 1530], 42, 30, 53, marsh(.7)); scatter(o, out, [-20, 1580, 420, 2190], 42, 32, 17, spring(.62));
       return s + paint(out);
     } });
-  return { wide: wide, tall: tall, figure: figure, face: face, species: function (w) { return BIRD[w] || 'Bluebird'; }, me: function () { return figure('you'); }, markName: 'feather', extra: 'rival', done: 'A whole year, one full notebook.',
+  return { wide: wide, tall: tall, figure: figure, face: face, species: function (w) { return BIRD[w] || 'Bluebird'; }, me: function () { return { ar: 1.06, src: PP_STAGE.onMap(PP_STORY.coat()) }; }, markName: 'feather', extra: 'rival', done: 'Lesser Smudge. Brown. Does not mind the rain.',
     mark: function (on) { return '<path d="M3 18C5 9 11 3 21 2C20 11 14 16 6 16.500Z" fill="' + (on ? '#c9562f' : '#ddd2bb') + '" stroke="' + (on ? '#7a2c14' : '#a99c80') + '" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 18.500L15 7" stroke="' + (on ? '#7a2c14' : '#a99c80') + '" stroke-width="1.4" fill="none"/>'; } };
 })();
