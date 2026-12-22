@@ -31,17 +31,34 @@ Rules
 1.2 Only the owner closes an owner complaint. Until he says yes, the status is "please retest".
 1.3 A new rule replaces an old one in this file. No new rule files, no new CHECK files that only say PASS.
 
-## 2. Tutorials
-Goal: a stranger plays one full turn alone afterwards, and can say how to win.
-2.1 First screen: ONE way to start learning ("Learn to play"). First sentence says who you are and how you win.
-2.2 The lesson is the real game on the real board: the player makes a real move and sees what it causes. No slides of text.
-2.3 One new idea per step, one sentence, max 12 words. Every tap teaches a rule, a reason or a choice. No "Next" just to move on.
-2.4 The words sit beside the thing, with an arrow that touches it. The thing is lit, on screen, not covered, and stays put until tapped.
-2.5 The order: goal -> my turn -> one choice between two real options -> what it caused -> the rival's turn -> how points come -> play on.
-2.6 At least one step lets the player choose wrongly or differently and says why it matters.
-2.7 A wrong tap gets an answer ("Not that one: tap the green die"). It never does nothing.
-2.8 The last step hands over the same table: "Your turn, alone." Help stays one tap away.
-Test: someone who has not seen the game plays the lesson, then one turn without help, and names the goal. Fails = redo the lesson.
+## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
+Goal: a stranger plays a real game from the first minute, then a full game alone, and can say how to win.
+Status: ON TRIAL in twin-thrones. Other games keep their lessons and fix only their faults until the owner says yes to the trial.
+
+2.1 One big button on the title: "First game". One sentence says who you are and how you win. The first real move comes within 10 seconds.
+2.2 It is ONE real game against an easy rival on the real board, in 3 or 4 stages of about 2 minutes. No tour of the screen.
+2.3 A stage adds 1 to 3 rules that belong together. What is not taught yet is not on the table (hidden, not greyed out).
+2.4 Inside a stage the player chooses freely among all legal moves. At most ONE pointed-at move per new rule, only the first time it matters.
+2.5 A rule is told when it first matters, in one sentence with its reason ("Wood pays for later cards: you own it, you never buy it").
+    Never "tap to go on" bubbles. Max 2 texts per turn, max 12 words each, beside the thing, never over the board or the target.
+2.6 Help appears when it is needed: after about 8 seconds without a move, or after a poor move ("That works. The blue card gave 3 points").
+    It does not block, and it goes away when the player moves.
+2.7 A tap that is not allowed gets the reason. Undo is free in the first game.
+2.8 A stage ends with what happened ("You lead 9 to 6, because of two blue cards") and names the new thing in the next one. Not a star rating.
+2.9 The last stage IS the full game. "I know this" skips a stage. Closing and coming back continues at the same stage.
+2.10 The old one-rule lessons stay as an optional "Practise one rule" list in Help, never as the way in.
+Order of rules: how I win -> what I do on a turn -> what it costs -> what the rival can do to me -> other ways to win -> special powers.
+Test, both ways: film stage 1 (count texts and forced taps: at most 1 forced tap per new rule) and give it to someone new, who must then
+play 3 turns of the full game with no help and name every way to win.
+
+What the evidence says (read 22 Dec), so nobody turns this into dogma:
+- Andersen et al. 2012, 45,000+ players, 3 games: help pays off in COMPLEX games (up to 29% more play time, 75% more progress), hardly
+  in simple ones; help at the moment of need beat a manual up front; no evidence that restricting the player's freedom helps.
+- Cao and Liu 2022, 47 players: guided teaching was rated more helpful (4.19 vs 3.50 of 5) but more boring (3.10 vs 2.50).
+- A well-known designer talk (GDC 2012): learn by doing, bring in mechanics slowly, about 8 words on screen, help those who go wrong.
+- A large board game site's tutorial guide says the opposite on one point: force the move. Player posts about one digital board game's
+  guided tutorial: "you have to click on so many buttons and have no choices".
+- NOT tested by any of them: a staged board game with free choice, or whether players remember the rules later. That is why it is a trial.
 
 ## 3. Gameplay
 3.1 At any moment the screen answers four questions: whose turn, what can I do, what will it cause, who is winning.
@@ -63,8 +80,10 @@ Hide the text: it must still look like people at a table.
 4.3 Things move like things: dice tumble and rest, pieces travel along the way, cards turn over, tokens slide to the pile. Nothing
     teleports, nothing just appears in a list.
 4.4 One event at a time: point at it, move it, let it rest, say it in one line.
-4.5 The rival's turn is played on the table where I can see it. After each of its steps the game waits for my tap ANYWHERE, with a small
-    "Tap to go on" at the table edge, not a pop-up. Menu > Speed can make it run on. One "Skip to my turn".
+4.5 The rival's turn is played on the table where I can see it: ONE tap per rival move, not per tiny step. Pointing, moving and paying
+    follow each other inside that move, then it rests until I tap ANYWHERE (small "Tap to go on" at the table edge, not a pop-up).
+    A rival turn needs at most 2 taps; longer turns end with a one-line summary. After 3 rounds offer once: "Let the rival play on by itself?"
+    Menu > Speed holds the choice. One "Skip to my turn".
 4.6 The camera holds still during a turn. It moves only to show something off screen, once, and stays there until I tap.
 4.7 Secondary things (log, rules, scores, settings) are windows that open and close. No dashboard of boxes and tabs instead of a table.
 4.8 No decoration that competes with pieces: no glow on everything, no purple gradients, no dark text on strong colour.
@@ -91,7 +110,7 @@ the other. It still fails 4.5: the rival runs on without a tap.
     before, one after: that is the picture budget, not dozens of screenshots.
 6.2 **Two films per game:** the lesson, and a normal turn with the rival's whole turn.
 6.3 **A person who did not write the code answers**, with frame numbers: Is the thing I rolled the thing I use? Who did what? What moved
-    without my tap? Can I name every piece? Hide the text: is it a table? Plus chapter 2 for the lesson. One "no" = not done.
+    without my tap? Can I name every piece? Hide the text: is it a table? Plus chapter 2 for the first game or lesson. One "no" = not done.
 6.4 **One game to the owner's yes, then copy its solution.** Others may be worked on meanwhile, each with its OWN faults in the brief.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
@@ -150,10 +169,10 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
 
 Faults that repeat across the suite:
-- The lesson card covers or squeezes the board, often at the moment of success (2.4).
-- The lesson gives a goal ("score 3 stars") but not the action, and never says how the whole game is won (2.1, 2.3).
+- The lesson card covers or squeezes the board, often at the moment of success (2.5).
+- The lesson gives a goal ("score 3 stars") but not the action, and never says how the whole game is won (2.1, 2.5).
 - The rival runs on a timer; only onyx-atelier and meadowfold wait for a tap (4.5).
-- Result screens close by themselves, and the lesson says "well done" only after the rivals have moved (4.4, 2.5).
+- Result screens close by themselves, and the lesson says "well done" only after the rivals have moved (4.4, 2.8).
 - A number changes with no reason given (3.3). One thing has two names (4.2). A refused tap gives no or a wrong reason (2.7).
 
 Copy from
