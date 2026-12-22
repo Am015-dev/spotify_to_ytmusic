@@ -2,7 +2,7 @@
 // node tools/table-play.js WxH outdir maxTurn seed [D|G]   (WAR=gold|long, LV=normal, LIM=seconds, SHOTS=n, CK=clock). Exit 1 on a page error or a dead end; log.txt marks text that is too small (TINY) or sticks out (OVER).
 const { chromium } = require('playwright'), fs=require('fs');
 (async()=>{const [z,out,mt,seed,side]=process.argv.slice(2);const [w,h]=z.split('x').map(Number);fs.mkdirSync(out,{recursive:true});
-const b=await chromium.launch();const c=await b.newContext(w<700?{viewport:{width:w,height:h},isMobile:true,hasTouch:true}:{viewport:{width:w,height:h}});const p=await c.newPage();
+const b=await chromium.launch(fs.existsSync('/opt/pw-browsers/chromium')?{executablePath:'/opt/pw-browsers/chromium'}:{});const c=await b.newContext(w<700?{viewport:{width:w,height:h},isMobile:true,hasTouch:true}:{viewport:{width:w,height:h}});const p=await c.newPage();
 let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message,(e.stack||'').split('\n').slice(1,5).join('|'))});
 await p.goto('file://'+require('path').join(__dirname,'..','gloamwar.html')+'?dirclock='+(process.env.CK||6));await p.waitForTimeout(700);
 await p.evaluate(([s,sd,wr,lv])=>{localStorage.setItem('gw-first','4');startGame({side:sd||'D',level:lv,seed:+s,war:wr==='long'?null:wr})},[seed||5,side,process.env.WAR||'gold',process.env.LV||'normal']);

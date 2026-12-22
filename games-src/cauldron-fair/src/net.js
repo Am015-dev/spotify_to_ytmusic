@@ -70,13 +70,13 @@ function netHumans() {
 }
 function netPlan() {
   const o = UI.opt || DEF, hum = netHumans(), np = Math.min(4, Math.max(2, o.np || 2, hum.length)), lvl = o.level || 'normal';
-  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets };
+  return { hum, np, lvl, sets: o.sets == null ? 1 : o.sets, tubes: !!o.tubes };
 }
 function netPlayers() {
   if (isClient()) return Array.isArray(NET.opt && NET.opt.pl) ? NET.opt.pl.slice(0, 12).map(p => ({ nm: cleanName(p && p.nm) || 'Player', by: p && typeof p.by === 'string' ? p.by.slice(0, 40) : '', host: !!(p && p.host), seat: p && Number.isInteger(p.seat) ? p.seat : -1 })) : [];
   return NET.peers.map((p, k) => { const by = p.isMe ? NET.uid : (p.by || ''); const i = G ? NET.seatUid.indexOf(by) : -1; return { nm: cleanName(p.isMe ? NET.myName : (p.presence && p.presence.name)) || 'Player', by, host: !!p.isMe, seat: i >= 0 ? i : (G ? -1 : k < 4 ? k : -1) }; });
 }
-function netOpt() { const pl = netPlan(); return { np: pl.np, lv: pl.lvl, sets: pl.sets, pl: netPlayers() }; }
+function netOpt() { const pl = netPlan(); return { np: pl.np, lv: pl.lvl, sets: pl.sets, tubes: pl.tubes, pl: netPlayers() }; }
 // host: start (or restart) a game for everyone in the room
 function netStart() {
   if (!isHost()) return;
@@ -85,7 +85,7 @@ function netStart() {
   while (names.length < pl.np) { let ch = names.length, n = PN[ch % 4]; while (used.has(n.toLowerCase())) n += ' ' + (k++); used.add(n.toLowerCase()); names.push(n); ai.push(pl.lvl); chars.push(ch % 4); }
   NET.seatPeer = pl.hum.map(x => x.peer); NET.seatUid = pl.hum.map(x => x.uid); NET.away = []; NET.mySeat = 0; NET.lvl = pl.lvl;
   NET.gid = NetRoom.newCode() + Date.now().toString(36); UI.netOpen = false;
-  startNetGame({ players: pl.np, names, ai, chars, setMode: pl.sets });
+  startNetGame({ players: pl.np, names, ai, chars, setMode: pl.sets, tubes: pl.tubes });
   netRender(); netPush(true);
 }
 function startNetGame(o) {
