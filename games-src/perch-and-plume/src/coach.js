@@ -56,6 +56,8 @@ var BOXTIPS = [
   ['nec3', function () { return G.box.x2 && G.pl[UI.view].nec && G.pl[UI.view].nec.some(Boolean); }, '#mat .nq', 'Spent nectar lies by its row. Most there: 5 points at the end.'],
   ['teal', function () { return G.pl[UI.view].hand.some(function (id) { return PP.power(id).col === 'teal'; }); }, '#hand .bird[data-col="teal"]', 'The hourglass: this bird works when each round ends.'],
   ['yellow', function () { return G.pl[UI.view].hand.some(function (id) { return PP.power(id).col === 'yellow'; }); }, '#hand .bird[data-col="yellow"]', 'This bird works once, at the end of the game.'],
+  ['map', function () { return G.pair; }, '#goals .pmap', 'Each bird you play puts a token here. Together they score.'],
+  ['group', function () { return G.grp; }, '#fdr .tray5', 'A full table: this feeder and these birds belong to your group.'],
   ['over', function () { return G.pl[UI.view].hand.some(function (id) { return overFor(id).length; }); }, '#hand .bird.can', 'Some birds may be laid on top of one of yours.']];
 function boxTip() {
   if (!G || !G.box || UI.fast || !myTurn() || G.q || panelUp() || $('.tip')) return; var K = 'pp-boxtips', T = {}; try { T = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }

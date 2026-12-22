@@ -165,7 +165,7 @@ Things and rules: how many are in with the published number and function. A box 
 | perch-and-plume | The base game | 58 of 65 | 37 of 42 | 7 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Old World birds | 11 of 18 | 30 of 31 | 3 | 5 | 0 | 0 | incomplete |
 | perch-and-plume | Southern Isles | 13 of 18 | 35 of 36 | 2 | 4 | 0 | 0 | incomplete |
-| perch-and-plume | Eastern birds, pairs and big table | 0 of 24 | 0 of 23 | 0 | 0 | 44 | 3 | not started |
+| perch-and-plume | Eastern birds, pairs and big table | 13 of 24 | 22 of 23 | 3 | 9 | 0 | 0 | incomplete |
 | perch-and-plume | Guest painters pack | 0 of 1 | 0 of 1 | 0 | 2 | 0 | 0 | not started |
 | perch-and-plume | Six region promo packs | 0 of 4 | 0 of 8 | 0 | 0 | 9 | 3 | not started |
 | perch-and-plume | Southern Garden hummingbirds | 0 of 18 | 0 of 21 | 0 | 0 | 36 | 3 | not started |

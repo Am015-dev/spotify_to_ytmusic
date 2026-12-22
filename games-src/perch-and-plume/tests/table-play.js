@@ -24,7 +24,7 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
   };
   await shot('title');
   if (what === 'first') { await tap('[data-t="first"]'); await p.waitForTimeout(350); await shot('aim'); await tap('[data-a="aimgo"]'); }
-  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (what !== 'full') await tap(`[data-n="${what === 'solo' ? 1 : what === 'three' ? 3 : 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); for (const x of (process.env.BOX || '').split(',').filter(Boolean)) await tap(`[data-box="${x}"]`); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
+  else { await tap('[data-t="quick"]'); await p.waitForTimeout(150); if (/x3/.test(process.env.BOX || '')) await tap('[data-box="x3"]'); if (what !== 'full') await tap(`[data-n="${{ solo: 1, three: 3, six: 6, seven: 7 }[what] || 2}"]`); if (what === 'hot') await tap('[data-k="1:human"]'); for (const x of (process.env.BOX || '').split(',').filter(x => x && x !== 'x3')) await tap(`[data-box="${x}"]`); await shot('setup'); await tap('[data-go]'); await p.waitForTimeout(250); await shot('keep'); }
   let base = null, order = null, view = null, stuck = 0, last = '', done = false;
   while (Date.now() - t0 < LIMIT) {
     const st = await p.evaluate(() => {
@@ -39,6 +39,8 @@ const LIMIT = +(process.env.LIMIT || 95) * 1000, bad = {}, note = (k, m) => { (b
       if (UI.gsDie != null) return S(`#line ${J({ t: 'die', i: UI.gsDie, f: m.f || 'grub' })}`, 'either');
       if (m.t === 'act') { const r = ACTS.indexOf(m.a); return x && x.k === 'row' && x.h === r ? S('#line [data-a="go"]', 'row' + r) : S(`#mat .mhd[data-h="${r}"]`, 'idle'); }
       if (m.t === 'play' && m.over != null) { const id = G.pl[UI.view].hand[m.i]; if (!x || x.id !== id) return S(`#hand .bird[data-id="${id}"]`, 'idle'); if (x.h !== m.h || x.over !== m.over) return S(`#mat .pc[data-h="${m.h}"][data-c="${m.over}"]`, 'card'); return S('#line [data-a="go"]', 'cardover'); }
+      if (m.t === 'spare') return S('#line ' + J(m), 'spare');
+      if (m.t === 'mark') { const w = document.querySelector('#mapbig').hidden ? '#goals' : '#mapbig'; return S(m.i < 0 ? (w === '#goals' ? '#line ' : '#mapbig ') + J(m) : `${w} .ms[data-i="${m.i}"]`, 'mark'); }
       if (m.t === 'x') { const q = G.q.d.opts[m.n], n = 'x-' + (G.q.d.id || 'x') + '-' + (q.no ? 'no' : Object.keys(q).join(''));
         if (q.d != null) return S(`#fdr .die[data-p="${[0, 1, 2, 3, 4].find(i => UI.dice[i] && dieAt(i) === q.d)}"]`, n);
         if (q.h != null && q.c != null) return S(`#mat .pc[data-h="${q.h}"][data-c="${q.c}"]`, n); if (q.id && q.y != null) return S(`#shop .bird[data-i="${q.y}"]`, n); if (q.i != null) return S(`#hand .bird[data-id="${q.id}"]`, n);
