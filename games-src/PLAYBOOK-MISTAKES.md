@@ -29,6 +29,8 @@ Why the same mistakes return:
 Rules
 1.1 The same complaint twice: stop patching, redesign that part, delete the old layer.
 1.2 Only the owner closes an owner complaint. Until he says yes, the status is "please retest".
+1.2b Before giving a game a worker: is it on the shelf, and is it not a twin of another one? (22 Dec: two workers and two reviews went into
+    deep-signal, a twin of lantern-dive that is not even on the shelf.)
 1.3 A new rule replaces an old one in this file. No new rule files, no new CHECK files that only say PASS.
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
@@ -93,6 +95,10 @@ Hide the text: it must still look like people at a table.
     follow each other inside that move, then it rests until I tap ANYWHERE (small "Tap to go on" at the table edge, not a pop-up).
     A rival turn needs at most 2 taps; longer turns end with a one-line summary. After 3 rounds offer once: "Let the rival play on by itself?"
     Menu > Speed holds the choice. One "Skip to my turn".
+    A stop must earn itself: never for housekeeping (refilling, shuffling), never a "Continue" among MY action buttons (owner, 22 Dec, on
+    Onyx Atelier: "what is the point of continue button?"). ON TRIAL in onyx-atelier: no stop at all. Each rival move plays by itself,
+    rests at least 1.5 s, and everything he changed stays ringed with one summary line until I make my move; a small "Show again" replays
+    it; tapping hurries it. Meadowfold keeps its Continue: he likes how it plays. Others wait for his verdict on Onyx.
 4.6 The camera holds still during a turn. It moves only to show something off screen, once, and stays there until I tap.
 4.6b The page and the board keep their size during a turn. Size may change only with a new screen that my own tap opened. Check:
     `node scripts/zoom-stable.js http://localhost:8780 <slug>` (22 Dec: 9 of 28 games rescaled by themselves on the laptop).
@@ -179,7 +185,7 @@ played to the end. Bold = 7 or more in every row, waiting for the owner's retest
 | vinegrave | 6 | 7 | 6 | 6 | 6 | 5 |
 | final-approach | 7 | 7 | 8 | 6 | 8 | 6 |
 | lantern-dive | 5 | 6 | 5 | 6 | 6 | 6 |
-| deep-signal | 5 | 6 | 7 | 7 | 4 | 5 |
+| deep-signal (PARKED: same game as lantern-dive) | 5 | 6 | 7 | 7 | 4 | 5 |
 
 Faults that repeat across the suite:
 - The lesson card covers or squeezes the board, often at the moment of success (2.5).

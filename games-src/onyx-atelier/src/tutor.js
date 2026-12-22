@@ -64,7 +64,7 @@ var OTUT = (function () {
   var LESSONS = [
     { key: 'map', no: 1, m: ['First full counter wins the game', '20 points · 10 crowns · 10 one colour'], title: 'Your goal and your screen', say: X.win, why: 'Gems buy jewels; jewels bring points and crowns. That is the whole game.', map: true,
       checks: ['Look over the labelled screen', 'Tap a label to learn that part'], next: 'Start' },
-    { key: 'take', no: 2, m: ['Tap 3 gems in a line, then Take', 'Gems are your money for jewels'], title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
+    { key: 'take', no: 2, m: ['Tap 3 gems in a line, then Take', 'They pay for the Ruby Ring, ringed blue'], title: 'Your first turn: take gems', say: X.take, why: 'Gems are the money you pay for jewels with. ' + X.limit, cells: [0, 1, 2],
       checks: ['Tap 3 touching gems in a line', 'Tap Take'], on: function (m) { return m.t === 'take'; } },
     { key: 'buy', no: 3, m: ['Tap the ringed jewel', 'Jewels score and make buys cheaper'], title: 'Read a jewel, then buy it', say: 'A jewel shows its cost at the bottom, its colour and points at the top, and any crowns or power.', why: X.buy,
       card: TARGET, checks: ['Tap the ringed jewel to see it up close', 'Check what you pay', 'Tap Buy'],
@@ -120,7 +120,7 @@ var OTUT = (function () {
   function suggest() {
     var s = STEPS[step], g = U.G, q = g.pend;
     if (!s || g.over || g.turn !== 0 || U.busy) return null;
-    if (s.key === 'map' && phone()) return '#me .race';
+    if (s.key === 'map') return '#me .race';
     if (s.practice) return hintSel(hint());
     if (q && q.h === 'tok') return '#board .cell.glow';
     if (q && q.h === 'royal') return '.patc';
@@ -168,7 +168,7 @@ var OTUT = (function () {
   }
   function drag(handle, w) {
     var sx, sy, ox, oy, on = false;
-    handle.addEventListener('pointerdown', function (e) { if (e.target.closest('button') || document.documentElement.classList.contains('tutcol')) return; on = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; try { handle.setPointerCapture(e.pointerId); } catch (x) {} });
+    handle.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; on = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; try { handle.setPointerCapture(e.pointerId); } catch (x) {} });
     handle.addEventListener('pointermove', function (e) { if (!on) return; pos = { left: clampX(ox + e.clientX - sx, w.offsetWidth), top: clampY(oy + e.clientY - sy, w.offsetHeight) }; w.style.left = pos.left + 'px'; w.style.top = pos.top + 'px'; });
     handle.addEventListener('pointerup', function () { on = false; });
   }
@@ -189,27 +189,14 @@ var OTUT = (function () {
     xs.forEach(function (x) { ys.forEach(function (y) { var b = { left: x, top: y, right: x + bw, bottom: y + bh }; var sc = score(b) + Math.abs(y - (H - bh) / 2) * 0.01 + (near ? Math.hypot(x + bw / 2 - near.x, y + bh / 2 - near.y) * 0.05 : 0); if (!best || sc < best.sc) best = { sc: sc, b: b }; }); });
     w.style.left = Math.round(best.b.left) + 'px'; w.style.top = Math.round(best.b.top) + 'px'; return best.sc;
   }
-  // PC: while the guide is open the game reflows into the width left of a reserved guide column (html.tutcol), and the card sits in it level with its target
-  function colOn(set) {
-    var on = !!U.tut && !mini && innerWidth >= 1000 && innerHeight >= 560, h = document.documentElement;
-    if (set && h.classList.contains('tutcol') !== on) { h.classList.toggle('tutcol', on); UI.layout(); }
-    return on;
-  }
-  function phone() { return innerWidth < 1000 && innerHeight > innerWidth; }
-  // portrait phone: the lesson text is the top bar's status line; #lsnbtn is its one button
-  function phoneBar(ph) {
+  // the lesson text is the top bar's status line; #lsnbtn is its one button
+  function phoneBar() {
     var s = STEPS[step], b = $('#lsnbtn');
     UI.status();
     b.textContent = s && s.practice ? 'End' : (s && s.next) || 'Skip';
-    b.hidden = !(ph && U.G.turn === 0 && !U.busy);
-    document.documentElement.classList.toggle('lsn-bar', ph);
+    b.hidden = !(U.G.turn === 0 && !U.busy);
+    document.documentElement.classList.add('lsn-bar');
   }
-  function colPlace(w, sel) {
-    var cw = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tutw')) || 400), bh = w.offsetHeight, t = sel && R(sel), H = innerHeight;
-    var y = t ? (t.top + t.bottom) / 2 - bh / 2 : 60; y = Math.max(8, Math.min(H - bh - 8, y));
-    w.style.left = (innerWidth - cw + 8) + 'px'; w.style.top = Math.round(y) + 'px'; return 0;
-  }
-  function onCells(w) { var wr = R(w); return !!wr && [].some.call(document.querySelectorAll('#board .cell'), function (c) { var r = R(c); if (!r) return false; var x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2; return x > wr.left && x < wr.right && y > wr.top && y < wr.bottom; }); }
   function paintRing(sel) {
     var r = $('#coach .tring'), t = sel && R(sel);
     if (!t) { r.style.display = 'none'; return null; }
@@ -248,44 +235,18 @@ var OTUT = (function () {
     if (!U.tut) return;
     var c = root(), s = STEPS[step], w = c.querySelector('.twin'), chip = c.querySelector('.tchip'); if (!s) return;
     tickFromState();
-    var ph = phone(), gs = s.m[0], gb = s.m[1];
+    var gs = s.m[0], gb = s.m[1];
     if (s.key === 'fav' && s.ticks[0]) gs = 'Now take gems or buy';
     if (s.key === 'win') gb = 'Points ' + E.points(U.G.pl[0]) + '/20 · Crowns ' + E.crowns(U.G.pl[0]) + '/10';
     if (s.practice) { var hm = !U.G.over && hint(); gs = U.G.over ? (U.G.over.winner === 0 ? 'You won!' : 'Your rival won') : { take: 'Take the ringed gems', buy: 'Buy the ringed jewel', reserve: 'Gold first, then the ringed jewel', refill: 'Tap Refill' }[hm && hm.t] || 'Tap the ringed piece'; gb = U.G.over ? 'Tap End' : 'Practice: any move is fine'; }   // phone: the ring shows where, the bar says what
-    U.guide = ph ? { say: gs, sub: gb } : null;
-    phoneBar(ph);
-    c.querySelector('.tno').textContent = 'Lesson ' + (step + 1) + ' of ' + STEPS.length;
-    c.querySelector('.ttl').textContent = s.title;
-    var say = typeof s.say === 'function' ? s.say() : s.say;
-    if (T.mapOn && mapPick !== null) say = MAP[mapPick].name + ': ' + MAP[mapPick].say;
-    c.querySelector('.tsay').textContent = say;
-    c.querySelector('.twhy').textContent = T.mapOn && mapPick !== null ? '' : 'Why: ' + s.why;
-    var ul = c.querySelector('.tchk'), lis = s.checks.map(function (t, i) { return '<li' + (s.ticks[i] ? ' class="ok"' : '') + '>' + t + '</li>'; }).join('');
-    if (ul.innerHTML !== lis) ul.innerHTML = lis;
-    var nb = c.querySelector('[data-tnext]'); nb.textContent = s.next || 'Skip this step';
-    chip.textContent = 'Guide ' + (step + 1) + '/' + STEPS.length;
-    var ov = $('.modal') || $('#sheet');
-    w.style.display = mini || ph ? 'none' : ''; chip.style.display = mini && !ph ? '' : 'none'; colOn(true);
-    w.classList.toggle('tmapstep', !!T.mapOn); w.classList.toggle('tpick', mapPick !== null);
+    U.guide = { say: gs, sub: gb };
+    phoneBar();
+    w.style.display = 'none'; chip.style.display = 'none';
     ringSel = suggest();
     if (ringSel && !R(ringSel) && /\.card/.test(ringSel) && R('#dock [data-w="mkt"]')) ringSel = '#dock [data-w="mkt"]';   // phone: the jewel sits in the closed Market window
-    if (ov) { var tg = ringSel && $(ringSel); if (!(tg && ov.contains(tg))) ringSel = null; }
-    var ring = paintRing(ringSel), avoid = [], soft = [];
-    if (ov) { w.style.display = 'none'; chip.style.display = 'none'; if (!ph) layoutMap(); return; }
-    if (ph) { w.style.display = 'none'; chip.style.display = 'none'; return; }
-    if (ringSel) document.querySelectorAll(ringSel).forEach(function (e) { var r = R(e); if (r) avoid.push(r); });   // every ringed cell, not only the first
-    var ex = s.at && R(s.at); if (ex) avoid.push(ex);
-    var sh = R('#sheet') || R('.modal'); if (sh) avoid.push(sh);
-    if (s.cells) s.cells.forEach(function (k) { var r = R('.cell[data-cell="' + k + '"]'); if (r) avoid.push(r); });
-    var tb = R('#takebtn'); if (tb) avoid.push(tb);
-    if (innerWidth < 600) ['#refillbtn', '#dock', '#sact', '#whead', '.resbtn'].forEach(function (q) { document.querySelectorAll(q).forEach(function (e) { var r = e.offsetParent && !e.closest('#rival') && R(e); if (r) avoid.push(r); }); });   // phone: never over Take/Refill or the dock (the Favour button is kept clear when a lesson rings it)
-    if (innerWidth >= 1000) { var bd = R('#board'); if (bd && !T.mapOn) avoid.push(bd); ['#rival', '#pyr'].forEach(function (q) { var rv = R(q); if (rv && T.mapOn) avoid.push(rv); }); }   // PC: the guide never sits on the gem board
-    if (T.mapOn) { if (mapPick !== null) { var pr = R(MAP[mapPick].sel); if (pr) avoid.push(pr); } ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); }); }
-    else ['#board', '#pyr', '#me', '#side'].forEach(function (q) { var r = R(q); if (r) soft.push(r); });
-    w.classList.remove('tslim');
-    var col = colOn(), sc = mini ? 0 : col ? colPlace(w, ringSel) : placeWin(w, avoid, soft);   // PC: the guide lives in its own column beside the board, so it covers nothing
-    if (!mini && innerWidth < 600 && (!s.next || s.practice) && onCells(w)) { w.classList.add('tslim'); sc = placeWin(w, avoid, soft); if (onCells(w)) sc = 1e6; }   // phone, a lesson you act in: never on the gems (UI-BAR 10): drop the sentence, else fold to the chip
-    if (sc >= 1e6) { w.style.display = 'none'; chip.style.display = ''; }   // no clear spot: shrink to the chip rather than cover the target
+    var ov = $('.modal') || $('#sheet'); if (ov) { var tg = ringSel && $(ringSel); if (!(tg && ov.contains(tg))) ringSel = null; }
+    paintRing(ringSel);
+    var want = s.key === 'take' && !ov && $(cardSel(TARGET)); if (want) want.classList.add('want');   // the jewel these gems pay for
     layoutMap();
   }
 
@@ -305,7 +266,7 @@ var OTUT = (function () {
     go(step + 1);
   }
   function end() {
-    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; U.guide = null; document.documentElement.classList.remove('tutcol', 'tutband', 'lsn-bar'); $('#lsnbtn').hidden = true; UI.LS('oa_seen', '1'); UI.render();
+    var c = $('#coach'); if (c) c.remove(); clearInterval(T && T.timer); U.tut = null; U.guide = null; document.documentElement.classList.remove('lsn-bar'); $('#lsnbtn').hidden = true; UI.LS('oa_seen', '1'); UI.render();
     if (U.G && U.G.turn === 1 && !U.G.over) UI.aiTurn();
   }
   function start() {
