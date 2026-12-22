@@ -87,9 +87,10 @@ function render() {
     pz.appendChild(w); }
   // ---- the titled group cards behind the controls (r.g* from layout.js); the Pixi panel paints their ground (pxCards)
   { const done = ['ax0', 'ax1', 'en0', 'en1'].filter(k => G.keys.includes(k) && G.slots[k]).length, P = LY.mode === 'P', tl = n => Math.round(Math.max(14, Math.min(26, 17 * LY.k * (P ? 1.7 : 1.05)))) + 'px';
-    for (const [g, t, c, k] of GROUPS) { const q = r[g]; if (!q) continue; const lock = ffLock(k), n = h('div.grp.' + c + (lock ? '.shut' : '') + (g === 'gMain' && done === 4 ? '.full' : ''), { 'data-g': g, style: 'font-size:' + tl() }); if (g === 'gBrakes') pz.style.setProperty('--gt', tl());
+    for (const [g, t, c, k] of GROUPS) { const q = r[g]; if (!q) continue; const lock = ffLock(k), later = G.lad && k && !G.keys.includes(k) ? { lg0: 4, fl0: 4, br0: 5, ra0: 3, co0: 6 }[k] || 0 : 0, n = h('div.grp.' + c + (lock || later ? '.shut' : '') + (g === 'gMain' && done === 4 ? '.full' : ''), { 'data-g': g, style: 'font-size:' + tl() }); if (g === 'gBrakes') pz.style.setProperty('--gt', tl());
       if (g === 'gMain' && P) { for (const [w, d] of [['Axis', r.dial], ['Engines', r.gauge]]) n.appendChild(h('b.gh2', { style: 'left:' + (d.x + d.w / 2 - q.x) + 'px' }, w)); n.appendChild(h('span.gt.mid', 'Every round')); }
-      else n.appendChild(h('span.gt', t));
+      else n.appendChild(h('span.gt', g === 'gMain' && !G.keys.includes('en0') ? 'Fill it every round' : t));
+      if (later) n.appendChild(h('span.gshut', 'Opens at stop ' + later));
       if (lock) { n.setAttribute('role', 'button'); n.dataset.a = 'shut'; n.dataset.n = t; n.dataset.r = lock; n.appendChild(h('span.gshut', 'Opens in round ' + lock)); }
       pz.appendChild(css(n, q)); } }
   // ---- slots
@@ -225,7 +226,8 @@ function renderDock() {
     }
   }
   // actions
-  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v));
+  const ac = $('#acts'); if (ac) { ac.innerHTML = ''; ac.appendChild(actions(v)); const cof = isPh() && si && si.querySelector('.cof'); if (cof) ac.insertBefore(cof, ac.firstChild);   // phone: the coffee stepper sits in the button row, also when only the dock is drawn again
+   
   }
   renderCheat(); fitDock();
 }

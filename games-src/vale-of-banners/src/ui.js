@@ -199,7 +199,7 @@ function animMs(x) { if (UI.fast) return 0; var k = rivalNow() && UI.quick ? 0.1
 function save() { try { if (UI.first) return FG.save(); if (G && !G.over && !UI.replay && UI.mode === 'quick') localStorage.setItem('vob_save', JSON.stringify(G)); } catch (e) { } }
 function hasSave() { try { return /"v":2/.test((localStorage.getItem('vob_save') || '').slice(0, 20)); } catch (e) { return false; } }
 function pend() { return G.pend[G.pend.length - 1] || null; }
-function legalNow() { return UI.first ? VB.FIRST.moves(G, UI.first.stage) : VB.validMoves(G); }
+function legalNow() { return VB.validMoves(G); }
 function ofDie(m, i) {   /* can this die do it as it lies (worker steps on it included)? Two equal dice are listed once by the engine */
   var p = G.P[VB.actor(G)]; if (typeof m.die !== 'number' || p.used[i]) return false;
   if (m.die !== i && !(p.dice[0] === p.dice[1] && !p.used[m.die])) return false;
@@ -250,10 +250,10 @@ function render() {
   if (!G) return;
   var a = VB.actor(G); if (!G.over && isHuman(a)) UI.view = a;
   UI.litNow = lit(); var mt = myTurn(), hand = mt && (UI.die != null || UI.sel != null || !!pend());
-  UI.wish = mt && !lesson() && !(UI.first && UI.first.stage < 2) ? wishes() : {};
+  UI.wish = mt && !lesson() ? wishes() : {};
   var c = document.body.classList; c.toggle('gx-myturn', !!mt); c.toggle('inhand', !!hand); c.toggle('sideon', sideOn());
   renderDock(); layout(); renderBar(); renderStrip(); renderMarket(); renderEstate(); renderSide(); renderPlanWindow();
-  markLast(); if (UI.first) FG.point(); if (window.VBPOINT) VBPOINT();
+  markLast(); if (UI.first) FG.point(); document.body.setAttribute('data-first', FG.explains() ? UI.first.stage : 0); if (window.VBPOINT) VBPOINT();
   if (UI.ring) ring(UI.ring);
   UI.litNow = null;
   try { artApply(); } catch (e) { }
@@ -276,14 +276,14 @@ function renderStrip() {   /* whose turn, and the seasons as a road: each season
   var o = $('#opp'); o.innerHTML = ''; var a = VB.actor(G), mine = !G.over && isHuman(a), nm = G.over ? 'Game over' : mine ? (G.seats.filter(function (x) { return x.human; }).length > 1 ? G.seats[a].name : 'Your turn') : G.seats[a].name + (innerWidth <= 640 ? '' : '\'s turn');
   var tt = h('div', { id: 'tt', class: mine ? 'mine' : '', style: '--sc:' + VB.SEATCOL[G.over ? 0 : a] }, [h('b', { text: nm })]), road = h('div.road', { 'aria-label': VB.PHASES[Math.min(G.phase, 4)] + ', round ' + (G.round + 1) + ' of ' + nRounds() });
   for (var i = 0; i < G.nPhases; i++) {
-    if (innerWidth < 1000 && !(innerWidth > 640 && L.row) && i !== G.phase && (i !== G.phase + 1 || innerWidth < 390 || UI.first && innerWidth < 420)) continue;   /* a phone shows this season, and the next where it fits */
+    if (innerWidth < 1000 && !(innerWidth > 640 && L.row) && i !== G.phase && (i !== G.phase + 1 || innerWidth < 390 || FG.explains() && innerWidth < 420)) continue;   /* a phone shows this season, and the next where it fits */
     var now = i === G.phase && !G.over, seg = h('span.seas' + (now ? '.now' : i < G.phase || G.over ? '.past' : ''), { title: VB.PHASES[i] + ': closing a field pays ' + VB.PHASE_BONUS[i] + ' extra' }, [h('b', { text: now || innerWidth > 640 ? VB.PHASES[i] : 'then' })]);
     if (now) { var r = h('i.rds'); for (var k = 0; k < nRounds(); k++) r.appendChild(h('u' + (k < G.round ? '.p' : k === G.round ? '.n' : ''))); seg.appendChild(r); }
     seg.appendChild(h('em', { text: '+' + VB.PHASE_BONUS[i] })); road.appendChild(seg);
   }
   tt.appendChild(road);
-  if (UI.first && !G.over && mine) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'Skip part', 'aria-label': 'I know this: skip this part', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
-  else if (!UI.first && !sideOn() && !lesson()) tt.appendChild(h('button.stripb', { type: 'button', id: 'planB', text: 'Plan', onclick: function () { GX.show('scored'); } }));
+  if (FG.explains() && !G.over && mine) tt.appendChild(h('button.stripb', { type: 'button', id: 'knowB', text: 'I know this', 'aria-label': 'I know this: stop explaining', onclick: function () { if (!tvOpen() && !UI.busy) FG.know(); } }));
+  else if (!FG.explains() && !sideOn() && !lesson()) tt.appendChild(h('button.stripb', { type: 'button', id: 'planB', text: 'Plan', onclick: function () { GX.show('scored'); } }));
   o.appendChild(tt);
 }
 function tileBtn(id, t, o) {   /* a tile that can be touched: picture, name, on the laptop also what it gives */
@@ -298,7 +298,7 @@ function renderMarket() {
   for (var d = 1; d <= 6; d++) (function (d) {
     var any = litBy('take', function (m) { return m.v === d; }).length + litBy('ship', function (m) { return m.v === d; }).length, mineHere = mt && !top && [0, 1].some(function (i) { return !G.P[a].used[i] && effDie(i) === d; });
     var st = h('div.stall' + (row && open === d ? '.open' : '') + (any ? '.on' : ''), { 'data-stall': d });
-    var hd = h('div.sth', {}, [h('span.pip' + (mineHere ? '.my' : ''), { text: d, 'aria-label': 'Stall ' + d }), d === G.white && !(UI.first && UI.first.stage < 3) ? h('span.wdie', { id: 'wdie', text: d, title: 'The white die: new goods came here this round', 'aria-label': 'White die' }) : null]);
+    var hd = h('div.sth', {}, [h('span.pip' + (mineHere ? '.my' : ''), { text: d, 'aria-label': 'Stall ' + d }), d === G.white ? h('span.wdie', { id: 'wdie', text: d, title: 'The white die: new goods came here this round', 'aria-label': 'White die' }) : null]);
     for (var k = G.ti + (mt ? 1 : 0); k < G.n && !G.over; k++) if (G.order[k] !== UI.view) [0, 1].forEach(function (i) { var q = G.P[G.order[k]]; if (!q.used[i] && q.dice[i] === d && !(row && i && !q.used[0] && q.dice[0] === d)) { var e = miniDie(d, G.order[k]); e.title = G.seats[G.order[k]].name + ' rolled a ' + d; hd.appendChild(e); } });
     var gd = h('div.stgoods' + (litBy('ship', function (m) { return m.v === d; }).length ? '.glow' : ''), { id: 'gs-' + d }); G.goodsAt[d].forEach(function (g) { gd.appendChild(crateEl(g)); });
     if (gd.classList.contains('glow')) { gd.setAttribute('role', 'button'); gd.setAttribute('tabindex', '0'); gd.setAttribute('aria-label', 'Load goods from stall ' + d); }
@@ -306,7 +306,7 @@ function renderMarket() {
     hd.appendChild(gd); st.appendChild(hd);
     var tl = h('div.sttiles');
     G.depots[d].forEach(function (t, k) {
-      if (!t) { var sc = VB.stallCol(G, d, k), eh = h('div.hx.empty', { 'data-m': 'mt-' + d + '-' + k, style: UI.first ? null : '--slot:' + VB.COLHEX[sc], 'aria-hidden': 'true' }); if (UI.first) { tl.appendChild(eh); return; }   /* the printed colour shows what comes here every season */
+      if (!t) { var sc = VB.stallCol(G, d, k), eh = h('div.hx.empty', { 'data-m': 'mt-' + d + '-' + k, style: '--slot:' + VB.COLHEX[sc], 'aria-hidden': 'true' });   /* the printed colour shows what comes here every season */
         tl.appendChild(h('button.tilebtn.lab.gone', { type: 'button', 'aria-label': 'Stall ' + d + ': empty, next season ' + VB.colWord(sc), onclick: function (e) { if (row) return; e.stopPropagation(); if (myTurn()) lineSay('Taken. A new ' + VB.colWord(sc) + ' tile comes here next season.'); } }, [eh, h('span.tlab', { text: VB.COLNAME[sc], 'aria-hidden': 'true' }), give ? h('span.tgiv', { text: 'next season' }) : null])); return; }
       var lg = litBy('take', function (m) { return m.v === d && m.slot === k; });
       tl.appendChild(tileBtn('mt-' + d + '-' + k, t, { glow: lg.length, give: give, idx: d * 10 + k, drag: mt && !top ? 'mtile' : null, aria: 'Stall ' + d + ', ' + VB.tileName(t), tap: function (e) { e.stopPropagation(); tapMarket(d, k); } }));
@@ -328,18 +328,18 @@ function renderEstate(box, seat, s) {
   var es = box || $('#es'), who = seat == null ? shownSeat() : seat, p = G.P[who], S = s || L.s, W = box ? S * 7 * 1.732 + 4 : L.ew, HH = box ? S * 11 + 4 : L.eh, mine = !box && who === UI.view;
   es.innerHTML = ''; if (box) { es.style.width = W + 'px'; es.style.height = HH + 'px'; es.style.setProperty('--hex', Math.floor(S * 1.732 + 1) + 'px'); es.style.setProperty('--sc', VB.SEATCOL[who]); }
   var host = es; if (!box) { host = h('div', { id: 'esin', style: 'width:' + W + 'px;height:' + HH + 'px' }); es.appendChild(host); camClamp(); camApply(host); }
-  var his = box && UI.last && UI.last.cells[seat] || [], glow = {}, later = UI.first ? VB.FIRST.kinds(UI.first.stage).t : null, xid = box && box.getAttribute('data-x');
+  var his = box && UI.last && UI.last.cells[seat] || [], glow = {}, xid = box && box.getAttribute('data-x');
   if (mine) litBy('place').forEach(function (m) { glow[m.cell] = 1; });
   VB.mapOf(p).CELLS.forEach(function (c) {
-    var xy = cellXY(c, S, W, HH), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; }), hide = later && !t && later.indexOf(c.col) < 0;
-    var b = h((box ? 'div.cell' : 'button.cell') + '.c-' + c.col + (t ? '.built' : near ? '.near' : '.afar') + (hide ? '.later' : '') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': 'Space ' + (c.i + 1) + ': ' + (t ? VB.tileName(t) : 'empty ' + VB.colWord(c.col) + ', number ' + c.num) + (glow[c.i] ? ', build here' : '') });
-    b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); if (!hide) b.appendChild(h('span.num', { text: c.num }));
+    var xy = cellXY(c, S, W, HH), t = p.estate[c.i], near = c.nb.some(function (n) { return p.estate[n]; });
+    var b = h((box ? 'div.cell' : 'button.cell') + '.c-' + c.col + (t ? '.built' : near ? '.near' : '.afar') + (his.indexOf(c.i) >= 0 ? '.rvm' : '') + (glow[c.i] ? '.glow' : ''), { type: box ? null : 'button', id: box ? (xid ? 'xec-' + c.i : null) : 'ec-' + c.i, 'data-ci': c.i, style: 'left:' + xy.x + 'px;top:' + xy.y + 'px', 'aria-label': 'Space ' + (c.i + 1) + ': ' + (t ? VB.tileName(t) : 'empty ' + VB.colWord(c.col) + ', number ' + c.num) + (glow[c.i] ? ', build here' : '') });
+    b.appendChild(t ? hexEl(t) : hexEl(null, { col: c.col })); b.appendChild(h('span.num', { text: c.num }));
     if (!box) b.addEventListener('click', function () { tapCell(c.i); });
     host.appendChild(b);
   });
   host.insertAdjacentHTML('beforeend', regionSvg(S, W, HH, p));
   if (mine) VB.fields(G, who).forEach(function (f) {   /* a tag on every field I can build in: how far it is and what closing it brings now */
-    if (!f.reach || later && later.indexOf(f.col) < 0) return;
+    if (!f.reach) return;
     var at = f.left.map(function (c) { return cellXY(VB.CELLS[c], S, W, HH); }).sort(function (a, b) { return b.y - a.y || a.x - b.x; })[0];
     host.appendChild(h('span.ftag' + (f.left.length === 1 ? '.one' : ''), { style: 'left:' + at.x + 'px;top:' + (at.y + S * .66) + 'px', title: f.left.length + ' missing. Closed now: ' + f.now + ' points' + (f.next ? ', next season ' + f.next : '') }, [f.size > 1 ? h('i', { text: f.have + '/' + f.size }) : null, h('b', { text: '+' + f.now })]));
   });
@@ -350,12 +350,12 @@ function dieEl(p, i, seat, mine) {
   var d = h('button.die' + (used ? '.used' : '') + (inh ? '.sel' : '') + (bk ? '.bumped' : '') + (mt && !used && UI.die == null && UI.sel == null ? '.call' : ''), { type: 'button', id: pid(seat, 'die-' + i), 'data-drag': used || !mt ? null : 'die', 'data-idx': i,
     'aria-label': (mine ? 'Your die ' : G.seats[seat].name + '\'s die ') + v + (bk ? ' (rolled ' + p.dice[i] + ', moved by a worker)' : '') + (used ? ', used' : inh ? ', in your hand' : ''), 'aria-pressed': inh ? 'true' : 'false', onclick: mine ? function () { tapDie(i); } : null }, [h('span.dv', { text: used ? '' : v }), bk ? h('span.bk', { text: 'was ' + p.dice[i] }) : null]);
   if (!mine) return d;
-  var w = h('div.dw' + (inh ? '.in' : ''), {}, [d]), can = mt && !used && !(UI.first && UI.first.stage < 2) && (inh || sideOn()) && (workersLeft() > 0 || bk);
+  var w = h('div.dw' + (inh ? '.in' : ''), {}, [d]), can = mt && !used && (inh || sideOn()) && (workersLeft() > 0 || bk);
   if (can) { w.insertBefore(h('button.step', { type: 'button', id: 'dn-' + i, text: '\u2212', 'aria-label': 'One worker: turn your ' + v + ' into a ' + wrap6(v - 1), onclick: function () { bump(i, -1); } }), d); w.appendChild(h('button.step', { type: 'button', id: 'up-' + i, text: '+', 'aria-label': 'One worker: turn your ' + v + ' into a ' + wrap6(v + 1), onclick: function () { bump(i, 1); } })); }
   return w;
 }
 function renderDock() {
-  var s = shownSeat(), p = G.P[s], a = VB.actor(G), top = pend(), mt = myTurn(), theirs = s !== UI.view, dk = $('#dock'), stage = UI.first ? UI.first.stage : 9;
+  var s = shownSeat(), p = G.P[s], a = VB.actor(G), top = pend(), mt = myTurn(), theirs = s !== UI.view, dk = $('#dock');
   dk.classList.toggle('theirs', theirs); dk.style.setProperty('--sc', VB.SEATCOL[s]); goalChips();
   var pr = $('#prompt'); pr.innerHTML = ''; pr.appendChild(h('span', { id: 'say', text: UI.note || promptText() }));
   if (UI.last && mt && !UI.replay && !UI.undo.length && UI.die == null) pr.appendChild(h('button', { type: 'button', id: 'againB', text: 'Show again', onclick: replay }));
@@ -372,14 +372,14 @@ function renderDock() {
     slot.appendChild(tileBtn('st-' + i, t, { glow: on, idx: i, drag: !theirs && mt && !(top && top.t === 'discard') && canStore(i) ? 'store' : null, aria: 'Storage ' + (i + 1) + ': ' + VB.tileName(t), tap: function () { tapStore(i); } }));
   })(i);
   /* crates */
-  var gd = $('#goods'), gt = VB.goodsTypes(p); gd.innerHTML = ''; gd.hidden = stage < 3; if (!gt.length) gd.appendChild(h('span.tip', { text: 'No crates' }));
+  var gd = $('#goods'), gt = VB.goodsTypes(p); gd.innerHTML = ''; if (!gt.length) gd.appendChild(h('span.tip', { text: 'No crates' }));
   gt.forEach(function (g) {
     gd.appendChild(h('button.gbtn' + (!theirs && litBy('sell', function (m) { return m.v === g; }).length ? '.glow' : ''), { type: 'button', id: 'gd-' + g, 'aria-label': p.goods[g] + ' ' + VB.GOODS[g] + ', sold by a ' + g, onclick: function () { tapGoods(g); } }, [crateEl(g), h('span.gw', { text: p.goods[g] + ' ' + VB.GOODS[g] })]));
   });
   /* silver, workers */
   var rr = $('#resrow'), wl = p.workers - (theirs || !mt ? 0 : stepsPaid()); rr.innerHTML = '';
   var sb = canBuy() && !theirs; rr.appendChild(h('button.res' + (UI.die === 's' ? '.sel' : '') + (sb && UI.die == null && UI.sel == null ? '.call' : ''), { type: 'button', id: 'r-silver', 'aria-label': p.silver + ' silver' + (sb ? ', take it in your hand to buy' : ''), 'aria-pressed': UI.die === 's' ? 'true' : 'false', onclick: tapSilver }, [coin(), h('span.rw', {}, [h('b', { text: p.silver }), document.createTextNode(' silver')])]));
-  if (stage > 1 || litBy('workers').length) rr.appendChild(h('button.res.meep' + (!theirs && litBy('workers').length ? '.glow' : ''), { type: 'button', id: 'r-workers', 'data-drag': !theirs && mt && !top && wl > 0 ? 'meeple' : null, 'data-idx': 0, 'aria-label': wl + ' workers' + (litBy('workers').length ? ', trade the die for ' + VB.hire(p) + ' more' : ''), onclick: tapWorkers }, [h('i', { html: MEEPLE }), h('span.rw', {}, [h('b', { text: wl }), document.createTextNode(wl === 1 ? ' worker' : ' workers')]), !theirs && litBy('workers').length ? h('span.plus', { text: '+' + VB.hire(p) }) : null]));
+  rr.appendChild(h('button.res.meep' + (!theirs && litBy('workers').length ? '.glow' : ''), { type: 'button', id: 'r-workers', 'data-drag': !theirs && mt && !top && wl > 0 ? 'meeple' : null, 'data-idx': 0, 'aria-label': wl + ' workers' + (litBy('workers').length ? ', trade the die for ' + VB.hire(p) + ' more' : ''), onclick: tapWorkers }, [h('i', { html: MEEPLE }), h('span.rw', {}, [h('b', { text: wl }), document.createTextNode(wl === 1 ? ' worker' : ' workers')]), !theirs && litBy('workers').length ? h('span.plus', { text: '+' + VB.hire(p) }) : null]));
   /* buttons */
   var ac = $('#acts'); ac.innerHTML = ''; function add(id, cls, text, f, lab) { ac.appendChild(h('button.btn' + cls, { type: 'button', id: id, text: text, 'aria-label': lab || null, onclick: f })); }
   if (G.over && !UI.busy) { add('resB', '', 'See the result', showResult); return; }
@@ -423,25 +423,23 @@ function stakeLine() {   /* one true sentence, kept while I think, another kind 
 function row2(cls, kids) { return h('div.pr' + cls, {}, kids); }
 function swatch(col) { return h('i.sw', { style: 'background:' + VB.COLHEX[col] }); }
 function planEl(s) {
-  var w = h('div.plan'), stage = UI.first ? VB.FIRST.kinds(UI.first.stage).t : null, F = VB.openFields(G, s).filter(function (f) { return !stage || stage.indexOf(f.col) >= 0; }), rs = G.n > 1 ? rivalSeat() : null;
+  var w = h('div.plan'), F = VB.openFields(G, s), rs = G.n > 1 ? rivalSeat() : null;
   if (rs === s) rs = null;
   w.appendChild(h('h3', {}, [document.createTextNode('Fields I can close'), h('em', { text: G.phase + 1 < G.nPhases ? 'now / next season' : 'now' })]));
-  var K = stage ? [] : VB.goals(G, s);
+  var K = VB.goals(G, s);
   F.slice(0, K.length ? 3 : 5).forEach(function (f) {
     var pips = h('span.pips'); for (var k = 0; k < f.size; k++) pips.appendChild(h('u' + (k < f.have ? '.f' : '')));
     w.appendChild(h('button.pr.fld', { type: 'button', 'aria-label': VB.COLNAME[f.col] + ' field: ' + f.left.length + ' missing', onclick: function () { if (GX.open) GX.close(); flashRegion(f.left[0]); }, onmouseenter: function () { markField(f.id, 1); }, onmouseleave: function () { markField(f.id, 0); } },
       [swatch(f.col), h('b', { text: VB.COLNAME[f.col] }), pips, h('span', { text: f.left.length + ' to go' }), h('strong', { text: f.now }), f.next ? h('em', { text: f.next }) : null]));
   });
   if (!F.length) w.appendChild(h('p.tip', { text: 'No open field touches your land.' }));
-  if (!stage) {
-    w.appendChild(h('h3', {}, [document.createTextNode('Colour race'), h('em', { text: 'first to fill it all' })]));
-    var g = h('div.race'); VB.race(G, s).forEach(function (r) {
-      g.appendChild(h('div.rc', { title: VB.COLNAME[r.col] }, [swatch(r.col), h('b', { text: r.me }), rs != null ? h('span.rv', { style: '--sc:' + VB.SEATCOL[r.rival.s], text: r.rival.n }) : null, h('span', { text: 'of ' + r.total }), h('strong', { text: r.done ? '\u2713' : r.prize ? '+' + r.prize : '\u2013' })]));
-    }); w.appendChild(g);
-  }
+  w.appendChild(h('h3', {}, [document.createTextNode('Colour race'), h('em', { text: 'first to fill it all' })]));
+  var g = h('div.race'); VB.race(G, s).forEach(function (r) {
+    g.appendChild(h('div.rc', { title: VB.COLNAME[r.col] }, [swatch(r.col), h('b', { text: r.me }), rs != null ? h('span.rv', { style: '--sc:' + VB.SEATCOL[r.rival.s], text: r.rival.n }) : null, h('span', { text: 'of ' + r.total }), h('strong', { text: r.done ? '\u2713' : r.prize ? '+' + r.prize : '\u2013' })]));
+  }); w.appendChild(g);
   var A = srcOf(s), B = rs != null ? srcOf(rs) : {}, sum = function (q) { var e = VB.endBreakdown(G, G.P[q]); return e.silver + e.workers + e.goods + e.lore; }, tb = h('table.ptab');
   tb.appendChild(h('tr', {}, [h('th', { text: 'Points so far' }), h('th', { text: 'You' }), rs != null ? h('th', { text: G.seats[rs].name.split(' ')[0] }) : null]));
-  ['region', 'colour', 'goods', 'animals'].concat(['tower', 'lore', 'other'].filter(function (k) { return A[k] || B[k]; })).forEach(function (k) { if (stage && !A[k] && !B[k]) return; tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k].charAt(0).toUpperCase() + SRC_LBL[k].slice(1) }), h('td', { text: A[k] || 0 }), rs != null ? h('td', { text: B[k] || 0 }) : null])); });
+  ['region', 'colour', 'goods', 'animals'].concat(['tower', 'lore', 'other'].filter(function (k) { return A[k] || B[k]; })).forEach(function (k) { tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k].charAt(0).toUpperCase() + SRC_LBL[k].slice(1) }), h('td', { text: A[k] || 0 }), rs != null ? h('td', { text: B[k] || 0 }) : null])); });
   if (!G.over) tb.appendChild(h('tr.later', {}, [h('td', { text: 'Counted at the end' }), h('td', { text: sum(s) }), rs != null ? h('td', { text: sum(rs) }) : null]));
   w.appendChild(tb);
   if (K.length) { w.appendChild(h('h3', { text: 'My lore' })); K.slice(-4).forEach(function (k) { w.appendChild(row2('.lore', [h('span', { text: k.text.replace(/^Game end: /, 'At the end: ') }), k.val != null ? h('strong', { text: '+' + k.val }) : null])); }); }
@@ -457,7 +455,7 @@ function renderSide() {   /* laptop: the rival's own table, then my plan */
     var dc = h('span.rvd'); p.dice.forEach(function (v, i) { dc.appendChild(dieEl(p, i, s, false)); }); hd.appendChild(dc); bx.appendChild(hd);
     var w = sd.clientWidth - 24, S = Math.min((w * .66) / (7 * 1.732 + .4), sd.clientHeight * .27 / 11), mini = h('div.minies', { 'data-x': '1' }), bd = h('div.rvb', {}, [mini]), hv = h('div.rvhv'), sto = h('div.rvst');
     p.store.forEach(function (t, i) { sto.appendChild(tileBtn('xst-' + i, t, { aria: VB.tileName(t) + ' in ' + G.seats[s].name + '\'s storage', tap: function () { showTile(t, []); } })); }); if (!p.store.length) sto.appendChild(h('span.tip', { text: 'Storage empty' }));
-    hv.appendChild(sto); var gs = h('div.rvg'); VB.goodsTypes(p).forEach(function (g) { gs.appendChild(h('span.gmini', { id: 'xgd-' + g }, [crateEl(g), h('b', { text: '×' + p.goods[g] })])); }); if (!(UI.first && UI.first.stage < 3)) hv.appendChild(gs);
+    hv.appendChild(sto); var gs = h('div.rvg'); VB.goodsTypes(p).forEach(function (g) { gs.appendChild(h('span.gmini', { id: 'xgd-' + g }, [crateEl(g), h('b', { text: '×' + p.goods[g] })])); }); hv.appendChild(gs);
     hv.appendChild(h('div.rvr', {}, [h('span', { id: 'xr-silver' }, [coin(), h('b', { text: p.silver })]), h('span', { id: 'xr-workers' }, [h('i', { html: MEEPLE }), h('b', { text: p.workers })])]));
     bd.appendChild(hv); bx.appendChild(bd); sd.appendChild(bx); renderEstate(mini, s, S);
   }
@@ -699,7 +697,7 @@ function onTurnChange() {   /* what happens to the table between turns, one thin
   else if (G.turn % G.n === 0 && G.ti === 0) {
     var gd = G.goodsAt[G.white], crate = gd && gd.length ? gd[gd.length - 1] : 0;
     if (G.round === 0 && G.phase > 0) {
-      q.push(function () { UI.across = null; render(); if (UI.first) return FG.stageEnd(); if (still()) return; return seasonCard(G.phase - 1); });
+      q.push(function () { UI.across = null; render(); if (FG.explains()) return FG.stageEnd(); if (still()) return; return seasonCard(G.phase - 1); });
       q.push(function () { snapSeason(); });
     } else if (crate && !UI.quick) q.push(function () { return tell('Round ' + (G.round + 1) + ': the white die brings ' + VB.GOODS[crate] + ' to stall ' + G.white + '.', ['wdie', 'gs-' + G.white]); });
   }
@@ -714,7 +712,7 @@ function onTurnChange() {   /* what happens to the table between turns, one thin
 function schedule() {
   clearTimeout(UI.aiT); if (!G || G.over || UI.busy || UI.replay || tvOpen()) return;
   if (isHuman(VB.actor(G))) return;
-  UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? VB.FIRST.rival(G, UI.first.stage) : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
+  UI.aiT = setTimeout(function () { if (UI.busy || !G || G.over || isHuman(VB.actor(G))) return; aiPlay(UI.first ? VB.FIRST.rival(G) : VB.aiMove(G)); }, UI.fast ? 5 : UI.quick ? 60 : 180);
 }
 
 /* ---------------- game start / end ---------------- */
@@ -756,8 +754,7 @@ function showResult() {
   SRC_ORDER.forEach(function (k) { if (!SR.some(function (o) { return o[k] > 0; })) return; tb.appendChild(h('tr', {}, [h('td', { text: SRC_LBL[k] })].concat(SR.map(function (o) { return h('td', { text: String(o[k] || 0) }); })))); });
   tb.appendChild(h('tr.tot', {}, [h('td', { text: 'Total' })].concat(G.rank.map(function (s) { return h('td', { text: String(G.P[s].vp) }); }))));
   var det = h('details.det', {}, [h('summary', { text: 'All points' })]); det.appendChild(tb); countUp(tb); c.appendChild(det);
-  if (UI.first) c.appendChild(h('p.voice', { text: 'Next: the full game. Five seasons, silver buys in the back lane, lore tiles bend the rules.' }));
-  else { var vline = G.solo ? (won ? VSTORY.soloWin : VSTORY.soloLose) : UI.camp ? null : marginLine(won); if (vline) c.appendChild(h('p.voice', { text: vline })); }
+  { var vline = G.solo ? (won ? VSTORY.soloWin : VSTORY.soloLose) : UI.camp ? null : marginLine(won); if (vline) c.appendChild(h('p.voice', { text: vline })); }
   var cd = null; try { cd = UI.camp && GXC.active(); } catch (e) { }
   if (cd) {   /* Story: say which goal decided the chapter and which star goals were met */
     var M = metrics(G), ok0 = false; try { ok0 = M.won && testOk(cd.stars[0].test, M); } catch (e) { }
@@ -768,7 +765,7 @@ function showResult() {
   }
   var ac = h('div.acts', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:10px' });
   if (cd) ac.appendChild(h('button.btn', { type: 'button', id: 'campfin', text: 'Continue the story', onclick: function () { rs.hidden = true; try { GXC.finish(G); } catch (e) { console.error(e); } } }));
-  else if (UI.first) ac.appendChild(h('button.btn', { type: 'button', id: 'fullB', text: 'Play the full game', onclick: FG.full }));
+  else if (UI.first) ac.appendChild(h('button.btn', { type: 'button', id: 'fullB', text: 'Play: a new game', onclick: FG.full }));
   else ac.appendChild(h('button.btn', { type: 'button', id: 'again', text: 'Play again', onclick: function () { startGame(Object.assign({}, UI.lastOpts)); } }));
   ac.appendChild(h('button.btn.alt', { type: 'button', id: 'lookB', text: 'Look at the board', onclick: function () { rs.hidden = true; } }));
   if (!UI.camp) ac.appendChild(h('button.btn.alt', { type: 'button', id: 'titleB', text: 'Menu', onclick: showTitle }));
@@ -886,7 +883,7 @@ function drawers() {
 }
 
 /* ---------------- the bulb: advice only when I ask for it ---------------- */
-function hintMove() { try { return VB.aiMove(VB.fclone(G), 'normal', UI.first ? function (m, M) { return VB.FIRST.moves(G, UI.first.stage).some(function (x) { return VB.same(x, m); }); } : null); } catch (e) { return null; } }
+function hintMove() { try { return VB.aiMove(VB.fclone(G), 'normal', null); } catch (e) { return null; } }
 function hintInit() {
   try {
     GXH.init({ game: 'vale-of-banners', defaultOn: false, avoid: '#acts button,.glow,.och', steps: {}, rules: [{ title: 'Dice', text: 'A die takes a tile, builds one, sells crates or hires workers.' }, { title: 'Fields', text: 'Close an outlined field to score. Early seasons pay more.' }] });

@@ -8,7 +8,7 @@ coloured card, folded, glued and stood up on a tab. The owner said yes on 22 Dec
   with a hand-cut edge, grain, a light rim to the lamp, a shadow on what lies behind it.
 - One file a subject, each under 120 KB: `pen` (how a shape is written, small parts), `things` (what lies about, treasures, die), `heroes`, `monsters` (with the
   villains), `pack` (my edge: large hero, pack, shield, bowl), `mountain` (map, places, fates), `tiles` (with torch, rim, things on a tile), `cards` (with backs and tokens),
-  `scenes` (title, camp, cave, ledge). A file names what it borrows in its first line. `node art-test.js` draws every picture of the game once.
+  `scenes` (title, camp, cave, ledge), `road` (altar, Red Gate, villagers, tokens, the thirteen places of the road, boons, market). A file names what it borrows in its first line. `node art-test.js` draws every picture of the game once.
 - A new card gets a line in `ENC` or `POWER` of cards.js: its picture shows what its name says, and no two of a deck are alike.
 - A shape can carry marks: `data-h` height over the piece behind, `data-f` a fold (its right side lies in the shade), `data-t` torn edge, `data-k` corrugated
   card, `data-g` printed flat, `data-s="0"` keep the colour. Helpers: `p` straight cuts, `b` soft cuts, `e` disc, `f` fold, `up` height, `brad` paper fastener,

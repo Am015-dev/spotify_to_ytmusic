@@ -1,89 +1,172 @@
-// Every one of the 96 event cards does what its text says. node cards-test.js
-// Event half: AI games on fixed seeds; at action decisions each untested card is put in the actor's hand (swapped with a deck card, so 96 stay),
-// played if its precondition holds, its choices resolved (first real option), and its effect asserted against the state before.
-// Combat half: cardOps with that card alone must change exactly the field its op names.
-const W = require('./load.js').fast();
-const res = {}, why = {};
-const clone = o => JSON.parse(JSON.stringify(o));
-const enemyHits = (G, side) => { let h = 0; ['A', 'IN'].forEach(k => { for (const r in G[k]) for (const n in G[k][r]) if (W.NATIONS[n].side !== side) h += G[k][r][n][0] + 2 * G[k][r][n][1]; }); return h; };
-const resv = (G, n) => G.R[n].slice();
-const alive = G => Object.keys(G.C).filter(c => G.C[c] !== 'dead').length;
-const onMap = (G, side) => { let u = 0; ['A', 'IN'].forEach(k => { for (const r in G[k]) for (const n in G[k][r]) if (W.NATIONS[n].side === side) u += G[k][r][n][0] + G[k][r][n][1] + G[k][r][n][2]; }); return u; };
-function check(c, s, B, A) {   // returns '' when the effect matches the card, else the reason
-  if (c.tab) return A.table[s].indexOf(c.id) >= 0 ? '' : 'not on the table';
-  const e = c.eff, has = o => e.some(x => x.o === o), fails = [];
-  e.forEach(op => {
-    switch (op.o) {
-      case 'cmove': if (!(A.F.prog === B.F.prog + 1 || A.F.prog === 1 || !A.F.hid || A.F.road !== B.F.road)) fails.push('company did not move'); if (A.hb.d !== B.hb.d) fails.push('a die went to the watch box'); break;
-      case 'tile': if (!A.specIn.concat(A.pool.map(t => t.sp)).includes(op.k)) fails.push('tile ' + op.k + ' not added'); break;
-      case 'heal': if (!has('taint') && !has('cmove') && A.F.taint !== Math.max(0, B.F.taint - op.n)) fails.push('corruption ' + B.F.taint + '->' + A.F.taint); break;
-      case 'taint': if (A.F.taint !== Math.min(12, B.F.taint + op.n)) fails.push('corruption ' + B.F.taint + '->' + A.F.taint); break;
-      case 'hide': if (!A.F.hid && !has('cmove')) fails.push('not hidden'); break;
-      case 'draw': { const k = e.filter(x => x.o === 'draw' && x.d === op.d).length; if (B.deck[op.d].length - A.deck[op.d].length !== Math.min(k, B.deck[op.d].length)) fails.push('deck ' + op.d + ' not drawn'); break; }
-      case 'pol': { const p0 = B.pol[op.nat], p1 = A.pol[op.nat]; if (op.wake && W.NATIONS[op.nat].side === 'D' && !p1.a) fails.push(op.nat + ' asleep'); if (op.n && p0.s > 0 && p1.s >= p0.s && !(p0.s === 1 && !p1.a) && !(A.table.G.some(x => W.CARD[x].tab === 'bribes'))) fails.push(op.nat + ' did not step'); break; }
-      case 'discardOpp': { const o = s === 'D' ? 'G' : 'D'; if (B.hand[o].length - A.hand[o].length < Math.min(op.n, B.hand[o].length) - (e.some(x => x.o === 'draw') && s !== o ? 0 : 0)) fails.push('opponent kept cards'); break; }
-      case 'hunttile': if (A.stats.tiles !== B.stats.tiles + 1) fails.push('no tile drawn'); break;
-      case 'reveal': if (A.F.hid) fails.push('still hidden'); break;
-      case 'kill': case 'killLone': if (alive(A) !== alive(B) - 1) fails.push('nobody fell'); break;
-      case 'charmove': if (JSON.stringify(A.C) === JSON.stringify(B.C)) fails.push('no companion moved'); break;
-      case 'nzmove': if (JSON.stringify(A.C) === JSON.stringify(B.C) && JSON.stringify(A.A) === JSON.stringify(B.A)) fails.push('nothing flew'); break;
-      case 'move': if (JSON.stringify(A.A) === JSON.stringify(B.A)) fails.push('no army moved'); break;
-      case 'attack': case 'sortie': if (A.stats.battles !== B.stats.battles + 1) fails.push('no battle'); break;
-      case 'wakeAny': if (['gr', 'df', 'au', 'hl', 'va'].filter(n => A.pol[n].a).length !== ['gr', 'df', 'au', 'hl', 'va'].filter(n => B.pol[n].a).length + 1) fails.push('nobody woke'); break;
-      case 'polAny': { const st = ['gr', 'df', 'au', 'hl', 'va'].filter(n => A.pol[n].s < B.pol[n].s).length; if (st < Math.min(op.n, ['gr', 'df', 'au', 'hl', 'va'].filter(n => B.pol[n].a && B.pol[n].s > 0).length)) fails.push('only ' + st + ' stepped'); break; }
-      case 'rec': { const want = op.u.length, got = ['r', 'e', 'l'].reduce((t, u, i) => t + B.R[op.nat][i] - A.R[op.nat][i], 0); if (got < 1 || got > want) fails.push('raised ' + got + ' of ' + want); break; }
-      case 'recHere': case 'recComp': { const sd = s; if (onMap(A, sd) !== onMap(B, sd) + 1) fails.push('no cataphract raised'); break; }
-      case 'recWar': case 'recRiders': { if (onMap(A, s) - onMap(B, s) < 1 || onMap(A, s) - onMap(B, s) > op.n) fails.push('raised ' + (onMap(A, s) - onMap(B, s))); break; }
-      case 'hitsNear': case 'hitsNearG': case 'hitsIn': case 'hitsRider': case 'hitsDawnNear': { const d = enemyHits(B, s) - enemyHits(A, s); if (d < 1 || d > op.n + 1) fails.push('enemy lost ' + d + ' hit points'); break; }
-      default: fails.push('op ' + op.o + ' has no check');
-    }
+// Every one of the 96 event cards against the published card (CARDS.md): node cards-test.js [DC|DS|GC|GS|CB]
+// Each card is forced into play three times (dice all 6, all 1, mixed) in a position where its condition holds, and its effect is compared with numbers written here,
+// not read from cards.js. Where the published card has a condition, positions without it must not offer the card. After every card: nobody appears or vanishes, 96 cards, no stuck question.
+// CB = the battle halves: each one is played in a real battle round and compared with the same round without it.
+const W = require('./load.js')(), only = process.argv[2] || '';
+let pass = 0, fail = 0; const done = {}, D6 = W.d6;
+const ok = (c, m) => { if (c) pass++; else { fail++; if (fail < 60) console.log('FAIL', m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), m + ': got ' + JSON.stringify(a) + ', want ' + JSON.stringify(b));
+const clone = o => JSON.parse(JSON.stringify(o)), EMP = ['gr', 'df', 'au', 'hl', 'va'], COURT = ['pt', 'cv', 'sh'];
+const dump = {}; let rolls = [], feed = null; const dice = f => { rolls = []; feed = f; W.d6 = G => { const v = typeof feed === 'number' ? feed : feed.length ? feed.shift() : D6(G); rolls.push(v); return v; }; };
+const ge = (n, need) => rolls.slice(0, n).filter(x => x >= need).length;
+// ---- positions
+function base(seed) { const G = W.newGame({ seed: seed || 5 }); G.pend = null; G.phase = 'act'; G.A = {}; G.IN = {}; G.N = {}; G.hand = { D: [], G: [] }; G.ctl = {}; W.NAT_ORDER.forEach(n => { G.R[n] = [20, 12, 10]; G.dead[n] = [0, 0, 0]; }); return G; }
+const put = (G, r, a) => { G.A[r] = a; }, sum = G => { const t = {}; W.NAT_ORDER.forEach(n => { t[n] = 0; [G.R[n], G.dead[n]].forEach(x => { t[n] += x[0] + x[1] + 100 * x[2]; }); }); ['A', 'IN'].forEach(k => { for (const r in G[k]) for (const n in G[k][r]) { const x = G[k][r][n]; t[n] += x[0] + x[1] + 100 * x[2]; } }); for (const r in G.N) t.pt += 100 * G.N[r]; for (let p = G.pend; p; p = p.d && p.d.back) if (p.h === 'battle') for (const n in p.d.rear || {}) { const x = p.d.rear[n]; t[n] += x[0] + x[1] + 100 * x[2]; } return t; };
+const war = (G, ns) => ns.forEach(n => { G.pol[n] = { s: 0, a: true }; }), at = (G, r, n) => (G.A[r] && G.A[r][n] || [0, 0, 0]).slice(), tot = a => a[0] + a[1];
+function deal(G, id) { const c = W.CARD[id], s = c.deck[0]; ['DC', 'DS', 'GC', 'GS'].forEach(k => { G.deck[k] = W.CARDS.filter(x => x.deck === k && x.id !== id && G.table.D.indexOf(x.id) < 0 && G.table.G.indexOf(x.id) < 0 && G.hand.D.concat(G.hand.G).indexOf(x.id) < 0).map(x => x.id); }); G.disc = []; G.hand[s].push(id); return s; }
+function ready(G, s, face) { G.act = s; G.dice = { D: s === 'D' ? [face, 'C', 'C'] : ['C', 'M'], G: s === 'G' ? [face, 'C', 'A', 'E'] : ['C', 'A'] }; G.used = { D: G.dice.D.map(() => false), G: G.dice.G.map(() => false) }; }
+const can = (G, id) => W.validMoves(G).some(m => m.t === 'die' && m.a === 'card' && m.c === id && m.i === 0);
+function run(G, pick, stop) { let k = 0; const p0 = G.turn; while (G.pend && !G.win && k++ < 200 && G.turn === p0) { if (stop && stop(G)) return; const ms = W.validMoves(G); if (!ms.length) { ok(false, 'stuck in ' + G.pend.h); return; } let m = pick && pick(ms, G); if (!m) m = G.pend.h === 'damage' ? ms.find(x => x.t === 'taint') || ms[0] : ms.find(x => x.t !== 'eskip' && x.t !== 'epick' && !/done$/.test(x.t)) || ms[0]; W.performMove(G, m); } ok(k < 200, 'question without end'); }
+/* T(id, position, check, {pick, no: [positions where the published condition does not hold], stop, face, rolls: custom dice lists}) */
+function T(id, pos, check, o) {
+  o = o || {}; if (only && W.CARD[id].deck !== only) return; done[id] = 0;
+  (o.no || []).forEach((f, i) => { const G = base(7); f(G); const s = deal(G, id); ready(G, s, 'E'); ok(!can(G, id), id + ' is offered although its condition does not hold (' + (i + 1) + ')'); });
+  (o.rolls || [6, 1, [5, 2, 4, 6, 1, 3, 5, 2, 4, 3]]).forEach((d, i) => {
+    const G = base(11 + i); pos(G, i); const s = deal(G, id); ready(G, s, o.face || W.CARD[id].type); if (!can(G, id)) { ok(false, id + ' cannot be played in its position'); return; }
+    if (process.env.EXPORT && !i) (dump[id] = dump[id] || []).push(clone(G));
+    const B = clone(G), t0 = sum(G); dice(Array.isArray(d) ? d.slice() : d); W.performMove(G, { t: 'die', i: 0, a: 'card', c: id }); run(G, o.pick, o.stop); W.d6 = D6;
+    const r = check(B, G, rolls.slice(), i); ok(!r, id + ' ' + W.CARD[id].n + ' [' + i + ']: ' + r); eq(sum(G), t0, id + ' figures'); done[id]++;
+    const inv = W.checkInvariants(G).filter(x => !/^count|^tiles/.test(x)); ok(!inv.length, id + ' ' + inv[0]);
   });
-  return fails.join(', ');
 }
-function resolve(G, s, B) {   // resolve the played card: the card's own choices take the first real option, everything else the AI
-  for (let k = 0; k < 300 && G.pend && !G.win; k++) {
-    const p = G.pend, ms = W.validMoves(G); let m = null;
-    if (p.h === 'effect') m = ms.find(x => x.t !== 'eskip') || ms[0];
-    else if (['amove', 'charmove', 'nzmove', 'recruit'].includes(p.h) && p.d && p.d.back && p.d.back.h === 'effect') m = ms.find(x => x.t === 'mv' || x.t === 'cm' || x.t === 'nz' || x.t === 'rec') || W.AI.move(G, 'normal');
-    else if (p.h === 'damage') m = { t: 'taint' };
-    else m = W.AI.move(G, 'normal');
-    W.performMove(G, m);
-  }
+const V = (...xs) => xs.filter(Boolean).join('; '), is = (a, b, w) => JSON.stringify(a) === JSON.stringify(b) ? '' : w + ' ' + JSON.stringify(a) + ' not ' + JSON.stringify(b);
+const drawn = (B, A, k) => B.deck[k].length - A.deck[k].length;
+// ---- place names of the test: the places the published cards name, by their role on the board
+const P = { north: 'coldmoor', moor: 'redheath', hills: 'wetherbarrow', trolls: 'ottercrag', gram: 'bleakmoor', mine: 'hollowdeep', guldur: 'gallowmere', peak: 'cragmaw', cap: 'citadel', bridge: 'crossing', prince: 'seawatch', port: 'brinemouth', horse: 'hallowmead', keep: 'shieldkeep', tower: 'corvel', wood: 'whisperwood' };
+
+// ================================================================ Empire, character deck
+[['dc01', 'dcloak', 0], ['dc02', 'drope', 0], ['dc03', 'dlantern', -2], ['dc04', 'dmoss', -1]].forEach(([id, k, v]) => {
+  T(id, G => {}, (B, A) => V(is(A.specIn, [k], 'put aside'), is(W.HUNT_SPECIAL[k].v, v, 'value'), W.HUNT_SPECIAL[k].stop && 'stops'));
+  T(id, G => { G.F.road = 1; G.F.loc = 'blackgate'; }, (B, A) => is(A.pool.filter(t => t.sp === k).length, 1, 'in the cup at once on the last road')); });
+const allF = G => W.COMPANIONS.forEach(c => { G.C[c] = 'F'; }), offF = (G, cs) => cs.forEach(c => { G.C[c] = 'dead'; });
+[['dc05', 'mail', []], ['dc06', 'axes', ['sylwen', 'brokk']], ['dc07', 'horn', ['darian']], ['dc08', 'staff', ['orrin']]].forEach(([id, k, need]) =>
+  T(id, allF, (B, A) => { const r = []; r.push(is(A.table.D, [id], 'table')); const G = clone(A); if (need.length) { offF(G, need); W.fixGuide(G); W.tableCheck(G); r.push(is(G.table.D, [], 'stays although ' + need + ' left')); } return V(...r); }, { no: need.length ? [G => offF(G, need)] : [] }));
+{ // what they do when a tile is drawn
+  const tile = (k, t, cont) => { const G = base(3); allF(G); G.table.D = [W.tableCard(G, k)]; G.pool = [{ v: 1, r: 0 }]; const T0 = { v: t, r: 0 }; G.drawn = [T0]; W.resolveTile(G, T0, 'hunt', 1); cont(G); };
+  if (!only || only === 'DC') {
+    ['axes', 'horn'].forEach(k => tile(k, 2, G => { W.performMove(G, W.validMoves(G).find(m => m.t === 'htab')); eq(G.pend.d.dmg, 1, k + ' makes the tile 1 weaker'); ok(!G.table.D.length, k + ' is discarded'); W.performMove(G, { t: 'taint' }); eq(G.F.taint, 1, k + ' rest is corruption'); }));
+    tile('mail', 3, G => { W.performMove(G, W.validMoves(G).find(m => m.t === 'htab')); eq([G.pend.d.t.v, G.pool.map(t => t.v)], [1, [3]], 'mail: a second tile counts, the first goes back'); });
+    const G = base(3); allF(G); G.table.D = ['dc08']; G.hb.g = 1; dice(6); W.companyMove(G); W.d6 = D6; eq(G.pend.h, 'tileq', 'staff asks before the tile'); const n = G.pool.length; W.performMove(G, W.validMoves(G).find(m => m.v === 1)); eq([G.pool.length, G.F.taint, G.table.D.length], [n, 0, 0], 'staff: no tile is drawn'); } }
+T('dc09', (G, i) => { allF(G); G.F.taint = 5; G.F.guide = 'orrin'; }, (B, A, d) => d.length !== 3 ? d.length + ' dice, not 3' : is(A.F.taint, 5 - d.slice(0, 3).filter(x => x >= 5).length, 'healed 5+'));
+T('dc09', (G, i) => { allF(G); G.F.taint = 5; G.F.guide = 'kestrel'; }, (B, A, d) => d.length !== 3 ? d.length + ' dice, not 3' : is(A.F.taint, 5 - d.slice(0, 3).filter(x => x >= 3).length, 'healed 3+ with the ranger as guide'));
+T('dc10', G => { G.F.taint = 4; }, (B, A) => V(is(A.F.taint, 3, 'heal 1'), is(A.F.prog, B.F.prog, 'no step with companions')));
+T('dc10', G => { offF(G, W.COMPANIONS); W.fixGuide(G); G.F.taint = 4; G.F.prog = 1; }, (B, A) => V(is(A.F.taint, 3, 'heal 1'), is([A.F.prog, A.hb.d], [2, 0], 'step without a die in the box')));
+T('dc10', G => { offF(G, W.COMPANIONS); W.fixGuide(G); G.F.taint = 4; G.F.hid = false; }, (B, A) => is([A.F.hid, A.F.taint], [true, 3], 'hides instead'));
+T('dc11', G => { G.F.taint = 2; G.F.prog = 1; }, (B, A) => V(is(A.F.taint, 1, 'heal 1'), is(A.C.brokk !== 'F', true, 'left')), { pick: (ms, G) => { const s = ms.filter(m => m.t === 'sep' && m.cs.length === 1 && m.cs[0] === 'brokk'); if (!s.length) return null; const far = Math.max(...s.map(m => W.dist(G.F.loc, 99)[m.to])); eq(far, 4, 'dc11: 1 step + level 2 + 1'); return s.find(m => W.dist(G.F.loc, 99)[m.to] === far); }, no: [G => offF(G, W.COMPANIONS), G => { G.F.road = 1; }] });
+T('dc12', G => { G.F.taint = 4; }, (B, A) => is(A.F.taint, 3, 'heal 1')); T('dc12', G => { offF(G, W.COMPANIONS); W.fixGuide(G); G.F.taint = 4; }, (B, A) => is(A.F.taint, 2, 'heal 2 with the last guide'));
+T('dc13', G => { G.F.loc = 'silverbough'; G.F.taint = 2; }, (B, A) => V(is(A.dice.D.filter((f, i) => f === 'W' && !A.used.D[i]).length, 1, 'one Any'), is(A.F.taint, 1, 'heal at the mirror')), { face: 'E' }); T('dc13', G => { G.F.taint = 2; }, (B, A) => is(A.F.taint, 2, 'no healing elsewhere'), { face: 'E' });
+if (!only || only === 'DC') { const G = base(3); deal(G, 'dc13'); ready(G, 'D', 'C'); G.dice.D = ['C']; G.used.D = [false]; ok(!can(G, 'dc13'), 'dc13 needs a second Envoy die'); }
+const heirAt = r => G => { G.C.kestrel = r; put(G, r, { [W.REG[r].nat && W.NATIONS[W.REG[r].nat].side === 'D' ? W.REG[r].nat : 'au']: [2, 0, 0] }); };
+T('dc14', G => { heirAt(P.cap)(G); G.pool = [{ v: 'eye' }, { v: 'eye' }, { v: 1 }]; }, (B, A) => V(is(A.pool.map(t => t.v), [1], 'the Watch tiles are gone for good'), is(A.drawn.filter(t => t.v === 'eye').length, 0, 'not among the drawn'), is(A.C.kestrel, P.cap, 'she lives')), { no: [heirAt('thistledown'), G => { G.C.kestrel = P.cap; }] });
+T('dc14', G => { heirAt(P.horse)(G); G.pool = [{ v: 'eye' }, { v: 'eye' }, { v: 'eye' }]; }, (B, A) => is([A.pool.length, A.C.kestrel], [3, 'dead'], 'three Watch tiles'));
+T('dc15', G => { G.C.pell = P.cap; offF(G, W.COMPANIONS.filter(c => c !== 'pell')); W.fixGuide(G); }, (B, A) => is(W.dist(P.cap, 99)[A.C.pell], 4, 'moves as level 4'), { pick: (ms, G) => ms.filter(m => m.t === 'cm' && W.dist(P.cap, 99)[m.to] === 4)[0], no: [G => offF(G, W.COMPANIONS)] });
+T('dc15', G => { G.IN[P.keep] = { va: [1, 0, 0] }; put(G, P.keep, { cv: [3, 0, 0] }); G.C.pell = P.horse; }, (B, A) => is(A.C.pell, P.keep, 'may end in a besieged stronghold'), { pick: ms => ms.find(m => m.t === 'cm' && m.to === P.keep) });
+T('dc16', G => { G.C.darian = P.cap; }, (B, A) => is(W.dist(P.cap, 99)[A.C.darian], 4, 'level 2 + 2'), { pick: ms => { const s = ms.filter(m => m.t === 'cm' && m.c === 'darian'); return s.length ? s.sort((a, b) => W.dist(P.cap, 99)[b.to] - W.dist(P.cap, 99)[a.to])[0] : null; } });
+T('dc17', G => { G.F.loc = 'silverbough'; G.F.prog = 5; }, (B, A) => V(is(EMP.map(n => A.pol[n].s), ['gr', 'df', 'au', 'hl', 'va'].map(n => B.pol[n].s - (['gr', 'df', 'hl'].includes(n) ? 1 : 0)), 'three nations step'), is([A.pol.df.a, A.pol.hl.a, A.pol.au.a], [true, true, false], 'two wake')), { pick: ms => ms.find(m => m.t === 'sep' && m.cs.length === 1 && m.cs[0] === 'brokk' && m.to === 'oakthrone'), no: [G => offF(G, W.COMPANIONS)] });
+T('dc17', G => { G.F.prog = 1; }, (B, A) => is(EMP.map(n => A.pol[n].s), EMP.map(n => B.pol[n].s), 'nobody steps elsewhere'), { pick: ms => ms.find(m => m.t === 'sep' && m.cs[0] === 'brokk' && m.to === 'lanternvale') });
+T('dc18', G => { put(G, P.cap, { au: [2, 0, 0] }); G.C.darian = P.cap; put(G, P.bridge, { pt: [2, 0, 7] }); G.C.marshal = P.bridge; }, (B, A, d) => { const h = d.slice(0, 5).filter(x => x >= 5).length; return V(is(d.length, 5, 'at most 5 dice'), is(A.R.pt[2] - B.R.pt[2], h, 'wraiths gone on 5+'), is(at(A, P.bridge, 'pt')[2], 0, 'the rest flies'), is(A.C.marshal, P.bridge, 'the Marshal is not touched')); }, { no: [G => { put(G, P.cap, { au: [2, 0, 0] }); put(G, P.bridge, { pt: [2, 0, 2] }); }, G => { put(G, P.cap, { au: [2, 0, 0] }); G.C.darian = P.cap; put(G, P.bridge, { pt: [2, 0, 0] }); }] });
+const woodP = G => { G.C.vael = P.tower; G.C.orrin = 'dead'; G.C.kindled = P.horse; put(G, P.tower, { cv: [2, 1, 0] }); };
+['dc19', 'dc20', 'dc21'].forEach(id => { T(id, woodP, (B, A, d) => { const h = d.slice(0, 3).filter(x => x >= 4).length; const a = at(A, P.tower, 'cv'); return V(is(a[0] + 2 * a[1], 4 - h, '3 dice, 4+'), is(A.C.vael, P.tower, 'he lives while troops stand')); }, { no: [G => { woodP(G); G.C.vael = 'out'; }, G => { woodP(G); G.C.kindled = P.cap; }] });
+  T(id, G => { woodP(G); delete G.A[P.tower]; }, (B, A) => is(A.C.vael, 'dead', 'no troops: he falls'));
+  T(id, G => { woodP(G); G.C.pell = P.wood; G.hand.D = ['dc12']; G.F.taint = 3; }, (B, A) => is([A.F.taint, A.hand.D.length, A.used.D.filter(Boolean).length], [2, 0, 1], 'a companion in the wood: one more character card without a die')); });
+T('dc22', G => { heirAt(P.horse)(G); G.C.darian = P.horse; put(G, 'teaselwick', { sh: [9, 0, 0] }); }, (B, A, d) => V(is([A.C.kestrel, A.C.darian], ['teaselwick', 'teaselwick'], 'they go'), is(9 - Object.keys(A.A).reduce((t, r) => t + at(A, r, 'sh')[0], 0), d[0], 'a die of hits'), is(at(A, 'teaselwick', 'sh')[0], 0, 'the Court has fled'), is(at(A, 'teaselwick', 'au'), [3, 0, 0], '3 skutatoi')), { pick: ms => ms.find(m => m.t === 'cm' && m.to === 'teaselwick'), no: [heirAt(P.cap)] });
+T('dc22', G => { heirAt(P.horse)(G); put(G, P.port, { sh: [1, 0, 0] }); G.ctl[P.port] = 'G'; }, (B, A) => V(is(W.controller(A, P.port), 'D', 'taken back'), is(at(A, P.port, 'au')[0], 3, '3 skutatoi')), { pick: ms => ms.find(m => m.t === 'cm' && m.to === P.port) });
+T('dc23', G => { G.C.darian = P.port; }, (B, A) => V(is(tot(at(A, P.port, 'au')), 1, '1 unit'), is(drawn(B, A, 'DS'), 2, '2 cards')), { no: [G => { G.C.darian = P.horse; }] });
+T('dc24', heirAt(P.cap), (B, A) => V(is(at(A, P.cap, 'au'), [1, 1, 0], 'one becomes a cataphract'), is(drawn(B, A, 'DS'), 2, '2 cards')), { no: [G => { G.C.kestrel = P.cap; }] });
+
+// ================================================================ Empire, strategy deck
+T('ds01', G => { G.C.queen = P.bridge; G.C.kestrel = 'dead'; G.C.queen = 'cairncombe'; put(G, 'cairncombe', { au: [2, 0, 0] }); }, (B, A) => { const G = clone(A), r = [is(A.table.D, ['ds01'], 'table')]; G.pend = null; W.companyMove(G); r.push(is(G.hb.d, 0, 'no die in the box')); delete G.A.cairncombe; W.tableCheck(G); r.push(is(G.table.D, [], 'ends without an army there')); return V(...r); }, { no: [G => { G.C.kestrel = 'cairncombe'; put(G, 'cairncombe', { au: [2, 0, 0] }); }, G => { G.C.queen = P.cap; put(G, P.cap, { au: [2, 0, 0] }); }] });
+[['ds02', 'gr', ['silverbough', 'lanternvale', 'sailhaven']], ['ds03', 'hl', ['thornholt', 'thistledown', 'wrenhollow']]].forEach(([id, n, rs]) => T(id, G => {}, (B, A) => { const r = [is(A.pol[n].s, B.pol[n].s - 1, n + ' steps'), is(A.table.D, [id], 'table')];
+  rs.forEach(x => { const G = clone(A), y = W.REG[x].adj[0]; war(G, COURT); G.A = {}; put(G, y, { pt: [3, 0, 0] }); r.push(W.moveArmyTargets(G, 'G', y).includes(x) && 'the Court may enter ' + x); put(G, x, { [n]: [1, 0, 0] }); r.push(W.attackTargets(G, 'G', y).includes(x) && 'the Court may attack ' + x); G.table.D = []; r.push(!W.attackTargets(G, 'G', y).includes(x) && 'attack impossible even without the card'); });
+  const G = clone(A); G.pend = null; G.hand.G = ['gs01', 'gc12']; ready(G, 'G', 'C'); const m = W.validMoves(G).find(q => q.a === 'dropt'); if (!m) r.push('the Court cannot end it'); else { W.performMove(G, m); run(G); r.push(is([G.table.D, G.hand.G], [[], []], 'ended for 1 army and 1 character card')); } const H = clone(A); H.pend = null; H.hand.G = ['gc11', 'gc12']; ready(H, 'G', 'C'); r.push(W.validMoves(H).some(q => q.a === 'dropt') && 'ended without an army card'); return V(...r); }));
+[['ds04', 'df', ['hammerdeep', 'westdelve']], ['ds07', 'hl', ['thistledown', 'kettlecross']]].forEach(([id, n, rs]) => rs.forEach(x => T(id, G => { G.C.darian = W.REG[x].adj[0]; }, (B, A) => is(A.pol[n], { s: 0, a: true }, 'at war at once'), { pick: ms => ms.find(m => m.t === 'cm' && m.to === x) || ms.find(m => m.t === 'cmdone') })));
+T('ds04', G => { G.C.darian = P.cap; }, (B, A) => is(A.pol.df, B.pol.df, 'nobody there: nothing'), { pick: ms => ms.find(m => m.t === 'cmdone') });
+T('ds05', G => put(G, P.bridge, { pt: [3, 0, 0], sh: [4, 0, 0] }), (B, A, d) => d.length !== 5 ? d.length + ' dice, not 5' : is(tot(at(A, P.bridge, 'pt')) + tot(at(A, P.bridge, 'sh')), 7 - d.slice(0, 5).filter(x => x >= 5).length, '5 dice, 5+'), { no: [G => put(G, P.bridge, { pt: [7, 0, 0] })] });
+['cairncombe', 'coppertor', P.bridge].forEach(x => T('ds06', G => { put(G, x, { pt: [5, 0, 0] }); if (x !== P.bridge) put(G, P.bridge, { au: [1, 0, 0] }); }, (B, A, d) => V(is(d.length, 3, 'dice'), is(at(A, x, 'pt')[0], 5 - d.slice(0, 3).filter(y => y >= 5).length, '3 dice, 5+'), x !== P.bridge && is([tot(at(A, P.bridge, 'au')), at(A, P.bridge, 'au')[2]], [2, 1], 'unit and strategos at the bridge'))));
+T('ds08', G => {}, (B, A) => is([A.pol.va.a, A.pol.va.s], [true, B.pol.va.s - 1], 'wakes and steps'), { pick: ms => ms.find(m => m.n === 'va'), no: [G => war(G, EMP)] });
+T('ds09', G => { G.pol.au.a = true; }, (B, A) => V(is(A.pol.va.s, B.pol.va.s - 1, 'steps'), is([tot(at(A, P.horse, 'va')), at(A, P.horse, 'va')[2]], [1, 1], 'unit and strategos')), { no: [G => {}] });
+const reliefP = G => { war(G, ['va', 'cv', 'gr']); G.IN[P.cap] = { au: [3, 0, 0] }; put(G, P.cap, { pt: [5, 0, 0] }); put(G, 'marrowmere', { va: [4, 0, 0] }); };
+T('ds10', reliefP, (B, A) => { const b = A.pend && A.pend.d; if (!b || A.pend.h !== 'battle') return 'no battle'; const G = clone(A), r = [is([b.as, b.from, b.to, b.siege], ['D', 'marrowmere', P.cap, false], 'battle')]; dice(2); while (G.pend && G.pend.h === 'battle' && !(G.pend.d.last)) W.performMove(G, W.validMoves(G)[0]); W.d6 = D6; r.push(is(G.pend.d.last && G.pend.d.last.rd.r.length, 2, 'the Court rolls 5 - 3 dice')); return V(...r); }, { stop: G => G.pend.h === 'battle', no: [G => { reliefP(G); delete G.IN[P.cap]; }, G => { reliefP(G); delete G.A.marrowmere; }] });
+T('ds11', G => { war(G, ['va']); put(G, P.cap, { au: [1, 0, 0] }); put(G, P.keep, { va: [3, 1, 1] }); G.C.sylwen = P.keep; }, (B, A) => is([at(A, P.cap, 'va'), A.C.sylwen], [[3, 1, 1], P.cap], 'straight to the capital'), { no: [G => { put(G, P.cap, { au: [1, 0, 0] }); put(G, P.keep, { va: [3, 1, 1] }); }, G => { war(G, ['va']); put(G, P.keep, { va: [3, 1, 1] }); }] });
+T('ds11', G => { war(G, ['va']); G.IN[P.cap] = { au: [1, 0, 0] }; put(G, P.cap, { pt: [5, 0, 0] }); put(G, P.keep, { va: [3, 0, 0] }); }, (B, A) => V(is(at(A, P.keep, 'va')[0], 0, 'gone'), is(W.REG[P.cap].adj.some(r => at(A, r, 'va')[0] === 3), true, 'next to the besieged capital')));
+T('ds12', G => { war(G, ['va']); put(G, P.keep, { va: [3, 1, 1] }); G.C.sylwen = P.keep; put(G, 'windmere', { va: [1, 0, 0] }); }, (B, A) => V(is([at(A, 'emberholt', 'va'), A.C.sylwen], [[3, 1, 1], 'emberholt'], '2 regions'), is(at(A, 'windmere', 'va')[0], 1, 'nobody joins on the way')), { pick: ms => ms.find(m => m.t === 'mv' && m.to === 'emberholt' && W.units(m.u) === 4), no: [G => put(G, P.keep, { va: [3, 1, 1] })] });
+if (!only || only === 'DS') { const G = base(2); war(G, ['va']); put(G, P.keep, { va: [3, 0, 0] }); G.C.sylwen = P.keep; put(G, 'windmere', { cv: [1, 0, 0] }); ok(!W.farOpts(G, 'D', { steps: 2, comp: 1 }, {}).some(m => m.to === 'emberholt' && !W.REG.fords.adj.includes('emberholt')), 'ds12: the way must be free'); }
+T('ds13', G => { war(G, ['gr']); put(G, P.prince, { au: [1, 0, 0] }); put(G, P.cap, { au: [1, 0, 0] }); }, (B, A) => is([tot(at(A, P.prince, 'gr')), tot(at(A, P.cap, 'gr'))], [2, 0], '2 units on the coast'), { no: [G => put(G, P.prince, { au: [1, 0, 0] }), G => { war(G, ['gr']); put(G, P.cap, { au: [1, 0, 0] }); }] });
+const REC = { ds14: [P.cap, 'au', 1, 1, 0], ds15: ['silverbough', 'gr', 1, 0, 1], ds16: [P.horse, 'va', 1, 1, 0], ds17: ['ferrystone', 'hl', 1, 1, 0], ds18: [P.prince, 'au', 1, 1, 0], ds19: ['brightwater', 'hl', 2, 0, 1], ds21: ['lanternvale', 'gr', 1, 0, 1], ds22: ['hammerdeep', 'df', 1, 1, 0], ds24: ['oakthrone', 'gr', 1, 0, 1] };
+for (const id in REC) { const [r, n, u, l, c] = REC[id]; T(id, G => {}, (B, A) => V(is([tot(at(A, r, n)), at(A, r, n)[2]], [u, l], 'raised'), is(drawn(B, A, 'DS'), c, 'cards drawn'), is(A.pol[n], B.pol[n], 'politics'))); 
+  T(id, G => { if (W.REG[r].set === 'strong') { G.IN[r] = { [n]: [1, 0, 0] }; put(G, r, { pt: [4, 0, 0] }); } }, (B, A) => W.REG[r].set === 'strong' ? is(tot(A.IN[r][n]), 1 + u, 'also under siege') : ''); 
+  T(id, G => { G.ctl[r] = 'G'; }, (B, A) => is(tot(at(A, r, n)), 0, 'not in a lost settlement')); }
+T('ds16', G => { G.C.darian = 'windmere'; }, (B, A) => is(tot(at(A, 'windmere', 'va')), 1, 'beside a companion'), { pick: ms => ms.find(m => m.rid === 'windmere') });
+T('ds19', G => {}, (B, A) => is(at(A, 'brightwater', 'hl'), [2, 0, 0], 'skutatoi only'));
+T('ds20', G => {}, (B, A) => V(is([tot(at(A, 'thistledown', 'hl')), tot(at(A, 'westdelve', 'df')), drawn(B, A, 'DS')], [1, 1, 1], '1 + 1 + card')));
+T('ds23', G => {}, (B, A) => is([tot(at(A, P.keep, 'va')), at(A, P.keep, 'va')[2]], [1, 1], 'any free settlement'), { pick: ms => ms.find(m => m.rid === P.keep), no: [G => ['shieldkeep', 'hallowmead', 'nabbrook', 'windmere'].forEach(r => { G.ctl[r] = 'G'; })] });
+
+// ================================================================ Night Court, character deck
+[['gc01', 'gcoil', 'die', 0], ['gc02', 'gcrown', 'eye', 1], ['gc03', 'gmaw', 3, 0], ['gc04', 'gwatch', 1, 1]].forEach(([id, k, v, r]) => T(id, G => {}, (B, A) => V(is(A.specIn, [k], 'put aside'), is([W.HUNT_SPECIAL[k].v, W.HUNT_SPECIAL[k].r || 0, W.HUNT_SPECIAL[k].stop], [v, r, 1], 'tile'))));
+const out = (t, f) => G => { G.F.loc = 'briarreach'; G.pool = [t]; allF(G); if (f) f(G); }, home = G => { G.F.loc = 'thistledown'; };
+T('gc05', out({ v: 2, r: 1 }), (B, A) => is([A.F.taint, A.F.hid], [2, false], 'like a hit')); T('gc05', out({ v: 'eye' }), (B, A) => is([A.F.taint, A.F.hid], [0, true], 'the Watch does nothing'), { no: [home] }); T('gc05', out({ sp: 'dlantern', v: -2 }, G => { G.F.taint = 5; }), (B, A) => is(A.F.taint, 5, 'an Empire tile does nothing'));
+T('gc06', out({ v: 3 }), (B, A) => is([A.F.taint, W.companions(A).length], [3, 7], 'all corruption'), { pick: ms => { ok(ms.every(m => m.t === 'taint'), 'gc06 offers only corruption'); return ms[0]; }, no: [home] }); T('gc06', out({ v: 'eye' }), (B, A) => is(A.F.taint, 0, 'Watch'));
+T('gc07', out({ v: 1 }, G => { offF(G, ['pell', 'hobb']); }), (B, A) => is([A.F.taint, W.companions(A).length], [0, 4], 'one companion falls'), { pick: ms => { ok(!ms.some(m => m.t === 'taint'), 'gc07 cannot be taken as corruption'); return null; }, no: [home] }); T('gc07', out({ v: 2 }, G => { offF(G, W.COMPANIONS); W.fixGuide(G); }), (B, A) => is(A.F.taint, 2, 'nobody left: corruption'));
+T('gc08', out({ v: 1 }), (B, A, d) => d.length !== 3 ? d.length + ' dice, not 3' : is(A.F.taint, d.slice(0, 3).filter(x => x >= 4).length, '3 dice, 4+'), { no: [home] }); T('gc08', out({ v: 1 }, G => { offF(G, W.COMPANIONS); W.fixGuide(G); }), (B, A, d) => d.length !== 3 ? d.length + ' dice, not 3' : is(A.F.taint, d.slice(0, 3).filter(x => x === 6).length, 'only a 6 with the last guide'));
+const fly = (G, i) => { G.F.prog = 2; G.F.loc = 'briarreach'; put(G, P.guldur, { pt: [2, 0, 1] }); G.C.voice = 'spire'; }, toRelic = (ms, G) => ms.find(m => m.t === 'nz' && m.to === G.F.loc) || ms.find(m => m.t === 'nzdone');
+T('gc09', fly, (B, A) => V(is(A.F.hid, false, 'revealed'), is(A.C.voice, 'spire', 'only wraiths move')), { pick: (ms, G) => { if (G.pend.h === 'nzmove') ok(!ms.some(m => m.t === 'cm' && m.c === 'voice'), 'gc09 moves wraiths only'); return toRelic(ms, G); }, no: [G => { G.F.prog = 0; }, G => { G.F.road = 1; }] }); T('gc09', fly, (B, A) => is(A.F.hid, true, 'no wraith there: hidden'), { pick: ms => ms.find(m => m.t === 'nzdone') });
+T('gc10', G => { G.F.prog = 1; }, (B, A) => V(is(W.REG[B.F.loc].adj.includes(A.F.loc), true, 'next region'), is([A.F.prog, A.F.hid], [1, true], 'still hidden, steps kept')), { no: [G => { G.F.prog = 0; }] });
+T('gc11', G => { fly(G); G.hb = { g: 2, d: 0 }; G.pool = [{ v: 1 }]; }, (B, A, d) => is(A.F.taint, d.includes(6) ? 1 : 0, 'watch roll'), { pick: (ms, G) => ms.find(m => m.v === 'hunt') || toRelic(ms, G), no: [G => { G.F.prog = 0; }] }); T('gc11', G => { fly(G); allF(G); G.table.D = ['dc08']; }, (B, A) => is(A.table.D, [], 'or a card leaves the table'), { pick: (ms, G) => ms.find(m => m.v === 'dc08') || toRelic(ms, G) });
+[[0, 2], [3, 2], [4, 1], [8, 1]].forEach(([a, k]) => T('gc12', G => { G.F.hid = false; G.F.taint = a; }, (B, A) => is(A.F.taint, a + k, 'corruption from ' + a), { no: [G => {}] }));
+['taint', 'fall'].forEach(v => T('gc13', G => { G.F.hid = false; offF(G, W.COMPANIONS.filter(c => c !== 'darian')); W.fixGuide(G); }, (B, A) => is([A.F.taint, A.C.darian], v === 'taint' ? [2, 'F'] : [0, 'dead'], v), { pick: ms => ms.find(m => m.v === v), no: [G => {}] })); T('gc13', G => { G.F.hid = false; offF(G, W.COMPANIONS); W.fixGuide(G); }, (B, A) => is(A.F.taint, 1, '1 with the last guide'));
+[[2, 2], [3, 3], [1, 1], [0, 0], ['eye', 0]].forEach(([v, n]) => T('gc14', G => { G.F.hid = false; G.F.loc = 'briarreach'; allF(G); G.pool = [{ v: v, r: 1 }]; }, (B, A) => is([W.companions(A).length, Object.keys(A.C).filter(c => A.C[c] === 'briarreach').length, A.F.taint], [7 - n, n, 0], 'leave ' + v), { no: [G => {}] })); T('gc14', G => { G.F.hid = false; offF(G, W.COMPANIONS); W.fixGuide(G); }, (B, A) => is(A.F.taint, 1, '1 with the last guide'));
+[['gc15', 'sorrow'], ['gc16', 'crows']].forEach(([id, k]) => T(id, G => {}, (B, A) => { const G = clone(A); G.F.prog = 1; G.F.hid = true; G.phase = 'company'; G.pend = null; W.declare(G, 'lanternvale'); return V(is(A.table.G, [id], 'table'), is(G.table.G, [], 'ends when the Relic is declared at home')); }));
+if (!only || only === 'GC') {
+  { const G = base(4); allF(G); G.table.G = ['gc15']; G.hand.D = ['dc01', 'ds01']; G.pend = null; W.resolveTile(G, { v: 3 }, 'hunt', 1); W.performMove(G, { t: 'absorb', c: 'orrin' }); eq([G.C.orrin, G.pend && G.pend.side], ['dead', 'G'], 'sorrow: the Court is asked'); W.performMove(G, W.validMoves(G).find(m => m.v === 'hand')); eq(G.disc.includes('dc01'), true, 'sorrow: a character card goes'); }
+  { const G = base(4); G.table.G = ['gc16']; G.hb.g = 2; G.pool = [{ v: 1 }]; dice(5); W.companyMove(G); eq(G.pend.d.k, 'crows', 'omens: asked before the roll'); W.performMove(G, W.validMoves(G).find(m => m.v === 1)); W.d6 = D6; eq([G.pend && G.pend.h, G.hb.d, G.table.G.length], ['damage', 1, 0], 'omens: a 5 hits with +1'); }
+  { const go = (to, prog) => { const G = base(4); G.table.G = ['gc17']; G.F.loc = 'briarreach'; G.F.prog = prog; G.phase = 'company'; G.pool = [{ v: 2, r: 1 }]; W.declare(G, to); return G; }; let G = go('quarryglen', 2); eq(G.pend && G.pend.d.k, 'thing', 'the Thing: a walk through its halls'); W.performMove(G, W.validMoves(G).find(m => m.v === 1)); eq(G.pend && [G.pend.h, G.pend.d.dmg], ['damage', 2], 'the Thing: one tile'); ok(!go('nbrass', 2).pend, 'the Thing sleeps when the walk goes round'); } }
+T('gc17', G => {}, (B, A) => is(A.table.G, ['gc17'], 'table'));
+T('gc18', G => {}, (B, A) => is([A.hb.g - B.hb.g, A.dice.G.length], [3, B.dice.G.length - 3], '3 dice to the box'), { face: 'E' }); T('gc18', G => {}, (B, A) => is(A.hb.g - B.hb.g, 1, 'or fewer'), { face: 'E', pick: (ms, G) => G.pend.d.got.length ? ms.find(m => m.t === 'eskip') : null });
+T('gc19', G => { put(G, P.bridge, { pt: [2, 0, 3] }); put(G, P.cap, { au: [5, 0, 0] }); }, (B, A, d) => V(is(d.length, 3, 'a die per wraith'), is(at(A, P.cap, 'au')[0], 5 - d.filter(x => x >= 5).length, '5+')), { no: [G => { put(G, P.bridge, { pt: [2, 0, 0] }); put(G, P.cap, { au: [5, 0, 0] }); }, G => { put(G, P.guldur, { pt: [2, 0, 3] }); put(G, P.cap, { au: [5, 0, 0] }); }] });
+T('gc19', G => { put(G, P.bridge, { pt: [2, 0, 7] }); put(G, P.cap, { au: [8, 0, 0] }); }, (B, A, d) => is(d.length, 5, 'at most 5 dice'));
+const siegeP = (n, c) => G => { war(G, COURT); G.IN[P.cap] = { au: [5, 0, 0] }; put(G, P.cap, { [n]: [9, 1, 0] }); if (c) G.C[c] = P.cap; };
+function threeRounds(id, pos, no) {   // the Empire holds two cards it could play; everybody misses
+  const asked = []; T(id, G => { pos(G); G.hand.D = ['ds01', 'ds02']; asked.length = 0; }, (B, A) => { const b = A.pend && A.pend.h === 'battle' && A.pend.d; return b ? V(is([b.as, b.siege, b.round, b.ext, b.stage], ['G', true, 3, 0, 'extend'], 'three rounds of storm without a cataphract stepping down'), is(asked, [2, 3], 'rounds in which the Empire may play a card')) : 'no battle'; },
+    { rolls: [1, 1, 1], no, stop: G => G.pend.h === 'battle' && G.pend.d.stage === 'extend', pick: (ms, G) => { const p = G.pend; if (p.h === 'battle' && p.d.stage === 'dcard') { asked.push(p.d.round); return ms.find(m => !m.c); } return null; } });
+  T(id, G => { pos(G); G.hand.D = ['ds01']; G.C.pell = P.cap; asked.length = 0; }, () => is(asked[0], 1, 'with a companion there also in the first'), { rolls: [1, 1, 1], stop: G => G.pend.h === 'battle' && G.pend.d.stage === 'extend', pick: (ms, G) => { const p = G.pend; if (p.h === 'battle' && p.d.stage === 'dcard') { asked.push(p.d.round); return ms.find(m => !m.c); } return null; } });
 }
-for (let g = 0; g < 400 && Object.keys(res).length < 96; g++) {
-  const G = W.newGame({ seed: 9000 + g * 131 }); W.AI.s = 300 + g; let k = 0;
-  while (!G.win && k++ < 3000) {
-    const s = W.sideToAct(G);
-    if (G.phase === 'act' && !G.pend && G.act === s) {
-      const i = G.used[s].indexOf(false);
-      if (i >= 0) for (const c of W.CARDS) {
-        if (res[c.id] === 'PASS' || c.deck[0] !== s) continue;
-        const T = clone(G), dk = T.deck[c.deck], at = dk.indexOf(c.id), hi = T.hand[s].indexOf(c.id);
-        if (hi < 0) { if (at < 0) continue; dk.splice(at, 1); if (T.hand[s].length) dk.push(T.hand[s].pop()); else continue; T.hand[s].push(c.id); }
-        const hero = (/^(darian|sylwen|brokk)/.exec(c.pre) || [])[0];   // the computer seldom sends these three out: put the hero beside a Court army, at home for the smith
-        if (hero && T.C[hero] === 'F') { T.C[hero] = hero === 'sylwen' ? (W.REGIONS.find(r => !T.A[r.id] && r.adj.some(x => W.armyAt(T, x, 'G'))) || {}).id : { darian: 'citadel', brokk: 'hammerdeep' }[hero]; if (T.F.guide === hero) W.fixGuide(T); }
-        T.dice[s][i] = 'E';
-        if (!W.validMoves(T).some(m => m.t === 'die' && m.a === 'card' && m.c === c.id && m.i === i)) continue;
-        const B = clone(T); B.hand[s] = B.hand[s].filter(x => x !== c.id);
-        W.performMove(T, { t: 'die', i, a: 'card', c: c.id }); resolve(T, s, B);
-        const r = check(c, s, B, T), inv = W.checkInvariants(T);
-        if (!r && !inv.length) res[c.id] = 'PASS'; else { why[c.id] = r || inv.join('; '); res[c.id] = res[c.id] || 'FAIL'; }
-      }
-    }
-    W.performMove(G, W.AI.move(G, 'normal'));
-  }
-}
-// combat halves
-const OPF = { plus: 'plus', dice: 'dice', lead: 'lead', shield: 'shield', hit: 'hit', minus: 'minus', nolead: 'nolead', reroll: 'reroll', stop: 'stop', siege: 'siege', charge: 'plus' };
-let cbPass = 0; const cbFail = [];
-W.CARDS.forEach(c => {
-  const role = c.cb.need === 'def' ? 'def' : 'att', B = { cards: {}, round: 1 }; B.cards[role] = c.id;
-  if (c.cb.op === 'cancel') { const other = W.CARDS.find(x => x.cb.op === 'plus'); B.cards[role === 'att' ? 'def' : 'att'] = other.id; const m = W.ENG && 0 || W.cardOps({}, B); const foe = role === 'att' ? 'def' : 'att'; (m[foe].plus === 0 ? cbPass++ : cbFail.push(c.id + ' cancel failed')); return; }
-  const m = W.cardOps({}, B), f = OPF[c.cb.op], side = c.cb.op === 'minus' || c.cb.op === 'nolead' ? (role === 'att' ? 'def' : 'att') : role;
-  (m[side][f] > 0 ? cbPass++ : cbFail.push(c.id + ' ' + c.cb.op));
-});
-const pass = Object.values(res).filter(x => x === 'PASS').length;
-W.CARDS.forEach(c => { if (res[c.id] !== 'PASS') console.log('CARD', c.id, c.n, res[c.id] || 'NEVER PLAYABLE', why[c.id] || ''); });
-cbFail.forEach(x => console.log('COMBAT', x));
-console.log(`cards-test: event halves ${pass}/96 PASS, combat halves ${cbPass}/96 PASS`);
-process.exit(pass === 96 && cbPass === 96 ? 0 : 1);
+threeRounds('gc20', siegeP('pt', 'marshal'), [siegeP('pt'), G => { siegeP('pt', 'marshal')(G); G.C.marshal = 'spire'; }]);
+T('gc21', G => { G.C.vael = P.tower; }, (B, A) => { const r = [is(A.table.G, ['gc21'], 'table')], G = clone(A); G.pend = null; G.hand.G = ['gc12']; G.F.hid = false; ready(G, 'G', 'E'); const n = G.deck.GC.length + G.deck.GS.length; W.performMove(G, { t: 'die', i: 0, a: 'card', c: 'gc12' }); run(G); r.push(is(n - G.deck.GC.length - G.deck.GS.length, 1, 'draws after a Decree card')); const H = clone(A); H.pend = null; ready(H, 'D', 'M'); r.push(is(W.validMoves(H).filter(m => m.a === 'dropt').every(m => m.lamp === 1) && W.validMoves(H).some(m => m.a === 'dropt'), true, 'any die and a Lamp')); W.performMove(H, W.validMoves(H).find(m => m.a === 'dropt')); r.push(is([H.table.G.length, H.lamps.D], [0, 2], 'ended')); const K = clone(A); K.pend = null; K.C.vael = 'dead'; W.tableCheck(K); r.push(is(K.table.G, [], 'ends with Hierax')); return V(...r); }, { no: [G => {}] });
+T('gc22', G => { G.C.vael = P.tower; }, (B, A) => { const r = [is(A.table.G, ['gc22'], 'table')], G = clone(A); W.wake(G, 'va', 'card'); r.push(is(G.pol.va.a, false, 'a card cannot wake it')); W.moveChar(G, 'pell', P.keep); r.push(is(G.pol.va.a, true, 'a companion can')); W.tableCheck(G); r.push(is(G.table.G, [], 'then it ends')); return V(...r); }, { no: [G => {}, G => { G.C.vael = P.tower; G.pol.va.a = true; }] });
+T('gc23', G => { war(G, ['pt']); put(G, P.bridge, { pt: [2, 0, 1] }); put(G, P.guldur, { pt: [3, 0, 1] }); }, (B, A) => is([W.units(A.A[P.bridge]) || 0, W.units(A.A[P.guldur]) || 0], [0, 0], 'two armies ride'), { pick: (ms, G) => G.pend.h === 'nzmove' ? ms.find(m => m.t === 'nzdone') : ms.filter(m => m.t === 'mv' && [P.bridge, P.guldur].includes(m.from)).sort((a, b) => W.units(b.u) - W.units(a.u))[0] || ms.find(m => m.t === 'eskip') });
+T('gc23', G => { war(G, ['pt']); put(G, P.bridge, { pt: [2, 0, 1] }); put(G, P.cap, { au: [2, 0, 0] }); }, (B, A) => is(A.pend && A.pend.h, 'battle', 'or one attacks'), { stop: G => G.pend.h === 'battle', pick: (ms, G) => G.pend.h === 'nzmove' ? ms.find(m => m.t === 'nzdone') : ms.find(m => m.t === 'eatk') });
+T('gc24', G => { war(G, ['pt']); put(G, P.bridge, { pt: [3, 0, 0] }); G.C.marshal = P.bridge; }, (B, A) => is([A.R.pt[2] - B.R.pt[2], A.C.marshal === P.bridge], [-2, false], '2 wraiths, then the army marches'), { pick: ms => ms.find(m => m.v === 'raise') || ms.find(m => m.t === 'mv' && W.units(m.u) === 3), no: [G => {}] });
+
+// ================================================================ Night Court, strategy deck
+T('gs01', G => { G.ctl.oakthrone = 'G'; put(G, 'silverbough', { gr: [4, 0, 0] }); put(G, 'lanternvale', { gr: [6, 1, 0] }); }, (B, A, d) => V(is(d.length, 9, '4 and 5 dice'), is(tot(at(A, 'silverbough', 'gr')) + tot(at(A, 'lanternvale', 'gr')), 11 - d.filter(x => x === 6).length, 'each 6')), { no: [G => put(G, 'silverbough', { gr: [4, 0, 0] })] });
+threeRounds('gs02', G => { siegeP('cv')(G); G.C.vael = P.tower; }, [siegeP('cv'), G => { siegeP('pt')(G); G.C.vael = P.tower; }]);
+T('gs03', G => { siegeP('pt')(G); G.IN[P.cap] = { au: [3, 0, 2] }; }, (B, A) => { const r = [is(A.IN[P.cap].au, [3, 0, 1], '1 strategos falls'), is(A.table.G, ['gs03'], 'table')], G = clone(A), b = { as: 'G', ds: 'D', from: P.cap, to: P.cap, siege: true, round: 1, cards: {} }; r.push(W.combatOK(G, b, 'D', 'ds02') && 'the Empire may play a battle card there'); const K = clone(A); K.IN = {}; W.tableCheck(K); r.push(is(K.table.G, [], 'ends with the siege')); const H = clone(A); H.pend = null; ready(H, 'D', 'W'); r.push(!W.validMoves(H).some(m => m.a === 'dropt') && 'an Any die cannot end it'); ready(H, 'D', 'C'); r.push(W.validMoves(H).some(m => m.a === 'dropt') && 'any die ends it'); H.C.orrin = P.cap; r.push(!W.validMoves(H).some(m => m.a === 'dropt') && 'any die with the lamplighter there'); return V(...r); }, { no: [G => put(G, P.cap, { au: [3, 0, 2] })] });
+T('gs04', G => war(G, COURT), (B, A) => is(A.dice.D.filter((f, i) => f === 'W' && !A.used.D[i]).length, 0, 'no Any die left'), { no: [G => war(G, ['pt', 'cv'])] });
+if (!only || only === 'GS') { const G = base(1); war(G, COURT); deal(G, 'gs04'); ready(G, 'G', 'A'); G.dice.D = ['W', 'C', 'W']; G.used.D = [false, false, false]; W.performMove(G, { t: 'die', i: 0, a: 'card', c: 'gs04' }); eq(G.used.D, [true, false, true], 'gs04 discards every unused Any die'); }
+T('gs05', G => {}, (B, A) => { const r = [is(A.table.G, ['gs05'], 'table')], G = clone(A); G.pend = null; ready(G, 'D', 'M'); const dip = W.validMoves(G).filter(m => m.a === 'dip' && !m.h).map(m => m.n); r.push(is([...new Set(dip)], ['gr'], 'only the awake nation')); W.attackedNations(G, { au: [1, 0, 0] }, 'attacked', P.cap); r.push(is(G.table.G, [], 'ends after an attack')); return V(...r); });
+T('gs06', G => { G.C.darian = P.cap; G.pol.au = { s: 1, a: true }; G.F.loc = 'briarreach'; put(G, P.cap, { au: [2, 0, 1] }); }, (B, A) => V(is(A.pol.au.s, 2, 'one step back'), is(tot(at(A, P.cap, 'au')) + at(A, P.cap, 'au')[2], 2, 'one figure less')), { no: [G => { G.F.loc = 'briarreach'; }, G => { G.F.loc = P.cap; war(G, ['au']); }] });
+T('gs07', G => { put(G, P.guldur, { pt: [4, 0, 1] }); put(G, 'mirelea', { pt: [1, 0, 0] }); war(G, ['pt']); put(G, 'emberholt', { pt: [2, 0, 0] }); }, (B, A) => V(is([W.units(A.A.emberholt), W.units(A.A[P.guldur]) || 0], [6, 0], 'joins an army up to 3 regions away'), is(W.units(A.A.mirelea), 1, 'picks up nobody')), { pick: ms => ms.find(m => m.t === 'mv' && m.from === P.guldur && m.to === 'emberholt' && W.units(m.u) === 4), no: [G => put(G, P.guldur, { pt: [4, 0, 1] })] });
+T('gs07', G => { war(G, ['pt']); put(G, P.guldur, { pt: [4, 0, 1] }); put(G, 'windmere', { pt: [2, 0, 0] }); }, (B, A) => is(W.units(A.A.windmere), 6, 'a full 3 regions'), { pick: ms => ms.find(m => m.t === 'mv' && m.to === 'windmere' && W.units(m.u) === 4) });
+T('gs08', G => { war(G, ['pt']); put(G, P.guldur, { pt: [4, 0, 0] }); put(G, 'mirelea', { pt: [1, 0, 0] }); put(G, 'glimwash', { pt: [2, 0, 0] }); put(G, P.mine, { pt: [2, 0, 0] }); }, (B, A) => is(Object.keys(A.A).length, 2, 'two armies have joined others'), { no: [G => put(G, P.guldur, { pt: [4, 0, 1] })] });
+T('gs09', G => { war(G, COURT); [P.guldur, P.mine, 'spire', P.tower, 'saltfang'].forEach(r => put(G, r, { pt: [1, 0, 0] })); }, (B, A) => is(Object.keys(B.A).filter(r => !A.A[r]).length, 4, 'up to 4 armies'), { pick: (ms, G) => ms.find(m => m.t === 'mv' && [P.guldur, P.mine, 'spire', P.tower, 'saltfang'].includes(m.from) && !G.A[m.to]), no: [G => { war(G, ['pt']); put(G, 'spire', { pt: [2, 0, 0] }); }] });
+T('gs10', G => { war(G, ['sh']); put(G, 'saltfang', { sh: [6, 0, 0] }); put(G, P.port, { au: [1, 0, 0] }); }, (B, A) => { const b = A.pend && A.pend.h === 'battle' && A.pend.d; return b ? is([b.from, b.to, b.toEnd], ['saltfang', P.port, 1], 'attack from the sea, no way back') : 'no battle'; }, { stop: G => G.pend.h === 'battle', pick: ms => ms.find(m => m.t === 'eatk' && m.to === P.port), no: [G => put(G, 'saltfang', { sh: [6, 0, 0] }), G => { war(G, ['sh']); }] }); T('gs10', G => { war(G, ['sh']); put(G, 'saltfang', { sh: [6, 0, 0] }); }, (B, A) => is([W.units(A.A[P.port]), W.controller(A, P.port)], [6, 'G'], 'lands and takes it'), { pick: ms => ms.find(m => m.t === 'mv' && m.to === P.port && W.units(m.u) === 6) });
+T('gs11', G => { war(G, ['cv']); put(G, 'nbrass', { cv: [3, 1, 0] }); put(G, 'sbrass', { cv: [1, 0, 0] }); }, (B, A) => is([W.units(A.A.barleycombe), (W.units(A.A.nbrass) || 0) + (W.units(A.A.sbrass) || 0)], [6, 1], '2 new and up to 4 from the towns'), { pick: ms => ms.find(m => m.rid === 'barleycombe'), no: [G => put(G, 'nbrass', { cv: [3, 1, 0] })] });
+T('gs12', G => { G.C.marshal = P.guldur; }, (B, A) => is([A.C.marshal, at(A, P.north, 'pt')], [P.north, [2, 1, 0]], 'he and 3 units in the north'), { no: [G => {}] });
+[['gs13', 'cv'], ['gs14', 'pt']].forEach(([id, n]) => T(id, G => { war(G, [n]); put(G, P.bridge, { sh: [1, 0, 0] }); }, (B, A) => is(tot(at(A, P.bridge, n)), 1, '1 unit with any army'), { no: [G => { G.pol[n].s = 1; put(G, P.bridge, { sh: [1, 0, 0] }); }, G => war(G, [n])] }));
+T('gs15', G => { war(G, ['pt']); put(G, 'spire', { pt: [1, 0, 0] }); put(G, P.guldur, { pt: [3, 0, 0] }); }, (B, A) => is(at(A, 'spire', 'pt')[1] + at(A, P.guldur, 'pt')[1], 2, '2 cataphracts'), { no: [G => put(G, 'spire', { pt: [3, 0, 0] })] });
+T('gs16', G => { G.C.vael = P.tower; }, (B, A) => is([at(A, 'nbrass', 'cv')[0], at(A, 'sbrass', 'cv')[0], tot(at(A, P.tower, 'cv'))], [2, 2, 2], '2 + 2 + 2'), { no: [G => {}] });
+T('gs17', G => {}, (B, A) => { const rs = Object.keys(A.A); return V(is(rs.map(r => A.A[r].sh), [[2, 0, 0], [2, 0, 0], [2, 0, 0]], '3 settlements'), rs.some(r => W.REG[r].nat !== 'sh' || !W.isSettle(r)) && 'not a settlement of theirs'); });
+T('gs18', G => { G.C.queen = P.cap; G.C.kestrel = 'dead'; }, (B, A) => is(at(A, 'wraithpass', 'pt'), [5, 0, 1], '5 and a wraith'), { no: [G => {}] });
+[P.gram, P.mine].forEach(x => T('gs19', G => {}, (B, A) => is([tot(at(A, x, 'pt')), at(A, x, 'pt')[2]], [2, 1], '2 units and a wraith'), { pick: ms => ms.find(m => m.rid === x) }));
+T('gs20', G => {}, (B, A) => is([at(A, P.guldur, 'pt'), at(A, P.peak, 'pt')], [[3, 0, 0], [3, 0, 0]], '3 + 3'));
+T('gs21', G => war(G, ['sh']), (B, A) => { const rs = Object.keys(A.A); return V(is(rs.length, 1, 'one region'), is(A.A[rs[0]].sh, [5, 0, 0], '5'), W.REG[rs[0]].x < 900 && W.REG[rs[0]].nat === 'sh' && 'not on the eastern edge'); }, { no: [G => {}] });
+T('gs22', G => {}, (B, A) => is([P.north, P.moor, P.hills, P.trolls].map(r => at(A, r, 'pt')), [[1, 0, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0]], '1, 1, 1 and a cataphract'));
+T('gs23', G => war(G, COURT), (B, A) => is([at(A, 'cinderplain', 'sh'), at(A, 'ashfields', 'pt')], [[5, 0, 0], [5, 0, 0]], '5 + 5'), { no: [G => war(G, ['pt', 'sh'])] });
+T('gs24', G => war(G, ['pt']), (B, A) => { const rs = Object.keys(A.A); return V(is(rs.map(r => A.A[r].pt), [[2, 0, 0], [2, 0, 0], [2, 0, 0]], '3 strongholds'), rs.some(r => W.REG[r].set !== 'strong') && 'not a stronghold'); }, { no: [G => {}] });
+
+// ================================================================ the battle halves
+if (!only || only === 'CB') require('./battle-cards-test.js')({ W, ok, eq, base, put, war, clone, dice, D6, P });
+const miss = W.CARDS.filter(c => (!only || c.deck === only) && !(done[c.id] >= 3)).map(c => c.id); if (only !== 'CB') ok(!miss.length, 'not played three times: ' + miss.join(' '));
+if (process.env.EXPORT) require('fs').writeFileSync(process.env.EXPORT, JSON.stringify(dump));   // the positions, for tools/cards-page.js
+console.log(`cards-test ${only || 'all'}: ${pass} passed, ${fail} failed, ${Object.keys(done).length} cards each at least 3 times`);
+process.exit(fail ? 1 : 0);

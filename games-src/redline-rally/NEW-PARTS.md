@@ -62,7 +62,7 @@ play cards may have lost: 1 (could not be paid: thrown away, a flip instead) and
 | gas | Full gas | Full gas. | +1 speed for every flip you made this turn. All or nothing. |  |
 
 ## Garage cards: 48 kinds, two of each. Card string 'u:' + id (the heat card g17 becomes a plain 'H')
-Every family needs its own part picture and colour; advanced cards need a small mark. Two values = show both ("1 or 3"). "ours" = number not public, made in the same kind.
+Every family needs its own part picture and colour; advanced cards need a small mark. Two values = show both ("1 or 3"). All numbers are the published ones.
 | id | Family | Text on the card | Set | |
 |---|---|---|---|---|
 | g1 | Four-Wheel Drive | Speed 4. +1 speed card from the deck. | regular |  |
@@ -70,7 +70,7 @@ Every family needs its own part picture and colour; advanced cards need a small 
 | g3 | Four-Wheel Drive | +1 speed card from the deck. Cool 3. | regular |  |
 | g4 | Body | Speed 3. Drop 2 stress. | regular |  |
 | g5 | Body | Speed 5. Drop 1 stress. | regular |  |
-| g6 | Body | Speed 1. Drop 3 stress. | regular | ours |
+| g6 | Body | Speed 1. Drop 3 stress. | regular |  |
 | g7 | Brakes | Speed 1, 2, 3 or 4. Pay 1 heat. | regular |  |
 | g8 | Brakes | Speed 1 or 3. | regular |  |
 | g9 | Brakes | Speed 2 or 4. | regular |  |
@@ -79,8 +79,8 @@ Every family needs its own part picture and colour; advanced cards need a small 
 | g12 | Cooling | Speed 1. Cool 2. | regular |  |
 | g13 | Cooling | Speed 3. Cool 1. | regular |  |
 | g14 | Revs | Speed 1. Slipstream +2. | regular |  |
-| g15 | Revs | Speed 2. Slipstream +1. | regular | ours |
-| g16 | Revs | Speed 3. Slipstream +1. | regular | ours |
+| g15 | Revs | Speed 2. Slipstream +2. | regular |  |
+| g16 | Revs | Speed 3. Slipstream +2. | regular |  |
 | g17 | Spare Heat | Works like any heat card. It starts in your deck. | regular |  |
 | g18 | Body | Speed 6. Pay 1 heat. Drop 3 stress. | advanced |  |
 | g19 | Body | Speed 2. Scrap 2. Cool 1. Drop 1 stress. | advanced |  |
@@ -93,10 +93,10 @@ Every family needs its own part picture and colour; advanced cards need a small 
 | g26 | Quick Pedal | Speed 3. Scrap 3. Quick play. | advanced |  |
 | g27 | Quick Pedal | Speed 4. Pay 1 heat. Cool 1. Quick play. | advanced |  |
 | g28 | Quick Pedal | Speed 1. Scrap 5. Quick play. Full gas. | advanced |  |
-| g29 | Revs | +1 speed card from the deck. Slipstream +1. | advanced | ours |
+| g29 | Revs | +1 speed card from the deck. Slipstream +3. | advanced |  |
 | g30 | Revs | Speed 1. Pay 1 heat. Slipstream +3. | advanced |  |
 | g31 | Revs | Speed 1 or 2. Slipstream +1. | advanced |  |
-| g32 | Suspension | Speed 3. Scrap 1. Comes back. | advanced | ours |
+| g32 | Suspension | Speed 2. Drop 1 stress. Comes back. | advanced |  |
 | g33 | Suspension | Speed 2. Cool 1. Comes back. | advanced |  |
 | g34 | Suspension | Speed 4. Comes back. | advanced |  |
 | g35 | Suspension | Speed 1. Slipstream +1. Comes back. | advanced |  |
@@ -105,14 +105,14 @@ Every family needs its own part picture and colour; advanced cards need a small 
 | g38 | Tyres | Speed 2. Corner limits -1. Cool 3. | advanced |  |
 | g39 | Tyres | Speed 3. Corner limits -1. Cool 2. | advanced |  |
 | g40 | Tyres | +2 speed cards from the deck. Corner limits +2. | advanced |  |
-| g41 | Tyres | Speed 4. Corner limits -1. Cool 1. | advanced | ours |
+| g41 | Tyres | +1 speed card from the deck. Corner limits +1. Cool 1. Slipstream +1. | advanced |  |
 | g42 | Turbo | Speed 7. Pay 2 heat. Cool 3. | advanced |  |
 | g43 | Turbo | Speed 8. Pay 1 heat. Scrap 6. | advanced |  |
 | g44 | Wings | Speed 4. Pay 1 heat. Scrap 2. Corner limits +2. | advanced |  |
 | g45 | Wings | Speed 3. Pay 1 heat. Scrap 2. Corner limits +2. | advanced |  |
 | g46 | Wings | Speed 6. Pay 2 heat. Corner limits +3. | advanced |  |
 | g47 | Four-Wheel Drive | +1 speed card from the deck. Full gas. | advanced |  |
-| g48 | Four-Wheel Drive | +2 speed cards from the deck. Scrap 1. | advanced | ours |
+| g48 | Spare Heat | Works like any heat card. It starts in your deck. | advanced |  |
 
 Shown: in the market before the race, in my hand, on the table when played, in my car's card list (tap a car: its garage cards, open to all). A season adds one card per race.
 
@@ -159,15 +159,15 @@ Screens: season start (the races as a row), event card before each race, one gar
 | id | Season, race | Circuit | Event | Text | Sponsor cards at the start | Press at corner | |
 |---|---|---|---|---|---|---|---|
 | e1 | 1, 1 | Foxmoor Park | Grandstand Opening | The first three cars to finish lap 1 get a sponsor card. | 2 | 1 | published |
-| e2 | 1, 2 | Red Canyon | Record Attempt | The first car to reach speed 15 in one turn gets 2 sponsor cards. | 1 | 4 | ours |
-| e3 | 1, 3 | Lagoon Straight | Drivers on Strike | One lap less. The winner gets 2 extra points. | 1 | 2 | rule published, setup ours |
-| e4 | 2, 1 | Lagoon Straight | Bigger Engines | Everyone has 1 heat more in the engine. | 1 | 3 | rule published, setup ours |
-| e5 | 2, 2 | Foxmoor Park | Press Day | The press waits at two corners. | 1 | 2 and 5 | ours |
-| e6 | 2, 3 | Riviera Coast | Long Night in the Garage | Everyone picks 2 garage cards before this race. | 1 | 3 | ours |
-| e7 | 3, 1 | Red Canyon | A New Main Sponsor | Everyone starts with 3 sponsor cards. | 3 | 1 | rule published, setup ours |
-| e8 | 3, 2 | Foxmoor Park | Live on the Radio | Everyone holds 8 cards instead of 7. | 1 | 4 | ours |
-| e9 | 3, 3 | Riviera Coast | Safety First | 2 heat less, 1 stress card less, and a hand of 6. | 1 | 2 | rule published, setup ours |
-| e10 | 3, 4 | Lagoon Straight | The Final Show | The first car to finish each lap but the last gets a sponsor card. | 2 | 1 | ours |
+| e2 | 1, 2 | Red Canyon | Record Attempt | Every time you reach speed 15 you get a sponsor card. | 1 | 2 | published |
+| e3 | 1, 3 | Lagoon Straight | Drivers on Strike | One lap less. The winner gets 2 extra points. | 1 | 3 | published |
+| e4 | 2, 1 | Lagoon Straight | Bigger Engines | Everyone has 1 heat more in the engine. | 2 | 2 | published |
+| e5 | 2, 2 | Foxmoor Park | Full House | One lap more, and everyone holds 8 cards instead of 7. | 1 | 3 and 5 | published |
+| e6 | 2, 3 | Riviera Coast | A Word with the Jury | The first three each get 1 extra point. | 1 | 3 | published |
+| e7 | 3, 1 | Red Canyon | A New Main Sponsor | Everyone starts with 3 sponsor cards. | 3 | 1 | published |
+| e8 | 3, 2 | Foxmoor Park | Live on the Radio | Pass 3 cars in one turn: you get a sponsor card. | 1 | 2 and 4 | published |
+| e9 | 3, 3 | Riviera Coast | Safety First | 2 heat less, 1 stress card less, and a hand of 6. | 1 | 4 | published |
+| e10 | 3, 4 | Lagoon Straight | The Final Show | 1 stress card more. Spin, and you are out of the race with 0 points. | 0 | 1 | published |
 
 Press corner (`G.press` = corner spaces): reporters stand there. Tap: "Cross this corner by slipstream, or 2 or more above its limit: get a sponsor card. Not if you spin."
 

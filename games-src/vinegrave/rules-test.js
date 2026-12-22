@@ -1,10 +1,10 @@
 // Whole AI games at every player count and alone, with the invariants checked after every move. The single rules are in logic-test.js.
-// node rules-test.js [games]
+// node rules-test.js [games] [from]      from = the first game number, to run parts side by side
 const VG = require('./src/engine.js'), VAI = require('./src/ai.js'), V = VG.V;
 let fails = 0; const ok = (c, msg) => { if (!c) { fails++; console.log('FAIL', msg); } };
 // ---- full games
 const N = +process.argv[2] || 60; let stuck = 0, illegal = 0, errs = 0, games = 0; const tot = {}, len = [], wins = {};
-for (let g = 0; g < N; g++) {
+const FROM = +process.argv[3] || 0; for (let g = FROM; g < FROM + N; g++) {
   const np = [1, 2, 3, 4][g % 4], solo = np === 1, lv = ['easy', 'normal', 'hard'];
   const seats = Array.from({ length: np }, (_, i) => ({ name: 'P' + i, ai: lv[(g + i) % 3] }));
   const G = VG.newGame({ np, seed: 1000 + g, side: g % 8 < 4 ? 1 : 2, seats, solo, rivalLevel: lv[g % 3] }); let steps = 0;

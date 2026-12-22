@@ -2,7 +2,7 @@
 
 Every rule of the published rulebook (its name is deliberately not written), numbered. Each id has one headless assertion in `logic-test.js`
 against the real engine; the expected numbers are the published ones. `node logic-test.js --md > RULES-CHECKLIST.md` writes this list.
-What is still our own (card, place, guardian and idol lists; a few step points) stands in rules-notes.md.
+The cards, places, guardians, idols and extras are compared one by one in `card-test.js`.
 
 
 ## A. Setup

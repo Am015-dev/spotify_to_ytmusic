@@ -12,9 +12,12 @@ var TT_TEST = {};
   function fillArt(root) { root.querySelectorAll('.art[data-s]').forEach(function (el) { TTA.fill(el, el.dataset.s); }); }
   function bgSlot(el, stem) { var u = TTA.url(stem); if (u && el) { el.style.backgroundImage = 'url("' + u + '")'; } }
   function delay() { return typeof window.AIDELAY === 'number' ? window.AIDELAY : 850; }
-  function stg() { return U.first ? U.first.stage : 0; }   // staged first game (first-ui.js): 1 to 4, else 0
-  function tell(c) { var t = describe(c); return stg() && stg() < 4 ? t.replace(/(, )?free if you own a chain symbol/, '') : t; }   // links are not taught before stage 4
-  function legal(G) { return U.first ? TT_FG.legal(G) : E.validMoves(G); }
+  function stg() { return U.first ? U.first.stage : 0; }   // first game (first-ui.js): the age that is explained, 1 to 3, else 0
+  function tell(c) {   // the first game: which card the link comes from, and guilds in fewer words
+    var t = describe(c); if (!stg()) return t;
+    if (c.guild && c.guild.coin && !c.guild.per3 && c.guild.cols[0] !== 'wonder') return '1 point and 1 coin per ' + colList(c.guild.cols) + ' card in the richer city';
+    return t.length > 64 ? t.replace(/, free if you own a chain symbol/, '') : t.replace('a chain symbol', TT.CARDS.filter(function (x) { return x.gives === c.from; }).map(function (x) { return x.nm; })[0] || 'its card'); }
+  function legal(G) { return E.validMoves(G); }
   function isAI(p) { return U.mode === 'watch' ? true : U.mode === 'cpu' ? p === 1 : false; }
   function name(p) { return U.mode === 'cpu' ? (p === 0 ? 'You' : (U.rivalName || (U.camp ? U.camp.opponent.name : 'Rival'))) : U.mode === 'two' ? 'Player ' + (p + 1) : (p === 0 ? 'Gold' : 'Teal') + ' (' + U.lvl + ')'; }
   // FIXED2: every line the player has to read during play is 8 words or fewer (counted like phone-check: words of 2+ letters)
@@ -132,8 +135,8 @@ var TT_TEST = {};
   var SUF = ["owners'", "lenders'", "trates'", "cians'", "chants'", "olars'", "ilders'", 'house', 'blower', 'gazers', 'ground', 'arium', 'ecary', 'nade', 'acks', 'enal', 'tain', 'ment', 'ory', 'dens', 'ber', 'side', 'sure', 'toms'];
   function nmHy(nm) { return esc(nm).split(' ').map(function (w) { if (w.length < 7) return w; for (var i = 0; i < SUF.length; i++) { var k = w.toLowerCase().lastIndexOf(SUF[i]); if (k > 2 && k + SUF[i].length === w.length) return w.slice(0, k) + '&shy;' + w.slice(k).replace(/^(lend)(ers')$/, '$1&shy;$2'); } if (w.length < 8) return w; return w.slice(0, w.length - 4) + '&shy;' + w.slice(-4); }).join(' '); }
   function cardHtml(c, cw, tag) {
-    // one face everywhere: name, picture, what it gives (top left), the goods it needs (right; not before goods are taught), its price for me (bottom left)
-    var need = stg() === 1 ? [] : Object.keys(c.cost).filter(function (k) { return k !== 'coin'; });
+    // one face everywhere: name, picture, what it gives (top left), the goods it needs (right), its price for me (bottom left)
+    var need = Object.keys(c.cost).filter(function (k) { return k !== 'coin'; });
     if (tag == null) tag = c.cost.coin ? tkn('coin', c.cost.coin) : need.length ? '' : '<span class="fr">Free</span>';
     return slot(c.stem) + '<div class="nm">' + nmHy(c.nm) + '</div><div class="ef">' + efHtml(c) + '</div>' + (need.length ? '<div class="mat">' + need.map(function (k) { return many('res-' + k, c.cost[k]); }).join('') + '</div>' : '') + (tag ? '<div class="pr">' + tag + '</div>' : '');
   }
@@ -201,7 +204,7 @@ var TT_TEST = {};
       var d = BY[w.id], wc = !w.card && G.built < 7 && G.phase === 'play' && !isAI(p) ? E.wonderInfo(G, p, w.id).coins : -1; h += '<button class="wt' + (w.card ? ' built' : G.built >= 7 ? ' dead' : '') + '" data-wonder="' + w.id + '" aria-label="Wonder: ' + esc(d.nm) + (w.card ? ' (built)' : '') + '">' + slot(d.stem) + '<span class="wn">' + esc(d.nm) + '</span>' + (wc >= 0 ? '<span class="wc' + (wc > P.coins ? ' no' : '') + '">' + (wc ? tkn('coin', wc) : '<span class="fr">Free</span>') + '</span>' : '') + '</button>';
     });
     for (var k = P.wonders.length; k < 4; k++) h += '<span class="wt empty"></span>'; h += '</div>'; }
-    if (p === 0 && stg() && stg() < 4) h += '<span class="fgst">Stage ' + stg() + '<br>of 4</span><button class="btn alt fgk" data-know="1">I know this</button>';
+    if (p === 0 && stg() && !U.first.quiet) h += '<span class="fgst">Age ' + stg() + '<br>of 3</span><button class="btn alt fgk" data-know="1">I know this</button>';
     h += '</div>';
     // the city: every built card lies there itself, sorted by colour (brown and grey, the goods, share a column)
     var cc = function (id, col, inner) { return '<span class="cc" data-id="' + id + '" data-col="' + col + '">' + inner + '</span>'; };
@@ -247,7 +250,6 @@ var TT_TEST = {};
   }
   // FIXED1: the hint (the star on a card + the glowing button in its popup) = the computer's plain one-step best; cached per position
   function hintMove(G) { var k = G.log.length + ':' + G.turn + ':' + G.pend.length + ':' + G.age; if (U.hintK === k && U.hintG === G) return U.hintM; U.hintK = k; U.hintG = G; U.hintM = null; try { U.hintM = AI.pick(G, 'hint', function () { return 0.5; });
-      if (stg() === 1 && U.hintM && U.hintM.t === 'discard') { var M = legal(G).filter(function (m) { return m.t === 'build'; }), v = function (m) { return AI.value(G, m, 0); }; if (M.length) U.hintM = M.reduce(function (a, b) { return v(b) > v(a) ? b : a; }); } // stage 1 sells only when nothing can be paid
     } catch (e) { } return U.hintM; }
   // rating of the move just played: rank by the computer's own evaluation of the position after each legal move
   function rateMove(G, p, m) {
@@ -289,12 +291,12 @@ var TT_TEST = {};
       if (U.camp && U.camp.hints && human && !U.tut && hintCell === cell.i) e.classList.add('hint');
       if (bestCell === cell.i && !cell.taken && cell.up && !E.covered(G, cell)) { e.classList.add('best'); e.insertAdjacentHTML('beforeend', '<i class="bv" title="Best value">&#9733;</i>'); }
       if (!cell.taken && av.indexOf(cell.i) >= 0) {
-        if (!(U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('av'); if (stg() === 1 && !legal(G).some(function (m) { return m.i === cell.i; })) e.classList.add('cant'); if (!human) e.classList.add('dim'); e.setAttribute('role', 'button'); e.tabIndex = 0; if (U.sel === cell.i) e.classList.add('sel'); }
+        if (!(U.flips && U.flips.indexOf(cell.i) >= 0)) { e.classList.add('av'); if (!human) e.classList.add('dim'); e.setAttribute('role', 'button'); e.tabIndex = 0; if (U.sel === cell.i) e.classList.add('sel'); }
       }
       P.appendChild(e);
     });
     P.insertAdjacentHTML('afterbegin', '<div id="bankp" class="' + (G.age === 2 ? 'bot' : 'top') + '">' + tkn('coin') + tkn('coin') + tkn('coin') + '<em>Bank</em></div>'); fillArt($('bankp'));
-    if (!stg() || stg() > 2) { var up = G.tokensUp, rw = (G.layout || TT.LAYOUT)[G.age][G.age === 2 ? d.n - 2 : 1].xs, slim = d.n > 5 || (d.step < 82 && d.W / 2 - rw[rw.length - 1] * d.u - d.w / 2 < 98); P.insertAdjacentHTML('afterbegin', '<button id="bonusp" type="button" data-bonus="1" class="' + (G.age === 2 ? 'bot' : 'top') + (slim ? ' slim' : '') + '" aria-label="Science bonuses: ' + up.length + ' left"><span>' + (slim ? up.slice(0, 1) : up).map(function (t) { return slot(BY[t].stem); }).join('') + '</span><em>' + (slim ? up.length : 'Bonus') + '</em></button>'); fillArt($('bonusp')); }
+    { var up = G.tokensUp, rw = (G.layout || TT.LAYOUT)[G.age][G.age === 2 ? d.n - 2 : 1].xs, slim = d.n > 5 || (d.step < 82 && d.W / 2 - rw[rw.length - 1] * d.u - d.w / 2 < 98); P.insertAdjacentHTML('afterbegin', '<button id="bonusp" type="button" data-bonus="1" class="' + (G.age === 2 ? 'bot' : 'top') + (slim ? ' slim' : '') + '" aria-label="Science bonuses: ' + up.length + ' left"><span>' + (slim ? up.slice(0, 1) : up).map(function (t) { return slot(BY[t].stem); }).join('') + '</span><em>' + (slim ? up.length : 'Bonus') + '</em></button>'); fillArt($('bonusp')); }
     fitNames(P); if (U.hintsOn && !U.first && human && U.G.turn === 0 && G.log.length === 0 && U.sel == null && av.length && !U.fingerDone) {
       var f = document.createElement('div'); f.id = 'finger'; f.textContent = '☝'; var t = $('c' + av[0]); f.style.left = (parseFloat(t.style.left) + d.w / 2 - 10) + 'px'; f.style.top = (parseFloat(t.style.top) + d.h / 2) + 'px'; P.appendChild(f);
     }
@@ -401,22 +403,22 @@ var TT_TEST = {};
       var w0 = wok[0], wi = w0 && E.wonderInfo(G, p, w0.m.w).coins;
       h += '<div class="zhd" style="--cc:var(--c-' + c.col + ')">' + (U.first ? '<span class="zone' + ((c.nm + tell(c) + why).length > 70 ? ' long' : '') + '"><b>' + esc(c.nm) + '.</b> ' + esc(cap(tell(c))) + '. ' + esc(why) + '</span>' : '<b>' + esc(c.nm) + '</b><span>' + esc(cap(describe(c))) + '</span>') + '<div class="zcard"><span class="pay' + (free ? ' fr' : okB ? '' : ' no') + '">' + (free ? 'Free' : tkn('coin', bi.coins)) + '</span></div></div><div class="zb3">';
       h += '<button class="btn zb' + (okB ? '' : ' off') + (hm && hm.t === 'build' ? ' hint' : '') + '" data-a="build"' + (okB ? '' : ' aria-disabled="true" data-why="' + esc(why) + '"') + '>Build<small>' + (free ? 'free' : okB ? 'pay ' + bi.coins + ' of ' + coins : 'need ' + bi.coins + ', have ' + coins) + '</small></button>';
-      if (stg() !== 1 || M.some(function (m) { return m.t === 'discard' && m.i === cell.i; })) h += '<button class="btn zb sell' + (hm && hm.t === 'discard' ? ' hint' : '') + '" data-a="discard">Sell<small>+' + plural(gain, 'coin') + '</small></button>';
-      if (!stg() || stg() > 3) h += '<button class="btn zb won' + (w0 ? '' : ' off') + (hm && hm.t === 'wonder' ? ' hint' : '') + '"' + (wok.length > 1 ? ' data-wpick="1"' : ' data-a="wonder"') + (w0 ? ' data-w="' + w0.m.w + '"' : ' aria-disabled="true" data-why="' + (wz.length ? 'No wonder you can afford right now. Sell the card for coins, or build it.' : 'You have no wonders left to build.') + '"') + '>Wonder<small>' + (wok.length > 1 ? 'choose 1 of ' + wok.length : w0 ? (wi ? 'pay ' + wi + ' of ' + coins : 'free') : wz.length ? 'too costly' : 'none left') + '</small></button>';
+      h += '<button class="btn zb sell' + (hm && hm.t === 'discard' ? ' hint' : '') + '" data-a="discard">Sell<small>+' + plural(gain, 'coin') + '</small></button>';
+      h += '<button class="btn zb won' + (w0 ? '' : ' off') + (hm && hm.t === 'wonder' ? ' hint' : '') + '"' + (wok.length > 1 ? ' data-wpick="1"' : ' data-a="wonder"') + (w0 ? ' data-w="' + w0.m.w + '"' : ' aria-disabled="true" data-why="' + (wz.length ? 'No wonder you can afford right now. Sell the card for coins, or build it.' : 'You have no wonders left to build.') + '"') + '>Wonder<small>' + (wok.length > 1 ? 'choose 1 of ' + wok.length : w0 ? (wi ? 'pay ' + wi + ' of ' + coins : 'free') : wz.length ? 'too costly' : 'none left') + '</small></button>';
       h += '</div></div>';
     }
     z.innerHTML = h; z.hidden = false; var bn0 = $('banner'); if (bn0) bn0.style.display = 'none'; fillArt(z);
   }
   function liftDust(i) { var u = TTA.url('fx-lift-dust'), e = $('c' + i); if (!u || !e) return; var r = e.getBoundingClientRect(), f = document.createElement('div'); f.className = 'fxa'; f.style.cssText = 'left:' + (r.left + r.width / 2 - 23) + 'px;top:' + (r.bottom - 30) + 'px;background-image:url("' + u + '")'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1000); }
   function closeZoom() { if (U.sel == null) return; U.sel = null; renderPyr(); dock(); }
-  function setClean() { var a = document.querySelector('.gx-app'); if (!a || !U.G) return false; var on = !(canAct() && U.G.pend.length) && !(U.G.over && !(stg() && stg() < 4)), was = a.classList.contains('ttclean'); a.classList.toggle('ttclean', on); return on !== was; }
+  function setClean() { var a = document.querySelector('.gx-app'); if (!a || !U.G) return false; var on = !(canAct() && U.G.pend.length) && !U.G.over, was = a.classList.contains('ttclean'); a.classList.toggle('ttclean', on); return on !== was; }
   function render(flips) {
     var G = U.G; if (!G) return; setClean();
     strip(0); strip(1); renderMil(); renderTokens(); renderScore();
-    $('bd').classList.toggle('drafting', G.phase === 'draft' || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 || stg() === 2); $('bd').classList.toggle('fgsmall', stg() > 0 && stg() < 4);   // stages 1 to 3 have five colours at most: larger city cards
+    $('bd').classList.toggle('drafting', G.phase === 'draft' || U.hold === 'draft'); $('bd').classList.toggle('fgcalm', stg() === 1 && !U.first.quiet);   // explained in the next age: a little quieter
     if (G.phase === 'draft') renderDraft(); else renderPyr(flips);
     dock(); logRender(); drawMarks();
-    SND.sync(); if (G.over && !U.narr && !(stg() && stg() < 4)) showResult();   // stages 1 to 3 end in their own window
+    SND.sync(); if (G.over && !U.narr) showResult();
   }
 
   // ---------- moves + animation
@@ -561,7 +563,7 @@ var TT_TEST = {};
     dropReplay(); var s = $('start'); if (window.TT_TUTOR && TT_TUTOR.cancel) TT_TUTOR.cancel(); clearRest(); clearTimeout(U.aiTimer); U.busy = true; U.camp = null; U.first = null; TT_FG.ring(); $('res').hidden = true; s.hidden = false; bgSlot(s, 'table-wood'); $('zoom').hidden = true;
     var lv = U.lvl, prog = '';
     try { if (window.GXC && window.CAMPAIGN) { var p = GXC.progress(), n = window.CAMPAIGN.chapters.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length; prog = n ? n + ' of ' + window.CAMPAIGN.chapters.length + ' chapters done' : 'The Twin Crowns: 10 chapters'; } } catch (e) { }
-    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? (sv.stage === 3 && sv.G.over ? 'Next: stage 4, the full game' : 'Continue: stage ' + sv.stage + ' of 4') : 'Learn while you play, 4 short stages';
+    var sv = TT_FG.saved(), fd = TT_FG.done(), sub = sv ? 'Continue: age ' + sv.stage + ' of 3' : 'A whole game, explained as you play';
     var seg = '<div class="seg" id="lvls">' + ['easy', 'medium', 'normal', 'hard'].map(function (l) { return '<button class="btn alt' + (l === lv ? ' on' : '') + '" data-lvl="' + l + '" aria-pressed="' + (l === lv) + '">' + l + '</button>'; }).join('') + '</div>';
     s.innerHTML = '<div class="lid" id="lid"><h1>Twin Thrones</h1></div><p>Build the better city. Most points wins.</p>' +
       (fd ? '' : '<button class="btn go big fgo" data-first-go="1" data-a="learn">First game<small>' + sub + '</small></button>') +
@@ -625,7 +627,7 @@ var TT_TEST = {};
     [['Civic cards', 'blue'], ['Science', 'green'], ['Trade cards', 'yellow'], ['Guilds', 'guild'], ['Wonders', 'wonder'], ['Science bonus', 'token'], ['Coins', 'coins'], ['War', 'mil']].forEach(function (k) { if (!a[k[1]] && !b[k[1]]) return; h += '<tr><td>' + k[0] + '</td><td class="cu" data-n="' + a[k[1]] + '">0</td><td class="cu" data-n="' + b[k[1]] + '">0</td></tr>'; });
     h += '<tr class="hl"><td>Points</td><td class="cu" data-n="' + a.total + '">0</td><td class="cu" data-n="' + b.total + '">0</td></tr></table></details>' + (G.reason === 'military' || G.reason === 'science' ? '<p class="sm">An early ' + (G.reason === 'military' ? 'war' : 'science') + ' win: points do not decide this game.</p>' : G.winner < 0 ? '<p class="sm">A tie: same points and same civic points, so nobody wins.</p>' : '');
     var nudge = ''; if (U.first) TT_FG.finished(); if (!U.tut && !U.camp && !U.first && U.mode === 'cpu' && (U.lvl === 'easy' || U.lvl === 'medium')) { var nx = U.lvl === 'easy' ? 'medium' : 'normal', nk = 'tt_w_' + U.lvl, ew = 0; try { ew = G.winner === 0 ? (+localStorage.getItem(nk) || 0) + 1 : 0; localStorage.setItem(nk, ew); } catch (e) { ew = G.winner === 0 ? 1 : 0; } if (ew >= 2) nudge = '<p class="sm">You beat ' + U.lvl[0].toUpperCase() + U.lvl.slice(1) + ' ' + ew + ' times in a row. Try ' + nx[0].toUpperCase() + nx.slice(1) + '?</p><button class="btn alt" data-trylvl="' + nx + '">Play ' + nx[0].toUpperCase() + nx.slice(1) + '</button>'; }
-    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + '<button class="btn" data-again="1">Play again</button><button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
+    h += nudge + '<p class="line">' + esc(resultLine(G)) + '</p>' + (U.first ? '<button class="btn" data-start="1">Play: a new full game</button><button class="btn alt" data-again="1">First game again</button>' : '<button class="btn" data-again="1">Play again</button>') + '<button class="btn alt" data-title="1">Title</button></div>'; r.innerHTML = h; bgSlot($('rcity'), 'city-board-p' + (wp + 1)); fillArt(r); countUp(r); if (U.tut && window.TT_TUTOR && TT_TUTOR.onResult) TT_TUTOR.onResult(G);
   }
 
   // ---------- drawers
@@ -747,6 +749,7 @@ var TT_TEST = {};
     if (q('[data-goal]')) { peek(goalHtml()); return; }
     if ((b = q('[data-score]'))) { if (U.G) peekScore(); return; }
     if ((b = q('#sbar'))) { var a0 = sbreak(U.G, 0), b0 = sbreak(U.G, 1); toast('Civic = cards, Sci = green cards + tokens, War = pawn zone, Won = wonders, Coin = 1 per 3 coins. You ' + a0.tot + ', ' + name(1) + ' ' + b0.tot + '.', 4200, true); return; }
+    var fgt = U.first && canAct() && (q('#mil') && !q('button') ? TT_FG.tell('mil') : q('[data-bonus]') || q('[data-tok]') && !U.G.pend.length ? TT_FG.tell('bonus') : null); if (fgt) { setInstr('Your turn', 'you', fgt); return; }
     if (q('#mil') && !q('button')) { peek('<h3>War track</h3><p>Each shield moves the pawn one step toward the other player.</p><p>Passing a coin space takes that many coins from them. Reaching the end wins at once.</p><p class="zc">Now: ' + (U.G.mil ? plural(Math.abs(U.G.mil), 'step') + (U.G.mil > 0 ? ' toward ' + esc(name(1)) : ' toward ' + (U.mode === 'cpu' ? 'you' : esc(name(0)))) : 'in the middle') + '.</p>'); return; }
     if (q('#bankp')) { peek('<h3>Bank</h3><p>Coins you pay go here. Sold cards pay you ' + plural(E.discardGain(U.G, U.mode === 'two' ? E.sideToAct(U.G) : 0), 'coin') + ' right now.</p>'); return; }
     if (q('[data-bonus]')) { peek('<h3>Science bonuses</h3><p>Two matching science symbols earn you one of these.</p>' + U.G.tokensUp.map(function (t) { return '<div class="bl">' + slot(BY[t].stem) + '<p><b>' + esc(BY[t].nm) + '.</b> ' + esc(BY[t].text) + '</p></div>'; }).join('')); return; }

@@ -79,4 +79,4 @@ function storySay(who, text, ms) {
   setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, ms || 2600);
 }
 // the speaker's portrait: the picture when it exists (free art or real art), else a coloured disc with an initial
-function faceHTML(who, c) { var st = 'portrait-' + who; return '<span class="sayface" style="background:' + (c.color || '#4f7a45') + '">' + (typeof ART !== 'undefined' && ART.have && ART.have[st] ? artHTML(st, 'sayimg') : esc(c.mark || (c.name || '?')[0])) + '</span>'; }
+function faceHTML(who, c) { return '<span class="sayface" style="background:' + (c.color || '#4f7a45') + '">' + portraitHTML(who) + '</span>'; }

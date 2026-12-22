@@ -27,7 +27,7 @@ rings, riders = the flying leaders. "same" = proven by a check with the page num
 | Eyes rolled go into the Watch box (19) | same | same (R) |
 | Empire first, then in turn; fewer dice left = may pass; a die may be set aside (19, 21) | "Wait", "Set a die aside" | same (B, R) |
 | Three lamps; one a turn; a used one goes to the Court, which uses it once; never into the Any face; the Court may make an Eye, never change one (21) | same | same (R) |
-| Cards by an Event die or the die of their kind; do as much of the text as possible (22) | same | same (`cards-test.js`) |
+| Cards by an Event die or the die of their kind; do as much of the text as possible (22) | same | same (`cards-test.js`: each of the 96 played three times) |
 
 ## Heroes, champions, riders
 | Rule (page) | Ours | Same |
@@ -36,7 +36,7 @@ rings, riders = the flying leaders. "same" = proven by a check with the page num
 | Level 0 never moves and stays behind in a retreat (24, 31) | same | same (B) |
 | Riders fly anywhere, not alone into an Empire stronghold unless it is besieged; they share a region with an enemy army (8, 24) | same | same (B) |
 | Champions come under the condition of their card (25) | marshal: Throne and one Empire nation at war, joins an army with Throne units, wakes all Empire nations. Hierophant: his nation at war and his tower held. Voice: relic on the last road or all Empire nations at war | same; the hierophant's line has one source (example game) |
-| Special abilities of heroes and champions (25) | see INTERFACE.md, cards worker | not checked here |
+| Levels, leadership, gifts and conditions of heroes and champions (25) | published ones, names ours | same (`heroes-test.js`) |
 
 ## Armies
 | Rule (page) | Ours | Same |
@@ -94,7 +94,7 @@ rings, riders = the flying leaders. "same" = proven by a check with the page num
 | Court 10 points, Empire 4 points: at the end of the turn; order of the four when two happen together | same | same (B, R) |
 
 ## What is still ours
-- All names, pictures and sentences. The text of the 96 cards and the abilities are the cards worker's part.
+- All names, pictures and sentences. The 96 cards have the published function, condition, number, kind and initiative (CARDS.md); single words may differ from the second edition, no public list of it was found.
 - No three or four players (45-47), no two people at one screen or online: you play against the computer.
 - The rival says in one line where he wants to go. A person at the table would not.
 - When the relic is found, the program takes the path with the fewest Court strongholds. A person would do the same.

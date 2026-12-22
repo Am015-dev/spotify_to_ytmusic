@@ -7,11 +7,8 @@ const GFXKEY='ccs_gfx';
 const PH=typeof PerfHUD!=='undefined'?PerfHUD:null;
 function gfxPref(){try{return localStorage.getItem(GFXKEY)||'auto'}catch(e){return 'auto'}}
 function gfxAuto(){if(V3.soft)return 'low';const w=Math.min(window.innerWidth||1366,(window.screen&&screen.width)||9999);return (w<820||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||''))?'medium':'high'}
-function gfxLabel(){const b=document.getElementById('gfxbtn');if(!b)return;const p=gfxPref();const cur=V3.on?V3.q:(p==='auto'?gfxAuto():p);const cap=s=>s[0].toUpperCase()+s.slice(1);
-  b.innerHTML=`${GFX_ICON} Graphics: ${p==='auto'?'Auto ('+cap(cur)+')':cap(p)}${V3.on&&p!=='auto'&&cur!==p?' → '+cap(cur):''}<small>High: bloom and soft shadows. Low: fastest (tap to change)</small>`}
-const GFX_ICON='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 17h6M10 14v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 11l3-3 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function cycleGfx(){const order=['auto','high','medium','low'];const n=order[(order.indexOf(gfxPref())+1)%order.length];try{localStorage.setItem(GFXKEY,n)}catch(e){}
-  if(PH)PH.hitch();if(V3.on)setQuality(n==='auto'?gfxAuto():n);gfxLabel()}
+function setGfx(n){try{localStorage.setItem(GFXKEY,n)}catch(e){}
+  if(PH)PH.hitch();if(V3.on)setQuality(n==='auto'?gfxAuto():n)}
 function urlGfx(){try{const m=/[?&]gfx=(high|medium|low)/.exec(location.search||'');return m?m[1]:null}catch(e){return null}}
 function init3D(){
   if(!window.THREE||/jsdom/i.test(navigator.userAgent))return false;
@@ -35,7 +32,7 @@ function init3D(){
   cv.addEventListener('click',onClick3D);cv.addEventListener('pointermove',onMove3D);cv.addEventListener('pointerleave',()=>{V3.hover=-1;cv.style.cursor=''});
   const u=urlGfx();V3.pinned=!!u;const p=gfxPref();setQuality(u||(p==='auto'?gfxAuto():p));
   const ro=new ResizeObserver(resize3D);ro.observe(cv.parentElement);resize3D();
-  V3.on=true;document.body.classList.add('three');gfxLabel();
+  V3.on=true;document.body.classList.add('three');
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{makeFaceMats();V3.dice.forEach((d,k)=>{if(G&&G.dice[k])setDieFace(d,G.dice[k],true)});refreshSigns()}catch(e){}});
   if(!V3.soft||V3.pinned)setTimeout(makePortraits,1200);
   V3.clock=new THREE.Clock();perfHooks();(PH?PH.raf:requestAnimationFrame)(loop3D);
@@ -96,7 +93,7 @@ function setQuality(q){if(!['high','medium','low'].includes(q))q='high';const r=
     V3.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}
   applyEnv(V3.scene);if(V3.faceMats)Object.values(V3.faceMats).forEach(envMat);
   V3.post=q==='high'&&r.capabilities.isWebGL2;if(!V3.post&&V3.P){disposePost()}
-  if(V3.r.domElement.parentElement)resize3D();gfxLabel();if(V3.scene&&V3.towerSlots)setTimeout(glbUseAll,V3.glbLate?0:500);V3.glbLate=1}
+  if(V3.r.domElement.parentElement)resize3D();if(V3.scene&&V3.towerSlots)setTimeout(glbUseAll,V3.glbLate?0:500);V3.glbLate=1}
 // image-based lighting: every PBR material on High, only the hero pieces (figures, dice, brass, water) on Medium, none on Low
 function envMat(m){if(!m||!(m.isMeshStandardMaterial)||!V3.env)return;const want=V3.q==='high'||(V3.q==='medium'&&m.userData.hero)?V3.env:null;if(m.envMap!==want){m.envMap=want;m.needsUpdate=true}}
 function applyEnv(root){root.traverse(o=>{if(o.material)[].concat(o.material).forEach(envMat)})}

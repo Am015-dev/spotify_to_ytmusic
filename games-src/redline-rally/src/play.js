@@ -171,7 +171,7 @@ function people() { return G.cars.filter(function (c) { return c.human && !gone(
 function aheadOf(i) { var r = rankList(G), k = r.indexOf(i); return people().filter(function (h) { return k < r.indexOf(h.i); }).map(function (h) { return h.i; }); }
 function matters(i, was, ev) {   /* the one line said about him, or '' */
   var nm = nameOf(i).split(' ')[0], N = T(G).N, to = G.cars[i].pos, sp = ev.reduce(function (m, e) { return e.speed != null ? e.speed : m; }, 0);
-  var spin = ev.filter(function (e) { return e.t === 'spin'; })[0]; if (spin) return nm + ' spins: speed ' + spin.speed + ' in a ' + spin.limit + ' corner.';
+  var spin = ev.filter(function (e) { return e.t === 'spin'; })[0]; if (spin) return nm + ' spins: speed ' + spin.speed + ' in a ' + spin.limit + ' corner' + (G.cars[i].out ? ' and is out of the race.' : '.');
   var passed = aheadOf(i).filter(function (h) { return was.indexOf(h) < 0; }); if (passed.length) return nm + ' passes ' + (G.hot ? nameOf(passed[0]) : 'you') + ' with speed ' + sp + '.';
   if (!ev.some(function (e) { return e.t === 'move' && e.to > e.from; })) return '';
   var full = G.cars.filter(function (c) { return !gone(G, c) && c.pos % N === to % N; }).length >= 2;
@@ -220,7 +220,7 @@ async function playQuiet(list, off) {
   for (var q = 0; q < list.length; q++) {
     var ev = list[q], i = ev[0].car, from = Math.round(UI.vis[i].p); UI.act = i; ringCar(i); showCards(ev.filter(function (e) { return e.t === 'play' || e.t === 'shift' || e.t === 'stall'; })); sfx('card'); drawRivals(); say(nameOf(i) + cardsLine(ev)); await wait(500); if (off()) return;
     await rivalSteps(i, ev, off); if (off()) return; await payOwed(i); if (off()) return; trail(i, from, Math.round(UI.vis[i].p));
-    if (G.cars[i].fin) say(nameOf(i) + ' crosses the finish line.'); await wait(G.cars[i].fin ? 1000 : 500); if (off()) return; visSync(i); placeCar(i); drawRivals(); where();
+    if (G.cars[i].fin) say(nameOf(i) + (G.cars[i].out ? ' is out of the race.' : ' crosses the finish line.')); await wait(G.cars[i].fin ? 1000 : 500); if (off()) return; visSync(i); placeCar(i); drawRivals(); where();
   }
   UI.act = -1; ringCar(-1); await tapToGo();
 }
@@ -259,6 +259,7 @@ async function playEvents(ev, off) {
       await spinCar(i, e.to); if (off()) return; await payHeat(i, v.eng); v.gear = 1; if (me && !hideHeat()) v.hand = v.hand.concat(c.hand.slice(-(c.hand.filter(function (x) { return x === 'X'; }).length - v.hand.filter(function (x) { return x === 'X'; }).length) || c.hand.length)); refresh(i); if (!hideHeat()) say(s('stop', 'stops') + ' before the corner: gear 1, Stress in hand.', 'warn'); await wait(1100);
     }
     else if (e.t === 'finish') { say(s('cross', 'crosses') + ' the finish line!', 'good'); cheer(1); sfx('cheer'); if (me) $('#game').classList.add('won'); await wait(me ? 1700 : 900); $('#game').classList.remove('won'); }
+    else if (e.t === 'out') { say(s('are', 'is') + ' out of the race: 0 points.', 'warn'); await wait(me ? 1700 : 900); }
     else if (e.t === 'discard' && e.n) { say('You throw away ' + plural(e.n, 'card') + '.'); await wait(300); }
     else if (e.t === 'stall') { say(s('have', 'has') + ' too few cards: no move, gear 1.', 'warn'); v.gear = 1; refresh(i); await wait(1200); }
     else if (e.t === 'done') await turnEnd(i, me, off); else await fullEvent(e, i, v, me, s);

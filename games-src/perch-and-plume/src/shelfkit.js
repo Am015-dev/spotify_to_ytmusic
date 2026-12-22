@@ -71,7 +71,6 @@ function helpInit() {
   } catch (e) { }
 }
 // ---------------- story (shell/gx-campaign.js)
-var CAST_FACE = { ottilie: 'ottilie', pip: 'pip', mags: 'mags', tobias: 'tobias', corvin: 'corvin', delphine: 'delphine', barnaby: 'barnaby', you: 'you' };
 function campStart(def) {
   var su = def.setup || {}, op = def.opponent, seats = [{ name: 'You', kind: 'human', face: 'you' }];
   if (su.solo) seats.push({ name: op.name, kind: 'automa', lvl: op.aiLevel, face: op.cast });
@@ -92,11 +91,21 @@ function campIsWon(g, def) {
   if (gl.type === 'custom' && gl.k) return m[gl.k] >= gl.value && (gl.winNotNeeded || m.won);
   return m.won;
 }
+// the journey map: place.js is the picture, these hooks are the words. The level of the journey moves every rival one step (the first one is moved by the kit).
+var CAMP_AI = ['easy', 'normal', 'hard'];
+function campJourney() {
+  return Object.assign({}, PP_PLACE, {
+    levelSetup: function (d, l) { var by = { easy: -1, medium: 0, hard: 1 }[l]; (d.setup.extra || []).forEach(function (x) { x.lvl = CAMP_AI[Math.max(0, Math.min(2, CAMP_AI.indexOf(x.lvl || 'normal') + by))]; }); },
+    startLine: function (d) { return d.easy && !d.twist ? 'No head start for anyone.' : ''; },
+    showReward: function () { return false; },
+    buttons: function () { var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Learn to play'; b.addEventListener('click', function () { GXC.close(); tutStart(); }); return innerWidth >= 900 ? [b] : []; }
+  });
+}
 function campInit() {
   if (!window.GXC || !window.CAMPAIGN) return;
   try {
-    GXC.init({ game: 'perch-and-plume', data: window.CAMPAIGN, startChapter: campStart, isWon: campIsWon, metrics: campMetrics,
-      portrait: function (who, size, c) { var f = CAST_FACE[who] || (c && CAST_FACE[c.cast]); if (!f) return null; var st = 'portrait-' + f; if (ART.have[st]) return 'media/' + st + '.webp'; var d = document.createElement('span'); d.className = 'art ph'; d.style.cssText = 'display:block;width:100%;height:100%'; d.innerHTML = placeholder(st); return d; },
+    GXC.init({ game: 'perch-and-plume', data: window.CAMPAIGN, startChapter: campStart, isWon: campIsWon, metrics: campMetrics, journey: campJourney(),
+      portrait: function (who, size, c) { var d = document.createElement('span'); d.style.cssText = 'display:block;width:100%;height:100%'; d.innerHTML = portraitHTML(who in window.CAMPAIGN.cast ? who : c && c.cast); return d; },
       headButtons: function () { var b = document.createElement('button'); b.type = 'button'; b.className = 'gxc-ib'; b.textContent = 'Tutorial'; b.setAttribute('aria-label', 'Replay the tutorial'); b.addEventListener('click', function () { GXC.close(); tutStart(); }); return [b]; },
       onExit: function () { if (G && G.phase !== 'over' && UI.mode !== 'tutorial' && $('#title').hidden) { render(); return; } UI.camp = null; showTitle(); },   // opened from a running game's Menu: Back returns to that game
       scores: function (g) { return (g.final || g.pl.map(function (p, i) { return PP.scoreOf(g, i); })).map(function (s) { return s.total; }); },
@@ -106,7 +115,7 @@ function campInit() {
 // ---------------- boot
 function boot() {
   try { GX.init({ key: 'pp' }); } catch (e) { }
-  bootDrawers(); campInit(); helpInit(); musicInit();
+  rowArtInit(); bootDrawers(); campInit(); helpInit(); musicInit();
   try { var go = GXC.open; GXC.open = function () { hideHelp(); return go.apply(this, arguments); }; } catch (e) { }
   try { var gs = GX.show; GX.show = function () { hideHelp(); return gs.apply(this, arguments); }; } catch (e) { }
   try { if (GX.onResize) GX.onResize(function () { if (G) render(); }); } catch (e) { }
