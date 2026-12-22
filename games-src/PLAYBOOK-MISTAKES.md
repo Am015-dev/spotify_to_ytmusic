@@ -33,7 +33,7 @@ Rules
 
 ## 2. Tutorials: a staged first game (changed 22 Dec after the owner: "one step actions make the user annoyed")
 Goal: a stranger plays a real game from the first minute, then a full game alone, and can say how to win.
-Status: ON TRIAL in twin-thrones. Other games keep their lessons and fix only their faults until the owner says yes to the trial.
+Status: ON TRIAL in twin-thrones and eternal-decks (its lessons were rejected twice). Other games keep their lessons and fix only their faults until the owner says yes to the trial.
 
 2.1 One big button on the title: "First game". One sentence says who you are and how you win. The first real move comes within 10 seconds.
 2.2 It is ONE real game against an easy rival on the real board, in 3 or 4 stages of about 2 minutes. No tour of the screen.
@@ -68,6 +68,10 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 3.4 What I rolled or drew stays in front of me until I use it.
 3.5 All rules and components of the real game are in, or the rules page says what is left out. A green rules test is not proof the
     player can reach the rule: use it once by hand.
+    A rule marked DESIGNED or changed "for balance" in our spec is not the real rule: list it on the game's rules page, and compare the
+    spec with a public rules summary before the game is called done. (22 Dec: Nine Sleepers opened rows with 3 spaces instead of 4 to lift
+    the bots' win rate; its 100+ green tests tested our own invention.)
+3.5b Every piece can be tapped for its explanation at any time, also in lessons and on the rival's turn.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
 3.8 Quick game first. A journey with rising difficulty and rewards comes after the quick game is good.

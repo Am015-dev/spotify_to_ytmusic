@@ -63,6 +63,10 @@ G.b.en.forEach((e, i) => { if (i) e.dead = 1; }); G.b.en[0].intent = { atk: 5, a
 E.performMove({ t: 'end' }); G.hs[1].blk = 0; G.hs[0].blk = 0; E.performMove({ t: 'end' }); E.settle(); ok(G.hs[0].hp < 50 && G.hs[1].hp < 50, 'R21 all:1 hits every hero');
 G = fresh(['w', 'a'], 19); G.b.en.forEach((e, i) => { if (i) e.dead = 1; }); G.b.en[0].intent = { atk: 99, tg: 1 }; G.hs.forEach(x => { x.hand = []; });
 E.performMove({ t: 'end' }); E.performMove({ t: 'end' }); E.settle(); ok(G.scr === 'over' && !G.won && G.hs[0].hp > 0, 'R08 duo: one hero at 0 HP loses the run');
+// regression: a hero killed by Spikes mid-card (multi-target / X card) ends the fight; later hits must not read the null G.b
+{ G = fresh(['w'], 40); const hw2 = G.hs[0]; hw2.hp = 1; hw2.blk = 0; hw2.hand = [E.mk('w-whirlwind')]; hw2.en = 2; G.b.en.forEach(e => { e.spk = 999; e.hp = e.mhp = 200; e.blk = 0; });
+  let threw = null; try { E.performMove({ t: 'play', h: 0, c: 0 }); } catch (err) { threw = err.message; }
+  ok(!threw && G.scr === 'over' && !G.won, 'regression: spikes kill mid-card ends the run without a crash' + (threw ? ' (threw: ' + threw + ')' : '')); }
 // R10 two-hero enemy HP table; R11 class HP; R12 rogue starter
 E.newGame({ heroes: ['w', 'a'], seed: 20 }); E.performMove({ t: 'go', n: E.validMoves()[0].n }); G = E.G();
 ok(G.b.en.length === 2 && G.b.en.every(e => { const d = D.ENEMIES[e.id], r = d.hp; return d.tab && (e.pf ? e.mhp === d.hpF : e.mhp >= r[0] && e.mhp <= r[1]); }), 'R10 two heroes: one tabletop foe per hero, normal foe HP flat');

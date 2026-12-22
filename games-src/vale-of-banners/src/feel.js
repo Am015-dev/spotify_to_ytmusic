@@ -1,5 +1,5 @@
 /* Vale of Banners: table feel (W458). Drag dice, tiles and workers like real pieces; region outlines; estate pinch-zoom + camera;
-   the rival's placements shown on a peek card; points that fly to the score. Rules stay in engine.js: every drop becomes a legal move. */
+   points that fly to the score; dice that tumble in the tray. Rules stay in engine.js: every drop becomes a legal move. */
 var FEEL = { drag: null, cam: { z: 1, x: 0, y: 0 }, eat: 0, from: null, combo: null };
 function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) { } }
 function wrap6(v) { return ((v - 1) % 6 + 6) % 6 + 1; }
@@ -24,13 +24,11 @@ function dragStart(d) {
   d.on = true; d.prevDie = UI.die; d.prevSel = UI.sel; document.body.classList.add('dragging', 'drag-' + d.kind);
   if (d.kind === 'die') {
     UI.die = d.idx; UI.sel = null;
-    if (L.tabs) { var vm = VB.validMoves(G).filter(function (m) { return m.die === d.idx && bumpOk(m); }); var tk = vm.some(function (m) { return m.k === 'take'; }), bd = vm.some(function (m) { return m.k === 'place'; }); if (tk && !bd) UI.tab = 'market'; else if (bd && !tk) UI.tab = 'estate'; }
   }
   if (d.kind === 'store') { UI.sel = d.idx; UI.tab = 'estate'; }
   if (d.kind === 'mtile') {   /* pick the tile itself up: it carries the cheapest die that can take it */
     var dd = Math.floor(d.idx / 10), kk = d.idx % 10, tm = pick(legalTakeFor(dd, kk)); if (!tm) { d.on = false; FEEL.drag = null; document.body.classList.remove('dragging', 'drag-mtile'); return; }
     d.kind = 'die'; d.idx = tm.die; d.tile = { d: dd, k: kk }; UI.die = tm.die; UI.sel = null; document.body.classList.add('drag-die'); comboFor(d);
-    if (L.tabs && FEEL.combo && Object.keys(FEEL.combo).length) d.tabT = setTimeout(function () { if (FEEL.drag === d) { UI.tab = 'estate'; render(); ghostDraw(d); } }, 350);
   }
   render(); ghostDraw(d); sfx('take');
 }
@@ -38,17 +36,17 @@ function hitAt(x, y) { var e = document.elementFromPoint(x, y); return e || null
 function dragMove(d) {
   ghostAt(d); var e = hitAt(d.x, d.y), hov = null; var old = document.querySelectorAll('.hov'); for (var i = 0; i < old.length; i++) old[i].classList.remove('hov');
   if (!e) return;
-  var tab = e.closest('#tabs .tab'); if (tab && L.tabs) { var want = tab.id.replace('tab-', ''); if (want !== UI.tab && want !== 'rival') { clearTimeout(d.tabT); d.tabT = setTimeout(function () { if (FEEL.drag === d) { UI.tab = want; render(); ghostDraw(d); } }, 260); } }
+  var walk = e.closest('#acts .walk');   /* hold a piece over the walk button to carry it to the other place */
+  if (walk && !d.walk) { d.walk = true; d.tabT = setTimeout(function () { if (FEEL.drag === d) { UI.tab = walk.id.replace('tab-', ''); render(); ghostDraw(d); } }, 260); } else if (!walk) { d.walk = false; clearTimeout(d.tabT); }
   if (d.kind === 'die') {
     var mt = e.closest('#mk .tilebtn.glow'); if (mt && /^mt-/.test(mt.id)) {
       var pr = mt.id.split('-'), dd = +pr[1], kk = +pr[2];
-      if (!d.tile || d.tile.d !== dd || d.tile.k !== kk) { d.tile = { d: dd, k: kk }; comboFor(d); ghostDraw(d); buzz(8); sfx('take'); render(); ghostDraw(d);
-        if (L.tabs && FEEL.combo && Object.keys(FEEL.combo).length) { clearTimeout(d.tabT); d.tabT = setTimeout(function () { if (FEEL.drag === d && d.tile) { UI.tab = 'estate'; render(); ghostDraw(d); } }, 450); } }
+      if (!d.tile || d.tile.d !== dd || d.tile.k !== kk) { d.tile = { d: dd, k: kk }; comboFor(d); ghostDraw(d); buzz(8); sfx('take'); render(); ghostDraw(d); }
       hov = mt;
     }
     hov = hov || e.closest('#es .cell.glow') || e.closest('#goods .gbtn.glow');
   } else if (d.kind === 'store') hov = e.closest('#es .cell.glow');
-  else if (d.kind === 'meeple') hov = e.closest('#dicerow .die:not(.used):not(.white):not(.rv)');
+  else if (d.kind === 'meeple') hov = e.closest('#dicerow .die:not(.used)');
   if (hov) hov.classList.add('hov');
 }
 function comboFor(d) {   /* after taking this tile, where could the other die build it right away? */
@@ -65,14 +63,14 @@ function dragEnd(d) {
     var cell = e.closest('#es .cell'), ci = cell && +cell.id.replace('ec-', '');
     if (d.tile) {
       if (cell && FEEL.combo && FEEL.combo[ci]) done = function () { comboMove(d, ci); };
-      else if (!e.closest('#dicerow')) done = function () { doMove(d.takeMove || pick(legalTakeFor(d.tile.d, d.tile.k).filter(function (m) { return m.die === d.idx; }))); };
+      else if (!e.closest('#dicerow,#acts')) done = function () { doMove(d.takeMove || pick(legalTakeFor(d.tile.d, d.tile.k).filter(function (m) { return m.die === d.idx; }))); };
     } else if (cell && cell.classList.contains('glow')) {
       done = function () { UI.die = d.idx; var tg = placeTargets(); if (tg[ci]) { var list = UI.sel == null ? [tg[ci]] : VB.validMoves(G).filter(function (m) { return m.k === 'place' && m.s === UI.sel && m.cell === ci && m.die === d.idx; }); UI.sel = null; doMove(pick(list)); } };
     } else { var gb = e.closest('#goods .gbtn.glow'); if (gb) { var g = +gb.id.replace('gd-', ''); done = function () { UI.die = d.idx; doMove(pick(movesWhere(function (m) { return m.k === 'sell' && m.v === g && m.die === d.idx; }))); }; } }
   } else if (e && d.kind === 'store') {
     var c2 = e.closest('#es .cell.glow'); if (c2) { var cj = +c2.id.replace('ec-', ''); done = function () { doMove(pick(VB.validMoves(G).filter(function (m) { return m.k === 'place' && m.s === d.idx && m.cell === cj && bumpOk(m) && (UI.die == null || m.die === 'x' || m.die === UI.die); }))); }; }
   } else if (e && d.kind === 'meeple') {
-    var die = e.closest('#dicerow .die:not(.used):not(.white):not(.rv)'); if (die) { var i = +die.id.replace('die-', ''), r = die.getBoundingClientRect(); done = function () { bump(i, d.x < r.left + r.width / 2 ? -1 : 1); }; }
+    var die = e.closest('#dicerow .die:not(.used)'); if (die) { var i = +die.id.replace('die-', ''), r = die.getBoundingClientRect(); done = function () { bump(i, d.x < r.left + r.width / 2 ? -1 : 1); }; }
   }
   FEEL.combo = null;
   if (d.g) { var g0 = d.g; d.g = null; if (done) { g0.classList.add('snap'); setTimeout(function () { g0.remove(); }, 160); } else { g0.classList.add('back'); var sr = d.src.getBoundingClientRect && d.src.getBoundingClientRect(); if (sr && sr.width) g0.style.transform = 'translate(' + (sr.left) + 'px,' + (sr.top) + 'px) scale(.6)'; setTimeout(function () { g0.remove(); }, 260); } }
@@ -161,10 +159,9 @@ function feelZoom() {
 }
 
 /* ---------- moments: region flash, points that fly, rival peek, dice roll ---------- */
-function flashRegion(ci, seat) {
-  if (UI.fast) return; var reg = VB.REGIONS[VB.CELLS[ci].reg];
-  if (seat === UI.view) reg.cells.forEach(function (x) { var e = document.getElementById('ec-' + x); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.classList.add('rflash'); } });
-  else { var pk = $('#peek'); if (pk) reg.cells.forEach(function (x) { var e = pk.querySelector('[data-ci="' + x + '"]'); if (e) e.classList.add('rflash'); }); }
+function flashRegion(ci) {
+  if (UI.fast) return;
+  VB.REGIONS[VB.CELLS[ci].reg].cells.forEach(function (x) { var e = document.getElementById('ec-' + x); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.classList.add('rflash'); } });
 }
 function flyPts(from, toEl, txt) {
   if (UI.fast || !from || !toEl) return Promise.resolve(); var to = toEl.getBoundingClientRect(); if (!to.width) return Promise.resolve();
@@ -172,34 +169,15 @@ function flyPts(from, toEl, txt) {
   var ms = animMs(650); requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.transition = 'transform ' + ms / 1000 + 's cubic-bezier(.5,0,.3,1),opacity .2s ' + (ms * .85) / 1000 + 's'; e.style.transform = 'translate(' + (to.left + to.width / 2 - from.left - from.width / 2) + 'px,' + (to.top + to.height / 2 - from.top - from.height / 2) + 'px) translate(-50%,-50%) scale(.7)'; e.style.opacity = '0'; }); });
   return wait(ms).then(function () { e.remove(); toEl.classList.remove('ptbump'); void toEl.offsetWidth; toEl.classList.add('ptbump'); });
 }
-function scoreEl(seat) { var o = $('.och[data-seat="' + seat + '"] .pts'); if (o && o.offsetWidth) return o; if (L.tiny && $('#tabs')) return seat === UI.view ? $('#tab-estate') : $('#tab-rival');   /* very short phones: the points are on the view tabs */
-  return seat === UI.view ? (o || $('#r-vp')) : (o || $('#opp')); }
-function rivalPeek(ev) {   /* a card with the rival's estate; the tile flies onto its space */
-  if (UI.fast || QS.get('scn')) return Promise.resolve();
-  popsOff(); var old = $('#peek'); if (old) old.remove(); var s = ev.p, n = G.seats[s].name;
-  var pk = h('div', { id: 'peek', 'aria-live': 'polite' }); pk.appendChild(h('div.pkh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: n + ' builds ' + aName(ev.tile) })]));
-  var box = h('div.minies'); pk.appendChild(box); document.body.appendChild(pk);
-  var w = Math.min(330, innerWidth - 40), S = w / (7 * 1.732 + 0.4); renderEstate(box, s, S);
-  var cell = box.querySelector('[data-ci="' + ev.cell + '"]'); if (cell) cell.style.visibility = 'hidden';
-  var from = chipRect(s);
-  pk.classList.add('on');
-  return wait(animMs(260)).then(function () {
-    var to = cell && cell.getBoundingClientRect(); if (!from || !to) return;
-    return fly(from, to, ev.tile);
-  }).then(function () { if (cell) { cell.style.visibility = ''; cell.classList.add('landed'); } UI.peekCell = cell; return hold(Date.now(), 1100, 550); });
+function scoreEl(seat) { return $('.och[data-seat="' + seat + '"] .pts') || $('#barchips'); }
+function popsOff() { [].forEach.call(document.querySelectorAll('.popn'), function (e) { e.remove(); }); }
+function aName(t) { var n = t.t === 'know' ? 'Lore tile' : VB.tileName(t); return /^\d/.test(n) ? n : (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
+function rollTray() {   /* the dice in the tray tumble, then rest on the rolled numbers until used */
+  if (still() || !G) return Promise.resolve(); sfx('dice'); var p = dockSeat(), t0 = Date.now(), ms = animMs(700);
+  return new Promise(function (ok) { (function f() {
+    var k = (Date.now() - t0) / (ms || 1); p.dice.forEach(function (v, i) { var e = $('#die-' + i), n = e && e.querySelector('.dv'); if (!e || p.used[i]) return; n.textContent = k < 1 ? 1 + Math.floor(Math.random() * 6) : effShown(p, i); e.style.transform = k < 1 ? 'translateY(' + -Math.abs(Math.sin(k * 9)) * 14 * (1 - k) + 'px) rotate(' + (1 - k) * 200 * (i ? 1 : -1) + 'deg)' : ''; });
+    if (k < 1) requestAnimationFrame(f); else ok();
+  })(); });
 }
-function popsOff() { [].forEach.call(document.querySelectorAll('.popn'), function (e) { e.remove(); }); }   /* the last step's score label never covers the next step */
-function takePeek(m, s) {   /* a rival takes a tile while the market is out of view: the tile on a card */
-  if (UI.fast || QS.get('scn')) return; popsOff(); var old = $('#peek'); if (old) old.remove();
-  var pk = h('div', { id: 'peek', 'aria-hidden': 'true' }), t = m.k === 'buy' ? G.black[m.slot] : G.depots[m.v][m.slot];
-  pk.appendChild(h('div.pkh', {}, [h('span.ban', { style: 'background:' + VB.SEATCOL[s] }), h('b', { text: describe(m, s) })])); pk.appendChild(h('div.pkt', {}, [hexEl(t, { size: 110 })]));
-  document.body.appendChild(pk); try { artApply(pk); } catch (e) { } void pk.offsetWidth; pk.classList.add('on');
-}
-function peekOff() { var pk = $('#peek'); if (pk) { pk.classList.remove('on'); setTimeout(function () { pk.remove(); }, 250); } UI.peekCell = null; }
-function chipRect(s) { var oc = document.querySelector('.och[data-seat="' + s + '"]'), r = oc && oc.getBoundingClientRect(); if (!r || !r.width) return null; return { left: r.left + 8, top: r.top + r.height / 2 - 23, width: 40, height: 46 }; }
-function aName(t) { var n = VB.tileName(t); return /^\d/.test(n) ? n : (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; }
-function rollDice(el, vals) {   /* dice tumble, then land on the rolled numbers */
-  if (!el || UI.fast) return; var ds = el.querySelectorAll('.rd'), t0 = Date.now(), ms = animMs(520);
-  (function f() { var k = (Date.now() - t0) / (ms || 1); for (var i = 0; i < ds.length; i++) ds[i].textContent = k < 1 ? 1 + Math.floor(Math.random() * 6) : vals[i]; if (k < 1) setTimeout(f, 60); })();
-}
+function effShown(p, i) { return p === me() ? wrap6(p.dice[i] + bumpOf(i)) : p.dice[i]; }
 function feelInit() { feelDrag(); feelZoom(); }
