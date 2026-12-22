@@ -109,7 +109,7 @@ const PAGES=[
   ...['scimitar','talisman','horn','ring'].map(k=>['row',M('item-'+k),ITEMS[k].n,ITEMS[k].x]),
   ['line','Mountains: two beside each Workshop. Every tile can still be reached.']]},
  {id:'cities',title:'Expansion: Wonder Cities',blocks:[
-  ['row',()=>tile('city',5),'Wonder Cities','Holding 1 to 5 scores 5, 20, 45, 80 or 125, on top of the tiles.'],
+  ['row',()=>tile('city',5),'Wonder Cities','Holding 1 to 5 cities scores 5, 20, 45, 80 or 125 in all. The 5 on the tile is part of it.'],
   ['row',()=>tile('lake'),'Great Lake','Palms and palaces beside it score double.'],
   ['line','The board is 6 by 6, or 6 by 7 with the Crafters. A fifth player may join.']]},
  {id:'thieves',title:'Expansion: Cutpurses',blocks:[

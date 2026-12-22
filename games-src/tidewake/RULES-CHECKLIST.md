@@ -124,17 +124,32 @@ Source tags: base = base game, exp-gate / exp-wave / exp-mael / exp-cannon = the
 85. **[base]** The oldest player goes first (the app lets the host or the dice choose the first seat instead). — TABLE-ONLY, no test
 86. **[base]** Tiles in hand are kept hidden from the other players (the app shows each player only their own hand). — TABLE-ONLY, no test
 87. **[base]** Teams: teammates may not show each other their tiles (a table courtesy; the app hides hands). — TABLE-ONLY, no test
-88. **[exp-wave]** The blue Rogue Wave marker tile sits on the board edge to show where the wave is heading (the app draws the wave directly). — TABLE-ONLY, no test
+88. **[exp-wave]** The blue Rogue Wave marker tile sits on the board edge the wave is heading for and shows its strength (drawn by the chart). — TABLE-ONLY, no test
 
 ## L. Turn timing (found in the W498 playthrough)
 
 89. **[base]** A ship blocked by a leviathan at the start of its turn rolls first: if the leviathans move it away, the ship survives and plays. — TEST R89
 
+## M. Published edge cases of the expansion and the table
+
+90. **[exp-wave]** A wave that is placed on the row of the active ship makes it roll at once, at strength 2. — TEST R90
+91. **[exp-wave]** A ship that another player's tile carries through the wave's row rolls, even when it ends outside it. — TEST R91
+92. **[exp-mael]** The Maelstrom shares the Rift Gate square: it is not thrown through, and a ship reaching the square is carried off before it meets the whirlpool. — TEST R92
+93. **[exp-wave]** The Rogue Wave may rise on the Rift Gate square and the gate keeps working under it. — TEST R93
+94. **[exp-gate]** A ship carried by the gate may not take a wake that another ship rides in the same direction; the opposite direction is free. — TEST R94
+95. **[exp-cannon]** Cannons only hit leviathans: never the Rogue Wave or the Maelstrom. — TEST R95
+96. **[exp-cannon]** Holding a Deck Cannon and the Rift Gate, either one may save the ship. — TEST R96
+97. **[exp-gate]** An escape gate played out of turn is laid like a current: on the free square at the bow. — TEST R97
+98. **[variant]** Solo can be played with the Deck Cannons and the Rift Gate. — TEST R98
+99. **[base]** A leviathan arriving at two bows on the same side of one tile sinks only the active ship; the second may still get away. — TEST R99
+100. **[base]** The box holds 8 ships, one for each of up to 8 players. — TEST R100
+
 ## Rules the sources do not settle (our decisions; not scored as failures)
 
-- Board size: sources say 6x6, 7x7 or 8x8; the dice only reach 1-6. We keep 6x6 (planner decision, see `game/RULES-AUDIT.md` 2). Consequence: "last available square" and "play every tile" endings are not reachable in practice.
+- Board: 7x7, as published descriptions give it (game/rules-test.js checks it). The tests above set up positions on a 6x6 board because these rules do not depend on the size. Which column and row carry no number is our choice.
 - Which leviathan has which arrows and corner numbers, and the exact 21 repeated wake tiles: not published in the text found; our own layouts (`src/data.js`).
 - What happens when two ships are forced onto one wake in one direction: sources only forbid placing it; we eliminate both.
-- Easy solo: the sources give no start count or turn goal; the engine starts with 4 leviathans and adds a 24-turn win because a 6x6 board cannot hold all 56 tiles.
-- Leviathan beside a waiting ship: the rulebook text gives an exception for a second ship on the same side of the same tile facing the same way; the engine kills only the active ship whose front square is entered (see `game/RULES-AUDIT.md` 6). Not testable from the sources, so not scored.
+- Easy solo: the sources give no start count or turn goal; the engine starts with 4 leviathans and adds a 24-turn win.
+- Teams: published team sizes not found; we allow 4, 6 or 8 players.
+- A ship carried by the gate that holds no current: empty squares are rolled again.
 - Maelstrom arrows (which die face goes where) and Rogue Wave tile arrows: our own layout.

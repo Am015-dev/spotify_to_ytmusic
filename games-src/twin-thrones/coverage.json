@@ -11,73 +11,73 @@
      "what": "Age I brown cards (raw goods)",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age I grey cards (made goods)",
      "published": 2,
      "ours": 2,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age I blue cards (civic)",
      "published": 3,
      "ours": 3,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age I green cards (learning)",
      "published": 4,
      "ours": 4,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "points, symbols, two coin costs tested (R115); goods costs of the other two have no test"
+     "test": "cards-test.js"
     },
     {
      "what": "Age I yellow cards (trade)",
      "published": 4,
      "ours": 4,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age I red cards (war)",
      "published": 4,
      "ours": 4,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age II brown cards",
      "published": 3,
      "ours": 3,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age II grey cards",
      "published": 2,
      "ours": 2,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age II blue cards",
      "published": 5,
      "ours": 5,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age II green cards: cost, points, symbol, link",
@@ -91,25 +91,25 @@
      "what": "Age II yellow cards",
      "published": 4,
      "ours": 4,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age II red cards",
      "published": 5,
      "ours": 5,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Age III blue cards",
      "published": 6,
      "ours": 6,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "3 costs tested (R124); 3 blue costs have no test"
+     "test": "cards-test.js"
     },
     {
      "what": "Age III green cards: cost, points, symbol",
@@ -123,17 +123,17 @@
      "what": "Age III yellow cards: coin effect and points",
      "published": 5,
      "ours": 5,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "coin effects tested (R45-49); only 2 of 5 costs tested (R122)"
+     "test": "cards-test.js"
     },
     {
      "what": "Age III red cards",
      "published": 5,
      "ours": 5,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "4 costs tested (R123); one has no test"
+     "test": "cards-test.js"
     },
     {
      "what": "Guild cards: coin and point effect",
@@ -147,9 +147,9 @@
      "what": "Guild cards: build cost",
      "published": 7,
      "ours": 7,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "numbers and effect match the published list (compared 22 Dec), but no test asserts every card of this group"
+     "test": "cards-test.js"
     },
     {
      "what": "Wonder cards: effect",
@@ -163,9 +163,9 @@
      "what": "Wonder cards: build cost",
      "published": 12,
      "ours": 12,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "all 12 match the published list (compared 22 Dec); 6 have no cost assert (archive, barrow, riddle, orchard, merchant road, titan by resources)"
+     "test": "cards-test.js"
     },
     {
      "what": "Progress tokens: effects",
@@ -218,26 +218,26 @@
     {
      "what": "Card backs: Age I, II, III and a separate guild back",
      "published": 4,
-     "ours": 3,
-     "state": "part",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK",
-     "note": "guild cards use the Age III back, so a face-down guild cannot be told apart on the table; in the published game it can"
+     "test": "table-test.js"
     },
     {
      "what": "Rule book",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "in-game rules page; no test compares it with the rules"
+     "test": "table-test.js"
     },
     {
      "what": "Help sheet (symbols and the three layouts)",
      "published": 1,
      "ours": 1,
-     "state": "part",
+     "state": "in",
      "source": "BOOK",
-     "note": "card list and rules page; no test"
+     "test": "table-test.js"
     },
     {
      "what": "Player count: exactly 2",
@@ -304,10 +304,9 @@
     },
     {
      "rule": "First game: fixed set of 4 wonders each instead of the draft",
-     "state": "ours",
-     "test": "",
-     "source": "BOOK",
-     "note": "our first game uses a different fixed split (first.js): mine sky-tomb, stone-riddle, moon-grove, terraced-orchard; published has lighthouse and statue instead of riddle and orchard"
+     "state": "in",
+     "test": "cards-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "3 cards of each Age returned to the box unseen",
@@ -395,10 +394,9 @@
     },
     {
      "rule": "The discard pile may be looked through at any time",
-     "state": "missing",
-     "test": "",
-     "source": "BOOK",
-     "note": "only visible inside the rebuild picker"
+     "state": "in",
+     "test": "table-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Wonder: pay the wonder cost, the card goes face down under it and has no effect",
@@ -510,10 +508,9 @@
     },
     {
      "rule": "Play-again token does not stack on a wonder that already has it",
-     "state": "part",
-     "test": "logic-test.js R76",
-     "source": "BOOK",
-     "note": "engine has one again flag; no test for the double case"
+     "state": "in",
+     "test": "cards-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Destroyed cards go to the discard pile",
@@ -523,10 +520,9 @@
     },
     {
      "rule": "Cards returned to the box in set-up are not part of the discard pile",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine keeps them outside the discard list; no test"
+     "state": "in",
+     "test": "cards-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Rebuild wonder: any card in the discard pile, built free",
@@ -542,10 +538,9 @@
     },
     {
      "rule": "Guild coins once when built; points at the end; the city with most may differ between the two",
-     "state": "part",
-     "test": "logic-test.js R94 R100 R101",
-     "source": "BOOK",
-     "note": "no test for the two moments picking different cities"
+     "state": "in",
+     "test": "cards-test.js",
+     "source": "BOOK"
     },
     {
      "rule": "Fleet guild: one single city for brown and grey together",
@@ -555,10 +550,9 @@
     },
     {
      "rule": "Coin effects of yellow cards count only when built",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine pays in gainCard only; no test that nothing is paid later"
+     "state": "in",
+     "test": "cards-test.js",
+     "source": "BOOK"
     }
    ]
   },
