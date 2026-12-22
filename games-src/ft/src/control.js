@@ -21,7 +21,10 @@ function tellWalk(r){const n=r.n,w=[];
 function walks(s){const key=G.logN+'|'+G.step+'|'+G.board.map(t=>t.m.length).join('');if(UI.wk!==key){UI.wk=key;UI.wc={}}if(!UI.wc[s]){const L=outcomes(s,G.board[s].m.length>6?4000:20000);UI.wc[s]=L.map(foresee).filter(Boolean).sort((a,b)=>b.pts-a.pts||worth(b)-worth(a))}return UI.wc[s]}
 const worth=r=>r.pts+(r.dj?Math.max(0,r.djv):0)+(r.buy?1.5*r.buy:0)+(r.goods?r.goods*1.2:0)+(r.c==='assassin'?3:0)+(r.other&&r.built?-4:0);
 // at most three ideas, each for another reason and on another tile
-function ideas(){if(!UI.ideas||G.over)return [];const key=G.logN+'|'+G.cur;if(UI.ik===key)return UI.iv;const all=[];for(const s of legalStarts())all.push(...walks(s));const out=[],used=new Set();
+// the flags and the +N are advice: only after Hint (for this turn), and in Learn, where the helper proposes
+const hintKey=()=>G.seed+':'+G.turn+':'+G.cur;
+const hinted=()=>!!G.learn||UI.hint===hintKey();
+function ideas(){if(!hinted()||G.over)return [];const key=G.logN+'|'+G.cur;if(UI.ik===key)return UI.iv;const all=[];for(const s of legalStarts())all.push(...walks(s));const out=[],used=new Set();
   const add=(k,f,ok)=>{const b=all.filter(r=>!used.has(r.s)&&ok(r)).sort((x,y)=>f(y)-f(x))[0];if(b){used.add(b.s);out.push(Object.assign({idea:k},b))}};
   add('pts',r=>r.pts+worth(r)*.05,r=>r.pts>0);add('dj',r=>r.djv+r.pts,r=>r.dj&&r.djv>1);add('goods',r=>r.goods*3+r.buy*2+r.pts*.4,r=>r.goods>=2||(r.goods&&r.buy));UI.ik=key;return UI.iv=out}
 const IDEA={pts:r=>`<b>+${r.pts}</b>`,dj:()=>pic('icon-djinn'),goods:r=>pic('icon-basket')+(r.goods>1?`<b>${r.goods}</b>`:'')};
@@ -33,7 +36,7 @@ function lights(){const L={lit:new Set(),soft:false,dim:false,flag:{},sel:null,w
   if(UI.pend){for(const m of pendMoves(vm)){if(m.t!=null&&m.t>=0)L.lit.add(m.t);if(m.from!=null)L.lit.add(UI.pend.from==null?m.from:m.to);if(m.dj)L.dj.push(m)}L.dim=L.lit.size>0;return L}
   if(G.step==='move'){
     if(G.move){const lead=G.pl[0]&&0;for(const m of vm)if(m.act==='step')L.lit.add(m.tile);L.dim=true;return L}
-    if(UI.from!=null){const w=walks(UI.from),by={};for(const r of w)(by[r.e]=by[r.e]||[]).push(r);for(const e in by){L.lit.add(+e);const r=by[e][0];L.flag[e]={k:'end',h:pawn(r.c)+(r.n>1?`<i>${r.n}</i>`:'')+(r.pts>0?`<b>+${r.pts}</b>`:'')}}L.dim=true;
+    if(UI.from!=null){const w=walks(UI.from),by={};for(const r of w)(by[r.e]=by[r.e]||[]).push(r);for(const e in by){L.lit.add(+e);const r=by[e][0];L.flag[e]={k:'end',h:pawn(r.c)+(r.n>1?`<i>${r.n}</i>`:'')+(hinted()&&r.pts>0?`<b>+${r.pts}</b>`:'')}}L.dim=true;
       if(UI.pick2){L.sel=UI.pick2.e;L.way=UI.pick2.path;L.flag[L.sel]={k:'end on',h:pawn(UI.pick2.c)+(UI.pick2.n>1?`<i>${UI.pick2.n}</i>`:'')+(UI.pick2.pts>0?`<b>+${UI.pick2.pts}</b>`:'')}}return L}
     for(const m of vm)if(m.act==='start')L.lit.add(m.tile);L.soft=true;for(const r of ideas())L.flag[r.s]={k:'idea',h:IDEA[r.idea](r)};return L}
   if(G.step==='tribe'&&G.act.color==='assassin'){for(const m of vm)if(m.act==='tribe'&&m.kill){if(m.kill.tile!=null)L.lit.add(m.kill.tile);else L.foe.push(m)}L.dim=true;if(UI.shot)L.sel=UI.shot[0].kill.tile;return L}
@@ -48,7 +51,7 @@ function tray(L){const p=me();
   if(G.over)return {text:esc(G.winText),btns:ui('result','See the result','go')};
   if(UI.replaying)return {cls:'foe',who:'<span class="tag">Again</span>',text:esc(UI.say),btns:ui('stoprep','Stop','')};
   if(!p){const s=sideToAct(),q=s>=0?P(s):null;const wait=online()&&q&&q.human;const by=UI.say&&UI.sayBy!=null&&G.pl[UI.sayBy]||q;return {cls:'foe',who:by?face(by):'',text:esc(UI.say||(q?`${q.nm} is thinking.`:'')),btns:wait||!human()?'':ui('hurry','Faster','')+ui('skip','Skip to my turn','')}}
-  const t=myTray(p,L);const h=typeof learnLine==='function'?learnLine(t,p,L):null;if(h){t.text=h;t.who=pic('camp-hadiya','face');t.cls='help'}else if(!t.who)t.who='';
+  const t=myTray(p,L);const h=typeof learnLine==='function'?learnLine(t,p,L):null;if(h){t.text=h;t.who=pic('camp-hadiya','face');t.cls='help';if(UI.holdLine&&autoMove())t.btns=ui('read','Go on','go')+(t.btns||'')}else if(!t.who)t.who='';
   if(UI.rep.length&&!UI.from&&UI.from!==0&&!G.move&&!UI.pend&&!online()&&((G.phase==='bid'&&UI.mode==='pc')||G.step==='move'))t.btns=(t.btns||'')+ui('again','Show again','quiet');return t}
 function undoBtn(){return UI.undo&&!online()&&UI.undo.h===hiddenKey()?ui('undo','Undo',''):''}
 const hiddenKey=()=>[G.rng,G.rdeck.length,G.djDeck.length,G.items.length,G.turn].join();
@@ -60,8 +63,10 @@ function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
   switch(G.step){
   case 'move':
     if(G.move){if(UI.plan)return {text:'Your people walk.'};const mv=G.move,h=sortP(mv.hand),one=h.length===1;return {text:one?`Last one: it must join another ${MNAME[h[0]]}.`:'Pick who to drop, then touch the next tile.',btns:`<span class="hand">${h.map((c,i)=>`<button type="button" class="hp${UI.handC===c&&h.indexOf(c)===i?' on':''}" data-hand="${c}" aria-label="${MNAME[c]}">${pawn(c)}</button>`).join('')}</span>`+(mv.drops.length?undoBtn():doBtn({act:'undo'},'Put back',''))}}
-    if(UI.from!=null&&UI.pick2){const r=UI.pick2,alt=walks(UI.from).filter(x=>x.e===r.e);return {text:tellWalk(r),pts:r.pts,btns:ui('walk','Walk there','go')+(alt.length>1?`<span class="hand">${alt.map(x=>`<button type="button" class="hp${x.c===r.c?' on':''}" data-alt="${x.c}" aria-label="${nPeople(x.n,x.c)}">${pawn(x.c)}${x.n>1?`<b>${x.n}</b>`:''}</button>`).join('')}</span>`:'')+ui('hand','By hand','')+ui('cancel','Cancel','')}}
-    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:(UI.sayLog===G.logN?esc(UI.say)+' Now':again?'Your second turn:':'Your turn:')+' touch a tile to see where its people can go.',btns:UI.mode==='pc'?'':powBtns(L)}}
+    if(UI.from!=null&&UI.pick2){const r=UI.pick2,alt=walks(UI.from).filter(x=>x.e===r.e);return {text:tellWalk(r),pts:r.pts,btns:ui('walk','Walk there','go')+(alt.length>1?`<span class="hand">${alt.map(x=>`<button type="button" class="hp${x.c===r.c?' on':''}" data-alt="${x.c}" aria-label="${nPeople(x.n,x.c)}">${pawn(x.c)}${x.n>1?`<b>${x.n}</b>`:''}</button>`).join('')}</span>`:'')+ui('hand','By hand','')+ui('cancel','Cancel','')+(hinted()?'':ui('hint','Hint','quiet'))}}
+    const hint=hinted()?'':ui('hint','Hint','quiet');
+    if(UI.from!=null)return {text:'Touch a lit tile to end your walk there.',btns:ui('hand','By hand','')+ui('cancel','Cancel','')+hint};
+    {const again=p.markers>1&&G.order.slice(0,G.turnIdx).some(k=>k.p===p.i);return {text:(UI.sayLog===G.logN?esc(UI.say)+' Now':again?'Your second turn:':'Your turn:')+' touch a tile to see where its people can go.',btns:hint+(UI.mode==='pc'?'':powBtns(L))}}
   case 'tribe':{const a=G.act,tr=by('tribe'),th=by('thief').map(m=>doBtn(m,'Send the '+esc(THIEVES[m.k].n),'')).join('');
     if(a.color==='assassin'){if(UI.shot){const ks=UI.shot.map(m=>doBtn(m,[m.kill.c,m.kill.c2].filter(Boolean).map(c=>pawn(c)).join('')+(m.kill.fk?`<small>−${m.kill.fk}</small>${pic('good-fakir')}`:''),'pick')).join('');return {text:'Whom do your Shadows remove?',btns:ks+ui('cancel','Back','')}}
       if(tr[0]&&tr[0].none)return {text:'Nobody is in reach of your Shadows.',btns:doBtn(tr[0],'Go on','go')+th};return {text:`Your ${a.n===1?'Shadow removes':'Shadows remove'} one person: touch a lit tile${L.foe.length?', or a rival’s Advisor or Sage':''}.`,btns:(UI.mode!=='pc'?L.foe.map(m=>doBtn(m,pawn(m.kill.c)+`<small>${esc(P(m.kill.pl).nm)}</small>`,'pick')).join(''):'')+th+undoBtn()}}
@@ -70,7 +75,7 @@ function myTray(p,L){const vm=validMoves(p.i),by=a=>vm.filter(m=>m.act===a);
   case 'tile':{const t=G.board[G.act.tile],tm=by('tile'),skip=tm.find(m=>m.skip);const pl=tm.filter(m=>m.place!=null);
     if(L.dj.length)return {text:'Summon a djinn? Touch Summon on its card.',btns:(UI.mode!=='pc'&&UI.sheet!=='djinns'?ui('sheet','See the djinns','go','data-v="djinns"'):'')+doBtn(skip,'No djinn','')+undoBtn()};
     if(L.cards.size||UI.mk.length){const need=t.k==='large'?Math.min(2,G.market.length):1,cost=t.k==='small'?3:t.k==='large'?6:4,m=tm.find(m=>m.take&&m.take.length===need&&UI.mk.length===need&&UI.mk.every(j=>m.take.includes(j)));
-      if(m){const g=Math.round(goodsBest(Object.assign({},p,{res:p.res.concat(m.take.map(j=>G.market[j]).filter(r=>r!=='fakir'))}))-goodsBest(p))-cost;return {text:`Buy ${m.take.map(j=>RNAME[G.market[j]]).join(' and ')} for ${cost} coins?`,pts:g,btns:doBtn(m,`Buy for ${cost}`,'go')+ui('cancel','Other goods','')+doBtn(skip,'Buy nothing','')}}
+      if(m){const set=Math.round(goodsBest(Object.assign({},p,{res:p.res.concat(m.take.map(j=>G.market[j]).filter(r=>r!=='fakir'))}))-goodsBest(p)),g=set-cost;return {text:`Buy ${m.take.map(j=>RNAME[G.market[j]]).join(' and ')}? Coins −${cost}, goods +${set} now.${g<0?' More kinds pay more: 5 are worth 21.':''}`,pts:g,btns:doBtn(m,`Buy for ${cost}`,'go')+ui('cancel','Other goods','')+doBtn(skip,'Buy nothing','')}}
       return {text:need===2?`Pick 2 of the first 6 goods for 6 coins${UI.mk.length?': one more':''}.`:`Pick one lit good for ${cost} coins.`,btns:(UI.mode!=='pc'&&UI.sheet!=='market'?ui('sheet','See the market','go','data-v="market"'):'')+doBtn(skip,'Buy nothing','')+undoBtn()}}
     const wk=tm.filter(m=>m.work);if(wk.length)return {text:'Get an item from the Workshop?',btns:wk.map(m=>doBtn(m,m.work==='art'?'Pay 1 Crafter':'Pay 2 Mystics','go')).join('')+doBtn(skip,'No item','')};
     if(pl.length>1)return {text:`Touch the tile for the ${t.k==='village'?'palace':'palm'}.`};
@@ -95,7 +100,7 @@ function autoStep(){clearTimeout(UI.autoT);if(!G||G.over||held())return;const p=
   // a walk I sent off: one person at a time
   if(UI.plan&&G.step==='move'){const o=UI.plan,k=G.move?G.move.path.length:0;UI.walking=true;const k0=key();UI.autoT=setTimeout(()=>{if(!UI.plan||key()!==k0||held())return;let m;if(!G.move)m={act:'start',tile:o.s};else{const c=walkDrop(o,k,G.move.hand);m={act:'step',tile:o.path[k],c}}
       UI.walking=false;if(!validMoves(p.i).some(x=>same(x,m))){UI.plan=null;render();return}if(k===o.path.length-1)UI.plan=null;go(m)},k?T(480):T(60));return}
-  UI.walking=false;const m=autoMove();if(!m)return;const k1=key();UI.autoT=setTimeout(()=>{if(key()!==k1||held()||!me())return;go(m)},Math.max(0,UI.rest-Date.now()))}
+  UI.walking=false;const m=autoMove();if(!m||(G.learn&&UI.holdLine))return;const k1=key();UI.autoT=setTimeout(()=>{if(key()!==k1||held()||!me())return;go(m)},Math.max(0,UI.rest-Date.now()))}
 // ---------- one move ----------
 function hold(p){return {nm:p.nm,i:p.i,total:scoreOf(p).total,coins:p.coins,camels:p.camels,vz:p.vz,el:p.el,art:p.art,fk:p.fk,res:p.res.length,dj:p.dj.length,palm:G.sup.palm,pal:G.sup.pal,held:G.board.filter(t=>owner(t)===p.i).map(t=>t.i)}}
 function clearPick(){UI.from=null;UI.pick2=null;UI.pend=null;UI.mk=[];UI.sell=null;UI.shot=null;UI.handC=null}
@@ -108,6 +113,7 @@ function step(m,s){const p=P(s),b=hold(p),n0=G.logN,act0=G.act;UI.prevAt=G.move?
   if(m.act==='bid')UI.lastBid=G.bids[G.bids.length-1]||G.order[G.order.length-1];
   const said=narrate(m,b,n0,act0);if(said){UI.say=said;UI.sayBy=s}UI.sayLog=p.human&&['djinn','item'].includes(m.act)?G.logN:-1;
   if(p.human&&!G.over&&G.step==='sell'&&G.cur===s&&(m.act==='tile'||m.act==='tribe')){const g=gainLine();if(g)UI.say=g}   // everything I won, counted once in one line
+  if(p.human){if(m.act==='start')UI.mine=[];for(const f of UI.fx.slice(fx0))if(['pick','take','camel','build'].includes(f.t)&&typeof f.x==='number'&&!UI.mine.includes(f.x))UI.mine.push(f.x)}
   if(!p.human){for(const f of UI.fx.slice(fx0))if(['pick','take','camel','build','kill'].includes(f.t)&&typeof f.x==='number'&&!UI.rings.includes(f.x))UI.rings.push(f.x);UI.hot=s}else UI.hot=null;
   UI.rest=Date.now()+T(restFor(m,b,p));
   if(!p.human&&human()&&said&&!online()){const lg0=G.log;G.log=[];UI.rep.push({g:JSON.stringify(G),say:said,rings:UI.rings.slice()});G.log=lg0;if(UI.rep.length>40)UI.rep.shift()}
@@ -143,7 +149,7 @@ async function showAgain(){if(UI.replaying||!UI.rep.length)return;const keep=G,s
 // ---------- keep the game ----------
 function save(){if(!G||online()||UI.replaying)return;try{if(!G.over&&human())localStorage.setItem(SAVE,JSON.stringify(G));else if(G.over)localStorage.removeItem(SAVE)}catch(e){}}
 function savedGame(){if(G&&!G.over)return true;try{const g=JSON.parse(localStorage.getItem(SAVE));return !!(g&&g.v&&g.pl)}catch(e){return false}}
-function resetScene(){clearPick();clearTimeout(UI.autoT);clearTimeout(aiTimer);aiTimer=null;Object.assign(UI,{plan:null,walking:false,undo:null,turn0:null,rings:[],rep:[],say:'',rest:0,last:null,act0:null,sheet:null,sheetBy:null,skip:false,hot:null,info:null,wk:null,ik:null,overFor:null,replaying:false});UI.fx.length=0;UI.fxSeen=0;for(let i=0;i<5;i++)delete UI['t'+i];hideInfo()}
+function resetScene(){clearPick();clearTimeout(UI.autoT);clearTimeout(aiTimer);aiTimer=null;Object.assign(UI,{plan:null,walking:false,undo:null,turn0:null,rings:[],rep:[],say:'',rest:0,last:null,act0:null,sheet:null,sheetBy:null,skip:false,hot:null,info:null,wk:null,ik:null,overFor:null,replaying:false,holdLine:null,mine:[]});UI.fx.length=0;UI.fxSeen=0;for(let i=0;i<5;i++)delete UI['t'+i];hideInfo()}
 const RIVALS=['Farid','Layla','Yusra','Tahir'];
 function beginGame(o){o=o||{};if(JR.on)jExit();const s=UI.setup;resetScene();UI.modal=null;const seats=o.seats||s.seats.slice(0,s.np),np=seats.length;let r=0,h=0;const many=seats.filter(x=>x==='human').length>1;
   newGame({np,seats,names:seats.map(x=>x==='human'?(many?PNAMES[h++]:'You'):RIVALS[r++]),lv:o.lv||s.lv.slice(0,np),ex:Object.assign({},o.ex||s.ex,np===5?{sultan:true}:{}),mode:'x'});if(o.learn){G.learn={seen:{}}}refresh()}
@@ -158,11 +164,11 @@ function hideInfo(){UI.info=null;const e=$('#info');if(e)e.hidden=true}
 function showInfo(k){const h=infoHtml(k);if(!h)return;UI.info=k;const e=$('#info');e.innerHTML=`<div class="card" role="dialog" aria-label="What is this"><button type="button" class="x" data-ui="noinfo" aria-label="Close">×</button>${h}</div>`;e.hidden=false}
 const isTurn=()=>me()&&G.phase==='turn';
 function infoHtml(key){const [k,a]=key.split(':'),mp=viewP();const box=(img,t,ls,c)=>`${img?`<div class="ip ${c||''}">${img}</div>`:''}<div><h2>${t}</h2>${ls.filter(Boolean).map(l=>`<p>${l}</p>`).join('')}</div>`;
-  if(k==='dj'){const d=DJ[a],row=G.djRow.includes(a),own=G.pl.find(p=>p.dj.includes(a)),can=summonPays(mp).length;return box(`<img src="media/djinn-${a}.webp" alt="">`,`${esc(d.n)} <b class="vp">${d.vp} points</b>`,[esc(d.x),d.cost?`Using it costs ${COST[d.cost]}, once per turn.`:'It always works, you do nothing.',row?`To summon: end a walk on a Shrine and pay 2 Sages, or 1 Sage and 1 Mystic. You have ${mp.el} Sage${mp.el===1?'':'s'} and ${mp.fk} Mystic${mp.fk===1?'':'s'}${can?': enough':': not enough yet'}.`:own?`${esc(own.nm)} ${own.nm==='You'?'hold':'holds'} this djinn.${own===mp&&d.cost&&!L0pow(a)?' '+whyNot(a,mp):''}`:''],'wide')}
+  if(k==='dj'){const d=DJ[a],row=G.djRow.includes(a),own=G.pl.find(p=>p.dj.includes(a)),can=summonPays(mp).length;return box(`<img src="media/djinn-${a}.webp" alt="">`,`${esc(d.n)} <b class="vp">${d.vp} points</b>`,[esc(djX(d.x)),d.cost?`Using it costs ${COST[d.cost]}, once per turn.`:'It always works, you do nothing.',row?`To summon: end a walk on a Shrine and pay 2 Sages, or 1 Sage and 1 Mystic. You have ${mp.el} Sage${mp.el===1?'':'s'} and ${mp.fk} Mystic${mp.fk===1?'':'s'}${can?': enough':': not enough yet'}.`:own?`${esc(own.nm)} ${own.nm==='You'?'hold':'holds'} this djinn.${own===mp&&d.cost&&!L0pow(a)?' '+whyNot(a,mp):''}`:''],'wide')}
   if(k==='th')return box(`<img src="media/thief-${a}.webp" alt="">`,esc(THIEVES[a].n),[esc(THIEVES[a].x),`Hire at a Shrine for the price of a djinn. It works when you take ${MPLUR[a]}.`]);
   if(k==='item')return box(`<img src="media/item-${a}.webp" alt="">`,esc(ITEMS[a].n),[esc(ITEMS[a].x)]);
   if(k==='good')return a==='fakir'?box(pic('good-fakir'),'Mystic',['Not a good: it gives no points.','Spend it as one more Mason, one more step for Shadows, or in place of a Sage for djinns.']):box(pic('good-'+a),esc(RNAME[a]),[`${RESOURCE_COUNT[a]} in the deck.`,'Different goods make a set: 1, 3, 7, 13, 21, 30, 40, 50, 60 points for 1 to 9 kinds.','Traders take goods from the front. A Stall sells one of the first 3, a Grand Bazaar two of the first 6.']);
-  if(k==='spot'){const c=G.track[+a].cost;return box(pic('icon-coin'),c?`Place for ${c} coins`:'A free place',['The highest number plays first.',c?'':'On the free places the last to come plays first of them.',G.phase==='bid'?(me()?'This place is taken or too dear for you.':'Wait for your turn to bid.'):'Bids are made at the start of each round.'])}
+  if(k==='spot'){const c=G.track[+a].cost;return box(pic('icon-coin'),c?`Place for ${c} coin${c===1?'':'s'}`:'A free place',['The highest number plays first.',c?'':'On the free places the last to come plays first of them.',G.phase==='bid'?(me()?'This place is taken or too dear for you.':'Wait for your turn to bid.'):'Bids are made at the start of each round.'])}
   if(k==='palm')return box(pic('token-palm'),`${SUP().palm} palms left`,['End a walk on an Oasis and a palm grows there: 3 points for whoever holds the tile.']);
   if(k==='palace')return box(pic('token-palace'),`${SUP().pal} palaces left`,['End a walk on a Hamlet and a palace is built there: 5 points for whoever holds the tile.']);
   if(k==='items')return box(pic('back-copper'),'Items',['Crafters draw items. Some are points, some are one-time powers.']);
@@ -181,7 +187,7 @@ function onTile(i){const p=me();const info=()=>showInfo('tile:'+i);if(UI.replayi
   if(G.step==='move'){
     if(G.move){const cs=vm.filter(m=>m.act==='step'&&m.tile===i).map(m=>m.c);if(!cs.length)return bump(i,i===G.move.prev?'Not straight back.':ADJ(G.move.at).includes(i)?'From there nobody could end on their own colour.':'Only to a neighbour tile, never slantwise.');const c=cs.includes(UI.handC)?UI.handC:cs[0];return go({act:'step',tile:i,c})}
     if(UI.from!=null){const w=walks(UI.from).filter(r=>r.e===i);if(UI.pick2&&UI.pick2.e===i)return walkNow();if(w.length){UI.pick2=w[0];return render()}if(i===UI.from){clearPick();return render()}}
-    if(vm.some(m=>m.act==='start'&&m.tile===i)){UI.from=i;const w=walks(i);if(!w.length)return go({act:'start',tile:i});const id=ideas().find(r=>r.s===i);UI.pick2=id?w.find(r=>r.e===id.e&&r.c===id.c):w.slice().sort((a,b)=>worth(b)-worth(a))[0];return render()}
+    if(vm.some(m=>m.act==='start'&&m.tile===i)){UI.from=i;const w=walks(i);if(!w.length)return go({act:'start',tile:i});const id=ideas().find(r=>r.s===i);UI.pick2=id?w.find(r=>r.e===id.e&&r.c===id.c):null;return render()}
     return info()}
   if(G.step==='tribe'&&G.act.color==='assassin'){const ks=vm.filter(m=>m.act==='tribe'&&m.kill&&m.kill.tile===i);if(!ks.length)return bump(i,G.board[i].m.length?'Too far for your Shadows.':'Nobody stands there.');if(ks.length===1)return go(ks[0]);UI.shot=UI.shot&&UI.shot[0].kill.tile===i?null:ks;return render()}
   if(G.step==='tile'){const m=vm.find(m=>m.act==='tile'&&m.place===i);if(m&&vm.filter(m=>m.place!=null).length>1)return go(m)}
@@ -192,6 +198,7 @@ function usePower(k){const p=me();if(!p)return;if(UI.pend&&UI.pend.k===k){clearP
   if(pays.length>1){UI.pend={k};return render()}if(ms[0].t<0)return go(ms[0]);UI.pend={k,pay:pays[0]};render()}
 function useItemUI(k){const p=me();if(!p)return;if(UI.pend&&UI.pend.item===k){clearPick();return render()}const ms=validMoves(p.i).filter(m=>m.act==='item'&&m.k===k);if(!ms.length)return showInfo('item:'+k);clearPick();hideInfo();if(ms.length===1&&!['flute','talisman'].includes(k))return go(ms[0]);UI.pend={item:k};if(k==='lamp'&&UI.mode!=='pc')openSheet('djinns','game');render()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-do],[data-ui],[data-sheet],[data-info],[data-tile],[data-card],[data-pow],[data-item],[data-good],[data-hand],[data-alt],[data-foe]');
+  if(UI.holdLine&&G&&G.learn){G.learn.seen.ok=UI.holdLine;UI.holdLine=null;UI.rest=0;if(!b||b.dataset.ui==='read')return render()}
   if(!b||b.tagName==='BODY'){if(e.target.id==='info'){hideInfo();schedule();autoStep()}return}if(b.disabled)return;const d=b.dataset,inf=e.target.closest('#info');
   if(d.do){if(inf)hideInfo();if(!me())return;return go(JSON.parse(d.do))}
   if(d.pow)return usePower(d.pow);if(d.item)return useItemUI(d.item);
@@ -208,6 +215,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.info){hideInf
 function uiDo(a,v){switch(a){
   case 'noinfo':hideInfo();schedule();autoStep();return;
   case 'walk':return walkNow();
+  case 'hint':UI.hint=hintKey();UI.ik=null;return render();
   case 'hand':{const s=UI.from;clearPick();UI.plan=null;return go({act:'start',tile:s})}
   case 'cancel':clearPick();return render();
   case 'pay':UI.pend.pay=JSON.parse(v);{const m=pendMoves(validMoves(me().i));if(m.length&&m[0].t<0)return go(m[0])}return render();

@@ -181,3 +181,22 @@ html.rd.rd.ph #prompt.p2cap.sum .p2t{font-size:16px!important;line-height:1.15!i
 html.rd.ph #prompt.p2cap.hurt .p2av{display:none}
 @media (max-width:390px){html.rd.rd.ph #prompt.p2cap.sum .p2t{font-size:14px!important}}
 @media (max-height:700px){html.rd.rd.ph .mine .hand.rdrow>.card .cn{font-size:14px!important;letter-spacing:-.2px!important}}
+/* ---------- the rivals' mats: worn cards on the table in front of each rival (laptop only) ---------- */
+.rmats{display:none}
+@media (min-width:1500px) and (min-height:850px){html:not(.ph) .rmats{display:flex;position:absolute;bottom:12px;width:420px;z-index:2;flex-direction:column;gap:8px}html:not(.ph) .rmats.l{left:236px}html:not(.ph) .rmats.r{right:236px}}
+.rmat{background:rgba(43,24,12,.92);border:2px solid var(--c);border-radius:12px;padding:6px 8px;cursor:pointer}
+.rmh{font:17px/1.2 var(--hand);color:#fff4d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmh b{font:800 17px/1.2 var(--title);color:#fff4d8}
+.rmc{display:flex;flex-wrap:wrap;gap:6px}
+.rmt{position:relative;width:94px;padding:0;border:2px solid #b8862b;border-radius:7px;background:#f3e4bf;color:#1e1208;overflow:visible;cursor:pointer}
+.rmt.x3{border-color:var(--xc)}
+.rmt .gth{display:block;height:62px;overflow:hidden;border-radius:5px 5px 0 0}
+.rmt .gth>*{display:block;width:100%;height:100%;object-fit:cover}
+.rmt i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.05 var(--hand);font-style:normal;text-align:center;padding:2px 3px;min-height:34px;color:#1e1208}
+.rmt b{position:absolute;left:-4px;top:-4px;width:28px;height:28px;padding-bottom:4px;box-sizing:border-box;display:grid;place-items:center;clip-path:var(--shield);background:var(--blue);color:#fff;font:800 15px/1 var(--title)}
+.rmt.off{filter:grayscale(.8) brightness(.8)}
+.rmats.two .rmt,.rmat.many .rmt{width:56px}
+.rmats.two .rmt .gth,.rmat.many .rmt .gth{height:50px}
+.rmats.two .rmt i,.rmat.many .rmt i{display:none}
+.rmt:focus-visible,.rmat:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.rme{font:16px/1.3 var(--hand);font-style:normal;color:#e6d2a4}

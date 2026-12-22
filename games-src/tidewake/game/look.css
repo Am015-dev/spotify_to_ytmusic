@@ -83,7 +83,7 @@ html.ph-p .gx-dock{grid-row:3;grid-column:1}html.ph-l .gx-dock{grid-column:2;gri
 .die.roll{animation:tumble .5s linear infinite}@keyframes tumble{to{rotate:360deg}}
 .tray .cap{flex:1;min-width:0;font:500 17px/1.25 var(--fb);color:#fff;text-wrap:pretty}.tray .cap b{font-weight:700}.tray .cap .warn-l,.tray.bad .cap{color:#ffc3ad}
 .tray .cap[data-gx]{cursor:pointer}
-.tray .sdet{min-width:0;padding:0 2px}
+.gx-bar .gx-ibtn:disabled{opacity:.45}
 .pb.small{border-width:10px 14px;font-size:16px;min-height:44px}
 @media (max-height:619px) and (orientation:portrait){#ps{gap:5px;padding:5px 8px}.tray{min-height:50px;padding:3px 8px}.tray .cap{font-size:16px;line-height:1.1}.ps-main{gap:5px}.pt .bd{padding:2px 6px}.pb{min-height:44px}}
 @media (max-width:390px){html.ph-p .tray{gap:8px}html.ph-p .tray .cap{font-size:16px;line-height:1.15}html.ph-p .tray .die{width:32px;height:32px}html.ph-p .tray .felt{gap:2px}html.ph-p .ps-ctl .pb.pri{min-width:112px}html.ph-p .ps-ctl .pb{padding:0}}
@@ -94,7 +94,7 @@ html.ph-p .gx-dock{grid-row:3;grid-column:1}html.ph-l .gx-dock{grid-column:2;gri
 .pt.sel{outline:4px solid var(--lamp);outline-offset:1px;transform:translateY(-3px)}
 .ps-tiles.idle .pt{cursor:default}
 .pt .bd{position:absolute;left:50%;bottom:-8px;box-shadow:0 1px 3px rgba(10,4,0,.5);translate:-50% 0;font:700 16px/1 var(--fb);font-style:normal;padding:4px 9px;border-radius:9px;background:#fff;color:var(--ink);white-space:nowrap}
-.pt .bd.best{background:var(--lamp)}.pt .bd.sink{background:#8f1f0a;color:#fff}.pt .bd.risk{background:#ffd9a8}
+.pt .bd.sink{background:#8f1f0a;color:#fff}
 .ps-ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.ps-ctl .pb.pri{min-width:132px;font-size:20px}
 .ps-ctl.solo .pb{min-width:200px}
 .ps-x{display:flex;gap:8px;justify-content:center}
@@ -284,3 +284,6 @@ html.ph-p .jo .tw-endart{display:none}html.ph-p .prompt.jo[data-over]>p{display:
 @media (max-width:374px){.jh h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.bob,.seamap .spin{animation:none}}
 body:has(#setd.on) #start{visibility:hidden}
+/* the first game: the one thing a new rule points at */
+.ruled{outline:4px solid var(--lamp);outline-offset:3px;border-radius:14px}
+@media (max-width:420px){.ps-ctl:has([data-fg]) .pb{padding:0;border-width:10px 13px;font-size:18px}.ps-ctl:has([data-fg]) .pb.pri{min-width:104px}}

@@ -229,8 +229,8 @@ Tutorial, gameplay, pacing, pieces, feel, layout; 0-10 (5 = a stranger struggles
 Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that size. "-" = not reviewed at that size.
 | Game | Phone 402x724 | Laptop 2048x1085 | Now |
 |---|---|---|---|
-| meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
-| vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
+| meadowfold | **8 9 8 9 9 9** | 6 9 8 9 9 7 | owner YES; journey (these scores) ready for him; small lesson list on the laptop in work |
+| vale-of-banners | **7 8 9 7 8 8** | 6 8 9 7 7 6 | show on the phone; laptop lesson screen in work; not on the shelf yet |
 | onyx-atelier | 7 8 9 7 8 7 | 7 8 9 9 8 8 | rival without Continue can be followed (4.5 works); owner's retest |
 | via-tessera | 7 8 8 8 7 8 | 7 8 8 7 7 7 | show the owner; build markers look like the rival's houses: in work |
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
@@ -252,13 +252,14 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | twin-thrones | 8 7 7 6 7 7 | 8 7 7 7 7 6 | staged first game works; comments and card faces: in work |
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
-| perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
+| perch-and-plume | 8 8 9 6 8 7 | 8 8 9 6 8 7 | some cards show no bird: in work |
 | sands-of-qamar | **8 8 7 8 8 8** | **8 8 7 8 8 7** | new table; owner's retest; "+N" flags play the game: in work |
-| thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
+| thornbound | 7 6 5 6 7 7 | 7 6 5 6 7 7 | too many taps, taken cards not on the table, jargon: in work |
 | shipwreck-isle | **8 7 7 7 7 7** | **8 7 7 7 8 7** | new planning; owner's retest; morning cards, hidden Start button: in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
+| hoardbreakers | - | - | NEW (owner, 22 Dec): co-op dungeon adventure, brief in hoardbreakers/BRIEF.md; slice in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

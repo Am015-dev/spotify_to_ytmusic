@@ -84,7 +84,7 @@ R.build=function(){const host=K.fallback;if(!host)return;const c=style();host.in
   for(let i=1;i<=6;i++){const u=i-4;h+=`<g font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" text-anchor="middle"><circle cx="${u}" cy="${-G-.31}" r=".18" fill="#f3c957" stroke="${c.ink}" stroke-width=".025"/><text x="${u}" y="${-G-.21}" fill="${INK}">${i}</text><circle cx="${-G-.31}" cy="${u}" r=".18" fill="#2f66bd" stroke="${c.ink}" stroke-width=".025"/><text x="${-G-.31}" y="${u+.1}" fill="#fff">${i}</text></g>`}
   let sm='';for(let i=0;i<N;i++)for(const k of [1/3,2/3]){const u=i+k-G;sm+=`M${f(u-.07)} ${-G-.13}h.14l-.07 .13zM${f(u-.07)} ${G+.13}h.14l-.07-.13zM${-G-.13} ${f(u-.07)}v.14l.13-.07zM${G+.13} ${f(u-.07)}v.14l-.13-.07z`}h+=`<path d="${sm}" fill="#fff" stroke="${c.ink}" stroke-width=".025" stroke-linejoin="round"/>`;
   add(svg,h);
-  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
+  for(const k of ['gLine','gTiles','gLegal','gSpecial','gLev','gGhost','gHover','gShips','gRoute','gDice','gFx'])R[k]=add(svg,'',k==='gLine'||k==='gGhost'||k==='gRoute'||k==='gHover'||k==='gFx'?{'pointer-events':'none'}:{});
   svg.insertBefore(R.gLegal,R.gGhost);
   let hit='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)hit+=`<rect x="${x-G}" y="${y-G}" width="1" height="1" fill="transparent" class="tw2-sq" data-c="${x}" data-r="${y}"/>`;add(svg,hit);
   svg.addEventListener('click',ev=>{if(K.onClick)K.onClick(R.pick(ev.clientX,ev.clientY),ev)});
@@ -113,18 +113,19 @@ R.marker=function(edge,index,on){if(!R.svg)return;const old=R.gSpecial.querySele
   add(R.gSpecial,`<rect x="-.25" y="-.2" width=".5" height=".4" rx=".1" fill="#2f7fc4" stroke="${INK}" stroke-width=".03"/><text y=".1" text-anchor="middle" font-family="'Alegreya Sans',sans-serif" font-weight="700" font-size=".3" fill="#fff">${need()}+</text>`,{'data-id':'rogue','pointer-events':'none',transform:`translate(${p[0]} ${p[1]})`})};
 R.line=function(){if(!R.svg)return;const l=S.line,h=l&&l.row!=null;R.gLine.innerHTML=l?`<rect x="${h?-G:l.col-G}" y="${h?l.row-G:-G}" width="${h?7:1}" height="${h?1:7}" fill="#2f7fc4" fill-opacity=".34"/>`:''};
 R.ghost=function(){if(!R.svg)return;const g=S.ghost;let h=g?`<g opacity=".86">${tileArt(g.paths,1,g.c-G,g.r-G,{edge:g.valid?'#ffc53d':'#c8371f'})}</g>`:'';
-  // the way my junk would sail, under the junks, with a clear end: a flag buoy, or a cross where it would sink
-  const w=g&&UI.route;if(w){const d='M'+w.pts.map(p=>f(p[0])+' '+f(p[1])).join('L'),q=w.bad?'#ff6a42':'#ffc53d',e=w.stop;h+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width=".19" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${q}" stroke-width=".105" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f(e[0])}" cy="${f(e[1])}" r=".17" fill="${q}" stroke="${INK}" stroke-width=".045"/>`;
+  // the way my junk would sail, over the junks (my junk stands on its first bend), with a clear end: a gold buoy, or a cross where it would sink
+  R.gGhost.innerHTML=h;h='';const w=g&&UI.route;if(w){const d='M'+w.pts.map(p=>f(p[0])+' '+f(p[1])).join('L'),q=w.bad?'#ff6a42':'#ffc53d',e=w.stop;h+=`<path d="${d}" fill="none" stroke="${INK}" stroke-width=".19" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${q}" stroke-width=".105" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f(e[0])}" cy="${f(e[1])}" r=".17" fill="${q}" stroke="${INK}" stroke-width=".045"/>`;
     if(w.bad)h+=`<path d="M${f(e[0]-.07)} ${f(e[1]-.07)}l.14 .14m0-.14l-.14 .14" stroke="${INK}" stroke-width=".05" stroke-linecap="round"/>`}
-  R.gGhost.innerHTML=h;if(typeof startGhost==='function')startGhost()};
+  R.gRoute.innerHTML=h;if(typeof startGhost==='function')startGhost()};
 // a junk rests just ahead of its mark, on the water its next tile will cover, so the tile it came over stays in full view
 const AHEAD=.24;
 R.update=function(dt,t){if(!R.svg)return;const calm=typeof calmMotion==='function'&&calmMotion();
   // two junks waiting on one square stand apart, so neither hides the other
   const at=[];for(const id in S.ships){const s=S.ships[id];if(s.node&&s.alive&&!s.moving)at.push(s);s.dx=s.dy=0}
   for(let i=0;i<at.length;i++)for(let j=i+1;j<at.length;j++){const a=at[i],b=at[j],ax=a.x+Math.cos(a.h)*AHEAD,ay=a.z+Math.sin(a.h)*AHEAD,x=b.x+Math.cos(b.h)*AHEAD-ax,y=b.z+Math.sin(b.h)*AHEAD-ay,d=Math.hypot(x,y);if(d<.6){const k=(.6-d)/2,u=d>.02?x/d:1,v=d>.02?y/d:0;a.dx-=u*k;a.dy-=v*k;b.dx+=u*k;b.dy+=v*k}}
-  for(const id in S.ships){const s=S.ships[id];if(!s.node)continue;const gone=!s.alive&&s.sink>=1;s.node.style.display=gone?'none':'';if(gone)continue;
-    const bob=calm?0:Math.sin(t*1.7+s.phase)*.012,x=s.x+s.dx+Math.cos(s.h)*AHEAD,y=s.z+s.dy+Math.sin(s.h)*AHEAD+bob-s.y*.5+s.sink*.14,k=Math.max(.01,s.scale*(1-s.sink*.5))*.86;
+  const front=S.ghost&&UI.route&&UI.sel?'s'+UI.sel.s:'';   // the junk that waits on the tile I hold steps back, so the start of its line is in view
+  for(const id in S.ships){const s=S.ships[id];if(!s.node)continue;const ah=id===front?-.12:AHEAD;const gone=!s.alive&&s.sink>=1;s.node.style.display=gone?'none':'';if(gone)continue;
+    const bob=calm?0:Math.sin(t*1.7+s.phase)*.012,x=s.x+s.dx+Math.cos(s.h)*ah,y=s.z+s.dy+Math.sin(s.h)*ah+bob-s.y*.5+s.sink*.14,k=Math.max(.01,s.scale*(1-s.sink*.5))*.86;
     if(Math.abs(Math.cos(s.h))>.35)s.face=Math.cos(s.h)<0?-1:1;
     s.node.setAttribute('transform',`translate(${f(x)} ${f(y)}) scale(${f(k)})`);s.node.setAttribute('opacity',f(1-s.sink*.85));s.hull.setAttribute('transform',`rotate(${f(s.h*180/Math.PI)})`);s.sail.setAttribute('transform',`scale(${s.face||1} 1) rotate(${f(s.roll*30)})`)}
   if(!calm)for(const k in S.levs){const L=S.levs[k],g=L.node&&L.node.querySelector('.lv');if(g)g.setAttribute('transform',`translate(0 ${f(-.018*Math.sin(t*1.5+L.ph))})`)}};
