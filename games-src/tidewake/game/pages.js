@@ -1,9 +1,9 @@
 // ===================== Tidewake: the pages around the table =====================
 // Title, Quick game, Other ways to play, Friends (all inside #start), the Menu (6 entries) and Settings. One button (.b), one switch (.sw), one choice row (.ch).
 UI.page='home';
-const DIFF=[['easy','Easy','Rivals often lay the first tile they see.'],['medium','Medium','Rivals sail with care and take their chances.'],['hard','Hard','Rivals plan ahead and sink you if they can.']];
+const DIFF=[['easy','Easy','Rivals often lay the first tile they see.'],['medium','Medium','Rivals sail with care and take their chances.'],['hard','Hard','Rivals plan ahead and try to sink you.']];
 const DIFF_LV={easy:'easy',medium:'normal',hard:'hard'};
-const EXPS=[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws your junk far away, once, when you need it.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
+const EXPS=[['cannon','Deck Cannon','Shoots a leviathan that is about to sink you.'],['rift','Rift Gate','Throws your junk to another square, once.'],['wave','Rogue Wave','Sweeps one row. Roll high or capsize.'],['maelstrom','Maelstrom','A whirlpool that swallows what it enters.']];
 const expArt=k=>k==='rift'?gateArt():k==='cannon'?cannonArt():k==='wave'?`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#cfe6ee" stroke="#10262d" stroke-width="3"/><path d="M10 82C18 40 40 14 64 20C84 26 86 48 70 54C72 42 58 38 52 48C46 66 66 78 90 82Z" fill="#2f7fc4" stroke="#10262d" stroke-width="4" stroke-linejoin="round"/><path d="M25 70C32 46 46 32 60 31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`
   :`<svg class="cardart" viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="10" fill="#0d3f4c" stroke="#10262d" stroke-width="3"/><g fill="none" stroke-linecap="round"><path d="M86 50A36 36 0 0 0 46 14M14 50A36 36 0 0 0 54 86" stroke="#fff" stroke-width="7"/><path d="M50 26A24 24 0 0 0 26 53M50 74A24 24 0 0 0 74 47" stroke="#8fd6d0" stroke-width="7"/></g><circle cx="50" cy="50" r="7" fill="#10262d" stroke="#fff" stroke-width="3"/></svg>`;
 const bt=(t,at,o)=>{o=o||{};return `<button type="button" class="bn${o.go?' go':''}${o.cls?' '+o.cls:''}" ${at}><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</button>`};
@@ -66,7 +66,7 @@ const REVEAL=[[.5,'Slow'],[1,'Normal'],[2,'Fast'],[5,'Very fast']];
 function renderSettings(){const b=$('#optbody');if(!b)return;const tips=typeof GXH!=='undefined'&&GXH.enabled(),dev=/[?&]dev=1/.test(location.search);
   b.innerHTML=`<div class="opts-l"><section><h3>Sound</h3>${sw(SND.on,'data-a="snd"','Sounds','Dice, waves and creaking wood')}${sw(SND.music,'data-a="mus"','Music','A quiet tune at sea')}${bt('Choose the songs','data-a="musicpick"')}</section>
   <section><h3>Play</h3><div class="fld"><b>Speed of the other captains</b>${ch('data-a="speed"',UI.speed,REVEAL,'Speed')}</div>${sw(!!UI.autoRoll,'data-a="autoroll"','Roll my dice for me','Your turn starts without a tap')}${sw(UI.anim,'data-a="animtog"','Moving pieces','Off: every move is shown at once')}${sw(tips,'data-m="tips"','Tips','A short hint the first time something is new')}</section>
-  ${dev?`<section><h3>For testing</h3><div class="row">${window.TWFX?TWFX.menuHTML('bn'):''}${window.PerfHUD&&PerfHUD.buttonsHTML?PerfHUD.buttonsHTML('bn'):''}${sw(K3D(),'data-m="3d"','3D table','Carved models, softer picture')}</div></section>`:sw(K3D(),'data-m="3d"','3D table','Carved models on a tilted table, softer picture')}</div>`}
+  ${dev?`<section><h3>For testing</h3><div class="row">${window.TWFX?TWFX.menuHTML('bn'):''}${window.PerfHUD&&PerfHUD.buttonsHTML?PerfHUD.buttonsHTML('bn'):''}${sw(K3D(),'data-m="3d"','3D table','Carved models, softer picture')}</div></section>`:''}</div>`}
 const K3D=()=>lsGet('tw_3d',0)===1;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-m]');if(!b||!b.closest('.gx-drawer'))return;const m=b.dataset.m;
   if(m==='lessons'){GX.close();tutStart()}

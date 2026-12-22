@@ -1,4 +1,4 @@
-// UI-only play-through: a Quick game and Story chapter 1 played to the result at 390x763 by tapping only visible, uncovered UI (touch taps at element centres).
+// UI-only play-through: a Quick game and voyage 1 of the Journey played to the result at 390x763 by tapping only visible, uncovered UI (touch taps at element centres).
 //   node ui-play-test.js [html]   Exit code 1 on failure. Reads state (G.over) but never calls engine functions to act.
 const PW=(()=>{try{return require('playwright')}catch(e){return require('/opt/node-tools/node_modules/playwright')}})();
 const gx=require('../../scripts/gx-serve.js');const path=require('path');
@@ -10,6 +10,8 @@ async function tapEl(p,loc){const b=await loc.boundingBox();if(!b)return false;c
 async function step(p){
   const vis=async sel=>{const l=p.locator(sel+':visible');return (await l.count())?l.first():null};
   let e;
+  if((e=await vis('[data-a=roll]'))&&await tapEl(p,e))return 'roll';
+  if((e=await vis('[data-j=charm]'))&&await tapEl(p,e))return 'charm';
   for(const sel of ['[data-a=sunkok]','[data-ph=dismiss]','[data-a=q]','.gxh-btn:has-text("Got it")','button:has-text("Got it")','[data-ph=showover]']){if((e=await vis(sel))&&await tapEl(p,e))return sel}
   if(e=await vis('[data-a=startmark]')){if(await tapEl(p,e))return 'startmark'}
   const st=await p.evaluate(()=>({over:!!(G&&G.over),phase:G&&G.phase,busy:!!UI.busy,me:typeof sideToAct==='function'?sideToAct():-9,place:!!document.querySelector('[data-a=place]:not([disabled])')}));
@@ -41,13 +43,10 @@ async function drive(p,name,maxMs){const t0=Date.now();let idle=0,last='',busyT=
     const c=await b.newContext(WK?{...PW.devices[process.env.DEVICE||'iPhone 15']}:{viewport:(([w,h])=>({width:w,height:h}))((process.env.SIZE||"390x763").split("x").map(Number)),hasTouch:true,isMobile:true});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()+' @'+JSON.stringify(m.location())));
     await p.goto(url);await p.waitForTimeout(1500);
     try{await p.evaluate(()=>{localStorage.setItem('tw_played','1');localStorage.setItem('tw_offered','1');localStorage.setItem('gxt-tidewake','{"done":1}')});await p.reload();await p.waitForTimeout(1500)}catch(e){}
-    if(mode==='quick'){const pl=p.getByText('Quick game: you vs 2 computers');await pl.tap();await p.waitForTimeout(800)}
-    else{await p.locator('button:has-text("Story")').first().tap();await p.waitForTimeout(1500);
-      await p.locator('.gxc-node.next, .gxc-node.open').first().tap();await p.waitForTimeout(1200);
-      // intro scenes (portrait + lines): tap the visible primary buttons until the board is up
-      for(let i=0;i<16;i++){const up=await p.evaluate(()=>typeof G!=='undefined'&&!!G&&!!G.phase&&!!UI.started&&!document.querySelector('.gxc'));if(up)break;
-        const bt=p.locator('.gxc button:visible').filter({hasNotText:/Back|Close|Skip|×|‹/});
-        if(!await bt.count()){await p.waitForTimeout(500);continue}await bt.last().tap();await p.waitForTimeout(800)}}
+    if(mode==='quick'){await p.locator('#quickgo').tap();await p.waitForTimeout(800);await p.locator('#startbtn').tap();await p.waitForTimeout(800)}
+    else{await p.locator('#storybtn').tap();await p.waitForTimeout(1500);
+      // on a phone the Journey asks for a brief, then a sail to start the voyage
+      if(p.viewportSize().width<1000){await p.locator('[data-j=brief]').first().tap();await p.waitForTimeout(800);await p.locator('[data-j=sail]').first().tap();await p.waitForTimeout(1200)}}
     await p.evaluate(()=>{const o=playEv;window.__evs=[];playEv=async function(e,g){window.__ev=e.t+' gen'+g+'/'+UI.gen;window.__evs.push(window.__ev);try{return await o(e,g)}finally{window.__ev=null}}}).catch(()=>{});
     const r=await drive(p,mode,240000);
     console.log(mode,'secs='+((Date.now()-T0)/1000).toFixed(0),'turn='+(await p.evaluate(()=>G.turn)),r.ok?'PASS':'FAIL',JSON.stringify(r.seen),errs.length?'ERR '+errs.slice(0,2):'0 console errors');if(errs.length)bad(mode+' console errors');

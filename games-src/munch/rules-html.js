@@ -37,5 +37,17 @@ const RULES_HTML=`
 <li><b>Thief:</b> discard a card to give a player in a fight −2 (once per victim per fight). Discard a card to try to steal a small item: roll 4+ or lose a level.</li>
 <li><b>Cleric:</b> discard up to 3 cards for +3 each against undead.</li>
 </ul>
+<h3>Expansions</h3>
+<p>Each one is a switch in Quick game. Their cards carry a coloured letter. The rules follow the public rule sheets; many card numbers are our own.</p>
+<ul>
+<li><b>Orc</b> (O): when a curse hits you, you may lose a level instead, but not at level 1. Beat a monster alone by more than 10 and gain one extra level.</li>
+<li><b>Gnome</b> (S): when you fight alone, play one monster from your hand as an illusion and add its level. Your items starting with G or N give +1. Monsters take you for a Halfling. The Sniffer never catches you.</li>
+<li><b>Bard</b> (S): in your own fight, discard a card and pick a rival. Both roll. Roll higher and they must help for free, but never for the winning level. When you win on your turn, draw 1 extra treasure, then throw one back.</li>
+<li><b>Steeds</b> (U, W): one each. A steed is a Big item that carries itself. Its run bonus replaces yours. Behind a door you may fight it instead: level twice its bonus, 1 level, 1 treasure.</li>
+<li><b>Hirelings</b> (U, W): one each, played any time. If you lose a fight, a hireling can take the fall: discard it and you get away.</li>
+<li><b>Ranger</b> (W): instead of fighting a monster, discard as many cards as it has treasures. It becomes your steed, with that number as its bonus. No level, no treasure.</li>
+<li><b>Dungeons</b> (C): the big card beside the door is a rule for everybody. A portal behind a door works at once, then you draw another door. A portal in your hand: once on your turn, outside a fight. Four cards from your hand also buy a new dungeon.</li>
+</ul>
+<p class="small muted">Left out: more than one dungeon at a time, cards that enhance one item, and hirelings who carry items themselves.</p>
 <p class="small muted">A half-blood card lets you have two races, and a double-class card two classes. Curses can be played on anyone: here that's on your turn, during fights, or when someone else's turn starts. Names, card texts and art in this game are original. The rules follow the real card game.</p>
 `;

@@ -158,7 +158,8 @@ function pxPad(R) {
   const iw = PADIMG.naturalWidth, ih = PADIMG.naturalHeight, k = Math.min(iw * .16, 56), d = Math.min(24, w / 4, h / 4);   // k source px per corner, drawn d px
   const xs = [0, k, iw - k, iw], ys = [0, k, ih - k, ih], xd = [0, d, w - d, w], yd = [0, d, h - d, h];
   for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) x.drawImage(PADIMG, xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j], xd[i], yd[j], xd[i + 1] - xd[i], yd[j + 1] - yd[j]);
-  const old = PX.padS.texture; PX.padS.texture = PIXI.Texture.from(c); try { if (old && old !== PIXI.Texture.EMPTY) old.destroy(true); } catch (e) { } PX.dirty = true;
+  const old = PX.padS.texture; PX.padS.texture = PIXI.Texture.from(c); PX.padS.width = w; PX.padS.height = h;   // the picture has r px per CSS px: show it at the mat's own size
+  try { if (old && old !== PIXI.Texture.EMPTY) old.destroy(true); } catch (e) { } PX.dirty = true;
 }
 function pxSeatRect(s, B) { const e = document.querySelector('[data-key="seat' + s + '"]'); return e ? pxRect(e, B) : null; }
 function pxSync() {

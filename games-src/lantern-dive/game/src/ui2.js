@@ -115,16 +115,16 @@ function droneEl(s, act, mk) {
 // Beside your own place are two pockets: left = colour led and last trick, right = buttons. Nothing is ever laid over a place.
 function tableGeo() {
   const T = $('#table'), bd = $('#bd'); if (!T) return null;
-  const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, short = document.documentElement.classList.contains('ph-short');
+  const W = T.clientWidth || 360, H = T.clientHeight || 400, n = G.np, k = n - 1, ph = isPh(), wide = W >= 1000, flat = W > H * 1.9 && H < 420, low = wide && !flat && H < 600, short = document.documentElement.classList.contains('ph-short');
   const drone = G.players.findIndex(p => p.helper), from = Math.max(0, viewSeat()), list = seatsClockwise(from), dIdx = list.indexOf(drone);
   const boss = !!(G.boss && G.phase !== 'assign'), y0 = (flat ? 2 : 6) + (boss ? 40 : 0), small = flat || short;
   const TW = wide ? Math.min(W - 40, 1640) : W;   // the wooden table's width (#tbl)
-  const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = 58 + Math.round(dw * 1.4) + 14;
+  const dw = Math.max(30, Math.min(small ? 38 : (ph ? 46 : 58), Math.floor((wide ? 520 : W - 16) / 7) - 4)), droneW = Math.min(W - 8, dw * 7 + 60), dh = (wide ? 66 : 58) + Math.round(dw * 1.4) + 14;
   const stack = dIdx >= 0 && !wide && !flat;      // a phone with the drone: its rows lie across the top, the other diver sits beside the mat
   const sp = Math.min(TW / k, wide ? (dIdx >= 0 ? 620 : 350) : 1e9), seatW = Math.floor(Math.min(stack ? 104 : sp - 6, wide ? 300 : 190));
   const key = [G.seed, G.att, W, H, G.phase === 'assign' ? 'a' : 'p', from, short].join(':'); if (!UI.seatH || UI.seatH.key !== key) UI.seatH = { key, h: 0 };
-  const seatH = UI.seatH.h || (small ? 56 : wide ? 150 : 104);
-  const arc = small ? 0 : (wide ? 70 : 22), drop = x => { const d = Math.min(1, Math.abs(x - W / 2) / (TW / 2)); return Math.round(arc * (1 - Math.sqrt(1 - d * d)) / .4); };
+  const seatH = UI.seatH.h || (small ? 56 : low ? 90 : wide ? 150 : 104);
+  const arc = small ? 0 : (low ? 24 : wide ? 70 : 22), drop = x => { const d = Math.min(1, Math.abs(x - W / 2) / (TW / 2)); return Math.round(arc * (1 - Math.sqrt(1 - d * d)) / .4); };
   const seatX = list.map((s, i) => W / 2 + (i - (k - 1) / 2) * sp), seatY = seatX.map(x => y0 + (stack ? 0 : Math.min(arc, drop(x))));
   const lab = wide ? 30 : 22, gap = wide ? 14 : 6, top = Math.round((stack ? y0 + dh : Math.max(...seatY) + Math.max(seatH, dIdx >= 0 ? dh : 0)) + (wide ? 14 : 8)), zoneH = Math.max(80, H - top - (wide ? 12 : 4));
   const x0 = stack ? seatW + 8 : (W - TW) / 2, x1 = W - (W - TW) / 2, zw = x1 - x0, cx = (x0 + x1) / 2, cwMax = wide ? 170 : 112;
@@ -149,7 +149,7 @@ function tableGeo() {
   const seats = list.map((s, i) => { const d = i === dIdx;
     if (stack) return d ? { x: W / 2, y: y0, w: W - 8 } : { x: seatW / 2 + 4, y: top, w: seatW };
     return { x: Math.round(seatX[i]), y: seatY[i], w: d ? Math.min(droneW, Math.floor(sp - 8)) : seatW }; });
-  return { W, H, k, TW, wide, flat, stack, seatW, seatH, list, seats, slots, pockets, mat, rows2, cw, ch, cx, cy: top + zoneH / 2, top, zoneH, dw, pl: x0 + 6, pr: x1 - 6, arc, y0 };
+  return { W, H, k, TW, wide, flat, low, stack, seatW, seatH, list, seats, slots, pockets, mat, rows2, cw, ch, cx, cy: top + zoneH / 2, top, zoneH, dw, pl: x0 + 6, pr: x1 - 6, arc, y0 };
 }
 function renderOpp(v) {
   const box = $('#opp'); box.innerHTML = ''; if (!G) return;
@@ -344,7 +344,7 @@ function actModel(v) {
     case 'distress': {
       if (!must) { M.p = who === 'You' ? 'Use the flare?' : who + ' decides on the flare…'; return M; }
       M.cls = 'mine'; const lit = G.distress;
-      M.p = lit ? 'Pass cards again?' : 'Light the distress flare?';
+      M.p = lit ? 'Pass cards again?' : 'Flare: all pass a card, costs an attempt.';
       btn(lit ? 'No passing' : 'No flare', 'dist', { on: false, cls: 'alt' });
       const two = G.hn === 2; if (two) btn(lit ? 'Pass a card' : 'Light it', 'dist', { on: true, dir: 1, cls: 'alt' });
       else { btn('Pass left', 'dist', { on: true, dir: 1, cls: 'alt' }); btn('Pass right', 'dist', { on: true, dir: -1, cls: 'alt' }); }
@@ -372,14 +372,14 @@ function actModel(v) {
       const T = G.trick, turn = T.turn, helper = G.players[turn].helper, ctl2 = ctlSeat(turn);
       const myTurn = v >= 0 && ctl2 === v;
       if (UI.pingSel && canSigNow(v)) return sigActs(M, v);
-      const sig = canSigNow(v) && T.plays.length === 0;
+      const sig = canSigNow(v) && T.plays.length === 0 && UI.mode !== 'tutorial';   // the first dive does not teach your own signal
       if (myTurn) {
         M.cls = 'mine';
         M.p = helper ? 'Tap a drone card.' : (T.plays.length ? 'Your turn: play a card.' : 'You lead: play a card.');
         { const k = G.seed + ':' + G.logN + ':' + G.att + ':' + G.tricks.length + ':' + T.plays.length + ':' + v; if (UI.abk !== k) { UI.abk = k; let r = null; try { r = LD.AI.allBreak(G, v); } catch (e) { } UI.ab = r; }
           if (UI.ab) { M.p = 'Every card breaks a ' + (UI.ab.job >= 0 ? 'job.' : 'rule.'); M.warn = 1; } }
         if (sig && !helper) { if (!UI.ab) M.p = 'Lead, or signal first.'; btn('Signal', 'signal', { cls: 'alt' }); }
-      } else if (preWait()) { M.cls = 'mine'; M.p = 'Signal now, or tap Ready.'; btn('Signal', 'signal', { cls: 'alt' }); btn('Ready', 'ready', { cls: 'go' }); }
+      } else if (preWait()) { M.cls = 'mine'; M.p = 'Show the crew a card, or tap Ready.'; btn('Signal', 'signal', { cls: 'alt' }); btn('Ready', 'ready', { cls: 'go' }); }
       else { M.p = who ? who + (G.players[turn].ai ? ' is playing.' : ' to play.') : ''; if (sig) btn('Signal', 'signal', { cls: 'alt' }); else skipBtn(btn); }
       return M;
     }
@@ -407,7 +407,7 @@ function render() {
   const v = viewSeat();
   if (UI.pingSel && !canSigNow(v)) { UI.pingSel = false; UI.sel = -1; }
   renderBar(); renderMine(v); renderHand(v);
-  const place = () => { UI.geo = tableGeo(); if (!UI.geo) return; const r = document.documentElement.style, g = UI.geo; r.setProperty('--cw', g.cw + 'px'); r.setProperty('--ch', g.ch + 'px'); r.setProperty('--dw', g.dw + 'px'); r.setProperty('--tw', g.TW + 'px'); $('#table').classList.toggle('flat', g.flat); $('#table').classList.toggle('k4', g.k === 4 && !g.wide); $('#bd').classList.toggle('drone', g.stack); renderOpp(v); };
+  const place = () => { UI.geo = tableGeo(); if (!UI.geo) return; const r = document.documentElement.style, g = UI.geo; r.setProperty('--cw', g.cw + 'px'); r.setProperty('--ch', g.ch + 'px'); r.setProperty('--dw', g.dw + 'px'); r.setProperty('--tw', g.TW + 'px'); $('#table').classList.toggle('flat', g.flat); $('#table').classList.toggle('low', g.low); $('#table').classList.toggle('k4', g.k === 4 && !g.wide); $('#bd').classList.toggle('drone', g.stack); renderOpp(v); };
   place();
   { const mh = Math.max(0, ...Array.from(document.querySelectorAll('#opp .seat:not(.drone)')).map(e => e.offsetHeight)); if (UI.geo && mh > UI.seatH.h) { UI.seatH.h = mh; place(); } }   // seats with two-line jobs: measure once; the height never shrinks in a dive, so the mat never moves
   renderFelt(v); try { bossBar(); } catch (e) { console.error(e); }

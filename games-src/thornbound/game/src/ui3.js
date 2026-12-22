@@ -135,7 +135,7 @@ function recBtnText(m){const k=G.q.kind;if(!m)return '';
 function doneText(){const ph=menuPhase(G.q);return ph==='Spring'?'Done with Spring':ph==='Day'?'Done: fight the Clash':ph==='Autumn'?'Done with Autumn':'Done'}
 function renderMain(){const el=$('#main'),ft=$('#act');if(!el||!ft)return;const q=G.q;
   const qk=(q?q.kind+'|'+q.title+'|'+G.logN:'')+'|'+(UI.card?UI.card.kind:'');
-  const set=(h,f,sheet)=>{if(el.innerHTML!==h)el.innerHTML=h;el.classList.toggle('on',!!sheet&&!!h);f=f||'';if(ft._h!==f){ft._h=f;ft.innerHTML=f}ft.classList.toggle('has',!!f);if(UI._qk!==qk){UI._qk=qk;el.scrollTop=0;UI.sheetOpen=false;UI.ord=[]}moreCue()};
+  const set=(h,f,sheet)=>{if(el.innerHTML!==h)el.innerHTML=h;el.classList.toggle('on',!!sheet&&!!h);const had=!!f;f=f||bidRoadHTML();if(ft._h!==f){ft._h=f;ft.innerHTML=f}ft.classList.toggle('has',had);if(UI._qk!==qk){UI._qk=qk;el.scrollTop=0;UI.sheetOpen=false;UI.ord=[]}moreCue()};
   UI._recShown=false;UI.bf=null;UI._coachTitle='';
   if(G.over){set('','');setHl([]);return}
   if(UI.card&&UI.card.kind!=='tip'){set('','');setHl([]);return}

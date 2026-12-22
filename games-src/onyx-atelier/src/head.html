@@ -67,6 +67,13 @@ html.camp #bar{min-height:98px}
 .got{position:relative;z-index:2;border-radius:8px}.got.theirs{box-shadow:0 0 0 3px var(--riv)!important}.got.mine{box-shadow:0 0 0 3px var(--you)!important}
 .patn{display:inline-flex;align-items:center;gap:1px;font-weight:700;font-size:16px}.patn svg,.patn img{width:24px;height:24px;border-radius:50%}
 
+/* phone bar: room for his whole turn in three lines, always, so nothing resizes. What the rival changed: the difference sits on the ringed thing; .gh = the gem that was here */
+.dl{position:absolute;top:-8px;left:-6px;z-index:3;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--riv);color:#fff6e4;font:700 14px/18px var(--body);text-align:center;pointer-events:none}
+.race .dl{left:auto;right:-6px}.card .dl{top:40cqw;left:auto;right:2px}.bn.got.theirs{background:var(--riv)}.gh{position:relative;z-index:1;width:80%;height:80%;opacity:.42;filter:grayscale(.35);pointer-events:none;display:flex}.cell .gh .gm{width:100%;height:100%;filter:none}
+#againbtn{flex:0 0 62px;align-self:center;min-height:44px;padding:2px 4px;font-size:15px;line-height:1.05;white-space:normal}
+@media (orientation:portrait) and (max-width:999px){#bar{min-height:62px}#logbtn{height:62px}html.camp #bar{min-height:106px}}
+html.lsn-bar #againbtn{display:none}#app:not(.wide) #rulesbtn{display:none}
+
 /* the jewel market */
 #pyr{display:flex;flex-direction:column;gap:var(--rg);align-items:center;justify-content:center}
 .prow{display:flex;justify-content:center;gap:5px;align-items:center}
@@ -216,6 +223,8 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 #app.wide{max-width:none;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "rival rival" "pyr mid" "me me";gap:10px 28px;padding:0 20px 12px}
 #app.wide #bar{margin:0 -20px;padding:0 16px!important;min-height:60px}
 #status{font-size:22px}#recap,#logbtn.long #recap{font-size:17px}#logbtn.long #status{font-size:20px}
+#app.wide #bar{justify-content:center}#app.wide #logbtn{flex:0 1 auto;width:min(56%,820px);margin-left:auto}#app.wide #againbtn{flex:0 0 128px;margin-right:auto;font-size:18px;min-height:46px}#app.wide.big #againbtn{flex-basis:150px;font-size:21px;min-height:52px}
+#app.wide .dl{height:24px;min-width:24px;border-radius:12px;font-size:18px;line-height:24px;top:-10px}#app.wide .card .dl{top:36cqw}
 #app.wide .ps{flex-direction:row;align-items:center;justify-content:center;gap:12px 36px;padding:6px 16px}
 #app.wide .ps .top{gap:22px;font-size:18px}#app.wide .nm{font-size:20px;height:34px;line-height:34px;padding:0 14px}
 .race{gap:20px}#app.wide .race b,#app.wide .resb,#app.wide .favs,#app.wide .favb{font-size:20px}#app.wide .race small,#app.wide .resb small{font-size:17px}#app.wide .race svg,#app.wide .favs svg,#app.wide .favb svg,#app.wide .resb svg{width:30px;height:30px}
@@ -228,7 +237,7 @@ body:has(.modal) #coach :is(.twin,.tchip),body:has(#sheet) #coach :is(.twin,.tch
 #app.wide.nar .ps{gap:8px 14px;padding:5px 8px}#app.wide.nar .ps .top{gap:11px}#app.wide.nar .race{gap:11px}#app.wide.nar .race svg,#app.wide.nar .favs svg,#app.wide.nar .favb svg,#app.wide.nar .resb svg{width:24px;height:24px}#app.wide.nar :is(.race b,.resb,.favs,.favb){font-size:18px}#app.wide.nar .nm{font-size:18px;padding:0 9px}#app.wide.nar .favb{width:46px}
 #app.wide.nar .cols{grid-template-columns:repeat(8,50px);gap:4px}#app.wide.nar .col .gm{width:25px;height:25px}#app.wide.nar .col .tn{font-size:19px}
 #app.wide.big .ps{gap:12px 5%}#app.wide.big .cols{grid-template-columns:repeat(8,clamp(84px,5.6vw,130px))}#app.wide.big .col{min-height:78px;column-gap:6px}#app.wide.big .col .gm{width:42px;height:42px}#app.wide.big .col .tn{font-size:28px}#app.wide.big .col .bn{font-size:19px;height:22px;line-height:22px;padding:0 9px}
-#app.wide.big .race svg,#app.wide.big .favs svg,#app.wide.big .favb svg,#app.wide.big .resb svg{width:38px;height:38px}#app.wide.big :is(.race b,.resb,.favs,.favb,.tot b){font-size:26px}#app.wide.big :is(.race small,.resb small,.tot){font-size:20px}#app.wide.big .nm{font-size:26px;height:42px;line-height:42px}#app.wide.big .ptd:not(.pt){height:42px;min-width:42px;border-radius:21px}#app.wide.big .favb{width:80px;height:56px}
+#app.wide .patn svg{width:34px;height:34px}#app.wide.big .patn svg{width:44px;height:44px}#app.wide.big .patn{font-size:26px}#app.wide.big .race svg,#app.wide.big .favs svg,#app.wide.big .favb svg,#app.wide.big .resb svg{width:38px;height:38px}#app.wide.big :is(.race b,.resb,.favs,.favb,.tot b){font-size:26px}#app.wide.big :is(.race small,.resb small,.tot){font-size:20px}#app.wide.big .nm{font-size:26px;height:42px;line-height:42px}#app.wide.big .ptd:not(.pt){height:42px;min-width:42px;border-radius:21px}#app.wide.big .favb{width:80px;height:56px}
 #app.wide.big .sbox{font-size:22px;padding:12px}#app.wide.big .sbox .row svg{width:42px;height:42px}#app.wide.big .pat svg{max-width:80px}#app.wide.big .btn{font-size:23px;min-height:78px}#app.wide.big .btn small{font-size:18px}#app.wide.big #takebtn{min-height:96px;font-size:26px}#app.wide.big #bar{min-height:72px;align-items:center}#app.wide.big #logbtn{height:72px}#app.wide.big #status{font-size:27px}#app.wide.big #recap{font-size:20px}#app.wide.big .card.back .tier{font-size:40px}#app.wide.big .card.back .left{font-size:24px}
 #app.wide.low .pats4{grid-template-columns:repeat(4,1fr);gap:2px}#app.wide.low #side{gap:7px}#app.wide.low .sbox{padding:4px;font-size:16px}#app.wide.low .btn{min-height:50px}#app.wide.low #takebtn{min-height:56px}
 .modal{width:min(92vw,680px);font-size:18px}.modal h2{font-size:32px}.modal h3{font-size:21px}.patc{width:148px;font-size:16px}.patc b{font-size:17px}.tokens{grid-template-columns:repeat(7,1fr);font-size:16px}.ref .card{--cw:84px;--ch:104px}

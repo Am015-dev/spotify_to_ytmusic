@@ -52,8 +52,9 @@ function netStart(){if(!isHost())return;const ps=NET.peers.filter(p=>p.kind==='v
 // ---- what each page is allowed to see ----
 function netView(seat){const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,60);
   for(const p of g.pl)if(p.i!==seat){p.hand=p.hand.map(()=>-1)}
-  g.door=g.door.map(()=>-1);g.tr=g.tr.map(()=>-1);g.rng=1;g.seed=0;
+  g.door=g.door.map(()=>-1);g.tr=g.tr.map(()=>-1);g.rng=1;g.seed=0;if(g.dunD)g.dunD=[];
   const mineQ=g.q&&g.q.who===seat;
+  if(g.luck&&!mineQ)g.luck=g.luck.map(()=>-1);
   if(g.loot&&!mineQ)g.loot.pool=g.loot.pool.map(()=>-1);
   if(g.q&&!mineQ){if(Array.isArray(g.q.opts))g.q.opts=g.q.opts.map(v=>typeof v==='number'?-1:v);if(g.q.ring!=null)g.q.ring=-1}
   return g}

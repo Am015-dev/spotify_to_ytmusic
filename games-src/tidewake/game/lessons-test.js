@@ -50,7 +50,11 @@ async function run(b, W, H) {
   const markTap = async (x, y, e) => {
     await myTurn();
     { const pt = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .5); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt) { await p.touchscreen.tap(pt.x, pt.y); await sleep(300); } }
-    await tap('[data-a=startmark][data-x="' + x + '"][data-y="' + y + '"][data-e="' + e + '"]'); await sleep(250);
+    // the start popup offers one mark at a time: a second tap on the same square shows its other mark
+    const want = '[data-a=startmark][data-x="' + x + '"][data-y="' + y + '"][data-e="' + e + '"]';
+    const shown = () => p.evaluate(s => [...document.querySelectorAll(s)].some(el => { const r = el.getBoundingClientRect(); return r.width > 8 && r.height > 8 && r.bottom > 0 && r.top < innerHeight && !el.closest('[hidden]'); }), want);
+    if (!(await shown())) { const pt2 = await p.evaluate(([x, y]) => { const q = hproj(x - BC, y - BC + .5); return q ? { x: q.x, y: q.y } : null; }, [x, y]); if (pt2) { await p.touchscreen.tap(pt2.x, pt2.y); await sleep(300); } }
+    await tap(want); await sleep(250);
   };
   const qUp = () => p.waitForFunction(() => GXST.state().phase !== 'play' || (G.q && G.q.who === 0), null, { timeout: 8000 }).catch(() => { });
   const answer = async re => { await qUp(); const i = await p.evaluate(re => { const o = G.q && G.q.opts; if (!o) return -1; return o.findIndex(x => new RegExp(re).test(x.l)); }, re.source); if (i < 0) return false; await tap('[data-a=q][data-i="' + i + '"]'); await sleep(150); if (await p.evaluate(i => !!(G.q && G.q.who === 0 && GXST.state().phase === 'play' && document.querySelector('[data-a=q][data-i="' + i + '"]')), i)) await tap('[data-a=q][data-i="' + i + '"]'); return true; };
@@ -104,7 +108,7 @@ async function run(b, W, H) {
     if (WRONG[id]) {
       if (await wrong(id)) {
         if (id === 'mark') await p.screenshot({ path: path.join(PROOF, 'lessons-' + tag + '-fail.png') });
-        await tap('.gxst-ft .pri'); await live(id).then(() => { retried++; }, () => note(id + ': Retry did not restart'));
+        await sleep(400); await tap('.gxst-ft .pri'); await live(id).then(() => { retried++; }, () => note(id + ': Retry did not restart'));
         await sleep(500);
       }
     }
@@ -116,7 +120,7 @@ async function run(b, W, H) {
   s = await st(); if (Object.keys(s.best).length !== ids.length) note('progress saved for ' + Object.keys(s.best).length + '/' + ids.length);
   // 3) close, Lessons reopens the picker with stars; events
   await tap('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-  await tap('.gxst-q'); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
+  await sleep(400); if (await p.evaluate(() => document.querySelector('#start').hidden)) { await tap('[data-gx=setd]'); await sleep(400); await tap('[data-m=lessons]'); } else await tap('[data-pg=lessons]'); await sleep(300); s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   // contact sheet of every lesson start
   const cols = phone ? 5 : 3, cw = phone ? 240 : 455, ch = Math.round(cw * H / W);

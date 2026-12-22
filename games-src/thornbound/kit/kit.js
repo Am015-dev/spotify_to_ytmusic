@@ -320,7 +320,6 @@ def('regent', 'gilded', 'sanct', {}, function (R, f) {
   return t + rose(70, 132, 1.4) + rose(152, 134, 1.2);
 });
 def('hound', 'gilded', 'dusk', { ruins: 1 }, function (R) { return beast('hound', 110, 132, 1.9, { col: '#5a463a' }) + thorn(10, 138, 60, -10, R) + thorn(160, 140, 60, -170, R); });
-def('duelist', 'gilded', 'stone', { ruins: 1 }, function (R, f) { return person(70, 136, 1.4, { f: f, short: 1, head: 'bareheaded', held: 'sword', hand: [18, -36], cape: '#3a0912' }) + flip(person(-150, 136, 1.4, { f: 'heath', short: 1, head: 'bareheaded', held: 'sword', hand: [18, -36], cape: '#1d2c15' })) + '<path d="M96 78 L124 70" stroke="#fff" stroke-opacity=".5"/>' + glowAt(110, 74, 16, 'white'); });
 def('throne', 'gilded', 'sanct', {}, function (R) { return glowAt(110, 80, 70, 'gold') + '<path d="M70 126 V40 Q70 24 86 24 Q96 40 110 28 Q124 40 134 24 Q150 24 150 40 V126Z" fill="#241014"/><path d="M70 40 Q70 24 86 24 Q96 40 110 28 Q124 40 134 24 Q150 24 150 40" fill="none" stroke="url(#tb-gold)" stroke-width="3"/><rect x="80" y="78" width="60" height="30" rx="4" fill="#5b1424"/><rect x="74" y="106" width="72" height="16" fill="#2c1a10"/>' + ivy(70, 120, 80, -90, R, 3.6) + ivy(150, 120, 64, -92, R, 3.6) + thorn(40, 140, 50, -20, R) + thorn(180, 140, 50, -160, R) + crownShape(110, 76, .8); });
 
 /* --- Reedfolk --- */
@@ -332,7 +331,6 @@ def('wolf', 'heath', 'moor', { ruins: 0 }, function (R) { return stoneAt(150, 11
 def('stag', 'heath', 'forest', {}, function (R) { return beast('stag', 106, 132, 1.7, { col: '#7a6048', glow: 'gold' }) + MIST(100, .4); });
 def('boar', 'heath', 'moor', {}, function (R) { return beast('boar', 108, 134, 1.7, { col: '#5a463a' }) + blobs(R, 8, 20, 120, 180, 20, 3, 8, ['#8a7a4a'], .4); });
 def('bear', 'heath', 'forest', {}, function (R) { return beast('bear', 104, 136, 1.55, { col: '#4a3a2c' }) + ivy(24, 140, 50, -80, R); });
-def('ravens', 'heath', 'dusk', { ruins: 1 }, function (R) { var s = tower(150, 128, 1.1, '#2a342e', R); for (var i = 0; i < 9; i++) s += beast('raven', 20 + R() * 180, 20 + R() * 70, .7 + R() * .4, { flip: R() > .5 }); return s; });
 
 /* --- Ember Guild --- */
 def('rioter', 'lantern', 'ember', {}, function (R, f) { var s = ''; [28, 188].forEach(function (x, i) { s += person(x, 130, .95, { f: f, short: 1, head: 'cap', held: i ? 'pitchfork' : 'torch', hand: [16, -34], alpha: .85 }); }); return s + person(108, 140, 1.55, { f: f, short: 1, head: 'cap', held: 'torch', hand: [17, -40], skin: '#c89870', glow: 'warm' }); });
@@ -389,6 +387,7 @@ function artSVG(key, faction, lite, uid) {
   return g;
 }
 TB.artKeys = ART_KEYS;
+TB.draw = { ART: ART, def: def, G: G, n2: n2, person: person, crownShape: crownShape, bannerShape: bannerShape, emblem: emblem, flame: flame, glowAt: glowAt };   // for cards.js
 /* TB.art(key, faction, widthPx) -> standalone <svg> of just the painted illustration (220x152 window) */
 TB.art = function (key, faction, w) { TB.mount(); w = w || 220; var d = document.createElement('div'); d.innerHTML = '<svg xmlns="' + NS + '" class="tb-art" viewBox="0 0 220 152" width="' + w + '" height="' + Math.round(w * 152 / 220) + '" role="img" aria-label="' + esc(key) + '">' + artSVG(key, faction, false) + '</svg>'; return d.firstChild; };
 

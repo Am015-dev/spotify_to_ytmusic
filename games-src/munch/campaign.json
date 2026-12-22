@@ -647,7 +647,7 @@
         },
         {
           "who": "hobb",
-          "text": "Morwen saves her curses for whoever leads. Don't lead too early."
+          "text": "Morwen loves curses. Play the Orc card: an Orc can lose a level instead of taking a curse."
         },
         {
           "who": "hobb",
@@ -691,7 +691,11 @@
           "Bodkin",
           "Tansy"
         ],
-        "seed": null
+        "seed": null,
+        "ex": {
+          "a": true
+        },
+        "give": "xa-orc"
       },
       "twist": {
         "id": "boss-head-start",
@@ -776,7 +780,7 @@
         },
         {
           "who": "hobb",
-          "text": "Just one sharp rival here. Find your feet before the deep doors."
+          "text": "Steeds live down here. Put the pony on your hero: it adds to every fight."
         }
       ],
       "outro": [
@@ -814,7 +818,11 @@
           "Bodkin",
           "Tansy"
         ],
-        "seed": null
+        "seed": null,
+        "ex": {
+          "c": true
+        },
+        "give": "xc-pony"
       },
       "twist": null,
       "goal": {
@@ -886,7 +894,7 @@
         },
         {
           "who": "hobb",
-          "text": "Help others when it's cheap. Kill when it counts."
+          "text": "Five rivals to sing for! As a Bard, discard a card and one may have to help you free."
         }
       ],
       "outro": [
@@ -926,7 +934,11 @@
           "Tansy",
           "Pip"
         ],
-        "seed": null
+        "seed": null,
+        "ex": {
+          "b": true
+        },
+        "give": "xb-bard"
       },
       "twist": {
         "id": "boss-first",
@@ -1009,7 +1021,7 @@
         },
         {
           "who": "hobb",
-          "text": "Spend your door cards well: races and classes cost nothing."
+          "text": "Too big to beat? A Ranger pays cards, tames the monster and rides it."
         }
       ],
       "outro": [
@@ -1047,7 +1059,11 @@
           "Grub",
           "Tansy"
         ],
-        "seed": null
+        "seed": null,
+        "ex": {
+          "d": true
+        },
+        "give": "xd-ranger"
       },
       "twist": {
         "id": "light-pack",
@@ -1119,7 +1135,7 @@
         },
         {
           "who": "hobb",
-          "text": "Wrenna starts at level 3, and every rival here plays hard."
+          "text": "The Vault keeps moving. The big card beside the door is a rule for everybody."
         },
         {
           "who": "hobb",
@@ -1167,7 +1183,11 @@
           "Morwen",
           "Grub"
         ],
-        "seed": null
+        "seed": null,
+        "ex": {
+          "e": true
+        },
+        "give": "xe-red"
       },
       "twist": {
         "id": "boss-head-start",

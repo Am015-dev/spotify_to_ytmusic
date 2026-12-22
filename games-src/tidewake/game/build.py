@@ -47,9 +47,6 @@ function updLevGLB(L, t) {
 KIT_PATCHES=[
  ("family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@500;700&display=swap","family=IM+Fell+English+SC&display=swap"),
  ("Promise.all([document.fonts.load(\"32px 'IM Fell English SC'\"), document.fonts.load(\"700 32px 'Cormorant Garamond'\")])","document.fonts.load(\"32px 'IM Fell English SC'\")"),
- # A11. text size audit: SVG labels drawn in board units (font-size .27 / R*.16) report as 0.3px / 0.1px; draw them at a real px size and scale the text down (same look)
- ("""<text x="' + p[0] + '" y="' + (p[1] + .085) + '" text-anchor="middle" font-size=".27\"""","""<text transform="translate(' + p[0] + ' ' + (p[1] + .085) + ') scale(.01)" text-anchor="middle" font-size="27\""""),
- ("""<text y="' + -R * 1.1 + '" text-anchor="middle" font-size="' + R * .16 + '" font-weight="700" fill="' + C.gold + '" stroke="' + C.ink + '" stroke-width="' + R * .015 + '\"""","""<text transform="translate(0 ' + -R * 1.1 + ') scale(.004)" text-anchor="middle" font-size="' + R * 40 + '" font-weight="700" fill="#ffe7a3" stroke="' + C.ink + '" stroke-width="' + R * 3.75 + '\""""),
  # 1. route the render loop through PerfHUD (frame timing + idle saver)
  ("function raf(fn) { return (global.requestAnimationFrame ||","function raf(fn) { return ((global.PerfHUD && global.PerfHUD.raf) || global.requestAnimationFrame ||"),
  # 2. PerfHUD owns the automatic step-down (the kit's own watchdog would fight it)
@@ -69,18 +66,12 @@ KIT_PATCHES=[
  ("g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });\n  return g;\n}\nfunction levPoint","if (GLBK.ok) glbDressLev(L, g); else L.glb = null;\n  g.traverse(function (o) { if (o.isMesh) o.castShadow = true; });\n  return g;\n}\nfunction levPoint"),
  ("if (!L.group || !L.group.visible) return; var tube = L.tube;","if (!L.group || !L.group.visible) return; if (L.glb) return updLevGLB(L, t); var tube = L.tube;"),
  ("function applyQ(q, first) {\n  K.q = q;","function applyQ(q, first) {\n  K.q = q; glbLoadK();"),
- # 8. the 2D board: the leviathan tile shows the painted thumbnail
- ("L.node = el('g', { 'pointer-events': 'none', filter: 'url(#tw2sh)' }, R2.gTiles, s);","L.node = el('g', { 'pointer-events': 'none', filter: 'url(#tw2sh)' }, R2.gTiles, s);\n    var lvg = L.node.querySelector('.lv'); if (lvg) lvg.innerHTML = '<image href=\"models/leviathan@512.webp\" x=\"' + (cx - .47) + '\" y=\"' + (cy - .56) + '\" width=\".94\" height=\".94\"/>';"),
  # 9. painted sea (tile-water-a..d, one per square) and compass rose, when media/ has loaded them before the board is painted (TW_ART, loaded in the page head); the drawn sea is the fallback
  ("x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  // ink-wash blotches","x.fillStyle = g; x.fillRect(0, 0, S_, S_);\n  if (global.TW_ART && TW_ART.water) for (var wr = 0; wr < 6; wr++) for (var wc = 0; wc < 6; wc++) x.drawImage(TW_ART.water[(wr * 2 + wc * 3) % 4], X(wc - G), X(wr - G), pu + 1, pu + 1);\n  x.fillStyle = 'rgba(9,42,62,.66)'; x.fillRect(0, 0, S_, S_);\n  // ink-wash blotches"),
  ("function compass(x, cx, cy, R, a) {\n  x.save();","function compass(x, cx, cy, R, a) {\n  if (global.TW_ART && TW_ART.compass) { x.save(); x.globalAlpha = a; x.drawImage(TW_ART.compass, cx - R * 1.08, cy - R * 1.08, R * 2.16, R * 2.16); x.restore(); return; }\n  x.save();"),
- ("'<filter id=\"tw2glow\"","(global.TW_ART && TW_ART.water ? '<pattern id=\"tw2water\" patternUnits=\"userSpaceOnUse\" width=\"2\" height=\"2\"><image href=\"media/tile-water-a.webp\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-b.webp\" x=\"1\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-c.webp\" y=\"1\" width=\"1\" height=\"1\"/><image href=\"media/tile-water-d.webp\" x=\"1\" y=\"1\" width=\"1\" height=\"1\"/></pattern>' : '') + '<filter id=\"tw2glow\""),
- ("fill: 'url(#tw2sea)' }, g);","fill: 'url(#tw2sea)' }, g); if (global.TW_ART && TW_ART.water) el('rect', { x: -lo, y: -lo, width: lo * 2, height: lo * 2, fill: 'url(#tw2water)' }, g); el('rect', { x: -lo, y: -lo, width: lo * 2, height: lo * 2, fill: 'rgba(9,42,62,.66)' }, g);"),
  # 10. leviathan tiles are red on the board, in 2D and on the reference cards (danger = red everywhere, sea tiles = teal)
  ("g.addColorStop(0, '#1a4a58'); g.addColorStop(.6, '#0e2f3d'); g.addColorStop(1, '#061821');","g.addColorStop(0, '#b8453a'); g.addColorStop(.6, '#8e2a26'); g.addColorStop(1, '#5e1717');"),
  ("R() < .5 ? '40,140,150' : '5,20,30'","R() < .5 ? '210,90,60' : '50,8,8'"),
- ('<stop offset="0" stop-color="#17343f"/><stop offset="1" stop-color="#07151c"/>','<stop offset="0" stop-color="#b8453a"/><stop offset="1" stop-color="#6a1b1a"/>'),
- ('<stop offset="0" stop-color="#1a4a58"/><stop offset="1" stop-color="#061821"/>','<stop offset="0" stop-color="#b8453a"/><stop offset="1" stop-color="#6a1b1a"/>'),
 ]
 kit=rd(os.path.join(SP,'tidewake','kit','kit.js'))
 miss=[a for a,_ in KIT_PATCHES if a not in kit]

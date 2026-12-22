@@ -185,8 +185,8 @@
       if (o.g) return 'gain ' + resText(o.g);
       if (o.p) return 'pay ' + resText(o.p);
       if (o.d) return 'draw ' + o.d + ' card' + (o.d > 1 ? 's' : '');
-      if (o.x) return 'exile a card';
-      if (o.r) return 'free research step (' + (o.r === 'g' ? 'magnifier' : 'notebook') + ')';
+      if (o.x) return 'drop a card for good';
+      if (o.r) return 'climb one step free (' + (o.r === 'g' ? 'magnifier' : 'notebook') + ')';
       if (o.b) return 'buy ' + (o.b === 'i' ? 'an item' : 'an artifact') + ' ' + o.o + ' cheaper';
       if (o.fd) return 'dig at any free site with no travel';
       if (o.or) return o.or.map(function (x) { return x.length ? opText(x) : 'nothing'; }).join(' OR ');
