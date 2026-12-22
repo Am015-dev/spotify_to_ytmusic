@@ -110,5 +110,5 @@ function aiStep(){if(!G||G.winner||UI.paused)return;if(typeof NET!=='undefined'&
   else if(G.phase==='dmod'){const k2=aiDmod();if(k2==='done')defDone();else applyDefMod(k2)}
   else if(G.phase==='damod'){const ms=exDAMods();const A=G.atk;const m=ms.find(m=>m.k==='jam')||ms.find(m=>m.k==='slip'&&cnt(A.dice,'crit')+cnt(A.dice,'hit')>=2);if(m)applyDAMod(m.k);else damodDone()}
   else if(G.phase==='ask'){resolveAsk(G.q.opts[G.q.opts.length-1].k)}}
-function schedule(){if(!G||G.winner||UI.pending||UI.paused)return;const k=sideToAct();if(k<0||isHuman(k))return;UI.pending=true;
+function schedule(){if(!G||G.winner||UI.pending||UI.paused||typeof GXR!=='undefined'&&GXR.isOpen())return;const k=sideToAct();if(k<0||isHuman(k))return;UI.pending=true;
   setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='amod'||G.phase==='dmod'?AIDELAY*.7:AIDELAY):0)}
