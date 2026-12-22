@@ -320,6 +320,8 @@ R('Solo die: 1 to 8 name the Meadow cards from the first to the last place of th
 R('Solo run: three years in a row, a harder rival each year; a lost year starts again at year 1.', () => { const src = require('fs').readFileSync(path.join(__dirname, 'game', 'src', 'ui5.js'), 'utf8'); const f = eval(/const runNext = (.*);/.exec(src)[1]); eq([f(1, true), f(2, true), f(3, true), f(1, false), f(2, false)], [2, 3, 1, 1, 1]); yes(/cfg\.solo = cfg\.run/.test(src), 'the year sets the rival'); });
 R('No code hides behind a comment on its own line in the page scripts.', () => { const fs = require('fs'), d = path.join(__dirname, 'game', 'src'); const bad = []; for (const f of fs.readdirSync(d)) fs.readFileSync(path.join(d, f), 'utf8').split('\n').forEach((l, i) => { if (/\s\/\/ [^'"`]*?\b(const \w+ = |else \{ )/.test(l)) bad.push(f + ':' + (i + 1)); }); eq(bad, []); });
 
+R('Level on points: the result names and highlights the player who wins the tie-break.', () => { const src = require('fs').readFileSync(path.join(__dirname, 'game', 'src', 'ui5.js'), 'utf8'), f = new Function('G', 'return ' + /const overOrder = (.*);/.exec(src)[1])({ players: [0, 1, 2] }); eq(f({ winner: 1, scores: [{ total: 56, left: 9 }, { total: 56, left: 0 }, { total: 60, left: 0 }].map((s, i) => i === 2 ? { total: 50, left: 0 } : s) }), [1, 0, 2]); eq((src.match(/overOrder\(ov\)/g) || []).length, 2, 'title and table'); });
+
 // ============================================================ RUNNER
 if (process.argv.includes('--md')) {
   let cur = '';

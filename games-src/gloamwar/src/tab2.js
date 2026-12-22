@@ -100,7 +100,7 @@ T2.targets = function () {
   }
   tg.kinds = T2.KINDS.filter(function (k) { return dm.some(function (m) { return T2.kindOf(m) === k; }); });   // one kind of thing is lit at a time, so a tap can only mean one thing
   if (T2.all()) tg.kinds = []; else { tg.kind = tg.kinds.indexOf(T2.kind) >= 0 ? T2.kind : tg.kinds[0]; dm = dm.filter(function (m) { var k = T2.kindOf(m); return T2.KINDS.indexOf(k) < 0 || k === tg.kind; }); }
-  if (G.sp) dm.sort(function (a, b) { return (b.i === T2.sel) - (a.i === T2.sel); });   // the die that was picked is the one that is used: a special die may leave the game
+  if (G.sp || G.pp) dm.sort(function (a, b) { return (b.i === T2.sel) - (a.i === T2.sel); });   // the die that was picked is the one that is used: a special die may leave the game
   var seenI = {}; dm = dm.filter(function (m) { var k = sJ(Object.assign({}, m, { i: 0 })); if (seenI[k]) return false; seenI[k] = 1; return true; });   // same face, same use: one target
   if (T2.from) return T2.armyTg(tg, dm, T2.from);
   dm.forEach(function (m) {
@@ -147,17 +147,18 @@ T2.pendTg = function (tg, ms, p) {
   if (mv.length && !T2.cm) mv.forEach(function (c) { T2.addR(tg, G.C[c], { t: 'pickcm', c: c }, 'from'); });
   ms.forEach(function (m) {
     var t = m.t; if (t === 'rec' && m.k !== T2.recK || t === 'sep' && (m.cs.length > 1 || m.cs[0] !== T2.who) || t === 'cm' && m.c !== T2.cm) return;
-    if (t === 'mv' || t === 'nz') { if (T2.from) { if (m.from === T2.from && !(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); } else if (!froms[m.from]) { froms[m.from] = 1; T2.addR(tg, m.from, m, 'from'); } }
+    if (t === 'pm' && (m.n > 1) !== (T2.ppn !== 1) && ms.some(function (o) { return o.from === m.from && o.to === m.to && o.n !== m.n; })) return;   // the whole flock, or one of them
+    if (t === 'mv' || t === 'nz' || t === 'pm') { if (T2.from) { if (m.from === T2.from && !(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); } else if (!froms[m.from]) { froms[m.from] = 1; T2.addR(tg, m.from, m, 'from'); } }
     else if (t === 'atk' || t === 'eatk') { if (!T2.from || m.from === T2.from || !m.from) { if (t === 'eatk' && !T2.from) { if (!froms[m.from]) { froms[m.from] = 1; T2.addR(tg, m.from, m, 'from'); } } else T2.addR(tg, m.to, m, 'atk'); } }
     else if (t === 'rec' || t === 'erec') { if (!(tg.r[m.rid] || []).length) T2.addR(tg, m.rid, m, 'rec'); }
     else if (t === 'sep' || t === 'place' || t === 'declare') { if (!(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); }
     else if (t === 'cm') { if (!(tg.r[m.to] || []).length) T2.addR(tg, m.to, m, 'go'); }
-    else if (t === 'ehit' || t === 'esortie') T2.addR(tg, m.r, m, 'atk');
+    else if (t === 'ehit' || t === 'esortie') T2.addR(tg, keyRid(m.r), m, 'atk');
     else if (t === 'ekill') T2.addR(tg, G.C[m.c], m, 'atk');
     else if (t === 'ewake' || t === 'epol') { tg.nat[m.n] = { m: m }; T2.addR(tg, T2.capOf(m.n), m, 'nat'); }
     else if (t === 'pickguide') tg.btok.push({ m: m, w: CHARS[m.c].short + ' guides the relic', ico: CHARS[m.c].icon, s: CHARS[m.c].guide });
     else if (t === 'trim') tg.btok.push({ m: m, w: (m.k === 'r' ? '1 skutatos' : '1 cataphract') + ' goes home', ico: 'army', s: NATIONS[m.n].short + ', back to the reserves' });
-    else if (t === 'discard') tg.card[m.c] = { m: m, discard: 1 };
+    else if (t === 'discard' || t === 'pdiscard') tg.card[m.c] = { m: m, discard: 1 };
     else if (t === 'taint') tg.taint = { m: m };
     else if (t === 'absorb') { if (!tg.relic || m.c !== 'random') tg.relic = { m: m }; }
     else if (t === 'mvdone' || t === 'recdone' || t === 'cmdone' || t === 'nzdone' || t === 'cancel' || t === 'eskip') tg.die = { m: m };
@@ -168,13 +169,13 @@ T2.pendTg = function (tg, ms, p) {
   if (T2.from) tg.home = T2.from;
   return tg;
 };
-T2.BTOK = { field: ['Fight', 'swords'], walls: ['Walls', 'strong'], cont: ['Fight on', 'swords'], cease: ['Stop', 'broken'], stand: ['Stand', 'shield'], stop: ['Stop', 'broken'], extend: ['Press', 'swords'], stay: ['Stay', 'shield'], adv: ['Advance', 'army'] };
+T2.BTOK = { field: ['Fight', 'swords'], walls: ['Walls', 'strong'], cont: ['Fight on', 'swords'], cease: ['Stop', 'broken'], stand: ['Stand', 'shield'], stop: ['Stop', 'broken'], extend: ['Press', 'swords'], stay: ['Stay', 'shield'], glory: ['Splendour', 'crown'], adv: ['Advance', 'army'] };
 T2.CAS = { r: ['Lose 1 skutatos', 'army', 'One foot soldier fewer'], e: ['Unhorse 1 cataphract', 'shield', 'He fights on as a skutatos'], E: ['Lose 1 cataphract', 'broken', 'He takes both hits'] };
 T2.battleTg = function (tg, ms) {
   ms.forEach(function (m) {
     if (m.t === 'bcard') { if (m.c && T2.has('cards')) tg.card[m.c] = { m: m, battle: 1 }; else tg.bdice = { m: m }; }
     else if (m.t === 'retreat') T2.addR(tg, m.to, m, T2.isGoal(G.pend.d.to) ? 'atk' : 'go');
-    else if (m.t === 'adv' && m.u || m.t === 'extend' && tg.btok.some(function (x) { return x.m.t === 'extend'; })) return;
+    else if (m.t === 'adv' && m.u || m.t === 'extend' && !m.free && tg.btok.some(function (x) { return x.m.t === 'extend' && !x.m.free; })) return;
     else if (m.t === 'cas') tg.btok.push({ m: m, w: T2.CAS[m.k][0], ico: T2.CAS[m.k][1], s: T2.CAS[m.k][2] });   // the owner picks each casualty (the losses token beside the battle)
     else if (T2.BTOK[m.t]) tg.btok.push({ m: m, w: T2.BTOK[m.t][0], ico: T2.BTOK[m.t][1] });
   });
@@ -232,7 +233,7 @@ T2.rvKey = function () { var r = other(T2.me()); return JSON.stringify([G.used[r
 T2.deckKey = function () { var n = 0; for (var k in G.deck) n += G.deck[k].length; return n; };
 T2.lampDie = function () {   // the die the lamp turns: the one I lifted, else the one that is worth least to me now
   if (T2.sel >= 0) return T2.sel; var me = T2.me(), best = {}, i0 = -1; try { WAR.rank(G, me, validMoves(G)).forEach(function (x) { if (best[x.m.i] == null || x.v > best[x.m.i]) best[x.m.i] = x.v; }); } catch (e) { }
-  G.dice[me].forEach(function (f, i) { if (!G.used[me][i] && !(G.sp && isSp(G, me, i)) && (i0 < 0 || (best[i] || 0) < (best[i0] || 0))) i0 = i; }); return i0;
+  G.dice[me].forEach(function (f, i) { if (!G.used[me][i] && !(G.sp && isSp(G, me, i)) && !PFACE[f] && (i0 < 0 || (best[i] || 0) < (best[i0] || 0))) i0 = i; }); return i0;
 };
 T2.canUndo = function () {   // my last move, as long as no die was rolled, no card was drawn and the rival has not answered
   var s = T2.snap; return !!(s && G && !G.win && s.t === G.turn && s.rs === G.rs && s.dk === T2.deckKey() && s.rv === T2.rvKey() && s.g !== JSON.stringify(G) && (!SIMPLE.pending || SIMPLE.pending === 'roll'));
@@ -568,7 +569,7 @@ T2.trayHtml = function () {   // INDICATOR-DIET: only what you can touch now. Bi
   var nLegal = 0, dh = (actNow || roll) ? dice.map(function (f, i) {
     if (!roll && (used[i] || !T2.faceInPlay(f))) return '';   // spent dice and dice this chapter does not use leave the tray
     var legal = actNow && ms.some(function (m) { return m.t === 'die' && m.i === i && m.a !== 'skip' && T2.inPlayMove(m); }); if (legal) nLegal++;
-    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (G.sp && !roll && isSp(G, me, i) ? ' spd' : '');
+    var cls = (roll ? 'blank' : '') + (legal ? ' can' : '') + (T2.sel === i ? ' up' : '') + (bestT === 'die' + i && !T2.rolling ? ' pulse' : '') + (!roll && (G.sp && isSp(G, me, i) || PFACE[f]) ? ' spd' : '');
     return '<span class="t2d f' + f + ' ' + cls + (T2.rolling ? ' roll' : '') + '" ' + (roll ? '' : 'data-i="' + i + '" role="button" tabindex="0" ') + 'style="--k:' + i + '" aria-label="' + (roll ? 'Die to roll' : DICE.word(f) + ' die') + '">' + (roll ? ico(FACE_ICON[FACES[me][i % FACES[me].length]], '#1f1812', 40) : ico(FACE_ICON[f] || 'eye', FACE_INK[f] || '#1f1812', 40)) + '</span>';
   }).join('') : '';
   if (roll) dh = dh + '<b class="t2rlab">Tap to roll</b>';   // G3: the roll tray shows pips and says what to do (was a blank slab)
@@ -854,6 +855,7 @@ T2.wire = function () {
   var mt = MV.onTap || onMapTap;
   MV.onTap = function (kind, rid, extra, ev, under) {
     if (!T2.active()) return mt(kind, rid, extra, ev, under);
+    if (window.PH && PH.whole) { var at = PH.under(), go = kind === 'c' ? G.C[rid] : rid; PH.all(false, REG[go] ? go : at, at); return; }   // on the small whole map every touch means: go there
     if (kind === 'goal') { if (T2.tapRegion(rid)) return; T2.sfx('card'); T2.scenZoom(); return; }
     if ((kind === 'co' || kind === 'c' && G.C[rid] && G.C[rid] === G.F.loc && G.F.road < 0) && T2.tg && T2.tg.relic && !T2.all()) { T2.play(T2.tg.relic.m); return; }
     if (kind === 'co' && T2.all() && TN.free() && !(T2.from && T2.tg.r[rid]) && TN.relic()) return;

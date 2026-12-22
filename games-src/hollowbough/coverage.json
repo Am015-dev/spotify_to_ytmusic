@@ -2303,420 +2303,479 @@
    "id": "x4",
    "name": "The river box",
    "year": 2019,
-   "switch": "off by default",
+   "switch": "off by default (High Water, our own design in its place)",
    "items": [
     {
      "what": "Frog ambassadors (9 colours)",
      "published": 9,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "New worker sets",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "River board",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Board overlays for great works",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Pearls",
      "published": 25,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Point tokens (24 of 3, 32 of 1)",
      "published": 56,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "River destination cards (6 citizens, 6 places; 4 in play)",
      "published": 12,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Free river spot",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Keepsake cards",
      "published": 12,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Great work models",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "New deck cards",
      "published": 20,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "New special events",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "New forest places",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 2: 3 cards of different colours: 1 token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 3: 2 governance cards: 1 token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 4: 2 travelers: 1 token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 5: 2 destination cards: 1 token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 6: 1 purple card: 1 token + 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits",
      "published": 3,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Forest place A: 2 pebbles and 1 card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Forest place B: 1 resin + 1 pebble, or draw 4",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Forest place C: 1 berry, 1 pebble, 1 card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "what": "Forest place D: discard 2 Meadow cards, refill, take 2 from the Meadow and gain 1 any good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     }
    ],
    "rules": [
@@ -2724,153 +2783,172 @@
      "rule": "Setup",
      "change": "river board beside the board; pearl supply on the free spot",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "4 basic events on the board",
      "change": "covered by 4 great works: basic events are not used",
      "kind": "removes",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "No river",
      "change": "set aside 2 random citizens and 2 places, shuffle the 4, one face down per river spot with 1 pearl on each; rest to the box",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Deck",
      "change": "20 new cards shuffled in before dealing",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "No keepsakes",
      "change": "each player gets 2 keepsake cards, private, not counted for the hand limit",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "4 special events at random",
      "change": "at least 1 of them from this box",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Each player has workers only",
      "change": "plus a frog ambassador: river spots only, never a worker; returns at Prepare for Season",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Visit a place",
      "change": "river card needs your city to meet the spot requirement (e.g. 3 green cards); one frog per card; hidden cards may be visited",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "first visit: take the pearl on the card, flip it, and use the card at once if you can",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "free river spot: shared; pay 2 any goods and discard 2 cards for 1 pearl",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "A turn is worker, card or Prepare",
      "change": "new action: play one keepsake for 1 pearl; no city space; at most one per turn; both may be played; none drawn later",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "A turn is worker, card or Prepare",
      "change": "new action: place a worker on a great work: pay goods, pearls and cards; no card ability may help; worker returns next Prepare; a player may build several; each work only once",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Scoring",
      "change": "add great work points, keepsake end values and 2 pts per unused pearl",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Solo setup",
      "change": "roll the die for the rival frog: 1-2 top river spot, 3-4 second, 5-6 third, 7-8 fourth; he takes that pearl plus 1 more; the card is revealed and blocked",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Solo rival",
      "change": "you play a keepsake: he gets 5 point tokens",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Solo rival Prepare",
      "change": "frog moves down one (wraps): unrevealed gives him 2 pearls, revealed 1",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Solo end",
      "change": "after you pass he builds great works paying pearls only, highest value first; leftover pearls 2 pts",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Solo optional",
      "change": "purple cards 5 pts to him; he scores 2 per empty space in your city; he takes the leftmost special event at each Prepare",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     },
     {
      "rule": "Other boxes",
      "change": "book advises no other expansion material with this box",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: High Water is our own river box (skiff, landings, lanterns, floats, promises), tested in water-test.js"
     }
    ]
   },

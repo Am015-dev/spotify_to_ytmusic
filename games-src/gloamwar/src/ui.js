@@ -522,7 +522,7 @@ function showResult() {
   $('#rWho').textContent = (w.side === 'D' ? 'The Empire' : 'The Night Court') + (won ? ' prevails' : ' prevails over you');
   $('#rEmb').className = 'rem ' + w.side.toLowerCase(); $('#rEmb').innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="' + ICONS[w.side === 'D' ? 'eagle' : 'eye'] + '" transform="translate(8,8) scale(.109)" fill="#f6e9c8"/></svg>';
   var st = warStory(G, me), say = function (l) { return '<li><b>Round ' + l.t + '</b> ' + l.x + '</li>'; }; $('#res').classList.add('tale');
-  $('#resP').textContent = { taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
+  $('#resP').textContent = { joke: 'The Court read the plan with the eagle. It was news, not a burden.', taint: 'Corruption took the Relic. The Night Court rules the City.', kiln: 'The Relic was unmade in the Great Furnace. The Empire endures.', vp: w.side === 'G' ? 'The Night Court took ten points of Empire cities and strongholds.' : 'The Empire took four points of Night Court strongholds.' }[w.why];
   var reg = { D: 0, G: 0 }; Object.keys(G.A).forEach(function (r) { var a = G.A[r], sd = armySide(a); if (sd && units(a)) reg[sd]++; });
   $('#rStats').innerHTML = '<div class="rtale"><h4>The story of this war</h4><ol>' + st.lines.map(say).join('') + '</ol>' + (st.key ? '<p><b>What decided it:</b> ' + st.key.x.replace(/\.$/, '') + ' in round ' + st.key.t + '.</p>' : '') + '</div>';
   var row = $('#resRow'); row.innerHTML = '';

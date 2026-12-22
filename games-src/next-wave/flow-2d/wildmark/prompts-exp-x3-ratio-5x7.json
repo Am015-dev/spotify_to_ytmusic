@@ -1,0 +1,75 @@
+{
+ "box": "x3",
+ "ratio": "5:7",
+ "flow_aspect": "3:4",
+ "style": "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos.",
+ "wired": false,
+ "cards": [
+  [
+   "exp-x3-card-bear-e",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. One brown bear alone on a rocky ledge looking out into open empty country. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-bear-f",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A huddle of three brown bears ringed by an elk, a salmon stream, a hawk and a fox. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-bear-g",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Two brown bears together at the edge of a dark pine forest. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-elk-e",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Three elk standing in a curved half circle in tall grass, apart from everything. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-elk-f",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Three elk standing in a tight triangle group on a meadow. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-elk-g",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A small herd of elk strung across a sunny flowering meadow. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-salmon-e",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Salmon swimming in a zig-zag line through a winding rocky stream. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-salmon-f",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A run of salmon in a clear river with a brown bear fishing beside them. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-salmon-g",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Salmon leaping in a wide slow river, water splashing. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-hawk-e",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Two hawks on two far dead trees facing each other across a valley. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-hawk-f",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A hawk gliding over a gap between hills, staring at a small fox on the far side. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-hawk-g",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. Two hawks circling above a valley with mountain, forest, river and marsh below. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-fox-e",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A red fox curled in the centre with many different animals all around it. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-fox-f",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A red fox between a pair of elk and a pair of salmon. Full-bleed scene, one strong subject in the middle, readable small."
+  ],
+  [
+   "exp-x3-card-fox-g",
+   "Antique natural history plate painting, hand-coloured lithograph look with fine detail, muted earthy browns, greens and soft blue distance, a painted Pacific mountain forest, aged paper warmth. No text, no letters, no numbers, no logos. A red fox on a knoll where mountain, forest, meadow, marsh and river meet. Full-bleed scene, one strong subject in the middle, readable small."
+  ]
+ ],
+ "skipped": [
+  "new tiles, keystones and starting triads: built from the base land textures and animal tokens",
+  "animals, acorns and season items: base tokens",
+  "60 waymark cards: rule text with land icon",
+  "scenarios, goals and trail: text"
+ ]
+}
