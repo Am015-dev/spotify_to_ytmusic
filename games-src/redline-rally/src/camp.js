@@ -19,18 +19,11 @@ function campInit() {
     seats: function (g) { return g.cars.map(function (c) { return { name: c.name, me: !!c.human, ai: c.human ? undefined : g.diff }; }); }
   });
 }
-/* Story button: the first time, the guide runs first (it is also chapter 1's lesson), then the map opens */
-function campOpen() {
-  if (typeof GXC === 'undefined' || !window.CAMPAIGN) return;
-  if (typeof GXT !== 'undefined' && !GXT.isDone(TUT_GAME)) { tutStart({ then: function () { GXC.open(); } }); return; }
-  closeModal(); GXC.open();
-}
-function campLine() {
+function campOpen() { if (typeof GXC === 'undefined' || !window.CAMPAIGN) return; closeModal(); GXC.open(); }
+function campLine() {   /* under the Journey button */
   try {
-    if (typeof GXC === 'undefined' || !window.CAMPAIGN) return '';
     var p = GXC.progress(), ch = window.CAMPAIGN.chapters, n = ch.filter(function (c) { return p.ch[c.id] && p.ch[c.id].beaten; }).length;
-    var nx = ch.filter(function (c) { return !(p.ch[c.id] && p.ch[c.id].beaten); })[0];
-    return '<span>' + (n ? n + ' of ' + ch.length + ' chapters done' + (nx ? ', next: ' + esc(nx.title) : '') : 'Nine chapters, three acts, bosses') + '</span>';
+    return '<small>' + (n ? n + ' of ' + ch.length + ' races won' : ch.length + ' races, one story') + '</small>';
   } catch (e) { return ''; }
 }
 campInit();

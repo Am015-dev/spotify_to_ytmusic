@@ -21,5 +21,5 @@ rival skill, taste, goal) that only the journey passes; without them every move 
 - A stop opens when the one before it has a flower. An easier game counts, so nobody is stuck.
 - Rewards lie on the table in every game: token sets (7, 13, 20), board woods (5, 10, 15, 20), card backs (2, 8, 11, 16). The album keeps every animal you housed.
 - No points shop, no timers, no daily tricks.
-- House rules (not in the real rules) are named on the card: 3 pockets (stop 8), chosen animals (stops 2 and 12).
+- House rules (not in the real rules) are named on the card: 3 pockets (stop 9), chosen animals (stops 2 and 12).
 - Saved twice (`mf_journey` and a backup), a journey game in progress has its own save, so it never overwrites a normal game.

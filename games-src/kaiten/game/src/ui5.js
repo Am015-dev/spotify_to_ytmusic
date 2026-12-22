@@ -59,7 +59,7 @@ function renderRival(seat) {
   b.appendChild(h('div.kv', h('span', kkIc('plate'), 'Plates in hand'), h('b', G.phase === 'over' ? 0 : G.players[seat].hand.length)));
   b.appendChild(h('h4', 'On the counter'));
   if (!gs.length) b.appendChild(h('p.sm', 'Nothing served yet this round.'));
-  gs.forEach(g => b.appendChild(h('div.rcard', cardDiv(g.k === 'roll' ? 'roll2' : g.type, 54, g.on), h('div.rt', h('b', g.type === 'wasabi' ? kkIc('paste') : null, g.hint), h('div.sm', g.tip)))));
+  gs.forEach(g => b.appendChild(h('div.rcard', g.dishes ? dishRow(g.dishes, 34) : cardDiv(g.type, 54, g.on), h('div.rt', h('b', g.type === 'wasabi' ? kkIc('paste') : null, g.hint), h('div.sm', g.tip)))));
 }
 function renderDrawers() {
   if (!GX.open || !G) return;

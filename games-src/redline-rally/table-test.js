@@ -1,0 +1,34 @@
+// Plays the built page with real taps: the four parts of the first game, then a full race, on the phone and on the laptop.
+// node table-test.js [url]   (python3 build.py first; default = the file next to this one). Exit 1 on any fail.
+const { chromium } = require('playwright'), path = require('path');
+const URL0 = process.argv[2] || 'file://' + path.join(__dirname, 'redline-rally.html');
+let bad = 0; const ok = (c, t) => { if (!c) { bad++; console.log('FAIL', t); } };
+async function round(p, tap, log) {   // one round as a player: gear, cards, Ready, then every question
+  const pl = await p.evaluate(() => { const c = G.cars[UI.seat], s = suggestPlan(G, c); return { gear: s.gear, idx: s.idx, round: G.round, rivals: JSON.stringify(G.cars.filter(x => !x.human).map(x => x.plan)) }; });
+  if (await p.evaluate(() => UI.gear) !== pl.gear) await tap(`#gears .gb.g${pl.gear}`); for (const i of pl.idx) await tap(`#hand .cd[data-i="${i}"]`);
+  const s = await p.evaluate(() => ({ places: document.querySelectorAll('#mat .place').length, laid: document.querySelectorAll('#mat .laid').length, sel: UI.sel.length, gear: UI.gear, ghost: !!document.querySelector('#mGhost rect'), rest: MAP.ghost && MAP.ghost.to, rivals: JSON.stringify(G.cars.filter(x => !x.human).map(x => x.plan)), about: /\?/.test((document.querySelector('#sum') || {}).textContent || '') }));
+  ok(s.places === s.gear, `places ${s.places} for gear ${s.gear}`); ok(s.laid === pl.idx.length, 'laid cards'); ok(s.rivals === pl.rivals, 'a rival changed its plan after mine'); if (pl.idx.length === pl.gear) ok(s.ghost, 'no ghost car');
+  await tap('#goB'); const t0 = Date.now();
+  for (;;) {
+    const st = await p.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && !e.disabled && e.getBoundingClientRect().height > 0; };
+      for (const s of ['#nextP', '#again', '#cNext', '#boostY', '#slipY', '#yesB', '#discB']) if (v(s)) return s; return !UI.busy && G.phase === 'plan' && v('#gears') ? 'plan' : ''; });
+    if (st) { const off = await p.evaluate(() => G.pend ? '' : G.cars.filter(c => !UI.vis[c.i].gone && Math.abs(UI.vis[c.i].p - c.pos) > .01).map(c => c.name + ' shown ' + UI.vis[c.i].p + ' is ' + c.pos).join()); ok(!off, 'car in the wrong place: ' + off); const r = await p.evaluate(() => { const a = document.querySelector('#car0').getBoundingClientRect(), b = document.querySelector('#mapw').getBoundingClientRect(); return UI.vis[0].gone || (a.left > b.left - 5 && a.right < b.right + 5 && a.top > b.top - 5 && a.bottom < b.bottom + 5); }); if (st === 'plan') { await p.waitForTimeout(60); ok(r || await p.evaluate(() => { const a = document.querySelector('#car0').getBoundingClientRect(), b = document.querySelector('#mapw').getBoundingClientRect(); return a.left > b.left - 5 && a.right < b.right + 5; }), 'my car is off screen when I choose'); } }
+    if (st === 'plan' || st === '#nextP' || st === '#again') return st;
+    if (st) { log[st] = (log[st] || 0) + 1; const one = await p.evaluate(() => document.querySelectorAll('.acts .btn.go').length); ok(one <= 1, 'more than one question'); await tap(st === '#boostY' ? '#noB' : st); }
+    if (Date.now() - t0 > 20000) { ok(false, 'stuck: ' + await p.evaluate(() => document.querySelector('#msg').textContent)); return 'stuck'; } await p.waitForTimeout(30);
+  }
+}
+async function play(b, name, vp, phone) {
+  const p = await b.newPage(phone ? { viewport: vp, isMobile: true, hasTouch: true } : { viewport: vp }), log = {}, tap = async s => { try { phone ? await p.tap(s, { timeout: 1500 }) : await p.click(s, { timeout: 1500 }); } catch (e) { ok(false, name + ' cannot tap ' + s + ': ' + e.message.split('\n').slice(0, 1)); } };
+  p.on('pageerror', e => ok(false, name + ' error: ' + e.message)); await p.goto(URL0 + (URL0.includes('?') ? '&' : '?') + 'seed=11'); await p.waitForTimeout(600); await p.evaluate(() => { window.AIDELAY = .03; });
+  const box = await p.evaluate(() => document.querySelectorAll('.tbox').length); ok(box === 1, name + ' the title did not load'); await tap('#firstB'); let rounds = [];
+  for (let part = 1; part <= 4; part++) {
+    const see = await p.evaluate(() => ({ n: UI.stage && UI.stage.n, engine: !!document.querySelector('#mat .engine'), rivals: document.querySelectorAll('.rm').length })); ok(see.n === part, `${name} part ${see.n}, expected ${part}`); ok(see.engine === part > 1 && see.rivals === [0, 0, 2, 4][part - 1], name + ' part ' + part + ' table ' + JSON.stringify(see));
+    let r = 'plan', n = 0; while (r === 'plan' && n++ < 40) { r = await round(p, tap, log); const o = await p.evaluate(() => { const W = innerWidth, H = innerHeight, out = []; document.querySelectorAll('#hand .cd,#mat .pile,#goB,.rm').forEach(e => { const r = e.getBoundingClientRect(); if (r.left < -1 || r.right > W + 1 || r.bottom > H + 1) out.push(e.className + e.id); }); return out; }); ok(!o.length, name + ' off screen: ' + o.slice(0, 3)); }
+    rounds.push(n); if (r === 'stuck') break; if (part < 4) await tap('#nextP');
+  }
+  ok(await p.evaluate(() => !!document.querySelector('.stand.you')), name + ' no result'); ok(log['#slipY'] > 0, name + ' slipstream never asked'); ok(log['#discB'] > 0, name + ' discard never asked'); ok(log['#boostY'] > 0, name + ' boost never asked');
+  await tap('#home'); await tap('#playB'); await p.waitForTimeout(200); await tap('#menuB'); ok(await p.evaluate(() => document.querySelectorAll('.sheet .btn').length) === 6, 'menu entries'); await tap('#mn1');
+  await round(p, tap, log); if (!phone) await tap('#menuB'), await tap('#mn6'); console.log(name, 'rounds per part', rounds.join(' '), JSON.stringify(log)); await p.close();
+}
+(async () => { const b = await chromium.launch(); await Promise.all([play(b, 'phone 402', { width: 402, height: 724 }, true), play(b, 'phone 375', { width: 375, height: 667 }, true), play(b, 'laptop', { width: 2048, height: 1085 }), play(b, 'laptop 1366', { width: 1366, height: 768 })]); await b.close(); console.log(bad ? bad + ' FAIL' : 'PASS table-test'); process.exit(bad ? 1 : 0); })();

@@ -7,6 +7,10 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | sands-of-qamar | "djinns are not shown, market, bids not accessible, very staged and complex", "very unreadable left menu" (djinns and market already on 19 Dec) | redesign; 2.3b, 4.1b |
+| 22 Dec | shipwreck-isle | "planning and scenario confusing, confused what they can do and what they can't" | redesign; 3.1b |
+| 22 Dec | doorkick-dungeon | "include the 5 expansions, for now use the same assets"; he will make new pictures later | 4.13 |
+| 22 Dec | **sunglaze** | **"plays well"**; improve the storyline, a fair market, replayability | 3.9, 3.10, 3.11 |
 | 22 Dec | vinegrave | "design is awful, what are these shitty images? gameplay is horrible" (old sepia photos, all alike) | redesign; 4.12b |
 | 22 Dec | redline-rally | "does not feel like the real boardgame, design and gameplay is very confusing" (3rd rejection; our review gave it 7 to 9) | redesign (1.1); 4.0, 6.3b |
 | 22 Dec | deep-signal | "is it not exactly the same as Lantern Dive?" | parked; one game per original (1.4) |
@@ -60,6 +64,8 @@ Status: ON TRIAL in twin-thrones and eternal-decks (its lessons were rejected tw
 2.1 One big button on the title: "First game". One sentence says who you are and how you win. The first real move comes within 10 seconds.
 2.2 It is ONE real game against an easy rival on the real board, in 3 or 4 stages of about 2 minutes. No tour of the screen.
 2.3 A stage adds 1 to 3 rules that belong together. What is not taught yet is not on the table (hidden, not greyed out).
+2.3b Hiding has a price: in sands-of-qamar the hidden market, bids and djinns read as MISSING ("very staged"). Hide only in the first game, say
+    "more comes later", offer the full game beside it on the title, and never hide parts in the journey or a quick game.
 2.4 Inside a stage the player chooses freely among all legal moves. At most ONE pointed-at move per new rule, only the first time it matters.
 2.5 A rule is told when it first matters, in one sentence with its reason ("Take wood now: later cards that need wood are then free").
     Never "tap to go on" bubbles. Max 2 texts per turn, max 12 words each, beside the thing, never over the board or the target.
@@ -86,6 +92,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
 3.0 The 10-second test: a stranger looks at the first screen of a turn and says what to do and why. For a heavy game (many piece types, tracks,
     dice faces) that needs fewer things on the table at first (chapter 2), not more explanations beside it.
 3.1 At any moment the screen answers four questions: whose turn, what can I do, what will it cause, who is winning.
+3.1b What I cannot do now stays visible and says why at a tap ("Fire: needs mountains"). A percentage in a circle explains nothing: say it in
+    words with what it gives and what happens if I leave it undone.
 3.2 A turn offers at least two options a sensible player could argue about. "Tap the only lit thing" for a whole turn is not a game;
     opening chapters may shorten the choice, never remove it.
 3.3 Before I commit I see the result (cost, points, odds). After it I see the piece move and the score change, in that order.
@@ -105,12 +113,20 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     One story from the first stop to the last: the same 4 or 5 people, at most two short sentences before and one after a stop, and what is
     told happens in that stop's rules. A new map screen, not the old chapter map (he called it very ugly).
 
+3.10 Fair: nobody, me or a rival, starts with an advantage unless the stop says so and it holds for all. Difficulty = how well and how many
+    rivals play. A shop sells looks and tools with a trade-off (win rate with and without within 5 points, simulated), never strength, never
+    a weaker rival. No grinding: one pass through the journey earns everything. (Sunglaze sold up to 5 free points per game and dumber rivals.)
+3.11 Worth playing again: a choice of goals before the game, rivals with a style, one line on what decided it, the same deal again. No streaks,
+    no daily tasks. ONE journey per game, not a story and a journey side by side.
+
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
 4.0 Start from the real table: list what lies in front of a player in the real game (his mat, what sits on it, what he moves with his hand)
     and build THAT first. Redline showed speed, gear, engine and rivals as small dashboard boxes instead of the driver's mat with its gear
     stick, engine and card row.
 4.1 The table is the screen: board, my mat and hand at my edge, rival's mat across, dice tray, supply, discard. Each has one place and never moves.
+4.1b Every part of the real table is on ours, in reach at any time: on the laptop all visible at once, on the phone one touch away and back.
+    A power that matters is readable on the card, not behind it.
 4.2 A piece is one object everywhere: the same die, token, card and colour before the roll, after it, on the board, in cards, log and help.
     Pieces differ by shape AND colour and say their name when touched.
 4.3 Things move like things: dice tumble and rest, pieces travel along the way, cards turn over, tokens slide to the pile. Nothing
@@ -134,6 +150,8 @@ Hide the text: it must still look like people at a table.
 4.10 Menu: at most 6 entries (Continue, Rules, Lessons, Settings, New game, Leave). Settings on their own page. Nothing for developers in it.
     Title: one clear way to play, one to learn, one journey. Not a form of boxes.
 4.11 Text never lies on a picture, a texture or a smear: solid calm ground, always.
+4.13 New content without new pictures: name the new card after what an existing picture shows, give it its own empty art slot, and write
+    the owner a list of slots with ready prompts, so he can drop pictures in later without code changes.
 4.12b No old photographs or engravings cropped into tiles. One family of clear drawings; no two places or cards look alike.
 4.12 The picture is the thing it is named after (22 Dec: the first animal, a "wombat", was a beaver).
 
@@ -188,15 +206,15 @@ Tutorial, gameplay, pacing, pieces, feel, layout; 0-10 (5 = a stranger struggles
 Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that size. "-" = not reviewed at that size.
 | Game | Phone 402x724 | Laptop 2048x1085 | Now |
 |---|---|---|---|
-| meadowfold | **7 7 9 9 8 7** | - | owner YES; journey pushed, to be reviewed |
-| vale-of-banners | **7 8 8 8 7 8** | 6 8 8 8 7 7 | round 2 pushed, to be reviewed; not on the shelf yet |
+| meadowfold | **7 9 8 9 9 8** | 5 8 8 9 8 6 | owner YES; journey 8 phone, 7 laptop; lesson card on the laptop to fix |
+| vale-of-banners | 8 8 6 8 8 8 | 8 8 6 8 8 8 | 6 to 7 stops per rival turn to fix; not on the shelf yet |
 | onyx-atelier | **8 8 9 8 8 7** | 6 8 9 9 8 8 | round 2, then the no-stop trial |
 | via-tessera | **7 7 7 8 7 7** | 6 7 7 8 7 6 | round 2 |
 | cauldron-fair | **7 9 7 8 8 8** | - | please retest |
 | rampart-and-vine | **7 8 7 9 9 7** | - | please retest |
 | short-fuse | **7 8 9 8 8 7** | - | please retest |
 | redline-rally | 9 8 8 8 7 8 | - | owner NO (22 Dec), scores were wrong; table redesign in work |
-| sunglaze | **8 8 7 8 9 8** | - | please retest |
+| sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
 | kaiten-kitchen | 9 8 8 6 8 9 | - | in work |
@@ -212,11 +230,11 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | gloamwar (Basileia) | 6 6 5 6 7 6 | - | gameplay redesign in work |
 | eternal-decks (Nine Sleepers) | **8 8 8 9 8 8** | **8 8 8 9 8 7** | real rules + staged first game; one text fix, then please retest |
 | perch-and-plume | **7 7 8 7 7 7** | 7 7 8 8 7 5 | laptop hand to fix |
-| sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | lessons to fix |
+| sands-of-qamar | 4 7 7 7 8 6 | 4 8 7 8 8 7 | owner NO (22 Dec), scores were too kind; redesign in work |
 | thornbound | 5 6 7 5 7 6 | 3 6 7 5 6 3 | to fix |
-| shipwreck-isle | 4 5 5 5 4 4 | - | in work |
+| shipwreck-isle | 4 5 5 5 4 4 | - | owner NO (22 Dec); planning redesign in work |
 | vinegrave | 6 7 6 6 6 5 | - | owner NO (22 Dec); redesign in work |
-| final-approach | 7 7 8 6 8 6 | - | fixed, to be reviewed |
+| final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
 | lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
