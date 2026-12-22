@@ -99,7 +99,7 @@ function runEffects(G) {
     if (G.win) return;
   }
 }
-function recSpots(G, side, op, u) { var ki = u === 'r' ? 0 : u === 'e' ? 1 : 2; return op.at.filter(function (rid) { return controller(G, rid) === side && !armyAt(G, rid, other(side)) && G.R[op.nat][ki] > 0 && (u === 'l' || units(G.A[rid]) + units(G.IN[rid]) < 10); }); }
+function recSpots(G, side, op, u) { var ki = u === 'r' ? 0 : u === 'e' ? 1 : 2; return op.at.filter(function (rid) { var shutIn = besieged(G, rid); return controller(G, rid) === side && (shutIn || !armyAt(G, rid, other(side))) && G.R[op.nat][ki] > 0 && (u === 'l' || (shutIn ? units(G.IN[rid]) < 5 : units(G.A[rid]) < 10)); }); }   // a card reaches a besieged stronghold too (p. 27)
 function autoOp(G, s, op, d, p) {
   switch (op.o) {
     case 'cmove': companyMove(G, true); return G.pend !== p ? 'sub' : 'done';
