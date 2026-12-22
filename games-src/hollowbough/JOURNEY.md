@@ -56,3 +56,35 @@ they judge and in what they like to build. Old Grimbeard is the published solo o
 The map is one great tree. Every stop won puts a house with a lit window into it, so the city comes back while I travel. After each boss I choose what hangs in the tree
 (looks only, nobody starts ahead). The old prizes (card backs, tables, titles) stay. No market: it would be a list of numbers here.
 Old saves: the ids c1 to c10 stay, so what was won stays won; new stops before the furthest old win count as passed.
+
+## Old Grimbeard and the goal
+His three levels are the published ones and nothing is taken from him. A sensible beginner scores 40 points against his 51 (Grumpy) or 62 (Gruff), so at stops 4 and 11 the goal is to
+come close, and the goal follows the level of the journey. At the last stop open special goals count for nobody, and there I really have to end ahead of him.
+
+| Stop | Easy | Medium | Hard |
+|---|---|---|---|
+| 4, Grumpy | at most 20 behind | at most 15 behind | at most 11 behind |
+| 11, Gruff | at most 26 behind | at most 23 behind | at most 18 behind |
+| 16 | ahead of Grumpy | ahead of Gruff | ahead of Ghastly |
+
+## Win rates
+`node game/campsim.js`, 150 to 300 games per number (4 to 5 points either way). My seat is a sensible beginner: the suggestions, loosely followed.
+
+| Stop | Easy | Medium | Hard |
+|---|---|---|---|
+| 1 | 93 % | 83 % | 62 % |
+| 2 | 95 % | 80 % | 67 % |
+| 3 | 87 % | 74 % | 60 % |
+| 4 boss | 84 % | 68 % | 50 % |
+| 5 | 83 % | 73 % | 52 % |
+| 6 | 82 % | 67 % | 46 % |
+| 7 | 85 % | 61 % | 47 % |
+| 8 boss | 77 % | 61 % | 48 % |
+| 9 | 69 % | 56 % | 42 % |
+| 10 | 67 % | 58 % | 44 % |
+| 11 | 70 % | 58 % | 37 % |
+| 12 boss | 69 % | 56 % | 38 % |
+| 13 | 70 % | 57 % | 39 % |
+| 14 | 57 % | 45 % | 27 % |
+| 15 | 59 % | 38 % | 21 % |
+| 16 boss | 49 % | 41 % | 29 % |

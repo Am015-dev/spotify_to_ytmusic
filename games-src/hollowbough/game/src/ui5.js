@@ -183,7 +183,7 @@ function rivalShow() {
   const m = H.m; if (m.type === 'worker' && m.k !== 'dest') { const k = m.k === 'event' ? (m.e === 'b' ? 'bev' : 'sev') : m.k; const t = $('#bd .tile[data-k="' + k + '"]' + (m.k === 'haven' || m.k === 'journey' ? '' : '[data-i="' + m.i + '"]')); if (t) t.classList.add('rival-used'); }
   if (document.getElementById('rivalhold')) return;
   const skip = h('button', { type: 'button' }, 'Skip to my turn');
-  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap to go on')), HB.actor(G) === H.a ? skip : null));
+  const o = h('div#rivalhold', h('div.rh', h('p', H.line, h('small', 'Tap')), HB.actor(G) === H.a ? skip : null));
   o.addEventListener('click', e => { e.stopPropagation(); rivalGo(e.target === skip); });
   document.body.appendChild(o);
 }
