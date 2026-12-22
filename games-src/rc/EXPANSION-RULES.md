@@ -97,6 +97,7 @@ Fourteen small modules, each its own part; "All of the box" and single parts can
 - *Sailor*: life 2, down, 8. Own idea Raft: rope + 2 wood: a gather or explore pawn. 2 det: river lands do not count as distance for explore or gather; 3 det: special gather on a totem land, once per land: 1 mystery card, only trap or treasure; 2 det: 1 food into lasting food; 1 det: reroll any wound die.
 - *Blank cards* (3 events, 6 adventures) and *food pieces*: no rules.
 - *5 scenarios*: treasure chart (6 days), poachers (10), two times (10), the boy's island (6, for children too), the lost doctor (10). Sheets read; rules in `coverage.json`.
+  Built: *The Cage Thieves* (sheet 10), *Yesterday and Today* (sheet 11), *The Clock and the Crocodile* (extra sheet). `driftwood-isles.js`, tests X3-180 to X3-214. The food for luring is paid even when the throw fails; a cage finished today is used from tomorrow on (hunts come before building).
 
 ## x4, The Thick Logbook (2024)
 

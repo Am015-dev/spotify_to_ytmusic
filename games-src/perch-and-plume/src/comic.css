@@ -59,6 +59,8 @@ html body .hb{background:var(--F);color:var(--ink);border:1.5px solid var(--line
 html body .bk-pw{display:flex;align-items:flex-start;gap:6px;background:#f8ecd9;color:var(--ink);border:0;border-radius:9px;padding:4px 7px;margin:0;font-size:var(--t1);line-height:1.2;font-weight:600}
 html body .bk-pw.white{background:#eef0f7}
 html body .bk-pw.pink{background:#ffe3ec}
+html body .bk-pw.teal{background:#d5f3ee}
+html body .bk-pw.yellow{background:#fff0b8}
 html body .bk-pw.none{background:none;padding:0;color:var(--soft)}
 .bk-pw>svg{flex:0 0 20px;width:20px;height:20px}
 .bk-pw b{font-weight:850}

@@ -5,7 +5,7 @@ function planOpen(){return G&&!G.over&&!G.q&&G.phase==='plan'}
 function whereGo(pid){let r=null;const c=(t,g,alt)=>!placeWhy(pid,t,g,alt)&&(r=[t,g,alt||0],true);if(c('rest',null)||c('camp',null)||c('hunt',null)||c('tmap',null))return r;
   for(const i of [0,1])if(G.ev.threat[i]){const q=CARD[G.ev.threat[i]].th.req||{};for(let j=0;j<(q.alt?q.alt.length:1);j++)if(c('threat',i,j))return r}
   for(const m of G.map){if(tileAt(m.id)){for(const x of srcs(m.id))if(c('gather',{pos:m.id,i:x.i}))return r;if(G.scen==='hexed'&&c('build',{k:'cross',cross:m.id}))return r}if(c('explore',m.id))return r}
-  for(const k of ['shelter','roof','pal','weapon',...G.inv.board,...Object.keys(SCENARIOS[G.scen].invs||{}).filter(k=>k!=='cross'),...G.chars.map(x=>CHARS[x.k].inv).filter(Boolean)])if(c('build',{k}))return r;
+  for(const k of ['shelter','roof','pal','weapon',...G.inv.board,...Object.keys(SCENARIOS[G.scen].invs||{}).filter(k=>k!=='cross'),...G.chars.map(x=>ownInv(x.k)).filter(Boolean)])if(c('build',{k}))return r;
   for(const k in SPECS())if(c('special',k))return r;return null}
 const canGo=pid=>!!whereGo(pid);
 // find or make the planned action for a target
@@ -48,6 +48,7 @@ function doFirst(id){const i=G.plan.acts.findIndex(x=>x.id===id);if(i>0&&planOpe
 function setPay(id,pay){const a=G.plan.acts.find(x=>x.id===id);if(a){a.pay=pay}}
 function setAlt(id,alt){const a=G.plan.acts.find(x=>x.id===id);if(a){a.alt=alt}}
 function startActions(){if(!planOpen())return 'not planning now';const pr=planProblems();if(pr.length)return pr[0];
+  for(const c of living())if(c.npc&&!placedIds().has('c'+c.i+'_0'))place('c'+c.i+'_0','rest',null);   // Ada can only rest: nobody has to tell her
   for(const a of G.plan.acts){a.pw.sort((x,y)=>{const px=pawnInfo(x),py=pawnInfo(y);return (py.c!=null)-(px.c!=null)})}
   G.stk.push({f:'fn',k:'go'});run();R();return null}
 // ---------- skills ----------
