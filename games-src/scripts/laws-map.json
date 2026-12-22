@@ -1,0 +1,46 @@
+{
+ "perch-and-plume": {
+  "play": "Play: the full game, as offered (you and one computer player on Easy)",
+  "start": [
+   "[data-t=\"quick\"]",
+   "[data-go]"
+  ],
+  "line": "#line .lt",
+  "lit": "[data-legal],#hand .bird.can",
+  "go": "#line .btn",
+  "pop": "#setup:not([hidden])",
+  "mine": "typeof G!=='undefined'&&G&&(myTurn()&&!UI.busy)",
+  "move": "[G.round,G.turn,G.cur]",
+  "over": "G&&G.phase==='over'",
+  "sim": {
+   "init": "({G:PP.newGame({seats:seed%2?[{name:'R',kind:'ai',lvl:level},{name:'Me',kind:'human'}]:[{name:'Me',kind:'human'},{name:'R',kind:'ai',lvl:level}],seed:seed}),me:seed%2})",
+   "mine": "PP.sideToAct(S.G)===S.me",
+   "legal": "return PP.validMoves(S.G,S.me)",
+   "rival": "PPAI.choose(S.G,1-S.me,level)",
+   "hint": "PPAI.hint(S.G,S.me)",
+   "apply": "PP.performMove(S.G,m,PP.sideToAct(S.G))",
+   "over": "S.G.phase==='over'",
+   "won": "S.G.final[S.me].total>S.G.final[1-S.me].total"
+  },
+  "can": "#mat .mhd",
+  "popline": "p",
+  "skip": "^(cancel|back|read|undo|a plan)",
+  "pri": ".pri,.primary,#keepgo"
+ },
+ "gloamwar": {
+  "play": "Play the full war (you are the Empire, rival on Easy)",
+  "start": [
+   "#fullB"
+  ],
+  "line": "#t2say",
+  "lit": ".tgt,.can,#dyn .lit,.nm.lit",
+  "can": "#t2tray .t2d[data-i]:not(.used)",
+  "go": "#twActs .twr,#dkPop button,#t2bt .bbt,#t2bag,#t2roll,#t2cup",
+  "pri": ".phdo,.gold,.pri",
+  "pop": "#t2zoom",
+  "skip": "^(menu|hint|rules|the war)",
+  "mine": "G&&T2.myTurn()&&!T2.auto()&&!DIR.busy()||DIR.waiting",
+  "move": "[G.turn,(G.log||[]).length]",
+  "over": "!!G.win"
+ }
+}
