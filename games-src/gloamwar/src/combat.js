@@ -1,6 +1,7 @@
 /* Gloamwar battles: field battle, siege (garrison in the stronghold box), sortie. Combat cards, leader re-rolls, casualties, retreat, advance.
    Battle state lives in G.pend = {h:'battle', side: who decides, d: B}. Stages: choose (defender: field or into the walls), acard, dcard, cont, retreat, extend, advance. */
 function bArmies(G, B) {   // {att, def} army objects (live references)
+  if (B.stage === 'pre') { var at = B.siege || B.sortie ? B.to : B.from, w = atWarPart(G, (B.sortie ? G.IN : G.A)[at]); return { att: B.rear ? subArmy(w, B.rear) : w, def: (B.siege ? G.IN : G.A)[B.to] }; }   // the page looks at a battle that has not begun
   if (B.siege) return { att: G.A[B.to], def: G.IN[B.to] };
   if (B.sortie) return { att: G.IN[B.to], def: G.A[B.to] };
   return { att: G.A[B.from], def: G.A[B.to] };

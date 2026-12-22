@@ -23,7 +23,7 @@ function warStory(G, me) {   // {lines: at most five things that really happened
 // ---------------------------------------------------------------- setup
 function newGame(o) {
   o = o || {};
-  var G = { v: 1, rs: (o.seed || 1) | 0, turn: 0, phase: 'start', act: 'D', A: {}, IN: {}, N: {}, R: {}, dead: {}, ctl: {}, C: {}, pol: {}, log: [], ev: [], win: null, pend: null,
+  var G = { v: 2, rs: (o.seed || 1) | 0, turn: 0, phase: 'start', act: 'D', A: {}, IN: {}, N: {}, R: {}, dead: {}, ctl: {}, C: {}, pol: {}, log: [], ev: [], win: null, pend: null,
     F: { loc: ELF_START, prog: 0, hid: true, taint: 0, road: -1, guide: 'orrin', tried: false, moved: 0, declared: false },
     pool: [], drawn: [], spec: { D: [], G: [] }, specIn: [], hb: { g: 0, d: 0 }, retrieved: 0, dice: { D: [], G: [] }, used: { D: [], G: [] }, lamps: { D: 3, G: 0 }, lampUsed: { D: 0, G: 0 },
     deck: {}, hand: { D: [], G: [] }, table: { D: [], G: [] }, disc: [], minionSeen: 0, flags: {}, stats: { battles: 0, hunts: 0, tiles: 0 } };
@@ -70,6 +70,7 @@ function sideToAct(G) { return G.pend ? G.pend.side : G.act; }
 // ---------------------------------------------------------------- army helpers
 function units(a) { var u = 0; if (!a) return 0; for (var n in a) u += a[n][0] + a[n][1]; return u; }
 function leaders(a) { var l = 0; if (!a) return 0; for (var n in a) l += a[n][2]; return l; }
+function leadIn(G, a) { return leaders(a) + (a && a.cv && isOnMap(G, 'vael') ? a.cv[1] : 0); }   // card hook: with Hierax in play the Cult's cataphracts lead too
 function armySide(a) { for (var n in a) if (a[n][0] + a[n][1] + a[n][2] > 0) return natSide(n); return null; }
 function armyAt(G, rid, side) { var a = G.A[rid]; return a && armySide(a) === side && units(a) > 0 ? a : null; }
 function anyAt(G, rid, side) { var a = G.A[rid]; return a && armySide(a) === side ? a : null; }   // includes lone Gloamriders
@@ -203,7 +204,7 @@ function noRoadStop(rid) { return true; }
 function companyDist(G, from, maxd) { return dist(from, maxd); }
 function declareTargets(G) {
   if (!G.F.hid || G.F.road >= 0) return [];
-  return Object.keys(companyDist(G, G.F.loc, G.F.prog)).filter(function (r) { return r !== G.F.loc || G.F.prog > 0 || dawnHold(G, r); });   // staying is a declaration too: a day of rest in a city heals again
+  return Object.keys(companyDist(G, G.F.loc, G.F.prog)).filter(function (r) { return r !== G.F.loc || G.F.prog > 0 || dawnHold(G, r) && (G.F.taint > 0 || !G.pol[REG[r].nat].a); });   // staying is a declaration too: a day of rest in a city heals again
 }
 function dawnHold(G, rid) { var s = REG[rid].set; return (s === 'city' || s === 'strong') && ownerSide(rid) === 'D' && controller(G, rid) === 'D'; }
 function declare(G, to) {
@@ -348,27 +349,27 @@ function playable(G, side, cid, kinds, i) {   // a card from hand is playable wi
 function free4(G, rid, d) { return d && d.arr && d.arr[rid] ? subArmy(G.A[rid], d.arr[rid]) : G.A[rid]; }   // what in this region has not marched yet in this action
 function moveArmyTargets(G, side, from, needLeader, d) {
   var a = free4(G, from, d); if (!a || armySide(G.A[from]) !== side || units(a) === 0) return [];
-  if (needLeader && !(leaders(a) || charsAt(G, from, side).some(function (c) { return CHARS[c].lv > 0; }))) return [];
+  if (needLeader && !(leadIn(G, a) || charsAt(G, from, side).some(function (c) { return CHARS[c].lv > 0; }))) return [];
   return adj(from).filter(function (to) { return canEnter(G, side, to) && units(partFor(G, a, to)) > 0; });
 }
 function okMarch(G, side, mv, d) {   // any part of an army may march: is this one legal
   var a = free4(G, mv.from, d), cs = mv.cs || []; if (!a || !mv.u || !hasArmy(a, mv.u) || units(mv.u) < 1 || moveArmyTargets(G, side, mv.from, false, d).indexOf(mv.to) < 0) return false;
   if (!belligerentOK(G, mv.u, mv.to) || !cs.every(function (c) { return charsAt(G, mv.from, side).indexOf(c) >= 0 && CHARS[c].lv > 0; })) return false;
   var stay = subArmy(G.A[mv.from], mv.u); if (side === 'D' && !units(stay) && leaders(stay)) return false;
-  return !(d && d.lead) || leaders(mv.u) > 0 || cs.length > 0;
+  return !(d && d.lead) || leadIn(G, mv.u) > 0 || cs.length > 0;
 }
-function hasLeader(G, rid, side) { var ca = side === 'G' && isOnMap(G, 'vael') && anyAt(G, rid, side); return leaders(anyAt(G, rid, side)) > 0 || !!(ca && ca.cv && ca.cv[1]) || charsAt(G, rid, side).some(function (c) { return CHARS[c].ld > 0; }); }
+function hasLeader(G, rid, side) { return leadIn(G, anyAt(G, rid, side)) > 0 || charsAt(G, rid, side).some(function (c) { return CHARS[c].ld > 0; }); }
 function armiesOf(G, side) { return Object.keys(G.A).filter(function (r) { return armyAt(G, r, side); }); }
 function canAttackFrom(G, side, from) { var a = G.A[from]; return a && armySide(a) === side && units(atWarPart(G, a)) > 0; }
 function atWarPart(G, a) { var r = {}; natsIn(a).forEach(function (n) { if (atWar(G, n)) r[n] = a[n].slice(); else if (n === 'pt' && a[n][2]) r[n] = [0, 0, a[n][2]]; }); return r; }   // who may attack; the others stay back as the rearguard
 function attackTargets(G, side, from, needLeader) {
   if (!canAttackFrom(G, side, from)) return [];
-  if (needLeader && !(leaders(atWarPart(G, G.A[from])) || charsAt(G, from, side).length)) return [];
+  if (needLeader && !(leadIn(G, atWarPart(G, G.A[from])) || charsAt(G, from, side).length)) return [];
   var t = adj(from).filter(function (to) { return armyAt(G, to, other(side)) && !barred(G, side, to); });
   if (inAt(G, from) && armySide(G.IN[from]) === other(side) && !barred(G, side, from)) t.push(from);   // siege battle against the garrison
   return t;
 }
-function sortieTargets(G, side, lead) { return Object.keys(G.IN).filter(function (r) { var w = atWarPart(G, G.IN[r]); return inAt(G, r) && armySide(G.IN[r]) === side && armyAt(G, r, other(side)) && units(w) > 0 && (!lead || leaders(w) || charsAt(G, r, side).length); }); }
+function sortieTargets(G, side, lead) { return Object.keys(G.IN).filter(function (r) { var w = atWarPart(G, G.IN[r]); return inAt(G, r) && armySide(G.IN[r]) === side && armyAt(G, r, other(side)) && units(w) > 0 && (!lead || leadIn(G, w) || charsAt(G, r, side).length); }); }
 var EMPIRE = ['gr', 'df', 'au', 'hl', 'va'];
 function minionOK(G, c) {
   if (G.C[c] !== 'out') return null;
@@ -475,11 +476,11 @@ function splits(G, side, rid, a, lead) {
     [0, 1].forEach(function (ki) { for (m in u) while (stay > 0 && u[m][ki] > 0) { u[m][ki]--; stay--; } });
     if (k === 1 && n > 1 && !lead) for (m in u) u[m][2] = 0;   // a lone guard goes without its leaders
     return { u: copyArmy(u), cs: k === 1 && n > 1 && !lead ? [] : ch };
-  }).filter(function (q) { return (!lead || leaders(q.u) || q.cs.length) && !(side === 'D' && units(q.u) === tot && leaders(q.u) < leaders(G.A[rid])); });
+  }).filter(function (q) { return (!lead || leadIn(G, q.u) || q.cs.length) && !(side === 'D' && units(q.u) === tot && leaders(q.u) < leaders(G.A[rid])); });
 }
 function okAttack(G, s, d, mv) {   // the attacker may leave any part behind as a rearguard, at least one unit attacks
   if (attackTargets(G, s, d.from, d.lead).indexOf(mv.to) < 0) return false; if (!mv.u) return true;
-  var cs = mv.cs || []; return units(mv.u) > 0 && hasArmy(atWarPart(G, G.A[d.from]), mv.u) && cs.every(function (c) { return charsAt(G, d.from, s).indexOf(c) >= 0; }) && (!d.lead || leaders(mv.u) > 0 || cs.length > 0) && (s === 'G' || units(mv.u) < units(G.A[d.from]) || leaders(mv.u) === leaders(G.A[d.from]));
+  var cs = mv.cs || []; return units(mv.u) > 0 && hasArmy(atWarPart(G, G.A[d.from]), mv.u) && cs.every(function (c) { return charsAt(G, d.from, s).indexOf(c) >= 0; }) && (!d.lead || leadIn(G, mv.u) > 0 || cs.length > 0) && (s === 'G' || units(mv.u) < units(G.A[d.from]) || leaders(mv.u) === leaders(G.A[d.from]));
 }
 function recruitOpts(G, s, d) {   // muster: 1 elite | 2 regulars | 2 leaders | 1 regular + 1 leader, each in a different settlement
   var out = [], got = d.got, kinds = got.length === 0 ? ['e', 'r', 'l'] : got[0].k === 'e' ? [] : got.length >= 2 ? [] : got[0].k === 'r' ? ['r', 'l'] : ['r', 'l'];
@@ -541,10 +542,10 @@ function doDie(G, s, mv) {
     case 'lmove': G.pend = { h: 'amove', side: s, d: { n: 0, max: 1, moved: [], lead: true, only: mv.from } }; break;
     case 'amove': G.pend = { h: 'amove', side: s, d: { n: 0, max: 2, moved: [] } }; break;
     case 'lattack': case 'attack': G.pend = { h: 'attack', side: s, d: { from: mv.from, lead: mv.a === 'lattack' } }; break;
-    case 'sortie': startBattle(G, s, mv.from, mv.from, null, { sortie: true }); break;
+    case 'sortie': startBattle(G, s, mv.from, mv.from, mv.u || null, { sortie: true, cs: mv.u ? mv.cs || [] : null }); break;
     case 'dip': polStep(G, mv.n, 1, mv.h ? 'hero' : 'dip'); log(G, s, 'Envoys stir ' + NATIONS[mv.n].n + ' (' + polText(G, mv.n) + ')', 'pol'); ev(G, { k: 'pol', n: mv.n }); break;
     case 'recruit': G.pend = { h: 'recruit', side: s, d: { got: [] } }; break;
-    case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; if (mv.c === 'marshal') EMP.forEach(function (n) { wake(G, n, 'the Marshal rides'); }); log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); if (mv.c === 'marshal') EMPIRE.forEach(function (n) { wake(G, n, 'the Wraith-Marshal rides'); }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); tale(G, { k: 'minion', c: mv.c, rid: mv.to }); break;
+    case 'minion': G.C[mv.c] = mv.to; G.minionSeen = 1; log(G, 'G', CHARS[mv.c].n + ' enters the war at ' + REG[mv.to].n, 'minion'); if (mv.c === 'marshal') EMPIRE.forEach(function (n) { wake(G, n, 'the Wraith-Marshal rides'); }); ev(G, { k: 'char', c: mv.c, rid: mv.to }); tale(G, { k: 'minion', c: mv.c, rid: mv.to }); break;
     case 'dropt': doDrop(G, s, mv); break;
     case 'cult': cultAct(G, mv.k); break;
     case 'hero': if (mv.c === 'queen') { G.C.kestrel = 'dead'; } else { if (G.C.orrin !== 'F') G.C.orrin = 'dead'; } G.C[mv.c] = mv.to;
@@ -589,7 +590,7 @@ function moveRider(G, from, to) {
   if (G.N[from]) { if (!--G.N[from]) delete G.N[from]; } else (G.A[from] && G.A[from].pt && G.A[from].pt[2] ? G.A : G.IN)[from].pt[2]--; putRider(G, to, 1); clean(G, from);
   ev(G, { k: 'rider', from: from, to: to }); log(G, 'G', 'A Lamp Wraith flies to ' + REG[to].n, 'rider');
 }
-function marchers(G, s, mv, d) { var ch = charsAt(G, mv.from, s).filter(function (c) { return CHARS[c].lv > 0; }); return !units(subArmy(G.A[mv.from], mv.u)) || d && d.lead && !leaders(mv.u) ? ch : []; }   // heroes go along when the whole army goes, or when it needs one to lead it
+function marchers(G, s, mv, d) { var ch = charsAt(G, mv.from, s).filter(function (c) { return CHARS[c].lv > 0; }); return !units(subArmy(G.A[mv.from], mv.u)) || d && d.lead && !leadIn(G, mv.u) ? ch : []; }   // heroes go along when the whole army goes, or when it needs one to lead it
 function moveArmy(G, s, from, to, u, cs) {   // u = {nation: [r, e, l]}, cs = the heroes who go along
   cs = cs || marchers(G, s, { from: from, u: u });
   evictLone(G, to, s); var a = G.A[from], dst = G.A[to] || (G.A[to] = {});

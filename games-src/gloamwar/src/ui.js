@@ -536,11 +536,12 @@ function startWar(id, side) {   // the short war from one of its starts (id), or
   T2.zoom('<div class="scard warin"><h3>' + (w ? w.n : 'The full war') + '</h3><p>' + (w ? w.line : 'It begins on the first day. Most nations still sleep.') + '</p><p><b>You are the ' + (d ? 'Empire' : 'Night Court') + '.</b> You win in one of two ways:</p><ul>' + (d ? '<li>Bring the relic to the Furnace, ' + (SIMPLE.track().n - SIMPLE.track().w) + ' steps away.</li><li>Take enemy strongholds worth 4 points.</li>' : '<li>Corrupt the relic to 12. It has ' + G.F.taint + '.</li><li>Take cities worth 10 points. You have ' + vpOf(G, 'G') + '.</li>') + '</ul><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
   document.getElementById('warGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
 }
-function tutMenu() { var sv = ls('gw-save'); $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
+function tutMenu() { var sv = ls('gw-save'); if (sv && sv.G && sv.G.v !== 2) { ls('gw-save', null); sv = null; }   // a war saved on the old map cannot go on
+  $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }
 function startMain() { ls('gw-played', 1); if (window.CAMP && CAMP.open) CAMP.open(); else startGame({ side: UI.side, level: UI.level }); }   // one Start, one game: the chapters on the real rules (chapter 1 teaches on the table)
 function saveGame() { if (!G || UI.fast || UI.mode === 'tut' || UI.mode === 'lesson') return; if (G.win) { ls('gw-save', null); return; } ls('gw-save', { G: G, side: UI.side, level: UI.level, mode: UI.mode }); }
 function resumeGame() {
-  var sv = ls('gw-save'); if (!sv || !sv.G) return; clearTimeout(UI.timer); UI.due = 0;
+  var sv = ls('gw-save'); if (!sv || !sv.G || sv.G.v !== 2) return; clearTimeout(UI.timer); UI.due = 0;
   G = sv.G; G.ev = []; UI.side = sv.side; UI.level = sv.level; UI.mode = sv.mode || 'quick'; UI.die = null; UI.src = null; UI.hold = false; UI.ended = false;
   ['title', 'res'].forEach(function (id) { $('#' + id).classList.remove('on'); }); document.body.classList.remove('scr-on'); closeSheet(); battleClose();
   MV.fit(); MV.focus(G.F.hid ? (UI.side === 'D' ? G.F.loc : 'blackgate') : G.F.loc, MV.k0, false); render(); later(step, 300);
