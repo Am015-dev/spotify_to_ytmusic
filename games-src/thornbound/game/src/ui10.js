@@ -65,7 +65,8 @@ function renderSpots(){const el=$('#spots');if(!el)return;if(!G||!UI.V){el.inner
   if(!P||isPassing()||(!has&&!asking)){if(el._h!==''){el._h='';el.innerHTML=''}return}
   const S=UI.bs||360;const w=Math.round(Math.max(40,S*.1)),h=Math.round(w*1.4308);
   const glow=asking&&UI.hand!=null,rec=asking&&M.rec&&M.rec.id!=null;const retk=M&&M.kind==='bidRes'&&M.mv.some(m=>m.t==='return')&&!(UI._recShown&&M.sug&&M.sug.t!=='return');   // hints on: the spot glows only when taking your card back IS the suggestion
-  const h2='<button class="bspot'+(glow?' glow hot':'')+(glow&&rec?' rec':'')+(has?' full':'')+(retk?' glow':'')+'" id="bidspot" data-a="spot" style="width:'+w+'px;height:'+h+'px" aria-label="'+(has?'Your bid':'Bid spot')+'">'+(has?'<span class="bs-c" data-owner="'+me+'" data-up="1">'+cardEl(P.bid,w).outerHTML+'</span>':'<span class="bs-l">'+ico('crown')+'</span>')+'</button>';
+  const n=has?bidNote():null,tag=n?'<span class="bs-n"><s>'+n.pr+'</s> '+n.v+'</span><span class="bs-w">'+n.why+'</span>':'';
+  const h2='<button class="bspot'+(glow?' glow hot':'')+(glow&&rec?' rec':'')+(has?' full':'')+(retk?' glow':'')+'" id="bidspot" data-a="spot" style="width:'+w+'px;height:'+h+'px" aria-label="'+(n?'Your bid: '+n.pr+' counts as '+n.v:has?'Your bid':'Bid spot')+'">'+(has?'<span class="bs-c" data-owner="'+me+'" data-up="1">'+cardEl(P.bid,w).outerHTML+'</span>'+tag:'<span class="bs-l">'+ico('crown')+'</span>')+'</button>';
   if(el._h!==h2){el._h=h2;el.innerHTML=h2}}
 function spotTap(){const M=UI.bf;if(!M)return;
   if(M.kind==='bid'&&UI.hand!=null){const c=cardMoves(UI.hand).find(x=>x.type==='spot');if(c){commitCard(UI.hand,c)}return}

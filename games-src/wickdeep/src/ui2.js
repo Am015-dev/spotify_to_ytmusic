@@ -264,6 +264,13 @@ function hintSel(f) {
   G.sel = save;
   return m && m.t === 'sel' ? m.cards : null;
 }
+// a half whose attack would find nobody: the first tap says so, a second tap on the same half plays it
+function playChecked(m) {
+  var key = G.round + JSON.stringify(m), sim = JSON.parse(JSON.stringify(G)); sim.ev = [];
+  try { E.apply(sim, m); } catch (e) { }
+  if (UI.warned !== key && sim.ev.some(function (e) { return e.e === 'noop' && /^No foe/.test(e.why); })) { UI.warned = key; toast('No foe in reach: the attack would be lost. Tap again to play it anyway.'); return; }
+  UI.warned = ''; UI.pick = null; doMove(m);
+}
 function dockPlay(f) {
   var A = G.ask, tray = $('tray'), H = D.HERO[f.cls], opts = E.validMoves(G).filter(function (m) { return m.t === 'half'; });
   var can = function (c, h, basic) { return opts.some(function (m) { return m.c === c && m.h === h && !!m.basic === !!basic; }); };
@@ -271,14 +278,14 @@ function dockPlay(f) {
   var txt = A.h === 'first' ? H.n + ': tap a top or bottom' : H.n + ': tap the other half';
   var btns = [];
   if (!pk) btns.push({ t: 'Hint', id: 'hintbtn', fn: function () { var m = AI.choose(G); if (m && m.t === 'half') { UI.pick = { c: m.c, h: m.h, basic: m.basic }; refresh(); } } });
-  if (pk) btns.push({ t: 'Play', cls: 'go', id: 'playbtn', fn: function () { var m = { t: 'half', c: pk.c, h: pk.h }; if (pk.basic) m.basic = 1; UI.pick = null; doMove(m); } });
+  if (pk) btns.push({ t: 'Play', cls: 'go', id: 'playbtn', fn: function () { var m = { t: 'half', c: pk.c, h: pk.h }; if (pk.basic) m.basic = 1; playChecked(m); } });
   setPrompt(pk ? (pk.basic ? (pk.h === 'top' ? 'Attack 2' : 'Move 2') : halfWords(D.CARD[pk.c][pk.h])) : txt, btns);
   f.sel.forEach(function (c) {
     var used = G.act.used.indexOf(c) >= 0; if (used) return;
     var st = function (h) { return can(c, h) ? 'can' + (pk && pk.c === c && pk.h === h && !pk.basic ? ' pick' : '') : 'no'; };
     var el = cardEl(c, { play: { top: st('top'), bot: st('bot') }, basic: { top: can(c, 'top', 1), bot: can(c, 'bot', 1) } });
-    el.querySelectorAll('.half.can').forEach(function (hd) { hd.addEventListener('click', function () { UI.pick = null; sfx('tick'); doMove({ t: 'half', c: c, h: hd.dataset.h }); }); });
-    el.querySelectorAll('.basic button.can').forEach(function (bb) { bb.addEventListener('click', function () { UI.pick = null; doMove({ t: 'half', c: c, h: bb.dataset.b, basic: 1 }); }); });
+    el.querySelectorAll('.half.can').forEach(function (hd) { hd.addEventListener('click', function () { UI.pick = null; sfx('tick'); playChecked({ t: 'half', c: c, h: hd.dataset.h }); }); });
+    el.querySelectorAll('.basic button.can').forEach(function (bb) { bb.addEventListener('click', function () { UI.pick = null; playChecked({ t: 'half', c: c, h: bb.dataset.b, basic: 1 }); }); });
     tray.appendChild(el);
   });
   itemsCol(f);
@@ -366,14 +373,32 @@ function doMove(mv) {
 async function play(evs) {
   UI.busy = true; UI.fast = false; UI.quick = false; refresh();
   // every animation step is capped: a missing animationend/transitionend (WebKit) can never keep input locked. A captioned step (say) then rests until it has been readable long enough
+  var mon = false, skip = false, run = UI.run = (UI.run || 0) + 1;
+  var gone = function () { if (G === g0) return false; if (UI.run === run) { UI.busy = false; UI.view = null; UI.cap = ''; UI.hl = null; refresh(); } return true; };   // Restart or a new lesson while the old turn waits: unlock
   var g0 = G;   // a new game started while these events play (Continue tapped fast): drop the old game's leftovers, they belong to a board that is gone
-  for (var i = 0; i < evs.length; i++) { if (G !== g0) return; UI.prevEv = evs[i - 1] || {}; UI.capMs = 0; var t0 = performance.now(); try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 12000); })]); } catch (e) { console.error(e); } if (UI.capMs) { await hold(Math.max(0, UI.capMs - (performance.now() - t0))); if (UI.hl) { UI.hl = null; draw(); } } }
-  if (G !== g0) return;
+  for (var i = 0; i < evs.length; i++) { if (gone()) return; UI.prevEv = evs[i - 1] || {}; UI.capMs = 0; if (evs[i].e === 'mturn') mon = true; else if (evs[i].e === 'turn' || evs[i].e === 'round') mon = skip = false; var t0 = performance.now(); try { await Promise.race([playEv(evs[i]), new Promise(function (r) { setTimeout(r, 12000); })]); } catch (e) { console.error(e); } if (UI.capMs) { await hold(Math.max(0, UI.capMs - (performance.now() - t0))); if (mon && !skip && !runOn()) skip = await goOn(); if (UI.hl) { UI.hl = null; draw(); } } }
+  if (gone()) return;
   UI.busy = false; UI.view = null; UI.actId = null; UI.cap = ''; UI.hl = null; UI.focus = null; UI.quick = false; $('modc').hidden = true;
   if (CAM.fit) fitCam();
   refresh();
   if (G.done) { var bn = WDFeel.banner(G.done.won ? 'VICTORY!' : 'DEFEAT', !G.done.won); setTimeout(showResult, speed(bn ? 1700 : 700)); }
   else autoOne();
+}
+function runOn() { return UI.fast || (window.GXS && GXS.on) || localStorage.getItem('wickdeep-rival') === 'run'; }
+// wait for a tap anywhere (menu, drawers and lesson card excepted); resolves true on 'Skip to my turn'
+function goOn() {
+  return new Promise(function (res) {
+    var row = document.createElement('div'); row.id = 'goon';
+    row.innerHTML = '<span>Tap to go on</span><button type="button" class="btn" id="skipmine">Skip to my turn</button>';
+    $('dockbody').insertBefore(row, $('tray'));
+    var t0 = performance.now(), g0 = G, iv = setInterval(function () { if (G !== g0) done(false); }, 300);
+    function done(v) { clearInterval(iv); document.removeEventListener('click', tap, true); row.remove(); res(v); }
+    function tap(e) {
+      if (performance.now() - t0 < 250 || (e.target.closest && e.target.closest('.gx-bar,.gx-drawer,.gx-scrim,.gxst-card'))) return;
+      e.preventDefault(); e.stopPropagation(); done(!!(e.target.closest && e.target.closest('#skipmine')));
+    }
+    document.addEventListener('click', tap, true);
+  });
 }
 // a step with only one possible answer plays itself (a half with nothing in reach, a stun, a short rest with a full hand); the toast says why
 function autoOne() {
@@ -417,7 +442,7 @@ async function playEv(e) {
       box.appendChild(tileCanvas(D.MON[e.type] ? D.MON[e.type].tile : D.BOSS[e.type].tile, D.BOSS[e.type] ? 'rgba(160,30,20,.25)' : ''));
       var tx = document.createElement('div'); tx.innerHTML = '<div class="t">' + esc(name) + ' · ' + mc.i + '</div><div class="a">' + esc(monCardText(e.type, mc)) + '</div>'; box.appendChild(tx); tray.appendChild(box);
       logLine(name + ': ' + monCardText(e.type, mc)); sfx('card'); var ms0 = (UI.view ? UI.view.list() : G.figs).filter(function (x) { return x.type === e.type && x.pos; });
-      await say(name + (ms0.length > 1 ? 's act: ' : ' acts: ') + monCardText(e.type, mc) + (G.round < 3 ? '. Tap the board to speed up.' : ''), ms0[0] && ms0[0].id, null, { ms: 1800 }); return;
+      await say(name + (ms0.length > 1 ? 's act: ' : ' acts: ') + monCardText(e.type, mc), ms0[0] && ms0[0].id, null, { ms: 1800 }); return;
     }
     case 'half': {
       f = E.fig(G, e.id); var hc = !e.basic && D.CARD[e.c], hw = e.basic ? (e.h === 'top' ? 'Attack 2' : 'Move 2') : halfWords(hc[e.h]);

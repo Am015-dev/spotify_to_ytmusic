@@ -13,6 +13,7 @@
     ['Rest', null, 'Instead of 2 cards you may rest: lose 1 played card and get the others back into your hand. Rest when your hand runs low.', '#lrbtn', 'doc']
   ];
   window.WD_GLOSSARY = KW;
+  var AUTO = { 'Initiative': 1, 'Modifier card': 1, 'Rest': 1 };   // the rest are glossary-only: they are not about the current step
   var seen = {}; try { seen = JSON.parse(localStorage.getItem('wd-kw-seen') || '{}'); } catch (e) { }
   var tip = null, tq = 0;
   function close() { if (tip) { tip.remove(); tip = null; } }
@@ -38,12 +39,13 @@
     tip.addEventListener('click', close);
     clearTimeout(tq); tq = setTimeout(close, 6000);
   }
+  function picking() { return Object.keys(UI.sel || {}).some(function (id) { return (UI.sel[id] || []).length && !(G.sel && G.sel[id]); }); }
   function scan() {
     if (tip || !window.G || UI.mode !== 'play' || (window.GXS && GXS.on && !window.WD_KWTEST) || (window.GXST && GXST.active && GXST.active())) return;
     if (UI.busy || UI.insp || !G.ask || G.ask.h !== 'sel') return;   // only while you choose cards: never over the fight or a decision
     var tray = $('tray'); if (!tray || !tray.offsetParent) return;
     for (var i = 0; i < KW.length; i++) {
-      var k = KW[i]; if (seen[k[0]]) continue;
+      var k = KW[i]; if (!AUTO[k[0]] || seen[k[0]] || picking()) continue;
       var hit = null;
       if (k[0] === 'Modifier card') hit = UI.modSeen ? $('nstrip') : null;   // explained at the next calm moment, not over the attack
       else if (k[3]) { hit = (k[4] === 'doc' ? document : tray).querySelector(k[3]); if (hit && !hit.getClientRects().length) hit = null; }
@@ -53,7 +55,7 @@
       show(k, hit); return;
     }
   }
-  var _rd = renderDock; renderDock = function () { _rd(); if (UI.busy || !G || !G.ask || G.ask.h !== 'sel') { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
+  var _rd = renderDock; renderDock = function () { _rd(); if (UI.busy || !G || !G.ask || G.ask.h !== 'sel' || picking()) { close(); return; } setTimeout(scan, 900); };   // no tips over a decision prompt
   document.addEventListener('pointerdown', function (e) {
     if (!tip || tip.contains(e.target)) return;
     var r = tip.getBoundingClientRect(), inTip = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
