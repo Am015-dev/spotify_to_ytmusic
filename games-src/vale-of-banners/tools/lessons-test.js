@@ -73,7 +73,7 @@ async function run(b, W, H) {
       const covered = await p.evaluate(() => [...document.querySelectorAll('#mk .tilebtn, #store .tilebtn, #dicerow .die, #acts button, #goods button')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 4 || !e.offsetParent) return false; const u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return u && u.closest && u.closest('.gxst-card'); }).length);
       if (covered) note(covered + ' board items under the lesson card');
       await tapSel('[data-gx="rulesd"]'); await tick(p, 400);
-      const opened = await p.evaluate(() => document.querySelector('[data-gx="rulesd"]').getAttribute('aria-expanded') === 'true' || !!document.querySelector('.gx-drawer[open], .gx-drawer.open, .drawer.open'));
+      const opened = await p.evaluate(() => !!document.querySelector('#gxr:not([hidden]) h2'));
       if (!opened) note('non-lesson tap (Rules) did nothing');
       await p.keyboard.press('Escape'); await p.evaluate(() => { try { GX.close(); } catch (e) { } }); await tick(p, 300);
       if (phone) { if (!(await p.$('.gxst-chip'))) note('phone lesson does not start as a chip'); await tapSel('.gxst-chip'); await new Promise(r => setTimeout(r, 100)); }   // the card slides to its place
@@ -106,7 +106,7 @@ async function run(b, W, H) {
   await p.mouse.move(hd[0], hd[1]); await p.mouse.down(); await p.mouse.move(hd[0] + 4, hd[1] + 30, { steps: 4 }); await p.mouse.move(hd[0] + 8, hd[1] + 60, { steps: 4 }); await p.mouse.up(); await tick(p, 300);
   if (!(await p.evaluate(() => { try { return JSON.parse(localStorage.getItem('gxst-vale-of-banners')).pos; } catch (e) { return null; } }))) note('drag position not saved');
   await tick(p, 1500); await tapSel('.gxst-hd .gxst-ib[aria-label="Close"]'); if ((await st()).open || await p.$('.gxst-card')) note('close left the card');
-if (await p.$('.gxst-q')) note('Lessons belong in Rules, not the bar'); await tapSel('.gx-bar [data-gx="rulesd"]'); await new Promise(r => setTimeout(r, 200)); await tapSel('#lessM'); await tick(p, 1500);
+if (await p.$('.gxst-q')) note('Lessons belong in the menu, not the bar'); await tapSel('.gx-bar [data-gx="setd"]'); await new Promise(r => setTimeout(r, 200)); await p.click('.gx-drawer.on button:has-text("Lessons")'); await tick(p, 1500);
   s = await st(); if (!s.open || s.phase !== 'picker') note('Lessons did not reopen the picker');
   const ev = await p.evaluate(() => __ev.join(',')); ['start', 'fail', 'retry', 'hint', 'win', 'close', 'picker'].forEach(t => { if (ev.indexOf(t + ':') < 0) note('no ' + t + ' event'); });
   const cols = phone ? 5 : 3, cw = phone ? 250 : 455, ch = Math.round(cw * H / W);

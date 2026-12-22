@@ -1,3 +1,5 @@
+> The ten-chapter story of this page was replaced by the journey: see JOURNEY.md (22 Dec). Kept for the tutorial and quick game.
+
 # Short Fuse: cast and story arc (all words: game/story.js for the tutorial, quick game and help; campaign.json for Story chapters)
 
 ## Cast (original; portraits are painted, in games/short-fuse/media/camp-*.webp)

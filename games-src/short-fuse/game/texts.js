@@ -138,40 +138,6 @@ const TUTORIAL=[
  {id:'miss',t:'BUZZ: a miss',p:'A miss burns one step of the fuse. The crewmate puts a token before that wire. It shows the true number. Now everyone knows it.'},
  {id:'solo',t:'A solo cut',p:'Do you hold <b>all</b> the wires still left of a value? That means all four, or the last two. Then you may cut them yourself. No pointing needed. A solo cut never fails. Look for the solo button.'},
  {id:'know',t:'What we know',p:'Work out each wire from the order and the tokens, and write it down with Notes. Stuck? The bulb works out one wire for you.'}];
-// how to play: in the order a player meets things
-const RULES_HTML=`
-<h3>The goal</h3><p>A villain has wired a bomb. Your crew of 2 to 5 defuses it <b>together</b>: you win when <b>every wire</b> on every stand is cut or revealed. You lose if the fuse burns down. You also lose if anyone points at a red wire. Or if the job's own special rule says so.</p>
-<h3>How a round goes</h3><ol>
-<li><b>Setup.</b> Each player gets a stand of wires, sorted from low to high. With 2 players, each has two stands. With 3, the foreman has two. Your wires face you. You never see a crewmate's wires. They never see yours.</li>
-<li><b>Opening tokens.</b> Starting with the foreman, everyone places one info token. It goes in front of one of their own blue wires. It shows that wire's number.</li>
-<li><b>Turns.</b> The foreman goes first, then clockwise. On your turn you do exactly <b>one</b> action. Pick a dual cut, a solo cut or a reveal. A reveal needs a hand of only reds.</li>
-<li><b>Repeat</b> until every wire is cut, or the bomb goes off. A player with no wires left is skipped.</li></ol>
-<h3>The wires</h3><ul><li><b>Blue</b> 1 to 12, four of each (48). These are the ones you match.</li>
-<li><b>Yellow</b> (up to 11). Every yellow is simply "yellow". You match a yellow with a yellow. They sort between the blues. A 3.1 yellow sits between the 3s and the 4s.</li>
-<li><b>Red</b> (up to 11). Never match them. Pointing at a red is an explosion. They sort between the blues too. A 6.5 red sits between the 6s and the 7s.</li></ul>
-<p>The track markers show which red and yellow values this job uses. "2 out of 3" means three values are marked. Only two wires are really there.</p>
-<h3>Dual cut</h3><p>Point at one uncut wire of a crewmate. Say a number you <b>hold yourself</b>. Or say "yellow" if you hold a yellow. Never say "red".</p><ul>
-<li><b>Hit:</b> their wire is turned face up and cut. You cut one of yours of the same value.</li>
-<li><b>Miss:</b> the fuse burns one step. The crewmate puts an info token in front of that wire. It shows the wire's true number. Your own wire stays hidden.</li>
-<li><b>Red:</b> if the wire you pointed at is red, boom.</li></ul>
-<h3>Solo cut</h3><p>Is <b>every</b> remaining uncut wire of a value in your hand? That means all four. Or the last two, after a pair was cut. Then you may cut them all at once. It never fails. You can never solo cut three.</p>
-<h3>Reveal reds</h3><p>If every wire you still hold is red, you reveal them. You do it at the start of your turn. The page does it for you.</p>
-<h3>Clues</h3><ul><li><b>Sort order:</b> every stand is sorted. A wire between 4 and 6 is a 4, 5 or 6. It could also be a red or yellow in between.</li>
-<li><b>Info tokens</b> show a wire's number. Some jobs use other tokens. Even/odd, counts ("x2 on this stand") or false ("NOT this").</li>
-<li><b>Validation tokens</b>: a value has all four wires cut. A green check goes on the track.</li>
-<li><b>Announcements.</b> Some gear makes the crew answer out loud. A Sweep: "yes, I hold a 7". The dock and What we know show every announcement.</li></ul>
-<h3>Kept simple</h3><p>A hand with no legal cut skips its turn. Only jobs 9, 16 and 36 blow the bomb. With no progress for four rounds, the bomb goes off. That way a game cannot run forever. When only red wires remain, they are revealed for you. Earlier answers stay visible on the page.</p>
-<h3>No free talk</h3><p>You may not tell crewmates what you hold. The page enforces that. You can share only through moves, tokens and required answers.</p>
-<h3>The fuse</h3><p>It starts with one step per player. Some jobs start lower. It can never go above 6. A miss burns one step. At zero the bomb explodes.</p>
-<h3>Equipment</h3><p>From job 3, the board holds one locked gear card per player. Each card unlocks when two wires of its number are cut. Double cards need all four. It then works once. "Any time" cards work even when it is not your turn. Never use one in the middle of a question. "Your turn" cards are part of your action. Open <b>Gear</b> to read them all.</p>
-<h3>Crew cards and personal tools</h3><p>Everyone has a crew card with a personal tool. It is usually a <b>Twin Probe</b>. Use it once per job. Point at two wires on one crewmate stand and say a number. It works if either matches. One red plus one other: no explosion. The token goes on the other wire. Both red: boom. From job 31, new crew members bring other tools.</p>
-<h3>Special jobs</h3><p>From job 9, most jobs add a twist. An order, a timer, limits, robots, oxygen... The <b>Job</b> button opens the job card. It shows each special rule as a picture and a line.</p>
-<h3>What is ours</h3><p>All 66 jobs and every card of the box are in. One house rule: four full rounds without progress end the job. On the journey a stop may change the fuse or let everyone show more wires; its card says so. At stop 10 you are never the stranger. Later add-ons are left out. Names, pictures and story are ours.</p>
-<h3>On this page</h3><ul><li>The <b>dock</b> is beside the board, or under it on a phone. It always says what the game is waiting for. It has a button for every option.</li>
-<li>Tap a <b>glowing wire</b> on the table to pick it. Then tap the value. Then tap the big button.</li>
-<li><b>Hot-seat:</b> the next player may be another human. Then the dock asks you to pass the device. The table shows only wire backs until they confirm.</li>
-<li><b>Timed jobs</b> show a countdown in the dock. The pause button stops the clock and the computer crew.</li>
-<li>Keys: <kbd>Esc</kbd> closes a popup, <kbd>F9</kbd> shows the speed overlay.</li></ul>`;
 // every wire, token, card and table in the game (the Cards drawer, and dump_ref.js for the shared reference page)
 function refEntries(){const E=[];const add=(s,n,tags,t,c,sub)=>E.push({s,n,tags:(tags||[]).filter(Boolean),t,c:c==null?null:c,sub:sub||[]});
  add('Wires','Blue wire',['1 to 12','four of each'],'The wires you match. Four of every number from 1 to 12. Some training jobs use only the low numbers.',48);

@@ -19,7 +19,7 @@ function shortPower(id) {
     wDraw: 'draw ' + x[0] + ' card' + (x[0] > 1 ? 's' : '') + '.', wFood: 'gain ' + x[1] + ' ' + (FOODW[x[0]] || x[0]) + '.',
     wLayNest: 'lay 1 egg on each ' + (NESTW[x[0]] || x[0]) + '-nest bird.', wBonus: 'pick 1 of 2 bonus cards.', wFeeder: 'take every ' + f + ' in the feeder.',
     wPlay: 'play another bird in ' + (x[0] === '*' ? 'the same row.' : 'your ' + hab(x[0]) + '.'), pEgg: 'when a rival lays eggs, lay 1 on another ' + (NESTW[x[0]] || x[0]) + ' nest.', pPlay: 'when a rival plays in their ' + hab(x[0]) + ', gain 1 ' + x[1] + '.', pCache: 'when a rival gathers any ' + f + ', store 1 here (1 point).',
-    pTuck: 'when a rival plays in their ' + hab(x[0]) + ', you may tuck a hand card.'
+    pTuck: 'when a rival plays in their ' + hab(x[0]) + ', tuck a hand card here.'
   };
   var when = pw.col === 'white' ? 'When played' : pw.col === 'pink' ? "On a rival's turn" : 'When its row is used';
   var solo = typeof G !== 'undefined' && G && G.pl && G.pl.some(function (q) { return q.auto; });

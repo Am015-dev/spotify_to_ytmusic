@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'), path = require('path');
 const SZ = { pc: [2048, 1146], fh: [1920, 1080], sm: [1366, 768], ph: [402, 724], xs: [375, 667] };
 (async () => {
-  const b = await chromium.launch(), list = process.argv[2] ? process.argv[2].split(',') : Object.keys(SZ); let bad = 0;
+  const b = await chromium.launch(require('fs').existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {}), list = process.argv[2] ? process.argv[2].split(',') : Object.keys(SZ); let bad = 0;
   await Promise.all(list.map(async k => {
     const [w, h] = SZ[k], p = await b.newPage({ viewport: { width: w, height: h } });
     await p.goto('file://' + path.join(__dirname, '..', 'perch-and-plume.html')); await p.waitForTimeout(400);

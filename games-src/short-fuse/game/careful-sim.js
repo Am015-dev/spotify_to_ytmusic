@@ -62,10 +62,10 @@ function pickCareful(){const K=X.knowledge(0);if(!K||!K.legal)return null;const 
   if(best&&!X.legal(best,0))return best;
   return null}
 
-// ---------- the game loop (as campaign-sim.js) ----------
+// ---------- the game loop (as journey-sim.js) ----------
 function play(def,g,careful){const s=def.setup;const np=s.players;const seed=977*s.mission+g*7919;
   X.setSeed(seed);X.ai.setAiSeed(seed^0x5bd1);const lv=[];for(let i=0;i<np;i++)lv[i]=s.level||'normal';lv[0]='normal';
-  X.newGame({np,mission:s.mission,mode:'ai',level:s.level||'normal',lv,twist:def.twist,clues:process.env.CLUES!=null?+process.env.CLUES:s.clues||0,captain:g%np});
+  X.newGame({np,mission:s.mission,mode:'ai',level:s.level||'normal',lv,twist:def.twist,clues:process.env.CLUES!=null?+process.env.CLUES:s.clues||0,fuse:s.fuse||0,notYou:s.notYou,captain:s.captain!=null?s.captain:g%np});
   let k=0;while(!X.G.over&&k++<4000){const seat=X.sideToAct();let st=null;
     if(careful&&seat===0&&!X.G.q&&X.G.step==='act'&&X.G.actor===0){const m=pickCareful();if(m)st={m,seat:0}}
     if(!st)st=X.ai.aiStep();if(!st)break;const res=X.performMove(st.m,st.seat);if(!res.success)break}
