@@ -58,6 +58,11 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 18:22 | **hoardbreakers** | **"plays well, I think we can include now all the expansions and all scenarios. Journey for the mountains. Make sure all rules and cards, enemies, tokens are included"** | first BOX-CHECK.md (the base box counted line by line) and its gaps, then BOXES.md (the compatible boxes), one region of the map per box |
+| 22 Dec 18:02 | **hoardbreakers, paper craft** | **"Yes, paper craft"** (hero choice and dungeon table) | the whole game gets it; it becomes the default when no old screen is left, then the old drawings are deleted. The proof of two real screens first was the right way: do it like this for every new look |
+| 22 Dec 17:55 | gloamwar (full war, turn 1, laptop, still the old map) | "super confusing. Everything is placed like a mess. UNPLAYABLE" | order on the table: nothing overlaps, one kind of thing in one place, turn 1 leads me by the hand of the table; next worker after the running one |
+| 22 Dec 17:52 | hoardbreakers (mountain map) | "12 is not placed correctly" | done 18:00: 12 lies between 11 and 13 at both sizes |
+| 22 Dec 17:45 | **meadowfold, sunglaze** | **"Screens good, publish"** | both published |
 | 22 Dec 17:37 | hoardbreakers (hero choice, laptop) | "very ugly designs. maybe more paper craft style?" (flat cartoon figures with thick outlines) | paper craft: two real screens first behind ?look=paper, then the rest after his yes |
 | 22 Dec 17:27 | vinegrave (First game, laptop) | "gamers are confused. What is the aim of the game? Comply with the playbook. Make sure it plays like the board game. Currently a lot of the rules and assets are missing. UNPLAYABLE UNFAIR" | 2.3, 2.3b; own worker; same check in every game with a staged first game |
 | 22 Dec | gloamwar (Basileia) | sent a photo of a rich table of a sister game; "no, keep it (the two-player war game), do not waste my time" | the original stays; the photo is a picture of how full and rich a table looks (4.14) |
@@ -374,7 +379,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | final-approach | 6 7 8 7 8 7 | 6 7 8 7 8 6 | first flight's advice contradicts itself: in work |
 | lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | ochre-horizon | 3 5 4 4 4 4 | 5 5 4 4 4 4 | forgotten until 22 Dec; first gate that says no: A (goals and awards invented, hand and cards not on the table); rebuild in work. 22 of 61 map spaces not the printed ones (3.5c): in work |
-| hoardbreakers | - | - | plays well (owner), LOOK rejected twice; paper craft in work, two screens first. 13 adventures playable by taps (worker says). Not to be published in the old look |
+| hoardbreakers | - | - | plays well (owner); paper craft look: owner YES 22 Dec 18:02, being carried over to all screens behind ?look=paper; then default, old drawings out, publish round |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

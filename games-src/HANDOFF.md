@@ -1,6 +1,23 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 18:27 UTC
+- READY by their workers and looked at by me (first screens and pictures, not played): crown-city-smash, emberclimb, onyx-atelier, rampart-and-vine, sands-of-qamar, short-fuse, stitchwise.
+  Sheet sent to the owner 18:27; publish what he names: per game build (staged), --approve-visual, then --deploy a few at a time, DEPLOYS.md, add-update.py.
+- READY by their workers but the first game hides the table: twin-thrones, eternal-decks, shipwreck-isle (and check vale): worker "first game shows the whole table" since 18:23.
+- Hoardbreakers: owner wants the whole box and all compatible boxes. Local agents write BOX-CHECK.md and BOXES.md; the paper/publish worker runs since 18:20. Then: gaps of the base box first,
+  then one box after the other as a new region.
+- Running since 18:20: gloamwar order and clarity, ochre-horizon publish.
+
+## 22 Dec 18:00 UTC
+- Meadowfold (facts.py 18:00: live) and Sunglaze (pushed 17:59, check facts.py) published after the owner's word. Rows in DEPLOYS.md. `--approve-visual` records the staged build with the
+  checks' own server; the staged build must be the one the owner saw.
+- Paper craft for hoardbreakers: owner YES (18:02). Worker carries it over; when heroes, monsters, tiles, cards, treasures, map, title and end pages are all paper: make it the default, delete
+  the old drawings (art.js, art2.js parts), then a publish worker. Until then only with &look=paper.
+- Basileia, owner 17:55 "super confusing, placed like a mess": he saw the OLD map; new map is on localhost. When the running worker ends, start one for ORDER AND CLARITY: cities, flags, figures,
+  shields and labels never overlap (measure it), fewer things at once in turn 1, what I can do now lit on the board and the rest quiet, the full war's first turn told by the table.
+- Ochre-horizon still needs a publish worker. First publish verdict files: REVIEWS/publish/.
+
 ## 22 Dec 17:45 UTC
 - Owner note 17:37 on hoardbreakers: look rejected, "paper craft". Its publish worker was stopped, a paper craft worker started: two screens with ?look=paper first (proof/paper/sheet.jpg),
   look at them, send them to the owner, default only after his yes.

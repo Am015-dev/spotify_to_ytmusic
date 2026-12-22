@@ -5,8 +5,8 @@ const QINFO = {
   swap: ['Swap Stall', () => 'Trade 1 ruby for a chip'],
   clear: ['Clear the Pods', () => 'Score 4, or drop a white 1'],
   bribe: ['Rat Bribe', (p, d) => 'Rat back up to ' + d.max + ', rubies each'],
-  bounty: ['Rat Bounty', p => 'Take a 4-chip or points'],
-  fork: ['Fork in the Road', () => 'Droplet +2, or a Dusk Sigh'],
+  bounty: ['Rat Bounty', p => p.ratTails > 0 ? 'Take a 4-chip or points' : 'Take a 4-chip. No rat tails, no points.'],
+  fork: ['Fork in the Road', () => CF.bookOut(G, 'P') && G.supply.P1 > 0 ? 'Droplet +2, or a Dusk Sigh' : G.supply.P1 > 0 ? 'Droplet +2. Dusk Sighs arrive on day 3.' : 'Droplet +2. The Dusk Sighs are gone.'],
   tube: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   tubep: ['A droplet step', (p, d) => d.n > 1 ? 'Place ' + d.n + ' steps: pot or test tubes' : 'Move the pot droplet or the tube droplet'],
   haggle: ['Haggler\'s Hour', () => 'Swap one chip for a higher one'],
@@ -99,7 +99,7 @@ function renderMe() {
     h('span.st.fl', { title: p.flask ? 'Flask ready' : 'Flask used' }, h('span', { html: ico('flask', 18, p.flask) })),
     h('span.st.gauge' + (hot ? '.hot' : ''), { title: 'White chips in the pot: ' + ws + ' of ' + lim + ' allowed' }, h('span', { html: KIT.chipSVG('W', 0, { size: 18 }) }), h('b.w', ws + '/' + lim)));
   if (lim !== D.limit) { const g = me.querySelector('.gauge'); if (g) { g.classList.add('chg'); g.title = limitNote(p) + ': ' + ws + ' white now'; } }
-  if (sp != null && !document.documentElement.classList.contains('ph')) me.append(h('span.st', { title: 'Where you would score now' }, 'Space ' + sp + ': ' + D.COINS[sp] + ' coins, ' + D.VP[sp] + ' VP' + (D.RUBY[sp] ? ' + ruby' : '')));
+  if (sp != null && !document.documentElement.classList.contains('ph')) me.append(h('span.st', { title: 'Where you would score now' }, 'Space ' + D.COINS[sp] + ': ' + D.COINS[sp] + ' coins, ' + D.VP[sp] + ' VP' + (D.RUBY[sp] ? ' + ruby' : '')));
 }
 // the test tubes: 12 rewards on a rack, the tube droplet in its glass; lit = how many glasses the steps in hand can reach
 function tubesEl(p, lit) {
@@ -170,11 +170,12 @@ function renderActs() {
   if (hotSeat() && UI.holder < 0) return;
   const p = G.players[v]; const legal = mvList(v); UI.legal[v] = legal;
   if (typeof NET !== 'undefined' && NET.on && NET.pend && Date.now() - NET.pendT < 700) { /* a move is in flight */ }
-  if (p.q && !EVAL_Q[p.q.h]) { renderQ(p, legal, qb); if (document.documentElement.classList.contains('ph-p')) a.appendChild(brewDeck(p, v, [])); return; }   // phones: the sheet slides over the bag and the tray
+  if (p.q && !EVAL_Q[p.q.h]) { renderQ(p, legal, qb); if (document.documentElement.classList.contains('ph-p') || qSide()) a.appendChild(brewDeck(p, v, [])); return; }   // the sheet lies over the bag (phone) or beside the pot (laptop); bag, tray and pot keep their size
   if (focusSeat() !== v) { a.appendChild(watchDeck(G.players[focusSeat()], v)); return; }
   if (G.phase !== 'brew' && G.phase !== 'prep') return;
   a.appendChild(brewDeck(p, v, G.phase === 'brew' && p.st === 'draw' ? legal : []));   // the bag and the tray stay on the table while others choose
 }
+function qSide() { return innerWidth >= 1200 && !document.documentElement.classList.contains('ph'); }
 function renderQ(p, legal, qb) {
   const q = p.q, info = QINFO[q.h]; if (qb.hidden) { UI.qT = tapMark(); qb.classList.toggle('late', bfAnim() && !!BF.launch && Date.now() - BF.launch.t < 300); } qb.hidden = false;   // late: the drawn chip lands first, then its question slides in
   const fromCard = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, peek: 1, gift: 1, restart: 1 }[q.h];

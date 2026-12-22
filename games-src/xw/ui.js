@@ -1,17 +1,18 @@
 // ---------- interface ----------
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'easy',size:'core',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
+Object.assign(UI,{mode:'solo',fac:[0,1],lvl:'normal',size:'ready',draft:{},ex:{},hints:true,pass:null,dieFace:{}});
 UI.ex={w1:true,w2:true,w3:true};// every published wave is in; the first duel keeps its three ships
-try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st)Object.assign(UI,{lvl:st.lvl||'easy',size:st.size||'core',fac:(st.fac||[0,1]).map(f=>f===1?1:0),ex:st.v===2?st.ex||{}:Object.assign(UI.ex,{clockMin:(st.ex||{}).clockMin})})}catch(e){}
-function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:2,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
+try{const st=JSON.parse(localStorage.getItem('na_setup')||'null');if(st){if(!(st.v>=3)){if(st.lvl==='easy')delete st.lvl;if(st.size==='core')delete st.size}// before v3 'easy' and 'core' were our defaults, not a choice
+  Object.assign(UI,{lvl:st.lvl||'normal',size:st.size||'ready',fac:(st.fac||[0,1]).map(f=>f===1?1:0),ex:st.v>=2?st.ex||{}:Object.assign(UI.ex,{clockMin:(st.ex||{}).clockMin})})}}catch(e){}
+function saveSetup(){try{localStorage.setItem('na_setup',JSON.stringify({v:3,lvl:UI.lvl,size:UI.size,fac:UI.fac,ex:UI.ex}))}catch(e){}}
 function announce(t){const el=$('live');if(el)el.textContent=t}
 // which human side is planning right now (hot-seat hides the other side's dials behind a pass screen)
 function planSide(){if(!G||G.phase!=='plan')return -1;const net=(typeof NET!=='undefined'&&NET.on);for(const k of [0,1])if(isHuman(k)&&!planDone(k)&&(!net||k===NET.mySide))return k;return -1}
 function humanTurn(){const k=sideToAct();return k>=0&&isHuman(k)&&(typeof NET==='undefined'||!NET.on||k===NET.mySide)}
 function refresh(){render();schedule()}
 function render(){if(typeof netTick==='function')netTick();try{hpMark()}catch(e){}
-  if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM){const fin=()=>{if(typeof BF!=='undefined'&&BF.wave)setTimeout(fin,400);else campDone()};setTimeout(fin,2200)}else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
+  if(G&&G.winner&&UI.wonSnd!==G.seed){UI.wonSnd=G.seed;if(!G.tut&&(isHuman(0)||isHuman(1)))try{localStorage.setItem('na_fin','1')}catch(e){}sfx('win');if(G.sortie!=null&&soloSide()===0&&G.winner==='P1'){const c=campaign();c.i=Math.max(c.i,Math.min(SORTIES.length,G.sortie+1));c.won++;saveCampaign(c)}if(typeof campDone==='function'&&campOn()){if(ANIM){const fin=()=>{if(typeof BF!=='undefined'&&BF.wave)setTimeout(fin,400);else campDone()};setTimeout(fin,2200)}else campDone()}else if(ANIM)setTimeout(()=>{UI.stats=true;render()},2200)}
   attackWatch();flowWatch();trackStats();if(V3.on)sync3D();else render2D();renderFlow();renderPrompt();renderShipCard();renderRoster();renderLog();renderModal();renderDock();renderCoach()}
 // ---- step bar ----
 function renderSteps(){renderRoad()}
@@ -167,7 +168,7 @@ function renderModal(){const el=$('modal');let h=typeof netModalHTML==='function
   else if(needPass()){const ps=planSide(),who=seatsOf(ps)>1?playerName(ps,planSeat(ps)):sideName(ps);h=`<div class="dlg pass"><h2>Pass the device to ${esc(who)}</h2><p>${seatsOf(ps)>1?'Partners may talk, but nobody shows a dial. ':''}Only ${esc(who)} should look now.</p><div class="acts"><button class="btn primary" data-a="passok">I'm ${esc(who)}: show my ships</button></div></div>`}
   el.innerHTML=h;el.classList.toggle('hidden',!h)}
 const bothHuman=()=>G&&isHuman(0)&&isHuman(1)&&!(typeof NET!=='undefined'&&NET.on);// online games never show the pass-the-device screen
-function startHTML(){if(typeof tutBtn!=='function'||typeof GXC==='undefined'){clearTimeout(UI.titleT);UI.titleT=setTimeout(()=>{try{if(UI.info)render()}catch(e){}},0)}const saved=load();const camp=campaign();const campOK=UI.fac[0]===0&&UI.fac[1]===1;return `<div class="dlg start" role="dialog" aria-modal="true">${titleHero()}<h1 class="na-title">Nebula Aces</h1><p class="lead">A tactical starfighter duel. Plan every move in secret, then watch them clash.</p><div class="launchbar">${NET.on?'<button class="btn primary na-play" data-a="netopen">Lobby</button>':`<button class="btn primary na-play" data-a="start" data-start="${UI.mode}">Play</button>`}</div>${NET.on?'':fleetHTML()}<div class="row na-sec">${typeof tutBtn==='function'?tutBtn('btn'):''}${NET.on?'':'<button class="btn" data-ms="open">Missions<small>3 ways to win</small></button>'}
+function startHTML(){if(typeof tutBtn!=='function'||typeof GXC==='undefined'){clearTimeout(UI.titleT);UI.titleT=setTimeout(()=>{try{if(UI.info)render()}catch(e){}},0)}const saved=load();const camp=campaign();const campOK=UI.fac[0]===0&&UI.fac[1]===1;let done=camp.won>0;try{done=done||!!localStorage.getItem('na_fin')}catch(e){}return `<div class="dlg start" role="dialog" aria-modal="true">${titleHero()}<h1 class="na-title">Nebula Aces</h1><p class="lead">A tactical starfighter duel. Plan every move in secret, then watch them clash.</p><div class="launchbar${NET.on?'':' two'}">${NET.on?'<button class="btn primary na-play" data-a="netopen">Lobby</button>':`<button class="btn ${done?'':'primary '}na-play" data-a="start" data-start="solo" data-first="1">First game<small>Learning: 1 ship against 2</small></button><button class="btn ${done?'primary ':''}na-play" data-a="start" data-start="${UI.mode}">Play<small>${UI.size==='ready'||UI.size==='std'?'100 points a side':esc((SIZES.find(z=>z.k===UI.size)||{}).n||'')}</small></button>`}</div>${NET.on?'':fleetHTML()}<div class="row na-sec">${typeof tutBtn==='function'?tutBtn('btn'):''}${NET.on?'':'<button class="btn" data-ms="open">Missions<small>3 ways to win</small></button>'}
   ${typeof GXC!=='undefined'&&window.CAMPAIGN&&!NET.on?`<button class="btn" data-a="story">Story mode<small>${esc(typeof campLine==='function'?campLine():'')}</small></button>`:''}</div>
   ${campOK&&UI.mode==='solo'&&camp.i>0&&camp.i<SORTIES.length?`<div class="row"><button class="btn" data-a="sortie" data-k="${camp.i}">▶ Continue the campaign<small>Sortie ${camp.i+1}: ${esc(SORTIES[camp.i].title)}</small></button></div>`:''}
   <details class="na-opts" ${UI.optsOpen?'open':''}><summary>More options</summary>
@@ -237,7 +238,7 @@ document.addEventListener('click',e=>{const m=$('more');if(m&&m.classList.contai
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-act],[data-dial],[data-sel],[data-start],[data-mode],[data-size],[data-lvl],[data-exk],[data-ship]');if(!t)return;const ds=t.dataset;if(t.disabled)return;if(typeof tutOn==='function'&&tutOn()&&!tutGate({what:'ui',act:ds.act,k:ds.k,a:ds.a,w:ds.w,a2:ds.a2}))return;sfx('click');
   if(ds.mode){UI.mode=ds.mode;render();return}if(ds.size){UI.size=ds.size;saveSetup();render();return}if(ds.lvl){UI.lvl=ds.lvl;saveSetup();render();return}
   if(ds.exk){UI.ex[ds.exk]=!UI.ex[ds.exk];saveSetup();render();return}
-  if(ds.start){startGame(ds.start);return}   // R5: no 'New here?' modal; the title has its own Learn button
+  if(ds.start){startGame(ds.start,null,!!ds.first);return}   // R5: no 'New here?' modal; the title has its own Learn button
   if(ds.a&&/^net/.test(ds.a)&&typeof netClick==='function'&&netClick(ds.a))return;
   if(ds.dial!=null){UI.draft[ds.ship]=+ds.dial;UI.hoverDial=null;const mine=planShips(planSide());const nxt=mine.find(s=>UI.draft[s.id]==null);if(nxt&&ds.ship===UI.sel)UI.sel=nxt.id;render();return}
   if(ds.sel){UI.sel=ds.sel;render();return}
@@ -277,13 +278,14 @@ document.addEventListener('keydown',e=>{if(e.target&&/INPUT|SELECT|TEXTAREA/.tes
   if(!G||G.winner||!humanTurn())return;const click=sel=>{const b=document.querySelector(sel);if(b&&!b.disabled){b.click();e.preventDefault()}};
   if(e.key==='Enter')click('#prompt .btn.primary');else if(e.key==='s'||e.key==='S')click('#prompt [data-a2="skip"],#prompt [data-w="skip"]');
   else if(/^[1-9]$/.test(e.key))click(`#prompt .acts button:nth-of-type(${e.key})`)});
-function startGame(mode,sortie){try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
+function startGame(mode,sortie,first){try{boot3D()}catch(e){}if(typeof NET!=='undefined'&&NET.on)netLeave(true);UI.info=false;UI.stats=false;UI.draft={};UI.pass=null;UI.sel=null;UI.sugCache=null;UI.autoSetup=false;UI.advOpen=false;
   if(mode==='load'){const g=load();if(g){G=g;if(!['plan','over'].includes(G.phase)){G.phase='plan';G.step=1;alive().forEach(s=>s.dial=null);G.atk=null}refresh();return}}
   UI.mode=mode;const players=mode==='solo'?[{human:true},{human:false,lvl:UI.lvl}]:mode==='hot'||mode==='teams'?[{human:true},{human:true}]:mode==='team'?[{human:true},{human:false,lvl:UI.lvl}]:[{human:false,lvl:UI.lvl},{human:false,lvl:UI.lvl}];
   const squads=customSquads(),team=mode==='team'||mode==='teams';
   if(sortie!=null&&SORTIES[sortie]){const so=SORTIES[sortie];UI.mode='solo';
     newGame({fac:[0,1],players:[{human:true},{human:false,lvl:UI.lvl}],sizeK:so.size||'core',squads:so.sq?so.sq.map(sq=>sq.map(e=>({p:e.p,u:e.u.slice()}))):null,ex:Object.assign({},UI.ex,so.ex||{}),seed:freshSeed()});G.sortie=sortie}
-  else{const first=mode==='solo'&&UI.fac[0]===0&&UI.fac[1]===1&&UI.size==='core'&&!squads;newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads:first?FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))):squads,ex:Object.assign({},UI.ex,first?FIRST_GAME.ex:{}),close:first,seed:freshSeed()});if(first)G.sortie=0;if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
+  else if(first){UI.mode='solo';newGame({fac:[0,1],players:[{human:true},{human:false,lvl:'easy'}],sizeK:'core',squads:FIRST_GAME.sq.map(q=>q.map(e=>({p:e.p,u:e.u.slice()}))),ex:Object.assign({},FIRST_GAME.ex),seed:freshSeed()});G.sortie=0}
+  else{newGame({fac:UI.fac.slice(),players,sizeK:team&&UI.size==='core'?'std':UI.size,seats:team?[2,mode==='teams'?2:1]:null,squads,ex:Object.assign({},UI.ex),seed:freshSeed()});if(G.ex.clockMin){G.t0=Date.now();lg(-1,`Timed game (tournament style): when ${G.ex.clockMin} minutes are up, the round is finished, then more points destroyed wins; equal points is a draw.`)}}
   resetGuide();UI.pl=null;if(sharedScreen())UI.pass='-';camView('tilt');render()}
 // the squads built in the squad builder (battle size "custom"), checked; null = use the battle size's squads
 function customSquads(){const custom=UI.size==='custom'&&UI.squads?UI.squads.map((sq,k)=>sq&&sq.length&&sq.every(e=>PILOTS[e.p]&&factionPilots(UI.fac[k],UI.ex).includes(e.p))&&squadCost(sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})))<=100?sq.map(e=>({p:e.p,u:e.u.filter(Boolean)})):null):null;
