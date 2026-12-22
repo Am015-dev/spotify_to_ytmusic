@@ -77,8 +77,8 @@
     if (!F.stage) return false;
     var win = G.over === 'win', n = F.stage;
     if (win) { ls.set('ed2-learned', '1'); ls.del(KEY); }
-    var w = H.win('<h3>' + (win ? 'You won your first game' : 'We are stuck') + '</h3><p>' + (win ? 'Four Stars, won like this:' : G.why + ' Nothing is lost: this stage starts again as it was.') + '</p>' + (win ? U.wonList(G) : '') +
-      (win ? '<button class="btn big" data-f="quick">Play a quick game</button>' : '<button class="btn big" data-f="again">Try stage ' + n + ' again</button>') + '<button class="btn big sec" data-f="title">Title screen</button>', 'small end');
+    var w = H.win('<h3>' + (win ? 'You won your first game' : 'We are stuck') + '</h3><p>' + (win ? 'Four Stars, won like this:' : U.whyOver(G) + ' Nothing is lost: this stage starts again as it was.') + '</p>' + (win ? U.wonList(G) : '') +
+      (win ? '<button class="btn big" data-f="quick">Play the full game</button>' : '<button class="btn big" data-f="again">Try stage ' + n + ' again</button>') + '<button class="btn big sec" data-f="title">Title screen</button>', 'small end');
     H.sfx(win ? 'star' : 'low');
     w.addEventListener('click', function (e) {
       var b = e.target.closest('[data-f],.x'); if (!b) return; var f = b.dataset.f || (win ? 'title' : 'again'); H.closeWin();

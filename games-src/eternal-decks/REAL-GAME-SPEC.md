@@ -76,7 +76,7 @@ Hearth family: Mirrorveil [no red, no red/green], Mazehorn [no blue, no blue/yel
 - R38 Brewmother: make any unused Gem without spending cards (not the 1-5-9 recipe). STATED(RB)
 - R39 Mirrorveil: put a Prism card from the discard pile back on the River Bonus pile. STATED(RB)
 - R40 Mazehorn: swap it with any card on the Field, also in a closed row, but never the Hearth bonus card; it counts as a Prism there and the swapped card goes to your hand. In the hand it is a power card, so the no-Prism curse does not stop the swap. STATED(RB, PUB); the new place is not checked against the row rule. DESIGNED
-- R41 Deepcoil: take up to two cards from the River into your hand. STATED(RB)
+- R41 Deepcoil: take any one or two cards from the River into your hand (22 Dec: was only the last two, our own limit). STATED(RB)
 
 ## Stars (Stage A: gain 4 of 6)
 - R42 A Gem given to the 1st, 2nd or 3rd woken Eternal: Star. STATED(RB)

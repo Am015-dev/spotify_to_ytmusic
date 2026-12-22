@@ -46,11 +46,11 @@ function aiMove(G, level, rnd) {
   if (level === 'easy') { // noisy, shortsighted, sometimes grabs the first thing
     cands.forEach(function (c) { c.v += (rnd() - .5) * 14; }); if (rnd() < .15) { var b = cands.find(function (c) { return c.m.t === 'buy'; }); if (b) return b.m; }
   } else if (level === 'normal') { cands.forEach(function (c) { c.v += (rnd() - .5) * 3.2; }); }
-  if (level === 'hard') { // two-ply: subtract the best reply of the opponent when it is their move next
+  if (level === 'hard' || level === 'normal') { // two-ply: subtract the best reply of the opponent when it is their move next (normal: same look ahead, with noise; without it, following the hint won 66%)
     cands.forEach(function (c) {
       if (c.C.over || c.C.pend) return; var o = swWho(c.C), best = 0; if (o === s) { return; }
       swMoves(c.C).forEach(function (m2) { var e2 = aiEvalMove(c.C, m2, o); if (e2 && e2.v > best) best = e2.v; });
-      c.v -= best * .55;
+      c.v -= best * (level === 'normal' ? .3 : .55);
     });
   }
   cands.sort(function (a, b) { return b.v - a.v; });

@@ -52,3 +52,10 @@ Gloamwar copies the rules and component structure of the top-ranked two-player e
 - An attacking army attacks with all its units of nations at war (no rearguard split at the moment of attack); march part of the army away first to keep a garrison. A winner advances with the whole army.
 - Event decks never reshuffle (as in the original); played cards are discarded face up.
 - Online and hot-seat play are not built; you play either side against the computer.
+
+## Balance of the full war (22 Dec 2026, tools/war-sim.js, computer against computer, no turn limit, 638 games)
+- Empire wins, Normal against Normal: relic plan 53 of 100 (89 games), war plan 51 (88), mixed plan 49 (88). The three plans lie within 4 points of each other.
+- Always taking the game's own hint: 59 of 100 (mixed plan without noise, 71 games). Target: under 60. A player who also looks ahead (Hard) wins 66 (159 games).
+- Length: relic plan 8 rounds (6 to 11), war plan 15 (6 to 25), mixed 12 (7 to 18). Every game ended by a published victory condition.
+- Nothing was tuned: no rule and no computer player changed. Not measured for the full war: random play.
+- Run it again: `node tools/war-sim.js --war long --n 200 --from 101 --secs 90 --procs 4 [--d expert]`.
