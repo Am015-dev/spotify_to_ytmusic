@@ -46,6 +46,7 @@ var CHARS = {
   marshal: { n: 'The Wraith-Marshal', short: 'Marshal', lv: 99, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'wraith', out: 'Flies like a Lamp Wraith and counts as one. When he comes, all Empire nations wake. A battle card you play in the first round of his battle draws a card from the same deck. One more action die.', die: 'G' },
   voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3. Once a turn a Levy die may be used as a March die. One more action die.', die: 'G' } };
 var COMPANIONS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'pell', 'hobb'];
+var HEROES = COMPANIONS.concat(['queen', 'kindled']);   // everybody of the Empire who may stand on the map; boxes add theirs (boxes.js)
 var MINIONS = ['vael', 'marshal', 'voice'];
 // watch tiles. v: number | 'eye' | 'die'; r: reveals; stop: blocks a step on the Furnace Road. Standard split as in the original (REAL-GAME-DIFF.md):
 // Watch+reveal x4, 3 x3, 2 x2, 2+reveal, 1 x2, 1+reveal x2, 0+reveal x2

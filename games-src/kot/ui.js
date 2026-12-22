@@ -85,7 +85,7 @@ const copyNote=c=>'copies '+CN(c.id)+(base(c.id)==='smoke'?`, ${c.n} puffs left`
 /* the pieces of the later boxes that lie in front of a monster */
 function boxInfo(q,me,info){const t=q.tok||{};
   info(t.mad,`Madness tokens: ${t.mad}`,'For each, one die is thrown and set aside at the start of your roll. A heart die outside the city can remove one.');
-  if(exOn('mask'))info(1,`Masks: ${q.mk||0}`,`${q.mk>1?`${q.mk-1} more than the one it wears: worth ${maskStars(q)} of its stars.`:'Every mask beyond the one it wears is worth 2 stars.'}${q===me||!me?' '+chText(q):''}`);
+  if(exOn('mask'))info(1,`Masks: ${q.mk||0}`,`${q.mk>1?`${q.mk-1} more than the one it wears: worth ${maskStars(q)} of its stars.`:'Every mask beyond the one it wears is worth 2 stars.'}${(q===me||!me)&&CHAL[q.ch]?' '+chText(q):''}`);
   if(q.form)info(1,q.form==='a'?'Form: on all fours':'Form: upright',q.form==='a'?'Once a turn it may reroll one die more. It cannot buy cards.':'It buys cards as usual. Before buying it may pay 1 energy to drop to all fours.');
   if(t.toy)info(1,`Kept for later: ${CN(t.toy)}`,`${CARDS[base(t.toy)].x} It costs ${costOf(q,t.toy)} energy, and only this monster can buy it.`);
   if(G.beau&&G.beau.h===q.i)info(1,'The Darling',G.beau.o===q.i?'1 extra die. A monster that wounds you takes it.':`It belongs to ${mname(P(G.beau.o))}. Whoever wounds you takes it.`);
@@ -241,14 +241,9 @@ GX.drawer('dr-market','Power cards for sale',document.getElementById('marketwrap
 GX.drawer('dr-mine','Your cards',document.getElementById('minewrap'));
 GX.drawer('dr-mons','Monsters',document.getElementById('monswrap'));
 GX.drawer('dr-log','What happened',document.getElementById('logwrap'));
-GX.drawer('dr-rules','How to play',document.getElementById('ruleswrap'),true);
 GX.drawer('dr-menu','Menu',document.getElementById('menuwrap'));
 GX.drawer('dr-settings','Settings',document.getElementById('settings'));
-// reading the rules pauses the computer, as the old rules dialog did
-GX.onShow=id=>{const was=UI.rules;UI.rules=id==='dr-rules';
-  if(id==='dr-rules')document.getElementById('rulesbody').innerHTML=rulesHTML();else if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu();
-  if(was&&!UI.rules&&typeof schedule==='function')schedule()};
-GX.onClose=id=>{if(id==='dr-rules'){UI.rules=false;if(typeof schedule==='function')schedule()}};
+GX.onShow=id=>{if(id==='dr-log')document.getElementById('log').innerHTML=logHTML();else if(id==='dr-settings')renderSettings();else if(id==='dr-menu')resetMenu()};
 // ---- 3D start-up that can never block the menu (iPhone: a slow or failing GPU must not stop the game) ----
 // The menu is drawn first; 3D starts after the first paint (or at once when a game starts). If it throws, is missing or the
 // GPU is lost later, the game drops to the flat 2D board and goes on.

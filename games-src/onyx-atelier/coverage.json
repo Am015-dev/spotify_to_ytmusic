@@ -27,9 +27,9 @@
      "what": "Cost, bonus, points, crowns and power of each single jewel",
      "published": 67,
      "ours": 67,
-     "state": "part",
+     "state": "in",
      "source": "LIST",
-     "note": "second public list of all 67 cards compared once by script on 22 Dec: no difference in level, bonus, cost, points, crowns or power; rules-test.js checks only the totals, not card by card"
+     "note": "test: rules-test.js 'every single jewel matches the public list' (test/jewels-list.txt, 67 cards one by one)"
     },
     {
      "what": "Level 1 jewels (Rings)",
@@ -202,10 +202,10 @@
     {
      "what": "Players",
      "published": 2,
-     "ours": 1,
-     "state": "part",
+     "ours": 2,
+     "state": "in",
      "source": "BOOK",
-     "note": "one person against the computer only; no two people on one device"
+     "note": "1 person against the computer, or 2 people on one device (title: 2 people); test: test/table-ui.js two"
     },
     {
      "what": "Patron: 3 points, no power",
@@ -267,10 +267,9 @@
     },
     {
      "rule": "Set-up: first player at random",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js newGame picks at random; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'the first player is picked at random'",
+     "source": "BOOK"
     },
     {
      "rule": "Set-up: the second player takes 1 Favour",
@@ -292,10 +291,9 @@
     },
     {
      "rule": "Tokens a player holds are visible to the rival",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "shown in the rival strip (ui.js); no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'the rival's tokens are on show'",
+     "source": "BOOK"
     },
     {
      "rule": "Refill: not with an empty bag",
@@ -306,7 +304,7 @@
     {
      "rule": "Refill: bag mixed, empty spaces filled along the spiral until the bag is empty, rival takes a Favour",
      "state": "in",
-     "test": "rules-test.js: 'refill: bag onto board, rival gains a Favour'",
+     "test": "rules-test.js: 'refill: bag onto board, rival gains a Favour', 'refill: the bag is mixed first, so the same bag never comes back in a known order'",
      "source": "BOOK"
     },
     {
@@ -371,10 +369,9 @@
     },
     {
      "rule": "Kept jewels are secret from the rival; the owner may look at any time",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js shows only the number for the rival and a blind draw as hidden; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'kept jewels are secret: only their number is shown'",
+     "source": "BOOK"
     },
     {
      "rule": "Keeping is the only way to get gold",
@@ -384,10 +381,9 @@
     },
     {
      "rule": "Kept jewels have no effect until bought and no penalty at the end",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js counts only bought cards; no test"
+     "state": "in",
+     "test": "rules-test.js: 'a kept jewel has no effect until it is bought'",
+     "source": "BOOK"
     },
     {
      "rule": "Taken or bought pyramid card is replaced from its deck",
@@ -403,10 +399,9 @@
     },
     {
      "rule": "Buy from the pyramid or your kept jewels",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js validMoves; buying a kept jewel has no test of its own"
+     "state": "in",
+     "test": "rules-test.js: 'buy a jewel you kept'",
+     "source": "BOOK"
     },
     {
      "rule": "Gold stands for any gem or pearl (also when you hold the gem)",
@@ -428,10 +423,9 @@
     },
     {
      "rule": "A cost cannot go below 0: no tokens gained",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js price() clamps at 0; no test"
+     "state": "in",
+     "test": "rules-test.js: 'more bonuses than the cost: the rest is lost, no tokens gained'",
+     "source": "BOOK"
     },
     {
      "rule": "There are no pearl bonuses",
@@ -441,10 +435,9 @@
     },
     {
      "rule": "Bought cards are sorted by colour with points, crowns and bonus visible",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "ui.js player columns; no test"
+     "state": "in",
+     "test": "test/table-ui.js facts: 'bought jewels lie under their colour with points and bonus'",
+     "source": "BOOK"
     },
     {
      "rule": "A card power is resolved at once when bought",
@@ -472,10 +465,9 @@
     },
     {
      "rule": "Power: take 1 board token of the card colour",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test of the token being taken"
+     "state": "in",
+     "test": "rules-test.js: 'Polish: the token moves from the board to the hand'",
+     "source": "BOOK"
     },
     {
      "rule": "That power does nothing when no such token is on the board",
@@ -485,10 +477,9 @@
     },
     {
      "rule": "Power: take a Favour (from the rival if none are left)",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test through a bought card"
+     "state": "in",
+     "test": "rules-test.js: 'power Favour: from the rival when none are left'",
+     "source": "BOOK"
     },
     {
      "rule": "Power: take 1 gem or pearl from the rival, never gold",
@@ -498,10 +489,9 @@
     },
     {
      "rule": "That power does nothing when the rival has no gem or pearl",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test"
+     "state": "in",
+     "test": "rules-test.js: 'Pinch: nothing when the rival holds only gold'",
+     "source": "BOOK"
     },
     {
      "rule": "3rd crown: take one patron and resolve it",
@@ -517,17 +507,15 @@
     },
     {
      "rule": "A patron power is resolved at once",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js royal then resolve; no test of a patron power firing"
+     "state": "in",
+     "test": "rules-test.js: 'patron Encore works at once', 'patron Favour works at once', 'patron Pinch works at once'",
+     "source": "BOOK"
     },
     {
      "rule": "Taking a patron is not an action",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "engine.js resolve; no test"
+     "state": "in",
+     "test": "rules-test.js: 'the 3rd crown brings a patron on top of the action: buying was the action'",
+     "source": "BOOK"
     },
     {
      "rule": "End of turn: down to 10 tokens (gems, pearls, gold), extras into the bag",
@@ -583,10 +571,10 @@
     {
      "what": "Alternate picture versions of the 4 patron cards (same points and powers)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "LIST",
-     "note": "art only; shop listings; publisher page names no promo"
+     "note": "our own second picture of each patron: Settings > Patron pictures; art only"
     }
    ],
    "rules": [
@@ -594,8 +582,8 @@
      "rule": "Patron points and powers",
      "change": "unchanged",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch' (same data, other picture)",
      "source": "LIST",
      "note": "pictures only, nothing to code"
     }
@@ -610,183 +598,194 @@
     {
      "what": "Glass tokens (new purple token kind)",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'"
     },
     {
      "what": "Workshop cards (new card deck)",
      "published": 17,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 17,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js '4 glass, 17 workshop cards, 8 patrons'"
     },
     {
      "what": "Workshop: each glass takes 2 off one fixed colour, up to 2 glass (one card per colour)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost each: 1 glass + 2 of that same colour (LIST)"
+     "note": "cost each: 1 glass + 2 of that same colour (LIST); test: test/glass-rules.js 'dye: each glass takes 2 of its colour off, up to 2 glass'; cost from one public list only"
     },
     {
      "what": "Workshop: up to 2 glass, each takes 1 off any colour",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 blue + 1 black (LIST)"
+     "note": "cost: 1 glass + 1 blue + 1 black (LIST); test: test/glass-rules.js 'mixed dye: 1 off any colour for each glass, same or different'; cost from one public list only"
     },
     {
      "what": "Workshop: 2 glass take 3 off one single colour",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 pearl (LIST)"
+     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'deep dye: 2 glass take 3 off one colour'; cost from one public list only"
     },
     {
      "what": "Workshop: 1 glass takes 1 off the pearl cost",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 pearl (LIST)"
+     "note": "cost: 1 glass + 1 pearl (LIST); test: test/glass-rules.js 'milk glass: 1 glass takes 1 pearl off'; cost from one public list only"
     },
     {
      "what": "Workshop: a Favour takes 2 tokens instead of 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 green + 1 blue (LIST)"
+     "note": "cost: 2 glass + 1 green + 1 blue (LIST); test: test/glass-rules.js 'double seal: the first Favour takes a second token, never gold'; cost from one public list only"
     },
     {
      "what": "Workshop: glass + Favour at end of turn gives another turn",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 black + 1 red (LIST)"
+     "note": "cost: 2 glass + 1 black + 1 red (LIST); test: test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn'; cost from one public list only"
     },
     {
      "what": "Workshop: glass + Favour at end of turn takes a token from the rival",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 pearl (LIST)"
+     "note": "cost: 2 glass + 1 pearl (LIST); test: test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival'; cost from one public list only"
     },
     {
      "what": "Workshop: glass at end of turn buys a patron",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 3 glass + 1 gold (LIST)"
+     "note": "cost: 3 glass + 1 gold (LIST); test: test/glass-rules.js 'court mirror: 1 glass for a patron, his place is refilled'; cost from one public list only"
     },
     {
      "what": "Workshop: your glass does not count for the token limit",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 white + 1 pearl (LIST)"
+     "note": "cost: 2 glass + 1 white + 1 pearl (LIST); test: test/glass-rules.js 'straw crate: my glass does not count for the limit'; cost from one public list only"
     },
     {
      "what": "Workshop: 2 crowns when taken",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass + 1 gold (LIST)"
+     "note": "cost: 2 glass + 1 gold (LIST); test: test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow'; cost from one public list only"
     },
     {
      "what": "Workshop: hold 5 kept jewels and keep 2 at once",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 green + 1 pearl (LIST)"
+     "note": "cost: 1 glass + 1 green + 1 pearl (LIST); test: test/glass-rules.js 'show case: one gold keeps up to 2, from any rank or deck'; cost from one public list only"
     },
     {
      "what": "Workshop: the \"take a token\" jewel power gives 2 of that colour or any 1 token",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 1 glass + 1 red + 1 white (LIST)"
+     "note": "cost: 1 glass + 1 red + 1 white (LIST); test: test/glass-rules.js 'big lens: any 1 token but gold'; cost from one public list only"
     },
     {
      "what": "Workshop: 2 glass, look at 3 cards of a deck and keep 1",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK",
-     "note": "cost: 2 glass (LIST)"
+     "note": "cost: 2 glass (LIST); test: test/glass-rules.js 'spyglass: the top 3 of one deck'; cost from one public list only"
     },
     {
      "what": "New patron cards",
      "published": 8,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 8,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'points and power of the 8 patrons'"
     },
     {
      "what": "Patron: 2 points, keep a jewel without gold",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Collector: keep from any deck or rank'"
     },
     {
      "what": "Patron: 1 point, win at 9 points in one colour",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Painter: his owner wins with 9 points in one colour'"
     },
     {
      "what": "Patron: 1 point, win at 9 crowns",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Regent: his owner wins with 9 crowns'"
     },
     {
      "what": "Patron: 1 point, a free workshop card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Glazier: a free workshop card'"
     },
     {
      "what": "Patron: 1 point, up to 4 tokens of one kind",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Merchant: up to 4 of one kind'"
     },
     {
      "what": "Patron: 1 point, 2 random tokens from the bag",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Conjurer: up to 2 random tokens'"
     },
     {
      "what": "Patron: 1 point, take a gold",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'Miser: 1 gold from the board'"
     },
     {
      "what": "Patron: 0 points, any 3 tokens except gold",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "note": "test: test/glass-rules.js 'any 3 tokens, anywhere'"
     }
    ],
    "rules": [
@@ -794,264 +793,264 @@
      "rule": "Set-up step 2: jewel cards revealed",
      "change": "also shuffle the 17 workshop cards into a deck above the others and reveal 3 in a row",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'set-up: 3 workshop cards face up, 14 in the deck'",
      "source": "BOOK"
     },
     {
      "rule": "Set-up step 3: 25 tokens all on the board",
      "change": "29 tokens (with 4 glass) in the bag; fill the 25 spaces along the spiral; 4 random tokens stay in the bag",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'set-up: 25 spaces filled, 4 random tokens stay in the bag'",
      "source": "BOOK"
     },
     {
      "rule": "Set-up step 5: 4 patrons on show",
      "change": "shuffle all 12, show 4, the other 8 form a patron deck",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'set-up: 4 of 12 patrons on show, 8 in the deck'",
      "source": "BOOK"
     },
     {
      "rule": "Favour takes 1 gem or pearl",
      "change": "may also take 1 glass",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'a Favour may take a glass'",
      "source": "BOOK"
     },
     {
      "rule": "Take up to 3 gems or pearls in a line",
      "change": "glass counts as a gem or pearl in the line",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'glass counts as a gem in a line'",
      "source": "BOOK"
     },
     {
      "rule": "3 of one colour gives the rival a Favour",
      "change": "3 glass tokens taken together also give the rival a Favour",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js '3 glass in one take: the rival gains a Favour'",
      "source": "BOOK"
     },
     {
      "rule": "Keep a jewel",
      "change": "workshop cards are not jewels and can never be kept",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'a workshop card can never be kept'",
      "source": "BOOK"
     },
     {
      "rule": "Three mandatory actions",
      "change": "a fourth: buy 1 of the 3 face-up workshop cards; pay its cost (always at least 1 glass), tokens to the bag, refill from the workshop deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'fourth action: buy a workshop card'",
      "source": "BOOK"
     },
     {
      "rule": "Gold stands for a gem or pearl",
      "change": "gold also stands for glass",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'gold stands for glass'",
      "source": "BOOK"
     },
     {
      "rule": "Rival power takes a gem or pearl",
      "change": "may take a glass instead",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Pinch may take a glass'",
      "source": "BOOK"
     },
     {
      "rule": "10-token limit",
      "change": "glass counts, unless a workshop card says otherwise",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'glass counts for the 10 tokens'",
      "source": "BOOK"
     },
     {
      "rule": "No card can be used again after buying",
      "change": "each workshop card ability once per turn; several different cards in one turn are allowed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'each card works once a turn'",
      "source": "BOOK"
     },
     {
      "rule": "Price of a jewel or workshop card",
      "change": "while buying, spend glass through your workshop cards for the discounts (1 glass = 2 off one fixed colour, up to 2 glass; 1 off any colour per glass, up to 2; 2 glass = 3 off one colour; 1 glass = 1 pearl off)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'several discount cards in one purchase'",
      "source": "BOOK"
     },
     {
      "rule": "A Favour takes 1 token",
      "change": "with that workshop card the first Favour of the turn takes 2 tokens; later ones 1",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'double seal: the first Favour takes a second token, never gold'",
      "source": "BOOK"
     },
     {
      "rule": "End of turn: token limit, then win check",
      "change": "end-of-turn workshop abilities come first, then the limit, then the win check",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'workshop first, then the limit'",
      "source": "BOOK"
     },
     {
      "rule": "Another turn only from a jewel or patron",
      "change": "at end of turn: 1 glass + return 1 Favour = another turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'night lamp: 1 glass and 1 Favour for another turn'",
      "source": "BOOK"
     },
     {
      "rule": "Token from the rival only from a power",
      "change": "at end of turn: 1 glass + return 1 Favour = take 1 gem, pearl or glass from the rival",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'glass hook: a gem, pearl or glass from the rival'",
      "source": "BOOK"
     },
     {
      "rule": "Patrons only at 3 and 6 crowns",
      "change": "at end of turn pay 1 glass + 1 per patron you own, take a face-up patron and refill its place from the deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'one glass more for each patron I have'",
      "source": "BOOK"
     },
     {
      "rule": "Patrons taken by crowns are not replaced",
      "change": "stays so; only patrons bought through the workshop card are replaced",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'a patron won with crowns is not replaced'",
      "source": "BOOK"
     },
     {
      "rule": "Token limit counts everything",
      "change": "owner of the card ignores their own glass",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'straw crate: my glass does not count for the limit'",
      "source": "BOOK"
     },
     {
      "rule": "Crowns come only from jewels",
      "change": "one workshop card gives 2 crowns at once; can trigger a patron or a win",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'glass crown: 2 crowns at once, a patron can follow'",
      "source": "BOOK"
     },
     {
      "rule": "At most 3 kept jewels; keep 1 per action",
      "change": "owner: up to 5 kept; the keep action may take 2 (1 gold), each from any level or deck",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js '5 is the most'",
      "source": "BOOK"
     },
     {
      "rule": "Keep only as an action and with gold",
      "change": "at end of turn 2 glass: look at the top 3 of one deck, keep 1, other 2 to the bottom in any order; no gold taken; works with no gold on the board; not when already at the limit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'keep 1 without gold, the other two under the deck'",
      "source": "BOOK"
     },
     {
      "rule": "\"Take a token\" power: 1 token of the card colour",
      "change": "owner takes 2 of that colour, or any 1 gem, pearl or glass",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'or 2 of the jewel colour'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: keep a card",
      "change": "keep a card from any deck or level with no gold needed or taken; skip if at the limit",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'no gold needed or taken'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: gold",
      "change": "take 1 gold from the board if any; keep no card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Miser: 1 gold from the board'",
      "source": "BOOK"
     },
     {
      "rule": "Win: 10 points in one colour",
      "change": "owner of that patron wins at 9",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Painter: his owner wins with 9 points in one colour'",
      "source": "BOOK"
     },
     {
      "rule": "Win: 10 crowns",
      "change": "owner of that patron wins at 9",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Regent: his owner wins with 9 crowns'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: workshop card",
      "change": "take 1 face-up workshop card free (refill), or the top card of the deck free",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'from the row, the place is refilled'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: 4 alike",
      "change": "up to 4 board tokens all of one colour, or all glass, or all pearls; never gold",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Merchant: up to 4 of one kind'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: bag",
      "change": "take up to 2 random tokens from the bag, gold included",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'Conjurer: up to 2 random tokens'",
      "source": "BOOK"
     },
     {
      "rule": "New patron: any 3",
      "change": "take up to 3 board tokens of your choice except gold",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'any 3 tokens, anywhere'",
      "source": "BOOK"
     },
     {
      "rule": "Game end",
      "change": "unchanged apart from the two patron win numbers",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "test/glass-rules.js 'nobody else does'",
      "source": "BOOK"
     },
     {
@@ -1059,27 +1058,45 @@
      "change": "not stated",
      "kind": "adds",
      "state": "not public",
-     "test": "",
+     "test": "test/glass-rules.js 'empty workshop deck: the place stays empty (our choice)'",
      "source": "BOOK",
-     "note": "book of this box and publisher page searched: no rule"
+     "note": "book of this box and publisher page searched: no rule; a second public summary and one other fan implementation: no rule either. Our choice: the place stays empty"
     },
     {
      "rule": "A workshop card bought this turn: usable at the end of the same turn?",
      "change": "not stated",
      "kind": "adds",
      "state": "not public",
-     "test": "",
+     "test": "test/glass-rules.js 'a card bought this turn works at the end of it (our choice)'",
      "source": "BOOK",
-     "note": "book searched: not stated"
+     "note": "book searched: not stated; a second public summary and one other fan implementation: no rule either. Our choice: yes, it is yours"
     },
     {
      "rule": "Combination with the alternate patron art",
      "change": "no rule change",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "rules-test.js '4 patrons: 3 pts; 2 pts + encore / favour / pinch'",
      "source": "LIST",
      "note": "art only, no rule; our patrons have their own art"
+    },
+    {
+     "rule": "Bonuses of bought jewels lower the cost of a jewel",
+     "change": "they lower a workshop card too (\"bought like a jewel\")",
+     "kind": "adds",
+     "state": "in",
+     "test": "test/glass-rules.js 'the bonus of my jewels lowers a workshop card too'",
+     "source": "FORUM",
+     "note": "two reviews say bought like jewels; another fan implementation reads it the same way"
+    },
+    {
+     "rule": "Gold stands for glass in a cost",
+     "change": "also for the glass an ability asks for",
+     "kind": "adds",
+     "state": "in",
+     "test": "test/glass-rules.js 'gold may pay the glass of a discount'",
+     "source": "FORUM",
+     "note": "public summary: gold can stand in for glass; another fan implementation reads it the same way"
     }
    ]
   }

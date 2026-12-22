@@ -53,7 +53,7 @@ function tileHTML(x,si,k,mine,g,who){const known=x.v!=null;const col=known?(x.c=
 function sideHTML(st){if(!st.side||!st.side.length)return '';return `<span class="side">${st.side.map(t=>`<i class="coin c-${t.mean==='red'?'r':t.t==='y'||t.v==='Y'?'y':'b'}${t.mean==='none'?' no':''}"${t.mean==='red'?` title="Red ${t.v}.5 is on this stand"`:''}>${t.v==='Y'?'Y':esc(t.v)}</i>`).join('')}</span>`}
 // review R1 (row 4): every stand is its own framed rack; a seat with two stands labels them "Stand 1" / "Stand 2"; a stand that wraps onto
 // more rows shows a return arrow from the end of row 1 to the start of row 2, so it reads as ONE stand, low to high like a line of text
-function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
+function standHTML(V,st,mine,g,lab,who){return `<div class="stand${mine?' mine':''}${lab?' two':''}" data-st="${st.i}">${lab?`<span class="stl">${lab}</span>`:''}${xHeart(V,st)}${st.slots.map((x,k)=>tileHTML(x,st.i,k,mine,g,who)).join('')}${sideHTML(st)}<i class="rtn" aria-hidden="true"></i></div>`}
 function standsHTML(V,sts,mine,g,who){return sts.map((st,j)=>standHTML(V,st,mine,g,sts.length>1?'Stand '+(j+1):'',who)).join('')}
 function plateHTML(V,q,mine,g){const cur=!G.over&&curSeat()===q.i;const ox=V.ms.oxygen?`<u class="ox">O₂${q.ox}</u>`:'';const con=q.con&&!V.ms.mole?`<u class="cn${q.conDown?' dn':''}">${esc(q.con)}</u>`:'';
   const gl=g.plates.has(q.i);const star=q.i===G.captain?'<span class="star" title="Foreman">★</span>':'';
@@ -93,13 +93,13 @@ function gearHTML(V){let h='';
   if(ms.oxygen)h+=`<div class="jc ox" data-gx="missiond" role="button" tabindex="0" aria-label="Oxygen">${ico('bubble')}<b>${ms.oxygen.res}</b></div>`;
   if(ms.bunker)h+=`<div class="jc bk" data-gx="missiond" role="button" tabindex="0" aria-label="Bunker floor">${ico('map')}<b>${(ms.bunker.f||0)+1}</b></div>`;
   const M=V.markers||{};if(!V.validOff&&((M.red||[]).length||(M.yel||[]).length))h+=`<div class="jc mk" data-gx="missiond" role="button" tabindex="0" aria-label="Where the red and yellow wires hide">${(M.red||[]).length?'<b class="mkl">Red</b>':''}${(M.red||[]).map(s=>`<i class="mkr r">${esc(s)}</i>`).join('')}${(M.yel||[]).length?'<b class="mkl">Yellow</b>':''}${(M.yel||[]).map(s=>`<i class="mkr y">${esc(s)}</i>`).join('')}</div>`;
-  return h}
+  return h+xSheet(V)}
 // ---------- the tray: answers that are not wires ----------
 function shortOpt(l){let s=String(l||'');s=s.replace(/^Take /,'').replace(/ - .*$/,'').replace(/\s*\(.*\)\s*$/,'');const w=s.split(/\s+/);return w.length>6?w.slice(0,6).join(' ')+'…':s}
 function chipLabelOpt(o,q){const d=o.d||{};let m=/hold no (\w+)/.exec(o.l||'');if(m)return 'No '+m[1];m=/^Give token (\w+) to (.+)$/.exec(o.l||'');if(m)return m[1]+' to '+m[2];m=/^(?:Token|Take|Lay a token for|Place)\s+(\w+)$/.exec(o.l||'');if(m)return m[1];if(q.kind==='draftCon'&&d.c&&CONSTRAINTS[d.c])return d.c+' '+CONSTRAINTS[d.c].n;return shortOpt(nice(o.l,UI.V))}
 function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||passTo()>=0)return items;const sel=UI.sel;const L=V.legal;
   const grp=(moves,off)=>{const gs={};for(const m of moves){const k=moveKey(m);(gs[k]=gs[k]||[]).push(m)}return Object.keys(gs).map(k=>({k,ms:gs[k],off}))};
-  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate')return items;
+  if(V.q&&V.q.who===me&&V.q.opts){const q=V.q;if(q.kind==='designate'||X_ONSHEET[q.kind])return items;
     q.opts.forEach((o,i)=>{const d=o.d||{};if(d.u!=null||(d.st!=null&&d.k!=null))return;items.push({t:'q',i,label:chipLabelOpt(o,q)})});return items}
   if(sel&&sel.mode==='choose'){const step=nextStep(sel);const rem=selRemaining(sel);const m0=sel.opts[0];
     if(step&&step.key&&!(step.key==='who'||step.key==='to'||step.key==='next')){const vals=[...new Set(rem.map(m=>JSON.stringify(m[step.key])))].map(x=>JSON.parse(x));vals.forEach(v=>items.push({t:'param',key:step.key,v,label:paramLabel(step.key,v,m0,V)}))}
@@ -110,7 +110,7 @@ function trayItems(V){const items=[];const me=V.seat;if(me<0||G.over||UI.brief||
   if(sel&&sel.mode==='flipown'){items.push({t:'cancel',label:'✕',mine:1});return items}
   if(L&&decider()===me){
     for(const m of L.special)items.push({t:'multi',kind:m.kind,n:m.tg.length,label:multiName(m.kind)});
-    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
+    for(const g of grp(L.other.filter(m=>m.a!=='reveal'&&m.a!=='eq'&&m.a!=='cup'&&!(noGear()&&m.a==='item')),false))items.push({t:'grp',k:g.k,label:keyName(g.ms[0])});
     const T=L.tools;const toolOn=t=>sel&&sel.tool===t;
     for(const t of ['dd','pt3','eq3','eq5'])if(T[t])items.push({t:'tool',tool:t,on:toolOn(t),label:toolName(t),mine:1});
     for(const t of ['pt10','eq10'])if(T[t])items.push({t:'two',tool:t,on:sel&&sel.two===t,label:toolName(t),mine:1});
@@ -271,7 +271,7 @@ function renderOverlays(V){const ov=document.getElementById('over'),cv=document.
   else{ov.hidden=true;ov._s=''}}
 function paintHTML(h){return h}
 // pacing: a coach tip for the first jobs, and a clean-job goal (few misses) that gives every job a second thing to aim for
-const JOBTIP={67:'A red coin 2 is red 2.5: it sits between the 2s and the 3s of that stand.',2:'Yellows match only yellow. Guess a yellow only if you hold one.',
+const JOBTIP={71:'You may only point at the stand with the heart.',68:'The fuse must not go back past its start: burn a step first.',69:'Look which rows your numbers would open next.',70:'Link pairs that you and the crew hold or have shown.',67:'A red coin 2 is red 2.5: it sits between the 2s and the 3s of that stand.',2:'Yellows match only yellow. Guess a yellow only if you hold one.',
   3:'One red is in play. Point only where a token or count is sure.',4:'Big job: cut sure pairs and solos first, guess last.'};
 function cleanCap(n){return n<=1?0:n<=4?1:2}
 // the loss line names who did it: a crewmate's red is theirs, never the player's

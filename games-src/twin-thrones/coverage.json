@@ -656,219 +656,250 @@
     {
      "what": "Upper board with 6 god places, two prices each",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B4 B6"
     },
     {
      "what": "God cards in 5 families of 3",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 15,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B1"
     },
     {
      "what": "Open Door card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B4 B9"
     },
     {
      "what": "Great shrine cards (purple)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B2 B27"
     },
     {
      "what": "Wonder cards (Refuge, Playhouse)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B30 B31"
     },
     {
      "what": "Family marks (2 per family)",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B1"
     },
     {
      "what": "Gift tokens worth 2, 3 and 4 coins off",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js B4 B7"
     },
     {
      "what": "Copy mark",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B13"
     },
     {
      "what": "Barrier pawn",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B24"
     },
     {
      "what": "Progress tokens (Inner Rite, Siege Craft, Shortcut Craft)",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B32 B33 B34"
     },
     {
      "what": "Score pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "Rule book",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "Help card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "God learning: the Archivist: on reveal, 2 unused progress tokens are put on it; on activation take one, the other returns to the box",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B10 B11"
     },
     {
      "what": "God learning: the Star Lady: gives the law symbol",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B12"
     },
     {
      "what": "God learning: the Copyist: put the copy mark on a rival green card; counts as that symbol for you",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B13"
     },
     {
      "what": "God trade: the Hoard Keeper: 7 bank coins on the card, safe from loss, spendable; each left is 1 point",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B14"
     },
     {
      "what": "God trade: the Taker: take a rival brown or grey card into your city",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B15"
     },
     {
      "what": "God trade: the Gold Giver: 12 coins",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B16"
     },
     {
      "what": "God civic: the Fair One: 9 points",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B16"
     },
     {
      "what": "God civic: the Finder: look through the discard pile, build one card free",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B17"
     },
     {
      "what": "God civic: the Sweeper: discard any card of the structure, face up or down, with the tokens on it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B18"
     },
     {
      "what": "God works: the Unmaker: discard the card under any built wonder (yours or rival); effects already received stay; the wonder can be built again",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B19"
     },
     {
      "what": "God works: the Mender: build one of your wonders free using a card from the discard pile",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B20"
     },
     {
      "what": "God works: the Claimant: take a rival unbuilt wonder",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B21"
     },
     {
      "what": "God war: the Spear: 2 shields",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B23"
     },
     {
      "what": "God war: the Sentinel: place the barrier pawn on any space; the conflict pawn stops on entering it, then the barrier is gone",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B24"
     },
     {
      "what": "God war: the Sapper: discard one loot token unused, then apply and discard another (either side)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js B25"
     },
     {
      "what": "Great shrine costs (5 cards)",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 5,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "boxes-test.js B29"
     },
     {
      "what": "Card backs: 5 god families",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 5,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "Great shrine back (same style as guild back)",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "PHOTO"
+     "ours": 1,
+     "state": "in",
+     "source": "PHOTO",
+     "test": "table-test.js"
     }
    ],
    "rules": [
@@ -876,192 +907,192 @@
      "rule": "Set-up",
      "change": "Upper board placed; 5 family decks shuffled; open door, gift tokens, copy mark, barrier set aside",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B4 B6",
      "source": "BOOK"
     },
     {
      "rule": "Age I structure",
      "change": "5 of 10 family marks, random, on 5 face-down places (2 in row 2: 1st and 3rd; 3 in row 4: 1st, 3rd, 5th), then shown; other 5 boxed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B1",
      "source": "PHOTO"
     },
     {
      "rule": "Turning a face-down card",
      "change": "If it holds a mark or gift, you take the token first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B3",
      "source": "BOOK"
     },
     {
      "rule": "Taking a family mark",
      "change": "Draw 2 gods of that family, place one face down on any empty god place, put the other back on top of its deck",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B3",
      "source": "BOOK"
     },
     {
      "rule": "Age II set-up",
      "change": "Open door goes face up on the empty place; all gods are shown; 3 gift tokens on row 2 of the structure (1st, 3rd, 5th) then shown",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B1",
      "source": "PHOTO"
     },
     {
      "rule": "Three actions on a turn",
      "change": "Fourth from Age II: activate a god; no card is taken from the structure",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B5",
      "source": "BOOK"
     },
     {
      "rule": "God price",
      "change": "Places cost you 3,4,5,6,7,8 from your end; the rival pays the mirror (8..3). Pay in coins and/or gift tokens; gift tokens are used once, no change given",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B6 B7",
      "source": "PHOTO"
     },
     {
      "rule": "Open door price and effect",
      "change": "Twice its place; show the top god of all 5 decks, activate one free, put the others back face down",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B6 B9",
      "source": "BOOK"
     },
     {
      "rule": "Activating with no possible effect",
      "change": "Allowed",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B26",
      "source": "BOOK"
     },
     {
      "rule": "Age III deck: 17 cards + 3 guilds",
      "change": "All guilds boxed; 17 cards + 3 of 5 great shrines, unseen",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B2",
      "source": "BOOK"
     },
     {
      "rule": "Guild coins and points",
      "change": "No guilds; great shrines score 5 / 12 / 21 points for 1 / 2 / 3 built",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B27",
      "source": "BOOK"
     },
     {
      "rule": "Free by link",
      "change": "A family mark you hold builds the great shrine of that family free; the mark is kept",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B28",
      "source": "BOOK"
     },
     {
      "rule": "12 wonders, 10 progress tokens",
      "change": "14 wonders and 13 tokens in the pools",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B2",
      "source": "BOOK"
     },
     {
      "rule": "Refuge wonder",
      "change": "god prices 2 coins lower for you; extra turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B6 B7",
      "source": "LIST"
     },
     {
      "rule": "Playhouse wonder",
      "change": "see all gods of one family deck, activate one free, stack the rest in any order; 2 points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B31",
      "source": "BOOK"
     },
     {
      "rule": "Inner Rite token",
      "change": "2 points per family mark and gift token you still hold",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B32",
      "source": "BOOK"
     },
     {
      "rule": "Siege Craft token",
      "change": "rival loses 1 coin per space you push the pawn forward",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B33",
      "source": "BOOK"
     },
     {
      "rule": "Shortcut Craft token",
      "change": "build any card that shows a link symbol in its cost for 1 coin; does not count as a link (no city-planning coins)",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B34",
      "source": "BOOK"
     },
     {
      "rule": "Only 7 wonders",
      "change": "Still 7 in all, also after a claim or unmaking; a player may own more than 4; the boxed 8th never returns",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B21 B22",
      "source": "BOOK"
     },
     {
      "rule": "Open Door or Playhouse shows the Archivist but it is not chosen",
      "change": "its 2 tokens go back to the box",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B10 B11",
      "source": "BOOK"
     },
     {
      "rule": "Science pairs",
      "change": "Copied and star symbols count like any symbol, also for pairs",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B12 B13",
      "source": "BOOK"
     },
     {
      "rule": "Score",
      "change": "God points added; score pad line",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-sheet-test.js",
      "source": "BOOK"
     },
     {
      "rule": "Loot token effect",
      "change": "Sapper may pick a token on your own side so the rival loses coins",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B25",
      "source": "BOOK"
     },
     {
      "rule": "Barrier",
      "change": "may also be put on your own capital space",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js B24",
      "source": "BOOK"
     }
    ]
@@ -1213,282 +1244,322 @@
     {
      "what": "Assembly board with 6 halls",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C2 C11"
     },
     {
      "what": "Influence pieces, 12 per player",
      "published": 24,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 24,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C1"
     },
     {
      "what": "Speaker cards (2 left, 3 middle, 2 right)",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 7,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C1"
     },
     {
      "what": "Plotter cards",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C1"
     },
     {
      "what": "Wonder cards (Plot House, Council Isle)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C3 C19 C20"
     },
     {
      "what": "Plot cards",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C1"
     },
     {
      "what": "Edict tokens",
      "published": 16,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C2"
     },
     {
      "what": "Progress tokens (Open Purse, Wide Net)",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 2,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C4 C21"
     },
     {
      "what": "Loot tokens with hall actions",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C14"
     },
     {
      "what": "Score pad",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C11 boxes-sheet-test.js"
     },
     {
      "what": "Help card",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "Rule book",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-sheet-test.js"
     },
     {
      "what": "Speaker/plotter card back",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "table-test.js"
     },
     {
      "what": "Plot card back with preparation space",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C9 boxes-sheet-test.js"
     },
     {
      "what": "Plot 1 claim a plan: take a rival unbuilt wonder; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C22"
     },
     {
      "what": "Plot 2 squeeze: take half the rival coins, rounded up; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C22"
     },
     {
      "what": "Plot 3 seize a civic work: rival blue card to the discard; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C22"
     },
     {
      "what": "Plot 4 seize a market: rival yellow card to the discard; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C22"
     },
     {
      "what": "Plot 5 silence: lock away any progress token (board, rival or box) for the game",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C23"
     },
     {
      "what": "Plot 6 sudden rising: 2 shields",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C24"
     },
     {
      "what": "Plot 7 back door: take a building from the far end of the structure and build it free; no speaker or plotter cards",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C24"
     },
     {
      "what": "Plot 8 raid the box: choose from the cards left out so far (3 / 6 / 9 by Age) and build one free",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C24"
     },
     {
      "what": "Plot 9 manoeuvre: place 1 piece, remove 1 rival piece, move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C25"
     },
     {
      "what": "Plot 10 spies: look at all boxed progress tokens, take one",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C25"
     },
     {
      "what": "Plot 11 upheaval: discard 1 free card of the structure, then may do it again; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C25"
     },
     {
      "what": "Plot 12 skim: gain coins equal to your pieces in the halls; rival loses coins equal to theirs",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C25"
     },
     {
      "what": "Plot 13 foreclose: take a rival brown or grey card into your city",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C26"
     },
     {
      "what": "Plot 14 forced swap: take a rival blue or green card, give one of yours of the same colour; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C26"
     },
     {
      "what": "Plot 15 inside hand: move an edict under the edict of another hall; move 1 piece",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C27"
     },
     {
      "what": "Plot 16 wreck: a rival built wonder goes back to the box; its points and production are lost, coins and shields already received stay",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 1,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C26"
     },
     {
      "what": "Edicts: each time anyone builds a blue / green / yellow / red card, holder gets 1/2/3 coins by Age",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 4,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C15"
     },
     {
      "what": "Edicts: one cost symbol ignored for yellow / red / green cards",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 3,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C16"
     },
     {
      "what": "Edict: wonders 1 resource less",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C16"
     },
     {
      "what": "Edict: coins by Age whenever anyone builds a wonder",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C15"
     },
     {
      "what": "Edicts: bought brown / grey goods 1 coin cheaper, never below 1",
      "published": 2,
-     "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "ours": 2,
+     "state": "in",
+     "source": "LIST",
+     "test": "boxes-test.js C17"
     },
     {
      "what": "Edict: +2 blue cards when counting hall actions",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C18"
     },
     {
      "what": "Edict: 1 shield while held",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C13"
     },
     {
      "what": "Edict: discarding pays 2 more",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C18"
     },
     {
      "what": "Edict: you may use the rival links",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C18"
     },
     {
      "what": "Edict: recruiting a plotter gives another turn",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "ours": 1,
+     "state": "in",
+     "source": "BOOK",
+     "test": "boxes-test.js C18"
     }
    ],
    "rules": [
@@ -1496,176 +1567,176 @@
      "rule": "Set-up",
      "change": "Assembly board under the war board; 16 plot cards shuffled; 12 pieces each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C1",
      "source": "BOOK"
     },
     {
      "rule": "Age decks of 20",
      "change": "13 speakers and plotters shuffled; 5 added to Age I, 5 to II, 3 to III (25, 25, 23)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C1",
      "source": "BOOK"
     },
     {
      "rule": "Structures of 20",
      "change": "Age I rows 3,4,5,6,7; Age II 7,6,5,4,3; Age III 2,3,4,5,4,3,2; rows alternate, first face up",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C1",
      "source": "PHOTO"
     },
     {
      "rule": "Edicts",
      "change": "6 of 16, one per hall, halls 1,3,5 face up, 2,4,6 face down until a piece enters; rest boxed unseen",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C2",
      "source": "LIST"
     },
     {
      "rule": "Loot tokens make the rival lose 2 or 5 coins",
      "change": "No coin loss. First zone token: you place 1 piece. Second zone token: remove 1 rival piece, then may move 1 of yours",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C14",
      "source": "LIST"
     },
     {
      "rule": "Recruit",
      "change": "Cost in coins = number of speaker and plotter cards you already have; it can also be discarded or used for a wonder",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C4",
      "source": "BOOK"
     },
     {
      "rule": "Speaker",
      "change": "1 / 2 / 3 actions with 0-1 / 2-3 / 4+ blue cards; each action: place a piece in a hall of the printed section, or move one to a neighbouring hall (the one just placed, or twice the same, allowed)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C5 C6",
      "source": "BOOK"
     },
     {
      "rule": "Plotter",
      "change": "Either place 1 piece in any hall, or draw 2 plots, keep 1 face down, put the other on top or bottom",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C7",
      "source": "BOOK"
     },
     {
      "rule": "No pieces left",
      "change": "placing is no longer possible",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C8",
      "source": "BOOK"
     },
     {
      "rule": "Card actions",
      "change": "Fourth use of a card: slide it face down under a plot to prepare it; free; any card",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C9",
      "source": "BOOK"
     },
     {
      "rule": "Start of turn",
      "change": "May reveal one prepared plot (one per turn) and then takes the normal turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C10",
      "source": "BOOK"
     },
     {
      "rule": "Hall control",
      "change": "More pieces than the rival: one goes to the control spot and you hold the edict; tie: nobody",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C11",
      "source": "BOOK"
     },
     {
      "rule": "War edict lost",
      "change": "lose the shield, pawn 1 back; taken over by the rival: 2 back",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C13",
      "source": "BOOK"
     },
     {
      "rule": "Victory",
      "change": "Holding all 6 halls wins at once",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C12",
      "source": "BOOK"
     },
     {
      "rule": "Score",
      "change": "Held halls score 1,2,3,3,2,1 points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C11",
      "source": "LIST"
     },
     {
      "rule": "Ties",
      "change": "most blue-card points, then shared",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C29",
      "source": "BOOK"
     },
     {
      "rule": "12 wonders, 10 tokens",
      "change": "14 wonders, 12 tokens in the pools",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C3",
      "source": "BOOK"
     },
     {
      "rule": "Plot House wonder",
      "change": "on choosing: draw 2 plots as a plotter does; on building: may trigger an unprepared plot, 6 coins, extra turn",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C19",
      "source": "BOOK"
     },
     {
      "rule": "Council Isle wonder",
      "change": "on choosing: place 1 piece; on building: place 1 and move 1; 3 points",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C20",
      "source": "BOOK"
     },
     {
      "rule": "Open Purse token",
      "change": "all speakers and plotters recruited free",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C4",
      "source": "BOOK"
     },
     {
      "rule": "Wide Net token",
      "change": "when a plotter draws plots, keep both",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C21",
      "source": "BOOK"
     },
     {
      "rule": "Edict moved by a plot",
      "change": "one hall has none (still scores), another has two",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C27",
      "source": "BOOK"
     },
     {
@@ -1675,54 +1746,54 @@
      "state": "not public",
      "test": "",
      "source": "BOOK",
-     "note": "publisher FAQ page not read"
+     "note": "not stated in the leaflet, publisher FAQ page not readable; one public rules engine allows it; ours allows it as the simplest reading (boxes-test.js C28)"
     },
     {
      "rule": "With The High Gods: turn order",
      "change": "trigger a plot (optional), then take a card OR activate a god",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C32",
      "source": "BOOK"
     },
     {
      "rule": "With The High Gods: Age III deck",
      "change": "17 cards + 3 great shrines + 3 speakers/plotters = 23",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C30",
      "source": "BOOK"
     },
     {
      "rule": "With The High Gods: family marks in Age I of the large structure",
      "change": "row 2: places 2 and 4; row 4: places 1, 3 and 6",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C31",
      "source": "LIST"
     },
     {
      "rule": "With The High Gods: gift tokens in Age II of the large structure",
      "change": "row 2: places 1, 3 and 6",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C31",
      "source": "LIST"
     },
     {
      "rule": "With The High Gods: war tokens and the Sapper god",
      "change": "the token applied by the Sapper gives its hall action to the activator",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C33",
      "source": "LIST"
     },
     {
      "rule": "With The High Gods: pools",
      "change": "16 wonders, 15 progress tokens",
      "kind": "combination",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "boxes-test.js C30",
      "source": "LIST"
     }
    ]

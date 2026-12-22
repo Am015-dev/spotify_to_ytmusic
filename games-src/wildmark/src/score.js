@@ -3,7 +3,9 @@
    majority bonuses are settled at the end and shown in the score strip). Used by ui.js (drawMap, renderDock, act). */
 var PV = { memo: null };
 // ---- plain-language "why" for every point (card set A counts what the card counts; variant cards name their card)
-function pvSetA(a) { return (G.cards && G.cards[a] || 'a') === 'a'; }
+function pvSetA(a) { return cset(a) === 'a'; }
+function pvSeat(env) { for (var i = 0; i < G.seats.length; i++) if (G.seats[i].env === env) return i; return meSeat(); }
+function csetE(env, a) { var c = WM.cardsOf(G, pvSeat(env), meSeat()); return c && c[a] || 'a'; }   // the card that counts for the owner of this valley
 function pvGroups(env, a) {   // connected groups of animal a: [[cells]]
   var seen = {}, out = [];
   Object.keys(env).forEach(function (c) { if (seen[c] || env[c].tok !== a) return; var g = [], st = [c]; seen[c] = 1;
@@ -22,7 +24,7 @@ function pvDesc(env, a) {   // {n, text}: what the card counts right now
   var F = Object.keys(env).filter(function (c) { return env[c].tok === 'fox'; }).map(function (c) { var k = {}; WM.nb(c).forEach(function (y) { if (env[y] && env[y].tok) k[env[y].tok] = 1; }); return Object.keys(k).length; });
   return { n: F.reduce(function (x, y) { return x + y; }, 0), text: F.length ? (F.length === 1 ? 'a fox next to ' + pvPl(F[0], 'kind', 'kinds') : F.length + ' foxes next to ' + F.join(' + ') + ' kinds') : 'no foxes yet' };
 }
-function pvScore(env, acorns) { var s = WM.score(env, acorns || 0, G.cards); s.why = {}; WM.ANI.forEach(function (a) { s.why[a] = pvDesc(env, a); }); return s; }
+function pvScore(env, acorns) { WM.use(G); var i = pvSeat(env), s = WM.score(env, acorns || 0, WM.cardsOf(G, i, meSeat()) || WM.sameCards('a'), G.seats[i].way); s.why = {}; WM.ANI.forEach(function (a) { s.why[a] = pvDesc(env, a); }); return s; }
 var PV_X = {   // why a move scores on cards B, C and D
   bear: { b: 'makes a group of 3 bears', c: 'a better bear group', d: 'a bigger bear group' }, elk: { b: 'a better elk shape', c: 'a bigger elk group', d: 'more elk around a space' },
   salmon: { b: 'a longer salmon run', c: 'a longer salmon run', d: 'more animals at a salmon run' }, hawk: { b: 'one more lone hawk in sight', c: 'a new line between hawks', d: 'a better pair of hawks' },
@@ -31,7 +33,7 @@ var PV_X = {   // why a move scores on cards B, C and D
 var PV_ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth'];
 function pvAniWhy(a, w0, w1, p0, p1) {   // "makes a second Bear pair (4 -> 11)"
   var arrow = ' (' + p0 + ' → ' + p1 + ')', N = WM.ANI_NAME[a];
-  if (!pvSetA(a)) { var cs = cset(a); return (p1 < p0 ? N + ' card loses points' : cs === 'f' || cs === 'i' ? 'a bigger ' + N + ' group' : PV_X[a][cs]) + arrow; }
+  if (!pvSetA(a)) { var cs = cset(a); return (p1 < p0 ? N + ' card loses points' : cs === 'f' || cs === 'i' ? 'a bigger ' + N + ' group' : PV_X[a][cs] || 'more on the ' + N + ' card') + arrow; }
   if (a === 'bear') return (w1.n > w0.n ? 'makes a ' + (PV_ORD[w1.n] || w1.n + 'th') + ' Bear pair' : 'breaks a Bear pair (a third bear spoils it)') + arrow;
   if (a === 'elk') return (p1 > p0 ? 'Elk ' + w1.text.replace(/^a /, '') : 'Elk lines split') + arrow;
   if (a === 'salmon') return (p1 > p0 ? 'Salmon ' + w1.text.replace(/^a /, '') : 'Salmon run broken (a salmon touches 3)') + arrow;
@@ -43,14 +45,15 @@ function pvParts(s0, s1) {
   var p = [];
   WM.ANI.forEach(function (a) { var d = s1.ani[a] - s0.ani[a]; if (d) p.push({ d: d, a: a, why: s0.why && s1.why ? pvAniWhy(a, s0.why[a], s1.why[a], s0.ani[a], s1.ani[a]) : WM.ANI_NAME[a] }); });
   WM.TER.forEach(function (t) { var d = s1.hab[t] - s0.hab[t]; if (d) p.push({ d: d, t: t, why: (d > 0 ? WM.TER_NAME[t].toLowerCase() + ' grows to ' + s1.hab[t] : 'largest ' + WM.TER_NAME[t].toLowerCase() + ' ' + s1.hab[t]) }); });
+  if (s1.way) WM.TER.forEach(function (t) { var d = (s1.way[t] || 0) - (s0.way && s0.way[t] || 0); if (d) p.push({ d: d, w: t, why: (d > 0 ? 'more for' : 'less for') + ' your ' + WM.TER_NAME[t].toLowerCase() + ' waymark' }); });
   return p.sort(function (x, y) { return Math.abs(y.d) - Math.abs(x.d); }).map(function (x) { var sg = (x.d > 0 ? '+' : '') + x.d; x.label = / \(\d+ \u2192 \d+\)$/.test(x.why) ? x.why.replace(/\)$/, ' points, ' + sg + ')') : x.why + ' (' + sg + ')'; return x; });
 }
 // one card in words: "Bears: you have 2 pairs = 11 points (pairs 1, 2, 3, 4 = 4, 11, 19, 27)"
 function pvCardLine(a, seat) {
-  var s = G.seats[seat], w = pvDesc(s.env, a), v = WM.scoreAnimal(s.env, a, null, G.cards && G.cards[a]), who = seat === meSeat() ? 'you have' : s.name + ' has';
+  var s = G.seats[seat], w = pvDesc(s.env, a), v = WM.scoreAnimal(s.env, a, null, csetE(s.env, a)), who = seat === meSeat() ? 'you have' : s.name + ' has';
   return ({ bear: 'Bears', elk: 'Elk', salmon: 'Salmon', hawk: 'Hawks', fox: 'Foxes' })[a] + ': ' + who + ' ' + w.text + ' = ' + pvPl(v, 'point', 'points') + (pvSetA(a) ? ' (' + PV_TABLE[a] + ')' : ' (' + cinfo(a).rule + ')');
 }
-function pvShort(x) { return x.a ? (pvSetA(x.a) ? { bear: 'bear pair', elk: 'elk line', salmon: 'salmon run', hawk: 'lone hawk', fox: 'fox friends' }[x.a] : WM.ANI_NAME[x.a]) : x.t ? WM.TER_NAME[x.t].toLowerCase() : 'acorn'; }
+function pvShort(x) { return x.a ? (pvSetA(x.a) ? { bear: 'bear pair', elk: 'elk line', salmon: 'salmon run', hawk: 'lone hawk', fox: 'fox friends' }[x.a] : WM.ANI_NAME[x.a]) : x.t ? WM.TER_NAME[x.t].toLowerCase() : x.w ? 'waymark' : 'acorn'; }
 // "+4: makes a first Bear pair"
 function pvReason(pv) { return (pv.d > 0 ? '+' : pv.d < 0 ? '\u2212' : '') + (pv.d ? Math.abs(pv.d) + ': ' + (pv.d < 0 ? pvNegWhy(pv.parts) : pv.parts.slice(0, 2).map(function (x) { return (x.why || x.label).replace(/ \(.*\)$/, ''); }).join(', ')) : 'No points here now.'); }
 // what one more step on this animal's card is worth
@@ -66,40 +69,40 @@ function pvLit(env, p) {
   var cells = [];
   p.forEach(function (x) {
     if (x.d <= 0) return;
-    if (x.a) { var i = {}; WM.scoreAnimal(env, x.a, i, G.cards && G.cards[x.a]); cells = cells.concat(i.lit || []); }
-    else { var j = {}; WM.corridor(env, x.t, j); cells = cells.concat(j.cells || []); }
+    if (x.a) { var i = {}; WM.scoreAnimal(env, x.a, i, csetE(env, x.a)); cells = cells.concat(i.lit || []); }
+    else if (x.t) { var j = {}; WM.corridor(env, x.t, j); cells = cells.concat(j.cells || []); }
   });
   return cells;
 }
 // put the held tile at c (rotation rot) for a moment: points it adds and the cells it lights
 function pvTile(env, tile, c, rot) {
   var s0 = pvScore(env);
-  env[c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: tile.t.length === 1 ? 0 : rot, tok: null };
+  env[c] = WM.cell(tile, rot);
   var s1 = pvScore(env), p = pvParts(s0, s1), lit = pvLit(env, p); delete env[c];
   return { d: pvSum(p), parts: p, lit: lit };
 }
 // put animal a on c for a moment
 function pvTok(env, c, a) {
-  var x = env[c], s0 = pvScore(env), i0 = {}; WM.scoreAnimal(env, a, i0, G.cards && G.cards[a]);
+  var x = env[c], s0 = pvScore(env), i0 = {}; WM.scoreAnimal(env, a, i0, csetE(env, a));
   x.tok = a; var s1 = pvScore(env), p = pvParts(s0, s1), lit = pvLit(env, p);
   if (x.key) p.push({ d: 1, label: 'keystone acorn, 1 point at the end (+1)' });
-  var broke = []; if (pvSum(p) < 0) { var i1 = {}; WM.scoreAnimal(env, a, i1, G.cards && G.cards[a]); broke = (i0.lit || []).filter(function (y) { return (i1.lit || []).indexOf(y) < 0; }); }
+  var broke = []; if (pvSum(p) < 0) { var i1 = {}; WM.scoreAnimal(env, a, i1, csetE(env, a)); broke = (i0.lit || []).filter(function (y) { return (i1.lit || []).indexOf(y) < 0; }); }
   x.tok = null; return { d: pvSum(p), parts: p, lit: lit, broke: broke };
 }
 // best gain of one market pair: best tile spot + rotation, plus the best spot for its animal (the new tile included)
 function pvPair(env, tile, tok) {
-  var spots = WM.spots(env), tokBest = 0, tokC = null, best = { d: -99 };
+  var spots = WM.spotsFor(env, tile), tokBest = 0, tokC = null, best = { d: -99 };
   WM.tokSpots(env, tok).forEach(function (c) { var d = pvTok(env, c, tok).d; if (d > tokBest) { tokBest = d; tokC = c; } });
   spots.forEach(function (c) {
-    WM.rots(tile).forEach(function (r) {
+    WM.rotsAt(env, tile, c).forEach(function (r) {
       var t = pvTile(env, tile, c, r), d = t.d + tokBest, k = tokC;
-      if (tile.a.indexOf(tok) >= 0) { env[c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: r, tok: null }; var dk = pvTok(env, c, tok).d; if (dk > tokBest) { d = t.d + dk; k = c; } delete env[c]; }
+      if (tile.a.indexOf(tok) >= 0 && G.lim !== 9) { env[c] = WM.cell(tile, r); var dk = pvTok(env, c, tok).d; if (dk > tokBest) { d = t.d + dk; k = c; } delete env[c]; }
       if (d > best.d) best = { d: d, c: c, rot: r, k: k };
     });
   });
   if (best.c == null) return { d: 0, why: '', next: { d: 0 } };
   // play it for a moment: the biggest reason, and the best single animal it leaves for next turn
-  var s0 = pvScore(env), x = env[best.c] = { id: tile.id, t: tile.t.slice(), a: tile.a.slice(), key: !!tile.key, rot: best.rot, tok: null }, home = best.k != null ? env[best.k] : null;
+  var s0 = pvScore(env), x = env[best.c] = WM.cell(tile, best.rot), home = best.k != null ? env[best.k] : null;
   if (home) home.tok = tok;
   var p = pvParts(s0, pvScore(env)); if (home && home.key) p.push({ d: 1 });
   best.why = p.length && p[0].d > 0 ? pvShort(p[0]) : 'room to grow'; best.next = { d: 0, a: tok };
@@ -147,18 +150,18 @@ function pvTurnEnd() {
 var VD_MS = 3200;   // how long the verdict toast stays before it fades
 // ---- map previews: the ghost tile (tap a spot) or the spot / animal target under the mouse
 // matching edges the held tile would join at c, turned rot
-function edgeFit(env, c, tile, rot) { var cell = { t: tile.t, rot: rot }, v = 0; WM.nb(c).forEach(function (n, d) { if (env[n] && WM.edgeT(env[n], (d + 3) % 6) === WM.edgeT(cell, d)) v++; }); return v; }
+function edgeFit(env, c, tile, rot) { var cell = { t: tile.t, n: tile.n, rot: rot }, v = 0; WM.nb(c).forEach(function (n, d) { if (env[n] && WM.edgeT(env[n], (d + 3) % 6) === WM.edgeT(cell, d)) v++; }); return v; }
 // the way to turn the held tile at c: all = {rot, d} per rotation; d = the highest, rot = the way that has it (most matching edges on a tie)
 function pvSpot(env, c) {
-  var tile = G.hold.tile, all = WM.rots(tile).map(function (r) { return { rot: r, d: pvTile(env, tile, c, r).d }; }), best = null;
-  all.forEach(function (x) { if (!best || x.d > best.d || (x.d === best.d && edgeFit(env, c, tile, x.rot) > edgeFit(env, c, tile, best.rot))) best = x; });
-  return { d: best.d, rot: best.rot, all: all };
+  var tile = G.hold.tile, okR = WM.rotsAt(env, tile, c), all = WM.rots(tile).map(function (r) { return { rot: r, d: pvTile(env, tile, c, r).d, no: okR.indexOf(r) < 0 }; }), best = null;
+  all.forEach(function (x) { if (x.no) return; if (!best || x.d > best.d || (x.d === best.d && edgeFit(env, c, tile, x.rot) > edgeFit(env, c, tile, best.rot))) best = x; });
+  best = best || all[0]; return { d: best.d, rot: best.rot, all: all };
 }
 function pvNow() {
   var env = G.seats[G.cur].env;
   if (G.stage === 'tile' && UI.ghost) { var g = pvTile(env, G.hold.tile, UI.ghost.c, UI.ghost.rot); g.lit = g.lit.concat([UI.ghost.c]); g.what = 'Here'; return g; }
-  if (G.stage === 'tile' && UI.hov && WM.spots(env).indexOf(UI.hov) >= 0) { var b = null; WM.rots(G.hold.tile).forEach(function (r) { var t = pvTile(env, G.hold.tile, UI.hov, r); if (!b || t.d > b.d) b = t; }); b.lit = b.lit.concat([UI.hov]); b.what = 'This spot'; return b; }
-  if (G.stage === 'tok' && UI.hov && env[UI.hov] && !env[UI.hov].tok && env[UI.hov].a.indexOf(G.hold.tok) >= 0) { var t2 = pvTok(env, UI.hov, G.hold.tok); t2.lit = t2.lit.concat([UI.hov]); t2.what = WM.ANI_NAME[G.hold.tok] + ' here'; return t2; }
+  if (G.stage === 'tile' && UI.hov && WM.spotsFor(env, G.hold.tile).indexOf(UI.hov) >= 0) { var b = null; WM.rotsAt(env, G.hold.tile, UI.hov).forEach(function (r) { var t = pvTile(env, G.hold.tile, UI.hov, r); if (!b || t.d > b.d) b = t; }); b.lit = b.lit.concat([UI.hov]); b.what = 'This spot'; return b; }
+  if (G.stage === 'tok' && UI.hov && env[UI.hov] && WM.takes(env, UI.hov, G.hold.tok)) { var t2 = pvTok(env, UI.hov, G.hold.tok); t2.lit = t2.lit.concat([UI.hov]); t2.what = WM.ANI_NAME[G.hold.tok] + ' here'; return t2; }
   return null;
 }
 // a "+N" badge on the map (SVG, fixed readable size); zero shows only on the ghost
@@ -189,9 +192,9 @@ function goalShow(again) {   // again = opened from the Goals button during a sc
   var aim = UI.mode === 'camp' && UI.camp ? UI.camp.goal.text + (UI.camp.twist && UI.camp.twist.text ? ' ' + UI.camp.twist.text : '') : riv ? 'Have more points than ' + riv + ' after ' + G.turns + ' turns.' : 'Score as many points as you can in ' + G.turns + ' turns.';
   if (G.cards) {   // cards on the table, as at the start of the real game: the five of this game, or the one that scores everybody
     var one = cset('bear') === 'f' || cset('bear') === 'i', li = function (a, t, r) { return '<li>' + patSvg(a) + '<span><b>' + esc(t) + '</b> ' + esc(r) + '</span></li>'; };
-    e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? 'Scenario ' + G.scen : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
-      (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(aim) + '</p>') +
-      '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + ':', pvSetA(a) && a !== 'fox' ? cinfo(a).rule.replace(/\.$/, '') + ': ' + PV_TABLE[a] + '.' : cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
+    e.innerHTML = '<div class="gcard drawn" role="dialog" aria-label="Cards of this game"><h2>' + (G.scen ? WM.scenName(G.scen) : one ? 'One card for all animals' : 'The cards of this game') + '</h2>' +
+      (G.scen ? scenHTML(WM.scenCheck(G, 0)) : '<p class="g1">' + esc(aim) + '</p>') + startX() +
+      '<ul>' + (one ? li('bear', cinfo('bear').title + ':', cinfo('bear').rule) : WM.ANI.map(function (a) { return li(a, WM.ANI_NAME[a] + (G.lim === 10 && G.seats[meSeat()].secret === a ? ' (only you know):' : ':'), pvSetA(a) && a !== 'fox' ? cinfo(a).rule.replace(/\.$/, '') + ': ' + PV_TABLE[a] + '.' : cinfo(a).rule); }).join('')) + '</ul><button type="button" class="big" id="goalGo">' + (again ? 'Close' : 'Start') + '</button></div>';
   } else e.innerHTML = '<div class="gcard" role="dialog" aria-label="Goal"><h2>Goal</h2><p class="g1">' + esc(aim) + '</p><ul>' +
     '<li>' + mkTok('bear') + '<span><b>Animals</b> score in patterns.</span></li>' +
     '<li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="' + poly(0, 0, 11, [0, 1, 2, 3, 4, 5]) + '" fill="' + TER_FLAT.forest + '" stroke="' + TER_BAND.forest + '" stroke-width="2"/></svg><span><b>Land</b> scores when matching tiles join.</span></li>' +

@@ -1,7 +1,8 @@
 // ===== The rules book (shell/gx-rules.js). Content follows engine.js and rules-notes.md; at most 90 words a page. Pictures are the game's own. =====
 (function(){
 const chip=(k,n)=>()=>chipHTML(k,n||64),I=(k,f)=>()=>KIT.icon(k,56,f),card=id=>'media/fortune-'+id+'.webp';
-const setOf=c=>c==='O'||c==='K'?0:(typeof G!=='undefined'&&G&&G.sets&&G.sets[c])||1;
+const x2=()=>typeof G!=='undefined'&&G&&G.opts&&G.opts.aunts;
+const setOf=c=>c==='O'?(x2()?1:0):c==='K'?(x2()&&G.sets.K)||0:(typeof G!=='undefined'&&G&&G.sets&&G.sets[c])||1;
 const book=c=>{const b=D.BOOKS[c][setOf(c)];return ['row',chip(c+'1'),D.COLORS[c].name+': '+b.title,b.text];};
 const priceLine=c=>{const b=D.BOOKS[c][setOf(c)];return ['line',b.price.length>1?'A 1, 2 or 4 costs <b>'+b.price.join(', ')+'</b> coins.':'It costs <b>'+b.price[0]+'</b> coins.'];};
 const bookPage=(c,id,when)=>({id,title:D.COLORS[c].name,blocks:[book(c),priceLine(c),['note',when]]});
@@ -97,26 +98,53 @@ const PAGES=()=>[
  bookPage('Y','yellow','Yellow acts when it is drawn. It can be bought from day 2.'),
  bookPage('P','purple','Purple acts after the brew. It can be bought from day 3.'),
  {id:'sets',title:'Book sets',blocks:[
-  ['line','Green, blue, red, yellow and purple have four books each. You choose a set before the game. The pages before this one show the books in play.'],
+  ['line','Green, blue, red, yellow and purple have four books each, six with the aunts. You choose a set or your own mix before the game. The pages before this one show the books in play.'],
   ['line','<b>Chips and cards</b> in the menu lists all four sets, the chip supply and every space of the spiral.'],
   ['row',chip('B4'),'Bigger chips','1, 2 and 4 move that far and cost more.']]},
  {id:'tubes',title:'The test tubes',blocks:[
   ['line','A choice before the game. A second droplet waits on a rack. When a droplet may move, you pick which. The tube droplet gives its glass at once.'],
   ['table',tubes()],
   ['note','White chips can still explode the pot.']]},
+ {id:'aunts',title:'The Hedge Aunts',blocks:[
+  ['line','A box you switch on before the game. Up to five makers can play.'],
+  ['row',()=>auntSVG('s',56),'Silver aunt','She helps while you brew, or after an explosion.'],
+  ['row',()=>auntSVG('b',56),'Bronze aunt','She helps at the shop.'],
+  ['row',()=>auntSVG('g',56),'Gold aunt','She helps when the day is counted.'],
+  ['line','Three aunts stand at the fair each game. You have one penny for each. One penny pays one visit, on any day.'],
+  ['note','A penny you never spend is 2 points at the end.']]},
+ {id:'aunts2',title:'Aunts: chips and bowls',blocks:[
+  ['row',chip('O6'),'Marrow 6','It fills six spaces and costs 22. An orange chip is never upgraded.'],
+  ['row',chip('T1'),'Moonbell','It has no number. Its book says how far it moves. It counts as its own colour.'],
+  ['line','<b>The bowl.</b> Is your pot full? More chips go into the bowl. They have no power, but white still counts. The bowl scores half its numbers.'],
+  ['line','A power for the next chip is lost when the pot fills up.'],
+  ['line','Book sets 5 and 6 each have their own black book.']]},
+ {id:'still',title:'The Night Distillers',blocks:[
+  ['line','A box you switch on before the game. Each maker picks one of three patients.'],
+  ['step','After the brew your essence starts at 0, even if your pot exploded.'],
+  ['step','1 for each colour in your pot. White does not count.'],
+  ['step','1 more if your whites are exactly 7.'],
+  ['step','1 more for each neighbour whose pot exploded.'],
+  ['line','Your patient\'s glass at that number is your prize. You may take a lower glass.'],
+  ['note','On day 9 there is no prize. Each essence is 1 point.']]},
+ {id:'patients',title:'Patients and essence',blocks:[
+  ['row',()=>patSVG('goose',56),'Prizes tonight','Some patients pay at once: Stuck Tune, Goose Stare, Long Tooth.'],
+  ['row',()=>patSVG('kite',56),'Help tomorrow','Others keep your essence for the next brew: The Jitters, Root Nose, Kite Ears, Camel Back, Lost Thread.'],
+  ['row',I('rat'),'A rat in the glass','Your first chip starts one space further tomorrow.'],
+  ['line','Tap the distilling board to read your patient and all ten glasses.'],
+  ['note','The Moonbell has four more books here. They go with any set.']]},
  {id:'special',title:'Special cases',blocks:[
   ['heading','Empty bag'],['line','You stop. Your last chip still picks your space.'],
   ['heading','Chip powers'],['line','You may turn a power down or take a smaller reward where the game asks.'],
   ['heading','Two players and black'],['line','The black book has its own rule for two.']]},
  {id:'ways',title:'Ways to play',blocks:[
-  ['row',()=>avHTML(0,56),'Against the computer','2 to 4 makers. Rivals are easy, normal or hard.'],
+  ['row',()=>avHTML(0,56),'Against the computer','2 to 4 makers, 5 with the aunts. Rivals are easy, normal or hard.'],
   ['row',()=>avHTML(1,56),'Friends','Hot-seat passes one device. Online, each uses their own.'],
   ['row',()=>avHTML(2,56),'Journey','20 stops, one new thing at each.'],
   ['line','Tap a rival’s small cauldron to watch it. The lightbulb gives a hint. Lessons are in the menu.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','The rules follow a published push-your-luck bag game. Names, card text and art are ours.'],
   ['line','One face of the bonus die is our guess: a second face with 1 point.'],
-  ['line','Left out: both expansions, with the fifth player, the witches, the extra books and the flask track.'],
+  ['line','Left out: 17 fortune cards of the Night Distillers and a small rack for the table. Their words and numbers are not public.'],
   ['line','Art and music by Am015-dev. Painted table: PixiJS (MIT licence).']]}];
 GXR.init({key:'cauldron-fair',title:'How to play',pages:PAGES,drawer:'rulesd',onClose:()=>schedule(),
   colors:{paper:'#fff8e6',ink:'#3a2616',soft:'#634a35',line:'#e3d2ac',head:'#4a2a22',headInk:'#fff8e6',go:'#f2c230',goInk:'#3a2616'}});

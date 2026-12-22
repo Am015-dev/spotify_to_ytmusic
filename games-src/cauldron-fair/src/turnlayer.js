@@ -32,10 +32,10 @@ function instrInfo() {
     if (G.round === LASTD()) return { who: 'YOUR TURN', text: 'Last day! Draw or Stop. All reveal together.' };
     if (!me.pot.length) return { who: 'YOUR TURN', text: 'Tap the bag to draw a chip.' };
     const ws = CF.whiteSum(me), lim = CF.limitOf(G, me), safe = lim - ws;
-    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw again, or stop here.' };
+    return { who: 'YOUR TURN', text: safe <= 0 ? 'Whites ' + ws + ' of ' + lim + '. One more white explodes!' : 'Whites ' + ws + ' of ' + lim + '. Draw or stop?' };
   }
   if (G.phase === 'brew' && me.lock) return { who: 'WAITING', text: 'You decided. Waiting for ' + (wait.join(' and ') || 'everyone') + '.', rival: 1 };   // R28: once decided it is never "YOUR TURN" (day 9)
-  if (me.q && !EVAL_Q[me.q.h]) {
+  if (me.q && !evalQ(me)) {
     const FQ = { pick: 1, swap: 1, clear: 1, bribe: 1, bounty: 1, fork: 1, haggle: 1, restart: 1 };   // fortune choices: the card name is already on the NOW chip and the sheet title, so the bar says only what to do
     const t = FQ[me.q.h] && QINFO[me.q.h] ? QINFO[me.q.h][1](me, me.q.d) : promptInfo().text; return { who: 'YOUR TURN', text: t || 'Make your choice.' };
   }
@@ -63,7 +63,7 @@ function dayCard() {
   if (DAYC.seq !== UI.seq) { DAYC.seq = UI.seq; DAYC.round = G.round; return; }          // a new or loaded game: the goal card or the board speaks first
   if (DAYC.round === G.round || UI.rsOpen || (G.phase !== 'prep' && G.phase !== 'brew')) return; DAYC.round = G.round;
   const v = viewSeat(); if (v < 0 || hotSeat() || tutOn() || /[?&]scn=/.test(location.search) || (typeof GXST !== 'undefined' && GXST.active && GXST.active())) return;
-  const c = D.FORTUNE.find(x => x.id === G.fcard), me = G.players[v]; if (!c) return;
+  const c = fcardOf(G.fcard), me = G.players[v]; if (!c) return;
   const e = h('div#goalcard.dayc', { role: 'dialog', 'aria-label': 'Day ' + G.round }), li = [];
   for (const p of G.players) { if (p.seat === v) continue; const r = G.hist.find(x => x.round === G.round - 1 && x.seat === p.seat), b = (r && r.bought) || []; if (!r) continue; li.push(h('li', h('span.dcav', { html: avHTML(p.seat, 36) }), h('span', p.name + (b.length ? ' bought' : ' bought nothing')), b.map(k => h('span.cb', { 'aria-label': keyName(k) }, chipN(k, 36))))); }
   if (me.rat > me.droplet) li.push(h('li', h('span.dcav', { html: ico('rat', 36) }), h('span', 'You are behind: start ' + plural(me.rat - me.droplet, 'space') + ' further.')));
