@@ -67,12 +67,12 @@ async function tapSel(p, s) { const h = await p.$(s); if (!h || !(await tapEl(p,
   if (WHAT !== 'quick') {
     await p.goto(URL); await p.waitForTimeout(700);
     await tapSel(p, '[data-t="story"]'); await p.waitForTimeout(500);
-    await tapSel(p, '.gxc-node[aria-label^="Chapter 1:"]');
+    await tapSel(p, '.gxj-call .gxj-go');
     for (let k = 0; k < 24; k++) {
       await p.waitForTimeout(400);
       const st = await p.evaluate(() => { const g = document.querySelector('.gxc'); if (G && UI.camp && (!g || !g.offsetParent)) return 'in'; return 'sheet'; });
       if (st === 'in') break;
-      const h = await p.evaluateHandle(() => [...document.querySelectorAll('.gxc button:not(.gxc-node)')].find(x => /play|start|begin|skip|continue|next|let/i.test(x.textContent) && x.offsetParent) || null);
+      const h = await p.evaluateHandle(() => document.querySelector('.gxj-row .gxj-go') || [...document.querySelectorAll('.gxc button')].find(x => /play|start|begin|skip|continue|next|let/i.test(x.textContent) && x.offsetParent) || null);
       if (h.asElement()) await tapEl(p, h);
     }
     const r = await playOut(p, 'story chapter 1', 900000);

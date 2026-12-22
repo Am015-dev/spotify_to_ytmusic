@@ -45,6 +45,7 @@ CAST = [("ottilie", "Aunt Ottilie, the guide", "a kind elderly naturalist woman 
         ("corvin", "Corvin Ashdown, boss of act 1", "a sharp-featured man in a black coat with a raven-feather pin and a sly grin"),
         ("delphine", "Delphine Reedly, boss of act 2", "a confident woman in waders and a blue oilskin jacket, braided hair, holding a fishing net"),
         ("barnaby", "Lord Barnaby Quill, final boss", "a grand old gentleman with a white moustache, tweed suit and a magnifying glass"),
+        ("flock", "The Rival Flock, wild birds", "a crowd of glossy starlings on a fence, one looking straight at you"),
         ("you", "You, the young naturalist", "a young naturalist of any gender with a satchel, a pencil behind the ear and a curious smile")]
 for cid, slot, d in CAST:
     add("portrait-" + cid, "portrait", 512, 512, "1:1", False, 1, f"Portrait: {slot} (cover)", f"Head-and-shoulders portrait of {d}, soft field background.")
@@ -59,7 +60,7 @@ for bc in DATA['bonus']:
     add("bonus-" + bc['id'], "card", 500, 700, "5:7", False, 2, f"Bonus card picture: {bc['n']} (cover)", f"A small painted vignette for a naturalist's bonus goal: {bc['txt'].lower()}, shown as a tidy arrangement of field-guide sketches.")
 for g in DATA['goals']:
     add("goal-" + g['id'], "icon", 256, 256, "1:1", True, 2, f"Round goal tile: {g['n']} (contain)", f"A round tile icon showing {g['n'].lower()} as a simple emblem." + WHITE)
-for n, d in [("bowl", "a neat woven cup-shaped nest"), ("cavity", "a round hole in a tree trunk"), ("ground", "a shallow scrape in sand with pebbles"), ("platform", "a flat stick platform"), ("star", "a golden star made of twigs")]:
+for n, d in [("bowl", "a neat woven cup-shaped nest"), ("cavity", "a round hole in a tree trunk"), ("ground", "a shallow scrape in sand with pebbles"), ("platform", "a flat stick platform"), ("star", "a golden star made of twigs"), ("none", "an empty dashed circle, no nest")]:
     add("nest-" + n, "icon", 128, 128, "1:1", True, 2, f"{n} nest icon on bird cards (contain)", f"A single small icon of {d}." + WHITE)
 add("food-gs", "token", 256, 256, "1:1", True, 2, "Grub-or-seed die face (contain)", "A round wooden token split in two halves: a plump pink-brown grub on the left half and golden wheat seeds on the right half." + WHITE)
 add("food-any", "icon", 256, 256, "1:1", True, 2, "Any-food cost icon on bird cards (contain)", "A round wooden token with a small mixed pile of a seed, a berry and a tiny fish painted on it." + WHITE)

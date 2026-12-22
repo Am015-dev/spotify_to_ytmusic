@@ -1,5 +1,5 @@
 // Renders a quick map preview PNG (labels, adjacency) to check the generator. node tools/preview.js out.png
-const fs=require('fs'),path=require('path');const {chromium}=require(path.join(__dirname,'..','..','node_modules','playwright'));
+const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
 eval(fs.readFileSync(path.join(__dirname,'..','src','map.js'),'utf8').replace(/var /g,'global.'));
 const col={gr:'#9c9',df:'#c96',au:'#ddd',va:'#dc8',hl:'#bd9',pt:'#a66',cv:'#999',sh:'#d97',null:'#efe3c4'};
 let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MAPW} ${MAPH}" width="${MAPW}" height="${MAPH}"><rect width="100%" height="100%" fill="#9bb"/><clipPath id="l"><path d="M${COAST.join('L')}Z"/></clipPath><g clip-path="url(#l)">`;
