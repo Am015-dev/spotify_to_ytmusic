@@ -53,7 +53,7 @@ function load(s){const f=fresh();let o;
   if(isObj(o.conv)&&Number.isFinite(o.conv.stops)&&Number.isFinite(o.conv.coins))f.conv={stops:o.conv.stops,coins:o.conv.coins};
   return f}
 // ---- stops
-function finish(st,i,level,res){const d=need();const n=d.stops.length;
+function endStop(st,i,level,res){const d=need();const n=d.stops.length;
   if(!(Number.isInteger(i)&&i>=0&&i<n))return null;
   res=res||{};const L=Math.max(0,LEVELS.indexOf(level));const prev=st.done[i];const won=!!res.won;
   const pw=prev?prev.w:-1;const w=won?Math.max(pw,L):pw;
@@ -134,7 +134,7 @@ function record(st,g){const R=st.rec;const first=Object.keys(R.riv).length===0;c
   R.big=Math.max(R.big,g.big);
   for(const id of g.rivals||[]){const e=R.riv[id]||(R.riv[id]=[0,0]);if(won)e[0]++;else e[1]++}
   return out}
-const SGJ={PAY,LEVELS,WHOLE,OLD_PRICE,init,skill,setup,fresh,save,load,finish,shards,open,next,wins,count,
+const SGJ={PAY,LEVELS,WHOLE,OLD_PRICE,init,skill,setup,fresh,save,load,finish:endStop,shards,open,next,wins,count,
   buy,refund,wear,ending,convert,drawOrders,surprise,record};
 if(typeof module!=='undefined'&&module.exports)module.exports=SGJ;
 else{root.SGJ=SGJ;if(root.JOURNEY)SGJ.init(root.JOURNEY)}

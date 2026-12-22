@@ -3,13 +3,13 @@
 // normal: greedy with the breakage cost and a look at the best take left for the next player
 // hard: two-ply lookahead (me, the next rival's best replies, my follow-up), which also rewards denial
 const LVL={easy:{slip:.5,top:4,alpha:.55,k:.015},normal:{alpha:.55},hard:{alpha:.6,K:10,roll:2}};
-// a rival's style: how much it cares for piles, columns, colours, its floor, the Sun token, and for taking what the next player needs (alpha)
-const STYLE={greedy:{take:.5,alpha:0,floor:.55},columns:{col:2.4,set:.4},careful:{floor:1.7,sun:-1.2},spoiler:{alpha:1.25},colours:{set:2.4,col:.5}};
+// a rival's style: how much it cares for piles, columns, colours, its floor, the Sun token, and for taking what the next player needs (alpha), rows, long racks 4 and 5, and keeping racks open for many colours (flex)
+const STYLE={greedy:{take:.4,alpha:0,floor:.6},columns:{col:3,row:-1.5,set:.3},careful:{floor:2.4,sun:-2,long:-.6},spoiler:{alpha:2,floor:.7},colours:{set:4,col:.2}};
 const sw=(p,k,d)=>{const s=p.style&&STYLE[p.style];return s&&s[k]!=null?s[k]:d};
 // what a tile adds to the pattern of the stop and to the player's own order
-function pull(p,r,c,col){let v=0;const at=(id,pay)=>{let k=-1,n=5;if(PAT[id]){if(!PAT[id].some(q=>q[0]===r&&q[1]===c))return;k=PAT[id].filter(([y,x])=>p.wall[y][x]>=0).length;n=PAT[id].length}else if(OCOL[id]!=null){if(col!==OCOL[id])return;k=wallN(p,x=>x===col)}
-    else if(id==='pairs'&&col>=0&&wallN(p,x=>eff(x)===col)<2)v+=.8;else if(id==='cols2')v+=.35*p.wall.filter(row=>row[c]>=0).length;else if(id==='rows2')v+=.3*p.wall[r].filter(x=>x>=0).length;if(k>=0)v+=pay*(2*k+1)/(n*n)};
-  if(G.rule&&G.rule.pat)at(G.rule.pat,G.rule.patpay);if(p.order)at(p.order.id,p.order.pay);return v}
+function pull(p,r,c,col){let v=0;const at=(id,pay,all)=>{let k=-1,n=5;if(PAT[id]){if(!PAT[id].some(q=>q[0]===r&&q[1]===c))return;k=PAT[id].filter(([y,x])=>p.wall[y][x]>=0).length;n=all?PAT[id].length:NEED[id]}else if(OCOL[id]!=null){if(col!==OCOL[id])return;k=wallN(p,x=>x===col);n=NEED.colour}
+    else if(id==='trios'&&col>=0&&wallN(p,x=>eff(x)===col)<3)v+=.8;else if(id==='col1')v+=.35*p.wall.filter(row=>row[c]>=0).length;else if(id==='rows2')v+=.3*p.wall[r].filter(x=>x>=0).length;if(k>=0&&k<n)v+=pay*(2*k+1)/(n*n)};
+  if(G.rule&&G.rule.pat)at(G.rule.pat,G.rule.patpay,1);if(p.order)at(p.order.id,p.order.pay);return v}
 function aRand(n){return Math.floor(Math.random()*n)}
 function endNear(S){// will the game end after this round? (someone has a row one tile short with that rack complete or nearly)
   if(rl('rounds',0))return S.round>=rl('rounds',0);if(rl('endcol',0))return S.pl.some(p=>[0,1,2,3,4].some(c=>{const e=[0,1,2,3,4].filter(r=>p.wall[r][c]<0);return e.length===1&&p.lines[e[0]].length>=cap(e[0])-1}));
@@ -17,7 +17,7 @@ function endNear(S){// will the game end after this round? (someone has a row on
 // value of a tile landing on (r,c): chain points plus a little for the end bonuses it builds toward
 function cellValue(S,p,r,c,col){const pts=adjPts2(p.wall,r,c);let rowN=0,colN=0,glN=0;for(let x=0;x<5;x++){if(p.wall[r][x]>=0)rowN++;if(p.wall[x][c]>=0)colN++}
   if(col>=0)for(let y=0;y<5;y++)for(let x=0;x<5;x++)if(p.wall[y][x]===col)glN++;
-  const late=Math.min(1,.35+S.round*.13);const B=bonusOf(p),kr=B.row/BONUS.row,kc=sw(p,'col',1)*B.col/BONUS.col,ks=sw(p,'set',1)*B.colour/BONUS.colour;
+  const late=Math.min(1,.35+S.round*.13);const B=bonusOf(p),kr=sw(p,'row',1)*B.row/BONUS.row,kc=sw(p,'col',1)*B.col/BONUS.col,ks=sw(p,'set',1)*B.colour/BONUS.colour;
   const v=kr===1&&kc===1&&ks===1?pts+late*(rowN*.35+(rowN===4?1.2:0)+colN*.9+(colN===4?3:0)+(col>=0?glN*1.1+(glN===4?4:0):0)):   // the plain game adds up in this exact order: near-ties decide which takes are studied
     pts+late*((rowN*.35+(rowN===4?1.2:0))*kr+(colN*.9+(colN===4?3:0))*kc+(col>=0?glN*1.1+(glN===4?4:0):0)*ks);return p.order||(G.rule&&G.rule.pat)?v+pull(p,r,c,col):v}
 function adjPts2(wall,r,c){const saved=wall[r][c];wall[r][c]=99;const v=adjPts(wall,r,c);wall[r][c]=saved;return v}
@@ -35,9 +35,9 @@ function gainOf(S,seat,m,near){const p=S.pl[seat];const a=m.src<0?S.ctr:S.fac[m.
   let fl=p.floor.length;let v=0;const sun=m.src<0&&S.markerIn==='ctr';const sun0=p.floor.includes(SUN);if(sun){fl++;v+=near?0:.9;v+=rl('sunpay',0)+sw(p,'sun',0);if(p.order)v+=p.order.id==='suns'?1.2:p.order.id==='nosun'?-2:0}v+=sw(p,'take',0)*(n+nj);
   let over=n+nj;if(m.line<5){const L=p.lines[m.line];const room=cap(m.line)-L.length;const put=Math.min(room,over);const nl=L.slice();const add=[];for(let i=0;i<n;i++)add.push(m.c);for(let i=0;i<nj;i++)add.push(PRISM);
     nl.push(...add.slice(0,put));over-=put;v+=lineTerm(S,p,m.line,nl,near)-lineTerm(S,p,m.line,L,near)}
-  const f0=p.floor.length;const fd=floorPenalty(fl+over,p,sun||sun0)-floorPenalty(f0,p,sun0);v+=fd*sw(p,'floor',1);if(!f0&&fl+over)v-=rl('clean',0);if(over&&p.order&&p.order.id==='clean')v-=.8*over;if(nj&&m.line<5)v-=.4*nj;
+  const f0=p.floor.length;const fd=floorPenalty(fl+over,p,sun||sun0)-floorPenalty(f0,p,sun0);v+=fd*sw(p,'floor',1);if(!f0&&fl+over)v-=rl('clean',0);if(over&&p.order&&p.order.id==='clean')v-=.8*over;if(nj&&m.line<5)v-=.4*nj;if(p.style&&m.line>2&&m.line<5)v+=sw(p,'long',0)*(n+nj);
   const K=(AIWS&&AIWS[seat])||AIW;if(K.flex&&m.line<5){let left=0;for(const a of S.fac)left+=a.length;left+=S.ctr.length;left-=n+nj;
-    if(left>0){const L=p.lines[m.line];const nl=L.concat(Array(Math.min(cap(m.line)-L.length,n+nj)).fill(m.c<NC?m.c:PRISM));v+=K.flex*Math.min(1,left/12)*(flexOf(p,m.line,nl)-flexOf(p,m.line,L))}}
+    if(left>0){const L=p.lines[m.line];const nl=L.concat(Array(Math.min(cap(m.line)-L.length,n+nj)).fill(m.c<NC?m.c:PRISM));v+=(p.style?sw(p,'flex',1):1)*K.flex*Math.min(1,left/12)*(flexOf(p,m.line,nl)-flexOf(p,m.line,L))}}
   return v}
 var AIW={flex:.6},AIWS=null;
 // how many more tiles of each glaze my racks could still take (capped), a measure of room to avoid forced breakage

@@ -162,39 +162,31 @@
     ]
   });
 
-  // ---- Journey stage end / start (shared card shell/gx-stage-end.js). Each one plays a real level, sets the final scores, lets the
-  // game's own end-of-level code record and show the card.
+  // ---- journey, orders, Market. Each one plays a real stop, sets the final scores and lets the game's own end record and show it.
   var jWait = function (sel) { return new Promise(function (r) { var t0 = Date.now(), k = setInterval(function () { var e = document.querySelector(sel); if ((e && GXS.vis(e)) || Date.now() - t0 > 9000) { clearInterval(k); r(); } }, 100); }); };
-  var jFill = function (upto) { var st = questState(), T = QUEST.table(); for (var i = 0; i < T.length && T[i].id !== upto; i++) st.stars[T[i].id] = 3; };
-  var jEnd = function (id, you, riv, prep) { return function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} if (prep) prep(); questPlay(id); G.pl[0].score = you; for (var s = 1; s < G.np; s++) G.pl[s].score = riv; finish(); refresh(); return jWait('#gxse .gxse-acts'); }; };
-  var jChecks = function (o) { return [
-    { kind: 'visible', sel: '#gxse .gxse-card', name: 'the result card' },
-    { kind: 'eq', name: 'lit stars = stars earned', a: function () { return document.querySelectorAll('#gxse .gxse-stars li.on').length; }, b: function () { return o.stars; } },
-    { kind: 'text', sel: '#gxse .gxse-go', re: o.go, name: 'primary button' },
-    { kind: 'fn', name: 'one primary button', fn: function () { var n = document.querySelectorAll('#gxse .gxse-go').length; return n === 1 || n + ' primary buttons'; } },
-    { kind: 'fn', name: 'every unearned star says how to earn it', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse .gxse-stars li.off'), function (li) { return !li.querySelector('small'); }); return !bad.length || bad.length + ' without a how'; } },
-    { kind: 'fn', name: 'progress strip marks this level', fn: function () { return !!document.querySelector('#gxse .gxse-strip li.cur') || 'no current node'; } },
-    { kind: 'fn', name: 'buttons >= 44px', fn: function () { var bad = [].filter.call(document.querySelectorAll('#gxse button'), function (b) { var r = b.getBoundingClientRect(); return r.height < 44; }); return !bad.length || bad.length + ' small'; } },
-    { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } }
-  ].concat(o.more || []); };
-  GXS.add({ id: 'sg-jend-win1', name: 'Journey: level won with 1 star', ask: 'Do you see 1 star, why the others are dim, and a big Next level?', seed: 5, when: booted, group: 'Journey',
-    setup: jEnd('1-1', 12, 10), checks: jChecks({ stars: 1, go: /next level/i, more: [{ kind: 'tap', sel: '#gxse .gxse-go', name: 'Next level starts level 1-2 with its goal card', state: function () { return G.quest; }, expect: function (a, b) { return (b === '1-2' && !!document.querySelector('#gxse.gxse-start')) || 'now on ' + b; } }] }) });
-  GXS.add({ id: 'sg-jend-win3', name: 'Journey: level won with 3 stars', ask: 'Do all 3 stars light up with a coin count-up?', seed: 5, when: booted, group: 'Journey',
-    setup: jEnd('1-1', 40, 10), checks: jChecks({ stars: 3, go: /next level/i }) });
-  GXS.add({ id: 'sg-jend-lose', name: 'Journey: level lost', ask: 'Is Try again the big button, with a tip what to change?', seed: 5, when: booted, group: 'Journey',
-    setup: jEnd('1-3', 9, 20), checks: jChecks({ stars: 0, go: /try again/i, more: [{ kind: 'text', sel: '#gxse .gxse-hint', re: /\w{4}/, name: 'a tip what to change' }] }) });
-  GXS.add({ id: 'sg-jend-locked', name: 'Journey: next level locked (boss gate)', ask: 'Does it say what opens the boss?', seed: 5, when: booted, group: 'Journey',
-    setup: jEnd('1-25', 30, 10, function () { jFill('1-25'); var st = questState(); for (var k in st.stars) if (/^1-/.test(k)) st.stars[k] = 1; }),
-    checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /collect 70 stars/i, name: 'what unlocks the boss' }] }) });
-  GXS.add({ id: 'sg-jend-last', name: 'Journey: last level beaten', ask: 'Does it say the journey is complete?', seed: 5, when: booted, group: 'Journey',
-    setup: jEnd('8-B', 60, 10, function () { jFill('8-B'); }), checks: jChecks({ stars: 3, go: /journey map/i, more: [{ kind: 'text', sel: '#gxse .gxse-lock', re: /complete/i, name: 'journey complete line' }] }) });
-  GXS.add({ id: 'sg-jstart', name: 'Journey: level start card', ask: 'Do you know the goal and the 3 stars before you play?', seed: 5, when: booted, group: 'Journey',
-    setup: function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} jFill('1-4'); questPlay('1-4', true); return jWait('#gxse .gxse-go'); },
-    checks: [{ kind: 'text', sel: '#gxse .gxse-goal', re: /win/i, name: 'goal' }, { kind: 'eq', name: '3 stars listed', a: function () { return document.querySelectorAll('#gxse .gxse-stars li').length; }, b: function () { return 3; } },
-      { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector('#gxse .gxse-card')) || 'card cut off'; } },
-      { kind: 'tap', sel: '#gxse .gxse-go', name: 'Play closes the card', state: function () { return GXSE.isOpen(); }, expect: function (a, b) { return (a && !b) || 'card still open'; } }] });
-  GXS.add({ id: 'sg-jmap', name: 'Journey map: current level ringed, stars per level', ask: 'Can you see where you are and your stars?', seed: 5, when: booted, group: 'Journey',
-    setup: function () { try { localStorage.removeItem('sgz_quest1'); } catch (e) {} var st = questState(); st.stars['1-1'] = 3; st.stars['1-2'] = 2; st.stars['1-3'] = 1; questOpen(); return jWait('#qx .qn.cur'); },
-    checks: [{ kind: 'visible', sel: '#qx .qn.cur', name: 'current level ringed' }, { kind: 'eq', name: 'ringed level is 1-4', a: function () { return document.querySelector('#qx .qn.cur').dataset.v; }, b: function () { return '1-4'; } },
-      { kind: 'eq', name: 'stars shown per level', a: function () { return document.querySelectorAll('#qx .qn.done .qs i.on').length; }, b: function () { return 6; } }] });
+  var jState = function (n, more) { var st = SGJ.fresh(); st.told = 1; for (var i = 0; i < n; i++) { st.done[i] = { w: i % 3 ? 1 : -1, n: 1, br: 2 }; st.coins += 5; } JY.set(Object.assign(st, more || {})); };
+  var jEnd = function (i, you, riv) { return function () { jState(i); JY.play(i); G.pl[0].score = you; for (var s = 1; s < G.np; s++) G.pl[s].score = riv; BF.q.length = 0; finish(); BF.q.length = 0; BF.disp = bfClone(G); refresh(); return jWait('.bf-res'); }; };
+  var big = function (sel) { return { kind: 'fn', name: 'buttons >= 44px', fn: function () { var bad = [].filter.call(document.querySelectorAll(sel + ' button'), function (b) { var r = b.getBoundingClientRect(); return r.height && r.height < 43.5; }); return !bad.length || bad.length + ' small: ' + bad[0].textContent; } }; };
+  var fits = function (sel) { return { kind: 'fn', name: 'card fits the screen', fn: function () { return inView(document.querySelector(sel)) || 'card cut off'; } }; };
+  GXS.add({ id: 'sg-jwin', name: 'Journey: stop won', ask: 'Do you read what Tamsin says, what decided it, and is Go on the big button?', seed: 5, when: booted, group: 'Journey', setup: jEnd(3, 40, 10),
+    checks: [{ kind: 'text', sel: '.bf-res .jy-sp', re: /put it back/i, name: 'the story line of this stop' }, { kind: 'text', sel: '.bf-res .bf-rs-why', re: /decided it/i, name: 'what decided it' }, { kind: 'text', sel: '.bf-res .bf-go', re: /^Go on$/, name: 'first button' },
+      { kind: 'eq', name: 'five coins for a new stop', a: function () { return JY.state().coins; }, b: function () { return 20; } }, big('.bf-res'), fits('.bf-res'),
+      { kind: 'tap', sel: '.bf-res .bf-go', name: 'Go on opens the palace with stop 4 tiled', state: function () { return document.querySelectorAll('#jy .jstop.done').length; }, expect: function (x, y) { return y === 4 || y + ' stops tiled'; } }] });
+  GXS.add({ id: 'sg-jlose', name: 'Journey: stop lost', ask: 'Can you try again, and also simply go on?', seed: 5, when: booted, group: 'Journey', setup: jEnd(3, 9, 30),
+    checks: [{ kind: 'text', sel: '.bf-res .bf-go', re: /^Try again$/, name: 'first button' }, { kind: 'text', sel: '.bf-res .bf-rs-tip', re: /Next time: \w{3}/, name: 'one thing to try' }, { kind: 'eq', name: 'a lost stop pays the same coins', a: function () { return JY.state().coins; }, b: function () { return 20; } },
+      { kind: 'tap', sel: '.bf-res [data-jy="on"]', name: 'Go on: losing never blocks, stop 5 is next', state: function () { return (document.querySelector('#jy .jstop.next') || { dataset: {} }).dataset.jy; }, expect: function (x, y) { return y === 'card:4' || 'next is ' + y; } }] });
+  GXS.add({ id: 'sg-jlast', name: 'Journey: the last tile', ask: 'Does the ending say who set the last tile and how many tiles you broke?', seed: 5, when: booted, group: 'Journey', setup: function () { return jEnd(23, 60, 10)().then(function () { GXS.click('.bf-res [data-jy="on"]'); return jWait('#jy .jy-say'); }); },
+    checks: [{ kind: 'text', sel: '#jy .jy-say', re: /You set the last tile[\s\S]*\b46\b/, name: 'the ending counts the broken tiles' }, { kind: 'eq', name: 'the whole palace is tiled', a: function () { return document.querySelectorAll('#jy .jstop.done').length; }, b: function () { return 24; } }] });
+  GXS.add({ id: 'sg-jcard', name: 'Journey: stop card', ask: 'Do you know what is special here and how your rival plays?', seed: 5, when: booted, group: 'Journey', setup: function () { jState(17, { own: { plumb: 1 }, tool: 'plumb' }); JY.map(); JY.card(17); return jWait('#jy .jy-card'); },
+    checks: [{ kind: 'text', sel: '#jy .jy-neu', re: /racks that are not full are emptied/i, name: 'the rule' }, { kind: 'text', sel: '#jy .jy-ri', re: /Umbra: takes the colour you need/, name: 'how the rival plays' }, big('#jy .jy-card'), fits('#jy .jy-card'),
+      { kind: 'tap', sel: '#jy .jy-card footer button', name: 'Play starts the stop with its rule for all and my tool', state: function () { return G && G.rule && G.rule.burn === 1 && G.jy.i === 17 && G.pl[0].tool === 'plumb' && G.pl.every(function (p) { return p.score === 0; }); }, expect: function (x, y) { return y === true || 'not started with the rule'; } }] });
+  GXS.add({ id: 'sg-jmap', name: 'Journey map: the palace', ask: 'Can you see where you are and what is still to do?', seed: 5, when: booted, group: 'Journey', setup: function () { jState(8); JY.map(); return jWait('#jy .jstop.next'); },
+    checks: [{ kind: 'eq', name: 'tiled stops', a: function () { return document.querySelectorAll('#jy .jstop.done').length; }, b: function () { return 8; } }, { kind: 'eq', name: 'next stop', a: function () { return document.querySelector('#jy .jstop.next').dataset.jy; }, b: function () { return 'card:8'; } },
+      { kind: 'fn', name: 'all 24 stops are on the screen at once', fn: function () { var n = [].filter.call(document.querySelectorAll('#jy .jstop'), inView).length; return n === 24 || n + ' of 24'; } }, big('#jy .jy-p2')] });
+  GXS.add({ id: 'sg-market', name: 'Market: buy and give back', ask: 'Is it clear what a tool gives and what it costs?', seed: 5, when: booted, group: 'Journey', setup: function () { jState(4); JY.map(); JY.market(); return jWait('#jy .jy-card.mk'); },
+    checks: [{ kind: 'eq', name: 'every tool says what it costs you', a: function () { return document.querySelectorAll('#jy .jy-it .c').length; }, b: function () { return 6; } }, big('#jy .jy-card'),
+      { kind: 'fn', name: 'giving a thing back returns the full price', fn: function () { var c = JY.state().coins; GXS.click('[data-jy="buy:glove"]'); var d = JY.state().coins, t = JY.state().tool; GXS.click('[data-jy="back:glove"]'); return (c === 20 && d === 12 && t === 'glove' && JY.state().coins === 20 && !JY.state().tool) || [c, d, t, JY.state().coins].join(' '); } }] });
+  GXS.add({ id: 'sg-orders', name: 'Quick game: choose an order', ask: 'Three orders: do you know which one you want?', seed: 5, when: booted, group: 'Quick game', setup: function () { openStart(); GXS.click('[data-ui="start"]'); return jWait('.jy-o'); },
+    checks: [{ kind: 'eq', name: 'three different orders', a: function () { var o = {}; [].forEach.call(document.querySelectorAll('.jy-o b'), function (b) { o[b.textContent] = 1; }); return Object.keys(o).length; }, b: function () { return 3; } }, big('.jy-ord'), fits('.jy-ord'),
+      { kind: 'tap', sel: '.jy-o', name: 'a tap starts the game, the rival has an order too', state: function () { return !!(G && !UI.modal && G.pl[0].order && G.pl[1].order); }, expect: function (x, y) { return y === true || 'no game with two orders'; } }] });
 })();

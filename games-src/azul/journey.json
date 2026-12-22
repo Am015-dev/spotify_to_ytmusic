@@ -16,7 +16,7 @@
  "styles": {
   "greedy":  {"name": "Greedy", "does": "Takes the biggest pile, even when it spills.", "beat": "Leave a big pile that does not fit: it lands on the floor."},
   "columns": {"name": "Column builder", "does": "Builds tall columns and waits for the end.", "beat": "Fill a wall row early, before the columns are done."},
-  "careful": {"name": "Careful", "does": "Never spills. Takes small, safe piles.", "beat": "Take big piles for racks 4 and 5: small piles score slowly."},
+  "careful": {"name": "Careful", "does": "Hates to spill. Takes small, safe piles.", "beat": "Take big piles for racks 4 and 5: small piles score slowly."},
   "spoiler": {"name": "Spoiler", "does": "Takes the colour you need.", "beat": "Start several racks in different colours, so one lost pile does not hurt."},
   "colours": {"name": "Colour collector", "does": "Wants all five tiles of one colour.", "beat": "See which colour it is, and take one tile of it early."}
  },
@@ -51,12 +51,12 @@
   {"name": "Someone began this wall", "who": "garnet", "say": "These walls were begun long ago. Go on from there.",
    "rivals": ["garnet"], "rule": {"start": 3}, "neu": "Everyone starts with the same three blue tiles on the wall.", "won": ["guide", "I know the hand that set those tiles. Ask me another day."], "lost": ["guide", "I know the hand that set those tiles. Ask me another day."]},
   {"name": "Clean work or none", "boss": 1, "who": "garnet", "say": "One of you gets the sun wall. I count clean floors.",
-   "rivals": ["garnet"], "rule": {"clean": 3}, "neu": "A round with nothing on your floor pays 3 points.", "won": [null, "The sun wall is yours. In the morning Tamsin's bench is empty."], "lost": [null, "Garnet still gives you the wall. In the morning Tamsin's bench is empty."]},
+   "rivals": ["garnet"], "rtool": ["apron"], "rule": {"clean": 3}, "neu": "A round with nothing on your floor pays 3 points.", "won": [null, "The sun wall is yours. In the morning Tamsin's bench is empty."], "lost": [null, "Garnet still gives you the wall. In the morning Tamsin's bench is empty."]},
 
   {"name": "Light through glass", "who": "umbra", "say": "Looking for your friend? Play me first, in my light.",
    "rivals": ["umbra"], "ex": {"prism": true}, "neu": "Prism tiles join the sack. A prism fits any rack.", "won": ["umbra", "You have Ochre's hands. Poor you."], "lost": ["umbra", "You play like Ochre. Far too kindly."]},
   {"name": "Tamsin in black", "who": "tamsin", "say": "He chose you, so Umbra chose me. I know every rack you like.",
-   "rivals": ["tamsin"], "rstyle": ["spoiler"], "neu": "Tamsin has changed: now she takes the colour you need.", "won": [null, "Tamsin goes without a word. She forgets her scarf."], "lost": ["tamsin", "Now write my name down, Garnet."]},
+   "rivals": ["tamsin"], "rtool": ["glove"], "rstyle": ["spoiler"], "neu": "Tamsin has changed: now she takes the colour you need.", "won": [null, "Tamsin goes without a word. She forgets her scarf."], "lost": ["tamsin", "Now write my name down, Garnet."]},
   {"name": "The long wall", "who": "umbra", "say": "One row is nothing. In my garden we go on.",
    "rivals": ["umbra"], "rule": {"endrows": 2}, "neu": "The game ends when someone has two full rows.", "won": ["umbra", "You can wait. She never could."], "lost": ["umbra", "You hurried. So did she, once."]},
   {"name": "Four corner stones", "who": "garnet", "say": "I came for Tamsin. She will not see me, so I wrote her a letter.",
@@ -77,7 +77,7 @@
   {"name": "The night before", "who": "guide", "say": "A sun is set from the top down. Tonight we practise that.",
    "rivals": ["garnet", "umbra"], "ex": {"gray": true}, "rule": {"endcol": 1}, "neu": "A full column ends the game, not a full row.", "won": ["guide", "I kept every tile you broke. There are {n}."], "lost": ["guide", "I kept every tile you broke. There are {n}."]},
   {"name": "The last tile", "boss": 1, "who": "tamsin", "say": "One of us sets the last tile. Let us play for it, like the first day.",
-   "rivals": ["tamsin"], "rstyle": [""], "ex": {"gray": true}, "rule": {"pat": "sun", "patpay": 10}, "neu": "The middle wall tile and its four neighbours make a sun: that pays 10 points.", "won": ["tamsin", "Up you go. I hold the ladder."], "lost": ["tamsin", "Hold the ladder for me?"]}
+   "rivals": ["tamsin"], "rtool": ["tongs"], "rstyle": [""], "ex": {"gray": true}, "rule": {"pat": "sun", "patpay": 10}, "neu": "The middle wall tile and its four neighbours make a sun: that pays 10 points.", "won": ["tamsin", "Up you go. I hold the ladder."], "lost": ["tamsin", "Hold the ladder for me?"]}
  ],
  "endings": {
   "won":    "You set the last tile, and Tamsin holds the ladder.",
@@ -86,12 +86,12 @@
   "mended": "Ochre mended the sun with the {n} tiles you broke, and gold runs through the cracks. No other sun looks like it."
  },
  "tools": [
-  {"id": "tongs",  "name": "Long tongs", "price": 8, "good": "Once a game, swap a kiln tile with a middle tile.", "cost": "Your floor costs 1 more in every round you break something."},
+  {"id": "tongs",  "name": "Long tongs", "price": 8, "good": "Once a game, swap a kiln tile with a middle tile.", "cost": "The Sun token costs you 1 more."},
   {"id": "glove",  "name": "Kiln glove", "price": 8, "good": "Once a game, the tiles you do not take stay in their kiln.", "cost": "Full columns pay you 6, not 7."},
   {"id": "sponge", "name": "Wet sponge", "price": 8, "good": "Once a game, empty one of your racks.", "cost": "Full rows pay you nothing."},
-  {"id": "plumb",  "name": "Plumb line", "price": 8, "good": "Full columns pay you 10, not 7.", "cost": "Whole colours pay you 4, not 10."},
+  {"id": "plumb",  "name": "Plumb line", "price": 8, "good": "Full columns pay you 9, not 7.", "cost": "Whole colours pay you 6, not 10."},
   {"id": "wheel",  "name": "Colour wheel", "price": 8, "good": "Whole colours pay you 16, not 10.", "cost": "Full columns pay you 5, not 7."},
-  {"id": "apron",  "name": "Thick apron", "price": 8, "good": "The first tile on your floor each round costs nothing.", "cost": "Full columns pay you 3, and full rows nothing."}
+  {"id": "apron",  "name": "Thick apron", "price": 8, "good": "In three rounds of a game, your first floor tile costs nothing.", "cost": "Full columns pay you 6, and full rows nothing."}
  ],
  "looks": [
   {"id": "tile-garden", "kind": "tile", "name": "Garden tiles", "price": 10},
@@ -105,27 +105,26 @@
   {"id": "table-walnut", "kind": "table", "name": "Walnut bench", "price": 8}
  ],
  "orders": [
-  {"id": "blue", "name": "A blue sea", "text": "Set all five blue tiles.", "pay": 6},
-  {"id": "yellow", "name": "Five suns", "text": "Set all five yellow tiles.", "pay": 6},
-  {"id": "red", "name": "A rose garden", "text": "Set all five red tiles.", "pay": 6},
-  {"id": "black", "name": "Night sky", "text": "Set all five black tiles.", "pay": 6},
-  {"id": "snow", "name": "First frost", "text": "Set all five snowflake tiles.", "pay": 6},
-  {"id": "corners", "name": "Corner stones", "text": "Set all four corners of your wall.", "pay": 6},
-  {"id": "sun", "name": "A small sun", "text": "Set the middle tile and its four neighbours.", "pay": 6},
-  {"id": "square", "name": "The hearth", "text": "Fill the nine middle spaces of your wall.", "pay": 6},
-  {"id": "stairs", "name": "The staircase", "text": "Set the slanting line from bottom left to top right.", "pay": 6},
-  {"id": "left", "name": "Door post", "text": "Fill the first column.", "pay": 6},
-  {"id": "right", "name": "Far post", "text": "Fill the last column.", "pay": 6},
-  {"id": "mid", "name": "The chimney", "text": "Fill the middle column.", "pay": 6},
-  {"id": "cols2", "name": "Two pillars", "text": "Fill any two columns.", "pay": 6},
-  {"id": "row5", "name": "The threshold", "text": "Fill the fifth wall row.", "pay": 6},
-  {"id": "rows2", "name": "Two shelves", "text": "Fill any two rows.", "pay": 6},
-  {"id": "clean", "name": "Clean hands", "text": "Break at most 3 tiles in the whole game.", "pay": 6},
-  {"id": "big", "name": "One great tile", "text": "Set one tile that scores 8 points or more.", "pay": 6},
-  {"id": "nosun", "name": "In the shade", "text": "Take the Sun token at most once.", "pay": 6},
+  {"id": "blue", "name": "A blue sea", "text": "Set four blue tiles.", "pay": 10},
+  {"id": "yellow", "name": "Four suns", "text": "Set four yellow tiles.", "pay": 10},
+  {"id": "red", "name": "A rose garden", "text": "Set four red tiles.", "pay": 11},
+  {"id": "black", "name": "Night sky", "text": "Set four black tiles.", "pay": 11},
+  {"id": "snow", "name": "First frost", "text": "Set four snowflake tiles.", "pay": 10},
+  {"id": "corners", "name": "Corner stones", "text": "Set three corners of your wall.", "pay": 6},
+  {"id": "sun", "name": "A small sun", "text": "Set four of these: the middle tile and its four neighbours.", "pay": 7},
+  {"id": "square", "name": "The hearth", "text": "Set six of the nine middle spaces.", "pay": 6},
+  {"id": "stairs", "name": "The staircase", "text": "Set four tiles on the slanting line.", "pay": 8},
+  {"id": "left", "name": "Door post", "text": "Set four tiles in the first column.", "pay": 7},
+  {"id": "right", "name": "Far post", "text": "Set four tiles in the last column.", "pay": 7},
+  {"id": "mid", "name": "The chimney", "text": "Set four tiles in the middle column.", "pay": 7},
+  {"id": "col1", "name": "One pillar", "text": "Fill any column.", "pay": 15},
+  {"id": "row5", "name": "The threshold", "text": "Set two tiles in the fifth row.", "pay": 15},
+  {"id": "rows2", "name": "Two shelves", "text": "Fill any two rows.", "pay": 8},
+  {"id": "clean", "name": "Clean hands", "text": "Break at most 9 tiles in the whole game.", "pay": 15},
+  {"id": "big", "name": "One great tile", "text": "Set one tile that scores 7 points or more.", "pay": 5},
+  {"id": "nosun", "name": "In the shade", "text": "Take the Sun token at most twice.", "pay": 15},
   {"id": "suns", "name": "Sun lover", "text": "Take the Sun token three times.", "pay": 6},
-  {"id": "many", "name": "A full crate", "text": "Have 16 tiles on your wall.", "pay": 6},
-  {"id": "pairs", "name": "Two of each", "text": "Have at least two tiles of every colour on your wall.", "pay": 6},
-  {"id": "ender", "name": "Last word", "text": "Be the one who ends the game with a full row.", "pay": 6}
+  {"id": "many", "name": "A full crate", "text": "Have 16 tiles on your wall.", "pay": 12},
+  {"id": "trios", "name": "Three of each", "text": "Have three tiles each of four colours.", "pay": 5}
  ]
 }

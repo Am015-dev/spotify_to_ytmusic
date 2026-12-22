@@ -1,7 +1,7 @@
 // Simulated games on all cores. play(o,seed): one game; every seat is a bot, seat 0 stands for the player.  run(list of [key,o,seeds from,to]) -> {key:{n,win,...}}
 'use strict';
 const {Worker,isMainThread,parentPort,workerData}=require('worker_threads'),os=require('os');
-function play(o,seed){const e=require('./harness').eng();e.rng.s=(seed*2654435761)>>>0;e.setSeed((seed*7919)^0x51ab);
+function play(o,seed){const e=require('./harness').eng();if(o.style&&String(o.style[0]).startsWith('plan:')&&!e.STYLE[o.style[0]])e.STYLE[o.style[0]]=require('./styles.sim.js').PLAN[o.style[0].slice(5)]||{};e.rng.s=(seed*2654435761)>>>0;e.setSeed((seed*7919)^0x51ab);
   e.newGame(Object.assign({},o,{seats:Array(o.np).fill('ai')}));const g=e.G;let n=0;while(!g.over&&n++<900){const r=e.performMove(e.aiMove());if(!r.success)throw new Error(r.error)}
   if(!g.over)throw new Error('endless game '+JSON.stringify(o));const p=g.pl[0],w=g.over.win.includes(0);
   return {win:w?1/g.over.win.length:0,score:p.score,riv:Math.max(...g.pl.slice(1).map(q=>q.score)),rounds:g.round,broke:p.tr.broke,moves:n,order:p.st.order>0?1:0,used:p.tu}}

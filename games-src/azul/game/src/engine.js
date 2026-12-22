@@ -15,18 +15,21 @@ function srcName(src){return src<0?'the middle':'kiln '+(src+1)}
 // G.rule: row set col (end bonuses) floorx sunpay lone rounds endrows endcol start clean burn pat+patpay tool
 const rl=(k,d)=>G&&G.rule&&G.rule[k]!=null?G.rule[k]:d;
 // what a tool changes for its owner (tuned with sim/tools.sim.js: win rate with and without within 5 points)
-const TOOLS={tongs:{act:1,floor:1},glove:{act:1,col:-1},sponge:{act:1,row:-2},plumb:{col:3,colour:-6},wheel:{colour:6,col:-2},apron:{col:-4,row:-2}};
+const TOOLS={tongs:{act:1,sun:1},glove:{act:1,col:-1},sponge:{act:1,row:-2},plumb:{col:2,colour:-4},wheel:{colour:6,col:-2},apron:{uses:3,col:-1,row:-2}};
 function bonusOf(p){const t=TOOLS[p&&p.tool]||{};return {row:Math.max(0,rl('row',BONUS.row)+(t.row||0)),col:Math.max(0,rl('col',BONUS.col)+(t.col||0)),colour:Math.max(0,rl('set',BONUS.colour)+(t.colour||0))}}
 const PAT={corners:[[0,0],[0,4],[4,0],[4,4]],heart:[[2,2]],sun:[[2,2],[1,2],[3,2],[2,1],[2,3]],square:[1,2,3].flatMap(r=>[1,2,3].map(c=>[r,c])),stairs:[0,1,2,3,4].map(r=>[r,4-r]),
   left:[0,1,2,3,4].map(r=>[r,0]),mid:[0,1,2,3,4].map(r=>[r,2]),right:[0,1,2,3,4].map(r=>[r,4]),row5:[0,1,2,3,4].map(c=>[4,c])};
 const OCOL={blue:0,yellow:1,red:2,black:3,snow:4};
 const wallN=(p,f)=>p.wall.reduce((a,row)=>a+row.filter(f).length,0);
 function fullCols(p){return [0,1,2,3,4].filter(c=>p.wall.every(row=>row[c]>=0)).length}
-// how far an order or pattern is: [have, need]; the last three are kept or broken, not collected
-function orderState(p,id){if(PAT[id])return [PAT[id].filter(([r,c])=>p.wall[r][c]>=0).length,PAT[id].length];if(OCOL[id]!=null)return [wallN(p,v=>v===OCOL[id]),5];const t=p.tr;
-  switch(id){case 'cols2':return [Math.min(2,fullCols(p)),2];case 'rows2':return [Math.min(2,fullRows(p)),2];case 'big':return [Math.min(8,t.big),8];case 'suns':return [Math.min(3,t.suns),3];case 'many':return [Math.min(16,wallN(p,v=>v>=0)),16];
-    case 'pairs':return [[0,1,2,3,4].filter(k=>wallN(p,v=>eff(v)===k)>=2).length,5];case 'ender':return [t.ended?1:0,1];case 'clean':return [t.broke<=3?1:0,1];case 'nosun':return [t.suns<=1?1:0,1]}return [0,1]}
+// how many an ORDER asks for (a pattern as the rule of a stop asks for all of it); tuned with sim/orders.sim.js so that each is a real plan, not luck
+const NEED={corners:3,sun:4,square:6,stairs:4,left:4,mid:4,right:4,row5:2,colour:4,big:7,suns:3,many:16,trios:4,clean:9,nosun:2};
+// how far an order is: [have, need]; clean and nosun are kept or broken, not collected
+function orderState(p,id){if(PAT[id])return [Math.min(NEED[id],PAT[id].filter(([r,c])=>p.wall[r][c]>=0).length),NEED[id]];if(OCOL[id]!=null)return [Math.min(NEED.colour,wallN(p,v=>v===OCOL[id])),NEED.colour];const t=p.tr;
+  switch(id){case 'col1':return [Math.min(1,fullCols(p)),1];case 'rows2':return [Math.min(2,fullRows(p)),2];case 'big':return [Math.min(NEED.big,t.big),NEED.big];case 'suns':return [Math.min(NEED.suns,t.suns),NEED.suns];case 'many':return [Math.min(NEED.many,wallN(p,v=>v>=0)),NEED.many];
+    case 'trios':return [Math.min(NEED.trios,[0,1,2,3,4].filter(k=>wallN(p,v=>eff(v)===k)>=3).length),NEED.trios];case 'clean':return [t.broke<=NEED.clean?1:0,1];case 'nosun':return [t.suns<=NEED.nosun?1:0,1]}return [0,1]}
 const orderDone=(p,id)=>{const [a,b]=orderState(p,id);return a>=b};
+const patDone=(p,id)=>PAT[id].every(([r,c])=>p.wall[r][c]>=0);
 function gain(p,pts,key,why,text){p.score+=pts;p.st[key]+=pts;lg(`${p.nm} ${text}: +${pts}.`,'good');fx(key==='order'?'order':'extra',{p:p.i,pts,why})}
 function gameEnds(S){const n=rl('rounds',0);if(n)return S.round>=n;if(rl('endcol',0))return S.pl.some(p=>fullCols(p)>0);return S.pl.some(p=>fullRows(p)>=rl('endrows',1))}
 // tools used once a game, before a take: the turn goes on afterwards (the glove is a take with gl:1, see performMove)
@@ -106,10 +109,10 @@ function placeWall(p,r,c){const L=p.lines[r];const lc=lineColour(L);const k=L.in
   p.wall[r][c]=v;G.lid.push(...L);p.lines[r]=[];const pts=adjPts(p.wall,r,c);p.score+=pts;p.st.place+=pts;if(G.rsum){G.rsum[p.i].place+=pts;G.rsum[p.i].n++}if(pts>p.tr.big)p.tr.big=pts;if(pts>G.stats.maxChain)G.stats.maxChain=pts;
   lg(`${p.nm} sets a ${k>=0?'Prism':TNAME[lc]} tile in wall row ${r+1}${G.ex.gray||lc<0?', column '+(c+1):''}: +${pts}.`,'good');fx('wall',{p:p.i,r,c,pts,run:runsAt(p.wall,r,c)})}
 // n tiles on the floor of player p (without p: the plain rule). sun: the Sun token is one of them
-function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0)n--}for(let i=0;i<Math.min(7,n);i++)s+=FLOOR[i];
-  if(rl('floorx',1)!==1)s*=rl('floorx',1);if(own>0&&p.tool==='tongs')s-=TOOLS.tongs.floor;return s}
+function floorPenalty(n,p,sun){let s=0,own=0;if(p){if(sun===undefined)sun=p.floor.includes(SUN);own=n-(sun?1:0);if(p.tool==='apron'&&own>0&&p.tu<TOOLS.apron.uses)n--}for(let i=0;i<Math.min(7,n);i++)s+=FLOOR[i];
+  if(rl('floorx',1)!==1)s*=rl('floorx',1);if(sun&&p&&p.tool==='tongs')s-=TOOLS.tongs.sun;return s}
 function scoreFloors(){for(const p of G.pl){if(!p.floor.length){if(rl('clean',0))gain(p,rl('clean',0),'extra','clean','has a clean floor');continue}const pen=floorPenalty(p.floor.length,p);const loss=Math.min(p.score,-pen);p.score-=loss;p.st.floor-=loss;if(G.rsum){const R=G.rsum[p.i];R.floor-=loss;R.pen=pen;R.nb=p.floor.length;R.sun=p.floor.includes(SUN)}
-    if(p.floor.includes(SUN)){G.first=p.i;if(rl('sunpay',0))gain(p,rl('sunpay',0),'extra','sun','holds the Sun token')}const tiles=p.floor.filter(t=>t!==SUN);G.lid.push(...tiles);
+    if(p.floor.includes(SUN)){G.first=p.i;if(rl('sunpay',0))gain(p,rl('sunpay',0),'extra','sun','holds the Sun token')}const tiles=p.floor.filter(t=>t!==SUN);if(p.tool==='apron'&&tiles.length&&p.tu<TOOLS.apron.uses)p.tu++;G.lid.push(...tiles);
     lg(`${p.nm} loses ${-pen} for floor${loss<-pen?` (only ${loss}: a score never drops below 0)`:''}.`,'bad');p.floor=[]}
   if(G.markerIn!=='ctr')G.markerIn='ctr'}
 function fullRows(p){return p.wall.filter(row=>row.every(v=>v>=0)).length}
@@ -120,7 +123,7 @@ function endBonus(p){let rows=0,cols=0,colours=0;for(let r=0;r<5;r++)if(p.wall[r
 function finish(){if(G.over)return;for(const p of G.pl){const b=endBonus(p),B=bonusOf(p);p.tr.ended=(rl('endcol',0)?b.cols:b.rows)>0?1:0;p.st.rows=b.rows*B.row;p.st.cols=b.cols*B.col;p.st.colours=b.colours*B.colour;p.score+=p.st.rows+p.st.cols+p.st.colours;p.fr=b.rows;
     G.stats.rows+=b.rows;G.stats.cols+=b.cols;G.stats.colours+=b.colours;
     if(b.rows+b.cols+b.colours)lg(`${p.nm} earns end bonuses: ${b.rows} row${b.rows===1?'':'s'} (+${p.st.rows}), ${b.cols} column${b.cols===1?'':'s'} (+${p.st.cols}), ${b.colours} full colour${b.colours===1?'':'s'} (+${p.st.colours}).`,'good');
-    if(G.rule&&G.rule.pat&&orderDone(p,G.rule.pat))gain(p,G.rule.patpay,'extra','pat','has the pattern of this stop');if(p.order&&orderDone(p,p.order.id))gain(p,p.order.pay,'order','order','kept the order')}
+    if(G.rule&&G.rule.pat&&patDone(p,G.rule.pat))gain(p,G.rule.patpay,'extra','pat','has the pattern of this stop');if(p.order&&orderDone(p,p.order.id))gain(p,p.order.pay,'order','order','kept the order')}
   const sc=G.pl.slice().sort((a,b)=>b.score-a.score||b.fr-a.fr);const top=sc[0];const winners=sc.filter(p=>p.score===top.score&&p.fr===top.fr);
   G.over={scores:sc.map(p=>({p:p.i,s:Object.assign({total:p.score,fr:p.fr},p.st)})),win:winners.map(w=>w.i),tie:sc.filter(p=>p.score===top.score).length>1};G.winner=winners.map(w=>w.nm).join(' & ');
   G.winText=`${G.winner} ${winners.length>1?'share the win':'wins'} with ${top.score} points${G.over.tie&&winners.length===1?' (more finished rows breaks the tie)':''}.`;G.phase='over';G.wt=null;lg(' '+G.winText,'big');fx('win')}
