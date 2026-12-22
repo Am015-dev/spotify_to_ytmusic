@@ -1,10 +1,10 @@
-// Wildhaven zoo-map geometry: hex grid (odd rows shifted right), neighbours, borders, building placements with rotation.
-// Pure and DOM-free. Cell key = "row,col".
+// Wildhaven zoo-map geometry: flat-top hex grid, 9 columns (odd columns sit half a space higher: 7 spaces, the others 6), neighbours, borders, building placements with rotation.
+// Pure and DOM-free. Cell key = "row,col", row counted inside its column.
 var WH_MAP = (function () {
   var D = (typeof module !== 'undefined' && typeof require === 'function') ? require('./data.js') : WH_DATA;
   var DIRS = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
-  function toAx(r, c) { return [c - ((r - (r & 1)) >> 1), r]; }
-  function toOff(q, r) { return [r, q + ((r - (r & 1)) >> 1)]; }
+  function toAx(r, c) { return [c, r - ((c + (c & 1)) >> 1)]; }
+  function toOff(q, r) { return [r + ((q + (q & 1)) >> 1), q]; }
   var cache = {};
   function info(mapId) {
     if (cache[mapId]) return cache[mapId];
@@ -13,6 +13,7 @@ var WH_MAP = (function () {
     m.rows.forEach(function (row, r) {
       for (var c = 0; c < row.length; c++) { var ch = row[c]; if (ch === '-') continue; var k = r + ',' + c; cells[k] = { k: k, r: r, c: c, t: ch, bonus: m.bonus[k] || null }; keys.push(k); }
     });
+    Object.keys(m.extra || {}).forEach(function (k) { var a = k.split(',').map(Number); cells[k] = { k: k, r: a[0], c: a[1], t: m.extra[k], bonus: null }; keys.push(k); });   // a place printed beside the grid (dock, study house)
     var nb = {};
     keys.forEach(function (k) {
       var a = toAx(cells[k].r, cells[k].c), l = [];
@@ -21,7 +22,7 @@ var WH_MAP = (function () {
     });
     var buildable = function (k) { var t = cells[k].t; return t === '.' || t === '2'; };   // map features (T O K H I) are never building spaces
     var border = {};
-    keys.forEach(function (k) { if (buildable(k) && nb[k].length < 6) border[k] = true; });
+    keys.forEach(function (k) { if (buildable(k) && nb[k].filter(function (n) { return !(m.extra || {})[n]; }).length < 6) border[k] = true; });
     var I = { id: mapId, m: m, cells: cells, keys: keys, nb: nb, border: border, buildable: buildable, place: {} };
     cache[mapId] = I; return I;
   }
