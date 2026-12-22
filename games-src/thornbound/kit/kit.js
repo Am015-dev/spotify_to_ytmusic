@@ -821,10 +821,10 @@ TB.map = function (opts) {
       else s += '<rect x="3" y="30" width="' + pw + '" height="' + ph + '" rx="3" fill="' + P.main + '"/><g transform="translate(' + sw / 2 + ' ' + (sh - 24) + ') scale(.5)">' + emblem(f, P.glyph) + '</g>';
       s += '<rect x="1.5" y="1.5" width="' + (sw - 3) + '" height="' + (sh - 3) + '" rx="4" fill="none" stroke="' + P.main + '" stroke-width="3"/>';
       s += '<text x="' + sw / 2 + '" y="25" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="' + (String(v).length > 1 ? 23 : 27) + '" fill="' + P.dark + '">' + esc(v) + '</text>'; }
+    if (st.loser) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     s += '</g>';
     if (st.winner) s += '<rect x="-3" y="-3" width="' + (sw + 6) + '" height="' + (sh + 6) + '" rx="7" fill="none" stroke="#ffe9a0" stroke-width="3.4" class="tb-win"/>';
     if (st.count > 1) s += '<g transform="translate(' + (sw - 3) + ' 6)"><circle r="13" fill="#1b0b10" stroke="url(#tb-gold)" stroke-width="1.8"/><text y="6.6" text-anchor="middle" font-family="' + DISPLAY + '" font-weight="700" font-size="19" fill="#f6e6b4">' + st.count + '</text></g>';
-    if (st.loser) s += '<rect width="' + sw + '" height="' + sh + '" rx="5" fill="#000" opacity=".5"/>';
     return s;
   }
   function drawSlot(locId, si) { var el = slotEls[locId + '|' + si]; if (el) el.innerHTML = slotMarkup(locId, si); }
