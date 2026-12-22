@@ -53,18 +53,19 @@ function cardWhat(c) {
 var CITY_R = 21, CAP_R = 29, PC = 43;   // city plate, capital plate, wooden piece
 var L = {};     // svg layers
 var GEO = {};   // route geometry: rid -> {A, B, cx, cy, mx, my}; (mx, my) is the stop where a cart or ship stands
-var PPOS = {};  // region plaques (centre)
+var PPOS = {};  // region plaques (centre), placed by hand clear of every city, name and house plot (tools/label-check.js)
+var PLAQUE = { caledra: [108, 156], aurenia: [210, 296], iberra: [125, 338], silvana: [452, 79], latria: [349, 320], numara: [351, 489], carpia: [697, 121], thessia: [692, 329], syrtica: [628, 460], anatra: [894, 229], levantia: [890, 358], nilora: [738, 474] };
 var LPOS = {};  // city names (centre)
 function plaqueW(pv) { return 38 + pv.n.length * 9; }
 function hitArea(a, b) { var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w * h : 0; }
 function boxAt(x, y, w, h) { return [x - w / 2, y - h / 2, x + w / 2, y + h / 2]; }
 function capSpot(pi, t) { return { x: pi ? 53 : -53, y: t === 'L' ? -19 : 23 }; }   // piles at a city: yours left, the rival's right, carts above ships
-// where stops, plaques and names go so that nothing covers anything else (greedy, a few passes; same result every time)
+// where stops and names go so that nothing covers anything else (greedy, a few passes; same result every time)
 function layoutBoard() {
   if (GEO.done) return;
   var solid = [];
   D.CITIES.forEach(function (c) {
-    if (c.id === D.CAPITAL) { solid.push(boxAt(c.x, c.y, 60, 60)); [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 2, 40, 82)); }); return; }
+    if (c.id === D.CAPITAL) { solid.push(boxAt(c.x, c.y, 60, 60)); [0, 1].forEach(function (pi) { solid.push(boxAt(c.x + capSpot(pi, 'L').x, c.y + 3, 46, 94)); }); return; }
     solid.push(boxAt(c.x, c.y, 44, 44), boxAt(c.x, c.y - 28, 80, 36));   // plate, two house plots
   });
   var stops = {};
@@ -91,22 +92,17 @@ function layoutBoard() {
     var best = null;
     cands.forEach(function (p) {
       var b = boxAt(p[0], p[1], w, h), s = p[2] || 0;
-      if (b[0] < 12 || b[1] < 20 || b[2] > VTART.W - 12 || b[3] > VTART.H - 20) s += 20000;
-      taken.forEach(function (o) { s += hitArea(b, o) * 8; }); stopBoxes.forEach(function (o) { s += hitArea(b, o) * (h > 20 ? 1 : 0.15); });
+      if (b[0] < 12 || b[1] < 20 || b[2] > VTART.W - 8 || b[3] > VTART.H - 16) s += 1e6;
+      taken.forEach(function (o) { s += hitArea(b, o) * 15; }); stopBoxes.forEach(function (o) { s += hitArea(b, o) * 0.04; });
       if (!best || s < best.s) best = { s: s, x: p[0], y: p[1], b: b };
     });
     taken.push(best.b); return best;
   }
   D.CITIES.forEach(function (c) {
     var cap = c.id === D.CAPITAL, w = c.n.length * 9 + 4, r = cap ? CAP_R : CITY_R;
-    LPOS[c.id] = place([[c.x, c.y + r + 12], [c.x + r + w / 2 + 4, c.y + 8, 30], [c.x - r - w / 2 - 4, c.y + 8, 30], [c.x + w / 2, c.y + r + 12, 30], [c.x - w / 2, c.y + r + 12, 30], [c.x + w / 2 + r - 6, c.y + r + 2, 40], [c.x - w / 2 - r + 6, c.y + r + 2, 40], [c.x, c.y - 53, 900]], w, 18);
+    LPOS[c.id] = place([[c.x, c.y + r + 12], [c.x + r + w / 2 + 4, c.y + 8, 30], [c.x - r - w / 2 - 4, c.y + 8, 30], [c.x + w / 2, c.y + r + 12, 30], [c.x - w / 2, c.y + r + 12, 30], [c.x + w / 2 + r - 6, c.y + r + 2, 40], [c.x - w / 2 - r + 6, c.y + r + 2, 40], [c.x, c.y - 53, 900]], w, 21);
   });
-  D.PROVS.forEach(function (pv) {
-    var cs = D.CITIES.filter(function (c) { return c.p === pv.id; }), x = 0, y = 0, cands = [];
-    cs.forEach(function (c) { x += c.x / cs.length; y += c.y / cs.length; });
-    for (var rr = 0; rr <= 130; rr += 10) for (var a = 0; a < 20; a++) cands.push([x + rr * Math.cos(a * Math.PI / 10), y + rr * Math.sin(a * Math.PI / 10), rr * 6]);
-    PPOS[pv.id] = place(cands, plaqueW(pv) + 4, 36);
-  });
+  D.PROVS.forEach(function (pv) { PPOS[pv.id] = { x: PLAQUE[pv.id][0], y: PLAQUE[pv.id][1] }; });
   GEO.done = true;
 }
 function buildMap() {
@@ -333,7 +329,7 @@ function renderStore() {
   var h = '<button type="button" class="storebtn" id="storeb" aria-label="Your storehouse: ' + used + ' of ' + D.SLOTS + ' spaces used">';
   D.GOODS.forEach(function (g) { h += pile(gIcon(g), p.goods[g], cap1(D.GOOD_NAME[g]) + ': you hold ' + p.goods[g] + '. Worth ' + D.PRICE[g] + ' coins each'); });
   [['L', 'cart', 'carts'], ['S', 'ship', 'ships']].forEach(function (k) { var n = p.cols.filter(function (c) { return !c.at && c.t === k[0]; }).length; h += pile(pIcon(k[1], pi), n, word(n, k[1], k[2]) + ' waiting. The Settler puts them on the map'); });
-  h += '<span class="room" data-tip="' + used + ' of ' + D.SLOTS + ' storehouse spaces used"><b>' + used + '/' + D.SLOTS + '</b>full</span><span class="coins" data-engine="G.pl.' + pi + '.coins" data-tip="You have ' + word(p.coins, 'coin', 'coins') + '">' + COIN + '<b>' + p.coins + '</b></span></button>';
+  h += '<span class="room" data-tip="' + used + ' of ' + D.SLOTS + ' storehouse spaces used"><b>' + used + '/' + D.SLOTS + '</b>full</span><span class="coins" data-engine="G.pl[' + pi + '].coins" data-tip="You have ' + word(p.coins, 'coin', 'coins') + '">' + COIN + '<b>' + p.coins + '</b></span></button>';
   $('#store').innerHTML = h;
 }
 function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }

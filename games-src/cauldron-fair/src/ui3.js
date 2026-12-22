@@ -99,13 +99,21 @@ function playEvents(first) {
 function aiOK() { return !(typeof NET !== 'undefined' && NET.on && !isHost()); }
 function schedule() {
   if (!G || !UI.started || G.phase === 'over' || !aiOK()) return;
-  const pend = CF.pending(G);
+  let pend = CF.pending(G); const brew = G.phase === 'brew';
+  if (!UI.sim && G.phase !== 'eval') {                                      // one thing at a time: the makers brew after you, one maker after the other
+    if ($('#goalcard.dayc')) return;                                          // a card is being read (closing it calls schedule() again)
+    const online = typeof NET !== 'undefined' && NET.on;
+    if (brew && !online && G.round !== LASTD() && pend.some(s => !G.players[s].ai)) return;   // the last day is secret and simultaneous: no waiting there
+    if (Object.keys(UI.tm).some(k => UI.tm[k])) return;
+    if (!(brew && G.round === LASTD())) { const f = UI.autoF && pend.indexOf(UI.focus) >= 0 && G.players[UI.focus].ai ? UI.focus : pend.find(s => G.players[s].ai); pend = f == null ? [] : [f]; }
+  }
   for (const s of pend) {
     const p = G.players[s]; if (!p.ai || UI.tm[s]) continue;
     if (UI.rsOpen && G.phase !== 'eval' && !UI.sim) continue;               // hold the next day until the report is closed
     if (UI.mode === 'guided' && (UI.tip && UI.tip.block) && !UI.sim) continue;
     if (UI.sim) { aiStep(s); continue; }
-    let d = AIDELAY * (0.55 + Math.random() * 0.9); if (G.phase === 'brew' && p.st === 'draw' && p.pot.length === 0) d *= 0.7; if (G.phase !== 'brew') d *= 0.6; if (UI.fastAI && G.phase === 'brew') d = 110;
+    let d = AIDELAY * (G.phase === 'eval' ? .6 : 2); if (UI.fastAI && brew) d = Math.min(d, 420);   // 1.3 s a step at Normal speed; a tap hurries
+    if (brew && typeof BF !== 'undefined') { const hold = Math.max(0, BF.fxUntil - Date.now()); d = hold ? hold + d * .6 : d; }   // the board changes hands, then the first chip
     const seq = UI.seq; UI.tm[s] = setTimeout(() => { UI.tm[s] = 0; if (seq !== UI.seq) return; aiStep(s); }, d);
   }
 }

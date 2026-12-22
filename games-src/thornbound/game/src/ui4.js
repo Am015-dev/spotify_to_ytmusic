@@ -24,28 +24,30 @@ function renderHand(){const el=$('#handw');if(!el)return;const s=vs();
   else if(n>1&&UI.land&&!UI.desk)cw=Math.max(34,Math.min(cw,Math.floor(W-24*(n-1))));   // landscape phone: a narrow column, but every card keeps >= 24 px of itself visible   // the hand never overlaps: every card is as wide as the row allows (tap a card to see it enlarged)
   const ch=Math.round(cw*1.4308);
   const step=n>1?Math.min(cw+GAP,(W-cw)/(n-1)):0;const tot=n>1?cw+step*(n-1):cw;const off=Math.max(0,(W-tot)/2);
-  let h='<div class="hand" role="list" aria-label="Your hand" style="height:'+(ch+24)+'px">';
+  let h='<div class="hand" role="list" aria-label="Your hand" style="height:'+(ch+(UI.land?24:12))+'px">';
   ids.forEach((id,i)=>{if(!inHand.has(id))return;const on=UI.hand===id,pl=use.has(id);const mid=(n-1)/2,rot=n>1&&UI.desk?(i-mid)*Math.min(3.6,22/n):0,ty=n>1&&UI.desk?Math.round(Math.pow(Math.abs(i-mid)/Math.max(1,mid),2)*4):0;   // a flat row on phones: no card overlaps its neighbour, not even by a tilted corner
     h+='<button class="hc'+(on?' on':'')+(pl?((quiet||selH||(rcId!=null&&rcId!==id))?' pl':' glow pl'):'')+(rcId===id&&!selH?' rg':'')+(use.size&&!pl?' dim':'')+'" role="listitem" data-a="hand" data-id="'+id+'" data-owner="'+s+'" data-up="1" style="left:'+Math.round(PAD+off+i*step)+'px;width:'+cw+'px;height:'+ch+'px;z-index:'+(on?50:i+1)+';--rot:'+rot.toFixed(1)+'deg;--ty:'+ty+'px" aria-label="'+esc(cinfo(id).name)+', strength '+cinfo(id).strength+'. '+esc(cardLine(id))+'">'+cardEl(id,UI.desk?Math.min(cw,110):cw).outerHTML+cardBand(id)+'</button>'});
   h+='</div>';if(el._h!==h){el._h=h;el.innerHTML=h}}
 // bid resolution: the Great Road lies where the hand was; tap a glowing Kingdom Card to take it (a steal asks first)
-const roadX=()=>{const x=innerHeight<620?0:innerHeight<820?16:40;document.documentElement.style.setProperty('--roadx',x+'px');return x}; // extra height the kingdom-card row gets on a portrait phone, so the paintings and names can be read
+const roadX=()=>{const x=innerHeight<820?0:40;document.documentElement.style.setProperty('--roadx',x+'px');return x}; // extra height the kingdom-card row gets on a portrait phone, so the paintings and names can be read
+// a Kingdom Card on the Great Road: its picture, its Council and its name
+const kcTile=n=>{const k=TB.kingdomInfo(n);return '<span class="kt" style="background-image:url('+((typeof PA!=='undefined'&&PA['kc'+String(n).padStart(2,'0')])||'')+')"><i class="ks s-'+k.suit+'">'+SUIT_N[k.suit]+'</i></span><span class="kn">'+esc(k.name)+'</span>'};
 function roadRowHTML(s,M){const mv=M.mv;const take=mv.filter(m=>m.t==='take'),steal=mv.filter(m=>m.t==='steal');const V=UI.V;const items=[];
   for(let i=0;i<V.road.length;i++){const kc=V.road[i];if(!kc)continue;items.push({kc,m:take.find(x=>x.kc===kc&&x.i===i)||null})}
   for(const m of take)if(m.dk!=null)items.push({kc:m.kc,m,deck:1});
   for(const m of steal)items.push({kc:m.kc,m,steal:1});
   if(!items.length)return '<div class="hand roadrow"></div>';
-  const W=Math.max(180,((UI.land?(($('#handw')||{}).clientWidth||innerWidth*.38):innerWidth))-12);const shortP=!UI.land&&!UI.desk&&innerHeight<620&&!(($('#act')||{}).childElementCount);const zone=cssPx('--ch',72)+24+(UI.land?0:roadX())+(shortP?44:0);let w=Math.max(34,Math.min(UI.land?60:72,Math.floor((zone-(shortP?60:innerHeight<600?40:34))/1.4308),Math.floor(W/items.length)-8));if(UI.desk)w=Math.max(items.length>4?48:70,Math.min(124,Math.floor((($('#road')||$('.gx-dock')||{}).clientWidth||W)/Math.max(4,items.length))-26));const rk=recK();
+  const W=Math.max(180,((UI.land?(($('#handw')||{}).clientWidth||innerWidth*.38):innerWidth))-12);const shortP=!UI.land&&!UI.desk&&innerHeight<620&&!(($('#act')||{}).childElementCount);const zone=cssPx('--ch',72)+12+(UI.land?0:roadX())+(shortP?44:0);let w=Math.max(34,Math.min(UI.land?60:72,Math.floor((zone-(shortP?60:innerHeight<600?40:34))/1.4308),Math.floor(W/items.length)-8));if(UI.desk)w=Math.max(items.length>4?48:70,Math.min(124,Math.floor((($('#road')||$('.gx-dock')||{}).clientWidth||W)/Math.max(4,items.length))-26));const rk=recK();
   return '<div class="hand roadrow" role="list" aria-label="The Great Road">'+items.map(it=>{const m=it.m;const rec=m&&rk===m.k;const col=it.steal?fcol(m.s2):'';
-    const att=m?(it.steal&&!(typeof tutOn==='function'&&tutOn())?'data-a="confirm" data-k="'+esc(m.k)+'"':'data-a="mv" data-k="'+esc(m.k)+'"'):'data-a="kc" data-n="'+it.kc+'"';
-    return '<button class="kcb'+(m?((rk&&!rec)?'':' glow'):' dim')+(rec?' rg':'')+(it.steal?' steal':'')+'" role="listitem" '+att+' data-n="'+it.kc+'" style="width:'+Math.max(w+4,Math.min(84,Math.floor(W/items.length)-6))+'px'+(col?';--fc:'+col:'')+'"'+' aria-label="'+esc((it.steal?'Steal ':m?'Take ':'')+TB.kingdomInfo(it.kc).name)+'">'+kcEl(it.kc,UI.desk?Math.min(w,110):w).outerHTML+'<span class="kn">'+esc(TB.kingdomInfo(it.kc).name)+'</span>'+(it.steal?'<i class="stl">'+ico('x')+'</i>':'')+'</button>'}).join('')+'</div>'}
+    const att=m?(!(typeof tutOn==='function'&&tutOn())?'data-a="confirm" data-k="'+esc(m.k)+'"':'data-a="mv" data-k="'+esc(m.k)+'"'):'data-a="kc" data-n="'+it.kc+'"';
+    return '<button class="kcb'+(m?((rk&&!rec)?'':' glow'):' dim')+(rec?' rg':'')+(it.steal?' steal':'')+'" role="listitem" '+att+' data-n="'+it.kc+'" style="width:'+Math.min(UI.desk?130:104,Math.floor(W/items.length)-6)+'px'+(col?';--fc:'+col:'')+'"'+' aria-label="'+esc((it.steal?'Steal ':m?'Take ':'')+TB.kingdomInfo(it.kc).name)+'">'+kcTile(it.kc)+''+(it.steal?'<i class="stl">'+ico('x')+'</i>':'')+'</button>'}).join('')+'</div>'}
 // desktop: the Great Road stays on the table above the hand (taking a card, when it is your turn, happens here)
 function renderDeskRoad(){const el=$('#road');if(!el)return;
   if(!UI.desk||!G||!UI.V||isPassing()||G.over){if(UI.desk){el.hidden=true;el.innerHTML='';el._h=''}return}
   el.hidden=false;const s=vs(),M=UI.bf;const st=$('#barstat .st-t');const ins=st?st.textContent:'';
   let row;if(M&&M.kind==='bidRes')row=roadRowHTML(s,M);
   else{const V=UI.V;const pw=el.clientWidth||320,cols=pw>=520?4:2,ph=Math.max(180,(el.clientHeight||360)-40),rows=Math.ceil(4/cols);const w=Math.max(64,Math.min(124,Math.floor((pw-32-(cols-1)*14)/cols)-4,Math.floor((ph/rows-46)/1.43)));
-    row='<div class="hand roadrow" role="list" aria-label="The Great Road">'+V.road.map(n=>n?'<button class="kcb" role="listitem" data-a="kc" data-n="'+n+'" style="width:'+(w+4)+'px" aria-label="'+esc(TB.kingdomInfo(n).name)+'">'+kcEl(n,Math.min(w,110)).outerHTML+'<span class="kn">'+esc(TB.kingdomInfo(n).name)+'</span></button>':'').join('')+'</div>'}
+    row='<div class="hand roadrow" role="list" aria-label="The Great Road">'+V.road.map(n=>n?'<button class="kcb" role="listitem" data-a="kc" data-n="'+n+'" style="width:'+(w+4)+'px" aria-label="'+esc(TB.kingdomInfo(n).name)+'">'+kcTile(n)+'</button>':'').join('')+'</div>'}
   const h='<h4 class="dk-h">The Great Road</h4>'+row;if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- the seats: score, hand and the face-down bid, along the top
 function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;const V=UI.V;
@@ -53,8 +55,8 @@ function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;
   const top=Math.max(...V.pl.map(p=>p.inf));const lead=V.pl.filter(p=>p.inf===top).length===1&&top>0;
   const ev=UI.card&&UI.card.kind==='event'&&UI.card.ev.t==='bids'?UI.card:null;
   const bidNow=G.q&&G.q.kind==='bid';UI._bidSeen=UI._bidSeen||{};if(UI._bidRound!==G.round){UI._bidRound=G.round;UI._bidSeen={}}
-  const chips=G.pl.map(p=>{const s=p.seat,P=V.pl[s];const kfac=TBKit.FACTIONS[FK[P.fac]];const turn=act.has(s)&&!ev;
-    const favs=V.fav.h===s?'<span class="rv-f" title="Holds the Kingdom\'s Favour">'+ico('star')+'</span>':'';
+  const chips=G.pl.map(p=>{const s=p.seat,P=V.pl[s];const kfac=TBKit.FACTIONS[FK[P.fac]];const nw=UI.card&&UI.card.kind==='news'&&UI.card.items[0];const turn=nw?nw.s===s:act.has(s)&&!ev;
+    const favs=V.fav.h===s?'<span class="rv-f" title="Holds the Favour, '+V.fav.u+' uses left">\u2605'+V.fav.u+'</span>':'';
     let bc='';const b=P.bid;
     if(b!=null&&b!==false){let up=b>=0&&G.bidRev;let flip='';
       if(ev){const rk=ev.rank?ev.rank.indexOf(s):-1;up=rk>=0&&rk<(ev.revN||0);flip=up&&rk===(ev.revN||0)-1?' flip':''}
@@ -63,9 +65,9 @@ function renderRivals(){const el=$('#rivals');if(!el)return;if(!G||!UI.V)return;
       if(s===me&&!G.bidRev&&!ev)bc='';
       else if(up){const v=(G.bstr&&G.bstr[s]!=null&&G.bstr[s]>=0)?G.bstr[s]:(b>=0?cinfo(b).strength:'?');bc='<span class="bidc up'+flip+'" aria-label="Bid '+v+'"><b>'+v+'</b></span>'}
       else bc='<span class="bidc back'+(isNew?' new':'')+'" data-b="'+FK[P.fac]+'" aria-label="Face-down bid"></span>'}
-    const sb=P.supp&&P.supp.b?'<span class="rv-s" title="Supporters at home" aria-label="'+P.supp.b+' Supporters">'+ico('users')+P.supp.b+'</span>':'';
+    const sb=P.supp&&P.supp.b?'<span class="rv-s" title="Supporters at home" aria-label="'+P.supp.b+' Supporters at home">'+pawnSVG(fcol(s),P.supp.b,34)+'</span>':'';
     return '<button class="rv'+(s===me?' me':'')+(turn?' turn':'')+'" data-a="rival" data-s="'+s+'" style="--fc:'+kfac.main+'" aria-label="'+esc(P.name)+': '+P.inf+' influence, '+P.hand.length+' cards in hand. Tap for details">'+
-      '<span class="rv-e">'+emb(s,22)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b><small>'+ico('card')+P.hand.length+sb+'</small></span>'+bc+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'}).join('');
+      '<span class="rv-e">'+TBKit.tokenSVG('influence',{faction:fk(s)},34)+'</span><span class="rv-t"><b>'+(s===me&&(NET.on||humans().length===1)?'You':esc(shortName(s).replace(' (you)','')))+(lead&&P.inf===top?' <span class="rv-l" title="In the lead">'+(UI.lowGfx?ico('crown'):'<img class="rv-crown" src="models/crown'+(innerWidth<700?'@512':'')+'.webp" alt="" draggable="false" onerror="this.remove()">')+'</span>':'')+'</b></span>'+(bc||sb)+'<span class="rv-n" data-s="'+s+'">'+P.inf+'</span>'+favs+'</button>'}).join('');
   const h='<div class="race-c'+(n>2?' many':'')+(n>3?' four':'')+'">'+chips+'</div>';if(el._h!==h){el._h=h;el.innerHTML=h}}
 // ---------------------------------------------------------------- pop-ups (live in the dock zone, never over the board)
 function openPop(kind,arg){if(!G)return;if(typeof hideGloss==='function')hideGloss();UI.pop=kind;UI.popArg=arg||{};renderPop();applyHl();if(typeof bfFinger==='function')bfFinger();if(typeof sfx==='function')sfx('tap')}

@@ -1,4 +1,4 @@
-# Eternal Decks: the real cooperative card game, Stage A (rule by rule)
+# Nine Sleepers: the real cooperative card game, Stage A (rule by rule)
 
 Every rule is tagged. **STATED(x)** = a public source says it; **DESIGNED** = the sources are silent, so we chose it to fit the stated rules.
 Sources: HTP = the how-to-play page, FAQ = the rules FAQ page (both on boardgamearchive.com), RB = the public rulebook summary on rulespal.com.
@@ -8,12 +8,12 @@ Each rule id (R1...) has a unit test with the same id in `rules-test.js`.
 ## Our names
 | Thing | Our name | Thing | Our name |
 |---|---|---|---|
-| Eternal | Eternal (kept: the shelf title) | Jewel | Gem |
+| Eternal | Sleeper | Jewel | Gem |
 | Rare card | Prism card | River Rare card | River Prism |
 | Game Over card | Last Light | Heart | Favor token |
 | Communication Disc | Signal stone | Stage Card Area | Crown stand |
-| Ascending row | Summit row | Descending row | Hollow row |
-| Free row | Hearth row | Revival Area | Waking line |
+| Ascending row | Up row | Descending row | Down row |
+| Free row | Any row | Revival Area | Waking line |
 
 Eternals of Stage A (curse in brackets): Summit row: Ashwing [no 1s], Saltsinger [no 4s], Hollow Crown [no 6s].
 Hollow row: Pale Lantern [no 5s or 7s], Rattlebones [no 2s or 8s], Brewmother [no Prism cards].

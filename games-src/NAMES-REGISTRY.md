@@ -8,3 +8,4 @@ Quill (short-fuse, nebula-aces, thornbound, perch-and-plume). "Lantern" is the m
 | Game | Owns these names |
 |---|---|
 | gloamwar | Orrin, Kestrel, Darian, Sylwen, Brokk, Pell, Hobb, Murk, Skarn, Grell, Vael, Ennet, Tibb, Lord Hale, Ballast (horse); all map regions in src/map.js and names in src/names.js |
+| eternal-decks (title: Nine Sleepers) | Ashwing, Saltsinger, Hollow Crown, Pale Lantern, Rattlebones, Brewmother, Mirrorveil, Mazehorn, Deepcoil, Wren, Ilse |
