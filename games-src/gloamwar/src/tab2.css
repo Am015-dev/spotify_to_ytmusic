@@ -308,7 +308,7 @@ body.t2 .t2toks { gap: 3px; } body.t2 .t2tok.ws { min-width: 0; padding: 2px 5px
 #bk[hidden] { display: none; }
 .bk-win { box-sizing: border-box; position: relative; width: min(560px, 100%); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); display: flex; flex-direction: column; overflow: hidden; background: #f2e3bf linear-gradient(180deg, #f6ead0, #e3cc98); color: #2a1408; border: 3px solid #8a6326; border-radius: 12px; padding: 14px 16px 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, .7); font: 16px/1.4 'Alegreya Sans', sans-serif; }
 .bk-win h2 { margin: 0 44px 6px 0; font: 700 22px/1.15 'Cinzel', serif; color: #4a1a2a; }
-.bk-k { margin: 0; font-size: 13px; color: #6a4a24; letter-spacing: .04em; text-transform: uppercase; }
+.bk-k { margin: 0; font-size: 16px; color: #6a4a24; }
 .bk-x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #8a6326; color: #fff8e6; font-size: 28px; line-height: 1; cursor: pointer; }
 .bk-pic { margin: 4px 0 8px; } .bk-pic svg { display: block; width: 100%; max-height: 180px; }
 .bk-body p, .bk-body li { margin: 0 0 8px; } .bk-body ol, .bk-body ul { padding-left: 20px; margin: 0 0 8px; }

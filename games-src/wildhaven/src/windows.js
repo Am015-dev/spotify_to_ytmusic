@@ -213,14 +213,9 @@ var WHW = (function () {
   function menuOpts() {
     return {
       id: 'setd', title: 'Menu',
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['Lessons', function () { closeAll(); try { WHL.listWin(); } catch (e) { } }],
+        ['New game', function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } }, true], ['Leave', function () { closeAll(); try { WHP.title(); } catch (e) { } }]]; },
       game: function (S) {
-        var nw = el('button', 'gx-sb', 'New game'); nw.type = 'button';
-        nw.onclick = function () { closeAll(); try { WHP.newGame(WHP.opts()); } catch (e) { } };
-        var tt = el('button', 'gx-sb', 'Title'); tt.type = 'button';
-        tt.onclick = function () { closeAll(); try { WHP.title(); } catch (e) { } };
-        var ls = el('button', 'gx-sb', 'Lessons'); ls.type = 'button';
-        ls.onclick = function () { closeAll(); try { WHL.listWin(); } catch (e) { } };
-        S.appendChild(GX.row('Play', [nw, ls, tt]));   // not 'Game' again under the Game section heading
         tableRows(S);
       },
       sound: function (S) {
