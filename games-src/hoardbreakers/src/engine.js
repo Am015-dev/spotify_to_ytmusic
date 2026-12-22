@@ -83,7 +83,7 @@ E.newGame = function (o) {
   if (o.set) o.set(G, { mon: function (k, x, y, i) { G.mons.push({ uid: G.uid++, k: k, x: x, y: y, hp: D.MON[k].hp }); G.heroes[i].cards.push({ k: k }); G.mon.splice(G.mon.indexOf(k), 1); } }); out = []; startTurn(G); G.opening = 1; return G; };
 // the numbers of an adventure for this level and number of heroes, with what earlier choices bring
 E.config = function (adv, lvl, n, gifts) { var A = D.ADV[adv], c = {}, k; ['size', 'start', 'tile', 'win', 'foe', 'room', 'doors', 'thing', 'pairs', 'slow', 'brew', 'hunter', 'smoke', 'sleeper', 'greed', 'dark', 'rift', 'enca', 'laid', 'siege'].forEach(function (f) { if (A[f] !== undefined) c[f] = A[f]; });
-  for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c);
+  for (k in A.tune[lvl]) c[k] = A.tune[lvl][k]; ['n', 'hp', 'wave'].forEach(function (f) { if (Array.isArray(c[f])) c[f] = c[f][n - 1]; }); c = E.clone(c); if (n === 1 && c.smoke) { c.smoke[0] += 3; if (c.twice) c.twice += 4; }   // one hero finds tiles half as fast
   (gifts || []).forEach(function (g) { var q = D.GIFTS[g]; if (!q || q.adv !== adv) return; for (k in q.add) if (k === 'at') c.at = c.at.map(function (v) { return v + q.add.at; }); else c[k] = k === 'n' || k === 'hp' ? Math.max(1, c[k] + q.add[k]) : (c[k] || 0) + q.add[k]; }); return c; };
 E.tell = function (G, t) { return t.replace('{n}', G.c.n).replace('{noise}', G.c.noise).replace('{wave}', G.c.wave).replace('{every}', G.c.every); };   // texts with this game's numbers
 E.goal = function (G) { return E.tell(G, D.ADV[G.adv].goal); };
