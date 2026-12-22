@@ -171,3 +171,4 @@ body.wide #lt.sm{font-size:15px;line-height:1.15}
 .big .on{bottom:auto;top:2.9em}
 .slim .nx>span:first-child:not(.ch):not(.of){display:none}
 @media (max-width:1699px){body.wide .many .backs{display:none}body.wide .many .rm{padding:6px 8px;gap:7px}body.wide .many .por{width:40px;height:40px}body.wide .many .rs{gap:3px 6px}body.wide .many .who{min-width:84px}body.wide .many .r1 em{margin-left:1px}}
+.heap{position:relative;width:24px;height:24px;flex:none}.heap .cu{position:absolute;left:5px;top:5px;filter:drop-shadow(0 1px 1px #1a0606)}.heap.h2 .cu:nth-child(1){left:0}.heap.h2 .cu:nth-child(2){left:10px}.heap.h3 .cu:nth-child(1),.heap.h4 .cu:nth-child(1){left:0;top:10px}.heap.h3 .cu:nth-child(2),.heap.h4 .cu:nth-child(2){left:10px;top:10px}.heap.h3 .cu:nth-child(3){left:5px;top:0}.heap.h4 .cu:nth-child(3){left:0;top:-2px}.heap.h4 .cu:nth-child(4){left:10px;top:-2px}.heap.none{opacity:.28}

@@ -1,16 +1,16 @@
 // Ochre Horizon map: 61 hexes in rows 5-6-7-8-9-8-7-6-5 (axial coords), 12 ocean spaces, 4 named volcanic spaces,
-// 1 reserved city site, 2 off-map city spaces, milestones and awards. Our own geography and names.
+// 1 reserved city site, 2 off-map city spaces, milestones and awards. The bonus layout is the base layout; every name is our own.
 (function (root) {
   var ROWS = [
-    ['SS', 'S', '', 'O:C', 'O'],
+    ['SS', 'O:SS', '', 'O:C', 'O'],
     ['', 'V:S', '', '', '', 'O:CC'],
-    ['V:T', '', '', '', '', '', 'S'],
-    ['V:PT', 'P', 'P', 'R:PP', 'P', '', '', 'O:C'],
-    ['V:PP', 'PP', 'P', 'P', 'O:PP', 'O:PP', 'P', 'PP', 'P'],
-    ['P', 'P', 'P', 'O:PP', 'O:PP', 'O:PP', 'P', 'P'],
-    ['', '', '', 'O', '', 'P', ''],
-    ['SS', '', 'C', 'C', 'O', 'T'],
-    ['S', 'S', '', 'O:S', 'TT']
+    ['V:C', '', '', '', '', '', 'S'],
+    ['V:PT', 'P', 'P', 'P', 'PP', 'P', 'P', 'O:PP'],
+    ['V:PP', 'PP', 'R:PP', 'O:PP', 'O:PP', 'O:PP', 'PP', 'PP', 'PP'],
+    ['P', 'PP', 'P', 'P', 'P', 'O:P', 'O:P', 'O:P'],
+    ['', '', '', '', '', 'P', ''],
+    ['SS', '', 'C', 'C', '', 'T'],
+    ['S', 'SS', '', '', 'O:TT']
   ];
   var VNAMES = ['Mount Ember', 'Cinder Crown', 'Ash Throne', 'Red Anvil'];
   var CODE = { S: 'steel', T: 'ti', P: 'plant', C: 'card' };

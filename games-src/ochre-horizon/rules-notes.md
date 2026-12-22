@@ -5,6 +5,8 @@ counted by type, tag, price, points and requirement. No text was copied. Tests: 
 
 | Rule | Real | Ours before | Now |
 |---|---|---|---|
+| What Play starts | the full game, 1 to 5 players, base map, real set-up and length | same, but on a map with bonuses of our own | the full game on the base layout; "First game" beside it says it is staged (4 stages) |
+| Map | 61 spaces, 12 sea, 4 volcano, one reserved city; bonuses fixed per space | 22 of 61 spaces and 5 of 12 sea spaces differed | the layout written out in REVIEWS/suite-22dec/PLAY-STARTS.md, names of places our own |
 | Five goals | rating 35; 3 cities; 3 greeneries; 8 building tags; 16 cards in hand | five inventions of our own | the real five, our names (High Standing, City Founder, Green Hand, Mason, Forward Thinker) |
 | Goal price | 8 credits, 5 points, one owner, 3 of 5 | same | same |
 | Five prizes | most tiles; credit production; science tags; heat; steel + titanium | five inventions of our own | the real five, our names (Landholder, Treasurer, Scholar, Stoker, Quarry Master) |
@@ -27,9 +29,32 @@ counted by type, tag, price, points and requirement. No text was copied. Tests: 
 
 ## What is different on purpose
 - Card designs, names and pictures are our own: the kinds, tags, prices and effect families match, the single cards do not.
-- The map has our own bonus layout and names; same shape, 12 sea spaces, 4 volcanoes, one reserved city site, two cities off the planet.
+- The names of places on the map are our own.
 - The comet and ocean projects are not offered when their track is full (the real game lets you waste the money).
 - 12 companies plus the beginner one, all our own powers.
+- Decided 22 Dec: the 208 cards and 12 companies are NOT rebuilt one for one from the published list under new names. That would copy the whole set
+  with the labels changed. The deck stays an original design that matches the published set only in its totals (next table).
+
+## The deck in numbers (node data/validate.js; published totals / ours)
+| Kind | Published | Ours | | Kind | Published | Ours |
+|---|---|---|---|---|---|---|
+| one-time | 112 | 112 | | building | 68 | 68 |
+| lasting | 59 | 59 | | space | 44 | 45 |
+| events | 37 | 37 | | science | 33 | 36 |
+| with an action | 35 | 35 | | power | 27 | 25 |
+| with points | 83 | 87 | | earth | 23 | 21 |
+| average price | 12.05 | 12.35 | | plant | 25 | 27 |
+| price 0-6 | 53 | 52 | | microbe | 17 | 16 |
+| price 7-12 | 79 | 80 | | jovian | 12 | 12 |
+| price 13-19 | 44 | 44 | | animal | 11 | 11 |
+| price 20-29 | 22 | 20 | | city | 12 | 12 |
+| price 30-45 | 10 | 12 | | needs temperature | 22 | 19 |
+| needs oxygen | 24 | 21 | | needs oceans | 16 | 13 |
+| needs tags | 18 | 16 | | needs production | 4 | 1 |
+
+## Not verified
+- The map, space by space: a public search confirmed the reserved city and the steel, titanium and card bonuses in general, but gave no picture or
+  row-by-row description. The layout is taken from PLAY-STARTS.md as written.
 
 ## Not built (say so on the rules page)
 - Expansions, other maps, card sets of later boxes.
