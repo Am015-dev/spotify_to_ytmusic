@@ -47,7 +47,7 @@ const overOrder = ov => G.players.map((p, i) => i).sort((a, b) => (b === ov.winn
 function overTable(ov) {
   const ord = overOrder(ov);
   const t = h('table.vs.ovt'); t.appendChild(h('tr', h('th', ''), ord.map((s, k) => h('th' + (k === 0 ? '.win' : ''), pawn(s, 20), ' ' + G.players[s].name))));
-  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['High Water', 'boxes']].forEach(([k, f]) => { if (ord.some(s => ov.scores[s][f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), ov.scores[s][f] || 0)))); });
+  [['Cards in city', 'cards'], ['Purple bonuses', 'bonus'], ['Point tokens', 'tokens'], ['Goals', 'events'], ['Journey', 'journey'], ['Extra boxes', 'boxes']].forEach(([k, f]) => { if (ord.some(s => ov.scores[s][f])) t.appendChild(h('tr', h('td', k), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), ov.scores[s][f] || 0)))); });
   t.appendChild(h('tr.tot', h('td', 'Total'), ord.map((s, i) => h('td' + (i === 0 ? '.win' : ''), h('b', ov.scores[s].total)))));
   if (ov.tie) t.appendChild(h('tr', h('td', 'Goods left (tie-break)'), ord.map(s => h('td', ov.scores[s].left))));
   return t;
@@ -176,13 +176,14 @@ function rivalLine(s, a, m0) {
   else if (m.type === 'pass') did = 'passes and stops';
   else if (m.type === 'play') did = 'builds ' + cname(m.card);
   else if (m.type === 'worker') { const k = m.k, where = k === 'basic' ? D.basic[m.i].name : k === 'forest' ? D.forest[G.forest[m.i]].name : k === 'haven' ? 'Barter Burrow' : k === 'journey' ? 'the Long Road' : k === 'dest' ? cname(m.c) : 'an event'; did = 'takes ' + where; }
+  else if (m.box && HB.BOX[m.box].did) did = HB.BOX[m.box].did;
   else did = built ? 'builds ' + cname(built.id) : 'uses a power';
   const words = (p.name + ' ' + did).split(' ').length, tail = [];
   for (const g of got) { if (words + tail.join(' ').split(' ').filter(Boolean).length + g.split(' ').length > 12) break; tail.push(g); }
   return p.name + ' ' + did + (tail.length ? ': ' + tail.join(', ') : '') + '.';
 }
 function rivalBack(ms) { let t = UI.pvBack || (UI.pvTab === 'city' ? 'city' : null); if (!t) return; if (t === 'city') { const me = G && G.players[Math.max(0, viewSeat())]; t = me && availW(me) > 0 ? 'places' : 'meadow'; }   // my turn never opens on my city: there is nothing to do there
-  UI.pvBack = null; const g = G; setTimeout(() => { if (G === g) pvSetTab(t); }, ms || 0); }
+  UI.pvBack = null; const g = G, by = UI.tabTap; setTimeout(() => { if (G === g && by === UI.tabTap) pvSetTab(t); }, ms || 0); }   // a tab the player tapped meanwhile stays
 function rivalClear() { const e = document.getElementById('rivalhold'); if (e) e.remove(); UI.hold = null; }
 function rivalGo(skip) { rivalClear(); UI.skipRival = !!skip; UI.aiRun0 = 0; rivalBack(); render(); schedule(); }
 function rivalShow() {
@@ -220,7 +221,7 @@ function queueOver() {
   const ov = G.over; if (!ov) return;
   GX.undo.clear(); GX.recap.clear(); kitResult();
   const rows = (sc, name, s) => {
-    const l = [['Printed card points', sc.cards], ['Point tokens', sc.tokens], ['Prosperity bonuses', sc.bonus], ['Events', sc.events], ['The Long Road', sc.journey]].concat(sc.boxes ? [['High Water', sc.boxes]] : []);
+    const l = [['Printed card points', sc.cards], ['Point tokens', sc.tokens], ['Prosperity bonuses', sc.bonus], ['Events', sc.events], ['The Long Road', sc.journey]].concat(sc.boxes ? [['Extra boxes', sc.boxes]] : []);
     const t = h('div.score');
     l.forEach(([k, v]) => t.appendChild(h('div.kv', h('span', k), h('b', v))));
     if (sc.detail && sc.detail.length) t.appendChild(h('p.sm', 'Bonuses: ' + sc.detail.map(d => cname(d.card) + ' +' + d.bonus).join(', ')));

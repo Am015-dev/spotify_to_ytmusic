@@ -110,10 +110,19 @@ function seed(){
   return s*100+50+sim.seeds.shift();
 }
 
+// Open the Will card (and the Root card with graft 14a) when they are not open yet. Called at the start of the bidding (graft 13a) or by bid().
+function open(){
+  const sim=TB.internal.G.sim;
+  if(!sim)return;
+  if(sim.cw<0)sim.cw=sim.will.shift();
+  if(has(14,'a')&&sim.cr<0)sim.cr=sim.root.shift();
+}
+
 // The bid: take a Kingdom Card by steal (Will cards with st) or from the road, then place it or use the seed.
 function bid(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const W=S.WILL[sim.cw=sim.will.shift()];
+  if(sim.cw<0)open();
+  const W=S.WILL[sim.cw];
   const suits=W.r.map(r=>S.SUIT_OF_REGION[r]);
   const str=G.bstr[s];
   let kc=null;
@@ -222,7 +231,8 @@ function place(){
 // Spring: Briars grow in the Root card's Regions, then Supporters move to the board's Regions.
 function spring(){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
-  const R=S.ROOT[sim.cr=sim.root.shift()];
+  if(sim.cr<0)sim.cr=sim.root.shift();
+  const R=S.ROOT[sim.cr];
   let n=S.THORNS[sim.main-1].briars;
   if(has(2,'a'))n=Math.min(n,Math.max(1,n-1));
   else if(has(2,'b'))n=Math.min(3,n+1);
@@ -339,7 +349,8 @@ function win(){
 function heraldReward(l){
   const I=TB.internal,G=I.G,sim=G.sim,s=sim.s,P=G.pl[s];
   if(P.herald!==l)return;
-  const m=mult(l>>1);
+  if(has(23,'a'))return;
+  const m=mult(l>>1)*(has(23,'b')?2:1);
   I.gainInf(s,m,'Herald Reward');
   for(const o of G.order){
     if(o===s)continue;
@@ -368,13 +379,38 @@ function side(){
 }
 
 // Thorn traits and commands on a Bramble card in Region r (id is the card): Bare Spikes gives Deadly, Thick Bark gives Invulnerable.
-function mods(id,r,tr,addCm){
+function mods(id,r,tr,addCm,cmd){
   if(on(1,r))addCm({n:'deadly'});
   if(on(2,r))tr.add('inv');
+  const heir=S.CARDS[id%100].ar==='heir';
+  if(has(18,'b')&&heir)tr.add('inv');
+  if(has(19,'b')&&heir)addCm({n:'deadly'});
+  if(has(22,'a'))tr.delete('res');
+  if(has(22,'b')&&cmd&&cmd.deadly)tr.add('inv');
 }
 
 // Extra Strength for the Bramble in Region r: Tall Growth +3, Wall of Green +5.
 function strength(r){return (on(5,r)?3:0)+(on(10,r)?5:0);}
+
+// Graft 15: a tie of a player and the Bramble goes to the first tied player on the Order Track (a) or to the Bramble (b).
+function tie15(w){
+  const sim=TB.internal.G.sim;
+  if(!sim||w.length<2||!w.includes(sim.s))return w;
+  if(has(15,'b'))return [sim.s];
+  if(!has(15,'a'))return w;
+  const first=TB.internal.G.order.find(q=>w.includes(q)&&q!==sim.s);
+  return first===undefined?w:[first];
+}
+
+// Graft 15 on equal Influence in the ranking: a player ranks above the Bramble (a) or the Bramble above a player (b). 0 = no rule.
+function rank15(a,b){
+  const sim=TB.internal.G.sim;
+  if(!sim||(a!==sim.s&&b!==sim.s))return 0;
+  if(!has(15,'a')&&!has(15,'b'))return 0;
+  const playerFirst=has(15,'a');
+  if(a===sim.s)return playerFirst?1:-1;
+  return playerFirst?-1:1;
+}
 
 // Whether seat may use command name with card p. Tangled Feet forbids Rally and Retreat, No Way Through forbids Ambush and Flank, only where the card is Active next to a Briar.
 function allows(seat,name,p){
@@ -513,7 +549,46 @@ function init(){
   I.PICKH.sol15=(seat,opt)=>I.toLost(opt.id);
   I.AG.sol11=d=>sol11Step(d);
   I.PICKH.sol11=(seat,opt)=>{if(opt.lost)I.toLost(opt.id);else I.leaveCouncil([opt.id],'Whispering Leaves');};
-  I.AG.solGovern=()=>{govern();secrets();oaths();lore(has(26,'a')?0:has(26,'b')?2:1);};
+  I.AG.solGovern=()=>{heirReturn();govern();secrets();oaths();lore(has(26,'a')?0:has(26,'b')?2:1);};
+  I.AG.solFallen=()=>solFallen();
+  I.AG.sol28=d=>sol28Step(d);
+  I.PICKH.sol28=(seat,opt)=>{
+    if(opt.k==='inf')I.gainInf(seat,1,'Graft 28');
+    else if(opt.k==='lore')I.gainLore(seat,1,'Graft 28');
+    else I.moveSupporters(seat,1);
+  };
+}
+
+// Graft 18b / 19b: the Bramble's Active Heirs without a token go on top of its deck first.
+function heirReturn(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
+  if(!has(18,'b')&&!has(19,'b'))return;
+  for(let r=0;r<3;r++)for(const id of G.reg[r].up.slice()){
+    if(I.own(id)!==s||I.cdef(id).ar!=='heir')continue;
+    if(G.cmod[id]&&G.cmod[id].tok)continue;
+    I.lg(I.cname(id)+' has no token and goes on top of the Bramble\'s deck.',s);
+    I.toHand(s,id);
+  }
+}
+
+// Graft 28: after a Night in which a card was Eliminated. a: each player takes 1 Influence, 1 Lore or 1 Supporter home; b: by the top wish's suit.
+function solFallen(){
+  const I=TB.internal,G=I.G,sim=G.sim,s=sim.s;
+  if(has(28,'a')){
+    for(const q of G.order)if(q!==s)I.now('sol28',{seat:q});
+    return;
+  }
+  if(has(28,'b')){
+    const suit=wish().suit;
+    if(suit==='relics'||suit==='oaths')I.gainInf(s,1,'Graft 28');
+    if(suit==='secrets'||suit==='oaths')lore(1);
+  }
+}
+
+// Graft 28, one player's choice (side a).
+function sol28Step(d){
+  const I=TB.internal;
+  I.askPick(d.seat,'sol28','Graft 28: take 1 Influence, 1 Lore or 1 Supporter back home.',[{k:'inf',label:'1 Influence'},{k:'lore',label:'1 Lore'},{k:'sup',label:'1 Supporter home'}],'sol28',{});
 }
 
 // Torn Coats step for a player in the Clash's Region: the player discards as many hand cards as they have Active cards there; the rest come from those cards.
@@ -813,9 +888,9 @@ function view(sim,deck,downs){
   return J;
 }
 
-TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
+TB.solo={setup,has,start,sortOrder,sortTier,next,back,pick,sel,menu,view,draw,lore,reveal,year,seed,open,bid,bonus,herald,place,spring,addBriar,order,seedValue,cost,
   day,dayThorns,tie,win,heraldReward,loc,init,wellStep,wellPick,autumn,ram,govern,secrets,oaths,winter,cleanup,
-  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side};
+  on,mods,strength,allows,blocked,mult,afterNight,tied18,decided,clear,side,tie15,rank15,heirReturn,solFallen};
 if(TB.internal)init();   // a saved game may be loaded in the middle of one of these questions
 if(typeof module!=='undefined')module.exports=TB;
 })(typeof globalThis!=="undefined"?globalThis:this);

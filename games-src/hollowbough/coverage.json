@@ -3010,331 +3010,549 @@
    "id": "x6",
    "name": "The jubilee box",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "off by default (The Harvest Fair, our own design in its place)",
    "items": [
     {
      "what": "Jubilee board",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Player boards",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Market board",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Market tokens",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Ribbon prize tiles (1 per game)",
      "published": 7,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Flower feast basic event (4 pts)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New special events",
      "published": 9,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "New forest places",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Player power cards",
      "published": 15,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Any-good tokens",
      "published": 8,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Old schemer marker",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Extra critter figures (2 new colours, 6 each)",
      "published": 12,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Frog ambassadors for the river box",
      "published": 2,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Ribbon: most green cards: 6 first, 3 second",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Ribbon: most buildings: 6 / 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Ribbon: most critters: 6 / 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "The other four ribbon categories",
      "published": 4,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "only 3 tiles are pictured in the book"
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Goods and cards on the 4 market tokens",
      "published": 4,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "pictured too small to read in the book"
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forest place E: activate 2 green cards of yours",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forest place F: 3 resin",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forest place G: 2 resin or 2 berries",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Forest place H: pay the full 3 twigs, gain 3 any goods",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 1: needs 4 unique buildings; 5 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 3: needs 5 common buildings; 5 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 4: needs 5 common critters; 5 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 5: needs 4 unique critters; 5 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "LIST"
+     "state": "ours",
+     "source": "LIST",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Axolotl power: one any-good token on each basic place; take it when you visit; each usable once",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cardinal power: hand limit +2; after any draw you may draw 1 more",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Hedgehog power: 1 berry when a basic or forest visit gave none; for buildings 2 berries replace 1 good, any number of times",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Lizard power: unused forest cards form your own deck; each season (start too) draw 3, keep 1 for you only, others under; cannot be copied",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Mouse power: after a basic or forest visit gain 1 good you have none of",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Mole power: after gaining goods by worker, may trade 1 of them for 1 pebble",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Otter power: for buildings resin counts as any good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Owl power: hand limit +1; after placing a worker discard 1 and/or draw 1; may give the drawn card away to draw 2",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Platypus power: five 1-pt tokens on your card; once per turn spend 1 for 1 good and 1 card (deck or Meadow); leftovers score",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Rat power: a marker on a Meadow card; when that card is played by anyone gain 1 good you lack and move it; not in solo",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Squirrel power: +1 twig when a worker gains twigs; for buildings 2 twigs replace 1 good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Starling power: hand limit +3; draw from deck and/or Meadow, refill after; reveals come from the deck",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Toad power: when playing a green card discard 1 to activate it twice, once per card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Turtle power: after a played card put 1 good on your card, or if one is there take it back plus 1 of the same; what stays counts as yours at end",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: city cards, 4 kinds",
+     "published": 0,
+     "ours": 10,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: contests, 4 of 8 in play",
+     "published": 0,
+     "ours": 8,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: talents, keep 1 of 2",
+     "published": 0,
+     "ours": 8,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -3342,561 +3560,920 @@
      "rule": "No modules",
      "change": "choose any modules before setup; usable with the base game or other boxes",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Great tree stand-up",
      "change": "flat board may replace it",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "11 forest places",
      "change": "4 more may be shuffled in; the twig place needs all 3 twigs",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "4 special events drawn from 16",
      "change": "three options: shuffle all together; 2 new + 2 old; or only the new ones",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "4 basic events",
      "change": "a fifth: one card of each colour, 4 pts",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "No set awards",
      "change": "draw 1 ribbon tile at setup; at end most cards of the type 6, second 3; ties both get the full value; need at least 1 such card",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Haven and places only",
      "change": "market: worker spot, one of yours at a time; gain: take a token on the gain side (goods and cards) and move it to the trade side; or trade: pay the goods and discard the cards of a trade-side token for 3 point tokens + 2 any goods, token back to gain; all 4 start on gain",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "2 to 4 players",
      "change": "5 and 6 players allowed",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Spring Prepare gives +1 worker",
      "change": "5-6 players: no spring worker",
      "kind": "removes",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "4 special events",
      "change": "5 players 5 events, 6 players 6",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Hand limit 8",
      "change": "5-6 players: 7",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Start hands 5/6/7/8",
      "change": "5-6 players: 5,5,6,6,7,7",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Hand kept at end",
      "change": "5-6 players: after passing discard your hand",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Empty deck: reshuffle discard",
      "change": "5-6: if both are empty draw from the Meadow; if that is empty no more draws until cards are discarded",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "All players alike",
      "change": "player powers: deal 2, keep 1; they add to the rules, are not card-playing abilities",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Spring Prepare gives +1 worker",
      "change": "with player powers nobody gets it (solo rival still gets all his workers)",
      "kind": "removes",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Solo",
      "change": "no Rat power; rival scores 4 for the flower feast; powers: add at least one hard variant",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Solo optional variants",
      "change": "purple 5 pts to him; 2 pts per empty space in your city; takes leftmost special event each Prepare; same die roll twice gives him 1 token; a roll of 8 makes you discard 1 random card",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
     },
     {
      "rule": "Great beasts of the mountain box",
      "change": "player powers do not combine with them",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Harvest Fair is our own box (open contests for spare hand cards and a talent for every player), tested in fair-test.js"
+    },
+    {
+     "rule": "Ours: set-up: 4 contests, everybody keeps 1 of 2 talents",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: off by default; on"
+    },
+    {
+     "rule": "Ours: entering 1 hand card is a turn: its worth counts, the gift comes at once",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: entering is a turn"
+    },
+    {
+     "rule": "Ours: a card that counts nothing cannot be entered",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: a card that counts nothing"
+    },
+    {
+     "rule": "Ours: two entries a season, at most 3 cards at one contest",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: two entries a season"
+    },
+    {
+     "rule": "Ours: best total 7 points, second 3, level totals share the higher prize",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: prizes"
+    },
+    {
+     "rule": "Ours: each talent does what it says",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: Forager; Tinkerer; Show-off; Early Riser; Old Favourite; Collector; Crowd Pleaser"
+    },
+    {
+     "rule": "Ours: solo rival adds 1 to 3 at every contest at each Prepare and takes prizes",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: solo"
+    },
+    {
+     "rule": "Ours: may be mixed with the other extra boxes",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "fair-test.js: 9 computer games with all boxes"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x7",
    "name": "The mountain box",
    "year": 2020,
-   "switch": "off by default",
+   "switch": "off by default (The Bell Ridge, our own design in its place)",
    "items": [
     {
      "what": "Mountain board",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather cards (3 per season)",
      "published": 12,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Find cards (11 per area)",
      "published": 33,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Great beast figures",
      "published": 5,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Home map tiles",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Map tiles",
      "published": 24,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Traveller rabbits",
      "published": 15,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "3-point tokens",
      "published": 12,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Fox workers",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Frog ambassador",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Saddles (1 spare)",
      "published": 6,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Cost and points of each of the 24 map tiles",
      "published": 24,
      "ours": 0,
-     "state": "not public",
+     "state": "ours",
      "source": "BOOK",
-     "note": "shown only as pictures on the tiles; not listed in the book or web search"
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (winter): 1 good less from a forest place (not cards)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (winter): 1 extra good to play a card from hand; free plays stay free",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (winter): no forest places (Lizard own places still open)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (spring): 1 good or card less at basic places",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (spring): buildings cost 1 extra good even with a card ability",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (spring): after each card played into your city discard 1",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (summer): green cards do not fire when played",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (summer): critters cost 1 extra berry even with an ability",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (summer): no playing from the Meadow (drawing into hand is fine)",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (autumn): each Meadow card costs 1 extra good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (autumn): after a basic or forest visit discard 1",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "Weather (autumn): at autumn Prepare one worker stays on the card for good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 3: 4 pts with 3 purple cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 4: each berry gained draws 1 card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 5: 4 pts with 4 green cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 7: 4 pts with 3 travelers",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 8: 4 pts with 3 governance cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 10: 4 pts with 3 destination cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 1: worker spot: 5 berries",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 2: 4 pts if you pay every map of your expedition",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 2: same for a building",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 3: 6 pts, -1 per purple card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 4: 4 pts with 2 events",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 5: 6, -1 per 2 green cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 6: 1 pt per journey point, max 7",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 7: 6, -1 per traveler",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 9: 6, -1 per destination card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 10: 6, -1 per governance card",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
     },
     {
      "what": "X7 find card (ridge) 11: goes last; discard 6 cards",
      "published": 1,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: city cards, 6 kinds",
+     "published": 0,
+     "ours": 14,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "card"
+     }
+    },
+    {
+     "what": "Ours: ledges, 8 of 12 in play",
+     "published": 0,
+     "ours": 12,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "tile"
+     }
+    },
+    {
+     "what": "Ours: skies, 4 of 7 in play",
+     "published": 0,
+     "ours": 7,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "none"
+     }
+    },
+    {
+     "what": "Ours: songs, players + 2 in play",
+     "published": 0,
+     "ours": 8,
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own piece",
+     "pic": {
+      "kind": "none"
+     }
     }
    ],
    "rules": [
@@ -3904,107 +4481,193 @@
      "rule": "Setup",
      "change": "mountain board under the lower half; 1 face-down weather card per season; 3 find decks; home tile per player; players+1 map tiles face up on area 1, same number face down on areas 2 and 3; travellers on area 1; reveal winter weather",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Prepare for Season ends the action",
      "change": "after every Prepare: explore = chart, discover, travel",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "chart: take 1 map of your area to the right end of your expedition (home tile first; 3 maps in all)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "discover: reveal 3 find cards, keep 1: first free, second 1 card or 1 good, third 2 cards, 2 goods or one of each; others under their deck; find cards take no city space",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Card-playing abilities do not stack",
      "change": "find-card discounts are card-playing abilities too",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "(no base rule)",
      "change": "travel: move to the next area, reveal its weather and maps if hidden; at autumn move onto your expedition and use autumn weather",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Same rules all game",
      "change": "only the weather of your own season binds you; players can differ",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Costs and places as printed",
      "change": "weather changes them; extra costs are ignored for free plays; forced discards happen at turn end; copy cards such as Spyglass Perch ignore weather on places",
      "kind": "exception",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "A worker is a worker",
      "change": "a great beast replaces one of your workers, goes anywhere a worker may, movable by Trailwarden Fox",
      "kind": "replaces",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Game ends on pass, then score",
      "change": "right after passing you may pay your maps in order; you score every paid map",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Solo setup",
      "change": "rival gets a home tile and traveller; 2 maps per area (first face up)",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Solo rival",
      "change": "takes the map you leave; ignores weather; gets 3/2/1 point tokens when you take the free/1-cost/2-cost find card (book text says 3-cost for the third); at end scores all his maps",
      "kind": "adds",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
     },
     {
      "rule": "Other boxes",
      "change": "book advises no other expansion material",
      "kind": "combination",
-     "state": "missing",
+     "state": "ours",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "not rebuilt: The Bell Ridge is our own box (a shared climb of four steps, cairns, open skies, a bell with scarce songs), tested in ridge-test.js"
+    },
+    {
+     "rule": "Ours: set-up: 2 ledges on each of 4 steps, 4 open skies, players + 2 songs",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: off by default; on"
+    },
+    {
+     "rule": "Ours: a climb is a turn, 1 step up, 2 ledges to pick from, paid with any goods",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: a climb is a turn"
+    },
+    {
+     "rule": "Ours: two climbs a season, the climber stays at Prepare",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: two climbs a season"
+    },
+    {
+     "rule": "Ours: cairns score 1, 1, 2, 2 and make the ledge 1 good cheaper",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: the first on a ledge"
+    },
+    {
+     "rule": "Ours: each player follows the sky of their own season",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: skies"
+    },
+    {
+     "rule": "Ours: the bell gives 4, 3, 2, 1 points and one song, then the climber slides home",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: the bell"
+    },
+    {
+     "rule": "Ours: no song left, no more climbing",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: the bell"
+    },
+    {
+     "rule": "Ours: solo rival stacks a cairn at each Prepare",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: solo"
+    },
+    {
+     "rule": "Ours: may be mixed with the other extra boxes",
+     "state": "ours",
+     "source": "OWN",
+     "own": true,
+     "note": "our own rule",
+     "test": "ridge-test.js: 10 computer games together with High Water"
     }
-   ]
+   ],
+   "offered": true
   },
   {
    "id": "x8",
