@@ -1,7 +1,6 @@
-// Careful-newcomer touch test: jobs 3 and 4 (3 crew, Normal, Hints on) by touch only, reading only the screen.
-// Policy: tap a glowing solo cut if there is one; otherwise tap each of my numbers in turn and read the crew wires
-// (dim = can't be it, green ring = must be it, "!" = might be red), then point at a sure wire, else at a fitting wire with
-// no "!" among the fewest fitting wires (random tie), a "!" wire only if nothing else fits (a second tap passes the check).
+// Careful-newcomer touch test: jobs 3 and 4 (3 crew, Normal, no hints) by touch only, from the facts on the screen (src/facts.js).
+// Policy: tap a glowing solo cut if there is one; otherwise the crew wire with the fewest values that fits one of my numbers,
+// a wire that may be red only if nothing else fits.
 // Prints win rate per job; target is about half.   N=4 node careful-touch-test.js   (N attempts per job per size)
 const { chromium } = require('playwright');
 const path = require('path');
@@ -39,8 +38,8 @@ const PICK = `(() => {const C=${CENTER};
         for (const n of nums) {
           const p = await page.evaluate(`(()=>{const C=${CENTER};const e=[...document.querySelectorAll('#mine .tile.glow.g-val')].find(e=>e.querySelector('.f').textContent===${JSON.stringify(n)});return e?C(e):null})()`);
           if (!p) continue; await tap(p);
-          const r = await page.evaluate(`(()=>{const sz=e=>{const l=e.querySelector('.clv');if(!l)return 9;const t=l.textContent;if(t.includes('-')){const [a,b]=t.split('-').map(Number);return b-a+1}return t.split('\u00b7').length};
-            const t=[...document.querySelectorAll('#crew .tile.glow.g-tgt')].filter(e=>!e.classList.contains('cl-no'));return t.map(e=>({u:e.dataset.u,sure:e.classList.contains('cl-sure'),red:!!e.querySelector('.clm'),n:sz(e)}))})()`);
+          const r = await page.evaluate(`(()=>{const V=UI.V,c=n=>factCode(n==='Y'?'Y':+n);return [...document.querySelectorAll('#crew .tile.glow.g-tgt')].map(e=>{const r=factRead(V,+e.dataset.s,+e.dataset.k);
+            return {u:e.dataset.u,ok:r.vals.includes(c(${JSON.stringify(n)})),sure:r.vals.length===1,red:r.vals.includes(14),n:r.vals.length}}).filter(x=>x.ok)})()`);
           let opt = null; for (const c of r) { const sc = c.sure ? 0 : c.n + (c.red ? 50 : 0) + Math.random() * .5; if (!opt || sc < opt.s) opt = { n, u: c.u, s: sc }; }
           if (opt && (!best || opt.s < best.s || (opt.s === best.s && Math.random() < .5))) best = opt;
           if (best && best.s === 0) break;
@@ -50,7 +49,7 @@ const PICK = `(() => {const C=${CENTER};
         if (cur !== best.n) { const p = await page.evaluate(`(()=>{const C=${CENTER};const e=[...document.querySelectorAll('#mine .tile.glow.g-val')].find(e=>e.querySelector('.f').textContent===${JSON.stringify(best.n)});return e?C(e):null})()`); if (p) await tap(p); }
         const q = await page.evaluate(`(()=>{const C=${CENTER};const e=document.querySelector('#crew .tile[data-u="${best.u}"]');return e?C(e):null})()`);
         if (process.env.LOG) console.log('  pick', best.n, 'score', best.s.toFixed(1), 'nums', nums.join(','));
-        if (q) { await tap(q); if (await page.evaluate(`!!(UI.sel&&UI.sel.v!=null)`)) await tap(q); }
+        if (q) await tap(q);
       }
       if (process.env.LOG) console.log(await page.evaluate(() => G.log.slice().reverse().map(e => e.t).join(String.fromCharCode(10))));
       const res = await page.evaluate('G.over?(G.over.win?"won":(G.over.why||G.over.reason||"lost")):"-"');

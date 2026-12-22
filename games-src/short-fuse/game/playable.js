@@ -31,12 +31,20 @@ function plWords(L){const res=L.some(t=>/^(Hit|Miss)/.test(t));let out=L.filter(
     .replace(/^Miss: none of those is ([^.]+)\./,'Miss! That wire is not $1.').replace(/^The fuse burns (\d+) steps?.*$/,(m,n)=>`The fuse burns ${n} step${n>1?'s':''}.`)
     .replace(/^The fuse turns back .*$/,'The fuse grows back a step.'));
   let t=out.slice(0,2).join(' ');if(t.length>96)t=out[0];return t}
+const plA=v=>(/^8|^11/.test(String(v))?'an ':'a ')+v;
+// why a shown wire helps: the stand is sorted, so it bounds its neighbours (the side it tells more about)
+function plShown(w,k){if(k.t==='y'||k.v==='Y')return 'a yellow wire: only a yellow matches it.';const st=G.st.find(s=>s.w.includes(w)),i=st.w.indexOf(w),n=st.w.length,max=MISSIONS[G.mission].blue||12;
+  const left=i>0&&(i===n-1||k.v<=max+1-k.v);return `${plA(k.v)}: wires ${left?'left':'right'} of it are ${k.v} or ${left?'lower':'higher'}.`}
 function plResult(log,newTok,kind){if(G&&G.over)TBL.sayT=0;if(!G||UI.tut||G.over||(typeof NET!=='undefined'&&NET.on&&!UI.V))return;
   const L=log.filter(l=>l.c!=='turn'&&!/fuse is lit|^Job /.test(l.t)).map(l=>l.t);if(!L.length)return;let t='';
   const op=L.map(x=>/^(\w+) places an opening token\.$/.exec(x)).find(Boolean);
   if(op){const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean);const k=w&&w.tok[w.tok.length-1];const you=plain(op[1])==='you';
-    t=k&&k.t==='n'?`${you?'You show':op[1]+' shows'} the crew a wire: it is ${/^8|^11/.test(String(k.v))?'an':'a'} ${k.v==='Y'?'yellow':k.v}.`:plain(op[0])}
+    t=k&&(k.t==='n'||k.t==='y')?`${you?'You show':op[1]+' shows'} ${plShown(w,k)}`:plain(op[0])}
   else t=plWords(L);
+  // a miss tells the truth the new token shows
+  const ms=kind==='miss'&&/none of those is ([^.]+)\./.exec(L.join(' '));if(ms){const b=L.map(x=>/^The fuse burns (\d+) step/.exec(x)).find(Boolean),fz=b?` The fuse burns ${b[1]==='1'?'a step':b[1]+' steps'}.`:'';
+    const w=newTok.map(u=>{for(const s of G.st)for(const x of s.w)if(x.u===u)return x}).find(Boolean),k=w&&w.tok[w.tok.length-1],many=L.some(x=>/points at \d+ wires/.test(x));
+    t=(k&&k.t==='n'&&!many&&G.tokFam==='num'?`Miss! That wire is ${k.v==='Y'?'yellow':plA(k.v)}, not ${/^\d/.test(ms[1])?plA(ms[1]):ms[1]}.`:`Miss! No ${ms[1]} there.`)+fz}
   if(!t)return;t=t[0].toUpperCase()+t.slice(1);{const a=G.seats.find(q=>q.nm===L[0].split(/[ ':]/)[0]);TBL.capSeat=a?a.i:-1}TBL.cap=kind==='miss'?'bad':kind==='hit'||kind==='solo'?'good':'';setSay(t,plRead(t));plWait()}
 (function(){const o=applyMove;applyMove=function(m,seat){if(!G||G.over)return o(m,seat);const c0=plCut(),d0=G.dial;const r=o(m,seat);
   try{if(r&&r.success!==false&&G){const dc=plCut()-c0;if(dc>0)plPop('+'+dc,'good');else if(G.dial!=null&&d0!=null&&G.dial<d0)plPop('Miss','bad')}}catch(e){console.error(e)}return r}})();
@@ -45,14 +53,14 @@ function plPop(big,cls){const c=document.getElementById('strip');if(!c)return;le
   p.innerHTML='<b>'+esc(big)+'</b>';const q=document.getElementById('cutc');if(q)p.style.left=(q.offsetLeft+q.offsetWidth/2)+'px';c.appendChild(p);if(cls==='good')plTick(18);void p.offsetWidth;p.className='on '+cls;clearTimeout(PL.pt);PL.pt=setTimeout(()=>p.remove(),1600/(UI.speed||1))}
 // ---------- (b) the one instruction line, in plain words ----------
 (function(){const o=sayText;sayText=function(V){const t=o(V);if(!G||G.over||UI.brief||!V||V.seat<0)return t;const me=V.seat,s=decider();if(UI.tut)return t;
-  if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Show a wire: tap one of yours.';
+  if(V.q&&V.q.who===me&&V.q.kind==='infoStd')return 'Show one wire: it helps your crew place the rest.';
   if(V.legal&&s===me&&!(V.q&&V.q.who===me)){const sel=UI.sel;
     if(sel&&sel.mode==='dual'&&!sel.tool&&!sel.two){if(sel.tg.length&&sel.v==null)return 'Now tap your number to say it.';if(sel.v!=null&&!sel.tg.length)return 'Now tap the crew wire that matches.'}
     if(!sel&&t==='Tap a glowing wire')return 'Your turn: tap a crew wire to guess.';
     if(!sel&&t==='Tap your glowing wires')return 'You hold them all: tap to cut.'}
   if(s>=0&&s!==me&&!isHuman(s)&&!G.q)return nm(s)+' is thinking… tap to skip';return t}})();
 // a tap on the table ends the step on show (a caption, a crewmate's thinking or pointing) and starts the next one
-document.addEventListener('pointerdown',e=>{if(!G||!UI.started||G.over||UI.brief||UI.tut||!e.target.closest||!e.target.closest('#tb')||e.target.closest('.plate,.eqk,.jc,.chip,#over,#cover'))return;
+document.addEventListener('pointerdown',e=>{if(!G||!UI.started||G.over||UI.brief||UI.tut||!e.target.closest||!e.target.closest('#tb')||CL.noting||e.target.closest('.plate,.eqk,.jc,.chip,#npad,#over,#cover'))return;
   if(plSkip())return;const s=decider();if(s>=0&&!isHuman(s))aiNow()},true);
 // drawer text that is scrolled completely out of view is hidden (it is not visible anyway): nothing is left "under" the painted frame
 function plClip(){document.querySelectorAll('.gx-drawer.open .gx-drawer-body,.gx-drawer.on .gx-drawer-body,.gx-drawer-body').forEach(body=>{const r=body.getBoundingClientRect();if(!r.height)return;

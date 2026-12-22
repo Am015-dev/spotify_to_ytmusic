@@ -210,7 +210,9 @@ document.addEventListener('click', ev => {
     case 'doping': { const m = myMoves().find(x => x.t === 'ping' && x.c === UI.sel); if (m && canAct()) doMove(m); break; }
     case 'ready': UI.preReady = true; render(); schedule(); break;
     case 'nosig': { const m = myMoves().find(x => x.t === 'nosig'); if (m && canAct()) doMove(m); break; }
-    case 'pool': tapJob(+d.i); break;
+    case 'pool': openJob(+d.i); break;
+    case 'takejob': { UI.dlg = null; drawDlg(); takeJob(+d.i); schedule(); break; }
+    case 'jobback': dlgOk(); break;
     case 'pingc': tapPing(+d.id); break;
     case 'take': { const m = myMoves().find(x => x.t === 'take' && x.i === num(d.i)); if (m && canAct()) doMove(m); else toast('You cannot take that job.'); break; }
     case 'pass': case 'done': case 'keep': case 'offer': case 'accept': case 'decline': case 'yes': case 'no': { const m = myMoves().find(x => x.t === a); if (m && canAct()) doMove(m); break; }

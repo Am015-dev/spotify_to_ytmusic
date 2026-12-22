@@ -22,7 +22,7 @@ function movesFor(sel){if(!sel)return[];const p=me();if(!p)return[];return valid
 function preview(m,seat){const S=cloneS(G);const p0=G.pl[seat];const f0=p0.floor.length;const L0=p0.lines[m.line<5?m.line:0].length;const info=applyTake(S,seat,m);const p1=S.pl[seat];const ghost=[];
   if(m.line<5)for(let k=L0;k<p1.lines[m.line].length;k++)ghost.push({sl:`l${seat}_${m.line}_${k}`,k:p1.lines[m.line][k]});
   for(let k=f0;k<p1.floor.length;k++)if(p1.floor[k]!==SUN)ghost.push({sl:`x${seat}_${k}`,k:p1.floor[k],bad:1});
-  const pen=floorPenalty(p1.floor.length)-floorPenalty(f0);let full=false,pts=null;if(m.line<5&&p1.lines[m.line].length===cap(m.line)){full=true;const b=bestCell(S,p1,m.line,lineColour(p1.lines[m.line]));pts=b.c>=0?adjPts2(p1.wall,m.line,b.c):null}
+  const pen=floorPenalty(p1.floor.length,p1)-floorPenalty(f0,p0);let full=false,pts=null;if(m.line<5&&p1.lines[m.line].length===cap(m.line)){full=true;const b=bestCell(S,p1,m.line,lineColour(p1.lines[m.line]));pts=b.c>=0?adjPts2(p1.wall,m.line,b.c):null}
   return {info,ghost,pen,full,pts,cnt:p1.lines[m.line<5?m.line:0].length}}
 function computeHL(){const H={};UI.pick=[];const p=me();
   if(p&&G.phase==='offer'){if(!UI.sel){H.src=[];G.fac.forEach((a,i)=>{if(a.length)H.src.push({src:i})});if(G.ctr.length)H.src.push({src:-1});
@@ -117,33 +117,13 @@ function renderPopups(){if(GX.open==='logd')$('#logbody').innerHTML=`<ol class="
     <div class="small muted">Tiles set ${p.st.place} · floor ${p.st.floor}${G.over?` · rows +${p.st.rows} · columns +${p.st.cols} · colours +${p.st.colours}`:''} · complete rows ${fullRows(p)}</div></section>`).join('')}
 // ---------- modal: start screen and the opening story ----------
 UI.setup={np:2,seats:['human','ai','ai','ai'],lv:['easy','easy','easy','easy'],ex:{gray:false,prism:false}};
-function renderModal(){const m=$('#modal');if(!m)return;const h=UI.modal==='start'?startHtml():UI.modal==='story'?storyHtml():UI.modal==='lobby'&&NET.on?lobbyHTML():'';m.hidden=!h;if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}}
-function startHtml(){const o=UI.setup;let saved=null;try{saved=localStorage.getItem(SAVE)}catch(e){}
-  const lvAll=o.lv[1]||'easy';
-  const seats=Array.from({length:o.np},(_,i)=>`<div class="seat" style="--pc:${PCOL[i]}"><i></i><b>${PNAMES[i]}</b>${NET.on?'':`<button class="btn sm" data-seat="${i}">${o.seats[i]==='human'?IC('person')+' you / a friend':IC('cpu')+' computer'}</button>`}${o.seats[i]==='ai'||NET.on?`<button class="btn sm ghost" data-lv="${i}" title="easy · normal · hard">${o.lv[i]}</button>`:''}</div>`).join('');
-  return `<div class="mbox start"><h2>Sunglaze</h2><p class="lede">Take tiles, fill rows, score the most stars.</p>${NET.on?'':'<div class="acts"><button class="btn" style="min-height:48px" data-a="tutorial">New here? Learn by playing</button></div>'}
-   <div class="acts">${NET.on?'<button class="btn go bigb" data-a="netopen">Back to the online lobby</button>':'<button class="btn go bigb" data-ui="start">Begin ▶</button>'}</div>
-   ${saved&&!NET.on?`<div class="acts"><button class="btn" data-ui="continue">Continue saved game</button></div>`:''}
-   <div class="qrow"><span>Glaziers</span><div class="seg">${[2,3,4].map(n=>`<button class="${o.np===n?'on':''}" data-np="${n}">${n}</button>`).join('')}</div></div>
-   ${(()=>{const RO=sgRoster();if(!RO.length||NET.on)return '';const r=RO.find(x=>x.id===(o.rival||'tamsin'))||RO[0];return `<div class="qrow"><span>Rival</span><button class="sg-rvone" data-rvopen="1" aria-label="Rival: ${esc(r.nm)}. Change"><img src="media/${r.pic}" alt=""><b>${esc(r.nm)}</b><span>Change</span></button></div>`})()}
-   <div class="qrow"><span>Computer</span><div class="seg">${['easy','normal','hard'].map(l=>`<button class="${lvAll===l?'on':''}" data-alv="${l}">${l}</button>`).join('')}</div></div>
-   ${NET.on||typeof campOpen!=='function'||!window.CAMPAIGN?'':'<div class="acts"><button class="btn" data-ui="story-map">Story</button><button class="btn" data-ui="journey">Journey</button></div>'}
-   <details class="more"><summary>More options</summary>
-   ${(()=>{const RO=sgRoster();if(!RO.length||NET.on)return '';const cur=o.rival||'tamsin';return `<div class="qrow sg-rvrow"><span>Rival</span><div class="sg-rivals" role="radiogroup" aria-label="Rival">${RO.map(r=>`<button class="sg-rv${r.id===cur?' on':''}" data-rival="${r.id}" role="radio" aria-checked="${r.id===cur}" aria-label="${esc(r.nm)}" title="${esc(r.nm)}"><img src="media/${r.pic}" alt="" loading="eager"></button>`).join('')}</div></div>`})()}
-   ${(()=>{const T=[['default','Middle'],['prism-light','Prism light'],['unmarked-slate','Slate'],['sun-palace','Sun palace']],B=[['default','Clay'],['guild-seal','Guild seal'],['lamplight','Lamplight']];const ct=o.table||'default',cb=o.back||'default';
-     return `<div class="qrow sg-look"><span>Table</span><div class="sg-thumbs">${T.map(([k,n])=>`<button class="sg-th${k===ct?' on':''}" data-tbl="${k}" aria-pressed="${k===ct}" aria-label="${n} table" title="${n}"><img src="media/table-${k}.webp" alt=""></button>`).join('')}</div></div>
-   <div class="qrow sg-look"><span>Tile back</span><div class="sg-thumbs">${B.map(([k,n])=>`<button class="sg-th sq${k===cb?' on':''}" data-back="${k}" aria-pressed="${k===cb}" aria-label="${n} tile back" title="${n}"><img src="media/back-${k}.webp" alt=""></button>`).join('')}</div></div>`})()}
-   <div class="seats">${NET.on?'<p class="small muted">Online: players take the seats in the order they joined; the computer plays the rest at the levels set here.</p>':''}${seats}</div>
-   <div class="exs"><label class="chk"><input type="checkbox" data-ex="gray" ${o.ex.gray?'checked':''}> <b>Unmarked wall</b> <small>you choose the space. No colour twice per row or column.</small></label>
-   <label class="chk"><input type="checkbox" data-ex="prism" ${o.ex.prism?'checked':''}> <b>Prism tiles</b> <small>wild tiles (promo): ${o.np===2?5:10} in the game</small></label>
-   <label class="chk"><input type="checkbox" data-coach="1" ${UI.coach?'checked':''}> <b>Guided game</b> <small>the panel explains each step</small></label></div>
-   ${onlineBlock()}${NET.on||typeof campLine!=='function'?'':campLine()}${NET.on||typeof tutBtn!=='function'?'':'<div class="acts">'+tutBtn('btn')+'</div>'}</details></div>`}
+function renderModal(){const m=$('#modal');if(!m)return;const h=UI.modal==='start'?startHtml():UI.modal==='story'?storyHtml():UI.modal==='lobby'&&NET.on?lobbyHTML():UI.modal==='quick'?quickHtml():UI.modal==='orders'?ordersHtml():'';m.hidden=!h;if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}}
 function storyPic(){const tiles=[];for(let i=0;i<14;i++)tiles.push(tileSVG(i%5,40+i*38,152,32));const arch=(x)=>`<path d="M${x} 300V210a55 55 0 0 1 110 0V300Z" fill="#5a3a2a" opacity=".85"/><path d="M${x+8} 300V212a47 47 0 0 1 94 0V300Z" fill="url(#shade)"/>`;
   return `<svg viewBox="0 0 600 330" role="img" aria-label="A palace middle at sunrise with tiled arches"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c77c"/><stop offset="1" stop-color="#fde9c4"/></linearGradient><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f6e"/><stop offset="1" stop-color="#6e4b3a"/></linearGradient></defs>
   <rect width="600" height="330" fill="url(#sky)"/><circle cx="470" cy="70" r="40" fill="#fff1b8"/><circle cx="470" cy="70" r="28" fill="#ffd66b"/><rect x="0" y="120" width="600" height="190" fill="#e9c99a"/><rect x="0" y="120" width="600" height="14" fill="#c98e5a"/>
   ${tiles.join('')}${arch(40)}${arch(245)}${arch(450)}<rect x="0" y="300" width="600" height="30" fill="#c9794a"/><ellipse cx="300" cy="306" rx="80" ry="12" fill="#2f6f8a"/><path d="M300 300q-8-40 0-60q8 20 0 60" fill="#9fd3e6" opacity=".8"/>
   <rect x="190" y="248" width="16" height="52" fill="#7a4a2a"/><circle cx="198" cy="238" r="12" fill="#e0674a"/><rect x="204" y="262" width="30" height="8" rx="2" fill="#1d4aa3"/></svg>`}
-function storyHtml(){return `<div class="mbox story">${storyPic()}<p class="q"><b>Win with the most stars when a wall row is full.</b></p>
+function storyHtml(){return `<div class="mbox story">${storyPic()}<p class="q"><b>Win with the most points when a wall row is full.</b></p>
   <ul class="win"><li>Take every tile of one colour from a kiln.</li><li>Fill a rack: one tile moves to your wall and scores.</li><li>Touching tiles score more. Extra tiles cost points.</li></ul>
   <div class="acts"><button class="btn go" data-ui="story-ok">Enter the middle ▶</button></div></div>`}
 // ---------- input ----------
@@ -209,19 +189,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-slo
   switch(d.a){case 'snd':toggleSound();return;case 'mus':toggleMusic();return;case 'speed':UI.speed=UI.speed===1?3:UI.speed===3?.5:1;render();return;case 'pause':UI.pause=!UI.pause;render();schedule();return;case 'new':openStart();return;case 'trynormal':UI.setup.lv=['normal','normal','normal','normal'];beginGame();return;case 'coach':setCoach(!UI.coach);if(G)render();if(GX.open==='menud')GX.close();if(typeof PHN!=='undefined'&&PHN.more){PHN.more=false;render()}return;case 'tutorial':if(GX.open)GX.close();if(typeof tutStart==='function')tutStart();return;case 'gfx':gfxCycle();return}});
 function gfxBtn(){const b=$('#gfxbtn');if(!b)return;const h=IC('gfx')+'<span>'+(typeof gfxLabel==='function'?gfxLabel():'Graphics')+'</span>';if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}b.title='Graphics quality: '+(typeof gfxLabel==='function'?gfxLabel():'')+' (Auto picks by device and steps down if frames stutter)'}
 function setCoach(v){UI.coach=!!v;try{localStorage.setItem('sgz_coach',v?'1':'0')}catch(e){}const cb=$('#coachbtn');if(cb)cb.classList.toggle('on',UI.coach)}
-function uiAct(a){switch(a){case 'start':if(typeof tutOffer==='function'&&tutOffer())return;beginGame();return;case 'story-map':if(typeof storyOpen==='function')storyOpen();else campOpen();return;case 'continue':loadSaved();return;case 'new':if(NET.on){UI.modal='lobby';render();return}openStart();return;case 'story-ok':UI.modal=null;render();schedule();return;
+function uiAct(a){switch(a){case 'start':if(typeof tutOffer==='function'&&tutOffer())return;jyOrders();return;case 'continue':loadSaved();return;case 'new':if(NET.on){UI.modal='lobby';render();return}openStart();return;case 'story-ok':UI.modal=null;render();schedule();return;
   case 'unsel':UI.sel=null;UI.tgt=null;UI.adv=null;upd();return;case 'prism':if(UI.sel){UI.sel={src:UI.sel.src,c:UI.sel.c,j:UI.sel.j?0:1};const ms=movesFor(UI.sel);if(!ms.some(m=>m.line===UI.tgt))UI.tgt=null;upd()}return;
   case 'advise':advise();return;case 'noadv':UI.adv=null;upd();return}}
 document.addEventListener('keydown',e=>{if(GX.open||UI.modal||!me())return;if(e.key==='Escape'&&UI.sel){UI.sel=null;UI.tgt=null;upd()}else if(e.key==='Enter'&&UI.sel&&UI.tgt!=null){const m=movesFor(UI.sel).find(m=>m.line===UI.tgt);if(m){e.preventDefault();go(m)}}});
 function openStart(){UI.modal='start';render()}
 // W466: rivals are the story cast (owner portraits media/camp-*.webp); quick play lets you pick who you face
 try{UI.setup.table=localStorage.getItem('sgz_table')||'';UI.setup.back=localStorage.getItem('sgz_back')||''}catch(e){}   // W466: every table and tile back is choosable from the start (More options)
-function sgRoster(){try{const c=(window.CAMPAIGN||{}).cast||{};return Object.keys(c).filter(k=>k!=='guide').map(k=>({id:k,nm:String(c[k].name||k).replace(/^(Master|The) /,'').split(/[ ,]/)[0],pic:c[k].portrait||('camp-'+k+'.webp')}))}catch(e){return []}}
+function sgRoster(){try{const c=(window.JOURNEY||{}).cast||{};return Object.keys(c).filter(k=>k!=='guide').map(k=>({id:k,nm:String(c[k].name||k).replace(/^(Master|The) /,'').split(/[ ,]/)[0],pic:c[k].portrait||('camp-'+k+'.webp'),style:c[k].style}))}catch(e){return []}}
 function sgPicOf(nm){const r=sgRoster().find(x=>x.nm===nm);return r?r.pic:null}
-function beginGame(){const o=UI.setup;UI.guideNote=null;UI.fx.length=0;UI.fxSeen=0;UI.recap=[];UI.sel=null;UI.tgt=null;UI.adv=null;UI.lastHuman=null;const seats=o.seats.slice(0,o.np);
-  UI.modal=null;const RO=sgRoster();const ri=Math.max(0,RO.findIndex(r=>r.id===(o.rival||'tamsin')));let k=0;const names=seats.map((s,i)=>s==='ai'&&RO.length?RO[(ri+(k++))%RO.length].nm:PNAMES[i]);
-  newGame({np:o.np,seats,names,lv:o.lv.slice(0,o.np),ex:Object.assign({},o.ex),mode:seats.every(s=>s==='ai')?'ai':'x'});UI.modal=null;resetScene();refresh();try{schedule()}catch(e){}}   // W576: no second card after Begin
-function loadSaved(){try{const g=JSON.parse(localStorage.getItem(SAVE));if(!g||!g.v)throw 0;G=g;UI.modal=null;UI.recap=[];resetScene();refresh();if(g.campId&&typeof campResume==='function')campResume()}catch(e){openStart()}}
+function loadSaved(){try{const g=JSON.parse(localStorage.getItem(SAVE));if(!g||!g.v)throw 0;G=jyFix(g);UI.modal=null;UI.recap=[];resetScene();refresh()}catch(e){openStart()}}
 function resetScene(){if(!V3.on)return;for(const k in V3.tiles)V3.scene.remove(V3.tiles[k].m);V3.tiles={};V3.lkey='';relayout()}
 // ---------- the computer ----------
 let aiTimer=null;function schedule(){if(aiTimer||!G||G.over||UI.pause||(UI.tut&&!UI.cg)||(UI.modal&&!NET.on)||phHold()||isClient())return;const s=sideToAct();if(s<0||P(s).human)return;const wait=G.phase==='offer'&&G.fac.every(a=>a.length===PER_FACTORY)?1.2:0.6;
