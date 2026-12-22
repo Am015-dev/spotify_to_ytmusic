@@ -125,9 +125,12 @@ var WHW = (function () {
     { h: 'Map bonus spaces', bonus: true }
   ];
 
+  // a picture of the book for every chapter of the rules
+  var RPIC = { 'How to win': 'f-007', 'Your turn': 's-262', 'The 5 actions': 's-254', 'Animals card': 'ui-act-animals', 'Build card': 'ui-act-build', 'Cards card': 'ui-act-cards', 'Association card': 'ui-act-association', 'Sponsors card': 'ui-act-sponsors', 'X-tokens': 's-209', 'Sting and Squeeze tokens': 'a-475', 'Appeal track': 's-261', 'Conservation track': 'f-005', 'Reputation track': 's-215', 'Break': 's-256', 'Game end and score': 'f-009', 'Final scoring cards': 'f-001', 'Solo mode': 'a-410', 'Components': 's-208', 'Setup': 's-219' };
   function rulesBody() {
-    var body = el('div', 'wh-rules');
+    var book = el('div', 'wh-rules'), body;
     RULES.forEach(function (s) {
+      body = el('section', 'wh-rsec'); book.appendChild(body); var im = window.WHART && WHART.img(RPIC[s.h] || 's-222', 'wh-rpic', ''); if (im) { im.loading = 'lazy'; body.appendChild(im); }
       body.appendChild(el('h3', 'wh-rh', s.h));
       (s.p || []).forEach(function (t) { body.appendChild(el('p', 'wh-rp', t)); });
       if (s.table) {
@@ -146,7 +149,7 @@ var WHW = (function () {
         body.appendChild(lg);
       }
     });
-    return body;
+    return book;
   }
 
   // ------------------------------------------------------------------ glossary (glossary + abilities + icons + tracks, with search)
