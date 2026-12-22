@@ -40,8 +40,8 @@ Hazard and trap: a marker on the active hero's tile, activated like a monster; a
 | id | Ours | Armour | Hit points | Speed | Surge | Ability |
 |---|---|---|---|---|---|---|
 | fighter | Berta, miner, 44, dry | 17 | 8 | 5 | 4 | +5 to shake off poison |
-| cleric | Anselm, village priest, 68, gentle | 16 | 8 | 5 | 4 | who is healed on his tile also loses one condition |
-| paladin | Isaude, sworn guard, 19, by the book | 17 | 8 | 6 | 4 | surge on her tile gives 1 more |
+| cleric | Marit, village priest, 68, gentle | 16 | 8 | 5 | 4 | who is healed on her tile also loses one condition |
+| paladin | Aldous, old guard, 61, by the book | 17 | 8 | 6 | 4 | surge on his tile gives 1 more |
 | rogue | Fitch, lock mender, 26, jokes | 14 | 8 | 6 | 4 | a natural 20 on his tile turns Fury up again |
 | wizard | Sefa, star reader, 33, curious | 14 | 6 | 6 | 3 | opens doors from anywhere on the tile (doors: later) |
 
