@@ -213,7 +213,7 @@ function bfRender(){dropOld();const on=want();if(on!==BF.on){BF.on=on;R.classLis
   if(key===BF.key)return;BF.key=key;clear();dice.hidden=true;
   BF.fingT=null;if(G.ms)for(const t of satsLeft()){const c=satPoly(t);pathW(c.concat([c[0]]),'bfsat')}
   UI.plDraw=null;if(k==='brief')briefUI();else if(k==='setup')setupUI();else if(k==='plan')planUI();else if(k==='action'||k==='sub')actionUI(s);else if(k==='target')targetUI(s);
-  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);trails(k);try{ghost3D()}catch(e){console.error(e)}}
+  else if(k==='dice')diceUI();else if(k==='res')resUI();else if(k==='note')noteUI();else if(k==='over')overUI();else if(k==='ask')askUI();else if(k==='fly')stepUI();else watchUI(s);if(k==='res'||k==='note')autoHold(k);/* again: drawing the screen cleared the buttons, the 'Tap to go on' one too */trails(k);try{ghost3D()}catch(e){console.error(e)}}
 function trails(k){if(BF.hg!==G)forget();for(const c of BF.chg){if(BF.wave&&BF.wave.a===c.id||!ship(c.id).alive)continue;const p0=c.path[0],q=corners(p0,B(ship(c.id))*.5);pathW(c.path,'bfp trail');pathW(q.concat([q[0]]),'bfp trail st');if(!BF.mark[c.id])BF.mark[c.id]='#e0304a'}
   again.hidden=!(BF.hist.length&&!BF.wave&&!UI.hold&&!BF.sel&&(k==='plan'||k==='action'||k==='target'||k==='dice'&&WIDE()&&humanTurn()));again.style.top=WIDE()?'':(ov.clientHeight-Math.min(reserve(),ov.clientHeight*.5)+4)+'px'}
 // wide screens: each player's mat lies beside the board with a card per ship (picture, hull, shields, dice, tokens); tap a card for the full one
