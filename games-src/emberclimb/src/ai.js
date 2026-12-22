@@ -1,63 +1,66 @@
-// Bot used by tests and the "Auto turn" helper. Enemy AI is the intent patterns in engine.js.
+// Bot used by the tests, the balance benches and "Auto turn". It reads only what a player sees. The foes' own play is the printed patterns in engine.js.
 (function () {
-  var D = EC.D, E = EC.E, SC = D.SCALE;
+  var D = EC.D, E = EC.E;
   function threat(G, hi) { var t = 0; G.b.en.forEach(function (e, i) { if (!e.dead && e.intent && e.intent.atk && (e.intent.all || e.intent.tg === hi)) t += E.previewHit(i, hi) * (e.intent.hits || 1); }); return t; }
-  function score(G, mv) {
-    var h = G.hs[G.b.cur], c = h.hand[mv.c], e = E.eff(c), s = 0, ops = e.ops, need = Math.max(0, threat(G, G.b.cur) - h.blk), en = mv.e != null ? G.b.en[mv.e] : null;
-    ops.forEach(function (o) {
-      var k = o[0];
-      if (k === 'dmg' || k === 'hit' || k === 'all' || k === 'dmgx' || k === 'bodyslam') { s += 6 + (en && o[1] >= en.hp + en.blk ? 30 : 0) + (k === 'all' ? G.b.en.length * 3 : 0); }
-      else if (k === 'blk') s += need > 0 ? 8 : 2;
-      else if (k === 'str' || k === 'power' || k === 'dblStr') s += G.b.turn <= 3 ? 9 : 4;
-      else if (k === 'draw' || k === 'nrg') s += 5; else if (k === 'vuln' || k === 'weak' || k === 'poison' || k === 'poisonAll' || k === 'weakAll') s += 5;
-      else if (k === 'stance') { s += o[1] === 'w' ? (h.stance === 'w' ? 0 : (need > SC ? -3 : 4)) : (h.stance === 'w' ? 9 : (h.stance === 'c' && o[1] === 'c' ? 0 : 4)); }
-      else if (k === 'chan' || k === 'shiv' || k === 'roll' || k === 'evoke2' || k === 'mir' || k === 'scry') s += 5;
-      else s += 1;
-    });
-    if (en && en.hp > 0 && en.hp <= 2 * SC) s += 3; if (en) s += 8 / (1 + en.hp / (3 * SC)) ;
-    return s / Math.max(0.5, e.cost === 'X' ? 1.5 : e.cost + 0.3);
+  function num(v) { return typeof v === 'number' ? v : (v.n || 0) + (v.m || 1); }
+  function junk(id) { var d = D.CARDS[id]; return d.type === 'X' || d.type === 'C'; }
+  // worth of one op now: need = damage not blocked yet
+  function opv(G, h, o, en, need) {
+    var k = o[0], n = o[1], foes = G.b.en.filter(function (e) { return !e.dead; }).length, early = G.b.turn <= 3, dm = function (x) { x += (h.st.str || 0) + (h.stance === 'w' ? 1 : 0); if (en && en.st.vuln > 0) x *= 2; return x; }, hit = function (x) { return en ? (x >= en.hp + en.blk ? 9 + Math.min(x, en.hp) * 1.5 : Math.min(x, en.hp + en.blk) * 1.5) : x * 1.5; }, all = function (a) { return a.reduce(function (s, q) { return s + opv(G, h, q, en, need); }, 0); };
+    switch (k) {
+      case 'dmg': return hit(dm(typeof n === 'number' ? n : (n.n || 0) + (n.m || 1) * ({ blk: h.blk, exh: h.exh.length, atk: h.tn.atk, mir: h.mir, orbs: h.orbs.length, x: h.en }[n.k] || 0))); case 'dmgs': return hit(n + (h.st.str || 0) * o[2]); case 'hit': return hit(dm(o[2]) * n); case 'hiteach': return n * dm(o[2]) * 1.5; case 'wallop': return hit(dm(n)) + Math.min(need, n); case 'dmg2': return hit(dm(n)) * 1.5; case 'copyatk': return hit(dm(n));
+      case 'hits': return hit(dm(o[2]) * ({ x: h.en + (o[3] || 0), atk: h.tn.atk, orbs: h.orbs.length, mir: h.mir, skillhand: 2 }[n] || 0)); case 'row': return num(n) * Math.max(1, foes) * 1.3; case 'all': return n * foes * 1.4; case 'rowhits': return dm(o[2]) * (n === 'n' ? o[3] : h.en + (o[3] || 0)) * Math.max(1, foes) * 1.2; case 'judge': return en && en.hp <= n && !D.ENEMIES[en.id].boss ? 20 : 0; case 'unload': return h.shiv * 2;
+      case 'blk': case 'blkany': n = typeof n === 'number' ? n : (n.n || 0) + (n.m || 1) * ({ x: h.en, hand: h.hand.length, mir: h.mir, orbs: h.orbs.length, atkhand: 2 }[n.k] || 1); return Math.min(need, n) * 3 + (n > need ? 0.2 : 0); case 'dblblk': return Math.min(need, h.blk) * 3;
+      case 'str': case 'strany': return early ? 9 : 5; case 'strT': return h.hand.filter(function (c) { return D.CARDS[c.id].type === 'A'; }).length * 1.3; case 'dblStr': return (h.st.str || 0) * 4; case 'power': return early ? 8 : G.b.kind === 'b' ? 6 : 2.5; case 'vuln': return en && !en.st.vuln ? 4 * num(n) : 1; case 'weak': return en ? (en.intent && en.intent.atk ? 3 * num(n) : 1.5) : 1; case 'allst': case 'rowst': return 3 * foes;
+      case 'poison': return num(n) * (early ? 5 : 3); case 'rowpoison': case 'poisoneach': return n * 5; case 'dblPoison': return en ? (en.st.poison || 0) * 3 * (n - 1) : 0; case 'draw': return Math.min(5, num(n)) * 1.8; case 'drawto': return Math.max(0, n - h.hand.length) * 1.8; case 'drawany': return n * 1.8; case 'nrg': case 'nrgany': return n * 3; case 'dblnrg': return h.en * 2; case 'mir': return num(n) * 2.5; case 'scry': return 1.5; case 'shiv': return n * 1.8; case 'heal': case 'healany': return h.hp < h.mhp ? n * 4 : 0; case 'loss': return h.hp <= n + 1 ? -99 : -2 * n; case 'daze': return -1.5 * n;
+      case 'chan': return 4; case 'chanX': return h.en * 3.5; case 'chandie': return 4; case 'evoke': return h.orbs.length ? 3 * (typeof n === 'number' ? n : h.en) : -5; case 'recur': return h.orbs.length ? 3 : -5; case 'remorbs': case 'evokeall': return n.length ? h.orbs.length * 3 : -h.orbs.length * 1.5; case 'stance': return n === 'w' ? (h.stance === 'w' ? 0 : need > 1 ? -2 : 4) : h.stance === 'w' ? 6 : h.stance === 'c' && n === 'n' ? 5 : 2.5; case 'exh': return h.hand.some(function (c) { return junk(c.id); }) ? 2 : -1; case 'exhhand': return h.hand.length * 1.5 - 4; case 'fetch': return o[3] === 'play2' ? 14 : 3; case 'playtop': return 4 * n; case 'twice': return h.hand.some(function (c) { return D.CARDS[c.id].type === n && E.cost(h, c) <= h.en - 1; }) ? 6 : 0; case 'choose': return 12; case 'corpse': return foes > 1 ? 5 : 0; case 'nodraw': case 'noplay': return -1; case 'handfree': return h.hand.length * 2;
+      case 'if': case 'ifelse': return all(o[2]) * 0.7; case 'ifdie': return G.b.die >= n && G.b.die <= o[2] ? all(o[3]) : 0; case 'ifkill': return 2; case 'disc': return o[3] ? 2 : -0.5; case 'exhnon': return Math.min(need, h.hand.length) * 2; case 'clearany': return ((h.st.weak || 0) + (h.st.vuln || 0)) * 2;
+    } return 1;
   }
+  function score(G, mv) {
+    var h = G.hs[G.b.cur], c = h.hand[mv.c], e = E.eff(c), need = Math.max(0, threat(G, G.b.cur) - h.blk), en = mv.e != null ? G.b.en[mv.e] : null, s = 0, co = E.cost(h, c); e.ops.forEach(function (o) { s += opv(G, h, o, en, need); }); if (e.type === 'P') s += 0.1;
+    if (e.id === 'slimed' || e.id === 'heavy') s = 0.6; if (e.type === 'S' && G.b.turn >= 2 && G.b.en.some(function (x) { return !x.dead && D.ENEMIES[x.id].tax; })) s -= h.hp < 5 ? 6 : 2.5; if (e.type === 'A' && en && en.spk) s -= h.hp < 4 ? 6 : 2; if (en) s += 1.5 / (1 + en.hp / 4); return s / Math.max(0.6, co + 0.25);
+  }
+  function worst(h) { var b = 0, w = 1e9; h.hand.forEach(function (c, i) { var e = E.eff(c), v = junk(c.id) ? (e.fl.indexOf('e') >= 0 ? 0 : -1) : e.od ? -2 : D.CARDS[c.id].rar === 's' ? 1 + E.cost(h, c) * 0 : 2 + (E.cost(h, c) > h.en ? -0.5 : 0.5); if (v < w && E.okPick(i)) { w = v; b = i; } }); return b; }
+  function pickBattle(G, vm) {
+    var p = G.b.pk, h = G.hs[p.h], done = vm.some(function (m) { return m.i === -1; }), a = E.src(), ok = vm.filter(function (m) { return m.i >= 0; }), by = function (f) { return ok.slice().sort(function (x, y) { return f(a[y.i]) - f(a[x.i]); })[0]; };
+    if (!ok.length) return vm[0]; if (p.k === 'foe') { var pois = p.op1 && p.op1[0] === 'poison'; return by(function (e) { return pois ? e.hp : -e.hp - e.blk; }); }
+    if (p.k === 'hero') { if (p.act === 'swap') return { t: 'ch', i: -1 }; if (p.act === 'blk') return ok.slice().sort(function (x, y) { return (threat(G, y.i) - G.hs[y.i].blk) - (threat(G, x.i) - G.hs[x.i].blk); })[0]; if (p.act === 'heal') return by(function (x) { return x.mhp - x.hp; }); if (p.act === 'clear') return by(function (x) { return (x.st.weak || 0) + (x.st.vuln || 0); }); return ok.filter(function (m) { return m.i === p.h; })[0] || ok[0]; }
+    if (p.k === 'orb') return by(function (o) { return o.k === 'D' ? 3 : o.k === 'L' ? 2 : threat(G, p.h) > h.blk ? 4 : 1; }); if (p.k === 'opt') return ok[0];
+    if (p.act === 'keep') { var g = by(function (c) { return junk(c.id) ? -9 : E.eff(c).cost; }); return junk(a[g.i].id) && done ? { t: 'ch', i: -1 } : g; }
+    if (p.act === 'exh') { if (done && !ok.some(function (m) { return junk(a[m.i].id); })) return { t: 'ch', i: -1 }; return { t: 'ch', i: worst(h) }; }
+    if (p.act === 'disc') { if (done && p.n >= 2) return { t: 'ch', i: -1 }; return { t: 'ch', i: worst(h) }; } if (p.act === 'top') return { t: 'ch', i: worst(h) }; if (p.act === 'recycle') return by(function (c) { return junk(c.id) ? 0 : E.eff(c).cost > 1 ? 2 : -1; }); if (p.act === 'free1') return by(function (c) { return E.cost(h, c); });
+    return by(function (c) { return junk(c.id) ? -9 : ({ r: 5, u: 3, c: 2, s: 1 })[D.CARDS[c.id].rar] || 0; });
+  }
+  var LIKE = { r: 3, u: 2, c: 1.2 };
   function aiMove(rndf) {
-    var G = E.G(), vm = E.validMoves(); if (!vm.length) return null; rndf = rndf || Math.random;
-    function pick(a) { return a[Math.floor(rndf() * a.length)]; }
-    if (G.scr === 'battle' && G.b.scry) {   // Scry: throw away junk (unplayable) cards, keep the rest
-      var sh = G.hs[G.b.scry.h], top = sh.draw.slice(-G.b.scry.n).reverse(), keep = [];
-      top.forEach(function (c, i) { if (D.CARDS[c.id].fl.indexOf('u') < 0 && D.CARDS[c.id].hero !== 'z') keep.push(i); });
-      return { t: 'scry', keep: keep };
-    }
+    var G = E.G(), vm = E.validMoves(); if (!vm.length) return null; rndf = rndf || Math.random; function pick(a) { return a[Math.floor(rndf() * a.length)]; } function of(t) { return vm.filter(function (m) { return m.t === t; }); }
+    if (of('td').length) { var t = G.td[0], h0 = G.hs[t.h], k = of('td').filter(function (m) { return m.i >= 0; }); if (t.ids) return k.sort(function (a, b) { return (LIKE[D.CARDS[t.ids[b.i]].rar] || 0) - (LIKE[D.CARDS[t.ids[a.i]].rar] || 0); })[0]; var w = function (m) { var c = h0.deck[m.i], d = D.CARDS[c.id]; return t.k === 'upg' ? (d.rar === 's' ? (d.strike ? 1 : 2) : 3 + (LIKE[d.rar] || 0)) : (d.type === 'C' ? 9 : d.strike ? 5 : d.rar === 's' ? 3 : 0); }; return k.sort(function (a, b) { return w(b) - w(a); })[0] || { t: 'td', i: -1 }; }
     if (G.scr === 'battle') {
-      var pl = vm.filter(function (m) { return m.t === 'play'; }), best = null, bs = -1;
-      pl.forEach(function (m) { var sc = score(G, m); if (sc > bs) { bs = sc; best = m; } });
-      var h = G.hs[G.b.cur];
-      if (G.pots.length && G.hs[G.b.cur].hp < G.hs[G.b.cur].mhp * 0.4) { var hp = G.pots.indexOf('healing-draught'); if (hp >= 0) return { t: 'pot', p: hp }; }
-      var pm = vm.filter(function (m) { return m.t === 'pot'; }); if (pm.length && G.b.kind !== 'm' && rndf() < 0.3) return pm[0];
-      // Miracle: spend one when it lets a card in hand be played this turn
-      if (h.mir > 0 && h.hand.some(function (c) { var ef = E.eff(c); return typeof ef.cost === 'number' && ef.fl.indexOf('u') < 0 && ef.cost > h.en && ef.cost <= h.en + h.mir; }) && (!best || bs < 6)) return { t: 'mir' };
-      return best || { t: 'end' };
+      if (G.b.dw) { var bad = function (n) { var s = 0; G.b.en.forEach(function () { s += 0; }); G.hs.forEach(function (h) { h.rel.forEach(function (r) { var d = D.RELICS[r]; (d.alt || (d.die ? [d.die] : [])).forEach(function (x) { if (x.faces.indexOf(n) >= 0) s++; }); }); }); return s; }, up = of('dm').filter(function (m) { return m.r && (D.RELICS[m.r].room === 'up' ? bad(G.b.die + 1) > bad(G.b.die) : D.RELICS[m.r].room === 'down' ? bad(G.b.die - 1) > bad(G.b.die) : bad(G.b.die) === 0); }); return up[0] || { t: 'dm', ok: 1 }; }
+      if (G.b.pk && G.b.pk.k === 'scry') { var sh = G.hs[G.b.pk.h], keep = []; sh.draw.slice(-G.b.pk.n).reverse().forEach(function (c, i) { if (!junk(c.id)) keep.push(i); }); return { t: 'scry', keep: keep }; } if (G.b.pk) return pickBattle(G, vm);
+      var h = G.hs[G.b.cur], best = null, bs = 0.4, lim = threat(G, G.b.cur) - h.blk; of('play').forEach(function (m) { var s = score(G, m); if (s > bs) { bs = s; best = m; } });
+      var pm = of('pot').filter(function (m) { var id = G.pots[m.p]; return id === 'healing-draught' ? h.hp * 2 <= h.mhp : id === 'cellar-mix' ? G.pots.length < G.pslots : true; }), us = of('use').filter(function (m) { return D.RELICS[m.r].use[0][0] !== 'blk' || lim > 0; });
+      if (us.length) return us[0]; if (pm.length && (G.b.kind !== 'm' || h.hp * 2 <= h.mhp) && rndf() < 0.5) { var kp = pm.filter(function (m) { return !/block|healing/.test(G.pots[m.p]) || lim > 0; }); if (kp.length) return kp.sort(function (a, b) { return (a.e != null ? G.b.en[a.e].hp : 0) - (b.e != null ? G.b.en[b.e].hp : 0); })[0]; }
+      var sv = of('shiv'); if (sv.length && (!best || bs < 3)) return sv.sort(function (a, b) { return G.b.en[a.e].hp + G.b.en[a.e].blk - G.b.en[b.e].hp - G.b.en[b.e].blk; })[0];
+      if ((of('mir').length || of('cube').length) && h.hand.some(function (c) { var ef = E.eff(c), n = E.cost(h, c); return ef.fl.indexOf('u') < 0 && n > h.en && n <= h.en + h.mir + h.cub && !junk(c.id); }) && !best) return of('mir')[0] || of('cube')[0]; return best || { t: 'end' };
     }
-    if (G.scr === 'map') { var fl = vm.filter(function (m) { var t = G.map[m.n].t; return t === 'r' || t === 'm' || t === 's' || t === 'v' || t === 't'; }); var lowhp = G.hs.some(function (h) { return h.hp < h.mhp * 0.5; }); if (lowhp) { var r = vm.filter(function (m) { return G.map[m.n].t === 'r'; }); if (r.length) return r[0]; } var mm = vm.filter(function (m) { return G.map[m.n].t !== 'e'; }); return pick(rndf() < 0.15 || !mm.length ? vm : mm); }
+    if (G.scr === 'map') { var low = G.hs.some(function (h) { return h.hp * 2 < h.mhp; }), W = low ? { r: 9, t: 6, s: 4, v: 4, m: 1, e: 0 } : { r: 4, t: 7, s: G.gold > 5 ? 6 : 2, v: 4, m: 4, e: 3 }; return vm.filter(function (m) { return m.t === 'go'; }).sort(function (a, b) { return (W[G.map[b.n].t] || 9) - (W[G.map[a.n].t] || 9) + (rndf() - 0.5); })[0]; }
     if (G.scr === 'reward') {
-      var t = vm.filter(function (m) { return m.t === 'takepot' || m.t === 'relic'; }); if (t.length) return t[0];
-      var pk = vm.filter(function (m) { return m.t === 'pick'; });
-      if (pk.length) { var hh = pk[0].h, ch = G.rw.cards[hh], deckN = G.hs[hh].deck.length; var good = pk.filter(function (m) { var d = D.CARDS[G.rw.cards[m.h][m.i]]; return deckN < 22 && (d.rar !== 'c' || rndf() < 0.7); }); if (good.length) { var g = pick(good); return g; } var sk = vm.filter(function (m) { return m.t === 'skip'; }); if (sk.length) return sk[0]; }
-      var sk2 = vm.filter(function (m) { return m.t === 'skip'; }); if (sk2.length) return sk2[0];
-      return { t: 'leave' };
+      if (of('key').length && G.act === 1) return of('key')[0]; var tk = of('takepot').concat(of('relic')); if (tk.length) return tk[0]; var pk = of('pick'); if (pk.length) { var hh = pk[0].h, n = G.hs[hh].deck.length, me = pk.filter(function (m) { return m.h === hh; }).sort(function (a, b) { return (LIKE[D.CARDS[G.rw.cards[hh][b.i]].rar] || 0) - (LIKE[D.CARDS[G.rw.cards[hh][a.i]].rar] || 0) + (rndf() - 0.5) * 1.5; }); return n < 24 ? me[0] : of('skip')[0]; } return of('skip')[0] || { t: 'leave' };
     }
-    if (G.scr === 'rest') { var low = G.rest.todo.filter(function (hi) { return G.hs[hi].hp < G.hs[hi].mhp * 0.65; }); if (low.length) return { t: 'heal', h: low[0] }; var up = vm.filter(function (m) { return m.t === 'upg'; }); if (up.length) return pick(up); return vm[0]; }
-    if (G.scr === 'shop') { var by = vm.filter(function (m) { return m.t === 'buy'; }).sort(function (a, b) { return G.shop.items[b.i].p - G.shop.items[a.i].p; }); if (by.length) return by[0]; var rm = vm.filter(function (m) { return m.t === 'remove'; }); if (rm.length) { var bad = rm.filter(function (m) { var id = G.hs[m.h].deck[m.c].id; return /strike|^.-defend|regret|doubt|injury/.test(id); }); if (bad.length) return bad[0]; } return { t: 'leave' }; }
-    if (G.scr === 'event') return pick(vm);
-    return vm[0];
+    if (G.scr === 'rest') { var hi = G.rest.todo[0], H = G.hs[hi], he = of('heal').filter(function (m) { return m.h === hi; }), u = of('upg').filter(function (m) { return m.h === hi; }); if (of('key').length && H.hp >= H.mhp - 2) return of('key')[0]; if (he.length && H.hp <= H.mhp - 3) return he[0]; if (u.length) return u.sort(function (a, b) { var r = function (m) { var d = D.CARDS[H.deck[m.c].id]; return (LIKE[d.rar] || 0) + (/hammer|eruption|dualcast|pinprick/.test(d.id) ? 2 : 0); }; return r(b) - r(a); })[0]; return he[0] || { t: 'norest', h: hi }; }
+    if (G.scr === 'shop') { var by = of('buy').filter(function (m) { return G.shop.items[m.i].t !== 'card' || G.hs[0].deck.length < 24; }).sort(function (a, b) { var v = function (m) { var x = G.shop.items[m.i]; return x.t === 'relic' ? 10 : x.t === 'card' ? 3 + (LIKE[D.CARDS[x.id].rar] || 0) : 2; }; return v(b) - v(a); }); if (by.length) return by[0]; var rm = of('remove').filter(function (m) { var d = D.CARDS[G.hs[m.h].deck[m.c].id]; return d.type === 'C' || d.strike; }); return rm[0] || { t: 'leave' }; }
+    if (G.scr === 'event') { var o = of('opt'); return o.length ? pick(o) : { t: 'leave' }; } return vm[0];
   }
   E.aiMove = aiMove;
-  // play one whole game with the bot; returns {won, floor, turns}
-  E.autoplay = function (opt, maxSteps) {
-    E.newGame(opt); var G = E.G(), n = 0, rs = G.rs;
-    function r() { var t = rs = (rs + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
-    while (G.scr !== 'over' && n++ < (maxSteps || 4000)) {
-      var m = aiMove(r); if (!m || !E.performMove(m)) { m = E.validMoves()[0]; if (!m || !E.performMove(m)) { if (G.b && G.b.ph === 'e') { E.settle(); continue; } return { stuck: 1, scr: G.scr, n: n }; } }
-      if (G.b && G.b.ph === 'e') E.settle();
-      var er = E.checkInvariants(); if (er.length) return { bad: er, n: n };
+  // one whole game with the bot: {won, act, floor, n, stuck}; miss = share of card plays that are a random playable card
+  E.autoplay = function (opt, max, miss) {
+    E.newGame(opt); var G = E.G(), n = 0, rs = G.rs, r = function () { var t = rs = (rs + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }, tr = 0, lost = null;
+    while (G.scr !== 'over' && n++ < (max || 12000)) {
+      if (G.b && G.b.ph === 'e') { E.settle(); continue; } var m = aiMove(r); if (miss && m && m.t === 'play' && r() < miss) { var pl = E.validMoves().filter(function (x) { return x.t === 'play'; }); m = pl[Math.floor(r() * pl.length)]; }
+      if (!m || !E.performMove(m)) return { stuck: 1, scr: G.scr, n: n, m: JSON.stringify(m), pk: G.b && G.b.pk }; if (G.b) tr = Math.max(tr, G.b.turn); var er = E.checkInvariants(); if (er.length) return { bad: er, n: n, m: JSON.stringify(m) };
     }
-    return { won: G.won, floor: G.floor, n: n, stuck: G.scr !== 'over' ? 1 : 0 };
+    return { won: G.won, act: G.act, floor: G.floor, n: n, turns: tr, killer: G.killer, stuck: G.scr !== 'over' ? 1 : 0 };
   };
 })();

@@ -2,7 +2,7 @@
 /* The first game IS a full game against an easy rival. Round 1: camps, cards and the climb, already a whole small plan (two goods for one step).
    Round 2: ruins, idols, guardians, the notebook with its helpers. Round 3: the stall = the full game (G.gate, engine.js). Saved in its own slot. */
 const STAGE = {
-  1: { tip: 'Bring an arrowhead and a compass together: they pay the first step to the temple.' },
+  1: { tip: 'An arrowhead and a compass pay the first step up.' },
   2: { t: 'New: ruins and helpers', p: 'A hidden ruin holds an idol, and a guardian to beat for 5 points. Your notebook hires helpers.', tip: 'Three compasses open a ruin. Touch one to see what it costs.', pic: () => PIC.hidden(1, 0) + PIC.guard('stone-ape') + PIC.help('digger') },
   3: { t: 'New: the stall', p: 'Cards are points and work for you every round. This is now the full game.', tip: 'A card you buy now comes back while there are rounds left.', pic: () => PIC.obj('machete') + PIC.obj('crate') + PIC.obj('sun-disc') }
 };

@@ -99,7 +99,7 @@
   }
   function known(x) { return x.lvl === 0 || !!x.tile; }
   function freeSite(G, s, i) { var x = G.sites[i]; return !!x && known(x) && (x.occ === -1 || x.o2 === -1); }
-  function digCost(x) { return x.occ === -1 ? x.cost : V.CAMP2; }   // the second space of a camp costs two Boots
+  function digCost(x) { return x.occ !== -1 && x.o2 === -1 ? V.CAMP2 : x.cost; }   // the second space of a camp costs two Boots
   function mine(x, s) { return x.occ === s || x.o2 === s; }
   function canGuard(G, s, id) { var g = V.GUARD[id], p = G.p[s]; return has(p, g.cost) && (!g.tr.length || !!payPlan(G, s, g.tr, g.cost.coin)); }
   // the stones a marker can step on next: [{n, cost, tile}]
@@ -166,7 +166,7 @@
       else if (o.x) { if (ask('exile')) return; }
       else if (o.u) { if (ask('use', { to: o.u })) return; }
       else if (o.tv) { p.trav = p.trav.concat(o.tv); log(G, s, nm(G, s) + ' has a ' + V.TNAME[o.tv[0]] + ' ready for this turn.', { k: 'trav', tr: o.tv }); }
-      else if (o.r) { if (ask('step', { r: o.r })) return; }
+      else if (o.r) { var st1 = steps(G, s, o.r); if (st1.length === 1) return step(G, s, o.r, st1[0].n, rest, main); if (ask('step', { r: o.r })) return; }
       else if (o.rd) { if (ask('step', { off: o.rd })) return; }
       else if (o.two) { G.q = { h: 'or', seat: s, ops: rest, main: main, d: { opts: o.two, two: true } }; return; }
       else if (o.or) { if (ask('or', { opts: o.or })) return; }

@@ -18,6 +18,12 @@ The **Wired** column says what happens after the drop: `auto` = shows up in the 
 | `tile-blue-plate.webp` | 512x512 | 0.65 | yes (flat white background, we key it) | tile blue plate | wiring |
 | `tile-red-plate.webp` | 512x512 | 0.65 | yes (flat white background, we key it) | tile red plate | wiring |
 
+## Gate A, 22 Dec: the seventh magic item (1)
+
+| Name | Size | Ratio | Transparent | What it is | Wired |
+|---|---|---|---|---|---|
+| `item-ring.webp` | 1024x1024 | 1:1 | yes (flat white background, we key it) | Dawn Ring, a drawn stand-in is in the game now. Prompt: "A single golden finger ring with a glowing orange sun stone and two small spread wings with blue enamel, engraved band, hand-painted storybook illustration with fine ink lines, same style as the brass lamp and the curved blade, centred, flat white background, no text" | auto |
+
 ## Wave 7 pictures (14)
 
 | Name | Size | Ratio | Transparent | What it is | Wired |

@@ -5,15 +5,15 @@
   function fclone(G) { var l = G.log; G.log = []; var c = JSON.parse(JSON.stringify(G)); G.log = l; return c; }
   V.fclone = fclone;
   function rem(G) { return Math.max(0, 1 - (G.phase * 5 + G.round) / (G.nPhases * 5)); }
-  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 2.5, goods: 0.25 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
+  var STYLE = { keeps: { castle: 2.5 }, barges: { ship: 1.8, goods: 0.12 }, flocks: { pas: 2.5 }, silver: { mine: 2.5, silver: 0.3 } };
   function tileVal(G, p, t, r, st) {
     var phasesLeft = G.nPhases - G.phase - 1, b;
     switch (t.t) {
-      case 'castle': b = 5; break;
+      case 'castle': b = 6.2; break;
       case 'mine': b = 1.5 + 1.0 * phasesLeft; break;
       case 'know': var e = V.KNOWBY[t.k].e; b = e.indexOf('end:') === 0 ? 3 : 2 + 3 * r; break;
       case 'bld': b = { tower: 4.5, hall: 4.5, mint: 3.5, inn: 3.5, store: 3.5, carp: 3.5, chapel: 3.5, mkt: 3.5 }[t.k]; break;
-      case 'pas': b = 1 + t.n * 0.9; break;
+      case 'pas': b = 1.8 + t.n * 1.15; break;
       case 'ship': b = 3.5; break;
       default: b = 2;
     }
@@ -65,8 +65,8 @@
     for (var i = 0; i < Math.min(beam, sc.length); i++) { var v = search(sc[i].c, s, depth - 1, beam); if (v > best) best = v; }
     return best;
   }
-  V.aiMove = function (G, lvl) {
-    var s = V.actor(G), M = V.validMoves(G);
+  V.aiMove = function (G, lvl, ok) {   /* ok(m, all) = only these moves (first game) */
+    var s = V.actor(G), M = V.validMoves(G); if (ok) M = M.filter(function (m, i, a) { return ok(m, a); });
     if (!M.length) return null; if (M.length === 1) return M[0];
     lvl = lvl || G.seats[s].ai || 'normal';
     if (lvl === 'first') return M[0];
