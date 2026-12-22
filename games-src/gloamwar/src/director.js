@@ -11,7 +11,7 @@ var DIR = { merged: [], nShots: 0, log: [], q: [], cur: null, cap: '', off: /[?&
 DIR.clock = +((location.search.match(/[?&]dirclock=([\d.]+)/) || [])[1]) || 1;
 DIR.on = function () { return !!(!DIR.off && window.T2 && T2.active() && !UI.fast && G && !G.win); };
 DIR.mul = function () { var m = window.PACE && PACE.mode ? PACE.mode() : 'normal'; return { slow: 1.4, normal: 1, fast: 0.6, instant: 0.35 }[m] || 1; };
-DIR.ms = function (x) { var el = DIR.sOpen ? DIR.vt() - DIR.sOpen.t : 0, sq = el > 9000 * DIR.mul() ? .5 : el > 6500 * DIR.mul() ? .65 : 1; return Math.max(1, x * DIR.mul() * sq / DIR.clock); };   // a long rival turn (two battles) plays its later shots a third faster
+DIR.ms = function (x) { return Math.max(1, x * DIR.mul() / DIR.clock); };   // every shot keeps its full length (owner 22 Dec: too fast to follow); a tap is the only thing that shortens it
 DIR.vt = function () { return Math.round(performance.now() * DIR.clock); };
 DIR.wait = function (x, f) { clearTimeout(DIR.tm); if (DIR.freeze) { DIR.frozen = f; return; } DIR.tm = setTimeout(function () { if (DIR.freeze) { DIR.frozen = f; return; } f(); }, DIR.ms(x)); };   // DIR.freeze: a scenario holds a shot still
 DIR.L = function (o) { o.t = DIR.vt(); DIR.log.push(o); if (DIR.log.length > 4000) DIR.log.shift(); return o; };
@@ -212,12 +212,6 @@ DIR.settle = function () {   // the queue is empty: if the rival is still thinki
     DIR.settling = false; if (DIR.cur || DIR.q.length || !G) return;
     if (G.win) { DIR.closeStretch(); return; }
     if (!human(sideToAct(G)) && !SIMPLE.pending) { DIR.settle(); return; }
-    if (DIR.merged && DIR.merged.length && (DIR.nShots || 0) >= 6) DIR.merged = [];   // no room left: the gathered moves keep their pulses only
-    if (DIR.merged && DIR.merged.length) {   // the gathered minor moves: one wide shot, their paths as trails, a pulse on each place
-      var mg = DIR.merged, rr = [], mv = []; DIR.merged = []; mg.forEach(function (x) { x.rids.forEach(function (r) { if (rr.indexOf(r) < 0) rr.push(r); }); mv = mv.concat(x.moves || []); });
-      var cap = mg.length === 1 ? mg[0].cap : DIR.w10(T2.rival() + ' makes ' + T2.num(mg.length) + ' more moves', 'More rival moves');
-      DIR.push({ kind: 'wide', side: sideToAct(G) === T2.me() ? other(T2.me()) : sideToAct(G), cap: cap, rids: rr.slice(0, 6), moves: mv, replay: false, wide: true, dur: 700, hold: 800, to: rr[rr.length - 1] }); return;
-    }
     DIR.closeStretch(); DIR.userCam = false; DIR.skipping = false;
     if (UI.hold && !SIMPLE.pending && human(sideToAct(G))) { later(step, 20); }   // the rival is done but the table still holds: let the turn come to you (an empty tray with 'Pick up a die' was a stall)
     if (DIR.on() && !DIR.dec) { var cam = DIR.homeCam(); if (cam) { DIR.homing = true; DIR.glide(cam, 420, 'home', function () { DIR.homing = false; DIR.setCap(''); document.body.classList.remove('dirshot'); DIR.homeK = cam.k; try { T2.paint(); } catch (e) { } DIR.openDecide(); }); return; } }
@@ -231,16 +225,15 @@ DIR.stage = function (m, byAI, auto) {
   var side = byAI ? sideToAct(G) : T2.me(), p = DIR.preview(m, side);
   if (byAI && !DIR.sOpen) { DIR.stretch++; DIR.sOpen = DIR.L({ ev: 'stretch', n: DIR.stretch }); DIR.nShots = 0; DIR.merged = []; DIR.lastBattle = null; }
   if (!p) return false;
+  if (byAI && m.t === 'die') { p.die = G.dice[side][m.i]; if (m.a === 'card') p.card = m.c; } else if (byAI && DIR.lastDie) p.die = DIR.lastDie;
+  if (byAI) DIR.lastDie = p.die || null;
   var carry = DIR.carry; DIR.carry = null;
   if (p.round && p.round.B) {   // a battle round: 2 shots on the region (both sides roll / the losses)
     var to = p.round.to || (G.pend && G.pend.d && G.pend.d.to), B = p.round.B, as = (G.pend && G.pend.d && G.pend.d.as) || p.round.as || side, from = G.pend && G.pend.d && G.pend.d.from;
     var me = T2.me(), myLoss = as === me ? B.takenA : B.takenD, foeLoss = as === me ? B.takenD : B.takenA, nm = rn(to);
     var c2 = DIR.w10((myLoss == null ? '' : 'You lose ' + (myLoss ? T2.num(myLoss) : 'none') + ', ' + T2.rival() + ' loses ' + (foeLoss ? T2.num(foeLoss) : 'none')), 'The battle round is over');
-    var again = byAI && DIR.lastBattle === to; if (byAI) DIR.lastBattle = to;   // the same battle again in this rival turn: one quick shot
-    if (byAI && ((DIR.nShots || 0) >= 5 || again)) { DIR.nShots++; DIR.push({ kind: 'battle', side: side, cap: c2 === 'The battle round is over' ? DIR.w10('Battle at ' + nm) : DIR.w10('Battle at ' + nm + ': ' + c2.replace(/^You/, 'you'), c2), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, endRound: true, fast: again, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves }); return true; }
-    if (byAI) DIR.nShots = (DIR.nShots || 0) + 2;
     DIR.push({ kind: 'battle', side: side, cap: DIR.w10('Battle at ' + nm + ': both sides roll', 'Battle: both sides roll'), rids: [to].concat(from && REG[from] ? [from] : []), battle2: true, m: m, byAI: byAI, auto: auto, B: B, as: as, to: to, from: from, moves: p.moves });
-    DIR.push({ kind: 'result', side: side, cap: c2, rids: [to], dur: 0, hold: 720 });
+    DIR.push({ kind: 'result', side: side, cap: c2, rids: [to], dur: 0, hold: 1500 });
     return true;
   }
   var silent = !p.cap || (!p.rids.length && p.pri < 5);
@@ -250,33 +243,27 @@ DIR.stage = function (m, byAI, auto) {
   }
   if (!(p.moves.length || p.battle)) carry = null;
   var rids = (carry || []).concat(p.rids).filter(function (r, i, a) { return REG[r] && a.indexOf(r) === i; }).slice(0, 4);
-  if (byAI && (((DIR.nShots || 0) >= 4 && p.pri < 7) || (DIR.nShots || 0) >= 6) && !p.battle && !p.hunt) {   // a long rival turn: minor moves after the 5th shot are gathered into ONE wide shot at its end
-    DIR.merged.push({ rids: rids, moves: p.moves, cap: p.cap }); DIR.mute = true; DIR.inAct = true;
-    try { _dApply(m, true, auto); } finally { DIR.inAct = false; DIR.mute = false; }
-    if (G && !G.win) { clearTimeout(UI.timer); UI.due = 0; if (!SIMPLE.pending) later(step, DIR.ms(40)); }
-    return true;
-  }
   if (byAI) DIR.nShots = (DIR.nShots || 0) + 1;
   var dur = p.moves.length ? 1050 : p.hunt ? 800 : p.battle ? 550 : rids.length ? 450 : 250;
   if (!byAI && !p.hunt && !p.battle && !p.evs.some(function (e) { return e.k === 'capture' || e.k === 'war'; })) {   // my own plain move: shown where I made it, unless it lands off the view
     var V = DIR.view(); if (rids.every(function (r) { return DIR.where(r, V) !== 'off'; })) return false;
   }
   var to = p.moves.length ? p.moves[p.moves.length - 1].to : (m && (m.to || m.rid)) || rids[rids.length - 1];
-  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, hold: p.moves.length ? 800 : p.hunt ? 650 : p.battle ? 700 : 760, moves: p.moves, to: to });
+  DIR.push({ kind: p.hunt ? 'watch' : p.battle ? 'attack' : p.moves.length ? 'march' : 'event', side: side, cap: p.cap, rids: rids, m: m, byAI: byAI, auto: auto, dur: dur, hold: p.card ? 2600 : p.moves.length ? 900 : 1300, card: p.card, die: p.die, moves: p.moves, to: to });
   return true;
 };
 // battle beats: attacker dice, defender dice, hits (the engine has not moved yet: the round is read from the copy), then the losses (applied now)
 DIR.beats = function (s) {
   var el = function () { return document.getElementById('t2bt'); }, set = function (k) { DIR.bstage = k; var e = el(); if (e) { e.classList.remove('b1', 'b2', 'b3', 'b4'); e.classList.add('dirb', 'b' + k); } s.log['b' + k] = DIR.vt(); };
   DIR.bprev = { to: s.to, B: s.B, as: s.as }; try { T2.paint(); } catch (e) { } set(1); T2.sfx('rattle');
-  var bt = s.fast ? 380 : 800;
+  var bt = 1200;
   DIR.wait(bt, function () { set(2); T2.sfx('rattle');
     DIR.wait(bt, function () { set(3); T2.sfx('clack');
       DIR.wait(bt, function () {
         var lossA = s.B.takenA || 0, lossD = s.B.takenD || 0, ds = s.as === 'D' ? 'G' : 'D', pa = s.from && (TB.tpos('tok-' + s.from + '-' + s.as) || tokPos(s.from)), pd = TB.tpos('tok-' + s.to + '-' + ds) || tokPos(s.to);
         DIR.bprev = null; s.acted = true; DIR.doMove(s); set(4);
         try { if (lossD > 0 && pd) TB.fall(s.to, ds, Math.min(4, lossD), pd, 0); if (lossA > 0 && pa) TB.fall(s.from, s.as, Math.min(4, lossA), pa, 0); } catch (e) { }
-        DIR.wait(500, function () { DIR.done(s); });
+        DIR.wait(1300, function () { DIR.done(s); });
       });
     });
   });
