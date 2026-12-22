@@ -10,7 +10,7 @@ cells.map(function (c) { return { x: c[0] * 1.5 * r, y: r * R3q * (c[1] + (c[0] 
 var st = p.c[2] || [];
 a = [Math.min(a[0], p.x - r), Math.min(a[1], p.y - r - 8), Math.max(a[2], p.x + r), Math.max(a[3], p.y + r)];
 h += '<polygon points="' + ART.hexPts(p.x, p.y, r - 1.5) + '" fill="' + (ring ? '#ffe27a' : p.c[4] ? '#cbb391' : '#e9efcf') + '" stroke="#6f9143"/>' + (p.c[4] ? ART.cracks(p.x, p.y, r).replace('class="crk"', 'fill="none" stroke="#7d6040" stroke-width="1.8"') : '') + ART.terrain(st, p.x, p.y, r, f);
-if (p.c[3]) h += ART.cube(p.c[3], p.x, ART.topY(st, p.y, r), r * .95, '#ffe3b3', f);
+if (p.c[3]) h += ART.cube(p.c[3], p.x, ART.topY(st, p.y, r), r * .95, p.c[3] === 'echo' ? '#a5e3dc' : '#ffe3b3', f);
 });
 return svg([a[0] - 4, a[1] - 4, a[2] - a[0] + 8, a[3] - a[1] + 8].join(' '), f, h);
 };
