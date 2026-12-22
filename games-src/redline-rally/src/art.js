@@ -38,7 +38,7 @@ var CARDART = {
 };
 var CARDBACK = A('M0 0H100V136H0Z', '#1d5f6e') + A('M0 0H100V44L0 92Z', '#23758a') + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return [0, 1, 2].map(function (j) { return (i + j) % 2 ? '' : A('M' + i * 10 + ' ' + (106 + j * 8) + 'h10v8h-10z', CREAM); }).join(''); }).join('') + Ci(50, 52, 27, CREAM) + Ci(50, 52, 22, '#e2452b') + sideCar(50, 58, .4, 0, CREAM);
 document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + Object.keys(CARDART).map(function (k) { return '<symbol id="k-' + k + '" viewBox="0 0 100 136">' + CARDART[k] + (/^s/.test(k) ? Ci(50, 38, 30, INK) + Ci(50, 38, 27, '#fffaf0') : /^U/.test(k) ? Ci(50, 35, 25, INK) + Ci(50, 35, 22, '#fffaf0') : '') + '</symbol>'; }).join('') + '<symbol id="k-back" viewBox="0 0 100 136">' + CARDBACK + '</symbol></svg>');
-function pic(k) { return '<svg class="pc" viewBox="0 0 100 136" aria-hidden="true"><use href="#k-' + k + '"/></svg>'; }
+function pic(k) { var u = k.charAt(0) === 'U' && window.gxExp && gxExp('card-upgrade-' + k.slice(1)); return '<svg class="pc" viewBox="0 0 100 136" aria-hidden="true">' + (u ? '<image href="' + u + '" width="100" height="136" preserveAspectRatio="xMidYMid slice"/>' : '<use href="#k-' + k + '"/>') + '</svg>'; }
 
 /* ---------- the drivers: a face, a helmet and one habit each ---------- */
 var FACE = {
@@ -56,6 +56,7 @@ var FACE = {
   you: { sk: '#f6cfa6', h: '#fff2d6', glass: 2, extra: function () { return A('M47 15h6v22h-6z', '#e2452b'); }, m: Ln('M42 66Q51 72 59 65', '#8a2f2a', 2.6) }
 };
 function face(drv, hex) {
+  var u = window.gxExp && gxExp('portrait-' + drv); if (u) return '<svg class="face d-' + drv + '" viewBox="0 0 100 100" aria-hidden="true"><image href="' + u + '" width="100" height="100" preserveAspectRatio="xMidYMid meet"/></svg>';
   var f = FACE[drv] || FACE[/^legend/.test(drv || '') ? 'legend' : 'you'], b = f.brow || 0, gog = function (y, on) { return A('M22 ' + (y - 2) + 'H78V' + (y + 5) + 'H22Z', '#4a2a1c') + [38, 62].map(function (x) { return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="11" ry="9" fill="#c9ced0"/><ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="8" ry="6.4" fill="' + (on ? '#bfe9ee' : '#6fb7c2') + '"/>' + A('M' + (x + 1) + ' ' + (y - 4) + 'l5 1l-7 8l-3 -2z', '#fff', ' opacity=".7"'); }).join(''); };
   var eye = function (x, w) { return '<g class="' + (w ? 'wink' : 'eye') + '"><ellipse cx="' + x + '" cy="53" rx="5" ry="4.6" fill="#fff"/><g class="pup">' + Ci(x + 1, 53, 2.7, INK) + '</g></g>'; };
   return '<svg class="face d-' + (drv || 'you') + '" viewBox="0 0 100 100" aria-hidden="true"><g class="hd">' + A('M4 104Q8 80 34 76H66Q92 80 96 104Z', mix(hex, INK, .25)) + A('M66 76Q92 80 96 104H70Z', hex) + A('M36 72H64L68 84Q50 94 32 84Z', drv ? CREAM : '#e2452b') + A('M27 46Q26 78 50 80T73 46Q72 24 50 24T27 46Z', f.sk) + A('M60 26Q73 32 73 46Q74 78 50 80Q66 70 64 48Z', '#fff', ' opacity=".28"') +

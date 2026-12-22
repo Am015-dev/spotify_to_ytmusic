@@ -58,27 +58,27 @@
 | Option: early scoring at the first Herald, 2 coins and 1 coin |  | in | rules-test.js: early scoring |
 | Option: start without goods, 25 coins and up |  | in | rules-test.js: coins, no goods |
 
-### Two northern maps (2014, off by default): not started
+### Two northern maps (2014, off by default): complete
 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
-| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 0 | missing | PHOTO |
-| Misty Isle map: regions | 10 | 0 | missing | PHOTO |
-| River Forts map: cities, 2 to 5 players | 30 | 0 | missing | PHOTO |
-| River Forts map: regions | 12 | 0 | missing | PHOTO |
-| River Forts map: forts with a marker | 10 | 0 | missing | BOOK |
+| Misty Isle map: cities (B 8, C 10, D 5), 2 to 4 players | 23 | 23 | in | PHOTO |
+| Misty Isle map: regions | 10 | 10 | in | PHOTO |
+| River Forts map: cities, 2 to 5 players | 30 | 30 | in | PHOTO |
+| River Forts map: regions | 12 | 12 | in | PHOTO |
+| River Forts map: forts with a marker | 10 | 10 | in | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
-| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | missing |  |
-| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | missing |  |
-| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | missing |  |
-| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | missing |  |
-| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | missing |  |
-| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | missing |  |
-| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | missing |  |
-| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | missing |  |
-| Houses in cities next to a piece | exception: River Forts: never on a fort | missing |  |
+| 30 city tokens in play | replaces: Misty Isle: the A tokens stay in the box | in | rules-test-x.js: misty: 23 cities, letters 0,8,10,5 |
+| Everybody starts in the capital | replaces: Misty Isle: the cart starts in one harbour town, the ship in another | in | rules-test-x.js: Misty Isle: cart and ship start in two towns |
+| Herald and Settler: new pieces in the capital | replaces: Misty Isle: new carts in the first, new ships in the second start town (Settler: own cities too) | in | rules-test-x.js: Misty Isle: a Herald puts carts in the first, ships in the second town; a Settler also in own cities |
+| Bonus markers left over stay in the box | adds: River Forts: the other 12 are mixed, 10 go good side up onto the forts, 2 leave the game | in | rules-test-x.js: River Forts: 10 forts with the markers left over |
+| Everybody starts in the capital | replaces: River Forts: cart and ship start in two different towns; new pieces of both kinds go to either | in | rules-test-x.js: River Forts: cart and ship start apart; new pieces of both kinds in either town |
+| Herald: cards back, then a new piece | adds: River Forts: a cart on a road that touches a fort may take 1 marker and its good first; it needs room; the good may pay for the new piece | in | rules-test-x.js: River Forts: a Herald beside two forts chooses one; one marker only; no room, no marker |
+| Builder: 1 step per piece | replaces: River Forts: every ship gives 2 steps | in | rules-test-x.js: River Forts: a ship gives 2 steps |
+| One piece per line | exception: River Forts: any number of ships share a river line; carts still 1 per road | in | rules-test-x.js: River Forts: ships share a river line, carts never a road |
+| Houses in cities next to a piece | exception: River Forts: never on a fort | in | rules-test-x.js: River Forts: never a house on a fort |
 
 ### Salt and forum (2015, off by default): complete
 

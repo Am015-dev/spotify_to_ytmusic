@@ -33,7 +33,7 @@ async function run(b, url, W, H) {
   for (const s in texts) { const l = Object.values(texts[s]); ok(T + 'at most 2 rule texts in stage ' + s, l.length <= 2, l.join(' | ')); for (const t of l) ok(T + 'short text', t.split(/\s+/).length <= 14, t); }
   ok(T + 'first text: how I win and what a tile does', /Last junk afloat wins.*tile/.test((texts[1] || {}).goal || ''));
   ok(T + 'the saved real game is untouched', await p.evaluate(() => JSON.parse(localStorage.tidewake_save1).turn === 9));
-  await tap('[data-fg=journey]'); ok(T + 'on to the Journey', await vis('#start .seamap').isVisible());
+  await tap('[data-fg=journey]'); ok(T + 'on to the Journey', await vis('.gxj-call').isVisible());
   // Hard: no Hint, no Safest, no Risky
   await p.evaluate(() => { JR.progress.L = 2; JR.sail('v2'); }); await p.waitForFunction(() => !UI.busy && sideToAct() === 0);
   ok(T + 'no Hint on Hard', !(await p.locator('#bulbbtn').isVisible())); ok(T + 'nothing plays for me', !(await p.evaluate(() => /safest|risky/i.test(document.querySelector('.gx-app').innerText))));

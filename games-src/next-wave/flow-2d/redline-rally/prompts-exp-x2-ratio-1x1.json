@@ -3,7 +3,7 @@
  "ratio": "1:1",
  "flow_aspect": "1:1",
  "style": "Flat clean vector game art, bold simple shapes, smooth colour gradient, thin dark navy outline, warm racing palette of orange, teal, cream and deep navy, no photo realism. No text, no letters, no numbers, no logos.",
- "wired": false,
+ "wired": true,
  "cards": [
   [
    "exp-x2-portrait-ines",

@@ -320,7 +320,7 @@ s24 9 a ear [6]: req chairman -> draw 3 openers, play 1
 Openers: q01 wld: 6 cubes here; act: spend 1: 1 standard resource or 1 on a card with resources | q02 zoh [3]: T2 or O2 or Z2; draw 2 floater cards |
 q03 ear: 4 cubes here; act: draw an opener, discard it or pay 12 mc + 1 cube to play | q04 spc [5]: P en+1, 2 ti; +2 mc per outpost built by anyone | q05 ear [6]: TR 1, 4 mc; draw 1 each time I become leader |
 q06 spc [5]: settle, 3 en, all tile markers +2 | q07 spc: act: fl>any 2 / spend any fl here for that many of one standard resource | q08: draw 1, 1 standard resource; act: discard 1 + 1 resource: draw 1 + 1 resource |
-q09 ear [6]: TR 1, draw 1 card with a party requirement, 2 delegates in one party, influence +1 | q10 bld: lose 18 mc; every production below 1 becomes 1 | q11 spc: ast>any 1, pay 5; gaining an ast here gives 1 ti; 1 per 2 ast |
+q09 ear [6]: TR 1, draw 1 card with a party requirement, 2 delegates in one party, influence +1 | q10 bld: lose 18 mc; every production below 1 becomes 1 | q11 spc: pay 5; act: ast>any 1; gaining an ast here gives 1 ti; 1 per 2 ast |
 q12 wld: 5 mc, draw 2 cards with requirements; 2 | q13 spc [5]: P ti+1, settle, discard 1 | q14 ear jov zoh [3]: TR 2, draw 1 jov and 1 zoh | q15: TR 5; skip the first TR gained in each action phase |
 q16 cit plt: sea, city, green; discard 3 | q17: 10 mc; each rival -5 mc and mc production -1 | q18 [6]: P mc+3, 3 delegates, any parties | q19 mic: 3 pl, draw 2 mic; +1 pl per plt/mic tag |
 q20 spc: 3 ti; jov, ear, zoh cards -2 | q21 bld: 5 st; 2 mc once per action in which I raise production | q22 ear: +2 mc per TR step | q23 zoh [3]: draw 1 zoh, TR 1; +3 mc per Z step I make |
