@@ -15,6 +15,8 @@ var UI = (function () {
   function instant() { return window.AIDELAY === 0; }
   function calm() { try { return matchMedia('(prefers-reduced-motion:reduce)').matches; } catch (e) { return false; } }
   function hold(ms) { ms = aiMs(ms); return new Promise(function (r) { if (!ms) return r(); function done() { clearTimeout(t); if (waitDone === done) waitDone = null; r(); } var t = setTimeout(done, ms); waitDone = done; }); }
+  function waits() { return typeof window.AIDELAY !== 'number' && LS('oa_wait') !== '0'; }   // each rival step stays on the table until Continue (menu switch)
+  function goOn() { return new Promise(function (r) { U.cont = r; side(); }); }
   function hurry() { flights.slice().forEach(function (f) { f(); }); if (waitDone) waitDone(); }
   function aiMs(ms) { return typeof window.AIDELAY === 'number' ? Math.min(ms, window.AIDELAY) : ms; }
   function G() { return U.G; }
@@ -137,7 +139,7 @@ var UI = (function () {
     var run = on && runFor(U.sel), got = on ? U.sel.map(function (s) { return g.board[s]; }) : [], sm = '';
     if (E.tokens(P) + got.length > 10) sm = 'Over 10: return ' + (E.tokens(P) + got.length - 10);
     if (got.length === 3 && got[0] === got[1] && got[1] === got[2] || got.filter(function (x) { return x === 'p'; }).length >= 2) sm = 'Rival gets a Favour';
-    h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>';
+    h += on ? '<button class="btn pri" id="takebtn"' + (run ? '' : ' disabled') + '>Take<span class="pv">' + got.map(function (c) { return OART.gm(c); }).join('') + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</button>' : U.cont ? '<button class="btn pri" id="contbtn">Continue</button>' : '<button class="btn" id="takebtn" disabled>Take gems</button>';
     $('#sact').innerHTML = h;
   }
   // two lines: what to do now (or what is happening), and under it the detail or the rival's last move
@@ -242,7 +244,7 @@ var UI = (function () {
   function caption(s, t) { U.say = s; U.sub = t || ''; status(); }
   function hideGem(cell) { var s = cell && cell.querySelector('.gm'); if (s) s.style.visibility = 'hidden'; }
   async function show(m, ev, p, x, dead) {
-    var P = G().pl[p], seat = p ? '#rival' : '#me', beat = p ? 1200 : 800, gmH = OART.gm, jobs = [];
+    var P = G().pl[p], seat = p ? '#rival' : '#me', beat = !p ? 800 : waits() ? 350 : 1200, gmH = OART.gm, jobs = [];
     U.actor = p; caption(x.line, x.detail); if (!p) { board(); side(); $('#board').classList.remove('picking'); x.cells = x.cells.map(function (c) { return c && document.querySelector('.cell[data-cell="' + c.dataset.cell + '"]'); }); x.cells.forEach(function (c, i) { if (c) { var t = x.board[+c.dataset.cell]; if (t && !c.querySelector('.gm')) c.insertAdjacentHTML('beforeend', gmH(t)); } }); }
     if (ev.got) {
       [].concat(ev.got).forEach(function (t, i) {
@@ -281,10 +283,15 @@ var UI = (function () {
     }
     render();
     if ((m.t === 'buy' || m.t === 'reserve') && m.res === undefined && !m.deck) dealt(m.l, m.i);
+    if (p) {   // leave the result ringed: where the pieces came from and where they are now
+      x.cells.forEach(function (c) { var e = c && document.querySelector('.cell[data-cell="' + c.dataset.cell + '"]'); if (e) e.classList.add('rv'); });
+      var cb = m.t === 'buy' ? E.colourOf(P, ev.id) : null; [].concat(ev.got || [], m.t === 'reserve' ? ['o'] : [], cb || [], m.t === 'wild' || m.t === 'disc' ? [m.c] : []).forEach(function (k) { var e = colEl(1, k); if (e) e.classList.add('src'); });
+    }
     bump(document.querySelector(seat + (m.t === 'buy' || m.t === 'royal' ? ' .race' : ' .tot')));
     await hold(beat); if (dead()) return;
     if (ev.again) { caption(p ? 'Encore: the rival goes again' : 'Encore: you go again', 'From the jewel\'s power'); await hold(1300); if (dead()) return; }
-    U.say = U.sub = null; U.actor = undefined;
+    if (!p) U.say = U.sub = null;   // the rival's caption stays until its step is closed (aiTurn)
+    U.actor = p ? 1 : undefined;
   }
   function bigCard(id) { return '<div class="' + cardCls(id) + '" style="--cw:100%;--ch:100%">' + cardHtml(id) + '</div>'; }
   function dealt(l, i) { var c = document.querySelector('.card[data-l="' + l + '"][data-i="' + i + '"]'), a = rectOf(document.querySelector('.card.back[data-deck="' + l + '"]')), b = rectOf(c); if (c && a && a.width && b && c.animate && !calm()) c.animate([{ transform: 'translateX(' + (a.left - b.left) + 'px)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,.6,.3,1)' }); }
@@ -357,6 +364,8 @@ var UI = (function () {
           await hold(1500);
           if (run !== aiRun) return;
           doMove(seq[i]); await U.anim;
+          if (run === aiRun && waits()) await goOn();
+          U.actor = undefined;
           if (run !== aiRun) return;
         }
       }
@@ -372,8 +381,8 @@ var UI = (function () {
     closeSheet(); document.documentElement.classList.add('sheet'); var s = document.createElement('div'); s.id = 'scrim'; document.body.appendChild(s);
     var d = document.createElement('div'); if (modal) d.className = 'modal'; else d.id = 'sheet';
     d.setAttribute('role', 'dialog'); d.innerHTML = '<button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' + html;
-    document.body.appendChild(d);
-    s.addEventListener('click', function () { if (!d.hasAttribute('data-lock')) closeSheet(); });
+    s.appendChild(d);   // the panel lives in the full-screen layer that blocks the table
+    s.addEventListener('click', function (e) { if (e.target === s && !d.hasAttribute('data-lock')) closeSheet(); });
     return d;
   }
   function zoom(src) {
@@ -440,7 +449,7 @@ var UI = (function () {
     [].forEach.call(d.querySelectorAll('[data-pick]'), function (b) { b.onclick = function () { act({ t: 'royal', id: +b.dataset.pick }); }; });
   }
   function result() {
-    var g = G(); if (!g.over) return; if (U.camp && window.OST) return OST.over(g); var me = g.over.winner === 0, P = g.pl[g.over.winner];
+    var g = G(); if (!g.over) return; render(); if (U.camp && window.OST) return OST.over(g); var me = g.over.winner === 0, P = g.pl[g.over.winner];
     var how = g.over.how === 'colour' ? '10 points in ' + NAME[E.bestColour(P).c] : HOW[g.over.how];
     if (me) SND.win();
     [].forEach.call(document.querySelectorAll('#app .glow'), function (e) { e.classList.remove('glow'); });   // game over: nothing left to tap behind the result
@@ -454,7 +463,7 @@ var UI = (function () {
   }
   function rules() {
     var X = OD.TXT;
-    var h = '<h2>How to play</h2>' + (window.OTUT ? '<button class="btn" data-mapbtn>? Screen map: what each part is</button>' : '') + '<h3>How you win</h3><p>' + X.win + '</p>' +
+    var h = '<h2>How to play</h2>' + (window.OTUT ? '<button class="btn mapb" data-mapbtn>Screen map: what each part is</button>' : '') + '<h3>How you win</h3><p>' + X.win + '</p>' +
       '<h3>Your turn</h3><p>' + X.order + '</p><ul><li>' + X.fav + '</li><li>' + X.refill + '</li>' +
       '<li>' + X.take + '</li><li>' + X.takeFav + '</li><li>' + X.keep + '</li><li>' + X.buy + '</li><li>' + X.bonus + '</li><li>' + X.limit + '</li>' +
       '<li>The game ends the moment you reach a goal at the end of your own turn, so there are no ties. You can keep at most 3 jewels. If the bag is empty and nothing else is possible you pass.</li><li>If you can do nothing else, you must refill. Gold only comes from keeping a jewel. A Favour you spend goes back to the supply.</li></ul>' +
@@ -466,9 +475,9 @@ var UI = (function () {
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };
   }
   function menu() {
-    var d = sheet('<h2>Menu</h2><div class="menul"><button class="btn pri" data-a="resume">Resume</button><button class="btn" data-a="new">New game</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="log">Game log</button><button class="btn" data-a="learn">Learn to play</button><button class="btn" data-a="rules">How to play</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="title">Title screen</button></div>', true);
+    var d = sheet('<h2>Menu</h2><div class="menul"><button class="btn pri" data-a="resume">Resume</button><button class="btn" data-a="new">New game</button>' + (window.OST ? '<button class="btn" data-a="story">Story map</button>' : '') + '<button class="btn" data-a="log">Game log</button><button class="btn" data-a="learn">Learn to play</button><button class="btn" data-a="rules">How to play</button><button class="btn" data-a="snd">Sound: ' + (U.snd ? 'on' : 'off') + '</button><button class="btn" data-a="wait">Rival moves: ' + (LS('oa_wait') !== '0' ? 'wait for Continue' : 'play on') + '</button><button class="btn" data-a="title">Title screen</button></div>', true);
     [].forEach.call(d.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; closeSheet();
-      if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
+      if (a === 'new') newGame(U.level); else if (a === 'log') logPanel(); else if (a === 'wait') { LS('oa_wait', LS('oa_wait') === '0' ? '1' : '0'); menu(); } else if (a === 'learn') startTut(); else if (a === 'rules') rules(); else if (a === 'snd') { U.snd = !U.snd; LS('oa_snd', U.snd ? '1' : '0'); } else if (a === 'title') showTitle(); else if (a === 'story' && window.OST) OST.open(); }; });
   }
 
   // ---------- hint (same evaluation as the normal rival) ----------
@@ -511,6 +520,7 @@ var UI = (function () {
       var pc = +t.dataset.p, k0 = t.dataset.c, bz = E.bonuses(g.pl[pc])[k0] || 0;
       U.recap = NAME[k0] + ': ' + (pc ? 'rival has ' : 'you have ') + g.pl[pc].t[k0] + (bz ? ', and pays ' + bz + ' less' : k0 === 'o' ? '. Pays for any gem' : k0 === 'p' ? '. The rare gem' : ''); if (!pc) U.recap = U.recap.replace('and pays', 'and pay'); status(); return;
     }
+    if (t.id === 'contbtn') { var go = U.cont; U.cont = null; side(); if (go) go(); return; }
     if (!human()) return;
     var q = g.pend;
     if (t.classList.contains('col')) {
@@ -542,7 +552,7 @@ var UI = (function () {
   // ---------- game flow ----------
   function save(clear) { if (U.tut || U.camp || (window.GXS && GXS.on)) return; if (clear) LS('oa_save', null); else LS('oa_save', JSON.stringify({ G: U.G, level: U.level })); }
   function newGame(level, seed, first) {
-    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.actor = undefined; U.tut = null; U.camp = null; U.hist = []; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove();
+    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.tut = null; U.camp = null; U.hist = []; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove();
     U.level = level || U.level; LS('oa_level', U.level);
     seed = seed || (Math.random() * 1e9) | 0;
     U.G = E.newGame(seed, first === undefined ? (Math.random() < .5 ? 0 : 1) : first);
@@ -553,7 +563,7 @@ var UI = (function () {
   function resume() { try { var s = JSON.parse(LS('oa_save')); U.G = s.G; U.level = s.level || 'normal'; } catch (e) { return newGame(U.level); } $('#title').hidden = true; render(); after(); }
   function startTut() { if (window.OTUT) { $('#title').hidden = true; OTUT.start(); } else newGame('easy'); }
   function showTitle() {
-    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.actor = undefined; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null;
+    aiRun++; playId++; hurry(); U.busy = false; U.look = null; U.cont = null; U.actor = undefined; U.say = U.sub = null; closeSheet(); var c = document.getElementById('coach'); if (c) c.remove(); U.tut = null;
     if (U.camp) { U.camp = null; U.level = LS('oa_level') || U.level; if (window.OST) OST.render(); }
     var t = $('#title'), sv = LS('oa_save'), seen = LS('oa_seen');
     t.innerHTML = '<div class="hero"><h1>Onyx<br>Atelier</h1><div class="sub">A jeweller\'s duel for two</div><div class="still" aria-hidden="true">' + [12, 58, 41].map(function (id) { return '<div class="' + cardCls(id) + '">' + cardHtml(id) + '</div>'; }).join('') + '<div class="gems">' + ['w', 'u', 'g', 'r', 'k', 'p', 'o'].map(function (k) { return OART.gm(k); }).join('') + '</div></div></div><div class="menu">' +

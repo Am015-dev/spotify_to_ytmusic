@@ -21,7 +21,7 @@ const plural=n=>n===1?'':'s';
 const theM=n=>/^the /i.test(n)?n:'the '+n;const TheM=n=>{const t=theM(n);return t[0].toUpperCase()+t.slice(1)};
 // ---- what-if: run fn on a copy of the game, then put everything back ----
 function sim(fn){const g0=G,fx0=UI.fx.slice(),rej=UI.rej,le=UI.lastErr,ce=console.error;let r=null;
-  try{G=JSON.parse(JSON.stringify(g0));console.error=function(){};r=fn()}catch(e){r=null}finally{G=g0;UI.fx=fx0;UI.rej=rej;UI.lastErr=le;console.error=ce}return r}
+  try{G=JSON.parse(JSON.stringify(g0));console.error=function(){};PB.sim=1;r=fn()}catch(e){r=null}finally{PB.sim=0;G=g0;UI.fx=fx0;UI.rej=rej;UI.lastErr=le;console.error=ce}return r}
 // the computer's choice for this seat at Normal skill, without touching the dice
 function aiSafe(s){const p=P(s);const lv=p.lv,rng=G.rng;try{p.lv='normal';return aiMove(s)}catch(e){return null}finally{p.lv=lv;G.rng=rng}}
 // ---- the "about to win" check ----
