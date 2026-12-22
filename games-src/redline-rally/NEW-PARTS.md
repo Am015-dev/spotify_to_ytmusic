@@ -1,9 +1,9 @@
 # New parts for the table (full rules, 22 Dec 2026)
-The engine and first screens for all of this are on the branch (src/full.js, in the style of the race-day table). This is the list for whoever draws it further. The basic race is unchanged and stays the default first game.
+The engine and first screens for all of this are on the branch (src/full.js, in the style of the race-day table). This is the list for whoever draws it further. The basic race runs through the same turn engine and is what Play starts.
 Everything below is read from `src/data.js` (UPG, SYMBOLS, WEATHERS, ROADS, LEGEND_CARDS, EVENTS): draw from the data, do not copy texts into the drawing code.
 
 ## Start a race
-`newGame({...})` with any of these options gives a full race (`G.full` is true). Without them it is the basic race.
+`newGame({...})` with any of these options gives a full race (`G.full` is true). Without them it is the basic race, by the same turn rules.
 | Option | Values | Shown as a choice on the race screen |
 |---|---|---|
 | garage | 'regular' 'advanced' 'all' 'deal' | Garage: regular (34 cards), advanced (62), all 96, or 3 random cards. The 0, 5 and heat start cards stay out |

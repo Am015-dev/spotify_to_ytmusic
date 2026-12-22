@@ -45,7 +45,8 @@ function placesHtml(v, n) {   /* as many places as the gear */
 }
 function sumOf(v) { var s = 0, any = 0; v.cards.forEach(function (c) { if (!c.back) { s += c.v; any = 1; } }); return any ? s + (v.adr || 0) : null; }
 function setDial(s) {   /* the needle shows my total, the red part begins above the next corner's limit */
-  var e = $('#sum'), n = s == null || s === '' ? 0 : parseInt(s, 10), nc = nextCorner(Math.round(UI.vis[UI.seat].p)), over = nc && s !== '' && s != null && n > nc.limit; e.textContent = s == null ? '' : s; $('#needle').style.transform = 'rotate(' + dialA(n) + 'deg)'; $('#dRed').setAttribute('d', nc && nc.limit < DMAX ? dialRed(nc.limit) : ''); $('.dial').classList.toggle('over', !!over); $('.dial').setAttribute('aria-label', 'Speed ' + (s || 0) + (nc ? ', next corner limit ' + nc.limit : ''));
+  var e = $('#sum'), n = s == null || s === '' ? 0 : parseInt(s, 10), at = Math.round(UI.vis[UI.seat].p), nc = nextCorner(at); if (nc && at + nc.d > total(G)) nc = null;   /* no limits after the line */
+  var over = nc && s !== '' && s != null && n > nc.limit; e.textContent = s == null ? '' : s; $('#needle').style.transform = 'rotate(' + dialA(n) + 'deg)'; $('#dRed').setAttribute('d', nc && nc.limit < DMAX ? dialRed(nc.limit) : ''); $('.dial').classList.toggle('over', !!over); $('.dial').setAttribute('aria-label', 'Speed ' + (s || 0) + (nc ? ', next corner limit ' + nc.limit : ''));
 }
 /* o: {gear, from, opts (choosing), places, sum, acts (html of the buttons)} */
 function drawMat(o) {

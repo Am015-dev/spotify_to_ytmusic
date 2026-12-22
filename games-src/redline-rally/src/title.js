@@ -55,7 +55,7 @@ function podium(rank) {   /* the first three on their steps, with flowers and pa
 }
 function whyLine() {
   var me = G.cars.filter(function (c) { return c.human; })[0], k = me ? G.rank.indexOf(me.i) + 1 : 0; if (G.hot || !me) return ''; var s = me.stats;
-  return s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 8 ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream is free.';
+  return s.spins ? 'Each spin cost you about a turn. Keep 1 or 2 heat for corners.' : k === 1 ? 'You paid ' + s.heat + ' heat and never spun.' : s.heat < 4 * G.laps ? 'You paid only ' + s.heat + ' heat. Spend more: it is worth nothing after the line.' : 'Stop right behind a car more often: slipstream is free.';
 }
 function showResult() {
   if (typeof GXC !== 'undefined' && GXC.active && GXC.active() && UI.cmpDef) { sfx(G.cars[G.rank[0]].human ? 'win' : 'lose'); return GXC.finish(G); }
