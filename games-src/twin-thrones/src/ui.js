@@ -19,7 +19,7 @@ var TT_TEST = {};
     return t.length > 64 ? t.replace(/, free if you own a chain symbol/, '') : t.replace('a chain symbol', TT.CARDS.filter(function (x) { return x.gives === c.from; }).map(function (x) { return x.nm; })[0] || 'its card'); }
   function legal(G) { return E.validMoves(G); }
   function isAI(p) { return U.mode === 'watch' ? true : U.mode === 'cpu' ? p === 1 : false; }
-  function name(p) { return U.mode === 'cpu' ? (p === 0 ? 'You' : (U.rivalName || (U.camp ? U.camp.opponent.name : 'Rival'))) : U.mode === 'two' ? 'Player ' + (p + 1) : (p === 0 ? 'Gold' : 'Teal') + ' (' + U.lvl + ')'; }
+  function name(p) { return U.mode === 'cpu' ? (p === 0 ? 'You' : (U.rivalName || (U.camp ? U.camp.opponent.short || U.camp.opponent.name : 'Rival'))) : U.mode === 'two' ? 'Player ' + (p + 1) : (p === 0 ? 'Gold' : 'Teal') + ' (' + U.lvl + ')'; }
   // FIXED2: every line the player has to read during play is 8 words or fewer (counted like phone-check: words of 2+ letters)
   function wc(t) { return String(t || '').replace(/[^a-zA-Z0-9'\u2019]+/g, ' ').trim().split(' ').filter(function (w) { return /[a-z][a-z]/i.test(w); }).length; }
   function short8(t) {
