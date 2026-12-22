@@ -29,29 +29,30 @@ var REINF = { df: [2, 3, 3], gr: [2, 4, 0], au: [6, 4, 3], hl: [6, 4, 3], va: [6
 var FACES = { D: ['C', 'C', 'M', 'X', 'E', 'W'], G: ['C', 'A', 'M', 'X', 'E', 'Y'] };
 var FACE_NAME = { C: NAMES.dice.C, A: NAMES.dice.A, M: NAMES.dice.M, X: NAMES.dice.X, E: NAMES.dice.E, W: NAMES.dice.W, Y: NAMES.dice.Y };   // player text: the word printed on the die (names.js)
 var DICE0 = { D: 4, G: 7 }, DICEMAX = { D: 6, G: 10 };
-// the Lantern and its bearers and the other characters. lv = level (moves / hunt absorb), ld = leadership. Abilities are our own.
+// the Relic's bearers and the other characters. lv = level (steps, damage he can take), ld = leadership; levels, gifts and entry as in the published game (CARDS.md), names ours.
+// guide: what he does as guide beside the Relic; out: on the map; nat: the only nation he can wake (null = any Empire nation)
 var CHARS = {
-  orrin: { n: 'Kosmas the Lamplighter', short: 'Kosmas', lv: 3, ld: 1, nat: null, start: 'F', icon: 'staff', guide: 'After you play a card with a Decree die, draw a card of the same deck type.', out: 'Adds +1 die in a battle where he stands (max 5).' },
-  kestrel: { n: 'Zoe the Ranger', short: 'Zoe', lv: 3, ld: 1, nat: null, start: 'F', icon: 'bow', guide: 'Numbered watch tiles with a reveal mark do not reveal the Relic.', out: 'Adds +1 die in a battle where she stands. Can be crowned.' },
-  darian: { n: 'Leon of the Golden City', short: 'Leon', lv: 2, ld: 1, nat: 'au', start: 'F', icon: 'sword', guide: 'If a hunt deals 2 or more corruption, reduce it by 1 once per turn.', out: 'Battles he joins in Golden City or Thrakans: one extra strategos re-roll.' },
-  sylwen: { n: 'Theodora the Warden', short: 'Theodora', lv: 2, ld: 1, nat: 'gr', start: 'F', icon: 'oak', guide: 'Lamp Wraiths in the Relic\'s region give no hunt re-roll.', out: 'First battle round: one of her army\'s misses becomes a hit.' },
-  brokk: { n: 'Stavros Chaldon', short: 'Stavros', lv: 2, ld: 1, nat: 'df', start: 'F', icon: 'axe', guide: 'Night Court armies in the Relic\'s region give no hunt re-roll.', out: 'His army ignores the first hit it takes each battle.' },
-  pell: { n: 'Nikon Underhill', short: 'Nikon', lv: 1, ld: 1, nat: null, start: 'F', icon: 'bindle', guide: 'Once per turn, change the guide before a watch tile is taken.', out: 'Wakes any Empire nation he enters (city or stronghold).' },
-  hobb: { n: 'Lukas Hydrea', short: 'Lukas', lv: 1, ld: 1, nat: null, start: 'F', icon: 'candle', guide: 'When the Relic is revealed, you may move it 1 region less.', out: 'Wakes any Empire nation he enters (city or stronghold).' },
-  queen: { n: 'Zoe, Crowned Queen', short: 'Queen', lv: 3, ld: 2, nat: null, start: 'out', icon: 'crown', guide: '', out: 'Adds +1 die in battles. Gives the Empire one more action die.', die: 'D' },
-  kindled: { n: 'Kosmas the Kindled', short: 'Kindled', lv: 3, ld: 1, nat: null, start: 'out', icon: 'fire', guide: '', out: 'Moves 4 alone. Can cancel all Lamp Wraith leadership in a battle. One more action die.', die: 'D' },
-  wretch: { n: 'The Hollow Wretch', short: 'Wretch', lv: 0, ld: 0, nat: null, start: 'out', icon: 'ghost', guide: 'Guides only when no companions remain. Once per turn: reveal the Relic to cut a hunt by 1.', out: '' },
-  vael: { n: 'Hierax the Lamp Hierophant', short: 'Hierax', lv: 0, ld: 1, nat: 'cv', start: 'out', side: 'G', icon: 'pointy', out: 'Never leaves Pyrgion. Dark Lamp Cult skutatoi there fight as cataphracts. One more action die.', die: 'G' },
-  marshal: { n: 'The Wraith-Marshal', short: 'Marshal', lv: 99, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'wraith', out: 'Flies like a Lamp Wraith. After a battle where you played a combat card, draw a card. One more action die.', die: 'G' },
-  voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3 and ignores armies when alone. Once per turn: turn a Levy die into a March die. One more action die.', die: 'G' } };
+  orrin: { n: 'Kosmas the Lamplighter', short: 'Kosmas', lv: 3, ld: 1, nat: null, start: 'F', icon: 'staff', guide: 'After you play a card with a Decree die, draw a card from the same deck.', out: '+1 combat die in his battles (5 at most). Wakes any Empire nation.' },
+  kestrel: { n: 'Zoe the Ranger', short: 'Zoe', lv: 3, ld: 1, nat: 'hl', start: 'F', icon: 'bow', guide: 'Any die may hide the Relic again.', out: '+1 combat die in her battles. In Chrysopolis, Pharion or Halmyra an Any die crowns her. Wakes only the Anatol Plains.' },
+  darian: { n: 'Leon of the Golden City', short: 'Leon', lv: 2, ld: 1, nat: 'au', start: 'F', icon: 'sword', guide: '', out: '+1 combat die in his battles. In a city or stronghold of the Golden City any die calls it one step toward war.' },
+  sylwen: { n: 'Theodora the Warden', short: 'Theodora', lv: 2, ld: 1, nat: 'gr', start: 'F', icon: 'oak', guide: '', out: '+1 combat die in her battles. In a stronghold of the Mountain Monks any die calls them one step toward war.' },
+  brokk: { n: 'Stavros Chaldon', short: 'Stavros', lv: 2, ld: 1, nat: 'df', start: 'F', icon: 'axe', guide: '', out: '+1 combat die in his battles. In the stronghold of the Chaldon Smiths any die calls them one step toward war.' },
+  pell: { n: 'Nikon Underhill', short: 'Nikon', lv: 1, ld: 1, nat: null, start: 'F', icon: 'bindle', guide: 'When a watch tile hurts, he may leave the Relic: 1 less.', out: 'Wakes any Empire nation. If the Watch takes him, he comes back at once as if he had left.' },
+  hobb: { n: 'Lukas Hydrea', short: 'Lukas', lv: 1, ld: 1, nat: null, start: 'F', icon: 'candle', guide: 'When a watch tile hurts, he may leave the Relic: 1 less.', out: 'Wakes any Empire nation. If the Watch takes him, he comes back at once as if he had left.' },
+  queen: { n: 'Zoe, Crowned Queen', short: 'Queen', lv: 3, ld: 2, nat: null, start: 'out', icon: 'crown', guide: '', out: '+1 combat die in her battles. Wakes any Empire nation. One more action die.', die: 'D' },
+  kindled: { n: 'Kosmas the Kindled', short: 'Kindled', lv: 3, ld: 1, nat: null, start: 'out', icon: 'fire', guide: '', out: 'Alone or with one hill boy he moves 4. At the start of a battle he may give up his leadership: then the Lamp Wraiths and the Marshal have none. One more action die.', die: 'D' },
+  wretch: { n: 'The Hollow Wretch', short: 'Wretch', lv: 0, ld: 0, nat: null, start: 'out', icon: 'ghost', guide: 'Guides when no companion is left. The reveal mark on ordinary numbered tiles does nothing. He may reveal the Relic to make a tile 1 weaker.', out: '' },
+  vael: { n: 'Hierax the Lamp Hierophant', short: 'Hierax', lv: 0, ld: 1, nat: 'cv', start: 'out', side: 'G', icon: 'pointy', out: 'Never leaves Pyrgion. A Levy die raises 1 skutatos in each settlement of his Cult, or turns 2 skutatoi in Pyrgion into cataphracts. Cult cataphracts also count as strategoi. One more action die.', die: 'G' },
+  marshal: { n: 'The Wraith-Marshal', short: 'Marshal', lv: 99, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'wraith', out: 'Flies like a Lamp Wraith and counts as one. When he comes, all Empire nations wake. A battle card you play in the first round of his battle draws a card from the same deck. One more action die.', die: 'G' },
+  voice: { n: 'The Voice of the Throne', short: 'Voice', lv: 3, ld: 2, nat: 'pt', start: 'out', side: 'G', icon: 'skull', out: 'Moves 3. Once a turn a Levy die may be used as a March die. One more action die.', die: 'G' } };
 var COMPANIONS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'pell', 'hobb'];
 var MINIONS = ['vael', 'marshal', 'voice'];
 // watch tiles. v: number | 'eye' | 'die'; r: reveals; stop: blocks a step on the Furnace Road. Standard split as in the original (REAL-GAME-DIFF.md):
 // Watch x4, 3 x3, 2 x2, 2+reveal, 1 x2, 1+reveal x2, 0+reveal x2
 var HUNT_STD = [{ v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 'eye' }, { v: 0, r: 1 }, { v: 0, r: 1 }, { v: 1 }, { v: 1 }, { v: 1, r: 1 }, { v: 1, r: 1 }, { v: 2 }, { v: 2 }, { v: 2, r: 1 }, { v: 3 }, { v: 3 }, { v: 3 }];
 var HUNT_SPECIAL = {   // added by event cards, enter the pool when the Lantern reaches the Ashen Road
-  dlantern: { v: -2, side: 'D', n: 'Veiled reliquary' }, dcloak: { v: -1, side: 'D', n: 'Pilgrim cloaks' }, drope: { v: 0, side: 'D', n: 'Prayer rope', r: 0 }, dmoss: { v: -1, side: 'D', n: 'Bitter herbs' },
-  gcoil: { v: 'die', side: 'G', n: 'The black coil', stop: 1 }, gcrown: { v: 'die', side: 'G', n: 'The lamp calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cistern maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Court spies', stop: 1, r: 1 } };
+  dlantern: { v: -2, side: 'D', n: 'Veiled reliquary' }, dcloak: { v: 0, side: 'D', n: 'Pilgrim cloaks' }, drope: { v: 0, side: 'D', n: 'Prayer rope' }, dmoss: { v: -1, side: 'D', n: 'Bitter herbs' },
+  gcoil: { v: 'die', side: 'G', n: 'Black coil', stop: 1 }, gcrown: { v: 'eye', side: 'G', n: 'The lamp calls', stop: 1, r: 1 }, gmaw: { v: 3, side: 'G', n: 'Cistern maw', stop: 1 }, gwatch: { v: 1, side: 'G', n: 'Court spies', stop: 1, r: 1 } };
 var ROAD_STEPS = 5;           // steps on the Ashen Road to the Kiln of Kaldur
 var VP = { city: 1, strong: 2 }, VPWIN = { G: 10, D: 4 }, TAINT_MAX = 12;
 REGIONS.forEach(function (r) { if (NAMES.regions[r.id]) r.n = NAMES.regions[r.id]; });
