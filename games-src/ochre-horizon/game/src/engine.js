@@ -45,6 +45,8 @@
       opts: { draft: !!o.draft, corpsDealt: o.corpsDealt || 2, basic: !!o.basic, goal63: N === 1 && !!o.goal63 }, x: {}, draft: null, over: false, final: null, stats: { std: 0, cards: 0 } };
     if (G.opts.basic) pls.forEach(function (P) { RES.forEach(function (r) { P.prod[r] = 1; }); });   // the simple start: no corporate block, everybody makes 1 of each
     var inPlay = function (c) { return !(G.opts.basic && c.block); };
+    if (o.x2 === 'a' || o.x2 === 'b') G.x.x2 = o.x2;   // another map
+    MAP.use(G.x.x2 || 'base');
     BOXES.forEach(function (k) { if (o[k]) G.x[k] = o[k]; });
     G.gens = openersOn() ? 12 : 14;
     G.deck = shuffle(DATA.cards.filter(inPlay).concat(fromBoxes('cards')).map(function (c) { return c.id; }));
@@ -217,7 +219,7 @@
     if ((m[0] === 'reserved' || where === 'noctis') && MAP.order.some(function (s) { return sp(s).reserved; })) { var r = MAP.order.filter(function (s) { return sp(s).reserved && !G.tiles[s]; }); return r; }
     var out = [], fire = /^volcanic/.test(where) && MAP.order.some(function (s) { return sp(s).volcanic; });   // a map without volcanoes or without the kept site: those cards may build on any land
     MAP.order.forEach(function (s) {
-      var S = sp(s); if (G.tiles[s] || S.reserved || G.claims[s] !== undefined && G.claims[s] !== p) return;
+      var S = sp(s); if (G.tiles[s] || S.reserved || S.bonus[0] === 'pole' && cash(p) < 6 || G.claims[s] !== undefined && G.claims[s] !== p) return;
       if (t === 'ocean') { if (S.ocean === (where === 'land')) return; out.push(s); return; }
       if (where === 'ocean') { if (!S.ocean) return; } else if (S.ocean) return;
       if (fire && !S.volcanic) return;
@@ -234,12 +236,13 @@
     var S = sp(s), P = G.pl[p];
     G.tiles[s] = { t: t, o: t === 'ocean' ? -1 : p }; if (src) G.tiles[s].card = src; if (t === 'ocean' && !S.ocean) G.tiles[s].land = true; delete G.claims[s];
     var gains = [];
-    S.bonus.forEach(function (b) { if (b === 'card') { P.hand = P.hand.concat(draw(1)); gains.push('card'); } else { P[b]++; gains.push(b); } });
+    S.bonus.forEach(function (b) { if (b === 'card') { P.hand = P.hand.concat(draw(1)); gains.push('card'); } else if (b === 'pole') { spend(p, 6); ev({ k: 'gain', p: p, r: 'mc', n: -6 }); } else { P[b]++; gains.push(b); } });
     var oc = S.adj.filter(function (a) { return G.tiles[a] && G.tiles[a].t === 'ocean'; }).length;
     if (oc) { P.mc += 2 * oc; gains.push(oc * 2 + 'mc'); }
     ev({ k: 'tile', p: p, s: s, t: t, gains: gains });
     log(p, who(p) + ' placed ' + (t === 'special' ? 'a special tile' : t === 'ocean' ? 'an ocean' : 'a ' + t) + (S.name ? ' on ' + S.name : '') + (gains.length ? ' (+' + gains.join(', +') + ')' : '') + '.');
     var front = [];
+    if (S.bonus[0] === 'pole') front.push({ p: p, op: { op: 'ocean', n: 1 }, src: 'pole' });   // the pole: 6 credits, and a sea with its rating
     if (t === 'greenery' && !(G.solo && G.phase === 'final')) front.push({ p: p, op: { op: 'oxy', n: 1 }, src: 'tile' });   // alone, the last gardens come too late for the air
     if (t === 'ocean') { G.oceans++; rate(p, 1); }
     if (d && d.flood) { var by = []; S.adj.forEach(function (a) { var T = G.tiles[a]; if (T && T.o >= 0 && T.o !== p && by.indexOf(T.o) < 0) by.push(T.o); }); if (by.length) front.push({ p: p, op: { op: 'rres', r: 'mc', n: d.flood, who: by, may: true }, src: d.src }); }
@@ -416,6 +419,26 @@
     if (m === 'sciTags') return tagCount(p, 'science', strict);
     if (m === 'heat') return P.heat;
     if (m === 'stStock') return P.steel + P.ti;
+    var laid = function (f) { return P.played.filter(function (id) { var c = CARDS[id]; return c.type !== 'opener' && f(c); }).length; }, land = function (f) { var n = 0; for (var s in G.tiles) if (G.tiles[s].o === p && !sp(s).offmap && f(sp(s))) n++; return n; }, pr = RES.map(function (r) { return P.prod[r]; });
+    switch (m) {
+      case 'tagKinds': return TAGS.filter(function (t) { return t !== 'wild' && rawTags(p, t); }).length + (strict ? 0 : rawTags(p, 'wild'));
+      case 'reqCards': return laid(function (c) { return c.type !== 'event' && c.req; });
+      case 'southRows': return land(function (S) { return S.row >= 7; });
+      case 'southTiles': return land(function (S) { return S.row > 4; });
+      case 'seaTiles': return land(function (S) { return S.adj.some(function (a) { return G.tiles[a] && G.tiles[a].t === 'ocean'; }); });
+      case 'energyProd': return P.prod.energy;
+      case 'jovTags': return tagCount(p, 'jovian', strict);
+      case 'spaceTags': return tagCount(p, 'space', strict);
+      case 'bioTags': return rawTags(p, 'plant') + rawTags(p, 'microbe') + rawTags(p, 'animal') + (strict ? 0 : rawTags(p, 'wild'));
+      case 'autoCards': return laid(function (c) { return c.type === 'auto'; });
+      case 'laidCards': return laid(function (c) { return c.type !== 'event'; });
+      case 'eventCards': return laid(function (c) { return c.type === 'event'; });
+      case 'dearCards': return laid(function (c) { return c.type !== 'event' && c.cost >= 20; });
+      case 'cardRes': return Object.keys(P.res).reduce(function (n, id) { return n + P.res[id]; }, 0);
+      case 'steelEnergy': return P.steel + P.energy;
+      case 'allProd': return pr.filter(function (n) { return n > (G.opts.basic ? 1 : 0); }).length;   // in the simple start everybody already makes 1
+      case 'topProd': return Math.max.apply(null, pr);
+    }
     return 0;
   }
   function awardMetric(p, m) { return goalMetric(p, m, true); }
@@ -717,7 +740,7 @@
     mileMetric: mileMetric, awardMetric: awardMetric, cities: cities, greeneries: greeneries, steelVal: steelVal, tiVal: tiVal, opsPossible: opsPossible,
     card: card, CARDS: CARDS, CORPS: CORPS, MAP: MAP, STD: STD, STD_NAME: STD_NAME, AWARD_COST: AWARD_COST, TAGS: TAGS, RES: RES,
     TEMP_MIN: TEMP_MIN, TEMP_MAX: TEMP_MAX, OXY_MAX: OXY_MAX, OCEAN_MAX: OCEAN_MAX,
-    targets: targets, others: others, awardVP: awardVP, alive: alive, who: who, gens: gens, payers: payers, EXT: EXT, openersOn: openersOn, get G() { return G; }, set G(v) { G = v; if (G && !G.x) G.x = {}; }, effects: effects, kindOf: kindOf, cash: cash, spend: spend, prodOps: prodOps, perCount: perCount, holders: holders, lootable: lootable, actPay: actPay, worth: worth, useful: useful, metal: metal
+    targets: targets, others: others, awardVP: awardVP, alive: alive, who: who, gens: gens, payers: payers, EXT: EXT, openersOn: openersOn, get G() { return G; }, set G(v) { G = v; if (G && !G.x) G.x = {}; if (G) MAP.use(G.x.x2 || 'base'); }, effects: effects, kindOf: kindOf, cash: cash, spend: spend, prodOps: prodOps, perCount: perCount, holders: holders, lootable: lootable, actPay: actPay, worth: worth, useful: useful, metal: metal
   };
   if (isNode) module.exports = OH;
 })(typeof window !== 'undefined' ? window : globalThis);

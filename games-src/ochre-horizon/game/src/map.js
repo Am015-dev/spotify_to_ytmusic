@@ -1,4 +1,4 @@
-// Ochre Horizon map: 61 hexes in rows 5-6-7-8-9-8-7-6-5 (axial coords), 12 ocean spaces, 4 named volcanic spaces,
+// Ochre Horizon maps (the base map, and two more in the extra box x2). Each: 61 hexes in rows 5-6-7-8-9-8-7-6-5 (axial coords), 12 ocean spaces, 4 named volcanic spaces,
 // 1 reserved city site, 2 off-map city spaces, milestones and awards. The bonus layout is the base layout; every name is our own.
 (function (root) {
   var ROWS = [
@@ -12,8 +12,32 @@
     ['SS', '', 'C', 'C', '', 'T'],
     ['S', 'SS', '', '', 'O:TT']
   ];
-  var VNAMES = ['Mount Ember', 'Cinder Crown', 'Ash Throne', 'Red Anvil'];
-  var CODE = { S: 'steel', T: 'ti', P: 'plant', C: 'card' };
+  // x2, first map: no volcanoes, no kept site; X = the pole: pay 6, get a sea
+  var BASIN = [
+    ['O:PP', 'PP', 'PP', 'PS', 'P'],
+    ['O:PP', 'PP', 'P', 'PS', 'P', 'P'],
+    ['O:P', 'P', 'S', 'S', '', 'PP', 'PC'],
+    ['O:P', 'P', 'S', 'SS', 'S', 'O:P', 'O:P', 'P'],
+    ['C', '', '', 'SS', '', 'O:C', 'O:HHH', 'O', 'P'],
+    ['T', '', 'S', '', '', 'O', 'O:S', ''],
+    ['O:TT', '', '', 'C', '', '', 'T'],
+    ['S', 'C', 'HH', 'HH', 'T', 'T'],
+    ['', 'HH', 'X', 'HH', '']
+  ];
+  // x2, second map: four volcanoes, no kept site
+  var PEAKS = [
+    ['O', 'O:T', 'O:C', 'O:S', 'C'],
+    ['V:T', '', '', 'O', 'O', 'SS'],
+    ['V:TT', '', 'C', '', 'O:P', 'O', 'V:CCC'],
+    ['P', 'P', 'P', 'O:PP', 'P', 'O:P', 'O:P', 'PS'],
+    ['PP', 'PP', 'PP', 'O:PP', 'PP', 'PPP', 'PP', 'PP', 'V:PT'],
+    ['S', 'P', 'P', 'P', 'P', 'P', 'P', ''],
+    ['T', 'S', '', '', 'S', '', ''],
+    ['SS', '', '', '', 'SS', ''],
+    ['S', '', 'C', 'C', 'SS']
+  ];
+  var CODE = { S: 'steel', T: 'ti', P: 'plant', C: 'card', H: 'heat', X: 'pole' };
+  function lay(ROWS, VNAMES) {
   var spaces = {}, order = [], vi = 0;
   ROWS.forEach(function (row, ri) {
     var r = ri - 4, q0 = Math.max(-4, -4 - r);
@@ -34,6 +58,8 @@
     var s = spaces[id]; s.adj = [];
     DIRS.forEach(function (d) { var n = byQR[(s.q + d[0]) + ',' + (s.r + d[1])]; if (n) s.adj.push(n); });
   });
+  return { ROWS: ROWS, spaces: spaces, order: order };
+  }
   var OFFMAP = {
     m1: { id: 'm1', name: 'Lantern Moon Port', offmap: true, adj: [], bonus: [] },
     m2: { id: 'm2', name: 'Far-Moon Habitat', offmap: true, adj: [], bonus: [] }
@@ -53,6 +79,38 @@
     { k: 'heat', name: 'Stoker', text: 'Most heat in stock', short: 'heat', m: 'heat' },
     { k: 'mine', name: 'Quarry Master', text: 'Most steel and titanium', short: 'steel + titanium', m: 'stStock' }
   ];
-  root.OH_MAP = { ROWS: ROWS, spaces: spaces, order: order, OFFMAP: OFFMAP, MILESTONES: MILESTONES, AWARDS: AWARDS };
+  // goals and prizes of the two maps of x2. p: the plans of the computer players they suit; i: the sign
+  var GOALS_A = [
+    { k: 'kinds', name: 'Bit of Everything', text: '8 different tags in play', short: 'different tags', need: 8, m: 'tagKinds', i: 'wild', p: ['lab'] },
+    { k: 'terms', name: 'Fine Print', text: '5 cards in play that needed something', short: 'cards with a need', need: 5, m: 'reqCards', i: 'card', p: ['green'] },
+    { k: 'south', name: 'Pole Camper', text: '3 tiles on the two bottom rows', short: 'tiles down there', need: 3, m: 'southRows', i: 'special', p: ['towns', 'works'] },
+    { k: 'volts', name: 'Live Wire', text: '6 energy production', short: 'energy production', need: 6, m: 'energyProd', i: 'energy', p: ['heat'] },
+    { k: 'outer', name: 'Far Traveller', text: '3 jovian tags in play', short: 'jovian tags', need: 3, m: 'jovTags', i: 'jovian', p: ['sky'] }
+  ];
+  var PRIZES_A = [
+    { k: 'gardens', name: 'Head Gardener', text: 'Most greeneries', short: 'greeneries', m: 'greens', i: 'greenery', p: ['green', 'towns'] },
+    { k: 'autos', name: 'Busy Builder', text: 'Most one-time projects in play', short: 'projects', m: 'autoCards', i: 'card', p: ['heat'] },
+    { k: 'ships', name: 'Admiral', text: 'Most space tags', short: 'space tags', m: 'spaceTags', i: 'space', p: ['sky'] },
+    { k: 'store', name: 'Collector', text: 'Most things lying on cards', short: 'things on cards', m: 'cardRes', i: 'microbe', p: ['lab'] },
+    { k: 'stone', name: 'Stone Hand', text: 'Most building tags', short: 'building tags', m: 'buildTags', i: 'building', p: ['works'] }
+  ];
+  var GOALS_B = [
+    { k: 'round', name: 'All-Rounder', text: 'Every production raised', short: 'productions', need: 6, m: 'allProd', i: 'special', p: ['heat'] },
+    { k: 'peak', name: 'One Big Thing', text: '10 production of one kind', short: 'production of one kind', need: 10, m: 'topProd', i: 'mc', p: ['works'] },
+    { k: 'life', name: 'Life Keeper', text: '4 plant, microbe and animal tags', short: 'living tags', need: 4, m: 'bioTags', i: 'plant', p: ['green'] },
+    { k: 'works', name: 'Full Table', text: '15 cards in play, no events', short: 'cards in play', need: 15, m: 'laidCards', i: 'card', p: ['lab', 'towns'] },
+    { k: 'news', name: 'Talk of the Planet', text: '5 events played', short: 'events', need: 5, m: 'eventCards', i: 'event', p: ['sky'] }
+  ];
+  var PRIZES_B = [
+    { k: 'dear', name: 'Big Spender', text: 'Most cards in play priced 20 or more, no events', short: 'dear cards', m: 'dearCards', i: 'mc', p: ['lab', 'sky'] },
+    { k: 'plant', name: 'Works Manager', text: 'Most steel and energy', short: 'steel + energy', m: 'steelEnergy', i: 'steel', p: ['works', 'heat'] },
+    { k: 'south', name: 'Southerner', text: 'Most tiles below the middle row', short: 'southern tiles', m: 'southTiles', i: 'special', p: ['towns'] },
+    { k: 'shore', name: 'Shore Agent', text: 'Most tiles beside an ocean', short: 'shore tiles', m: 'seaTiles', i: 'ocean', p: ['green'] },
+    { k: 'rate', name: 'Kind Heart', text: 'Highest rating', short: 'rating', m: 'tr', i: 'tr', p: [] }
+  ];
+  var MAPS = { base: Object.assign(lay(ROWS, ['Mount Ember', 'Cinder Crown', 'Ash Throne', 'Red Anvil']), { MILESTONES: MILESTONES, AWARDS: AWARDS }),
+    a: Object.assign(lay(BASIN, []), { MILESTONES: GOALS_A, AWARDS: PRIZES_A }), b: Object.assign(lay(PEAKS, ['Kettle Top', 'Twin Horn', 'Paper Mountain', 'Old Bellows']), { MILESTONES: GOALS_B, AWARDS: PRIZES_B }) };
+  MAPS.a.spaces.s8_2.name = 'The Pole';
+  root.OH_MAP = Object.assign({ OFFMAP: OFFMAP, id: 'base', use: function (id) { if (this.id !== id) { this.id = id; Object.assign(this, MAPS[id]); } } }, MAPS.base);   // use(id): the map on the table
   if (typeof module !== 'undefined') module.exports = root.OH_MAP;
 })(typeof window !== 'undefined' ? window : globalThis);
