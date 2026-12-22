@@ -14,6 +14,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 .sideon #side{display:flex;flex-direction:column;gap:10px;grid-column:2;grid-row:1/3;padding:6px 10px 10px 4px;min-height:0;overflow:hidden auto;box-sizing:border-box}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:130;max-width:min(92vw,460px);background:#2a2014;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:16px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
 #toast.on{opacity:1;visibility:visible}
+/* the first line: everything that gives points; explained later = a little quieter */.vblit{outline:3px solid #ffd54a!important;outline-offset:2px;border-radius:8px;box-shadow:0 0 14px #ffd54a}body[data-first="1"] :is(#lane,#goods,#r-workers):not(:has(.glow),.glow,.vblit,.vbpoint){opacity:.78}
 .vbpoint{outline:4px solid #e8a800!important;outline-offset:3px;border-radius:12px;animation:call 1.2s ease-in-out 3}
 @keyframes call{0%,100%{transform:none}50%{transform:translateY(-5px)}}
 .tip{color:#4a3a22;opacity:1}
@@ -103,7 +104,7 @@ body{--lit:#c2410c;--wood:#e4cda4;--edge:#8a6a3a;--gold:#ffd23a}
 /* numbers only shout where I can build: next to my land. The rest of the land rests */
 .cell.afar .num{background:none;box-shadow:none;color:#1d140a;font-size:max(14px,calc(var(--hex)*.22))}
 .cell.afar .hx{filter:saturate(.55) brightness(1.15)}.cell.afar.c-castle .num,.cell.afar.c-mine .num{color:#fff}.cell.afar.c-castle .hx,.cell.afar.c-mine .hx{filter:saturate(.7) brightness(.85)}.cell.near .hx{filter:saturate(1.1)}
-.cell.later .hx{filter:none!important;background:#d9c79a!important}.cell.later .ter{opacity:.12!important;filter:grayscale(1)}
+
 .cell.glow .num{background:var(--lit);color:#fff;animation:litnum 1.4s ease-in-out infinite}.cell.glow .hx{filter:brightness(1.2) saturate(1.3)!important}
 @keyframes litnum{50%{box-shadow:0 0 0 calc(var(--hex)*.09) rgba(194,65,12,.35)}}
 .inhand #es .cell:not(.glow):not(.built){filter:saturate(.6) brightness(.84)}

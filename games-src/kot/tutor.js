@@ -180,8 +180,7 @@ function tutSetup(){document.documentElement.classList.add('gxt-on');try{GXH.hid
 function tutLeave(){try{if(typeof ppCoachStop==='function')ppCoachStop()}catch(e){}document.documentElement.classList.remove('gxt-on');if(TUT.hints!==undefined){UI.hints=TUT.hints;TUT.hints=undefined}TUT.hold=false;TUT.script=[];clearTimeout(UI.statsT);UI.pending=false;UI.busy=false;UI.choice=null;UI.intro=false;
   try{GXH.hide()}catch(e){}try{const f=document.getElementById('bfinger');if(f)f.classList.remove('on')}catch(e){}
   G=null;UI.info=true;try{if(typeof BF!=='undefined')BF.sel=-1}catch(e){}render();tutMenus()}
-function tutMenus(){const s=document.getElementById('gxtset');if(s)s.innerHTML=tutBtn('btn mrow');
-  document.querySelectorAll('[data-gxt-slot]').forEach(e=>{e.innerHTML=tutBtn(e.dataset.gxtSlot||'btn')})}
+function tutMenus(){document.querySelectorAll('[data-gxt-slot]').forEach(e=>{e.innerHTML=tutBtn(e.dataset.gxtSlot||'btn')})}
 // Story starts with the tutorial (Chapter 0) the first time; afterwards it opens the chapter map
 function storyOpen(){if(typeof GXC==='undefined')return;
   GXC.open()}
