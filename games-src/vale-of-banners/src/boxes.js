@@ -12,7 +12,7 @@
     { id: 'x8', name: "Pedlar's road", line: 'Sold crates walk down a road and earn rewards.', opts: [{ id: 'x8o', name: 'Lay it yourself', line: 'Put your road tiles in the order you like.' }] },
     { id: 'x9', name: 'Two on one estate', line: 'Four players: partners build one large estate together.', opts: [{ id: 'x9b', name: 'Harder side', line: 'The estate with rocks in it.' }] },
     { id: 'x10', name: 'Lone steward', line: 'Alone: fill four pieces of land along a river.', opts: [{ id: 'x10b', name: 'Harder estate', line: 'More pieces, fewer landings.' }] },
-    { id: 'x11', name: 'Crests', line: 'Doubles fetch a crest: a strong rule with a yearly price.' },
+    { id: 'x11', name: 'Crests', line: 'Doubles fetch a crest: a strong rule with a price each season.' },
     { id: 'x13', name: 'Orchard terraces', line: 'A second place to build: fruit trees in pairs.', opts: [{ id: 'x13o', name: 'Fewer fruits', line: 'Two or three players leave some fruit out.' }] },
     { id: 'x14', name: 'Paper steward', line: 'One more neighbour, played by a deck of cards.', opts: [{ id: 'x14a', name: 'Head start', line: 'Five of its spaces are already full.' }, { id: 'x14b', name: 'Old land', line: 'It starts with a building, a mine and a keep.' }, { id: 'x14c', name: 'It begins', line: 'The paper steward plays first.' }, { id: 'x14d', name: 'Free turns', line: 'Some of its spaces give it another tile.' }] }];
   V.BOXBY = {}; V.BOXES.forEach(function (b) { V.BOXBY[b.id] = b; });
@@ -53,7 +53,6 @@
     [[4, 'die'], [1, 'vp'], [2, 'ps']], [[1, 'sil'], [6, 'die'], [5, 'bld']], [[5, 'sell'], [2, 'kmc'], [3, 'vp']], [[1, 'ps'], [3, 'sell'], [6, 'sil']], [[2, 'hall'], [5, 'die'], [4, 'sil']], [[1, 'bld'], [6, 'hall'], [5, 'ps']]];   /* the last three are ours */
   V.GAIN = { bld: 'Take a building', kmc: 'Take keep, mine or lore', ps: 'Take barge or pasture', hall: 'Build one stored tile', die: 'A free action', wk: '4 workers', sil: '2 silver', vp: '4 points', sell: 'Sell one kind', load: 'Load one stall',
     white: 'Use the white die', lane: 'Back lane tile, free', dbl: 'Take a pair of trees' };
-  V.GAINS = { bld: 'building', kmc: 'keep, mine, lore', ps: 'barge, pasture', hall: 'build one', die: 'free die', wk: '4 workers', sil: '2 silver', vp: '4 points', sell: 'sell a kind', load: 'load a stall', white: 'white die', lane: 'back lane', dbl: 'pair of trees' };
   V.ROADTILES = function (n) { return n <= 2 ? 5 : n === 3 ? 4 : 3; };
 
   /* ---- odd tiles, pale halls, waystations ---- */
@@ -75,7 +74,7 @@
   V.STONES = [[4, 9], [8, 14], [34, 35]];
 
   /* ---- crests: [points at the end, name, what it does] by number ---- */
-  V.CRESTS = [null, [12, 'Open Gates', 'All your pastures count as one meadow.'], [12, 'Hired Hands', 'Whenever another player gains workers, you take 1.'], [12, 'Paid in Sweat', 'Workers may pay the yearly price of crests.'], [12, 'Deep Cellars', 'Your storage has no limit.'],
+  V.CRESTS = [null, [12, 'Open Gates', 'All your pastures count as one meadow.'], [12, 'Hired Hands', 'Whenever another player gains workers, you take 1.'], [12, 'Paid in Sweat', 'Workers may pay the season price of your crests.'], [12, 'Deep Cellars', 'Your storage has no limit.'],
     [12, 'Harbour Lord', 'A barge also takes all crates of one kind, from every stall.'], [12, 'Borrowed Books', 'The lore of one other player also works for you.'], [8, 'Twice Proud', 'New colour bonuses count double.'], [8, 'Deep Veins', 'Your mines pay double.'],
     [8, 'Fair Coin', 'A sale brings 1 silver per crate.'], [8, 'Long Memory', 'Your end-of-game lore scores double.'], [8, 'Herald', 'Building a keep: you may take a crest instead of the free action.'], [8, 'Market King', 'Crates sell for double points.'],
     [4, 'Double Seal', 'At the end your crests count double.'], [4, 'Late Cart', 'Season end: build a tile from a stall at once.'], [4, 'Night Cart', 'Season end: build a tile from the back lane at once.'], [4, 'Loaded Die', 'Once a turn one die may be any number.'],
@@ -96,7 +95,7 @@
   };
 
   /* ---- the paper steward: cards [spaces, points gentle middle heavy, crest sign, stone sign, place that sells]; letters as on the estates ---- */
-  V.SCARDS = [null, ['MCK', [8, 12, 16], 1, 0, -1], ['BBPS', [14, 18, 22], 0, 1, 3], ['CBSB', [14, 18, 22], 1, 0, -1], ['PPMB', [14, 18, 22], 0, 1, 3], ['KSBP', [14, 18, 22], 1, 0, -1], ['CKBSB', [18, 23, 28], 0, 1, 3], ['SPBK', [14, 18, 22], 1, 0, -1], ['CMBPK', [18, 23, 28], 0, 1, 3], ['BKBS', [14, 18, 22], 1, 0, 1]];
+  V.SCARDS = [null, ['MCK', [8, 12, 16], 1, 0, -1], ['BBPS', [14, 18, 22], 0, 1, -1], ['CBSB', [14, 18, 22], 1, 0, -1], ['PPMB', [14, 18, 22], 0, 1, 3], ['KSBP', [14, 18, 22], 1, 0, -1], ['CKBSB', [18, 23, 28], 0, 1, 3], ['SPBK', [14, 18, 22], 1, 0, -1], ['CMBPK', [18, 23, 28], 0, 1, -1], ['BKBS', [14, 18, 22], 1, 0, 1]];
   V.SSPACES = { pas: 6, mine: 3, castle: 4, bld: 12, ship: 6, know: 6 }; V.SKINDS = ['castle', 'mine', 'know', 'pas', 'bld', 'ship'];
   V.SFREE = { pas: [1], bld: [2], ship: [1], know: [1] };   /* side 2: spaces that give another tile (ours) */
 })(VB);

@@ -3,6 +3,12 @@
 Branch `shelf/W350-vale-of-banners` (not deployed). Slug `vale-of-banners`, folder `games-src/vale-of-banners/`. Build: `python3 build.py`
 (one self-contained html, ~350 KB). Added to `GAMES` + `SWEEPS` in `scripts/build-all.py` and to `scripts/modmap.py`.
 
+## 22 Dec 2026, late: the add-on boxes (BOXES-DESIGN.md first)
+- `G.box = {x8: 1, ...}`; empty = the plain game move for move (`test/golden-test.js`). Data `src/boxes.js`, rules in `src/engine.js`, the paper steward `src/steward.js`, page part `src/box-ui.js`, choice kept in localStorage `vob_boxes`.
+- Estates: `VB.MAPS` has holes and other shapes now: always `VB.mapOf(p)`, `M.CELLS.length`, never 37. Season end with crests: `G.wait`; `pend()` in ui.js covers it.
+- Tests: `test/box-test.js [x8]` (one check per rule row, then games), `test/box-table-test.js x8,x5 [phone|pc] [shots]` (whole games by touch), `tools/box-balance.js` (odds). Pictures: `free-art/box-tiles.py`.
+- Open: three road tiles, seven stone estates, the harder solo estate and most steward cards are ours: a photo of the real ones replaces a row in boxes.js.
+
 ## 22 Dec 2026, night: the journey (read JOURNEY.md; it replaces every older note about Story, chapters and the dotted map)
 - 14 stops on a drawn valley, acted scenes, my estate grows on the map. `src/journey.js` is the only file that talks to the campaign kit; `startGame({rule, rivals})` carries a stop's rule and rivals.
 - `G.rule` in the engine: goods, silver, workers (start), gift {colour: points}, mine, sale, lane, lore. Empty in the quick game, which is unchanged.
@@ -136,3 +142,8 @@ Spending (after fixes): hard ends with 3.8 silver / 3.0 workers, normal 7.9 / 7.
 - `MODE=newbie|star W= H= node newbie-test.js`: whole default games by touchscreen.tap.
 - Left: some taps land on the "Turn over" beat card or mid-animation (5-14 per game); bubble over the prompt on tutorial step 26;
   goal card while the rival moves; red worker badge unexplained; story-test.js taps a hidden market tab at phone size.
+
+## Build gate, 22 Dec 2026
+`build-all.py --quick`: 6 of 7 scenarios pass (vb-x8 is new). `menu` is red, with exactly the same list on the version from before the add-ons:
+- 5 points tags on the board (`.ftag`) count as covered. They lie on top; `pointer-events:none` lets touches through to the spaces, and the check (`coverOf` in shell/gx-scenario.js) cannot see such text. Repair the check, not the tags.
+- A crate in a closed market stall on the phone is cut by 12 px (`.row .stall{overflow:hidden}`). A real, older fault.

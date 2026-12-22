@@ -1,6 +1,6 @@
 # Expansion pieces to generate in Flow (made by scripts/flow-marks.py, do not edit by hand)
 
-1451 rows of the box lists need pictures (**FLOW**), 292 are not clear from their name (**?**, the builder decides), 351 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
+1431 rows of the box lists need pictures (**FLOW**), 285 are not clear from their name (**?**, the builder decides), 382 prompts ready, 0 pictures in. A row can stand for several pictures and rows can overlap: the exact number of pictures is the number of prompt cards.
 
 Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<game>/prompts-exp-*.json`. Every single piece: `flow-marks/<game>.md`.
 
@@ -182,20 +182,20 @@ Generate only where "Prompts ready" has a number: the files `next-wave/flow-2d/<
 | twin-thrones | Playing alone (free print-at-home set) | x5 | 2 | 2 card picture |  | 5 |  |
 | twin-thrones | The Assembly | x6 | 25 | 19 card picture, 4 token picture, 2 board or map | 8 | 27 |  |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | x7 | 1 | 1 card picture |  | 1 |  |
-| vale-of-banners | More estates | x1 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Four odd tiles | x2 | 2 | 2 tile | 1 |  |  |
-| vale-of-banners | Contest estate one | x3 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Boundary stones | x4 | 3 | 2 board or map, 1 tile |  |  |  |
-| vale-of-banners | Pale halls | x5 | 2 | 2 tile |  |  |  |
-| vale-of-banners | Waystations | x6 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Contest estate two | x7 | 1 | 1 board or map | 1 |  |  |
-| vale-of-banners | Pedlar's road | x8 | 1 | 1 tile |  |  |  |
-| vale-of-banners | Two against two on one estate | x9 | 1 | 1 board or map | 2 |  |  |
-| vale-of-banners | Lone steward | x10 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Crests | x11 | 1 | 1 token picture |  |  |  |
-| vale-of-banners | Third-collection extras | x12 | 2 | 2 board or map |  |  |  |
-| vale-of-banners | Orchard terraces | x13 | 4 | 2 tile, 2 board or map | 2 |  |  |
-| vale-of-banners | Paper steward (printed opponent) | x14 | 5 | 3 board or map, 2 card picture |  |  |  |
+| vale-of-banners | More estates | x1 |  |  |  |  |  |
+| vale-of-banners | Four odd tiles | x2 | 3 | 3 tile |  | 4 |  |
+| vale-of-banners | Contest estate one | x3 |  |  |  |  |  |
+| vale-of-banners | Boundary stones | x4 |  |  |  |  |  |
+| vale-of-banners | Pale halls | x5 | 1 | 1 tile |  | 2 |  |
+| vale-of-banners | Waystations | x6 | 1 | 1 tile |  | 1 |  |
+| vale-of-banners | Contest estate two | x7 |  |  |  |  |  |
+| vale-of-banners | Pedlar's road | x8 |  |  |  |  |  |
+| vale-of-banners | Two against two on one estate | x9 |  |  |  |  |  |
+| vale-of-banners | Lone steward | x10 |  |  |  |  |  |
+| vale-of-banners | Crests | x11 | 1 | 1 token picture |  | 18 |  |
+| vale-of-banners | Third-collection extras | x12 |  |  |  |  |  |
+| vale-of-banners | Orchard terraces | x13 | 2 | 2 token picture |  | 6 |  |
+| vale-of-banners | Paper steward (printed opponent) | x14 |  |  |  |  |  |
 | via-tessera | Two northern maps | x1 | 4 | 4 board or map |  |  |  |
 | via-tessera | Salt and forum | x2 | 11 | 8 board or map, 3 tile | 1 | 1 |  |
 | via-tessera | Two western maps | x3 | 5 | 5 board or map |  |  |  |
