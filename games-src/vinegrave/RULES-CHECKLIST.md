@@ -10,6 +10,7 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **A1** Each deck: 2 Dread, 2 letters (coin), 2 notes (compass); one letter and one note show a Jeep, the others a Boat; Dread shows a Boot.
 - **A2** Opening hand of 5 cards, 1 card stays in the deck.
 - **A3** Starting goods by turn order: 2 coins | 1 coin 1 compass | 2 coins 1 compass | 1 coin 2 compasses.
+- **A3b** Who starts is chosen by the table; the starting goods go by turn order from there.
 - **A4** Each player has 2 explorers.
 - **A5** Magnifier and notebook start below the climb; no helper yet.
 - **A6** 5 open camps, 8 hidden ruins, 4 hidden deep ruins.
@@ -19,6 +20,7 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **A10** 12 helpers in three stacks of 4, silver side up.
 - **A11** Temple tiles: six stacks (11, 6, 6, 2, 2, 2), each as high as there are players.
 - **A12** 18 extras for the first: one per player waits in the temple, one on most stones; step 7 only with 3 or more, two stones only with 4 players.
+- **A11b** 24 temple tiles in the box: six stacks of one per player, with 4 players all are used.
 - **A13** Component counts: 40 items, 35 artifacts, 19 Dread, 15 guardians, 10 ruin tiles, 6 deep ruin tiles.
 - **A14** The Dread supply holds what the starting decks do not use.
 
@@ -69,6 +71,7 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **E6** Coming home from a place with a guardian: one Dread card per explorer, also when a rival woke it.
 - **E7** No Dread when the guardian was beaten.
 - **E8** A Dread card is -1 point, has no effect, and pays one Boot.
+- **E9b** 10 fear tiles in the box; when they are gone, nothing more is taken.
 - **E9** When the supply is empty you take a fear tile worth -2 instead.
 
 ## F. Idols and shrines
@@ -140,7 +143,20 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **K1** You are second: 1 coin and 1 compass, and the crew starts every round.
 - **K2** 10 tiles a round: 5 that block a place by its goods, 5 that act.
 - **K3** It plays one tile after each of your main actions, and all the rest after you pass.
-- **K4** Level = how many of its five acting tiles are the bold ones: 0, 2 or 5.
+- **K4** Level 0 to 5 = how many of its five acting tiles are the bold ones; easy, normal and hard are 0, 2 and 5.
+- **K6** The arrow on the back of the next tile settles every tie: left for coin, tablet, jewel, both buying tiles, Discover and the calm Climb; right for compass, arrowhead, both Hunts and the bold Climb.
+- **K7** After the last tile, the first used tile of the round shows the arrow.
+- **K8** Dig: a free place that gives its goods, the higher row first, then the arrow; if none is free, nothing.
+- **K9** Discover, calm: ruins in rounds 1 to 3, a deep ruin in 4, nothing in 5; a guardian wakes in 1 and 3.
+- **K10** Discover, bold: ruins in rounds 1 to 3, deep ruins in 4 and 5; a guardian wakes in 2 and 4.
+- **K11** Among hidden ruins the lower row comes first, then the arrow picks the end of that row.
+- **K12** Its idols: 3 points for each new face-up one, 2 for a double and for every face-down one.
+- **K13** Hunt: a guardian where its explorer stands, the higher row first; 5 points. None there: it climbs, without taking a helper.
+- **K14** Climb: one step, the bridge by the arrow; the extra on that stone leaves, and the top helper of the highest stack.
+- **K15** In the temple it takes a tile of 6 points instead, left or right by the arrow, and none when both are gone.
+- **K16** Calm Climb and Hunt rest in round 5; the bold ones do not.
+- **K17** Buy: the calm tile takes the card worth least, the bold one the card worth most; ties by the arrow; the row fills up again.
+- **K18** It never takes Dread, and its explorers go home when the round ends.
 - **K5** It scores its marker, temple tiles, guardians, cards and idols (a double idol 2), never Dread.
 
 ## N. The second side of the board
@@ -164,4 +180,4 @@ The cards, places, guardians, idols and extras are compared one by one in `card-
 - **P6** The next hidden ruin of the stack gives its goods and goes to the bottom; no guardian, no idol.
 - **P7** The same with a deep ruin, for a compass.
 
-TOTAL 117
+TOTAL 133
