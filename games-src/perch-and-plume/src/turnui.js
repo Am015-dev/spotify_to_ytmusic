@@ -135,7 +135,7 @@ document.addEventListener('click', function (e) {
 function handGo(i) {
   var h = $('#hand'); if (!h) return; var n = h.querySelectorAll('.bc').length; if (!n) return;
   i = Math.max(0, Math.min(n - 1, i)); UI.hix = i;
-  try { var db = $('#dockbody'), pr = $('#prompt'); if (db && db.scrollHeight > db.clientHeight) db.scrollTop += h.getBoundingClientRect().top - (db.getBoundingClientRect().top + (pr ? pr.offsetHeight : 0) + 2); } catch (e) { }   // the hand starts right under the sticky prompt
+  try { var db = $('#dockbody'), pr = $('#prompt'); if (db && db.contains(h) && db.scrollHeight > db.clientHeight) db.scrollTop += h.getBoundingClientRect().top - (db.getBoundingClientRect().top + (pr ? pr.offsetHeight : 0) + 2); } catch (e) { }   // the hand starts right under the sticky prompt
   var c = h.querySelectorAll('.bc')[i]; if (c) h.scrollTo({ left: c.offsetLeft - h.offsetLeft - 6, behavior: UI.fast ? 'auto' : 'smooth' });
   handPager();
 }
