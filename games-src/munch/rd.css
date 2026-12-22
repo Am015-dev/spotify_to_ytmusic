@@ -408,7 +408,8 @@ html.rd.ph .mine .hand.rdrow>.card{touch-action:pan-x!important;translate:0 0!im
 html.rd.ph .mine .hand.rdrow>.card .cn{font-size:16px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2!important;overflow:hidden!important}
 html.rd .mine .hand.rdtxt{max-height:none!important}
 html.rd .mine .hand.rdtxt>.card{grid-template-rows:auto minmax(56px,1fr) auto!important}
-html.rd .mine .hand.rdtxt>.card:not(.carry) .cx{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3!important;overflow:hidden!important;font-size:14px!important;line-height:1.15!important;max-height:none!important;padding:3px 4px!important;background:#e6d6b0!important}
+html.rd.ph .mine .hand.rdtxt>.card{grid-template-rows:auto minmax(44px,1fr) auto!important}
+html.rd .mine .hand.rdtxt>.card:not(.carry) .cx{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5!important;overflow:hidden!important;font-size:14px!important;line-height:1.15!important;max-height:none!important;padding:3px 4px!important;background:#e6d6b0!important}
 html.rd:not(.ph) .mine .hand.rdtxt>.card .cx{font-size:16px!important}html.rd:not(.ph) .mine .hand.rdtxt>.card .cn{font-size:18px!important}
 /* an item you could only carry says why before you spend it; a card without a use now is quieter than the glowing ones */
 html.rd .mine .hand>.card .why{display:block;font:700 14px/1.15 "Alegreya Sans",var(--hand);color:#fff;background:#6a1a10;border-radius:4px;padding:3px 4px;text-align:center}
