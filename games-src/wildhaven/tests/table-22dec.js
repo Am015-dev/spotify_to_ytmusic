@@ -10,11 +10,18 @@ const SIZES = [[402, 724, 1], [375, 667, 1], [1366, 768, 0], [2048, 1085, 0]];
     const tap = l => ph ? l.tap() : l.click(), wait = ms => p.waitForTimeout(ms);
     await p.goto('file://' + path.join(__dirname, '..', 'wildhaven.html')); await wait(1200);
     ok(await p.evaluate(() => !!(window.WHP && window.WHM)), n + 'the game loaded');
-    // quick game: any map can be chosen, the rival gets another special map
-    await tap(p.locator('#wh-quick')); await wait(400); ok(await p.locator('.wh-mapcard').count() === 2, n + 'two maps dealt');
-    await tap(p.locator('.wh-seg button', { hasText: 'Choose any' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 10, n + 'ten maps to choose from');
+    // Play = the full real game: basic map first, two dealt, or any of the ten; the rival gets another special map
+    ok(await p.locator('#wh-start').textContent() === 'Play' && !await p.locator('#wh-quick').count(), n + 'Play on the title, no second normal game');
+    await tap(p.locator('#wh-start')); await wait(400); ok(await p.locator('.wh-mapcard').count() === 1 && await p.locator('[data-map="A"]').count() === 1, n + 'first game: basic map');
+    await tap(p.locator('.wh-seg button', { hasText: 'Deal two' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 2, n + 'two maps dealt');
+    await tap(p.locator('.wh-seg button', { hasText: 'All ten' })); await wait(200); ok(await p.locator('.wh-mapcard').count() === 10, n + 'ten maps to choose from');
     await tap(p.locator('[data-map="G"]')); await tap(p.locator('#wh-qstart')); await wait(700);
     ok(await p.evaluate(() => { const m = WHP.game().pl.map(x => x.map); return m[0] === 'G' && m[1] !== 'G' && 'CDEFHIJ'.includes(m[1]); }), n + 'chosen map is played');
+    ok(await p.evaluate(() => { const G = WHP.game(); return G.n === 2 && !G.scn && !G.roundLim && G.brkMax === 9 && !G.pl[0].meet && G.pl[0].finals.length === 2 && G.pl[0].money === 25; }), n + 'the published set-up');
+    // the race track: both markers of both zoos stand where the score says, and pass each other when the score reaches 0
+    ok(await p.evaluate(() => { const G = WHP.game(), bad = []; [[0, 0], [30, 5], [40, 12], [80, 14], [100, 16]].forEach(([a, c]) => { G.pl[1].appeal = a; G.pl[1].cons = c; WHP.render(); const R = document.querySelector('.wht-big .whm-race'), x = k => R.querySelector('[data-k="mk-' + k + '-1"]'), i = e => +e.style.getPropertyValue('--i'); const pts = 2 * Math.min(c, 10) + 3 * Math.max(c - 10, 0);
+      if (i(x('appeal')) !== a || i(x('cons')) !== 114 - pts || (i(x('appeal')) >= i(x('cons'))) !== (WH.vp(G, 1) >= 0) || x('cons').textContent !== String(c)) bad.push(a + '/' + c); }); G.pl[1].appeal = 1; G.pl[1].cons = 0; WHP.render(); return !bad.length; }), n + 'race track');
+    ok(await p.locator(ph ? '.wht-goalb' : '.wht-goals .whm-goal').first().count() === 1, n + 'secret goals within reach');
     // starting hands: the named animals can really be paid
     ok(await p.evaluate(() => { for (let s = 1; s <= 60; s++) { WHP.newGame({ rivals: 1, seed: s, maps: ['F', 'G'] }); const t = WHP.plan().keepWhy, m = /^Marked: (.+) can move in first$/.exec(t); if (!m) continue; const G = WHP.game(), a = m[1].split(' and ').map(x => G.pl[0].hand.map(i => WH.CARD[i]).find(q => q.name === x)); if (a.some(x => !x) || a.reduce((v, x) => v + x.cost + 2 * x.size, 0) > 25) return false; } return true; }), n + 'named animals and pens cost at most 25');
     // the shared board says what the game state says

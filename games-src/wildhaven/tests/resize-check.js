@@ -73,7 +73,7 @@ const settled = async (pg, sel) => { let prev = '', g; for (let i = 0; i < 20; i
     await pg.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('wh-speed', 'instant'); localStorage.setItem('wh-mute', '1'); localStorage.setItem('wh-words-seen', '{"all":1}'); } catch (e) { } });
     await pg.goto('http://wh.test/'); await pg.waitForTimeout(700);
     if (state === 'title') { await pg.waitForTimeout(400); return { ctx, pg, errs }; }
-    if (state === 'quick') { await pg.click('#wh-quick'); await pg.waitForTimeout(600); return { ctx, pg, errs }; }
+    if (state === 'quick') { await pg.click('#wh-start'); await pg.waitForTimeout(600); return { ctx, pg, errs }; }
     if (state === 'rules') { await pg.evaluate(() => WHW.page('Game end')); await pg.waitForTimeout(600); return { ctx, pg, errs }; }
     if (state === 'result') { await pg.evaluate(() => { try { GX.close(); } catch (e) { } document.querySelector('#wh-title').hidden = true;
       const G = WH.newGame({ players: 2, seed: 77, seats: [{ ai: null, name: 'You' }, { ai: 'normal', name: 'Juniper' }] });

@@ -103,5 +103,43 @@ var WHM = (function () {
     });
     return b;
   }
-  return { board: board };
+  // the race: one printed track for everybody. Appeal walks right, conservation walks left (2 spaces each, 3 above ten); when a zoo's two
+  // markers meet the game ends, and who is furthest past wins. Only in a full game (scenarios and the short game have their own goal).
+  function race(G) {
+    var b = el('div', 'whm-race'), me = WHP.seat(), ph = innerWidth < 720;
+    var hd = el('div', 'whm-racehd wht-st-appeal'), a = el('span', 'wht-stlab'), c = el('span', 'wht-stlab');
+    a.appendChild(WHR.ic('appeal')); a.appendChild(document.createTextNode('Appeal')); c.appendChild(document.createTextNode('Conservation')); c.appendChild(WHR.ic('cons'));
+    hd.appendChild(a); hd.appendChild(el('b', 'whm-aim', ph ? 'must meet' : G.solo ? 'Goal: your two markers meet before the last turn' : 'The game ends when a zoo\'s two markers meet. Furthest past wins.')); hd.appendChild(c); b.appendChild(hd);
+    G.pl.forEach(function (p, s) {
+      var end = p.meet || 114, vp = WH.vp(G, s), ap = Math.max(0, p.appeal), at = Math.max(0, Math.min(end, end - (vp + end - p.appeal)));
+      var r = el('div', 'wht-strack wht-st-appeal whm-lane'); r.style.setProperty('--sc', COL[s]);
+      r.setAttribute('aria-label', (s === me ? 'You' : who(G, s)) + ': appeal ' + p.appeal + ', conservation ' + p.cons + ', ' + (vp < 0 ? -vp + ' spaces until they meet' : 'they have met, score ' + vp));
+      r.appendChild(el('b', 'whm-lname', s === me ? 'You' : who(G, s)));
+      var cs = el('div', 'wht-stcells'); cs.setAttribute('data-rk', 'race-' + s); cs.style.setProperty('--n', end + 1);
+      for (var i = 0; i <= end; i++) cs.appendChild(el('i', 'wht-stc' + (i <= ap && ap ? ' whm-ga' : '') + (i >= at && at < end ? ' whm-gc' : '') + (i % 10 === 0 && i ? ' whm-ten' : '')));
+      [['appeal', Math.min(end, ap), p.appeal], ['cons', at, p.cons]].forEach(function (k) { var m = el('b', 'wht-stmk wht-mk' + s + ' whm-mk-' + k[0], String(k[2])); m.style.setProperty('--i', k[1]); m.setAttribute('data-k', 'mk-' + k[0] + '-' + s); cs.appendChild(m); });
+      r.appendChild(cs); r.appendChild(el('span', 'whm-gap', vp < 0 ? -vp + ' to go' : vp ? vp + ' past' : 'met')); b.appendChild(r);
+    });
+    return b;
+  }
+  // my final scoring cards, face up for me only: what is counted, how many I have, the four steps
+  function goals(G) {
+    var b = el('div', 'whm-goals'), me = WHP.seat(), F = WH.DATA.finals;
+    G.pl[me].finals.forEach(function (id) {
+      var f = F.filter(function (x) { return x.id === id; })[0], n = WH.finalCount(G, me, id), v = WH.finalPoints(G, me, id), c = el('div', 'whm-goal');
+      c.appendChild(el('b', '', f.name)); c.appendChild(el('span', 'whm-gtx', f.text + (n == null ? '' : ': ' + n)));
+      var st = el('span', 'whm-steps');
+      if (n == null) { var o = el('i', v ? 'whm-hit' : '', 'now +' + v); o.appendChild(WHR.ic('cons')); st.appendChild(o); }
+      else f.th.forEach(function (t, i) { var o = el('i', n >= t ? 'whm-hit' : ''); o.appendChild(el('small', '', String(t))); o.appendChild(document.createTextNode('+' + (i + 1))); o.appendChild(WHR.ic('cons')); st.appendChild(o); });
+      c.appendChild(st); b.appendChild(c);
+    });
+    b.setAttribute('aria-label', 'Your secret goals'); return b;
+  }
+  function goalsWin() {
+    var G = WHP.game(), w = el('div', 'whm-goalwin'); w.appendChild(goals(G));
+    w.appendChild(el('p', '', G.pl[WHP.seat()].finals.length > 1 ? 'Only you see these. When somebody reaches 10 conservation, everybody puts one away. The one you keep pays conservation at the end.' : 'Only you see this. It pays conservation at the end.'));
+    WHP.openWin('Your secret goals', w);
+  }
+  function full(G) { return !G.scn && !G.roundLim && !(window.WHL && WHL.cur && WHL.cur()); }
+  return { board: board, race: race, goals: goals, goalsWin: goalsWin, full: full };
 })();

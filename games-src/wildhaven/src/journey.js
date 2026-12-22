@@ -151,7 +151,6 @@ var WHJ = (function () {
   // ---------------------------------------------------------------- start / goal / finish
   function start(def) {
     LAST = { won: false, got: [false, false, false] }; ENDED = false; CUR = def;
-    try { localStorage.setItem('wh-last', 'journey'); } catch (e) { }
     if (def.lesson) {
       WHL.onDone = function (r) { LAST = { won: r.won, got: r.got }; api.fin(); };
       WHL.play(def.lesson, { journey: true }); return;
