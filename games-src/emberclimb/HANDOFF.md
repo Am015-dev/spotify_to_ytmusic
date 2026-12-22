@@ -1,5 +1,19 @@
 # Emberclimb handoff (W332, branch shelf/W332-emberclimb)
 
+## 22 Dec 2026, evening: one look, coached first game (read this first)
+- The tavern table is the only look. `src/tavern.js` + `src/tavern.css` are the screens, `src/ui.js` the flow, `src/ui-screens.js` setup / shop / event / result. No `?look=`, no cards.css, head.html holds no styles.
+- "First game" on the title = a real climb (warrior, Easy, `G.coach`); the lines are in `src/story.js` (coach.rules), when and where in `src/tutor.js` (tick, AT). At most two a turn, 12 words, beside the thing, a touch goes through them. The old forced walkthrough is deleted; the lessons are in the menu.
+- `E.previewEnd()` = what ending the turn now really costs (Block, orbs, Weak, Wrath, Burns counted on a copy); `E.moves(e)` = the printed list of a foe's moves.
+- The story still has the old map screen: next worker.
+
+### Gates, judged by the worker, 22 Dec (pictures: proof/tavern/sheet2.jpg)
+- **B, worth playing: partly.** The aim stands on the first card choice and the map; every foe shows its next move and what I really lose. Played act 2 by hand three times: lost twice at the boss (22 and 19 HP left on it), won once. Beginner bot, one hero, Easy: act 1 73 to 93 %, whole climb 3 to 35 %; real rules: act 1 10 to 54 %, whole climb 0 %. Monk and automaton + monk stay under the Easy target. Not measured: random play, always following the hint. Fun: the owner judges.
+- **C, a place: yes.** Fight, elite, rest, shop, event, chest, boss, reward and result looked at at 2048x1146 and 402x724: all on the wooden table, carved figures, no black windows. Weak: four heroes against four foes on the phone (small figures, names cut); some events and cards borrow a picture.
+- **D, learned by playing: yes, one weak spot.** First game = a real climb with lines beside the thing (longest coach line 11 words, token slips up to 16). Eye path on the laptop: line to card 518 px, card to foe up to 868 px from the far left card, 1100 to 1200 px with two heroes: one far jump a move (the gate allows three), but over the 700 px wish. Phone: at most 575 px.
+- **E, works: yes for act 1.** By taps, see REVIEWS/publish/emberclimb.md. The story was not judged (next worker).
+- **F, three rounds with the rule book: open.** That is the coordinator's. The rule comparison used a public copy of the book, the official PDF could not be read.
+
+
 ## 22 Dec 2026: the full table edition (read this, everything below is older and partly outdated)
 - Table numbers, 381 cards, 78 relics, 29 potions, 20 blessings, 41 events on 51 cards, 64 foes, 3 bosses per act, 1 to 4 heroes, keys and finale, ascension 0 to 13, unlock sheet. What is published and what is ours: `rules-notes.md`.
 - Data: `src/cards.js`, `items.js`, `events.js`, `foes.js` (each entry has `pub`), tables in `data.js`. Card texts are written by the engine from the ops (`E.lines`), never by hand.

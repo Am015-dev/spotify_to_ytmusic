@@ -28,7 +28,7 @@ With them a tower at every stop: Molly, Nell, Teo, Orla, Dex, Gunnar, Finn, Mags
 | 3 | The Long Left Turn, Teo | corridor tabs | | "You always turn late" |
 | 4 | Eyes on the Gauge, Orla | fuel | | who starts every talk with "Fuel?" |
 | 5 | The Nervous Trainee, Dex | the trainee is Pell | | Pell presses six things |
-| 6 boss | Hours in the Logbook, Voss | crew cards | tilt 2 even once: does not count | the last page of the logbook is torn out |
+| 6 boss | Hours in the Logbook, Voss | crew cards | a tilt of 2 ends the flight | the last page of the logbook is torn out |
 | **2** | **The Weather Belt** | | | |
 | 7 | Fog and Holding Patterns, Nell | planes from round 1 | | Ravi hides a letter |
 | 8 | Down Into the Bowl, Gunnar | five steep spaces | | a soup, one beard ago |
@@ -57,4 +57,24 @@ takes something.
 
 ## Difficulty
 The published airports get harder by themselves. The journey evens them out with **help from the ground**, said on the stop card and lying open on the table: coffees, rerolls, planes sent
-away, wheels, flaps and brakes already set, ice cleared. Easy gets more, Hard less. Ravi flies equally well on all three. After two losses there is an easier try, then the way on is open.
+away, wheels, flaps and brakes already set, brake columns swept of ice (never all four). Easy gets more, Hard less. Ravi flies equally well on all three. After two losses there is an
+easier try, and the way on is open.
+
+Landings out of 100 flights, no kit on board. You = the computer's first choice without looking ahead (a sensible beginner), Ravi as the game plays him. `node game/journey-sim.js 100`.
+
+| Stop | Easy | Medium | Hard | | Stop | Easy | Medium | Hard |
+|---|---|---|---|---|---|---|---|---|
+| 1 First Light | 97 | 85 | 80 | | 12 Between the Storms | 81 | 58 | 43 |
+| 2 Lights on the River | 94 | 84 | 64 | | 13 Holiday Rush, boss | 75 | 57 | 47 |
+| 3 The Long Left Turn | 88 | 80 | 69 | | 14 The Foothills | 74 | 56 | 42 |
+| 4 Eyes on the Gauge | 94 | 74 | 52 | | 15 Blossom Skies | 72 | 50 | 44 |
+| 5 The Nervous Trainee | 88 | 76 | 61 | | 16 Storm Tail | 67 | 48 | 37 |
+| 6 Hours in the Logbook, boss | 92 | 73 | 61 | | 17 Frozen Runway | 67 | 54 | 40 |
+| 7 Fog and Holding Patterns | 76 | 65 | 54 | | 18 Drop to the Left, boss | 70 | 51 | 32 |
+| 8 Down Into the Bowl | 81 | 62 | 45 | | 19 Whiteout | 58 | 41 | 18 |
+| 9 The Silent Tower | 82 | 66 | 38 | | 20 Lightning Alley | 61 | 47 | 31 |
+| 10 Fresh Snow | 86 | 59 | 54 | | 21 Only Eight Pilots, boss | 53 | 43 | 30 |
+| 11 A Quiet Alarm | 80 | 67 | 42 | | | | | |
+
+100 flights can be off by about 10 points either way. Stop 1 is 85 here and 79 to 81 with other dice.
+Kit, 80 flights at stops 3 and 12 (without: 80 and 58): flask 85 and 66, dice cup 73 and 63, springy wheels 88 and 64.

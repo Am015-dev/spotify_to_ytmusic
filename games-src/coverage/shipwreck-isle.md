@@ -214,19 +214,19 @@
 | Stories on the hunt | 14 | 14 | in | PHOTO |
 | More morning cards | 7 | 7 | in | PHOTO |
 | More mystery cards | 12 | 12 | in | PHOTO |
-| Hunting dog | 1 | 0 | missing | PHOTO |
-| Crew cards, choose one | 6 | 0 | missing | PHOTO |
-| Beach search cards | 9 | 0 | missing | PHOTO |
-| Traits | 10 | 0 | missing | PHOTO |
-| Secret traits | 9 | 0 | missing | PHOTO |
-| Glass ideas | 9 | 0 | missing | PHOTO |
-| Herb garden and pen | 2 | 0 | missing | PHOTO |
-| Shelter upgrades | 4 | 0 | missing | PHOTO |
-| Spyglasses to break | 3 | 0 | missing | BOOK |
-| Volcano trail | 1 | 0 | missing | BOOK |
-| The Gamer, a castaway | 1 | 0 | missing | PHOTO |
-| The Sailor, a castaway | 1 | 0 | missing | PHOTO |
-| Scenarios | 5 | 0 | missing: treasure chart, poachers, two times, the boy’s island, the lost doctor | PHOTO |
+| Hunting dog | 1 | 1 | in | PHOTO |
+| Crew cards, choose one | 6 | 6 | in | PHOTO |
+| Beach search cards | 9 | 9 | in | PHOTO |
+| Traits | 10 | 10 | in | PHOTO |
+| Secret traits | 9 | 9 | in | PHOTO |
+| Glass ideas | 9 | 9 | in | PHOTO |
+| Herb garden and pen | 2 | 2 | in | PHOTO |
+| Shelter upgrades | 4 | 4 | in | PHOTO |
+| Spyglasses to break | 3 | 3 | in | BOOK |
+| Volcano trail | 1 | 1 | in | BOOK |
+| The Gamer, a castaway | 1 | 1 | in | PHOTO |
+| The Sailor, a castaway | 1 | 1 | in | PHOTO |
+| Scenarios | 5 | 5 | in | PHOTO |
 | Blank cards to write on | 9 | 0 | ours: no rules; a computer game has nothing to write on | BOOK |
 | Coloured food pieces | 16 | 0 | ours: only another look: both kinds count as food | BOOK |
 
@@ -247,21 +247,25 @@
 | The dice decide | exception: Bandage: the wound does not count. Grog: the job succeeds, without 2 determination | in | logic-test.js X3-70, 82 |
 | Totems are printed on lands | exception: The tiny totem with the Shovel counts as one more next to the camp | in | logic-test.js X3-80, 81 |
 | The roof stays | exception: The old sail lifts it by 2 for one day | in | logic-test.js X3-74 |
-| The dog helps hunt and explore | replaces: The hunting dog only hunts: weapon +1 and 1 wound less; use only one of the dogs | missing |  |
-| Helpers | adds: One crew card, whatever the number of players; Artist and Old Cook work like Friday but need a shelter | missing |  |
-| A starting item has 2 uses | exception: 4 with the Quartermaster | missing |  |
-| The hunting grounds lie face down | exception: Face up with the Tribesman | missing |  |
-| Healing never changes morale | exception: With the Sawbones healing over a mark gives morale +1 | missing |  |
-| Gathering gives what the source shows | adds: On the beach (land 8) once a day a beach card instead | missing |  |
-| All castaways follow the same rules | adds: One trait each at random: something harder and something easier | missing |  |
-| Everything is open | adds: One secret trait each, shown only when it is over; may be used together with traits | missing |  |
-| Set-up: 9 fixed ideas and 5 drawn | replaces: Glass is a tenth fixed idea, the other eight go into the pile before 5 are drawn | missing |  |
-| Glass spear | exception: Weapon +3; the first loss of exactly 1 weapon turns it back to an idea and costs 3 instead | missing |  |
-| Herbs and birds | adds: After gathering on plains a herb garden heals 1 every third morning; birds may go into the pen: with two, 1 food each morning | missing |  |
-| A shelter is a shelter | adds: One upgrade by the land of the camp, a build job; lost when the camp moves to another kind of land | missing |  |
-| Determination comes from rest of the day | adds: A spyglass, once each: 5 determination | missing |  |
-| The smoking mountain: the crater is closed | exception: On days 1 to 3 once a day an exploring job up the volcano, three rewards, each once | missing |  |
-| Five new scenarios | adds: Own goals, weather, jobs, totems and finds | missing |  |
+| The dog helps hunt and explore | replaces: The hunting dog only hunts: weapon +1 and 1 wound less; use only one of the dogs | in | logic-test.js X3-137 |
+| Helpers | adds: One crew card, whatever the number of players; Artist and Old Cook work like Friday but need a shelter | in | logic-test.js X3-130 to 132, 136 |
+| A starting item has 2 uses | exception: 4 with the Quartermaster | in | logic-test.js X3-135 |
+| The hunting grounds lie face down | exception: Face up with the Tribesman | in | logic-test.js X3-138 |
+| Healing never changes morale | exception: With the Sawbones healing over a mark gives morale +1 | in | logic-test.js X3-134 |
+| Gathering gives what the source shows | adds: On the beach (land 8) once a day a beach card instead | in | logic-test.js X3-120 to 122 |
+| All castaways follow the same rules | adds: One trait each at random: something harder and something easier | in | logic-test.js X3-150 to 161 |
+| Everything is open | adds: One secret trait each, shown only when it is over; may be used together with traits | in | logic-test.js X3-170 to 178 |
+| Set-up: 9 fixed ideas and 5 drawn | replaces: Glass is a tenth fixed idea, the other eight go into the pile before 5 are drawn | in | logic-test.js X3-100, 101 |
+| Glass spear | exception: Weapon +3; the first loss of exactly 1 weapon turns it back to an idea and costs 3 instead | in | logic-test.js X3-104 |
+| Herbs and birds | adds: After gathering on plains a herb garden heals 1 every third morning; birds may go into the pen: with two, 1 food each morning | in | logic-test.js X3-115, 116 |
+| A shelter is a shelter | adds: One upgrade by the land of the camp, a build job; lost when the camp moves to another kind of land | in | logic-test.js X3-110 to 112 |
+| Determination comes from work and rest | adds: A spyglass, once each: 5 determination | in | logic-test.js X3-126 |
+| The smoking mountain: the crater is closed | exception: On days 1 to 3 once a day an exploring job up the volcano, three rewards, each once | in | logic-test.js X3-125 |
+| Scenario: The Cage Thieves | adds: 3 hurt animals, cages, river closed, gathering takes 1 more pawn, own totems, finds, tools and weather | in | logic-test.js X3-180 to 193 |
+| Scenario: Yesterday and Today | adds: Odd days in the past, even days in the present: other plants, finds and book card; poison; the cure | in | logic-test.js X3-194 to 202 |
+| Scenario: The Clock and the Crocodile | adds: 6 days, no skills, a gather job gives 2, luring, spears, the spell, one random totem each | in | logic-test.js X3-203 to 214 |
+| Scenario: The Old Captain’s Chart | adds: Digging, 32 cards of finds, 8 letters over several games, animals attack instead of being hunted, gold to leave | in | logic-test.js X3-220 to 232 |
+| Scenario: The Missing Surgeon | adds: Five old camps, a story of 30 pages and 16 endings, rain hurts people, ideas must be thought up | in | logic-test.js X3-240 to 278 |
 
 ### The Thick Logbook (2024, off by default): not started
 

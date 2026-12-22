@@ -5,7 +5,7 @@
 (function (g) {
 'use strict';
 const HB = g.HB || (typeof require === 'function' ? require('./engine.js') : null);
-const D = HB.DATA, X = HB._, NC = HB.NCARDS, RES = HB.RES;
+const D = HB.DATA, X = HB._, NC = HB.NALL, RES = HB.RES;
 const key = HB.cardKey, cn = HB.cardName, def = HB.cardOf;
 const nowMs = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
 
@@ -33,7 +33,8 @@ function world(G, seat, rng) {
   W.players.forEach(p => { p.hand.forEach(mark); p.city.forEach(e => { mark(e.id); e.pris.forEach(mark); }); });
   W.discard.forEach(mark); W.meadow.forEach(mark); W.limbo.forEach(mark); W.sev.forEach(e => e.tuck.forEach(mark));
   if (W.grim) W.grim.city.forEach(mark);
-  const un = []; for (let i = 0; i < NC; i++) if (!seen[i]) un.push(i);
+  const un = []; for (let i = 0; i < NC; i++) if (!seen[i] && HB.inPlay(G, i)) un.push(i);
+  if (W.x) for (const b in W.x) if (HB.BOX[b].strip) HB.BOX[b].strip(W, seat);
   shuf(un, rng); let k = 0; const fill = a => a.map(x => x < 0 ? un[k++] : x);
   W.players.forEach((p, i) => { if (i !== seat) p.hand = fill(p.hand); });
   W.limbo = fill(W.limbo); W.sev.forEach(e => { e.tuck = fill(e.tuck); }); W.deck = fill(W.deck);
@@ -77,6 +78,7 @@ function extraVal(k, e, p, rem) {
     case 'gavel_marten': return 1.5; case 'pulley_lift': return 1.4; case 'thornhold_cells': return 1.4; case 'hostler_hedgehog': return 1.1;
     case 'dewdrop_belfry': return e.tok * 0.6;
     case 'candlewick_shrine': return 1.5 * vis; case 'lantern_rest': return 1.8 * vis; case 'dovecote_depot': return 1.0 * vis; case 'thistle_regent': return 2.5 * vis;
+    case 'reedlamp_pier': return 1.1 * rem; case 'crayfish_cook': return 0.7 * rem; case 'lamplighter_newt': return 0.5 * fut; case 'skiffwrights_shed': return 0.8;
     case 'mossgrave_glade': return 3.0 * vis; case 'spyglass_perch': return 1.8 * vis; case 'quietstone_cloister': return 3.0 * vis; case 'lorewood_college': return 1.5 * vis;
   }
   return 0;
@@ -92,6 +94,7 @@ function projBonus(k, p) {
     case 'elderheart_oak': return cc(c => c.color === 'purple') + 2;
     case 'bramble_sovereign': return 3;
     case 'master_lathwright': return Math.min(6, p.res.resin + p.res.pebble) + 1;
+    case 'regatta_stand': return 1.5;
     case 'goodwife_vole': return p.city.some(e => key(e.id) === 'goodman_vole' && e.pair == null) ? 3 : 1.2;
   }
   return 0;
@@ -140,6 +143,7 @@ function V(W, seat, noOpp) {
       v += 0.5 * (EVV[sp.key] + (W.grim ? 0.9 * grimPer : 0)) * fr * fr;
     } else if (e.o === seat) v += EVX[sp.key] || 0;
   }
+  if (W.x) for (const b in W.x) if (HB.BOX[b].value) v += HB.BOX[b].value(W, seat);
   if (!noOpp) {
     let o = 0, n = 0;
     for (let i = 0; i < W.players.length; i++) if (i !== seat) { o += pubVal(W, i); n++; }

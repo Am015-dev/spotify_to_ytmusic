@@ -256,3 +256,11 @@ button.xcup{font-family:var(--fb);border:2px solid #e8681c;border-radius:8px;pad
 #tb.gut .stand.two .hrt,#tb.zm .stand.two .hrt{left:-27px;top:-4px}#tb.gut .stand.two:has(.hrt) .stl{display:none}#tb:not(.gut):not(.zm) .stand.two:has(.hrt) .stl{left:26px}
 #crew.zm .sg.cmp .hrt{width:18px;height:18px;left:-8px;top:-8px}.xyr{min-width:84px;text-align:center;font:800 16px/46px var(--fb);color:#3a2208}
 @media (min-width:1500px) and (min-height:850px){.hrt{width:44px;height:44px;left:-24px;top:-22px}}
+/* ---- the upright kit ---- */
+html #tb .tile.known.e{--bd:#7a3fb0}#tb .tile .coin.c-e{border-color:#7a3fb0;color:#4c1f78}#npad .e{background:#7a3fb0;color:#fff}.mix .mw.e{--bd:#7a3fb0}
+.xlv{flex-direction:column;align-items:stretch}.xlv .seg .btn{flex:1 1 40%;min-height:44px}
+html #tb.up .stand::before{display:none}   /* no rack: thick tiles that stand on the table, a cut one lies flat */
+#tb.up .stand{row-gap:9px!important}
+#tb.up .tile:not(.cut){box-shadow:0 2px 0 #b8a478,0 5px 0 #8d7a50,0 9px 6px -1px rgba(0,0,0,.65)}#tb.up .tile.back:not(.cut){box-shadow:0 2px 0 #1c2350,0 5px 0 #12173a,0 9px 6px -1px rgba(0,0,0,.65)}
+#tb.up .tile.glow.back:not(.cut){box-shadow:0 0 0 2px #fff1d2,0 5px 0 2px #12173a,0 10px 6px rgba(0,0,0,.6)}#tb.up .tile.cut{translate:0 4px}
+#tb.up .sg.cmp .tile:not(.cut){box-shadow:0 2px 0 #12173a}

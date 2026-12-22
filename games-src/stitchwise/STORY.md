@@ -1,3 +1,5 @@
+> Old. The ten chapters are gone from the game since 22 Dec; the journey took their place: JOURNEY.md, STORY-JOURNEY.md. Still in use from campaign.json: the lines of the quick game and the lesson.
+
 # Stitchwise: story (W381)
 
 All text is in `campaign.json` (cast, acts, chapter intros/outros, `outroLose`, and `story`: tutorial prologue, Aunt Wren's coach lines,

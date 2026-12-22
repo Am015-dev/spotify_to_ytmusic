@@ -4,9 +4,9 @@ function save() { if (!G || GXS.on) return; LS.set('save', JSON.stringify({ G: G
 function startGame(mode, o) {
   o = o || {};
   UI.mode = mode; UI.lvl = o.lvl || UI.lvl; UI.learn = !!o.learn; UI.hints = o.learn ? true : UI.hints;
-  var np = Math.max(2, Math.min(5, o.np || 2)), names = mode === 'hot' ? ['Red', 'Green', 'Blue', 'Yellow', 'Black'] : np === 2 ? ['You', 'Rival'] : ['You', 'Livia', 'Marco', 'Selva', 'Titus'];
   var opt = {}; if (!o.learn && o.seed == null) for (var ok in UI.opt) if (UI.opt[ok]) opt[ok] = true;   // lessons and tests always play the plain base game
   if (o.opt) opt = o.opt;
+  var np = opt.team ? (o.np === 6 ? 6 : 4) : Math.max(2, Math.min(5, o.np || 2)), names = (mode === 'hot' ? ['Red', 'Green', 'Blue', 'Yellow', 'Black', 'Violet'] : np === 2 ? ['You', 'Rival'] : ['You', 'Livia', 'Marco', 'Selva', 'Titus', 'Nerea']).slice(0, np);
   G = VT.newGame(Object.assign(opt, { np: np, map: o.map, seed: o.seed, names: names, ai: names.map(function (n, i) { return mode === 'hot' || !i ? null : UI.lvl; }), first: o.first != null ? o.first : !o.learn && o.seed == null ? Math.floor(Math.random() * np) : 0 }));
   UI.sel = null; UI.selCol = null; UI.selProv = null; UI.busy = false; UI.skipR = false; UI._tapw = false; UI.cap = ''; UI._aiCard = null; UI._warn = ''; UI._warned = null; _wait = null; $('#banner').classList.remove('on'); hideNote(); UI.tipsSeen = {}; UI.undo = []; UI.lastRecap = null; UI.recaps = [];
   $('#start').hidden = true; $('#result').hidden = true; $('#drawer').hidden = true; closeSheet();
@@ -24,17 +24,17 @@ renderPrompt = function () { _rp(); if (UI.learn && G && G.pend && isHuman(VT.si
 function showTitle() {
   var s = $('#start'), sv = LS.get('save'), has = false;
   try { var o = JSON.parse(sv); has = o && o.G && o.G.phase === 'play'; } catch (e) { }
-  var map = mapNow(), art = mosaic(map), left = D.DECK_STACKS(UI.np).reduce(function (a, d) { return a + d.length; }, 0);
+  var map = mapNow(), art = mosaic(map), left = D.STACKS({ np: UI.np, venus: UI.opt.venus && !UI.opt.team, team: UI.opt.team }).reduce(function (a, d) { return a + d.length; }, 0);
   s.innerHTML = '<div class="panel"><div class="title-art" style="background-image:url(' + (art || '') + ')"><h1>Via Tessera</h1></div><h2 class="tname">Via Tessera</h2>' +
     '<p>Most points wins. Build houses and buy cards to score.</p><div class="tgrid">' +
     (has ? '<button type="button" class="btn" id="tcont">Continue game</button>' : '') +
     '<button type="button" class="btn' + (has ? ' alt' : '') + '" id="tlearn">Learn to play</button>' +
     '<button type="button" class="btn alt" id="tvs">Play vs computer</button>' +
-    '<div class="seg pick" role="group" aria-label="Players">' + [2, 3, 4, 5].map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>players</span></div>' +
+    '<div class="seg pick" role="group" aria-label="Players">' + seatChoices().map(function (n) { return '<button type="button" data-np="' + n + '" aria-pressed="' + (n === UI.np) + '">' + n + '</button>'; }).join('') + '<span>' + (UI.opt.team ? 'players in teams' : 'players') + '</span></div>' +
     '<p class="small tinfo">' + D.mapName(map) + ', ' + D.MAPS[map].PROVS.length + ' regions. ' + left + ' market cards. ' + boxLine() + '</p>' +
     '<button type="button" class="btn alt" id="tbox">Boxes and maps</button>' +
     '<button type="button" class="btn alt" id="tlvl" aria-label="Rival level">Level: ' + UI.lvl[0].toUpperCase() + UI.lvl.slice(1) + ' \u25B8</button>' +
-    '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five'][UI.np - 2] + ' players, one device</button>' +
+    '<button type="button" class="btn alt" id="thot">' + ['Two', 'Three', 'Four', 'Five', 'Six'][UI.np - 2] + ' players, one device</button>' +
     '<button type="button" class="btn alt" id="trules">How to play</button></div></div>';
   s.hidden = false;
   s.querySelectorAll('[data-np]').forEach(function (b) { b.onclick = function () { UI.np = +b.getAttribute('data-np'); LS.set('np', UI.np); showTitle(); }; });
@@ -51,13 +51,14 @@ function showTitle() {
 function showResult() {
   if (!G) return;
   var sc = G.pl.map(function (p, i) { return VT.score(G, i); }), w = VT.winner(G), r = $('#result');
-  var rows = D.GODS.map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
+  var rows = gods().map(function (gd) { return '<tr><td><span class="gi">' + icon(gd.icon) + gd.n + '</span></td>' + sc.map(function (s) { var b = s.by[gd.id]; return '<td>' + (b.n ? b.pts + ' <span class="small">(' + b.n + (b.each != null ? '×' + b.each : '') + ')</span>' : '–') + '</td>'; }).join('') + '</tr>'; }).join('');
   rows += '<tr><td><span class="gi">' + icon('laurel') + 'Laurel</span></td>' + sc.map(function (s) { return '<td>' + (s.by.laurel ? s.by.laurel.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (sc.some(function (s) { return s.by.bid; })) rows += '<tr><td><span class="gi">' + icon('scroll') + 'Bid for a tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.bid ? s.by.bid.pts : '–') + '</td>'; }).join('') + '</tr>';
   if (G.forum) rows += '<tr><td><span class="gi">' + icon('laurel') + 'Triumph tile</span></td>' + sc.map(function (s) { return '<td>' + (s.by.triumph ? s.by.triumph.pts : '–') + '</td>'; }).join('') + '</tr>';
   rows += '<tr class="tot"><td>Total</td>' + sc.map(function (s) { return '<td>' + s.total + '</td>'; }).join('') + '</tr>';
-  var youWin = UI.mode !== 'hot' && w === 0;
-  r.innerHTML = '<div class="panel"><h2>' + (UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : G.np > 2 ? esc(G.pl[w].name) + ' wins' : 'The rival wins') + '</h2>' +
+  if (teamed()) rows += '<tr class="tot"><td>Team</td>' + G.pl.map(function (p, i) { return '<td>' + teamTotal(i) + '</td>'; }).join('') + '</tr>';
+  var youWin = UI.mode !== 'hot' && (w === 0 || mateOf(w) === 0);
+  r.innerHTML = '<div class="panel"><h2>' + (winnerLine(w) ? esc(winnerLine(w)) : UI.mode === 'hot' ? esc(G.pl[w].name) + ' wins!' : youWin ? 'You win!' : G.np > 2 ? esc(G.pl[w].name) + ' wins' : 'The rival wins') + '</h2>' +
     '<table class="sc-table"><thead><tr><th>Patron</th>' + G.pl.map(function (p) { return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
     '<p class="small">' + (sc.filter(function (s) { return s.total === sc[w].total; }).length > 1 ? 'Tie: the Grand Governor tile decides.' : 'Each patron scores once per card showing it.') + '</p>' +
     '<button type="button" class="btn" id="ragain">Play again</button><button type="button" class="btn alt" id="rmap">See the map</button><button type="button" class="btn alt" id="rhome">Title</button></div>';
@@ -97,7 +98,7 @@ function scoreTable() {
   return '<p class="lead">Every card you own scores for the patron on it. Value × your cards = points.</p><table class="sc-table srcs"><thead><tr><th>Patron</th>' + headHTML() + '</tr></thead>' +
     all[me0].map(function (o, k) {
       return '<tbody><tr><td><span class="gi">' + icon(o.icon) + '<b>' + o.n + '</b></span></td>' + all.map(function (a) { var x = a[k]; return '<td><b>' + x.pts + '</b>' + (x.cards ? '<br><span class="small">' + (x.val != null ? x.val + '×' + x.cards : word(x.cards, 'card', 'cards')) + '</span>' : '') + '</td>'; }).join('') + '</tr>' +
-        '<tr class="nx"><td colspan="' + (G.np + 1) + '">' + D.GODS[k].rule + '.<br>' + (addTxt(o) ? '<b>Next: ' + o.step + ' ' + addTxt(o) + '.</b> ' : o.step === 'Complete' ? '<b>Complete.</b> ' : '') + esc(o.cost) + '.' + (o.card != null ? ' One more ' + o.n + ' card: <b>+' + o.card + '</b>.' : '') + '</td></tr></tbody>';
+        '<tr class="nx"><td colspan="' + (G.np + 1) + '">' + (teamed() && gods()[k].id === 'rose' ? D.ROSE_TEAM : gods()[k].rule) + '.<br>' + (addTxt(o) ? '<b>Next: ' + o.step + ' ' + addTxt(o) + '.</b> ' : o.step === 'Complete' ? '<b>Complete.</b> ' : '') + esc(o.cost) + '.' + (o.card != null ? ' One more ' + o.n + ' card: <b>+' + o.card + '</b>.' : '') + '</td></tr></tbody>';
     }).join('') +
     '<tbody><tr class="tot"><td>Total</td>' + G.pl.map(function (p, i) { return '<td>' + VT.score(G, i).total + '</td>'; }).join('') + '</tr></tbody></table>' +
     '<p class="small">The game ends with the last market card or a 15th house. Whoever does it gets 7 points more.' + (UI.recaps && UI.recaps.some(Boolean) ? '<br>' + UI.recaps.filter(Boolean).map(esc).join('<br>') : '') + '</p>';
@@ -124,6 +125,9 @@ function showCards() {
   var seen = {}, h = '<p class="small">7 starting cards each (two are Governors), plus the market: decks I and II for 2 players (15 cards), III from 3 players (21), IV from 4 (26), V with 5 (30).</p>';
   var list = D.START_HAND.map(function (id) { return [id, 'Start, every player']; });
   D.DECK_STACKS(5).forEach(function (st, n) { st.forEach(function (id) { list.push([id, 'Market ' + ['I', 'II', 'III (3+ players)', 'IV (4+ players)', 'V (5 players)'][n]]); }); });
+  list.push([D.SCHOLAR, 'Partners box: start, every player']);
+  D.STACKS({ np: 5, venus: true }).forEach(function (st) { st.forEach(function (id) { if (D.CARDS[id].acts) list.push([id, 'Partners box: market ' + ['I', 'II', 'III', 'IV'][D.CARDS[id].deck - 1]]); }); });
+  [[D.DUO, 'start, every player'], [D.COURIER, 'start, every player'], [D.STACKS({ np: 5, team: true })[1].filter(function (id) { return D.CARDS[id].act === 'procon'; })[0], 'market II to V, for the Censors']].forEach(function (x) { list.push([x[0], 'Teams: ' + x[1]]); });
   list.forEach(function (x) { var c = D.CARDS[x[0]]; var cost = Object.keys(c.cost).map(function (g) { return c.cost[g] + ' ' + D.GOOD_NAME[g]; }).join(' + ') || 'none';
     h += '<div class="ref">' + cardHTML(x[0], '', 'tabindex="-1" disabled') + '<div class="t"><b>' + esc(c.n) + ' · ' + godName(c.god) + '</b>' + esc(cardWhat(c)) + '<br><span class="small">' + x[1] + ' · cost: ' + cost + '</span></div></div>'; });
   drawer('Every card', h);
@@ -135,7 +139,7 @@ function showCredits() {
 // ---------- boot ----------
 function boot() {
   installIcons();
-  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.speed = LS.get('speed') === 'run' ? 'run' : 'tap'; loadOpts(); UI.lvl = LS.get('lvl') || 'normal'; UI.np = Math.max(2, Math.min(5, +LS.get('np') || 2));
+  UI.hints = LS.get('hints') !== '0'; UI.mute = LS.get('mute') === '1'; UI.speed = LS.get('speed') === 'run' ? 'run' : 'tap'; loadOpts(); UI.lvl = LS.get('lvl') || 'normal'; UI.np = +LS.get('np') || 2; if (seatChoices().indexOf(UI.np) < 0) UI.np = seatChoices()[0];
   wireCamera();
   $('#hand').addEventListener('click', onHandTap);
   $('#menub').onclick = showMenu; $('#lesb').onclick = function () { GXST.picker(); }; $('#helpb').onclick = showRules; $('#plb').onclick = showScoreNow; $('#undob').onclick = doUndo;
