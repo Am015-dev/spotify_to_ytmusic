@@ -1,0 +1,2661 @@
+{
+ "slug": "wickdeep",
+ "boxes": [
+  {
+   "id": "base",
+   "name": "The base game",
+   "year": 2020,
+   "switch": "always",
+   "items": [
+    {
+     "what": "Heroes with mat, hit points and hand size",
+     "published": 4,
+     "ours": 4,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Hero ability cards",
+     "published": 144,
+     "ours": 144,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "of them opening cards (6 A and 2 B per hero)",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Foe kinds with values for 8 levels, normal and elite",
+     "published": 13,
+     "ours": 13,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Boss sheets",
+     "published": 3,
+     "ours": 3,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Foe variants for single adventures (hard spider, archer, two rat mothers, shrinking matron)",
+     "published": 5,
+     "ours": 5,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Foe ability cards (12 decks of 8, 3 starter decks of 4)",
+     "published": 108,
+     "ours": 108,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Foe figures: how many of each kind can stand on the board",
+     "published": 97,
+     "ours": 97,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Modifier cards",
+     "published": 179,
+     "ours": 181,
+     "state": "part",
+     "source": "BOOK",
+     "note": "base decks, blessings and curses as published; the class cards are made from the perk list, 2 more than the box, because the box shares two cards between perks"
+    },
+    {
+     "what": "Elements on the board",
+     "published": 6,
+     "ours": 6,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Conditions (the tokens show 7, bless, curse and invisible are cards or effects)",
+     "published": 10,
+     "ours": 10,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Item cards",
+     "published": 52,
+     "ours": 52,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Kinds of items",
+     "published": 36,
+     "ours": 36,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Secret goals",
+     "published": 32,
+     "ours": 32,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Town events",
+     "published": 22,
+     "ours": 22,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Adventures",
+     "published": 25,
+     "ours": 25,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Things to break, with hit points by level and party size",
+     "published": 49,
+     "ours": 49,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Foes of every room for 2, 3 and 4 heroes (84 lines)",
+     "published": 84,
+     "ours": 84,
+     "state": "in",
+     "source": "LIST"
+    },
+    {
+     "what": "Numbered chests",
+     "published": 16,
+     "ours": 16,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Chart of the 12 search spots",
+     "published": 12,
+     "ours": 12,
+     "state": "in",
+     "source": "BOOK"
+    },
+    {
+     "what": "Shape of the 25 maps: where doors, obstacles, traps, rubble and coins lie",
+     "published": 25,
+     "ours": 25,
+     "state": "ours",
+     "source": "LIST",
+     "note": "searched the learning book, the glossary, the player wiki, two open data sets and guides: only the first map has a public picture. Rooms, their order, foes, things and chests are the published ones, the floor plan is ours"
+    },
+    {
+     "what": "Story and names",
+     "published": 25,
+     "ours": 25,
+     "state": "ours",
+     "source": "LIST",
+     "note": "our own on purpose"
+    },
+    {
+     "what": "City map board with stickers",
+     "published": 1,
+     "ours": 1,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "one drawn map with 25 stops and roads; the places are ours"
+    },
+    {
+     "what": "Reference and warning cards",
+     "published": 12,
+     "ours": 0,
+     "state": "ours",
+     "source": "BOOK",
+     "note": "help sheets and \"do not open yet\" cards: the rules window and locked cards do their work"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Before a scenario, the party picks a scenario that is unlocked and whose requirements are met.",
+     "state": "in",
+     "test": "truth-test.js SET-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lay out only the starting room's map tiles at first; other rooms stay hidden behind closed doors until opened.",
+     "state": "in",
+     "test": "truth-test.js SET-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Place the starting room's monsters, traps, obstacles, treasure and other overlays as the scenario map shows for the current number of heroes.",
+     "state": "in",
+     "test": "truth-test.js SET-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player chooses a starting hex for their hero among the marked start hexes; heroes may not share a hex.",
+     "state": "in",
+     "test": "truth-test.js SET-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each hero chooses a hand of ability cards from their available cards; the hand size is fixed by class (see HAND).",
+     "state": "in",
+     "test": "truth-test.js SET-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each hero starts the scenario at full hit points for their level and with 0 experience on the scenario dial.",
+     "state": "in",
+     "test": "truth-test.js SET-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each hero shuffles their own attack modifier deck (standard 20 cards plus perk changes and any carried curses or blessings).",
+     "state": "in",
+     "test": "truth-test.js SET-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set up the monster stat card for each monster type in the scenario, rotated to the current monster level, and its ability deck (shuffled).",
+     "state": "in",
+     "test": "truth-test.js SET-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shuffle the shared monster attack modifier deck (standard 20 cards).",
+     "state": "in",
+     "test": "truth-test.js SET-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Set all six element markers to inert.",
+     "state": "in",
+     "test": "truth-test.js SET-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each player is dealt two battle goal cards, keeps one secretly and returns the other.",
+     "state": "in",
+     "test": "truth-test.js SET-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes may equip items they own, obeying slot limits (see ITEM).",
+     "state": "in",
+     "test": "truth-test.js SET-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Apply any scenario special rules and the scenario level (see SCEN) before round 1.",
+     "state": "in",
+     "test": "truth-test.js SET-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any negative scenario effects or ongoing city/road event effects (for example starting damage or extra curses) are applied at setup.",
+     "state": "in",
+     "test": "truth-test.js SET-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster standees are numbered; place a random number of the right type, and track each one's damage and conditions by its number.",
+     "state": "in",
+     "test": "truth-test.js SET-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Component limits are hard: if no standee of a type is left to place, that monster is not placed.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: standee counts are a physical limit; scenario data never asks for more than 10 of a type"
+    },
+    {
+     "rule": "An ability card has an initiative number in the middle, a top action and a bottom action.",
+     "state": "in",
+     "test": "truth-test.js HAND-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card can also show experience icons, element infuse/consume icons, a lost icon, or a persistent/round icon on either half.",
+     "state": "in",
+     "test": "truth-test.js HAND-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card's level is printed on it; level-1 cards and the class's three \"X\"-level cards are available from the start.",
+     "state": "in",
+     "test": "truth-test.js HAND-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The X-level cards may be swapped into the hand in place of level-1 cards, but the hand size never changes.",
+     "state": "in",
+     "test": "truth-test.js HAND-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The heavy melee starter hero has a hand size of 10 and 10 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The gadget/healer starter hero has a hand size of 12 and 8 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The elemental caster starter hero has a hand size of 8 and 6 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The rogue starter hero has a hand size of 9 and 8 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The earth/obstacle starter hero has a hand size of 11 and 10 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The mind-control starter hero has a hand size of 10 and 6 HP at level 1.",
+     "state": "in",
+     "test": "truth-test.js HAND-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each starter class has exactly as many level-1 cards as its hand size, plus three X-level cards.",
+     "state": "in",
+     "test": "truth-test.js HAND-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "HP per level 1-9: heavy melee and earth heroes 10/12/14/16/18/20/22/24/26; gadget and rogue heroes 8/9/11/12/14/15/17/18/20; caster and mind heroes 6/7/8/9/10/11/12/13/14.",
+     "state": "in",
+     "test": "truth-test.js HAND-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Cards are in one of four places: hand, discard pile, lost pile, or active area (persistent/round effects).",
+     "state": "in",
+     "test": "truth-test.js HAND-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A played card normally goes to the discard pile; if the half used has the lost icon it goes to the lost pile instead.",
+     "state": "in",
+     "test": "truth-test.js HAND-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lost cards cannot be recovered during the scenario except by specific card effects.",
+     "state": "in",
+     "test": "truth-test.js HAND-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The lost icon only matters for the half actually used; using the other half normally discards the card.",
+     "state": "in",
+     "test": "truth-test.js HAND-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hand size is a maximum; a hero keeps playing as long as they can play two cards or rest.",
+     "state": "in",
+     "test": "truth-test.js HAND-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each round has four steps: card selection, ordering by initiative, acting in order, end-of-round cleanup.",
+     "state": "in",
+     "test": "truth-test.js TURN-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "In card selection, every hero secretly picks two cards from hand, or declares a long rest instead.",
+     "state": "in",
+     "test": "truth-test.js TURN-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One of the two chosen cards is the leading card; its initiative is the hero's initiative for the round.",
+     "state": "in",
+     "test": "truth-test.js TURN-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Players may talk about plans but may not reveal exact numbers or card names during selection.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: table talk between players"
+    },
+    {
+     "rule": "A hero with fewer than two cards in hand who cannot rest is exhausted (see EXH).",
+     "state": "in",
+     "test": "truth-test.js TURN-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After all heroes have chosen, the cards are revealed together.",
+     "state": "in",
+     "test": "truth-test.js TURN-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Then for each monster type with at least one monster on the board, draw the top card of its ability deck; its initiative is that whole type's initiative.",
+     "state": "in",
+     "test": "truth-test.js TURN-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster types with no figures on the board draw no ability card.",
+     "state": "in",
+     "test": "truth-test.js TURN-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Figures act from lowest initiative to highest.",
+     "state": "in",
+     "test": "truth-test.js TURN-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A long-resting hero has initiative 99.",
+     "state": "in",
+     "test": "truth-test.js TURN-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If a hero ties a monster type, the hero acts first.",
+     "state": "in",
+     "test": "truth-test.js TURN-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If two heroes tie, compare their second (non-leading) card initiative; if still tied, the players choose.",
+     "state": "in",
+     "test": "truth-test.js TURN-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If two monster types tie, the players choose their order.",
+     "state": "in",
+     "test": "truth-test.js TURN-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Within a monster type, elites act first in ascending standee number, then normals in ascending number.",
+     "state": "in",
+     "test": "truth-test.js TURN-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero's summons act on the hero's initiative, immediately before the hero, in the order they were summoned.",
+     "state": "in",
+     "test": "truth-test.js TURN-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On their turn, a hero performs the top action of one chosen card and the bottom action of the other, in either order.",
+     "state": "in",
+     "test": "truth-test.js TURN-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Any top half may instead be used as a plain \"attack 2\" and any bottom half as a plain \"move 2\"; the card is then discarded even if that half had a lost icon.",
+     "state": "in",
+     "test": "truth-test.js TURN-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A card half's sub-abilities are done in printed order; any part may be skipped, but a skipped part cannot be done later.",
+     "state": "in",
+     "test": "truth-test.js TURN-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each action half must be finished before starting the other card's half.",
+     "state": "in",
+     "test": "truth-test.js TURN-19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero may choose to perform neither action fully but must still put both cards to discard/lost accordingly.",
+     "state": "in",
+     "test": "truth-test.js TURN-20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At end of the hero's turn, end-of-turn loot happens (see LOOT) and the two cards go to their piles.",
+     "state": "in",
+     "test": "truth-test.js TURN-21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "End-of-round cleanup: elements wane one step, then ability decks that drew a shuffle-icon card this round are reshuffled.",
+     "state": "in",
+     "test": "truth-test.js TURN-22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "In cleanup, any attack modifier deck (hero or monster) that drew a x2 or null this round is reshuffled with its discards.",
+     "state": "in",
+     "test": "truth-test.js TURN-23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "In cleanup, heroes may take a short rest if they have at least two cards in their discard pile (see REST).",
+     "state": "in",
+     "test": "truth-test.js TURN-24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Round-duration bonuses end in cleanup; their cards go to discard (or lost, if marked).",
+     "state": "in",
+     "test": "truth-test.js TURN-25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The round order is fixed once revealed; foes that appear mid-round act at their number, or right after the current turn if it has passed.",
+     "state": "in",
+     "test": "truth-test.js TURN-26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A round tracker is optional; some scenarios count rounds for special rules.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: round tracker is shown in the UI; optional bookkeeping"
+    },
+    {
+     "rule": "Move X: move up to X hexes, one hex at a time, into adjacent hexes.",
+     "state": "in",
+     "test": "truth-test.js ACT-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A figure may move through allies but not end its move on an occupied hex; it may never move through enemies.",
+     "state": "in",
+     "test": "truth-test.js ACT-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Movement cannot enter obstacle hexes or cross walls unless jumping or flying (for obstacles).",
+     "state": "in",
+     "test": "truth-test.js ACT-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Entering a difficult-terrain hex costs 2 movement points.",
+     "state": "in",
+     "test": "truth-test.js ACT-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Entering a trap or hazardous hex during normal movement triggers it.",
+     "state": "in",
+     "test": "truth-test.js ACT-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Jump: the move ignores figures and terrain between start and end; only the final hex counts for terrain effects.",
+     "state": "in",
+     "test": "truth-test.js ACT-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Flying: the figure ignores figures and all terrain while moving and is unaffected by traps and hazardous or difficult terrain, but may not end its move on another figure.",
+     "state": "in",
+     "test": "truth-test.js ACT-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Attack X: deal X base damage to one enemy, modified by one attack modifier card.",
+     "state": "in",
+     "test": "truth-test.js ACT-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An attack with no range shown is melee and targets an adjacent enemy.",
+     "state": "in",
+     "test": "truth-test.js ACT-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Range X: the attack may target an enemy up to X hexes away that is in line of sight.",
+     "state": "in",
+     "test": "truth-test.js ACT-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A ranged attack made against an adjacent target has disadvantage.",
+     "state": "in",
+     "test": "truth-test.js ACT-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Target X: the attack may hit up to X different enemies, drawing a separate modifier for each.",
+     "state": "in",
+     "test": "truth-test.js ACT-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The same enemy cannot be targeted more than once by one attack ability.",
+     "state": "in",
+     "test": "truth-test.js ACT-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Area patterns: red hexes are affected; a grey hex marks the attacker's own position, which makes the pattern a melee area attack.",
+     "state": "in",
+     "test": "truth-test.js ACT-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A ranged area pattern (no grey hex) needs only one of its red hexes to be within range; every targeted enemy must be in line of sight.",
+     "state": "in",
+     "test": "truth-test.js ACT-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Area patterns may be rotated freely; empty or ally hexes in the pattern are simply not hit.",
+     "state": "in",
+     "test": "truth-test.js ACT-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each enemy hit by an area attack is a separate attack with its own modifier draw.",
+     "state": "in",
+     "test": "truth-test.js ACT-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heal X: restore up to X hit points, never above maximum; heals with no range target self or as written.",
+     "state": "in",
+     "test": "truth-test.js ACT-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heal and other non-attack abilities with range still need range counted, but do not suffer disadvantage.",
+     "state": "in",
+     "test": "truth-test.js ACT-19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Loot X: pick up all money tokens and treasure in hexes within X range of the figure.",
+     "state": "in",
+     "test": "truth-test.js ACT-20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Push X: move the target X hexes, each step taking it farther from the attacker; blocked steps end the push.",
+     "state": "in",
+     "test": "truth-test.js ACT-21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pull X: move the target X hexes, each step bringing it closer to the attacker.",
+     "state": "in",
+     "test": "truth-test.js ACT-22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Push and pull cannot move a figure through walls, obstacles or other figures; they can move it into traps, which then trigger.",
+     "state": "in",
+     "test": "truth-test.js ACT-23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Push/pull happen after the attack damage, as part of that attack; a target killed by the damage is not moved.",
+     "state": "in",
+     "test": "truth-test.js ACT-24",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pierce X: the attack ignores up to X points of the target's shield.",
+     "state": "in",
+     "test": "truth-test.js ACT-25",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shield X: reduce damage from each incoming attack by X; shields from different sources add together.",
+     "state": "in",
+     "test": "truth-test.js ACT-26",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Shield does not reduce damage that does not come from an attack (traps, wound, retaliate, hazardous terrain).",
+     "state": "in",
+     "test": "truth-test.js ACT-27",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Retaliate X: when attacked by an enemy within the retaliate range (range 1 if none shown), the attacker suffers X damage after the attack resolves.",
+     "state": "in",
+     "test": "truth-test.js ACT-28",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Retaliate does not trigger if the retaliating figure is killed by the attack.",
+     "state": "in",
+     "test": "truth-test.js ACT-29",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Retaliate triggers once per attack, so a multi-target or area attack on several retaliators triggers each one.",
+     "state": "in",
+     "test": "truth-test.js ACT-30",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summon: place the summoned figure in an empty hex adjacent to the summoner; if none is free, the summon fails.",
+     "state": "in",
+     "test": "truth-test.js ACT-31",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A summon has its own HP, move, attack and range; it is an ally, uses the monster focus rules, and the controlling player cannot direct it.",
+     "state": "in",
+     "test": "truth-test.js ACT-32",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A summon does not act in the round it was summoned.",
+     "state": "in",
+     "test": "truth-test.js ACT-33",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summons are removed when killed or when their summoner becomes exhausted; they cannot loot treasure tiles.",
+     "state": "in",
+     "test": "truth-test.js ACT-34",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summons have no attack modifier deck of their own; they draw from the summoner's deck.",
+     "state": "in",
+     "test": "truth-test.js ACT-35",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Persistent ability (infinity icon): the card stays in the active area; its effect lasts the whole scenario or until its charges are used.",
+     "state": "in",
+     "test": "truth-test.js ACT-36",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A persistent card with charge circles loses one charge each time it applies; when all are used it goes to the lost pile.",
+     "state": "in",
+     "test": "truth-test.js ACT-37",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A persistent card can be removed at any time by its owner, going to its pile.",
+     "state": "in",
+     "test": "truth-test.js ACT-38",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Round ability: the effect lasts until end of the current round, then the card goes to discard or lost.",
+     "state": "in",
+     "test": "truth-test.js ACT-39",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Experience icons on an action are gained only if that action (or the marked part) was actually performed.",
+     "state": "in",
+     "test": "truth-test.js ACT-40",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An \"all adjacent enemies\" or \"self\" ability needs no line-of-sight check beyond adjacency.",
+     "state": "in",
+     "test": "truth-test.js ACT-41",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Abilities that add effects to an attack (\"+1 attack\", conditions) only apply to an attack actually performed.",
+     "state": "in",
+     "test": "truth-test.js ACT-42",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A figure can always choose to target fewer enemies than the maximum.",
+     "state": "in",
+     "test": "truth-test.js ACT-43",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Allies are never hurt by a hero's attacks, including area attacks.",
+     "state": "in",
+     "test": "truth-test.js ACT-44",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Invisible figures cannot be targeted or focused by enemies; they can still be hit by abilities that do not target.",
+     "state": "in",
+     "test": "truth-test.js ACT-45",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Creating obstacles or traps: an ability can place an overlay only in an empty hex.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: no card in our game places obstacles or traps"
+    },
+    {
+     "rule": "\"Move\" and \"attack\" bonus effects tied to a specific action apply only to that action.",
+     "state": "in",
+     "test": "truth-test.js ACT-47",
+     "source": "BOOK"
+    },
+    {
+     "rule": "There are six elements: fire, ice, air, earth, light and dark.",
+     "state": "in",
+     "test": "truth-test.js ELEM-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each element is at one of three states: strong, waning or inert.",
+     "state": "in",
+     "test": "truth-test.js ELEM-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An infuse icon on a used ability makes that element strong at the end of the infusing figure's turn.",
+     "state": "in",
+     "test": "truth-test.js ELEM-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A figure cannot consume an element it infused on the same turn, because infusion happens at end of turn.",
+     "state": "in",
+     "test": "truth-test.js ELEM-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A figure may consume a strong or waning element to get the bonus printed next to the consume icon; the element becomes inert.",
+     "state": "in",
+     "test": "truth-test.js ELEM-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Consuming is optional for heroes and only possible during the action that has the consume icon.",
+     "state": "in",
+     "test": "truth-test.js ELEM-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At end of each round: strong becomes waning, waning becomes inert.",
+     "state": "in",
+     "test": "truth-test.js ELEM-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Infusing an element that is already waning or strong sets it to strong.",
+     "state": "in",
+     "test": "truth-test.js ELEM-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A wild-element consume icon lets the user consume any one available element.",
+     "state": "in",
+     "test": "truth-test.js ELEM-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters always consume an element their ability card asks for if it is available; the first monster of the type to act consumes it and all monsters of that type that round get the bonus.",
+     "state": "in",
+     "test": "truth-test.js ELEM-10",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Monsters infuse elements shown on their ability cards at the end of their type's turn, even if no monster of that type could attack.",
+     "state": "in",
+     "test": "truth-test.js ELEM-11",
+     "source": "FORUM"
+    },
+    {
+     "rule": "An element can only be consumed once; two figures cannot both consume the same infusion.",
+     "state": "in",
+     "test": "truth-test.js ELEM-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Conditions applied by an attack take effect after damage; if the target dies, the condition is not applied.",
+     "state": "in",
+     "test": "truth-test.js COND-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Conditions do not stack; applying a condition a figure already has has no extra effect.",
+     "state": "in",
+     "test": "truth-test.js COND-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Poison: all attacks against the poisoned figure get +1 attack; it stays until the figure is healed.",
+     "state": "in",
+     "test": "truth-test.js COND-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A heal on a poisoned figure removes poison and restores no HP.",
+     "state": "in",
+     "test": "truth-test.js COND-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Wound: the figure suffers 1 damage at the start of each of its turns; it stays until healed.",
+     "state": "in",
+     "test": "truth-test.js COND-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A heal on a wounded (not poisoned) figure removes wound and then heals normally.",
+     "state": "in",
+     "test": "truth-test.js COND-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A heal on a figure with both poison and wound removes both and restores no HP.",
+     "state": "in",
+     "test": "truth-test.js COND-7",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Immobilize: the figure cannot perform move abilities; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Disarm: the figure cannot perform attack abilities; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Stun: the figure cannot perform any abilities or use items; a stunned hero must still play two cards (or rest) and discard them; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Muddle: the figure has disadvantage on all its attacks; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Strengthen: the figure has advantage on all its attacks; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Invisible: the figure cannot be focused or targeted by enemies; removed at end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "\"Next turn\" means the figure's next full turn: a condition gained before the figure acts this round ends at the end of this round's turn; one gained after it acted lasts through its next round's turn.",
+     "state": "in",
+     "test": "truth-test.js COND-14",
+     "source": "FORUM"
+    },
+    {
+     "rule": "A positive condition a figure gives itself during its own turn lasts until the end of its next turn.",
+     "state": "in",
+     "test": "truth-test.js COND-15",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Curse: shuffle a curse card into the target's attack modifier deck (monsters: the monster deck); when drawn it acts as a null and is removed from the deck.",
+     "state": "in",
+     "test": "truth-test.js COND-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bless: shuffle a bless card into the target's attack modifier deck; when drawn it acts as x2 and is removed.",
+     "state": "in",
+     "test": "truth-test.js COND-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "There are 10 bless cards for all decks, 10 curse cards for the monster deck and 10 others for the heroes; if none are left, no more can be added.",
+     "state": "in",
+     "test": "truth-test.js COND-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Drawn curse and bless cards do not trigger the end-of-round reshuffle.",
+     "state": "in",
+     "test": "truth-test.js COND-19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Curse/bless cards not drawn by scenario end are removed from all decks.",
+     "state": "in",
+     "test": "truth-test.js COND-20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A stunned figure can still be affected by wound damage, traps and retaliate.",
+     "state": "in",
+     "test": "truth-test.js COND-21",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Immobilize does not stop push or pull effects from other figures.",
+     "state": "in",
+     "test": "truth-test.js COND-22",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Monsters immune to a condition simply ignore it; immunities are listed on stat cards.",
+     "state": "in",
+     "test": "truth-test.js COND-23",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Long rest does not remove conditions, but its heal does remove poison/wound per the heal rules.",
+     "state": "in",
+     "test": "truth-test.js COND-24",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Standard deck: 20 cards, six +0, five +1, five -1, one +2, one -2, one x2 and one null.",
+     "state": "in",
+     "test": "truth-test.js AMD-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each hero has their own deck; all monsters share one standard deck; summons use their summoner's deck.",
+     "state": "in",
+     "test": "truth-test.js AMD-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Draw one modifier card for every target of every attack.",
+     "state": "in",
+     "test": "truth-test.js AMD-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Numeric cards add or subtract from the attack value after other bonuses.",
+     "state": "in",
+     "test": "truth-test.js AMD-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "x2 doubles the attack value after all bonuses; null makes the attack deal 0 damage (conditions on the attack still apply, but card-added effects of the null do not exist).",
+     "state": "in",
+     "test": "truth-test.js AMD-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Drawing a x2 or null marks the deck to be reshuffled at end of round.",
+     "state": "in",
+     "test": "truth-test.js AMD-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If a deck runs out while drawing, reshuffle its discard immediately and continue.",
+     "state": "in",
+     "test": "truth-test.js AMD-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Rolling modifiers (rolling icon, added by perks): apply it and draw another card, repeating until a non-rolling card is drawn; all effects add up.",
+     "state": "in",
+     "test": "truth-test.js AMD-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Advantage: draw two cards, use the better. If one of them is rolling, add it to the other; if both are rolling, keep drawing until a non-rolling one appears and add all.",
+     "state": "in",
+     "test": "truth-test.js AMD-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Disadvantage: draw two cards, use the worse; rolling modifiers are ignored (they add nothing and draw nothing extra).",
+     "state": "in",
+     "test": "truth-test.js AMD-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If it is unclear which of two cards is better (for example a +1 vs a +0 with a condition), use the first one drawn.",
+     "state": "in",
+     "test": "truth-test.js AMD-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Advantage and disadvantage on the same attack cancel out; multiple sources of the same do not stack.",
+     "state": "in",
+     "test": "truth-test.js AMD-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bless and curse cards are removed from the deck when drawn (returned to the supply), not put in the discard.",
+     "state": "in",
+     "test": "truth-test.js AMD-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A drawn -1 card added by scenario/event effects (as opposed to perks) is removed after the scenario.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: no scenario or event adds temporary -1 cards in our campaign"
+    },
+    {
+     "rule": "Perks permanently change a hero's own deck by removing, replacing or adding cards.",
+     "state": "in",
+     "test": "truth-test.js AMD-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Modifier cards may carry effects (element infuse, conditions, heal self, push, pierce, extra target); these apply only if that card is the one used.",
+     "state": "in",
+     "test": "truth-test.js AMD-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The monster deck is never changed by perks, only by curses and blesses.",
+     "state": "in",
+     "test": "truth-test.js AMD-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Attacks from non-attack damage sources (traps, wound, retaliate) never draw modifiers.",
+     "state": "in",
+     "test": "truth-test.js AMD-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Order for an attack: start from the base attack value, add attack bonuses and penalties (card text, items, +1 for poisoned target), then apply the modifier card, then subtract shield (reduced by pierce).",
+     "state": "in",
+     "test": "truth-test.js DMG-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A x2 doubles the total after the bonuses step and before shield.",
+     "state": "in",
+     "test": "truth-test.js DMG-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Damage never goes below 0.",
+     "state": "in",
+     "test": "truth-test.js DMG-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A figure at 0 HP or less dies (monster) or becomes exhausted (hero).",
+     "state": "in",
+     "test": "truth-test.js DMG-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Excess damage beyond a figure's remaining HP is wasted.",
+     "state": "in",
+     "test": "truth-test.js DMG-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "After the attack: apply attack effects and conditions (if target survives), then retaliate triggers.",
+     "state": "in",
+     "test": "truth-test.js DMG-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero may negate all damage from one source by losing one card from hand or two cards from the discard pile.",
+     "state": "in",
+     "test": "truth-test.js DMG-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Negating with lost cards is decided after the damage amount is known and before it is applied.",
+     "state": "in",
+     "test": "truth-test.js DMG-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items or abilities that negate damage (once per use) are applied before the card-loss option.",
+     "state": "in",
+     "test": "truth-test.js DMG-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Traps, hazardous terrain and wound damage ignore shield.",
+     "state": "in",
+     "test": "truth-test.js DMG-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters drop a money token in their hex when killed, unless they were summoned or spawned.",
+     "state": "in",
+     "test": "truth-test.js DMG-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Experience for killing is not standard: heroes gain XP only from icons on abilities, not from kills.",
+     "state": "in",
+     "test": "truth-test.js DMG-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Line of sight exists if a straight line can be drawn from any corner of the attacker's hex to any corner of the target's hex without touching a wall.",
+     "state": "in",
+     "test": "truth-test.js LOS-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Figures and obstacles do not block line of sight; only walls (map edges and wall lines) do.",
+     "state": "in",
+     "test": "truth-test.js LOS-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Range is the number of hexes on the shortest path to the target, counting the target's hex but not the attacker's.",
+     "state": "in",
+     "test": "truth-test.js LOS-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Range is counted around walls but may pass through figures, obstacles and traps.",
+     "state": "in",
+     "test": "truth-test.js LOS-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two hexes divided by a wall line are not adjacent; a melee attack cannot cross it.",
+     "state": "in",
+     "test": "truth-test.js LOS-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hexes that are only partially shown on a map tile, or outside revealed areas, are not part of the map.",
+     "state": "in",
+     "test": "truth-test.js LOS-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A closed door blocks line of sight like a wall until it is opened.",
+     "state": "in",
+     "test": "truth-test.js LOS-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A line that only grazes a corner where two walls meet is blocked.",
+     "state": "in",
+     "test": "truth-test.js LOS-8",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Obstacles block movement (except flying/jumping) but not line of sight or range counting.",
+     "state": "in",
+     "test": "truth-test.js TERR-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Traps: a figure entering a trap hex by its own movement or by push/pull triggers it; then the trap is removed.",
+     "state": "in",
+     "test": "truth-test.js TERR-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Damage trap damage equals 2 plus the scenario level; some traps add a condition instead or as well.",
+     "state": "in",
+     "test": "truth-test.js TERR-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hazardous terrain: entering it deals half trap damage (rounded down) and it stays on the board.",
+     "state": "in",
+     "test": "truth-test.js TERR-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Difficult terrain: costs 2 movement to enter.",
+     "state": "in",
+     "test": "truth-test.js TERR-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Flying figures ignore traps, hazardous and difficult terrain; jumping figures ignore them except in the final hex.",
+     "state": "in",
+     "test": "truth-test.js TERR-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Walls bound the map; nothing passes through them.",
+     "state": "in",
+     "test": "truth-test.js TERR-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A closed door counts as a wall for monsters and line of sight; heroes may move into it to open it.",
+     "state": "in",
+     "test": "truth-test.js TERR-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "When a hero opens a door, reveal the next room and place its monsters and overlays for the current hero count immediately.",
+     "state": "in",
+     "test": "truth-test.js TERR-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The hero's turn continues after opening a door; the opened door becomes a normal corridor hex.",
+     "state": "in",
+     "test": "truth-test.js TERR-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Newly revealed monsters act this round if their type's initiative is later than the current figure; if their type has no ability card yet this round, draw one now.",
+     "state": "in",
+     "test": "truth-test.js TERR-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Newly revealed or spawned monsters always act this round: if their initiative has passed, or their type has acted already, right after the current turn.",
+     "state": "in",
+     "test": "truth-test.js TERR-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Corridors are normal hexes that join map tiles; they may contain overlays.",
+     "state": "in",
+     "test": "truth-test.js TERR-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Pressure plates activate when a figure stands on them, with effects set by the scenario.",
+     "state": "in",
+     "test": "truth-test.js TERR-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters never open doors.",
+     "state": "in",
+     "test": "truth-test.js TERR-15",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Treasure tiles are looted by entering or loot actions and resolved immediately from the treasure index.",
+     "state": "in",
+     "test": "truth-test.js TERR-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each monster type has a stat card in a sleeve showing levels 0-7; rotate it to the current monster level.",
+     "state": "in",
+     "test": "truth-test.js MON-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each level side shows normal stats (white) and elite stats (gold): HP, move, attack, range, and special attributes.",
+     "state": "in",
+     "test": "truth-test.js MON-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A dash in move or attack means that monster cannot do that action.",
+     "state": "in",
+     "test": "truth-test.js MON-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Special attributes (shield, retaliate, flying, poison/wound on attack, target count, pierce) apply to all relevant actions.",
+     "state": "in",
+     "test": "truth-test.js MON-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each monster type has its own ability deck of 8 cards with initiative and a list of actions.",
+     "state": "in",
+     "test": "truth-test.js MON-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Ability card numbers modify base stats: \"move +1\" means base move plus 1, \"attack -1\" base attack minus 1.",
+     "state": "in",
+     "test": "truth-test.js MON-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster ability values with a plus or minus sign modify the stat card; abilities without a matching stat (such as heal, shield, push) use the printed number as is.",
+     "state": "in",
+     "test": "truth-test.js MON-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Some ability cards have a shuffle icon; at end of a round where one was drawn, reshuffle that deck including the card.",
+     "state": "in",
+     "test": "truth-test.js MON-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Several monster types may share the same ability deck (for example the two human melee and ranged guard types), each drawing separately.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: each of our monster types has its own deck (allowed: sharing is optional per type)"
+    },
+    {
+     "rule": "Elites are separate figures with the gold stats; they act before normals of the same type.",
+     "state": "in",
+     "test": "truth-test.js MON-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster turns follow the ability card top to bottom; actions they cannot perform are skipped.",
+     "state": "in",
+     "test": "truth-test.js MON-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster heal with no range heals itself; a heal with range targets an ally in range as the card states (players resolve ambiguity).",
+     "state": "in",
+     "test": "truth-test.js MON-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster summons place the summoned monster adjacent and nearest the focus; summoned monsters do not drop loot and do not act until next round.",
+     "state": "in",
+     "test": "truth-test.js MON-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monster level equals the scenario level.",
+     "state": "in",
+     "test": "truth-test.js MON-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster that cannot attack (no attack on its card) still moves as if it had a melee attack.",
+     "state": "in",
+     "test": "truth-test.js MON-15",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Ranged monster attack: base range plus any ability card range change; monsters with no range on stat card are melee.",
+     "state": "in",
+     "test": "truth-test.js MON-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each monster first picks a focus: the enemy it can attack using the fewest movement points (path length to a hex from which it can attack).",
+     "state": "in",
+     "test": "truth-test.js AI-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Focus ties are broken by proximity (fewest hexes range away), then by lowest initiative.",
+     "state": "in",
+     "test": "truth-test.js AI-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Summons count with the summoner's initiative but before the summoner for focus tie-breaks.",
+     "state": "in",
+     "test": "truth-test.js AI-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Focus is chosen as though the monster had infinite movement; paths avoid traps and hazardous terrain if any other path exists.",
+     "state": "in",
+     "test": "truth-test.js AI-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster with no possible path to any enemy has no focus: it neither moves nor attacks.",
+     "state": "in",
+     "test": "truth-test.js AI-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A focus is chosen even if the monster's card has no attack; it moves as a melee attacker.",
+     "state": "in",
+     "test": "truth-test.js AI-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The monster moves the fewest hexes needed to reach a hex where it can attack its focus; if it is already in one, it does not move.",
+     "state": "in",
+     "test": "truth-test.js AI-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If it cannot reach such a hex this turn, it moves to get as close as possible along the shortest path.",
+     "state": "in",
+     "test": "truth-test.js AI-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A ranged monster moves to a hex within range and line of sight, and avoids being adjacent to its focus to avoid disadvantage when possible.",
+     "state": "in",
+     "test": "truth-test.js AI-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster with multiple targets moves to where it can attack the focus plus as many other enemies as possible, using the fewest hexes.",
+     "state": "in",
+     "test": "truth-test.js AI-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A monster ranged attacker that starts adjacent to its focus will step away to lose disadvantage if it can still attack with its movement.",
+     "state": "in",
+     "test": "truth-test.js AI-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters treat traps as obstacles when pathing unless forced; they never deliberately trigger a trap if another path of any length exists.",
+     "state": "in",
+     "test": "truth-test.js AI-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Flying monsters ignore obstacles, traps and figures when choosing a path; jumping monsters ignore figures and terrain except the final hex.",
+     "state": "in",
+     "test": "truth-test.js AI-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The monster attacks its focus; extra targets (from target X or area) are chosen to hit as many enemies as possible.",
+     "state": "in",
+     "test": "truth-test.js AI-14",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If the focus cannot be attacked after moving, the monster attacks no one; extra targets are only attacked together with the focus.",
+     "state": "in",
+     "test": "truth-test.js AI-15",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Invisible heroes are ignored when choosing focus.",
+     "state": "in",
+     "test": "truth-test.js AI-16",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hero summons are valid focuses for monsters, ranked like heroes.",
+     "state": "in",
+     "test": "truth-test.js AI-17",
+     "source": "BOOK"
+    },
+    {
+     "rule": "When monster AI is ambiguous, the players decide.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: the engine resolves every case by fixed tie-breaks (no players to ask in a digital game)"
+    },
+    {
+     "rule": "Monsters may move through other monsters but not through heroes or summons, and may not end in an occupied hex.",
+     "state": "in",
+     "test": "truth-test.js AI-19",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Focus is decided at the start of the monster's own turn, separately for each monster.",
+     "state": "in",
+     "test": "truth-test.js AI-20",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters with a muddle or disarm still pick a focus and move; disarmed monsters move but skip attacks.",
+     "state": "in",
+     "test": "truth-test.js AI-21",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Hero summons use the same focus rules against monsters, with the summoner's allies as allies.",
+     "state": "in",
+     "test": "truth-test.js AI-22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A boss has its own stat card with HP written as a multiple of the hero count (for example \"C x 8\").",
+     "state": "in",
+     "test": "truth-test.js BOSS-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bosses use a shared boss ability deck; cards may say \"special 1\" or \"special 2\", which point to actions listed on that boss's stat card.",
+     "state": "in",
+     "test": "truth-test.js BOSS-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bosses list condition immunities on their stat card; most are immune to many negative conditions.",
+     "state": "in",
+     "test": "truth-test.js BOSS-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Bosses are neither normal nor elite and use the monster attack modifier deck.",
+     "state": "in",
+     "test": "truth-test.js BOSS-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss stats also scale with monster level 0-7.",
+     "state": "in",
+     "test": "truth-test.js BOSS-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss summons follow normal monster summon rules unless the scenario says otherwise.",
+     "state": "in",
+     "test": "truth-test.js BOSS-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Resting needs at least two cards in the discard pile.",
+     "state": "in",
+     "test": "truth-test.js REST-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Long rest is declared during card selection; the hero acts at initiative 99 and plays no cards that round.",
+     "state": "in",
+     "test": "truth-test.js REST-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a long rest turn: choose one discarded card to lose, return the rest of the discard to hand, heal 2 self, and refresh all spent items.",
+     "state": "in",
+     "test": "truth-test.js REST-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Short rest happens during end-of-round cleanup: shuffle the discard, lose one random card, return the rest to hand.",
+     "state": "in",
+     "test": "truth-test.js REST-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a short rest the hero may suffer 1 damage to lose a different random card instead of the first, once.",
+     "state": "in",
+     "test": "truth-test.js REST-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A short rest does not heal or refresh items.",
+     "state": "in",
+     "test": "truth-test.js REST-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero who long rested in a round may not also short rest in that round's cleanup.",
+     "state": "in",
+     "test": "truth-test.js REST-7",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Resting is optional; heroes may keep playing cards while they have two in hand.",
+     "state": "in",
+     "test": "truth-test.js REST-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero is exhausted when their HP drops to 0 or lower.",
+     "state": "in",
+     "test": "truth-test.js EXH-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero is exhausted at card selection if they cannot play two cards and cannot rest.",
+     "state": "in",
+     "test": "truth-test.js EXH-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An exhausted hero's figure is removed; they take no further part, and their summons are removed.",
+     "state": "in",
+     "test": "truth-test.js EXH-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "An exhausted hero keeps XP and gold gained so far; if the party still wins, they also receive the win rewards and may earn their battle goal.",
+     "state": "in",
+     "test": "truth-test.js EXH-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes can avoid HP exhaustion by losing cards to negate the damage (see DMG-7).",
+     "state": "in",
+     "test": "truth-test.js EXH-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If all heroes are exhausted, the scenario is lost.",
+     "state": "in",
+     "test": "truth-test.js EXH-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Exhaustion has no permanent penalty; the hero plays normally in the next scenario.",
+     "state": "in",
+     "test": "truth-test.js EXH-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Heroes gain XP from icons on abilities they use, and from some item/scenario effects.",
+     "state": "in",
+     "test": "truth-test.js XP-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "XP gained in a scenario is tracked on a dial, then added to the character sheet at the end (win or lose).",
+     "state": "in",
+     "test": "truth-test.js XP-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a win, each hero also gains bonus XP of 4 + 2 x scenario level.",
+     "state": "in",
+     "test": "truth-test.js XP-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Level thresholds (total XP): level 2 at 45, 3 at 95, 4 at 150, 5 at 210, 6 at 275, 7 at 345, 8 at 420, 9 at 500.",
+     "state": "in",
+     "test": "truth-test.js XP-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Levelling up happens only in the city between scenarios.",
+     "state": "in",
+     "test": "truth-test.js XP-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On level-up: increase max HP per the class sheet, gain one perk, and add one new ability card of the new level or lower to the pool.",
+     "state": "in",
+     "test": "truth-test.js XP-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Hand size does not change with level; higher-level cards replace lower ones in the hand.",
+     "state": "in",
+     "test": "truth-test.js XP-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Maximum level is 9.",
+     "state": "in",
+     "test": "truth-test.js XP-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "New characters may start at any level up to the city's prosperity level, with the XP minimum for that level.",
+     "state": "in",
+     "test": "truth-test.js XP-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "At the end of each of its own turns, a hero automatically loots money and treasure in the hex it stands in.",
+     "state": "in",
+     "test": "truth-test.js LOOT-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Monsters and summons never loot.",
+     "state": "in",
+     "test": "truth-test.js LOOT-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Money tokens are kept as a count; at scenario end each token converts to gold by scenario level: 0:2, 1:2, 2:3, 3:3, 4:4, 5:4, 6:5, 7:6.",
+     "state": "in",
+     "test": "truth-test.js LOOT-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Gold from tokens is kept whether the scenario is won or lost.",
+     "state": "in",
+     "test": "truth-test.js LOOT-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Treasure tiles give the reward on their numbered entry; once taken it is gone from the campaign.",
+     "state": "in",
+     "test": "truth-test.js LOOT-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Goal treasure tiles marked with a lock may be required to win a scenario.",
+     "state": "in",
+     "test": "truth-test.js LOOT-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Random item rewards from treasure are drawn from the random item deck.",
+     "state": "in",
+     "test": "truth-test.js LOOT-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Treasure looted is kept even if the scenario is lost.",
+     "state": "in",
+     "test": "truth-test.js LOOT-8",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Equipment slots: one head, one body, one legs, two hands (two one-hand items or one two-hand item), and small items.",
+     "state": "in",
+     "test": "truth-test.js ITEM-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero may carry small items up to half their level, rounded up.",
+     "state": "in",
+     "test": "truth-test.js ITEM-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero cannot own two copies of the same item.",
+     "state": "in",
+     "test": "truth-test.js ITEM-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items show one of three use types: spent (turn sideways, refresh on long rest), lost (flip face down, back next scenario) or persistent/charged.",
+     "state": "in",
+     "test": "truth-test.js ITEM-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Spent items return to ready on a long rest or by refresh abilities.",
+     "state": "in",
+     "test": "truth-test.js ITEM-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Lost items return at scenario end.",
+     "state": "in",
+     "test": "truth-test.js ITEM-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All items refresh at scenario end.",
+     "state": "in",
+     "test": "truth-test.js ITEM-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items can be used any time their trigger fits, including outside one's turn, unless stunned.",
+     "state": "in",
+     "test": "truth-test.js ITEM-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Some items add -1 modifier cards to the hero's deck while equipped.",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: none of our items adds -1 modifier cards"
+    },
+    {
+     "rule": "Items are sold back for half their price, rounded down.",
+     "state": "in",
+     "test": "truth-test.js ITEM-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The shop stock depends on prosperity level and limited copy counts.",
+     "state": "in",
+     "test": "truth-test.js ITEM-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items cannot be traded between heroes.",
+     "state": "in",
+     "test": "truth-test.js ITEM-12",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Charged items have circles; mark one per use; when full they are lost (flip face down until scenario end).",
+     "state": "ours",
+     "source": "BOOK",
+     "note": "not needed on a screen: no item of this box has charges (public item list)"
+    },
+    {
+     "rule": "Each class has its own list of perks; each perk modifies that hero's attack modifier deck (or adds an effect).",
+     "state": "in",
+     "test": "truth-test.js PERK-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A hero gains a perk at each level-up and one for every 3 check marks earned.",
+     "state": "in",
+     "test": "truth-test.js PERK-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each perk box may be taken only once; perks with multiple boxes may be taken that many times.",
+     "state": "in",
+     "test": "truth-test.js PERK-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Check marks come from battle goals; up to 18 marks count, giving at most 6 perks.",
+     "state": "in",
+     "test": "truth-test.js PERK-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Perk changes are permanent for that character.",
+     "state": "in",
+     "test": "truth-test.js PERK-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Before each scenario each player draws two battle goals, keeps one secret and discards the other.",
+     "state": "in",
+     "test": "truth-test.js BGOAL-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "If the scenario is won and the goal was met, the hero gains the 1-3 check marks shown.",
+     "state": "in",
+     "test": "truth-test.js BGOAL-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Battle goals are not achieved on a lost scenario or if the goal condition failed.",
+     "state": "in",
+     "test": "truth-test.js BGOAL-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Battle goals are returned to the deck after each scenario.",
+     "state": "in",
+     "test": "truth-test.js BGOAL-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Each scenario has a goal; most are \"kill all enemies\" or reach/loot specific things.",
+     "state": "in",
+     "test": "truth-test.js SCEN-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The scenario is won at the end of the round in which its goal is met.",
+     "state": "in",
+     "test": "truth-test.js SCEN-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The scenario is lost immediately when all heroes are exhausted.",
+     "state": "in",
+     "test": "truth-test.js SCEN-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Recommended scenario level = average hero level divided by 2, rounded up.",
+     "state": "in",
+     "test": "truth-test.js SCEN-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Difficulty options: easy -1 level, hard +1, very hard +2 (minimum 0, maximum 7).",
+     "state": "in",
+     "test": "truth-test.js SCEN-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scenario level sets monster level, trap damage (2 + level), gold per token and bonus XP (4 + 2 x level).",
+     "state": "in",
+     "test": "truth-test.js SCEN-6",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Full level table (monster level / gold per token / trap damage / bonus XP): L0 0/2/2/4, L1 1/2/3/6, L2 2/3/4/8, L3 3/3/5/10, L4 4/4/6/12, L5 5/4/7/14, L6 6/5/8/16, L7 7/6/9/18.",
+     "state": "in",
+     "test": "truth-test.js SCEN-7",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a win: gain bonus XP, convert gold, apply rewards, mark battle goals, unlock new scenarios and record achievements.",
+     "state": "in",
+     "test": "truth-test.js SCEN-8",
+     "source": "BOOK"
+    },
+    {
+     "rule": "On a loss: keep XP and gold gained but no bonus XP or rewards; the scenario may be replayed.",
+     "state": "in",
+     "test": "truth-test.js SCEN-9",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Played scenarios can be replayed in casual mode without campaign rewards.",
+     "state": "in",
+     "test": "truth-test.js SCEN-10",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Scenario special rules override general rules.",
+     "state": "in",
+     "test": "truth-test.js SCEN-11",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The party may also choose to end a scenario early (treated as a loss).",
+     "state": "in",
+     "test": "truth-test.js SCEN-12",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Scenario 1 goal: kill all enemies across its rooms.",
+     "state": "in",
+     "test": "truth-test.js SCEN-13",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Prosperity unlocks shop items and lets new characters start at a higher level.",
+     "state": "in",
+     "test": "truth-test.js CAMP-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The game supports 2-4 heroes; each scenario map marks for every monster spot whether it is absent, normal or elite for 2, 3 and 4 heroes.",
+     "state": "in",
+     "test": "truth-test.js SCALE-1",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Boss HP and some scenario effects scale with hero count.",
+     "state": "in",
+     "test": "truth-test.js SCALE-2",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Solo play: one player controls two or more heroes, using the scenario setup for that number of heroes.",
+     "state": "in",
+     "test": "truth-test.js SCALE-3",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Optional solo variant: single hero plays with monsters at a harder level; dedicated solo scenarios exist per class.",
+     "state": "in",
+     "test": "truth-test.js SCALE-4",
+     "source": "BOOK"
+    },
+    {
+     "rule": "All player-count dependent rules use the number of heroes starting the scenario, not the number still alive.",
+     "state": "in",
+     "test": "truth-test.js SCALE-5",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A campaign starts with one adventure, no gold, no perks, an empty shop",
+     "state": "in",
+     "test": "test/pubcamp.test.js: a road campaign",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The first three adventures use 6, 6 and 8 fixed cards; the full first-level hand comes with the fourth, X cards after it",
+     "state": "in",
+     "test": "test/pubcamp.test.js: starter hands",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventures 1 to 3 use the small foe decks (one card, then 4 per kind)",
+     "state": "in",
+     "test": "test/pub.test.js: starter decks",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Not taught yet, not there: losing cards for damage from the second adventure, long rest from the third, secret goals from the fourth",
+     "state": "in",
+     "test": "test/pub.test.js: teaching steps",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Items 1 to 13 are sold after the second adventure, 15 to 20 after the ninth, 21 to 26 after the fifteenth",
+     "state": "in",
+     "test": "test/pubcamp.test.js: links, closings and rewards",
+     "source": "LIST"
+    },
+    {
+     "rule": "Things are traded for free between adventures, sold for half rounded up, never two of a kind on one hero",
+     "state": "in",
+     "test": "test/pubcamp.test.js: things pass from hero to hero",
+     "source": "BOOK"
+    },
+    {
+     "rule": "A lost try keeps gold and XP; an opened chest stays open",
+     "state": "in",
+     "test": "test/pubcamp.test.js: a lost try",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Two forks: winning one side closes the other; both lead on",
+     "state": "in",
+     "test": "test/pubcamp.test.js: both branches",
+     "source": "LIST"
+    },
+    {
+     "rule": "Rewards of all 25: gold, XP, checks, perk, item, shop groups; no win bonus in the first two",
+     "state": "in",
+     "test": "test/pubcamp.test.js: links, closings and rewards",
+     "source": "LIST"
+    },
+    {
+     "rule": "One town event after every won adventure from the third on; each comes once; two choices, all effects apply",
+     "state": "in",
+     "test": "test/pubcamp.test.js: events",
+     "source": "BOOK"
+    },
+    {
+     "rule": "The effects of the 22 events, among them a guess, a riddle, a trial of strength and four for one hero only",
+     "state": "in",
+     "test": "test/pubcamp.test.js: event r01a to r22b",
+     "source": "LIST"
+    },
+    {
+     "rule": "Four events draw another one at once when their hero is not there or not asked",
+     "state": "in",
+     "test": "test/pubcamp.test.js: event r19b",
+     "source": "LIST"
+    },
+    {
+     "rule": "Six adventures open only through events 17 to 22",
+     "state": "in",
+     "test": "test/pubcamp.test.js: event r17a",
+     "source": "LIST"
+    },
+    {
+     "rule": "A check for a secret goal or as a reward; 3 are a perk, 18 at most",
+     "state": "in",
+     "test": "test/pubcamp.test.js: checks",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Foes that are revealed or sent in act the same round: at their number, or right after the current turn if it has passed",
+     "state": "in",
+     "test": "test/pub.test.js: newcomers act",
+     "source": "BOOK"
+    },
+    {
+     "rule": "More foes than figures: elites first, the rest stays away",
+     "state": "in",
+     "test": "test/pub.test.js: foes never outnumber",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Foes sent to a full hex stand on the nearest empty one",
+     "state": "in",
+     "test": "test/pub.test.js: 16 three waves",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Things to break: no conditions, nobody pushes them, no walking through; broken they are floor. C counts who started",
+     "state": "in",
+     "test": "test/pub.test.js: 4 stones",
+     "source": "BOOK"
+    },
+    {
+     "rule": "10 blessings for all; 10 curses for the foes and 10 others for the heroes",
+     "state": "in",
+     "test": "truth-test.js COND-18",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 1, goal: every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 1, 2, 3, 10, 14, 22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 2, goal: every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 1, 2, 3, 10, 14, 22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 3, goal: every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 1, 2, 3, 10, 14, 22",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 4, goal: all four stones and every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 4 stones",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 4: each stone C + 1; only from beside",
+     "state": "in",
+     "test": "test/pub.test.js: 4 stones",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 4: two broken: the first wave; all broken: the second",
+     "state": "in",
+     "test": "test/pub.test.js: 4 stones",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 5, goal: the boss",
+     "state": "in",
+     "test": "test/pub.test.js: 5 the Engine",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 5: the boss starts with 4 x C damage",
+     "state": "in",
+     "test": "test/pub.test.js: 5 the Engine",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 5: it heals what anybody else suffers; whole again is lost",
+     "state": "in",
+     "test": "test/pub.test.js: 5 the Engine",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 6, goal: all seven growths",
+     "state": "in",
+     "test": "test/pub.test.js: 6 growths",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 6: each (1 + L) x C",
+     "state": "in",
+     "test": "test/pub.test.js: 6 growths",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 7, goal: the boss",
+     "state": "in",
+     "test": "test/pub.test.js: 7 the Engine",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 7: the boss starts with 2 x C damage and drinks every wound; whole again is lost",
+     "state": "in",
+     "test": "test/pub.test.js: 7 the Engine",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 8, goal: the boss",
+     "state": "in",
+     "test": "test/pub.test.js: 8 the Engine",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 8: the boss starts with 2 x C damage and drinks every wound; whole again is lost",
+     "state": "in",
+     "test": "test/pub.test.js: 8 the Engine",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 9, goal: every acolyte, then the boss",
+     "state": "in",
+     "test": "test/pub.test.js: 9 the Abbot",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 9: nothing hurts the boss while an acolyte lives; he raises them",
+     "state": "in",
+     "test": "test/pub.test.js: 9 the Abbot",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 10, goal: every foe",
+     "state": "part",
+     "test": "test/pub.test.js: 10 traps",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 10: a sprung trap hurts everybody beside it",
+     "state": "in",
+     "test": "test/pub.test.js: 10 traps",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 10: traps walk each round, one kind down the map and round again, one toward the nearest hero",
+     "state": "in",
+     "test": "test/pub.test.js: 10 traps",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 11, goal: pull the lever, all heroes to the ledge",
+     "state": "in",
+     "test": "test/pub.test.js: 11 lever",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 11: the lever opens the gate and sends in spiders",
+     "state": "in",
+     "test": "test/pub.test.js: 11 lever",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 11: then everybody drifts one hex down each round",
+     "state": "in",
+     "test": "test/pub.test.js: 11 lever",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 11: lost when any hero drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 11 lever",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 12, goal: the two last pillars",
+     "state": "in",
+     "test": "test/pub.test.js: 12 pillars",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 12: four pillars (1 + L) x C, two (3 + L) x C; a wight comes for each of the first four; the fourth opens the second room",
+     "state": "in",
+     "test": "test/pub.test.js: 12 pillars",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 13, goal: every foe",
+     "state": "part",
+     "test": "test/pub.test.js: 13 a bat",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 13: a bat comes each round while a slime of the last room lives",
+     "state": "in",
+     "test": "test/pub.test.js: 13 a bat",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 13: lost when any hero drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 13 a bat",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 14, goal: every foe",
+     "state": "part",
+     "test": "test/pub.test.js: 14 spiders",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 14: from round 2 a spider beside an acolyte turns into elite bats, two for an elite",
+     "state": "in",
+     "test": "test/pub.test.js: 14 spiders",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 14: lost when the thrower drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 14 spiders",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 15, goal: every table and every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 15 tables",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 15: tables (2 + L) x C / 2 rounded up; which of them send foes depends on C",
+     "state": "in",
+     "test": "test/pub.test.js: 15 tables",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 15: an acolyte swallows one of them at the end of the round, an elite bat comes, the acolyte is stunned",
+     "state": "in",
+     "test": "test/pub.test.js: 15 tables",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 15: three tables open four doors",
+     "state": "in",
+     "test": "test/pub.test.js: 15 tables",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 16, goal: all three waves",
+     "state": "part",
+     "test": "test/pub.test.js: 16 three waves",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 16: the waves by party size; the second leaves bats, the third elite floaters",
+     "state": "in",
+     "test": "test/pub.test.js: 16 three waves",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 17, goal: the boss",
+     "state": "part",
+     "test": "test/pub.test.js: 17 a ghoul",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 17: a foe comes each round, by odd and even rounds",
+     "state": "in",
+     "test": "test/pub.test.js: 17 a ghoul",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 18, goal: C chests, then out",
+     "state": "part",
+     "test": "test/pub.test.js: 18 each chest",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 18: each chest wakes an elite guard, the last needed one two more",
+     "state": "in",
+     "test": "test/pub.test.js: 18 each chest",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 19, goal: break four nests and take what they hide",
+     "state": "in",
+     "test": "test/pub.test.js: 19 nests",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 19: nests (1 + L) x C; a chest lies where each stood",
+     "state": "in",
+     "test": "test/pub.test.js: 19 nests",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 20, goal: five of twelve search spots",
+     "state": "in",
+     "test": "test/pub.test.js: 20 twelve crates",
+     "source": "BOOK"
+    },
+    {
+     "rule": "Adventure 20: what each spot hides",
+     "state": "in",
+     "test": "test/pub.test.js: 20 twelve crates",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 20: a spot is searched from beside, once",
+     "state": "in",
+     "test": "test/pub.test.js: 20 twelve crates",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 21, goal: four thralls",
+     "state": "in",
+     "test": "test/pub.test.js: 21 four thralls",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 21: five tables 2 x C - 1; the last one broken shows a thrall",
+     "state": "in",
+     "test": "test/pub.test.js: 21 four thralls",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 21: spiders with Shield L + 2 until the thrall of their room falls",
+     "state": "in",
+     "test": "test/pub.test.js: 21 four thralls",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 21: near the last one every step hurts for half the level",
+     "state": "in",
+     "test": "test/pub.test.js: 21 four thralls",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 22, goal: every foe",
+     "state": "in",
+     "test": "test/pub.test.js: 22 the Matron",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 22: she loses half of C and drops two spiders each round",
+     "state": "in",
+     "test": "test/pub.test.js: 22 the Matron",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 22: lost when her hero drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 22 the Matron",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 23, goal: three fights",
+     "state": "part",
+     "test": "test/pub.test.js: 23 one hero",
+     "source": "LIST",
+     "note": "no public text of the goal found; read off its rooms and rules in the open data"
+    },
+    {
+     "rule": "Adventure 23: one hero alone; the second and third fight come when the board is empty",
+     "state": "in",
+     "test": "test/pub.test.js: 23 one hero",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 24, goal: every wave",
+     "state": "in",
+     "test": "test/pub.test.js: 24 wards",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 24: three wards 2 x L + 4 that foes attack; heroes may lose cards for them",
+     "state": "in",
+     "test": "test/pub.test.js: 24 wards",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 24: two more waves",
+     "state": "in",
+     "test": "test/pub.test.js: 24 wards",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 24: lost when a ward breaks or its hero drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 24 wards",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 24: standing on the black sand at the end of a round hurts",
+     "state": "part",
+     "test": "test/pub.test.js: 24 the sand",
+     "source": "FORUM",
+     "note": "the public text says \"by level\" without the number: half the level is ours"
+    },
+    {
+     "rule": "Adventure 25, goal: twelve pillars, then out",
+     "state": "in",
+     "test": "test/pub.test.js: 25 pillars",
+     "source": "FORUM"
+    },
+    {
+     "rule": "Adventure 25: pillars L + C; a room without pillars falls: 10 damage and out to the nearest hex",
+     "state": "in",
+     "test": "test/pub.test.js: 25 pillars",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 25: the monks only die with their room",
+     "state": "in",
+     "test": "test/pub.test.js: 25 pillars",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 25: lost when any hero drops out",
+     "state": "in",
+     "test": "test/pub.test.js: 25 pillars",
+     "source": "LIST"
+    },
+    {
+     "rule": "Adventure 25: a room falls when its pillars and its door are broken",
+     "state": "part",
+     "test": "test/pub.test.js: 25 pillars",
+     "source": "FORUM",
+     "note": "our doors cannot be broken: the pillars alone bring the room down"
+    },
+    {
+     "rule": "Contents of the 16 numbered chests",
+     "state": "in",
+     "test": "test/pub.test.js: 16 chests",
+     "source": "BOOK"
+    },
+    {
+     "rule": "One person plays alone: leads two or more heroes",
+     "state": "ours",
+     "test": "test/start.test.js",
+     "source": "BOOK",
+     "note": "the books have no rule for one player; the screen asks for 2 to 4 heroes"
+    },
+    {
+     "rule": "Heroes of the bigger box may join from the fourth adventure on with 40 gold, 10 XP and a perk",
+     "state": "missing",
+     "source": "BOOK"
+    }
+   ]
+  },
+  {
+   "id": "x1",
+   "name": "Extra adventure of 2021",
+   "year": 2021,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "One adventure on a map of the base box, its own foes and story",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "its existence, year and \"a map already in the book\" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up, goal and special rules of the extra adventure",
+     "kind": "adds",
+     "change": "one more adventure",
+     "state": "not public",
+     "source": "LIST",
+     "note": "as above; a photo of the sheet would do"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "name": "Extra adventure of 2023",
+   "year": 2023,
+   "switch": "not built",
+   "items": [
+    {
+     "what": "One adventure on a map of the base box, its own foes and story",
+     "published": 1,
+     "ours": 0,
+     "state": "not public",
+     "source": "LIST",
+     "note": "its existence, year and \"a map already in the book\" are public; searched the player wiki, two open data sets, shop pages and the forum listing: no foes, no rules"
+    }
+   ],
+   "rules": [
+    {
+     "rule": "Set-up, goal and special rules of the extra adventure",
+     "kind": "adds",
+     "change": "one more adventure",
+     "state": "not public",
+     "source": "LIST",
+     "note": "as above; a photo of the sheet would do"
+    }
+   ]
+  }
+ ]
+}

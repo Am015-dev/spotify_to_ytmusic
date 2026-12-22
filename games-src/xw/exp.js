@@ -121,8 +121,8 @@ Object.assign(UPGRADES,{
   m_apl:{n:'Rear Sweep Lasers',slot:'Mo',pts:2,ex:'w3',large:1,t:'After an enemy maneuver makes it overlap you, roll 1 attack die: on a hit or crit, that ship suffers 1 damage.'}});
 // restrictions: title to its ship, size-limited cards, faction crew; slots added by a title (the gunship title's torpedo slot) count too [#7]
 upgradesFor=function(pk,ex){const P=PILOTS[pk],T=SHIPS[P.ship],fac=T.fac;const slots=P.u.slice();
-  for(const k in UPGRADES){const U=UPGRADES[k];if(U.addSlot&&(!U.ship||U.ship===P.ship)&&slots.includes(U.slot))slots.push(U.addSlot)}
-  return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.ship||U.ship===P.ship)&&(U.fac==null||U.fac===fac)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
+  for(const k in UPGRADES){const U=UPGRADES[k];if(U.addSlot&&(!U.ex||(ex&&ex[U.ex]))&&(!U.ship||U.ship===P.ship)&&(!U.minPs||P.ps>=U.minPs)&&slots.includes(U.slot))slots.push(U.addSlot)}
+  return Object.keys(UPGRADES).filter(k=>{const U=UPGRADES[k];return slots.includes(U.slot)&&(!U.ex||(ex&&ex[U.ex]))&&(!U.ship||U.ship===P.ship)&&(!U.minPs||P.ps>=U.minPs)&&(U.fac==null||U.fac===fac)&&(!U.small||T.base!=='L')&&(!U.large||T.base==='L')})};
 // ---------- rules hooks ----------
 const up=(s,id)=>s.ups.some(u=>u.id===id&&!u.gone);
 const upT=(s,id)=>up(s,id)&&!(UPGRADES[id].slot==='T'&&crit(s,'wounded'));// talents are ignored by a wounded pilot
@@ -134,6 +134,11 @@ function exAgility(s){return (up(s,'m_stealth')?1:0)-(s.flags.allin?1:0)}
 function exPrimary(s){return s.flags.allin?1:0}
 // the colour a maneuver is flown as: greening cards, then Engine Stutter (turns are red) [#2b], then Adrenaline Rush (red counts as white) [H: order]
 function exColor(s,m){if(!m)return m;let c=m.c;if(up(s,'u_assist')&&m.s<=2&&m.s>0)c='g';if(up(s,'u_nib')&&m.t==='S')c='g';if(crit(s,'engine')&&m.t==='T')c='r';if(s.flags.adren&&c==='r')c='w';return c===m.c?m:Object.assign({},m,{c})}
+// Major Corvane: enemies at range 1 can neither gain nor spend focus and evade by actions
+function quelled(s){return enemiesOf(s).some(o=>pilotHas(o,'corvane')&&within(o,s,1))}
+// Lira Quent: a barrel roll along the bank 1 template (its end against the side), leaning forward or back
+function exRollBanks(s){if(!pilotHas(s,'lira'))return [];const b=B(s),out=[];for(const dir of [-1,1])for(const bk of [1,-1])for(const sh of [0,10,-10]){const a=dir<0?Math.PI/2:-Math.PI/2,q=add(s,mul(fwd(s.h),sh));
+    const p=finalPose({x:q.x,y:q.y,h:s.h+a},b,{s:1,t:'B',d:-dir*bk});p.h=normA(p.h-a);if(poseFree(s,p))out.push({dir,sh,bk,p})}return out}
 function exCanActStressed(s){return pilotHas(s,'tamsin')}
 function isIonized(s){return s.base==='L'?s.ion>=2:s.ion>=1}// large ships need 2 ion tokens [R15]
 // ---- stress: every token goes through here so "receive stress" abilities trigger. Captain Orrin may take a friend's token:
@@ -161,7 +166,11 @@ function exReveal(s,m,k){const human=isHuman(s.side);const yn=(key,title,text,ye
   const adren=nx=>{if(!(upT(s,'u_adren')&&exColor(s,m).c==='r'))return nx();const use=()=>{useUp(s,'u_adren');s.flags.adren=true;mark('adren')};
     if(human)return yn('adren','Adrenaline',`Discard Adrenaline to fly the red ${mText(m)} as a white maneuver?${s.stress?' (You are stressed: otherwise your opponent picks a non-red maneuver for you.)':''}`,'Yes','No',y=>{if(y)use();nx()});
     if(s.stress||aiValue(s,m)>0)use();nx()};
-  ews(()=>bomb(()=>bram(()=>nav(()=>adren(()=>k(m))))))}
+  // Dace Murrow: a revealed K-turn at speed 1, 3 or 5
+  const dace=nx=>{if(!(pilotHas(s,'dace')&&m.t==='K'))return nx();const o=[1,3,5].map(sp=>Object.assign({},m,{s:sp}));
+    if(human)return ask(s.side,'dace',s.name,'Choose the speed of this K-turn.',o.map(x=>({k:''+x.s,l:mText(x),p:finalPose(s,B(s),x),b:B(s)})).concat(o.some(x=>x.s===m.s)?[]:[{k:'-',l:'Keep '+mText(m)}]),a=>{G.phase='activate';if(a!=='-'&&+a!==m.s){m=o.find(x=>x.s===+a);mark('dace')}nx()});
+    for(const x of o)if(aiBetter(s,x,m)){m=x;mark('dace')}nx()};
+  ews(()=>bomb(()=>bram(()=>nav(()=>dace(()=>adren(()=>k(m)))))))}
 function aiValue(s,m){const enemyPoses=enemiesOf(s).map(e=>[e,[{x:e.x,y:e.y,h:e.h}]]);return scorePose(s,finalPose(s,B(s),m),exColor(s,m),enemyPoses,[],{noise:0})}
 function aiBetter(s,a,b){return aiValue(s,a)>aiValue(s,b)+.3}
 function aiWantsBomb(s){return enemiesOf(s).some(e=>within(e,s,2))}
@@ -204,7 +213,7 @@ function exDoAction(s,act,arg,rec,k){
   // Wing Leader (Squad Leader): the chosen ship may take any 1 free action [#12]
   if(act==='SL'){const t=ship(arg);if(!t)return false;rec();mark('lead');lg(s.side,`${sname(s)} orders ${sname(t)} to act.`);offerFree(t,a=>a.a!=='SL','lead',`${t.name}: free action`,`${s.name} (Wing Leader) lets ${t.name} take 1 free action.`,()=>k());return true}
   // Snap Roll: a free barrel roll (large bases too), stress without the icon, then the owner may remove 1 enemy lock
-  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y});if(!onBar(s,'BR'))addStress(s);
+  if(act==='EH'){const o=rollOptions(s)[arg];if(!o)return false;rec();s.doneR.push('BR');mark('eh');const from={x:s.x,y:s.y,h:s.h};Object.assign(s,{x:o.p.x,y:o.p.y,h:normA(o.p.h)});if(!onBar(s,'BR'))addStress(s);if(o.bk){mark('lira');addStress(s)}
     lg(s.side,`${sname(s)} snap-rolls.`);fx('move',{id:s.id,path:[from,{x:s.x,y:s.y,h:s.h}],dur:ANIM?420:0,roll:true});
     const ls=enemiesOf(s).filter(e=>e.tl===s.id||e.tl2===s.id);const drop=e=>{if(e){if(e.tl===s.id)e.tl=null;else e.tl2=null;lg(s.side,`${sname(s)} shakes ${sname(e)}'s lock.`)}k()};
     if(!ls.length){k();return true}
@@ -242,8 +251,8 @@ function exStartCombat(k){for(const s of alive())s.flags.psT=null;
 // ---- weapons and dice ----
 // "Snapshot Eye" (Deadeye): an Attack (target lock) weapon may use focus instead; "Hex" stops attackers spending focus, so neither a
 // focus-cost weapon nor paying a lock cost with focus works against him [#18]
-function eyeOK(s,o,w){return s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
-function exWeaponNeedOK(s,w,o){if(w.need==='TL')return s.tl===o.id||s.tl2===o.id||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
+function eyeOK(s,o,w){return !quelled(s)&&s.base!=='L'&&upT(s,'u_snapeye')&&s.focus>0&&!(w.spend==='TL'&&pilotHas(o,'hex'))}
+function exWeaponNeedOK(s,w,o){if(w.need==='TL')return s.tl===o.id||s.tl2===o.id||eyeOK(s,o,w);if(w.need==='F')return s.focus>0&&!quelled(s)&&!(w.spend==='F'&&pilotHas(o,'hex'));return !w.need}
 function exRange(s,w){if(w.k!=='P'&&pilotHas(s,'rhane'))return [Math.max(1,w.rmin-1),Math.min(3,w.rmax+1)];return [w.rmin,w.rmax]}
 function exTouchOK(s,o){return pilotHas(s,'arlo')}
 // "Shiv": outside the defender's printed firing arc; a turret ship's firing arc is its front arc [#16]
@@ -264,7 +273,10 @@ function exPreRoll(s,d,w,t,again,k){const P={extra:0,lockSpent:false};
     const yes=()=>{addStress(j);P.extra++;mark('juno');lg(j.side,`${sname(j)} feeds ${sname(s)} targeting data: +1 attack die.`);nx()};
     if(isHuman(j.side))return ask(j.side,'juno',j.name,`${s.name} is attacking ${d.name}. Take 1 stress token to give it 1 extra attack die?`,[{k:'y',l:'Yes: +1 attack die'},{k:'n',l:'No'}],a=>a==='y'?yes():nx());
     aiJan(j,s,d)?yes():nx()};
-  pay(()=>juno(()=>flushStress(()=>k(P))))}
+  const prey=nx=>{if(!upT(s,'u_prey')||s.stress||d.focus||d.evade)return nx();const yes=()=>{addStress(s);P.extra++;mark('prey');lg(s.side,`${sname(s)} pounces on easy prey: +1 attack die.`);nx()};
+    if(isHuman(s.side))return ask(s.side,'prey','Easy Prey',`${d.name} has no focus and no evade token. Take 1 stress token to roll 1 more attack die?`,[{k:'y',l:'Yes: +1 attack die'},{k:'n',l:'No'}],a=>a==='y'?yes():nx());
+    aiPrey(s,d)?yes():nx()};
+  pay(()=>juno(()=>prey(()=>flushStress(()=>k(P)))))}
 // focus spent anywhere (attack, defence, weapon costs) goes through here: Garrick Dray may pass it on [#26]
 function spendFocus(s,k){s.focus--;if(!pilotHas(s,'garrick'))return k();const fr=friendsOf(s).filter(o=>within(o,s,2));if(!fr.length)return k();
   const give=f=>{if(f){f.focus++;mark('garrick');lg(s.side,`${sname(s)} passes the spent focus to ${sname(f)}.`)}k()};
@@ -288,11 +300,13 @@ function exAMods(out){const A=G.atk,s=ship(A.a),d=ship(A.d);const hex=pilotHas(d
   if(!hex&&pilotHas(s,'iveth')&&s.stress&&!A.used.includes('iveth')&&any)out.push({k:'iveth',l:`${s.name}: reroll 1 die`,d:'While stressed, reroll 1 of your dice.'});
   if(pilotHas(s,'gutter')&&A.rg===1&&cnt(A.dice,'hit')&&!A.used.includes('gutter'))out.push({k:'gutter',l:`${s.name}: hit → crit`,d:'Change 1 hit to a crit.'});
   if(up(s,'u_hired')&&A.rg===3&&cnt(A.dice,'hit')&&!A.used.includes('hired'))out.push({k:'hired',l:'Hired Copilot: hit → crit',d:'Change 1 hit to a crit.'});
+  if(pilotHas(s,'vika')&&A.rg>=2&&s.evade>0&&!quelled(s)&&!A.used.includes('vika'))out.push({k:'vika',l:`${s.name}: evade → hit`,d:'Spend 1 evade token to add 1 hit.'});
   if(U.b2h&&blanks&&!A.used.includes('b2h'))out.push({k:'b2h',l:'Shock Missiles: blank → hit',d:'Change 1 blank to a hit.'});
   if(U.b2f&&blanks&&!A.used.includes('b2f'))out.push({k:'b2f',l:'Heavy torpedo: blanks → focus',d:'Change up to 3 blanks to focus.'});
   if(s.flags.gunnerFocus&&A.gun&&A.w==='P'&&cnt(A.dice,'focus')&&!A.used.includes('rook'))out.push({k:'rook',l:'Sable Rook: focus → hit',d:'Change 1 focus to a hit.'})}
 function exApplyAMod(k){const A=G.atk,s=ship(A.a);A.used.push(k);
   if(k==='gutter'||k==='hired'){const i=A.dice.indexOf('hit');A.dice[i]='crit'}
+  else if(k==='vika'){s.evade--;A.rr[A.dice.push('hit')-1]=true;mark('vika')}
   else if(k==='b2h'){const i=A.dice.indexOf('blank');A.dice[i]='hit'}
   else if(k==='b2f'){let n=3;A.dice=A.dice.map(f=>f==='blank'&&n>0?(n--,'focus'):f)}
   else if(k==='rook'){const i=A.dice.indexOf('focus');A.dice[i]='hit';s.flags.gunnerFocus=false}
