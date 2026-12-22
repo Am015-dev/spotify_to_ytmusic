@@ -168,7 +168,7 @@ html.short #crew.zm .sg.zx .plate>:not(b){display:none}
 html #crew.zm .sg .plate>.pbot{display:none!important}
 #crew.tn .nte{display:none}
 @media (max-width:389px){#tb #gear .eqk{width:47px}#tb #gear .jc,#tb #gear.mini .jc{padding:0 5px;gap:3px}}
-#tb .plate em::after{content:" wires"}#crew.zm .sg.cmp .plate em::after{content:none}
+#tb .plate em::after{content:" wires"}#tb .plate em.one::after{content:" wire"}#crew.zm .sg.cmp .plate em::after{content:none}
 #tb .coin,#tb .nte{pointer-events:none}
 #tb .side{display:inline-flex;gap:3px;align-items:center}
 #tb .side .coin{flex:none;width:26px;height:26px;font-size:15px!important;line-height:21px;text-align:center;font-style:normal}

@@ -110,10 +110,7 @@
   // ------------------------------------------------------------ whose turn
   function actor(G) { if (G.phase !== 'play') return -1; if (G.q) return G.q.seat; return G.turn; }
   // ------------------------------------------------------------ legal moves
-  // G.gate (first game only): what is on the table so far. 1 = camps, cards and the climb, 2 = + hidden ruins, guardians, idols, 3 or none = everything (the stall, helpers)
-  function gated(G, m) { var g = G.gate; if (!g || g >= 3) return true; if (m.t === 'buy') return false; if (m.t === 'disc' || m.t === 'beat' || m.t === 'idol' || m.t === 'boon') return g >= 2; if (m.t === 'res' && m.k === 'n') return g >= 2; return true; }
-  function moves(G) { var all = legalMoves(G); return G.gate && !G.q ? all.filter(function (m) { return gated(G, m); }) : all; }
-  function legalMoves(G) {
+  function moves(G) {
     var s = actor(G); if (s < 0) return []; if (G.q) return answers(G, s); var p = G.p[s], out = [];
     p.guards.forEach(function (g, k) { if (!g.used) out.push({ t: 'boon', k: k, free: true }); });
     if (p.idols.filter(function (d) { return d.used; }).length < V.SLOTS) p.idols.forEach(function (d, k) { if (!d.used) V.SHRINE.forEach(function (sh, j) { if (canOps(G, s, sh.ops)) out.push({ t: 'idol', k: k, sh: j, free: true }); }); });

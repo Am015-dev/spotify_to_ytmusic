@@ -137,7 +137,7 @@ function parse(argv) {
 
 function main() {
   var o = parse(process.argv.slice(2)), started = Date.now();
-  var plans = [{ name: 'relic', plan: 'relic', d: o.d }, { name: 'war', plan: 'war', d: o.d }, { name: 'mix', plan: 'mix', d: o.d }, { name: 'hint', plan: 'mix', d: 'hard' }];
+  var plans = [{ name: 'relic', plan: 'relic', d: o.d }, { name: 'war', plan: 'war', d: o.d }, { name: 'mix', plan: 'mix', d: o.d }, { name: 'hint', plan: 'mix', d: 'expert' }];
   if (o.quick) o.n = 6;
   if (o.choices) return choices(o);
   var jobs = [];

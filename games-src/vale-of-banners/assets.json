@@ -13,7 +13,7 @@
    "prompt": "The back of a tile: a cream parchment hexagon with a crimson banner emblem and a ring of small saffron dots, no letters. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-keep",
+   "stem": "tile-keep-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -24,7 +24,7 @@
    "prompt": "A round keep-stone green tile showing a small stone castle keep with a crimson pennant seen from above, grass around it. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-mine",
+   "stem": "tile-mine-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -35,7 +35,7 @@
    "prompt": "A grey stone tile showing a dark mine entrance with timber props, a mine cart and a small pile of silver ore. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-barge",
+   "stem": "tile-barge-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -46,7 +46,7 @@
    "prompt": "A river-blue tile showing a flat river barge laden with sacks and barrels, ripples around the hull. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-hall",
+   "stem": "tile-bld-hall-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -57,7 +57,7 @@
    "prompt": "A warm sandy-tan tile showing a long timber meeting hall with a banner on the gable. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-carp",
+   "stem": "tile-bld-carp-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -68,7 +68,7 @@
    "prompt": "A warm sandy-tan tile showing a woodworker's yard with stacked planks, a workbench and a small shed. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-chapel",
+   "stem": "tile-bld-chapel-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -79,7 +79,7 @@
    "prompt": "A warm sandy-tan tile showing a small stone chapel with a bell in an open belfry. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-mkt",
+   "stem": "tile-bld-mkt-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -90,7 +90,7 @@
    "prompt": "A warm sandy-tan tile showing a village green with striped market awnings and bunting. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-inn",
+   "stem": "tile-bld-inn-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -101,7 +101,7 @@
    "prompt": "A warm sandy-tan tile showing a thatched roadside inn with a hanging lantern and a cart outside. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-mint",
+   "stem": "tile-bld-mint-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -112,7 +112,7 @@
    "prompt": "A warm sandy-tan tile showing a stone counting house with a heavy door and a stack of silver coins on a table outside. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-tower",
+   "stem": "tile-bld-tower-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -123,7 +123,7 @@
    "prompt": "A warm sandy-tan tile showing a tall stone watchtower with a bright beacon fire on top. Top-down view of one flat hexagon game tile with a thick rounded rim, filling the picture, centred on a plain white background."
   },
   {
-   "stem": "tile-bld-store",
+   "stem": "tile-bld-store-v2",
    "kind": "token",
    "w": 256,
    "h": 256,
@@ -651,7 +651,7 @@
    "prompt": "A wide green valley at dawn with a winding river, several stone keeps on hills each flying a crimson banner, golden sunrise light, thatched villages and sheep on the meadows, calm sky across the top."
   },
   {
-   "stem": "bg-table",
+   "stem": "bg-table-v2",
    "kind": "bg",
    "w": 1600,
    "h": 1000,

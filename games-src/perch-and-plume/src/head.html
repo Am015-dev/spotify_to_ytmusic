@@ -970,5 +970,37 @@ html body #mat .slot.pend{outline:4px solid #1f6b34;outline-offset:-4px;backgrou
 html body #mat .slot.pend>*{display:none}
 html body #mat .slot.pend::after{content:"Your bird here";font-size:14px;line-height:1.15;font-weight:800;color:#153d20;text-align:center}
 }
+/* the confirm step: which food pays (one line, scrolls sideways) and which birds give the eggs (wraps); the chosen one has a dark green outline and a check mark */
+html body.confirming #acts .payrow{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;margin:0}
+html body .payrow .pl{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--ink)}
+html body .pbs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html body .pbs.pscroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:8px 8px 4px 3px}
+html body .pb{appearance:none;position:relative;flex:0 0 auto;display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;padding:4px 10px 4px 8px;border-radius:10px;border:2px solid rgba(0,0,0,.25);background:#fffaf0;color:var(--ink);font:inherit;font-size:14px;font-weight:700;line-height:1.1;cursor:pointer;text-align:center;box-sizing:border-box}
+html body .pb .fi,html body .pb .egi{width:22px;height:22px;flex:0 0 auto}
+html body .pb small{font-size:14px;font-weight:600}
+html body .pb b{font-size:14px;font-weight:800}
+html body .pb[aria-pressed="true"]{background:#d6f0c4;border:3px solid #1f6b34;box-shadow:inset 0 0 0 1px #fffaf0;padding-right:10px}
+html body .pb .ck{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:10px;background:#1f6b34;color:#fff;font-style:normal;font-size:14px;font-weight:800;line-height:20px;text-align:center}
+html body .pb:focus-visible{outline:3px solid #e0a948;outline-offset:2px}
+html body .pb b{white-space:nowrap}
+@media (min-width:1000px){html body .pbs.pscroll{flex-wrap:wrap;overflow:visible}html body.confirming #acts .payrow{align-items:flex-start}html body .payrow .pl{padding-top:22px}}
+/* the points badge of a card in the tray stands clear of the habitat band; played birds on a phone show more picture, whole names */
+html body .tcard .bc .vp{top:5px;z-index:2}
+@media (max-width:999px){html body .bc.on-board .vp{min-width:20px;height:20px;line-height:20px;font-size:14px;top:1px;right:1px}html body .bc.on-board .meta .mt.e{width:22px;height:25px}html body .slot .bc .bnm{letter-spacing:-.6px;padding:1px 0 2px}}
+/* small laptop: the row signs and the food strip have no room for icon or names */
+@media (min-width:1000px) and (max-height:899px){html body .ract .ri,html body #foodrow .fd:not(.cub) small{display:none}}
+/* the bird is framed in the part of the card above the name strip, never behind it */
+html body .tcard .bc .pic .art,html body .slot .bc .pic .art{height:calc(100% - 18px)}
+@media (min-width:1000px) and (min-height:900px){html body #result{justify-content:safe center;zoom:1.25}}
+/* lesson mat: low rows have no height for three lines */
+html body #mat.low .slot.pend::after{content:"Here"}
+/* laptop starting hand: five cards side by side with the picture on top, like cards on a table */
+@media (min-width:1000px){
+html body #setup>.keepgrid:nth-of-type(1){grid-template-columns:repeat(5,minmax(0,1fr));width:min(1780px,100%);max-height:560px}
+html body #setup>.keepgrid:nth-of-type(1) .bc.big,html body #setup>.keepgrid:nth-of-type(1) .bc.big:last-child:nth-child(odd){grid-column:auto;display:flex;flex-direction:column}
+html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-pic{flex:1 1 0;width:100%;min-height:90px;height:auto}
+html body #setup>.keepgrid:nth-of-type(1) .bc.big .bk-body{flex:0 0 auto;width:100%}
+html body #setup .keepgrid:has(.bonc),html body #setup .tmenu:last-child{width:min(1780px,100%)}
+}
 </style>
 </head>

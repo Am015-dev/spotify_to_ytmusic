@@ -215,7 +215,7 @@ function renderStart(){const el=$('#start');if(!el||el.hidden)return;const top=e
   const view=NET.on?'online':(UI.sv||'title');el.dataset.v=view;
   if(view==='title'){const sav=hasSave(),fd=firstState()==='done';
     el.innerHTML='<div class="ttl"><div class="ttl-art">'+titleArt()+'</div><div class="ttl-in"><h1 class="logo"><small>THE</small>Thornbound Throne</h1><p class="tag">The king is dead. Four factions reach for his crown.</p><p class="tag goal">Win by holding the most Influence when the last round ends.</p><div class="tmid"></div><div class="tbtns">'+
-      (fd?'':'<button class="tbtn go" data-a="first"><b>First game</b><span>4 rounds, you learn while you play</span></button>')+(window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="tbtn'+(fd?' go':'')+' story" data-a="story"><b>Story</b><span>'+campLine()+'</span></button>':'')+'<button class="tbtn'+(window.CAMPAIGN&&typeof GXC!=='undefined'||!fd?'':' go')+'" data-a="play"><b>Quick game</b><span>against the computer</span></button>'+
+      (fd?'':'<button class="tbtn go" data-a="first"><b>First game</b><span>4 rounds, you learn while you play</span></button>')+(window.CAMPAIGN&&typeof GXC!=='undefined'?'<button class="tbtn'+(fd?' go':'')+' story" data-a="story"><b>Story</b><span>'+campLine()+'</span></button>':'')+'<button class="tbtn'+(window.CAMPAIGN&&typeof GXC!=='undefined'||!fd?'':' go')+'" data-a="play"><b>Play</b><span>the full game against the computer</span></button>'+
       '<button class="tbtn" data-a="online"><b>Online</b><span>with friends, free, no sign-up</span></button>'+
       (sav?'<button class="tbtn" data-a="cont"><b>Resume</b><span>your game, round '+Math.max(1,sav.G.round)+' of '+sav.G.rounds+'</span></button>':'')+
       '</div><div class="tlinks">'+tutBtn('tlink')+(fd?'<button class="tlink" data-a="first">First game</button>':'')+'<button class="tlink" data-a="rules">How to play</button><button class="tlink" data-a="music">Music</button></div></div></div>';return}
@@ -224,8 +224,8 @@ function renderStart(){const el=$('#start');if(!el||el.hidden)return;const top=e
   el.scrollTop=top}
 // the first game: '' never started, 'on' started, 'done' played to the end (or a game was finished before it existed)
 function firstState(){try{return localStorage.getItem('tb_first')||(localStorage.getItem('tb_fin')?'done':'')}catch(e){return ''}}
-// the extras of the next normal game: my own choice, else none for a newcomer and all of them once a game was played to the end
-function setupExtras(){try{const v=localStorage.getItem('tb_extras');if(v!=null)return v?v.split(','):[]}catch(e){}return firstState()==='done'?EXTRAS.map(x=>x[0]):[]}
+// the extras of the next normal game: my own choice, else all of them: Play is the real game (only the first game brings them one by one)
+function setupExtras(){try{const v=localStorage.getItem('tb_extras');if(v!=null)return v?v.split(','):[]}catch(e){}return EXTRAS.map(x=>x[0])}
 function setExtras(L){try{localStorage.setItem('tb_extras',L.join(','))}catch(e){}}
 function extrasRow(){const on=setupExtras();return '<div class="row exrow"><span>Extras</span><div class="seg">'+EXTRAS.map(x=>'<button class="'+(on.includes(x[0])?'on':'')+'" data-a="ex" data-v="'+x[0]+'" aria-pressed="'+on.includes(x[0])+'">'+x[1]+(on.includes(x[0])?' \u2713':'')+'</button>').join('')+'</div></div>'}
 function firstTime(){try{return !localStorage.getItem('tb_played')}catch(e){return true}}
