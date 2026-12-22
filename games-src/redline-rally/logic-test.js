@@ -158,7 +158,7 @@ R[69] = () => { const G = mk(2); const c = G.cars[0]; cfg(c, { hand: filler(6), 
 
 /* ---- Automated rivals (option legends:k) and the garage (option garage), published rules. Every detail is in full-test.js ---- */
 R[66] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 0, seed: 2, legends: 2 }), L = G.cars[3]; G.cars.forEach((c, i) => { c.pos = 30 - i; }); L.pos = 0;
-  G.leg = { deck: [0], card: null, round: 0 }; G.phase = 'resolve'; G.order = [3]; G.ri = 0; X.resolveNext(G);   /* top speed 18 would cross the corner at 14: it stops on corner space 3 */
+  G.leg = { deck: [4], card: null, round: 0 }; G.phase = 'resolve'; G.order = [3]; G.ri = 0; X.resolveNext(G);   /* top speed 19 would cross the corner at 14: it stops on corner space 3 */
   return eq([5, true, 0, CR - 1 - 3], [G.cars.length, G.cars.slice(3).every(c => c.legend), L.hand.length, L.pos]); };
 R[67] = () => { const G = X.newGame({ track: 'sunline', n: 3, humans: 1, seed: 5, garage: 'regular' }), t = X.garageTurn(G); return eq([0, 6, 'turn', 'pick'], [t, G.garage.market.length + G.garage.pi, X.garagePick(G, 1, G.garage.market[0]), X.garagePick(G, 0, 'g48')]); };
 /* W496: simultaneous planning. Every computer car commits its gear and cards face down in startResolve, from the start-of-round board,

@@ -20,7 +20,7 @@ function draw(G, c, upto) {
 function avgSpeed(c) { var s = 0, n = 0; c.deck.concat(c.disc).forEach(function (x) { if (isSpeed(x)) { s += +x; n++; } }); return n ? s / n : 2.5; }
 
 /* ---- helpers ---- */
-function gone(G, c) { return !!c.fin && c.fin < G.round; }   /* finishers are lifted off the track at the end of the round they cross */
+function gone(G, c) { return !!c.fin && (!!c.out || c.fin < G.round); }   /* finishers are lifted off the track at the end of the round they cross, a car that is out at once */
 function occ(G, p, except) { var N = T(G).N, k = 0; G.cars.forEach(function (c) { if (c !== except && !gone(G, c) && c.pos % N === p % N) k++; }); return k; }
 function landing(G, c, target) { var t = target; while (t > c.pos && occ(G, t, c) >= 2) t--; return t; }
 function park(G, c) {   /* the inside spot (0) is taken first; a car that comes onto a space where a car already sits inside is the outside car (1) */
@@ -32,6 +32,7 @@ function cornersIn(G, a, b) {   /* corner lines crossed moving from space a to s
 function cornerCost(G, a, b, speed, lim) { var s = 0; cornersIn(G, a, b).forEach(function (k) { var n = speed - k.limit - (lim || 0); if (n > 0) s += n + k.over; }); return s; }
 function rankList(G) {   /* car ids, best first: finishers in finishing order (same round: furthest past the line), then the rest by distance */
   return G.cars.map(function (c) { return c.i; }).sort(function (a, b) { var A = G.cars[a], B = G.cars[b];
+    if (A.out || B.out) return (!!A.out - !!B.out) || (B.fin - A.fin) || (B.pos - A.pos);   /* out of the race: behind everybody else, the first one out is last */
     if (!!A.fin !== !!B.fin) return A.fin ? -1 : 1;
     if (A.fin) return (A.fin - B.fin) || (B.pos - A.pos) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie);
     return (B.pos - A.pos) || ((A.spot || 0) - (B.spot || 0)) || (A.tie - B.tie); });
@@ -86,13 +87,13 @@ function resolveNext(G) {
   if (c.legend) return legendTurn(G, c);
   if (!c.plan) c.plan = aiPlan(G, c);   /* safety net only: startResolve has already committed every computer plan */
   var pl = c.plan, from = c.pos, cost;
+  /* 1 shift */
+  if (pl.gear !== c.gear) { cost = Math.abs(pl.gear - c.gear) === 2 ? 1 : 0; c.eng -= cost; for (var i = 0; i < cost; i++) c.disc.push('H'); c.stats.heat += cost; ev.push({ t: 'shift', car: c.i, from: c.gear, to: pl.gear, cost: cost }); c.gear = pl.gear; }
   if (pl.cards.length < pl.gear) {   /* not enough playable cards: play them all, fill with heat from the hand, do not move, back to gear 1 */
     var fill = 0; for (var q = c.hand.length - 1; q >= 0 && pl.cards.length + fill < pl.gear; q--) if (c.hand[q] === 'H') { c.hand.splice(q, 1); c.disc.push('H'); fill++; }
     c.disc = c.disc.concat(pl.cards); c.gear = 1; c.plan = null; c.stats.stalls = (c.stats.stalls || 0) + 1; c.pl2 = null; c.played = []; draw(G, c, handSize(G));
     ev.push({ t: 'stall', car: c.i, cards: pl.cards.length, heat: fill }, { t: 'done', car: c.i }); G.ri++; return ev;
   }
-  /* 1 shift */
-  if (pl.gear !== c.gear) { cost = Math.abs(pl.gear - c.gear) === 2 ? 1 : 0; c.eng -= cost; for (var i = 0; i < cost; i++) c.disc.push('H'); c.stats.heat += cost; ev.push({ t: 'shift', car: c.i, from: c.gear, to: pl.gear, cost: cost }); c.gear = pl.gear; }
   return ev.concat(fullReveal(G, c));
 }
 function slipChoice(G, use) {   /* answers any pending question the way a computer driver would; for a slipstream, use = yes or no */
@@ -154,7 +155,7 @@ function fullGame(o) {
   var e = o.event ? EVENTS.filter(function (x) { return x.id === o.event; })[0] : null, fx = e ? e.fx : {}, ch = o.season || null, id = e ? e.track : o.track || 'canyon', def = TRACKDEFS[id];
   var nl = Math.max(0, Math.min(5, o.legends | 0)), n = Math.max(nl ? 1 : 2, Math.min(6 - nl, o.n || 5)), tot = n + nl, humans = Math.max(0, Math.min(n, o.humans == null ? 1 : o.humans)), i, k;
   var G = { v: 1, full: isFull(o), track: id, laps: Math.max(1, (o.laps || def.laps || 2) + (fx.laps || 0)), rs: (o.seed == null ? (Date.now() & 0x7fffffff) : o.seed) >>> 0, cars: [], round: 1, phase: 'plan', pend: null, order: [], ri: 0, adr: [], tick: tot, over: false, rank: [], finN: 0,
-    diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {} };
+    diff: o.diff || 'normal', hot: humans > 1, drafting: false, cl: o.climit || 0, cmp: o.cmp || null, sup: false, hand: HAND + (fx.hand || 0), event: e ? e.id : null, press: e ? e.press.map(function (q) { return TK[id].list[q].idx; }) : [], legTop: o.legTop | 0, got: {}, out: !!fx.out };
   var di = []; for (i = 0; i < DRIVERS.length; i++) di.push(i); shuffle(G, di);
   var rv = o.rival;   /* a journey race: this driver is in it, as car 1, and drives at his own level */
   if (rv) { var rd = DRIVERS.findIndex(function (d) { return d.id === rv.drv; }); di.splice(di.indexOf(rd), 1); di.splice(1, 0, rd); }
@@ -171,7 +172,7 @@ function fullGame(o) {
   if (o.road) { var bag = []; Object.keys(ROADS).forEach(function (r) { for (k = 0; k < ROAD_COPIES; k++) bag.push(r); }); shuffle(G, bag); G.roads = {}; T(G).list.forEach(function (q) { G.roads[q.idx] = bag.pop(); }); }
   if (nl) G.leg = { deck: shuffle(G, LEGEND_CARDS.map(function (x, q) { return q; })), card: null, round: 0 };
   if (e) { var sp = []; SPONSOR.forEach(function (q) { for (k = 0; k < SPONSOR_COPIES; k++) sp.push(q[0]); }); if (ch) ch.rows.forEach(function (r) { r.spon.forEach(function (s) { sp.splice(sp.indexOf(s), 1); }); G.cars[r.i].spon0 = r.spon.slice(); }); G.spon = { deck: shuffle(G, sp), used: [] }; }
-  if (o.garage) { garageOpen(G, o.garage, ch, fx.picks || 1); garageRun(G); } else { if (!e && o.sup !== false) G.cars.forEach(function (c) { if (!c.legend) c.sup = START_UPG.slice(); }); fullDeal(G); }
+  if (o.garage) { garageOpen(G, o.garage, ch); garageRun(G); } else { if (!e && o.sup !== false) G.cars.forEach(function (c) { if (!c.legend) c.sup = START_UPG.slice(); }); fullDeal(G); }
   if (o.lowheat) G.cars.forEach(function (c) { if (c.human) { c.eng -= 2; c.disc.push('H', 'H'); } });   /* campaign twist: you start with 4 heat, 2 heat cards already in the discard */
   return G;
 }
@@ -196,8 +197,8 @@ function sponsor(G, c, n) {   /* n sponsor cards straight into the hand; returns
 
 /* ---- the garage ---- */
 function garageCards(set) { var out = []; GARAGE.forEach(function (g) { if (set === 'all' || (set === 'advanced') === (g[0] > 17)) for (var k = 0; k < GARAGE_COPIES; k++) out.push('g' + g[0]); }); return out; }
-function garageOpen(G, set, ch, picks) {   /* set: 'regular' 'advanced' 'all', or 'deal' = 3 random regular cards for everybody. A season brings its own pile and has one pick (some events: two) */
-  var g = G.garage = { pile: shuffle(G, ch ? ch.pool.slice() : garageCards(set === 'deal' ? 'regular' : set)), market: [], round: 0, rounds: ch ? picks : GARAGE_ROUNDS, season: !!ch, order: [], pi: 0, swap: false };
+function garageOpen(G, set, ch) {   /* set: 'regular' 'advanced' 'all', or 'deal' = 3 random regular cards for everybody. A season brings its own pile and has one pick */
+  var g = G.garage = { pile: shuffle(G, ch ? ch.pool.slice() : garageCards(set === 'deal' ? 'regular' : set)), market: [], round: 0, rounds: ch ? 1 : GARAGE_ROUNDS, season: !!ch, order: [], pi: 0, swap: false };
   if (set === 'deal') { G.cars.forEach(function (c) { if (!c.legend) for (var k = 0; k < GARAGE_ROUNDS; k++) c.upg.push(g.pile.pop()); }); g.rounds = 0; }
   else garageRound(G);
 }
@@ -326,27 +327,28 @@ function fullCorners(G, c) {
   }
   if (c.pos !== q.from) { c.tie = G.tick++; park(G, c); }   /* also after a spin: c.pos is final here */
   if (press && !spun && sponsor(G, c, press)) ev.push({ t: 'sponsor', car: c.i, n: press, why: 'press' });
-  ev = ev.concat(eventWatch(G, c, q.from, spun ? 0 : q.speed));
+  ev = ev.concat(eventWatch(G, c, q.from, spun ? 0 : q.speed, spun)); if (spun && G.out) { c.out = 1; return ev.concat(fullEnd(G, c)); }
   if (c.human && c.pos < total(G) && c.hand.some(function (x) { return x !== 'H' && x !== 'X'; })) { G.pend = { t: 'disc', car: c.i }; return ev; }
   if (!c.human) { var away = aiDiscard(G, c); if (away.length) { c.disc = c.disc.concat(c.hand.filter(function (x, j) { return away.indexOf(j) >= 0; })); c.hand = c.hand.filter(function (x, j) { return away.indexOf(j) < 0; }); ev.push({ t: 'discard', car: c.i, n: away.length }); } }
   return ev.concat(fullEnd(G, c));
 }
-function eventWatch(G, c, from, speed) {   /* the race's special rule; automated rivals take a place but no card */
-  if (!G.event) return []; var fx = EVENTS.filter(function (x) { return x.id === G.event; })[0].fx, N = T(G).N, n = 0, ev = [], l, g = G.got;
+function eventWatch(G, c, from, speed, spun) {   /* the race's special rule; automated rivals take a place but no card */
+  if (!G.event) return []; var fx = EVENTS.filter(function (x) { return x.id === G.event; })[0].fx, N = T(G).N, n = 0, ev = [], p, k = 0, g = G.got;
   if (fx.lap1 && from < N && c.pos >= N && (g.lap1 || 0) < fx.lap1) { g.lap1 = (g.lap1 || 0) + 1; n = 1; }
-  if (fx.fast && !g.fast && !c.legend && speed >= fx.fast) { g.fast = 1; n = 2; }
-  if (fx.laplead) for (l = 1; l < G.laps; l++) if (from < l * N && c.pos >= l * N && !g['l' + l]) { g['l' + l] = 1; n++; }
+  if (fx.fast && speed >= fx.fast) n = 1;
+  if (fx.pass && !spun) { for (p = from + 1; p < c.pos; p++) k += occ(G, p, c); if (k >= fx.pass) n = 1; }   /* cars on the spaces between where the turn began and where it ended */
   if (n && !c.legend && sponsor(G, c, n)) ev.push({ t: 'sponsor', car: c.i, n: n, why: 'event' }); return ev;
 }
 function fullEnd(G, c, backs) {   /* play area away, come-back cards on top of the deck if wanted, draw, finish */
   var ev = [];
   if (!c.legend) {
     var can = c.plan.cards.filter(function (x) { var u = upgId(x); return u && UPG[u].back; });
-    if (can.length && !backs) { if (c.human && c.pos < total(G)) { G.pend = { t: 'back', car: c.i, cards: can }; return ev; } backs = can; }
+    if (can.length && !backs) { if (c.human && c.pos < total(G) && !c.out) { G.pend = { t: 'back', car: c.i, cards: can }; return ev; } backs = can; }
     c.plan.cards.forEach(function (x) { var u = upgId(x), k = backs ? backs.indexOf(x) : -1; if (u && UPG[u].once) G.spon.used.push(u); else if (k < 0) c.disc.push(x); });
     c.disc = c.disc.concat(c.play); c.play = []; if (backs && backs.length) { c.deck = c.deck.concat(backs); ev.push({ t: 'back', car: c.i, cards: backs }); }
     c.plan = null; c.pl2 = null; draw(G, c, handSize(G));
   }
+  if (c.out) { c.fin = G.round; ev.push({ t: 'out', car: c.i }); }
   if (c.pos >= total(G)) { G.finN++; c.fin = G.round; ev.push({ t: 'finish', car: c.i }); }
   ev.push({ t: 'done', car: c.i }); G.ri++; return ev;
 }
@@ -397,7 +399,7 @@ function seasonNew(o) {   /* o: season 1 | 2 | 3 | 'own', n drivers, humans, leg
 function seasonRace(ch, o) { o = o || {}; return newGame({ event: ch.events[ch.race], season: ch, garage: ch.set, weather: true, road: true, legends: ch.legends, legTop: o.legTop, n: ch.n, humans: ch.humans, diff: o.diff, seed: o.seed != null ? o.seed : (ch.rs + ch.race * 7919) >>> 0 }); }
 function seasonAward(ch, G) {   /* points, then what the drivers keep: garage cards and unused sponsor cards */
   var fx = EVENTS.filter(function (e) { return e.id === G.event; })[0].fx;
-  G.rank.forEach(function (ci, k) { var r = ch.rows[ci], c = G.cars[ci]; r.pts += (CHAMP_PTS[k] || 0) + (k === 0 ? fx.win || 0 : 0); if (!k) r.wins++; r.last = k + 1; r.res.push(k + 1); r.upg = c.upg.slice(); r.spon = c.deck.concat(c.disc, c.hand).map(upgId).filter(function (u) { return u && UPG[u].once; }); });
+  G.rank.forEach(function (ci, k) { var r = ch.rows[ci], c = G.cars[ci]; r.pts += c.out ? 0 : (CHAMP_PTS[k] || 0) + (k === 0 ? fx.win || 0 : 0) + (k < 3 ? fx.podium || 0 : 0); if (!k && !c.out) r.wins++; r.last = k + 1; r.res.push(c.out ? 'out' : k + 1); r.upg = c.upg.slice(); r.spon = c.deck.concat(c.disc, c.hand).map(upgId).filter(function (u) { return u && UPG[u].once; }); });
   ch.pool = G.garage.pile.slice(); ch.race++; return seasonTable(ch);
 }
 function seasonTable(ch) { return ch.rows.slice().sort(function (a, b) { return (b.pts - a.pts) || (a.last - b.last) || (a.i - b.i); }); }   /* level on points: the better place in the last race */
