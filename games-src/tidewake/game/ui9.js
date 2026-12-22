@@ -98,8 +98,9 @@ function hlpPlan(){const d=hlpSeat();if(d==null)return null;const ph=hlpPhaseRaw
     const why=capW(A.st==='ok'?'Safest tile: sails '+A.n+' current'+(A.n>1?'s':'')+', stops at column '+(A.end[0]+1)+', row '+(A.end[1]+1)+'.':A.st==='gate'?'It leads into the Rift Gate.':'Every tile is risky; this one is the least bad.',15);if(!why)return null;
     const apply=()=>{const s=UI.sel;if(!s||s.t!==m.t||s.r!==m.r||s.s!==m.s){UI.sel={t:m.t,r:m.r,s:m.s};HLP.quiet=true;try{render()}finally{HLP.quiet=false}}};
     return {ph,why,key:'place:'+m.t+':'+m.r+':'+m.s,apply,from:hq('#ppop .ph-t[data-t="'+m.t+'"]','#ps .pt[data-t="'+m.t+'"]','#pin .hc[data-t="'+m.t+'"]'),to:hq('#ppop [data-a=place]','#ps [data-a=place]','#pin [data-a=place]')}}
-  if(m.a==='cannon')return {ph,why:'It removes a leviathan that is next to you.',key:'cannon:'+m.m,from:null,to:hq('[data-a=cannon][data-m="'+m.m+'"][data-s="'+m.s+'"]')};
-  if(m.a==='gate')return {ph,why:'It moves you away from danger.',key:'gate:'+m.t,from:null,to:hq('[data-a=gate][data-t="'+m.t+'"][data-s="'+m.s+'"]','[data-a=gate][data-t="'+m.t+'"]')};
+  const pick=()=>{if(UI.sel&&UI.sel.t!==m.t){UI.sel={t:m.t,r:0,s:m.s};HLP.quiet=true;try{render()}finally{HLP.quiet=false}}};
+  if(m.a==='cannon')return {ph,apply:pick,why:'It removes a leviathan that is next to you.',key:'cannon:'+m.m,from:null,to:hq('[data-a=cannon][data-m="'+m.m+'"][data-s="'+m.s+'"]')};
+  if(m.a==='gate')return {ph,apply:pick,why:'It moves you away from danger.',key:'gate:'+m.t,from:null,to:hq('[data-a=gate][data-t="'+m.t+'"][data-s="'+m.s+'"]','[data-a=gate][data-t="'+m.t+'"]')};
   if(m.a==='pass')return {ph,why:'You have nothing to play.',key:'pass',from:null,to:hq('[data-a=pass]')};
   return null}
 function hlpSuggest(){let p=null;try{p=hlpPlan()}catch(e){console.error(e)}if(!p)return null;
