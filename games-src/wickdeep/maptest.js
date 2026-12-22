@@ -1,5 +1,5 @@
 // Map validator: every scenario parses, doors join exactly 2 rooms, all rooms reachable, 4 starts in room 0, legend complete.
-global.window = global; require('./src/data.js'); require('./src/scen.js'); ['foes', 'gear', 'cards', 'heroes2', 'regions', 'tune', 'craft', 'engine'].forEach(f => require('./src/' + f + '.js'));
+global.window = global; require('./src/data.js'); require('./src/scen.js'); ['foes', 'gear', 'cards', 'heroes2', 'pub', 'regions', 'tune', 'craft', 'pubrules', 'engine'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD; let bad = 0; const shapes = {}, flags = [{}, { broom: 1, hobb: 1, tallow: 1, free: 1, read: 1, chair: 1 }, { rest: 1, abbey: 1, snuffed: 1, smash: 1, burnt: 1, ended: 1 }];
 for (const s of D.SCEN_LIST) {
   const errs = [];

@@ -6,9 +6,18 @@ var XSETUP = { smithy: { hammerdeep: { pt: [2, 0, 0] }, brightwater: null, ferry
 var XKEY = '', XORIG = {};   // XKEY: the boxes whose map is now in REG; XORIG: region -> {field: [was it there, original value]}
 
 function xActive(G) { var out = []; if (G && G.x) for (var k in G.x) if (G.x[k]) out.push(k); return out.sort(); }
+// ------------------------------------------------ heroes of a box: CHARS entries with x exist only in a war with that box (G.C has the key)
+var XHERO = {};   // who comes by a Levy die: where he may stand now, or null
+XBOX.oak = { n: 'The old oak', year: 2012, line: 'A tree joins the heroes of the Empire' };
+CHARS.oak = { n: 'Drys the Old Oak', short: 'Drys', lv: 0, ld: 0, nat: null, still: 1, start: 'out', x: 'oak', icon: 'oak', guide: '', out: '+1 combat die when the defender stands in ' + REG.whisperwood.n + ', ' + REG.corvel.n + ' or among the Thrakans. The wood\'s cards roll one miss again. Walks 2 after the first of them. Wakes nobody.' };
+HEROES.push('oak');
+XHERO.oak = function (G) { return isOnMap(G, 'kindled') && compOnMap(G).some(function (c) { return G.C[c] === 'whisperwood'; }) ? ['whisperwood'] : null; };
+function oakHome(r) { return r === 'whisperwood' || landOf(r) === 'va'; }   // only there he counts as a hero for cards
+function oakWakes(G) { if (G.oakAwake) return; G.oakAwake = 1; useMap(G); log(G, 'D', CHARS.oak.short + ' has woken: he walks now', 'hero'); }
 // REG holds the map of the boxes on in G. Called first by every entry point of the engine; the map is rewritten only when the set of boxes changes.
 function useMap(G) {
   var act = xActive(G), key = act.filter(function (k) { return XMAP[k]; }).join('+');
+  CHARS.oak.lv = G && G.oakAwake ? 2 : 0;   // levels that change in a war
   if (key === XKEY) return;
   Object.keys(XORIG).forEach(function (r) { var o = XORIG[r]; ['nat', 'set'].forEach(function (f) { if (o[f]) { if (o[f][0]) REG[r][f] = o[f][1]; else delete REG[r][f]; } }); });
   XORIG = {}; XKEY = key;

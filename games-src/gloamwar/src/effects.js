@@ -16,7 +16,7 @@ function tableCheck(G) {   // a card whose condition has ended leaves the table 
 }
 function anyArmy(G, r, s) { return !!(armyAt(G, r, s) || G.IN[r] && armySide(G.IN[r]) === s && units(G.IN[r]) > 0); }
 function barred(G, side, rid) { return side === 'G' && (tableHas(G, 'vigil') && ['silverbough', 'lanternvale', 'sailhaven'].indexOf(rid) >= 0 || tableHas(G, 'oldman') && AT.wold.indexOf(rid) >= 0); }
-function compOnMap(G) { return COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c); }); }
+function compOnMap(G) { return HEROES.filter(function (c) { return isOnMap(G, c) && (c !== 'oak' || oakHome(G.C.oak)); }); }
 function enemyNear(G, rid, side) { return [rid].concat(adj(rid)).filter(function (r) { return armyAt(G, r, other(side)); }); }
 function heir(G) { return isOnMap(G, 'queen') ? 'queen' : isOnMap(G, 'kestrel') ? 'kestrel' : null; }
 function wraithsAt(G, r) { var a = G.A[r]; return (a && a.pt ? a.pt[2] : 0) + (G.C.marshal === r ? 1 : 0); }   // the Marshal counts as a Lamp Wraith
@@ -243,7 +243,8 @@ var OPS = {
   eagles: { ask: 1, opts: function (G) { return eagleTargets(G).map(function (r) { return { t: 'ehit', r: r }; }); }, take: function (G, s, op, d, m) {
     nextOp(d); var p = G.A[m.r].pt, n = Math.min(5, p[2]), h = Math.min(p[2], hitsOf(dRoll(G, n), 5)); p[2] -= h; G.R.pt[2] += h; log(G, 'D', 'The eagles strike: ' + h + ' Lamp Wraith' + (h === 1 ? '' : 's') + ' gone', 'hit'); ev(G, { k: 'hit', rid: m.r, n: h }); if (p[2]) d.q.splice(d.i, 0, { o: 'roost', from: m.r }); } },
   roost: { opts: function (G) { return REGIONS.filter(function (r) { return r.set === 'strong' && r.nat === 'pt' && controller(G, r.id) === 'G'; }).map(function (r) { return { t: 'eopt', rid: r.id, w: r.n }; }); }, take: function (G, s, op, d, m) { nextOp(d); var p = G.A[op.from] && G.A[op.from].pt; if (!p) return; var n = p[2]; if (op.from !== m.rid) for (var i = 0; i < n; i++) moveRider(G, op.from, m.rid); } },
-  wood: { run: function (G, s) { var k = armyAt(G, 'corvel', 'G') ? 'corvel' : G.IN.corvel && armySide(G.IN.corvel) === 'G' && units(G.IN.corvel) ? 'in:corvel' : null; if (k) hitArmy(G, k, hitsOf(dRoll(G, 3), 4), s); if (!anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
+  wood: { run: function (G, s) { var oak = isOnMap(G, 'oak'), k = armyAt(G, 'corvel', 'G') ? 'corvel' : G.IN.corvel && armySide(G.IN.corvel) === 'G' && units(G.IN.corvel) ? 'in:corvel' : null; if (oak) oakWakes(G);
+    if (k) { var roll = dRoll(G, 3); if (oak) for (var i = 0; i < 3; i++) if (roll[i] < 4) { roll[i] = d6(G); log(G, 'D', CHARS.oak.short + ' strikes again: ' + roll[i], 'hit'); break; } hitArmy(G, k, hitsOf(roll, 4), s); } if (!anyArmy(G, 'corvel', 'G')) killChar(G, 'vael', 'the wood'); } },
   freecard: { may: true, opts: function (G, s) { return G.hand[s].filter(function (c) { return CARD[c].type === 'C' && cardPre(G, s, CARD[c]); }).map(function (c) { return { t: 'eplay', c: c, w: CARD[c].n }; }); }, take: function (G, s, op, d, m) { nextOp(d); playCard(G, s, m.c, ''); } },
   legion: { ask: 1, opts: function (G, s, op, d) { var h = heir(G); if (!h) return []; var cs = groupsAt(G, G.C[h]).filter(function (c) { return d.got.indexOf(c) < 0; }), o = ['tomb', 'field', 'brinemouth'].map(at1).map(function (r) { return { t: 'cm', c: h, cs: cs, to: r }; }); cs.forEach(function (c) { if (c !== h) o.push({ t: 'epick', c: c, w: pickW(c) + ' stays' }); }); return o; },
     take: function (G, s, op, d, m) {
@@ -392,11 +393,11 @@ function leadOf(G, B, side) {   // leadership now: leaders, wraiths, champions, 
   return x.l + wraithLead(G, B) + bChars(G, B, 'G').reduce(function (t, c) { return t + (c === 'marshal' ? 0 : CHARS[c].ld); }, 0) + (isOnMap(G, 'vael') ? (x.cvE || 0) + (G.mp ? x.shE || 0 : 0) : 0);
 }
 var CAPTAINS = ['orrin', 'kestrel', 'darian', 'sylwen', 'brokk', 'queen'];   // +1 combat strength each
-function diceOf(G, B, side) { return Math.min(5, inBattle(G, B, side).u + (side === 'D' ? bComps(G, B).filter(function (c) { return CAPTAINS.indexOf(c) >= 0; }).length : 0)); }
+function diceOf(G, B, side) { return Math.min(5, inBattle(G, B, side).u + (side === 'D' ? bComps(G, B).filter(function (c) { return CAPTAINS.indexOf(c) >= 0 || c === 'oak' && inWood(B); }).length : 0)); }
 function baseNeed(G, B, side) { return side === B.as && (B.siege || B.round === 1 && !B.sortie && (REG[B.to].set === 'city' || REG[B.to].set === 'fort')) ? 6 : 5; }   // storming walls, or the first throw at a city or fortification
 function inWood(B) { return landOf(B.to) === 'va' || B.to === 'whisperwood' || B.to === 'corvel'; }
 function cbNeed(G, B, side, k) {   // may this battle half be played now
-  var x = inBattle(G, B, side), cs = side === 'D' ? bChars(G, B, 'D') : [], ld = side === 'D' && (x.l > 0 || cs.length > 0), w = side === 'G' ? wraithLead(G, B) : 0;
+  var x = inBattle(G, B, side), cs = side === 'D' ? bChars(G, B, 'D').filter(function (c) { return c !== 'oak' || oakHome(G.C.oak); }) : [], ld = side === 'D' && (x.l > 0 || cs.length > 0), w = side === 'G' ? wraithLead(G, B) : 0;
   switch (k) {
     case 'shine': case 'dark': return G.F.loc === B.to && G.F.road < 0;
     case 'blade': return cs.some(function (c) { return SMALL.indexOf(c) >= 0; }); case 'holy': return cs.indexOf('orrin') >= 0 || cs.indexOf('kindled') >= 0; case 'sword': return cs.indexOf('kestrel') >= 0 || cs.indexOf('queen') >= 0;
@@ -423,7 +424,7 @@ function cbLose(G, B, side, n) { B.hits = { att: 0, def: 0 }; B.hits[roleOf(B, s
 function cbHurt(G, B, side, n, what) { log(G, other(side), what + ': ' + n + ' hit' + (n === 1 ? '' : 's'), 'round'); if (!n) return false; B.r.x[other(side)] += n; cbLose(G, B, side, n); return true; }
 function cbRound(G, B) {
   B.r = { i: 0, op: {}, cancel: {}, x: { D: 0, G: 0 }, restC: {}, restW: 0, mute: null, plus: { D: 0, G: 0 }, lplus: { D: 0, G: 0 }, less: { D: 0, G: B.less || 0 }, max: { D: 5, G: 5 }, nolead: { D: 0, G: 0 }, auto: { D: 0, G: 0 }, hit: { D: 0, G: 0 }, cut: { D: 0, G: 0 } };
-  ['att', 'def'].forEach(function (r) { if (B.cards[r]) B.r.op[r === 'att' ? B.as : B.ds] = CARD[B.cards[r]].cb.op; }); B.r.used = { att: B.cards.att || null, def: B.cards.def || null };
+  ['att', 'def'].forEach(function (r) { if (B.cards[r]) B.r.op[r === 'att' ? B.as : B.ds] = CARD[B.cards[r]].cb.op; }); B.r.used = { att: B.cards.att || null, def: B.cards.def || null }; if (/^(roots|dusk|thorn)$/.test(B.r.op.D) && isOnMap(G, 'oak')) oakWakes(G);
   B.last = null; cbGo(G, B);
 }
 function cbNext(G, B) { B.r.i++; cbGo(G, B); }

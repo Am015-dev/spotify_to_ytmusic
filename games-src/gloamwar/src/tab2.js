@@ -106,7 +106,7 @@ T2.targets = function () {
     var a = m.a;
     if (a === 'cmove' || a === 'chide') tg.relic = { m: m };
     else if (a === 'csep') { tg.sep = { m: m }; if (!T2.all()) T2.addR(tg, G.F.loc, m, 'hero'); }
-    else if (a === 'charmove') { var hc = COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
+    else if (a === 'charmove') { var hc = HEROES.filter(function (c) { return isOnMap(G, c) && charTargets(G, c).length; })[0]; if (hc) T2.addR(tg, G.C[hc], m, 'hero'); }
     else if (a === 'nzmove') { var rl = riderList(G)[0]; if (rl) T2.addR(tg, rl.indexOf('c:') === 0 ? G.C[rl.slice(2)] : rl, m, 'hero'); }
     else if (a === 'amove') armiesOf(G, me).forEach(function (r) { if (moveArmyTargets(G, me, r).length) T2.addR(tg, r, m, 'from'); });
     else if (a === 'lmove' || a === 'lattack' || a === 'attack') T2.addR(tg, m.from, m, 'from');
@@ -141,7 +141,7 @@ T2.pendTg = function (tg, ms, p) {
   }
   var mv = uniq(ms.map(function (m) { return m.t === 'cm' ? m.c : 0; })); if (T2.cm && mv.indexOf(T2.cm) < 0) T2.cm = null; if (mv.length === 1) T2.cm = mv[0]; tg.cm = mv;
   if (T2.cm && p.h === 'charmove' && T2.me() === 'D' && window.TR && TR.on()) {   // heroes who stand together may walk together
-    var gs = TR.heroes(COMPANIONS.concat(['queen', 'kindled']).filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
+    var gs = TR.heroes(HEROES.filter(function (c) { return G.C[c] === G.C[T2.cm] && mv.indexOf(c) >= 0; }), [T2.cm]); groupTargets(G, gs).forEach(function (r) { T2.addR(tg, r, { t: 'cm', cs: gs.slice(), to: r }, 'go'); }); ms.forEach(function (m) { if (m.t === 'cmdone') tg.die = { m: m }; }); return tg;
   }
   if (mv.length && !T2.cm) mv.forEach(function (c) { T2.addR(tg, G.C[c], { t: 'pickcm', c: c }, 'from'); });
   ms.forEach(function (m) {
