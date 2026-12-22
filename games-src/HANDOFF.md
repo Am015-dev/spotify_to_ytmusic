@@ -1,10 +1,30 @@
 # Handoff (newest first; at most 30 lines; each fact with time and source)
 Older notes: HANDOFF-OLD.md (history, Nightrun entries included).
 
+## 22 Dec 18:45 UTC
+- Publish run of the seven games started 18:36 (output: DEPLOYS.md when done).
+- READY by their workers, seen by me only as pictures: kaiten-kitchen (good), thornbound, wickdeep, via-tessera, wildmark, cauldron-fair, doorkick-dungeon, tidewake (random play wins 17 to 22 %, over
+  the limit), nine sleepers + twin-thrones + shipwreck + vale (first game being changed). Not ready in my view: perch (powers), wildhaven (own maps), hollowbough (laptop): workers since 18:43.
+- Since 18:43: readable panels (crown first, then all games). Local agent: BOARD-AND-CARDS.md (3.5d for all games); BOXES.md is written, check and commit.
+- Hoardbreakers: BOX-CHECK.md; two workers (decks+powers; villains+chambers+adventures) beside the paper worker.
+
+## 22 Dec 18:27 UTC
+- **Basileia gate A was never true:** map, heroes and 96 cards were ours. Two workers since 18:33: real map + rules + computer player; real heroes + cards. The order-and-clarity worker was stopped
+  (had only read): start it again on the new map. The paper art worker goes on.
+- To do (3.5d, rule 1.6): list for ALL games whether board and cards have the published functions; suspects: thornbound (done 16:38), tidewake arrows, vinegrave 75 cards, ochre 208 cards, hoardbreakers.
+- Basileia: owner wants paper craft with comic humour (18:26). Art worker started: two screens first (gloamwar/proof/paper/sheet.jpg), send them to him; the order-and-clarity worker runs beside it.
+- READY by their workers and looked at by me (first screens and pictures, not played): crown-city-smash, emberclimb, onyx-atelier, rampart-and-vine, sands-of-qamar, short-fuse, stitchwise.
+  Sheet sent to the owner 18:27; publish what he names: per game build (staged), --approve-visual, then --deploy a few at a time, DEPLOYS.md, add-update.py.
+- READY by their workers but the first game hides the table: twin-thrones, eternal-decks, shipwreck-isle (and check vale): worker "first game shows the whole table" since 18:23.
+- Hoardbreakers: owner wants the whole box and all compatible boxes. Local agents write BOX-CHECK.md and BOXES.md; the paper/publish worker runs since 18:20. Then: gaps of the base box first,
+  then one box after the other as a new region.
+- Running since 18:20: gloamwar order and clarity, ochre-horizon publish.
+
 ## 22 Dec 18:00 UTC
 - Meadowfold (facts.py 18:00: live) and Sunglaze (pushed 17:59, check facts.py) published after the owner's word. Rows in DEPLOYS.md. `--approve-visual` records the staged build with the
   checks' own server; the staged build must be the one the owner saw.
-- Paper craft for hoardbreakers: two screens done, sent to the owner 18:00; default only after his yes. Localhost: /hoardbreakers/?dev=1&look=paper
+- Paper craft for hoardbreakers: owner YES (18:02). Worker carries it over; when heroes, monsters, tiles, cards, treasures, map, title and end pages are all paper: make it the default, delete
+  the old drawings (art.js, art2.js parts), then a publish worker. Until then only with &look=paper.
 - Basileia, owner 17:55 "super confusing, placed like a mess": he saw the OLD map; new map is on localhost. When the running worker ends, start one for ORDER AND CLARITY: cities, flags, figures,
   shields and labels never overlap (measure it), fewer things at once in turn 1, what I can do now lit on the board and the rest quiet, the full war's first turn told by the table.
 - Ochre-horizon still needs a publish worker. First publish verdict files: REVIEWS/publish/.

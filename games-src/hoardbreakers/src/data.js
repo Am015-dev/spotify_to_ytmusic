@@ -1,4 +1,4 @@
-/* Hoardbreakers data: ids shared with art.js, numbers, texts. No drawing, no rules. Published or ours: see ../rules-notes.md */
+/* Hoardbreakers data: ids shared with the pictures, numbers, texts. No drawing, no rules. Published or ours: see ../rules-notes.md */
 (function (root) { 'use strict';
 var D = {};
 // ---- heroes: [armour, hit points, speed, surge value]

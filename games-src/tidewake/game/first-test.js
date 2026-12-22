@@ -19,7 +19,7 @@ async function run(b, url, W, H) {
     if (x.win) { ok(T + 'window of stage ' + x.s, await vis('#pc [data-stage]').isVisible()); if (x.s === 4) break; await tap('[data-fg=next]'); continue; }
     if (x.now) (texts[x.s] = texts[x.s] || {})[x.now] = x.cap;
     if (x.roll) { await tap('[data-a=roll]'); continue; }
-    if (x.q) { ok(T + 'no question card before stage 4', x.s === 4); await tap('#pc [data-a=q]'); continue; }
+    if (x.q) { ok(T + 'no question card before stage 4', x.s === 4); if (await vis('.rlmore:not([open]) summary').count()) await tap('.rlmore:not([open]) summary'); /* a blocked start: the marks are in a list */ await tap('#pc [data-a=q]'); continue; }
     if (x.setup) { await p.evaluate(() => { const o = startInfo(0).filter(o => G.mons.every(m => Math.abs(m.x - o.m.x) + Math.abs(m.y - o.m.y) > 2))[0] || startInfo(0)[0]; phOpen('start', { x: o.m.x, y: o.m.y }); }); await tap('[data-a=startmark]'); continue; }
     const out = await p.evaluate(() => [...document.querySelectorAll('#ps .pt,#ps .pb')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight; }).length); ok(T + 'tiles and buttons on the screen, stage ' + x.s, !out, out + ' outside');
     if (hinted < 6) { hinted++; await tap('#bulbbtn'); const y = await st(); ok(T + 'the Hint speaks', y.cap === await p.evaluate(() => hintText()), y.cap); ok(T + 'the Hint changes nothing', y.sel === x.sel && y.logN === x.logN); ok(T + 'the Hint names no better tile', !/safest|best|tile \d/i.test(y.cap), y.cap); }
