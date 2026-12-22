@@ -2,7 +2,7 @@
 // legal move), each vs the default Easy rival, N games, seats alternated.   node hint-gate.js [N=40]
 const PP = require('./src/engine.js'), AI = require('./src/ai.js');
 const N = +process.argv[2] || 40;
-function rnd(G, s) { const mv = PP.validMoves(G, s).filter(m => m.t !== 'reroll'); if (G.q && G.q.h === 'setup') return AI.setup(G, s); return mv[Math.floor(Math.random() * mv.length)] || PP.validMoves(G, s)[0]; }
+function rnd(G, s) { const mv = PP.validMoves(G, s).filter(m => m.t !== 'reroll' && m.t !== 'done'); if (G.q && G.q.h === 'setup') return AI.setup(G, s); if (G.q && G.q.d && G.q.d.good) return { t: 'use' }; return mv[Math.floor(Math.random() * mv.length)] || PP.validMoves(G, s)[0]; }
 function run(name, pol) {
   let w = 0, sa = 0, sb = 0, ms = 0, nd = 0;
   for (let g = 0; g < N; g++) {

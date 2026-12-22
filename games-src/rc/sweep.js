@@ -4,7 +4,7 @@
 // usage: node sweep.js [gamesPerSize=4] [firstSeed=101]   URL=... for a served page (default: this folder's build through scripts/gx-serve.js)
 const {chromium}=require(process.env.PW||'playwright');const gx=require('../scripts/gx-serve.js');
 const QUICK=!!process.env.QUICK,N=+(process.argv[2]||(QUICK?1:4)),SEED0=+(process.argv[3]||101);let bad=0,games=0,days=0,wins=0;let URL;
-const SC=process.env.SCEN?[process.env.SCEN]:['marooned','hexed','stranded','settlers','volcano','raiders'],XP=process.env.X,SIZES=XP?[[402,724,1],[2048,1146,0]]:[[402,724,1],[2048,1085,0],[375,667,1],[1366,768,0]];   // X=all or a list of parts: with the added boxes
+const SC=process.env.SCEN?[process.env.SCEN]:['marooned','hexed','stranded','settlers','volcano','raiders'].concat(process.env.X?['cages','clocks','cove']:[]),XP=process.env.X,SIZES=XP?[[402,724,1],[2048,1146,0]]:[[402,724,1],[2048,1085,0],[375,667,1],[1366,768,0]];   // X=all or a list of parts: with the added boxes
 async function one(b,[W,H,touch],seed){const c=await b.newContext({viewport:{width:W,height:H},isMobile:!!touch,hasTouch:!!touch});const p=await c.newPage();const tag=`${W}x${H} seed ${seed}`,prob=m=>{bad++;console.log(tag,'PROBLEM',m)};
   p.on('pageerror',e=>prob('page error '+e.stack.split('\n').slice(0,4).join(' ')));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|ERR_/.test(m.text()))prob('console '+m.text().slice(0,200))});
   await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof UI!=='undefined'&&UI.modal==='start');
