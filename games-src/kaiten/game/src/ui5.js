@@ -74,7 +74,7 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Kaiten Kitchen')),
-    h('p.tag', 'You are Mina, a hungry diner. Most points wins.'),
+    h('p.tag', 'You are Mina, a hungry diner. Most points wins.' + (soyWanted() ? ' Dipping Bowls are on.' : '')),
     h('ol.menuboard', { 'aria-label': 'How a meal goes' }, h('li', h('b', '1'), 'Pick one dish'), h('li', h('b', '2'), 'Pass your hand'), h('li', h('b', '3'), 'Most points wins')),
     h('div.tbtns',
       firstTime() ? fgBtn('tbtn' + (sv ? '' : '.go')) : null,
@@ -103,7 +103,9 @@ function setupEl() {
     h('div.dgrid', [1, 2, 3, 4].map(c => dinerCard(c, o))),
     h('div.variants', h('button.chipb' + (o.alt ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'alt', 'data-v': o.alt ? 0 : 1, type: 'button', 'aria-pressed': o.alt ? 'true' : 'false' }, 'Hands go the other way in round 2'),
       o.np === 2 ? h('button.chipb' + (o.dummy ? '.on' : ''), { 'data-a': 'opt', 'data-k': 'dummy', 'data-v': o.dummy ? 0 : 1, type: 'button', 'aria-pressed': o.dummy ? 'true' : 'false' }, 'A third table for two diners') : null,
-      o.np === 2 && o.dummy ? h('p.sm', 'Three hands of 9. In turn, one of you draws from the third hand and also serves the third table.') : null),
+      o.np === 2 && o.dummy ? h('p.sm', 'Three hands of 9. In turn, one of you draws from the third hand and also serves the third table.') : null,
+      h('button.chipb' + (soyWanted() ? '.on' : ''), { 'data-a': 'x1', type: 'button', 'aria-pressed': soyWanted() ? 'true' : 'false' }, 'Extra set: Dipping Bowls'),
+      soyWanted() ? h('p.sm', 'Four bowls join the deck. A bowl scores 4 for the most colours on your counter.') : null),
     ph ? h('div.cfgfoot', h('button.btn.go', { 'data-a': 'cfgclose', type: 'button' }, 'Done')) : null);
   const n = o.np - 1;
   // until a first meal is finished, the guided game is the big button
@@ -160,6 +162,7 @@ document.addEventListener('click', ev => {
     case 'start': newGame(d.m); break;
     case 'guided': newGame('guided'); break;
     case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else { o[d.k] = isNaN(+d.v) ? d.v : +d.v; if (d.k === 'level') o.lv = [d.v, d.v, d.v, d.v]; } renderStart(); break; }
+    case 'x1': lsSet('kk_x1', soyWanted() ? '' : '1'); renderStart(); break;
     case 'lv': { const o = optObj(); o.lv = (o.lv || DEF.lv).slice(); o.lv[+d.seat - 1] = d.v; renderStart(); break; }
     case 'rules': GX.show('rulesd'); break;
     case 'save': toast(save() ? 'Game saved.' : 'Could not save.'); break;

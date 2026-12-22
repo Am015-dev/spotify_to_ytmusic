@@ -15,7 +15,7 @@ pre = 'window.VB_ASSETS=' + json.dumps({'items': [{k: i.get(k) for k in ('stem',
 SH = lambda f: os.path.join(SP, 'shell', f)
 SRC = {'gx-scenario.js': SH('gx-scenario.js'), 'scn.js': os.path.join(S, 'scn.js'), 'shell.js': SH('shell.js'), 'gx-kit.js': SH('gx-kit.js'), 'gx-help.js': SH('gx-help.js'),
        'gx-tutor.js': SH('gx-tutor.js'), 'gx-story.js': SH('gx-story.js'), 'gx-journey.js': SH('gx-journey.js'), 'gx-campaign.js': SH('gx-campaign.js'), 'place.js': os.path.join(S, 'place.js'), 'journey.js': os.path.join(S, 'journey.js'), 'campaign-data.js': None, 'gameaudio.js': os.path.join(SP, 'audio', 'gameaudio.js'),
-       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'engine.js': os.path.join(S, 'engine.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'),
+       'gx-music.js': SH('gx-music.js'), 'data.js': os.path.join(S, 'data.js'), 'boxes.js': os.path.join(S, 'boxes.js'), 'engine.js': os.path.join(S, 'engine.js'), 'steward.js': os.path.join(S, 'steward.js'), 'ai.js': os.path.join(S, 'ai.js'), 'plan.js': os.path.join(S, 'plan.js'),
        'art.js': os.path.join(S, 'art.js'), 'story.js': os.path.join(S, 'story.js'), 'feel.js': os.path.join(S, 'feel.js'), 'first.js': os.path.join(S, 'first.js'), 'ui.js': os.path.join(S, 'ui.js'),
        'gx-scenario-tutor.js': SH('gx-scenario-tutor.js'), 'lessons.js': os.path.join(S, 'lessons.js'),
        'gx-rules.js': SH('gx-rules.js'), 'rules.js': os.path.join(S, 'rules.js')}
