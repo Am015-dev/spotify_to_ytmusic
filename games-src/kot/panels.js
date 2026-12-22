@@ -76,4 +76,4 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 function resetMenu(){const t=document.querySelector('[data-restart]');if(t){delete t.dataset.sure;t.querySelector('b').textContent='New game';t.querySelector('small').textContent='Same rules, same rivals'}}
 // ---- a card with its picture, used for what I own and what the rivals own ----
 const PN_KIND={K:'Permanent',D:'One-shot',C:'Save for later',U:'Costume'};
-const pnCard=(id,name,kind,text)=>`<div class="pn-card">${cardPic(id,'pn-pic')||'<span class="pn-pic"></span>'}<div><b>${esc(name)}</b>${kind?`<i>${esc(kind)}</i>`:''}<p>${esc(text)}</p></div></div>`;
+const pnCard=(id,name,kind,text,extra)=>`<div class="pn-card">${cardPic(id,'pn-pic')||(typeof id!=='number'&&(base(id).startsWith('gf_')||base(id) in WTILES2)?`<span class="pn-pic">${cardIcon(id)}</span>`:'<span class="pn-pic"></span>')}<div><b>${esc(name)}</b>${kind?`<i>${esc(kind)}</i>`:''}<p>${esc(text)}</p>${extra||''}</div></div>`;

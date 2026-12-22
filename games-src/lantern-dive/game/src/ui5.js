@@ -14,7 +14,7 @@ function buildRef() {
     const l = h('div.jlist'); TASKS.forEach(t => l.append(h('div.jr', h('span.nn', t.id + 1), h('span', { style: 'flex:1' }, t.t + (t.cap ? '' : ' (not for the Captain)')), h('span.dd', t.d.join(' / '))))); root.append(l);
   } else if (tab === 'dives') {
     const p = Prog.load(); const l = h('div.jlist');
-    D.missions.forEach(m => l.append(h('div.jr', h('span.nn', m.id), h('span', { style: 'flex:1' }, h('b', m.name), ' ', D.sizeText(m) + (m.timer && m.timer.altD ? ' (' + m.timer.altD + ' without the clock)' : '') + '.', m.rule ? h('div.sm', m.rule) : null), h('span.dd', p.done[m.id] ? p.done[m.id] + ' att.' : ''))));
+    (x1Wanted() ? D.missions.slice(0, 16).concat(D.x1[0], D.x1[2], D.missions.slice(16)) : D.missions).forEach(m => l.append(h('div.jr', h('span.nn', m.label || m.id), h('span', { style: 'flex:1' }, h('b', m.name), ' ', D.sizeText(m) + (m.timer && m.timer.altD ? ' (' + m.timer.altD + ' without the clock)' : '') + '.', m.rule ? h('div.sm', m.rule) : null), h('span.dd', p.done[m.id] ? p.done[m.id] + ' att.' : ''))));
     root.append(l, h('p.sm', D.deep.note));
   } else {
     root.append(h('div.rcard', h('span', { style: 'width:56px;display:block', html: KIT.pingSVG({ size: 56 }) }), h('div.rt', h('b', 'Signal token (one per diver)'), h('div', 'Placed on a shown card. Top is highest, middle is only, bottom is lowest. Green is ready, red is spent.'))));
@@ -61,6 +61,7 @@ function renderPrefs() {
 }
 // ---------- start screens: painted title -> setup (dive, crew) / online ----------
 const SEAT_ORDER = [0, 1, 2, 3];
+const x1Wanted = () => lsGet('ld_x1') === '1';
 // a new logbook opens on dive 1, like the printed one
 function startDive() { return Math.min(32, Prog.load().cur || 1); }
 function optObj() { const o = UI.opt = UI.opt || Object.assign({}, DEF, { mission: startDive(), lv: DEF.lv.slice(), seats: DEF.seats.slice() }); if (!Array.isArray(o.seats)) o.seats = chefsFor(o.np || 4, o).slice(1); if (!o.lv) o.lv = DEF.lv.slice(); o.np = o.seats.length + 1; return o; }
@@ -70,7 +71,7 @@ function firstTime() { try { return !Object.keys(Prog.load().done || {}).length 
 function logoSVG() { return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0e2146" stroke="#ffd873" stroke-width="1.4"/><circle cx="13" cy="9" r="4.4" fill="#ffe9a6" stroke="#0b1f3a" stroke-width="1"/><path d="M13 13.4C13 16 10 16 8 19" fill="none" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/></svg>'; }
 function missionLine(o) {
   const kind = o.kind || 'log';
-  if (kind === 'log') { const m = D.missions[(o.mission | 0) - 1] || D.missions[0]; return 'Dive ' + m.id + ': ' + m.name + (m.sel === 'fixed' ? '' : ' · ' + D.sizeText(m).toLowerCase()); }
+  if (kind === 'log') { const m = D.dive(o.mission | 0) || D.missions[0]; return 'Dive ' + (m.label || m.id) + ': ' + m.name + (m.sel === 'fixed' ? '' : ' · ' + D.sizeText(m).toLowerCase()); }
   if (kind === 'free') return 'Free dive · difficulty ' + o.d;
   if (kind === 'job') return 'Job practice · ' + TASKS[Math.max(0, Math.min(95, (o.job | 0) - 1))].s;
   return 'Deep dive · difficulty ' + o.deep;
@@ -101,7 +102,7 @@ function titleEl() {
   const sv = hasSave();
   return h('div.ttl', bg, h('div.ttl-in',
     h('h1.logo', h('span.ic', { html: logoSVG() }), h('span', 'Lantern Dive')),
-    h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.'),
+    h('p.tag', 'You are one of a crew of divers. Finish every job card and you all win.' + (x1Wanted() ? ' Extra dives 16a and 16b are on.' : '')),
     h('div.tbtns',
       firstTime() ? h('div.tutw', { html: firstBtn('tbtn go', true) }) : h('button.tbtn.go', { 'data-a': 'play', type: 'button' }, h('b', 'Play'), ' ', h('span', 'Dive ' + startDive() + ' of 32')),
       sv ? h('button.tbtn.res', { 'data-a': 'loadsave', type: 'button' }, h('b', 'Continue'), ' ', h('span', 'your saved dive')) : null,
@@ -128,7 +129,9 @@ function diveCfg(o) {
   if (kind === 'log') {
     const cur = Math.min(32, o.mission | 0 || p.cur || 1);
     out.push(h('p.ssub', missionLine(Object.assign({}, o, { mission: cur }))));
-    const g = h('div.lgrid'); D.missions.forEach(m => { const dn = p.done[m.id], lock = m.id > Math.max(p.cur, 1) + 0 && false; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', m.id + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[m.id] ? h('span.at', p.tries[m.id] + ' failed') : null))); });
+    out.push(h('div.seg', h('span.lbl', 'Extra'), h('button.chipb' + (x1Wanted() ? '.on' : ''), { 'data-a': 'x1', type: 'button', 'aria-pressed': x1Wanted() ? 'true' : 'false' }, 'Two extra dives: 16a, 16b')));
+    const list = x1Wanted() ? D.missions.slice(0, 16).concat(D.x1[0], D.x1[2], D.missions.slice(16)) : D.missions;
+    const g = h('div.lgrid'); list.forEach(m => { const k = m.id === 101 ? 102 : m.id, dn = p.done[k]; g.append(h('button.lcell' + (cur === m.id ? '.cur' : '') + (dn ? '.dn' : ''), { 'data-a': 'pickdive', 'data-v': m.id, type: 'button' }, h('b', (m.label || m.id) + '. ' + m.name), h('span', D.sizeText(m) + (m.cmt !== 'normal' || m.timer ? ' · ' + (m.timer ? 'timed' : ({ murky: 'murky water', narc: 'narcosis', unknown: 'unknown waters', none: 'no signals' }[m.cmt] || m.cmt)) : '')), dn ? h('span.at', 'Done in ' + dn + ' attempt' + (dn === 1 ? '' : 's')) : (p.tries[k] ? h('span.at', p.tries[k] + ' failed') : null))); });
     out.push(g);
     if (m32done(p)) out.push(h('p.sm', 'All 32 dives logged. Deep Dive starts at difficulty 18.'));
   } else if (kind === 'free') {
@@ -230,6 +233,7 @@ document.addEventListener('click', ev => {
     case 'menu': showStart(); break;
     case 'start': newGame(d.m); break;
     case 'opt': { const o = optObj(); if (d.k === 'np') setNp(+d.v); else if (d.k === 'kind') { o.kind = d.v; if (d.v === 'log' && !o.mission) o.mission = Prog.load().cur > 32 ? 32 : Prog.load().cur; if (d.v === 'deep') o.deep = Math.max(D.deep.start, Prog.load().deep.level); } else if (d.k === 'timer') o.timer = d.v === '1'; else { o[d.k] = isNaN(+d.v) ? d.v : +d.v; } renderStart(); break; }
+    case 'x1': { lsSet('ld_x1', x1Wanted() ? '' : '1'); const o = optObj(); if (!x1Wanted() && o.mission > 100) o.mission = startDive(); renderStart(); break; }
     case 'pickdive': { const o = optObj(); o.mission = +d.v; renderStart(); break; }
     case 'jobstep': { const o = optObj(); o.job = Math.max(1, Math.min(96, ((o.job | 0) || 1) + (+d.v))); renderStart(); break; }
     case 'deepstep': { const o = optObj(); o.deep = Math.max(1, Math.min(60, (o.deep | 0) + (+d.v))); renderStart(); break; }
