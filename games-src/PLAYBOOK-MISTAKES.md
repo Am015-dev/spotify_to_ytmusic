@@ -7,6 +7,7 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | **sunglaze** | **"plays well"**; improve the storyline, a fair market, replayability | 3.9, 3.10, 3.11 |
 | 22 Dec | vinegrave | "design is awful, what are these shitty images? gameplay is horrible" (old sepia photos, all alike) | redesign; 4.12b |
 | 22 Dec | redline-rally | "does not feel like the real boardgame, design and gameplay is very confusing" (3rd rejection; our review gave it 7 to 9) | redesign (1.1); 4.0, 6.3b |
 | 22 Dec | deep-signal | "is it not exactly the same as Lantern Dive?" | parked; one game per original (1.4) |
@@ -105,6 +106,12 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     One story from the first stop to the last: the same 4 or 5 people, at most two short sentences before and one after a stop, and what is
     told happens in that stop's rules. A new map screen, not the old chapter map (he called it very ugly).
 
+3.10 Fair: nobody, me or a rival, starts with an advantage unless the stop says so and it holds for all. Difficulty = how well and how many
+    rivals play. A shop sells looks and tools with a trade-off (win rate with and without within 5 points, simulated), never strength, never
+    a weaker rival. No grinding: one pass through the journey earns everything. (Sunglaze sold up to 5 free points per game and dumber rivals.)
+3.11 Worth playing again: a choice of goals before the game, rivals with a style, one line on what decided it, the same deal again. No streaks,
+    no daily tasks. ONE journey per game, not a story and a journey side by side.
+
 ## 4. Board game feel
 Hide the text: it must still look like people at a table.
 4.0 Start from the real table: list what lies in front of a player in the real game (his mat, what sits on it, what he moves with his hand)
@@ -196,7 +203,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | rampart-and-vine | **7 8 7 9 9 7** | - | please retest |
 | short-fuse | **7 8 9 8 8 7** | - | please retest |
 | redline-rally | 9 8 8 8 7 8 | - | owner NO (22 Dec), scores were wrong; table redesign in work |
-| sunglaze | **8 8 7 8 9 8** | - | please retest |
+| sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
 | kaiten-kitchen | 9 8 8 6 8 9 | - | in work |
