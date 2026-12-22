@@ -202,7 +202,7 @@ Things and rules: how many are in with the published number and function. A box 
 | twin-thrones | The High Gods | 31 of 31 | 24 of 24 | 0 | 0 | 0 | 0 | complete |
 | twin-thrones | Two picture variants of wonders (small gift cards) | 0 of 2 | 0 of 1 | 0 | 0 | 3 | 0 | not started |
 | twin-thrones | Playing alone (free print-at-home set) | 0 of 3 | 0 of 9 | 0 | 0 | 12 | 0 | not started |
-| twin-thrones | The Assembly | 0 of 40 | 0 of 29 | 0 | 0 | 68 | 1 | not started |
+| twin-thrones | The Assembly | 40 of 40 | 28 of 29 | 0 | 0 | 0 | 1 | incomplete |
 | twin-thrones | One extra plot (small gift card, needs The Assembly) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | vale-of-banners | The base game (first edition) | 23 of 26 | 63 of 64 | 3 | 0 | 0 | 1 | incomplete |
 | vale-of-banners | More estates | 0 of 2 | 0 of 4 | 0 | 0 | 5 | 1 | not started |
