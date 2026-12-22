@@ -126,6 +126,7 @@ function drawDlg() {
   const el = $('#dlg'); if (!el) return; const d = UI.dlg;
   if (!d) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false; el.innerHTML = '';
+  if (d.job != null) { el.append(jobView(d.job)); return; }
   const who = CHAR[d.who] || CHAR.mara;
   el.append(h('div.dbox' + (d.curse ? '.curse' : '') + (d.who !== 'mara' ? '.bossd' : ''), { role: 'dialog', 'aria-modal': 'true', 'aria-label': d.title || who.name },
     h('div.dtop2', h('span.dpt', { html: portraitSVG(d.who || 'mara', 76) }), h('div', h('b', who.name), h('small', who.role))),

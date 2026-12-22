@@ -7,6 +7,8 @@ Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gamepla
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | doorkick-dungeon | "you miss several cards" (our expansion sets had 52 to 59 cards, the published ones about 112) | an expansion is done when its number and mix of cards match the published set; count and write the table before saying "included" |
+| 22 Dec | doorkick-dungeon | "I do not see in play many new cards, are you sure they are included?" (they were, behind switches that start off, with borrowed pictures) | new content is on by default, comes in the first turns, and looks new |
 | 22 Dec | crown-city-smash | "this type of story design is completely ugly, it should look more like a journey" (the shared chapter map: small dots on a dark page, a narrow strip on the laptop) | 3.9: no chapter map in any game; one new map screen, tried here first, then for all |
 | 22 Dec | sands-of-qamar | "djinns are not shown, market, bids not accessible, very staged and complex", "very unreadable left menu" (djinns and market already on 19 Dec) | redesign; 2.3b, 4.1b |
 | 22 Dec | shipwreck-isle | "planning and scenario confusing, confused what they can do and what they can't" | redesign; 3.1b |
@@ -219,11 +221,11 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | hollowbough | **7 7 7 8 8 7** | 5 7 7 6 7 5 | laptop being rebuilt |
 | stitchwise | **7 8 7 8 8 7** | 6 8 7 7 6 4 | laptop being rebuilt |
 | kaiten-kitchen | 5 8 6 8 7 8 | 5 8 6 8 6 5 | lesson is 27 forced taps: staged first game in work |
-| tidewake | 6 7 8 7 7 7 | - | owner: look rejected; look + journey in work |
+| tidewake | 6 7 8 8 8 8 | 6 7 8 8 8 8 | new look and journey; owner's retest; "Safest" button plays the game, lessons: in work |
 | wildmark | 6 8 8 8 8 7 | 6 8 8 8 8 8 | matches Meadowfold; tray tiles shrink late on the phone: in work |
 | wickdeep | 5 7 6 7 8 7 | 5 7 6 7 8 7 | first room is six taps without a decision: in work |
 | wildhaven | 7 6 7 5 6 7 | 7 6 6 5 6 6 | round 2 |
-| doorkick-dungeon | 5 7 4 7 7 6 | 5 7 4 8 7 5 | round 2 |
+| doorkick-dungeon | 6 7 7 8 8 7 | 6 7 7 8 7 6 | five expansions in; portal texts, cut powers: in work |
 | emberclimb | 4 7 7 7 7 7 | 4 7 7 7 6 6 | round 2 |
 | nebula-aces | 6 6 5 5 6 6 | 6 6 5 5 6 5 | ships cannot be seen, camera moves by itself: in work |
 | crown-city-smash | 6 8 7 6 7 7 | 6 8 7 8 8 7 | owner NO to the story map (22 Dec): journey map in work, then the faults of review 8 |
@@ -236,7 +238,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | shipwreck-isle | 6 7 6 7 6 5 | 6 7 6 7 7 7 | owner NO (22 Dec); scores are of the build before the redesign in work |
 | vinegrave | 7 8 8 7 8 7 | 7 8 8 8 8 8 | new table, recognised; owner's retest; end-of-round line: in work |
 | final-approach | 5 7 7 7 7 5 | 5 7 7 8 7 5 | lessons and full flight in work |
-| lantern-dive | 5 6 5 6 6 6 | - | takes over deep-signal's table and lesson |
+| lantern-dive | 8 7 7 7 8 6 | 8 7 7 8 8 7 | lesson and quick game good; story map and unexplained jobs: in work |
 | deep-signal | **8 7 8 8 8 8** | 8 7 8 7 7 5 | PARKED: twin of lantern-dive |
 
 Faults that repeat across the suite:

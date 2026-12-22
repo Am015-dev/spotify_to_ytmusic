@@ -82,13 +82,13 @@ async function playChapter(p, fr, ch, { curse, seed } = {}) {
   const dbg = m => { if (E.DEBUG) console.log('  ..', m) }; dbg('playChapter ' + ch);
   await fr.evaluate(([c, sd]) => { window.__keep = Object.assign({}, CURSES); if (c) for (const k in CURSES) if (k !== c) delete CURSES[k]; UI.mon = 2; AIDELAY = 30; if (sd) setSeed(sd) }, [curse || null, seed || 0]);
   dbg('open map'); await click(p, fr.locator('[data-camp]:visible').first()); await p.waitForTimeout(900); dbg('map open');
-  const n = +ch.slice(1) - 1, node = fr.locator('.gxc-node').nth(n); await node.scrollIntoViewIfNeeded(); await click(p, node); await p.waitForTimeout(600);
+  const n = await fr.evaluate(id => window.CAMPAIGN.chapters.findIndex(c => c.id === id), ch), node = fr.locator('.gxj-stop[data-stop="' + n + '"] .gxj-hit'); await node.scrollIntoViewIfNeeded(); await click(p, node); await p.waitForTimeout(600);
   for (let i = 0; i < 24; i++) {
     if (await fr.evaluate(() => typeof G !== 'undefined' && !!G && !!G.camp && !document.querySelector('.gxc:not([hidden])') && !document.querySelector('.ccclip'))) break;
     if (await fr.evaluate(() => !!document.querySelector('.ccclip.on'))) { await p.waitForTimeout(600); await p.mouse.click(300, 300); await p.waitForTimeout(400); continue } // tap to skip a playing clip
     dbg('step ' + i);
-    const g = fr.locator('.gxc:not([hidden]) button:visible', { hasText: /^(Play|Start|Fight|Next|Meet|Let|Go|Begin)/ }).first();
-    if (await g.count()) await click(p, g); else { const any = fr.locator('.gxc:not([hidden]) button.go:visible').first(); if (await any.count()) await click(p, any) }
+    const g = fr.locator('.gxc:not([hidden]) .gxj-card button:visible', { hasText: /^(Play|Start|Fight|Next|Meet|Let|Go|Begin)/ }).first();
+    if (await g.count()) await click(p, g); else { const any = fr.locator('.gxc:not([hidden]) .gxj-card .gxj-go:visible').first(); if (await any.count()) await click(p, any) }
     await p.waitForTimeout(700) }
   await fr.evaluate(() => { Object.assign(CURSES, window.__keep); setSeed(null) }); await p.waitForTimeout(800);
   return fr.evaluate(() => !!(typeof G !== 'undefined' && G && G.camp)) }
