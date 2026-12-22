@@ -262,7 +262,7 @@ Things and rules: how many are in with the published number and function. A box 
 | nebula-aces | Large ship: frigate | 0 of 13 | 0 of 4 | 0 | 0 | 15 | 2 | not started |
 | nebula-aces | Wave 4 | 12 of 14 | 3 of 3 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Compact aces pack | 8 of 10 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
-| nebula-aces | Wave 5 | 0 of 12 | 0 of 2 | 0 | 0 | 13 | 1 | not started |
+| nebula-aces | Wave 5 | 10 of 12 | 2 of 2 | 0 | 1 | 0 | 1 | incomplete |
 | nebula-aces | Wave 6 | 0 of 22 | 0 of 3 | 0 | 0 | 24 | 1 | not started |
 | nebula-aces | Large ship: raider frigate | 0 of 13 | 0 of 1 | 0 | 0 | 12 | 2 | not started |
 | nebula-aces | Wave 7 | 0 of 19 | 0 of 5 | 0 | 0 | 23 | 1 | not started |
