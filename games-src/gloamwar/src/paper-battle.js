@@ -3,14 +3,11 @@
    A tap or the throw takes the page away; the place, the odds and the number of troops stay in sight above it. Places and rules: battle.js. */
 (function(root){'use strict';
 const X=root.PC;if(!X||!X.on||!root.T2)return;
-const {C,P,B,D,E,L,G,Zm,M,glow,shade,star,poly}=X,S=X.SC,{brad,thread}=X.parts,flat={h:0},wide=()=>innerWidth>899,dp=Math.min(3,devicePixelRatio||1);
-const rng=n=>()=>(n=n*16807%2147483647)/2147483647;
+const {C,P,B,D,E,L,G,Zm,M,glow,shade,star,poly,rng,wave,sheet}=X,S=X.SC,{brad,thread}=X.parts,flat={h:0},wide=()=>innerWidth>899,dp=Math.min(3,devicePixelRatio||1);
 /* ---- the field ---- */
 const SKY={day:['#7fb6cc','#9cc8d2','#bcdad6','#dfe6cc','#f6e3b0'],dusk:['#2c1d44','#4a2850','#7c3553','#b8503f','#e58a4c'],sand:['#7fbcc6','#a5d0cc','#d3dfc4','#f2dfae','#f8cf8c']};
 const pal=n=>n==='pt'||n==='cv'?'dusk':n==='sh'?'sand':'day';
 const cloud=(x,y,k,c)=>[thread(x-14*k,-4,y),thread(x+20*k,-4,y),Zm(x,y,0,k,B([[-52,14],[-44,-4],[-24,-10],[-10,-28],[14,-30],[26,-14],[46,-10],[56,12],[30,20],[-28,20]],c,{h:3}),B([[-34,10],[-22,0],[0,-6],[10,8],[-10,14]],X.lt(c,.4),{h:1}))];
-const wave=(W,y,a,n,r)=>[...Array(n+1)].map((_,i)=>[W*i/n,y+(r()-.5)*2*a]);
-const sheet=(q,H,c,h)=>D(X.soft([[-60,q[0][1]]].concat(q,[[q[q.length-1][0]+60,q[q.length-1][1]]]),1)+'V'+(H+60)+'H-60z',c,{h});
 X.field=(W,H,hy,n)=>({w:W,h:H,flat:1,seed:W+n.length,l:()=>{const r=rng(W+H+n.charCodeAt(0)),t=pal(n),q=SKY[t],dk=t==='dusk',u=H/840*(wide()?1:1.25),big=wide(),l=[],near=(c,k)=>X.mix(c,dk?'#2a1838':'#5c7a3a',k),g=n==='n'?'#cfd3a6':X.GROUND[n],gg=dk?'#8a6a74':X.mix(g,'#9dbb6a',.35);
   q.forEach((c,i)=>l.push(i?sheet(wave(W,hy*(.12+i*.17),9*u,big?9:4,r),H,c,3):P([[-9,-9],[W+9,-9],[W+9,H],[-9,H]],c,flat)));
   const sx=W*.5,sy=hy*.66,R=46*u;l.push(glow(sx,sy,R*3.4,dk?'#ff8a4a':'#fff0b0',.8),P(star(18,sx,sy,R*1.75,R*1.2),dk?C.orange:C.gold,{h:2.6}),E(sx,sy,R*1.12,R*1.12,dk?'#ffd9a0':C.butter,{h:2.4}),brad(sx,sy,3*u));
