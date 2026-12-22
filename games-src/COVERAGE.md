@@ -18,9 +18,9 @@ Things and rules: how many are in with the published number and function. A box 
 | rampart-and-vine | Crown and outlaw | 3 of 3 | 3 of 5 | 1 | 0 | 1 | 0 | incomplete |
 | rampart-and-vine | The walled capital | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
 | rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
-| rampart-and-vine | The wyrm and the lady | 7 of 7 | 10 of 13 | 0 | 0 | 3 | 0 | incomplete |
+| rampart-and-vine | The wyrm and the lady | 7 of 7 | 11 of 13 | 0 | 0 | 2 | 0 | incomplete |
 | rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
-| rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
+| rampart-and-vine | Watch keeps and hostages | 2 of 3 | 4 of 6 | 1 | 1 | 1 | 0 | incomplete |
 | rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
 | rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |

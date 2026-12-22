@@ -90,7 +90,7 @@ function towBase(q){const T=G.tiles[q];if(!T)return null;const m=buildGeo(T.t).m
 // the stack of floors (at most 5 drawn), the round badge with the number, and the top figure standing on it
 function towHtml(W){const n=Math.min(W.h,5);let blk='';
   for(let i=0;i<n;i++)blk+=`<rect x="7" y="${106-9*(i+1)}" width="34" height="9" fill="#a8a195" stroke="#3a1a10" stroke-width="1.4"/>`;
-  const svg=`<svg viewBox="0 0 48 110" aria-hidden="true"><ellipse cx="24" cy="108" rx="22" ry="3" fill="#3a1a10" opacity=".25"/>${blk}<circle cx="39" cy="12" r="8.5" fill="#fff6e0" stroke="#3a1a10" stroke-width="1.6"/><text x="39" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#3a1a10" font-family="sans-serif">${W.h}</text></svg>`;
+  const svg=`<svg viewBox="0 0 48 110" aria-hidden="true"><ellipse cx="24" cy="108" rx="22" ry="3" fill="#3a1a10" opacity=".25"/>${blk}<circle cx="39" cy="${100-9*n}" r="8.5" fill="#fff6e0" stroke="#3a1a10" stroke-width="1.6"/><text x="39" y="${104-9*n}" text-anchor="middle" font-size="11" font-weight="700" fill="#3a1a10" font-family="sans-serif">${W.h}</text></svg>`;
   const top=W.f?`<div class="tw-top" style="bottom:${4+9*n}px">${pcHtml(FIGICON[W.f.k],W.f.p)}</div>`:'';
   return svg+top}
 // one tower element per tower with floors; the picture is rebuilt only when the floors or the top figure change
@@ -141,7 +141,7 @@ function xpMoves(p){
 
 // buttons for the expansion moves
 function xpSpots(p){
-  if(!G||!G.wyr||!UI.figK)return;
+  if(!G||(!G.wyr&&!G.tow)||!UI.figK)return;
   for(const e of [...$('#ov').children])if(e.classList.contains('fglow')&&e.classList.contains('xp'))e.remove();
   UI.figs=UI.figs||[];
   const moves=xpMoves(p),cur=G.cur.k,[cx,cy]=unkey(cur);
@@ -157,6 +157,19 @@ function xpSpots(p){
       const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
       if(UI.figK==='lady')mk(m,wx,wy,pcHtml(FIGICON[m.k]||'meeple',m.p),'Send home','Send this knight home',()=>onExtra(m));
       else mk(m,wx,wy,xpSvg('sprite'),'Sprite','Call the sprite to this follower',()=>onExtra(m));
+    }
+  }else if(UI.figK==='tower'){
+    for(const m of moves){
+      const b=towBase(m.q);if(!b)continue;
+      mk(m,b[0],b[1],xpSvg('tower'),'Floor '+(G.tow[m.q].h+1),'Build a floor here',()=>onExtra(m));
+    }
+  }else if(UI.figK==='top'){
+    // one button per tower: a follower (k 'f') when there is one, else the big figure
+    const byQ={};
+    for(const m of moves)if(!byQ[m.q]||m.k==='f')byQ[m.q]=m;
+    for(const q in byQ){
+      const m=byQ[q],b=towBase(q);if(!b)continue;
+      mk(m,b[0],b[1],pcHtml(FIGICON[m.k],p),'Top','Put a follower on this tower',()=>onExtra(m));
     }
   }else{
     const roots={};
@@ -183,9 +196,9 @@ function xpSpots(p){
 
 // tilt the camera to the expansion targets when they lie on other tiles
 function xpCam(){
-  if(!G||!G.wyr||!UI.figK||!myTurn('fig'))return;
+  if(!G||(!G.wyr&&!G.tow)||!UI.figK||!myTurn('fig'))return;
   const keys=new Set([G.cur.k]);
-  for(const m of xpMoves(sideToAct()))keys.add(G.sk[m.s]);
+  for(const m of xpMoves(sideToAct()))keys.add(xpKey(m));
   if(keys.size<2)return;
   tweenView(frameCells([...keys].map(unkey),GLOWMIN(),CAMMAX()),400);
 }
@@ -219,10 +232,19 @@ function xpAI(m,s,end){
     wyrm:`${who(s)} moves the wyrm.`,
     lady:`${who(s)} lets the lady call a knight home.`,
     gate:`${who(s)} steps through the magic gate.`,
-    spr:`${who(s)} calls the sprite.`
+    spr:`${who(s)} calls the sprite.`,
+    tower:`${who(s)} builds a tower floor.`,
+    top:`${who(s)} puts a follower on the tower.`,
+    cap:`${who(s)} takes a prisoner.`,
+    captop:`${who(s)} takes a prisoner.`,
+    nocap:`${who(s)} takes nobody.`,
+    buy:`${who(s)} buys a follower back.`
   }[m.act]||`${who(s)} moves.`;
   showCap(s,txt);
-  if(m.act!=='wyrm'&&G&&m.s!=null){
+  if(['tower','top','captop'].includes(m.act)&&G){
+    const b=towBase(m.q);
+    if(b){const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,b[0],b[1]);placeOverlay()}
+  }else if(!['wyrm','nocap','buy'].includes(m.act)&&G&&m.s!=null){
     const [wx,wy]=spotWorld(G.sk[m.s],G.sl[m.s]);
     const r=document.createElement('div');r.className='spotring';r.style.setProperty('--c',PCOL[s]);addOv(r,wx,wy);placeOverlay();
   }
@@ -231,15 +253,36 @@ function xpAI(m,s,end){
 
 // small crown / outlaw icons for the seat that holds them
 function xpHeld(i){
-  if(!G||!G.kr)return '';
+  if(!G||(!G.kr&&!G.tow))return '';
   let h='';
-  if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
-  if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
+  if(G.kr){
+    if(G.kr.crown===i)h+=`<span class="xpheld" title="Holds the crown">${xpSvg('crown')}</span>`;
+    if(G.kr.outlaw===i)h+=`<span class="xpheld" title="Holds the outlaw">${xpSvg('outlaw')}</span>`;
+  }
+  if(G.tow){
+    const p=P(i);
+    h+=`<span class="xpheld" title="Tower floors left">${xpSvg('tower')}<em>${p.fl}</em></span>`;
+    for(const q of p.pris||[])h+=`<span class="xpheld pr" title="Prisoner">${fi('meeple',q.p)}</span>`;
+  }
   return h;
 }
 
+// the button that buys a follower back (3 points), shown at the end of the tray during the place step
+function buyChip(){
+  const h=$('#hand');if(!h)return;
+  const old=$('#xpbuy');
+  if(!G||!G.tow||!myTurn('place')||!buyMoves().length){if(old)old.remove();return}
+  let b=old;
+  if(!b){
+    b=document.createElement('button');b.id='xpbuy';b.type='button';b.className='btn';
+    b.textContent='Free your follower: 3 points';
+    b.addEventListener('click',()=>{const m=buyMoves()[0];if(m&&!UI.moved)performMove(m,sideToAct())});
+  }
+  h.appendChild(b);
+}
+
 // ---------- the "More players and boxes" page (opened from the start card) ----------
-const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
+const XPBOX=[{k:'kr',pic:'crown',n:'Crown and outlaw',t:'5 tiles. The biggest town and the longest road pay at the end.'},{k:'wy',pic:'wyrm',n:'The wyrm and the lady',t:'30 tiles. A wyrm eats followers. A sprite guards one.'},{k:'tw',pic:'tower',n:'Watch towers',t:'18 tiles. Build towers and take prisoners.'},{k:'nofield',pic:'meeple',n:'No farmers',t:'An easier first game: nobody lies in the fields.'}];
 function setupSave(){try{localStorage.setItem('rv_setup',JSON.stringify(UI.setup))}catch(e){}}
 function showMore(keep){setupClamp();const o=UI.setup,cap=o.ic?6:5;
   const old=$('#modal .xpcard'),top=keep!=null?keep:(old?old.scrollTop:0);
