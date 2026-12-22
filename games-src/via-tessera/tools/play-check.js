@@ -28,7 +28,8 @@ const path = require('path'), { chromium } = require('playwright'), out = proces
       if (c.length) { await c[c.length - 1].click(); await pg.waitForTimeout(200); no(await pg.evaluate(() => /copies|copy/i.test(G.log.join(' ')) && (!G.pend || G.pend.h !== 'dipl')), id + ': the copied card is played'); }
     }
     await pg.evaluate(() => { openTab('goals'); }); await pg.waitForTimeout(250); await sh('goals');
-    await pg.evaluate(() => { openTab('rules'); const p = document.querySelector('#drawer .panel'); p.scrollTop = 1e5; const b = document.querySelector('#drawer .tabbody'); if (b) b.scrollTop = 1e5; }); await pg.waitForTimeout(150); await sh('rules');
+    await pg.evaluate(() => { openTab('rules'); }); await pg.waitForTimeout(150); await sh('rules');
+    await pg.evaluate(() => GXR.close());
     await pg.evaluate(() => { document.querySelector('#drawer').hidden = true; UI.fast = true; let k = 0; while (G.phase === 'play' && k++ < 9000) VT.performMove(G, VAI.choose(G, 'easy')); render(); showResult(); }); await pg.waitForTimeout(300); await sh('result');
     const r = await pg.evaluate(() => ({ end: G.phase, cols: document.querySelectorAll('#result th').length, wide: document.querySelector('#result .panel').scrollWidth - document.querySelector('#result .panel').clientWidth })); no(r.end === 'end' && r.cols === np + 1 && r.wide <= 1, `${id}: whole game to the result, ${r.cols - 1} columns, overflow ${r.wide}`);
     await pg.click('#ragain'); await pg.waitForTimeout(500); no(await pg.evaluate(n0 => G.np === n0 && G.turn < 6, np), id + ': Play again keeps the table');

@@ -212,6 +212,7 @@
     // (the full-card gem/frame overlays are not drawn: they covered the card picture and its rule text)
     return el;
   }
+  UI.cardEl = cardEl;   // the rules book draws cards with the table's own card
   // ---------- screens
   function render() {
     var g = G(); document.body.setAttribute('data-scr', UI.mode === 'title' || !g ? 'title' : g.scr);
@@ -250,7 +251,7 @@
     else if (first) big('firstT', 'First game', 'A real climb on Easy. Learn while you play', firstGame);
     if (sv || first) small('playT', 'Play', play); else big('playT', 'Play', 'Choose heroes, start a climb', play);
     if (sv || !first) small('firstT', 'First game', firstGame);
-    small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXH.rules(null); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); row.appendChild(muteBtn());
+    small('story', 'Story', function () { try { GXC.open(); } catch (e) { play(); } }); small('howT', 'How to play', function () { GXR.open(); }); small('settingsT', 'Settings', function () { GX.show('setd'); }); row.appendChild(muteBtn());
     main.appendChild(row); s.appendChild(main); tscr.appendChild(s);
   }
   // the first game: a real climb with the warrior on Easy, everything on the table; the coach (tutor.js) speaks beside the things
