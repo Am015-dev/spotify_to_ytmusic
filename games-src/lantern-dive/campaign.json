@@ -43,7 +43,7 @@
         "aiLevel": "easy", "aiStyle": "calm" },
       "setup": { "mode": "local", "kind": "log", "mission": 1, "np": 3, "mates": "easy", "timer": false },
       "twist": null,
-      "goal": { "type": "mission", "value": 1, "text": "Complete dive 1, Shallow Water: finish your one job." },
+      "goal": { "type": "mission", "value": 1, "text": "Complete dive 1, Shallow Water: finish the crew's one job." },
       "hints": true,
       "stars": [
         { "text": "Complete dive 1", "test": { "k": "won" } },

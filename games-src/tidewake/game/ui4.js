@@ -98,7 +98,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   case 'guidetoggle':UI.confirm=UI.guide==='full'?'light':'full';renderCoach();break;
   case 'guideyes':UI.guide=UI.confirm;UI.confirm=null;saveAll();render();break;
   case 'guideno':UI.confirm=null;render();break;
-  case 'again':startGame(UI.lastSetup);break;
+  case 'again':if(UI.jr)JR.sail();else if(UI.fg)FG.begin(UI.fg.stage);else startGame(UI.lastSetup);break;
   case 'newgame':showStart();break;
   case 'snd':toggleSound();renderSettings();break;case 'mus':toggleMusic();renderSettings();break;
   case 'speed':UI.speed=+D.v;try{TWKit.setSpeed(UI.speed)}catch(x){}saveSettings();renderSettings();break;

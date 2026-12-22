@@ -1,0 +1,9 @@
+READY
+Played by real taps (a script chose the moves, pictures of the turns looked at): the first game with all 4 stages to its end at 402x724; the full game with 2 rivals to its end at 402x724 (sunk); voyage 1 to its win at 2048x1085, first game stages 1 to 3 there. The full game was not played to its end on the laptop. Every title button opened at both sizes.
+Fixed: a started game was never saved (one line of code had slid into a comment), so Continue never came: now both the full game and a voyage come back exactly, at both sizes, with a test. "Play again" after sinking threw me out of the first game or the voyage: now the same stage or voyage starts again.
+Fixed: "Safest" was gone already, but a blocked start still named the best mark in a lit button and a 25 second clock chose for me: now I tap a square on the board, no advice, no clock (the clock stays online).
+Fixed: rivals read "Sunk" before my tile was laid; "Skip to the end" gave the end away; the loss card was cut off on the phone; the title says Play, the full game; Continue is the lit button.
+Rival (simulated, 3 captains): always the Hint 44 % of 60 games against Medium. Random legal play 17 % of 250 against Medium, 24 % of 300 against Hard: over the 10 % limit. Three stronger rivals (400 games each) left it at 17 to 22 %: most junks sink by the leviathans' dice, which are the published rule.
+Left: a leviathan turn with six of them takes over 10 seconds (Skip is there); arrows on the leviathans and the doubled tiles are our guess. first-test.js misses one check in about one of five runs, the build before did so too (2 of 5): its games are random.
+prepush-gate.sh: "GATE PASS tidewake" (total 0)
+build-all.py tidewake: "1/1 PASS; nothing deployed". The picture check (--visual) was not run: its tool is not installed here.
