@@ -274,5 +274,5 @@ function renderSay(L, q, me) {
     if (!inLesson()) acts += `<button type="button" class="btn sq" data-a="hint" aria-label="A plan for this round" title="A plan for this round">${SYM('bulb')}</button>`;
   } else if (UI.busy && G.p[UI.view].passed && !inLesson()) acts = '<button type="button" class="btn" data-a="skip">Skip to my turn</button>';
   $('#pacts').innerHTML = acts;
-  $('#passw').innerHTML = q && (SITEQ[q.h] || q.h === 'buy' || q.h === 'use') ? mvBtn({ t: 'ans', v: null }, 'No thanks', 'alt') : mine && !q && ps ? '<button type="button" class="btn alt pass" id="passbtn" data-a="pass">Pass</button>' : '';
+  $('#passw').innerHTML = q && (SITEQ[q.h] || q.h === 'buy' || q.h === 'use') ? (q.d.top && q.d.shut ? '<button type="button" class="btn alt" data-a="qtop">Stack card</button>' : '') + mvBtn({ t: 'ans', v: null }, 'No thanks', 'alt') : mine && !q && ps ? '<button type="button" class="btn alt pass" id="passbtn" data-a="pass">Pass</button>' : '';
 }

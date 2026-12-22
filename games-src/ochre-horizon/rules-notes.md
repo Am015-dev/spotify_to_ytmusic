@@ -32,8 +32,8 @@ counted by type, tag, price, points and requirement. No text was copied. Tests: 
 - The names of places on the map are our own.
 - The comet and ocean projects are not offered when their track is full (the real game lets you waste the money).
 - 12 companies plus the beginner one, all our own powers.
-- Decided 22 Dec: the 208 cards and 12 companies are NOT rebuilt one for one from the published list under new names. That would copy the whole set
-  with the labels changed. The deck stays an original design that matches the published set only in its totals (next table).
+- Changed 22 Dec (rule 3.5d wins over the earlier note here): every project card and company gets the published function and numbers. Names, wording and
+  pictures stay our own. Until that is built, the deck below is our own design and the game is NOT READY.
 
 ## The deck in numbers (node data/validate.js; published totals / ours)
 | Kind | Published | Ours | | Kind | Published | Ours |

@@ -1,25 +1,24 @@
 // Twin Thrones staged first game on the table: stages, one line of help, price reasons, undo, resume (design: FIRST-GAME.md). ui.js calls these hooks while U.first is set. (FLAG: none)
 var TT_FG = (function () {
-  var UI = TT_UI, U = UI.U, E = UI.E, BY = UI.BY, $ = UI.$, F = TT.FIRST, KEY = 'tt_first';
+  var UI = TT_UI, U = UI.U, E = UI.E, BY = UI.BY, $ = UI.$, F = TT.FIRST, KEY = 'tt_first2';
   var COLW = { blue: 'blue cards', green: 'green cards', yellow: 'yellow cards', coins: 'coins', mil: 'the war pawn', token: 'science bonuses', guild: 'guilds', wonder: 'wonders' };
-  var NEXT = { 1: 'goods. Some cards pay for later cards.', 2: 'war and science, two more ways to win. Each city gets 7 coins.' };
+  var NEXT = { 1: 'war and science, two more ways to win. Wonders cost less with goods you make.', 2: 'the last 20 cards. Purple guild cards pay for whole cities.' };
+  var AIM = 'Most points win. Nine war steps or six symbols win outright.';
   function st() { return U.first.stage; }
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
-  function saved() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.G && s.G.players && s.stage >= 1 && s.stage <= 4 ? s : null; } catch (e) { return null; } }
+  function saved() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && s.G && s.G.players && s.stage >= 1 && s.stage <= 3 && !s.G.over ? s : null; } catch (e) { return null; } }
   function done() { try { return localStorage.getItem('tt_first_done') === '1'; } catch (e) { return false; } }
-  function begin(stage, G, told, n, said) { U.first = { stage: stage, told: told || {}, n: n || 0, undo: [], said: said || {} }; U.firstKeep = true; U.firstG = G; UI.newGame('cpu'); }
+  function begin(stage, G, told, n, said, quiet) { U.first = { stage: stage, told: told || {}, n: n || 0, undo: [], said: said || {}, quiet: quiet }; U.firstKeep = true; U.firstG = G; UI.newGame('cpu'); }
   function start() { begin(1, F.newGame(Date.now() & 0x7fffffff)); }
-  function resume() { var s = saved(); if (!s) { start(); return; } try { begin(s.stage, s.G, s.told, s.n, s.said); } catch (e) { console.error(e); store(KEY, null); start(); } }
-  function full() { begin(4, null, U.first.told); }
-  function save(G) { store(KEY, JSON.stringify({ stage: st(), told: U.first.told, n: U.first.n, said: U.first.said, G: G })); }
+  function resume() { var s = saved(); if (!s) { start(); return; } try { begin(s.stage, s.G, s.told, s.n, s.said, s.quiet); } catch (e) { console.error(e); store(KEY, null); start(); } }
+  function save(G) { store(KEY, JSON.stringify({ stage: st(), told: U.first.told, n: U.first.n, said: U.first.said, quiet: U.first.quiet, G: G })); }
   function finished() { store('tt_first_done', '1'); store(KEY, null); }
 
   // ---- moves: before mine the table is remembered for Undo
-  function legal(G) { return st() < 4 ? F.moves(G, st()) : E.validMoves(G); }
-  function rival(G, rng) { return st() < 4 ? F.rival(G, st(), rng) : null; }
+  function rival(G, rng) { return F.rival(G, st(), rng); }
   function before(G) {
     var f = U.first; f.undo.push({ G: E.clone(G), told: E.clone(f.told), said: E.clone(f.said), n: f.n });
-    if (f.now) f.told[f.now] = 1; f.now = null; f.sel = null; f.n++;
+    if (f.now) f.told[f.now] = 1; f.now = null; f.sel = null; f.n++; f.seen = 0;
   }
   function canUndo() { return !!(U.first && U.first.undo.length && (UI.canAct() || U.rest)); }
   function undo() {
@@ -31,16 +30,20 @@ var TT_FG = (function () {
   function cardOf(G, test) { var c = E.available(G).filter(function (x) { return test(BY[x.id]); })[0]; return c ? '#c' + c.i : null; }
   function due(G) {
     var f = U.first, t = f.told, s = f.stage, own = function (k, text, sel) { return t[k] ? null : { k: k, text: text, sel: sel }; };
-    if (G.phase === 'draft') return own('draft', 'Pick a wonder. You can build it later for a big reward.');
-    if (s === 1) {
-      if (!f.n) return own('take', 'Take any glowing card. Blue cards give the points to win.', cardOf(G, function (c) { return c.col === 'blue'; }));
-      if (legal(G).some(function (m) { return m.t === 'discard'; })) return own('broke', 'You cannot pay for any card, so sell one for ' + E.discardGain(G, 0) + ' coins.');
-      return own('coins', 'Coins count too: every 3 coins are worth 1 point.', '#coins0');
-    }
-    if (s === 2) return own('goods', 'Brown cards make goods. Own wood and you never pay for it.', cardOf(G, function (c) { return c.prod && c.prod.wood; })) || own('sell', 'Selling pays ' + E.discardGain(G, 0) + ' coins, and your rival loses that card.');
-    if (s === 3) return own('war', 'Red cards push the pawn toward your rival. Nine steps win.', '#mil') || own('sci', 'Six different green symbols win at once. Pairs earn a bonus.', cardOf(G, function (c) { return c.sci; }));
-    var link = cardOf(G, function (c) { return E.buildInfo(G, 0, c).chain; });
-    return own('wonder', "Any card can go under a wonder. You pay the wonder's price.", '#s0 .wrow') || (link && own('link', 'Free: a card you own links to this one.', link));
+    if (f.quiet) return null;
+    if (!t.aim) return own('aim', AIM, ['#pts0', '#pts1', '#mil', '#tokrow .tok', '#bonusp', '#s0 .wt', '#s1 .wt'].concat(E.available(G).filter(function (x) { return BY[x.id].vp; }).map(function (x) { return '#c' + x.i; })));
+    var up = E.validMoves(G), link = cardOf(G, function (c) { return E.buildInfo(G, 0, c).chain; }), blue = cardOf(G, function (c) { return c.col === 'blue'; });
+    if (!up.some(function (m) { return m.t !== 'discard'; })) { var b = own('broke', 'You cannot pay for any card, so sell one for ' + E.discardGain(G, 0) + ' coins.'); if (b) return b; }
+    var r = link && own('link', 'Free: a card you own links to this one.', link) || up.some(function (m) { return m.t === 'wonder'; }) && own('wonder', "Any card can go under a wonder. You pay the wonder's price.", '#s0 .wrow');
+    if (r) return r;
+    if (s === 1) return own('goods', 'Brown cards make goods. Own wood and you never pay for it.', cardOf(G, function (c) { return c.prod && c.prod.wood; })) || (blue && own('blue', 'Blue cards give the most points.', blue)) || own('sell', 'Selling pays ' + E.discardGain(G, 0) + ' coins, and your rival loses that card.') || own('coins', 'Coins count too: every 3 coins are worth 1 point.', '#coins0');
+    if (s === 2) return own('war', 'Red cards push the pawn toward your rival. Nine steps win.', '#mil') || own('sci', 'Six different green symbols win at once. Pairs earn a bonus.', cardOf(G, function (c) { return c.sci; }));
+    var gd = cardOf(G, function (c) { return c.guild; }); return gd && own('guild', 'Purple guilds count cards or coins in the richer city.', gd);
+  }
+  // what a quiet part is, in one line: a tap on it before its stage
+  function tell(k) {
+    if (st() !== 1 || U.first.quiet) return null;
+    return k === 'mil' ? 'War track: red cards push the pawn. Nine steps win at once.' : k === 'bonus' ? 'Science bonus: two equal green symbols earn you one.' : null;
   }
   function line() {
     var G = U.G, f = U.first;
@@ -57,18 +60,20 @@ var TT_FG = (function () {
   }
   function ring() {
     document.querySelectorAll('.ruled').forEach(function (e) { e.classList.remove('ruled'); });
-    var e = U.first && U.first.sel && UI.canAct() && document.querySelector(U.first.sel); if (e) e.classList.add('ruled');
+    document.querySelectorAll('.lit').forEach(function (e) { e.classList.remove('lit'); });
+    var sel = U.first && UI.canAct() && U.first.sel;   // one thing: a red ring; the first text names all ways to win: each of them gets a gold one
+    if (sel && sel.join) document.querySelectorAll(sel.join()).forEach(function (e) { e.classList.add('lit'); }); else { var e = sel && document.querySelector(sel); if (e) e.classList.add('ruled'); }
     var h = $('hintbtn'); if (h) h.hidden = !!U.first;   // help comes by itself here: the line, and the star after 8 idle seconds
-    var b = $('fgundo'); if (b) { b.hidden = !U.first; b.disabled = !canUndo(); }
+    var f = U.first, b = $('fgundo'), k = $('fgknow'), none = f && !f.quiet && !f.undo.length; b.hidden = !f; b.disabled = !canUndo(); b.classList.toggle('none', !!none); k.hidden = !none;   // a phone has one place for both
   }
 
   // ---- what a card costs me, and why
   function why(G, c) {
     var bi = E.buildInfo(G, 0, c), have = G.players[0].coins, cost = Object.keys(c.cost).filter(function (r) { return r !== 'coin'; });
     if (bi.chain) return 'Free: a card you own links to it.';
-    if (!bi.coins) return cost.length && st() > 1 ? 'Free: your city makes the ' + cost.join(' and ') + '.' : 'Free.';
+    if (!bi.coins) return cost.length && !c.guild ? 'Free: your city makes the ' + cost.join(' and ') + '.' : 'Free.';
     if (!bi.ok) return 'You need ' + bi.coins + (bi.coins === 1 ? ' coin' : ' coins') + ', you have ' + have + '.';
-    if (st() === 1 || !bi.trade) return 'You pay ' + bi.coins + ' of your ' + have + (have === 1 ? ' coin' : ' coins') + '.';
+    if (c.guild || !bi.trade) return 'You pay ' + bi.coins + ' of your ' + have + (have === 1 ? ' coin' : ' coins') + '.';
     if (E.choiceProd(G, 0).length || cost.length > 2) return 'You pay ' + bi.coins + ' coins for what you lack.';
     var fp = E.fixedProd(G, 0), rp = E.fixedProd(G, 1), lack = cost.map(function (r) { return { r: r, n: c.cost[r] - (fp[r] || 0) }; }).filter(function (x) { return x.n > 0; });
     if (lack.length > 1) return 'You lack ' + lack.map(function (x) { return x.n + ' ' + x.r; }).join(', ') + ': pay ' + bi.coins + ' coins.';
@@ -87,40 +92,30 @@ var TT_FG = (function () {
     var r = k === 'mil' ? 'the war pawn (+' + g + ')' : (n > 0 && k !== 'coins' ? n + ' ' + (n === 1 ? COLW[k].replace(/s$/, '') : COLW[k]) : COLW[k]) + ' (+' + g + ')';
     return (me ? 'You ' : 'Your rival ') + (G.over ? 'win' + (me ? '' : 's') : 'lead' + (me ? '' : 's')) + ' ' + x.total + ' to ' + y.total + ', because of ' + r + '.';
   }
-  function windowHtml(G, skipped) {
-    var s = st(), last = s === 3;
-    var body = last ? '<p>This game is over. Stage 4 is a new full game with wonders. Both cities start empty.</p>' : '<p>Next: ' + NEXT[s] + '</p>' + (s === 2 ? '<p>Stage 3 ends this game. Stage 4 is a new full game with empty cities: play it or stop there.</p>' : '');
-    var btn = last ? '<button class="btn" data-first-next="1">Play the full game</button><button class="btn alt" data-first-stop="1">Stop here</button>' : '<button class="btn" data-first-next="1">Go on</button>' + (s < 3 ? '<button class="btn alt" data-first-skip="1">I know this</button>' : '');
-    return '<div id="fgend" role="dialog" aria-label="Stage ' + s + ' done"><h3>Stage ' + s + ' of 4 done</h3>' + (skipped ? '<p>Both cities were played on for you.</p>' : '') + '<p><b>' + verdict(G) + '</b></p>' + body + btn + '</div>';
+  function windowHtml(G) {
+    return '<div id="fgend" role="dialog" aria-label="Age ' + st() + ' done"><h3>Age ' + st() + ' of 3 done</h3><p><b>' + verdict(G) + '</b></p><p>Next: ' + NEXT[st()] + '</p><button class="btn" data-first-next="1">Go on</button><button class="btn alt" data-know="1">I know this</button></div>';
   }
-  // true = the stage is over and its window is up; the old, empty table stays until "Go on"
-  function stageEnd(skipped) {
-    var G = U.G, s = st(); if (s > 3 || !(G.over || G.age > s)) return false;
+  // true = an age is over and its window is up; the old, empty table stays until "Go on"
+  function stageEnd() {
+    var G = U.G, s = st(); if (G.over || s > 2 || G.age <= s) return false; if (U.first.quiet) { U.first.stage = G.age; U.first.n = 0; return false; }
     U.disp = null; U.flips = null; U.sel = null; U.busy = true; U.hold = 'stage'; U.first.undo = []; U.first.sel = null; U.lastRival = []; U.marks = [];
-    UI.cities(); UI.dock(); $('pyr').innerHTML = windowHtml(G, skipped); save(G); return true;
+    UI.cities(); UI.dock(); $('pyr').innerHTML = windowHtml(G); save(G); return true;
   }
-  function next() {
-    if (st() === 3) { full(); return; }
-    var G = U.G, f = U.first; f.stage++; f.n = 0; F.open(G, st());
-    U.hold = null; U.busy = false; UI.render(); UI.after();
-  }
-  function know() {   // "I know this": the real engine plays the rest of the stage for both sides; stage 3 ends in its own window too
-    if (st() > 3) return; UI.reset(); var G = U.G; F.open(G, st()); F.playOut(G, st());
-    UI.render(); stageEnd(true);
-  }
+  function next() { U.first.stage++; U.first.n = 0; U.hold = null; U.busy = false; UI.render(); UI.after(); }
+  function know() { U.first.quiet = true; if (U.hold === 'stage') next(); else { save(U.G); UI.render(); } }   // no more explaining; the game itself goes on
   function click(q) {   // true = handled
     if (q('[data-first-go]')) { resume(); return true; }
     if (!U.first) return false;
     if (q('#fgundo')) { undo(); return true; }
     if (q('[data-know]')) { know(); return true; }
     if (q('[data-first-next]')) { next(); return true; }
-    if (q('[data-first-stop]')) { UI.showStart(); return true; }   // the save stays: the title offers it again
-    if (q('[data-first-skip]')) { var f = U.first; f.stage++; f.n = 0; F.open(U.G, st()); know(); return true; }
     return false;
   }
   if (typeof TT_TEST !== 'undefined') TT_TEST.first = function (stage, seed) {
-    var G = F.newGame(seed == null ? 5 : seed); for (var s = 1; s < Math.min(stage, 4); s++) { F.playOut(G, s); F.open(G, s + 1); }
-    begin(stage, stage < 4 ? G : null);
+    var G = F.newGame(seed == null ? 5 : seed); var r = function () { return E.rnd(G); };
+    while (G.age < stage && !G.over) E.apply(G, F.rival(G, G.age, r));
+    if (G.pend.length) E.apply(G, { t: 'first', who: 0 });
+    begin(stage, G, stage > 1 ? { aim: 1 } : null);
   };
-  return { start: start, saved: saved, done: done, save: save, finished: finished, legal: legal, rival: rival, before: before, line: line, ring: ring, comment: F.comment, why: why, stageEnd: stageEnd, click: click };
+  return { start: start, saved: saved, done: done, save: save, finished: finished, tell: tell, rival: rival, before: before, line: line, ring: ring, comment: F.comment, why: why, stageEnd: stageEnd, click: click };
 })();
