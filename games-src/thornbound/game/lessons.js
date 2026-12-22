@@ -5,7 +5,7 @@
 //   tied Clash: add a card or pass, new Clash of the new cards ......... tie       | Herald Reward on the claimed Location, steal from rivals . herald
 //   Journey for Lore, buy from the Site of Power ....................... journey   | Kingdom's Favour disc at Market Cross ................... favour
 //   Govern a card with Votes into a Council ............................ govern    | the whole round, two rounds, most Influence wins ........ game
-//   Rules without a lesson of their own (rules drawer + hint bulb): Attrition and Hand Size, Order Track ties, Commands (Ambush, Retreat, Flank, Rally,
+//   Rules without a lesson of their own (rules drawer + hint bulb): Empty deck and Hand Size, Order Track ties, Commands (Ambush, Retreat, Flank, Rally,
 //   Deploy), Deadly, Tactics, Secrets and Bond Councils, Kingdom Card powers, advanced setup. The short game lets any of them come up.
 (function () {
   if (!window.GXST) return;
@@ -86,7 +86,7 @@
       hints: ['The Heir is a 10: nothing you hold beats it. Do not feed it your best card.', { say: 'Put the 3 in the Crossroads, your two big cards beside it.', target: card(4) }],
       debrief: 'You gave up the Region you could not win, and won the other two.' },
     { id: 'supporters', title: 'Supporters', rule: 'In Spring, send Supporters to a Region. Each one adds +1 Strength to that Region\'s Clash.', par: 3,
-      goal: 'Win the Crossroads: tap it three times to send Supporters, then Done with Spring.',
+      goal: 'Win the Crossroads: tap it three times to send Supporters, then Go to the Clashes.',
       setup: function () { return stack({ at: 'spring', bench: 1, hands: [[2, 5, 0, 1], [3, 0, 1, 2]], down: [[10, 3], [4, 8], [7, 2]], herald: [3, 0], ai: script(order('o102'), any('location')) }); },
       success: function () { return won('The Crossroads'); },
       fail: function () { return logHas(new RegExp('^' + rv().name + ' wins the Clash in The Crossroads')) ? 'Your 3 plus your Supporters did not beat the 5. Each Supporter adds only +1.' : false; },

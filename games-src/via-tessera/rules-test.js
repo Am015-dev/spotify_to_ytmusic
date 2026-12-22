@@ -9,9 +9,10 @@ const fresh = (o) => VT.newGame(Object.assign({ seed: 11, first: 0 }, o || {}));
 
 // ---------- components ----------
 ok(D.START_HAND.length === 7, '7 starting cards (published setup: 7 per player)');
-ok(D.START_HAND.map(i => D.CARDS[i]).filter(c => c.act === 'colo' && c.god === 'shield' && !Object.keys(c.cost).length).length === 1, 'FIX: the starting hand has a Settler (Shield)');
+ok(D.START_HAND.every(i => D.CARDS[i].act !== 'colo'), 'no Settler in the starting hand: it is a market card');
+ok(D.CARDS.filter(c => c.act === 'colo').every(c => c.deck > 0 && c.cost.food === 1), 'every Settler is bought for 1 grain');
 const sh = D.START_HAND.map(i => D.CARDS[i]);
-ok(count(sh, c => c.act === 'trib' && c.god === 'shield') === 1 && count(sh, c => c.act === 'arch' && c.god === 'eagle') === 1 && count(sh, c => c.act === 'pref' && c.god === 'sickle') === 1 &&
+ok(count(sh, c => c.act === 'trib' && c.god === 'shield') === 1 && count(sh, c => c.act === 'arch' && c.god === 'eagle') === 1 && count(sh, c => c.act === 'pref' && c.god === 'sickle') === 2 &&
    count(sh, c => c.act === 'merc' && c.god === 'wing' && c.coins === 3) === 1 && count(sh, c => c.act === 'dipl' && c.god === 'eagle') === 1 && count(sh, c => c.act === 'sen' && c.god === 'hearth') === 1, 'starting hand cards and patrons');
 const [I, II] = D.DECK_STACKS(2);
 ok(I.length === 8 && II.length === 7, 'decks I (8) and II (7) for 2 players');
@@ -39,6 +40,8 @@ ok(count(D.ROUTES, r => r.a === 'caput' || r.b === 'caput') === 6, 'capital has 
 ok(D.SLOTS === 12 && D.HOUSES === 15 && D.DISPLAY === 7, '12 storehouse spaces, 15 houses, 7 display slots');
 ok(JSON.stringify(D.PRICE) === JSON.stringify({ brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 }), 'roof prices 3/4/5/6/7');
 
+ok(JSON.stringify(D.BONUS_COIN) === JSON.stringify({ brick: 2, food: 2, tool: 2, wine: 1, cloth: 1 }), 'tax coins: 2 / 2 / 2 / 1 / 1');
+
 // ---------- setup ----------
 let G = fresh();
 ok(G.pl[0].coins === 5 && G.pl[1].coins === 6, 'start coins 5 and 6');
@@ -50,7 +53,7 @@ ok(G.pm === 1, 'Grand Governor starts with the second player');
 ok(D.PROVS.every(p => { const best = Math.max(...D.CITIES.filter(c => c.p === p.id).map(c => D.PRICE[G.city[c.id].g])); return G.prov[p.id].up && D.PRICE[G.prov[p.id].g] === best; }), 'region marker = its most valuable good, good side up');
 
 // ---------- rules ----------
-const playAct = (G, act) => { const P = G.pl[G.cur]; if (!P.hand.some(id => D.CARDS[id].act === act)) { const d = P.disc.findIndex(id => D.CARDS[id].act === act); if (d >= 0) P.hand.push(P.disc.splice(d, 1)[0]); }   // one of each role: a card already played is taken back (as after a Herald)
+const playAct = (G, act) => { const P = G.pl[G.cur]; if (!P.hand.some(id => D.CARDS[id].act === act)) { const d = P.disc.findIndex(id => D.CARDS[id].act === act); if (d >= 0) P.hand.push(P.disc.splice(d, 1)[0]); }   // a card already played is taken back (as after a Herald)
   const i = P.hand.findIndex(id => D.CARDS[id].act === act); VT.performMove(G, { t: 'play', i }); };
 // Builder: steps = colonists on the map, one per line, may pass, land/sea split
 G = fresh(); playAct(G, 'arch');
@@ -132,9 +135,9 @@ let sc = VT.score(G, 0); ok(sc.by.hearth.pts === 3, 'Hearth: 1 per 10 wealth');
 const cs = D.CITIES.filter(c => c.L).slice(0, 4); cs.forEach((c, k) => { G.city[c.id].g = ['brick', 'food', 'cloth', 'cloth'][k]; G.city[c.id].h.push(0); p0.houses.push(c.id); });
 sc = VT.score(G, 0); const regions = new Set(cs.map(c => c.p)).size;
 ok(sc.by.eagle.pts === 2 * 3, 'Eagle: 1 per non-brick house x 2 cards');
-ok(sc.by.sickle.pts === 1 * regions, 'Sickle: 1 per region x 1 card');
+ok(sc.by.sickle.pts === 2 * regions, 'Sickle: 1 per region x 2 cards (two Governors)');
 ok(sc.by.wing.pts === 1 * 6, 'Wing: 2 per kind of good (3 kinds) x 1 card');
-ok(sc.by.shield.pts === 2 * 4, 'Shield: 2 per colonist on the map (2) x 2 cards (Herald + Settler)');
+ok(sc.by.shield.pts === 4, 'Shield: 2 per colonist on the map (2) x 1 card (Herald)');
 // game end
 G = fresh(); G.deck = []; G.disp = [G.disp[0]]; G.pl[0].goods = { brick: 2, food: 2, tool: 2, wine: 1, cloth: 1 };
 playAct(G, 'sen'); VT.performMove(G, { t: 'buy', s: 0 });

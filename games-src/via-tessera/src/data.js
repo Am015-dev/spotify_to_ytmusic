@@ -6,7 +6,7 @@ VTD.GOODS = ['brick', 'food', 'tool', 'wine', 'cloth'];
 VTD.GOOD_NAME = { brick: 'brick', food: 'grain', tool: 'tools', wine: 'wine', cloth: 'cloth' };
 VTD.PRICE = { brick: 3, food: 4, tool: 5, wine: 6, cloth: 7 };      // storehouse roof prices: buy and sell
 VTD.CITY_COIN = { brick: 1, food: 2, tool: 3, wine: 4, cloth: 5 };  // building coins per house already there + this one
-VTD.BONUS_COIN = { brick: 1, food: 1, tool: 2, wine: 2, cloth: 1 }; // coin side of the region markers [unverified: see rules-notes]
+VTD.BONUS_COIN = { brick: 2, food: 2, tool: 2, wine: 1, cloth: 1 }; // coin side of the region markers (grain, tools, cloth seen on photos; brick and wine follow the pattern: rules-notes)
 VTD.SLOTS = 12; VTD.HOUSES = 15; VTD.DISPLAY = 7; VTD.TRADE_KINDS = 2; VTD.TRIBUNE_FREE = 3; VTD.COLONIST_COINS = 5; VTD.MERCATOR_COINS = 3;
 VTD.LAUREL_VP = 7; VTD.EAGLE_MAX = 15;
 VTD.START_COINS = [5, 6];
@@ -37,14 +37,14 @@ VTD.ACTS = {
   spec: { w: 'Make', n: 'Maker', icon: 'trowel', what: 'Your cities of one good produce' } };
 VTD.SPEC_NAME = { brick: 'Potter', food: 'Reaper', tool: 'Tinker', wine: 'Presser', cloth: 'Dyer' };
 var C = [], mk = function (act, god, cost, deck, extra) { var c = { id: C.length, act: act, god: god, cost: cost || {}, deck: deck }; for (var k in extra || {}) c[k] = extra[k]; c.n = act === 'spec' ? VTD.SPEC_NAME[c.spec] : VTD.ACTS[act].n; C.push(c); return c.id; };
-// starting hand (each player has these 7: one of each role; the Settler is made after the market cards so older card ids stay put)
+// starting hand (each player has these 7, two of them Governors; the second one is made after the market cards so older card ids stay put)
 VTD.START_HAND = [mk('trib', 'shield', {}, 0), mk('arch', 'eagle', {}, 0), mk('pref', 'sickle', {}, 0), mk('merc', 'wing', {}, 0, { coins: 3 }), mk('dipl', 'eagle', {}, 0), mk('sen', 'hearth', {}, 0)];
 // market deck I (8) and II (7); decks III-V are only for 3+ players and are not part of this 2-player game
 var I = [mk('arch', 'eagle', { tool: 1 }, 1), mk('pref', 'sickle', { wine: 1 }, 1), mk('merc', 'wing', { wine: 1 }, 1, { coins: 5 }), mk('colo', 'shield', { food: 1 }, 1), mk('dipl', 'sickle', { tool: 1 }, 1),
   mk('spec', 'owl', { food: 1 }, 1, { spec: 'brick' }), mk('spec', 'owl', { food: 1, brick: 1 }, 1, { spec: 'food' }), mk('spec', 'owl', { tool: 1, brick: 1 }, 1, { spec: 'tool' })];
 var II = [mk('arch', 'eagle', { tool: 1 }, 2), mk('pref', 'sickle', { wine: 1 }, 2), mk('merc', 'wing', { wine: 1 }, 2, { coins: 5 }), mk('colo', 'shield', { food: 1 }, 2), mk('cons', 'eagle', { cloth: 1 }, 2),
   mk('spec', 'owl', { wine: 1, brick: 1 }, 2, { spec: 'wine' }), mk('spec', 'owl', { cloth: 1, brick: 1 }, 2, { spec: 'cloth' })];
-VTD.START_HAND.push(mk('colo', 'shield', {}, 0));
+VTD.START_HAND.push(mk('pref', 'sickle', {}, 0));   // the second Governor. No Settler here: that one is bought
 VTD.CARDS = C;
 VTD.DECK_STACKS = function (np) { return [I, II]; };
 // city tokens by letter (A 7, B 8, C 10, D 5 cities) [per-letter mix unverified: see rules-notes]

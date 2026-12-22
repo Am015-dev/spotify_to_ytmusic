@@ -29,7 +29,7 @@
     }
     if (name === 'newGame') {
       if (args.seed === undefined && !args.heroes && !args.acts) UI.start();
-      else { EC.E.newGame({ heroes: args.heroes || UI.pick.slice(), acts: args.acts || UI.acts || 1, bless: 1, gentle: (UI.diff || 'g') === 'g' ? 1 : 0, seed: args.seed }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; UI.render(); }
+      else { EC.E.newGame({ heroes: args.heroes || UI.pick.slice(), acts: args.acts || UI.acts || 3, bless: 1, gentle: UI.diff === 'g' ? 1 : 0, seed: args.seed }); UI.sub = ''; UI.mode = 'game'; UI.sel = -1; UI.render(); }
       return { ok: true };
     }
     throw new Error('unknown action ' + name + ' (try list)');
