@@ -28,7 +28,7 @@ const OUT = path.join(__dirname, '..', 'playable-shots', 'w494'); fs.mkdirSync(O
     if (s.scr === 'over' && s.won) { result = 'won the 1-act climb at the boss (deck ' + s.deck + ', HP ' + s.hp + '/' + s.mhp + ')'; bossDone = true; break; }
     if (s.scr === 'over') { result = 'lost on floor ' + s.floor + ' (act ' + s.act + ')' + (inBoss ? ' at the boss' : ''); bossDone = inBoss; break; }
     { const gb = await pg.$('.ec-goal button'); if (gb && await gb.isVisible()) { await T(gb); continue; } }
-    if (s.mode === 'title') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Quick game/); if (q) await T(q); } continue; }
+    if (s.mode === 'title') { if (await pg.$('#play')) await T('#play'); else { const q = await byText('#title button', /^Play$/); if (q) await T(q); } continue; }
     if (s.ov === 'smith' || s.ov === 'remove' || s.ov === 'evpick') { const ok = await pg.$('#upg-ok'); if (ok) { await T(ok); continue; } const c = await pg.$('.ov .grid .card'); if (c) await T(c); continue; }   // upgrade: pick, see the preview, confirm
     if (s.ov) { const x = await pg.$('.ov .x'); if (x) await T(x); continue; }
     if (s.scr === 'map') {
