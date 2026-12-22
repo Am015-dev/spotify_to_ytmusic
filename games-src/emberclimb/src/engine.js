@@ -4,7 +4,7 @@
   function rnd() { var t = G.rs = (G.rs + 0x6D2B79F5) | 0; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function ri(n) { return Math.floor(rnd() * n); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = ri(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function fx(k, w, n, x) { if (G.q.length > 300) G.q.shift(); G.q.push({ k: k, w: w, n: n, x: x }); }
+  function fx(k, w, n, x, b) { if (G.q.length > 300) G.q.shift(); G.q.push({ k: k, w: w, n: n, x: x, b: b || 0 }); }   // b = the part of a hit that Block soaked
   function say(s) { G.msg = s; }
   function has(r) { return G.relics.indexOf(r) >= 0; }
   // ---------- cards
@@ -189,7 +189,7 @@
     if (ATK) { ATK.any = 1; if (ATK.vt[ei] == null) ATK.vt[ei] = st(e, 'vuln') > 0; vul = ATK.vt[ei]; } else vul = st(e, 'vuln') > 0;
     var d = hitCalc(dmgBase(h, base, card), weak, vul);
     var a = Math.min(e.blk, d); e.blk -= a; var real = d - a;
-    fx('dmg', 'e' + G.b.en.indexOf(e), d, a > 0 && real === 0 ? 'blocked' : (st(h, 'str') > 0 ? 'str' : ''));
+    fx('dmg', 'e' + G.b.en.indexOf(e), d, a > 0 && real === 0 ? 'blocked' : (st(h, 'str') > 0 ? 'str' : ''), a);
     if (real > 0) {
       e.hp -= real; e.asleep = 0;
       if (h.pw.envenom) addPoison(e, h.pw.envenom);
@@ -221,7 +221,7 @@
     if (remove) h.orbs.shift();
   }
   function hitRaw(e, d) {
-    if (e.dead || d <= 0) return; var a = Math.min(e.blk, d); e.blk -= a; var real = d - a; fx('dmg', 'e' + G.b.en.indexOf(e), d, '');
+    if (e.dead || d <= 0) return; var a = Math.min(e.blk, d); e.blk -= a; var real = d - a; fx('dmg', 'e' + G.b.en.indexOf(e), d, '', a);
     if (real > 0) { e.hp -= real; e.asleep = 0; if (e.hp <= 0) killE(e); else hurtE(e, real); }
   }
   function setStance(h, s) {
@@ -406,7 +406,7 @@
         for (var i = 0; i < (it.hits || 1); i++) {
           if (t.dead || G.scr !== 'battle') break;
           var dm = hitCalc(it.atk + st(e, 'str') * SC, weak, vul);
-          var a = Math.min(t.blk, dm); fx('hitme', 'h' + G.hs.indexOf(t), dm, a === dm ? 'blocked' : (st(e, 'str') > 0 ? 'str' : ''));
+          var a = Math.min(t.blk, dm); fx('hitme', 'h' + G.hs.indexOf(t), dm, a === dm ? 'blocked' : (st(e, 'str') > 0 ? 'str' : ''), a);
           hurtHero(t, dm);
         }
         if (G.scr === 'battle' && vul && t.st.vuln > 0) t.st.vuln--;
