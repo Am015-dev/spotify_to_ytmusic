@@ -563,5 +563,38 @@ html.ph #barchips .pstrip .st{gap:4px!important;margin-left:0!important}
 #bd{position:relative;min-height:0!important;height:100%!important;max-height:100%!important}#phase{position:absolute;left:8px;top:6px;z-index:3;font-size:14px!important;padding:3px 10px!important}
 }
 html.ph.swcomp #prompt:not(.t2hide){font-size:14px!important;line-height:1.15!important}
+/* phone fixes: offer facts with words, one-row time window, rival quilt, tutorial bar wraps */
+html.ph #offers .offer{padding-left:3px!important;padding-right:3px!important}
+html.ph #offers .offer .ofx{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html.ph #offers .offer .of{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;padding:1px 2px!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;background:#f4ead6!important;border-radius:6px}
+html.ph #offers .offer .of b{font-size:15px!important;font-weight:800!important;min-width:0!important;text-align:left!important;line-height:1.1}
+html.ph #offers .offer .of small{font-size:14px!important;font-weight:600!important;line-height:1.1;white-space:nowrap;text-align:left!important;margin-left:auto;color:#4a3a28}
+html.ph #offers .offer .of svg,html.ph #offers .offer .of img.ic{width:13px!important;height:13px!important;flex:0 0 13px!important}
+html.ph #track{gap:0!important;padding:22px 4px 4px!important;grid-template-rows:auto!important}
+html.ph #track .tc{height:44px!important;min-width:0!important;flex-direction:column!important;gap:1px;padding:0;box-shadow:inset -1px 0 0 #0002}
+html.ph #track .tc .sn{font-size:14px!important;font-weight:800;line-height:1;color:#3a2a18}
+html.ph #track .tc img.ic,html.ph #track .tc svg{width:20px!important;height:20px!important;max-width:20px!important}
+html.ph #track .tc:not(.tstart):not(.tend)::after{content:none!important}
+html.ph #track .tk{width:30px!important;height:30px!important;border-width:3px!important}
+html.ph #track .tk .tkn{font-size:14px!important;padding:1px 5px!important}
+#phase.theirs{background:#a8432f!important;color:#fff!important;border-color:#f3c9bd!important}
+.qframe.theirs{background:#a8432f!important;background-image:none!important;padding:6px!important;border-radius:10px}
+.qframe.slide-bot{animation:qfb .45s ease-out both}.qframe.slide-top{animation:qft .45s ease-out both}
+@keyframes qfb{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+@keyframes qft{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qframe.slide-bot,.qframe.slide-top{animation:none!important}}
+/* lesson: both score plates stack beside the banner, so it never covers the rival's */
+html.ph.swtut .gx-bar #barchips{flex:0 0 auto!important}
+html.ph.swtut .gx-bar #barchips #pills{flex-direction:column!important;gap:2px!important;align-items:stretch}
+html.ph.swtut .gx-bar #barchips .pstrip{height:23px!important;min-height:23px!important;border-width:1px!important;border-left-width:6px!important;justify-content:flex-start}
+@media (min-width:1024px){html #offers.ring>.offer:not(.up) .ofx{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;gap:4px!important;width:auto!important}
+html #offers.ring>.offer:not(.up) .of{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:0 3px!important;padding:3px 3px!important;min-width:0!important}
+html #offers.ring>.offer:not(.up) .of small{flex-basis:100%;text-align:center!important;font-size:16px!important;font-weight:700!important}
+html #offers.ring>.offer:not(.up) .of svg,html #offers.ring>.offer:not(.up) .of img.ic{width:20px!important;height:20px!important}}
+html.ph #offers .offer .of{padding-left:0!important;padding-right:0!important;gap:1px!important}
+html.ph #offers .offer .of b,html.ph #offers .offer .of small{flex:0 0 auto!important;letter-spacing:-.3px}
+@media (max-width:389px){html.ph #offers .offer .of svg,html.ph #offers .offer .of img.ic{width:11px!important;height:11px!important;flex:0 0 11px!important}html.ph #offers .offer .of small{letter-spacing:-.6px}}
+/* short PC screens: word beside the number, so Up next stays on screen */
+@media (min-width:1024px) and (max-height:700px){html #offers.ring>.offer:not(.up) .of{flex-wrap:nowrap!important}html #offers.ring>.offer:not(.up) .of small{flex-basis:auto!important;font-size:14px!important}html #offers.ring>.offer:not(.up) .of svg,html #offers.ring>.offer:not(.up) .of img.ic{display:none!important}}
 </style>
 </head>
