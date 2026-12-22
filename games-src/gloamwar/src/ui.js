@@ -533,9 +533,8 @@ function showResult() {
 function showTitle() { clearTimeout(UI.timer); UI.due = 0; try { if (window.TUT) TUT.stop(); } catch (e) { } closeSheet(); battleClose(); $('#res').classList.remove('on'); $('#title').classList.add('on'); document.body.classList.add('scr-on'); tutMenu(); }
 function nextWar(id) { var i = WARS.findIndex(function (w) { return w.id === id; }); return WARS[(i + 1) % WARS.length].id; }
 function startWar(id, side) {   // the short war from one of its starts (id), or the full war (null), which is the published game: every nation at its first day, no turn limit
-  startGame({ side: side || UI.side, level: UI.level, war: id }); var w = WARS.filter(function (x) { return x.id === id; })[0], d = UI.side === 'D'; if (!window.T2) return;
-  T2.zoom('<div class="scard warin"><h3>' + (w ? w.n : 'The full war') + '</h3><p>' + (w ? w.line : 'It begins on the first day. Most nations still sleep.') + '</p><p><b>You are the ' + (d ? 'Empire' : 'Night Court') + '.</b> You win in one of two ways:</p><ul>' + (d ? '<li>Bring the relic to the Furnace, ' + (SIMPLE.track().n - SIMPLE.track().w) + ' steps away.</li><li>Take enemy strongholds worth 4 points.</li>' : '<li>Corrupt the relic to 12. It has ' + G.F.taint + '.</li><li>Take cities worth 10 points. You have ' + vpOf(G, 'G') + '.</li>') + '</ul><button type="button" class="phdo" id="warGo">Begin</button></div>', null);
-  document.getElementById('warGo').onclick = function (e) { e.stopPropagation(); T2.zoomClose(); };
+  startGame({ side: side || UI.side, level: UI.level, war: id }); var w = WARS.filter(function (x) { return x.id === id; })[0]; if (!window.T2) return;
+  TN.aim(w ? w.n + '. ' + w.line : '');
 }
 function tutMenu() { var sv = ls('gw-save'); if (sv && sv.G && sv.G.v !== 2) { ls('gw-save', null); sv = null; }   // a war saved on the old map cannot go on
   $('#contRow').style.display = sv && sv.G && !sv.G.win ? '' : 'none'; }

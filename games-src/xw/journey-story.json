@@ -1,91 +1,436 @@
 {
-"cast": {"kael": "Kael", "brecken": "Marshal Brecken", "quill": "Quill", "slate": "Slate", "knife": "Knifepoint", "drill": "Drill pilot", "hammer": "Hammer Lead", "nightjar": "Nightjar", "hex": "Hex", "sorin": "Sorin Vael", "wailer": "Wailer", "varn": "Varn Kessik", "tracker": "The Tracker", "kira": "Kira Scald", "joren": "Captain Joren", "tarn": "Tarn Vessor", "castigan": "Lord Castigan", "mother": "Slate's mother"},
-"bg": ["station", "belt", "wreck", "rift"],
-"scenes": {
-"open": {"bg": "station", "cast": "kael@22 brecken@72", "lines": [
-"brecken: One: you guard a crate. Two: you bring it through the Crown Rift. | brecken!point",
-"kael: Fine. What is in it?",
-"brecken: Four: you leave at dawn. | brecken!nod",
-"kael: What happened to three? | kael!shrug",
-"quill: One crate, fragile, this side up. Sign here. | +quill@48 quill>crate",
-"kael(oh): It hums. | kael!jump",
-"quill: The form does not mention humming. So it does not hum. | quill!nod",
-"brecken: Every Armada ship will want it. Good luck, Varro. | -brecken>"]},
-"r2": {"bg": "belt", "cast": "kael@22 quill@50 brecken@80", "lines": [
-"quill: Ships damaged: several. Crate damaged: no. We are very lucky. | quill>crate",
-"kael: Nobody is that lucky. They are missing it on purpose.",
-"brecken: One: fly. Two: do not think. | brecken!point",
-"kael: And three is still missing.",
-"brecken(cross): Four: the belt is full of bombers. Move. | -brecken>",
-"quill: It hums louder today. I have made a new line on the form. | quill!shrug"]},
-"r3": {"bg": "wreck", "cast": "kael@24 quill@50", "lines": [
-"kael: A lamp. They chase us across half the sky for a lamp. | quill>lamp",
-"quill: Contents: one lamp, large. Value: none stated.",
-"kael: Then why does Brecken tell us to keep the lid shut?",
-"slate: Is that it? It is smaller than I remember. | +slate@82 slate!point",
-"kael(oh): You have seen it before? | kael!point",
-"slate(oh): No! Never! I am the greatest liar in the Armada! | slate!jump",
-"slate: Wait. I said that wrong. | -slate>"]},
-"r4": {"bg": "rift", "cast": "kael@22 brecken@74", "lines": [
-"kael: Kira opened the gate and said: ask your Marshal who lit it last. | kael!point",
-"brecken(flat): One: the storm is bad today.",
-"kael: Marshal.",
-"brecken: Two. Two is also the storm. | ~brecken",
-"quill: The lamp is glowing. It did that by itself. | +quill@48 quill>lamp",
-"brecken(sad): It knows where it is. | -brecken>"]},
-"end": {"bg": "rift", "cast": "kael@18 quill@40 castigan@80", "lines": [
-"quill: Delivered: one lamp. Ten years late. Sign here. | quill>lamp",
-"castigan: Three thousand, six hundred and fifty-two days. | castigan!bow",
-"castigan: Go. All of you. I count you out, and I go last. | castigan!point",
-"slate: I am the first one through! The fastest! The bravest! | +slate@60 slate!cheer",
-"mother: You are late. Sit down. | -castigan +mother@82 mother>pot",
-"slate(sad): Yes, Mum. | slate!hug",
-"brecken: One: I was wrong. There is no two. | -slate -mother +brecken@66",
-"knife: Range zero, Varro. That is a handshake. | -brecken +knife@64 knife!nod",
-"kael: Quiet job, she said. | kael!shrug",
-"quill: There is another crate. This one ticks. | knife@84 quill>crate",
-"kael(oh): No. ... What is in it? | kael!jump"]}
-},
-"stops": {
-"c1": {"foe": "drill", "pre": "open", "before": ["brecken: One Armada scout is circling the station. No rocks out there. | brecken!point", "kael: Then I will practise on him."], "cast": "kael@22 brecken@50 drill@80",
-"won": ["drill: You could have hit the crate too. I would never. | drill!shrug", "kael: Why not? Hello?"], "close": "drill: One more shot and I had you. Mind the crate.", "big": "drill(oh): Is that thing fast! Mind the crate!", "lost": "drill: I won? Please do not tell anyone, they will expect it again."},
-"c2": {"foe": "slate", "before": ["slate: Tremble! I am Slate, the greatest pilot of the Armada! | slate!cheer", "drill: He is not. | +drill@92", "slate: Come to range 1 and say that! | slate!point"],
-"won": ["slate(oh): That was range 1! Range 1 hurts! | slate!jump", "slate: What time is it on Harrow? Supper time? I only ask. | slate!hide"], "close": "slate: I nearly had you! The greatest nearly of all time!", "big": "slate(oh): I was not ready! Nobody saw that, yes?", "lost": "slate: I won? I won! Mother will never believe this!"},
-"c3": {"foe": "drill", "before": ["brecken: One: mind the rocks. Two: lock first, then the torpedo. Four: go. | brecken!point", "kael: You did it again.", "brecken(cross): Did what?"], "cast": "kael@22 brecken@50 drill@80",
-"won": ["quill: A rock hit the crate. The Armada pilot said sorry to it. | -brecken +quill@50 quill>crate", "kael: To the crate?"], "close": "brecken: That was one rock too close, Varro.", "big": "brecken: One: good. Two: very good.", "lost": "brecken: The rocks do not move, Varro. You do. Again."},
-"n1": {"foe": "slate", "before": ["quill: I fly the shuttle. It goes slowly and it does not shoot. | quill!nod", "kael: And if they hit you?", "quill: Then you were not beside me. It is on the form. | quill>form", "slate: Surrender the crate! Gently! Do not drop it! | slate!jump"],
-"won": ["quill: Forty shots. None at the crate. We are lucky. | quill>crate", "kael: Slate shouted 'gently' at me."], "close": "quill: Arrived. One wing is late.", "big": "quill: Arrived early. There is no box for early.", "lost": "quill: Not delivered. That is a word I do not like. Again."},
-"c4": {"foe": "knife", "before": ["knife: Range 3: you see me. Range 2: you worry. Range 1: goodbye. | knife!point", "kael: You could also shoot the crate and go home.", "knife(cross): I am ordered to miss that box. Me! To miss! | knife!jump"],
-"won": ["knife: You fly like somebody who does not know what he carries.", "kael: I do not.", "knife(oh): She did not tell you? | knife!laugh"], "close": "knife: One hit. That was an honest fight.", "big": "knife(oh): Range 1. And it was my range 1.", "lost": "knife: Goodbye, as I said. Come back when you can fly."},
-"c5": {"foe": "hammer", "before": ["hammer: Hammer flies straight. Hammer does not turn. | hammer!hips", "kael: Why not?", "hammer: Hammer missed the turn home once. Now Hammer is careful."],
-"won": ["kael: Which turn home?", "hammer(sad): There is only one. It is dark now. | hammer!shrug"], "close": "hammer: Hammer is dented. So are you.", "big": "hammer(oh): Hammer should have turned.", "lost": "hammer: Straight on. Works every time. Try from the side, little one."},
-"n2": {"foe": "nightjar", "before": ["brecken: One: you get a wingman. Two: the better pilot moves last.", "kael: Who is the better pilot?", "brecken: That is why there are two of you. | brecken!laugh"], "cast": "kael@22 brecken@48 nightjar@80",
-"won": ["nightjar: Your friend waited for you. Nobody has waited for us in ten years."], "close": "nightjar(sad): So close. And still nobody waiting.", "big": "nightjar(oh): You two fly like one.", "lost": "nightjar: You flew alone, both of you. Try it together."},
-"n3": {"foe": "knife", "before": ["quill: Engine: broken. Speed: slow or slower. Repair: round 5. | quill>spanner", "knife: Your drive is out, Varro. I could end this now. | knife!point", "kael: And will you?", "knife: I will try. I will hate it."],
-"won": ["knife: Good. A win against a broken ship is no win. | knife!nod", "knife: I left you the rocks to hide in. You did not hear that. | knife!hide"], "close": "knife: You left with smoke on every side. I counted.", "big": "knife(oh): Gone? With half an engine?", "lost": "knife(sad): That was not honest. Take the ship back. Again."},
-"c6": {"foe": "hex", "before": ["hex: You will not be able to concentrate. | hex!point", "kael: Why should I not be able to", "hex: You see? | hex!laugh"],
-"won": ["hex: I dreamt of a light last night. Then you came, with that box.", "kael: What is in the box?", "hex: You have not looked? And they call me strange. | hex!shrug"], "close": "hex: One more bad thought and you were mine.", "big": "hex(oh): You did not think at all! That is cheating!", "lost": "hex: You were thinking about losing. I could hear it."},
-"c7": {"foe": "sorin", "before": ["sorin: A hard turn hurts. I like it. It keeps me awake. | sorin!bow", "sorin: Give me the crate, and I will let you keep your ship.", "quill: He would have to sign. | quill>crate"],
-"won": ["quill(oh): The crate! It fell! It is open! | quill!jump", "kael(oh): That is no weapon. That is a lamp. | quill>lamp", "sorin(sad): Careful. Please. It is the only one."], "close": "sorin: By one hair, Varro. Look out, the crate!", "big": "sorin(oh): Ten years, and nobody did that to me. Look out, the crate!", "lost": "sorin: You flew well. You turned too kindly. Again?"},
-"c9": {"foe": "wailer", "before": ["wailer: BRING BACK THE LAMP! | wailer!jump", "quill: He is loud. I shall fly, you shall keep me whole. | quill>lamp", "kael: He said bring back."],
-"won": ["kael: Bring it back where, Wailer?", "wailer: HOME! WHERE ELSE? | wailer!shrug"], "close": "quill: One courier, slightly used.", "big": "wailer: I HAVE NO WORDS!", "lost": "quill: The form says: courier must arrive. I did not. Again."},
-"n4": {"foe": "varn", "before": ["varn: These wrecks are ours. They tried the Rift without a light. | varn!point", "kael(sad): All of them?", "varn: Your bombers shoot in every direction. So does my temper. | varn!hips"],
-"won": ["varn: Leave the wrecks as they are. Somebody painted names on them.", "kael: We will fly around."], "close": "varn: We are both nearly wrecks now.", "big": "varn(oh): Old iron, and it still bites.", "lost": "varn: One more wreck for the field. No, get up. Again."},
-"n5": {"foe": "slate", "before": ["slate: We only want the old star maps! The best thieves ever! | slate>radio", "kael: Maps of what?", "slate(oh): Of nothing! Of the way ho... of nothing! | slate!hide"],
-"won": ["slate(sad): Now I still do not know how far it is.", "kael: To what?", "slate: Supper. It has been ready for ten years. | slate!shrug"], "close": "slate: I had the maps in my hand! In this one!", "big": "slate(oh): The worst day of the best thief!", "lost": "slate: Ha! We have the maps! They are ... all wrong. Try again, please."},
-"n6": {"foe": "tracker", "before": ["quill: They lent us a freighter. Big, slow, eight seats, no brakes. | quill!cheer", "tracker: I hunt one thing. The one who took the lamp. | tracker!point", "kael: I did not take it. It was given to me."],
-"won": ["tracker: Then I hunted the wrong ship. By whom was it given?", "kael: By my Marshal."], "close": "quill: Freighter returned. Bring glue.", "big": "tracker(oh): That thing can turn?", "lost": "tracker: Big target. Easy day. Turn sooner."},
-"c8": {"foe": "kira", "before": ["kira: I guard the gate. I shoot forwards and backwards. I have time. | kira!hips", "kael: You keep us out.", "kira: Out? Is that what they told you? | kira!laugh"],
-"won": ["kira: Pass. I was never here to keep you out.", "kira: Ask your Marshal who lit that lamp last. And who put it out. | kira!point"], "close": "kira: You found the one second I looked away.", "big": "kira(oh): Front and rear, and you came from neither.", "lost": "kira: I have time, Varro. Ten years so far. Again."},
-"n7": {"foe": "joren", "cast": "kael@22 brecken@50 joren@80", "before": ["kael: Who took the lamp, Marshal? | kael!point", "brecken: One: it was the war. Two: it was one night. Four", "brecken(sad): Three. I took it. Three was: do not open the crate. | brecken!hide", "joren: Four hundred of us were on this side when it went dark. | joren!point"],
-"won": ["kael: They never blocked our way. They cannot find theirs.", "brecken(sad): I wanted you to carry it back. I could not say why."], "close": "joren: So near. We are always so near.", "big": "joren(oh): You are angry. Not at me, I think.", "lost": "joren: Your head is not here. Mine would not be either."},
-"n8": {"foe": "tarn", "before": ["quill: Return to sender. My favourite kind. | quill>lamp", "tarn: A trick. She stole it, and now she sends it back? | tarn!point", "kael: I would not believe it either.", "quill: Then stay beside me. All the way."],
-"won": ["tarn: You did not turn round. Not once.", "tarn: I will tell Castigan. He will not believe me. | tarn!bow"], "close": "quill: Arrived. I am holding the door on with my foot.", "big": "quill: Arrived. Not one scratch. I have checked twice.", "lost": "quill: Not returned. Not yet. Again."},
-"n9": {"foe": "slate", "before": ["slate: The whole squadron is here! We are the finest! We are ... quite scared. | slate!jump", "kael: Then let us through!", "slate: Lord Castigan says no gifts. The last gift was very dark."],
-"won": ["slate: Between us: could you win again? Against him? | slate!hide", "slate: She made soup. It must be thick by now."], "close": "slate: The greatest battle ever! I was in it! At the back!", "big": "slate(oh): All seven of us? At once?", "lost": "slate: We won. Why is nobody cheering?"},
-"n10": {"foe": "knife", "before": ["knife: One ship each. No orders. Nobody misses on purpose. | knife!bow", "kael: Why now?", "knife: I trust what I see at range 1. Let me look at you."],
-"won": ["knife: All right. I believe you. | knife!nod", "knife: Tomorrow I fly on your side. I will complain the whole way."], "close": "knife: One hit apart. That is the honest one.", "big": "knife(oh): You held back at the gate. All this time!", "lost": "knife: Mine. But I still want to believe you. Again."},
-"c10": {"foe": "castigan", "before": ["castigan: Day three thousand, six hundred and fifty-two. | castigan!nod", "kael: I bring the lamp back.", "castigan: Your people said that word before: bring. I follow only who can beat me. | castigan!point", "knife: Then hurry up and beat him. | +knife@42"],
-"won": ["castigan: You could have fired once more. You did not.", "castigan: Light it. | castigan!bow"], "close": "castigan: By one shot. I counted. It was enough.", "big": "castigan(oh): I had not planned for this. I plan for everything.", "lost": "castigan: No. I have four hundred to bring home. Convince me."}
-}
+ "cast": {
+  "kael": "Kael",
+  "brecken": "Marshal Brecken",
+  "quill": "Quill",
+  "slate": "Slate",
+  "knife": "Knifepoint",
+  "drill": "Drill pilot",
+  "hammer": "Hammer Lead",
+  "nightjar": "Nightjar",
+  "hex": "Hex",
+  "sorin": "Sorin Vael",
+  "wailer": "Wailer",
+  "varn": "Varn Kessik",
+  "tracker": "The Tracker",
+  "kira": "Kira Scald",
+  "joren": "Captain Joren",
+  "tarn": "Tarn Vessor",
+  "castigan": "Lord Castigan",
+  "mother": "Slate's mother"
+ },
+ "bg": [
+  "station",
+  "belt",
+  "wreck",
+  "rift"
+ ],
+ "scenes": {
+  "open": {
+   "bg": "station",
+   "cast": "kael@22 brecken@72",
+   "lines": [
+    "brecken: One: you guard a crate. Two: you bring it through the Crown Rift. | brecken!point",
+    "kael: Fine. What is in it?",
+    "brecken: Four: you leave at dawn. | brecken!nod",
+    "kael: What happened to three? | kael!shrug",
+    "quill: One crate, fragile, this side up. Sign here. | +quill@48 quill>crate",
+    "kael(oh): It hums. | kael!jump",
+    "quill: The form does not mention humming. So it does not hum. | quill!nod",
+    "brecken: Every Armada ship will want it. Good luck, Varro. | -brecken>"
+   ]
+  },
+  "r2": {
+   "bg": "belt",
+   "cast": "kael@22 quill@50 brecken@80",
+   "lines": [
+    "quill: Ships damaged: several. Crate damaged: no. We are very lucky. | quill>crate",
+    "kael: Nobody is that lucky. They are missing it on purpose.",
+    "brecken: One: fly. Two: do not think. | brecken!point",
+    "kael: And three is still missing.",
+    "brecken(cross): Four: the belt is full of bombers. Move. | -brecken>",
+    "quill: It hums louder today. I have made a new line on the form. | quill!shrug"
+   ]
+  },
+  "r3": {
+   "bg": "wreck",
+   "cast": "kael@24 quill@50",
+   "lines": [
+    "kael: A lamp. They chase us across half the sky for a lamp. | quill>lamp",
+    "quill: Contents: one lamp, large. Value: none stated.",
+    "kael: Then why does Brecken tell us to keep the lid shut?",
+    "slate: Is that it? It is smaller than I remember. | +slate@82 slate!point",
+    "kael(oh): You have seen it before? | kael!point",
+    "slate(oh): No! Never! I am the greatest liar in the Armada! | slate!jump",
+    "slate: Wait. I said that wrong. | -slate>"
+   ]
+  },
+  "r4": {
+   "bg": "rift",
+   "cast": "kael@22 brecken@74",
+   "lines": [
+    "kael: Kira opened the gate and said: ask your Marshal who lit it last. | kael!point",
+    "brecken(flat): One: the storm is bad today.",
+    "kael: Marshal.",
+    "brecken: Two. Two is also the storm. | ~brecken",
+    "quill: The lamp is glowing. It did that by itself. | +quill@48 quill>lamp",
+    "brecken(sad): It knows where it is. | -brecken>"
+   ]
+  },
+  "end": {
+   "bg": "rift",
+   "cast": "kael@18 quill@40 castigan@80",
+   "lines": [
+    "quill: Delivered: one lamp. Ten years late. Sign here. | quill>lamp",
+    "castigan: Three thousand, six hundred and fifty-two days. | castigan!bow",
+    "castigan: Go. All of you. I count you out, and I go last. | castigan!point",
+    "slate: I am the first one through! The fastest! The bravest! | +slate@60 slate!cheer",
+    "mother: You are late. Sit down. | -castigan +mother@82 mother>pot",
+    "slate(sad): Yes, Mum. | slate!hug",
+    "brecken: One: I was wrong. There is no two. | -slate -mother +brecken@66",
+    "knife: Range zero, Varro. That is a handshake. | -brecken +knife@64 knife!nod",
+    "kael: Quiet job, she said. | kael!shrug",
+    "quill: There is another crate. This one ticks. | knife@84 quill>crate",
+    "kael(oh): No. ... What is in it? | kael!jump"
+   ]
+  }
+ },
+ "stops": {
+  "c1": {
+   "foe": "drill",
+   "pre": "open",
+   "before": [
+    "brecken: One Armada scout is circling the station. No rocks out there. | brecken!point",
+    "kael: Then I will practise on him."
+   ],
+   "cast": "kael@22 brecken@50 drill@80",
+   "won": [
+    "drill: You could have hit the crate too. I would never. | drill!shrug",
+    "kael: Why not? Hello?"
+   ],
+   "close": "drill: One more shot and I had you. Mind the crate.",
+   "big": "drill(oh): Is that thing fast! Mind the crate!",
+   "lost": "drill: I won? Please do not tell anyone, they will expect it again.",
+   "bg": "station"
+  },
+  "c2": {
+   "foe": "slate",
+   "before": [
+    "slate: Tremble! I am Slate, the greatest pilot of the Armada! | slate!cheer",
+    "drill: He is not. | +drill@92",
+    "slate: Come to range 1 and say that! | slate!point"
+   ],
+   "won": [
+    "slate(oh): That was range 1! Range 1 hurts! | slate!jump",
+    "slate: What time is it on Harrow? Supper time? I only ask. | slate!hide"
+   ],
+   "close": "slate: I nearly had you! The greatest nearly of all time!",
+   "big": "slate(oh): I was not ready! Nobody saw that, yes?",
+   "lost": "slate: I won? I won! Mother will never believe this!",
+   "bg": "station"
+  },
+  "c3": {
+   "foe": "drill",
+   "before": [
+    "brecken: One: mind the rocks. Two: lock first, then the torpedo. Four: go. | brecken!point",
+    "kael: You did it again.",
+    "brecken(cross): Did what?"
+   ],
+   "cast": "kael@22 brecken@50 drill@80",
+   "won": [
+    "quill: A rock hit the crate. The Armada pilot said sorry to it. | -brecken +quill@50 quill>crate",
+    "kael: To the crate?"
+   ],
+   "close": "brecken: That was one rock too close, Varro.",
+   "big": "brecken: One: good. Two: very good.",
+   "lost": "brecken: The rocks do not move, Varro. You do. Again.",
+   "bg": "station"
+  },
+  "n1": {
+   "foe": "slate",
+   "before": [
+    "quill: I fly the shuttle. It goes slowly and it does not shoot. | quill!nod",
+    "kael: And if they hit you?",
+    "quill: Then you were not beside me. It is on the form. | quill>form",
+    "slate: Surrender the crate! Gently! Do not drop it! | slate!jump"
+   ],
+   "won": [
+    "quill: Forty shots. None at the crate. We are lucky. | quill>crate",
+    "kael: Slate shouted 'gently' at me."
+   ],
+   "close": "quill: Arrived. One wing is late.",
+   "big": "quill: Arrived early. There is no box for early.",
+   "lost": "quill: Not delivered. That is a word I do not like. Again.",
+   "bg": "station"
+  },
+  "c4": {
+   "foe": "knife",
+   "before": [
+    "knife: Range 3: you see me. Range 2: you worry. Range 1: goodbye. | knife!point",
+    "kael: You could also shoot the crate and go home.",
+    "knife(cross): I am ordered to miss that box. Me! To miss! | knife!jump"
+   ],
+   "won": [
+    "knife: You fly like somebody who does not know what he carries.",
+    "kael: I do not.",
+    "knife(oh): She did not tell you? | knife!laugh"
+   ],
+   "close": "knife: One hit. That was an honest fight.",
+   "big": "knife(oh): Range 1. And it was my range 1.",
+   "lost": "knife: Goodbye, as I said. Come back when you can fly.",
+   "bg": "station"
+  },
+  "c5": {
+   "foe": "hammer",
+   "before": [
+    "hammer: Hammer flies straight. Hammer does not turn. | hammer!hips",
+    "kael: Why not?",
+    "hammer: Hammer missed the turn home once. Now Hammer is careful."
+   ],
+   "won": [
+    "kael: Which turn home?",
+    "hammer(sad): There is only one. It is dark now. | hammer!shrug"
+   ],
+   "close": "hammer: Hammer is dented. So are you.",
+   "big": "hammer(oh): Hammer should have turned.",
+   "lost": "hammer: Straight on. Works every time. Try from the side, little one.",
+   "bg": "belt",
+   "pre": "r2"
+  },
+  "n2": {
+   "foe": "nightjar",
+   "before": [
+    "brecken: One: you get a wingman. Two: the better pilot moves last.",
+    "kael: Who is the better pilot?",
+    "brecken: That is why there are two of you. | brecken!laugh"
+   ],
+   "cast": "kael@22 brecken@48 nightjar@80",
+   "won": [
+    "nightjar: Your friend waited for you. Nobody has waited for us in ten years."
+   ],
+   "close": "nightjar(sad): So close. And still nobody waiting.",
+   "big": "nightjar(oh): You two fly like one.",
+   "lost": "nightjar: You flew alone, both of you. Try it together.",
+   "bg": "belt"
+  },
+  "n3": {
+   "foe": "knife",
+   "before": [
+    "quill: Engine: broken. Speed: slow or slower. Repair: round 5. | quill>spanner",
+    "knife: Your drive is out, Varro. I could end this now. | knife!point",
+    "kael: And will you?",
+    "knife: I will try. I will hate it."
+   ],
+   "won": [
+    "knife: Good. A win against a broken ship is no win. | knife!nod",
+    "knife: I left you the rocks to hide in. You did not hear that. | knife!hide"
+   ],
+   "close": "knife: You left with smoke on every side. I counted.",
+   "big": "knife(oh): Gone? With half an engine?",
+   "lost": "knife(sad): That was not honest. Take the ship back. Again.",
+   "bg": "belt"
+  },
+  "c6": {
+   "foe": "hex",
+   "before": [
+    "hex: You will not be able to concentrate. | hex!point",
+    "kael: Why should I not be able to",
+    "hex: You see? | hex!laugh"
+   ],
+   "won": [
+    "hex: I dreamt of a light last night. Then you came, with that box.",
+    "kael: What is in the box?",
+    "hex: You have not looked? And they call me strange. | hex!shrug"
+   ],
+   "close": "hex: One more bad thought and you were mine.",
+   "big": "hex(oh): You did not think at all! That is cheating!",
+   "lost": "hex: You were thinking about losing. I could hear it.",
+   "bg": "belt"
+  },
+  "c7": {
+   "foe": "sorin",
+   "before": [
+    "sorin: A hard turn hurts. I like it. It keeps me awake. | sorin!bow",
+    "sorin: Give me the crate, and I will let you keep your ship.",
+    "quill: He would have to sign. | quill>crate"
+   ],
+   "won": [
+    "quill(oh): The crate! It fell! It is open! | quill!jump",
+    "kael(oh): That is no weapon. That is a lamp. | quill>lamp",
+    "sorin(sad): Careful. Please. It is the only one."
+   ],
+   "close": "sorin: By one hair, Varro. Look out, the crate!",
+   "big": "sorin(oh): Ten years, and nobody did that to me. Look out, the crate!",
+   "lost": "sorin: You flew well. You turned too kindly. Again?",
+   "bg": "belt"
+  },
+  "c9": {
+   "foe": "wailer",
+   "before": [
+    "wailer: BRING BACK THE LAMP! | wailer!jump",
+    "quill: He is loud. I shall fly, you shall keep me whole. | quill>lamp",
+    "kael: He said bring back."
+   ],
+   "won": [
+    "kael: Bring it back where, Wailer?",
+    "wailer: HOME! WHERE ELSE? | wailer!shrug"
+   ],
+   "close": "quill: One courier, slightly used.",
+   "big": "wailer: I HAVE NO WORDS!",
+   "lost": "quill: The form says: courier must arrive. I did not. Again.",
+   "bg": "wreck",
+   "pre": "r3"
+  },
+  "n4": {
+   "foe": "varn",
+   "before": [
+    "varn: These wrecks are ours. They tried the Rift without a light. | varn!point",
+    "kael(sad): All of them?",
+    "varn: Your bombers shoot in every direction. So does my temper. | varn!hips"
+   ],
+   "won": [
+    "varn: Leave the wrecks as they are. Somebody painted names on them.",
+    "kael: We will fly around."
+   ],
+   "close": "varn: We are both nearly wrecks now.",
+   "big": "varn(oh): Old iron, and it still bites.",
+   "lost": "varn: One more wreck for the field. No, get up. Again.",
+   "bg": "wreck"
+  },
+  "n5": {
+   "foe": "slate",
+   "before": [
+    "slate: We only want the old star maps! The best thieves ever! | slate>radio",
+    "kael: Maps of what?",
+    "slate(oh): Of nothing! Of the way ho... of nothing! | slate!hide"
+   ],
+   "won": [
+    "slate(sad): Now I still do not know how far it is.",
+    "kael: To what?",
+    "slate: Supper. It has been ready for ten years. | slate!shrug"
+   ],
+   "close": "slate: I had the maps in my hand! In this one!",
+   "big": "slate(oh): The worst day of the best thief!",
+   "lost": "slate: Ha! We have the maps! They are ... all wrong. Try again, please.",
+   "bg": "wreck"
+  },
+  "n6": {
+   "foe": "tracker",
+   "before": [
+    "quill: They lent us a freighter. Big, slow, eight seats, no brakes. | quill!cheer",
+    "tracker: I hunt one thing. The one who took the lamp. | tracker!point",
+    "kael: I did not take it. It was given to me."
+   ],
+   "won": [
+    "tracker: Then I hunted the wrong ship. By whom was it given?",
+    "kael: By my Marshal."
+   ],
+   "close": "quill: Freighter returned. Bring glue.",
+   "big": "tracker(oh): That thing can turn?",
+   "lost": "tracker: Big target. Easy day. Turn sooner.",
+   "bg": "wreck"
+  },
+  "c8": {
+   "foe": "kira",
+   "before": [
+    "kira: I guard the gate. I shoot forwards and backwards. I have time. | kira!hips",
+    "kael: You keep us out.",
+    "kira: Out? Is that what they told you? | kira!laugh"
+   ],
+   "won": [
+    "kira: Pass. I was never here to keep you out.",
+    "kira: Ask your Marshal who lit that lamp last. And who put it out. | kira!point"
+   ],
+   "close": "kira: You found the one second I looked away.",
+   "big": "kira(oh): Front and rear, and you came from neither.",
+   "lost": "kira: I have time, Varro. Ten years so far. Again.",
+   "bg": "wreck"
+  },
+  "n7": {
+   "foe": "joren",
+   "cast": "kael@22 brecken@50 joren@80",
+   "before": [
+    "kael: Who took the lamp, Marshal? | kael!point",
+    "brecken: One: it was the war. Two: it was one night. Four",
+    "brecken(sad): Three. I took it. Three was: do not open the crate. | brecken!hide",
+    "joren: Four hundred of us were on this side when it went dark. | joren!point"
+   ],
+   "won": [
+    "kael: They never blocked our way. They cannot find theirs.",
+    "brecken(sad): I wanted you to carry it back. I could not say why."
+   ],
+   "close": "joren: So near. We are always so near.",
+   "big": "joren(oh): You are angry. Not at me, I think.",
+   "lost": "joren: Your head is not here. Mine would not be either.",
+   "bg": "rift",
+   "pre": "r4"
+  },
+  "n8": {
+   "foe": "tarn",
+   "before": [
+    "quill: Return to sender. My favourite kind. | quill>lamp",
+    "tarn: A trick. She stole it, and now she sends it back? | tarn!point",
+    "kael: I would not believe it either.",
+    "quill: Then stay beside me. All the way."
+   ],
+   "won": [
+    "tarn: You did not turn round. Not once.",
+    "tarn: I will tell Castigan. He will not believe me. | tarn!bow"
+   ],
+   "close": "quill: Arrived. I am holding the door on with my foot.",
+   "big": "quill: Arrived. Not one scratch. I have checked twice.",
+   "lost": "quill: Not returned. Not yet. Again.",
+   "bg": "rift"
+  },
+  "n9": {
+   "foe": "slate",
+   "before": [
+    "slate: The whole squadron is here! We are the finest! We are ... quite scared. | slate!jump",
+    "kael: Then let us through!",
+    "slate: Lord Castigan says no gifts. The last gift was very dark."
+   ],
+   "won": [
+    "slate: Between us: could you win again? Against him? | slate!hide",
+    "slate: She made soup. It must be thick by now."
+   ],
+   "close": "slate: The greatest battle ever! I was in it! At the back!",
+   "big": "slate(oh): All seven of us? At once?",
+   "lost": "slate: We won. Why is nobody cheering?",
+   "bg": "rift"
+  },
+  "n10": {
+   "foe": "knife",
+   "before": [
+    "knife: One ship each. No orders. Nobody misses on purpose. | knife!bow",
+    "kael: Why now?",
+    "knife: I trust what I see at range 1. Let me look at you."
+   ],
+   "won": [
+    "knife: All right. I believe you. | knife!nod",
+    "knife: Tomorrow I fly on your side. I will complain the whole way."
+   ],
+   "close": "knife: One hit apart. That is the honest one.",
+   "big": "knife(oh): You held back at the gate. All this time!",
+   "lost": "knife: Mine. But I still want to believe you. Again.",
+   "bg": "rift"
+  },
+  "c10": {
+   "foe": "castigan",
+   "before": [
+    "castigan: Day three thousand, six hundred and fifty-two. | castigan!nod",
+    "kael: I bring the lamp back.",
+    "castigan: Your people said that word before: bring. I follow only who can beat me. | castigan!point",
+    "knife: Then hurry up and beat him. | +knife@42"
+   ],
+   "won": [
+    "castigan: You could have fired once more. You did not.",
+    "castigan: Light it. | castigan!bow"
+   ],
+   "close": "castigan: By one shot. I counted. It was enough.",
+   "big": "castigan(oh): I had not planned for this. I plan for everything.",
+   "lost": "castigan: No. I have four hundred to bring home. Convince me.",
+   "bg": "rift",
+   "post": "end"
+  }
+ }
 }
