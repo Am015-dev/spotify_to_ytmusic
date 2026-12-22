@@ -3,7 +3,7 @@
 var rIcon = function (n) { return function () { return icon(n); }; }, act = function (k) { return rIcon(D.ACTS[k].icon); }, god = function (n) { return rIcon(n); };
 var good = function (g) { return rIcon(g); };
 // a card exactly as it lies in your hand (a span, so a tap on it does nothing)
-var card = function (id) { return cardHTML(id, '', 'tabindex="-1" style="box-shadow:none"').replace('<button type="button"', '<span').replace('</button>', '</span>'); };
+var card = function (id) { return cardHTML(id, '', 'tabindex="-1" style="box-shadow:none"').replace('<button type="button"', '<span').replace('</button>', '</span>').replace(/ data-card="\d+"/, ''); };
 var kind = function (a, deck) { return D.CARDS.filter(function (c) { return c.act === a && (deck == null || c.deck === deck); })[0].id; };
 var face = function (a) { return function () { return card(kind(a)); }; };
 // three Governors (all Sickle) and four regions with a house
@@ -83,10 +83,30 @@ var PAGES = [
   ['table', [['Players', 'Map', 'Market cards'], ['2', 'Small', '15'], ['3', 'Large, or small', '21'], ['4', 'Large, or small', '26'], ['5', 'Large', '30']]],
   ['line', 'Small map: 11 regions, 25 cities. Large map: 12 regions, 30 cities.'],
   ['line', 'Each rival can be the computer, or share one device.']] },
+ { id: 'salt', title: 'Box: Salt', blocks: [
+  ['row', good('salt'), 'Salt', 'Stands for any other good, at any time in your turn. Never bought or sold.'],
+  ['row', rIcon('house'), 'Salt cities', 'One for every city letter. A house costs 1 tools, 1 wine and 5 coins, times the houses there after yours.'],
+  ['row', god('eagle'), 'Points', 'Salt cities count for Eagle and Sickle, not for Wing. Every Maker card counts them as its own good.'],
+  ['line', 'At the end each salt counts 7 coins for Hearth, as it could become cloth.']] },
+ { id: 'forum', title: 'Box: Forum tiles', blocks: [
+  ['step', 'Everyone starts with one <b>blue</b> tile. Four tiles lie open.'],
+  ['step', 'A <b>Herald</b> may take one open tile. The more cards he takes back, the wider the choice.'],
+  ['table', [['Cards back', 'Choose from'], ['4 or 5', 'First tile'], ['6 or 7', 'First two'], ['8 or 9', 'First three'], ['10 or more', 'All four']]],
+  ['line', '<b>Blue</b> stays with you all game. <b>Green</b> is used once. Many tiles need their own card.'],
+  ['note', 'Use any number in a turn, but never between two houses.']] },
+ { id: 'forum2', title: 'Forum: more', blocks: [
+  ['line', 'Without salt, the tiles read <b>any good</b> for salt and <b>any city</b> for a salt city.'],
+  ['line', '<b>Eight more tiles</b> are a small box of their own: play them alone or mixed in.'],
+  ['line', '<b>Tile auction:</b> one blue tile more than players lies open. Bid points for them, one at a time. Winners pay their bid at once. The last player picks one of two for nothing.'],
+  ['line', 'Tap <b>Forum</b> in the game to read every tile and to use yours.']] },
+ { id: 'mapsx', title: 'Maps of the boxes', blocks: [
+  ['table', [['Map', 'Players', 'Regions', 'Cities'], ['Strait', '2 to 5', '10', '28'], ['Western Coast', '2 to 5', '9', '23']]],
+  ['line', 'Pick a map under <b>Boxes and maps</b>. The start town of the map takes the place of Caput.'],
+  ['line', 'Without the Salt box, the salt cities of these two maps make tools (A), wine (B), cloth (C) or brick (D).']] },
  { id: 'extra', title: 'Extra rules you may switch on', blocks: [
   ['row', act('trib'), 'Early scoring', 'Your first Herald counts your points once. When everyone has done it, the best gets 2 coins, the second 1. The points then go back to zero.'],
   ['row', rIcon('coins'), 'Coins instead of goods', 'Nobody starts with goods. The start player has 25 coins, the next 26, and so on.'],
-  ['line', 'Both are off until you switch them on: title, <b>Boxes and maps</b>.']] },
+  ['line', 'Boxes and extra rules are off until you switch them on: title, <b>Boxes and maps</b>.']] },
  { id: 'about', title: 'About this version', blocks: [
   ['line', 'Names, pictures and texts are ours.'],
   ['note', 'Icons by Delapouite, Lorc and Sbed from game-icons.net, CC BY 3.0. Fonts: Cinzel and Alegreya Sans, SIL Open Font License.']] }];

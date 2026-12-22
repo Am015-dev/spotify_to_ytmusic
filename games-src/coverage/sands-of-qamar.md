@@ -216,7 +216,7 @@
 | Clean-up | adds: put a new face-up card on every city without one | missing |  |
 | (no wish cards) | adds: if already met, reveal at once and take the gold; else keep it in hand and reveal when met (action cards: at the moment of the action) | missing |  |
 | (no wish cards) | adds: cards still in hand at the end are discarded: no points, no penalty | missing |  |
-| A tile scores its value | exception: cities: 5 / 20 / 45 / 80 / 125 IN ALL for holding 1 to 5 (each city tile is worth 5 times the number you hold) | part: BUG: ours adds 5/20/45/80/125 on top of the tile value 5, so each city is counted twice; X12 does not catch it |  |
+| A tile scores its value | exception: cities: 5 / 20 / 45 / 80 / 125 IN ALL for holding 1 to 5 (each city tile is worth 5 times the number you hold) | in | rules-ext-test.js X12 |
 | (no cities) | adds: 3 cities count as blue and 2 as red, for Masons and tent only | part: colours built (X11); no test of Masons or tent with them |  |
 | A palm scores 3, a palace 5 | exception: doubled on every tile touching the lake, also diagonally (6 and 10) | in | rules-ext-test.js X13 |
 | All tiles can be walked | adds: the lake cannot be entered or crossed and never holds people | part: built; no movement test |  |

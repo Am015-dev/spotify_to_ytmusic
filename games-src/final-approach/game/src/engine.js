@@ -66,6 +66,7 @@ function ladKeys(lad, mods) {
 // ---------- scenario helpers ----------
 const scen = id => D.scenarios.find(s => s.id === id) || (D.tutorials || []).find(s => s.id === id);
 const track = G => D.tracks[G.tk];
+const spinAt = G => G.spinAt || 3;   // the tilt that ends the flight; one stop of the journey is stricter (G.spinAt = 2)
 const altRow = G => D.alt[G.alt][G.round + G.row0];
 const isFinal = G => G.round >= D.rounds - 1 - G.row0;
 // the red brake marker sits just past the last brake number (after the 4 it stands between 4 and 5), and the speed must be below the marker:
@@ -256,7 +257,7 @@ function afterAxis(G) {
   if (diff !== 0) use(G, 'axisMove');
   G.used.maxTilt = Math.max(G.used.maxTilt || 0, Math.abs(G.pl.axis));
   if (diff === 0 && G.abil.includes('control') && G.coffee < D.coffeeMax && coffeeReserve(G) > 0) { G.coffee++; ev(G, { t: 'coffee', n: G.coffee, why: 'control' }); lg(G, 'Steady Hands: equal axis dice earn a coffee.'); use(G, 'abil_control'); }
-  if (Math.abs(G.pl.axis) >= 3) { lose(G, 'spin', 'The plane tilted too far and went into a spin.'); return false; }
+  if (Math.abs(G.pl.axis) >= spinAt(G)) { lose(G, 'spin', spinAt(G) < 3 ? 'The Chief’s check: a tilt of ' + Math.abs(G.pl.axis) + ' ends the flight.' : 'The plane tilted too far and went into a spin.'); return false; }
   if (G.mods.wind) { const w0 = G.pl.wind; G.pl.wind = ((G.pl.wind + G.pl.axis) % 20 + 20) % 20; ev(G, { t: 'wind', from: w0, to: G.pl.wind, mod: windMod(G) }); lg(G, 'Wind dial turns to ' + (windMod(G) >= 0 ? '+' : '') + windMod(G) + '.'); }
   return true;
 }
@@ -463,7 +464,7 @@ function checkInvariants(G) {
   if (rrReserve(G) < 0) e.push('reroll tokens negative reserve ' + rrReserve(G)); if (G.rrHand < 0) e.push('rr hand');
   if (G.pl.aeroB !== 4 + G.pl.sw.lg.reduce((a, b) => a + b, 0)) e.push('blue marker'); if (G.pl.aeroO !== 8 + G.pl.sw.fl.reduce((a, b) => a + b, 0)) e.push('orange marker');
   G.pl.sw.fl.forEach((x, i) => { if (x && i > 0 && !G.pl.sw.fl[i - 1]) e.push('flap order'); }); G.pl.sw.br.forEach((x, i) => { if (x && i > 0 && !G.pl.sw.br[i - 1]) e.push('brake order'); });
-  if (!G.result && Math.abs(G.pl.axis) >= 3) e.push('axis out of range');
+  if (!G.result && Math.abs(G.pl.axis) >= spinAt(G)) e.push('axis out of range');
   if (G.pl.pos < 1 || G.pl.pos > track(G).sp.length + (G.result ? 1 : 0)) e.push('position ' + G.pl.pos);
   if (G.mods.fuel && !G.result && G.pl.kero < 0) e.push('fuel below 0 but not over');
   if (G.mods.intern) { if (G.intern.length + G.internUsed !== 6) e.push('trainee tokens'); if (new Set(G.intern).size !== G.intern.length) e.push('trainee dup'); }
@@ -514,7 +515,7 @@ function checklist(G) {
   return allow ? out.filter(x => allow.includes(x.k)) : out;
 }
 
-Object.assign(FA, { groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
+Object.assign(FA, { spinAt, groundHelp, slowOk, checklist, LADND, LADNEW, LADCHK, ladKeys, cleanAbil, newGame, validMoves, performMove, tryValues, sideToAct, pending: pendingSeats, stripView, checkInvariants, toText, clone, cloneLite, rnd, d6, shuffle, SLOT, SAYS, slotKeys, fits, scen, track, altRow, isFinal, brakeVal, windMod, planesOnTrack, unusedDice, rrReserve, landingChecks, niceSlot,
   _: { startRound, rollDice, endRound, lose, advance, applyEffect, afterAxis, afterEngines, nextTurn, removePlane, ALLKEYS } });
 if (typeof module === 'object' && module.exports) module.exports = FA;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

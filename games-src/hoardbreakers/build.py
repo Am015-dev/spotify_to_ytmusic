@@ -3,7 +3,7 @@ import base64, os, re
 D = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(D, 'src'); SH = os.path.join(D, '..', 'shell')
 rd = lambda p: open(p, encoding='utf-8').read()
 face = lambda w: "@font-face{font-family:'Alegreya Sans';font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n" % (w, base64.b64encode(open(os.path.join(SH, 'fonts', 'alegreya-sans-%d.woff2' % w), 'rb').read()).decode())
-h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + rd(os.path.join(S, 'table.css')))
+h = rd(os.path.join(S, 'head.html')).replace('/*CSS*/', face(400) + face(700) + rd(os.path.join(S, 'table.css')) + rd(os.path.join(SH, 'gx-rules.css')))
 body = re.sub(r'<script src="([^"]+)"></script>', lambda m: '<script>\n' + rd(os.path.join(SH if m[1].startswith('gx-') else S, m[1])).replace('</script', '<\\/script') + '\n</script>', rd(os.path.join(S, 'body.html')))
 out = h + body
 open(os.path.join(D, 'hoardbreakers.html'), 'w', encoding='utf-8').write(out)

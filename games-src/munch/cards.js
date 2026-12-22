@@ -1,4 +1,4 @@
-// ---------- the card table: the 168-card base deck (94 door, 74 treasure). Names and texts are original; numbers and effects follow the real cards.
+// ---------- the card table: the 168-card base deck (95 door, 73 treasure, the current printing). Names and texts are original; numbers and effects follow the real cards.
 // ref = the card's stable id (dk-<key>; the source audit trail lives in the private research repo). Effects are data (ops) plus a few special keys (sp) the engine knows.
 const TRAITNAME={human:'Human',elf:'Elf',dwarf:'Dwarf',halfling:'Halfling',warrior:'Warrior',wizard:'Wizard',thief:'Thief',cleric:'Cleric'};
 const EXPS=[];
@@ -10,12 +10,12 @@ const L=(ref,n,x,o)=>Object.assign({ref,d:'tr',t:'level',n,x:x||'Go up a level. 
 const CARDS=[
 // ---- classes and races (generic fantasy archetypes keep their plain names) ----
 {ref:'dk-warrior',k:'warrior',d:'door',t:'class',cls:'warrior',n:'Warrior',art:'warrior',cp:3,x:'Berserk: in a fight, discard up to 3 cards, +1 each. You win ties.'},
-{ref:'dk-wizard',k:'wizard',d:'door',t:'class',cls:'wizard',n:'Wizard',art:'wizard',cp:3,x:'Flight: discard up to 3 cards, +1 each to run away. Charm: discard your whole hand (3+ cards). One monster leaves. Take its treasure, no level.'},
+{ref:'dk-wizard',k:'wizard',d:'door',t:'class',cls:'wizard',n:'Wizard',art:'wizard',cp:3,x:'Flight: after your roll to run away, discard up to 3 cards, +1 each. Charm: discard your whole hand (3+ cards). One monster leaves. Take its treasure, no level.'},
 {ref:'dk-thief',k:'thief',d:'door',t:'class',cls:'thief',n:'Thief',art:'thief',cp:3,x:'Backstab: discard a card to give a fighter -2. Once per victim per fight. Steal: discard a card to try for a small item. Roll 4+, or lose a level.'},
-{ref:'dk-cleric',k:'cleric',d:'door',t:'class',cls:'cleric',n:'Cleric',art:'cleric',cp:3,x:'Resurrection: take the top door discard instead of kicking. Then discard a card. Turning: discard up to 3 cards against undead, +3 each.'},
+{ref:'dk-cleric',k:'cleric',d:'door',t:'class',cls:'cleric',n:'Cleric',art:'cleric',cp:3,x:'Resurrection: when you draw cards face up, take them from the top of the discards instead. Then discard a card for each. Turning: discard up to 3 cards against undead, +3 each.'},
 {ref:'dk-elf',k:'elf',d:'door',t:'race',race:'elf',n:'Elf',art:'elf',cp:3,x:'+1 to run away. Go up a level for each monster you help someone kill.'},
 {ref:'dk-dwarf',k:'dwarf',d:'door',t:'race',race:'dwarf',n:'Dwarf',art:'dwarf',cp:3,x:'Carry any number of Big items. Hold up to 6 cards.'},
-{ref:'dk-halfling',k:'halfling',d:'door',t:'race',race:'halfling',n:'Halfling',art:'half',cp:3,x:'-1 to run away. Once per turn, sell one item for double its price.'},
+{ref:'dk-halfling',k:'halfling',d:'door',t:'race',race:'halfling',n:'Halfling',art:'half',cp:3,x:'Once per turn, sell one item for double its price. If you fail your first roll to run away, discard a card and roll again.'},
 {ref:'dk-mixed',k:'mixed',d:'door',t:'special',sp:'half',n:'Mixed Heritage',cp:2,x:'You may have two races. With one race, you get its perks and none of its drawbacks.'},
 {ref:'dk-double',k:'double',d:'door',t:'special',sp:'super',n:'Double Major',cp:2,x:'You may have two classes. With one class, you get its perks and none of its drawbacks.'},
 // ---- monsters (37) ----
@@ -61,10 +61,10 @@ M('dk-twins','The Grave Twins',16,4,'Undead. Won’t chase level 3 or lower. Any
 {ref:'dk-gargantuan',k:'gargantuan',d:'door',t:'enh',n:'Gargantuan',b:10,trb:2,x:'+10 to a monster. If it is beaten, 2 more treasures.'},
 {ref:'dk-furious',k:'furious',d:'door',t:'enh',n:'Furious',b:5,trb:1,x:'+5 to a monster. If it is beaten, 1 more treasure.'},
 {ref:'dk-genius',k:'genius',d:'door',t:'enh',n:'Genius',b:5,trb:1,x:'+5 to a monster. If it is beaten, 1 more treasure.'},
-{ref:'dk-tiny',k:'tiny',d:'door',t:'enh',n:'Tiny',b:-5,trb:-1,x:'-5 to a monster (never below level 1). If it is beaten, 1 less treasure (never below 1).'},
+{ref:'dk-tiny',k:'tiny',d:'door',t:'enh',n:'Tiny',b:-5,trb:-1,x:'-5 to a monster. If it is beaten, 1 less treasure (never below 1).'},
 {ref:'dk-plusone',k:'plusone',d:'door',t:'enh',sp:'mate',n:'Plus-One',b:0,x:'The monster brings a date. An identical second monster, same boosts. Beat both for double levels and treasure.'},
 // ---- other door cards ----
-{ref:'dk-uninvited',k:'uninvited',d:'door',t:'special',sp:'wander',n:'Uninvited Guest',cp:2,x:'Play with a monster from your hand in any fight. It joins in.'},
+{ref:'dk-uninvited',k:'uninvited',d:'door',t:'special',sp:'wander',n:'Uninvited Guest',cp:3,x:'Play with a monster from your hand in any fight. It joins in.'},
 {ref:'dk-loophole',k:'loophole',d:'door',t:'special',sp:'cheat',n:'Loophole',x:'Wear one item the rules would not allow (any restriction or slot). Lose this card when you lose that item.'},
 {ref:'dk-favor',k:'favor',d:'door',t:'special',sp:'divine',n:'Heavenly Favor',x:'However it is drawn, every Cleric goes up a level. This can even win.'},
 {ref:'dk-borrow',k:'borrow',d:'door',t:'special',sp:'borrow',n:'Mind If I Borrow That?',x:'In your own fight, take one item from another player. Only if it turns your loss into a win.'},
@@ -86,7 +86,7 @@ C('dk-hexid','Identity Crisis','Discard your race cards and become a plain Human
 C('dk-hexrust','Rust Storm','Lose the armor you are wearing.',[['item','armorW']],{k:'hexrust'}),
 C('dk-hexsock','Sock Goblin','Lose the footgear you are wearing.',[['item','footW']],{k:'hexsock'}),
 C('dk-hexgust','Sudden Gust','Lose the headgear you are wearing.',[['item','headW']],{k:'hexgust'}),
-C('dk-hexmirror','Spiteful Mirror','In your next fight only, weapons give you no bonus.',[['pers']],{pers:{noweap:1,once:1},k:'hexmirror'}),
+C('dk-hexmirror','Spiteful Mirror','In your next fight only, no item gives you a bonus. Armor still does.',[['pers']],{pers:{noitem:1,once:1},k:'hexmirror'}),
 C('dk-hexrotten','Utterly Rotten Hex','Lose the item that gives you your biggest bonus.',[['item','best']],{k:'hexrotten'}),
 // ---- go up a level (9) and other treasures ----
 L('dk-l1','Windfall of Coins',null,{k:'l1'}),L('dk-l2','Squash a Beetle Colony',null,{k:'l2'}),L('dk-l3','Snacks for the Referee',null,{k:'l3'}),
@@ -94,7 +94,7 @@ L('dk-l4','Creative Arithmetic',null,{k:'l4'}),L('dk-l5','Obscure Footnote',null
 L('dk-l7','Fire the Porter','Go up a level, only if any Porter is in play. That Porter is discarded.',{sp:'killhire',k:'l7'}),
 L('dk-l8','Loot the Leftovers','Go up a level. Only right after a fight (anyone’s).',{sp:'after',k:'l8'}),
 L('dk-l9','Complain Loudly','Go up a level. Not if you are the highest level, or tied for it.',{sp:'whine',k:'l9'}),
-{ref:'dk-porter',k:'porter',d:'tr',t:'special',sp:'hire',n:'Porter',x:'Play any time. Carries one extra Big item for you. Won’t fight.'},
+{ref:'dk-porter',k:'porter',d:'tr',t:'special',sp:'hire',n:'Porter',b:1,carry:'any',x:'Play any time. +1 in a fight. Holds and uses one extra item for you, even one you could not use. Send the Porter away to escape a lost fight. The item goes too.'},
 {ref:'dk-pile',k:'pile',d:'tr',t:'special',sp:'hoard',n:'Treasure Pile!',x:'When you get this card, draw 3 more treasures at once.'},
 {ref:'dk-heist',k:'heist',d:'tr',t:'special',sp:'steal',n:'Level Heist',x:'Pick a player. They go down a level, you go up one. Never to win.'},
 // ---- items (38) ----
@@ -115,7 +115,7 @@ I('dk-shinhammer','Shin-Smasher Hammer','1h',4,600,'Dwarves only.',{req:'dwarf',
 I('dk-bucket','Brave Bucket','head',1,200,'',{k:'bucket'}),
 I('dk-antler','Antlered Helm','head',1,600,'+1, or +3 for an Elf.',{elfb:3,k:'antler'}),
 I('dk-boulderitem','Enormous Boulder','2h',3,0,'No value.',{big:true,k:'boulderitem'}),
-I('dk-kneepads','Charming Kneepads','-',0,600,'Not for Clerics. Whoever you ask for help can’t refuse or ask for treasure.',{req:'!cleric',tags:['below'],sp:'allure',k:'kneepads',art:'legs'}),
+I('dk-kneepads','Charming Kneepads','-',0,600,'Not for Clerics. A hero of a higher level can’t refuse to help you or ask for treasure. Not for the winning level.',{req:'!cleric',tags:['below'],sp:'allure',k:'kneepads',art:'legs'}),
 I('dk-jerkin','Scruffy Jerkin','armor',1,200,'',{k:'jerkin'}),
 I('dk-sandwich','Stinky Fish Sandwich','-',3,400,'Halflings only.',{req:'halfling',k:'sandwich',art:'food'}),
 I('dk-mace','Pointy Holy Mace','1h',4,600,'Clerics only.',{req:'cleric',k:'mace'}),
@@ -123,7 +123,7 @@ I('dk-moonsilver','Moonsilver Plate','armor',3,600,'Not for Wizards.',{big:true,
 I('dk-leggings','Leggings of Mighty Might','-',3,600,'Not for Warriors.',{req:'!warrior',tags:['below'],k:'leggings',art:'legs'}),
 I('dk-zaphat','Tall Hat of Zap','head',3,400,'Wizards only.',{req:'wizard',k:'zaphat'}),
 I('dk-rapier','Cheater’s Rapier','1h',3,600,'Elves only.',{req:'elf',k:'rapier'}),
-I('dk-snackstick','Snack on a Stick','1h',0,0,'Discard it to escape any monster of level 8 or lower.',{sp:'ratstick',k:'snackstick'}),
+I('dk-snackstick','Snack on a Stick','1h',1,0,'Discard it, worn or carried, to escape any monster of level 8 or lower.',{sp:'ratstick',k:'snackstick'}),
 I('dk-title','Very Fancy Title','-',3,0,'No value.',{k:'title',art:'scroll'}),
 I('dk-flipflops','Lucky Flip-Flops','foot',0,700,'Curses you draw when you kick open a door don’t affect you.',{sp:'sandals',k:'flipflops'}),
 I('dk-wallshield','Wall-Sized Shield','1h',4,600,'Warriors only.',{big:true,req:'warrior',k:'wallshield'}),
@@ -135,7 +135,7 @@ I('dk-kneecaps','Pointy Kneecaps','-',1,200,'',{tags:['below'],k:'kneecaps',art:
 I('dk-wildfire','Staff of Wildfire','1h',5,800,'Wizards only. A fiery staff.',{req:'wizard',tags:['fire','pole'],k:'wildfire'}),
 I('dk-stepstool','Folding Stepstool','-',3,400,'Halflings only.',{big:true,req:'halfling',k:'stepstool',art:'ladder'}),
 I('dk-halberd','Everything Halberd','2h',4,600,'Humans only. A pole.',{big:true,req:'human',tags:['pole'],k:'halberd'}),
-I('dk-sousaphone','Soothing Sousaphone','1h',0,300,'+1 to run away.',{big:true,run:1,k:'sousaphone'}),
+I('dk-sousaphone','Soothing Sousaphone','1h',0,300,'+3 to run away. When you get away, draw a treasure.',{big:true,run:3,sp:'tuba',k:'sousaphone'}),
 // ---- one-shots (24 copies) ----
 O('dk-cizzy','Fonfusing Cizzy Potion',3,100,'+3 to either side in any fight.',{k:'cizzy'}),
 O('dk-fizz','Fizzing Doom Potion',5,200,'+5 to either side in any fight.',{k:'fizz'}),
@@ -150,11 +150,11 @@ O('dk-snooze','Snooze Syrup',2,100,'+2 to either side in any fight.',{k:'snooze'
 O('dk-water','Artisanal Spring Water',2,100,'Only for Elves: +2 for each Elf in the fight.',{sp:'elfwater',k:'water'}),
 O('dk-twin','Mirror Twin',0,300,'Only if you fight alone: your strength is doubled.',{sp:'dbl',k:'twin'}),
 O('dk-paste','Jar of Sticky Paste',0,100,'When someone gets away from a monster, they must roll again.',{sp:'glue',k:'paste'}),
-O('dk-hugjuice','Hug Juice',0,200,'In any fight, all the monsters leave. No treasure.',{sp:'flee',k:'hugjuice'}),
+O('dk-hugjuice','Hug Juice',0,200,'In any fight, all the monsters leave. No treasure, but you may still loot the room.',{sp:'flee',k:'hugjuice'}),
 O('dk-wall','Pop-Up Wall',0,300,'When running away, you (and your helper) get away automatically.',{sp:'wall',k:'wall'}),
 O('dk-vanish','Vanishing Tonic',0,200,'When you fail to run away, you get away after all.',{sp:'invis',k:'vanish'}),
 O('dk-weighted','Weighted Die',0,300,'After your own roll, change it to any number.',{sp:'die',k:'weighted'}),
-O('dk-lantern','Wishing Lantern',0,500,'On your own turn, one monster vanishes, even after it caught you. If it was your only monster, take its treasure (no level).',{sp:'lamp',cp:2,k:'lantern'}),
+O('dk-lantern','Wishing Lantern',0,500,'On your own turn, one monster vanishes, even after it caught you. If it was your only monster, take its treasure (no level).',{sp:'lamp',k:'lantern'}),
 O('dk-parrot','Parrotify Potion',0,1300,'In any fight, one monster turns into a parrot and flies off. It leaves its treasure, no level.',{sp:'poly',k:'parrot'}),
 O('dk-notmine','Not-My-Problem Potion',0,300,'In any fight, another player of your choice takes over. They get its rewards. The first player may still loot the room.',{sp:'transfer',k:'notmine'}),
 O('dk-undoring','Ring of Undoing',0,500,'Cancel a curse, any time (including one already on you).',{sp:'ward',cp:2,k:'undoring'}),

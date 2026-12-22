@@ -187,7 +187,7 @@
     mut: [{ name: 'no result window', js: 'WHP.showEnd=function(){};[].forEach.call(document.querySelectorAll(".wh-result"),function(e){e.remove()})' }] });
   GXS.add({ id: pre('rules'), name: 'Rulebook window', ask: 'Is the rulebook complete and readable?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#rulesbtn'); if (b) b.click(); }, 80); },
-    checks: [{ kind: 'fn', name: '17 sections', fn: function () { return document.querySelectorAll('.gx-drawer.on .wh-rh').length >= 17 || 'sections ' + document.querySelectorAll('.gx-drawer.on .wh-rh').length; } }] });
+    checks: [{ kind: 'fn', name: 'the book is open with its pages', fn: function () { return (GXR.isOpen() && GXR.pages().length >= 17) || 'book not open'; } }] });
   GXS.add({ id: pre('menu'), name: 'Menu: windows, speed, sound', ask: 'Is everything else one tap away?', ls: LS, when: when,
     setup: function () { go(base(5, true)); setTimeout(function () { var b = document.querySelector('#menubtn'); if (b) b.click(); if (window.GX) GX.menuPage('settings'); }, 80); },
     checks: [{ kind: 'fn', name: 'Scores, log, speed on the Settings page', fn: function () { var t = (document.querySelector('.gx-drawer.on') || {}).textContent || ''; return (/Scores/.test(t) && /Game log/.test(t) && /Speed/.test(t)) || 'menu: ' + t.slice(0, 80); } }] });

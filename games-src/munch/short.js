@@ -3,7 +3,7 @@
 const LVUP='Go up a level. Never the winning one.';
 const SHORT={
 warrior:'Wins ties. Discard up to 3: +1 each.',wizard:'Discard up to 3: +1 each to run. Or charm.',thief:'Discard 1: a fighter gets -2, or try to steal.',cleric:'Discard up to 3: +3 each against undead.',
-elf:'+1 to run. Helping a kill: +1 level.',halfling:'-1 to run. Sell one item a turn for double.',mixed:'Have two races. With one: only its perks.',double:'Have two classes. With one: only its perks.',
+elf:'+1 to run. Helping a kill: +1 level.',halfling:'Sell one item a turn for double. Failed to run? Discard, roll again.',mixed:'Have two races. With one: only its perks.',double:'Have two classes. With one: only its perks.',
 amazon:'A woman need not fight: she gets 1 treasure.',sniffer:'Bribe it with an item worth 200+ gold.',gnawers:'Only your level counts. No items, no bonuses.',pitchman:'Your level doesn’t count, only bonuses.',
 pharaoh:'Undead. From level 4, fleeing costs 2 levels.',twins:'Undead. From level 4, fleeing costs 2 levels.',rooster:'Beat it with fire: one extra level.',lizards:'Never attack a Thief.',rattle:'Undead. Flee and you lose a level.',
 hound:'Drop a pole or staff and you get away.',barfabunny:'Beat it alone, no bonuses: one extra level.',tentacles:'+4 against Elves. Leaves level 4 or lower alone.',boulder:'You may walk past. Halflings must fight.',
@@ -13,7 +13,7 @@ borrow:'Losing? Take a rival’s item, if you then win.',mirrors:'Swap a monster
 hexcls:'Lose your class. Take a discarded one, if any.',hexrace:'Lose your race. Take a discarded one, if any.',hexsex:'Your sex changes. -5 in your next fight.',hexhen:'-1 to your die rolls until you lose your hat.',
 hextax:'Discard an item. The others must match its worth.',hexgrab:'Both neighbours take a random card from you.',hexcrisis:'Discard a class. With none, lose a level.',hexmirror:'Next fight: weapons give you no bonus.',
 l1:LVUP,l2:LVUP,l3:LVUP,l4:LVUP,l5:LVUP,l6:LVUP,l7:'Level up, if a Porter is in play. He leaves.',l8:'Level up, right after any fight.',l9:'Level up, unless you are the highest.',
-porter:'Carries one extra Big item. Won’t fight.',pile:'Draw 3 more treasures at once.',heist:'A player goes down a level, you go up one.',kneepads:'Not for Clerics. Whoever you ask helps for free.',
+porter:'+1. Holds one extra item. Can take the fall.',pile:'Draw 3 more treasures at once.',heist:'A player goes down a level, you go up one.',kneepads:'Not for Clerics. Higher levels must help for free.',
 snackstick:'Discard: escape a monster of level 8 or lower.',flipflops:'Curses behind the door don’t affect you.',garlic:'+2 to either side. Or it kills the Sniffer.',paste:'Someone got away? They must roll again.',
 wall:'Running away works, for your helper too.',lantern:'One monster vanishes, even if it caught you.',parrot:'One monster flies off, its treasure stays.',notmine:'Another player takes over the fight.',undoring:'Cancel any curse, any time.',
 'xa-orc':'Cursed? Lose a level instead. Big win: +1 level.','xa-sleepy':'-5 to a monster, and 1 less treasure.','xa-gifts':'Each rival takes one of your treasure cards.','xa-boots':'Lose your footgear. With none, lose a level.',

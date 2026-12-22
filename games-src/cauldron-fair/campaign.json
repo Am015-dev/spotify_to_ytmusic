@@ -1,1007 +1,1632 @@
 {
-  "game": "cauldron",
-  "title": "The Golden Ladle",
-  "version": 1,
-  "cast": {
-    "hask": {
-      "name": "Granny Hask",
-      "portrait": "camp-hask.webp",
-      "emoji": "",
-      "color": "#7a5c3e"
-    },
-    "wynne": {
-      "name": "Wynne",
-      "portrait": "camp-wynne.webp",
-      "emoji": "",
-      "color": "#3fa04a"
-    },
-    "odo": {
-      "name": "Odo",
-      "portrait": "camp-odo.webp",
-      "emoji": "",
-      "color": "#e8b425"
-    },
-    "tamsin": {
-      "name": "Tamsin",
-      "portrait": "camp-tamsin.webp",
-      "emoji": "",
-      "color": "#3b82d6"
-    },
-    "mirabel": {
-      "name": "Mirabel",
-      "portrait": "camp-mirabel.webp",
-      "emoji": "",
-      "color": "#d6392f"
-    },
-    "vesper": {
-      "name": "Madame Vesper",
-      "portrait": "camp-vesper.webp",
-      "emoji": "",
-      "color": "#8a55c4"
-    }
+ "game": "cauldron",
+ "title": "The One That Worked",
+ "version": 2,
+ "journey": true,
+ "cast": {
+  "hask": {
+   "name": "Granny Hask",
+   "portrait": "camp-hask.webp",
+   "emoji": "",
+   "color": "#7a5c3e"
   },
-  "acts": [
+  "wynne": {
+   "name": "Wynne",
+   "portrait": "camp-wynne.webp",
+   "emoji": "",
+   "color": "#3fa04a"
+  },
+  "odo": {
+   "name": "Odo",
+   "portrait": "camp-odo.webp",
+   "emoji": "",
+   "color": "#e8b425"
+  },
+  "tamsin": {
+   "name": "Tamsin",
+   "portrait": "camp-tamsin.webp",
+   "emoji": "",
+   "color": "#3b82d6"
+  },
+  "mirabel": {
+   "name": "Mirabel",
+   "portrait": "camp-mirabel.webp",
+   "emoji": "",
+   "color": "#d6392f"
+  },
+  "vesper": {
+   "name": "Madame Vesper",
+   "portrait": "camp-vesper.webp",
+   "emoji": "",
+   "color": "#8a55c4"
+  },
+  "you": {
+   "name": "You",
+   "portrait": "",
+   "emoji": "",
+   "color": "#1f7a70"
+  },
+  "duke": {
+   "name": "The Duke",
+   "portrait": "",
+   "emoji": "",
+   "color": "#5a6fa8"
+  },
+  "rat": {
+   "name": "The Doctor",
+   "portrait": "",
+   "emoji": "",
+   "color": "#6b6f78"
+  }
+ },
+ "acts": [
+  {
+   "act": 1,
+   "title": "Bramblemere Fair",
+   "blurb": ""
+  },
+  {
+   "act": 2,
+   "title": "Market Street",
+   "blurb": ""
+  },
+  {
+   "act": 3,
+   "title": "The Swamp",
+   "blurb": ""
+  },
+  {
+   "act": 4,
+   "title": "The Castle Kitchen",
+   "blurb": ""
+  }
+ ],
+ "twists": [],
+ "chapters": [
+  {
+   "id": "c1",
+   "act": 1,
+   "title": "First Bubbles",
+   "boss": false,
+   "stop": {
+    "line": "She stops early and tells the moss about it.",
+    "new": "The plain game: draw, draw again, stop in time.",
+    "after": "Wynne gives you the first bottle for your wagon."
+   },
+   "opponent": {
+    "name": "Wynne",
+    "cast": "wynne",
+    "personality": "She stops early and tells the moss about it.",
+    "aiLevel": "normal",
+    "aiStyle": "wynne",
+    "skill": [
+     0,
+     20,
+     55
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "firstCard": "lucky7"
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": true,
+   "stars": [
     {
-      "act": 1,
-      "title": "The Gates Open",
-      "blurb": "Learn to stop before the boil, and to shop."
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "act": 2,
-      "title": "Market Days",
-      "blurb": "New ingredient books, sharper rivals."
+     "text": "Score 35 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 35
+     }
     },
     {
-      "act": 3,
-      "title": "The Golden Ladle",
-      "blurb": "The best brewers in the county, at full strength."
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
     }
-  ],
-  "twists": [
-    {
-      "id": "boss-rubies",
-      "where": "setup",
-      "how": "After CF.newGame, add param rubies to the boss seat (G.players[1].rubies += param)."
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c2",
+   "act": 1,
+   "title": "Genuine Rubies",
+   "boss": false,
+   "stop": {
+    "line": "He always wants one chip more.",
+    "new": "Everybody starts with 4 rubies. Two rubies move your droplet for good.",
+    "after": "Odo gives you a bottle and sends the bill."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "He always wants one chip more.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     0,
+     32,
+     60
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
     },
-    {
-      "id": "boss-chip",
-      "where": "setup",
-      "how": "After CF.newGame, call CF._.give(G, G.players[1], param, true) to put one chip of key param (e.g. \"G2\") from the supply into the boss bag at a random spot."
-    },
-    {
-      "id": "boss-droplet",
-      "where": "setup",
-      "how": "After CF.newGame, set G.players[1].droplet = param so every brew of the boss starts param spaces further on (CF.startPos reads it)."
-    },
-    {
-      "id": "boss-lead",
-      "where": "setup",
-      "how": "After CF.newGame, set G.players[1].vp = param; from day 2 the normal rat-tail rule gives trailing players their head start."
-    },
-    {
-      "id": "crowded-bag",
-      "where": "setup",
-      "how": "After CF.newGame, call CF._.give(G, G.players[0], \"W1\", true) param times so the player bag starts with param extra Fizzpod 1 chips."
+    "rule": {
+     "rubies": 4
     }
-  ],
-  "chapters": [
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": true,
+   "stars": [
     {
-      "boss": false,
-      "twist": null,
-      "hints": true,
-      "id": "c1",
-      "act": 1,
-      "title": "First Bubbles",
-      "intro": [
-        {
-          "who": "hask",
-          "text": "Welcome to Bramblemere Fair. You have a bag, a pot and nine days."
-        },
-        {
-          "who": "hask",
-          "text": "Draw a chip, then draw again or stop. Too many Fizzpods and it explodes."
-        },
-        {
-          "who": "wynne",
-          "text": "I will brew beside you. No hurry, dear."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "Knowing when to stop is half of brewing. You are learning it."
-        }
-      ],
-      "opponent": {
-        "name": "Wynne",
-        "portrait": "camp-wynne.webp",
-        "emoji": "",
-        "cast": "wynne",
-        "personality": "Patient and kind. Stops early, buys whatever Mossbacks she can afford.",
-        "aiLevel": "easy",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 1,
-        "firstCard": "lucky7"
-      },
-      "goal": {
-        "type": "score",
-        "value": 15,
-        "winNotNeeded": true,
-        "text": "Score 15 points or more. Winning is optional."
-      },
-      "stars": [
-        {
-          "text": "Score 15 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 15
-          }
-        },
-        {
-          "text": "Explode no more than once",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Beat Wynne",
-          "test": {
-            "k": "won"
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Same gentle game; the coach keeps every tip on."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "wynne",
-          "text": "Wynne's portrait"
-        }
-      ]
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
     },
     {
-      "boss": false,
-      "twist": null,
-      "hints": true,
-      "id": "c2",
-      "act": 1,
-      "title": "The Coin Stall",
-      "intro": [
-        {
-          "who": "hask",
-          "text": "Coins are not points. Spend them on chips for your bag."
-        },
-        {
-          "who": "hask",
-          "text": "Buy two chips of different colours whenever you can."
-        },
-        {
-          "who": "wynne",
-          "text": "Mossbacks are cheap and they bring rubies. Just saying."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "A fuller bag scores more. The shop matters."
-        }
-      ],
-      "opponent": {
-        "name": "Wynne",
-        "portrait": "camp-wynne.webp",
-        "emoji": "",
-        "cast": "wynne",
-        "personality": "Patient and kind. Stops early, buys whatever Mossbacks she can afford.",
-        "aiLevel": "easy",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 1
-      },
-      "goal": {
-        "type": "custom",
-        "value": 8,
-        "winNotNeeded": true,
-        "text": "Buy 8 or more chips. Winning is optional."
-      },
-      "stars": [
-        {
-          "text": "Buy 8 or more chips",
-          "test": {
-            "k": "bought",
-            "op": ">=",
-            "v": 8
-          }
-        },
-        {
-          "text": "Reach scoring space 30 in one brew",
-          "test": {
-            "k": "best",
-            "op": ">=",
-            "v": 30
-          }
-        },
-        {
-          "text": "Beat Wynne",
-          "test": {
-            "k": "won"
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Wynne stays gentle and the coach keeps every tip on."
-      },
-      "unlock": [
-        {
-          "type": "cardback",
-          "id": "moss-bag",
-          "text": "Mossback bag pattern"
-        }
-      ]
+     "text": "Score 42 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 42
+     }
     },
     {
-      "boss": true,
-      "twist": null,
-      "hints": true,
-      "id": "c3",
-      "act": 1,
-      "title": "Odo's Loud Stall",
-      "intro": [
-        {
-          "who": "odo",
-          "text": "Fresh sunroots! Rare! Nearly free! And I will brew you under the table, apprentice."
-        },
-        {
-          "who": "hask",
-          "text": "Odo always draws one chip too many. Let his pot explode."
-        },
-        {
-          "who": "hask",
-          "text": "From day 2, whoever is behind gets a rat stone. Falling behind is okay."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "Odo is still talking, but the ribbon is yours."
-        },
-        {
-          "who": "odo",
-          "text": "Rare luck, that was. Very rare."
-        }
-      ],
-      "opponent": {
-        "name": "Odo",
-        "portrait": "camp-odo.webp",
-        "emoji": "",
-        "cast": "odo",
-        "personality": "Loud root dealer. Draws one chip too many and brags about it either way.",
-        "aiLevel": "easy",
-        "aiStyle": "standard",
-        "taunt": "Ha! Told you my roots were the best in the county!",
-        "praise": "Fine, fine. Have a sunroot. On the house. Once."
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 1
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the fair against Odo."
-      },
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 40 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 40
-          }
-        },
-        {
-          "text": "Explode no more than once",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 1
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {
-          "firstCard": "lucky7"
-        },
-        "maxStars": 2,
-        "text": "Odo plays gently and day 1 opens with a kind fortune card."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "odo",
-          "text": "Odo's portrait"
-        },
-        {
-          "type": "act",
-          "id": "act2",
-          "text": "Act 2: Market Days"
-        }
-      ]
-    },
-    {
-      "boss": false,
-      "twist": null,
-      "hints": false,
-      "id": "c4",
-      "act": 2,
-      "title": "The Feather Stall",
-      "intro": [
-        {
-          "who": "hask",
-          "text": "New chip books today. The colours work differently. Read the stall cards."
-        },
-        {
-          "who": "tamsin",
-          "text": "I have counted your Fizzpods. Have you?"
-        },
-        {
-          "who": "hask",
-          "text": "No more tips from here on."
-        }
-      ],
-      "outro": [
-        {
-          "who": "tamsin",
-          "text": "The feathers did not see that coming. Neither did I."
-        }
-      ],
-      "opponent": {
-        "name": "Tamsin",
-        "portrait": "camp-tamsin.webp",
-        "emoji": "",
-        "cast": "tamsin",
-        "personality": "Quiet feather seer. Counts every Fizzpod left in her bag before she draws.",
-        "aiLevel": "normal",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 2
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win using chip set 2."
-      },
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Win by 5 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 5
-          }
-        },
-        {
-          "text": "Score 45 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 45
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Tamsin plays gently."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "tamsin",
-          "text": "Tamsin's portrait"
-        }
-      ]
-    },
-    {
-      "boss": false,
-      "twist": {
-        "id": "boss-chip",
-        "param": "G2",
-        "text": "Rival rule: Odo starts with an extra Mossback 2 in his bag."
-      },
-      "hints": false,
-      "id": "c5",
-      "act": 2,
-      "title": "Three Pots Bubbling",
-      "intro": [
-        {
-          "who": "hask",
-          "text": "Three pots today. Rat stones help whoever is behind, so stay close."
-        },
-        {
-          "who": "odo",
-          "text": "Odo is back, with a Mossback 2 tucked in his bag. Perfectly legal. Mostly."
-        },
-        {
-          "who": "hask",
-          "text": "Wynne brews too. Win with a real score, not a lucky one."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "Three pots and yours went furthest. The fair is starting to notice you."
-        }
-      ],
-      "opponent": {
-        "name": "Odo",
-        "portrait": "camp-odo.webp",
-        "emoji": "",
-        "cast": "odo",
-        "personality": "Loud root dealer. Draws one chip too many and brags about it either way.",
-        "aiLevel": "normal",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 3,
-        "seed": null,
-        "setMode": 3
-      },
-      "goal": {
-        "type": "score",
-        "value": 40,
-        "text": "Win with at least 40 points against Odo and Wynne."
-      },
-      "stars": [
-        {
-          "text": "Win with 40 or more",
-          "test": {
-            "k": "winScore",
-            "op": ">=",
-            "v": 40
-          }
-        },
-        {
-          "text": "Explode no more than twice",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Buy 12 or more chips",
-          "test": {
-            "k": "bought",
-            "op": ">=",
-            "v": 12
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Both rivals play gently and Odo has no extra chip."
-      },
-      "unlock": [
-        {
-          "type": "table",
-          "id": "market-cloth",
-          "text": "Market-day table cloth"
-        }
-      ]
-    },
-    {
-      "boss": true,
-      "twist": {
-        "id": "boss-rubies",
-        "param": 2,
-        "text": "Boss rule: Tamsin starts with 2 extra rubies."
-      },
-      "hints": false,
-      "id": "c6",
-      "act": 2,
-      "title": "The Seer's Wager",
-      "intro": [
-        {
-          "who": "tamsin",
-          "text": "The feathers say you lose by five. Shall we see?"
-        },
-        {
-          "who": "hask",
-          "text": "Tamsin brings rubies to the table. She will buy droplet steps early."
-        },
-        {
-          "who": "hask",
-          "text": "Win clearly. A one-point win will not convince her."
-        }
-      ],
-      "outro": [
-        {
-          "who": "tamsin",
-          "text": "Five points. The feathers were right about the number and wrong about the name."
-        },
-        {
-          "who": "hask",
-          "text": "Next week the Golden Ladle is judged. Mirabel and Madame Vesper will be there."
-        }
-      ],
-      "opponent": {
-        "name": "Tamsin",
-        "portrait": "camp-tamsin.webp",
-        "emoji": "",
-        "cast": "tamsin",
-        "personality": "Quiet feather seer. Counts every Fizzpod left in her bag before she draws.",
-        "aiLevel": "normal",
-        "aiStyle": "standard",
-        "taunt": "The feathers never lie. Better luck at the next fair.",
-        "praise": "I will read your name in the feathers from now on."
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 2
-      },
-      "goal": {
-        "type": "margin",
-        "value": 5,
-        "text": "Beat Tamsin by 5 points or more."
-      },
-      "stars": [
-        {
-          "text": "Win by 5 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 5
-          }
-        },
-        {
-          "text": "Explode no more than once",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 1
-          }
-        },
-        {
-          "text": "Reach scoring space 40 in one brew",
-          "test": {
-            "k": "best",
-            "op": ">=",
-            "v": 40
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "easy",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Tamsin plays gently and brings no extra rubies."
-      },
-      "unlock": [
-        {
-          "type": "title",
-          "id": "feather-reader",
-          "text": "Title: Feather Reader"
-        },
-        {
-          "type": "act",
-          "id": "act3",
-          "text": "Act 3: The Golden Ladle"
-        }
-      ]
-    },
-    {
-      "boss": false,
-      "twist": null,
-      "hints": false,
-      "id": "c7",
-      "act": 3,
-      "title": "Fire Brewer",
-      "intro": [
-        {
-          "who": "mirabel",
-          "text": "A pot that never bubbles over is a pot that never tried."
-        },
-        {
-          "who": "hask",
-          "text": "Mirabel plays sharper now. Set 4: red chips pay off after reds land."
-        },
-        {
-          "who": "hask",
-          "text": "Brew your own pace. Do not chase her."
-        }
-      ],
-      "outro": [
-        {
-          "who": "mirabel",
-          "text": "You let me blow up and kept your head. Annoying. Well brewed."
-        }
-      ],
-      "opponent": {
-        "name": "Mirabel",
-        "portrait": "camp-mirabel.webp",
-        "emoji": "",
-        "cast": "mirabel",
-        "personality": "Fire brewer. Pushes every pot to the brink and loves Scarlet Caps.",
-        "aiLevel": "hard",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": 4
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the fair against Mirabel at full strength."
-      },
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Score 50 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 50
-          }
-        },
-        {
-          "text": "Explode no more than once",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 1
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Mirabel plays at normal strength."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "mirabel",
-          "text": "Mirabel's portrait"
-        }
-      ]
-    },
-    {
-      "boss": false,
-      "twist": {
-        "id": "crowded-bag",
-        "param": 1,
-        "text": "Rival rule: your bag starts with 1 extra Fizzpod 1."
-      },
-      "hints": false,
-      "id": "c8",
-      "act": 3,
-      "title": "A Crowded Bag",
-      "intro": [
-        {
-          "who": "mirabel",
-          "text": "I slipped something into your bag. Call it a welcome gift."
-        },
-        {
-          "who": "hask",
-          "text": "You start with one extra Fizzpod 1. The flask and Wren Feathers matter more."
-        },
-        {
-          "who": "hask",
-          "text": "Buy chips that push the white ones down the bag."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "More risk in the bag and you still finished ahead. The judges were watching."
-        }
-      ],
-      "opponent": {
-        "name": "Mirabel",
-        "portrait": "camp-mirabel.webp",
-        "emoji": "",
-        "cast": "mirabel",
-        "personality": "Fire brewer. Pushes every pot to the brink and loves Scarlet Caps.",
-        "aiLevel": "hard",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": "random"
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the fair with an extra Fizzpod in your bag."
-      },
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Explode no more than twice",
-          "test": {
-            "k": "booms",
-            "op": "<=",
-            "v": 2
-          }
-        },
-        {
-          "text": "Buy 12 or more chips",
-          "test": {
-            "k": "bought",
-            "op": ">=",
-            "v": 12
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Mirabel plays at normal strength and your bag is the usual one."
-      },
-      "unlock": [
-        {
-          "type": "cardback",
-          "id": "ember-bag",
-          "text": "Ember bag pattern"
-        }
-      ]
-    },
-    {
-      "boss": false,
-      "twist": {
-        "id": "boss-lead",
-        "param": 4,
-        "text": "Rival rule: Odo starts the fair with 4 points."
-      },
-      "hints": false,
-      "id": "c9",
-      "act": 3,
-      "title": "Ladle Heats",
-      "intro": [
-        {
-          "who": "hask",
-          "text": "The heats: three pots, one goes to the final. Odo and Mirabel both play sharp."
-        },
-        {
-          "who": "odo",
-          "text": "I paid the judge in sunroots. Four points before we even start!"
-        },
-        {
-          "who": "hask",
-          "text": "A leader gives rat stones to everyone behind. Use them."
-        }
-      ],
-      "outro": [
-        {
-          "who": "hask",
-          "text": "Through to the final. Madame Vesper has asked your name."
-        }
-      ],
-      "opponent": {
-        "name": "Odo",
-        "portrait": "camp-odo.webp",
-        "emoji": "",
-        "cast": "odo",
-        "personality": "Loud root dealer. Draws one chip too many and brags about it either way.",
-        "aiLevel": "hard",
-        "aiStyle": "standard"
-      },
-      "setup": {
-        "players": 3,
-        "seed": null,
-        "setMode": 3
-      },
-      "goal": {
-        "type": "score",
-        "value": 50,
-        "text": "Win with at least 50 points against Odo and Mirabel."
-      },
-      "stars": [
-        {
-          "text": "Win with 50 or more",
-          "test": {
-            "k": "winScore",
-            "op": ">=",
-            "v": 50
-          }
-        },
-        {
-          "text": "Win by 3 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 3
-          }
-        },
-        {
-          "text": "Reach scoring space 45 in one brew",
-          "test": {
-            "k": "best",
-            "op": ">=",
-            "v": 45
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Both rivals play at normal strength and Odo starts at 0."
-      },
-      "unlock": [
-        {
-          "type": "table",
-          "id": "judges-tent",
-          "text": "Judges' tent table"
-        }
-      ]
-    },
-    {
-      "boss": true,
-      "twist": {
-        "id": "boss-droplet",
-        "param": 1,
-        "text": "Boss rule: Madame Vesper starts with her droplet 1 space further on."
-      },
-      "hints": false,
-      "id": "c10",
-      "act": 3,
-      "title": "The Golden Ladle",
-      "intro": [
-        {
-          "who": "vesper",
-          "text": "Nine fairs, nine ladles. You are the tenth apprentice to try."
-        },
-        {
-          "who": "hask",
-          "text": "Vesper starts every brew one space further on. She has earned that droplet."
-        },
-        {
-          "who": "hask",
-          "text": "Every book set may appear. Read the stalls, keep the flask for the last white."
-        },
-        {
-          "who": "vesper",
-          "text": "Begin."
-        }
-      ],
-      "outro": [
-        {
-          "who": "vesper",
-          "text": "The Ladle is yours. Polish it daily."
-        },
-        {
-          "who": "hask",
-          "text": "Bramblemere has a new champion. I knew it the day you stopped before the boil."
-        }
-      ],
-      "opponent": {
-        "name": "Madame Vesper",
-        "portrait": "camp-vesper.webp",
-        "emoji": "",
-        "cast": "vesper",
-        "personality": "Nine-time holder of the Golden Ladle. Cold, exact, never wastes a coin.",
-        "aiLevel": "hard",
-        "aiStyle": "standard",
-        "taunt": "Ten fairs, ten ladles. Come back next year, apprentice.",
-        "praise": "Exact, patient, unafraid. Take the Ladle. You earned it."
-      },
-      "setup": {
-        "players": 2,
-        "seed": null,
-        "setMode": "random"
-      },
-      "goal": {
-        "type": "win",
-        "value": null,
-        "text": "Win the final against Madame Vesper."
-      },
-      "stars": [
-        {
-          "text": "Win",
-          "test": {
-            "k": "won"
-          }
-        },
-        {
-          "text": "Win by 5 or more",
-          "test": {
-            "k": "margin",
-            "op": ">=",
-            "v": 5
-          }
-        },
-        {
-          "text": "Score 55 or more",
-          "test": {
-            "k": "score",
-            "op": ">=",
-            "v": 55
-          }
-        }
-      ],
-      "easier": {
-        "aiLevel": "normal",
-        "twist": null,
-        "setup": {},
-        "maxStars": 2,
-        "text": "Madame Vesper plays at normal strength and starts on the usual space."
-      },
-      "unlock": [
-        {
-          "type": "portrait",
-          "id": "vesper",
-          "text": "Madame Vesper's portrait"
-        },
-        {
-          "type": "title",
-          "id": "ladle",
-          "text": "Title: Keeper of the Golden Ladle"
-        }
-      ]
+     "text": "Reach space 25 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 25
+     }
     }
-  ]
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "moss-bag",
+     "text": "Mossback bag pattern"
+    }
+   ]
+  },
+  {
+   "id": "n1",
+   "act": 1,
+   "title": "Gerald's Cousins",
+   "boss": false,
+   "stop": {
+    "line": "She buys moss and gives it names.",
+    "new": "Green book 2: a green chip among your last two brings a free chip.",
+    "after": "A bottle of moss. It is called Brenda."
+   },
+   "opponent": {
+    "name": "Wynne",
+    "cast": "wynne",
+    "personality": "She buys moss and gives it names.",
+    "aiLevel": "normal",
+    "aiStyle": "wynne",
+    "skill": [
+     0,
+     15,
+     65
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 2,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 42 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 42
+     }
+    },
+    {
+     "text": "Buy 12 or more chips",
+     "test": {
+      "k": "bought",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n2",
+   "act": 1,
+   "title": "Weather All Day",
+   "boss": false,
+   "stop": {
+    "line": "She buys feathers and stops when she has a feeling.",
+    "new": "Only fortune cards that last all day.",
+    "after": "Tamsin foresaw that you would get a bottle."
+   },
+   "opponent": {
+    "name": "Tamsin",
+    "cast": "tamsin",
+    "personality": "She buys feathers and stops when she has a feeling.",
+    "aiLevel": "normal",
+    "aiStyle": "tamsin",
+    "skill": [
+     11,
+     44,
+     59
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "rule": {
+     "deck": "day"
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c3",
+   "act": 1,
+   "title": "What Is in My Pocket?",
+   "boss": true,
+   "stop": {
+    "line": "He draws one chip too many, and he has pockets.",
+    "new": "Red book 2: red chips wait beside the pot. Add them after you stop.",
+    "after": "Odo's best bottle. He cried a little."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "He draws one chip too many, and he has pockets.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     7,
+     50,
+     66
+    ],
+    "taunt": "Not yet.",
+    "praise": "Well stopped."
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 2,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": true,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 42 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 42
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c4",
+   "act": 2,
+   "title": "Under a Feather",
+   "boss": false,
+   "stop": {
+    "line": "She buys feathers and stops when she has a feeling.",
+    "new": "Blue book 2: a feather covers your next chips. A burst pot still scores and shops.",
+    "after": "A bottle with a feather in it."
+   },
+   "opponent": {
+    "name": "Tamsin",
+    "cast": "tamsin",
+    "personality": "She buys feathers and stops when she has a feeling.",
+    "aiLevel": "normal",
+    "aiStyle": "tamsin",
+    "skill": [
+     6,
+     33,
+     66
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 2,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n3",
+   "act": 2,
+   "title": "What?",
+   "boss": false,
+   "stop": {
+    "line": "She fills the pot to the brim, and over it.",
+    "new": "Red book 3: a red chip right after a white one moves further.",
+    "after": "A hot bottle. Hold it by the neck."
+   },
+   "opponent": {
+    "name": "Mirabel",
+    "cast": "mirabel",
+    "personality": "She fills the pot to the brim, and over it.",
+    "aiLevel": "normal",
+    "aiStyle": "mirabel",
+    "skill": [
+     0,
+     30,
+     58
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 3,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "k": "booms",
+    "op": "<=",
+    "value": 3,
+    "text": "Win, and explode at most 3 times."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win, and explode at most 3 times",
+     "test": {
+      "k": "goal"
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    },
+    {
+     "text": "Score 45 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 45
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c5",
+   "act": 2,
+   "title": "Three at One Pump",
+   "boss": false,
+   "stop": {
+    "line": "He shouts at Wynne. She apologises and buys the next chip.",
+    "new": "Three pots. Black moths count against both neighbours.",
+    "after": "Two bottles at once. They clink and argue."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "He shouts at Wynne. She apologises and buys the next chip.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     3,
+     34,
+     60
+    ]
+   },
+   "setup": {
+    "players": 3,
+    "n": 3,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "with": [
+     "wynne"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 42 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 42
+     }
+    },
+    {
+     "text": "Buy 12 or more chips",
+     "test": {
+      "k": "bought",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "market-cloth",
+     "text": "Market-day table cloth"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "act": 2,
+   "title": "Twice the Root",
+   "boss": false,
+   "stop": {
+    "line": "He always wants one chip more.",
+    "new": "Yellow book 2: the chip after a yellow one moves twice as far.",
+    "after": "A bottle of sunroot. It hums."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "He always wants one chip more.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     0,
+     24,
+     59
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 2,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "custom",
+    "k": "bought",
+    "op": ">=",
+    "value": 8,
+    "text": "Win, and buy at least 8 chips."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win, and buy at least 8 chips",
+     "test": {
+      "k": "goal"
+     }
+    },
+    {
+     "text": "Buy 12 or more chips",
+     "test": {
+      "k": "bought",
+      "op": ">=",
+      "v": 12
+     }
+    },
+    {
+     "text": "Reach space 35 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 35
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c6",
+   "act": 2,
+   "title": "The Seer's Wager",
+   "boss": true,
+   "stop": {
+    "line": "She knows where the rubies are and lands her feathers there.",
+    "new": "Blue book 4: a feather on a ruby space scores its number.",
+    "after": "A bottle that shows you what you did yesterday."
+   },
+   "opponent": {
+    "name": "Tamsin",
+    "cast": "tamsin",
+    "personality": "She knows where the rubies are and lands her feathers there.",
+    "aiLevel": "normal",
+    "aiStyle": "tamsin",
+    "skill": [
+     20,
+     49,
+     74
+    ],
+    "taunt": "Not yet.",
+    "praise": "Well stopped."
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 4,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Reach space 35 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 35
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c7",
+   "act": 3,
+   "title": "Room for Eight",
+   "boss": false,
+   "stop": {
+    "line": "She fills the pot to the brim, and over it.",
+    "new": "Yellow book 3: with a yellow chip your pot holds 8. With three it holds 9.",
+    "after": "A bottle of swamp. It looks back."
+   },
+   "opponent": {
+    "name": "Mirabel",
+    "cast": "mirabel",
+    "personality": "She fills the pot to the brim, and over it.",
+    "aiLevel": "normal",
+    "aiStyle": "mirabel",
+    "skill": [
+     32,
+     57,
+     79
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 3,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 48 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 48
+     }
+    },
+    {
+     "text": "Reach space 35 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 35
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n5",
+   "act": 3,
+   "title": "Uncle Drip",
+   "boss": false,
+   "stop": {
+    "line": "She saves her rubies for the moss.",
+    "new": "Green book 4: pay a ruby to a green chip among your last two, and your droplet moves on.",
+    "after": "A dripping bottle. Put a cup under it."
+   },
+   "opponent": {
+    "name": "Wynne",
+    "cast": "wynne",
+    "personality": "She saves her rubies for the moss.",
+    "aiLevel": "normal",
+    "aiStyle": "wynne",
+    "skill": [
+     14,
+     40,
+     71
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 4,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 48 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 48
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c8",
+   "act": 3,
+   "title": "The Floor",
+   "boss": false,
+   "stop": {
+    "line": "She says little and stops in time.",
+    "new": "Two more Fizzpods in every bag.",
+    "after": "A bottle of floor. A good floor."
+   },
+   "opponent": {
+    "name": "Granny Hask",
+    "cast": "hask",
+    "personality": "She says little and stops in time.",
+    "aiLevel": "normal",
+    "aiStyle": "hask",
+    "skill": [
+     25,
+     53,
+     79
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "rule": {
+     "white": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Explode at most twice",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 2
+     }
+    },
+    {
+     "text": "Buy 12 or more chips",
+     "test": {
+      "k": "bought",
+      "op": ">=",
+      "v": 12
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": [
+    {
+     "type": "cardback",
+     "id": "ember-bag",
+     "text": "Ember bag pattern"
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "act": 3,
+   "title": "The Doctor Is In",
+   "boss": false,
+   "stop": {
+    "line": "He loves pumpkins and being behind.",
+    "new": "Every even day brings a rat card.",
+    "after": "The Doctor gives your bottle back. It is licked clean."
+   },
+   "opponent": {
+    "name": "The Doctor",
+    "cast": "rat",
+    "personality": "He loves pumpkins and being behind.",
+    "aiLevel": "normal",
+    "aiStyle": "rat",
+    "skill": [
+     34,
+     60,
+     83
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "rule": {
+     "days": {
+      "2": "bribe",
+      "4": "swarm",
+      "6": "bounty",
+      "8": "swarm"
+     }
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 48 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 48
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n7",
+   "act": 3,
+   "title": "The Biggest Bang",
+   "boss": true,
+   "stop": {
+    "line": "She brews to the brim. When it holds, it is a very long brew.",
+    "new": "Red book 4: with a red chip in the pot, white 1s move 2 spaces.",
+    "after": "A bottle that says boom when you open it."
+   },
+   "opponent": {
+    "name": "Mirabel",
+    "cast": "mirabel",
+    "personality": "She brews to the brim. When it holds, it is a very long brew.",
+    "aiLevel": "normal",
+    "aiStyle": "mirabel",
+    "skill": [
+     50,
+     66,
+     94
+    ],
+    "taunt": "Not yet.",
+    "praise": "Well stopped."
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 4,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Reach space 40 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 40
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c9",
+   "act": 4,
+   "title": "Too Many Cooks",
+   "boss": false,
+   "stop": {
+    "line": "Odo, Tamsin and Mirabel share one stove. There are elbows.",
+    "new": "Four pots on one stove.",
+    "after": "Three bottles and a silver spoon. Put the spoon back."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "Odo, Tamsin and Mirabel share one stove. There are elbows.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     23,
+     51,
+     73
+    ]
+   },
+   "setup": {
+    "players": 4,
+    "n": 4,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 2,
+     "P": 1
+    },
+    "with": [
+     "tamsin",
+     "mirabel"
+    ]
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 48 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 48
+     }
+    },
+    {
+     "text": "Win by 3 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 3
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": [
+    {
+     "type": "table",
+     "id": "judges-tent",
+     "text": "Judges' tent table"
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "act": 4,
+   "title": "Twelve Glasses",
+   "boss": false,
+   "stop": {
+    "line": "He is very tired and very careful.",
+    "new": "The other side of the pot: a droplet step may climb the glasses, and each one pays.",
+    "after": "The twelfth glass. It really was soap."
+   },
+   "opponent": {
+    "name": "The Duke",
+    "cast": "duke",
+    "personality": "He is very tired and very careful.",
+    "aiLevel": "normal",
+    "aiStyle": "duke",
+    "skill": [
+     33,
+     63,
+     118
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    },
+    "tubes": true
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 65 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 65
+     }
+    },
+    {
+     "text": "Explode at most once",
+     "test": {
+      "k": "booms",
+      "op": "<=",
+      "v": 1
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n9",
+   "act": 4,
+   "title": "Behind the Curtains",
+   "boss": false,
+   "stop": {
+    "line": "She gathers sighs and gives them away again.",
+    "new": "Purple book 2: hand in purple chips after the brew for something better.",
+    "after": "A bottle of sighs. Lighter than it looks."
+   },
+   "opponent": {
+    "name": "Wynne",
+    "cast": "wynne",
+    "personality": "She gathers sighs and gives them away again.",
+    "aiLevel": "normal",
+    "aiStyle": "wynne",
+    "skill": [
+     40,
+     76,
+     150
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 2
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Score 52 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 52
+     }
+    },
+    {
+     "text": "Reach space 38 in one brew",
+     "test": {
+      "k": "best",
+      "op": ">=",
+      "v": 38
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "n10",
+   "act": 4,
+   "title": "The Honest Price",
+   "boss": false,
+   "stop": {
+    "line": "For once he counts his coins properly.",
+    "new": "Everything in the shop costs 1 coin less.",
+    "after": "A bottle at the honest price. He even gives change."
+   },
+   "opponent": {
+    "name": "Odo",
+    "cast": "odo",
+    "personality": "For once he counts his coins properly.",
+    "aiLevel": "normal",
+    "aiStyle": "odo",
+    "skill": [
+     57,
+     78,
+     108
+    ]
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 1,
+     "B": 1,
+     "R": 3,
+     "Y": 1,
+     "P": 1
+    },
+    "rule": {
+     "cheap": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Buy 15 or more chips",
+     "test": {
+      "k": "bought",
+      "op": ">=",
+      "v": 15
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  },
+  {
+   "id": "c10",
+   "act": 4,
+   "title": "The Golden Ladle",
+   "boss": true,
+   "stop": {
+    "line": "She stops at exactly seven. She has done so for nine years.",
+    "new": "Green book 3: whites at exactly 7, and your last chip slides on by all your greens.",
+    "after": "The Duke sleeps till Thursday. The Golden Ladle hangs on your wagon."
+   },
+   "opponent": {
+    "name": "Madame Vesper",
+    "cast": "vesper",
+    "personality": "She stops at exactly seven. She has done so for nine years.",
+    "aiLevel": "normal",
+    "aiStyle": "vesper",
+    "skill": [
+     62,
+     94,
+     150
+    ],
+    "taunt": "Not yet.",
+    "praise": "Well stopped."
+   },
+   "setup": {
+    "players": 2,
+    "n": 2,
+    "seed": null,
+    "sets": {
+     "G": 3,
+     "B": 1,
+     "R": 1,
+     "Y": 1,
+     "P": 1
+    }
+   },
+   "twist": null,
+   "goal": {
+    "type": "win",
+    "value": null,
+    "text": "Win the fair."
+   },
+   "hints": false,
+   "stars": [
+    {
+     "text": "Win",
+     "test": {
+      "k": "won"
+     }
+    },
+    {
+     "text": "Win by 5 or more",
+     "test": {
+      "k": "margin",
+      "op": ">=",
+      "v": 5
+     }
+    },
+    {
+     "text": "Score 55 or more",
+     "test": {
+      "k": "score",
+      "op": ">=",
+      "v": 55
+     }
+    }
+   ],
+   "easier": {
+    "aiLevel": "easy",
+    "twist": null,
+    "setup": {},
+    "maxStars": 2,
+    "text": "The rivals play gently."
+   },
+   "unlock": []
+  }
+ ]
 }

@@ -73,29 +73,29 @@
     {
      "what": "Season goals of the normal game",
      "published": 25,
-     "ours": 0,
-     "state": "missing",
+     "ours": 25,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Rule limits",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Trail: steps to walk (15 + 25 + 10)",
      "published": 50,
-     "ours": 0,
-     "state": "missing",
+     "ours": 50,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Trail: names on the way",
      "published": 6,
-     "ours": 0,
-     "state": "missing",
+     "ours": 6,
+     "state": "in",
      "source": "BOOK"
     },
     {
@@ -304,8 +304,8 @@
     },
     {
      "rule": "Solo: a word for the score from 60 to 110",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: solo words",
      "source": "BOOK"
     },
     {
@@ -322,80 +322,80 @@
     },
     {
      "rule": "Goals: the winner of a game with rivals ticks at most one",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: one tick",
      "source": "BOOK"
     },
     {
      "rule": "Limit: one per game, the winner ticks it",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit tick",
      "source": "BOOK"
     },
     {
      "rule": "Limit 1: one edge must match",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 1",
      "source": "BOOK"
     },
     {
      "rule": "Limit 2: no matching edges, lands do not score",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 2",
      "source": "BOOK"
     },
     {
      "rule": "Limit 3: groups of exactly three score three",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 3",
      "source": "BOOK"
     },
     {
      "rule": "Limit 4: groups need five",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 4",
      "source": "BOOK"
     },
     {
      "rule": "Limit 5: three pairs in the market",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 5",
      "source": "BOOK"
     },
     {
      "rule": "Limit 6: two sets of cards, each picks",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 6",
      "source": "BOOK"
     },
     {
      "rule": "Limit 7: two random tiles instead of the triad",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 7",
      "source": "BOOK"
     },
     {
      "rule": "Limit 8: acorn powers cost two",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 8",
      "source": "BOOK"
     },
     {
      "rule": "Limit 9: not on the tile just laid",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 9",
      "source": "BOOK"
     },
     {
      "rule": "Limit 10: one secret card each, open once an acorn is spent",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: limit 10",
      "source": "BOOK"
     },
     {
      "rule": "Every tick is one step on the trail",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "base-box-test.js: trail",
      "source": "BOOK"
     }
    ]
@@ -409,8 +409,8 @@
     {
      "what": "Card P: salmon, hawk, fox",
      "published": 3,
-     "ours": 0,
-     "state": "missing",
+     "ours": 3,
+     "state": "in",
      "source": "PHOTO"
     },
     {
@@ -435,32 +435,32 @@
      "rule": "One of four cards is drawn per animal",
      "change": "one more card for salmon, hawk and fox joins the draw",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: x1 draw",
      "source": "PHOTO"
     },
     {
      "rule": "Salmon score by the length of the run",
      "change": "a run of 3+ scores the groups of other animals beside it: 1, 3, 5",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: salmon P",
      "source": "PHOTO"
     },
     {
      "rule": "Hawks score by number or sight",
      "change": "free spaces beside all hawks, each counted once",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: hawk P",
      "source": "PHOTO"
     },
     {
      "rule": "Foxes score what is beside them",
      "change": "a single, a pair and a triple of one kind: 1, 2, 2",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "part",
+     "test": "x-test.js: fox P",
      "source": "PHOTO, FORUM",
      "note": "players ask whether the last number is a misprint; we use the printed one"
     }
@@ -502,80 +502,80 @@
     {
      "what": "Tiles",
      "published": 45,
-     "ours": 0,
-     "state": "missing",
+     "ours": 45,
+     "state": "part",
      "source": "BOOK, PHOTO",
      "note": "number, keystones and splits as published; no public list; counts and split fit the book and the pictures; about 30 of the animals on them are ours"
     },
     {
      "what": "of these keystones",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
+     "ours": 15,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Starting triads",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Animals, 7 of each",
      "published": 35,
-     "ours": 0,
-     "state": "missing",
+     "ours": 35,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Acorns",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
+     "ours": 15,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Scoring cards E, F, G",
      "published": 15,
-     "ours": 0,
-     "state": "missing",
+     "ours": 15,
+     "state": "in",
      "source": "BOOK, PHOTO"
     },
     {
      "what": "Waymark pieces, 6 per land",
      "published": 30,
-     "ours": 0,
-     "state": "missing",
+     "ours": 30,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Waymark cards, 12 per land",
      "published": 60,
-     "ours": 0,
-     "state": "missing",
+     "ours": 60,
+     "state": "part",
      "source": "BOOK, PHOTO",
-     "note": "56 seen or fixed by the book, 4 follow from the pattern of the others"
+     "note": "all 12 kinds seen; which animals stand on 8 of the cards (meadow B D, marsh C D, river B C D, forest D) follows from the pattern of the others"
     },
     {
      "what": "Scenarios",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Season goals with waymarks",
      "published": 20,
-     "ours": 0,
-     "state": "missing",
+     "ours": 20,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Trail: steps to walk",
      "published": 40,
-     "ours": 0,
-     "state": "missing",
+     "ours": 40,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -584,152 +584,152 @@
      "rule": "One to four players",
      "change": "one to six; 103 and 123 tiles",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: six players",
      "source": "BOOK"
     },
     {
      "rule": "A keystone has one land",
      "change": "some show three lands; still one animal and an acorn",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: keystones",
      "source": "BOOK"
     },
     {
      "rule": "A tile has two halves",
      "change": "also 4 edges to 2, or three lands of 2 edges",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: splits",
      "source": "BOOK, PHOTO"
     },
     {
      "rule": "One of four cards per animal",
      "change": "E, F and G join the draw",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: x3 draw",
      "source": "BOOK"
     },
     {
      "rule": "Card bear E",
      "change": "lone bears at the edge, 3 each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card bear E",
      "source": "BOOK"
     },
     {
      "rule": "Card bear F",
      "change": "groups of 3+ that meet all other animals, 12",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card bear F",
      "source": "BOOK"
     },
     {
      "rule": "Card bear G",
      "change": "pairs with forest: 5 12 20 29",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card bear G",
      "source": "BOOK"
     },
     {
      "rule": "Card elk E",
      "change": "half rings of three: 10 21 33",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card elk E",
      "source": "BOOK"
     },
     {
      "rule": "Card elk F",
      "change": "triangle 13, minus 1 per neighbour",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card elk F",
      "source": "BOOK"
     },
     {
      "rule": "Card elk G",
      "change": "shapes with meadow: 3 6 10 14",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card elk G",
      "source": "BOOK"
     },
     {
      "rule": "Card salmon E",
      "change": "zig-zag: 2 5 9 13 17 21",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card salmon E",
      "source": "BOOK"
     },
     {
      "rule": "Card salmon F",
      "change": "run 1 3 7 10 13 17 22 and 1 per bear",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card salmon F",
      "source": "BOOK"
     },
     {
      "rule": "Card salmon G",
      "change": "run 2 4 7 10 14 and 1 per salmon on river",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card salmon G",
      "source": "BOOK"
     },
     {
      "rule": "Card hawk E",
      "change": "pairs that see only each other, 7",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card hawk E",
      "source": "BOOK"
     },
     {
      "rule": "Card hawk F",
-     "change": "hawks that see a fox: 2 5 8 10 15 18 25",
+     "change": "hawks that see a fox: 2 5 8 10 16 18 25",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card hawk F",
      "source": "BOOK"
     },
     {
      "rule": "Card hawk G",
      "change": "pairs over three lands: 7 14 22 30",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card hawk G",
      "source": "BOOK"
     },
     {
      "rule": "Card fox E",
      "change": "six around it 4, four or five 2",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card fox E",
      "source": "BOOK"
     },
     {
      "rule": "Card fox G",
      "change": "lands at its edges, 1 each",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: card fox G",
      "source": "BOOK"
     },
     {
      "rule": "Card fox F",
      "change": "exactly two kinds around it: 4",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "part",
+     "test": "x-test.js: card fox F",
      "source": "BOOK, PHOTO",
      "note": "the card says 4, the text of the book 3"
     },
@@ -737,96 +737,96 @@
      "rule": "Set-up of the stack",
      "change": "one more tile per player",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way stack",
      "source": "BOOK"
     },
     {
      "rule": "Set-up of the valley",
      "change": "an extra keystone each, last player picks first",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way keystone",
      "source": "BOOK"
     },
     {
      "rule": "Set-up of the table",
      "change": "per land as many cards and pieces as players, solo two cards",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way table",
      "source": "BOOK"
     },
     {
      "rule": "Laying a tile",
      "change": "a group of 5+ lets you put that waymark on this tile and take a card, one per land",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way take",
      "source": "BOOK"
     },
     {
      "rule": "Any fitting tile takes an animal",
      "change": "not one with a waymark",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way blocks",
      "source": "BOOK"
     },
     {
      "rule": "A keystone brings an acorn",
      "change": "not for a waymark",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way blocks",
      "source": "BOOK"
     },
     {
      "rule": "End scoring",
      "change": "points of the waymark cards",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way cards",
      "source": "BOOK"
     },
     {
      "rule": "Largest group of a land and its bonus",
      "change": "cards I and J make it bigger, also for the bonus",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: way corridor",
      "source": "BOOK"
     },
     {
      "rule": "20 turns each",
      "change": "quick rules: 15 turns and five own pairs between the turns",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: quick",
      "source": "BOOK"
     },
     {
      "rule": "What an acorn does",
      "change": "swaps two animals of your own row",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: quick",
      "source": "BOOK"
     },
     {
      "rule": "Scenarios 11 to 20: a card taken is gone",
      "change": "two players may take the same one",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: scen same card",
      "source": "BOOK"
     },
     {
      "rule": "Goals: one tick for the winner",
      "change": "with waymarks everybody who reaches a goal may tick one, solo too",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "x-test.js: goals",
      "source": "BOOK"
     }
    ]
@@ -840,16 +840,16 @@
     {
      "what": "Waymark cards P1",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "part",
      "source": "PHOTO",
      "note": "the meadow card is half hidden in every picture"
     },
     {
      "what": "Waymark cards P2, P3",
      "published": 10,
-     "ours": 0,
-     "state": "missing",
+     "ours": 10,
+     "state": "part",
      "source": "PHOTO",
      "note": "text seen for forest, taken over for the other lands"
     }
@@ -859,8 +859,8 @@
      "rule": "12 waymark cards per land",
      "change": "up to 3 more join each pile",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "part",
+     "test": "x-test.js: x4 cards",
      "source": "PHOTO",
      "note": "14 of 15 built"
     }

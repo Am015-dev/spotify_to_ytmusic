@@ -318,10 +318,9 @@
     },
     {
      "rule": "Blank side: a moved tile may go on any free space of its row",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine wallCells); no test asserts that every free space is offered"
+     "state": "in",
+     "test": "sim/boxes.test.js B1",
+     "source": "BOOK"
     },
     {
      "rule": "Blank side: a colour appears once per column (and per row)",
@@ -331,10 +330,9 @@
     },
     {
      "rule": "Blank side: a full line with no legal space sends all its tiles to the floor",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (engine lineToFloor) as the later edition book states it; no direct test"
+     "state": "in",
+     "test": "sim/boxes.test.js B2",
+     "source": "BOOK"
     },
     {
      "rule": "Blank side: all other rules as normal",
@@ -345,9 +343,9 @@
     {
      "rule": "Marker taken when the floor is already full (not covered by the book)",
      "state": "ours",
-     "test": "",
+     "test": "sim/boxes.test.js B3",
      "source": "BOOK",
-     "note": "last floor tile goes to the lid, the marker takes its space; no test"
+     "note": "last floor tile goes to the lid, the marker takes its space"
     },
     {
      "rule": "Blank side: two rounds with no tile set end the game (not in the book)",
@@ -368,25 +366,22 @@
      "what": "Wild tiles, 3 or 4 players",
      "published": 10,
      "ours": 10,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built (data.js PRISMSET); no test counts them"
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Wild tiles, 2 players",
      "published": 5,
      "ours": 5,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built; no test counts them"
+     "state": "in",
+     "source": "BOOK"
     },
     {
      "what": "Coloured tiles removed per colour (2 players / 3-4 players: 1 / 2)",
      "published": 2,
      "ours": 2,
-     "state": "part",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "source": "BOOK"
     }
    ],
    "rules": [
@@ -394,82 +389,74 @@
      "rule": "Set-up: 20 tiles of each colour",
      "change": "remove 2 per colour and add 10 wild (3-4 players), or remove 1 and add 5 (2 players)",
      "kind": "replaces",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P1",
+     "source": "BOOK"
     },
     {
      "rule": "Take one colour from one place",
      "change": "you may take all wild tiles of one place, and with them all of one other colour of that place",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (takeSets); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P2",
+     "source": "BOOK"
     },
     {
      "rule": "A pattern line holds one colour",
      "change": "a line holds one colour plus any wild tiles; all go to one line, overflow to floor",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P3",
+     "source": "BOOK"
     },
     {
      "rule": "Move the rightmost tile to the wall",
      "change": "a full line with a wild tile is re-ordered so that a wild tile is the one that moves",
      "kind": "replaces",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (placeWall); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
     },
     {
      "rule": "Tile goes on its colour space",
      "change": "wild from a line with a colour goes on that colour space; from an all-wild line on any free space of the row",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4 P5",
+     "source": "BOOK"
     },
     {
      "rule": "No colour already in the row",
      "change": "a wild tile standing on a colour space closes that colour for that line",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (eff); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P4",
+     "source": "BOOK"
     },
     {
      "rule": "Scoring of a placed tile",
      "change": "unchanged; a row or column may hold several wild tiles and they count for rows and columns",
      "kind": "adds",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built; no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
     },
     {
      "rule": "+10 per colour with all 5 tiles",
      "change": "a wild tile never counts as a colour, so a covered colour space loses that bonus",
      "kind": "exception",
-     "state": "part",
-     "test": "",
-     "source": "BOOK",
-     "note": "built (endBonus); no test"
+     "state": "in",
+     "test": "sim/boxes.test.js P6",
+     "source": "BOOK"
     },
     {
      "rule": "Blank wall side with wild tiles (book only speaks of the painted side for the colour space)",
      "change": "we count a wild from a colour line as that colour for the once-per-line rule, a wild from an all-wild line as no colour",
      "kind": "combination",
-     "state": "part",
-     "test": "",
+     "state": "ours",
+     "test": "sim/boxes.test.js P7",
      "source": "BOOK",
-     "note": "our reading; random-mix test only checks no crash and no repeats"
+     "note": "the sheet only speaks of the painted side: a prism from a colour rack counts as that colour, one from an all-prism rack as none"
     }
    ]
   },
@@ -482,22 +469,22 @@
     {
      "what": "Special kiln with a wall round it",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Special kiln that shares with its neighbours",
      "published": 1,
-     "ours": 0,
-     "state": "missing",
+     "ours": 1,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Doubling chips, one per colour",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     }
    ],
@@ -506,56 +493,57 @@
      "rule": "Set-up: 5 / 7 / 9 normal kilns",
      "change": "two of them are swapped for the two special kilns; the total stays",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O1",
      "source": "BOOK"
     },
     {
      "rule": "Set-up",
      "change": "the 5 doubling chips lie beside the kilns as a shared supply",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O1",
      "source": "BOOK"
     },
     {
      "rule": "Left-over tiles of a kiln go to the middle",
      "change": "walled kiln: they stay on it, and it stays a kiln to take from",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O2",
      "source": "BOOK"
     },
     {
      "rule": "Left-over tiles of a kiln go to the middle",
      "change": "sharing kiln: the taker splits them between the kiln left and the kiln right; tiles of one colour stay together",
      "kind": "exception",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O3",
      "source": "BOOK"
     },
     {
      "rule": "Walled kiln next to the sharing kiln",
      "change": "it may receive shared tiles",
      "kind": "combination",
-     "state": "missing",
+     "state": "part",
      "test": "",
-     "source": "BOOK"
+     "source": "BOOK",
+     "note": "built (applyShare); its own test follows"
     },
     {
      "rule": "Wall-tiling may be simultaneous",
      "change": "it is done in turn order, clockwise from the first player",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O7",
      "source": "BOOK"
     },
     {
      "rule": "A placed tile scores its lines",
      "change": "once per game per player, the points of one placement may be doubled if the chip of that colour is still in the supply; the player then keeps the chip",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js O5 O6",
      "source": "BOOK"
     }
    ]
@@ -569,37 +557,38 @@
     {
      "what": "Two-sided replacement boards",
      "published": 4,
-     "ours": 0,
-     "state": "missing",
+     "ours": 4,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Doubling side: printed coloured x2 spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Bonus side: printed coloured spaces per board",
      "published": 5,
-     "ours": 0,
-     "state": "missing",
+     "ours": 5,
+     "state": "in",
      "source": "BOOK"
     },
     {
      "what": "Floor spaces with new values, both sides",
      "published": 7,
-     "ours": 0,
-     "state": "missing",
+     "ours": 7,
+     "state": "in",
      "source": "FORUM"
     },
     {
      "what": "Clear frames that hold tiles and marker in place",
      "published": 4,
      "ours": 0,
-     "state": "missing",
-     "source": "BOOK"
+     "state": "ours",
+     "source": "BOOK",
+     "note": "tiles and numbers cannot slip on a screen; the board gets a glass rim instead"
     }
    ],
    "rules": [
@@ -607,64 +596,64 @@
      "rule": "Use the base boards",
      "change": "all players swap to the new boards and agree on one side; other set-up unchanged",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1 G7; box-play.js",
      "source": "BOOK"
     },
     {
      "rule": "Painted wall: every space has its colour",
      "change": "only 5 spaces are printed; a tile goes on any free space of its row, each colour once per row and column (blank-side rule)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "BOOK"
     },
     {
      "rule": "Printed space",
      "change": "only its own colour may go there (positions in EXPANSION-RULES.md)",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G1",
      "source": "PHOTO"
     },
     {
      "rule": "Floor penalties -1 -1 -2 -2 -2 -3 -3",
      "change": "-1 0 -1 -2 -1 -2 -3 on both sides (full floor -10)",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G2",
      "source": "FORUM"
     },
     {
      "rule": "Doubling side: a placed tile scores its lines",
      "change": "on an x2 space the score of that placement is doubled",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Doubling side: end bonuses 2 / 7 / 10",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G3",
      "source": "BOOK"
     },
     {
      "rule": "Bonus side: end bonuses 2 / 7 / 10",
      "change": "3 per row, 10 per column, 12 per colour; no x2 spaces",
      "kind": "replaces",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "sim/boxes.test.js G4",
      "source": "BOOK"
     },
     {
      "rule": "End, winner and tie-break",
      "change": "unchanged",
      "kind": "adds",
-     "state": "missing",
-     "test": "",
+     "state": "in",
+     "test": "logic-test.js R58 R59 R60; sim/boxes.test.js G7",
      "source": "BOOK"
     }
    ]

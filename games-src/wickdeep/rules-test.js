@@ -2,7 +2,7 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'regions', 'tune', 'story', 'craft', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'pub', 'regions', 'tune', 'story', 'craft', 'pubrules', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
@@ -30,10 +30,11 @@ D.HERO_ORDER.concat(D.HERO_UNLOCK).forEach(h => {
   ok(h + ' perks >= 7', H.perks.length >= 7);
   H.cards.forEach(c => { [c[4], c[5]].forEach(t => ok('card parses ' + c[0], E.parse(t).every(a => a.t !== '?'), t)); });
 });
-eq('13 monster types', Object.keys(D.MON).length, 13);
-Object.keys(D.MON).forEach(t => { eq(t + ' has its own 8-card deck', D.MDECK[D.MON[t].deck].length, 8); ok(t + ' deck is its own', D.MON[t].deck === t); });
+const KIN = Object.keys(D.MON).filter(t => D.MON[t].of), SMALL = ['bandit0', 'bandit1', 'acolyte1', 'spider1'];
+eq('13 monster types, and 4 variants for the road', [Object.keys(D.MON).length - KIN.length, KIN.length], [13, 4]);
+Object.keys(D.MON).forEach(t => { eq(t + ' has its own 8-card deck', D.MDECK[D.MON[t].deck].length, 8); ok(t + ' deck is its own, a variant draws from its kind', D.MON[t].deck === t || D.MON[t].deck === D.MON[t].of); });
 eq('4 bosses', Object.keys(D.BOSS).length, 4);
-Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); ok('deck ' + f + ' has reshuffle cards', D.MDECK[f].filter(c => c.sh).length >= 1); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
+Object.keys(D.MDECK).filter(f => SMALL.indexOf(f) < 0).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); ok('deck ' + f + ' has reshuffle cards', D.MDECK[f].filter(c => c.sh).length >= 1); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
 eq('34 scenarios, ids 1 to 34', D.SCEN_LIST.map(s => s.id), Array.from({ length: 34 }, (_, i) => i + 1));
 ok('eleven regions, each used, each with a rule', new Set(D.SCEN_LIST.map(s => s.reg)).size === 11 && D.SCEN_LIST.every(s => D.REGION[s.reg] && D.REGION[s.reg].rule));
 ok('every scenario has a surprise, a place, a kind and a length', D.SCEN_LIST.every(s => s.ev && s.ev.length && s.place && s.kind && s.mins >= 20 && s.mins <= 40));
@@ -175,7 +176,7 @@ ok('lethal hit offers a block', seenBlock);
 // campaign
 let camp = C.newCamp(['warden', 'ringer'], 0);
 eq('campaign starts with three adventures open', camp.unlocked, [1, 23, 24]);
-const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 4, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'g1' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'g1' }], items: [] };
+const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 5, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'b24' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'b24' }], items: [] };
 const sum = C.result(camp, 1, fakeDone);
 ok('win unlocks next scenario', camp.unlocked.indexOf(2) >= 0 && camp.done[1]);
 { const c2 = C.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4].forEach(id => { C.result(c2, id, fakeDone); if (WDS.choice(c2, id)) WDS.choose(c2, id, 0); });

@@ -25,6 +25,7 @@ function bestCell(S,p,r,col){// best legal space for glaze col (or prisms only) 
   let best=-1,bv=-1e9;for(let c=0;c<5;c++){if(p.wall[r][c]>=0)continue;
     if(!S.ex.gray){if(col>=0&&c!==WALLCOL(col,r))continue}
     else if(col>=0&&p.wall.some(row=>eff(row[c])===col))continue;
+    if(col>=0&&printAt(r,c)>=0&&printAt(r,c)!==col)continue;
     let v=cellValue(S,p,r,c,col);if(S.ex.gray&&col>=0)v+=(c===WALLCOL(col,r)?.6:0)+colFreedom(p,c,col)*.15;if(v>bv){bv=v;best=c}}return {c:best,v:bv}}
 function colFreedom(p,c,col){let f=0;for(let k=0;k<5;k++)if(k!==col&&!p.wall.some(row=>eff(row[c])===k))f++;return f}
 function lineTerm(S,p,r,L,near){const n=L.length;if(!n)return 0;const lc=lineColour(L);const b=bestCell(S,p,r,lc);
@@ -43,7 +44,11 @@ var AIW={flex:.6},AIWS=null;
 // how many more tiles of each glaze my racks could still take (capped), a measure of room to avoid forced breakage
 function flexOf(p,rr,LL){let f=0;for(let k=0;k<NC;k++){let room=0;for(let r=0;r<5;r++){const L=r===rr?LL:p.lines[r];const lc=lineColour(L);if(L.length>=cap(r))continue;if(lc>=0&&lc!==k)continue;if(lc<0&&rowHas(p,r,k))continue;room+=cap(r)-L.length}f+=Math.min(room,4)}return f}
 function candidates(S,seat,near){const ms=legalTakes(S,seat);for(const m of ms)m.g=gainOf(S,seat,m,near);ms.sort((a,b)=>b.g-a.g);return ms}
-function cloneS(S){return {ex:S.ex,np:S.np,round:S.round,markerIn:S.markerIn,fac:S.fac.map(a=>a.slice()),ctr:S.ctr.slice(),lid:S.lid.slice(),pl:S.pl.map(p=>({i:p.i,score:p.score,wall:p.wall,lines:p.lines.map(l=>l.slice()),floor:p.floor.slice(),tool:p.tool,tu:p.tu,order:p.order,style:p.style,tr:p.tr}))}}
+function cloneS(S){const o={ex:S.ex,np:S.np,round:S.round,markerIn:S.markerIn,fac:S.fac.map(a=>a.slice()),ctr:S.ctr.slice(),lid:S.lid.slice(),pl:S.pl.map(p=>({i:p.i,score:p.score,wall:p.wall,lines:p.lines.map(l=>l.slice()),floor:p.floor.slice(),tool:p.tool,tu:p.tu,order:p.order,style:p.style,tr:p.tr}))};if(S.fk)o.fk=S.fk;if(S.go)o.go=Object.assign({},S.go);return o}
+// a take on a copy: the left-overs of a sharing kiln simply go right
+function simTake(S,seat,m){const i=applyTake(S,seat,m);while(S.go)applyShare(S,shareMoves(S)[1]);return i}
+// offer phase with a sharing kiln open: send its colour where the rest of the round is worth least to the next seat
+function aiShare(seat){const nx=(seat+1)%G.np,near=endNear(G);let best=null,bv=1e9;for(const m of shareMoves(G)){const S=cloneS(G);applyShare(S,m);while(S.go)applyShare(S,shareMoves(S)[1]);const v=bestGain(S,nx,near);if(v<bv){bv=v;best=m}}return best}
 function emptyS(S){return !S.ctr.length&&S.fac.every(a=>!a.length)}
 function bestGain(S,seat,near){if(emptyS(S))return 0;let b=-1e9;for(const m of legalTakes(S,seat)){const g=gainOf(S,seat,m,near);if(g>b)b=g}return b}
 const strip=m=>({act:'take',src:m.src,c:m.c,j:m.j,line:m.line});
@@ -51,7 +56,7 @@ const strip=m=>({act:'take',src:m.src,c:m.c,j:m.j,line:m.line});
 function easySlip(seat){const L=LVL.easy;if(!L.k)return L.slip;const me=P(seat).score;let o=-1e9;for(const q of G.pl)if(q.i!==seat)o=Math.max(o,q.score);return Math.max(0,Math.min(.6,L.slip+L.k*(me-o)))}
 // a tool used once a game: only when it makes the best take clearly better (less so late in the game)
 function aiTool(seat,near,base){const need=G.round<3?3:G.round<5?2:1;let best=null,bv=base+need;for(const m of toolMoves(seat)){const S=cloneS(G);applyTool(S,seat,m);const v=bestGain(S,seat,near)-(m.t==='sponge'?.3*P(seat).lines[m.line].length:0);if(v>=bv){bv=v;best=m}}return best}
-function withGlove(m,seat,near){if(!m||!gloveOk(m,seat))return m;const nx=(seat+1)%G.np,S=cloneS(G),T=cloneS(G),g=Object.assign({},m,{gl:1});applyTake(S,seat,m);applyTake(T,seat,g);
+function withGlove(m,seat,near){if(!m||!gloveOk(m,seat))return m;const nx=(seat+1)%G.np,S=cloneS(G),T=cloneS(G),g=Object.assign({},m,{gl:1});simTake(S,seat,m);simTake(T,seat,g);
   return bestGain(S,nx,near)-bestGain(T,nx,near)>=(G.round<4?2:1)?g:m}
 function aiTake(seat){const p=P(seat);const near=endNear(G);const lv=p.lv||'normal';const ms=candidates(G,seat,near);if(!ms.length)return null;
   if(p.tool&&!p.tu){const t=aiTool(seat,near,ms[0].g);if(t)return t;if(p.tool==='glove')return withGlove(aiTake0(seat,p,near,lv,ms),seat,near)}
@@ -60,9 +65,9 @@ function aiTake0(seat,p,near,lv,ms){
   const nx=(seat+1)%G.np;
   if(lv==='easy'||p.slip!=null){const L=LVL.easy;if(Math.random()<(p.slip!=null?p.slip:easySlip(seat))){const pool=Math.random()<.35?ms:ms.slice(0,L.top);return strip(pool[aRand(pool.length)])}}   // easy = the normal look-ahead with now and then a slip
   if(lv==='normal'||lv==='easy'){const a=sw(p,'alpha',LVL[lv].alpha);
-   let best=null,bv=-1e9;for(const m of ms.slice(0,14)){const S=cloneS(G);applyTake(S,seat,m);const v=m.g-a*bestGain(S,nx,near)+(Math.random()*.05);if(v>bv){bv=v;best=m}}return strip(best)}
+   let best=null,bv=-1e9;for(const m of ms.slice(0,14)){const S=cloneS(G);simTake(S,seat,m);const v=m.g-a*bestGain(S,nx,near)+(Math.random()*.05);if(v>bv){bv=v;best=m}}return strip(best)}
   const H={K:p.K||LVL.hard.K,roll:p.roll||LVL.hard.roll,alpha:sw(p,'alpha',LVL.hard.alpha)};let best=null,bv=-1e9;const base=endValues(G,near);
-  for(const m of ms.slice(0,H.K)){let tot=0;for(let k=0;k<H.roll;k++){const S=cloneS(G);applyTake(S,seat,m);rollout(S,nx,near,k);const ev=endValues(S,near);
+  for(const m of ms.slice(0,H.K)){let tot=0;for(let k=0;k<H.roll;k++){const S=cloneS(G);simTake(S,seat,m);rollout(S,nx,near,k);const ev=endValues(S,near);
       let opp=-1e9;for(let q=0;q<G.np;q++)if(q!==seat)opp=Math.max(opp,ev[q]-base[q]);tot+=(ev[seat]-base[seat])-H.alpha*opp}
     const v=tot/H.roll+Math.random()*.03;if(v>bv){bv=v;best=m}}
   return strip(best)}
@@ -71,10 +76,15 @@ function aiWall(seat){const q=G.wt.q;const p=P(seat);const L=p.lines[q.r];const 
   let best=q.cells[0],bv=-1e9;for(const c of q.cells){let v=cellValue(G,p,q.r,c,lc);if(G.ex.gray&&lc>=0)v+=(c===WALLCOL(lc,q.r)?.6:0)+colFreedom(p,c,lc)*.15;
     // keep later racks placeable: count how many of my other full/nearly-full racks still fit after this
     if(G.ex.gray)for(let r=q.r+1;r<5;r++){const lr=lineColour(p.lines[r]);if(lr<0)continue;const saved=p.wall[q.r][c];p.wall[q.r][c]=lc>=0?lc:15;const ok=wallCells(p,r).length;p.wall[q.r][c]=saved;if(!ok)v-=3*p.lines[r].length}
-    if(v>bv){bv=v;best=c}}return {act:'wall',r:q.r,c:best}}
-function aiMove(seat){if(seat===undefined)seat=sideToAct();if(seat<0)return null;if(G.phase==='wall')return aiWall(seat);return aiTake(seat)}
+    if(v>bv){bv=v;best=c}}
+  // a double (x2) chip on the chosen cell when it scores enough, or when this is the last tiling and it scores at least 2 or no later full rack is left
+  const x=validMoves(seat).some(m=>m.c===best&&m.x2===1);
+  if(x){const pts=adjPts2(p.wall,q.r,best),last=G.pl.some(o=>fullRows(o)>0)||p.wall[q.r].filter(v=>v>=0).length===4,later=p.lines.some((L,r)=>r>q.r&&L.length===cap(r));
+    if(pts>=Math.max(3,8-G.round)||(last&&(pts>=2||!later)))return {act:'wall',r:q.r,c:best,x2:1}}
+  return {act:'wall',r:q.r,c:best}}
+function aiMove(seat){if(seat===undefined)seat=sideToAct();if(seat<0)return null;if(G.phase==='wall')return aiWall(seat);if(G.phase==='offer'&&G.go)return aiShare(seat);return aiTake(seat)}
 // hard: play out the rest of the round greedily for everyone, then value each player's racks, mosaic gains and breakage
-function rollout(S,seat,near,noise){let n=0;while(!emptyS(S)&&n++<80){const ms=legalTakes(S,seat);let b=null,bv=-1e9;for(const m of ms){const v=gainOf(S,seat,m,near)+(noise?Math.random()*.6:0);if(v>bv){bv=v;b=m}}applyTake(S,seat,b);seat=(seat+1)%S.np}}
+function rollout(S,seat,near,noise){let n=0;while(!emptyS(S)&&n++<80){const ms=legalTakes(S,seat);let b=null,bv=-1e9;for(const m of ms){const v=gainOf(S,seat,m,near)+(noise?Math.random()*.6:0);if(v>bv){bv=v;b=m}}simTake(S,seat,b);seat=(seat+1)%S.np}}
 function endValues(S,near){return S.pl.map(p=>{let v=floorPenalty(p.floor.length,p)*sw(p,'floor',1)+(p.floor.length?(p.floor.includes(SUN)?rl('sunpay',0):0):rl('clean',0));const saved=[];
   for(let r=0;r<5;r++){const L=p.lines[r];if(L.length===cap(r)){const b=bestCell(S,p,r,lineColour(L));if(b.c<0){v-=2*L.length;continue}v+=b.v;saved.push([r,b.c]);p.wall[r][b.c]=99}else v+=near?0:lineTerm(S,p,r,L,near)*.8}
   for(const [r,c] of saved)p.wall[r][c]=-1;return v})}

@@ -27,12 +27,12 @@ function showParty() {
   // our own two heroes stay outside until somebody asks for them
   var hb = btn('House heroes: two of our own', 'housebtn', function () { house = !house; hb.setAttribute('aria-pressed', house ? 'true' : 'false'); row.classList.toggle('six', house); if (house) D.HERO_UNLOCK.forEach(stand); else { D.HERO_UNLOCK.forEach(function (h) { var i = pick.indexOf(h); if (i >= 0) pick.splice(i, 1); if (last === h) last = null; }); while (row.children.length > D.HERO_ORDER.length) row.lastChild.remove(); } draw(); }, 'housebtn'); hb.setAttribute('aria-pressed', 'false');
   var go = btn('', 'go', function () {
-    CAMP = C.newCamp(cast().filter(function (h) { return pick.indexOf(h) >= 0; }), 0); if (house) CAMP.house = 1; C.save(CAMP); G = null; UI.room = 0; UI.tut = false;
-    try { localStorage.removeItem(GKEY); } catch (e) { } showHero(0, true);
+    CAMP = C.newRoad(cast().filter(function (h) { return pick.indexOf(h) >= 0; }), 0); if (house) CAMP.house = 1; C.save(CAMP); G = null; UI.room = 0; UI.tut = false;
+    try { localStorage.removeItem(GKEY); } catch (e) { } showBrief(301);
   }, 'startcamp');
   function draw() {
     [].forEach.call(row.children, function (b) { var on = pick.indexOf(b.dataset.h) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    go.disabled = pick.length < 2; go.textContent = pick.length < 2 ? (pick.length ? 'One more hero, at least' : 'Pick 2 to 4 heroes') : 'Pack for ' + pick.length;
+    go.disabled = pick.length < 2; go.textContent = pick.length < 2 ? (pick.length ? 'One more hero, at least' : 'Pick 2 to 4 heroes') : 'Go down with ' + pick.length;
     var H = D.HERO[last]; info.classList.toggle('none', !H);
     info.innerHTML = H ? '<h3>' + esc(H.n) + '</h3><p class="why">' + esc(WHY[last]) + '</p><p>' + esc(H.role) + '.</p><p class="own">' + hearts(H.hp[0]) + '<span class="cds"><i></i>' + H.hand + ' cards</span></p>' : '<p>Tap a hero to hear why they came.</p>';
   }
@@ -57,7 +57,7 @@ function showHero(i, first) {
   var mat = el('div', 'hmat'); mat.style.setProperty('--hc', H.col);
   mat.appendChild(el('div', 'mfig', standee(h.cls, 1)));
   var sold = function (id) {   // first tap tells, second tap sells
-    var it = D.ITEM_BY[id]; if (UI.matSel !== 'own' + id) { UI.matSel = 'own' + id; say(it.n + ': ' + it.text + '. Tap again to sell for ' + Math.floor(it.cost / 2) + '.'); return; }
+    var it = D.ITEM_BY[id]; if (UI.matSel !== 'own' + id) { UI.matSel = 'own' + id; say(it.n + ': ' + it.text + '. Tap again to sell for ' + (CAMP.road ? Math.ceil : Math.floor)(it.cost / 2) + '.'); if (window.ROADUI) ROADUI.give(i, id, line, again); return; }
     UI.matSel = null; C.sell(CAMP, h, id); again();
   };
   var worn = function (slot, n, nm) {
@@ -83,7 +83,7 @@ function showHero(i, first) {
     C.levelChoices(h).forEach(function (id) { var e = cardEl(id); e.addEventListener('click', function () { var out = C.pickCard(h, id); toast(D.CARD[id].n + ' in, ' + (out ? D.CARD[out].n + ' out' : '')); again(); }); lg.appendChild(e); });
     lu.appendChild(lg); right.appendChild(lu);
   }
-  var pool = C.pool(h), n = h.hand.length, full = handFull(h), cp = el('div', 'mcards');
+  var pool = C.pool(h, CAMP), n = h.hand.length, full = handFull(h), cp = el('div', 'mcards');
   cp.appendChild(el('h3', '', 'Cards: pick ' + H.hand + ' of ' + pool.length)); cp.appendChild(el('p', 'mcnt' + (full ? ' ok' : ''), full ? n + ' packed. Tap one to leave it behind.' : 'Pick ' + (H.hand - n) + ' more.'));
   var hg = el('div', 'spread');
   pool.forEach(function (id) {
@@ -94,8 +94,9 @@ function showHero(i, first) {
 
   // the shop: things on a shelf with a price tag; first tap tells, second tap buys
   var sp = el('div', 'mshop'); sp.appendChild(el('h3', '', 'The chandler\'s shelf')); var sg = el('div', 'shelf');
+  if (!CAMP.shop.length) sg.appendChild(el('p', 'mnote', 'The shop opens after the second adventure.'));
   CAMP.shop.filter(function (id) { return h.items.indexOf(id) < 0 && C.left(CAMP, id) > 0; }).forEach(function (id) {
-    var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), b = el('button', 'ware' + (why ? ' no' : ''), artImg('item', id) + '<b>' + it.cost + '</b>'); b.type = 'button'; b.setAttribute('aria-label', it.n + ', ' + it.cost + ' gold: ' + it.text);
+    var it = D.ITEM_BY[id], why = C.canBuy(CAMP, h, id), b = el('button', 'ware' + (why ? ' no' : ''), artImg('item', id) + '<b>' + WDT.price(CAMP, it.cost) + '</b>'); b.type = 'button'; b.setAttribute('aria-label', it.n + ', ' + it.cost + ' gold: ' + it.text);
     b.addEventListener('click', function () {
       if (UI.matSel !== id) { UI.matSel = id; [].forEach.call(sg.children, function (x) { x.classList.toggle('on', x === b); }); note.textContent = it.n + ': ' + it.text + (it.use === 'lost' ? ', once' : '') + '. ' + (why ? 'Not now: ' + why + '.' : 'Tap again to buy.'); return; }
       if (why) { toast('Not now: ' + why); return; } UI.matSel = null; C.buy(CAMP, h, id); sfx('coin'); again();
