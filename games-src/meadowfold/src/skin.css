@@ -727,7 +727,8 @@ html:not(.mf-play) #board>*{visibility:hidden}   /* the title card stands alone 
 #trow{display:flex;align-items:center;gap:8px;min-height:52px;background:var(--paper);border-radius:10px;padding:4px 6px 4px 12px}
 #tray #line{flex:1 1 auto;min-width:0;margin:0;padding:0;text-align:left;color:var(--ink);font-size:18px;line-height:1.15;font-weight:400}
 #line b{display:block;font-weight:800}#line span{display:block;font-size:16px;color:var(--soft);line-height:1.15;margin-top:1px}
-#tside{flex:0 0 auto;display:flex}
+#tside{flex:0 0 auto;display:flex;gap:6px}
+#tside .btn{min-height:46px;padding:4px 11px}#skipB{border-color:#b79c6c}
 .pouch{flex-direction:row;gap:4px;color:var(--soft);line-height:1.1;text-align:right}.pouch b{display:inline;font-size:16px}
 .pouch,.pouch b{font-size:14px!important}.pouch b{font-size:16px!important}
 #central{gap:6px;padding:8px 0 0;height:auto;min-height:84px;justify-content:center}

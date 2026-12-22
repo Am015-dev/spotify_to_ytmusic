@@ -1,4 +1,4 @@
-// Eternal Decks AI teammate: scores every legal move from its own hand + public table (never other hands), places Signal stones (R48).
+// Nine Sleepers AI teammate: scores every legal move from its own hand + public table (never other hands), places Signal stones (R48).
 (function (root) {
   var ED = root.ED || (typeof require !== 'undefined' ? require('./engine.js') : null);
   var HARM = { ash: 3, salt: 4, crown: 4, lantern: 7, bones: 7, brew: 5, mirror: 8, maze: 8, coil: 8, shade: 7, warden: 7, hex: 5, count: 6 };   // how much a curse usually hurts

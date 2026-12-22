@@ -1,0 +1,166 @@
+/* ===== The table (last sheet, wins over the older ones): one type scale, one die, one token family, one caption line, a docked dice tray ===== */
+/* type scale on the board: 14 (plates, small labels) / 16 (body) / 18 (caption, buttons) / 22 (dice result) */
+
+/* tokens: shape + colour + the owner's painted icon; same chip on the board, the mats, buttons, ship cards and captions */
+.tok{display:inline-block;width:20px;height:20px;box-sizing:border-box;vertical-align:-4px;flex:0 0 auto;font-style:normal;background:center/contain no-repeat}
+.tok.t-focus{border:2px solid #6db8ff;border-radius:50%;background:#0b1430 url(media/icon-focus.webp) center/135% no-repeat}
+.tok.t-evade{border:2px solid #4fe08d;border-radius:3px;transform:rotate(45deg) scale(.82);background:#0b2418 url(media/icon-evade.webp) center/135% no-repeat}
+.tok.t-lock{border:2px solid #ff6b78;border-radius:3px;background:#2a0a14 url(media/icon-lock.webp) center/135% no-repeat}
+.tok.t-hull{border:2px solid #ffa04d;border-radius:5px;background:#2a1608 url(media/icon-hull.webp) center/135% no-repeat}
+.tok.t-shield{border:2px solid #5fd8ff;border-radius:3px 3px 50% 50%;background:#08202c url(media/icon-shield.webp) center/135% no-repeat}
+.tok.t-stress{background:#d92b3c;clip-path:polygon(50% 0,100% 100%,0 100%);color:#fff;font:800 13px/24px "Exo 2",sans-serif!important;text-align:center}
+html.sk-ico .tk::before{box-sizing:border-box;border:2px solid;border-radius:50%;background-size:135%!important}
+html.sk-ico .tk[data-t=focus]::before{border-color:#6db8ff;background-color:#0b1430}
+html.sk-ico .tk[data-t=evade]::before{border-color:#4fe08d;border-radius:3px;transform:rotate(45deg) scale(.82);background-color:#0b2418}
+html.sk-ico .tk[data-t=lock]::before{border-color:#ff6b78;border-radius:3px;background-color:#2a0a14}
+
+/* the die */
+.die,.die.atk,.die.def,.die.blank{opacity:1;background:none;border:0;animation:none;filter:none}
+html.ph .bftgt .die,html.ph .bfm .tg .die,html.ph .bfleg .die{width:18px!important;height:20px!important;display:inline-block;vertical-align:-4px}
+html.ph .bftgt .die svg,html.ph .bfm .tg .die svg,html.ph .bfleg .die svg{width:18px;height:20px}
+.bftgt .die i,.bfm .tg .die i,.bfleg .die i,.gxh-pics .die i{display:none!important}
+.gxh-pics .die,.gxh-pics .die svg{width:64px;height:68px}
+
+/* two player mats across the top of the board */
+#bftop,html.ph #bftop{top:0;left:0;right:0;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;border-radius:0;background:#0c0f20;border-bottom:2px solid #59627e;font:700 16px/1 "Exo 2",sans-serif}
+#bftop:empty{display:none!important}
+#bftop .mat{display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding:0 6px;color:#fff;box-sizing:border-box}
+#bftop .mat.y{border-top:4px solid #f08a3a;background:#2a1a12}
+#bftop .mat.e{border-top:4px solid #e0304a;background:#2b1019;border-left:2px solid #59627e}
+html.ph #bftop .mat *,html.ph #bftop .mat{font-size:16px!important}
+#bftop em,#bftop i{font-style:normal}#bftop em{margin-right:4px}
+#bftop .y em{color:#ffb86b}#bftop .e em{color:#ff9aa6}
+#bftop .ico{width:20px;height:20px}#bftop .tok{width:22px;height:22px;margin-left:5px}
+.bfleg{top:48px}
+
+/* printed plates under the ships */
+html.ph #tags .tag{padding:3px 6px;background:#0c0f20;border:1px solid #59627e;border-top:3px solid var(--c0);backdrop-filter:none}
+html.ph #tags .tag.s1{border-top-color:var(--c1)}
+html.ph #tags .tag b{font:700 14px/1.15 "Exo 2",sans-serif}
+html.ph #tags .tag span{display:flex;align-items:center;justify-content:center;gap:4px;font:700 16px/1.2 "Exo 2",sans-serif}
+html.ph #tags .tag span em{font-size:16px!important;color:#fff;margin:0}
+html.ph #tags .tag .ps,html.ph #tags .tag .dl{display:none}
+html.ph #tags .tag .tok{width:18px;height:18px;vertical-align:-3px;margin-right:1px}
+/* a word that pops off a ship stays long enough to read, without a glow */
+.pop{font:800 20px/1 "Exo 2",sans-serif!important;color:#fff!important;text-shadow:none!important;background:#0c0f20;border:2px solid #fff;border-radius:6px;padding:5px 9px;animation-duration:1.5s;margin-top:-26px}
+.pop.hurt,.pop.crit{border-color:#ff6b78}.pop.miss{border-color:#9db4ff}.pop.tok{border-color:#4fe08d;clip-path:none;transform:translate(-50%,-50%);width:auto;height:auto;display:block}
+
+/* the one caption line: who does what, or what you should do */
+#bfbar{background:#0c0f20;border-top:2px solid #59627e;padding:8px 10px calc(10px + var(--sab,0px));gap:8px}
+html.ph #bfhint,html.ph #bfhint:not(:empty){width:auto;max-width:none;margin:0;padding:4px 6px;min-height:26px;background:none;border-radius:0;color:#fff;font:700 18px/1.35 "Exo 2",sans-serif;text-align:center}
+html.ph #bfhint:empty{display:none}
+#bfhint b{font-weight:800;color:#ffd27a}#bfhint b.y,.bfd-r .who .y{color:#ffb86b}#bfhint b.e,.bfd-r .who .e{color:#ff9aa6}
+html.ph #bfhint.mine{box-shadow:inset 0 -3px #f08a3a}html.ph #bfhint.foe{box-shadow:inset 0 -3px #e0304a}
+#bfhint .tok{width:22px;height:22px;vertical-align:-5px}
+
+/* buttons: centred, one filled button per screen, a waiting button is plain grey with readable text */
+#bfbtns .btn,html.sk #bfbtns .btn{box-sizing:border-box;padding:0;border-style:solid;border-width:14px 22px}
+#bfbtns .btn{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;text-align:center;font:800 18px/1.15 "Exo 2",sans-serif}
+#bfbtns .btn .tok{width:24px;height:24px}
+html #bfbtns .btn small.msub,html.ph #bfbtns .btn small.msub{flex:1 0 100%;font-size:14px;opacity:1}
+html.sk #bfbtns .btn.primary:disabled{opacity:1;filter:none;border-image:none;border-color:#262c40;border-radius:12px;background:#262c40;box-shadow:inset 0 0 0 20px #262c40,0 0 0 2px #59627e;color:#c9cfdf;text-shadow:none}
+
+/* rings: gold = tap me, solid = acting, dashed = target */
+.bfring.src,.bfring.dst{pointer-events:none!important;border:4px solid #ff6b78;box-shadow:none}
+.bfring.src.mine,.bfring.dst.mine{border-color:#ffb86b}
+.bfring.dst{border-style:dashed}
+.bfring.need{box-shadow:none;border-width:4px}
+.bfring.sel{box-shadow:none}
+@keyframes bfpulse{50%{border-color:#fff}}
+.bfp.on,.bfshot.fire{filter:none}
+.bfshot.fire{stroke-width:4;stroke-dasharray:none}
+.bfrlab,html .bfrlab{width:26px;height:26px;background:#0c0f20;color:#ffd27a;border:2px solid #ffd27a;font:800 14px/1 "Exo 2",sans-serif;box-shadow:none}
+
+/* action chips and the shoot button on the board */
+.bfact{background:#0c0f20;border-color:#8fa0c8;box-shadow:0 3px 6px rgba(0,0,0,.5);color:#fff;border-radius:12px;width:70px;height:66px}
+.bfact .tok{width:32px;height:32px}.bfact i:not(.tok){font-size:14px;max-width:64px;margin-top:4px}
+.bfact.rec{border:3px solid #ffc86b;box-shadow:0 3px 6px rgba(0,0,0,.5);color:#fff}
+.bfact.skip{width:52px;height:52px;border-radius:12px;opacity:1;color:#fff;border-color:#59627e}.bfact.skip i{font-size:14px}
+.bftgt{min-width:104px;height:56px;border-radius:12px;background:#0c0f20;border-color:#ff6b78;box-shadow:0 3px 6px rgba(0,0,0,.5);animation:none}
+.bftgt span{font:800 16px/1.1 "Exo 2",sans-serif}.bftgt i{font:800 16px/1.2 "Exo 2",sans-serif}.bftgt i small,.bftgt em{font-size:14px;opacity:1;margin:0 5px}
+.bftgt.rec{border-color:#ffc86b}
+.bftgt.lock{box-shadow:0 3px 6px rgba(0,0,0,.5);animation:none;border-color:#ff6b78;background:#0c0f20}.bftgt.lock .tok{width:28px;height:28px}
+.bfspot .ico{width:22px;height:22px}
+
+/* a move is the same tile everywhere: white normal, green easy, red hard */
+.bfm,.bfm.w{background:#e9ecf5;color:#10131f;border:2px solid #0c0f20;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.bfm.g{background:#7fe0a5;color:#10131f;border-color:#0c0f20}.bfm.r{background:#c62839;color:#fff;border-color:#0c0f20}
+.bfm.on,.bfm.on.g,.bfm.on.w,.bfm.on.r{background:#ffc86b;color:#10131f;border-color:#fff;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.bfm.small{opacity:1}html.ph .bfm,html.ph .bfm .mva,html.ph .bfm b{font-size:18px!important}
+html.ph:not(.ph-big) .ph-chip i.you{display:none}
+
+/* the maneuver dial card: rows are speeds, columns are directions */
+#bfdial{width:min(400px,calc(100vw - 12px))}
+#bfdial .dwin{position:static;transform:none;min-width:0;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;border:2px solid #59627e;border-bottom:0;border-radius:12px 12px 0 0;padding:7px 12px;background:#0c0f20;box-shadow:none}
+#bfdial .dwin::after{display:none}
+#bfdial .dwd{font:600 16px/1.2 "Exo 2",sans-serif;opacity:1;text-align:left}#bfdial .dwd b{color:#ffb86b}
+#bfdial .dwx{font:800 16px/1.2 "Exo 2",sans-serif;white-space:nowrap}#bfdial .dwx.ok{color:#7df5b0}#bfdial .dwx.bad{color:#ff9aa6}
+#bfdial .dface{border-radius:0 0 12px 12px;border:2px solid #59627e;background:#171c30;box-shadow:none;grid-template-columns:repeat(5,1fr);gap:5px;padding:7px}
+#bfdial .dface.six{grid-template-columns:repeat(6,1fr)}
+#bfdial .ditem,#bfdial .ditem.g,#bfdial .ditem.r{position:relative;left:auto;top:auto;width:100%;height:44px;border-radius:8px;border:0;color:#10131f;background:#e9ecf5;font:800 24px/1 "Exo 2",sans-serif;gap:2px;transition:none}
+#bfdial .ditem.g{background:#7fe0a5}#bfdial .ditem.r{background:#c62839;color:#fff}
+#bfdial .ditem b{font-size:18px}
+#bfdial .ditem.danger{box-shadow:none}
+#bfdial .ditem.on{background:#ffc86b;color:#10131f;outline:3px solid #fff}
+#bfdial .ditem em{position:absolute;top:-4px;right:-3px;width:18px;height:18px;border-radius:50%;font:800 14px/18px "Exo 2",sans-serif;text-align:center;background:#0c0f20;color:#ffd27a}
+#bfdial .ditem em.rk{background:#a01020;color:#fff}
+
+/* the dice tray: docked above the caption, never over the ships */
+#bfdice,#bfdice.res{left:0;right:0;top:auto;bottom:calc(var(--dbar,70px) - 1px);transform:none;transition:none;animation:none;min-width:0;max-width:520px;margin:0 auto;border-radius:14px 14px 0 0;border:3px solid #59627e;border-bottom:0;background:#141a33;box-shadow:inset 0 6px 14px rgba(0,0,0,.55);padding:10px 12px;display:grid;gap:6px;text-align:left}
+#bfdice[hidden]{display:none}
+.bfd-r{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;justify-content:stretch}
+.bfd-r .who{width:auto;text-align:left;font:600 14px/1.2 "Exo 2",sans-serif;color:#dfe3f2;white-space:normal}
+.bfd-r .who b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+.bfd-r .dice{min-height:50px;gap:4px;margin:0}
+.bfd-r .muted{font:600 16px/1 "Exo 2",sans-serif;font-style:normal;color:#c9cfdf}
+#bfdice .die,#bfdice .die svg{width:46px;height:50px}
+#bfdice .dice .die:nth-child(n){animation:none}
+#bfdice .dice .die.roll:nth-child(n){animation:dtumble .8s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i)*50ms)}
+#bfdice .dice .die.turned:nth-child(n){animation:dturn .4s ease-out}
+@keyframes dtumble{0%{transform:translateX(120px) rotate(420deg)}70%{transform:translateX(-4px) rotate(-14deg)}100%{transform:none}}
+@keyframes dturn{50%{transform:rotateY(90deg)}}
+.bfd-out{margin:0;padding-top:6px;border-top:1px solid #3a425c;text-align:center;font:800 20px/1.2 "Exo 2",sans-serif!important}
+#bfdice.res .bfd-out{animation:none}
+.bfd-out b,.bfd-out .kill{font-size:20px}.bfd-out .miss{color:#c3d0ff}
+.bfd-out.late{animation:dlate .25s linear 1s backwards}
+@keyframes dlate{from{visibility:hidden;opacity:0}}
+/* damage card */
+.bfcard{width:168px;height:104px}.bfcard .cf b{font-size:16px}.bfcard .cf span{font-size:14px;line-height:1.2}
+
+/* the goal card and the end card */
+#bfban ul.na-goal{color:#fff}#bfban span{font-size:16px}
+html.ph.ph-big #bftop .mat{height:46px}html.ph.ph-big #bftop .mat,html.ph.ph-big #bftop .mat *{font-size:18px!important}
+html.ph.ph-big #bfbtns{max-width:760px;width:100%;margin:0 auto}
+@media (prefers-reduced-motion:reduce){#bfdice .dice .die:nth-child(n),.bfd-out.late{animation:none!important}}
+
+/* ship card: one card over the board at every size (the old dock stays hidden behind it) */
+html.ph #ppop.pp-info,html.ph #ppop.pp-info .small,html.ph #ppop.pp-info .pp-bars,html.ph #ppop.pp-info .pp-n{font-size:16px}
+html.ph #ppop.pp-info .pp-n{color:#dfe3f2}html.ph .stats.big span,html.ph .stats.big span i{font-size:16px}
+html.ph.ph-big.bf.ph-info .gx-dock{background:transparent!important;box-shadow:none!important;border-color:transparent!important;pointer-events:none!important}
+html.ph.ph-big.bf.ph-info .gx-dock>*:not(#ppop){visibility:hidden}
+html.ph.ph-big.bf.ph-info #ppop.pp-info{position:fixed;inset:auto 16px 16px auto;width:min(460px,40vw);max-height:60vh;z-index:40;border:2px solid #ffc86b;border-radius:14px;pointer-events:auto!important;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+/* the title keeps its size on a computer too */
+html #modal .dlg.start h1.na-title{font-size:clamp(30px,8vw,46px)!important}
+html #modal .dlg.start .launchbar .na-play{font-size:26px!important}
+.dlg.rules p b{white-space:nowrap}
+.race .ico{width:18px;height:18px;vertical-align:-3px}
+@media (max-height:620px){#bfdial .dface{gap:3px;padding:4px}#bfdial .dwin{padding:4px 12px}#bfbar{padding-top:6px;padding-bottom:calc(6px + var(--sab,0px));gap:4px}}
+
+/* the goal card: the painted frame keeps its corners at every size */
+#bfban:has([data-keep]){background:none;border:24px solid transparent;border-image:url(media/ui-panel-c.webp) 100 fill/24px stretch;border-radius:0;padding:4px 8px 8px;box-shadow:none}
+#bfban:has([data-keep]){top:50%}
+
+/* wide screens: the two player mats beside the board */
+#bfside[hidden]{display:none}
+#bfside section{position:absolute;top:0;bottom:0;width:16.5%;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto;pointer-events:auto;background:#1b1410;border-top:5px solid #f08a3a}
+#bfside section.y{left:0;border-right:3px solid #59627e}#bfside section.e{right:0;border-left:3px solid #59627e;background:#1d1016;border-top-color:#e0304a}
+#bfside h3{margin:0;font:800 22px/1.2 "Exo 2",sans-serif;color:#ffb86b}#bfside .e h3{color:#ff9aa6}
+#bfside .scard{flex:0 0 auto;display:grid;gap:6px;width:100%;text-align:left;padding:10px 12px;border:2px solid #59627e;border-radius:12px;background:#0c0f20;color:#fff;font:700 18px/1.3 "Exo 2",sans-serif;cursor:pointer}
+#bfside .scard:hover,#bfside .scard:focus-visible{border-color:#fff}#bfside .scard.on{border-color:#ffc86b}
+#bfside .scard b{font-size:20px}#bfside .scard small{font-size:16px;color:#dfe3f2;margin-left:8px}
+#bfside .scard img{width:100%;aspect-ratio:8/3;object-fit:contain;background:#171c30;border-radius:6px}
+#bfside .scard.dead img{filter:grayscale(1)}
+#bfside .tok{width:24px;height:24px;vertical-align:-6px;margin:0 4px 0 8px}#bfside span>.tok:first-child{margin-left:0}
+html.ph #bfside .die,html.ph #bfside .die svg{display:inline-block;width:24px;height:26px;vertical-align:-7px;margin-right:4px}#bfside .die i{display:none}
+html.bf-wide #bftop{display:none!important}html.bf-wide #bfbar{left:16.5%;right:16.5%}
+html.bf-wide.ph.ph-big.bf.ph-info #ppop.pp-info{right:calc(16.5% + 16px)}

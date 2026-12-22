@@ -12,7 +12,7 @@ async function run(W, H) {
   for (let n = 0; n < 900; n++) {
     const s = await p.evaluate(() => ({ over: G.over, mine: myTurn(), took: G.turn.took, hand: G.turn.hand.length, tookCard: G.turn.tookCard, ms: E.moves().map(m => m.t) }));
     if (s.over) break;
-    if (!s.mine) { await tick(p, 500); continue; }
+    if (!s.mine) { await tap('#goOn'); await tick(p, 500); continue; }   // each rival step waits for Continue
     if (s.took < 0) { await tap('.pocket.glow'); taps++; continue; }
     if (!s.tookCard && s.ms.includes('card') && cardsTaken < 6 && await p.$('#strip .acard.playable')) { await tap('#strip .acard.playable'); await tick(p, 50); if (await tap('#takeB')) cardsTaken++; else await p.evaluate(() => GX.close()); taps++; continue; }
     if (s.hand) { await tap('.htok'); await tap('#map .hx.glow'); taps++; continue; }

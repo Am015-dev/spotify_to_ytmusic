@@ -88,7 +88,7 @@ function render() {
   try { coachState(); } catch (e) { }
   // F2: the 250 ms tap guard starts when a question (or a chosen bird) appears, changes or ends; the plain start of your turn is not guarded (its banner is the buffer)
   try { var qk = qKey(); if (qk !== UI.qk) { var was = UI.qk && UI.qk.split('|')[2] !== '-', now = !!(G.q || UI.sel != null || UI.pend || UI.gsDie != null); UI.qk = qk; if (was || now) UI.qT = Date.now(); } } catch (e) { }
-  document.body.classList.toggle('p2', G.pl.length <= 2);
+  document.body.classList.toggle('p2', G.pl.length <= 2 && UI.mode !== 'tutfree');
   document.body.classList.toggle('q-egg', !!(G.q && G.q.h === 'egg' && myTurn()));
 }
 // live chapter goal: always visible during a story chapter, with the count and a tick once met
@@ -162,6 +162,7 @@ function renderMat(p, vs) {
 // the strip above the mat: whose mat this is, its food supply, its action cubes (and your own bonus card)
 function renderSupply(s) {
   var p = G.pl[s], food = UI.pre ? UI.pre.food[s] : p.food, have = PP.FOODS.filter(function (f) { return food[f]; }), mineS = s === UI.view;
+  $('#foodrow').className = 'n' + have.length + (mineS ? ' me' : '');
   setH($('#foodrow'), '<span class="fl">' + (mineS && humans().length === 1 ? 'Your mat' : esc(p.name) + "'s mat") + '</span>' +
     (have.length ? have.map(function (f) { return '<button type="button" class="fd" data-a="fd" data-f="' + f + '" aria-label="' + food[f] + ' ' + f + '">' + foodIcon(f) + '<b data-engine="G.pl[' + s + '].food.' + f + '">' + food[f] + '</b><small>' + f + '</small></button>'; }).join('') : '<span class="fd none">no food yet</span>') +
     (mineS && p.bonus.length ? '<button type="button" class="fd bon" data-gx="goalsd" aria-label="Your secret bonus card: ' + esc(p.bonus.map(function (id) { return PP.BON[id].n + ', ' + bonusLine(p, id); }).join('; ')) + '">' + bonusChip(p) + '</button>' : '') +
@@ -274,7 +275,7 @@ function bonusLine(p, id) {
   var nx = null; bc.sc.forEach(function (t) { if (!nx && sc.n < t[0]) nx = t; });
   return sc.n + (nx ? ' of ' + nx[0] : '') + ' counted \u00b7 ' + sc.pts + ' pts now' + (nx ? ', ' + nx[1] + ' pts at ' + nx[0] : ', top tier');
 }
-function bonusChip(p) { return p.bonus.map(function (id) { var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '&#9733; <span class="bcs">Bonus </span><span class="bcn">' + esc(bc.n) + ' </span>' + sc.n + (typeof bc.sc === 'string' ? '' : '/' + (bc.sc.filter(function (t) { return sc.n < t[0]; })[0] || bc.sc[bc.sc.length - 1])[0]) + '<span class="bcp"> \u00b7 ' + sc.pts + ' pts</span>'; }).join(' ; '); }
+function bonusChip(p) { return '&#9733; <span class="bcs">Bonus </span>' + p.bonus.map(function (id) { var bc = PP.BON[id], sc = PP.bonusScore(p, id); return '<span class="bcn">' + esc(bc.n) + ' </span>' + sc.n + (typeof bc.sc === 'string' ? '' : '/' + (bc.sc.filter(function (t) { return sc.n < t[0]; })[0] || bc.sc[bc.sc.length - 1])[0]) + '<span class="bcp"> \u00b7 ' + sc.pts + ' pts</span>'; }).join(' \u00b7 '); }
 // would this bird (card id, in hand or tray) move one of my bonus cards forward?
 function bonusAdv(p, bid) { var out = null; p.bonus.forEach(function (id) { if (!out && PP.bonusHit(id, B[bid], null)) out = PP.BON[id].n; }); return out; }
 function bonusTiers(bc) { return typeof bc.sc === 'string' ? bc.sc + ' point' + (bc.sc === '1' ? '' : 's') + ' each' : bc.sc.map(function (t) { return t[0] + '+: ' + t[1] + ' pts'; }).join(', '); }
@@ -316,12 +317,12 @@ function glowNeed() {
   els = els.filter(Boolean); els.forEach(function (e) { e.classList.add('need'); });
   if (els[0] && (UI.pickBird || UI.pend)) { try { els[0].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } }
 }
-var ROWMIN = 52;   // a habitat row never gets shorter than this on a phone (birds, egg chips and 44 px taps stay readable)
+function rowMin() { return window.innerHeight <= 600 ? 44 : 52; }   // a habitat row never gets shorter than this on a phone (birds, egg chips and 44 px taps stay readable)
 function fitDock() {   // phones: the panel gets only the height the board leaves after 3 full rows; the panel scrolls instead of the rows shrinking
   var m = $('#mat'), de = document.documentElement; if (!m) return;
   if (window.innerWidth >= 1000 || window.innerWidth > window.innerHeight) { de.style.removeProperty('--gx-sheet-h'); return; }
-  var top = m.getBoundingClientRect().top + (window.scrollY || 0), room = Math.floor(window.innerHeight - top - 3 * ROWMIN - 14);
-  var H = window.innerHeight, guided = UI.mode === 'tutfree' || UI.mode === 'tutorial', def = guided ? (H > 700 ? .57 * H - 144 : .45 * H) : H > 600 ? Math.max(202, .28 * H) : .42 * H;   // one height for the whole game: the board never jumps between steps
+  var top = m.getBoundingClientRect().top + (window.scrollY || 0), room = Math.floor(window.innerHeight - top - 3 * rowMin() - 14);
+  var H = window.innerHeight, guided = UI.mode === 'tutfree' || UI.mode === 'tutorial', def = guided ? (H > 700 ? .57 * H - 144 : H > 600 ? .45 * H : 200) : H > 600 ? Math.max(202, .28 * H) : 190;   // one height for the whole game: the board never jumps between steps
   de.style.setProperty('--gx-sheet-h', Math.floor(Math.max(144, Math.min(room, def))) + 'px');
 }
 window.addEventListener('resize', function () { try { fitMat(); } catch (e) { } });
@@ -329,7 +330,8 @@ function fitMat() {   // slots keep a card-like shape: width from the row height
   var m = $('#mat'); if (!m) return;
   var fr = $('#foodrow'), land = window.innerWidth < 1000 && window.innerWidth > window.innerHeight, hostF = land ? $('#dockbody') : $('#bd'); if (fr && fr.parentNode !== hostF) hostF.insertBefore(fr, land ? $('#rate') : m);   // landscape phones have no height for the strip above the mat
   fitDock(); if (!m.clientHeight) return;
-  var rh = parseFloat(getComputedStyle(m).getPropertyValue('--rh')) || 64, rowH = (m.clientHeight - 8) / 3, w = (m.clientWidth - rh - 30) / 5;
+  var rh = parseFloat(getComputedStyle(m).getPropertyValue('--rh')) || 64, rowH = (m.clientHeight - 16) / 3, w = (m.clientWidth - rh - 30) / 5;
+  m.classList.toggle('low', rowH < 72);   // short rows drop the picture mark and keep the words
   m.style.setProperty('--sw', Math.max(44, Math.floor(Math.min(w, Math.max(64, rowH * .95)))) + 'px');
 }
 // big card view (tap to inspect): the same readable card, larger, plus nest and egg facts

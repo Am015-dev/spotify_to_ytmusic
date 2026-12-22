@@ -98,6 +98,6 @@ document.addEventListener('pointerdown',()=>{const fx=$('#fx');if(!fx)return;for
 const COINFLY={c:null,seed:null};
 (function(){const o=animate;animate=function(){const r=o.apply(this,arguments);try{if(G&&!G.over){const now=G.pl.map(p=>p.coins);
   if(COINFLY.c&&COINFLY.seed===G.seed&&COINFLY.c.length===now.length)now.forEach((c,i)=>{const d=c-COINFLY.c[i];const s=seatEl(i);if(!d||!s)return;
-    const sp=ctr(s.getBoundingClientRect()),bank=$('#mkt .msup'),bk=bank&&bank.getClientRects().length?ctr(bank.getBoundingClientRect()):ctr($('#acts').getBoundingClientRect());
+    const sp=ctr(s.getBoundingClientRect()),bank=$('#mkt .msup'),bk=bank&&bank.getClientRects().length?ctr(bank.getBoundingClientRect()):ctr((G.act&&tileEl(G.act.tile)||$('#dock')).getBoundingClientRect());
     for(let k=0;k<Math.min(3,Math.ceil(Math.abs(d)/4));k++)flyEl('<img class="pic" src="media/icon-coin.webp" alt="">','coin',d<0?sp:bk,d<0?bk:sp,{delay:k*120,dur:800,fade:true,end2:.6})});
   COINFLY.c=now;COINFLY.seed=G.seed}}catch(e){}return r}})();

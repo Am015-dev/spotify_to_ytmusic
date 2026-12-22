@@ -391,8 +391,11 @@ html.ph .barstat{align-items:center;gap:6px}
 @media (prefers-reduced-motion:reduce){#ov .oring{animation:none}#ov .rtg .ln{animation:none}}
 /* cards lie on the same table; the result card gets the dock's room too */
 html.ph .pcard:not([hidden]){background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 1px,transparent 1px 7px),linear-gradient(#53331f,#3a2214)}
-html.ph-p.tw-dock body:has(#pc:not([hidden])) #twdock{visibility:hidden}
-html.ph-p.tw-dock body:has(#pc:not([hidden])) .gxst-q{visibility:hidden}
-html.ph-p.tw-dock body:has(#pc:not([hidden])) .pcard{bottom:var(--sab,0px)}
+/* the danger card fits above the dock with its timer; the title already says it. The result card says the winner once */
+html.ph-p #pc .prompt.alert[data-qkind=doom] p.warn-l,html.ph-p #pc .prompt[data-over] h4~p:not([data-stats]):not(.warn-l)~p:not([data-stats]):not(.warn-l){display:none}
 @media (min-width:1024px){html.ph-l #pc .prompt[data-over] .tw-endart{order:-2}}
 body:has(.gx-drawer.on) .gxst-q.gxst-qfix{visibility:hidden}
+html.ph-p #pc .prompt[data-over] .crews{display:none}   /* the top bar shows who sank; Crews lists why */
+/* a question card with many answers gets the dock's room (lessons keep the dock: their button lives there) */
+html.ph-p.tw-dock:not(.twl) body:has(#pc:not([hidden]) [data-qkind]) :is(#twdock,.gxst-q){visibility:hidden}
+html.ph-p.tw-dock:not(.twl) body:has(#pc:not([hidden]) [data-qkind]) .pcard{bottom:var(--sab,0px)}
