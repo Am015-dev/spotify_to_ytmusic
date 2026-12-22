@@ -10,7 +10,7 @@ function showTitle() { hideHelp();
   var el = $('#title'), sv = loadSave(), tut = tutBtn();
   var first = firstTime();
   el.innerHTML = artHTML('bg-title', 'bgart', '') + '<div class="ttl">Perch &amp; Plume</div><div class="sub">A naturalist\'s year of birds</div>' +
-    '<div class="tbirds">' + ['F', 'G', 'W'].map(function (h) { var b = PP.DATA.birds.find(function (x) { return x.h === h && x.p >= 4; }); return b ? cardHTML(b.id, 'slot', null, 'aria-hidden="true"') : ''; }).join('') + '</div>' +
+    '<div class="tcast" aria-hidden="true">' + castHTML() + '</div>' +
     '<div class="tmenu">' + (first ? tut : '') +
     (sv ? '<button type="button" class="btn" data-t="resume">Continue your game <small>(round ' + (sv.G.round + 1) + ')</small></button>' : '') +
     '<button type="button" class="btn' + (first ? '' : ' big primary') + '" data-t="quick">Play: the full game</button>' +
@@ -153,7 +153,7 @@ function goalsBody() {
     '<h3>Score so far</h3>' + G.pl.map(function (q, i) { var s = PP.scoreOf(G, i); return '<div class="gl"><span>' + esc(q.name) + '</span><b>' + s.total + '</b></div>'; }).join('');
   return d;
 }
-function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
+function logBody() { var d = document.createElement('div'); d.className = 'dr'; d.innerHTML = G ? G.log.slice(-60).reverse().map(function (l) { return '<div class="logl">' + esc(l.replace(/^You (\w+?)(es|s)\b/, function (_, v, e) { return 'You ' + (v === 'ha' ? 'have' : /(ss|sh|ch)$/.test(v) || e === 's' ? v : v + 'e'); })) + '</div>'; }).join('') : '<p>No game yet.</p>'; return d; }
 function oppBody(s) {
   var d = document.createElement('div'), p = G.pl[s], sc = PP.scoreOf(G, s); d.className = 'dr';
   if (p.auto) { d.innerHTML = '<p>The Rival Flock has ' + p.auto.birds.length + ' face-up birds, ' + p.auto.down.length + ' hidden birds and ' + p.auto.eggs + ' eggs. Goal cubes this round: ' + p.auto.marks + '.' + (p.auto.bonus ? ' Its bonus card: ' + esc(PP.BON[p.auto.bonus].n) + ' (it picks tray birds by it).' : '') + '</p><p>Score so far: <b>' + sc.total + '</b></p>'; return d; }
@@ -171,21 +171,18 @@ function bootDrawers() {
   GX.onShow = function (id) { if (id === 'goalsd') GX.drawer('goalsd', 'Goals and bonus cards', goalsBody()); if (id === 'logd') GX.drawer('logd', 'What happened', logBody()); if (o) o(id); };
   try {
     GX.settings({ id: 'setd', title: 'Menu',
-      game: function (S) { var b1 = document.createElement('button'); b1.className = 'btn'; b1.type = 'button'; b1.textContent = 'Title screen'; b1.onclick = function () { GX.close(); showTitle(); };
-        var b2 = document.createElement('button'); b2.className = 'btn'; b2.type = 'button'; b2.textContent = 'New quick game'; b2.onclick = function () { GX.close(); showConfig(); };
+      menu: function () { return [['Rules', function () { GX.show('rulesd'); }], ['First game', function () { GX.close(); tutStart(); }, true], ['New game', function () { GX.close(); restartGame(); }, true], ['Leave', function () { GX.close(); showTitle(); }]]; },
+      game: function (S) {
         var b3 = document.createElement('button'); b3.className = 'btn'; b3.type = 'button'; b3.textContent = 'Story map'; b3.onclick = function () { GX.close(); openStory(); };
-        var b4 = document.createElement('button'); b4.className = 'btn'; b4.type = 'button'; b4.textContent = 'Restart'; b4.onclick = function () { GX.close(); restartGame(); };
         var b5 = document.createElement('button'); b5.className = 'btn'; b5.type = 'button'; b5.textContent = 'Goals and bonus card'; b5.onclick = function () { GX.show('goalsd'); };
         var b6 = document.createElement('button'); b6.className = 'btn'; b6.type = 'button'; b6.textContent = 'Screen map'; b6.onclick = function () { GX.close(); $('#mapbtn').click(); };
-        S.appendChild(GX.row('Look', [b5, b6]));
-        S.appendChild(GX.row('This game', [b4, b1, b2, b3]));
+        S.appendChild(GX.row('Look', [b5, b6, b3]));
         if (UI.skipKinds == null) loadAsk();
         S.appendChild(GX.row('Ask me about optional powers', GX.onoff(UI.askOpt, function (v) { setAsk(v); if (v) { UI.skipKinds = {}; try { localStorage.removeItem('pp-skipk'); } catch (e) { } } }), 'Off: tuck, spend-an-egg and pay-for-extra steps are skipped for you. On also clears every "Always skip".')); },
       sound: function (S) { S.appendChild(GX.row('Sound effects', GX.onoff(SND.on, function (v) { SND.on = v; try { localStorage.setItem('pp-snd', v ? '1' : '0'); } catch (e) { } }))); var mb = document.createElement('button'); mb.className = 'btn'; mb.type = 'button'; mb.textContent = (window.PP_MUSIC || []).length ? 'Pick songs' : 'No songs yet'; mb.disabled = !(window.PP_MUSIC || []).length; mb.onclick = function () { try { GXMUS.open(); } catch (e) { } }; S.appendChild(GX.row('Music', [mb], 'Songs play here once the music files are added.')); },
-      help: function (S) { var r = document.createElement('button'); r.className = 'btn'; r.type = 'button'; r.textContent = 'Rules'; r.onclick = function () { GX.show('rulesd'); };
+      help: function (S) {
         var c = document.createElement('button'); c.className = 'btn'; c.type = 'button'; c.textContent = 'All cards'; c.onclick = function () { GX.close(); try { GX.refOpen(); } catch (e) { } };
-        var t = document.createElement('button'); t.className = 'btn'; t.type = 'button'; t.textContent = 'Tutorial'; t.onclick = function () { GX.close(); tutStart(); };
-        S.appendChild(GX.row('Read', [r, c, t])); try { if (window.GXH) S.appendChild(GXH.settingsRow()); } catch (e) { } },
+        S.appendChild(GX.row('Read', [c])); try { if (window.GXH) S.appendChild(GXH.settingsRow()); } catch (e) { } },
       about: { name: 'Perch & Plume', version: '1.0', text: 'Original birds and names. Food, egg and cube icons: game-icons.net by Lorc and Delapouite, CC BY 3.0.' } });
   } catch (e) { }
   try {

@@ -14,28 +14,28 @@ WM.CARDS = {
   hawk: { title: 'Lone Perches', rule: 'Hawks touching no other hawk.', pts: [0, 2, 5, 8, 11, 14, 18, 22, 26] },
   fox: { title: 'Curious Fox', rule: '1 point per different animal next to each fox.', pts: null }
 };
-// The habitat tile set (85): 25 single-terrain keystones (5 per terrain, one animal each) and 60 split tiles (6 per terrain pair, 2-3 animals).
+// The habitat tile set (85): 25 single-terrain keystones (5 per terrain, one animal) and 60 split tiles (6 per terrain pair, 2-3 animals).
+// Code: two lands (M peak, F forest, P meadow, W marsh, R river; the same letter twice = keystone), then the animals (b e s h f).
 (function () {
-  var T = WM.TER, A = WM.ANI, tiles = [], id = 0;
-  var key = { peak: ['bear', 'elk', 'hawk', 'hawk', 'bear'], forest: ['bear', 'elk', 'fox', 'bear', 'elk'], meadow: ['elk', 'fox', 'salmon', 'fox', 'hawk'], marsh: ['salmon', 'hawk', 'fox', 'salmon', 'hawk'], river: ['salmon', 'bear', 'hawk', 'salmon', 'fox'] };
-  T.forEach(function (t) { key[t].forEach(function (a) { tiles.push({ id: id++, t: [t], a: [a], key: true }); }); });
-  // split tiles: animal sets cycle so every animal appears equally often
-  var sets2 = [['bear', 'elk'], ['salmon', 'hawk'], ['fox', 'bear'], ['elk', 'salmon'], ['hawk', 'fox'], ['bear', 'salmon'], ['elk', 'hawk'], ['salmon', 'fox'], ['hawk', 'bear'], ['fox', 'elk']];
-  var sets3 = [['bear', 'elk', 'fox'], ['salmon', 'hawk', 'elk'], ['fox', 'salmon', 'bear'], ['hawk', 'elk', 'salmon'], ['bear', 'hawk', 'fox']];
-  var k = 0, k2 = 0;
-  for (var i = 0; i < 5; i++) for (var j = i + 1; j < 5; j++) for (var n = 0; n < 6; n++) {
-    var a = (n % 3 === 2) ? sets3[(k++) % 5] : sets2[(k2++) % 10];
-    tiles.push({ id: id++, t: [T[i], T[j]], a: a.slice(), key: false });
+  var L = { M: 'peak', F: 'forest', P: 'meadow', W: 'marsh', R: 'river' }, N = { b: 'bear', e: 'elk', s: 'salmon', h: 'hawk', f: 'fox' };
+  function tile(code, r) {
+    var one = code[0] === code[1], o = { t: one ? [L[code[0]]] : [L[code[0]], L[code[1]]], a: code.slice(2).split('').map(function (c) { return N[c]; }) };
+    if (one) o.key = true; else if (r != null) o.r = r;
+    return o;
   }
-  WM.TILES = tiles;
-  // starter triads (placed at the start; not part of the supply): top keystone + two split tiles below it
+  WM.TILES = ('MMb MMe MMe MMh MMh FFb FFb FFe FFf FFf PPe PPe PPf PPs PPs WWf WWf WWh WWs WWs RRb RRb RRh RRh RRs ' +
+    'FPbe FPbf FPef FPes FPfs FPsef FRbs FReb FReh FRfb FRfs FRhef FWbf FWbs FWeh FWes FWfh FWseh ' +
+    'MFbf MFef MFfeb MFhb MFhe MFheb MPbs MPes MPfeb MPhe MPhf MPsbf MWbs MWef MWeh MWfbh MWhs MWseb ' +
+    'PReh PRes PRfb PRfbh PRfh PRsbf PWef PWes PWfh PWsef PWsh PWshf RMbe RMhb RMhe RMsb RMsbh RMsh ' +
+    'WRfh WRfs WRhb WRsb WRsbh WRsh').split(' ').map(function (c, id) { var x = tile(c); return { id: id, t: x.t, a: x.a, key: !!x.key }; });
+  // starter triads (placed at the start; not part of the supply): top keystone, lower left (turned 1), lower right (turned 0)
   WM.STARTERS = [
-    [{ t: ['river'], a: ['salmon'], key: true }, { t: ['forest', 'peak'], a: ['bear', 'elk', 'hawk'], r: 0 }, { t: ['meadow', 'marsh'], a: ['fox', 'salmon'], r: 2 }],
-    [{ t: ['marsh'], a: ['hawk'], key: true }, { t: ['meadow', 'river'], a: ['elk', 'salmon', 'fox'], r: 0 }, { t: ['peak', 'forest'], a: ['bear', 'fox'], r: 2 }],
-    [{ t: ['meadow'], a: ['fox'], key: true }, { t: ['river', 'forest'], a: ['salmon', 'bear', 'elk'], r: 0 }, { t: ['marsh', 'peak'], a: ['hawk', 'elk'], r: 2 }],
-    [{ t: ['forest'], a: ['elk'], key: true }, { t: ['peak', 'marsh'], a: ['bear', 'hawk', 'salmon'], r: 0 }, { t: ['river', 'meadow'], a: ['fox', 'salmon'], r: 2 }],
-    [{ t: ['peak'], a: ['bear'], key: true }, { t: ['marsh', 'meadow'], a: ['hawk', 'fox', 'elk'], r: 0 }, { t: ['forest', 'river'], a: ['elk', 'salmon'], r: 2 }]
-  ];
+    ['RRs', 'PFseb', 'MWfh'],
+    ['WWh', 'RFseh', 'PMbf'],
+    ['PPf', 'WRshf', 'FMbe'],
+    ['FFe', 'MRheb', 'WPfs'],
+    ['MMb', 'FWhef', 'RPsb']
+  ].map(function (s) { return [tile(s[0]), tile(s[1], 1), tile(s[2], 0)]; });
   WM.RIVALS = ['Bram', 'Sorrel', 'Quill', 'Tamsin', 'Oake', 'Linnet'];
 })();
 if (typeof module !== 'undefined') module.exports = WM;

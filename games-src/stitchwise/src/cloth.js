@@ -21,7 +21,7 @@
 var CLOTH = (function () {
   'use strict';
   var C = { ink: '#33261f', cream: '#f7eedb', oat: '#e9dcc0', sand: '#d6c19a', berry: '#a83a4a', madder: '#b9473c', brick: '#c9653f', coral: '#e08d70', saffron: '#e5a83e', mustard: '#cf9a30', butter: '#f1d68c', moss: '#7f9143', sage: '#a3b48a', forest: '#44725a', teal: '#23706b', sea: '#82b7ab', sky: '#93b9d1', denim: '#4f739f', navy: '#3a4f78', plum: '#7b4869', mauve: '#b586a2', rose: '#d6707f', blush: '#efc0b2', cocoa: '#8d6147', leather: '#a56b43', slate: '#6f8290' };
-  var PAD = .16, on = false, m = /[?&]look=(\w+)/.exec(location.search); on = !!m && m[1] === 'fabric';
+  var PAD = .16, on = false, m = /[?&]look=(\w+)/.exec(location.search); try { on = (m ? m[1] : localStorage.getItem('sw_look')) === 'fabric'; } catch (e) { on = !!m && m[1] === 'fabric'; }   // the player's choice (lookRow in ui3.js); ?look= wins
   if (on) document.documentElement.classList.add('fab');
   var DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1)), sd = 1;
   function rnd() { return (sd = sd * 16807 % 2147483647) / 2147483647; }
@@ -82,19 +82,29 @@ var CLOTH = (function () {
     var L = weave(o.m || 'felt'), q = z > .6 ? 0 : z > .3 ? 1 : 2; p = g.createPattern(L[q], 'repeat'); p.setTransform(new DOMMatrix().translate(x0 || 0, y0 || 0).rotate((o.turn || 0) * 90).scale(z * N / L[q].width)); g.globalAlpha = z > .3 ? 1 : .7; g.fillStyle = p; g.fillRect(0, 0, w, h); g.globalAlpha = 1;
   }
   // ---------- the scissors: a shape becomes a piece of cloth with thickness
-  function finish(g, M, o, x0, y0) { // M = mask canvas
+  function finish(g, M, o, x0, y0, X, Y) { // M = mask canvas, X Y = where it lies on g
+    X = X || 0; Y = Y || 0;
     var w = M.width, h = M.height, H = o.h == null ? 3 : o.h, T = cv(w, h), t = T.getContext('2d'), I = cv(w, h), i = I.getContext('2d'); lay(t, w, h, o, x0, y0); t.globalCompositeOperation = 'destination-in'; t.drawImage(M, 0, 0); t.globalCompositeOperation = 'source-atop';
     if (o.paint) o.paint(t);
     i.fillRect(0, 0, w, h); i.globalCompositeOperation = 'destination-out'; i.drawImage(M, 0, 0); var e = o.e == null ? Math.max(1.2, H * .8) : o.e;
     if (e) { t.shadowColor = 'rgba(52,22,18,.55)'; t.shadowBlur = e * 2.2; t.shadowOffsetX = -e * .7; t.shadowOffsetY = -e * .9; t.drawImage(I, 0, 0); t.shadowColor = 'rgba(255,248,228,.62)'; t.shadowBlur = e * 1.3; t.shadowOffsetX = e * .7; t.shadowOffsetY = e * .8; t.drawImage(I, 0, 0); }
-    g.save(); if (H) { g.shadowColor = 'rgba(58,32,24,.34)'; g.shadowBlur = H * 2.4; g.shadowOffsetX = H * .8; g.shadowOffsetY = H * 1.3; g.drawImage(T, 0, 0); g.shadowColor = 'rgba(58,32,24,.36)'; g.shadowBlur = H * .7; g.shadowOffsetX = H * .25; g.shadowOffsetY = H * .4; } g.drawImage(T, 0, 0); g.restore();
+    g.save(); if (H) { g.shadowColor = 'rgba(58,32,24,.34)'; g.shadowBlur = H * 2.4; g.shadowOffsetX = H * .8; g.shadowOffsetY = H * 1.3; g.drawImage(T, X, Y); g.shadowColor = 'rgba(58,32,24,.36)'; g.shadowBlur = H * .7; g.shadowOffsetX = H * .25; g.shadowOffsetY = H * .4; } g.drawImage(T, X, Y); g.restore();
   }
-  function samples(d) { var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return e; }
+  function walk(P) { // a closed list of points behaves like an svg path, only much faster
+    var n = P.length, L = [0]; for (var i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n]; L.push(L[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); } var k = 0;
+    return { getTotalLength: function () { return L[n]; }, getPointAtLength: function (t) { if (t < L[k]) k = 0; while (k < n - 1 && L[k + 1] < t) k++; var a = P[k], b = P[(k + 1) % n], f = L[k + 1] > L[k] ? Math.min(1, (t - L[k]) / (L[k + 1] - L[k])) : 0; return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f }; } };
+  }
+  function samples(d) { if (typeof d !== 'string') return walk(d); var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return e; }
+  var gauge = null;
+  function bounds(D, A, w) { // box of the paths in device px
+    if (!gauge) { var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden'); sv.setAttribute('aria-hidden', 'true'); gauge = samples('M0 0'); gauge.style.setProperty('transition', 'none', 'important'); /* else 'animations off' (1 ms transitions) answers with the box of the shape before */ sv.appendChild(gauge); document.body.appendChild(sv); }
+    gauge.setAttribute('d', D.join('')); var b = gauge.getBBox(), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, h = w / 2; [[b.x - h, b.y - h], [b.x + b.width + h, b.y - h], [b.x - h, b.y + b.height + h], [b.x + b.width + h, b.y + b.height + h]].forEach(function (p) { var X = A.a * p[0] + A.c * p[1] + A.e, Y = A.b * p[0] + A.d * p[1] + A.f; x0 = Math.min(x0, X); y0 = Math.min(y0, Y); x1 = Math.max(x1, X); y1 = Math.max(y1, Y); }); return [x0, y0, x1, y1];
+  }
   function scaleOf(g) { var a = g.getTransform(); return Math.hypot(a.a, a.b); }
   function piece(g, d, o) {
-    o = o || {}; var D = Array.isArray(d) ? d : [d], M = cv(g.canvas.width, g.canvas.height), q = M.getContext('2d'), A = g.getTransform(), k = scaleOf(g); q.setTransform(A); q.lineCap = o.cap || 'round'; q.lineJoin = 'round';
+    o = o || {}; var D = Array.isArray(d) ? d : [d], A = g.getTransform(), k = scaleOf(g), B = bounds(D, A, o.w || 0), X = Math.floor(Math.max(-60, B[0])) - 3, Y = Math.floor(Math.max(-60, B[1])) - 3, W = Math.ceil(Math.min(g.canvas.width + 60, B[2])) + 3 - X, Hh = Math.ceil(Math.min(g.canvas.height + 60, B[3])) + 3 - Y; if (W < 1 || Hh < 1) return; var M = cv(W, Hh), q = M.getContext('2d'); q.setTransform(A.a, A.b, A.c, A.d, A.e - X, A.f - Y); q.lineCap = o.cap || 'round'; q.lineJoin = 'round';
     D.forEach(function (s) { var p = new Path2D(s); if (o.w) { q.lineWidth = o.w; q.stroke(p); } else q.fill(p); });
-    var O = Object.assign({}, o, { h: (o.h == null ? 3 : o.h) * k, u: o.u || 60 * k }); if (o.e != null) O.e = o.e * k; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); finish(g, M, O, A.e, A.f); g.restore();
+    var O = Object.assign({}, o, { h: (o.h == null ? 3 : o.h) * k, u: o.u || 60 * k }); if (o.e != null) O.e = o.e * k; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); finish(g, M, O, A.e - X, A.f - Y, X, Y); g.restore();
     if (o.s) D.forEach(function (s) { s.split(/(?=M)/).forEach(function (sub) { if (sub.trim()) thread(g, sub, o.s, o.sw || 1.5, o.sl || 5, o.sg || 3.6, o.i == null ? (o.w ? 0 : 4) : o.i); }); });
   }
   function stitch(g, x1, y1, x2, y2, c, w) { // one stitch lies on the cloth: it sinks at both ends
@@ -138,6 +148,9 @@ var CLOTH = (function () {
     var P = L.map(function (v) { return [v.x + (-v.d[1] - v.f[1]) * i, v.y + (v.d[0] + v.f[0]) * i, v]; }), f = function (n) { return +n.toFixed(4); };
     return P.map(function (p, j) { var v = p[2], cw = v.f[0] * v.d[1] - v.f[1] * v.d[0] > 0; return (j ? 'L' : 'M') + f(p[0] - v.f[0] * r) + ' ' + f(p[1] - v.f[1] * r) + 'A' + r + ' ' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + f(p[0] + v.d[0] * r) + ' ' + f(p[1] + v.d[1] * r); }).join('') + 'Z';
   }
+  function ringPts(L, i, r) { // the same line as points
+    var o = []; L.forEach(function (v) { var x = v.x + (-v.d[1] - v.f[1]) * i, y = v.y + (v.d[0] + v.f[0]) * i, a = [x - v.f[0] * r, y - v.f[1] * r], b = [x + v.d[0] * r, y + v.d[1] * r]; for (var j = 0; j <= 4; j++) { var t = j / 4, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * x + t * t * b[0], u * u * a[1] + 2 * u * t * y + t * t * b[1]]); } }); return o;
+  }
   var pc = {};
   function patchBtns(cells, n) { // the squares that carry the income buttons: apart from each other, near the middle
     var a = cells.slice(), mx = 0, my = 0; a.forEach(function (c) { mx += c[0] / a.length; my += c[1] / a.length; }); a.sort(function (p, q) { return Math.hypot(p[0] - mx, p[1] - my) - Math.hypot(q[0] - mx, q[1] - my) || p[1] - q[1] || p[0] - q[0]; }); return a.slice(0, n);
@@ -146,7 +159,7 @@ var CLOTH = (function () {
     u = Math.max(4, Math.round(u)); var key = pid + ':' + u + ':' + (turn || 0) + ':' + (nob ? 1 : 0) + ':' + cells.join(';'), hit = pc[key], w = 0, h = 0; cells.forEach(function (c) { w = Math.max(w, c[0] + 1); h = Math.max(h, c[1] + 1); });
     if (!hit) {
       var o = own || cloth(pid), pad = PAD * u, c = cv(w * u + 2 * pad, h * u + 2 * pad), g = c.getContext('2d'), L = loops(cells), M = cv(c.width, c.height), q = M.getContext('2d'), small = u < 30; q.setTransform(u, 0, 0, u, pad, pad); L.forEach(function (l) { q.fill(new Path2D(ring(l, .022, .1))); });
-      if (!small && /tweed|knit|felt|flannel/.test(o.m)) { sd = 7 + pid; q.lineWidth = .012; L.forEach(function (l) { var e = samples(ring(l, .022, .1)), T = e.getTotalLength(); for (var t = 0; t < T; t += .035) { var p = e.getPointAtLength(t); q.beginPath(); q.moveTo(p.x, p.y); q.lineTo(p.x + (rnd() - .5) * .07, p.y + (rnd() - .5) * .07); q.stroke(); } }); }
+      if (!small && /tweed|knit|felt|flannel/.test(o.m)) { sd = 7 + pid; q.lineWidth = .012; L.forEach(function (l) { var e = samples(ringPts(l, .022, .1)), T = e.getTotalLength(); for (var t = 0; t < T; t += .035) { var p = e.getPointAtLength(t); q.beginPath(); q.moveTo(p.x, p.y); q.lineTo(p.x + (rnd() - .5) * .07, p.y + (rnd() - .5) * .07); q.stroke(); } }); }
       finish(g, M, Object.assign({}, o, { u: u, turn: turn, h: small ? u * .06 : u * .034, e: u * .03, paint: function (t) {
         t.save(); t.setTransform(u, 0, 0, u, pad, pad);
         cells.forEach(function (k) { var G = t.createRadialGradient(k[0] + .42, k[1] + .4, .05, k[0] + .5, k[1] + .5, .72); G.addColorStop(0, 'rgba(255,250,232,.15)'); G.addColorStop(.6, 'rgba(255,250,232,0)'); G.addColorStop(1, 'rgba(56,24,20,.17)'); t.fillStyle = G; t.fillRect(k[0], k[1], 1, 1); });
@@ -154,7 +167,7 @@ var CLOTH = (function () {
         cells.forEach(function (k) { var x = k[0], y = k[1]; if (S[(x + 1) + ',' + y]) seam(x + 1, y, x + 1, y + 1); if (S[x + ',' + (y + 1)]) seam(x, y + 1, x + 1, y + 1); });
         if (!small) L.forEach(function (l) { t.lineWidth = .1; t.strokeStyle = 'rgba(255,250,235,' + (lum(o.c) > .72 ? .3 : .13) + ')'; t.stroke(new Path2D(ring(l, .075, .06))); t.lineWidth = .014; t.strokeStyle = 'rgba(48,20,16,.34)'; t.stroke(new Path2D(ring(l, .132, .04))); t.lineWidth = .012; t.strokeStyle = 'rgba(255,250,235,.32)'; t.stroke(new Path2D(ring(l, .146, .035))); });
         t.restore(); } }), pad, pad);
-      g.setTransform(u, 0, 0, u, pad, pad); if (!small) L.forEach(function (l) { thread(g, ring(l, .08, .06), o.th, .03, .115, .085); });
+      g.setTransform(u, 0, 0, u, pad, pad); if (!small) L.forEach(function (l) { thread(g, ringPts(l, .08, .06), o.th, .03, .115, .085); });
       if (!nob && pid >= 0 && window.PATCHES && PATCHES[pid] && PATCHES[pid].inc) patchBtns(cells, PATCHES[pid].inc).forEach(function (k) { button(g, k[0] + .5, k[1] + .5, small ? .36 : .27, '#e9b24a', 4, '#fff6e0'); });
       hit = pc[key] = c;
     }

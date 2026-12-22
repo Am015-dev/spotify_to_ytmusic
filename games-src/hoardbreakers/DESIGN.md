@@ -54,26 +54,27 @@ Miners' bell stolen from the village of Emberhold; it warned of the dragon. Bert
 Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are the real ones all the time; only the start of the stacks is set.
 
 ## Win rates of the thirteen adventures, simulated
-`node sim-adv.js <no> <level> <heroes> <games>`, companion brain in every seat, 22 Dec. Two heroes: 200 games a number; other party sizes: 60 (80 for one hero in no 7), so give or take 6 to 7 points.
-Average with two heroes: **77 / 53 / 35** (aim 75 / 55 / 35). Random legal play wins 0 % of 60 games in every adventure (`node random-play.js`). A new player will win less often than this brain.
+`node sim-adv.js <id> <levels> <heroes> <games>`, companion brain in every seat, 22 Dec, with the published decks and the new brain. Our own thirteen places. Two heroes: 100 games a number (give or take 10 points); other party sizes: 24 to 30 (give or take 18).
+Average with two heroes: **76 / 54 / 34** (aim 75 / 55 / 35). Random legal play wins next to nothing (`node random-play.js`). A new player will win less often than this brain.
+The published adventures keep their printed numbers and are far harder: `node sim-road.js`, normal, two heroes, 40 games: 60, 40, 28, 10 % for no 2 to 5, 25, 13, 18, 23, 8, 5 % for no 7 to 12; no 1 alone 18 % of 60; the campaigns 6 and 13 were never won (12 and 8 tries).
 
-| No | Adventure | Easy | Normal | Hard | Normal with 1 / 3 / 4 / 5 heroes |
+| No | Place | Easy | Normal | Hard | Normal with 1 / 3 / 4 / 5 heroes |
 |---|---|---|---|---|---|
-| 1 | The Stolen Bell | 80 | 60 | 41 | 58 / 57 / 58 / 50 |
-| 2 | A Price on Tails | 78 | 57 | 41 | 57 / 67 / 62 / 58 |
-| 3 | Three Lamps Below | 87 | 63 | 43 | 72 / 65 / 75 / 65 |
-| 4 | The Captain's Toll | 74 | 53 | 28 | 50 / 52 / 68 / 52 |
-| 5 | The Kettle | 84 | 49 | 34 | 38 / 47 / 60 / 55 |
-| 6 | Out of the Larder | 70 | 48 | 34 | 60 / 63 / 58 / 63 |
-| 7 | Smoke in the Shafts | 71 | 52 | 33 | 33 / 62 / 70 / 77 |
-| 8 | The Stone King | 77 | 48 | 32 | 43 / 65 / 55 / 52 |
-| 9 | The Open Vault | 77 | 50 | 37 | 52 / 55 / 60 / 63 |
-| 10 | The Man Without a Lamp | 82 | 55 | 37 | 30 / 53 / 62 / 57 |
-| 11 | The Red Gate | 68 | 53 | 34 | 42 / 50 / 67 / 63 |
-| 12 | The Long Night | 77 | 56 | 31 | 58 / 53 / 55 / 37 |
-| 13 | The Hoard | 75 | 43 | 24 | 48 / 52 / 40 / 53 |
+| 1 | The Stolen Bell | 86 | 52 | 37 | 60 / 63 / 50 / 57 |
+| 2 | A Price on Tails | 82 | 66 | 48 | 70 / 83 / 57 / 73 |
+| 3 | Three Lamps Below | 74 | 56 | 36 | 90 / 53 / 53 / 50 |
+| 4 | The Captain's Toll | 71 | 53 | 38 | 73 / 70 / 77 / 73 |
+| 5 | The Kettle | 69 | 55 | 35 | 57 / 40 / 43 / 70 |
+| 6 | Out of the Larder | 78 | 48 | 28 | 47 / 63 / 80 / 80 |
+| 7 | Smoke in the Shafts | 72 | 43 | 31 | 38 / 50 / 67 / 79 |
+| 8 | The Stone King | 77 | 53 | 28 | 71 / 71 / 42 / 79 |
+| 9 | The Open Vault | 86 | 53 | 39 | 67 / 50 / 67 / 50 |
+| 10 | The Man Without a Lamp | 63 | 43 | 31 | 38 / 58 / 50 / 58 |
+| 11 | The Red Gate | 82 | 65 | 36 | 54 / 63 / 79 / 58 |
+| 12 | The Long Night | 78 | 57 | 34 | 54 / 67 / 54 / 58 |
+| 13 | The Hoard | 70 | 59 | 25 | 58 / 75 / 67 / 63 |
 
-Weak spots: one hero alone in 5, 7 and 10 wins about 20 points less than two; no 3 is a little easy.
+Weak spots: one hero alone in 7 and 10 wins least (38 %); no 3 alone is easy (90 %).
 Gifts of earlier choices, normal, measured: 0 to 18 points (Odile's Wall the most). Hands of cards (`node decks.js <hero>`): most cards within 10 points of each other.
 Staged first game (Easy): 79 % of 200.
 

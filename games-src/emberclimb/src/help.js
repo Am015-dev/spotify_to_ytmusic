@@ -33,7 +33,7 @@
     { phase: 'shop', title: 'Shop', text: 'Tap an item to see it, then Buy. Cards, relics and potions cost gold.', pic: svg('shop') },
     { phase: 'event', title: 'Event', text: 'A choice with a price or a prize. Read each option, then pick one.', pic: svg('event') },
     { title: 'Real rules or Easy', text: 'A climb uses the real rules unless you choose Easy.\nEasy is our own mode, not the table game: double HP, 3 Healing Draughts, Rest heals 6 (not 3).\nFoes are exactly the same on both.', pic: svg('climb') },
-    { title: 'What is still ours', text: 'The rules, health, energy, prices and number of cards are those of the table game.\nNot public, so made by us in the same strength: 74 of the 285 different cards in whole or part, 35 relics, 18 blessings, 37 events and some foe moves in acts 2 to 4.\nThe rooms of acts 2 and 3 are our own layout.\nOrbs aim by themselves at the weakest foe.\nPotions and gold are one shared purse.\nAll names, pictures and sentences are our own.', pic: svg('climb') }
+    { title: 'What is still ours', text: 'Rules, boards, cards, foes, events, relics, potions and blessings do what they do at the table, with the same numbers.\nIn five places the public sources disagree, and we chose one: three foes, one relic, one potion.\nWhich cards sit in the unlock packs is our guess. Easy and Story are ours.\nPotions and gold are one shared purse.\nAll names, pictures and sentences are our own.', pic: svg('climb') }
   ];
   function phase() { var gg = g(); if (!gg || (window.UI && UI.mode === 'title')) return null; return gg.scr === 'over' ? null : gg.scr; }
   UI.phase = phase;
@@ -52,6 +52,13 @@
     var btn = function (label, fn, id) { var b = document.createElement('button'); b.type = 'button'; b.className = 'gx-sb'; b.textContent = label; if (id) b.id = id; b.addEventListener('click', fn); return b; };
     GX.settings({
       id: 'setd', title: 'Menu',
+      menu: function () {
+        var gg = g(), inRun = !!gg && UI.mode !== 'title', on = inRun && gg.scr !== 'over', L = [['Rules', function () { GX.close(); GXH.rules(phase()); }]];
+        if (window.GXST) L.push(['Lessons', function () { GX.close(); UI.ov = null; GXST.picker(); }]);
+        if (inRun) L.push(['New game', function () { GX.close(); if (UI.camp && UI.camp.setup) { var d = UI.camp; UI.camp = null; UI.fin = 0; UI.campStart(d); } else { UI.restart(); } }, true]);
+        if (UI.mode !== 'title') L.push(['Leave', function () { GX.close(); UI.ov = null; if (UI.camp) { UI.campExit(); } else { UI.mode = 'title'; UI.sub = ''; UI.render(); } }, on]);
+        return L;
+      },
       game: function (S) {
         var gg = g(), inRun = !!gg && UI.mode !== 'title';
         var row = [];
@@ -60,21 +67,12 @@
           row.push(btn('Deck (' + gg.hs.reduce(function (a, x) { return a + x.deck.length; }, 0) + ')', function () { GX.close(); UI.ov = 'deck'; UI.render(); }, 'm-deck'));
         }
         if (row.length) S.appendChild(GX.row('This run', row));
-        var r2 = [];
-        if (inRun) {
-          r2.push(cbtn('Restart', function () { GX.close(); if (UI.camp && UI.camp.setup) { var d = UI.camp; UI.camp = null; UI.fin = 0; UI.campStart(d); } else { UI.restart(); } }, 'm-restart'));
-          r2.push(cbtn(UI.camp ? 'Leave chapter' : 'Leave run', function () { GX.close(); UI.ov = null; UI.leave(); }, 'm-leave'));
-        }
-        if (UI.mode !== 'title') r2.push((inRun && gg.scr !== 'over' ? cbtn : btn)('Title screen', function () { GX.close(); UI.ov = null; if (UI.camp) { UI.campExit(); } else { UI.mode = 'title'; UI.sub = ''; UI.render(); } }, 'm-title'));
-        if (r2.length) S.appendChild(GX.row('Leave', r2));
       },
       sound: function (S) {
         S.appendChild(GX.row('Sound', GX.onoff(SND.on, function (v) { if (v !== SND.on) SND.toggle(); if (window.GXMUS) GXMUS.sync(); })));
         S.appendChild(GX.row('Music', btn('Pick the songs…', function () { if (window.GXMUS) GXMUS.open(); }, 'm-music')));
       },
       help: function (S) {
-        var row = [btn('How to play', function () { GX.close(); GXH.rules(phase()); }, 'm-rules')];
-        S.appendChild(GX.row('Read', row));
         var gt = null; try { var w = document.createElement('div'); w.innerHTML = GXT.menuHTML({ game: 'emberclimb', first: false, cls: 'gx-sb', launch: function () { GX.close(); UI.ov = null; setTimeout(function () { UI.tutStart(); }, 350); } }); gt = w.firstChild; } catch (e) { }
         if (gt) { var sp = gt.querySelector('span'); if (sp) sp.remove(); S.appendChild(GX.row('Tutorial', gt)); }
         try { S.appendChild(GXH.settingsRow({ rowClass: 'gx-row', btnClass: 'gx-sb' })); } catch (e) { }

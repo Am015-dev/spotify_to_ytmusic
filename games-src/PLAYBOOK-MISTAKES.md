@@ -59,6 +59,8 @@ One cause behind all false answers: an old note was repeated as if it had just b
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec 19:50 | stitchwise story (old chapter map) | "This is very bad. It looks very ugly and irrelevant to a journey mentioned. No story telling at all" | the old dotted map is never shown again; a journey brief always asks for a STORY with acted scenes, not only stops and a market |
+| 22 Dec 19:43 | stitchwise | "Keep both looks" (fabric and the old one) | choice on the title and in Settings; fabric.js stays a layer |
 | 22 Dec 19:24 | gloamwar (Basileia) | "Basileia paper look, yes" (saw map and battle screens) | paper and comic look is the default; the real map and cards come into it |
 | 22 Dec 19:17 | stitchwise | "a style that looks more like fabric (like papercraft but fabric). The story mode has very low number of stages: include journey map and many stages, with market, and gradual difficulty for a fun game" | cloth, thread, felt and buttons as the look of the whole game; a real journey by 3.9: drawn map, many stages, market, slowly harder |
 | 22 Dec 19:10 | perch-and-plume | "use comics style and comic relief for birds. The full design needs to be fun and vivid with not tiring colors and ugly unaligned fonts" | every bird drawn as one comic family with a joke, whole game in that look, one type scale on one grid; paintings and flat cartoons side by side was wrong: one picture style per game |
@@ -207,6 +209,8 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     at a time and switchable on / off; a boss per region; rewards seen on the table; win rates simulated per stop and level, rising.
     One story from the first stop to the last: the same 4 or 5 people, at most two short sentences before and one after a stop, and what is
     told happens in that stop's rules. A new map screen, not the old chapter map (he called it very ugly).
+    The story is TOLD: one question that keeps me going, people with a want and a flaw, small acted scenes before and after a stop, a twist, an ending
+    (22 Dec, stitchwise: "no story telling at all"). While a new journey is being built, the old story button says that it is the old version, so he does not judge the old one.
 
 3.10 Fair: nobody, me or a rival, starts with an advantage unless the stop says so and it holds for all. Difficulty = how well and how many
     rivals play. A shop sells looks and tools with a trade-off (win rate with and without within 5 points, simulated), never strength, never
