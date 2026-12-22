@@ -122,7 +122,7 @@ function pxSync() {
   const youEl = pz.querySelector('.sp.you');
   pz.querySelectorAll('.sp').forEach((sp, si) => {
     const pl = sp.querySelectorAll('.pl'); pl.forEach((p, k) => {
-      const r = pxRect(p), sz = Math.max(20, Math.min(30, r.h + 12)), cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+      const r = pxRect(p), big = innerWidth >= 1200, sz = big ? 54 : Math.max(20, Math.min(30, r.h + 12)), mid = pxRect(sp), cx = big ? mid.x + mid.w / 2 + (k - (pl.length - 1) / 2) * sz * .7 : r.x + r.w / 2, cy = r.y + r.h / 2 - (big ? 12 : 0);
       const o = pxObj('pl:' + si + ':' + k, 'tok', () => { const s = new PIXI.Sprite(tx('tokens:plane')); s.anchor.set(.5); PX.L.plane.addChild(s); return { c: s, s0: s, x: cx, y: cy, size: sz, a: 1, s: 1, rot: 0 }; }); o.tx = cx; o.ty = cy; o.size = sz; if (o.fresh) { o.x = cx; o.y = cy; }
     });
   });
@@ -248,7 +248,7 @@ function pxEnd(win, cb) {
 function pxEndTick(dt) {
   const a = PX.endA; a.t += dt; const t = a.t, W = a.W, H = a.H;
   a.bg.alpha = Math.min(1, t / .6);
-  if (a.win) { const p = Math.min(1, Math.max(0, (t - .3) / 2.2)), e = ease(p); a.plane.x = W * (.18 + .55 * e); a.plane.y = H * (.22 + .5 * e); a.plane.rotation = -.12 * (1 - e) + .02; a.plane.scale.x = a.plane.scale.y = Math.abs(a.plane.scale.x) * 1; a.plane.alpha = 1 - Math.max(0, (t - 2.3) / .5) * 0; if (t > 1.6 && !a.done) { a.done = true; PX.endA = null; a.cb(); } }   // the picture stays until the next flight (pxClearEnd)
+  if (a.win) { const p = Math.min(1, Math.max(0, (t - .3) / 2.2)), e = ease(p); a.plane.x = W * (.18 + .55 * e); a.plane.y = H * (.22 + .5 * e); a.plane.rotation = -.12 * (1 - e) + .02; a.plane.scale.x = a.plane.scale.y = Math.abs(a.plane.scale.x) * 1; a.plane.alpha = 1 - Math.max(0, (t - 2.3) / .5) * 0; if (t > 3.6 && !a.done) { a.done = true; PX.endA = null; a.cb(); } }   // the picture stays until the next flight (pxClearEnd)
   else { const p = Math.min(1, Math.max(0, (t - .3) / 1.4)), e = p * p; a.plane.x = W * (.2 + .45 * p); a.plane.y = H * (.2 + .55 * e); a.plane.rotation = .1 + .9 * e; a.flash.alpha = t > 1.7 ? Math.max(0, .6 - (t - 1.7) * 1.2) : 0; if (t > 1.7 && q_fx()) { PX.L.end.x = (Math.random() - .5) * 8 * Math.max(0, 1 - (t - 1.7)); PX.L.end.y = (Math.random() - .5) * 8 * Math.max(0, 1 - (t - 1.7)); } if (t > 1.6 && !a.done) { a.done = true; PX.endA = null; PX.L.end.x = PX.L.end.y = 0; a.cb(); } }
 }
 const q_fx = () => PXQ[PX.q].fx > 0;

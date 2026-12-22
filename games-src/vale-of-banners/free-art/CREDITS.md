@@ -146,3 +146,4 @@ Temporary art; replace with final images. All sources are free-licensed; none AI
 - Icons by Delapouite (https://delapouite.com) from game-icons.net - CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/ - https://game-icons.net/
 - Icons by Lorc (https://lorcblog.blogspot.com) from game-icons.net - CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/ - https://game-icons.net/
 - Icons by Skoll () from game-icons.net - CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/ - https://game-icons.net/
+| tile-know-k1..k26.webp | composed by lore-tiles.py from the pictures above (buildings, animals, goods, worker, silver) plus our own drawing |

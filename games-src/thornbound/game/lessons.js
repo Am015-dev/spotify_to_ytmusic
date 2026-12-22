@@ -5,7 +5,7 @@
 //   tied Clash: add a card or pass, new Clash of the new cards ......... tie       | Herald Reward on the claimed Location, steal from rivals . herald
 //   Journey for Lore, buy from the Site of Power ....................... journey   | Kingdom's Favour disc at Market Cross ................... favour
 //   Govern a card with Votes into a Council ............................ govern    | the whole round, two rounds, most Influence wins ........ game
-//   Rules without a lesson of their own (rules drawer + hint bulb): Attrition and Hand Size, Order Track ties, Commands (Ambush, Retreat, Flank, Rally,
+//   Rules without a lesson of their own (rules drawer + hint bulb): Empty deck and Hand Size, Order Track ties, Commands (Ambush, Retreat, Flank, Rally,
 //   Deploy), Deadly, Tactics, Secrets and Bond Councils, Kingdom Card powers, advanced setup. The short game lets any of them come up.
 (function () {
   if (!window.GXST) return;
@@ -18,7 +18,7 @@
   // sp: { at, order, hands:[[k..],[k..]] (k = card number 0..13 within the house, 14..18 site), ks:[[{kc,occ}..],..], road:[kc x4], inf:[a,b], lore:[a,b], ai(seat,kind,moves) -> move|null, round, ... }
   function stack(sp) {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { hideStart(); } catch (e) { } try { closePop(true); } catch (e) { }
-    newGame('me', { np: 2, length: 'short', seed: sp.seed || 23, faction: 'clans', levels: ['easy', 'easy'], seatFactions: ['clans', 'nobility'], guide: 'off', order: sp.order || [0, 1] });
+    newGame('me', { np: 2, length: 'short', seed: sp.seed || 23, faction: 'clans', levels: ['easy', 'easy'], seatFactions: ['clans', 'nobility'], guide: 'off', order: sp.order || [0, 1], extras: sp.extras || [] });   // a lesson shows only the extras it teaches
     var gc = document.getElementById('tbgoal'); if (gc) gc.remove();
     var I = TB.internal; UI.guide = 'off'; UI.coachOn = 0; UI.speed = 6; try { UI.coach.level = 'off'; } catch (e) { }
     L.n = 0; L.ai = sp.ai || null; L.pre = 0;
@@ -86,7 +86,7 @@
       hints: ['The Heir is a 10: nothing you hold beats it. Do not feed it your best card.', { say: 'Put the 3 in the Crossroads, your two big cards beside it.', target: card(4) }],
       debrief: 'You gave up the Region you could not win, and won the other two.' },
     { id: 'supporters', title: 'Supporters', rule: 'In Spring, send Supporters to a Region. Each one adds +1 Strength to that Region\'s Clash.', par: 3,
-      goal: 'Win the Crossroads: tap it three times to send Supporters, then Done with Spring.',
+      goal: 'Win the Crossroads: tap it three times to send Supporters, then Go to the Clashes.',
       setup: function () { return stack({ at: 'spring', bench: 1, hands: [[2, 5, 0, 1], [3, 0, 1, 2]], down: [[10, 3], [4, 8], [7, 2]], herald: [3, 0], ai: script(order('o102'), any('location')) }); },
       success: function () { return won('The Crossroads'); },
       fail: function () { return logHas(new RegExp('^' + rv().name + ' wins the Clash in The Crossroads')) ? 'Your 3 plus your Supporters did not beat the 5. Each Supporter adds only +1.' : false; },
@@ -108,27 +108,27 @@
       debrief: 'Herald call: +1, and 1 stolen from the Crown.' },
     { id: 'journey', title: 'Journey for Lore', rule: 'In Autumn, Journey a card with scroll icons to gain Lore. Spend Lore to buy a card from your Site of Power.', par: 5,
       goal: 'Tap Journey, tap your 6, then Spend Lore on Marsh Outriders.',
-      setup: function () { return stack({ at: 'autumn', hands: [[9, 4, 0, 1, 2], [3, 0, 1, 2]], ai: script(pick('menu', function (m) { return m.t === 'done'; })) }); },
+      setup: function () { return stack({ extras: ['autumn'], at: 'autumn', hands: [[9, 4, 0, 1, 2], [3, 0, 1, 2]], ai: script(pick('menu', function (m) { return m.t === 'done'; })) }); },
       success: function () { return me().hand.indexOf(15) >= 0; },
       fail: function () { return G.phase === 'winter' || G.round > 1 ? 'You ended Autumn without Marsh Outriders. A card with two scrolls pays its 2 Lore.' : false; },
       hints: ['Cards with scroll icons give Lore when you Journey with them.', { say: 'Journey the 6 (two scrolls), then buy Marsh Outriders.', target: card(9) }],
       debrief: 'Two scrolls, two Lore: spent at once on a new card.' },
     { id: 'favour', title: 'Kingdom\'s Favour', rule: 'Claim Market Cross to take the Favour disc. Its holder may use a special action, three times.', par: 3,
       goal: 'Win the Crossroads, then tap Market Cross to claim the Favour.',
-      setup: function () { return stack({ at: 'clash', hands: [[2, 0, 1, 3], [3, 0, 1, 2]], down: [[2, 0], [10, 3], [3, 4]], herald: [1, 5], ai: script(order('o102'), any('location')) }); },
+      setup: function () { return stack({ extras: ['autumn', 'tactic'], at: 'clash', hands: [[2, 0, 1, 3], [3, 0, 1, 2]], down: [[2, 0], [10, 3], [3, 4]], herald: [1, 5], ai: script(order('o102'), any('location')) }); },
       success: function () { return G.fav.h === 0; },
       fail: function () { return logHas(new RegExp('^' + me().name + ' claims (?!Market Cross)')) && G.fav.h !== 0 ? 'Only Market Cross hands out the Favour disc. You claimed the other Location.' : false; },
       hints: ['One of the two Crossroads Locations gives the Favour disc. Read them.', { say: 'Claim Market Cross.', target: place(2) }],
       debrief: 'The disc is yours: three uses of your faction\'s Favour.' },
     { id: 'govern', title: 'Govern', rule: 'In Autumn, move a card with Votes into a Council. Votes in a Council pay out when you claim with your Herald.', par: 4,
       goal: 'Put two Votes in: tap Govern, your Ferry Trader, then the Purse Council.',
-      setup: function () { return stack({ at: 'autumn', hands: [[3, 1, 0, 9, 4], [3, 0, 1, 2]], ai: script(pick('menu', function (m) { return m.t === 'done'; })) }); },
+      setup: function () { return stack({ extras: ['autumn'], at: 'autumn', hands: [[3, 1, 0, 9, 4], [3, 0, 1, 2]], ai: script(pick('menu', function (m) { return m.t === 'done'; })) }); },
       success: function () { return TB.internal.cvotes(0, 'relics') >= 2; },
       fail: function () { return G.phase === 'winter' || G.round > 1 ? 'You ended Autumn with fewer than two Votes in the Purse Council. The card with two Votes is the Ferry Trader.' : false; },
       hints: ['Votes are the gavel icons. Which card shows two?', { say: 'Govern the Ferry Trader into the Purse Council.', target: card(1) }],
       debrief: 'Two Votes in the Purse Council, ready to cash in.' },
     { id: 'game', title: 'A short game', rule: 'Two rounds against the Crown. Bid, place, fight, claim. Most Influence wins.', par: 0,
-      goal: 'Play two rounds: bid, hide your cards, tap Done. Most Influence wins.',
+      goal: 'Play two rounds: bid, hide your cards, win Clashes. Most Influence wins.',
       setup: function () { stackGame(); return until(function () { return !UI.busy && !UI.card && G.q && whoActs().hum.length; }, 8000).then(function () { return new Promise(function (r) { setTimeout(r, 500); }); }); },
       success: function () { return !!(G.over && G.over.winner === 0); },
       fail: function () { return G.over && G.over.winner !== 0 ? 'The Crown finished ahead. Win more Regions and make your Herald calls count.' : false; },
@@ -137,7 +137,7 @@
   ];
   function stackGame() {
     try { GX.close(); } catch (e) { } try { GXH.setEnabled(false); GXH.hide(); } catch (e) { } try { hideStart(); } catch (e) { } try { closePop(true); } catch (e) { }
-    newGame('me', { np: 2, length: 'short', seed: 23, faction: 'clans', levels: ['easy', 'easy'], seatFactions: ['clans', 'nobility'], guide: 'off' });
+    newGame('me', { np: 2, length: 'short', seed: 23, faction: 'clans', levels: ['easy', 'easy'], seatFactions: ['clans', 'nobility'], guide: 'off', extras: ['cmd', 'autumn'] });
     G.rounds = 2; L.n = 0; L.ai = null; UI.guide = 'off'; UI.speed = 6; var gc = document.getElementById('tbgoal'); if (gc) gc.remove(); try { UI.coach.level = 'off'; } catch (e) { }
     renderAll(); pump();
   }

@@ -109,10 +109,10 @@ function feelDrag() {
 /* ---------- estate: region outlines, zoom, camera ---------- */
 var DIRS = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];   /* axial neighbours at 0, 60, ... 300 degrees (y down) */
 function regionSvg(S, W, HH, p) {
-  var key = {}; VB.CELLS.forEach(function (c) { key[c.q + ',' + c.r] = c; });
+  var key = {}, MP = VB.mapOf(p); MP.CELLS.forEach(function (c) { key[c.q + ',' + c.r] = c; });
   var plain = [], full = [];
-  VB.CELLS.forEach(function (c) {
-    var xy = cellXY(c, S, W, HH), done = p && VB.REGIONS[c.reg].cells.every(function (x) { return p.estate[x]; });
+  MP.CELLS.forEach(function (c) {
+    var xy = cellXY(c, S, W, HH), done = p.estate && MP.REGIONS[c.reg].cells.every(function (x) { return p.estate[x]; });
     DIRS.forEach(function (dv, k) {
       var n = key[(c.q + dv[0]) + ',' + (c.r + dv[1])]; if (n && n.reg === c.reg) return;
       var a1 = (k * 60 - 30) * Math.PI / 180, a2 = (k * 60 + 30) * Math.PI / 180, R = S * 1.0;
@@ -161,7 +161,7 @@ function feelZoom() {
 /* ---------- moments: region flash, points that fly, rival peek, dice roll ---------- */
 function flashRegion(ci) {
   if (UI.fast) return;
-  VB.REGIONS[VB.CELLS[ci].reg].cells.forEach(function (x) { var e = document.getElementById('ec-' + x); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.classList.add('rflash'); } });
+  var MP = VB.mapOf(dockSeat()); MP.REGIONS[MP.CELLS[ci].reg].cells.forEach(function (x) { var e = document.getElementById('ec-' + x); if (e) { e.classList.remove('rflash'); void e.offsetWidth; e.classList.add('rflash'); } });
 }
 function flyPts(from, toEl, txt) {
   if (UI.fast || !from || !toEl) return Promise.resolve(); var to = toEl.getBoundingClientRect(); if (!to.width) return Promise.resolve();

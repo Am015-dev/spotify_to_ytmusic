@@ -205,8 +205,8 @@ AG.roundStart=()=>{G.round++;G.phase='start';G.step='';G.rm=newRM();G.used={};G.
 function attrition(seat){const P=G.pl[seat];stat('attrition');
   P.deck=P.deck.concat(shuffle(P.disc.splice(0)));
   const si=P.sup.indexOf(4);
-  if(si>=0){stat('kc4');P.sup.splice(si,1);G.kdisc.push(4);lg(nm(seat)+' suffers Attrition: the Hidden Granary is discarded instead of losing hand size.',seat,'warn');gainLore(seat,1,'Hidden Granary')}
-  else{if(P.hs>3){P.hs--;lg(nm(seat)+' suffers Attrition. Their Discard Pile becomes a new Deck. Hand size drops to '+P.hs+'.',seat,'warn')}else lg(nm(seat)+' suffers Attrition. Their Discard Pile becomes a new Deck. Hand size is already at the minimum.',seat,'warn')}}
+  if(si>=0){stat('kc4');P.sup.splice(si,1);G.kdisc.push(4);lg(nm(seat)+' has an empty deck. The Hidden Granary saves their hand size, once.',seat,'warn');gainLore(seat,1,'Hidden Granary')}
+  else{if(P.hs>3){P.hs--;lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size drops to '+P.hs+'.',seat,'warn')}else lg(nm(seat)+' has an empty deck: used cards are shuffled in. Hand size stays 3.',seat,'warn')}}
 function drawUp(seat){const P=G.pl[seat];let att=false;while(P.hand.length<P.hs){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break;continue}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
 function drawN(seat,n){const P=G.pl[seat];let att=false;for(let i=0;i<n&&P.hand.length<P.hs;i++){if(!P.deck.length){if(att)break;att=true;attrition(seat);if(!P.deck.length)break}P.hand.push(P.deck.shift())}if(P.hand.length>P.hs)enforceHand(seat)}
 AG.enforceHand=d=>{const P=G.pl[d.seat];if(P.hand.length<=P.hs)return;const n=P.hand.length-P.hs;
@@ -413,9 +413,9 @@ AG.tieEnd=()=>{const c=G.clash;if(c.tp>0){stat('reclash');const parts=c.tied.sli
 function endClashMods(){for(const id in G.cmod){const m=G.cmod[id];if(m.gc)m.gc=m.gc.filter(x=>x.u!=='clash');if(m.gt)m.gt=m.gt.filter(x=>x.u!=='clash');if(m.ret){delete m.ret}if(m.cg){delete m.cg}}}
 AG.preRewards=d=>{const c=G.clash,r=c.r,R=G.reg[r];
   if(G.rm.tempests>=0){const s=G.rm.tempests;const sup=G.pl.map(p=>p.supp.r[r]+p.supp.x[r]);const mx=Math.max(...sup);
-    if(sup[s]>0&&sup[s]===mx&&sup.filter(x=>x===mx).length===1){gainInf(s,1,'Horn Call','most Supporters in '+regionName(r));gainLore(s,1,'Horn Call: most Supporters');}
+    if(sup[s]>0&&sup[s]===mx&&sup.filter(x=>x===mx).length===1){gainInf(s,1,'Big Crowd','most Supporters in '+regionName(r));gainLore(s,1,'Big Crowd: most Supporters');}
     const act=G.pl.map((p,i)=>R.up.filter(id=>own(id)===i).length);const ma=Math.max(...act);
-    if(act[s]>0&&act[s]===ma&&act.filter(x=>x===ma).length===1)gainLore(s,1,'Horn Call: most Active cards')}
+    if(act[s]>0&&act[s]===ma&&act.filter(x=>x===ma).length===1)gainLore(s,1,'Big Crowd: most Active cards')}
   if(d.tie){now('regionDone');return}
   const w=c.winner;
   for(const id of R.up)if(own(id)===w&&cdef(id).fx.includes('skyrun')&&eff(id).fx.has('skyrun')){gainInf(w,1,'Heron Lancers');gainLore(w,1,'Heron Lancers');stat('cln_a3')}
@@ -492,7 +492,7 @@ act('supp','spring',seat=>{const b=G.pl[seat].supp.b;if(!b)return[];const o=[];f
   (seat,p)=>{const s=G.pl[seat].supp;s.b-=p.n;s.r[p.r]+=p.n;lg(nm(seat)+' places '+p.n+' Supporter'+(p.n>1?'s':'')+' in '+regionName(p.r)+'.',seat)});
 tactic('nob_t1','spring',()=>[{label:'Salt Levy: each of your Supporters gives +1 extra Strength (up to +3). They stay on the Map in Winter'}],seat=>{G.rm.masonry.push(seat)});
 tactic('nob_t2','spring',seat=>{const o=[];for(let r=0;r<NREG;r++)if(supOn(seat,r)>=2)o.push({id:r,p:{r},label:'Closed Gates: lock '+regionName(r)+'. Rivals cannot add, move or swap cards into it during its first Clash'});return o},(seat,p)=>{G.rm.lock[p.r]=seat});
-tactic('cln_t1','spring',()=>[{label:'Horn Call: you place Clash Markers. You earn Supporter and Active card bonuses'}],seat=>{G.rm.tempests=seat});
+tactic('cln_t1','spring',()=>[{label:'Big Crowd: you pick the Clash order. Most Supporters in a region gives +1 Influence'}],seat=>{G.rm.tempests=seat});
 tactic('upr_t1','spring',()=>[{label:'Hot Iron: your Heirs gain Deadly. Each of your cards that Eliminates earns 2 Lore'}],seat=>{G.rm.lanes.push(seat)});
 tactic('upr_t3','spring',seat=>{const n=occCount(seat)>=2?2:1;if(!occCount(seat)||!others(seat).some(o=>G.pl[o].hand.length))return[];return [{label:'Work Stoppage: each opponent discards '+n+' card'+(n>1?'s':'')+' from hand'}]},seat=>{const n=occCount(seat)>=2?2:1;for(const o of others(seat))now('mpDiscard',{seat:o,n,by:seat})});
 AG.mpDiscard=d=>{const P=G.pl[d.seat];const n=Math.min(d.n,P.hand.length);if(!n)return;askSel(d.seat,'discardPick','Work Stoppage: discard '+n+' card'+(n>1?'s':'')+' from your hand.',P.hand.map(id=>({v:id,label:cardLbl(id)})),'discardDown',{why:'Work Stoppage from '+(d.by!=null?nm(d.by):'a rival')},{min:n,max:n})};
@@ -703,9 +703,9 @@ tactic('cln_t3','autumn',seat=>{if(!G.pl[seat].hand.length)return[];const o=[];f
 PICKH.raiders=(seat,opt,d)=>{const V=G.pl[d.s2],T=V.ks[d.j];if(!T)return;const kc=T.kc,oc=T.occ;V.ks[d.j]=null;kcLeave(d.s2,kc);toHand(d.s2,oc);stat('steal');lg(nm(seat)+' takes '+kname(kc)+' from '+nm(d.s2)+' (Reed Ambush).',seat,'big');
   const crew=G.pl.findIndex((p,i)=>holds(i,9));if(crew>=0){stat('kc9');gainLore(crew,1,'Knife Guild')}acquireKC(seat,kc,opt.id,{stolen:true})};
 const mudSrc=seat=>G.pl[seat].disc.concat(G.lost.filter(id=>own(id)===seat));
-tactic('cln_t4','autumn',seat=>{const P=G.pl[seat];return P.hand.length<P.hs&&mudSrc(seat).length?[{label:'Mud Recovery: return Active and/or Discard Pile cards to your hand'}]:[]},seat=>{const P=G.pl[seat];
-  askSel(seat,'brine','Mud Recovery: choose Active or Discard cards to return (up to '+Math.min(4,P.hs-P.hand.length)+').',P.disc.map(id=>({v:id,label:cardLbl(id)+' (Discard Pile)'})).concat(G.lost.filter(id=>own(id)===seat).map(id=>({v:id,label:cardLbl(id)+' (Lost Pile)'}))),'brine',{},{min:0,max:Math.min(4,P.hs-P.hand.length)})});
-SELH.brine=(seat,ch)=>{for(const id of ch)toHand(seat,id);if(ch.length)lg(nm(seat)+' returns '+ch.length+' card'+(ch.length>1?'s':'')+' to their hand (Mud Recovery).',seat)};
+tactic('cln_t4','autumn',seat=>{const P=G.pl[seat];return P.hand.length<P.hs&&mudSrc(seat).length?[{label:'Cards Come Home: take up to 4 used cards back into your hand'}]:[]},seat=>{const P=G.pl[seat];
+  askSel(seat,'brine','Cards Come Home: choose used cards to take back (up to '+Math.min(4,P.hs-P.hand.length)+').',P.disc.map(id=>({v:id,label:cardLbl(id)+' (Discard Pile)'})).concat(G.lost.filter(id=>own(id)===seat).map(id=>({v:id,label:cardLbl(id)+' (Lost Pile)'}))),'brine',{},{min:0,max:Math.min(4,P.hs-P.hand.length)})});
+SELH.brine=(seat,ch)=>{for(const id of ch)toHand(seat,id);if(ch.length)lg(nm(seat)+' returns '+ch.length+' card'+(ch.length>1?'s':'')+' to their hand (Cards Come Home).',seat)};
 tactic('gth_t4','autumn',seat=>{const P=G.pl[seat];return cardsOfSeatActive(seat).concat(P.disc).length?[{label:'Ash Vigil: send Active/Discard cards to the Lost Pile for Lore'}]:[]},seat=>{const P=G.pl[seat];
   askSel(seat,'offering','Ash Vigil: choose up to four Active or Discard Pile cards. Send them to the Lost Pile. Gain 1 Lore each.',cardsOfSeatActive(seat).map(id=>({v:id,label:cardLbl(id)+' (Active)'})).concat(P.disc.map(id=>({v:id,label:cardLbl(id)+' (Discard Pile)'}))),'offering',{},{min:0,max:4})});
 SELH.offering=(seat,ch)=>{for(const id of ch)toLost(id);if(ch.length){rmLog(nm(seat)+' sends '+ch.map(cname).join(', ')+' to the Lost Pile (Ash Vigil).',seat,ch,'lost','Ash Vigil');gainLore(seat,ch.length,'Ash Vigil')}

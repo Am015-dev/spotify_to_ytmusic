@@ -65,3 +65,14 @@ Stage 3 runs to the end: the bell tile, the chief, win or lose. The rules are th
 
 ## Win rate, simulated (companion brain in every seat, 2 heroes)
 See the end of this file; filled by `node sim.js`.
+
+`node sim.js 100 <level>` (one hundred games per number, 22 Dec, 1 / 2 / 3 / 4 / 5 heroes). Aim for two heroes: 75, 55, 35.
+| Level | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Easy | 67 | **77** | 77 | 60 | 73 |
+| Normal | 55 | **58** | 52 | 47 | 64 |
+| Hard | 23 | **31** | 30 | 29 | 42 |
+Staged first game (Easy): 79 % of 200. A person who is new will win less often than this brain.
+
+Is "tile or stay" a real question (3.12)? `node choice.js`: 27 real turns, both answers played to the end 24 times. 21 turns were close (12 points or less), 2 times a tile
+was clearly better, 4 times staying.
