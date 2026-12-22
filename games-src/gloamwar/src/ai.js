@@ -266,7 +266,7 @@ function effectChoice(G, s, ms, L) {
 // Armies march on places worth points and guard places in danger; every march is scored by the difference it makes to the two regions it touches.
 var WAR = { memo: {}, odd: {} };
 WAR.on = function (G) { return !G.scn && !G.st; };
-WAR.W = { step: 1.2, taint: 0.8, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: 0.62, def: { D: 0.75, G: 0.8 }, pol: 0.4, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.25, noise: { easy: 0.9, normal: 0.22, hard: 0.04, expert: 0 } };
+WAR.W = { step: 1.2, taint: 0.8, hide: 1.3, unit: { D: 0.36, G: 0.13 }, off: 0.62, def: { D: 0.75, G: 0.8 }, pol: 0.4, draw: 0.52, die: 2.1, tile: 0.55, lamp: 0.8, reach: 0.72, walls: 0.7, hunt: 3.2, loyal: 1.25, noise: { easy: 6, normal: 0.22, hard: 0.04, expert: 0 } };
 WAR.PLAN = { D: { relic: { step: 1.35, off: 0.75, def: 0.8 }, war: { step: 0.95, off: 1.4, def: 0.9 }, mix: { step: 1, off: 1, def: 1 } } };
 WAR.FRONTS = { au: ['citadel', 'seawatch', 'brinemouth'], va: ['shieldkeep', 'hallowmead'], west: ['lanternvale', 'sailhaven', 'thistledown'], north: ['silverbough', 'oakthrone', 'hammerdeep', 'brightwater'] };
 WAR.SPOTS = REGIONS.filter(function (r) { return VP[r.set] && r.nat; }).map(function (r) { return r.id; });
@@ -453,7 +453,18 @@ WAR.pick = function (G, s, ms, L) {
     WAR.think(G); var hr = huntRange(G), n = diceCount(G, 'G'), want = F.road >= 0 ? 3 : WAR.plan(G, 'G') === 'hunt' ? 4 : F.taint >= 7 || gateDist(F.loc) - F.prog <= 2 ? 3 : 2; if (L === 'easy') want--; return { t: 'hunt', n: Math.max(hr[0], Math.min(hr[1], Math.floor(n / 2), want)) };
   }
   var R = WAR.rank(G, s, ms), lamp = L === 'easy' ? null : WAR.lamp(G, s, ms, R); if (lamp) return lamp; R.forEach(function (x) { x.v += WAR.noise(G, L); }); var ps = ms.filter(function (m) { return m.t === 'pass'; })[0]; if (ps) R.push({ m: ps, v: 0.12 });
-  return R.sort(function (a, b) { return b.v - a.v; })[0].m;
+  R.sort(function (a, b) { return b.v - a.v; }); return L === 'hard' && !WAR.deep && aiRand(G) < WAR.AH.often ? WAR.ahead(G, s, R) : R[0].m;
+};
+WAR.AH = { often: 0.3, n: 2, k: 4, gap: 1.2, turns: 1 };
+WAR.ahead = function (G, s, R) {   // the hard player tries his best few moves on copies, to the end of the next round; the other hand, the decks and all dice to come are dealt anew, so he knows no more than a person
+  var top = [], seen = {}, A = WAR.AH; R.forEach(function (x) { var k = JSON.stringify(Object.assign({}, x.m, { i: 0 })); if (!seen[k] && top.length < A.n && x.v > R[0].v - A.gap) { seen[k] = 1; top.push(x); } }); if (top.length < 2) return R[0].m;
+  var o = other(s), sd = AI.s, best = null, lv = AI._lv; WAR.deep = 1;
+  try { top.forEach(function (x) {
+    var t = 0; for (var j = 0; j < A.k; j++) {
+      var c = aiClone(G), n = 0; c.rs = (sd * 31 + j * 7919) | 0; ['C', 'S'].forEach(function (d) { var h = c.hand[o].filter(function (q) { return CARD[q].deck === o + d; }), p = shuffleG(c, c.deck[o + d].concat(h)); c.hand[o] = c.hand[o].filter(function (q) { return h.indexOf(q) < 0; }).concat(p.splice(0, h.length)); c.deck[o + d] = p; shuffleG(c, c.deck[s + d]); }); AI.s = 77 + j * 13;
+      performMove(c, x.m); while (!c.win && c.turn <= G.turn + A.turns && n++ < 260) performMove(c, AI.move(c, 'normal')); t += c.win ? c.win.side === s ? 1.5 : -1.5 : race(c, s) - race(c, o);
+    } t = t / A.k + x.v * 0.03; if (!best || t > best.t) best = { t: t, m: x.m };
+  }); } finally { WAR.deep = 0; AI.s = sd; AI._lv = lv; WAR.fresh(); } return best.m;
 };
 // ---------------------------------------------------------------- the situation for a person: what threatens, two or three plans with gain and risk (never ranked), advice only when asked
 WAR.pc = function (x) { return Math.max(1, Math.min(99, Math.round(x * 100))) + ' in 100'; };

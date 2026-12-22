@@ -114,7 +114,16 @@ var OE = (function () {
     if (!G.bag.length && !out.length) out.push({ t: 'pass' });   // nothing at all is possible (never seen in play)
     return out;
   }
-  function legal(G, m) { var k = JSON.stringify(m); return validMoves(G).some(function (x) { return JSON.stringify(x) === k; }); }
+  // paying with gold although I hold the gem: move.gold = {colour: how many of the gems of the usual payment are paid with gold instead}
+  function goldPay(P, pr, gold) {
+    var out = { ok: pr.ok, pay: {}, gold: pr.gold, short: pr.short }, bad = false; Object.keys(pr.pay).forEach(function (k) { out.pay[k] = pr.pay[k]; });
+    Object.keys(gold).forEach(function (k) { var n = gold[k]; if (!Number.isInteger(n) || n < 1 || !(pr.pay[k] >= n)) { bad = true; return; } out.pay[k] -= n; if (!out.pay[k]) delete out.pay[k]; out.gold += n; });
+    return bad || !pr.ok || out.gold > P.t.o ? null : out;
+  }
+  function buyId(G, m) { return m.res !== undefined ? G.pl[G.turn].res[m.res] : G.pyr[m.l] && G.pyr[m.l][m.i]; }
+  function legal(G, m) {
+    if (m && m.t === 'buy' && m.gold) { var m0 = m.res !== undefined ? { t: 'buy', res: m.res } : { t: 'buy', l: m.l, i: m.i }; return legal(G, m0) && !!goldPay(G.pl[G.turn], price(G.pl[G.turn], buyId(G, m)), m.gold); }
+    var k = JSON.stringify(m); return validMoves(G).some(function (x) { return JSON.stringify(x) === k; }); }
   function log(G, s) { G.log.push(s); if (G.log.length > 80) G.log.shift(); }
 
   function takeCard(G, l, i) { var id = G.pyr[l][i]; G.pyr[l][i] = G.decks[l].length ? G.decks[l].pop() : null; return id; }
@@ -140,7 +149,7 @@ var OE = (function () {
     }
     if (m.t === 'buy') {
       var cid = m.res !== undefined ? P.res[m.res] : G.pyr[m.l][m.i];
-      var pr = price(P, cid);
+      var pr = price(P, cid); if (m.gold) pr = goldPay(P, pr, m.gold);
       Object.keys(pr.pay).forEach(function (k) { P.t[k] -= pr.pay[k]; for (var n = 0; n < pr.pay[k]; n++) G.bag.push(k); });
       P.t.o -= pr.gold; for (var n2 = 0; n2 < pr.gold; n2++) G.bag.push('o');
       if (m.res !== undefined) P.res.splice(m.res, 1); else takeCard(G, m.l, m.i);
@@ -219,7 +228,7 @@ var OE = (function () {
     return true;
   }
   return { COLS: COLS, TOK: TOK, WIN: WIN, newGame: newGame, validMoves: validMoves, performMove: performMove, sideToAct: sideToAct, legal: legal, clone: clone,
-    price: price, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
+    price: price, goldPay: goldPay, bonus: bonus, bonuses: bonuses, crowns: crowns, points: points, colourPts: colourPts, bestColour: bestColour, tokens: tokens, colourOf: colourOf,
     card: card, lines: lines, checkInvariants: checkInvariants, chapterSetup: chapterSetup, winOf: winOf, mandatory: mandatory, fill: fill, gainFav: gainFav, hasColoured: hasColoured, rnd: rnd, shuffle: shuffle };
 })();
 if (typeof module !== 'undefined') module.exports = OE;

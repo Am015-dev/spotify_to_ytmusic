@@ -517,13 +517,24 @@ var UI = (function () {
     if (c.pts || c.cr) h += '<p>' + [c.pts ? plural(c.pts, 'point') : '', c.cr ? plural(c.cr, 'crown') : ''].filter(Boolean).join(' · ') + '</p>';
     if (c.ab) h += '<p><b>' + ABN[c.ab] + ':</b> ' + ABT[c.ab] + '</p>';
     if (pr.why === 'wild') h += '<p>You need a coloured jewel first.</p>';
-    else if (pr.ok) h += '<div class="pay">You pay ' + chips(pr.pay, pr.gold) + '</div>';
+    else if (pr.ok) h += '<div class="pay" id="paybox">You pay ' + chips(pr.pay, pr.gold) + '</div>' + (canBuy && !U.tut && P.t.o > pr.gold && Object.keys(pr.pay).length ? '<div class="goldswap" id="goldswap"></div>' : '');
     else { var bn = E.bonuses(P), nd = {}; Object.keys(c.c).forEach(function (k) { var v = Math.max(0, c.c[k] - (k === 'p' ? 0 : bn[k] || 0)); if (v) nd[k] = v; }); h += '<div class="pay">Costs you ' + chips(nd, 0) + '</div><p>You are short ' + plural(pr.short, 'gem') + ' (gold counts as any).</p>'; }
     h += '</div></div>' + (U.tut ? '<p class="lsn">' + (c.ab === 'token' ? 'Its power gives one more gem. Tap Buy.' : c.cr ? 'Its crowns count toward a patron. Tap Buy.' : canBuy ? 'Cost is at the bottom. Tap Buy.' : 'Cost is at the bottom of the card.') + '</p>' : '') + '<div class="acts"><button class="btn pri" data-buy' + (canBuy ? '' : ' disabled') + '>Buy</button>';
     if (src.res === undefined) h += '<button class="btn" data-res' + (canRes ? '' : ' disabled') + '>Keep<small' + (canRes ? '>+1 Gold' : ' class="why">' + (P.res.length >= 3 ? '3 kept already' : gold < 0 ? 'No gold on the board' : '+1 Gold')) + '</small></button>';
     h += '</div>';
     var d = sheet(h);
     var b = d.querySelector('[data-buy]'); if (b) b.onclick = function () { act(buyM); };
+    // spare gold: tap a gem of the payment to keep it and pay a gold for it, tap again to take that back
+    var sw = d.querySelector('#goldswap'), use = {};
+    function paint() {
+      var q = Object.keys(use).length ? E.goldPay(P, pr, use) : pr, left = P.t.o - q.gold, all = [];
+      if (Object.keys(use).length) buyM.gold = use; else delete buyM.gold;
+      d.querySelector('#paybox').innerHTML = 'You pay ' + chips(q.pay, q.gold);
+      Object.keys(pr.pay).forEach(function (k) { for (var n = 0; n < pr.pay[k]; n++) { var on = n < (use[k] || 0); all.push('<button class="gsw' + (on ? ' on' : '') + '" data-k="' + k + '" data-on="' + (on ? 1 : 0) + '"' + (on || left > 0 ? '' : ' disabled') + ' aria-pressed="' + on + '" aria-label="' + NAME[k] + (on ? ': paid with gold' : ': pay with gold instead') + '">' + OART.gm(on ? 'o' : k) + '</button>'); } });
+      sw.innerHTML = '<p>' + (left ? 'Tap a gem to pay gold instead.' : 'No more gold.') + ' You hold ' + P.t.o + ' gold.</p><div class="gsr">' + all.join('') + '</div>';
+      [].forEach.call(sw.querySelectorAll('.gsw'), function (e) { e.onclick = function () { var k = e.dataset.k; use[k] = (use[k] || 0) + (e.dataset.on === '1' ? -1 : 1); if (!use[k]) delete use[k]; paint(); }; });
+    }
+    if (sw) paint();
     var r = d.querySelector('[data-res]'); if (r) r.onclick = function () { act(resM); };
   }
   function deckInfo(l) { var g = G(); sheet('<div class="zoom"><div class="card back k' + (l + 1) + '" style="--ch:118px"><span class="tier">' + ROMAN[l] + '</span><span class="left">' + g.decks[l].length + '</span></div><div class="info"><h3>' + TIER[l] + ' deck</h3><p>' + g.decks[l].length + ' left.</p><p>Tap a gold coin, then this deck, to keep the top jewel unseen.</p></div></div>'); }
@@ -589,7 +600,7 @@ var UI = (function () {
       '<li>The game ends the moment you reach a goal at the end of your own turn, so there are no ties. You can keep at most 3 jewels. If the bag is empty and nothing else is possible you pass.</li><li>If you can do nothing else, you must refill. Gold only comes from keeping a jewel. A Favour you spend goes back to the supply.</li></ul>' +
       '<h3>Jewel powers</h3><p>' + X.power + '</p><ul><li><b>Encore:</b> take another turn.</li><li><b>Polish:</b> take a gem of that colour from the board.</li><li><b>Favour:</b> gain a Favour.</li><li><b>Pinch:</b> take a gem or pearl from your rival.</li><li><b>Matching jewel</b> (rainbow gem): you need a coloured jewel to buy it; it joins one colour you own.</li></ul>' +
       '<h3>Crowns and patrons</h3><p>' + X.crowns + '</p>' +
-      '<h3>The tokens</h3><div class="tokens">' + E.TOK.map(function (k) { return '<span>' + OART.gm(k) + NAME[k] + '</span>'; }).join('') + '</div><h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
+      '<h3>The tokens</h3><div class="tokens">' + E.TOK.map(function (k) { return '<span>' + OART.gm(k) + NAME[k] + '</span>'; }).join('') + '</div><h3>Everything in the box</h3><p>25 board spaces. 4 each of Diamond, Sapphire, Emerald, Ruby, Onyx. 2 Pearls, 3 Gold. 3 Favours. 4 Patrons. 67 jewels: 30 Rings, 24 Brooches, 13 Tiaras.</p><h3>What is ours</h3><p>Every rule and card of the box is in. Ours: names, pictures, texts, the story and its chapter rules (some rivals start with extras there), and the way the refill path turns, which we could not check.</p><div class="pats">' + [0, 1, 2, 3].map(function (i) { return patHtml(i); }).join('') + '</div>';
     [1, 2, 3].forEach(function (l) { h += '<h3>' + TIER[l - 1] + 's (' + OD.CARDS.filter(function (c) { return c.lvl === l; }).length + ')</h3><div class="ref">'; OD.CARDS.forEach(function (c) { if (c.lvl === l) h += '<div class="' + cardCls(c.id) + '" role="img" aria-label="' + esc(cardLabel(c.id)) + '">' + cardHtml(c.id) + '</div>'; }); h += '</div>'; });
     h += '<h3>Credits</h3><p>Game design adapted; names, art and code original. Fonts: Cinzel and Alegreya Sans (SIL Open Font License). All art drawn in code.</p>';
     var d = sheet(h, true), mb = d.querySelector('[data-mapbtn]'); if (mb) mb.onclick = function () { closeSheet(); OTUT.mapOnly(); };

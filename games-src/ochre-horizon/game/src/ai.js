@@ -3,13 +3,13 @@
 // Levels: easy (misjudges a lot, never funds prizes), normal (misjudges now and then), hard (does not). The advice plays like hard.
 (function (root) {
   var OH = root.OH || require('./engine.js');
-  var ENV = typeof process !== 'undefined' ? process.env : {}, NOISE = { easy: 36, normal: ENV.OH_NOISE !== undefined ? +ENV.OH_NOISE : 19, hard: 0 }, HARD = { trw: +ENV.H_T || 0, buy: +ENV.H_B || 3.2, vp: +ENV.H_V || 1, act: +ENV.H_A || .8, opp: +ENV.H_O || .5 }, NORM = { trw: 2, buy: 3.2, vp: 1, act: .8, opp: .5 }, K = NORM, FIX = null, HINT = false;
+  var ENV = typeof process !== 'undefined' ? process.env : {}, NOISE = { easy: ENV.OH_EASY ? +ENV.OH_EASY : 85, normal: ENV.OH_NOISE !== undefined ? +ENV.OH_NOISE : 19, hard: 0 }, HARD = { trw: +ENV.H_T || 0, buy: +ENV.H_B || 3.2, vp: +ENV.H_V || 1, act: +ENV.H_A || .8, opp: +ENV.H_O || .5 }, NORM = { trw: 2, buy: 3.2, vp: 1, act: .8, opp: .5 }, K = NORM, FIX = null, HINT = false;
   // w: what this plan likes. tags, production and tiles in credits on top of their plain worth
   var PLANS = {
     towns: { name: 'Towns and gardens', aim: 'cities with greenery around them', goal: 'cities', prize: 'land', tags: { city: 5, plant: 1 }, prod: { plant: .3, mc: .1 }, city: 7, green: 2 },
     green: { name: 'A green planet', aim: 'plants, greenery and animals', goal: 'greens', prize: 'land', tags: { plant: 3, animal: 3, microbe: 2 }, prod: { plant: .7 }, city: 1, green: 5 },
     works: { name: 'Steel and stone', aim: 'building tags paid with steel', goal: 'build', prize: 'mine', tags: { building: 3 }, prod: { steel: .6 }, city: 3, green: 0 },
-    sky: { name: 'Ships and comets', aim: 'space cards paid with titanium', goal: 'terra', prize: 'mine', tags: { space: 3, jovian: 4 }, prod: { ti: .8 }, city: 0, green: 0 },
+    sky: { name: 'Ships and comets', aim: 'space cards paid with titanium', goal: 'terra', prize: 'mine', tags: { space: 2, jovian: 2.5 }, prod: { ti: .35 }, city: 1, green: 0 },
     lab: { name: 'Science first', aim: 'science tags and many cards', goal: 'hand', prize: 'sci', tags: { science: 2.5 }, prod: { mc: .15 }, city: 0, green: 0 },
     heat: { name: 'Warm the planet', aim: 'energy and heat for the temperature', goal: 'terra', prize: 'heat', tags: { power: 2, building: 1 }, prod: { heat: .35, energy: .3 }, city: 0, green: 0 }
   };

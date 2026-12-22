@@ -3,7 +3,7 @@
 This file wins over every other rule file in games-src when they disagree. Rules here are numbered so a report can say "3.2 fails".
 START WITH "THE MISTAKES" AND "THE GATES" BELOW: they are the short version, the chapters explain.
 Chapters: 0 what the owner has said, 1 repeated mistakes, 2 tutorials, 3 gameplay, 4 board game feel, 5 the one set of numbers, 6 how we work,
-7 suite scores. Last tidied 22 Dec, 14:30 UTC.
+7 suite scores. Last tidied 22 Dec, 16:00 UTC.
 
 ## THE MISTAKES (do not make them again)
 **The big one: wrong order.** We polished look, lessons and small faults of games whose core was wrong. Vinegrave got a new table, a lesson and three
@@ -26,22 +26,26 @@ reviews while assistants, free actions and an aim were missing. Work in the orde
 | M12b | A worker's "playable from start to end" and 77 % won in simulation: on the phone the first game stood still after the first fight, because the test plays through the engine, not through the screen (Hoardbreakers) | (found before he saw it) | gate F: play it with taps, always |
 | M13 | Worked on a twin of another game that is not on the shelf | "is it not exactly the same?" | 1.4 |
 | M14 | Fixed what he named in one game and waited for him to find it in the next | the same complaint in 3 games | 1.6: one complaint = check the whole suite the same day |
+| M15 | The real game existed, but Play started our own invention: Redline on a short circuit of ours, the real ones behind "Full race", by the coordinator's order "the basic race stays as it is" | "does not play like the board game, the rules do not apply well" (5th no) | 3.5c: Play = the real game; never protect our old version from a published rule |
+| M16 | The audit found it, called it "some" and "small", and headed the page FAITHFUL | same | judge what the gaps together do to the game; 6.3c |
+| M17 | The coordinator played three rounds looking for faults, without the rule book, and noted "gate F: yes" | same | gate F with the rule book open and one game to its end |
 
 ## THE GATES (in this order; stop at the first "no" and fix that, nothing later)
 - **A. It is the real game.** Table "real rule or count / ours" for every rule, component and card number, checked against public sources by somebody who
-  did not write the engine. No core rule missing, nothing "simplified on purpose" that a regular player would miss. An expansion counts as published.
+  did not write the engine. **First line of the table: what the Play button starts** (board, length, players, set-up, order of the turn) beside the box (3.5c). No core rule missing, nothing "simplified on purpose" that a regular player would miss. An expansion counts as published.
 - **B. It is a game worth playing.** The aim and the sources of points are on the table; the rival has a plan I can see; no best move printed. Numbers:
   random play wins under 10 %, always the hint under 60 %, different plans within 15 points of each other. Three rounds played with a plan: was it fun?
 - **C. It is a place, not a form.** Squint test at both sizes, beside the crown-city-smash journey map (4.14). Pieces, cards and rivals have pictures and life.
 - **D. A stranger learns it by playing.** Staged first game, free choice, a true reason each turn (chapter 2).
 - **E. It works.** Both of his sizes; every button on the title pressed; first game, normal game and journey started AND one game played to its end at each
   size; 3 loads in a row show the same title; nothing cut off, covered or stuck.
-- **F. The coordinator plays three rounds** at both sizes. Only then: "please try", with what was not checked.
+- **F. The coordinator plays three rounds** at both sizes and one game to its end, with the published rule book open: turn by turn, is this what the book says? Only then: "please try", with what was not checked.
 - **G. The owner says yes.** Until then the game is open.
 
 ## 0. The owner's verdicts (his words decide; newest first, add every new one here)
 | Date | Game | Verdict | So |
 |---|---|---|---|
+| 22 Dec | redline-rally | "plays better but still has gameplay issues, it does not play like the board game, the rules do not apply well" (5th no; Play started a circuit of our own, reactions were three questions) | 3.5c; REVIEWS/suite-22dec/POSTMORTEM-REDLINE.md |
 | 22 Dec | **hoardbreakers** | **"it plays well"** but "needs much better design, e.g. the inventory should be more like a board game or a video game and not a spreadsheet" | play stays; 4.14b |
 | 22 Dec | vale-of-banners | "nice design but very confusing, gamers do not understand what they have to do on their turn; the gameplay is very boring; the rules do not apply correctly" (our review: gameplay 8) | design stays; gates A and B: real tiles, the turn told by the table, a plan (3.13) |
 | 22 Dec | wickdeep | "plays ok; give gamers more of a role in the turns; not much variety in the map tiles; very low number of scenarios and poor narrative; the game is incomplete" (22 scenarios existed, 21 of them behind locks; texts of 100 letters; every floor the same) | 3.15 |
@@ -153,6 +157,9 @@ What the evidence says (read 22 Dec), so nobody turns this into dogma:
     spec with a public rules summary before the game is called done. (22 Dec: Nine Sleepers opened rows with 3 spaces instead of 4 to lift
     the bots' win rate; its 100+ green tests tested our own invention.)
 3.5b Every piece can be tapped for its explanation at any time, also in lessons and on the rival's turn.
+3.5c The Play button starts the real game (Redline, 22 Dec): the published board or map, length, set-up, number of rivals within the box, order of the turn, and
+    the choices in the form the book gives them. The first game uses the same board, shortened only the way the book itself allows. What we invented
+    (short boards, house modes) is a named extra, never the default. An UNSURE in rules-notes blocks gate A until somebody has read the book.
 3.6 Undo until something hidden is revealed or dice are rolled.
 3.7 The rival plays to win, and I can see why its move was good.
 3.8 Owner yes = the pattern: meadowfold's rival turn, one wooden token family, calm table. Copy it.
@@ -270,6 +277,8 @@ Hide the text: it must still look like people at a table.
 6.3c **How a review is done** (22 Dec, after three wrong 8s): first the ten rules a player of the real game would miss, each tried by hand; then three rounds
     with a plan, written down; then one round following only the game's suggestions; then the squint test; the list of old faults LAST. Missing core
     rule = gameplay 5 at most. No plan possible = 4 at most. Spreadsheet = feel 4 at most. Scores given before 22 Dec 14:20 did not do this.
+    A gap is weighed by what it does to a whole game, not rule by rule: a wrong default board, length or turn order is always "core". The word "faithful" is
+    only for a game whose DEFAULT is the real one.
 6.4 **One game to the owner's yes, then copy its solution.** Others may be worked on meanwhile, each with its OWN faults in the brief.
 6.5 **Draw the turn before code** when redesigning: 5-7 screens, what lies on the table, what moves, what is tapped.
 6.6 A row under 7 blocks deploy and blocks "ready". Out of time = "not done".
@@ -307,7 +316,7 @@ Faults per game: REVIEWS/suite-22dec/. Bold = 7 or more in every row at that siz
 | cauldron-fair | **7 9 7 8 8 8** | 7 9 7 9 8 6 | please retest; review 8 faults in work |
 | rampart-and-vine | **7 8 7 9 9 7** | 6 8 7 9 8 6 | please retest; review 8 faults in work |
 | short-fuse | **7 8 9 8 8 7** | 6 6 8 8 7 7 | please retest; review 8 faults in work |
-| redline-rally | - | - | race day look; coordinator played 3 rounds on the laptop (gate F there: yes), phone only started; owner's word next. To do: boost, 1 further and slipstream are three questions in a row, make them one; new rules of the full box need screens |
+| redline-rally | - | - | owner NO (22 Dec): gate A says no, Play starts an invented circuit (3.5c). Real circuit as default and one reaction step: in work. The earlier "gate F: yes" is withdrawn |
 | sunglaze | **8 8 7 8 9 8** | - | owner YES; story, fair market, replay in work |
 | hollowbough | 6 7 8 8 8 7 | 6 7 8 8 8 8 | cards do not show their powers; rules audit first |
 | stitchwise | **7 7 8 7 7 7** | 6 7 8 8 8 8 | a patch lands on a good spot by itself (M4); rules audit first |
