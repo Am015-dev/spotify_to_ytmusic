@@ -112,7 +112,7 @@ unlocked:[ids], last}`. Stars keep the best ever. `GNS.result({..., mode:'campai
 `gx-journey.js` + `gx-journey.css` replace the chapter map, story scenes, boss card and result by one drawn place with a road. First game: crown-city-smash
 (`kot/place.js`, `kot/campaign.js`). A game that passes no `journey` keeps the old map, unchanged. To opt in:
 1. Build: inline `gx-journey.js` BEFORE `gx-campaign.js`, and `gx-journey.css` after `gx-campaign.css`.
-2. `campaign.json`: `"journey": true`, 9 to 24 chapters, act titles = region names. Each chapter has `"stop": {"line", "new", "after", "also"?}` in place of
+2. `campaign.json`: `"journey": true`, 9 to 32 chapters in 3 to 5 acts, act titles = region names. Each chapter has `"stop": {"line", "new", "after", "also"?}` in place of
    `intro`/`outro`: at most two short sentences before, the ONE new thing, one sentence after a win. `also` = a rival's head start in words.
    Chapters taken out go to `"retired": [{"id", "unlock"}]`, so what players won there stays won. Ids never change: they are the save.
 3. `GXC.init({..., journey: {wide: PLACE, tall: PLACE, ...hooks}})`. wide = laptop, left to right, one screen, no scrolling (2048 x 1000);
