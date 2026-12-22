@@ -116,4 +116,20 @@
     setup: function () { begin(5); return wait(400); },
     checks: [{ kind: 'fn', name: 'status line on one line', fn: function () { var e = document.getElementById('status'), lh = parseFloat(getComputedStyle(e).lineHeight) || 18; return e.scrollHeight < lh * 1.6 || 'status wraps: ' + e.textContent; } }]
   });
+  // the rival's whole turn at its real speed: my Take is ready, he answers by himself (test/rival-turn.js and films)
+  function rivalScn(id, name, ask, seed, ply) {
+    GXS.add({
+      id: id, name: name, ask: ask, seed: seed, when: booted,
+      setup: function () { delete window.AIDELAY; try { localStorage.removeItem('oa_speed'); } catch (e) { } T().newGame('normal', seed, 0);
+        for (var i = 0; i < ply; i++) OAI.pick(G(), 'normal').forEach(function (m) { T().E.performMove(G(), m); });
+        T().U.sel = OAI.pick(G(), 'normal')[0].cells.slice(); T().U.say = 'Your gems are chosen'; T().U.sub = 'Tap the blue button, then watch the rival'; T().render(); return wait(300); },
+      checks: [
+        { kind: 'visible', sel: '#takebtn', name: 'my Take button' },
+        { kind: 'fn', name: 'only my own actions beside the tray', fn: function () { return !/Continue|Next|Skip/.test(document.getElementById('sact').textContent); } }
+      ]
+    });
+  }
+  rivalScn('oa-rival-refill', 'Rival refills, then takes gems', 'After it: what did the rival take, and what did you get?', 2, 8);
+  rivalScn('oa-rival-patron', 'Rival spends a Favour, buys, wins a patron', 'After it: what did the rival buy, and who came to it?', 18, 20);
+  rivalScn('oa-rival-again', 'Rival buys, goes again and keeps a jewel', 'After it: what are the two things the rival did?', 33, 54);
 })();

@@ -84,7 +84,7 @@ var AI = (function () {
         if (!sp.length) return;
         G = lite(base); var mt = { t: 'take', i: i }; E.apply(mt);
         if (lvl === 'hard') {   // look at the 4 best first placements, finish each greedily
-          var afterTake = lite(G), firsts = ranked(E.moves().filter(function (m) { return m.t === 'place'; })).slice(0, 4);
+          var afterTake = lite(G), firsts = ranked(E.moves().filter(function (m) { return m.t === 'place'; })).slice(0, s.look || 4);
           firsts.forEach(function (f) { G = lite(afterTake); var seq = [mt]; E.apply(f[1]); seq.push(f[1]); cubesGreedy(seq); opts.push({ v: greedy(1, seq), seq: seq }); });
           return;
         }
