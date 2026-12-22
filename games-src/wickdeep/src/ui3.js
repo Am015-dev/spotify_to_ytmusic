@@ -112,8 +112,8 @@ function showBrief(id) {
   s.appendChild(m);
   // secret goals: each hero picks one of two
   var seed = (CAMP.history.length + 1) * 7 + id * 3, bad = [], tg = E.newScenario(id, C.partyFor(CAMP), { seed: 1, diff: CAMP.diff, flags: CAMP.flags || {}, knock: true });   // goals this adventure cannot offer
-  if (!tg.figs.some(function (f) { return f.elite; }) && !tg.place.some(function (p) { return p.elite; }) && !(sc.ev || []).some(function (x) { return (x.do || []).some(function (a) { return a[0] === 'spawn' && a[2] === 'e'; }); })) bad.push('g11');
-  if (!Object.keys(tg.hex).some(function (k) { var h = tg.hex[k]; return h.t === 'door' && !h.open && k !== tg.knock; })) bad.push('g18');
+  var door = Object.keys(tg.hex).some(function (k) { var h = tg.hex[k]; return h.t === 'door' && !h.open && k !== tg.knock; });
+  D.GOAL.forEach(function (x) { if (x.door && !door || x.team && CAMP.party.length < 2) bad.push(x.id); });
   UI.goals = CAMP.party.map(function (h, i) { return C.goalsFor(seed + i * 5, bad)[0]; });
   var gp = el('div', 'panel'); gp.appendChild(el('h3', '', 'Secret goals'));
   CAMP.party.forEach(function (h, i) {

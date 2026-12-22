@@ -381,8 +381,8 @@ t('PERK-5', () => { const c = C.newCamp(['warden', 'ringer']), h = c.party[0]; h
 
 // ================= BGOAL =================
 t('BGOAL-1', () => C.goalsFor(17).length === 2);
-t('BGOAL-2', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: true, round: 3, res: [{ xp: 0, gold: 0, goal: 'g8', exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 1; });
-t('BGOAL-3', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 0, gold: 0, goal: 'g8', exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 0; });
+t('BGOAL-2', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: true, round: 3, res: [{ xp: 0, gold: 0, goal: 'b25', lrests: 0, exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 1; });
+t('BGOAL-3', () => { const c = C.newCamp(['warden', 'ringer']); C.result(c, 1, { won: false, round: 3, res: [{ xp: 0, gold: 0, goal: 'b25', lrests: 0, exh: false }, { xp: 0, gold: 0 }] }); return c.party[0].checks === 0; });
 t('BGOAL-4', () => C.goalsFor(1)[0] && C.goalsFor(1 + D.GOAL.length)[0] === C.goalsFor(1)[0]);
 
 // ================= SCEN =================

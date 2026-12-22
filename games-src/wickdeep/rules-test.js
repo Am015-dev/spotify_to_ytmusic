@@ -175,7 +175,7 @@ ok('lethal hit offers a block', seenBlock);
 // campaign
 let camp = C.newCamp(['warden', 'ringer'], 0);
 eq('campaign starts with three adventures open', camp.unlocked, [1, 23, 24]);
-const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 4, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'g1' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'g1' }], items: [] };
+const fakeDone = { won: true, round: 5, res: [{ id: 'h0', xp: 50, gold: 10, kills: 5, coins: 2, minhp: 10, max: 10, taken: 0, dealt: 15, lostCount: 1, lrests: 0, sxp: 8, exh: false, goal: 'b24' }, { id: 'h1', xp: 10, gold: 4, kills: 0, coins: 0, minhp: 2, max: 8, taken: 6, dealt: 2, lostCount: 4, lrests: 1, sxp: 2, exh: false, goal: 'b24' }], items: [] };
 const sum = C.result(camp, 1, fakeDone);
 ok('win unlocks next scenario', camp.unlocked.indexOf(2) >= 0 && camp.done[1]);
 { const c2 = C.newCamp(['warden', 'ringer'], 0); [1, 2, 3, 4].forEach(id => { C.result(c2, id, fakeDone); if (WDS.choice(c2, id)) WDS.choose(c2, id, 0); });
