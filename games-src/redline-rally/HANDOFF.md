@@ -18,3 +18,9 @@ Know this
 Tests: `node logic-test.js`, `node rules-test.js`, `node table-test.js` (first game and a race by real taps, four sizes), `node lessons-test.js`, `node sim-levels.js 60`.
 
 Open: the journey map is the shared chapter map in light colours, not a new map. Pass-and-play and garage cards run through the new table but were not filmed.
+
+## Full rules in the engine (22 Dec, gate A)
+Done and tested, no screens yet: garage, weather and road signs, automated rivals, season, four full circuits. NEW-PARTS.md is the interface for the drawing. rules-notes.md has the table published / before / now / source.
+engine.js from "THE FULL RULES" down is a second turn (fullReveal to fullEnd); newGame goes there only when a new option is set. The four circuits already stand in the track menu.
+Run `node golden-test.js` after every engine change, and `node full-test.js 640 1/4` to `4/4` side by side.
+Next: wait for the new table on the branch, then wire the screens in its style, give the new content its art slots, delete the old house versions (list at the end of NEW-PARTS.md).
