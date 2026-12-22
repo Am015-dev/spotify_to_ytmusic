@@ -246,9 +246,7 @@ step = function () {
   if (SIMPLE.mround && !(G.pend && G.pend.h === 'battle')) { SIMPLE.mround = false; if (SIMPLE.round) SIMPLE.pending = 'round'; }   // the rival stopped after the round: its result keeps a Continue
   if (SIMPLE.pending) { render(); return; }
   if (G.win) { SIMPLE.cur = null; return _gwStep(); }
-  if (SIMPLE.checkT < G.turn) { SIMPLE.checkT = G.turn; if (G.turn > 1 && !UI.fast) {   // the turn ends by itself after the last move: a turn banner, no tap
-    SIMPLE.pending = 'check'; SIMPLE.skip = false; SIMPLE.cur = null; if (window.PACE && PACE.on()) PACE.flashBanner('Turn ' + G.turn + ' begins', null, 'turn', 1400); render(); var tc = G.turn;
-    setTimeout(function () { if (SIMPLE.pending === 'check' && G && G.turn === tc) SIMPLE.act('next'); }, 1600); return; } }
+  if (SIMPLE.checkT < G.turn) { SIMPLE.checkT = G.turn; SIMPLE.skip = false; }
   var s = sideToAct(G);
   if (!human(s)) {
     SIMPLE.cur = null;
@@ -319,7 +317,7 @@ SIMPLE.build = function () {
   return true;
 };
 SIMPLE.railStep = function () {
-  if (SIMPLE.pending === 'check') return 'check'; if (SIMPLE.pending === 'roll') return 'roll';
+  if (SIMPLE.pending === 'roll') return 'roll';
   if (G.pend && G.pend.h === 'battle') return human(G.pend.d.as) ? 'act' : 'rival';
   if (G.phase === 'company') return human('D') ? 'lantern' : 'rival';
   if (G.phase === 'hunt') return human('G') ? 'lantern' : 'roll';
@@ -368,7 +366,6 @@ SIMPLE.dock = function () {
   var el = document.getElementById('sdock'), q = '', sub = '', btns = '', dice = '', cur = SIMPLE.cur, P = SIMPLE.pending, me = UI.side;
   SIMPLE.why = '';
   if (G.win) { q = G.scn ? (G.win.side === me ? 'Chapter won!' : 'Chapter lost') : G.win.side === me ? 'Victory!' : 'Defeat'; sub = G.scn ? '' : 'The war is decided.'; }
-  else if (P === 'check') { var t = SIMPLE.track(); q = 'Turn ' + G.turn + ' begins'; sub = (G.scn && window.CAMPX && G.scn.goal.k === 'walk' ? 'Steps ' + Math.min(G.scn.goal.n, CAMPX.walked(G)) + ' of ' + G.scn.goal.n : 'Relic ' + t.w + ' of ' + t.n + ' steps') + ' · corruption ' + G.F.taint + ' of 12 · you ' + vpOf(G, me) + ' points'; SIMPLE.why = 'Each turn: the relic, the dice, your moves, the rival\'s moves, then this check.'; }
   else if (P === 'roll') { q = 'Roll the dice'; sub = 'The rival sent its Watch dice. Now you both roll.'; btns = '<button type="button" class="sbtn pri" data-act="roll" data-primary="1"><b>Roll dice</b><span class="sml">each die is one action this turn</span></button>'; SIMPLE.why = 'Your dice decide what you can do this turn.'; }
   else if (P === 'round') { q = 'Battle'; sub = ''; }
   else if (P === 'hunt') { q = 'The Watch'; sub = ''; }

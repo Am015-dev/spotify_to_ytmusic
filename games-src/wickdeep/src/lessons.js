@@ -116,6 +116,7 @@
     return calm();
   }
 
+  // play: the two cards (and halves) the guide points at when the helper's own choice would miss the goal; hex: where it sends the hero
   var lessons = [
     {
       id: 'pick', title: 'Pick two cards',
@@ -124,6 +125,7 @@
       setup: function () {
         return stack({ hand: ['ww06', 'ww02', 'ww08', 'ww10'], mons: [{ id: 'mx', type: 'rat', idx: 3, hp: 3, dist: 3 }] });
       },
+      play: [['ww06', 'bot'], ['ww02', 'top']],
       success: function () {
         return G.phase === 'turns' && G.order.length > 0 && G.order[0].id === hero().id;
       },
@@ -165,6 +167,7 @@
       setup: function () {
         return stack({ hand: ['ww01', 'ww09', 'ww06', 'ww03'], mons: [{ id: 'cr', type: 'crab', idx: 7, hp: 2, dist: 1, shield: 2 }] });
       },
+      play: [['ww09', 'top'], ['ww01', 'bot']],
       success: function () { return !alive('cr'); },
       fail: function () {
         if (!turnOver() || !alive('cr')) return false;
@@ -184,6 +187,7 @@
       setup: function () {
         return stack({ hp: 1, hand: ['ww07', 'ww01', 'ww04', 'ww03'], mons: [{ id: 'gh', type: 'ghoul', idx: 7, hp: 4, dist: 2 }] });
       },
+      play: [['ww07', 'top'], ['ww01', 'bot']],
       success: function () {
         var g = mon('gh');
         return !!g && g.hp < 4 && hero().hp > 0 && !hitBack();
@@ -226,6 +230,7 @@
       setup: function () {
         return stack({ hand: ['ww01', 'ww03', 'ww05', 'ww06'], coin: 3 });
       },
+      play: [['ww01', 'bot'], ['ww03', 'top']], hex: function () { return ctx.coin; },
       success: function () { return hero().coins > 0; },
       fail: function () {
         if (!turnOver() || hero().coins > 0) return false;
@@ -248,6 +253,7 @@
           { id: 'r2', type: 'rat', idx: 7, hp: 2, dist: 3 }
         ] });
       },
+      play: [['ww04', 'bot'], ['ww01', 'top']],
       success: function () { return !!G.done && !!G.done.won; },
       fail: function () {
         if (hero().hp <= 0) return why('You were knocked out before both rats fell, so the fight is lost: keep your hit points above zero.');
@@ -296,13 +302,16 @@
     zone.style.left = b[0] + 'px'; zone.style.top = b[1] + 'px'; zone.style.width = (b[2] - b[0]) + 'px'; zone.style.height = (b[3] - b[1]) + 'px';
   }
 
-  // phones: while playing the card is a band above the board; won or lost it lies over the hand, the board keeps its size
+  // the lesson card has one fixed place, so the board keeps its size: phone = over the table edge above the map (ui11 keeps that strip free),
+  // won or lost over the used-up hand; PC = the head of the hand panel
   var phone = function () { return window.innerWidth < 600; }, over = function () { var s = window.GXST.state(); return s.open && (s.phase === 'win' || s.phase === 'fail'); };
-  window.addEventListener('gxst', function (e) { if (e.detail && e.detail.type === 'close') document.documentElement.classList.remove('gxst-dock-top'); });
   GXST.init({
     game: 'wickdeep',
-    get dock() { return phone() && !over() ? 'top' : null; },
-    phoneSlot: function () { return phone() && over() ? document.getElementById('dock').getBoundingClientRect() : null; },
+    phoneSlot: function () {
+      var d = document.getElementById('dock').getBoundingClientRect(), b = document.getElementById('board').getBoundingClientRect();
+      if (document.documentElement.classList.contains('desk')) return { left: d.left, top: d.top, width: d.width, height: over() ? d.height : 168 };
+      return !phone() ? null : over() ? d : { left: 6, top: b.top + 4, width: b.width - 12, height: 148 };
+    },
     scenarios: lessons,
     settled: function () { markZone(); return !UI.busy && (!G.ask || G.ask.h !== 'anim'); },
     keepClear: ['.gx-bar', '#tray .cd', '#pbtns', '#wdl-zone', '#lcol .hsheet', '#rcol > *', '.sc', '#readybtn'],   // #lcol: the PC party panel

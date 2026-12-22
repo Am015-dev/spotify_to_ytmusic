@@ -255,6 +255,7 @@ document.addEventListener('click', ev => {
     case 'reftab': UI.refTab = d.v; { const b = $('#refwrap'); b.innerHTML = ''; b.append(buildRef()); } break;
     case 'save': toast(save() ? 'Dive saved.' : 'Could not save.'); break;
     case 'loadsave': if (!loadSave()) toast('No saved dive.'); break;
+    case 'skip': UI.skip = true; { const b = $('#acts [data-a=skip]'); if (b) b.remove(); } break;
     case 'speed': AIDELAY = +d.v; savePrefs(); renderMenu(); break;
     case 'hints': hintsToggle(); if (GX.open === 'setd') renderMenu(); break;
     case 'guide': UI.coach.level = d.v; UI.prefs.guide = d.v; savePrefs(); renderMenu(); break;

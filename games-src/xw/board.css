@@ -38,7 +38,7 @@ html.bf #tags .tag .tgl{display:none}
 .bfm em.st{top:-6px;right:-5px;color:#7fd4ff;text-shadow:0 0 4px #000}
 .bfm em.rk{bottom:-5px;right:-4px;background:#ff5a5a;color:#fff;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-weight:800}
 /* rings around your ships */
-.bfring{border-radius:50%;border:3px solid #ffc86b;background:transparent;padding:0;min-width:56px;min-height:56px;cursor:pointer;touch-action:manipulation}
+.bfring{border-radius:50%;border:3px solid #ffc86b;background:transparent;padding:0;box-sizing:border-box;cursor:pointer;touch-action:manipulation}
 .bfring.need{animation:bfpulse 1.2s ease-in-out infinite;box-shadow:0 0 14px #ffc86b,inset 0 0 14px rgba(255,200,107,.5)}
 .bfring.done{border-color:rgba(70,240,138,.8);border-style:dashed}
 #bfl>.bfring.sel{pointer-events:none}
@@ -229,14 +229,11 @@ html.bf #tags .tag{transform:translate(-50%,0);border-radius:4px;border-bottom-w
 #bfdial .dface{position:absolute;inset:0;border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab;
   background:radial-gradient(circle at 50% 50%,#1c2238 0 22%,#0e1222 23% 60%,#151b30 61% 100%);
   box-shadow:0 0 0 4px #3a4258,0 0 0 7px #11141f,0 -6px 30px rgba(0,0,0,.7),inset 0 0 0 2px rgba(255,255,255,.08)}
-#bfdial .dface::before{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(from calc(var(--rot,0rad)),rgba(255,255,255,.10) 0 1deg,transparent 1deg 7.5deg);-webkit-mask:radial-gradient(circle,transparent 0 88%,#000 89%);mask:radial-gradient(circle,transparent 0 88%,#000 89%)}
 #bfdial .ditem{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 17px/1 "Exo 2",sans-serif;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.25);transition:transform .12s ease-out}
 #bfdial .ditem.g{color:#7df5b0;border-color:#2fc873}#bfdial .ditem.r{color:#ff8a86;border-color:#e23c3c}#bfdial .ditem.danger{box-shadow:0 0 0 2px #ff5a5a inset}
 #bfdial .ditem.on{background:#ffc86b;color:#1a1020;border-color:#fff;transform-origin:center}
-#bfdial .dhub{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#59627e,#1b2033 70%);box-shadow:0 2px 6px rgba(0,0,0,.6)}
 #bfdial .dwin{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);min-width:190px;padding:6px 14px 8px;border-radius:14px 14px 6px 6px;background:rgba(8,6,24,.92);border:2px solid #ffc86b;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 #bfdial .dwin::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:9px solid transparent;border-top-color:#ffc86b}
-#bfdial .dmv{font:800 26px/1 "Exo 2",sans-serif}#bfdial .dmv.g{color:#7df5b0}#bfdial .dmv.r{color:#ff8a86}
 #bfdial .dwd{font-size:14px;opacity:.92}#bfdial .rk{color:#ff6b6b}#bfdial .r{color:#ff8a86}
 @media (prefers-reduced-motion:reduce){#bfdial .ditem{transition:none}}
 
@@ -273,7 +270,6 @@ html.ph #bfbtns .btn small.msub{font-size:11px}
 /* maneuver dial: a compact grid above the bottom bar (every option visible, nothing under the buttons, the ship stays clear) */
 #bfdial{bottom:calc(var(--dbar,122px) + var(--sab,0px));height:auto;width:min(352px,94vw);left:50%}
 #bfdial .dface{position:relative;inset:auto;border-radius:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px;justify-items:center;background:rgba(8,6,24,.9);border:2px solid rgba(255,255,255,.2);touch-action:manipulation;cursor:pointer}
-#bfdial .dface::before,#bfdial .dhub{display:none}
 #bfdial .ditem{position:static;margin:0;width:56px;height:44px;border-radius:12px;transform:none!important}
 #bfdial .dwin{bottom:calc(100% + 6px)}
 /* off-mat warning: a red tag on every move whose end leaves the mat (the ship is lost) */
@@ -287,4 +283,3 @@ button.mv{position:relative}
 @keyframes bffade{from{opacity:0}}
 html.bf #bftap{pointer-events:auto;display:flex;gap:14px;align-items:center;justify-content:center;width:100%;white-space:nowrap;font:700 15px "Exo 2",sans-serif;color:#ffe2a8}
 html.bf #bftap button{pointer-events:auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #7a6fb0;background:#1a1640;color:#fff2cf;font:inherit}
-html.bf #bfdial .dwin .dkey{display:block;font:600 14px/1.2 "Exo 2",sans-serif;opacity:.9}

@@ -46,8 +46,8 @@ html body.gwp #twActs .twr.gold { flex: 0 0 auto; width: 100%; justify-content: 
 .phcard.g { background: #3a1613; color: #f3dcc4; } .phcard.g em { color: #e9c48a; }
 /* the dice: only when they are the thing in the sheet */
 html body.gwp #t2tray { flex: 0 1 auto; max-height: none; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; z-index: auto; }
-html body.gwp #phSheet:is([data-mode=acts], [data-mode=cards], [data-mode=ask], [data-mode=pick]) #t2tray, html body.gwp #t2tray:empty, html body.gwp.dirshot :is(#t2tray, #twActs, #phTabs) { display: none !important; }
-html body.gwp #t2tray .t2rvrow:not(.big) { display: none; }
+html body.gwp #phSheet:is([data-mode=acts], [data-mode=cards], [data-mode=ask], [data-mode=pick]) #t2tray, html body.gwp #t2tray:empty, html body.gwp.dirshot :is(#twActs, #phTabs) { display: none !important; }
+html body.gwp #t2tray .t2rvrow:not(.big, .show) { display: none; }
 html body.gwp #t2tray::before, html body.gwp #t2tray::after { content: none !important; }
 html body.gwp #t2tray .t2dice { min-height: 0; padding: 2px 0 6px !important; gap: 10px; align-items: flex-start; }
 html body.gwp #t2tray .t2dice::before, html body.gwp #t2tray .t2dice::after { content: none !important; }
@@ -65,8 +65,6 @@ html body.gwp #map #company > .ts { transform: scale(var(--ts, 1)); }   /* the r
 html body.gwp #t2tray .t2card em { display: none; } html body.gwp #t2tray .t2done.phsec { background: none; border: 1px solid #c9a24a; color: #fff3d2; box-shadow: none; }
 html body.gwp #phSheet[data-mode=ask] .phgrid { max-height: 180px; }   /* a long list of places shows three rows and a cut one: it scrolls, the map stays */
 html body.gwp #t2bt .btoks { display: none; }   /* the sheet asks the battle question */
-html body.gwp #twPtr { border: 0; box-shadow: none; } html body.gwp #twPtr::after { content: ''; position: absolute; left: 13px; top: -19px; border: 9px solid transparent; border-top: 14px solid #ffd24a; border-bottom: 0; filter: drop-shadow(0 1px 1px #000); }   /* an arrow above the button, not a ring over its word */
-html body.gwp #twPtr:is([data-for=start], [data-for=roll], [data-for=rival], [data-for=goal]) { display: none; }
 /* the chosen place on the map: everything else steps back */
 body.phpick #t2L .t2g { opacity: .12; animation: none !important; } body.phpick #map :is(.mlbl, .mlbp) { display: none; }
 html body.gwp #t2L .t2obj .base { fill-opacity: 0; stroke-opacity: 0; }   /* a goal flag's foot hid the town under it */
@@ -129,16 +127,15 @@ html body.gwp #twActs .twr .twt em { font-size: 15px; } html body.gwp #twActs .t
 #phShot { display: flex; align-items: center; gap: 12px; order: 1; } #phShot[hidden], html body.gwp:not(.dirshot) #phShot { display: none; } #phShot p { margin: 0; font: 16px/1.3 'Alegreya Sans', sans-serif; color: #f6ead0; }
 .phdie { flex: 0 0 auto; display: grid; justify-items: center; gap: 4px; } .phdie .t2d { width: 44px; height: 44px; } .phdie em { font: 700 14px/1 'Alegreya Sans', sans-serif; color: #f6ead0; }
 /* the guide speaks from the sheet */
-html body.gwp #phSheet > #twCoach { position: static !important; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; animation: none; }
-html body.gwp #phSheet > #twCoach p { margin: 0; font: 700 18px/1.2 'Alegreya Sans', sans-serif; color: #ffe9a8; text-align: left; } html body.gwp #phSheet > #twCoach .twcb { flex: 0 0 auto; display: flex; gap: 6px; margin: 0; } html body.gwp #phSheet > #twCoach button { min-height: 44px; padding: 0 12px; border: 1px solid #a77a2a; border-radius: 10px; background: none; color: #f6ead0; font: 700 15px/1 'Alegreya Sans', sans-serif; }
-html body.gwp:not(.dirshot) #phSheet:has(> #twCoach:not([hidden])) #t2mat, html body.gwp.dirshot #phSheet > #twCoach, html body.gwp #phSheet > #twCoach[hidden], html body.gwp #twPtr { display: none !important; }
 @media (orientation: landscape) and (min-width: 900px) {   /* a computer: the same table, the sheet is the player's mat at the right */
-  html body.gwp #phSheet { width: 384px; padding: 16px; gap: 14px; max-width: none; } html body.gwp #t2mat .t2say { font-size: 20px !important; line-height: 26px !important; } html body.gwp #phMini { width: 110px; height: 152px; top: auto; bottom: 64px; }
+  html body.gwp #phSheet { width: clamp(384px, 27vw, 600px); padding: 16px; gap: 14px; max-width: none; margin: 0; overflow: hidden; } html body.gwp #phSheet > * { flex: 0 0 auto; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  html body.gwp #phSheet > #twActs { flex: 0 1 auto; min-height: 0; } html body.gwp #phSheet .phgrid { flex: 0 1 auto; min-height: 0; max-height: none !important; overflow-y: auto; } html body.gwp #phSheet > #phSide { flex: 0 1000 auto; min-height: 0; overflow-y: auto; }   /* the gold button never scrolls away: the lists under it do */
+  html body.gwp #t2mat .t2say { font-size: 20px !important; line-height: 26px !important; } body.gwp #phMini.whole { display: none !important; }
 }
 #map #tbtrail { display: none; }   /* the steps walked in secret are on the relic's ticket */
 html body.gwp #t2L .t2g { fill-opacity: .4; }
 /* a rival step: the die it spends, who did what, the card's words */
-html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-content: start; align-items: center; } html body.gwp.dirshot #phShot:not([hidden]) { display: contents; }
+html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) { display: grid; grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; row-gap: 8px; align-content: start; align-items: center; } html body.gwp.dirshot #phShot:not([hidden]) { display: contents; }
 html body.gwp.dirshot #phShot .phdie { grid-column: 1; grid-row: 1 / 3; } html body.gwp.dirshot #phShot p { grid-column: 2; grid-row: 2; } html body.gwp.dirshot #phShot .phart { display: none; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) #t2mat { grid-area: 1 / 2 / 2 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) .t2say { text-align: left; }
 html body.gwp.dirshot #phSheet { min-height: 88px; box-sizing: border-box; } html body.gwp.dirshot #phSheet:not(:has(#phShot:not([hidden]))) { justify-content: center; }
 #phSide { display: none; }
@@ -151,6 +148,40 @@ html body.gwp.dirshot #phSheet { min-height: 88px; box-sizing: border-box; } htm
 .t2d.bkd { display: inline-grid; width: 32px; height: 32px; margin-right: 8px; vertical-align: middle; } .bkp { width: 46px; height: 32px; margin-right: 8px; vertical-align: middle; } .bkl { list-style: none; padding: 0 !important; } .bkl li { margin: 6px 0; }
 html body.gwp #map .tok.off { visibility: visible; }   /* figures no longer pop in after a glide */
 html body.gwp #t2M .t2arrow, html body.gwp.dirshot #t2R { display: none; }   /* #gwP draws the arrow, the outline and the names */
-@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { html body.gwp #t2tray .t2rvrow { display: none !important; } }
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 600px) { html body.gwp #t2tray .t2rvrow:not(.show) { display: none !important; } }
 #gwN .nm.cut, #gwN .nm.dup, #map .tok .plq.cut text { visibility: hidden; }
 #t2zoom.phfull .scard.phwar { display: flex; flex-direction: column; height: 100%; padding-bottom: 0; } #t2zoom.phfull .phwar h2 { min-height: 44px; margin-left: 10px; } .phwar .wscroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 10px calc(28px + var(--sab, 0px)); touch-action: pan-y; } .phwar .wr { width: calc(100% + 20px); margin-left: -10px; margin-right: -10px; padding: 6px 10px; }
+/* a move at rest: my own dice stay at my edge, and the table waits for a tap */
+html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) :is(#t2tray, #phFoot) { grid-area: 3 / 1 / 4 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot:not([hidden])) #phFoot { grid-area: 4 / 1 / 5 / 3 !important; } html body.gwp.dirshot #phSheet:has(#phShot .phdie) { grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; }
+#t2tray .t2rvrow.show { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+#t2tray .t2rvrow.show .t2rvl { font: 700 16px/1.2 'Alegreya Sans', sans-serif; color: #f6ead0; } #t2tray .t2rvrow.show .t2d { width: 34px; height: 34px; }
+#t2tray .t2rvrow.cast .t2d { animation: t2tumble .85s cubic-bezier(.2, .8, .3, 1) both; }
+#phFoot { display: none; } html body.gwp.dirshot #phFoot { display: flex; order: 8; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+#phFoot span { font: 700 16px/1.2 'Alegreya Sans', sans-serif; color: #ffe9a8; visibility: hidden; } body.dirwait #phFoot span { visibility: visible; } #phFoot span:only-child { margin: 0 auto; }
+#phSkip { min-height: 44px; padding: 0 14px; border: 1px solid #a77a2a; border-radius: 10px; background: none; color: #f6ead0; font: 700 15px/1 'Alegreya Sans', sans-serif; }
+html body.gwp #t2tray .t2dice { order: 1; } html body.gwp #t2tray .t2rvrow.show { order: 2; }
+
+/* ================================================================ first.js: goal, orders, the stage's road */
+#fgGoal { font: 700 16px/1.3 'Alegreya Sans', sans-serif; color: #f6ead0; text-align: center; } #fgNote { margin: 0; padding: 8px 12px; border-radius: 10px; background: #3f2712; font: 16px/1.3 'Alegreya Sans', sans-serif; color: #ffe9a8; }
+#fgGoal[hidden], #fgNote[hidden], html body.gwp.dirshot #fgNote, html body.gwp.dirshot #fgGoal { display: none; } html body.gwp #t2mat { order: 0; } html body.gwp #fgGoal { order: -1; } html body.gwp #fgNote { order: 3; }
+html body.gwp #twActs .phgrid { grid-auto-rows: max-content; } html body.gwp #twActs .phgrid.sug { gap: 8px; } html body.gwp #twActs .phgrid.sug .twr { padding: 9px 12px; text-align: left; } html body.gwp #twActs .sug .twt { flex: 1; gap: 3px; }
+html body.gwp #twActs .sug .twt b { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 17px; } html body.gwp #twActs .sug .twt em { font-size: 15px; line-height: 1.25; font-style: normal; }
+html body.gwp #twActs .sug .odds { flex: 0 0 auto; padding: 0; background: none; border: 0; box-shadow: none; text-shadow: none; font: 700 15px/1.2 'Alegreya Sans', sans-serif; color: #7a1c14; white-space: nowrap; }
+html body.gwp #phSheet[data-mode=dice] .phgrid.sug { max-height: none; } html body.gwp #phSheet[data-mode=dice] #twActs .sug .twr .twd { display: grid; }
+#gwRoad .lane { fill: none; stroke: #2a1606; stroke-width: 7; stroke-dasharray: 3 11; stroke-linecap: round; opacity: .75; } #gwRoad .done { fill: none; stroke: #ffd24a; stroke-width: 7; stroke-linecap: round; }
+#gwRoad circle { fill: #f6ead0; stroke: #2a1606; stroke-width: 3; } #gwRoad .ok circle { fill: #ffd24a; } #gwRoad .nx circle { stroke: #ffb300; stroke-width: 6; } #gwRoad .end circle { fill: #2f5fc4; } #gwRoad .end text { fill: #fff; }
+#gwRoad text { font: 700 16px 'Alegreya Sans', sans-serif; text-anchor: middle; fill: #2a1606; }
+body.fgst #t2L .t2veil { fill: #2b1b10; fill-opacity: 1; stroke: #2b1b10; stroke-width: 3; } body.fgst :is(#phMini, #t2view) { display: none !important; }
+#startB small { display: block; margin-top: 2px; font: 700 16px/1.2 'Alegreya Sans', sans-serif; letter-spacing: 0; text-transform: none; } #title .trow { flex-wrap: wrap; }
+.fgres .rstats { display: block; } .fgres .fgnx b { font: inherit; font-weight: 700; } .fgres .fgnx { margin: 0 auto; color: #24180e; font: 18px/1.4 'Alegreya Sans', sans-serif; max-width: 44ch; }
+@media (orientation: landscape) and (min-width: 900px) {
+  #fgGoal { font-size: 20px; text-align: left; } html body.gwp #t2mat .t2say { text-align: left; } #fgNote { font-size: 18px; } html body.gwp #twActs .sug .twt b { font-size: 20px; } html body.gwp #twActs .sug .twt em, html body.gwp #twActs .sug .odds { font-size: 17px; }
+}
+#t2tray .fgse { display: inline-flex; align-items: center; gap: 6px; font: 700 16px/1.2 'Alegreya Sans', sans-serif; color: #f6ead0; } html body.gwp #t2tray .t2dice .fgse .t2d { width: 34px !important; height: 34px !important; flex: 0 0 34px; margin: 0; opacity: 1 !important; filter: none !important; }
+@media (max-width: 899px) and (orientation: portrait) {   /* the phone keeps the map: my dice in one slim row, their names are on the orders */
+  html body.gwp #phSheet[data-mode=dice] #t2tray .t2dice:not(#t2roll) { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; gap: 8px 18px; flex-wrap: nowrap; }
+  html body.gwp #phSheet[data-mode=dice] #t2tray .t2dice:not(#t2roll) .t2dd { gap: 6px; flex-wrap: nowrap; } html body.gwp #phSheet[data-mode=dice] #t2tray .t2dice:not(#t2roll) .t2d[data-i] { width: 44px !important; height: 44px !important; flex: 0 0 44px; margin: 0; } html body.gwp #phSheet[data-mode=dice] #t2tray .t2dice:not(#t2roll) .t2d[data-i]::after { content: none; }
+  html body.gwp #phSheet[data-mode=dice] #t2tray .t2lamp { flex: 0 0 44px; width: 44px; height: 44px; } html body.gwp #phSheet[data-mode=dice] #t2tray .t2lamp::after { content: none; }
+  #fgNote { padding: 6px 10px; font-size: 15px; } #t2tray .fgse { font-size: 14px; gap: 3px; } html body.gwp #phSheet[data-mode=dice] #t2tray .t2dice:not(#t2roll) { gap: 8px 10px; justify-content: space-between; } html body.gwp #t2tray .t2dice .fgse .t2d { width: 26px !important; height: 26px !important; flex: 0 0 24px; width: 24px !important; height: 24px !important; } html body.gwp #t2tray .fgse .t2d:not(#_):not(#_):not(#_) svg { width: 17px !important; height: 17px !important; margin: 0 !important; position: static !important; } #t2tray .fgse .t2d:not(#_) { display: grid !important; place-items: center; }
+}
+html body.gwp #twActs .sug .odds.ok { color: #1f5a2a; }

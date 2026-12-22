@@ -221,3 +221,19 @@ html.desk .gxh-bub [class*=arr],html.desk .gxh-bub::before,html.desk .gxh-bub::a
 html.desk .gxh-bub .gxh-tt{font-size:18px}html.desk .gxh-bub .gxh-tx{font-size:16px}
 html.desk #road{align-self:start!important;justify-content:flex-start!important}
 body:has(.gx-drawer.on) #tbturn,body:has(.gx-drawer.on) #tbgoal.side{visibility:hidden}
+/* lesson card docked under the top bar (portrait phone, lessons.js dock:'top'): compact. Play state <= 100px tall with or without a hint:
+   the hint replaces the goal line, Hint/Restart stack small beside the text; the title bar is slimmer; close/minimise keep 40px tap width.
+   Win/fail may be taller. Higher specificity than the shared gx-scenario-tutor.css (appended after this file). */
+html body .gxst-card.gxst-docked{font-size:13px;line-height:1.25;column-gap:6px;row-gap:0;border-width:2px;border-radius:12px}
+html body .gxst-card.gxst-docked.gxst-play{max-height:100px;box-sizing:border-box}
+html body .gxst-card.gxst-docked>.gxst-hd{height:32px;min-height:32px;padding:0 0 0 8px}
+html body .gxst-card.gxst-docked .gxst-hd b{font-size:13px;line-height:1.2}
+html body .gxst-card.gxst-docked .gxst-ib{width:40px;min-width:40px;height:32px;font-size:20px;line-height:1;padding:0}
+html body .gxst-card.gxst-docked .gxst-goal,html body .gxst-card.gxst-docked .gxst-say{margin:0;padding:4px 0 4px 8px;font-size:13px;line-height:1.25;font-weight:700}
+html body .gxst-card.gxst-docked .gxst-hint{margin:3px 0 3px 8px;padding:3px 6px;font-size:13px;line-height:1.25;max-height:58px;box-sizing:border-box;overflow:auto}
+html body .gxst-card.gxst-docked:has(.gxst-hint) .gxst-goal{display:none}
+html body .gxst-card.gxst-docked .gxst-msg,html body .gxst-card.gxst-docked .gxst-rule{margin:2px 0 2px 8px;padding:0;font-size:13px}
+html body .gxst-card.gxst-docked .gxst-stars{margin:4px 0 0 8px;font-size:20px;letter-spacing:2px}
+html body .gxst-card.gxst-docked>.gxst-ft{grid-column:2;grid-row:2;align-self:center;flex-direction:column;align-items:stretch;gap:4px;padding:0 6px 0 0}
+html body .gxst-card.gxst-docked>.gxst-ft>.gxst-sp{display:none}
+html body .gxst-card.gxst-docked>.gxst-ft>.gxst-btn{min-height:28px;height:28px;padding:0 8px;font-size:13px;line-height:1;white-space:nowrap}

@@ -17,7 +17,7 @@ function ptFit(){const gw=$('#gw'),g=$('#grid');if(!gw||!g||!G)return;const cs=g
   const S={'--cw':cw+'px','--ch':ch+'px','--tth':tth+'px','--mst':(tth-up)+'px','--tnh':tnh+'px','--tnf':cl(tnh*.72,T,18)+'px','--tvs':cl(tth*.95,20,32)+'px','--tvf':cl(tth*.6,T+1,21)+'px',
     '--cam':cl(tth*.92,19,32)+'px','--tok':cl(tth*.8,17,28)+'px','--pms':(ph/1.18).toFixed(1)+'px','--pbf':cl(ph*.42,T,18)+'px','--tkf':T+'px','--ms':(ph/1.18).toFixed(1)+'px'};
   // calm.css: pawn, token and name-strip sizes
-  const pc=T===16,tiny=ch<54,st=tiny?1:pc?26:20,pw=Math.max(18,Math.min(ch-st-6,pc?cl(ch*.46,40,56):34));Object.assign(S,{'--ph':pw+'px','--pw':Math.round(pw*.72)+'px','--tk':Math.round(pw*.94)+'px','--st':st+'px','--stf':(pc?17:14)+'px'});
+  const pc=T===16,tiny=ch<54,st=tiny?1:pc?26:20,pw=Math.max(18,Math.min(ch-st-6,pc?cl(ch*.46,40,56):40));Object.assign(S,{'--ph':pw+'px','--pw':Math.round(pw*.72)+'px','--tk':Math.round(pw*.94)+'px','--st':st+'px','--stf':(pc?17:14)+'px'});
   for(const k in S)g.style.setProperty(k,S[k]);
   // one look for every tile size: the mini and micro sheets are gone (calm.css draws the tile face at any size)
   g.classList.remove('ptmini','ptmicro');g.classList.toggle('nar',cw<90);g.classList.toggle('tiny',ch<54)}
@@ -48,6 +48,19 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;co
   addEventListener('pointermove',mv,true);addEventListener('pointerup',stop,true);addEventListener('pointercancel',stop,true);
   PT.lp=setTimeout(()=>{stop();PT.eat=Date.now()+700;ptInfo(+t.dataset.tile)},480)},true);
 document.addEventListener('click',e=>{if(PT.eat>Date.now()&&!(e.target.closest&&e.target.closest('#tinfo'))){PT.eat=0;e.stopPropagation();e.preventDefault()}},true);
+// ---------- every token explains itself: a tap on a mat token, a supply pile or a deck, on both mats and in the rival's turn too ----------
+function ptTokTip(e){const t=e.target.closest&&e.target.closest('#seats .tk[data-k],#mkt .spile,#mkt .deckback');if(!t||!G||t.closest('.sch.glow'))return;let h='';const k=t.dataset.k||'',s=t.closest('[data-seat]'),p=s&&G.pl[+s.dataset.seat];
+  if(MHELP[k])h=`<b>${esc(MPLUR[k])}</b><br>${esc(MHELP[k])}`;
+  else if(k==='fakir')h='<b>Mystics</b><br>Add a Mason or a step for Shadows, or stand in for a Sage. They score nothing.';
+  else if(k==='djinn'&&p)h=p.dj.map(x=>`<b>${esc(DJ[x].n)}</b> · ${DJ[x].vp} points<br>${esc(DJ[x].x)}`).join('<br>');
+  else if(k==='item'&&p)h=online()&&p.i!==NET.mySeat&&!G.over?'<b>Treasures</b><br>Face down until the end.':p.items.map(x=>`<b>${esc(ITEMS[x].n)}</b><br>${esc(ITEMS[x].x)}`).join('<br>');
+  else if(k.indexOf('g-')===0)h=`<b>${esc(RNAME[k.slice(2)])}</b><br>Different goods sold together pay more: ${SETVP.slice(1,6).join(', ')} coins for 1 to 5 kinds.`;
+  else if(k==='palm')h='<b>Palms left</b><br>One is planted when a walk ends on an Oasis. 3 points to the tile\'s owner.';
+  else if(k==='palace')h='<b>Palaces left</b><br>One is built when a walk ends on a Hamlet. 5 points to the tile\'s owner.';
+  else if(t.closest('.drow'))h='<b>Djinn deck</b><br>The 3 open places are refilled after everyone has played.';
+  else if(t.closest('.mrow'))h='<b>Goods deck</b><br>The row is refilled to 9 after everyone has played.';
+  if(!h)return;e.stopPropagation();e.preventDefault();showTip(t,h)}
+document.addEventListener('click',ptTokTip,true);
 // ---------- tribe legend: the small "i" by the prompt line; shown by itself only in Journey stage 1 ----------
 function ptLegHtml(){const tr=PT_TRIBES.filter(c=>c!=='artisan'||(G&&G.ex&&G.ex.artisans));
   return `<div class="pl-card" role="dialog" aria-label="Who is who"><button class="gx-x pl-x" type="button" aria-label="Close">×</button><h3>Who is who</h3><ul>`+

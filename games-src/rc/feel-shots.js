@@ -25,6 +25,6 @@ const html=fs.readFileSync(path.join(__dirname,'shipwreck.html'));const sleep=ms
    let did=false;for(const sel of ['.gxh-bub .gxh-ok','#modal button:not([data-a=new]):not([data-a=rules]):not([data-a=cards]):not([data-a=close])','.bf-opts .opt','#bf [data-a=go][data-force]','#bf [data-a=next]','#bf [data-a=suggest]','#bf .btn.go']){
      if(sel==='#bf [data-a=suggest]'){const need=await p.evaluate(()=>(PHO.st==='plan'||PHO.st==='plan2')&&planProblems().length>0);if(!need)continue}
      if(await tapSel(sel)){did=true;break}}
-   if(!did){const g=await p.evaluate(()=>{const e=document.querySelector('#bfglow>*');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});if(g){if(ph)await p.touchscreen.tap(g[0],g[1]);else await p.mouse.click(g[0],g[1])}}
+   if(!did){const g=await p.evaluate(()=>{const e=document.querySelector('.spot:not(.no) .hit');if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});if(g){if(ph)await p.touchscreen.tap(g[0],g[1]);else await p.mouse.click(g[0],g[1])}}
    await sleep(did?300:500)}
  console.log('errors',errs.length,errs.slice(0,3).join(' | '));await br.close()})();

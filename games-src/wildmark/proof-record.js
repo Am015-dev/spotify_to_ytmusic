@@ -20,7 +20,7 @@ const SECS = +process.argv[2] || 180, OUT = path.join(__dirname, 'proof'), TMP =
     await W(1600);
     const col = await p.evaluate(() => { const b = document.querySelector('#mk .pair.top'); return b ? +b.dataset.i : 0; });
     await p.locator(`#mk .mt[data-i="${col}"]`).tap(); taps++; await W(1500);
-    const sp = await p.evaluate(() => { const env = G.seats[G.cur].env; let best = null, bv = -99; for (const c of WM.spots(env)) { const v = pvSpotBest(env, c); const e = document.querySelector('#map polygon.spot[data-c="' + c + '"]'); if (!e) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) !== e) continue; if (v > bv) { bv = v; best = [x, y]; } } return best; });
+    const sp = await p.evaluate(() => { const env = G.seats[G.cur].env; let best = null, bv = -99; for (const c of WM.spots(env)) { const v = pvSpot(env, c).d; const e = document.querySelector('#map polygon.spot[data-c="' + c + '"]'); if (!e) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) !== e) continue; if (v > bv) { bv = v; best = [x, y]; } } return best; });
     if (!sp) break; await p.touchscreen.tap(sp[0], sp[1]); taps++; await W(1800);
     const tg = await at('#map g.tgt');
     if (tg) { await p.touchscreen.tap(tg[0], tg[1]); taps++; } else { await p.locator('#okB').tap(); taps++; }

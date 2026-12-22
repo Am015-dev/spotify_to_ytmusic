@@ -13,7 +13,7 @@ const URL = process.env.WM_URL || 'file://' + path.join(__dirname, 'wildmark.htm
     for (let t = 0; t < 9; t++) {   // nine turns by mouse: the best column, the best spot, the best ringed tile (or Place tile)
       await p.waitForFunction(() => G && !G.seats[G.cur].ai && G.stage === 'pick' && myTurn(), null, { timeout: 60000 }); await p.waitForTimeout(400);
       await p.click('#mk .pair.top .mt').catch(() => p.click('#mk .mt:not([disabled])'));
-      const sp = await p.evaluate(() => { const env = G.seats[G.cur].env; let best = null, bv = -99; for (const c of WM.spots(env)) { const v = pvSpotBest(env, c); if (v > bv) { bv = v; best = c; } } const r = document.querySelector('#map polygon.spot[data-c="' + best + '"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      const sp = await p.evaluate(() => { const env = G.seats[G.cur].env; let best = null, bv = -99; for (const c of WM.spots(env)) { const v = pvSpot(env, c).d; if (v > bv) { bv = v; best = c; } } const r = document.querySelector('#map polygon.spot[data-c="' + best + '"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       await p.mouse.click(sp[0], sp[1]); await p.waitForTimeout(500);
       if (t === 8) { await p.screenshot({ path: path.join(__dirname, 'proof', `pc-${w}x${h}-place.png`) }); }
       const tg = await p.evaluate(() => { const e = document.querySelector('#map g.tgt'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });

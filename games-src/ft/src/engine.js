@@ -17,7 +17,7 @@ function AROUND(i){const W=G.W,c=i%W,r=Math.floor(i/W),o=[];for(let dr=-1;dr<=1;
 const MDIST=(a,b)=>Math.abs(a%G.W-b%G.W)+Math.abs(Math.floor(a/G.W)-Math.floor(b/G.W));
 // every tile has a unique grid name (rows A.., columns 1..6) so plans, advice and the log can be followed
 function tileCoord(i){return 'ABCDEFG'[Math.floor(i/G.W)]+(i%G.W+1)}
-function tileName(t){return `${TILEDEF[t.k].n} ${tileCoord(t.i)}`}
+function tileName(t){return TILEDEF[t.k].n+(t.v>9?` (${t.v})`:'')}   // the board shows no letters, so no text may name a tile by one
 // ---------- setup ----------
 function newGame(o){o=o||{};const seed=DEFSEED!=null?DEFSEED:Math.floor(Math.random()*2**31);const np=o.np||(o.seats?o.seats.length:2);
   const ex=Object.assign({artisans:false,sultan:false,thieves:false,promos:false},o.ex||{});if(np===5)ex.sultan=true;

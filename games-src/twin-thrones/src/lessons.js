@@ -247,7 +247,7 @@
   setInterval(function () { if (L.on && U.G && U.G.over && $('res') && !$('res').hidden) $('res').hidden = true; }, 200);   // the lesson card, not the result screen, ends a lesson
   function go() {
     if (!window.GXST || !document.body) { setTimeout(go, 200); return; }
-    GXST.init({ game: 'twin-thrones', scenarios: lessons, keepClear: ['#pyr .card.av', '#zoom', '[data-pick]', '#instr', '#mil', '#s0', '#s1', '#dock', '.gx-bar', '#tokrow', '[data-token]', '[data-tok]'], dock: 'bottom',
+    GXST.init({ game: 'twin-thrones', noBtn: true, scenarios: lessons, keepClear: ['#pyr .card.av', '#zoom', '[data-pick]', '#instr', '#mil', '#s0', '#s1', '#dock', '.gx-bar', '#tokrow', '[data-token]', '[data-tok]'], dock: 'bottom',
       settled: function () { var g = U.G; return !!g && (g.over || (!U.busy && !U.narr && E.sideToAct(g) === 0)); } });
     window.TTL = { L: L, lessons: lessons, stack: stack };
   }

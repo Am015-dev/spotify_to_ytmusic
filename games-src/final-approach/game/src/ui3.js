@@ -73,7 +73,7 @@ function dieTap(s, d) {
 function slotTap(k) {
   const v = actSeat(); if (typeof v !== 'number' || v < 0 || !mayAct(v)) { if (G && !G.result) toast('Wait for your turn.'); return; }
   if (G.slots[k]) { toast(slotName(k) + ' is taken.'); return; }
-  if (UI.sel === -1 || UI.sel == null) { toast('Pick a die first.'); return; }
+  if (UI.sel === -1 || UI.sel == null) { toast(SLOTG[FA.SLOT[k].grp] + ': pick a die first.'); return; }
   const m = { t: 'place', d: UI.sel, to: k, c: UI.cof };
   if (FA.validMoves(G, v).some(x => x.t === 'place' && x.d === m.d && x.to === k && (x.c || 0) === m.c)) {
     // the last dice are needed on the empty Axis / Engines: a second tap on the same space places anyway

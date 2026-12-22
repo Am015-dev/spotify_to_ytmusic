@@ -27,17 +27,7 @@
   #twActs .twr { min-height: 40px; padding: 3px 8px; }
   #twActs .twd { width: 22px; height: 22px; }
 }
-#twCoach { position: fixed; z-index: 60; max-width: min(320px, calc(100vw - 16px)); padding: 12px 14px; border-radius: 12px; background: #fbf3df; color: #24180e;
-  border: 2px solid #c9952e; box-shadow: 0 6px 20px rgba(0, 0, 0, .45); font: 16px/1.3 var(--ui, system-ui), sans-serif; pointer-events: auto; }
-#twCoach p { margin: 0 0 8px; font-weight: 600; }
-#twCoach .twcb { display: flex; gap: 8px; justify-content: flex-end; }
-#twCoach button { min-height: 40px; padding: 6px 14px; border-radius: 8px; font: inherit; font-size: 16px; cursor: pointer; border: 1px solid #8a6420; background: #fff8e8; color: #24180e; }
-#twCoach .twnx { background: #c9952e; color: #1b1208; font-weight: 700; }
-#twPtr { position: fixed; z-index: 59; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #ffd24a; box-shadow: 0 0 0 4px rgba(0, 0, 0, .35); pointer-events: none;
-  animation: twpulse 1.2s ease-in-out infinite; }
-#twPtr[hidden] { display: none; }
 @keyframes twpulse { 50% { transform: scale(1.25); } }
-@media (prefers-reduced-motion: reduce) { #twPtr { animation: none; } }
 @media (max-width: 899px) and (max-height: 640px) {   /* short phones: playable cards shrink to title cards so the board keeps >= 55% of the screen */
   body.t2 #t2tray .t2card { height: 62px !important; }
   body.t2 #t2tray .t2card .art { display: none; }
@@ -75,7 +65,6 @@ body.t2 #t2roll .t2rlab { font-size: 16px; color: #fff3c4; text-shadow: 0 1px 3p
   body.t2 #t2roll > .t2dd > .t2p, body.t2 #t2roll .t2d { width: 88px !important; height: 88px !important; border-radius: 14px; }
   body.t2 #t2roll .t2d svg, body.t2 #t2roll .t2d .t2p { width: 66px !important; height: 66px !important; }
   body.t2 #t2roll .t2rlab { font-size: 28px; font-weight: 800; letter-spacing: .02em; }
-  #gwSide .gwev { flex: 1 1 auto; } #gwSide .gwev p { font-size: 19px; }
 }
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   body.t2 #t2tray .t2hand { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 14px 8px; width: 100%; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
@@ -92,11 +81,6 @@ body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo st
   html body.t2 .t2turn .tt .tl, html body.t2 .t2turn .tt.past .tl { color: #f2e3bf; font-size: 16px; }
   html body.t2 .t2turn .tt.now .tl { color: #ffd76a; }
   html body.t2 .t2turn .tt:not(.now) i svg { filter: brightness(0) invert(.9); } html body.t2 .t2turn .tt.past i { opacity: .8; } html body.t2 .t2turn .tt.now i svg * { stroke: #1a0d05; }
-  #gwSide .gwev { flex: 0 0 auto !important; }
-  #gwSide .gwmore { margin-top: 4px; min-height: 44px; padding: 6px 16px; border-radius: 8px; border: 1px solid #c9a24a; background: #3a2414; color: #ffe9a8; font: 700 16px 'Alegreya Sans', sans-serif; cursor: pointer; }
-  #gwSide .twfs { margin-top: 0 !important; flex: 1 1 auto; display: flex; flex-direction: column; }
-  #gwSide .twfs ul { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
-  #gwSide .twfs li { margin: 0; font-size: 20px; } #gwSide .twfs .twd { width: 56px; height: 56px; }
   #twActs .twr { flex: 1 1 auto; max-height: 110px; }
 }
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
@@ -125,9 +109,6 @@ body.t2 #t2top .t2i.off { opacity: .9; filter: saturate(.75); }   /* M4: undo st
 .twhow ol { padding: 0 18px 8px; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   html body.t2 .t2turn .tt.now .tl { font-size: 16px; }   /* N7: every step label >= 16px */
-  #gwSide .twfs { flex: 0 0 auto !important; }   /* N4: a tight legend, not 140px gaps */
-  #gwSide .twfs ul { flex: 0 0 auto !important; justify-content: flex-start !important; display: block; }
-  #gwSide .twfs li { margin: 0 0 12px; } #gwSide .twfs li:last-child { margin-bottom: 0; }
   body.t2 #t2tray .t2dice.now { width: fit-content; min-width: 300px; max-width: 100%; margin-inline: auto; box-sizing: border-box; }   /* N6: the dish hugs its dice */
   body.t2 #t2tray .t2cards { justify-content: center; }
 }
@@ -161,8 +142,6 @@ body.t2 #t2tray .t2rvl { font: 700 13px/1 'Alegreya Sans', sans-serif; color: #f
   body.twcue #t2mat .t2say { display: none !important; }
   #t2zoom .card.face .ctype, #t2zoom .card.face .ini { font-size: 16px !important; }
 }
-#twCue { position: fixed; z-index: 58; max-width: 300px; padding: 12px 16px; border-radius: 12px; background: #fbf3df; color: #24180e; box-shadow: 0 6px 18px rgba(0, 0, 0, .5), inset 0 0 0 2px #c9952e; pointer-events: none; }
-#twCue p { margin: 0; font: 700 18px/1.3 'Alegreya Sans', sans-serif; }
 .card.face .cart.noart { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, #f3e6c4, #cdb487) !important; }
 .card.face.g .cart.noart { background: radial-gradient(circle at 50% 45%, #5a2420, #2a0e0c) !important; }
 .card.face .cart.noart .cglyph { position: static !important; width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; opacity: .85; }

@@ -37,6 +37,7 @@
     try {
       if (!(typeof G !== 'undefined' && G) || G.winner || UI.intro || UI.choice || quiet()) return t;
       const p = cur();
+      if (UI.wait) return UI.wline;
       if (!humanTurn() && !(NET.on && G.pl[G.active].human)) {
         const ev = turnLogs()[0]; const s = ev ? String(ev.t).replace(/\s+/g, ' ') : '';
         if (G.phase === 'roll' && !s) return `${mname(p)} is rolling the dice…`;
