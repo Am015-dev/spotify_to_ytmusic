@@ -4,9 +4,9 @@
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { turbo } = require('../scripts/turbo');
 const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3] || 724, process.argv[4] || '/tmp/claude-0/tap', +process.argv[5] || 1, (process.argv[6] || 'warden,ringer').split(','), +process.argv[7] || 0];
 (async () => {
-  fs.mkdirSync(OUT, { recursive: true }); const b = await chromium.launch(), phone = W < 700, errs = [], bad = [], asks = {}; let under = '', taps = 0, n = 0, shot = 0;
+  fs.mkdirSync(OUT, { recursive: true }); const EXE = '/opt/pw-browsers/chromium', b = await chromium.launch(fs.existsSync(EXE) ? { executablePath: EXE } : {}), phone = W < 700, errs = [], bad = [], asks = {}; let under = '', taps = 0, n = 0, shot = 0;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, hasTouch: phone, isMobile: phone }); await turbo(ctx); const p = await ctx.newPage(); p.setDefaultTimeout(8000);
-  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(m.text().slice(0, 160)); });
+  p.on('pageerror', e => errs.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1, 4).map(l => l.replace(/^.*at /, '').replace(/file:.*html/, '')).join(' < '))); p.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load/.test(m.text())) errs.push(m.text().slice(0, 160)); });
   await p.addInitScript(() => { localStorage.setItem('wickdeep-rival', 'run'); localStorage.setItem('wickdeep-intro-v1', '1'); });
   await p.goto('file://' + path.resolve(__dirname, 'wickdeep.html')); await p.waitForTimeout(600);
   const snap = t => p.screenshot({ path: `${OUT}/${String(shot++).padStart(2, '0')}-${t}.png` }), t0 = Date.now();
@@ -18,7 +18,9 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   const tap = async h => {
     if (typeof h === 'string') return spot(h);
     const e = h && h.asElement && h.asElement(); if (!e) return false; await e.scrollIntoViewIfNeeded().catch(() => { });
-    const q = await e.evaluate(x => { const r = x.getBoundingClientRect(), u = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { x: r.left + r.width / 2, y: r.top + r.height / 2, ok: !!u && (u === x || x.contains(u)), by: u ? (u.id || String(u.className.baseVal === undefined ? u.className : u.className.baseVal) || u.tagName) + '@' + Math.round(r.left + r.width / 2) + ',' + Math.round(r.top + r.height / 2) : 'off screen' }; }).catch(() => null); if (q && !q.ok) under = q.by;
+    const q = await e.evaluate(x => {   // the part of it that can be seen: cards in a short hand lie half under each other
+      const r = x.getBoundingClientRect(); let by = 'nothing'; for (const [a, b] of [[.5, .5], [.2, .3], [.2, .7], [.1, .15], [.8, .5]]) { const X = r.left + r.width * a, Y = r.top + r.height * b, u = document.elementFromPoint(X, Y); if (u && (u === x || x.contains(u))) return { x: X, y: Y, ok: true }; if (u) by = u.id || u.className || u.tagName; } return { ok: false, by: String(by) }; });
+    if (!q || !q.ok) under = q ? q.by : 'gone';
     if (!q || !q.ok) return false; await (phone ? p.touchscreen.tap(q.x, q.y) : p.mouse.click(q.x, q.y)); taps++; await p.waitForTimeout(60); return true;
   };
   const byText = (sel, re) => p.evaluateHandle(([s, r]) => [...document.querySelectorAll(s)].find(x => x.offsetParent && new RegExp(r, 'i').test(x.textContent)) || null, [sel, re]);
@@ -26,7 +28,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
   // from the title to the board
   await snap('title'); await tap(await p.$('#playbtn0')); await p.waitForTimeout(300);
   for (const h of HEROES) await p.evaluate(h => { const e = document.querySelector('.hpick[data-h=' + h + ']'); return e && e.classList.contains('on'); }, h).then(async on => { if (!on) await tap(await p.$('.hpick[data-h=' + h + ']')); });
-  await snap('party'); await tap(await p.$('#startcamp')); await p.waitForTimeout(300); if (SC > 1) await p.evaluate(i => { CAMP.all = 1; UI.tut = false; WDUI.startScenario(i); }, SC);
+  await snap('party'); await tap(await p.$('#startcamp')); await p.waitForTimeout(300); if (SC > 1) await p.evaluate(i => { CAMP.all = 1; UI.tut = false; if (WDD.SCEN[i].pub) { const L = WDD.lvOf(i); for (let j = 1; j < i - 300; j++) CAMP.done[300 + j] = true; CAMP.party.forEach(h => { h.xp = WDD.XP_LEVEL[L - 1]; while (WDC.cardPending(h)) WDC.pickCard(h, WDC.levelChoices(h)[0]); for (let k = 0; k < WDD.HERO[h.cls].perks.length && WDC.perksLeft(h) > 0; k++) WDC.takePerk(h, k); h.items = i > 303 ? ['i03', 'i05', 'i11'] : []; }); } WDUI.startScenario(i); }, SC);
   for (let i = 0; i < 12 && !await p.evaluate(() => !!(window.G && G.ask && UI.mode === 'play' && !document.querySelector('.gx-modal.on'))); i++) { await snap('before'); if (!(await tap(await p.$('#enterbtn')) || await tap(await p.$('#packnext')) || await tap(await byText('button', '^(Begin|Next|Enter|Got it|Play|Skip)')))) break; await p.waitForTimeout(300); }
   const plan = {   // what a finger touches for each kind of move
     hex: m => m.k, more: m => m.k, tgt: m => p.evaluate(id => E.fig(G, id).pos, m.id),
@@ -47,6 +49,7 @@ const [W, H, OUT, SC, HEROES, EVERY] = [+process.argv[2] || 402, +process.argv[3
     const m = s.m; let ok = false; if (s.ask === 'block' && m.t !== 'block2') await tap(await byText('#pbtns button', '^Back'));
     if (m.t === 'sel') { for (const c of m.cards) if (!await p.evaluate(([i, c]) => (UI.sel[i] || []).includes(c), [m.id, c])) await tap(await card(c)); ok = await tap(await p.$('#readybtn')); }
     else if (m.t === 'half') { ok = await tap(await p.evaluateHandle(m => { const cd = [...document.querySelectorAll('#tray .cd')].find(x => x.dataset.c === m.c || x.textContent.includes(D.CARD[m.c].n)); if (!cd) return null; if (m.basic) return cd.querySelector('.basic [data-b=' + m.h + '], [data-b=' + m.h + ']'); return cd.querySelector('.half[data-h=' + m.h + ']'); }, m)); await tap(await p.$('#playbtn')); }
+    else if (m.t === 'srest' && s.ask === 'sel') { await tap(await p.$('#lrbtn')); await p.waitForTimeout(80); ok = await tap(await p.$('#srb')); }
     else if (m.t === 'lrest') { ok = await tap(await p.$('#lrbtn')); }
     else if (m.t === 'use') { ok = await tap(await p.$('#usechip')) || await tap(m.k); await tap(await p.$('#usebtn')); }
     else if (plan[m.t]) ok = await tap(await plan[m.t](m));

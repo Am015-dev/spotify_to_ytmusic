@@ -7,6 +7,8 @@ const line=()=>`<div style="padding:14px">${gems(['r','u','g'])}</div>`;
 const exBuy=()=>`<div class="exbuy" style="display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px;color:#fbf1dc;font-weight:700">${OA_PIC.card(12)}<div style="display:grid;gap:8px;text-align:center"><span>Your jewels</span>${gems(['g','r'])}<span>Your tokens</span>${gems(['g','r','o'])}</div></div>`;
 const all=l=>()=>`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px">${OD.CARDS.filter(c=>c.lvl===l).map(c=>OA_PIC.card(c.id)).join('')}</div>`;
 const pats=()=>`<div class="pats" style="padding:0 8px;color:#2a1c10">${[0,1,2,3].map(i=>OA_PIC.pat(i)).join('')}</div>`;
+const works=l=>()=>`<div style="padding:10px;background:#f4e8cf;color:#2a1c10;border-radius:10px">${l.map(i=>OA_PIC.work(i)).join('')}</div>`;
+const pats2=()=>`<div class="pats" style="padding:0 8px;color:#2a1c10">${[4,5,6,7,8,9,10,11].map(i=>OA_PIC.pat(i)).join('')}</div>`;
 const PAGES=[
  {id:'win',title:'How you win',blocks:[
   ['line',X.win],
@@ -64,7 +66,7 @@ const PAGES=[
   ['line','All 25 tokens go from the bag to the board, in a spiral from the middle.'],
   ['row',jw(1,'r'),'The display','5 Rings, 4 Brooches and 3 Tiaras face up.'],
   ['row',icon('scroll'),'Favours','3 in the supply. Who goes second starts with 1.'],
-  ['line','4 patrons are on show. The first player is picked by chance.']]},
+  ['line','4 patrons are on show. The first player is picked by chance. 2 people can share one device: choose it at the title.']]},
  {id:'special',title:'Special cases',blocks:[
   ['heading','Nothing you can do'],['line','You must refill the board first. If the bag is empty too, you pass.'],
   ['heading','No tokens to steal or polish'],['line','That power does nothing.'],
@@ -77,6 +79,24 @@ const PAGES=[
  {id:'rings',title:'All the Rings',blocks:[['line','30 jewels of the first rank.'],['example',all(1),'Points at the top, cost at the bottom.']]},
  {id:'brooches',title:'All the Brooches',blocks:[['line','24 jewels of the second rank.'],['example',all(2),'Bigger costs, bigger rewards.']]},
  {id:'tiaras',title:'All the Tiaras',blocks:[['line','13 jewels of the third rank.'],['example',all(3),'The richest jewels.']]},
+ {id:'glass',title:'The Glassworks',blocks:[
+  ['line','An extra box. Switch it on at the title.'],
+  ['row',gm('v'),'4 glass tokens','They lie with the gems. Take them the same way. 3 glass at once give your rival a Favour. Gold may stand for glass.'],
+  ['row',icon('wk-back'),'17 workshop cards','3 are for sale. Buying one is a fourth thing you can do on your turn. Your jewels make it cheaper too. You cannot keep one with gold.'],
+  ['line','4 tokens stay in the bag at the start. Glass counts for the 10 tokens.']]},
+ {id:'glassuse',title:'Using your workshop',blocks:[
+  ['line','Each card works once a turn. You may use several cards in one turn.'],
+  ['step','<b>When you buy:</b> spend glass to lower the cost.'],
+  ['step','<b>End of your turn:</b> use your other cards, even one you bought this turn.'],
+  ['step','Then return tokens down to 10, and check if you have won.'],
+  ['line','Spent glass goes into the bag.']]},
+ {id:'glasscards',title:'Cards for buying',blocks:[['line','8 cards. The cost is under each.'],['example',works([0,1,2,3,4,5,6,7]),'They help with jewels and workshop cards.']]},
+ {id:'glassmore',title:'The other cards',blocks:[['line','9 cards.'],['example',works([8,9,10,16,12,13,14,15,11]),'A gold in a cost must be a gold.']]},
+ {id:'glasspats',title:'The new patrons',blocks:[['line','All 12 patrons are mixed and 4 are on show. A patron you win with crowns leaves an empty place. One taken with the Court mirror is replaced.'],['example',pats2,'The Painter and the Regent help only their owner.']]},
+ {id:'glassours',title:'What the box leaves open',blocks:[
+  ['heading','A deck runs out'],['line','The place stays empty.'],
+  ['heading','A second jewel or token'],['line','“Up to” means you may stop earlier.'],
+  ['heading','Two extra turns'],['line','You get one extra turn, never two at once.']]},
  {id:'about',title:'About this version',blocks:[
   ['line','Every rule and card of a published two-player gem game is in.'],
   ['line','Names, pictures and texts are ours. So are the Journey and the rules of its stops, which hold for both sides.'],

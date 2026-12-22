@@ -151,7 +151,7 @@ Each rule is tagged with its source type and marked (basic) if it is needed to p
 - **COND-15** A positive condition a figure gives itself during its own turn lasts until the end of its next turn. `[src: FAQ]` (advanced)
 - **COND-16** Curse: shuffle a curse card into the target's attack modifier deck (monsters: the monster deck); when drawn it acts as a null and is removed from the deck. `[src: rulebook]` (basic)
 - **COND-17** Bless: shuffle a bless card into the target's attack modifier deck; when drawn it acts as x2 and is removed. `[src: rulebook]` (advanced)
-- **COND-18** There are 10 curse cards and 10 bless cards in total; if none are left, no more can be added. `[src: rulebook]` (advanced)
+- **COND-18** There are 10 bless cards for all decks, 10 curse cards for the monster deck and 10 others for the heroes; if none are left, no more can be added. `[src: rulebook of this box, p. 22]` (advanced)
 - **COND-19** Drawn curse and bless cards do not trigger the end-of-round reshuffle. `[src: rulebook]` (advanced)
 - **COND-20** Curse/bless cards not drawn by scenario end are removed from all decks. `[src: rulebook]` (advanced)
 - **COND-21** A stunned figure can still be affected by wound damage, traps and retaliate. `[src: rulebook]` (advanced)
