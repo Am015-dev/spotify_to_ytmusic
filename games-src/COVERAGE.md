@@ -11,6 +11,58 @@ Things and rules: how many are in with the published number and function. A box 
 | sunglaze | Five gold kilns (from a later special edition of the base game) | 0 of 6 | 0 of 8 | 0 | 0 | 12 | 2 | not started |
 | sunglaze | Two festival kilns (promo set) | 0 of 2 | 0 of 6 | 0 | 0 | 7 | 1 | not started |
 | sunglaze | Cosmetic extras | 0 of 2 | 0 of 1 | 0 | 1 | 2 | 0 | not started |
+| rampart-and-vine | The base box | 33 of 42 | 33 of 36 | 5 | 5 | 2 | 0 | incomplete |
+| rampart-and-vine | River (first set) | 4 of 5 | 3 of 7 | 4 | 0 | 0 | 1 | incomplete |
+| rampart-and-vine | Taverns and basilicas | 0 of 8 | 5 of 8 | 10 | 1 | 0 | 0 | incomplete |
+| rampart-and-vine | Merchants and masons | 0 of 8 | 6 of 12 | 11 | 1 | 1 | 1 | incomplete |
+| rampart-and-vine | Crown and outlaw | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The Count's City | 0 of 3 | 0 of 13 | 0 | 0 | 16 | 0 | not started |
+| rampart-and-vine | Besieged towns (magazine set) | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | The wyrm and the lady | 0 of 7 | 0 of 13 | 0 | 0 | 20 | 0 | not started |
+| rampart-and-vine | River (second set) | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Watch keeps and hostages | 0 of 3 | 0 of 6 | 0 | 0 | 9 | 0 | not started |
+| rampart-and-vine | Magazine river set (second publisher) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Abbeys and reeves | 0 of 5 | 0 of 12 | 0 | 0 | 17 | 0 | not started |
+| rampart-and-vine | Shrines and heretics | 0 of 1 | 0 of 5 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Shrines, sieges and blank tiles (second publisher) | 0 of 4 | 0 of 2 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | The fair and the sling | 0 of 4 | 0 of 6 | 0 | 0 | 10 | 0 | not started |
+| rampart-and-vine | Wheel of luck (stand-alone set) | 0 of 4 | 0 of 10 | 0 | 0 | 14 | 0 | not started |
+| rampart-and-vine | Tunnels (magazine set) | 0 of 2 | 0 of 3 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Bridges, keeps and bazaars | 0 of 5 | 0 of 13 | 0 | 0 | 18 | 0 | not started |
+| rampart-and-vine | Field signs (first set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The pestilence (magazine set) | 0 of 3 | 0 of 5 | 0 | 0 | 8 | 0 | not started |
+| rampart-and-vine | The arcade (single tile) | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Jubilee festival | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The phantom | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | The schoolhouse | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Flying machines | 0 of 3 | 0 of 1 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Royal messengers | 0 of 3 | 0 of 12 | 0 | 0 | 15 | 0 | not started |
+| rampart-and-vine | River crossings by ferry | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Gold mines | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Mage and witch | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Road robbers | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Field signs (second set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Compass roses | 0 of 3 | 0 of 4 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Little buildings (magazine set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The besiegers | 0 of 1 | 0 of 4 | 0 | 0 | 5 | 0 | not started |
+| rampart-and-vine | Hills, flocks and vineyards | 0 of 10 | 0 of 13 | 0 | 0 | 23 | 0 | not started |
+| rampart-and-vine | Famous monasteries (first country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Famous monasteries (second country set) | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Half tiles | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | City festival promo | 0 of 1 | 0 of 2 | 0 | 0 | 3 | 0 | not started |
+| rampart-and-vine | Fair promo tile | 0 of 1 | 0 of 1 | 0 | 0 | 1 | 1 | not started |
+| rampart-and-vine | Lookout towers | 0 of 2 | 0 of 2 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | The big tent | 0 of 12 | 0 of 9 | 0 | 0 | 21 | 0 | not started |
+| rampart-and-vine | Fair-city markets | 0 of 2 | 0 of 1 | 0 | 0 | 1 | 2 | not started |
+| rampart-and-vine | Orchards | 0 of 2 | 0 of 4 | 0 | 0 | 6 | 0 | not started |
+| rampart-and-vine | Toll houses | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Country maps | 0 of 2 | 0 of 3 | 0 | 0 | 3 | 2 | not started |
+| rampart-and-vine | Peasant risings | 0 of 4 | 0 of 3 | 0 | 0 | 7 | 0 | not started |
+| rampart-and-vine | Gift cards | 0 of 2 | 0 of 5 | 0 | 0 | 6 | 1 | not started |
+| rampart-and-vine | Signposts | 0 of 1 | 0 of 3 | 0 | 0 | 4 | 0 | not started |
+| rampart-and-vine | Wagers | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
+| rampart-and-vine | Fog and ghosts (stand-alone) | 0 of 3 | 0 of 1 | 0 | 0 | 3 | 1 | not started |
+| rampart-and-vine | Other promo tiles and regional sets (after 2014) | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | emberclimb | The base game | 41 of 58 | 75 of 131 | 48 | 4 | 21 | 0 | incomplete |
 | emberclimb | Crowdfunding extras | 0 of 9 | 0 of 1 | 0 | 0 | 8 | 2 | not started |
 | emberclimb | The bosses' climb | 0 of 9 | 0 of 7 | 0 | 0 | 8 | 8 | not started |
@@ -44,6 +96,14 @@ Things and rules: how many are in with the published number and function. A box 
 | kaiten-kitchen | Dipping Bowl promo | 0 of 1 | 0 of 10 | 0 | 0 | 6 | 5 | not started |
 | lantern-dive | The base game | 29 of 32 | 51 of 58 | 6 | 3 | 0 | 1 | incomplete |
 | lantern-dive | Stand-in Commander dives | 0 of 2 | 0 of 11 | 0 | 0 | 11 | 2 | not started |
+| meadowfold | The base game | 16 of 29 | 30 of 49 | 26 | 6 | 0 | 0 | incomplete |
+| meadowfold | Launch gift set (promo) | 0 of 3 | 0 of 3 | 0 | 0 | 4 | 2 | not started |
+| meadowfold | Second picture for one base card (promo) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
+| meadowfold | Three-colour habitats (mini expansion) | 0 of 5 | 0 of 5 | 0 | 0 | 9 | 1 | not started |
+| meadowfold | Refuge tiles (module) | 0 of 5 | 0 of 16 | 0 | 0 | 18 | 3 | not started |
+| meadowfold | New valleys, sides C and D (module) | 0 of 5 | 0 of 11 | 0 | 0 | 14 | 2 | not started |
+| meadowfold | Echo cards (module) | 0 of 3 | 0 of 9 | 0 | 0 | 10 | 2 | not started |
+| meadowfold | Second picture for one card (event promo) | 0 of 2 | 0 of 1 | 0 | 0 | 2 | 1 | not started |
 | onyx-atelier | The base game | 27 of 29 | 40 of 53 | 14 | 1 | 0 | 0 | incomplete |
 | onyx-atelier | Alternate patron pictures (early-order extra) | 0 of 1 | 0 of 1 | 0 | 0 | 2 | 0 | not started |
 | onyx-atelier | The Glassworks | 0 of 24 | 0 of 36 | 0 | 0 | 58 | 2 | not started |
@@ -244,6 +304,902 @@ Things and rules: how many are in with the published number and function. A box 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Tile look | replaces: a set only replaces the look of one colour; no rule changes | missing |  |
+
+
+## rampart-and-vine
+
+### The base box (2000, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles of the base box (start tile included) | 72 | 72 | in: test: logic-test.js R1 | BOOK |
+| Tile kind BA_L: Priory in the fields | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_LR: Priory at the lane end | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RCr_start: Starting tile: town edge over a road | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RCr: Town edge over a straight road | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccccp: Walled heart (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccRp: Town gate (banner) | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccR: Town gate | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFcp: Town bridge (banner) | not public | 2 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
+| Tile kind BA_CFc_1: Town bridge | not public | 1 | part: we have 2 with a banner and 1 without (older printing); one fan list says the current printing has 1 with and 2 without. Check on the box | LIST |
+| Tile kind BA_Cc_1: Corner town | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcG: Corner town with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccp: Corner town (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcpG: Corner town (banner, herb garden) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcRr: Corner town with a bending road | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CcRrp: Corner town with a bending road (banner) | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Ccc: Three-sided town | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CccG: Three-sided town with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Cccp: Three-sided town (banner) | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CRr: Town edge, road bending east to south | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CRRR: Town edge over a three-way junction | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RrC: Town edge, road bending south to west | 3 | 3 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_C: Town edge | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CG: Town edge with herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFC_2: Two town edges facing | 2 | 2 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CFCG: Two town edges facing, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CC_2: Two town edges at a corner | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_CCG: Two town edges at a corner, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RRRR: Four-way crossroads | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RRR: Three-way junction | 4 | 4 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_Rr: Bend in the road | 8 | 8 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RrG: Bend in the road, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RFr: Straight road | 7 | 7 | in: test: logic-test.js R3 | LIST |
+| Tile kind BA_RFrG: Straight road, herb garden | 1 | 1 | in: test: logic-test.js R3 | LIST |
+| Tiles with a garden (current printing) | 8 | 8 | in: test: game/abbot-test.js | BOOK |
+| Followers: 5 colours x 8 (7 in play, 1 marks the score) | 40 | 42 | part: engine has 6 colours of 7 and shows the score as a number; test R10 | LIST |
+| Abbot figures, one per colour | 5 | 6 | part: engine gives 6 colours one; check is game/abbot-test.js | BOOK |
+| Score board | 1 | 1 | ours: ours: the score stands on each seat chip | BOOK |
+| 50/100 score tiles | not public | 0 | ours: the running number replaces them; count for the single base box not found (compilation box: 8) | LIST |
+| Rule book and supplement sheet | 2 | 1 | ours: ours: in-game rules page, tutorial and coach | LIST |
+| Player count: fewest and most | 5 | 4 | part: engine seats 5 (test R11) but the start screen offers 1 to 3 computer rivals only | BOOK |
+| Several people at one screen (the published game is people only) | 1 | 0 | missing: start screen has no second human seat; engine can (mode hot) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: the start tile lies first, the rest are shuffled face down |  | in | logic-test.js R8 |
+| Each player takes the figures of one colour |  | in | logic-test.js R10 |
+| Start player: the youngest |  | ours: ours: drawn at random (game/abbot-test.js); the current supplement says free choice |  |
+| Turns go clockwise |  | in | logic-test.js R12 |
+| A turn is: place a tile, may place one figure, score |  | in | logic-test.js R29 |
+| Draw exactly one tile and place it next to a tile already down |  | in | logic-test.js R13 |
+| Every touching edge must continue (town, road, field) |  | in | logic-test.js R17 |
+| A tile that fits nowhere goes back to the box; draw again |  | in | logic-test.js R20 |
+| At most one follower, only on the tile just placed; placing is optional |  | in | logic-test.js R24 |
+| No follower on a road, town, monastery or field that already holds one, counted over the whole joined feature |  | in | logic-test.js R25 |
+| Joined features may end up with several followers |  | in | logic-test.js R44 |
+| No follower in supply: none can be placed |  | in | logic-test.js R28 |
+| A follower on the finishing tile scores at once and comes home |  | in | logic-test.js R30 |
+| All features finished by the tile are scored in the same turn, for every player with followers there |  | in | logic-test.js R31 |
+| A road is finished when both ends stop at a crossing, town, monastery or it loops |  | in | logic-test.js R34 |
+| Finished road: 1 point per tile |  | in | logic-test.js R31 |
+| A town is finished when its wall closes with no gap |  | in | logic-test.js R37 |
+| Finished town: 2 per tile and 2 per banner (a 2-tile town = 4) |  | in | logic-test.js R36 |
+| A monastery is finished when all 8 squares round it are filled: 9 points |  | in | logic-test.js R38 |
+| After scoring, the followers of the feature return |  | in | logic-test.js R41 |
+| Most followers takes all points; a tie pays every tied player in full |  | in | logic-test.js R44 |
+| Game ends when the last tile has been placed |  | in | logic-test.js R21 |
+| End: unfinished road 1 per tile |  | in | logic-test.js R48 |
+| End: unfinished town 1 per tile and 1 per banner |  | in | logic-test.js R49 |
+| End: unfinished monastery 1 plus 1 per neighbour |  | in | logic-test.js R50 |
+| Farmers lie down, stay to the end and score only then |  | in | logic-test.js R42 |
+| Fields are cut by roads, towns and the river; a field runs on through shared edges |  | in | logic-test.js R4 |
+| End: each field pays its majority 3 per finished town touching it |  | in | logic-test.js R51 |
+| A town touching two fields pays both |  | in | logic-test.js R54 |
+| Most points wins |  | in | logic-test.js R59 |
+| Passing 50 or 100: take a score tile |  | ours: the running number replaces it |  |
+| A first game may leave farmers out |  | missing: no switch in a normal game (lessons only) |  |
+| Gardens count like monasteries, but only the abbot stands there |  | in | game/abbot-test.js |
+| Place the abbot instead of a follower, on a monastery or garden of the new tile |  | in | game/abbot-test.js |
+| Turn without placing: the abbot may come home and score 1 per tile of its 3x3 |  | in | game/abbot-test.js |
+| End: the abbot scores like a monk |  | in | game/abbot-test.js |
+
+### River (first set) (2001, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| River tiles | 12 | 12 | in: test: game/graph_test.js section 10 | BOOK |
+| of these: source tile | 1 | 1 | in: game/graph_test.js section 10 | BOOK |
+| of these: end pond | 1 | 1 | in: game/graph_test.js section 10 | BOOK |
+| of these: the middle tiles | 10 | 10 | in: game/graph_test.js section 10 | BOOK |
+| Current compilation box variant: a longer river with a fork and two ponds (its text says 17, its tile list shows 12) | not public | 0 | not public: the compilation rule book contradicts itself; count the tiles on a box | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| The start tile lies first | replaces: The source tile starts instead | in | game/graph_test.js |
+| The start tile | replaces: Current book: it goes back to the box. First printing: it may be shuffled in | part: we shuffle it into the main stack (73 tiles drawn after the river) | game/graph_test.js |
+| Draw from the main stack | replaces: River tiles are drawn and placed first, the pond last | part: built; no test that the pond comes last |  |
+| Tiles must match edges | adds: A river tile must also continue the river | in | logic-test.js R70 |
+| Free rotation | exception: The river may not turn back on itself: no two turns the same way | in | logic-test.js R70 |
+| Followers on the new tile | exception: Allowed on river tiles (road, town, field, monastery), never on the water | part: no segment for water; no test |  |
+| Fields | adds: The river separates fields; fields run round the source and the pond (some printings) | part: no test |  |
+
+### Taverns and basilicas (2002, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 18 | 18 | part: all there; no test counts them | BOOK |
+| of these: tiles with a tavern by a road | 6 | 6 | part: no count test | BOOK |
+| of these: basilica towns | 2 | 2 | part: no count test | BOOK |
+| of these: the other 10 (special splits of towns, roads, fields) | 10 | 10 | part: no count test | BOOK |
+| Champion (large follower), one per colour | 6 | 6 | part: rule tested (R61); no count test | BOOK |
+| Sixth player colour: 8 followers | 8 | 7 | part: engine seats 6 (R71); start screen offers at most 4 players | BOOK |
+| Sixth player abbot | 1 | 1 | part: as above; no test | BOOK |
+| 50/100 score tiles | 6 | 0 | ours: running number | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished road: 1 per tile | exception: With one or more taverns: 2 per tile (not more for two taverns) | in | logic-test.js R62 |
+| End: unfinished road 1 per tile | exception: With a tavern: 0 | in | logic-test.js R63 |
+| Finished town: 2 per tile and banner | exception: With one or two basilicas: 3 per tile and banner | in | logic-test.js R64 |
+| End: unfinished town 1 per tile and banner | exception: With a basilica: 0 | in | logic-test.js R64 |
+| Each follower counts 1 | adds: Champion counts 2 for majority; placed by the same rules, returns after scoring | in | logic-test.js R61 |
+| Farmers count 1 | combination: A champion farmer counts 2 | part: built in strength(); no field test |  |
+| 2 to 5 players | replaces: Up to 6 | part: engine only; the start screen stops at 4 | logic-test.js R71 |
+| Special tiles | exception: Short road stubs only cut fields and take no follower; a monastery may cut a road in two | part: geometry tested (R4); no behaviour test |  |
+
+### Merchants and masons (2003, off by default): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 24 | 24 | part: all there; no count test | BOOK |
+| Wine symbols | 9 | 9 | part: no count test | BOOK |
+| Grain symbols | 6 | 6 | part: no count test | BOOK |
+| Cloth symbols | 5 | 5 | part: no count test | BOOK |
+| Goods tokens | 20 | 20 | part: counted per player, supply never runs out; no count test | BOOK |
+| Mason (builder), one per colour | 6 | 6 | part: rule tested R65; no count test | BOOK |
+| Hog (pig), one per colour | 6 | 6 | part: rule tested R66; no count test | BOOK |
+| Cloth draw bag (in the single expansion box, not in compilations) | 1 | 0 | ours: the computer stack is the bag | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Score a finished town | adds: The player who finished it also takes 1 token per goods symbol, with or without followers there | in | logic-test.js R68 |
+| Final scoring | adds: For each of the three goods, most tokens = 10; ties all get 10 | in | logic-test.js R69 |
+| Place a follower | adds: Or place the mason: on a road or town of the new tile that already holds your follower | part: built; no test of the placement condition |  |
+| One tile per turn | adds: If your tile extends your mason's road or town, take a second full turn | in | logic-test.js R65 |
+| Extra turn | exception: Never a third tile; figure and scoring on both halves | in | logic-test.js R65 |
+| Returned figures | adds: Mason comes home when the feature scores (or your last follower leaves it); may be replaced on the second tile | part: return built; no test |  |
+| Majority | exception: Mason and hog never count | in | logic-test.js R67 |
+| Place a follower | adds: Or place the hog: on a field of the new tile that already holds your farmer | part: built; no placement test |  |
+| Field pays 3 per town | exception: With your hog there and you in the majority (ties included): 4 per town for you | in | logic-test.js R66 |
+| Hog stays | adds: Goes home only if your last farmer leaves the field | missing: nothing removes farmers yet |  |
+| Field adjacency of 7 new tiles | adds: Whether the field across a road stub touches the town | not public: known open in RULES-CHECKLIST.md; needs the real tiles |  |
+| With x2 | combination: The champion also lets you place a mason or hog | part: built (mine = follower or champion); no test |  |
+
+### Crown and outlaw (2003, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 5 | 0 | missing | LIST |
+| Crown tile and marker | 1 | 0 | missing | LIST |
+| Outlaw tile and marker | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | adds: First to finish a town takes the crown; whoever later finishes a larger one (most tiles) takes it over | missing |  |
+| Finished road | adds: Same for the outlaw and the longest road | missing |  |
+| Final scoring | adds: Crown holder: 1 per finished town on the board; outlaw holder: 1 per finished road | missing |  |
+| With x2 | combination: No extra for a basilica or tavern; the count's city counts for the crown | missing |  |
+| With x17 | combination: A keep is not a finished town for the crown | missing |  |
+
+### The Count's City (2004, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Big city tiles, 2x3 each (one city, 12 squares) | 2 | 0 | missing | BOOK |
+| First printing: separate small city tiles | 12 | 0 | missing | LIST |
+| Count figure | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The two city tiles start the map (flag side = with effects); tiles next to them match edges and grid | missing |  |
+| After scoring | adds: If your tile gave points to others and none to you, you may put 1 figure from supply into one of 4 quarters (keep, market, smithy, minster), then move the count to any quarter; once per turn | missing |  |
+| Scoring a finished feature | adds: Before it is scored, from your left round to you, each may move figures from the matching quarter onto it, even past the one-follower limit (keep: town; smithy: road; minster: monastery/shrine; market: none) | missing |  |
+| Quarter with the count | exception: Nobody may take figures out of it | missing |  |
+| Game end | adds: If the count is not in the market, players in turn move market figures one by one to fields as farmers | missing |  |
+| Fields | adds: The city counts as a finished town for the fields round it | missing |  |
+| Abbot | exception: May enter the minster only | missing |  |
+| With x2 / x11 / x41 | combination: Champion, cart (not market), reeve (keep only), showmaster may enter | missing |  |
+| With x3 | combination: Each half of a double turn may send a figure in | missing |  |
+| With x7 | combination: Wyrm, sprite and portal cannot go in | missing |  |
+| With x8 | exception: Not to be combined: the river may become impossible | missing |  |
+| With x9 | combination: No captures inside the city | missing |  |
+| With x34 | combination: No shepherd inside; a figure from a quarter may go to an unfinished hill feature and gets the hill effect | missing |  |
+
+### Besieged towns (magazine set) (2004, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town 2 per tile and banner | exception: A town with a siege tile: 1 per tile and banner (with basilica 2) | missing |  |
+| End: unfinished town | exception: Besieged: 0 | missing |  |
+| Farmers 3 per finished town | exception: A besieged finished town pays double (6, with hog 8) | missing |  |
+| Followers stay until scoring | adds: At the end of your turn, if a monastery touches a siege tile (diagonal counts), one knight may go home | missing |  |
+
+### The wyrm and the lady (2005, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 30 | 0 | missing | BOOK |
+| of these: volcano | 6 | 0 | missing | BOOK |
+| of these: wyrm-moves | 12 | 0 | missing | BOOK |
+| of these: magic gate | 6 | 0 | missing | BOOK |
+| of these: lady | 6 | 0 | missing | BOOK |
+| Wyrm | 1 | 0 | missing | BOOK |
+| Sprite (guardian) | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Placing a follower | exception: Not on a volcano tile; the wyrm moves onto that tile instead | missing |  |
+| Turn | adds: A wyrm tile: after your figure, players in turn from you move the wyrm 1 orthogonal step, 6 steps in all, never back onto a tile visited in this move and never onto the sprite; it stops early if stuck | missing |  |
+| Followers stay until scoring | adds: Every figure on a tile the wyrm enters goes home unscored (followers, champion, abbot, mason, hog, tower guard, reeve, cart, shepherd with flock). Not: tiles, tower floors, granary, bridge, keep figures, the count's city | missing |  |
+| Draw order | exception: Wyrm tiles drawn before the first volcano are set aside and shuffled back once the wyrm is in | missing |  |
+| Joined town | adds: A lady tile joined to an occupied town may send home 1 knight of your choice; then you place or move no figure this turn | missing |  |
+| Only the new tile takes a figure | exception: A magic gate lets the follower go onto any earlier tile, unoccupied and unfinished | missing |  |
+| Turn without placing | adds: You may stand the sprite beside one of your followers instead | missing |  |
+| Sprite | adds: +1 at the start of your turn if still beside yours; +3 to you when that follower's feature is scored; its tile is closed to the wyrm | missing |  |
+| Tile kinds | adds: Monastery inside a town (monk and knight separate); tunnel road joins while fields stay apart | missing |  |
+| With x3 | combination: Losing your last knight/traveller/farmer also sends your mason or hog home; a gate cannot place mason or hog; the start-of-turn sprite point is not paid again on the double turn; after moving the sprite no mason or hog | missing |  |
+| With x9 | combination: The sprite does not protect from capture; the wyrm eats a tower guard | missing |  |
+| With x17 | combination: The wyrm cannot eat keep figures; the sprite may join one and scores as usual | missing |  |
+| With x41 | combination: The sprite on an acrobat covers the whole stack; a gate may place on an acrobat spot | missing |  |
+
+### River (second set) (2005, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| River tiles | 12 | 0 | missing | BOOK |
+| of these: source | 1 | 0 | missing | BOOK |
+| of these: fork | 1 | 0 | missing | BOOK |
+| of these: pond with volcano | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| River set-up | replaces: Source first, fork is the first turn, pond with volcano at the bottom; tiles may go on either branch | missing |  |
+| River | exception: No turning back; the two branches may not be joined | missing |  |
+| Last river tile | adds: No follower on the volcano pond; the same player takes another turn from the main stack | missing |  |
+| Fields | adds: A hog-herd tile adds 1 per town to farmers of its field (on top of the hog, not to granaries) | missing |  |
+| With x1 | combination: May be joined to one long river with one source and one pond | missing |  |
+| With x7 | combination: The wyrm starts on the volcano pond | missing |  |
+
+### Watch keeps and hostages (2006, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles with a tower base | 18 | 0 | missing | BOOK |
+| Tower floors | 30 | 0 | missing | BOOK |
+| Tile-dispenser tower | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Floors each: 10 (2 players), 9 (3), 7 (4), 6 (5), 5 (6) | missing |  |
+| Place a follower | adds: Or: put a floor on a free base or open tower, or put a follower on top of a tower, which closes it until the end or capture | missing |  |
+| Followers stay until scoring | adds: After adding a floor you may capture 1 follower on that tile or in the 4 straight directions, as many tiles away as the floor is high (gaps and towers do not block); taking your own just returns it | missing |  |
+| Score | adds: Two players holding each other's followers swap at once; on your turn you may buy one back for 3 points (not below 0), paid to the captor | missing |  |
+| With x2/x11/abbot | combination: Champion may sit on a tower; abbot, cart, reeve, granary, shepherd may not. Capturable: champion, cart, reeve, abbot, bridge follower; not hog, mason, granary, shepherd, keep or city figures, neutral pieces | missing |  |
+| With x41 | combination: Capturing an acrobat: pick any one in the stack; the showmaster may sit on a tower | missing |  |
+
+### Magazine river set (second publisher) (2006, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles, 1 source included | 12 | 0 | missing | LIST |
+| Tile functions (mirrored or plain versions of known tiles; a source with a road) | not public | 0 | not public: fan compilation gives pictures only; it says the set had no rule sheet | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| River | replaces: The source has a road leaving it, so it cuts the field; use only one source | missing |  |
+
+### Abbeys and reeves (2007, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| Abbey tiles | 6 | 0 | missing | BOOK |
+| Reeve (mayor) figures | 6 | 0 | missing | BOOK |
+| Cart figures | 6 | 0 | missing | BOOK |
+| Granary figures | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Each player: 1 abbey tile, 1 reeve, 1 cart, 1 granary | missing |  |
+| Draw a tile | replaces: Instead you may place your abbey, only into a hole with all 4 sides taken; it always fits and closes those sides | missing |  |
+| Monastery scoring | adds: The abbey scores like a monastery | missing |  |
+| Majority | adds: Reeve: only in a town with no knights or reeves; counts as many followers as the town has banners (0 possible); town value unchanged | missing |  |
+| Place a follower | adds: Or the granary on a point where 4 tiles meet in one field (even with farmers, not with another granary); it stays to the end | missing |  |
+| Farmers score only at the end | exception: Placing a granary scores that field at once (3 per town) and farmers go home; a field with farmers joined to a granary field scores 1 per town this turn and farmers go home; no farmers on a granary field | missing |  |
+| Final scoring | adds: Each granary: 4 per finished town of its field; several granaries all score | missing |  |
+| Returned follower | adds: Cart: road, town or monastery, never field; after scoring it may move to an adjacent (same tile or 8 round it) directly connected, unfinished, empty feature, else it goes home; several carts decide in turn order | missing |  |
+| With x3 | combination: Hog adds 1 per town in both early granary scorings (4 and 2); it may be placed on the joining tile and then goes home | missing |  |
+| With x7 | combination: Wyrm cannot eat a granary; no gate or sprite for a granary; reeve and cart may use gates | missing |  |
+| With x17 | combination: Every field scoring counts a keep as 1 more than a town; a reeve in a keep scores nothing for it | missing |  |
+| With x3 abbey | combination: An abbey extends no road or town, so it gives no double turn; goods of a town it closes go to its placer | missing |  |
+
+### Shrines and heretics (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shrine tiles | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Tile placement | exception: A shrine may not touch 2 monasteries, nor a monastery 2 shrines | missing |  |
+| Monastery | adds: A shrine works like a monastery; a follower there is a heretic (abbot may use it) | missing |  |
+| Monastery scores 9 | exception: Heretic and monk on touching tiles duel: the first finished scores 9, the other then 0; both at once: both 9; both go home | missing |  |
+| Final scoring | adds: Open duels are ignored; both score as usual | missing |  |
+| With x2/x11/x34/x41 | combination: Champion, cart, showmaster may use shrines; a monk in an abbey can duel; vineyards count for the duel winner only | missing |  |
+
+### Shrines, sieges and blank tiles (second publisher) (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Shrine tiles (x12 again plus one crossroads) | 6 | 0 | missing | LIST |
+| Siege tiles (x6 redrawn) | 4 | 0 | missing | LIST |
+| Blank tiles | 2 | 0 | missing | LIST |
+| Land tiles in all (two sources of one compilation say 10 plus 2 blanks) | 10 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Besieged town | replaces: As x6, but the escape monastery may touch any tile of the besieged town | missing |  |
+| Shrines | adds: As x12 | missing |  |
+
+### The fair and the sling (2008, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles with a fair | 12 | 0 | missing | BOOK |
+| Throwing tokens, 4 kinds for 6 colours | 24 | 0 | missing | BOOK |
+| Sling | 1 | 0 | missing | BOOK |
+| Measuring board | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turn | adds: After a turn with a fair tile, a round: the active player picks a token kind, each throws once in turn order | missing |  |
+| Knock-down | adds: Every follower the token touches (and followers they hit) goes home, the thrower's too | missing |  |
+| Swap | adds: Token lying on the map: the thrower may trade one own follower (supply or map) for the nearest opponent follower | missing |  |
+| Aim | adds: Closest token to the new fair tile: 5 points, ties all 5 | missing |  |
+| Catch | adds: Each in turn throws to the left neighbour: caught 5 to catcher; far enough but missed 5 to thrower; too short 5 to catcher; touched not held 5 to thrower | missing |  |
+| Hand skill | replaces: A screen needs our own aiming gesture | missing: design decision before building |  |
+
+### Wheel of luck (stand-alone set) (2009, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 72 | 0 | missing | LIST |
+| of these: tiles with a wheel mark | 19 | 0 | missing | LIST |
+| Wheel board (4x4 tiles, also start tile) | 1 | 0 | missing | LIST |
+| Big pig marker | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The wheel board starts the map; its edges count as land | missing |  |
+| Draw | adds: A wheel tile first moves the pig and triggers the sector it stops on, then the tile is placed | missing |  |
+| Sector: luck | adds: Active player +3 | missing |  |
+| Sector: tax | adds: Each player: per knight 1 plus 1 per banner in that town | missing |  |
+| Sector: famine | adds: Each farmer: 1 per finished town of the field, no majority needed | missing |  |
+| Sector: storm | adds: Each player 1 per follower in supply | missing |  |
+| Sector: inquisition | adds: Each player 2 per monk | missing |  |
+| Sector: plague | adds: Each player returns 1 follower from a tile (not from a crown space), active first | missing |  |
+| Place a follower | adds: Or on a free crown space of the wheel | missing |  |
+| Crown spaces | adds: When the pig stops on a sector: single space 3; in a 2-space sector a lone follower 6, two followers 3 each; then they go home | missing |  |
+
+### Tunnels (magazine set) (2009, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 4 | 0 | missing | LIST |
+| Tunnel tokens, 6 colours | 12 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 2 players take 3 pairs each, 3 players 2 pairs | missing |  |
+| Turn | adds: You may put a token on a free tunnel mouth anywhere, besides your follower | missing |  |
+| Road | exception: A road at a mouth is not finished; two tokens of one colour join two mouths into one road for everyone | missing |  |
+
+### Bridges, keeps and bazaars (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| of these: bazaar | 8 | 0 | missing | BOOK |
+| of these: other | 4 | 0 | missing | BOOK |
+| Keeps | 12 | 0 | missing | BOOK |
+| Bridges | 12 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 2-4 players 3 bridges and 3 keeps each; 5-6 players 2 and 2 | missing |  |
+| Edges must match | exception: A road may run into a field if you bridge it on that turn | missing |  |
+| Turn | adds: You may lay 1 bridge on the new tile or a tile touching it: both ends in field, straight across, 1 per tile, stays; counts as road, cuts no field or town | missing |  |
+| Place a follower | adds: On the new tile's bridge like a road | missing |  |
+| Finished 2-tile town scores 4 | replaces: Its owner may instead cover it with a keep and move the knight in; no points now | missing |  |
+| Scoring | adds: The first feature finished afterwards on the 6 squares round the keep (the two keep tiles and two beside each long side) pays its full value also to the keep owner, even if nobody stood there; the follower goes home; compulsory; several in one tile: keep owner picks; keeps can trigger each other | missing |  |
+| Final scoring | adds: Unpaid keep 0; a keep is worth 4 to farmers and cuts fields | missing |  |
+| Draw | adds: A bazaar tile: after your turn draw as many tiles as players (skip if too few left); left neighbour picks one and bids, others raise or pass once; picker buys from or sells to the top bidder; winner of a tile is out; last tile free; then place in order from the first buyer. No follower on the bazaar; an auctioned bazaar starts no new auction; scores may go below 0 | missing |  |
+| Bazaar variant | adds: No bidding: from the left each takes and places one of the drawn tiles | missing |  |
+| With x2/x3/x11/x41 | combination: Champion, mason, cart, showmaster may use bridges; champion, cart, reeve, showmaster may hold keeps; keeps count tavern, basilica and vineyard extras; hog field: keep 5 | missing |  |
+| With x3 | combination: Finish the auction before the double turn | missing |  |
+| With x7 | combination: A wyrm tile placed during an auction moves the wyrm at once | missing |  |
+| With x34/x41 | combination: Bridges may sit on vineyards, hills, circus tiles, and on an acrobat tile without acrobats | missing |  |
+
+### Field signs (first set) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
+| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+
+### The pestilence (magazine set) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Outbreak tiles | 6 | 0 | missing | LIST |
+| Outbreak markers | 6 | 0 | missing | LIST |
+| Flea markers | 18 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 17 base tiles are drawn before any outbreak tile can appear | missing |  |
+| Turn | adds: An outbreak tile gets the next numbered marker, no follower there; from then each turn the active player spreads one flea to a tile orthogonally next to an active area | missing |  |
+| Followers stay | adds: Followers on a tile that gets a flea go home unscored | missing |  |
+| Turn | adds: Each player may move 1 own follower along the same road, town or field, not over or onto infected tiles; travellers not past crossings; monks cannot flee | missing |  |
+| Areas | adds: Only the newest of merged outbreaks stays active; used-up outbreaks stay safe; all 18 fleas in one area: move one each turn | missing |  |
+
+### The arcade (single tile) (2010, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Final scoring | adds: Placer picks one of two uses of the tile; one gives a follower owner of the finished town a bonus at game end | not public: only partly given in the compilation; unofficial set |  |
+
+### Jubilee festival (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 10 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: On a marked tile: place as usual, OR take any one own figure anywhere back to supply, OR neither | missing |  |
+| With x5/x15 | combination: Figures may leave the count's city or a crown space; prisoners not | missing |  |
+
+### The phantom (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Phantom figures, 6 colours | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One figure per turn | adds: You may place the phantom as a second follower on another free feature of the same tile; it counts as a follower and returns for reuse | missing |  |
+| With x3/x7/x21 | combination: It is always the last figure placed; not after the lady removed a knight; allowed after a festival removal; not both through a gate | missing |  |
+
+### The schoolhouse (2011, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| School tiles (one block by the start tile) | 2 | 0 | missing | LIST |
+| Teacher figure | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Two school tiles stand beside the start tile | missing |  |
+| Finished road | adds: Whoever finishes a road leading to the school takes the teacher after scoring | missing |  |
+| Next scoring | adds: Teacher holder gets the same points as the next scoring (twice if it is theirs), then returns the teacher; all school roads finished: teacher stays | missing |  |
+| Combinations | exception: Made for base and x2 only | missing |  |
+
+### Flying machines (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 8 | 0 | missing | BOOK |
+| Die with 1,1,2,2,3,3 | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile (not sold alone) | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Only the new tile takes a follower | exception: On a flyer tile you may launch instead: roll, move 1-3 tiles the way it points, place on any unfinished road, town or monastery there, even occupied; never a field; else the follower returns and the turn places nothing | missing |  |
+
+### Royal messengers (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Message tiles | 8 | 0 | missing | BOOK |
+| Messenger figures (second score marker) | 6 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Score track | replaces: Each scoring moves your normal OR your messenger marker; both are added before final scoring | missing |  |
+| Scoring | adds: Ending alone on 0 or a multiple of 5 draws a message: do it or take 2; card goes to the bottom | missing |  |
+| Message 1 | adds: Score your least valuable road you stand on, as at game end; stay | missing |  |
+| Message 2 | adds: Same for your least valuable town | missing |  |
+| Message 3 | adds: Same for your least valuable monastery | missing |  |
+| Message 4 | adds: Draw and place one more tile with a figure | missing |  |
+| Message 5 | adds: 2 per banner in towns where you have a knight | missing |  |
+| Message 6 | adds: 2 per knight | missing |  |
+| Message 7 | adds: 2 per farmer | missing |  |
+| Message 8 | adds: Score one of your features as at game end for you alone and take the follower back (may decline points) | missing |  |
+| With x2 | combination: Tavern road/basilica town unfinished count 0 in messages; champion counts 1 in messages 6 and 7 | missing |  |
+| With x3 | combination: Each half of a double turn may draw | missing |  |
+
+### River crossings by ferry (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Lake tiles | 8 | 0 | missing | BOOK |
+| Ferries | 8 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: A traveller on a new lake tile: also lay a ferry joining 2 of its road ends; the others end there | missing |  |
+| Road | adds: When you extend a road with a ferry you may re-lay the nearest one (two if the road goes two ways); once per ferry per turn; finished roads can reopen | missing |  |
+| Turn order | replaces: Tile, figure, place ferry, move ferry, score | missing |  |
+| With x2/x3 | combination: Lake tiles of x2 are not ferry lakes; moving a ferry gives no double turn | missing |  |
+
+### Gold mines (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Gold tiles | 8 | 0 | missing | BOOK |
+| Gold bars | 16 | 0 | missing | BOOK |
+| Value table tile | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a gold tile put 1 bar on it and 1 on a neighbour | missing |  |
+| Scoring | adds: Whoever controls a finished feature takes all bars on its tiles (monastery: 3x3); ties take one each in turn, active first | missing |  |
+| Final scoring | adds: Unclaimed bars are dropped; each bar worth 1 (1-3 bars), 2 (4-6), 3 (7-9), 4 (10+) | missing |  |
+
+### Mage and witch (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Marked tiles | 8 | 0 | missing | BOOK |
+| Mage | 1 | 0 | missing | BOOK |
+| Witch | 1 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a marked tile you must first put or move mage or witch onto an unfinished road or town, never both on one; none possible: remove one | missing |  |
+| Feature score | exception: Mage: +1 per tile; witch: half, rounded up (after tavern/basilica bonus); then that figure leaves | missing |  |
+| Final scoring | combination: Same; an unfinished tavern road with mage pays 1 per tile; no banners for the mage | missing |  |
+
+### Road robbers (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bag tiles | 8 | 0 | missing | BOOK |
+| Robber figures, 6 colours | 6 | 0 | missing | BOOK |
+| Field-sign bonus tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: On a bag tile put your robber on a track square with another player's marker (or move it); the next player without a robber out does the same | missing |  |
+| Scoring | adds: When that marker moves you also score half, rounded up; robber goes home; compulsory; own points cannot be stolen; stolen points cannot be stolen again | missing |  |
+| Final scoring | adds: Robber still on the track: 3 | missing |  |
+| With x25 | combination: Robbed points can trigger a message | missing |  |
+
+### Field signs (second set) (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: After a marked tile the active player picks for all, from the left, self last: add one follower beside one of your own of the marked kind, or take one of that kind home | missing |  |
+| Kinds | adds: Pitchfork: farmers; club: travellers; shield: knights. Who has none is skipped | missing |  |
+| Shapes | adds: The shapes cut roads and fields and take no follower | missing |  |
+
+### Compass roses (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Compass tiles | 6 | 0 | missing | LIST |
+| of these: compass start tile | 1 | 0 | missing | LIST |
+| of these: quarter compass tiles | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Start tile | replaces: The compass tile starts and splits the table into 4 quarters (its row and column count for both) | missing |  |
+| Scoring | adds: A quarter tile placed in its own quarter scores its placer 3 at once | missing |  |
+| Compass tile drawn later | adds: It becomes the new centre | missing |  |
+| Magazine printing | replaces: Only north/south halves | missing |  |
+
+### Little buildings (magazine set) (2012, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Building tokens (6 houses, 6 towers, 6 sheds) | 18 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Shared out evenly, rest back | missing |  |
+| Place a follower | adds: Or lay one building on the new tile | missing |  |
+| Scoring | adds: Each building on a tile of a scored road, town, field or 3x3 monastery adds 1, also at game end; variant: tower 3, house 2, shed 1 | missing |  |
+
+### The besiegers (2013, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | exception: Besieged: 1 per tile and banner (basilica 2) | missing |  |
+| End | exception: Unfinished besieged town 0 | missing |  |
+| Farmers | exception: A finished besieged town pays double | missing |  |
+| Turn | adds: A monastery touching a besieger tile lets one knight go home at turn end | missing |  |
+
+### Hills, flocks and vineyards (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 18 | 0 | missing | BOOK |
+| of these: hill tiles (8), vineyards (8), monasteries (2): split per online summary | 18 | 0 | missing | LIST |
+| Flock tokens | 18 | 0 | missing | BOOK |
+| of these: 1 sheep | 4 | 0 | missing | BOOK |
+| of these: 2 sheep | 5 | 0 | missing | BOOK |
+| of these: 3 sheep | 5 | 0 | missing | BOOK |
+| of these: 4 sheep | 2 | 0 | missing | BOOK |
+| of these: wolf | 2 | 0 | missing | BOOK |
+| Bag | 1 | 0 | missing | BOOK |
+| Shepherds | 6 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: Or a shepherd on a field of the new tile (farmer may be there; no second shepherd): draw a token at once; wolf: back in the bag and shepherd home | missing |  |
+| Turn | adds: When you extend your shepherd's field: after your figure either draw again (wolf loses the flock) or drive home: score the sheep shown | missing |  |
+| Joined flocks | adds: Wolf empties all; driving home pays every shepherd of the field the whole total | missing |  |
+| Closed field | adds: A field fully closed by roads and towns drives home at once | missing |  |
+| Final scoring | adds: Flocks still out score 0 | missing |  |
+| Draw a tile | adds: A hill tile gets a second unseen tile under it (that tile is out of the game) | missing |  |
+| Majority | exception: Tie on a feature with a follower on its hill tile: the hill player alone scores (also at the end, farmers too) | missing |  |
+| Monastery 9 | adds: +3 per vineyard on the 8 round it, finished monasteries only; not on gardens or an early abbot | missing |  |
+| With x2/x3/x11/x41 | combination: Champion, hog, granary, showmaster share fields with a shepherd; champion, cart, reeve (with banners), showmaster use hills | missing |  |
+| With x7 | combination: Wyrm eats only the shepherd on its tile with that flock; no sprite on a shepherd | missing |  |
+| With x9 | combination: Shepherds cannot be captured | missing |  |
+| With x11 | combination: No abbey under a hill; hill at a granary corner does nothing; abbeys use vineyards | missing |  |
+| With x17 | combination: Bridges and keeps may be on hills; at auction the hidden tile is drawn only when placing | missing |  |
+
+### Famous monasteries (first country set) (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Monastery tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monastery | adds: Place as monk (normal) or as abbot (lying marker), decided when placing | missing |  |
+| Final scoring | exception: Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game | missing |  |
+| With x17/x12 | combination: An abbot monastery never counts as finished (no keep pay, no duel) | missing |  |
+
+### Famous monasteries (second country set) (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Monastery tiles | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Monastery | adds: Place as monk (normal) or as abbot (lying marker), decided when placing | missing |  |
+| Final scoring | exception: Abbot: 1 for the tile plus 1 per unbroken tile in its row and column in all 4 directions; never returns during the game | missing |  |
+| With x17/x12 | combination: An abbot monastery never counts as finished (no keep pay, no duel) | missing |  |
+
+### Half tiles (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Triangle tiles, magazine set | 12 | 0 | missing | LIST |
+| Triangle tiles, shop set | 12 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Each player holds 2 triangle tiles | missing |  |
+| Draw a tile | replaces: Instead you may play one of your triangles; a short side (or long to long) must touch; long side never against a square tile | missing |  |
+| Monastery | exception: Triangles count as tiles; two in one square count once | missing |  |
+| Game end | replaces: After the turn with the last square tile; unplayed triangles are lost | missing |  |
+
+### City festival promo (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 3 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished town | adds: With the congress hall: majority +3 | missing |  |
+| Churches | adds: Score as monasteries; then the player with most followers on the 3x3 gets 3 more (ties all) | missing |  |
+
+### Fair promo tile (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tile | 1 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules | adds: No rules of its own | not public: compilation: the tile came without rules |  |
+
+### Lookout towers (2014, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles (one summary says 12 in parts, 6 in set-up) | 12 | 0 | missing | LIST |
+| Kinds of bonus | 5 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a follower | adds: On the tower tile as road, town or field follower, never on the tower | missing |  |
+| Scoring | adds: When your road or town with a follower on the tower tile finishes, you also score the tower over its 3x3: 2 per follower, or 2 per banner, or 3 per monastery, or 1 per tile with a road, or 1 per tile with town; farmers never trigger | missing |  |
+
+### The big tent (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 20 | 0 | missing | LIST |
+| of these: circus tiles | 12 | 0 | missing | LIST |
+| of these: acrobat tiles | 8 | 0 | missing | LIST |
+| Animal tokens | 16 | 0 | missing | LIST |
+| of these: worth 7 | 1 | 0 | missing | LIST |
+| of these: worth 6 | 2 | 0 | missing | LIST |
+| of these: worth 5 | 3 | 0 | missing | LIST |
+| of these: worth 4 | 5 | 0 | missing | LIST |
+| of these: worth 3 | 4 | 0 | missing | LIST |
+| of these: worth 1 | 1 | 0 | missing | LIST |
+| Tent | 1 | 0 | missing | LIST |
+| Showmaster figures | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: Animal tokens stacked face down; each player gets a showmaster | missing |  |
+| Circus tile | adds: First one gets a hidden token and the tent; no follower on the circus spot; spots close roads and cut fields | missing |  |
+| Turn | adds: Next circus tile: score finished features, reveal the token, each figure on the 3x3 round the tent scores its value and stays; tent moves to the new tile with a new token; once more before final scoring | missing |  |
+| Place a follower | adds: Acrobat tile has 2 spots; also usable when you later place next to it; a third on top completes the stack (mixed colours, followers only) | missing |  |
+| Turn | adds: Instead of placing, score any full stack: 5 per acrobat to its owner | missing |  |
+| Final scoring | adds: Every acrobat 5 | missing |  |
+| Majority | adds: Showmaster works as a follower; when scored or at the end also 2 per circus/acrobat tile on or round it, even without the majority; never an acrobat | missing |  |
+| With x2/x3/x11 | combination: Champion, abbot, cart, reeve score at the circus; mason, hog, granary, shepherd do not | missing |  |
+| With x17 | combination: Keep figures score if part of the keep is in the 3x3; a stack does not pay a keep; bridges as in x17 | missing |  |
+
+### Fair-city markets (2017, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-size tiles | 4 | 0 | missing | LIST |
+| Rules | not public | 0 | not public: searched the web (shop listings only) | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Final scoring | adds: Followers moved to market quarters score at game end | not public: only a one-line summary found |  |
+
+### Orchards (2018, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Tree tiles | 6 | 0 | missing | BOOK |
+| Fruit tokens (values 5,4,3,2 for each of 6 fruits) | 24 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: A tree tile gets 4 tokens of one fruit | missing |  |
+| Turn | adds: Follower on the tree tile, or later on a tile next to it (also diagonal): harvest (score the top token and keep it) or sell 1-4 tokens of different fruit for 3/6/10/15 | missing |  |
+| Final scoring | adds: Each unsold token 1 | missing |  |
+| Combinations | exception: Made for the base box; none official | missing |  |
+
+### Toll houses (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 6 | 0 | missing | LIST |
+| Toll tokens | 6 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Road | adds: Toll crossroads | not public: searched the web and publisher pages; only counts from an encyclopedia |  |
+
+### Country maps (2019, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Map sheets (sold singly, several countries) | not public | 0 | not public: count of maps not in the general sheet | BOOK |
+| Map markers | 30 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Map is open | replaces: Tiles only on printed squares; start with tiles on at least 2 marked start squares | missing |  |
+| 7 followers | replaces: 9 per player suggested | missing |  |
+| Scoring | adds: Extra per-country rules with markers | not public: per-map sheets not opened |  |
+
+### Peasant risings (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 12 | 0 | missing | BOOK |
+| of these: town sign | 5 | 0 | missing | BOOK |
+| of these: road sign | 4 | 0 | missing | BOOK |
+| of these: monastery sign | 3 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: 3 of the 12 go back unseen | missing |  |
+| Draw | adds: A rising tile: from the active player on, each sends home all own unprotected followers on that feature kind and scores 2 per protected one; stops after the first player who had to return one | missing |  |
+| Place a follower | adds: May lie down to be protected; farmers are never hit; protection ends when scored | missing |  |
+
+### Gift cards (2020, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Cards | 25 | 0 | missing | BOOK |
+| 5 kinds x 5 cards | 5 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Place a tile | adds: If your tile adds to another player's road or town, draw 1 card (max 1); before placing on a later turn you may play exactly 1 | missing |  |
+| Cards: synod | adds: A follower from supply onto any unfinished monastery, even occupied | missing |  |
+| Cards: road sweeper | adds: Score any unfinished road now; the follower goes home | missing |  |
+| Cards: cash out | adds: Take back one of your followers and score 2 per follower on that feature | missing |  |
+| Cards: change of front and take two | adds: Effects are on the second page (German/English) | not public: sheet page not read in full |  |
+
+### Signposts (2021, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles (each shows 2 of 3 sign types) | 12 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Finished road | adds: Also score signs the road obeys on the next tile (left, straight, right): 1 each if one type, 2 if two, 3 if all three; a road ending on the next tile does not count | missing |  |
+| Final scoring | adds: 1 per correct sign on your roads | missing |  |
+| Combinations | exception: None official | missing |  |
+
+### Wagers (2022, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Bookmaker tiles | 10 | 0 | missing | LIST |
+| Chips | 36 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Turn | adds: Betting | not public: searched the web; rule sheet exists, not found |  |
+
+### Fog and ghosts (stand-alone) (2023, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Land tiles | 60 | 0 | missing | LIST |
+| Guards | 30 | 0 | missing | LIST |
+| Ghosts | 15 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Game | replaces: Cooperative or competitive stand-alone game, can be mixed with the base | not public: rules not collected: a different game |  |
+
+### Other promo tiles and regional sets (after 2014) (2015, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Fair, magazine and country promos, building sets, sheds | not public | 0 | not public: no open complete list: the two fan wikis refused (bot wall, payment wall); encyclopedia page lists none | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Rules | adds: Unknown | not public: as above |  |
 
 
 ## emberclimb
@@ -1131,12 +2087,12 @@ Things and rules: how many are in with the published number and function. A box 
 | Workers per player colour (2 at start + 1 + 1 + 2) | 6 | 6 | in: test: logic-test.js R201 | BOOK |
 | Player colours | 4 | 4 | in: test: logic-test.js R201 | BOOK |
 | Kinds of goods (twig, resin, pebble, berry) | 4 | 4 | in: test: logic-test.js R15 | BOOK |
-| Twig tokens | 30 | None | ours: digital counter; the book says substitute when a pile runs out | BOOK |
-| Berry tokens | 30 | None | ours: digital counter | BOOK |
-| Resin tokens | 25 | None | ours: digital counter | BOOK |
-| Pebble tokens | 20 | None | ours: digital counter | BOOK |
-| Point tokens (20 of value 1, 10 of value 3) | 30 | None | ours: digital counter | BOOK |
-| Occupied tokens | 20 | None | ours: a mark on the card, no supply limit | BOOK |
+| Twig tokens | 30 | digital | ours: digital counter; the book says substitute when a pile runs out | BOOK |
+| Berry tokens | 30 | digital | ours: digital counter | BOOK |
+| Resin tokens | 25 | digital | ours: digital counter | BOOK |
+| Pebble tokens | 20 | digital | ours: digital counter | BOOK |
+| Point tokens (20 of value 1, 10 of value 3) | 30 | digital | ours: digital counter | BOOK |
+| Occupied tokens | 20 | digital | ours: a mark on the card, no supply limit | BOOK |
 | Eight-sided die (solo) | 1 | 1 | in: test: logic-test.js R171 | BOOK |
 | Main board | 1 | 1 | ours: our own picture, same places | BOOK |
 | Great tree stand-up piece | 1 | 1 | ours: our own drawing; events and season workers shown on screen | BOOK |
@@ -1376,17 +2332,17 @@ Things and rules: how many are in with the published number and function. A box 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Cards in the pack | 3 | 0 | missing | BOOK |
-| Schemer the Robber: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) | 1 | 0 | missing | BOOK |
-| Schemer the Ruler: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) | 1 | 0 | missing | BOOK |
-| Schemer the Rowdy: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card | 1 | 0 | missing | BOOK |
+| X1 card 1: free by an occupied token on any building of yours; on play trade your whole hand with one opponent (allowed with an empty hand) | 1 | 0 | missing | BOOK |
+| X1 card 2: free by an occupied token on a purple building; at end 1 pt per event achieved by one chosen opponent (they keep theirs) | 1 | 0 | missing | BOOK |
+| X1 card 3: free by an occupied token on a green building; steal a green card from a rival city and activate it, put this card in their city where it makes them discard 2 cards; stolen cellar keeps goods; a stolen paired spouse card does not share; never a renowned card | 1 | 0 | missing | BOOK |
 | Cost and points of the three cards | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Deck of 128 | adds: the 3 cards may be shuffled in | missing |  |
-| A card is always played into your own city | exception: the Rowdy moves into the robbed opponent city after its theft | missing |  |
+| A card is always played into your own city | exception: schemer card 3 moves into the robbed opponent city after its theft | missing |  |
 | A rival city card stays put | exception: one card can be taken from a rival city | missing |  |
-| Solo with the spider queen (x10) | combination: Rowdy used by her takes your highest-value green card even with a full city, goes to your city, you discard 2; if you play Rowdy into her city it takes one green card, she discards 2 (1 pt token per card discarded) and it never fires again; Robber: she first discards down to 8 at random, renowned cards go back to her; Ruler counts in her score | missing |  |
+| Solo with the spider queen (x10) | combination: Card 3 used by her takes your highest-value green card even with a full city, goes to your city, you discard 2; if you play card 3 into her city it takes one green card, she discards 2 (1 pt token per card discarded) and it never fires again; card 1: she first discards down to 8 at random, renowned cards go back to her; card 2 counts in her score | missing |  |
 
 ### Fairground news cards (2019, off by default): not started
 
@@ -1395,12 +2351,12 @@ Things and rules: how many are in with the published number and function. A box 
 | Cards in the set | 15 | 0 | missing | BOOK |
 | Distinct cards | 6 | 0 | missing | BOOK |
 | Copies, cost, colour and points of each | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Fair: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) | None | 0 | missing | BOOK |
-| Newssheet: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more | None | 0 | missing | BOOK |
-| Fire juggler: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them | None | 0 | missing | BOOK |
-| Ball champion: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) | None | 0 | missing | BOOK |
-| Ball ground: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards | None | 0 | missing | BOOK |
-| Town crier: green: may give 2 cards to an opponent for 3 point tokens | None | 0 | missing | BOOK |
+| X2 card 1: green: draw 1 per green card in your city, or gain 1 good per pair of green cards (not counting itself) | None | 0 | missing | BOOK |
+| X2 card 2: each event you achieve puts 1 point token on it; with 3 or more at game end gain 3 more | None | 0 | missing | BOOK |
+| X2 card 3: on play choose a printed option; the second: pay 1 twig per card revealed, as often as you like; revealed base points 6 or more gives 6 point tokens; discard them | None | 0 | missing | BOOK |
+| X2 card 4: all champions in your city share one space; each is worth 2 extra per other champion (three total 18) | None | 0 | missing | BOOK |
+| X2 card 5: worker spot: name a non-green colour, draw 4, any match gives 3 point tokens; keep the cards | None | 0 | missing | BOOK |
+| X2 card 6: green: may give 2 cards to an opponent for 3 point tokens | None | 0 | missing | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -1413,16 +2369,16 @@ Things and rules: how many are in with the published number and function. A box 
 | Thing | Published | Ours | State | Source |
 |---|---|---|---|---|
 | Renowned cards (5 critters, 5 buildings) | 10 | 0 | missing | BOOK |
-| Skydiver Windfall: on play: play 1 card from hand or Meadow worth up to 3 pts free | 1 | 0 | missing | BOOK |
-| Seer: draw 2 after you play a critter; 1 good after you play a building | 1 | 0 | missing | BOOK |
-| Young queen: worker spot: achieve an event without its requirements; no second worker on the event | 1 | 0 | missing | BOOK |
-| Night poet: green: discard any hand cards, then draw to your hand limit | 1 | 0 | missing | BOOK |
-| Bobtail monarch: end: 2 pts per basic event and 3 per special event you achieved | 1 | 0 | missing | BOOK |
-| Sky bridge: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded | 1 | 0 | missing | BOOK |
-| Founder market: green: gain 2 goods of any kind | 1 | 0 | missing | BOOK |
-| Opera house: end: 2 pts per unique critter in your city | 1 | 0 | missing | BOOK |
-| Silver spring: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded | 1 | 0 | missing | BOOK |
-| Green seed tavern: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens | 1 | 0 | missing | BOOK |
+| X3 card 1: on play: play 1 card from hand or Meadow worth up to 3 pts free | 1 | 0 | missing | BOOK |
+| X3 card 2: draw 2 after you play a critter; 1 good after you play a building | 1 | 0 | missing | BOOK |
+| X3 card 3: worker spot: achieve an event without its requirements; no second worker on the event | 1 | 0 | missing | BOOK |
+| X3 card 4: green: discard any hand cards, then draw to your hand limit | 1 | 0 | missing | BOOK |
+| X3 card 5: end: 2 pts per basic event and 3 per special event you achieved | 1 | 0 | missing | BOOK |
+| X3 card 6: a building may be played over it for 3 less; it then also counts that building's printed points; the card on top can never be discarded | 1 | 0 | missing | BOOK |
+| X3 card 7: green: gain 2 goods of any kind | 1 | 0 | missing | BOOK |
+| X3 card 8: end: 2 pts per unique critter in your city | 1 | 0 | missing | BOOK |
+| X3 card 9: played under one of your buildings: gain that building's cost and draw 2; the building on top can never be discarded | 1 | 0 | missing | BOOK |
+| X3 card 10: worker spot open to all: play a card for 4 fewer goods; visitor gives you 2 point tokens | 1 | 0 | missing | BOOK |
 | Cost, points and named home card of each | None | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
 
 | Rule | Change by this box | State | Test |
@@ -1452,48 +2408,48 @@ Things and rules: how many are in with the published number and function. A box 
 | New deck cards | 20 | 0 | missing | BOOK |
 | New special events | 6 | 0 | missing | BOOK |
 | New forest places | 4 | 0 | missing | BOOK |
-| Bell: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | missing | BOOK |
-| Compass: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | missing | BOOK |
-| Gilded book: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | missing | BOOK |
-| Hourglass: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | missing | BOOK |
-| Key to the city: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | missing | BOOK |
-| Masque: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | missing | BOOK |
-| Mirror: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | missing | BOOK |
-| Scales: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | missing | BOOK |
-| Sea-glass amulet: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | missing | BOOK |
-| Spyglass: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | missing | BOOK |
-| Sundial: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | missing | BOOK |
-| Tiara: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | missing | BOOK |
-| Gardener citizen: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | missing | LIST |
-| Artist citizen: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| Constable citizen: 2 governance cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| Inventor citizen: 2 travelers: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| Explorer citizen: 2 destination cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| Elder citizen: 1 purple card: 1 token + 1 pearl | 1 | 0 | missing | LIST |
-| Ballroom: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| Watermill: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | missing | LIST |
-| Observatory: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | missing | LIST |
-| Water market: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| Great hall: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | missing | LIST |
-| Water gardens: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | missing | LIST |
-| Great work I: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | missing | LIST |
-| Great work II: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | missing | LIST |
-| Great work III: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | missing | LIST |
-| Great work IV: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | missing | LIST |
-| River arch: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | missing | LIST |
-| Harbour: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | missing | LIST |
-| Messenger: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | missing | LIST |
-| Boatwright: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | missing | LIST |
-| Pirate: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | missing | LIST |
-| Pirate ship: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | missing | LIST |
-| Ferry: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | missing | LIST |
-| Ferry ferret: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | missing | LIST |
-| River race: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | missing | LIST |
-| Romantic cruise: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | missing | LIST |
-| Marked spot: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | missing | LIST |
-| Riverside resort: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | missing | LIST |
-| Masked ball invitations: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | missing | LIST |
-| Sunken treasure: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | missing | LIST |
+| X4 keepsake 1: pay 1 pearl; now: 3 berries and draw 1 per critter in your city; end: 1 pt per 2 critters | 1 | 0 | missing | BOOK |
+| X4 keepsake 2: pay 1 pearl; now: reactivate 2 different travelers (a ruin replays as new; the jester may move; the messenger may move); end: 1 pt per traveler | 1 | 0 | missing | BOOK |
+| X4 keepsake 3: pay 1 pearl; now: gain goods equal to the cost of one governance card of yours; end: 1 pt per governance card | 1 | 0 | missing | BOOK |
+| X4 keepsake 4: pay 1 pearl; now: use any forest place even if occupied, plus 1 good; end: 1 pt per destination card | 1 | 0 | missing | BOOK |
+| X4 keepsake 5: pay 1 pearl; now: 2 goods and draw 1 per building in your city; end: 1 pt per 2 buildings | 1 | 0 | missing | BOOK |
+| X4 keepsake 6: pay 1 pearl; now: play 1 card worth up to 3 pts free; end: 1 pt per 3 point tokens (tokens on cards count) | 1 | 0 | missing | BOOK |
+| X4 keepsake 7: pay 1 pearl; now: copy the effect of a keepsake an opponent already played; not in solo; end: 1 pt per card colour in your city, max 5 | 1 | 0 | missing | BOOK |
+| X4 keepsake 8: pay 1 pearl; now: discard up to 4 cards, 1 good each; end: 1 pt per card left in hand, max 5 | 1 | 0 | missing | BOOK |
+| X4 keepsake 9: pay 1 pearl; now: 3 goods, 2 cards, 1 point token; end: 3 pts | 1 | 0 | missing | BOOK |
+| X4 keepsake 10: pay 1 pearl; now: 1 good, 1 card, 1 pearl (pay the pearl first); end: 3 pts per great work you built | 1 | 0 | missing | BOOK |
+| X4 keepsake 11: pay 1 pearl; now: activate up to 3 of your green cards; end: 1 pt per 2 green cards | 1 | 0 | missing | BOOK |
+| X4 keepsake 12: pay 1 pearl; now: 1 good per purple card in your city; end: 1 pt per purple card | 1 | 0 | missing | BOOK |
+| X4 river card 1: reveal and discard 3 green cards: 1 point token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 2: 3 cards of different colours: 1 token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 3: 2 governance cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 4: 2 travelers: 1 token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 5: 2 destination cards: 1 token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 6: 1 purple card: 1 token + 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 7: pay 1 point token + 1 resin: draw 3, 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 8: 1 token + 1 twig: draw 2, 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 9: 1 token + 1 any good: draw 2 from the Meadow, 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 10: 1 token + 1 any good: draw 3, 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 11: 1 token + 1 pebble: draw 4, 1 pearl | 1 | 0 | missing | LIST |
+| X4 river card 12: 1 token + 1 berry: draw 3, 1 pearl | 1 | 0 | missing | LIST |
+| X4 great work 1: cost 1 twig 1 resin 1 pebble 2 pearls, discard 2 cards; 10 pts | 1 | 0 | missing | LIST |
+| X4 great work 2: cost 2 twig 2 resin 2 pebble 2 pearls, discard 2; 15 pts | 1 | 0 | missing | LIST |
+| X4 great work 3: cost 2 twig 2 resin 2 pebble 3 pearls, discard 3; 20 pts | 1 | 0 | missing | LIST |
+| X4 great work 4: cost 3 twig 3 resin 3 pebble 3 pearls, discard 3; 25 pts | 1 | 0 | missing | LIST |
+| X4 card 1: blue building, 2 twig 1 pebble, 1 pt, unique; hand limit +1 per pearl you hold; each pearl gained draws 2 | 2 | 0 | missing | LIST |
+| X4 card 2: green building, 3 twig 1 resin 1 pebble, 3 pts, unique; on play and production: with 2+ pearls gain 2 any goods | 2 | 0 | missing | LIST |
+| X4 card 3: tan critter, 2 berry, 0 pts, common; played under one of your buildings: 1 point token and 1 card; takes that building colour for river visits, otherwise a tan traveler; moves to another building if it leaves | 3 | 0 | missing | LIST |
+| X4 card 4: purple critter, 4 berry, 2 pts, unique; end: 1 pt per card of this box in your city, itself included | 2 | 0 | missing | LIST |
+| X4 card 5: tan critter, 3 berry, 1 pt, common; discard up to 4, draw and reveal as many; total base value 7+ gives 1 pearl; keep them; takes no city space | 3 | 0 | missing | LIST |
+| X4 card 6: red building, free, 0 pts, common; put a worker on it and move card and worker to a rival city: 1 good + 1 token per pearl that rival has, max 3; rival may use it after you recall | 3 | 0 | missing | LIST |
+| X4 card 7: red building, 2 twig 2 resin, 2 pts, unique; your frog only: copy any revealed river card even if occupied or unmet; 1 token when an opponent visits | 3 | 0 | missing | LIST |
+| X4 card 8: green critter, 3 berry, 1 pt, unique; on play and production: with 2+ pearls gain 2 point tokens | 2 | 0 | missing | LIST |
+| X4 special event 1: needs Ferry ferret + Kindling Raft; 4 pts; tuck one of the two: ferret 2 tokens, raft 2 any goods | 1 | 0 | missing | LIST |
+| X4 special event 2: needs Ferry + Goodman Vole; search the deck for a Goodwife and play it free, or 5 pts | 1 | 0 | missing | LIST |
+| X4 special event 3: needs Pirate ship + Hoard Cellar; 1 point token per good on the cellar, up to 6 | 1 | 0 | missing | LIST |
+| X4 special event 4: needs Harbour + Hostler Hedgehog; tuck up to 3 critters from the Meadow; 2 pts each | 1 | 0 | missing | LIST |
+| X4 special event 5: needs Messenger + Midsummer Green; give up to 6 cards to opponents, 1 pt each | 1 | 0 | missing | LIST |
+| X4 special event 6: needs Pirate + Pulley Lift; play 1 Meadow card worth up to 3 pts free | 1 | 0 | missing | LIST |
 | Forest place A: 2 pebbles and 1 card | 1 | 0 | missing | LIST |
 | Forest place B: 1 resin + 1 pebble, or draw 4 | 1 | 0 | missing | LIST |
 | Forest place C: 1 berry, 1 pebble, 1 card | 1 | 0 | missing | LIST |
@@ -1561,15 +2517,15 @@ Things and rules: how many are in with the published number and function. A box 
 | Forest place F: 3 resin | 1 | 0 | missing | LIST |
 | Forest place G: 2 resin or 2 berries | 1 | 0 | missing | BOOK |
 | Forest place H: pay the full 3 twigs, gain 3 any goods | 1 | 0 | missing | BOOK |
-| Building renaissance: needs 4 unique buildings; 5 pts | 1 | 0 | missing | LIST |
-| Arts and music feast: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | missing | LIST |
-| Lodging guild: needs 5 common buildings; 5 pts | 1 | 0 | missing | LIST |
-| City holiday: needs 5 common critters; 5 pts | 1 | 0 | missing | LIST |
-| Elders gathering: needs 4 unique critters; 5 pts | 1 | 0 | missing | LIST |
-| Royal road: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | missing | LIST |
-| Pie contest: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | missing | LIST |
-| Royal wedding: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | missing | LIST |
-| Statues: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | missing | LIST |
+| X6 special event 1: needs 4 unique buildings; 5 pts | 1 | 0 | missing | LIST |
+| X6 special event 2: needs 4 destination cards, pay 2 resin; 6 pts | 1 | 0 | missing | LIST |
+| X6 special event 3: needs 5 common buildings; 5 pts | 1 | 0 | missing | LIST |
+| X6 special event 4: needs 5 common critters; 5 pts | 1 | 0 | missing | LIST |
+| X6 special event 5: needs 4 unique critters; 5 pts | 1 | 0 | missing | LIST |
+| X6 special event 6: needs 4 travelers, pay 2 twigs; 6 pts | 1 | 0 | missing | LIST |
+| X6 special event 7: needs 5 green cards, pay 2 berries; 6 pts | 1 | 0 | missing | LIST |
+| X6 special event 8: needs 4 purple cards, discard 3 cards; 6 pts | 1 | 0 | missing | LIST |
+| X6 special event 9: needs 4 governance cards, pay 1 pebble; 6 pts | 1 | 0 | missing | LIST |
 | Axolotl power: one any-good token on each basic place; take it when you visit; each usable once | 1 | 0 | missing | BOOK |
 | Cardinal power: hand limit +2; after any draw you may draw 1 more | 1 | 0 | missing | BOOK |
 | Fox power: instead of a forest place you may use any non-permanent place where a rival worker is (incl. rival destination cards) | 1 | 0 | missing | BOOK |
@@ -1624,51 +2580,51 @@ Things and rules: how many are in with the published number and function. A box 
 | Frog ambassador | 1 | 0 | missing | BOOK |
 | Saddles (1 spare) | 6 | 0 | missing | BOOK |
 | Cost and points of each of the 24 map tiles | 24 | 0 | not public: shown only as pictures on the tiles; not listed in the book or web search | BOOK |
-| Weather (winter): Blizzard: 1 good less from a forest place (not cards) | 1 | 0 | missing | BOOK |
-| Weather (winter): Thick fog: 1 extra good to play a card from hand; free plays stay free | 1 | 0 | missing | BOOK |
-| Weather (winter): Freezing rain: no forest places (Lizard own places still open) | 1 | 0 | missing | BOOK |
-| Weather (spring): Heavy rain: 1 good or card less at basic places | 1 | 0 | missing | BOOK |
-| Weather (spring): Lightning: buildings cost 1 extra good even with a card ability | 1 | 0 | missing | BOOK |
-| Weather (spring): Strong wind: after each card played into your city discard 1 | 1 | 0 | missing | BOOK |
-| Weather (summer): Drought: green cards do not fire when played | 1 | 0 | missing | BOOK |
-| Weather (summer): Heat wave: critters cost 1 extra berry even with an ability | 1 | 0 | missing | BOOK |
-| Weather (summer): Whirlwind: no playing from the Meadow (drawing into hand is fine) | 1 | 0 | missing | BOOK |
-| Weather (autumn): Flood: each Meadow card costs 1 extra good | 1 | 0 | missing | BOOK |
-| Weather (autumn): Hail: after a basic or forest visit discard 1 | 1 | 0 | missing | BOOK |
-| Weather (autumn): Wildfire: at autumn Prepare one worker stays on the card for good | 1 | 0 | missing | BOOK |
-| Find (foothills): Digger: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | missing | BOOK |
-| Find (foothills): Map caravan: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | missing | BOOK |
-| Find (foothills): Blossom trail: 4 pts with 3 purple cards | 1 | 0 | missing | BOOK |
-| Find (foothills): Gatherer: each berry gained draws 1 card | 1 | 0 | missing | BOOK |
-| Find (foothills): Sprout trail: 4 pts with 4 green cards | 1 | 0 | missing | BOOK |
-| Find (foothills): Map seller: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | missing | BOOK |
-| Find (foothills): Mist trail: 4 pts with 3 travelers | 1 | 0 | missing | BOOK |
-| Find (foothills): Star trail: 4 pts with 3 governance cards | 1 | 0 | missing | BOOK |
-| Find (foothills): Great beast: stone hoof: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | missing | BOOK |
-| Find (foothills): Sun trail: 4 pts with 3 destination cards | 1 | 0 | missing | BOOK |
-| Find (foothills): Guide: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | missing | BOOK |
-| Find (peaks): Old orchard: worker spot: 5 berries | 1 | 0 | missing | BOOK |
-| Find (peaks): Bell trail: 4 pts if you pay every map of your expedition | 1 | 0 | missing | BOOK |
-| Find (peaks): Cloud peak: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | missing | BOOK |
-| Find (peaks): Grey hideout: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | missing | BOOK |
-| Find (peaks): Great beast: honey paw: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | missing | BOOK |
-| Find (peaks): Great beast: mountain king: on a purple card of yours: goods equal to its base points | 1 | 0 | missing | BOOK |
-| Find (peaks): Deep mines: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | missing | BOOK |
-| Find (peaks): Spire ruins: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | missing | BOOK |
-| Find (peaks): Storm tower: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | missing | BOOK |
-| Find (peaks): Great beast: whisperer: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | missing | BOOK |
-| Find (peaks): Great beast: sky eagle: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | missing | BOOK |
-| Find (ridge): Bounty hunter: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | missing | BOOK |
-| Find (ridge): Cloud singer: same for a building | 1 | 0 | missing | BOOK |
-| Find (ridge): Blossom city: 6 pts, -1 per purple card | 1 | 0 | missing | BOOK |
-| Find (ridge): Wind trail: 4 pts with 2 events | 1 | 0 | missing | BOOK |
-| Find (ridge): Sprout city: 6, -1 per 2 green cards | 1 | 0 | missing | BOOK |
-| Find (ridge): Watch trail: 1 pt per journey point, max 7 | 1 | 0 | missing | BOOK |
-| Find (ridge): Mist city: 6, -1 per traveler | 1 | 0 | missing | BOOK |
-| Find (ridge): Snake pass: goes first in the expedition; costs 6 any goods | 1 | 0 | missing | BOOK |
-| Find (ridge): Sun city: 6, -1 per destination card | 1 | 0 | missing | BOOK |
-| Find (ridge): Star city: 6, -1 per governance card | 1 | 0 | missing | BOOK |
-| Find (ridge): Far shore: goes last; discard 6 cards | 1 | 0 | missing | BOOK |
+| Weather (winter): 1 good less from a forest place (not cards) | 1 | 0 | missing | BOOK |
+| Weather (winter): 1 extra good to play a card from hand; free plays stay free | 1 | 0 | missing | BOOK |
+| Weather (winter): no forest places (Lizard own places still open) | 1 | 0 | missing | BOOK |
+| Weather (spring): 1 good or card less at basic places | 1 | 0 | missing | BOOK |
+| Weather (spring): buildings cost 1 extra good even with a card ability | 1 | 0 | missing | BOOK |
+| Weather (spring): after each card played into your city discard 1 | 1 | 0 | missing | BOOK |
+| Weather (summer): green cards do not fire when played | 1 | 0 | missing | BOOK |
+| Weather (summer): critters cost 1 extra berry even with an ability | 1 | 0 | missing | BOOK |
+| Weather (summer): no playing from the Meadow (drawing into hand is fine) | 1 | 0 | missing | BOOK |
+| Weather (autumn): each Meadow card costs 1 extra good | 1 | 0 | missing | BOOK |
+| Weather (autumn): after a basic or forest visit discard 1 | 1 | 0 | missing | BOOK |
+| Weather (autumn): at autumn Prepare one worker stays on the card for good | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 1: tuck up to 3 buildings from hand or Meadow; later play one for 1 less good; not in hand limit | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 2: worker spot: draw 3, 1 good per worker there (max 1 each per player); visitor gives 1 token | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 3: 4 pts with 3 purple cards | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 4: each berry gained draws 1 card | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 5: 4 pts with 4 green cards | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 6: worker spot: draw up to hand limit from Meadow and/or discard pile, refill after; visitor gives 1 token | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 7: 4 pts with 3 travelers | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 8: 4 pts with 3 governance cards | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 9: may stay out at Prepare to use its place again, plus 1 card and 1 good | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 10: 4 pts with 3 destination cards | 1 | 0 | missing | BOOK |
+| X7 find card (foothills) 11: tuck up to 3 critters; later play one for 2 fewer berries | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 1: worker spot: 5 berries | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 2: 4 pts if you pay every map of your expedition | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 3: worker spot: discard 5 cards of 5 colours for 8 tokens | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 4: move a deployed worker here and use the place it left; counts as your action; 1 worker | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 5: if no berry from its placing, 1 berry per good gained there, max 3 | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 6: on a purple card of yours: goods equal to its base points | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 7: worker spot: reveal up to as many cards as your hand has room; draw them + 1 token each; any match with the Meadow loses all; visitor 1 token | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 8: worker spot: 3 goods of twig, resin, pebble | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 9: 3 face-up cards anyone may play like Meadow cards, refilled from deck; 1 token per rival play | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 10: ignores exclusive places (incl. destinations, forest, journey); not an achieved event | 1 | 0 | missing | BOOK |
+| X7 find card (peaks) 11: put on the deck to draw 3; while there draw 2 when a rival draws, may exceed hand limit then discard down; not in solo | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 1: name a critter, search the deck, take it even over the limit; shuffle | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 2: same for a building | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 3: 6 pts, -1 per purple card | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 4: 4 pts with 2 events | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 5: 6, -1 per 2 green cards | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 6: 1 pt per journey point, max 7 | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 7: 6, -1 per traveler | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 8: goes first in the expedition; costs 6 any goods | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 9: 6, -1 per destination card | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 10: 6, -1 per governance card | 1 | 0 | missing | BOOK |
+| X7 find card (ridge) 11: goes last; discard 6 cards | 1 | 0 | missing | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
@@ -1694,7 +2650,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Great beast figures | 3 | 0 | missing | LIST |
 | Worker sets (lizard, owl, mole; 6 each) | 18 | 0 | missing | LIST |
 | Saddles | 4 | 0 | missing | LIST |
-| Great beast: flame beak: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit | 1 | 0 | missing | LIST |
+| X8 card 1: draws from the discard pile; put onto the discard pile to draw 3; while there may take rivals' discards up to the hand limit | 1 | 0 | missing | LIST |
 | The other 2 great beasts and all 9 find cards | None | 0 | not public: searched rules mirrors and web search: listed, never described | LIST |
 
 | Rule | Change by this box | State | Test |
@@ -1720,41 +2676,41 @@ Things and rules: how many are in with the published number and function. A box 
 | Player power cards | 4 | 0 | missing | BOOK |
 | Critter figures | 24 | 0 | missing | BOOK |
 | Rewards on the 18 car tiles | 18 | 0 | not public: pictures only; not listed in book or web search | BOOK |
-| Sky balloon: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (a copied balloon may copy your own); not jester, main street, ruin or renowned | 3 | 0 | missing | LIST |
-| Baker: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | missing | LIST |
-| Bank: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | missing | LIST |
-| Chip smith: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | missing | LIST |
-| City hall: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| Conductor: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a conductor lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | missing | LIST |
-| Diplomat: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
-| Great wall: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | missing | LIST |
-| Freight car: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival car | 2 | 0 | missing | LIST |
-| Gardener: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | missing | LIST |
-| Greenhouse: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | missing | LIST |
-| Hotel: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | missing | LIST |
-| Inventor: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | missing | LIST |
-| Lamplighter: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | missing | LIST |
-| Library: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | missing | LIST |
-| Engine: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | missing | LIST |
-| Magician: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | missing | LIST |
-| Main street: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | missing | LIST |
-| Mayor: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | missing | LIST |
-| Miller: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | missing | LIST |
-| Museum: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | missing | LIST |
-| Photographer: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | missing | LIST |
-| Poet: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | missing | LIST |
-| Tea house: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | missing | LIST |
+| X9 card 1: tan building, 3 twig, 1 pts, golden token home: tan; on play copy a tan card in a rival city as yours (copying another of itself lets you copy your own); not jester, main street, ruin or renowned | 3 | 0 | missing | LIST |
+| X9 card 2: green critter, 3 berry, 2 pts, golden token home: green; end: 2 pts per leftover berry, max 6 | 2 | 0 | missing | LIST |
+| X9 card 3: purple building, 2 resin 2 pebble, 2 pts, golden token home: purple; on play and production 1 point token onto it; hand limit +1 per token on it | 2 | 0 | missing | LIST |
+| X9 card 4: red critter, 2 berry, 1 pts, golden token home: red; worker spot: activate 2 different green cards (not renowned) | 3 | 0 | missing | LIST |
+| X9 card 5: blue building, 2 twig 1 resin 1 pebble, 2 pts, golden token home: blue; after you play a building you may give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
+| X9 card 6: red critter, 3 berry, 2 pts, golden token home: unique; worker spot: copy a red card in a rival city; copying a card of this same kind lets you copy your own; not graveyard, shrine, cloister, pirate ship, renowned | 2 | 0 | missing | LIST |
+| X9 card 7: blue critter, 3 berry, 2 pts, golden token home: blue; after you play a critter give a rival 1 card (discard if all full): 1 token + 1 card | 2 | 0 | missing | LIST |
+| X9 card 8: purple building, 4 twig 4 resin 3 pebble, 6 pts, golden token home: purple; end: 2 pts per 5 filled spaces; takes no space; purple critters free onto it with a golden token | 2 | 0 | missing | LIST |
+| X9 card 9: building (colour see box), 1 twig 2 resin 2 pebble, 3 pts, golden token home: unique; on first play put 2 of each good on it; on play and production take any 2; leftovers are not yours; a copying mole takes 2 from a rival copy | 2 | 0 | missing | LIST |
+| X9 card 10: green critter, 3 berry, 1 pts, golden token home: green; on play activate up to 2 different green cards | 3 | 0 | missing | LIST |
+| X9 card 11: green building, 1 twig 2 resin, 2 pts, golden token home: green; may share a space with one allotment (1 per allotment); on play and production draw 1, plus 1 good when sharing | 3 | 0 | missing | LIST |
+| X9 card 12: red building, 2 twig 1 pebble, 1 pts, golden token home: tan; worker spot: play a card from hand for 3 fewer goods; rival visit gives 2 tokens; may play a renowned card; no other ability | 3 | 0 | missing | LIST |
+| X9 card 13: blue critter, 2 berry, 1 pts, golden token home: blue; discard from city when playing a card: up to 3 goods off; no other ability | 3 | 0 | missing | LIST |
+| X9 card 14: green critter, 1 berry, 1 pts, golden token home: common; on play and production draw 2 from deck, Meadow and/or station | 3 | 0 | missing | LIST |
+| X9 card 15: blue building, 2 twig 1 resin 1 pebble, 3 pts, golden token home: blue; end: 1 pt per card colour in your city (max 5) | 2 | 0 | missing | LIST |
+| X9 card 16: green building (colour see box), 2 twig 1 resin 1 pebble, 3 pts, golden token home: green; worker spot: play a station card for up to 3 fewer goods; no other ability | 2 | 0 | missing | LIST |
+| X9 card 17: red critter, 3 berry, 2 pts, golden token home: red; on play and production may discard another card of yours for 1 token + 1 good | 2 | 0 | missing | LIST |
+| X9 card 18: building, 1 pebble, 0 pts, golden token home: common; takes no space and gives one extra space; cannot be copied, removed or reactivated | 4 | 0 | missing | LIST |
+| X9 card 19: green critter, 4 berry, 1 pts, golden token home: unique; on play and production 1 token + 1 per 5 filled spaces | 2 | 0 | missing | LIST |
+| X9 card 20: critter, 3 berry, 2 pts, golden token home: purple; on play and production may pay 1 pebble for 3 tokens | 2 | 0 | missing | LIST |
+| X9 card 21: building, 1 twig 2 resin 1 pebble, 2 pts, golden token home: unique; after you play a card draw 2 | 2 | 0 | missing | LIST |
+| X9 card 22: purple critter, 4 berry, 2 pts, golden token home: purple; end: copy the bonus of one rival purple card, counted on your city | 2 | 0 | missing | LIST |
+| X9 card 23: tan critter, 3 berry, 0 pts, golden token home: common; on play name a colour, take all of it from the Meadow up to hand limit, 1 token each; refill its own spot first | 3 | 0 | missing | LIST |
+| X9 card 24: building, 2 twig 2 resin, 1 pts, golden token home: common; on play and production may give 1 card for 1 good + 1 card | 3 | 0 | missing | LIST |
 | Basic event: big city: 15 cards (shared-space and no-space cards count): 5 pts | 1 | 0 | missing | BOOK |
 | Basic event: high flight: 3 purple cards: 3 pts | 1 | 0 | missing | BOOK |
-| City jubilee: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | missing | LIST |
-| Great wall tower: needs 9 buildings; 5 pts | 1 | 0 | missing | LIST |
-| Lamp festival: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | missing | LIST |
-| Balloon race: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | missing | LIST |
-| Dance contest: needs 9 critters; 5 pts | 1 | 0 | missing | LIST |
-| Magic snow: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | missing | LIST |
-| Royal tea: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | missing | LIST |
-| Market boom: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | missing | LIST |
-| Sunflower parade: needs 3 events achieved; 5 pts | 1 | 0 | missing | LIST |
+| X9 special event 1: needs 10 cards in city; on claim 1 token per basic and 2 per special event, itself included | 1 | 0 | missing | LIST |
+| X9 special event 2: needs 9 buildings; 5 pts | 1 | 0 | missing | LIST |
+| X9 special event 3: needs 3 green + 2 traveler; 3 pts; discard up to 1 card per green card, 1 pt each | 1 | 0 | missing | LIST |
+| X9 special event 4: needs 2 traveler + 2 governance; 4 pts; discard per traveler, 1 pt each | 1 | 0 | missing | LIST |
+| X9 special event 5: needs 9 critters; 5 pts | 1 | 0 | missing | LIST |
+| X9 special event 6: needs 2 destination + 2 purple; 4 pts; discard per destination card | 1 | 0 | missing | LIST |
+| X9 special event 7: needs 2 purple + 3 green; 4 pts; discard per purple card | 1 | 0 | missing | LIST |
+| X9 special event 8: needs 2 governance + 2 destination; 4 pts; discard per governance card | 1 | 0 | missing | LIST |
+| X9 special event 9: needs 3 events achieved; 5 pts | 1 | 0 | missing | LIST |
 | Guest: 6 destination cards: 7 pts | 1 | 0 | missing | LIST |
 | Guest: 2 of each colour: 9 pts | 1 | 0 | missing | LIST |
 | Guest: 15 cards: 6 pts | 1 | 0 | missing | LIST |
@@ -1815,7 +2771,7 @@ Things and rules: how many are in with the published number and function. A box 
 | Solo rival | adds: your golden tokens: 1st nothing, 2nd 2 tokens, 3rd 3 tokens | missing |  |
 | Solo rival | adds: you use a ticket, die: 1 nothing, 2-3 1 token, 4-5 2, 6-7 he plays a card, 8 1 token and a card | missing |  |
 | Solo rival | adds: you play a reserved card: he plays a card, then reveal 4 deck cards, he also plays one matching its colour, discard the rest | missing |  |
-| Modules | combination: tickets, reservations, or the new cards alone (then remove both engine cards, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | missing |  |
+| Modules | combination: tickets, reservations, or the new cards alone (then remove both copies of the station-discount building, still 3 golden tokens) may be used without the station; full box advised without the river or mountain box | missing |  |
 
 ### The misty wood box (2022, off by default): not started
 
@@ -1840,86 +2796,86 @@ Things and rules: how many are in with the published number and function. A box 
 | Function of each of the 8 new allotment cards | 8 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
 | Actions printed on each of the 20 activity cards | 20 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
 | Cost, points and named home card of the 10 renowned cards and 5 founder cards | 15 | 0 | not public: face values not public: searched the publisher rule sheets (public copies), a fan data project and web search | BOOK |
-| Founder field: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | missing | BOOK |
-| Founder path: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | missing | BOOK |
-| Founder as king: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | missing | BOOK |
-| Founder as leader: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | missing | BOOK |
-| Founder as warrior: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | missing | BOOK |
-| Renowned: Great refiner: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | missing | BOOK |
-| Renowned: Snack kitchen: on play and production 3 berries + 1 good per allotment | 1 | 0 | missing | BOOK |
-| Renowned: Deep prison: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | missing | BOOK |
-| Renowned: Eternal tomb: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | missing | BOOK |
-| Renowned: Gold singer: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | missing | BOOK |
-| Renowned: North treasury: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | missing | BOOK |
-| Renowned: Matriarch: may share a space with one harvester card; end 5 pts if paired and you own an allotment | 1 | 0 | missing | BOOK |
-| Renowned: Path scout: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | missing | BOOK |
-| Renowned: Great castle: end 2 pts per common building | 1 | 0 | missing | BOOK |
-| Renowned: Late hare: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | missing | BOOK |
+| X10 card 1: green building: free home for any green critter by occupied token; on play and production 1 berry + 1 per allotment in rival cities; those rivals draw 1 per allotment | 1 | 0 | missing | BOOK |
+| X10 card 2: tan building: free home for any tan critter; worker spot: use any rival-occupied place (not graveyard, shrine, cloister, pirate ship, renowned, events, journey); no city space | 1 | 0 | missing | BOOK |
+| X10 card 3: critter, free by token on a purple building; end 1 pt per purple card of one rival | 1 | 0 | missing | BOOK |
+| X10 card 4: critter, free by token on a blue building; on each draw may give 1 drawn card to a rival for 1 token | 1 | 0 | missing | BOOK |
+| X10 card 5: critter, free by token on a red building; on play give up to 8 cards/goods to rivals, 1 token each; no city space | 1 | 0 | missing | BOOK |
+| X10 card 6: on play and production activate 2 different green cards, once per turn, not renowned, not re-activatable | 1 | 0 | missing | BOOK |
+| X10 card 7: on play and production 3 berries + 1 good per allotment | 1 | 0 | missing | BOOK |
+| X10 card 8: on play discard up to 2 critters, each 3 tokens + 3 goods | 1 | 0 | missing | BOOK |
+| X10 card 9: replaces graveyard card; worker spot: play any card free, worker stays; 2nd spot needs Hollow Sexton | 1 | 0 | missing | BOOK |
+| X10 card 10: replaces Ballad Finch; on play 1 token per hand card, max 8 | 1 | 0 | missing | BOOK |
+| X10 card 11: on play 4 tokens on it; each spent token takes 2 goods off a card | 1 | 0 | missing | BOOK |
+| X10 card 12: may share a space with one Goodman Vole; end 5 pts if paired and you own an allotment | 1 | 0 | missing | BOOK |
+| X10 card 13: worker spot: use up to 2 deployed workers on basic/forest places (yours or rivals) for yourself | 1 | 0 | missing | BOOK |
+| X10 card 14: end 2 pts per common building | 1 | 0 | missing | BOOK |
+| X10 card 15: 1 good after playing a critter; up to 2 cards after a building | 1 | 0 | missing | BOOK |
 | Butterfly power: hand limit +4; start with 12 cards (11 with 5-6); first player | 1 | 0 | missing | BOOK |
 | Pig power: all allotment cards in a face-up stack of yours; at start and after each Prepare play the top free (no turn); anyone may buy the top one; rival buy gives you 2 tokens; your allotments take no space | 1 | 0 | missing | BOOK |
 | Spider power: a marker on any basic, forest, haven, journey, market, station or knoll spot; each visit gives you 1 good you lack + 1 card, then move it; you are last player; not against the spider queen | 1 | 0 | missing | BOOK |
 | Stoat power: after a card: discard 2 for 1 berry, twig or resin, or 3 for 1 pebble | 1 | 0 | missing | BOOK |
-| Personality: Self-loving: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | missing | BOOK |
-| Personality: Nasty: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | missing | BOOK |
-| Personality: Refusing: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | missing | BOOK |
-| Personality: Needy: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | missing | BOOK |
-| Personality: Thieving: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | missing | BOOK |
-| Personality: Careless: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | missing | BOOK |
-| Personality: Restless: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | missing | BOOK |
-| Personality: Notorious: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | missing | BOOK |
-| Plan: Beguiling: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| Plan: Captivating: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | missing | BOOK |
-| Plan: Bounty: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | missing | BOOK |
-| Plan: Masked: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | missing | BOOK |
-| Plan: Power grab: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | missing | BOOK |
-| Plan: Strings: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | missing | BOOK |
-| Plan: Resourceful: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | missing | BOOK |
-| Plan: Silk barrier: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | missing | BOOK |
-| Plan: Snagged: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | missing | BOOK |
-| Plan: Swarm: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | missing | BOOK |
-| Plan: Plot thickens: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | missing | BOOK |
-| Plan: Weaver whim: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | missing | BOOK |
-| Plan: Webworking: each purple card you play gives her its base points | 1 | 0 | missing | BOOK |
-| Plot: Paperwork: blue card played: level tokens | 1 | 0 | missing | BOOK |
-| Plot: Bad press: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | missing | BOOK |
-| Plot: Berry jam: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | missing | BOOK |
-| Plot: Cheat: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | missing | BOOK |
-| Plot: Borrowed: 3 random hand cards to her; 1 good each to keep | 1 | 0 | missing | BOOK |
-| Plot: Webbed hand: 3 hand cards turned, unusable | 1 | 0 | missing | BOOK |
-| Plot: Closed shop: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | missing | BOOK |
-| Plot: From above: 4 exclusive basic places closed to you | 1 | 0 | missing | BOOK |
-| Plot: Bought judges: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | missing | BOOK |
-| Plot: Copycat: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | missing | BOOK |
-| Plot: Creepy crawlies: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | missing | BOOK |
-| Plot: Fatigue: each red card played or visited: level tokens | 1 | 0 | missing | BOOK |
-| Plot: Forest bandits: forest visits give her 2; blocks her spiders | 1 | 0 | missing | BOOK |
-| Plot: Grabbed: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| Plot: Industry: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | missing | BOOK |
-| Plot: Infestation: destination visits cost 2 goods/cards | 1 | 0 | missing | BOOK |
-| Plot: Trap: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | missing | BOOK |
-| Plot: Fear: your critters face down, as closed shop | 1 | 0 | missing | BOOK |
-| Plot: Pickpocket: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | missing | BOOK |
-| Plot: Influence: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | missing | BOOK |
-| Plot: Prowling: 2 discards before a free play by occupied token | 1 | 0 | missing | BOOK |
-| Plot: Ransom: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | missing | BOOK |
-| Plot: Recession: purple played: level tokens | 1 | 0 | missing | BOOK |
-| Plot: Snatched: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| Plot: Soil spiders: green play costs 2 cards/goods, not reducible | 1 | 0 | missing | BOOK |
-| Plot: Tree spiders: forest visit costs 1 good or card | 1 | 0 | missing | BOOK |
-| Plot: Sticky: like berry jam for resin places | 1 | 0 | missing | BOOK |
-| Plot: Stolen: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| Plot: Takeover: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | missing | BOOK |
-| Plot: Thief: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
-| Plot: Unproductive: green played: level tokens | 1 | 0 | missing | BOOK |
-| Plot: Bitter stew: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | missing | BOOK |
-| Plot: Web levy: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | missing | BOOK |
+| X10 temper card 1: no drawing or playing Meadow cards next to her; she gains level tokens when she plays one next to her | 1 | 0 | missing | BOOK |
+| X10 temper card 2: taking an adjacent card gives her its points (min 1); discard a card or pay a good per token denied | 1 | 0 | missing | BOOK |
+| X10 temper card 3: replace a taken adjacent card with a same-colour hand card or you may not take it | 1 | 0 | missing | BOOK |
+| X10 temper card 4: give her 1 of your tokens per adjacent card taken or you may not take it | 1 | 0 | missing | BOOK |
+| X10 temper card 5: at her Prepare she takes all side-adjacent cards as trophies | 1 | 0 | missing | BOOK |
+| X10 temper card 6: after she lands, discard adjacent cards and refill; when you take one, the other adjacent ones are discarded | 1 | 0 | missing | BOOK |
+| X10 temper card 7: when you take an adjacent card, refill, she rolls and moves to another card and keeps it, refill again | 1 | 0 | missing | BOOK |
+| X10 temper card 8: adjacent cards cost 1 extra berry, even free plays | 1 | 0 | missing | BOOK |
+| X10 long plan card 1: each blocked placement gives her level tokens (foil: 1 card or good) | 1 | 0 | missing | BOOK |
+| X10 long plan card 2: landing in Meadow: 2 random hand cards, one discarded one to her (2 deck cards if under 3 in hand); foil by paying 2 tokens/goods | 1 | 0 | missing | BOOK |
+| X10 long plan card 3: landing: takes a 1+ pt card from your city (foil: 2 cards/goods, then she plays a deck card) | 1 | 0 | missing | BOOK |
+| X10 long plan card 4: landing: web on each basic event and 1 new special event; each web costs a card or good to claim | 1 | 0 | missing | BOOK |
+| X10 long plan card 5: landing: takes 1 random hand card into her city (deck card if you hold under 2); foil lets you choose | 1 | 0 | missing | BOOK |
+| X10 long plan card 6: landing: 1 deck trophy per card in your hand; discard first to reduce | 1 | 0 | missing | BOOK |
+| X10 long plan card 7: landing: 1 deck trophy per good over 3; discard goods to reduce | 1 | 0 | missing | BOOK |
+| X10 long plan card 8: each resolved green card gets a web and never fires again (foil: 1 card or good) | 1 | 0 | missing | BOOK |
+| X10 long plan card 9: open cards in her city take no space; landing she takes an open card from the Meadow; open visits give her level tokens and you none | 1 | 0 | missing | BOOK |
+| X10 long plan card 10: web on haven and market; each landing webs an empty exclusive place; your visits to webs give her level tokens; not at level 0 | 1 | 0 | missing | BOOK |
+| X10 long plan card 11: each Prepare 1 one-time plot then 1 season plot | 1 | 0 | missing | BOOK |
+| X10 long plan card 12: needs personalities: landing draws 1, wipes the other Meadow cards, new random personality | 1 | 0 | missing | BOOK |
+| X10 long plan card 13: each purple card you play gives her its base points | 1 | 0 | missing | BOOK |
+| X10 plot card 1: blue card played: level tokens | 1 | 0 | missing | BOOK |
+| X10 plot card 2: wipe tan cards from Meadow, keep them out; playing a tan card costs 1 card or good | 1 | 0 | missing | BOOK |
+| X10 plot card 3: web on forest/basic places giving berry or any: visit costs 1 good, she gets 1 | 1 | 0 | missing | BOOK |
+| X10 plot card 4: die picks an event she takes (1-2 left basic, 3-4 right basic, 5-6 left special, 7-8 right special), else level tokens; foil 3 | 1 | 0 | missing | BOOK |
+| X10 plot card 5: 3 random hand cards to her; 1 good each to keep | 1 | 0 | missing | BOOK |
+| X10 plot card 6: 3 hand cards turned, unusable | 1 | 0 | missing | BOOK |
+| X10 plot card 7: your buildings face down: no use, no event or end score; 1 card or good each to keep | 1 | 0 | missing | BOOK |
+| X10 plot card 8: 4 exclusive basic places closed to you | 1 | 0 | missing | BOOK |
+| X10 plot card 9: she gets 3/2/1 by your season; events cost 1 card or good | 1 | 0 | missing | BOOK |
+| X10 plot card 10: 2 tokens to her per hand card; discard first to reduce | 1 | 0 | missing | BOOK |
+| X10 plot card 11: wipe Meadow, discard tan hand cards, level tokens; foil 3 goods/cards | 1 | 0 | missing | BOOK |
+| X10 plot card 12: each red card played or visited: level tokens | 1 | 0 | missing | BOOK |
+| X10 plot card 13: forest visits give her 2; blocks her spiders | 1 | 0 | missing | BOOK |
+| X10 plot card 14: die: lose 3 of 1-2 twig, 3 resin, 4-5 berry, 6-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
+| X10 plot card 15: top 3 deck cards into her city; discard up to 3 to prevent | 1 | 0 | missing | BOOK |
+| X10 plot card 16: destination visits cost 2 goods/cards | 1 | 0 | missing | BOOK |
+| X10 plot card 17: each basic visit gives her 1 unless you pay 1 good or card | 1 | 0 | missing | BOOK |
+| X10 plot card 18: your critters face down, as closed shop | 1 | 0 | missing | BOOK |
+| X10 plot card 19: half your hand (up) to her; she gets 1 token per card saved | 1 | 0 | missing | BOOK |
+| X10 plot card 20: blue play or trigger costs 1; drawn blue cards are discarded and replaced | 1 | 0 | missing | BOOK |
+| X10 plot card 21: 2 discards before a free play by occupied token | 1 | 0 | missing | BOOK |
+| X10 plot card 22: one idle worker held until your Prepare (else level tokens and a deployed one); foil 2 berries or 3 | 1 | 0 | missing | BOOK |
+| X10 plot card 23: purple played: level tokens | 1 | 0 | missing | BOOK |
+| X10 plot card 24: die: lose 3 of 1 twig, 2-3 resin, 4-6 berry, 7-8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
+| X10 plot card 25: green play costs 2 cards/goods, not reducible | 1 | 0 | missing | BOOK |
+| X10 plot card 26: forest visit costs 1 good or card | 1 | 0 | missing | BOOK |
+| X10 plot card 27: like berry jam for resin places | 1 | 0 | missing | BOOK |
+| X10 plot card 28: die: lose 3 of 1-3 twig, 4-6 resin, 7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
+| X10 plot card 29: she takes a purple card (else your best); foil: an idle worker on it | 1 | 0 | missing | BOOK |
+| X10 plot card 30: die: lose 3 of 1-2 twig, 3-4 resin, 5-7 berry, 8 pebble; foil 2 cards | 1 | 0 | missing | BOOK |
+| X10 plot card 31: green played: level tokens | 1 | 0 | missing | BOOK |
+| X10 plot card 32: a deployed worker goes to her and is used as her spider (else your next one); foil 2 pebbles or 3 | 1 | 0 | missing | BOOK |
+| X10 plot card 33: each exclusive basic visit gives her 1; blocks her spiders | 1 | 0 | missing | BOOK |
 
 | Rule | Change by this box | State | Test |
 |---|---|---|---|
 | Deck | adds: founder cards: 5 shuffled in (experienced players) | missing |  |
 | 8 allotment cards | replaces: replaced by 8 new allotments, often with a choice of 1 of 2 effects and other costs | missing |  |
 | Renowned cards (x3) | adds: 10 more; alone or mixed; deal 1 building + 1 critter; free only by discarding the named card (no other free play); playable into a full city; cannot be copied | missing |  |
-| Spring Prepare gives +1 worker | removes: with player powers none; remove one special event (the pupils-like games event named in the book: the all-colour one) | missing |  |
+| Spring Prepare gives +1 worker | removes: with player powers none; remove one base special event (the book names the games event; ours: the two-of-each-colour one) | missing |  |
 | Solo opponent or 2 players | adds: new mode: the spider queen is an extra player, for 1 or 2 people; set up as 2 players (3 forest) or 3 players | missing |  |
 | - | adds: setup: die and level 0-4 with its scoring card; her hand starts 1 card (2 with two people); 2 spider workers ready, 6 waiting | missing |  |
 | - | adds: activity deck: drop 2 river cards without that box; 1 of 2 of 5 special winter cards kept, shuffled 7, the other on top or bottom as set-aside; deck of 8; later seasons wait | missing |  |
@@ -1939,11 +2895,11 @@ Things and rules: how many are in with the published number and function. A box 
 | Modules | combination: personalities; plans and plots are solo only, never both, no other boxes with them | missing |  |
 | Plots | adds: new random plot at each of her Prepares (none in winter); seasonal ones bind all season, one-time ones may be foiled; the autumn one lasts to scoring; a foil is paid before other effects; copies of a place without web pay nothing | missing |  |
 | Solo rival (old schemer) | combination: not combinable with her; other boxes set up for 2 (solo) or 3 players; no Spider power; she gets no power | missing |  |
-| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; a copying ferry is a plain spot; pirate ship moves into your city | missing |  |
-| With mountain box | combination: remove Storm tower; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | missing |  |
+| With river box | combination: river activity cards in; spring spider replaced by a frog she places on the best hidden river card (2 pearls) or best open one (1); her great work action: biggest affordable work paid with her pearls, reveals a keepsake for 1 pearl; one last work at end; scores works, keepsakes by level, 2 per pearl; the river copy building is a plain spot to her; her move-to-rival red building goes into your city | missing |  |
+| With mountain box | combination: remove the peaks find card that shows 3 cards anyone may play; she ignores weather; explores before she Prepares: map by tie-break, first find card with a spot or points; scores all her maps and finds; beasts that react to draws still work | missing |  |
 | With jubilee box | combination: 2 new + 2 base events, new ones at both ends; market tokens start in a random row on trade side; ribbon: her trophies count, a tie gives nobody the 6, second needs half the winner count (2 players normal); she always uses the market over the haven and moves a token; flower feast in the middle | missing |  |
 | With railway box | combination: 12-sided die (9-11 station cards, 12 best); she never visits basic places; only new or jubilee events; no golden tokens, ticket, reservation; guests she keeps up to level count; new cards score the purple bonus once; bonus action discards low guest and keeps high one; hotel visits give her 2 | missing |  |
-| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; Founder warrior gifts: she draws per good, 1 token per card | missing |  |
+| With the river, mountain, renowned, fairground, schemer cards | combination: renowned: 1 random one into her hand at her summer and autumn Prepare, takes no space, a discarded one leaves the game; founder cards she plays become trophies only; gifts from the founder warrior: she draws per good, 1 token per card | missing |  |
 
 ### Collector table pieces (2019, off by default): not started
 
@@ -2164,6 +3120,221 @@ Things and rules: how many are in with the published number and function. A box 
 | Signalling, flare, set-up, player counts | exception: no change is printed on the sheet: normal rules | missing |  |
 | A diver with no job has no condition | exception: 16b: whether that diver must win no trick | not public: follows from the totals but is not printed |  |
 | Two divers use the 3-diver numbers | exception: two-diver difficulty total and the drone in these two dives | not public: sheet shows only 3, 4 and 5 divers; searched publisher sheet and web |  |
+
+
+## meadowfold
+
+### The base game (2024, always): incomplete
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Draw pouch | 1 | 1 | in | BOOK |
+| Central board (2-4 players: 5 pockets; solo side: 3) | 1 | 1 | in | BOOK |
+| Valley boards, two sides (one per player) | 4 | 4 | in | BOOK |
+| Side A spaces | 23 | 23 | in | PHOTO |
+| Side B spaces (column shape 4,3,4,3,4,3,4 not checked on a flat picture) | 25 | 25 | in | PHOTO |
+| Scoring reminder cards | 4 | 1 | ours: an on-screen scoring panel instead of 4 cards | BOOK |
+| Blue water tokens | 23 | 23 | in | BOOK |
+| Grey mountain tokens | 23 | 23 | in | BOOK |
+| Brown trunk tokens | 21 | 21 | in | BOOK |
+| Green leaf tokens | 19 | 19 | in | BOOK |
+| Yellow field tokens | 19 | 19 | in | BOOK |
+| Red building tokens | 15 | 15 | in | BOOK |
+| Animal cubes | 75 | no limit | ours: supply not counted; a test shows games stay within 75. The publisher web list says 70, the rule book 75 | BOOK |
+| Spirit cubes | 4 | no limit | ours: one per kept spirit, drawn on screen | BOOK |
+| Animal cards (number) | 32 | 32 | in | BOOK |
+| Animal card faces (habitat and point track each) | 32 | 32 | part: from a fan transcription; 3 (cards 1, 13, 24) match publisher pictures; the other 29 not compared with print; no per-card test | LIST |
+| Spirit cards (number) | 10 | 10 | in | BOOK |
+| Spirit card 33: fields: 2 per group of 1-2, 10 per group of 3+ | 1 | 1 | in | BOOK |
+| Spirit card 34: 5 per field group, singles too | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 35: 4 per tree of height 2 or 3 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 36: trees by height 3/3/1 | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 37: 4 per building group | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 38: 6 per group of 2+ buildings | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 39: 4 per mountain of height 2 or 3, isolated too | 1 | 1 | in | BOOK |
+| Spirit card 40: mountains by height 3/3/1 | 1 | 1 | in | LIST |
+| Spirit card 41: 7 per water group of 2+ | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Spirit card 42: 2 per water token | 1 | 1 | part: no test of this bonus; habitat from the transcription | LIST |
+| Scoresheet pad | 1 | 1 | ours: result screen instead | BOOK |
+| Rule book | 1 | 1 | ours: own-words rules pages (rules.js) | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: all 120 tokens in the pouch; each of the 5 pockets gets 3 at random |  | in | rules-test.js: 5 pockets of 3 |
+| Set-up: animal cards shuffled, 5 face up, rest is the draw pile |  | in | rules-test.js: 5 face-up cards, 27 in the pile |
+| Set-up: all players use the same board side (A advised for first games) |  | part: no test |  |
+| First player: whoever last saw a fine landscape; then clockwise |  | ours: seat 1 (you) starts; table flavour only |  |
+| A turn: one mandatory token action, optional actions in any order and between two token placements |  | part: no test for optional actions between placements |  |
+| Take all 3 tokens of one pocket, exactly once, and place all of them |  | in | rules-test.js: take a pocket = 3 tokens; only one pocket per turn; cannot end with tokens in hand |
+| A token goes on any empty space |  | in | rules-test.js: anything on an empty hex |
+| Never under a placed token |  | part: no test |  |
+| Never on a space with an animal cube |  | in | rules-test.js: an animal blocks stacking |
+| Mountains: grey on grey, up to 3 |  | in | rules-test.js: mountains up to 3 |
+| Trees: leaves on 0, 1 or 2 trunks |  | in | rules-test.js: two trunks max; leaves on 0-2 trunks only |
+| Building: red on one grey, brown or red |  | in | rules-test.js: building on one grey/trunk/red |
+| No other stacking; water and field never stack |  | in | rules-test.js: water/field never stack; nothing on leaves or buildings |
+| Animal card: at most one per turn, any time in the turn |  | in | rules-test.js: one card per turn |
+| A taken card is filled at once with one cube per track space |  | part: no test |  |
+| At most 4 unfinished cards |  | in | rules-test.js: at most 4 cards with cubes left |
+| Cube placing: optional, any number per turn, habitat must be on your board |  | in | rules-test.js: card pattern matches |
+| Habitat in any orientation |  | in | rules-test.js: card pattern matches when rotated |
+| Tree and mountain heights must match exactly |  | in | rules-test.js: tree height must match exactly |
+| A building in a habitat may have any lower token |  | part: no test for all three lower colours |  |
+| Home space must be free of cubes; one cube per space |  | in | rules-test.js: one animal per hex |
+| One token may serve several habitats |  | in | rules-test.js: one token in several habitats |
+| The lowest cube of the card goes on the home space |  | part: no test |  |
+| A placed cube stays even if the habitat is later built over |  | part: no test |  |
+| A card with no cubes left is complete and leaves the 4-card limit |  | part: no test |  |
+| End of turn: refill the emptied pocket with 3 |  | part: no test |  |
+| End of turn: refill the card row to 5 |  | part: no test (only the empty-pile case is tested) |  |
+| End trigger: pouch empty when a pocket must be refilled |  | part: no test |  |
+| End trigger: a player ends a turn with 2 or fewer empty spaces |  | in | rules-test.js: two empty hexes: the round finishes first |
+| Finish the round so all had equal turns |  | in | rules-test.js: game ends after the last player of the round |
+| Most points wins; tie: most animal cubes placed; then shared |  | part: only the cube count is tested, not the winner choice |  |
+| Trees score 1/3/7 by height; bare trunks 0 |  | in | rules-test.js: trees 1/3/7, bare trunk 0 |
+| Mountains 1/3/7, only next to another mountain |  | in | rules-test.js: mountains score only next to a mountain |
+| Fields: 5 per connected group of 2+ (bigger groups still 5) |  | in | rules-test.js: fields: 5 per group of 2+ |
+| Building: 5 if the top tokens around it show 3+ colours (red counts), else 0 |  | in | rules-test.js: building with 3 colours around = 5; 1 colour = 0 |
+| Side A river length table 0/2/5/8/11/15, +4 per token past 6 |  | in | rules-test.js: river of 5 = 11; river table |
+| River length is the shortest path between its two far ends; only the best river scores |  | part: no test with a branch, a loop or two rivers |  |
+| Side B: 5 per island of spaces split off by water, at least 1 |  | in | rules-test.js: side B: a river splitting the board = 2 islands |
+| Each animal card scores the highest uncovered value, complete or not; none uncovered = 0 |  | in | rules-test.js: card score = highest revealed slot |
+| Spirit variant (advised after a few games): deal 2 each, keep 1 on the first turn, other to the box |  | part: no test |  |
+| The spirit card counts in the 4-card limit until its cube is placed |  | in | rules-test.js: gauntlet card-limit invariant |
+| Spirit cube follows the animal cube placing rules |  | part: no test |  |
+| A spirit scores at the end from the landscape, only if placed, no penalty otherwise |  | part: no test through the total score |  |
+| Solo: 3 pockets and 3 face-up cards |  | in | rules-test.js: solo: 3 pockets, 3 cards |
+| Solo: after each turn the other 6 tokens leave the game and all 3 pockets refill |  | part: no test |  |
+| Solo: if you took no card you may discard one for the top of the pile |  | part: no test |  |
+| Solo suns: 40/70/90/110/130/140/150/160 = 1 to 8 |  | in | rules-test.js: solo: 130 points = 5 suns; 160 = 8 |
+| Solo suns: +1 on side A; +2 without spirit, +1 group-type spirit, +0 count-type |  | in | rules-test.js: rulebook example = 7 suns; count-type spirit adds no sun |
+| 1 to 4 players |  | in | rules-test.js: gauntlet 1-4 players |
+
+### Launch gift set (promo) (2024, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Extra spirit card: +2 per animal cube next to the spirit cube | 1 | 0 | missing: effect from one shop event page; confirm on a photo of the card | FORUM |
+| Habitat of that card | not public | 0 | not public: searched publisher site, web shops, event pages; the fan database refused the page | FORUM |
+| Clear spirit pawns that replace the spirit cubes (looks only) | 4 | 0 | missing | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| 10 spirit cards in the deal | adds: an 11th spirit card joins the spirit deal (2 dealt, 1 kept) | missing |  |
+| Spirit bonuses count landscapes | adds: this bonus counts animal cubes on the 6 neighbours of the spirit cube, 2 each | missing |  |
+| Solo suns: spirit adds +1 or +0 | adds: not stated | not public: which value this card adds is on the card; searched the rule book of this box, the publisher page and web reviews |  |
+
+### Second picture for one base card (promo) (2025, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Same card with another picture (matches base card 13) | 1 | 0 | missing: art only | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Animal card 13 | replaces: same habitat and track, other picture; no rule change | missing |  |
+
+### Three-colour habitats (mini expansion) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| New animal cards | 10 | 0 | missing | BOOK |
+| Card A: tree3, mount1, field home in a tight triangle; track 5/13 | 1 | 0 | missing | PHOTO |
+| Card B: tree1, mount1, building home in a tight triangle; track 4/10/17 | 1 | 0 | missing | PHOTO |
+| Other 8 card faces | 8 | 0 | not public: searched the leaflet, publisher and shop pages, reviews: pictures show no readable habitats | PHOTO |
+| Mirror reminder card | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: 32 animal cards | adds: shuffle the 10 new cards into the animal deck (42) | missing |  |
+| A habitat may be turned in any direction, not mirrored | replaces: a habitat may now also be mirrored; the book says it changes nothing for the 32 base cards and matters for some new ones | missing |  |
+| Habitats use one or two token colours | adds: new habitats can use three colours | missing |  |
+| Turn, end, scoring, players | exception: no other change: same turn, end, scoring, 1-4 players | missing |  |
+| Mirroring with other modules | combination: the books allow all modules together; mirroring is then on for every habitat, base and spirit cards included | missing |  |
+
+### Refuge tiles (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided tiles (in progress / complete), each with 2 token colours and one special stack | 10 | 0 | missing | BOOK |
+| Tile: grey, grey, blue, blue from the bottom; colours blue and grey | 1 | 0 | missing | BOOK |
+| Tile with red and yellow, four high; order looks like 2 yellow under 2 red | 1 | 0 | missing: low-resolution picture; confirm the order | PHOTO |
+| Other 8 tiles: colour pairs and stack order | 8 | 0 | not public: searched the rule book, publisher page, reviews and guides | BOOK |
+| Scoresheet line for this module | 1 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up | adds: shuffle the tiles into a face-down-state pile (in-progress side up), lay 2 beside it: 3 are visible (pile top plus 2) | missing |  |
+| Optional turn actions: take a card, place cubes | adds: also once per turn take 1 of the 3 visible tiles (on top of the card action) | missing |  |
+| At most 4 unfinished cards | replaces: at most 4 cards and tiles together | missing |  |
+| End of turn refill | adds: if a side tile was taken, refill it from the pile; once 2 or fewer remain no refill keeps 3 visible | missing |  |
+| No other stacking is allowed | exception: while you hold an unfinished tile you may build its one special stack, once; a second start of the same stack elsewhere is not allowed | missing |  |
+| A finished stack | adds: flip the tile and keep it beside your board; several tiles may be taken and completed | missing |  |
+| A cube goes on the home space of a habitat; one cube per space | exception: if a card has exactly 1 cube left and its colour is one of a completed tile pair, the cube may go on that tile stack without the habitat; no cube limit there; the card is then complete | missing |  |
+| Crowded stack | adds: cubes may be kept on the tile but count as on the stack | missing |  |
+| Scoring | adds: each completed tile: 3 per neighbouring space whose top token has one of its 2 colours | missing |  |
+| Landscape scoring | exception: tile stacks are no river, mountain or field (and no other landscape); they do not extend or connect them | missing |  |
+| Building and tile neighbour counting | adds: a neighbouring tile stack counts with its top token, complete or not | missing |  |
+| Spirit and echo cubes | exception: may never go on a tile stack; only animal cubes | missing |  |
+| Unfinished tile at the end | adds: no points, no penalty | missing |  |
+| Habitats on a tile stack | adds: not stated | not public: does a tile stack top count for a habitat? searched the rule book of this box, the publisher page and web reviews |  |
+| Pouch, end trigger, solo | adds: not stated | not public: not mentioned: solo use and solo suns; searched the rule book of this box, the publisher page and web reviews |  |
+| With the mini expansion, spirits and other modules | combination: any combination is allowed; refuge tiles and cards share the 4 slots; spirit and echo cubes never go on tiles | missing |  |
+
+### New valleys, sides C and D (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Double-sided valley boards | 4 | 0 | missing | BOOK |
+| Side C spaces: columns 3,4,4,4,4,4,3 around a hole in the middle column | 26 | 0 | missing | PHOTO |
+| Side D spaces: columns 2,3,3,4,3,4,4,2 | 25 | 0 | missing | PHOTO |
+| Side D dry spaces at start (7 ordinary: both outer columns and 1 space in column 7) | 18 | 0 | missing: confirm positions on a flat photo | PHOTO |
+| Reminder cards for C and D | 4 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Board side A or B | replaces: players may pick side C or D; all use the same | missing |  |
+| Side C: a space in the middle | removes: no space in the centre; nothing can be placed there | missing |  |
+| Building: 5 points with 3+ colours around | replaces: side C: 8 points, and only with 4+ different colours around | missing |  |
+| Side C other landscapes | adds: all others score as on side A (river) | missing |  |
+| All spaces are alike | adds: side D: some spaces start dry; a dry space turns ordinary as soon as water is next to it (checked at game end for scoring) | missing |  |
+| Trees 1/3/7 | replaces: side D: 2/4/9 on an ordinary space, 0 on a dry one | missing |  |
+| Fields 5 per group of 2+ | replaces: side D: 6 per group of 2+ with at least one token on an ordinary space, else 0 | missing |  |
+| Side D other landscapes | adds: all others score as on side A (river) | missing |  |
+| Solo suns on C and D | adds: not stated | not public: the book gives no side bonus for C or D; searched the rule book of this box, the publisher page and web reviews |  |
+| Placing on dry spaces | adds: assume placing and habitats work as usual | not public: the book limits no placing on dry spaces; only scoring is stated |  |
+| With the other modules | combination: any new side works with any module; suggested by the book: refuges on A; echoes on D; both on C; both plus spirits on B | missing |  |
+
+### Echo cards (module) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| Echo cards (2 cube spaces each, one habitat) | 10 | 0 | missing | BOOK |
+| Echo card faces (habitat and track) | 10 | 0 | not public: searched the rule book (example picture too small), publisher page, reviews, guides | BOOK |
+| Echo cubes (own colour) | 20 | 0 | missing | BOOK |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| Set-up: animal deck | adds: shuffle the 10 echo cards into the deck before dealing 5 face up (42, or 52 with the mini expansion) | missing |  |
+| Take 1 animal card per turn | replaces: take an echo card instead of an animal card; needs fewer than 4 cards and tiles; put 2 echo cubes on it | missing |  |
+| Place a cube on the home space | adds: echo cubes are placed like animal cubes, optional, any number, any time, when the habitat is there | missing |  |
+| One cube per space | exception: one echo cube and one animal or spirit cube may share a space, in either order; never two echo cubes | missing |  |
+| Completing a card | adds: both cubes placed: card complete, leaves the 4 limit | missing |  |
+| Scoring | adds: each echo cube: 2 points alone, 5 points if its space also holds an animal or spirit cube; no card track points are stated | missing |  |
+| Unplaced echo cubes | adds: no penalty | missing |  |
+| Token on an echo cube, tie-break, solo | adds: not stated | not public: whether a token may cover a lone echo cube, whether echo cubes count in the tie-break, and solo use are not stated; searched the rule book of this box, the publisher page and web reviews |  |
+| With spirits and refuges | combination: a spirit cube also makes the 5-point pair; echo cubes never go on tiles | missing |  |
+
+### Second picture for one card (event promo) (2026, off by default): not started
+
+| Thing | Published | Ours | State | Source |
+|---|---|---|---|---|
+| One card with another picture, usable instead of the original | 1 | 0 | missing: art only | LIST |
+| Which base card it replaces | not public | 0 | not public: searched shop listings and the web | LIST |
+
+| Rule | Change by this box | State | Test |
+|---|---|---|---|
+| One base card | replaces: other picture only; no rule change | missing |  |
 
 
 ## onyx-atelier
