@@ -153,7 +153,8 @@ T('R45', !!gemTo(6, 'r159').stars.r159 && !gemTo(6).stars.r159);
 // --- Stage B (REAL-GAME-SPEC.md B1-B14; engine option stage:'B', off by default)
 const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
 { const G = GB(); T('B1', G.keys === 0 && G.bStage === null && !G0().stage); }
-{ const G = GB(); T('B2', G.rows.map(r => r.rule).join() === 'ghost,down,free' && G.rows[0].et.length === 4 && G.rows[1].et.join() === 'ash,salt,crown' && G.rows[2].et.join() === 'mirror,maze,coil' && ED.openSpaces(G.rows[0]) === 3); }
+{ const G = GB(); T('B2', G.rows.map(r => r.rule).join() === 'ghost,down,free' && G.rows[0].et.join() === 'lantern,bones,brew,count' && G.rows[1].et.join() === 'mirror,maze,coil' && G.rows[2].et.join() === 'ash,salt,crown' && G.rows.every(r => ED.openSpaces(r) === 4)); }
+{ const G = GB(), laps = [4, 3, 2, 1].map(n => { G.rows[0].et = G.rows[0].et.slice(0, n); return ED.openSpaces(G.rows[0]); }); T('B-laps', laps.join() === '4,5,6,7', laps.join()); }
 { const G = GB(); T('B3', G.ghost.slice().sort().join() === 'fair,keep,mist,thorn' && G.rows[0].ghost === G.ghost[0]); }
 { const G = GB(); G.rows[0].et = ['count']; const g = k => { G.rows[0].ghost = k; };
   g('keep'); row(G, 0, [N(3, 'red')]); const k = fld(G, N(5, 'red'), 0) && fld(G, N(5, 'purple'), 0) && !fld(G, N(5, 'blue'), 0) && !fld(G, N(2, 'red'), 0);
@@ -162,32 +163,32 @@ const GB = o => ED.newGame(Object.assign({ seed: 5, stage: 'B' }, o));
   g('thorn'); row(G, 0, [N(4, 'green')]); const t = fld(G, N(7, 'green'), 0) && fld(G, N(1, 'green'), 0) && !fld(G, N(6, 'green'), 0) && !fld(G, N(8, 'blue'), 0);
   g('fair'); row(G, 0, [N(4, 'green')]); const f = fld(G, N(2, 'red'), 0) && !fld(G, N(2, 'green'), 0) && !fld(G, N(4, 'red'), 0);
   T('B4', k && k2 && m && t && f && ED.ghostWhy(G.rows[0], N(4, 'red'), false).code === 'same'); }
-{ const G = GB(); G.rows[0].ghost = 'fair'; row(G, 0, [N(2, 'blue'), N(1, 'red')]); hand(G, [N(9, 'blue')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0, wake: 'hex' });
-  T('B5', G.keys === 1 && G.bStage === 'hex' && G.woke.length === 0 && G.rows[0].et.length === 3 && G.seats[0].deck.slice(-8).every(c => c.id.startsWith('hex')) && G.rows[0].ghost === G.ghost[1]); }
+{ const G = GB(); G.rows[0].ghost = 'fair'; row(G, 0, [N(2, 'blue'), N(1, 'red'), N(4, 'red')]); hand(G, [N(9, 'blue')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0, wake: 'brew' });
+  T('B5', G.keys === 1 && G.bStage === 'brew' && G.woke.length === 0 && G.rows[0].et.length === 3 && G.seats[0].deck.slice(-8).every(c => c.id.startsWith('brew')) && G.rows[0].ghost === G.ghost[1]); }
 { const G = GB(); G.bStage = 'count'; T('B6', !fld(G, N(3, 'purple'), 2) && fld(G, N(3, 'red'), 2) && ED.fieldWhy(G, N(3, 'purple'), 2).w === 'B'); G.bGem = 'b2'; T('B6b', fld(G, N(3, 'purple'), 2)); }
-{ const G = GB(); G.bStage = 'shade'; const S = hand(G, [N(4, 'red'), N(2), N(8, 'blue')]); const ms = ED.legalMoves(G).filter(m => m.to === 'B');
+{ const G = GB(); G.bStage = 'lantern'; const S = hand(G, [N(4, 'red'), N(2), N(8, 'blue')]); const ms = ED.legalMoves(G).filter(m => m.to === 'B');
   T('B7', ms.some(m => m.rec === 'b4' && m.cards.length === 1) && ms.some(m => m.rec === 'b2') && !ms.some(m => m.rec === 'b4' && m.cards[0] !== S.hand[0].id));
   ED.play(G, ms.find(m => m.rec === 'b4')); T('B7b', G.bGem === 'b4' && G.river.length === 1 && !G.used.b4 && !ED.legalMoves(G).some(m => m.to === 'B')); }
-{ const G = GB(); G.bStage = 'shade'; G.bGem = 'b2'; G.bBy = 1; G.keys = 1; G.rows[0].et = ['warden', 'hex', 'count']; G.rows[0].lap = 1; row(G, 0, [N(3, 'green'), N(1, 'red'), N(2, 'blue')]); G.rows[0].ghost = 'fair';
+{ const G = GB(); G.bStage = 'lantern'; G.bGem = 'b2'; G.bBy = 1; G.keys = 1; G.rows[0].et = ['bones', 'brew', 'count']; G.rows[0].lap = 1; row(G, 0, [N(3, 'green'), N(1, 'red'), N(2, 'blue'), N(4, 'red')]); G.rows[0].ghost = 'fair';
   hand(G, [N(7, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0, wake: 'count' });
-  T('B8', G.bStage === 'count' && G.bGem === null && G.woke.length === 1 && G.woke[0].id === 'shade' && G.woke[0].gem === null && G.keys === 2 && !fld(G, N(5, 'red'), 2)); }
+  T('B8', G.bStage === 'count' && G.bGem === null && G.woke.length === 1 && G.woke[0].id === 'lantern' && G.woke[0].gem === null && G.keys === 2 && !fld(G, N(5, 'red'), 2)); }
 { const G = GB(); hand(G, [AB('crown')]); G.seats[0].hand[0].of = 'ash'; ED.play(G, { t: 'ab', card: G.seats[0].hand[0].id, pick: 3 });
   T('B9', G.crown.length === 0 && G.discard.length === 1 && G.seats[0].hand.some(c => c.id === 'ps3') && G.purple.length === 8); }
 { const G = GB(); for (let i = 0; i < 7; i++) G.woke.push({ id: 'ash', gem: i < 6 ? 'x' : null }); hand(G, [N(1), N(5, 'blue'), N(9)]);
   ED.play(G, ED.legalMoves(G).find(m => m.t === 'gem' && m.rec === 'r159' && m.to === 6));
-  T('B10', !!G.stars.g79 && !!G.stars.r159 && Object.keys(ED.STARS_B).length === 4 && !G0().stars.g79); }
+  T('B10', !!G.stars.r159 && Object.keys(ED.STARS_B).join() === 'g13,g46,e9,r159,lap4' && !!ED.STARS_B.e9 && !!ED.STARS_B.lap4); }
 { const G = GB(); G.woke.push({ id: 'ash', gem: null }); hand(G, [N(2), N(3, 'blue')]); ED.play(G, ED.legalMoves(G).find(m => m.t === 'gem' && m.rec === 'any2'));
   T('B11', G.purple.length === 8 && !G.purple.some(c => c.n === 9) && ED.checkInvariants(G).length === 0); }
 { const G = GB(); G.rows[2].et = []; G.rows[2].lap = 3; row(G, 2, [N(1, 'blue'), N(2), N(3, 'blue'), N(4), N(5, 'blue'), N(6, 'green')]); hand(G, [N(9)]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 2 });
-  T('B12', G.rows[2].closed && !G.stars.lap4); }
-{ const G = GB(); G.keys = 3; G.bStage = 'shade'; G.rows[0].et = ['count']; G.rows[0].lap = 3; G.rows[0].ghost = 'fair'; row(G, 0, [N(5, 'blue'), N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue')]);
+  T('B12', G.rows[2].closed && !!G.stars.lap4); }
+{ const G = GB(); G.keys = 3; G.bStage = 'lantern'; G.rows[0].et = ['count']; G.rows[0].lap = 3; G.rows[0].ghost = 'fair'; row(G, 0, [N(5, 'blue'), N(1, 'red'), N(2, 'blue'), N(3, 'red'), N(4, 'blue'), N(6, 'red')]);
   hand(G, [N(9, 'green')]); ED.play(G, { t: 'field', card: G.seats[0].hand[0].id, row: 0 }); T('B13', G.over === 'win' && G.keys === 4); }
 { const d = ED.eternalDeck('count'); T('B14', d.length === 8 && d.filter(c => c.k === 'n').length === 6 && d.filter(c => c.k === 'p').length === 2); }
 { // card count: the 12 published Stage A decks
   const ids = ED.FAMILIES.flat(), all = ids.flatMap(id => ED.eternalDeck(id)), c = k => all.filter(x => x.k === k).length;
   const face = id => ED.eternalDeck(id).filter(x => x.k !== 'ab').map(x => x.k === 'p' ? 'P' : x.n + x.c.map(v => v[0]).join('')).join(' ');
   T('count', ids.every(id => ED.eternalDeck(id).length === 8) && all.length === 96 && c('n') === 81 && c('p') === 4 && c('ab') === 11, [all.length, c('n'), c('p'), c('ab')].join('/'));
-  T('count-faces', face('ash') === '3g 6r 6y 7r 8r 8r 9r' && face('count') === '1r 3b 3g 3y 5r 8r P P' && face('maze') === '1r 2rg 4r 4rg 5rg 9r 9rg' && face('shade') === face('lantern') && face('warden') === face('bones') && face('hex') === face('brew')); }
+  T('count-faces', face('ash') === '3g 6r 6y 7r 8r 8r 9r' && face('count') === '1r 3b 3g 3y 5r 8r P P' && face('maze') === '1r 2rg 4r 4rg 5rg 9r 9rg' && face('lantern') === '2g 2p 3p 6g 8g 9p P'); }
 { let badB = 0; for (let g = 0; g < 30; g++) { const G = GB({ seed: g + 1, players: 2 + g % 3 }); let t = 0; while (!G.over && t++ < 500) { ED.play(G, B.best(G)); badB += ED.checkInvariants(G).length; } }
   T('B-invariants', badB === 0, badB + ' broken'); }
 

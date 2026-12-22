@@ -1,14 +1,14 @@
 // Nine Sleepers AI teammate: scores every legal move from its own hand + public table (never other hands), places Signal stones (R48).
 (function (root) {
   var ED = root.ED || (typeof require !== 'undefined' ? require('./engine.js') : null);
-  var HARM = { ash: 3, salt: 4, crown: 4, lantern: 7, bones: 7, brew: 5, mirror: 8, maze: 8, coil: 8, shade: 7, warden: 7, hex: 5, count: 6, fox: 4, dust: 8 };   // how much a curse usually hurts
-  var GOOD = { ash: 6, salt: 6, crown: 6, lantern: 0, bones: 4, brew: 6, mirror: 3, maze: 3, coil: 5, shade: 0, warden: 4, hex: 6, count: 2, fox: 6, dust: 5 };   // how useful its cards/ability are
+  var HARM = { ash: 3, salt: 4, crown: 4, lantern: 7, bones: 7, brew: 5, mirror: 8, maze: 8, coil: 8, count: 6, fox: 4, dust: 8 };   // how much a curse usually hurts
+  var GOOD = { ash: 6, salt: 6, crown: 6, lantern: 0, bones: 4, brew: 6, mirror: 3, maze: 3, coil: 5, count: 2, fox: 6, dust: 5 };   // how useful its cards/ability are
   function lastNum(row) { for (var i = row.cards.length - 1; i >= 0; i--) if (!ED.isPrism(row.cards[i].card)) return row.cards[i].card.n; return null; }
   function byId(S, id) { for (var i = 0; i < S.hand.length; i++) if (S.hand[i].id === id) return S.hand[i]; }
   function curseOf(id) { return ED.ETERNALS[id].curse; }
   function blockedBy(cu, c) { if (cu.prism) return c.k === 'p'; if (c.k !== 'n') return false; return (cu.n && cu.n.indexOf(c.n) >= 0) || (cu.c && c.c.some(function (x) { return cu.c.indexOf(x) >= 0; })); }
   function fieldable(G, c) { for (var r = 0; r < 3; r++) if (ED.fieldOk(G, c, r, false) || (c.c && c.c.length > 1 && ED.fieldOk(G, c, r, true))) return true; return false; }
-  function starNew(G, rec, to) { var v = 0; if (to === 'B') return 0; if (to <= 2 && !G.stars.g13) v++; else if (to > 2 && to <= 5 && !G.stars.g46) v++; else if (G.stage === 'B' && to > 5 && to <= 8 && !G.stars.g79) v++; if (rec === 'r159' && !G.stars.r159) v++; return v; }
+  function starNew(G, rec, to) { var v = 0; if (to === 'B') return 0; if (to <= 2 && !G.stars.g13) v++; else if (to > 2 && to <= 5 && !G.stars.g46) v++; if (rec === 'r159' && !G.stars.r159) v++; return v; }
   function score(G, m) {
     var S = G.seats[G.cur], me = ED.cardsLeft(S), c = m.card && byId(S, m.card), v = 0;
     var keep = 0;
@@ -33,7 +33,7 @@
       if (open === 1 && row.et.length) {
         var wk = function (s) { return G.woke.filter(function (w) { return w.by === s; }).length; }, starving = G.seats.some(function (T, s) { return s !== G.cur && !wk(s) && ED.cardsLeft(T) <= 4; });
         v += 22 - HARM[m.wake] + GOOD[m.wake] + (me <= low ? 20 : me <= 3 ? 15 : (low <= 3 ? -20 : 0)) + (!wk(G.cur) ? 15 : starving ? -15 : 0);
-        if (G.stage === 'B' && ED.ETERNALS[m.wake].b) v += 30;   // Stage B: a Key
+        if (G.stage === 'B' && ED.FAMILIES[1].indexOf(m.wake) >= 0) v += 30;   // Stage B: a Key
         var cu = curseOf(m.wake); S.hand.forEach(function (h) { if (h !== c && blockedBy(cu, h)) v -= 3; });
       } else if (open === 1) {
         v += m.row === 2 ? 60 : 25;
