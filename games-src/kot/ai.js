@@ -180,20 +180,22 @@ function aiEvoToPlay(p){for(let k=0;k<p.hand.length;k++){if(!evoUsable(p,k))cont
   return -1}
 function aiStep(){
   if(!G||G.winner||UI.choice||UI.busy)return;if(typeof NET!=='undefined'&&NET.on&&NET.role==='client')return;const p=cur();if(p.human)return;
-  if(G.phase==='buy'&&aiWait(p))return;
+  if(G.phase==='buy'&&UI.went===aiKey()){endTurn();return}
   if(G.phase==='roll')aiRollStep(p);else if(G.phase==='buy')aiBuyStep(p)}
-/* after a rival's dice and after each card it takes, the table waits for a tap anywhere (Menu > Speed > Fast runs on) */
-function aiWait(p){const k=G.gid+':'+G.tid+':'+G.active+':'+G.market.join();
-  if(UI.went===k||!ANIM||AIDELAY<50||UI.speed===2||(typeof NET!=='undefined'&&NET.on)||(window.GXST&&GXST.active())||(typeof BF!=='undefined'&&BF.fast)||!G.pl.some(q=>q.human&&q.alive)){aiGoOn(0);return false}
-  if(UI.wait!==k){const first=!UI.went||UI.went.split(':')[1]!==String(G.tid);UI.wait=k;
-    UI.wline=first?(UI.rline||mname(p)+' scored nothing'):String(UI.banner||'').replace(/<[^>]+>/g,'').replace(/ \(.*$/,'');
+/* one stop per rival turn, at its end: the table waits for a tap anywhere. None when it already asked me to stay or yield; Menu > Speed > Fast runs on */
+const aiKey=()=>G.gid+':'+G.tid+':'+G.active;
+function aiDone(p){if(!aiWait(p))endTurn()}
+function aiWait(p){const k=aiKey();
+  if(UI.went===k||UI.asked===k||!ANIM||AIDELAY<50||UI.speed===2||(typeof NET!=='undefined'&&NET.on)||(window.GXST&&GXST.active())||(typeof BF!=='undefined'&&BF.fast)||!G.pl.some(q=>q.human&&q.alive)){aiGoOn(0);return false}
+  if(UI.wait!==k){UI.wait=k;
+    const got=(typeof BF!=='undefined'&&BF.bought)||[];UI.wline=(UI.rline||mname(p)+' scored nothing')+(got.length?' · buys '+got.join(', '):'');
     let el=document.getElementById('aiwait');if(!el){el=document.createElement('div');el.id='aiwait';el.innerHTML='<span>Tap to go on</span><button type="button" class="btn">Skip to my turn</button>';document.body.appendChild(el)}
     el.hidden=false;render()}
   return true}
 function aiGoOn(tap){const el=document.getElementById('aiwait');if(el)el.hidden=true;if(!UI.wait)return;if(tap)UI.went=UI.wait;UI.wait=null;if(tap){render();schedule()}}
 document.addEventListener('click',e=>{if(!UI.wait||!e.target.closest('#aiwait'))return;e.stopPropagation();if(e.target.closest('button')&&typeof bfSpeed==='function')bfSpeed();aiGoOn(1)},true);
 function schedule(){if(!G||G.winner||UI.choice||UI.busy||UI.info||UI.rules||UI.pending||UI.paused||((UI.intro||(UI.coach>=0&&UI.freeze))&&!(typeof NET!=='undefined'&&NET.on)))return;if(typeof NET!=='undefined'&&(NET.role==='client'&&NET.on))return;if(!['roll','buy'].includes(G.phase)||isHuman(G.active))return;
-  UI.pending=true;setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='roll'&&!G.aiMarked?AIDELAY*1.1:AIDELAY):0)}
+  UI.pending=true;setTimeout(()=>{UI.pending=false;aiStep()},ANIM?(G.phase==='roll'&&!G.aiMarked?AIDELAY*1.1:G.phase==='buy'&&AIDELAY>=650&&UI.went!==aiKey()&&!(typeof BF!=='undefined'&&BF.fast)?1500:AIDELAY):0)}   // its result, and each card it takes, rests 1.5 s
 function cardKeepValue(p,id){const C=CARDS[base(id)];return C.v!==undefined?C.v:3}
 function cardValue(p,id){const b=base(id),C=CARDS[b],oth=others(p);
   const lead=Math.max(0,...oth.map(q=>q.vp));const late=p.vp>=12||lead>=14;const vpv=late?2.2:1.5;
@@ -234,13 +236,13 @@ function aiBuyStep(p){const U=G.tf.uses;
   if(has(p,'lab')&&!U.lab&&G.deck.length){labPeek(p);return}
   if(hasE(p,12)&&!U.catch&&G.disc.length){luckyScoop(p);return}
   if(has(p,'para')&&!U.paraAI){U.paraAI=1;if(paraList(p).some(x=>cardValue(p,x.id)>1)){paraBuy(p);return}}
-  if(p.lvl==='easy'&&Math.random()<EZSKIP){endTurn();return}
+  if(p.lvl==='easy'&&Math.random()<EZSKIP){aiDone(p);return}
   let best=-1,bv=(p.lvl==='hard'||p.lvl==='hard0')?-0.2:-0.5;G.market.forEach((id,k)=>{if(!canBuy(p,k))return;const v=cardValue(p,id)+(p.lvl==='easy'?Math.random()*6-3:0);if(v>bv){bv=v;best=k}});
   if(best>=0){buy(best);return}
   const maxv=Math.max(-99,...G.market.map(id=>cardValue(p,id)));
   if(hasE(p,24)&&p.tok.adapt>0&&!U.adaptAI&&maxv<-1){U.adaptAI=1;doAct(p,'adapt');return}
   if(!G.aiSwept&&p.en>=8&&maxv<-2){G.aiSwept=true;sweep();return}
-  endTurn()}
+  aiDone(p)}
 /* ---- small decisions ---- */
 function aiEvoPick(p,two){return two.slice().sort((a,b)=>(EVOV[b]||(EVO[b].t==='T'?3:3))-(EVOV[a]||3))[0]}
 function aiFreezeFace(o,p){const s=inCity(p.i)||inCity(o.i)?'C':'H';return p.vp>=14?'1':s}
