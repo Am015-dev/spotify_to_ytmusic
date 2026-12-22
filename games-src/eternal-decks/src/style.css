@@ -375,4 +375,4 @@ body:has(.gxc:not([hidden])) #tb, body.edj-on #tb { visibility: hidden; }
 .edj-ch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .edj-ch .btn { min-height: 46px; display: flex; gap: 8px; align-items: center; text-align: left; padding: 4px 10px; line-height: 1.1; } .edj-ch .btn[aria-pressed=true] { background: #7a5532; color: #fff; }
 .slist .rv5 { padding-top: 4px; }
 .eternal.woke .curse.once { display: none; } .port .eternal.woke .curse.good b { font-size: 0; } .port .eternal.woke .curse.good b::after { content: '✓'; font-size: calc(16px * var(--tz, 1)); }
-.win.setup .btn.big { position: sticky; bottom: 0; box-shadow: 0 -6px 14px 6px #f3ead7; }
+.win.setup .btn.big { position: sticky; bottom: -4px; width: 100%; margin: 14px 0 0; box-shadow: 0 0 0 8px #f3ead7; }

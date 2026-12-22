@@ -87,21 +87,21 @@ Things and rules: how many are in with the published number and function. A box 
 | sands-of-qamar | The Crafters | 20 of 21 | 18 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | The Cutpurses (mini box) | 3 of 3 | 17 of 18 | 0 | 1 | 0 | 0 | incomplete |
 | sands-of-qamar | Wonder Cities | 28 of 32 | 21 of 22 | 0 | 3 | 0 | 2 | incomplete |
-| gloamwar | The base game | 45 of 46 | 87 of 88 | 1 | 1 | 0 | 0 | incomplete |
-| gloamwar | The old oak (small set) | 2 of 2 | 5 of 6 | 0 | 0 | 1 | 0 | incomplete |
-| gloamwar | Keepers of the lamps | 14 of 14 | 25 of 26 | 1 | 0 | 0 | 0 | incomplete |
-| gloamwar | The hidden peoples | 11 of 14 | 13 of 17 | 6 | 0 | 0 | 1 | incomplete |
+| gloamwar | The base game | 45 of 46 | 88 of 89 | 0 | 1 | 0 | 1 | incomplete |
+| gloamwar | The old oak (small set) | 2 of 2 | 6 of 7 | 0 | 0 | 0 | 1 | incomplete |
+| gloamwar | Keepers of the lamps | 14 of 14 | 26 of 26 | 0 | 0 | 0 | 0 | complete |
+| gloamwar | The hidden peoples | 13 of 15 | 17 of 17 | 0 | 0 | 0 | 2 | incomplete |
 | gloamwar | Straight to the Furnace (joke cards) | 2 of 2 | 2 of 2 | 0 | 0 | 0 | 0 | complete |
-| gloamwar | The fallen smithy | 5 of 6 | 8 of 10 | 1 | 0 | 2 | 0 | incomplete |
+| gloamwar | The fallen smithy | 6 of 6 | 9 of 10 | 0 | 0 | 0 | 1 | incomplete |
 | gloamwar | The five governors | 0 of 11 | 0 of 16 | 0 | 0 | 22 | 5 | not started |
-| gloamwar | The seeing glass (small set) | 2 of 2 | 3 of 4 | 1 | 0 | 0 | 0 | incomplete |
+| gloamwar | The seeing glass (small set) | 2 of 2 | 4 of 4 | 0 | 0 | 0 | 0 | complete |
 | gloamwar | Towers and catapults | 0 of 8 | 0 of 9 | 0 | 0 | 12 | 5 | not started |
 | hoardbreakers | Under the mountain (box A) | 30 of 37 | 44 of 47 | 3 | 2 | 2 | 3 | incomplete |
 | hollowbough | The base game | 68 of 77 | 216 of 223 | 0 | 16 | 0 | 0 | incomplete |
 | hollowbough | Old schemer cards | 0 of 5 | 0 of 4 | 0 | 0 | 8 | 1 | not started |
 | hollowbough | Fairground news cards | 0 of 9 | 0 of 3 | 0 | 0 | 11 | 1 | not started |
 | hollowbough | Renowned cards, first set | 0 of 12 | 0 of 7 | 0 | 0 | 18 | 1 | not started |
-| hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 0 | 78 | 0 | not started |
+| hollowbough | The river box | 0 of 59 | 0 of 19 | 0 | 78 | 0 | 0 | not started |
 | hollowbough | River box extras | 0 of 5 | 0 of 1 | 0 | 0 | 5 | 1 | not started |
 | hollowbough | The jubilee box | 0 of 46 | 0 of 19 | 0 | 0 | 63 | 2 | not started |
 | hollowbough | The mountain box | 0 of 57 | 0 of 13 | 0 | 0 | 69 | 1 | not started |
@@ -173,7 +173,7 @@ Things and rules: how many are in with the published number and function. A box 
 | shipwreck-isle | The base game | 28 of 30 | 62 of 62 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Survey Ship | 1 of 20 | 0 of 29 | 0 | 0 | 47 | 1 | incomplete |
 | shipwreck-isle | The Whispering Dark | 0 of 21 | 0 of 19 | 0 | 0 | 40 | 0 | not started |
-| shipwreck-isle | The Driftwood Box | 17 of 20 | 32 of 34 | 1 | 2 | 2 | 0 | incomplete |
+| shipwreck-isle | The Driftwood Box | 18 of 20 | 34 of 34 | 0 | 2 | 0 | 0 | incomplete |
 | shipwreck-isle | The Thick Logbook | 0 of 1 | 0 of 1 | 0 | 0 | 0 | 2 | not started |
 | redline-rally | The base game | 19 of 19 | 46 of 46 | 0 | 0 | 0 | 0 | complete |
 | redline-rally | The rain box | 13 of 16 | 13 of 13 | 3 | 0 | 0 | 0 | incomplete |
@@ -226,7 +226,7 @@ Things and rules: how many are in with the published number and function. A box 
 | via-tessera | Two western maps | 0 of 5 | 0 of 5 | 0 | 0 | 10 | 0 | not started |
 | via-tessera | Eight more forum tiles | 2 of 2 | 1 of 1 | 0 | 0 | 0 | 0 | complete |
 | via-tessera | Great river and bull island | 0 of 3 | 0 of 7 | 0 | 0 | 10 | 0 | not started |
-| via-tessera | Partners | 0 of 9 | 0 of 16 | 0 | 0 | 24 | 1 | not started |
+| via-tessera | Partners | 11 of 12 | 17 of 17 | 0 | 0 | 0 | 1 | incomplete |
 | via-tessera | Fish market | 0 of 5 | 0 of 8 | 0 | 0 | 13 | 0 | not started |
 | via-tessera | Lone rival | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
 | via-tessera | City and volcano | 0 of 5 | 0 of 6 | 0 | 0 | 11 | 0 | not started |
