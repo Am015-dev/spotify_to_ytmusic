@@ -2,7 +2,7 @@
 // node rules-test.js   (QUICK=1: fewer test games)
 global.window = global;
 const store = {}; global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
-['data', 'scen', 'content', 'stats', 'heroes2', 'regions', 'tune', 'story', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
+['data', 'scen', 'foes', 'gear', 'cards', 'heroes2', 'regions', 'tune', 'story', 'craft', 'engine', 'ai', 'camp'].forEach(f => require('./src/' + f + '.js'));
 const D = WDD, E = WD, AI = WDAI, C = WDC;
 let pass = 0, fail = 0;
 function ok(name, cond, why) { if (cond) pass++; else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } }
@@ -22,21 +22,23 @@ D.HERO_ORDER.concat(D.HERO_UNLOCK).forEach(h => {
   const H = D.HERO[h], by = l => H.cards.filter(c => c[2] === l).length;
   eq(h + ' level-1 cards = hand size', by('1'), H.hand);
   eq(h + ' 3 level-X cards', by('X'), 3);
-  for (let l = 2; l <= 9; l++) eq(h + ' 2 cards at level ' + l, by(l), 2);
-  eq(h + ' card total', H.cards.length, H.hand + 19);
-  ok(h + ' initiatives 1..99', H.cards.every(c => c[3] >= 1 && c[3] <= 99));
+  const pub = D.HERO_ORDER.includes(h);   // published: six 'A' and two 'B' cards for the opening, and one level 5 card that is in no public list (rules-notes.md)
+  for (let l = 2; l <= 9; l++) eq(h + ' cards at level ' + l, by(l), pub && l === 5 ? 1 : 2);
+  eq(h + ' opening cards', [by('A'), by('B')], pub ? [6, 2] : [0, 0]);
+  eq(h + ' card total', H.cards.length, H.hand + 19 + (pub ? 7 : 0));
+  ok(h + ' initiatives 1..99', H.cards.every(c => (c[3] >= 1 || c[0] === 'rc11') && c[3] <= 99));   // rc11: 0 in the public list
   ok(h + ' perks >= 7', H.perks.length >= 7);
   H.cards.forEach(c => { [c[4], c[5]].forEach(t => ok('card parses ' + c[0], E.parse(t).every(a => a.t !== '?'), t)); });
 });
-eq('20 monster types', Object.keys(D.MON).length, 20);
+eq('13 monster types', Object.keys(D.MON).length, 13);
 Object.keys(D.MON).forEach(t => { eq(t + ' has its own 8-card deck', D.MDECK[D.MON[t].deck].length, 8); ok(t + ' deck is its own', D.MON[t].deck === t); });
 eq('4 bosses', Object.keys(D.BOSS).length, 4);
-Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); eq('deck ' + f + ' has 2 reshuffle cards', D.MDECK[f].filter(c => c.sh).length, 2); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
+Object.keys(D.MDECK).forEach(f => { eq('deck ' + f + ' has 8 cards', D.MDECK[f].length, 8); ok('deck ' + f + ' has reshuffle cards', D.MDECK[f].filter(c => c.sh).length >= 1); D.MDECK[f].forEach(c => ok('monster card parses ' + f, E.parse(c.a).every(a => a.t !== '?'), c.a)); });
 eq('34 scenarios, ids 1 to 34', D.SCEN_LIST.map(s => s.id), Array.from({ length: 34 }, (_, i) => i + 1));
 ok('eleven regions, each used, each with a rule', new Set(D.SCEN_LIST.map(s => s.reg)).size === 11 && D.SCEN_LIST.every(s => D.REGION[s.reg] && D.REGION[s.reg].rule));
 ok('every scenario has a surprise, a place, a kind and a length', D.SCEN_LIST.every(s => s.ev && s.ev.length && s.place && s.kind && s.mins >= 20 && s.mins <= 40));
 eq('4 boss scenarios', D.SCEN_LIST.filter(s => s.boss).length, 4);
-eq('52 items', D.ITEM.length, 52);
+eq('36 kinds of items, 52 cards', [D.ITEM.length, D.ITEM.reduce((a, x) => a + x.cnt, 0)], [36, 52]);
 eq('32 hero goals', D.GOAL.length, 32);
 const amd = E.baseAmd(), cnt = v => amd.filter(c => String(c.v) === String(v)).length;
 eq('modifier deck 20 cards', amd.length, 20);
@@ -61,35 +63,35 @@ ok('round starts with card choice', G.ask.h === 'sel' && G.round === 1);
 eq('heroes start with full hand', G.figs.filter(f => f.kind === 'hero').map(f => f.hand.length), [10, 10]);
 // scenario level from party level: ceil(avg/2)
 eq('scenario level', [E.newScenario(2, [{ cls: 'warden', lvl: 3 }, { cls: 'ringer', lvl: 4 }]).L, E.newScenario(2, [{ cls: 'warden', lvl: 1 }, { cls: 'ringer', lvl: 1 }]).L], [2, 1]);
-{ const w = (s, n) => { const G = E.newScenario(s.id, D.HERO_ORDER.slice(0, n).map(c => ({ cls: c })), { seed: 1 }); return G.place.reduce((a, p) => a + (p.L.m ? D.monStats(p.L.m, G.L, p.elite).hp * G.hf : 0) + (p.L.obj ? 4 + 2 * n : 0) + (p.kind === 'boss' ? 5 * n : 0), (s.goal.reinf || 0) * (n - 1) * (s.goal.n - 2) * 3); }, less = D.SCEN_LIST.filter(s => w(s, 4) <= w(s, 2)).map(s => s.id);
+{ const w = (s, n) => { const G = E.newScenario(s.id, D.HERO_ORDER.slice(0, n).map(c => ({ cls: c })), { seed: 1 }); return G.place.reduce((a, p) => a + (p.L.m ? D.monStats(p.L.m, G.L, p.elite).hp : 0) + (p.L.obj ? 4 + 2 * n : 0) + (p.kind === 'boss' ? 5 * n : 0), (s.goal.reinf || 0) * (n - 1) * (s.goal.n - 2) * 3); }, less = D.SCEN_LIST.filter(s => w(s, 4) <= w(s, 2)).map(s => s.id);
   ok('foes scale by party size: every scenario has more foe HP for 4 heroes than for 2 (reinforcements counted)', !less.length, less.join()); }
 ok('elites at 4 heroes in scenario 1', E.parseMap(D.SCEN[1], 4).place.some(p => p.elite));
 // initiative order: lowest card first; ties -> heroes before monsters
-G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] }));
-eq('initiative order', G.order.filter(o => o.id).map(o => o.id + ':' + o.init), ['h0:8', 'h1:22']);
+G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww09', 'ww08'] : ['br10', 'br02'] }));
+eq('initiative order', G.order.filter(o => o.id).map(o => o.id + ':' + o.init), ['h0:10', 'h1:18']);
 ok('hero with lowest card acts first', G.ask.id === 'h0');
 // top of one card forces bottom of the other
 let opts = E.validMoves(G).filter(m => m.t === 'half');
-ok('first half: any card, top or bottom', opts.some(m => m.c === 'ww06' && m.h === 'top') && opts.some(m => m.c === 'ww01' && m.h === 'bot'));
-E.apply(G, { t: 'half', c: 'ww01', h: 'bot' });
+ok('first half: any card, top or bottom', opts.some(m => m.c === 'ww09' && m.h === 'top') && opts.some(m => m.c === 'ww08' && m.h === 'bot'));
+E.apply(G, { t: 'half', c: 'ww08', h: 'bot' });
 while (G.ask && G.ask.h === 'move') E.apply(G, { t: 'skip' });
 opts = E.validMoves(G).filter(m => m.t === 'half');
-ok('second half must be the other card, other half', opts.length && opts.every(m => m.c === 'ww06' && m.h === 'top'), JSON.stringify(opts));
-E.apply(G, { t: 'half', c: 'ww06', h: 'top' });
+ok('second half must be the other card, other half', opts.length && opts.every(m => m.c === 'ww09' && m.h === 'top'), JSON.stringify(opts));
+E.apply(G, { t: 'half', c: 'ww09', h: 'top' });
 const h0 = E.fig(G, 'h0');
-ok('played cards go to the played pile', h0.disc.indexOf('ww01') >= 0 && h0.disc.indexOf('ww06') >= 0);
+ok('played cards go to the played pile', h0.disc.indexOf('ww08') >= 0 && h0.disc.indexOf('ww09') >= 0);
 // lost cards
-G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww08', 'ww01'] : ['br01', 'br02'] }));
+G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww03', 'ww01'] : ['br01', 'br02'] }));
 toHero(G, 'h0');
-E.apply(G, { t: 'half', c: 'ww08', h: 'top' });
-let w = E.fig(G, 'h0'); ok('persistent card stays active', w.active.some(a => a.c === 'ww08') && w.pers.length === 1);
-G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww09', 'ww01'] : ['br01', 'br02'] }));
-toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww09', h: 'top' }); while (G.ask && G.ask.h === 'target') E.apply(G, { t: 'skip' });
-ok('a played LOST half is lost even if skipped', E.fig(G, 'h0').lost.indexOf('ww09') >= 0);
-G = mk(1); { const r0k = G.starts[2]; const adj = E.nb(r0k).find(k => G.hex[k] && !E.figAt(G, k) && G.hex[k].t === 'f'); G.figs.push({ id: 'mz', kind: 'mon', team: 'm', type: 'rat', pos: adj, hp: 30, max: 30, cond: {}, rnd: {}, num: 9 }); G.figs[0].pos = r0k; G.md.rat = G.md.rat || { fam: 'swarm', draw: [0, 1, 2, 3, 4, 5, 6, 7], disc: [], cur: null, resh: false }; }
-E.apply(G, { t: 'sel', id: 'h0', cards: ['ww09', 'ww01'] }); E.apply(G, { t: 'sel', id: 'h1', cards: ['br07', 'br04'] });
-toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww09', h: 'top' }); if (G.ask.h === 'target') E.apply(G, { t: 'tgt', id: 'mz' });
-ok('used LOST half goes to the lost pile', E.fig(G, 'h0').lost.indexOf('ww09') >= 0 && (E.fig(G, 'mz') || { hp: 0 }).hp < 30);
+E.apply(G, { t: 'half', c: 'ww03', h: 'top' });
+let w = E.fig(G, 'h0'); ok('persistent card stays active', w.active.some(a => a.c === 'ww03') && w.pers.length === 1);
+G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww01', 'ww02'] : ['br06', 'br08'] }));
+toHero(G, 'h1'); E.apply(G, { t: 'half', c: 'br08', h: 'top' }); while (G.ask && G.ask.h === 'target') E.apply(G, { t: 'skip' });
+ok('a played LOST half is lost even if skipped', E.fig(G, 'h1').lost.indexOf('br08') >= 0);
+G = mk(1); { const r0k = G.starts[2]; const adj = E.nb(r0k).find(k => G.hex[k] && !E.figAt(G, k) && G.hex[k].t === 'f'); G.figs.push({ id: 'mz', kind: 'mon', team: 'm', type: 'rat', pos: adj, hp: 30, max: 30, cond: {}, rnd: {}, num: 9 }); G.figs[1].pos = r0k; G.md.rat = G.md.rat || { fam: 'rat', draw: [0, 1, 2, 3, 4, 5, 6, 7], disc: [], cur: null, resh: false }; }
+E.apply(G, { t: 'sel', id: 'h0', cards: ['ww01', 'ww02'] }); E.apply(G, { t: 'sel', id: 'h1', cards: ['br08', 'br04'] });
+toHero(G, 'h1'); E.apply(G, { t: 'half', c: 'br08', h: 'top' }); if (G.ask.h === 'target') E.apply(G, { t: 'tgt', id: 'mz' });
+ok('used LOST half goes to the lost pile', E.fig(G, 'h1').lost.indexOf('br08') >= 0 && (E.fig(G, 'mz') || { hp: 0 }).hp < 30);
 // long rest
 G = mk(1); let f0 = G.figs[0]; f0.disc = f0.hand.splice(0, 4); f0.hp = 5;
 E.apply(G, { t: 'lrest', id: 'h0' }); E.apply(G, { t: 'sel', id: 'h1', cards: ['br01', 'br02'] });
@@ -109,19 +111,19 @@ G = mk(1); f0 = G.figs[0]; f0.lost = f0.hand.splice(0, 8); f0.disc = [];
 for (let i = 0; i < 300 && !f0.exh && !G.done && G.round < 4; i++) E.apply(G, AI.choose(G));
 ok('hero with 1 card and nothing to rest is exhausted', f0.exh === true);
 // elements
-G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww03', 'ww01'] : ['br01', 'br02'] }));
+G = mk(1); selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww08', 'ww05'] : ['br01', 'br02'] }));
 toHero(G, 'h0');
-E.apply(G, { t: 'half', c: 'ww03', h: 'top' }); while (G.ask && G.ask.h === 'target') E.apply(G, { t: 'skip' });
+E.apply(G, { t: 'half', c: 'ww05', h: 'top' }); while (G.ask && G.ask.h === 'target') E.apply(G, { t: 'skip' });
 ok('infuse waits for the end of the turn', G.el.light === 0);
-E.apply(G, { t: 'half', c: 'ww01', h: 'bot' }); while (G.ask && G.ask.h === 'move' && G.ask.id === 'h0') E.apply(G, { t: 'skip' });
+E.apply(G, { t: 'half', c: 'ww08', h: 'bot' }); while (G.ask && G.ask.h === 'move' && G.ask.id === 'h0') E.apply(G, { t: 'skip' });
 ok('infused element is strong after the turn', G.el.light === 2);
 while (G.ask && G.ask.h !== 'sel' && !G.done) E.apply(G, AI.choose(G));
 ok('element wanes at round end', G.el.light === 1);
 // consume
 G = mk(1); G.el.light = 1; const a = E.parse('a2 r3 C:light:+2')[0]; const x = JSON.parse(JSON.stringify(a));
 // direct consume via a hero half
-selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww07', 'ww01'] : ['br01', 'br02'] }));
-toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww07', h: 'top' }); ok('ELEM-6 hero is asked whether to consume', G.ask && G.ask.h === 'consume'); E.apply(G, { t: 'consume' }); ok('consume uses the element', G.el.light === 0);
+selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww02'] : ['br01', 'br02'] }));
+toHero(G, 'h0'); E.apply(G, { t: 'half', c: 'ww06', h: 'top' }); G.figs.push({ id: 'mq', kind: 'mon', team: 'm', type: 'wight', elite: false, pos: E.nb(G.figs[0].pos).find(k => G.hex[k] && !E.figAt(G, k) && G.hex[k].t === 'f'), hp: 9, max: 9, cond: {}, rnd: {}, num: 9 }); ok('ELEM-6 hero is asked whether to consume', G.ask && G.ask.h === 'consume'); E.apply(G, { t: 'consume' }); ok('consume uses the element', G.el.light === 0);
 // modifier math
 eq('x2 doubles', E.modValue([{ v: 'x2' }], 3).v, 6);
 eq('miss is 0', E.modValue([{ v: 'null' }], 3).v, 0);
@@ -129,20 +131,20 @@ eq('rolling adds', E.modValue([{ v: 1, roll: 1 }, { v: 1 }], 3).v, 5);
 eq('never below 0', E.modValue([{ v: -2 }], 1).v, 0);
 // attack: poison +1, shield, pierce, advantage draws two
 G = mk(1); f0 = G.figs[0];
-const rat = { id: 'mr', kind: 'mon', team: 'm', type: 'crab', elite: false, pos: '1,1', hp: 40, max: 40, cond: { poi: 1 }, rnd: {}, num: 1 }; G.figs.push(rat);
+const rat = { id: 'mr', kind: 'mon', team: 'm', type: 'ogre', elite: false, pos: '1,1', hp: 40, max: 40, cond: { poi: 1 }, rnd: {}, num: 1 }; G.figs.push(rat);
 f0.amd.draw = [{ v: 0 }, { v: 0 }, { v: 0 }]; f0.amd.disc = []; G.ev = [];
 // direct attack through the module internals: simulate with a hero half
 G.ask = { h: 'target', id: 'h0', ids: ['mr'], a: { t: 'atk', v: 3, hits: [] }, left: 1 }; G.act = { id: 'h0', step: 'first', used: [], q: [{ t: 'atk', v: 3, hits: [] }], i: 0, cur: { c: 'ww01', h: 'top', did: false } }; f0.sel = ['ww01', 'ww02'];
 E.apply(G, { t: 'tgt', id: 'mr' });
 let atk = G.log.filter(e => e.e === 'atk').pop();
-ok('poison adds 1 and shield 2 subtracts', atk && atk.base === 4 && atk.dmg === 2, JSON.stringify(atk));
+ok('poison adds 1 and the shield subtracts', atk && atk.base === 4 && atk.dmg === 4 - D.monStats('ogre', G.L, false).shd && atk.dmg < 4, JSON.stringify(atk));
 G = mk(1); f0 = G.figs[0]; f0.cond.str = 'go'; f0.amd.draw = [{ v: 0 }, { v: -1 }, { v: 1 }]; const r2 = { id: 'm2', kind: 'mon', team: 'm', type: 'rat', elite: false, pos: '1,1', hp: 40, max: 40, cond: {}, rnd: {}, num: 1 }; G.figs.push(r2);
 G.ask = { h: 'target', id: 'h0', ids: ['m2'], a: { t: 'atk', v: 2, hits: [] }, left: 1 }; G.act = { id: 'h0', step: 'first', used: [], q: [{ t: 'atk', v: 2, hits: [] }], i: 0, cur: { c: 'ww01', h: 'top', did: false } }; f0.sel = ['ww01', 'ww02'];
 E.apply(G, { t: 'tgt', id: 'm2' }); atk = G.log.filter(e => e.e === 'atk').pop();
 ok('strong: two cards, better counts', atk.adv && atk.other && atk.dmg === 3, JSON.stringify(atk));
 // heal cures poison without healing
-G = mk(1); f0 = G.figs[0]; f0.hp = 5; f0.cond.poi = 1; G.ask = { h: 'first', id: 'h0' }; f0.sel = ['ww03', 'ww01'];
-G.act = { id: 'h0', step: 'first', used: [], q: [], i: 0 }; E.apply(G, { t: 'half', c: 'ww03', h: 'bot' }); while (G.ask && G.ask.h === 'move') E.apply(G, { t: 'skip' });
+G = mk(1); f0 = G.figs[0]; f0.hp = 5; f0.cond.poi = 1; G.ask = { h: 'first', id: 'h0' }; f0.sel = ['ww02', 'ww01'];
+G.act = { id: 'h0', step: 'first', used: [], q: [], i: 0 }; E.apply(G, { t: 'half', c: 'ww02', h: 'top' }); while (G.ask && G.ask.h === 'move') E.apply(G, { t: 'skip' });
 ok('heal on a poisoned hero only cures', f0.hp === 5 && !f0.cond.poi);
 // monster focus and ranged disadvantage
 G = mk(1); const monk = { id: 'mm', kind: 'mon', team: 'm', type: 'wight', elite: false, pos: '6,0', hp: 9, max: 9, cond: {}, rnd: {}, num: 1 };
@@ -158,16 +160,16 @@ G = mk(1); f0 = G.figs[0]; const tk = E.nb(f0.pos).find(k => G.hex[k] && G.hex[k
 G.act.q = [{ t: 'move', v: 1 }]; G.act.i = 0; G.act.cur = { c: f0.sel[0], h: 'bot', did: false }; f0.pos = from; G.ask = { h: 'move', id: 'h0', v: 1, hexes: [tk] };
 E.apply(G, { t: 'hex', k: tk }); ok('DMG-7 trap damage may be negated with a card', G.ask && G.ask.h === 'block'); E.apply(G, { t: 'take' }); ok('trap deals 2+level then is gone', f0.hp === hp0 - D.trapDmg(G.L) && G.hex[tk].t === 'f');
 // coin pickup at end of turn
-G = mk(1); f0 = G.figs[0]; const coinHex = Object.keys(G.hex).find(k => G.hex[k].coin); f0.pos = coinHex; selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww06', 'ww01'] : ['br01', 'br02'] })); toHero(G, 'h0');
-E.apply(G, { t: 'half', c: 'ww06', h: 'top' }); E.apply(G, { t: 'half', c: 'ww01', h: 'bot' }); while (G.ask && G.ask.h === 'move' && G.ask.id === 'h0') E.apply(G, { t: 'skip' });
+G = mk(1); f0 = G.figs[0]; const coinHex = Object.keys(G.hex).find(k => G.hex[k].coin); f0.pos = coinHex; selAll(G, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww02', 'ww01'] : ['br01', 'br02'] })); toHero(G, 'h0');
+E.apply(G, { t: 'half', c: 'ww02', h: 'top' }); E.apply(G, { t: 'half', c: 'ww01', h: 'bot' }); while (G.ask && G.ask.h === 'move' && G.ask.id === 'h0') E.apply(G, { t: 'skip' });
 ok('coin picked up at end of turn', f0.coins === 1 && !G.hex[coinHex].coin);
 // block a lethal hit
 G = mk(1); f0 = G.figs[0]; f0.hp = 2; G.blockAsk = true; G.pend = null;
 const ogre = { id: 'mo', kind: 'mon', team: 'm', type: 'ogre', elite: false, pos: '3,1', hp: 9, max: 9, cond: {}, rnd: {}, num: 1 }; G.figs.push(ogre); f0.pos = '2,1';
-G.md.ogre = { fam: 'brute', draw: [], disc: [], cur: 7, resh: false };
+G.md.ogre = { fam: 'ogre', draw: [], disc: [], cur: 3, resh: false };
 G.mamd.draw = [{ v: 0 }]; G.order = [{ mt: 'ogre', init: 1 }]; G.ti = -1; G.phase = 'turns'; G.ask = null;
 // run the monster turn directly through the public flow: end selection quickly
-G = (function () { const g2 = mk(1); g2.figs[0].hp = 2; ogre.pos = E.nb(g2.figs[0].pos).find(k => g2.hex[k] && g2.hex[k].t === 'f' && !E.figAt(g2, k)); g2.figs.push(ogre); g2.md.ogre = { fam: 'brute', draw: [7, 7, 7, 7], disc: [], cur: null, resh: false }; g2.mamd.draw = [{ v: 0 }, { v: 0 }, { v: 0 }, { v: 0 }]; selAll(g2, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww10', 'ww07'] : ['br09', 'br07'] })); return g2; })();
+G = (function () { const g2 = mk(1); g2.figs[0].hp = 2; ogre.pos = E.nb(g2.figs[0].pos).find(k => g2.hex[k] && g2.hex[k].t === 'f' && !E.figAt(g2, k)); g2.figs.push(ogre); g2.md.ogre = { fam: 'ogre', draw: [3, 3, 3, 3], disc: [], cur: null, resh: false }; g2.mamd.draw = [{ v: 0 }, { v: 0 }, { v: 0 }, { v: 0 }]; selAll(g2, f => ({ t: 'sel', id: f.id, cards: f.id === 'h0' ? ['ww10', 'ww07'] : ['br09', 'br07'] })); return g2; })();
 let seenBlock = false; for (let i = 0; i < 40 && G.ask && G.ask.h !== 'sel'; i++) { if (G.ask.h === 'block') { seenBlock = true; const h = E.fig(G, G.ask.id), c = E.validMoves(G).find(m => m.t === 'block'); const lostB = h.lost.length, hpB2 = h.hp; E.apply(G, c); ok('blocking loses a hand card and no damage', h.lost.length === lostB + 1 && h.hp === hpB2); break; } E.apply(G, AI.choose(G)); }
 ok('lethal hit offers a block', seenBlock);
 // campaign
@@ -185,7 +187,7 @@ ok('level-up asks for a new card', C.cardPending(camp.party[0]) && C.levelChoice
 C.pickCard(camp.party[0], C.levelChoices(camp.party[0])[0]); ok('hand keeps its size after a new card', camp.party[0].hand.length === 10);
 ok('a perk per level', C.perksLeft(camp.party[0]) === 1);
 camp.party[0].gold = 100; ok('buy an item', C.buy(camp, camp.party[0], 'i10') === '' && camp.party[0].items.length === 1);
-ok('one body slot only', C.buy(camp, camp.party[0], 'i04') === '' && C.buy(camp, camp.party[0], 'i05') !== '');
+ok('one body slot only', C.buy(camp, camp.party[0], 'i04') === '' && C.buy(camp, camp.party[0], 'i03') !== '');
 
 // scenario end: won at the END of the round in which the goal is met, not the moment it is met (RULES-DIFF.md)
 { let seen = null, goalRound = 0, wonAt = null;

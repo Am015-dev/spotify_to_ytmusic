@@ -1,0 +1,13 @@
+{
+  "ll11 top": "range 4 stands twice in ours (walk, then strike): one command in the box",
+  "ll17 bot": "the box says 2 instead of 1 with frost, ours says 1 more",
+  "ll23 top": "two friends: the box says it once for both, ours lists the order twice",
+  "ll25 bot": "three foes: a word in the box, a number in ours",
+  "wa6 top": "two foes: a word in the box, a number in ours",
+  "wb1 top": "a foe within 2 hexes: a word in the box, reach 2 in ours",
+  "ww10 top": "a foe within 2 hexes: a word in the box, reach 2 in ours",
+  "ww12 bot": "the box says 2 instead of 1 with light, ours says 1 more",
+  "ww17 top": "the box says 2 instead of 1 with fire, ours says 1 more",
+  "ww19 top": "all foes within 2 hexes: a word in the box, a number in ours",
+  "ww27 top": "Shield X, X = foes next to you, 3 at most: ours counts it at the moment of the attack"
+}

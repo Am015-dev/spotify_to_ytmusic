@@ -47,11 +47,11 @@
   };
   // a hex explains itself
   X.hexInfo = function (k) {   // true = explained here
-    var h = G.hex[k], r = reg(); if (!r) return false; var o = h.ob, t = [], n = 'Floor';
+    var h = G.hex[k], r = reg(); if (!r || h.ward || G.devil && G.devil.k === k) return false; var o = h.ob, t = [], n = 'Floor';
     if (o && h.t !== 'pit') { n = D.OB_NAME[o.t]; t.push(o.t === 'candle' && o.lit > 0 ? (o.lit >= 99 ? 'This one does not go out.' : 'Burns for ' + o.lit + ' more round' + (o.lit > 1 ? 's' : '') + '.') : o.t === 'bell' && o.cool > 0 ? 'Still humming: ' + o.cool + ' round' + (o.cool > 1 ? 's' : '') + '.' : o.t === 'cage' ? (o.open ? 'Empty.' : 'Breaks open at the end of round ' + (o.at || 4) + '.') : o.t === 'gate' && o.open ? 'Open.' : o.t === 'altar' && o.used ? 'Used.' : D.OB_TIP[o.t]); if (D.OB_USE[o.t] && R.usable(G, k)) t.push('Stand next to it on your turn to use it.'); }
     else if (h.t === 'pit') { n = 'A long drop'; t.push('Push a foe in and it is gone. The strong ones, and you, lose 4 HP.'); }
     else if (h.t === 'o') { n = 'In the way'; t.push('You cannot stand here, but you can see past it.'); }
-    else if (h.t === 'trap') { n = 'Trap'; t.push(D.trapDmg(G.L) + ' damage, then it is gone.'); }
+    else if (h.t === 'trap') { n = 'Trap'; t.push((h.td != null ? h.td : D.trapDmg(G.L)) + ' damage' + (h.tc ? ' and ' + D.COND_NAME[h.tc] : '') + ', then it is gone.'); }
     else if (h.t === 'haz') { n = D.SCEN[G.sc].reg === 'foundry' ? 'Molten copper' : 'Brine'; t.push(Math.floor(D.trapDmg(G.L) / 2) + ' damage each time you step in.'); }
     else if (h.t === 'diff') { n = 'Rubble'; t.push('Costs 2 moves.'); }
     else if (h.t === 'door') { n = 'Door'; t.push(h.open ? 'Open.' : 'Step in to open it.'); }

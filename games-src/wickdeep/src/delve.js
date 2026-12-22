@@ -41,9 +41,10 @@
         }).join(''); rows.push(x);
       });
     });
-    // foes: three a room, never beside a start
+    // foes: five in three rooms, deeper down four in four rooms (their level climbs); never beside a start
+    if (!K.pub) { K.pub = 1; K.m = K.m.map(function (t) { return D.MON_AS[t] || t; }); [K.q, K.b].forEach(function (x) { if (x.m) x.m = D.MON_AS[x.m] || x.m; }); }
     var letters = ['x', 'y', 'z'], first = rooms[0].length + 1, spots = []; rows.forEach(function (x, y) { if (y > first) for (var c = 0; c < x.length; c++) if (x[c] === '.') spots.push([y, c]); });
-    var want = (rooms.length - 1) * 2 + 1, got = []; while (want > 0 && spots.length) { var sp = spots.splice(Math.floor(r() * spots.length), 1)[0]; if (got.some(function (g0) { return Math.abs(g0[0] - sp[0]) + Math.abs(g0[1] - sp[1]) < 3; })) continue; got.push(sp); var L = letters[got.length % 3]; rows[sp[0]] = rows[sp[0]].substr(0, sp[1]) + L + rows[sp[0]].substr(sp[1] + 1); want--; }
+    var want = depth > 1 ? 4 : 5, got = []; while (want > 0 && spots.length) { var sp = spots.splice(Math.floor(r() * spots.length), 1)[0]; if (got.some(function (g0) { return Math.abs(g0[0] - sp[0]) + Math.abs(g0[1] - sp[1]) < 3; })) continue; got.push(sp); var L = letters[got.length % 3]; rows[sp[0]] = rows[sp[0]].substr(0, sp[1]) + L + rows[sp[0]].substr(sp[1] + 1); want--; }
     var legend = { q: K.q, b: K.b, v: { cur: 5 }, w: { cur: 4 }, x: M(K.m[0], 'n', 'n', 'e'), y: M(K.m[1], 'n', 'n', 'e'), z: M(K.m[2], '-', 'n', 'n'), p: { m: K.m[1], n: ['e', 'e', 'e'], prey: 1 }, A: { obj: { n: 'Black Stone', hp: 3, per: 2 } } };
     var all = rows.join(''), cnt = function (c) { return all.split(c).length - 1; }, lights = (K.b.ob === 'candle' ? cnt('b') : 0) + (K.q.ob === 'candle' ? cnt('q') : 0), N = kind === 'loot' ? cnt('T') : kind === 'objs' ? cnt('A') : Math.min(3, lights);
     var goal = kind === 'kill' ? { t: 'kill', text: 'Defeat every monster' } : kind === 'loot' ? { t: 'loot', n: N, text: 'Open all ' + N + ' chests' } : kind === 'hunt' ? { t: 'hunt', s: 'Beat the marked foe', text: 'Beat the marked foe in the last room' } : kind === 'objs' ? { t: 'objs', n: N, text: 'Smash the ' + N + ' black stones' } : { t: 'light', n: N, text: 'Have ' + N + ' candles burning at once' };
@@ -58,7 +59,7 @@
     while (q.length) E.nb(q.pop()).forEach(function (n) { var x = h[n]; if (!x || S[n]) return; S[n] = 1; if (x.t !== 'pit' && x.t !== 'o') q.push(n); });
     return Object.keys(h).every(function (k) { return S[k] || h[k].t === 'pit' || (h[k].t === 'o' && !h[k].ob); }) && Object.keys(h).every(function (k) { return h[k].t !== 'door' || h[k].rooms.length === 2; });
   }
-  D.mkDelve = function (seed, depth) { E = g.WD; for (var i = 0; i < 400; i++) { var s = lay(seed + i * 100003, depth); if (fine(s)) { D.SCEN[s.id] = s; D.TUNE[s.id] = D.TUNE['w' + depth] || { l: [0, 0, 0], h: [1, 1, 1], x: [0, 1, 2] }; return s; } } return null; };
+  D.mkDelve = function (seed, depth) { E = g.WD; for (var i = 0; i < 400; i++) { var s = lay(seed + i * 100003, depth); if (fine(s)) { D.SCEN[s.id] = s; D.TUNE[s.id] = D.TUNE['w' + depth] || { x: [0, 0, 0] }; return s; } } return null; };
   // the well a campaign stands at: a seed and how deep it has been
   D.well = function (c) { if (!c.well) c.well = { seed: 1 + ((c.history || []).length * 7919 + c.party.length * 131 + (Date.now() % 900000)), depth: 1, n: 0 }; [1, 2, 3].forEach(function (d) { D.mkDelve(c.well.seed, d); }); return c.well; };
   D.wellWon = function (c, id) { var w = c.well; if (!w || id !== 200 + w.depth) return; w.n = (w.n || 0) + 1; if (w.depth < 3) w.depth++; else { c.wells = (c.wells || 0) + 1; c.well = null; } };
